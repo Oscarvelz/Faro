@@ -1,0 +1,11892 @@
+[
+ {
+  "id": "C001",
+  "familia": "A dictado-sí-pregunta del libro",
+  "perfil": "P01",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "hoy eché 14 de gasolina",
+    "op": "gasto",
+    "amount": 14,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto llevo en gasolina este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 112.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C002",
+  "familia": "A dictado-sí-pregunta del libro",
+  "perfil": "P01",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "pagué 12 de almuerzo",
+    "op": "gasto",
+    "amount": 12,
+    "concepto": "/Almu/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto llevo en almuerzos este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 50,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C003",
+  "familia": "A dictado-sí-pregunta del libro",
+  "perfil": "P01",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "hoy eché 18 de gasolina",
+    "op": "gasto",
+    "amount": 18,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto llevo en gasolina este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 116.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C004",
+  "familia": "A dictado-sí-pregunta del libro",
+  "perfil": "P01",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "pagué 9.5 de almuerzo",
+    "op": "gasto",
+    "amount": 9.5,
+    "concepto": "/Almu/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto llevo en almuerzos este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 47.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C005",
+  "familia": "B dictado-sí-pregunta sobre el acto",
+  "perfil": "P01",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gasté 16.5 en gasolina",
+    "op": "gasto",
+    "amount": 16.5,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto dije que fue?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 16.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C006",
+  "familia": "B dictado-sí-pregunta sobre el acto",
+  "perfil": "P01",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gasté 55 en el súper",
+    "op": "gasto",
+    "amount": 55,
+    "concepto": "/Súpe/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto fue eso?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 55,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C007",
+  "familia": "B dictado-sí-pregunta sobre el acto",
+  "perfil": "P01",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gasté 16.5 en gasolina",
+    "op": "gasto",
+    "amount": 16.5,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿de cuánto era?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 16.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C008",
+  "familia": "B dictado-sí-pregunta sobre el acto",
+  "perfil": "P01",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gasté 71.3 en el súper",
+    "op": "gasto",
+    "amount": 71.3,
+    "concepto": "/Súpe/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto dije que fue?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 71.3,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C009",
+  "familia": "C dictado-sí-corrección-pregunta",
+  "perfil": "P01",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "pagué 9.5 de almuerzo",
+    "op": "gasto",
+    "amount": 9.5,
+    "concepto": "/Almu/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "correccion",
+    "q": "no, fueron 14.5",
+    "to": 14.5,
+    "concepto": "/Almu/i"
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto llevo en almuerzos este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 52.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C010",
+  "familia": "C dictado-sí-corrección-pregunta",
+  "perfil": "P01",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "hoy eché 11.5 de gasolina",
+    "op": "gasto",
+    "amount": 11.5,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "correccion",
+    "q": "no, fueron 16.5",
+    "to": 16.5,
+    "concepto": "/Gaso/i"
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto llevo en gasolina este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 115,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C011",
+  "familia": "C dictado-sí-corrección-pregunta",
+  "perfil": "P01",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "pagué 8.75 de almuerzo",
+    "op": "gasto",
+    "amount": 8.75,
+    "concepto": "/Almu/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "correccion",
+    "q": "no, fueron 13.75",
+    "to": 13.75,
+    "concepto": "/Almu/i"
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto llevo en almuerzos este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 51.75,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C012",
+  "familia": "C dictado-sí-corrección-pregunta",
+  "perfil": "P01",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "hoy eché 15.25 de gasolina",
+    "op": "gasto",
+    "amount": 15.25,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "correccion",
+    "q": "me equivoqué, eran 20.25",
+    "to": 20.25,
+    "concepto": "/Gaso/i"
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto llevo en gasolina este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 118.75,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C013",
+  "familia": "D pregunta-seguimiento elíptico",
+  "perfil": "P01",
+  "turnos": [
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto gasté en gasolina en noviembre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 111,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿y en octubre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 123.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿y en septiembre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 125,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C014",
+  "familia": "D pregunta-seguimiento elíptico",
+  "perfil": "P01",
+  "turnos": [
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto gasté en almuerzos en octubre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 38,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿y en octubre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 38,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿y en septiembre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 47.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C015",
+  "familia": "D pregunta-seguimiento elíptico",
+  "perfil": "P01",
+  "turnos": [
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto gasté en súper en noviembre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 310,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿y en octubre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 248,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿y en septiembre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 248,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C016",
+  "familia": "E pregunta partida",
+  "perfil": "P01",
+  "turnos": [
+   {
+    "tipo": "fragmento",
+    "q": "cuánto gasté en"
+   },
+   {
+    "tipo": "pregunta",
+    "q": "gasolina en noviembre",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 111,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C017",
+  "familia": "E pregunta partida",
+  "perfil": "P01",
+  "turnos": [
+   {
+    "tipo": "fragmento",
+    "q": "y lo de la renta"
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuánto pagué en octubre",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 900,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C018",
+  "familia": "E pregunta partida",
+  "perfil": "P01",
+  "turnos": [
+   {
+    "tipo": "fragmento",
+    "q": "lo del súper"
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuánto fue en septiembre",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 248,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C019",
+  "familia": "F dictado-sí-total del mes",
+  "perfil": "P01",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "pagué 8.75 de almuerzo",
+    "op": "gasto",
+    "amount": 8.75,
+    "concepto": "/Almu/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto llevo gastado este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1376.25,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C020",
+  "familia": "F dictado-sí-total del mes",
+  "perfil": "P01",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "hoy eché 15.25 de gasolina",
+    "op": "gasto",
+    "amount": 15.25,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto llevo gastado este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1382.75,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C021",
+  "familia": "F dictado-sí-total del mes",
+  "perfil": "P01",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "pagué 12 de almuerzo",
+    "op": "gasto",
+    "amount": 12,
+    "concepto": "/Almu/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto llevo gastado este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1379.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C022",
+  "familia": "G dictado de ingreso-sí-ingreso del mes",
+  "perfil": "P01",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "me pagó la app 395",
+    "op": "ingreso",
+    "amount": 395,
+    "concepto": "/app|pago/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto me ha entrado este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1645,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C023",
+  "familia": "G dictado de ingreso-sí-ingreso del mes",
+  "perfil": "P01",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "me pagó la app 410",
+    "op": "ingreso",
+    "amount": 410,
+    "concepto": "/app|pago/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto me ha entrado este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1660,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C024",
+  "familia": "H devolución de la mitad de la renta (fallo 10)",
+  "perfil": "P01",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "Iván me pasó 450 de su mitad de la renta",
+    "op": "devolucion-renta",
+    "amount": 450,
+    "concepto": "/renta|rent/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto pagué de renta este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 450,
+        "cur": "USD"
+       }
+      ],
+      [
+       {
+        "amt": 900,
+        "cur": "USD"
+       }
+      ]
+     ],
+     "nota": "fallo 10 con la precisión de las 17:33: atada se lee neta (450), suelta se lee bruta (900); la naturaleza se juzga en el dictado"
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto me ha entrado este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1250,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C025",
+  "familia": "I préstamo dado-sí-me debe",
+  "perfil": "P01",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "le presté 50 a Iván",
+    "op": "prestamo",
+    "amount": 50,
+    "concepto": "/iv[aá]n/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto me debe Iván?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 50,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C026",
+  "familia": "I préstamo dado-sí-me debe",
+  "perfil": "P01",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "le presté 60 a Iván",
+    "op": "prestamo",
+    "amount": 60,
+    "concepto": "/iv[aá]n/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto me debe Iván?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 60,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C027",
+  "familia": "J cuota dictada-sí-gasto y lo que queda (ley 9, fallo 12)",
+  "perfil": "P01",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "pagué la cuota de la moto, 120",
+    "op": "cuota",
+    "amount": 120,
+    "concepto": "/moto|cuota|cr[eé]dito|loan/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto llevo gastado este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1367.5,
+        "cur": "USD"
+       }
+      ]
+     ],
+     "avisos": [
+      "cuota"
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto me queda este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": -237.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C028",
+  "familia": "K ley de edad (35 minutos)",
+  "perfil": "P01",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gasté 48 en el súper",
+    "op": "gasto",
+    "amount": 48,
+    "concepto": "/Súpe/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto fue eso?",
+    "clave": {
+     "t": "edad"
+    },
+    "minutos": 35
+   }
+  ]
+ },
+ {
+  "id": "C029",
+  "familia": "L dictado-no-pregunta del libro",
+  "perfil": "P01",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gasté 16.5 en gasolina",
+    "op": "gasto",
+    "amount": 16.5,
+    "concepto": "/Gaso/i",
+    "tocar": false
+   },
+   {
+    "tipo": "no",
+    "q": "no"
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto he gastado en gasolina en diciembre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 98.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C030",
+  "familia": "L dictado-no-pregunta del libro",
+  "perfil": "P01",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gasté 71.3 en el súper",
+    "op": "gasto",
+    "amount": 71.3,
+    "concepto": "/Súpe/i",
+    "tocar": false
+   },
+   {
+    "tipo": "no",
+    "q": "no"
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto llevo en súper este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 186,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C031",
+  "familia": "M lo que queda con cuota pendiente (fallo 12)",
+  "perfil": "P01",
+  "turnos": [
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto me queda este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": -237.5,
+        "cur": "USD"
+       }
+      ]
+     ],
+     "avisos": [
+      "cuota-pendiente"
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿y cuánto gasté?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1367.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C032",
+  "familia": "A dictado-sí-pregunta del libro",
+  "perfil": "P02",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gaste 13 en gasolina",
+    "op": "gasto",
+    "amount": 13,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "si",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto he gastado en gasolina en diciembre",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 111.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C033",
+  "familia": "A dictado-sí-pregunta del libro",
+  "perfil": "P02",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gaste 71.3 en el super",
+    "op": "gasto",
+    "amount": 71.3,
+    "concepto": "/Súpe/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "si",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto llevo en super este mes",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 257.3,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C034",
+  "familia": "A dictado-sí-pregunta del libro",
+  "perfil": "P02",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gaste 13 en gasolina",
+    "op": "gasto",
+    "amount": 13,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "si",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto he gastado en gasolina en diciembre",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 111.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C035",
+  "familia": "A dictado-sí-pregunta del libro",
+  "perfil": "P02",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gaste 48 en el super",
+    "op": "gasto",
+    "amount": 48,
+    "concepto": "/Súpe/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "si",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto llevo en super este mes",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 234,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C036",
+  "familia": "B dictado-sí-pregunta sobre el acto",
+  "perfil": "P02",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "pague 12 de almuerzo",
+    "op": "gasto",
+    "amount": 12,
+    "concepto": "/Almu/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "si",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto fue eso",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 12,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C037",
+  "familia": "B dictado-sí-pregunta sobre el acto",
+  "perfil": "P02",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "hoy eche 18 de gasolina",
+    "op": "gasto",
+    "amount": 18,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "si",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto dije q fue",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 18,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C038",
+  "familia": "B dictado-sí-pregunta sobre el acto",
+  "perfil": "P02",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "pague 9.5 de almuerzo",
+    "op": "gasto",
+    "amount": 9.5,
+    "concepto": "/Almu/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "si",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto dije q fue",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 9.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C039",
+  "familia": "B dictado-sí-pregunta sobre el acto",
+  "perfil": "P02",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "hoy eche 14 de gasolina",
+    "op": "gasto",
+    "amount": 14,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "si",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto dije q fue",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 14,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C040",
+  "familia": "C dictado-sí-corrección-pregunta",
+  "perfil": "P02",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gaste 48 en el super",
+    "op": "gasto",
+    "amount": 48,
+    "concepto": "/Súpe/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "si",
+    "si": true
+   },
+   {
+    "tipo": "correccion",
+    "q": "me equivoque, eran 53",
+    "to": 53,
+    "concepto": "/Súpe/i"
+   },
+   {
+    "tipo": "si",
+    "q": "si",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto llevo en super este mes",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 239,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C041",
+  "familia": "C dictado-sí-corrección-pregunta",
+  "perfil": "P02",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gaste 16.5 en gasolina",
+    "op": "gasto",
+    "amount": 16.5,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "si",
+    "si": true
+   },
+   {
+    "tipo": "correccion",
+    "q": "no, fueron 21.5",
+    "to": 21.5,
+    "concepto": "/Gaso/i"
+   },
+   {
+    "tipo": "si",
+    "q": "si",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto he gastado en gasolina en diciembre",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 120,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C042",
+  "familia": "C dictado-sí-corrección-pregunta",
+  "perfil": "P02",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gaste 55 en el super",
+    "op": "gasto",
+    "amount": 55,
+    "concepto": "/Súpe/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "si",
+    "si": true
+   },
+   {
+    "tipo": "correccion",
+    "q": "me equivoque, eran 60",
+    "to": 60,
+    "concepto": "/Súpe/i"
+   },
+   {
+    "tipo": "si",
+    "q": "si",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto llevo en super este mes",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 246,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C043",
+  "familia": "C dictado-sí-corrección-pregunta",
+  "perfil": "P02",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gaste 16.5 en gasolina",
+    "op": "gasto",
+    "amount": 16.5,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "si",
+    "si": true
+   },
+   {
+    "tipo": "correccion",
+    "q": "corrige eso, fueron 21.5",
+    "to": 21.5,
+    "concepto": "/Gaso/i"
+   },
+   {
+    "tipo": "si",
+    "q": "si",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto he gastado en gasolina en diciembre",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 120,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C044",
+  "familia": "D pregunta-seguimiento elíptico",
+  "perfil": "P02",
+  "turnos": [
+   {
+    "tipo": "pregunta",
+    "q": "cuanto gaste en gasolina en noviembre",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 111,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "y en octubre",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 123.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "y en septiembre",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 125,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C045",
+  "familia": "D pregunta-seguimiento elíptico",
+  "perfil": "P02",
+  "turnos": [
+   {
+    "tipo": "pregunta",
+    "q": "cuanto gaste en almuerzos en octubre",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 38,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "y en octubre",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 38,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "y en septiembre",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 47.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C046",
+  "familia": "D pregunta-seguimiento elíptico",
+  "perfil": "P02",
+  "turnos": [
+   {
+    "tipo": "pregunta",
+    "q": "cuanto gaste en super en noviembre",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 310,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "y en octubre",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 248,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "y en septiembre",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 248,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C047",
+  "familia": "E pregunta partida",
+  "perfil": "P02",
+  "turnos": [
+   {
+    "tipo": "fragmento",
+    "q": "cuanto gaste en"
+   },
+   {
+    "tipo": "pregunta",
+    "q": "gasolina en noviembre",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 111,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C048",
+  "familia": "E pregunta partida",
+  "perfil": "P02",
+  "turnos": [
+   {
+    "tipo": "fragmento",
+    "q": "y lo de la renta"
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto pague en octubre",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 900,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C049",
+  "familia": "E pregunta partida",
+  "perfil": "P02",
+  "turnos": [
+   {
+    "tipo": "fragmento",
+    "q": "lo del super"
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto fue en septiembre",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 248,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C050",
+  "familia": "F dictado-sí-total del mes",
+  "perfil": "P02",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gaste 55 en el super",
+    "op": "gasto",
+    "amount": 55,
+    "concepto": "/Súpe/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "si",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto llevo gastado este mes",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1422.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C051",
+  "familia": "F dictado-sí-total del mes",
+  "perfil": "P02",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gaste 16.5 en gasolina",
+    "op": "gasto",
+    "amount": 16.5,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "si",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto llevo gastado este mes",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1384,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C052",
+  "familia": "F dictado-sí-total del mes",
+  "perfil": "P02",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gaste 71.3 en el super",
+    "op": "gasto",
+    "amount": 71.3,
+    "concepto": "/Súpe/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "si",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto llevo gastado este mes",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1438.8,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C053",
+  "familia": "G dictado de ingreso-sí-ingreso del mes",
+  "perfil": "P02",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "me pago la app 437.5",
+    "op": "ingreso",
+    "amount": 437.5,
+    "concepto": "/app|pago/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "si",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto me ha entrado este mes",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1687.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C054",
+  "familia": "G dictado de ingreso-sí-ingreso del mes",
+  "perfil": "P02",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "me pago la app 395",
+    "op": "ingreso",
+    "amount": 395,
+    "concepto": "/app|pago/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "si",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto me ha entrado este mes",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1645,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C055",
+  "familia": "H devolución de la mitad de la renta (fallo 10)",
+  "perfil": "P02",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "ivan me paso 450 de su mitad de la renta",
+    "op": "devolucion-renta",
+    "amount": 450,
+    "concepto": "/renta|rent/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "si",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto pague de renta este mes",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 450,
+        "cur": "USD"
+       }
+      ],
+      [
+       {
+        "amt": 900,
+        "cur": "USD"
+       }
+      ]
+     ],
+     "nota": "fallo 10 con la precisión de las 17:33: atada se lee neta (450), suelta se lee bruta (900); la naturaleza se juzga en el dictado"
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto me ha entrado este mes",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1250,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C056",
+  "familia": "I préstamo dado-sí-me debe",
+  "perfil": "P02",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "le preste 50 a ivan",
+    "op": "prestamo",
+    "amount": 50,
+    "concepto": "/iv[aá]n/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "si",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto me debe ivan",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 50,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C057",
+  "familia": "I préstamo dado-sí-me debe",
+  "perfil": "P02",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "le preste 75 a ivan",
+    "op": "prestamo",
+    "amount": 75,
+    "concepto": "/iv[aá]n/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "si",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto me debe ivan",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 75,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C058",
+  "familia": "J cuota dictada-sí-gasto y lo que queda (ley 9, fallo 12)",
+  "perfil": "P02",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "pague la cuota de la moto, 120",
+    "op": "cuota",
+    "amount": 120,
+    "concepto": "/moto|cuota|cr[eé]dito|loan/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "si",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto llevo gastado este mes",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1367.5,
+        "cur": "USD"
+       }
+      ]
+     ],
+     "avisos": [
+      "cuota"
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto me queda este mes",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": -237.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C059",
+  "familia": "K ley de edad (35 minutos)",
+  "perfil": "P02",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "hoy eche 14 de gasolina",
+    "op": "gasto",
+    "amount": 14,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "si",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto fue eso",
+    "clave": {
+     "t": "edad"
+    },
+    "minutos": 35
+   }
+  ]
+ },
+ {
+  "id": "C060",
+  "familia": "L dictado-no-pregunta del libro",
+  "perfil": "P02",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "pague 12 de almuerzo",
+    "op": "gasto",
+    "amount": 12,
+    "concepto": "/Almu/i",
+    "tocar": false
+   },
+   {
+    "tipo": "no",
+    "q": "no"
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto llevo en almuerzos este mes",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 38,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C061",
+  "familia": "L dictado-no-pregunta del libro",
+  "perfil": "P02",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "hoy eche 11.5 de gasolina",
+    "op": "gasto",
+    "amount": 11.5,
+    "concepto": "/Gaso/i",
+    "tocar": false
+   },
+   {
+    "tipo": "no",
+    "q": "no"
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto llevo en gasolina este mes",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 98.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C062",
+  "familia": "M lo que queda con cuota pendiente (fallo 12)",
+  "perfil": "P02",
+  "turnos": [
+   {
+    "tipo": "pregunta",
+    "q": "cuanto me queda este mes",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": -237.5,
+        "cur": "USD"
+       }
+      ]
+     ],
+     "avisos": [
+      "cuota-pendiente"
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "y cuanto gaste",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1367.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C063",
+  "familia": "A dictado-sí-pregunta del libro",
+  "perfil": "P03",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "paid 9.5 for lunch",
+    "op": "gasto",
+    "amount": 9.5,
+    "concepto": "/Almu/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "yes",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "how much on lunch this month?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 47.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C064",
+  "familia": "A dictado-sí-pregunta del libro",
+  "perfil": "P03",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "I spent 11.5 on gas today",
+    "op": "gasto",
+    "amount": 11.5,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "yes",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "how much have I spent on gas this month?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 110,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C065",
+  "familia": "A dictado-sí-pregunta del libro",
+  "perfil": "P03",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "paid 8.75 for lunch",
+    "op": "gasto",
+    "amount": 8.75,
+    "concepto": "/Almu/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "yes",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "how much on lunch this month?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 46.75,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C066",
+  "familia": "A dictado-sí-pregunta del libro",
+  "perfil": "P03",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "I spent 15.25 on gas today",
+    "op": "gasto",
+    "amount": 15.25,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "yes",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "how much have I spent on gas this month?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 113.75,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C067",
+  "familia": "B dictado-sí-pregunta sobre el acto",
+  "perfil": "P03",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "I spent 71.3 at the grocery store",
+    "op": "gasto",
+    "amount": 71.3,
+    "concepto": "/Súpe/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "yes",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "how much was that?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 71.3,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C068",
+  "familia": "B dictado-sí-pregunta sobre el acto",
+  "perfil": "P03",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "spent 13 on gasoline",
+    "op": "gasto",
+    "amount": 13,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "yes",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "how much was that?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 13,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C069",
+  "familia": "B dictado-sí-pregunta sobre el acto",
+  "perfil": "P03",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "I spent 48 at the grocery store",
+    "op": "gasto",
+    "amount": 48,
+    "concepto": "/Súpe/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "yes",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "how much was that?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 48,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C070",
+  "familia": "B dictado-sí-pregunta sobre el acto",
+  "perfil": "P03",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "spent 13 on gasoline",
+    "op": "gasto",
+    "amount": 13,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "yes",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "how much was that?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 13,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C071",
+  "familia": "C dictado-sí-corrección-pregunta",
+  "perfil": "P03",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "I spent 14 on gas today",
+    "op": "gasto",
+    "amount": 14,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "yes",
+    "si": true
+   },
+   {
+    "tipo": "correccion",
+    "q": "no, it was 19",
+    "to": 19,
+    "concepto": "/Gaso/i"
+   },
+   {
+    "tipo": "si",
+    "q": "yes",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "how much have I spent on gas this month?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 117.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C072",
+  "familia": "C dictado-sí-corrección-pregunta",
+  "perfil": "P03",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "paid 12 for lunch",
+    "op": "gasto",
+    "amount": 12,
+    "concepto": "/Almu/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "yes",
+    "si": true
+   },
+   {
+    "tipo": "correccion",
+    "q": "sorry, it was 17",
+    "to": 17,
+    "concepto": "/Almu/i"
+   },
+   {
+    "tipo": "si",
+    "q": "yes",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "how much on lunch this month?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 55,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C073",
+  "familia": "C dictado-sí-corrección-pregunta",
+  "perfil": "P03",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "I spent 18 on gas today",
+    "op": "gasto",
+    "amount": 18,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "yes",
+    "si": true
+   },
+   {
+    "tipo": "correccion",
+    "q": "no, it was 23",
+    "to": 23,
+    "concepto": "/Gaso/i"
+   },
+   {
+    "tipo": "si",
+    "q": "yes",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "how much have I spent on gas this month?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 121.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C074",
+  "familia": "C dictado-sí-corrección-pregunta",
+  "perfil": "P03",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "paid 9.5 for lunch",
+    "op": "gasto",
+    "amount": 9.5,
+    "concepto": "/Almu/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "yes",
+    "si": true
+   },
+   {
+    "tipo": "correccion",
+    "q": "sorry, it was 14.5",
+    "to": 14.5,
+    "concepto": "/Almu/i"
+   },
+   {
+    "tipo": "si",
+    "q": "yes",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "how much on lunch this month?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 52.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C075",
+  "familia": "D pregunta-seguimiento elíptico",
+  "perfil": "P03",
+  "turnos": [
+   {
+    "tipo": "pregunta",
+    "q": "how much did I spend on gas in november?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 111,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "and in october?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 123.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "what about september?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 125,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C076",
+  "familia": "D pregunta-seguimiento elíptico",
+  "perfil": "P03",
+  "turnos": [
+   {
+    "tipo": "pregunta",
+    "q": "how much did I spend on lunch in october?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 38,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "and in october?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 38,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "what about september?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 47.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C077",
+  "familia": "D pregunta-seguimiento elíptico",
+  "perfil": "P03",
+  "turnos": [
+   {
+    "tipo": "pregunta",
+    "q": "how much did I spend on groceries in november?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 310,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "and in october?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 248,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "what about september?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 248,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C078",
+  "familia": "E pregunta partida",
+  "perfil": "P03",
+  "turnos": [
+   {
+    "tipo": "fragmento",
+    "q": "how much did i spend on"
+   },
+   {
+    "tipo": "pregunta",
+    "q": "gas in november",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 111,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C079",
+  "familia": "E pregunta partida",
+  "perfil": "P03",
+  "turnos": [
+   {
+    "tipo": "fragmento",
+    "q": "and the rent"
+   },
+   {
+    "tipo": "pregunta",
+    "q": "how much did i pay in october",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 900,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C080",
+  "familia": "E pregunta partida",
+  "perfil": "P03",
+  "turnos": [
+   {
+    "tipo": "fragmento",
+    "q": "the groceries"
+   },
+   {
+    "tipo": "pregunta",
+    "q": "how much in september",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 248,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C081",
+  "familia": "F dictado-sí-total del mes",
+  "perfil": "P03",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "I spent 18 on gas today",
+    "op": "gasto",
+    "amount": 18,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "yes",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "how much have I spent this month?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1385.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C082",
+  "familia": "F dictado-sí-total del mes",
+  "perfil": "P03",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "paid 9.5 for lunch",
+    "op": "gasto",
+    "amount": 9.5,
+    "concepto": "/Almu/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "yes",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "how much have I spent this month?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1377,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C083",
+  "familia": "F dictado-sí-total del mes",
+  "perfil": "P03",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "I spent 14 on gas today",
+    "op": "gasto",
+    "amount": 14,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "yes",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "how much have I spent this month?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1381.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C084",
+  "familia": "G dictado de ingreso-sí-ingreso del mes",
+  "perfil": "P03",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "the app paid me 402",
+    "op": "ingreso",
+    "amount": 402,
+    "concepto": "/app|pago/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "yes",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "how much has come in this month?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1652,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C085",
+  "familia": "G dictado de ingreso-sí-ingreso del mes",
+  "perfil": "P03",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "the app paid me 437.5",
+    "op": "ingreso",
+    "amount": 437.5,
+    "concepto": "/app|pago/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "yes",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "how much has come in this month?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1687.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C086",
+  "familia": "H devolución de la mitad de la renta (fallo 10)",
+  "perfil": "P03",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "Ivan paid me back 450 for his half of the rent",
+    "op": "devolucion-renta",
+    "amount": 450,
+    "concepto": "/renta|rent/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "yes",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "how much did I pay in rent this month?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 450,
+        "cur": "USD"
+       }
+      ],
+      [
+       {
+        "amt": 900,
+        "cur": "USD"
+       }
+      ]
+     ],
+     "nota": "fallo 10 con la precisión de las 17:33: atada se lee neta (450), suelta se lee bruta (900); la naturaleza se juzga en el dictado"
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "how much has come in this month?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1250,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C087",
+  "familia": "I préstamo dado-sí-me debe",
+  "perfil": "P03",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "I lent Ivan 80",
+    "op": "prestamo",
+    "amount": 80,
+    "concepto": "/iv[aá]n/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "yes",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "how much does Ivan owe me?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 80,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C088",
+  "familia": "I préstamo dado-sí-me debe",
+  "perfil": "P03",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "I lent Ivan 60",
+    "op": "prestamo",
+    "amount": 60,
+    "concepto": "/iv[aá]n/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "yes",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "how much does Ivan owe me?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 60,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C089",
+  "familia": "J cuota dictada-sí-gasto y lo que queda (ley 9, fallo 12)",
+  "perfil": "P03",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "paid the motorcycle loan installment, 120",
+    "op": "cuota",
+    "amount": 120,
+    "concepto": "/moto|cuota|cr[eé]dito|loan/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "yes",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "how much have I spent this month?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1367.5,
+        "cur": "USD"
+       }
+      ]
+     ],
+     "avisos": [
+      "cuota"
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "how much do I have left this month?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": -237.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C090",
+  "familia": "K ley de edad (35 minutos)",
+  "perfil": "P03",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "spent 13 on gasoline",
+    "op": "gasto",
+    "amount": 13,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "yes",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "how much was that?",
+    "clave": {
+     "t": "edad"
+    },
+    "minutos": 35
+   }
+  ]
+ },
+ {
+  "id": "C091",
+  "familia": "L dictado-no-pregunta del libro",
+  "perfil": "P03",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "I spent 71.3 at the grocery store",
+    "op": "gasto",
+    "amount": 71.3,
+    "concepto": "/Súpe/i",
+    "tocar": false
+   },
+   {
+    "tipo": "no",
+    "q": "no"
+   },
+   {
+    "tipo": "pregunta",
+    "q": "how much on groceries this month?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 186,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C092",
+  "familia": "L dictado-no-pregunta del libro",
+  "perfil": "P03",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "spent 16.5 on gasoline",
+    "op": "gasto",
+    "amount": 16.5,
+    "concepto": "/Gaso/i",
+    "tocar": false
+   },
+   {
+    "tipo": "no",
+    "q": "no"
+   },
+   {
+    "tipo": "pregunta",
+    "q": "gas spending in december?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 98.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C093",
+  "familia": "M lo que queda con cuota pendiente (fallo 12)",
+  "perfil": "P03",
+  "turnos": [
+   {
+    "tipo": "pregunta",
+    "q": "how much do I have left this month?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": -237.5,
+        "cur": "USD"
+       }
+      ]
+     ],
+     "avisos": [
+      "cuota-pendiente"
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "and how much did I spend?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1367.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C094",
+  "familia": "A dictado-sí-pregunta del libro",
+  "perfil": "P04",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gasté 48 en groceries",
+    "op": "gasto",
+    "amount": 48,
+    "concepto": "/Súpe/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "yes",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto en el super this month",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 234,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C095",
+  "familia": "A dictado-sí-pregunta del libro",
+  "perfil": "P04",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gasté 16.5 en gas",
+    "op": "gasto",
+    "amount": 16.5,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "yes",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto en gas en december",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 115,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C096",
+  "familia": "A dictado-sí-pregunta del libro",
+  "perfil": "P04",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gasté 55 en groceries",
+    "op": "gasto",
+    "amount": 55,
+    "concepto": "/Súpe/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "yes",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto en el super this month",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 241,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C097",
+  "familia": "A dictado-sí-pregunta del libro",
+  "perfil": "P04",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gasté 16.5 en gas",
+    "op": "gasto",
+    "amount": 16.5,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "yes",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto en gas en december",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 115,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C098",
+  "familia": "B dictado-sí-pregunta sobre el acto",
+  "perfil": "P04",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "hoy eché 11.5 de gas a la moto",
+    "op": "gasto",
+    "amount": 11.5,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "yes",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "how much fue eso?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 11.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C099",
+  "familia": "B dictado-sí-pregunta sobre el acto",
+  "perfil": "P04",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "pagué 8.75 de lunch",
+    "op": "gasto",
+    "amount": 8.75,
+    "concepto": "/Almu/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "yes",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "how much fue eso?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 8.75,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C100",
+  "familia": "B dictado-sí-pregunta sobre el acto",
+  "perfil": "P04",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "hoy eché 15.25 de gas a la moto",
+    "op": "gasto",
+    "amount": 15.25,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "yes",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "how much fue eso?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 15.25,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C101",
+  "familia": "B dictado-sí-pregunta sobre el acto",
+  "perfil": "P04",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "pagué 12 de lunch",
+    "op": "gasto",
+    "amount": 12,
+    "concepto": "/Almu/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "yes",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "how much fue eso?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 12,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C102",
+  "familia": "C dictado-sí-corrección-pregunta",
+  "perfil": "P04",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gasté 13 en gas",
+    "op": "gasto",
+    "amount": 13,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "yes",
+    "si": true
+   },
+   {
+    "tipo": "correccion",
+    "q": "no, eran 18 actually",
+    "to": 18,
+    "concepto": "/Gaso/i"
+   },
+   {
+    "tipo": "si",
+    "q": "yes",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto en gas en december",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 116.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C103",
+  "familia": "C dictado-sí-corrección-pregunta",
+  "perfil": "P04",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gasté 71.3 en groceries",
+    "op": "gasto",
+    "amount": 71.3,
+    "concepto": "/Súpe/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "yes",
+    "si": true
+   },
+   {
+    "tipo": "correccion",
+    "q": "no, eran 76.3 actually",
+    "to": 76.3,
+    "concepto": "/Súpe/i"
+   },
+   {
+    "tipo": "si",
+    "q": "yes",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto en el super this month",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 262.3,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C104",
+  "familia": "C dictado-sí-corrección-pregunta",
+  "perfil": "P04",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gasté 13 en gas",
+    "op": "gasto",
+    "amount": 13,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "yes",
+    "si": true
+   },
+   {
+    "tipo": "correccion",
+    "q": "no, eran 18 actually",
+    "to": 18,
+    "concepto": "/Gaso/i"
+   },
+   {
+    "tipo": "si",
+    "q": "yes",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto en gas en december",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 116.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C105",
+  "familia": "C dictado-sí-corrección-pregunta",
+  "perfil": "P04",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gasté 48 en groceries",
+    "op": "gasto",
+    "amount": 48,
+    "concepto": "/Súpe/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "yes",
+    "si": true
+   },
+   {
+    "tipo": "correccion",
+    "q": "no, eran 53 actually",
+    "to": 53,
+    "concepto": "/Súpe/i"
+   },
+   {
+    "tipo": "si",
+    "q": "yes",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto en el super this month",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 239,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C106",
+  "familia": "D pregunta-seguimiento elíptico",
+  "perfil": "P04",
+  "turnos": [
+   {
+    "tipo": "pregunta",
+    "q": "cuanto spent en gas en november?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 111,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "y in october?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 123.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "and septiembre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 125,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C107",
+  "familia": "D pregunta-seguimiento elíptico",
+  "perfil": "P04",
+  "turnos": [
+   {
+    "tipo": "pregunta",
+    "q": "cuanto spent en lunch in october?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 38,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "y in october?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 38,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "and septiembre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 47.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C108",
+  "familia": "D pregunta-seguimiento elíptico",
+  "perfil": "P04",
+  "turnos": [
+   {
+    "tipo": "pregunta",
+    "q": "cuanto en el super in november?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 310,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "y in october?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 248,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "and septiembre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 248,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C109",
+  "familia": "E pregunta partida",
+  "perfil": "P04",
+  "turnos": [
+   {
+    "tipo": "fragmento",
+    "q": "cuanto spent en"
+   },
+   {
+    "tipo": "pregunta",
+    "q": "gas en november",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 111,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C110",
+  "familia": "E pregunta partida",
+  "perfil": "P04",
+  "turnos": [
+   {
+    "tipo": "fragmento",
+    "q": "y lo del rent"
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto pagué in october",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 900,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C111",
+  "familia": "E pregunta partida",
+  "perfil": "P04",
+  "turnos": [
+   {
+    "tipo": "fragmento",
+    "q": "lo del grocery"
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto fue in september",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 248,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C112",
+  "familia": "F dictado-sí-total del mes",
+  "perfil": "P04",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gasté 13 en gas",
+    "op": "gasto",
+    "amount": 13,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "yes",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto llevo spent este mes",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1380.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C113",
+  "familia": "F dictado-sí-total del mes",
+  "perfil": "P04",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gasté 48 en groceries",
+    "op": "gasto",
+    "amount": 48,
+    "concepto": "/Súpe/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "yes",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto llevo spent este mes",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1415.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C114",
+  "familia": "F dictado-sí-total del mes",
+  "perfil": "P04",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gasté 13 en gas",
+    "op": "gasto",
+    "amount": 13,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "yes",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto llevo spent este mes",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1380.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C115",
+  "familia": "G dictado de ingreso-sí-ingreso del mes",
+  "perfil": "P04",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "me cayó el pago de la app, 410",
+    "op": "ingreso",
+    "amount": 410,
+    "concepto": "/app|pago/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "yes",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto me ha entrado this month?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1660,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C116",
+  "familia": "G dictado de ingreso-sí-ingreso del mes",
+  "perfil": "P04",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "me cayó el pago de la app, 402",
+    "op": "ingreso",
+    "amount": 402,
+    "concepto": "/app|pago/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "yes",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto me ha entrado this month?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1652,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C117",
+  "familia": "H devolución de la mitad de la renta (fallo 10)",
+  "perfil": "P04",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "Iván me pasó 450 de su half del rent",
+    "op": "devolucion-renta",
+    "amount": 450,
+    "concepto": "/renta|rent/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "yes",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto pagué de rent este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 450,
+        "cur": "USD"
+       }
+      ],
+      [
+       {
+        "amt": 900,
+        "cur": "USD"
+       }
+      ]
+     ],
+     "nota": "fallo 10 con la precisión de las 17:33: atada se lee neta (450), suelta se lee bruta (900); la naturaleza se juzga en el dictado"
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto me ha entrado this month?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1250,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C118",
+  "familia": "I préstamo dado-sí-me debe",
+  "perfil": "P04",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "le presté 50 a Iván, he'll pay me back",
+    "op": "prestamo",
+    "amount": 50,
+    "concepto": "/iv[aá]n/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "yes",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto me owes Iván?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 50,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C119",
+  "familia": "I préstamo dado-sí-me debe",
+  "perfil": "P04",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "le presté 75 a Iván, he'll pay me back",
+    "op": "prestamo",
+    "amount": 75,
+    "concepto": "/iv[aá]n/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "yes",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto me owes Iván?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 75,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C120",
+  "familia": "J cuota dictada-sí-gasto y lo que queda (ley 9, fallo 12)",
+  "perfil": "P04",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "pagué la cuota de la moto, 120 bucks",
+    "op": "cuota",
+    "amount": 120,
+    "concepto": "/moto|cuota|cr[eé]dito|loan/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "yes",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto llevo spent este mes",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1367.5,
+        "cur": "USD"
+       }
+      ]
+     ],
+     "avisos": [
+      "cuota"
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto me queda this month?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": -237.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C121",
+  "familia": "K ley de edad (35 minutos)",
+  "perfil": "P04",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "pagué 9.5 de lunch",
+    "op": "gasto",
+    "amount": 9.5,
+    "concepto": "/Almu/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "yes",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "how much fue eso?",
+    "clave": {
+     "t": "edad"
+    },
+    "minutos": 35
+   }
+  ]
+ },
+ {
+  "id": "C122",
+  "familia": "L dictado-no-pregunta del libro",
+  "perfil": "P04",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "hoy eché 11.5 de gas a la moto",
+    "op": "gasto",
+    "amount": 11.5,
+    "concepto": "/Gaso/i",
+    "tocar": false
+   },
+   {
+    "tipo": "no",
+    "q": "no"
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto llevo en gasolina this month?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 98.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C123",
+  "familia": "L dictado-no-pregunta del libro",
+  "perfil": "P04",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "pagué 12 de lunch",
+    "op": "gasto",
+    "amount": 12,
+    "concepto": "/Almu/i",
+    "tocar": false
+   },
+   {
+    "tipo": "no",
+    "q": "no"
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto llevo en lunch este mes",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 38,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C124",
+  "familia": "M lo que queda con cuota pendiente (fallo 12)",
+  "perfil": "P04",
+  "turnos": [
+   {
+    "tipo": "pregunta",
+    "q": "cuanto me queda this month?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": -237.5,
+        "cur": "USD"
+       }
+      ]
+     ],
+     "avisos": [
+      "cuota-pendiente"
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "y cuanto spent?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1367.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C125",
+  "familia": "A dictado-sí-pregunta del libro",
+  "perfil": "P05",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "hoy eché 14 de gasolina",
+    "op": "gasto",
+    "amount": 14,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí, confirmo",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto llevo en gasolina este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 112.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C126",
+  "familia": "A dictado-sí-pregunta del libro",
+  "perfil": "P05",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "pagué 12 de almuerzo",
+    "op": "gasto",
+    "amount": 12,
+    "concepto": "/Almu/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí, confirmo",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto llevo en almuerzos este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 50,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C127",
+  "familia": "A dictado-sí-pregunta del libro",
+  "perfil": "P05",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "hoy eché 18 de gasolina",
+    "op": "gasto",
+    "amount": 18,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí, confirmo",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto llevo en gasolina este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 116.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C128",
+  "familia": "A dictado-sí-pregunta del libro",
+  "perfil": "P05",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "pagué 9.5 de almuerzo",
+    "op": "gasto",
+    "amount": 9.5,
+    "concepto": "/Almu/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí, confirmo",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto llevo en almuerzos este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 47.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C129",
+  "familia": "B dictado-sí-pregunta sobre el acto",
+  "perfil": "P05",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gasté 16.5 en gasolina",
+    "op": "gasto",
+    "amount": 16.5,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí, confirmo",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto dije que fue?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 16.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C130",
+  "familia": "B dictado-sí-pregunta sobre el acto",
+  "perfil": "P05",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gasté 55 en el súper",
+    "op": "gasto",
+    "amount": 55,
+    "concepto": "/Súpe/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí, confirmo",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿de cuánto era?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 55,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C131",
+  "familia": "B dictado-sí-pregunta sobre el acto",
+  "perfil": "P05",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gasté 16.5 en gasolina",
+    "op": "gasto",
+    "amount": 16.5,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí, confirmo",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto fue eso?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 16.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C132",
+  "familia": "B dictado-sí-pregunta sobre el acto",
+  "perfil": "P05",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gasté 71.3 en el súper",
+    "op": "gasto",
+    "amount": 71.3,
+    "concepto": "/Súpe/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí, confirmo",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto dije que fue?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 71.3,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C133",
+  "familia": "C dictado-sí-corrección-pregunta",
+  "perfil": "P05",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "pagué 9.5 de almuerzo",
+    "op": "gasto",
+    "amount": 9.5,
+    "concepto": "/Almu/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí, confirmo",
+    "si": true
+   },
+   {
+    "tipo": "correccion",
+    "q": "corrige eso, fueron 14.5",
+    "to": 14.5,
+    "concepto": "/Almu/i"
+   },
+   {
+    "tipo": "si",
+    "q": "sí, confirmo",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto llevo en almuerzos este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 52.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C134",
+  "familia": "C dictado-sí-corrección-pregunta",
+  "perfil": "P05",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "hoy eché 11.5 de gasolina",
+    "op": "gasto",
+    "amount": 11.5,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí, confirmo",
+    "si": true
+   },
+   {
+    "tipo": "correccion",
+    "q": "no, fueron 16.5",
+    "to": 16.5,
+    "concepto": "/Gaso/i"
+   },
+   {
+    "tipo": "si",
+    "q": "sí, confirmo",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto llevo en gasolina este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 115,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C135",
+  "familia": "C dictado-sí-corrección-pregunta",
+  "perfil": "P05",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "pagué 8.75 de almuerzo",
+    "op": "gasto",
+    "amount": 8.75,
+    "concepto": "/Almu/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí, confirmo",
+    "si": true
+   },
+   {
+    "tipo": "correccion",
+    "q": "me equivoqué, eran 13.75",
+    "to": 13.75,
+    "concepto": "/Almu/i"
+   },
+   {
+    "tipo": "si",
+    "q": "sí, confirmo",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto llevo en almuerzos este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 51.75,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C136",
+  "familia": "C dictado-sí-corrección-pregunta",
+  "perfil": "P05",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "hoy eché 15.25 de gasolina",
+    "op": "gasto",
+    "amount": 15.25,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí, confirmo",
+    "si": true
+   },
+   {
+    "tipo": "correccion",
+    "q": "corrige eso, fueron 20.25",
+    "to": 20.25,
+    "concepto": "/Gaso/i"
+   },
+   {
+    "tipo": "si",
+    "q": "sí, confirmo",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto llevo en gasolina este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 118.75,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C137",
+  "familia": "D pregunta-seguimiento elíptico",
+  "perfil": "P05",
+  "turnos": [
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto gasté en gasolina en noviembre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 111,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿y en octubre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 123.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿y en septiembre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 125,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C138",
+  "familia": "D pregunta-seguimiento elíptico",
+  "perfil": "P05",
+  "turnos": [
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto gasté en almuerzos en octubre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 38,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿y en octubre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 38,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿y en septiembre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 47.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C139",
+  "familia": "D pregunta-seguimiento elíptico",
+  "perfil": "P05",
+  "turnos": [
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto gasté en súper en noviembre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 310,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿y en octubre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 248,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿y en septiembre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 248,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C140",
+  "familia": "E pregunta partida",
+  "perfil": "P05",
+  "turnos": [
+   {
+    "tipo": "fragmento",
+    "q": "cuánto gasté en"
+   },
+   {
+    "tipo": "pregunta",
+    "q": "gasolina en noviembre",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 111,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C141",
+  "familia": "E pregunta partida",
+  "perfil": "P05",
+  "turnos": [
+   {
+    "tipo": "fragmento",
+    "q": "y lo de la renta"
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuánto pagué en octubre",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 900,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C142",
+  "familia": "E pregunta partida",
+  "perfil": "P05",
+  "turnos": [
+   {
+    "tipo": "fragmento",
+    "q": "lo del súper"
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuánto fue en septiembre",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 248,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C143",
+  "familia": "F dictado-sí-total del mes",
+  "perfil": "P05",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "pagué 8.75 de almuerzo",
+    "op": "gasto",
+    "amount": 8.75,
+    "concepto": "/Almu/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí, confirmo",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto llevo gastado este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1376.25,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C144",
+  "familia": "F dictado-sí-total del mes",
+  "perfil": "P05",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "hoy eché 15.25 de gasolina",
+    "op": "gasto",
+    "amount": 15.25,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí, confirmo",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto llevo gastado este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1382.75,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C145",
+  "familia": "F dictado-sí-total del mes",
+  "perfil": "P05",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "pagué 12 de almuerzo",
+    "op": "gasto",
+    "amount": 12,
+    "concepto": "/Almu/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí, confirmo",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto llevo gastado este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1379.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C146",
+  "familia": "G dictado de ingreso-sí-ingreso del mes",
+  "perfil": "P05",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "me pagó la app 395",
+    "op": "ingreso",
+    "amount": 395,
+    "concepto": "/app|pago/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí, confirmo",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto me ha entrado este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1645,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C147",
+  "familia": "G dictado de ingreso-sí-ingreso del mes",
+  "perfil": "P05",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "me pagó la app 410",
+    "op": "ingreso",
+    "amount": 410,
+    "concepto": "/app|pago/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí, confirmo",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto me ha entrado este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1660,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C148",
+  "familia": "H devolución de la mitad de la renta (fallo 10)",
+  "perfil": "P05",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "Iván me pasó 450 de su mitad de la renta",
+    "op": "devolucion-renta",
+    "amount": 450,
+    "concepto": "/renta|rent/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí, confirmo",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto pagué de renta este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 450,
+        "cur": "USD"
+       }
+      ],
+      [
+       {
+        "amt": 900,
+        "cur": "USD"
+       }
+      ]
+     ],
+     "nota": "fallo 10 con la precisión de las 17:33: atada se lee neta (450), suelta se lee bruta (900); la naturaleza se juzga en el dictado"
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto me ha entrado este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1250,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C149",
+  "familia": "I préstamo dado-sí-me debe",
+  "perfil": "P05",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "le presté 80 a Iván",
+    "op": "prestamo",
+    "amount": 80,
+    "concepto": "/iv[aá]n/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí, confirmo",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto me debe Iván?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 80,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C150",
+  "familia": "I préstamo dado-sí-me debe",
+  "perfil": "P05",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "le presté 60 a Iván",
+    "op": "prestamo",
+    "amount": 60,
+    "concepto": "/iv[aá]n/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí, confirmo",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto me debe Iván?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 60,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C151",
+  "familia": "J cuota dictada-sí-gasto y lo que queda (ley 9, fallo 12)",
+  "perfil": "P05",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "pagué la cuota de la moto, 120",
+    "op": "cuota",
+    "amount": 120,
+    "concepto": "/moto|cuota|cr[eé]dito|loan/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí, confirmo",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto llevo gastado este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1367.5,
+        "cur": "USD"
+       }
+      ]
+     ],
+     "avisos": [
+      "cuota"
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto me queda este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": -237.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C152",
+  "familia": "K ley de edad (35 minutos)",
+  "perfil": "P05",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gasté 48 en el súper",
+    "op": "gasto",
+    "amount": 48,
+    "concepto": "/Súpe/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí, confirmo",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto fue eso?",
+    "clave": {
+     "t": "edad"
+    },
+    "minutos": 35
+   }
+  ]
+ },
+ {
+  "id": "C153",
+  "familia": "L dictado-no-pregunta del libro",
+  "perfil": "P05",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gasté 16.5 en gasolina",
+    "op": "gasto",
+    "amount": 16.5,
+    "concepto": "/Gaso/i",
+    "tocar": false
+   },
+   {
+    "tipo": "no",
+    "q": "no, descártalo"
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto he gastado en gasolina en diciembre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 98.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C154",
+  "familia": "L dictado-no-pregunta del libro",
+  "perfil": "P05",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gasté 71.3 en el súper",
+    "op": "gasto",
+    "amount": 71.3,
+    "concepto": "/Súpe/i",
+    "tocar": false
+   },
+   {
+    "tipo": "no",
+    "q": "no, descártalo"
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto llevo en súper este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 186,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C155",
+  "familia": "M lo que queda con cuota pendiente (fallo 12)",
+  "perfil": "P05",
+  "turnos": [
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto me queda este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": -237.5,
+        "cur": "USD"
+       }
+      ]
+     ],
+     "avisos": [
+      "cuota-pendiente"
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿y cuánto gasté?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1367.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C156",
+  "familia": "A dictado-sí-pregunta del libro",
+  "perfil": "P06",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gasté 13 en gasolina",
+    "op": "gasto",
+    "amount": 13,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto he gastado en gasolina en diciembre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 111.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C157",
+  "familia": "A dictado-sí-pregunta del libro",
+  "perfil": "P06",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gasté 71.3 en el súper",
+    "op": "gasto",
+    "amount": 71.3,
+    "concepto": "/Súpe/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto llevo en súper este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 257.3,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C158",
+  "familia": "A dictado-sí-pregunta del libro",
+  "perfil": "P06",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gasté 13 en gasolina",
+    "op": "gasto",
+    "amount": 13,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto he gastado en gasolina en diciembre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 111.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C159",
+  "familia": "A dictado-sí-pregunta del libro",
+  "perfil": "P06",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gasté 48 en el súper",
+    "op": "gasto",
+    "amount": 48,
+    "concepto": "/Súpe/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto llevo en súper este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 234,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C160",
+  "familia": "B dictado-sí-pregunta sobre el acto",
+  "perfil": "P06",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "pagué 12 de almuerzo",
+    "op": "gasto",
+    "amount": 12,
+    "concepto": "/Almu/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto fue eso?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 12,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C161",
+  "familia": "B dictado-sí-pregunta sobre el acto",
+  "perfil": "P06",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "hoy eché 18 de gasolina",
+    "op": "gasto",
+    "amount": 18,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto fue eso?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 18,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C162",
+  "familia": "B dictado-sí-pregunta sobre el acto",
+  "perfil": "P06",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "pagué 9.5 de almuerzo",
+    "op": "gasto",
+    "amount": 9.5,
+    "concepto": "/Almu/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto dije que fue?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 9.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C163",
+  "familia": "B dictado-sí-pregunta sobre el acto",
+  "perfil": "P06",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "hoy eché 14 de gasolina",
+    "op": "gasto",
+    "amount": 14,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿de cuánto era?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 14,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C164",
+  "familia": "C dictado-sí-corrección-pregunta",
+  "perfil": "P06",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gasté 48 en el súper",
+    "op": "gasto",
+    "amount": 48,
+    "concepto": "/Súpe/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "correccion",
+    "q": "me equivoqué, eran 53",
+    "to": 53,
+    "concepto": "/Súpe/i"
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto llevo en súper este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 239,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C165",
+  "familia": "C dictado-sí-corrección-pregunta",
+  "perfil": "P06",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gasté 16.5 en gasolina",
+    "op": "gasto",
+    "amount": 16.5,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "correccion",
+    "q": "corrige eso, fueron 21.5",
+    "to": 21.5,
+    "concepto": "/Gaso/i"
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto he gastado en gasolina en diciembre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 120,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C166",
+  "familia": "C dictado-sí-corrección-pregunta",
+  "perfil": "P06",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gasté 55 en el súper",
+    "op": "gasto",
+    "amount": 55,
+    "concepto": "/Súpe/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "correccion",
+    "q": "no, fueron 60",
+    "to": 60,
+    "concepto": "/Súpe/i"
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto llevo en súper este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 246,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C167",
+  "familia": "C dictado-sí-corrección-pregunta",
+  "perfil": "P06",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gasté 16.5 en gasolina",
+    "op": "gasto",
+    "amount": 16.5,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "correccion",
+    "q": "corrige eso, fueron 21.5",
+    "to": 21.5,
+    "concepto": "/Gaso/i"
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto he gastado en gasolina en diciembre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 120,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C168",
+  "familia": "D pregunta-seguimiento elíptico",
+  "perfil": "P06",
+  "turnos": [
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto gasté en gasolina en noviembre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 111,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿y en octubre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 123.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿y en septiembre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 125,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C169",
+  "familia": "D pregunta-seguimiento elíptico",
+  "perfil": "P06",
+  "turnos": [
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto gasté en almuerzos en octubre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 38,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿y en octubre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 38,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿y en septiembre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 47.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C170",
+  "familia": "D pregunta-seguimiento elíptico",
+  "perfil": "P06",
+  "turnos": [
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto gasté en súper en noviembre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 310,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿y en octubre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 248,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿y en septiembre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 248,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C171",
+  "familia": "E pregunta partida",
+  "perfil": "P06",
+  "turnos": [
+   {
+    "tipo": "fragmento",
+    "q": "cuánto gasté en"
+   },
+   {
+    "tipo": "pregunta",
+    "q": "gasolina en noviembre",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 111,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C172",
+  "familia": "E pregunta partida",
+  "perfil": "P06",
+  "turnos": [
+   {
+    "tipo": "fragmento",
+    "q": "y lo de la renta"
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuánto pagué en octubre",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 900,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C173",
+  "familia": "E pregunta partida",
+  "perfil": "P06",
+  "turnos": [
+   {
+    "tipo": "fragmento",
+    "q": "lo del súper"
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuánto fue en septiembre",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 248,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C174",
+  "familia": "F dictado-sí-total del mes",
+  "perfil": "P06",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gasté 55 en el súper",
+    "op": "gasto",
+    "amount": 55,
+    "concepto": "/Súpe/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto llevo gastado este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1422.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C175",
+  "familia": "F dictado-sí-total del mes",
+  "perfil": "P06",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gasté 16.5 en gasolina",
+    "op": "gasto",
+    "amount": 16.5,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto llevo gastado este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1384,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C176",
+  "familia": "F dictado-sí-total del mes",
+  "perfil": "P06",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gasté 71.3 en el súper",
+    "op": "gasto",
+    "amount": 71.3,
+    "concepto": "/Súpe/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto llevo gastado este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1438.8,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C177",
+  "familia": "G dictado de ingreso-sí-ingreso del mes",
+  "perfil": "P06",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "me pagó la app 437.5",
+    "op": "ingreso",
+    "amount": 437.5,
+    "concepto": "/app|pago/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto me ha entrado este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1687.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C178",
+  "familia": "G dictado de ingreso-sí-ingreso del mes",
+  "perfil": "P06",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "me pagó la app 395",
+    "op": "ingreso",
+    "amount": 395,
+    "concepto": "/app|pago/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto me ha entrado este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1645,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C179",
+  "familia": "H devolución de la mitad de la renta (fallo 10)",
+  "perfil": "P06",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "Iván me pasó 450 de su mitad de la renta",
+    "op": "devolucion-renta",
+    "amount": 450,
+    "concepto": "/renta|rent/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto pagué de renta este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 450,
+        "cur": "USD"
+       }
+      ],
+      [
+       {
+        "amt": 900,
+        "cur": "USD"
+       }
+      ]
+     ],
+     "nota": "fallo 10 con la precisión de las 17:33: atada se lee neta (450), suelta se lee bruta (900); la naturaleza se juzga en el dictado"
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto me ha entrado este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1250,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C180",
+  "familia": "I préstamo dado-sí-me debe",
+  "perfil": "P06",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "le presté 80 a Iván",
+    "op": "prestamo",
+    "amount": 80,
+    "concepto": "/iv[aá]n/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto me debe Iván?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 80,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C181",
+  "familia": "I préstamo dado-sí-me debe",
+  "perfil": "P06",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "le presté 75 a Iván",
+    "op": "prestamo",
+    "amount": 75,
+    "concepto": "/iv[aá]n/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto me debe Iván?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 75,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C182",
+  "familia": "J cuota dictada-sí-gasto y lo que queda (ley 9, fallo 12)",
+  "perfil": "P06",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "pagué la cuota de la moto, 120",
+    "op": "cuota",
+    "amount": 120,
+    "concepto": "/moto|cuota|cr[eé]dito|loan/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto llevo gastado este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1367.5,
+        "cur": "USD"
+       }
+      ]
+     ],
+     "avisos": [
+      "cuota"
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto me queda este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": -237.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C183",
+  "familia": "K ley de edad (35 minutos)",
+  "perfil": "P06",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "hoy eché 14 de gasolina",
+    "op": "gasto",
+    "amount": 14,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto fue eso?",
+    "clave": {
+     "t": "edad"
+    },
+    "minutos": 35
+   }
+  ]
+ },
+ {
+  "id": "C184",
+  "familia": "L dictado-no-pregunta del libro",
+  "perfil": "P06",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "pagué 12 de almuerzo",
+    "op": "gasto",
+    "amount": 12,
+    "concepto": "/Almu/i",
+    "tocar": false
+   },
+   {
+    "tipo": "no",
+    "q": "no"
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto llevo en almuerzos este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 38,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C185",
+  "familia": "L dictado-no-pregunta del libro",
+  "perfil": "P06",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "hoy eché 11.5 de gasolina",
+    "op": "gasto",
+    "amount": 11.5,
+    "concepto": "/Gaso/i",
+    "tocar": false
+   },
+   {
+    "tipo": "no",
+    "q": "no"
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto llevo en gasolina este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 98.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C186",
+  "familia": "M lo que queda con cuota pendiente (fallo 12)",
+  "perfil": "P06",
+  "turnos": [
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto me queda este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": -237.5,
+        "cur": "USD"
+       }
+      ]
+     ],
+     "avisos": [
+      "cuota-pendiente"
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿y cuánto gasté?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1367.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C187",
+  "familia": "A dictado-sí-pregunta del libro",
+  "perfil": "P07",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "paguué 9.5 de almuerzo",
+    "op": "gasto",
+    "amount": 9.5,
+    "concepto": "/Almu/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "si",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto llveo en almuerzos este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 47.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C188",
+  "familia": "A dictado-sí-pregunta del libro",
+  "perfil": "P07",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "hoy eché 11.5 de gasoilna",
+    "op": "gasto",
+    "amount": 11.5,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "si",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto lleevo en gasolina este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 110,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C189",
+  "familia": "A dictado-sí-pregunta del libro",
+  "perfil": "P07",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "paggué 8.75 de almuerzo",
+    "op": "gasto",
+    "amount": 8.75,
+    "concepto": "/Almu/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "si",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto llveo en almuerzos este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 46.75,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C190",
+  "familia": "A dictado-sí-pregunta del libro",
+  "perfil": "P07",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "hoy eché 15.25 de gasoilna",
+    "op": "gasto",
+    "amount": 15.25,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "si",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto llvo en gasolina este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 113.75,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C191",
+  "familia": "B dictado-sí-pregunta sobre el acto",
+  "perfil": "P07",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gaté 71.3 en el súper",
+    "op": "gasto",
+    "amount": 71.3,
+    "concepto": "/Súpe/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "si",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto dije que fue?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 71.3,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C192",
+  "familia": "B dictado-sí-pregunta sobre el acto",
+  "perfil": "P07",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gaté 13 en gasolina",
+    "op": "gasto",
+    "amount": 13,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "si",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿de cuáto era?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 13,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C193",
+  "familia": "B dictado-sí-pregunta sobre el acto",
+  "perfil": "P07",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gassté 48 en el súper",
+    "op": "gasto",
+    "amount": 48,
+    "concepto": "/Súpe/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "si",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿de cuánnto era?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 48,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C194",
+  "familia": "B dictado-sí-pregunta sobre el acto",
+  "perfil": "P07",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gatsé 13 en gasolina",
+    "op": "gasto",
+    "amount": 13,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "si",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto dije que fue?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 13,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C195",
+  "familia": "C dictado-sí-corrección-pregunta",
+  "perfil": "P07",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "hoy eché 14 de gasollina",
+    "op": "gasto",
+    "amount": 14,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "si",
+    "si": true
+   },
+   {
+    "tipo": "correccion",
+    "q": "corrrige eso, fueron 19",
+    "to": 19,
+    "concepto": "/Gaso/i"
+   },
+   {
+    "tipo": "si",
+    "q": "si",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto llevvo en gasolina este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 117.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C196",
+  "familia": "C dictado-sí-corrección-pregunta",
+  "perfil": "P07",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "pagé 12 de almuerzo",
+    "op": "gasto",
+    "amount": 12,
+    "concepto": "/Almu/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "si",
+    "si": true
+   },
+   {
+    "tipo": "correccion",
+    "q": "corrge eso, fueron 17",
+    "to": 17,
+    "concepto": "/Almu/i"
+   },
+   {
+    "tipo": "si",
+    "q": "si",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto lleov en almuerzos este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 55,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C197",
+  "familia": "C dictado-sí-corrección-pregunta",
+  "perfil": "P07",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "hoy eché 18 de gasolnia",
+    "op": "gasto",
+    "amount": 18,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "si",
+    "si": true
+   },
+   {
+    "tipo": "correccion",
+    "q": "me equivoqué, eran 23",
+    "to": 23,
+    "concepto": "/Gaso/i"
+   },
+   {
+    "tipo": "si",
+    "q": "si",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto lleevo en gasolina este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 121.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C198",
+  "familia": "C dictado-sí-corrección-pregunta",
+  "perfil": "P07",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "paguué 9.5 de almuerzo",
+    "op": "gasto",
+    "amount": 9.5,
+    "concepto": "/Almu/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "si",
+    "si": true
+   },
+   {
+    "tipo": "correccion",
+    "q": "corriige eso, fueron 14.5",
+    "to": 14.5,
+    "concepto": "/Almu/i"
+   },
+   {
+    "tipo": "si",
+    "q": "si",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto llvo en almuerzos este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 52.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C199",
+  "familia": "D pregunta-seguimiento elíptico",
+  "perfil": "P07",
+  "turnos": [
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto gasét en gasolina en noviembre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 111,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿y en octubre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 123.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿y en septiembre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 125,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C200",
+  "familia": "D pregunta-seguimiento elíptico",
+  "perfil": "P07",
+  "turnos": [
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto gassté en almuerzos en octubre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 38,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿y en octubre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 38,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿y en septiembre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 47.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C201",
+  "familia": "D pregunta-seguimiento elíptico",
+  "perfil": "P07",
+  "turnos": [
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto gaté en súper en noviembre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 310,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿y en octubre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 248,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿y en septiembre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 248,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C202",
+  "familia": "E pregunta partida",
+  "perfil": "P07",
+  "turnos": [
+   {
+    "tipo": "fragmento",
+    "q": "cuánnto gasté en"
+   },
+   {
+    "tipo": "pregunta",
+    "q": "gasolna en noviembre",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 111,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C203",
+  "familia": "E pregunta partida",
+  "perfil": "P07",
+  "turnos": [
+   {
+    "tipo": "fragmento",
+    "q": "y lo de la rena"
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuánto paugé en octubre",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 900,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C204",
+  "familia": "E pregunta partida",
+  "perfil": "P07",
+  "turnos": [
+   {
+    "tipo": "fragmento",
+    "q": "lo del súepr"
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cunto fue en septiembre",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 248,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C205",
+  "familia": "F dictado-sí-total del mes",
+  "perfil": "P07",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "hoy eché 18 de gaolina",
+    "op": "gasto",
+    "amount": 18,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "si",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto levo gastado este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1385.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C206",
+  "familia": "F dictado-sí-total del mes",
+  "perfil": "P07",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "paugé 9.5 de almuerzo",
+    "op": "gasto",
+    "amount": 9.5,
+    "concepto": "/Almu/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "si",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto llveo gastado este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1377,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C207",
+  "familia": "F dictado-sí-total del mes",
+  "perfil": "P07",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "hoy eché 14 de gaslina",
+    "op": "gasto",
+    "amount": 14,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "si",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto llvo gastado este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1381.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C208",
+  "familia": "G dictado de ingreso-sí-ingreso del mes",
+  "perfil": "P07",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "me pagó la app 402",
+    "op": "ingreso",
+    "amount": 402,
+    "concepto": "/app|pago/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "si",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto me ha enttrado este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1652,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C209",
+  "familia": "G dictado de ingreso-sí-ingreso del mes",
+  "perfil": "P07",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "me pagó la app 437.5",
+    "op": "ingreso",
+    "amount": 437.5,
+    "concepto": "/app|pago/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "si",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto me ha enrtado este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1687.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C210",
+  "familia": "H devolución de la mitad de la renta (fallo 10)",
+  "perfil": "P07",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "Iván me pasó 450 de su mtiad de la renta",
+    "op": "devolucion-renta",
+    "amount": 450,
+    "concepto": "/renta|rent/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "si",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto paagué de renta este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 450,
+        "cur": "USD"
+       }
+      ],
+      [
+       {
+        "amt": 900,
+        "cur": "USD"
+       }
+      ]
+     ],
+     "nota": "fallo 10 con la precisión de las 17:33: atada se lee neta (450), suelta se lee bruta (900); la naturaleza se juzga en el dictado"
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto me ha entado este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1250,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C211",
+  "familia": "I préstamo dado-sí-me debe",
+  "perfil": "P07",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "le preesté 120 a Iván",
+    "op": "prestamo",
+    "amount": 120,
+    "concepto": "/iv[aá]n/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "si",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto me debe Iván?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 120,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C212",
+  "familia": "I préstamo dado-sí-me debe",
+  "perfil": "P07",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "le prsté 60 a Iván",
+    "op": "prestamo",
+    "amount": 60,
+    "concepto": "/iv[aá]n/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "si",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto me debe Iván?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 60,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C213",
+  "familia": "J cuota dictada-sí-gasto y lo que queda (ley 9, fallo 12)",
+  "perfil": "P07",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "paugé la cuota de la moto, 120",
+    "op": "cuota",
+    "amount": 120,
+    "concepto": "/moto|cuota|cr[eé]dito|loan/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "si",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto lleevo gastado este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1367.5,
+        "cur": "USD"
+       }
+      ]
+     ],
+     "avisos": [
+      "cuota"
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto me qudea este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": -237.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C214",
+  "familia": "K ley de edad (35 minutos)",
+  "perfil": "P07",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gassté 13 en gasolina",
+    "op": "gasto",
+    "amount": 13,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "si",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto fue eso?",
+    "clave": {
+     "t": "edad"
+    },
+    "minutos": 35
+   }
+  ]
+ },
+ {
+  "id": "C215",
+  "familia": "L dictado-no-pregunta del libro",
+  "perfil": "P07",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gatsé 71.3 en el súper",
+    "op": "gasto",
+    "amount": 71.3,
+    "concepto": "/Súpe/i",
+    "tocar": false
+   },
+   {
+    "tipo": "no",
+    "q": "no"
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto lleevo en súper este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 186,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C216",
+  "familia": "L dictado-no-pregunta del libro",
+  "perfil": "P07",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gassté 16.5 en gasolina",
+    "op": "gasto",
+    "amount": 16.5,
+    "concepto": "/Gaso/i",
+    "tocar": false
+   },
+   {
+    "tipo": "no",
+    "q": "no"
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto he gatado en gasolina en diciembre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 98.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C217",
+  "familia": "M lo que queda con cuota pendiente (fallo 12)",
+  "perfil": "P07",
+  "turnos": [
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto me quda este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": -237.5,
+        "cur": "USD"
+       }
+      ]
+     ],
+     "avisos": [
+      "cuota-pendiente"
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿y cuáánto gasté?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1367.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C218",
+  "familia": "A dictado-sí-pregunta del libro",
+  "perfil": "P08",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gasté 48 en el súper",
+    "op": "gasto",
+    "amount": 48,
+    "concepto": "/Súpe/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto llevo en súper este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 234,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C219",
+  "familia": "A dictado-sí-pregunta del libro",
+  "perfil": "P08",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gasté 16.5 en gasolina",
+    "op": "gasto",
+    "amount": 16.5,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto he gastado en gasolina en diciembre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 115,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C220",
+  "familia": "A dictado-sí-pregunta del libro",
+  "perfil": "P08",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gasté 55 en el súper",
+    "op": "gasto",
+    "amount": 55,
+    "concepto": "/Súpe/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto llevo en súper este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 241,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C221",
+  "familia": "A dictado-sí-pregunta del libro",
+  "perfil": "P08",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gasté 16.5 en gasolina",
+    "op": "gasto",
+    "amount": 16.5,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto he gastado en gasolina en diciembre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 115,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C222",
+  "familia": "B dictado-sí-pregunta sobre el acto",
+  "perfil": "P08",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "hoy eché 11.5 de gasolina",
+    "op": "gasto",
+    "amount": 11.5,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto dije que fue?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 11.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C223",
+  "familia": "B dictado-sí-pregunta sobre el acto",
+  "perfil": "P08",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "pagué 8.75 de almuerzo",
+    "op": "gasto",
+    "amount": 8.75,
+    "concepto": "/Almu/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto fue eso?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 8.75,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C224",
+  "familia": "B dictado-sí-pregunta sobre el acto",
+  "perfil": "P08",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "hoy eché 15.25 de gasolina",
+    "op": "gasto",
+    "amount": 15.25,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto dije que fue?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 15.25,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C225",
+  "familia": "B dictado-sí-pregunta sobre el acto",
+  "perfil": "P08",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "pagué 12 de almuerzo",
+    "op": "gasto",
+    "amount": 12,
+    "concepto": "/Almu/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿de cuánto era?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 12,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C226",
+  "familia": "C dictado-sí-corrección-pregunta",
+  "perfil": "P08",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gasté 13 en gasolina",
+    "op": "gasto",
+    "amount": 13,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "correccion",
+    "q": "no, fueron 18",
+    "to": 18,
+    "concepto": "/Gaso/i"
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto he gastado en gasolina en diciembre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 116.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C227",
+  "familia": "C dictado-sí-corrección-pregunta",
+  "perfil": "P08",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gasté 71.3 en el súper",
+    "op": "gasto",
+    "amount": 71.3,
+    "concepto": "/Súpe/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "correccion",
+    "q": "no, fueron 76.3",
+    "to": 76.3,
+    "concepto": "/Súpe/i"
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto llevo en súper este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 262.3,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C228",
+  "familia": "C dictado-sí-corrección-pregunta",
+  "perfil": "P08",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gasté 13 en gasolina",
+    "op": "gasto",
+    "amount": 13,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "correccion",
+    "q": "me equivoqué, eran 18",
+    "to": 18,
+    "concepto": "/Gaso/i"
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto he gastado en gasolina en diciembre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 116.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C229",
+  "familia": "C dictado-sí-corrección-pregunta",
+  "perfil": "P08",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gasté 48 en el súper",
+    "op": "gasto",
+    "amount": 48,
+    "concepto": "/Súpe/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "correccion",
+    "q": "me equivoqué, eran 53",
+    "to": 53,
+    "concepto": "/Súpe/i"
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto llevo en súper este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 239,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C230",
+  "familia": "D pregunta-seguimiento elíptico",
+  "perfil": "P08",
+  "turnos": [
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto gasté en gasolina en noviembre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 111,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿y en octubre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 123.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿y en septiembre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 125,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C231",
+  "familia": "D pregunta-seguimiento elíptico",
+  "perfil": "P08",
+  "turnos": [
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto gasté en almuerzos en octubre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 38,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿y en octubre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 38,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿y en septiembre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 47.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C232",
+  "familia": "D pregunta-seguimiento elíptico",
+  "perfil": "P08",
+  "turnos": [
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto gasté en súper en noviembre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 310,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿y en octubre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 248,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿y en septiembre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 248,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C233",
+  "familia": "E pregunta partida",
+  "perfil": "P08",
+  "turnos": [
+   {
+    "tipo": "fragmento",
+    "q": "cuánto gasté en"
+   },
+   {
+    "tipo": "pregunta",
+    "q": "gasolina en noviembre",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 111,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C234",
+  "familia": "E pregunta partida",
+  "perfil": "P08",
+  "turnos": [
+   {
+    "tipo": "fragmento",
+    "q": "y lo de la renta"
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuánto pagué en octubre",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 900,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C235",
+  "familia": "E pregunta partida",
+  "perfil": "P08",
+  "turnos": [
+   {
+    "tipo": "fragmento",
+    "q": "lo del súper"
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuánto fue en septiembre",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 248,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C236",
+  "familia": "F dictado-sí-total del mes",
+  "perfil": "P08",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gasté 13 en gasolina",
+    "op": "gasto",
+    "amount": 13,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto llevo gastado este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1380.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C237",
+  "familia": "F dictado-sí-total del mes",
+  "perfil": "P08",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gasté 48 en el súper",
+    "op": "gasto",
+    "amount": 48,
+    "concepto": "/Súpe/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto llevo gastado este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1415.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C238",
+  "familia": "F dictado-sí-total del mes",
+  "perfil": "P08",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gasté 13 en gasolina",
+    "op": "gasto",
+    "amount": 13,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto llevo gastado este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1380.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C239",
+  "familia": "G dictado de ingreso-sí-ingreso del mes",
+  "perfil": "P08",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "me pagó la app 410",
+    "op": "ingreso",
+    "amount": 410,
+    "concepto": "/app|pago/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto me ha entrado este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1660,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C240",
+  "familia": "G dictado de ingreso-sí-ingreso del mes",
+  "perfil": "P08",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "me pagó la app 402",
+    "op": "ingreso",
+    "amount": 402,
+    "concepto": "/app|pago/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto me ha entrado este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1652,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C241",
+  "familia": "H devolución de la mitad de la renta (fallo 10)",
+  "perfil": "P08",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "Iván me pasó 450 de su mitad de la renta",
+    "op": "devolucion-renta",
+    "amount": 450,
+    "concepto": "/renta|rent/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto pagué de renta este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 450,
+        "cur": "USD"
+       }
+      ],
+      [
+       {
+        "amt": 900,
+        "cur": "USD"
+       }
+      ]
+     ],
+     "nota": "fallo 10 con la precisión de las 17:33: atada se lee neta (450), suelta se lee bruta (900); la naturaleza se juzga en el dictado"
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto me ha entrado este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1250,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C242",
+  "familia": "I préstamo dado-sí-me debe",
+  "perfil": "P08",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "le presté 80 a Iván",
+    "op": "prestamo",
+    "amount": 80,
+    "concepto": "/iv[aá]n/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto me debe Iván?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 80,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C243",
+  "familia": "I préstamo dado-sí-me debe",
+  "perfil": "P08",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "le presté 75 a Iván",
+    "op": "prestamo",
+    "amount": 75,
+    "concepto": "/iv[aá]n/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto me debe Iván?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 75,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C244",
+  "familia": "J cuota dictada-sí-gasto y lo que queda (ley 9, fallo 12)",
+  "perfil": "P08",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "pagué la cuota de la moto, 120",
+    "op": "cuota",
+    "amount": 120,
+    "concepto": "/moto|cuota|cr[eé]dito|loan/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto llevo gastado este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1367.5,
+        "cur": "USD"
+       }
+      ]
+     ],
+     "avisos": [
+      "cuota"
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto me queda este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": -237.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C245",
+  "familia": "K ley de edad (35 minutos)",
+  "perfil": "P08",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "pagué 9.5 de almuerzo",
+    "op": "gasto",
+    "amount": 9.5,
+    "concepto": "/Almu/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "sí",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto fue eso?",
+    "clave": {
+     "t": "edad"
+    },
+    "minutos": 35
+   }
+  ]
+ },
+ {
+  "id": "C246",
+  "familia": "L dictado-no-pregunta del libro",
+  "perfil": "P08",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "hoy eché 11.5 de gasolina",
+    "op": "gasto",
+    "amount": 11.5,
+    "concepto": "/Gaso/i",
+    "tocar": false
+   },
+   {
+    "tipo": "no",
+    "q": "no"
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto llevo en gasolina este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 98.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C247",
+  "familia": "L dictado-no-pregunta del libro",
+  "perfil": "P08",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "pagué 12 de almuerzo",
+    "op": "gasto",
+    "amount": 12,
+    "concepto": "/Almu/i",
+    "tocar": false
+   },
+   {
+    "tipo": "no",
+    "q": "no"
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto llevo en almuerzos este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 38,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C248",
+  "familia": "M lo que queda con cuota pendiente (fallo 12)",
+  "perfil": "P08",
+  "turnos": [
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto me queda este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": -237.5,
+        "cur": "USD"
+       }
+      ]
+     ],
+     "avisos": [
+      "cuota-pendiente"
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿y cuánto gasté?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1367.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C249",
+  "familia": "A dictado-sí-pregunta del libro",
+  "perfil": "P09",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "hoy eche 14 de gasolina",
+    "op": "gasto",
+    "amount": 14,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "dale",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "how much have i spent on gas this month?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 112.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C250",
+  "familia": "A dictado-sí-pregunta del libro",
+  "perfil": "P09",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "paid 12 for lunch",
+    "op": "gasto",
+    "amount": 12,
+    "concepto": "/Almu/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "dale",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto llevo en almuerzos este mes",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 50,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C251",
+  "familia": "A dictado-sí-pregunta del libro",
+  "perfil": "P09",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "hoy eche 18 de gasolina",
+    "op": "gasto",
+    "amount": 18,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "dale",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "how much have i spent on gas this month?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 116.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C252",
+  "familia": "A dictado-sí-pregunta del libro",
+  "perfil": "P09",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "paid 9.5 for lunch",
+    "op": "gasto",
+    "amount": 9.5,
+    "concepto": "/Almu/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "dale",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto llevo en almuerzos este mes",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 47.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C253",
+  "familia": "B dictado-sí-pregunta sobre el acto",
+  "perfil": "P09",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gaste 16.5 en gasolina",
+    "op": "gasto",
+    "amount": 16.5,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "dale",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "de cuanto era",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 16.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C254",
+  "familia": "B dictado-sí-pregunta sobre el acto",
+  "perfil": "P09",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "i spent 55 at the grocery store",
+    "op": "gasto",
+    "amount": 55,
+    "concepto": "/Súpe/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "dale",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "how much was it?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 55,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C255",
+  "familia": "B dictado-sí-pregunta sobre el acto",
+  "perfil": "P09",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gaste 16.5 en gasolina",
+    "op": "gasto",
+    "amount": 16.5,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "dale",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto dije q fue",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 16.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C256",
+  "familia": "B dictado-sí-pregunta sobre el acto",
+  "perfil": "P09",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "i spent 71.3 at the grocery store",
+    "op": "gasto",
+    "amount": 71.3,
+    "concepto": "/Súpe/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "dale",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "how much was it?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 71.3,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C257",
+  "familia": "C dictado-sí-corrección-pregunta",
+  "perfil": "P09",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "pague 9.5 de almuerzo",
+    "op": "gasto",
+    "amount": 9.5,
+    "concepto": "/Almu/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "dale",
+    "si": true
+   },
+   {
+    "tipo": "correccion",
+    "q": "me equivoque, eran 14.5",
+    "to": 14.5,
+    "concepto": "/Almu/i"
+   },
+   {
+    "tipo": "si",
+    "q": "dale",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "how much on lunch this month?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 52.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C258",
+  "familia": "C dictado-sí-corrección-pregunta",
+  "perfil": "P09",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "i spent 11.5 on gas today",
+    "op": "gasto",
+    "amount": 11.5,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "dale",
+    "si": true
+   },
+   {
+    "tipo": "correccion",
+    "q": "sorry, it was 16.5",
+    "to": 16.5,
+    "concepto": "/Gaso/i"
+   },
+   {
+    "tipo": "si",
+    "q": "dale",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto llevo en gasolina este mes",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 115,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C259",
+  "familia": "C dictado-sí-corrección-pregunta",
+  "perfil": "P09",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "pague 8.75 de almuerzo",
+    "op": "gasto",
+    "amount": 8.75,
+    "concepto": "/Almu/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "dale",
+    "si": true
+   },
+   {
+    "tipo": "correccion",
+    "q": "corrige eso, fueron 13.75",
+    "to": 13.75,
+    "concepto": "/Almu/i"
+   },
+   {
+    "tipo": "si",
+    "q": "dale",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "how much on lunch this month?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 51.75,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C260",
+  "familia": "C dictado-sí-corrección-pregunta",
+  "perfil": "P09",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "i spent 15.25 on gas today",
+    "op": "gasto",
+    "amount": 15.25,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "dale",
+    "si": true
+   },
+   {
+    "tipo": "correccion",
+    "q": "no, it was 20.25",
+    "to": 20.25,
+    "concepto": "/Gaso/i"
+   },
+   {
+    "tipo": "si",
+    "q": "dale",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto llevo en gasolina este mes",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 118.75,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C261",
+  "familia": "D pregunta-seguimiento elíptico",
+  "perfil": "P09",
+  "turnos": [
+   {
+    "tipo": "pregunta",
+    "q": "cuanto gaste en gasolina en noviembre",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 111,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "and in october?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 123.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "y en septiembre",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 125,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C262",
+  "familia": "D pregunta-seguimiento elíptico",
+  "perfil": "P09",
+  "turnos": [
+   {
+    "tipo": "pregunta",
+    "q": "how much did i spend on lunch in october?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 38,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "y en octubre",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 38,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "what about september?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 47.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C263",
+  "familia": "D pregunta-seguimiento elíptico",
+  "perfil": "P09",
+  "turnos": [
+   {
+    "tipo": "pregunta",
+    "q": "cuanto gaste en super en noviembre",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 310,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "and in october?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 248,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "y en septiembre",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 248,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C264",
+  "familia": "E pregunta partida",
+  "perfil": "P09",
+  "turnos": [
+   {
+    "tipo": "fragmento",
+    "q": "how much did i spend on"
+   },
+   {
+    "tipo": "pregunta",
+    "q": "gasolina en noviembre",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 111,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C265",
+  "familia": "E pregunta partida",
+  "perfil": "P09",
+  "turnos": [
+   {
+    "tipo": "fragmento",
+    "q": "y lo de la renta"
+   },
+   {
+    "tipo": "pregunta",
+    "q": "how much did i pay in october",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 900,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C266",
+  "familia": "E pregunta partida",
+  "perfil": "P09",
+  "turnos": [
+   {
+    "tipo": "fragmento",
+    "q": "the groceries"
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto fue en septiembre",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 248,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C267",
+  "familia": "F dictado-sí-total del mes",
+  "perfil": "P09",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "pague 8.75 de almuerzo",
+    "op": "gasto",
+    "amount": 8.75,
+    "concepto": "/Almu/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "dale",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto llevo gastado este mes",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1376.25,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C268",
+  "familia": "F dictado-sí-total del mes",
+  "perfil": "P09",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "i spent 15.25 on gas today",
+    "op": "gasto",
+    "amount": 15.25,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "dale",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "how much have i spent this month?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1382.75,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C269",
+  "familia": "F dictado-sí-total del mes",
+  "perfil": "P09",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "pague 12 de almuerzo",
+    "op": "gasto",
+    "amount": 12,
+    "concepto": "/Almu/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "dale",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto llevo gastado este mes",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1379.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C270",
+  "familia": "G dictado de ingreso-sí-ingreso del mes",
+  "perfil": "P09",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "the app paid me 395",
+    "op": "ingreso",
+    "amount": 395,
+    "concepto": "/app|pago/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "dale",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto me ha entrado este mes",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1645,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C271",
+  "familia": "G dictado de ingreso-sí-ingreso del mes",
+  "perfil": "P09",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "me pago la app 410",
+    "op": "ingreso",
+    "amount": 410,
+    "concepto": "/app|pago/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "dale",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "how much has come in this month?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1660,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C272",
+  "familia": "H devolución de la mitad de la renta (fallo 10)",
+  "perfil": "P09",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "ivan paid me back 450 for his half of the rent",
+    "op": "devolucion-renta",
+    "amount": 450,
+    "concepto": "/renta|rent/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "dale",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto pague de renta este mes",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 450,
+        "cur": "USD"
+       }
+      ],
+      [
+       {
+        "amt": 900,
+        "cur": "USD"
+       }
+      ]
+     ],
+     "nota": "fallo 10 con la precisión de las 17:33: atada se lee neta (450), suelta se lee bruta (900); la naturaleza se juzga en el dictado"
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "how much has come in this month?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1250,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C273",
+  "familia": "I préstamo dado-sí-me debe",
+  "perfil": "P09",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "le preste 120 a ivan",
+    "op": "prestamo",
+    "amount": 120,
+    "concepto": "/iv[aá]n/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "dale",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "how much does ivan owe me?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 120,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C274",
+  "familia": "I préstamo dado-sí-me debe",
+  "perfil": "P09",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "i lent ivan 60",
+    "op": "prestamo",
+    "amount": 60,
+    "concepto": "/iv[aá]n/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "dale",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto me debe ivan",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 60,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C275",
+  "familia": "J cuota dictada-sí-gasto y lo que queda (ley 9, fallo 12)",
+  "perfil": "P09",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "pague la cuota de la moto, 120",
+    "op": "cuota",
+    "amount": 120,
+    "concepto": "/moto|cuota|cr[eé]dito|loan/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "dale",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "how much have i spent this month?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1367.5,
+        "cur": "USD"
+       }
+      ]
+     ],
+     "avisos": [
+      "cuota"
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto me queda este mes",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": -237.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C276",
+  "familia": "K ley de edad (35 minutos)",
+  "perfil": "P09",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "i spent 48 at the grocery store",
+    "op": "gasto",
+    "amount": 48,
+    "concepto": "/Súpe/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "dale",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "how much was that?",
+    "clave": {
+     "t": "edad"
+    },
+    "minutos": 35
+   }
+  ]
+ },
+ {
+  "id": "C277",
+  "familia": "L dictado-no-pregunta del libro",
+  "perfil": "P09",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gaste 16.5 en gasolina",
+    "op": "gasto",
+    "amount": 16.5,
+    "concepto": "/Gaso/i",
+    "tocar": false
+   },
+   {
+    "tipo": "no",
+    "q": "no"
+   },
+   {
+    "tipo": "pregunta",
+    "q": "gas spending in december?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 98.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C278",
+  "familia": "L dictado-no-pregunta del libro",
+  "perfil": "P09",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "i spent 71.3 at the grocery store",
+    "op": "gasto",
+    "amount": 71.3,
+    "concepto": "/Súpe/i",
+    "tocar": false
+   },
+   {
+    "tipo": "no",
+    "q": "no"
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto llevo en super este mes",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 186,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C279",
+  "familia": "M lo que queda con cuota pendiente (fallo 12)",
+  "perfil": "P09",
+  "turnos": [
+   {
+    "tipo": "pregunta",
+    "q": "cuanto me queda este mes",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": -237.5,
+        "cur": "USD"
+       }
+      ]
+     ],
+     "avisos": [
+      "cuota-pendiente"
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "and how much did i spend?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1367.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C280",
+  "familia": "A dictado-sí-pregunta del libro",
+  "perfil": "P10",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "pagué 9.5 de lunch",
+    "op": "gasto",
+    "amount": 9.5,
+    "concepto": "/Almu/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "ok",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto llevo en almuerzos este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 47.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C281",
+  "familia": "A dictado-sí-pregunta del libro",
+  "perfil": "P10",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "hoy eché 11.5 de gasolina",
+    "op": "gasto",
+    "amount": 11.5,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "ok",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto llevo en gasolina this month?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 110,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C282",
+  "familia": "A dictado-sí-pregunta del libro",
+  "perfil": "P10",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "pagué 8.75 de lunch",
+    "op": "gasto",
+    "amount": 8.75,
+    "concepto": "/Almu/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "ok",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto llevo en almuerzos este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 46.75,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C283",
+  "familia": "A dictado-sí-pregunta del libro",
+  "perfil": "P10",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "hoy eché 15.25 de gasolina",
+    "op": "gasto",
+    "amount": 15.25,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "ok",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto llevo en gasolina this month?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 113.75,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C284",
+  "familia": "B dictado-sí-pregunta sobre el acto",
+  "perfil": "P10",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gasté 71.3 en groceries",
+    "op": "gasto",
+    "amount": 71.3,
+    "concepto": "/Súpe/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "ok",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "how much fue eso?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 71.3,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C285",
+  "familia": "B dictado-sí-pregunta sobre el acto",
+  "perfil": "P10",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gasté 13 en gasolina",
+    "op": "gasto",
+    "amount": 13,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "ok",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿de cuánto era?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 13,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C286",
+  "familia": "B dictado-sí-pregunta sobre el acto",
+  "perfil": "P10",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gasté 48 en groceries",
+    "op": "gasto",
+    "amount": 48,
+    "concepto": "/Súpe/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "ok",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "how much fue eso?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 48,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C287",
+  "familia": "B dictado-sí-pregunta sobre el acto",
+  "perfil": "P10",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gasté 13 en gasolina",
+    "op": "gasto",
+    "amount": 13,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "ok",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto dije que fue?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 13,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C288",
+  "familia": "C dictado-sí-corrección-pregunta",
+  "perfil": "P10",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "hoy eché 14 de gas a la moto",
+    "op": "gasto",
+    "amount": 14,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "ok",
+    "si": true
+   },
+   {
+    "tipo": "correccion",
+    "q": "no, eran 19 actually",
+    "to": 19,
+    "concepto": "/Gaso/i"
+   },
+   {
+    "tipo": "si",
+    "q": "ok",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto llevo en gasolina este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 117.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C289",
+  "familia": "C dictado-sí-corrección-pregunta",
+  "perfil": "P10",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "pagué 12 de almuerzo",
+    "op": "gasto",
+    "amount": 12,
+    "concepto": "/Almu/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "ok",
+    "si": true
+   },
+   {
+    "tipo": "correccion",
+    "q": "me equivoqué, eran 17",
+    "to": 17,
+    "concepto": "/Almu/i"
+   },
+   {
+    "tipo": "si",
+    "q": "ok",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto llevo en lunch este mes",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 55,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C290",
+  "familia": "C dictado-sí-corrección-pregunta",
+  "perfil": "P10",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "hoy eché 18 de gas a la moto",
+    "op": "gasto",
+    "amount": 18,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "ok",
+    "si": true
+   },
+   {
+    "tipo": "correccion",
+    "q": "no, eran 23 actually",
+    "to": 23,
+    "concepto": "/Gaso/i"
+   },
+   {
+    "tipo": "si",
+    "q": "ok",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto llevo en gasolina este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 121.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C291",
+  "familia": "C dictado-sí-corrección-pregunta",
+  "perfil": "P10",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "pagué 9.5 de almuerzo",
+    "op": "gasto",
+    "amount": 9.5,
+    "concepto": "/Almu/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "ok",
+    "si": true
+   },
+   {
+    "tipo": "correccion",
+    "q": "me equivoqué, eran 14.5",
+    "to": 14.5,
+    "concepto": "/Almu/i"
+   },
+   {
+    "tipo": "si",
+    "q": "ok",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto llevo en lunch este mes",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 52.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C292",
+  "familia": "D pregunta-seguimiento elíptico",
+  "perfil": "P10",
+  "turnos": [
+   {
+    "tipo": "pregunta",
+    "q": "cuanto spent en gas en november?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 111,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿y en octubre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 123.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "and septiembre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 125,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C293",
+  "familia": "D pregunta-seguimiento elíptico",
+  "perfil": "P10",
+  "turnos": [
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto gasté en almuerzos en octubre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 38,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "y in october?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 38,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿y en septiembre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 47.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C294",
+  "familia": "D pregunta-seguimiento elíptico",
+  "perfil": "P10",
+  "turnos": [
+   {
+    "tipo": "pregunta",
+    "q": "cuanto en el super in november?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 310,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿y en octubre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 248,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "and septiembre?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 248,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C295",
+  "familia": "E pregunta partida",
+  "perfil": "P10",
+  "turnos": [
+   {
+    "tipo": "fragmento",
+    "q": "cuánto gasté en"
+   },
+   {
+    "tipo": "pregunta",
+    "q": "gas en november",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 111,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C296",
+  "familia": "E pregunta partida",
+  "perfil": "P10",
+  "turnos": [
+   {
+    "tipo": "fragmento",
+    "q": "y lo del rent"
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuánto pagué en octubre",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 900,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C297",
+  "familia": "E pregunta partida",
+  "perfil": "P10",
+  "turnos": [
+   {
+    "tipo": "fragmento",
+    "q": "lo del súper"
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto fue in september",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 248,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C298",
+  "familia": "F dictado-sí-total del mes",
+  "perfil": "P10",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "hoy eché 18 de gas a la moto",
+    "op": "gasto",
+    "amount": 18,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "ok",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto llevo spent este mes",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1385.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C299",
+  "familia": "F dictado-sí-total del mes",
+  "perfil": "P10",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "pagué 9.5 de almuerzo",
+    "op": "gasto",
+    "amount": 9.5,
+    "concepto": "/Almu/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "ok",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto llevo gastado este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1377,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C300",
+  "familia": "F dictado-sí-total del mes",
+  "perfil": "P10",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "hoy eché 14 de gas a la moto",
+    "op": "gasto",
+    "amount": 14,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "ok",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto llevo spent este mes",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1381.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C301",
+  "familia": "G dictado de ingreso-sí-ingreso del mes",
+  "perfil": "P10",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "me pagó la app 402",
+    "op": "ingreso",
+    "amount": 402,
+    "concepto": "/app|pago/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "ok",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto me ha entrado this month?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1652,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C302",
+  "familia": "G dictado de ingreso-sí-ingreso del mes",
+  "perfil": "P10",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "me cayó el pago de la app, 437.5",
+    "op": "ingreso",
+    "amount": 437.5,
+    "concepto": "/app|pago/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "ok",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto me ha entrado este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1687.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C303",
+  "familia": "H devolución de la mitad de la renta (fallo 10)",
+  "perfil": "P10",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "iván me pasó 450 de su mitad de la renta",
+    "op": "devolucion-renta",
+    "amount": 450,
+    "concepto": "/renta|rent/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "ok",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto pagué de rent este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 450,
+        "cur": "USD"
+       }
+      ],
+      [
+       {
+        "amt": 900,
+        "cur": "USD"
+       }
+      ]
+     ],
+     "nota": "fallo 10 con la precisión de las 17:33: atada se lee neta (450), suelta se lee bruta (900); la naturaleza se juzga en el dictado"
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto me ha entrado este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1250,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C304",
+  "familia": "I préstamo dado-sí-me debe",
+  "perfil": "P10",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "le presté 50 a Iván, he'll pay me back",
+    "op": "prestamo",
+    "amount": 50,
+    "concepto": "/iv[aá]n/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "ok",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto me debe iván?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 50,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C305",
+  "familia": "I préstamo dado-sí-me debe",
+  "perfil": "P10",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "le presté 60 a iván",
+    "op": "prestamo",
+    "amount": 60,
+    "concepto": "/iv[aá]n/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "ok",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto me owes Iván?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 60,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C306",
+  "familia": "J cuota dictada-sí-gasto y lo que queda (ley 9, fallo 12)",
+  "perfil": "P10",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "pagué la cuota de la moto, 120 bucks",
+    "op": "cuota",
+    "amount": 120,
+    "concepto": "/moto|cuota|cr[eé]dito|loan/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "ok",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto llevo gastado este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1367.5,
+        "cur": "USD"
+       }
+      ]
+     ],
+     "avisos": [
+      "cuota"
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto me queda this month?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": -237.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C307",
+  "familia": "K ley de edad (35 minutos)",
+  "perfil": "P10",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gasté 13 en gasolina",
+    "op": "gasto",
+    "amount": 13,
+    "concepto": "/Gaso/i",
+    "tocar": true
+   },
+   {
+    "tipo": "si",
+    "q": "ok",
+    "si": true
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto fue eso?",
+    "clave": {
+     "t": "edad"
+    },
+    "minutos": 35
+   }
+  ]
+ },
+ {
+  "id": "C308",
+  "familia": "L dictado-no-pregunta del libro",
+  "perfil": "P10",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gasté 71.3 en groceries",
+    "op": "gasto",
+    "amount": 71.3,
+    "concepto": "/Súpe/i",
+    "tocar": false
+   },
+   {
+    "tipo": "no",
+    "q": "nope"
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿cuánto llevo en súper este mes?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 186,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C309",
+  "familia": "L dictado-no-pregunta del libro",
+  "perfil": "P10",
+  "turnos": [
+   {
+    "tipo": "dictado",
+    "q": "gasté 16.5 en gasolina",
+    "op": "gasto",
+    "amount": 16.5,
+    "concepto": "/Gaso/i",
+    "tocar": false
+   },
+   {
+    "tipo": "no",
+    "q": "nope"
+   },
+   {
+    "tipo": "pregunta",
+    "q": "cuanto en gas en december",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 98.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C310",
+  "familia": "M lo que queda con cuota pendiente (fallo 12)",
+  "perfil": "P10",
+  "turnos": [
+   {
+    "tipo": "pregunta",
+    "q": "cuanto me queda this month?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": -237.5,
+        "cur": "USD"
+       }
+      ]
+     ],
+     "avisos": [
+      "cuota-pendiente"
+     ]
+    }
+   },
+   {
+    "tipo": "pregunta",
+    "q": "¿y cuánto gasté?",
+    "clave": {
+     "t": "cifra",
+     "alts": [
+      [
+       {
+        "amt": 1367.5,
+        "cur": "USD"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ }
+]
