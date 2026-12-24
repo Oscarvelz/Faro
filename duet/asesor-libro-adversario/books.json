@@ -1,0 +1,401 @@
+{
+ "P01": {
+  "display": "NIO",
+  "lang": "es",
+  "cards": [
+   {
+    "id": "c-bac",
+    "name": "BAC Credomatic Visa",
+    "currency": "USD",
+    "balanceMinor": 18540,
+    "minMinor": 2500,
+    "statementMinor": 17000,
+    "limitMinor": 150000,
+    "last4": "4410"
+   },
+   {
+    "id": "c-laf",
+    "name": "LAFISE Mastercard",
+    "currency": "NIO",
+    "balanceMinor": 320050,
+    "minMinor": 40000,
+    "statementMinor": 300000,
+    "limitMinor": 2000000,
+    "last4": "7721"
+   }
+  ],
+  "loans": [
+   {
+    "id": "l1",
+    "lender": "Tío Rafa",
+    "currency": "USD",
+    "amountMinor": 50000
+   }
+  ],
+  "lent": [
+   {
+    "id": "e1",
+    "person": "Wendy",
+    "currency": "NIO",
+    "amountMinor": 125000
+   }
+  ]
+ },
+ "P02": {
+  "display": "USD",
+  "lang": "es",
+  "cards": [
+   {
+    "id": "c-chase",
+    "name": "Chase Freedom",
+    "currency": "USD",
+    "balanceMinor": 62375,
+    "minMinor": 3500,
+    "statementMinor": 60000,
+    "limitMinor": 500000,
+    "last4": "1188"
+   },
+   {
+    "id": "c-bnp",
+    "name": "Banpro Visa",
+    "currency": "NIO",
+    "balanceMinor": 845000,
+    "minMinor": 90000,
+    "statementMinor": 800000,
+    "limitMinor": 4000000,
+    "last4": "3302"
+   }
+  ],
+  "loans": [
+   {
+    "id": "l1",
+    "lender": "Kayla",
+    "currency": "NIO",
+    "amountMinor": 300000
+   }
+  ],
+  "lent": [
+   {
+    "id": "e1",
+    "person": "Junior",
+    "currency": "USD",
+    "amountMinor": 7500
+   }
+  ]
+ },
+ "P03": {
+  "display": "NIO",
+  "lang": "es",
+  "cards": [
+   {
+    "id": "c-avz",
+    "name": "Avanz Visa",
+    "currency": "USD",
+    "balanceMinor": 9015,
+    "minMinor": 1500,
+    "statementMinor": 9015,
+    "limitMinor": 100000,
+    "last4": "5520"
+   },
+   {
+    "id": "c-fic",
+    "name": "Ficohsa Visa Oro",
+    "currency": "USD",
+    "balanceMinor": 41260,
+    "minMinor": 4000,
+    "statementMinor": 41260,
+    "limitMinor": 250000,
+    "last4": "6631"
+   }
+  ],
+  "loans": [
+   {
+    "id": "l1",
+    "lender": "Cooperativa San José",
+    "currency": "NIO",
+    "amountMinor": 1500000,
+    "who": "entity"
+   }
+  ],
+  "lent": [
+   {
+    "id": "e1",
+    "person": "Doña Elba",
+    "currency": "USD",
+    "amountMinor": 12000
+   }
+  ]
+ },
+ "P04": {
+  "display": "NIO",
+  "lang": "es",
+  "cards": [
+   {
+    "id": "c-bac",
+    "name": "BAC Visa joven",
+    "currency": "USD",
+    "balanceMinor": 7799,
+    "minMinor": 1000,
+    "statementMinor": 7000,
+    "limitMinor": 50000,
+    "last4": "9001"
+   }
+  ],
+  "loans": [
+   {
+    "id": "l1",
+    "lender": "Brayan",
+    "currency": "USD",
+    "amountMinor": 2000
+   }
+  ],
+  "lent": [
+   {
+    "id": "e1",
+    "person": "Chepe",
+    "currency": "NIO",
+    "amountMinor": 40000
+   }
+  ]
+ },
+ "P05": {
+  "display": "NIO",
+  "lang": "es",
+  "cards": [
+   {
+    "id": "c-amex",
+    "name": "Amex Gold",
+    "currency": "USD",
+    "balanceMinor": 125033,
+    "minMinor": 6000,
+    "statementMinor": 125033,
+    "limitMinor": 1000000,
+    "last4": "0005"
+   },
+   {
+    "id": "c-bdf",
+    "name": "BDF Visa",
+    "currency": "NIO",
+    "balanceMinor": 1250000,
+    "minMinor": 125000,
+    "statementMinor": 1250000,
+    "limitMinor": 6000000,
+    "last4": "8812"
+   }
+  ],
+  "loans": [
+   {
+    "id": "l1",
+    "lender": "Banco Atlántida",
+    "currency": "USD",
+    "amountMinor": 450000,
+    "who": "entity"
+   }
+  ],
+  "lent": [
+   {
+    "id": "e1",
+    "person": "Silvia Ortega",
+    "currency": "USD",
+    "amountMinor": 30000
+   }
+  ],
+  "rateE4": 365000
+ },
+ "P06": {
+  "display": "NIO",
+  "lang": "es",
+  "cards": [
+   {
+    "id": "c-bnp",
+    "name": "Banpro clasica",
+    "currency": "USD",
+    "balanceMinor": 21480,
+    "minMinor": 2000,
+    "statementMinor": 21480,
+    "limitMinor": 120000,
+    "last4": "4477"
+   }
+  ],
+  "loans": [
+   {
+    "id": "l1",
+    "lender": "Chalo",
+    "currency": "NIO",
+    "amountMinor": 250000
+   }
+  ],
+  "lent": [
+   {
+    "id": "e1",
+    "person": "Neto",
+    "currency": "USD",
+    "amountMinor": 4000
+   }
+  ]
+ },
+ "P07": {
+  "display": "USD",
+  "lang": "en",
+  "cards": [
+   {
+    "id": "c-citi",
+    "name": "Citi Double Cash",
+    "currency": "USD",
+    "balanceMinor": 33310,
+    "minMinor": 3500,
+    "statementMinor": 33310,
+    "limitMinor": 800000,
+    "last4": "2020"
+   },
+   {
+    "id": "c-laf",
+    "name": "LAFISE Visa",
+    "currency": "NIO",
+    "balanceMinor": 612575,
+    "minMinor": 60000,
+    "statementMinor": 612575,
+    "limitMinor": 3000000,
+    "last4": "5151"
+   }
+  ],
+  "loans": [
+   {
+    "id": "l1",
+    "lender": "Marisol",
+    "currency": "NIO",
+    "amountMinor": 180000
+   }
+  ],
+  "lent": [
+   {
+    "id": "e1",
+    "person": "Ben",
+    "currency": "USD",
+    "amountMinor": 25000
+   }
+  ]
+ },
+ "P08": {
+  "display": "NIO",
+  "lang": "es",
+  "cards": [
+   {
+    "id": "c-bac",
+    "name": "BAC Visa empresarial",
+    "currency": "USD",
+    "balanceMinor": 265090,
+    "minMinor": 15000,
+    "statementMinor": 265090,
+    "limitMinor": 1500000,
+    "last4": "3131"
+   }
+  ],
+  "loans": [
+   {
+    "id": "l1",
+    "lender": "Don Aurelio",
+    "currency": "USD",
+    "amountMinor": 120000
+   }
+  ],
+  "lent": [
+   {
+    "id": "e1",
+    "person": "Nelson",
+    "currency": "NIO",
+    "amountMinor": 900000
+   }
+  ]
+ },
+ "P09": {
+  "display": "NIO",
+  "lang": "es",
+  "cards": [
+   {
+    "id": "c-bac",
+    "name": "BAC Visa",
+    "currency": "USD",
+    "balanceMinor": 14400,
+    "minMinor": 1500,
+    "statementMinor": 14400,
+    "limitMinor": 100000,
+    "last4": "7070"
+   },
+   {
+    "id": "c-bnp",
+    "name": "Banpro Mastercard",
+    "currency": "NIO",
+    "balanceMinor": 98025,
+    "minMinor": 10000,
+    "statementMinor": 98025,
+    "limitMinor": 1000000,
+    "last4": "6060"
+   }
+  ],
+  "loans": [
+   {
+    "id": "l1",
+    "lender": "Paula",
+    "currency": "USD",
+    "amountMinor": 35000
+   }
+  ],
+  "lent": [
+   {
+    "id": "e1",
+    "person": "Andrés",
+    "currency": "NIO",
+    "amountMinor": 210000
+   }
+  ],
+  "guestCur": "EUR",
+  "guestRate": {
+   "per": 0.92,
+   "asOf": "2026-12-20",
+   "source": "manual"
+  }
+ },
+ "P10": {
+  "display": "NIO",
+  "lang": "es",
+  "cards": [
+   {
+    "id": "c-bac",
+    "name": "BAC Visa",
+    "currency": "USD",
+    "balanceMinor": 18540,
+    "minMinor": 2500,
+    "statementMinor": 17000,
+    "limitMinor": 150000,
+    "last4": "4410"
+   },
+   {
+    "id": "c-laf",
+    "name": "LAFISE Mastercard",
+    "currency": "NIO",
+    "balanceMinor": 320050,
+    "minMinor": 40000,
+    "statementMinor": 300000,
+    "limitMinor": 2000000,
+    "last4": "7721"
+   }
+  ],
+  "loans": [
+   {
+    "id": "l1",
+    "lender": "Mario",
+    "currency": "USD",
+    "amountMinor": 60000
+   }
+  ],
+  "lent": [
+   {
+    "id": "e1",
+    "person": "Rosa",
+    "currency": "NIO",
+    "amountMinor": 150000
+   }
+  ]
+ }
+}
