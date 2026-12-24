@@ -8599,3 +8599,29 @@ fallan solo los tres especímenes declarados
 (captura882, la frontera y la YearCard de las olas
 de Estudio), ninguno de esta adenda; tipos en cero. Novedades: nota menor con el tema del
 Asesor.
+
+## 1.3.1038 — LA CURA DE LA LIBRETA (las dos cercas del Corredor)
+
+El Asesor ya no confunde la fecha con una cantidad
+ni un pago con lo que falta por pagar cuando le
+dictas tus movimientos. Es la cura de la Fase 4
+sobre la medida del Corredor, que no cerró el corte:
+sus dos cercas viajan en la libreta. Ningún monto
+de pago se sirve como resto debido: el resto solo
+se sirve computado de los actos, y el saldo previo
+cede siempre. Ningún número de día o fecha se lee
+como monto, y el lector de dictados ya no lee
+preguntas como actos: la fabricación de C3580 (el
+día 15 leído como monto) muere en su raíz. Viajan
+además el pronombre inglés por persona (C4931) y la
+moneda nombrada sin cambio inventado (C4229,
+C4596). Medida del Constructor: par v2 a v3 con 14
+filas movidas, 11 de la cura misma y 3 declaradas
+al Corredor como la clase del acto falso retirado
+(C1205, C1506, C2627); el par sin hilo contra v3 da
+113 distintas. Batería de la libreta 14 de 14;
+grupo de la casa 67 de 67 y tipos en cero. Corrida
+de la casa: 7.875 pruebas; fallan solo los tres
+especímenes declarados (captura882, la frontera y
+la YearCard), ninguno de esta cura; tipos en cero.
+Novedades: nota menor con el tema del Asesor.
