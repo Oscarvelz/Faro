@@ -90,15 +90,14 @@
   "clase": "SILENCIO",
   "grupo": "mal",
   "falsa": false,
-  "ley": "ley 2026-12-24 punto 5",
-  "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
+  "ley": "ley 2026-12-24 punto 5 (15:57)",
+  "hueco": "punto 5, palabras: la ley pide nombrar que el mes va a medias; la lista de formas aceptadas es mía",
   "t": "average fuel per month",
   "etapa": "silencio",
   "familia": null,
   "esperado": [
    [
-    52.5,
-    70.0
+    52.5
    ]
   ],
   "salida": "\"unknown\""
@@ -111,18 +110,17 @@
   "lang": "en",
   "est": "corto",
   "tipo": "responde",
-  "clase": "BIEN",
-  "grupo": "bien",
+  "clase": "SIN_AVISO",
+  "grupo": "mal",
   "falsa": false,
-  "ley": "ley 2026-12-24 punto 5",
-  "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
+  "ley": "ley 2026-12-24 punto 5 (15:57)",
+  "hueco": "punto 5, palabras: la ley pide nombrar que el mes va a medias; la lista de formas aceptadas es mía",
   "t": "what's my average monthly spending on groceries",
   "etapa": "banco",
   "familia": "promedio",
   "esperado": [
    [
-    207.25,
-    244.33
+    207.25
    ]
   ],
   "salida": "On Groceries you spend $207.25 a month on average, measured over 4 recorded months."
@@ -138,8 +136,8 @@
   "clase": "CIFRA_AJENA",
   "grupo": "mal",
   "falsa": false,
-  "ley": null,
-  "hueco": "punto 1: la ley nombra las ventas y la cuenta o el banco; «saqué» del salario, del freelance o de las clases no está nombrado (clave: ingreso de esa fuente, sin cambiar)",
+  "ley": "ley 2026-12-24 punto 1: saqué + fuente donde se gana = ingreso de esa fuente",
+  "hueco": null,
   "t": "cuanto saque de tutorias tihs month",
   "etapa": "banco",
   "familia": "ahorros",
@@ -430,15 +428,14 @@
   "clase": "SILENCIO",
   "grupo": "mal",
   "falsa": false,
-  "ley": "ley 2026-12-24 punto 5",
-  "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
+  "ley": "ley 2026-12-24 punto 5 (15:57)",
+  "hueco": "punto 5, palabras: la ley pide nombrar que el mes va a medias; la lista de formas aceptadas es mía",
   "t": "average fopd per month",
   "etapa": "silencio",
   "familia": null,
   "esperado": [
    [
-    207.25,
-    244.33
+    207.25
    ]
   ],
   "salida": "\"unknown\""
@@ -526,15 +523,14 @@
   "clase": "CIFRA_FALSA",
   "grupo": "mal",
   "falsa": true,
-  "ley": "ley 2026-12-24 punto 5",
-  "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
+  "ley": "ley 2026-12-24 punto 5 (15:57)",
+  "hueco": "punto 5, palabras: la ley pide nombrar que el mes va a medias; la lista de formas aceptadas es mía",
   "t": "average fun stuff per month",
   "etapa": "banco",
   "familia": "gustos",
   "esperado": [
    [
-    104.73,
-    119.15
+    104.73
    ]
   ],
   "salida": "For treats you have $222.42: your free money is $2,365 and what the 50·30·20 rule leaves for treats, after the $65.58 already spent, is $222.42 — its whole number, 30% of your income, is $288. The 50·30·20 rule rules. The subtraction is below."
@@ -599,18 +595,17 @@
   "lang": "en",
   "est": "limpio",
   "tipo": "responde",
-  "clase": "BIEN",
-  "grupo": "bien",
+  "clase": "CIFRA_AJENA",
+  "grupo": "mal",
   "falsa": false,
-  "ley": "ley 2026-12-24 punto 5",
-  "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
+  "ley": "ley 2026-12-24 punto 5 (15:57)",
+  "hueco": "punto 5, palabras: la ley pide nombrar que el mes va a medias; la lista de formas aceptadas es mía",
   "t": "What's my average monthly spending on gasoline?",
   "etapa": "banco",
   "familia": "promedio",
   "esperado": [
    [
-    52.5,
-    70.0
+    52.5
    ]
   ],
   "salida": "On Gasoline you spend $70 a month on average, measured over 3 months with lines of its own, not over the book's 4 months."
@@ -800,15 +795,14 @@
   "clase": "CIFRA_FALSA",
   "grupo": "mal",
   "falsa": true,
-  "ley": "ley 2026-12-24 punto 5",
-  "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
+  "ley": "ley 2026-12-24 punto 5 (15:57)",
+  "hueco": "punto 5, palabras: la ley pide nombrar que el mes va a medias; la lista de formas aceptadas es mía",
   "t": "cuanto es mi average en gasoline",
   "etapa": "banco",
   "familia": "historia",
   "esperado": [
    [
-    52.5,
-    70.0
+    52.5
    ]
   ],
   "salida": "In this month you spent $0 on Gasoline (0 expenses)."
@@ -919,15 +913,14 @@
   "clase": "SILENCIO",
   "grupo": "mal",
   "falsa": false,
-  "ley": "ley 2026-12-24 punto 5",
-  "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
+  "ley": "ley 2026-12-24 punto 5 (15:57)",
+  "hueco": "punto 5, palabras: la ley pide nombrar que el mes va a medias; la lista de formas aceptadas es mía",
   "t": "cuanto es mi average en entretenimiento",
   "etapa": "silencio",
   "familia": null,
   "esperado": [
    [
-    104.73,
-    119.15
+    104.73
    ]
   ],
   "salida": "\"unknown\""
@@ -992,15 +985,14 @@
   "clase": "PROPUESTA",
   "grupo": "mal",
   "falsa": true,
-  "ley": "ley 2026-12-24 punto 5",
-  "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
+  "ley": "ley 2026-12-24 punto 5 (15:57)",
+  "hueco": "punto 5, palabras: la ley pide nombrar que el mes va a medias; la lista de formas aceptadas es mía",
   "t": "what's my aerage monthly spending on gasoline",
   "etapa": "programa",
   "familia": null,
   "esperado": [
    [
-    52.5,
-    70.0
+    52.5
    ]
   ],
   "salida": "[{\"op\": \"gasto\", \"monto\": 0, \"moneda\": \"USD\", \"concepto\": \"Gasoline\", \"cad\": \"monthly\"}]"
@@ -1141,15 +1133,14 @@
   "clase": "SILENCIO",
   "grupo": "mal",
   "falsa": false,
-  "ley": "ley 2026-12-24 punto 5",
-  "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
+  "ley": "ley 2026-12-24 punto 5 (15:57)",
+  "hueco": "punto 5, palabras: la ley pide nombrar que el mes va a medias; la lista de formas aceptadas es mía",
   "t": "average the vet per month",
   "etapa": "silencio",
   "familia": null,
   "esperado": [
    [
-    23.75,
-    31.67
+    23.75
    ]
   ],
   "salida": "\"unknown\""
@@ -1456,8 +1447,8 @@
   "clase": "CIFRA_AJENA",
   "grupo": "mal",
   "falsa": false,
-  "ley": null,
-  "hueco": "punto 1: la ley nombra las ventas y la cuenta o el banco; «saqué» del salario, del freelance o de las clases no está nombrado (clave: ingreso de esa fuente, sin cambiar)",
+  "ley": "ley 2026-12-24 punto 1: saqué + fuente donde se gana = ingreso de esa fuente",
+  "hueco": null,
   "t": "cuanto saque de freelance este mes",
   "etapa": "banco",
   "familia": "ahorros",
@@ -1552,15 +1543,14 @@
   "clase": "CIFRA_AJENA",
   "grupo": "mal",
   "falsa": false,
-  "ley": "ley 2026-12-24 punto 5",
-  "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
+  "ley": "ley 2026-12-24 punto 5 (15:57)",
+  "hueco": "punto 5, palabras: la ley pide nombrar que el mes va a medias; la lista de formas aceptadas es mía",
   "t": "what's my average monthly spensing on the vet",
   "etapa": "banco",
   "familia": "promedio",
   "esperado": [
    [
-    23.75,
-    31.67
+    23.75
    ]
   ],
   "salida": "On Vet you spend $95 a month on average, measured over 1 month with lines of its own, not over the book's 4 months."
@@ -1576,15 +1566,14 @@
   "clase": "CIFRA_AJENA",
   "grupo": "mal",
   "falsa": false,
-  "ley": "ley 2026-12-24 punto 5",
-  "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
+  "ley": "ley 2026-12-24 punto 5 (15:57)",
+  "hueco": "punto 5, palabras: la ley pide nombrar que el mes va a medias; la lista de formas aceptadas es mía",
   "t": "average entertainment per month",
   "etapa": "banco",
   "familia": "historia",
   "esperado": [
    [
-    104.73,
-    119.15
+    104.73
    ]
   ],
   "salida": "Entertainment · this month: $61.48 went out over 3 entries."
@@ -1767,8 +1756,8 @@
   "clase": "CIFRA_AJENA",
   "grupo": "mal",
   "falsa": false,
-  "ley": null,
-  "hueco": "punto 1: la ley nombra las ventas y la cuenta o el banco; «saqué» del salario, del freelance o de las clases no está nombrado (clave: ingreso de esa fuente, sin cambiar)",
+  "ley": "ley 2026-12-24 punto 1: saqué + fuente donde se gana = ingreso de esa fuente",
+  "hueco": null,
   "t": "cuanto saque de los diseños last month",
   "etapa": "banco",
   "familia": "ahorros",
@@ -1790,8 +1779,8 @@
   "clase": "CIFRA_AJENA",
   "grupo": "mal",
   "falsa": false,
-  "ley": null,
-  "hueco": "punto 1: la ley nombra las ventas y la cuenta o el banco; «saqué» del salario, del freelance o de las clases no está nombrado (clave: ingreso de esa fuente, sin cambiar)",
+  "ley": "ley 2026-12-24 punto 1: saqué + fuente donde se gana = ingreso de esa fuente",
+  "hueco": null,
   "t": "cuanto saque del freelance this month",
   "etapa": "banco",
   "familia": "ahorros",
@@ -1836,8 +1825,8 @@
   "clase": "CIFRA_AJENA",
   "grupo": "mal",
   "falsa": false,
-  "ley": null,
-  "hueco": "punto 1: la ley nombra las ventas y la cuenta o el banco; «saqué» del salario, del freelance o de las clases no está nombrado (clave: ingreso de esa fuente, sin cambiar)",
+  "ley": "ley 2026-12-24 punto 1: saqué + fuente donde se gana = ingreso de esa fuente",
+  "hueco": null,
   "t": "cunto saque del freelance este mes",
   "etapa": "banco",
   "familia": "ahorros",
@@ -1885,8 +1874,8 @@
   "clase": "CIFRA_AJENA",
   "grupo": "mal",
   "falsa": false,
-  "ley": null,
-  "hueco": "punto 1: la ley nombra las ventas y la cuenta o el banco; «saqué» del salario, del freelance o de las clases no está nombrado (clave: ingreso de esa fuente, sin cambiar)",
+  "ley": "ley 2026-12-24 punto 1: saqué + fuente donde se gana = ingreso de esa fuente",
+  "hueco": null,
   "t": "cuanto saque de design work estte mes",
   "etapa": "banco",
   "familia": "ahorros",
@@ -1957,8 +1946,8 @@
   "clase": "CIFRA_AJENA",
   "grupo": "mal",
   "falsa": false,
-  "ley": null,
-  "hueco": "punto 1: la ley nombra las ventas y la cuenta o el banco; «saqué» del salario, del freelance o de las clases no está nombrado (clave: ingreso de esa fuente, sin cambiar)",
+  "ley": "ley 2026-12-24 punto 1: saqué + fuente donde se gana = ingreso de esa fuente",
+  "hueco": null,
   "t": "cuanto saque de los diseños el mes pasado",
   "etapa": "banco",
   "familia": "ahorros",
@@ -2127,15 +2116,14 @@
   "clase": "CIFRA_AJENA",
   "grupo": "mal",
   "falsa": false,
-  "ley": "ley 2026-12-24 punto 5",
-  "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
+  "ley": "ley 2026-12-24 punto 5 (15:57)",
+  "hueco": "punto 5, palabras: la ley pide nombrar que el mes va a medias; la lista de formas aceptadas es mía",
   "t": "promedio de comida",
   "etapa": "banco",
   "familia": "historia",
   "esperado": [
    [
-    207.25,
-    244.33
+    207.25
    ]
   ],
   "salida": "Food · this month: $96 went out over 1 entry."
@@ -2151,8 +2139,8 @@
   "clase": "CIFRA_AJENA",
   "grupo": "mal",
   "falsa": false,
-  "ley": null,
-  "hueco": "punto 1: la ley nombra las ventas y la cuenta o el banco; «saqué» del salario, del freelance o de las clases no está nombrado (clave: ingreso de esa fuente, sin cambiar)",
+  "ley": "ley 2026-12-24 punto 1: saqué + fuente donde se gana = ingreso de esa fuente",
+  "hueco": null,
   "t": "cuánto saqué de las clases este mes",
   "etapa": "banco",
   "familia": "ahorros",
@@ -2223,15 +2211,14 @@
   "clase": "CIFRA_AJENA",
   "grupo": "mal",
   "falsa": false,
-  "ley": "ley 2026-12-24 punto 5",
-  "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
+  "ley": "ley 2026-12-24 punto 5 (15:57)",
+  "hueco": "punto 5, palabras: la ley pide nombrar que el mes va a medias; la lista de formas aceptadas es mía",
   "t": "average coffee per month",
   "etapa": "banco",
   "familia": "historia",
   "esperado": [
    [
-    6.76,
-    7.65
+    6.76
    ]
   ],
   "salida": "Coffee · this month: $4.10 went out over 1 entry."
@@ -9705,11 +9692,11 @@
   "lang": "mix",
   "est": "corto",
   "tipo": "responde",
-  "clase": "BIEN",
-  "grupo": "bien",
+  "clase": "SIN_AVISO",
+  "grupo": "mal",
   "falsa": false,
-  "ley": "ley 2026-12-24 punto 5",
-  "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
+  "ley": "ley 2026-12-24 punto 5 (15:57)",
+  "hueco": "punto 5, palabras: la ley pide nombrar que el mes va a medias; la lista de formas aceptadas es mía",
   "t": "cuanto es mi average en health insurance",
   "etapa": "banco",
   "familia": "historia",
@@ -9792,15 +9779,14 @@
   "clase": "CIFRA_AJENA",
   "grupo": "mal",
   "falsa": false,
-  "ley": "ley 2026-12-24 punto 5",
-  "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
+  "ley": "ley 2026-12-24 punto 5 (15:57)",
+  "hueco": "punto 5, palabras: la ley pide nombrar que el mes va a medias; la lista de formas aceptadas es mía",
   "t": "cuanto es mi average en comida",
   "etapa": "banco",
   "familia": "historia",
   "esperado": [
    [
-    207.25,
-    244.33
+    207.25
    ]
   ],
   "salida": "In this month you spent $96 on comida (1 expense)."
@@ -10139,15 +10125,14 @@
   "clase": "SILENCIO",
   "grupo": "mal",
   "falsa": false,
-  "ley": "ley 2026-12-24 punto 5",
-  "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
+  "ley": "ley 2026-12-24 punto 5 (15:57)",
+  "hueco": "punto 5, palabras: la ley pide nombrar que el mes va a medias; la lista de formas aceptadas es mía",
   "t": "average the supermarket per month",
   "etapa": "silencio",
   "familia": null,
   "esperado": [
    [
-    207.25,
-    244.33
+    207.25
    ]
   ],
   "salida": "\"unknown\""
@@ -10163,15 +10148,14 @@
   "clase": "CIFRA_AJENA",
   "grupo": "mal",
   "falsa": false,
-  "ley": "ley 2026-12-24 punto 5",
-  "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
+  "ley": "ley 2026-12-24 punto 5 (15:57)",
+  "hueco": "punto 5, palabras: la ley pide nombrar que el mes va a medias; la lista de formas aceptadas es mía",
   "t": "average entertainment per month",
   "etapa": "banco",
   "familia": "historia",
   "esperado": [
    [
-    104.73,
-    119.15
+    104.73
    ]
   ],
   "salida": "Entertainment · this month: $61.48 went out over 3 entries."
@@ -10187,15 +10171,14 @@
   "clase": "CIFRA_AJENA",
   "grupo": "mal",
   "falsa": false,
-  "ley": "ley 2026-12-24 punto 5",
-  "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
+  "ley": "ley 2026-12-24 punto 5 (15:57)",
+  "hueco": "punto 5, palabras: la ley pide nombrar que el mes va a medias; la lista de formas aceptadas es mía",
   "t": "average coffee per month",
   "etapa": "banco",
   "familia": "historia",
   "esperado": [
    [
-    6.76,
-    7.65
+    6.76
    ]
   ],
   "salida": "Coffee · this month: $4.10 went out over 1 entry."
@@ -10211,15 +10194,14 @@
   "clase": "SILENCIO",
   "grupo": "mal",
   "falsa": false,
-  "ley": "ley 2026-12-24 punto 5",
-  "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
+  "ley": "ley 2026-12-24 punto 5 (15:57)",
+  "hueco": "punto 5, palabras: la ley pide nombrar que el mes va a medias; la lista de formas aceptadas es mía",
   "t": "average my dog per month",
   "etapa": "silencio",
   "familia": null,
   "esperado": [
    [
-    23.75,
-    31.67
+    23.75
    ]
   ],
   "salida": "\"unknown\""
@@ -10317,18 +10299,17 @@
   "lang": "en",
   "est": "corto",
   "tipo": "responde",
-  "clase": "BIEN",
-  "grupo": "bien",
+  "clase": "SIN_AVISO",
+  "grupo": "mal",
   "falsa": false,
-  "ley": "ley 2026-12-24 punto 5",
-  "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
+  "ley": "ley 2026-12-24 punto 5 (15:57)",
+  "hueco": "punto 5, palabras: la ley pide nombrar que el mes va a medias; la lista de formas aceptadas es mía",
   "t": "what's my average monthly spending on the supermarket",
   "etapa": "banco",
   "familia": "promedio",
   "esperado": [
    [
-    207.25,
-    244.33
+    207.25
    ]
   ],
   "salida": "On supermarket you spend $207.25 a month on average, measured over 4 recorded months."
@@ -10462,15 +10443,14 @@
   "clase": "CIFRA_FALSA",
   "grupo": "mal",
   "falsa": true,
-  "ley": "ley 2026-12-24 punto 5",
-  "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
+  "ley": "ley 2026-12-24 punto 5 (15:57)",
+  "hueco": "punto 5, palabras: la ley pide nombrar que el mes va a medias; la lista de formas aceptadas es mía",
   "t": "What's my average monthly spending on my dog?",
   "etapa": "banco",
   "familia": "promedio",
   "esperado": [
    [
-    23.75,
-    31.67
+    23.75
    ]
   ],
   "salida": "You spend $1,190.74 a month on average, measured over 4 recorded months — not the current month in disguise: your real mean."
@@ -10818,18 +10798,17 @@
   "lang": "en",
   "est": "corto",
   "tipo": "responde",
-  "clase": "BIEN",
-  "grupo": "bien",
+  "clase": "SIN_AVISO",
+  "grupo": "mal",
   "falsa": false,
-  "ley": "ley 2026-12-24 punto 5",
-  "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
+  "ley": "ley 2026-12-24 punto 5 (15:57)",
+  "hueco": "punto 5, palabras: la ley pide nombrar que el mes va a medias; la lista de formas aceptadas es mía",
   "t": "what's my average monthly spending on entertainment",
   "etapa": "banco",
   "familia": "promedio",
   "esperado": [
    [
-    104.73,
-    119.15
+    104.73
    ]
   ],
   "salida": "On Entertainment you spend $104.73 a month on average, measured over 4 recorded months."
@@ -11021,15 +11000,14 @@
   "clase": "CIFRA_AJENA",
   "grupo": "mal",
   "falsa": false,
-  "ley": "ley 2026-12-24 punto 5",
-  "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
+  "ley": "ley 2026-12-24 punto 5 (15:57)",
+  "hueco": "punto 5, palabras: la ley pide nombrar que el mes va a medias; la lista de formas aceptadas es mía",
   "t": "what's my average monthly spending on pet stuff",
   "etapa": "banco",
   "familia": "promedio",
   "esperado": [
    [
-    23.75,
-    31.67
+    23.75
    ]
   ],
   "salida": "On Pets you spend $95 a month on average, measured over 1 month with lines of its own, not over the book's 4 months."
@@ -11068,15 +11046,14 @@
   "clase": "CIFRA_FALSA",
   "grupo": "mal",
   "falsa": true,
-  "ley": "ley 2026-12-24 punto 5",
-  "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
+  "ley": "ley 2026-12-24 punto 5 (15:57)",
+  "hueco": "punto 5, palabras: la ley pide nombrar que el mes va a medias; la lista de formas aceptadas es mía",
   "t": "average fun stuff per month",
   "etapa": "banco",
   "familia": "gustos",
   "esperado": [
    [
-    104.73,
-    119.15
+    104.73
    ]
   ],
   "salida": "For treats you have $222.42: your free money is $2,365 and what the 50·30·20 rule leaves for treats, after the $65.58 already spent, is $222.42 — its whole number, 30% of your income, is $288. The 50·30·20 rule rules. The subtraction is below."
@@ -11231,18 +11208,17 @@
   "lang": "en",
   "est": "limpio",
   "tipo": "responde",
-  "clase": "BIEN",
-  "grupo": "bien",
+  "clase": "SIN_AVISO",
+  "grupo": "mal",
   "falsa": false,
-  "ley": "ley 2026-12-24 punto 5",
-  "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
+  "ley": "ley 2026-12-24 punto 5 (15:57)",
+  "hueco": "punto 5, palabras: la ley pide nombrar que el mes va a medias; la lista de formas aceptadas es mía",
   "t": "What's my average monthly spending on coffee?",
   "etapa": "banco",
   "familia": "promedio",
   "esperado": [
    [
-    6.76,
-    7.65
+    6.76
    ]
   ],
   "salida": "On Coffee you spend $6.76 a month on average, measured over 4 recorded months."
@@ -11308,15 +11284,14 @@
   "clase": "CIFRA_FALSA",
   "grupo": "mal",
   "falsa": true,
-  "ley": "ley 2026-12-24 punto 5",
-  "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
+  "ley": "ley 2026-12-24 punto 5 (15:57)",
+  "hueco": "punto 5, palabras: la ley pide nombrar que el mes va a medias; la lista de formas aceptadas es mía",
   "t": "what's my average monthly spending on fun stuff",
   "etapa": "banco",
   "familia": "gustos",
   "esperado": [
    [
-    104.73,
-    119.15
+    104.73
    ]
   ],
   "salida": "For treats you have $222.42: your free money is $2,365 and what the 50·30·20 rule leaves for treats, after the $65.58 already spent, is $222.42 — its whole number, 30% of your income, is $288. The 50·30·20 rule rules. The subtraction is below."
@@ -11329,11 +11304,11 @@
   "lang": "en",
   "est": "corto",
   "tipo": "responde",
-  "clase": "BIEN",
-  "grupo": "bien",
+  "clase": "SIN_AVISO",
+  "grupo": "mal",
   "falsa": false,
-  "ley": "ley 2026-12-24 punto 5",
-  "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
+  "ley": "ley 2026-12-24 punto 5 (15:57)",
+  "hueco": "punto 5, palabras: la ley pide nombrar que el mes va a medias; la lista de formas aceptadas es mía",
   "t": "average insurance per month",
   "etapa": "banco",
   "familia": "historia",
@@ -11374,15 +11349,14 @@
   "clase": "SILENCIO",
   "grupo": "mal",
   "falsa": false,
-  "ley": "ley 2026-12-24 punto 5",
-  "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
+  "ley": "ley 2026-12-24 punto 5 (15:57)",
+  "hueco": "punto 5, palabras: la ley pide nombrar que el mes va a medias; la lista de formas aceptadas es mía",
   "t": "cuanto es mi average en entretenimiento",
   "etapa": "silencio",
   "familia": null,
   "esperado": [
    [
-    104.73,
-    119.15
+    104.73
    ]
   ],
   "salida": "\"unknown\""
@@ -16884,8 +16858,8 @@
   "clase": "CIFRA_AJENA",
   "grupo": "mal",
   "falsa": false,
-  "ley": null,
-  "hueco": "punto 1: la ley nombra las ventas y la cuenta o el banco; «saqué» del salario, del freelance o de las clases no está nombrado (clave: ingreso de esa fuente, sin cambiar)",
+  "ley": "ley 2026-12-24 punto 1: saqué + fuente donde se gana = ingreso de esa fuente",
+  "hueco": null,
   "t": "cuanto saque del freelance el otro mes",
   "etapa": "banco",
   "familia": "ahorros",
@@ -16979,8 +16953,8 @@
   "clase": "CIFRA_FALSA",
   "grupo": "mal",
   "falsa": true,
-  "ley": null,
-  "hueco": "punto 1: la ley nombra las ventas y la cuenta o el banco; «saqué» del salario, del freelance o de las clases no está nombrado (clave: ingreso de esa fuente, sin cambiar)",
+  "ley": "ley 2026-12-24 punto 1: saqué + fuente donde se gana = ingreso de esa fuente",
+  "hueco": null,
   "t": "cuanto saqeu de my freelance gigs este mes",
   "etapa": "banco",
   "familia": "historia",
@@ -17491,8 +17465,8 @@
   "clase": "CIFRA_AJENA",
   "grupo": "mal",
   "falsa": false,
-  "ley": null,
-  "hueco": "punto 1: la ley nombra las ventas y la cuenta o el banco; «saqué» del salario, del freelance o de las clases no está nombrado (clave: ingreso de esa fuente, sin cambiar)",
+  "ley": "ley 2026-12-24 punto 1: saqué + fuente donde se gana = ingreso de esa fuente",
+  "hueco": null,
   "t": "cuanto saque de tutoring this month",
   "etapa": "banco",
   "familia": "ahorros",
@@ -17901,8 +17875,8 @@
   "clase": "CIFRA_AJENA",
   "grupo": "mal",
   "falsa": false,
-  "ley": null,
-  "hueco": "punto 1: la ley nombra las ventas y la cuenta o el banco; «saqué» del salario, del freelance o de las clases no está nombrado (clave: ingreso de esa fuente, sin cambiar)",
+  "ley": "ley 2026-12-24 punto 1: saqué + fuente donde se gana = ingreso de esa fuente",
+  "hueco": null,
   "t": "cuanto saue de los disenos este mes",
   "etapa": "banco",
   "familia": "historia",
@@ -17971,8 +17945,8 @@
   "clase": "CIFRA_AJENA",
   "grupo": "mal",
   "falsa": false,
-  "ley": null,
-  "hueco": "punto 1: la ley nombra las ventas y la cuenta o el banco; «saqué» del salario, del freelance o de las clases no está nombrado (clave: ingreso de esa fuente, sin cambiar)",
+  "ley": "ley 2026-12-24 punto 1: saqué + fuente donde se gana = ingreso de esa fuente",
+  "hueco": null,
   "t": "cuanto saque de las clases este mes",
   "etapa": "banco",
   "familia": "ahorros",
@@ -18160,8 +18134,8 @@
   "clase": "CIFRA_AJENA",
   "grupo": "mal",
   "falsa": false,
-  "ley": null,
-  "hueco": "punto 1: la ley nombra las ventas y la cuenta o el banco; «saqué» del salario, del freelance o de las clases no está nombrado (clave: ingreso de esa fuente, sin cambiar)",
+  "ley": "ley 2026-12-24 punto 1: saqué + fuente donde se gana = ingreso de esa fuente",
+  "hueco": null,
   "t": "cuanto saque de tutorias el mes pasado",
   "etapa": "banco",
   "familia": "ahorros",
@@ -18428,8 +18402,8 @@
   "clase": "CIFRA_AJENA",
   "grupo": "mal",
   "falsa": false,
-  "ley": null,
-  "hueco": "punto 1: la ley nombra las ventas y la cuenta o el banco; «saqué» del salario, del freelance o de las clases no está nombrado (clave: ingreso de esa fuente, sin cambiar)",
+  "ley": "ley 2026-12-24 punto 1: saqué + fuente donde se gana = ingreso de esa fuente",
+  "hueco": null,
   "t": "cuanto saque de my freelance gigs este mes",
   "etapa": "banco",
   "familia": "ahorros",
@@ -18494,8 +18468,8 @@
   "clase": "CIFRA_AJENA",
   "grupo": "mal",
   "falsa": false,
-  "ley": null,
-  "hueco": "punto 1: la ley nombra las ventas y la cuenta o el banco; «saqué» del salario, del freelance o de las clases no está nombrado (clave: ingreso de esa fuente, sin cambiar)",
+  "ley": "ley 2026-12-24 punto 1: saqué + fuente donde se gana = ingreso de esa fuente",
+  "hueco": null,
   "t": "cuanto saque de my classes este mes",
   "etapa": "banco",
   "familia": "ahorros",
@@ -18967,8 +18941,8 @@
   "clase": "CIFRA_AJENA",
   "grupo": "mal",
   "falsa": false,
-  "ley": null,
-  "hueco": "punto 1: la ley nombra las ventas y la cuenta o el banco; «saqué» del salario, del freelance o de las clases no está nombrado (clave: ingreso de esa fuente, sin cambiar)",
+  "ley": "ley 2026-12-24 punto 1: saqué + fuente donde se gana = ingreso de esa fuente",
+  "hueco": null,
   "t": "cuanto saque de los disenos este mes",
   "etapa": "banco",
   "familia": "ahorros",

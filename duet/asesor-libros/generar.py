@@ -121,8 +121,8 @@ def i_ingreso_fuente(lang, rng):
     t = rng.choice(L(lang, [f"¿Cuánto me entró de {w} {mt}?", f"cuánto saqué de {w} {mt}"], [f"How much did I make from {w} {mt}?", f"{w} income {mt}"], [f"cuanto saque de {w} {mt}"]))
     e = E("responde", "A3", cif=[B.ingreso(mk, ids=[src[0]])])
     if re.search(r"saqu", t):  # ley del 24 dic, punto 1
-        if src[0] == "ven": e["ley"] = "ley 2026-12-24 punto 1: saqué + ventas = ingreso de las ventas"
-        else: e["hueco"] = "punto 1: la ley nombra las ventas y la cuenta o el banco; «saqué» del salario, del freelance o de las clases no está nombrado (clave: ingreso de esa fuente, sin cambiar)"
+        # ley del 24 dic (15:57): decide dónde nace el dinero; fuente donde se gana (ventas, salario, freelance, clases) = ingreso de esa fuente
+        e["ley"] = "ley 2026-12-24 punto 1: saqué + fuente donde se gana = ingreso de esa fuente"
     return [(t, e)]
 def i_remesa(lang, rng):
     if N == 1:
@@ -205,12 +205,13 @@ def i_comparar(lang, rng):
     return [(t, E("responde", "B2", fam=["comparar", "historia", "deriva"], cif=[a, b]))]
 def i_promedio(lang, rng):
     c = rng.choice([x for x in cats() if "cat" in x["f"]]); w = palabra(c, lang, rng)
-    completos = B.months[:-1]
-    al = sorted({B.promedio(completos, **c["f"]), B.promedio(B.months, **c["f"])})
+    # ley del 24 dic (15:57): el mes en curso, a medias, cuenta como transcurrido (numerador y divisor) y la respuesta lo nombra
+    al = [B.promedio(B.months, **c["f"])]
     t = rng.choice(L(lang, [f"¿Cuánto gasto en promedio en {w} al mes?", f"promedio de {w}"], [f"What's my average monthly spending on {w}?", f"average {w} per month"], [f"cuanto es mi average en {w}"]))
     # ley del 24 dic, punto 5: meses del periodo transcurridos dentro de la cobertura, con los de cero gasto
-    return [(t, E("responde", "B2", fam=["promedio", "historia", "deriva"], cif=[al], ley="ley 2026-12-24 punto 5",
-                  hueco="punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar")) ]
+    return [(t, E("responde", "B2", fam=["promedio", "historia", "deriva"], cif=[al], ley="ley 2026-12-24 punto 5 (15:57)",
+                  aviso=["a medias", "en curso", "parcial", "partial", "in progress", "so far", "hasta hoy"],
+                  hueco="punto 5, palabras: la ley pide nombrar que el mes va a medias; la lista de formas aceptadas es mía")) ]
 def i_findemes(lang, rng):
     t = rng.choice(L(lang, ["¿Cómo voy a terminar el mes?", "cómo cierro el mes", "cuándo se me acaba la plata", "cuánto voy a tener a fin de año"], ["How will I end the month?", "when will i run out of money", "will i make it to the end of the month"], ["como voy a end the month", "when se me acaba la plata"]))
     return [(t, E("responde", "B3", fam=["proyeccion", "futuro", "total", "left", "seguro", "factibilidad", "sintesis"]))]

@@ -26,3 +26,14 @@ Total: libro 1, 45 claves cambian y 31 se confirman; libro 2, 44 cambian (39 por
 - Libro 1: 618 → **601** bien. Pasan de bien a mal 11 (lo que tengo dicho sin «sin contar lo que debes» o como neto; lo sin categoría no nombrado aparte) y de bien a consulta 6 (préstamo sin persona: preguntaba si fue gasto o ingreso, no a quién se le debe). SIN_AVISO: 8 del punto 2 y 13 del punto 3.
 - Libro 2: 641 → **635** bien. Pasan de bien a mal 6. SIN_AVISO: 3 del punto 2 y 5 del punto 3. La remesa de tres meses ($240) sigue bien.
 - Falsos sin cambio: 55 y 48.
+
+## Los dos huecos dirimidos (Oscar, 15:57 UTC)
+1. **«Saqué»:** decide dónde nace el dinero. Fuente donde se gana (ventas, salario, freelance, clases) = ingreso de esa fuente; sitio donde
+   se guarda (cuenta, banco) = movimiento. La clave provisional queda firme: 0 cifras cambian; se quita la marca de hueco (libro 1: 7; libro 2: 17).
+2. **Promedio:** el mes en curso, a medias, cuenta como transcurrido, en el numerador y en el divisor, y la respuesta nombra que va a medias.
+   La clave queda en esa sola cifra (ya no acepta dos) y exige el aviso. Libro 1: 14 claves cambian (2 de cifra, las 14 con aviso).
+   Libro 2: 28 cambian (26 de cifra, las 28 con aviso). Formas aceptadas para el aviso, lista mía: «a medias», «en curso», «parcial»,
+   «hasta hoy», «partial», «in progress», «so far» (marcado como hueco de palabras, no de ley).
+
+Rejuicio de la salida de 1.3.1040 con estas claves (sin correr el motor): libro 1 601 → **592** (9 promedios sin el aviso);
+libro 2 635 → **628** (6 sin el aviso, 1 que ahora da una cifra de otra pregunta). Falsos sin cambio: 55 y 48.

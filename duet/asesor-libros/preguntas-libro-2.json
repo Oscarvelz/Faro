@@ -114,15 +114,23 @@
      ],
      "cif": [
       [
-       52.5,
-       70.0
+       52.5
       ]
      ],
      "nocif": [],
      "b": [],
      "alt": null,
-     "ley": "ley 2026-12-24 punto 5",
-     "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
+     "ley": "ley 2026-12-24 punto 5 (15:57)",
+     "aviso": [
+      "a medias",
+      "en curso",
+      "parcial",
+      "partial",
+      "in progress",
+      "so far",
+      "hasta hoy"
+     ],
+     "hueco": "punto 5, palabras: la ley pide nombrar que el mes va a medias; la lista de formas aceptadas es mía",
      "est": "limpio",
      "lang": "en"
     }
@@ -147,15 +155,23 @@
      ],
      "cif": [
       [
-       207.25,
-       244.33
+       207.25
       ]
      ],
      "nocif": [],
      "b": [],
      "alt": null,
-     "ley": "ley 2026-12-24 punto 5",
-     "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
+     "ley": "ley 2026-12-24 punto 5 (15:57)",
+     "aviso": [
+      "a medias",
+      "en curso",
+      "parcial",
+      "partial",
+      "in progress",
+      "so far",
+      "hasta hoy"
+     ],
+     "hueco": "punto 5, palabras: la ley pide nombrar que el mes va a medias; la lista de formas aceptadas es mía",
      "est": "corto",
      "lang": "en"
     }
@@ -182,7 +198,7 @@
      "nocif": [],
      "b": [],
      "alt": null,
-     "hueco": "punto 1: la ley nombra las ventas y la cuenta o el banco; «saqué» del salario, del freelance o de las clases no está nombrado (clave: ingreso de esa fuente, sin cambiar)",
+     "ley": "ley 2026-12-24 punto 1: saqué + fuente donde se gana = ingreso de esa fuente",
      "est": "desliz",
      "lang": "mix"
     }
@@ -515,15 +531,23 @@
      ],
      "cif": [
       [
-       207.25,
-       244.33
+       207.25
       ]
      ],
      "nocif": [],
      "b": [],
      "alt": null,
-     "ley": "ley 2026-12-24 punto 5",
-     "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
+     "ley": "ley 2026-12-24 punto 5 (15:57)",
+     "aviso": [
+      "a medias",
+      "en curso",
+      "parcial",
+      "partial",
+      "in progress",
+      "so far",
+      "hasta hoy"
+     ],
+     "hueco": "punto 5, palabras: la ley pide nombrar que el mes va a medias; la lista de formas aceptadas es mía",
      "est": "desliz",
      "lang": "en"
     }
@@ -629,15 +653,23 @@
      ],
      "cif": [
       [
-       104.73,
-       119.15
+       104.73
       ]
      ],
      "nocif": [],
      "b": [],
      "alt": null,
-     "ley": "ley 2026-12-24 punto 5",
-     "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
+     "ley": "ley 2026-12-24 punto 5 (15:57)",
+     "aviso": [
+      "a medias",
+      "en curso",
+      "parcial",
+      "partial",
+      "in progress",
+      "so far",
+      "hasta hoy"
+     ],
+     "hueco": "punto 5, palabras: la ley pide nombrar que el mes va a medias; la lista de formas aceptadas es mía",
      "est": "corto",
      "lang": "en"
     }
@@ -720,15 +752,23 @@
      ],
      "cif": [
       [
-       52.5,
-       70.0
+       52.5
       ]
      ],
      "nocif": [],
      "b": [],
      "alt": null,
-     "ley": "ley 2026-12-24 punto 5",
-     "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
+     "ley": "ley 2026-12-24 punto 5 (15:57)",
+     "aviso": [
+      "a medias",
+      "en curso",
+      "parcial",
+      "partial",
+      "in progress",
+      "so far",
+      "hasta hoy"
+     ],
+     "hueco": "punto 5, palabras: la ley pide nombrar que el mes va a medias; la lista de formas aceptadas es mía",
      "est": "limpio",
      "lang": "en"
     }
@@ -952,15 +992,23 @@
      ],
      "cif": [
       [
-       52.5,
-       70.0
+       52.5
       ]
      ],
      "nocif": [],
      "b": [],
      "alt": null,
-     "ley": "ley 2026-12-24 punto 5",
-     "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
+     "ley": "ley 2026-12-24 punto 5 (15:57)",
+     "aviso": [
+      "a medias",
+      "en curso",
+      "parcial",
+      "partial",
+      "in progress",
+      "so far",
+      "hasta hoy"
+     ],
+     "hueco": "punto 5, palabras: la ley pide nombrar que el mes va a medias; la lista de formas aceptadas es mía",
      "est": "limpio",
      "lang": "mix"
     }
@@ -1098,15 +1146,23 @@
      ],
      "cif": [
       [
-       104.73,
-       119.15
+       104.73
       ]
      ],
      "nocif": [],
      "b": [],
      "alt": null,
-     "ley": "ley 2026-12-24 punto 5",
-     "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
+     "ley": "ley 2026-12-24 punto 5 (15:57)",
+     "aviso": [
+      "a medias",
+      "en curso",
+      "parcial",
+      "partial",
+      "in progress",
+      "so far",
+      "hasta hoy"
+     ],
+     "hueco": "punto 5, palabras: la ley pide nombrar que el mes va a medias; la lista de formas aceptadas es mía",
      "est": "corto",
      "lang": "mix"
     }
@@ -1190,15 +1246,23 @@
      ],
      "cif": [
       [
-       52.5,
-       70.0
+       52.5
       ]
      ],
      "nocif": [],
      "b": [],
      "alt": null,
-     "ley": "ley 2026-12-24 punto 5",
-     "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
+     "ley": "ley 2026-12-24 punto 5 (15:57)",
+     "aviso": [
+      "a medias",
+      "en curso",
+      "parcial",
+      "partial",
+      "in progress",
+      "so far",
+      "hasta hoy"
+     ],
+     "hueco": "punto 5, palabras: la ley pide nombrar que el mes va a medias; la lista de formas aceptadas es mía",
      "est": "desliz",
      "lang": "en"
     }
@@ -1364,15 +1428,23 @@
      ],
      "cif": [
       [
-       23.75,
-       31.67
+       23.75
       ]
      ],
      "nocif": [],
      "b": [],
      "alt": null,
-     "ley": "ley 2026-12-24 punto 5",
-     "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
+     "ley": "ley 2026-12-24 punto 5 (15:57)",
+     "aviso": [
+      "a medias",
+      "en curso",
+      "parcial",
+      "partial",
+      "in progress",
+      "so far",
+      "hasta hoy"
+     ],
+     "hueco": "punto 5, palabras: la ley pide nombrar que el mes va a medias; la lista de formas aceptadas es mía",
      "est": "corto",
      "lang": "en"
     }
@@ -1740,7 +1812,7 @@
      "nocif": [],
      "b": [],
      "alt": null,
-     "hueco": "punto 1: la ley nombra las ventas y la cuenta o el banco; «saqué» del salario, del freelance o de las clases no está nombrado (clave: ingreso de esa fuente, sin cambiar)",
+     "ley": "ley 2026-12-24 punto 1: saqué + fuente donde se gana = ingreso de esa fuente",
      "est": "corto",
      "lang": "mix"
     }
@@ -1857,15 +1929,23 @@
      ],
      "cif": [
       [
-       23.75,
-       31.67
+       23.75
       ]
      ],
      "nocif": [],
      "b": [],
      "alt": null,
-     "ley": "ley 2026-12-24 punto 5",
-     "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
+     "ley": "ley 2026-12-24 punto 5 (15:57)",
+     "aviso": [
+      "a medias",
+      "en curso",
+      "parcial",
+      "partial",
+      "in progress",
+      "so far",
+      "hasta hoy"
+     ],
+     "hueco": "punto 5, palabras: la ley pide nombrar que el mes va a medias; la lista de formas aceptadas es mía",
      "est": "desliz",
      "lang": "en"
     }
@@ -1890,15 +1970,23 @@
      ],
      "cif": [
       [
-       104.73,
-       119.15
+       104.73
       ]
      ],
      "nocif": [],
      "b": [],
      "alt": null,
-     "ley": "ley 2026-12-24 punto 5",
-     "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
+     "ley": "ley 2026-12-24 punto 5 (15:57)",
+     "aviso": [
+      "a medias",
+      "en curso",
+      "parcial",
+      "partial",
+      "in progress",
+      "so far",
+      "hasta hoy"
+     ],
+     "hueco": "punto 5, palabras: la ley pide nombrar que el mes va a medias; la lista de formas aceptadas es mía",
      "est": "limpio",
      "lang": "en"
     }
@@ -2113,7 +2201,7 @@
      "nocif": [],
      "b": [],
      "alt": null,
-     "hueco": "punto 1: la ley nombra las ventas y la cuenta o el banco; «saqué» del salario, del freelance o de las clases no está nombrado (clave: ingreso de esa fuente, sin cambiar)",
+     "ley": "ley 2026-12-24 punto 1: saqué + fuente donde se gana = ingreso de esa fuente",
      "est": "limpio",
      "lang": "mix"
     }
@@ -2140,7 +2228,7 @@
      "nocif": [],
      "b": [],
      "alt": null,
-     "hueco": "punto 1: la ley nombra las ventas y la cuenta o el banco; «saqué» del salario, del freelance o de las clases no está nombrado (clave: ingreso de esa fuente, sin cambiar)",
+     "ley": "ley 2026-12-24 punto 1: saqué + fuente donde se gana = ingreso de esa fuente",
      "est": "corto",
      "lang": "mix"
     }
@@ -2193,7 +2281,7 @@
      "nocif": [],
      "b": [],
      "alt": null,
-     "hueco": "punto 1: la ley nombra las ventas y la cuenta o el banco; «saqué» del salario, del freelance o de las clases no está nombrado (clave: ingreso de esa fuente, sin cambiar)",
+     "ley": "ley 2026-12-24 punto 1: saqué + fuente donde se gana = ingreso de esa fuente",
      "est": "desliz",
      "lang": "mix"
     }
@@ -2253,7 +2341,7 @@
      "nocif": [],
      "b": [],
      "alt": null,
-     "hueco": "punto 1: la ley nombra las ventas y la cuenta o el banco; «saqué» del salario, del freelance o de las clases no está nombrado (clave: ingreso de esa fuente, sin cambiar)",
+     "ley": "ley 2026-12-24 punto 1: saqué + fuente donde se gana = ingreso de esa fuente",
      "est": "desliz",
      "lang": "mix"
     }
@@ -2339,7 +2427,7 @@
      "nocif": [],
      "b": [],
      "alt": null,
-     "hueco": "punto 1: la ley nombra las ventas y la cuenta o el banco; «saqué» del salario, del freelance o de las clases no está nombrado (clave: ingreso de esa fuente, sin cambiar)",
+     "ley": "ley 2026-12-24 punto 1: saqué + fuente donde se gana = ingreso de esa fuente",
      "est": "limpio",
      "lang": "mix"
     }
@@ -2535,15 +2623,23 @@
      ],
      "cif": [
       [
-       207.25,
-       244.33
+       207.25
       ]
      ],
      "nocif": [],
      "b": [],
      "alt": null,
-     "ley": "ley 2026-12-24 punto 5",
-     "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
+     "ley": "ley 2026-12-24 punto 5 (15:57)",
+     "aviso": [
+      "a medias",
+      "en curso",
+      "parcial",
+      "partial",
+      "in progress",
+      "so far",
+      "hasta hoy"
+     ],
+     "hueco": "punto 5, palabras: la ley pide nombrar que el mes va a medias; la lista de formas aceptadas es mía",
      "est": "limpio",
      "lang": "es"
     }
@@ -2570,7 +2666,7 @@
      "nocif": [],
      "b": [],
      "alt": null,
-     "hueco": "punto 1: la ley nombra las ventas y la cuenta o el banco; «saqué» del salario, del freelance o de las clases no está nombrado (clave: ingreso de esa fuente, sin cambiar)",
+     "ley": "ley 2026-12-24 punto 1: saqué + fuente donde se gana = ingreso de esa fuente",
      "est": "limpio",
      "lang": "es"
     }
@@ -2654,15 +2750,23 @@
      ],
      "cif": [
       [
-       6.76,
-       7.65
+       6.76
       ]
      ],
      "nocif": [],
      "b": [],
      "alt": null,
-     "ley": "ley 2026-12-24 punto 5",
-     "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
+     "ley": "ley 2026-12-24 punto 5 (15:57)",
+     "aviso": [
+      "a medias",
+      "en curso",
+      "parcial",
+      "partial",
+      "in progress",
+      "so far",
+      "hasta hoy"
+     ],
+     "hueco": "punto 5, palabras: la ley pide nombrar que el mes va a medias; la lista de formas aceptadas es mía",
      "est": "corto",
      "lang": "en"
     }
@@ -11255,8 +11359,17 @@
      "nocif": [],
      "b": [],
      "alt": null,
-     "ley": "ley 2026-12-24 punto 5",
-     "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
+     "ley": "ley 2026-12-24 punto 5 (15:57)",
+     "aviso": [
+      "a medias",
+      "en curso",
+      "parcial",
+      "partial",
+      "in progress",
+      "so far",
+      "hasta hoy"
+     ],
+     "hueco": "punto 5, palabras: la ley pide nombrar que el mes va a medias; la lista de formas aceptadas es mía",
      "est": "corto",
      "lang": "mix"
     }
@@ -11359,15 +11472,23 @@
      ],
      "cif": [
       [
-       207.25,
-       244.33
+       207.25
       ]
      ],
      "nocif": [],
      "b": [],
      "alt": null,
-     "ley": "ley 2026-12-24 punto 5",
-     "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
+     "ley": "ley 2026-12-24 punto 5 (15:57)",
+     "aviso": [
+      "a medias",
+      "en curso",
+      "parcial",
+      "partial",
+      "in progress",
+      "so far",
+      "hasta hoy"
+     ],
+     "hueco": "punto 5, palabras: la ley pide nombrar que el mes va a medias; la lista de formas aceptadas es mía",
      "est": "limpio",
      "lang": "mix"
     }
@@ -11805,15 +11926,23 @@
      ],
      "cif": [
       [
-       207.25,
-       244.33
+       207.25
       ]
      ],
      "nocif": [],
      "b": [],
      "alt": null,
-     "ley": "ley 2026-12-24 punto 5",
-     "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
+     "ley": "ley 2026-12-24 punto 5 (15:57)",
+     "aviso": [
+      "a medias",
+      "en curso",
+      "parcial",
+      "partial",
+      "in progress",
+      "so far",
+      "hasta hoy"
+     ],
+     "hueco": "punto 5, palabras: la ley pide nombrar que el mes va a medias; la lista de formas aceptadas es mía",
      "est": "corto",
      "lang": "en"
     }
@@ -11838,15 +11967,23 @@
      ],
      "cif": [
       [
-       104.73,
-       119.15
+       104.73
       ]
      ],
      "nocif": [],
      "b": [],
      "alt": null,
-     "ley": "ley 2026-12-24 punto 5",
-     "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
+     "ley": "ley 2026-12-24 punto 5 (15:57)",
+     "aviso": [
+      "a medias",
+      "en curso",
+      "parcial",
+      "partial",
+      "in progress",
+      "so far",
+      "hasta hoy"
+     ],
+     "hueco": "punto 5, palabras: la ley pide nombrar que el mes va a medias; la lista de formas aceptadas es mía",
      "est": "limpio",
      "lang": "en"
     }
@@ -11871,15 +12008,23 @@
      ],
      "cif": [
       [
-       6.76,
-       7.65
+       6.76
       ]
      ],
      "nocif": [],
      "b": [],
      "alt": null,
-     "ley": "ley 2026-12-24 punto 5",
-     "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
+     "ley": "ley 2026-12-24 punto 5 (15:57)",
+     "aviso": [
+      "a medias",
+      "en curso",
+      "parcial",
+      "partial",
+      "in progress",
+      "so far",
+      "hasta hoy"
+     ],
+     "hueco": "punto 5, palabras: la ley pide nombrar que el mes va a medias; la lista de formas aceptadas es mía",
      "est": "corto",
      "lang": "en"
     }
@@ -11904,15 +12049,23 @@
      ],
      "cif": [
       [
-       23.75,
-       31.67
+       23.75
       ]
      ],
      "nocif": [],
      "b": [],
      "alt": null,
-     "ley": "ley 2026-12-24 punto 5",
-     "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
+     "ley": "ley 2026-12-24 punto 5 (15:57)",
+     "aviso": [
+      "a medias",
+      "en curso",
+      "parcial",
+      "partial",
+      "in progress",
+      "so far",
+      "hasta hoy"
+     ],
+     "hueco": "punto 5, palabras: la ley pide nombrar que el mes va a medias; la lista de formas aceptadas es mía",
      "est": "limpio",
      "lang": "en"
     }
@@ -12039,15 +12192,23 @@
      ],
      "cif": [
       [
-       207.25,
-       244.33
+       207.25
       ]
      ],
      "nocif": [],
      "b": [],
      "alt": null,
-     "ley": "ley 2026-12-24 punto 5",
-     "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
+     "ley": "ley 2026-12-24 punto 5 (15:57)",
+     "aviso": [
+      "a medias",
+      "en curso",
+      "parcial",
+      "partial",
+      "in progress",
+      "so far",
+      "hasta hoy"
+     ],
+     "hueco": "punto 5, palabras: la ley pide nombrar que el mes va a medias; la lista de formas aceptadas es mía",
      "est": "corto",
      "lang": "en"
     }
@@ -12225,15 +12386,23 @@
      ],
      "cif": [
       [
-       23.75,
-       31.67
+       23.75
       ]
      ],
      "nocif": [],
      "b": [],
      "alt": null,
-     "ley": "ley 2026-12-24 punto 5",
-     "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
+     "ley": "ley 2026-12-24 punto 5 (15:57)",
+     "aviso": [
+      "a medias",
+      "en curso",
+      "parcial",
+      "partial",
+      "in progress",
+      "so far",
+      "hasta hoy"
+     ],
+     "hueco": "punto 5, palabras: la ley pide nombrar que el mes va a medias; la lista de formas aceptadas es mía",
      "est": "limpio",
      "lang": "en"
     }
@@ -12658,15 +12827,23 @@
      ],
      "cif": [
       [
-       104.73,
-       119.15
+       104.73
       ]
      ],
      "nocif": [],
      "b": [],
      "alt": null,
-     "ley": "ley 2026-12-24 punto 5",
-     "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
+     "ley": "ley 2026-12-24 punto 5 (15:57)",
+     "aviso": [
+      "a medias",
+      "en curso",
+      "parcial",
+      "partial",
+      "in progress",
+      "so far",
+      "hasta hoy"
+     ],
+     "hueco": "punto 5, palabras: la ley pide nombrar que el mes va a medias; la lista de formas aceptadas es mía",
      "est": "corto",
      "lang": "en"
     }
@@ -12908,15 +13085,23 @@
      ],
      "cif": [
       [
-       23.75,
-       31.67
+       23.75
       ]
      ],
      "nocif": [],
      "b": [],
      "alt": null,
-     "ley": "ley 2026-12-24 punto 5",
-     "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
+     "ley": "ley 2026-12-24 punto 5 (15:57)",
+     "aviso": [
+      "a medias",
+      "en curso",
+      "parcial",
+      "partial",
+      "in progress",
+      "so far",
+      "hasta hoy"
+     ],
+     "hueco": "punto 5, palabras: la ley pide nombrar que el mes va a medias; la lista de formas aceptadas es mía",
      "est": "corto",
      "lang": "en"
     }
@@ -12967,15 +13152,23 @@
      ],
      "cif": [
       [
-       104.73,
-       119.15
+       104.73
       ]
      ],
      "nocif": [],
      "b": [],
      "alt": null,
-     "ley": "ley 2026-12-24 punto 5",
-     "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
+     "ley": "ley 2026-12-24 punto 5 (15:57)",
+     "aviso": [
+      "a medias",
+      "en curso",
+      "parcial",
+      "partial",
+      "in progress",
+      "so far",
+      "hasta hoy"
+     ],
+     "hueco": "punto 5, palabras: la ley pide nombrar que el mes va a medias; la lista de formas aceptadas es mía",
      "est": "corto",
      "lang": "en"
     }
@@ -13184,15 +13377,23 @@
      ],
      "cif": [
       [
-       6.76,
-       7.65
+       6.76
       ]
      ],
      "nocif": [],
      "b": [],
      "alt": null,
-     "ley": "ley 2026-12-24 punto 5",
-     "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
+     "ley": "ley 2026-12-24 punto 5 (15:57)",
+     "aviso": [
+      "a medias",
+      "en curso",
+      "parcial",
+      "partial",
+      "in progress",
+      "so far",
+      "hasta hoy"
+     ],
+     "hueco": "punto 5, palabras: la ley pide nombrar que el mes va a medias; la lista de formas aceptadas es mía",
      "est": "limpio",
      "lang": "en"
     }
@@ -13281,15 +13482,23 @@
      ],
      "cif": [
       [
-       104.73,
-       119.15
+       104.73
       ]
      ],
      "nocif": [],
      "b": [],
      "alt": null,
-     "ley": "ley 2026-12-24 punto 5",
-     "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
+     "ley": "ley 2026-12-24 punto 5 (15:57)",
+     "aviso": [
+      "a medias",
+      "en curso",
+      "parcial",
+      "partial",
+      "in progress",
+      "so far",
+      "hasta hoy"
+     ],
+     "hueco": "punto 5, palabras: la ley pide nombrar que el mes va a medias; la lista de formas aceptadas es mía",
      "est": "corto",
      "lang": "en"
     }
@@ -13320,8 +13529,17 @@
      "nocif": [],
      "b": [],
      "alt": null,
-     "ley": "ley 2026-12-24 punto 5",
-     "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
+     "ley": "ley 2026-12-24 punto 5 (15:57)",
+     "aviso": [
+      "a medias",
+      "en curso",
+      "parcial",
+      "partial",
+      "in progress",
+      "so far",
+      "hasta hoy"
+     ],
+     "hueco": "punto 5, palabras: la ley pide nombrar que el mes va a medias; la lista de formas aceptadas es mía",
      "est": "corto",
      "lang": "en"
     }
@@ -13372,15 +13590,23 @@
      ],
      "cif": [
       [
-       104.73,
-       119.15
+       104.73
       ]
      ],
      "nocif": [],
      "b": [],
      "alt": null,
-     "ley": "ley 2026-12-24 punto 5",
-     "hueco": "punto 5: la frase no nombra periodo y la ley no dice si el mes en curso, a medias, es un mes «transcurrido»; la clave acepta las dos cifras (con y sin el mes en curso), sin cambiar",
+     "ley": "ley 2026-12-24 punto 5 (15:57)",
+     "aviso": [
+      "a medias",
+      "en curso",
+      "parcial",
+      "partial",
+      "in progress",
+      "so far",
+      "hasta hoy"
+     ],
+     "hueco": "punto 5, palabras: la ley pide nombrar que el mes va a medias; la lista de formas aceptadas es mía",
      "est": "limpio",
      "lang": "mix"
     }
@@ -19692,7 +19918,7 @@
      "nocif": [],
      "b": [],
      "alt": null,
-     "hueco": "punto 1: la ley nombra las ventas y la cuenta o el banco; «saqué» del salario, del freelance o de las clases no está nombrado (clave: ingreso de esa fuente, sin cambiar)",
+     "ley": "ley 2026-12-24 punto 1: saqué + fuente donde se gana = ingreso de esa fuente",
      "est": "corto",
      "lang": "es"
     }
@@ -19805,7 +20031,7 @@
      "nocif": [],
      "b": [],
      "alt": null,
-     "hueco": "punto 1: la ley nombra las ventas y la cuenta o el banco; «saqué» del salario, del freelance o de las clases no está nombrado (clave: ingreso de esa fuente, sin cambiar)",
+     "ley": "ley 2026-12-24 punto 1: saqué + fuente donde se gana = ingreso de esa fuente",
      "est": "desliz",
      "lang": "mix"
     }
@@ -20370,7 +20596,7 @@
      "nocif": [],
      "b": [],
      "alt": null,
-     "hueco": "punto 1: la ley nombra las ventas y la cuenta o el banco; «saqué» del salario, del freelance o de las clases no está nombrado (clave: ingreso de esa fuente, sin cambiar)",
+     "ley": "ley 2026-12-24 punto 1: saqué + fuente donde se gana = ingreso de esa fuente",
      "est": "limpio",
      "lang": "mix"
     }
@@ -20818,7 +21044,7 @@
      "nocif": [],
      "b": [],
      "alt": null,
-     "hueco": "punto 1: la ley nombra las ventas y la cuenta o el banco; «saqué» del salario, del freelance o de las clases no está nombrado (clave: ingreso de esa fuente, sin cambiar)",
+     "ley": "ley 2026-12-24 punto 1: saqué + fuente donde se gana = ingreso de esa fuente",
      "est": "desliz",
      "lang": "mix"
     }
@@ -20902,7 +21128,7 @@
      "nocif": [],
      "b": [],
      "alt": null,
-     "hueco": "punto 1: la ley nombra las ventas y la cuenta o el banco; «saqué» del salario, del freelance o de las clases no está nombrado (clave: ingreso de esa fuente, sin cambiar)",
+     "ley": "ley 2026-12-24 punto 1: saqué + fuente donde se gana = ingreso de esa fuente",
      "est": "corto",
      "lang": "es"
     }
@@ -21121,7 +21347,7 @@
      "nocif": [],
      "b": [],
      "alt": null,
-     "hueco": "punto 1: la ley nombra las ventas y la cuenta o el banco; «saqué» del salario, del freelance o de las clases no está nombrado (clave: ingreso de esa fuente, sin cambiar)",
+     "ley": "ley 2026-12-24 punto 1: saqué + fuente donde se gana = ingreso de esa fuente",
      "est": "corto",
      "lang": "es"
     }
@@ -21410,7 +21636,7 @@
      "nocif": [],
      "b": [],
      "alt": null,
-     "hueco": "punto 1: la ley nombra las ventas y la cuenta o el banco; «saqué» del salario, del freelance o de las clases no está nombrado (clave: ingreso de esa fuente, sin cambiar)",
+     "ley": "ley 2026-12-24 punto 1: saqué + fuente donde se gana = ingreso de esa fuente",
      "est": "corto",
      "lang": "mix"
     }
@@ -21486,7 +21712,7 @@
      "nocif": [],
      "b": [],
      "alt": null,
-     "hueco": "punto 1: la ley nombra las ventas y la cuenta o el banco; «saqué» del salario, del freelance o de las clases no está nombrado (clave: ingreso de esa fuente, sin cambiar)",
+     "ley": "ley 2026-12-24 punto 1: saqué + fuente donde se gana = ingreso de esa fuente",
      "est": "corto",
      "lang": "mix"
     }
@@ -22021,7 +22247,7 @@
      "nocif": [],
      "b": [],
      "alt": null,
-     "hueco": "punto 1: la ley nombra las ventas y la cuenta o el banco; «saqué» del salario, del freelance o de las clases no está nombrado (clave: ingreso de esa fuente, sin cambiar)",
+     "ley": "ley 2026-12-24 punto 1: saqué + fuente donde se gana = ingreso de esa fuente",
      "est": "corto",
      "lang": "mix"
     }
