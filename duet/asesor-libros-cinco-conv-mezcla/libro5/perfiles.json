@@ -1,0 +1,42 @@
+[
+ {
+  "id": "P01",
+  "nombre": "Rosa Elena, la dueña (español cuidado)"
+ },
+ {
+  "id": "P02",
+  "nombre": "Rosa apurada (sin tildes, abreviado)"
+ },
+ {
+  "id": "P03",
+  "nombre": "Kevin, el hijo (inglés)"
+ },
+ {
+  "id": "P04",
+  "nombre": "Spanglish"
+ },
+ {
+  "id": "P05",
+  "nombre": "La contadora (precisa, en córdobas)"
+ },
+ {
+  "id": "P06",
+  "nombre": "Doña Mercedes, la mamá (larga, cortés)"
+ },
+ {
+  "id": "P07",
+  "nombre": "Dedos torpes (deslices)"
+ },
+ {
+  "id": "P08",
+  "nombre": "La preocupada"
+ },
+ {
+  "id": "P09",
+  "nombre": "Lente del negocio (mezcla es/en, corrido)"
+ },
+ {
+  "id": "P10",
+  "nombre": "La curiosa (corrido, con hilo de saludo)"
+ }
+]
