@@ -206,7 +206,7 @@ export function BudgetRows({ rows, lang, names, total, card, plates, partsOf }: 
       ? { capCycleWeeks: weeks, capCycleStart: start || todayIso(), capResetDay: undefined }
       : { capResetDay: parseResetDay(day), capCycleWeeks: undefined, capCycleStart: undefined };
     commit(
-      (s) => ({ ...s, structure: { ...s.structure, categories: s.structure.categories.map((c) => (c.id === f.cat.id ? { ...c, capMinor: minor, capCurrency: currency, ...cycle } : c)) } }),
+      (s) => ({ ...s, structure: { ...s.structure, categories: s.structure.categories.map((c) => (c.id === f.cat.id ? { ...c, capMinor: minor, capCurrency: currency, capCycleWeeks: cycle.capCycleWeeks, capCycleStart: cycle.capCycleStart, capResetDay: cycle.capResetDay } : c)) } }),
       L(lang, `Presupuesto en ${names.cat(f.cat.id)}`, `Budget on ${names.cat(f.cat.id)}`));
     setEditId(null);
   };
@@ -695,7 +695,7 @@ export function BudgetsChip() {
         <span className="bud-band bud-plan-band">
           <span className="bud-cell"><b className="num">{formatMoney(fig.spentMinor, env.currency, lang)}</b><span>{L(lang, "llevas", "spent")}</span></span>
           <span className="bud-cell"><b className="num">{formatMoney(env.totalMinor, env.currency, lang)}</b><span>{L(lang, "tope", "cap")}</span></span>
-          <span className="bud-cell"><b className="num">{formatMoney(left, env.currency, lang)}</b><span>{L(lang, "te quedan", "you have left")}</span></span>
+          <span className="bud-cell"><b className="num">{formatMoney(left, env.currency, lang)}</b><span>{L(lang, "Te quedan", "Left")}</span></span>
         </span>
         {env.parts.length ? (
           <span className="bud-plan-parts">{env.parts.length} {env.parts.length === 1 ? L(lang, "tipo", "type") : L(lang, "tipos", "types")}</span>
@@ -753,7 +753,7 @@ export function BudgetsChip() {
       ? { capCycleWeeks: weeks, capCycleStart: start || todayIso(), capResetDay: undefined }
       : { capResetDay: parseResetDay(day), capCycleWeeks: undefined, capCycleStart: undefined };
     commit(
-      (s) => ({ ...s, structure: { ...s.structure, categories: s.structure.categories.map((c) => (c.id === picked ? { ...c, capMinor: minor, capCurrency: curEff, ...cycle } : c)) } }),
+      (s) => ({ ...s, structure: { ...s.structure, categories: s.structure.categories.map((c) => (c.id === picked ? { ...c, capMinor: minor, capCurrency: curEff, capCycleWeeks: cycle.capCycleWeeks, capCycleStart: cycle.capCycleStart, capResetDay: cycle.capResetDay } : c)) } }),
       L(lang, `Presupuesto en ${names.cat(picked)}`, `Budget on ${names.cat(picked)}`));
     setAmt("");
     setPick("");

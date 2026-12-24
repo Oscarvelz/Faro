@@ -27564,6 +27564,17 @@ const GATE_WORDS: string[] = [
    * caían fuera de la puerta y la ausencia volvía a
    * disfrazarse de queda o de mitad sin vara. */
   "presupuesto", "budget",
+  /* 1.3.1043 (adjudicación de Canon sobre la corrida de la
+   * 1041): la ola de Planes (1.3.1040) le enseñó a la cerca
+   * las palabras nuevas de la familia — «estimación» y
+   * «estimate», la voz asentada por Oscar — pero no entraron
+   * en este vocabulario, y sus mutaciones de la onda hostil
+   * («estimción», «etsimación», «estimasión», «estiate»,
+   * «etsimate») no tenían palabra a la que repararse: la
+   * puerta callaba o caía en otra familia. Entran con sus
+   * plurales, como entraron «presupuesto» y «budget» en su
+   * día por la misma razón. */
+  "estimacion", "estimaciones", "estimate", "estimates",
   /* HUECO 6 · CAPACIDADES (2026-11-27): «hace» caía a
    * «chase» en los libros que traen la tarjeta de ese banco
    * (el nombre protegido atrae al verbo por letra de más) —

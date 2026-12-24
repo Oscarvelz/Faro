@@ -441,7 +441,12 @@ const CENSO19: Record<string, [ClasePuerta, number]> = {
   // 1.3.962: la fila del tope gana dos aterrizajes en línea — el
   // editor guarda el cap nuevo y el run de «Quitar el presupuesto»
   // lo retira, cada uno en su commit; la cuenta pasa de 3 a 5.
-  "components/faro/budgets-card.tsx|commit|inline|—": ["aterrizaje", 5],
+  // 1.3.1043 (adjudicación de Canon sobre la corrida de la 1041):
+  // la ola de Planes (1.3.1040) ganó dos aterrizajes más en la
+  // misma receta — el orden manual de las estimaciones y el de
+  // los planes, cada uno en su commit sobre settings; la cuenta
+  // pasa de 5 a 7.
+  "components/faro/budgets-card.tsx|commit|inline|—": ["aterrizaje", 7],
   // 1.3.948 (Los sobres): las escrituras de sobres.tsx componen el
   // estado desde envelopesOf del vivo dentro del commit — nacen,
   // cambian montos y ataduras, cierran, archivan y vuelven como base

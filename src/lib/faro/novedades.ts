@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1043",
+    date: "2026-12-24",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "El Asesor oye la estimación aunque venga con errata",
+      en: "The Advisor hears the estimate even with a typo",
+    },
+    points: {
+      es: [
+        "Si escribes «estimación» o «estimate» con una letra caída, cambiada o suelta, el Asesor igual llega a tu estimación; antes la errata dejaba la pregunta sin respuesta. Y la ayuda de los presupuestos se lee ahora en una frase corta.",
+      ],
+      en: [
+        "If you type “estimación” or “estimate” with a dropped, swapped or loose letter, the Advisor still reaches your estimate; before, the typo left the question unanswered. And the budgets help now reads in one short sentence.",
+      ],
+    },
+  },
+  {
     version: "1.3.1042",
     date: "2026-12-24",
     level: "grande",
