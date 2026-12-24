@@ -365,7 +365,17 @@ function amountSpans(toks: string[], dayTok: number | ReadonlySet<number>, def: 
       // moneda del libro (def), no del dólar por defecto — salvo
       // que la frase ya haya nombrado la suya (running).
       const wEnd = toks[end] ?? "";
-      const named: Currency | null = (wEnd === "pesos" || wEnd === "cordobas") ? "NIO" : (wEnd === "dolares" || wEnd === "dollars" || wEnd === "usd") ? "USD" : null;
+      /* EL SIGNO TAMBIÉN NOMBRA (frente de los libros de Duet,
+       * corte de la moneda, 2026-12-24): el token de dígitos
+       * guarda su signo («$15», y «c$200» llega como «c» +
+       * «$200») y digitValue lo borra para leer la cifra — la
+       * moneda del signo se tiraba con él, y «gasté $15» en un
+       * libro en córdobas se asentaba C$15. El signo es nombre
+       * de moneda como la palabra: manda y corre. */
+      const signed: Currency | null = toks[i].startsWith("$")
+        ? (toks[i - 1] === "c" ? "NIO" : "USD")
+        : null;
+      const named: Currency | null = signed ?? ((wEnd === "pesos" || wEnd === "cordobas") ? "NIO" : (wEnd === "dolares" || wEnd === "dollars" || wEnd === "usd") ? "USD" : null);
       const cur: Currency = named ?? running;
       if (named) running = named;
       spans.push({ minor: Math.round(v * 100), currency: cur, start: i, end, explicit: named !== null });
@@ -1096,6 +1106,29 @@ function cardClause(
   // «con la tarjeta» / «with the card»: la tarjeta es el medio con
   // que se pagó otra cosa, no lo pagado — manda la cláusula simple.
   if (ti >= 0 && (toks[ti - 1] === "con" || toks[ti - 1] === "with" || toks[ti - 2] === "con" || toks[ti - 2] === "with")) return undefined;
+  /* ENMIENDA DE CANON (1.3.1041): la misma cerca del medio vale
+   * para la tarjeta NOMBRADA. La cerca de arriba solo mira la
+   * palabra genérica («tarjeta», «card»), así que «pagué 40 de
+   * uber con la visa» resolvía la Visa por su nombre y la puerta
+   * asentaba un abono a la tarjeta: el gasto se perdía y el pago
+   * nunca ocurrió. Si el token que nombra la tarjeta resuelta
+   * (su nombre, su red o sus últimos 4) viene precedido de
+   * «con»/«with» a una o dos palabras, la tarjeta es el medio
+   * con que se pagó otra cosa: manda la cláusula simple. El
+   * objeto sigue intacto: «le pagué 40 a la visa» y «pagué 40
+   * de la visa» no traen el medio antes del nombre. */
+  if (named) {
+    const namePos = new Set<number>();
+    const nameWords = new Set(foldQ(named.name).split(/[^a-z0-9]+/).filter((w) => w.length >= 3));
+    toks.forEach((t, i) => {
+      if (nameWords.has(t)) namePos.add(i);
+      if (named.network != null && named.network !== "" && t === named.network) namePos.add(i);
+      if (named.last4 !== "" && t === named.last4) namePos.add(i);
+    });
+    for (const p of namePos) {
+      if (toks[p - 1] === "con" || toks[p - 1] === "with" || toks[p - 2] === "con" || toks[p - 2] === "with") return undefined;
+    }
+  }
   const spans = amountSpans(toks, dayTok, def, lang);
   const used = new Set<number>();
   spans.forEach((s) => { for (let i = s.start; i < s.end; i++) used.add(i); });

@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1045",
+    date: "2026-12-24",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "La moneda de cada monto se respeta",
+      en: "Each amount's currency is respected",
+    },
+    points: {
+      es: [
+        "Ahora el Asesor respeta la moneda de cada tarjeta y de cada monto dictado: una tarjeta en dólares se sirve en dólares, el «$» y la palabra «dollars» se oyen como dólares, y «pesos» a secas ya no se convierte como si fueran córdobas.",
+      ],
+      en: [
+        "Now the Advisor respects the currency of each card and each dictated amount: a card in dollars is served in dollars, “$” and the word “dollars” are heard as dollars, and a bare “pesos” is no longer converted as if they were córdobas.",
+      ],
+    },
+  },
+  {
     version: "1.3.1044",
     date: "2026-12-24",
     level: "menor",

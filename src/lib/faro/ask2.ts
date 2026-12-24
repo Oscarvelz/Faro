@@ -3799,7 +3799,7 @@ function conteoAnswer(c: Ctx, folded: string): BankResult | null {
     return {
       kind: "answer", family: "conteo",
       verdict: L(c.lang, `Tienes ${cards.length} tarjeta${cards.length === 1 ? "" : "s"} anotada${cards.length === 1 ? "" : "s"}.`, `You have ${cards.length} recorded card${cards.length === 1 ? "" : "s"}.`),
-      pieces: cards.slice(0, 5).map((card) => ({ label: card.name, minor: cardFigures(c.state, card, c.today).balance })),
+      pieces: cards.slice(0, 5).map((card) => ({ label: card.name, minor: convertMinor(cardFigures(c.state, card, c.today).balance, card.currency, c.display, c.rateE4) })),
       note: null, source: ["cobros.tarjetas"], lines: cards.length,
     };
   }
@@ -3841,7 +3841,7 @@ function conteoAnswer(c: Ctx, folded: string): BankResult | null {
     const exclD = /(sin contar|sin incluir|excepto|excluyendo|not counting|excluding|except)/.test(folded);
     const rowsD: Array<{ label: string; minor: number }> = [
       ...(!exclD || !/prestamo|loan/.test(folded) ? loansD.map((x) => ({ label: x.lender, minor: convertMinor(loanState(c.state, x, c.today).left, x.currency, c.display, c.rateE4) })) : []),
-      ...(!exclD || !/tarjeta|card/.test(folded) ? cardsD.map((x) => ({ label: x.card.name, minor: x.fig.balance })) : []),
+      ...(!exclD || !/tarjeta|card/.test(folded) ? cardsD.map((x) => ({ label: x.card.name, minor: convertMinor(x.fig.balance, x.card.currency, c.display, c.rateE4) })) : []),
     ];
     const nD = rowsD.length;
     return {
@@ -4360,10 +4360,10 @@ function agendaAnswer(c: Ctx, folded = ""): BankResult {
         kind: "answer", family: "agenda",
         verdict: min733 !== null
           ? (overdue733
-            ? L(c.lang, `El pago mínimo de «${card.name}» es ${c.money(min733)} y venció el ${fmtFecha(c, f.dueOn!)} — ese ciclo sigue sin pagarse.`, `"${card.name}"'s minimum payment is ${c.money(min733)} and it fell due on ${fmtFecha(c, f.dueOn!)} — that cycle is still unpaid.`)
-            : L(c.lang, `El pago mínimo de «${card.name}» es ${c.money(min733)} y vence el ${fmtFecha(c, f.dueOn!)}.`, `"${card.name}"'s minimum payment is ${c.money(min733)} and it's due on ${fmtFecha(c, f.dueOn!)}.`))
-          : L(c.lang, `De «${card.name}» no traes el pago mínimo anotado: lo que vence el ${fmtFecha(c, f.dueOn!)} es su saldo entero, ${c.money(f.balance)}. Si el banco te pasa un mínimo, anótalo y esta respuesta lo nombra.`, `For "${card.name}" you don't carry a recorded minimum payment: what falls due on ${fmtFecha(c, f.dueOn!)} is its whole balance, ${c.money(f.balance)}. If the bank gives you a minimum, record it and this answer will name it.`),
-        pieces: [{ label: `${card.name} · ${fmtFecha(c, f.dueOn!)}`, minor: min733 ?? f.balance }],
+            ? L(c.lang, `El pago mínimo de «${card.name}» es ${formatMoney(min733, card.currency, c.lang)} y venció el ${fmtFecha(c, f.dueOn!)} — ese ciclo sigue sin pagarse.`, `"${card.name}"'s minimum payment is ${formatMoney(min733, card.currency, c.lang)} and it fell due on ${fmtFecha(c, f.dueOn!)} — that cycle is still unpaid.`)
+            : L(c.lang, `El pago mínimo de «${card.name}» es ${formatMoney(min733, card.currency, c.lang)} y vence el ${fmtFecha(c, f.dueOn!)}.`, `"${card.name}"'s minimum payment is ${formatMoney(min733, card.currency, c.lang)} and it's due on ${fmtFecha(c, f.dueOn!)}.`))
+          : L(c.lang, `De «${card.name}» no traes el pago mínimo anotado: lo que vence el ${fmtFecha(c, f.dueOn!)} es su saldo entero, ${formatMoney(f.balance, card.currency, c.lang)}. Si el banco te pasa un mínimo, anótalo y esta respuesta lo nombra.`, `For "${card.name}" you don't carry a recorded minimum payment: what falls due on ${fmtFecha(c, f.dueOn!)} is its whole balance, ${formatMoney(f.balance, card.currency, c.lang)}. If the bank gives you a minimum, record it and this answer will name it.`),
+        pieces: [{ label: `${card.name} · ${fmtFecha(c, f.dueOn!)}`, minor: convertMinor(min733 ?? f.balance, card.currency, c.display, c.rateE4) }],
         note: null, source: ["cobros.cuotas"], lines: 0,
         actions: reportDoor(c, "central.pagos", "Ver los pagos que se acercan", "See the payments coming up"),
       };
@@ -4685,7 +4685,12 @@ function rankingAnswer(c: Ctx, folded: string): BankResult | null {
      * tarjeta que vive como línea con saldo no puede ser invisible
      * aquí y visible en el interés. */
     const lineCards = lineDebtLines(c.state, c.today).map((line) => ({ name: line.concept || "Créditos", bal: convertMinor(line.balanceMinor as number, line.balanceCurrency || line.currency, c.display, c.rateE4) })).filter((x) => x.bal > 0);
-    const cards = [...cardsOf(c.state).map((card) => ({ name: card.name, bal: cardFigures(c.state, card, c.today).balance })), ...lineCards]
+    /* El ranking compara en la vista y nombra en la moneda
+     * de cada tarjeta (corte de la moneda, 2026-12-24): el
+     * saldo crudo de una tarjeta en dólares ordenaba contra
+     * cifras ya convertidas y se servía con la etiqueta de
+     * la vista. */
+    const cards = [...cardsOf(c.state).map((card) => { const balC = cardFigures(c.state, card, c.today).balance; return { name: card.name, bal: convertMinor(balC, card.currency, c.display, c.rateE4), balCard: balC, cur: card.currency as Currency }; }), ...lineCards.map((x) => ({ ...x, balCard: x.bal, cur: c.display }))]
       .filter((x) => x.bal > 0).sort((a, b) => b.bal - a.bal);
     const lenders = peopleOf(c.state, "owe", c.today).filter((p) => p.left > 0);
     /* REGLA DE 50 DE RANKING (2026-12-03): la dirección manda
@@ -4696,11 +4701,11 @@ function rankingAnswer(c: Ctx, folded: string): BankResult | null {
      * la Ola 44 la asentó y su cerca la fija: ni con la
      * tarjeta nombrada se parte en dos rankings. */
     const wantMin = /(menos|menor|least|lowest|smallest)/.test(folded);
-    const cardVerdict = (x: { name: string; bal: number }) => ({
+    const cardVerdict = (x: { name: string; bal: number; balCard: number; cur: Currency }) => ({
       kind: "answer", family: "ranking",
       verdict: wantMin
-        ? L(c.lang, `Donde menos debes es la tarjeta ${x.name}: ${c.money(x.bal)}.`, `Where you owe the least is the ${x.name} card: ${c.money(x.bal)}.`)
-        : L(c.lang, `Donde más debes es la tarjeta ${x.name}: ${c.money(x.bal)}.`, `Where you owe the most is the ${x.name} card: ${c.money(x.bal)}.`),
+        ? L(c.lang, `Donde menos debes es la tarjeta ${x.name}: ${formatMoney(x.balCard, x.cur, c.lang)}.`, `Where you owe the least is the ${x.name} card: ${formatMoney(x.balCard, x.cur, c.lang)}.`)
+        : L(c.lang, `Donde más debes es la tarjeta ${x.name}: ${formatMoney(x.balCard, x.cur, c.lang)}.`, `Where you owe the most is the ${x.name} card: ${formatMoney(x.balCard, x.cur, c.lang)}.`),
       pieces: cards.slice(0, 3).map((y) => ({ label: y.name, minor: y.bal })),
       note: null, source: ["cobros.tarjetas", "cobros.debo"], lines: 0,
     }) as BankResult;
@@ -8590,7 +8595,7 @@ export function amountsIn(raw: string, def: Currency = "USD"): FoundAmount[] {
   // billion ×1e9); «billón» ES es ambiguo (10¹² contra el billion EN)
   // y ese monto NO se lee: la familia cae en su silencio honesto antes
   // que responder con una cifra a medias.
-  const re = /(-|−|menos\s+)?(\$|c\$|us\$)?\s*(\d{1,3}(?:[.,]\d{3})+|\d+(?:[.,]\d{1,2})?)\s*(dolares|dólares|pesos|cordobas|córdoba|córdobas|usd|nio|bucks)?\s*(millones|millon|millón|million|millions|billion|billions|billones|billon|billón|mil|thousand)?\s*(dolares|dólares|pesos|cordobas|córdoba|córdobas|usd|nio|bucks)?/gi;
+  const re = /(-|−|menos\s+)?(\$|c\$|us\$)?\s*(\d{1,3}(?:[.,]\d{3})+|\d+(?:[.,]\d{1,2})?)\s*(dolares|dólares|dollars?|pesos|cordobas|córdoba|córdobas|usd|nio|bucks)?\s*(millones|millon|millón|million|millions|billion|billions|billones|billon|billón|mil|thousand)?\s*(dolares|dólares|dollars?|pesos|cordobas|córdoba|córdobas|usd|nio|bucks)?/gi;
   let m: RegExpExecArray | null;
   while ((m = re.exec(raw)) !== null) {
     // La escritura real trae acentos o no los trae, según el teléfono y
@@ -8624,6 +8629,13 @@ export function amountsIn(raw: string, def: Currency = "USD"): FoundAmount[] {
       : (m[2] ?? "").toLowerCase() === "$" || (m[2] ?? "").toLowerCase() === "us$" || word.startsWith("dolar") || word.startsWith("dollar") || word === "usd" || word === "bucks"
         ? "USD"
         : def;
+    /* LA PALABRA INGLESA DEL DÓLAR (frente de los libros de
+     * Duet, corte de la moneda, 2026-12-24): «dollars» no
+     * estaba en la alternancia del lector y «250 dollars»
+     * caía en la moneda del libro — en un libro en córdobas
+     * el conversor convertía al revés. La decisión de arriba
+     * ya oía «dollar»; lo que faltaba era que el regex la
+     * capturara. */
     // El concepto: las palabras que siguen al monto hasta la próxima
     // cifra, una coma o el cierre de la pregunta («en comida», «de
     // cumpleaños») — limpio y corto, para nombrar la pieza.
@@ -8772,7 +8784,7 @@ function verbAmounts(raw: string, def?: Currency): { list: VerbAmount[]; toks: s
         || (hasDigit && (prev === "mas" || prev === "plus" || next1 === "mas" || next1 === "plus"))
         || verbClassAt(toks, cd.start - 1) !== null;
       if (!certified) continue;
-      spans.push({ minor: Math.round(cd.value * 100), currency: /^(cordobas|pesos)$/.test(curWord) ? "NIO" : (def ?? "USD"), label: "", start: cd.start, end: cd.end });
+      spans.push({ minor: Math.round(cd.value * 100), currency: /^(cordobas|pesos)$/.test(curWord) ? "NIO" : /^(dolares|dollars)$/.test(curWord) ? "USD" : (def ?? "USD"), label: "", start: cd.start, end: cd.end });
     }
   }
   // Los dígitos, gemelos del lector de amountsIn (escala y moneda;
@@ -8785,7 +8797,7 @@ function verbAmounts(raw: string, def?: Currency): { list: VerbAmount[]; toks: s
     // El token EN o DESPUÉS de la posición: el match crudo puede
     // empezar en el «$» o en un espacio, que no son token.
     const tokAt = (pos: number) => tokSpans.find((x) => x.e > pos)?.idx ?? -1;
-    const re = /(-|−|menos\s+)?(\$|c\$|us\$)?\s*(\d{1,3}(?:[.,]\d{3})+|\d+(?:[.,]\d{1,2})?)\s*(dolares|dólares|pesos|cordobas|córdoba|usd|nio)?\s*(millones|millon|millón|million|millions|billion|billions|billones|billon|billón|mil)?/gi;
+    const re = /(-|−|menos\s+)?(\$|c\$|us\$)?\s*(\d{1,3}(?:[.,]\d{3})+|\d+(?:[.,]\d{1,2})?)\s*(dolares|dólares|dollars?|pesos|cordobas|córdoba|usd|nio|bucks)?\s*(millones|millon|millón|million|millions|billion|billions|billones|billon|billón|mil)?/gi;
     let m: RegExpExecArray | null;
     while ((m = re.exec(raw)) !== null) {
       const scaleWord = (m[5] ?? "").toLowerCase();
@@ -8795,7 +8807,17 @@ function verbAmounts(raw: string, def?: Currency): { list: VerbAmount[]; toks: s
       if (scaleWord === "mil") value *= 1_000;
       else if (scaleWord) value *= scaleWord.startsWith("b") ? 1_000_000_000 : 1_000_000;
       const word = foldQ((m[4] ?? "").toLowerCase());
-      const currency: Currency = word.startsWith("peso") || word.startsWith("cordoba") || word === "nio" || (m[2] ?? "").toLowerCase() === "c$" ? "NIO" : (def ?? "USD");
+      /* EL GEMELO OYE LO MISMO (frente de los libros de Duet,
+       * corte de la moneda, 2026-12-24): esta rama decidía la
+       * moneda solo por el juego NIO y todo lo demás caía en
+       * el defecto del libro — el signo $ y las palabras del
+       * dólar se leían como la moneda de la vista. La decisión
+       * es la de amountsIn, entera. */
+      const currency: Currency = word.startsWith("peso") || word.startsWith("cordoba") || word === "nio" || (m[2] ?? "").toLowerCase() === "c$"
+        ? "NIO"
+        : (m[2] ?? "").toLowerCase() === "$" || (m[2] ?? "").toLowerCase() === "us$" || word.startsWith("dolar") || word.startsWith("dollar") || word === "usd" || word === "bucks"
+          ? "USD"
+          : (def ?? "USD");
       const rest = raw.slice(re.lastIndex, re.lastIndex + 40);
       const concept = (rest.match(/^\s*(?:en|de|para|por|a)\s+([a-záéíóúñ ]{2,24}?)(?=[,.]|\s+y\s|\s*\d|\?|$)/i)?.[1] ?? "").trim();
       const sIdx = tokAt(m.index);
@@ -9943,7 +9965,11 @@ function hipoteticoAnswer(c: Ctx, folded: string, raw: string, pinId?: string): 
     const plural = /(tarjetas|cards)\b/.test(folded);
     const pick = namedC.length ? namedC : (cardWord ? (plural ? cards628 : (cards628.length === 1 ? cards628 : [])) : []);
     if (pick.length) {
-      const pay = pick.reduce((a, x) => a + x.f.balance, 0);
+      /* La resta del mes vive en la vista: cada saldo entra
+       * convertido desde la moneda de su tarjeta (corte de
+       * la moneda, 2026-12-24); antes los saldos crudos se
+       * restaban de la resta en vista. */
+      const pay = pick.reduce((a, x) => a + convertMinor(x.f.balance, x.card.currency, c.display, c.rateE4), 0);
       const base = leftToday628();
       const result = base - pay;
       return {
@@ -10024,15 +10050,22 @@ function hipoteticoAnswer(c: Ctx, folded: string, raw: string, pinId?: string): 
     if (namedCard) {
       const f = cardFigures(c.state, namedCard, c.today);
       if (f.known && f.balance > 0) {
-        const pay = disp(amounts[0]);
+        /* La cuenta corre en la moneda de la tarjeta (corte
+         * de la moneda, 2026-12-24): el pago supuesto se
+         * convierte A la tarjeta y la resta es de su saldo;
+         * antes el pago se convertía a la vista y se restaba
+         * del saldo crudo — dos monedas en una resta. Las
+         * piezas viajan en la vista, como todas. */
+        const pay = convertMinor(amounts[0].minor, amounts[0].currency, namedCard.currency, c.rateE4);
         const after = Math.max(0, f.balance - pay);
+        const fmC = (n: number) => formatMoney(n, namedCard.currency, c.lang);
         return {
           kind: "answer", family: "hipotetico",
-          verdict: L(c.lang, `Si pagaras ${c.money(pay)} más de «${namedCard.name}», deberías ${c.money(after)}: hoy debes ${c.money(f.balance)} y el pago supuesto lo baja en lo que pagas.`, `If you paid ${c.money(pay)} more on "${namedCard.name}", you'd owe ${c.money(after)}: today you owe ${c.money(f.balance)} and the supposed payment lowers it by what you pay.`),
+          verdict: L(c.lang, `Si pagaras ${fmC(pay)} más de «${namedCard.name}», deberías ${fmC(after)}: hoy debes ${fmC(f.balance)} y el pago supuesto lo baja en lo que pagas.`, `If you paid ${fmC(pay)} more on "${namedCard.name}", you'd owe ${fmC(after)}: today you owe ${fmC(f.balance)} and the supposed payment lowers it by what you pay.`),
           pieces: [
-            { label: L(c.lang, "Debes hoy", "You owe today"), minor: f.balance },
-            { label: L(c.lang, "El pago supuesto", "The supposed payment"), minor: -pay },
-            { label: L(c.lang, "Deberías", "You'd owe"), minor: after },
+            { label: L(c.lang, "Debes hoy", "You owe today"), minor: convertMinor(f.balance, namedCard.currency, c.display, c.rateE4) },
+            { label: L(c.lang, "El pago supuesto", "The supposed payment"), minor: -convertMinor(pay, namedCard.currency, c.display, c.rateE4) },
+            { label: L(c.lang, "Deberías", "You'd owe"), minor: convertMinor(after, namedCard.currency, c.display, c.rateE4) },
           ],
           note: null, source: ["cobros.tarjetas"], lines: 0,
         };
@@ -11013,6 +11046,18 @@ function guestNoRateResult(state: LedgerState, lang: Lang, code: string): Extrac
   };
 }
 
+/** La respuesta honesta cuando la conversión nombra pesos: la
+ * Mesa no trae su tasa y no se inventa ninguna (la misma forma
+ * de la invitada sin tasa). */
+function pesosSinTasaResult(c: Ctx): Extract<BankResult, { kind: "answer" }> {
+  return {
+    kind: "answer", family: "conversor",
+    verdict: L(c.lang, "Los pesos no los convierto: tu Mesa de cambio convierte entre dólar y córdoba, y para pesos no trae una tasa anotada — no invento tasas. Si me lo dices en córdobas o en dólares, te lo convierto al instante.", "Pesos I don't convert: your Exchange desk converts between dollars and córdobas, and it carries no recorded rate for pesos — I don't invent rates. Say it in córdobas or dollars and I'll convert it on the spot."),
+    pieces: [], note: null, source: ["cambio.mesa"], lines: 0,
+    actions: reportDoor(c, "cambio.mesa", "Ir a la Mesa de cambio", "Go to the Exchange desk"),
+  };
+}
+
 function conversorAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
   // OLA P4: la conversión DESNUDA («100 dólares a córdobas», sin
   // voz de pregunta) es la misma operación dicha como orden de
@@ -11070,6 +11115,18 @@ function conversorAnswer(c: Ctx, folded: string, raw: string): BankResult | null
    * y no inventa ninguna. */
   const gmAll = guestMatches(folded);
   const gm = gmAll[0] ?? null;
+  /* LOS PESOS NO SE CONVIERTEN (frente de los libros de Duet,
+   * corte de la moneda, 2026-12-24): la palabra «pesos» a
+   * secas entraba disfrazada de córdoba (el lector de montos
+   * la oye NIO) y la Mesa la convertía con la tasa
+   * dólar–córdoba. La Mesa no trae tasa de pesos: como con
+   * la invitada sin tasa, la conversión se nombra y se
+   * declina. La escucha de captura (pesos al dictar) es
+   * otra superficie y no se toca; «pesos mexicanos» ya es
+   * invitada y la caza gm antes; «pesos nicaragüenses» SÍ
+   * es el córdoba en el habla (ley de Oscar, 2026-11-20) y
+   * sigue su camino de siempre. */
+  if (!gm && /\bpesos\b/.test(folded) && !/\bpesos\s+nicaragu/.test(folded)) return pesosSinTasaResult(c);
   let source: AnyCur = a.currency;
   let srcMinor = a.minor;
   let target: AnyCur | null = null;
@@ -22861,7 +22918,13 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
         const f = cardFigures(c.state, card, c.today);
         if (!f.known) return { card, f, text: L(c.lang, `De «${card.name}» no consta ningún corte todavía: no hay saldo anotado.`, `No statement is recorded yet for "${card.name}": there is no balance on record.`) };
         if (f.balance <= 0) return { card, f, text: L(c.lang, `«${card.name}» está en cero: no debes nada en ella.`, `"${card.name}" is at zero: you owe nothing on it.`) };
-        return { card, f, text: L(c.lang, `En «${card.name}» debes ${c.money(f.balance)}.`, `On "${card.name}" you owe ${c.money(f.balance)}.`) };
+        /* LA CIFRA DE UNA TARJETA, EN SU MONEDA (frente de
+         * los libros de Duet, corte de la moneda, 2026-12-24):
+         * el saldo vive en la moneda de la tarjeta y se
+         * formatea con ella — con c.money (la vista) una
+         * tarjeta en dólares en un libro en córdobas se
+         * servía «debes C$185.40» por sus $185.40. */
+        return { card, f, text: L(c.lang, `En «${card.name}» debes ${formatMoney(f.balance, card.currency, c.lang)}.`, `On "${card.name}" you owe ${formatMoney(f.balance, card.currency, c.lang)}.`) };
       });
       /* OLA 689 (examen sellado, cifras de simulador, vecina
        * deudas): EL PAR NOMBRADO SE SUMA — «entre la visa y el
@@ -22888,7 +22951,10 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
         const left = convertMinor(loanState(c.state, l, c.today).left, l.currency, c.display, c.rateE4);
         return { label: l.lender, minor: left, text: L(c.lang, `En «${l.lender}» debes ${c.money(left)}.`, `On "${l.lender}" you owe ${c.money(left)}.`) };
       });
-      const allParts689 = [...parts.map((p) => ({ label: p.card.name, minor: p.f.balance, text: p.text })), ...loanParts689];
+      /* Las piezas y la suma del par viajan en la vista:
+       * cada parte se convierte desde su moneda (la del
+       * préstamo ya venía convertida; la de la tarjeta no). */
+      const allParts689 = [...parts.map((p) => ({ label: p.card.name, minor: convertMinor(p.f.balance, p.card.currency, c.display, c.rateE4), text: p.text })), ...loanParts689];
       const sumTxt689 = allParts689.length >= 2 && /(entre|between)/.test(folded)
         ? L(c.lang, ` Sumando lo nombrado: debes ${c.money(allParts689.reduce((a, p) => a + p.minor, 0))} en total.`, ` Adding up what's named: you owe ${c.money(allParts689.reduce((a, p) => a + p.minor, 0))} in all.`)
         : "";
@@ -23062,13 +23128,18 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
     if (descQuien && !cercaResuelve(c, descQuien)) return cercaHonesta(c);
     /* OLA 44 (D1): también los saldos de líneas de deuda. */
     const lineCardsOwe = lineDebtLines(c.state, c.today).map((line) => ({ name: line.concept || "Créditos", bal: convertMinor(line.balanceMinor as number, line.balanceCurrency || line.currency, c.display, c.rateE4) })).filter((x) => x.bal > 0);
-    const cardsOwe = [...cardsOf(c.state).map((card) => ({ name: card.name, bal: cardFigures(c.state, card, c.today).balance })), ...lineCardsOwe].filter((x) => x.bal > 0);
+    /* Cada tarjeta trae su cifra en las dos formas (corte de
+     * la moneda, 2026-12-24): la suya, para nombrarla, y la
+     * de la vista, para sumarla y para las piezas — sumar el
+     * saldo crudo de una tarjeta en dólares a un total en
+     * córdobas era la especie del frente. */
+    const cardsOwe = [...cardsOf(c.state).map((card) => { const balC = cardFigures(c.state, card, c.today).balance; return { name: card.name, bal: convertMinor(balC, card.currency, c.display, c.rateE4), balCard: balC, cur: card.currency as Currency }; }), ...lineCardsOwe.map((x) => ({ ...x, balCard: x.bal, cur: c.display }))].filter((x) => x.bal > 0);
     if (!owe.length && !cardsOwe.length) return { kind: "answer", family: "deudas", verdict: L(c.lang, "No le debes a nadie anotado: ni préstamos recibidos ni saldos de tarjeta o de líneas de deuda vivos.", "You owe nobody recorded: no live loans taken and no card or debt-line balances."), pieces: [], note: null, source: ["cobros.debo"], lines: 0 };
     /* OLA 44 (D1): personas Y tarjetas en la misma respuesta — la
      * rama vieja devolvía solo las personas cuando había de las
      * dos, y las tarjetas desaparecían de la respuesta. */
     const peoplePart = owe.length ? L(c.lang, `Le debes a ${owe.length} persona${owe.length === 1 ? "" : "s"}: en total ${c.money(owe.reduce((a, p) => a + p.left, 0))}. El mayor: ${owe[0].name}, ${c.money(owe[0].left)}.`, `You owe ${owe.length} ${owe.length === 1 ? "person" : "people"}: ${c.money(owe.reduce((a, p) => a + p.left, 0))} in total. The biggest: ${owe[0].name}, ${c.money(owe[0].left)}.`) : "";
-    const cardsPart = cardsOwe.length ? L(c.lang, `En tarjetas y saldos de deuda debes ${c.money(cardsOwe.reduce((a, x) => a + x.bal, 0))}: ${cardsOwe.slice(0, 3).map((x) => `«${x.name}» ${c.money(x.bal)}`).join(", ")}.`, `On cards and debt balances you owe ${c.money(cardsOwe.reduce((a, x) => a + x.bal, 0))}: ${cardsOwe.slice(0, 3).map((x) => `"${x.name}" ${c.money(x.bal)}`).join(", ")}.`) : "";
+    const cardsPart = cardsOwe.length ? L(c.lang, `En tarjetas y saldos de deuda debes ${c.money(cardsOwe.reduce((a, x) => a + x.bal, 0))}: ${cardsOwe.slice(0, 3).map((x) => `«${x.name}» ${formatMoney(x.balCard, x.cur, c.lang)}`).join(", ")}.`, `On cards and debt balances you owe ${c.money(cardsOwe.reduce((a, x) => a + x.bal, 0))}: ${cardsOwe.slice(0, 3).map((x) => `"${x.name}" ${formatMoney(x.balCard, x.cur, c.lang)}`).join(", ")}.`) : "";
     return { kind: "answer", family: "deudas", verdict: [peoplePart, cardsPart].filter(Boolean).join(" "), pieces: [...owe.slice(0, 3).map((p) => ({ label: p.name, minor: p.left })), ...cardsOwe.slice(0, 3).map((x) => ({ label: x.name, minor: x.bal }))], note: null, source: ["cobros.debo", "cobros.tarjetas"], lines: owe.reduce((a, p) => a + p.active, 0) };
   }
   /* LA EXISTENCIA DESNUDA (fallo de Oscar, 2026-11-27): «¿Tengo
