@@ -33,9 +33,9 @@ Votos de las cabezas instaladas durante la corrida (los cuatro pesos cargados co
 
 CIUDADANO dejó cero votos: este libro se asienta como medida del motor **sin CIUDADANO** (las otras tres sí votaron). Lo dejo dicho, no presumido.
 
-## Lo que la casa decide (en una línea cada uno)
+## Lo que la casa decide
 
-- Si el fallo 43 cubre también lo apartado a un fondo propio, como lo leí yo (3 filas: P3#10, P5#21, P8#21). Si no lo cubre, esas tres vuelven a bien (314 falsos, 464 bien).
+Nada queda por decidir. La casa asentó el libro en 317 falsos y 461 bien (24 de diciembre), y confirmó las dos lecturas: el total mixto cae bajo el fallo 41, y el fallo 43 cubre lo apartado a un fondo propio.
 
 ## Falsos, del centro hacia afuera
 
@@ -104,10 +104,10 @@ Re-juzgué la salida que ya tenía de la 1.3.1045, sin correr el motor de nuevo:
 
 - **Fallo 41 (6 filas a falso):** P4#2, P4#10, P4#70, P5#60, P8#4, P9#5.
 - **Fallo 42 (2 a medias, 1 mudo):** P5#16 da «Doña Toña te debe C$1,046.03» y P8#3 da «C$1,603.56»: el total con interés, sin nombrar capital e interés, pasan a a medias. No verifiqué cómo calcula el interés (sobre C$2,000 da C$46.03 en 84 días; si el abono de noviembre bajara el capital, sería menos). P5#86 («¿cuánto me falta cobrarle con intereses?»), que yo había sellado como hueco, queda regida por el fallo: el motor no contestó, mudo.
-- **Fallo 43 (6 filas a falso):** claves corregidas en P1#25 (C$3,550) y P2#30 ($635); P7#23 ya tenía la buena ($199). Lo apliqué también a lo apartado a un fondo propio, porque el fallo dice que la queda solo descuenta lo que se debe a otros: P3#10, P5#21 y P8#21 pasan de bien a falso. Si el fallo no cubre los fondos, vuelven a bien.
+- **Fallo 43 (6 filas a falso):** claves corregidas en P1#25 (C$3,550) y P2#30 ($635); P7#23 ya tenía la buena ($199). Lo apliqué también a lo apartado a un fondo propio, porque el fallo dice que la queda solo descuenta lo que se debe a otros: P3#10, P5#21 y P8#21 pasan de bien a falso. La casa confirmó que el fallo 43 cubre los fondos propios.
 
 **Fallo 41 leído entero (precisión de la casa: toda cifra asentada se sirve en la moneda en que se asentó; 8 filas más a falso):**
-- 5 de bien a falso: totales que suman cifras asentadas en dos monedas y salen en una sola, sin nombrar la conversión: P4#6, P4#9, P4#30, P9#3, y la deuda total P9#16 (que además cae por la ley 39; mi clave la había aceptado). Que un total mixto cuente como «cifra asentada» es lectura mía: sus partes lo son.
+- 5 de bien a falso: totales que suman cifras asentadas en dos monedas y salen en una sola, sin nombrar la conversión: P4#6, P4#9, P4#30, P9#3, y la deuda total P9#16 (que además cae por la ley 39; mi clave la había aceptado). La casa confirmó que el total mixto cae bajo el fallo 41.
 - 3 de hueco a falso, porque el fallo ya rige lo que yo había sellado: P4#69 (semana con ingresos en dos monedas), P5#70 (total anual con la remesa en dólares), P4#77 (además sirve solo septiembre).
 
 ## Huecos sellados antes de correr
