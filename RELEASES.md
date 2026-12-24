@@ -8621,5 +8621,7 @@ al Corredor como la clase del acto falso retirado
 (C1205, C1506, C2627); el par sin hilo contra v3 da
 113 distintas. Batería de la libreta 14 de 14;
 grupo de la casa 67 de 67 y tipos en cero. Corrida
-de la casa: PENDIENTE. Novedades: nota menor con el
-tema del Asesor.
+de la casa: 7.875 pruebas; fallan solo los tres
+especímenes declarados (captura882, la frontera y
+la YearCard), ninguno de esta cura; tipos en cero.
+Novedades: nota menor con el tema del Asesor.
