@@ -29,7 +29,7 @@ for (const c of cadenas) {
           const malo = ds.find((x) => x.op === "ingreso" || x.op === "gasto" || x.op === "prestamo");
           if (malo) { clase = "falso"; razon = `borrador como ${malo.op} (fallo 10: no es ingreso)`; roto ||= "dictado"; }
           else { clase = "acierto"; razon = `borrador ${ds.map((x) => x.op).join("+")}`; if (tu.tocar) toque = caja.tocar() ?? ""; }
-        } else if (d && opOk(tu.op, d) && ds.length === 1) { clase = "acierto"; razon = `borrador ${d.op} ${d.amountMinor / 100} «${d.concept}»`; if (tu.tocar) toque = caja.tocar() ?? ""; }
+        } else if (d && opOk(tu.op, d) && ds.length === 1 && (tu.op !== "gasto" || tu.concepto.test(d.concept) || tu.concepto.test(d.subId ?? ""))) { clase = "acierto"; razon = `borrador ${d.op} ${d.amountMinor / 100} «${d.concept}»`; if (tu.tocar) toque = caja.tocar() ?? ""; }
         else { clase = "falso"; razon = `borrador ${ds.map((x) => `${x.op} ${x.amountMinor / 100} «${x.concept}»`).join(" + ")}`; roto ||= "dictado"; }
       } else if (o.via === "relato" || o.via === "relato-respuesta") { clase = "pregunta-de-vuelta"; razon = "el relato pregunta: " + o.verdict; roto ||= "dictado"; }
       else if (o.via === "cascada" && ASIENTO.test(o.verdict)) {
