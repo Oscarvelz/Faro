@@ -8661,3 +8661,37 @@ de la capa Casa intacto; grupo de la casa 90 de 90 y
 tipos en cero, sin enmiendas de Canon.
 Corrida de la casa: 7.897 pruebas (la corrida murió en el chunk 06 por un reinicio y se retomó en la misma copia); fallan solo los tres especímenes declarados (captura882, la frontera y la YearCard), ninguno de este corte; tipos en cero.
 Novedades: nota menor con el tema del Asesor.
+
+## 1.3.1041 — PAGAR CON LA TARJETA NO ES PAGAR LA TARJETA
+
+Cura del hallazgo grave que quedó abierto en la
+1.3.1011 (el más grave de la segunda ronda de
+Claude, el agente): «pagué 40 de uber con la visa»
+asentaba un abono de $40 a la tarjeta Visa, el
+gasto de Uber se perdía y el pago a la tarjeta
+nunca ocurrió; la misma forma en inglés caía
+igual. El mecanismo, medido de primera mano sobre
+el código vivo: la puerta del abono (cardClause en
+relato.ts) ya traía la cerca del medio para la
+palabra genérica («con la tarjeta» sigue siendo
+gasto), pero cuando la tarjeta se nombra por su
+nombre la cerca nunca corría y la puerta resolvía
+la tarjeta nombrada como objeto del pago. La
+enmienda (declarada en el código con su comentario
+fechado) extiende la misma cerca al token que
+nombra la tarjeta resuelta (su nombre, su red o
+sus últimos 4): precedido de «con»/«with» a una o
+dos palabras, la tarjeta es el medio y manda la
+cláusula simple. Los abonos verdaderos quedan
+intactos («le pagué 40 a la visa», «pagué 40 de
+la visa», «deposité 200 a la tarjeta visa» siguen
+siendo abono, fijados en la batería nueva
+captura1041). Forma observada y declarada: el
+gasto se asienta con el medio en el concepto
+(«Uber visa»), la misma forma que la casa ya
+producía con «gasté 40 en uber con la visa»; el
+gasto existe y su eco lo muestra para corregirlo.
+Grupo de la familia del relato: 576 de 576, tipos
+en cero.
+Corrida de la casa: 7.901 pruebas (la corrida murió dos veces por reinicios y se retomó en la misma copia); tipos en cero; fallos: los tres especímenes parados (captura882, la frontera, la YearCard), tres del chunk 06 que quedan en adjudicación de Canon (ayudas breves, mayúsculas en superficies, captura 962) y cuatro de la ola 1040 de Inspiration, tres de ellos curados por su mano en la 1042. Esta ola viajó publicada dentro de la 1.3.1042 de Inspiration, que la tomó completa del árbol bajo el protocolo de publicación.
+Novedades: nota menor con el tema del Asesor.
