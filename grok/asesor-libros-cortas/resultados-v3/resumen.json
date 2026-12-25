@@ -1,0 +1,170 @@
+{
+ "L1": {
+  "cuentas": {
+   "bien": 404,
+   "falsos": 48,
+   "mudos": 158,
+   "otra_pregunta": 112,
+   "a_medias": 0,
+   "huecos": 100,
+   "sin_adjudicar": 178
+  },
+  "huecos": {
+   "lo_dijo": 51,
+   "dijo_cero": 0,
+   "mudo": 24,
+   "contesto_otra_cosa": 12,
+   "dio_cifra_de_otra_cosa": 13
+  },
+  "bien": 404,
+  "bien_clave_cero": 72,
+  "bien_sin_cero": 332
+ },
+ "L2": {
+  "cuentas": {
+   "bien": 398,
+   "falsos": 19,
+   "mudos": 148,
+   "otra_pregunta": 53,
+   "a_medias": 0,
+   "huecos": 146,
+   "sin_adjudicar": 236
+  },
+  "huecos": {
+   "lo_dijo": 69,
+   "dijo_cero": 23,
+   "mudo": 33,
+   "contesto_otra_cosa": 12,
+   "dio_cifra_de_otra_cosa": 9
+  },
+  "bien": 398,
+  "bien_clave_cero": 0,
+  "bien_sin_cero": 398
+ },
+ "L3": {
+  "cuentas": {
+   "bien": 407,
+   "falsos": 44,
+   "mudos": 232,
+   "otra_pregunta": 73,
+   "a_medias": 0,
+   "huecos": 90,
+   "sin_adjudicar": 154
+  },
+  "huecos": {
+   "lo_dijo": 45,
+   "dijo_cero": 0,
+   "mudo": 30,
+   "contesto_otra_cosa": 12,
+   "dio_cifra_de_otra_cosa": 3
+  },
+  "bien": 407,
+  "bien_clave_cero": 57,
+  "bien_sin_cero": 350
+ },
+ "L4": {
+  "cuentas": {
+   "bien": 354,
+   "falsos": 22,
+   "mudos": 168,
+   "otra_pregunta": 48,
+   "a_medias": 0,
+   "huecos": 196,
+   "sin_adjudicar": 212
+  },
+  "huecos": {
+   "lo_dijo": 87,
+   "dijo_cero": 23,
+   "mudo": 42,
+   "contesto_otra_cosa": 35,
+   "dio_cifra_de_otra_cosa": 9
+  },
+  "bien": 354,
+  "bien_clave_cero": 76,
+  "bien_sin_cero": 278
+ },
+ "L5": {
+  "cuentas": {
+   "bien": 200,
+   "falsos": 60,
+   "mudos": 193,
+   "otra_pregunta": 93,
+   "a_medias": 11,
+   "huecos": 124,
+   "sin_adjudicar": 319
+  },
+  "huecos": {
+   "lo_dijo": 64,
+   "dijo_cero": 21,
+   "mudo": 27,
+   "contesto_otra_cosa": 12,
+   "dio_cifra_de_otra_cosa": 0
+  },
+  "bien": 200,
+  "bien_clave_cero": 86,
+  "bien_sin_cero": 114
+ },
+ "L6": {
+  "cuentas": {
+   "bien": 383,
+   "falsos": 69,
+   "mudos": 183,
+   "otra_pregunta": 53,
+   "a_medias": 0,
+   "huecos": 108,
+   "sin_adjudicar": 204
+  },
+  "huecos": {
+   "lo_dijo": 39,
+   "dijo_cero": 25,
+   "mudo": 26,
+   "contesto_otra_cosa": 9,
+   "dio_cifra_de_otra_cosa": 9
+  },
+  "bien": 383,
+  "bien_clave_cero": 119,
+  "bien_sin_cero": 264
+ },
+ "L7": {
+  "cuentas": {
+   "bien": 355,
+   "falsos": 33,
+   "mudos": 191,
+   "otra_pregunta": 75,
+   "a_medias": 0,
+   "huecos": 110,
+   "sin_adjudicar": 236
+  },
+  "huecos": {
+   "lo_dijo": 47,
+   "dijo_cero": 0,
+   "mudo": 39,
+   "contesto_otra_cosa": 12,
+   "dio_cifra_de_otra_cosa": 12
+  },
+  "bien": 355,
+  "bien_clave_cero": 70,
+  "bien_sin_cero": 285
+ },
+ "L8": {
+  "cuentas": {
+   "bien": 144,
+   "falsos": 157,
+   "mudos": 134,
+   "otra_pregunta": 113,
+   "a_medias": 0,
+   "huecos": 90,
+   "sin_adjudicar": 362
+  },
+  "huecos": {
+   "lo_dijo": 42,
+   "dijo_cero": 0,
+   "mudo": 27,
+   "contesto_otra_cosa": 18,
+   "dio_cifra_de_otra_cosa": 3
+  },
+  "bien": 144,
+  "bien_clave_cero": 108,
+  "bien_sin_cero": 36
+ }
+}

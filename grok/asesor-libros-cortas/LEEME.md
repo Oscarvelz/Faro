@@ -67,40 +67,46 @@ No hubo corrida anulada.
 
 Se comprobó `ask-box.tsx` de 1.3.1058. El orden sigue: entrega, relato/programa/orden si no es pregunta, seguimiento, `answerBankQuestion`, relato desnudo, acuse, orden de reserva. El arnés usa ese orden. La sesión es fresca y el libro es fresco por pregunta. «Hoy» sale del mundo. El idioma de la llamada es el de la pregunta.
 
-## Pronóstico contra resultado (juez sellado)
+## Pronóstico contra resultado
 
-| Libro | Bien pron. | Bien real | Falsos pron. | Falsos real |
-|---|---:|---:|---:|---:|
-| L1 | 380 | 413 | 280 | 197 |
-| L2 | 420 | 398 | 240 | 111 |
-| L3 | 400 | 434 | 260 | 166 |
-| L4 | 360 | 309 | 220 | 116 |
-| L5 | 340 | 200 | 300 | 186 |
-| L6 | 330 | 383 | 310 | 222 |
-| L7 | 350 | 396 | 270 | 148 |
-| L8 | 320 | 144 | 320 | 383 |
-| Total | 2900 | 2677 | 2200 | 1529 |
+| Libro | Bien pron. | Bien sellado | Falsos pron. | Falsos sellado | Bien v3 | Falsos v3 |
+|---|---:|---:|---:|---:|---:|---:|
+| L1 | 380 | 413 | 280 | 197 | 404 | 48 |
+| L2 | 420 | 398 | 240 | 111 | 398 | 19 |
+| L3 | 400 | 434 | 260 | 166 | 407 | 44 |
+| L4 | 360 | 309 | 220 | 116 | 354 | 22 |
+| L5 | 340 | 200 | 300 | 186 | 200 | 60 |
+| L6 | 330 | 383 | 310 | 222 | 383 | 69 |
+| L7 | 350 | 396 | 270 | 148 | 355 | 33 |
+| L8 | 320 | 144 | 320 | 383 | 144 | 157 |
+| Total | 2900 | 2677 | 2200 | 1529 | 2645 | 452 |
 
-El pronóstico acertó el orden de magnitud de los bien, salvo L5 y L8, donde las dos monedas y la conversión tumbaron más filas. Los mudos reales (1,409) quedaron por encima del pronóstico (730): el dictado y el fragmento callan más de lo esperado. Los huecos reales coinciden con los puestos a propósito (964).
+El pronóstico acertó el orden de magnitud de los bien sellados, salvo L5 y L8, donde las dos monedas y la conversión tumbaron más filas. Los mudos sellados (1,409) quedaron por encima del pronóstico (730): el dictado y el fragmento callan más de lo esperado.
+
+La v3 no se compara limpia con el pronóstico: 1,901 filas quedaron apartadas en sin adjudicar. El pronóstico no apartaba esas filas.
 
 ## Cuentas
 
 Ver `resultados/CUENTAS.md`. Juez sellado: bien 2677, falsos 1529, mudos 1409, otra pregunta 115, a medias 1116, huecos 964, sin adjudicar 190. Tras la corrección de L3: bien 2695, falsos 1511.
 
-## Patrones de falso más repetidos
+## Patrones de falso de la v3
 
-1. **Cifra o moneda distinta** — 1205 filas. El Asesor da otra cifra, a menudo el total convertido o el total del periodo cuando la pregunta nombraba una fuente.
-   - L2-0121 «a ver, cuánto vendí de pan este mes?» → «En este mes vendiste $475.35». Clave: $440.35 de pan; $475.35 junta el pan y los quequis.
-   - L7-0111 «oye, cuánto cobré de costura este mes?» → «En este mes entraron C$4,179.36». Clave: C$3,630. La respuesta convierte también los $15 del arreglo.
-   - L8-0091 «oye, cuánto vendí en córdobas este mes?» → «En este mes vendiste C$1,188.60». Clave: C$1,094. Suma la venta en dólares convertida.
+Total de falsos v3: 452.
 
-2. **Negó lo que el libro tiene** — 85 filas.
-   - L1-0107 «oye, cuanto se fue del tayer este mes» → «En el día de ayer (17 de noviembre) gastaste C$0». El mes sí tiene gasto.
+1. **Cifra o moneda distinta** — 212 filas. L1 27, L2 4, L3 17, L5 30, L6 40, L7 22, L8 72.
+   - L8 «oye, tell me how much did I sell in dollars this month» → «In this month: C$4,558.66 came in and C$9,618.11 went out».
 
-3. **Trató la pregunta como relato u orden** — 83 filas, vía `relato`.
+2. **Trató la pregunta como relato u orden** — 92 filas. L1 3, L2 15, L3 8, L4 22, L5 5, L6 19, L7 11, L8 9.
    - L4-0178 «perdón, decime qué gasté en estos días» → «Del gasto. ¿Lo asiento?»
 
-4. **Porcentaje o cifra de porcentaje** — 156 filas. El Asesor no dio el porcentaje pedido o dio otra cifra.
+3. **Negó una cuenta que sí está** — 73 filas. L1 18, L3 16, L5 10, L6 10, L8 19.
+   - L1 «oye, cuánto hay en Caja Taller Norte?» → «La cuenta de Caja Taller Norte no está en tu libro».
+
+4. **Periodo** — 57 filas. L3 3, L5 6, L8 48. Se quedan en falsos. «mach», dedo de «much», lo leyó como marzo.
+   - L8 «oye, how mach did the stall spentt this month» → «March 2026: you spent C$4,124.46».
+
+5. **Negó lo que el libro tiene** — 18 filas. L5 9, L8 9.
+   - L5 «mira, cuánto entró de Remesa de Hermano Quino» → «En este mes entraron C$0 en remesas».
 
 ## Votos por cabeza
 
@@ -119,9 +125,102 @@ Ciudadano no aparece en ningún `votos.json`: en estas corridas no se llamó, o 
 
 El detalle está en `libros/L#/votos.json`.
 
-## Corrección
+## Cronología
 
-Una sola, declarada: 18 filas de L3, falsos → bien. La clave sellada no se editó. Ver `revision/correccion-L3-casa.json`.
+1. **Sellado.** `SELLO.txt` en `2523e4c3`, antes de correr. Juicio sellado en `resultados/`. Después de las respuestas hubo una corrección de 18 filas de L3, falsos → bien, sin editar la clave sellada. Ver `revision/correccion-L3-casa.json`.
+2. **v2.** La casa revisó el juicio sellado. Juicio sucesor en `resultados-v2/`, sello `SELLO-v2.txt`, commit `ec7e8328`. No se volvió a correr.
+3. **v3.** Esta ronda. Juicio en `resultados-v3/`, juez `arnes/juez_v3.py`, sello `SELLO-v3.txt`. No se volvió a correr. No se tocaron claves, respuestas ni juicios ya empujados.
+
+**Archivo sellado tocado.** `HUECOS-DE-LEY.md` está en `SELLO.txt`. La revisión v2 pidió actualizarlo sin ver que estaba sellado, y el hash dejó de cuadrar. Se restauró byte a byte desde `2523e4c3`. La lista actual está en `HUECOS-DE-LEY-v2.md`.
+
+`sha256sum -c SELLO.txt`, corrido desde esta carpeta:
+
+```
+HUECOS-DE-LEY.md: OK
+LECTURA-ANTES-DE-SELLAR.md: OK
+MUNDOS.md: OK
+PRONOSTICO.md: OK
+arnes/__pycache__/calculador.cpython-312.pyc: OK
+arnes/__pycache__/generar.cpython-312.pyc: OK
+arnes/__pycache__/mundo.cpython-312.pyc: OK
+arnes/calculador.py: OK
+arnes/correr.mjs: OK
+arnes/generar.py: OK
+arnes/juez.py: OK
+arnes/mundo.py: OK
+arnes/preparar-fuente.sh: OK
+arnes/verificar.py: OK
+ensayo/claves.json: OK
+ensayo/libro.json: OK
+ensayo/mundo.json: OK
+ensayo/preguntas.json: OK
+libros/L1/claves.json: OK
+libros/L1/libro.json: OK
+libros/L1/mundo.json: OK
+libros/L1/preguntas.json: OK
+libros/L1/stats.json: OK
+libros/L2/claves.json: OK
+libros/L2/libro.json: OK
+libros/L2/mundo.json: OK
+libros/L2/preguntas.json: OK
+libros/L2/stats.json: OK
+libros/L3/claves.json: OK
+libros/L3/libro.json: OK
+libros/L3/mundo.json: OK
+libros/L3/preguntas.json: OK
+libros/L3/stats.json: OK
+libros/L4/claves.json: OK
+libros/L4/libro.json: OK
+libros/L4/mundo.json: OK
+libros/L4/preguntas.json: OK
+libros/L4/stats.json: OK
+libros/L5/claves.json: OK
+libros/L5/libro.json: OK
+libros/L5/mundo.json: OK
+libros/L5/preguntas.json: OK
+libros/L5/stats.json: OK
+libros/L6/claves.json: OK
+libros/L6/libro.json: OK
+libros/L6/mundo.json: OK
+libros/L6/preguntas.json: OK
+libros/L6/stats.json: OK
+libros/L7/claves.json: OK
+libros/L7/libro.json: OK
+libros/L7/mundo.json: OK
+libros/L7/preguntas.json: OK
+libros/L7/stats.json: OK
+libros/L8/claves.json: OK
+libros/L8/libro.json: OK
+libros/L8/mundo.json: OK
+libros/L8/preguntas.json: OK
+libros/L8/stats.json: OK
+libros/resumen-formas.json: OK
+mundos/ENSAYO.json: OK
+mundos/L1.json: OK
+mundos/L2.json: OK
+mundos/L3.json: OK
+mundos/L4.json: OK
+mundos/L5.json: OK
+mundos/L6.json: OK
+mundos/L7.json: OK
+mundos/L8.json: OK
+revision/muestra-50-por-libro.txt: OK
+```
+
+Los `__pycache__/*.pyc` se quedan: están en `SELLO.txt`.
+
+## Juicio v3
+
+Antes de los dos desacuerdos de la muestra, con las reglas a, b y c: bien 2645, falsos 464, mudos 1407, otra pregunta 617, a medias 11, huecos 964, sin adjudicar 1892. Cuadra con el recuento de la casa.
+
+Después de aplicar esos desacuerdos a todas las filas del mismo patrón: bien 2645, falsos 452, mudos 1407, otra pregunta 620, a medias 11, huecos 964, sin adjudicar 1901.
+
+- «cuánto entró este mes con el sueldo», contestado con el sueldo de clínica: 10 filas de L3, falsos → sin adjudicar. Las 3 mudas del mismo texto siguen mudas.
+- «lo entrado de la tela», contestado con la salida de tela: L7-0934 y L7-0886, falsos → otra pregunta; L7-0874, sin adjudicar → otra pregunta.
+
+Desglose de los 964 huecos: lo dijo 444, dijo cero 92, mudo 248, contestó otra cosa 122, dio cifra de otra cosa 58. El detalle por libro está en `resultados-v3/CUENTAS.md`.
+
+Bien con clave cero: 588 de 2,645. L1 72, L2 0, L3 57, L4 76, L5 86, L6 119, L7 70, L8 108. Bien sin esas filas: 2,057.
 
 ## Lo que NO se probó
 
@@ -149,9 +248,9 @@ Los pesos se leen de `cabeza-*/pesos.json` de `main`.
 
 - `MUNDOS.md`, `mundos/`, `libros/L#/`
 - `arnes/` arnés, calculador, juez
-- `SELLO.txt`, `PRONOSTICO.md`, `HUECOS-DE-LEY.md`
-- `resultados/` juicio y cuentas
-- `revision/` lectura y corrección
+- `SELLO.txt`, `SELLO-v2.txt`, `SELLO-v3.txt`, `PRONOSTICO.md`, `HUECOS-DE-LEY.md`, `HUECOS-DE-LEY-v2.md`
+- `resultados/` juicio sellado, `resultados-v2/`, `resultados-v3/`
+- `revision/` y `revision-v2/`
 - `ensayo/` juguete no contado
 
 Rama `grok/asesor-libros-cortas-v1`. Sin PR. Sin fusión. No se tocó ningún archivo existente del repositorio.
