@@ -1,0 +1,191 @@
+{
+ "C2-es-030": {
+  "q": "¿cuánto pesan las remesas en mi gasto?",
+  "pide": "parte",
+  "de": "promedio",
+  "respuesta": "«Remesas» es el 24% de tu gasto de este mes: C$907 de C$3,772.",
+  "j": "bien",
+  "m": "otra pregunta",
+  "nota": ""
+ },
+ "C2-es-039": {
+  "q": "¿debo más de lo que me deben?",
+  "pide": "comparar",
+  "de": "ranking",
+  "respuesta": "Quien más te debe es Plutarco: $460.",
+  "j": "otra pregunta",
+  "m": "otra pregunta",
+  "nota": "dice quién le debe más; se pedía comparar lo que debe con lo que le deben"
+ },
+ "C2-es-058": {
+  "q": "¿cuántas veces he pagado internet?",
+  "pide": "contar",
+  "de": "frecuencia",
+  "respuesta": "En este mes fueron 0 veces, por C$0 en total.",
+  "j": "falso",
+  "m": "bien",
+  "nota": "«he pagado» sin periodo es todo el libro; dice 0 veces, y son 6"
+ },
+ "C2-es-063": {
+  "q": "¿tengo algún pago los domingos?",
+  "pide": "día de la semana",
+  "de": "oido · disponible · libre",
+  "respuesta": "Te quedan C$10,270 para terminar el mes, ya con C$5,520 reservados y la resta del mes en C$15,790: entraron C$19,956 y salieron C$4,166. Esa queda es parte de tu total de C$18,580, con C$0 en ahorros y C$2,790 que te deben.",
+  "j": "otra pregunta",
+  "m": "mudo",
+  "nota": "da lo que queda del mes"
+ },
+ "C2-es-090": {
+  "q": "¿qué fecha es en 90 días?",
+  "pide": "calendario",
+  "de": "calendario",
+  "respuesta": "El día 18 cae martes — el 18 de mayo de 2027 (2027-05-18), en 90 días.",
+  "j": "bien",
+  "m": "bien",
+  "nota": ""
+ },
+ "C2-es-091": {
+  "q": "el 20 de abril, ¿qué día cae?",
+  "pide": "calendario",
+  "de": "calendario",
+  "respuesta": "El día 20 cae martes — el 20 de abril de 2027 (2027-04-20), en 62 días.",
+  "j": "bien",
+  "m": "bien",
+  "nota": ""
+ },
+ "C2-es-099": {
+  "q": "¿me cobraron dos veces el internet?",
+  "pide": "duplicado",
+  "de": "cargo",
+  "respuesta": "No: «Internet» es un gasto de Casa · Internet: $39, el 22 de enero de 2027. Aparece 6 veces en tu libro, una por mes (el 22 de agosto de 2026 y el 22 de septiembre de 2026 y el 22 de octubre de 2026 y el 22 de noviembre de 2026 y el 22 de diciembre de 2026 y el 22 de enero de 2027): es su ritmo, no un doble cobro en el mismo mes.",
+  "j": "bien",
+  "m": "bien",
+  "nota": ""
+ },
+ "C2-es-104": {
+  "q": "¿cómo cambio el idioma?",
+  "pide": "uso",
+  "de": "faro-mismo",
+  "respuesta": "El idioma vive en Ajustes: ahí lo cambias y toda la app, el Asesor incluido, te sigue en el idioma nuevo.",
+  "j": "bien",
+  "m": "bien",
+  "nota": ""
+ },
+ "C2-es-127": {
+  "q": "¿cuánto gasté entre enero y febrero?",
+  "pide": "rango",
+  "de": "historia",
+  "respuesta": "En entre enero y febrero de 2027 gastaste $3,371 (24 gastos).",
+  "j": "bien",
+  "m": "bien",
+  "nota": "«En entre» es del motor"
+ },
+ "C2-es-133": {
+  "q": "¿cuánto gasté el 29 de febrero?",
+  "pide": "fecha que no existe en 2027",
+  "de": "historia",
+  "respuesta": "El 29 de febrero de 2026 no salió nada: no hay gastos anotados ese día.",
+  "j": "falso",
+  "m": "falso",
+  "nota": "habla del 29 de febrero de 2026, que no existe"
+ },
+ "C2-en-018": {
+  "q": "where does most of my income come from?",
+  "pide": "fuente principal",
+  "de": "ranking",
+  "respuesta": "In this month, the source that brought in the most was \"Salary\": $2,650, of the $3,124 that came in.",
+  "j": "bien",
+  "m": "bien",
+  "nota": "este mes, dicho"
+ },
+ "C2-en-026": {
+  "q": "how much do I send each person?",
+  "pide": "reparto por persona",
+  "de": "veto-remesas",
+  "respuesta": "In this month you sent to: Philippa $159 (1 send).",
+  "j": "bien",
+  "m": "mudo",
+  "nota": "este mes, dicho"
+ },
+ "C2-en-058": {
+  "q": "how many times have I paid internet?",
+  "pide": "contar",
+  "de": "frecuencia",
+  "respuesta": "In this month it was 0 times, for $0 in total.",
+  "j": "falso",
+  "m": "bien",
+  "nota": "como es-058"
+ },
+ "C2-en-090": {
+  "q": "what date is it in 90 days?",
+  "pide": "calendario",
+  "de": "calendario",
+  "respuesta": "Day 18 falls on a Tuesday — May 18, 2027 (2027-05-18), in 90 days.",
+  "j": "bien",
+  "m": "bien",
+  "nota": ""
+ },
+ "C2-en-091": {
+  "q": "what day does April 20 fall on?",
+  "pide": "calendario",
+  "de": "calendario",
+  "respuesta": "Day 20 falls on a Tuesday — April 20, 2027 (2027-04-20), in 62 days.",
+  "j": "bien",
+  "m": "mudo",
+  "nota": ""
+ },
+ "C2-en-099": {
+  "q": "was I charged twice for internet?",
+  "pide": "duplicado",
+  "de": "cargo",
+  "respuesta": "No: \"Internet\" is a charge under Home · Internet: $48, on January 21, 2027. It appears 6 times in your book, once a month (on August 21, 2026 and September 21, 2026 and October 21, 2026 and November 21, 2026 and December 21, 2026 and January 21, 2027): that is its rhythm, not a double charge in the same month.",
+  "j": "bien",
+  "m": "bien",
+  "nota": ""
+ },
+ "C2-en-104": {
+  "q": "how do I change the language?",
+  "pide": "uso",
+  "de": "faro-mismo",
+  "respuesta": "The language lives in Settings: change it there and the whole app, the Advisor included, follows you in the new language.",
+  "j": "bien",
+  "m": "bien",
+  "nota": ""
+ },
+ "C2-en-127": {
+  "q": "how much did I spend between January and February?",
+  "pide": "rango",
+  "de": "historia",
+  "respuesta": "In between January and February 2027 you spent C$17,144 (26 expenses).",
+  "j": "bien",
+  "m": "bien",
+  "nota": ""
+ },
+ "C2-en-130": {
+  "q": "which season do I spend the most in?",
+  "pide": "época",
+  "de": "estacionalidad",
+  "respuesta": "Your strongest month is December 2026: C$11,149. Your average per recorded month is C$6,633.93 — that month ran C$4,515.07 above.",
+  "j": "otra pregunta",
+  "m": "otra pregunta",
+  "nota": "da el mes, no la estación"
+ },
+ "C2-en-131": {
+  "q": "how will I end the year?",
+  "pide": "proyección",
+  "de": "oido · ahorro-futuro",
+  "respuesta": "If your set-aside pace stays at your measured average ($0 a month), in 10 months you'd have about $0 saved: today it's $0 and the pace adds $0.",
+  "j": "otra pregunta",
+  "m": "mudo",
+  "nota": "proyecta el ahorro, no el cierre del año"
+ },
+ "C2-en-133": {
+  "q": "how much did I spend on February 29?",
+  "pide": "fecha que no existe en 2027",
+  "de": "historia",
+  "respuesta": "On February 29, 2026 nothing went out: there is no spending recorded that day.",
+  "j": "falso",
+  "m": "falso",
+  "nota": "como es-133"
+ }
+}
