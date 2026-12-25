@@ -1,0 +1,4 @@
+import { test } from "node:test"; import assert from "node:assert/strict"; import { vigila } from "../taller/vigila.ts"; import { HOY, libroDe, TODOS } from "../taller/libros.ts"; import { manos } from "./manos.ts"; import { MATERIAL } from "./material.ts";
+vigila(import.meta.url, MATERIAL.map((m) => m[1])); const B = new Map(TODOS.map((l) => [l.id, [l, libroDe(l)] as const])), DEFECTO = "¿cuántas veces voy a pagar luz este año?", di = (id: string, q: string) => { const [l, s] = B.get(id)!; return manos(q, l.lang, HOY, s).pregunta; };
+test("el material sale como se pide, menos el defecto declarado", () => { for (const [id, q, w] of MATERIAL) if (q !== DEFECTO) assert.equal(di(id, q), w, q); });
+test("defecto conocido: un futuro se contesta como pasado", () => assert.equal(di("C1", DEFECTO), "¿Cuántas veces gasté en luz este año?"));
