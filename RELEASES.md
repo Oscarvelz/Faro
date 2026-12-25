@@ -9744,3 +9744,13 @@ Del Constructor (acta en traslado/integracion/libros-duet/ACTA-PESOS.md, árbol 
 - Medida del Constructor: frente 87 de 87, tipos en cero, campo 0 de 4.939. En Canon: el grupo del frente (pesos, continuación de la escritura, corte 4, relato, huecos2) cerró 73 de 73 y tipos en cero.
 - La pieza de la pantalla dividida NO viaja en esta versión: su cambio de estilos quedó aparcado fuera del árbol durante esta publicación y vuelve al árbol después, a la espera del visto de Oscar sobre su foto.
 Corrida red1068: 7.968 pruebas, tipos en cero, y el conjunto de fallos idéntico al de la 1067, verificado nombre a nombre; ninguno de la pieza. El CSS publicado se verificó sin la regla de la ventana encogida (0 apariciones), como manda el aparcado.
+
+## 1.3.1069 — LA DEVOLUCIÓN DEL CORTE 4: LA CIFRA EN SU MONEDA (2026-12-25)
+
+Del Constructor (acta en traslado/integracion/libros-duet/ACTA-DEVOLUCION-CORTE-4.md, árbol arbol-dev-c4):
+
+- La devolución nombrada en el cierre del corte 4 queda curada: dentro de historiaAnswer, cuando la alberca del periodo es de una sola moneda distinta de la de la pantalla, la respuesta sirve primero la cifra en la moneda de asiento, tal como la persona la anotó, y después su equivalente en la moneda de la pantalla. Antes servía solo la convertida, y una cifra asentada en córdobas salía multiplicada por la tasa como si se hubiera asentado en dólares (los tomates de C$12 servidos como C$439.49).
+- Composición por fusión de tres vías contra su base declarada (el ask2 de control de la 1065, 9d55be08), adjudicada por multiconjunto: del vivo solo salen las tres líneas de veredicto de historiaAnswer que el bloque reemplaza; de la pieza solo quedan fuera el comentario del fantasma (repuesto por mi mano en su costura) y el texto viejo de H9 que la 1067 ya sustituyó. Cerca nueva devolucion-corte4.test.ts (16be1025).
+- Medida del Constructor: el adversario por su mano, 9 filas de FALSO a BIEN y cero pérdidas; batería 4 de 4; campo 0 de 4.939 contra su control. En Canon: el grupo entero del frente de libros cerró 509 de 509 y tipos en cero. Con su remedición del Corredor en cero, el frente de los libros cierra entero.
+- Como en la 1068, la pieza de la pantalla dividida no viaja: su estilo quedó aparcado fuera del árbol durante la publicación, a la espera del visto de Oscar sobre su foto.
+Corrida red1069: 7.972 pruebas, tipos en cero, y el conjunto de fallos idéntico al de la 1068, verificado nombre a nombre; ninguno de la pieza. El CSS publicado se verificó sin la regla de la ventana encogida (0 apariciones), como manda el aparcado.
