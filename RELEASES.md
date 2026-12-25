@@ -9429,3 +9429,44 @@ cada prueba (la de la ola 33 exige ahora
 note null; la de la ola 70, la frase llana
 exacta).
 Corrida: 7.938 pruebas, tipos en cero; el mismo conjunto de fallos que la 1056, sitio por sitio; ninguno de esta ola.
+
+## 1.3.1058 — LA TARJETA DE PREGUNTA REPETIDA
+
+La forma final asentada por Oscar en el
+banco del principal (banco-repetida, foto
+out10/repetida.png), con su visto, y su
+texto corregido tres veces por su palabra
+hasta quedar en la tercera forma. La
+tarjeta del eco (ask-box.tsx y
+ask-record.css) va ahora a su largo
+entero, el del panel, sin angostar: lo que
+baja es el alto. El icono del historial va
+a 24 dentro de su propia tableta de 48 de
+ancho, estirada al alto del bloque de
+texto, con el icono centrado y los tres
+centros en el mismo punto; el texto va a
+13 con interlineado 1.35 y peso 500, y el
+relleno vertical de la tarjeta baja a 10.
+
+El texto: sale el «Ya» del principio, el
+primer dos puntos se cierra con punto, y
+la cita se introduce en pasado: «Preguntaste
+esto el martes, 22 de diciembre. La
+respuesta fue: entraron $0, salieron $0 y
+te quedaban $0.» La fecha sale de la
+etiqueta de la casa (día de semana, día y
+mes) y la cita es el veredicto guardado,
+exacto. La puerta no cambia: la tarjeta
+sigue abriendo la entrada exacta del
+registro.
+
+Verificado en el banco sobre la app real:
+tarjeta de 74.6 de alto con el texto en
+tres líneas (bloque de 52.6, el espécimen
+del banco: 75 y 53), tableta de 48 por
+52.6, icono de 24, y los centros de la
+tarjeta, la tableta y el texto en el mismo
+punto (el icono a una décima por el
+redondeo de su caja). Foto en
+faro-shots/red1058-bench/repetida-app.png.
+Corrida: 7.938 pruebas, tipos en cero; el mismo conjunto de fallos que la 1057, sitio por sitio; ninguno de esta ola.
