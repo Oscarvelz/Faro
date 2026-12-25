@@ -9,7 +9,7 @@ Cerrada la fila entera con vetos de frontera (`fila/`). Cerradas `ley-uno-2/`, `
 1. ~~Cerrar la línea abierta~~: hecho (`fila/`, `rojo/`, `no-pago/`, `ley-uno-2/`).
 2. ~~Los 14 cruces malos del conjunto y el veto delante de todas las piezas~~: hecho en `cruces/`, con el veto medido crudo y limitado.
 3. ~~Responder las preguntas aparcadas~~: 34 falladas en `preguntas/FALLOS.md`; 9 esperan quien las cumpla.
-4. Segundo examen para cada familia con menos de 100 filas de dentro. Historia, hecha (`historia-2/`); siguen las otras nueve, juntas en `segundos/`.
+4. Segundo examen para cada familia con menos de 100 filas de dentro. ~~Hecho~~: `historia-2/` y las otras nueve en `segundos/`. Bajan de casi 100 % a 66 % y 57 %; faltan versiones 2 más anchas.
 5. ~~Factibilidad y la ley uno en libros con pagos programados~~: medido en `ley-uno-2/`, con los libros nuevos de `taller2/`.
 6. La alumna destilada de la mina, reproducible.
 7. Las 42 familias de «nada», una pasada de confirmación.
@@ -45,6 +45,7 @@ Y de fondo, recontrastar todo contra la última versión viva. Los defectos del 
 | Los 14 cruces, y lo recibido en remesas | `cruces/` | 100 de 100 (es) y 106 de 106 (en); fila de hoy 13 y 15; motor 7 y 7; falsos 0. Veto crudo delante de todo: calla 314 de 4,270 buenas; limitado, 7. Pleno sospechoso | propuesta |
 | Las preguntas aparcadas, falladas | `preguntas/` | 34 falladas, 25 con su fila cumplida; piezas nuevas 87 de 87 y 87 de 87; fila de hoy 5 y 7. Pleno sospechoso | propuesta |
 | Historia, segundo examen | `historia-2/` | delante del motor 70 de 80 (es) y 63 de 80 (en); detrás 51 y 48; motor 45 y 39; 0 falsos; no estropea ninguna de 8,479 filas ajenas | propuesta: delante |
+| Segundo examen de nueve familias | `segundos/` | la fila entera 309 de 468 (es) y 269 de 468 (en); motor 99 y 109; las piezas, 0 falsos. Los plenos de los primeros exámenes eran engañosos | medido; pide versiones 2 |
 
 **Especímenes del motor:** diez defectos con su cuenta en `especimenes-motor/`, uno de ellos dudoso.
 
