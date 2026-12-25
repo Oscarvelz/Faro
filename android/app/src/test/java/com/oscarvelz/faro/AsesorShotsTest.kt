@@ -3,7 +3,8 @@ package com.oscarvelz.faro
 import android.content.Context
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
-import androidx.glance.appwidget.testing.hasTestTag
+import androidx.glance.testing.unit.hasTestTag
+import androidx.glance.testing.unit.hasText
 import androidx.glance.appwidget.testing.unit.runGlanceAppWidgetUnitTest
 import androidx.test.core.app.ApplicationProvider
 import org.json.JSONObject
@@ -58,18 +59,18 @@ class AsesorShotsTest {
         setContext(ctx())
         setAppWidgetSize(DpSize(360.dp, 292.dp))
         provideComposable { Torre(cara(foto(), AsesorMode.SHOW)) }
-        onNode(hasTestTag("w-nombre")).assertHasText("Asesor de Faro")
-        onNode(hasTestTag("w-figura")).assertHasText("$1,110.36")
-        onNode(hasTestTag("w-ritmo")).assertHasText("Ritmo: vas bien")
-        onNode(hasTestTag("w-vence")).assertHasText("Luz vence mañana, ya apartados de tu QUEDA")
-        onNode(hasTestTag("w-ayer")).assertHasText("Ayer: lo mayor fue Comida fuera")
+        onNode(hasTestTag("w-nombre")).assert(hasText("Asesor de Faro"))
+        onNode(hasTestTag("w-figura")).assert(hasText("$1,110.36"))
+        onNode(hasTestTag("w-ritmo")).assert(hasText("Ritmo: vas bien"))
+        onNode(hasTestTag("w-vence")).assert(hasText("Luz vence mañana, ya apartados de tu QUEDA"))
+        onNode(hasTestTag("w-ayer")).assert(hasText("Ayer: lo mayor fue Comida fuera"))
     }
 
     @Test fun torreCortaSinDia() = runGlanceAppWidgetUnitTest {
         setContext(ctx())
         setAppWidgetSize(DpSize(360.dp, 196.dp))
         provideComposable { Torre(cara(foto(), AsesorMode.SHOW)) }
-        onNode(hasTestTag("w-figura")).assertHasText("$1,110.36")
+        onNode(hasTestTag("w-figura")).assert(hasText("$1,110.36"))
         onNode(hasTestTag("w-vence")).assertDoesNotExist()
     }
 
@@ -77,15 +78,15 @@ class AsesorShotsTest {
         setContext(ctx())
         setAppWidgetSize(DpSize(360.dp, 292.dp))
         provideComposable { Torre(cara(foto(), AsesorMode.HIDE)) }
-        onNode(hasTestTag("w-figura")).assertHasText("• • • •")
-        onNode(hasTestTag("w-ritmo")).assertHasText("Ritmo: vas bien")
+        onNode(hasTestTag("w-figura")).assert(hasText("• • • •"))
+        onNode(hasTestTag("w-ritmo")).assert(hasText("Ritmo: vas bien"))
     }
 
     @Test fun caraConLlave() = runGlanceAppWidgetUnitTest {
         setContext(ctx())
         setAppWidgetSize(DpSize(360.dp, 292.dp))
         provideComposable { Torre(cara(foto(lock = true), AsesorMode.LOCK)) }
-        onNode(hasTestTag("w-llave")).assertHasText("Faro está con llave")
+        onNode(hasTestTag("w-llave")).assert(hasText("Faro está con llave"))
         onNode(hasTestTag("w-figura")).assertDoesNotExist()
     }
 
@@ -108,7 +109,7 @@ class AsesorShotsTest {
         setContext(ctx())
         setAppWidgetSize(DpSize(360.dp, 292.dp))
         provideComposable { Torre(cara(fotoVieja(), AsesorMode.SHOW)) }
-        onNode(hasTestTag("w-sindato")).assertHasText("Sin dato")
+        onNode(hasTestTag("w-sindato")).assert(hasText("Sin dato"))
         onNode(hasTestTag("w-figura")).assertDoesNotExist()
     }
 }
