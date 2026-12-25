@@ -1,0 +1,38 @@
+nueva · en · hilo        {"igual":72}
+nueva · en · motor       {"igual":72}
+nueva · en · piezas      {"igual":72}
+nueva · en · todo        {"igual":72}
+nueva · es · hilo        {"igual":72}
+nueva · es · motor       {"igual":72}
+nueva · es · piezas      {"igual":72}
+nueva · es · todo        {"igual":72}
+sigue · en · hilo        {"igual":143,"no distingue":17}
+sigue · en · motor       {"igual":64,"distinta":56,"no distingue":17,"mudo":23}
+sigue · en · piezas      {"distinta":71,"igual":46,"no distingue":22,"mudo":21}
+sigue · en · todo        {"igual":138,"no distingue":22}
+sigue · es · hilo        {"igual":145,"no distingue":15}
+sigue · es · motor       {"igual":63,"distinta":59,"no distingue":15,"mudo":23}
+sigue · es · piezas      {"distinta":66,"igual":50,"no distingue":22,"mudo":22}
+sigue · es · todo        {"igual":138,"no distingue":22}
+«=» · en · hilo          {"igual":40}
+«=» · en · motor         {"igual":40}
+«=» · en · piezas        {"igual":32,"distinta":8}
+«=» · en · todo          {"igual":32,"distinta":8}
+«=» · es · hilo          {"igual":40}
+«=» · es · motor         {"igual":40}
+«=» · es · piezas        {"igual":32,"distinta":8}
+«=» · es · todo          {"igual":32,"distinta":8}
+es motor    {'bien': 894, 'falso': 138, 'hueco': 16, 'mudo': 166, 'otra pregunta': 249, 'pregunta de vuelta': 37}
+en motor    {'bien': 402, 'falso': 94, 'hueco': 8, 'mudo': 92, 'otra pregunta': 121, 'pregunta de vuelta': 35}
+es hilo     {'bien': 1432, 'hueco': 16, 'mudo': 20, 'otra pregunta': 32}
+en hilo     {'bien': 708, 'hueco': 8, 'mudo': 20, 'otra pregunta': 16}
+es piezas   {'bien': 929, 'falso': 90, 'hueco': 16, 'mudo': 166, 'otra pregunta': 266, 'pregunta de vuelta': 33}
+en piezas   {'bien': 424, 'falso': 62, 'hueco': 8, 'mudo': 90, 'otra pregunta': 128, 'pregunta de vuelta': 40}
+es todo     {'bien': 1432, 'hueco': 16, 'mudo': 20, 'otra pregunta': 32}
+en todo     {'bien': 708, 'hueco': 8, 'mudo': 20, 'otra pregunta': 16}
+es hilo     pierde 0 buenas, gana 538; falsas nuevas 0
+en hilo     pierde 0 buenas, gana 306; falsas nuevas 0
+es piezas   pierde 75 buenas, gana 110; falsas nuevas 0
+en piezas   pierde 34 buenas, gana 56; falsas nuevas 0
+es todo     pierde 0 buenas, gana 538; falsas nuevas 0
+en todo     pierde 0 buenas, gana 306; falsas nuevas 0
