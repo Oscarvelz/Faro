@@ -32,7 +32,7 @@ const d2 = (n: number) => String(n).padStart(2, "0");
 /** Montos distintos entre sí por construcción: base + mes·a + repetición·b + concepto·c, para que una suma delate su celda. */
 function hechos(g: [string, number[], number][], op: Op, s: number, ini: string): Hecho[] {
   const H: Hecho[] = [];
-  MESES.forEach((m, i) => { if (m >= ini) g.forEach(([k, ds, b], c) => ds.forEach((d, j) => H.push({ f: `${m}-${d2(Math.min(d, m.endsWith("-02") ? 28 : 31))}`, op, k, amt: b + (i * i * 3 + i * 11) * s + j * 17 * s + c * 2 }))); });
+  MESES.forEach((m, i) => { if (m >= ini) g.forEach(([k, ds, b], c) => ds.forEach((d, j) => H.push({ f: `${m}-${d2(Math.min(d, new Date(Date.UTC(Number(m.slice(0, 4)), Number(m.slice(5)), 0)).getUTCDate()))}`, op, k, amt: b + (i * i * 3 + i * 11) * s + j * 17 * s + c * 2 }))); });
   return H;
 }
 export const LIBROS: Libro[] = [];

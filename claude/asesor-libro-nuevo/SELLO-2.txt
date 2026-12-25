@@ -1,0 +1,16 @@
+27072550539387cbfe8170bda55ea88a54bfcbe49da75da99bd60145f81b5e97  DISENO.md
+51c650f4b97a5354d41f63a1c5b29d4c3cc8de1e15585a8b39bc50e0ae4e6482  PRONOSTICO.md
+476a2b3e1031d3de6058f222a99f2b1e6f74b68d2b515dc40d656c25d44bb69a  libros.ts
+3ebf7f734ef2a2cfd05d48db7500a8c37122d30382d8b5bb1a54003ca78db78c  armar.ts
+6164850cad796a7e642a7ccc90e6b6a27a79690c3fb8cdf29da96866d385dd93  correr.ts
+ad91b010a78ebfab7ea88e0f585fb9082231e40cc0a326780d2f35495431f390  hook.mjs
+d2b8440e835b05ce619f78da69d8b8fca6421a884e38adf436bcd19cfea12c01  hechos.ts
+f1345036dec0c2767e11d0d644c9e8768249d7ef4fb93e9226b4c27a07aa74a0  hechos.json
+54f1d9e4a0affdeb2323ea691f154af8b92e6914d3dc7f7b11376aa7a14639df  turnos.jsonl
+ad5eddb462ee7bad8098dde46d3f250db35faabc49c5b919d42cd4e7bb455fb6  claves.json
+b94a765ab0e5caa4975466313fd5d4a6b345975b8ac232dcc15a9c8764d68595  piloto-turnos.jsonl
+36e18591fd9c870c43631b7f5bc918c7eb3ead920f19347d01eb853a48369d0e  piloto-claves.json
+6c1bb4f5fc7450debbbb5c96611973b8ec6a8d6c07355fa0bebdecd71f2116f5  examen-a-mano.py
+f6684619af408d20e3dc94032a12b71abd4729978de1fab25ba66ceec07dbfb8  juez.py
+# 2026-12-25T05:16:32Z · sello 2: el juez reproduce las 482 filas del examen a mano; el libro aún no ha corrido.
+# Desde el sello 1 cambió libros.ts (gastos del 31 en meses de 30 días) y con él 150 claves; ningún turno cambió. El hallazgo salió del piloto.
