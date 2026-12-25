@@ -1,0 +1,7 @@
+# Sello B · 2026-12-25T18:45:42Z · pieza, conversación, corredor y pronóstico, antes de correr el examen nuevo
+26a47a7b683b6d7b64b08b15619d65fea3a765c3f8353ee1ba5bc3fba49bd57c  pieza.ts
+06b054594d060de9b3a3f0fde04475cc608968965add0a16e1c4f8c651c1a1c1  charla.ts
+cc1d46e0430cff686758982db50b523058389f47b5e32ea964e48e8aba568131  corre.ts
+33629c465500a9df0ad4ca698b2250be572372cc7c3f847d777f22bea30601c7  juicio.py
+34c82b9e76925b465bee73d89efeef66a32c30ab5d2a9920bfa53bdb7e90e21d  PRONOSTICO.md
+652a81251379c5424a7b62d8cac4360ddeb5d08045a5a98febc77607d0517d9e  ../conjunto3/junto.ts
