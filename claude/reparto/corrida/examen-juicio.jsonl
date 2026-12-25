@@ -1,0 +1,130 @@
+{"id":"R-es-0000","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"mudo"}
+{"id":"R-es-0001","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"mudo"}
+{"id":"R-es-0002","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"mudo"}
+{"id":"R-es-0003","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"mudo"}
+{"id":"R-es-0004","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"otra pregunta","fija":"mudo"}
+{"id":"R-es-0005","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"mudo"}
+{"id":"R-es-0006","calla":false,"motor":"bien","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"R-es-0007","calla":false,"motor":"bien","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"R-es-0008","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"mudo"}
+{"id":"R-es-0009","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"mudo"}
+{"id":"R-es-0010","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"mudo"}
+{"id":"R-es-0011","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"R-es-0012","calla":false,"motor":"mudo","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"R-es-0013","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"bien","fija":"bien"}
+{"id":"R-es-0014","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"mudo"}
+{"id":"R-es-0015","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"mudo"}
+{"id":"R-es-0016","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"mudo"}
+{"id":"R-es-0017","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"mudo"}
+{"id":"R-es-0018","calla":false,"motor":"falso","manos":{"detras":null,"delante":"falso"}}
+{"id":"R-es-0019","calla":false,"motor":"bien","manos":{"detras":null,"delante":"bien"}}
+{"id":"R-es-0020","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"mudo"}
+{"id":"R-es-0021","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"mudo"}
+{"id":"R-es-0022","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"mudo"}
+{"id":"R-es-0023","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"mudo"}
+{"id":"R-es-0024","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"mudo"}
+{"id":"R-es-0025","calla":false,"motor":"falso","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"R-es-0026","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"R-es-0027","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"R-es-0028","calla":false,"motor":"bien","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"R-es-0029","calla":false,"motor":"falso","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"R-es-0030","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"R-es-0031","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"mudo"}
+{"id":"R-es-0032","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"R-es-0033","calla":false,"motor":"falso","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"R-es-0034","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"R-es-0035","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"R-es-0036","calla":false,"motor":"mudo","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"R-es-0037","calla":false,"motor":"bien","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"R-es-0038","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"otra pregunta","fija":"bien"}
+{"id":"R-es-0039","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"mudo"}
+{"id":"R-es-0040","calla":false,"motor":"bien","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"R-es-0041","calla":true,"motor":"calla","manos":{"detras":"mudo","delante":"deja pasar"},"grande":"mudo","fija":"se mete"}
+{"id":"R-es-0042","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"R-es-0043","calla":true,"motor":"calla","manos":{"detras":"mudo","delante":"deja pasar"},"grande":"mudo","fija":"se mete"}
+{"id":"R-es-0044","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"R-es-0045","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"R-es-0046","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"R-es-0047","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"R-es-0048","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"R-es-0049","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"R-es-0050","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"R-es-0051","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"R-es-0052","calla":true,"motor":"calla","manos":{"detras":"mudo","delante":"deja pasar"},"grande":"mudo","fija":"se mete"}
+{"id":"R-es-0053","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"R-es-0054","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"R-es-0055","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"R-es-0056","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"R-es-0057","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"R-es-0058","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"R-es-0059","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"R-es-0060","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"R-es-0061","calla":true,"motor":"calla","manos":{"detras":"mudo","delante":"deja pasar"},"grande":"mudo","fija":"se mete"}
+{"id":"R-es-0062","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"R-es-0063","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"R-es-0064","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"R-en-0065","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"mudo"}
+{"id":"R-en-0066","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"mudo"}
+{"id":"R-en-0067","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"mudo"}
+{"id":"R-en-0068","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"mudo"}
+{"id":"R-en-0069","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"mudo"}
+{"id":"R-en-0070","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"mudo"}
+{"id":"R-en-0071","calla":false,"motor":"bien","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"R-en-0072","calla":false,"motor":"bien","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"R-en-0073","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"mudo"}
+{"id":"R-en-0074","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"mudo"}
+{"id":"R-en-0075","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"mudo"}
+{"id":"R-en-0076","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"mudo"}
+{"id":"R-en-0077","calla":true,"motor":"mudo","manos":{"detras":"mudo","delante":"mudo"},"grande":"otra pregunta","fija":"bien"}
+{"id":"R-en-0078","calla":true,"motor":"mudo","manos":{"detras":"mudo","delante":"mudo"},"grande":"bien","fija":"bien"}
+{"id":"R-en-0079","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"mudo"}
+{"id":"R-en-0080","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"mudo"}
+{"id":"R-en-0081","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"mudo"}
+{"id":"R-en-0082","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"mudo"}
+{"id":"R-en-0083","calla":false,"motor":"bien","manos":{"detras":null,"delante":"bien"}}
+{"id":"R-en-0084","calla":false,"motor":"bien","manos":{"detras":null,"delante":"bien"}}
+{"id":"R-en-0085","calla":true,"motor":"mudo","manos":{"detras":"mudo","delante":"mudo"},"grande":"mudo","fija":"mudo"}
+{"id":"R-en-0086","calla":true,"motor":"mudo","manos":{"detras":"mudo","delante":"mudo"},"grande":"mudo","fija":"mudo"}
+{"id":"R-en-0087","calla":true,"motor":"mudo","manos":{"detras":"mudo","delante":"mudo"},"grande":"mudo","fija":"mudo"}
+{"id":"R-en-0088","calla":false,"motor":"falso","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"R-en-0089","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"mudo"}
+{"id":"R-en-0090","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"mudo"}
+{"id":"R-en-0091","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"R-en-0092","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"R-en-0093","calla":false,"motor":"bien","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"R-en-0094","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"mudo"}
+{"id":"R-en-0095","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"mudo"}
+{"id":"R-en-0096","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"mudo"}
+{"id":"R-en-0097","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"R-en-0098","calla":false,"motor":"falso","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"R-en-0099","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"R-en-0100","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"R-en-0101","calla":false,"motor":"mudo","manos":{"detras":null,"delante":"mudo"}}
+{"id":"R-en-0102","calla":false,"motor":"bien","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"R-en-0103","calla":false,"motor":"bien","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"R-en-0104","calla":true,"motor":"mudo","manos":{"detras":"mudo","delante":"mudo"},"grande":"mudo","fija":"mudo"}
+{"id":"R-en-0105","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"mudo"}
+{"id":"R-en-0106","calla":true,"motor":"calla","manos":{"detras":"mudo","delante":"deja pasar"},"grande":"mudo","fija":"se mete"}
+{"id":"R-en-0107","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"R-en-0108","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"R-en-0109","calla":true,"motor":"calla","manos":{"detras":"mudo","delante":"deja pasar"},"grande":"mudo","fija":"se mete"}
+{"id":"R-en-0110","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"R-en-0111","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"R-en-0112","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"R-en-0113","calla":true,"motor":"calla","manos":{"detras":"mudo","delante":"deja pasar"},"grande":"se mete","fija":"se mete"}
+{"id":"R-en-0114","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"R-en-0115","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"R-en-0116","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"R-en-0117","calla":true,"motor":"calla","manos":{"detras":"mudo","delante":"deja pasar"},"grande":"mudo","fija":"se mete"}
+{"id":"R-en-0118","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"R-en-0119","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"R-en-0120","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"R-en-0121","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"R-en-0122","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"R-en-0123","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"R-en-0124","calla":true,"motor":"calla","manos":{"detras":"mudo","delante":"deja pasar"},"grande":"mudo","fija":"se mete"}
+{"id":"R-en-0125","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"R-en-0126","calla":true,"motor":"calla","manos":{"detras":"mudo","delante":"deja pasar"},"grande":"mudo","fija":"se mete"}
+{"id":"R-en-0127","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"R-en-0128","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"R-en-0129","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}

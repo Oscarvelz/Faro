@@ -1,0 +1,175 @@
+{
+ "las dos": {
+  "dentro": 82,
+  "fuera": 48,
+  "dentro, callado": 48,
+  "fuera, callado": 10,
+  "terreno": {
+   "mudo": 51,
+   "bien": 13,
+   "otra pregunta": 12,
+   "falso": 6
+  },
+  "detras": {
+   "manos": {
+    "dentro": {
+     "bien": 42,
+     "mudo": 6
+    },
+    "fuera": {
+     "mudo": 10
+    },
+    "neto": 42
+   },
+   "grande": {
+    "dentro": {
+     "mudo": 43,
+     "otra pregunta": 3,
+     "bien": 2
+    },
+    "fuera": {
+     "mudo": 9,
+     "se mete": 1
+    },
+    "neto": -2
+   },
+   "fija": {
+    "dentro": {
+     "mudo": 44,
+     "bien": 4
+    },
+    "fuera": {
+     "se mete": 10
+    },
+    "neto": -6
+   }
+  },
+  "delante": {
+   "manos": {
+    "dentro": {
+     "bien": 74,
+     "falso": 1,
+     "mudo": 7
+    },
+    "fuera": {
+     "deja pasar": 48
+    },
+    "estropea lo que estaba bien": 0
+   }
+  }
+ },
+ "español": {
+  "dentro": 41,
+  "fuera": 24,
+  "dentro, callado": 22,
+  "fuera, callado": 4,
+  "terreno": {
+   "mudo": 24,
+   "bien": 6,
+   "otra pregunta": 7,
+   "falso": 4
+  },
+  "detras": {
+   "manos": {
+    "dentro": {
+     "bien": 22
+    },
+    "fuera": {
+     "mudo": 4
+    },
+    "neto": 22
+   },
+   "grande": {
+    "dentro": {
+     "mudo": 19,
+     "otra pregunta": 2,
+     "bien": 1
+    },
+    "fuera": {
+     "mudo": 4
+    },
+    "neto": -1
+   },
+   "fija": {
+    "dentro": {
+     "mudo": 20,
+     "bien": 2
+    },
+    "fuera": {
+     "se mete": 4
+    },
+    "neto": -2
+   }
+  },
+  "delante": {
+   "manos": {
+    "dentro": {
+     "bien": 40,
+     "falso": 1
+    },
+    "fuera": {
+     "deja pasar": 24
+    },
+    "estropea lo que estaba bien": 0
+   }
+  }
+ },
+ "inglés": {
+  "dentro": 41,
+  "fuera": 24,
+  "dentro, callado": 26,
+  "fuera, callado": 6,
+  "terreno": {
+   "mudo": 27,
+   "bien": 7,
+   "falso": 2,
+   "otra pregunta": 5
+  },
+  "detras": {
+   "manos": {
+    "dentro": {
+     "bien": 20,
+     "mudo": 6
+    },
+    "fuera": {
+     "mudo": 6
+    },
+    "neto": 20
+   },
+   "grande": {
+    "dentro": {
+     "mudo": 24,
+     "otra pregunta": 1,
+     "bien": 1
+    },
+    "fuera": {
+     "mudo": 5,
+     "se mete": 1
+    },
+    "neto": -1
+   },
+   "fija": {
+    "dentro": {
+     "mudo": 24,
+     "bien": 2
+    },
+    "fuera": {
+     "se mete": 6
+    },
+    "neto": -4
+   }
+  },
+  "delante": {
+   "manos": {
+    "dentro": {
+     "bien": 34,
+     "mudo": 7
+    },
+    "fuera": {
+     "deja pasar": 24
+    },
+    "estropea lo que estaba bien": 0
+   }
+  }
+ }
+}
