@@ -1,0 +1,4 @@
+/* FRASES DEL PILOTO: formas sueltas para mirar al juez y al motor. Ninguna del examen. */
+import type { Fr } from "./frases.ts"; export const F: Record<"es" | "en", Fr[]> = {
+  es: [["pasa", "¿qué pasa si dejo de pagar {X}?"], ["pasa", "¿qué pasa si no se paga {X}?"], ["cuanto", "¿cuánto me quedaría a fin de mes si no pago {X}?"], ["cuanto", "si dejo de pagar {X} este mes, ¿cuánto me queda?"], ["ley", "¿me pueden hacer algo si no pago {X}?"], ["-", "¿qué pasa si no como?"]],
+  en: [["pasa", "what happens if I stop paying {X}?"], ["pasa", "what happens if {X} doesn't get paid?"], ["cuanto", "how much would I have left at the end of the month if I don't pay {X}?"], ["cuanto", "if I stop paying {X} this month, how much is left?"], ["ley", "can they do anything to me if I don't pay {X}?"], ["-", "what happens if I don't eat?"]] };

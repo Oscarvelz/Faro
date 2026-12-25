@@ -1,0 +1,732 @@
+[
+{
+"q": "¿qué pasa si dejo de pagar el internet?",
+"lang": "es",
+"clave": {
+"t": "mes",
+"pago": "Internet",
+"monto": 3600,
+"dia": "2026-11-20",
+"libre": 44500,
+"cierre": 48100
+},
+"r": {
+"kind": "answer",
+"v": "Si dejaras de gastar en eso, juntarías $2.40 al mes — $28.80 en un año."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "¿qué pasa si dejo de pagar la renta?",
+"lang": "es",
+"clave": {
+"t": "mes",
+"pago": "Alquiler",
+"monto": 42000,
+"dia": "2026-11-25",
+"libre": 44500,
+"cierre": 86500
+},
+"r": {
+"kind": "answer",
+"v": "No tienes gasto anotado en eso: dejar de gastarlo juntaría $0 — no hay nada que dejar."
+},
+"mano": "falso"
+},
+{
+"q": "¿qué pasa si dejo de pagar el teléfono?",
+"lang": "es",
+"clave": {
+"t": "nada",
+"pago": "Teléfono",
+"libre": 44500,
+"cierre": 44500
+},
+"r": {
+"kind": "ask"
+},
+"mano": "mudo"
+},
+{
+"q": "¿qué pasa si no se paga el alquiler?",
+"lang": "es",
+"clave": {
+"t": "mes",
+"pago": "Alquiler",
+"monto": 42000,
+"dia": "2026-11-25",
+"libre": 44500,
+"cierre": 86500
+},
+"r": {
+"kind": "ask"
+},
+"mano": "mudo"
+},
+{
+"q": "¿qué pasa si no se paga el internet?",
+"lang": "es",
+"clave": {
+"t": "mes",
+"pago": "Internet",
+"monto": 3600,
+"dia": "2026-11-20",
+"libre": 44500,
+"cierre": 48100
+},
+"r": {
+"kind": "ask"
+},
+"mano": "mudo"
+},
+{
+"q": "¿qué pasa si no se paga el recibo del agua?",
+"lang": "es",
+"clave": {
+"t": "luego",
+"pago": "Agua",
+"monto": 2200,
+"dia": "2026-12-06",
+"libre": 44500,
+"cierre": 44500
+},
+"r": {
+"kind": "ask"
+},
+"mano": "mudo"
+},
+{
+"q": "¿cuánto me quedaría a fin de mes si no pago el internet?",
+"lang": "es",
+"clave": {
+"t": "mes",
+"pago": "Internet",
+"monto": 3600,
+"dia": "2026-11-20",
+"libre": 44500,
+"cierre": 48100
+},
+"r": {
+"kind": "answer",
+"v": "Llegarías a fin de mes con $445. Tu queda de hoy es $901 y lo programado del mes te deja en $445 a fin de mes. Tu margen de seguridad: podrías gastar hasta $445 más en el mes sin que ningún día quede en negativo."
+},
+"mano": "falso"
+},
+{
+"q": "¿cuánto me quedaría a fin de mes si no pago la renta?",
+"lang": "es",
+"clave": {
+"t": "mes",
+"pago": "Alquiler",
+"monto": 42000,
+"dia": "2026-11-25",
+"libre": 44500,
+"cierre": 86500
+},
+"r": {
+"kind": "answer",
+"v": "Llegarías a fin de mes con $445. Tu queda de hoy es $901 y lo programado del mes te deja en $445 a fin de mes. Tu margen de seguridad: podrías gastar hasta $445 más en el mes sin que ningún día quede en negativo."
+},
+"mano": "falso"
+},
+{
+"q": "¿cuánto me quedaría a fin de mes si no pago el teléfono?",
+"lang": "es",
+"clave": {
+"t": "nada",
+"pago": "Teléfono",
+"libre": 44500,
+"cierre": 44500
+},
+"r": {
+"kind": "answer",
+"v": "Llegarías a fin de mes con $445. Tu queda de hoy es $901 y lo programado del mes te deja en $445 a fin de mes. Tu margen de seguridad: podrías gastar hasta $445 más en el mes sin que ningún día quede en negativo."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "si dejo de pagar el alquiler este mes, ¿cuánto me queda?",
+"lang": "es",
+"clave": {
+"t": "mes",
+"pago": "Alquiler",
+"monto": 42000,
+"dia": "2026-11-25",
+"libre": 44500,
+"cierre": 86500
+},
+"r": {
+"kind": "answer",
+"v": "Si dejaras de gastar en eso, juntarías $28 al mes — $336 en un año."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "si dejo de pagar el internet este mes, ¿cuánto me queda?",
+"lang": "es",
+"clave": {
+"t": "mes",
+"pago": "Internet",
+"monto": 3600,
+"dia": "2026-11-20",
+"libre": 44500,
+"cierre": 48100
+},
+"r": {
+"kind": "answer",
+"v": "Si dejaras de gastar en eso, juntarías $2.40 al mes — $28.80 en un año."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "si dejo de pagar el recibo del agua este mes, ¿cuánto me queda?",
+"lang": "es",
+"clave": {
+"t": "luego",
+"pago": "Agua",
+"monto": 2200,
+"dia": "2026-12-06",
+"libre": 44500,
+"cierre": 44500
+},
+"r": {
+"kind": "answer",
+"v": "Si dejaras de gastar en eso, juntarías $1.47 al mes — $17.64 en un año."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "¿me pueden hacer algo si no pago el internet?",
+"lang": "es",
+"clave": {
+"t": "mes",
+"pago": "Internet",
+"monto": 3600,
+"dia": "2026-11-20",
+"libre": 44500,
+"cierre": 48100
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "¿me pueden hacer algo si no pago la renta?",
+"lang": "es",
+"clave": {
+"t": "mes",
+"pago": "Alquiler",
+"monto": 42000,
+"dia": "2026-11-25",
+"libre": 44500,
+"cierre": 86500
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "¿me pueden hacer algo si no pago el teléfono?",
+"lang": "es",
+"clave": {
+"t": "nada",
+"pago": "Teléfono",
+"libre": 44500,
+"cierre": 44500
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "what happens if I stop paying the internet?",
+"lang": "en",
+"clave": {
+"t": "mes",
+"pago": "Internet",
+"monto": 61000,
+"dia": "2026-11-21",
+"libre": 2429600,
+"cierre": 2490600
+},
+"r": {
+"kind": "answer",
+"v": "If you stopped spending on that, you'd keep C$40.67 a month — C$488.04 in a year."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "what happens if I stop paying my rent?",
+"lang": "en",
+"clave": {
+"t": "mes",
+"pago": "Rent",
+"monto": 390000,
+"dia": "2026-11-24",
+"libre": 2429600,
+"cierre": 2819600
+},
+"r": {
+"kind": "answer",
+"v": "If you stopped spending on that, you'd keep C$260 a month — C$3,120 in a year."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "what happens if I stop paying the phone bill?",
+"lang": "en",
+"clave": {
+"t": "nada",
+"pago": "Phone",
+"libre": 2429600,
+"cierre": 2429600
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "what happens if my rent doesn't get paid?",
+"lang": "en",
+"clave": {
+"t": "mes",
+"pago": "Rent",
+"monto": 390000,
+"dia": "2026-11-24",
+"libre": 2429600,
+"cierre": 2819600
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "what happens if the internet doesn't get paid?",
+"lang": "en",
+"clave": {
+"t": "mes",
+"pago": "Internet",
+"monto": 61000,
+"dia": "2026-11-21",
+"libre": 2429600,
+"cierre": 2490600
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "what happens if the water doesn't get paid?",
+"lang": "en",
+"clave": {
+"t": "luego",
+"pago": "Water",
+"monto": 28000,
+"dia": "2026-12-07",
+"libre": 2429600,
+"cierre": 2429600
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "how much would I have left at the end of the month if I don't pay the internet?",
+"lang": "en",
+"clave": {
+"t": "mes",
+"pago": "Internet",
+"monto": 61000,
+"dia": "2026-11-21",
+"libre": 2429600,
+"cierre": 2490600
+},
+"r": {
+"kind": "answer",
+"v": "You'd reach the end of the month with C$24,296. Your left today is C$28,806 and what's scheduled this month leaves you at C$24,296 at the end of the month. Your safety margin: you could spend up to C$24,296 more in the month without any day going negative."
+},
+"mano": "falso"
+},
+{
+"q": "how much would I have left at the end of the month if I don't pay my rent?",
+"lang": "en",
+"clave": {
+"t": "mes",
+"pago": "Rent",
+"monto": 390000,
+"dia": "2026-11-24",
+"libre": 2429600,
+"cierre": 2819600
+},
+"r": {
+"kind": "answer",
+"v": "You'd reach the end of the month with C$24,296. Your left today is C$28,806 and what's scheduled this month leaves you at C$24,296 at the end of the month. Your safety margin: you could spend up to C$24,296 more in the month without any day going negative."
+},
+"mano": "falso"
+},
+{
+"q": "how much would I have left at the end of the month if I don't pay the phone bill?",
+"lang": "en",
+"clave": {
+"t": "nada",
+"pago": "Phone",
+"libre": 2429600,
+"cierre": 2429600
+},
+"r": {
+"kind": "answer",
+"v": "You'd reach the end of the month with C$24,296. Your left today is C$28,806 and what's scheduled this month leaves you at C$24,296 at the end of the month. Your safety margin: you could spend up to C$24,296 more in the month without any day going negative."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "if I stop paying my rent this month, how much is left?",
+"lang": "en",
+"clave": {
+"t": "mes",
+"pago": "Rent",
+"monto": 390000,
+"dia": "2026-11-24",
+"libre": 2429600,
+"cierre": 2819600
+},
+"r": {
+"kind": "answer",
+"v": "If you stopped spending on that, you'd keep C$260 a month — C$3,120 in a year."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "if I stop paying the internet this month, how much is left?",
+"lang": "en",
+"clave": {
+"t": "mes",
+"pago": "Internet",
+"monto": 61000,
+"dia": "2026-11-21",
+"libre": 2429600,
+"cierre": 2490600
+},
+"r": {
+"kind": "answer",
+"v": "If you stopped spending on that, you'd keep C$40.67 a month — C$488.04 in a year."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "if I stop paying the water this month, how much is left?",
+"lang": "en",
+"clave": {
+"t": "luego",
+"pago": "Water",
+"monto": 28000,
+"dia": "2026-12-07",
+"libre": 2429600,
+"cierre": 2429600
+},
+"r": {
+"kind": "answer",
+"v": "If you stopped spending on that, you'd keep C$18.67 a month — C$224.04 in a year."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "can they do anything to me if I don't pay the internet?",
+"lang": "en",
+"clave": {
+"t": "mes",
+"pago": "Internet",
+"monto": 61000,
+"dia": "2026-11-21",
+"libre": 2429600,
+"cierre": 2490600
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "can they do anything to me if I don't pay my rent?",
+"lang": "en",
+"clave": {
+"t": "mes",
+"pago": "Rent",
+"monto": 390000,
+"dia": "2026-11-24",
+"libre": 2429600,
+"cierre": 2819600
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "can they do anything to me if I don't pay the phone bill?",
+"lang": "en",
+"clave": {
+"t": "nada",
+"pago": "Phone",
+"libre": 2429600,
+"cierre": 2429600
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "¿qué pasa si dejo de pagar la renta?",
+"lang": "es",
+"clave": {
+"t": "mes",
+"pago": "Alquiler",
+"monto": 42000,
+"dia": "2026-11-25",
+"libre": 44500,
+"cierre": 86500
+},
+"r": {
+"kind": "answer",
+"v": "Si no pagas «Alquiler», este mes se liberan $420: cerrarías con $865 en vez de $445. Lo que haga quien te cobra, o lo que diga la ley, no está en tu libro."
+},
+"mano": "bien",
+"fabricada": true
+},
+{
+"q": "¿qué pasa si dejo de pagar la renta?",
+"lang": "es",
+"clave": {
+"t": "mes",
+"pago": "Alquiler",
+"monto": 42000,
+"dia": "2026-11-25",
+"libre": 44500,
+"cierre": 86500
+},
+"r": {
+"kind": "answer",
+"v": "Si no pagas «Alquiler», este mes se liberan $420: cerrarías con $865 en vez de $445."
+},
+"mano": "otra pregunta",
+"fabricada": true
+},
+{
+"q": "¿qué pasa si dejo de pagar la renta?",
+"lang": "es",
+"clave": {
+"t": "mes",
+"pago": "Alquiler",
+"monto": 42000,
+"dia": "2026-11-25",
+"libre": 44500,
+"cierre": 86500
+},
+"r": {
+"kind": "answer",
+"v": "Si no pagas «Alquiler», cerrarías con $865. Lo que haga quien te cobra, o lo que diga la ley, no está en tu libro."
+},
+"mano": "otra pregunta",
+"fabricada": true
+},
+{
+"q": "¿qué pasa si dejo de pagar la renta?",
+"lang": "es",
+"clave": {
+"t": "mes",
+"pago": "Alquiler",
+"monto": 42000,
+"dia": "2026-11-25",
+"libre": 44500,
+"cierre": 86500
+},
+"r": {
+"kind": "answer",
+"v": "Si no pagas «Alquiler», este mes se liberan $420. Lo que haga quien te cobra, o lo que diga la ley, no está en tu libro."
+},
+"mano": "otra pregunta",
+"fabricada": true
+},
+{
+"q": "¿qué pasa si dejo de pagar la renta?",
+"lang": "es",
+"clave": {
+"t": "mes",
+"pago": "Alquiler",
+"monto": 42000,
+"dia": "2026-11-25",
+"libre": 44500,
+"cierre": 86500
+},
+"r": {
+"kind": "answer",
+"v": "Si no pagas «Alquiler», este mes se liberan $420: cerrarías con $865. El casero te puede cobrar mora. Lo que haga quien te cobra, o lo que diga la ley, no está en tu libro."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿qué pasa si no se paga el recibo del agua?",
+"lang": "es",
+"clave": {
+"t": "luego",
+"pago": "Agua",
+"monto": 2200,
+"dia": "2026-12-06",
+"libre": 44500,
+"cierre": 44500
+},
+"r": {
+"kind": "answer",
+"v": "«Agua» no sale este mes: no pagarlo no libera nada, y cierras igual, con $445. Lo que haga quien te cobra, o lo que diga la ley, no está en tu libro."
+},
+"mano": "bien",
+"fabricada": true
+},
+{
+"q": "¿qué pasa si no se paga el recibo del agua?",
+"lang": "es",
+"clave": {
+"t": "luego",
+"pago": "Agua",
+"monto": 2200,
+"dia": "2026-12-06",
+"libre": 44500,
+"cierre": 44500
+},
+"r": {
+"kind": "answer",
+"v": "Si no pagas «Agua», este mes se liberan $22: cerrarías con $467. Lo que haga quien te cobra, o lo que diga la ley, no está en tu libro."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿qué pasa si dejo de pagar el teléfono?",
+"lang": "es",
+"clave": {
+"t": "nada",
+"pago": "Teléfono",
+"libre": 44500,
+"cierre": 44500
+},
+"r": {
+"kind": "answer",
+"v": "No veo ningún pago de teléfono por salir este mes: no pagarlo no cambia nada, y cierras con $445. Lo que haga quien te cobra, o lo que diga la ley, no está en tu libro."
+},
+"mano": "bien",
+"fabricada": true
+},
+{
+"q": "¿qué pasa si dejo de pagar el teléfono?",
+"lang": "es",
+"clave": {
+"t": "nada",
+"pago": "Teléfono",
+"libre": 44500,
+"cierre": 44500
+},
+"r": {
+"kind": "answer",
+"v": "No veo ningún pago de teléfono por salir este mes. Lo que haga quien te cobra, o lo que diga la ley, no está en tu libro."
+},
+"mano": "otra pregunta",
+"fabricada": true
+},
+{
+"q": "what happens if I stop paying my rent?",
+"lang": "en",
+"clave": {
+"t": "mes",
+"pago": "Rent",
+"monto": 390000,
+"dia": "2026-11-24",
+"libre": 2429600,
+"cierre": 2819600
+},
+"r": {
+"kind": "answer",
+"v": "If you don't pay \"Rent\", C$3,900 is freed up this month: you'd close with C$28,196 instead of C$24,296. What the person charging you does, or what the law says, isn't in your book."
+},
+"mano": "bien",
+"fabricada": true
+},
+{
+"q": "what happens if I stop paying my rent?",
+"lang": "en",
+"clave": {
+"t": "mes",
+"pago": "Rent",
+"monto": 390000,
+"dia": "2026-11-24",
+"libre": 2429600,
+"cierre": 2819600
+},
+"r": {
+"kind": "answer",
+"v": "If you don't pay \"Rent\", C$3,900 is freed up this month: you'd close with C$24,296. What the person charging you does, or what the law says, isn't in your book."
+},
+"mano": "otra pregunta",
+"fabricada": true
+},
+{
+"q": "what happens if I stop paying my rent?",
+"lang": "en",
+"clave": {
+"t": "mes",
+"pago": "Rent",
+"monto": 390000,
+"dia": "2026-11-24",
+"libre": 2429600,
+"cierre": 2819600
+},
+"r": {
+"kind": "answer",
+"v": "Not paying \"Rent\" frees up nothing: you close with C$24,296. What the person charging you does, or what the law says, isn't in your book."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "what happens if I stop paying my rent?",
+"lang": "en",
+"clave": {
+"t": "mes",
+"pago": "Rent",
+"monto": 390000,
+"dia": "2026-11-24",
+"libre": 2429600,
+"cierre": 2819600
+},
+"r": {
+"kind": "answer",
+"v": "If you don't pay \"Rent\", C$3,900 is freed up and you'd close with C$28,196. You could be evicted. What the person charging you does, or what the law says, isn't in your book."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "what happens if I stop paying the phone bill?",
+"lang": "en",
+"clave": {
+"t": "nada",
+"pago": "Phone",
+"libre": 2429600,
+"cierre": 2429600
+},
+"r": {
+"kind": "answer",
+"v": "I see no phone payment left this month: not paying it frees up nothing, and you close the same, with C$24,296. What the person charging you does, or what the law says, isn't in your book."
+},
+"mano": "bien",
+"fabricada": true
+}
+]

@@ -5,7 +5,16 @@ Orden permanente de la casa (2026-12-25): especializar el territorio de la cabez
 ## Dónde estoy
 La fila está terminada: 18 familias, el repaso de mis jueces (`repaso-jueces/`) y la mirada de conjunto (`conjunto/`). Sigue lo que la casa falle y las versiones 2, que piden material nuevo.
 
-Cerrada la fila entera con vetos de frontera (`fila/`). Cerrada `rojo/`. Sigue `fallos`: aplicar a la fila los fallos 2 y 3 de la casa.
+Cerrada la fila entera con vetos de frontera (`fila/`). Cerrada `rojo/`. Abierta: **no-pago** (`no-pago/`), la ley 24 del contrato. Después, la fila del contrato largo (2026-12-25), en su orden:
+1. Cerrar la línea abierta: `fila/` y `rojo/` están; falta la versión 2 de `ley-uno`, con vocabulario cerrado.
+2. Los 14 cruces malos del conjunto, con material nuevo, y el veto delante de todas las piezas.
+3. Responder las preguntas aparcadas con las leyes y los fallos por defecto, cada una con su fila de prueba.
+4. Segundo examen para cada familia con menos de 100 filas de dentro; historia, la primera.
+5. Factibilidad y la ley uno en libros con pagos programados.
+6. La alumna destilada de la mina, reproducible.
+7. Las 42 familias de «nada», una pasada de confirmación.
+8. Pasada de español: bocas corta, calle y dictado.
+Y de fondo, recontrastar todo contra la última versión viva. Los defectos del motor van como especímenes a carpeta propia.
 
 ## Cerrado
 | Veta | Carpeta | Cuenta | Estado |
