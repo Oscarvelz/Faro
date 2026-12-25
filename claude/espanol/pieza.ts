@@ -1,0 +1,4 @@
+/* LA PIEZA · las bocas van DETRÁS de la fila y delante del motor. Primero habla la fila con la frase tal cual; si nadie la toma, las manos la dicen en llano y se le vuelve a preguntar a la fila. Solo sale lo que la fila toma, o una de las dos formas que el motor contesta bien solo (repartir y los envíos entre dos meses). */
+import { filaEntera, type Toma } from "../segundos/fila.ts"; import { lee } from "./manos.ts"; const SOLO = /^Divide |^¿cuánto (?:le )?envié .*entre /;
+export function bocas(q: string, h: string, l: any, dice: (q: string) => any): Toma { const r = lee(q, h, l); if (!r) return null; const t = filaEntera(r.q, "es", h, l, dice); if (t) return { ...t, de: `bocas · ${r.de} · ${t.de}` }; return SOLO.test(r.q) ? { de: `bocas · ${r.de}`, pregunta: r.q } : null; }
+export function conBocas(q: string, a: "es" | "en", h: string, l: any, dice: (q: string) => any): Toma { return filaEntera(q, a, h, l, dice) ?? (a === "es" ? bocas(q, h, l, dice) : null); }
