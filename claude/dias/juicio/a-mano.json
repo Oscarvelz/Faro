@@ -1,0 +1,226 @@
+[
+ {
+  "q": "dia bien",
+  "lang": "es",
+  "clave": {
+   "t": "dia",
+   "dias": [
+    "2027-01-24"
+   ],
+   "monto": 4800,
+   "todo": [
+    "2026-08-24"
+   ]
+  },
+  "r": {
+   "kind": "answer",
+   "v": "El día de enero de 2027 en que más gastaste fue el 24 de enero de 2027: C$4,800."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "todo el libro",
+  "lang": "es",
+  "clave": {
+   "t": "dia",
+   "dias": [
+    "2027-01-24"
+   ],
+   "monto": 4800,
+   "todo": [
+    "2026-08-24"
+   ]
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Tu día más caro fue el 24 de agosto de 2026, con C$4,800 anotados ese día."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "semana",
+  "lang": "es",
+  "clave": {
+   "t": "dia",
+   "dias": [
+    "2027-01-24"
+   ],
+   "monto": 4800,
+   "todo": [
+    "2026-08-24"
+   ]
+  },
+  "r": {
+   "kind": "answer",
+   "v": "El día que más gastas es el jueves: C$22,406 acumulado en tu historial anotado."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "monto mal",
+  "lang": "en",
+  "clave": {
+   "t": "dia",
+   "dias": [
+    "2027-01-24"
+   ],
+   "monto": 4800,
+   "todo": null
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Your most expensive day was January 24, 2027, with $480 recorded that day."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "media",
+  "lang": "es",
+  "clave": {
+   "t": "dia",
+   "dias": [
+    "2027-01-24"
+   ],
+   "monto": 4800,
+   "todo": [
+    "2026-08-24"
+   ]
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En enero de 2027 gastabas C$388.29 al día: C$12,037 de gasto en 31 días."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "mudo",
+  "lang": "es",
+  "clave": {
+   "t": "dia",
+   "dias": [
+    "2027-01-24"
+   ],
+   "monto": 4800,
+   "todo": [
+    "2026-08-24"
+   ]
+  },
+  "r": {
+   "kind": "unknown"
+  },
+  "mano": "mudo"
+ },
+ {
+  "q": "otro día",
+  "lang": "en",
+  "clave": {
+   "t": "dia",
+   "dias": [
+    "2027-01-24"
+   ],
+   "monto": 4800,
+   "todo": null
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Your lightest day was February 3, 2026, with $5 recorded that day."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "vence bien",
+  "lang": "es",
+  "clave": {
+   "t": "vence",
+   "son": [
+    "Internet",
+    "Alquiler"
+   ],
+   "monto": 5520
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Este mes te tocan 2 pagos por C$5,520 en total: «Internet», C$720, el 19 de febrero de 2027; «Alquiler», C$4,800, el 24 de febrero de 2027."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "solo el primero",
+  "lang": "es",
+  "clave": {
+   "t": "vence",
+   "son": [
+    "Internet",
+    "Alquiler"
+   ],
+   "monto": 5520
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En lo que queda del mes: lo primero que viene es «Internet», el 19 de febrero de 2027, por C$720."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "lista sin total",
+  "lang": "es",
+  "clave": {
+   "t": "vence",
+   "son": [
+    "Internet",
+    "Alquiler"
+   ],
+   "monto": 5520
+  },
+  "r": {
+   "kind": "answer",
+   "v": "«Internet» C$720, «Alquiler» C$4,800"
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "mes bien",
+  "lang": "es",
+  "clave": {
+   "t": "mes",
+   "mes": "2026-12",
+   "monto": 12496,
+   "cat": 5780
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Tu mes de más gasto fue diciembre de 2026: C$12,496. Lo que más se llevó fue Casa: C$5,780."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "solo el mes",
+  "lang": "es",
+  "clave": {
+   "t": "mes",
+   "mes": "2026-12",
+   "monto": 12496,
+   "cat": 5780
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Tu mes más fuerte es diciembre 2026: C$12,496."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "otro mes",
+  "lang": "es",
+  "clave": {
+   "t": "mes",
+   "mes": "2026-12",
+   "monto": 12496,
+   "cat": 5780
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Este mes, tu mayor gasto es Personales: C$1,135."
+  },
+  "mano": "otra pregunta"
+ }
+]

@@ -1,0 +1,116 @@
+{"id":"DI-es-001","lang":"es","clase":"día","libro":"N1","q":"¿qué día gasté más?","clave":{"t":"dia","dias":["2026-08-24","2026-09-24","2026-10-24","2026-11-24","2026-12-24","2027-01-24"],"monto":4800}}
+{"id":"DI-es-002","lang":"es","clase":"día","libro":"N2","q":"¿cuál fue el día que más gasté?","clave":{"t":"dia","dias":["2026-08-26","2026-09-26","2026-10-26","2026-11-26","2026-12-26","2027-01-26","2027-02-16"],"monto":310}}
+{"id":"DI-es-003","lang":"es","clase":"día","libro":"N3","q":"¿en qué fecha gasté más dinero?","clave":{"t":"dia","dias":["2026-08-01","2026-09-01","2026-10-01","2026-11-01","2026-12-01","2027-01-01","2027-02-01"],"monto":280}}
+{"id":"DI-es-004","lang":"es","clase":"día","libro":"N4","q":"dime el día en que más plata se me fue","clave":{"t":"dia","dias":["2026-08-25","2026-09-25","2026-10-25","2026-11-25","2026-12-25","2027-01-25"],"monto":3900}}
+{"id":"DI-es-005","lang":"es","clase":"día","libro":"N1b","q":"¿qué día se me fue más dinero?","clave":{"t":"dia","dias":["2026-08-24","2026-09-24","2026-10-24","2026-11-24","2026-12-24","2027-01-24"],"monto":4800}}
+{"id":"DI-es-006","lang":"es","clase":"día","libro":"N1","q":"¿cuál ha sido mi día más caro?","clave":{"t":"dia","dias":["2026-08-24","2026-09-24","2026-10-24","2026-11-24","2026-12-24","2027-01-24"],"monto":4800}}
+{"id":"DI-es-007","lang":"es","clase":"día","libro":"N2","q":"¿qué día gasté menos?","clave":{"t":"dia","dias":["2026-01-12"],"monto":5}}
+{"id":"DI-es-008","lang":"es","clase":"día","libro":"N3","q":"¿cuál fue el día en que menos gasté?","clave":{"t":"dia","dias":["2026-01-16"],"monto":3}}
+{"id":"DI-es-009","lang":"es","clase":"día","libro":"N4","q":"el día que gasté menos, ¿cuál fue?","clave":{"t":"dia","dias":["2026-02-10"],"monto":63}}
+{"id":"DI-es-010","lang":"es","clase":"día","libro":"N1b","q":"¿cuánto gasté el día que más gasté?","clave":{"t":"dia","dias":["2026-08-24","2026-09-24","2026-10-24","2026-11-24","2026-12-24","2027-01-24"],"monto":4800}}
+{"id":"DI-es-011","lang":"es","clase":"día en un periodo","libro":"N1","q":"¿qué día gasté más en enero?","clave":{"t":"dia","dias":["2027-01-24"],"monto":4800,"todo":["2026-08-24","2026-09-24","2026-10-24","2026-11-24","2026-12-24","2027-01-24"]}}
+{"id":"DI-es-012","lang":"es","clase":"día en un periodo","libro":"N2","q":"¿qué día de diciembre gasté más?","clave":{"t":"dia","dias":["2026-12-26"],"monto":310,"todo":["2026-08-26","2026-09-26","2026-10-26","2026-11-26","2026-12-26","2027-01-26","2027-02-16"]}}
+{"id":"DI-es-013","lang":"es","clase":"día en un periodo","libro":"N3","q":"¿cuál fue mi día más caro de noviembre?","clave":{"t":"dia","dias":["2026-11-01"],"monto":280,"todo":["2026-08-01","2026-09-01","2026-10-01","2026-11-01","2026-12-01","2027-01-01","2027-02-01"]}}
+{"id":"DI-es-014","lang":"es","clase":"día en un periodo","libro":"N4","q":"¿qué día gasté menos en enero?","clave":{"t":"dia","dias":["2027-01-10"],"monto":66,"todo":["2026-02-10"]}}
+{"id":"DI-es-015","lang":"es","clase":"día en un periodo","libro":"N1b","q":"¿qué día he gastado más este mes?","clave":{"t":"dia","dias":["2027-02-06"],"monto":1135,"todo":["2026-08-24","2026-09-24","2026-10-24","2026-11-24","2026-12-24","2027-01-24"]}}
+{"id":"DI-es-016","lang":"es","clase":"día en un periodo","libro":"N1","q":"este mes, ¿qué día gasté más?","clave":{"t":"dia","dias":["2027-02-06"],"monto":1135,"todo":["2026-08-24","2026-09-24","2026-10-24","2026-11-24","2026-12-24","2027-01-24"]}}
+{"id":"DI-es-017","lang":"es","clase":"día en un periodo","libro":"N2","q":"¿qué día gasté menos este mes?","clave":{"t":"dia","dias":["2027-02-02"],"monto":131,"todo":["2026-01-12"]}}
+{"id":"DI-es-018","lang":"es","clase":"día en un periodo","libro":"N3","q":"¿cuál fue el día que más gasté el mes pasado?","clave":{"t":"dia","dias":["2027-01-01"],"monto":280,"todo":["2026-08-01","2026-09-01","2026-10-01","2026-11-01","2026-12-01","2027-01-01","2027-02-01"]}}
+{"id":"DI-es-019","lang":"es","clase":"día en un periodo","libro":"N4","q":"¿qué día gasté más este año?","clave":{"t":"dia","dias":["2027-01-25"],"monto":3900,"todo":["2026-08-25","2026-09-25","2026-10-25","2026-11-25","2026-12-25","2027-01-25"]}}
+{"id":"DI-es-020","lang":"es","clase":"día en un periodo","libro":"N1b","q":"¿en qué día de agosto gasté más?","clave":{"t":"dia","dias":["2026-08-24"],"monto":4800,"todo":["2026-08-24","2026-09-24","2026-10-24","2026-11-24","2026-12-24","2027-01-24"]}}
+{"id":"DI-es-021","lang":"es","clase":"día en un periodo","libro":"N1","q":"en diciembre, ¿cuál fue el día de más gastos?","clave":{"t":"dia","dias":["2026-12-24"],"monto":4800,"todo":["2026-08-24","2026-09-24","2026-10-24","2026-11-24","2026-12-24","2027-01-24"]}}
+{"id":"DI-es-022","lang":"es","clase":"día en un periodo","libro":"N2","q":"¿qué día del mes pasado gasté menos?","clave":{"t":"dia","dias":["2027-01-20"],"monto":34,"todo":["2026-01-12"]}}
+{"id":"DI-es-023","lang":"es","clase":"día en un periodo","libro":"N3","q":"¿cuál fue el día de mayor gasto en 2026?","clave":{"t":"dia","dias":["2026-08-01","2026-09-01","2026-10-01","2026-11-01","2026-12-01"],"monto":280,"todo":["2026-08-01","2026-09-01","2026-10-01","2026-11-01","2026-12-01","2027-01-01","2027-02-01"]}}
+{"id":"DI-es-024","lang":"es","clase":"día en un periodo","libro":"N4","q":"¿qué día de este mes gasté más?","clave":{"t":"dia","dias":["2027-02-04"],"monto":1202,"todo":["2026-08-25","2026-09-25","2026-10-25","2026-11-25","2026-12-25","2027-01-25"]}}
+{"id":"DI-es-025","lang":"es","clase":"pagos que faltan","libro":"N1b","q":"¿cuántos pagos me faltan este mes?","clave":{"t":"vence","son":["Alquiler","Internet"],"monto":5520}}
+{"id":"DI-es-026","lang":"es","clase":"pagos que faltan","libro":"N1","q":"¿qué me falta por pagar este mes?","clave":{"t":"vence","son":["Alquiler","Internet"],"monto":5520}}
+{"id":"DI-es-027","lang":"es","clase":"pagos que faltan","libro":"N2","q":"¿qué pagos me quedan todavía este mes?","clave":{"t":"vence","son":["Alquiler","Teléfono"],"monto":344}}
+{"id":"DI-es-028","lang":"es","clase":"pagos que faltan","libro":"N3","q":"¿cuántas cuentas me faltan por pagar este mes?","clave":{"t":"vence","son":["Internet","Agua"],"monto":60}}
+{"id":"DI-es-029","lang":"es","clase":"pagos que faltan","libro":"N4","q":"¿qué queda por pagar este mes?","clave":{"t":"vence","son":["Teléfono","Alquiler"],"monto":4510}}
+{"id":"DI-es-030","lang":"es","clase":"pagos que faltan","libro":"N1b","q":"dime los pagos que faltan de este mes","clave":{"t":"vence","son":["Alquiler","Internet"],"monto":5520}}
+{"id":"DI-es-031","lang":"es","clase":"pagos que faltan","libro":"N1","q":"¿qué facturas me vienen este mes?","clave":{"t":"vence","son":["Alquiler","Internet"],"monto":5520}}
+{"id":"DI-es-032","lang":"es","clase":"pagos que faltan","libro":"N2","q":"¿tengo pagos pendientes este mes?","clave":{"t":"vence","son":["Alquiler","Teléfono"],"monto":344}}
+{"id":"DI-es-033","lang":"es","clase":"pagos que faltan","libro":"N3","q":"¿cuántos recibos me quedan por pagar este mes?","clave":{"t":"vence","son":["Internet","Agua"],"monto":60}}
+{"id":"DI-es-034","lang":"es","clase":"pagos que faltan","libro":"N4","q":"¿qué pagos faltan por salir este mes?","clave":{"t":"vence","son":["Teléfono","Alquiler"],"monto":4510}}
+{"id":"DI-es-035","lang":"es","clase":"mes y en qué","libro":"N1b","q":"el mes que gasté más, ¿en qué se fue?","clave":{"t":"mes","mes":"2026-12","monto":12496,"cat":5780}}
+{"id":"DI-es-036","lang":"es","clase":"mes y en qué","libro":"N1","q":"¿en qué se me fue el dinero el mes que más gasté?","clave":{"t":"mes","mes":"2026-12","monto":12496,"cat":5780}}
+{"id":"DI-es-037","lang":"es","clase":"mes y en qué","libro":"N2","q":"¿en qué gasté el mes que más gasté?","clave":{"t":"mes","mes":"2027-01","monto":1815,"cat":387}}
+{"id":"DI-es-038","lang":"es","clase":"mes y en qué","libro":"N3","q":"¿cuál fue el mes que más gasté y en qué?","clave":{"t":"mes","mes":"2027-01","monto":1370,"cat":340}}
+{"id":"DI-es-039","lang":"es","clase":"mes y en qué","libro":"N4","q":"el mes más caro, ¿en qué se fue?","clave":{"t":"mes","mes":"2026-10","monto":9181,"cat":4510}}
+{"id":"DI-es-040","lang":"es","clase":"mes y en qué","libro":"N1b","q":"¿qué mes gasté más y en qué se me fue?","clave":{"t":"mes","mes":"2026-12","monto":12496,"cat":5780}}
+{"id":"DI-es-041","lang":"es","clase":"mes y en qué","libro":"N1","q":"dime en qué se fue el mes que más gasté","clave":{"t":"mes","mes":"2026-12","monto":12496,"cat":5780}}
+{"id":"DI-es-042","lang":"es","clase":"mes y en qué","libro":"N2","q":"¿en qué categoría se fue más el mes que más gasté?","clave":{"t":"mes","mes":"2027-01","monto":1815,"cat":387}}
+{"id":"DI-es-043","lang":"es","clase":"que no cambie","libro":"N3","q":"¿qué día de la semana gasto más?","clave":{"t":"igual"}}
+{"id":"DI-es-044","lang":"es","clase":"que no cambie","libro":"N4","q":"¿qué día suelo gastar más?","clave":{"t":"igual"}}
+{"id":"DI-es-045","lang":"es","clase":"que no cambie","libro":"N1b","q":"¿cuánto gasto al día?","clave":{"t":"igual"}}
+{"id":"DI-es-046","lang":"es","clase":"que no cambie","libro":"N1","q":"¿cuánto gasté el 5 de enero?","clave":{"t":"igual"}}
+{"id":"DI-es-047","lang":"es","clase":"que no cambie","libro":"N2","q":"¿qué día gané más?","clave":{"t":"igual"}}
+{"id":"DI-es-048","lang":"es","clase":"que no cambie","libro":"N3","q":"¿qué día vence el alquiler?","clave":{"t":"igual"}}
+{"id":"DI-es-049","lang":"es","clase":"que no cambie","libro":"N4","q":"¿qué mes gasté más?","clave":{"t":"igual"}}
+{"id":"DI-es-050","lang":"es","clase":"que no cambie","libro":"N1b","q":"¿qué mes gasté menos?","clave":{"t":"igual"}}
+{"id":"DI-es-051","lang":"es","clase":"que no cambie","libro":"N1","q":"¿cuánto pagué este mes?","clave":{"t":"igual"}}
+{"id":"DI-es-052","lang":"es","clase":"que no cambie","libro":"N2","q":"¿qué pagué este mes?","clave":{"t":"igual"}}
+{"id":"DI-es-053","lang":"es","clase":"que no cambie","libro":"N3","q":"¿qué día compré más café?","clave":{"t":"igual"}}
+{"id":"DI-es-054","lang":"es","clase":"que no cambie","libro":"N4","q":"¿cuántos días llevo sin gastar?","clave":{"t":"igual"}}
+{"id":"DI-es-055","lang":"es","clase":"que no cambie","libro":"N1b","q":"¿en qué gasto más?","clave":{"t":"igual"}}
+{"id":"DI-es-056","lang":"es","clase":"que no cambie","libro":"N1","q":"ayer fue el día que más caminé","clave":{"t":"igual"}}
+{"id":"DI-es-057","lang":"es","clase":"que no cambie","libro":"N2","q":"¿cuánto me queda este mes?","clave":{"t":"igual"}}
+{"id":"DI-es-058","lang":"es","clase":"que no cambie","libro":"N3","q":"¿qué días gasté más de 100?","clave":{"t":"igual"}}
+{"id":"DI-en-001","lang":"en","clase":"día","libro":"S1","q":"what day did I spend the most?","clave":{"t":"dia","dias":["2026-08-25","2026-09-25","2026-10-25","2026-11-25","2026-12-25","2027-01-25"],"monto":690}}
+{"id":"DI-en-002","lang":"en","clase":"día","libro":"S2","q":"which day did I spend the most?","clave":{"t":"dia","dias":["2026-08-23","2026-09-23","2026-10-23","2026-11-23","2026-12-23","2027-01-23"],"monto":4300}}
+{"id":"DI-en-003","lang":"en","clase":"día","libro":"S3","q":"what was the day I spent the most money?","clave":{"t":"dia","dias":["2026-08-01","2026-09-01","2026-10-01","2026-11-01","2026-12-01","2027-01-01","2027-02-01"],"monto":410}}
+{"id":"DI-en-004","lang":"en","clase":"día","libro":"S4","q":"tell me the date I spent the most","clave":{"t":"dia","dias":["2026-08-24","2026-09-24","2026-10-24","2026-11-24","2026-12-24","2027-01-24"],"monto":4600}}
+{"id":"DI-en-005","lang":"en","clase":"día","libro":"S1b","q":"what's the most I've spent in one day?","clave":{"t":"dia","dias":["2026-08-25","2026-09-25","2026-10-25","2026-11-25","2026-12-25","2027-01-25"],"monto":690}}
+{"id":"DI-en-006","lang":"en","clase":"día","libro":"S1","q":"what was my priciest day?","clave":{"t":"dia","dias":["2026-08-25","2026-09-25","2026-10-25","2026-11-25","2026-12-25","2027-01-25"],"monto":690}}
+{"id":"DI-en-007","lang":"en","clase":"día","libro":"S2","q":"on which day did I spend the least?","clave":{"t":"dia","dias":["2026-09-16"],"monto":30}}
+{"id":"DI-en-008","lang":"en","clase":"día","libro":"S3","q":"what was the day I spent the least?","clave":{"t":"dia","dias":["2026-08-15"],"monto":4}}
+{"id":"DI-en-009","lang":"en","clase":"día","libro":"S4","q":"the day I spent the least, when was it?","clave":{"t":"dia","dias":["2026-01-03"],"monto":46}}
+{"id":"DI-en-010","lang":"en","clase":"día","libro":"S1b","q":"how much did I spend on the day I spent the most?","clave":{"t":"dia","dias":["2026-08-25","2026-09-25","2026-10-25","2026-11-25","2026-12-25","2027-01-25"],"monto":690}}
+{"id":"DI-en-011","lang":"en","clase":"día en un periodo","libro":"S1","q":"what day did I spend the most in January?","clave":{"t":"dia","dias":["2027-01-25"],"monto":690,"todo":["2026-08-25","2026-09-25","2026-10-25","2026-11-25","2026-12-25","2027-01-25"]}}
+{"id":"DI-en-012","lang":"en","clase":"día en un periodo","libro":"S2","q":"which day in December did I spend the most?","clave":{"t":"dia","dias":["2026-12-23"],"monto":4300,"todo":["2026-08-23","2026-09-23","2026-10-23","2026-11-23","2026-12-23","2027-01-23"]}}
+{"id":"DI-en-013","lang":"en","clase":"día en un periodo","libro":"S3","q":"what was my most expensive day in November?","clave":{"t":"dia","dias":["2026-11-01"],"monto":410,"todo":["2026-08-01","2026-09-01","2026-10-01","2026-11-01","2026-12-01","2027-01-01","2027-02-01"]}}
+{"id":"DI-en-014","lang":"en","clase":"día en un periodo","libro":"S4","q":"what day did I spend the least in January?","clave":{"t":"dia","dias":["2027-01-03"],"monto":68,"todo":["2026-01-03"]}}
+{"id":"DI-en-015","lang":"en","clase":"día en un periodo","libro":"S1b","q":"what day have I spent the most this month?","clave":{"t":"dia","dias":["2027-02-10"],"monto":159,"todo":["2026-08-25","2026-09-25","2026-10-25","2026-11-25","2026-12-25","2027-01-25"]}}
+{"id":"DI-en-016","lang":"en","clase":"día en un periodo","libro":"S1","q":"this month, what day did I spend the most?","clave":{"t":"dia","dias":["2027-02-10"],"monto":159,"todo":["2026-08-25","2026-09-25","2026-10-25","2026-11-25","2026-12-25","2027-01-25"]}}
+{"id":"DI-en-017","lang":"en","clase":"día en un periodo","libro":"S2","q":"what day did I spend the least this month?","clave":{"t":"dia","dias":["2027-02-02"],"monto":105,"todo":["2026-09-16"]}}
+{"id":"DI-en-018","lang":"en","clase":"día en un periodo","libro":"S3","q":"what was the day I spent the most last month?","clave":{"t":"dia","dias":["2027-01-01"],"monto":410,"todo":["2026-08-01","2026-09-01","2026-10-01","2026-11-01","2026-12-01","2027-01-01","2027-02-01"]}}
+{"id":"DI-en-019","lang":"en","clase":"día en un periodo","libro":"S4","q":"what day did I spend the most this year?","clave":{"t":"dia","dias":["2027-01-24"],"monto":4600,"todo":["2026-08-24","2026-09-24","2026-10-24","2026-11-24","2026-12-24","2027-01-24"]}}
+{"id":"DI-en-020","lang":"en","clase":"día en un periodo","libro":"S1b","q":"on what day in August did I spend the most?","clave":{"t":"dia","dias":["2026-08-25"],"monto":690,"todo":["2026-08-25","2026-09-25","2026-10-25","2026-11-25","2026-12-25","2027-01-25"]}}
+{"id":"DI-en-021","lang":"en","clase":"día en un periodo","libro":"S1","q":"in December, what was my highest spending day?","clave":{"t":"dia","dias":["2026-12-25"],"monto":690,"todo":["2026-08-25","2026-09-25","2026-10-25","2026-11-25","2026-12-25","2027-01-25"]}}
+{"id":"DI-en-022","lang":"en","clase":"día en un periodo","libro":"S2","q":"which day last month did I spend the least?","clave":{"t":"dia","dias":["2027-01-02"],"monto":48,"todo":["2026-09-16"]}}
+{"id":"DI-en-023","lang":"en","clase":"día en un periodo","libro":"S3","q":"what was my biggest spending day in 2026?","clave":{"t":"dia","dias":["2026-08-01","2026-09-01","2026-10-01","2026-11-01","2026-12-01"],"monto":410,"todo":["2026-08-01","2026-09-01","2026-10-01","2026-11-01","2026-12-01","2027-01-01","2027-02-01"]}}
+{"id":"DI-en-024","lang":"en","clase":"día en un periodo","libro":"S4","q":"what day of this month did I spend the most?","clave":{"t":"dia","dias":["2027-02-11"],"monto":1343,"todo":["2026-08-24","2026-09-24","2026-10-24","2026-11-24","2026-12-24","2027-01-24"]}}
+{"id":"DI-en-025","lang":"en","clase":"pagos que faltan","libro":"S1b","q":"how many payments are left this month?","clave":{"t":"vence","son":["Rent","Internet"],"monto":745}}
+{"id":"DI-en-026","lang":"en","clase":"pagos que faltan","libro":"S1","q":"what do I have left to pay this month?","clave":{"t":"vence","son":["Rent","Internet"],"monto":745}}
+{"id":"DI-en-027","lang":"en","clase":"pagos que faltan","libro":"S2","q":"which bills are left this month?","clave":{"t":"vence","son":["Rent","Phone"],"monto":4880}}
+{"id":"DI-en-028","lang":"en","clase":"pagos que faltan","libro":"S3","q":"how many bills are still due this month?","clave":{"t":"vence","son":["Internet","Phone"],"monto":90}}
+{"id":"DI-en-029","lang":"en","clase":"pagos que faltan","libro":"S4","q":"what's left to pay this month?","clave":{"t":"vence","son":["Water","Rent"],"monto":4890}}
+{"id":"DI-en-030","lang":"en","clase":"pagos que faltan","libro":"S1b","q":"show me the payments remaining this month","clave":{"t":"vence","son":["Rent","Internet"],"monto":745}}
+{"id":"DI-en-031","lang":"en","clase":"pagos que faltan","libro":"S1","q":"what bills are coming up this month?","clave":{"t":"vence","son":["Rent","Internet"],"monto":745}}
+{"id":"DI-en-032","lang":"en","clase":"pagos que faltan","libro":"S2","q":"do I have any pending payments this month?","clave":{"t":"vence","son":["Rent","Phone"],"monto":4880}}
+{"id":"DI-en-033","lang":"en","clase":"pagos que faltan","libro":"S3","q":"how many bills do I still have to pay this month?","clave":{"t":"vence","son":["Internet","Phone"],"monto":90}}
+{"id":"DI-en-034","lang":"en","clase":"pagos que faltan","libro":"S4","q":"what payments are still going out this month?","clave":{"t":"vence","son":["Water","Rent"],"monto":4890}}
+{"id":"DI-en-035","lang":"en","clase":"mes y en qué","libro":"S1b","q":"the month I spent the most, what did it go on?","clave":{"t":"mes","mes":"2027-01","monto":1743,"cat":776}}
+{"id":"DI-en-036","lang":"en","clase":"mes y en qué","libro":"S1","q":"what did I spend on the month I spent the most?","clave":{"t":"mes","mes":"2027-01","monto":1743,"cat":776}}
+{"id":"DI-en-037","lang":"en","clase":"mes y en qué","libro":"S2","q":"where did my money go the month I spent the most?","clave":{"t":"mes","mes":"2027-01","monto":11113,"cat":4880}}
+{"id":"DI-en-038","lang":"en","clase":"mes y en qué","libro":"S3","q":"which month did I spend the most and on what?","clave":{"t":"mes","mes":"2027-01","monto":1591,"cat":500}}
+{"id":"DI-en-039","lang":"en","clase":"mes y en qué","libro":"S4","q":"my most expensive month, what was it on?","clave":{"t":"mes","mes":"2026-12","monto":11149,"cat":4890}}
+{"id":"DI-en-040","lang":"en","clase":"mes y en qué","libro":"S1b","q":"what month did I spend the most and where did it go?","clave":{"t":"mes","mes":"2027-01","monto":1743,"cat":776}}
+{"id":"DI-en-041","lang":"en","clase":"mes y en qué","libro":"S1","q":"tell me what the month I spent the most went on","clave":{"t":"mes","mes":"2027-01","monto":1743,"cat":776}}
+{"id":"DI-en-042","lang":"en","clase":"mes y en qué","libro":"S2","q":"in the month I spent the most, what was the biggest category?","clave":{"t":"mes","mes":"2027-01","monto":11113,"cat":4880}}
+{"id":"DI-en-043","lang":"en","clase":"que no cambie","libro":"S3","q":"what day of the week do I spend the most?","clave":{"t":"igual"}}
+{"id":"DI-en-044","lang":"en","clase":"que no cambie","libro":"S4","q":"what day do I usually spend the most?","clave":{"t":"igual"}}
+{"id":"DI-en-045","lang":"en","clase":"que no cambie","libro":"S1b","q":"how much do I spend a day?","clave":{"t":"igual"}}
+{"id":"DI-en-046","lang":"en","clase":"que no cambie","libro":"S1","q":"how much did I spend on January 5?","clave":{"t":"igual"}}
+{"id":"DI-en-047","lang":"en","clase":"que no cambie","libro":"S2","q":"what day did I earn the most?","clave":{"t":"igual"}}
+{"id":"DI-en-048","lang":"en","clase":"que no cambie","libro":"S3","q":"what day is the rent due?","clave":{"t":"igual"}}
+{"id":"DI-en-049","lang":"en","clase":"que no cambie","libro":"S4","q":"what month did I spend the most?","clave":{"t":"igual"}}
+{"id":"DI-en-050","lang":"en","clase":"que no cambie","libro":"S1b","q":"what month did I spend the least?","clave":{"t":"igual"}}
+{"id":"DI-en-051","lang":"en","clase":"que no cambie","libro":"S1","q":"how much did I pay this month?","clave":{"t":"igual"}}
+{"id":"DI-en-052","lang":"en","clase":"que no cambie","libro":"S2","q":"what did I pay this month?","clave":{"t":"igual"}}
+{"id":"DI-en-053","lang":"en","clase":"que no cambie","libro":"S3","q":"what day did I buy the most coffee?","clave":{"t":"igual"}}
+{"id":"DI-en-054","lang":"en","clase":"que no cambie","libro":"S4","q":"how many days have I gone without spending?","clave":{"t":"igual"}}
+{"id":"DI-en-055","lang":"en","clase":"que no cambie","libro":"S1b","q":"what do I spend the most on?","clave":{"t":"igual"}}
+{"id":"DI-en-056","lang":"en","clase":"que no cambie","libro":"S1","q":"yesterday was the day I walked the most","clave":{"t":"igual"}}
+{"id":"DI-en-057","lang":"en","clase":"que no cambie","libro":"S2","q":"how much do I have left this month?","clave":{"t":"igual"}}
+{"id":"DI-en-058","lang":"en","clase":"que no cambie","libro":"S3","q":"what days did I spend more than 100?","clave":{"t":"igual"}}

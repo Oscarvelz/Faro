@@ -1,0 +1,7 @@
+# Sello A · 2026-12-25T23:18:29Z · reglas, examen y juez, antes de la pieza
+d78f5a8ea26573a97690163ab200e6b9cd3e02f08dd7106d7de267249c2fa2d7  REGLAS.md
+d5ea69ac8fb6ea4debe13ac69ce6dcd521d2b31c6490e8d72357a546dccb0095  palabras.ts
+623c0aa6c74bb8d04b1f206605ba5eb0d1848a94e848560c58d7ca8d469d0953  juez.ts
+cd94a50bef0cf41a1894c362eeac4578ced7469aa230b9e72da5d9373ffb552e  juicio/a-mano.json
+d42923e60e7b67c03007200a3a78d30bf13a044d53ee8c4686c4deeb8dcd42cb  examen/armar.ts
+0d215d9f580bff5340b826be5ece7c37b36d163874161e6bb91e692aceb1309f  examen/examen.jsonl
