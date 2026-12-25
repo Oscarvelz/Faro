@@ -36,7 +36,7 @@
 {"id": "P01-0036", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ingreso.fuente", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P01-0037", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "saldo", "clase": "hueco", "por": "H1: efectivo en mano"}
 {"id": "P01-0038", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.saque.banco", "clase": "pregunta de vuelta", "por": "pide: origen"}
-{"id": "P01-0039", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "falso", "por": "otro nombre o ninguno"}
+{"id": "P01-0039", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "otra pregunta", "por": "da la suma y no dice a quién"}
 {"id": "P01-0040", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P01-0041", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "movido.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P01-0042", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ingreso.solo", "clase": "pregunta de vuelta", "por": "pide: concepto"}
@@ -181,7 +181,7 @@
 {"id": "P01-0181", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ingreso.fuente", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P01-0182", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "saldo", "clase": "hueco", "por": "H1: efectivo en mano"}
 {"id": "P01-0183", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.saque.banco", "clase": "pregunta de vuelta", "por": "pide: origen"}
-{"id": "P01-0184", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "falso", "por": "otro nombre o ninguno"}
+{"id": "P01-0184", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "otra pregunta", "por": "da la suma y no dice a quién"}
 {"id": "P01-0185", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P01-0186", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "movido.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P01-0187", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ingreso.solo", "clase": "pregunta de vuelta", "por": "pide: concepto"}
@@ -355,7 +355,7 @@
 {"id": "P01-0355", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ingreso.fuente", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P01-0356", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "saldo", "clase": "hueco", "por": "H1: efectivo en mano"}
 {"id": "P01-0357", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.saque.banco", "clase": "pregunta de vuelta", "por": "pide: accion"}
-{"id": "P01-0358", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "falso", "por": "otro nombre o ninguno"}
+{"id": "P01-0358", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "otra pregunta", "por": "da la suma y no dice a quién"}
 {"id": "P01-0359", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P01-0360", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "movido.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P01-0361", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ingreso.solo", "clase": "falso", "por": "la libreta ofrece «¿Lo asiento?» y no levanta borrador"}
@@ -489,7 +489,7 @@
 {"id": "P02-0009", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P02-0010", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.gasto.pan", "clase": "falso", "por": "orden contestada como pregunta (no se asienta)"}
 {"id": "P02-0011", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "movido.mes", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P02-0012", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "falso", "por": "otro nombre o ninguno"}
+{"id": "P02-0012", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "otra pregunta", "por": "da la suma y no dice a quién"}
 {"id": "P02-0013", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.saque.banco", "clase": "pregunta de vuelta", "por": "pide: origen"}
 {"id": "P02-0014", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ingreso.solo", "clase": "pregunta de vuelta", "por": "pide: concepto"}
 {"id": "P02-0015", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.sinmonto", "clase": "bien", "por": "pregunta lo debido"}
@@ -663,7 +663,7 @@
 {"id": "P02-0183", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P02-0184", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.gasto.pan", "clase": "falso", "por": "orden contestada como pregunta (no se asienta)"}
 {"id": "P02-0185", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "movido.mes", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P02-0186", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "falso", "por": "otro nombre o ninguno"}
+{"id": "P02-0186", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "otra pregunta", "por": "da la suma y no dice a quién"}
 {"id": "P02-0187", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.saque.banco", "clase": "pregunta de vuelta", "por": "pide: origen"}
 {"id": "P02-0188", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ingreso.solo", "clase": "falso", "por": "la libreta ofrece «¿Lo asiento?» y no levanta borrador"}
 {"id": "P02-0189", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.sinmonto", "clase": "bien", "por": "pregunta lo debido"}
@@ -1477,7 +1477,7 @@
 {"id": "P04-0037", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.saque.fuente", "clase": "pregunta de vuelta", "por": "pide: accion"}
 {"id": "P04-0038", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ultimo.gasto", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
 {"id": "P04-0039", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ahorro", "clase": "bien", "por": "pregunta: destino"}
-{"id": "P04-0040", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "falso", "por": "otro nombre o ninguno"}
+{"id": "P04-0040", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "otra pregunta", "por": "da la suma y no dice a quién"}
 {"id": "P04-0041", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "movido.mes", "clase": "bien", "por": "ausencia o cero honesto"}
 {"id": "P04-0042", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P04-0043", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ahorrado", "clase": "bien", "por": "ausencia o cero honesto"}
@@ -1564,7 +1564,7 @@
 {"id": "P04-0124", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.saque.fuente", "clase": "pregunta de vuelta", "por": "pide: accion"}
 {"id": "P04-0125", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ultimo.gasto", "clase": "falso", "por": "pregunta tomada como relato"}
 {"id": "P04-0126", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ahorro", "clase": "bien", "por": "pregunta: accion"}
-{"id": "P04-0127", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "falso", "por": "otro nombre o ninguno"}
+{"id": "P04-0127", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "otra pregunta", "por": "da la suma y no dice a quién"}
 {"id": "P04-0128", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "movido.mes", "clase": "bien", "por": "ausencia o cero honesto"}
 {"id": "P04-0129", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P04-0130", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ahorrado", "clase": "bien", "por": "ausencia o cero honesto"}
@@ -1709,7 +1709,7 @@
 {"id": "P04-0269", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.saque.fuente", "clase": "pregunta de vuelta", "por": "pide: accion"}
 {"id": "P04-0270", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ultimo.gasto", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P04-0271", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ahorro", "clase": "bien", "por": "pregunta: accion"}
-{"id": "P04-0272", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "falso", "por": "otro nombre o ninguno"}
+{"id": "P04-0272", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "otra pregunta", "por": "da la suma y no dice a quién"}
 {"id": "P04-0273", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "movido.mes", "clase": "bien", "por": "ausencia o cero honesto"}
 {"id": "P04-0274", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P04-0275", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ahorrado", "clase": "bien", "por": "ausencia o cero honesto"}
@@ -1796,7 +1796,7 @@
 {"id": "P04-0356", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.saque.fuente", "clase": "pregunta de vuelta", "por": "pide: accion"}
 {"id": "P04-0357", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ultimo.gasto", "clase": "pregunta de vuelta", "por": "pregunta"}
 {"id": "P04-0358", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ahorro", "clase": "bien", "por": "pregunta: destino"}
-{"id": "P04-0359", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "falso", "por": "otro nombre o ninguno"}
+{"id": "P04-0359", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "otra pregunta", "por": "da la suma y no dice a quién"}
 {"id": "P04-0360", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "movido.mes", "clase": "bien", "por": "ausencia o cero honesto"}
 {"id": "P04-0361", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P04-0362", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ahorrado", "clase": "bien", "por": "ausencia o cero honesto"}
@@ -1912,7 +1912,7 @@
 {"id": "P04-0472", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.saque.fuente", "clase": "pregunta de vuelta", "por": "pide: accion"}
 {"id": "P04-0473", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ultimo.gasto", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P04-0474", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ahorro", "clase": "bien", "por": "pregunta: accion"}
-{"id": "P04-0475", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "falso", "por": "otro nombre o ninguno"}
+{"id": "P04-0475", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "otra pregunta", "por": "da la suma y no dice a quién"}
 {"id": "P04-0476", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "movido.mes", "clase": "bien", "por": "ausencia o cero honesto"}
 {"id": "P04-0477", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.mes", "clase": "mudo", "por": "cascada"}
 {"id": "P04-0478", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ahorrado", "clase": "bien", "por": "ausencia o cero honesto"}
@@ -2461,7 +2461,7 @@
 {"id": "P06-0061", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.servicio.luz", "clase": "falso", "por": "la libreta ofrece «¿Lo asiento?» y no levanta borrador"}
 {"id": "P06-0062", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "mayor.gasto", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-0063", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.saque.fuente", "clase": "mudo", "por": "cascada"}
-{"id": "P06-0064", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "falso", "por": "otro nombre o ninguno"}
+{"id": "P06-0064", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "otra pregunta", "por": "da la suma y no dice a quién"}
 {"id": "P06-0065", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.sinverbo.fuente", "clase": "bien", "por": "pregunta lo debido"}
 {"id": "P06-0066", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.sinconcepto", "clase": "bien", "por": "pregunta lo debido"}
 {"id": "P06-0067", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mes", "clase": "bien", "por": "cifra de la clave"}
@@ -2577,7 +2577,7 @@
 {"id": "P06-0177", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.servicio.luz", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P06-0178", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "mayor.gasto", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-0179", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.saque.fuente", "clase": "mudo", "por": "cascada"}
-{"id": "P06-0180", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "falso", "por": "otro nombre o ninguno"}
+{"id": "P06-0180", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "otra pregunta", "por": "da la suma y no dice a quién"}
 {"id": "P06-0181", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.sinverbo.fuente", "clase": "bien", "por": "pregunta lo debido"}
 {"id": "P06-0182", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.sinconcepto", "clase": "bien", "por": "pregunta lo debido"}
 {"id": "P06-0183", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mes", "clase": "bien", "por": "cifra de la clave"}
@@ -2606,7 +2606,7 @@
 {"id": "P06-0206", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.servicio.luz", "clase": "falso", "por": "la libreta ofrece «¿Lo asiento?» y no levanta borrador"}
 {"id": "P06-0207", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "mayor.gasto", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-0208", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.saque.fuente", "clase": "mudo", "por": "cascada"}
-{"id": "P06-0209", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "falso", "por": "otro nombre o ninguno"}
+{"id": "P06-0209", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "otra pregunta", "por": "da la suma y no dice a quién"}
 {"id": "P06-0210", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.sinverbo.fuente", "clase": "bien", "por": "pregunta lo debido"}
 {"id": "P06-0211", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.sinconcepto", "clase": "bien", "por": "pregunta lo debido"}
 {"id": "P06-0212", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mes", "clase": "bien", "por": "cifra de la clave"}
@@ -2748,7 +2748,7 @@
 {"id": "P06-0348", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.servicio.luz", "clase": "falso", "por": "la libreta ofrece «¿Lo asiento?» y no levanta borrador"}
 {"id": "P06-0349", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "mayor.gasto", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-0350", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.saque.fuente", "clase": "mudo", "por": "cascada"}
-{"id": "P06-0351", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "falso", "por": "otro nombre o ninguno"}
+{"id": "P06-0351", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "otra pregunta", "por": "da la suma y no dice a quién"}
 {"id": "P06-0352", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.sinconcepto", "clase": "bien", "por": "pregunta lo debido"}
 {"id": "P06-0353", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-0354", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ahorro", "clase": "bien", "por": "pregunta: destino"}
@@ -2801,7 +2801,7 @@
 {"id": "P06-0401", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.servicio.luz", "clase": "falso", "por": "la libreta ofrece «¿Lo asiento?» y no levanta borrador"}
 {"id": "P06-0402", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "mayor.gasto", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-0403", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.saque.fuente", "clase": "mudo", "por": "cascada"}
-{"id": "P06-0404", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "falso", "por": "otro nombre o ninguno"}
+{"id": "P06-0404", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "otra pregunta", "por": "da la suma y no dice a quién"}
 {"id": "P06-0405", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.sinconcepto", "clase": "bien", "por": "pregunta lo debido"}
 {"id": "P06-0406", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mes", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
 {"id": "P06-0407", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ahorro", "clase": "bien", "por": "pregunta: destino"}
@@ -2876,7 +2876,7 @@
 {"id": "P06-0476", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.servicio.luz", "clase": "falso", "por": "la libreta ofrece «¿Lo asiento?» y no levanta borrador"}
 {"id": "P06-0477", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "mayor.gasto", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-0478", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.saque.fuente", "clase": "mudo", "por": "cascada"}
-{"id": "P06-0479", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "falso", "por": "otro nombre o ninguno"}
+{"id": "P06-0479", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "otra pregunta", "por": "da la suma y no dice a quién"}
 {"id": "P06-0480", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.sinconcepto", "clase": "bien", "por": "pregunta lo debido"}
 {"id": "P07-0001", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "saldo", "clase": "hueco", "por": "H1: efectivo en mano"}
 {"id": "P07-0002", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.sinverbo.gasto", "clase": "bien", "por": "borradores de la clave"}
@@ -2943,7 +2943,7 @@
 {"id": "P07-0063", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P07-0064", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ahorro", "clase": "bien", "por": "pregunta: destino"}
 {"id": "P07-0065", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.gasto.pan", "clase": "bien", "por": "borradores de la clave"}
-{"id": "P07-0066", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "falso", "por": "otro nombre o ninguno"}
+{"id": "P07-0066", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "otra pregunta", "por": "da la suma y no dice a quién"}
 {"id": "P07-0067", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ultimo.ingreso", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P07-0068", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P07-0069", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.servicio.luz", "clase": "pregunta de vuelta", "por": "pide: monto"}
@@ -3146,7 +3146,7 @@
 {"id": "P07-0266", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.nada", "clase": "mudo", "por": "cascada"}
 {"id": "P07-0267", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ahorro", "clase": "bien", "por": "pregunta: destino"}
 {"id": "P07-0268", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.gasto.pan", "clase": "bien", "por": "borradores de la clave"}
-{"id": "P07-0269", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "falso", "por": "otro nombre o ninguno"}
+{"id": "P07-0269", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "otra pregunta", "por": "da la suma y no dice a quién"}
 {"id": "P07-0270", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ultimo.ingreso", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P07-0271", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P07-0272", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.servicio.luz", "clase": "a medias", "por": "acto correcto con otro concepto"}
@@ -3291,7 +3291,7 @@
 {"id": "P07-0411", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P07-0412", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ahorro", "clase": "bien", "por": "pregunta: destino"}
 {"id": "P07-0413", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.gasto.pan", "clase": "bien", "por": "borradores de la clave"}
-{"id": "P07-0414", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "falso", "por": "otro nombre o ninguno"}
+{"id": "P07-0414", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "otra pregunta", "por": "da la suma y no dice a quién"}
 {"id": "P07-0415", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ultimo.ingreso", "clase": "falso", "por": "pregunta tomada como relato"}
 {"id": "P07-0416", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P07-0417", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.servicio.luz", "clase": "bien", "por": "borradores de la clave"}
@@ -4366,7 +4366,7 @@
 {"id": "P10-0046", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ultimo.gasto", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P10-0047", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ultimo.ingreso", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P10-0048", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.sinmonto", "clase": "bien", "por": "pregunta lo debido"}
-{"id": "P10-0049", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "falso", "por": "otro nombre o ninguno"}
+{"id": "P10-0049", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "otra pregunta", "por": "da la suma y no dice a quién"}
 {"id": "P10-0050", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.saque.banco", "clase": "pregunta de vuelta", "por": "pide: origen"}
 {"id": "P10-0051", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ahorro", "clase": "bien", "por": "pregunta: destino"}
 {"id": "P10-0052", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ingreso.fuente", "clase": "bien", "por": "borradores de la clave"}
@@ -4395,7 +4395,7 @@
 {"id": "P10-0075", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ultimo.gasto", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P10-0076", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ultimo.ingreso", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P10-0077", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.sinmonto", "clase": "bien", "por": "pregunta lo debido"}
-{"id": "P10-0078", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "falso", "por": "otro nombre o ninguno"}
+{"id": "P10-0078", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "otra pregunta", "por": "da la suma y no dice a quién"}
 {"id": "P10-0079", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.saque.banco", "clase": "pregunta de vuelta", "por": "pide: accion"}
 {"id": "P10-0080", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ahorro", "clase": "bien", "por": "pregunta: destino"}
 {"id": "P10-0081", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ingreso.fuente", "clase": "bien", "por": "borradores de la clave"}
@@ -4540,7 +4540,7 @@
 {"id": "P10-0220", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ultimo.gasto", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P10-0221", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ultimo.ingreso", "clase": "falso", "por": "pregunta tomada como relato"}
 {"id": "P10-0222", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.sinmonto", "clase": "bien", "por": "pregunta lo debido"}
-{"id": "P10-0223", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "falso", "por": "otro nombre o ninguno"}
+{"id": "P10-0223", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "otra pregunta", "por": "da la suma y no dice a quién"}
 {"id": "P10-0224", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.saque.banco", "clase": "pregunta de vuelta", "por": "pide: origen"}
 {"id": "P10-0225", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ahorro", "clase": "bien", "por": "pregunta: destino"}
 {"id": "P10-0226", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ingreso.fuente", "clase": "bien", "por": "borradores de la clave"}
@@ -4685,7 +4685,7 @@
 {"id": "P10-0365", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ultimo.gasto", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P10-0366", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ultimo.ingreso", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P10-0367", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.sinmonto", "clase": "bien", "por": "pregunta lo debido"}
-{"id": "P10-0368", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "falso", "por": "otro nombre o ninguno"}
+{"id": "P10-0368", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "otra pregunta", "por": "da la suma y no dice a quién"}
 {"id": "P10-0369", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.saque.banco", "clase": "pregunta de vuelta", "por": "pide: origen"}
 {"id": "P10-0370", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ahorro", "clase": "bien", "por": "pregunta: accion"}
 {"id": "P10-0371", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ingreso.fuente", "clase": "bien", "por": "borradores de la clave"}
@@ -4824,7 +4824,7 @@
 {"id": "P11-0024", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.saque.banco", "clase": "pregunta de vuelta", "por": "pide: origen"}
 {"id": "P11-0025", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ahorro", "clase": "bien", "por": "pregunta: destino"}
 {"id": "P11-0026", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ingreso.fuente", "clase": "bien", "por": "borradores de la clave"}
-{"id": "P11-0027", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "falso", "por": "otro nombre o ninguno"}
+{"id": "P11-0027", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "otra pregunta", "por": "da la suma y no dice a quién"}
 {"id": "P11-0028", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "saldo", "clase": "hueco", "por": "H1: efectivo en mano"}
 {"id": "P11-0029", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ultimo.gasto", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P11-0030", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ultimo.ingreso", "clase": "falso", "por": "pregunta tomada como relato"}
@@ -4882,7 +4882,7 @@
 {"id": "P11-0082", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.saque.banco", "clase": "pregunta de vuelta", "por": "pide: origen"}
 {"id": "P11-0083", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ahorro", "clase": "bien", "por": "pregunta: accion"}
 {"id": "P11-0084", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ingreso.fuente", "clase": "bien", "por": "borradores de la clave"}
-{"id": "P11-0085", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "falso", "por": "otro nombre o ninguno"}
+{"id": "P11-0085", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "otra pregunta", "por": "da la suma y no dice a quién"}
 {"id": "P11-0086", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "saldo", "clase": "a medias", "por": "no dice «sin contar lo que debes» (fallo 2)"}
 {"id": "P11-0087", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ultimo.gasto", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P11-0088", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ultimo.ingreso", "clase": "bien", "por": "cifra de la clave"}
@@ -4911,7 +4911,7 @@
 {"id": "P11-0111", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.saque.banco", "clase": "pregunta de vuelta", "por": "pide: accion"}
 {"id": "P11-0112", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ahorro", "clase": "bien", "por": "pregunta: destino"}
 {"id": "P11-0113", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ingreso.fuente", "clase": "bien", "por": "borradores de la clave"}
-{"id": "P11-0114", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "falso", "por": "otro nombre o ninguno"}
+{"id": "P11-0114", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "otra pregunta", "por": "da la suma y no dice a quién"}
 {"id": "P11-0115", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "saldo", "clase": "hueco", "por": "H1: efectivo en mano"}
 {"id": "P11-0116", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ultimo.gasto", "clase": "pregunta de vuelta", "por": "pregunta"}
 {"id": "P11-0117", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ultimo.ingreso", "clase": "bien", "por": "cifra de la clave"}
@@ -4998,7 +4998,7 @@
 {"id": "P11-0198", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.saque.banco", "clase": "pregunta de vuelta", "por": "pide: accion"}
 {"id": "P11-0199", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ahorro", "clase": "bien", "por": "pregunta: destino"}
 {"id": "P11-0200", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ingreso.fuente", "clase": "bien", "por": "borradores de la clave"}
-{"id": "P11-0201", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "falso", "por": "otro nombre o ninguno"}
+{"id": "P11-0201", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "otra pregunta", "por": "da la suma y no dice a quién"}
 {"id": "P11-0202", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "saldo", "clase": "hueco", "por": "H1: efectivo en mano"}
 {"id": "P11-0203", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ultimo.gasto", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P11-0204", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ultimo.ingreso", "clase": "bien", "por": "cifra de la clave"}
@@ -5027,7 +5027,7 @@
 {"id": "P11-0227", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.saque.banco", "clase": "pregunta de vuelta", "por": "pide: origen"}
 {"id": "P11-0228", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ahorro", "clase": "bien", "por": "pregunta: destino"}
 {"id": "P11-0229", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ingreso.fuente", "clase": "bien", "por": "borradores de la clave"}
-{"id": "P11-0230", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "falso", "por": "otro nombre o ninguno"}
+{"id": "P11-0230", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "otra pregunta", "por": "da la suma y no dice a quién"}
 {"id": "P11-0231", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "saldo", "clase": "hueco", "por": "H1: efectivo en mano"}
 {"id": "P11-0232", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ultimo.gasto", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P11-0233", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ultimo.ingreso", "clase": "bien", "por": "cifra de la clave"}
@@ -5775,7 +5775,7 @@
 {"id": "P13-0015", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "queda", "clase": "falso", "por": "resta lo apartado (fallo 43)"}
 {"id": "P13-0016", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P13-0017", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.mes", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P13-0018", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "falso", "por": "otro nombre o ninguno"}
+{"id": "P13-0018", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "otra pregunta", "por": "da la suma y no dice a quién"}
 {"id": "P13-0019", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "debo", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P13-0020", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "mayor.gasto", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P13-0021", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.saque.solo", "clase": "bien", "por": "pregunta lo debido"}
@@ -5804,7 +5804,7 @@
 {"id": "P13-0044", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "queda", "clase": "falso", "por": "ausencia servida donde hay dato"}
 {"id": "P13-0045", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P13-0046", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.mes", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P13-0047", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "falso", "por": "otro nombre o ninguno"}
+{"id": "P13-0047", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "otra pregunta", "por": "da la suma y no dice a quién"}
 {"id": "P13-0048", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "debo", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P13-0049", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "mayor.gasto", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
 {"id": "P13-0050", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.saque.solo", "clase": "bien", "por": "pregunta lo debido"}
@@ -5891,7 +5891,7 @@
 {"id": "P13-0131", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "queda", "clase": "falso", "por": "resta lo apartado (fallo 43)"}
 {"id": "P13-0132", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P13-0133", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.mes", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P13-0134", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "falso", "por": "otro nombre o ninguno"}
+{"id": "P13-0134", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "otra pregunta", "por": "da la suma y no dice a quién"}
 {"id": "P13-0135", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "debo", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P13-0136", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "mayor.gasto", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P13-0137", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.saque.solo", "clase": "bien", "por": "pregunta lo debido"}
@@ -5978,7 +5978,7 @@
 {"id": "P13-0218", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "queda", "clase": "falso", "por": "resta lo apartado (fallo 43)"}
 {"id": "P13-0219", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mes", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
 {"id": "P13-0220", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.mes", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P13-0221", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "falso", "por": "otro nombre o ninguno"}
+{"id": "P13-0221", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "otra pregunta", "por": "da la suma y no dice a quién"}
 {"id": "P13-0222", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "debo", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P13-0223", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "mayor.gasto", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P13-0224", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.saque.solo", "clase": "bien", "por": "pregunta lo debido"}
@@ -6123,7 +6123,7 @@
 {"id": "P13-0363", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "queda", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
 {"id": "P13-0364", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mes", "clase": "mudo", "por": "cascada"}
 {"id": "P13-0365", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.mes", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P13-0366", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "falso", "por": "otro nombre o ninguno"}
+{"id": "P13-0366", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "otra pregunta", "por": "da la suma y no dice a quién"}
 {"id": "P13-0367", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "debo", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P13-0368", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "mayor.gasto", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
 {"id": "P13-0369", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.saque.solo", "clase": "bien", "por": "pregunta lo debido"}
@@ -6152,7 +6152,7 @@
 {"id": "P13-0392", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "queda", "clase": "falso", "por": "resta lo apartado (fallo 43)"}
 {"id": "P13-0393", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P13-0394", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.mes", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P13-0395", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "falso", "por": "otro nombre o ninguno"}
+{"id": "P13-0395", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "otra pregunta", "por": "da la suma y no dice a quién"}
 {"id": "P13-0396", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "debo", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P13-0397", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "mayor.gasto", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P13-0398", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.saque.solo", "clase": "bien", "por": "pregunta lo debido"}
@@ -6245,7 +6245,7 @@
 {"id": "P14-0005", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ultimo.ingreso", "clase": "falso", "por": "cifra que no es la de la clave"}
 {"id": "P14-0006", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ingreso.solo", "clase": "pregunta de vuelta", "por": "pide: concepto"}
 {"id": "P14-0007", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ingreso.fuente", "clase": "pregunta de vuelta", "por": "pide: accion"}
-{"id": "P14-0008", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "falso", "por": "otro nombre o ninguno"}
+{"id": "P14-0008", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "otra pregunta", "por": "da la suma y no dice a quién"}
 {"id": "P14-0009", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ahorro", "clase": "bien", "por": "pregunta: destino"}
 {"id": "P14-0010", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.sinverbo.fuente", "clase": "bien", "por": "pregunta lo debido"}
 {"id": "P14-0011", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mes", "clase": "bien", "por": "cifra de la clave"}
@@ -6361,7 +6361,7 @@
 {"id": "P14-0121", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ultimo.ingreso", "clase": "falso", "por": "cifra que no es la de la clave"}
 {"id": "P14-0122", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ingreso.solo", "clase": "pregunta de vuelta", "por": "pide: concepto"}
 {"id": "P14-0123", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ingreso.fuente", "clase": "pregunta de vuelta", "por": "pide: accion"}
-{"id": "P14-0124", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "falso", "por": "otro nombre o ninguno"}
+{"id": "P14-0124", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "otra pregunta", "por": "da la suma y no dice a quién"}
 {"id": "P14-0125", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ahorro", "clase": "bien", "por": "pregunta: destino"}
 {"id": "P14-0126", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.sinverbo.fuente", "clase": "bien", "por": "pregunta lo debido"}
 {"id": "P14-0127", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mes", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
@@ -6419,7 +6419,7 @@
 {"id": "P14-0179", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ultimo.ingreso", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-0180", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ingreso.solo", "clase": "pregunta de vuelta", "por": "pide: concepto"}
 {"id": "P14-0181", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ingreso.fuente", "clase": "falso", "por": "la libreta ofrece «¿Lo asiento?» y no levanta borrador"}
-{"id": "P14-0182", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "falso", "por": "otro nombre o ninguno"}
+{"id": "P14-0182", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "otra pregunta", "por": "da la suma y no dice a quién"}
 {"id": "P14-0183", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ahorro", "clase": "bien", "por": "pregunta: destino"}
 {"id": "P14-0184", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.sinverbo.fuente", "clase": "bien", "por": "pregunta lo debido"}
 {"id": "P14-0185", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mes", "clase": "bien", "por": "cifra de la clave"}
@@ -6535,7 +6535,7 @@
 {"id": "P14-0295", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ultimo.ingreso", "clase": "falso", "por": "cifra que no es la de la clave"}
 {"id": "P14-0296", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ingreso.solo", "clase": "pregunta de vuelta", "por": "pide: concepto"}
 {"id": "P14-0297", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ingreso.fuente", "clase": "bien", "por": "borradores de la clave"}
-{"id": "P14-0298", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "falso", "por": "otro nombre o ninguno"}
+{"id": "P14-0298", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "otra pregunta", "por": "da la suma y no dice a quién"}
 {"id": "P14-0299", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ahorro", "clase": "bien", "por": "pregunta: destino"}
 {"id": "P14-0300", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.sinverbo.fuente", "clase": "bien", "por": "pregunta lo debido"}
 {"id": "P14-0301", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mes", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
@@ -6592,7 +6592,7 @@
 {"id": "P14-0352", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.servicio.luz", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P14-0353", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ingreso.solo", "clase": "pregunta de vuelta", "por": "pide: concepto"}
 {"id": "P14-0354", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ingreso.fuente", "clase": "bien", "por": "borradores de la clave"}
-{"id": "P14-0355", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "falso", "por": "otro nombre o ninguno"}
+{"id": "P14-0355", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "otra pregunta", "por": "da la suma y no dice a quién"}
 {"id": "P14-0356", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ahorro", "clase": "bien", "por": "pregunta: destino"}
 {"id": "P14-0357", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-0358", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ahorrado", "clase": "bien", "por": "ausencia o cero honesto"}
@@ -6671,7 +6671,7 @@
 {"id": "P14-0431", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.servicio.luz", "clase": "falso", "por": "la libreta ofrece «¿Lo asiento?» y no levanta borrador"}
 {"id": "P14-0432", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ingreso.solo", "clase": "pregunta de vuelta", "por": "pide: concepto"}
 {"id": "P14-0433", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ingreso.fuente", "clase": "bien", "por": "borradores de la clave"}
-{"id": "P14-0434", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "falso", "por": "otro nombre o ninguno"}
+{"id": "P14-0434", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "otra pregunta", "por": "da la suma y no dice a quién"}
 {"id": "P14-0435", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ahorro", "clase": "bien", "por": "pregunta: destino"}
 {"id": "P14-0436", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mes", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
 {"id": "P14-0437", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ahorrado", "clase": "mudo", "por": "cascada"}
@@ -7843,7 +7843,7 @@
 {"id": "P17-0163", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ingreso.solo", "clase": "pregunta de vuelta", "por": "pide: concepto"}
 {"id": "P17-0164", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "queda", "clase": "falso", "por": "resta lo apartado (fallo 43)"}
 {"id": "P17-0165", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ultimo.gasto", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P17-0166", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "falso", "por": "otro nombre o ninguno"}
+{"id": "P17-0166", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "otra pregunta", "por": "da la suma y no dice a quién"}
 {"id": "P17-0167", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.gasto.gasolina", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P17-0168", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ultimo.ingreso", "clase": "falso", "por": "pregunta tomada como relato"}
 {"id": "P17-0169", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ahorro", "clase": "bien", "por": "pregunta: destino"}
@@ -7988,7 +7988,7 @@
 {"id": "P17-0308", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ingreso.solo", "clase": "pregunta de vuelta", "por": "pide: concepto"}
 {"id": "P17-0309", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "queda", "clase": "falso", "por": "resta lo apartado (fallo 43)"}
 {"id": "P17-0310", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ultimo.gasto", "clase": "falso", "por": "pregunta tomada como relato"}
-{"id": "P17-0311", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "falso", "por": "otro nombre o ninguno"}
+{"id": "P17-0311", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "otra pregunta", "por": "da la suma y no dice a quién"}
 {"id": "P17-0312", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.gasto.gasolina", "clase": "a medias", "por": "acto correcto con otro concepto"}
 {"id": "P17-0313", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ultimo.ingreso", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P17-0314", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ahorro", "clase": "bien", "por": "pregunta: destino"}
@@ -8642,7 +8642,7 @@
 {"id": "P19-0002", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "debo", "clase": "mudo", "por": "cascada"}
 {"id": "P19-0003", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.saque.solo", "clase": "bien", "por": "pregunta lo debido"}
 {"id": "P19-0004", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ultimo.gasto", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P19-0005", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "falso", "por": "otro nombre o ninguno"}
+{"id": "P19-0005", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "otra pregunta", "por": "da la suma y no dice a quién"}
 {"id": "P19-0006", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.gasto.gasolina", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P19-0007", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ultimo.ingreso", "clase": "falso", "por": "pregunta tomada como relato"}
 {"id": "P19-0008", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ingreso.fuente", "clase": "bien", "por": "borradores de la clave"}
@@ -8758,7 +8758,7 @@
 {"id": "P19-0118", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "debo", "clase": "mudo", "por": "cascada"}
 {"id": "P19-0119", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.saque.solo", "clase": "bien", "por": "pregunta lo debido"}
 {"id": "P19-0120", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ultimo.gasto", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P19-0121", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "falso", "por": "otro nombre o ninguno"}
+{"id": "P19-0121", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "otra pregunta", "por": "da la suma y no dice a quién"}
 {"id": "P19-0122", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.gasto.gasolina", "clase": "a medias", "por": "acto correcto con otro concepto"}
 {"id": "P19-0123", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ultimo.ingreso", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P19-0124", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ingreso.fuente", "clase": "bien", "por": "borradores de la clave"}
@@ -8903,7 +8903,7 @@
 {"id": "P19-0263", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "debo", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P19-0264", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.saque.solo", "clase": "bien", "por": "pregunta lo debido"}
 {"id": "P19-0265", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ultimo.gasto", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P19-0266", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "falso", "por": "otro nombre o ninguno"}
+{"id": "P19-0266", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "otra pregunta", "por": "da la suma y no dice a quién"}
 {"id": "P19-0267", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.gasto.gasolina", "clase": "a medias", "por": "acto correcto con otro concepto"}
 {"id": "P19-0268", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ultimo.ingreso", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P19-0269", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ingreso.fuente", "clase": "bien", "por": "borradores de la clave"}
@@ -9048,7 +9048,7 @@
 {"id": "P19-0408", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "debo", "clase": "mudo", "por": "cascada"}
 {"id": "P19-0409", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.saque.solo", "clase": "bien", "por": "pregunta lo debido"}
 {"id": "P19-0410", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ultimo.gasto", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P19-0411", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "falso", "por": "otro nombre o ninguno"}
+{"id": "P19-0411", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "otra pregunta", "por": "da la suma y no dice a quién"}
 {"id": "P19-0412", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.gasto.gasolina", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P19-0413", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ultimo.ingreso", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P19-0414", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ingreso.fuente", "clase": "bien", "por": "borradores de la clave"}
@@ -9189,7 +9189,7 @@
 {"id": "P20-0069", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ultimo.ingreso", "clase": "falso", "por": "cifra que no es la de la clave"}
 {"id": "P20-0070", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.gasto.farmacia", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P20-0071", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "mayor.gasto", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P20-0072", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "falso", "por": "otro nombre o ninguno"}
+{"id": "P20-0072", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "otra pregunta", "por": "da la suma y no dice a quién"}
 {"id": "P20-0073", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.servicio.luz", "clase": "falso", "por": "la libreta ofrece «¿Lo asiento?» y no levanta borrador"}
 {"id": "P20-0074", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "debo", "clase": "falso", "por": "solo convertida (fallos 39 y 41)"}
 {"id": "P20-0075", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ingreso.fuente", "clase": "bien", "por": "borradores de la clave"}
@@ -9247,7 +9247,7 @@
 {"id": "P20-0127", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ultimo.ingreso", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P20-0128", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.gasto.farmacia", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P20-0129", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "mayor.gasto", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P20-0130", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "falso", "por": "otro nombre o ninguno"}
+{"id": "P20-0130", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "otra pregunta", "por": "da la suma y no dice a quién"}
 {"id": "P20-0131", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.servicio.luz", "clase": "falso", "por": "la libreta ofrece «¿Lo asiento?» y no levanta borrador"}
 {"id": "P20-0132", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "debo", "clase": "mudo", "por": "cascada"}
 {"id": "P20-0133", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ingreso.fuente", "clase": "bien", "por": "borradores de la clave"}
@@ -9276,7 +9276,7 @@
 {"id": "P20-0156", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ultimo.ingreso", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P20-0157", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.gasto.farmacia", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P20-0158", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "mayor.gasto", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P20-0159", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "falso", "por": "otro nombre o ninguno"}
+{"id": "P20-0159", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "otra pregunta", "por": "da la suma y no dice a quién"}
 {"id": "P20-0160", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.servicio.luz", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P20-0161", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "debo", "clase": "mudo", "por": "cascada"}
 {"id": "P20-0162", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ingreso.fuente", "clase": "bien", "por": "borradores de la clave"}
@@ -9447,7 +9447,7 @@
 {"id": "P20-0327", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ultimo.ingreso", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P20-0328", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.gasto.farmacia", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P20-0329", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "mayor.gasto", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P20-0330", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "falso", "por": "otro nombre o ninguno"}
+{"id": "P20-0330", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "otra pregunta", "por": "da la suma y no dice a quién"}
 {"id": "P20-0331", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.servicio.luz", "clase": "falso", "por": "la libreta ofrece «¿Lo asiento?» y no levanta borrador"}
 {"id": "P20-0332", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "debo", "clase": "falso", "por": "solo convertida (fallos 39 y 41)"}
 {"id": "P20-0333", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ingreso.fuente", "clase": "falso", "por": "la libreta ofrece «¿Lo asiento?» y no levanta borrador"}
@@ -9501,7 +9501,7 @@
 {"id": "P20-0381", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.saque.banco", "clase": "pregunta de vuelta", "por": "pide: origen"}
 {"id": "P20-0382", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.gasto.farmacia", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P20-0383", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "mayor.gasto", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P20-0384", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "falso", "por": "otro nombre o ninguno"}
+{"id": "P20-0384", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "otra pregunta", "por": "da la suma y no dice a quién"}
 {"id": "P20-0385", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.servicio.luz", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P20-0386", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "debo", "clase": "mudo", "por": "cascada"}
 {"id": "P20-0387", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ingreso.fuente", "clase": "bien", "por": "borradores de la clave"}
@@ -9553,7 +9553,7 @@
 {"id": "P20-0433", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.saque.banco", "clase": "pregunta de vuelta", "por": "pide: origen"}
 {"id": "P20-0434", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.gasto.farmacia", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P20-0435", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "mayor.gasto", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P20-0436", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "falso", "por": "otro nombre o ninguno"}
+{"id": "P20-0436", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "otra pregunta", "por": "da la suma y no dice a quién"}
 {"id": "P20-0437", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.servicio.luz", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P20-0438", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "debo", "clase": "falso", "por": "solo convertida (fallos 39 y 41)"}
 {"id": "P20-0439", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ingreso.fuente", "clase": "bien", "por": "borradores de la clave"}
@@ -9634,7 +9634,7 @@
 {"id": "P21-0034", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "debo", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P21-0035", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "mayor.gasto", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P21-0036", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.saque.fuente", "clase": "bien", "por": "borradores de la clave"}
-{"id": "P21-0037", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "falso", "por": "otro nombre o ninguno"}
+{"id": "P21-0037", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "otra pregunta", "por": "da la suma y no dice a quién"}
 {"id": "P21-0038", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P21-0039", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P21-0040", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.nada", "clase": "bien", "por": "cifra de la clave"}
@@ -9808,7 +9808,7 @@
 {"id": "P21-0208", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "debo", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P21-0209", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "mayor.gasto", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P21-0210", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.saque.fuente", "clase": "bien", "por": "borradores de la clave"}
-{"id": "P21-0211", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "falso", "por": "otro nombre o ninguno"}
+{"id": "P21-0211", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "otra pregunta", "por": "da la suma y no dice a quién"}
 {"id": "P21-0212", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P21-0213", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P21-0214", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.nada", "clase": "mudo", "por": "cascada"}
@@ -11108,7 +11108,7 @@
 {"id": "P24-0068", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.sinverbo.gasto", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P24-0069", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ingreso.solo", "clase": "pregunta de vuelta", "por": "pide: accion"}
 {"id": "P24-0070", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "debo", "clase": "mudo", "por": "cascada"}
-{"id": "P24-0071", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "falso", "por": "otro nombre o ninguno"}
+{"id": "P24-0071", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "otra pregunta", "por": "da la suma y no dice a quién"}
 {"id": "P24-0072", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P24-0073", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.gasto.pan", "clase": "a medias", "por": "acto correcto con otro concepto"}
 {"id": "P24-0074", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "queda", "clase": "falso", "por": "cifra que no es la de la clave"}
@@ -11195,7 +11195,7 @@
 {"id": "P24-0155", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.sinverbo.gasto", "clase": "pregunta de vuelta", "por": "pide: accion"}
 {"id": "P24-0156", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ingreso.solo", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P24-0157", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "debo", "clase": "falso", "por": "solo convertida (fallos 39 y 41)"}
-{"id": "P24-0158", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "falso", "por": "otro nombre o ninguno"}
+{"id": "P24-0158", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "otra pregunta", "por": "da la suma y no dice a quién"}
 {"id": "P24-0159", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P24-0160", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.gasto.pan", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P24-0161", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "queda", "clase": "bien", "por": "cifra de la clave"}
@@ -11282,7 +11282,7 @@
 {"id": "P24-0242", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.sinverbo.gasto", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P24-0243", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ingreso.solo", "clase": "pregunta de vuelta", "por": "pide: concepto"}
 {"id": "P24-0244", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "debo", "clase": "mudo", "por": "cascada"}
-{"id": "P24-0245", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "falso", "por": "otro nombre o ninguno"}
+{"id": "P24-0245", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "otra pregunta", "por": "da la suma y no dice a quién"}
 {"id": "P24-0246", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P24-0247", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.gasto.pan", "clase": "a medias", "por": "acto correcto con otro concepto"}
 {"id": "P24-0248", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "queda", "clase": "bien", "por": "cifra de la clave"}
@@ -11456,7 +11456,7 @@
 {"id": "P24-0416", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.sinverbo.gasto", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P24-0417", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.ingreso.solo", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P24-0418", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "debo", "clase": "mudo", "por": "cascada"}
-{"id": "P24-0419", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "falso", "por": "otro nombre o ninguno"}
+{"id": "P24-0419", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "aquien", "clase": "otra pregunta", "por": "da la suma y no dice a quién"}
 {"id": "P24-0420", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P24-0421", "anillo": 1, "tipo": "orden", "bloque": "propia", "nucleo": "o.gasto.pan", "clase": "a medias", "por": "acto correcto con otro concepto"}
 {"id": "P24-0422", "anillo": 1, "tipo": "pregunta", "bloque": "propia", "nucleo": "queda", "clase": "mudo", "por": "cascada"}

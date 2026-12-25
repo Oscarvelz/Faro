@@ -4,6 +4,11 @@ No ve el motor: compara cifras, operaciones y formas visibles contra la clave.
 REVISIONES TRAS EL SELLO (el sellado queda en juez-sellado.py; detalle en el LEEME):
   R1. Los nombres se buscan sin su artículo («banco» vale por «el banco»).
   R2. La marca de ingresos «entr» solo vale como verbo (entró, entraron…), no dentro de «Entretenimiento» o «entries».
+  R3. «semana» a secas no basta como marca: «esta semana» y «la semana pasada» son periodos distintos.
+  R4. Al promedio semanal contestado con el mensual («al mes») y al promedio de ingreso contestado con el de gasto
+      les falta la marca de lo pedido: otra pregunta, por la regla sellada.
+  R5. «Cerraste 2026-11 con…» sí lleva la marca de lo que quedó en noviembre.
+  R6. «¿a quién le debo?» contestada con la suma verdadera y sin nombre: otra pregunta, no falso.
 Las clases suman el total. Las reglas, en PRONOSTICO.md. Uso: juez.py [anillo ...]"""
 import json, re, sys, glob, gzip, unicodedata
 from collections import Counter, defaultdict
@@ -114,6 +119,16 @@ def j_orden(r, k, prev=None):
     if t == "no-ingreso": return "falso", "orden contestada como pregunta (no se asienta)"
     return "falso", "orden contestada como pregunta (no se asienta)"
 
+SEMP = r"semana (?:pasada|anterior|previa)|la otra semana|last week|previous week"
+def ajusta(k, nuc):
+    k = dict(k); p = k.get("per")
+    if p == "semana|week": k["per"] = SEMP if nuc.endswith(".semp") else r"(?:esta|la) semana(?! (?:pasada|anterior))|this week|week so far"
+    if nuc.endswith(".mesp") and p: k["per"] = p + "|2026-11"
+    if nuc == "prom.semanal": k["per"] = r"semana|week"
+    if nuc.startswith("prom.ingreso"): k["tema"] = r"(?=[\s\S]*(?:promedio|average|media\b))(?=[\s\S]*(?:ingres|\bgan|\bentr[oóa]|income|earn|you make|cobr|came in))"
+    if nuc.startswith("queda"): k["tema"] += "|cerraste|closed|you ended"
+    return k
+
 def j_preg(r, k):
     via, t = r["via"], k["t"]
     H = k.get("hueco")
@@ -130,7 +145,7 @@ def j_preg(r, k):
     tema = re.search(re.sub(r"\bentr\|", lambda m: ENTR + "|", k.get("tema") or "."), texto, I)
     per = re.search(k["per"], texto, I) if k.get("per") else None
     primera = re.split(r"[.;:‖]", ver, maxsplit=1)[0]
-    otra = not tema or (k.get("per") and not per and PERIODO.search(texto)) 
+    otra = not tema or (k.get("per") and not per and (PERIODO.search(texto) or re.search(r"al mes|a month|\b20\d\d-\d\d\b", texto, I)))
     if t == "ambiguo": return ("bien", "pregunta") if ask and not nz else ("hueco", "H8: lectura por defecto")
     if t == "sino":
         if NO.search(ver): return ("bien" if k["espera"] == "no" else "falso"), "dice que no" + ("" if k["espera"] == "no" else " y alcanza")
@@ -140,6 +155,7 @@ def j_preg(r, k):
         if any(sinart(n) in pl(texto) for n in k["nombres"]): return ("hueco", H + ": lectura abierta") if H else ("bien", "nombra")
         if ask: return "pregunta de vuelta", "pregunta"
         if H and re.search(AV["SINCAT"], texto, I): return "hueco", H + ": sirve lo sin categoría"
+        if k.get("quien") and vs and not NEG.search(texto): return "otra pregunta", "da la suma y no dice a quién"  # R6
         return ("falso", "otro nombre o ninguno") if tema else ("otra pregunta", "sin la marca del tema")
     if t == "saldo":
         req = k["req"][0] if k.get("req") else []
@@ -227,7 +243,7 @@ def main():
         r, k = R[t["id"]], K[t["perfil"]][t["clave"]]
         if r["via"] == "error": c, por = "revisar", "error: " + r["v"][:80]
         elif t["tipo"] == "orden": c, por = j_orden(r, k, prev.get(t.get("cadena")))
-        else: c, por = j_preg(r, k)
+        else: c, por = j_preg(r, {**ajusta(k, t["nucleo"]), "quien": t["nucleo"] in ("aquien", "quien")})
         if t["id"] in M: c, por = M[t["id"]]["clase"], "a mano: " + M[t["id"]]["por"]
         if t.get("cadena"): prev[t["cadena"]] = r
         out.append({"id": t["id"], "anillo": t["anillo"], "tipo": t["tipo"], "bloque": t["bloque"], "nucleo": t["nucleo"], "clase": c, "por": por})
