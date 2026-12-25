@@ -1,0 +1,10 @@
+7678e694a8acf7de575d66eb06e7e2667a88dfac0454d7b7455f7dc801d5f911  corrida/contraste.jsonl.gz
+378ff355e2ed07a374af429965a31cd73e9a4acc737faf755b5a6ee42f737010  corrida/examen.jsonl.gz
+483812053ba7c1b35e5a66a083fdad38ecd49e12ce9cb91d903bd543d984685b  corrida/juicio-2.jsonl
+880b37347cbe42947b720c39a94a169489c633487f50aacba00bfb57f4795f4e  corrida/juicio.jsonl
+9c41175e661a524ac98a12bc11ca40cc8f989b44fb1214d76fa11fdd22291a55  corrida/resumen-2.json
+573e9fb6cc20d7d6a701544df6355dee9d5115b8723711ab7119974f085ddfd2  corrida/resumen.json
+ae9827d0ef1964364018d7e661f6577e8edae0e73d13c4d0b04410f0c0243c6e  contraste.ts
+8395a4aa1aa72b17db71fd50eb182c8eb2f6aee85683d042ad0698e8014902fb  contraste.py
+f486d7d97b51ba16497b2099e2e534c65ac018e404b3e603b1cd9f6913c70b06  segunda-cuenta.ts
+# 2026-12-25T06:42:11Z · sello C: resultados de la única corrida, segunda cuenta y contraste.
