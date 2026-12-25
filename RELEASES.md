@@ -9553,3 +9553,76 @@ foto en faro-shots/red1060-bench/queda.png.
 Corrida: 7.938 pruebas, tipos en cero; el
 mismo conjunto de fallos que la 1059,
 sitio por sitio; ninguno de esta ola.
+
+## 1.3.1061 — LA DEVOLUCIÓN DEL FALLO 32
+
+El aterrizaje de la devolución que el
+Corredor devolvió al corte 3 de los
+libros, dirimida en su silla y cerrada
+en su medida. La condición es
+estructural: el término de la mano del
+total (la resta del mes) entra solo en
+un libro SIN cuentas, donde lo que
+queda es el efectivo por agotamiento;
+con cuentas, esa resta es residuo de
+flujo y no entra. Sus firmas del saldo
+($1.000, su neto $500) y de la ola 46
+($1.200) quedan bajo esa condición.
+
+La entrega es el árbol de cierre del
+Constructor, reconstruido byte a byte
+hasta la huella que el Corredor midió
+(ask2 22064313, verificado en la
+composición), porque el árbol de
+trabajo creció después de la medida
+una pieza ajena (el $3 fantasma) que
+viaja en su propia versión y NO entra
+aquí. Dentro viajan también los siete
+huecos del libro de preguntas cortas,
+que ya vivían en el árbol cuando el
+Corredor midió. Del mismo trabajo: el
+defecto de signo del bolsillo de
+Navidad del libro 3, curado en su raíz
+en savings.ts (el bolsillo como origen
+del movimiento): guarda C$200 y se
+sirven C$200.
+
+La remedición del Corredor sobre este
+árbol: baterías 484 de 484 por su mano;
+libro 3, ley 2, cero falsos (el total
+«En total tienes C$2,000»); libro 4
+«In total you have $300» sin término
+de mano; ley 2 en cero falsos en los
+dos libros. En Canon: el grupo del
+frente, 527 de 527, tipos en cero; la
+llegada queda a la verificación del
+Corredor por su mano para cerrar el
+corte 3 en sus dos cuentas.
+Corrida red1061: 7.965 pruebas, tipos
+0, 10 fallos: los cuatro especímenes
+de la casa y las seis deudas de la ola
+1047, intactos. Tres fallos nuevos de
+la ola, todos en porcentaje.test.ts:
+sus expectativas fijaban las cifras
+con la cuota dentro, y la devolución
+las saca también de las formas de
+rango y de las hijas; re-fijadas a las
+cifras lícitas de la devolución con
+ENMIENDA DE CANON (1.3.1061) en el
+archivo (la parte sobre el todo 17.2%
+sobre $3,149.44; la semana +36.2% con
+$406.50; el marco de mes +35.5%
+contra $2,324.44).
+
+Con esta ola viaja también la
+reescritura de las notas del Asesor de
+la 1055 a la 1061 bajo la regla nueva
+de Oscar (2026-12-25): Novedades no es
+el diario del motor, es el aviso de lo
+que la persona ya puede hacer y de lo
+que cambió en lo que ya hacía; cada
+entrada se escribe desde la silla del
+usuario, en una o dos líneas cortas,
+con la frase concreta que puede probar.
+Las cercas de novedades quedan verdes
+con el texto nuevo (18 de 18).
