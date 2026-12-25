@@ -392,9 +392,7 @@ fun Torre(face: AsesorFace) {
                 }
                 Spacer(GlanceModifier.height(10.dp))
                 Text(
-                    // DIAGNÓSTICO (paso del emulador): la línea lleva el
-                    // tamaño que Glance eligió, para leerlo en la jerarquía.
-                    text = face.daysText + " · ${size.width}×${size.height}",
+                    text = face.daysText,
                     style = TextStyle(color = ColorProvider(p.muted), fontSize = 11.5.sp),
                 )
             }

@@ -183,6 +183,10 @@ class AsesorEmuTest {
         lateinit var view: AppWidgetHostView
         instr.runOnMainSync {
             view = host.createView(appCtx, id, info) as AppWidgetHostView
+            // Con SizeMode.Responsive, Glance compone TODOS los tamaños y
+            // el marco elige la vista según el tamaño de la vista anfitrión:
+            // este es el selector, no las opciones del gestor.
+            view.updateAppWidgetSize(Bundle(), 340, 340, hDp, hDp)
         }
         ponTamano(manager, id, hDp)
         // Una composición fresca ya con el tamaño en las opciones.
@@ -222,7 +226,8 @@ class AsesorEmuTest {
             val (view, manager, id) = aloja(host, 292)
             esperaCara(view, manager, id, 360, 292, oscuro = true, conDia = true)
             tiro(view, 360, 292, true, "asesor-torre-night")
-            // La forma corta: mismo widget, otro tamaño en las opciones.
+            // La forma corta: mismo widget, otro tamaño en el selector.
+            instr.runOnMainSync { view.updateAppWidgetSize(Bundle(), 340, 340, 196, 196) }
             ponTamano(manager, id, 196)
             runBlocking { AsesorWidget().updateAll(appCtx) }
             esperaCara(view, manager, id, 360, 196, oscuro = true, conDia = false)
