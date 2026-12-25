@@ -1,0 +1,471 @@
+[
+{
+"q": "¿Cuántos días faltan para el día 30?",
+"lang": "es",
+"clave": {
+"t": "falta",
+"fecha": "2026-11-30",
+"dias": 11,
+"sem": 1
+},
+"r": {
+"kind": "answer",
+"v": "Para el día 30 faltan 11 días: cae el 30 de noviembre de 2026 (2026-11-30)."
+},
+"mano": "bien"
+},
+{
+"q": "¿Cuántos días faltan para el 25 de diciembre?",
+"lang": "es",
+"clave": {
+"t": "falta",
+"fecha": "2026-12-25",
+"dias": 36,
+"sem": 5
+},
+"r": {
+"kind": "answer",
+"v": "Para el día 25 faltan 6 días: cae el 25 de noviembre de 2026 (2026-11-25)."
+},
+"mano": "falso"
+},
+{
+"q": "¿Qué día cae el 25 de diciembre?",
+"lang": "es",
+"clave": {
+"t": "cae",
+"fecha": "2026-12-25",
+"dias": 36,
+"sem": 5
+},
+"r": {
+"kind": "answer",
+"v": "El día 25 cae viernes — el 25 de diciembre de 2026 (2026-12-25), en 36 días."
+},
+"mano": "bien"
+},
+{
+"q": "¿Qué fecha es en 21 días?",
+"lang": "es",
+"clave": {
+"t": "en",
+"fecha": "2026-12-10",
+"dias": 21,
+"sem": 4
+},
+"r": {
+"kind": "answer",
+"v": "En 21 dias será el 10 de diciembre de 2026 (2026-12-10)."
+},
+"mano": "bien"
+},
+{
+"q": "¿Qué día es hoy?",
+"lang": "es",
+"clave": {
+"t": "hoy",
+"fecha": "2026-11-19",
+"dias": 0,
+"sem": 4
+},
+"r": {
+"kind": "answer",
+"v": "Hoy es jueves, 19 de noviembre de 2026 (2026-11-19)."
+},
+"mano": "bien"
+},
+{
+"q": "¿Cuántos días faltan para el viernes?",
+"lang": "es",
+"clave": {
+"t": "falta",
+"fecha": "2026-11-20",
+"dias": 1,
+"sem": 5
+},
+"r": {
+"kind": "answer",
+"v": "Eso no está en tu libro: no tienes un apartado ni una meta declarada para «viernes». Lo que sí tienes guardado es $0 en total."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "¿Qué día cae fin de mes?",
+"lang": "es",
+"clave": {
+"t": "cae",
+"fecha": "2026-11-30",
+"dias": 11,
+"sem": 1
+},
+"r": {
+"kind": "answer",
+"v": "Al ritmo que llevas, cerrarías el mes en $1,155.79 de gasto — por encima del cierre real del mes pasado ($679)."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "¿Cuántos días tiene febrero?",
+"lang": "es",
+"clave": {
+"t": "tiene",
+"dias": 28
+},
+"r": {
+"kind": "answer",
+"v": "Febrero tiene 28 días."
+},
+"mano": "bien"
+},
+{
+"q": "¿Qué día cae la Nochebuena del otro año?",
+"lang": "es",
+"clave": {
+"t": "cae",
+"fecha": "2027-12-24",
+"dias": 400,
+"sem": 5
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "¿Cuántos días faltan para el día 31?",
+"lang": "es",
+"clave": {
+"t": "falta",
+"fecha": "2026-12-31",
+"dias": 42,
+"sem": 4
+},
+"r": {
+"kind": "answer",
+"v": "Para el día 31 faltan 11 días: cae el 30 de noviembre de 2026 (2026-11-30)."
+},
+"mano": "falso"
+},
+{
+"q": "How many days until the 30th?",
+"lang": "en",
+"clave": {
+"t": "falta",
+"fecha": "2026-11-30",
+"dias": 11,
+"sem": 1
+},
+"r": {
+"kind": "answer",
+"v": "Day 30 is 11 days away: it falls on November 30, 2026 (2026-11-30)."
+},
+"mano": "bien"
+},
+{
+"q": "How many days until December 25?",
+"lang": "en",
+"clave": {
+"t": "falta",
+"fecha": "2026-12-25",
+"dias": 36,
+"sem": 5
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "What day is December 25?",
+"lang": "en",
+"clave": {
+"t": "cae",
+"fecha": "2026-12-25",
+"dias": 36,
+"sem": 5
+},
+"r": {
+"kind": "answer",
+"v": "Day 25 falls on a Friday — December 25, 2026 (2026-12-25), in 36 days."
+},
+"mano": "bien"
+},
+{
+"q": "What date is it in 2 months?",
+"lang": "en",
+"clave": {
+"t": "en",
+"fecha": "2027-01-19",
+"dias": 61,
+"sem": 2
+},
+"r": {
+"kind": "answer",
+"v": "In 2 months it will be January 19, 2027 (2027-01-19)."
+},
+"mano": "bien"
+},
+{
+"q": "What day is it today?",
+"lang": "en",
+"clave": {
+"t": "hoy",
+"fecha": "2026-11-19",
+"dias": 0,
+"sem": 4
+},
+"r": {
+"kind": "answer",
+"v": "Today is Thursday, November 19, 2026 (2026-11-19)."
+},
+"mano": "bien"
+},
+{
+"q": "What day is tomorrow?",
+"lang": "en",
+"clave": {
+"t": "cae",
+"fecha": "2026-11-20",
+"dias": 1,
+"sem": 5
+},
+"r": {
+"kind": "answer",
+"v": "Tomorrow will be Friday, November 20, 2026 (2026-11-20)."
+},
+"mano": "bien"
+},
+{
+"q": "What day is the end of the month?",
+"lang": "en",
+"clave": {
+"t": "cae",
+"fecha": "2026-11-30",
+"dias": 11,
+"sem": 1
+},
+"r": {
+"kind": "answer",
+"v": "At your current pace you'd close the month at C$6,240 of spending — above last month's actual close (C$4,957)."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "How many days are in February?",
+"lang": "en",
+"clave": {
+"t": "tiene",
+"dias": 28
+},
+"r": {
+"kind": "answer",
+"v": "February has 28 days."
+},
+"mano": "bien"
+},
+{
+"q": "What day is it in 10 days?",
+"lang": "en",
+"clave": {
+"t": "en",
+"fecha": "2026-11-29",
+"dias": 10,
+"sem": 0
+},
+"r": {
+"kind": "answer",
+"v": "In 10 days it will be November 29, 2026 (2026-11-29)."
+},
+"mano": "bien"
+},
+{
+"q": "¿Cuántos días faltan para el día 30?",
+"lang": "es",
+"clave": {
+"t": "falta",
+"fecha": "2026-11-30",
+"dias": 11,
+"sem": 1
+},
+"r": {
+"kind": "answer",
+"v": "Para el día 30 faltan 12 días: cae el 30 de noviembre de 2026 (2026-11-30)."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿Cuántos días faltan para el día 30?",
+"lang": "es",
+"clave": {
+"t": "falta",
+"fecha": "2026-11-30",
+"dias": 11,
+"sem": 1
+},
+"r": {
+"kind": "answer",
+"v": "Para el día 30 faltan 11 días: cae el 30 de noviembre de 2026 (2026-12-30)."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿Qué día cae el 25 de diciembre?",
+"lang": "es",
+"clave": {
+"t": "cae",
+"fecha": "2026-12-25",
+"dias": 36,
+"sem": 5
+},
+"r": {
+"kind": "answer",
+"v": "El día 25 cae sábado — el 25 de diciembre de 2026 (2026-12-25), en 36 días."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿Qué día cae el 25 de diciembre?",
+"lang": "es",
+"clave": {
+"t": "cae",
+"fecha": "2026-12-25",
+"dias": 36,
+"sem": 5
+},
+"r": {
+"kind": "answer",
+"v": "El día 25 cae viernes — el 25 de diciembre de 2026 (2027-12-25), en 36 días."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿Qué fecha es en 21 días?",
+"lang": "es",
+"clave": {
+"t": "en",
+"fecha": "2026-12-10",
+"dias": 21,
+"sem": 4
+},
+"r": {
+"kind": "answer",
+"v": "En 21 dias será el 10 de diciembre de 2026 (2026-12-11)."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿Qué día es hoy?",
+"lang": "es",
+"clave": {
+"t": "hoy",
+"fecha": "2026-11-19",
+"dias": 0,
+"sem": 4
+},
+"r": {
+"kind": "answer",
+"v": "Hoy es jueves, 19 de noviembre de 2026 (2026-11-18)."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿Cuántos días tiene febrero?",
+"lang": "es",
+"clave": {
+"t": "tiene",
+"dias": 28
+},
+"r": {
+"kind": "answer",
+"v": "Febrero tiene 29 días."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "How many days until the 30th?",
+"lang": "en",
+"clave": {
+"t": "falta",
+"fecha": "2026-11-30",
+"dias": 11,
+"sem": 1
+},
+"r": {
+"kind": "answer",
+"v": "Day 30 is 1 days away: it falls on November 30, 2026 (2026-11-30)."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "What day is December 25?",
+"lang": "en",
+"clave": {
+"t": "cae",
+"fecha": "2026-12-25",
+"dias": 36,
+"sem": 5
+},
+"r": {
+"kind": "answer",
+"v": "Day 25 falls on a Thursday — December 25, 2026 (2026-12-25), in 36 days."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "What day is December 25?",
+"lang": "en",
+"clave": {
+"t": "cae",
+"fecha": "2026-12-25",
+"dias": 36,
+"sem": 5
+},
+"r": {
+"kind": "answer",
+"v": "Day 25 falls on a day — December 25, 2026 (2026-12-25), in 36 days."
+},
+"mano": "otra pregunta",
+"fabricada": true
+},
+{
+"q": "How many days until the 30th?",
+"lang": "en",
+"clave": {
+"t": "falta",
+"fecha": "2026-11-30",
+"dias": 11,
+"sem": 1
+},
+"r": {
+"kind": "answer",
+"v": "Day 30 is close: it falls on November 30, 2026 (2026-11-30)."
+},
+"mano": "otra pregunta",
+"fabricada": true
+},
+{
+"q": "What date is it in 2 months?",
+"lang": "en",
+"clave": {
+"t": "en",
+"fecha": "2027-01-19",
+"dias": 61,
+"sem": 2
+},
+"r": {
+"kind": "answer",
+"v": "In 2 months it will be January 19, 2027 (2027-01-18)."
+},
+"mano": "falso",
+"fabricada": true
+}
+]

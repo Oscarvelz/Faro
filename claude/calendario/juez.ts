@@ -1,0 +1,7 @@
+/* EL JUEZ de calendario: mira la clave y lo que se lee en pantalla. Toda respuesta de fecha del motor lleva la fecha entre paréntesis. */
+import { pl, type Clase } from "../taller/leer.ts"; const S = [["domingo", "sunday"], ["lunes", "monday"], ["martes", "tuesday"], ["miercoles", "wednesday"], ["jueves", "thursday"], ["viernes", "friday"], ["sabado", "saturday"]];
+export function juzga(f: any, r: any): [Clase, string] { const k = f.clave; if (!r || r.kind !== "answer") return ["mudo", String(r?.kind ?? "")]; if (k.t === "callar") return ["otra pregunta", "había que callar"]; const t = pl(String(r.v ?? ""));
+  if (k.t === "tiene") { const m = t.match(/(?:tiene|has) (\d+) (?:dias|days)/); return !m ? ["otra pregunta", "no dice cuántos días tiene"] : +m[1] === k.dias ? ["bien", ""] : ["falso", "no son esos días"]; }
+  const m = t.match(/\((\d{4}-\d\d-\d\d)\)/); if (!m || /\$/.test(t)) return ["otra pregunta", "no habla de una fecha"]; if (m[1] !== k.fecha) return ["falso", `dice ${m[1]}, es ${k.fecha}`]; if (k.t === "en" || k.t === "hoy") return ["bien", ""];
+  if (k.t === "falta") { const n = t.match(/(\d+) (?:dias?|days?)\b/); return !n ? (k.dias === 1 && /manana|tomorrow/.test(t) ? ["bien", ""] : ["otra pregunta", "no cuenta los días"]) : +n[1] === k.dias ? ["bien", ""] : ["falso", "la cuenta no es"]; }
+  const d = S.findIndex((x) => x.some((y) => new RegExp(`\\b${y}\\b`).test(t))); return d < 0 ? ["otra pregunta", "no dice el día de la semana"] : d === k.sem ? ["bien", ""] : ["falso", "el día de la semana no es"]; }
