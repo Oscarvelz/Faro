@@ -1,0 +1,911 @@
+[
+{
+"q": "¿cuánto he recibido en remesas?",
+"lang": "es",
+"clave": {
+"t": "rec",
+"p": "todo",
+"minor": 112800,
+"n": 5,
+"envio": 157300,
+"hay": true
+},
+"r": {
+"kind": "answer",
+"v": "Recibiste $1,128 en remesas en total, en 5 ingresos de 5 meses; este mes, $283."
+},
+"mano": "bien"
+},
+{
+"q": "¿cuánto he recibido en remesas este año?",
+"lang": "es",
+"clave": {
+"t": "rec",
+"p": "año",
+"minor": 48200,
+"n": 2,
+"envio": 58000,
+"hay": true
+},
+"r": {
+"kind": "answer",
+"v": "Recibiste $1,128 en remesas en total, en 5 ingresos de 5 meses; este mes, $283."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "¿cuánto he recibido en remesas este mes?",
+"lang": "es",
+"clave": {
+"t": "rec",
+"p": "mes",
+"minor": 28300,
+"n": 1,
+"envio": 29100,
+"hay": true
+},
+"r": {
+"kind": "answer",
+"v": "Este mes recibiste $283 en remesas (1 ingreso)."
+},
+"mano": "bien"
+},
+{
+"q": "¿cuánto he recibido en remesas el mes pasado?",
+"lang": "es",
+"clave": {
+"t": "rec",
+"p": "pasado",
+"minor": 19900,
+"n": 1,
+"envio": 28900,
+"hay": true
+},
+"r": {
+"kind": "answer",
+"v": "Recibiste $1,128 en remesas en total, en 5 ingresos de 5 meses; este mes, $283."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "¿cuánto entró por mi papá este mes?",
+"lang": "es",
+"clave": {
+"t": "rec",
+"p": "mes",
+"minor": 28300,
+"n": 1,
+"envio": 29100,
+"hay": true
+},
+"r": {
+"kind": "answer",
+"v": "En este mes entraron $1,537 (6 ingresos)."
+},
+"mano": "falso"
+},
+{
+"q": "¿cuánto entró por mi papá el mes pasado?",
+"lang": "es",
+"clave": {
+"t": "rec",
+"p": "pasado",
+"minor": 19900,
+"n": 1,
+"envio": 28900,
+"hay": true
+},
+"r": {
+"kind": "answer",
+"v": "En el mes pasado entraron $1,570 (6 ingresos)."
+},
+"mano": "falso"
+},
+{
+"q": "¿cuánto entró por mi papá en noviembre?",
+"lang": "es",
+"clave": {
+"t": "rec",
+"p": "nov",
+"minor": 0,
+"n": 0,
+"envio": 28500,
+"hay": true
+},
+"r": {
+"kind": "answer",
+"v": "En noviembre de 2026 entraron $1,208 (5 ingresos)."
+},
+"mano": "falso"
+},
+{
+"q": "¿cuánto entró por mi papá el año pasado?",
+"lang": "es",
+"clave": {
+"t": "rec",
+"p": "2026",
+"minor": 64600,
+"n": 3,
+"envio": 99300,
+"hay": true
+},
+"r": {
+"kind": "answer",
+"v": "En el año pasado entraron $15,385 (63 ingresos)."
+},
+"mano": "falso"
+},
+{
+"q": "mis remesas en noviembre",
+"lang": "es",
+"clave": {
+"t": "rec",
+"p": "nov",
+"minor": 0,
+"n": 0,
+"envio": 28500,
+"hay": true
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "mis remesas el año pasado",
+"lang": "es",
+"clave": {
+"t": "rec",
+"p": "2026",
+"minor": 64600,
+"n": 3,
+"envio": 99300,
+"hay": true
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "mis remesas",
+"lang": "es",
+"clave": {
+"t": "rec",
+"p": "todo",
+"minor": 112800,
+"n": 5,
+"envio": 157300,
+"hay": true
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "mis remesas este año",
+"lang": "es",
+"clave": {
+"t": "rec",
+"p": "año",
+"minor": 48200,
+"n": 2,
+"envio": 58000,
+"hay": true
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "¿cuándo entró Remesa de mi papá?",
+"lang": "es",
+"clave": {
+"t": "cuando",
+"fecha": "2027-02-07",
+"minor": 28300
+},
+"r": {
+"kind": "answer",
+"v": "La última vez fue el 7 de febrero de 2027: «Remesa de mi papá», $283. En el libro hay 5 movimientos con ese nombre."
+},
+"mano": "bien"
+},
+{
+"q": "¿cuándo recibí la última remesa?",
+"lang": "es",
+"clave": {
+"t": "cuando",
+"fecha": "2027-02-07",
+"minor": 28300
+},
+"r": {
+"kind": "answer",
+"v": "Esto fue la última remesa: «Envío», $148, el 13 de febrero de 2027 (2027-02-13)."
+},
+"mano": "falso"
+},
+{
+"q": "¿de dónde me vienen las remesas?",
+"lang": "es",
+"clave": {
+"t": "dequien",
+"kin": "papá",
+"no": [
+"Ildefonso",
+"Melquiades"
+]
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "¿quién me envía remesas?",
+"lang": "es",
+"clave": {
+"t": "dequien",
+"kin": "papá",
+"no": [
+"Ildefonso",
+"Melquiades"
+]
+},
+"r": {
+"kind": "answer",
+"v": "En este mes le enviaste a: Melquiades $148 (1 envío); Ildefonso $143 (1 envío)."
+},
+"mano": "falso"
+},
+{
+"q": "¿cuál es la cuota de mi préstamo?",
+"lang": "es",
+"clave": {
+"t": "cuota",
+"quien": [
+"Griselda"
+],
+"debo": 21000
+},
+"r": {
+"kind": "answer",
+"v": "La cuota no vive en tu libro: de Griselda Faro guarda lo que te prestaron, el día de cobro y lo que vas pagando, pero ningún monto de cuota pactada. Lo que sí sé: te quedan $210 por pagar."
+},
+"mano": "bien"
+},
+{
+"q": "¿cuánto pago al mes de préstamos?",
+"lang": "es",
+"clave": {
+"t": "cuota",
+"quien": [
+"Griselda"
+],
+"debo": 21000
+},
+"r": {
+"kind": "answer",
+"v": "Del préstamo de Griselda te quedan $210 por pagar: fueron $210 y has pagado $0."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "¿a quién le mando más dinero?",
+"lang": "es",
+"clave": {
+"t": "quien",
+"p": "todo",
+"quien": "Ildefonso",
+"minor": 84300,
+"otro": "Melquiades"
+},
+"r": {
+"kind": "answer",
+"v": "Tu remesa mayor es para Ildefonso: $843 en total, con un ritmo de $140.50 por mes con envíos."
+},
+"mano": "bien"
+},
+{
+"q": "¿a quién le mando más dinero este año?",
+"lang": "es",
+"clave": {
+"t": "quien",
+"p": "año",
+"quien": "Melquiades",
+"minor": 29500,
+"otro": "Ildefonso"
+},
+"r": {
+"kind": "answer",
+"v": "En este año le enviaste a: Melquiades $295 (2 envíos); Ildefonso $285 (2 envíos)."
+},
+"mano": "bien"
+},
+{
+"q": "¿a quién le mando más dinero este mes?",
+"lang": "es",
+"clave": {
+"t": "quien",
+"p": "mes",
+"quien": "Melquiades",
+"minor": 14800,
+"otro": "Ildefonso"
+},
+"r": {
+"kind": "answer",
+"v": "En este mes le enviaste a: Melquiades $148 (1 envío); Ildefonso $143 (1 envío)."
+},
+"mano": "bien"
+},
+{
+"q": "¿a quién le mando más dinero el mes pasado?",
+"lang": "es",
+"clave": {
+"t": "quien",
+"p": "pasado",
+"quien": "Melquiades",
+"minor": 14700,
+"otro": "Ildefonso"
+},
+"r": {
+"kind": "answer",
+"v": "En el mes pasado le enviaste a: Melquiades $147 (1 envío); Ildefonso $142 (1 envío)."
+},
+"mano": "bien"
+},
+{
+"q": "¿tengo con qué pagar $161?",
+"lang": "es",
+"clave": {
+"t": "alcanza",
+"si": true,
+"resto": 24200
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "how much came in from Remittance from my aunt?",
+"lang": "en",
+"clave": {
+"t": "rec",
+"p": "todo",
+"minor": 2596300,
+"n": 6,
+"envio": 998800,
+"hay": true
+},
+"r": {
+"kind": "answer",
+"v": "C$4,582 came in this month under Remittance from my aunt (1 income)."
+},
+"mano": "falso"
+},
+{
+"q": "how much came in from Remittance from my aunt this year?",
+"lang": "en",
+"clave": {
+"t": "rec",
+"p": "año",
+"minor": 1114300,
+"n": 2,
+"envio": 331000,
+"hay": true
+},
+"r": {
+"kind": "answer",
+"v": "C$11,143 came in this year under Remittance from my aunt (2 incomes)."
+},
+"mano": "bien"
+},
+{
+"q": "how much came in from Remittance from my aunt this month?",
+"lang": "en",
+"clave": {
+"t": "rec",
+"p": "mes",
+"minor": 458200,
+"n": 1,
+"envio": 183400,
+"hay": true
+},
+"r": {
+"kind": "answer",
+"v": "C$4,582 came in this month under Remittance from my aunt (1 income)."
+},
+"mano": "bien"
+},
+{
+"q": "how much came in from Remittance from my aunt last month?",
+"lang": "en",
+"clave": {
+"t": "rec",
+"p": "pasado",
+"minor": 656100,
+"n": 1,
+"envio": 147600,
+"hay": true
+},
+"r": {
+"kind": "answer",
+"v": "C$6,561 came in last month under Remittance from my aunt (1 income)."
+},
+"mano": "bien"
+},
+{
+"q": "how much have they sent me in total this month?",
+"lang": "en",
+"clave": {
+"t": "rec",
+"p": "mes",
+"minor": 458200,
+"n": 1,
+"envio": 183400,
+"hay": true
+},
+"r": {
+"kind": "answer",
+"v": "This month you sent C$1,834 in remittances: 2 sends."
+},
+"mano": "falso"
+},
+{
+"q": "how much have they sent me in total last month?",
+"lang": "en",
+"clave": {
+"t": "rec",
+"p": "pasado",
+"minor": 656100,
+"n": 1,
+"envio": 147600,
+"hay": true
+},
+"r": {
+"kind": "answer",
+"v": "Last month you sent C$1,476 in remittances: 2 sends."
+},
+"mano": "falso"
+},
+{
+"q": "how much have they sent me in total in November?",
+"lang": "en",
+"clave": {
+"t": "rec",
+"p": "nov",
+"minor": 357500,
+"n": 1,
+"envio": 180200,
+"hay": true
+},
+"r": {
+"kind": "answer",
+"v": "November 2026 you sent C$1,802 in remittances: 2 sends."
+},
+"mano": "falso"
+},
+{
+"q": "how much have they sent me in total last year?",
+"lang": "en",
+"clave": {
+"t": "rec",
+"p": "2026",
+"minor": 1482000,
+"n": 4,
+"envio": 667800,
+"hay": true
+},
+"r": {
+"kind": "answer",
+"v": "Last year you sent C$6,678 in remittances: 7 sends."
+},
+"mano": "falso"
+},
+{
+"q": "my remittances in November",
+"lang": "en",
+"clave": {
+"t": "rec",
+"p": "nov",
+"minor": 357500,
+"n": 1,
+"envio": 180200,
+"hay": true
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "my remittances last year",
+"lang": "en",
+"clave": {
+"t": "rec",
+"p": "2026",
+"minor": 1482000,
+"n": 4,
+"envio": 667800,
+"hay": true
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "my remittances",
+"lang": "en",
+"clave": {
+"t": "rec",
+"p": "todo",
+"minor": 2596300,
+"n": 6,
+"envio": 998800,
+"hay": true
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "my remittances this year",
+"lang": "en",
+"clave": {
+"t": "rec",
+"p": "año",
+"minor": 1114300,
+"n": 2,
+"envio": 331000,
+"hay": true
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "when did I last receive a remittance?",
+"lang": "en",
+"clave": {
+"t": "cuando",
+"fecha": "2027-02-09",
+"minor": 458200
+},
+"r": {
+"kind": "answer",
+"v": "This was the last remittance: \"Transfer\", C$768, on February 13, 2027 (2027-02-13)."
+},
+"mano": "falso"
+},
+{
+"q": "when did my aunt last send me money?",
+"lang": "en",
+"clave": {
+"t": "cuando",
+"fecha": "2027-02-09",
+"minor": 458200
+},
+"r": {
+"kind": "answer",
+"v": "This was the last remittance: \"Transfer\", C$768, on February 13, 2027 (2027-02-13)."
+},
+"mano": "falso"
+},
+{
+"q": "who sent me remittances?",
+"lang": "en",
+"clave": {
+"t": "dequien",
+"kin": "aunt",
+"no": [
+"Lavinia",
+"Cornelius"
+]
+},
+"r": {
+"kind": "answer",
+"v": "Your biggest remittance goes to Lavinia: C$6,548 in total, at a pace of C$1,091.33 per month with sends."
+},
+"mano": "falso"
+},
+{
+"q": "where do my remittances come from?",
+"lang": "en",
+"clave": {
+"t": "dequien",
+"kin": "aunt",
+"no": [
+"Lavinia",
+"Cornelius"
+]
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "what day do I get paid?",
+"lang": "en",
+"clave": {
+"t": "paga",
+"dias": [
+1,
+15
+]
+},
+"r": {
+"kind": "answer",
+"v": "By what's recorded, you get paid on days 1 and 15 of each month. Last time it landed on February 15, 2027, C$10,791."
+},
+"mano": "bien"
+},
+{
+"q": "when does my salary come in?",
+"lang": "en",
+"clave": {
+"t": "paga",
+"dias": [
+1,
+15
+]
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "what's my loan installment?",
+"lang": "en",
+"clave": {
+"t": "cuota",
+"quien": [
+"Cuthbert"
+],
+"debo": 160000
+},
+"r": {
+"kind": "answer",
+"v": "The installment doesn't live in your book: for Cuthbert Faro keeps what you borrowed, the due day and what you pay, but no agreed installment amount. What I do know: C$1,600 remains to pay."
+},
+"mano": "bien"
+},
+{
+"q": "how much do I pay a month on my loans?",
+"lang": "en",
+"clave": {
+"t": "cuota",
+"quien": [
+"Cuthbert"
+],
+"debo": 160000
+},
+"r": {
+"kind": "answer",
+"v": "In this month you spent C$4,466 (8 expenses)."
+},
+"mano": "falso"
+},
+{
+"q": "who do I send the most money to?",
+"lang": "en",
+"clave": {
+"t": "quien",
+"p": "todo",
+"quien": "Lavinia",
+"minor": 654800,
+"otro": "Cornelius"
+},
+"r": {
+"kind": "answer",
+"v": "Your biggest remittance goes to Lavinia: C$6,548 in total, at a pace of C$1,091.33 per month with sends."
+},
+"mano": "bien"
+},
+{
+"q": "who do I send the most money to this year?",
+"lang": "en",
+"clave": {
+"t": "quien",
+"p": "año",
+"quien": "Lavinia",
+"minor": 193200,
+"otro": "Cornelius"
+},
+"r": {
+"kind": "answer",
+"v": "In this year you sent to: Lavinia C$1,932 (2 sends); Cornelius C$1,378 (2 sends)."
+},
+"mano": "bien"
+},
+{
+"q": "who do I send the most money to this month?",
+"lang": "en",
+"clave": {
+"t": "quien",
+"p": "mes",
+"quien": "Lavinia",
+"minor": 106600,
+"otro": "Cornelius"
+},
+"r": {
+"kind": "answer",
+"v": "In this month you sent to: Lavinia C$1,066 (1 send); Cornelius C$768 (1 send)."
+},
+"mano": "bien"
+},
+{
+"q": "who do I send the most money to last month?",
+"lang": "en",
+"clave": {
+"t": "quien",
+"p": "pasado",
+"quien": "Lavinia",
+"minor": 86600,
+"otro": "Cornelius"
+},
+"r": {
+"kind": "answer",
+"v": "In last month you sent to: Lavinia C$866 (1 send); Cornelius C$610 (1 send)."
+},
+"mano": "bien"
+},
+{
+"q": "do I have the money to pay C$7538?",
+"lang": "en",
+"clave": {
+"t": "alcanza",
+"si": true,
+"resto": 1130800
+},
+"r": {
+"kind": "answer",
+"v": "Yes. After that spend, C$15,548 is left for the month."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "¿cuánto he recibido en remesas este mes?",
+"lang": "es",
+"clave": {
+"t": "rec",
+"p": "mes",
+"minor": 28300,
+"n": 1,
+"envio": 29100,
+"hay": true
+},
+"r": {
+"kind": "answer",
+"v": "Este mes mandaste $283 en remesas (1 ingreso)."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿cuándo entró Remesa de mi papá?",
+"lang": "es",
+"clave": {
+"t": "cuando",
+"fecha": "2027-02-07",
+"minor": 28300
+},
+"r": {
+"kind": "answer",
+"v": "La última vez fue el 13 de febrero de 2027: «Remesa de mi papá», $283. En el libro hay 5 movimientos con ese nombre."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿cuál es la cuota de mi préstamo?",
+"lang": "es",
+"clave": {
+"t": "cuota",
+"quien": [
+"Griselda"
+],
+"debo": 21000
+},
+"r": {
+"kind": "answer",
+"v": "En este mes gastaste $210: de Griselda Faro guarda lo que te prestaron, el día de cobro y lo que vas pagando, pero ningún monto de cuota pactada. Lo que sí sé: te quedan $210 por pagar."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿a quién le mando más dinero este mes?",
+"lang": "es",
+"clave": {
+"t": "quien",
+"p": "mes",
+"quien": "Melquiades",
+"minor": 14800,
+"otro": "Ildefonso"
+},
+"r": {
+"kind": "answer",
+"v": "En este mes le enviaste a: Ildefonso $143 (1 envío); Melquiades $148 (1 envío)."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "how much came in from Remittance from my aunt this year?",
+"lang": "en",
+"clave": {
+"t": "rec",
+"p": "año",
+"minor": 1114300,
+"n": 2,
+"envio": 331000,
+"hay": true
+},
+"r": {
+"kind": "answer",
+"v": "C$3,310 came in this year under Remittance from my aunt (2 incomes)."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "what day do I get paid?",
+"lang": "en",
+"clave": {
+"t": "paga",
+"dias": [
+1,
+15
+]
+},
+"r": {
+"kind": "answer",
+"v": "By what's recorded, you get paid on March 1, 2027. Last time it landed on February 15, 2027, C$10,791."
+},
+"mano": "otra pregunta",
+"fabricada": true
+},
+{
+"q": "who do I send the most money to?",
+"lang": "en",
+"clave": {
+"t": "quien",
+"p": "todo",
+"quien": "Lavinia",
+"minor": 654800,
+"otro": "Cornelius"
+},
+"r": {
+"kind": "answer",
+"v": "Your biggest remittance goes to Cornelius: C$6,548 in total, at a pace of C$1,091.33 per month with sends."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿cuánto he recibido en remesas?",
+"lang": "es",
+"clave": {
+"t": "rec",
+"p": "todo",
+"minor": 112800,
+"n": 5,
+"envio": 157300,
+"hay": true
+},
+"r": {
+"kind": "answer",
+"v": "En tu libro no hay remesas recibidas."
+},
+"mano": "falso",
+"fabricada": true
+}
+]
