@@ -9470,3 +9470,61 @@ punto (el icono a una décima por el
 redondeo de su caja). Foto en
 faro-shots/red1058-bench/repetida-app.png.
 Corrida: 7.938 pruebas, tipos en cero; el mismo conjunto de fallos que la 1057, sitio por sitio; ninguno de esta ola.
+
+## 1.3.1059 — EL ESTADO VACÍO DEL ASESOR
+
+Las tres correcciones de Oscar desde su
+teléfono, en una sola versión, y solo para
+el caso sin preguntas a la mano. En
+ask-box.tsx: (1) el rótulo «A la mano» ya
+no se pinta cuando la persona no tiene
+preguntas guardadas: el bloque entero se
+defiende solo y no nace vacío. (2)
+«Sugerencias» ocupa el sitio que «A la
+mano» tenía, y la fija de la casa va
+primera debajo de su rótulo, delante de
+las pastillas de sugerencia. (3) Esa
+pastilla conserva su forma (rellena, con
+su brújula) y pierde los signos de
+pregunta: queda como pregunta indirecta,
+«Qué puede hacer el asesor», tomada de la
+misma pregunta de la casa sin sus signos,
+de modo que nombra al Asesor como se
+llame. Las pastillas de Sugerencias
+conservan sus signos, porque son preguntas
+de la persona que toca para preguntar.
+
+Con preguntas a la mano, el arreglo no se
+toca: «A la mano» con su fija primera con
+signos y las preguntas de la persona en su
+orden, y Sugerencias sin la fija.
+
+Declarado: en el caso vacío, tras una
+respuesta, la fija vuelve con Sugerencias
+al volver al reposo, porque Sugerencias es
+superficie de reposo por la ley asentada
+de la 1.3.376.
+
+Verificado en el banco sobre la app real,
+en los dos casos: sin preguntas, la
+sección «A la mano» no existe en la página
+y Sugerencias lee [Qué puede hacer el
+asesor, ¿Cuánto me queda en ahorros?,
+¿Cuánto tengo para gastar en gustos?,
+¿Cuándo fue la última vez que me
+pagaron?]; con una pregunta guardada,
+«A la mano» lee [¿Qué puede hacer el
+asesor?, ¿Cuánto debo?] y Sugerencias va
+sin la fija. Foto del caso con preguntas
+en faro-shots/red1059-bench/vacio-asesor.png.
+La corrida cazó un fallo de la propia
+ola: mi comentario dentro del bloque de
+sugerencias empujaba la llamada del trío
+fuera de la ventana de 700 caracteres que
+la cerca 376-3 lee en la fuente; curado
+comprimiendo el comentario, con la cerca
+intacta (376-3 verde en el árbol y el
+chunk 02 recorrido limpio sobre la copia).
+Corrida: 7.938 pruebas, tipos en cero; el
+mismo conjunto de fallos que la 1058,
+sitio por sitio; ninguno de esta ola.
