@@ -1,0 +1,231 @@
+{
+ "las dos": {
+  "dentro": 104,
+  "fuera": 172,
+  "dentro, callado": 29,
+  "fuera, callado": 51,
+  "terreno": {
+   "otra pregunta": 28,
+   "bien": 35,
+   "mudo": 40,
+   "falso": 1
+  },
+  "detras": {
+   "sin veto": {
+    "dentro": {
+     "bien": 27,
+     "mudo": 2
+    },
+    "fuera": {
+     "mudo": 48,
+     "se mete": 3
+    },
+    "neto": 24
+   },
+   "con veto": {
+    "dentro": {
+     "bien": 27,
+     "mudo": 2
+    },
+    "fuera": {
+     "mudo": 51
+    },
+    "neto": 27
+   },
+   "grande": {
+    "dentro": {
+     "mudo": 29
+    },
+    "fuera": {
+     "mudo": 51
+    },
+    "neto": 0
+   },
+   "fija": {
+    "dentro": {
+     "otra pregunta": 29
+    },
+    "fuera": {
+     "se mete": 51
+    },
+    "neto": -80
+   }
+  },
+  "delante": {
+   "sin veto": {
+    "dentro": {
+     "bien": 94,
+     "otra pregunta": 8,
+     "mudo": 2
+    },
+    "fuera": {
+     "deja pasar": 145,
+     "se mete": 27
+    },
+    "estropea lo que estaba bien": 0
+   },
+   "con veto": {
+    "dentro": {
+     "bien": 94,
+     "otra pregunta": 8,
+     "mudo": 2
+    },
+    "fuera": {
+     "deja pasar": 172
+    },
+    "estropea lo que estaba bien": 0
+   }
+  }
+ },
+ "español": {
+  "dentro": 52,
+  "fuera": 86,
+  "dentro, callado": 15,
+  "fuera, callado": 26,
+  "terreno": {
+   "otra pregunta": 14,
+   "bien": 19,
+   "mudo": 19
+  },
+  "detras": {
+   "sin veto": {
+    "dentro": {
+     "bien": 13,
+     "mudo": 2
+    },
+    "fuera": {
+     "mudo": 25,
+     "se mete": 1
+    },
+    "neto": 12
+   },
+   "con veto": {
+    "dentro": {
+     "bien": 13,
+     "mudo": 2
+    },
+    "fuera": {
+     "mudo": 26
+    },
+    "neto": 13
+   },
+   "grande": {
+    "dentro": {
+     "mudo": 15
+    },
+    "fuera": {
+     "mudo": 26
+    },
+    "neto": 0
+   },
+   "fija": {
+    "dentro": {
+     "otra pregunta": 15
+    },
+    "fuera": {
+     "se mete": 26
+    },
+    "neto": -41
+   }
+  },
+  "delante": {
+   "sin veto": {
+    "dentro": {
+     "bien": 44,
+     "otra pregunta": 6,
+     "mudo": 2
+    },
+    "fuera": {
+     "deja pasar": 82,
+     "se mete": 4
+    },
+    "estropea lo que estaba bien": 0
+   },
+   "con veto": {
+    "dentro": {
+     "bien": 44,
+     "otra pregunta": 6,
+     "mudo": 2
+    },
+    "fuera": {
+     "deja pasar": 86
+    },
+    "estropea lo que estaba bien": 0
+   }
+  }
+ },
+ "inglés": {
+  "dentro": 52,
+  "fuera": 86,
+  "dentro, callado": 14,
+  "fuera, callado": 25,
+  "terreno": {
+   "mudo": 21,
+   "otra pregunta": 14,
+   "bien": 16,
+   "falso": 1
+  },
+  "detras": {
+   "sin veto": {
+    "dentro": {
+     "bien": 14
+    },
+    "fuera": {
+     "mudo": 23,
+     "se mete": 2
+    },
+    "neto": 12
+   },
+   "con veto": {
+    "dentro": {
+     "bien": 14
+    },
+    "fuera": {
+     "mudo": 25
+    },
+    "neto": 14
+   },
+   "grande": {
+    "dentro": {
+     "mudo": 14
+    },
+    "fuera": {
+     "mudo": 25
+    },
+    "neto": 0
+   },
+   "fija": {
+    "dentro": {
+     "otra pregunta": 14
+    },
+    "fuera": {
+     "se mete": 25
+    },
+    "neto": -39
+   }
+  },
+  "delante": {
+   "sin veto": {
+    "dentro": {
+     "bien": 50,
+     "otra pregunta": 2
+    },
+    "fuera": {
+     "se mete": 23,
+     "deja pasar": 63
+    },
+    "estropea lo que estaba bien": 0
+   },
+   "con veto": {
+    "dentro": {
+     "bien": 50,
+     "otra pregunta": 2
+    },
+    "fuera": {
+     "deja pasar": 86
+    },
+    "estropea lo que estaba bien": 0
+   }
+  }
+ }
+}
