@@ -1,0 +1,4 @@
+# Sello A3 · 2026-12-25T07:30:33Z · tercer examen, antes de corregir las manos por segunda vez
+28012ae9a3aa6820a0053f1f40e32a60c41c123c1a95cda07bb275d125e84377  ./examen/tercera.ts
+df58248f297014ad2377a9eb751e67b69ba35e8e0fb6c36b0ff812ce8a1ef2b5  ./examen/tercera.jsonl
+0c0c606c9fe3c6eb2ce8a5106317cff627f41a7412d4eb213745a40df3c60382  ./corrida/segunda.jsonl
