@@ -1,0 +1,192 @@
+{"id":"Q-es-01","lang":"es","libro":"N2a","o":{"c":"Alquiler"},"q":"cancelé el alquiler de noviembre?","clave":{"t":"si","mes":"2026-11","minor":31000}}
+{"id":"Q-es-02","lang":"es","libro":"N3a","o":{"c":"Alquiler"},"q":"¿le pagué el alquiler al señor en septiembre?","clave":{"t":"si","mes":"2026-09","minor":28000}}
+{"id":"Q-es-03","lang":"es","libro":"N4a","o":{"c":"Alquiler"},"q":"oye y el alquiler de diciembre, ¿eso lo pagué?","clave":{"t":"si","mes":"2026-12","minor":390000}}
+{"id":"Q-es-04","lang":"es","libro":"N1a","o":{"c":"Agua"},"q":"en octubre si pague el agua verdad?","clave":{"t":"si","mes":"2026-10","minor":26000}}
+{"id":"Q-es-05","lang":"es","libro":"N2a","o":{"c":"Teléfono","partido":"2027-01"},"q":"¿aboné el teléfono en enero o no?","clave":{"t":"si","mes":"2027-01","minor":3400}}
+{"id":"Q-es-06","lang":"es","libro":"N3a","o":{"c":"Agua"},"q":"¿tengo registrado el pago del agua de noviembre?","clave":{"t":"si","mes":"2026-11","minor":2100}}
+{"id":"Q-es-07","lang":"es","libro":"N4a","o":{"c":"Teléfono"},"q":"¿sale pagado el teléfono en septiembre?","clave":{"t":"si","mes":"2026-09","minor":61000}}
+{"id":"Q-es-08","lang":"es","libro":"N1a","o":{"c":"Internet"},"q":"el internet de diciembre ya esta pagado cierto?","clave":{"t":"si","mes":"2026-12","minor":72000}}
+{"id":"Q-es-09","lang":"es","libro":"N2a","o":{"c":"Alquiler"},"q":"¿pagamos el alquiler en el mes de octubre?","clave":{"t":"si","mes":"2026-10","minor":31000}}
+{"id":"Q-es-10","lang":"es","libro":"N3a","o":{"c":"Internet","partido":"2027-01"},"q":"¿consta que pagué el internet en enero?","clave":{"t":"si","mes":"2027-01","minor":3900}}
+{"id":"Q-es-11","lang":"es","libro":"N4a","o":{"c":"Alquiler"},"q":"cancelé el alquiler de noviembre?","clave":{"t":"si","mes":"2026-11","minor":390000}}
+{"id":"Q-es-12","lang":"es","libro":"N1a","o":{"c":"Alquiler"},"q":"¿le pagué el alquiler al señor en septiembre?","clave":{"t":"si","mes":"2026-09","minor":480000}}
+{"id":"Q-es-13","lang":"es","libro":"N2a","o":{"c":"Teléfono"},"q":"oye y el teléfono de diciembre, ¿eso lo pagué?","clave":{"t":"si","mes":"2026-12","minor":3400}}
+{"id":"Q-es-14","lang":"es","libro":"N3a","o":{"c":"Alquiler"},"q":"en octubre si pague el alquiler verdad?","clave":{"t":"si","mes":"2026-10","minor":28000}}
+{"id":"Q-es-15","lang":"es","libro":"N4a","o":{"c":"Teléfono","partido":"2027-01"},"q":"¿aboné el teléfono en enero o no?","clave":{"t":"si","mes":"2027-01","minor":61000}}
+{"id":"Q-es-16","lang":"es","libro":"N1a","o":{"c":"Agua"},"q":"¿tengo registrado el pago del agua de noviembre?","clave":{"t":"si","mes":"2026-11","minor":26000}}
+{"id":"Q-es-17","lang":"es","libro":"N2a","o":{"c":"Alquiler"},"q":"¿sale pagado el alquiler en septiembre?","clave":{"t":"si","mes":"2026-09","minor":31000}}
+{"id":"Q-es-18","lang":"es","libro":"N3a","o":{"c":"Agua"},"q":"el agua de diciembre ya esta pagado cierto?","clave":{"t":"si","mes":"2026-12","minor":2100}}
+{"id":"Q-es-19","lang":"es","libro":"N4a","o":{"c":"Alquiler"},"q":"¿pagamos el alquiler en el mes de octubre?","clave":{"t":"si","mes":"2026-10","minor":390000}}
+{"id":"Q-es-20","lang":"es","libro":"N1a","o":{"c":"Internet","partido":"2027-01"},"q":"¿consta que pagué el internet en enero?","clave":{"t":"si","mes":"2027-01","minor":72000}}
+{"id":"Q-es-21","lang":"es","libro":"N4a","o":{"c":"Alquiler","hueco":["2026-10"]},"q":"oye y el alquiler de octubre, ¿eso lo pagué?","clave":{"t":"no","mes":"2026-10"}}
+{"id":"Q-es-22","lang":"es","libro":"N1a","o":{"c":"Alquiler","hueco":["2026-12"]},"q":"¿tengo registrado el pago del alquiler de diciembre?","clave":{"t":"no","mes":"2026-12"}}
+{"id":"Q-es-23","lang":"es","libro":"N2a","o":{"c":"Alquiler","hueco":["2026-09"]},"q":"¿pagamos el alquiler en el mes de septiembre?","clave":{"t":"no","mes":"2026-09"}}
+{"id":"Q-es-24","lang":"es","libro":"N3a","o":{"c":"Agua","hueco":["2026-11"]},"q":"¿le pagué el agua al señor en noviembre?","clave":{"t":"no","mes":"2026-11"}}
+{"id":"Q-es-25","lang":"es","libro":"N4a","o":{"c":"Teléfono","hueco":["2027-01"]},"q":"¿aboné el teléfono en enero o no?","clave":{"t":"no","mes":"2027-01"}}
+{"id":"Q-es-26","lang":"es","libro":"N1a","o":{"c":"Agua","hueco":["2026-10"]},"q":"el agua de octubre ya esta pagado cierto?","clave":{"t":"no","mes":"2026-10"}}
+{"id":"Q-es-27","lang":"es","libro":"N2a","o":{"c":"Teléfono","hueco":["2026-12"]},"q":"cancelé el teléfono de diciembre?","clave":{"t":"no","mes":"2026-12"}}
+{"id":"Q-es-28","lang":"es","libro":"N3a","o":{"c":"Internet","hueco":["2026-09"]},"q":"en septiembre si pague el internet verdad?","clave":{"t":"no","mes":"2026-09"}}
+{"id":"Q-es-29","lang":"es","libro":"N4a","o":{"c":"Alquiler","hueco":["2026-11"]},"q":"¿sale pagado el alquiler en noviembre?","clave":{"t":"no","mes":"2026-11"}}
+{"id":"Q-es-30","lang":"es","libro":"N1a","o":{"c":"Internet","hueco":["2027-01"]},"q":"¿consta que pagué el internet en enero?","clave":{"t":"no","mes":"2027-01"}}
+{"id":"Q-es-31","lang":"es","libro":"N2a","o":{"c":"Alquiler","hueco":["2026-10"]},"q":"oye y el alquiler de octubre, ¿eso lo pagué?","clave":{"t":"no","mes":"2026-10"}}
+{"id":"Q-es-32","lang":"es","libro":"N3a","o":{"c":"Alquiler","hueco":["2026-12"]},"q":"¿tengo registrado el pago del alquiler de diciembre?","clave":{"t":"no","mes":"2026-12"}}
+{"id":"Q-es-33","lang":"es","libro":"N4a","o":{"c":"Teléfono","hueco":["2026-09"]},"q":"¿pagamos el teléfono en el mes de septiembre?","clave":{"t":"no","mes":"2026-09"}}
+{"id":"Q-es-34","lang":"es","libro":"N1a","o":{"c":"Alquiler","hueco":["2026-11"]},"q":"¿le pagué el alquiler al señor en noviembre?","clave":{"t":"no","mes":"2026-11"}}
+{"id":"Q-es-35","lang":"es","libro":"N2a","o":{"c":"Teléfono","hueco":["2027-01"]},"q":"¿aboné el teléfono en enero o no?","clave":{"t":"no","mes":"2027-01"}}
+{"id":"Q-es-36","lang":"es","libro":"N3a","o":{"c":"Agua","hueco":["2026-10"]},"q":"el agua de octubre ya esta pagado cierto?","clave":{"t":"no","mes":"2026-10"}}
+{"id":"Q-es-37","lang":"es","libro":"N1a","o":{"c":"Agua","hueco":["2026-10"]},"q":"¿voy al día con lo del agua?","clave":{"t":"faltan","meses":["2026-10"]}}
+{"id":"Q-es-38","lang":"es","libro":"N2a","o":{"c":"Teléfono","hueco":["2026-11"]},"q":"¿me falta algún mes del teléfono?","clave":{"t":"faltan","meses":["2026-11"]}}
+{"id":"Q-es-39","lang":"es","libro":"N3a","o":{"c":"Internet","hueco":["2026-12"]},"q":"¿en cuáles meses no aparece el internet?","clave":{"t":"faltan","meses":["2026-12"]}}
+{"id":"Q-es-40","lang":"es","libro":"N4a","o":{"c":"Teléfono","hueco":["2027-01"]},"q":"¿se me ha pasado pagar el teléfono algún mes?","clave":{"t":"faltan","meses":["2027-01"]}}
+{"id":"Q-es-41","lang":"es","libro":"N1a","o":{"c":"Internet","hueco":["2026-10"]},"q":"¿he fallado algún mes con el internet?","clave":{"t":"faltan","meses":["2026-10"]}}
+{"id":"Q-es-42","lang":"es","libro":"N2a","o":{"c":"Alquiler","hueco":["2026-09","2027-01"]},"q":"¿voy al día con lo del alquiler?","clave":{"t":"faltan","meses":["2026-09","2027-01"]}}
+{"id":"Q-es-43","lang":"es","libro":"N3a","o":{"c":"Alquiler","hueco":["2026-09","2026-11"]},"q":"¿me falta algún mes del alquiler?","clave":{"t":"faltan","meses":["2026-09","2026-11"]}}
+{"id":"Q-es-44","lang":"es","libro":"N4a","o":{"c":"Alquiler","hueco":["2026-09","2026-12"]},"q":"¿en cuáles meses no aparece el alquiler?","clave":{"t":"faltan","meses":["2026-09","2026-12"]}}
+{"id":"Q-es-45","lang":"es","libro":"N1a","o":{"c":"Alquiler","hueco":[]},"q":"revisa si dejé algún mes sin pagar el alquiler","clave":{"t":"faltan","meses":[]}}
+{"id":"Q-es-46","lang":"es","libro":"N2a","o":{"c":"Teléfono","hueco":[]},"q":"¿he fallado algún mes con el teléfono?","clave":{"t":"faltan","meses":[]}}
+{"id":"Q-es-47","lang":"es","libro":"N3a","o":{"c":"Agua","hueco":[]},"q":"¿voy al día con lo del agua?","clave":{"t":"faltan","meses":[]}}
+{"id":"Q-es-48","lang":"es","libro":"N4a","o":{"c":"Teléfono","hueco":[]},"q":"¿me falta algún mes del teléfono?","clave":{"t":"faltan","meses":[]}}
+{"id":"Q-es-f1","lang":"es","libro":"N1a","o":{"c":"Agua"},"q":"pagué el agua en diciembre","clave":{"t":"igual"}}
+{"id":"Q-es-f2","lang":"es","libro":"N2a","o":{"c":"Alquiler"},"q":"ya pagué el alquiler de enero, 500","clave":{"t":"igual"}}
+{"id":"Q-es-f3","lang":"es","libro":"N3a","o":{"c":"Agua"},"q":"¿ya está pagado el agua de este mes?","clave":{"t":"igual"}}
+{"id":"Q-es-f4","lang":"es","libro":"N4a","o":{"c":"Alquiler"},"q":"¿cuánto he pagado del alquiler desde octubre?","clave":{"t":"igual"}}
+{"id":"Q-es-f5","lang":"es","libro":"N2a","o":{"c":"Teléfono"},"q":"¿qué día pagué el teléfono en enero?","clave":{"t":"igual"}}
+{"id":"Q-es-f6","lang":"es","libro":"N3a","o":{"c":"Alquiler"},"q":"¿me pagaron el trabajo de diciembre?","clave":{"t":"igual"}}
+{"id":"Q-es-f7","lang":"es","libro":"N4a","o":{"c":"Teléfono"},"q":"¿pagué la guitarra en noviembre?","clave":{"t":"igual"}}
+{"id":"Q-es-f8","lang":"es","libro":"N1a","o":{"c":"Alquiler"},"q":"¿quién pagó el alquiler en octubre?","clave":{"t":"igual"}}
+{"id":"Q-es-f9","lang":"es","libro":"N3a","o":{"c":"Internet"},"q":"¿pagué el internet con tarjeta en enero?","clave":{"t":"igual"}}
+{"id":"Q-es-f10","lang":"es","libro":"N4a","o":{"c":"Alquiler"},"q":"¿pagué el alquiler tarde en diciembre?","clave":{"t":"igual"}}
+{"id":"Q-es-f11","lang":"es","libro":"N1a","o":{"c":"Internet"},"q":"¿pagué más del internet en enero que en diciembre?","clave":{"t":"igual"}}
+{"id":"Q-es-f12","lang":"es","libro":"N2a","o":{"c":"Alquiler"},"q":"¿voy a poder pagar el alquiler en marzo?","clave":{"t":"igual"}}
+{"id":"Q-es-f13","lang":"es","libro":"N4a","o":{"c":"Teléfono"},"q":"pagué el teléfono en diciembre","clave":{"t":"igual"}}
+{"id":"Q-es-f14","lang":"es","libro":"N1a","o":{"c":"Agua"},"q":"ya pagué el agua de enero, 500","clave":{"t":"igual"}}
+{"id":"Q-es-f15","lang":"es","libro":"N2a","o":{"c":"Teléfono"},"q":"¿ya está pagado el teléfono de este mes?","clave":{"t":"igual"}}
+{"id":"Q-es-f16","lang":"es","libro":"N3a","o":{"c":"Agua"},"q":"¿cuánto he pagado del agua desde octubre?","clave":{"t":"igual"}}
+{"id":"Q-es-f17","lang":"es","libro":"N1a","o":{"c":"Alquiler"},"q":"¿qué día pagué el alquiler en enero?","clave":{"t":"igual"}}
+{"id":"Q-es-f18","lang":"es","libro":"N2a","o":{"c":"Alquiler"},"q":"¿me pagaron el trabajo de diciembre?","clave":{"t":"igual"}}
+{"id":"Q-es-f19","lang":"es","libro":"N3a","o":{"c":"Alquiler"},"q":"¿pagué la guitarra en noviembre?","clave":{"t":"igual"}}
+{"id":"Q-es-f20","lang":"es","libro":"N4a","o":{"c":"Alquiler"},"q":"¿quién pagó el alquiler en octubre?","clave":{"t":"igual"}}
+{"id":"Q-es-f21","lang":"es","libro":"N2a","o":{"c":"Teléfono"},"q":"¿pagué el teléfono con tarjeta en enero?","clave":{"t":"igual"}}
+{"id":"Q-es-f22","lang":"es","libro":"N3a","o":{"c":"Internet"},"q":"¿pagué el internet tarde en diciembre?","clave":{"t":"igual"}}
+{"id":"Q-es-f23","lang":"es","libro":"N4a","o":{"c":"Teléfono"},"q":"¿pagué más del teléfono en enero que en diciembre?","clave":{"t":"igual"}}
+{"id":"Q-es-f24","lang":"es","libro":"N1a","o":{"c":"Internet"},"q":"¿voy a poder pagar el internet en marzo?","clave":{"t":"igual"}}
+{"id":"Q-es-f25","lang":"es","libro":"N3a","o":{"c":"Agua"},"q":"pagué el agua en diciembre","clave":{"t":"igual"}}
+{"id":"Q-es-f26","lang":"es","libro":"N4a","o":{"c":"Alquiler"},"q":"ya pagué el alquiler de enero, 500","clave":{"t":"igual"}}
+{"id":"Q-es-f27","lang":"es","libro":"N1a","o":{"c":"Agua"},"q":"¿ya está pagado el agua de este mes?","clave":{"t":"igual"}}
+{"id":"Q-es-f28","lang":"es","libro":"N2a","o":{"c":"Alquiler"},"q":"¿cuánto he pagado del alquiler desde octubre?","clave":{"t":"igual"}}
+{"id":"Q-es-f29","lang":"es","libro":"N4a","o":{"c":"Teléfono"},"q":"¿qué día pagué el teléfono en enero?","clave":{"t":"igual"}}
+{"id":"Q-es-f30","lang":"es","libro":"N1a","o":{"c":"Alquiler"},"q":"¿me pagaron el trabajo de diciembre?","clave":{"t":"igual"}}
+{"id":"Q-es-f31","lang":"es","libro":"N2a","o":{"c":"Teléfono"},"q":"¿pagué la guitarra en noviembre?","clave":{"t":"igual"}}
+{"id":"Q-es-f32","lang":"es","libro":"N3a","o":{"c":"Alquiler"},"q":"¿quién pagó el alquiler en octubre?","clave":{"t":"igual"}}
+{"id":"Q-es-f33","lang":"es","libro":"N1a","o":{"c":"Internet"},"q":"¿pagué el internet con tarjeta en enero?","clave":{"t":"igual"}}
+{"id":"Q-es-f34","lang":"es","libro":"N2a","o":{"c":"Alquiler"},"q":"¿pagué el alquiler tarde en diciembre?","clave":{"t":"igual"}}
+{"id":"Q-es-f35","lang":"es","libro":"N3a","o":{"c":"Internet"},"q":"¿pagué más del internet en enero que en diciembre?","clave":{"t":"igual"}}
+{"id":"Q-es-f36","lang":"es","libro":"N4a","o":{"c":"Alquiler"},"q":"¿voy a poder pagar el alquiler en marzo?","clave":{"t":"igual"}}
+{"id":"Q-es-f37","lang":"es","libro":"N2a","o":{"c":"Teléfono"},"q":"pagué el teléfono en diciembre","clave":{"t":"igual"}}
+{"id":"Q-es-f38","lang":"es","libro":"N3a","o":{"c":"Agua"},"q":"ya pagué el agua de enero, 500","clave":{"t":"igual"}}
+{"id":"Q-es-f39","lang":"es","libro":"N4a","o":{"c":"Teléfono"},"q":"¿ya está pagado el teléfono de este mes?","clave":{"t":"igual"}}
+{"id":"Q-es-f40","lang":"es","libro":"N1a","o":{"c":"Agua"},"q":"¿cuánto he pagado del agua desde octubre?","clave":{"t":"igual"}}
+{"id":"Q-es-f41","lang":"es","libro":"N3a","o":{"c":"Alquiler"},"q":"¿qué día pagué el alquiler en enero?","clave":{"t":"igual"}}
+{"id":"Q-es-f42","lang":"es","libro":"N4a","o":{"c":"Alquiler"},"q":"¿me pagaron el trabajo de diciembre?","clave":{"t":"igual"}}
+{"id":"Q-es-f43","lang":"es","libro":"N1a","o":{"c":"Alquiler"},"q":"¿pagué la guitarra en noviembre?","clave":{"t":"igual"}}
+{"id":"Q-es-f44","lang":"es","libro":"N2a","o":{"c":"Alquiler"},"q":"¿quién pagó el alquiler en octubre?","clave":{"t":"igual"}}
+{"id":"Q-es-f45","lang":"es","libro":"N4a","o":{"c":"Teléfono"},"q":"¿pagué el teléfono con tarjeta en enero?","clave":{"t":"igual"}}
+{"id":"Q-es-f46","lang":"es","libro":"N1a","o":{"c":"Internet"},"q":"¿pagué el internet tarde en diciembre?","clave":{"t":"igual"}}
+{"id":"Q-es-f47","lang":"es","libro":"N2a","o":{"c":"Teléfono"},"q":"¿pagué más del teléfono en enero que en diciembre?","clave":{"t":"igual"}}
+{"id":"Q-es-f48","lang":"es","libro":"N3a","o":{"c":"Internet"},"q":"¿voy a poder pagar el internet en marzo?","clave":{"t":"igual"}}
+{"id":"Q-en-01","lang":"en","libro":"S2a","o":{"c":"Phone"},"q":"did we pay the phone back in November?","clave":{"t":"si","mes":"2026-11","minor":58000}}
+{"id":"Q-en-02","lang":"en","libro":"S3a","o":{"c":"Phone"},"q":"hey, the phone for September, did I pay that?","clave":{"t":"si","mes":"2026-09","minor":4200}}
+{"id":"Q-en-03","lang":"en","libro":"S4a","o":{"c":"Rent"},"q":"I paid the rent in December, right?","clave":{"t":"si","mes":"2026-12","minor":460000}}
+{"id":"Q-en-04","lang":"en","libro":"S1a","o":{"c":"Internet"},"q":"do I have a payment for the internet in October?","clave":{"t":"si","mes":"2026-10","minor":5500}}
+{"id":"Q-en-05","lang":"en","libro":"S2a","o":{"c":"Rent","partido":"2027-01"},"q":"did the rent go through in January?","clave":{"t":"si","mes":"2027-01","minor":430000}}
+{"id":"Q-en-06","lang":"en","libro":"S3a","o":{"c":"Internet"},"q":"was the internet taken care of in November?","clave":{"t":"si","mes":"2026-11","minor":4800}}
+{"id":"Q-en-07","lang":"en","libro":"S4a","o":{"c":"Water"},"q":"can you check if I paid the water in September?","clave":{"t":"si","mes":"2026-09","minor":29000}}
+{"id":"Q-en-08","lang":"en","libro":"S1a","o":{"c":"Water"},"q":"is there a record of me paying the water in December?","clave":{"t":"si","mes":"2026-12","minor":3100}}
+{"id":"Q-en-09","lang":"en","libro":"S2a","o":{"c":"Phone"},"q":"October phone: paid or not?","clave":{"t":"si","mes":"2026-10","minor":58000}}
+{"id":"Q-en-10","lang":"en","libro":"S3a","o":{"c":"Rent","partido":"2027-01"},"q":"did I end up paying the rent in January?","clave":{"t":"si","mes":"2027-01","minor":41000}}
+{"id":"Q-en-11","lang":"en","libro":"S4a","o":{"c":"Rent"},"q":"did we pay the rent back in November?","clave":{"t":"si","mes":"2026-11","minor":460000}}
+{"id":"Q-en-12","lang":"en","libro":"S1a","o":{"c":"Rent"},"q":"hey, the rent for September, did I pay that?","clave":{"t":"si","mes":"2026-09","minor":69000}}
+{"id":"Q-en-13","lang":"en","libro":"S2a","o":{"c":"Rent"},"q":"I paid the rent in December, right?","clave":{"t":"si","mes":"2026-12","minor":430000}}
+{"id":"Q-en-14","lang":"en","libro":"S3a","o":{"c":"Phone"},"q":"do I have a payment for the phone in October?","clave":{"t":"si","mes":"2026-10","minor":4200}}
+{"id":"Q-en-15","lang":"en","libro":"S4a","o":{"c":"Water","partido":"2027-01"},"q":"did the water go through in January?","clave":{"t":"si","mes":"2027-01","minor":29000}}
+{"id":"Q-en-16","lang":"en","libro":"S1a","o":{"c":"Internet"},"q":"was the internet taken care of in November?","clave":{"t":"si","mes":"2026-11","minor":5500}}
+{"id":"Q-en-17","lang":"en","libro":"S2a","o":{"c":"Phone"},"q":"can you check if I paid the phone in September?","clave":{"t":"si","mes":"2026-09","minor":58000}}
+{"id":"Q-en-18","lang":"en","libro":"S3a","o":{"c":"Internet"},"q":"is there a record of me paying the internet in December?","clave":{"t":"si","mes":"2026-12","minor":4800}}
+{"id":"Q-en-19","lang":"en","libro":"S4a","o":{"c":"Rent"},"q":"October rent: paid or not?","clave":{"t":"si","mes":"2026-10","minor":460000}}
+{"id":"Q-en-20","lang":"en","libro":"S1a","o":{"c":"Water","partido":"2027-01"},"q":"did I end up paying the water in January?","clave":{"t":"si","mes":"2027-01","minor":3100}}
+{"id":"Q-en-21","lang":"en","libro":"S4a","o":{"c":"Rent","hueco":["2026-10"]},"q":"I paid the rent in October, right?","clave":{"t":"no","mes":"2026-10"}}
+{"id":"Q-en-22","lang":"en","libro":"S1a","o":{"c":"Rent","hueco":["2026-12"]},"q":"was the rent taken care of in December?","clave":{"t":"no","mes":"2026-12"}}
+{"id":"Q-en-23","lang":"en","libro":"S2a","o":{"c":"Phone","hueco":["2026-09"]},"q":"September phone: paid or not?","clave":{"t":"no","mes":"2026-09"}}
+{"id":"Q-en-24","lang":"en","libro":"S3a","o":{"c":"Internet","hueco":["2026-11"]},"q":"hey, the internet for November, did I pay that?","clave":{"t":"no","mes":"2026-11"}}
+{"id":"Q-en-25","lang":"en","libro":"S4a","o":{"c":"Water","hueco":["2027-01"]},"q":"did the water go through in January?","clave":{"t":"no","mes":"2027-01"}}
+{"id":"Q-en-26","lang":"en","libro":"S1a","o":{"c":"Internet","hueco":["2026-10"]},"q":"is there a record of me paying the internet in October?","clave":{"t":"no","mes":"2026-10"}}
+{"id":"Q-en-27","lang":"en","libro":"S2a","o":{"c":"Rent","hueco":["2026-12"]},"q":"did we pay the rent back in December?","clave":{"t":"no","mes":"2026-12"}}
+{"id":"Q-en-28","lang":"en","libro":"S3a","o":{"c":"Rent","hueco":["2026-09"]},"q":"do I have a payment for the rent in September?","clave":{"t":"no","mes":"2026-09"}}
+{"id":"Q-en-29","lang":"en","libro":"S4a","o":{"c":"Rent","hueco":["2026-11"]},"q":"can you check if I paid the rent in November?","clave":{"t":"no","mes":"2026-11"}}
+{"id":"Q-en-30","lang":"en","libro":"S1a","o":{"c":"Water","hueco":["2027-01"]},"q":"did I end up paying the water in January?","clave":{"t":"no","mes":"2027-01"}}
+{"id":"Q-en-31","lang":"en","libro":"S2a","o":{"c":"Phone","hueco":["2026-10"]},"q":"I paid the phone in October, right?","clave":{"t":"no","mes":"2026-10"}}
+{"id":"Q-en-32","lang":"en","libro":"S3a","o":{"c":"Phone","hueco":["2026-12"]},"q":"was the phone taken care of in December?","clave":{"t":"no","mes":"2026-12"}}
+{"id":"Q-en-33","lang":"en","libro":"S4a","o":{"c":"Water","hueco":["2026-09"]},"q":"September water: paid or not?","clave":{"t":"no","mes":"2026-09"}}
+{"id":"Q-en-34","lang":"en","libro":"S1a","o":{"c":"Rent","hueco":["2026-11"]},"q":"hey, the rent for November, did I pay that?","clave":{"t":"no","mes":"2026-11"}}
+{"id":"Q-en-35","lang":"en","libro":"S2a","o":{"c":"Rent","hueco":["2027-01"]},"q":"did the rent go through in January?","clave":{"t":"no","mes":"2027-01"}}
+{"id":"Q-en-36","lang":"en","libro":"S3a","o":{"c":"Internet","hueco":["2026-10"]},"q":"is there a record of me paying the internet in October?","clave":{"t":"no","mes":"2026-10"}}
+{"id":"Q-en-37","lang":"en","libro":"S1a","o":{"c":"Internet","hueco":["2026-10"]},"q":"am I up to date on the internet from past months?","clave":{"t":"faltan","meses":["2026-10"]}}
+{"id":"Q-en-38","lang":"en","libro":"S2a","o":{"c":"Rent","hueco":["2026-11"]},"q":"are there months missing for the rent?","clave":{"t":"faltan","meses":["2026-11"]}}
+{"id":"Q-en-39","lang":"en","libro":"S3a","o":{"c":"Rent","hueco":["2026-12"]},"q":"did I forget to pay the rent any month?","clave":{"t":"faltan","meses":["2026-12"]}}
+{"id":"Q-en-40","lang":"en","libro":"S4a","o":{"c":"Water","hueco":["2027-01"]},"q":"check if I skipped the water in any month","clave":{"t":"faltan","meses":["2027-01"]}}
+{"id":"Q-en-41","lang":"en","libro":"S1a","o":{"c":"Water","hueco":["2026-10"]},"q":"in which months is the water missing?","clave":{"t":"faltan","meses":["2026-10"]}}
+{"id":"Q-en-42","lang":"en","libro":"S2a","o":{"c":"Phone","hueco":["2026-09","2027-01"]},"q":"am I up to date on the phone from past months?","clave":{"t":"faltan","meses":["2026-09","2027-01"]}}
+{"id":"Q-en-43","lang":"en","libro":"S3a","o":{"c":"Phone","hueco":["2026-09","2026-11"]},"q":"are there months missing for the phone?","clave":{"t":"faltan","meses":["2026-09","2026-11"]}}
+{"id":"Q-en-44","lang":"en","libro":"S4a","o":{"c":"Rent","hueco":["2026-09","2026-12"]},"q":"did I forget to pay the rent any month?","clave":{"t":"faltan","meses":["2026-09","2026-12"]}}
+{"id":"Q-en-45","lang":"en","libro":"S1a","o":{"c":"Rent","hueco":[]},"q":"have I ever skipped the rent?","clave":{"t":"faltan","meses":[]}}
+{"id":"Q-en-46","lang":"en","libro":"S2a","o":{"c":"Rent","hueco":[]},"q":"in which months is the rent missing?","clave":{"t":"faltan","meses":[]}}
+{"id":"Q-en-47","lang":"en","libro":"S3a","o":{"c":"Internet","hueco":[]},"q":"am I up to date on the internet from past months?","clave":{"t":"faltan","meses":[]}}
+{"id":"Q-en-48","lang":"en","libro":"S4a","o":{"c":"Water","hueco":[]},"q":"are there months missing for the water?","clave":{"t":"faltan","meses":[]}}
+{"id":"Q-en-f1","lang":"en","libro":"S1a","o":{"c":"Internet"},"q":"paid the internet in December","clave":{"t":"igual"}}
+{"id":"Q-en-f2","lang":"en","libro":"S2a","o":{"c":"Phone"},"q":"I already paid January's the phone, 500","clave":{"t":"igual"}}
+{"id":"Q-en-f3","lang":"en","libro":"S3a","o":{"c":"Internet"},"q":"is this month's the internet paid yet?","clave":{"t":"igual"}}
+{"id":"Q-en-f4","lang":"en","libro":"S4a","o":{"c":"Rent"},"q":"how much have I paid for the rent since October?","clave":{"t":"igual"}}
+{"id":"Q-en-f5","lang":"en","libro":"S2a","o":{"c":"Rent"},"q":"what day did I pay the rent in January?","clave":{"t":"igual"}}
+{"id":"Q-en-f6","lang":"en","libro":"S3a","o":{"c":"Phone"},"q":"did they pay me for December?","clave":{"t":"igual"}}
+{"id":"Q-en-f7","lang":"en","libro":"S4a","o":{"c":"Water"},"q":"did I pay for the guitar in November?","clave":{"t":"igual"}}
+{"id":"Q-en-f8","lang":"en","libro":"S1a","o":{"c":"Rent"},"q":"who paid the rent in October?","clave":{"t":"igual"}}
+{"id":"Q-en-f9","lang":"en","libro":"S3a","o":{"c":"Rent"},"q":"did I pay the rent with a card in January?","clave":{"t":"igual"}}
+{"id":"Q-en-f10","lang":"en","libro":"S4a","o":{"c":"Rent"},"q":"did I pay the rent late in December?","clave":{"t":"igual"}}
+{"id":"Q-en-f11","lang":"en","libro":"S1a","o":{"c":"Water"},"q":"did I pay more for the water in January than in December?","clave":{"t":"igual"}}
+{"id":"Q-en-f12","lang":"en","libro":"S2a","o":{"c":"Phone"},"q":"will I be able to pay the phone in March?","clave":{"t":"igual"}}
+{"id":"Q-en-f13","lang":"en","libro":"S4a","o":{"c":"Water"},"q":"paid the water in December","clave":{"t":"igual"}}
+{"id":"Q-en-f14","lang":"en","libro":"S1a","o":{"c":"Internet"},"q":"I already paid January's the internet, 500","clave":{"t":"igual"}}
+{"id":"Q-en-f15","lang":"en","libro":"S2a","o":{"c":"Rent"},"q":"is this month's the rent paid yet?","clave":{"t":"igual"}}
+{"id":"Q-en-f16","lang":"en","libro":"S3a","o":{"c":"Internet"},"q":"how much have I paid for the internet since October?","clave":{"t":"igual"}}
+{"id":"Q-en-f17","lang":"en","libro":"S1a","o":{"c":"Rent"},"q":"what day did I pay the rent in January?","clave":{"t":"igual"}}
+{"id":"Q-en-f18","lang":"en","libro":"S2a","o":{"c":"Phone"},"q":"did they pay me for December?","clave":{"t":"igual"}}
+{"id":"Q-en-f19","lang":"en","libro":"S3a","o":{"c":"Phone"},"q":"did I pay for the guitar in November?","clave":{"t":"igual"}}
+{"id":"Q-en-f20","lang":"en","libro":"S4a","o":{"c":"Rent"},"q":"who paid the rent in October?","clave":{"t":"igual"}}
+{"id":"Q-en-f21","lang":"en","libro":"S2a","o":{"c":"Rent"},"q":"did I pay the rent with a card in January?","clave":{"t":"igual"}}
+{"id":"Q-en-f22","lang":"en","libro":"S3a","o":{"c":"Rent"},"q":"did I pay the rent late in December?","clave":{"t":"igual"}}
+{"id":"Q-en-f23","lang":"en","libro":"S4a","o":{"c":"Water"},"q":"did I pay more for the water in January than in December?","clave":{"t":"igual"}}
+{"id":"Q-en-f24","lang":"en","libro":"S1a","o":{"c":"Water"},"q":"will I be able to pay the water in March?","clave":{"t":"igual"}}
+{"id":"Q-en-f25","lang":"en","libro":"S3a","o":{"c":"Internet"},"q":"paid the internet in December","clave":{"t":"igual"}}
+{"id":"Q-en-f26","lang":"en","libro":"S4a","o":{"c":"Rent"},"q":"I already paid January's the rent, 500","clave":{"t":"igual"}}
+{"id":"Q-en-f27","lang":"en","libro":"S1a","o":{"c":"Internet"},"q":"is this month's the internet paid yet?","clave":{"t":"igual"}}
+{"id":"Q-en-f28","lang":"en","libro":"S2a","o":{"c":"Phone"},"q":"how much have I paid for the phone since October?","clave":{"t":"igual"}}
+{"id":"Q-en-f29","lang":"en","libro":"S4a","o":{"c":"Water"},"q":"what day did I pay the water in January?","clave":{"t":"igual"}}
+{"id":"Q-en-f30","lang":"en","libro":"S1a","o":{"c":"Rent"},"q":"did they pay me for December?","clave":{"t":"igual"}}
+{"id":"Q-en-f31","lang":"en","libro":"S2a","o":{"c":"Rent"},"q":"did I pay for the guitar in November?","clave":{"t":"igual"}}
+{"id":"Q-en-f32","lang":"en","libro":"S3a","o":{"c":"Phone"},"q":"who paid the phone in October?","clave":{"t":"igual"}}
+{"id":"Q-en-f33","lang":"en","libro":"S1a","o":{"c":"Water"},"q":"did I pay the water with a card in January?","clave":{"t":"igual"}}
+{"id":"Q-en-f34","lang":"en","libro":"S2a","o":{"c":"Phone"},"q":"did I pay the phone late in December?","clave":{"t":"igual"}}
+{"id":"Q-en-f35","lang":"en","libro":"S3a","o":{"c":"Rent"},"q":"did I pay more for the rent in January than in December?","clave":{"t":"igual"}}
+{"id":"Q-en-f36","lang":"en","libro":"S4a","o":{"c":"Rent"},"q":"will I be able to pay the rent in March?","clave":{"t":"igual"}}
+{"id":"Q-en-f37","lang":"en","libro":"S2a","o":{"c":"Rent"},"q":"paid the rent in December","clave":{"t":"igual"}}
+{"id":"Q-en-f38","lang":"en","libro":"S3a","o":{"c":"Internet"},"q":"I already paid January's the internet, 500","clave":{"t":"igual"}}
+{"id":"Q-en-f39","lang":"en","libro":"S4a","o":{"c":"Water"},"q":"is this month's the water paid yet?","clave":{"t":"igual"}}
+{"id":"Q-en-f40","lang":"en","libro":"S1a","o":{"c":"Internet"},"q":"how much have I paid for the internet since October?","clave":{"t":"igual"}}
+{"id":"Q-en-f41","lang":"en","libro":"S3a","o":{"c":"Phone"},"q":"what day did I pay the phone in January?","clave":{"t":"igual"}}
+{"id":"Q-en-f42","lang":"en","libro":"S4a","o":{"c":"Rent"},"q":"did they pay me for December?","clave":{"t":"igual"}}
+{"id":"Q-en-f43","lang":"en","libro":"S1a","o":{"c":"Rent"},"q":"did I pay for the guitar in November?","clave":{"t":"igual"}}
+{"id":"Q-en-f44","lang":"en","libro":"S2a","o":{"c":"Phone"},"q":"who paid the phone in October?","clave":{"t":"igual"}}
+{"id":"Q-en-f45","lang":"en","libro":"S4a","o":{"c":"Water"},"q":"did I pay the water with a card in January?","clave":{"t":"igual"}}
+{"id":"Q-en-f46","lang":"en","libro":"S1a","o":{"c":"Water"},"q":"did I pay the water late in December?","clave":{"t":"igual"}}
+{"id":"Q-en-f47","lang":"en","libro":"S2a","o":{"c":"Rent"},"q":"did I pay more for the rent in January than in December?","clave":{"t":"igual"}}
+{"id":"Q-en-f48","lang":"en","libro":"S3a","o":{"c":"Rent"},"q":"will I be able to pay the rent in March?","clave":{"t":"igual"}}
