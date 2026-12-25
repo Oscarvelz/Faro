@@ -1,0 +1,3 @@
+import { test } from "node:test"; import assert from "node:assert/strict"; import { MontoHilo, total } from "./pieza.ts"; import { M } from "./material.ts";
+for (const [a, q1, q2, n] of M) test(`${q1} → ${q2}`, () => { const h = new MontoHilo(a, "2026-11-19"); h.anota(q1); const g = h.lee(q2); assert.equal(g ? total(g) : null, n); });
+test("una cifra sola la recuerda si otra pieza la leyó", () => { const h = new MontoHilo("es", "2026-11-19"); h.anota("¿puedo gastar 640?", "¿Puedo con un gasto de 640?"); assert.equal(total(h.lee("¿y la mitad?")!), 320); h.anota("¿cuánto gasté en mayo?", "¿Cuánto gasté en mayo?"); assert.equal(h.lee("¿y la mitad?"), null); });
