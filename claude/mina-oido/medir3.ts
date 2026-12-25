@@ -1,0 +1,23 @@
+/* TERCERA CORRIDA de las manos (examen/tercera.jsonl, sello A3) · la segunda versión y la tercera al lado de la grande y de la pregunta fija, con las dos cuentas del juez.
+ * FALTAN=lista.json | VOCES=voces.json medir3.ts → corrida/tercera.jsonl. CUENTA=segunda|tercera vuelve a contar una corrida guardada con el juez de la segunda cuenta (juez2.ts). */
+import { readFileSync, writeFileSync } from "node:fs"; import { decidir } from "@/lib/faro/oido/decidir.ts"; import { familiaDelBanco } from "@/lib/faro/oido/mapa.ts"; import { sinMuletillas } from "@/lib/faro/acuse.ts";
+import { Caja, plano } from "../asesor-libro-nuevo/correr.ts"; import { HOY, libroDe } from "./examen/libros.ts"; import { LIBROS2 } from "./examen/segunda.ts"; import { deGrande, juzga, neto } from "./juez.ts"; import { historia } from "./manos.ts"; import { corrige, dobles } from "./manos2.ts"; import { afina } from "./manos3.ts"; import { juzga2 } from "./juez2.ts"; import { mira } from "./puente.ts"; import { tajada } from "./tajadas.ts";
+const { FALTAN, VOCES } = process.env as any;
+if (FALTAN || VOCES) {
+  const F = readFileSync(new URL("examen/tercera.jsonl", import.meta.url), "utf8").trim().split("\n").map((l) => JSON.parse(l)); if (FALTAN) { writeFileSync(FALTAN, JSON.stringify([...new Set(F.map((f) => sinMuletillas(f.q.trim())))])); process.exit(0); }
+  const voces = JSON.parse(readFileSync(VOCES, "utf8")), Ls = new Map(LIBROS2.map((L) => { const B = libroDe(L); return [L.id, { B, m: mira(B), d: dobles(B) }]; })), hist = familiaDelBanco("historia")!, out: any[] = [];
+  for (const f of F) { const { B, m, d } = Ls.get(f.libro)!, di = (q: string) => { const c = new Caja(B, f.lang, HOY); c.turno(f.q); return plano(c.turno(q)); }, canon = (x: any) => (f.lang === "en" ? x.canonical.en : x.canonical.es)[0]; const v = voces[sinMuletillas(f.q.trim())]; if (!v) throw new Error("sin voz: " + f.q);
+    const D = decidir(v.map(([familia, p]: any) => ({ familia, p }))), cands: any[] = []; for (const x of D.familias) { const fam = familiaDelBanco(x.familia); if (fam && !cands.some((y) => y.fam === fam.id)) cands.push({ fam: fam.id, r: di(canon(fam)) }); }
+    const h = historia(f.q, f.lang, m, HOY), g = tajada("gastos", f.q, f.lang, m, HOY), S: any = { fija: { pregunta: canon(hist) }, historia2: corrige(h, d), historia3: afina(h, f.q, HOY, d, m), gastos2: corrige(g, d), gastos3: afina(g, f.q, HOY, d, m) }, o: any = { id: f.id, q: f.q, voz: v[0], grande: deGrande(f, { modo: D.modo === "NO ENTENDI" ? D.modo : !cands.length ? "SIN PUENTE" : D.modo, cands }) };
+    for (const s in S) { const r = S[s].pregunta ? di(S[s].pregunta) : null; o[s] = { p: S[s].pregunta, v: r?.v ?? S[s].por ?? S[s].calla, j: r ? juzga(f, r) : ["mudo", ""], j2: r ? juzga2(f, r) : ["mudo", ""] }; } out.push(o); }
+  writeFileSync(new URL("corrida/tercera.jsonl", import.meta.url), out.map((x) => JSON.stringify(x)).join("\n") + "\n");
+  cuentas("tercera");
+}
+export function cuentas(cual: string) {
+  const F = readFileSync(new URL(`examen/${cual}.jsonl`, import.meta.url), "utf8").trim().split("\n").map((l) => JSON.parse(l)), M = new Map(readFileSync(new URL(`corrida/${cual}.jsonl`, import.meta.url), "utf8").trim().split("\n").map((l) => JSON.parse(l)).map((x) => [x.id, x]));
+  const de = (f: any, s: string, dos: boolean) => { const x = M.get(f.id)[s]; return s === "grande" ? x[0] : !x.p ? "mudo" : (dos ? juzga2 : juzga)(f, { kind: "answer", v: x.v })[0]; }, sis = Object.keys(M.values().next().value).filter((k) => !["id", "q", "voz"].includes(k)), R: any = {};
+  const partes: [string, (f: any) => boolean][] = [["territorio", () => true], ["dentro", (f) => f.tipo === "dentro"], ["vecinas", (f) => f.tipo === "vecina"], ["dentro de gasto", (f) => f.tipo === "dentro" && ["gasto", "concepto", "categoria"].includes(f.clase)], ["dos cajones", (f) => !!f.doble]];
+  for (const [n, k] of partes) { const fs = F.filter(k); if (!fs.length) continue; R[n] = { filas: fs.length }; for (const s of sis) for (const dos of [false, true]) { const c: any = { bien: 0, falso: 0, "otra pregunta": 0, mudo: 0 }; for (const f of fs) c[de(f, s, dos)]++; R[n][s + (dos ? " (2.ª cuenta)" : "")] = { ...c, neto: neto(c) }; } }
+  writeFileSync(new URL(`corrida/${cual}-cuentas.json`, import.meta.url), JSON.stringify(R, null, 1)); for (const n in R) { console.log(`\n${cual} · ${n} · ${R[n].filas} filas`); for (const s in R[n]) if (s !== "filas") { const c = R[n][s]; console.log(`  ${s.padEnd(26)} bien ${c.bien} falso ${c.falso} otra ${c["otra pregunta"]} mudo ${c.mudo} neto ${c.neto}`); } }
+}
+if (process.env.CUENTA) cuentas(process.env.CUENTA);

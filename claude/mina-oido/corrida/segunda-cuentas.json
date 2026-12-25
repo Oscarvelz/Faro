@@ -1,0 +1,437 @@
+{
+ "territorio": {
+  "filas": 162,
+  "grande": {
+   "bien": 0,
+   "falso": 0,
+   "otra pregunta": 0,
+   "mudo": 162,
+   "neto": 0
+  },
+  "grande (2.ª cuenta)": {
+   "bien": 0,
+   "falso": 0,
+   "otra pregunta": 0,
+   "mudo": 162,
+   "neto": 0
+  },
+  "fija": {
+   "bien": 0,
+   "falso": 0,
+   "otra pregunta": 162,
+   "mudo": 0,
+   "neto": -162
+  },
+  "fija (2.ª cuenta)": {
+   "bien": 0,
+   "falso": 0,
+   "otra pregunta": 162,
+   "mudo": 0,
+   "neto": -162
+  },
+  "historia": {
+   "bien": 106,
+   "falso": 3,
+   "otra pregunta": 12,
+   "mudo": 41,
+   "neto": 85
+  },
+  "historia (2.ª cuenta)": {
+   "bien": 109,
+   "falso": 3,
+   "otra pregunta": 9,
+   "mudo": 41,
+   "neto": 91
+  },
+  "historia2": {
+   "bien": 111,
+   "falso": 0,
+   "otra pregunta": 6,
+   "mudo": 45,
+   "neto": 105
+  },
+  "historia2 (2.ª cuenta)": {
+   "bien": 114,
+   "falso": 0,
+   "otra pregunta": 3,
+   "mudo": 45,
+   "neto": 111
+  },
+  "gastos": {
+   "bien": 68,
+   "falso": 3,
+   "otra pregunta": 6,
+   "mudo": 85,
+   "neto": 53
+  },
+  "gastos (2.ª cuenta)": {
+   "bien": 71,
+   "falso": 3,
+   "otra pregunta": 3,
+   "mudo": 85,
+   "neto": 59
+  },
+  "gastos2": {
+   "bien": 67,
+   "falso": 0,
+   "otra pregunta": 6,
+   "mudo": 89,
+   "neto": 61
+  },
+  "gastos2 (2.ª cuenta)": {
+   "bien": 70,
+   "falso": 0,
+   "otra pregunta": 3,
+   "mudo": 89,
+   "neto": 67
+  }
+ },
+ "dentro": {
+  "filas": 125,
+  "grande": {
+   "bien": 0,
+   "falso": 0,
+   "otra pregunta": 0,
+   "mudo": 125,
+   "neto": 0
+  },
+  "grande (2.ª cuenta)": {
+   "bien": 0,
+   "falso": 0,
+   "otra pregunta": 0,
+   "mudo": 125,
+   "neto": 0
+  },
+  "fija": {
+   "bien": 0,
+   "falso": 0,
+   "otra pregunta": 125,
+   "mudo": 0,
+   "neto": -125
+  },
+  "fija (2.ª cuenta)": {
+   "bien": 0,
+   "falso": 0,
+   "otra pregunta": 125,
+   "mudo": 0,
+   "neto": -125
+  },
+  "historia": {
+   "bien": 106,
+   "falso": 3,
+   "otra pregunta": 9,
+   "mudo": 7,
+   "neto": 88
+  },
+  "historia (2.ª cuenta)": {
+   "bien": 109,
+   "falso": 3,
+   "otra pregunta": 6,
+   "mudo": 7,
+   "neto": 94
+  },
+  "historia2": {
+   "bien": 111,
+   "falso": 0,
+   "otra pregunta": 3,
+   "mudo": 11,
+   "neto": 108
+  },
+  "historia2 (2.ª cuenta)": {
+   "bien": 114,
+   "falso": 0,
+   "otra pregunta": 0,
+   "mudo": 11,
+   "neto": 114
+  },
+  "gastos": {
+   "bien": 68,
+   "falso": 3,
+   "otra pregunta": 3,
+   "mudo": 51,
+   "neto": 56
+  },
+  "gastos (2.ª cuenta)": {
+   "bien": 71,
+   "falso": 3,
+   "otra pregunta": 0,
+   "mudo": 51,
+   "neto": 62
+  },
+  "gastos2": {
+   "bien": 67,
+   "falso": 0,
+   "otra pregunta": 3,
+   "mudo": 55,
+   "neto": 64
+  },
+  "gastos2 (2.ª cuenta)": {
+   "bien": 70,
+   "falso": 0,
+   "otra pregunta": 0,
+   "mudo": 55,
+   "neto": 70
+  }
+ },
+ "vecinas": {
+  "filas": 37,
+  "grande": {
+   "bien": 0,
+   "falso": 0,
+   "otra pregunta": 0,
+   "mudo": 37,
+   "neto": 0
+  },
+  "grande (2.ª cuenta)": {
+   "bien": 0,
+   "falso": 0,
+   "otra pregunta": 0,
+   "mudo": 37,
+   "neto": 0
+  },
+  "fija": {
+   "bien": 0,
+   "falso": 0,
+   "otra pregunta": 37,
+   "mudo": 0,
+   "neto": -37
+  },
+  "fija (2.ª cuenta)": {
+   "bien": 0,
+   "falso": 0,
+   "otra pregunta": 37,
+   "mudo": 0,
+   "neto": -37
+  },
+  "historia": {
+   "bien": 0,
+   "falso": 0,
+   "otra pregunta": 3,
+   "mudo": 34,
+   "neto": -3
+  },
+  "historia (2.ª cuenta)": {
+   "bien": 0,
+   "falso": 0,
+   "otra pregunta": 3,
+   "mudo": 34,
+   "neto": -3
+  },
+  "historia2": {
+   "bien": 0,
+   "falso": 0,
+   "otra pregunta": 3,
+   "mudo": 34,
+   "neto": -3
+  },
+  "historia2 (2.ª cuenta)": {
+   "bien": 0,
+   "falso": 0,
+   "otra pregunta": 3,
+   "mudo": 34,
+   "neto": -3
+  },
+  "gastos": {
+   "bien": 0,
+   "falso": 0,
+   "otra pregunta": 3,
+   "mudo": 34,
+   "neto": -3
+  },
+  "gastos (2.ª cuenta)": {
+   "bien": 0,
+   "falso": 0,
+   "otra pregunta": 3,
+   "mudo": 34,
+   "neto": -3
+  },
+  "gastos2": {
+   "bien": 0,
+   "falso": 0,
+   "otra pregunta": 3,
+   "mudo": 34,
+   "neto": -3
+  },
+  "gastos2 (2.ª cuenta)": {
+   "bien": 0,
+   "falso": 0,
+   "otra pregunta": 3,
+   "mudo": 34,
+   "neto": -3
+  }
+ },
+ "dentro de gasto": {
+  "filas": 86,
+  "grande": {
+   "bien": 0,
+   "falso": 0,
+   "otra pregunta": 0,
+   "mudo": 86,
+   "neto": 0
+  },
+  "grande (2.ª cuenta)": {
+   "bien": 0,
+   "falso": 0,
+   "otra pregunta": 0,
+   "mudo": 86,
+   "neto": 0
+  },
+  "fija": {
+   "bien": 0,
+   "falso": 0,
+   "otra pregunta": 86,
+   "mudo": 0,
+   "neto": -86
+  },
+  "fija (2.ª cuenta)": {
+   "bien": 0,
+   "falso": 0,
+   "otra pregunta": 86,
+   "mudo": 0,
+   "neto": -86
+  },
+  "historia": {
+   "bien": 68,
+   "falso": 3,
+   "otra pregunta": 9,
+   "mudo": 6,
+   "neto": 50
+  },
+  "historia (2.ª cuenta)": {
+   "bien": 71,
+   "falso": 3,
+   "otra pregunta": 6,
+   "mudo": 6,
+   "neto": 56
+  },
+  "historia2": {
+   "bien": 73,
+   "falso": 0,
+   "otra pregunta": 3,
+   "mudo": 10,
+   "neto": 70
+  },
+  "historia2 (2.ª cuenta)": {
+   "bien": 76,
+   "falso": 0,
+   "otra pregunta": 0,
+   "mudo": 10,
+   "neto": 76
+  },
+  "gastos": {
+   "bien": 68,
+   "falso": 3,
+   "otra pregunta": 3,
+   "mudo": 12,
+   "neto": 56
+  },
+  "gastos (2.ª cuenta)": {
+   "bien": 71,
+   "falso": 3,
+   "otra pregunta": 0,
+   "mudo": 12,
+   "neto": 62
+  },
+  "gastos2": {
+   "bien": 67,
+   "falso": 0,
+   "otra pregunta": 3,
+   "mudo": 16,
+   "neto": 64
+  },
+  "gastos2 (2.ª cuenta)": {
+   "bien": 70,
+   "falso": 0,
+   "otra pregunta": 0,
+   "mudo": 16,
+   "neto": 70
+  }
+ },
+ "dos cajones": {
+  "filas": 5,
+  "grande": {
+   "bien": 0,
+   "falso": 0,
+   "otra pregunta": 0,
+   "mudo": 5,
+   "neto": 0
+  },
+  "grande (2.ª cuenta)": {
+   "bien": 0,
+   "falso": 0,
+   "otra pregunta": 0,
+   "mudo": 5,
+   "neto": 0
+  },
+  "fija": {
+   "bien": 0,
+   "falso": 0,
+   "otra pregunta": 5,
+   "mudo": 0,
+   "neto": -5
+  },
+  "fija (2.ª cuenta)": {
+   "bien": 0,
+   "falso": 0,
+   "otra pregunta": 5,
+   "mudo": 0,
+   "neto": -5
+  },
+  "historia": {
+   "bien": 1,
+   "falso": 3,
+   "otra pregunta": 0,
+   "mudo": 1,
+   "neto": -8
+  },
+  "historia (2.ª cuenta)": {
+   "bien": 1,
+   "falso": 3,
+   "otra pregunta": 0,
+   "mudo": 1,
+   "neto": -8
+  },
+  "historia2": {
+   "bien": 0,
+   "falso": 0,
+   "otra pregunta": 0,
+   "mudo": 5,
+   "neto": 0
+  },
+  "historia2 (2.ª cuenta)": {
+   "bien": 0,
+   "falso": 0,
+   "otra pregunta": 0,
+   "mudo": 5,
+   "neto": 0
+  },
+  "gastos": {
+   "bien": 1,
+   "falso": 3,
+   "otra pregunta": 0,
+   "mudo": 1,
+   "neto": -8
+  },
+  "gastos (2.ª cuenta)": {
+   "bien": 1,
+   "falso": 3,
+   "otra pregunta": 0,
+   "mudo": 1,
+   "neto": -8
+  },
+  "gastos2": {
+   "bien": 0,
+   "falso": 0,
+   "otra pregunta": 0,
+   "mudo": 5,
+   "neto": 0
+  },
+  "gastos2 (2.ª cuenta)": {
+   "bien": 0,
+   "falso": 0,
+   "otra pregunta": 0,
+   "mudo": 5,
+   "neto": 0
+  }
+ }
+}

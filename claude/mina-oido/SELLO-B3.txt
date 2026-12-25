@@ -1,0 +1,5 @@
+# Sello B3 · 2026-12-25T07:31:21Z · manos corregidas por segunda vez y pronóstico, antes de la tercera corrida
+9ce55c3888c97ec4edbde9d7b76fe64865f2b06d5a3a538b9fb84804f0472ce1  ./manos3.ts
+3e67c9000158b89c483763222e9ec166a4ad31ce11803a2b7b9479be10732441  ./juez2.ts
+cdefa3f62af44b807562331df51a2b0113f6cec02468872bbb36be492c1a8c12  ./medir3.ts
+f8a606d209c937809dc41b96037a8b3d8deee8e5be33fa08c2984eea8ad4691c  ./PRONOSTICO-3.md
