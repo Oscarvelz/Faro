@@ -123,6 +123,12 @@ class AsesorEmuTest {
         var vistos: List<String> = emptyList()
         var rojoFondo = -1
         while (System.currentTimeMillis() < limite) {
+            // El selector de tamaños se reafirma en cada vuelta: la vista
+            // anfitrión solo elige la composición grande si su tamaño
+            // vigente es el grande al llegar cada actualización.
+            instr.runOnMainSync {
+                hostView.updateAppWidgetSize(Bundle(), listOf(android.util.SizeF(340f, hDp.toFloat())))
+            }
             val frame = FrameLayout(appCtx)
             if (hostView.parent != null) (hostView.parent as android.view.ViewGroup).removeView(hostView)
             frame.addView(hostView, FrameLayout.LayoutParams(w, h))
