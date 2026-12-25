@@ -1,0 +1,9 @@
+# Sello B · 2026-12-25T21:19:58Z · pieza, junto, corredor y pronóstico, antes de correr el examen
+c8dae7e4b3567b3bb9f285bc0e09cbb07cd96f3cff64a26aebfbed1c510c567e  pieza.ts
+2688c971a23870038e2cae16c89fd2844cc7059ad939df323c46f813405fa20b  junto.ts
+fd79edcc549fce637879287b966289b710488bdf54f2c7d03aa63ed132b6b130  corre.ts
+be8afa6f1350213a4db78ffce76aa93c5a87d6ca24f16521a462a1000d85f911  vuelta-5.test.ts
+7859032fbe632732cd0e5c2aaeb7790de2063b657c0a3334d8a4373b865893fd  PRONOSTICO.md
+cf4336e61aa0fa116833d9d89f07558f6259debacb66ca1fca9e4092f883ca4f  ../vuelta-3/pieza.ts
+2fccc6dbc565d2ba00472e1c41f82dd472b1745f553a46ebb79dacabff8646da  ../vuelta-4/pieza.ts
+b606f0571e3ea9d03b926fb3883094e5b64198337e4f4a41c11ae71637578456  ../conjunto5/charla.ts
