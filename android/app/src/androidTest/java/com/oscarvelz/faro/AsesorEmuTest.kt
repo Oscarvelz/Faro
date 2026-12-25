@@ -90,14 +90,24 @@ class AsesorEmuTest {
         assertTrue("foto vacía: $nombre", out.length() > 3000)
     }
 
-    /** Espera a que la torre pinte algo que no sea el fondo, con dos lecturas estables. */
+    /** Los textos vivos en la jerarquía alojada, para juzgar y para diagnosticar. */
+    private fun textosDe(v: View, out: MutableList<String>) {
+        if (v is android.widget.TextView) out.add(v.text?.toString() ?: "")
+        if (v is android.view.ViewGroup) for (i in 0 until v.childCount) textosDe(v.getChildAt(i), out)
+    }
+
+    /**
+     * Espera a que la torre pinte DE VERDAD: la vista de error del sistema
+     * («Couldn't add widget.») también pinta píxeles y ya engañó a una
+     * sonda de píxeles. La prueba de la pintura es el nombre en la
+     * jerarquía; al agotar el tiempo, el fallo nombra lo que sí había.
+     */
     private fun esperaPintura(hostView: AppWidgetHostView, wDp: Int, hDp: Int) {
         val d = appCtx.resources.displayMetrics.density
         val w = Math.round(wDp * d)
         val h = Math.round(hDp * d)
-        var estable = 0
-        var ultimoHash = 0
         val limite = System.currentTimeMillis() + 45_000
+        var vistos: List<String> = emptyList()
         while (System.currentTimeMillis() < limite) {
             val frame = FrameLayout(appCtx)
             if (hostView.parent != null) (hostView.parent as android.view.ViewGroup).removeView(hostView)
@@ -107,28 +117,13 @@ class AsesorEmuTest {
                 View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY),
             )
             frame.layout(0, 0, w, h)
-            val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
-            frame.draw(Canvas(bmp))
-            var distintos = 0
-            var x = 8
-            while (x < w) {
-                var y = 8
-                while (y < h) {
-                    if (bmp.getPixel(x, y) != Color.TRANSPARENT) distintos++
-                    y += 16
-                }
-                x += 16
-            }
-            val hash = distintos * 31 + bmp.getPixel(w / 2, h / 3)
-            if (distintos > 40 && hash == ultimoHash) {
-                if (++estable >= 2) return
-            } else {
-                estable = 0
-            }
-            ultimoHash = hash
+            val textos = mutableListOf<String>()
+            textosDe(frame, textos)
+            vistos = textos
+            if (textos.any { it.contains("Asesor de Faro") }) return
             Thread.sleep(700)
         }
-        fail("la torre no pintó en 45 s")
+        fail("la torre no pintó su nombre en 45 s; textos vivos: $vistos")
     }
 
     @Test

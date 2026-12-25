@@ -41,6 +41,7 @@ jobs:
             mkdir -p emu-shots
             adb pull /sdcard/Android/data/com.oscarvelz.faro/files/shots emu-shots || true
             find emu-shots -type f || true
+            adb logcat -d > logcat.txt || true
             grep -q "OK (1 test)" emu-out.txt
       - name: Upload emu shots
         if: always()
@@ -50,4 +51,5 @@ jobs:
           path: |
             android/emu-shots/
             android/emu-out.txt
+            android/logcat.txt
           retention-days: 7
