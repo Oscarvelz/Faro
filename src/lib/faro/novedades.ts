@@ -50,6 +50,17 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1059",
+    date: "2026-12-24",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "El Asesor, sin preguntas a la mano", en: "The Advisor, with no questions at hand" },
+    points: {
+      es: ["Si todavía no tienes preguntas guardadas a la mano, ese rótulo ya no aparece: «Sugerencias» ocupa su sitio y la primera es «Qué puede hacer el asesor», sin signos de pregunta. Cuando guardes tu primera pregunta, «A la mano» vuelve como estaba."],
+      en: ["If you have no saved questions at hand yet, that heading no longer appears: \"Suggestions\" takes its place and the first one is \"What can the Advisor do\", with no question marks. When you save your first question, \"At hand\" returns as it was."],
+    },
+  },
+  {
     version: "1.3.1058",
     date: "2026-12-24",
     level: "menor",

@@ -1812,6 +1812,12 @@ export function AskBox() {
           preguntas, y las sugerencias del banco van debajo de ella.
           La fija del sistema va primera; después, las de la persona EN
           SU ORDEN. Un toque pregunta al instante. */}
+      {/* 1.3.1059 (Oscar, desde su teléfono): sin preguntas suyas a
+          la mano, el rótulo «A la mano» no se pinta — la sección se
+          defiende sola cuando haya preguntas — y la fija de la casa
+          baja a «Sugerencias» como primera (ver el bloque de abajo).
+          Con preguntas a la mano, este bloque queda como estaba. */}
+      {presets.length > 0 ? (
       <div className="ask-presets" data-anchor="ask-presets">
         <span className="ask-presets-label">{L("A la mano", "At hand")}</span>
         <div className="ask-chips">
@@ -1821,6 +1827,7 @@ export function AskBox() {
           ))}
         </div>
       </div>
+      ) : null}
       {/* LAS SUGERENCIAS DEL BANCO (1.3.376): solo en reposo, solo
           TRES, con su propio rótulo — como «A la mano» lleva el suyo —
           y DEBAJO de las preguntas de la persona. El trío rota en cada
@@ -1829,6 +1836,12 @@ export function AskBox() {
         <div className="ask-presets" data-anchor="ask-suggest">
           <span className="ask-presets-label">{L("Sugerencias", "Suggestions")}</span>
           <div className="ask-chips">
+            {/* 1.3.1059: sin preguntas a la mano, la fija va
+                primera aquí, sin signos (pregunta indirecta);
+                las sugerencias conservan los suyos. */}
+            {presets.length === 0 ? (
+              <button type="button" className="ask-chip is-house" data-anchor="ask-preset-fixed" onClick={showCaps}><Compass size={13} aria-hidden /> {houseQ.replace(/^¿/, "").replace(/\?$/, "")}</button>
+            ) : null}
             {suggestionTrio(chips, entry).map((c) => (
               <button key={c} type="button" className="ask-chip" data-anchor="ask-chip" onClick={() => { setText(c); ask(c); }}>{c}</button>
             ))}
