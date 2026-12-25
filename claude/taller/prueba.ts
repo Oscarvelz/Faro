@@ -1,0 +1,3 @@
+import { HOY, libroDe, TODOS } from "./libros.ts"; const B = new Map<string, any>();
+/** Pasa el material de construcción por las manos y dice cuántas salen como se pide. */
+export function prueba(M: [string, string, string | null][], manos: any, libros: any[] = TODOS, de: any = libroDe) { let m = 0; for (const [id, q, w] of M) { const l = libros.find((x) => x.id === id); let s = B.get(id); if (!s) B.set(id, (s = de(l))); const r = manos(q, l.lang, HOY, s); if (r.pregunta !== w) { m++; console.log(q, "→", r.pregunta ?? r.por, "| esperaba", w); } } console.log(`${M.length - m} de ${M.length}`); return m; }
