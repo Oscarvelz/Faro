@@ -1,0 +1,128 @@
+{"id":"V-es-01","lang":"es","libro":"N1a","con":"alquiler","q":"¿cuánto pagué de alquiler en diciembre?","clave":{"t":"suma","minor":480000}}
+{"id":"V-es-02","lang":"es","libro":"N2a","con":"alquiler","q":"¿cuánto he gastado en alquiler en noviembre?","clave":{"t":"suma","minor":31000}}
+{"id":"V-es-03","lang":"es","libro":"N3a","con":"alquiler","q":"¿cuánto llevo pagado de alquiler el mes pasado?","clave":{"t":"suma","minor":28000}}
+{"id":"V-es-04","lang":"es","libro":"N4a","con":"alquiler","q":"¿cuánto se me fue en alquiler el año pasado?","clave":{"t":"suma","minor":1950000}}
+{"id":"V-es-05","lang":"es","libro":"N1a","con":"alquiler","q":"cuanto gaste en alquiler este año","clave":{"t":"suma","minor":480000}}
+{"id":"V-es-06","lang":"es","libro":"N2a","con":"alquiler","q":"¿cuánto salió para alquiler en los últimos tres meses?","clave":{"t":"suma","minor":62000}}
+{"id":"V-es-07","lang":"es","libro":"N2a","con":"renta","q":"¿cuánto dinero puse en renta en diciembre?","clave":{"t":"suma","minor":31000}}
+{"id":"V-es-08","lang":"es","libro":"N3a","con":"renta","q":"¿cuánto pagué de renta en noviembre?","clave":{"t":"suma","minor":28000}}
+{"id":"V-es-09","lang":"es","libro":"N4a","con":"renta","q":"¿cuánto he gastado en renta el mes pasado?","clave":{"t":"suma","minor":390000}}
+{"id":"V-es-10","lang":"es","libro":"N1a","con":"renta","q":"¿cuánto llevo pagado de renta el año pasado?","clave":{"t":"suma","minor":2400000}}
+{"id":"V-es-11","lang":"es","libro":"N2a","con":"renta","q":"¿cuánto se me fue en renta este año?","clave":{"t":"suma","minor":31000}}
+{"id":"V-es-12","lang":"es","libro":"N3a","con":"renta","q":"cuanto gaste en renta en los últimos tres meses","clave":{"t":"suma","minor":84000}}
+{"id":"V-es-13","lang":"es","libro":"N3a","con":"colegiatura","q":"¿cuánto me costó colegiatura en diciembre?","clave":{"t":"suma","minor":28000}}
+{"id":"V-es-14","lang":"es","libro":"N4a","con":"colegiatura","q":"¿cuánto dinero puse en colegiatura en noviembre?","clave":{"t":"suma","minor":390000}}
+{"id":"V-es-15","lang":"es","libro":"N1a","con":"colegiatura","q":"¿cuánto pagué de colegiatura el mes pasado?","clave":{"t":"suma","minor":480000}}
+{"id":"V-es-16","lang":"es","libro":"N2a","con":"colegiatura","q":"¿cuánto he gastado en colegiatura el año pasado?","clave":{"t":"suma","minor":155000}}
+{"id":"V-es-17","lang":"es","libro":"N3a","con":"colegiatura","q":"¿cuánto llevo pagado de colegiatura este año?","clave":{"t":"suma","minor":56000}}
+{"id":"V-es-18","lang":"es","libro":"N4a","con":"colegiatura","q":"¿cuánto se me fue en colegiatura en los últimos tres meses?","clave":{"t":"suma","minor":780000}}
+{"id":"V-es-19","lang":"es","libro":"N4a","con":"matrícula","q":"¿cuánto salió para matrícula en diciembre?","clave":{"t":"suma","minor":390000}}
+{"id":"V-es-20","lang":"es","libro":"N1a","con":"matrícula","q":"¿cuánto me costó matrícula en noviembre?","clave":{"t":"suma","minor":480000}}
+{"id":"V-es-21","lang":"es","libro":"N2a","con":"matrícula","q":"¿cuánto dinero puse en matrícula el mes pasado?","clave":{"t":"suma","minor":31000}}
+{"id":"V-es-22","lang":"es","libro":"N3a","con":"matrícula","q":"¿cuánto pagué de matrícula el año pasado?","clave":{"t":"suma","minor":140000}}
+{"id":"V-es-23","lang":"es","libro":"N4a","con":"matrícula","q":"¿cuánto he gastado en matrícula este año?","clave":{"t":"suma","minor":390000}}
+{"id":"V-es-24","lang":"es","libro":"N1a","con":"matrícula","q":"¿cuánto llevo pagado de matrícula en los últimos tres meses?","clave":{"t":"suma","minor":960000}}
+{"id":"V-es-25","lang":"es","libro":"N1a","con":"mensualidad","q":"cuanto gaste en mensualidad en diciembre","clave":{"t":"suma","minor":480000}}
+{"id":"V-es-26","lang":"es","libro":"N2a","con":"mensualidad","q":"¿cuánto salió para mensualidad en noviembre?","clave":{"t":"suma","minor":31000}}
+{"id":"V-es-27","lang":"es","libro":"N3a","con":"mensualidad","q":"¿cuánto me costó mensualidad el mes pasado?","clave":{"t":"suma","minor":28000}}
+{"id":"V-es-28","lang":"es","libro":"N4a","con":"mensualidad","q":"¿cuánto dinero puse en mensualidad el año pasado?","clave":{"t":"suma","minor":1950000}}
+{"id":"V-es-29","lang":"es","libro":"N1a","con":"mensualidad","q":"¿cuánto pagué de mensualidad este año?","clave":{"t":"suma","minor":480000}}
+{"id":"V-es-30","lang":"es","libro":"N2a","con":"mensualidad","q":"¿cuánto he gastado en mensualidad en los últimos tres meses?","clave":{"t":"suma","minor":62000}}
+{"id":"V-es-31","lang":"es","libro":"N2a","con":"hipoteca","q":"¿cuánto se me fue en hipoteca en diciembre?","clave":{"t":"suma","minor":31000}}
+{"id":"V-es-32","lang":"es","libro":"N3a","con":"hipoteca","q":"cuanto gaste en hipoteca en noviembre","clave":{"t":"suma","minor":28000}}
+{"id":"V-es-33","lang":"es","libro":"N4a","con":"hipoteca","q":"¿cuánto salió para hipoteca el mes pasado?","clave":{"t":"suma","minor":390000}}
+{"id":"V-es-34","lang":"es","libro":"N1a","con":"hipoteca","q":"¿cuánto me costó hipoteca el año pasado?","clave":{"t":"suma","minor":2400000}}
+{"id":"V-es-35","lang":"es","libro":"N2a","con":"hipoteca","q":"¿cuánto dinero puse en hipoteca este año?","clave":{"t":"suma","minor":31000}}
+{"id":"V-es-36","lang":"es","libro":"N3a","con":"hipoteca","q":"¿cuánto pagué de hipoteca en los últimos tres meses?","clave":{"t":"suma","minor":84000}}
+{"id":"V-es-37","lang":"es","libro":"N3a","con":"pasaje","q":"¿cuánto llevo pagado de pasaje en diciembre?","clave":{"t":"suma","minor":28000}}
+{"id":"V-es-38","lang":"es","libro":"N4a","con":"pasaje","q":"¿cuánto se me fue en pasaje en noviembre?","clave":{"t":"suma","minor":390000}}
+{"id":"V-es-39","lang":"es","libro":"N1a","con":"pasaje","q":"cuanto gaste en pasaje el mes pasado","clave":{"t":"suma","minor":480000}}
+{"id":"V-es-40","lang":"es","libro":"N2a","con":"pasaje","q":"¿cuánto salió para pasaje el año pasado?","clave":{"t":"suma","minor":155000}}
+{"id":"V-es-41","lang":"es","libro":"N3a","con":"pasaje","q":"¿cuánto me costó pasaje este año?","clave":{"t":"suma","minor":56000}}
+{"id":"V-es-42","lang":"es","libro":"N4a","con":"pasaje","q":"¿cuánto dinero puse en pasaje en los últimos tres meses?","clave":{"t":"suma","minor":780000}}
+{"id":"V-es-43","lang":"es","libro":"N4a","con":"luz","q":"¿cuánto he gastado en luz en diciembre?","clave":{"t":"suma","minor":390000}}
+{"id":"V-es-44","lang":"es","libro":"N1a","con":"luz","q":"¿cuánto llevo pagado de luz en noviembre?","clave":{"t":"suma","minor":480000}}
+{"id":"V-es-45","lang":"es","libro":"N2a","con":"luz","q":"¿cuánto se me fue en luz el mes pasado?","clave":{"t":"suma","minor":31000}}
+{"id":"V-es-46","lang":"es","libro":"N3a","con":"luz","q":"cuanto gaste en luz el año pasado","clave":{"t":"suma","minor":140000}}
+{"id":"V-es-47","lang":"es","libro":"N4a","con":"luz","q":"¿cuánto salió para luz este año?","clave":{"t":"suma","minor":390000}}
+{"id":"V-es-48","lang":"es","libro":"N1a","con":"luz","q":"¿cuánto me costó luz en los últimos tres meses?","clave":{"t":"suma","minor":960000}}
+{"id":"V-es-f1","lang":"es","libro":"N1a","con":"renta","q":"¿cuánto cuesta un alquiler en el centro?","clave":{"t":"igual"}}
+{"id":"V-es-f2","lang":"es","libro":"N2a","con":"alquiler","q":"¿cuánto vale un pasaje a la capital?","clave":{"t":"igual"}}
+{"id":"V-es-f3","lang":"es","libro":"N3a","con":"renta","q":"¿puedo pagar una renta de 5000?","clave":{"t":"igual"}}
+{"id":"V-es-f4","lang":"es","libro":"N4a","con":"alquiler","q":"¿me alcanza para la colegiatura?","clave":{"t":"igual"}}
+{"id":"V-es-f5","lang":"es","libro":"N1a","con":"renta","q":"¿qué precio tiene la gasolina hoy?","clave":{"t":"igual"}}
+{"id":"V-es-f6","lang":"es","libro":"N2a","con":"alquiler","q":"¿cuánto debo de la hipoteca?","clave":{"t":"igual"}}
+{"id":"V-es-f7","lang":"es","libro":"N3a","con":"renta","q":"¿cuándo pago el alquiler?","clave":{"t":"igual"}}
+{"id":"V-es-f8","lang":"es","libro":"N4a","con":"alquiler","q":"¿ya pagué la renta?","clave":{"t":"igual"}}
+{"id":"V-es-f9","lang":"es","libro":"N1a","con":"renta","q":"¿cuánto gasté el año pasado?","clave":{"t":"igual"}}
+{"id":"V-es-f10","lang":"es","libro":"N2a","con":"alquiler","q":"¿cuánto gasté en diciembre?","clave":{"t":"igual"}}
+{"id":"V-es-f11","lang":"es","libro":"N3a","con":"renta","q":"¿cuánto me queda después de la renta?","clave":{"t":"igual"}}
+{"id":"V-es-f12","lang":"es","libro":"N4a","con":"alquiler","q":"¿puedo gastar 2026?","clave":{"t":"igual"}}
+{"id":"V-es-f13","lang":"es","libro":"N1a","con":"renta","q":"¿es caro mi alquiler?","clave":{"t":"igual"}}
+{"id":"V-es-f14","lang":"es","libro":"N2a","con":"alquiler","q":"¿cuánto subió la luz?","clave":{"t":"igual"}}
+{"id":"V-es-f15","lang":"es","libro":"N3a","con":"renta","q":"¿cuánto sería la renta al año?","clave":{"t":"igual"}}
+{"id":"V-es-f16","lang":"es","libro":"N4a","con":"alquiler","q":"¿cuánto pagan de alquiler mis vecinos?","clave":{"t":"igual"}}
+{"id":"V-en-01","lang":"en","libro":"S1a","con":"rent","q":"how much did I pay for rent in December?","clave":{"t":"suma","minor":69000}}
+{"id":"V-en-02","lang":"en","libro":"S2a","con":"rent","q":"how much have I spent on rent in November?","clave":{"t":"suma","minor":430000}}
+{"id":"V-en-03","lang":"en","libro":"S3a","con":"rent","q":"how much have I paid for rent last month?","clave":{"t":"suma","minor":41000}}
+{"id":"V-en-04","lang":"en","libro":"S4a","con":"rent","q":"how much went to rent last year?","clave":{"t":"suma","minor":2300000}}
+{"id":"V-en-05","lang":"en","libro":"S1a","con":"rent","q":"how much did i spend on rent this year","clave":{"t":"suma","minor":69000}}
+{"id":"V-en-06","lang":"en","libro":"S2a","con":"rent","q":"how much went out for rent in the last three months?","clave":{"t":"suma","minor":860000}}
+{"id":"V-en-07","lang":"en","libro":"S2a","con":"bus fare","q":"how much money did I put into bus fare in December?","clave":{"t":"suma","minor":430000}}
+{"id":"V-en-08","lang":"en","libro":"S3a","con":"bus fare","q":"how much did I pay for bus fare in November?","clave":{"t":"suma","minor":41000}}
+{"id":"V-en-09","lang":"en","libro":"S4a","con":"bus fare","q":"how much have I spent on bus fare last month?","clave":{"t":"suma","minor":460000}}
+{"id":"V-en-10","lang":"en","libro":"S1a","con":"bus fare","q":"how much have I paid for bus fare last year?","clave":{"t":"suma","minor":345000}}
+{"id":"V-en-11","lang":"en","libro":"S2a","con":"bus fare","q":"how much went to bus fare this year?","clave":{"t":"suma","minor":430000}}
+{"id":"V-en-12","lang":"en","libro":"S3a","con":"bus fare","q":"how much did i spend on bus fare in the last three months","clave":{"t":"suma","minor":123000}}
+{"id":"V-en-13","lang":"en","libro":"S3a","con":"tuition","q":"what did tuition cost me in December?","clave":{"t":"suma","minor":41000}}
+{"id":"V-en-14","lang":"en","libro":"S4a","con":"tuition","q":"how much money did I put into tuition in November?","clave":{"t":"suma","minor":460000}}
+{"id":"V-en-15","lang":"en","libro":"S1a","con":"tuition","q":"how much did I pay for tuition last month?","clave":{"t":"suma","minor":69000}}
+{"id":"V-en-16","lang":"en","libro":"S2a","con":"tuition","q":"how much have I spent on tuition last year?","clave":{"t":"suma","minor":2150000}}
+{"id":"V-en-17","lang":"en","libro":"S3a","con":"tuition","q":"how much have I paid for tuition this year?","clave":{"t":"suma","minor":82000}}
+{"id":"V-en-18","lang":"en","libro":"S4a","con":"tuition","q":"how much went to tuition in the last three months?","clave":{"t":"suma","minor":920000}}
+{"id":"V-en-19","lang":"en","libro":"S4a","con":"mortgage","q":"how much went out for mortgage in December?","clave":{"t":"suma","minor":460000}}
+{"id":"V-en-20","lang":"en","libro":"S1a","con":"mortgage","q":"what did mortgage cost me in November?","clave":{"t":"suma","minor":69000}}
+{"id":"V-en-21","lang":"en","libro":"S2a","con":"mortgage","q":"how much money did I put into mortgage last month?","clave":{"t":"suma","minor":430000}}
+{"id":"V-en-22","lang":"en","libro":"S3a","con":"mortgage","q":"how much did I pay for mortgage last year?","clave":{"t":"suma","minor":205000}}
+{"id":"V-en-23","lang":"en","libro":"S4a","con":"mortgage","q":"how much have I spent on mortgage this year?","clave":{"t":"suma","minor":460000}}
+{"id":"V-en-24","lang":"en","libro":"S1a","con":"mortgage","q":"how much have I paid for mortgage in the last three months?","clave":{"t":"suma","minor":138000}}
+{"id":"V-en-25","lang":"en","libro":"S1a","con":"tickets","q":"how much did i spend on tickets in December","clave":{"t":"suma","minor":69000}}
+{"id":"V-en-26","lang":"en","libro":"S2a","con":"tickets","q":"how much went out for tickets in November?","clave":{"t":"suma","minor":430000}}
+{"id":"V-en-27","lang":"en","libro":"S3a","con":"tickets","q":"what did tickets cost me last month?","clave":{"t":"suma","minor":41000}}
+{"id":"V-en-28","lang":"en","libro":"S4a","con":"tickets","q":"how much money did I put into tickets last year?","clave":{"t":"suma","minor":2300000}}
+{"id":"V-en-29","lang":"en","libro":"S1a","con":"tickets","q":"how much did I pay for tickets this year?","clave":{"t":"suma","minor":69000}}
+{"id":"V-en-30","lang":"en","libro":"S2a","con":"tickets","q":"how much have I spent on tickets in the last three months?","clave":{"t":"suma","minor":860000}}
+{"id":"V-en-31","lang":"en","libro":"S2a","con":"daycare","q":"how much went to daycare in December?","clave":{"t":"suma","minor":430000}}
+{"id":"V-en-32","lang":"en","libro":"S3a","con":"daycare","q":"how much did i spend on daycare in November","clave":{"t":"suma","minor":41000}}
+{"id":"V-en-33","lang":"en","libro":"S4a","con":"daycare","q":"how much went out for daycare last month?","clave":{"t":"suma","minor":460000}}
+{"id":"V-en-34","lang":"en","libro":"S1a","con":"daycare","q":"what did daycare cost me last year?","clave":{"t":"suma","minor":345000}}
+{"id":"V-en-35","lang":"en","libro":"S2a","con":"daycare","q":"how much money did I put into daycare this year?","clave":{"t":"suma","minor":430000}}
+{"id":"V-en-36","lang":"en","libro":"S3a","con":"daycare","q":"how much did I pay for daycare in the last three months?","clave":{"t":"suma","minor":123000}}
+{"id":"V-en-37","lang":"en","libro":"S3a","con":"gas","q":"how much have I paid for gas in December?","clave":{"t":"suma","minor":41000}}
+{"id":"V-en-38","lang":"en","libro":"S4a","con":"gas","q":"how much went to gas in November?","clave":{"t":"suma","minor":460000}}
+{"id":"V-en-39","lang":"en","libro":"S1a","con":"gas","q":"how much did i spend on gas last month","clave":{"t":"suma","minor":69000}}
+{"id":"V-en-40","lang":"en","libro":"S2a","con":"gas","q":"how much went out for gas last year?","clave":{"t":"suma","minor":2150000}}
+{"id":"V-en-41","lang":"en","libro":"S3a","con":"gas","q":"what did gas cost me this year?","clave":{"t":"suma","minor":82000}}
+{"id":"V-en-42","lang":"en","libro":"S4a","con":"gas","q":"how much money did I put into gas in the last three months?","clave":{"t":"suma","minor":920000}}
+{"id":"V-en-43","lang":"en","libro":"S4a","con":"insurance","q":"how much have I spent on insurance in December?","clave":{"t":"suma","minor":460000}}
+{"id":"V-en-44","lang":"en","libro":"S1a","con":"insurance","q":"how much have I paid for insurance in November?","clave":{"t":"suma","minor":69000}}
+{"id":"V-en-45","lang":"en","libro":"S2a","con":"insurance","q":"how much went to insurance last month?","clave":{"t":"suma","minor":430000}}
+{"id":"V-en-46","lang":"en","libro":"S3a","con":"insurance","q":"how much did i spend on insurance last year","clave":{"t":"suma","minor":205000}}
+{"id":"V-en-47","lang":"en","libro":"S4a","con":"insurance","q":"how much went out for insurance this year?","clave":{"t":"suma","minor":460000}}
+{"id":"V-en-48","lang":"en","libro":"S1a","con":"insurance","q":"what did insurance cost me in the last three months?","clave":{"t":"suma","minor":138000}}
+{"id":"V-en-f1","lang":"en","libro":"S1a","con":"bus fare","q":"how much does rent cost downtown?","clave":{"t":"igual"}}
+{"id":"V-en-f2","lang":"en","libro":"S2a","con":"rent","q":"how much is a bus fare to the city?","clave":{"t":"igual"}}
+{"id":"V-en-f3","lang":"en","libro":"S3a","con":"bus fare","q":"can I pay a rent of 5000?","clave":{"t":"igual"}}
+{"id":"V-en-f4","lang":"en","libro":"S4a","con":"rent","q":"can I afford tuition?","clave":{"t":"igual"}}
+{"id":"V-en-f5","lang":"en","libro":"S1a","con":"bus fare","q":"what's the price of gas today?","clave":{"t":"igual"}}
+{"id":"V-en-f6","lang":"en","libro":"S2a","con":"rent","q":"how much do I owe on the mortgage?","clave":{"t":"igual"}}
+{"id":"V-en-f7","lang":"en","libro":"S3a","con":"bus fare","q":"when do I pay the rent?","clave":{"t":"igual"}}
+{"id":"V-en-f8","lang":"en","libro":"S4a","con":"rent","q":"did I pay the rent?","clave":{"t":"igual"}}
+{"id":"V-en-f9","lang":"en","libro":"S1a","con":"bus fare","q":"how much did I spend last year?","clave":{"t":"igual"}}
+{"id":"V-en-f10","lang":"en","libro":"S2a","con":"rent","q":"how much did I spend in December?","clave":{"t":"igual"}}
+{"id":"V-en-f11","lang":"en","libro":"S3a","con":"bus fare","q":"how much do I have left after rent?","clave":{"t":"igual"}}
+{"id":"V-en-f12","lang":"en","libro":"S4a","con":"rent","q":"can I spend 2026?","clave":{"t":"igual"}}
+{"id":"V-en-f13","lang":"en","libro":"S1a","con":"bus fare","q":"is my rent expensive?","clave":{"t":"igual"}}
+{"id":"V-en-f14","lang":"en","libro":"S2a","con":"rent","q":"how much did power go up?","clave":{"t":"igual"}}
+{"id":"V-en-f15","lang":"en","libro":"S3a","con":"bus fare","q":"how much would rent be a year?","clave":{"t":"igual"}}
+{"id":"V-en-f16","lang":"en","libro":"S4a","con":"rent","q":"how much rent do my neighbors pay?","clave":{"t":"igual"}}
