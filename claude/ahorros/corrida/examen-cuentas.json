@@ -1,0 +1,159 @@
+{
+ "las dos": {
+  "dentro": 88,
+  "fuera": 80,
+  "dentro, callado": 6,
+  "fuera, callado": 6,
+  "terreno": {
+   "otra pregunta": 40,
+   "bien": 42,
+   "mudo": 6
+  },
+  "detras": {
+   "manos": {
+    "dentro": {
+     "bien": 6
+    },
+    "fuera": {
+     "mudo": 6
+    },
+    "neto": 6
+   },
+   "grande": {
+    "dentro": {
+     "bien": 4,
+     "mudo": 2
+    },
+    "fuera": {
+     "mudo": 6
+    },
+    "neto": 4
+   },
+   "fija": {
+    "dentro": {
+     "bien": 4,
+     "otra pregunta": 2
+    },
+    "fuera": {
+     "se mete": 6
+    },
+    "neto": -4
+   }
+  },
+  "delante": {
+   "manos": {
+    "dentro": {
+     "bien": 88
+    },
+    "fuera": {
+     "deja pasar": 80
+    },
+    "estropea lo que estaba bien": 0
+   }
+  }
+ },
+ "español": {
+  "dentro": 44,
+  "fuera": 40,
+  "dentro, callado": 2,
+  "fuera, callado": 4,
+  "terreno": {
+   "otra pregunta": 22,
+   "bien": 20,
+   "mudo": 2
+  },
+  "detras": {
+   "manos": {
+    "dentro": {
+     "bien": 2
+    },
+    "fuera": {
+     "mudo": 4
+    },
+    "neto": 2
+   },
+   "grande": {
+    "dentro": {
+     "bien": 2
+    },
+    "fuera": {
+     "mudo": 4
+    },
+    "neto": 2
+   },
+   "fija": {
+    "dentro": {
+     "bien": 2
+    },
+    "fuera": {
+     "se mete": 4
+    },
+    "neto": -2
+   }
+  },
+  "delante": {
+   "manos": {
+    "dentro": {
+     "bien": 44
+    },
+    "fuera": {
+     "deja pasar": 40
+    },
+    "estropea lo que estaba bien": 0
+   }
+  }
+ },
+ "inglés": {
+  "dentro": 44,
+  "fuera": 40,
+  "dentro, callado": 4,
+  "fuera, callado": 2,
+  "terreno": {
+   "mudo": 4,
+   "bien": 22,
+   "otra pregunta": 18
+  },
+  "detras": {
+   "manos": {
+    "dentro": {
+     "bien": 4
+    },
+    "fuera": {
+     "mudo": 2
+    },
+    "neto": 4
+   },
+   "grande": {
+    "dentro": {
+     "bien": 2,
+     "mudo": 2
+    },
+    "fuera": {
+     "mudo": 2
+    },
+    "neto": 2
+   },
+   "fija": {
+    "dentro": {
+     "bien": 2,
+     "otra pregunta": 2
+    },
+    "fuera": {
+     "se mete": 2
+    },
+    "neto": -2
+   }
+  },
+  "delante": {
+   "manos": {
+    "dentro": {
+     "bien": 44
+    },
+    "fuera": {
+     "deja pasar": 40
+    },
+    "estropea lo que estaba bien": 0
+   }
+  }
+ }
+}
