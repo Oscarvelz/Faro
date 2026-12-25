@@ -1,0 +1,10 @@
+d6a6bd7d925e686f124ff34ce0d5f1c9c4b4a6239432db5acb7237f3c3a1a634  oido/DISENO.md
+b01b2c175c6cbf10fe79379509e3e0fce9ee1107cfbb8576e9cecb4d30ec09bb  oido/oir.ts
+a8193ea0373d82364f01f09d4626c4cc131037819fdeaba29dcb5c65bbe68ce4  oido/con-oido.ts
+e45be68b818f2889851579cd0c5ee8f226216b0ea46decfebdade25f4d123199  oido/juez-oido.py
+6164850cad796a7e642a7ccc90e6b6a27a79690c3fb8cdf29da96866d385dd93  correr.ts
+54f1d9e4a0affdeb2323ea691f154af8b92e6914d3dc7f7b11376aa7a14639df  turnos.jsonl
+ad5eddb462ee7bad8098dde46d3f250db35faabc49c5b919d42cd4e7bb455fb6  claves.json
+d1bf3d40637bd55d21625f16ff1e6ba335e5ee8866824a997db1afeb6f00efcd  enmiendas.json
+1097f7e3a1b1e88674f41eda95b1918db3f2d41f91bb0f459cd0a8f9579f6f49  juez.py
+# 2026-12-25T05:38:06Z · sello 3: el oído; ni el libro ni el ×12 han oído nada
