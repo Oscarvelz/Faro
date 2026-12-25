@@ -3,7 +3,6 @@ package com.oscarvelz.faro
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
-import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import org.json.JSONObject
@@ -68,25 +67,22 @@ class AsesorEmuTest {
             .putExtra("archivo", archivo)
             .putExtra("corta", corta)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        // ActivityScenario, no startActivitySync: la ventana vive en el
-        // proceso de pruebas y startActivitySync solo lanza actividades
-        // del proceso bajo prueba.
-        val scenario = ActivityScenario.launch<HostActivity>(intent)
-        try {
-            val limite = System.currentTimeMillis() + 120_000
-            while (System.currentTimeMillis() < limite) {
-                val parte = File(dir, "$archivo.txt")
-                if (parte.exists()) {
-                    val texto = parte.readText()
-                    if (texto != "ok") fail("la ventana reporta: $texto")
-                    return
-                }
-                Thread.sleep(800)
+        // La ventana vive en el proceso de pruebas: se lanza como una
+        // actividad propia, sin sincronía de instrumentación (esa solo
+        // cruza al proceso bajo prueba). La ventana se cierra sola y el
+        // parte en disco es la señal.
+        testCtx.startActivity(intent)
+        val limite = System.currentTimeMillis() + 120_000
+        while (System.currentTimeMillis() < limite) {
+            val parte = File(dir, "$archivo.txt")
+            if (parte.exists()) {
+                val texto = parte.readText()
+                if (texto != "ok") fail("la ventana reporta: $texto")
+                return
             }
-            fail("la ventana no dejó parte en 120 s")
-        } finally {
-            runCatching { scenario.close() }
+            Thread.sleep(800)
         }
+        fail("la ventana no dejó parte en 120 s")
     }
 
     private fun prepara() {
