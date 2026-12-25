@@ -1,0 +1,28 @@
+turno 1 · en · hilo            {"igual":62,"sin control":2}
+turno 1 · en · motor           {"distinta":12,"igual":48,"sin control":2,"mudo":2}
+turno 1 · en · siempre         {"igual":62,"sin control":2}
+turno 1 · es · hilo            {"igual":62,"sin control":2}
+turno 1 · es · motor           {"distinta":9,"igual":52,"sin control":2,"mudo":1}
+turno 1 · es · siempre         {"igual":62,"sin control":2}
+turno 2 · en · hilo            {"igual":37,"distinta":19,"sin control":4,"mudo":4}
+turno 2 · en · motor           {"distinta":19,"igual":29,"mudo":12,"sin control":4}
+turno 2 · en · siempre         {"igual":36,"distinta":20,"sin control":4,"mudo":4}
+turno 2 · es · hilo            {"igual":30,"distinta":26,"mudo":8}
+turno 2 · es · motor           {"distinta":35,"igual":26,"mudo":3}
+turno 2 · es · siempre         {"igual":28,"distinta":28,"mudo":8}
+turno 3 · en · hilo            {"igual":60,"distinta":2,"sin control":2}
+turno 3 · en · motor           {"igual":50,"distinta":10,"sin control":2,"mudo":2}
+turno 3 · en · siempre         {"igual":60,"distinta":2,"sin control":2}
+turno 3 · es · hilo            {"igual":60,"distinta":2,"sin control":2}
+turno 3 · es · motor           {"igual":51,"distinta":10,"sin control":2,"mudo":1}
+turno 3 · es · siempre         {"igual":61,"distinta":1,"sin control":2}
+es motor    {'bien': 894, 'falso': 138, 'hueco': 16, 'mudo': 166, 'otra pregunta': 249, 'pregunta de vuelta': 37}
+en motor    {'bien': 402, 'falso': 94, 'hueco': 8, 'mudo': 92, 'otra pregunta': 121, 'pregunta de vuelta': 35}
+es siempre  {'bien': 929, 'falso': 90, 'hueco': 16, 'mudo': 166, 'otra pregunta': 266, 'pregunta de vuelta': 33}
+en siempre  {'bien': 424, 'falso': 62, 'hueco': 8, 'mudo': 90, 'otra pregunta': 128, 'pregunta de vuelta': 40}
+es hilo     {'bien': 885, 'falso': 138, 'hueco': 16, 'mudo': 166, 'otra pregunta': 255, 'pregunta de vuelta': 40}
+en hilo     {'bien': 396, 'falso': 94, 'hueco': 8, 'mudo': 90, 'otra pregunta': 121, 'pregunta de vuelta': 43}
+es siempre  pierde 75 buenas, gana 110; falsas nuevas 0
+en siempre  pierde 34 buenas, gana 56; falsas nuevas 0
+es hilo     pierde 9 buenas, gana 0; falsas nuevas 0
+en hilo     pierde 6 buenas, gana 0; falsas nuevas 0
