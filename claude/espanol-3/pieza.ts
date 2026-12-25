@@ -1,0 +1,11 @@
+/* LA PIEZA · bocas3: `bocas2` (../espanol-2/pieza.ts), sin tocarla, con frenos delante. No aprende ninguna frase: solo calla más. */
+import { bocas2 } from "../espanol-2/pieza.ts"; import { lee, llana } from "../espanol-2/manos.ts"; import { periodo } from "../espanol/manos.ts"; import type { Toma } from "../segundos/fila.ts"; const N = "c?\\$?\\d[\\d.]*";
+/** Por qué calla, o null. `r`: lo que leyó bocas2. */
+export function freno(q: string, r: { q: string; de: string }): string | null { const s = llana(q), h = (x: string) => new RegExp(x).test(s);
+  if (h(`${N} con ${N}`)) return "un monto dictado que se puede leer de dos maneras"; if (h(`${N} o (?:mejor |hasta |quiza )?${N}`)) return "dos montos a elegir";
+  if (h("\\b(?:mitad|doble|triple|cuart[oa]s?(?: parte)?|tercera parte|tercio|quinta parte|diez por ciento|por ciento|porcentaje) de(?:l)? ") && /^(?:factibilidad|hipotetico|rojo|libre|reparto)$/.test(r.de)) return "una parte de un monto";
+  if (h("^(?:y )?(?:que|en que|cuales|que cosas?) .*\\b(?:compr\\w+|gast\\w+|hac\\w+)\\b") && h(N) && /^(?:factibilidad|hipotetico|rojo|libre)$/.test(r.de)) return "pregunta qué, no si alcanza";
+  const f = s.match(/\b(?:para|hasta) el (?:dia )?(\d{1,2})\b(?! ?(?:cordobas|dolares|pesos))/); if (f && new RegExp(`(?<!\\d)${f[1]}(?!\\d)`).test(r.q) && !new RegExp(`\\b(?:el|día) (?:día )?${f[1]}\\b`).test(r.q)) return "un día leído como dinero";
+  if (h(`\\bpor pagar de(?: l[oa]s?)? ${N}`)) return "lo que falta de un monto"; if (h("(?:\\bo no|\\bverdad(?: que si)?|\\bcierto|\\bo me equivoco|\\bno es asi)$") && !h("\\b(?:puedo|alcanza|aguanta|cabe)\\b")) return "afirma y pide que le confirmen";
+  if (r.de === "estacionalidad") { const p = periodo(s).per.trim(), z = p || (s.match(/\bano antepasado\b|\bhace (?:\d+|un|dos|tres) (?:anos?|meses)\b|\bdel? ano\b/)?.[0] ?? ""), l = r.q.normalize("NFD").replace(/\p{Mn}/gu, "").toLowerCase(); if (z && !l.includes(z.normalize("NFD").replace(/\p{Mn}/gu, "").replace(/^(?:en|de|del|entre) /, ""))) return "perdería el periodo"; } return null; }
+export function bocas3(q: string, h: string, l: any, dice: (q: string) => any): Toma { const r = lee(q, h, l); if (!r || freno(q, r)) return null; const t = bocas2(q, h, l, dice); return t ? { ...t, de: t.de.replace(/^bocas2/, "bocas3") } : null; }
