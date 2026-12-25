@@ -350,7 +350,7 @@ export default function WidgetHost() {
     const drain = () => {
       if (sealedOn() || sampleOn()) return;
       try {
-        const { ok, bad } = parseAsesorEntries(n.peekAsesorEntries() ?? "", lang);
+        const { ok, bad } = parseAsesorEntries(n.peekAsesorEntries?.() ?? "", lang);
         if (ok.length) {
           commit((s) => ingestAsesor(s, ok, lang), lang === "en" ? "Widget entry" : "Asiento del widget");
           n.ackAsesorEntries?.(JSON.stringify(ok.map((e) => e.id)));

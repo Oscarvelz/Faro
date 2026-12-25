@@ -152,6 +152,11 @@ class AsesorEmuTest {
                 .putExtra(IconoActivity.EXTRA_NOMBRE, "Netflix")
             appCtx.startActivity(intent)
             val act = actividadViva("IconoActivity")
+            // La foto espera a que la hoja se asiente: en la primera
+            // corrida el lanzador del emulador se cruzó con su diálogo
+            // de «no responde» sobre la hoja recién abierta.
+            enLaActividad(act) { }
+            Thread.sleep(1500)
             fotoPantalla("asesor-icono-night")
             // La celda de la Música: la vista cuyo texto es «Música» vive
             // dentro de la celda que se toca.
