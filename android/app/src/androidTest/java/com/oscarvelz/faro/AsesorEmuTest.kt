@@ -163,40 +163,36 @@ class AsesorEmuTest {
         bmp.recycle()
     }
 
-    /** Todas las raíces visibles: la ventana «activa» de accesibilidad se
-     *  queda a veces con la tarea anterior; las tarjetas del shell viven
-     *  en su propia tarea y hay que buscarlas entre todas las ventanas. */
-    private fun raices(): List<android.view.accessibility.AccessibilityNodeInfo> =
-        instr.uiAutomation.windows.mapNotNull { it.root }
-
-    private fun esperaNodos(clase: String, segundos: Int = 30): List<android.view.accessibility.AccessibilityNodeInfo> {
+    /** La actividad viva, por el monitor del propio proceso: el árbol de
+     *  accesibilidad no veía las tarjetas del shell (viven en su tarea y
+     *  la ventana activa de accesibilidad no las entrega), así que las
+     *  manos son las vistas reales de la actividad reanudada. */
+    private fun actividadViva(simple: String, segundos: Int = 30): android.app.Activity {
         val limite = System.currentTimeMillis() + segundos * 1000L
         while (System.currentTimeMillis() < limite) {
-            val out = mutableListOf<android.view.accessibility.AccessibilityNodeInfo>()
-            fun camina(n: android.view.accessibility.AccessibilityNodeInfo) {
-                if (n.className?.toString()?.contains(clase) == true) out.add(n)
-                for (i in 0 until n.childCount) n.getChild(i)?.let { camina(it) }
-            }
-            raices().forEach { camina(it) }
-            if (out.isNotEmpty()) return out
-            Thread.sleep(600)
+            val acts = androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry.getInstance()
+                .getActivitiesInStage(androidx.test.runner.lifecycle.Stage.RESUMED)
+            val a = acts.firstOrNull { it.javaClass.simpleName == simple }
+            if (a != null) return a
+            Thread.sleep(500)
         }
-        fail("no apareció ningún nodo $clase")
-        return emptyList()
+        fail("no se reanudó la actividad $simple")
+        throw IllegalStateException("sin actividad")
     }
 
-    private fun nodoConTexto(texto: String, segundos: Int = 30): android.view.accessibility.AccessibilityNodeInfo {
-        val limite = System.currentTimeMillis() + segundos * 1000L
-        while (System.currentTimeMillis() < limite) {
-            for (raiz in raices()) {
-                val n = raiz.findAccessibilityNodeInfosByText(texto)
-                    .firstOrNull { it.text?.toString() == texto }
-                if (n != null) return n
-            }
-            Thread.sleep(600)
+    private fun vistas(raiz: android.view.View): List<android.view.View> {
+        val out = mutableListOf<android.view.View>()
+        fun camina(v: android.view.View) {
+            out.add(v)
+            if (v is android.view.ViewGroup) for (i in 0 until v.childCount) camina(v.getChildAt(i))
         }
-        fail("no apareció el texto «$texto»")
-        throw IllegalStateException("sin nodo")
+        camina(raiz)
+        return out
+    }
+
+    private fun enLaActividad(a: android.app.Activity, bloque: () -> Unit) {
+        a.runOnUiThread(bloque)
+        instr.waitForIdleSync()
     }
 
     private fun lanzaActividad(clase: String) {
@@ -211,24 +207,18 @@ class AsesorEmuTest {
         prepara()
         try {
             lanzaActividad("com.oscarvelz.faro.AsentarActivity")
+            val act = actividadViva("AsentarActivity")
             // El primer campo de texto es el monto (la fila de arriba).
-            val campos = esperaNodos("EditText")
-            val args = android.os.Bundle().apply {
-                putCharSequence(
-                    android.view.accessibility.AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE,
-                    "32.50")
-            }
-            org.junit.Assert.assertTrue(
-                campos[0].performAction(android.view.accessibility.AccessibilityNodeInfo.ACTION_SET_TEXT, args))
+            val campos = vistas(act.window.decorView).filterIsInstance<android.widget.EditText>()
+            org.junit.Assert.assertTrue(campos.isNotEmpty())
+            enLaActividad(act) { campos[0].setText("32.50") }
             shell("input keyevent 4") // el teclado se pliega; la tarjeta queda
             Thread.sleep(700)
             fotoPantalla("asesor-forma-night")
-            nodoConTexto("Asentar").let { n ->
-                var nodo: android.view.accessibility.AccessibilityNodeInfo? = n
-                while (nodo != null && !nodo.isClickable) nodo = nodo.parent
-                org.junit.Assert.assertNotNull(nodo)
-                org.junit.Assert.assertTrue(nodo!!.performAction(android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK))
-            }
+            val boton = vistas(act.window.decorView).filterIsInstance<android.widget.Button>()
+                .firstOrNull { it.text?.toString() == "Asentar" }
+            org.junit.Assert.assertNotNull("la puerta Asentar no está", boton)
+            enLaActividad(act) { boton!!.performClick() }
             // La tarjeta se cierra y el asiento queda en la cola, entero.
             val limite = System.currentTimeMillis() + 30_000
             var entradas = AsesorCola.entradas(appCtx)
@@ -274,9 +264,12 @@ class AsesorEmuTest {
             org.junit.Assert.assertTrue("la luciérnaga no se pintó en la puerta", hallada)
             // La nota: su título, su fila y su puerta, y su foto.
             lanzaActividad("com.oscarvelz.faro.PendientesActivity")
-            nodoConTexto("POR CAER EN TU LIBRO")
-            nodoConTexto("Comida fuera")
-            nodoConTexto("Abrir Faro")
+            val nota = actividadViva("PendientesActivity")
+            val textos = vistas(nota.window.decorView).filterIsInstance<android.widget.TextView>()
+                .map { it.text?.toString() ?: "" }
+            org.junit.Assert.assertTrue("la nota no trae su título: $textos", "POR CAER EN TU LIBRO" in textos)
+            org.junit.Assert.assertTrue("la nota no trae la fila: $textos", "Comida fuera" in textos)
+            org.junit.Assert.assertTrue("la nota no trae su puerta: $textos", "Abrir Faro" in textos)
             fotoPantalla("asesor-nota-night")
             shell("input keyevent 4")
         } finally {
