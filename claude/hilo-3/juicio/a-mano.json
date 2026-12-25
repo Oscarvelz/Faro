@@ -1,0 +1,277 @@
+[
+ {
+  "q": "entera",
+  "t": "entera",
+  "ctl": {
+   "kind": "answer",
+   "v": "En diciembre de 2026 gastaste $90 en Café (3 gastos)."
+  },
+  "antes": {
+   "kind": "answer",
+   "v": "En enero de 2027 gastaste $58 en Café (2 gastos)."
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Siguiendo tu pregunta — en diciembre de 2026 gastaste $90 en Café — de 3 líneas."
+  },
+  "mano": "igual"
+ },
+ {
+  "q": "entera",
+  "t": "entera",
+  "ctl": {
+   "kind": "answer",
+   "v": "En diciembre de 2026 gastaste $90 en Café (3 gastos)."
+  },
+  "antes": {
+   "kind": "answer",
+   "v": "En enero de 2027 gastaste $58 en Café (2 gastos)."
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En enero de 2027 gastaste $58 en Café (2 gastos)."
+  },
+  "mano": "distinta"
+ },
+ {
+  "q": "entera",
+  "t": "entera",
+  "ctl": {
+   "kind": "answer",
+   "v": "En diciembre de 2026 gastaste $90 en Café (3 gastos)."
+  },
+  "antes": {
+   "kind": "answer",
+   "v": "En enero de 2027 gastaste $58 en Café (2 gastos)."
+  },
+  "r": {
+   "kind": "unknown"
+  },
+  "mano": "mudo"
+ },
+ {
+  "q": "entera",
+  "t": "entera",
+  "ctl": {
+   "kind": "answer",
+   "v": "En enero de 2027 gastaste $58 en Café (2 gastos)."
+  },
+  "antes": {
+   "kind": "answer",
+   "v": "En enero de 2027 gastaste $58 en Café (2 gastos)."
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En enero de 2027 gastaste $58 en Café (2 gastos)."
+  },
+  "mano": "no distingue"
+ },
+ {
+  "q": "entera",
+  "t": "entera",
+  "ctl": {
+   "kind": "unknown"
+  },
+  "antes": {
+   "kind": "answer",
+   "v": "En enero de 2027 gastaste $58 en Café (2 gastos)."
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En enero de 2027 gastaste $58 en Café (2 gastos)."
+  },
+  "mano": "sin control"
+ },
+ {
+  "q": "entera",
+  "t": "entera",
+  "ctl": {
+   "kind": "answer",
+   "v": "Not yet: \"Water\" is still to pay — $29, due May 2."
+  },
+  "antes": {
+   "kind": "answer",
+   "v": "Yes: \"Rent\" was paid on May 1, $29."
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Yes: \"Water\" was paid, $29."
+  },
+  "mano": "distinta"
+ },
+ {
+  "q": "entera",
+  "t": "entera",
+  "ctl": {
+   "kind": "answer",
+   "v": "Sí, puedes con ese gasto."
+  },
+  "antes": {
+   "kind": "answer",
+   "v": "No, no te alcanza."
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Sí, puedes con ese gasto. Te quedan $4."
+  },
+  "mano": "distinta"
+ },
+ {
+  "q": "entera",
+  "t": "entera",
+  "ctl": {
+   "kind": "answer",
+   "v": "Gastaste en Café 3 veces en enero."
+  },
+  "antes": {
+   "kind": "answer",
+   "v": "Gastaste en Taxi 1 vez en enero."
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Gastaste en Café 3 veces."
+  },
+  "mano": "igual"
+ },
+ {
+  "q": "=",
+  "t": "=",
+  "ctl": {
+   "kind": "unknown"
+  },
+  "r": {
+   "kind": "unknown"
+  },
+  "mano": "igual"
+ },
+ {
+  "q": "=",
+  "t": "=",
+  "ctl": {
+   "kind": "unknown"
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En enero de 2027 gastaste $58 en Café (2 gastos)."
+  },
+  "mano": "distinta"
+ },
+ {
+  "q": "mas",
+  "t": "mas",
+  "a": {
+   "kind": "answer",
+   "v": "En enero de 2027 gastaste $58 en Café (2 gastos)."
+  },
+  "b": {
+   "kind": "answer",
+   "v": "En diciembre de 2026 gastaste $90 en Café (3 gastos)."
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Fue más en diciembre: $90, contra $58."
+  },
+  "mano": "igual"
+ },
+ {
+  "q": "mas",
+  "t": "mas",
+  "a": {
+   "kind": "answer",
+   "v": "En enero de 2027 gastaste $58 en Café (2 gastos)."
+  },
+  "b": {
+   "kind": "answer",
+   "v": "En diciembre de 2026 gastaste $90 en Café (3 gastos)."
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Fue más en enero: $58, contra $90."
+  },
+  "mano": "distinta"
+ },
+ {
+  "q": "dif",
+  "t": "dif",
+  "a": {
+   "kind": "answer",
+   "v": "En enero de 2027 gastaste $58 en Café (2 gastos)."
+  },
+  "b": {
+   "kind": "answer",
+   "v": "En diciembre de 2026 gastaste $90 en Café (3 gastos)."
+  },
+  "r": {
+   "kind": "answer",
+   "v": "La diferencia es $32: $90 menos $58."
+  },
+  "mano": "igual"
+ },
+ {
+  "q": "suma",
+  "t": "suma",
+  "a": {
+   "kind": "answer",
+   "v": "En enero de 2027 gastaste $58 en Café (2 gastos)."
+  },
+  "b": {
+   "kind": "answer",
+   "v": "En diciembre de 2026 gastaste $90 en Café (3 gastos)."
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Juntos suman $148."
+  },
+  "mano": "igual"
+ },
+ {
+  "q": "suma",
+  "t": "suma",
+  "a": {
+   "kind": "answer",
+   "v": "En enero de 2027 gastaste $58 en Café (2 gastos)."
+  },
+  "b": {
+   "kind": "answer",
+   "v": "En diciembre de 2026 gastaste $90 en Café (3 gastos)."
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En diciembre de 2026 gastaste $90 en Café (3 gastos)."
+  },
+  "mano": "distinta"
+ },
+ {
+  "q": "dif",
+  "t": "dif",
+  "a": {
+   "kind": "answer",
+   "v": "En enero de 2027 gastaste $58 en Café (2 gastos)."
+  },
+  "b": {
+   "kind": "answer",
+   "v": "En enero de 2027 gastaste $58 en Café (2 gastos)."
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En enero de 2027 gastaste $58 en Café (2 gastos)."
+  },
+  "mano": "no distingue"
+ },
+ {
+  "q": "suma",
+  "t": "suma",
+  "a": {
+   "kind": "answer",
+   "v": "En enero de 2027 gastaste $58 en Café (2 gastos)."
+  },
+  "b": {
+   "kind": "answer",
+   "v": "En diciembre de 2026 gastaste $90 en Café (3 gastos)."
+  },
+  "r": {
+   "kind": "unknown"
+  },
+  "mano": "mudo"
+ }
+]
