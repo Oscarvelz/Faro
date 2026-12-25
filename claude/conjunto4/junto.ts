@@ -1,0 +1,3 @@
+/* TODO LO PROPUESTO, JUNTO, segunda: `../conjunto3/junto.ts`, sin tocarlo, con la cuenta (`../monto-4`) delante y el veto de los dictados (`../dictado`) delante de las dos. Devuelve quién habla; null es el motor solo. */
+import { junto } from "../conjunto3/junto.ts"; import { veta } from "../dictado/pieza.ts"; import { monto4 } from "../monto-4/pieza.ts"; import type { Toma } from "../segundos/fila.ts"; type A = "es" | "en";
+export function junto4(q: string, a: A, h: string, l: any, dice: (q: string) => any): Toma { const m = monto4(q, a, h, dice); if (m) return { de: m.de, respuesta: m.respuesta }; if (veta(q, a, dice)) return null; return junto(q, a, h, l, dice).toma; }

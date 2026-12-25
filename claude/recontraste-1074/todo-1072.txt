@@ -1,0 +1,12 @@
+# motor 1.3.1074 contra 1.3.1071
+1.3.1074: 11528 filas, 0 distintas de la 1.3.1070
+1565abc61e0dbb1dc3a29a81fb016c5de4d7e9c201e22f61b3cd4fcc0075e84e especimenes 64 igual
+9e91619b028638e7af140c168190988892f6e4a2a2430f3ea7eab58a25ca0df9 ley-ocho 23 igual
+a0e1efd66e728b93664017306511f2726a985dd64b776139ca49b8ed0e40f215 metas-6/examen 288 igual
+824145d368dd8a5767e3f7fc632d89535fa17b2f0053658d476a50be782b4a60 metas-6/ajenas 488 igual
+f0bd3d9653fd5fdac7f201c8cd6f20a3f0dba6cc3c05f166146f05fdae16ae62 veto-historia-2/examen 144 igual
+e9814ac4b03b0ed6e369dd32ad4fbb4036f650b7703c4197bea388e10f7668b2 oido-chico-2/oido-chico-2 528 igual
+3ed415c9b101b69833d195dbb361136f9a98670d092757848667b57579a9ee54 oido-chico-2/candidatas-2 360 igual
+64c0c3df0ff2ae574f982803c1d05c710ba5c8e2abe5e571c50b7307ce4f01a8 oido-chico-2/veto-historia-2 144 igual
+005d9380b6570e1949af2923bffedfde9e5dcdaded248f354d7577ff4b35139b oido-chico-2/oido-chico 272 igual
+8aa45c50cfe5c4a394b8dbf76626ee4c67093a30e8d8fda34f744b59c917f2ef oido-chico-2/ajenas 327 igual

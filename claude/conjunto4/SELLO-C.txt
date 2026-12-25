@@ -1,0 +1,8 @@
+# Sello C · 2026-12-25T19:41:17Z · la carpeta entera al entregar
+1de00775ed9e47c8ffa3f97e5dbb7feffc2d7ab3422d1e9e45ff2f4c41b3aa46  ./LEEME.md
+b91446aa8369767e6f874f43df9902707ed1ef0caf44a060a45a3a6000cf74bc  ./charla.ts
+e19ad75b0e9d0e9fe53ed9ae888150e323dcb00d23acc2636d13a236fa80a148  ./conjunto4.test.ts
+bb9fcca5b2db0446fd0c204079da5398cb5d2f86560daa873f34e4beeabafcbc  ./corre.ts
+8556b34aa5a31c2f216462ce0d0a45ff1a3d2e2e0241b00618990be4f708c069  ./junto.ts
+8f13aaf7165b15f636ed3df421519e4722c217a65979bd84e067d790a3717fdb  ./salida-1.3.1074-charla.txt
+bc00559199c883a9c410b8f83781314b04289e8a21f0cb76bf3f4d28fe7adb4a  ./salida-1.3.1074-filas.txt

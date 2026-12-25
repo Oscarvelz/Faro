@@ -1,0 +1,23 @@
+ ~ mina-factibilidad | do I have enough for three shirts at $2400? | unknown → 3 times $2,400 is $7,200. No, with what's recorded you can't take that expense on. Your left today is $1,869; what's scheduled thi
+ ~ mina-factibilidad | do I have enough for three shirts at C$32,050? | unknown → 3 times C$32,050 is C$96,150. No, with what's recorded you can't take that expense on. Your left today is C$14,617; what's schedul
+ ~ mina-factibilidad | do I have enough for three shirts at $240? | unknown → 3 times $240 is $720. No, with what's recorded you can't take that expense on. Your left today is $83; what's scheduled this month
+ ~ reparto | ¿cuánto me queda si pago la mitad de 300? | Si gastaras eso, te quedarían $492: la resta del mes ($792) menos los $300 que gastarías. → La mitad de $300 es $150. Sí, puedes con ese gasto. Tu queda de hoy es $792; lo programado del mes te deja en $792; con el gasto d
+ ~ reparto | how much is left if I pay half of 300? | If you spent that, you'd have -$389 left: today your left already runs negative (-$89: mor → Half of $300 is $150. No, with what's recorded you can't take that expense on. Your left today is -$89; what's scheduled this mont
+ ~ rojo | si pago la mitad de $490.00, ¿quedo en rojo? | La mitad de $490 es $245. → La mitad de $490 es $245. Llegarías a fin de mes con $443. Tu queda de hoy es $792; lo programado del mes te deja en $688; con el 
+ ~ rojo | si compro 4 sillas de $370.00, ¿quedo en rojo? | Sí, puedes con ese gasto. Tu queda de hoy es $792; lo programado del mes te deja en $688;  → 4 por $370 son $1,480. Llegarías a fin de mes debiendo $792. Tu queda de hoy es $792; lo programado del mes te deja en $688; con e
+ ~ rojo | if I pay half of C$6000.00, am I in the red? | Half of C$6,000 is C$3,000. → Half of C$6,000 is C$3,000. You'd reach the end of the month with C$5,424. Your left today is C$13,914; what's scheduled this mont
+ ~ ley-uno-2 | ¿puedo comprar 5 sillas de C$145? | Sí, puedes con ese gasto. Tu queda de hoy es C$8,871; lo programado del mes te deja en C$4 → 5 por C$145 son C$725. Sí, puedes con ese gasto. Tu queda de hoy es C$8,871; lo programado del mes te deja en C$4,361; con el gast
+ segundos | buying two boxes at $287, how much is left? | otra pregunta → bien
+ espanol | si me tiro 3 entradas de 210, ¿con cuánto quedo? | mudo → bien
+ espanol | si compro tres entradas de doscientos diez cada una cuanto me queda | falso → bien
+ espanol | si agarro dos boletos de 1050, ¿con cuánto quedo? | mudo → bien
+ espanol | si compro dos boletos de mil cincuenta cada uno cuanto me queda | falso → bien
+ espanol-2 | si me aviento dos boletos de $138.50, ¿con cuánto quedo? | mudo → bien
+ espanol-2 | si compro dos boletos de ciento treinta y ocho dolares con cincuenta centavos cuanto me queda | falso → bien
+la cuenta habla en 31; el veto de los dictados, en 0
+en ahora     {"mudo":871,"bien":2795,"otra pregunta":265,"falso":60}
+en antes     {"mudo":871,"bien":2794,"otra pregunta":266,"falso":60}
+es ahora     {"mudo":1174,"bien":3432,"otra pregunta":467,"falso":82}
+es antes     {"mudo":1177,"bien":3426,"otra pregunta":467,"falso":85}
+fuera en     {"igual":2354,"cambia":5}
+fuera es     {"igual":2595,"cambia":4}
