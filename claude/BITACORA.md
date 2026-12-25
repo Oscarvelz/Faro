@@ -115,7 +115,7 @@ Y de fondo, recontrastar todo contra la última versión viva: ~~1.3.1070~~, en 
 | **El día que más gasté, los pagos que faltan y el mes más caro** | `dias/` | 42 y 42 de 42 (el motor, 8 y 6; lo mío junto, 2 y 5), 0 falsos, 0 cambios de 32 | **pleno que no vale**: vi las frases del examen al escribir la pieza. Sin tocarla, va a `dias-2/` |
 | **La misma pieza, con frases que no había visto** | `dias-2/` | 17 y 18 de 36 (el motor, 1 y 2; lo mío junto, 2 y 2); 34 de 34 donde habla, 0 falsos, 0 cambios de 28 | **pasa**; lo propuesto junto es `dias/junto.ts` (`junto13`, `Charla13`) |
 
-**Especímenes del motor:** otros dieciséis en `especimenes-3/`, contra la 1.3.1074, muchos de conversación; con mis piezas delante quedan seis (`huecos/`). Dieciséis más en `especimenes-2/`, contra la 1.3.1070; el peor, la meta de ahorro tomada por cuota. diez defectos con su cuenta en `especimenes-motor/`, uno de ellos dudoso.
+**Especímenes del motor:** otros dieciséis en `especimenes-3/`, contra la 1.3.1074, muchos de conversación; con mis piezas delante quedan seis (`huecos/`). Dieciséis más en `especimenes-2/`, contra la 1.3.1070; el peor, la meta de ahorro tomada por cuota. diez defectos con su cuenta en `especimenes-motor/`, uno de ellos dudoso. Cuarta tanda, en la 1.3.1075: `especimenes-4/`, 20 defectos; mis piezas tapan 7.
 
 **Corrección a `ley-uno`:** 36 de sus aciertos arrancaban diciendo lo contrario («No, no puedes» a «¿quedo en rojo?»). Su cuenta justa es 54 de 72 por idioma, no 72.
 
