@@ -1,0 +1,20 @@
+ T7-0086 | ¿cuánto gasté en gasolina desde noviembre? | motor: En noviembre de 2026 gastaste C$2,495 en Gasolina (2 gastos). → motor · suma: Desde noviembre de 2026 gastaste C$5,254 en Gasolina (4 gastos).
+ T7-0138 | ¿cuánto gasté en gasolina desde noviembre? | motor: En noviembre de 2026 gastaste C$2,495 en Gasolina (2 gastos). → motor · suma: Desde noviembre de 2026 gastaste C$6,758 en Gasolina (5 gastos).
+ T7-0192 | ¿cuánto gasté en gasolina desde noviembre? | motor: En noviembre de 2026 gastaste C$2,495 en Gasolina (2 gastos). → motor · suma: Desde noviembre de 2026 gastaste C$8,313 en Gasolina (6 gastos).
+ T7-0246 | ¿cuánto gasté en gasolina desde noviembre? | motor: En noviembre de 2026 gastaste C$2,495 en Gasolina (2 gastos). → motor · suma: Desde noviembre de 2026 gastaste C$11,708 en Gasolina (8 gastos).
+ T7-0606 | ¿cuánto gasté en despensa desde noviembre? | motor: En noviembre de 2026 gastaste C$4,953 en Despensa (3 gastos). → motor · suma: Desde noviembre de 2026 gastaste C$10,302 en Despensa (6 gastos).
+ T7-0658 | ¿cuánto gasté en despensa desde noviembre? | motor: En noviembre de 2026 gastaste C$4,953 en Despensa (3 gastos). → motor · suma: Desde noviembre de 2026 gastaste C$12,184 en Despensa (7 gastos).
+ T7-0712 | ¿cuánto gasté en despensa desde noviembre? | motor: En noviembre de 2026 gastaste C$4,953 en Despensa (3 gastos). → motor · suma: Desde noviembre de 2026 gastaste C$14,117 en Despensa (8 gastos).
+ T7-0766 | ¿cuánto gasté en despensa desde noviembre? | motor: En noviembre de 2026 gastaste C$4,953 en Despensa (3 gastos). → motor · suma: Desde noviembre de 2026 gastaste C$24,640 en Despensa (13 gastos).
+ T7-0862 | how much did I spend on gas since November? | motor: In November 2026 you spent $375 on Gas (2 expenses). → motor · suma: Since November 2026 you spent $838 on Gas (4 expenses).
+ T7-0910 | how much did I spend on gas since November? | motor: In November 2026 you spent $375 on Gas (2 expenses). → motor · suma: Since November 2026 you spent $838 on Gas (4 expenses).
+ T7-0960 | how much did I spend on gas since November? | motor: In November 2026 you spent $375 on Gas (2 expenses). → motor · suma: Since November 2026 you spent $1,111 on Gas (5 expenses).
+ T7-1010 | how much did I spend on gas since November? | motor: In November 2026 you spent $375 on Gas (2 expenses). → motor · suma: Since November 2026 you spent $2,076 on Gas (8 expenses).
+ T7-1066 | how much did I spend on movies two months ago? | historia: That depends on how often you set it aside: is the $2,026 every week, every month, or just once? → historia · suma: In November 2026 you spent $339 on Movies (2 expenses).
+ T7-1102 | how much did I spend on movies since November? | motor: In November 2026 you spent $339 on Movies (2 expenses). → motor · suma: Since November 2026 you spent $766 on Movies (4 expenses).
+ T7-1114 | how much did I spend on movies two months ago? | historia: That depends on how often you set it aside: is the $2,026 every week, every month, or just once? → historia · suma: In November 2026 you spent $339 on Movies (2 expenses).
+ T7-1150 | how much did I spend on movies since November? | motor: In November 2026 you spent $339 on Movies (2 expenses). → motor · suma: Since November 2026 you spent $766 on Movies (4 expenses).
+ T7-1164 | how much did I spend on movies two months ago? | historia: That depends on how often you set it aside: is the $2,026 every week, every month, or just once? → historia · suma: In November 2026 you spent $339 on Movies (2 expenses).
+ T7-1200 | how much did I spend on movies since November? | motor: In November 2026 you spent $339 on Movies (2 expenses). → motor · suma: Since November 2026 you spent $1,021 on Movies (5 expenses).
+ T7-1250 | how much did I spend on movies since November? | motor: In November 2026 you spent $339 on Movies (2 expenses). → motor · suma: Since November 2026 you spent $1,932 on Movies (8 expenses).
+6224 turnos; cambian 19
