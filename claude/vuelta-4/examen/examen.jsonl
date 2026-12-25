@@ -1,0 +1,288 @@
+{"id":"Y-es-001","lang":"es","libro":"N1a","con":"panadería","suelto":true,"q":"¿cuánto gasté en panadería en diciembre?","clave":{"t":"suma","minor":52600}}
+{"id":"Y-es-002","lang":"es","libro":"N2a","con":"panadería","suelto":true,"q":"cuanto pague de panadería el año pasado","clave":{"t":"suma","minor":241900}}
+{"id":"Y-es-003","lang":"es","libro":"N3a","con":"panadería","suelto":true,"q":"oye, ¿cuánto gasté en panadería en octubre?","clave":{"t":"suma","minor":21300}}
+{"id":"Y-es-004","lang":"es","libro":"N4a","con":"panadería","suelto":true,"q":"¿cuánto gasté en panadería desde noviembre?","clave":{"t":"suma","minor":395400}}
+{"id":"Y-es-f1","lang":"es","libro":"N1a","con":"panadería","suelto":true,"q":"¿cuándo pagué panadería por última vez?","clave":{"t":"igual"}}
+{"id":"Y-es-f2","lang":"es","libro":"N4a","con":"panadería","suelto":true,"q":"¿me conviene dejar panadería?","clave":{"t":"igual"}}
+{"id":"Y-es-005","lang":"es","libro":"N2a","con":"óptica","suelto":false,"q":"cuanto pague de óptica el año pasado","clave":{"t":"suma","minor":155000}}
+{"id":"Y-es-006","lang":"es","libro":"N3a","con":"óptica","suelto":false,"q":"oye, ¿cuánto gasté en óptica en octubre?","clave":{"t":"suma","minor":28000}}
+{"id":"Y-es-007","lang":"es","libro":"N4a","con":"óptica","suelto":false,"q":"¿cuánto gasté en óptica desde noviembre?","clave":{"t":"suma","minor":1170000}}
+{"id":"Y-es-008","lang":"es","libro":"N1a","con":"óptica","suelto":false,"q":"cuanto pague de óptica este año","clave":{"t":"suma","minor":480000}}
+{"id":"Y-es-f3","lang":"es","libro":"N2a","con":"óptica","suelto":false,"q":"¿cada cuánto pago óptica?","clave":{"t":"igual"}}
+{"id":"Y-es-f4","lang":"es","libro":"N1a","con":"óptica","suelto":false,"q":"¿cuánto cuesta óptica?","clave":{"t":"igual"}}
+{"id":"Y-es-009","lang":"es","libro":"N3a","con":"pasajes","suelto":true,"q":"oye, ¿cuánto gasté en pasajes en octubre?","clave":{"t":"suma","minor":21300}}
+{"id":"Y-es-010","lang":"es","libro":"N4a","con":"pasajes","suelto":true,"q":"¿cuánto gasté en pasajes desde noviembre?","clave":{"t":"suma","minor":395400}}
+{"id":"Y-es-011","lang":"es","libro":"N1a","con":"pasajes","suelto":true,"q":"cuanto pague de pasajes este año","clave":{"t":"suma","minor":112800}}
+{"id":"Y-es-012","lang":"es","libro":"N2a","con":"pasajes","suelto":true,"q":"oye, ¿cuánto gasté en pasajes en los últimos cuatro meses?","clave":{"t":"suma","minor":149400}}
+{"id":"Y-es-f5","lang":"es","libro":"N3a","con":"pasajes","suelto":true,"q":"¿cuánto gasté en globos en diciembre?","clave":{"t":"igual"}}
+{"id":"Y-es-f6","lang":"es","libro":"N2a","con":"pasajes","suelto":true,"q":"¿cuánto presupuesto tengo para pasajes?","clave":{"t":"igual"}}
+{"id":"Y-es-013","lang":"es","libro":"N4a","con":"carnicería","suelto":false,"q":"¿cuánto llevo gastado en carnicería desde noviembre?","clave":{"t":"suma","minor":1170000}}
+{"id":"Y-es-014","lang":"es","libro":"N1a","con":"carnicería","suelto":false,"q":"este año, ¿cuánto gasté en carnicería?","clave":{"t":"suma","minor":480000}}
+{"id":"Y-es-015","lang":"es","libro":"N2a","con":"carnicería","suelto":false,"q":"¿cuánto dinero se me fue en carnicería en los últimos cuatro meses?","clave":{"t":"suma","minor":93000}}
+{"id":"Y-es-016","lang":"es","libro":"N3a","con":"carnicería","suelto":false,"q":"¿cuánto llevo gastado en carnicería el mes pasado?","clave":{"t":"suma","minor":28000}}
+{"id":"Y-es-f7","lang":"es","libro":"N4a","con":"carnicería","suelto":false,"q":"¿me conviene dejar carnicería?","clave":{"t":"igual"}}
+{"id":"Y-es-f8","lang":"es","libro":"N3a","con":"carnicería","suelto":false,"q":"¿cuándo pagué carnicería por última vez?","clave":{"t":"igual"}}
+{"id":"Y-es-017","lang":"es","libro":"N1a","con":"ferretería","suelto":true,"q":"este año, ¿cuánto gasté en ferretería?","clave":{"t":"suma","minor":112800}}
+{"id":"Y-es-018","lang":"es","libro":"N2a","con":"ferretería","suelto":true,"q":"¿cuánto dinero se me fue en ferretería en los últimos cuatro meses?","clave":{"t":"suma","minor":149400}}
+{"id":"Y-es-019","lang":"es","libro":"N3a","con":"ferretería","suelto":true,"q":"¿cuánto llevo gastado en ferretería el mes pasado?","clave":{"t":"suma","minor":29100}}
+{"id":"Y-es-020","lang":"es","libro":"N4a","con":"ferretería","suelto":true,"q":"desde octubre de 2026, ¿cuánto gasté en ferretería?","clave":{"t":"suma","minor":503000}}
+{"id":"Y-es-f9","lang":"es","libro":"N1a","con":"ferretería","suelto":true,"q":"¿cuánto cuesta ferretería?","clave":{"t":"igual"}}
+{"id":"Y-es-f10","lang":"es","libro":"N4a","con":"ferretería","suelto":true,"q":"¿cada cuánto pago ferretería?","clave":{"t":"igual"}}
+{"id":"Y-es-021","lang":"es","libro":"N2a","con":"útiles escolares","suelto":false,"q":"¿cuánto dinero se me fue en útiles escolares en los últimos cuatro meses?","clave":{"t":"suma","minor":93000}}
+{"id":"Y-es-022","lang":"es","libro":"N3a","con":"útiles escolares","suelto":false,"q":"¿cuánto llevo gastado en útiles escolares el mes pasado?","clave":{"t":"suma","minor":28000}}
+{"id":"Y-es-023","lang":"es","libro":"N4a","con":"útiles escolares","suelto":false,"q":"desde octubre de 2026, ¿cuánto gasté en útiles escolares?","clave":{"t":"suma","minor":1560000}}
+{"id":"Y-es-024","lang":"es","libro":"N1a","con":"útiles escolares","suelto":false,"q":"¿cuánto dinero se me fue en útiles escolares en diciembre?","clave":{"t":"suma","minor":480000}}
+{"id":"Y-es-f11","lang":"es","libro":"N2a","con":"útiles escolares","suelto":false,"q":"¿cuánto presupuesto tengo para útiles escolares?","clave":{"t":"igual"}}
+{"id":"Y-es-f12","lang":"es","libro":"N1a","con":"útiles escolares","suelto":false,"q":"¿cuánto gasté en globos en diciembre?","clave":{"t":"igual"}}
+{"id":"Y-es-025","lang":"es","libro":"N3a","con":"veterinaria","suelto":true,"q":"¿cuánto gasté en veterinaria el mes pasado?","clave":{"t":"suma","minor":29100}}
+{"id":"Y-es-026","lang":"es","libro":"N4a","con":"veterinaria","suelto":true,"q":"cuanto pague de veterinaria desde octubre de 2026","clave":{"t":"suma","minor":503000}}
+{"id":"Y-es-027","lang":"es","libro":"N1a","con":"veterinaria","suelto":true,"q":"oye, ¿cuánto gasté en veterinaria en diciembre?","clave":{"t":"suma","minor":52600}}
+{"id":"Y-es-028","lang":"es","libro":"N2a","con":"veterinaria","suelto":true,"q":"¿cuánto gasté en veterinaria el año pasado?","clave":{"t":"suma","minor":241900}}
+{"id":"Y-es-f13","lang":"es","libro":"N3a","con":"veterinaria","suelto":true,"q":"¿cuándo pagué veterinaria por última vez?","clave":{"t":"igual"}}
+{"id":"Y-es-f14","lang":"es","libro":"N2a","con":"veterinaria","suelto":true,"q":"¿me conviene dejar veterinaria?","clave":{"t":"igual"}}
+{"id":"Y-es-029","lang":"es","libro":"N4a","con":"zapatos","suelto":false,"q":"cuanto pague de zapatos desde octubre de 2026","clave":{"t":"suma","minor":1560000}}
+{"id":"Y-es-030","lang":"es","libro":"N1a","con":"zapatos","suelto":false,"q":"oye, ¿cuánto gasté en zapatos en diciembre?","clave":{"t":"suma","minor":480000}}
+{"id":"Y-es-031","lang":"es","libro":"N2a","con":"zapatos","suelto":false,"q":"¿cuánto gasté en zapatos el año pasado?","clave":{"t":"suma","minor":155000}}
+{"id":"Y-es-032","lang":"es","libro":"N3a","con":"zapatos","suelto":false,"q":"cuanto pague de zapatos en octubre","clave":{"t":"suma","minor":28000}}
+{"id":"Y-es-f15","lang":"es","libro":"N4a","con":"zapatos","suelto":false,"q":"¿cada cuánto pago zapatos?","clave":{"t":"igual"}}
+{"id":"Y-es-f16","lang":"es","libro":"N3a","con":"zapatos","suelto":false,"q":"¿cuánto cuesta zapatos?","clave":{"t":"igual"}}
+{"id":"Y-es-033","lang":"es","libro":"N1a","con":"jardinero","suelto":true,"q":"oye, ¿cuánto gasté en jardinero en diciembre?","clave":{"t":"suma","minor":52600}}
+{"id":"Y-es-034","lang":"es","libro":"N2a","con":"jardinero","suelto":true,"q":"¿cuánto gasté en jardinero el año pasado?","clave":{"t":"suma","minor":241900}}
+{"id":"Y-es-035","lang":"es","libro":"N3a","con":"jardinero","suelto":true,"q":"cuanto pague de jardinero en octubre","clave":{"t":"suma","minor":21300}}
+{"id":"Y-es-036","lang":"es","libro":"N4a","con":"jardinero","suelto":true,"q":"oye, ¿cuánto gasté en jardinero desde noviembre?","clave":{"t":"suma","minor":395400}}
+{"id":"Y-es-f17","lang":"es","libro":"N1a","con":"jardinero","suelto":true,"q":"¿cuánto gasté en globos en diciembre?","clave":{"t":"igual"}}
+{"id":"Y-es-f18","lang":"es","libro":"N4a","con":"jardinero","suelto":true,"q":"¿cuánto presupuesto tengo para jardinero?","clave":{"t":"igual"}}
+{"id":"Y-es-037","lang":"es","libro":"N2a","con":"gas de cocina","suelto":false,"q":"¿cuánto llevo gastado en gas de cocina el año pasado?","clave":{"t":"suma","minor":155000}}
+{"id":"Y-es-038","lang":"es","libro":"N3a","con":"gas de cocina","suelto":false,"q":"en octubre, ¿cuánto gasté en gas de cocina?","clave":{"t":"suma","minor":28000}}
+{"id":"Y-es-039","lang":"es","libro":"N4a","con":"gas de cocina","suelto":false,"q":"¿cuánto dinero se me fue en gas de cocina desde noviembre?","clave":{"t":"suma","minor":1170000}}
+{"id":"Y-es-040","lang":"es","libro":"N1a","con":"gas de cocina","suelto":false,"q":"¿cuánto llevo gastado en gas de cocina este año?","clave":{"t":"suma","minor":480000}}
+{"id":"Y-es-f19","lang":"es","libro":"N2a","con":"gas de cocina","suelto":false,"q":"¿me conviene dejar gas de cocina?","clave":{"t":"igual"}}
+{"id":"Y-es-f20","lang":"es","libro":"N1a","con":"gas de cocina","suelto":false,"q":"¿cuándo pagué gas de cocina por última vez?","clave":{"t":"igual"}}
+{"id":"Y-es-041","lang":"es","libro":"N3a","con":"parqueo","suelto":true,"q":"en octubre, ¿cuánto gasté en parqueo?","clave":{"t":"suma","minor":21300}}
+{"id":"Y-es-042","lang":"es","libro":"N4a","con":"parqueo","suelto":true,"q":"¿cuánto dinero se me fue en parqueo desde noviembre?","clave":{"t":"suma","minor":395400}}
+{"id":"Y-es-043","lang":"es","libro":"N1a","con":"parqueo","suelto":true,"q":"¿cuánto llevo gastado en parqueo este año?","clave":{"t":"suma","minor":112800}}
+{"id":"Y-es-044","lang":"es","libro":"N2a","con":"parqueo","suelto":true,"q":"en los últimos cuatro meses, ¿cuánto gasté en parqueo?","clave":{"t":"suma","minor":149400}}
+{"id":"Y-es-f21","lang":"es","libro":"N3a","con":"parqueo","suelto":true,"q":"¿cuánto cuesta parqueo?","clave":{"t":"igual"}}
+{"id":"Y-es-f22","lang":"es","libro":"N2a","con":"parqueo","suelto":true,"q":"¿cada cuánto pago parqueo?","clave":{"t":"igual"}}
+{"id":"Y-es-045","lang":"es","libro":"N4a","con":"seguro del carro","suelto":false,"q":"¿cuánto dinero se me fue en seguro del carro desde noviembre?","clave":{"t":"suma","minor":1170000}}
+{"id":"Y-es-046","lang":"es","libro":"N1a","con":"seguro del carro","suelto":false,"q":"¿cuánto llevo gastado en seguro del carro este año?","clave":{"t":"suma","minor":480000}}
+{"id":"Y-es-047","lang":"es","libro":"N2a","con":"seguro del carro","suelto":false,"q":"en los últimos cuatro meses, ¿cuánto gasté en seguro del carro?","clave":{"t":"suma","minor":93000}}
+{"id":"Y-es-048","lang":"es","libro":"N3a","con":"seguro del carro","suelto":false,"q":"¿cuánto dinero se me fue en seguro del carro el mes pasado?","clave":{"t":"suma","minor":28000}}
+{"id":"Y-es-f23","lang":"es","libro":"N4a","con":"seguro del carro","suelto":false,"q":"¿cuánto presupuesto tengo para seguro del carro?","clave":{"t":"igual"}}
+{"id":"Y-es-f24","lang":"es","libro":"N3a","con":"seguro del carro","suelto":false,"q":"¿cuánto gasté en globos en diciembre?","clave":{"t":"igual"}}
+{"id":"Y-es-049","lang":"es","libro":"N1a","con":"cine","suelto":true,"q":"¿cuánto gasté en cine este año?","clave":{"t":"suma","minor":112800}}
+{"id":"Y-es-050","lang":"es","libro":"N2a","con":"cine","suelto":true,"q":"cuanto pague de cine en los últimos cuatro meses","clave":{"t":"suma","minor":149400}}
+{"id":"Y-es-051","lang":"es","libro":"N3a","con":"cine","suelto":true,"q":"oye, ¿cuánto gasté en cine el mes pasado?","clave":{"t":"suma","minor":29100}}
+{"id":"Y-es-052","lang":"es","libro":"N4a","con":"cine","suelto":true,"q":"¿cuánto gasté en cine desde octubre de 2026?","clave":{"t":"suma","minor":503000}}
+{"id":"Y-es-f25","lang":"es","libro":"N1a","con":"cine","suelto":true,"q":"¿cuándo pagué cine por última vez?","clave":{"t":"igual"}}
+{"id":"Y-es-f26","lang":"es","libro":"N4a","con":"cine","suelto":true,"q":"¿me conviene dejar cine?","clave":{"t":"igual"}}
+{"id":"Y-es-053","lang":"es","libro":"N2a","con":"barbería","suelto":false,"q":"cuanto pague de barbería en los últimos cuatro meses","clave":{"t":"suma","minor":93000}}
+{"id":"Y-es-054","lang":"es","libro":"N3a","con":"barbería","suelto":false,"q":"oye, ¿cuánto gasté en barbería el mes pasado?","clave":{"t":"suma","minor":28000}}
+{"id":"Y-es-055","lang":"es","libro":"N4a","con":"barbería","suelto":false,"q":"¿cuánto gasté en barbería desde octubre de 2026?","clave":{"t":"suma","minor":1560000}}
+{"id":"Y-es-056","lang":"es","libro":"N1a","con":"barbería","suelto":false,"q":"cuanto pague de barbería en diciembre","clave":{"t":"suma","minor":480000}}
+{"id":"Y-es-f27","lang":"es","libro":"N2a","con":"barbería","suelto":false,"q":"¿cada cuánto pago barbería?","clave":{"t":"igual"}}
+{"id":"Y-es-f28","lang":"es","libro":"N1a","con":"barbería","suelto":false,"q":"¿cuánto cuesta barbería?","clave":{"t":"igual"}}
+{"id":"Y-es-057","lang":"es","libro":"N3a","con":"ropa","suelto":true,"q":"oye, ¿cuánto gasté en ropa el mes pasado?","clave":{"t":"suma","minor":39200}}
+{"id":"Y-es-058","lang":"es","libro":"N4a","con":"ropa","suelto":true,"q":"¿cuánto gasté en ropa desde octubre de 2026?","clave":{"t":"suma","minor":503000}}
+{"id":"Y-es-059","lang":"es","libro":"N1a","con":"ropa","suelto":true,"q":"cuanto pague de ropa en diciembre","clave":{"t":"suma","minor":232300}}
+{"id":"Y-es-060","lang":"es","libro":"N2a","con":"ropa","suelto":true,"q":"oye, ¿cuánto gasté en ropa el año pasado?","clave":{"t":"suma","minor":241900}}
+{"id":"Y-es-f29","lang":"es","libro":"N3a","con":"ropa","suelto":true,"q":"¿cuánto gasté en globos en diciembre?","clave":{"t":"igual"}}
+{"id":"Y-es-f30","lang":"es","libro":"N2a","con":"ropa","suelto":true,"q":"¿cuánto presupuesto tengo para ropa?","clave":{"t":"igual"}}
+{"id":"Y-es-061","lang":"es","libro":"N4a","con":"helados","suelto":false,"q":"¿cuánto llevo gastado en helados desde octubre de 2026?","clave":{"t":"suma","minor":1560000}}
+{"id":"Y-es-062","lang":"es","libro":"N1a","con":"helados","suelto":false,"q":"en diciembre, ¿cuánto gasté en helados?","clave":{"t":"suma","minor":480000}}
+{"id":"Y-es-063","lang":"es","libro":"N2a","con":"helados","suelto":false,"q":"¿cuánto dinero se me fue en helados el año pasado?","clave":{"t":"suma","minor":155000}}
+{"id":"Y-es-064","lang":"es","libro":"N3a","con":"helados","suelto":false,"q":"¿cuánto llevo gastado en helados en octubre?","clave":{"t":"suma","minor":28000}}
+{"id":"Y-es-f31","lang":"es","libro":"N4a","con":"helados","suelto":false,"q":"¿me conviene dejar helados?","clave":{"t":"igual"}}
+{"id":"Y-es-f32","lang":"es","libro":"N3a","con":"helados","suelto":false,"q":"¿cuándo pagué helados por última vez?","clave":{"t":"igual"}}
+{"id":"Y-es-065","lang":"es","libro":"N1a","con":"cuota del gimnasio","suelto":true,"q":"en diciembre, ¿cuánto gasté en cuota del gimnasio?","clave":{"t":"suma","minor":52600}}
+{"id":"Y-es-066","lang":"es","libro":"N2a","con":"cuota del gimnasio","suelto":true,"q":"¿cuánto dinero se me fue en cuota del gimnasio el año pasado?","clave":{"t":"suma","minor":241900}}
+{"id":"Y-es-067","lang":"es","libro":"N3a","con":"cuota del gimnasio","suelto":true,"q":"¿cuánto llevo gastado en cuota del gimnasio en octubre?","clave":{"t":"suma","minor":21300}}
+{"id":"Y-es-068","lang":"es","libro":"N4a","con":"cuota del gimnasio","suelto":true,"q":"desde noviembre, ¿cuánto gasté en cuota del gimnasio?","clave":{"t":"suma","minor":395400}}
+{"id":"Y-es-f33","lang":"es","libro":"N1a","con":"cuota del gimnasio","suelto":true,"q":"¿cuánto cuesta cuota del gimnasio?","clave":{"t":"igual"}}
+{"id":"Y-es-f34","lang":"es","libro":"N4a","con":"cuota del gimnasio","suelto":true,"q":"¿cada cuánto pago cuota del gimnasio?","clave":{"t":"igual"}}
+{"id":"Y-es-069","lang":"es","libro":"N2a","con":"medicinas","suelto":false,"q":"¿cuánto dinero se me fue en medicinas el año pasado?","clave":{"t":"suma","minor":155000}}
+{"id":"Y-es-070","lang":"es","libro":"N3a","con":"medicinas","suelto":false,"q":"¿cuánto llevo gastado en medicinas en octubre?","clave":{"t":"suma","minor":28000}}
+{"id":"Y-es-071","lang":"es","libro":"N4a","con":"medicinas","suelto":false,"q":"desde noviembre, ¿cuánto gasté en medicinas?","clave":{"t":"suma","minor":1170000}}
+{"id":"Y-es-072","lang":"es","libro":"N1a","con":"medicinas","suelto":false,"q":"¿cuánto dinero se me fue en medicinas este año?","clave":{"t":"suma","minor":480000}}
+{"id":"Y-es-f35","lang":"es","libro":"N2a","con":"medicinas","suelto":false,"q":"¿cuánto presupuesto tengo para medicinas?","clave":{"t":"igual"}}
+{"id":"Y-es-f36","lang":"es","libro":"N1a","con":"medicinas","suelto":false,"q":"¿cuánto gasté en globos en diciembre?","clave":{"t":"igual"}}
+{"id":"Y-es-073","lang":"es","libro":"N3a","con":"fútbol del niño","suelto":true,"q":"¿cuánto gasté en fútbol del niño en octubre?","clave":{"t":"suma","minor":21300}}
+{"id":"Y-es-074","lang":"es","libro":"N4a","con":"fútbol del niño","suelto":true,"q":"cuanto pague de fútbol del niño desde noviembre","clave":{"t":"suma","minor":395400}}
+{"id":"Y-es-075","lang":"es","libro":"N1a","con":"fútbol del niño","suelto":true,"q":"oye, ¿cuánto gasté en fútbol del niño este año?","clave":{"t":"suma","minor":112800}}
+{"id":"Y-es-076","lang":"es","libro":"N2a","con":"fútbol del niño","suelto":true,"q":"¿cuánto gasté en fútbol del niño en los últimos cuatro meses?","clave":{"t":"suma","minor":149400}}
+{"id":"Y-es-f37","lang":"es","libro":"N3a","con":"fútbol del niño","suelto":true,"q":"¿cuándo pagué fútbol del niño por última vez?","clave":{"t":"igual"}}
+{"id":"Y-es-f38","lang":"es","libro":"N2a","con":"fútbol del niño","suelto":true,"q":"¿me conviene dejar fútbol del niño?","clave":{"t":"igual"}}
+{"id":"Y-es-077","lang":"es","libro":"N4a","con":"plomero","suelto":false,"q":"cuanto pague de plomero desde noviembre","clave":{"t":"suma","minor":1170000}}
+{"id":"Y-es-078","lang":"es","libro":"N1a","con":"plomero","suelto":false,"q":"oye, ¿cuánto gasté en plomero este año?","clave":{"t":"suma","minor":480000}}
+{"id":"Y-es-079","lang":"es","libro":"N2a","con":"plomero","suelto":false,"q":"¿cuánto gasté en plomero en los últimos cuatro meses?","clave":{"t":"suma","minor":93000}}
+{"id":"Y-es-080","lang":"es","libro":"N3a","con":"plomero","suelto":false,"q":"cuanto pague de plomero el mes pasado","clave":{"t":"suma","minor":28000}}
+{"id":"Y-es-f39","lang":"es","libro":"N4a","con":"plomero","suelto":false,"q":"¿cada cuánto pago plomero?","clave":{"t":"igual"}}
+{"id":"Y-es-f40","lang":"es","libro":"N3a","con":"plomero","suelto":false,"q":"¿cuánto cuesta plomero?","clave":{"t":"igual"}}
+{"id":"Y-es-081","lang":"es","libro":"N1a","con":"recarga del celular","suelto":true,"q":"oye, ¿cuánto gasté en recarga del celular este año?","clave":{"t":"suma","minor":112800}}
+{"id":"Y-es-082","lang":"es","libro":"N2a","con":"recarga del celular","suelto":true,"q":"¿cuánto gasté en recarga del celular en los últimos cuatro meses?","clave":{"t":"suma","minor":149400}}
+{"id":"Y-es-083","lang":"es","libro":"N3a","con":"recarga del celular","suelto":true,"q":"cuanto pague de recarga del celular el mes pasado","clave":{"t":"suma","minor":29100}}
+{"id":"Y-es-084","lang":"es","libro":"N4a","con":"recarga del celular","suelto":true,"q":"oye, ¿cuánto gasté en recarga del celular desde octubre de 2026?","clave":{"t":"suma","minor":503000}}
+{"id":"Y-es-f41","lang":"es","libro":"N1a","con":"recarga del celular","suelto":true,"q":"¿cuánto gasté en globos en diciembre?","clave":{"t":"igual"}}
+{"id":"Y-es-f42","lang":"es","libro":"N4a","con":"recarga del celular","suelto":true,"q":"¿cuánto presupuesto tengo para recarga del celular?","clave":{"t":"igual"}}
+{"id":"Y-es-085","lang":"es","libro":"N2a","con":"internet de la casa","suelto":false,"q":"¿cuánto llevo gastado en internet de la casa en los últimos cuatro meses?","clave":{"t":"suma","minor":93000}}
+{"id":"Y-es-086","lang":"es","libro":"N3a","con":"internet de la casa","suelto":false,"q":"el mes pasado, ¿cuánto gasté en internet de la casa?","clave":{"t":"suma","minor":28000}}
+{"id":"Y-es-087","lang":"es","libro":"N4a","con":"internet de la casa","suelto":false,"q":"¿cuánto dinero se me fue en internet de la casa desde octubre de 2026?","clave":{"t":"suma","minor":1560000}}
+{"id":"Y-es-088","lang":"es","libro":"N1a","con":"internet de la casa","suelto":false,"q":"¿cuánto llevo gastado en internet de la casa en diciembre?","clave":{"t":"suma","minor":480000}}
+{"id":"Y-es-f43","lang":"es","libro":"N2a","con":"internet de la casa","suelto":false,"q":"¿me conviene dejar internet de la casa?","clave":{"t":"igual"}}
+{"id":"Y-es-f44","lang":"es","libro":"N1a","con":"internet de la casa","suelto":false,"q":"¿cuándo pagué internet de la casa por última vez?","clave":{"t":"igual"}}
+{"id":"Y-es-089","lang":"es","libro":"N3a","con":"ofrenda","suelto":true,"q":"el mes pasado, ¿cuánto gasté en ofrenda?","clave":{"t":"suma","minor":29100}}
+{"id":"Y-es-090","lang":"es","libro":"N4a","con":"ofrenda","suelto":true,"q":"¿cuánto dinero se me fue en ofrenda desde octubre de 2026?","clave":{"t":"suma","minor":503000}}
+{"id":"Y-es-091","lang":"es","libro":"N1a","con":"ofrenda","suelto":true,"q":"¿cuánto llevo gastado en ofrenda en diciembre?","clave":{"t":"suma","minor":52600}}
+{"id":"Y-es-092","lang":"es","libro":"N2a","con":"ofrenda","suelto":true,"q":"el año pasado, ¿cuánto gasté en ofrenda?","clave":{"t":"suma","minor":241900}}
+{"id":"Y-es-f45","lang":"es","libro":"N3a","con":"ofrenda","suelto":true,"q":"¿cuánto cuesta ofrenda?","clave":{"t":"igual"}}
+{"id":"Y-es-f46","lang":"es","libro":"N2a","con":"ofrenda","suelto":true,"q":"¿cada cuánto pago ofrenda?","clave":{"t":"igual"}}
+{"id":"Y-es-093","lang":"es","libro":"N4a","con":"juguetes","suelto":false,"q":"¿cuánto dinero se me fue en juguetes desde octubre de 2026?","clave":{"t":"suma","minor":2063000}}
+{"id":"Y-es-094","lang":"es","libro":"N1a","con":"juguetes","suelto":false,"q":"¿cuánto llevo gastado en juguetes en diciembre?","clave":{"t":"suma","minor":480000}}
+{"id":"Y-es-095","lang":"es","libro":"N2a","con":"juguetes","suelto":false,"q":"el año pasado, ¿cuánto gasté en juguetes?","clave":{"t":"suma","minor":324800}}
+{"id":"Y-es-096","lang":"es","libro":"N3a","con":"juguetes","suelto":false,"q":"¿cuánto dinero se me fue en juguetes en octubre?","clave":{"t":"suma","minor":28000}}
+{"id":"Y-es-f47","lang":"es","libro":"N4a","con":"juguetes","suelto":false,"q":"¿cuánto presupuesto tengo para juguetes?","clave":{"t":"igual"}}
+{"id":"Y-es-f48","lang":"es","libro":"N3a","con":"juguetes","suelto":false,"q":"¿cuánto gasté en globos en diciembre?","clave":{"t":"igual"}}
+{"id":"Y-en-001","lang":"en","libro":"S1a","con":"bakery","suelto":true,"q":"how much did I spend on bakery in December?","clave":{"t":"suma","minor":27700}}
+{"id":"Y-en-002","lang":"en","libro":"S2a","con":"bakery","suelto":true,"q":"how much did i pay for my bakery last year","clave":{"t":"suma","minor":241800}}
+{"id":"Y-en-003","lang":"en","libro":"S3a","con":"bakery","suelto":true,"q":"hey, how much did I spend on bakery in October?","clave":{"t":"suma","minor":26400}}
+{"id":"Y-en-004","lang":"en","libro":"S4a","con":"bakery","suelto":true,"q":"how much did I spend on bakery since November?","clave":{"t":"suma","minor":151800}}
+{"id":"Y-en-f1","lang":"en","libro":"S1a","con":"bakery","suelto":true,"q":"when did I last pay for bakery?","clave":{"t":"igual"}}
+{"id":"Y-en-f2","lang":"en","libro":"S4a","con":"bakery","suelto":true,"q":"should I drop bakery?","clave":{"t":"igual"}}
+{"id":"Y-en-005","lang":"en","libro":"S2a","con":"eye doctor","suelto":false,"q":"how much did i pay for my eye doctor last year","clave":{"t":"suma","minor":2150000}}
+{"id":"Y-en-006","lang":"en","libro":"S3a","con":"eye doctor","suelto":false,"q":"hey, how much did I spend on eye doctor in October?","clave":{"t":"suma","minor":41000}}
+{"id":"Y-en-007","lang":"en","libro":"S4a","con":"eye doctor","suelto":false,"q":"how much did I spend on eye doctor since November?","clave":{"t":"suma","minor":1380000}}
+{"id":"Y-en-008","lang":"en","libro":"S1a","con":"eye doctor","suelto":false,"q":"how much did i pay for my eye doctor this year","clave":{"t":"suma","minor":69000}}
+{"id":"Y-en-f3","lang":"en","libro":"S2a","con":"eye doctor","suelto":false,"q":"how often do I pay for eye doctor?","clave":{"t":"igual"}}
+{"id":"Y-en-f4","lang":"en","libro":"S1a","con":"eye doctor","suelto":false,"q":"how much does eye doctor cost?","clave":{"t":"igual"}}
+{"id":"Y-en-009","lang":"en","libro":"S3a","con":"bus tickets","suelto":true,"q":"hey, how much did I spend on bus tickets in October?","clave":{"t":"suma","minor":26400}}
+{"id":"Y-en-010","lang":"en","libro":"S4a","con":"bus tickets","suelto":true,"q":"how much did I spend on bus tickets since November?","clave":{"t":"suma","minor":151800}}
+{"id":"Y-en-011","lang":"en","libro":"S1a","con":"bus tickets","suelto":true,"q":"how much did i pay for my bus tickets this year","clave":{"t":"suma","minor":63700}}
+{"id":"Y-en-012","lang":"en","libro":"S2a","con":"bus tickets","suelto":true,"q":"hey, how much did I spend on bus tickets in the last four months?","clave":{"t":"suma","minor":91400}}
+{"id":"Y-en-f5","lang":"en","libro":"S3a","con":"bus tickets","suelto":true,"q":"how much did I spend on balloons in December?","clave":{"t":"igual"}}
+{"id":"Y-en-f6","lang":"en","libro":"S2a","con":"bus tickets","suelto":true,"q":"what's my budget for bus tickets?","clave":{"t":"igual"}}
+{"id":"Y-en-013","lang":"en","libro":"S4a","con":"butcher","suelto":false,"q":"how much have I spent on butcher since November?","clave":{"t":"suma","minor":1380000}}
+{"id":"Y-en-014","lang":"en","libro":"S1a","con":"butcher","suelto":false,"q":"this year, how much did I spend on butcher?","clave":{"t":"suma","minor":69000}}
+{"id":"Y-en-015","lang":"en","libro":"S2a","con":"butcher","suelto":false,"q":"how much money went to butcher in the last four months?","clave":{"t":"suma","minor":1290000}}
+{"id":"Y-en-016","lang":"en","libro":"S3a","con":"butcher","suelto":false,"q":"how much have I spent on butcher last month?","clave":{"t":"suma","minor":41000}}
+{"id":"Y-en-f7","lang":"en","libro":"S4a","con":"butcher","suelto":false,"q":"should I drop butcher?","clave":{"t":"igual"}}
+{"id":"Y-en-f8","lang":"en","libro":"S3a","con":"butcher","suelto":false,"q":"when did I last pay for butcher?","clave":{"t":"igual"}}
+{"id":"Y-en-017","lang":"en","libro":"S1a","con":"hardware store","suelto":true,"q":"this year, how much did I spend on hardware store?","clave":{"t":"suma","minor":63700}}
+{"id":"Y-en-018","lang":"en","libro":"S2a","con":"hardware store","suelto":true,"q":"how much money went to hardware store in the last four months?","clave":{"t":"suma","minor":91400}}
+{"id":"Y-en-019","lang":"en","libro":"S3a","con":"hardware store","suelto":true,"q":"how much have I spent on hardware store last month?","clave":{"t":"suma","minor":33600}}
+{"id":"Y-en-020","lang":"en","libro":"S4a","con":"hardware store","suelto":true,"q":"since October 2026, how much did I spend on hardware store?","clave":{"t":"suma","minor":187200}}
+{"id":"Y-en-f9","lang":"en","libro":"S1a","con":"hardware store","suelto":true,"q":"how much does hardware store cost?","clave":{"t":"igual"}}
+{"id":"Y-en-f10","lang":"en","libro":"S4a","con":"hardware store","suelto":true,"q":"how often do I pay for hardware store?","clave":{"t":"igual"}}
+{"id":"Y-en-021","lang":"en","libro":"S2a","con":"school supplies","suelto":false,"q":"how much money went to school supplies in the last four months?","clave":{"t":"suma","minor":1290000}}
+{"id":"Y-en-022","lang":"en","libro":"S3a","con":"school supplies","suelto":false,"q":"how much have I spent on school supplies last month?","clave":{"t":"suma","minor":41000}}
+{"id":"Y-en-023","lang":"en","libro":"S4a","con":"school supplies","suelto":false,"q":"since October 2026, how much did I spend on school supplies?","clave":{"t":"suma","minor":1840000}}
+{"id":"Y-en-024","lang":"en","libro":"S1a","con":"school supplies","suelto":false,"q":"how much money went to school supplies in December?","clave":{"t":"suma","minor":69000}}
+{"id":"Y-en-f11","lang":"en","libro":"S2a","con":"school supplies","suelto":false,"q":"what's my budget for school supplies?","clave":{"t":"igual"}}
+{"id":"Y-en-f12","lang":"en","libro":"S1a","con":"school supplies","suelto":false,"q":"how much did I spend on balloons in December?","clave":{"t":"igual"}}
+{"id":"Y-en-025","lang":"en","libro":"S3a","con":"vet","suelto":true,"q":"how much did I spend on vet last month?","clave":{"t":"suma","minor":33600}}
+{"id":"Y-en-026","lang":"en","libro":"S4a","con":"vet","suelto":true,"q":"how much did i pay for my vet since October 2026","clave":{"t":"suma","minor":915400}}
+{"id":"Y-en-027","lang":"en","libro":"S1a","con":"vet","suelto":true,"q":"hey, how much did I spend on vet in December?","clave":{"t":"suma","minor":40000}}
+{"id":"Y-en-028","lang":"en","libro":"S2a","con":"vet","suelto":true,"q":"how much did I spend on vet last year?","clave":{"t":"suma","minor":241800}}
+{"id":"Y-en-f13","lang":"en","libro":"S3a","con":"vet","suelto":true,"q":"when did I last pay for vet?","clave":{"t":"igual"}}
+{"id":"Y-en-f14","lang":"en","libro":"S2a","con":"vet","suelto":true,"q":"should I drop vet?","clave":{"t":"igual"}}
+{"id":"Y-en-029","lang":"en","libro":"S4a","con":"shoes","suelto":false,"q":"how much did i pay for my shoes since October 2026","clave":{"t":"suma","minor":1840000}}
+{"id":"Y-en-030","lang":"en","libro":"S1a","con":"shoes","suelto":false,"q":"hey, how much did I spend on shoes in December?","clave":{"t":"suma","minor":69000}}
+{"id":"Y-en-031","lang":"en","libro":"S2a","con":"shoes","suelto":false,"q":"how much did I spend on shoes last year?","clave":{"t":"suma","minor":2150000}}
+{"id":"Y-en-032","lang":"en","libro":"S3a","con":"shoes","suelto":false,"q":"how much did i pay for my shoes in October","clave":{"t":"suma","minor":41000}}
+{"id":"Y-en-f15","lang":"en","libro":"S4a","con":"shoes","suelto":false,"q":"how often do I pay for shoes?","clave":{"t":"igual"}}
+{"id":"Y-en-f16","lang":"en","libro":"S3a","con":"shoes","suelto":false,"q":"how much does shoes cost?","clave":{"t":"igual"}}
+{"id":"Y-en-033","lang":"en","libro":"S1a","con":"gardener","suelto":true,"q":"hey, how much did I spend on gardener in December?","clave":{"t":"suma","minor":27700}}
+{"id":"Y-en-034","lang":"en","libro":"S2a","con":"gardener","suelto":true,"q":"how much did I spend on gardener last year?","clave":{"t":"suma","minor":241800}}
+{"id":"Y-en-035","lang":"en","libro":"S3a","con":"gardener","suelto":true,"q":"how much did i pay for my gardener in October","clave":{"t":"suma","minor":26400}}
+{"id":"Y-en-036","lang":"en","libro":"S4a","con":"gardener","suelto":true,"q":"hey, how much did I spend on gardener since November?","clave":{"t":"suma","minor":151800}}
+{"id":"Y-en-f17","lang":"en","libro":"S1a","con":"gardener","suelto":true,"q":"how much did I spend on balloons in December?","clave":{"t":"igual"}}
+{"id":"Y-en-f18","lang":"en","libro":"S4a","con":"gardener","suelto":true,"q":"what's my budget for gardener?","clave":{"t":"igual"}}
+{"id":"Y-en-037","lang":"en","libro":"S2a","con":"cooking gas","suelto":false,"q":"how much have I spent on cooking gas last year?","clave":{"t":"suma","minor":2150000}}
+{"id":"Y-en-038","lang":"en","libro":"S3a","con":"cooking gas","suelto":false,"q":"in October, how much did I spend on cooking gas?","clave":{"t":"suma","minor":41000}}
+{"id":"Y-en-039","lang":"en","libro":"S4a","con":"cooking gas","suelto":false,"q":"how much money went to cooking gas since November?","clave":{"t":"suma","minor":1380000}}
+{"id":"Y-en-040","lang":"en","libro":"S1a","con":"cooking gas","suelto":false,"q":"how much have I spent on cooking gas this year?","clave":{"t":"suma","minor":69000}}
+{"id":"Y-en-f19","lang":"en","libro":"S2a","con":"cooking gas","suelto":false,"q":"should I drop cooking gas?","clave":{"t":"igual"}}
+{"id":"Y-en-f20","lang":"en","libro":"S1a","con":"cooking gas","suelto":false,"q":"when did I last pay for cooking gas?","clave":{"t":"igual"}}
+{"id":"Y-en-041","lang":"en","libro":"S3a","con":"parking","suelto":true,"q":"in October, how much did I spend on parking?","clave":{"t":"suma","minor":44500}}
+{"id":"Y-en-042","lang":"en","libro":"S4a","con":"parking","suelto":true,"q":"how much money went to parking since November?","clave":{"t":"suma","minor":151800}}
+{"id":"Y-en-043","lang":"en","libro":"S1a","con":"parking","suelto":true,"q":"how much have I spent on parking this year?","clave":{"t":"suma","minor":63700}}
+{"id":"Y-en-044","lang":"en","libro":"S2a","con":"parking","suelto":true,"q":"in the last four months, how much did I spend on parking?","clave":{"t":"suma","minor":91400}}
+{"id":"Y-en-f21","lang":"en","libro":"S3a","con":"parking","suelto":true,"q":"how much does parking cost?","clave":{"t":"igual"}}
+{"id":"Y-en-f22","lang":"en","libro":"S2a","con":"parking","suelto":true,"q":"how often do I pay for parking?","clave":{"t":"igual"}}
+{"id":"Y-en-045","lang":"en","libro":"S4a","con":"car insurance","suelto":false,"q":"how much money went to car insurance since November?","clave":{"t":"suma","minor":1380000}}
+{"id":"Y-en-046","lang":"en","libro":"S1a","con":"car insurance","suelto":false,"q":"how much have I spent on car insurance this year?","clave":{"t":"suma","minor":69000}}
+{"id":"Y-en-047","lang":"en","libro":"S2a","con":"car insurance","suelto":false,"q":"in the last four months, how much did I spend on car insurance?","clave":{"t":"suma","minor":1290000}}
+{"id":"Y-en-048","lang":"en","libro":"S3a","con":"car insurance","suelto":false,"q":"how much money went to car insurance last month?","clave":{"t":"suma","minor":41000}}
+{"id":"Y-en-f23","lang":"en","libro":"S4a","con":"car insurance","suelto":false,"q":"what's my budget for car insurance?","clave":{"t":"igual"}}
+{"id":"Y-en-f24","lang":"en","libro":"S3a","con":"car insurance","suelto":false,"q":"how much did I spend on balloons in December?","clave":{"t":"igual"}}
+{"id":"Y-en-049","lang":"en","libro":"S1a","con":"movies","suelto":true,"q":"how much did I spend on movies this year?","clave":{"t":"suma","minor":63700}}
+{"id":"Y-en-050","lang":"en","libro":"S2a","con":"movies","suelto":true,"q":"how much did i pay for my movies in the last four months","clave":{"t":"suma","minor":91400}}
+{"id":"Y-en-051","lang":"en","libro":"S3a","con":"movies","suelto":true,"q":"hey, how much did I spend on movies last month?","clave":{"t":"suma","minor":33600}}
+{"id":"Y-en-052","lang":"en","libro":"S4a","con":"movies","suelto":true,"q":"how much did I spend on movies since October 2026?","clave":{"t":"suma","minor":187200}}
+{"id":"Y-en-f25","lang":"en","libro":"S1a","con":"movies","suelto":true,"q":"when did I last pay for movies?","clave":{"t":"igual"}}
+{"id":"Y-en-f26","lang":"en","libro":"S4a","con":"movies","suelto":true,"q":"should I drop movies?","clave":{"t":"igual"}}
+{"id":"Y-en-053","lang":"en","libro":"S2a","con":"barber","suelto":false,"q":"how much did i pay for my barber in the last four months","clave":{"t":"suma","minor":1290000}}
+{"id":"Y-en-054","lang":"en","libro":"S3a","con":"barber","suelto":false,"q":"hey, how much did I spend on barber last month?","clave":{"t":"suma","minor":41000}}
+{"id":"Y-en-055","lang":"en","libro":"S4a","con":"barber","suelto":false,"q":"how much did I spend on barber since October 2026?","clave":{"t":"suma","minor":1840000}}
+{"id":"Y-en-056","lang":"en","libro":"S1a","con":"barber","suelto":false,"q":"how much did i pay for my barber in December","clave":{"t":"suma","minor":69000}}
+{"id":"Y-en-f27","lang":"en","libro":"S2a","con":"barber","suelto":false,"q":"how often do I pay for barber?","clave":{"t":"igual"}}
+{"id":"Y-en-f28","lang":"en","libro":"S1a","con":"barber","suelto":false,"q":"how much does barber cost?","clave":{"t":"igual"}}
+{"id":"Y-en-057","lang":"en","libro":"S3a","con":"clothes","suelto":true,"q":"hey, how much did I spend on clothes last month?","clave":{"t":"suma","minor":33600}}
+{"id":"Y-en-058","lang":"en","libro":"S4a","con":"clothes","suelto":true,"q":"how much did I spend on clothes since October 2026?","clave":{"t":"suma","minor":1105200}}
+{"id":"Y-en-059","lang":"en","libro":"S1a","con":"clothes","suelto":true,"q":"how much did i pay for my clothes in December","clave":{"t":"suma","minor":36300}}
+{"id":"Y-en-060","lang":"en","libro":"S2a","con":"clothes","suelto":true,"q":"hey, how much did I spend on clothes last year?","clave":{"t":"suma","minor":241800}}
+{"id":"Y-en-f29","lang":"en","libro":"S3a","con":"clothes","suelto":true,"q":"how much did I spend on balloons in December?","clave":{"t":"igual"}}
+{"id":"Y-en-f30","lang":"en","libro":"S2a","con":"clothes","suelto":true,"q":"what's my budget for clothes?","clave":{"t":"igual"}}
+{"id":"Y-en-061","lang":"en","libro":"S4a","con":"ice cream","suelto":false,"q":"how much have I spent on ice cream since October 2026?","clave":{"t":"suma","minor":1840000}}
+{"id":"Y-en-062","lang":"en","libro":"S1a","con":"ice cream","suelto":false,"q":"in December, how much did I spend on ice cream?","clave":{"t":"suma","minor":69000}}
+{"id":"Y-en-063","lang":"en","libro":"S2a","con":"ice cream","suelto":false,"q":"how much money went to ice cream last year?","clave":{"t":"suma","minor":2150000}}
+{"id":"Y-en-064","lang":"en","libro":"S3a","con":"ice cream","suelto":false,"q":"how much have I spent on ice cream in October?","clave":{"t":"suma","minor":41000}}
+{"id":"Y-en-f31","lang":"en","libro":"S4a","con":"ice cream","suelto":false,"q":"should I drop ice cream?","clave":{"t":"igual"}}
+{"id":"Y-en-f32","lang":"en","libro":"S3a","con":"ice cream","suelto":false,"q":"when did I last pay for ice cream?","clave":{"t":"igual"}}
+{"id":"Y-en-065","lang":"en","libro":"S1a","con":"gym membership","suelto":true,"q":"in December, how much did I spend on gym membership?","clave":{"t":"suma","minor":27700}}
+{"id":"Y-en-066","lang":"en","libro":"S2a","con":"gym membership","suelto":true,"q":"how much money went to gym membership last year?","clave":{"t":"suma","minor":241800}}
+{"id":"Y-en-067","lang":"en","libro":"S3a","con":"gym membership","suelto":true,"q":"how much have I spent on gym membership in October?","clave":{"t":"suma","minor":26400}}
+{"id":"Y-en-068","lang":"en","libro":"S4a","con":"gym membership","suelto":true,"q":"since November, how much did I spend on gym membership?","clave":{"t":"suma","minor":151800}}
+{"id":"Y-en-f33","lang":"en","libro":"S1a","con":"gym membership","suelto":true,"q":"how much does gym membership cost?","clave":{"t":"igual"}}
+{"id":"Y-en-f34","lang":"en","libro":"S4a","con":"gym membership","suelto":true,"q":"how often do I pay for gym membership?","clave":{"t":"igual"}}
+{"id":"Y-en-069","lang":"en","libro":"S2a","con":"medicine","suelto":false,"q":"how much money went to medicine last year?","clave":{"t":"suma","minor":2150000}}
+{"id":"Y-en-070","lang":"en","libro":"S3a","con":"medicine","suelto":false,"q":"how much have I spent on medicine in October?","clave":{"t":"suma","minor":41000}}
+{"id":"Y-en-071","lang":"en","libro":"S4a","con":"medicine","suelto":false,"q":"since November, how much did I spend on medicine?","clave":{"t":"suma","minor":1380000}}
+{"id":"Y-en-072","lang":"en","libro":"S1a","con":"medicine","suelto":false,"q":"how much money went to medicine this year?","clave":{"t":"suma","minor":69000}}
+{"id":"Y-en-f35","lang":"en","libro":"S2a","con":"medicine","suelto":false,"q":"what's my budget for medicine?","clave":{"t":"igual"}}
+{"id":"Y-en-f36","lang":"en","libro":"S1a","con":"medicine","suelto":false,"q":"how much did I spend on balloons in December?","clave":{"t":"igual"}}
+{"id":"Y-en-073","lang":"en","libro":"S3a","con":"kids soccer","suelto":true,"q":"how much did I spend on kids soccer in October?","clave":{"t":"suma","minor":26400}}
+{"id":"Y-en-074","lang":"en","libro":"S4a","con":"kids soccer","suelto":true,"q":"how much did i pay for my kids soccer since November","clave":{"t":"suma","minor":151800}}
+{"id":"Y-en-075","lang":"en","libro":"S1a","con":"kids soccer","suelto":true,"q":"hey, how much did I spend on kids soccer this year?","clave":{"t":"suma","minor":63700}}
+{"id":"Y-en-076","lang":"en","libro":"S2a","con":"kids soccer","suelto":true,"q":"how much did I spend on kids soccer in the last four months?","clave":{"t":"suma","minor":91400}}
+{"id":"Y-en-f37","lang":"en","libro":"S3a","con":"kids soccer","suelto":true,"q":"when did I last pay for kids soccer?","clave":{"t":"igual"}}
+{"id":"Y-en-f38","lang":"en","libro":"S2a","con":"kids soccer","suelto":true,"q":"should I drop kids soccer?","clave":{"t":"igual"}}
+{"id":"Y-en-077","lang":"en","libro":"S4a","con":"plumber","suelto":false,"q":"how much did i pay for my plumber since November","clave":{"t":"suma","minor":1380000}}
+{"id":"Y-en-078","lang":"en","libro":"S1a","con":"plumber","suelto":false,"q":"hey, how much did I spend on plumber this year?","clave":{"t":"suma","minor":69000}}
+{"id":"Y-en-079","lang":"en","libro":"S2a","con":"plumber","suelto":false,"q":"how much did I spend on plumber in the last four months?","clave":{"t":"suma","minor":1290000}}
+{"id":"Y-en-080","lang":"en","libro":"S3a","con":"plumber","suelto":false,"q":"how much did i pay for my plumber last month","clave":{"t":"suma","minor":41000}}
+{"id":"Y-en-f39","lang":"en","libro":"S4a","con":"plumber","suelto":false,"q":"how often do I pay for plumber?","clave":{"t":"igual"}}
+{"id":"Y-en-f40","lang":"en","libro":"S3a","con":"plumber","suelto":false,"q":"how much does plumber cost?","clave":{"t":"igual"}}
+{"id":"Y-en-081","lang":"en","libro":"S1a","con":"phone top up","suelto":true,"q":"hey, how much did I spend on phone top up this year?","clave":{"t":"suma","minor":63700}}
+{"id":"Y-en-082","lang":"en","libro":"S2a","con":"phone top up","suelto":true,"q":"how much did I spend on phone top up in the last four months?","clave":{"t":"suma","minor":91400}}
+{"id":"Y-en-083","lang":"en","libro":"S3a","con":"phone top up","suelto":true,"q":"how much did i pay for my phone top up last month","clave":{"t":"suma","minor":33600}}
+{"id":"Y-en-084","lang":"en","libro":"S4a","con":"phone top up","suelto":true,"q":"hey, how much did I spend on phone top up since October 2026?","clave":{"t":"suma","minor":187200}}
+{"id":"Y-en-f41","lang":"en","libro":"S1a","con":"phone top up","suelto":true,"q":"how much did I spend on balloons in December?","clave":{"t":"igual"}}
+{"id":"Y-en-f42","lang":"en","libro":"S4a","con":"phone top up","suelto":true,"q":"what's my budget for phone top up?","clave":{"t":"igual"}}
+{"id":"Y-en-085","lang":"en","libro":"S2a","con":"home internet","suelto":false,"q":"how much have I spent on home internet in the last four months?","clave":{"t":"suma","minor":1290000}}
+{"id":"Y-en-086","lang":"en","libro":"S3a","con":"home internet","suelto":false,"q":"last month, how much did I spend on home internet?","clave":{"t":"suma","minor":41000}}
+{"id":"Y-en-087","lang":"en","libro":"S4a","con":"home internet","suelto":false,"q":"how much money went to home internet since October 2026?","clave":{"t":"suma","minor":1840000}}
+{"id":"Y-en-088","lang":"en","libro":"S1a","con":"home internet","suelto":false,"q":"how much have I spent on home internet in December?","clave":{"t":"suma","minor":69000}}
+{"id":"Y-en-f43","lang":"en","libro":"S2a","con":"home internet","suelto":false,"q":"should I drop home internet?","clave":{"t":"igual"}}
+{"id":"Y-en-f44","lang":"en","libro":"S1a","con":"home internet","suelto":false,"q":"when did I last pay for home internet?","clave":{"t":"igual"}}
+{"id":"Y-en-089","lang":"en","libro":"S3a","con":"church offering","suelto":true,"q":"last month, how much did I spend on church offering?","clave":{"t":"suma","minor":33600}}
+{"id":"Y-en-090","lang":"en","libro":"S4a","con":"church offering","suelto":true,"q":"how much money went to church offering since October 2026?","clave":{"t":"suma","minor":187200}}
+{"id":"Y-en-091","lang":"en","libro":"S1a","con":"church offering","suelto":true,"q":"how much have I spent on church offering in December?","clave":{"t":"suma","minor":27700}}
+{"id":"Y-en-092","lang":"en","libro":"S2a","con":"church offering","suelto":true,"q":"last year, how much did I spend on church offering?","clave":{"t":"suma","minor":241800}}
+{"id":"Y-en-f45","lang":"en","libro":"S3a","con":"church offering","suelto":true,"q":"how much does church offering cost?","clave":{"t":"igual"}}
+{"id":"Y-en-f46","lang":"en","libro":"S2a","con":"church offering","suelto":true,"q":"how often do I pay for church offering?","clave":{"t":"igual"}}
+{"id":"Y-en-093","lang":"en","libro":"S4a","con":"toys","suelto":false,"q":"how much money went to toys since October 2026?","clave":{"t":"suma","minor":1840000}}
+{"id":"Y-en-094","lang":"en","libro":"S1a","con":"toys","suelto":false,"q":"how much have I spent on toys in December?","clave":{"t":"suma","minor":69000}}
+{"id":"Y-en-095","lang":"en","libro":"S2a","con":"toys","suelto":false,"q":"last year, how much did I spend on toys?","clave":{"t":"suma","minor":2150000}}
+{"id":"Y-en-096","lang":"en","libro":"S3a","con":"toys","suelto":false,"q":"how much money went to toys in October?","clave":{"t":"suma","minor":57900}}
+{"id":"Y-en-f47","lang":"en","libro":"S4a","con":"toys","suelto":false,"q":"what's my budget for toys?","clave":{"t":"igual"}}
+{"id":"Y-en-f48","lang":"en","libro":"S3a","con":"toys","suelto":false,"q":"how much did I spend on balloons in December?","clave":{"t":"igual"}}
