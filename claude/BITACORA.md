@@ -84,6 +84,7 @@ Y de fondo, recontrastar todo contra la última versión viva: ~~1.3.1070~~, en 
 | **Seguir la cuenta, tercera**: busca el cambio | `monto-hilo-3/` | **50 y 46 de 50**; en las sucias sube de 12 a 42 de 48; 0 de 48 de fuera | **no pasa** en inglés: leyó «at once» como 11. Sigue `monto-hilo-4/` |
 | **Seguir la cuenta, cuarta**: números de un solo idioma | `monto-hilo-4/` | 40 de 48 en cada idioma, 4 falsos; se mete en 2 de 24 | **no pasa**: «le bajo a dos» lo tomó por precio. Sigue `monto-hilo-5/` |
 | **Recontraste contra la 1.3.1074** | `recontraste-1074/` | 11,528 + 14,104 filas y todo lo demás: 0 distintas | es la base desde hoy; `todo.sh` lo corre entero en una orden |
+| **Seguir la cuenta, quinta**: más callada | `monto-hilo-5/` | 34 y 26 de 50; **0 falsos, 0 de 48 de fuera** | **no pasa** en inglés: le falta vocabulario. Sigue `monto-hilo-6/`, con dos exámenes a la vez |
 
 **Especímenes del motor:** dieciséis más en `especimenes-2/`, contra la 1.3.1070; el peor, la meta de ahorro tomada por cuota. diez defectos con su cuenta en `especimenes-motor/`, uno de ellos dudoso.
 
