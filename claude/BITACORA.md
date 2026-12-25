@@ -5,12 +5,12 @@ Orden permanente de la casa (2026-12-25): especializar el territorio de la cabez
 ## Dónde estoy
 La fila está terminada: 18 familias, el repaso de mis jueces (`repaso-jueces/`) y la mirada de conjunto (`conjunto/`). Sigue lo que la casa falle y las versiones 2, que piden material nuevo.
 
-Cerrada la fila entera con vetos de frontera (`fila/`). Cerrada `no-pago/`, la ley 24. Sigue la fila del contrato largo (2026-12-25), en su orden:
-1. Cerrar la línea abierta: `fila/` y `rojo/` están; falta la versión 2 de `ley-uno`, con vocabulario cerrado.
+Cerrada la fila entera con vetos de frontera (`fila/`). Cerrada `ley-uno-2/`. Sigue la fila del contrato largo (2026-12-25), en su orden:
+1. ~~Cerrar la línea abierta~~: hecho (`fila/`, `rojo/`, `no-pago/`, `ley-uno-2/`).
 2. Los 14 cruces malos del conjunto, con material nuevo, y el veto delante de todas las piezas.
 3. Responder las preguntas aparcadas con las leyes y los fallos por defecto, cada una con su fila de prueba.
 4. Segundo examen para cada familia con menos de 100 filas de dentro; historia, la primera.
-5. Factibilidad y la ley uno en libros con pagos programados.
+5. ~~Factibilidad y la ley uno en libros con pagos programados~~: medido en `ley-uno-2/`, con los libros nuevos de `taller2/`.
 6. La alumna destilada de la mina, reproducible.
 7. Las 42 familias de «nada», una pasada de confirmación.
 8. Pasada de español: bocas corta, calle y dictado.
@@ -41,6 +41,7 @@ Y de fondo, recontrastar todo contra la última versión viva. Los defectos del 
 | La ley 1 dicha de cualquier modo | `ley-uno/` | en su examen 72 de 72 y 72 de 72 (fila de hoy 41 y 35), pero se mete en 70 de 321 frases viejas donde había que callar | **no se propone**; 2 preguntas aparcadas |
 | «Si gasto X, ¿quedo en rojo?» | `rojo/` | 36 de 36 (es) y 36 de 36 (en); motor y fila de hoy, 3 y 0; se mete en 0 de 72 y en 0 de 321 frases viejas. Mismo autor para examen y gramática: el pleno no mide cuántas formas entiende | propuesta; 2 preguntas aparcadas |
 | «¿Qué pasa si no pago X?» (ley 24) | `no-pago/` | 36 de 36 (es) y 36 de 36 (en); motor y fila de hoy, 0 y 0; se mete en 0 de 48. Pleno sospechoso: misma mano | propuesta; escribe la respuesta |
+| La ley 22 en vocabulario cerrado | `ley-uno-2/` | 58 de 58 (es) y 58 de 58 (en); fila de hoy 34 y 32; motor 7 y 5; no añade ninguna metida (la primera versión, 31) y 0 de 321 frases viejas. Pleno sospechoso | propuesta; sustituye a `ley-uno` |
 
 **Especímenes del motor:** diez defectos con su cuenta en `especimenes-motor/`, uno de ellos dudoso.
 

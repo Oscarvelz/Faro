@@ -1,0 +1,361 @@
+{
+ "las dos": {
+  "dentro": 116,
+  "fuera": 88,
+  "dentro, callado": 41,
+  "fuera, callado": 33,
+  "terreno": {
+   "otra pregunta": 41,
+   "falso": 12,
+   "mudo": 51,
+   "bien": 12
+  },
+  "detras": {
+   "la fila": {
+    "dentro": {
+     "bien": 24,
+     "mudo": 17
+    },
+    "fuera": {
+     "mudo": 32,
+     "se mete": 1
+    },
+    "neto": 23
+   },
+   "con ley 2": {
+    "dentro": {
+     "bien": 41
+    },
+    "fuera": {
+     "mudo": 32,
+     "se mete": 1
+    },
+    "neto": 40
+   },
+   "ley 2 sola": {
+    "dentro": {
+     "bien": 41
+    },
+    "fuera": {
+     "mudo": 33
+    },
+    "neto": 41
+   },
+   "con ley 1": {
+    "dentro": {
+     "bien": 35,
+     "mudo": 6
+    },
+    "fuera": {
+     "se mete": 19,
+     "mudo": 14
+    },
+    "neto": 16
+   },
+   "grande": {
+    "dentro": {
+     "mudo": 41
+    },
+    "fuera": {
+     "mudo": 32,
+     "se mete": 1
+    },
+    "neto": -1
+   },
+   "fija": {
+    "dentro": {
+     "otra pregunta": 15,
+     "falso": 26
+    },
+    "fuera": {
+     "se mete": 33
+    },
+    "neto": -126
+   }
+  },
+  "delante": {
+   "la fila": {
+    "dentro": {
+     "bien": 66,
+     "mudo": 26,
+     "otra pregunta": 20,
+     "falso": 4
+    },
+    "fuera": {
+     "deja pasar": 84,
+     "se mete": 4
+    },
+    "estropea lo que estaba bien": 0
+   },
+   "con ley 2": {
+    "dentro": {
+     "bien": 116
+    },
+    "fuera": {
+     "deja pasar": 84,
+     "se mete": 4
+    },
+    "estropea lo que estaba bien": 0
+   },
+   "ley 2 sola": {
+    "dentro": {
+     "bien": 116
+    },
+    "fuera": {
+     "deja pasar": 88
+    },
+    "estropea lo que estaba bien": 0
+   },
+   "con ley 1": {
+    "dentro": {
+     "bien": 96,
+     "mudo": 12,
+     "otra pregunta": 8
+    },
+    "fuera": {
+     "se mete": 35,
+     "deja pasar": 53
+    },
+    "estropea lo que estaba bien": 0
+   }
+  }
+ },
+ "español": {
+  "dentro": 58,
+  "fuera": 44,
+  "dentro, callado": 23,
+  "fuera, callado": 16,
+  "terreno": {
+   "otra pregunta": 17,
+   "falso": 4,
+   "mudo": 30,
+   "bien": 7
+  },
+  "detras": {
+   "la fila": {
+    "dentro": {
+     "bien": 12,
+     "mudo": 11
+    },
+    "fuera": {
+     "mudo": 16
+    },
+    "neto": 12
+   },
+   "con ley 2": {
+    "dentro": {
+     "bien": 23
+    },
+    "fuera": {
+     "mudo": 16
+    },
+    "neto": 23
+   },
+   "ley 2 sola": {
+    "dentro": {
+     "bien": 23
+    },
+    "fuera": {
+     "mudo": 16
+    },
+    "neto": 23
+   },
+   "con ley 1": {
+    "dentro": {
+     "bien": 20,
+     "mudo": 3
+    },
+    "fuera": {
+     "se mete": 10,
+     "mudo": 6
+    },
+    "neto": 10
+   },
+   "grande": {
+    "dentro": {
+     "mudo": 23
+    },
+    "fuera": {
+     "mudo": 16
+    },
+    "neto": 0
+   },
+   "fija": {
+    "dentro": {
+     "otra pregunta": 9,
+     "falso": 14
+    },
+    "fuera": {
+     "se mete": 16
+    },
+    "neto": -67
+   }
+  },
+  "delante": {
+   "la fila": {
+    "dentro": {
+     "bien": 34,
+     "mudo": 17,
+     "otra pregunta": 7
+    },
+    "fuera": {
+     "deja pasar": 42,
+     "se mete": 2
+    },
+    "estropea lo que estaba bien": 0
+   },
+   "con ley 2": {
+    "dentro": {
+     "bien": 58
+    },
+    "fuera": {
+     "deja pasar": 42,
+     "se mete": 2
+    },
+    "estropea lo que estaba bien": 0
+   },
+   "ley 2 sola": {
+    "dentro": {
+     "bien": 58
+    },
+    "fuera": {
+     "deja pasar": 44
+    },
+    "estropea lo que estaba bien": 0
+   },
+   "con ley 1": {
+    "dentro": {
+     "bien": 49,
+     "mudo": 7,
+     "otra pregunta": 2
+    },
+    "fuera": {
+     "se mete": 18,
+     "deja pasar": 26
+    },
+    "estropea lo que estaba bien": 0
+   }
+  }
+ },
+ "inglés": {
+  "dentro": 58,
+  "fuera": 44,
+  "dentro, callado": 18,
+  "fuera, callado": 17,
+  "terreno": {
+   "otra pregunta": 24,
+   "falso": 8,
+   "mudo": 21,
+   "bien": 5
+  },
+  "detras": {
+   "la fila": {
+    "dentro": {
+     "bien": 12,
+     "mudo": 6
+    },
+    "fuera": {
+     "mudo": 16,
+     "se mete": 1
+    },
+    "neto": 11
+   },
+   "con ley 2": {
+    "dentro": {
+     "bien": 18
+    },
+    "fuera": {
+     "mudo": 16,
+     "se mete": 1
+    },
+    "neto": 17
+   },
+   "ley 2 sola": {
+    "dentro": {
+     "bien": 18
+    },
+    "fuera": {
+     "mudo": 17
+    },
+    "neto": 18
+   },
+   "con ley 1": {
+    "dentro": {
+     "bien": 15,
+     "mudo": 3
+    },
+    "fuera": {
+     "se mete": 9,
+     "mudo": 8
+    },
+    "neto": 6
+   },
+   "grande": {
+    "dentro": {
+     "mudo": 18
+    },
+    "fuera": {
+     "mudo": 16,
+     "se mete": 1
+    },
+    "neto": -1
+   },
+   "fija": {
+    "dentro": {
+     "otra pregunta": 6,
+     "falso": 12
+    },
+    "fuera": {
+     "se mete": 17
+    },
+    "neto": -59
+   }
+  },
+  "delante": {
+   "la fila": {
+    "dentro": {
+     "bien": 32,
+     "mudo": 9,
+     "otra pregunta": 13,
+     "falso": 4
+    },
+    "fuera": {
+     "deja pasar": 42,
+     "se mete": 2
+    },
+    "estropea lo que estaba bien": 0
+   },
+   "con ley 2": {
+    "dentro": {
+     "bien": 58
+    },
+    "fuera": {
+     "deja pasar": 42,
+     "se mete": 2
+    },
+    "estropea lo que estaba bien": 0
+   },
+   "ley 2 sola": {
+    "dentro": {
+     "bien": 58
+    },
+    "fuera": {
+     "deja pasar": 44
+    },
+    "estropea lo que estaba bien": 0
+   },
+   "con ley 1": {
+    "dentro": {
+     "bien": 47,
+     "mudo": 5,
+     "otra pregunta": 6
+    },
+    "fuera": {
+     "se mete": 17,
+     "deja pasar": 27
+    },
+    "estropea lo que estaba bien": 0
+   }
+  }
+ }
+}
