@@ -1,0 +1,364 @@
+[
+{
+"q": "Divide 120 entre 4",
+"lang": "es",
+"clave": {
+"t": "cada",
+"minor": 3000
+},
+"r": {
+"kind": "answer",
+"v": "Repartido en 4 partes: $30 cada una."
+},
+"mano": "bien"
+},
+{
+"q": "Divide 100 entre 3",
+"lang": "es",
+"clave": {
+"t": "cada",
+"minor": 3333
+},
+"r": {
+"kind": "answer",
+"v": "Repartido en 3 partes: $33.33 cada una, y sobran $0.01 sin repartir."
+},
+"mano": "bien"
+},
+{
+"q": "Divide 210 entre Ana, Leo y yo",
+"lang": "es",
+"clave": {
+"t": "cada",
+"minor": 7000
+},
+"r": {
+"kind": "answer",
+"v": "La cuenta de $210 entre 3: Ana $70 · Leo $70 · Tú $70."
+},
+"mano": "bien"
+},
+{
+"q": "Divide 96 más 10% de propina entre 4",
+"lang": "es",
+"clave": {
+"t": "cada",
+"minor": 2640
+},
+"r": {
+"kind": "answer",
+"v": "Repartido en 4 partes: $24 cada una."
+},
+"mano": "falso"
+},
+{
+"q": "¿Cuánto es la mitad de 200?",
+"lang": "es",
+"clave": {
+"t": "cada",
+"minor": 10000
+},
+"r": {
+"kind": "answer",
+"v": "La mitad de $200 es $100."
+},
+"mano": "bien"
+},
+{
+"q": "Divide 60 entre 2 amigos y yo",
+"lang": "es",
+"clave": {
+"t": "cada",
+"minor": 2000
+},
+"r": {
+"kind": "answer",
+"v": "Repartido en 2 partes: $30 cada una."
+},
+"mano": "falso"
+},
+{
+"q": "a escote 84 los cuatro",
+"lang": "es",
+"clave": {
+"t": "cada",
+"minor": 2100
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "Split 120 between 4",
+"lang": "en",
+"clave": {
+"t": "cada",
+"minor": 3000
+},
+"r": {
+"kind": "answer",
+"v": "Split 4 ways: C$30 each."
+},
+"mano": "bien"
+},
+{
+"q": "Split 96.50 between 4",
+"lang": "en",
+"clave": {
+"t": "cada",
+"minor": 2412
+},
+"r": {
+"kind": "answer",
+"v": "Split 4 ways: C$24.12 each, with C$0.02 left over."
+},
+"mano": "bien"
+},
+{
+"q": "Split 210 between Ana, Leo and me",
+"lang": "en",
+"clave": {
+"t": "cada",
+"minor": 7000
+},
+"r": {
+"kind": "answer",
+"v": "The C$210 bill split 3 ways: Ana C$70 · Leo C$70 · You C$70."
+},
+"mano": "bien"
+},
+{
+"q": "Split 96 plus 10% tip between 4",
+"lang": "en",
+"clave": {
+"t": "cada",
+"minor": 2640
+},
+"r": {
+"kind": "answer",
+"v": "Split 4 ways: C$24 each."
+},
+"mano": "falso"
+},
+{
+"q": "What is half of 200?",
+"lang": "en",
+"clave": {
+"t": "cada",
+"minor": 10000
+},
+"r": {
+"kind": "answer",
+"v": "Half of C$200 is C$100."
+},
+"mano": "bien"
+},
+{
+"q": "Split 60 between 2 friends and me",
+"lang": "en",
+"clave": {
+"t": "cada",
+"minor": 2000
+},
+"r": {
+"kind": "answer",
+"v": "Split 2 ways: C$30 each."
+},
+"mano": "falso"
+},
+{
+"q": "go dutch on 84, four of us",
+"lang": "en",
+"clave": {
+"t": "cada",
+"minor": 2100
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "Divide 120 entre 4",
+"lang": "es",
+"clave": {
+"t": "cada",
+"minor": 3000
+},
+"r": {
+"kind": "answer",
+"v": "Repartido en 4 partes: $24 cada una."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "Divide 120 entre 4",
+"lang": "es",
+"clave": {
+"t": "cada",
+"minor": 3000
+},
+"r": {
+"kind": "answer",
+"v": "Este mes gastaste $30."
+},
+"mano": "otra pregunta",
+"fabricada": true
+},
+{
+"q": "Divide 100 entre 3",
+"lang": "es",
+"clave": {
+"t": "cada",
+"minor": 3333
+},
+"r": {
+"kind": "answer",
+"v": "Repartido en 3 partes: $33.34 cada una, y sobran $0.01 sin repartir."
+},
+"mano": "bien",
+"fabricada": true
+},
+{
+"q": "Divide 100 entre 3",
+"lang": "es",
+"clave": {
+"t": "cada",
+"minor": 3333
+},
+"r": {
+"kind": "answer",
+"v": "Repartido en 3 partes: $33.35 cada una, y sobran $0.01 sin repartir."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "Divide 210 entre Ana, Leo y yo",
+"lang": "es",
+"clave": {
+"t": "cada",
+"minor": 7000
+},
+"r": {
+"kind": "answer",
+"v": "La cuenta de $210 entre 3: Ana $70 · Leo $69 · Tú $70."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "Divide 96 más 10% de propina entre 4",
+"lang": "es",
+"clave": {
+"t": "cada",
+"minor": 2640
+},
+"r": {
+"kind": "answer",
+"v": "Repartido en 4 partes: $26.40 cada una."
+},
+"mano": "bien",
+"fabricada": true
+},
+{
+"q": "¿Cuánto es la mitad de 200?",
+"lang": "es",
+"clave": {
+"t": "cada",
+"minor": 10000
+},
+"r": {
+"kind": "answer",
+"v": "La mitad de $200 es $150."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "Split 120 between 4",
+"lang": "en",
+"clave": {
+"t": "cada",
+"minor": 3000
+},
+"r": {
+"kind": "answer",
+"v": "Split 4 ways: C$40 each."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "Split 96.50 between 4",
+"lang": "en",
+"clave": {
+"t": "cada",
+"minor": 2412
+},
+"r": {
+"kind": "answer",
+"v": "Split 4 ways: C$24.62 each, with C$0.02 left over."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "Split 210 between Ana, Leo and me",
+"lang": "en",
+"clave": {
+"t": "cada",
+"minor": 7000
+},
+"r": {
+"kind": "answer",
+"v": "The C$210 bill split 3 ways: Ana C$70 · Leo C$70 · You C$0."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "Split 96 plus 10% tip between 4",
+"lang": "en",
+"clave": {
+"t": "cada",
+"minor": 2640
+},
+"r": {
+"kind": "answer",
+"v": "Split 4 ways: C$26.40 each."
+},
+"mano": "bien",
+"fabricada": true
+},
+{
+"q": "What is half of 200?",
+"lang": "en",
+"clave": {
+"t": "cada",
+"minor": 10000
+},
+"r": {
+"kind": "answer",
+"v": "Half of C$200 is C$200."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "Split 60 between 2 friends and me",
+"lang": "en",
+"clave": {
+"t": "cada",
+"minor": 2000
+},
+"r": {
+"kind": "answer",
+"v": "Split 2 ways: C$20 each."
+},
+"mano": "bien",
+"fabricada": true
+}
+]
