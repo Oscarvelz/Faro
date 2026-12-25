@@ -9678,3 +9678,16 @@ de la casa y las seis deudas de la ola
 (La corrida madre murió en el chunk 02
 con un reinicio de la máquina y se
 reanudó sobre la misma copia.)
+
+## 1.3.1063 — LA SALIDA DE LA CABEZA GRANDE DEL OÍDO (2026-12-25)
+
+Decisión de Oscar del 2026-12-25, sobre la medida en circuito de Claude (0 aciertos por su cuenta en 10.066 mudos, 1.057 falsos añadidos en el ×12, la cifra del ejemplo contestada sola, «me deben» vuelto «debo» 496 de 498): la cabeza grande del oído SALE del circuito del Asesor. Diagnóstico y ruta: ~/workspace/traslado/DIAGNOSTICO-SALIDA-OIDO.md.
+
+- Sale entero el paquete src/lib/faro/oido/ (cabeza, tokenizer, decidir, mapa, cliente, bajada y su cerca de bajada) y su cerca src/lib/faro/oido.test.ts, SIN curarla: sale a custodia (~/workspace/oido-grande/fuente/, junto al zip de los bytes del teléfono) para el programa futuro de especialización; ponerla al día es la primera tarea de ese programa, declarada en el diagnóstico.
+- En la caja (ask-box.tsx) se apagan oirPregunta y su llamada, la tarjeta «Entendí» y las tarjetas de candidatas, elegirOido, la chip de bajada con bajarOido y empezarBajada (en la tarjeta de desconocido y en reposo), los estados del oído y los tres imports; el registro de correcciones guardarCorreccion sale con la tarjeta, era el cuaderno de la cabeza. Lo que queda como única superficie es la que ya vive en todo teléfono sin el paquete: el desconocido honesto («Eso todavía no lo sé responder. Esto sí:») con las chips del banco.
+- Lo publicado bajo ./oido/ (las piezas ligeras del motor de inferencia) deja de ofrecerse: public/oido/ sale del árbol y del dist.
+- NO se tocan las dos homónimas: la cabeza OÍDO del motor (cabeza-oido.ts, que vota dentro de answerBankQuestion) y el oído de notificaciones de panel.tsx.
+- EL RETIRO DEL BUCKET DE SUPABASE QUEDA ASENTADO COMO PASO DE LA MANO DE OSCAR: el peso del modelo no vive en ./oido/ sino en el bucket PRIVADO «oido» de Supabase, y retirarlo pide la llave de servicio (service role) o el panel de Supabase; la app y esta casa llevan solo la llave anónima, así que el paso exacto es: en el panel de Supabase, Storage → bucket «oido» → borrar todos sus archivos (el bucket puede quedar vacío). La custodia está verificada en casa y en el Drive de Oscar, así que no se pierde nada. Hasta que ese paso se haga, una versión vieja ya instalada podría seguir pidiendo la URL firmada; ninguna versión nueva la pide ni la ofrece.
+- En los teléfonos que ya bajaron el paquete, sus bytes quedan en su almacenamiento hasta que la persona borre los datos de la app; ninguna versión puede recogerlos. La salida garantiza que nada los lee ni los vuelve a ofrecer.
+- Vara de la ola, escrita antes: el par de campo de la corrida sale en cero distintos (el campo corre sobre answerBankQuestion, que nunca llevó el oído encima); los mudos de la caja suben por la cuenta que el oído «convertía», declarado de antemano como NO regresión: esos turnos nunca fueron respuestas, fueron sustituciones.
+Corrida red1063: 7.950 pruebas, tipos en cero; el conjunto de fallos es idéntico al de la 1062 (los parados de la casa y las deudas nombradas de la ola de Inspiration de la 1047), ninguno de esta ola. La copia de la corrida trae 9 pruebas menos: las de la cerca del oído y de su bajada, que salieron con el paquete a custodia.
