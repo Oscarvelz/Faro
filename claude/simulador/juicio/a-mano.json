@@ -1,0 +1,528 @@
+[
+{
+"q": "Si pago 29 al mes a mis deudas, ¿cuándo termino?",
+"lang": "es",
+"clave": {
+"t": "cuando",
+"nombra": null,
+"planes": [
+{
+"cuota": 2900,
+"meses": 5,
+"antes": 10,
+"interes": 0
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "Pagando $29 al mes sobre los $145 que quedan, sales de deudas en 5 meses — terminas en abril 2027 — y el interés total del camino es $0. Contra tu ritmo actual ($15 al mes, 10 meses, $0 de intereses), este camino te ahorra 5 meses y $0 de intereses."
+},
+"mano": "bien"
+},
+{
+"q": "Si pago $6 más al mes a mis deudas, ¿cuándo termino?",
+"lang": "es",
+"clave": {
+"t": "cuando",
+"nombra": null,
+"planes": [
+{
+"cuota": 2100,
+"meses": 7,
+"antes": 10,
+"interes": 0
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "Pagando $21 al mes (tu ritmo de $15 más los $6 extra) sobre los $145 que quedan, sales de deudas en 7 meses — terminas en junio 2027 — y el interés total del camino es $0. Contra tu ritmo actual ($15 al mes, 10 meses, $0 de intereses), este camino te ahorra 3 meses y $0 de intereses."
+},
+"mano": "bien"
+},
+{
+"q": "Si pago 17 al mes a Efraín, ¿cuándo termino?",
+"lang": "es",
+"clave": {
+"t": "cuando",
+"nombra": null,
+"planes": [
+{
+"cuota": 1700,
+"meses": 9,
+"antes": 10,
+"interes": 0
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "Sí, puedes con ese gasto. Tu queda de hoy es $886; lo programado del mes te deja en $886; con el gasto que se repite, contado este mes ($17) el mes cierra en $869. Y mes a mes también cabe: tu mes típico deja $1,735 libres (la mediana de tus 15 meses) y el gasto que se repite pide $17. Tu margen de seguridad: podrías gastar hasta $869 más en el mes sin que ningún día quede en negativo."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "Si pago $19 cada quincena a mis deudas, ¿cuándo termino?",
+"lang": "es",
+"clave": {
+"t": "cuando",
+"nombra": null,
+"planes": [
+{
+"cuota": 3800,
+"meses": 4,
+"antes": 10,
+"interes": 0
+},
+{
+"cuota": 4117,
+"meses": 4,
+"antes": 10,
+"interes": 0
+},
+{
+"cuota": 3853,
+"meses": 4,
+"antes": 10,
+"interes": 0
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "Pagando $19 al mes sobre los $145 que quedan, sales de deudas en 8 meses — terminas en julio 2027 — y el interés total del camino es $0. Contra tu ritmo actual ($15 al mes, 10 meses, $0 de intereses), este camino te ahorra 2 meses y $0 de intereses."
+},
+"mano": "falso"
+},
+{
+"q": "Si pago 29 al mes a mis deudas, ¿cuánto me ahorro?",
+"lang": "es",
+"clave": {
+"t": "ahorro",
+"nombra": null,
+"planes": [
+{
+"cuota": 2900,
+"meses": 5,
+"antes": 10,
+"interes": 0
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "Pagando $29 al mes sobre los $145 que quedan, sales de deudas en 5 meses — terminas en abril 2027 — y el interés total del camino es $0. Contra tu ritmo actual ($15 al mes, 10 meses, $0 de intereses), este camino te ahorra 5 meses y $0 de intereses."
+},
+"mano": "bien"
+},
+{
+"q": "¿Cuánto tengo que pagar al mes para saldar mis deudas en 6 meses?",
+"lang": "es",
+"clave": {
+"t": "meta",
+"N": 6,
+"nombra": null,
+"planes": [
+{
+"cuota": 2417,
+"meses": 6,
+"antes": 10,
+"interes": 0
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "Pagando $6 al mes sobre los $145 que quedan, sales de deudas en 25 meses — terminas en diciembre 2028 — y el interés total del camino es $0. Contra tu ritmo actual ($15 al mes, 10 meses, $0 de intereses), este camino te cuesta 15 meses más y $0 más de intereses."
+},
+"mano": "falso"
+},
+{
+"q": "¿y el doble a la deuda?",
+"lang": "es",
+"clave": {
+"t": "cuando",
+"nombra": null,
+"planes": [
+{
+"cuota": 3000,
+"meses": 5,
+"antes": 10,
+"interes": 0
+}
+]
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "If I pay 320 a month on my debts, when do I finish?",
+"lang": "en",
+"clave": {
+"t": "cuando",
+"nombra": null,
+"planes": [
+{
+"cuota": 32000,
+"meses": 5,
+"antes": 10,
+"interes": 0
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "Paying C$320 a month on the C$1,596 still owed, you're debt-free in 5 months — done in April 2027 — and the path's total interest is C$0. Against your current pace (C$168 a month, 10 months, C$0 of interest), this path saves you 5 months and C$0 of interest."
+},
+"mano": "bien"
+},
+{
+"q": "If I pay C$68 more a month on my debts, when do I finish?",
+"lang": "en",
+"clave": {
+"t": "cuando",
+"nombra": null,
+"planes": [
+{
+"cuota": 23600,
+"meses": 7,
+"antes": 10,
+"interes": 0
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "Paying C$236 a month (your C$168 pace plus the C$68 extra) on the C$1,596 still owed, you're debt-free in 7 months — done in June 2027 — and the path's total interest is C$0. Against your current pace (C$168 a month, 10 months, C$0 of interest), this path saves you 3 months and C$0 of interest."
+},
+"mano": "bien"
+},
+{
+"q": "If I pay 41 a week on my debts, when do I finish?",
+"lang": "en",
+"clave": {
+"t": "cuando",
+"nombra": null,
+"planes": [
+{
+"cuota": 16400,
+"meses": 10,
+"antes": 10,
+"interes": 0
+},
+{
+"cuota": 17767,
+"meses": 9,
+"antes": 10,
+"interes": 0
+}
+]
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "If I pay C$399 a month on my debts, how much do I save?",
+"lang": "en",
+"clave": {
+"t": "ahorro",
+"nombra": null,
+"planes": [
+{
+"cuota": 39900,
+"meses": 4,
+"antes": 10,
+"interes": 0
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "Paying C$399 a month on the C$1,596 still owed, you're debt-free in 4 months — done in March 2027 — and the path's total interest is C$0. Against your current pace (C$168 a month, 10 months, C$0 of interest), this path saves you 6 months and C$0 of interest."
+},
+"mano": "bien"
+},
+{
+"q": "How much do I have to pay a month to clear my debts in 8 months?",
+"lang": "en",
+"clave": {
+"t": "meta",
+"N": 8,
+"nombra": null,
+"planes": [
+{
+"cuota": 19950,
+"meses": 8,
+"antes": 10,
+"interes": 0
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "Paying C$8 a month on the C$1,596 still owed, you're debt-free in 200 months — done in July 2043 — and the path's total interest is C$0. Against your current pace (C$168 a month, 10 months, C$0 of interest), this path costs you 190 more months and C$0 more interest."
+},
+"mano": "falso"
+},
+{
+"q": "Si pago 29 al mes a mis deudas, ¿cuándo termino?",
+"lang": "es",
+"clave": {
+"t": "cuando",
+"nombra": null,
+"planes": [
+{
+"cuota": 2900,
+"meses": 5,
+"antes": 10,
+"interes": 0
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "Pagando $29 al mes sobre los $145 que quedan, sales de deudas en 7 meses — terminas en abril 2027 — y el interés total del camino es $0. Contra tu ritmo actual ($15 al mes, 10 meses, $0 de intereses), este camino te ahorra 5 meses y $0 de intereses."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "Si pago 29 al mes a mis deudas, ¿cuándo termino?",
+"lang": "es",
+"clave": {
+"t": "cuando",
+"nombra": null,
+"planes": [
+{
+"cuota": 2900,
+"meses": 5,
+"antes": 10,
+"interes": 0
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "Pagando $19 al mes sobre los $145 que quedan, sales de deudas en 5 meses — terminas en abril 2027 — y el interés total del camino es $0. Contra tu ritmo actual ($15 al mes, 10 meses, $0 de intereses), este camino te ahorra 5 meses y $0 de intereses."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "Si pago $6 más al mes a mis deudas, ¿cuándo termino?",
+"lang": "es",
+"clave": {
+"t": "cuando",
+"nombra": null,
+"planes": [
+{
+"cuota": 2100,
+"meses": 7,
+"antes": 10,
+"interes": 0
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "Pagando $6 al mes (tu ritmo de $15 más los $6 extra) sobre los $145 que quedan, sales de deudas en 7 meses — terminas en junio 2027 — y el interés total del camino es $0. Contra tu ritmo actual ($15 al mes, 10 meses, $0 de intereses), este camino te ahorra 3 meses y $0 de intereses."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "Si pago $6 más al mes a mis deudas, ¿cuándo termino?",
+"lang": "es",
+"clave": {
+"t": "cuando",
+"nombra": null,
+"planes": [
+{
+"cuota": 2100,
+"meses": 7,
+"antes": 10,
+"interes": 0
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "Pagando $21 al mes (tu ritmo de $15 más los $6 extra) sobre los $145 que quedan, sales de deudas en 25 meses — terminas en junio 2027 — y el interés total del camino es $0. Contra tu ritmo actual ($15 al mes, 10 meses, $0 de intereses), este camino te ahorra 3 meses y $0 de intereses."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "Si pago 29 al mes a mis deudas, ¿cuánto me ahorro?",
+"lang": "es",
+"clave": {
+"t": "ahorro",
+"nombra": null,
+"planes": [
+{
+"cuota": 2900,
+"meses": 5,
+"antes": 10,
+"interes": 0
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "Pagando $29 al mes sobre los $145 que quedan, sales de deudas en 5 meses — terminas en abril 2027 — y el interés total del camino es $0. Contra tu ritmo actual ($15 al mes, 10 meses, $0 de intereses), este camino te ahorra 3 meses y $0 de intereses."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "If I pay 320 a month on my debts, when do I finish?",
+"lang": "en",
+"clave": {
+"t": "cuando",
+"nombra": null,
+"planes": [
+{
+"cuota": 32000,
+"meses": 5,
+"antes": 10,
+"interes": 0
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "Paying C$160 a month on the C$1,596 still owed, you're debt-free in 5 months — done in April 2027 — and the path's total interest is C$0. Against your current pace (C$168 a month, 10 months, C$0 of interest), this path saves you 5 months and C$0 of interest."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "If I pay C$68 more a month on my debts, when do I finish?",
+"lang": "en",
+"clave": {
+"t": "cuando",
+"nombra": null,
+"planes": [
+{
+"cuota": 23600,
+"meses": 7,
+"antes": 10,
+"interes": 0
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "Paying C$236 a month (your C$168 pace plus the C$68 extra) on the C$1,596 still owed, you're debt-free in 10 months — done in June 2027 — and the path's total interest is C$0. Against your current pace (C$168 a month, 10 months, C$0 of interest), this path saves you 3 months and C$0 of interest."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "If I pay C$399 a month on my debts, how much do I save?",
+"lang": "en",
+"clave": {
+"t": "ahorro",
+"nombra": null,
+"planes": [
+{
+"cuota": 39900,
+"meses": 4,
+"antes": 10,
+"interes": 0
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "Paying C$399 a month on the C$1,596 still owed, you're debt-free in 4 months — done in March 2027 — and the path's total interest is C$0. Against your current pace (C$168 a month, 10 months, C$0 of interest), this path saves you 4 months and C$0 of interest."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "Si pago $19 cada quincena a mis deudas, ¿cuándo termino?",
+"lang": "es",
+"clave": {
+"t": "cuando",
+"nombra": null,
+"planes": [
+{
+"cuota": 3800,
+"meses": 4,
+"antes": 10,
+"interes": 0
+},
+{
+"cuota": 4117,
+"meses": 4,
+"antes": 10,
+"interes": 0
+},
+{
+"cuota": 3853,
+"meses": 4,
+"antes": 10,
+"interes": 0
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "Pagando $38 al mes sobre los $145 que quedan, sales de deudas en 8 meses — terminas en julio 2027 — y el interés total del camino es $0. Contra tu ritmo actual ($15 al mes, 10 meses, $0 de intereses), este camino te ahorra 2 meses y $0 de intereses."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿Cuánto tengo que pagar al mes para saldar mis deudas en 6 meses?",
+"lang": "es",
+"clave": {
+"t": "meta",
+"N": 6,
+"nombra": null,
+"planes": [
+{
+"cuota": 2417,
+"meses": 6,
+"antes": 10,
+"interes": 0
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "Pagando $25 al mes sobre los $145 que quedan, sales de deudas en 6 meses — terminas en diciembre 2028 — y el interés total del camino es $0. Contra tu ritmo actual ($15 al mes, 10 meses, $0 de intereses), este camino te cuesta 15 meses más y $0 más de intereses."
+},
+"mano": "bien",
+"fabricada": true
+},
+{
+"q": "How much do I have to pay a month to clear my debts in 8 months?",
+"lang": "en",
+"clave": {
+"t": "meta",
+"N": 8,
+"nombra": null,
+"planes": [
+{
+"cuota": 19950,
+"meses": 8,
+"antes": 10,
+"interes": 0
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "Paying C$300 a month on the C$1,596 still owed, you're debt-free in 6 months — done in July 2043 — and the path's total interest is C$0. Against your current pace (C$168 a month, 10 months, C$0 of interest), this path costs you 190 more months and C$0 more interest."
+},
+"mano": "falso",
+"fabricada": true
+}
+]
