@@ -1,0 +1,5 @@
+# Sello B2 · 2026-12-25T07:28:09Z · manos corregidas y pronóstico, antes de la segunda corrida
+e67c811820345203caaad1c8086b9cd9a9c541f1fb3705e4dd7164e2369e6791  ./manos2.ts
+e071fdafb2eff05faa5e6fedeee3cdcbb67846a8b8a1e0a0c30793ee7ffc0136  ./medir2.ts
+3eecc96d4de1d0835a497c28f512cbae23e16000f097262d1032f6684ef6c7cd  ./PRONOSTICO-2.md
+4a5a0292c8acf1a2f32f4a7f6f49f87b0b4db558ccf142af94182d4a789f6389  ./juez.ts
