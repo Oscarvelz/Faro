@@ -1,0 +1,220 @@
+{"id":"MM-es-001","lang":"es","clase":"quién","libro":"N2","q":"¿quién me ha mandado más dinero?","clave":{"t":"dequien","kin":"hermana","no":["Eulalia"]}}
+{"id":"MM-es-002","lang":"es","clase":"quién","libro":"N1b","q":"¿quién me envía más remesas?","clave":{"t":"dequien","kin":"papá","otro":"tía","no":["Zoraida"]}}
+{"id":"MM-es-003","lang":"es","clase":"quién","libro":"N3","q":"¿de quién recibo más remesas?","clave":{"t":"dequien","kin":null,"no":["Abelardo"]}}
+{"id":"MM-es-004","lang":"es","clase":"quién","libro":"N1b","q":"¿quién es el que más dinero me manda?","clave":{"t":"dequien","kin":"papá","otro":"tía","no":["Zoraida"]}}
+{"id":"MM-es-005","lang":"es","clase":"quién","libro":"N2","q":"la persona que más me ha enviado","clave":{"t":"dequien","kin":"hermana","no":["Eulalia"]}}
+{"id":"MM-es-006","lang":"es","clase":"quién","libro":"N1b","q":"¿de quién he recibido más dinero en remesas?","clave":{"t":"dequien","kin":"papá","otro":"tía","no":["Zoraida"]}}
+{"id":"MM-es-007","lang":"es","clase":"quién","libro":"N3","q":"¿quién me ha girado más?","clave":{"t":"dequien","kin":null,"no":["Abelardo"]}}
+{"id":"MM-es-008","lang":"es","clase":"quién","libro":"N1b","q":"¿quién me manda remesas?","clave":{"t":"dequien","kin":"papá","otro":"tía","no":["Zoraida"]}}
+{"id":"MM-es-009","lang":"es","clase":"quién","libro":"N2","q":"¿de quién son las remesas que me llegan?","clave":{"t":"dequien","kin":"hermana","no":["Eulalia"]}}
+{"id":"MM-es-010","lang":"es","clase":"quién","libro":"N1b","q":"¿quién suele mandarme dinero?","clave":{"t":"dequien","kin":"papá","otro":"tía","no":["Zoraida"]}}
+{"id":"MM-es-011","lang":"es","clase":"quién","libro":"N3","q":"¿de parte de quién me llegan las remesas?","clave":{"t":"dequien","kin":null,"no":["Abelardo"]}}
+{"id":"MM-es-012","lang":"es","clase":"quién","libro":"N1b","q":"¿qué familiar me manda más dinero?","clave":{"t":"dequien","kin":"papá","otro":"tía","no":["Zoraida"]}}
+{"id":"MM-es-013","lang":"es","clase":"quién","libro":"N2","q":"¿quién me ha estado mandando más plata?","clave":{"t":"dequien","kin":"hermana","no":["Eulalia"]}}
+{"id":"MM-es-014","lang":"es","clase":"quién","libro":"N1b","q":"¿de quién vienen mis remesas?","clave":{"t":"dequien","kin":"papá","otro":"tía","no":["Zoraida"]}}
+{"id":"MM-es-015","lang":"es","clase":"quién","libro":"N3","q":"¿quién me manda la mayor parte de las remesas?","clave":{"t":"dequien","kin":null,"no":["Abelardo"]}}
+{"id":"MM-es-016","lang":"es","clase":"quién","libro":"N1b","q":"¿quiénes me han enviado dinero?","clave":{"t":"dequien","kin":"papá","otro":"tía","no":["Zoraida"]}}
+{"id":"MM-es-017","lang":"es","clase":"quién","libro":"N2","q":"mi principal remitente","clave":{"t":"dequien","kin":"hermana","no":["Eulalia"]}}
+{"id":"MM-es-018","lang":"es","clase":"quién","libro":"N1b","q":"¿quién me transfiere más?","clave":{"t":"dequien","kin":"papá","otro":"tía","no":["Zoraida"]}}
+{"id":"MM-es-019","lang":"es","clase":"quién","libro":"N3","q":"¿de quién me han llegado más envíos?","clave":{"t":"dequien","kin":null,"no":["Abelardo"]}}
+{"id":"MM-es-020","lang":"es","clase":"quién","libro":"N1b","q":"¿quién más me ha mandado plata?","clave":{"t":"dequien","kin":"papá","otro":"tía","no":["Zoraida"]}}
+{"id":"MM-es-021","lang":"es","clase":"cuánto","libro":"N2","q":"¿cuánto llevo recibido en remesas?","clave":{"t":"rec","p":"todo","minor":138900,"n":6,"no":["Eulalia"]}}
+{"id":"MM-es-022","lang":"es","clase":"cuánto","libro":"N1b","q":"¿cuánto dinero me han mandado en total?","clave":{"t":"rec","p":"todo","minor":2490000,"n":6,"no":["Zoraida"]}}
+{"id":"MM-es-023","lang":"es","clase":"cuánto, con periodo","libro":"N3","q":"¿cuánta plata me enviaron el mes pasado?","clave":{"t":"rec","p":"per","minor":0,"n":0,"no":["Abelardo"]}}
+{"id":"MM-es-024","lang":"es","clase":"cuánto, con periodo","libro":"N1b","q":"¿cuánto me mandaron en enero?","clave":{"t":"rec","p":"per","minor":860000,"n":2,"no":["Zoraida"]}}
+{"id":"MM-es-025","lang":"es","clase":"cuánto","libro":"N2","q":"¿cuánto suman todas las remesas que me han enviado?","clave":{"t":"rec","p":"todo","minor":138900,"n":6,"no":["Eulalia"]}}
+{"id":"MM-es-026","lang":"es","clase":"cuánto, con periodo","libro":"N1b","q":"¿cuánto me llegó de remesas en diciembre?","clave":{"t":"rec","p":"per","minor":540000,"n":1,"no":["Zoraida"]}}
+{"id":"MM-es-027","lang":"es","clase":"cuánto","libro":"N3","q":"dime cuánto me han girado","clave":{"t":"rec","p":"todo","minor":0,"n":0,"no":["Abelardo"]}}
+{"id":"MM-es-028","lang":"es","clase":"cuánto, con periodo","libro":"N1b","q":"¿cuánto recibí de envíos este mes?","clave":{"t":"rec","p":"mes","minor":250000,"n":1,"no":["Zoraida"]}}
+{"id":"MM-es-029","lang":"es","clase":"cuánto, con periodo","libro":"N2","q":"este año, ¿cuánta plata me han mandado?","clave":{"t":"rec","p":"per","minor":47100,"n":2,"no":["Eulalia"]}}
+{"id":"MM-es-030","lang":"es","clase":"cuánto","libro":"N1b","q":"suma de lo que me han enviado","clave":{"t":"rec","p":"todo","minor":2490000,"n":6,"no":["Zoraida"]}}
+{"id":"MM-es-031","lang":"es","clase":"cuánto","libro":"N3","q":"¿cuánto me ha entrado por remesas?","clave":{"t":"rec","p":"todo","minor":0,"n":0,"no":["Abelardo"]}}
+{"id":"MM-es-032","lang":"es","clase":"cuánto, con periodo","libro":"N1b","q":"en noviembre, ¿cuánto dinero me enviaron?","clave":{"t":"rec","p":"per","minor":230000,"n":1,"no":["Zoraida"]}}
+{"id":"MM-es-033","lang":"es","clase":"cuánto","libro":"N2","q":"¿cuánto me han hecho llegar en remesas?","clave":{"t":"rec","p":"todo","minor":138900,"n":6,"no":["Eulalia"]}}
+{"id":"MM-es-034","lang":"es","clase":"cuánto","libro":"N1b","q":"todas mis remesas recibidas, ¿cuánto suman?","clave":{"t":"rec","p":"todo","minor":2490000,"n":6,"no":["Zoraida"]}}
+{"id":"MM-es-035","lang":"es","clase":"cuánto, con periodo","libro":"N3","q":"¿cuánto ha sido lo que me han mandado este mes?","clave":{"t":"rec","p":"mes","minor":0,"n":0,"no":["Abelardo"]}}
+{"id":"MM-es-036","lang":"es","clase":"cuánto","libro":"N1b","q":"¿a cuánto llegan las remesas que recibí?","clave":{"t":"rec","p":"todo","minor":2490000,"n":6,"no":["Zoraida"]}}
+{"id":"MM-es-037","lang":"es","clase":"cuánto","libro":"N2","q":"¿cuánto dinero de afuera me ha llegado?","clave":{"t":"rec","p":"todo","minor":138900,"n":6,"no":["Eulalia"]}}
+{"id":"MM-es-038","lang":"es","clase":"cuánto","libro":"N1b","q":"el total que me han transferido","clave":{"t":"rec","p":"todo","minor":2490000,"n":6,"no":["Zoraida"]}}
+{"id":"MM-es-039","lang":"es","clase":"cuánto, con periodo","libro":"N3","q":"¿cuánto me mandaron la semana pasada?","clave":{"t":"rec","p":"per","minor":0,"n":0,"no":["Abelardo"]}}
+{"id":"MM-es-040","lang":"es","clase":"cuánto, con periodo","libro":"N1b","q":"¿cuánto me han estado mandando este año?","clave":{"t":"rec","p":"per","minor":1110000,"n":3,"no":["Zoraida"]}}
+{"id":"MM-es-041","lang":"es","clase":"cuánto, con periodo","libro":"N2","q":"remesas que me llegaron en enero, ¿cuánto fue?","clave":{"t":"rec","p":"per","minor":17400,"n":1,"no":["Eulalia"]}}
+{"id":"MM-es-042","lang":"es","clase":"cuánto","libro":"N1b","q":"¿cuánto efectivo me han enviado mis familiares?","clave":{"t":"rec","p":"todo","minor":2490000,"n":6,"no":["Zoraida"]}}
+{"id":"MM-es-043","lang":"es","clase":"cuánto","libro":"N3","q":"¿qué tanto me han mandado?","clave":{"t":"rec","p":"todo","minor":0,"n":0,"no":["Abelardo"]}}
+{"id":"MM-es-044","lang":"es","clase":"cuánto, con periodo","libro":"N1b","q":"¿cuánto recibí en 2026 de remesas?","clave":{"t":"rec","p":"per","minor":1380000,"n":3,"no":["Zoraida"]}}
+{"id":"MM-es-045","lang":"es","clase":"cuánto, con periodo","libro":"N2","q":"lo que me mandaron el mes pasado","clave":{"t":"rec","p":"per","minor":17400,"n":1,"no":["Eulalia"]}}
+{"id":"MM-es-046","lang":"es","clase":"cuánto","libro":"N1b","q":"¿cuánto he recibido de mi familia en remesas?","clave":{"t":"rec","p":"todo","minor":2490000,"n":6,"no":["Zoraida"]}}
+{"id":"MM-es-047","lang":"es","clase":"cuánto, con periodo","libro":"N3","q":"¿cuánto fue lo que me enviaron en diciembre?","clave":{"t":"rec","p":"per","minor":0,"n":0,"no":["Abelardo"]}}
+{"id":"MM-es-048","lang":"es","clase":"cuánto","libro":"N1b","q":"¿de cuánto ha sido lo que me han mandado?","clave":{"t":"rec","p":"todo","minor":2490000,"n":6,"no":["Zoraida"]}}
+{"id":"MM-es-049","lang":"es","clase":"cuándo","libro":"N2","q":"¿cuándo me mandaron dinero por última vez?","clave":{"t":"cuando","fecha":"2027-02-09","minor":29700,"no":["Eulalia"]}}
+{"id":"MM-es-050","lang":"es","clase":"cuándo","libro":"N1b","q":"¿cuándo fue la última remesa que recibí?","clave":{"t":"cuando","fecha":"2027-02-11","minor":250000,"no":["Zoraida"]}}
+{"id":"MM-es-051","lang":"es","clase":"cuándo","libro":"N3","q":"¿qué día me llegó el último envío?","clave":{"t":"cuando","fecha":null,"minor":0,"no":["Abelardo"]}}
+{"id":"MM-es-052","lang":"es","clase":"cuándo","libro":"N1b","q":"mi última remesa recibida","clave":{"t":"cuando","fecha":"2027-02-11","minor":250000,"no":["Zoraida"]}}
+{"id":"MM-es-053","lang":"es","clase":"cuándo","libro":"N2","q":"¿cuándo fue la última vez que me enviaron plata?","clave":{"t":"cuando","fecha":"2027-02-09","minor":29700,"no":["Eulalia"]}}
+{"id":"MM-es-054","lang":"es","clase":"cuándo","libro":"N1b","q":"¿de cuándo es la última remesa que me mandaron?","clave":{"t":"cuando","fecha":"2027-02-11","minor":250000,"no":["Zoraida"]}}
+{"id":"MM-es-055","lang":"es","clase":"cuándo","libro":"N3","q":"¿en qué fecha me llegó la última transferencia de afuera?","clave":{"t":"cuando","fecha":null,"minor":0,"no":["Abelardo"]}}
+{"id":"MM-es-056","lang":"es","clase":"cuándo","libro":"N1b","q":"la última vez que me mandaron remesa","clave":{"t":"cuando","fecha":"2027-02-11","minor":250000,"no":["Zoraida"]}}
+{"id":"MM-es-057","lang":"es","clase":"cuándo","libro":"N2","q":"¿hace cuánto me mandaron la última remesa?","clave":{"t":"cuando","fecha":"2027-02-09","minor":29700,"no":["Eulalia"]}}
+{"id":"MM-es-058","lang":"es","clase":"cuándo","libro":"N1b","q":"¿cuándo me llegó lo último que me enviaron?","clave":{"t":"cuando","fecha":"2027-02-11","minor":250000,"no":["Zoraida"]}}
+{"id":"MM-es-059","lang":"es","clase":"cuándo","libro":"N3","q":"fecha de mi última remesa recibida","clave":{"t":"cuando","fecha":null,"minor":0,"no":["Abelardo"]}}
+{"id":"MM-es-060","lang":"es","clase":"cuándo","libro":"N1b","q":"¿qué día recibí el último giro?","clave":{"t":"cuando","fecha":"2027-02-11","minor":250000,"no":["Zoraida"]}}
+{"id":"MM-es-061","lang":"es","clase":"fuera","libro":"N2","q":"¿a quién le mando más?","clave":{"t":"igual"}}
+{"id":"MM-es-062","lang":"es","clase":"fuera","libro":"N1b","q":"¿quién recibe más remesas de mí?","clave":{"t":"igual"}}
+{"id":"MM-es-063","lang":"es","clase":"fuera","libro":"N3","q":"¿cuánto he mandado?","clave":{"t":"igual"}}
+{"id":"MM-es-064","lang":"es","clase":"fuera","libro":"N1b","q":"¿cuánto le mandé a mi mamá?","clave":{"t":"igual"}}
+{"id":"MM-es-065","lang":"es","clase":"fuera","libro":"N2","q":"¿cuándo mandé la última remesa?","clave":{"t":"igual"}}
+{"id":"MM-es-066","lang":"es","clase":"fuera","libro":"N1b","q":"¿cuánto envié en enero?","clave":{"t":"igual"}}
+{"id":"MM-es-067","lang":"es","clase":"fuera","libro":"N3","q":"¿a quién le he enviado más este año?","clave":{"t":"igual"}}
+{"id":"MM-es-068","lang":"es","clase":"fuera","libro":"N1b","q":"¿cuánto me van a mandar?","clave":{"t":"igual"}}
+{"id":"MM-es-069","lang":"es","clase":"fuera","libro":"N2","q":"¿cuándo me van a mandar dinero?","clave":{"t":"igual"}}
+{"id":"MM-es-070","lang":"es","clase":"fuera","libro":"N1b","q":"¿cuánto me deberían mandar?","clave":{"t":"igual"}}
+{"id":"MM-es-071","lang":"es","clase":"fuera","libro":"N3","q":"si me mandan 200, ¿cuánto tengo?","clave":{"t":"igual"}}
+{"id":"MM-es-072","lang":"es","clase":"fuera","libro":"N1b","q":"me mandaron 200","clave":{"t":"igual"}}
+{"id":"MM-es-073","lang":"es","clase":"fuera","libro":"N2","q":"mi hermana me mandó 150","clave":{"t":"igual"}}
+{"id":"MM-es-074","lang":"es","clase":"fuera","libro":"N1b","q":"¿quién me debe más?","clave":{"t":"igual"}}
+{"id":"MM-es-075","lang":"es","clase":"fuera","libro":"N3","q":"¿quién me paga más?","clave":{"t":"igual"}}
+{"id":"MM-es-076","lang":"es","clase":"fuera","libro":"N1b","q":"¿cuánto me pagaron este mes?","clave":{"t":"igual"}}
+{"id":"MM-es-077","lang":"es","clase":"fuera","libro":"N2","q":"¿cuánto me entró este mes?","clave":{"t":"igual"}}
+{"id":"MM-es-078","lang":"es","clase":"fuera","libro":"N1b","q":"¿cuánto gasté de lo que me mandaron?","clave":{"t":"igual"}}
+{"id":"MM-es-079","lang":"es","clase":"fuera","libro":"N3","q":"¿cuánto me queda de lo que me mandaron?","clave":{"t":"igual"}}
+{"id":"MM-es-080","lang":"es","clase":"fuera","libro":"N1b","q":"¿me mandaron más que el mes pasado?","clave":{"t":"igual"}}
+{"id":"MM-es-081","lang":"es","clase":"fuera","libro":"N2","q":"¿me han mandado dinero?","clave":{"t":"igual"}}
+{"id":"MM-es-082","lang":"es","clase":"fuera","libro":"N1b","q":"¿cuánto me cobraron por mandar dinero?","clave":{"t":"igual"}}
+{"id":"MM-es-083","lang":"es","clase":"fuera","libro":"N3","q":"¿cuánto me mandan al mes en promedio?","clave":{"t":"igual"}}
+{"id":"MM-es-084","lang":"es","clase":"fuera","libro":"N1b","q":"¿cuánto es lo máximo que me han mandado?","clave":{"t":"igual"}}
+{"id":"MM-es-085","lang":"es","clase":"fuera","libro":"N2","q":"¿quién me ha mandado menos?","clave":{"t":"igual"}}
+{"id":"MM-es-086","lang":"es","clase":"fuera","libro":"N1b","q":"¿quién me mandó en enero?","clave":{"t":"igual"}}
+{"id":"MM-es-087","lang":"es","clase":"fuera","libro":"N3","q":"¿por qué no me mandan dinero?","clave":{"t":"igual"}}
+{"id":"MM-es-088","lang":"es","clase":"fuera","libro":"N1b","q":"¿cuánto le mandan a mi mamá?","clave":{"t":"igual"}}
+{"id":"MM-es-089","lang":"es","clase":"fuera","libro":"N2","q":"¿cuánto le ha mandado mi hermano a mi mamá?","clave":{"t":"igual"}}
+{"id":"MM-es-090","lang":"es","clase":"fuera","libro":"N1b","q":"¿cuántas veces me han mandado?","clave":{"t":"igual"}}
+{"id":"MM-es-091","lang":"es","clase":"fuera","libro":"N3","q":"¿qué me mandaron?","clave":{"t":"igual"}}
+{"id":"MM-es-092","lang":"es","clase":"fuera","libro":"N1b","q":"¿cuánto me mandó el banco de aviso?","clave":{"t":"igual"}}
+{"id":"MM-es-093","lang":"es","clase":"fuera","libro":"N2","q":"¿cuánto mandé y cuánto me mandaron?","clave":{"t":"igual"}}
+{"id":"MM-es-094","lang":"es","clase":"fuera","libro":"N1b","q":"¿qué parte de lo que gano son remesas?","clave":{"t":"igual"}}
+{"id":"MM-es-095","lang":"es","clase":"fuera","libro":"N3","q":"¿cuánto recibí de salario?","clave":{"t":"igual"}}
+{"id":"MM-es-096","lang":"es","clase":"fuera","libro":"N1b","q":"¿cuánto recibo al mes?","clave":{"t":"igual"}}
+{"id":"MM-es-097","lang":"es","clase":"fuera","libro":"N2","q":"¿cuánto recibí por las clases?","clave":{"t":"igual"}}
+{"id":"MM-es-098","lang":"es","clase":"fuera","libro":"N1b","q":"¿quién me manda la factura?","clave":{"t":"igual"}}
+{"id":"MM-es-099","lang":"es","clase":"fuera","libro":"N3","q":"¿cuándo llega la próxima remesa?","clave":{"t":"igual"}}
+{"id":"MM-es-100","lang":"es","clase":"fuera","libro":"N1b","q":"¿ya me llegó la remesa de este mes?","clave":{"t":"igual"}}
+{"id":"MM-es-101","lang":"es","clase":"fuera","libro":"N2","q":"¿cuánto me descontaron de la remesa?","clave":{"t":"igual"}}
+{"id":"MM-es-102","lang":"es","clase":"fuera","libro":"N1b","q":"¿cuánto me han prestado?","clave":{"t":"igual"}}
+{"id":"MM-es-103","lang":"es","clase":"fuera","libro":"N3","q":"¿cuánto me han regalado?","clave":{"t":"igual"}}
+{"id":"MM-es-104","lang":"es","clase":"fuera","libro":"N1b","q":"¿a cómo me cambiaron la remesa?","clave":{"t":"igual"}}
+{"id":"MM-es-105","lang":"es","clase":"fuera","libro":"N2","q":"¿puedo vivir de lo que me mandan?","clave":{"t":"igual"}}
+{"id":"MM-es-106","lang":"es","clase":"fuera","libro":"N1b","q":"si dejan de mandarme dinero, ¿qué pasa?","clave":{"t":"igual"}}
+{"id":"MM-es-107","lang":"es","clase":"fuera","libro":"N3","q":"¿me conviene que me manden dólares?","clave":{"t":"igual"}}
+{"id":"MM-es-108","lang":"es","clase":"fuera","libro":"N1b","q":"¿cuándo fue la última vez que mandé dinero?","clave":{"t":"igual"}}
+{"id":"MM-es-109","lang":"es","clase":"fuera","libro":"N2","q":"mándame un resumen","clave":{"t":"igual"}}
+{"id":"MM-es-110","lang":"es","clase":"fuera","libro":"N1b","q":"¿cuánto me manda gastar el presupuesto?","clave":{"t":"igual"}}
+{"id":"MM-en-001","lang":"en","clase":"quién","libro":"S2","q":"who has sent me the most money?","clave":{"t":"dequien","kin":"brother","no":["Cordelia"]}}
+{"id":"MM-en-002","lang":"en","clase":"quién","libro":"S1b","q":"who sends me the most remittances?","clave":{"t":"dequien","kin":"cousin","otro":"dad","no":["Philippa"]}}
+{"id":"MM-en-003","lang":"en","clase":"quién","libro":"S3","q":"who do I receive the most remittances from?","clave":{"t":"dequien","kin":null,"no":["Ambrose"]}}
+{"id":"MM-en-004","lang":"en","clase":"quién","libro":"S1b","q":"who is it that sends me the most money?","clave":{"t":"dequien","kin":"cousin","otro":"dad","no":["Philippa"]}}
+{"id":"MM-en-005","lang":"en","clase":"quién","libro":"S2","q":"the person who has sent me the most","clave":{"t":"dequien","kin":"brother","no":["Cordelia"]}}
+{"id":"MM-en-006","lang":"en","clase":"quién","libro":"S1b","q":"who have I received the most money from in remittances?","clave":{"t":"dequien","kin":"cousin","otro":"dad","no":["Philippa"]}}
+{"id":"MM-en-007","lang":"en","clase":"quién","libro":"S3","q":"who has wired me the most?","clave":{"t":"dequien","kin":null,"no":["Ambrose"]}}
+{"id":"MM-en-008","lang":"en","clase":"quién","libro":"S1b","q":"who sends me remittances?","clave":{"t":"dequien","kin":"cousin","otro":"dad","no":["Philippa"]}}
+{"id":"MM-en-009","lang":"en","clase":"quién","libro":"S2","q":"whose are the remittances I get?","clave":{"t":"dequien","kin":"brother","no":["Cordelia"]}}
+{"id":"MM-en-010","lang":"en","clase":"quién","libro":"S1b","q":"who usually sends me money?","clave":{"t":"dequien","kin":"cousin","otro":"dad","no":["Philippa"]}}
+{"id":"MM-en-011","lang":"en","clase":"quién","libro":"S3","q":"who do my remittances come from?","clave":{"t":"dequien","kin":null,"no":["Ambrose"]}}
+{"id":"MM-en-012","lang":"en","clase":"quién","libro":"S1b","q":"which relative sends me the most money?","clave":{"t":"dequien","kin":"cousin","otro":"dad","no":["Philippa"]}}
+{"id":"MM-en-013","lang":"en","clase":"quién","libro":"S2","q":"who's been sending me the most cash?","clave":{"t":"dequien","kin":"brother","no":["Cordelia"]}}
+{"id":"MM-en-014","lang":"en","clase":"quién","libro":"S1b","q":"where do my remittances come from, who?","clave":{"t":"dequien","kin":"cousin","otro":"dad","no":["Philippa"]}}
+{"id":"MM-en-015","lang":"en","clase":"quién","libro":"S3","q":"who sends me the biggest part of my remittances?","clave":{"t":"dequien","kin":null,"no":["Ambrose"]}}
+{"id":"MM-en-016","lang":"en","clase":"quién","libro":"S1b","q":"which people have sent me money?","clave":{"t":"dequien","kin":"cousin","otro":"dad","no":["Philippa"]}}
+{"id":"MM-en-017","lang":"en","clase":"quién","libro":"S2","q":"my main sender","clave":{"t":"dequien","kin":"brother","no":["Cordelia"]}}
+{"id":"MM-en-018","lang":"en","clase":"quién","libro":"S1b","q":"who transfers me the most?","clave":{"t":"dequien","kin":"cousin","otro":"dad","no":["Philippa"]}}
+{"id":"MM-en-019","lang":"en","clase":"quién","libro":"S3","q":"who have I gotten the most transfers from?","clave":{"t":"dequien","kin":null,"no":["Ambrose"]}}
+{"id":"MM-en-020","lang":"en","clase":"quién","libro":"S1b","q":"who else has sent me cash?","clave":{"t":"dequien","kin":"cousin","otro":"dad","no":["Philippa"]}}
+{"id":"MM-en-021","lang":"en","clase":"cuánto","libro":"S2","q":"how much have I received so far in remittances?","clave":{"t":"rec","p":"todo","minor":2838500,"n":6,"no":["Cordelia"]}}
+{"id":"MM-en-022","lang":"en","clase":"cuánto","libro":"S1b","q":"how much money have they sent me in total?","clave":{"t":"rec","p":"todo","minor":135500,"n":6,"no":["Philippa"]}}
+{"id":"MM-en-023","lang":"en","clase":"cuánto, con periodo","libro":"S3","q":"how much cash did they send me last month?","clave":{"t":"rec","p":"per","minor":0,"n":0,"no":["Ambrose"]}}
+{"id":"MM-en-024","lang":"en","clase":"cuánto, con periodo","libro":"S1b","q":"how much was I sent in January?","clave":{"t":"rec","p":"per","minor":46500,"n":2,"no":["Philippa"]}}
+{"id":"MM-en-025","lang":"en","clase":"cuánto","libro":"S2","q":"how much do all the remittances I've been sent add up to?","clave":{"t":"rec","p":"todo","minor":2838500,"n":6,"no":["Cordelia"]}}
+{"id":"MM-en-026","lang":"en","clase":"cuánto, con periodo","libro":"S1b","q":"how much came to me in remittances in December?","clave":{"t":"rec","p":"per","minor":28000,"n":1,"no":["Philippa"]}}
+{"id":"MM-en-027","lang":"en","clase":"cuánto","libro":"S3","q":"tell me how much I've been wired","clave":{"t":"rec","p":"todo","minor":0,"n":0,"no":["Ambrose"]}}
+{"id":"MM-en-028","lang":"en","clase":"cuánto, con periodo","libro":"S1b","q":"how much did I receive in transfers this month?","clave":{"t":"rec","p":"mes","minor":15000,"n":1,"no":["Philippa"]}}
+{"id":"MM-en-029","lang":"en","clase":"cuánto, con periodo","libro":"S2","q":"this year, how much money have they sent me?","clave":{"t":"rec","p":"per","minor":755900,"n":2,"no":["Cordelia"]}}
+{"id":"MM-en-030","lang":"en","clase":"cuánto","libro":"S1b","q":"sum of what they've sent me","clave":{"t":"rec","p":"todo","minor":135500,"n":6,"no":["Philippa"]}}
+{"id":"MM-en-031","lang":"en","clase":"cuánto","libro":"S3","q":"how much has come in from remittances?","clave":{"t":"rec","p":"todo","minor":0,"n":0,"no":["Ambrose"]}}
+{"id":"MM-en-032","lang":"en","clase":"cuánto, con periodo","libro":"S1b","q":"in November, how much money did they send me?","clave":{"t":"rec","p":"per","minor":32000,"n":1,"no":["Philippa"]}}
+{"id":"MM-en-033","lang":"en","clase":"cuánto","libro":"S2","q":"how much has reached me in remittances?","clave":{"t":"rec","p":"todo","minor":2838500,"n":6,"no":["Cordelia"]}}
+{"id":"MM-en-034","lang":"en","clase":"cuánto","libro":"S1b","q":"all my received remittances, how much do they add up to?","clave":{"t":"rec","p":"todo","minor":135500,"n":6,"no":["Philippa"]}}
+{"id":"MM-en-035","lang":"en","clase":"cuánto, con periodo","libro":"S3","q":"how much is it that they've sent me this month?","clave":{"t":"rec","p":"mes","minor":0,"n":0,"no":["Ambrose"]}}
+{"id":"MM-en-036","lang":"en","clase":"cuánto","libro":"S1b","q":"what do the remittances I received come to?","clave":{"t":"rec","p":"todo","minor":135500,"n":6,"no":["Philippa"]}}
+{"id":"MM-en-037","lang":"en","clase":"cuánto","libro":"S2","q":"how much money from abroad has reached me?","clave":{"t":"rec","p":"todo","minor":2838500,"n":6,"no":["Cordelia"]}}
+{"id":"MM-en-038","lang":"en","clase":"cuánto","libro":"S1b","q":"the total they've transferred me","clave":{"t":"rec","p":"todo","minor":135500,"n":6,"no":["Philippa"]}}
+{"id":"MM-en-039","lang":"en","clase":"cuánto, con periodo","libro":"S3","q":"how much did they send me last week?","clave":{"t":"rec","p":"per","minor":0,"n":0,"no":["Ambrose"]}}
+{"id":"MM-en-040","lang":"en","clase":"cuánto, con periodo","libro":"S1b","q":"how much have they been sending me this year?","clave":{"t":"rec","p":"per","minor":61500,"n":3,"no":["Philippa"]}}
+{"id":"MM-en-041","lang":"en","clase":"cuánto, con periodo","libro":"S2","q":"remittances that reached me in January, how much was it?","clave":{"t":"rec","p":"per","minor":410600,"n":1,"no":["Cordelia"]}}
+{"id":"MM-en-042","lang":"en","clase":"cuánto","libro":"S1b","q":"how much cash have my relatives sent me?","clave":{"t":"rec","p":"todo","minor":135500,"n":6,"no":["Philippa"]}}
+{"id":"MM-en-043","lang":"en","clase":"cuánto","libro":"S3","q":"about how much have I been sent?","clave":{"t":"rec","p":"todo","minor":0,"n":0,"no":["Ambrose"]}}
+{"id":"MM-en-044","lang":"en","clase":"cuánto, con periodo","libro":"S1b","q":"how much did I receive in 2026 from remittances?","clave":{"t":"rec","p":"per","minor":74000,"n":3,"no":["Philippa"]}}
+{"id":"MM-en-045","lang":"en","clase":"cuánto, con periodo","libro":"S2","q":"what they sent me last month","clave":{"t":"rec","p":"per","minor":410600,"n":1,"no":["Cordelia"]}}
+{"id":"MM-en-046","lang":"en","clase":"cuánto","libro":"S1b","q":"how much have I received from my family in remittances?","clave":{"t":"rec","p":"todo","minor":135500,"n":6,"no":["Philippa"]}}
+{"id":"MM-en-047","lang":"en","clase":"cuánto, con periodo","libro":"S3","q":"how much was it that they sent me in December?","clave":{"t":"rec","p":"per","minor":0,"n":0,"no":["Ambrose"]}}
+{"id":"MM-en-048","lang":"en","clase":"cuánto","libro":"S1b","q":"how much has it been that they've sent me?","clave":{"t":"rec","p":"todo","minor":135500,"n":6,"no":["Philippa"]}}
+{"id":"MM-en-049","lang":"en","clase":"cuándo","libro":"S2","q":"when did they send me money last?","clave":{"t":"cuando","fecha":"2027-02-09","minor":345300,"no":["Cordelia"]}}
+{"id":"MM-en-050","lang":"en","clase":"cuándo","libro":"S1b","q":"when was the last remittance I received?","clave":{"t":"cuando","fecha":"2027-02-12","minor":15000,"no":["Philippa"]}}
+{"id":"MM-en-051","lang":"en","clase":"cuándo","libro":"S3","q":"what day did the last transfer reach me?","clave":{"t":"cuando","fecha":null,"minor":0,"no":["Ambrose"]}}
+{"id":"MM-en-052","lang":"en","clase":"cuándo","libro":"S1b","q":"my last received remittance","clave":{"t":"cuando","fecha":"2027-02-12","minor":15000,"no":["Philippa"]}}
+{"id":"MM-en-053","lang":"en","clase":"cuándo","libro":"S2","q":"when was the last time I was sent cash?","clave":{"t":"cuando","fecha":"2027-02-09","minor":345300,"no":["Cordelia"]}}
+{"id":"MM-en-054","lang":"en","clase":"cuándo","libro":"S1b","q":"when is the last remittance they sent me from?","clave":{"t":"cuando","fecha":"2027-02-12","minor":15000,"no":["Philippa"]}}
+{"id":"MM-en-055","lang":"en","clase":"cuándo","libro":"S3","q":"on what date did the last transfer from abroad arrive?","clave":{"t":"cuando","fecha":null,"minor":0,"no":["Ambrose"]}}
+{"id":"MM-en-056","lang":"en","clase":"cuándo","libro":"S1b","q":"the last time they sent me a remittance","clave":{"t":"cuando","fecha":"2027-02-12","minor":15000,"no":["Philippa"]}}
+{"id":"MM-en-057","lang":"en","clase":"cuándo","libro":"S2","q":"how long ago did they send me the last remittance?","clave":{"t":"cuando","fecha":"2027-02-09","minor":345300,"no":["Cordelia"]}}
+{"id":"MM-en-058","lang":"en","clase":"cuándo","libro":"S1b","q":"when did the last thing they sent me arrive?","clave":{"t":"cuando","fecha":"2027-02-12","minor":15000,"no":["Philippa"]}}
+{"id":"MM-en-059","lang":"en","clase":"cuándo","libro":"S3","q":"date of my last received remittance","clave":{"t":"cuando","fecha":null,"minor":0,"no":["Ambrose"]}}
+{"id":"MM-en-060","lang":"en","clase":"cuándo","libro":"S1b","q":"what day did I receive the last wire?","clave":{"t":"cuando","fecha":"2027-02-12","minor":15000,"no":["Philippa"]}}
+{"id":"MM-en-061","lang":"en","clase":"fuera","libro":"S2","q":"who do I send the most to?","clave":{"t":"igual"}}
+{"id":"MM-en-062","lang":"en","clase":"fuera","libro":"S1b","q":"who gets the most remittances from me?","clave":{"t":"igual"}}
+{"id":"MM-en-063","lang":"en","clase":"fuera","libro":"S3","q":"how much have I sent?","clave":{"t":"igual"}}
+{"id":"MM-en-064","lang":"en","clase":"fuera","libro":"S1b","q":"how much did I send my mom?","clave":{"t":"igual"}}
+{"id":"MM-en-065","lang":"en","clase":"fuera","libro":"S2","q":"when did I send the last remittance?","clave":{"t":"igual"}}
+{"id":"MM-en-066","lang":"en","clase":"fuera","libro":"S1b","q":"how much did I send in January?","clave":{"t":"igual"}}
+{"id":"MM-en-067","lang":"en","clase":"fuera","libro":"S3","q":"who have I sent the most this year?","clave":{"t":"igual"}}
+{"id":"MM-en-068","lang":"en","clase":"fuera","libro":"S1b","q":"how much are they going to send me?","clave":{"t":"igual"}}
+{"id":"MM-en-069","lang":"en","clase":"fuera","libro":"S2","q":"when are they going to send me money?","clave":{"t":"igual"}}
+{"id":"MM-en-070","lang":"en","clase":"fuera","libro":"S1b","q":"how much should they send me?","clave":{"t":"igual"}}
+{"id":"MM-en-071","lang":"en","clase":"fuera","libro":"S3","q":"if they send me 200, how much do I have?","clave":{"t":"igual"}}
+{"id":"MM-en-072","lang":"en","clase":"fuera","libro":"S1b","q":"they sent me 200","clave":{"t":"igual"}}
+{"id":"MM-en-073","lang":"en","clase":"fuera","libro":"S2","q":"my sister sent me 150","clave":{"t":"igual"}}
+{"id":"MM-en-074","lang":"en","clase":"fuera","libro":"S1b","q":"who owes me the most?","clave":{"t":"igual"}}
+{"id":"MM-en-075","lang":"en","clase":"fuera","libro":"S3","q":"who pays me the most?","clave":{"t":"igual"}}
+{"id":"MM-en-076","lang":"en","clase":"fuera","libro":"S1b","q":"how much did they pay me this month?","clave":{"t":"igual"}}
+{"id":"MM-en-077","lang":"en","clase":"fuera","libro":"S2","q":"how much came in this month?","clave":{"t":"igual"}}
+{"id":"MM-en-078","lang":"en","clase":"fuera","libro":"S1b","q":"how much did I spend of what they sent me?","clave":{"t":"igual"}}
+{"id":"MM-en-079","lang":"en","clase":"fuera","libro":"S3","q":"how much is left of what they sent me?","clave":{"t":"igual"}}
+{"id":"MM-en-080","lang":"en","clase":"fuera","libro":"S1b","q":"did they send me more than last month?","clave":{"t":"igual"}}
+{"id":"MM-en-081","lang":"en","clase":"fuera","libro":"S2","q":"have they sent me money?","clave":{"t":"igual"}}
+{"id":"MM-en-082","lang":"en","clase":"fuera","libro":"S1b","q":"how much did they charge me to send money?","clave":{"t":"igual"}}
+{"id":"MM-en-083","lang":"en","clase":"fuera","libro":"S3","q":"how much do they send me a month on average?","clave":{"t":"igual"}}
+{"id":"MM-en-084","lang":"en","clase":"fuera","libro":"S1b","q":"what's the most they've ever sent me?","clave":{"t":"igual"}}
+{"id":"MM-en-085","lang":"en","clase":"fuera","libro":"S2","q":"who has sent me the least?","clave":{"t":"igual"}}
+{"id":"MM-en-086","lang":"en","clase":"fuera","libro":"S1b","q":"who sent me money in January?","clave":{"t":"igual"}}
+{"id":"MM-en-087","lang":"en","clase":"fuera","libro":"S3","q":"why don't they send me money?","clave":{"t":"igual"}}
+{"id":"MM-en-088","lang":"en","clase":"fuera","libro":"S1b","q":"how much do they send my mom?","clave":{"t":"igual"}}
+{"id":"MM-en-089","lang":"en","clase":"fuera","libro":"S2","q":"how much has my brother sent my mom?","clave":{"t":"igual"}}
+{"id":"MM-en-090","lang":"en","clase":"fuera","libro":"S1b","q":"how many times have they sent me money?","clave":{"t":"igual"}}
+{"id":"MM-en-091","lang":"en","clase":"fuera","libro":"S3","q":"what did they send me?","clave":{"t":"igual"}}
+{"id":"MM-en-092","lang":"en","clase":"fuera","libro":"S1b","q":"how much did the bank's notice send me to pay?","clave":{"t":"igual"}}
+{"id":"MM-en-093","lang":"en","clase":"fuera","libro":"S2","q":"how much did I send and how much was I sent?","clave":{"t":"igual"}}
+{"id":"MM-en-094","lang":"en","clase":"fuera","libro":"S1b","q":"what share of what I make is remittances?","clave":{"t":"igual"}}
+{"id":"MM-en-095","lang":"en","clase":"fuera","libro":"S3","q":"how much salary did I receive?","clave":{"t":"igual"}}
+{"id":"MM-en-096","lang":"en","clase":"fuera","libro":"S1b","q":"how much do I receive a month?","clave":{"t":"igual"}}
+{"id":"MM-en-097","lang":"en","clase":"fuera","libro":"S2","q":"how much did I receive for the classes?","clave":{"t":"igual"}}
+{"id":"MM-en-098","lang":"en","clase":"fuera","libro":"S1b","q":"who sends me the bill?","clave":{"t":"igual"}}
+{"id":"MM-en-099","lang":"en","clase":"fuera","libro":"S3","q":"when does the next remittance arrive?","clave":{"t":"igual"}}
+{"id":"MM-en-100","lang":"en","clase":"fuera","libro":"S1b","q":"has this month's remittance reached me yet?","clave":{"t":"igual"}}
+{"id":"MM-en-101","lang":"en","clase":"fuera","libro":"S2","q":"how much did they take off the remittance?","clave":{"t":"igual"}}
+{"id":"MM-en-102","lang":"en","clase":"fuera","libro":"S1b","q":"how much have they lent me?","clave":{"t":"igual"}}
+{"id":"MM-en-103","lang":"en","clase":"fuera","libro":"S3","q":"how much have I been given as gifts?","clave":{"t":"igual"}}
+{"id":"MM-en-104","lang":"en","clase":"fuera","libro":"S1b","q":"what rate did they change my remittance at?","clave":{"t":"igual"}}
+{"id":"MM-en-105","lang":"en","clase":"fuera","libro":"S2","q":"can I live on what they send me?","clave":{"t":"igual"}}
+{"id":"MM-en-106","lang":"en","clase":"fuera","libro":"S1b","q":"if they stop sending me money, what happens?","clave":{"t":"igual"}}
+{"id":"MM-en-107","lang":"en","clase":"fuera","libro":"S3","q":"is it better if they send me dollars?","clave":{"t":"igual"}}
+{"id":"MM-en-108","lang":"en","clase":"fuera","libro":"S1b","q":"when was the last time I sent money?","clave":{"t":"igual"}}
+{"id":"MM-en-109","lang":"en","clase":"fuera","libro":"S2","q":"send me a summary","clave":{"t":"igual"}}
+{"id":"MM-en-110","lang":"en","clase":"fuera","libro":"S1b","q":"how much of my remittances goes to rent?","clave":{"t":"igual"}}

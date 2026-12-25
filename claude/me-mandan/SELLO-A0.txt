@@ -1,0 +1,3 @@
+# Sello A0 · 2026-12-25T22:32:40Z · las palabras conocidas, antes de escribir el examen
+739cd5471156ef200b635ae65913b10f4f1160bdf56191e6197ec5953d20701f  palabras.ts
+34a7c5e40a8d7d845497c54c33fea3dd3390221709d8f2061d2c92d9288cc134  ../llanas/palabras.ts

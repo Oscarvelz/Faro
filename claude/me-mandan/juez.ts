@@ -1,0 +1,3 @@
+/* EL JUEZ: el de ../cruces, y además: a «¿quién me manda MÁS?», en un libro con dos que mandan, si la respuesta dice que alguien es quien más, tiene que ser el que más. */
+import { juzga as base } from "../cruces/juez.ts"; import { pl } from "../taller/leer.ts";
+export function juzga(f: any, r: any): [string, string?] { const j = base(f, r) as [string, string?]; if (f.clave.t !== "dequien" || j[0] !== "bien" || !f.clave.otro) return j; const t = pl(String(r.v)), a = t.indexOf(pl(f.clave.kin)), b = t.indexOf(pl(f.clave.otro)); return /\bmas te\b|\bquien mas\b|\bthe most\b|\bmost (?:to you|money)\b/.test(t) && b >= 0 && b < a ? ["falso", "pone primero a quien manda menos"] : j; }
