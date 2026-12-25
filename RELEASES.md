@@ -9813,3 +9813,35 @@ red1074-bench/dividida-app.png). La regla de la ventana del teléfono y la
 medida directa de la 1072 quedan en pie para la dividida del sistema.
 
 Corrida: 7.991 pruebas, 10 fallos, el conjunto idéntico al de la 1073 (4 especímenes parados y las 6 deudas de la ola 1047 de Inspiration); tipos en cero. La copia de la corrida nació con build-version.ts sin estampar y dos cercas de versión cayeron por eso; con el estampado que hace build.sh, esas dos cercas pasan 16 de 16 en la misma copia.
+
+## 1.3.1075 — El hilo roto de T1 (2026-12-25)
+
+Las cadenas de conversación del libro nuevo (892 filas, 7 especies, entrega del
+Corredor) se rompen en mitad de la conversación; este corte cura las que tienen
+mecanismo en la casa, todo en ask2.ts salvo el registro del censo:
+
+- La corrección con «digo» / «i said» entra en las marcas que la reescritura
+  retira: «no, digo el mes pasado» sirve el mes corregido en vez del texto de
+  la reparación (especie 07).
+- La forma desnuda «y el mes pasado» / «and last month» se ancla a hoy, no al
+  marco; las formas relativas siguen encadenando desde el marco (01 y 02).
+- La corrección de la métrica («no, lo que me entró», «no, lo que gasté»)
+  vuelve la métrica del marco en el mismo período, computada del libro, con
+  las cuotas y los abonos nombrados aparte (06).
+- La conversación guarda el par de lo recién contestado (la servida de la
+  pantalla y su par del mismo asunto en otro período) y la hija nueva
+  lecHijaDos sirve cuál fue más, la diferencia y la suma, nombrando los dos
+  períodos; el empate se dice como empate (05).
+- La especie 03 se disuelve sobre la base viva en su forma simple y la 04
+  queda declarada con su mecanismo, no construida: en la caja, un turno de
+  borradores no toca ni el marco ni la conversación.
+
+Medida del Constructor: batería 6 de 6 con el arnés fiel de la caja, grupo del
+frente 480 de 480, tipos en cero, suite con el conjunto de la base, par de
+campo 0 distintas de 4.939 (el suelo de la familia es el libro de cadenas del
+Corredor, cuya remedición entera cierra la cuenta). En Canon: las tres
+huellas verificadas exactas, la base es el ask2 vivo byte a byte, el grupo del
+frente en mi silla cae solo en los tres especímenes parados de siempre de
+modos-ola12 (el censo de agregadores, el brazo C y la YearCard), tipos en cero.
+
+Corrida: 7.997 pruebas, 10 fallos, el conjunto idéntico al de la 1074 (4 especímenes parados y las 6 deudas de la ola 1047 de Inspiration); tipos en cero.
