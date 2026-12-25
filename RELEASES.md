@@ -9691,3 +9691,14 @@ Decisión de Oscar del 2026-12-25, sobre la medida en circuito de Claude (0 acie
 - En los teléfonos que ya bajaron el paquete, sus bytes quedan en su almacenamiento hasta que la persona borre los datos de la app; ninguna versión puede recogerlos. La salida garantiza que nada los lee ni los vuelve a ofrecer.
 - Vara de la ola, escrita antes: el par de campo de la corrida sale en cero distintos (el campo corre sobre answerBankQuestion, que nunca llevó el oído encima); los mudos de la caja suben por la cuenta que el oído «convertía», declarado de antemano como NO regresión: esos turnos nunca fueron respuestas, fueron sustituciones.
 Corrida red1063: 7.950 pruebas, tipos en cero; el conjunto de fallos es idéntico al de la 1062 (los parados de la casa y las deudas nombradas de la ola de Inspiration de la 1047), ninguno de esta ola. La copia de la corrida trae 9 pruebas menos: las de la cerca del oído y de su bajada, que salieron con el paquete a custodia.
+
+## 1.3.1064 — EL RESTO DE LA MONEDA (frente de los libros, corte 4) (2026-12-25)
+
+Del Constructor, acta en traslado/integracion/libros-duet/ACTA-CORTE-4.md, árbol arbol-corte4 compuesto tal cual (bases probadas byte a byte contra el árbol vivo: ask2 22064313 y relato e5bb58ca; huellas ask2 fea73207, relato a053f397, corte4.test.ts 44dbc34f). Sin enmiendas de Canon.
+
+- La moneda nombrada en el dictado manda (fallos 34, 35 y 36): el singular («25 dólar»), el código antes o después («USD 5», «300 NIO»), el signo suelto o pospuesto («$ 75», «60$») y las palabras del resto («verdes» y «bucks» a USD; «cords»/«cprds» a NIO). Lo no marcado hereda la última moneda nombrada en el mismo dictado.
+- La tasa dada no se asienta como monto (fallos 37 y 38, cara del dictado): la cláusula de la tasa sale del dictado antes de leerlo; «anotá tasa 36.70 y gasté 100 en comida» asienta solo los 100. Controles intactos. La cara de la pregunta queda declarada sin construir en el acta del Constructor: usar la tasa dada en una respuesta pide las filas del adversario, que viven en la custodia del Corredor.
+- El mínimo y el límite de la tarjeta se sirven en su moneda (fallos 39 y 41), con sus piezas convertidas a la vista, como ya hacía el saldo del mismo bloque.
+- LA ESPECIE QUE NO SE CONSTRUYÓ, declarada en el acta: «250 pesos». El adversario cuenta 33 de 33 en falso que asiente C$250; en esta casa «pesos» al asentar es córdobas por la ley de captura de Oscar del 2026-11-20, y el corte 1 dejó ese lado en pie a propósito. La divergencia espera la palabra de las sillas; la batería del corte fija la lectura vigente, nombrada como tal.
+- Medida del Constructor: conjunta del frente 61 de 61 (en Canon, 61 de 61), tipos en cero, par de campo 0 distintas de 4.939.
+Corrida red1064: 7.954 pruebas, tipos en cero, y el conjunto de fallos idéntico al de la 1063, verificado nombre a nombre; ninguno del corte.
