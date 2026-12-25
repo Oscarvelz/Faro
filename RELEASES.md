@@ -9278,3 +9278,118 @@ permiso, se juzga en el teléfono de Oscar.
 La verificación de vuelta a Inspiration va
 con los números en vivo de esta versión.
 Corrida: 7.921 pruebas, tipos en cero; el mismo conjunto de fallos que la 1054, sitio por sitio; ninguno de esta ola.
+
+## 1.3.1056 — LA LECTURA DEL LIBRO
+
+El corte 3 del frente de los libros de Duet,
+construido por el Constructor de la cura y
+cerrado en su silla el 2026-12-24 (acta
+ACTA-CORTE-3-LECTURA.md, árbol
+arbol-lectura). Su base es mi árbol de la
+1048 con el ask2 de la 1048/1049: cada
+archivo de su base probado byte a byte
+contra el mío al componer, y la composición
+entra al por mayor, sin enmiendas de Canon:
+ask2.ts (7cef268e), loans.ts (bf6aed2c),
+la batería nueva lectura.test.ts (e0aff70f)
+y los re-fijados con su razón escrita
+(escritura, saldo, banco y el censo de
+modos-ola12 con ocho registros nuevos del
+corte). El grupo del frente corre en Canon
+516 de 516 con los cortes anteriores;
+tipos en cero.
+
+El corte aplica las leyes dirimidas a la
+lectura: el periodo «últimos N meses»
+incluye el mes en curso, parcial hasta
+hoy; en el gasto llano las cuotas de
+préstamo salen de la cifra y se nombran
+aparte, y lo asentado sin categoría se
+nombra aparte; el promedio se recomputa
+sobre la cobertura del libro, sin cuotas,
+con los meses parciales nombrados; lo que
+te devuelven de un préstamo dado sale del
+ingreso y se nombra aparte; la ganancia
+del negocio sirve la neta con sus dos
+cifras cuando el libro ata el gasto al
+mismo nombre; la fuente nombrada («cuánto
+gané de propinas») sirve la suma de esa
+fuente y nunca el ingreso entero; el
+puente de lenguas encuentra la entrada
+nombrada en el otro idioma; la remesa
+recibida cuenta también por su familia;
+el pago sin atadura cuenta como pago del
+préstamo cuando nombra al prestamista; y
+el «me debe» con tasa sirve capital e
+interés por separado.
+
+LA COMPOSICIÓN DEL TOTAL CAMBIA (fallo
+32), declarado: entran los saldos de
+cuentas, los ahorros y el efectivo en
+mano positivo solo cuando el libro no
+guarda cuentas; lo que te deben queda
+fuera y lo que debes se nombra sin
+restarse; el préstamo dado ya no suma. La
+puerta nueva de la queda resta las cuotas
+del periodo vencidas y sin pagar, cada
+una nombrada. Los re-fijados del saldo y
+de la ola 46 de banco llevan esa razón
+escrita; el juez dirá si la composición
+re-fijada es la que su cuenta firma.
+
+EL CONFLICTO DE LA SEMANA, declarado y no
+curado en este corte: el fallo 15 fija la
+semana desde el domingo y la Regla de
+tiempo de la casa (orden de Oscar del
+2026-11-29, con su batería) corre la
+semana de lunes a domingo; la primera
+pasada del Constructor movió los asientos
+al domingo y la batería de la casa lo
+cazó. La convención de la casa queda
+intacta y la especie queda en la mesa de
+las sillas; el promedio semanal del corte
+usa las semanas de la casa.
+
+Medida del Constructor: baterías del
+frente 66 de 66, tipos en cero, su corrida
+4.892 con solo los 9 parados de su base,
+y el par de campo con las cuatro cabezas
+despiertas: 264 distintas de 4.939, cero
+answer→unknown (las cercas de su segunda
+pasada cazaron tres defectos suyos, todos
+curados en el árbol final). Restos
+nombrados del corte: «cuánto ingresé este
+año» sigue desviado a la puerta de
+ahorros (desvío de ruta, no de cifra); la
+forma inglesa «spent on the car» no
+recibe el servicio del estado que la
+española sí recibe; y el nombre
+«maintenance» de una falta se pierde por
+el puente (C4040). La continuación de la
+escritura y el corte 4 siguen en su
+silla. El cierre del corte corre en la
+silla del Corredor con los dos libros por
+instrumento, y el conteo de votos por
+cabeza para las especies que las cabezas
+cubren, según la regla asentada.
+Dos enmiendas de Canon a cercas de la casa,
+declaradas: la corrida cazó dos cercas
+cuya expectativa la ley del corte mueve.
+(1) porcentaje.test.ts: la diferencia del
+mes contra octubre se re-fija a la cifra
+lícita sin la cuota (+20.7%, $3,149.44
+contra $2,609.44), con su ENMIENDA
+1.3.1056. (2) libreta.test.ts: la cerca de
+la pregunta con ámbito guardaba su
+intención con la señal de la palabra
+«préstamo», que la ley 9 vuelve lícita en
+la respuesta del libro; la cerca guarda
+ahora la intención verdadera (el acto
+dictado, los $500 al hermano, no se cuela
+en la respuesta), con su ENMIENDA
+1.3.1056. Las dos verificadas en verde en
+el árbol y en la copia de la corrida.
+Corrida: 7.938 pruebas, tipos en cero; el
+mismo conjunto de fallos que la 1055,
+sitio por sitio; ninguno de esta ola tras
+las dos enmiendas declaradas.
