@@ -9783,3 +9783,12 @@ Oscar probó la 1071 en su teléfono y la barra siguió a tamaño entero en su p
 - Ajustes muestra bajo la versión una línea de medida con lo que el teléfono reporta: ancho×alto interno, altura visible, escala y si la regla de los 540 encendió. Con ese número del aparato de Oscar se nombra la señal exacta y se ajusta el umbral si hace falta.
 - En banco, la clase se verifica a 390×420 (barra en 50) y su ausencia a 390×844 (barra en 66); la divergencia entre la altura interna y la visible solo la puede probar su teléfono, y la línea de medida es el instrumento para eso.
 Corrida red1072: 7.976 pruebas, tipos en cero, y el conjunto de fallos idéntico al de la 1071, verificado nombre a nombre; ninguno de la pieza. En banco, a 390×420 la clase is-compact enciende y el muelle mide 50; a 390×844 no enciende y mide 66.
+
+## 1.3.1073 — EL TERCER CORTE SUCESOR (2026-12-25)
+
+Del Constructor (acta en traslado/integracion/ruta-estado-dictado/ACTA-CORTE-SUCESOR-3.md, árbol arbol-sucesor3), la ruta del estado dictado:
+
+- Cuando sueltas un dictado o preguntas por un préstamo que nombraste, el Asesor dice la verdad de ese acto: si no se asentó, si caducó, cuánto fue el anterior; en vez de contestar con el total del libro o con otra cifra.
+- Archivos: libreta.ts (b512a7c6), ask2.ts (9966410a) y ask-box.tsx (95589dcb); la cerca libreta.test.ts trae una aserción enmendada por la clase 1, marcada en el archivo, y la cerca nueva sucesor3.test.ts (fa00dd9f). Composición directa sobre la base declarada: su ask2 nació de mi vivo de la 1070 (ffbeeee8, verificado byte a byte) y la 1072 no tocó ninguno de los cinco archivos.
+- Medida del Constructor: batería del corte y su grupo 37 de 37 y 15 de 15, tipos en cero, suite idéntica a la del control de la 1070, campo 0 de 4.939. En Canon: el grupo del frente cerró 51 de 51 y tipos en cero.
+Corrida: 7.991 pruebas, 10 fallos, el conjunto idéntico al de la 1072 (4 especímenes parados y las 6 deudas de la ola 1047 de Inspiration); tipos en cero. La batería del corte y su grupo, en verde en la silla de Canon (51 de 51).
