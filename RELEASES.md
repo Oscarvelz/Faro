@@ -9211,3 +9211,70 @@ Sin enmiendas de Canon. La verificación de
 vuelta a Inspiration va con los números en
 vivo de esta versión.
 Corrida: 7.917 pruebas (cuatro menos: las de la cerca borrada de samples), tipos en cero; el mismo conjunto de fallos que la 1053, sitio por sitio; ninguno de esta ola.
+
+## 1.3.1055 — EL ASESOR YA ESCUCHA
+
+El paquete de Inspiration
+(~/workspace/faro-curas-2026-12-24/microfono-asesor/,
+con su MICROFONO.md), publicación por sí
+sola por orden expresa de Oscar del
+2026-12-24 («esa publicación va por sí
+sola, para no mezclarlas»), integrado en
+Canon detrás de la pregunta de la caja y
+desde los archivos refrescados de las
+19:37. La mitad web entra al por mayor:
+voz.ts y voz.test.ts nuevos (su cerca 4 de
+4 en Canon), el ask-box.tsx cuyo diff
+contra el árbol de la 1054 es solo el
+micrófono, y el advisor2.css cuyo diff es
+solo el bloque del micrófono.
+
+El asiento: el micrófono vive DENTRO de la
+barra de preguntar, al extremo derecho del
+campo; en escucha se ilumina la barra
+entera (.ask-field.is-on) y el glifo toma
+el acento. El motor es el dictado del
+sistema (SpeechRecognition), por palabra
+de Oscar del 2026-12-22; lo dictado cae en
+la caja provisional y editable, y cada
+fallo nombra su causa en una línea bajo la
+barra (sin permiso, sin conexión, sin
+micrófono); no hablar o parar uno mismo no
+es error y no dice nada. Si la vista no
+ofrece dictado, la puerta no se pinta.
+
+LA MITAD NATIVA, COMPUESTA EN CANON (la
+gemela de la de la cámara de la 1051, que
+MICROFONO.md declaraba desde el diseño):
+el manifiesto declara RECORD_AUDIO y el
+rasgo de micrófono como no requerido;
+MainActivity contesta el pedido de captura
+de audio de la página SOLO para la página
+de Faro (confiable, https,
+oscarvelz.github.io) y SOLO tras el
+permiso de micrófono del teléfono, que se
+pide en el momento (RQ_MIC_VIEW, con su
+micAsk aparcado y su cadena desde la
+petición mixta). Nunca se concede en
+bloque lo que la página pida.
+
+Enmiendas de Canon, declaradas: (1) la
+cerca de la cámara (scripts/camara.test.mjs)
+retira su «nunca el micrófono» de la 1051
+con su ENMIENDA 1.3.1055 citada: la veda
+que queda es la de conceder en bloque, y
+la disciplina del micrófono la cerca la
+nueva scripts/microfono.test.mjs (4
+pruebas). Las tres cercas de scripts
+corren juntas: 18 de 18. (2) Los pines de
+la grande nueva en captura385 y
+novedades346 se re-fijan a la 1055 con sus
+enmiendas fechadas.
+
+La prueba del shell es el job de Android
+de la casa sobre esta source, como en la
+1051; el dictado real, con su voz y su
+permiso, se juzga en el teléfono de Oscar.
+La verificación de vuelta a Inspiration va
+con los números en vivo de esta versión.
+Corrida: 7.921 pruebas, tipos en cero; el mismo conjunto de fallos que la 1054, sitio por sitio; ninguno de esta ola.
