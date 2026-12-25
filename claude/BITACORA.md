@@ -94,6 +94,7 @@ Y de fondo, recontrastar todo contra la última versión viva: ~~1.3.1070~~, en 
 | **Revisar lo gastado en un concepto** | `vuelta-4/` | nombres corrientes: 90 y 89 de 96 (motor solo, 71 y 62); 0 de 96 de fuera; ningún acierto anterior perdido | **propuesta** en el sitio de `vuelta/`. Casi toda la mejora viene de «desde octubre» |
 | **¿Lo pagué ese mes?** | `pague/` | 56 y 56 de 56 (motor solo, 13 y 4): el motor dice «Todavía no» de meses ya pagados | pasa el primero; pleno sospechoso, sigue `pague-2/` |
 | **¿Lo pagué ese mes?, otras maneras** | `pague-2/` | 46 y 46 de 48 (motor solo, 14 y 11); 0 de 96 de fuera; calla si queda una palabra que no conoce | **propuesta**, delante de las demás salvo la cuenta y el veto de los dictados |
+| **Juntar `pague-2` y `vuelta-4`** | `conjunto5/` | charlas nuevas, 40 y 40 de 40 (`conjunto4`, 24 y 8); en las guardadas, 5 respuestas estropeadas | **no pasa.** `vuelta-4/` queda **retirada** por «en octubre del año pasado»; `pague-2/` sigue propuesta. Sigue `vuelta-5/` |
 
 **Especímenes del motor:** otros dieciséis en `especimenes-3/`, contra la 1.3.1074, muchos de conversación; con mis piezas delante quedan seis (`huecos/`). Dieciséis más en `especimenes-2/`, contra la 1.3.1070; el peor, la meta de ahorro tomada por cuota. diez defectos con su cuenta en `especimenes-motor/`, uno de ellos dudoso.
 

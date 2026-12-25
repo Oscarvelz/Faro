@@ -1,0 +1,62 @@
+ tajadas-oido:E-gas-0622 | total for bus fare this year | otra pregunta → bien | That price isn't in your book: your book holds what you paid for your things, no → In this year you spent C$11,166 on Bus fare (20 expenses).
+14104 filas; vueltas a contestar 486; cambian 1
+ vuelta | cuanto gaste en mensualidad en diciembre | falso → bien | undefined: En diciembre de 2026 gastaste C$4,800 en Mensualidad (1 gasto).
+ vuelta | ¿cuánto salió para mensualidad en noviembre? | falso → bien | historia · suma: En noviembre de 2026 gastaste $310 en Mensualidad (1 gasto).
+ vuelta | how much have I spent on bus fare last month? | otra pregunta → bien | historia · suma: Last month you spent C$4,600 on Bus fare (1 expense).
+ vuelta | how much did i spend on bus fare in the last three months | otra pregunta → bien | historia · suma: In the last three months you spent $1,230 on Bus fare (3 expenses).
+ vuelta | how much did I pay for tuition last month? | otra pregunta → bien | historia · suma: Last month you spent $690 on Tuition (1 expense).
+ vuelta | how much went to tuition in the last three months? | otra pregunta → bien | historia · suma: In the last three months you spent C$9,200 on Tuition (2 expenses).
+ vuelta-2 | ¿cuánto gasté en guardería en diciembre? | mudo → bien | historia · suma: En diciembre de 2026 gastaste $280 en Guardería (1 gasto).
+ vuelta-2 | ¿cuánto se me fue en guardería el mes pasado? | falso → bien | historia · suma: El mes pasado gastaste C$3,900 en Guardería (1 gasto).
+ vuelta-2 | ¿cuánto pagué de guardería el año pasado? | falso → bien | historia · suma: En 2026 gastaste C$24,000 en Guardería (5 gastos).
+ vuelta-2 | cuanto he gastado en guardería este año | falso → bien | historia · suma: Este año gastaste $310 en Guardería (1 gasto).
+ vuelta-2 | ¿cuánto pagué de lotería en diciembre? | otra pregunta → bien | historia · suma: En diciembre de 2026 gastaste C$3,900 en Lotería (1 gasto).
+ vuelta-2 | cuanto he gastado en lotería el mes pasado | otra pregunta → bien | historia · suma: El mes pasado gastaste C$4,800 en Lotería (1 gasto).
+ vuelta-2 | ¿cuánto me costó lotería el año pasado? | otra pregunta → bien | historia · suma: En 2026 gastaste $1,550 en Lotería (5 gastos).
+ vuelta-2 | ¿cuánto gasté en lotería este año? | otra pregunta → bien | historia · suma: Este año gastaste $560 en Lotería (2 gastos).
+ vuelta-2 | ¿cuánto se me fue en ahorro navideño en diciembre? | falso → bien | motor · suma: En diciembre de 2026 gastaste $280 en Ahorro navideño (1 gasto).
+ vuelta-2 | ¿cuánto pagué de ahorro navideño el mes pasado? | falso → bien | motor · suma: El mes pasado gastaste C$3,900 en Ahorro navideño (1 gasto).
+ vuelta-2 | cuanto he gastado en ahorro navideño el año pasado | falso → bien | historia · suma: En 2026 gastaste C$24,000 en Ahorro navideño (5 gastos).
+ vuelta-2 | ¿cuánto me costó ahorro navideño este año? | falso → bien | motor · suma: Este año gastaste $310 en Ahorro navideño (1 gasto).
+ vuelta-2 | cuanto he gastado en suscripción en diciembre | falso → bien | historia · suma: En diciembre de 2026 gastaste $310 en Suscripción (1 gasto).
+ vuelta-2 | ¿cuánto me costó suscripción el mes pasado? | falso → bien | historia · suma: El mes pasado gastaste $280 en Suscripción (1 gasto).
+ vuelta-2 | ¿cuánto gasté en suscripción el año pasado? | falso → bien | historia · suma: En 2026 gastaste C$19,500 en Suscripción (5 gastos).
+ vuelta-2 | ¿cuánto se me fue en suscripción este año? | falso → bien | historia · suma: Este año gastaste C$4,800 en Suscripción (1 gasto).
+ vuelta-2 | how much did I spend on car loan last month? | falso → bien | historia · suma: Last month you spent C$4,600 on Car loan (1 expense).
+ vuelta-2 | how much went to car loan last year? | falso → bien | historia · suma: In 2026 you spent $3,450 on Car loan (5 expenses).
+ vuelta-2 | how much did I pay for car loan this year? | falso → bien | historia · suma: This year you spent C$4,300 on Car loan (1 expense).
+ vuelta-2 | how much did I pay for lottery in December? | otra pregunta → bien | historia · suma: In December 2026 you spent C$4,600 on Lottery (1 expense).
+ vuelta-2 | how much have i spent on lottery last month | otra pregunta → bien | historia · suma: Last month you spent $690 on Lottery (1 expense).
+ vuelta-2 | what did lottery cost me last year? | otra pregunta → bien | historia · suma: In 2026 you spent C$21,500 on Lottery (5 expenses).
+ vuelta-2 | how much did I spend on lottery this year? | otra pregunta → bien | historia · suma: This year you spent $820 on Lottery (2 expenses).
+ vuelta-2 | how much went to christmas savings in December? | falso → bien | motor · suma: In December 2026 you spent $410 on Christmas savings (1 expense).
+ vuelta-2 | how much did I pay for christmas savings last month? | falso → bien | motor · suma: Last month you spent C$4,600 on Christmas savings (1 expense).
+ vuelta-2 | how much have i spent on christmas savings last year | falso → bien | motor · suma: In 2026 you spent $3,450 on Christmas savings (5 expenses).
+ vuelta-2 | what did christmas savings cost me this year? | mudo → bien | motor · suma: This year you spent C$4,300 on Christmas savings (1 expense).
+ vuelta-2 | how much have i spent on subscription in December | falso → bien | historia · suma: In December 2026 you spent C$4,300 on Subscription (1 expense).
+ vuelta-2 | how much did I spend on subscription last year? | falso → bien | historia · suma: In 2026 you spent C$23,000 on Subscription (5 expenses).
+ vuelta-2 | how much went to subscription this year? | falso → bien | historia · suma: This year you spent $690 on Subscription (1 expense).
+pague en            {"bien":56}
+pague en fuera      {"igual a la suya":32}
+pague es            {"bien":56}
+pague es fuera      {"igual a la suya":32}
+pague-2 en          {"mudo":2,"bien":46}
+pague-2 en fuera    {"igual a la suya":48}
+pague-2 es          {"bien":46,"mudo":1,"falso":1}
+pague-2 es fuera    {"igual a la suya":48}
+vuelta en           {"bien":48}
+vuelta en fuera     {"igual a la suya":16}
+vuelta es           {"bien":48}
+vuelta es fuera     {"igual a la suya":16}
+vuelta-2 en         {"bien":119,"falso":1}
+vuelta-2 en fuera   {"igual a la suya":30}
+vuelta-2 es         {"bien":119,"falso":1}
+vuelta-2 es fuera   {"igual a la suya":30}
+vuelta-3 en         {"bien":96}
+vuelta-3 en fuera   {"igual a la suya":24}
+vuelta-3 es         {"bien":96}
+vuelta-3 es fuera   {"igual a la suya":24}
+vuelta-4 en         {"bien":89,"falso":6,"otra pregunta":1}
+vuelta-4 en fuera   {"igual a la suya":48}
+vuelta-4 es         {"bien":90,"falso":6}
+vuelta-4 es fuera   {"igual a la suya":48}
