@@ -4,7 +4,7 @@
      una pantalla de inicio de verdad, con la vista pegada a una ventana. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application>
-        <activity android:name=".HostActivity"
+        <activity android:name="com.oscarvelz.faro.HostActivity"
             android:exported="false"
             android:theme="@android:style/Theme.Material.NoActionBar"
             android:excludeFromRecents="true" />
