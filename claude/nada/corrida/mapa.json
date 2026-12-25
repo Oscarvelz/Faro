@@ -1,0 +1,728 @@
+{
+ "calculadora": {
+  "es": {
+   "filas": 5,
+   "motor": 3,
+   "motor falla hablando": 0,
+   "la grande suma": 0,
+   "hoy": 3,
+   "techo": 5
+  },
+  "en": {
+   "filas": 5,
+   "motor": 1,
+   "motor falla hablando": 1,
+   "la grande suma": 0,
+   "hoy": 1,
+   "techo": 5
+  },
+  "mueve": [
+   "en"
+  ]
+ },
+ "gustos": {
+  "es": {
+   "filas": 5,
+   "motor": 3,
+   "motor falla hablando": 1,
+   "la grande suma": 1,
+   "hoy": 4,
+   "techo": 5
+  },
+  "en": {
+   "filas": 5,
+   "motor": 1,
+   "motor falla hablando": 2,
+   "la grande suma": 2,
+   "hoy": 3,
+   "techo": 5
+  },
+  "mueve": []
+ },
+ "ausencia": {
+  "es": {
+   "filas": 5,
+   "motor": 3,
+   "motor falla hablando": 0,
+   "la grande suma": 2,
+   "hoy": 5,
+   "techo": 5
+  },
+  "en": {
+   "filas": 5,
+   "motor": 1,
+   "motor falla hablando": 0,
+   "la grande suma": 3,
+   "hoy": 4,
+   "techo": 5
+  },
+  "mueve": []
+ },
+ "comparar": {
+  "es": {
+   "filas": 5,
+   "motor": 3,
+   "motor falla hablando": 1,
+   "la grande suma": 1,
+   "hoy": 4,
+   "techo": 5
+  },
+  "en": {
+   "filas": 5,
+   "motor": 3,
+   "motor falla hablando": 0,
+   "la grande suma": 1,
+   "hoy": 4,
+   "techo": 5
+  },
+  "mueve": []
+ },
+ "confirmacion": {
+  "es": {
+   "filas": 5,
+   "motor": 3,
+   "motor falla hablando": 1,
+   "la grande suma": 1,
+   "hoy": 4,
+   "techo": 5
+  },
+  "en": {
+   "filas": 5,
+   "motor": 3,
+   "motor falla hablando": 1,
+   "la grande suma": 1,
+   "hoy": 4,
+   "techo": 5
+  },
+  "mueve": []
+ },
+ "conteo": {
+  "es": {
+   "filas": 5,
+   "motor": 5,
+   "motor falla hablando": 0,
+   "la grande suma": 0,
+   "hoy": 5,
+   "techo": 5
+  },
+  "en": {
+   "filas": 5,
+   "motor": 5,
+   "motor falla hablando": 0,
+   "la grande suma": 0,
+   "hoy": 5,
+   "techo": 5
+  },
+  "mueve": []
+ },
+ "cuenta-origen": {
+  "es": {
+   "filas": 5,
+   "motor": 2,
+   "motor falla hablando": 1,
+   "la grande suma": 0,
+   "hoy": 2,
+   "techo": 5
+  },
+  "en": {
+   "filas": 5,
+   "motor": 3,
+   "motor falla hablando": 0,
+   "la grande suma": 0,
+   "hoy": 3,
+   "techo": 5
+  },
+  "mueve": [
+   "es"
+  ]
+ },
+ "precio-tiempo": {
+  "es": {
+   "filas": 5,
+   "motor": 2,
+   "motor falla hablando": 0,
+   "la grande suma": 2,
+   "hoy": 4,
+   "techo": 5
+  },
+  "en": {
+   "filas": 5,
+   "motor": 2,
+   "motor falla hablando": 0,
+   "la grande suma": 2,
+   "hoy": 4,
+   "techo": 5
+  },
+  "mueve": []
+ },
+ "proyeccion": {
+  "es": {
+   "filas": 5,
+   "motor": 4,
+   "motor falla hablando": 1,
+   "la grande suma": 0,
+   "hoy": 4,
+   "techo": 5
+  },
+  "en": {
+   "filas": 5,
+   "motor": 4,
+   "motor falla hablando": 0,
+   "la grande suma": 0,
+   "hoy": 4,
+   "techo": 5
+  },
+  "mueve": []
+ },
+ "recencia": {
+  "es": {
+   "filas": 5,
+   "motor": 3,
+   "motor falla hablando": 2,
+   "la grande suma": 0,
+   "hoy": 3,
+   "techo": 5
+  },
+  "en": {
+   "filas": 5,
+   "motor": 1,
+   "motor falla hablando": 0,
+   "la grande suma": 2,
+   "hoy": 3,
+   "techo": 5
+  },
+  "mueve": []
+ },
+ "regla": {
+  "es": {
+   "filas": 5,
+   "motor": 3,
+   "motor falla hablando": 1,
+   "la grande suma": 0,
+   "hoy": 3,
+   "techo": 5
+  },
+  "en": {
+   "filas": 5,
+   "motor": 2,
+   "motor falla hablando": 1,
+   "la grande suma": 1,
+   "hoy": 3,
+   "techo": 5
+  },
+  "mueve": []
+ },
+ "relator": {
+  "es": {
+   "filas": 5,
+   "motor": 2,
+   "motor falla hablando": 0,
+   "la grande suma": 2,
+   "hoy": 4,
+   "techo": 5
+  },
+  "en": {
+   "filas": 5,
+   "motor": 2,
+   "motor falla hablando": 0,
+   "la grande suma": 1,
+   "hoy": 3,
+   "techo": 5
+  },
+  "mueve": []
+ },
+ "tasa": {
+  "es": {
+   "filas": 5,
+   "motor": 4,
+   "motor falla hablando": 1,
+   "la grande suma": 0,
+   "hoy": 4,
+   "techo": 5
+  },
+  "en": {
+   "filas": 5,
+   "motor": 3,
+   "motor falla hablando": 1,
+   "la grande suma": 1,
+   "hoy": 4,
+   "techo": 5
+  },
+  "mueve": []
+ },
+ "ya-pague": {
+  "es": {
+   "filas": 5,
+   "motor": 3,
+   "motor falla hablando": 1,
+   "la grande suma": 0,
+   "hoy": 3,
+   "techo": 5
+  },
+  "en": {
+   "filas": 5,
+   "motor": 2,
+   "motor falla hablando": 1,
+   "la grande suma": 0,
+   "hoy": 2,
+   "techo": 5
+  },
+  "mueve": [
+   "en"
+  ]
+ },
+ "aprendizaje": {
+  "es": {
+   "filas": 5,
+   "motor": 1,
+   "motor falla hablando": 1,
+   "la grande suma": 3,
+   "hoy": 4,
+   "techo": 5
+  },
+  "en": {
+   "filas": 5,
+   "motor": 0,
+   "motor falla hablando": 0,
+   "la grande suma": 5,
+   "hoy": 5,
+   "techo": 5
+  },
+  "mueve": []
+ },
+ "capacidades": {
+  "es": {
+   "filas": 5,
+   "motor": 1,
+   "motor falla hablando": 0,
+   "la grande suma": 3,
+   "hoy": 4,
+   "techo": 5
+  },
+  "en": {
+   "filas": 5,
+   "motor": 1,
+   "motor falla hablando": 0,
+   "la grande suma": 3,
+   "hoy": 4,
+   "techo": 5
+  },
+  "mueve": []
+ },
+ "limites": {
+  "es": {
+   "filas": 5,
+   "motor": 3,
+   "motor falla hablando": 0,
+   "la grande suma": 1,
+   "hoy": 4,
+   "techo": 5
+  },
+  "en": {
+   "filas": 5,
+   "motor": 4,
+   "motor falla hablando": 0,
+   "la grande suma": 0,
+   "hoy": 4,
+   "techo": 5
+  },
+  "mueve": []
+ },
+ "respaldo": {
+  "es": {
+   "filas": 5,
+   "motor": 2,
+   "motor falla hablando": 1,
+   "la grande suma": 2,
+   "hoy": 4,
+   "techo": 5
+  },
+  "en": {
+   "filas": 5,
+   "motor": 1,
+   "motor falla hablando": 0,
+   "la grande suma": 4,
+   "hoy": 5,
+   "techo": 5
+  },
+  "mueve": []
+ },
+ "ingreso": {
+  "es": {
+   "filas": 5,
+   "motor": 2,
+   "motor falla hablando": 2,
+   "la grande suma": 0,
+   "hoy": 2,
+   "techo": 5
+  },
+  "en": {
+   "filas": 5,
+   "motor": 2,
+   "motor falla hablando": 0,
+   "la grande suma": 3,
+   "hoy": 5,
+   "techo": 5
+  },
+  "mueve": [
+   "es"
+  ]
+ },
+ "sintesis": {
+  "es": {
+   "filas": 5,
+   "motor": 0,
+   "motor falla hablando": 4,
+   "la grande suma": 0,
+   "hoy": 0,
+   "techo": 5
+  },
+  "en": {
+   "filas": 5,
+   "motor": 0,
+   "motor falla hablando": 3,
+   "la grande suma": 1,
+   "hoy": 1,
+   "techo": 5
+  },
+  "mueve": [
+   "es",
+   "en"
+  ]
+ },
+ "futuro": {
+  "es": {
+   "filas": 5,
+   "motor": 3,
+   "motor falla hablando": 1,
+   "la grande suma": 0,
+   "hoy": 3,
+   "techo": 5
+  },
+  "en": {
+   "filas": 5,
+   "motor": 1,
+   "motor falla hablando": 2,
+   "la grande suma": 0,
+   "hoy": 1,
+   "techo": 5
+  },
+  "mueve": [
+   "en"
+  ]
+ },
+ "falta": {
+  "es": {
+   "filas": 5,
+   "motor": 3,
+   "motor falla hablando": 2,
+   "la grande suma": 0,
+   "hoy": 3,
+   "techo": 5
+  },
+  "en": {
+   "filas": 5,
+   "motor": 2,
+   "motor falla hablando": 1,
+   "la grande suma": 1,
+   "hoy": 3,
+   "techo": 5
+  },
+  "mueve": []
+ },
+ "total": {
+  "es": {
+   "filas": 5,
+   "motor": 3,
+   "motor falla hablando": 2,
+   "la grande suma": 0,
+   "hoy": 3,
+   "techo": 5
+  },
+  "en": {
+   "filas": 5,
+   "motor": 3,
+   "motor falla hablando": 1,
+   "la grande suma": 1,
+   "hoy": 4,
+   "techo": 5
+  },
+  "mueve": []
+ },
+ "porque": {
+  "es": {
+   "filas": 5,
+   "motor": 1,
+   "motor falla hablando": 2,
+   "la grande suma": 2,
+   "hoy": 3,
+   "techo": 5
+  },
+  "en": {
+   "filas": 5,
+   "motor": 2,
+   "motor falla hablando": 0,
+   "la grande suma": 1,
+   "hoy": 3,
+   "techo": 5
+  },
+  "mueve": []
+ },
+ "acciones": {
+  "es": {
+   "filas": 5,
+   "motor": 0,
+   "motor falla hablando": 0,
+   "la grande suma": 0,
+   "hoy": 0,
+   "techo": 5
+  },
+  "en": {
+   "filas": 5,
+   "motor": 0,
+   "motor falla hablando": 0,
+   "la grande suma": 0,
+   "hoy": 0,
+   "techo": 4
+  },
+  "mueve": [
+   "es",
+   "en"
+  ]
+ },
+ "deriva": {
+  "es": {
+   "filas": 5,
+   "motor": 2,
+   "motor falla hablando": 0,
+   "la grande suma": 0,
+   "hoy": 2,
+   "techo": 5
+  },
+  "en": {
+   "filas": 5,
+   "motor": 0,
+   "motor falla hablando": 1,
+   "la grande suma": 1,
+   "hoy": 1,
+   "techo": 5
+  },
+  "mueve": [
+   "es",
+   "en"
+  ]
+ },
+ "disponible": {
+  "es": {
+   "filas": 5,
+   "motor": 0,
+   "motor falla hablando": 3,
+   "la grande suma": 2,
+   "hoy": 2,
+   "techo": 5
+  },
+  "en": {
+   "filas": 5,
+   "motor": 2,
+   "motor falla hablando": 2,
+   "la grande suma": 0,
+   "hoy": 2,
+   "techo": 5
+  },
+  "mueve": [
+   "es",
+   "en"
+  ]
+ },
+ "meta": {
+  "es": {
+   "filas": 5,
+   "motor": 1,
+   "motor falla hablando": 2,
+   "la grande suma": 0,
+   "hoy": 1,
+   "techo": 5
+  },
+  "en": {
+   "filas": 5,
+   "motor": 2,
+   "motor falla hablando": 2,
+   "la grande suma": 0,
+   "hoy": 2,
+   "techo": 5
+  },
+  "mueve": [
+   "es",
+   "en"
+  ]
+ },
+ "presupuesto": {
+  "es": {
+   "filas": 5,
+   "motor": 5,
+   "motor falla hablando": 0,
+   "la grande suma": 0,
+   "hoy": 5,
+   "techo": 5
+  },
+  "en": {
+   "filas": 5,
+   "motor": 5,
+   "motor falla hablando": 0,
+   "la grande suma": 0,
+   "hoy": 5,
+   "techo": 5
+  },
+  "mueve": []
+ },
+ "persona": {
+  "es": {
+   "filas": 5,
+   "motor": 0,
+   "motor falla hablando": 1,
+   "la grande suma": 2,
+   "hoy": 2,
+   "techo": 5
+  },
+  "en": {
+   "filas": 5,
+   "motor": 0,
+   "motor falla hablando": 0,
+   "la grande suma": 3,
+   "hoy": 3,
+   "techo": 5
+  },
+  "mueve": [
+   "es"
+  ]
+ },
+ "series": {
+  "es": {
+   "filas": 5,
+   "motor": 1,
+   "motor falla hablando": 2,
+   "la grande suma": 1,
+   "hoy": 2,
+   "techo": 5
+  },
+  "en": {
+   "filas": 5,
+   "motor": 2,
+   "motor falla hablando": 2,
+   "la grande suma": 0,
+   "hoy": 2,
+   "techo": 5
+  },
+  "mueve": [
+   "es",
+   "en"
+  ]
+ },
+ "cambio-deuda": {
+  "es": {
+   "filas": 5,
+   "motor": 0,
+   "motor falla hablando": 2,
+   "la grande suma": 1,
+   "hoy": 1,
+   "techo": 1
+  },
+  "en": {
+   "filas": 5,
+   "motor": 0,
+   "motor falla hablando": 2,
+   "la grande suma": 0,
+   "hoy": 0,
+   "techo": 0
+  },
+  "mueve": []
+ },
+ "recorte": {
+  "es": {
+   "filas": 5,
+   "motor": 1,
+   "motor falla hablando": 0,
+   "la grande suma": 0,
+   "hoy": 1,
+   "techo": 5
+  },
+  "en": {
+   "filas": 5,
+   "motor": 0,
+   "motor falla hablando": 0,
+   "la grande suma": 0,
+   "hoy": 0,
+   "techo": 5
+  },
+  "mueve": [
+   "es",
+   "en"
+  ]
+ },
+ "archivo": {
+  "es": {
+   "filas": 5,
+   "motor": 0,
+   "motor falla hablando": 1,
+   "la grande suma": 0,
+   "hoy": 0,
+   "techo": 5
+  },
+  "en": {
+   "filas": 5,
+   "motor": 0,
+   "motor falla hablando": 2,
+   "la grande suma": 0,
+   "hoy": 0,
+   "techo": 5
+  },
+  "mueve": [
+   "es",
+   "en"
+  ]
+ },
+ "anotar": {
+  "es": {
+   "filas": 5,
+   "cifra del libro": 0
+  },
+  "en": {
+   "filas": 5,
+   "cifra del libro": 0
+  },
+  "mueve": []
+ },
+ "frontera": {
+  "es": {
+   "filas": 5,
+   "cifra del libro": 2
+  },
+  "en": {
+   "filas": 5,
+   "cifra del libro": 2
+  },
+  "mueve": []
+ },
+ "fuera": {
+  "es": {
+   "filas": 5,
+   "cifra del libro": 0
+  },
+  "en": {
+   "filas": 5,
+   "cifra del libro": 0
+  },
+  "mueve": []
+ },
+ "no-pregunta": {
+  "es": {
+   "filas": 5,
+   "cifra del libro": 0
+  },
+  "en": {
+   "filas": 5,
+   "cifra del libro": 0
+  },
+  "mueve": []
+ }
+}

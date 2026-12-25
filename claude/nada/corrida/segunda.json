@@ -1,0 +1,63 @@
+{
+ "total": {
+  "es": {
+   "filas": 170,
+   "motor": 78,
+   "mal": 30,
+   "hoy": 104,
+   "techo": 166
+  },
+  "en": {
+   "filas": 170,
+   "motor": 63,
+   "mal": 22,
+   "hoy": 100,
+   "techo": 164
+  }
+ },
+ "mueve": {
+  "calculadora": [
+   "en"
+  ],
+  "ya-pague": [
+   "en"
+  ],
+  "ingreso": [
+   "es"
+  ],
+  "sintesis": [
+   "es",
+   "en"
+  ],
+  "futuro": [
+   "en"
+  ],
+  "acciones": [
+   "es",
+   "en"
+  ],
+  "deriva": [
+   "es",
+   "en"
+  ],
+  "disponible": [
+   "es",
+   "en"
+  ],
+  "meta": [
+   "es",
+   "en"
+  ],
+  "persona": [
+   "es"
+  ],
+  "recorte": [
+   "es",
+   "en"
+  ],
+  "archivo": [
+   "es",
+   "en"
+  ]
+ }
+}
