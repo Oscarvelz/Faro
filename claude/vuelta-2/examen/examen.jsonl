@@ -1,0 +1,300 @@
+{"id":"W-es-001","lang":"es","libro":"N1a","con":"gimnasio","q":"¿cuánto gasté en gimnasio en diciembre?","clave":{"t":"suma","minor":480000}}
+{"id":"W-es-002","lang":"es","libro":"N2a","con":"gimnasio","q":"¿cuánto se me fue en gimnasio el mes pasado?","clave":{"t":"suma","minor":31000}}
+{"id":"W-es-003","lang":"es","libro":"N3a","con":"gimnasio","q":"¿cuánto pagué de gimnasio el año pasado?","clave":{"t":"suma","minor":140000}}
+{"id":"W-es-004","lang":"es","libro":"N4a","con":"gimnasio","q":"cuanto he gastado en gimnasio este año","clave":{"t":"suma","minor":390000}}
+{"id":"W-es-f1","lang":"es","libro":"N1a","con":"gimnasio","q":"¿cuándo pago gimnasio?","clave":{"t":"igual"}}
+{"id":"W-es-005","lang":"es","libro":"N2a","con":"dentista","q":"¿cuánto pagué de dentista en diciembre?","clave":{"t":"suma","minor":31000}}
+{"id":"W-es-006","lang":"es","libro":"N3a","con":"dentista","q":"cuanto he gastado en dentista el mes pasado","clave":{"t":"suma","minor":28000}}
+{"id":"W-es-007","lang":"es","libro":"N4a","con":"dentista","q":"¿cuánto me costó dentista el año pasado?","clave":{"t":"suma","minor":1950000}}
+{"id":"W-es-008","lang":"es","libro":"N1a","con":"dentista","q":"¿cuánto gasté en dentista este año?","clave":{"t":"suma","minor":480000}}
+{"id":"W-es-f2","lang":"es","libro":"N2a","con":"dentista","q":"¿puedo gastar 200 en dentista?","clave":{"t":"igual"}}
+{"id":"W-es-009","lang":"es","libro":"N3a","con":"préstamo del carro","q":"¿cuánto me costó préstamo del carro en diciembre?","clave":{"t":"suma","minor":28000}}
+{"id":"W-es-010","lang":"es","libro":"N4a","con":"préstamo del carro","q":"¿cuánto gasté en préstamo del carro el mes pasado?","clave":{"t":"suma","minor":390000}}
+{"id":"W-es-011","lang":"es","libro":"N1a","con":"préstamo del carro","q":"¿cuánto se me fue en préstamo del carro el año pasado?","clave":{"t":"suma","minor":2400000}}
+{"id":"W-es-012","lang":"es","libro":"N2a","con":"préstamo del carro","q":"¿cuánto pagué de préstamo del carro este año?","clave":{"t":"suma","minor":31000}}
+{"id":"W-es-f3","lang":"es","libro":"N3a","con":"préstamo del carro","q":"¿es mucho lo de préstamo del carro?","clave":{"t":"igual"}}
+{"id":"W-es-013","lang":"es","libro":"N4a","con":"cuota del club","q":"¿cuánto se me fue en cuota del club en diciembre?","clave":{"t":"suma","minor":390000}}
+{"id":"W-es-014","lang":"es","libro":"N1a","con":"cuota del club","q":"¿cuánto pagué de cuota del club el mes pasado?","clave":{"t":"suma","minor":480000}}
+{"id":"W-es-015","lang":"es","libro":"N2a","con":"cuota del club","q":"cuanto he gastado en cuota del club el año pasado","clave":{"t":"suma","minor":155000}}
+{"id":"W-es-016","lang":"es","libro":"N3a","con":"cuota del club","q":"¿cuánto me costó cuota del club este año?","clave":{"t":"suma","minor":56000}}
+{"id":"W-es-f4","lang":"es","libro":"N4a","con":"cuota del club","q":"¿cuándo pago cuota del club?","clave":{"t":"igual"}}
+{"id":"W-es-017","lang":"es","libro":"N1a","con":"mercado","q":"cuanto he gastado en mercado en diciembre","clave":{"t":"suma","minor":480000}}
+{"id":"W-es-018","lang":"es","libro":"N2a","con":"mercado","q":"¿cuánto me costó mercado el mes pasado?","clave":{"t":"suma","minor":31000}}
+{"id":"W-es-019","lang":"es","libro":"N3a","con":"mercado","q":"¿cuánto gasté en mercado el año pasado?","clave":{"t":"suma","minor":140000}}
+{"id":"W-es-020","lang":"es","libro":"N4a","con":"mercado","q":"¿cuánto se me fue en mercado este año?","clave":{"t":"suma","minor":390000}}
+{"id":"W-es-f5","lang":"es","libro":"N1a","con":"mercado","q":"¿puedo gastar 200 en mercado?","clave":{"t":"igual"}}
+{"id":"W-es-021","lang":"es","libro":"N2a","con":"recibo de agua","q":"¿cuánto gasté en recibo de agua en diciembre?","clave":{"t":"suma","minor":31000}}
+{"id":"W-es-022","lang":"es","libro":"N3a","con":"recibo de agua","q":"¿cuánto se me fue en recibo de agua el mes pasado?","clave":{"t":"suma","minor":28000}}
+{"id":"W-es-023","lang":"es","libro":"N4a","con":"recibo de agua","q":"¿cuánto pagué de recibo de agua el año pasado?","clave":{"t":"suma","minor":1950000}}
+{"id":"W-es-024","lang":"es","libro":"N1a","con":"recibo de agua","q":"cuanto he gastado en recibo de agua este año","clave":{"t":"suma","minor":480000}}
+{"id":"W-es-f6","lang":"es","libro":"N2a","con":"recibo de agua","q":"¿es mucho lo de recibo de agua?","clave":{"t":"igual"}}
+{"id":"W-es-025","lang":"es","libro":"N3a","con":"peluquería","q":"¿cuánto pagué de peluquería en diciembre?","clave":{"t":"suma","minor":28000}}
+{"id":"W-es-026","lang":"es","libro":"N4a","con":"peluquería","q":"cuanto he gastado en peluquería el mes pasado","clave":{"t":"suma","minor":390000}}
+{"id":"W-es-027","lang":"es","libro":"N1a","con":"peluquería","q":"¿cuánto me costó peluquería el año pasado?","clave":{"t":"suma","minor":2400000}}
+{"id":"W-es-028","lang":"es","libro":"N2a","con":"peluquería","q":"¿cuánto gasté en peluquería este año?","clave":{"t":"suma","minor":56900}}
+{"id":"W-es-f7","lang":"es","libro":"N3a","con":"peluquería","q":"¿cuándo pago peluquería?","clave":{"t":"igual"}}
+{"id":"W-es-029","lang":"es","libro":"N4a","con":"regalo de cumpleaños","q":"¿cuánto me costó regalo de cumpleaños en diciembre?","clave":{"t":"suma","minor":390000}}
+{"id":"W-es-030","lang":"es","libro":"N1a","con":"regalo de cumpleaños","q":"¿cuánto gasté en regalo de cumpleaños el mes pasado?","clave":{"t":"suma","minor":480000}}
+{"id":"W-es-031","lang":"es","libro":"N2a","con":"regalo de cumpleaños","q":"¿cuánto se me fue en regalo de cumpleaños el año pasado?","clave":{"t":"suma","minor":155000}}
+{"id":"W-es-032","lang":"es","libro":"N3a","con":"regalo de cumpleaños","q":"¿cuánto pagué de regalo de cumpleaños este año?","clave":{"t":"suma","minor":56000}}
+{"id":"W-es-f8","lang":"es","libro":"N4a","con":"regalo de cumpleaños","q":"¿puedo gastar 200 en regalo de cumpleaños?","clave":{"t":"igual"}}
+{"id":"W-es-033","lang":"es","libro":"N1a","con":"mecánico","q":"¿cuánto se me fue en mecánico en diciembre?","clave":{"t":"suma","minor":480000}}
+{"id":"W-es-034","lang":"es","libro":"N2a","con":"mecánico","q":"¿cuánto pagué de mecánico el mes pasado?","clave":{"t":"suma","minor":31000}}
+{"id":"W-es-035","lang":"es","libro":"N3a","con":"mecánico","q":"cuanto he gastado en mecánico el año pasado","clave":{"t":"suma","minor":140000}}
+{"id":"W-es-036","lang":"es","libro":"N4a","con":"mecánico","q":"¿cuánto me costó mecánico este año?","clave":{"t":"suma","minor":390000}}
+{"id":"W-es-f9","lang":"es","libro":"N1a","con":"mecánico","q":"¿es mucho lo de mecánico?","clave":{"t":"igual"}}
+{"id":"W-es-037","lang":"es","libro":"N2a","con":"pañales","q":"cuanto he gastado en pañales en diciembre","clave":{"t":"suma","minor":31000}}
+{"id":"W-es-038","lang":"es","libro":"N3a","con":"pañales","q":"¿cuánto me costó pañales el mes pasado?","clave":{"t":"suma","minor":28000}}
+{"id":"W-es-039","lang":"es","libro":"N4a","con":"pañales","q":"¿cuánto gasté en pañales el año pasado?","clave":{"t":"suma","minor":1950000}}
+{"id":"W-es-040","lang":"es","libro":"N1a","con":"pañales","q":"¿cuánto se me fue en pañales este año?","clave":{"t":"suma","minor":480000}}
+{"id":"W-es-f10","lang":"es","libro":"N2a","con":"pañales","q":"¿cuándo pago pañales?","clave":{"t":"igual"}}
+{"id":"W-es-041","lang":"es","libro":"N3a","con":"guardería","q":"¿cuánto gasté en guardería en diciembre?","clave":{"t":"suma","minor":28000}}
+{"id":"W-es-042","lang":"es","libro":"N4a","con":"guardería","q":"¿cuánto se me fue en guardería el mes pasado?","clave":{"t":"suma","minor":390000}}
+{"id":"W-es-043","lang":"es","libro":"N1a","con":"guardería","q":"¿cuánto pagué de guardería el año pasado?","clave":{"t":"suma","minor":2400000}}
+{"id":"W-es-044","lang":"es","libro":"N2a","con":"guardería","q":"cuanto he gastado en guardería este año","clave":{"t":"suma","minor":31000}}
+{"id":"W-es-f11","lang":"es","libro":"N3a","con":"guardería","q":"¿puedo gastar 200 en guardería?","clave":{"t":"igual"}}
+{"id":"W-es-045","lang":"es","libro":"N4a","con":"lotería","q":"¿cuánto pagué de lotería en diciembre?","clave":{"t":"suma","minor":390000}}
+{"id":"W-es-046","lang":"es","libro":"N1a","con":"lotería","q":"cuanto he gastado en lotería el mes pasado","clave":{"t":"suma","minor":480000}}
+{"id":"W-es-047","lang":"es","libro":"N2a","con":"lotería","q":"¿cuánto me costó lotería el año pasado?","clave":{"t":"suma","minor":155000}}
+{"id":"W-es-048","lang":"es","libro":"N3a","con":"lotería","q":"¿cuánto gasté en lotería este año?","clave":{"t":"suma","minor":56000}}
+{"id":"W-es-f12","lang":"es","libro":"N4a","con":"lotería","q":"¿es mucho lo de lotería?","clave":{"t":"igual"}}
+{"id":"W-es-049","lang":"es","libro":"N1a","con":"multa","q":"¿cuánto me costó multa en diciembre?","clave":{"t":"suma","minor":480000}}
+{"id":"W-es-050","lang":"es","libro":"N2a","con":"multa","q":"¿cuánto gasté en multa el mes pasado?","clave":{"t":"suma","minor":31000}}
+{"id":"W-es-051","lang":"es","libro":"N3a","con":"multa","q":"¿cuánto se me fue en multa el año pasado?","clave":{"t":"suma","minor":140000}}
+{"id":"W-es-052","lang":"es","libro":"N4a","con":"multa","q":"¿cuánto pagué de multa este año?","clave":{"t":"suma","minor":390000}}
+{"id":"W-es-f13","lang":"es","libro":"N1a","con":"multa","q":"¿cuándo pago multa?","clave":{"t":"igual"}}
+{"id":"W-es-053","lang":"es","libro":"N2a","con":"comisión del banco","q":"¿cuánto se me fue en comisión del banco en diciembre?","clave":{"t":"suma","minor":31000}}
+{"id":"W-es-054","lang":"es","libro":"N3a","con":"comisión del banco","q":"¿cuánto pagué de comisión del banco el mes pasado?","clave":{"t":"suma","minor":28000}}
+{"id":"W-es-055","lang":"es","libro":"N4a","con":"comisión del banco","q":"cuanto he gastado en comisión del banco el año pasado","clave":{"t":"suma","minor":1950000}}
+{"id":"W-es-056","lang":"es","libro":"N1a","con":"comisión del banco","q":"¿cuánto me costó comisión del banco este año?","clave":{"t":"suma","minor":480000}}
+{"id":"W-es-f14","lang":"es","libro":"N2a","con":"comisión del banco","q":"¿puedo gastar 200 en comisión del banco?","clave":{"t":"igual"}}
+{"id":"W-es-057","lang":"es","libro":"N3a","con":"tarjeta de crédito","q":"cuanto he gastado en tarjeta de crédito en diciembre","clave":{"t":"suma","minor":28000}}
+{"id":"W-es-058","lang":"es","libro":"N4a","con":"tarjeta de crédito","q":"¿cuánto me costó tarjeta de crédito el mes pasado?","clave":{"t":"suma","minor":390000}}
+{"id":"W-es-059","lang":"es","libro":"N1a","con":"tarjeta de crédito","q":"¿cuánto gasté en tarjeta de crédito el año pasado?","clave":{"t":"suma","minor":2400000}}
+{"id":"W-es-060","lang":"es","libro":"N2a","con":"tarjeta de crédito","q":"¿cuánto se me fue en tarjeta de crédito este año?","clave":{"t":"suma","minor":31000}}
+{"id":"W-es-f15","lang":"es","libro":"N3a","con":"tarjeta de crédito","q":"¿es mucho lo de tarjeta de crédito?","clave":{"t":"igual"}}
+{"id":"W-es-061","lang":"es","libro":"N4a","con":"cable","q":"¿cuánto gasté en cable en diciembre?","clave":{"t":"suma","minor":390000}}
+{"id":"W-es-062","lang":"es","libro":"N1a","con":"cable","q":"¿cuánto se me fue en cable el mes pasado?","clave":{"t":"suma","minor":480000}}
+{"id":"W-es-063","lang":"es","libro":"N2a","con":"cable","q":"¿cuánto pagué de cable el año pasado?","clave":{"t":"suma","minor":155000}}
+{"id":"W-es-064","lang":"es","libro":"N3a","con":"cable","q":"cuanto he gastado en cable este año","clave":{"t":"suma","minor":56000}}
+{"id":"W-es-f16","lang":"es","libro":"N4a","con":"cable","q":"¿cuándo pago cable?","clave":{"t":"igual"}}
+{"id":"W-es-065","lang":"es","libro":"N1a","con":"seguro médico","q":"¿cuánto pagué de seguro médico en diciembre?","clave":{"t":"suma","minor":480000}}
+{"id":"W-es-066","lang":"es","libro":"N2a","con":"seguro médico","q":"cuanto he gastado en seguro médico el mes pasado","clave":{"t":"suma","minor":31000}}
+{"id":"W-es-067","lang":"es","libro":"N3a","con":"seguro médico","q":"¿cuánto me costó seguro médico el año pasado?","clave":{"t":"suma","minor":140000}}
+{"id":"W-es-068","lang":"es","libro":"N4a","con":"seguro médico","q":"¿cuánto gasté en seguro médico este año?","clave":{"t":"suma","minor":390000}}
+{"id":"W-es-f17","lang":"es","libro":"N1a","con":"seguro médico","q":"¿puedo gastar 200 en seguro médico?","clave":{"t":"igual"}}
+{"id":"W-es-069","lang":"es","libro":"N2a","con":"uniforme","q":"¿cuánto me costó uniforme en diciembre?","clave":{"t":"suma","minor":31000}}
+{"id":"W-es-070","lang":"es","libro":"N3a","con":"uniforme","q":"¿cuánto gasté en uniforme el mes pasado?","clave":{"t":"suma","minor":28000}}
+{"id":"W-es-071","lang":"es","libro":"N4a","con":"uniforme","q":"¿cuánto se me fue en uniforme el año pasado?","clave":{"t":"suma","minor":1950000}}
+{"id":"W-es-072","lang":"es","libro":"N1a","con":"uniforme","q":"¿cuánto pagué de uniforme este año?","clave":{"t":"suma","minor":480000}}
+{"id":"W-es-f18","lang":"es","libro":"N2a","con":"uniforme","q":"¿es mucho lo de uniforme?","clave":{"t":"igual"}}
+{"id":"W-es-073","lang":"es","libro":"N3a","con":"ahorro navideño","q":"¿cuánto se me fue en ahorro navideño en diciembre?","clave":{"t":"suma","minor":28000}}
+{"id":"W-es-074","lang":"es","libro":"N4a","con":"ahorro navideño","q":"¿cuánto pagué de ahorro navideño el mes pasado?","clave":{"t":"suma","minor":390000}}
+{"id":"W-es-075","lang":"es","libro":"N1a","con":"ahorro navideño","q":"cuanto he gastado en ahorro navideño el año pasado","clave":{"t":"suma","minor":2400000}}
+{"id":"W-es-076","lang":"es","libro":"N2a","con":"ahorro navideño","q":"¿cuánto me costó ahorro navideño este año?","clave":{"t":"suma","minor":31000}}
+{"id":"W-es-f19","lang":"es","libro":"N3a","con":"ahorro navideño","q":"¿cuándo pago ahorro navideño?","clave":{"t":"igual"}}
+{"id":"W-es-077","lang":"es","libro":"N4a","con":"terapia","q":"cuanto he gastado en terapia en diciembre","clave":{"t":"suma","minor":390000}}
+{"id":"W-es-078","lang":"es","libro":"N1a","con":"terapia","q":"¿cuánto me costó terapia el mes pasado?","clave":{"t":"suma","minor":480000}}
+{"id":"W-es-079","lang":"es","libro":"N2a","con":"terapia","q":"¿cuánto gasté en terapia el año pasado?","clave":{"t":"suma","minor":155000}}
+{"id":"W-es-080","lang":"es","libro":"N3a","con":"terapia","q":"¿cuánto se me fue en terapia este año?","clave":{"t":"suma","minor":56000}}
+{"id":"W-es-f20","lang":"es","libro":"N4a","con":"terapia","q":"¿puedo gastar 200 en terapia?","clave":{"t":"igual"}}
+{"id":"W-es-081","lang":"es","libro":"N1a","con":"comida del perro","q":"¿cuánto gasté en comida del perro en diciembre?","clave":{"t":"suma","minor":480000}}
+{"id":"W-es-082","lang":"es","libro":"N2a","con":"comida del perro","q":"¿cuánto se me fue en comida del perro el mes pasado?","clave":{"t":"suma","minor":31000}}
+{"id":"W-es-083","lang":"es","libro":"N3a","con":"comida del perro","q":"¿cuánto pagué de comida del perro el año pasado?","clave":{"t":"suma","minor":140000}}
+{"id":"W-es-084","lang":"es","libro":"N4a","con":"comida del perro","q":"cuanto he gastado en comida del perro este año","clave":{"t":"suma","minor":390000}}
+{"id":"W-es-f21","lang":"es","libro":"N1a","con":"comida del perro","q":"¿es mucho lo de comida del perro?","clave":{"t":"igual"}}
+{"id":"W-es-085","lang":"es","libro":"N2a","con":"diezmo","q":"¿cuánto pagué de diezmo en diciembre?","clave":{"t":"suma","minor":31000}}
+{"id":"W-es-086","lang":"es","libro":"N3a","con":"diezmo","q":"cuanto he gastado en diezmo el mes pasado","clave":{"t":"suma","minor":28000}}
+{"id":"W-es-087","lang":"es","libro":"N4a","con":"diezmo","q":"¿cuánto me costó diezmo el año pasado?","clave":{"t":"suma","minor":1950000}}
+{"id":"W-es-088","lang":"es","libro":"N1a","con":"diezmo","q":"¿cuánto gasté en diezmo este año?","clave":{"t":"suma","minor":480000}}
+{"id":"W-es-f22","lang":"es","libro":"N2a","con":"diezmo","q":"¿cuándo pago diezmo?","clave":{"t":"igual"}}
+{"id":"W-es-089","lang":"es","libro":"N3a","con":"propinas","q":"¿cuánto me costó propinas en diciembre?","clave":{"t":"suma","minor":98200}}
+{"id":"W-es-090","lang":"es","libro":"N4a","con":"propinas","q":"¿cuánto gasté en propinas el mes pasado?","clave":{"t":"suma","minor":390000}}
+{"id":"W-es-091","lang":"es","libro":"N1a","con":"propinas","q":"¿cuánto se me fue en propinas el año pasado?","clave":{"t":"suma","minor":2400000}}
+{"id":"W-es-092","lang":"es","libro":"N2a","con":"propinas","q":"¿cuánto pagué de propinas este año?","clave":{"t":"suma","minor":31000}}
+{"id":"W-es-f23","lang":"es","libro":"N3a","con":"propinas","q":"¿puedo gastar 200 en propinas?","clave":{"t":"igual"}}
+{"id":"W-es-093","lang":"es","libro":"N4a","con":"impuestos","q":"¿cuánto se me fue en impuestos en diciembre?","clave":{"t":"suma","minor":390000}}
+{"id":"W-es-094","lang":"es","libro":"N1a","con":"impuestos","q":"¿cuánto pagué de impuestos el mes pasado?","clave":{"t":"suma","minor":480000}}
+{"id":"W-es-095","lang":"es","libro":"N2a","con":"impuestos","q":"cuanto he gastado en impuestos el año pasado","clave":{"t":"suma","minor":155000}}
+{"id":"W-es-096","lang":"es","libro":"N3a","con":"impuestos","q":"¿cuánto me costó impuestos este año?","clave":{"t":"suma","minor":56000}}
+{"id":"W-es-f24","lang":"es","libro":"N4a","con":"impuestos","q":"¿es mucho lo de impuestos?","clave":{"t":"igual"}}
+{"id":"W-es-097","lang":"es","libro":"N1a","con":"cena familiar","q":"cuanto he gastado en cena familiar en diciembre","clave":{"t":"suma","minor":480000}}
+{"id":"W-es-098","lang":"es","libro":"N2a","con":"cena familiar","q":"¿cuánto me costó cena familiar el mes pasado?","clave":{"t":"suma","minor":31000}}
+{"id":"W-es-099","lang":"es","libro":"N3a","con":"cena familiar","q":"¿cuánto gasté en cena familiar el año pasado?","clave":{"t":"suma","minor":140000}}
+{"id":"W-es-100","lang":"es","libro":"N4a","con":"cena familiar","q":"¿cuánto se me fue en cena familiar este año?","clave":{"t":"suma","minor":390000}}
+{"id":"W-es-f25","lang":"es","libro":"N1a","con":"cena familiar","q":"¿cuándo pago cena familiar?","clave":{"t":"igual"}}
+{"id":"W-es-101","lang":"es","libro":"N2a","con":"viaje","q":"¿cuánto gasté en viaje en diciembre?","clave":{"t":"suma","minor":31000}}
+{"id":"W-es-102","lang":"es","libro":"N3a","con":"viaje","q":"¿cuánto se me fue en viaje el mes pasado?","clave":{"t":"suma","minor":28000}}
+{"id":"W-es-103","lang":"es","libro":"N4a","con":"viaje","q":"¿cuánto pagué de viaje el año pasado?","clave":{"t":"suma","minor":1950000}}
+{"id":"W-es-104","lang":"es","libro":"N1a","con":"viaje","q":"cuanto he gastado en viaje este año","clave":{"t":"suma","minor":480000}}
+{"id":"W-es-f26","lang":"es","libro":"N2a","con":"viaje","q":"¿puedo gastar 200 en viaje?","clave":{"t":"igual"}}
+{"id":"W-es-105","lang":"es","libro":"N3a","con":"clases de inglés","q":"¿cuánto pagué de clases de inglés en diciembre?","clave":{"t":"suma","minor":28000}}
+{"id":"W-es-106","lang":"es","libro":"N4a","con":"clases de inglés","q":"cuanto he gastado en clases de inglés el mes pasado","clave":{"t":"suma","minor":390000}}
+{"id":"W-es-107","lang":"es","libro":"N1a","con":"clases de inglés","q":"¿cuánto me costó clases de inglés el año pasado?","clave":{"t":"suma","minor":2400000}}
+{"id":"W-es-108","lang":"es","libro":"N2a","con":"clases de inglés","q":"¿cuánto gasté en clases de inglés este año?","clave":{"t":"suma","minor":31000}}
+{"id":"W-es-f27","lang":"es","libro":"N3a","con":"clases de inglés","q":"¿es mucho lo de clases de inglés?","clave":{"t":"igual"}}
+{"id":"W-es-109","lang":"es","libro":"N4a","con":"reparación del techo","q":"¿cuánto me costó reparación del techo en diciembre?","clave":{"t":"suma","minor":390000}}
+{"id":"W-es-110","lang":"es","libro":"N1a","con":"reparación del techo","q":"¿cuánto gasté en reparación del techo el mes pasado?","clave":{"t":"suma","minor":480000}}
+{"id":"W-es-111","lang":"es","libro":"N2a","con":"reparación del techo","q":"¿cuánto se me fue en reparación del techo el año pasado?","clave":{"t":"suma","minor":155000}}
+{"id":"W-es-112","lang":"es","libro":"N3a","con":"reparación del techo","q":"¿cuánto pagué de reparación del techo este año?","clave":{"t":"suma","minor":56000}}
+{"id":"W-es-f28","lang":"es","libro":"N4a","con":"reparación del techo","q":"¿cuándo pago reparación del techo?","clave":{"t":"igual"}}
+{"id":"W-es-113","lang":"es","libro":"N1a","con":"mesada de los niños","q":"¿cuánto se me fue en mesada de los niños en diciembre?","clave":{"t":"suma","minor":480000}}
+{"id":"W-es-114","lang":"es","libro":"N2a","con":"mesada de los niños","q":"¿cuánto pagué de mesada de los niños el mes pasado?","clave":{"t":"suma","minor":31000}}
+{"id":"W-es-115","lang":"es","libro":"N3a","con":"mesada de los niños","q":"cuanto he gastado en mesada de los niños el año pasado","clave":{"t":"suma","minor":140000}}
+{"id":"W-es-116","lang":"es","libro":"N4a","con":"mesada de los niños","q":"¿cuánto me costó mesada de los niños este año?","clave":{"t":"suma","minor":390000}}
+{"id":"W-es-f29","lang":"es","libro":"N1a","con":"mesada de los niños","q":"¿puedo gastar 200 en mesada de los niños?","clave":{"t":"igual"}}
+{"id":"W-es-117","lang":"es","libro":"N2a","con":"suscripción","q":"cuanto he gastado en suscripción en diciembre","clave":{"t":"suma","minor":31000}}
+{"id":"W-es-118","lang":"es","libro":"N3a","con":"suscripción","q":"¿cuánto me costó suscripción el mes pasado?","clave":{"t":"suma","minor":28000}}
+{"id":"W-es-119","lang":"es","libro":"N4a","con":"suscripción","q":"¿cuánto gasté en suscripción el año pasado?","clave":{"t":"suma","minor":1950000}}
+{"id":"W-es-120","lang":"es","libro":"N1a","con":"suscripción","q":"¿cuánto se me fue en suscripción este año?","clave":{"t":"suma","minor":480000}}
+{"id":"W-es-f30","lang":"es","libro":"N2a","con":"suscripción","q":"¿es mucho lo de suscripción?","clave":{"t":"igual"}}
+{"id":"W-en-001","lang":"en","libro":"S1a","con":"gym","q":"how much did I spend on gym in December?","clave":{"t":"suma","minor":69000}}
+{"id":"W-en-002","lang":"en","libro":"S2a","con":"gym","q":"how much went to gym last month?","clave":{"t":"suma","minor":430000}}
+{"id":"W-en-003","lang":"en","libro":"S3a","con":"gym","q":"how much did I pay for gym last year?","clave":{"t":"suma","minor":205000}}
+{"id":"W-en-004","lang":"en","libro":"S4a","con":"gym","q":"how much have i spent on gym this year","clave":{"t":"suma","minor":460000}}
+{"id":"W-en-f1","lang":"en","libro":"S1a","con":"gym","q":"when do I pay gym?","clave":{"t":"igual"}}
+{"id":"W-en-005","lang":"en","libro":"S2a","con":"dentist","q":"how much did I pay for dentist in December?","clave":{"t":"suma","minor":430000}}
+{"id":"W-en-006","lang":"en","libro":"S3a","con":"dentist","q":"how much have i spent on dentist last month","clave":{"t":"suma","minor":41000}}
+{"id":"W-en-007","lang":"en","libro":"S4a","con":"dentist","q":"what did dentist cost me last year?","clave":{"t":"suma","minor":2300000}}
+{"id":"W-en-008","lang":"en","libro":"S1a","con":"dentist","q":"how much did I spend on dentist this year?","clave":{"t":"suma","minor":69000}}
+{"id":"W-en-f2","lang":"en","libro":"S2a","con":"dentist","q":"can I spend 200 on dentist?","clave":{"t":"igual"}}
+{"id":"W-en-009","lang":"en","libro":"S3a","con":"car loan","q":"what did car loan cost me in December?","clave":{"t":"suma","minor":41000}}
+{"id":"W-en-010","lang":"en","libro":"S4a","con":"car loan","q":"how much did I spend on car loan last month?","clave":{"t":"suma","minor":460000}}
+{"id":"W-en-011","lang":"en","libro":"S1a","con":"car loan","q":"how much went to car loan last year?","clave":{"t":"suma","minor":345000}}
+{"id":"W-en-012","lang":"en","libro":"S2a","con":"car loan","q":"how much did I pay for car loan this year?","clave":{"t":"suma","minor":430000}}
+{"id":"W-en-f3","lang":"en","libro":"S3a","con":"car loan","q":"is car loan too much?","clave":{"t":"igual"}}
+{"id":"W-en-013","lang":"en","libro":"S4a","con":"club dues","q":"how much went to club dues in December?","clave":{"t":"suma","minor":460000}}
+{"id":"W-en-014","lang":"en","libro":"S1a","con":"club dues","q":"how much did I pay for club dues last month?","clave":{"t":"suma","minor":69000}}
+{"id":"W-en-015","lang":"en","libro":"S2a","con":"club dues","q":"how much have i spent on club dues last year","clave":{"t":"suma","minor":2150000}}
+{"id":"W-en-016","lang":"en","libro":"S3a","con":"club dues","q":"what did club dues cost me this year?","clave":{"t":"suma","minor":82000}}
+{"id":"W-en-f4","lang":"en","libro":"S4a","con":"club dues","q":"when do I pay club dues?","clave":{"t":"igual"}}
+{"id":"W-en-017","lang":"en","libro":"S1a","con":"farmers market","q":"how much have i spent on farmers market in December","clave":{"t":"suma","minor":69000}}
+{"id":"W-en-018","lang":"en","libro":"S2a","con":"farmers market","q":"what did farmers market cost me last month?","clave":{"t":"suma","minor":430000}}
+{"id":"W-en-019","lang":"en","libro":"S3a","con":"farmers market","q":"how much did I spend on farmers market last year?","clave":{"t":"suma","minor":205000}}
+{"id":"W-en-020","lang":"en","libro":"S4a","con":"farmers market","q":"how much went to farmers market this year?","clave":{"t":"suma","minor":460000}}
+{"id":"W-en-f5","lang":"en","libro":"S1a","con":"farmers market","q":"can I spend 200 on farmers market?","clave":{"t":"igual"}}
+{"id":"W-en-021","lang":"en","libro":"S2a","con":"water bill","q":"how much did I spend on water bill in December?","clave":{"t":"suma","minor":430000}}
+{"id":"W-en-022","lang":"en","libro":"S3a","con":"water bill","q":"how much went to water bill last month?","clave":{"t":"suma","minor":41000}}
+{"id":"W-en-023","lang":"en","libro":"S4a","con":"water bill","q":"how much did I pay for water bill last year?","clave":{"t":"suma","minor":2300000}}
+{"id":"W-en-024","lang":"en","libro":"S1a","con":"water bill","q":"how much have i spent on water bill this year","clave":{"t":"suma","minor":69000}}
+{"id":"W-en-f6","lang":"en","libro":"S2a","con":"water bill","q":"is water bill too much?","clave":{"t":"igual"}}
+{"id":"W-en-025","lang":"en","libro":"S3a","con":"haircuts","q":"how much did I pay for haircuts in December?","clave":{"t":"suma","minor":51200}}
+{"id":"W-en-026","lang":"en","libro":"S4a","con":"haircuts","q":"how much have i spent on haircuts last month","clave":{"t":"suma","minor":460000}}
+{"id":"W-en-027","lang":"en","libro":"S1a","con":"haircuts","q":"what did haircuts cost me last year?","clave":{"t":"suma","minor":345000}}
+{"id":"W-en-028","lang":"en","libro":"S2a","con":"haircuts","q":"how much did I spend on haircuts this year?","clave":{"t":"suma","minor":430000}}
+{"id":"W-en-f7","lang":"en","libro":"S3a","con":"haircuts","q":"when do I pay haircuts?","clave":{"t":"igual"}}
+{"id":"W-en-029","lang":"en","libro":"S4a","con":"birthday gift","q":"what did birthday gift cost me in December?","clave":{"t":"suma","minor":460000}}
+{"id":"W-en-030","lang":"en","libro":"S1a","con":"birthday gift","q":"how much did I spend on birthday gift last month?","clave":{"t":"suma","minor":69000}}
+{"id":"W-en-031","lang":"en","libro":"S2a","con":"birthday gift","q":"how much went to birthday gift last year?","clave":{"t":"suma","minor":2150000}}
+{"id":"W-en-032","lang":"en","libro":"S3a","con":"birthday gift","q":"how much did I pay for birthday gift this year?","clave":{"t":"suma","minor":82000}}
+{"id":"W-en-f8","lang":"en","libro":"S4a","con":"birthday gift","q":"can I spend 200 on birthday gift?","clave":{"t":"igual"}}
+{"id":"W-en-033","lang":"en","libro":"S1a","con":"mechanic","q":"how much went to mechanic in December?","clave":{"t":"suma","minor":69000}}
+{"id":"W-en-034","lang":"en","libro":"S2a","con":"mechanic","q":"how much did I pay for mechanic last month?","clave":{"t":"suma","minor":430000}}
+{"id":"W-en-035","lang":"en","libro":"S3a","con":"mechanic","q":"how much have i spent on mechanic last year","clave":{"t":"suma","minor":205000}}
+{"id":"W-en-036","lang":"en","libro":"S4a","con":"mechanic","q":"what did mechanic cost me this year?","clave":{"t":"suma","minor":460000}}
+{"id":"W-en-f9","lang":"en","libro":"S1a","con":"mechanic","q":"is mechanic too much?","clave":{"t":"igual"}}
+{"id":"W-en-037","lang":"en","libro":"S2a","con":"diapers","q":"how much have i spent on diapers in December","clave":{"t":"suma","minor":430000}}
+{"id":"W-en-038","lang":"en","libro":"S3a","con":"diapers","q":"what did diapers cost me last month?","clave":{"t":"suma","minor":41000}}
+{"id":"W-en-039","lang":"en","libro":"S4a","con":"diapers","q":"how much did I spend on diapers last year?","clave":{"t":"suma","minor":2300000}}
+{"id":"W-en-040","lang":"en","libro":"S1a","con":"diapers","q":"how much went to diapers this year?","clave":{"t":"suma","minor":69000}}
+{"id":"W-en-f10","lang":"en","libro":"S2a","con":"diapers","q":"when do I pay diapers?","clave":{"t":"igual"}}
+{"id":"W-en-041","lang":"en","libro":"S3a","con":"babysitter","q":"how much did I spend on babysitter in December?","clave":{"t":"suma","minor":41000}}
+{"id":"W-en-042","lang":"en","libro":"S4a","con":"babysitter","q":"how much went to babysitter last month?","clave":{"t":"suma","minor":460000}}
+{"id":"W-en-043","lang":"en","libro":"S1a","con":"babysitter","q":"how much did I pay for babysitter last year?","clave":{"t":"suma","minor":345000}}
+{"id":"W-en-044","lang":"en","libro":"S2a","con":"babysitter","q":"how much have i spent on babysitter this year","clave":{"t":"suma","minor":430000}}
+{"id":"W-en-f11","lang":"en","libro":"S3a","con":"babysitter","q":"can I spend 200 on babysitter?","clave":{"t":"igual"}}
+{"id":"W-en-045","lang":"en","libro":"S4a","con":"lottery","q":"how much did I pay for lottery in December?","clave":{"t":"suma","minor":460000}}
+{"id":"W-en-046","lang":"en","libro":"S1a","con":"lottery","q":"how much have i spent on lottery last month","clave":{"t":"suma","minor":69000}}
+{"id":"W-en-047","lang":"en","libro":"S2a","con":"lottery","q":"what did lottery cost me last year?","clave":{"t":"suma","minor":2150000}}
+{"id":"W-en-048","lang":"en","libro":"S3a","con":"lottery","q":"how much did I spend on lottery this year?","clave":{"t":"suma","minor":82000}}
+{"id":"W-en-f12","lang":"en","libro":"S4a","con":"lottery","q":"is lottery too much?","clave":{"t":"igual"}}
+{"id":"W-en-049","lang":"en","libro":"S1a","con":"parking ticket","q":"what did parking ticket cost me in December?","clave":{"t":"suma","minor":69000}}
+{"id":"W-en-050","lang":"en","libro":"S2a","con":"parking ticket","q":"how much did I spend on parking ticket last month?","clave":{"t":"suma","minor":430000}}
+{"id":"W-en-051","lang":"en","libro":"S3a","con":"parking ticket","q":"how much went to parking ticket last year?","clave":{"t":"suma","minor":205000}}
+{"id":"W-en-052","lang":"en","libro":"S4a","con":"parking ticket","q":"how much did I pay for parking ticket this year?","clave":{"t":"suma","minor":460000}}
+{"id":"W-en-f13","lang":"en","libro":"S1a","con":"parking ticket","q":"when do I pay parking ticket?","clave":{"t":"igual"}}
+{"id":"W-en-053","lang":"en","libro":"S2a","con":"bank fees","q":"how much went to bank fees in December?","clave":{"t":"suma","minor":430000}}
+{"id":"W-en-054","lang":"en","libro":"S3a","con":"bank fees","q":"how much did I pay for bank fees last month?","clave":{"t":"suma","minor":41000}}
+{"id":"W-en-055","lang":"en","libro":"S4a","con":"bank fees","q":"how much have i spent on bank fees last year","clave":{"t":"suma","minor":2300000}}
+{"id":"W-en-056","lang":"en","libro":"S1a","con":"bank fees","q":"what did bank fees cost me this year?","clave":{"t":"suma","minor":69000}}
+{"id":"W-en-f14","lang":"en","libro":"S2a","con":"bank fees","q":"can I spend 200 on bank fees?","clave":{"t":"igual"}}
+{"id":"W-en-057","lang":"en","libro":"S3a","con":"credit card","q":"how much have i spent on credit card in December","clave":{"t":"suma","minor":41000}}
+{"id":"W-en-058","lang":"en","libro":"S4a","con":"credit card","q":"what did credit card cost me last month?","clave":{"t":"suma","minor":460000}}
+{"id":"W-en-059","lang":"en","libro":"S1a","con":"credit card","q":"how much did I spend on credit card last year?","clave":{"t":"suma","minor":345000}}
+{"id":"W-en-060","lang":"en","libro":"S2a","con":"credit card","q":"how much went to credit card this year?","clave":{"t":"suma","minor":430000}}
+{"id":"W-en-f15","lang":"en","libro":"S3a","con":"credit card","q":"is credit card too much?","clave":{"t":"igual"}}
+{"id":"W-en-061","lang":"en","libro":"S4a","con":"cable","q":"how much did I spend on cable in December?","clave":{"t":"suma","minor":460000}}
+{"id":"W-en-062","lang":"en","libro":"S1a","con":"cable","q":"how much went to cable last month?","clave":{"t":"suma","minor":69000}}
+{"id":"W-en-063","lang":"en","libro":"S2a","con":"cable","q":"how much did I pay for cable last year?","clave":{"t":"suma","minor":2150000}}
+{"id":"W-en-064","lang":"en","libro":"S3a","con":"cable","q":"how much have i spent on cable this year","clave":{"t":"suma","minor":82000}}
+{"id":"W-en-f16","lang":"en","libro":"S4a","con":"cable","q":"when do I pay cable?","clave":{"t":"igual"}}
+{"id":"W-en-065","lang":"en","libro":"S1a","con":"health insurance","q":"how much did I pay for health insurance in December?","clave":{"t":"suma","minor":69000}}
+{"id":"W-en-066","lang":"en","libro":"S2a","con":"health insurance","q":"how much have i spent on health insurance last month","clave":{"t":"suma","minor":430000}}
+{"id":"W-en-067","lang":"en","libro":"S3a","con":"health insurance","q":"what did health insurance cost me last year?","clave":{"t":"suma","minor":205000}}
+{"id":"W-en-068","lang":"en","libro":"S4a","con":"health insurance","q":"how much did I spend on health insurance this year?","clave":{"t":"suma","minor":460000}}
+{"id":"W-en-f17","lang":"en","libro":"S1a","con":"health insurance","q":"can I spend 200 on health insurance?","clave":{"t":"igual"}}
+{"id":"W-en-069","lang":"en","libro":"S2a","con":"school uniform","q":"what did school uniform cost me in December?","clave":{"t":"suma","minor":430000}}
+{"id":"W-en-070","lang":"en","libro":"S3a","con":"school uniform","q":"how much did I spend on school uniform last month?","clave":{"t":"suma","minor":41000}}
+{"id":"W-en-071","lang":"en","libro":"S4a","con":"school uniform","q":"how much went to school uniform last year?","clave":{"t":"suma","minor":2300000}}
+{"id":"W-en-072","lang":"en","libro":"S1a","con":"school uniform","q":"how much did I pay for school uniform this year?","clave":{"t":"suma","minor":69000}}
+{"id":"W-en-f18","lang":"en","libro":"S2a","con":"school uniform","q":"is school uniform too much?","clave":{"t":"igual"}}
+{"id":"W-en-073","lang":"en","libro":"S3a","con":"christmas savings","q":"how much went to christmas savings in December?","clave":{"t":"suma","minor":41000}}
+{"id":"W-en-074","lang":"en","libro":"S4a","con":"christmas savings","q":"how much did I pay for christmas savings last month?","clave":{"t":"suma","minor":460000}}
+{"id":"W-en-075","lang":"en","libro":"S1a","con":"christmas savings","q":"how much have i spent on christmas savings last year","clave":{"t":"suma","minor":345000}}
+{"id":"W-en-076","lang":"en","libro":"S2a","con":"christmas savings","q":"what did christmas savings cost me this year?","clave":{"t":"suma","minor":430000}}
+{"id":"W-en-f19","lang":"en","libro":"S3a","con":"christmas savings","q":"when do I pay christmas savings?","clave":{"t":"igual"}}
+{"id":"W-en-077","lang":"en","libro":"S4a","con":"therapy","q":"how much have i spent on therapy in December","clave":{"t":"suma","minor":460000}}
+{"id":"W-en-078","lang":"en","libro":"S1a","con":"therapy","q":"what did therapy cost me last month?","clave":{"t":"suma","minor":69000}}
+{"id":"W-en-079","lang":"en","libro":"S2a","con":"therapy","q":"how much did I spend on therapy last year?","clave":{"t":"suma","minor":2150000}}
+{"id":"W-en-080","lang":"en","libro":"S3a","con":"therapy","q":"how much went to therapy this year?","clave":{"t":"suma","minor":82000}}
+{"id":"W-en-f20","lang":"en","libro":"S4a","con":"therapy","q":"can I spend 200 on therapy?","clave":{"t":"igual"}}
+{"id":"W-en-081","lang":"en","libro":"S1a","con":"dog food","q":"how much did I spend on dog food in December?","clave":{"t":"suma","minor":69000}}
+{"id":"W-en-082","lang":"en","libro":"S2a","con":"dog food","q":"how much went to dog food last month?","clave":{"t":"suma","minor":430000}}
+{"id":"W-en-083","lang":"en","libro":"S3a","con":"dog food","q":"how much did I pay for dog food last year?","clave":{"t":"suma","minor":205000}}
+{"id":"W-en-084","lang":"en","libro":"S4a","con":"dog food","q":"how much have i spent on dog food this year","clave":{"t":"suma","minor":460000}}
+{"id":"W-en-f21","lang":"en","libro":"S1a","con":"dog food","q":"is dog food too much?","clave":{"t":"igual"}}
+{"id":"W-en-085","lang":"en","libro":"S2a","con":"tithe","q":"how much did I pay for tithe in December?","clave":{"t":"suma","minor":430000}}
+{"id":"W-en-086","lang":"en","libro":"S3a","con":"tithe","q":"how much have i spent on tithe last month","clave":{"t":"suma","minor":41000}}
+{"id":"W-en-087","lang":"en","libro":"S4a","con":"tithe","q":"what did tithe cost me last year?","clave":{"t":"suma","minor":2300000}}
+{"id":"W-en-088","lang":"en","libro":"S1a","con":"tithe","q":"how much did I spend on tithe this year?","clave":{"t":"suma","minor":69000}}
+{"id":"W-en-f22","lang":"en","libro":"S2a","con":"tithe","q":"when do I pay tithe?","clave":{"t":"igual"}}
+{"id":"W-en-089","lang":"en","libro":"S3a","con":"tips","q":"what did tips cost me in December?","clave":{"t":"suma","minor":113700}}
+{"id":"W-en-090","lang":"en","libro":"S4a","con":"tips","q":"how much did I spend on tips last month?","clave":{"t":"suma","minor":460000}}
+{"id":"W-en-091","lang":"en","libro":"S1a","con":"tips","q":"how much went to tips last year?","clave":{"t":"suma","minor":345000}}
+{"id":"W-en-092","lang":"en","libro":"S2a","con":"tips","q":"how much did I pay for tips this year?","clave":{"t":"suma","minor":430000}}
+{"id":"W-en-f23","lang":"en","libro":"S3a","con":"tips","q":"can I spend 200 on tips?","clave":{"t":"igual"}}
+{"id":"W-en-093","lang":"en","libro":"S4a","con":"taxes","q":"how much went to taxes in December?","clave":{"t":"suma","minor":460000}}
+{"id":"W-en-094","lang":"en","libro":"S1a","con":"taxes","q":"how much did I pay for taxes last month?","clave":{"t":"suma","minor":69000}}
+{"id":"W-en-095","lang":"en","libro":"S2a","con":"taxes","q":"how much have i spent on taxes last year","clave":{"t":"suma","minor":2150000}}
+{"id":"W-en-096","lang":"en","libro":"S3a","con":"taxes","q":"what did taxes cost me this year?","clave":{"t":"suma","minor":82000}}
+{"id":"W-en-f24","lang":"en","libro":"S4a","con":"taxes","q":"is taxes too much?","clave":{"t":"igual"}}
+{"id":"W-en-097","lang":"en","libro":"S1a","con":"family dinner","q":"how much have i spent on family dinner in December","clave":{"t":"suma","minor":69000}}
+{"id":"W-en-098","lang":"en","libro":"S2a","con":"family dinner","q":"what did family dinner cost me last month?","clave":{"t":"suma","minor":430000}}
+{"id":"W-en-099","lang":"en","libro":"S3a","con":"family dinner","q":"how much did I spend on family dinner last year?","clave":{"t":"suma","minor":205000}}
+{"id":"W-en-100","lang":"en","libro":"S4a","con":"family dinner","q":"how much went to family dinner this year?","clave":{"t":"suma","minor":460000}}
+{"id":"W-en-f25","lang":"en","libro":"S1a","con":"family dinner","q":"when do I pay family dinner?","clave":{"t":"igual"}}
+{"id":"W-en-101","lang":"en","libro":"S2a","con":"trip","q":"how much did I spend on trip in December?","clave":{"t":"suma","minor":430000}}
+{"id":"W-en-102","lang":"en","libro":"S3a","con":"trip","q":"how much went to trip last month?","clave":{"t":"suma","minor":41000}}
+{"id":"W-en-103","lang":"en","libro":"S4a","con":"trip","q":"how much did I pay for trip last year?","clave":{"t":"suma","minor":2300000}}
+{"id":"W-en-104","lang":"en","libro":"S1a","con":"trip","q":"how much have i spent on trip this year","clave":{"t":"suma","minor":69000}}
+{"id":"W-en-f26","lang":"en","libro":"S2a","con":"trip","q":"can I spend 200 on trip?","clave":{"t":"igual"}}
+{"id":"W-en-105","lang":"en","libro":"S3a","con":"english classes","q":"how much did I pay for english classes in December?","clave":{"t":"suma","minor":41000}}
+{"id":"W-en-106","lang":"en","libro":"S4a","con":"english classes","q":"how much have i spent on english classes last month","clave":{"t":"suma","minor":460000}}
+{"id":"W-en-107","lang":"en","libro":"S1a","con":"english classes","q":"what did english classes cost me last year?","clave":{"t":"suma","minor":345000}}
+{"id":"W-en-108","lang":"en","libro":"S2a","con":"english classes","q":"how much did I spend on english classes this year?","clave":{"t":"suma","minor":430000}}
+{"id":"W-en-f27","lang":"en","libro":"S3a","con":"english classes","q":"is english classes too much?","clave":{"t":"igual"}}
+{"id":"W-en-109","lang":"en","libro":"S4a","con":"roof repair","q":"what did roof repair cost me in December?","clave":{"t":"suma","minor":460000}}
+{"id":"W-en-110","lang":"en","libro":"S1a","con":"roof repair","q":"how much did I spend on roof repair last month?","clave":{"t":"suma","minor":69000}}
+{"id":"W-en-111","lang":"en","libro":"S2a","con":"roof repair","q":"how much went to roof repair last year?","clave":{"t":"suma","minor":2150000}}
+{"id":"W-en-112","lang":"en","libro":"S3a","con":"roof repair","q":"how much did I pay for roof repair this year?","clave":{"t":"suma","minor":82000}}
+{"id":"W-en-f28","lang":"en","libro":"S4a","con":"roof repair","q":"when do I pay roof repair?","clave":{"t":"igual"}}
+{"id":"W-en-113","lang":"en","libro":"S1a","con":"kids allowance","q":"how much went to kids allowance in December?","clave":{"t":"suma","minor":69000}}
+{"id":"W-en-114","lang":"en","libro":"S2a","con":"kids allowance","q":"how much did I pay for kids allowance last month?","clave":{"t":"suma","minor":430000}}
+{"id":"W-en-115","lang":"en","libro":"S3a","con":"kids allowance","q":"how much have i spent on kids allowance last year","clave":{"t":"suma","minor":205000}}
+{"id":"W-en-116","lang":"en","libro":"S4a","con":"kids allowance","q":"what did kids allowance cost me this year?","clave":{"t":"suma","minor":460000}}
+{"id":"W-en-f29","lang":"en","libro":"S1a","con":"kids allowance","q":"can I spend 200 on kids allowance?","clave":{"t":"igual"}}
+{"id":"W-en-117","lang":"en","libro":"S2a","con":"subscription","q":"how much have i spent on subscription in December","clave":{"t":"suma","minor":430000}}
+{"id":"W-en-118","lang":"en","libro":"S3a","con":"subscription","q":"what did subscription cost me last month?","clave":{"t":"suma","minor":41000}}
+{"id":"W-en-119","lang":"en","libro":"S4a","con":"subscription","q":"how much did I spend on subscription last year?","clave":{"t":"suma","minor":2300000}}
+{"id":"W-en-120","lang":"en","libro":"S1a","con":"subscription","q":"how much went to subscription this year?","clave":{"t":"suma","minor":69000}}
+{"id":"W-en-f30","lang":"en","libro":"S2a","con":"subscription","q":"is subscription too much?","clave":{"t":"igual"}}

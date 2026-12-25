@@ -1,0 +1,6 @@
+/* EL JUEZ: la clave es lo que salió por ese concepto en ese periodo. */
+import { cifras, pl } from "../taller/leer.ts";
+export function juzga(f: any, r: any): [string, string] { if (!r || r.v === undefined || r.v === null || r.kind !== "answer") return ["mudo", String(r?.kind)]; const v = String(r.v), t = pl(v), X = f.clave.minor; if (/price isn't in your book|ese precio no esta en tu libro/.test(t)) return ["otra pregunta", "habla de precios de la calle"];
+  if (/no puedes con ese gasto|puedes con ese gasto|take that expense on/.test(t)) return ["falso", "lo toma por un gasto que se quiere hacer"]; if (/todavia no|aun no|not yet|still to pay|por pagar/.test(t)) return [/^(?:not yet|todavia no|aun no)/.test(t) ? "falso" : "otra pregunta", "habla del pago que viene"];
+  const c = cifras(v); if (X === 0) return /\bno (?:hay|gastaste|encuentro|consta|tienes)|nada|nothing|no (?:spending|expenses)|didn't|don't find/.test(t) || c.includes(0) ? ["bien", "dice que no hubo"] : ["falso", "no hubo, y da otra cosa"];
+  if (c.length && c[0] === X && /gast|pag|sali|spent|paid|went out|cost/.test(t)) return ["bien", "la suma del libro"]; return c.includes(X) ? ["otra pregunta", "la cifra está, pero no es lo primero que dice"] : c.length ? ["falso", `dice otra cifra: ${c[0] / 100}, y era ${X / 100}`] : ["otra pregunta", "no da cifra"]; }
