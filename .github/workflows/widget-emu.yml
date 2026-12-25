@@ -24,7 +24,12 @@ jobs:
           sudo udevadm trigger --name-match=kvm
       - name: Build debug + test APKs
         working-directory: android
-        run: gradle assembleDebug assembleDebugAndroidTest --no-daemon --stacktrace
+        run: |
+          gradle assembleDebug assembleDebugAndroidTest --no-daemon --stacktrace
+          echo "== androidTest runtime classpath (kotlin) =="
+          gradle :app:dependencies --configuration debugAndroidTestRuntimeClasspath --no-daemon | grep -i kotlin || true
+          echo "== test apk contents =="
+          unzip -l app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk | head -30
       - name: Emulator shots
         uses: reactivecircus/android-emulator-runner@v2
         with:
