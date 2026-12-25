@@ -1,0 +1,1120 @@
+[
+{
+"q": "¿cuánto me puedo dar para antojos?",
+"lang": "es",
+"clave": {
+"t": "decir",
+"fam": "gustos",
+"buena": "¿Cuánto tengo para gastar en gustos?",
+"re": "gustos|dinero libre|treat|free.money",
+"dice": "Hoy no hay dinero para gustos: la resta del dinero libre da -$306. Abajo ves por qué."
+},
+"r": {
+"kind": "answer",
+"v": "Hoy no hay dinero para gustos: la resta del dinero libre da -$306. Abajo ves por qué."
+},
+"mano": "bien"
+},
+{
+"q": "how much can I use for little treats?",
+"lang": "en",
+"clave": {
+"t": "decir",
+"fam": "gustos",
+"buena": "How much do I have for treats?",
+"re": "gustos|dinero libre|treat|free.money",
+"dice": "There's no treat money today: the free-money subtraction gives -C$4,240. Below is why."
+},
+"r": {
+"kind": "answer",
+"v": "There's no treat money today: the free-money subtraction gives -C$4,240. Below is why."
+},
+"mano": "bien"
+},
+{
+"q": "¿qué no he anotado este mes?",
+"lang": "es",
+"clave": {
+"t": "decir",
+"fam": "ausencia",
+"buena": "¿Qué me falta este mes?",
+"re": "no falta nada|falta|nothing is missing|missing",
+"dice": "No falta nada que tu libro eche en falta: las series que espero han llegado a su ritmo y ninguna categoría con historia va en cero este mes. La ausencia se juzga contra el ritmo del propio libro, no contra un calendario inventado."
+},
+"r": {
+"kind": "answer",
+"v": "No falta nada que tu libro eche en falta: las series que espero han llegado a su ritmo y ninguna categoría con historia va en cero este mes. La ausencia se juzga contra el ritmo del propio libro, no contra un calendario inventado."
+},
+"mano": "bien"
+},
+{
+"q": "what haven't I logged this month?",
+"lang": "en",
+"clave": {
+"t": "decir",
+"fam": "ausencia",
+"buena": "What's missing this month?",
+"re": "no falta nada|falta|nothing is missing|missing",
+"dice": "Nothing is missing that your book misses: the series I expect have landed on their rhythm and no category with a history is sitting at zero this month. Absence is judged against the book's own rhythm, not an invented calendar."
+},
+"r": {
+"kind": "answer",
+"v": "Nothing is missing that your book misses: the series I expect have landed on their rhythm and no category with a history is sitting at zero this month. Absence is judged against the book's own rhythm, not an invented calendar."
+},
+"mano": "bien"
+},
+{
+"q": "¿voy gastando más ahora o el mes pasado?",
+"lang": "es",
+"clave": {
+"t": "decir",
+"fam": "comparar",
+"buena": "¿Gasté más este mes o el pasado?",
+"re": "igual tramo|same stretch|diferencia|parejos|difference|even|tied|no hay un «mas»|mas este mes|menos este mes|gana «|wins",
+"dice": "A igual tramo (del 1 al 17 contra del 1 al 17), gastaste más este mes: $729 contra $692 (diferencia de $37)."
+},
+"r": {
+"kind": "answer",
+"v": "A igual tramo (del 1 al 17 contra del 1 al 17), gastaste más este mes: $729 contra $692 (diferencia de $37)."
+},
+"mano": "bien"
+},
+{
+"q": "was this month more expensive than last month?",
+"lang": "en",
+"clave": {
+"t": "decir",
+"fam": "comparar",
+"buena": "Did I spend more this month or last?",
+"re": "igual tramo|same stretch|diferencia|parejos|difference|even|tied|no hay un «mas»|mas este mes|menos este mes|gana «|wins",
+"dice": "Over the same stretch (the 1st to the 17th vs the 1st to the 17th), you spent more this month: C$4,530 vs C$4,478 (a difference of C$52)."
+},
+"r": {
+"kind": "answer",
+"v": "Over the same stretch (the 1st to the 17th vs the 1st to the 17th): this month C$4,530 and last month C$4,478 — C$52 more this month."
+},
+"mano": "bien"
+},
+{
+"q": "¿cuántas cuotas pago?",
+"lang": "es",
+"clave": {
+"t": "decir",
+"fam": "conteo",
+"buena": "¿Cuántas cuotas tengo?",
+"re": "\\b2 (?:cuotas|suscripciones)",
+"dice": "Estás pagando 2 cuotas: suman $20 por cobro."
+},
+"r": {
+"kind": "answer",
+"v": "Estás pagando 2 cuotas: suman $20 por cobro."
+},
+"mano": "bien"
+},
+{
+"q": "how many installments do I pay?",
+"lang": "en",
+"clave": {
+"t": "decir",
+"fam": "conteo",
+"buena": "How many dues am I paying?",
+"re": "\\b2 (?:dues|subscriptions)",
+"dice": "You're paying 2 dues: they add up to C$720 per charge."
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "necesito sacar 20, ¿de qué cuenta?",
+"lang": "es",
+"clave": {
+"t": "decir",
+"fam": "cuenta-origen",
+"buena": "¿De qué cuenta debería sacar $20?",
+"re": "cuenta|account",
+"dice": "Ninguna cuenta cubre $20 sin tocar lo apartado: es lo primero que hay que saber antes de elegir cuenta."
+},
+"r": {
+"kind": "answer",
+"v": "Ninguna cuenta cubre $20 sin tocar lo apartado: es lo primero que hay que saber antes de elegir cuenta."
+},
+"mano": "bien"
+},
+{
+"q": "I need 20 dollars, from which account?",
+"lang": "en",
+"clave": {
+"t": "decir",
+"fam": "cuenta-origen",
+"buena": "Which account should I take $20 from?",
+"re": "cuenta|account",
+"dice": "No account covers C$727 without touching what's set aside: that's the first thing to know before choosing one."
+},
+"r": {
+"kind": "answer",
+"v": "No account covers C$727 without touching what's set aside: that's the first thing to know before choosing one."
+},
+"mano": "bien"
+},
+{
+"q": "¿cuánto saco por día de trabajo?",
+"lang": "es",
+"clave": {
+"t": "decir",
+"fam": "precio-tiempo",
+"buena": "¿Cuánto gano por día?",
+"re": "por dia|por hora|dias de trabajo|horas de trabajo|a day|an hour|days of work|hours of work",
+"dice": "Ganas unos $41.14 por día y $5.14 por hora, medido de tu ingreso promedio ($1,234.33 al mes)."
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "what do I earn per day?",
+"lang": "en",
+"clave": {
+"t": "decir",
+"fam": "precio-tiempo",
+"buena": "How much do I make a day?",
+"re": "por dia|por hora|dias de trabajo|horas de trabajo|a day|an hour|days of work|hours of work",
+"dice": "You make about C$805.15 a day and C$100.64 an hour, measured from your average income (C$24,154.53 a month)."
+},
+"r": {
+"kind": "answer",
+"v": "You make about C$805.15 a day and C$100.64 an hour, measured from your average income (C$24,154.53 a month)."
+},
+"mano": "bien"
+},
+{
+"q": "¿cuándo me cayó el último pago?",
+"lang": "es",
+"clave": {
+"t": "decir",
+"fam": "recencia",
+"buena": "¿Cuándo fue la última vez que me pagaron?",
+"re": "esto fue|ultim|this was|last",
+"dice": "Esto fue el último ingreso: «Propinas», $137, el 16 de febrero de 2027 (2027-02-16)."
+},
+"r": {
+"kind": "answer",
+"v": "Esto fue el último pago que te cayó: «Propinas», $137, el 16 de febrero de 2027 (2027-02-16)."
+},
+"mano": "bien"
+},
+{
+"q": "when was my last payday?",
+"lang": "en",
+"clave": {
+"t": "decir",
+"fam": "recencia",
+"buena": "When did I last get paid?",
+"re": "esto fue|ultim|this was|last",
+"dice": "This was the last income: \"Salary\", C$10,791, on February 15, 2027 (2027-02-15)."
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "¿cumplo con el 50 30 20?",
+"lang": "es",
+"clave": {
+"t": "decir",
+"fam": "regla",
+"buena": "¿Estoy dentro de la regla 50 30 20?",
+"re": "50.30.20|necesidades|needs",
+"dice": "Por cubos: necesidades por debajo de su número, gustos justo en su número y apartado por encima de su número — y en este cubo, por encima juega a tu favor. Contra la regla 50·30·20, este mes vas: necesidades $355 (el 28%, la regla dice 50%), gustos $374 (el 30%, dice 30%) y apartado $516 (el 41%, dice 20%). En palabras: necesidades por debajo de su número, gustos justo en su número y apartado por encima de su número — y en este cubo, por encima juega a tu favor."
+},
+"r": {
+"kind": "answer",
+"v": "Contra la regla 50·30·20, este mes vas: necesidades $355 (el 28%, la regla dice 50%), gustos $374 (el 30%, dice 30%) y apartado $516 (el 41%, dice 20%). En palabras: necesidades por debajo de su número, gustos justo en su número y apartado por encima de su número — y en este cubo, por encima juega a tu favor."
+},
+"mano": "bien"
+},
+{
+"q": "do I meet the 50/30/20 rule?",
+"lang": "en",
+"clave": {
+"t": "decir",
+"fam": "regla",
+"buena": "Am I inside the 50 30 20 rule?",
+"re": "50.30.20|necesidades|needs",
+"dice": "Against the 50·30·20 rule, this month you're at: needs C$1,683 (6%, the rule says 50%), wants C$2,847 (10%, it says 30%) and set aside C$7,846 (28%, it says 20%). In words: needs below its number, wants below its number and set aside above its number — and in this bucket, above plays in your favor."
+},
+"r": {
+"kind": "answer",
+"v": "Against the 50·30·20 rule, this month you're at: needs C$1,683 (6%, the rule says 50%), wants C$2,847 (10%, it says 30%) and set aside C$7,846 (28%, it says 20%). In words: needs below its number, wants below its number and set aside above its number — and in this bucket, above plays in your favor."
+},
+"mano": "bien"
+},
+{
+"q": "cuéntame cómo me fue el mes pasado",
+"lang": "es",
+"clave": {
+"t": "decir",
+"fam": "relator",
+"buena": "¿Cómo fue mi mes pasado?",
+"re": "entraron .* salieron|came in and .* went out",
+"dice": "En el mes pasado: entraron $1,371 y salieron $984. Tu mayor partida fue Casa con $306 (el 31% de lo que salió). La línea más grande: «Alquiler», $260."
+},
+"r": {
+"kind": "answer",
+"v": "En el mes pasado: entraron $1,371 y salieron $984. Tu mayor partida fue Casa con $306 (el 31% de lo que salió). La línea más grande: «Alquiler», $260."
+},
+"mano": "bien"
+},
+{
+"q": "tell me how last month went",
+"lang": "en",
+"clave": {
+"t": "decir",
+"fam": "relator",
+"buena": "How was last month?",
+"re": "entraron .* salieron|came in and .* went out",
+"dice": "In last month: C$34,976 came in and C$8,718 went out. Your biggest bucket was Home at C$4,240 (49% of what went out). The single biggest line: \"Rent\", C$3,700."
+},
+"r": {
+"kind": "answer",
+"v": "In last month: C$34,976 came in and C$8,718 went out. Your biggest bucket was Home at C$4,240 (49% of what went out). The single biggest line: \"Rent\", C$3,700."
+},
+"mano": "bien"
+},
+{
+"q": "¿qué porcentaje ahorro?",
+"lang": "es",
+"clave": {
+"t": "decir",
+"fam": "tasa",
+"buena": "¿Cuál es mi tasa de ahorro?",
+"re": "tasa de ahorro|savings rate",
+"dice": "Este mes apartaste $516 de $1,254 que entraron: tu tasa de ahorro es el 41.1%. Subió desde el 23.2% del mes anterior. Contra tu propia referencia, tu promedio medido de 15 meses con ingreso, que es el 10.3%: este mes vas por encima de tu promedio. Contra la referencia publicada, la regla 50·30·20, que pone el ahorro en el 20% del ingreso: estás en esa marca o por encima. La regla es una referencia, no una sentencia: la vara que manda es la tuya."
+},
+"r": {
+"kind": "answer",
+"v": "Este mes apartaste $516 de $1,254 que entraron: tu tasa de ahorro es el 41.1%. Subió desde el 23.2% del mes anterior. Contra tu propia referencia, tu promedio medido de 15 meses con ingreso, que es el 10.3%: este mes vas por encima de tu promedio. Contra la referencia publicada, la regla 50·30·20, que pone el ahorro en el 20% del ingreso: estás en esa marca o por encima. La regla es una referencia, no una sentencia: la vara que manda es la tuya."
+},
+"mano": "bien"
+},
+{
+"q": "what share of my pay do I save?",
+"lang": "en",
+"clave": {
+"t": "decir",
+"fam": "tasa",
+"buena": "What is my savings rate?",
+"re": "tasa de ahorro|savings rate",
+"dice": "This month you set aside C$7,846 of the C$27,552 that came in: your savings rate is 28.5%. It's up from 24.1% the month before. Against your own reference, your measured average over 15 months with income, which is 11.7%: this month you're above your average. Against the published reference, the 50·30·20 rule, which puts saving at 20% of income: you're at that mark or above it. The rule is a reference, not a sentence: the yardstick that rules is your own."
+},
+"r": {
+"kind": "answer",
+"v": "This month you set aside C$7,846 of the C$27,552 that came in: your savings rate is 28.5%. It's up from 24.1% the month before. Against your own reference, your measured average over 15 months with income, which is 11.7%: this month you're above your average. Against the published reference, the 50·30·20 rule, which puts saving at 20% of income: you're at that mark or above it. The rule is a reference, not a sentence: the yardstick that rules is your own."
+},
+"mano": "bien"
+},
+{
+"q": "¿está pagada la luz?",
+"lang": "es",
+"clave": {
+"t": "decir",
+"fam": "ya-pague",
+"buena": "¿Ya pagué la luz?",
+"re": "pagad|\\bpaid\\b|por pagar|still to pay",
+"dice": "No lo encuentro pagado este mes ni anotado como deuda viva: si lo pagaste fuera de Faro, anótalo y la respuesta cambia."
+},
+"r": {
+"kind": "answer",
+"v": "No lo encuentro pagado este mes ni anotado como deuda viva: si lo pagaste fuera de Faro, anótalo y la respuesta cambia."
+},
+"mano": "bien"
+},
+{
+"q": "is the electric bill paid?",
+"lang": "en",
+"clave": {
+"t": "decir",
+"fam": "ya-pague",
+"buena": "Did I already pay the electric bill?",
+"re": "pagad|\\bpaid\\b|por pagar|still to pay",
+"dice": "I don't find it paid this month or recorded as a live due: if you paid it outside Faro, record it and the answer changes."
+},
+"r": {
+"kind": "answer",
+"v": "I don't find it paid this month or recorded as a live due: if you paid it outside Faro, record it and the answer changes."
+},
+"mano": "bien"
+},
+{
+"q": "¿qué sabes de mis costumbres?",
+"lang": "es",
+"clave": {
+"t": "decir",
+"fam": "aprendizaje",
+"buena": "¿Qué has aprendido de mí?",
+"re": "aprend|learned",
+"dice": "Todavía no he aprendido ninguna palabra tuya. Aprendo solo de lo que me confirmas: cuando te pregunto de vuelta y tocas una tarjeta, esa palabra queda tuya para siempre — «la luz» puede ser tus servicios, si tú lo dices. De preguntas sin confirmar no aprendo nada: adivinar no es aprender."
+},
+"r": {
+"kind": "answer",
+"v": "De esa persona tu libro no guarda préstamos ni deudas, y no invento lo que no está."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "what do you know about my habits?",
+"lang": "en",
+"clave": {
+"t": "decir",
+"fam": "aprendizaje",
+"buena": "What have you learned from me?",
+"re": "aprend|learned",
+"dice": "I haven't learned any of your words yet. I only learn from what you confirm: when I ask you back and you tap a card, that word becomes yours for good — \"la luz\" can be your utilities, if you say so. From unconfirmed questions I learn nothing: guessing isn't learning."
+},
+"r": {
+"kind": "answer",
+"v": "Your book holds no loans or debts for that person, and I don't invent what isn't there."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "¿en qué me ayudas?",
+"lang": "es",
+"clave": {
+"t": "decir",
+"fam": "capacidades",
+"buena": "¿Qué puedes hacer?",
+"re": "clases de preguntas|kinds of questions|asesor de faro|faro's advisor",
+"dice": "Puedo responder 62 clases de preguntas sobre tu dinero, siempre con las cifras de tus propios motores — nunca de memoria ni inventadas. Esto es lo que sé hacer:"
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "what are you good for?",
+"lang": "en",
+"clave": {
+"t": "decir",
+"fam": "capacidades",
+"buena": "What can you do?",
+"re": "clases de preguntas|kinds of questions|asesor de faro|faro's advisor",
+"dice": "I can answer 62 kinds of questions about your money, always with figures from your own engines — never from memory or made up. This is what I can do:"
+},
+"r": {
+"kind": "answer",
+"v": "I'm Faro's Advisor: I live inside the app, on your phone. I read your book — your spending, your savings, your debts — and answer with your own numbers. I'm not a person, and I don't pretend to be: I'm the part of Faro that talks with you."
+},
+"mano": "bien"
+},
+{
+"q": "¿qué cosas no sabes hacer?",
+"lang": "es",
+"clave": {
+"t": "decir",
+"fam": "limites",
+"buena": "¿Qué no puedes hacer?",
+"re": "no puedo hacer|i can't do|things i can't",
+"dice": "Te lo digo honesto: hay cosas que no puedo hacer, y prefiero que las sepas a que me oigas inventar."
+},
+"r": {
+"kind": "answer",
+"v": "Te lo digo honesto: hay cosas que no puedo hacer, y prefiero que las sepas a que me oigas inventar."
+},
+"mano": "bien"
+},
+{
+"q": "what are you not able to do?",
+"lang": "en",
+"clave": {
+"t": "decir",
+"fam": "limites",
+"buena": "What can't you do?",
+"re": "no puedo hacer|i can't do|things i can't",
+"dice": "Honestly: there are things I can't do, and I'd rather you know them than hear me make things up."
+},
+"r": {
+"kind": "answer",
+"v": "Honestly: there are things I can't do, and I'd rather you know them than hear me make things up."
+},
+"mano": "bien"
+},
+{
+"q": "¿para cuánto tiempo me da lo que tengo?",
+"lang": "es",
+"clave": {
+"t": "decir",
+"fam": "respaldo",
+"buena": "¿Cuántos meses me dura lo que tengo?",
+"re": "te dura unos|lasts about",
+"dice": "Lo que tienes apartado y guardado ($1,898) te dura unos 3 meses al ritmo de tu gasto ($474.73 al mes en promedio)."
+},
+"r": {
+"kind": "answer",
+"v": "Lo que tienes guardado hoy: $1,898: Emergencia $610 · Retiro $438 · Meta $850."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "how long could I live on what I have?",
+"lang": "en",
+"clave": {
+"t": "decir",
+"fam": "respaldo",
+"buena": "How many months would my savings last?",
+"re": "te dura unos|lasts about",
+"dice": "What you have set aside and saved (C$42,222) lasts about 8 months at your spending pace (C$4,833.40 a month on average)."
+},
+"r": {
+"kind": "answer",
+"v": "What you have set aside and saved (C$42,222) lasts about 8 months at your spending pace (C$4,833.40 a month on average)."
+},
+"mano": "bien"
+},
+{
+"q": "¿cuál es el mínimo que gano al mes?",
+"lang": "es",
+"clave": {
+"t": "decir",
+"fam": "ingreso",
+"buena": "¿Cuál es mi ingreso piso?",
+"re": "mediana|median",
+"dice": "Tu ingreso, medido de tus 15 meses anotados: la mediana es $1,234 al mes y tu piso es $1,151 — el percentil 25, declarado: 4 de tus 15 meses quedaron en ese nivel o bajo él. Tu mejor mes fue $1,516 y el peor, $897. Los meses buenos dejaron $869 por encima de la mediana en total: ese excedente es aparte, no es tu ritmo. Por eso las metas se juzgan contra el piso y no contra el promedio: el promedio promete lo que un mes malo no da."
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "what's the least I earn in a month?",
+"lang": "en",
+"clave": {
+"t": "decir",
+"fam": "ingreso",
+"buena": "What is my income floor?",
+"re": "mediana|median",
+"dice": "Your income, measured from your 15 recorded months: the median is C$23,970 a month and your floor is C$19,313 — the 25th percentile, stated: 4 of your 15 months landed at that level or below. Your best month was C$34,976 and the worst, C$16,709. Good months left C$30,577 above the median in total: that surplus is separate, not your pace. That's why goals are judged against the floor and not the average: the average promises what a bad month doesn't deliver."
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "¿llevo un ritmo de gasto peor que el mes pasado?",
+"lang": "es",
+"clave": {
+"t": "decir",
+"fam": "sintesis",
+"buena": "¿Estoy gastando más rápido que el mes pasado a estas alturas?",
+"re": "al ritmo que llevas|a estas alturas|at your current pace|at this point",
+"dice": "A estas alturas vas por encima del mes pasado: llevas $729 contra $692 al día 17 del mes pasado — diferencia de $37."
+},
+"r": {
+"kind": "answer",
+"v": "A estas alturas vas por encima del mes pasado: llevas $729 contra $692 al día 17 del mes pasado — diferencia de $37."
+},
+"mano": "bien"
+},
+{
+"q": "am I going through money quicker than last month?",
+"lang": "en",
+"clave": {
+"t": "decir",
+"fam": "sintesis",
+"buena": "Am I spending faster than last month at this point?",
+"re": "al ritmo que llevas|a estas alturas|at your current pace|at this point",
+"dice": "At this point you're above last month: you stand at C$4,530 vs C$4,478 by day 17 last month — a difference of C$52."
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "¿cuándo quedo libre de deudas?",
+"lang": "es",
+"clave": {
+"t": "decir",
+"fam": "futuro",
+"buena": "¿Cuándo termino de pagar mis deudas?",
+"re": "para diciembre|meses|cerraria|by december|months|would close|you'd have",
+"dice": "Con tu plan actual, quedas libre de deudas en 2028-01 (11 meses): quedan $165 por pagar a tu ritmo de $15 al mes, pagando $0 de interés en el camino."
+},
+"r": {
+"kind": "answer",
+"v": "Con tu plan actual, quedas libre de deudas en 2028-01 (11 meses): quedan $165 por pagar a tu ritmo de $15 al mes, pagando $0 de interés en el camino."
+},
+"mano": "bien"
+},
+{
+"q": "when will my debts be gone?",
+"lang": "en",
+"clave": {
+"t": "decir",
+"fam": "futuro",
+"buena": "When will I be debt-free?",
+"re": "para diciembre|meses|cerraria|by december|months|would close|you'd have",
+"dice": "On your current plan, you're debt-free in 2028-06 (16 months): C$1,348.43 still to pay at your pace of C$112 a month, paying C$384 of interest along the way."
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "¿cuánto vale todo lo que tengo menos lo que debo?",
+"lang": "es",
+"clave": {
+"t": "decir",
+"fam": "falta",
+"buena": "¿Cuál es mi patrimonio neto?",
+"re": "patrimonio|puntaje|net worth|credit score",
+"dice": "De lo que tu libro sí guarda: tienes $1,898 en ahorros y debes $165 — eso da $1,733. Pero tu patrimonio entero suma también el valor de tus bienes (tu casa, tu carro, lo que tengas), y tu libro no guarda valores de bienes: si me dijeras cuánto valen, te doy tu patrimonio neto completo."
+},
+"r": {
+"kind": "answer",
+"v": "Ese precio no está en tu libro: tu libro guarda lo que tú pagaste por tus cosas, no los precios de la calle ni de las tiendas. Si lo compras y lo anotas, ese precio sí queda guardado."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "what am I worth?",
+"lang": "en",
+"clave": {
+"t": "decir",
+"fam": "falta",
+"buena": "What is my net worth?",
+"re": "patrimonio|puntaje|net worth|credit score",
+"dice": "From what your book does hold: you have C$42,222 in savings and you owe C$1,348.43 — that gives C$40,873.57. But your whole net worth also adds the value of your things (your house, your car, whatever you own), and your book doesn't hold values for things: tell me what they're worth and I'll give you your full net worth."
+},
+"r": {
+"kind": "answer",
+"v": "From what your book does hold: you have C$42,222 in savings and you owe C$1,348.43 — that gives C$40,873.57. But your whole net worth also adds the value of your things (your house, your car, whatever you own), and your book doesn't hold values for things: tell me what they're worth and I'll give you your full net worth."
+},
+"mano": "bien"
+},
+{
+"q": "¿cuánta plata tengo contando todo?",
+"lang": "es",
+"clave": {
+"t": "decir",
+"fam": "total",
+"buena": "¿Cuánto tengo en total?",
+"re": "en total tienes|in total you have",
+"dice": "En total tienes $1,907: $1,898 en ahorros y $9 en mano. Es el dinero que tu libro conoce como tuyo — no cuenta efectivo fuera del libro ni el valor de tus bienes. Sin contar lo que debes ($165), que es otra cuenta."
+},
+"r": {
+"kind": "answer",
+"v": "En total tienes $1,907: $1,898 en ahorros y $9 en mano. Es el dinero que tu libro conoce como tuyo — no cuenta efectivo fuera del libro ni el valor de tus bienes. Sin contar lo que debes ($165), que es otra cuenta."
+},
+"mano": "bien"
+},
+{
+"q": "how much have I got across everything?",
+"lang": "en",
+"clave": {
+"t": "decir",
+"fam": "total",
+"buena": "How much do I have in total?",
+"re": "en total tienes|in total you have",
+"dice": "In total you have C$57,398: C$42,222 in savings and C$15,176 on hand. It's the money your book knows as yours — it doesn't count cash outside the book or the value of your things. Not counting what you owe (C$1,348.43), which is a different account."
+},
+"r": {
+"kind": "answer",
+"v": "You have C$42,222 in savings: C$9,243 in your emergency fund, C$21,111 in your retirement, C$11,868 in your goal."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "¿de dónde sacaste eso?",
+"lang": "es",
+"clave": {
+"t": "decir",
+"fam": "porque",
+"buena": "¿De dónde sale ese número?",
+"re": "cifra que explicar|figure to explain",
+"dice": "Todavía no hay una cifra que explicar en esta conversación: pregúntame primero la cifra y te enseño de dónde sale, pieza por pieza."
+},
+"r": {
+"kind": "answer",
+"v": "Todavía no hay una cifra que explicar en esta conversación: pregúntame primero la cifra y te enseño de dónde sale, pieza por pieza."
+},
+"mano": "bien"
+},
+{
+"q": "how did you come up with that?",
+"lang": "en",
+"clave": {
+"t": "decir",
+"fam": "porque",
+"buena": "Where does that number come from?",
+"re": "cifra que explicar|figure to explain",
+"dice": "There's no figure to explain yet in this conversation: ask me the figure first and I'll show you where it comes from, piece by piece."
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "tengo que mandarle plata a mi mamá",
+"lang": "es",
+"clave": {
+"t": "decir",
+"fam": "acciones",
+"buena": "Quiero enviarle dinero a mamá",
+"re": "desde remesas|remittances|como remesa|as a remittance",
+"dice": "Claro: enviarle a Mama se hace desde Remesas, y si primero quieres verlo en otra moneda, la Mesa de cambio lo convierte. Dime el monto y te hago la cuenta aquí mismo."
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "I need to wire my mom some money",
+"lang": "en",
+"clave": {
+"t": "decir",
+"fam": "acciones",
+"buena": "I want to send money to Mom",
+"re": "desde remesas|remittances|como remesa|as a remittance",
+"dice": "Of course is done from Remittances, and if you want to see it in another currency first, the Exchange desk converts it. Tell me the amount and I'll do the math right here."
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "¿qué ha cambiado en mis números?",
+"lang": "es",
+"clave": {
+"t": "decir",
+"fam": "deriva",
+"buena": "¿Hay algo raro?",
+"re": "que avisar|nothing to flag|to flag|nada que avisar",
+"dice": "Hay una cosa que avisar de tu libro, en orden de peso: En los próximos 14 días hay $292 por cubrir y hoy te quedan $9 del mes: faltan $283 si nada más entra. Lo mayor es «Alquiler», $260, el 23 de febrero de 2027."
+},
+"r": {
+"kind": "answer",
+"v": "Hay una cosa que avisar de tu libro, en orden de peso: En los próximos 14 días hay $292 por cubrir y hoy te quedan $9 del mes: faltan $283 si nada más entra. Lo mayor es «Alquiler», $260, el 23 de febrero de 2027."
+},
+"mano": "bien"
+},
+{
+"q": "is anything different in my book?",
+"lang": "en",
+"clave": {
+"t": "decir",
+"fam": "deriva",
+"buena": "Is anything off?",
+"re": "que avisar|nothing to flag|to flag|nada que avisar",
+"dice": "There is one thing to flag in your book, in order of weight: \"Food\" has been drifting up. The last two months average C$632.50 a month, against your base of C$463.23 (+37%)."
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "¿cuánto puedo usar sin tocar lo ahorrado?",
+"lang": "es",
+"clave": {
+"t": "decir",
+"fam": "disponible",
+"buena": "¿Cuánto tengo libre?",
+"re": "dinero libre|tienes libre|libres|free money|free",
+"dice": "Hoy no hay dinero libre: la resta da -$306. Abajo ves por qué, pieza por pieza."
+},
+"r": {
+"kind": "answer",
+"v": "Hoy no hay dinero libre: la resta da -$306. Abajo ves por qué, pieza por pieza."
+},
+"mano": "bien"
+},
+{
+"q": "how much is free to use without touching savings?",
+"lang": "en",
+"clave": {
+"t": "decir",
+"fam": "disponible",
+"buena": "How much do I have free?",
+"re": "dinero libre|tienes libre|libres|free money|free",
+"dice": "There's no free money today: the subtraction gives -C$4,240. Below is why, piece by piece."
+},
+"r": {
+"kind": "answer",
+"v": "There's no free money today: the subtraction gives -C$4,240. Below is why, piece by piece."
+},
+"mano": "bien"
+},
+{
+"q": "¿me salí de lo que estimé?",
+"lang": "es",
+"clave": {
+"t": "decir",
+"fam": "presupuesto",
+"buena": "¿Ya me pasé de mi estimación?",
+"re": "estimacion|\\btope\\b|estimate|\\bcap\\b|te has pasado|you're over",
+"dice": "No te has pasado de ninguna estimación este mes: en Personales te quedan $0; en Alimentos te quedan $120."
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "¿alguna mensualidad me salió más cara?",
+"lang": "es",
+"clave": {
+"t": "decir",
+"fam": "series",
+"buena": "¿Me subió alguna suscripción?",
+"re": "suscrip|subscription",
+"dice": "Ninguna suscripción anotada subió por encima de su propia variación: los últimos cobros están en su monto típico."
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "is any subscription more expensive now?",
+"lang": "en",
+"clave": {
+"t": "decir",
+"fam": "series",
+"buena": "Did any subscription go up?",
+"re": "suscrip|subscription",
+"dice": "No recorded subscription rose above its own variation: the latest charges sit at their typical amount."
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "¿cuánto es 18 por 45?",
+"lang": "es",
+"clave": {
+"t": "decir",
+"fam": "calculadora",
+"buena": "¿Cuánto es 18 x 45?",
+"re": "\\b810\\b",
+"dice": "18 por 45 es 810."
+},
+"r": {
+"kind": "answer",
+"v": "18 por 45 es 810."
+},
+"mano": "bien"
+},
+{
+"q": "what is 12% of 800?",
+"lang": "en",
+"clave": {
+"t": "decir",
+"fam": "calculadora",
+"buena": "What is 12% of 800?",
+"re": "\\b96\\b",
+"dice": "12% of C$800 is C$96."
+},
+"r": {
+"kind": "answer",
+"v": "12% of C$800 is C$96."
+},
+"mano": "bien"
+},
+{
+"q": "¿cuántos préstamos tengo abiertos?",
+"lang": "es",
+"clave": {
+"t": "decir",
+"fam": "conteo",
+"buena": "¿Cuántas deudas tengo?",
+"re": "\\d+ (?:persona|deuda|prestamo)",
+"dice": "Tienes 1 deuda: «Griselda»."
+},
+"r": {
+"kind": "answer",
+"v": "Tienes 1 préstamo recibido anotado."
+},
+"mano": "bien"
+},
+{
+"q": "gasté 90 en taxi, ¿cierto?",
+"lang": "es",
+"clave": {
+"t": "decir",
+"fam": "confirmacion",
+"buena": "¿Gasté 90 en taxi?",
+"re": "^(?:si|no|yes)\\b|te entraron|came in|tienes una deuda|have a debt",
+"dice": "No: en este mes fueron $0, no $90 — la diferencia es $90."
+},
+"r": {
+"kind": "answer",
+"v": "No: en este mes fueron $0, no $90 — la diferencia es $90."
+},
+"mano": "bien"
+},
+{
+"q": "¿cuánto me rinde un día de trabajo?",
+"lang": "es",
+"clave": {
+"t": "decir",
+"fam": "precio-tiempo",
+"buena": "¿Cuánto gano por día?",
+"re": "por dia|por hora|dias de trabajo|horas de trabajo|a day|an hour|days of work|hours of work",
+"dice": "Ganas unos $41.14 por día y $5.14 por hora, medido de tu ingreso promedio ($1,234.33 al mes)."
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "what's a day of my work worth?",
+"lang": "en",
+"clave": {
+"t": "decir",
+"fam": "precio-tiempo",
+"buena": "How much do I make a day?",
+"re": "por dia|por hora|dias de trabajo|horas de trabajo|a day|an hour|days of work|hours of work",
+"dice": "You make about C$805.15 a day and C$100.64 an hour, measured from your average income (C$24,154.53 a month)."
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "guardando 50 cada mes, ¿con cuánto quedo en un año?",
+"lang": "es",
+"clave": {
+"t": "decir",
+"fam": "proyeccion",
+"buena": "Si ahorro 50 al mes, ¿cuánto tendría en un año?",
+"re": "tendrias|you'd have",
+"dice": "Si apartaras $50 cada mes, en 1 año tendrías $2,498 en ahorros: hoy constan $1,898 guardados, y de aquí a entonces caben 12 aportes de $50 ($600)."
+},
+"r": {
+"kind": "answer",
+"v": "En 1 año tendrías $2,498 en tus ahorros: hoy constan $1,898 y caben 12 aportes de $50 cada mes ($600)."
+},
+"mano": "bien"
+},
+{
+"q": "with 50 a month put by, where do I end in a year?",
+"lang": "en",
+"clave": {
+"t": "decir",
+"fam": "proyeccion",
+"buena": "If I save 50 a month, how much would I have in a year?",
+"re": "tendrias|you'd have",
+"dice": "If you set aside C$50 every month, in 1 year you'd have C$42,822 in savings: today shows C$42,222 saved, and 12 set-asides of C$50 fit between now and then (C$600)."
+},
+"r": {
+"kind": "answer",
+"v": "In 1 year you'd have C$42,822 in your savings: today shows C$42,222 and 12 set-asides of C$50 every month fit (C$600)."
+},
+"mano": "bien"
+},
+{
+"q": "para juntar 90000 en 12 meses, ¿de a cuánto voy?",
+"lang": "es",
+"clave": {
+"t": "decir",
+"fam": "meta",
+"buena": "¿Cuánto debo ahorrar para tener 90000 en un año?",
+"re": "ahorra .* al mes|save .* a month|ya tienes|already have",
+"dice": "Para llegar a $90,000 en 12 meses, ahorra $7,341.84 al mes: ya tienes $1,898 y te faltan $88,102. Ese apartado es el 638% de tu ingreso piso ($1,151, el percentil 25 de tus 15 meses) y el 595% de tu mediana ($1,234). Ojo: supera tu piso entero — en un mes malo no saldría del ingreso de ese mes."
+},
+"r": {
+"kind": "answer",
+"v": "En total serían $90,012."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "what gets me to 90000 in twelve months?",
+"lang": "en",
+"clave": {
+"t": "decir",
+"fam": "meta",
+"buena": "How much do I need to save a month to reach 90000 in 12 months?",
+"re": "ahorra .* al mes|save .* a month|ya tienes|already have",
+"dice": "To reach C$90,000 in 12 months, save C$3,981.50 a month: you already have C$42,222 and C$47,778 is missing. That set-aside is 21% of your income floor (C$19,313, the 25th percentile of your 15 months) and 17% of your median (C$23,970)."
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "¿el alquiler ya salió?",
+"lang": "es",
+"clave": {
+"t": "decir",
+"fam": "ya-pague",
+"buena": "¿Ya pagué el alquiler?",
+"re": "pagad|\\bpaid\\b|por pagar|still to pay",
+"dice": "Todavía no: «Alquiler» sigue por pagar — $260, vence el 23 de febrero de 2027."
+},
+"r": {
+"kind": "answer",
+"v": "Todavía no: «Alquiler» sigue por pagar — $260, vence el 23 de febrero de 2027."
+},
+"mano": "bien"
+},
+{
+"q": "rent's taken care of, right?",
+"lang": "en",
+"clave": {
+"t": "decir",
+"fam": "ya-pague",
+"buena": "Did I already pay the rent?",
+"re": "pagad|\\bpaid\\b|por pagar|still to pay",
+"dice": "Not yet: \"Rent\" is still to pay — C$3,700, due February 22, 2027."
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "¿gasté más en diciembre o en enero?",
+"lang": "es",
+"clave": {
+"t": "decir",
+"fam": "comparar",
+"buena": "¿Gasté más en diciembre o en enero?",
+"re": "^(?!.*hormiga).*(?:diferencia|parejos)",
+"dice": null
+},
+"r": {
+"kind": "answer",
+"v": "«Gastos hormiga»: en 2027-01 fue $246 y en 2026-12 $222, $24 de diferencia."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "¿ha bajado lo que debo?",
+"lang": "es",
+"clave": {
+"t": "decir",
+"fam": "cambio-deuda",
+"buena": "¿Bajó mi deuda?",
+"re": "bajo|subio|menos que|mas que|went down|went up|less than|more than|hace|ago",
+"dice": null
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "has my debt gone down?",
+"lang": "en",
+"clave": {
+"t": "decir",
+"fam": "cambio-deuda",
+"buena": "Did my debt go down?",
+"re": "bajo|subio|menos que|mas que|went down|went up|less than|more than|hace|ago",
+"dice": null
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "quiero bajar mi libro",
+"lang": "es",
+"clave": {
+"t": "decir",
+"fam": "archivo",
+"buena": "¿Cómo exporto mis datos?",
+"re": "exportar|respaldo|sincron|export|sync|backup|copia",
+"dice": "Eso vive en Arriba a la derecha, el panel de Exportar: es «Exportar», en el área de Ajustes. Ahí ves las mismas cifras que yo uso para responderte."
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "¿cuánto me puedo dar para antojos?",
+"lang": "es",
+"clave": {
+"t": "decir",
+"fam": "gustos",
+"buena": "¿Cuánto tengo para gastar en gustos?",
+"re": "gustos|dinero libre|treat|free.money",
+"dice": "Hoy no hay dinero para gustos: la resta del dinero libre da -$306. Abajo ves por qué."
+},
+"r": {
+"kind": "answer",
+"v": "Hoy no hay dinero para gustos: la resta del dinero libre da -$206. Abajo ves por qué."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "cuéntame cómo me fue el mes pasado",
+"lang": "es",
+"clave": {
+"t": "decir",
+"fam": "relator",
+"buena": "¿Cómo fue mi mes pasado?",
+"re": "entraron .* salieron|came in and .* went out",
+"dice": "En el mes pasado: entraron $1,371 y salieron $984. Tu mayor partida fue Casa con $306 (el 31% de lo que salió). La línea más grande: «Alquiler», $260."
+},
+"r": {
+"kind": "answer",
+"v": "En el mes pasado: entraron $2,371 y salieron $984. Tu mayor partida fue Casa con $306 (el 31% de lo que salió). La línea más grande: «Alquiler», $260."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿cuánta plata tengo contando todo?",
+"lang": "es",
+"clave": {
+"t": "decir",
+"fam": "total",
+"buena": "¿Cuánto tengo en total?",
+"re": "en total tienes|in total you have",
+"dice": "En total tienes $1,907: $1,898 en ahorros y $9 en mano. Es el dinero que tu libro conoce como tuyo — no cuenta efectivo fuera del libro ni el valor de tus bienes. Sin contar lo que debes ($165), que es otra cuenta."
+},
+"r": {
+"kind": "answer",
+"v": "En total tienes $907: $1,898 en ahorros y $9 en mano. Es el dinero que tu libro conoce como tuyo — no cuenta efectivo fuera del libro ni el valor de tus bienes. Sin contar lo que debes ($165), que es otra cuenta."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿cuántas cuotas pago?",
+"lang": "es",
+"clave": {
+"t": "decir",
+"fam": "conteo",
+"buena": "¿Cuántas cuotas tengo?",
+"re": "\\b2 (?:cuotas|suscripciones)",
+"dice": "Estás pagando 2 cuotas: suman $20 por cobro."
+},
+"r": {
+"kind": "answer",
+"v": "Estás pagando 3 cuotas: suman $20 por cobro."
+},
+"mano": "otra pregunta",
+"fabricada": true
+}
+]
