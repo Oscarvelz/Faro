@@ -5,6 +5,9 @@
 1. **El hilo se rompe solo.** De 192 cadenas, 5 salen enteras. En el primer turno acierta el 100 %; del noveno en adelante, entre el 25 % y el 43 %. Las mismas preguntas, sueltas y completas, salen bien las 1,940 veces.
 2. **Dos actos y una pregunta: 0 bien de 320.** Los mismos dos actos sin la pregunta salen bien las 320 veces.
 3. **«Desde noviembre» es solo noviembre.** Los rangos fallan siempre, también lejos del borde. El cambio de mes y de año, en cambio, está sano.
+4. **El oído ONNX cambia mudos por tarjetas, no por respuestas.** Medido después, con el archivo que dio Oscar: 0 aciertos solo en los 10,066 turnos callados de los dos libros, y 1,057 falsos nuevos en el ×12. Está en [El oído](#el-oído-onnx-en-el-circuito).
+
+El conteo de abajo es **sin** el oído.
 
 | | |
 |---|---|
@@ -13,6 +16,7 @@
 | Sello 1 (libro, claves, diseño) | commit `47dbf9c3`, 05:12 UTC |
 | Sello 2 (juez y su examen) | commit `1e35fe97`, 05:16 UTC, antes de correr |
 | Corrida única | commit `49dbda39`, 05:17 UTC; 3,446 controles junto a las 5,064 filas |
+| Sello 3 (oído: pronóstico, reglas, juez) | commit `702d1b78`, 05:38 UTC, antes de oír los libros |
 
 ## Conteo (juez final)
 
@@ -131,6 +135,66 @@ El libro guarda quién firmó cada línea, pero ninguna respuesta lo usó para s
 - **40** «a ver» o «let me see» en medio de una cadena, mudos y sin daño al hilo.
 - **6** sueltas: 4 mudos a «¿por qué agosto sale en cero?» y 2 que suman los dos conceptos.
 
+## El oído ONNX en el circuito
+
+Paquete «afinado4-1», con el sha256 que declara su LEEME. El modelo no se sube. Repetí todos los turnos de este libro y, del ×12, las sesiones con algún turno callado.
+
+**Qué hace, leído en el código:** entra solo si el motor calla, adivina la *familia* y hace la **pregunta fija** de esa familia. La hace él solo (ÚNICA) u ofrece hasta tres tarjetas. Tu frase, con su monto, su mes y su concepto, no vuelve a usarse.
+
+| | este libro | | ×12 | |
+|---|---:|---:|---:|---:|
+| turnos callados que oye | 370 | | 9,696 | |
+| contesta solo (ÚNICA) | 6 | 1.6 % | 1,092 | 11.3 % |
+| … y acierta | **0** | | **0** | |
+| ofrece tarjetas | 308 | 83.2 % | 6,828 | 70.4 % |
+| … y alguna pregunta lo mismo y contesta bien | **12** | 3.2 % | **846** | 8.7 % |
+| sigue mudo | 56 | 15.1 % | 1,776 | 18.3 % |
+
+Si contara como útil cualquier tarjeta con la cifra buena, aunque pregunte otra cosa, serían 46 y 1,766.
+
+| | bien | falso | mudo | otra pregunta | pregunta de vuelta | a medias | hueco | sin cifra | suma |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Este libro, sin oído | 2,923 | 596 | 346 | 910 | 107 | 152 | 30 | | 5,064 |
+| **Con oído** | 2,923 | 596 | **56** | 916 | **391** | 152 | 30 | | 5,064 |
+| ×12, sin oído | 55,241 | 11,630 | 9,778 | 7,167 | 3,044 | 4,194 | 3,505 | 481 | 95,040 |
+| **×12, con oído** | 55,131 | **12,687** | **1,968** | 7,202 | **9,872** | 4,194 | 3,505 | 481 | 95,040 |
+
+Las 110 que dejan de ser «bien» en el ×12 son un «sí» suelto, donde callar era lo correcto y ahora salen tarjetas.
+
+**Sobre la sospecha de Oscar** (que parte de los mudos de todos los libros fuera por medir sin el oído): cierta a medias. Con él, el 84 % de los mudos de este libro y el 80 % de los del ×12 dejan de ser mudos, pero casi ninguno se vuelve respuesta.
+
+### Cuatro especies del oído
+
+| | especie | filas | espécimen |
+|---|---|---:|---|
+| 27 | **El ejemplo contestado como tuyo** | 1,056 en el ×12 | «¿a cuánto equivalen **25** dólares en córdobas?» → solo, con toda seguridad: «**$100** son C$3,662.43». También con 60, con 140, de córdobas a dólares y con la tasa dictada |
+| 28 | **«Me deben» vuelto «debo»** | 496 de 498 en el ×12 | «¿quién me está debiendo?» → tarjeta «¿Cuánto **debo** en total?». Nunca ofrece «¿Quién me debe más?» |
+| 29 | **La tienda que nadie nombró** | 151 aquí; 3,457 en el ×12 | «mis ventas», «¿y en octubre?» → tarjeta «¿Cuánto gasté el último mes en **tiendas**?». Le sale a 1,782 de las 1,897 preguntas calladas por ingresos, ventas y fuentes. En 2,435 filas es la única tarjeta |
+| 30 | **La tarjeta muda** | 14 aquí; 81 en el ×12 | tocas la tarjeta y el motor tampoco entiende su propia pregunta: «¿Me subió alguna suscripción?», «Reparte los 120 dólares…» y, en inglés, «Who owes me the most?» |
+
+- **27:** la pantalla sí avisa «Entendí: ¿Cuánto es 100 dólares en córdobas?», pero la cifra es de otra pregunta. El motor ya sabe la buena: «¿cuánto **es** 25 dólares en córdobas?» → C$915.61. Solo le falta la palabra «equivalen».
+- **El hilo no le llega.** Oye «¿y este mes?» o «súmalos» como frase suelta: de las 236 filas de T1 con tarjetas, ninguna sirve.
+- **Donde sí ayuda:** «mis ahorros», «remesas», «¿cuánto debo?» y «¿qué viene el próximo mes?». Ahí la pregunta fija es justo la de la persona.
+- **Otras ÚNICAS malas:** «¿dónde anoto un préstamo?» → dónde ver tus recompensas (6, aquí); «promedio» → el gasto al día (35); «di C$480 a mi primo» → enviar una remesa a mamá (1).
+
+### Pronóstico del oído
+
+| % de los callados | ÚNICA | TARJETAS | sigue mudo | acierta solo | una tarjeta sirve |
+|---|---|---|---|---|---|
+| este libro | 1.6 (2–20) no | 83.2 (45–80) no | 15.1 (10–45) | 0 (0–3) | 3.2 (0–10) |
+| ×12 | 11.3 (2–12) | 70.4 (60–85) | 18.3 (8–30) | 0 (0–3) | 8.7 (5–20) |
+
+Acerté 8 de 10. La apuesta vieja, hecha antes de leer cómo funciona, falló: decía que recuperaría del 10 al 30 % de los mudos.
+
+### Comprobado y visto de paso
+
+- **No fue a ciegas:** antes del sello 3 ya había leído el circuito, las preguntas fijas y los mudos de los dos libros.
+- El modelo corrió en Node. Contra el WASM que trae la app: misma familia en 46 de 46 textos.
+- El ×12 se midió en 1.3.1059. Repetí esas sesiones con el código de 1.3.1060: las 10,261 filas salen iguales.
+- **`oido.test.ts` sale roja con este paquete** (1 de 3 pasa): espera 48 familias y el vocabulario viejo, y el paquete trae 63. No está en `test:faro` y se salta sola si falta el modelo, así que nadie lo ve.
+- El LEEME del paquete pide un puente de «presupuesto» a «limites». La app no lo tiene: lleva «presupuesto» a su propia familia, que parece lo sensato.
+- Mi juez del piloto daba por buenas seis tarjetas y tres ÚNICAS que acertaban de casualidad. Lo corregí antes del sello 3.
+
 ## Pronóstico contra resultado (%)
 
 | | bien | falso | mudo | a medias | otra pregunta |
@@ -206,13 +270,12 @@ El juez final sigue en 482 de 482. El examen se juzgó con las claves selladas: 
 | T7 | 1,520 | 1,520 | 0 | 0 |
 | T8 | 68 de 69 | 70 | 10 de 28 | 0 |
 
-**CIUDADANO no votó nunca**, igual que en el ×12: esto mide el motor sin ella. OÍDO aquí es la cabeza pequeña de `public/`, no el oído ONNX.
+**CIUDADANO no votó nunca**, igual que en el ×12: esto mide el motor sin ella. OÍDO aquí es la cabeza pequeña de `public/`, no el oído ONNX, que va aparte.
 
 ## Lo no probado
 
-- **El oído ONNX no corrió**, y era parte del encargo. El modelo vive en un almacén privado que exige la sesión de la persona, y no intenté saltármelo. Para medirlo hace falta el archivo del modelo.
-  - Según leí en el código, escribe la voz el reconocimiento del teléfono. El ONNX lee texto, y solo cuando el motor calla.
-  - Por eso no habría cambiado T4, que no tiene mudos. Podría tocar los **346 mudos** del libro; cuántos, no lo sé.
+- **El oído en el teléfono:** corrió en Node y, para 46 textos, en el WASM de la app sobre Node. No medí el S24, ni la descarga, ni la memoria, ni la demora.
+- **El toque de una tarjeta** lo simulé en una copia de la sesión. No sé qué tarjeta tocaría una persona, ni si tocaría alguna.
 - **Voz real:** T4 es texto que imita un dictado. Ningún teléfono escuchó nada.
 - **La app viva:** nada se vio en pantalla. El corredor copia a mano el `ask()` de la caja, así que «asienta» quiere decir que levanta el borrador.
 - **El libro compartido visto por quien lo recibe:** esa vista no tiene Asesor. Medí el libro de la dueña, con firmas de los dos.
@@ -223,5 +286,7 @@ El juez final sigue en 482 de 482. El examen se juzgó con las claves selladas: 
 ## Archivos
 
 `PRONOSTICO.md`, `DISENO.md`, `SELLO-1.txt`, `SELLO-2.txt` · `libros.ts`, `armar.ts` (el libro) · `turnos.jsonl`, `claves.json`, `enmiendas.json` · `correr.ts`, `hook.mjs` · `corridas/*.gz` (respuestas y controles) · `examen-a-mano.py`, `juez-sellado.py`, `juez.py`, `a-mano.json` · `juicio-libro.jsonl`, `juicio-libro-sellado.jsonl` · `especies.py`, `especies.json` (la especie de cada fila) · `sondas.ts`, `sondas-respuestas.jsonl`.
+
+`oido/`: `DISENO.md`, `SELLO-3.txt`, `oir.ts` (pasa los textos por el modelo), `con-oido.ts` (el circuito), `juez-oido.py`, `canonicas.ts` (las preguntas fijas, hechas al motor), y las salidas y juicios en `.gz`. Las tres familias más votadas de cada frase están en las salidas. Volver a juzgar: `python3 -B oido/juez-oido.py libro`, o `x12 <carpeta del ×12>`.
 
 Volver a juzgar, desde esta carpeta: `python3 -B juez.py libro`, y luego `python3 -B especies.py`. El examen: `python3 -B juez.py piloto`.
