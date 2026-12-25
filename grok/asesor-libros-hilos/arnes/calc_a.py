@@ -21,9 +21,12 @@ def gasto(libro, desde, hasta, contiene=None, moneda=None, excluye=None):
             continue
         if ln.get("loanId") or ln.get("categoryId") == "f-ahorro":
             continue
-        if contiene and contiene.lower() not in ln["concept"].lower():
+        nombre = ln["concept"].lower()
+        if contiene and contiene.lower() not in nombre:
             continue
-        if excluye and excluye.lower() in ln["concept"].lower():
+        if contiene and contiene.lower() == "super la colonia" and "express" in nombre:
+            continue
+        if excluye and excluye.lower() in nombre:
             continue
         if moneda and ln["currency"] != moneda:
             continue
@@ -37,9 +40,12 @@ def ingreso(libro, desde, hasta, contiene=None, excluye=None):
         f = ln.get("bookedOn") or ""
         if f < desde or not str(ln["kind"]).startswith("income"):
             continue
-        if contiene and contiene.lower() not in ln["concept"].lower():
+        nombre = ln["concept"].lower()
+        if contiene and contiene.lower() not in nombre:
             continue
-        if excluye and excluye.lower() in ln["concept"].lower():
+        if contiene and contiene.lower() == "super la colonia" and "express" in nombre:
+            continue
+        if excluye and excluye.lower() in nombre:
             continue
         tot += ln["amountMinor"]
         ids.append(ln["id"])

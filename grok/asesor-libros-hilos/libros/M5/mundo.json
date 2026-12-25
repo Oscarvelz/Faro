@@ -1,0 +1,28 @@
+{
+ "id": "M5",
+ "hoy": "2026-11-18",
+ "display": "USD",
+ "movimientos": 250,
+ "cuentas": [
+  {
+   "id": "cta-shop",
+   "nombre": "Shop Cash",
+   "moneda": "USD",
+   "saldo": 275000
+  },
+  {
+   "id": "cta-cord",
+   "nombre": "Caja Cordoba",
+   "moneda": "NIO",
+   "saldo": 380000
+  }
+ ],
+ "tarjetas": [
+  {
+   "id": "card-shop",
+   "nombre": "Shop Visa",
+   "moneda": "USD",
+   "saldo": 134000
+  }
+ ]
+}

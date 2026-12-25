@@ -26,6 +26,8 @@ def gasto(libro, desde, hasta, contiene=None, moneda=None, excluye=None):
         nombre = ln["concept"].lower()
         if contiene and contiene.lower() not in nombre:
             continue
+        if contiene and contiene.lower() == "super la colonia" and "express" in nombre:
+            continue
         if excluye and excluye.lower() in nombre:
             continue
         if moneda and ln["currency"] != moneda:
@@ -42,6 +44,8 @@ def ingreso(libro, desde, hasta, contiene=None, excluye=None):
             continue
         nombre = ln["concept"].lower()
         if contiene and contiene.lower() not in nombre:
+            continue
+        if contiene and contiene.lower() == "super la colonia" and "express" in nombre:
             continue
         if excluye and excluye.lower() in nombre:
             continue

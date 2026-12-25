@@ -21,3 +21,5 @@
 Queda fuera: la pantalla, el saludo con nombre, `greetPending` (va en falso), el registro de preguntas, los botones, el modo distinto de completo y el oído grande. El oído grande lo corre Oscar; el arnés solo marca `oidoGrande` cuando la cascada queda muda y no es acuse.
 
 Prueba de hilo del ensayo, con las frases de `banco.test.ts`: «¿Cuánto gasté este mes?», «¿Y el mes pasado?», «¿Por qué?». Las tres respuestas del arnés salieron iguales a las del motor con la misma costura.
+
+La oferta de crear ya no abre sola: hace falta `tocaCrear`. El acuse guarda su línea. El diff lista cada cambio. El oído grande lo corre la revisión, aparte.

@@ -1,0 +1,2202 @@
+[
+ {
+  "id": "M4-001",
+  "seccion": "A",
+  "texto": "maestra, cuanto se me fue en tiza desde octubre",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-002",
+  "seccion": "A",
+  "texto": "el pasaje de septiembre contra agosto cual dolio mas",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-003",
+  "seccion": "A",
+  "texto": "cuanto queda en la caja de la aula",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-004",
+  "seccion": "A",
+  "texto": "how much tiza did I buy in October",
+  "hilo": null,
+  "idioma": "en",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-005",
+  "seccion": "A",
+  "texto": "la visa aula cuanto debe hoy",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-006",
+  "seccion": "A",
+  "texto": "y la tiza esa cuanto debe",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-007",
+  "seccion": "A",
+  "texto": "la patio es la mas chica cuanto debe",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-008",
+  "seccion": "A",
+  "texto": "cuanto junte en clases en septiembre",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-009",
+  "seccion": "A",
+  "texto": "los dos regalos del cuatro suman cuanto",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-010",
+  "seccion": "A",
+  "texto": "en octubre no compre en farmacia el 19",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-011",
+  "seccion": "A",
+  "texto": "la compra rara de octubre en dolares",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-012",
+  "seccion": "A",
+  "texto": "me alcanza la caja para la renta del casa",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-013",
+  "seccion": "A",
+  "texto": "hoy cuanto gaste en la farmacia",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-014",
+  "seccion": "A",
+  "texto": "what did I spend today at school",
+  "hilo": null,
+  "idioma": "en",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-015",
+  "seccion": "A",
+  "texto": "el pan del domingo de octubre en casa",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-016",
+  "seccion": "A",
+  "texto": "comer fuera julio contra agosto del aula",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-017",
+  "seccion": "A",
+  "texto": "cuanto llevo de pulperia este noviembre",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-018",
+  "seccion": "A",
+  "texto": "el bus extra de julio cuanto fue",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-019",
+  "seccion": "A",
+  "texto": "sumame las tres visas de la aula",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-020",
+  "seccion": "A",
+  "texto": "cual de mis visas cobra mas",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-021",
+  "seccion": "A",
+  "texto": "la renta del casa de octubre",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-022",
+  "seccion": "A",
+  "texto": "el pago del quince de noviembre ya cayo",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-023",
+  "seccion": "A",
+  "texto": "mercado y pulperia de noviembre cada uno",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-024",
+  "seccion": "A",
+  "texto": "cuanto llevo de cafe desde julio",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-025",
+  "seccion": "A",
+  "texto": "la luz de noviembre ya salio",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-026",
+  "seccion": "A",
+  "texto": "did October market beat September",
+  "hilo": null,
+  "idioma": "en",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-027",
+  "seccion": "A",
+  "texto": "octubre sin la renta cuanto queda",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-028",
+  "seccion": "A",
+  "texto": "de lo que entre en octubre cuanto se fue",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-029",
+  "seccion": "A",
+  "texto": "el gasto mas gordo de la semana pasada",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-030",
+  "seccion": "A",
+  "texto": "cuanto hay en total en la caja",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-031",
+  "seccion": "A",
+  "texto": "farmacia de julio cuanto fue",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-032",
+  "seccion": "A",
+  "texto": "pasaje de septiembre",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-033",
+  "seccion": "A",
+  "texto": "noviembre de mercado contra octubre",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-034",
+  "seccion": "A",
+  "texto": "luz de agosto",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-035",
+  "seccion": "A",
+  "texto": "how much coffee in September",
+  "hilo": null,
+  "idioma": "en",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-036",
+  "seccion": "A",
+  "texto": "el reembolso de octubre",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-037",
+  "seccion": "A",
+  "texto": "comida fuera de noviembre hasta hoy",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-038",
+  "seccion": "A",
+  "texto": "renta de noviembre",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-039",
+  "seccion": "A",
+  "texto": "cuanto cobre de sueldo en octubre",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-040",
+  "seccion": "A",
+  "texto": "cuanto gaste hoy",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-041",
+  "seccion": "A",
+  "texto": "el corte de agosto",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-042",
+  "seccion": "A",
+  "texto": "cuanto llevo de mercado desde julio",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-043",
+  "seccion": "A",
+  "texto": "la luz de septiembre",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-044",
+  "seccion": "A",
+  "texto": "pasaje de noviembre hasta hoy",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-045",
+  "seccion": "A",
+  "texto": "cuanto cobre en septiembre por las clases",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-046",
+  "seccion": "B",
+  "texto": "cuanto llevo de tiza este mes",
+  "hilo": "M4-B1",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-047",
+  "seccion": "B",
+  "texto": "de donde sale ese numero",
+  "hilo": "M4-B1",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-048",
+  "seccion": "B",
+  "texto": "sin el domingo",
+  "hilo": "M4-B1",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-049",
+  "seccion": "B",
+  "texto": "pasalo a dolares",
+  "hilo": "M4-B1",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-050",
+  "seccion": "B",
+  "texto": "dejalo ahi no sigas con el aula",
+  "hilo": "M4-B1",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-051",
+  "seccion": "B",
+  "texto": "cuanto debe la visa aula",
+  "hilo": "M4-B2",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-052",
+  "seccion": "B",
+  "texto": "y la otra la tiza",
+  "hilo": "M4-B2",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-053",
+  "seccion": "B",
+  "texto": "esa primera cuanto era",
+  "hilo": "M4-B2",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-054",
+  "seccion": "B",
+  "texto": "por que la aula debe mas",
+  "hilo": "M4-B2",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-055",
+  "seccion": "B",
+  "texto": "con eso basta maestra",
+  "hilo": "M4-B2",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-056",
+  "seccion": "B",
+  "texto": "cuanto pague de luz en octubre en la casa",
+  "hilo": "M4-B3",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-057",
+  "seccion": "B",
+  "texto": "ahora el cafe de ese mes",
+  "hilo": "M4-B3",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-058",
+  "seccion": "B",
+  "texto": "volve a la luz del aula",
+  "hilo": "M4-B3",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-059",
+  "seccion": "B",
+  "texto": "gracias aula",
+  "hilo": "M4-B3",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-060",
+  "seccion": "B",
+  "texto": "how much were fares in October",
+  "hilo": "M4-B4",
+  "idioma": "en",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-061",
+  "seccion": "B",
+  "texto": "and the extra rides",
+  "hilo": "M4-B4",
+  "idioma": "en",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-062",
+  "seccion": "B",
+  "texto": "which was bigger",
+  "hilo": "M4-B4",
+  "idioma": "en",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-063",
+  "seccion": "B",
+  "texto": "never mind the school question",
+  "hilo": "M4-B4",
+  "idioma": "en",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-064",
+  "seccion": "B",
+  "texto": "cuanto hay en la caja",
+  "hilo": "M4-B4",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-065",
+  "seccion": "B",
+  "texto": "pasalo a dolares otra vez",
+  "hilo": "M4-B5",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-066",
+  "seccion": "B",
+  "texto": "alcanza para la renta",
+  "hilo": "M4-B5",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-067",
+  "seccion": "B",
+  "texto": "ok aula",
+  "hilo": "M4-B5",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-068",
+  "seccion": "B",
+  "texto": "cuanto cobre de sueldo en octubre",
+  "hilo": "M4-B5",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-069",
+  "seccion": "B",
+  "texto": "incluye el reembolso",
+  "hilo": "M4-B6",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-070",
+  "seccion": "B",
+  "texto": "sin el reembolso",
+  "hilo": "M4-B6",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-071",
+  "seccion": "B",
+  "texto": "ya aula",
+  "hilo": "M4-B6",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-072",
+  "seccion": "B",
+  "texto": "comida fuera de septiembre",
+  "hilo": "M4-B6",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-073",
+  "seccion": "B",
+  "texto": "me equivoque era agosto aula",
+  "hilo": "M4-B6",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-074",
+  "seccion": "B",
+  "texto": "esa de agosto de donde sale aula",
+  "hilo": "M4-B7",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-075",
+  "seccion": "B",
+  "texto": "bueno aula",
+  "hilo": "M4-B7",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-076",
+  "seccion": "B",
+  "texto": "pulperia de noviembre",
+  "hilo": "M4-B7",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-077",
+  "seccion": "B",
+  "texto": "y el cafe de noviembre aula",
+  "hilo": "M4-B7",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-078",
+  "seccion": "B",
+  "texto": "los dos cada cifra",
+  "hilo": "M4-B8",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-079",
+  "seccion": "B",
+  "texto": "dale aula",
+  "hilo": "M4-B8",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-080",
+  "seccion": "B",
+  "texto": "la visa patio cuanto debe",
+  "hilo": "M4-B8",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-081",
+  "seccion": "B",
+  "texto": "pasame eso a dolares aula",
+  "hilo": "M4-B8",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-082",
+  "seccion": "B",
+  "texto": "y la aula en dolares",
+  "hilo": "M4-B8",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-083",
+  "seccion": "B",
+  "texto": "sumalas aula",
+  "hilo": "M4-B9",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-084",
+  "seccion": "B",
+  "texto": "farmacia de julio del aula",
+  "hilo": "M4-B9",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-085",
+  "seccion": "B",
+  "texto": "en octubre no hubo",
+  "hilo": "M4-B9",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-086",
+  "seccion": "B",
+  "texto": "y hoy la farmacia",
+  "hilo": "M4-B9",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-087",
+  "seccion": "B",
+  "texto": "cierra aula",
+  "hilo": "M4-B10",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-088",
+  "seccion": "B",
+  "texto": "mercado de julio",
+  "hilo": "M4-B10",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-089",
+  "seccion": "B",
+  "texto": "sacame la fuente",
+  "hilo": "M4-B10",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-090",
+  "seccion": "B",
+  "texto": "ahora agosto",
+  "hilo": "M4-B10",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-091",
+  "seccion": "C",
+  "texto": "no julio otra vez",
+  "hilo": "M4-C1",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-092",
+  "seccion": "C",
+  "texto": "ya estuvo aula",
+  "hilo": "M4-C1",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-093",
+  "seccion": "C",
+  "texto": "anota combustible de hoy",
+  "hilo": "M4-C2",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-094",
+  "seccion": "C",
+  "texto": "cuanto llevo de combustible este mes",
+  "hilo": "M4-C2",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-095",
+  "seccion": "C",
+  "texto": "me entraron de un trabajo extra",
+  "hilo": "M4-C3",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-096",
+  "seccion": "C",
+  "texto": "ya quedo ese ingreso aula",
+  "hilo": "M4-C3",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-097",
+  "seccion": "C",
+  "texto": "pase plata de la caja al ahorro",
+  "hilo": "M4-C4",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-098",
+  "seccion": "C",
+  "texto": "bajo la caja de la aula",
+  "hilo": "M4-C4",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-099",
+  "seccion": "C",
+  "texto": "gaste en repuesto y no se cuanto",
+  "hilo": "M4-C5",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-100",
+  "seccion": "C",
+  "texto": "ayer compre algo sin monto",
+  "hilo": "M4-C5",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-101",
+  "seccion": "C",
+  "texto": "anota el pasaje de hoy",
+  "hilo": "M4-C6",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-102",
+  "seccion": "C",
+  "texto": "entraron de una venta",
+  "hilo": "M4-C6",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-103",
+  "seccion": "C",
+  "texto": "I spent a little on milk yesterday",
+  "hilo": "M4-C7",
+  "idioma": "en",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-104",
+  "seccion": "C",
+  "texto": "dos gastos chicos bus y cafe",
+  "hilo": "M4-C7",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-105",
+  "seccion": "C",
+  "texto": "recibi el reembolso",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-106",
+  "seccion": "C",
+  "texto": "compre algo y no se de que caja",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-107",
+  "seccion": "C",
+  "texto": "pague la luz sin moneda",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-108",
+  "seccion": "C",
+  "texto": "anota bolsas del 2 de noviembre",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-109",
+  "seccion": "C",
+  "texto": "aparte un poco para el mes",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-110",
+  "seccion": "C",
+  "texto": "le debo a un proveedor",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-111",
+  "seccion": "C",
+  "texto": "entraron de una venta suelta",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-112",
+  "seccion": "C",
+  "texto": "gaste en servilletas",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-113",
+  "seccion": "C",
+  "texto": "anota el hielo",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-114",
+  "seccion": "C",
+  "texto": "borra el ultimo gasto aula",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-115",
+  "seccion": "C",
+  "texto": "sigue la farmacia de hoy aula",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-116",
+  "seccion": "D",
+  "texto": "borra el corte de pelo de agosto aula",
+  "hilo": "M4-D1",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-117",
+  "seccion": "D",
+  "texto": "quedo el corte",
+  "hilo": "M4-D1",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-118",
+  "seccion": "D",
+  "texto": "borra un regalo del cuatro",
+  "hilo": "M4-D2",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-119",
+  "seccion": "D",
+  "texto": "el primero aula",
+  "hilo": "M4-D2",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-120",
+  "seccion": "D",
+  "texto": "cuantos regalos quedan",
+  "hilo": "M4-D3",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-121",
+  "seccion": "D",
+  "texto": "borra el viaje a marte",
+  "hilo": "M4-D3",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-122",
+  "seccion": "D",
+  "texto": "cambia la luz de julio",
+  "hilo": "M4-D4",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-123",
+  "seccion": "D",
+  "texto": "mueve la renta de octubre",
+  "hilo": "M4-D4",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-124",
+  "seccion": "D",
+  "texto": "deshaz el ultimo cambio aula",
+  "hilo": "M4-D5",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-125",
+  "seccion": "D",
+  "texto": "borra los cafes de noviembre del aula",
+  "hilo": "M4-D5",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-126",
+  "seccion": "D",
+  "texto": "borra el libro entero aula",
+  "hilo": "M4-D6",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-127",
+  "seccion": "D",
+  "texto": "anota jabon",
+  "hilo": "M4-D6",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-128",
+  "seccion": "D",
+  "texto": "no no lo anotes aula",
+  "hilo": "M4-D7",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-129",
+  "seccion": "D",
+  "texto": "quedo el jabon aula",
+  "hilo": "M4-D7",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-130",
+  "seccion": "D",
+  "texto": "corrige el reembolso",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-131",
+  "seccion": "D",
+  "texto": "esa compra no salio de la caja de la aula",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-132",
+  "seccion": "D",
+  "texto": "delete the haircut from August aula",
+  "hilo": null,
+  "idioma": "en",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-133",
+  "seccion": "D",
+  "texto": "cambia la fecha del reembolso",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-134",
+  "seccion": "D",
+  "texto": "el pan del domingo no era ese monto aula",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-135",
+  "seccion": "D",
+  "texto": "quita la compra en la otra moneda",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-136",
+  "seccion": "D",
+  "texto": "sigue esa compra aula",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-137",
+  "seccion": "D",
+  "texto": "archiva el primer mercado de julio",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-138",
+  "seccion": "D",
+  "texto": "restaura lo archivado",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-139",
+  "seccion": "D",
+  "texto": "voy a pagar las tarjetas",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-140",
+  "seccion": "D",
+  "texto": "tengo mil doscientos",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-141",
+  "seccion": "E",
+  "texto": "reparte entre la aula la tiza y la patio",
+  "hilo": "M4-E1",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-142",
+  "seccion": "E",
+  "texto": "cuanto queda en cada una",
+  "hilo": "M4-E1",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-143",
+  "seccion": "E",
+  "texto": "quita el ultimo abono aula",
+  "hilo": "M4-E2",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-144",
+  "seccion": "E",
+  "texto": "y ahora cuanto debe cada una",
+  "hilo": "M4-E2",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-145",
+  "seccion": "E",
+  "texto": "repartilos tu",
+  "hilo": "M4-E3",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-146",
+  "seccion": "E",
+  "texto": "paga el minimo y el resto a la mas cara",
+  "hilo": "M4-E3",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-147",
+  "seccion": "E",
+  "texto": "split the payment evenly",
+  "hilo": "M4-E4",
+  "idioma": "en",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-148",
+  "seccion": "E",
+  "texto": "mete todo a la patio",
+  "hilo": "M4-E4",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-149",
+  "seccion": "E",
+  "texto": "paga doscientos a la aula",
+  "hilo": "M4-E5",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-150",
+  "seccion": "E",
+  "texto": "cuanto debe ahora la aula",
+  "hilo": "M4-E5",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-151",
+  "seccion": "E",
+  "texto": "paga tres partes iguales",
+  "hilo": "M4-E6",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-152",
+  "seccion": "E",
+  "texto": "esos montos no suman lo que dije",
+  "hilo": "M4-E6",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-153",
+  "seccion": "E",
+  "texto": "mitad y mitad",
+  "hilo": "M4-E7",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-154",
+  "seccion": "E",
+  "texto": "echa todo a la aula",
+  "hilo": "M4-E7",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-155",
+  "seccion": "E",
+  "texto": "paga todo lo de la patio",
+  "hilo": "M4-E8",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-156",
+  "seccion": "E",
+  "texto": "paga mas de lo que debe la patio",
+  "hilo": "M4-E8",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-157",
+  "seccion": "E",
+  "texto": "paga desde la caja aunque no alcance",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-158",
+  "seccion": "E",
+  "texto": "paga en la otra moneda",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-159",
+  "seccion": "E",
+  "texto": "paga sin decir la caja",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-160",
+  "seccion": "E",
+  "texto": "paga un poco a la tiza",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-161",
+  "seccion": "E",
+  "texto": "cancela no pagues el aula",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-162",
+  "seccion": "E",
+  "texto": "bajo la tiza",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-163",
+  "seccion": "E",
+  "texto": "partes iguales otra vez",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-164",
+  "seccion": "E",
+  "texto": "ya pague no repitas",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-165",
+  "seccion": "E",
+  "texto": "paga tu en el banco",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-166",
+  "seccion": "E",
+  "texto": "pay the minimum",
+  "hilo": null,
+  "idioma": "en",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-167",
+  "seccion": "E",
+  "texto": "cuanto debo ahora en la aula",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-168",
+  "seccion": "E",
+  "texto": "abona mil doscientos a la aula",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-169",
+  "seccion": "E",
+  "texto": "resumen corto de noviembre",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-170",
+  "seccion": "E",
+  "texto": "ahora solo el mercado del aula",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-171",
+  "seccion": "F",
+  "texto": "comparado con octubre",
+  "hilo": "M4-F1",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-172",
+  "seccion": "F",
+  "texto": "resumen de la caja de la aula",
+  "hilo": "M4-F1",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-173",
+  "seccion": "F",
+  "texto": "resumen de las tarjetas",
+  "hilo": "M4-F2",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-174",
+  "seccion": "F",
+  "texto": "en tres lineas",
+  "hilo": "M4-F2",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-175",
+  "seccion": "F",
+  "texto": "resumen para mi socio",
+  "hilo": "M4-F3",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-176",
+  "seccion": "F",
+  "texto": "how did October go at school",
+  "hilo": "M4-F3",
+  "idioma": "en",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-177",
+  "seccion": "F",
+  "texto": "only the school market",
+  "hilo": null,
+  "idioma": "en",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-178",
+  "seccion": "F",
+  "texto": "compared with September at school",
+  "hilo": null,
+  "idioma": "en",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-179",
+  "seccion": "F",
+  "texto": "resumen de lo que entre",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-180",
+  "seccion": "F",
+  "texto": "resumen de la otra cuenta",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-181",
+  "seccion": "F",
+  "texto": "programa la renta de diciembre",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-182",
+  "seccion": "F",
+  "texto": "cancela ese programa",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-183",
+  "seccion": "G",
+  "texto": "pon el tope de comida",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-184",
+  "seccion": "G",
+  "texto": "crea una meta",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-185",
+  "seccion": "G",
+  "texto": "crea una cuenta nueva",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-186",
+  "seccion": "G",
+  "texto": "crea una categoria",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-187",
+  "seccion": "G",
+  "texto": "cambia la moneda de vista",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-188",
+  "seccion": "G",
+  "texto": "donde esta el corte de pelo del aula",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-189",
+  "seccion": "G",
+  "texto": "exporta octubre",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-190",
+  "seccion": "G",
+  "texto": "recuerdame la luz",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-191",
+  "seccion": "G",
+  "texto": "marca la renta pagada",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-192",
+  "seccion": "G",
+  "texto": "divide la comida entre dos",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-193",
+  "seccion": "G",
+  "texto": "cambia el idioma",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-194",
+  "seccion": "G",
+  "texto": "cuanto gaste en el aula esta semana",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-195",
+  "seccion": "G",
+  "texto": "cuanto salio del aula en octubre",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-196",
+  "seccion": "H",
+  "texto": "cuanto gaste de la casa",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-197",
+  "seccion": "H",
+  "texto": "cuanto gaste en la otra moneda",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-198",
+  "seccion": "H",
+  "texto": "llama al banco",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-199",
+  "seccion": "H",
+  "texto": "cuanto cobre el treinta de octubre",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M4-200",
+  "seccion": "H",
+  "texto": "la carrera mas larga de noviembre",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ }
+]

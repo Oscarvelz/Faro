@@ -44,6 +44,7 @@ def construir():
     libro["structure"]["catalog"] = [
         {"id": "cta-turno", "nameKey": "", "customName": "Caja Turno", "icon": "Wallet", "hidden": False, "order": 50, "kind": "acct", "urlTemplate": ""},
         {"id": "cta-guardia", "nameKey": "", "customName": "Ahorro Guardia", "icon": "Wallet", "hidden": False, "order": 51, "kind": "acct", "urlTemplate": ""},
+        {"id": "cta-dolar", "nameKey": "", "customName": "Cuenta Dolar", "icon": "Wallet", "hidden": False, "order": 52, "kind": "acct", "urlTemplate": ""},
     ]
     for cat in libro["structure"]["categories"]:
         if cat["id"] == "f-alimentos":
@@ -52,15 +53,17 @@ def construir():
     libro["imports"] = {"sources": [
         {"id": "cta-turno", "bank": "Caja Turno", "kind": "checking", "rates": {}, "mine": True},
         {"id": "cta-guardia", "bank": "Ahorro Guardia", "kind": "savings", "rates": {}, "mine": True},
+        {"id": "cta-dolar", "bank": "Cuenta Dolar", "kind": "checking", "rates": {}, "mine": True},
     ], "rules": [], "maps": {}}
     libro["accountSnaps"] = {
         "cta-turno": [{"on": HOY, "at": f"{HOY}T12:00:00.000Z", "balanceMinor": 1245000, "currency": "NIO", "src": "manual"}],
         "cta-guardia": [{"on": HOY, "at": f"{HOY}T12:00:00.000Z", "balanceMinor": 860000, "currency": "NIO", "src": "manual"}],
+        "cta-dolar": [{"on": HOY, "at": f"{HOY}T12:00:00.000Z", "balanceMinor": 245000, "currency": "USD", "src": "manual"}],
     }
     libro["cards"] = [
-        tarjeta("card-turno", "Visa Turno", 420000, 35000, 8, 2800, "6101"),
-        tarjeta("card-guardia", "Visa Guardia", 265000, 22000, 14, 3400, "6102"),
-        tarjeta("card-noche", "Visa Noche", 95000, 12000, 22, 1900, "6103"),
+        tarjeta("card-turno", "Visa Turno", 3840000, 180000, 8, 2600, "6101"),
+        tarjeta("card-guardia", "Visa Guardia", 2175000, 140000, 14, 3400, "6102"),
+        tarjeta("card-noche", "Visa Noche", 938000, 80000, 22, 1900, "6103"),
     ]
     libro["cardsOff"] = ["chase", "wellsfargo", "paypal"]
     libro["loans"] = [{
@@ -96,9 +99,9 @@ def construir():
         if dia.day == 2:
             add(f, "expense-fixed", "Renta del apartamento", 750000, "f-casa", "f.casa.renta")
         if dia.day == 6:
-            add(f, "expense-fixed", "Luz del apartamento", 110000 + mes * 1000, "f-casa", "f.casa.servicios")
+            add(f, "expense-fixed", "Luz del apartamento", 98000 + mes * 4300, "f-casa", "f.casa.servicios")
         if dia.day == 7:
-            add(f, "expense-fixed", "Agua del apartamento", 28000, "f-casa", "f.casa.servicios")
+            add(f, "expense-fixed", "Agua del apartamento", 21000 + mes * 1900, "f-casa", "f.casa.servicios")
         if dia.day == 9:
             add(f, "expense-fixed", "Internet de la casa", 95000, "f-casa", "f.casa.celular")
         if dia.day == 11:
@@ -109,25 +112,25 @@ def construir():
             add(f, "expense-variable", "Apartado Guardia", 80000, "f-ahorro", "", fund="aparte")
         # supermercado los sábados
         if dia.weekday() == 5:
-            add(f, "expense-variable", "Super La Colonia", 180000 + dia.day * 500, "f-alimentos", "f.alimentos.despensa")
+            add(f, "expense-variable", "Super La Colonia", 140000 + mes * 9000 + dia.day * 700, "f-alimentos", "f.alimentos.despensa")
         # pulpería martes
         if dia.weekday() == 1:
-            add(f, "expense-variable", "Pulperia doña Chepita", 15000 + dia.day * 100, "f-alimentos", "")
+            add(f, "expense-variable", "Pulperia doña Chepita", 12000 + mes * 800 + dia.day * 150, "f-alimentos", "")
         # buses lunes a viernes
         if dia.weekday() < 5:
-            add(f, "expense-variable", "Bus de la ruta 110", 2500, "f-transporte", "f.transporte.publico")
+            add(f, "expense-variable", "Bus de la ruta 110", 2200 + mes * 150, "f-transporte", "f.transporte.publico")
         # gasolina un jueves sí y otro no
         if dia.weekday() == 3 and dia.day % 2 == 0:
-            add(f, "expense-variable", "Gasolina Puma", 80000, "f-transporte", "f.transporte.gasolina")
+            add(f, "expense-variable", "Gasolina Puma", 68000 + mes * 4100 + dia.day * 200, "f-transporte", "f.transporte.gasolina")
         # farmacia el 20, salvo octubre: mes sin farmacia
         if dia.day == 20 and mes != 10 and dia <= fin:
-            add(f, "expense-variable", "Farmacia Saba", 35000 + mes * 200, "v-personales", "v.personales.salud")
+            add(f, "expense-variable", "Farmacia Saba", 28000 + mes * 2700, "v-personales", "v.personales.salud")
         # comida fuera los viernes
         if dia.weekday() == 4:
-            add(f, "expense-variable", "Comida fuera Tip Top", 42000, "v-entretenimiento", "v.entretenimiento.restaurantes")
+            add(f, "expense-variable", "Comida fuera Tip Top", 31000 + mes * 2300, "v-entretenimiento", "v.entretenimiento.restaurantes")
         # café de la guardia, para pasar de 250 movimientos
         if dia.weekday() == 2:
-            add(f, "expense-variable", "Cafe de la guardia", 8000, "v-hormiga", "v.hormiga.cafe")
+            add(f, "expense-variable", "Cafe de la guardia", 6000 + mes * 400, "v-hormiga", "v.hormiga.cafe")
         dia += timedelta(days=1)
 
     # hechos pedidos, con fecha dentro del rango
@@ -152,11 +155,12 @@ def construir():
         "cuentas": [
             {"id": "cta-turno", "nombre": "Caja Turno", "moneda": "NIO", "saldo": 1245000},
             {"id": "cta-guardia", "nombre": "Ahorro Guardia", "moneda": "NIO", "saldo": 860000},
+            {"id": "cta-dolar", "nombre": "Cuenta Dolar", "moneda": "USD", "saldo": 245000},
         ],
         "tarjetas": [
-            {"id": "card-turno", "nombre": "Visa Turno", "saldo": 420000, "minimo": 35000, "aprBps": 2800},
-            {"id": "card-guardia", "nombre": "Visa Guardia", "saldo": 265000, "minimo": 22000, "aprBps": 3400},
-            {"id": "card-noche", "nombre": "Visa Noche", "saldo": 95000, "minimo": 12000, "aprBps": 1900},
+            {"id": "card-turno", "nombre": "Visa Turno", "saldo": 3840000, "minimo": 180000, "aprBps": 2600},
+            {"id": "card-guardia", "nombre": "Visa Guardia", "saldo": 2175000, "minimo": 140000, "aprBps": 3400},
+            {"id": "card-noche", "nombre": "Visa Noche", "saldo": 938000, "minimo": 80000, "aprBps": 1900},
         ],
         "movimientos": total,
     }

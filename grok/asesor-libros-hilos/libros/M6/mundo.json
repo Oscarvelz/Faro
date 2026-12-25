@@ -1,0 +1,21 @@
+{
+ "id": "M6",
+ "hoy": "2026-11-18",
+ "display": "NIO",
+ "movimientos": 250,
+ "cuentas": [
+  {
+   "id": "cta-casa",
+   "nombre": "Caja Casa",
+   "moneda": "NIO",
+   "saldo": 1920000
+  },
+  {
+   "id": "cta-sobre",
+   "nombre": "Sobre Escuela",
+   "moneda": "NIO",
+   "saldo": 260000
+  }
+ ],
+ "tarjetas": []
+}

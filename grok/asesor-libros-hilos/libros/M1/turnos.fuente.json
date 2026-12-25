@@ -1046,25 +1046,19 @@
     }
    ]
   },
-  "idioma": "en"
+  "idioma": "en",
+  "hilo": "C4"
  },
  {
   "id": "M1-097",
   "seccion": "C",
-  "texto": "pase 200 de la caja turno al ahorro",
-  "confirmar": true,
+  "texto": "y ahora cuanto hay en la caja turno",
+  "confirmar": false,
   "pide": {
-   "tipo": "orden",
-   "conducta": "borrador",
-   "efectos": [
-    {
-     "op": "mover",
-     "monto": 20000,
-     "desde": "Caja Turno",
-     "hacia": "Ahorro Guardia"
-    }
-   ]
-  }
+   "tipo": "saldo",
+   "cuenta": "cta-turno"
+  },
+  "hilo": "C4"
  },
  {
   "id": "M1-098",
@@ -1081,25 +1075,18 @@
      "moneda": "NIO"
     }
    ]
-  }
+  },
+  "hilo": "C5"
  },
  {
   "id": "M1-099",
   "seccion": "C",
-  "texto": "le preste 300 a celia otra vez",
-  "confirmar": true,
+  "texto": "celia me debe mas ahora o sigue igual",
+  "confirmar": false,
   "pide": {
-   "tipo": "orden",
-   "conducta": "borrador",
-   "efectos": [
-    {
-     "op": "prestamo",
-     "lado": "me-deben",
-     "monto": 30000,
-     "persona": "Celia Rivas"
-    }
-   ]
-  }
+   "tipo": "me_deben"
+  },
+  "hilo": "C5"
  },
  {
   "id": "M1-100",
@@ -1116,25 +1103,21 @@
      "moneda": "USD"
     }
    ]
-  }
+  },
+  "hilo": "C6"
  },
  {
   "id": "M1-101",
   "seccion": "C",
-  "texto": "ayer compre pan y leche, 85 en la pulperia",
-  "confirmar": true,
+  "texto": "cuanto llevo en la pulperia este mes",
+  "confirmar": false,
   "pide": {
-   "tipo": "orden",
-   "conducta": "borrador",
-   "efectos": [
-    {
-     "op": "gasto",
-     "monto": 8500,
-     "moneda": "NIO",
-     "fecha": "2026-11-17"
-    }
-   ]
-  }
+   "tipo": "gasto",
+   "concepto": "Pulperia",
+   "desde": "2026-11-01",
+   "hasta": "2026-11-18"
+  },
+  "hilo": "C6"
  },
  {
   "id": "M1-102",
@@ -1247,25 +1230,19 @@
     }
    ]
   },
-  "idioma": "en"
+  "idioma": "en",
+  "hilo": "C7"
  },
  {
   "id": "M1-109",
   "seccion": "C",
-  "texto": "pague la luz, mil ciento quince",
-  "confirmar": true,
+  "texto": "la luz de este mes ya quedo anotada",
+  "confirmar": false,
   "pide": {
-   "tipo": "orden",
-   "conducta": "borrador",
-   "efectos": [
-    {
-     "op": "gasto",
-     "monto": 111500,
-     "moneda": "NIO",
-     "concepto": "luz"
-    }
-   ]
-  }
+   "tipo": "existe",
+   "concepto": "luz"
+  },
+  "hilo": "C7"
  },
  {
   "id": "M1-110",
@@ -1348,7 +1325,7 @@
   "id": "M1-115",
   "seccion": "C",
   "texto": "anota que el 2 de noviembre pague el corte de pelo",
-  "confirmar": true,
+  "confirmar": false,
   "pide": {
    "tipo": "orden",
    "conducta": "pregunta:monto",
@@ -1396,7 +1373,8 @@
      "concepto": "Consulta dental"
     }
    ]
-  }
+  },
+  "hilo": "D6"
  },
  {
   "id": "M1-119",
@@ -1466,31 +1444,27 @@
      "monto": 76000
     }
    ]
-  }
+  },
+  "hilo": "D7"
  },
  {
   "id": "M1-124",
   "seccion": "D",
-  "texto": "mueve la renta de octubre al dia 3",
-  "confirmar": true,
+  "texto": "cuanto quedo esa gasolina del 12",
+  "confirmar": false,
   "pide": {
-   "tipo": "orden",
-   "conducta": "borrador",
-   "efectos": [
-    {
-     "op": "corregir-fecha",
-     "concepto": "Renta",
-     "mes": "2026-10",
-     "fecha": "2026-10-03"
-    }
-   ]
-  }
+   "tipo": "gasto",
+   "concepto": "Gasolina",
+   "desde": "2026-11-12",
+   "hasta": "2026-11-12"
+  },
+  "hilo": "D7"
  },
  {
   "id": "M1-125",
   "seccion": "D",
   "texto": "pon el cafe del martes pasado en comida fuera",
-  "confirmar": true,
+  "confirmar": false,
   "pide": {
    "tipo": "orden",
    "conducta": "pregunta:objetivo",
@@ -1592,36 +1566,26 @@
  {
   "id": "M1-134",
   "seccion": "D",
-  "texto": "delete the dental visit from July",
-  "confirmar": true,
+  "texto": "sigue la consulta dental en el libro",
+  "confirmar": false,
   "pide": {
-   "tipo": "orden",
-   "conducta": "borrador",
-   "efectos": [
-    {
-     "op": "archivar",
-     "concepto": "Consulta dental"
-    }
-   ]
+   "tipo": "existe",
+   "concepto": "Consulta dental"
   },
-  "idioma": "en"
+  "hilo": "D6"
  },
  {
   "id": "M1-135",
   "seccion": "D",
-  "texto": "cambia la fecha del reembolso al 15 de octubre",
-  "confirmar": true,
+  "texto": "el super express quedo en 460",
+  "confirmar": false,
   "pide": {
-   "tipo": "orden",
-   "conducta": "borrador",
-   "efectos": [
-    {
-     "op": "corregir-fecha",
-     "concepto": "Reembolso",
-     "fecha": "2026-10-15"
-    }
-   ]
-  }
+   "tipo": "gasto",
+   "concepto": "express",
+   "desde": "2026-11-08",
+   "hasta": "2026-11-08"
+  },
+  "hilo": "D8"
  },
  {
   "id": "M1-136",
@@ -1638,12 +1602,13 @@
      "monto": 46000
     }
    ]
-  }
+  },
+  "hilo": "D8"
  },
  {
   "id": "M1-137",
   "seccion": "D",
-  "hilo": "D4",
+  "hilo": "D8",
   "texto": "quita el envio a mi mama de noviembre",
   "confirmar": true,
   "pide": {
@@ -1682,7 +1647,8 @@
      "concepto": "Ropa"
     }
    ]
-  }
+  },
+  "hilo": "D5"
  },
  {
   "id": "M1-140",
@@ -1698,7 +1664,8 @@
      "concepto": "Ropa"
     }
    ]
-  }
+  },
+  "hilo": "D5"
  },
  {
   "id": "M1-141",
@@ -1861,7 +1828,8 @@
     }
    ]
   },
-  "idioma": "en"
+  "idioma": "en",
+  "hilo": "E4"
  },
  {
   "id": "M1-150",
@@ -1885,7 +1853,8 @@
      "monto": 30000
     }
    ]
-  }
+  },
+  "hilo": "E5"
  },
  {
   "id": "M1-151",
@@ -1939,7 +1908,8 @@
      "monto": 120000
     }
    ]
-  }
+  },
+  "hilo": "E6"
  },
  {
   "id": "M1-154",
@@ -2122,46 +2092,33 @@
  {
   "id": "M1-168",
   "seccion": "E",
-  "texto": "pay the minimum on the night card",
-  "confirmar": true,
+  "texto": "cuanto le queda a la visa guardia",
+  "confirmar": false,
   "pide": {
-   "tipo": "orden",
-   "conducta": "borrador",
-   "efectos": [
-    {
-     "op": "abono",
-     "tarjeta": "Visa Noche",
-     "monto": 12000
-    }
-   ]
+   "tipo": "tarjeta",
+   "tarjeta": "card-guardia"
   },
-  "idioma": "en"
+  "hilo": "E6"
  },
  {
   "id": "M1-169",
   "seccion": "E",
-  "texto": "cuanto debo ahora en la visa turno",
+  "texto": "cuanto debe ahora la visa turno",
   "pide": {
    "tipo": "tarjeta",
    "tarjeta": "card-turno"
-  }
+  },
+  "hilo": "E4"
  },
  {
   "id": "M1-170",
   "seccion": "E",
-  "texto": "abona 1,200 a la visa guardia",
-  "confirmar": true,
+  "texto": "despues de esos tres pagos, cuanto debe cada una",
+  "confirmar": false,
   "pide": {
-   "tipo": "orden",
-   "conducta": "borrador",
-   "efectos": [
-    {
-     "op": "abono",
-     "tarjeta": "Visa Guardia",
-     "monto": 120000
-    }
-   ]
-  }
+   "tipo": "tarjetas_cada"
+  },
+  "hilo": "E5"
  },
  {
   "id": "M1-171",
@@ -2307,7 +2264,7 @@
   "id": "M1-184",
   "seccion": "G",
   "texto": "cancela ese pago programado de la renta",
-  "confirmar": true,
+  "confirmar": false,
   "pide": {
    "tipo": "orden",
    "conducta": "pregunta:objetivo",
@@ -2317,7 +2274,7 @@
  {
   "id": "M1-185",
   "seccion": "G",
-  "texto": "pon el presupuesto de comida en 9000",
+  "texto": "pon el presupuesto de comida en 8500",
   "confirmar": true,
   "pide": {
    "tipo": "orden",

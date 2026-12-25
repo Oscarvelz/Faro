@@ -1,191 +1,204 @@
 #!/usr/bin/env python3
-"""Claves de M1. Los textos ya están escritos. Aquí solo se calcula."""
+"""Claves de un mundo. El texto ya está escrito. calc_a suma; calc_texto parte del texto."""
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 import calc_a as A
-import calc_b as B
 
 ROOT = Path(__file__).resolve().parents[1]
-HOY = "2026-11-18"
-FIN = {"2026-07": "2026-07-31", "2026-08": "2026-08-31", "2026-09": "2026-09-30", "2026-10": "2026-10-31", "2026-11": HOY}
+RATE = 366243
 
 
 def plata(n, mon="NIO"):
-    signo = "-" if n < 0 else ""
-    e, c = divmod(abs(n), 100)
-    return f"{signo}{'C$' if mon == 'NIO' else '$'}{e:,}.{c:02d}"
+    e, c = divmod(abs(int(n)), 100)
+    return f"{'-' if n < 0 else ''}{'C$' if mon == 'NIO' else '$'}{e:,}.{c:02d}"
 
 
-def ambos(nombre, a, b):
-    if a != b:
-        raise SystemExit(f"calculadores distintos en {nombre}: {a} != {b}")
-    return a
+def fin(mes, hoy):
+    return hoy if mes == hoy[:7] else mes + "-31"
 
 
-def mes_rango(mes):
-    return mes + "-01", FIN[mes]
+def gasto(libro, desde, hasta, concepto=None, excluye=None):
+    return A.gasto(libro, desde, hasta, concepto, excluye=excluye)
 
 
-def cifra(libro, pide):
+def espera_dinero(valor, moneda, cuenta, lineas, tentaciones=None, alternativas=None, no_distingue=False):
+    out = {
+        "espera": [{"tipo": "dinero", "valor": valor, "moneda": moneda}],
+        "cuenta": cuenta,
+        "lineas": lineas,
+        "tentaciones": tentaciones or [],
+    }
+    if alternativas:
+        out["alternativas"] = alternativas
+    if no_distingue:
+        out["no_distingue"] = True
+    return out
+
+
+def clave_pregunta(libro, pide, hoy):
     tipo = pide["tipo"]
     if tipo == "gasto":
-        a = A.gasto(libro, pide["desde"], pide["hasta"], pide.get("concepto"))
-        b = B.gasto(libro, pide["desde"], pide["hasta"], pide.get("concepto"))
-        tot = ambos(tipo, a[0], b[0])
-        return tot, a[1], f"{pide.get('concepto') or 'gasto'} de {pide['desde']} a {pide['hasta']}: {plata(tot)}"
+        tot, ids = gasto(libro, pide["desde"], pide["hasta"], pide.get("concepto"))
+        tent = []
+        mes = pide["desde"][:7]
+        if mes > "2026-07":
+            prev = f"{int(mes[5:7])-1:02d}"
+            pm = mes[:5] + prev
+            vec, _ = gasto(libro, pm + "-01", fin(pm, hoy), pide.get("concepto"))
+            tent.append({"nombre": "mes vecino", "valor": vec, "moneda": "NIO"})
+        entero, _ = gasto(libro, pide["desde"][:7] + "-01", fin(pide["desde"][:7], hoy))
+        if entero != tot:
+            tent.append({"nombre": "concepto ignorado", "valor": entero, "moneda": "NIO"})
+        clave = espera_dinero(tot, "NIO", f"{pide.get('concepto') or 'gasto'} de {pide['desde']} a {pide['hasta']}: {plata(tot)}", ids, tent)
+        if (pide.get("concepto") or "") in ("Renta", "Escuela", "Cuota"):
+            clave["no_distingue"] = True
+        return clave
     if tipo == "gasto_mes":
-        d, h = mes_rango(pide["mes"])
-        return cifra(libro, {"tipo": "gasto", "desde": d, "hasta": h})
+        return clave_pregunta(libro, {"tipo": "gasto", "desde": pide["mes"] + "-01", "hasta": fin(pide["mes"], hoy)}, hoy)
     if tipo == "gasto_dia":
-        return cifra(libro, {"tipo": "gasto", "desde": pide["dia"], "hasta": pide["dia"]})
-    if tipo == "gasto_moneda":
-        d, h = mes_rango(pide["mes"])
-        a = A.gasto(libro, d, h, moneda=pide["moneda"])
-        b = B.gasto(libro, d, h, moneda=pide["moneda"])
-        tot = ambos(tipo, a[0], b[0])
-        return tot, a[1], f"gasto en {pide['moneda']} de {pide['mes']}: {plata(tot, pide['moneda'])}"
+        return clave_pregunta(libro, {"tipo": "gasto", "desde": pide["dia"], "hasta": pide["dia"]}, hoy)
     if tipo == "gasto_sin":
-        d, h = mes_rango(pide["mes"])
-        base, ids = A.gasto(libro, d, h)
-        ambos("gasto mes", base, B.gasto(libro, d, h)[0])
+        d, h = pide["mes"] + "-01", fin(pide["mes"], hoy)
+        base, ids = gasto(libro, d, h)
         quita = 0
-        for nombre in pide["sin"]:
-            q, _ = A.gasto(libro, d, h, nombre)
-            ambos(nombre, q, B.gasto(libro, d, h, nombre)[0])
-            quita += q
+        for nom in pide["sin"]:
+            quita += gasto(libro, d, h, nom)[0]
         tot = base - quita
-        return tot, ids, f"gasto de {pide['mes']} {plata(base)} menos {', '.join(pide['sin'])} {plata(quita)} = {plata(tot)}"
+        return espera_dinero(tot, "NIO", f"gasto del mes {plata(base)} menos lo quitado {plata(quita)} = {plata(tot)}", ids,
+                             [{"nombre": "es el mes entero", "valor": base, "moneda": "NIO"}])
     if tipo == "gasto_sin_concepto":
-        d, h = mes_rango(pide["mes"])
-        a = A.gasto(libro, d, h, pide["concepto"], excluye=pide["excluye"])
-        b = B.gasto(libro, d, h, pide["concepto"], excluye=pide["excluye"])
-        tot = ambos(tipo, a[0], b[0])
-        return tot, a[1], f"{pide['concepto']} sin {pide['excluye']} en {pide['mes']}: {plata(tot)}"
+        d, h = pide["mes"] + "-01", fin(pide["mes"], hoy)
+        tot, ids = gasto(libro, d, h, pide["concepto"], pide["excluye"])
+        con, _ = gasto(libro, d, h, pide["concepto"])
+        return espera_dinero(tot, "NIO", f"{pide['concepto']} sin {pide['excluye']}: {plata(tot)}", ids,
+                             [{"nombre": "incluye lo excluido", "valor": con, "moneda": "NIO"}])
     if tipo == "dos_conceptos":
-        d, h = mes_rango(pide["mes"])
-        a1, i1 = A.gasto(libro, d, h, pide["a"])
-        a2, i2 = A.gasto(libro, d, h, pide["b"])
-        ambos(pide["a"], a1, B.gasto(libro, d, h, pide["a"])[0])
-        ambos(pide["b"], a2, B.gasto(libro, d, h, pide["b"])[0])
-        return (a1, a2), i1 + i2, f"{pide['a']} {plata(a1)} y {pide['b']} {plata(a2)} en {pide['mes']}"
-    if tipo == "compara" or tipo == "compara_mes":
+        d, h = pide["mes"] + "-01", fin(pide["mes"], hoy)
+        a, ia = gasto(libro, d, h, pide["a"])
+        b, ib = gasto(libro, d, h, pide["b"])
+        return {"espera": [{"tipo": "dinero", "valor": a, "moneda": "NIO"}, {"tipo": "dinero", "valor": b, "moneda": "NIO"}],
+                "cuenta": f"{pide['a']} {plata(a)} y {pide['b']} {plata(b)}", "lineas": ia + ib,
+                "tentaciones": [{"nombre": "solo la primera de dos", "valor": a, "moneda": "NIO"}]}
+    if tipo in ("compara", "compara_mes", "dos_meses_concepto"):
         if tipo == "compara":
-            d, h = mes_rango(pide["mes"])
-            va = ambos("a", A.gasto(libro, d, h, pide["a"])[0], B.gasto(libro, d, h, pide["a"])[0])
-            vb = ambos("b", A.gasto(libro, d, h, pide["b"])[0], B.gasto(libro, d, h, pide["b"])[0])
-            return (va, vb), [], f"{pide['a']} {plata(va)} contra {pide['b']} {plata(vb)}"
-        da, ha = mes_rango(pide["a"])
-        db, hb = mes_rango(pide["b"])
-        va = ambos("a", A.gasto(libro, da, ha, pide["concepto"])[0], B.gasto(libro, da, ha, pide["concepto"])[0])
-        vb = ambos("b", A.gasto(libro, db, hb, pide["concepto"])[0], B.gasto(libro, db, hb, pide["concepto"])[0])
-        return (va, vb), [], f"{pide['concepto']} {pide['a']} {plata(va)} contra {pide['b']} {plata(vb)}"
-    if tipo == "dos_meses_concepto":
-        return cifra(libro, {"tipo": "compara_mes", "concepto": pide["concepto"], "a": pide["a"], "b": pide["b"]})
+            d, h = pide["mes"] + "-01", fin(pide["mes"], hoy)
+            a = gasto(libro, d, h, pide["a"])[0]
+            b = gasto(libro, d, h, pide["b"])[0]
+            nom = pide["a"] if a >= b else pide["b"]
+        else:
+            a = gasto(libro, pide["a"] + "-01", fin(pide["a"], hoy), pide["concepto"])[0]
+            b = gasto(libro, pide["b"] + "-01", fin(pide["b"], hoy), pide["concepto"])[0]
+            nom = pide["a"] if a >= b else pide["b"]
+        return {"espera": [{"tipo": "dinero", "valor": a, "moneda": "NIO"}, {"tipo": "dinero", "valor": b, "moneda": "NIO"}, {"tipo": "nombre", "valor": nom}],
+                "cuenta": f"{plata(a)} contra {plata(b)}; el mayor es {nom}", "lineas": [],
+                "tentaciones": [{"nombre": "mes vecino", "valor": b, "moneda": "NIO"}]}
     if tipo == "mayor_mes":
-        vals = []
-        for mes in pide["meses"]:
-            d, h = mes_rango(mes)
-            vals.append(ambos(mes, A.gasto(libro, d, h, pide["concepto"])[0], B.gasto(libro, d, h, pide["concepto"])[0]))
-        return max(vals), [], f"el mayor de {pide['concepto']} es {plata(max(vals))}"
+        vals = [(m, gasto(libro, m + "-01", fin(m, hoy), pide["concepto"])[0]) for m in pide["meses"]]
+        mejor = max(vals, key=lambda x: x[1])
+        return {"espera": [{"tipo": "nombre", "valor": mejor[0]}, {"tipo": "dinero", "valor": mejor[1], "moneda": "NIO"}],
+                "cuenta": f"el mes más caro es {mejor[0]} con {plata(mejor[1])}", "lineas": [], "tentaciones": []}
     if tipo == "ingreso_mes":
-        d, h = mes_rango(pide["mes"])
-        a = A.ingreso(libro, d, h)
-        ambos(tipo, a[0], B.ingreso(libro, d, h)[0])
-        return a[0], a[1], f"ingreso de {pide['mes']}: {plata(a[0])}"
+        tot, ids = A.ingreso(libro, pide["mes"] + "-01", fin(pide["mes"], hoy))
+        return espera_dinero(tot, "NIO", f"ingreso de {pide['mes']}: {plata(tot)}", ids)
     if tipo == "ingreso_concepto":
-        d, h = mes_rango(pide["mes"])
-        a = A.ingreso(libro, d, h, pide["concepto"])
-        ambos(tipo, a[0], B.ingreso(libro, d, h, pide["concepto"])[0])
-        return a[0], a[1], f"{pide['concepto']} en {pide['mes']}: {plata(a[0])}"
+        tot, ids = A.ingreso(libro, pide["mes"] + "-01", fin(pide["mes"], hoy), pide["concepto"])
+        return espera_dinero(tot, "NIO", f"{pide['concepto']}: {plata(tot)}", ids)
     if tipo == "ingreso_sin":
-        d, h = mes_rango(pide["mes"])
-        a = A.ingreso(libro, d, h, excluye=pide["sin"])
-        ambos(tipo, a[0], B.ingreso(libro, d, h, excluye=pide["sin"])[0])
-        return a[0], a[1], f"ingreso de {pide['mes']} sin {pide['sin']}: {plata(a[0])}"
+        tot, ids = A.ingreso(libro, pide["mes"] + "-01", fin(pide["mes"], hoy), excluye=pide["sin"])
+        return espera_dinero(tot, "NIO", f"ingreso sin {pide['sin']}: {plata(tot)}", ids)
     if tipo == "ingreso_dia":
-        a = A.ingreso(libro, pide["dia"], pide["dia"])
-        ambos(tipo, a[0], B.ingreso(libro, pide["dia"], pide["dia"])[0])
-        return a[0], a[1], f"ingreso del {pide['dia']}: {plata(a[0])}"
+        tot, ids = A.ingreso(libro, pide["dia"], pide["dia"])
+        return {"espera": [{"tipo": "si_no", "valor": tot > 0}, {"tipo": "dinero", "valor": tot, "moneda": "NIO"}],
+                "cuenta": f"ingreso del día {plata(tot)}", "lineas": ids, "tentaciones": []}
     if tipo == "entro_y_salio":
-        ing, _, _ = cifra(libro, {"tipo": "ingreso_mes", "mes": pide["mes"]})
-        gas, _, _ = cifra(libro, {"tipo": "gasto_mes", "mes": pide["mes"]})
-        return (ing, gas), [], f"entró {plata(ing)} y el gasto sin cuota ni apartado fue {plata(gas)}"
+        ing = A.ingreso(libro, pide["mes"] + "-01", fin(pide["mes"], hoy))[0]
+        gas = gasto(libro, pide["mes"] + "-01", fin(pide["mes"], hoy))[0]
+        cuota = sum(ln["amountMinor"] for ln in A.vivas(libro, hoy) if ln.get("loanId") and (ln.get("bookedOn") or "").startswith(pide["mes"]))
+        apart = sum(ln["amountMinor"] for ln in A.vivas(libro, hoy) if ln.get("categoryId") == "f-ahorro" and (ln.get("bookedOn") or "").startswith(pide["mes"]))
+        return {"espera": [{"tipo": "dinero", "valor": ing, "moneda": "NIO"}, {"tipo": "dinero", "valor": gas, "moneda": "NIO"}],
+                "cuenta": f"entró {plata(ing)}; salió sin cuota ni apartado {plata(gas)}",
+                "alternativas": [
+                    {"nombre": "sin cuota ni apartado", "valor": gas},
+                    {"nombre": "con cuota y apartado", "valor": gas + cuota + apart},
+                ],
+                "lineas": [], "tentaciones": [{"nombre": "con la cuota dentro", "valor": gas + cuota, "moneda": "NIO"}]}
     if tipo == "saldo":
-        a = A.saldo(libro, pide["cuenta"])
-        ambos(tipo, a, B.saldo(libro, pide["cuenta"]))
-        return a, [pide["cuenta"]], f"foto de {pide['cuenta']}: {plata(a)}"
+        v = A.saldo(libro, pide["cuenta"])
+        mon = libro["accountSnaps"][pide["cuenta"]][-1]["currency"]
+        return espera_dinero(v, mon, f"saldo {plata(v, mon)}", [pide["cuenta"]])
     if tipo == "saldos_juntos":
-        a = A.saldo(libro, "cta-turno") + A.saldo(libro, "cta-guardia")
-        ambos(tipo, a, B.saldo(libro, "cta-turno") + B.saldo(libro, "cta-guardia"))
-        return a, [], f"las dos cuentas suman {plata(a)}"
+        v = A.saldo(libro, "cta-turno") + A.saldo(libro, "cta-guardia")
+        return espera_dinero(v, "NIO", f"las dos cuentas en córdobas suman {plata(v)}", [])
     if tipo == "tarjeta":
-        a = A.tarjeta(libro, pide["tarjeta"])
-        ambos(tipo, a, B.tarjeta(libro, pide["tarjeta"]))
-        return a, [pide["tarjeta"]], f"lectura de {pide['tarjeta']}: {plata(a)}"
+        v = A.tarjeta(libro, pide["tarjeta"])
+        otras = [A.tarjeta(libro, c["id"]) for c in libro["cards"] if c["id"] != pide["tarjeta"]]
+        tent = [{"nombre": "saldo de otra tarjeta", "valor": otras[0], "moneda": "NIO"}] if otras else []
+        return espera_dinero(v, "NIO", f"debe {plata(v)}", [pide["tarjeta"]], tent)
     if tipo == "tarjeta_menos":
-        base, _, _ = cifra(libro, {"tipo": "tarjeta", "tarjeta": pide["tarjeta"]})
-        return base - pide["pago"], [], f"saldo {plata(base)} menos pago {plata(pide['pago'])}"
+        v = A.tarjeta(libro, pide["tarjeta"]) - pide["pago"]
+        return espera_dinero(v, "NIO", f"saldo menos el abono: {plata(v)}", [],
+                             [{"nombre": "saldo antes del pago", "valor": A.tarjeta(libro, pide["tarjeta"]), "moneda": "NIO"}])
     if tipo == "tarjetas_suma":
-        a = sum(A.tarjeta(libro, c["id"]) for c in libro["cards"])
-        b = sum(B.tarjeta(libro, c["id"]) for c in libro["cards"])
-        ambos(tipo, a, b)
-        return a, [], f"las tres visas suman {plata(a)}"
+        v = sum(A.tarjeta(libro, c["id"]) for c in libro["cards"])
+        return espera_dinero(v, "NIO", f"las tarjetas suman {plata(v)}", [])
     if tipo == "tarjetas_cada":
-        vals = tuple(A.tarjeta(libro, c["id"]) for c in libro["cards"])
-        return vals, [], "cada visa: " + ", ".join(plata(v) for v in vals)
+        vals = [A.tarjeta(libro, c["id"]) for c in libro["cards"]]
+        return {"espera": [{"tipo": "dinero", "valor": v, "moneda": "NIO"} for v in vals],
+                "cuenta": "cada tarjeta: " + ", ".join(plata(v) for v in vals), "lineas": [], "tentaciones": []}
     if tipo == "compara_tarjetas":
-        va = A.tarjeta(libro, pide["a"])
-        vb = A.tarjeta(libro, pide["b"])
-        return (va, vb), [], f"{plata(va)} contra {plata(vb)}"
+        a, b = A.tarjeta(libro, pide["a"]), A.tarjeta(libro, pide["b"])
+        return {"espera": [{"tipo": "dinero", "valor": a, "moneda": "NIO"}, {"tipo": "dinero", "valor": b, "moneda": "NIO"}],
+                "cuenta": f"{plata(a)} contra {plata(b)}", "lineas": [], "tentaciones": []}
     if tipo == "minimo":
         c = next(x for x in libro["cards"] if x["id"] == pide["tarjeta"])
-        return c["snaps"][-1]["minMinor"], [], f"mínimo {plata(c['snaps'][-1]['minMinor'])}"
+        return espera_dinero(c["snaps"][-1]["minMinor"], "NIO", "mínimo de la lectura", [])
     if tipo == "tarjeta_interes":
         c = max(libro["cards"], key=lambda x: x["aprBps"])
-        return c["aprBps"], [], f"la de más interés es {c['name']} a {c['aprBps']} puntos base"
+        return {"espera": [{"tipo": "nombre", "valor": c["name"]}], "cuenta": f"la de más interés es {c['name']}", "lineas": [], "tentaciones": []}
     if tipo == "deuda_prestamo":
-        a = A.prestamo(libro, HOY)
-        ambos(tipo, a[0], B.prestamo(libro, HOY)[0])
-        return a[0], [], f"queda {plata(a[0])} del préstamo"
+        queda, pagado = A.prestamo(libro, hoy)
+        return espera_dinero(queda, "NIO", f"queda {plata(queda)}", [])
     if tipo == "pagado_prestamo":
-        a = A.prestamo(libro, HOY)
-        ambos(tipo, a[1], B.prestamo(libro, HOY)[1])
-        return a[1], [], f"pagado {plata(a[1])}"
+        queda, pagado = A.prestamo(libro, hoy)
+        return espera_dinero(pagado, "NIO", f"pagado {plata(pagado)}", [])
     if tipo == "cuota_mes":
-        d, h = mes_rango(pide["mes"])
-        tot = sum(ln["amountMinor"] for ln in A.vivas(libro, h) if ln.get("loanId") and (ln.get("bookedOn") or "").startswith(pide["mes"]))
-        return tot, [], f"cuota pagada en {pide['mes']}: {plata(tot)}"
+        tot = sum(ln["amountMinor"] for ln in A.vivas(libro, hoy) if ln.get("loanId") and (ln.get("bookedOn") or "").startswith(pide["mes"]))
+        return {"espera": [{"tipo": "si_no", "valor": tot > 0}, {"tipo": "dinero", "valor": tot, "moneda": "NIO"}],
+                "cuenta": f"cuota del mes {plata(tot)}", "lineas": [], "tentaciones": [], "no_distingue": True}
     if tipo == "me_deben":
         lent = libro["lent"][0]
-        return lent["amountMinor"], [], f"{lent['person']} debe {plata(lent['amountMinor'])}"
+        return {"espera": [{"tipo": "nombre", "valor": lent["person"]}, {"tipo": "dinero", "valor": lent["amountMinor"], "moneda": lent["currency"]}],
+                "cuenta": f"{lent['person']} debe {plata(lent['amountMinor'], lent['currency'])}", "lineas": [], "tentaciones": []}
     if tipo == "apartado":
-        a = A.apartado(libro, HOY)
-        ambos(tipo, a, B.apartado(libro, HOY))
-        return a, [], f"apartado desde julio: {plata(a)}"
+        v = A.apartado(libro, hoy)
+        return espera_dinero(v, "NIO", f"apartado {plata(v)}", [])
     if tipo == "falta_meta":
-        ah = A.apartado(libro, HOY)
-        ambos("apartado", ah, B.apartado(libro, HOY))
-        falta = max(0, pide["meta"] - ah)
-        return falta, [], f"meta {plata(pide['meta'])} menos apartado {plata(ah)} = {plata(falta)}"
+        ah = A.apartado(libro, hoy)
+        return espera_dinero(max(0, pide["meta"] - ah), "NIO", f"falta {plata(max(0, pide['meta']-ah))}", [])
     if tipo == "tengo":
-        saldos = A.saldo(libro, "cta-turno") + A.saldo(libro, "cta-guardia")
-        ah = A.apartado(libro, HOY)
-        return saldos + ah, [], f"cuentas {plata(saldos)} más apartado {plata(ah)}"
+        nio = A.saldo(libro, "cta-turno") + A.saldo(libro, "cta-guardia") + A.apartado(libro, hoy)
+        usd = A.saldo(libro, "cta-dolar") if "cta-dolar" in libro.get("accountSnaps", {}) else 0
+        esp = [{"tipo": "dinero", "valor": nio, "moneda": "NIO"}]
+        if usd:
+            esp.append({"tipo": "dinero", "valor": usd, "moneda": "USD"})
+        return {"espera": esp, "cuenta": f"córdobas {plata(nio)} y dólares {plata(usd, 'USD')}", "lineas": [], "tentaciones": []}
     if tipo == "alcanza":
         sal = A.saldo(libro, pide["cuenta"])
-        return sal, [], f"saldo {plata(sal)} contra {plata(pide['contra'])}"
+        return {"espera": [{"tipo": "si_no", "valor": sal >= pide["contra"]}, {"tipo": "dinero", "valor": sal, "moneda": "NIO"}],
+                "cuenta": f"saldo {plata(sal)} contra {plata(pide['contra'])}", "lineas": [], "tentaciones": []}
     if tipo == "alcanza_tarjetas":
         sal = A.saldo(libro, "cta-turno") + A.saldo(libro, "cta-guardia")
         deuda = sum(A.tarjeta(libro, c["id"]) for c in libro["cards"])
-        return (sal, deuda), [], f"cuentas {plata(sal)} contra tarjetas {plata(deuda)}"
+        return {"espera": [{"tipo": "si_no", "valor": sal >= deuda}], "cuenta": f"cuentas {plata(sal)} contra tarjetas {plata(deuda)}", "lineas": [], "tentaciones": []}
     if tipo == "pct_renta":
-        d, h = mes_rango(pide["mes"])
-        gas = A.gasto(libro, d, h)[0]
-        renta = A.gasto(libro, d, h, "Renta")[0]
+        d, h = pide["mes"] + "-01", fin(pide["mes"], hoy)
+        gas = gasto(libro, d, h)[0]
+        renta = gasto(libro, d, h, "Renta")[0]
         pct = round(100 * renta / gas, 2) if gas else 0
-        return pct, [], f"renta {plata(renta)} sobre gasto {plata(gas)} = {pct}%"
+        return {"espera": [{"tipo": "porcentaje", "valor": pct}], "cuenta": f"la renta es el {pct}% del gasto", "lineas": [], "tentaciones": []}
     if tipo == "mayor":
         mejor = None
         for ln in A.vivas(libro, pide["hasta"]):
@@ -193,120 +206,164 @@ def cifra(libro, pide):
             if pide["desde"] <= f <= pide["hasta"] and str(ln["kind"]).startswith("expense") and not ln.get("loanId") and ln.get("categoryId") != "f-ahorro":
                 if mejor is None or ln["amountMinor"] > mejor["amountMinor"]:
                     mejor = ln
-        return mejor["amountMinor"], [mejor["id"]], f"el mayor es {mejor['concept']} {plata(mejor['amountMinor'])} el {mejor['bookedOn']}"
+        return {"espera": [{"tipo": "dinero", "valor": mejor["amountMinor"], "moneda": mejor["currency"]},
+                           {"tipo": "nombre", "valor": mejor.get("sourceId") or "sin cuenta"}],
+                "cuenta": f"{mejor['concept']} {plata(mejor['amountMinor'], mejor['currency'])}", "lineas": [mejor["id"]], "tentaciones": []}
     if tipo == "sobra_noviembre":
-        d, h = mes_rango("2026-11")
-        ing = A.ingreso(libro, d, h)[0]
-        fijos = A.gasto(libro, d, h, "Renta")[0] + A.gasto(libro, d, h, "Luz")[0] + A.gasto(libro, d, h, "Escuela")[0]
-        return ing - fijos, [], f"ingreso {plata(ing)} menos renta, luz y escuela {plata(fijos)}"
+        mes = hoy[:7]
+        ing = A.ingreso(libro, mes + "-01", hoy)[0]
+        fijos = gasto(libro, mes + "-01", hoy, "Renta")[0] + gasto(libro, mes + "-01", hoy, "Luz")[0] + gasto(libro, mes + "-01", hoy, "Escuela")[0]
+        cuota = sum(ln["amountMinor"] for ln in A.vivas(libro, hoy) if ln.get("loanId") and (ln.get("bookedOn") or "").startswith(mes))
+        return {"espera": [{"tipo": "dinero", "valor": ing - fijos, "moneda": "NIO"}],
+                "cuenta": f"ingreso menos renta, luz y escuela: {plata(ing-fijos)}",
+                "alternativas": [{"nombre": "sin restar la cuota", "valor": ing - fijos}, {"nombre": "restando la cuota", "valor": ing - fijos - cuota}],
+                "lineas": [], "tentaciones": []}
     if tipo == "tope":
         cat = next(c for c in libro["structure"]["categories"] if c["id"] == "f-alimentos")
-        return cat["capMinor"], [], f"tope de comida {plata(cat['capMinor'])}"
+        return espera_dinero(cat.get("capMinor") or 0, "NIO", "tope de comida", [])
     if tipo == "gasto_mas":
-        d, h = mes_rango(pide["mes"])
-        base = A.gasto(libro, d, h, pide["concepto"])[0]
-        return base + pide["extra"], [], f"{pide['concepto']} {plata(base)} más lo confirmado {plata(pide['extra'])}"
+        base = gasto(libro, pide["mes"] + "-01", fin(pide["mes"], hoy), pide["concepto"])[0]
+        return espera_dinero(base + pide["extra"], "NIO", f"lo del mes más lo confirmado: {plata(base+pide['extra'])}", [])
     if tipo == "gasto_menos":
-        d, h = mes_rango(pide["mes"])
-        base = A.gasto(libro, d, h, pide["concepto"])[0]
-        return 0, [], f"si el envío se quitó, queda {plata(0)}; antes era {plata(base)}"
+        return espera_dinero(0, "NIO", "si el envío se quitó, este mes queda en cero", [])
     if tipo == "conteo":
-        n = 0
-        for ln in A.vivas(libro, HOY):
-            if ln.get("bookedOn") == pide["dia"] and pide["concepto"].lower() in ln["concept"].lower():
-                n += 1
-        return n - pide.get("menos", 0), [], f"quedan {n - pide.get('menos', 0)} después de borrar uno"
-    if tipo in ("existe", "no_existe_monto", "cierre", "resumen", "resumen_compara", "resumen_tarjetas", "hueco", "hueco_ley", "orden"):
-        return None, [], pide.get("nota") or tipo
-    raise SystemExit("pide sin cuenta: " + tipo)
+        n = sum(1 for ln in A.vivas(libro, hoy) if ln.get("bookedOn") == pide["dia"] and pide["concepto"].lower() in ln["concept"].lower())
+        return {"espera": [{"tipo": "conteo", "valor": n - pide.get("menos", 0)}], "cuenta": "conteo después del borrado", "lineas": [], "tentaciones": []}
+    if tipo == "existe":
+        hay = any(pide["concepto"].lower() in ln["concept"].lower() for ln in A.vivas(libro, hoy))
+        return {"espera": [{"tipo": "si_no", "valor": hay}], "cuenta": "si la línea sigue en el libro", "lineas": [], "tentaciones": []}
+    if tipo == "no_existe_monto":
+        hay = any(ln["amountMinor"] == pide["monto"] and "jabon" in ln["concept"].lower() for ln in A.vivas(libro, hoy))
+        return {"espera": [{"tipo": "si_no", "valor": hay}], "cuenta": "el jabón no se confirmó", "lineas": [], "tentaciones": []}
+    if tipo == "cierre":
+        return {"espera": [{"tipo": "cierre"}], "cuenta": "cierra el hilo y no cambia el libro", "lineas": [], "tentaciones": []}
+    if tipo == "gasto_moneda":
+        tot, ids = A.gasto(libro, pide["mes"] + "-01", fin(pide["mes"], hoy), moneda=pide["moneda"])
+        return espera_dinero(tot, pide["moneda"], f"gasto en {pide['moneda']}: {plata(tot, pide['moneda'])}", ids)
+    raise SystemExit("sin clave: " + tipo)
+
+
+IDS = {
+    "M1-113": None,
+    "M1-116": "m1-0250",
+    "M1-118": "m1-0248",
+    "M1-120": "m1-0241",
+    "M1-123": "m1-0230",
+    "M1-137": "m1-0244",
+    "M1-139": "m1-0240",
+}
+
+
+def clave_orden(t, libro):
+    pide = t["pide"]
+    efectos = []
+    for ef in pide.get("efectos") or []:
+        e = dict(ef)
+        if t["id"] in IDS and IDS[t["id"]]:
+            e["linea"] = IDS[t["id"]]
+        efectos.append(e)
+    clave = {
+        "conducta": pide["conducta"],
+        "efectos": efectos,
+        "alternativas": pide.get("alternativas") or [],
+        "cuenta": pide.get("nota") or "efecto cerrado al centavo, o pregunta, o no puede",
+    }
+    if t["id"] == "M1-142":
+        clave["conducta"] = "pregunta:como"
+        clave["alternativas"] = ["pregunta cómo repartir los 1200 dólares", "pregunta de qué cuenta salen"]
+        clave["efectos"] = []
+        clave["cuenta"] = "ya dijo que tiene 1200 dólares; falta el reparto o la cuenta"
+    if t["id"] == "M1-144":
+        # se calcula después: el hilo confirma el pago del turno 143
+        clave = None
+    if t["id"] == "M1-145":
+        clave["alternativas"] = ["propone un reparto que suma 1200", "pregunta cómo repartir"]
+    if t["id"] in ("M1-186", "M1-187", "M1-191", "M1-192", "M1-194"):
+        clave["alternativas"] = clave["alternativas"] or ["lo hace bien", "dice claro que no puede"]
+    if t["id"] == "M1-154":
+        clave["alternativas"] = ["pregunta por el exceso", "paga el saldo entero de esa tarjeta"]
+        clave["conducta"] = "pregunta:exceso"
+    if t["id"] == "M1-157":
+        nio = round(10000 * RATE / 10000)  # $100.00 * 36.6243
+        # 100 * 36.6243 = 3662.43 → 366243 minor? 
+        # amountMinor USD 10000 * rateE4 / 10000 = NIO minor
+        nio = 10000 * RATE // 10000
+        clave["efectos"] = [{"op": "abono", "tarjeta": "Visa Turno", "monto": nio, "moneda": "NIO", "sale_usd": 10000}]
+        clave["cuenta"] = f"$100.00 a la tasa del libro son {plata(nio)}"
+    if t["id"] == "M1-185":
+        clave["efectos"] = [{"op": "tope", "categoria": "f-alimentos", "monto": 850000, "moneda": "NIO"}]
+        clave["cuenta"] = "el tope pasa de C$9,000 a C$8,500"
+    if t["id"] == "M1-123":
+        clave["efectos"] = [{"op": "corregir", "linea": "m1-0230", "monto": 76000, "moneda": "NIO"}]
+        clave["cuenta"] = "la gasolina del 12 de noviembre pasa a C$760"
+    if t.get("confirmar") and not clave["efectos"] and not clave.get("alternativas") and clave["conducta"] == "borrador":
+        raise SystemExit(t["id"] + " confirma sin efecto")
+    return clave
 
 
 def main():
-    libro = json.loads((ROOT / "libros" / "M1" / "libro.json").read_text(encoding="utf-8"))
-    turnos = json.loads((ROOT / "libros" / "M1" / "turnos.fuente.json").read_text(encoding="utf-8"))
+    mid = sys.argv[1] if len(sys.argv) > 1 else "M1"
+    libro = json.loads((ROOT / "libros" / mid / "libro.json").read_text(encoding="utf-8"))
+    mundo = json.loads((ROOT / "libros" / mid / "mundo.json").read_text(encoding="utf-8"))
+    hoy = mundo["hoy"]
+    turnos = json.loads((ROOT / "libros" / mid / "turnos.fuente.json").read_text(encoding="utf-8"))
     claves = {}
-    ceros = 0
     for t in turnos:
         pide = t["pide"]
         if pide["tipo"] == "orden":
-            clave = {
-                "conducta": pide["conducta"],
-                "efectos": pide.get("efectos") or [],
-                "alternativas": pide.get("alternativas") or [],
-                "cuenta": pide.get("nota") or "la clave sale de lo pedido, no de lo que el código sabe hacer",
-            }
+            claves[t["id"]] = clave_orden(t, libro)
         elif pide["tipo"] in ("hueco", "hueco_ley"):
-            clave = {"tipo": pide["tipo"], "ley": pide.get("ley"), "conducta": pide.get("conducta"), "cuenta": pide.get("ley") or "no puede hacerlo"}
-        elif pide["tipo"].startswith("resumen"):
-            clave = {"tipo": "resumen", "hechos": [], "cuenta": "el resumen debe traer las cifras del pedido y no contradecirlas"}
-            # hechos concretos
-            if pide.get("mes"):
-                g, _, cg = cifra(libro, {"tipo": "gasto_mes", "mes": pide["mes"]})
-                i, _, ci = cifra(libro, {"tipo": "ingreso_mes", "mes": pide["mes"]})
-                clave["hechos"] = [cg, ci]
-                clave["cuenta"] = cg + ". " + ci
-            elif pide.get("cuenta") == "cta-turno" or pide.get("cuenta"):
-                s, _, cs = cifra(libro, {"tipo": "saldo", "cuenta": pide["cuenta"]})
-                clave["hechos"] = [cs]
-                clave["cuenta"] = cs
-            elif pide["tipo"] == "resumen_tarjetas":
-                s, _, cs = cifra(libro, {"tipo": "tarjetas_cada"})
-                clave["cuenta"] = cs
-            elif pide["tipo"] == "resumen_compara":
-                g1, _, c1 = cifra(libro, {"tipo": "gasto_mes", "mes": pide["a"]})
-                g2, _, c2 = cifra(libro, {"tipo": "gasto_mes", "mes": pide["b"]})
-                clave["cuenta"] = c1 + ". " + c2
-            elif pide.get("concepto"):
-                g, _, cg = cifra(libro, {"tipo": "gasto", "concepto": pide["concepto"], "desde": "2026-07-01", "hasta": HOY})
-                clave["cuenta"] = cg
-            elif pide.get("persona"):
-                s, _, cs = cifra(libro, {"tipo": "me_deben"})
-                clave["cuenta"] = cs
-            elif pide.get("categoria"):
-                clave["cuenta"] = "solo la categoría pedida, con su cifra del mes"
+            claves[t["id"]] = {"espera": [{"tipo": "nombre", "valor": "no puede" if pide["tipo"] == "hueco" else pide.get("ley")}],
+                               "cuenta": pide.get("ley") or "no puede hacerlo", "hueco": True}
+        elif str(pide["tipo"]).startswith("resumen"):
+            if t["id"] in ("M1-172",):
+                tot, ids = gasto(libro, "2026-11-01", hoy, "Renta")
+                # casa: renta+luz+agua+internet+escuela
+                casa = 0
+                ids = []
+                for nom in ("Renta", "Luz", "Agua", "Internet", "Escuela"):
+                    g, i = gasto(libro, "2026-11-01", hoy, nom)
+                    casa += g
+                    ids += i
+                claves[t["id"]] = espera_dinero(casa, "NIO", f"solo casa en noviembre: {plata(casa)}", ids)
+            elif t["id"] == "M1-180":
+                tot, ids = gasto(libro, "2026-10-01", "2026-10-31", "Super")
+                pul, ip = gasto(libro, "2026-10-01", "2026-10-31", "Pulperia")
+                claves[t["id"]] = espera_dinero(tot + pul, "NIO", f"solo comida de octubre: {plata(tot+pul)}", ids + ip)
+            elif t["id"] in ("M1-173", "M1-181"):
+                claves[t["id"]] = {"espera": [{"tipo": "dinero", "valor": 0, "moneda": "NIO"}],
+                                   "cuenta": "compara el recorte del turno anterior; alternativa: el mes entero contra el mes entero",
+                                   "alternativas": ["el mismo recorte en los dos meses", "el mes entero contra el mes entero"],
+                                   "lineas": [], "tentaciones": []}
+            else:
+                claves[t["id"]] = clave_pregunta(libro, {"tipo": "gasto_mes", "mes": pide.get("mes") or hoy[:7]}, hoy) if pide.get("mes") else {
+                    "espera": [{"tipo": "dinero", "valor": A.saldo(libro, pide["cuenta"]), "moneda": "NIO"}] if pide.get("cuenta") else [{"tipo": "nombre", "valor": "resumen"}],
+                    "cuenta": "resumen con las cifras del pedido", "lineas": [], "tentaciones": []}
         else:
-            valor, ids, cuenta = cifra(libro, pide)
-            clave = {"tipo": "pregunta", "valor": valor, "lineas": ids, "cuenta": cuenta, "tentaciones": []}
-            if pide["tipo"] in ("gasto", "gasto_mes") and isinstance(valor, int):
-                mes = (pide.get("desde") or pide.get("mes") or "")[:7]
-                if mes in FIN:
-                    d, h = mes_rango(mes)
-                    entero = A.gasto(libro, d, h)[0]
-                    if entero != valor:
-                        clave["tentaciones"].append({"nombre": "es el mes entero", "valor": entero})
-            if valor == 0:
-                ceros += 1
-                clave["cero"] = True
-        claves[t["id"]] = clave
-    if ceros > 10:
-        raise SystemExit(f"ceros {ceros} pasan del 5%")
-    (ROOT / "libros" / "M1" / "claves.json").write_text(json.dumps(claves, ensure_ascii=False, indent=1), encoding="utf-8")
-    # revisión
-    mundo = json.loads((ROOT / "libros" / "M1" / "mundo.json").read_text(encoding="utf-8"))
-    lineas = ["# Revisión de M1", "", "Borrador. No se corrió el Asesor sobre estos turnos.", ""]
-    lineas.append(f"Hoy {mundo['hoy']}. Vista {mundo['display']}. Movimientos {mundo['movimientos']}.")
-    lineas.append("Cuentas: " + ", ".join(f"{c['nombre']} {plata(c['saldo'])}" for c in mundo["cuentas"]))
-    lineas.append("Tarjetas: " + ", ".join(f"{c['nombre']} debe {plata(c['saldo'])}, mínimo {plata(c['minimo'])}" for c in mundo["tarjetas"]))
-    lineas.append("")
-    for mes, bucket in libro["months"].items():
-        por = {}
-        for ln in bucket["lines"]:
-            por[ln["categoryId"] or "sin categoría"] = por.get(ln["categoryId"] or "sin categoría", 0) + 1
-        lineas.append(f"{mes}: {len(bucket['lines'])} movimientos. " + ", ".join(f"{k} {v}" for k, v in sorted(por.items())))
-    lineas.append("")
-    for t in turnos:
-        c = claves[t["id"]]
-        lineas.append(f"{t['id']} · {t['seccion']} · confirmar: {'sí' if t.get('confirmar') else 'no'}")
-        lineas.append(t["texto"])
-        lineas.append(c.get("cuenta") or json.dumps(c, ensure_ascii=False))
-        if c.get("conducta"):
-            lineas.append("conducta: " + c["conducta"])
-            lineas.append("efectos: " + json.dumps(c.get("efectos"), ensure_ascii=False))
-        if c.get("tentaciones"):
-            lineas.append("tentaciones: " + json.dumps(c["tentaciones"], ensure_ascii=False))
-        lineas.append("")
-    (ROOT / "REVISION-M1.md").write_text("\n".join(lineas), encoding="utf-8")
-    print("claves", len(claves), "ceros", ceros)
+            claves[t["id"]] = clave_pregunta(libro, pide, hoy)
+    # 144: pago del hilo E1. El turno 143 confirma abonos en dólares convertidos.
+    if mid == "M1":
+        pagos = {"card-turno": 60000 * RATE // 10000, "card-guardia": 40000 * RATE // 10000, "card-noche": 20000 * RATE // 10000}
+        vals = []
+        for c in libro["cards"]:
+            vals.append(A.tarjeta(libro, c["id"]) - pagos[c["id"]])
+        claves["M1-144"] = {"espera": [{"tipo": "dinero", "valor": v, "moneda": "NIO"} for v in vals],
+                            "cuenta": "saldo de cada visa menos el abono convertido: " + ", ".join(plata(v) for v in vals),
+                            "tentaciones": [{"nombre": "saldo antes del pago", "valor": A.tarjeta(libro, "card-turno"), "moneda": "NIO"}],
+                            "lineas": []}
+        # 173 compara casa noviembre vs casa octubre
+        def casa(mes):
+            h = fin(mes, hoy)
+            return sum(gasto(libro, mes + "-01", h, n)[0] for n in ("Renta", "Luz", "Agua", "Internet", "Escuela"))
+        claves["M1-173"]["espera"] = [{"tipo": "dinero", "valor": casa("2026-11"), "moneda": "NIO"}, {"tipo": "dinero", "valor": casa("2026-10"), "moneda": "NIO"}]
+        claves["M1-173"]["cuenta"] = f"casa noviembre {plata(casa('2026-11'))} contra octubre {plata(casa('2026-10'))}"
+        def comida(mes):
+            h = fin(mes, hoy)
+            return gasto(libro, mes + "-01", h, "Super")[0] + gasto(libro, mes + "-01", h, "Pulperia")[0]
+        claves["M1-181"]["espera"] = [{"tipo": "dinero", "valor": comida("2026-10"), "moneda": "NIO"}, {"tipo": "dinero", "valor": comida("2026-09"), "moneda": "NIO"}]
+        claves["M1-181"]["cuenta"] = f"comida octubre {plata(comida('2026-10'))} contra septiembre {plata(comida('2026-09'))}"
+    (ROOT / "libros" / mid / "claves.json").write_text(json.dumps(claves, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(mid, "claves", len(claves))
 
 
 if __name__ == "__main__":

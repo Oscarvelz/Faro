@@ -1,16 +1,13 @@
-# Pronóstico de M1
+# Pronóstico
 
-No se corrió ningún turno de M1. Filas que espero bien o hechas, de las 200:
+No se corrió ningún libro contado.
 
-| Sección | Turnos | Espero |
-|---|---:|---:|
-| A | 45 | 16 |
-| B | 45 | 14 |
-| C | 25 | 12 |
-| D | 25 | 8 |
-| E | 30 | 6 |
-| F | 12 | 3 |
-| G | 13 | 4 |
-| H | 5 | 3 |
+M1: las preguntas de un concepto y un mes pueden salir; el hilo del ensayo ya sigue el mes pasado; el pago de las tres visas sigue frágil. Espero cerca de un tercio de las preguntas bien y pocas órdenes de tarjeta hechas del todo.
 
-El gasto de un concepto con periodo dicho puede salir. El hilo del ensayo ya siguió el mes pasado, así que B puede ir mejor que en el borrador anterior. El reparto de las tres visas sigue siendo lo más frágil. H pide cosas que el libro no cierra o que el Asesor no puede hacer.
+M2 y M5: la vista en dólares y la otra moneda van a torcer más cifras.
+
+M3 y M4: se parecen a M1 en moneda, con menos historia de préstamo.
+
+M6: nombrar una tarjeta que no existe debería terminar en un no claro. Si inventa la tarjeta, es falso.
+
+Por sección, en cada mundo, espero mejor resultado en A y B que en E. H debería decir que no puede o quedar en hueco.

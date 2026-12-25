@@ -4,20 +4,14 @@
   "texto": "¿Cuánto gasté este mes?",
   "via": "cascada",
   "kind": "answer",
-  "visible": "En este mes gastaste C$22,848.09 (34 gastos). Aparte, las cuotas de préstamo del periodo suman C$1,200: son pago de deuda, no gasto, y no entran en esa cifra.",
+  "visible": "En este mes gastaste C$25,529.59 (34 gastos). Aparte, las cuotas de préstamo del periodo suman C$1,200: son pago de deuda, no gasto, y no entran en esa cifra.",
+  "eco": null,
+  "pregunta": null,
   "filas": [],
+  "oferta": null,
   "oidoGrande": false,
   "diff": {
-   "months": false,
-   "cards": false,
-   "loans": false,
-   "lent": false,
-   "snaps": false,
-   "structure": false,
-   "settings": false,
-   "audit": false,
-   "askRecord": false,
-   "askPatterns": false
+   "cambios": []
   }
  },
  {
@@ -25,20 +19,14 @@
   "texto": "¿Y el mes pasado?",
   "via": "seguimiento",
   "kind": "answer",
-  "visible": "Siguiendo tu pregunta — en el mes pasado gastaste C$29,211 — de 49 líneas.",
+  "visible": "Siguiendo tu pregunta — en el mes pasado gastaste C$34,028 — de 49 líneas.",
+  "eco": null,
+  "pregunta": null,
   "filas": [],
+  "oferta": null,
   "oidoGrande": false,
   "diff": {
-   "months": false,
-   "cards": false,
-   "loans": false,
-   "lent": false,
-   "snaps": false,
-   "structure": false,
-   "settings": false,
-   "audit": false,
-   "askRecord": false,
-   "askPatterns": false
+   "cambios": []
   }
  },
  {
@@ -46,20 +34,14 @@
   "texto": "¿Por qué?",
   "via": "cascada",
   "kind": "answer",
-  "visible": "Sale de tu pregunta «¿cuanto gaste el mes pasado?», contando estas piezas: el mes pasado C$29,211.",
+  "visible": "Sale de tu pregunta «¿cuanto gaste el mes pasado?», contando estas piezas: el mes pasado C$34,028.",
+  "eco": null,
+  "pregunta": null,
   "filas": [],
+  "oferta": null,
   "oidoGrande": false,
   "diff": {
-   "months": false,
-   "cards": false,
-   "loans": false,
-   "lent": false,
-   "snaps": false,
-   "structure": false,
-   "settings": false,
-   "audit": false,
-   "askRecord": false,
-   "askPatterns": false
+   "cambios": []
   }
  },
  {
@@ -68,6 +50,8 @@
   "via": "relato",
   "kind": null,
   "visible": "Esto es lo que entendí:\n\n¿Lo asiento así?",
+  "eco": "Esto es lo que entendí:\n\n¿Lo asiento así?",
+  "pregunta": null,
   "filas": [
    {
     "monto": 38000,
@@ -78,18 +62,42 @@
     "concepto": "Gasolina"
    }
   ],
+  "oferta": null,
   "oidoGrande": false,
   "diff": {
-   "months": true,
-   "cards": false,
-   "loans": false,
-   "lent": false,
-   "snaps": false,
-   "structure": false,
-   "settings": false,
-   "audit": false,
-   "askRecord": false,
-   "askPatterns": false
+   "cambios": [
+    {
+     "tipo": "linea_agregada",
+     "id": "02c38522-297f-4a12-aa1f-6d53d7d97a1d",
+     "despues": {
+      "id": "02c38522-297f-4a12-aa1f-6d53d7d97a1d",
+      "seriesId": "2bbfa256-328a-4b5a-96ce-290fb5da1684",
+      "monthKey": "2026-11",
+      "kind": "expense-variable",
+      "concept": "Gasolina",
+      "amountMinor": 38000,
+      "currency": "NIO",
+      "active": true,
+      "note": "",
+      "categoryId": "f-transporte",
+      "subId": "f.transporte.gasolina",
+      "recurring": false,
+      "storeId": "",
+      "providerId": "",
+      "productCode": "",
+      "productUrl": "",
+      "cadence": "",
+      "nextDue": "",
+      "aprBps": 0,
+      "balanceMinor": null,
+      "balanceCurrency": "NIO",
+      "icon": "",
+      "history": [],
+      "bookedOn": "2026-11-18",
+      "startedOn": ""
+     }
+    }
+   ]
   }
  },
  {
@@ -98,6 +106,8 @@
   "via": "relato",
   "kind": null,
   "visible": "Esto es lo que entendí:\n\n¿Lo asiento así?",
+  "eco": "Esto es lo que entendí:\n\n¿Lo asiento así?",
+  "pregunta": null,
   "filas": [
    {
     "monto": 5000,
@@ -108,18 +118,10 @@
     "concepto": "Bus de la ruta 110"
    }
   ],
+  "oferta": null,
   "oidoGrande": false,
   "diff": {
-   "months": false,
-   "cards": false,
-   "loans": false,
-   "lent": false,
-   "snaps": false,
-   "structure": false,
-   "settings": false,
-   "audit": false,
-   "askRecord": false,
-   "askPatterns": false
+   "cambios": []
   }
  },
  {
@@ -128,19 +130,13 @@
   "via": "acuse",
   "kind": "unknown",
   "visible": "",
+  "eco": null,
+  "pregunta": null,
   "filas": [],
+  "oferta": null,
   "oidoGrande": false,
   "diff": {
-   "months": false,
-   "cards": false,
-   "loans": false,
-   "lent": false,
-   "snaps": false,
-   "structure": false,
-   "settings": false,
-   "audit": false,
-   "askRecord": false,
-   "askPatterns": false
+   "cambios": []
   }
  }
 ]

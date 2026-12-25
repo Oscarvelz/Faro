@@ -1,0 +1,40 @@
+{
+ "id": "M4",
+ "hoy": "2026-11-18",
+ "display": "NIO",
+ "movimientos": 250,
+ "cuentas": [
+  {
+   "id": "cta-aula",
+   "nombre": "Caja Aula",
+   "moneda": "NIO",
+   "saldo": 1680000
+  },
+  {
+   "id": "cta-libro",
+   "nombre": "Ahorro Libro",
+   "moneda": "NIO",
+   "saldo": 430000
+  }
+ ],
+ "tarjetas": [
+  {
+   "id": "card-aula",
+   "nombre": "Visa Aula",
+   "moneda": "NIO",
+   "saldo": 990000
+  },
+  {
+   "id": "card-tiza",
+   "nombre": "Visa Tiza",
+   "moneda": "NIO",
+   "saldo": 520000
+  },
+  {
+   "id": "card-patio",
+   "nombre": "Visa Patio",
+   "moneda": "NIO",
+   "saldo": 275000
+  }
+ ]
+}

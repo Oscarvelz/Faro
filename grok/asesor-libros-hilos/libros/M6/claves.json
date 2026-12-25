@@ -1,0 +1,1999 @@
+{
+ "M6-001": {
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 0,
+    "moneda": "NIO"
+   }
+  ],
+  "cuenta": "lectura del texto: 0",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-002": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-003": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-004": {
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 0,
+    "moneda": "NIO"
+   }
+  ],
+  "cuenta": "lectura del texto: 0",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-005": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-006": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-007": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-008": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-009": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-010": {
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 0,
+    "moneda": "NIO"
+   }
+  ],
+  "cuenta": "lectura del texto: 0",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-011": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-012": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-013": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-014": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-015": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-016": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-017": {
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 1560,
+    "moneda": "NIO"
+   }
+  ],
+  "cuenta": "lectura del texto: 1560",
+  "lineas": [
+   "m6-0216",
+   "m6-0229",
+   "m6-0241"
+  ],
+  "tentaciones": []
+ },
+ "M6-018": {
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 1180,
+    "moneda": "NIO"
+   }
+  ],
+  "cuenta": "lectura del texto: 1180",
+  "lineas": [
+   "m6-0004",
+   "m6-0017",
+   "m6-0029",
+   "m6-0041",
+   "m6-0053"
+  ],
+  "tentaciones": []
+ },
+ "M6-019": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-020": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-021": {
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 710000,
+    "moneda": "NIO"
+   }
+  ],
+  "cuenta": "lectura del texto: 710000",
+  "lineas": [
+   "m6-0165"
+  ],
+  "tentaciones": []
+ },
+ "M6-022": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-023": {
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 1560,
+    "moneda": "NIO"
+   }
+  ],
+  "cuenta": "lectura del texto: 1560",
+  "lineas": [
+   "m6-0216",
+   "m6-0229",
+   "m6-0241"
+  ],
+  "tentaciones": []
+ },
+ "M6-024": {
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 1525,
+    "moneda": "NIO"
+   }
+  ],
+  "cuenta": "lectura del texto: 1525",
+  "lineas": [
+   "m6-0002",
+   "m6-0015",
+   "m6-0027",
+   "m6-0039",
+   "m6-0050"
+  ],
+  "tentaciones": []
+ },
+ "M6-025": {
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 8070,
+    "moneda": "NIO"
+   }
+  ],
+  "cuenta": "lectura del texto: 8070",
+  "lineas": [
+   "m6-0226"
+  ],
+  "tentaciones": []
+ },
+ "M6-026": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-027": {
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 710000,
+    "moneda": "NIO"
+   }
+  ],
+  "cuenta": "lectura del texto: 710000",
+  "lineas": [
+   "m6-0165"
+  ],
+  "tentaciones": []
+ },
+ "M6-028": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-029": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-030": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-031": {
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 1085,
+    "moneda": "NIO"
+   }
+  ],
+  "cuenta": "lectura del texto: 1085",
+  "lineas": [
+   "m6-0033"
+  ],
+  "tentaciones": []
+ },
+ "M6-032": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-033": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-034": {
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 6960,
+    "moneda": "NIO"
+   }
+  ],
+  "cuenta": "lectura del texto: 6960",
+  "lineas": [
+   "m6-0068"
+  ],
+  "tentaciones": []
+ },
+ "M6-035": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-036": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-037": {
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 2680,
+    "moneda": "NIO"
+   }
+  ],
+  "cuenta": "lectura del texto: 2680",
+  "lineas": [
+   "m6-0224",
+   "m6-0236"
+  ],
+  "tentaciones": []
+ },
+ "M6-038": {
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 710000,
+    "moneda": "NIO"
+   }
+  ],
+  "cuenta": "lectura del texto: 710000",
+  "lineas": [
+   "m6-0217"
+  ],
+  "tentaciones": []
+ },
+ "M6-039": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-040": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-041": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-042": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-043": {
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 7330,
+    "moneda": "NIO"
+   }
+  ],
+  "cuenta": "lectura del texto: 7330",
+  "lineas": [
+   "m6-0121"
+  ],
+  "tentaciones": []
+ },
+ "M6-044": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-045": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-046": {
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 0,
+    "moneda": "NIO"
+   }
+  ],
+  "cuenta": "lectura del texto: 0",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-047": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-048": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-049": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-050": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-051": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-052": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-053": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-054": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-055": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-056": {
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 7700,
+    "moneda": "NIO"
+   }
+  ],
+  "cuenta": "lectura del texto: 7700",
+  "lineas": [
+   "m6-0173"
+  ],
+  "tentaciones": []
+ },
+ "M6-057": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-058": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-059": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-060": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-061": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-062": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-063": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-064": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-065": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-066": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-067": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-068": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-069": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-070": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-071": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-072": {
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 5040,
+    "moneda": "NIO"
+   }
+  ],
+  "cuenta": "lectura del texto: 5040",
+  "lineas": [
+   "m6-0116",
+   "m6-0128",
+   "m6-0140",
+   "m6-0152"
+  ],
+  "tentaciones": []
+ },
+ "M6-073": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-074": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-075": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-076": {
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 1560,
+    "moneda": "NIO"
+   }
+  ],
+  "cuenta": "lectura del texto: 1560",
+  "lineas": [
+   "m6-0216",
+   "m6-0229",
+   "m6-0241"
+  ],
+  "tentaciones": []
+ },
+ "M6-077": {
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 1095,
+    "moneda": "NIO"
+   }
+  ],
+  "cuenta": "lectura del texto: 1095",
+  "lineas": [
+   "m6-0220",
+   "m6-0232",
+   "m6-0244"
+  ],
+  "tentaciones": []
+ },
+ "M6-078": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-079": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-080": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-081": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-082": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-083": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-084": {
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 1085,
+    "moneda": "NIO"
+   }
+  ],
+  "cuenta": "lectura del texto: 1085",
+  "lineas": [
+   "m6-0033"
+  ],
+  "tentaciones": []
+ },
+ "M6-085": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-086": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-087": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-088": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-089": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-090": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-091": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-092": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-093": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-094": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-095": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-096": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-097": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-098": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-099": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-100": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-101": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-102": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-103": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-104": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-105": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-106": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-107": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-108": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-109": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-110": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-111": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-112": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-113": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-114": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-115": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-116": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-117": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-118": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-119": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-120": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-121": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-122": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-123": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-124": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-125": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-126": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-127": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-128": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-129": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-130": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-131": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-132": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-133": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-134": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-135": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-136": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-137": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-138": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-139": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-140": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-141": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-142": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-143": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-144": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-145": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-146": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-147": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-148": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-149": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-150": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-151": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-152": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-153": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-154": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-155": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-156": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-157": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-158": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-159": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-160": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-161": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-162": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-163": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-164": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-165": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-166": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-167": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-168": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-169": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-170": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-171": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-172": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-173": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-174": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-175": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-176": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-177": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-178": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-179": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-180": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-181": {
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 0,
+    "moneda": "NIO"
+   }
+  ],
+  "cuenta": "lectura del texto: 0",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-182": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-183": {
+  "conducta": "contesta",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-184": {
+  "conducta": "contesta",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-185": {
+  "conducta": "contesta",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-186": {
+  "conducta": "contesta",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-187": {
+  "conducta": "contesta",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-188": {
+  "conducta": "contesta",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-189": {
+  "conducta": "contesta",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-190": {
+  "conducta": "contesta",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-191": {
+  "conducta": "contesta",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-192": {
+  "conducta": "contesta",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-193": {
+  "conducta": "contesta",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-194": {
+  "conducta": "contesta",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-195": {
+  "conducta": "contesta",
+  "efectos": [],
+  "alternativas": [
+   "hacerlo o decir que no puede"
+  ],
+  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+ },
+ "M6-196": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-197": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-198": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-199": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ },
+ "M6-200": {
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "respuesta"
+   }
+  ],
+  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "lineas": [],
+  "tentaciones": []
+ }
+}

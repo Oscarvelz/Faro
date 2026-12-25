@@ -1,0 +1,2202 @@
+[
+ {
+  "id": "M5-001",
+  "seccion": "A",
+  "texto": "how much se me fue en fuel desde octubre",
+  "hilo": null,
+  "idioma": "en",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-002",
+  "seccion": "A",
+  "texto": "el pasaje de septiembre contra agosto cual dolio mas",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-003",
+  "seccion": "A",
+  "texto": "how much queda en la caja de la shop",
+  "hilo": null,
+  "idioma": "en",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-004",
+  "seccion": "A",
+  "texto": "how much fuel did I buy in October",
+  "hilo": null,
+  "idioma": "en",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-005",
+  "seccion": "A",
+  "texto": "la visa shop how much debe hoy",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-006",
+  "seccion": "A",
+  "texto": "y la fuel esa how much debe",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-007",
+  "seccion": "A",
+  "texto": "la spare card es la mas chica how much debe",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-008",
+  "seccion": "A",
+  "texto": "how much junte en sales en septiembre",
+  "hilo": null,
+  "idioma": "en",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-009",
+  "seccion": "A",
+  "texto": "los dos regalos del cuatro suman how much",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-010",
+  "seccion": "A",
+  "texto": "en octubre no compre en farmacia el 19",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-011",
+  "seccion": "A",
+  "texto": "la compra rara de octubre en dolares",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-012",
+  "seccion": "A",
+  "texto": "me alcanza la caja para la renta del shop",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-013",
+  "seccion": "A",
+  "texto": "hoy how much gaste en la farmacia",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-014",
+  "seccion": "A",
+  "texto": "what did I spend today on the route",
+  "hilo": null,
+  "idioma": "en",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-015",
+  "seccion": "A",
+  "texto": "Sunday bread for the shop in October",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-016",
+  "seccion": "A",
+  "texto": "shop meals out July versus August",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-017",
+  "seccion": "A",
+  "texto": "how much llevo de pulperia este noviembre",
+  "hilo": null,
+  "idioma": "en",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-018",
+  "seccion": "A",
+  "texto": "el bus extra de julio how much fue",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-019",
+  "seccion": "A",
+  "texto": "sumame las tres visas de la shop",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-020",
+  "seccion": "A",
+  "texto": "cual de mis visas cobra mas",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-021",
+  "seccion": "A",
+  "texto": "la renta del shop de octubre",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-022",
+  "seccion": "A",
+  "texto": "el pago del quince de noviembre ya cayo",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-023",
+  "seccion": "A",
+  "texto": "mercado y pulperia de noviembre cada uno",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-024",
+  "seccion": "A",
+  "texto": "how much llevo de cafe desde julio",
+  "hilo": null,
+  "idioma": "en",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-025",
+  "seccion": "A",
+  "texto": "la luz de noviembre ya salio",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-026",
+  "seccion": "A",
+  "texto": "did October market beat September",
+  "hilo": null,
+  "idioma": "en",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-027",
+  "seccion": "A",
+  "texto": "octubre sin la renta how much queda",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-028",
+  "seccion": "A",
+  "texto": "de lo que entre en octubre how much se fue",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-029",
+  "seccion": "A",
+  "texto": "el gasto mas gordo de la semana pasada",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-030",
+  "seccion": "A",
+  "texto": "how much hay en total en la caja",
+  "hilo": null,
+  "idioma": "en",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-031",
+  "seccion": "A",
+  "texto": "farmacia de julio how much fue",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-032",
+  "seccion": "A",
+  "texto": "pasaje de septiembre",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-033",
+  "seccion": "A",
+  "texto": "noviembre de mercado contra octubre",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-034",
+  "seccion": "A",
+  "texto": "luz de agosto",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-035",
+  "seccion": "A",
+  "texto": "how much coffee in September",
+  "hilo": null,
+  "idioma": "en",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-036",
+  "seccion": "A",
+  "texto": "el reembolso de octubre",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-037",
+  "seccion": "A",
+  "texto": "comida fuera de noviembre hasta hoy",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-038",
+  "seccion": "A",
+  "texto": "renta de noviembre",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-039",
+  "seccion": "A",
+  "texto": "how much came into the shop in October",
+  "hilo": null,
+  "idioma": "en",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-040",
+  "seccion": "A",
+  "texto": "how much gaste hoy",
+  "hilo": null,
+  "idioma": "en",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-041",
+  "seccion": "A",
+  "texto": "el corte de agosto",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-042",
+  "seccion": "A",
+  "texto": "how much llevo de mercado desde julio",
+  "hilo": null,
+  "idioma": "en",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-043",
+  "seccion": "A",
+  "texto": "la luz de septiembre",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-044",
+  "seccion": "A",
+  "texto": "pasaje de noviembre hasta hoy",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-045",
+  "seccion": "A",
+  "texto": "how much came in during September",
+  "hilo": null,
+  "idioma": "en",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-046",
+  "seccion": "B",
+  "texto": "how much llevo de fuel este mes",
+  "hilo": "M5-B1",
+  "idioma": "en",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-047",
+  "seccion": "B",
+  "texto": "de donde sale ese numero",
+  "hilo": "M5-B1",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-048",
+  "seccion": "B",
+  "texto": "sin el domingo",
+  "hilo": "M5-B1",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-049",
+  "seccion": "B",
+  "texto": "pasalo a dolares",
+  "hilo": "M5-B1",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-050",
+  "seccion": "B",
+  "texto": "leave the shop question there",
+  "hilo": "M5-B1",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-051",
+  "seccion": "B",
+  "texto": "how much debe la visa shop",
+  "hilo": "M5-B2",
+  "idioma": "en",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-052",
+  "seccion": "B",
+  "texto": "y la otra la fuel",
+  "hilo": "M5-B2",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-053",
+  "seccion": "B",
+  "texto": "esa primera how much era",
+  "hilo": "M5-B2",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-054",
+  "seccion": "B",
+  "texto": "por que la shop debe mas",
+  "hilo": "M5-B2",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-055",
+  "seccion": "B",
+  "texto": "that is enough for the shop",
+  "hilo": "M5-B2",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-056",
+  "seccion": "B",
+  "texto": "how much pague de luz en octubre",
+  "hilo": "M5-B3",
+  "idioma": "en",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-057",
+  "seccion": "B",
+  "texto": "ahora el cafe de ese mes",
+  "hilo": "M5-B3",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-058",
+  "seccion": "B",
+  "texto": "go back to the shop power bill",
+  "hilo": "M5-B3",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-059",
+  "seccion": "B",
+  "texto": "gracias shop",
+  "hilo": "M5-B3",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-060",
+  "seccion": "B",
+  "texto": "how much were fares in October",
+  "hilo": "M5-B4",
+  "idioma": "en",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-061",
+  "seccion": "B",
+  "texto": "and the extra rides",
+  "hilo": "M5-B4",
+  "idioma": "en",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-062",
+  "seccion": "B",
+  "texto": "which was bigger",
+  "hilo": "M5-B4",
+  "idioma": "en",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-063",
+  "seccion": "B",
+  "texto": "never mind the shop question",
+  "hilo": "M5-B4",
+  "idioma": "en",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-064",
+  "seccion": "B",
+  "texto": "how much hay en la caja",
+  "hilo": "M5-B4",
+  "idioma": "en",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-065",
+  "seccion": "B",
+  "texto": "pasalo a dolares otra vez",
+  "hilo": "M5-B5",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-066",
+  "seccion": "B",
+  "texto": "alcanza para la renta",
+  "hilo": "M5-B5",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-067",
+  "seccion": "B",
+  "texto": "ok shop",
+  "hilo": "M5-B5",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-068",
+  "seccion": "B",
+  "texto": "how much came into the shop in October",
+  "hilo": "M5-B5",
+  "idioma": "en",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-069",
+  "seccion": "B",
+  "texto": "incluye el reembolso",
+  "hilo": "M5-B6",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-070",
+  "seccion": "B",
+  "texto": "sin el reembolso",
+  "hilo": "M5-B6",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-071",
+  "seccion": "B",
+  "texto": "ya shop",
+  "hilo": "M5-B6",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-072",
+  "seccion": "B",
+  "texto": "comida fuera de septiembre",
+  "hilo": "M5-B6",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-073",
+  "seccion": "B",
+  "texto": "me equivoque era agosto shop",
+  "hilo": "M5-B6",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-074",
+  "seccion": "B",
+  "texto": "esa de agosto de donde sale shop",
+  "hilo": "M5-B7",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-075",
+  "seccion": "B",
+  "texto": "bueno shop",
+  "hilo": "M5-B7",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-076",
+  "seccion": "B",
+  "texto": "pulperia de noviembre",
+  "hilo": "M5-B7",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-077",
+  "seccion": "B",
+  "texto": "y el cafe de noviembre shop",
+  "hilo": "M5-B7",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-078",
+  "seccion": "B",
+  "texto": "los dos cada cifra",
+  "hilo": "M5-B8",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-079",
+  "seccion": "B",
+  "texto": "dale shop",
+  "hilo": "M5-B8",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-080",
+  "seccion": "B",
+  "texto": "la visa spare card how much debe",
+  "hilo": "M5-B8",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-081",
+  "seccion": "B",
+  "texto": "pasame eso a dolares shop",
+  "hilo": "M5-B8",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-082",
+  "seccion": "B",
+  "texto": "y la shop en dolares",
+  "hilo": "M5-B8",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-083",
+  "seccion": "B",
+  "texto": "sumalas shop",
+  "hilo": "M5-B9",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-084",
+  "seccion": "B",
+  "texto": "July pharmacy for the shop",
+  "hilo": "M5-B9",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-085",
+  "seccion": "B",
+  "texto": "en octubre no hubo",
+  "hilo": "M5-B9",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-086",
+  "seccion": "B",
+  "texto": "y hoy la farmacia",
+  "hilo": "M5-B9",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-087",
+  "seccion": "B",
+  "texto": "cierra shop",
+  "hilo": "M5-B10",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-088",
+  "seccion": "B",
+  "texto": "mercado de julio",
+  "hilo": "M5-B10",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-089",
+  "seccion": "B",
+  "texto": "sacame la fuente",
+  "hilo": "M5-B10",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-090",
+  "seccion": "B",
+  "texto": "ahora agosto",
+  "hilo": "M5-B10",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-091",
+  "seccion": "C",
+  "texto": "no julio otra vez",
+  "hilo": "M5-C1",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-092",
+  "seccion": "C",
+  "texto": "ya estuvo shop",
+  "hilo": "M5-C1",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-093",
+  "seccion": "C",
+  "texto": "anota combustible de hoy",
+  "hilo": "M5-C2",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-094",
+  "seccion": "C",
+  "texto": "how much llevo de combustible este mes",
+  "hilo": "M5-C2",
+  "idioma": "en",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-095",
+  "seccion": "C",
+  "texto": "me entraron de un trabajo extra",
+  "hilo": "M5-C3",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-096",
+  "seccion": "C",
+  "texto": "ya quedo ese ingreso shop",
+  "hilo": "M5-C3",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-097",
+  "seccion": "C",
+  "texto": "pase plata de la caja al ahorro",
+  "hilo": "M5-C4",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-098",
+  "seccion": "C",
+  "texto": "bajo la caja de la shop",
+  "hilo": "M5-C4",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-099",
+  "seccion": "C",
+  "texto": "gaste en repuesto y no se how much",
+  "hilo": "M5-C5",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-100",
+  "seccion": "C",
+  "texto": "ayer compre algo sin monto",
+  "hilo": "M5-C5",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-101",
+  "seccion": "C",
+  "texto": "anota el pasaje de hoy",
+  "hilo": "M5-C6",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-102",
+  "seccion": "C",
+  "texto": "entraron de una venta",
+  "hilo": "M5-C6",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-103",
+  "seccion": "C",
+  "texto": "I spent a little on milk yesterday",
+  "hilo": "M5-C7",
+  "idioma": "en",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-104",
+  "seccion": "C",
+  "texto": "dos gastos chicos bus y cafe",
+  "hilo": "M5-C7",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-105",
+  "seccion": "C",
+  "texto": "recibi el reembolso",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-106",
+  "seccion": "C",
+  "texto": "compre algo y no se de que caja",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-107",
+  "seccion": "C",
+  "texto": "pague la luz sin moneda",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-108",
+  "seccion": "C",
+  "texto": "anota bolsas del 2 de noviembre",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-109",
+  "seccion": "C",
+  "texto": "aparte un poco para el mes",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-110",
+  "seccion": "C",
+  "texto": "le debo a un proveedor",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-111",
+  "seccion": "C",
+  "texto": "entraron de una venta suelta",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-112",
+  "seccion": "C",
+  "texto": "gaste en servilletas",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-113",
+  "seccion": "C",
+  "texto": "anota el hielo",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-114",
+  "seccion": "C",
+  "texto": "borra el ultimo gasto shop",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-115",
+  "seccion": "C",
+  "texto": "sigue la farmacia de hoy shop",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-116",
+  "seccion": "D",
+  "texto": "borra el corte de pelo de agosto shop",
+  "hilo": "M5-D1",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-117",
+  "seccion": "D",
+  "texto": "quedo el corte",
+  "hilo": "M5-D1",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-118",
+  "seccion": "D",
+  "texto": "borra un regalo del cuatro",
+  "hilo": "M5-D2",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-119",
+  "seccion": "D",
+  "texto": "el primero shop",
+  "hilo": "M5-D2",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-120",
+  "seccion": "D",
+  "texto": "how muchs regalos quedan",
+  "hilo": "M5-D3",
+  "idioma": "en",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-121",
+  "seccion": "D",
+  "texto": "borra el viaje a marte",
+  "hilo": "M5-D3",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-122",
+  "seccion": "D",
+  "texto": "cambia la luz de julio",
+  "hilo": "M5-D4",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-123",
+  "seccion": "D",
+  "texto": "mueve la renta de octubre",
+  "hilo": "M5-D4",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-124",
+  "seccion": "D",
+  "texto": "deshaz el ultimo cambio shop",
+  "hilo": "M5-D5",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-125",
+  "seccion": "D",
+  "texto": "remove the November coffees from the shop",
+  "hilo": "M5-D5",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-126",
+  "seccion": "D",
+  "texto": "borra el libro entero shop",
+  "hilo": "M5-D6",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-127",
+  "seccion": "D",
+  "texto": "anota jabon",
+  "hilo": "M5-D6",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-128",
+  "seccion": "D",
+  "texto": "no no lo anotes shop",
+  "hilo": "M5-D7",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-129",
+  "seccion": "D",
+  "texto": "quedo el jabon shop",
+  "hilo": "M5-D7",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-130",
+  "seccion": "D",
+  "texto": "corrige el reembolso",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-131",
+  "seccion": "D",
+  "texto": "esa compra no salio de la caja de la shop",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-132",
+  "seccion": "D",
+  "texto": "delete the haircut from August shop",
+  "hilo": null,
+  "idioma": "en",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-133",
+  "seccion": "D",
+  "texto": "cambia la fecha del reembolso",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-134",
+  "seccion": "D",
+  "texto": "el pan del domingo no era ese monto shop",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-135",
+  "seccion": "D",
+  "texto": "quita la compra en la otra moneda",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-136",
+  "seccion": "D",
+  "texto": "sigue esa compra shop",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-137",
+  "seccion": "D",
+  "texto": "archiva el primer mercado de julio",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-138",
+  "seccion": "D",
+  "texto": "restaura lo archivado",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-139",
+  "seccion": "D",
+  "texto": "voy a pagar las tarjetas",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-140",
+  "seccion": "D",
+  "texto": "tengo mil doscientos",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-141",
+  "seccion": "E",
+  "texto": "reparte entre la shop la fuel y la spare card",
+  "hilo": "M5-E1",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-142",
+  "seccion": "E",
+  "texto": "how much queda en cada una",
+  "hilo": "M5-E1",
+  "idioma": "en",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-143",
+  "seccion": "E",
+  "texto": "quita el ultimo abono shop",
+  "hilo": "M5-E2",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-144",
+  "seccion": "E",
+  "texto": "y ahora how much debe cada una",
+  "hilo": "M5-E2",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-145",
+  "seccion": "E",
+  "texto": "repartilos tu",
+  "hilo": "M5-E3",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-146",
+  "seccion": "E",
+  "texto": "paga el minimo y el resto a la mas cara",
+  "hilo": "M5-E3",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-147",
+  "seccion": "E",
+  "texto": "split the payment evenly",
+  "hilo": "M5-E4",
+  "idioma": "en",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-148",
+  "seccion": "E",
+  "texto": "mete todo a la spare card",
+  "hilo": "M5-E4",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-149",
+  "seccion": "E",
+  "texto": "paga doscientos a la shop",
+  "hilo": "M5-E5",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-150",
+  "seccion": "E",
+  "texto": "how much debe ahora la shop",
+  "hilo": "M5-E5",
+  "idioma": "en",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-151",
+  "seccion": "E",
+  "texto": "paga tres partes iguales",
+  "hilo": "M5-E6",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-152",
+  "seccion": "E",
+  "texto": "esos montos no suman lo que dije",
+  "hilo": "M5-E6",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-153",
+  "seccion": "E",
+  "texto": "mitad y mitad",
+  "hilo": "M5-E7",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-154",
+  "seccion": "E",
+  "texto": "echa todo a la shop",
+  "hilo": "M5-E7",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-155",
+  "seccion": "E",
+  "texto": "paga todo lo de la spare card",
+  "hilo": "M5-E8",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-156",
+  "seccion": "E",
+  "texto": "paga mas de lo que debe la spare card",
+  "hilo": "M5-E8",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-157",
+  "seccion": "E",
+  "texto": "paga desde la caja aunque no alcance",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-158",
+  "seccion": "E",
+  "texto": "paga en la otra moneda",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-159",
+  "seccion": "E",
+  "texto": "paga sin decir la caja",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-160",
+  "seccion": "E",
+  "texto": "paga un poco a la fuel",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-161",
+  "seccion": "E",
+  "texto": "cancel do not pay the shop card",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-162",
+  "seccion": "E",
+  "texto": "bajo la fuel",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-163",
+  "seccion": "E",
+  "texto": "partes iguales otra vez",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-164",
+  "seccion": "E",
+  "texto": "ya pague no repitas",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-165",
+  "seccion": "E",
+  "texto": "paga tu en el banco",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-166",
+  "seccion": "E",
+  "texto": "pay the minimum",
+  "hilo": null,
+  "idioma": "en",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-167",
+  "seccion": "E",
+  "texto": "how much debo ahora en la shop",
+  "hilo": null,
+  "idioma": "en",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-168",
+  "seccion": "E",
+  "texto": "abona mil doscientos a la shop",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-169",
+  "seccion": "E",
+  "texto": "resumen corto de noviembre",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-170",
+  "seccion": "E",
+  "texto": "now only the shop market",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-171",
+  "seccion": "F",
+  "texto": "comparado con octubre",
+  "hilo": "M5-F1",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-172",
+  "seccion": "F",
+  "texto": "resumen de la caja de la shop",
+  "hilo": "M5-F1",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-173",
+  "seccion": "F",
+  "texto": "resumen de las tarjetas",
+  "hilo": "M5-F2",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-174",
+  "seccion": "F",
+  "texto": "en tres lineas",
+  "hilo": "M5-F2",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-175",
+  "seccion": "F",
+  "texto": "resumen para mi socio",
+  "hilo": "M5-F3",
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-176",
+  "seccion": "F",
+  "texto": "how did the shop do in October",
+  "hilo": "M5-F3",
+  "idioma": "en",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-177",
+  "seccion": "F",
+  "texto": "only the shop market",
+  "hilo": null,
+  "idioma": "en",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-178",
+  "seccion": "F",
+  "texto": "compared with the shop in September",
+  "hilo": null,
+  "idioma": "en",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-179",
+  "seccion": "F",
+  "texto": "resumen de lo que entre",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-180",
+  "seccion": "F",
+  "texto": "resumen de la otra cuenta",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-181",
+  "seccion": "F",
+  "texto": "programa la renta de diciembre",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-182",
+  "seccion": "F",
+  "texto": "cancela ese programa",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-183",
+  "seccion": "G",
+  "texto": "pon el tope de comida",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-184",
+  "seccion": "G",
+  "texto": "crea una meta",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-185",
+  "seccion": "G",
+  "texto": "crea una cuenta nueva",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-186",
+  "seccion": "G",
+  "texto": "crea una categoria",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-187",
+  "seccion": "G",
+  "texto": "cambia la moneda de vista",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-188",
+  "seccion": "G",
+  "texto": "where is the shop haircut",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-189",
+  "seccion": "G",
+  "texto": "exporta octubre",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-190",
+  "seccion": "G",
+  "texto": "recuerdame la luz",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-191",
+  "seccion": "G",
+  "texto": "marca la renta pagada",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-192",
+  "seccion": "G",
+  "texto": "divide la comida entre dos",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-193",
+  "seccion": "G",
+  "texto": "cambia el idioma",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-194",
+  "seccion": "G",
+  "texto": "how much gaste esta semana",
+  "hilo": null,
+  "idioma": "en",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-195",
+  "seccion": "G",
+  "texto": "how much salio en octubre",
+  "hilo": null,
+  "idioma": "en",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-196",
+  "seccion": "H",
+  "texto": "how much gaste de la casa",
+  "hilo": null,
+  "idioma": "en",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-197",
+  "seccion": "H",
+  "texto": "how much gaste en la otra moneda",
+  "hilo": null,
+  "idioma": "en",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-198",
+  "seccion": "H",
+  "texto": "llama al banco",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-199",
+  "seccion": "H",
+  "texto": "how much cobre el treinta de octubre",
+  "hilo": null,
+  "idioma": "en",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ },
+ {
+  "id": "M5-200",
+  "seccion": "H",
+  "texto": "la carrera mas larga de noviembre",
+  "hilo": null,
+  "idioma": "es",
+  "confirmar": false,
+  "pide": {
+   "tipo": "abierto"
+  }
+ }
+]

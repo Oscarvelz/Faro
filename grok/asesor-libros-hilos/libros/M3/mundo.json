@@ -1,0 +1,34 @@
+{
+ "id": "M3",
+ "hoy": "2026-11-18",
+ "display": "NIO",
+ "movimientos": 250,
+ "cuentas": [
+  {
+   "id": "cta-ruta",
+   "nombre": "Caja Ruta",
+   "moneda": "NIO",
+   "saldo": 2100000
+  }
+ ],
+ "tarjetas": [
+  {
+   "id": "card-ruta",
+   "nombre": "Visa Ruta",
+   "moneda": "NIO",
+   "saldo": 1560000
+  },
+  {
+   "id": "card-diesel",
+   "nombre": "Visa Diesel",
+   "moneda": "NIO",
+   "saldo": 870000
+  },
+  {
+   "id": "card-llanta",
+   "nombre": "Visa Llanta",
+   "moneda": "NIO",
+   "saldo": 410000
+  }
+ ]
+}

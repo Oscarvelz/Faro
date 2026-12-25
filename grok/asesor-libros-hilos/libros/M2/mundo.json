@@ -1,0 +1,40 @@
+{
+ "id": "M2",
+ "hoy": "2026-11-18",
+ "display": "USD",
+ "movimientos": 250,
+ "cuentas": [
+  {
+   "id": "cta-masa",
+   "nombre": "Caja Masa",
+   "moneda": "USD",
+   "saldo": 310000
+  },
+  {
+   "id": "cta-peso",
+   "nombre": "Caja Peso",
+   "moneda": "NIO",
+   "saldo": 540000
+  }
+ ],
+ "tarjetas": [
+  {
+   "id": "card-masa",
+   "nombre": "Visa Masa",
+   "moneda": "USD",
+   "saldo": 180000
+  },
+  {
+   "id": "card-lena",
+   "nombre": "Visa Lena",
+   "moneda": "USD",
+   "saldo": 92000
+  },
+  {
+   "id": "card-horno",
+   "nombre": "Visa Horno",
+   "moneda": "NIO",
+   "saldo": 640000
+  }
+ ]
+}
