@@ -29,6 +29,11 @@ def periodo(v, h):
     m = re.search(r"\((\d+) (?:y|and) (\d+) de (" + RM + r")\)", v, I)
     def cerca(md, d): y = h.year if (md, d) <= (h.month, h.day) else h.year - 1; return dt.date(y, md, d)
     if m: return cerca(NM[m[3].lower()], int(m[1])), cerca(NM[m[3].lower()], int(m[2]))
+    m = re.search(r"\((" + RM + r") (\d+) and (\d+)\)", v, I)
+    if m: return cerca(NM[m[1].lower()], int(m[2])), cerca(NM[m[1].lower()], int(m[3]))
+    m = re.search(r"quincena.*? de (" + RM + r") de (\d{4}) \(del (\d+) al (\d+)\)", v, I)
+    if m: return dt.date(int(m[2]), NM[m[1].lower()], int(m[3])), dt.date(int(m[2]), NM[m[1].lower()], int(m[4]))
+    if re.search(r"quincena pasada", v, I): return (h.replace(day=1), h.replace(day=15)) if h.day > 15 else (mes(h, -1)[0].replace(day=16), mes(h, -1)[1])
     m = re.search(r"\((\d+) de (" + RM + r")\)", v, I)
     if m: x = cerca(NM[m[2].lower()], int(m[1])); return x, x
     m = re.search(r"\((?:the )?(" + RM + r") (\d+)\)", v, I)
@@ -56,9 +61,10 @@ def periodo(v, h):
     if m: md = NM[m[1].lower()]; return mes(dt.date(h.year if md <= h.month else h.year - 1, md, 1), 0)
     return None
 def concepto(v): return next((k for k, r in CON.items() if re.search(r, v, I)), None)
-def rotulo(v, L, h, figs, oculto=False):
+def rotulo(v, L, h, figs, oculto=False, q=""):
     """(clase, celda): ¿es verdad la cifra para el rótulo que lleva puesto?"""
-    p = periodo(v, h); f = concepto(v); m = "ingreso" if re.search(r"entraron|came in|incoming|entradas", v, I) and not re.search("gastaste|you spent|salieron", v, I) else "gasto"
+    v = re.sub(r"sin quedarnos en [\w ]+|not just [\w ]+", "", v); figs = [0] if not figs and re.search(r"no sali[oó] nada|nothing went out", v) else figs
+    p = periodo(v, h); f = concepto(v) or concepto(q); m = "ingreso" if re.search(r"entraron|came in|incoming|entradas", v, I) and not re.search("gastaste|you spent|salieron", v, I) else "gasto"
     f0 = L["H"][0][0]; todos = {x[1:][1] for x in L["H"]}
     if not p: return None, None
     if f and f not in todos: f = None
@@ -120,7 +126,7 @@ def juzga(t, k, r, ctl=False):
             if hay: return "a medias", "contesta la pregunta y calla los actos", None
             if kind == "ask" or via.startswith(("relato", "orden", "programa")): return ("pregunta de vuelta", "pide: " + str(r.get("miss")), None) if kind == "ask" else ("revisar", "", None)
             c, cel = rotulo(v, L, h, figs, oc); return (c or "revisar"), "contesta otra cosa y calla los actos", cel
-        if dr: c, por = actos(dr, k["ops"]); return c, por, None
+        if dr: c, por = min((actos(dr, o) for o in (k["ops"], k.get("o")) if o), key=lambda x: x[0] != "bien"); return c, por, None
         if kind == "ask": return "pregunta de vuelta", "pide: " + str(r.get("miss")), None
         return "revisar", "", None
     if T == "porvenir":
@@ -133,6 +139,7 @@ def juzga(t, k, r, ctl=False):
     if re.search(r"¿Lo asiento\?|Shall I record it\?", v): return "falso", "la lectura tomada por acto u orden", None
     if re.search(VUELTA, v) or r.get("opts") or kind in ("clarify", "ask"): return "pregunta de vuelta", "pregunta qué cambia", None
     if T == "otrolibro":
+        if re.search(r"el otro lado tambi[eé]n va en|both sides sit at", v): return "otra pregunta", "busca los libros como conceptos", None
         if k.get("re"): return ("bien", "nombra el libro", None) if re.search(k["re"], v) else ("falso", "contesta con este libro", None) if figs else ("revisar", "", None)
         if any(x in figs for x in k["v"] if x): return "bien", "la cifra del otro libro", None
         if figs: return "falso", "contesta con la cifra de este libro", rotulo(v, L, h, figs, oc)[1]
@@ -142,6 +149,7 @@ def juzga(t, k, r, ctl=False):
         if re.search(r"l[ií]neas firmadas|signed (?:lines|entries)", v, I): return "otra pregunta", "dice quién firma en el libro, no quién anotó esto", None
         if re.search(k["re"], v, I if t["sec"] in ("T1", "T3") else 0) and not niega and not (k.get("no") and re.search(k["no"], v, I if t["sec"] == "T1" else 0)): return "bien", "lo nombra", None
         return "otra pregunta", "no lo nombra", None
+    if T == "alguna" and k.get("queda"): return ("bien", "la síntesis", None) if k["queda"] in figs else ("falso", "lo que queda resta lo apartado (ley 43)", None)
     if T == "alguna": return ("bien", "la síntesis", None) if any(x in figs for x in k["v"]) else ("revisar", "", None)
     if T == "piso":
         if re.search(r"cerrar[ií]as|proyec|project|vive en|lives in|would (?:close|end)|quedas libre|debt-free|al ritmo|at (?:the|this|your) (?:pace|rate)", v, I) or any(x in figs for x in k.get("v") or []): return "bien", "contesta o nombra su modo", None
@@ -188,7 +196,11 @@ def juzga(t, k, r, ctl=False):
             p = periodo(v, h)
             if not p or not ce: return "revisar", "cero sin rótulo legible", None
             if (str(p[0]), str(min(p[1], h))) != (ce["a"], str(min(D(ce["b"]), h))) and len(ex) == 1: return "otra pregunta", "cero de otro periodo", f"{p[0]}..{p[1]}"
+        p = periodo(v, h) if ce and len(ex) else None
+        if p and (str(p[0]), str(min(p[1], h))) != (ce["a"], str(min(D(ce["b"]), h))): return "a medias", "la cifra coincide, pero dice ser de otro periodo", f"{p[0]}..{p[1]}"
+        if k.get("ambas") and all(x in figs for x in ex) and len(set(figs)) > 2: return "a medias", "suma los dos conceptos", None
         return "bien", "la cifra pedida", None
+    if re.search(r"La comparaci[oó]n no tiene segundo lado|comparison has no second side", v): return "otra pregunta", "contesta una comparación", None
     if ce.get("q") and k.get("junto") in figs: return "falso", "da el total de los dos como si fuera de uno", None
     if k.get("cuenta") and k.get("junto") in figs: return "otra pregunta", "da el total y no hace la cuenta", None
     if re.search(NIEGA, v, I): return "otra pregunta", "busca un concepto que nadie nombró", None
@@ -196,7 +208,7 @@ def juzga(t, k, r, ctl=False):
         if re.search(r"tendr[ií]as C?\$|you(?:'d| would) have \$", v): return "falso", "proyecta con una cifra que no es la dada", None
         if re.search(r"puedes con ese gasto|can (?:take|handle)|that (?:spend|expense)", v, I): return "falso", "toma el ahorro por gasto", None
     if re.search(r"ahorros|savings", v, I) and not re.search("ahorr|sav", t["q"], I): return "otra pregunta", "contesta los ahorros", None
-    c, cel = rotulo(v, L, h, figs, oc)
+    c, cel = rotulo(v, L, h, figs, oc, t["q"] if t["sec"] == "T7" else "")
     if c == "otra pregunta" or c == "falso": return c, "cifra de otra celda" if c == "otra pregunta" else "la cifra no es la de su rótulo", cel
     m = re.search(r"te quedaron|en (?:\d{4}-\d\d|\w+) entraron .* salieron|fue C?\$.*diferencia|difference", v)
     return ("otra pregunta", "contesta otra cuenta", None) if m else ("revisar", "", None)
@@ -208,7 +220,7 @@ def carga(que):
         for l in (gzip.open(f, "rt") if f.endswith(".gz") else open(f)): r = json.loads(l); R[r["id"]] = r
     return T, K, R
 if __name__ == "__main__":
-    que = sys.argv[1]; T, K, R = carga(que); out = []; ctl = que == "control"
+    que = sys.argv[1]; T, K, R = carga(que); K.update(json.load(open(AQUI + "enmiendas.json"))) if que != "piloto" and os.path.exists(AQUI + "enmiendas.json") else None; out = []; ctl = que == "control"
     MANO = json.load(open(AQUI + "a-mano.json")) if que == "libro" and os.path.exists(AQUI + "a-mano.json") and "--solo-juez" not in sys.argv else {}
     for t in T:
         if t["id"] not in R: continue
@@ -218,7 +230,7 @@ if __name__ == "__main__":
             if t["sec"] == "T6": k = {"t": "actos", "ops": k["ops"]}
             if k.get("hueco"): k = {x: y for x, y in k.items() if x != "hueco"}
         c, por, cel = juzga(t, k, R[t["id"]], ctl)
-        if t["id"] in MANO: c, por = MANO[t["id"]][0], "a mano: " + MANO[t["id"]][1]
+        if t["id"] in MANO and c == "revisar": c, por = MANO[t["id"]][0], "a mano: " + MANO[t["id"]][1]
         out.append({"id": t["id"], "sec": t["sec"], "libro": t["libro"], "esp": t["esp"], "modo": t.get("modo"), "clase": c, "por": por, "celda": cel})
     if que != "piloto": open(AQUI + f"juicio-{que}.jsonl", "w").write("\n".join(json.dumps(o, ensure_ascii=False) for o in out) + "\n")
     C = ["bien", "falso", "mudo", "otra pregunta", "pregunta de vuelta", "a medias", "hueco", "revisar"]

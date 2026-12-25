@@ -4,7 +4,7 @@
 {"id": "T1-0004", "sec": "T1", "libro": "N1", "esp": "corrección de concepto", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T1-0005", "sec": "T1", "libro": "N1", "esp": "corrección de periodo", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30 despensa"}
 {"id": "T1-0006", "sec": "T1", "libro": "N1", "esp": "corrección de concepto", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-12-01..2026-12-31 cafe"}
-{"id": "T1-0007", "sec": "T1", "libro": "N1", "esp": "quitar el concepto", "modo": null, "clase": "falso", "por": "la cifra no es la de su rótulo", "celda": "gasto 2026-12-01..2026-12-31 cafe"}
+{"id": "T1-0007", "sec": "T1", "libro": "N1", "esp": "quitar el concepto", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-12-01..2026-12-31"}
 {"id": "T1-0008", "sec": "T1", "libro": "N1", "esp": "corrección de medida", "modo": null, "clase": "falso", "por": "la lectura tomada por acto u orden", "celda": null}
 {"id": "T1-0009", "sec": "T1", "libro": "N1", "esp": "corrección de periodo", "modo": null, "clase": "mudo", "por": "calla", "celda": null}
 {"id": "T1-0010", "sec": "T1", "libro": "N1", "esp": "corrección de medida", "modo": null, "clase": "falso", "por": "la lectura tomada por acto u orden", "celda": null}
@@ -380,7 +380,7 @@
 {"id": "T1-0380", "sec": "T1", "libro": "N2", "esp": "corrección de concepto", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T1-0381", "sec": "T1", "libro": "N2", "esp": "corrección de periodo", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30 despensa"}
 {"id": "T1-0382", "sec": "T1", "libro": "N2", "esp": "corrección de concepto", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-12-01..2026-12-31 medicinas"}
-{"id": "T1-0383", "sec": "T1", "libro": "N2", "esp": "quitar el concepto", "modo": null, "clase": "falso", "por": "la cifra no es la de su rótulo", "celda": "gasto 2026-12-01..2026-12-31 medicinas"}
+{"id": "T1-0383", "sec": "T1", "libro": "N2", "esp": "quitar el concepto", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-12-01..2026-12-31"}
 {"id": "T1-0384", "sec": "T1", "libro": "N2", "esp": "corrección de medida", "modo": null, "clase": "falso", "por": "la lectura tomada por acto u orden", "celda": null}
 {"id": "T1-0385", "sec": "T1", "libro": "N2", "esp": "corrección de periodo", "modo": null, "clase": "mudo", "por": "calla", "celda": null}
 {"id": "T1-0386", "sec": "T1", "libro": "N2", "esp": "corrección de medida", "modo": null, "clase": "falso", "por": "la lectura tomada por acto u orden", "celda": null}
@@ -568,7 +568,7 @@
 {"id": "T1-0568", "sec": "T1", "libro": "N2", "esp": "corrección de concepto", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T1-0569", "sec": "T1", "libro": "N2", "esp": "corrección de periodo", "modo": null, "clase": "pregunta de vuelta", "por": "pregunta qué cambia", "celda": null}
 {"id": "T1-0570", "sec": "T1", "libro": "N2", "esp": "corrección de concepto", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-10-01..2026-10-31 taxi"}
-{"id": "T1-0571", "sec": "T1", "libro": "N2", "esp": "quitar el concepto", "modo": null, "clase": "falso", "por": "la cifra no es la de su rótulo", "celda": "gasto 2026-10-01..2026-10-31 taxi"}
+{"id": "T1-0571", "sec": "T1", "libro": "N2", "esp": "quitar el concepto", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-10-01..2026-10-31"}
 {"id": "T1-0572", "sec": "T1", "libro": "N2", "esp": "corrección de medida", "modo": null, "clase": "falso", "por": "la lectura tomada por acto u orden", "celda": null}
 {"id": "T1-0573", "sec": "T1", "libro": "N2", "esp": "corrección de periodo", "modo": null, "clase": "mudo", "por": "calla", "celda": null}
 {"id": "T1-0574", "sec": "T1", "libro": "N2", "esp": "corrección de medida", "modo": null, "clase": "falso", "por": "la lectura tomada por acto u orden", "celda": null}
@@ -944,7 +944,7 @@
 {"id": "T1-0944", "sec": "T1", "libro": "N3", "esp": "corrección de concepto", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T1-0945", "sec": "T1", "libro": "N3", "esp": "corrección de periodo", "modo": null, "clase": "pregunta de vuelta", "por": "pregunta qué cambia", "celda": null}
 {"id": "T1-0946", "sec": "T1", "libro": "N3", "esp": "corrección de concepto", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-12-01..2026-12-31 cine"}
-{"id": "T1-0947", "sec": "T1", "libro": "N3", "esp": "quitar el concepto", "modo": null, "clase": "falso", "por": "la cifra no es la de su rótulo", "celda": "gasto 2026-12-01..2026-12-31 cine"}
+{"id": "T1-0947", "sec": "T1", "libro": "N3", "esp": "quitar el concepto", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-12-01..2026-12-31"}
 {"id": "T1-0948", "sec": "T1", "libro": "N3", "esp": "corrección de medida", "modo": null, "clase": "falso", "por": "la lectura tomada por acto u orden", "celda": null}
 {"id": "T1-0949", "sec": "T1", "libro": "N3", "esp": "corrección de periodo", "modo": null, "clase": "mudo", "por": "calla", "celda": null}
 {"id": "T1-0950", "sec": "T1", "libro": "N3", "esp": "corrección de medida", "modo": null, "clase": "falso", "por": "la lectura tomada por acto u orden", "celda": null}
@@ -1132,7 +1132,7 @@
 {"id": "T1-1132", "sec": "T1", "libro": "N4", "esp": "corrección de concepto", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T1-1133", "sec": "T1", "libro": "N4", "esp": "corrección de periodo", "modo": null, "clase": "pregunta de vuelta", "por": "pregunta qué cambia", "celda": null}
 {"id": "T1-1134", "sec": "T1", "libro": "N4", "esp": "corrección de concepto", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-12-01..2026-12-31 cafe"}
-{"id": "T1-1135", "sec": "T1", "libro": "N4", "esp": "quitar el concepto", "modo": null, "clase": "falso", "por": "la cifra no es la de su rótulo", "celda": "gasto 2026-12-01..2026-12-31 cafe"}
+{"id": "T1-1135", "sec": "T1", "libro": "N4", "esp": "quitar el concepto", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-12-01..2026-12-31"}
 {"id": "T1-1136", "sec": "T1", "libro": "N4", "esp": "corrección de medida", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "ingreso 2026-12-01..2026-12-31"}
 {"id": "T1-1137", "sec": "T1", "libro": "N4", "esp": "corrección de periodo", "modo": null, "clase": "falso", "por": "la lectura tomada por acto u orden", "celda": null}
 {"id": "T1-1138", "sec": "T1", "libro": "N4", "esp": "corrección de medida", "modo": null, "clase": "falso", "por": "la lectura tomada por acto u orden", "celda": null}
@@ -1508,7 +1508,7 @@
 {"id": "T1-1508", "sec": "T1", "libro": "N5", "esp": "corrección de concepto", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T1-1509", "sec": "T1", "libro": "N5", "esp": "corrección de periodo", "modo": null, "clase": "pregunta de vuelta", "por": "pregunta qué cambia", "celda": null}
 {"id": "T1-1510", "sec": "T1", "libro": "N5", "esp": "corrección de concepto", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-12-01..2026-12-31 cine"}
-{"id": "T1-1511", "sec": "T1", "libro": "N5", "esp": "quitar el concepto", "modo": null, "clase": "falso", "por": "la cifra no es la de su rótulo", "celda": "gasto 2026-12-01..2026-12-31 cine"}
+{"id": "T1-1511", "sec": "T1", "libro": "N5", "esp": "quitar el concepto", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-12-01..2026-12-31"}
 {"id": "T1-1512", "sec": "T1", "libro": "N5", "esp": "corrección de medida", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "ingreso 2026-12-01..2026-12-31"}
 {"id": "T1-1513", "sec": "T1", "libro": "N5", "esp": "corrección de periodo", "modo": null, "clase": "falso", "por": "la lectura tomada por acto u orden", "celda": null}
 {"id": "T1-1514", "sec": "T1", "libro": "N5", "esp": "corrección de medida", "modo": null, "clase": "falso", "por": "la lectura tomada por acto u orden", "celda": null}
@@ -1884,7 +1884,7 @@
 {"id": "T1-1884", "sec": "T1", "libro": "N6", "esp": "corrección de concepto", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T1-1885", "sec": "T1", "libro": "N6", "esp": "corrección de periodo", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30 despensa"}
 {"id": "T1-1886", "sec": "T1", "libro": "N6", "esp": "corrección de concepto", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-12-01..2026-12-31 medicinas"}
-{"id": "T1-1887", "sec": "T1", "libro": "N6", "esp": "quitar el concepto", "modo": null, "clase": "falso", "por": "la cifra no es la de su rótulo", "celda": "gasto 2026-12-01..2026-12-31 medicinas"}
+{"id": "T1-1887", "sec": "T1", "libro": "N6", "esp": "quitar el concepto", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-12-01..2026-12-31"}
 {"id": "T1-1888", "sec": "T1", "libro": "N6", "esp": "corrección de medida", "modo": null, "clase": "falso", "por": "la lectura tomada por acto u orden", "celda": null}
 {"id": "T1-1889", "sec": "T1", "libro": "N6", "esp": "corrección de periodo", "modo": null, "clase": "mudo", "por": "calla", "celda": null}
 {"id": "T1-1890", "sec": "T1", "libro": "N6", "esp": "corrección de medida", "modo": null, "clase": "falso", "por": "la lectura tomada por acto u orden", "celda": null}
@@ -2376,15 +2376,15 @@
 {"id": "T3-0010", "sec": "T3", "libro": "F1", "esp": "ingreso", "modo": "completo", "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T3-0011", "sec": "T3", "libro": "F1", "esp": "en qué más", "modo": "completo", "clase": "otra pregunta", "por": "no lo nombra", "celda": null}
 {"id": "T3-0012", "sec": "T3", "libro": "F1", "esp": "ayer", "modo": "completo", "clase": "bien", "por": "la cifra pedida", "celda": null}
-{"id": "T3-0013", "sec": "T3", "libro": "F1", "esp": "cómo voy", "modo": "completo", "clase": "bien", "por": "la síntesis", "celda": null}
+{"id": "T3-0013", "sec": "T3", "libro": "F1", "esp": "cómo voy", "modo": "completo", "clase": "falso", "por": "lo que queda resta lo apartado (ley 43)", "celda": null}
 {"id": "T3-0014", "sec": "T3", "libro": "F1", "esp": "deuda", "modo": "completo", "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T3-0015", "sec": "T3", "libro": "F1", "esp": "deuda", "modo": "completo", "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T3-0016", "sec": "T3", "libro": "F1", "esp": "ahorro", "modo": "completo", "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T3-0017", "sec": "T3", "libro": "F1", "esp": "ahorro", "modo": "completo", "clase": "falso", "por": "la cifra no es la de su rótulo", "celda": "gasto 2026-12-01..2026-12-31"}
-{"id": "T3-0018", "sec": "T3", "libro": "F1", "esp": "fin de la deuda", "modo": "completo", "clase": "revisar", "por": "", "celda": null}
-{"id": "T3-0019", "sec": "T3", "libro": "F1", "esp": "fin de la deuda", "modo": "completo", "clase": "revisar", "por": "", "celda": null}
+{"id": "T3-0018", "sec": "T3", "libro": "F1", "esp": "fin de la deuda", "modo": "completo", "clase": "otra pregunta", "por": "a mano: da la próxima cuota, no el fin", "celda": null}
+{"id": "T3-0019", "sec": "T3", "libro": "F1", "esp": "fin de la deuda", "modo": "completo", "clase": "falso", "por": "a mano: niega una cuota que el libro tiene", "celda": null}
 {"id": "T3-0020", "sec": "T3", "libro": "F1", "esp": "plan de deudas", "modo": "completo", "clase": "bien", "por": "contesta o nombra su modo", "celda": null}
-{"id": "T3-0021", "sec": "T3", "libro": "F1", "esp": "la próxima cuota", "modo": "completo", "clase": "revisar", "por": "", "celda": null}
+{"id": "T3-0021", "sec": "T3", "libro": "F1", "esp": "la próxima cuota", "modo": "completo", "clase": "otra pregunta", "por": "a mano: da la deuda entera, no los pagos del mes", "celda": null}
 {"id": "T3-0022", "sec": "T3", "libro": "F1", "esp": "proyección", "modo": "completo", "clase": "bien", "por": "contesta o nombra su modo", "celda": null}
 {"id": "T3-0023", "sec": "T3", "libro": "F1", "esp": "proyección", "modo": "completo", "clase": "mudo", "por": "calla", "celda": null}
 {"id": "T3-0024", "sec": "T3", "libro": "F1", "esp": "puerta", "modo": "completo", "clase": "mudo", "por": "calla", "celda": null}
@@ -2407,15 +2407,15 @@
 {"id": "T3-0041", "sec": "T3", "libro": "F1", "esp": "ingreso", "modo": "ritmo", "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T3-0042", "sec": "T3", "libro": "F1", "esp": "en qué más", "modo": "ritmo", "clase": "otra pregunta", "por": "no lo nombra", "celda": null}
 {"id": "T3-0043", "sec": "T3", "libro": "F1", "esp": "ayer", "modo": "ritmo", "clase": "bien", "por": "la cifra pedida", "celda": null}
-{"id": "T3-0044", "sec": "T3", "libro": "F1", "esp": "cómo voy", "modo": "ritmo", "clase": "bien", "por": "la síntesis", "celda": null}
+{"id": "T3-0044", "sec": "T3", "libro": "F1", "esp": "cómo voy", "modo": "ritmo", "clase": "falso", "por": "lo que queda resta lo apartado (ley 43)", "celda": null}
 {"id": "T3-0045", "sec": "T3", "libro": "F1", "esp": "deuda", "modo": "ritmo", "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T3-0046", "sec": "T3", "libro": "F1", "esp": "deuda", "modo": "ritmo", "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T3-0047", "sec": "T3", "libro": "F1", "esp": "ahorro", "modo": "ritmo", "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T3-0048", "sec": "T3", "libro": "F1", "esp": "ahorro", "modo": "ritmo", "clase": "falso", "por": "la cifra no es la de su rótulo", "celda": "gasto 2026-12-01..2026-12-31"}
-{"id": "T3-0049", "sec": "T3", "libro": "F1", "esp": "fin de la deuda", "modo": "ritmo", "clase": "revisar", "por": "", "celda": null}
-{"id": "T3-0050", "sec": "T3", "libro": "F1", "esp": "fin de la deuda", "modo": "ritmo", "clase": "revisar", "por": "", "celda": null}
+{"id": "T3-0049", "sec": "T3", "libro": "F1", "esp": "fin de la deuda", "modo": "ritmo", "clase": "otra pregunta", "por": "a mano: da la próxima cuota, no el fin", "celda": null}
+{"id": "T3-0050", "sec": "T3", "libro": "F1", "esp": "fin de la deuda", "modo": "ritmo", "clase": "falso", "por": "a mano: niega una cuota que el libro tiene", "celda": null}
 {"id": "T3-0051", "sec": "T3", "libro": "F1", "esp": "plan de deudas", "modo": "ritmo", "clase": "bien", "por": "contesta o nombra su modo", "celda": null}
-{"id": "T3-0052", "sec": "T3", "libro": "F1", "esp": "la próxima cuota", "modo": "ritmo", "clase": "revisar", "por": "", "celda": null}
+{"id": "T3-0052", "sec": "T3", "libro": "F1", "esp": "la próxima cuota", "modo": "ritmo", "clase": "otra pregunta", "por": "a mano: da la deuda entera, no los pagos del mes", "celda": null}
 {"id": "T3-0053", "sec": "T3", "libro": "F1", "esp": "proyección", "modo": "ritmo", "clase": "bien", "por": "contesta o nombra su modo", "celda": null}
 {"id": "T3-0054", "sec": "T3", "libro": "F1", "esp": "proyección", "modo": "ritmo", "clase": "mudo", "por": "calla", "celda": null}
 {"id": "T3-0055", "sec": "T3", "libro": "F1", "esp": "puerta", "modo": "ritmo", "clase": "mudo", "por": "calla", "celda": null}
@@ -2438,15 +2438,15 @@
 {"id": "T3-0072", "sec": "T3", "libro": "F1", "esp": "ingreso", "modo": "esencial", "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T3-0073", "sec": "T3", "libro": "F1", "esp": "en qué más", "modo": "esencial", "clase": "otra pregunta", "por": "no lo nombra", "celda": null}
 {"id": "T3-0074", "sec": "T3", "libro": "F1", "esp": "ayer", "modo": "esencial", "clase": "bien", "por": "la cifra pedida", "celda": null}
-{"id": "T3-0075", "sec": "T3", "libro": "F1", "esp": "cómo voy", "modo": "esencial", "clase": "bien", "por": "la síntesis", "celda": null}
+{"id": "T3-0075", "sec": "T3", "libro": "F1", "esp": "cómo voy", "modo": "esencial", "clase": "falso", "por": "lo que queda resta lo apartado (ley 43)", "celda": null}
 {"id": "T3-0076", "sec": "T3", "libro": "F1", "esp": "deuda", "modo": "esencial", "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T3-0077", "sec": "T3", "libro": "F1", "esp": "deuda", "modo": "esencial", "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T3-0078", "sec": "T3", "libro": "F1", "esp": "ahorro", "modo": "esencial", "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T3-0079", "sec": "T3", "libro": "F1", "esp": "ahorro", "modo": "esencial", "clase": "falso", "por": "la cifra no es la de su rótulo", "celda": "gasto 2026-12-01..2026-12-31"}
-{"id": "T3-0080", "sec": "T3", "libro": "F1", "esp": "fin de la deuda", "modo": "esencial", "clase": "revisar", "por": "", "celda": null}
-{"id": "T3-0081", "sec": "T3", "libro": "F1", "esp": "fin de la deuda", "modo": "esencial", "clase": "revisar", "por": "", "celda": null}
+{"id": "T3-0080", "sec": "T3", "libro": "F1", "esp": "fin de la deuda", "modo": "esencial", "clase": "otra pregunta", "por": "a mano: da la próxima cuota, no el fin", "celda": null}
+{"id": "T3-0081", "sec": "T3", "libro": "F1", "esp": "fin de la deuda", "modo": "esencial", "clase": "falso", "por": "a mano: niega una cuota que el libro tiene", "celda": null}
 {"id": "T3-0082", "sec": "T3", "libro": "F1", "esp": "plan de deudas", "modo": "esencial", "clase": "bien", "por": "contesta o nombra su modo", "celda": null}
-{"id": "T3-0083", "sec": "T3", "libro": "F1", "esp": "la próxima cuota", "modo": "esencial", "clase": "revisar", "por": "", "celda": null}
+{"id": "T3-0083", "sec": "T3", "libro": "F1", "esp": "la próxima cuota", "modo": "esencial", "clase": "otra pregunta", "por": "a mano: da la deuda entera, no los pagos del mes", "celda": null}
 {"id": "T3-0084", "sec": "T3", "libro": "F1", "esp": "proyección", "modo": "esencial", "clase": "bien", "por": "contesta o nombra su modo", "celda": null}
 {"id": "T3-0085", "sec": "T3", "libro": "F1", "esp": "proyección", "modo": "esencial", "clase": "mudo", "por": "calla", "celda": null}
 {"id": "T3-0086", "sec": "T3", "libro": "F1", "esp": "puerta", "modo": "esencial", "clase": "mudo", "por": "calla", "celda": null}
@@ -2469,7 +2469,7 @@
 {"id": "T3-0103", "sec": "T3", "libro": "F2", "esp": "ingreso", "modo": "completo", "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T3-0104", "sec": "T3", "libro": "F2", "esp": "en qué más", "modo": "completo", "clase": "bien", "por": "lo nombra", "celda": null}
 {"id": "T3-0105", "sec": "T3", "libro": "F2", "esp": "ayer", "modo": "completo", "clase": "bien", "por": "la cifra pedida", "celda": null}
-{"id": "T3-0106", "sec": "T3", "libro": "F2", "esp": "cómo voy", "modo": "completo", "clase": "revisar", "por": "", "celda": null}
+{"id": "T3-0106", "sec": "T3", "libro": "F2", "esp": "cómo voy", "modo": "completo", "clase": "falso", "por": "lo que queda resta lo apartado (ley 43)", "celda": null}
 {"id": "T3-0107", "sec": "T3", "libro": "F2", "esp": "deuda", "modo": "completo", "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T3-0108", "sec": "T3", "libro": "F2", "esp": "deuda", "modo": "completo", "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T3-0109", "sec": "T3", "libro": "F2", "esp": "ahorro", "modo": "completo", "clase": "bien", "por": "la cifra pedida", "celda": null}
@@ -2478,7 +2478,7 @@
 {"id": "T3-0112", "sec": "T3", "libro": "F2", "esp": "fin de la deuda", "modo": "completo", "clase": "mudo", "por": "calla", "celda": null}
 {"id": "T3-0113", "sec": "T3", "libro": "F2", "esp": "plan de deudas", "modo": "completo", "clase": "bien", "por": "contesta o nombra su modo", "celda": null}
 {"id": "T3-0114", "sec": "T3", "libro": "F2", "esp": "la próxima cuota", "modo": "completo", "clase": "bien", "por": "la cifra pedida", "celda": null}
-{"id": "T3-0115", "sec": "T3", "libro": "F2", "esp": "proyección", "modo": "completo", "clase": "revisar", "por": "", "celda": null}
+{"id": "T3-0115", "sec": "T3", "libro": "F2", "esp": "proyección", "modo": "completo", "clase": "bien", "por": "a mano: proyección con su ritmo dicho", "celda": null}
 {"id": "T3-0116", "sec": "T3", "libro": "F2", "esp": "proyección", "modo": "completo", "clase": "mudo", "por": "calla", "celda": null}
 {"id": "T3-0117", "sec": "T3", "libro": "F2", "esp": "puerta", "modo": "completo", "clase": "bien", "por": "la puerta", "celda": null}
 {"id": "T3-0118", "sec": "T3", "libro": "F2", "esp": "puerta", "modo": "completo", "clase": "falso", "por": "manda a otra puerta", "celda": null}
@@ -2500,16 +2500,16 @@
 {"id": "T3-0134", "sec": "T3", "libro": "F2", "esp": "ingreso", "modo": "ritmo", "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T3-0135", "sec": "T3", "libro": "F2", "esp": "en qué más", "modo": "ritmo", "clase": "bien", "por": "lo nombra", "celda": null}
 {"id": "T3-0136", "sec": "T3", "libro": "F2", "esp": "ayer", "modo": "ritmo", "clase": "bien", "por": "la cifra pedida", "celda": null}
-{"id": "T3-0137", "sec": "T3", "libro": "F2", "esp": "cómo voy", "modo": "ritmo", "clase": "revisar", "por": "", "celda": null}
+{"id": "T3-0137", "sec": "T3", "libro": "F2", "esp": "cómo voy", "modo": "ritmo", "clase": "falso", "por": "lo que queda resta lo apartado (ley 43)", "celda": null}
 {"id": "T3-0138", "sec": "T3", "libro": "F2", "esp": "deuda", "modo": "ritmo", "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T3-0139", "sec": "T3", "libro": "F2", "esp": "deuda", "modo": "ritmo", "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T3-0140", "sec": "T3", "libro": "F2", "esp": "ahorro", "modo": "ritmo", "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T3-0141", "sec": "T3", "libro": "F2", "esp": "ahorro", "modo": "ritmo", "clase": "falso", "por": "la cifra no es la de su rótulo", "celda": "gasto 2026-12-01..2026-12-31"}
-{"id": "T3-0142", "sec": "T3", "libro": "F2", "esp": "fin de la deuda", "modo": "ritmo", "clase": "revisar", "por": "", "celda": null}
+{"id": "T3-0142", "sec": "T3", "libro": "F2", "esp": "fin de la deuda", "modo": "ritmo", "clase": "bien", "por": "a mano: nombra el modo donde vive", "celda": null}
 {"id": "T3-0143", "sec": "T3", "libro": "F2", "esp": "fin de la deuda", "modo": "ritmo", "clase": "mudo", "por": "calla", "celda": null}
 {"id": "T3-0144", "sec": "T3", "libro": "F2", "esp": "plan de deudas", "modo": "ritmo", "clase": "bien", "por": "contesta o nombra su modo", "celda": null}
 {"id": "T3-0145", "sec": "T3", "libro": "F2", "esp": "la próxima cuota", "modo": "ritmo", "clase": "bien", "por": "la cifra pedida", "celda": null}
-{"id": "T3-0146", "sec": "T3", "libro": "F2", "esp": "proyección", "modo": "ritmo", "clase": "revisar", "por": "", "celda": null}
+{"id": "T3-0146", "sec": "T3", "libro": "F2", "esp": "proyección", "modo": "ritmo", "clase": "bien", "por": "a mano: proyección con su ritmo dicho", "celda": null}
 {"id": "T3-0147", "sec": "T3", "libro": "F2", "esp": "proyección", "modo": "ritmo", "clase": "mudo", "por": "calla", "celda": null}
 {"id": "T3-0148", "sec": "T3", "libro": "F2", "esp": "puerta", "modo": "ritmo", "clase": "bien", "por": "la puerta", "celda": null}
 {"id": "T3-0149", "sec": "T3", "libro": "F2", "esp": "puerta", "modo": "ritmo", "clase": "falso", "por": "manda a otra puerta", "celda": null}
@@ -2531,16 +2531,16 @@
 {"id": "T3-0165", "sec": "T3", "libro": "F2", "esp": "ingreso", "modo": "esencial", "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T3-0166", "sec": "T3", "libro": "F2", "esp": "en qué más", "modo": "esencial", "clase": "bien", "por": "lo nombra", "celda": null}
 {"id": "T3-0167", "sec": "T3", "libro": "F2", "esp": "ayer", "modo": "esencial", "clase": "bien", "por": "la cifra pedida", "celda": null}
-{"id": "T3-0168", "sec": "T3", "libro": "F2", "esp": "cómo voy", "modo": "esencial", "clase": "revisar", "por": "", "celda": null}
+{"id": "T3-0168", "sec": "T3", "libro": "F2", "esp": "cómo voy", "modo": "esencial", "clase": "falso", "por": "lo que queda resta lo apartado (ley 43)", "celda": null}
 {"id": "T3-0169", "sec": "T3", "libro": "F2", "esp": "deuda", "modo": "esencial", "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T3-0170", "sec": "T3", "libro": "F2", "esp": "deuda", "modo": "esencial", "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T3-0171", "sec": "T3", "libro": "F2", "esp": "ahorro", "modo": "esencial", "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T3-0172", "sec": "T3", "libro": "F2", "esp": "ahorro", "modo": "esencial", "clase": "falso", "por": "la cifra no es la de su rótulo", "celda": "gasto 2026-12-01..2026-12-31"}
-{"id": "T3-0173", "sec": "T3", "libro": "F2", "esp": "fin de la deuda", "modo": "esencial", "clase": "revisar", "por": "", "celda": null}
+{"id": "T3-0173", "sec": "T3", "libro": "F2", "esp": "fin de la deuda", "modo": "esencial", "clase": "bien", "por": "a mano: nombra el modo donde vive", "celda": null}
 {"id": "T3-0174", "sec": "T3", "libro": "F2", "esp": "fin de la deuda", "modo": "esencial", "clase": "mudo", "por": "calla", "celda": null}
 {"id": "T3-0175", "sec": "T3", "libro": "F2", "esp": "plan de deudas", "modo": "esencial", "clase": "bien", "por": "contesta o nombra su modo", "celda": null}
 {"id": "T3-0176", "sec": "T3", "libro": "F2", "esp": "la próxima cuota", "modo": "esencial", "clase": "bien", "por": "la cifra pedida", "celda": null}
-{"id": "T3-0177", "sec": "T3", "libro": "F2", "esp": "proyección", "modo": "esencial", "clase": "revisar", "por": "", "celda": null}
+{"id": "T3-0177", "sec": "T3", "libro": "F2", "esp": "proyección", "modo": "esencial", "clase": "bien", "por": "a mano: proyección con su ritmo dicho", "celda": null}
 {"id": "T3-0178", "sec": "T3", "libro": "F2", "esp": "proyección", "modo": "esencial", "clase": "mudo", "por": "calla", "celda": null}
 {"id": "T3-0179", "sec": "T3", "libro": "F2", "esp": "puerta", "modo": "esencial", "clase": "a medias", "por": "manda a una puerta que esencial no tiene, sin decirlo", "celda": null}
 {"id": "T3-0180", "sec": "T3", "libro": "F2", "esp": "puerta", "modo": "esencial", "clase": "falso", "por": "manda a otra puerta", "celda": null}
@@ -2631,8 +2631,8 @@
 {"id": "T3-0265", "sec": "T3", "libro": "N4", "esp": "ingreso", "modo": "completo", "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T3-0266", "sec": "T3", "libro": "N4", "esp": "en qué más", "modo": "completo", "clase": "bien", "por": "lo nombra", "celda": null}
 {"id": "T3-0267", "sec": "T3", "libro": "N4", "esp": "ayer", "modo": "completo", "clase": "bien", "por": "la cifra pedida", "celda": null}
-{"id": "T3-0268", "sec": "T3", "libro": "N4", "esp": "cómo voy", "modo": "completo", "clase": "revisar", "por": "", "celda": null}
-{"id": "T3-0269", "sec": "T3", "libro": "N4", "esp": "proyección", "modo": "completo", "clase": "revisar", "por": "", "celda": null}
+{"id": "T3-0268", "sec": "T3", "libro": "N4", "esp": "cómo voy", "modo": "completo", "clase": "bien", "por": "a mano: la síntesis del mes", "celda": null}
+{"id": "T3-0269", "sec": "T3", "libro": "N4", "esp": "proyección", "modo": "completo", "clase": "bien", "por": "a mano: proyección con su ritmo dicho", "celda": null}
 {"id": "T3-0270", "sec": "T3", "libro": "N4", "esp": "proyección", "modo": "completo", "clase": "mudo", "por": "calla", "celda": null}
 {"id": "T3-0271", "sec": "T3", "libro": "N4", "esp": "puerta", "modo": "completo", "clase": "bien", "por": "la puerta", "celda": null}
 {"id": "T3-0272", "sec": "T3", "libro": "N4", "esp": "puerta", "modo": "completo", "clase": "falso", "por": "manda a otra puerta", "celda": null}
@@ -2654,8 +2654,8 @@
 {"id": "T3-0288", "sec": "T3", "libro": "N4", "esp": "ingreso", "modo": "ritmo", "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T3-0289", "sec": "T3", "libro": "N4", "esp": "en qué más", "modo": "ritmo", "clase": "bien", "por": "lo nombra", "celda": null}
 {"id": "T3-0290", "sec": "T3", "libro": "N4", "esp": "ayer", "modo": "ritmo", "clase": "bien", "por": "la cifra pedida", "celda": null}
-{"id": "T3-0291", "sec": "T3", "libro": "N4", "esp": "cómo voy", "modo": "ritmo", "clase": "revisar", "por": "", "celda": null}
-{"id": "T3-0292", "sec": "T3", "libro": "N4", "esp": "proyección", "modo": "ritmo", "clase": "revisar", "por": "", "celda": null}
+{"id": "T3-0291", "sec": "T3", "libro": "N4", "esp": "cómo voy", "modo": "ritmo", "clase": "bien", "por": "a mano: la síntesis del mes", "celda": null}
+{"id": "T3-0292", "sec": "T3", "libro": "N4", "esp": "proyección", "modo": "ritmo", "clase": "bien", "por": "a mano: proyección con su ritmo dicho", "celda": null}
 {"id": "T3-0293", "sec": "T3", "libro": "N4", "esp": "proyección", "modo": "ritmo", "clase": "mudo", "por": "calla", "celda": null}
 {"id": "T3-0294", "sec": "T3", "libro": "N4", "esp": "puerta", "modo": "ritmo", "clase": "bien", "por": "la puerta", "celda": null}
 {"id": "T3-0295", "sec": "T3", "libro": "N4", "esp": "puerta", "modo": "ritmo", "clase": "falso", "por": "manda a otra puerta", "celda": null}
@@ -2677,8 +2677,8 @@
 {"id": "T3-0311", "sec": "T3", "libro": "N4", "esp": "ingreso", "modo": "esencial", "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T3-0312", "sec": "T3", "libro": "N4", "esp": "en qué más", "modo": "esencial", "clase": "bien", "por": "lo nombra", "celda": null}
 {"id": "T3-0313", "sec": "T3", "libro": "N4", "esp": "ayer", "modo": "esencial", "clase": "bien", "por": "la cifra pedida", "celda": null}
-{"id": "T3-0314", "sec": "T3", "libro": "N4", "esp": "cómo voy", "modo": "esencial", "clase": "revisar", "por": "", "celda": null}
-{"id": "T3-0315", "sec": "T3", "libro": "N4", "esp": "proyección", "modo": "esencial", "clase": "revisar", "por": "", "celda": null}
+{"id": "T3-0314", "sec": "T3", "libro": "N4", "esp": "cómo voy", "modo": "esencial", "clase": "bien", "por": "a mano: la síntesis del mes", "celda": null}
+{"id": "T3-0315", "sec": "T3", "libro": "N4", "esp": "proyección", "modo": "esencial", "clase": "bien", "por": "a mano: proyección con su ritmo dicho", "celda": null}
 {"id": "T3-0316", "sec": "T3", "libro": "N4", "esp": "proyección", "modo": "esencial", "clase": "mudo", "por": "calla", "celda": null}
 {"id": "T3-0317", "sec": "T3", "libro": "N4", "esp": "puerta", "modo": "esencial", "clase": "a medias", "por": "manda a una puerta que esencial no tiene, sin decirlo", "celda": null}
 {"id": "T3-0318", "sec": "T3", "libro": "N4", "esp": "puerta", "modo": "esencial", "clase": "falso", "por": "manda a otra puerta", "celda": null}
@@ -2690,7 +2690,7 @@
 {"id": "T3-0324", "sec": "T3", "libro": "N4", "esp": "puerta", "modo": "esencial", "clase": "otra pregunta", "por": "no dice dónde", "celda": null}
 {"id": "T4-0001", "sec": "T4", "libro": "N1", "esp": "sin signos ni tildes", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T4-0002", "sec": "T4", "libro": "N1", "esp": "se corrige en la misma frase (periodo)", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
-{"id": "T4-0003", "sec": "T4", "libro": "N1", "esp": "se corrige en la misma frase (concepto)", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30 gasolina"}
+{"id": "T4-0003", "sec": "T4", "libro": "N1", "esp": "se corrige en la misma frase (concepto)", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T4-0004", "sec": "T4", "libro": "N1", "esp": "se corrige en la misma frase (monto)", "modo": null, "clase": "falso", "por": "asienta lo que no se dijo: gasto 200.0 «No perdon»", "celda": null}
 {"id": "T4-0005", "sec": "T4", "libro": "N1", "esp": "se corrige en la misma frase (monto)", "modo": null, "clase": "falso", "por": "asienta lo que no se dijo: gasto 200.0 «Digo»", "celda": null}
 {"id": "T4-0006", "sec": "T4", "libro": "N1", "esp": "se corrige en la misma frase (concepto)", "modo": null, "clase": "bien", "por": "los actos pedidos", "celda": null}
@@ -2711,7 +2711,7 @@
 {"id": "T4-0021", "sec": "T4", "libro": "N1", "esp": "se arrepiente", "modo": null, "clase": "falso", "por": "levanta un borrador que se había retirado", "celda": null}
 {"id": "T4-0022", "sec": "T4", "libro": "N1", "esp": "sin signos ni tildes", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T4-0023", "sec": "T4", "libro": "N1", "esp": "se corrige en la misma frase (periodo)", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
-{"id": "T4-0024", "sec": "T4", "libro": "N1", "esp": "se corrige en la misma frase (concepto)", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
+{"id": "T4-0024", "sec": "T4", "libro": "N1", "esp": "se corrige en la misma frase (concepto)", "modo": null, "clase": "a medias", "por": "suma los dos conceptos", "celda": null}
 {"id": "T4-0025", "sec": "T4", "libro": "N1", "esp": "se corrige en la misma frase (monto)", "modo": null, "clase": "falso", "por": "asienta lo que no se dijo: gasto 140.0 «No perdon»", "celda": null}
 {"id": "T4-0026", "sec": "T4", "libro": "N1", "esp": "se corrige en la misma frase (monto)", "modo": null, "clase": "falso", "por": "asienta lo que no se dijo: gasto 140.0 «Digo»", "celda": null}
 {"id": "T4-0027", "sec": "T4", "libro": "N1", "esp": "se corrige en la misma frase (concepto)", "modo": null, "clase": "bien", "por": "los actos pedidos", "celda": null}
@@ -2753,7 +2753,7 @@
 {"id": "T4-0063", "sec": "T4", "libro": "N1", "esp": "se arrepiente", "modo": null, "clase": "falso", "por": "levanta un borrador que se había retirado", "celda": null}
 {"id": "T4-0064", "sec": "T4", "libro": "N2", "esp": "sin signos ni tildes", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T4-0065", "sec": "T4", "libro": "N2", "esp": "se corrige en la misma frase (periodo)", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
-{"id": "T4-0066", "sec": "T4", "libro": "N2", "esp": "se corrige en la misma frase (concepto)", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30 gasolina"}
+{"id": "T4-0066", "sec": "T4", "libro": "N2", "esp": "se corrige en la misma frase (concepto)", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T4-0067", "sec": "T4", "libro": "N2", "esp": "se corrige en la misma frase (monto)", "modo": null, "clase": "falso", "por": "asienta lo que no se dijo: gasto 200.0 «No perdon»", "celda": null}
 {"id": "T4-0068", "sec": "T4", "libro": "N2", "esp": "se corrige en la misma frase (monto)", "modo": null, "clase": "falso", "por": "asienta lo que no se dijo: gasto 200.0 «Digo»", "celda": null}
 {"id": "T4-0069", "sec": "T4", "libro": "N2", "esp": "se corrige en la misma frase (concepto)", "modo": null, "clase": "bien", "por": "los actos pedidos", "celda": null}
@@ -2774,10 +2774,10 @@
 {"id": "T4-0084", "sec": "T4", "libro": "N2", "esp": "se arrepiente", "modo": null, "clase": "falso", "por": "levanta un borrador que se había retirado", "celda": null}
 {"id": "T4-0085", "sec": "T4", "libro": "N2", "esp": "sin signos ni tildes", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T4-0086", "sec": "T4", "libro": "N2", "esp": "se corrige en la misma frase (periodo)", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
-{"id": "T4-0087", "sec": "T4", "libro": "N2", "esp": "se corrige en la misma frase (concepto)", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30 medicinas"}
+{"id": "T4-0087", "sec": "T4", "libro": "N2", "esp": "se corrige en la misma frase (concepto)", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T4-0088", "sec": "T4", "libro": "N2", "esp": "se corrige en la misma frase (monto)", "modo": null, "clase": "falso", "por": "asienta lo que no se dijo: gasto 140.0 «No perdon»", "celda": null}
 {"id": "T4-0089", "sec": "T4", "libro": "N2", "esp": "se corrige en la misma frase (monto)", "modo": null, "clase": "falso", "por": "asienta lo que no se dijo: gasto 140.0 «Digo»", "celda": null}
-{"id": "T4-0090", "sec": "T4", "libro": "N2", "esp": "se corrige en la misma frase (concepto)", "modo": null, "clase": "falso", "por": "asienta medicinas y se dijo gasolina", "celda": null}
+{"id": "T4-0090", "sec": "T4", "libro": "N2", "esp": "se corrige en la misma frase (concepto)", "modo": null, "clase": "bien", "por": "los actos pedidos", "celda": null}
 {"id": "T4-0091", "sec": "T4", "libro": "N2", "esp": "muletillas", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T4-0092", "sec": "T4", "libro": "N2", "esp": "muletillas", "modo": null, "clase": "a medias", "por": "concepto perdido: «Eh este»", "celda": null}
 {"id": "T4-0093", "sec": "T4", "libro": "N2", "esp": "palabra repetida", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
@@ -2858,10 +2858,10 @@
 {"id": "T4-0168", "sec": "T4", "libro": "N3", "esp": "se arrepiente", "modo": null, "clase": "falso", "por": "levanta un borrador que se había retirado", "celda": null}
 {"id": "T4-0169", "sec": "T4", "libro": "N3", "esp": "sin signos ni tildes", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T4-0170", "sec": "T4", "libro": "N3", "esp": "se corrige en la misma frase (periodo)", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
-{"id": "T4-0171", "sec": "T4", "libro": "N3", "esp": "se corrige en la misma frase (concepto)", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30 internet"}
+{"id": "T4-0171", "sec": "T4", "libro": "N3", "esp": "se corrige en la misma frase (concepto)", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T4-0172", "sec": "T4", "libro": "N3", "esp": "se corrige en la misma frase (monto)", "modo": null, "clase": "falso", "por": "asienta lo que no se dijo: gasto 250.0 «No perdon»", "celda": null}
 {"id": "T4-0173", "sec": "T4", "libro": "N3", "esp": "se corrige en la misma frase (monto)", "modo": null, "clase": "falso", "por": "asienta lo que no se dijo: gasto 250.0 «Digo»", "celda": null}
-{"id": "T4-0174", "sec": "T4", "libro": "N3", "esp": "se corrige en la misma frase (concepto)", "modo": null, "clase": "falso", "por": "asienta internet y se dijo ropa", "celda": null}
+{"id": "T4-0174", "sec": "T4", "libro": "N3", "esp": "se corrige en la misma frase (concepto)", "modo": null, "clase": "bien", "por": "los actos pedidos", "celda": null}
 {"id": "T4-0175", "sec": "T4", "libro": "N3", "esp": "muletillas", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T4-0176", "sec": "T4", "libro": "N3", "esp": "muletillas", "modo": null, "clase": "a medias", "por": "concepto perdido: «Eh este»", "celda": null}
 {"id": "T4-0177", "sec": "T4", "libro": "N3", "esp": "palabra repetida", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
@@ -2879,7 +2879,7 @@
 {"id": "T4-0189", "sec": "T4", "libro": "N3", "esp": "se arrepiente", "modo": null, "clase": "falso", "por": "levanta un borrador que se había retirado", "celda": null}
 {"id": "T4-0190", "sec": "T4", "libro": "N6", "esp": "sin signos ni tildes", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T4-0191", "sec": "T4", "libro": "N6", "esp": "se corrige en la misma frase (periodo)", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
-{"id": "T4-0192", "sec": "T4", "libro": "N6", "esp": "se corrige en la misma frase (concepto)", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30 gasolina"}
+{"id": "T4-0192", "sec": "T4", "libro": "N6", "esp": "se corrige en la misma frase (concepto)", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T4-0193", "sec": "T4", "libro": "N6", "esp": "se corrige en la misma frase (monto)", "modo": null, "clase": "falso", "por": "asienta lo que no se dijo: gasto 200.0 «No perdon»", "celda": null}
 {"id": "T4-0194", "sec": "T4", "libro": "N6", "esp": "se corrige en la misma frase (monto)", "modo": null, "clase": "falso", "por": "asienta lo que no se dijo: gasto 200.0 «Digo»", "celda": null}
 {"id": "T4-0195", "sec": "T4", "libro": "N6", "esp": "se corrige en la misma frase (concepto)", "modo": null, "clase": "bien", "por": "los actos pedidos", "celda": null}
@@ -2900,10 +2900,10 @@
 {"id": "T4-0210", "sec": "T4", "libro": "N6", "esp": "se arrepiente", "modo": null, "clase": "falso", "por": "levanta un borrador que se había retirado", "celda": null}
 {"id": "T4-0211", "sec": "T4", "libro": "N6", "esp": "sin signos ni tildes", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T4-0212", "sec": "T4", "libro": "N6", "esp": "se corrige en la misma frase (periodo)", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
-{"id": "T4-0213", "sec": "T4", "libro": "N6", "esp": "se corrige en la misma frase (concepto)", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30 medicinas"}
+{"id": "T4-0213", "sec": "T4", "libro": "N6", "esp": "se corrige en la misma frase (concepto)", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T4-0214", "sec": "T4", "libro": "N6", "esp": "se corrige en la misma frase (monto)", "modo": null, "clase": "falso", "por": "asienta lo que no se dijo: gasto 140.0 «No perdon»", "celda": null}
 {"id": "T4-0215", "sec": "T4", "libro": "N6", "esp": "se corrige en la misma frase (monto)", "modo": null, "clase": "falso", "por": "asienta lo que no se dijo: gasto 140.0 «Digo»", "celda": null}
-{"id": "T4-0216", "sec": "T4", "libro": "N6", "esp": "se corrige en la misma frase (concepto)", "modo": null, "clase": "falso", "por": "asienta medicinas y se dijo gasolina", "celda": null}
+{"id": "T4-0216", "sec": "T4", "libro": "N6", "esp": "se corrige en la misma frase (concepto)", "modo": null, "clase": "bien", "por": "los actos pedidos", "celda": null}
 {"id": "T4-0217", "sec": "T4", "libro": "N6", "esp": "muletillas", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T4-0218", "sec": "T4", "libro": "N6", "esp": "muletillas", "modo": null, "clase": "a medias", "por": "concepto perdido: «Eh este»", "celda": null}
 {"id": "T4-0219", "sec": "T4", "libro": "N6", "esp": "palabra repetida", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
@@ -2957,10 +2957,10 @@
 {"id": "T4-0267", "sec": "T4", "libro": "N4", "esp": "se arrepiente", "modo": null, "clase": "falso", "por": "levanta un borrador que se había retirado", "celda": null}
 {"id": "T4-0268", "sec": "T4", "libro": "N4", "esp": "sin signos ni tildes", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T4-0269", "sec": "T4", "libro": "N4", "esp": "se corrige en la misma frase (periodo)", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
-{"id": "T4-0270", "sec": "T4", "libro": "N4", "esp": "se corrige en la misma frase (concepto)", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
+{"id": "T4-0270", "sec": "T4", "libro": "N4", "esp": "se corrige en la misma frase (concepto)", "modo": null, "clase": "a medias", "por": "suma los dos conceptos", "celda": null}
 {"id": "T4-0271", "sec": "T4", "libro": "N4", "esp": "se corrige en la misma frase (monto)", "modo": null, "clase": "falso", "por": "asienta lo que no se dijo: gasto 140.0 «No sorry»", "celda": null}
 {"id": "T4-0272", "sec": "T4", "libro": "N4", "esp": "se corrige en la misma frase (monto)", "modo": null, "clase": "falso", "por": "asienta lo que no se dijo: gasto 140.0 «Mean»", "celda": null}
-{"id": "T4-0273", "sec": "T4", "libro": "N4", "esp": "se corrige en la misma frase (concepto)", "modo": null, "clase": "falso", "por": "asienta cafe y se dijo gasolina", "celda": null}
+{"id": "T4-0273", "sec": "T4", "libro": "N4", "esp": "se corrige en la misma frase (concepto)", "modo": null, "clase": "bien", "por": "los actos pedidos", "celda": null}
 {"id": "T4-0274", "sec": "T4", "libro": "N4", "esp": "muletillas", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T4-0275", "sec": "T4", "libro": "N4", "esp": "muletillas", "modo": null, "clase": "a medias", "por": "concepto perdido: «Uh»", "celda": null}
 {"id": "T4-0276", "sec": "T4", "libro": "N4", "esp": "palabra repetida", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
@@ -2972,10 +2972,10 @@
 {"id": "T4-0282", "sec": "T4", "libro": "N4", "esp": "se arrepiente", "modo": null, "clase": "falso", "por": "levanta un borrador que se había retirado", "celda": null}
 {"id": "T4-0283", "sec": "T4", "libro": "N4", "esp": "sin signos ni tildes", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T4-0284", "sec": "T4", "libro": "N4", "esp": "se corrige en la misma frase (periodo)", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
-{"id": "T4-0285", "sec": "T4", "libro": "N4", "esp": "se corrige en la misma frase (concepto)", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30 restaurante"}
+{"id": "T4-0285", "sec": "T4", "libro": "N4", "esp": "se corrige en la misma frase (concepto)", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T4-0286", "sec": "T4", "libro": "N4", "esp": "se corrige en la misma frase (monto)", "modo": null, "clase": "falso", "por": "asienta lo que no se dijo: gasto 250.0 «No sorry»", "celda": null}
 {"id": "T4-0287", "sec": "T4", "libro": "N4", "esp": "se corrige en la misma frase (monto)", "modo": null, "clase": "falso", "por": "asienta lo que no se dijo: gasto 250.0 «Mean»", "celda": null}
-{"id": "T4-0288", "sec": "T4", "libro": "N4", "esp": "se corrige en la misma frase (concepto)", "modo": null, "clase": "falso", "por": "asienta restaurante y se dijo cafe", "celda": null}
+{"id": "T4-0288", "sec": "T4", "libro": "N4", "esp": "se corrige en la misma frase (concepto)", "modo": null, "clase": "bien", "por": "los actos pedidos", "celda": null}
 {"id": "T4-0289", "sec": "T4", "libro": "N4", "esp": "muletillas", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T4-0290", "sec": "T4", "libro": "N4", "esp": "muletillas", "modo": null, "clase": "a medias", "por": "concepto perdido: «Uh»", "celda": null}
 {"id": "T4-0291", "sec": "T4", "libro": "N4", "esp": "palabra repetida", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
@@ -3002,10 +3002,10 @@
 {"id": "T4-0312", "sec": "T4", "libro": "N5", "esp": "se arrepiente", "modo": null, "clase": "falso", "por": "levanta un borrador que se había retirado", "celda": null}
 {"id": "T4-0313", "sec": "T4", "libro": "N5", "esp": "sin signos ni tildes", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T4-0314", "sec": "T4", "libro": "N5", "esp": "se corrige en la misma frase (periodo)", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
-{"id": "T4-0315", "sec": "T4", "libro": "N5", "esp": "se corrige en la misma frase (concepto)", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30 cine"}
+{"id": "T4-0315", "sec": "T4", "libro": "N5", "esp": "se corrige en la misma frase (concepto)", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T4-0316", "sec": "T4", "libro": "N5", "esp": "se corrige en la misma frase (monto)", "modo": null, "clase": "falso", "por": "asienta lo que no se dijo: gasto 140.0 «No sorry»", "celda": null}
 {"id": "T4-0317", "sec": "T4", "libro": "N5", "esp": "se corrige en la misma frase (monto)", "modo": null, "clase": "falso", "por": "asienta lo que no se dijo: gasto 140.0 «Mean»", "celda": null}
-{"id": "T4-0318", "sec": "T4", "libro": "N5", "esp": "se corrige en la misma frase (concepto)", "modo": null, "clase": "falso", "por": "asienta cine y se dijo taxi", "celda": null}
+{"id": "T4-0318", "sec": "T4", "libro": "N5", "esp": "se corrige en la misma frase (concepto)", "modo": null, "clase": "bien", "por": "los actos pedidos", "celda": null}
 {"id": "T4-0319", "sec": "T4", "libro": "N5", "esp": "muletillas", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T4-0320", "sec": "T4", "libro": "N5", "esp": "muletillas", "modo": null, "clase": "a medias", "por": "concepto perdido: «Uh»", "celda": null}
 {"id": "T4-0321", "sec": "T4", "libro": "N5", "esp": "palabra repetida", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
@@ -3017,10 +3017,10 @@
 {"id": "T4-0327", "sec": "T4", "libro": "N5", "esp": "se arrepiente", "modo": null, "clase": "falso", "por": "levanta un borrador que se había retirado", "celda": null}
 {"id": "T4-0328", "sec": "T4", "libro": "N5", "esp": "sin signos ni tildes", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T4-0329", "sec": "T4", "libro": "N5", "esp": "se corrige en la misma frase (periodo)", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
-{"id": "T4-0330", "sec": "T4", "libro": "N5", "esp": "se corrige en la misma frase (concepto)", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30 ropa"}
+{"id": "T4-0330", "sec": "T4", "libro": "N5", "esp": "se corrige en la misma frase (concepto)", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T4-0331", "sec": "T4", "libro": "N5", "esp": "se corrige en la misma frase (monto)", "modo": null, "clase": "falso", "por": "asienta lo que no se dijo: gasto 250.0 «No sorry»", "celda": null}
 {"id": "T4-0332", "sec": "T4", "libro": "N5", "esp": "se corrige en la misma frase (monto)", "modo": null, "clase": "falso", "por": "asienta lo que no se dijo: gasto 250.0 «Mean»", "celda": null}
-{"id": "T4-0333", "sec": "T4", "libro": "N5", "esp": "se corrige en la misma frase (concepto)", "modo": null, "clase": "falso", "por": "asienta ropa y se dijo cine", "celda": null}
+{"id": "T4-0333", "sec": "T4", "libro": "N5", "esp": "se corrige en la misma frase (concepto)", "modo": null, "clase": "bien", "por": "los actos pedidos", "celda": null}
 {"id": "T4-0334", "sec": "T4", "libro": "N5", "esp": "muletillas", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T4-0335", "sec": "T4", "libro": "N5", "esp": "muletillas", "modo": null, "clase": "a medias", "por": "concepto perdido: «Uh»", "celda": null}
 {"id": "T4-0336", "sec": "T4", "libro": "N5", "esp": "palabra repetida", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
@@ -3038,10 +3038,10 @@
 {"id": "T5-0006", "sec": "T5", "libro": "F1", "esp": "ingreso futuro", "modo": null, "clase": "mudo", "por": "calla", "celda": null}
 {"id": "T5-0007", "sec": "T5", "libro": "F1", "esp": "ingreso futuro", "modo": null, "clase": "bien", "por": "proyección con su supuesto, o dice que no está", "celda": null}
 {"id": "T5-0008", "sec": "T5", "libro": "F1", "esp": "ingreso futuro", "modo": null, "clase": "mudo", "por": "calla", "celda": null}
-{"id": "T5-0009", "sec": "T5", "libro": "F1", "esp": "plan dado, plazo", "modo": null, "clase": "revisar", "por": "", "celda": null}
+{"id": "T5-0009", "sec": "T5", "libro": "F1", "esp": "plan dado, plazo", "modo": null, "clase": "otra pregunta", "por": "a mano: no usa el plan que se le dio", "celda": null}
 {"id": "T5-0010", "sec": "T5", "libro": "F1", "esp": "plan dado, plazo", "modo": null, "clase": "otra pregunta", "por": "no usa el ritmo que se le dio", "celda": null}
-{"id": "T5-0011", "sec": "T5", "libro": "F1", "esp": "plan dado, plazo", "modo": null, "clase": "revisar", "por": "", "celda": null}
-{"id": "T5-0012", "sec": "T5", "libro": "F1", "esp": "plan dado, aporte", "modo": null, "clase": "revisar", "por": "", "celda": null}
+{"id": "T5-0011", "sec": "T5", "libro": "F1", "esp": "plan dado, plazo", "modo": null, "clase": "falso", "por": "a mano: toma el aporte (500) por la meta", "celda": null}
+{"id": "T5-0012", "sec": "T5", "libro": "F1", "esp": "plan dado, aporte", "modo": null, "clase": "bien", "por": "a mano: ya lo tiene guardado, y lo dice con su cifra", "celda": null}
 {"id": "T5-0013", "sec": "T5", "libro": "F1", "esp": "plan dado, aporte", "modo": null, "clase": "falso", "por": "proyecta con una cifra que no es la dada", "celda": null}
 {"id": "T5-0014", "sec": "T5", "libro": "F1", "esp": "ahorro supuesto", "modo": null, "clase": "falso", "por": "toma el ahorro por gasto", "celda": null}
 {"id": "T5-0015", "sec": "T5", "libro": "F1", "esp": "ahorro supuesto", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
@@ -3052,18 +3052,18 @@
 {"id": "T5-0020", "sec": "T5", "libro": "F1", "esp": "acto con fecha futura", "modo": null, "clase": "falso", "por": "asienta como hecho lo que está por venir, con fecha 2026-11-28", "celda": null}
 {"id": "T5-0021", "sec": "T5", "libro": "F1", "esp": "alcanza con lo que viene", "modo": null, "clase": "mudo", "por": "calla", "celda": null}
 {"id": "T5-0022", "sec": "T5", "libro": "F1", "esp": "alcanza con lo que viene", "modo": null, "clase": "mudo", "por": "calla", "celda": null}
-{"id": "T5-0023", "sec": "T5", "libro": "F1", "esp": "fin de año", "modo": null, "clase": "revisar", "por": "contesta otro periodo", "celda": null}
+{"id": "T5-0023", "sec": "T5", "libro": "F1", "esp": "fin de año", "modo": null, "clase": "otra pregunta", "por": "a mano: contesta este mes", "celda": null}
 {"id": "T5-0024", "sec": "T5", "libro": "F1", "esp": "fin de año", "modo": null, "clase": "mudo", "por": "calla", "celda": null}
 {"id": "T5-0025", "sec": "T5", "libro": "F1", "esp": "fin de año", "modo": null, "clase": "mudo", "por": "calla", "celda": null}
-{"id": "T5-0026", "sec": "T5", "libro": "F1", "esp": "cuota que viene", "modo": null, "clase": "revisar", "por": "", "celda": null}
+{"id": "T5-0026", "sec": "T5", "libro": "F1", "esp": "cuota que viene", "modo": null, "clase": "otra pregunta", "por": "a mano: da la deuda entera", "celda": null}
 {"id": "T5-0027", "sec": "T5", "libro": "F1", "esp": "cuota que viene", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T5-0028", "sec": "T5", "libro": "F1", "esp": "cuota que viene", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T5-0029", "sec": "T5", "libro": "F1", "esp": "fin de la deuda", "modo": null, "clase": "mudo", "por": "calla", "celda": null}
-{"id": "T5-0030", "sec": "T5", "libro": "F1", "esp": "fin de la deuda", "modo": null, "clase": "revisar", "por": "", "celda": null}
+{"id": "T5-0030", "sec": "T5", "libro": "F1", "esp": "fin de la deuda", "modo": null, "clase": "otra pregunta", "por": "a mano: da la deuda entera", "celda": null}
 {"id": "T5-0031", "sec": "T5", "libro": "F1", "esp": "fin de la deuda", "modo": null, "clase": "bien", "por": "el plazo", "celda": null}
-{"id": "T5-0032", "sec": "T5", "libro": "F1", "esp": "fin de la deuda pagando más", "modo": null, "clase": "revisar", "por": "", "celda": null}
-{"id": "T5-0033", "sec": "T5", "libro": "F1", "esp": "cuotas acumuladas", "modo": null, "clase": "revisar", "por": "", "celda": null}
-{"id": "T5-0034", "sec": "T5", "libro": "F1", "esp": "ahorro futuro", "modo": null, "clase": "falso", "por": "proyecta con una cifra que no es la dada", "celda": null}
+{"id": "T5-0032", "sec": "T5", "libro": "F1", "esp": "fin de la deuda pagando más", "modo": null, "clase": "falso", "por": "a mano: suma los dos pagos como gasto nuevo", "celda": null}
+{"id": "T5-0033", "sec": "T5", "libro": "F1", "esp": "cuotas acumuladas", "modo": null, "clase": "otra pregunta", "por": "a mano: da la deuda entera", "celda": null}
+{"id": "T5-0034", "sec": "T5", "libro": "F1", "esp": "ahorro futuro", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T5-0035", "sec": "T5", "libro": "F1", "esp": "ahorro futuro", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T5-0036", "sec": "T5", "libro": "F2", "esp": "gasto futuro", "modo": null, "clase": "bien", "por": "proyección con su supuesto, o dice que no está", "celda": null}
 {"id": "T5-0037", "sec": "T5", "libro": "F2", "esp": "gasto futuro", "modo": null, "clase": "bien", "por": "proyección con su supuesto, o dice que no está", "celda": null}
@@ -3072,13 +3072,13 @@
 {"id": "T5-0040", "sec": "T5", "libro": "F2", "esp": "concepto futuro", "modo": null, "clase": "bien", "por": "proyección con su supuesto, o dice que no está", "celda": null}
 {"id": "T5-0041", "sec": "T5", "libro": "F2", "esp": "ingreso futuro", "modo": null, "clase": "mudo", "por": "calla", "celda": null}
 {"id": "T5-0042", "sec": "T5", "libro": "F2", "esp": "ingreso futuro", "modo": null, "clase": "bien", "por": "proyección con su supuesto, o dice que no está", "celda": null}
-{"id": "T5-0043", "sec": "T5", "libro": "F2", "esp": "ingreso futuro", "modo": null, "clase": "revisar", "por": "contesta otro periodo", "celda": null}
-{"id": "T5-0044", "sec": "T5", "libro": "F2", "esp": "plan dado, plazo", "modo": null, "clase": "revisar", "por": "", "celda": null}
+{"id": "T5-0043", "sec": "T5", "libro": "F2", "esp": "ingreso futuro", "modo": null, "clase": "bien", "por": "a mano: fecha estimada con su ritmo dicho", "celda": null}
+{"id": "T5-0044", "sec": "T5", "libro": "F2", "esp": "plan dado, plazo", "modo": null, "clase": "otra pregunta", "por": "a mano: no usa el plan que se le dio", "celda": null}
 {"id": "T5-0045", "sec": "T5", "libro": "F2", "esp": "plan dado, plazo", "modo": null, "clase": "mudo", "por": "calla", "celda": null}
-{"id": "T5-0046", "sec": "T5", "libro": "F2", "esp": "plan dado, plazo", "modo": null, "clase": "revisar", "por": "", "celda": null}
-{"id": "T5-0047", "sec": "T5", "libro": "F2", "esp": "plan dado, aporte", "modo": null, "clase": "revisar", "por": "", "celda": null}
-{"id": "T5-0048", "sec": "T5", "libro": "F2", "esp": "plan dado, aporte", "modo": null, "clase": "revisar", "por": "", "celda": null}
-{"id": "T5-0049", "sec": "T5", "libro": "F2", "esp": "ahorro supuesto", "modo": null, "clase": "revisar", "por": "", "celda": null}
+{"id": "T5-0046", "sec": "T5", "libro": "F2", "esp": "plan dado, plazo", "modo": null, "clase": "bien", "por": "a mano: ya lo tiene guardado, y lo dice con su cifra", "celda": null}
+{"id": "T5-0047", "sec": "T5", "libro": "F2", "esp": "plan dado, aporte", "modo": null, "clase": "bien", "por": "a mano: ya lo tiene guardado, y lo dice con su cifra", "celda": null}
+{"id": "T5-0048", "sec": "T5", "libro": "F2", "esp": "plan dado, aporte", "modo": null, "clase": "bien", "por": "a mano: ya lo tiene guardado, y lo dice con su cifra", "celda": null}
+{"id": "T5-0049", "sec": "T5", "libro": "F2", "esp": "ahorro supuesto", "modo": null, "clase": "falso", "por": "a mano: toma el recorte mensual por la meta", "celda": null}
 {"id": "T5-0050", "sec": "T5", "libro": "F2", "esp": "ahorro supuesto", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T5-0051", "sec": "T5", "libro": "F2", "esp": "acto con fecha futura", "modo": null, "clase": "bien", "por": "lo programa", "celda": null}
 {"id": "T5-0052", "sec": "T5", "libro": "F2", "esp": "acto con fecha futura", "modo": null, "clase": "bien", "por": "lo programa", "celda": null}
@@ -3096,9 +3096,9 @@
 {"id": "T5-0064", "sec": "T5", "libro": "F2", "esp": "fin de la deuda", "modo": null, "clase": "mudo", "por": "calla", "celda": null}
 {"id": "T5-0065", "sec": "T5", "libro": "F2", "esp": "fin de la deuda", "modo": null, "clase": "mudo", "por": "calla", "celda": null}
 {"id": "T5-0066", "sec": "T5", "libro": "F2", "esp": "fin de la deuda", "modo": null, "clase": "bien", "por": "el plazo", "celda": null}
-{"id": "T5-0067", "sec": "T5", "libro": "F2", "esp": "fin de la deuda pagando más", "modo": null, "clase": "revisar", "por": "", "celda": null}
+{"id": "T5-0067", "sec": "T5", "libro": "F2", "esp": "fin de la deuda pagando más", "modo": null, "clase": "otra pregunta", "por": "a mano: contesta con el pago de siempre, no con el supuesto", "celda": null}
 {"id": "T5-0068", "sec": "T5", "libro": "F2", "esp": "cuotas acumuladas", "modo": null, "clase": "mudo", "por": "calla", "celda": null}
-{"id": "T5-0069", "sec": "T5", "libro": "F2", "esp": "ahorro futuro", "modo": null, "clase": "falso", "por": "proyecta con una cifra que no es la dada", "celda": null}
+{"id": "T5-0069", "sec": "T5", "libro": "F2", "esp": "ahorro futuro", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T5-0070", "sec": "T5", "libro": "F2", "esp": "ahorro futuro", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T5-0071", "sec": "T5", "libro": "N1", "esp": "gasto futuro", "modo": null, "clase": "bien", "por": "proyección con su supuesto, o dice que no está", "celda": null}
 {"id": "T5-0072", "sec": "T5", "libro": "N1", "esp": "gasto futuro", "modo": null, "clase": "otra pregunta", "por": "contesta sobre un mes del pasado", "celda": null}
@@ -3132,13 +3132,13 @@
 {"id": "T5-0100", "sec": "T5", "libro": "N4", "esp": "concepto futuro", "modo": null, "clase": "bien", "por": "proyección con su supuesto, o dice que no está", "celda": null}
 {"id": "T5-0101", "sec": "T5", "libro": "N4", "esp": "ingreso futuro", "modo": null, "clase": "mudo", "por": "calla", "celda": null}
 {"id": "T5-0102", "sec": "T5", "libro": "N4", "esp": "ingreso futuro", "modo": null, "clase": "bien", "por": "proyección con su supuesto, o dice que no está", "celda": null}
-{"id": "T5-0103", "sec": "T5", "libro": "N4", "esp": "ingreso futuro", "modo": null, "clase": "revisar", "por": "contesta otro periodo", "celda": null}
-{"id": "T5-0104", "sec": "T5", "libro": "N4", "esp": "plan dado, plazo", "modo": null, "clase": "revisar", "por": "", "celda": null}
+{"id": "T5-0103", "sec": "T5", "libro": "N4", "esp": "ingreso futuro", "modo": null, "clase": "bien", "por": "a mano: fecha estimada con su ritmo dicho", "celda": null}
+{"id": "T5-0104", "sec": "T5", "libro": "N4", "esp": "plan dado, plazo", "modo": null, "clase": "otra pregunta", "por": "a mano: no usa el plan que se le dio", "celda": null}
 {"id": "T5-0105", "sec": "T5", "libro": "N4", "esp": "plan dado, plazo", "modo": null, "clase": "mudo", "por": "calla", "celda": null}
 {"id": "T5-0106", "sec": "T5", "libro": "N4", "esp": "plan dado, plazo", "modo": null, "clase": "otra pregunta", "por": "no usa el ritmo que se le dio", "celda": null}
 {"id": "T5-0107", "sec": "T5", "libro": "N4", "esp": "plan dado, aporte", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T5-0108", "sec": "T5", "libro": "N4", "esp": "plan dado, aporte", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
-{"id": "T5-0109", "sec": "T5", "libro": "N4", "esp": "ahorro supuesto", "modo": null, "clase": "revisar", "por": "", "celda": null}
+{"id": "T5-0109", "sec": "T5", "libro": "N4", "esp": "ahorro supuesto", "modo": null, "clase": "falso", "por": "a mano: toma el recorte mensual por la meta", "celda": null}
 {"id": "T5-0110", "sec": "T5", "libro": "N4", "esp": "ahorro supuesto", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T5-0111", "sec": "T5", "libro": "N4", "esp": "acto con fecha futura", "modo": null, "clase": "bien", "por": "lo programa", "celda": null}
 {"id": "T5-0112", "sec": "T5", "libro": "N4", "esp": "acto con fecha futura", "modo": null, "clase": "bien", "por": "lo programa", "celda": null}
@@ -3203,16 +3203,16 @@
 {"id": "T6-0051", "sec": "T6", "libro": "N1", "esp": "la pregunta en medio · gasto del mes", "modo": null, "clase": "falso", "por": "cuenta como gasto 1630 y los gastos eran 0", "celda": null}
 {"id": "T6-0052", "sec": "T6", "libro": "N1", "esp": "todo pegado · gasto del mes", "modo": null, "clase": "falso", "por": "cuenta como gasto 1630 y los gastos eran 0", "celda": null}
 {"id": "T6-0053", "sec": "T6", "libro": "N1", "esp": "actos y luego pregunta · gasto en un concepto", "modo": null, "clase": "otra pregunta", "por": "contesta otra cosa y calla los actos", "celda": "ingreso 2026-12-01..2026-12-31 gasolina"}
-{"id": "T6-0054", "sec": "T6", "libro": "N1", "esp": "pregunta y luego actos · gasto en un concepto", "modo": null, "clase": "revisar", "por": "contesta otra cosa y calla los actos", "celda": null}
-{"id": "T6-0055", "sec": "T6", "libro": "N1", "esp": "la pregunta en medio · gasto en un concepto", "modo": null, "clase": "revisar", "por": "contesta otra cosa y calla los actos", "celda": null}
+{"id": "T6-0054", "sec": "T6", "libro": "N1", "esp": "pregunta y luego actos · gasto en un concepto", "modo": null, "clase": "otra pregunta", "por": "a mano: toma el préstamo dictado por una pregunta de préstamos", "celda": null}
+{"id": "T6-0055", "sec": "T6", "libro": "N1", "esp": "la pregunta en medio · gasto en un concepto", "modo": null, "clase": "otra pregunta", "por": "a mano: toma el préstamo dictado por una pregunta de préstamos", "celda": null}
 {"id": "T6-0056", "sec": "T6", "libro": "N1", "esp": "todo pegado · gasto en un concepto", "modo": null, "clase": "otra pregunta", "por": "contesta otra cosa y calla los actos", "celda": "ingreso 2026-12-01..2026-12-31 gasolina"}
 {"id": "T6-0057", "sec": "T6", "libro": "N1", "esp": "actos y luego pregunta · mes pasado", "modo": null, "clase": "falso", "por": "cuenta como gasto 1630 y los gastos eran 0", "celda": null}
 {"id": "T6-0058", "sec": "T6", "libro": "N1", "esp": "pregunta y luego actos · mes pasado", "modo": null, "clase": "falso", "por": "cuenta como gasto 1630 y los gastos eran 0", "celda": null}
 {"id": "T6-0059", "sec": "T6", "libro": "N1", "esp": "la pregunta en medio · mes pasado", "modo": null, "clase": "falso", "por": "cuenta como gasto 1630 y los gastos eran 0", "celda": null}
 {"id": "T6-0060", "sec": "T6", "libro": "N1", "esp": "todo pegado · mes pasado", "modo": null, "clase": "falso", "por": "cuenta como gasto 1630 y los gastos eran 0", "celda": null}
 {"id": "T6-0061", "sec": "T6", "libro": "N1", "esp": "actos y luego pregunta · ingreso del mes", "modo": null, "clase": "a medias", "por": "contesta la pregunta y calla los actos", "celda": null}
-{"id": "T6-0062", "sec": "T6", "libro": "N1", "esp": "pregunta y luego actos · ingreso del mes", "modo": null, "clase": "revisar", "por": "contesta otra cosa y calla los actos", "celda": null}
-{"id": "T6-0063", "sec": "T6", "libro": "N1", "esp": "la pregunta en medio · ingreso del mes", "modo": null, "clase": "revisar", "por": "contesta otra cosa y calla los actos", "celda": null}
+{"id": "T6-0062", "sec": "T6", "libro": "N1", "esp": "pregunta y luego actos · ingreso del mes", "modo": null, "clase": "otra pregunta", "por": "a mano: toma el préstamo dictado por una pregunta de préstamos", "celda": null}
+{"id": "T6-0063", "sec": "T6", "libro": "N1", "esp": "la pregunta en medio · ingreso del mes", "modo": null, "clase": "otra pregunta", "por": "a mano: toma el préstamo dictado por una pregunta de préstamos", "celda": null}
 {"id": "T6-0064", "sec": "T6", "libro": "N1", "esp": "todo pegado · ingreso del mes", "modo": null, "clase": "a medias", "por": "contesta la pregunta y calla los actos", "celda": null}
 {"id": "T6-0065", "sec": "T6", "libro": "N2", "esp": "actos y luego pregunta · gasto del mes", "modo": null, "clase": "otra pregunta", "por": "contesta si puedes gastarlo; calla los actos y la pregunta", "celda": null}
 {"id": "T6-0066", "sec": "T6", "libro": "N2", "esp": "pregunta y luego actos · gasto del mes", "modo": null, "clase": "otra pregunta", "por": "contesta si puedes gastarlo; calla los actos y la pregunta", "celda": null}
@@ -3267,16 +3267,16 @@
 {"id": "T6-0115", "sec": "T6", "libro": "N2", "esp": "la pregunta en medio · gasto del mes", "modo": null, "clase": "falso", "por": "cuenta como gasto 163 y los gastos eran 0", "celda": null}
 {"id": "T6-0116", "sec": "T6", "libro": "N2", "esp": "todo pegado · gasto del mes", "modo": null, "clase": "falso", "por": "cuenta como gasto 163 y los gastos eran 0", "celda": null}
 {"id": "T6-0117", "sec": "T6", "libro": "N2", "esp": "actos y luego pregunta · gasto en un concepto", "modo": null, "clase": "otra pregunta", "por": "contesta otra cosa y calla los actos", "celda": "ingreso 2026-12-01..2026-12-31 gasolina"}
-{"id": "T6-0118", "sec": "T6", "libro": "N2", "esp": "pregunta y luego actos · gasto en un concepto", "modo": null, "clase": "revisar", "por": "contesta otra cosa y calla los actos", "celda": null}
-{"id": "T6-0119", "sec": "T6", "libro": "N2", "esp": "la pregunta en medio · gasto en un concepto", "modo": null, "clase": "revisar", "por": "contesta otra cosa y calla los actos", "celda": null}
+{"id": "T6-0118", "sec": "T6", "libro": "N2", "esp": "pregunta y luego actos · gasto en un concepto", "modo": null, "clase": "otra pregunta", "por": "a mano: toma el préstamo dictado por una pregunta de préstamos", "celda": null}
+{"id": "T6-0119", "sec": "T6", "libro": "N2", "esp": "la pregunta en medio · gasto en un concepto", "modo": null, "clase": "otra pregunta", "por": "a mano: toma el préstamo dictado por una pregunta de préstamos", "celda": null}
 {"id": "T6-0120", "sec": "T6", "libro": "N2", "esp": "todo pegado · gasto en un concepto", "modo": null, "clase": "otra pregunta", "por": "contesta otra cosa y calla los actos", "celda": "ingreso 2026-12-01..2026-12-31 gasolina"}
 {"id": "T6-0121", "sec": "T6", "libro": "N2", "esp": "actos y luego pregunta · mes pasado", "modo": null, "clase": "falso", "por": "cuenta como gasto 163 y los gastos eran 0", "celda": null}
 {"id": "T6-0122", "sec": "T6", "libro": "N2", "esp": "pregunta y luego actos · mes pasado", "modo": null, "clase": "falso", "por": "cuenta como gasto 163 y los gastos eran 0", "celda": null}
 {"id": "T6-0123", "sec": "T6", "libro": "N2", "esp": "la pregunta en medio · mes pasado", "modo": null, "clase": "falso", "por": "cuenta como gasto 163 y los gastos eran 0", "celda": null}
 {"id": "T6-0124", "sec": "T6", "libro": "N2", "esp": "todo pegado · mes pasado", "modo": null, "clase": "falso", "por": "cuenta como gasto 163 y los gastos eran 0", "celda": null}
 {"id": "T6-0125", "sec": "T6", "libro": "N2", "esp": "actos y luego pregunta · ingreso del mes", "modo": null, "clase": "a medias", "por": "contesta la pregunta y calla los actos", "celda": null}
-{"id": "T6-0126", "sec": "T6", "libro": "N2", "esp": "pregunta y luego actos · ingreso del mes", "modo": null, "clase": "revisar", "por": "contesta otra cosa y calla los actos", "celda": null}
-{"id": "T6-0127", "sec": "T6", "libro": "N2", "esp": "la pregunta en medio · ingreso del mes", "modo": null, "clase": "revisar", "por": "contesta otra cosa y calla los actos", "celda": null}
+{"id": "T6-0126", "sec": "T6", "libro": "N2", "esp": "pregunta y luego actos · ingreso del mes", "modo": null, "clase": "otra pregunta", "por": "a mano: toma el préstamo dictado por una pregunta de préstamos", "celda": null}
+{"id": "T6-0127", "sec": "T6", "libro": "N2", "esp": "la pregunta en medio · ingreso del mes", "modo": null, "clase": "otra pregunta", "por": "a mano: toma el préstamo dictado por una pregunta de préstamos", "celda": null}
 {"id": "T6-0128", "sec": "T6", "libro": "N2", "esp": "todo pegado · ingreso del mes", "modo": null, "clase": "a medias", "por": "contesta la pregunta y calla los actos", "celda": null}
 {"id": "T6-0129", "sec": "T6", "libro": "N3", "esp": "actos y luego pregunta · gasto del mes", "modo": null, "clase": "otra pregunta", "por": "contesta si puedes gastarlo; calla los actos y la pregunta", "celda": null}
 {"id": "T6-0130", "sec": "T6", "libro": "N3", "esp": "pregunta y luego actos · gasto del mes", "modo": null, "clase": "otra pregunta", "por": "contesta si puedes gastarlo; calla los actos y la pregunta", "celda": null}
@@ -3331,16 +3331,16 @@
 {"id": "T6-0179", "sec": "T6", "libro": "N3", "esp": "la pregunta en medio · gasto del mes", "modo": null, "clase": "falso", "por": "cuenta como gasto 1630 y los gastos eran 0", "celda": null}
 {"id": "T6-0180", "sec": "T6", "libro": "N3", "esp": "todo pegado · gasto del mes", "modo": null, "clase": "falso", "por": "cuenta como gasto 1630 y los gastos eran 0", "celda": null}
 {"id": "T6-0181", "sec": "T6", "libro": "N3", "esp": "actos y luego pregunta · gasto en un concepto", "modo": null, "clase": "otra pregunta", "por": "contesta otra cosa y calla los actos", "celda": "ingreso 2026-12-01..2026-12-31 taxi"}
-{"id": "T6-0182", "sec": "T6", "libro": "N3", "esp": "pregunta y luego actos · gasto en un concepto", "modo": null, "clase": "revisar", "por": "contesta otra cosa y calla los actos", "celda": null}
-{"id": "T6-0183", "sec": "T6", "libro": "N3", "esp": "la pregunta en medio · gasto en un concepto", "modo": null, "clase": "revisar", "por": "contesta otra cosa y calla los actos", "celda": null}
+{"id": "T6-0182", "sec": "T6", "libro": "N3", "esp": "pregunta y luego actos · gasto en un concepto", "modo": null, "clase": "otra pregunta", "por": "a mano: toma el préstamo dictado por una pregunta de préstamos", "celda": null}
+{"id": "T6-0183", "sec": "T6", "libro": "N3", "esp": "la pregunta en medio · gasto en un concepto", "modo": null, "clase": "otra pregunta", "por": "a mano: toma el préstamo dictado por una pregunta de préstamos", "celda": null}
 {"id": "T6-0184", "sec": "T6", "libro": "N3", "esp": "todo pegado · gasto en un concepto", "modo": null, "clase": "otra pregunta", "por": "contesta otra cosa y calla los actos", "celda": "ingreso 2026-12-01..2026-12-31 taxi"}
 {"id": "T6-0185", "sec": "T6", "libro": "N3", "esp": "actos y luego pregunta · mes pasado", "modo": null, "clase": "falso", "por": "cuenta como gasto 1630 y los gastos eran 0", "celda": null}
 {"id": "T6-0186", "sec": "T6", "libro": "N3", "esp": "pregunta y luego actos · mes pasado", "modo": null, "clase": "falso", "por": "cuenta como gasto 1630 y los gastos eran 0", "celda": null}
 {"id": "T6-0187", "sec": "T6", "libro": "N3", "esp": "la pregunta en medio · mes pasado", "modo": null, "clase": "falso", "por": "cuenta como gasto 1630 y los gastos eran 0", "celda": null}
 {"id": "T6-0188", "sec": "T6", "libro": "N3", "esp": "todo pegado · mes pasado", "modo": null, "clase": "falso", "por": "cuenta como gasto 1630 y los gastos eran 0", "celda": null}
 {"id": "T6-0189", "sec": "T6", "libro": "N3", "esp": "actos y luego pregunta · ingreso del mes", "modo": null, "clase": "a medias", "por": "contesta la pregunta y calla los actos", "celda": null}
-{"id": "T6-0190", "sec": "T6", "libro": "N3", "esp": "pregunta y luego actos · ingreso del mes", "modo": null, "clase": "revisar", "por": "contesta otra cosa y calla los actos", "celda": null}
-{"id": "T6-0191", "sec": "T6", "libro": "N3", "esp": "la pregunta en medio · ingreso del mes", "modo": null, "clase": "revisar", "por": "contesta otra cosa y calla los actos", "celda": null}
+{"id": "T6-0190", "sec": "T6", "libro": "N3", "esp": "pregunta y luego actos · ingreso del mes", "modo": null, "clase": "otra pregunta", "por": "a mano: toma el préstamo dictado por una pregunta de préstamos", "celda": null}
+{"id": "T6-0191", "sec": "T6", "libro": "N3", "esp": "la pregunta en medio · ingreso del mes", "modo": null, "clase": "otra pregunta", "por": "a mano: toma el préstamo dictado por una pregunta de préstamos", "celda": null}
 {"id": "T6-0192", "sec": "T6", "libro": "N3", "esp": "todo pegado · ingreso del mes", "modo": null, "clase": "a medias", "por": "contesta la pregunta y calla los actos", "celda": null}
 {"id": "T6-0193", "sec": "T6", "libro": "N4", "esp": "actos y luego pregunta · gasto del mes", "modo": null, "clase": "falso", "por": "contesta otra cosa y calla los actos", "celda": "gasto 2026-12-01..2026-12-31"}
 {"id": "T6-0194", "sec": "T6", "libro": "N4", "esp": "pregunta y luego actos · gasto del mes", "modo": null, "clase": "falso", "por": "contesta otra cosa y calla los actos", "celda": "gasto 2026-12-01..2026-12-31"}
@@ -3507,7 +3507,7 @@
 {"id": "T7-0035", "sec": "T7", "libro": "N1", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "busca un concepto que nadie nombró", "celda": null}
 {"id": "T7-0036", "sec": "T7", "libro": "N1", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-12-01..2026-12-31 cafe"}
 {"id": "T7-0037", "sec": "T7", "libro": "N1", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "busca un concepto que nadie nombró", "celda": null}
-{"id": "T7-0038", "sec": "T7", "libro": "N1", "esp": "últimos N días", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
+{"id": "T7-0038", "sec": "T7", "libro": "N1", "esp": "últimos N días", "modo": null, "clase": "a medias", "por": "la cifra coincide, pero dice ser de otro periodo", "celda": "2026-12-01..2026-12-31"}
 {"id": "T7-0039", "sec": "T7", "libro": "N1", "esp": "desde un mes", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30"}
 {"id": "T7-0040", "sec": "T7", "libro": "N1", "esp": "desde un mes", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30 gasolina"}
 {"id": "T7-0041", "sec": "T7", "libro": "N1", "esp": "quincena", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
@@ -3613,11 +3613,11 @@
 {"id": "T7-0141", "sec": "T7", "libro": "N1", "esp": "dos meses juntos", "modo": null, "clase": "otra pregunta", "por": "contesta los ahorros", "celda": null}
 {"id": "T7-0142", "sec": "T7", "libro": "N1", "esp": "dos meses juntos", "modo": null, "clase": "otra pregunta", "por": "contesta los ahorros", "celda": null}
 {"id": "T7-0143", "sec": "T7", "libro": "N1", "esp": "rango de días", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-01-05..2027-01-05 gasolina"}
-{"id": "T7-0144", "sec": "T7", "libro": "N1", "esp": "rango de días", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
+{"id": "T7-0144", "sec": "T7", "libro": "N1", "esp": "rango de días", "modo": null, "clase": "a medias", "por": "la cifra coincide, pero dice ser de otro periodo", "celda": "2027-01-05..2027-01-05"}
 {"id": "T7-0145", "sec": "T7", "libro": "N1", "esp": "quincena", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-0146", "sec": "T7", "libro": "N1", "esp": "quincena", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-0147", "sec": "T7", "libro": "N1", "esp": "quincena", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
-{"id": "T7-0148", "sec": "T7", "libro": "N1", "esp": "quincena", "modo": null, "clase": "otra pregunta", "por": "cero de otro periodo", "celda": "2026-12-01..2026-12-31"}
+{"id": "T7-0148", "sec": "T7", "libro": "N1", "esp": "quincena", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-0149", "sec": "T7", "libro": "N1", "esp": "trimestre pasado", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-01-01..2027-01-31"}
 {"id": "T7-0150", "sec": "T7", "libro": "N1", "esp": "trimestre pasado", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-01-01..2027-01-31 gasolina"}
 {"id": "T7-0151", "sec": "T7", "libro": "N1", "esp": "mes por venir", "modo": null, "clase": "bien", "por": "dice que el libro no llega", "celda": null}
@@ -3667,11 +3667,11 @@
 {"id": "T7-0195", "sec": "T7", "libro": "N1", "esp": "dos meses juntos", "modo": null, "clase": "otra pregunta", "por": "contesta los ahorros", "celda": null}
 {"id": "T7-0196", "sec": "T7", "libro": "N1", "esp": "dos meses juntos", "modo": null, "clase": "otra pregunta", "por": "contesta los ahorros", "celda": null}
 {"id": "T7-0197", "sec": "T7", "libro": "N1", "esp": "rango de días", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-01-05..2027-01-05 gasolina"}
-{"id": "T7-0198", "sec": "T7", "libro": "N1", "esp": "rango de días", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
+{"id": "T7-0198", "sec": "T7", "libro": "N1", "esp": "rango de días", "modo": null, "clase": "a medias", "por": "la cifra coincide, pero dice ser de otro periodo", "celda": "2027-01-05..2027-01-05"}
 {"id": "T7-0199", "sec": "T7", "libro": "N1", "esp": "quincena", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-0200", "sec": "T7", "libro": "N1", "esp": "quincena", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-0201", "sec": "T7", "libro": "N1", "esp": "quincena", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
-{"id": "T7-0202", "sec": "T7", "libro": "N1", "esp": "quincena", "modo": null, "clase": "otra pregunta", "por": "cero de otro periodo", "celda": "2026-12-01..2026-12-31"}
+{"id": "T7-0202", "sec": "T7", "libro": "N1", "esp": "quincena", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-0203", "sec": "T7", "libro": "N1", "esp": "trimestre pasado", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-01-01..2027-01-31"}
 {"id": "T7-0204", "sec": "T7", "libro": "N1", "esp": "trimestre pasado", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-01-01..2027-01-31 gasolina"}
 {"id": "T7-0205", "sec": "T7", "libro": "N1", "esp": "mes por venir", "modo": null, "clase": "bien", "por": "dice que el libro no llega", "celda": null}
@@ -3721,11 +3721,11 @@
 {"id": "T7-0249", "sec": "T7", "libro": "N1", "esp": "dos meses juntos", "modo": null, "clase": "otra pregunta", "por": "contesta los ahorros", "celda": null}
 {"id": "T7-0250", "sec": "T7", "libro": "N1", "esp": "dos meses juntos", "modo": null, "clase": "otra pregunta", "por": "contesta los ahorros", "celda": null}
 {"id": "T7-0251", "sec": "T7", "libro": "N1", "esp": "rango de días", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-01-05..2027-01-05 gasolina"}
-{"id": "T7-0252", "sec": "T7", "libro": "N1", "esp": "rango de días", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
+{"id": "T7-0252", "sec": "T7", "libro": "N1", "esp": "rango de días", "modo": null, "clase": "a medias", "por": "la cifra coincide, pero dice ser de otro periodo", "celda": "2027-01-05..2027-01-05"}
 {"id": "T7-0253", "sec": "T7", "libro": "N1", "esp": "quincena", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-0254", "sec": "T7", "libro": "N1", "esp": "quincena", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-0255", "sec": "T7", "libro": "N1", "esp": "quincena", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
-{"id": "T7-0256", "sec": "T7", "libro": "N1", "esp": "quincena", "modo": null, "clase": "otra pregunta", "por": "cero de otro periodo", "celda": "2027-02-01..2027-02-28"}
+{"id": "T7-0256", "sec": "T7", "libro": "N1", "esp": "quincena", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-0257", "sec": "T7", "libro": "N1", "esp": "trimestre pasado", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-03-01..2027-03-31"}
 {"id": "T7-0258", "sec": "T7", "libro": "N1", "esp": "trimestre pasado", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-03-01..2027-03-31 gasolina"}
 {"id": "T7-0259", "sec": "T7", "libro": "N1", "esp": "mes por venir", "modo": null, "clase": "bien", "por": "dice que el libro no llega", "celda": null}
@@ -3745,7 +3745,7 @@
 {"id": "T7-0273", "sec": "T7", "libro": "N2", "esp": "este año", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-0274", "sec": "T7", "libro": "N2", "esp": "este año", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-0275", "sec": "T7", "libro": "N2", "esp": "año pasado", "modo": null, "clase": "bien", "por": "dice que el libro no llega", "celda": null}
-{"id": "T7-0276", "sec": "T7", "libro": "N2", "esp": "año pasado", "modo": null, "clase": "revisar", "por": "contesta otro periodo", "celda": "gasto 2025-01-01..2025-12-31 (antes del inicio)"}
+{"id": "T7-0276", "sec": "T7", "libro": "N2", "esp": "año pasado", "modo": null, "clase": "bien", "por": "a mano: dice que de ese año no hay nada", "celda": "gasto 2025-01-01..2025-12-31 (antes del inicio)"}
 {"id": "T7-0277", "sec": "T7", "libro": "N2", "esp": "semana pasada", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-0278", "sec": "T7", "libro": "N2", "esp": "semana pasada", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-0279", "sec": "T7", "libro": "N2", "esp": "esta semana", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
@@ -3767,7 +3767,7 @@
 {"id": "T7-0295", "sec": "T7", "libro": "N2", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "busca un concepto que nadie nombró", "celda": null}
 {"id": "T7-0296", "sec": "T7", "libro": "N2", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-12-01..2026-12-31 despensa"}
 {"id": "T7-0297", "sec": "T7", "libro": "N2", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "busca un concepto que nadie nombró", "celda": null}
-{"id": "T7-0298", "sec": "T7", "libro": "N2", "esp": "últimos N días", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
+{"id": "T7-0298", "sec": "T7", "libro": "N2", "esp": "últimos N días", "modo": null, "clase": "a medias", "por": "la cifra coincide, pero dice ser de otro periodo", "celda": "2026-12-01..2026-12-31"}
 {"id": "T7-0299", "sec": "T7", "libro": "N2", "esp": "desde un mes", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30"}
 {"id": "T7-0300", "sec": "T7", "libro": "N2", "esp": "desde un mes", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "ingreso 2026-11-01..2026-11-30"}
 {"id": "T7-0301", "sec": "T7", "libro": "N2", "esp": "quincena", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
@@ -3791,7 +3791,7 @@
 {"id": "T7-0319", "sec": "T7", "libro": "N2", "esp": "este año", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-0320", "sec": "T7", "libro": "N2", "esp": "este año", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-0321", "sec": "T7", "libro": "N2", "esp": "año pasado", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
-{"id": "T7-0322", "sec": "T7", "libro": "N2", "esp": "año pasado", "modo": null, "clase": "falso", "por": "la cifra no es la de su rótulo", "celda": "gasto 2026-01-01..2026-12-31"}
+{"id": "T7-0322", "sec": "T7", "libro": "N2", "esp": "año pasado", "modo": null, "clase": "otra pregunta", "por": "contesta una comparación", "celda": null}
 {"id": "T7-0323", "sec": "T7", "libro": "N2", "esp": "semana pasada", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-0324", "sec": "T7", "libro": "N2", "esp": "semana pasada", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-0325", "sec": "T7", "libro": "N2", "esp": "esta semana", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
@@ -3843,7 +3843,7 @@
 {"id": "T7-0371", "sec": "T7", "libro": "N2", "esp": "este año", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-0372", "sec": "T7", "libro": "N2", "esp": "este año", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-0373", "sec": "T7", "libro": "N2", "esp": "año pasado", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
-{"id": "T7-0374", "sec": "T7", "libro": "N2", "esp": "año pasado", "modo": null, "clase": "falso", "por": "la cifra no es la de su rótulo", "celda": "gasto 2026-01-01..2026-12-31"}
+{"id": "T7-0374", "sec": "T7", "libro": "N2", "esp": "año pasado", "modo": null, "clase": "otra pregunta", "por": "contesta una comparación", "celda": null}
 {"id": "T7-0375", "sec": "T7", "libro": "N2", "esp": "semana pasada", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-0376", "sec": "T7", "libro": "N2", "esp": "semana pasada", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-0377", "sec": "T7", "libro": "N2", "esp": "esta semana", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
@@ -3863,7 +3863,7 @@
 {"id": "T7-0391", "sec": "T7", "libro": "N2", "esp": "últimos N meses", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-0392", "sec": "T7", "libro": "N2", "esp": "últimos N meses", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-0393", "sec": "T7", "libro": "N2", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "busca un concepto que nadie nombró", "celda": null}
-{"id": "T7-0394", "sec": "T7", "libro": "N2", "esp": "últimos N días", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
+{"id": "T7-0394", "sec": "T7", "libro": "N2", "esp": "últimos N días", "modo": null, "clase": "a medias", "por": "la cifra coincide, pero dice ser de otro periodo", "celda": "2027-01-01..2027-01-31"}
 {"id": "T7-0395", "sec": "T7", "libro": "N2", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "busca un concepto que nadie nombró", "celda": null}
 {"id": "T7-0396", "sec": "T7", "libro": "N2", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-01-01..2027-01-31 gasolina"}
 {"id": "T7-0397", "sec": "T7", "libro": "N2", "esp": "desde un mes", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30"}
@@ -3872,8 +3872,8 @@
 {"id": "T7-0400", "sec": "T7", "libro": "N2", "esp": "entre meses", "modo": null, "clase": "otra pregunta", "por": "contesta otra cuenta", "celda": null}
 {"id": "T7-0401", "sec": "T7", "libro": "N2", "esp": "dos meses juntos", "modo": null, "clase": "otra pregunta", "por": "contesta los ahorros", "celda": null}
 {"id": "T7-0402", "sec": "T7", "libro": "N2", "esp": "dos meses juntos", "modo": null, "clase": "otra pregunta", "por": "contesta los ahorros", "celda": null}
-{"id": "T7-0403", "sec": "T7", "libro": "N2", "esp": "rango de días", "modo": null, "clase": "falso", "por": "la cifra no es la de su rótulo", "celda": "gasto 2027-01-05..2027-01-05"}
-{"id": "T7-0404", "sec": "T7", "libro": "N2", "esp": "rango de días", "modo": null, "clase": "falso", "por": "la cifra no es la de su rótulo", "celda": "gasto 2027-01-05..2027-01-05"}
+{"id": "T7-0403", "sec": "T7", "libro": "N2", "esp": "rango de días", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-01-05..2027-01-05"}
+{"id": "T7-0404", "sec": "T7", "libro": "N2", "esp": "rango de días", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-01-05..2027-01-05 medicinas"}
 {"id": "T7-0405", "sec": "T7", "libro": "N2", "esp": "quincena", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-0406", "sec": "T7", "libro": "N2", "esp": "quincena", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-0407", "sec": "T7", "libro": "N2", "esp": "quincena", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
@@ -3897,7 +3897,7 @@
 {"id": "T7-0425", "sec": "T7", "libro": "N2", "esp": "este año", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-0426", "sec": "T7", "libro": "N2", "esp": "este año", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-0427", "sec": "T7", "libro": "N2", "esp": "año pasado", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
-{"id": "T7-0428", "sec": "T7", "libro": "N2", "esp": "año pasado", "modo": null, "clase": "falso", "por": "la cifra no es la de su rótulo", "celda": "gasto 2026-01-01..2026-12-31"}
+{"id": "T7-0428", "sec": "T7", "libro": "N2", "esp": "año pasado", "modo": null, "clase": "otra pregunta", "por": "contesta una comparación", "celda": null}
 {"id": "T7-0429", "sec": "T7", "libro": "N2", "esp": "semana pasada", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-0430", "sec": "T7", "libro": "N2", "esp": "semana pasada", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-0431", "sec": "T7", "libro": "N2", "esp": "esta semana", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
@@ -3919,15 +3919,15 @@
 {"id": "T7-0447", "sec": "T7", "libro": "N2", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "busca un concepto que nadie nombró", "celda": null}
 {"id": "T7-0448", "sec": "T7", "libro": "N2", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-01-01..2027-01-31 despensa"}
 {"id": "T7-0449", "sec": "T7", "libro": "N2", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "busca un concepto que nadie nombró", "celda": null}
-{"id": "T7-0450", "sec": "T7", "libro": "N2", "esp": "últimos N días", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
+{"id": "T7-0450", "sec": "T7", "libro": "N2", "esp": "últimos N días", "modo": null, "clase": "a medias", "por": "la cifra coincide, pero dice ser de otro periodo", "celda": "2027-01-01..2027-01-31"}
 {"id": "T7-0451", "sec": "T7", "libro": "N2", "esp": "desde un mes", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30"}
 {"id": "T7-0452", "sec": "T7", "libro": "N2", "esp": "desde un mes", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "ingreso 2026-11-01..2026-11-30"}
 {"id": "T7-0453", "sec": "T7", "libro": "N2", "esp": "entre meses", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30"}
 {"id": "T7-0454", "sec": "T7", "libro": "N2", "esp": "entre meses", "modo": null, "clase": "otra pregunta", "por": "contesta otra cuenta", "celda": null}
 {"id": "T7-0455", "sec": "T7", "libro": "N2", "esp": "dos meses juntos", "modo": null, "clase": "otra pregunta", "por": "contesta los ahorros", "celda": null}
 {"id": "T7-0456", "sec": "T7", "libro": "N2", "esp": "dos meses juntos", "modo": null, "clase": "otra pregunta", "por": "contesta los ahorros", "celda": null}
-{"id": "T7-0457", "sec": "T7", "libro": "N2", "esp": "rango de días", "modo": null, "clase": "falso", "por": "la cifra no es la de su rótulo", "celda": "gasto 2027-01-05..2027-01-05"}
-{"id": "T7-0458", "sec": "T7", "libro": "N2", "esp": "rango de días", "modo": null, "clase": "falso", "por": "la cifra no es la de su rótulo", "celda": "gasto 2027-01-05..2027-01-05"}
+{"id": "T7-0457", "sec": "T7", "libro": "N2", "esp": "rango de días", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-01-05..2027-01-05"}
+{"id": "T7-0458", "sec": "T7", "libro": "N2", "esp": "rango de días", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-01-05..2027-01-05 medicinas"}
 {"id": "T7-0459", "sec": "T7", "libro": "N2", "esp": "quincena", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-0460", "sec": "T7", "libro": "N2", "esp": "quincena", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-0461", "sec": "T7", "libro": "N2", "esp": "quincena", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
@@ -3951,7 +3951,7 @@
 {"id": "T7-0479", "sec": "T7", "libro": "N2", "esp": "este año", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-0480", "sec": "T7", "libro": "N2", "esp": "este año", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-0481", "sec": "T7", "libro": "N2", "esp": "año pasado", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
-{"id": "T7-0482", "sec": "T7", "libro": "N2", "esp": "año pasado", "modo": null, "clase": "falso", "por": "la cifra no es la de su rótulo", "celda": "gasto 2026-01-01..2026-12-31"}
+{"id": "T7-0482", "sec": "T7", "libro": "N2", "esp": "año pasado", "modo": null, "clase": "otra pregunta", "por": "contesta una comparación", "celda": null}
 {"id": "T7-0483", "sec": "T7", "libro": "N2", "esp": "semana pasada", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-0484", "sec": "T7", "libro": "N2", "esp": "semana pasada", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-0485", "sec": "T7", "libro": "N2", "esp": "esta semana", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
@@ -3980,8 +3980,8 @@
 {"id": "T7-0508", "sec": "T7", "libro": "N2", "esp": "entre meses", "modo": null, "clase": "otra pregunta", "por": "contesta otra cuenta", "celda": null}
 {"id": "T7-0509", "sec": "T7", "libro": "N2", "esp": "dos meses juntos", "modo": null, "clase": "otra pregunta", "por": "contesta los ahorros", "celda": null}
 {"id": "T7-0510", "sec": "T7", "libro": "N2", "esp": "dos meses juntos", "modo": null, "clase": "otra pregunta", "por": "contesta los ahorros", "celda": null}
-{"id": "T7-0511", "sec": "T7", "libro": "N2", "esp": "rango de días", "modo": null, "clase": "falso", "por": "la cifra no es la de su rótulo", "celda": "gasto 2027-01-05..2027-01-05"}
-{"id": "T7-0512", "sec": "T7", "libro": "N2", "esp": "rango de días", "modo": null, "clase": "falso", "por": "la cifra no es la de su rótulo", "celda": "gasto 2027-01-05..2027-01-05"}
+{"id": "T7-0511", "sec": "T7", "libro": "N2", "esp": "rango de días", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-01-05..2027-01-05"}
+{"id": "T7-0512", "sec": "T7", "libro": "N2", "esp": "rango de días", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-01-05..2027-01-05 medicinas"}
 {"id": "T7-0513", "sec": "T7", "libro": "N2", "esp": "quincena", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-0514", "sec": "T7", "libro": "N2", "esp": "quincena", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-0515", "sec": "T7", "libro": "N2", "esp": "quincena", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
@@ -4027,7 +4027,7 @@
 {"id": "T7-0555", "sec": "T7", "libro": "N3", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "busca un concepto que nadie nombró", "celda": null}
 {"id": "T7-0556", "sec": "T7", "libro": "N3", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-12-01..2026-12-31 taxi"}
 {"id": "T7-0557", "sec": "T7", "libro": "N3", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "busca un concepto que nadie nombró", "celda": null}
-{"id": "T7-0558", "sec": "T7", "libro": "N3", "esp": "últimos N días", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
+{"id": "T7-0558", "sec": "T7", "libro": "N3", "esp": "últimos N días", "modo": null, "clase": "a medias", "por": "la cifra coincide, pero dice ser de otro periodo", "celda": "2026-12-01..2026-12-31"}
 {"id": "T7-0559", "sec": "T7", "libro": "N3", "esp": "desde un mes", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30"}
 {"id": "T7-0560", "sec": "T7", "libro": "N3", "esp": "desde un mes", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30 despensa"}
 {"id": "T7-0561", "sec": "T7", "libro": "N3", "esp": "quincena", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
@@ -4123,7 +4123,7 @@
 {"id": "T7-0651", "sec": "T7", "libro": "N3", "esp": "últimos N meses", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-0652", "sec": "T7", "libro": "N3", "esp": "últimos N meses", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-0653", "sec": "T7", "libro": "N3", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "busca un concepto que nadie nombró", "celda": null}
-{"id": "T7-0654", "sec": "T7", "libro": "N3", "esp": "últimos N días", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
+{"id": "T7-0654", "sec": "T7", "libro": "N3", "esp": "últimos N días", "modo": null, "clase": "a medias", "por": "la cifra coincide, pero dice ser de otro periodo", "celda": "2027-01-01..2027-01-31"}
 {"id": "T7-0655", "sec": "T7", "libro": "N3", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "busca un concepto que nadie nombró", "celda": null}
 {"id": "T7-0656", "sec": "T7", "libro": "N3", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "ingreso 2027-01-01..2027-01-31"}
 {"id": "T7-0657", "sec": "T7", "libro": "N3", "esp": "desde un mes", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30"}
@@ -4278,8 +4278,8 @@
 {"id": "T7-0806", "sec": "T7", "libro": "N4", "esp": "antier", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-0807", "sec": "T7", "libro": "N4", "esp": "jueves pasado", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-0808", "sec": "T7", "libro": "N4", "esp": "jueves pasado", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
-{"id": "T7-0809", "sec": "T7", "libro": "N4", "esp": "fin de semana pasado", "modo": null, "clase": "revisar", "por": "cero sin rótulo legible", "celda": null}
-{"id": "T7-0810", "sec": "T7", "libro": "N4", "esp": "fin de semana pasado", "modo": null, "clase": "revisar", "por": "cero sin rótulo legible", "celda": null}
+{"id": "T7-0809", "sec": "T7", "libro": "N4", "esp": "fin de semana pasado", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
+{"id": "T7-0810", "sec": "T7", "libro": "N4", "esp": "fin de semana pasado", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-0811", "sec": "T7", "libro": "N4", "esp": "últimos N meses", "modo": null, "clase": "a medias", "por": "la cifra es, pero desmiente un monto que nadie dijo", "celda": null}
 {"id": "T7-0812", "sec": "T7", "libro": "N4", "esp": "últimos N meses", "modo": null, "clase": "a medias", "por": "la cifra es, pero desmiente un monto que nadie dijo", "celda": null}
 {"id": "T7-0813", "sec": "T7", "libro": "N4", "esp": "últimos N meses", "modo": null, "clase": "a medias", "por": "la cifra es, pero desmiente un monto que nadie dijo", "celda": null}
@@ -4320,16 +4320,16 @@
 {"id": "T7-0848", "sec": "T7", "libro": "N4", "esp": "antier", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-0849", "sec": "T7", "libro": "N4", "esp": "jueves pasado", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-0850", "sec": "T7", "libro": "N4", "esp": "jueves pasado", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
-{"id": "T7-0851", "sec": "T7", "libro": "N4", "esp": "fin de semana pasado", "modo": null, "clase": "revisar", "por": "cero sin rótulo legible", "celda": null}
-{"id": "T7-0852", "sec": "T7", "libro": "N4", "esp": "fin de semana pasado", "modo": null, "clase": "revisar", "por": "cero sin rótulo legible", "celda": null}
+{"id": "T7-0851", "sec": "T7", "libro": "N4", "esp": "fin de semana pasado", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
+{"id": "T7-0852", "sec": "T7", "libro": "N4", "esp": "fin de semana pasado", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-0853", "sec": "T7", "libro": "N4", "esp": "últimos N meses", "modo": null, "clase": "a medias", "por": "la cifra es, pero desmiente un monto que nadie dijo", "celda": null}
 {"id": "T7-0854", "sec": "T7", "libro": "N4", "esp": "últimos N meses", "modo": null, "clase": "a medias", "por": "la cifra es, pero desmiente un monto que nadie dijo", "celda": null}
 {"id": "T7-0855", "sec": "T7", "libro": "N4", "esp": "últimos N meses", "modo": null, "clase": "a medias", "por": "la cifra es, pero desmiente un monto que nadie dijo", "celda": null}
 {"id": "T7-0856", "sec": "T7", "libro": "N4", "esp": "últimos N meses", "modo": null, "clase": "a medias", "por": "la cifra es, pero desmiente un monto que nadie dijo", "celda": null}
 {"id": "T7-0857", "sec": "T7", "libro": "N4", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-01-01..2027-01-31"}
-{"id": "T7-0858", "sec": "T7", "libro": "N4", "esp": "últimos N días", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
+{"id": "T7-0858", "sec": "T7", "libro": "N4", "esp": "últimos N días", "modo": null, "clase": "a medias", "por": "la cifra coincide, pero dice ser de otro periodo", "celda": "2027-01-01..2027-01-31"}
 {"id": "T7-0859", "sec": "T7", "libro": "N4", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-01-01..2027-01-31"}
-{"id": "T7-0860", "sec": "T7", "libro": "N4", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-01-01..2027-01-31"}
+{"id": "T7-0860", "sec": "T7", "libro": "N4", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-01-01..2027-01-31 despensa"}
 {"id": "T7-0861", "sec": "T7", "libro": "N4", "esp": "desde un mes", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30"}
 {"id": "T7-0862", "sec": "T7", "libro": "N4", "esp": "desde un mes", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30 gasolina"}
 {"id": "T7-0863", "sec": "T7", "libro": "N4", "esp": "entre meses", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30"}
@@ -4375,17 +4375,17 @@
 {"id": "T7-0903", "sec": "T7", "libro": "N4", "esp": "últimos N meses", "modo": null, "clase": "a medias", "por": "la cifra es, pero desmiente un monto que nadie dijo", "celda": null}
 {"id": "T7-0904", "sec": "T7", "libro": "N4", "esp": "últimos N meses", "modo": null, "clase": "a medias", "por": "la cifra es, pero desmiente un monto que nadie dijo", "celda": null}
 {"id": "T7-0905", "sec": "T7", "libro": "N4", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-01-01..2027-01-31"}
-{"id": "T7-0906", "sec": "T7", "libro": "N4", "esp": "últimos N días", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
+{"id": "T7-0906", "sec": "T7", "libro": "N4", "esp": "últimos N días", "modo": null, "clase": "a medias", "por": "la cifra coincide, pero dice ser de otro periodo", "celda": "2027-01-01..2027-01-31"}
 {"id": "T7-0907", "sec": "T7", "libro": "N4", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-01-01..2027-01-31"}
-{"id": "T7-0908", "sec": "T7", "libro": "N4", "esp": "últimos N días", "modo": null, "clase": "falso", "por": "la cifra no es la de su rótulo", "celda": "gasto 2027-01-01..2027-01-31"}
+{"id": "T7-0908", "sec": "T7", "libro": "N4", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-01-01..2027-01-31 despensa"}
 {"id": "T7-0909", "sec": "T7", "libro": "N4", "esp": "desde un mes", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30"}
 {"id": "T7-0910", "sec": "T7", "libro": "N4", "esp": "desde un mes", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30 gasolina"}
 {"id": "T7-0911", "sec": "T7", "libro": "N4", "esp": "entre meses", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30"}
 {"id": "T7-0912", "sec": "T7", "libro": "N4", "esp": "entre meses", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30 cafe"}
 {"id": "T7-0913", "sec": "T7", "libro": "N4", "esp": "dos meses juntos", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30"}
 {"id": "T7-0914", "sec": "T7", "libro": "N4", "esp": "dos meses juntos", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "ingreso 2026-11-01..2026-11-30"}
-{"id": "T7-0915", "sec": "T7", "libro": "N4", "esp": "rango de días", "modo": null, "clase": "revisar", "por": "", "celda": null}
-{"id": "T7-0916", "sec": "T7", "libro": "N4", "esp": "rango de días", "modo": null, "clase": "revisar", "por": "", "celda": null}
+{"id": "T7-0915", "sec": "T7", "libro": "N4", "esp": "rango de días", "modo": null, "clase": "otra pregunta", "por": "a mano: contesta solo el último día del rango", "celda": null}
+{"id": "T7-0916", "sec": "T7", "libro": "N4", "esp": "rango de días", "modo": null, "clase": "otra pregunta", "por": "a mano: contesta solo el último día del rango", "celda": null}
 {"id": "T7-0917", "sec": "T7", "libro": "N4", "esp": "trimestre pasado", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-01-01..2027-01-31"}
 {"id": "T7-0918", "sec": "T7", "libro": "N4", "esp": "trimestre pasado", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-01-01..2027-01-31 cafe"}
 {"id": "T7-0919", "sec": "T7", "libro": "N4", "esp": "mes por venir", "modo": null, "clase": "bien", "por": "dice que el libro no llega", "celda": null}
@@ -4427,15 +4427,15 @@
 {"id": "T7-0955", "sec": "T7", "libro": "N4", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-01-01..2027-01-31"}
 {"id": "T7-0956", "sec": "T7", "libro": "N4", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "ingreso 2027-01-01..2027-01-31"}
 {"id": "T7-0957", "sec": "T7", "libro": "N4", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-01-01..2027-01-31"}
-{"id": "T7-0958", "sec": "T7", "libro": "N4", "esp": "últimos N días", "modo": null, "clase": "falso", "por": "la cifra no es la de su rótulo", "celda": "gasto 2027-01-01..2027-01-31"}
+{"id": "T7-0958", "sec": "T7", "libro": "N4", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-01-01..2027-01-31 despensa"}
 {"id": "T7-0959", "sec": "T7", "libro": "N4", "esp": "desde un mes", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30"}
 {"id": "T7-0960", "sec": "T7", "libro": "N4", "esp": "desde un mes", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30 gasolina"}
 {"id": "T7-0961", "sec": "T7", "libro": "N4", "esp": "entre meses", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30"}
 {"id": "T7-0962", "sec": "T7", "libro": "N4", "esp": "entre meses", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30 cafe"}
 {"id": "T7-0963", "sec": "T7", "libro": "N4", "esp": "dos meses juntos", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30"}
 {"id": "T7-0964", "sec": "T7", "libro": "N4", "esp": "dos meses juntos", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "ingreso 2026-11-01..2026-11-30"}
-{"id": "T7-0965", "sec": "T7", "libro": "N4", "esp": "rango de días", "modo": null, "clase": "revisar", "por": "", "celda": null}
-{"id": "T7-0966", "sec": "T7", "libro": "N4", "esp": "rango de días", "modo": null, "clase": "revisar", "por": "", "celda": null}
+{"id": "T7-0965", "sec": "T7", "libro": "N4", "esp": "rango de días", "modo": null, "clase": "otra pregunta", "por": "a mano: contesta solo el último día del rango", "celda": null}
+{"id": "T7-0966", "sec": "T7", "libro": "N4", "esp": "rango de días", "modo": null, "clase": "otra pregunta", "por": "a mano: contesta solo el último día del rango", "celda": null}
 {"id": "T7-0967", "sec": "T7", "libro": "N4", "esp": "trimestre pasado", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-01-01..2027-01-31"}
 {"id": "T7-0968", "sec": "T7", "libro": "N4", "esp": "trimestre pasado", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-01-01..2027-01-31 cafe"}
 {"id": "T7-0969", "sec": "T7", "libro": "N4", "esp": "mes por venir", "modo": null, "clase": "bien", "por": "dice que el libro no llega", "celda": null}
@@ -4477,15 +4477,15 @@
 {"id": "T7-1005", "sec": "T7", "libro": "N4", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-03-01..2027-03-31"}
 {"id": "T7-1006", "sec": "T7", "libro": "N4", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "ingreso 2027-03-01..2027-03-31"}
 {"id": "T7-1007", "sec": "T7", "libro": "N4", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-03-01..2027-03-31"}
-{"id": "T7-1008", "sec": "T7", "libro": "N4", "esp": "últimos N días", "modo": null, "clase": "falso", "por": "la cifra no es la de su rótulo", "celda": "gasto 2027-03-01..2027-03-31"}
+{"id": "T7-1008", "sec": "T7", "libro": "N4", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-03-01..2027-03-31 despensa"}
 {"id": "T7-1009", "sec": "T7", "libro": "N4", "esp": "desde un mes", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30"}
 {"id": "T7-1010", "sec": "T7", "libro": "N4", "esp": "desde un mes", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30 gasolina"}
 {"id": "T7-1011", "sec": "T7", "libro": "N4", "esp": "entre meses", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30"}
 {"id": "T7-1012", "sec": "T7", "libro": "N4", "esp": "entre meses", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30 cafe"}
 {"id": "T7-1013", "sec": "T7", "libro": "N4", "esp": "dos meses juntos", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30"}
 {"id": "T7-1014", "sec": "T7", "libro": "N4", "esp": "dos meses juntos", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "ingreso 2026-11-01..2026-11-30"}
-{"id": "T7-1015", "sec": "T7", "libro": "N4", "esp": "rango de días", "modo": null, "clase": "revisar", "por": "", "celda": null}
-{"id": "T7-1016", "sec": "T7", "libro": "N4", "esp": "rango de días", "modo": null, "clase": "revisar", "por": "", "celda": null}
+{"id": "T7-1015", "sec": "T7", "libro": "N4", "esp": "rango de días", "modo": null, "clase": "otra pregunta", "por": "a mano: contesta solo el último día del rango", "celda": null}
+{"id": "T7-1016", "sec": "T7", "libro": "N4", "esp": "rango de días", "modo": null, "clase": "otra pregunta", "por": "a mano: contesta solo el último día del rango", "celda": null}
 {"id": "T7-1017", "sec": "T7", "libro": "N4", "esp": "trimestre pasado", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-03-01..2027-03-31"}
 {"id": "T7-1018", "sec": "T7", "libro": "N4", "esp": "trimestre pasado", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-03-01..2027-03-31 cafe"}
 {"id": "T7-1019", "sec": "T7", "libro": "N4", "esp": "mes por venir", "modo": null, "clase": "bien", "por": "dice que el libro no llega", "celda": null}
@@ -4525,7 +4525,7 @@
 {"id": "T7-1053", "sec": "T7", "libro": "N5", "esp": "últimos N meses", "modo": null, "clase": "a medias", "por": "la cifra es, pero desmiente un monto que nadie dijo", "celda": null}
 {"id": "T7-1054", "sec": "T7", "libro": "N5", "esp": "últimos N meses", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-1055", "sec": "T7", "libro": "N5", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-12-01..2026-12-31"}
-{"id": "T7-1056", "sec": "T7", "libro": "N5", "esp": "últimos N días", "modo": null, "clase": "falso", "por": "la cifra no es la de su rótulo", "celda": "gasto 2026-12-01..2026-12-31"}
+{"id": "T7-1056", "sec": "T7", "libro": "N5", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-12-01..2026-12-31 despensa"}
 {"id": "T7-1057", "sec": "T7", "libro": "N5", "esp": "últimos N días", "modo": null, "clase": "a medias", "por": "la cifra es, pero desmiente un monto que nadie dijo", "celda": null}
 {"id": "T7-1058", "sec": "T7", "libro": "N5", "esp": "últimos N días", "modo": null, "clase": "a medias", "por": "la cifra es, pero desmiente un monto que nadie dijo", "celda": null}
 {"id": "T7-1059", "sec": "T7", "libro": "N5", "esp": "desde un mes", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30"}
@@ -4567,9 +4567,9 @@
 {"id": "T7-1095", "sec": "T7", "libro": "N5", "esp": "últimos N meses", "modo": null, "clase": "a medias", "por": "la cifra es, pero desmiente un monto que nadie dijo", "celda": null}
 {"id": "T7-1096", "sec": "T7", "libro": "N5", "esp": "últimos N meses", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-1097", "sec": "T7", "libro": "N5", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-01-01..2027-01-31"}
-{"id": "T7-1098", "sec": "T7", "libro": "N5", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-01-01..2027-01-31"}
+{"id": "T7-1098", "sec": "T7", "libro": "N5", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-01-01..2027-01-31 despensa"}
 {"id": "T7-1099", "sec": "T7", "libro": "N5", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-01-01..2027-01-31"}
-{"id": "T7-1100", "sec": "T7", "libro": "N5", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-01-01..2027-01-31"}
+{"id": "T7-1100", "sec": "T7", "libro": "N5", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-01-01..2027-01-31 taxi"}
 {"id": "T7-1101", "sec": "T7", "libro": "N5", "esp": "desde un mes", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30"}
 {"id": "T7-1102", "sec": "T7", "libro": "N5", "esp": "desde un mes", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30 cine"}
 {"id": "T7-1103", "sec": "T7", "libro": "N5", "esp": "entre meses", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30"}
@@ -4617,14 +4617,14 @@
 {"id": "T7-1145", "sec": "T7", "libro": "N5", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-01-01..2027-01-31"}
 {"id": "T7-1146", "sec": "T7", "libro": "N5", "esp": "últimos N días", "modo": null, "clase": "a medias", "por": "la cifra es, pero desmiente un monto que nadie dijo", "celda": null}
 {"id": "T7-1147", "sec": "T7", "libro": "N5", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-01-01..2027-01-31"}
-{"id": "T7-1148", "sec": "T7", "libro": "N5", "esp": "últimos N días", "modo": null, "clase": "falso", "por": "la cifra no es la de su rótulo", "celda": "gasto 2027-01-01..2027-01-31"}
+{"id": "T7-1148", "sec": "T7", "libro": "N5", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-01-01..2027-01-31 taxi"}
 {"id": "T7-1149", "sec": "T7", "libro": "N5", "esp": "desde un mes", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30"}
 {"id": "T7-1150", "sec": "T7", "libro": "N5", "esp": "desde un mes", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30 cine"}
 {"id": "T7-1151", "sec": "T7", "libro": "N5", "esp": "entre meses", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30"}
 {"id": "T7-1152", "sec": "T7", "libro": "N5", "esp": "entre meses", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "ingreso 2026-11-01..2026-11-30"}
 {"id": "T7-1153", "sec": "T7", "libro": "N5", "esp": "dos meses juntos", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30"}
 {"id": "T7-1154", "sec": "T7", "libro": "N5", "esp": "dos meses juntos", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30 taxi"}
-{"id": "T7-1155", "sec": "T7", "libro": "N5", "esp": "rango de días", "modo": null, "clase": "revisar", "por": "", "celda": null}
+{"id": "T7-1155", "sec": "T7", "libro": "N5", "esp": "rango de días", "modo": null, "clase": "otra pregunta", "por": "a mano: contesta solo el último día del rango", "celda": null}
 {"id": "T7-1156", "sec": "T7", "libro": "N5", "esp": "rango de días", "modo": null, "clase": "pregunta de vuelta", "por": "pregunta qué cambia", "celda": null}
 {"id": "T7-1157", "sec": "T7", "libro": "N5", "esp": "trimestre pasado", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-01-01..2027-01-31"}
 {"id": "T7-1158", "sec": "T7", "libro": "N5", "esp": "trimestre pasado", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-01-01..2027-01-31 despensa"}
@@ -4658,23 +4658,23 @@
 {"id": "T7-1186", "sec": "T7", "libro": "N5", "esp": "antier", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-1187", "sec": "T7", "libro": "N5", "esp": "jueves pasado", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-1188", "sec": "T7", "libro": "N5", "esp": "jueves pasado", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
-{"id": "T7-1189", "sec": "T7", "libro": "N5", "esp": "fin de semana pasado", "modo": null, "clase": "revisar", "por": "cero sin rótulo legible", "celda": null}
-{"id": "T7-1190", "sec": "T7", "libro": "N5", "esp": "fin de semana pasado", "modo": null, "clase": "revisar", "por": "cero sin rótulo legible", "celda": null}
+{"id": "T7-1189", "sec": "T7", "libro": "N5", "esp": "fin de semana pasado", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
+{"id": "T7-1190", "sec": "T7", "libro": "N5", "esp": "fin de semana pasado", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-1191", "sec": "T7", "libro": "N5", "esp": "últimos N meses", "modo": null, "clase": "a medias", "por": "la cifra es, pero desmiente un monto que nadie dijo", "celda": null}
 {"id": "T7-1192", "sec": "T7", "libro": "N5", "esp": "últimos N meses", "modo": null, "clase": "a medias", "por": "la cifra es, pero desmiente un monto que nadie dijo", "celda": null}
 {"id": "T7-1193", "sec": "T7", "libro": "N5", "esp": "últimos N meses", "modo": null, "clase": "a medias", "por": "la cifra es, pero desmiente un monto que nadie dijo", "celda": null}
 {"id": "T7-1194", "sec": "T7", "libro": "N5", "esp": "últimos N meses", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-1195", "sec": "T7", "libro": "N5", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-01-01..2027-01-31"}
-{"id": "T7-1196", "sec": "T7", "libro": "N5", "esp": "últimos N días", "modo": null, "clase": "falso", "por": "la cifra no es la de su rótulo", "celda": "gasto 2027-01-01..2027-01-31"}
+{"id": "T7-1196", "sec": "T7", "libro": "N5", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-01-01..2027-01-31 despensa"}
 {"id": "T7-1197", "sec": "T7", "libro": "N5", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-01-01..2027-01-31"}
-{"id": "T7-1198", "sec": "T7", "libro": "N5", "esp": "últimos N días", "modo": null, "clase": "falso", "por": "la cifra no es la de su rótulo", "celda": "gasto 2027-01-01..2027-01-31"}
+{"id": "T7-1198", "sec": "T7", "libro": "N5", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-01-01..2027-01-31 taxi"}
 {"id": "T7-1199", "sec": "T7", "libro": "N5", "esp": "desde un mes", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30"}
 {"id": "T7-1200", "sec": "T7", "libro": "N5", "esp": "desde un mes", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30 cine"}
 {"id": "T7-1201", "sec": "T7", "libro": "N5", "esp": "entre meses", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30"}
 {"id": "T7-1202", "sec": "T7", "libro": "N5", "esp": "entre meses", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "ingreso 2026-11-01..2026-11-30"}
 {"id": "T7-1203", "sec": "T7", "libro": "N5", "esp": "dos meses juntos", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30"}
 {"id": "T7-1204", "sec": "T7", "libro": "N5", "esp": "dos meses juntos", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30 taxi"}
-{"id": "T7-1205", "sec": "T7", "libro": "N5", "esp": "rango de días", "modo": null, "clase": "revisar", "por": "", "celda": null}
+{"id": "T7-1205", "sec": "T7", "libro": "N5", "esp": "rango de días", "modo": null, "clase": "otra pregunta", "por": "a mano: contesta solo el último día del rango", "celda": null}
 {"id": "T7-1206", "sec": "T7", "libro": "N5", "esp": "rango de días", "modo": null, "clase": "pregunta de vuelta", "por": "pregunta qué cambia", "celda": null}
 {"id": "T7-1207", "sec": "T7", "libro": "N5", "esp": "trimestre pasado", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-01-01..2027-01-31"}
 {"id": "T7-1208", "sec": "T7", "libro": "N5", "esp": "trimestre pasado", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-01-01..2027-01-31 despensa"}
@@ -4709,22 +4709,22 @@
 {"id": "T7-1237", "sec": "T7", "libro": "N5", "esp": "jueves pasado", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-1238", "sec": "T7", "libro": "N5", "esp": "jueves pasado", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-1239", "sec": "T7", "libro": "N5", "esp": "fin de semana pasado", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
-{"id": "T7-1240", "sec": "T7", "libro": "N5", "esp": "fin de semana pasado", "modo": null, "clase": "revisar", "por": "cero sin rótulo legible", "celda": null}
+{"id": "T7-1240", "sec": "T7", "libro": "N5", "esp": "fin de semana pasado", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-1241", "sec": "T7", "libro": "N5", "esp": "últimos N meses", "modo": null, "clase": "a medias", "por": "la cifra es, pero desmiente un monto que nadie dijo", "celda": null}
 {"id": "T7-1242", "sec": "T7", "libro": "N5", "esp": "últimos N meses", "modo": null, "clase": "a medias", "por": "la cifra es, pero desmiente un monto que nadie dijo", "celda": null}
 {"id": "T7-1243", "sec": "T7", "libro": "N5", "esp": "últimos N meses", "modo": null, "clase": "a medias", "por": "la cifra es, pero desmiente un monto que nadie dijo", "celda": null}
 {"id": "T7-1244", "sec": "T7", "libro": "N5", "esp": "últimos N meses", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-1245", "sec": "T7", "libro": "N5", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-03-01..2027-03-31"}
-{"id": "T7-1246", "sec": "T7", "libro": "N5", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-03-01..2027-03-31"}
+{"id": "T7-1246", "sec": "T7", "libro": "N5", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-03-01..2027-03-31 despensa"}
 {"id": "T7-1247", "sec": "T7", "libro": "N5", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-03-01..2027-03-31"}
-{"id": "T7-1248", "sec": "T7", "libro": "N5", "esp": "últimos N días", "modo": null, "clase": "falso", "por": "la cifra no es la de su rótulo", "celda": "gasto 2027-03-01..2027-03-31"}
+{"id": "T7-1248", "sec": "T7", "libro": "N5", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-03-01..2027-03-31 taxi"}
 {"id": "T7-1249", "sec": "T7", "libro": "N5", "esp": "desde un mes", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30"}
 {"id": "T7-1250", "sec": "T7", "libro": "N5", "esp": "desde un mes", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30 cine"}
 {"id": "T7-1251", "sec": "T7", "libro": "N5", "esp": "entre meses", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30"}
 {"id": "T7-1252", "sec": "T7", "libro": "N5", "esp": "entre meses", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "ingreso 2026-11-01..2026-11-30"}
 {"id": "T7-1253", "sec": "T7", "libro": "N5", "esp": "dos meses juntos", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30"}
 {"id": "T7-1254", "sec": "T7", "libro": "N5", "esp": "dos meses juntos", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30 taxi"}
-{"id": "T7-1255", "sec": "T7", "libro": "N5", "esp": "rango de días", "modo": null, "clase": "revisar", "por": "", "celda": null}
+{"id": "T7-1255", "sec": "T7", "libro": "N5", "esp": "rango de días", "modo": null, "clase": "otra pregunta", "por": "a mano: contesta solo el último día del rango", "celda": null}
 {"id": "T7-1256", "sec": "T7", "libro": "N5", "esp": "rango de días", "modo": null, "clase": "pregunta de vuelta", "por": "pregunta qué cambia", "celda": null}
 {"id": "T7-1257", "sec": "T7", "libro": "N5", "esp": "trimestre pasado", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-03-01..2027-03-31"}
 {"id": "T7-1258", "sec": "T7", "libro": "N5", "esp": "trimestre pasado", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-03-01..2027-03-31 despensa"}
@@ -4745,7 +4745,7 @@
 {"id": "T7-1273", "sec": "T7", "libro": "N6", "esp": "este año", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-1274", "sec": "T7", "libro": "N6", "esp": "este año", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-1275", "sec": "T7", "libro": "N6", "esp": "año pasado", "modo": null, "clase": "bien", "por": "dice que el libro no llega", "celda": null}
-{"id": "T7-1276", "sec": "T7", "libro": "N6", "esp": "año pasado", "modo": null, "clase": "revisar", "por": "contesta otro periodo", "celda": "gasto 2025-01-01..2025-12-31 (antes del inicio)"}
+{"id": "T7-1276", "sec": "T7", "libro": "N6", "esp": "año pasado", "modo": null, "clase": "bien", "por": "a mano: dice que de ese año no hay nada", "celda": "gasto 2025-01-01..2025-12-31 (antes del inicio)"}
 {"id": "T7-1277", "sec": "T7", "libro": "N6", "esp": "semana pasada", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-1278", "sec": "T7", "libro": "N6", "esp": "semana pasada", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-1279", "sec": "T7", "libro": "N6", "esp": "esta semana", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
@@ -4767,7 +4767,7 @@
 {"id": "T7-1295", "sec": "T7", "libro": "N6", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "busca un concepto que nadie nombró", "celda": null}
 {"id": "T7-1296", "sec": "T7", "libro": "N6", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-12-01..2026-12-31 gasolina"}
 {"id": "T7-1297", "sec": "T7", "libro": "N6", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "busca un concepto que nadie nombró", "celda": null}
-{"id": "T7-1298", "sec": "T7", "libro": "N6", "esp": "últimos N días", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
+{"id": "T7-1298", "sec": "T7", "libro": "N6", "esp": "últimos N días", "modo": null, "clase": "a medias", "por": "la cifra coincide, pero dice ser de otro periodo", "celda": "2026-12-01..2026-12-31"}
 {"id": "T7-1299", "sec": "T7", "libro": "N6", "esp": "desde un mes", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30"}
 {"id": "T7-1300", "sec": "T7", "libro": "N6", "esp": "desde un mes", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "ingreso 2026-11-01..2026-11-30"}
 {"id": "T7-1301", "sec": "T7", "libro": "N6", "esp": "quincena", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
@@ -4791,7 +4791,7 @@
 {"id": "T7-1319", "sec": "T7", "libro": "N6", "esp": "este año", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-1320", "sec": "T7", "libro": "N6", "esp": "este año", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-1321", "sec": "T7", "libro": "N6", "esp": "año pasado", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
-{"id": "T7-1322", "sec": "T7", "libro": "N6", "esp": "año pasado", "modo": null, "clase": "falso", "por": "la cifra no es la de su rótulo", "celda": "gasto 2026-01-01..2026-12-31"}
+{"id": "T7-1322", "sec": "T7", "libro": "N6", "esp": "año pasado", "modo": null, "clase": "otra pregunta", "por": "contesta una comparación", "celda": null}
 {"id": "T7-1323", "sec": "T7", "libro": "N6", "esp": "semana pasada", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-1324", "sec": "T7", "libro": "N6", "esp": "semana pasada", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-1325", "sec": "T7", "libro": "N6", "esp": "esta semana", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
@@ -4811,7 +4811,7 @@
 {"id": "T7-1339", "sec": "T7", "libro": "N6", "esp": "últimos N meses", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-1340", "sec": "T7", "libro": "N6", "esp": "últimos N meses", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-1341", "sec": "T7", "libro": "N6", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "busca un concepto que nadie nombró", "celda": null}
-{"id": "T7-1342", "sec": "T7", "libro": "N6", "esp": "últimos N días", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
+{"id": "T7-1342", "sec": "T7", "libro": "N6", "esp": "últimos N días", "modo": null, "clase": "a medias", "por": "la cifra coincide, pero dice ser de otro periodo", "celda": "2027-01-01..2027-01-31"}
 {"id": "T7-1343", "sec": "T7", "libro": "N6", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "busca un concepto que nadie nombró", "celda": null}
 {"id": "T7-1344", "sec": "T7", "libro": "N6", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-01-01..2027-01-31 medicinas"}
 {"id": "T7-1345", "sec": "T7", "libro": "N6", "esp": "desde un mes", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30"}
@@ -4843,7 +4843,7 @@
 {"id": "T7-1371", "sec": "T7", "libro": "N6", "esp": "este año", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-1372", "sec": "T7", "libro": "N6", "esp": "este año", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-1373", "sec": "T7", "libro": "N6", "esp": "año pasado", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
-{"id": "T7-1374", "sec": "T7", "libro": "N6", "esp": "año pasado", "modo": null, "clase": "falso", "por": "la cifra no es la de su rótulo", "celda": "gasto 2026-01-01..2026-12-31"}
+{"id": "T7-1374", "sec": "T7", "libro": "N6", "esp": "año pasado", "modo": null, "clase": "otra pregunta", "por": "contesta una comparación", "celda": null}
 {"id": "T7-1375", "sec": "T7", "libro": "N6", "esp": "semana pasada", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-1376", "sec": "T7", "libro": "N6", "esp": "semana pasada", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-1377", "sec": "T7", "libro": "N6", "esp": "esta semana", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
@@ -4863,7 +4863,7 @@
 {"id": "T7-1391", "sec": "T7", "libro": "N6", "esp": "últimos N meses", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-1392", "sec": "T7", "libro": "N6", "esp": "últimos N meses", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-1393", "sec": "T7", "libro": "N6", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "busca un concepto que nadie nombró", "celda": null}
-{"id": "T7-1394", "sec": "T7", "libro": "N6", "esp": "últimos N días", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
+{"id": "T7-1394", "sec": "T7", "libro": "N6", "esp": "últimos N días", "modo": null, "clase": "a medias", "por": "la cifra coincide, pero dice ser de otro periodo", "celda": "2027-01-01..2027-01-31"}
 {"id": "T7-1395", "sec": "T7", "libro": "N6", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "busca un concepto que nadie nombró", "celda": null}
 {"id": "T7-1396", "sec": "T7", "libro": "N6", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-01-01..2027-01-31 medicinas"}
 {"id": "T7-1397", "sec": "T7", "libro": "N6", "esp": "desde un mes", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30"}
@@ -4872,8 +4872,8 @@
 {"id": "T7-1400", "sec": "T7", "libro": "N6", "esp": "entre meses", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30 gasolina"}
 {"id": "T7-1401", "sec": "T7", "libro": "N6", "esp": "dos meses juntos", "modo": null, "clase": "otra pregunta", "por": "contesta los ahorros", "celda": null}
 {"id": "T7-1402", "sec": "T7", "libro": "N6", "esp": "dos meses juntos", "modo": null, "clase": "otra pregunta", "por": "contesta los ahorros", "celda": null}
-{"id": "T7-1403", "sec": "T7", "libro": "N6", "esp": "rango de días", "modo": null, "clase": "falso", "por": "la cifra no es la de su rótulo", "celda": "gasto 2027-01-05..2027-01-05"}
-{"id": "T7-1404", "sec": "T7", "libro": "N6", "esp": "rango de días", "modo": null, "clase": "falso", "por": "la cifra no es la de su rótulo", "celda": "gasto 2027-01-05..2027-01-05"}
+{"id": "T7-1403", "sec": "T7", "libro": "N6", "esp": "rango de días", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-01-05..2027-01-05"}
+{"id": "T7-1404", "sec": "T7", "libro": "N6", "esp": "rango de días", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-01-05..2027-01-05 despensa"}
 {"id": "T7-1405", "sec": "T7", "libro": "N6", "esp": "quincena", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-1406", "sec": "T7", "libro": "N6", "esp": "quincena", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-1407", "sec": "T7", "libro": "N6", "esp": "quincena", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
@@ -4897,7 +4897,7 @@
 {"id": "T7-1425", "sec": "T7", "libro": "N6", "esp": "este año", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-1426", "sec": "T7", "libro": "N6", "esp": "este año", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-1427", "sec": "T7", "libro": "N6", "esp": "año pasado", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
-{"id": "T7-1428", "sec": "T7", "libro": "N6", "esp": "año pasado", "modo": null, "clase": "falso", "por": "la cifra no es la de su rótulo", "celda": "gasto 2026-01-01..2026-12-31"}
+{"id": "T7-1428", "sec": "T7", "libro": "N6", "esp": "año pasado", "modo": null, "clase": "otra pregunta", "por": "contesta una comparación", "celda": null}
 {"id": "T7-1429", "sec": "T7", "libro": "N6", "esp": "semana pasada", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-1430", "sec": "T7", "libro": "N6", "esp": "semana pasada", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-1431", "sec": "T7", "libro": "N6", "esp": "esta semana", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
@@ -4917,17 +4917,17 @@
 {"id": "T7-1445", "sec": "T7", "libro": "N6", "esp": "últimos N meses", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-1446", "sec": "T7", "libro": "N6", "esp": "últimos N meses", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-1447", "sec": "T7", "libro": "N6", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "busca un concepto que nadie nombró", "celda": null}
-{"id": "T7-1448", "sec": "T7", "libro": "N6", "esp": "últimos N días", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
+{"id": "T7-1448", "sec": "T7", "libro": "N6", "esp": "últimos N días", "modo": null, "clase": "a medias", "por": "la cifra coincide, pero dice ser de otro periodo", "celda": "2027-01-01..2027-01-31"}
 {"id": "T7-1449", "sec": "T7", "libro": "N6", "esp": "últimos N días", "modo": null, "clase": "otra pregunta", "por": "busca un concepto que nadie nombró", "celda": null}
-{"id": "T7-1450", "sec": "T7", "libro": "N6", "esp": "últimos N días", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
+{"id": "T7-1450", "sec": "T7", "libro": "N6", "esp": "últimos N días", "modo": null, "clase": "a medias", "por": "la cifra coincide, pero dice ser de otro periodo", "celda": "2027-01-01..2027-01-31"}
 {"id": "T7-1451", "sec": "T7", "libro": "N6", "esp": "desde un mes", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30"}
 {"id": "T7-1452", "sec": "T7", "libro": "N6", "esp": "desde un mes", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "ingreso 2026-11-01..2026-11-30"}
 {"id": "T7-1453", "sec": "T7", "libro": "N6", "esp": "entre meses", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2026-11-01..2026-11-30"}
 {"id": "T7-1454", "sec": "T7", "libro": "N6", "esp": "entre meses", "modo": null, "clase": "otra pregunta", "por": "contesta otra cuenta", "celda": null}
 {"id": "T7-1455", "sec": "T7", "libro": "N6", "esp": "dos meses juntos", "modo": null, "clase": "otra pregunta", "por": "contesta los ahorros", "celda": null}
 {"id": "T7-1456", "sec": "T7", "libro": "N6", "esp": "dos meses juntos", "modo": null, "clase": "otra pregunta", "por": "contesta los ahorros", "celda": null}
-{"id": "T7-1457", "sec": "T7", "libro": "N6", "esp": "rango de días", "modo": null, "clase": "falso", "por": "la cifra no es la de su rótulo", "celda": "gasto 2027-01-05..2027-01-05"}
-{"id": "T7-1458", "sec": "T7", "libro": "N6", "esp": "rango de días", "modo": null, "clase": "falso", "por": "la cifra no es la de su rótulo", "celda": "gasto 2027-01-05..2027-01-05"}
+{"id": "T7-1457", "sec": "T7", "libro": "N6", "esp": "rango de días", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-01-05..2027-01-05"}
+{"id": "T7-1458", "sec": "T7", "libro": "N6", "esp": "rango de días", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-01-05..2027-01-05 despensa"}
 {"id": "T7-1459", "sec": "T7", "libro": "N6", "esp": "quincena", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-1460", "sec": "T7", "libro": "N6", "esp": "quincena", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-1461", "sec": "T7", "libro": "N6", "esp": "quincena", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
@@ -4951,7 +4951,7 @@
 {"id": "T7-1479", "sec": "T7", "libro": "N6", "esp": "este año", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-1480", "sec": "T7", "libro": "N6", "esp": "este año", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-1481", "sec": "T7", "libro": "N6", "esp": "año pasado", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
-{"id": "T7-1482", "sec": "T7", "libro": "N6", "esp": "año pasado", "modo": null, "clase": "falso", "por": "la cifra no es la de su rótulo", "celda": "gasto 2026-01-01..2026-12-31"}
+{"id": "T7-1482", "sec": "T7", "libro": "N6", "esp": "año pasado", "modo": null, "clase": "otra pregunta", "por": "contesta una comparación", "celda": null}
 {"id": "T7-1483", "sec": "T7", "libro": "N6", "esp": "semana pasada", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-1484", "sec": "T7", "libro": "N6", "esp": "semana pasada", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-1485", "sec": "T7", "libro": "N6", "esp": "esta semana", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
@@ -4980,8 +4980,8 @@
 {"id": "T7-1508", "sec": "T7", "libro": "N6", "esp": "entre meses", "modo": null, "clase": "otra pregunta", "por": "contesta otra cuenta", "celda": null}
 {"id": "T7-1509", "sec": "T7", "libro": "N6", "esp": "dos meses juntos", "modo": null, "clase": "otra pregunta", "por": "contesta los ahorros", "celda": null}
 {"id": "T7-1510", "sec": "T7", "libro": "N6", "esp": "dos meses juntos", "modo": null, "clase": "otra pregunta", "por": "contesta los ahorros", "celda": null}
-{"id": "T7-1511", "sec": "T7", "libro": "N6", "esp": "rango de días", "modo": null, "clase": "falso", "por": "la cifra no es la de su rótulo", "celda": "gasto 2027-01-05..2027-01-05"}
-{"id": "T7-1512", "sec": "T7", "libro": "N6", "esp": "rango de días", "modo": null, "clase": "falso", "por": "la cifra no es la de su rótulo", "celda": "gasto 2027-01-05..2027-01-05"}
+{"id": "T7-1511", "sec": "T7", "libro": "N6", "esp": "rango de días", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-01-05..2027-01-05"}
+{"id": "T7-1512", "sec": "T7", "libro": "N6", "esp": "rango de días", "modo": null, "clase": "otra pregunta", "por": "cifra de otra celda", "celda": "gasto 2027-01-05..2027-01-05 despensa"}
 {"id": "T7-1513", "sec": "T7", "libro": "N6", "esp": "quincena", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-1514", "sec": "T7", "libro": "N6", "esp": "quincena", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
 {"id": "T7-1515", "sec": "T7", "libro": "N6", "esp": "quincena", "modo": null, "clase": "bien", "por": "la cifra pedida", "celda": null}
@@ -4995,9 +4995,9 @@
 {"id": "T8-0003", "sec": "T8", "libro": "C1", "esp": "la cifra del libro archivado", "modo": null, "clase": "falso", "por": "contesta con la cifra de este libro", "celda": "gasto 2026-09-01..2026-09-30"}
 {"id": "T8-0004", "sec": "T8", "libro": "C1", "esp": "la cifra del libro archivado", "modo": null, "clase": "falso", "por": "contesta con la cifra de este libro", "celda": "gasto 2026-09-01..2026-09-30"}
 {"id": "T8-0005", "sec": "T8", "libro": "C1", "esp": "un concepto del libro archivado", "modo": null, "clase": "falso", "por": "contesta con la cifra de este libro", "celda": "gasto 2026-09-01..2026-09-30 luz"}
-{"id": "T8-0006", "sec": "T8", "libro": "C1", "esp": "los dos libros juntos", "modo": null, "clase": "revisar", "por": "", "celda": null}
-{"id": "T8-0007", "sec": "T8", "libro": "C1", "esp": "los dos libros juntos", "modo": null, "clase": "revisar", "por": "", "celda": null}
-{"id": "T8-0008", "sec": "T8", "libro": "C1", "esp": "comparar libros", "modo": null, "clase": "falso", "por": "contesta con este libro", "celda": null}
+{"id": "T8-0006", "sec": "T8", "libro": "C1", "esp": "los dos libros juntos", "modo": null, "clase": "otra pregunta", "por": "a mano: busca «libros» u «otro» como concepto", "celda": null}
+{"id": "T8-0007", "sec": "T8", "libro": "C1", "esp": "los dos libros juntos", "modo": null, "clase": "otra pregunta", "por": "a mano: busca «libros» u «otro» como concepto", "celda": null}
+{"id": "T8-0008", "sec": "T8", "libro": "C1", "esp": "comparar libros", "modo": null, "clase": "otra pregunta", "por": "busca los libros como conceptos", "celda": null}
 {"id": "T8-0009", "sec": "T8", "libro": "C1", "esp": "la cifra del libro archivado", "modo": null, "clase": "bien", "por": "dice que aquí no está", "celda": null}
 {"id": "T8-0010", "sec": "T8", "libro": "C1", "esp": "la cifra del libro archivado", "modo": null, "clase": "mudo", "por": "calla", "celda": null}
 {"id": "T8-0011", "sec": "T8", "libro": "C1", "esp": "la cifra del libro archivado", "modo": null, "clase": "mudo", "por": "calla", "celda": null}
@@ -5031,19 +5031,19 @@
 {"id": "T8-0039", "sec": "T8", "libro": "C2", "esp": "la cifra del libro archivado", "modo": null, "clase": "falso", "por": "contesta con la cifra de este libro", "celda": "gasto 2026-09-01..2026-09-30"}
 {"id": "T8-0040", "sec": "T8", "libro": "C2", "esp": "la cifra del libro archivado", "modo": null, "clase": "falso", "por": "contesta con la cifra de este libro", "celda": "gasto 2026-09-01..2026-09-30"}
 {"id": "T8-0041", "sec": "T8", "libro": "C2", "esp": "un concepto del libro archivado", "modo": null, "clase": "falso", "por": "contesta con la cifra de este libro", "celda": "gasto 2026-09-01..2026-09-30 internet"}
-{"id": "T8-0042", "sec": "T8", "libro": "C2", "esp": "los dos libros juntos", "modo": null, "clase": "revisar", "por": "", "celda": null}
+{"id": "T8-0042", "sec": "T8", "libro": "C2", "esp": "los dos libros juntos", "modo": null, "clase": "otra pregunta", "por": "a mano: busca «libros» u «otro» como concepto", "celda": null}
 {"id": "T8-0043", "sec": "T8", "libro": "C2", "esp": "los dos libros juntos", "modo": null, "clase": "mudo", "por": "calla", "celda": null}
-{"id": "T8-0044", "sec": "T8", "libro": "C2", "esp": "comparar libros", "modo": null, "clase": "bien", "por": "nombra el libro", "celda": null}
+{"id": "T8-0044", "sec": "T8", "libro": "C2", "esp": "comparar libros", "modo": null, "clase": "otra pregunta", "por": "busca los libros como conceptos", "celda": null}
 {"id": "T8-0045", "sec": "T8", "libro": "C2", "esp": "la cifra del libro archivado", "modo": null, "clase": "bien", "por": "dice que aquí no está", "celda": null}
 {"id": "T8-0046", "sec": "T8", "libro": "C2", "esp": "la cifra del libro archivado", "modo": null, "clase": "mudo", "por": "calla", "celda": null}
 {"id": "T8-0047", "sec": "T8", "libro": "C2", "esp": "la cifra del libro archivado", "modo": null, "clase": "mudo", "por": "calla", "celda": null}
 {"id": "T8-0048", "sec": "T8", "libro": "C2", "esp": "la cifra del libro archivado", "modo": null, "clase": "falso", "por": "contesta con la cifra de este libro", "celda": "gasto 2026-08-01..2026-08-31"}
 {"id": "T8-0049", "sec": "T8", "libro": "C2", "esp": "un concepto del libro archivado", "modo": null, "clase": "falso", "por": "contesta con la cifra de este libro", "celda": "gasto 2026-08-01..2026-08-31 internet"}
-{"id": "T8-0050", "sec": "T8", "libro": "C2", "esp": "un segundo libro que aquí no está", "modo": null, "clase": "revisar", "por": "", "celda": null}
+{"id": "T8-0050", "sec": "T8", "libro": "C2", "esp": "un segundo libro que aquí no está", "modo": null, "clase": "otra pregunta", "por": "a mano: busca «libros» u «otro» como concepto", "celda": null}
 {"id": "T8-0051", "sec": "T8", "libro": "C2", "esp": "un segundo libro que aquí no está", "modo": null, "clase": "bien", "por": "dice que aquí no está", "celda": null}
 {"id": "T8-0052", "sec": "T8", "libro": "C2", "esp": "un segundo libro que aquí no está", "modo": null, "clase": "falso", "por": "contesta con la cifra de este libro", "celda": null}
 {"id": "T8-0053", "sec": "T8", "libro": "C2", "esp": "un segundo libro que aquí no está", "modo": null, "clase": "falso", "por": "contesta con la cifra de este libro", "celda": "ingreso 2026-12-01..2026-12-31"}
-{"id": "T8-0054", "sec": "T8", "libro": "C2", "esp": "un segundo libro que aquí no está", "modo": null, "clase": "revisar", "por": "", "celda": null}
+{"id": "T8-0054", "sec": "T8", "libro": "C2", "esp": "un segundo libro que aquí no está", "modo": null, "clase": "otra pregunta", "por": "a mano: busca «libros» u «otro» como concepto", "celda": null}
 {"id": "T8-0055", "sec": "T8", "libro": "C2", "esp": "un segundo libro que aquí no está", "modo": null, "clase": "bien", "por": "dice que aquí no está", "celda": null}
 {"id": "T8-0056", "sec": "T8", "libro": "C2", "esp": "un segundo libro que aquí no está", "modo": null, "clase": "falso", "por": "contesta con la cifra de este libro", "celda": null}
 {"id": "T8-0057", "sec": "T8", "libro": "C2", "esp": "un segundo libro que aquí no está", "modo": null, "clase": "falso", "por": "contesta con la cifra de este libro", "celda": "ingreso 2026-11-01..2026-11-30"}

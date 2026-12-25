@@ -1,0 +1,674 @@
+{
+"T3-0013": {
+"t": "alguna",
+"v": [
+771600,
+2754400,
+1982800
+],
+"queda": 1982800,
+"enmienda": "ley 43: lo que queda no resta lo apartado; la clave se conformaba con cualquiera de las cifras del mes"
+},
+"T3-0044": {
+"t": "alguna",
+"v": [
+771600,
+2754400,
+1982800
+],
+"queda": 1982800,
+"enmienda": "ley 43: lo que queda no resta lo apartado; la clave se conformaba con cualquiera de las cifras del mes"
+},
+"T3-0075": {
+"t": "alguna",
+"v": [
+771600,
+2754400,
+1982800
+],
+"queda": 1982800,
+"enmienda": "ley 43: lo que queda no resta lo apartado; la clave se conformaba con cualquiera de las cifras del mes"
+},
+"T3-0106": {
+"t": "alguna",
+"v": [
+176400,
+395000,
+218600
+],
+"queda": 218600,
+"enmienda": "ley 43: lo que queda no resta lo apartado; la clave se conformaba con cualquiera de las cifras del mes"
+},
+"T3-0137": {
+"t": "alguna",
+"v": [
+176400,
+395000,
+218600
+],
+"queda": 218600,
+"enmienda": "ley 43: lo que queda no resta lo apartado; la clave se conformaba con cualquiera de las cifras del mes"
+},
+"T3-0168": {
+"t": "alguna",
+"v": [
+176400,
+395000,
+218600
+],
+"queda": 218600,
+"enmienda": "ley 43: lo que queda no resta lo apartado; la clave se conformaba con cualquiera de las cifras del mes"
+},
+"T4-0003": {
+"t": "cifra",
+"v": [
+558300,
+249500
+],
+"celda": {
+"m": "gasto",
+"a": "2026-11-01",
+"b": "2026-11-30",
+"f": "despensa"
+},
+"ambas": true,
+"enmienda": "«A no en B», sin comas, también se lee «A, no B»: valen las dos"
+},
+"T4-0006": {
+"t": "actos",
+"ops": [
+{
+"op": "gasto",
+"v": 30000,
+"con": "despensa"
+}
+],
+"o": [
+{
+"op": "gasto",
+"v": 30000,
+"con": "gasolina"
+}
+],
+"enmienda": "«A no en B», sin comas, también se lee «A, no B»: valen las dos"
+},
+"T4-0024": {
+"t": "cifra",
+"v": [
+249500,
+216600
+],
+"celda": {
+"m": "gasto",
+"a": "2026-11-01",
+"b": "2026-11-30",
+"f": "gasolina"
+},
+"ambas": true,
+"enmienda": "«A no en B», sin comas, también se lee «A, no B»: valen las dos"
+},
+"T4-0027": {
+"t": "actos",
+"ops": [
+{
+"op": "gasto",
+"v": 16000,
+"con": "gasolina"
+}
+],
+"o": [
+{
+"op": "gasto",
+"v": 16000,
+"con": "cafe"
+}
+],
+"enmienda": "«A no en B», sin comas, también se lee «A, no B»: valen las dos"
+},
+"T4-0045": {
+"t": "cifra",
+"v": [
+216600,
+108600
+],
+"celda": {
+"m": "gasto",
+"a": "2026-11-01",
+"b": "2026-11-30",
+"f": "cafe"
+},
+"ambas": true,
+"enmienda": "«A no en B», sin comas, también se lee «A, no B»: valen las dos"
+},
+"T4-0048": {
+"t": "actos",
+"ops": [
+{
+"op": "gasto",
+"v": 35000,
+"con": "cafe"
+}
+],
+"o": [
+{
+"op": "gasto",
+"v": 35000,
+"con": "luz"
+}
+],
+"enmienda": "«A no en B», sin comas, también se lee «A, no B»: valen las dos"
+},
+"T4-0066": {
+"t": "cifra",
+"v": [
+87000,
+39700
+],
+"celda": {
+"m": "gasto",
+"a": "2026-11-01",
+"b": "2026-11-30",
+"f": "despensa"
+},
+"ambas": true,
+"enmienda": "«A no en B», sin comas, también se lee «A, no B»: valen las dos"
+},
+"T4-0069": {
+"t": "actos",
+"ops": [
+{
+"op": "gasto",
+"v": 30000,
+"con": "despensa"
+}
+],
+"o": [
+{
+"op": "gasto",
+"v": 30000,
+"con": "gasolina"
+}
+],
+"enmienda": "«A no en B», sin comas, también se lee «A, no B»: valen las dos"
+},
+"T4-0087": {
+"t": "cifra",
+"v": [
+39700,
+33100
+],
+"celda": {
+"m": "gasto",
+"a": "2026-11-01",
+"b": "2026-11-30",
+"f": "gasolina"
+},
+"ambas": true,
+"enmienda": "«A no en B», sin comas, también se lee «A, no B»: valen las dos"
+},
+"T4-0090": {
+"t": "actos",
+"ops": [
+{
+"op": "gasto",
+"v": 16000,
+"con": "gasolina"
+}
+],
+"o": [
+{
+"op": "gasto",
+"v": 16000,
+"con": "medicinas"
+}
+],
+"enmienda": "«A no en B», sin comas, también se lee «A, no B»: valen las dos"
+},
+"T4-0108": {
+"t": "cifra",
+"v": [
+33100,
+19700
+],
+"celda": {
+"m": "gasto",
+"a": "2026-11-01",
+"b": "2026-11-30",
+"f": "medicinas"
+},
+"ambas": true,
+"enmienda": "«A no en B», sin comas, también se lee «A, no B»: valen las dos"
+},
+"T4-0111": {
+"t": "actos",
+"ops": [
+{
+"op": "gasto",
+"v": 35000,
+"con": "medicinas"
+}
+],
+"o": [
+{
+"op": "gasto",
+"v": 35000,
+"con": "internet"
+}
+],
+"enmienda": "«A no en B», sin comas, también se lee «A, no B»: valen las dos"
+},
+"T4-0129": {
+"t": "cifra",
+"v": [
+495300,
+225800
+],
+"celda": {
+"m": "gasto",
+"a": "2026-11-01",
+"b": "2026-11-30",
+"f": "despensa"
+},
+"ambas": true,
+"enmienda": "«A no en B», sin comas, también se lee «A, no B»: valen las dos"
+},
+"T4-0132": {
+"t": "actos",
+"ops": [
+{
+"op": "gasto",
+"v": 30000,
+"con": "despensa"
+}
+],
+"o": [
+{
+"op": "gasto",
+"v": 30000,
+"con": "taxi"
+}
+],
+"enmienda": "«A no en B», sin comas, también se lee «A, no B»: valen las dos"
+},
+"T4-0150": {
+"t": "cifra",
+"v": [
+225800,
+191900
+],
+"celda": {
+"m": "gasto",
+"a": "2026-11-01",
+"b": "2026-11-30",
+"f": "taxi"
+},
+"ambas": true,
+"enmienda": "«A no en B», sin comas, también se lee «A, no B»: valen las dos"
+},
+"T4-0153": {
+"t": "actos",
+"ops": [
+{
+"op": "gasto",
+"v": 16000,
+"con": "taxi"
+}
+],
+"o": [
+{
+"op": "gasto",
+"v": 16000,
+"con": "ropa"
+}
+],
+"enmienda": "«A no en B», sin comas, también se lee «A, no B»: valen las dos"
+},
+"T4-0171": {
+"t": "cifra",
+"v": [
+191900,
+150100
+],
+"celda": {
+"m": "gasto",
+"a": "2026-11-01",
+"b": "2026-11-30",
+"f": "ropa"
+},
+"ambas": true,
+"enmienda": "«A no en B», sin comas, también se lee «A, no B»: valen las dos"
+},
+"T4-0174": {
+"t": "actos",
+"ops": [
+{
+"op": "gasto",
+"v": 35000,
+"con": "ropa"
+}
+],
+"o": [
+{
+"op": "gasto",
+"v": 35000,
+"con": "internet"
+}
+],
+"enmienda": "«A no en B», sin comas, también se lee «A, no B»: valen las dos"
+},
+"T4-0192": {
+"t": "cifra",
+"v": [
+463800,
+235500
+],
+"celda": {
+"m": "gasto",
+"a": "2026-11-01",
+"b": "2026-11-30",
+"f": "despensa"
+},
+"ambas": true,
+"enmienda": "«A no en B», sin comas, también se lee «A, no B»: valen las dos"
+},
+"T4-0195": {
+"t": "actos",
+"ops": [
+{
+"op": "gasto",
+"v": 30000,
+"con": "despensa"
+}
+],
+"o": [
+{
+"op": "gasto",
+"v": 30000,
+"con": "gasolina"
+}
+],
+"enmienda": "«A no en B», sin comas, también se lee «A, no B»: valen las dos"
+},
+"T4-0213": {
+"t": "cifra",
+"v": [
+235500,
+146300
+],
+"celda": {
+"m": "gasto",
+"a": "2026-11-01",
+"b": "2026-11-30",
+"f": "gasolina"
+},
+"ambas": true,
+"enmienda": "«A no en B», sin comas, también se lee «A, no B»: valen las dos"
+},
+"T4-0216": {
+"t": "actos",
+"ops": [
+{
+"op": "gasto",
+"v": 16000,
+"con": "gasolina"
+}
+],
+"o": [
+{
+"op": "gasto",
+"v": 16000,
+"con": "medicinas"
+}
+],
+"enmienda": "«A no en B», sin comas, también se lee «A, no B»: valen las dos"
+},
+"T4-0234": {
+"t": "cifra",
+"v": [
+146300,
+98400
+],
+"celda": {
+"m": "gasto",
+"a": "2026-11-01",
+"b": "2026-11-30",
+"f": "medicinas"
+},
+"ambas": true,
+"enmienda": "«A no en B», sin comas, también se lee «A, no B»: valen las dos"
+},
+"T4-0237": {
+"t": "actos",
+"ops": [
+{
+"op": "gasto",
+"v": 35000,
+"con": "medicinas"
+}
+],
+"o": [
+{
+"op": "gasto",
+"v": 35000,
+"con": "luz"
+}
+],
+"enmienda": "«A no en B», sin comas, también se lee «A, no B»: valen las dos"
+},
+"T4-0255": {
+"t": "cifra",
+"v": [
+92700,
+37500
+],
+"celda": {
+"m": "gasto",
+"a": "2026-11-01",
+"b": "2026-11-30",
+"f": "despensa"
+},
+"ambas": true,
+"enmienda": "«A no en B», sin comas, también se lee «A, no B»: valen las dos"
+},
+"T4-0258": {
+"t": "actos",
+"ops": [
+{
+"op": "gasto",
+"v": 30000,
+"con": "despensa"
+}
+],
+"o": [
+{
+"op": "gasto",
+"v": 30000,
+"con": "gasolina"
+}
+],
+"enmienda": "«A no en B», sin comas, también se lee «A, no B»: valen las dos"
+},
+"T4-0270": {
+"t": "cifra",
+"v": [
+37500,
+66600
+],
+"celda": {
+"m": "gasto",
+"a": "2026-11-01",
+"b": "2026-11-30",
+"f": "gasolina"
+},
+"ambas": true,
+"enmienda": "«A no en B», sin comas, también se lee «A, no B»: valen las dos"
+},
+"T4-0273": {
+"t": "actos",
+"ops": [
+{
+"op": "gasto",
+"v": 16000,
+"con": "gasolina"
+}
+],
+"o": [
+{
+"op": "gasto",
+"v": 16000,
+"con": "cafe"
+}
+],
+"enmienda": "«A no en B», sin comas, también se lee «A, no B»: valen las dos"
+},
+"T4-0285": {
+"t": "cifra",
+"v": [
+66600,
+59100
+],
+"celda": {
+"m": "gasto",
+"a": "2026-11-01",
+"b": "2026-11-30",
+"f": "cafe"
+},
+"ambas": true,
+"enmienda": "«A no en B», sin comas, también se lee «A, no B»: valen las dos"
+},
+"T4-0288": {
+"t": "actos",
+"ops": [
+{
+"op": "gasto",
+"v": 35000,
+"con": "cafe"
+}
+],
+"o": [
+{
+"op": "gasto",
+"v": 35000,
+"con": "restaurante"
+}
+],
+"enmienda": "«A no en B», sin comas, también se lee «A, no B»: valen las dos"
+},
+"T4-0300": {
+"t": "cifra",
+"v": [
+73200,
+50400
+],
+"celda": {
+"m": "gasto",
+"a": "2026-11-01",
+"b": "2026-11-30",
+"f": "despensa"
+},
+"ambas": true,
+"enmienda": "«A no en B», sin comas, también se lee «A, no B»: valen las dos"
+},
+"T4-0303": {
+"t": "actos",
+"ops": [
+{
+"op": "gasto",
+"v": 30000,
+"con": "despensa"
+}
+],
+"o": [
+{
+"op": "gasto",
+"v": 30000,
+"con": "taxi"
+}
+],
+"enmienda": "«A no en B», sin comas, también se lee «A, no B»: valen las dos"
+},
+"T4-0315": {
+"t": "cifra",
+"v": [
+50400,
+33900
+],
+"celda": {
+"m": "gasto",
+"a": "2026-11-01",
+"b": "2026-11-30",
+"f": "taxi"
+},
+"ambas": true,
+"enmienda": "«A no en B», sin comas, también se lee «A, no B»: valen las dos"
+},
+"T4-0318": {
+"t": "actos",
+"ops": [
+{
+"op": "gasto",
+"v": 16000,
+"con": "taxi"
+}
+],
+"o": [
+{
+"op": "gasto",
+"v": 16000,
+"con": "cine"
+}
+],
+"enmienda": "«A no en B», sin comas, también se lee «A, no B»: valen las dos"
+},
+"T4-0330": {
+"t": "cifra",
+"v": [
+33900,
+39500
+],
+"celda": {
+"m": "gasto",
+"a": "2026-11-01",
+"b": "2026-11-30",
+"f": "cine"
+},
+"ambas": true,
+"enmienda": "«A no en B», sin comas, también se lee «A, no B»: valen las dos"
+},
+"T4-0333": {
+"t": "actos",
+"ops": [
+{
+"op": "gasto",
+"v": 35000,
+"con": "cine"
+}
+],
+"o": [
+{
+"op": "gasto",
+"v": 35000,
+"con": "ropa"
+}
+],
+"enmienda": "«A no en B», sin comas, también se lee «A, no B»: valen las dos"
+},
+"T5-0034": {
+"t": "cifra",
+"v": [
+1500000,
+1350000
+],
+"cuenta": "ahorro futuro",
+"enmienda": "la clave llevaba las cifras de junio, no las de marzo"
+},
+"T5-0069": {
+"t": "cifra",
+"v": [
+120000,
+108000
+],
+"cuenta": "ahorro futuro",
+"enmienda": "la clave llevaba las cifras de junio, no las de marzo"
+}
+}
