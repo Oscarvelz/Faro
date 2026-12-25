@@ -9765,3 +9765,12 @@ Del Constructor (acta en traslado/integracion/libros-duet/ACTA-H9-CORTA.md, árb
 - Medida del Constructor: batería 4 de 4 y frente 26 de 26, tipos en cero, campo 0 de 4.939 contra el control de la 1068 probado por huella. En Canon: el grupo del frente cerró 490 de 490 y tipos en cero.
 - Como en la 1068 y la 1069, la pieza de la pantalla dividida no viaja: su estilo quedó aparcado fuera del árbol durante la publicación, a la espera del visto de Oscar sobre su foto.
 Corrida red1070: 7.976 pruebas, tipos en cero, y el conjunto de fallos idéntico al de la 1069, verificado nombre a nombre; ninguno de la pieza. El CSS publicado se verificó sin la regla de la ventana encogida (0 apariciones), como manda el aparcado.
+
+## 1.3.1071 — LA BARRA DE LA PANTALLA DIVIDIDA (2026-12-25)
+
+La pieza que Oscar reportó de su teléfono y que esperó su visto: en pantalla dividida, la barra inferior de Faro (Central, Libros, Folios, Estudio) conservaba su tamaño entero y cubría demasiado de la ventana encogida.
+
+- Con la ventana a 540px de alto o menos, la barra baja entera a su forma compacta: botones de 40 en vez de 52, letra de .62rem, menos aire y menos radio, y su luz (dock-glide) sigue la misma cuenta nueva para no desalinearse, en las formas de cuatro y de tres ciudadanos. En la misma medida que la casa ya usa para su ventana flotante (float.css). A altura entera no cambia nada.
+- Medida en banco sobre la app real con datos sucios: a 390×420 el muelle mide 50 de alto contra 66 a 390×844, con la luz alineada sobre Central (foto en faro-shots/red1067-bench-dividida).
+- La condición de Oscar («No lo envíes sin mostrarme cómo quedan») quedó cumplida: la foto fue a sus manos por el comandante y su visto llegó con un corazón sobre la foto; la pieza viajó aparcada fuera de las publicaciones 1068, 1069 y 1070 (su regla en cero en el CSS vivo de las tres) hasta este visto.
+Corrida red1071: 7.976 pruebas, tipos en cero, y el conjunto de fallos idéntico al de la 1070, verificado nombre a nombre; ninguno de la pieza (la corrida madre murió en el chunk 03 con un reinicio y se reanudó sobre la misma copia). El CSS publicado lleva la regla de la ventana encogida, que el compilador escribe como height<=540px, comprobada en el dist y en el vivo.
