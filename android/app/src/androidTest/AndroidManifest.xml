@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- La ventana anfitrión del paso del emulador: un lanzador en miniatura
+     para que el selector de tamaños de la vista de widget corra como en
+     una pantalla de inicio de verdad, con la vista pegada a una ventana. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <activity android:name=".HostActivity"
+            android:exported="false"
+            android:theme="@android:style/Theme.Material.NoActionBar"
+            android:excludeFromRecents="true" />
+    </application>
+</manifest>
