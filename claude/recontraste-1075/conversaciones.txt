@@ -1,0 +1,64 @@
+=== 1.3.1074 · el repaso (../hilo-3/juicio.py)
+es motor    {'bien': 894, 'falso': 138, 'hueco': 16, 'mudo': 166, 'otra pregunta': 249, 'pregunta de vuelta': 37}
+en motor    {'bien': 402, 'falso': 94, 'hueco': 8, 'mudo': 92, 'otra pregunta': 121, 'pregunta de vuelta': 35}
+es hilo     {'bien': 1432, 'hueco': 16, 'mudo': 20, 'otra pregunta': 32}
+en hilo     {'bien': 708, 'hueco': 8, 'mudo': 20, 'otra pregunta': 16}
+es todo     {'bien': 1432, 'hueco': 16, 'mudo': 20, 'otra pregunta': 32}
+en todo     {'bien': 708, 'hueco': 8, 'mudo': 20, 'otra pregunta': 16}
+es hilo     pierde 0 buenas, gana 538; falsas nuevas 0
+en hilo     pierde 0 buenas, gana 306; falsas nuevas 0
+es todo     pierde 0 buenas, gana 538; falsas nuevas 0
+en todo     pierde 0 buenas, gana 306; falsas nuevas 0
+=== 1.3.1074 · a, solo los turnos que siguen
+sigue · en · hilo        {"igual":62,"mudo":1,"distinta":1}
+sigue · en · motor       {"igual":28,"distinta":29,"mudo":7}
+sigue · en · todo        {"igual":62,"no distingue":2}
+sigue · es · hilo        {"igual":56,"sin control":8}
+sigue · es · motor       {"igual":26,"distinta":26,"sin control":8,"mudo":4}
+sigue · es · todo        {"igual":54,"no distingue":4,"sin control":6}
+=== 1.3.1074 · b, solo los turnos que siguen
+sigue · en · hilo        {"igual":52,"sin control":6,"no distingue":2}
+sigue · en · motor       {"igual":14,"distinta":30,"sin control":6,"mudo":8,"no distingue":2}
+sigue · en · todo        {"igual":56,"no distingue":4}
+sigue · es · hilo        {"igual":58,"sin control":2}
+sigue · es · motor       {"igual":18,"distinta":28,"mudo":12,"sin control":2}
+sigue · es · todo        {"igual":56,"no distingue":4}
+=== 1.3.1074 · nuevo
+sigue · en · hilo        {"igual":143,"no distingue":17}
+sigue · en · motor       {"igual":64,"distinta":56,"no distingue":17,"mudo":23}
+sigue · en · todo        {"igual":138,"no distingue":22}
+sigue · es · hilo        {"igual":145,"no distingue":15}
+sigue · es · motor       {"igual":63,"distinta":59,"no distingue":15,"mudo":23}
+sigue · es · todo        {"igual":138,"no distingue":22}
+=== 1.3.1075 · el repaso (../hilo-3/juicio.py)
+es motor    {'bien': 1055, 'falso': 82, 'hueco': 16, 'mudo': 118, 'otra pregunta': 214, 'pregunta de vuelta': 15}
+en motor    {'bien': 466, 'falso': 70, 'hueco': 8, 'mudo': 68, 'otra pregunta': 101, 'pregunta de vuelta': 39}
+es hilo     {'bien': 1432, 'hueco': 16, 'mudo': 20, 'otra pregunta': 32}
+en hilo     {'bien': 708, 'hueco': 8, 'mudo': 20, 'otra pregunta': 16}
+es todo     {'bien': 1432, 'hueco': 16, 'mudo': 20, 'otra pregunta': 32}
+en todo     {'bien': 708, 'hueco': 8, 'mudo': 20, 'otra pregunta': 16}
+es hilo     pierde 0 buenas, gana 377; falsas nuevas 0
+en hilo     pierde 0 buenas, gana 242; falsas nuevas 0
+es todo     pierde 0 buenas, gana 377; falsas nuevas 0
+en todo     pierde 0 buenas, gana 242; falsas nuevas 0
+=== 1.3.1075 · a, solo los turnos que siguen
+sigue · en · hilo        {"igual":62,"mudo":1,"distinta":1}
+sigue · en · motor       {"igual":30,"distinta":29,"mudo":5}
+sigue · en · todo        {"igual":62,"no distingue":2}
+sigue · es · hilo        {"igual":56,"sin control":8}
+sigue · es · motor       {"igual":26,"distinta":26,"sin control":8,"mudo":4}
+sigue · es · todo        {"igual":54,"no distingue":4,"sin control":6}
+=== 1.3.1075 · b, solo los turnos que siguen
+sigue · en · hilo        {"igual":52,"sin control":6,"no distingue":2}
+sigue · en · motor       {"igual":18,"distinta":26,"sin control":6,"mudo":8,"no distingue":2}
+sigue · en · todo        {"igual":56,"no distingue":4}
+sigue · es · hilo        {"igual":58,"sin control":2}
+sigue · es · motor       {"igual":18,"distinta":28,"mudo":12,"sin control":2}
+sigue · es · todo        {"igual":56,"no distingue":4}
+=== 1.3.1075 · nuevo
+sigue · en · hilo        {"igual":143,"no distingue":17}
+sigue · en · motor       {"igual":74,"distinta":50,"no distingue":17,"mudo":19}
+sigue · en · todo        {"igual":138,"no distingue":22}
+sigue · es · hilo        {"igual":145,"no distingue":15}
+sigue · es · motor       {"igual":71,"distinta":63,"no distingue":15,"mudo":11}
+sigue · es · todo        {"igual":138,"no distingue":22}

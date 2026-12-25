@@ -1,0 +1,6 @@
+a1       308 turnos; el motor solo cambia en 3 ; con piezas, 4
+a2       308 turnos; el motor solo cambia en 3 ; con piezas, 0
+b1       308 turnos; el motor solo cambia en 4 ; con piezas, 6
+b2       308 turnos; el motor solo cambia en 4 ; con piezas, 0
+nuevo2   544 turnos; el motor solo cambia en 24 ; con piezas, 0
+repaso2  2252 turnos; el motor solo cambia en 275 ; con piezas, 0
