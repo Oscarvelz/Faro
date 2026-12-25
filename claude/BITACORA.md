@@ -50,7 +50,8 @@ Y de fondo, recontrastar todo contra la última versión viva. Los defectos del 
 | Las 42 de «nada» | `nada/` | 12 se mueven (acciones, archivo, recorte, sintesis, meta, deriva, disponible, ingreso, persona, calculadora, futuro, ya-pague); 30 confirmadas; 52 de 340 filas donde el motor contesta mal | cerrada; siguen los exámenes de las 12 |
 | Pasada de español | `espanol/` | tres bocas, 552 filas: motor 144, la fila 273, con `bocas` 492; pero `bocas` se mete en 356 de 1,157 frases viejas de fuera (tope 2 %) | **`bocas` no se propone**; sigue `espanol-2/` |
 | Español, segunda pasada | `espanol-2/` | examen nuevo, 276 filas: motor 58, la fila 146, con `bocas2` 222; se mete en 0 de 120 nuevas y 10 de 1,157 viejas; añade 1 falso | **no pasa mi puerta** (pedía 0 falsos); faltan dos arreglos con su examen |
-| Las 12 candidatas de `nada` | `candidatas/` | detrás de la fila: 28 → 93 de 96 (es) y 19 → 91 de 96 (en); con la grande, 34 y 30; 0 falsos; 0 de 96 de fuera y 33 de 2,343 viejas. Casi pleno de una sola mano: sospechoso | 11 propuestas; `ingreso` no pasa; 1 pregunta aparcada; pide segundo examen |
+| Las 12 candidatas de `nada` | `candidatas/` | detrás de la fila: 28 → 93 de 96 (es) y 19 → 91 de 96 (en); con la grande, 34 y 30; 0 falsos; 0 de 96 de fuera y 33 de 2,343 viejas. Casi pleno de una sola mano: sospechoso | **retirada** por su segundo examen, en `candidatas-2/`; 1 pregunta aparcada |
+| Las 12 candidatas, segundo examen | `candidatas-2/` | 240 frases nuevas: la fila 28 y 21 de 120, con la pieza 37 y 29, con la grande 37 y 40. El primer examen decía 93 y 91 de 96 | **ninguna familia pasa**; los tres vetos quitan las 3 metidas |
 
 **Especímenes del motor:** diez defectos con su cuenta en `especimenes-motor/`, uno de ellos dudoso.
 
