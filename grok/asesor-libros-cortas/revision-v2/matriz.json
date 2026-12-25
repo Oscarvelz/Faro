@@ -1,0 +1,18 @@
+{
+ "a_medias->a_medias": 11,
+ "a_medias->falsos": 12,
+ "a_medias->sin_adjudicar": 1093,
+ "bien->bien": 2600,
+ "bien->sin_adjudicar": 77,
+ "falsos->falsos": 619,
+ "falsos->otra_pregunta": 521,
+ "falsos->sin_adjudicar": 389,
+ "huecos->huecos": 964,
+ "mudos->mudos": 1407,
+ "mudos->sin_adjudicar": 2,
+ "otra_pregunta->bien": 45,
+ "otra_pregunta->falsos": 69,
+ "otra_pregunta->otra_pregunta": 1,
+ "sin_adjudicar->falsos": 3,
+ "sin_adjudicar->sin_adjudicar": 187
+}

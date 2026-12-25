@@ -1,0 +1,7156 @@
+[
+ {
+  "libro": "L1",
+  "id": "L1-0697",
+  "texto": "tell me how much came in yesterday",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "C$1,850 came in yesterday (November 17) (1 income).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 185000,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "ayer",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0678",
+  "texto": "mira, how much did I spend yesterday?",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "In yesterday (November 17) you spent C$0 (0 expenses).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 0,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "ayer",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0820",
+  "texto": "¿Cuál es mi promedio de gasto al mes?",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "Gastas en promedio C$9,905.83 al mes, medido sobre 6 meses anotados, con este mes a medias — no es el mes en curso disfrazado: es tu media real. El libro nace a medias: su primer mes también va parcial.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 990583,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "promedio",
+  "periodo": "este_ano",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0232",
+  "texto": "cuato debo todavía a Cooperativa El Yunque",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "Del préstamo de Cooperativa El Yunque te quedan C$16,800 por pagar: fueron C$42,000 y has pagado C$25,200.",
+  "clave": {
+   "tipo": "dinero",
+   "hueco": false,
+   "piezas": [
+    {
+     "minor": 1680000,
+     "currency": "NIO"
+    }
+   ]
+  },
+  "tema": "deuda",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0943",
+  "texto": "De cuato es la cuota de Cooperativa El Yunque",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "La cuota del préstamo de Cooperativa El Yunque es de C$4,200 y cae los días 10 de cada mes: la última que consta es del 10 de noviembre de 2026.",
+  "clave": {
+   "tipo": "dinero",
+   "hueco": false,
+   "piezas": [
+    {
+     "minor": 420000,
+     "currency": "NIO"
+    }
+   ]
+  },
+  "tema": "cuota",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0992",
+  "texto": "oye, came in from Alquiler del local anexo this month",
+  "clase_v2": "mudos",
+  "sub": "",
+  "verdict": null,
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 350000,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "fuente",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0368",
+  "texto": "oye, el gasto esta semana",
+  "clase_v2": "sin_adjudicar",
+  "sub": "",
+  "verdict": null,
+  "clave": {
+   "tipo": "sin_adjudicar",
+   "hueco": false,
+   "piezas": [],
+   "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+   "lecturas": {
+    "lunes": {
+     "tipo": "dinero",
+     "piezas": [
+      {
+       "minor": 0,
+       "currency": "NIO"
+      }
+     ],
+     "hueco": false
+    },
+    "domingo": {
+     "tipo": "dinero",
+     "piezas": [
+      {
+       "minor": 32000,
+       "currency": "NIO"
+      }
+     ],
+     "hueco": false
+    }
+   }
+  },
+  "tema": "gasto",
+  "periodo": "esta_semana",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0192",
+  "texto": "mira, saldo Caja Taller Norte",
+  "clase_v2": "otra_pregunta",
+  "sub": "saldo_por_salida",
+  "verdict": "Este mes: salieron C$18,775 por Caja Taller Norte (9 movimientos).",
+  "clave": {
+   "tipo": "dinero",
+   "hueco": false,
+   "piezas": [
+    {
+     "minor": 1864500,
+     "currency": "NIO"
+    }
+   ]
+  },
+  "tema": "cuenta",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0677",
+  "texto": "oye, how much did I spend yesterday?",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "In yesterday (November 17) you spent C$0 (0 expenses).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 0,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "ayer",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0485",
+  "texto": "oye, el gasto este año",
+  "clase_v2": "falsos",
+  "sub": "cifra_o_moneda",
+  "verdict": "Este año: gastaste C$84,635 en 22 movimientos. Lo mayor: Casa C$50,830 · Creditos C$25,200 · Alimentos C$4,080.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 5943500,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "este_ano",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0195",
+  "texto": "mira, cuanto hay en caja tayer norte",
+  "clase_v2": "otra_pregunta",
+  "sub": "cuenta_por_ahorros",
+  "verdict": "En ahorros tienes C$1,600.",
+  "clave": {
+   "tipo": "dinero",
+   "hueco": false,
+   "piezas": [
+    {
+     "minor": 1864500,
+     "currency": "NIO"
+    }
+   ]
+  },
+  "tema": "cuenta",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0919",
+  "texto": "Cuato debo de Cooperativa El Yunque",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "Del préstamo de Cooperativa El Yunque te quedan C$16,800 por pagar: fueron C$42,000 y has pagado C$25,200.",
+  "clave": {
+   "tipo": "dinero",
+   "hueco": false,
+   "piezas": [
+    {
+     "minor": 1680000,
+     "currency": "NIO"
+    }
+   ]
+  },
+  "tema": "deuda",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0652",
+  "texto": "tell me how much did I spend today",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "In today (November 18) you spent C$0 (0 expenses).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 0,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "hoy",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0579",
+  "texto": "mira, came in this month",
+  "clase_v2": "mudos",
+  "sub": "",
+  "verdict": null,
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 905000,
+     "currency": "NIO"
+    },
+    {
+     "minor": 2000,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0125",
+  "texto": "oye, decime gasto de la moto de carga esta semana",
+  "clase_v2": "falsos",
+  "sub": "nombre_perdido",
+  "verdict": "No tengo nada anotado como «moto»: ninguna categoría, concepto ni tienda de tu libro lleva ese nombre, así que no te doy el gasto entero disfrazado de respuesta. Si lo anotas con otro nombre, pregúntame por ese.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 0,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "esta_semana",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0978",
+  "texto": "mira, decime cuánto entró de Alquiler del local anexo este mes",
+  "clase_v2": "otra_pregunta",
+  "sub": "",
+  "verdict": "Ese precio no está en tu libro: tu libro guarda lo que tú pagaste por tus cosas, no los precios de la calle ni de las tiendas. Si lo compras y lo anotas, ese precio sí queda guardado.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 350000,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "fuente",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0727",
+  "texto": "tell me how much came in this year",
+  "clase_v2": "sin_adjudicar",
+  "sub": "solo_conversion",
+  "verdict": "C$53,982.49 came in this year (28 incomes).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 5325000,
+     "currency": "NIO"
+    },
+    {
+     "minor": 2000,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "este_ano",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0032",
+  "texto": "mira, how mch is in Banco del Farallon",
+  "clase_v2": "huecos",
+  "sub": "lo_dijo",
+  "verdict": "Ese precio no está en tu libro: tu libro guarda lo que tú pagaste por tus cosas, no los precios de la calle ni de las tiendas. Si lo compras y lo anotas, ese precio sí queda guardado.",
+  "clave": {
+   "tipo": "hueco",
+   "piezas": [],
+   "hueco": true,
+   "razon": "esa cuenta no está en este libro"
+  },
+  "tema": "hueco",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0537",
+  "texto": "mira, decime lo que salió",
+  "clase_v2": "sin_adjudicar",
+  "sub": "",
+  "verdict": "En este mes tienes 9 movimientos de salida, que suman C$18,775.",
+  "clave": {
+   "tipo": "sin_adjudicar",
+   "hueco": false,
+   "piezas": [],
+   "razon": "«salió» no tiene regla escrita; la ley 9 habla de gasto, no de salida",
+   "lecturas": {
+    "gasto_sin_cuota": {
+     "tipo": "dinero",
+     "piezas": [
+      {
+       "minor": 1457500,
+       "currency": "NIO"
+      }
+     ],
+     "hueco": false
+    },
+    "salida_movimientos": {
+     "tipo": "dinero",
+     "piezas": [
+      {
+       "minor": 1957500,
+       "currency": "NIO"
+      }
+     ],
+     "hueco": false
+    }
+   }
+  },
+  "tema": "gasto",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0504",
+  "texto": "mira, decime cuánto entró este año",
+  "clase_v2": "sin_adjudicar",
+  "sub": "solo_conversion",
+  "verdict": "En este año entraron C$53,982.49 (28 ingresos).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 5325000,
+     "currency": "NIO"
+    },
+    {
+     "minor": 2000,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "este_ano",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0183",
+  "texto": "mira, me queda algo después de la renta del tayer",
+  "clase_v2": "otra_pregunta",
+  "sub": "queda_por_tengo",
+  "verdict": "Sí. En total tienes C$29,445: C$27,845 en cuentas y C$1,600 en ahorros. Es el dinero que tu libro conoce como tuyo — no cuenta efectivo fuera del libro ni el valor de tus bienes. Sin contar lo que debes (C$16,800), que es otra cuenta.",
+  "clave": {
+   "tipo": "dinero",
+   "hueco": false,
+   "piezas": [
+    {
+     "minor": -972500,
+     "currency": "NIO"
+    },
+    {
+     "minor": 2000,
+     "currency": "USD"
+    }
+   ]
+  },
+  "tema": "queda",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0588",
+  "texto": "mira, how much did I spend last month?",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "In last month you spent C$12,860 (4 expenses). Apart from that, the period's loan payments add up to C$4,200: they are debt payment, not spending, and they are not in that figure.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 1286000,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "mes_pasado",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0056",
+  "texto": "mira, cuánto gasté en jardineria lunar este mes?",
+  "clase_v2": "huecos",
+  "sub": "lo_dijo",
+  "verdict": "No tengo nada anotado como «jardineria lunar»: ninguna categoría, concepto ni tienda de tu libro lleva ese nombre, así que no te doy el gasto entero disfrazado de respuesta. Si lo anotas con otro nombre, pregúntame por ese.",
+  "clave": {
+   "tipo": "hueco",
+   "piezas": [],
+   "hueco": true,
+   "razon": "esa categoría no está en este libro"
+  },
+  "tema": "hueco",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0692",
+  "texto": "oye, how much came in yesterday?",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "C$1,850 came in yesterday (November 17) (1 income).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 185000,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "ayer",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0078",
+  "texto": "spend on jardineria lunar",
+  "clase_v2": "huecos",
+  "sub": "mudo",
+  "verdict": null,
+  "clave": {
+   "tipo": "hueco",
+   "piezas": [],
+   "hueco": true,
+   "razon": "esa categoría no está en este libro"
+  },
+  "tema": "hueco",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0627",
+  "texto": "mira, how mach did i spentt this week",
+  "clase_v2": "sin_adjudicar",
+  "sub": "",
+  "verdict": null,
+  "clave": {
+   "tipo": "sin_adjudicar",
+   "hueco": false,
+   "piezas": [],
+   "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+   "lecturas": {
+    "lunes": {
+     "tipo": "dinero",
+     "piezas": [
+      {
+       "minor": 0,
+       "currency": "NIO"
+      }
+     ],
+     "hueco": false
+    },
+    "domingo": {
+     "tipo": "dinero",
+     "piezas": [
+      {
+       "minor": 32000,
+       "currency": "NIO"
+      }
+     ],
+     "hueco": false
+    }
+   }
+  },
+  "tema": "gasto",
+  "periodo": "esta_semana",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0379",
+  "texto": "¿lo que salió esta semana?",
+  "clase_v2": "sin_adjudicar",
+  "sub": "",
+  "verdict": "En esta semana no tienes movimientos anotados: la lista sale vacía, y ese vacío también es la respuesta de tu libro.",
+  "clave": {
+   "tipo": "sin_adjudicar",
+   "hueco": false,
+   "piezas": [],
+   "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+   "lecturas": {
+    "lunes": {
+     "tipo": "dinero",
+     "piezas": [
+      {
+       "minor": 0,
+       "currency": "NIO"
+      }
+     ],
+     "hueco": false
+    },
+    "domingo": {
+     "tipo": "dinero",
+     "piezas": [
+      {
+       "minor": 32000,
+       "currency": "NIO"
+      }
+     ],
+     "hueco": false
+    }
+   }
+  },
+  "tema": "gasto",
+  "periodo": "esta_semana",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0810",
+  "texto": "mira, tell me how much do I have",
+  "clase_v2": "otra_pregunta",
+  "sub": "tengo_por_apartado",
+  "verdict": "What you have set aside today: C$1,600: emergencia C$1,600.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 2944500,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "tengo",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0729",
+  "texto": "mira, came in this year",
+  "clase_v2": "mudos",
+  "sub": "",
+  "verdict": null,
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 5325000,
+     "currency": "NIO"
+    },
+    {
+     "minor": 2000,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "este_ano",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0473",
+  "texto": "oye, lo que cobré ayer?",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "El día de ayer (17 de noviembre): te entraron C$1,850 en 1 movimiento. Lo mayor:  C$1,850.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 185000,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "ayer",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0691",
+  "texto": "how mch did I spend yesterday",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "In yesterday (November 17) you spent C$0 (0 expenses).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 0,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "ayer",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0185",
+  "texto": "oye, cuánto hay en Caja Taller Norte?",
+  "clase_v2": "falsos",
+  "sub": "nego_cuenta_que_si_esta",
+  "verdict": "La cuenta de Caja Taller Norte no está en tu libro: no tienes nada anotado con ese nombre. En ahorros en total tienes C$1,600, pero ese total es de tus bolsillos y cuentas del libro, no de Caja Taller Norte.",
+  "clave": {
+   "tipo": "dinero",
+   "hueco": false,
+   "piezas": [
+    {
+     "minor": 1864500,
+     "currency": "NIO"
+    }
+   ]
+  },
+  "tema": "cuenta",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0690",
+  "texto": "mira, how mch did I spend yesterday",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "In yesterday (November 17) you spent C$0 (0 expenses).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 0,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "ayer",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0387",
+  "texto": "mira, decime cuánto entró esta semana",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "En esta semana entraron C$1,850 (1 ingreso).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 185000,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "esta_semana",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0819",
+  "texto": "mira, cuál es mi promedio de gasto al mes?",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "Gastas en promedio C$9,905.83 al mes, medido sobre 6 meses anotados, con este mes a medias — no es el mes en curso disfrazado: es tu media real. El libro nace a medias: su primer mes también va parcial.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 990583,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "promedio",
+  "periodo": "este_ano",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0433",
+  "texto": "Cuato entró hoy",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "En el día de hoy (18 de noviembre) entraron C$0 (0 ingresos).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 0,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "hoy",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0291",
+  "texto": "mira, el gasto este mes",
+  "clase_v2": "falsos",
+  "sub": "cifra_o_moneda",
+  "verdict": "Este mes: gastaste C$18,775 en 9 movimientos. Lo mayor: Casa C$9,450 · Creditos C$4,200 · Alimentos C$2,100.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 1457500,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0552",
+  "texto": "mira, lo que cobré?",
+  "clase_v2": "mudos",
+  "sub": "",
+  "verdict": null,
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 905000,
+     "currency": "NIO"
+    },
+    {
+     "minor": 2000,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0583",
+  "texto": "how mach came in this month",
+  "clase_v2": "mudos",
+  "sub": "",
+  "verdict": null,
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 905000,
+     "currency": "NIO"
+    },
+    {
+     "minor": 2000,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0092",
+  "texto": "mira, la deuda de Prestamo del cometa",
+  "clase_v2": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "verdict": null,
+  "clave": {
+   "tipo": "hueco",
+   "piezas": [],
+   "hueco": true,
+   "razon": "ese préstamo no está en este libro"
+  },
+  "tema": "hueco",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0657",
+  "texto": "tell me how much did I spend this year",
+  "clase_v2": "sin_adjudicar",
+  "sub": "solo_conversion",
+  "verdict": "In this year you spent $1,631.41 (66 expenses).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 1500,
+     "currency": "NIO"
+    },
+    {
+     "minor": 163100,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "este_ano",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0077",
+  "texto": "rápido, balance Cuenta Bahia Inventada",
+  "clase_v2": "huecos",
+  "sub": "mudo",
+  "verdict": null,
+  "clave": {
+   "tipo": "hueco",
+   "piezas": [],
+   "hueco": true,
+   "razon": "esa cuenta no está en este libro"
+  },
+  "tema": "hueco",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0357",
+  "texto": "cuanto gastee hoy",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "En el día de hoy (10 de diciembre) gastaste $16 (1 gasto).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 1600,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "hoy",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0623",
+  "texto": "rápido, how much did I spend yesterday?",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "In yesterday (December 9) you spent $18 (1 expense).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 1800,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "ayer",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0462",
+  "texto": "decime lo que cobré este año",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "Este año: te entraron $3,392.92 en 72 movimientos. Lo mayor:  $3,392.92.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 339292,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "este_ano",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0403",
+  "texto": "a ver, decime lo que salió ayer",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "En el día de ayer (9 de diciembre) tienes 1 movimiento de salida, que suman $18.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 1800,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "ayer",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0534",
+  "texto": "how much did I spend last month?",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "In last month you spent $605 (26 expenses).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 60500,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "mes_pasado",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0454",
+  "texto": "a ver, cuato entró este año",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "En este año entraron $3,392.92 (72 ingresos).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 339292,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "este_ano",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0072",
+  "texto": "how much is in Cuenta Bahia Inventada?",
+  "clase_v2": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "verdict": "That price isn't in your book: your book holds what you paid for your things, not street or store prices. If you buy it and record it, that price does get kept.",
+  "clave": {
+   "tipo": "hueco",
+   "piezas": [],
+   "hueco": true,
+   "razon": "esa cuenta no está en este libro"
+  },
+  "tema": "hueco",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0569",
+  "texto": "rápido, spend this week",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "This week: you spent $68.50 over 4 entries. The biggest: Alimentos $68.50.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 6850,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "esta_semana",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0457",
+  "texto": "a ver, lo que cobré este año?",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "Este año: te entraron $3,392.92 en 72 movimientos. Lo mayor:  $3,392.92.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 339292,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "este_ano",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0948",
+  "texto": "qué queda de este mes en la panadería si se puede",
+  "clase_v2": "mudos",
+  "sub": "",
+  "verdict": null,
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": -1500,
+     "currency": "NIO"
+    },
+    {
+     "minor": 8785,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "queda",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0207",
+  "texto": "how much cash do I have?",
+  "clase_v2": "sin_adjudicar",
+  "sub": "tengo_segunda_moneda",
+  "verdict": "In total you have $87.44: $87.44 on hand. It's the money your book knows as yours — it doesn't count cash outside the book or the value of your things.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 8785,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "tengo",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0613",
+  "texto": "a ver, came in today",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "El día de hoy (10 de diciembre): te entraron $45.70 en 1 movimiento. Lo mayor:  $45.70.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 4570,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "hoy",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0741",
+  "texto": "¿Cuánto tengo?",
+  "clase_v2": "sin_adjudicar",
+  "sub": "tengo_segunda_moneda",
+  "verdict": "En total tienes $87.44: $87.44 en mano. Es el dinero que tu libro conoce como tuyo — no cuenta efectivo fuera del libro ni el valor de tus bienes.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 8785,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "tengo",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0660",
+  "texto": "spend this year",
+  "clase_v2": "mudos",
+  "sub": "",
+  "verdict": null,
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 1500,
+     "currency": "NIO"
+    },
+    {
+     "minor": 163100,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "este_ano",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0821",
+  "texto": "rápido, decime cuánto entró de Venta de pan este mes",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "En este mes entraron $440.35 en Venta de pan (10 ingresos).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 44035,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "fuente",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0282",
+  "texto": "Cuato gsate el mes pasado",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "En el mes pasado gastaste $605 (26 gastos).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 60500,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "mes_pasado",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0113",
+  "texto": "rápido, el gasto en repuestos de tractor este mes",
+  "clase_v2": "huecos",
+  "sub": "lo_dijo",
+  "verdict": "No tengo nada anotado como «repuestos»: ninguna categoría, concepto ni tienda de tu libro lleva ese nombre, así que no te doy el gasto entero disfrazado de respuesta. Si lo anotas con otro nombre, pregúntame por ese.",
+  "clave": {
+   "tipo": "hueco",
+   "piezas": [],
+   "hueco": true,
+   "razon": "esa categoría no está en este libro"
+  },
+  "tema": "hueco",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0673",
+  "texto": "a ver, came in this year",
+  "clase_v2": "mudos",
+  "sub": "",
+  "verdict": null,
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 339292,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "este_ano",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0549",
+  "texto": "how much came in last month?",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "$1,432.05 came in last month (30 incomes).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 143205,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "mes_pasado",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0668",
+  "texto": "rápido, how much came in this year?",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "$3,392.92 came in this year (72 incomes).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 339292,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "este_ano",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0392",
+  "texto": "rápido, el gasto ayer",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "El día de ayer (9 de diciembre): gastaste $18 en 1 movimiento. Lo mayor: Alimentos $18.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 1800,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "ayer",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0355",
+  "texto": "a ver, cuanto gastee hoy",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "En el día de hoy (10 de diciembre) gastaste $16 (1 gasto).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 1600,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "hoy",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0989",
+  "texto": "how mach did i spentt yesterday del horno",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "The entry on on December 9: $18.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 1800,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "ayer",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0600",
+  "texto": "spend today",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "El día de hoy (10 de diciembre): gastaste $16 en 1 movimiento. Lo mayor: Alimentos $16.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 1600,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "hoy",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0512",
+  "texto": "rápido, how mach did i spentt this month",
+  "clase_v2": "mudos",
+  "sub": "",
+  "verdict": null,
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 1500,
+     "currency": "NIO"
+    },
+    {
+     "minor": 38750,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0873",
+  "texto": "how much bread did I sell this month ahora",
+  "clase_v2": "otra_pregunta",
+  "sub": "venta_por_gasto",
+  "verdict": "This month: you spent $387.91 over 12 entries. The biggest: Casa $234 · Alimentos $153.50 · Transporte $0.41.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 44035,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "venta",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0822",
+  "texto": "decime cuánto entró de Venta de pan este mes",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "En este mes entraron $440.35 en Venta de pan (10 ingresos).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 44035,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "fuente",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0883",
+  "texto": "porcentaje de lo vendido que se fue este mes de la panadería",
+  "clase_v2": "mudos",
+  "sub": "",
+  "verdict": null,
+  "clave": {
+   "tipo": "porcentaje",
+   "piezas": [
+    {
+     "pct": 81.5,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "porcentaje",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0682",
+  "texto": "a ver, how much did I spend?",
+  "clase_v2": "sin_adjudicar",
+  "sub": "solo_conversion",
+  "verdict": "In this month you spent $387.91 (12 expenses).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 1500,
+     "currency": "NIO"
+    },
+    {
+     "minor": 38750,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0810",
+  "texto": "tell me how much have I set aside",
+  "clase_v2": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "verdict": "Set aside you have $0. In savings in total you have $0.",
+  "clave": {
+   "tipo": "hueco",
+   "piezas": [],
+   "hueco": true,
+   "razon": "este libro no tiene apartados"
+  },
+  "tema": "hueco",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0565",
+  "texto": "a ver, tell me how much did I spend this week",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "In this week you spent $68.50 (4 expenses).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 6850,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "esta_semana",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0662",
+  "texto": "rápido, how mach did i spentt this year",
+  "clase_v2": "mudos",
+  "sub": "",
+  "verdict": null,
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 1500,
+     "currency": "NIO"
+    },
+    {
+     "minor": 163100,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "este_ano",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0610",
+  "texto": "a ver, tell me how much came in today",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "$45.70 came in today (December 10) (1 income).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 4570,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "hoy",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0305",
+  "texto": "rápido, decime lo que cobré el mes pasado",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "El mes pasado: te entraron $1,432.05 en 30 movimientos. Lo mayor:  $1,432.05.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 143205,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "mes_pasado",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0901",
+  "texto": "¿lo que salió ayer de la panadería",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "En el día de ayer (9 de diciembre) tienes 1 movimiento de salida, que suman $18.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 1800,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "ayer",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0151",
+  "texto": "a ver, decime cuánto se fue en harina este mes",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "En este mes gastaste $153.50 en Harina y levadura (9 gastos).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 15350,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0385",
+  "texto": "a ver, cuánto gasté ayer?",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "En el día de ayer (9 de diciembre) gastaste $18 (1 gasto).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 1800,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "ayer",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0413",
+  "texto": "rápido, lo entrado ayer",
+  "clase_v2": "mudos",
+  "sub": "",
+  "verdict": null,
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 4533,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "ayer",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0222",
+  "texto": "decime lo apartado este año",
+  "clase_v2": "mudos",
+  "sub": "",
+  "verdict": null,
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 800000,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "apartado",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0271",
+  "texto": "mira, decime lo que cobré este mes",
+  "clase_v2": "sin_adjudicar",
+  "sub": "solo_conversion",
+  "verdict": "Este mes: te entraron C$24,164.97 en 3 movimientos. Lo mayor:  C$24,164.97.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 2270000,
+     "currency": "NIO"
+    },
+    {
+     "minor": 4000,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0792",
+  "texto": "lo que tengo apartado",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "Apartado tienes C$8,000. En ahorros en total tienes C$8,000.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 800000,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "apartado",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0099",
+  "texto": "Cuato me pagó la clínica este mes",
+  "clase_v2": "mudos",
+  "sub": "",
+  "verdict": null,
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 1850000,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "fuente",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0804",
+  "texto": "how mach have i set aside",
+  "clase_v2": "mudos",
+  "sub": "",
+  "verdict": null,
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 800000,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "apartado",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0661",
+  "texto": "mira, tell me how much came in this year",
+  "clase_v2": "sin_adjudicar",
+  "sub": "solo_conversion",
+  "verdict": "C$92,264.97 came in this year (9 incomes).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 9080000,
+     "currency": "NIO"
+    },
+    {
+     "minor": 4000,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "este_ano",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0260",
+  "texto": "una pregunta, decime cuánto entró este mes",
+  "clase_v2": "sin_adjudicar",
+  "sub": "solo_conversion",
+  "verdict": "En este mes entraron C$24,164.97 (3 ingresos).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 2270000,
+     "currency": "NIO"
+    },
+    {
+     "minor": 4000,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0141",
+  "texto": "how mch did I spend this month after shifts",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "In this month you spent C$8,575 (5 expenses).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 857500,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0769",
+  "texto": "mira, qué porcentaje de lo que entró se fue este mes?",
+  "clase_v2": "otra_pregunta",
+  "sub": "no_dio_porcentaje",
+  "verdict": "En este mes tienes 3 movimientos de entrada, que suman C$24,164.97.",
+  "clave": {
+   "tipo": "porcentaje",
+   "piezas": [
+    {
+     "pct": 37.8,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false,
+   "razon_v2": "se quitó el 0% de la moneda sin ingreso; no era una parte de lo que entró"
+  },
+  "tema": "porcentaje",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0702",
+  "texto": "how mch came in",
+  "clase_v2": "sin_adjudicar",
+  "sub": "solo_conversion",
+  "verdict": "En este mes entraron C$24,164.97 (3 ingresos).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 2270000,
+     "currency": "NIO"
+    },
+    {
+     "minor": 4000,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0817",
+  "texto": "mira, cuato hay en Nomina Rio",
+  "clase_v2": "otra_pregunta",
+  "sub": "saldo_por_salida",
+  "verdict": "Este mes: salieron C$8,575 por Nomina Rio (5 movimientos).",
+  "clave": {
+   "tipo": "dinero",
+   "hueco": false,
+   "piezas": [
+    {
+     "minor": 1248000,
+     "currency": "NIO"
+    }
+   ]
+  },
+  "tema": "cuenta",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0221",
+  "texto": "una pregunta, decime lo apartado este año",
+  "clase_v2": "mudos",
+  "sub": "",
+  "verdict": null,
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 800000,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "apartado",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0607",
+  "texto": "mira, how mach came in today",
+  "clase_v2": "mudos",
+  "sub": "",
+  "verdict": null,
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 0,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "hoy",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0763",
+  "texto": "mira, tell me what is my average monthly spend",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "You spend C$7,920 a month on average, measured over 4 recorded months, with this month partial — not the current month in disguise: your real mean. The book starts partway: its first month is partial too.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 792000,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "promedio",
+  "periodo": "este_ano",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0123",
+  "texto": "¿gasto del mes pasado de enfermera?",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "El mes pasado: gastaste C$7,725 en 4 movimientos. Lo mayor: Casa C$7,450 · Transporte C$240 · Hormiga C$35.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 772500,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "mes_pasado",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0003",
+  "texto": "¿Cuánto debo del préstamo?",
+  "clase_v2": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "verdict": "No debes nada anotado: ni préstamos recibidos, ni saldos de tarjeta, ni saldos anotados en líneas de deuda.",
+  "clave": {
+   "tipo": "hueco",
+   "piezas": [],
+   "hueco": true,
+   "razon": "ese préstamo no está en este libro"
+  },
+  "tema": "hueco",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0170",
+  "texto": "una pregunta, qué me queda después del turno?",
+  "clase_v2": "falsos",
+  "sub": "cifra_o_moneda",
+  "verdict": "Te quedan C$13,589.97 para cerrar el mes.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 1412500,
+     "currency": "NIO"
+    },
+    {
+     "minor": 4000,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "queda",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0517",
+  "texto": "mira, how mach did i spentt this month",
+  "clase_v2": "mudos",
+  "sub": "",
+  "verdict": null,
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 857500,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0858",
+  "texto": "tell me how much came in from Pago en dolares de un paciente this month",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "In this month $40 came in under Pago en dolares de un paciente (1 income). In córdobas, your book's own, that's C$1,464.97.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 4000,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "fuente",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0780",
+  "texto": "tell me what percent of income did I spend this month",
+  "clase_v2": "otra_pregunta",
+  "sub": "no_dio_porcentaje",
+  "verdict": "This month: you took in C$24,164.97 over 3 entries. The biggest:  C$24,164.97.",
+  "clave": {
+   "tipo": "porcentaje",
+   "piezas": [
+    {
+     "pct": 37.8,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false,
+   "razon_v2": "se quitó el 0% de la moneda sin ingreso; no era una parte de lo que entró"
+  },
+  "tema": "porcentaje",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0540",
+  "texto": "how much came in last month?",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "C$22,700 came in last month (2 incomes).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 2270000,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "mes_pasado",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0465",
+  "texto": "¿lo que cobré este año?",
+  "clase_v2": "sin_adjudicar",
+  "sub": "solo_conversion",
+  "verdict": "Este año: te entraron C$92,264.97 en 9 movimientos. Lo mayor:  C$92,264.97.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 9080000,
+     "currency": "NIO"
+    },
+    {
+     "minor": 4000,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "este_ano",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0800",
+  "texto": "una pregunta, tell me how much have I set aside",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "Set aside you have C$8,000. In savings in total you have C$8,000.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 800000,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "apartado",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0545",
+  "texto": "una pregunta, came in last month",
+  "clase_v2": "mudos",
+  "sub": "",
+  "verdict": null,
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 2270000,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "mes_pasado",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0144",
+  "texto": "¿cuánto entró este mes con el sueldo?",
+  "clase_v2": "falsos",
+  "sub": "cifra_o_moneda",
+  "verdict": "En este mes entraron C$18,500 en Sueldo de clinica (1 ingreso).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 2270000,
+     "currency": "NIO"
+    },
+    {
+     "minor": 4000,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0676",
+  "texto": "mira, tell me how much did I spend",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "In this month you spent C$8,575 (5 expenses).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 857500,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0350",
+  "texto": "una pregunta, decime lo que cobré esta semana",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "Esta semana: te entraron C$4,200 en 1 movimiento. Lo mayor:  C$4,200.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 420000,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "esta_semana",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0787",
+  "texto": "mira, decime cuánto tengo apartado",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "Apartado tienes C$8,000. En ahorros en total tienes C$8,000.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 800000,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "apartado",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0360",
+  "texto": "el gasto hoy",
+  "clase_v2": "mudos",
+  "sub": "",
+  "verdict": null,
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 0,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "hoy",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0136",
+  "texto": "mira, how mach did i spentt this month after shifts",
+  "clase_v2": "mudos",
+  "sub": "",
+  "verdict": null,
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 857500,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0573",
+  "texto": "tell me how much came in this week",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "C$4,200 came in this week (1 income).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 420000,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "esta_semana",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0058",
+  "texto": "mira, tell me how much did I send Doctor Inexistente",
+  "clase_v2": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "verdict": "I don't know who \"inexistente\" is in your book: there's no remittance person by that name, and I won't hand you someone else's remittance as if it were theirs.",
+  "clave": {
+   "tipo": "hueco",
+   "piezas": [],
+   "hueco": true,
+   "razon": "esa persona no está en este libro"
+  },
+  "tema": "hueco",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0835",
+  "texto": "mira, how mach is in dolares guardados",
+  "clase_v2": "otra_pregunta",
+  "sub": "cuenta_por_ahorros",
+  "verdict": "En ahorros tienes C$8,000.",
+  "clave": {
+   "tipo": "dinero",
+   "hueco": false,
+   "piezas": [
+    {
+     "minor": 64000,
+     "currency": "USD"
+    }
+   ]
+  },
+  "tema": "cuenta",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0306",
+  "texto": "Cuato entró el mes pasado",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "El mes pasado: te entraron C$22,700 en 2 movimientos. Lo mayor:  C$22,700.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 2270000,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "mes_pasado",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0135",
+  "texto": "spend this month after shifts",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "This month: you spent C$8,575 over 5 entries. The biggest: Casa C$7,450 · Personales C$850 · Transporte C$240.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 857500,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0257",
+  "texto": "una pregunta, cuánto entró este mes?",
+  "clase_v2": "sin_adjudicar",
+  "sub": "solo_conversion",
+  "verdict": "En este mes entraron C$24,164.97 (3 ingresos).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 2270000,
+     "currency": "NIO"
+    },
+    {
+     "minor": 4000,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0500",
+  "texto": "una pregunta, cuato entró",
+  "clase_v2": "mudos",
+  "sub": "",
+  "verdict": null,
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 2270000,
+     "currency": "NIO"
+    },
+    {
+     "minor": 4000,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0614",
+  "texto": "una pregunta, how much did I spend yesterday?",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "In yesterday (October 21) you spent C$35 (1 expense).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 3500,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "ayer",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0437",
+  "texto": "una pregunta, el gasto este año",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "Este año: gastaste C$31,680 en 15 movimientos. Lo mayor: Casa C$29,800 · Transporte C$960 · Personales C$850.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 3168000,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "este_ano",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0357",
+  "texto": "decime cuánto gasté hoy",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "En el día de hoy (22 de octubre) gastaste C$0 (0 gastos).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 0,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "hoy",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0396",
+  "texto": "¿lo que salió hoy?",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "En el día de hoy (3 de diciembre) tienes 1 movimiento de salida, que suman C$80.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 8000,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "hoy",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0605",
+  "texto": "oye, how mach did i spentt this week",
+  "clase_v2": "mudos",
+  "sub": "",
+  "verdict": null,
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 9500,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "esta_semana",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0095",
+  "texto": "oye, how much did I send Alguien que no anote?",
+  "clase_v2": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "verdict": "I can't tell who you mean: between the verb and the name there are words I don't recognize as part of the question or as a name, and I won't hand you someone else's remittance as if it were theirs. Tell me the name as it stands in your book and I'll answer right away.",
+  "clave": {
+   "tipo": "hueco",
+   "piezas": [],
+   "hueco": true,
+   "razon": "esa persona no está en este libro"
+  },
+  "tema": "hueco",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0681",
+  "texto": "how mach came in yesterday",
+  "clase_v2": "mudos",
+  "sub": "",
+  "verdict": null,
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 1200,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "ayer",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0208",
+  "texto": "perdón, spend these days",
+  "clase_v2": "mudos",
+  "sub": "",
+  "verdict": null,
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 9500,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0557",
+  "texto": "oye, came in this month",
+  "clase_v2": "mudos",
+  "sub": "",
+  "verdict": null,
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 250000,
+     "currency": "NIO"
+    },
+    {
+     "minor": 1200,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0973",
+  "texto": "cuato me queda de lo poquito que hay desde que empecé",
+  "clase_v2": "sin_adjudicar",
+  "sub": "solo_conversion",
+  "verdict": "Te quedan C$2,844.49 para cerrar el mes.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 240500,
+     "currency": "NIO"
+    },
+    {
+     "minor": 1200,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "queda",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0887",
+  "texto": "oye, cuato entró de Venta de un termo este mes",
+  "clase_v2": "sin_adjudicar",
+  "sub": "solo_conversion",
+  "verdict": "En este mes entraron C$439.49 en Venta de un termo (1 ingreso).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 1200,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "fuente",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0050",
+  "texto": "oye, cuato debo del préstamo",
+  "clase_v2": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "verdict": "No debes nada anotado: ni préstamos recibidos, ni saldos de tarjeta, ni saldos anotados en líneas de deuda.",
+  "clave": {
+   "tipo": "hueco",
+   "piezas": [],
+   "hueco": true,
+   "razon": "ese préstamo no está en este libro"
+  },
+  "tema": "hueco",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0842",
+  "texto": "oye, tell me how much have I set aside",
+  "clase_v2": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "verdict": "Set aside you have C$0. In savings in total you have C$0.",
+  "clave": {
+   "tipo": "hueco",
+   "piezas": [],
+   "hueco": true,
+   "razon": "este libro no tiene apartados"
+  },
+  "tema": "hueco",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0640",
+  "texto": "perdón, how much came in today?",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "C$0 came in today (December 3) (0 incomes).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 0,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "hoy",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0787",
+  "texto": "perdón, tell me how much do I have",
+  "clase_v2": "otra_pregunta",
+  "sub": "tengo_por_apartado",
+  "verdict": "What you have set aside today: C$0.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 240500,
+     "currency": "NIO"
+    },
+    {
+     "minor": 1200,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "tengo",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0179",
+  "texto": "oye, decime qué gasté en estos días",
+  "clase_v2": "falsos",
+  "sub": "trato_como_orden_o_relato",
+  "verdict": "Del gasto. ¿Lo asiento?",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 9500,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0117",
+  "texto": "cuanto gastee en colegiatura este mes",
+  "clase_v2": "huecos",
+  "sub": "lo_dijo",
+  "verdict": "No tengo nada anotado como «colegiatura»: ninguna categoría, concepto ni tienda de tu libro lleva ese nombre, así que no te doy el gasto entero disfrazado de respuesta. Si lo anotas con otro nombre, pregúntame por ese.",
+  "clave": {
+   "tipo": "hueco",
+   "piezas": [],
+   "hueco": true,
+   "razon": "esa categoría no está en este libro"
+  },
+  "tema": "hueco",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0738",
+  "texto": "came in",
+  "clase_v2": "mudos",
+  "sub": "",
+  "verdict": null,
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 250000,
+     "currency": "NIO"
+    },
+    {
+     "minor": 1200,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0535",
+  "texto": "perdón, how much did I spend this month?",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "In this month you spent C$95 (2 expenses).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 9500,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0803",
+  "texto": "oye, what is my average monthly spend?",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "You spend C$95 a month on average, measured over 1 recorded month, with this month partial — not the current month in disguise: your real mean.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 9500,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "promedio",
+  "periodo": "este_ano",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0817",
+  "texto": "perdón, what percent of income did I spend this month?",
+  "clase_v2": "otra_pregunta",
+  "sub": "no_dio_porcentaje",
+  "verdict": "This month: you took in C$2,939.49 over 2 entries. The biggest:  C$2,939.49.",
+  "clave": {
+   "tipo": "porcentaje",
+   "piezas": [
+    {
+     "pct": 3.8,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false,
+   "razon_v2": "se quitó el 0% de la moneda sin ingreso; no era una parte de lo que entró"
+  },
+  "tema": "porcentaje",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0134",
+  "texto": "oye, how mch did I spend on colegiatura",
+  "clase_v2": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "verdict": "That price isn't in your book: your book holds what you paid for your things, not street or store prices. If you buy it and record it, that price does get kept.",
+  "clave": {
+   "tipo": "hueco",
+   "piezas": [],
+   "hueco": true,
+   "razon": "esa categoría no está en este libro"
+  },
+  "tema": "hueco",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0866",
+  "texto": "oye, tell me how much came in from Primer cobro this month",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "C$2,500 came in this month under Primer cobro (1 income).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 250000,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "fuente",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0662",
+  "texto": "oye, spend yesterday",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "El día de ayer (2 de diciembre): gastaste C$15 en 1 movimiento. Lo mayor: Transporte C$15.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 1500,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "ayer",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0953",
+  "texto": "how mch did I spend ahora",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "In this month you spent C$95 (2 expenses).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 9500,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0022",
+  "texto": "perdón, cuato hay en mi cuenta",
+  "clase_v2": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "verdict": "Tu libro no guarda tu dinero separado por dónde está: no hay una cifra de tu cuenta aparte. Tu dinero junto es C$2,844.49 — C$2,844.49 de la resta del mes, C$0 en ahorros y C$0 que te deben.",
+  "clave": {
+   "tipo": "hueco",
+   "piezas": [],
+   "hueco": true,
+   "razon": "esa cuenta no está en este libro"
+  },
+  "tema": "hueco",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0483",
+  "texto": "decime cuánto entró este año",
+  "clase_v2": "sin_adjudicar",
+  "sub": "solo_conversion",
+  "verdict": "En este año entraron C$2,939.49 (2 ingresos).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 250000,
+     "currency": "NIO"
+    },
+    {
+     "minor": 1200,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "este_ano",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0211",
+  "texto": "perdón, how mach did i spentt these days",
+  "clase_v2": "mudos",
+  "sub": "",
+  "verdict": null,
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 9500,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0230",
+  "texto": "oye, cuánto tengo ahora?",
+  "clase_v2": "otra_pregunta",
+  "sub": "tengo_por_apartado",
+  "verdict": "Lo que tienes guardado hoy: C$0.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 240500,
+     "currency": "NIO"
+    },
+    {
+     "minor": 1200,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "tengo",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0646",
+  "texto": "perdón, came in today",
+  "clase_v2": "mudos",
+  "sub": "",
+  "verdict": null,
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 0,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "hoy",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0305",
+  "texto": "oye, decime cuánto gasté el mes pasado",
+  "clase_v2": "bien",
+  "sub": "periodo_vacio",
+  "verdict": "Tu libro no guarda nada de el mes pasado: empieza en diciembre de 2026. No es que la cifra sea cero — es que el libro no llega hasta allá, y no te invento un total de un tiempo que no registra.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 0,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "mes_pasado",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0788",
+  "texto": "oye, tell me how much do I have",
+  "clase_v2": "otra_pregunta",
+  "sub": "tengo_por_apartado",
+  "verdict": "What you have set aside today: C$0.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 240500,
+     "currency": "NIO"
+    },
+    {
+     "minor": 1200,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "tengo",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0201",
+  "texto": "how mch came in since I started",
+  "clase_v2": "sin_adjudicar",
+  "sub": "solo_conversion",
+  "verdict": "En este mes entraron C$2,939.49 (2 ingresos).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 250000,
+     "currency": "NIO"
+    },
+    {
+     "minor": 1200,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0034",
+  "texto": "perdón, how mach is in my bank account",
+  "clase_v2": "huecos",
+  "sub": "mudo",
+  "verdict": null,
+  "clave": {
+   "tipo": "hueco",
+   "piezas": [],
+   "hueco": true,
+   "razon": "esa cuenta no está en este libro"
+  },
+  "tema": "hueco",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0677",
+  "texto": "oye, came in yesterday",
+  "clase_v2": "sin_adjudicar",
+  "sub": "solo_conversion",
+  "verdict": "El día de ayer (2 de diciembre): te entraron C$439.49 en 1 movimiento. Lo mayor:  C$439.49.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 1200,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "ayer",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0109",
+  "texto": "perdón, decime cuánto gasté en colegiatura este mes",
+  "clase_v2": "huecos",
+  "sub": "lo_dijo",
+  "verdict": "No tengo nada anotado como «colegiatura»: ninguna categoría, concepto ni tienda de tu libro lleva ese nombre, así que no te doy el gasto entero disfrazado de respuesta. Si lo anotas con otro nombre, pregúntame por ese.",
+  "clave": {
+   "tipo": "hueco",
+   "piezas": [],
+   "hueco": true,
+   "razon": "esa categoría no está en este libro"
+  },
+  "tema": "hueco",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0683",
+  "texto": "oye, how mch came in yesterday",
+  "clase_v2": "sin_adjudicar",
+  "sub": "solo_conversion",
+  "verdict": "En el día de ayer (2 de diciembre) entraron C$439.49 (1 ingreso).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 1200,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "ayer",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0465",
+  "texto": "el gasto este año",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "Este año: gastaste C$95 en 2 movimientos. Lo mayor: Hormiga C$80 · Transporte C$15.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 9500,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "este_ano",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0734",
+  "texto": "oye, tell me how much came in",
+  "clase_v2": "sin_adjudicar",
+  "sub": "solo_conversion",
+  "verdict": "C$2,939.49 came in this month (2 incomes).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 250000,
+     "currency": "NIO"
+    },
+    {
+     "minor": 1200,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0259",
+  "texto": "perdón, decime hay algo apartado",
+  "clase_v2": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "verdict": "Nada que avisar: corrí la deriva sobre tu libro y ningún gasto viene subiendo de a poco, ningún salto pasa la cerca de lo típico, tu ingreso no viene bajando y no falta ninguna cuota esperada. Un mes raro solo no dispara un aviso en esta casa.",
+  "clave": {
+   "tipo": "hueco",
+   "piezas": [],
+   "hueco": true,
+   "razon": "este libro no tiene apartados"
+  },
+  "tema": "hueco",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0122",
+  "texto": "oye, how much did I spend on colegiatura?",
+  "clase_v2": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "verdict": "That price isn't in your book: your book holds what you paid for your things, not street or store prices. If you buy it and record it, that price does get kept.",
+  "clave": {
+   "tipo": "hueco",
+   "piezas": [],
+   "hueco": true,
+   "razon": "esa categoría no está en este libro"
+  },
+  "tema": "hueco",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0180",
+  "texto": "decime qué gasté en estos días",
+  "clase_v2": "falsos",
+  "sub": "trato_como_orden_o_relato",
+  "verdict": "Del gasto. ¿Lo asiento?",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 9500,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0515",
+  "texto": "oye, decime lo que salió",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "En este mes tienes 2 movimientos de salida, que suman C$95.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 9500,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0118",
+  "texto": "how much did Quino send this month?",
+  "clase_v2": "falsos",
+  "sub": "cifra_o_moneda",
+  "verdict": "This month you sent C$3,379.94 in remittances: 2 sends.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 22000,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "fuente",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0569",
+  "texto": "mira, how mch did I spend this week",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "In this week you spent C$25 (1 expense).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 2500,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "esta_semana",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0413",
+  "texto": "mira, lo que cobré ayer?",
+  "clase_v2": "mudos",
+  "sub": "",
+  "verdict": null,
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 0,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "ayer",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0439",
+  "texto": "decime lo que salió este año",
+  "clase_v2": "sin_adjudicar",
+  "sub": "solo_conversion",
+  "verdict": "En este año tienes 14 movimientos de salida, que suman C$31,014.76.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 1929500,
+     "currency": "NIO"
+    },
+    {
+     "minor": 32000,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "este_ano",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0776",
+  "texto": "mira, decime qué porcentaje de lo que entró se fue este mes",
+  "clase_v2": "otra_pregunta",
+  "sub": "no_dio_porcentaje",
+  "verdict": "En este mes tienes 2 movimientos de entrada, que suman C$9,857.35.",
+  "clave": {
+   "tipo": "porcentaje",
+   "piezas": [
+    {
+     "pct": 296.9,
+     "currency": "NIO"
+    },
+    {
+     "pct": 36.4,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "porcentaje",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0144",
+  "texto": "oye, how much did I send Abuela Sira this month?",
+  "clase_v2": "sin_adjudicar",
+  "sub": "solo_conversion",
+  "verdict": "You've sent Abuela Sira C$2,929.94 this month (1 send). Their last send was on September 7, 2026.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 8000,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "remesa",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0328",
+  "texto": "decime cuánto entró esta semana",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "En esta semana entraron C$0 (0 ingresos).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 0,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "esta_semana",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0897",
+  "texto": "oye, how much came in from Costura por encargo this month?",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "C$1,800 came in this month under Costura por encargo (1 income).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 180000,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "fuente",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0601",
+  "texto": "how mch did I spend today",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "In today (September 15) you spent C$0 (0 expenses).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 0,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "hoy",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0420",
+  "texto": "oye, cuánto gasté este año?",
+  "clase_v2": "sin_adjudicar",
+  "sub": "solo_conversion",
+  "verdict": "En este año gastaste C$31,014.76 (14 gastos).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 1929500,
+     "currency": "NIO"
+    },
+    {
+     "minor": 32000,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "este_ano",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0204",
+  "texto": "oye, balance Giros en dolares",
+  "clase_v2": "otra_pregunta",
+  "sub": "saldo_por_salida",
+  "verdict": "Este mes: salieron C$2,929.94 por Giros en dolares (1 movimiento).",
+  "clave": {
+   "tipo": "dinero",
+   "hueco": false,
+   "piezas": [
+    {
+     "minor": 28500,
+     "currency": "USD"
+    }
+   ]
+  },
+  "tema": "cuenta",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0248",
+  "texto": "mira, decime cuánto entró este mes",
+  "clase_v2": "sin_adjudicar",
+  "sub": "solo_conversion",
+  "verdict": "En este mes entraron C$9,857.35 (2 ingresos).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 180000,
+     "currency": "NIO"
+    },
+    {
+     "minor": 22000,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0346",
+  "texto": "decime cuánto gasté hoy",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "En el día de hoy (15 de septiembre) gastaste C$0 (0 gastos).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 0,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "hoy",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0655",
+  "texto": "spend this year",
+  "clase_v2": "mudos",
+  "sub": "",
+  "verdict": null,
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 1929500,
+     "currency": "NIO"
+    },
+    {
+     "minor": 32000,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "este_ano",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0853",
+  "texto": "Cuato le envié a Abuela Sira el mes pasado",
+  "clase_v2": "sin_adjudicar",
+  "sub": "solo_conversion",
+  "verdict": "A Abuela Sira le has mandado C$2,929.94 en el mes pasado: 1 envío.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 8000,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "remesa",
+  "periodo": "mes_pasado",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0450",
+  "texto": "oye, cuato entró este año",
+  "clase_v2": "sin_adjudicar",
+  "sub": "solo_conversion",
+  "verdict": "En este año entraron C$39,429.40 (8 ingresos).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 720000,
+     "currency": "NIO"
+    },
+    {
+     "minor": 88000,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "este_ano",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0825",
+  "texto": "oye, how much is in Cuenta de la casa?",
+  "clase_v2": "falsos",
+  "sub": "precio_inventado",
+  "verdict": "That price isn't in your book: your book holds what you paid for your things, not street or store prices. If you buy it and record it, that price does get kept.",
+  "clave": {
+   "tipo": "dinero",
+   "hueco": false,
+   "piezas": [
+    {
+     "minor": 540000,
+     "currency": "NIO"
+    }
+   ]
+  },
+  "tema": "cuenta",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0474",
+  "texto": "oye, lo que salió?",
+  "clase_v2": "sin_adjudicar",
+  "sub": "solo_conversion",
+  "verdict": "En este mes tienes 5 movimientos de salida, que suman C$8,274.94.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 534500,
+     "currency": "NIO"
+    },
+    {
+     "minor": 8000,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0478",
+  "texto": "decime lo que salió",
+  "clase_v2": "sin_adjudicar",
+  "sub": "solo_conversion",
+  "verdict": "En este mes tienes 5 movimientos de salida, que suman C$8,274.94.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 534500,
+     "currency": "NIO"
+    },
+    {
+     "minor": 8000,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0975",
+  "texto": "lo que cobré este año del giro",
+  "clase_v2": "falsos",
+  "sub": "trato_como_orden_o_relato",
+  "verdict": null,
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 720000,
+     "currency": "NIO"
+    },
+    {
+     "minor": 88000,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "este_ano",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0680",
+  "texto": "mira, tell me how much did I spend",
+  "clase_v2": "sin_adjudicar",
+  "sub": "solo_conversion",
+  "verdict": "In this month you spent C$8,274.94 (5 expenses).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 534500,
+     "currency": "NIO"
+    },
+    {
+     "minor": 8000,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0886",
+  "texto": "¿Cuánto entró de Costura por encargo este mes?",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "En este mes entraron C$1,800 en Costura por encargo (1 ingreso).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 180000,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "fuente",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0883",
+  "texto": "Cuato le envié a Primo Dario el mes pasado",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "A Primo Dario le has mandado C$450 en el mes pasado: 1 envío.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 45000,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "remesa",
+  "periodo": "mes_pasado",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0241",
+  "texto": "¿lo que salió este mes?",
+  "clase_v2": "sin_adjudicar",
+  "sub": "solo_conversion",
+  "verdict": "En este mes tienes 5 movimientos de salida, que suman C$8,274.94.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 534500,
+     "currency": "NIO"
+    },
+    {
+     "minor": 8000,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0822",
+  "texto": "oye, cuato hay en Cuenta de la casa",
+  "clase_v2": "otra_pregunta",
+  "sub": "cuenta_por_ahorros",
+  "verdict": "En ahorros tienes C$0.",
+  "clave": {
+   "tipo": "dinero",
+   "hueco": false,
+   "piezas": [
+    {
+     "minor": 540000,
+     "currency": "NIO"
+    }
+   ]
+  },
+  "tema": "cuenta",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0840",
+  "texto": "oye, saldo de Giros en dolares?",
+  "clase_v2": "otra_pregunta",
+  "sub": "saldo_por_salida",
+  "verdict": "Este mes: salieron C$2,929.94 por Giros en dolares (1 movimiento).",
+  "clave": {
+   "tipo": "dinero",
+   "hueco": false,
+   "piezas": [
+    {
+     "minor": 28500,
+     "currency": "USD"
+    }
+   ]
+  },
+  "tema": "cuenta",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0232",
+  "texto": "el gasto este mes",
+  "clase_v2": "sin_adjudicar",
+  "sub": "solo_conversion",
+  "verdict": "Este mes: gastaste C$8,274.94 en 5 movimientos. Lo mayor: Casa C$4,200 · Remesas sueltas C$3,379.94 · Alimentos C$670.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 534500,
+     "currency": "NIO"
+    },
+    {
+     "minor": 8000,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0534",
+  "texto": "oye, spend last month",
+  "clase_v2": "sin_adjudicar",
+  "sub": "solo_conversion",
+  "verdict": "Last month: you spent C$7,579.94 over 3 entries. The biggest: Casa C$4,200 · Remesas sueltas C$3,379.94.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 465000,
+     "currency": "NIO"
+    },
+    {
+     "minor": 8000,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "mes_pasado",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0677",
+  "texto": "mira, how much did I spend?",
+  "clase_v2": "sin_adjudicar",
+  "sub": "solo_conversion",
+  "verdict": "In this month you spent C$8,274.94 (5 expenses).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 534500,
+     "currency": "NIO"
+    },
+    {
+     "minor": 8000,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0365",
+  "texto": "mira, decime cuánto entró hoy",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "En el día de hoy (15 de septiembre) entraron C$0 (0 ingresos).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 0,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "hoy",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0826",
+  "texto": "how much is in Cuenta de la casa?",
+  "clase_v2": "falsos",
+  "sub": "precio_inventado",
+  "verdict": "That price isn't in your book: your book holds what you paid for your things, not street or store prices. If you buy it and record it, that price does get kept.",
+  "clave": {
+   "tipo": "dinero",
+   "hueco": false,
+   "piezas": [
+    {
+     "minor": 540000,
+     "currency": "NIO"
+    }
+   ]
+  },
+  "tema": "cuenta",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0922",
+  "texto": "Cuato entró de Remesa de Hermano Quino este mes",
+  "clase_v2": "otra_pregunta",
+  "sub": "fuente_por_total",
+  "verdict": "En este mes entraron C$0 en remesas (0 ingresos).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 22000,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "fuente",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0407",
+  "texto": "mira, lo entrado ayer",
+  "clase_v2": "mudos",
+  "sub": "",
+  "verdict": null,
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 0,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "ayer",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0603",
+  "texto": "oye, how much came in today?",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "C$0 came in today (September 15) (0 incomes).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 0,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "hoy",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L5",
+  "id": "L5-1000",
+  "texto": "qué porcentaje de lo que entró se fue este mes ahora",
+  "clase_v2": "otra_pregunta",
+  "sub": "no_dio_porcentaje",
+  "verdict": "En este mes tienes 2 movimientos de entrada, que suman C$9,857.35.",
+  "clave": {
+   "tipo": "porcentaje",
+   "piezas": [
+    {
+     "pct": 296.9,
+     "currency": "NIO"
+    },
+    {
+     "pct": 36.4,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "porcentaje",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0785",
+  "texto": "mira, what percent of income did i spentt this month",
+  "clase_v2": "otra_pregunta",
+  "sub": "no_dio_porcentaje",
+  "verdict": "This month: you took in C$9,857.35 over 2 entries. The biggest:  C$9,857.35.",
+  "clave": {
+   "tipo": "porcentaje",
+   "piezas": [
+    {
+     "pct": 296.9,
+     "currency": "NIO"
+    },
+    {
+     "pct": 36.4,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "porcentaje",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0044",
+  "texto": "oye, how mch is in Cuenta del muelle",
+  "clase_v2": "huecos",
+  "sub": "lo_dijo",
+  "verdict": "Ese precio no está en tu libro: tu libro guarda lo que tú pagaste por tus cosas, no los precios de la calle ni de las tiendas. Si lo compras y lo anotas, ese precio sí queda guardado.",
+  "clave": {
+   "tipo": "hueco",
+   "piezas": [],
+   "hueco": true,
+   "razon": "esa cuenta no está en este libro"
+  },
+  "tema": "hueco",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0739",
+  "texto": "decime cuánto tengo",
+  "clase_v2": "sin_adjudicar",
+  "sub": "solo_conversion",
+  "verdict": "En total tienes C$15,837.93: C$15,837.93 en cuentas. Es el dinero que tu libro conoce como tuyo — no cuenta efectivo fuera del libro ni el valor de tus bienes.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 540000,
+     "currency": "NIO"
+    },
+    {
+     "minor": 28500,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "tengo",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0701",
+  "texto": "mira, how mach came in",
+  "clase_v2": "mudos",
+  "sub": "",
+  "verdict": null,
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 180000,
+     "currency": "NIO"
+    },
+    {
+     "minor": 22000,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0743",
+  "texto": "mira, cuato tengo",
+  "clase_v2": "otra_pregunta",
+  "sub": "tengo_por_apartado",
+  "verdict": "Lo que tienes guardado hoy: C$0.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 540000,
+     "currency": "NIO"
+    },
+    {
+     "minor": 28500,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "tengo",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0881",
+  "texto": "how mach came in from sueldo de bodegaa this month",
+  "clase_v2": "mudos",
+  "sub": "",
+  "verdict": null,
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 78000,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "fuente",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0626",
+  "texto": "tell me how much did I spend yesterday",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "In yesterday (August 27) you spent $0 (0 expenses).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 0,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "ayer",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0035",
+  "texto": "quick one, cuánto le envié a Cobrador Inventado?",
+  "clase_v2": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "verdict": "No sé quién es «cobrado inventado» en tu libro: entre tus personas de remesas no hay nadie con ese nombre, y no voy a darte la remesa de otra persona como si fuera la suya.",
+  "clave": {
+   "tipo": "hueco",
+   "piezas": [],
+   "hueco": true,
+   "razon": "esa persona no está en este libro"
+  },
+  "tema": "hueco",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0623",
+  "texto": "how much did I spend yesterday?",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "In yesterday (August 27) you spent $0 (0 expenses).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 0,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "ayer",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0163",
+  "texto": "quick one, how much do I owe Financiera Bruma?",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "On the Financiera Bruma loan you have $760 left to pay: it was $1,140 and you've paid $380.",
+  "clave": {
+   "tipo": "dinero",
+   "hueco": false,
+   "piezas": [
+    {
+     "minor": 76000,
+     "currency": "USD"
+    }
+   ]
+  },
+  "tema": "deuda",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0113",
+  "texto": "cuanto gastee este mes en la bodegaa",
+  "clase_v2": "falsos",
+  "sub": "nombre_perdido",
+  "verdict": "No tengo nada anotado como «bodega»: ninguna categoría, concepto ni tienda de tu libro lleva ese nombre, así que no te doy el gasto entero disfrazado de respuesta. Si lo anotas con otro nombre, pregúntame por ese.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 36000,
+     "currency": "NIO"
+    },
+    {
+     "minor": 54400,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0878",
+  "texto": "came in from Sueldo de bodega this month",
+  "clase_v2": "mudos",
+  "sub": "",
+  "verdict": null,
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 78000,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "fuente",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0335",
+  "texto": "Cuato gsate esta semana",
+  "clase_v2": "sin_adjudicar",
+  "sub": "solo_conversion",
+  "verdict": "En esta semana gastaste $9.83 (1 gasto).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 36000,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "esta_semana",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0918",
+  "texto": "cuanto entró ayer de la bodega",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "En el día de ayer (27 de agosto) entraron $0 (0 ingresos).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 0,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "ayer",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0721",
+  "texto": "quick one, cuato me queda",
+  "clase_v2": "sin_adjudicar",
+  "sub": "solo_conversion",
+  "verdict": "Te quedan $131.17 para cerrar el mes.",
+  "clave": {
+   "tipo": "dinero",
+   "hueco": false,
+   "piezas": [
+    {
+     "minor": -36000,
+     "currency": "NIO"
+    },
+    {
+     "minor": 14100,
+     "currency": "USD"
+    }
+   ]
+  },
+  "tema": "queda",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0526",
+  "texto": "quick one, how mach came in this month",
+  "clase_v2": "mudos",
+  "sub": "",
+  "verdict": null,
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 78000,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0062",
+  "texto": "quick one, el gasto en veterinario este mes",
+  "clase_v2": "huecos",
+  "sub": "lo_dijo",
+  "verdict": "No tengo nada anotado como «veterinario»: ninguna categoría, concepto ni tienda de tu libro lleva ese nombre, así que no te doy el gasto entero disfrazado de respuesta. Si lo anotas con otro nombre, pregúntame por ese.",
+  "clave": {
+   "tipo": "hueco",
+   "piezas": [],
+   "hueco": true,
+   "razon": "esa categoría no está en este libro"
+  },
+  "tema": "hueco",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0802",
+  "texto": "quick one, saldo de Cuenta de pagos?",
+  "clase_v2": "mudos",
+  "sub": "",
+  "verdict": null,
+  "clave": {
+   "tipo": "dinero",
+   "hueco": false,
+   "piezas": [
+    {
+     "minor": 91000,
+     "currency": "USD"
+    }
+   ]
+  },
+  "tema": "cuenta",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0147",
+  "texto": "hey, how mch do I have left",
+  "clase_v2": "sin_adjudicar",
+  "sub": "solo_conversion",
+  "verdict": "Hello. You have $131.17 left to close the month.",
+  "clave": {
+   "tipo": "dinero",
+   "hueco": false,
+   "piezas": [
+    {
+     "minor": -36000,
+     "currency": "NIO"
+    },
+    {
+     "minor": 14100,
+     "currency": "USD"
+    }
+   ]
+  },
+  "tema": "queda",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0472",
+  "texto": "quick one, lo que cobré este año?",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "Este año: te entraron $3,120 en 4 movimientos. Lo mayor:  $3,120.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 312000,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "este_ano",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0344",
+  "texto": "¿Cuánto entró esta semana?",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "En esta semana entraron $0 (0 ingresos).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 0,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "esta_semana",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0423",
+  "texto": "hey, decime cuánto entró ayer",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "Hello. En el día de ayer (27 de agosto) entraron $0 (0 ingresos).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 0,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "ayer",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0500",
+  "texto": "¿Cuánto entró?",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "En este mes entraron $780 (1 ingreso).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 78000,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0937",
+  "texto": "came in yesterday if you can",
+  "clase_v2": "mudos",
+  "sub": "",
+  "verdict": null,
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 0,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "ayer",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0467",
+  "texto": "lo entrado este año",
+  "clase_v2": "mudos",
+  "sub": "",
+  "verdict": null,
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 312000,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "este_ano",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0107",
+  "texto": "decime cuánto gasté este mes en la bodega",
+  "clase_v2": "falsos",
+  "sub": "nombre_perdido",
+  "verdict": "No tengo nada anotado como «bodega»: ninguna categoría, concepto ni tienda de tu libro lleva ese nombre, así que no te doy el gasto entero disfrazado de respuesta. Si lo anotas con otro nombre, pregúntame por ese.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 36000,
+     "currency": "NIO"
+    },
+    {
+     "minor": 54400,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0922",
+  "texto": "lo entrado este año right now",
+  "clase_v2": "mudos",
+  "sub": "",
+  "verdict": null,
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 312000,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "este_ano",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0190",
+  "texto": "quick one, owe on Nexo Azul",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "En «Nexo Azul» debes $126.",
+  "clave": {
+   "tipo": "dinero",
+   "hueco": false,
+   "piezas": [
+    {
+     "minor": 12600,
+     "currency": "USD"
+    }
+   ]
+  },
+  "tema": "tarjeta",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0118",
+  "texto": "quick one, how much did I get paid this month?",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "$780 came in this month (1 income).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 78000,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0847",
+  "texto": "quick one, decime cuánto debo en Nexo Azul",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "En «Nexo Azul» debes $126.",
+  "clave": {
+   "tipo": "dinero",
+   "hueco": false,
+   "piezas": [
+    {
+     "minor": 12600,
+     "currency": "USD"
+    }
+   ]
+  },
+  "tema": "tarjeta",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0167",
+  "texto": "tell me how much do I owe Financiera Bruma",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "On the Financiera Bruma loan you have $760 left to pay: it was $1,140 and you've paid $380.",
+  "clave": {
+   "tipo": "dinero",
+   "hueco": false,
+   "piezas": [
+    {
+     "minor": 76000,
+     "currency": "USD"
+    }
+   ]
+  },
+  "tema": "deuda",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0216",
+  "texto": "hey, average monthly spend?",
+  "clase_v2": "sin_adjudicar",
+  "sub": "solo_conversion",
+  "verdict": "Hello. Gastas en promedio $539.71 al mes, medido sobre 4 meses anotados, con este mes a medias — no es el mes en curso disfrazado: es tu media real.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 9000,
+     "currency": "NIO"
+    },
+    {
+     "minor": 53725,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "promedio",
+  "periodo": "este_ano",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0403",
+  "texto": "quick one, decime cuánto gasté ayer",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "En el día de ayer (27 de agosto) gastaste $0 (0 gastos).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 0,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "ayer",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0862",
+  "texto": "quick one, lo entrado de Sueldo de bodega este mes",
+  "clase_v2": "mudos",
+  "sub": "",
+  "verdict": null,
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 78000,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "fuente",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0564",
+  "texto": "hey, tell me how much did I spend this week",
+  "clase_v2": "sin_adjudicar",
+  "sub": "solo_conversion",
+  "verdict": "Hello. In this week you spent $9.83 (1 expense).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 36000,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "esta_semana",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0301",
+  "texto": "quick one, decime lo que salió el mes pasado",
+  "clase_v2": "sin_adjudicar",
+  "sub": "",
+  "verdict": "En el mes pasado tienes 5 movimientos de salida, que suman $630.",
+  "clave": {
+   "tipo": "sin_adjudicar",
+   "hueco": false,
+   "piezas": [],
+   "razon": "«salió» no tiene regla escrita; la ley 9 habla de gasto, no de salida",
+   "lecturas": {
+    "gasto_sin_cuota": {
+     "tipo": "dinero",
+     "piezas": [
+      {
+       "minor": 53500,
+       "currency": "USD"
+      }
+     ],
+     "hueco": false
+    },
+    "salida_movimientos": {
+     "tipo": "dinero",
+     "piezas": [
+      {
+       "minor": 63000,
+       "currency": "USD"
+      }
+     ],
+     "hueco": false
+    }
+   }
+  },
+  "tema": "gasto",
+  "periodo": "mes_pasado",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0405",
+  "texto": "hey, el gasto ayer",
+  "clase_v2": "mudos",
+  "sub": "",
+  "verdict": null,
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 0,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "ayer",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0026",
+  "texto": "quick one, balance Cuenta Polar",
+  "clase_v2": "huecos",
+  "sub": "mudo",
+  "verdict": null,
+  "clave": {
+   "tipo": "hueco",
+   "piezas": [],
+   "hueco": true,
+   "razon": "esa cuenta no está en este libro"
+  },
+  "tema": "hueco",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0833",
+  "texto": "Cuato debo de Financiera Bruma",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "Del préstamo de Financiera Bruma te quedan $760 por pagar: fueron $1,140 y has pagado $380.",
+  "clave": {
+   "tipo": "dinero",
+   "hueco": false,
+   "piezas": [
+    {
+     "minor": 76000,
+     "currency": "USD"
+    }
+   ]
+  },
+  "tema": "deuda",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0450",
+  "texto": "hey, cuato gsate este año",
+  "clase_v2": "sin_adjudicar",
+  "sub": "solo_conversion",
+  "verdict": "Hello. En este año gastaste $2,158.83 (18 gastos). Aparte, las cuotas de préstamo del periodo suman $380: son pago de deuda, no gasto, y no entran en esa cifra.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 36000,
+     "currency": "NIO"
+    },
+    {
+     "minor": 214900,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "este_ano",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0317",
+  "texto": "¿lo que cobré el mes pasado?",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "El mes pasado: te entraron $780 en 1 movimiento. Lo mayor:  $780.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 78000,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "mes_pasado",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0168",
+  "texto": "hey, owe Financiera Bruma",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "Hello. Del préstamo de Financiera Bruma te quedan $760 por pagar: fueron $1,140 y has pagado $380.",
+  "clave": {
+   "tipo": "dinero",
+   "hueco": false,
+   "piezas": [
+    {
+     "minor": 76000,
+     "currency": "USD"
+    }
+   ]
+  },
+  "tema": "deuda",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0220",
+  "texto": "quick one, decime average monthly spend",
+  "clase_v2": "sin_adjudicar",
+  "sub": "solo_conversion",
+  "verdict": "Gastas en promedio $539.71 al mes, medido sobre 4 meses anotados, con este mes a medias — no es el mes en curso disfrazado: es tu media real.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 9000,
+     "currency": "NIO"
+    },
+    {
+     "minor": 53725,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "promedio",
+  "periodo": "este_ano",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0724",
+  "texto": "quick one, cuánto tengo?",
+  "clase_v2": "otra_pregunta",
+  "sub": "tengo_por_apartado",
+  "verdict": "Lo que tienes guardado hoy: $0.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 91000,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "tengo",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0290",
+  "texto": "el gasto el mes pasado",
+  "clase_v2": "falsos",
+  "sub": "cifra_o_moneda",
+  "verdict": "El mes pasado: gastaste $630 en 5 movimientos. Lo mayor: Casa $348 · Alimentos $187 · Creditos $95.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 53500,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "mes_pasado",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0917",
+  "texto": "how much came in from Arreglo en dolares this month si se puede",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "In this month $15 came in under Arreglo en dolares (1 income). In córdobas, your book's own, that's C$549.36.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 1500,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "fuente",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0051",
+  "texto": "decime cuánto hay en Cuenta de la feria",
+  "clase_v2": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "verdict": "En ahorros tienes C$1,200.",
+  "clave": {
+   "tipo": "hueco",
+   "piezas": [],
+   "hueco": true,
+   "razon": "esa cuenta no está en este libro"
+  },
+  "tema": "hueco",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0686",
+  "texto": "came in",
+  "clase_v2": "mudos",
+  "sub": "",
+  "verdict": null,
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 363000,
+     "currency": "NIO"
+    },
+    {
+     "minor": 1500,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0899",
+  "texto": "came in today si se puede",
+  "clase_v2": "mudos",
+  "sub": "",
+  "verdict": null,
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 0,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "hoy",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0551",
+  "texto": "spend this week",
+  "clase_v2": "sin_adjudicar",
+  "sub": "",
+  "verdict": "This week: you spent C$400 over 2 entries. The biggest: Personales C$380 · Transporte C$20.",
+  "clave": {
+   "tipo": "sin_adjudicar",
+   "hueco": false,
+   "piezas": [],
+   "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+   "lecturas": {
+    "lunes": {
+     "tipo": "dinero",
+     "piezas": [
+      {
+       "minor": 40000,
+       "currency": "NIO"
+      }
+     ],
+     "hueco": false
+    },
+    "domingo": {
+     "tipo": "dinero",
+     "piezas": [
+      {
+       "minor": 0,
+       "currency": "NIO"
+      }
+     ],
+     "hueco": false
+    }
+   }
+  },
+  "tema": "gasto",
+  "periodo": "esta_semana",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0010",
+  "texto": "oye, decime cuánto hay en mi cuenta",
+  "clase_v2": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "verdict": "Tu libro no guarda tu dinero separado por dónde está: no hay una cifra de tu cuenta aparte. Tu dinero junto es C$2,079.36 — C$379.36 de la resta del mes, C$1,200 en ahorros y C$500 que te deben.",
+  "clave": {
+   "tipo": "hueco",
+   "piezas": [],
+   "hueco": true,
+   "razon": "esa cuenta no está en este libro"
+  },
+  "tema": "hueco",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0526",
+  "texto": "a ver, how mch did I spend last month",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "In last month you spent C$3,810 (3 expenses).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 381000,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "mes_pasado",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0815",
+  "texto": "tell me how much came in from Arreglo en dolares this month",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "In this month $15 came in under Arreglo en dolares (1 income). In córdobas, your book's own, that's C$549.36.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 1500,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "fuente",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0350",
+  "texto": "¿Cuánto entró hoy?",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "En el día de hoy (12 de julio) entraron C$0 (0 ingresos).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 0,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "hoy",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0337",
+  "texto": "a ver, cuanto gastee hoy",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "En el día de hoy (12 de julio) gastaste C$0 (0 gastos).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 0,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "hoy",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0437",
+  "texto": "Cuato entró este año",
+  "clase_v2": "sin_adjudicar",
+  "sub": "solo_conversion",
+  "verdict": "Este año: te entraron C$15,079.36 en 11 movimientos. Lo mayor:  C$15,079.36.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 1453000,
+     "currency": "NIO"
+    },
+    {
+     "minor": 1500,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "este_ano",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0957",
+  "texto": "¿lo que salió porfa",
+  "clase_v2": "sin_adjudicar",
+  "sub": "",
+  "verdict": "En este mes tienes 3 movimientos de salida, que suman C$3,200.",
+  "clave": {
+   "tipo": "sin_adjudicar",
+   "hueco": false,
+   "piezas": [],
+   "razon": "«salió» no tiene regla escrita; la ley 9 habla de gasto, no de salida",
+   "lecturas": {
+    "gasto_sin_cuota": {
+     "tipo": "dinero",
+     "piezas": [
+      {
+       "minor": 320000,
+       "currency": "NIO"
+      }
+     ],
+     "hueco": false
+    },
+    "salida_movimientos": {
+     "tipo": "dinero",
+     "piezas": [
+      {
+       "minor": 380000,
+       "currency": "NIO"
+      }
+     ],
+     "hueco": false
+    }
+   }
+  },
+  "tema": "gasto",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0767",
+  "texto": "what percent of income did I spend this month?",
+  "clase_v2": "otra_pregunta",
+  "sub": "no_dio_porcentaje",
+  "verdict": "This month: you took in C$4,179.36 over 4 entries. The biggest:  C$4,179.36.",
+  "clave": {
+   "tipo": "porcentaje",
+   "piezas": [
+    {
+     "pct": 88.2,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false,
+   "razon_v2": "se quitó el 0% de la moneda sin ingreso; no era una parte de lo que entró"
+  },
+  "tema": "porcentaje",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0994",
+  "texto": "lo que tengo apartado para Tela Nueva de la tela",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "Apartado tienes C$1,200. En ahorros en total tienes C$1,200.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 120000,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "apartado",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0857",
+  "texto": "¿qué me queda este mes si se puede",
+  "clase_v2": "falsos",
+  "sub": "cifra_o_moneda",
+  "verdict": "Te quedan C$379.36 para cerrar el mes.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 43000,
+     "currency": "NIO"
+    },
+    {
+     "minor": 1500,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "queda",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0082",
+  "texto": "oye, decime cuánto le envié a Cliente Sin Nombre",
+  "clase_v2": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "verdict": "No sé a quién te refieres: entre el verbo y el nombre hay palabras que no reconozco como parte de la pregunta ni como un nombre, y no voy a darte la remesa de otra persona como si fuera la suya. Si me dices el nombre tal como está en tu libro, te respondo al momento.",
+  "clave": {
+   "tipo": "hueco",
+   "piezas": [],
+   "hueco": true,
+   "razon": "esa persona no está en este libro"
+  },
+  "tema": "hueco",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0622",
+  "texto": "a ver, tell me how much came in yesterday",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "C$1,200 came in yesterday (July 11) (1 income).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 120000,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "ayer",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0014",
+  "texto": "a ver, saldo mi cuenta",
+  "clase_v2": "huecos",
+  "sub": "mudo",
+  "verdict": null,
+  "clave": {
+   "tipo": "hueco",
+   "piezas": [],
+   "hueco": true,
+   "razon": "esa cuenta no está en este libro"
+  },
+  "tema": "hueco",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0604",
+  "texto": "a ver, how much did I spend yesterday?",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "In yesterday (July 11) you spent C$0 (0 expenses).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 0,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "ayer",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0943",
+  "texto": "decime lo que cobré esta semana del encargo",
+  "clase_v2": "sin_adjudicar",
+  "sub": "",
+  "verdict": "Esta semana: te entraron C$2,750 en 2 movimientos. Lo mayor:  C$2,750.",
+  "clave": {
+   "tipo": "sin_adjudicar",
+   "hueco": false,
+   "piezas": [],
+   "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+   "lecturas": {
+    "lunes": {
+     "tipo": "dinero",
+     "piezas": [
+      {
+       "minor": 275000,
+       "currency": "NIO"
+      }
+     ],
+     "hueco": false
+    },
+    "domingo": {
+     "tipo": "dinero",
+     "piezas": [
+      {
+       "minor": 0,
+       "currency": "NIO"
+      }
+     ],
+     "hueco": false
+    }
+   }
+  },
+  "tema": "ingreso",
+  "periodo": "esta_semana",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0781",
+  "texto": "a ver, lo que tengo apartado",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "Apartado tienes C$1,200. En ahorros en total tienes C$1,200.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 120000,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "apartado",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0096",
+  "texto": "how mach did i send cliente sin nombre",
+  "clase_v2": "huecos",
+  "sub": "mudo",
+  "verdict": null,
+  "clave": {
+   "tipo": "hueco",
+   "piezas": [],
+   "hueco": true,
+   "razon": "esa persona no está en este libro"
+  },
+  "tema": "hueco",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0733",
+  "texto": "a ver, how much do I have?",
+  "clase_v2": "otra_pregunta",
+  "sub": "tengo_por_apartado",
+  "verdict": "What you have set aside today: C$1,200: meta C$1,200.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 163000,
+     "currency": "NIO"
+    },
+    {
+     "minor": 1500,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "tengo",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0085",
+  "texto": "oye, cuato le envié a Cliente Sin Nombre",
+  "clase_v2": "huecos",
+  "sub": "mudo",
+  "verdict": null,
+  "clave": {
+   "tipo": "hueco",
+   "piezas": [],
+   "hueco": true,
+   "razon": "esa persona no está en este libro"
+  },
+  "tema": "hueco",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0111",
+  "texto": "oye, cuánto cobré de costura este mes?",
+  "clase_v2": "otra_pregunta",
+  "sub": "fuente_por_total",
+  "verdict": "En este mes entraron C$4,179.36 (4 ingresos).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 363000,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "venta",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0659",
+  "texto": "how mach came in this year",
+  "clase_v2": "mudos",
+  "sub": "",
+  "verdict": null,
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 1453000,
+     "currency": "NIO"
+    },
+    {
+     "minor": 1500,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "este_ano",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0384",
+  "texto": "oye, decime lo que salió ayer",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "En el día de ayer (11 de julio) no tienes movimientos anotados: la lista sale vacía, y ese vacío también es la respuesta de tu libro.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 0,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "ayer",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0477",
+  "texto": "oye, lo que cobré?",
+  "clase_v2": "mudos",
+  "sub": "",
+  "verdict": null,
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 363000,
+     "currency": "NIO"
+    },
+    {
+     "minor": 1500,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0283",
+  "texto": "a ver, lo que cobré el mes pasado?",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "El mes pasado: te entraron C$5,050 en 3 movimientos. Lo mayor:  C$5,050.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 505000,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "mes_pasado",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0990",
+  "texto": "how mach sewing did i sell this month de la costura",
+  "clase_v2": "mudos",
+  "sub": "",
+  "verdict": null,
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 363000,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "venta",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0236",
+  "texto": "decime cuánto entró este mes",
+  "clase_v2": "sin_adjudicar",
+  "sub": "solo_conversion",
+  "verdict": "En este mes entraron C$4,179.36 (4 ingresos).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 363000,
+     "currency": "NIO"
+    },
+    {
+     "minor": 1500,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0987",
+  "texto": "how much came in from Venta de costura this month porfa",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "C$3,630 came in this month under Venta de costura (3 incomes).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 363000,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "fuente",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0698",
+  "texto": "decime cuánto me queda",
+  "clase_v2": "falsos",
+  "sub": "cifra_o_moneda",
+  "verdict": "Te quedan C$379.36 para cerrar el mes.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 43000,
+     "currency": "NIO"
+    },
+    {
+     "minor": 1500,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "queda",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0865",
+  "texto": "lo que salió este mes del encargo",
+  "clase_v2": "falsos",
+  "sub": "trato_como_orden_o_relato",
+  "verdict": null,
+  "clave": {
+   "tipo": "sin_adjudicar",
+   "hueco": false,
+   "piezas": [],
+   "razon": "«salió» no tiene regla escrita; la ley 9 habla de gasto, no de salida",
+   "lecturas": {
+    "gasto_sin_cuota": {
+     "tipo": "dinero",
+     "piezas": [
+      {
+       "minor": 320000,
+       "currency": "NIO"
+      }
+     ],
+     "hueco": false
+    },
+    "salida_movimientos": {
+     "tipo": "dinero",
+     "piezas": [
+      {
+       "minor": 380000,
+       "currency": "NIO"
+      }
+     ],
+     "hueco": false
+    }
+   }
+  },
+  "tema": "gasto",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0578",
+  "texto": "tell me how much did I spend today",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "In today (July 12) you spent C$0 (0 expenses).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 0,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "hoy",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0934",
+  "texto": "lo entrado este mes de la tela",
+  "clase_v2": "falsos",
+  "sub": "cifra_o_moneda",
+  "verdict": "Tela y hilo · este mes: salieron C$380 en 1 movimiento.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 363000,
+     "currency": "NIO"
+    },
+    {
+     "minor": 1500,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0004",
+  "texto": "oye, decime saldo de mi cuenta de banco",
+  "clase_v2": "huecos",
+  "sub": "mudo",
+  "verdict": null,
+  "clave": {
+   "tipo": "hueco",
+   "piezas": [],
+   "hueco": true,
+   "razon": "esa cuenta no está en este libro"
+  },
+  "tema": "hueco",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0453",
+  "texto": "oye, cuanto gastee",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "En este mes gastaste C$3,200 (3 gastos).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 320000,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0042",
+  "texto": "la deuda del préstamo",
+  "clase_v2": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "verdict": null,
+  "clave": {
+   "tipo": "hueco",
+   "piezas": [],
+   "hueco": true,
+   "razon": "ese préstamo no está en este libro"
+  },
+  "tema": "hueco",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0812",
+  "texto": "how much came in from Arreglo en dolares this month?",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "In this month $15 came in under Arreglo en dolares (1 income). In córdobas, your book's own, that's C$549.36.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 1500,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "fuente",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0780",
+  "texto": "Cuato tengo",
+  "clase_v2": "sin_adjudicar",
+  "sub": "solo_conversion",
+  "verdict": "En total tienes C$24,460.18: C$22,628.96 en cuentas y C$1,831.22 en ahorros. Es el dinero que tu libro conoce como tuyo — no cuenta efectivo fuera del libro ni el valor de tus bienes. Sin contar lo que debes (C$54,936.45), que es otra cuenta.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 732000,
+     "currency": "NIO"
+    },
+    {
+     "minor": 46800,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "tengo",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0279",
+  "texto": "decime lo que salió este mes",
+  "clase_v2": "sin_adjudicar",
+  "sub": "",
+  "verdict": "En este mes tienes 5 movimientos de salida, que suman C$9,618.11.",
+  "clave": {
+   "tipo": "sin_adjudicar",
+   "hueco": false,
+   "piezas": [],
+   "razon": "«salió» no tiene regla escrita; la ley 9 habla de gasto, no de salida",
+   "lecturas": {
+    "gasto_sin_cuota": {
+     "tipo": "dinero",
+     "piezas": [
+      {
+       "minor": 222000,
+       "currency": "NIO"
+      },
+      {
+       "minor": 5200,
+       "currency": "USD"
+      }
+     ],
+     "hueco": false
+    },
+    "salida_movimientos": {
+     "tipo": "dinero",
+     "piezas": [
+      {
+       "minor": 222000,
+       "currency": "NIO"
+      },
+      {
+       "minor": 25200,
+       "currency": "USD"
+      }
+     ],
+     "hueco": false
+    }
+   }
+  },
+  "tema": "gasto",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0416",
+  "texto": "mira, cuánto gasté ayer?",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "En el día de ayer (19 de diciembre) gastaste C$0 (0 gastos).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 0,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "ayer",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0605",
+  "texto": "mira, how mch did I spend this week",
+  "clase_v2": "sin_adjudicar",
+  "sub": "",
+  "verdict": "In this week you spent C$1,904.46 (2 expenses).",
+  "clave": {
+   "tipo": "sin_adjudicar",
+   "hueco": false,
+   "piezas": [],
+   "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+   "lecturas": {
+    "lunes": {
+     "tipo": "dinero",
+     "piezas": [
+      {
+       "minor": 5200,
+       "currency": "USD"
+      }
+     ],
+     "hueco": false
+    },
+    "domingo": {
+     "tipo": "dinero",
+     "piezas": [
+      {
+       "minor": 0,
+       "currency": "NIO"
+      }
+     ],
+     "hueco": false
+    }
+   }
+  },
+  "tema": "gasto",
+  "periodo": "esta_semana",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0119",
+  "texto": "mira, how mch did I sell in dollars this month",
+  "clase_v2": "falsos",
+  "sub": "cifra_o_moneda",
+  "verdict": "This month: you spent C$9,618.11 over 5 entries. The biggest: Creditos C$5,493.65 · Casa C$1,800 · Remesas sueltas C$1,098.73.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 9460,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "fuente",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0862",
+  "texto": "oye, tell me how much is in Caja Cordobas",
+  "clase_v2": "falsos",
+  "sub": "precio_inventado",
+  "verdict": "That price isn't in your book: your book holds what you paid for your things, not street or store prices. If you buy it and record it, that price does get kept.",
+  "clave": {
+   "tipo": "dinero",
+   "hueco": false,
+   "piezas": [
+    {
+     "minor": 732000,
+     "currency": "NIO"
+    }
+   ]
+  },
+  "tema": "cuenta",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0414",
+  "texto": "decime lo que cobré hoy",
+  "clase_v2": "mudos",
+  "sub": "",
+  "verdict": null,
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 0,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "hoy",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0549",
+  "texto": "how much came in this month?",
+  "clase_v2": "sin_adjudicar",
+  "sub": "solo_conversion",
+  "verdict": "C$4,558.66 came in this month (2 incomes).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 109400,
+     "currency": "NIO"
+    },
+    {
+     "minor": 9460,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0852",
+  "texto": "decime cuánto hay en Caja Cordobas",
+  "clase_v2": "falsos",
+  "sub": "nego_cuenta_que_si_esta",
+  "verdict": "La cuenta de Caja Cordobas no está en tu libro: no tienes nada anotado con ese nombre. En ahorros en total tienes C$1,831.22, pero ese total es de tus bolsillos y cuentas del libro, no de Caja Cordobas.",
+  "clave": {
+   "tipo": "dinero",
+   "hueco": false,
+   "piezas": [
+    {
+     "minor": 732000,
+     "currency": "NIO"
+    }
+   ]
+  },
+  "tema": "cuenta",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0934",
+  "texto": "oye, cuato le envié a Prima Olma el mes pasado",
+  "clase_v2": "sin_adjudicar",
+  "sub": "solo_conversion",
+  "verdict": "A Prima Olma le has mandado C$1,098.73 en el mes pasado: 1 envío.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 3000,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "remesa",
+  "periodo": "mes_pasado",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0586",
+  "texto": "oye, how mach came in last month",
+  "clase_v2": "falsos",
+  "sub": "periodo",
+  "verdict": "March 2026: you took in C$4,186.96 over 2 entries. The biggest:  C$4,186.96.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 108200,
+     "currency": "NIO"
+    },
+    {
+     "minor": 9380,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "mes_pasado",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0697",
+  "texto": "oye, how much came in this year?",
+  "clase_v2": "sin_adjudicar",
+  "sub": "solo_conversion",
+  "verdict": "C$51,978.12 came in this year (24 incomes).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 1233600,
+     "currency": "NIO"
+    },
+    {
+     "minor": 108240,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "este_ano",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0893",
+  "texto": "mira, how much do I owe Prestamo del Puesto?",
+  "clase_v2": "sin_adjudicar",
+  "sub": "solo_conversion",
+  "verdict": "On the Prestamo del Puesto loan you have C$54,936.45 left to pay: it was C$65,923.74 and you've paid C$10,987.29.",
+  "clave": {
+   "tipo": "dinero",
+   "hueco": false,
+   "piezas": [
+    {
+     "minor": 150000,
+     "currency": "USD"
+    }
+   ]
+  },
+  "tema": "deuda",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0045",
+  "texto": "how much did I send Socio Inventado?",
+  "clase_v2": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "verdict": "I don't know who \"socio inventado\" is in your book: there's no remittance person by that name, and I won't hand you someone else's remittance as if it were theirs.",
+  "clave": {
+   "tipo": "hueco",
+   "piezas": [],
+   "hueco": true,
+   "razon": "esa persona no está en este libro"
+  },
+  "tema": "hueco",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0699",
+  "texto": "how much came in this year?",
+  "clase_v2": "sin_adjudicar",
+  "sub": "solo_conversion",
+  "verdict": "C$51,978.12 came in this year (24 incomes).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 1233600,
+     "currency": "NIO"
+    },
+    {
+     "minor": 108240,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "este_ano",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0179",
+  "texto": "mira, cuato hay en Caja Dolares",
+  "clase_v2": "falsos",
+  "sub": "nego_cuenta_que_si_esta",
+  "verdict": "La cuenta de Caja Dolares no está en tu libro: no tienes nada anotado con ese nombre. En ahorros en total tienes C$1,831.22, pero ese total es de tus bolsillos y cuentas del libro, no de Caja Dolares.",
+  "clave": {
+   "tipo": "dinero",
+   "hueco": false,
+   "piezas": [
+    {
+     "minor": 41800,
+     "currency": "USD"
+    }
+   ]
+  },
+  "tema": "cuenta",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0659",
+  "texto": "mira, spend yesterday",
+  "clase_v2": "mudos",
+  "sub": "",
+  "verdict": null,
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 0,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "ayer",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0426",
+  "texto": "cuanto gastee ayer",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "En el día de ayer (19 de diciembre) gastaste C$0 (0 gastos).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 0,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "ayer",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0160",
+  "texto": "oye, decime qué me queda este mes",
+  "clase_v2": "falsos",
+  "sub": "cifra_o_moneda",
+  "verdict": "Este mes tu queda va en negativo (-C$6,890.67): salió C$11,449.33 y entró C$4,558.66. Es la resta del mes tal como va — no un castigo.",
+  "clave": {
+   "tipo": "dinero",
+   "hueco": false,
+   "piezas": [
+    {
+     "minor": -112600,
+     "currency": "NIO"
+    },
+    {
+     "minor": -10740,
+     "currency": "USD"
+    }
+   ]
+  },
+  "tema": "queda",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0358",
+  "texto": "oye, cuánto entró esta semana?",
+  "clase_v2": "bien",
+  "sub": "",
+  "verdict": "En esta semana entraron C$0 (0 ingresos).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 0,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "esta_semana",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0137",
+  "texto": "mira, tell me how much did the stall spend this month",
+  "clase_v2": "falsos",
+  "sub": "cifra_o_moneda",
+  "verdict": "In this month: C$4,558.66 came in and C$9,618.11 went out. Your biggest bucket was Creditos at C$5,493.65 (57% of what went out). The single biggest line: \"Cuota Prestamo del Puesto\", C$5,493.65.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 222000,
+     "currency": "NIO"
+    },
+    {
+     "minor": 5200,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0180",
+  "texto": "cuato hay en Caja Dolares",
+  "clase_v2": "falsos",
+  "sub": "nego_cuenta_que_si_esta",
+  "verdict": "La cuenta de Caja Dolares no está en tu libro: no tienes nada anotado con ese nombre. En ahorros en total tienes C$1,831.22, pero ese total es de tus bolsillos y cuentas del libro, no de Caja Dolares.",
+  "clave": {
+   "tipo": "dinero",
+   "hueco": false,
+   "piezas": [
+    {
+     "minor": 41800,
+     "currency": "USD"
+    }
+   ]
+  },
+  "tema": "cuenta",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0092",
+  "texto": "mira, cuánto vendí en córdobas este mes?",
+  "clase_v2": "otra_pregunta",
+  "sub": "fuente_por_total",
+  "verdict": "En este mes vendiste C$1,188.60 (2 ventas anotadas).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 109400,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "fuente",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0704",
+  "texto": "mira, came in this year",
+  "clase_v2": "mudos",
+  "sub": "",
+  "verdict": null,
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 1233600,
+     "currency": "NIO"
+    },
+    {
+     "minor": 108240,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "este_ano",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0489",
+  "texto": "¿lo que cobré este año?",
+  "clase_v2": "sin_adjudicar",
+  "sub": "solo_conversion",
+  "verdict": "Este año: te entraron C$51,978.12 en 24 movimientos. Lo mayor:  C$51,978.12.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 1233600,
+     "currency": "NIO"
+    },
+    {
+     "minor": 108240,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "este_ano",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0174",
+  "texto": "decime cuánto hay en Caja Dolares",
+  "clase_v2": "falsos",
+  "sub": "nego_cuenta_que_si_esta",
+  "verdict": "La cuenta de Caja Dolares no está en tu libro: no tienes nada anotado con ese nombre. En ahorros en total tienes C$1,831.22, pero ese total es de tus bolsillos y cuentas del libro, no de Caja Dolares.",
+  "clave": {
+   "tipo": "dinero",
+   "hueco": false,
+   "piezas": [
+    {
+     "minor": 41800,
+     "currency": "USD"
+    }
+   ]
+  },
+  "tema": "cuenta",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0456",
+  "texto": "¿Cuánto gasté este año?",
+  "clase_v2": "falsos",
+  "sub": "cifra_o_moneda",
+  "verdict": "En este año gastaste C$49,493.52 (48 gastos). Aparte, las cuotas de préstamo del periodo suman C$10,987.30: son pago de deuda, no gasto, y no entran en esa cifra.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 2664000,
+     "currency": "NIO"
+    },
+    {
+     "minor": 62400,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "este_ano",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0469",
+  "texto": "oye, lo que salió este año?",
+  "clase_v2": "sin_adjudicar",
+  "sub": "",
+  "verdict": "En este año tienes 50 movimientos de salida, que suman C$60,480.82.",
+  "clave": {
+   "tipo": "sin_adjudicar",
+   "hueco": false,
+   "piezas": [],
+   "razon": "«salió» no tiene regla escrita; la ley 9 habla de gasto, no de salida",
+   "lecturas": {
+    "gasto_sin_cuota": {
+     "tipo": "dinero",
+     "piezas": [
+      {
+       "minor": 2664000,
+       "currency": "NIO"
+      },
+      {
+       "minor": 62400,
+       "currency": "USD"
+      }
+     ],
+     "hueco": false
+    },
+    "salida_movimientos": {
+     "tipo": "dinero",
+     "piezas": [
+      {
+       "minor": 2664000,
+       "currency": "NIO"
+      },
+      {
+       "minor": 97400,
+       "currency": "USD"
+      }
+     ],
+     "hueco": false
+    }
+   }
+  },
+  "tema": "gasto",
+  "periodo": "este_ano",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0591",
+  "texto": "how mch came in last month",
+  "clase_v2": "sin_adjudicar",
+  "sub": "solo_conversion",
+  "verdict": "C$4,517.36 came in last month (2 incomes).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 108200,
+     "currency": "NIO"
+    },
+    {
+     "minor": 9380,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "mes_pasado",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0225",
+  "texto": "¿cuánto tengo apartado para temporada?",
+  "clase_v2": "sin_adjudicar",
+  "sub": "solo_conversion",
+  "verdict": "Apartado tienes C$1,831.22. En ahorros en total tienes C$1,831.22.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 5000,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "apartado",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0094",
+  "texto": "oye, decime cuánto vendí en córdobas este mes",
+  "clase_v2": "otra_pregunta",
+  "sub": "fuente_por_total",
+  "verdict": "En este mes vendiste C$1,188.60 (2 ventas anotadas).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 109400,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "fuente",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0123",
+  "texto": "¿gasto del puesto este mes?",
+  "clase_v2": "falsos",
+  "sub": "cifra_o_moneda",
+  "verdict": "Este mes: gastaste C$9,618.11 en 5 movimientos. Lo mayor: Creditos C$5,493.65 · Casa C$1,800 · Remesas sueltas C$1,098.73.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 222000,
+     "currency": "NIO"
+    },
+    {
+     "minor": 5200,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "gasto",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0824",
+  "texto": "mira, cuánto tengo apartado?",
+  "clase_v2": "sin_adjudicar",
+  "sub": "solo_conversion",
+  "verdict": "Apartado tienes C$1,831.22. En ahorros en total tienes C$1,831.22.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 5000,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "apartado",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0032",
+  "texto": "mira, how mch is in Cuenta del aeropuerto",
+  "clase_v2": "huecos",
+  "sub": "lo_dijo",
+  "verdict": "Ese precio no está en tu libro: tu libro guarda lo que tú pagaste por tus cosas, no los precios de la calle ni de las tiendas. Si lo compras y lo anotas, ese precio sí queda guardado.",
+  "clave": {
+   "tipo": "hueco",
+   "piezas": [],
+   "hueco": true,
+   "razon": "esa cuenta no está en este libro"
+  },
+  "tema": "hueco",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0898",
+  "texto": "oye, owe Prestamo del Puesto",
+  "clase_v2": "falsos",
+  "sub": "trato_como_orden_o_relato",
+  "verdict": null,
+  "clave": {
+   "tipo": "dinero",
+   "hueco": false,
+   "piezas": [
+    {
+     "minor": 150000,
+     "currency": "USD"
+    }
+   ]
+  },
+  "tema": "deuda",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0091",
+  "texto": "oye, cuánto vendí en córdobas este mes?",
+  "clase_v2": "otra_pregunta",
+  "sub": "fuente_por_total",
+  "verdict": "En este mes vendiste C$1,188.60 (2 ventas anotadas).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 109400,
+     "currency": "NIO"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "fuente",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0708",
+  "texto": "how mach came in this year",
+  "clase_v2": "falsos",
+  "sub": "periodo",
+  "verdict": "March 2026: you took in C$4,186.96 over 2 entries. The biggest:  C$4,186.96.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 1233600,
+     "currency": "NIO"
+    },
+    {
+     "minor": 108240,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "ingreso",
+  "periodo": "este_ano",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0827",
+  "texto": "mira, decime cuánto tengo apartado",
+  "clase_v2": "sin_adjudicar",
+  "sub": "solo_conversion",
+  "verdict": "Apartado tienes C$1,831.22. En ahorros en total tienes C$1,831.22.",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 5000,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "apartado",
+  "periodo": "sin_nombrar",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0107",
+  "texto": "mira, cuato vendí en dólares este mes",
+  "clase_v2": "otra_pregunta",
+  "sub": "fuente_por_total",
+  "verdict": "En este mes vendiste C$1,188.60 (2 ventas anotadas).",
+  "clave": {
+   "tipo": "dinero",
+   "piezas": [
+    {
+     "minor": 9460,
+     "currency": "USD"
+    }
+   ],
+   "hueco": false
+  },
+  "tema": "fuente",
+  "periodo": "este_mes",
+  "lectura": "pendiente"
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0596",
+  "texto": "mira, tell me how much did I spend this week",
+  "clase_v2": "sin_adjudicar",
+  "sub": "",
+  "verdict": "In this week you spent C$1,904.46 (2 expenses).",
+  "clave": {
+   "tipo": "sin_adjudicar",
+   "hueco": false,
+   "piezas": [],
+   "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+   "lecturas": {
+    "lunes": {
+     "tipo": "dinero",
+     "piezas": [
+      {
+       "minor": 5200,
+       "currency": "USD"
+      }
+     ],
+     "hueco": false
+    },
+    "domingo": {
+     "tipo": "dinero",
+     "piezas": [
+      {
+       "minor": 0,
+       "currency": "NIO"
+      }
+     ],
+     "hueco": false
+    }
+   }
+  },
+  "tema": "gasto",
+  "periodo": "esta_semana",
+  "lectura": "pendiente"
+ }
+]

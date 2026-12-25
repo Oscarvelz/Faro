@@ -1,6 +1,22 @@
 # Libros ciegos de preguntas cortas · Asesor de Faro
 
+**Incumplimiento de formas.** Las formas no variaron de verdad de un libro a otro. Hay 4,913 textos distintos en 8,000; 196 textos están en los 8 libros; 500 núcleos distintos tras quitar preludio, coletilla y errores de dedo. El detalle está en `revision-v2/FORMAS.md`. No se hicieron libros nuevos.
+
 Ocho libros de 1,000 preguntas. Total contado: 8,000. El arnés reproduce el turno de la caja en Node. No es la app viva.
+
+## Juicio v2
+
+La casa revisó el juicio sellado y pidió un juicio sucesor. No se volvió a correr ningún libro. No se editó el sello, ni las respuestas crudas, ni el juicio sellado. Las cuentas selladas siguen en `resultados/CUENTAS.md`. Las cuentas v2 están en `resultados-v2/CUENTAS.md`.
+
+Qué cambió:
+- La conversión sola, con una moneda o con dos, usa un solo criterio y va a sin adjudicar, subclase `solo_conversion`.
+- «Salió» va a sin adjudicar. «Gasté» con la cuota metida sigue siendo falso por la ley 9.
+- Las claves de queda de L1, L6 y L8 restan ahora la cuota ya pagada. Filas: 36, 31 y 34.
+- El 0% de la moneda sin ingreso se quitó de la clave de porcentaje. Si el Asesor da el total en vez del porcentaje, es otra pregunta.
+- «Saldo de X» contestado con lo que salió, y «cuánto tengo» contestado con lo apartado, pasan a otra pregunta cuando el dato es de otra cosa.
+- «De la casa» queda sin adjudicar.
+
+La primera vuelta dijo que se habían revisado 320 filas y los dudosos sin mover clases. Eso no fue una lectura real: el juicio se empujó un minuto después de las respuestas. La lectura de la muestra v2 está en `revision-v2/LECTURA-MUESTRA.md`: 2 desacuerdos de 320.
 
 ## Versión medida
 

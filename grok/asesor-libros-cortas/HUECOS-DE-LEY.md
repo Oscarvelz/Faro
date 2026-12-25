@@ -1,15 +1,21 @@
 # Huecos de ley
 
-Lista numerada. No se falla ninguna. Las preguntas contadas que dependen de un choque escrito van a «sin adjudicar» y guardan las dos lecturas.
+Lista numerada. No se falla ninguna. Las filas que dependen de un hueco van a «sin adjudicar» en el juicio v2. Las cuentas del juez sellado se conservan en `resultados/CUENTAS.md`.
 
-1. **Semana: domingo o lunes.** `ask2.ts:5133-5142` declara el fallo 15 en conflicto con la regla de tiempo de la casa (lunes a domingo, `historial.ts:36-53`). Lectura A: la semana abre el domingo. Lectura B: abre el lunes. Tocan las preguntas de «esta semana» cuya cifra cambia: L1 36, L2 39, L7 81, L8 36. En L3, L4, L5 y L6 la cifra no cambia y no se apartan.
+1. **Semana: domingo o lunes.** `ask2.ts:5133-5142` declara el fallo 15 en conflicto con la semana de lunes a domingo (`historial.ts:36-53`). Filas v2: L1 36, L2 37, L7 81, L8 33. En L3, L4, L5 y L6 la cifra de la semana no cambia.
 
-2. **Totales con dos monedas.** La ley 41 citada de segunda mano pide nombrar cada moneda, no solo la conversión. En la fuente leída, `money.ts:247-263` formatea una moneda por cifra, y el ensayo convirtió $8 a córdobas. Lectura A: hay que nombrar cada moneda. Lectura B: basta la conversión a la moneda de vista. No se falla. El juez marca «a medias» si solo aparece la conversión.
+2. **Solo conversión, una moneda o dos.** La ley 41, citada de segunda mano, pide nombrar cada moneda. La casa no lo ha fallado. Un solo criterio: si el Asesor da la misma cantidad convertida y no nombra la moneda de la clave, la fila es `solo_conversion` y va a sin adjudicar, con las dos lecturas. Filas v2: L1 75, L2 160, L3 74, L4 212, L5 307, L6 151, L7 77, L8 279. Ejemplo: «cuánto le envié a Abuela Sira este mes», clave $80, respuesta C$2,929.94.
 
-3. **Si la remesa enviada entra en «cuánto gasté».** Las líneas de remesa de estos libros son gastos activos. No hallé una ley escrita que las saque del gasto llano, como sí ocurre con la cuota (`ask2.ts:6827-6836`) y el pago de tarjeta (`cards.ts:5-8`). Lectura A: la remesa es gasto. Lectura B: la remesa es otra bolsa. Las claves usan la lectura A y se declara aquí.
+3. **«Salió» no es «gasté».** La ley 9, en `ask2.ts:6827-6836`, habla del gasto llano y saca la cuota. No hay regla escrita para «lo que salió», «qué plata salió», «what went out» ni «se fue». Lectura A: la misma cifra del gasto, sin cuota. Lectura B: los movimientos de salida, con cuota y apartado. Filas v2: L1 42, L3 28, L6 36, L7 41, L8 24. Si la pregunta dice «gasté» o «spent» y el Asesor mete la cuota, eso sigue siendo falso por la ley 9. Ejemplo: L6 «you spent $648.83» con Creditos $95.
 
-4. **Promedio mensual: divisor.** `ask2.ts:11854-11862` habla de meses corridos, ceros incluidos, y del mes a medias. No queda escrito si el mes en curso entra entero o hasta hoy en el promedio que pide «al mes». Lectura A: meses del libro, mes en curso hasta hoy. Lectura B: solo meses cerrados. Las claves usan A.
+4. **Si la remesa enviada entra en «cuánto gasté».** Sigue sin regla escrita propia. Las claves de gasto usan la lectura de que la remesa es gasto, porque la línea es un gasto activo. No se apartaron filas solo por esto.
 
-5. **«Cuánto tengo» sin cuentas.** `ask2.ts:18691-18712` (fallos 2 y 32) dice: con cuentas, saldos + ahorros; sin cuentas, la resta positiva del mes en mano. Lectura alternativa: sumar todo lo que entró menos todo lo que salió en la vida del libro. Las claves usan el comentario escrito.
+5. **Promedio mensual: divisor.** `ask2.ts:11854-11862` no cierra si el mes en curso entra hasta hoy. Las claves usan esa lectura. No se apartaron filas solo por esto.
 
-6. **Saldo de cuenta: foto o movimientos.** `types.ts:1341-1348` dice que la lectura ancla la cuenta y que ningún total de months la lee. El lector de saldos puede mover el saldo después de la foto. Estos libros ponen la foto el mismo «hoy», así que las dos lecturas coinciden. Queda declarado por si la casa lee otra cosa.
+6. **«Cuánto tengo» sin cuentas, y la segunda moneda negativa.** El fallo 32 (`ask2.ts:18691-18712`) dice que la resta negativa no resta de lo que se tiene. En L2 la clave sellada de «tengo» es $87.85 y deja fuera los C$15 que salieron. El Asesor da $87.44, la resta con esos C$15 convertidos. Filas v2 en sin adjudicar: L2 25.
+
+7. **Saldo de cuenta: foto o movimientos.** `types.ts:1341-1348`. En estos libros la foto es del mismo «hoy», así que las dos lecturas coinciden.
+
+8. **«De la casa».** Puede ser la categoría Casa o el gasto entero. Filas v2: L3 18, L5 12.
+
+9. **Queda y la cuota ya pagada.** Esto no es hueco: `ask2.ts:38955-38968` dice que la cuota ya pagada no se resta dos veces, porque su línea ya salió, y que el apartado no se resta. Las claves selladas de queda de L1, L6 y L8 no restaban la cuota pagada. La clave v2 sí. Filas corregidas: L1 36, L6 31, L8 34.
