@@ -1,0 +1,5 @@
+# Sello B · 2026-12-25T16:24:51Z · la v2, el material y el pronóstico, antes de correr
+f10fcdceef185920d298569c7b514aac564941fdf1bada2d705c330b89df0334  pieza.ts
+8b18fc2d681e35171ba718b3d62f0b52c15bacb1c092299fdf51ac5c64f64875  material.ts
+dc096807b66707ffcb9277fba187b55d9922bb130f3986444bf87f3bb2aef036  corre.ts
+cb5121976894654dac5e9c30055c900f25d4abf2b16384feefda7f80fea11c69  PRONOSTICO.md
