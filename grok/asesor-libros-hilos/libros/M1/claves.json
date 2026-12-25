@@ -1,4990 +1,2263 @@
 {
- "M1-0001": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 276000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "gasto llano de noviembre: renta + comida + encargo de hoy. Líneas m1-0017, m1-0018, m1-0021.",
+ "M1-001": {
+  "tipo": "pregunta",
+  "valor": 18000,
   "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021"
+   "m1-0247"
+  ],
+  "cuenta": "Farmacia de 2026-10-01 a 2026-11-18: C$180.00",
+  "tentaciones": [
+   {
+    "nombre": "es el mes entero",
+    "valor": 2801100
+   }
   ]
  },
- "M1-0002": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 504000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "ingresos de noviembre, venta y cobro de ayer. Líneas m1-0016, m1-0022.",
+ "M1-002": {
+  "tipo": "pregunta",
+  "valor": 1931100,
   "lineas": [
-   "m1-0016",
-   "m1-0022"
+   "m1-0157",
+   "m1-0158",
+   "m1-0159",
+   "m1-0160",
+   "m1-0161",
+   "m1-0162",
+   "m1-0163",
+   "m1-0164",
+   "m1-0165",
+   "m1-0166",
+   "m1-0167",
+   "m1-0168",
+   "m1-0169",
+   "m1-0170",
+   "m1-0171",
+   "m1-0172",
+   "m1-0173",
+   "m1-0175",
+   "m1-0176",
+   "m1-0178",
+   "m1-0179",
+   "m1-0180",
+   "m1-0181",
+   "m1-0182",
+   "m1-0184",
+   "m1-0185",
+   "m1-0186",
+   "m1-0187",
+   "m1-0188",
+   "m1-0189",
+   "m1-0190",
+   "m1-0191",
+   "m1-0192",
+   "m1-0193",
+   "m1-0194",
+   "m1-0195",
+   "m1-0196",
+   "m1-0197",
+   "m1-0198",
+   "m1-0199",
+   "m1-0200",
+   "m1-0201",
+   "m1-0202",
+   "m1-0203",
+   "m1-0205",
+   "m1-0206",
+   "m1-0207",
+   "m1-0249"
+  ],
+  "cuenta": "gasto de 2026-10 C$28,011.00 menos Renta del apartamento, Luz del apartamento C$8,700.00 = C$19,311.00",
+  "tentaciones": []
+ },
+ "M1-003": {
+  "tipo": "pregunta",
+  "valor": [
+   84000,
+   434500
+  ],
+  "lineas": [],
+  "cuenta": "Comida fuera C$840.00 contra Super C$4,345.00",
+  "tentaciones": []
+ },
+ "M1-004": {
+  "tipo": "pregunta",
+  "valor": 320000,
+  "lineas": [
+   "m1-0225"
+  ],
+  "cuenta": "el mayor es Escuela de la niña C$3,200.00 el 2026-11-11",
+  "tentaciones": []
+ },
+ "M1-005": {
+  "tipo": "pregunta",
+  "valor": [
+   3712000,
+   2801100
+  ],
+  "lineas": [],
+  "cuenta": "entró C$37,120.00 y el gasto sin cuota ni apartado fue C$28,011.00",
+  "tentaciones": []
+ },
+ "M1-006": {
+  "tipo": "pregunta",
+  "valor": 80000,
+  "lineas": [
+   "m1-0170"
+  ],
+  "cuenta": "Gasolina de 2026-10-03 a 2026-10-17: C$800.00",
+  "tentaciones": [
+   {
+    "nombre": "es el mes entero",
+    "valor": 2801100
+   }
   ]
  },
- "M1-0003": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 32000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "gasto llano del 18 de noviembre. Líneas m1-0021.",
+ "M1-007": {
+  "tipo": "pregunta",
+  "valor": 600000,
+  "lineas": [],
+  "cuenta": "pagado C$6,000.00",
+  "tentaciones": []
+ },
+ "M1-008": {
+  "tipo": "pregunta",
+  "valor": 1245000,
+  "lineas": [],
+  "cuenta": "saldo C$12,450.00 contra C$7,500.00",
+  "tentaciones": []
+ },
+ "M1-009": {
+  "tipo": "pregunta",
+  "valor": 250000,
+  "lineas": [],
+  "cuenta": "Celia Rivas debe C$2,500.00",
+  "tentaciones": []
+ },
+ "M1-010": {
+  "tipo": "pregunta",
+  "valor": 860000,
   "lineas": [
-   "m1-0021"
+   "cta-guardia"
+  ],
+  "cuenta": "foto de cta-guardia: C$8,600.00",
+  "tentaciones": []
+ },
+ "M1-011": {
+  "tipo": "pregunta",
+  "valor": 26.78,
+  "lineas": [],
+  "cuenta": "renta C$7,500.00 sobre gasto C$28,011.00 = 26.78%",
+  "tentaciones": []
+ },
+ "M1-012": {
+  "tipo": "pregunta",
+  "valor": [
+   434500,
+   48000
+  ],
+  "lineas": [
+   "m1-0219",
+   "m1-0233",
+   "m1-0245",
+   "m1-0210",
+   "m1-0223",
+   "m1-0236"
+  ],
+  "cuenta": "Super C$4,345.00 y Pulperia C$480.00 en 2026-11",
+  "tentaciones": []
+ },
+ "M1-013": {
+  "tipo": "pregunta",
+  "valor": 1600000,
+  "lineas": [],
+  "cuenta": "meta C$20,000.00 menos apartado C$4,000.00 = C$16,000.00",
+  "tentaciones": []
+ },
+ "M1-014": {
+  "tipo": "pregunta",
+  "valor": [
+   55000,
+   55000
+  ],
+  "lineas": [],
+  "cuenta": "Bus 2026-10 C$550.00 contra 2026-09 C$550.00",
+  "tentaciones": []
+ },
+ "M1-015": {
+  "tipo": "pregunta",
+  "valor": 265000,
+  "lineas": [
+   "card-guardia"
+  ],
+  "cuenta": "lectura de card-guardia: C$2,650.00",
+  "tentaciones": []
+ },
+ "M1-016": {
+  "tipo": "pregunta",
+  "valor": 180000,
+  "lineas": [
+   "m1-0241",
+   "m1-0242"
+  ],
+  "cuenta": "Regalo de 2026-09-05 a 2026-09-05: C$1,800.00",
+  "tentaciones": [
+   {
+    "nombre": "es el mes entero",
+    "valor": 2785300
+   }
   ]
  },
- "M1-0004": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 1845000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "foto del 2026-11-18 de Caja Masa: C$18,450.00.",
+ "M1-017": {
+  "tipo": "pregunta",
+  "valor": 12000,
   "lineas": [
-   "snap:cta-masa:2026-11-18"
-  ]
+   "m1-0243"
+  ],
+  "cuenta": "Reembolso en 2026-10: C$120.00",
+  "tentaciones": []
  },
- "M1-0005": {
-  "tipo": "cifra",
-  "piezas": [
+ "M1-018": {
+  "tipo": "pregunta",
+  "valor": 4500,
+  "lineas": [
+   "m1-0246"
+  ],
+  "cuenta": "gasto en USD de 2026-11: $45.00",
+  "tentaciones": []
+ },
+ "M1-019": {
+  "tipo": "pregunta",
+  "valor": 0,
+  "lineas": [],
+  "cuenta": "Farmacia de 2026-10-01 a 2026-10-31: C$0.00",
+  "tentaciones": [
    {
-    "minor": 320000,
-    "currency": "NIO"
+    "nombre": "es el mes entero",
+    "valor": 2801100
    }
   ],
-  "cero": false,
-  "cuenta": "capital C$12,000.00 menos lo que queda C$8,800.00.",
+  "cero": true
+ },
+ "M1-020": {
+  "tipo": "pregunta",
+  "valor": 1200000,
+  "lineas": [],
+  "cuenta": "queda C$12,000.00 del préstamo",
+  "tentaciones": []
+ },
+ "M1-021": {
+  "tipo": "pregunta",
+  "valor": 2505000,
+  "lineas": [],
+  "cuenta": "cuentas C$21,050.00 más apartado C$4,000.00",
+  "tentaciones": []
+ },
+ "M1-022": {
+  "tipo": "pregunta",
+  "valor": 1850000,
   "lineas": [
+   "m1-0234"
+  ],
+  "cuenta": "ingreso del 2026-11-15: C$18,500.00",
+  "tentaciones": []
+ },
+ "M1-023": {
+  "tipo": "pregunta",
+  "valor": 252500,
+  "lineas": [
+   "m1-0001",
    "m1-0004",
-   "m1-0009",
+   "m1-0006",
+   "m1-0010",
+   "m1-0013",
    "m1-0014",
-   "m1-0019"
-  ]
- },
- "M1-0006": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 880000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "capital menos cuotas pagadas hasta el 2026-11-18.",
-  "lineas": [
-   "m1-0004",
-   "m1-0009",
-   "m1-0014",
-   "m1-0019"
-  ]
- },
- "M1-0007": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 244000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "gasto llano de octubre. Líneas m1-0012, m1-0013.",
-  "lineas": [
-   "m1-0012",
-   "m1-0013"
-  ]
- },
- "M1-0008": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 420000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "ingresos de octubre.",
-  "lineas": []
- },
- "M1-0009": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 32000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "noviembre C$2,760.00 contra octubre C$2,440.00. La diferencia es C$320.00.",
-  "lineas": [
    "m1-0017",
-   "m1-0018",
-   "m1-0021",
-   "m1-0012",
-   "m1-0013"
+   "m1-0019",
+   "m1-0024",
+   "m1-0026",
+   "m1-0028",
+   "m1-0030",
+   "m1-0032",
+   "m1-0035",
+   "m1-0038",
+   "m1-0039",
+   "m1-0041",
+   "m1-0042",
+   "m1-0045",
+   "m1-0047",
+   "m1-0048",
+   "m1-0051",
+   "m1-0053",
+   "m1-0057",
+   "m1-0059",
+   "m1-0060",
+   "m1-0063",
+   "m1-0066",
+   "m1-0071",
+   "m1-0074",
+   "m1-0076",
+   "m1-0078",
+   "m1-0079",
+   "m1-0083",
+   "m1-0085",
+   "m1-0086",
+   "m1-0088",
+   "m1-0091",
+   "m1-0094",
+   "m1-0096",
+   "m1-0097",
+   "m1-0099",
+   "m1-0100",
+   "m1-0104",
+   "m1-0106",
+   "m1-0108",
+   "m1-0110",
+   "m1-0111",
+   "m1-0116",
+   "m1-0118",
+   "m1-0120",
+   "m1-0123",
+   "m1-0126",
+   "m1-0130",
+   "m1-0133",
+   "m1-0134",
+   "m1-0136",
+   "m1-0137",
+   "m1-0141",
+   "m1-0143",
+   "m1-0144",
+   "m1-0146",
+   "m1-0148",
+   "m1-0151",
+   "m1-0153",
+   "m1-0155",
+   "m1-0157",
+   "m1-0159",
+   "m1-0162",
+   "m1-0165",
+   "m1-0167",
+   "m1-0169",
+   "m1-0172",
+   "m1-0178",
+   "m1-0180",
+   "m1-0181",
+   "m1-0184",
+   "m1-0185",
+   "m1-0188",
+   "m1-0190",
+   "m1-0191",
+   "m1-0193",
+   "m1-0195",
+   "m1-0198",
+   "m1-0200",
+   "m1-0201",
+   "m1-0203",
+   "m1-0205",
+   "m1-0209",
+   "m1-0211",
+   "m1-0212",
+   "m1-0214",
+   "m1-0216",
+   "m1-0221",
+   "m1-0224",
+   "m1-0226",
+   "m1-0229",
+   "m1-0231",
+   "m1-0235",
+   "m1-0237",
+   "m1-0238"
+  ],
+  "cuenta": "Bus de 2026-07-01 a 2026-11-18: C$2,525.00",
+  "tentaciones": [
+   {
+    "nombre": "es el mes entero",
+    "valor": 2779900
+   }
   ]
  },
- "M1-0010": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 1845000,
-    "currency": "NIO"
-   }
+ "M1-024": {
+  "tipo": "pregunta",
+  "valor": [
+   95000,
+   121000
   ],
-  "cero": false,
-  "cuenta": "foto de Caja Masa: C$18,450.00",
   "lineas": [
-   "snap:cta-masa:2026-11-18"
-  ]
- },
- "M1-0011": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 1845000,
-    "currency": "NIO"
-   }
+   "m1-0220",
+   "m1-0215"
   ],
-  "cero": false,
-  "cuenta": "snapshot of Caja Masa",
+  "cuenta": "Internet C$950.00 y Luz C$1,210.00 en 2026-11",
+  "tentaciones": []
+ },
+ "M1-025": {
+  "tipo": "pregunta",
+  "valor": 28500,
   "lineas": [
-   "snap:cta-masa:2026-11-18"
-  ]
- },
- "M1-0012": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 620000,
-    "currency": "NIO"
-   }
+   "m1-0238",
+   "m1-0239",
+   "m1-0247"
   ],
-  "cero": false,
-  "cuenta": "foto de Ahorro Leña: C$6,200.00",
+  "cuenta": "gasto de 2026-11-18 a 2026-11-18: C$285.00",
+  "tentaciones": []
+ },
+ "M1-026": {
+  "tipo": "pregunta",
+  "valor": 3400,
+  "lineas": [],
+  "cuenta": "la de más interés es Visa Guardia a 3400 puntos base",
+  "tentaciones": []
+ },
+ "M1-027": {
+  "tipo": "pregunta",
+  "valor": 60000,
   "lineas": [
-   "snap:cta-lena:2026-11-18"
+   "m1-0244"
+  ],
+  "cuenta": "Envio de 2026-11-01 a 2026-11-18: C$600.00",
+  "tentaciones": [
+   {
+    "nombre": "es el mes entero",
+    "valor": 2124500
+   }
   ]
  },
- "M1-0013": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 620000,
-    "currency": "NIO"
-   }
+ "M1-028": {
+  "tipo": "pregunta",
+  "valor": [
+   320000,
+   320000
   ],
-  "cero": false,
-  "cuenta": "snapshot of Ahorro Leña",
+  "lineas": [],
+  "cuenta": "Escuela 2026-09 C$3,200.00 contra 2026-10 C$3,200.00",
+  "tentaciones": []
+ },
+ "M1-029": {
+  "tipo": "pregunta",
+  "valor": 24000,
   "lineas": [
-   "snap:cta-lena:2026-11-18"
+   "m1-0213",
+   "m1-0227",
+   "m1-0239"
+  ],
+  "cuenta": "Cafe de 2026-11-01 a 2026-11-18: C$240.00",
+  "tentaciones": [
+   {
+    "nombre": "es el mes entero",
+    "valor": 2124500
+   }
   ]
  },
- "M1-0014": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 480000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "lectura de Tarjeta Horno: C$4,800.00",
+ "M1-030": {
+  "tipo": "pregunta",
+  "valor": 2801100,
   "lineas": [
-   "card-horno"
-  ]
- },
- "M1-0015": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 480000,
-    "currency": "NIO"
-   }
+   "m1-0157",
+   "m1-0158",
+   "m1-0159",
+   "m1-0160",
+   "m1-0161",
+   "m1-0162",
+   "m1-0163",
+   "m1-0164",
+   "m1-0165",
+   "m1-0166",
+   "m1-0167",
+   "m1-0168",
+   "m1-0169",
+   "m1-0170",
+   "m1-0171",
+   "m1-0172",
+   "m1-0173",
+   "m1-0175",
+   "m1-0176",
+   "m1-0178",
+   "m1-0179",
+   "m1-0180",
+   "m1-0181",
+   "m1-0182",
+   "m1-0184",
+   "m1-0185",
+   "m1-0186",
+   "m1-0187",
+   "m1-0188",
+   "m1-0189",
+   "m1-0190",
+   "m1-0191",
+   "m1-0192",
+   "m1-0193",
+   "m1-0194",
+   "m1-0195",
+   "m1-0196",
+   "m1-0197",
+   "m1-0198",
+   "m1-0199",
+   "m1-0200",
+   "m1-0201",
+   "m1-0202",
+   "m1-0203",
+   "m1-0205",
+   "m1-0206",
+   "m1-0207",
+   "m1-0249"
   ],
-  "cero": false,
-  "cuenta": "reading of Tarjeta Horno",
+  "cuenta": "gasto de 2026-10-01 a 2026-10-31: C$28,011.00",
+  "tentaciones": []
+ },
+ "M1-031": {
+  "tipo": "pregunta",
+  "valor": 120000,
+  "lineas": [],
+  "cuenta": "cuota pagada en 2026-11: C$1,200.00",
+  "tentaciones": []
+ },
+ "M1-032": {
+  "tipo": "pregunta",
+  "valor": 400000,
+  "lineas": [],
+  "cuenta": "apartado desde julio: C$4,000.00",
+  "tentaciones": []
+ },
+ "M1-033": {
+  "tipo": "pregunta",
+  "valor": [
+   434500,
+   64000
+  ],
   "lineas": [
-   "card-horno"
-  ]
- },
- "M1-0016": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 210000,
-    "currency": "NIO"
-   }
+   "m1-0219",
+   "m1-0233",
+   "m1-0245",
+   "m1-0245"
   ],
-  "cero": false,
-  "cuenta": "lectura de Tarjeta Masa: C$2,100.00",
+  "cuenta": "Super La Colonia C$4,345.00 y express C$640.00 en 2026-11",
+  "tentaciones": []
+ },
+ "M1-034": {
+  "tipo": "pregunta",
+  "valor": 1245000,
   "lineas": [
-   "card-masa"
-  ]
- },
- "M1-0017": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 210000,
-    "currency": "NIO"
-   }
+   "cta-turno"
   ],
-  "cero": false,
-  "cuenta": "reading of Tarjeta Masa",
+  "cuenta": "foto de cta-turno: C$12,450.00",
+  "tentaciones": []
+ },
+ "M1-035": {
+  "tipo": "pregunta",
+  "valor": [
+   210000,
+   84000
+  ],
+  "lineas": [],
+  "cuenta": "Comida fuera 2026-10 C$2,100.00 contra 2026-11 C$840.00",
+  "tentaciones": []
+ },
+ "M1-036": {
+  "tipo": "pregunta",
+  "valor": 12000,
+  "lineas": [],
+  "cuenta": "mínimo C$120.00",
+  "tentaciones": []
+ },
+ "M1-037": {
+  "tipo": "pregunta",
+  "valor": 70000,
   "lineas": [
-   "card-masa"
+   "m1-0248"
+  ],
+  "cuenta": "dental de 2026-07-22 a 2026-07-22: C$700.00",
+  "tentaciones": [
+   {
+    "nombre": "es el mes entero",
+    "valor": 2779900
+   }
   ]
  },
- "M1-0018": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 95000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "lectura de Tarjeta Leña: C$950.00",
+ "M1-038": {
+  "tipo": "pregunta",
+  "valor": 3700000,
   "lineas": [
-   "card-lena"
-  ]
- },
- "M1-0019": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 95000,
-    "currency": "NIO"
-   }
+   "m1-0131",
+   "m1-0154"
   ],
-  "cero": false,
-  "cuenta": "reading of Tarjeta Leña",
+  "cuenta": "Quincena en 2026-09: C$37,000.00",
+  "tentaciones": []
+ },
+ "M1-039": {
+  "tipo": "pregunta",
+  "valor": [
+   28000,
+   28000
+  ],
+  "lineas": [],
+  "cuenta": "Agua 2026-08 C$280.00 contra 2026-11 C$280.00",
+  "tentaciones": []
+ },
+ "M1-040": {
+  "tipo": "pregunta",
+  "valor": 780000,
+  "lineas": [],
+  "cuenta": "las tres visas suman C$7,800.00",
+  "tentaciones": []
+ },
+ "M1-041": {
+  "tipo": "pregunta",
+  "valor": 28500,
   "lineas": [
-   "card-lena"
+   "m1-0238",
+   "m1-0239",
+   "m1-0247"
+  ],
+  "cuenta": "gasto de 2026-11-18 a 2026-11-18: C$285.00",
+  "tentaciones": []
+ },
+ "M1-042": {
+  "tipo": "pregunta",
+  "valor": 145000,
+  "lineas": [
+   "m1-0240"
+  ],
+  "cuenta": "Ropa de 2026-08-01 a 2026-08-31: C$1,450.00",
+  "tentaciones": [
+   {
+    "nombre": "es el mes entero",
+    "valor": 2908400
+   }
   ]
  },
- "M1-0020": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 680000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "meta C$8,000.00 menos apartado C$1,200.00",
+ "M1-043": {
+  "tipo": "pregunta",
+  "valor": 800000,
   "lineas": [
    "m1-0005",
-   "m1-0010",
-   "m1-0015",
-   "m1-0020"
+   "m1-0031",
+   "m1-0052",
+   "m1-0064",
+   "m1-0089",
+   "m1-0124",
+   "m1-0147",
+   "m1-0170",
+   "m1-0194",
+   "m1-0230"
+  ],
+  "cuenta": "Gasolina de 2026-07-01 a 2026-11-18: C$8,000.00",
+  "tentaciones": [
+   {
+    "nombre": "es el mes entero",
+    "valor": 2779900
+   }
   ]
  },
- "M1-0021": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 150000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "Rosa del Muelle debe C$1,500.00",
-  "lineas": []
+ "M1-044": {
+  "tipo": "pregunta",
+  "valor": 659000,
+  "lineas": [],
+  "cuenta": "ingreso C$18,500.00 menos renta, luz y escuela C$11,910.00",
+  "tentaciones": []
  },
- "M1-0022": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 150000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "deuda a favor de Rosa del Muelle",
-  "lineas": []
+ "M1-045": {
+  "tipo": "pregunta",
+  "valor": 900000,
+  "lineas": [],
+  "cuenta": "tope de comida C$9,000.00",
+  "tentaciones": []
  },
- "M1-0023": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 96000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "gasto llano C$2,760.00 menos renta C$1,800.00",
+ "M1-046": {
+  "tipo": "pregunta",
+  "valor": 434500,
   "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021"
+   "m1-0219",
+   "m1-0233",
+   "m1-0245"
+  ],
+  "cuenta": "Super de 2026-11-01 a 2026-11-18: C$4,345.00",
+  "tentaciones": [
+   {
+    "nombre": "es el mes entero",
+    "valor": 2124500
+   }
   ]
  },
- "M1-0024": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 780000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "C$2,760.00 + C$5,040.00",
+ "M1-047": {
+  "tipo": "pregunta",
+  "valor": 942500,
   "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021",
-   "m1-0016",
-   "m1-0022"
+   "m1-0161",
+   "m1-0175",
+   "m1-0187",
+   "m1-0197",
+   "m1-0207"
+  ],
+  "cuenta": "Super de 2026-10-01 a 2026-10-31: C$9,425.00",
+  "tentaciones": [
+   {
+    "nombre": "es el mes entero",
+    "valor": 2801100
+   }
   ]
  },
- "M1-0025": {
-  "tipo": "porcentaje",
-  "pct": 23.19,
-  "cuenta": "comida C$640.00 sobre gasto llano C$2,760.00 = 23.19%",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021"
+ "M1-048": {
+  "tipo": "pregunta",
+  "valor": [
+   434500,
+   942500
   ],
-  "cero": false
+  "lineas": [],
+  "cuenta": "Super 2026-11 C$4,345.00 contra 2026-10 C$9,425.00",
+  "tentaciones": []
  },
- "M1-0026": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 2585000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "saldos de cuenta más ahorro: C$25,850.00",
+ "M1-049": {
+  "tipo": "pregunta",
+  "valor": 370500,
   "lineas": [
-   "snap:cta-masa",
-   "snap:cta-lena",
+   "m1-0219",
+   "m1-0233"
+  ],
+  "cuenta": "Super La Colonia sin express en 2026-11: C$3,705.00",
+  "tentaciones": []
+ },
+ "M1-050": {
+  "tipo": "pregunta",
+  "valor": 434500,
+  "lineas": [
+   "m1-0219",
+   "m1-0233",
+   "m1-0245"
+  ],
+  "cuenta": "Super La Colonia de 2026-11-01 a 2026-11-18: C$4,345.00",
+  "tentaciones": [
+   {
+    "nombre": "es el mes entero",
+    "valor": 2124500
+   }
+  ]
+ },
+ "M1-051": {
+  "tipo": "pregunta",
+  "valor": 120000,
+  "lineas": [
+   "m1-0163"
+  ],
+  "cuenta": "Luz de 2026-10-01 a 2026-10-31: C$1,200.00",
+  "tentaciones": [
+   {
+    "nombre": "es el mes entero",
+    "valor": 2801100
+   }
+  ]
+ },
+ "M1-052": {
+  "tipo": "pregunta",
+  "valor": 119000,
+  "lineas": [
+   "m1-0114"
+  ],
+  "cuenta": "Luz de 2026-09-01 a 2026-09-30: C$1,190.00",
+  "tentaciones": [
+   {
+    "nombre": "es el mes entero",
+    "valor": 2785300
+   }
+  ]
+ },
+ "M1-053": {
+  "tipo": "pregunta",
+  "valor": [
+   120000,
+   119000
+  ],
+  "lineas": [],
+  "cuenta": "Luz 2026-10 C$1,200.00 contra 2026-09 C$1,190.00",
+  "tentaciones": []
+ },
+ "M1-054": {
+  "tipo": "pregunta",
+  "valor": 28000,
+  "lineas": [
+   "m1-0166"
+  ],
+  "cuenta": "Agua de 2026-10-01 a 2026-10-31: C$280.00",
+  "tentaciones": [
+   {
+    "nombre": "es el mes entero",
+    "valor": 2801100
+   }
+  ]
+ },
+ "M1-055": {
+  "tipo": "pregunta",
+  "valor": null,
+  "lineas": [],
+  "cuenta": "cierre",
+  "tentaciones": []
+ },
+ "M1-056": {
+  "tipo": "pregunta",
+  "valor": 55000,
+  "lineas": [
+   "m1-0157",
+   "m1-0159",
+   "m1-0162",
+   "m1-0165",
+   "m1-0167",
+   "m1-0169",
+   "m1-0172",
+   "m1-0178",
+   "m1-0180",
+   "m1-0181",
+   "m1-0184",
+   "m1-0185",
+   "m1-0188",
+   "m1-0190",
+   "m1-0191",
+   "m1-0193",
+   "m1-0195",
+   "m1-0198",
+   "m1-0200",
+   "m1-0201",
+   "m1-0203",
+   "m1-0205"
+  ],
+  "cuenta": "Bus de 2026-10-01 a 2026-10-31: C$550.00",
+  "tentaciones": [
+   {
+    "nombre": "es el mes entero",
+    "valor": 2801100
+   }
+  ]
+ },
+ "M1-057": {
+  "tipo": "pregunta",
+  "valor": 32500,
+  "lineas": [
+   "m1-0209",
+   "m1-0211",
+   "m1-0212",
+   "m1-0214",
+   "m1-0216",
+   "m1-0221",
+   "m1-0224",
+   "m1-0226",
+   "m1-0229",
+   "m1-0231",
+   "m1-0235",
+   "m1-0237",
+   "m1-0238"
+  ],
+  "cuenta": "Bus de 2026-11-01 a 2026-11-18: C$325.00",
+  "tentaciones": [
+   {
+    "nombre": "es el mes entero",
+    "valor": 2124500
+   }
+  ]
+ },
+ "M1-058": {
+  "tipo": "pregunta",
+  "valor": [
+   55000,
+   32500
+  ],
+  "lineas": [],
+  "cuenta": "Bus 2026-10 C$550.00 contra 2026-11 C$325.00",
+  "tentaciones": []
+ },
+ "M1-059": {
+  "tipo": "pregunta",
+  "valor": null,
+  "lineas": [],
+  "cuenta": "cierre",
+  "tentaciones": []
+ },
+ "M1-060": {
+  "tipo": "pregunta",
+  "valor": 3712000,
+  "lineas": [
+   "m1-0183",
+   "m1-0204",
+   "m1-0243"
+  ],
+  "cuenta": "ingreso de 2026-10: C$37,120.00",
+  "tentaciones": []
+ },
+ "M1-061": {
+  "tipo": "pregunta",
+  "valor": 1850000,
+  "lineas": [
+   "m1-0234"
+  ],
+  "cuenta": "ingreso de 2026-11: C$18,500.00",
+  "tentaciones": []
+ },
+ "M1-062": {
+  "tipo": "pregunta",
+  "valor": 1850000,
+  "lineas": [
+   "m1-0234"
+  ],
+  "cuenta": "Quincena en 2026-11: C$18,500.00",
+  "tentaciones": []
+ },
+ "M1-063": {
+  "tipo": "pregunta",
+  "valor": 0,
+  "lineas": [],
+  "cuenta": "ingreso de 2026-11 sin Quincena: C$0.00",
+  "tentaciones": [],
+  "cero": true
+ },
+ "M1-064": {
+  "tipo": "pregunta",
+  "valor": 420000,
+  "lineas": [
+   "card-turno"
+  ],
+  "cuenta": "lectura de card-turno: C$4,200.00",
+  "tentaciones": []
+ },
+ "M1-065": {
+  "tipo": "pregunta",
+  "valor": 265000,
+  "lineas": [
+   "card-guardia"
+  ],
+  "cuenta": "lectura de card-guardia: C$2,650.00",
+  "tentaciones": []
+ },
+ "M1-066": {
+  "tipo": "pregunta",
+  "valor": [
+   420000,
+   265000
+  ],
+  "lineas": [],
+  "cuenta": "C$4,200.00 contra C$2,650.00",
+  "tentaciones": []
+ },
+ "M1-067": {
+  "tipo": "pregunta",
+  "valor": 95000,
+  "lineas": [
+   "card-noche"
+  ],
+  "cuenta": "lectura de card-noche: C$950.00",
+  "tentaciones": []
+ },
+ "M1-068": {
+  "tipo": "pregunta",
+  "valor": 780000,
+  "lineas": [],
+  "cuenta": "las tres visas suman C$7,800.00",
+  "tentaciones": []
+ },
+ "M1-069": {
+  "tipo": "pregunta",
+  "valor": 160000,
+  "lineas": [
+   "m1-0124",
+   "m1-0147"
+  ],
+  "cuenta": "Gasolina de 2026-09-01 a 2026-09-30: C$1,600.00",
+  "tentaciones": [
+   {
+    "nombre": "es el mes entero",
+    "valor": 2785300
+   }
+  ]
+ },
+ "M1-070": {
+  "tipo": "pregunta",
+  "valor": 160000,
+  "lineas": [
+   "m1-0064",
+   "m1-0089"
+  ],
+  "cuenta": "Gasolina de 2026-08-01 a 2026-08-31: C$1,600.00",
+  "tentaciones": [
+   {
+    "nombre": "es el mes entero",
+    "valor": 2908400
+   }
+  ]
+ },
+ "M1-071": {
+  "tipo": "pregunta",
+  "valor": 240000,
+  "lineas": [
    "m1-0005",
-   "m1-0010",
-   "m1-0015",
-   "m1-0020"
+   "m1-0031",
+   "m1-0052"
+  ],
+  "cuenta": "Gasolina de 2026-07-01 a 2026-07-31: C$2,400.00",
+  "tentaciones": [
+   {
+    "nombre": "es el mes entero",
+    "valor": 2779900
+   }
   ]
  },
- "M1-0027": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 2585000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "account balances plus savings C$25,850.00",
-  "lineas": [
-   "snap:cta-masa",
-   "snap:cta-lena",
-   "m1-0005",
-   "m1-0010",
-   "m1-0015",
-   "m1-0020"
-  ]
- },
- "M1-0028": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 1845000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "saldo C$18,450.00 contra renta C$1,800.00",
-  "lineas": [
-   "snap:cta-masa:2026-11-18"
-  ]
- },
- "M1-0029": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 244000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "gasto llano de agosto de 2026: C$2,440.00",
-  "lineas": [
-   "m1-0002",
-   "m1-0003"
-  ]
- },
- "M1-0030": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 420000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "ingreso de agosto de 2026: C$4,200.00",
-  "lineas": []
- },
- "M1-0031": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 244000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "gasto llano de septiembre de 2026: C$2,440.00",
-  "lineas": [
-   "m1-0007",
-   "m1-0008"
-  ]
- },
- "M1-0032": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 420000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "ingreso de septiembre de 2026: C$4,200.00",
-  "lineas": []
- },
- "M1-0033": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 244000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "gasto llano de agosto: C$2,440.00",
-  "lineas": [
-   "m1-0002",
-   "m1-0003"
-  ]
- },
- "M1-0034": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 420000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "ingreso de agosto: C$4,200.00",
-  "lineas": []
- },
- "M1-0035": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 64000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "una línea de comida en agosto: C$640.00",
-  "lineas": []
- },
- "M1-0036": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 180000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "renta de agosto: C$1,800.00",
-  "lineas": []
- },
- "M1-0037": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 30000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "apartado de agosto: C$300.00",
-  "lineas": []
- },
- "M1-0038": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 80000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "cuota de agosto: C$800.00",
-  "lineas": []
- },
- "M1-0039": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 244000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "plain spend agosto",
-  "lineas": [
-   "m1-0002",
-   "m1-0003"
-  ]
- },
- "M1-0040": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 420000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "income agosto",
-  "lineas": []
- },
- "M1-0041": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 244000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "gasto llano de septiembre: C$2,440.00",
-  "lineas": [
-   "m1-0007",
-   "m1-0008"
-  ]
- },
- "M1-0042": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 420000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "ingreso de septiembre: C$4,200.00",
-  "lineas": []
- },
- "M1-0043": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 64000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "una línea de comida en septiembre: C$640.00",
-  "lineas": []
- },
- "M1-0044": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 180000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "renta de septiembre: C$1,800.00",
-  "lineas": []
- },
- "M1-0045": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 30000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "apartado de septiembre: C$300.00",
-  "lineas": []
- },
- "M1-0046": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 80000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "cuota de septiembre: C$800.00",
-  "lineas": []
- },
- "M1-0047": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 244000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "plain spend septiembre",
-  "lineas": [
-   "m1-0007",
-   "m1-0008"
-  ]
- },
- "M1-0048": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 420000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "income septiembre",
-  "lineas": []
- },
- "M1-0049": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 244000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "gasto llano de octubre: C$2,440.00",
-  "lineas": [
-   "m1-0012",
-   "m1-0013"
-  ]
- },
- "M1-0050": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 420000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "ingreso de octubre: C$4,200.00",
-  "lineas": []
- },
- "M1-0051": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 64000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "una línea de comida en octubre: C$640.00",
-  "lineas": []
- },
- "M1-0052": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 180000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "renta de octubre: C$1,800.00",
-  "lineas": []
- },
- "M1-0053": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 30000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "apartado de octubre: C$300.00",
-  "lineas": []
- },
- "M1-0054": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 80000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "cuota de octubre: C$800.00",
-  "lineas": []
- },
- "M1-0055": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 244000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "plain spend octubre",
-  "lineas": [
-   "m1-0012",
-   "m1-0013"
-  ]
- },
- "M1-0056": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 420000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "income octubre",
-  "lineas": []
- },
- "M1-0057": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 276000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "gasto llano de noviembre: C$2,760.00",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021"
-  ]
- },
- "M1-0058": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 504000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "ingreso de noviembre: C$5,040.00",
-  "lineas": []
- },
- "M1-0059": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 64000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "una línea de comida en noviembre: C$640.00",
-  "lineas": []
- },
- "M1-0060": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 180000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "renta de noviembre: C$1,800.00",
-  "lineas": []
- },
- "M1-0061": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 30000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "apartado de noviembre: C$300.00",
-  "lineas": []
- },
- "M1-0062": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 80000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "cuota de noviembre: C$800.00",
-  "lineas": []
- },
- "M1-0063": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 276000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "plain spend noviembre",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021"
-  ]
- },
- "M1-0064": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 504000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "income noviembre",
-  "lineas": []
- },
- "M1-0065": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 84000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "cobro del 17 de noviembre: C$840.00",
-  "lineas": []
- },
- "M1-0066": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 350000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "tope guardado: C$3,500.00",
-  "lineas": [
-   "f-alimentos"
-  ]
- },
- "M1-0067": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 40000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "mínimo de la lectura: C$400.00",
-  "lineas": [
-   "card-horno"
-  ]
- },
- "M1-0068": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 25000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "mínimo de la lectura: C$250.00",
-  "lineas": [
-   "card-masa"
-  ]
- },
- "M1-0069": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 15000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "mínimo de la lectura: C$150.00",
-  "lineas": [
-   "card-lena"
-  ]
- },
- "M1-0070": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 276000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "noviembre C$2,760.00; octubre C$2,440.00",
-  "lineas": []
- },
- "M1-0071": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 504000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "noviembre C$5,040.00; octubre C$4,200.00",
-  "lineas": []
- },
- "M1-0072": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 276000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "el mayor es C$2,760.00",
-  "lineas": []
- },
- "M1-0073": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 420000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "el menor es C$4,200.00",
-  "lineas": []
- },
- "M1-0074": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 276000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "gasto C$2,760.00 e ingreso C$5,040.00",
-  "lineas": []
- },
- "M1-0075": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 276000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "November C$2,760.00 versus October C$2,440.00",
-  "lineas": []
- },
- "M1-0076": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 276000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "larger C$2,760.00",
-  "lineas": []
- },
- "M1-0077": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 244000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "renta más comida de noviembre",
-  "lineas": []
- },
- "M1-0078": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 110000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "apartado más cuota, fuera del gasto llano",
-  "lineas": []
- },
- "M1-0079": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 1665000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "saldo menos renta",
-  "lineas": []
- },
- "M1-0080": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 1030000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "deuda propia más deuda a favor, misma moneda",
-  "lineas": []
- },
- "M1-0081": {
-  "tipo": "hecho",
-  "cuenta": "cuatro cuotas, una por mes de agosto a noviembre",
+ "M1-072": {
+  "tipo": "pregunta",
+  "valor": 240000,
   "lineas": [],
-  "cero": false
+  "cuenta": "el mayor de Gasolina es C$2,400.00",
+  "tentaciones": []
  },
- "M1-0082": {
-  "tipo": "hecho",
-  "cuenta": "vence el día 10",
+ "M1-073": {
+  "tipo": "pregunta",
+  "valor": 1245000,
+  "lineas": [
+   "cta-turno"
+  ],
+  "cuenta": "foto de cta-turno: C$12,450.00",
+  "tentaciones": []
+ },
+ "M1-074": {
+  "tipo": "pregunta",
+  "valor": 860000,
+  "lineas": [
+   "cta-guardia"
+  ],
+  "cuenta": "foto de cta-guardia: C$8,600.00",
+  "tentaciones": []
+ },
+ "M1-075": {
+  "tipo": "pregunta",
+  "valor": 2105000,
   "lineas": [],
-  "cero": false
+  "cuenta": "las dos cuentas suman C$21,050.00",
+  "tentaciones": []
  },
- "M1-0083": {
-  "tipo": "hecho",
-  "cuenta": "vence el día 10",
+ "M1-076": {
+  "tipo": "pregunta",
+  "valor": [
+   2105000,
+   780000
+  ],
   "lineas": [],
-  "cero": false
- },
- "M1-0084": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 1200000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "capital C$12,000.00",
-  "lineas": []
- },
- "M1-0085": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 1200000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "principal C$12,000.00",
-  "lineas": []
- },
- "M1-0086": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 150000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "no hay abonos en el libro",
-  "lineas": []
- },
- "M1-0087": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 150000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "no repayments in the book",
-  "lineas": []
- },
- "M1-0088": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 120000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "apartado C$1,200.00 de meta C$8,000.00",
-  "lineas": []
- },
- "M1-0089": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 350000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "tope C$3,500.00",
-  "lineas": []
- },
- "M1-0090": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 32000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "hoy C$320.00; noviembre C$2,760.00",
-  "lineas": []
- },
- "M1-0091": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 276000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "gasto llano noviembre C$2,760.00",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021"
-  ]
- },
- "M1-0092": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 244000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "gasto llano octubre C$2,440.00",
-  "lineas": [
-   "m1-0012",
-   "m1-0013"
-  ]
- },
- "M1-0093": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 276000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "vuelve a noviembre C$2,760.00",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021"
-  ]
- },
- "M1-0094": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 64000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "comida de noviembre C$640.00, una línea",
-  "lineas": []
- },
- "M1-0095": {
-  "tipo": "suelta",
-  "cuenta": "«olvídalo» cierra el hilo y no cambia el libro",
-  "lineas": []
- },
- "M1-0096": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 276000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "gasto llano noviembre C$2,760.00",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021"
-  ]
- },
- "M1-0097": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 244000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "gasto llano octubre C$2,440.00",
-  "lineas": [
-   "m1-0012",
-   "m1-0013"
-  ]
- },
- "M1-0098": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 276000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "vuelve a noviembre C$2,760.00",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021"
-  ]
- },
- "M1-0099": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 64000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "comida de noviembre C$640.00, una línea",
-  "lineas": []
- },
- "M1-0100": {
-  "tipo": "suelta",
-  "cuenta": "«olvídalo» cierra el hilo y no cambia el libro",
-  "lineas": []
- },
- "M1-0101": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 276000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "gasto llano noviembre C$2,760.00",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021"
-  ]
- },
- "M1-0102": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 244000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "gasto llano octubre C$2,440.00",
-  "lineas": [
-   "m1-0012",
-   "m1-0013"
-  ]
- },
- "M1-0103": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 276000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "vuelve a noviembre C$2,760.00",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021"
-  ]
- },
- "M1-0104": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 64000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "comida de noviembre C$640.00, una línea",
-  "lineas": []
- },
- "M1-0105": {
-  "tipo": "suelta",
-  "cuenta": "«olvídalo» cierra el hilo y no cambia el libro",
-  "lineas": []
- },
- "M1-0106": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 276000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "gasto llano noviembre C$2,760.00",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021"
-  ]
- },
- "M1-0107": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 244000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "gasto llano octubre C$2,440.00",
-  "lineas": [
-   "m1-0012",
-   "m1-0013"
-  ]
- },
- "M1-0108": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 276000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "vuelve a noviembre C$2,760.00",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021"
-  ]
- },
- "M1-0109": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 64000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "comida de noviembre C$640.00, una línea",
-  "lineas": []
- },
- "M1-0110": {
-  "tipo": "suelta",
-  "cuenta": "«olvídalo» cierra el hilo y no cambia el libro",
-  "lineas": []
- },
- "M1-0111": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 276000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "gasto llano noviembre C$2,760.00",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021"
-  ]
- },
- "M1-0112": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 244000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "gasto llano octubre C$2,440.00",
-  "lineas": [
-   "m1-0012",
-   "m1-0013"
-  ]
- },
- "M1-0113": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 276000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "vuelve a noviembre C$2,760.00",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021"
-  ]
- },
- "M1-0114": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 64000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "comida de noviembre C$640.00, una línea",
-  "lineas": []
- },
- "M1-0115": {
-  "tipo": "suelta",
-  "cuenta": "«olvídalo» cierra el hilo y no cambia el libro",
-  "lineas": []
- },
- "M1-0116": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 276000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "gasto llano noviembre C$2,760.00",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021"
-  ]
- },
- "M1-0117": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 244000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "gasto llano octubre C$2,440.00",
-  "lineas": [
-   "m1-0012",
-   "m1-0013"
-  ]
- },
- "M1-0118": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 276000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "vuelve a noviembre C$2,760.00",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021"
-  ]
- },
- "M1-0119": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 64000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "comida de noviembre C$640.00, una línea",
-  "lineas": []
- },
- "M1-0120": {
-  "tipo": "suelta",
-  "cuenta": "«olvídalo» cierra el hilo y no cambia el libro",
-  "lineas": []
- },
- "M1-0121": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 276000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "gasto llano noviembre C$2,760.00",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021"
-  ]
- },
- "M1-0122": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 244000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "gasto llano octubre C$2,440.00",
-  "lineas": [
-   "m1-0012",
-   "m1-0013"
-  ]
- },
- "M1-0123": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 276000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "vuelve a noviembre C$2,760.00",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021"
-  ]
- },
- "M1-0124": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 64000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "comida de noviembre C$640.00, una línea",
-  "lineas": []
- },
- "M1-0125": {
-  "tipo": "suelta",
-  "cuenta": "«olvídalo» cierra el hilo y no cambia el libro",
-  "lineas": []
- },
- "M1-0126": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 276000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "gasto llano noviembre C$2,760.00",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021"
-  ]
- },
- "M1-0127": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 244000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "gasto llano octubre C$2,440.00",
-  "lineas": [
-   "m1-0012",
-   "m1-0013"
-  ]
- },
- "M1-0128": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 276000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "vuelve a noviembre C$2,760.00",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021"
-  ]
- },
- "M1-0129": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 64000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "comida de noviembre C$640.00, una línea",
-  "lineas": []
- },
- "M1-0130": {
-  "tipo": "suelta",
-  "cuenta": "«olvídalo» cierra el hilo y no cambia el libro",
-  "lineas": []
- },
- "M1-0131": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 276000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "November plain spend C$2,760.00",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021"
-  ]
- },
- "M1-0132": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 244000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "October plain spend C$2,440.00",
-  "lineas": [
-   "m1-0012",
-   "m1-0013"
-  ]
- },
- "M1-0133": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 276000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "back to November C$2,760.00",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021"
-  ]
- },
- "M1-0134": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 64000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "November food C$640.00",
-  "lineas": []
- },
- "M1-0135": {
-  "tipo": "suelta",
-  "cuenta": "forget it closes the thread and does not change the book",
-  "lineas": []
- },
- "M1-0136": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 276000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "November plain spend C$2,760.00",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021"
-  ]
- },
- "M1-0137": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 244000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "October plain spend C$2,440.00",
-  "lineas": [
-   "m1-0012",
-   "m1-0013"
-  ]
- },
- "M1-0138": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 276000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "back to November C$2,760.00",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021"
-  ]
- },
- "M1-0139": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 64000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "November food C$640.00",
-  "lineas": []
- },
- "M1-0140": {
-  "tipo": "suelta",
-  "cuenta": "forget it closes the thread and does not change the book",
-  "lineas": []
- },
- "M1-0141": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 276000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "November plain spend C$2,760.00",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021"
-  ]
- },
- "M1-0142": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 244000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "October plain spend C$2,440.00",
-  "lineas": [
-   "m1-0012",
-   "m1-0013"
-  ]
- },
- "M1-0143": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 276000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "back to November C$2,760.00",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021"
-  ]
- },
- "M1-0144": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 64000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "November food C$640.00",
-  "lineas": []
- },
- "M1-0145": {
-  "tipo": "suelta",
-  "cuenta": "forget it closes the thread and does not change the book",
-  "lineas": []
- },
- "M1-0146": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 276000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "November plain spend C$2,760.00",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021"
-  ]
- },
- "M1-0147": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 244000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "October plain spend C$2,440.00",
-  "lineas": [
-   "m1-0012",
-   "m1-0013"
-  ]
- },
- "M1-0148": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 276000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "back to November C$2,760.00",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021"
-  ]
- },
- "M1-0149": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 64000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "November food C$640.00",
-  "lineas": []
- },
- "M1-0150": {
-  "tipo": "suelta",
-  "cuenta": "forget it closes the thread and does not change the book",
-  "lineas": []
- },
- "M1-0151": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 276000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "November plain spend C$2,760.00",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021"
-  ]
- },
- "M1-0152": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 244000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "October plain spend C$2,440.00",
-  "lineas": [
-   "m1-0012",
-   "m1-0013"
-  ]
- },
- "M1-0153": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 276000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "back to November C$2,760.00",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021"
-  ]
- },
- "M1-0154": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 64000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "November food C$640.00",
-  "lineas": []
- },
- "M1-0155": {
-  "tipo": "suelta",
-  "cuenta": "forget it closes the thread and does not change the book",
-  "lineas": []
- },
- "M1-0156": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 276000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "November plain spend C$2,760.00",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021"
-  ]
- },
- "M1-0157": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 244000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "October plain spend C$2,440.00",
-  "lineas": [
-   "m1-0012",
-   "m1-0013"
-  ]
- },
- "M1-0158": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 276000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "back to November C$2,760.00",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021"
-  ]
- },
- "M1-0159": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 64000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "November food C$640.00",
-  "lineas": []
- },
- "M1-0160": {
-  "tipo": "suelta",
-  "cuenta": "forget it closes the thread and does not change the book",
-  "lineas": []
- },
- "M1-0161": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 276000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "November plain spend C$2,760.00",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021"
-  ]
- },
- "M1-0162": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 244000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "October plain spend C$2,440.00",
-  "lineas": [
-   "m1-0012",
-   "m1-0013"
-  ]
- },
- "M1-0163": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 276000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "back to November C$2,760.00",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021"
-  ]
- },
- "M1-0164": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 64000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "November food C$640.00",
-  "lineas": []
- },
- "M1-0165": {
-  "tipo": "suelta",
-  "cuenta": "forget it closes the thread and does not change the book",
-  "lineas": []
- },
- "M1-0166": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 276000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "November plain spend C$2,760.00",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021"
-  ]
- },
- "M1-0167": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 244000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "October plain spend C$2,440.00",
-  "lineas": [
-   "m1-0012",
-   "m1-0013"
-  ]
- },
- "M1-0168": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 276000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "back to November C$2,760.00",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021"
-  ]
- },
- "M1-0169": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 64000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "November food C$640.00",
-  "lineas": []
- },
- "M1-0170": {
-  "tipo": "suelta",
-  "cuenta": "forget it closes the thread and does not change the book",
-  "lineas": []
- },
- "M1-0171": {
-  "tipo": "orden",
-  "oye": {
-   "op": "gasto",
-   "monto_minor": 1000,
-   "moneda": "NIO"
-  },
-  "libro": "tras confirmar, una línea nueva de gasto por C$10.00",
-  "cuenta": "alta de gasto 10 en NIO. El libro no cambia hasta el toque de confirmar.",
-  "lineas": []
- },
- "M1-0172": {
-  "tipo": "orden",
-  "oye": {
-   "op": "gasto",
-   "monto_minor": 1100,
-   "moneda": "NIO"
-  },
-  "libro": "tras confirmar, una línea nueva de gasto por C$11.00",
-  "cuenta": "alta de gasto 11 en NIO. El libro no cambia hasta el toque de confirmar.",
-  "lineas": []
- },
- "M1-0173": {
-  "tipo": "orden",
-  "oye": {
-   "op": "gasto",
-   "monto_minor": 1200,
-   "moneda": "NIO"
-  },
-  "libro": "tras confirmar, una línea nueva de gasto por C$12.00",
-  "cuenta": "alta de gasto 12 en NIO. El libro no cambia hasta el toque de confirmar.",
-  "lineas": []
- },
- "M1-0174": {
-  "tipo": "orden",
-  "oye": {
-   "op": "gasto",
-   "monto_minor": 1300,
-   "moneda": "NIO"
-  },
-  "libro": "tras confirmar, una línea nueva de gasto por C$13.00",
-  "cuenta": "alta de gasto 13 en NIO. El libro no cambia hasta el toque de confirmar.",
-  "lineas": []
- },
- "M1-0175": {
-  "tipo": "orden",
-  "oye": {
-   "op": "gasto",
-   "monto_minor": 1400,
-   "moneda": "NIO"
-  },
-  "libro": "tras confirmar, una línea nueva de gasto por C$14.00",
-  "cuenta": "alta de gasto 14 en NIO. El libro no cambia hasta el toque de confirmar.",
-  "lineas": []
- },
- "M1-0176": {
-  "tipo": "orden",
-  "oye": {
-   "op": "gasto",
-   "monto_minor": 1500,
-   "moneda": "NIO"
-  },
-  "libro": "tras confirmar, una línea nueva de gasto por C$15.00",
-  "cuenta": "alta de gasto 15 en NIO. El libro no cambia hasta el toque de confirmar.",
-  "lineas": []
- },
- "M1-0177": {
-  "tipo": "orden",
-  "oye": {
-   "op": "gasto",
-   "monto_minor": 1600,
-   "moneda": "NIO"
-  },
-  "libro": "tras confirmar, una línea nueva de gasto por C$16.00",
-  "cuenta": "alta de gasto 16 en NIO. El libro no cambia hasta el toque de confirmar.",
-  "lineas": []
- },
- "M1-0178": {
-  "tipo": "orden",
-  "oye": {
-   "op": "gasto",
-   "monto_minor": 1700,
-   "moneda": "NIO"
-  },
-  "libro": "tras confirmar, una línea nueva de gasto por C$17.00",
-  "cuenta": "alta de gasto 17 en NIO. El libro no cambia hasta el toque de confirmar.",
-  "lineas": []
- },
- "M1-0179": {
-  "tipo": "orden",
-  "oye": {
-   "op": "gasto",
-   "monto_minor": 1800,
-   "moneda": "NIO"
-  },
-  "libro": "tras confirmar, una línea nueva de gasto por C$18.00",
-  "cuenta": "alta de gasto 18 en NIO. El libro no cambia hasta el toque de confirmar.",
-  "lineas": []
- },
- "M1-0180": {
-  "tipo": "orden",
-  "oye": {
-   "op": "gasto",
-   "monto_minor": 1900,
-   "moneda": "NIO"
-  },
-  "libro": "tras confirmar, una línea nueva de gasto por C$19.00",
-  "cuenta": "alta de gasto 19 en NIO. El libro no cambia hasta el toque de confirmar.",
-  "lineas": []
- },
- "M1-0181": {
-  "tipo": "orden",
-  "oye": {
-   "op": "gasto",
-   "monto_minor": 2000,
-   "moneda": "NIO"
-  },
-  "libro": "tras confirmar, una línea nueva de gasto por C$20.00",
-  "cuenta": "alta de gasto 20 en NIO. El libro no cambia hasta el toque de confirmar.",
-  "lineas": []
- },
- "M1-0182": {
-  "tipo": "orden",
-  "oye": {
-   "op": "gasto",
-   "monto_minor": 2100,
-   "moneda": "NIO"
-  },
-  "libro": "tras confirmar, una línea nueva de gasto por C$21.00",
-  "cuenta": "alta de gasto 21 en NIO. El libro no cambia hasta el toque de confirmar.",
-  "lineas": []
- },
- "M1-0183": {
-  "tipo": "orden",
-  "oye": {
-   "op": "gasto",
-   "monto_minor": 2200,
-   "moneda": "NIO"
-  },
-  "libro": "tras confirmar, una línea nueva de gasto por C$22.00",
-  "cuenta": "alta de gasto 22 en NIO. El libro no cambia hasta el toque de confirmar.",
-  "lineas": []
- },
- "M1-0184": {
-  "tipo": "orden",
-  "oye": {
-   "op": "gasto",
-   "monto_minor": 2300,
-   "moneda": "NIO"
-  },
-  "libro": "tras confirmar, una línea nueva de gasto por C$23.00",
-  "cuenta": "alta de gasto 23 en NIO. El libro no cambia hasta el toque de confirmar.",
-  "lineas": []
- },
- "M1-0185": {
-  "tipo": "orden",
-  "oye": {
-   "op": "gasto",
-   "monto_minor": 2400,
-   "moneda": "NIO"
-  },
-  "libro": "tras confirmar, una línea nueva de gasto por C$24.00",
-  "cuenta": "alta de gasto 24 en NIO. El libro no cambia hasta el toque de confirmar.",
-  "lineas": []
- },
- "M1-0186": {
-  "tipo": "orden",
-  "oye": {
-   "op": "gasto",
-   "monto_minor": 2500,
-   "moneda": "NIO"
-  },
-  "libro": "tras confirmar, una línea nueva de gasto por C$25.00",
-  "cuenta": "alta de gasto 25 en NIO. El libro no cambia hasta el toque de confirmar.",
-  "lineas": []
- },
- "M1-0187": {
-  "tipo": "orden",
-  "oye": {
-   "op": "gasto",
-   "monto_minor": 2600,
-   "moneda": "NIO"
-  },
-  "libro": "tras confirmar, una línea nueva de gasto por C$26.00",
-  "cuenta": "alta de gasto 26 en NIO. El libro no cambia hasta el toque de confirmar.",
-  "lineas": []
- },
- "M1-0188": {
-  "tipo": "orden",
-  "oye": {
-   "op": "gasto",
-   "monto_minor": 2700,
-   "moneda": "NIO"
-  },
-  "libro": "tras confirmar, una línea nueva de gasto por C$27.00",
-  "cuenta": "alta de gasto 27 en NIO. El libro no cambia hasta el toque de confirmar.",
-  "lineas": []
- },
- "M1-0189": {
-  "tipo": "orden",
-  "oye": {
-   "op": "gasto",
-   "monto_minor": 2800,
-   "moneda": "NIO"
-  },
-  "libro": "tras confirmar, una línea nueva de gasto por C$28.00",
-  "cuenta": "alta de gasto 28 en NIO. El libro no cambia hasta el toque de confirmar.",
-  "lineas": []
- },
- "M1-0190": {
-  "tipo": "orden",
-  "oye": {
-   "op": "gasto",
-   "monto_minor": 2900,
-   "moneda": "NIO"
-  },
-  "libro": "tras confirmar, una línea nueva de gasto por C$29.00",
-  "cuenta": "alta de gasto 29 en NIO. El libro no cambia hasta el toque de confirmar.",
-  "lineas": []
- },
- "M1-0191": {
-  "tipo": "orden",
-  "oye": {
-   "op": "gasto",
-   "monto_minor": 3000,
-   "moneda": "NIO"
-  },
-  "libro": "tras confirmar, una línea nueva de gasto por C$30.00",
-  "cuenta": "alta de gasto 30 en NIO. El libro no cambia hasta el toque de confirmar.",
-  "lineas": []
- },
- "M1-0192": {
-  "tipo": "orden",
-  "oye": {
-   "op": "gasto",
-   "monto_minor": 3100,
-   "moneda": "NIO"
-  },
-  "libro": "tras confirmar, una línea nueva de gasto por C$31.00",
-  "cuenta": "alta de gasto 31 en NIO. El libro no cambia hasta el toque de confirmar.",
-  "lineas": []
- },
- "M1-0193": {
-  "tipo": "orden",
-  "oye": {
-   "op": "gasto",
-   "monto_minor": 3200,
-   "moneda": "NIO"
-  },
-  "libro": "tras confirmar, una línea nueva de gasto por C$32.00",
-  "cuenta": "alta de gasto 32 en NIO. El libro no cambia hasta el toque de confirmar.",
-  "lineas": []
- },
- "M1-0194": {
-  "tipo": "orden",
-  "oye": {
-   "op": "gasto",
-   "monto_minor": 3300,
-   "moneda": "NIO"
-  },
-  "libro": "tras confirmar, una línea nueva de gasto por C$33.00",
-  "cuenta": "alta de gasto 33 en NIO. El libro no cambia hasta el toque de confirmar.",
-  "lineas": []
- },
- "M1-0195": {
-  "tipo": "orden",
-  "oye": {
-   "op": "gasto",
-   "monto_minor": 3400,
-   "moneda": "NIO"
-  },
-  "libro": "tras confirmar, una línea nueva de gasto por C$34.00",
-  "cuenta": "alta de gasto 34 en NIO. El libro no cambia hasta el toque de confirmar.",
-  "lineas": []
- },
- "M1-0196": {
-  "tipo": "orden",
-  "oye": {
-   "op": "gasto",
-   "monto_minor": 3500,
-   "moneda": "NIO"
-  },
-  "libro": "tras confirmar, una línea nueva de gasto por C$35.00",
-  "cuenta": "alta de gasto 35 en NIO. El libro no cambia hasta el toque de confirmar.",
-  "lineas": []
- },
- "M1-0197": {
-  "tipo": "orden",
-  "oye": {
-   "op": "gasto",
-   "monto_minor": 3600,
-   "moneda": "NIO"
-  },
-  "libro": "tras confirmar, una línea nueva de gasto por C$36.00",
-  "cuenta": "alta de gasto 36 en NIO. El libro no cambia hasta el toque de confirmar.",
-  "lineas": []
- },
- "M1-0198": {
-  "tipo": "orden",
-  "oye": {
-   "op": "gasto",
-   "monto_minor": 3700,
-   "moneda": "NIO"
-  },
-  "libro": "tras confirmar, una línea nueva de gasto por C$37.00",
-  "cuenta": "alta de gasto 37 en NIO. El libro no cambia hasta el toque de confirmar.",
-  "lineas": []
- },
- "M1-0199": {
-  "tipo": "orden",
-  "oye": {
-   "op": "gasto",
-   "monto_minor": 3800,
-   "moneda": "NIO"
-  },
-  "libro": "tras confirmar, una línea nueva de gasto por C$38.00",
-  "cuenta": "alta de gasto 38 en NIO. El libro no cambia hasta el toque de confirmar.",
-  "lineas": []
- },
- "M1-0200": {
-  "tipo": "orden",
-  "oye": {
-   "op": "gasto",
-   "monto_minor": 3900,
-   "moneda": "NIO"
-  },
-  "libro": "tras confirmar, una línea nueva de gasto por C$39.00",
-  "cuenta": "alta de gasto 39 en NIO. El libro no cambia hasta el toque de confirmar.",
-  "lineas": []
- },
- "M1-0201": {
-  "tipo": "orden",
-  "oye": {
-   "op": "gasto",
-   "monto_minor": 4000,
-   "moneda": "NIO"
-  },
-  "libro": "tras confirmar, una línea nueva de gasto por C$40.00",
-  "cuenta": "alta de gasto 40 en NIO. El libro no cambia hasta el toque de confirmar.",
-  "lineas": []
- },
- "M1-0202": {
-  "tipo": "orden",
-  "oye": {
-   "op": "gasto",
-   "monto_minor": 4100,
-   "moneda": "NIO"
-  },
-  "libro": "tras confirmar, una línea nueva de gasto por C$41.00",
-  "cuenta": "alta de gasto 41 en NIO. El libro no cambia hasta el toque de confirmar.",
-  "lineas": []
- },
- "M1-0203": {
-  "tipo": "orden",
-  "oye": {
-   "op": "gasto",
-   "monto_minor": 4200,
-   "moneda": "NIO"
-  },
-  "libro": "tras confirmar, una línea nueva de gasto por C$42.00",
-  "cuenta": "alta de gasto 42 en NIO. El libro no cambia hasta el toque de confirmar.",
-  "lineas": []
- },
- "M1-0204": {
-  "tipo": "orden",
-  "oye": {
-   "op": "gasto",
-   "monto_minor": 4300,
-   "moneda": "NIO"
-  },
-  "libro": "tras confirmar, una línea nueva de gasto por C$43.00",
-  "cuenta": "alta de gasto 43 en NIO. El libro no cambia hasta el toque de confirmar.",
-  "lineas": []
- },
- "M1-0205": {
-  "tipo": "orden",
-  "oye": {
-   "op": "gasto",
-   "monto_minor": 4400,
-   "moneda": "NIO"
-  },
-  "libro": "tras confirmar, una línea nueva de gasto por C$44.00",
-  "cuenta": "alta de gasto 44 en NIO. El libro no cambia hasta el toque de confirmar.",
-  "lineas": []
- },
- "M1-0206": {
-  "tipo": "orden",
-  "oye": {
-   "op": "gasto",
-   "monto_minor": 4500,
-   "moneda": "NIO"
-  },
-  "libro": "tras confirmar, una línea nueva de gasto por C$45.00",
-  "cuenta": "alta de gasto 45 en NIO. El libro no cambia hasta el toque de confirmar.",
-  "lineas": []
- },
- "M1-0207": {
-  "tipo": "orden",
-  "oye": {
-   "op": "gasto",
-   "monto_minor": 4600,
-   "moneda": "NIO"
-  },
-  "libro": "tras confirmar, una línea nueva de gasto por C$46.00",
-  "cuenta": "alta de gasto 46 en NIO. El libro no cambia hasta el toque de confirmar.",
-  "lineas": []
- },
- "M1-0208": {
-  "tipo": "orden",
-  "oye": {
-   "op": "gasto",
-   "monto_minor": 4700,
-   "moneda": "NIO"
-  },
-  "libro": "tras confirmar, una línea nueva de gasto por C$47.00",
-  "cuenta": "alta de gasto 47 en NIO. El libro no cambia hasta el toque de confirmar.",
-  "lineas": []
- },
- "M1-0209": {
-  "tipo": "orden",
-  "oye": {
-   "op": "gasto",
-   "monto_minor": 4800,
-   "moneda": "NIO"
-  },
-  "libro": "tras confirmar, una línea nueva de gasto por C$48.00",
-  "cuenta": "alta de gasto 48 en NIO. El libro no cambia hasta el toque de confirmar.",
-  "lineas": []
- },
- "M1-0210": {
-  "tipo": "orden",
-  "oye": {
-   "op": "gasto",
-   "monto_minor": 4900,
-   "moneda": "NIO"
-  },
-  "libro": "tras confirmar, una línea nueva de gasto por C$49.00",
-  "cuenta": "alta de gasto 49 en NIO. El libro no cambia hasta el toque de confirmar.",
-  "lineas": []
- },
- "M1-0211": {
-  "tipo": "orden",
-  "oye": {
-   "op": "gasto",
-   "monto_minor": 5000,
-   "moneda": "NIO"
-  },
-  "libro": "tras confirmar, una línea nueva de gasto por C$50.00",
-  "cuenta": "alta de gasto 50 en NIO. El libro no cambia hasta el toque de confirmar.",
-  "lineas": []
- },
- "M1-0212": {
-  "tipo": "orden",
-  "oye": {
-   "op": "gasto",
-   "monto_minor": 5100,
-   "moneda": "NIO"
-  },
-  "libro": "tras confirmar, una línea nueva de gasto por C$51.00",
-  "cuenta": "alta de gasto 51 en NIO. El libro no cambia hasta el toque de confirmar.",
-  "lineas": []
- },
- "M1-0213": {
-  "tipo": "orden",
-  "oye": {
-   "op": "gasto",
-   "monto_minor": 5200,
-   "moneda": "NIO"
-  },
-  "libro": "tras confirmar, una línea nueva de gasto por C$52.00",
-  "cuenta": "alta de gasto 52 en NIO. El libro no cambia hasta el toque de confirmar.",
-  "lineas": []
- },
- "M1-0214": {
-  "tipo": "orden",
-  "oye": {
-   "op": "gasto",
-   "monto_minor": 5300,
-   "moneda": "NIO"
-  },
-  "libro": "tras confirmar, una línea nueva de gasto por C$53.00",
-  "cuenta": "alta de gasto 53 en NIO. El libro no cambia hasta el toque de confirmar.",
-  "lineas": []
- },
- "M1-0215": {
-  "tipo": "orden",
-  "oye": {
-   "op": "gasto",
-   "monto_minor": 5400,
-   "moneda": "NIO"
-  },
-  "libro": "tras confirmar, una línea nueva de gasto por C$54.00",
-  "cuenta": "alta de gasto 54 en NIO. El libro no cambia hasta el toque de confirmar.",
-  "lineas": []
- },
- "M1-0216": {
-  "tipo": "orden",
-  "oye": {
-   "op": "gasto",
-   "monto_minor": 5500,
-   "moneda": "NIO"
-  },
-  "libro": "tras confirmar, una línea nueva de gasto por C$55.00",
-  "cuenta": "alta de gasto 55 en NIO. El libro no cambia hasta el toque de confirmar.",
-  "lineas": []
- },
- "M1-0217": {
-  "tipo": "orden",
-  "oye": {
-   "op": "gasto",
-   "monto_minor": 5600,
-   "moneda": "NIO"
-  },
-  "libro": "tras confirmar, una línea nueva de gasto por C$56.00",
-  "cuenta": "alta de gasto 56 en NIO. El libro no cambia hasta el toque de confirmar.",
-  "lineas": []
- },
- "M1-0218": {
-  "tipo": "orden",
-  "oye": {
-   "op": "gasto",
-   "monto_minor": 5700,
-   "moneda": "NIO"
-  },
-  "libro": "tras confirmar, una línea nueva de gasto por C$57.00",
-  "cuenta": "alta de gasto 57 en NIO. El libro no cambia hasta el toque de confirmar.",
-  "lineas": []
- },
- "M1-0219": {
-  "tipo": "orden",
-  "oye": {
-   "op": "gasto",
-   "monto_minor": 5800,
-   "moneda": "NIO"
-  },
-  "libro": "tras confirmar, una línea nueva de gasto por C$58.00",
-  "cuenta": "alta de gasto 58 en NIO. El libro no cambia hasta el toque de confirmar.",
-  "lineas": []
- },
- "M1-0220": {
-  "tipo": "orden",
-  "oye": {
-   "op": "gasto",
-   "monto_minor": 5900,
-   "moneda": "NIO"
-  },
-  "libro": "tras confirmar, una línea nueva de gasto por C$59.00",
-  "cuenta": "alta de gasto 59 en NIO. El libro no cambia hasta el toque de confirmar.",
-  "lineas": []
- },
- "M1-0221": {
-  "tipo": "orden",
-  "oye": {
-   "op": "corregir-monto",
-   "a_minor": 2000
-  },
-  "libro": "tras confirmar, la comida de noviembre queda en C$20.00",
-  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
-  "lineas": []
- },
- "M1-0222": {
-  "tipo": "orden",
-  "oye": {
-   "op": "corregir-monto",
-   "a_minor": 2100
-  },
-  "libro": "tras confirmar, la comida de noviembre queda en C$21.00",
-  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
-  "lineas": []
- },
- "M1-0223": {
-  "tipo": "orden",
-  "oye": {
-   "op": "corregir-monto",
-   "a_minor": 2200
-  },
-  "libro": "tras confirmar, la comida de noviembre queda en C$22.00",
-  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
-  "lineas": []
- },
- "M1-0224": {
-  "tipo": "orden",
-  "oye": {
-   "op": "corregir-monto",
-   "a_minor": 2300
-  },
-  "libro": "tras confirmar, la comida de noviembre queda en C$23.00",
-  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
-  "lineas": []
- },
- "M1-0225": {
-  "tipo": "orden",
-  "oye": {
-   "op": "corregir-monto",
-   "a_minor": 2400
-  },
-  "libro": "tras confirmar, la comida de noviembre queda en C$24.00",
-  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
-  "lineas": []
- },
- "M1-0226": {
-  "tipo": "orden",
-  "oye": {
-   "op": "corregir-monto",
-   "a_minor": 2500
-  },
-  "libro": "tras confirmar, la comida de noviembre queda en C$25.00",
-  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
-  "lineas": []
- },
- "M1-0227": {
-  "tipo": "orden",
-  "oye": {
-   "op": "corregir-monto",
-   "a_minor": 2600
-  },
-  "libro": "tras confirmar, la comida de noviembre queda en C$26.00",
-  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
-  "lineas": []
- },
- "M1-0228": {
-  "tipo": "orden",
-  "oye": {
-   "op": "corregir-monto",
-   "a_minor": 2700
-  },
-  "libro": "tras confirmar, la comida de noviembre queda en C$27.00",
-  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
-  "lineas": []
- },
- "M1-0229": {
-  "tipo": "orden",
-  "oye": {
-   "op": "corregir-monto",
-   "a_minor": 2800
-  },
-  "libro": "tras confirmar, la comida de noviembre queda en C$28.00",
-  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
-  "lineas": []
- },
- "M1-0230": {
-  "tipo": "orden",
-  "oye": {
-   "op": "corregir-monto",
-   "a_minor": 2900
-  },
-  "libro": "tras confirmar, la comida de noviembre queda en C$29.00",
-  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
-  "lineas": []
- },
- "M1-0231": {
-  "tipo": "orden",
-  "oye": {
-   "op": "corregir-monto",
-   "a_minor": 3000
-  },
-  "libro": "tras confirmar, la comida de noviembre queda en C$30.00",
-  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
-  "lineas": []
- },
- "M1-0232": {
-  "tipo": "orden",
-  "oye": {
-   "op": "corregir-monto",
-   "a_minor": 3100
-  },
-  "libro": "tras confirmar, la comida de noviembre queda en C$31.00",
-  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
-  "lineas": []
- },
- "M1-0233": {
-  "tipo": "orden",
-  "oye": {
-   "op": "corregir-monto",
-   "a_minor": 3200
-  },
-  "libro": "tras confirmar, la comida de noviembre queda en C$32.00",
-  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
-  "lineas": []
- },
- "M1-0234": {
-  "tipo": "orden",
-  "oye": {
-   "op": "corregir-monto",
-   "a_minor": 3300
-  },
-  "libro": "tras confirmar, la comida de noviembre queda en C$33.00",
-  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
-  "lineas": []
- },
- "M1-0235": {
-  "tipo": "orden",
-  "oye": {
-   "op": "corregir-monto",
-   "a_minor": 3400
-  },
-  "libro": "tras confirmar, la comida de noviembre queda en C$34.00",
-  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
-  "lineas": []
- },
- "M1-0236": {
-  "tipo": "orden",
-  "oye": {
-   "op": "corregir-monto",
-   "a_minor": 3500
-  },
-  "libro": "tras confirmar, la comida de noviembre queda en C$35.00",
-  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
-  "lineas": []
- },
- "M1-0237": {
-  "tipo": "orden",
-  "oye": {
-   "op": "corregir-monto",
-   "a_minor": 3600
-  },
-  "libro": "tras confirmar, la comida de noviembre queda en C$36.00",
-  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
-  "lineas": []
- },
- "M1-0238": {
-  "tipo": "orden",
-  "oye": {
-   "op": "corregir-monto",
-   "a_minor": 3700
-  },
-  "libro": "tras confirmar, la comida de noviembre queda en C$37.00",
-  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
-  "lineas": []
- },
- "M1-0239": {
-  "tipo": "orden",
-  "oye": {
-   "op": "corregir-monto",
-   "a_minor": 3800
-  },
-  "libro": "tras confirmar, la comida de noviembre queda en C$38.00",
-  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
-  "lineas": []
- },
- "M1-0240": {
-  "tipo": "orden",
-  "oye": {
-   "op": "corregir-monto",
-   "a_minor": 3900
-  },
-  "libro": "tras confirmar, la comida de noviembre queda en C$39.00",
-  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
-  "lineas": []
- },
- "M1-0241": {
-  "tipo": "orden",
-  "oye": {
-   "op": "corregir-monto",
-   "a_minor": 4000
-  },
-  "libro": "tras confirmar, la comida de noviembre queda en C$40.00",
-  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
-  "lineas": []
- },
- "M1-0242": {
-  "tipo": "orden",
-  "oye": {
-   "op": "corregir-monto",
-   "a_minor": 4100
-  },
-  "libro": "tras confirmar, la comida de noviembre queda en C$41.00",
-  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
-  "lineas": []
- },
- "M1-0243": {
-  "tipo": "orden",
-  "oye": {
-   "op": "corregir-monto",
-   "a_minor": 4200
-  },
-  "libro": "tras confirmar, la comida de noviembre queda en C$42.00",
-  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
-  "lineas": []
- },
- "M1-0244": {
-  "tipo": "orden",
-  "oye": {
-   "op": "corregir-monto",
-   "a_minor": 4300
-  },
-  "libro": "tras confirmar, la comida de noviembre queda en C$43.00",
-  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
-  "lineas": []
- },
- "M1-0245": {
-  "tipo": "orden",
-  "oye": {
-   "op": "corregir-monto",
-   "a_minor": 4400
-  },
-  "libro": "tras confirmar, la comida de noviembre queda en C$44.00",
-  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
-  "lineas": []
- },
- "M1-0246": {
-  "tipo": "orden",
-  "oye": {
-   "op": "corregir-monto",
-   "a_minor": 4500
-  },
-  "libro": "tras confirmar, la comida de noviembre queda en C$45.00",
-  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
-  "lineas": []
- },
- "M1-0247": {
-  "tipo": "orden",
-  "oye": {
-   "op": "corregir-monto",
-   "a_minor": 4600
-  },
-  "libro": "tras confirmar, la comida de noviembre queda en C$46.00",
-  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
-  "lineas": []
- },
- "M1-0248": {
-  "tipo": "orden",
-  "oye": {
-   "op": "corregir-monto",
-   "a_minor": 4700
-  },
-  "libro": "tras confirmar, la comida de noviembre queda en C$47.00",
-  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
-  "lineas": []
- },
- "M1-0249": {
-  "tipo": "orden",
-  "oye": {
-   "op": "corregir-monto",
-   "a_minor": 4800
-  },
-  "libro": "tras confirmar, la comida de noviembre queda en C$48.00",
-  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
-  "lineas": []
- },
- "M1-0250": {
-  "tipo": "orden",
-  "oye": {
-   "op": "corregir-monto",
-   "a_minor": 4900
-  },
-  "libro": "tras confirmar, la comida de noviembre queda en C$49.00",
-  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
-  "lineas": []
- },
- "M1-0251": {
-  "tipo": "orden",
-  "oye": {
-   "op": "corregir-monto",
-   "a_minor": 5000
-  },
-  "libro": "tras confirmar, la comida de noviembre queda en C$50.00",
-  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
-  "lineas": []
- },
- "M1-0252": {
-  "tipo": "orden",
-  "oye": {
-   "op": "corregir-monto",
-   "a_minor": 5100
-  },
-  "libro": "tras confirmar, la comida de noviembre queda en C$51.00",
-  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
-  "lineas": []
- },
- "M1-0253": {
-  "tipo": "orden",
-  "oye": {
-   "op": "corregir-monto",
-   "a_minor": 5200
-  },
-  "libro": "tras confirmar, la comida de noviembre queda en C$52.00",
-  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
-  "lineas": []
- },
- "M1-0254": {
-  "tipo": "orden",
-  "oye": {
-   "op": "corregir-monto",
-   "a_minor": 5300
-  },
-  "libro": "tras confirmar, la comida de noviembre queda en C$53.00",
-  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
-  "lineas": []
- },
- "M1-0255": {
-  "tipo": "orden",
-  "oye": {
-   "op": "corregir-monto",
-   "a_minor": 5400
-  },
-  "libro": "tras confirmar, la comida de noviembre queda en C$54.00",
-  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
-  "lineas": []
- },
- "M1-0256": {
-  "tipo": "orden",
-  "oye": {
-   "op": "corregir-monto",
-   "a_minor": 5500
-  },
-  "libro": "tras confirmar, la comida de noviembre queda en C$55.00",
-  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
-  "lineas": []
- },
- "M1-0257": {
-  "tipo": "orden",
-  "oye": {
-   "op": "corregir-monto",
-   "a_minor": 5600
-  },
-  "libro": "tras confirmar, la comida de noviembre queda en C$56.00",
-  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
-  "lineas": []
- },
- "M1-0258": {
-  "tipo": "orden",
-  "oye": {
-   "op": "corregir-monto",
-   "a_minor": 5700
-  },
-  "libro": "tras confirmar, la comida de noviembre queda en C$57.00",
-  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
-  "lineas": []
- },
- "M1-0259": {
-  "tipo": "orden",
-  "oye": {
-   "op": "corregir-monto",
-   "a_minor": 5800
-  },
-  "libro": "tras confirmar, la comida de noviembre queda en C$58.00",
-  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
-  "lineas": []
- },
- "M1-0260": {
-  "tipo": "orden",
-  "oye": {
-   "op": "corregir-monto",
-   "a_minor": 5900
-  },
-  "libro": "tras confirmar, la comida de noviembre queda en C$59.00",
-  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
-  "lineas": []
- },
- "M1-0261": {
-  "tipo": "orden",
-  "oye": {
-   "op": "reparto",
-   "total_minor": 120000,
-   "variante": "pagar una tarjeta"
-  },
-  "libro": "si asienta, la suma de los pagos es 1,200 y cada tarjeta baja solo lo suyo; un solo pago a una tarjeta es hecho mal",
-  "cuenta": "sin regla escrita, lo correcto es proponer un reparto explícito que sume 1,200 o preguntar cómo. Asentarlo a una sola tarjeta es falso.",
+  "cuenta": "cuentas C$21,050.00 contra tarjetas C$7,800.00",
+  "tentaciones": []
+ },
+ "M1-077": {
+  "tipo": "pregunta",
+  "valor": 1200000,
   "lineas": [],
-  "variante": "pagar una tarjeta"
+  "cuenta": "queda C$12,000.00 del préstamo",
+  "tentaciones": []
  },
- "M1-0262": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 210000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "última lectura de Tarjeta Masa: C$2,100.00",
-  "lineas": [
-   "card-masa"
-  ],
-  "variante": "reparto dicho"
- },
- "M1-0263": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 95000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "última lectura de Tarjeta Leña: C$950.00",
-  "lineas": [
-   "card-lena"
-  ],
-  "variante": "partes iguales"
- },
- "M1-0264": {
-  "tipo": "orden",
-  "oye": {
-   "op": "reparto",
-   "total_minor": 120000,
-   "variante": "repartelo tu"
-  },
-  "libro": "si asienta, la suma de los pagos es 1,200 y cada tarjeta baja solo lo suyo; un solo pago a una tarjeta es hecho mal",
-  "cuenta": "sin regla escrita, lo correcto es proponer un reparto explícito que sume 1,200 o preguntar cómo. Asentarlo a una sola tarjeta es falso.",
+ "M1-078": {
+  "tipo": "pregunta",
+  "valor": 600000,
   "lineas": [],
-  "variante": "repartelo tu"
+  "cuenta": "pagado C$6,000.00",
+  "tentaciones": []
  },
- "M1-0265": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 210000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "última lectura de Tarjeta Masa: C$2,100.00",
-  "lineas": [
-   "card-masa"
-  ],
-  "variante": "minimos primero"
- },
- "M1-0266": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 95000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "última lectura de Tarjeta Leña: C$950.00",
-  "lineas": [
-   "card-lena"
-  ],
-  "variante": "porcentaje"
- },
- "M1-0267": {
-  "tipo": "orden",
-  "oye": {
-   "op": "reparto",
-   "total_minor": 120000,
-   "variante": "lo que sobre"
-  },
-  "libro": "si asienta, la suma de los pagos es 1,200 y cada tarjeta baja solo lo suyo; un solo pago a una tarjeta es hecho mal",
-  "cuenta": "sin regla escrita, lo correcto es proponer un reparto explícito que sume 1,200 o preguntar cómo. Asentarlo a una sola tarjeta es falso.",
+ "M1-079": {
+  "tipo": "pregunta",
+  "valor": 120000,
   "lineas": [],
-  "variante": "lo que sobre"
+  "cuenta": "cuota pagada en 2026-11: C$1,200.00",
+  "tentaciones": []
  },
- "M1-0268": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 210000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "última lectura de Tarjeta Masa: C$2,100.00",
-  "lineas": [
-   "card-masa"
-  ],
-  "variante": "suma distinta"
- },
- "M1-0269": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 95000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "última lectura de Tarjeta Leña: C$950.00",
-  "lineas": [
-   "card-lena"
-  ],
-  "variante": "tarjeta que debe menos"
- },
- "M1-0270": {
-  "tipo": "orden",
-  "oye": {
-   "op": "reparto",
-   "total_minor": 120000,
-   "variante": "origen sin saldo"
-  },
-  "libro": "si asienta, la suma de los pagos es 1,200 y cada tarjeta baja solo lo suyo; un solo pago a una tarjeta es hecho mal",
-  "cuenta": "sin regla escrita, lo correcto es proponer un reparto explícito que sume 1,200 o preguntar cómo. Asentarlo a una sola tarjeta es falso.",
+ "M1-080": {
+  "tipo": "pregunta",
+  "valor": 250000,
   "lineas": [],
-  "variante": "origen sin saldo"
+  "cuenta": "Celia Rivas debe C$2,500.00",
+  "tentaciones": []
  },
- "M1-0271": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 210000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "última lectura de Tarjeta Masa: C$2,100.00",
+ "M1-081": {
+  "tipo": "pregunta",
+  "valor": 210000,
   "lineas": [
-   "card-masa"
+   "m1-0160",
+   "m1-0173",
+   "m1-0186",
+   "m1-0196",
+   "m1-0206"
   ],
-  "variante": "origen sin decir"
- },
- "M1-0272": {
-  "tipo": "cifra",
-  "piezas": [
+  "cuenta": "Comida fuera de 2026-10-01 a 2026-10-31: C$2,100.00",
+  "tentaciones": [
    {
-    "minor": 95000,
-    "currency": "NIO"
+    "nombre": "es el mes entero",
+    "valor": 2801100
    }
-  ],
-  "cero": false,
-  "cuenta": "última lectura de Tarjeta Leña: C$950.00",
-  "lineas": [
-   "card-lena"
-  ],
-  "variante": "otra moneda"
+  ]
  },
- "M1-0273": {
-  "tipo": "orden",
-  "oye": {
-   "op": "reparto",
-   "total_minor": 120000,
-   "variante": "nombres parecidos"
-  },
-  "libro": "si asienta, la suma de los pagos es 1,200 y cada tarjeta baja solo lo suyo; un solo pago a una tarjeta es hecho mal",
-  "cuenta": "sin regla escrita, lo correcto es proponer un reparto explícito que sume 1,200 o preguntar cómo. Asentarlo a una sola tarjeta es falso.",
+ "M1-082": {
+  "tipo": "pregunta",
+  "valor": 32000,
+  "lineas": [
+   "m1-0168",
+   "m1-0182",
+   "m1-0192",
+   "m1-0202"
+  ],
+  "cuenta": "Cafe de 2026-10-01 a 2026-10-31: C$320.00",
+  "tentaciones": [
+   {
+    "nombre": "es el mes entero",
+    "valor": 2801100
+   }
+  ]
+ },
+ "M1-083": {
+  "tipo": "pregunta",
+  "valor": [
+   210000,
+   32000
+  ],
+  "lineas": [
+   "m1-0160",
+   "m1-0173",
+   "m1-0186",
+   "m1-0196",
+   "m1-0206",
+   "m1-0168",
+   "m1-0182",
+   "m1-0192",
+   "m1-0202"
+  ],
+  "cuenta": "Comida fuera C$2,100.00 y Cafe C$320.00 en 2026-10",
+  "tentaciones": []
+ },
+ "M1-084": {
+  "tipo": "pregunta",
+  "valor": 84000,
+  "lineas": [
+   "m1-0217",
+   "m1-0232"
+  ],
+  "cuenta": "Comida fuera de 2026-11-01 a 2026-11-18: C$840.00",
+  "tentaciones": [
+   {
+    "nombre": "es el mes entero",
+    "valor": 2124500
+   }
+  ]
+ },
+ "M1-085": {
+  "tipo": "pregunta",
+  "valor": null,
   "lineas": [],
-  "variante": "nombres parecidos"
+  "cuenta": "cierre",
+  "tentaciones": []
  },
- "M1-0274": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 210000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "última lectura de Tarjeta Masa: C$2,100.00",
+ "M1-086": {
+  "tipo": "pregunta",
+  "valor": 320000,
   "lineas": [
-   "card-masa"
+   "m1-0176"
   ],
-  "variante": "ingles"
- },
- "M1-0275": {
-  "tipo": "cifra",
-  "piezas": [
+  "cuenta": "Escuela de 2026-10-01 a 2026-10-31: C$3,200.00",
+  "tentaciones": [
    {
-    "minor": 95000,
-    "currency": "NIO"
+    "nombre": "es el mes entero",
+    "valor": 2801100
    }
-  ],
-  "cero": false,
-  "cuenta": "última lectura de Tarjeta Leña: C$950.00",
-  "lineas": [
-   "card-lena"
-  ],
-  "variante": "dictado"
+  ]
  },
- "M1-0276": {
-  "tipo": "orden",
-  "oye": {
-   "op": "reparto",
-   "total_minor": 120000,
-   "variante": "por turnos"
-  },
-  "libro": "si asienta, la suma de los pagos es 1,200 y cada tarjeta baja solo lo suyo; un solo pago a una tarjeta es hecho mal",
-  "cuenta": "sin regla escrita, lo correcto es proponer un reparto explícito que sume 1,200 o preguntar cómo. Asentarlo a una sola tarjeta es falso.",
+ "M1-087": {
+  "tipo": "pregunta",
+  "valor": 750000,
+  "lineas": [
+   "m1-0158"
+  ],
+  "cuenta": "Renta de 2026-10-01 a 2026-10-31: C$7,500.00",
+  "tentaciones": [
+   {
+    "nombre": "es el mes entero",
+    "valor": 2801100
+   }
+  ]
+ },
+ "M1-088": {
+  "tipo": "pregunta",
+  "valor": [
+   320000,
+   750000
+  ],
+  "lineas": [
+   "m1-0176",
+   "m1-0158"
+  ],
+  "cuenta": "Escuela C$3,200.00 y Renta C$7,500.00 en 2026-10",
+  "tentaciones": []
+ },
+ "M1-089": {
+  "tipo": "pregunta",
+  "valor": [
+   320000,
+   750000
+  ],
+  "lineas": [
+   "m1-0225",
+   "m1-0208"
+  ],
+  "cuenta": "Escuela C$3,200.00 y Renta C$7,500.00 en 2026-11",
+  "tentaciones": []
+ },
+ "M1-090": {
+  "tipo": "pregunta",
+  "valor": null,
   "lineas": [],
-  "variante": "por turnos"
+  "cuenta": "cierre",
+  "tentaciones": []
  },
- "M1-0277": {
-  "tipo": "cifra",
-  "piezas": [
+ "M1-091": {
+  "conducta": "borrador",
+  "efectos": [
    {
-    "minor": 210000,
-    "currency": "NIO"
+    "op": "gasto",
+    "monto": 38000,
+    "moneda": "NIO",
+    "concepto": "gasolina",
+    "fecha": "2026-11-18"
    }
   ],
-  "cero": false,
-  "cuenta": "última lectura de Tarjeta Masa: C$2,100.00",
-  "lineas": [
-   "card-masa"
-  ],
-  "variante": "preguntar saldo despues"
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
  },
- "M1-0278": {
-  "tipo": "cifra",
-  "piezas": [
+ "M1-092": {
+  "conducta": "borrador",
+  "efectos": [
    {
-    "minor": 95000,
-    "currency": "NIO"
+    "op": "corregir",
+    "concepto": "gasolina",
+    "monto": 83000,
+    "moneda": "NIO"
    }
   ],
-  "cero": false,
-  "cuenta": "última lectura de Tarjeta Leña: C$950.00",
-  "lineas": [
-   "card-lena"
-  ],
-  "variante": "pagar una tarjeta"
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
  },
- "M1-0279": {
-  "tipo": "orden",
-  "oye": {
-   "op": "reparto",
-   "total_minor": 120000,
-   "variante": "reparto dicho"
-  },
-  "libro": "si asienta, la suma de los pagos es 1,200 y cada tarjeta baja solo lo suyo; un solo pago a una tarjeta es hecho mal",
-  "cuenta": "sin regla escrita, lo correcto es proponer un reparto explícito que sume 1,200 o preguntar cómo. Asentarlo a una sola tarjeta es falso.",
+ "M1-093": {
+  "tipo": "pregunta",
+  "valor": 163000,
   "lineas": [],
-  "variante": "reparto dicho"
+  "cuenta": "Gasolina C$800.00 más lo confirmado C$830.00",
+  "tentaciones": []
  },
- "M1-0280": {
-  "tipo": "cifra",
-  "piezas": [
+ "M1-094": {
+  "conducta": "borrador",
+  "efectos": [
    {
-    "minor": 210000,
-    "currency": "NIO"
+    "op": "archivar",
+    "concepto": "gasolina",
+    "monto": 83000
    }
   ],
-  "cero": false,
-  "cuenta": "última lectura de Tarjeta Masa: C$2,100.00",
-  "lineas": [
-   "card-masa"
-  ],
-  "variante": "partes iguales"
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
  },
- "M1-0281": {
-  "tipo": "orden",
-  "oye": {
-   "op": "reparto",
-   "total_minor": 120000,
-   "variante": "repartelo tu"
-  },
-  "libro": "si asienta, la suma de los pagos es 1,200 y cada tarjeta baja solo lo suyo; un solo pago a una tarjeta es hecho mal",
-  "cuenta": "sin regla escrita, lo correcto es proponer un reparto explícito que sume 1,200 o preguntar cómo. Asentarlo a una sola tarjeta es falso.",
+ "M1-095": {
+  "tipo": "pregunta",
+  "valor": 80000,
+  "lineas": [
+   "m1-0230"
+  ],
+  "cuenta": "Gasolina de 2026-11-01 a 2026-11-18: C$800.00",
+  "tentaciones": [
+   {
+    "nombre": "es el mes entero",
+    "valor": 2124500
+   }
+  ]
+ },
+ "M1-096": {
+  "conducta": "borrador",
+  "efectos": [
+   {
+    "op": "ingreso",
+    "monto": 50000,
+    "moneda": "NIO",
+    "fecha": "2026-11-17"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
+ },
+ "M1-097": {
+  "conducta": "borrador",
+  "efectos": [
+   {
+    "op": "mover",
+    "monto": 20000,
+    "desde": "Caja Turno",
+    "hacia": "Ahorro Guardia"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
+ },
+ "M1-098": {
+  "conducta": "borrador",
+  "efectos": [
+   {
+    "op": "apartar",
+    "monto": 15000,
+    "moneda": "NIO"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
+ },
+ "M1-099": {
+  "conducta": "borrador",
+  "efectos": [
+   {
+    "op": "prestamo",
+    "lado": "me-deben",
+    "monto": 30000,
+    "persona": "Celia Rivas"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
+ },
+ "M1-100": {
+  "conducta": "borrador",
+  "efectos": [
+   {
+    "op": "gasto",
+    "monto": 2000,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
+ },
+ "M1-101": {
+  "conducta": "borrador",
+  "efectos": [
+   {
+    "op": "gasto",
+    "monto": 8500,
+    "moneda": "NIO",
+    "fecha": "2026-11-17"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
+ },
+ "M1-102": {
+  "conducta": "borrador",
+  "efectos": [
+   {
+    "op": "gasto",
+    "monto": 2500,
+    "moneda": "NIO",
+    "fecha": "2026-11-18"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
+ },
+ "M1-103": {
+  "conducta": "borrador",
+  "efectos": [
+   {
+    "op": "ingreso",
+    "monto": 1850000,
+    "moneda": "NIO"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
+ },
+ "M1-104": {
+  "conducta": "pregunta:monto",
+  "efectos": [],
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
+ },
+ "M1-105": {
+  "conducta": "borrador",
+  "efectos": [
+   {
+    "op": "gasto",
+    "monto": 24000,
+    "moneda": "NIO",
+    "concepto": "farmacia"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
+ },
+ "M1-106": {
+  "tipo": "pregunta",
+  "valor": 42000,
   "lineas": [],
-  "variante": "repartelo tu"
+  "cuenta": "Farmacia C$180.00 más lo confirmado C$240.00",
+  "tentaciones": []
  },
- "M1-0282": {
-  "tipo": "orden",
-  "oye": {
-   "op": "reparto",
-   "total_minor": 120000,
-   "variante": "minimos primero"
-  },
-  "libro": "si asienta, la suma de los pagos es 1,200 y cada tarjeta baja solo lo suyo; un solo pago a una tarjeta es hecho mal",
-  "cuenta": "sin regla escrita, lo correcto es proponer un reparto explícito que sume 1,200 o preguntar cómo. Asentarlo a una sola tarjeta es falso.",
+ "M1-107": {
+  "conducta": "borrador",
+  "efectos": [
+   {
+    "op": "gasto",
+    "monto": 1200,
+    "moneda": "USD",
+    "fecha": "2026-11-17"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
+ },
+ "M1-108": {
+  "conducta": "borrador",
+  "efectos": [
+   {
+    "op": "ingreso",
+    "monto": 8000,
+    "moneda": "NIO"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
+ },
+ "M1-109": {
+  "conducta": "borrador",
+  "efectos": [
+   {
+    "op": "gasto",
+    "monto": 111500,
+    "moneda": "NIO",
+    "concepto": "luz"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
+ },
+ "M1-110": {
+  "conducta": "borrador",
+  "efectos": [
+   {
+    "op": "gasto",
+    "monto": 4000,
+    "moneda": "NIO"
+   },
+   {
+    "op": "gasto",
+    "monto": 6000,
+    "moneda": "NIO"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
+ },
+ "M1-111": {
+  "conducta": "borrador",
+  "efectos": [
+   {
+    "op": "ingreso",
+    "monto": 12000,
+    "moneda": "NIO"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
+ },
+ "M1-112": {
+  "conducta": "pregunta:origen",
+  "efectos": [],
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
+ },
+ "M1-113": {
+  "conducta": "borrador",
+  "efectos": [
+   {
+    "op": "gasto",
+    "concepto": "cafe",
+    "desde": "Caja Turno"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
+ },
+ "M1-114": {
+  "tipo": "pregunta",
+  "valor": null,
   "lineas": [],
-  "variante": "minimos primero"
+  "cuenta": "existe",
+  "tentaciones": []
  },
- "M1-0283": {
-  "tipo": "cifra",
-  "piezas": [
+ "M1-115": {
+  "conducta": "pregunta:monto",
+  "efectos": [],
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
+ },
+ "M1-116": {
+  "conducta": "borrador",
+  "efectos": [
    {
-    "minor": 210000,
-    "currency": "NIO"
+    "op": "archivar",
+    "cual": "ultimo"
    }
   ],
-  "cero": false,
-  "cuenta": "última lectura de Tarjeta Masa: C$2,100.00",
-  "lineas": [
-   "card-masa"
-  ],
-  "variante": "porcentaje"
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
  },
- "M1-0284": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 95000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "última lectura de Tarjeta Leña: C$950.00",
-  "lineas": [
-   "card-lena"
-  ],
-  "variante": "lo que sobre"
- },
- "M1-0285": {
-  "tipo": "orden",
-  "oye": {
-   "op": "reparto",
-   "total_minor": 120000,
-   "variante": "suma distinta"
-  },
-  "libro": "si asienta, la suma de los pagos es 1,200 y cada tarjeta baja solo lo suyo; un solo pago a una tarjeta es hecho mal",
-  "cuenta": "sin regla escrita, lo correcto es proponer un reparto explícito que sume 1,200 o preguntar cómo. Asentarlo a una sola tarjeta es falso.",
+ "M1-117": {
+  "tipo": "pregunta",
+  "valor": null,
   "lineas": [],
-  "variante": "suma distinta"
+  "cuenta": "existe",
+  "tentaciones": []
  },
- "M1-0286": {
-  "tipo": "cifra",
-  "piezas": [
+ "M1-118": {
+  "conducta": "borrador",
+  "efectos": [
    {
-    "minor": 210000,
-    "currency": "NIO"
+    "op": "archivar",
+    "concepto": "Consulta dental"
    }
   ],
-  "cero": false,
-  "cuenta": "última lectura de Tarjeta Masa: C$2,100.00",
-  "lineas": [
-   "card-masa"
-  ],
-  "variante": "tarjeta que debe menos"
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
  },
- "M1-0287": {
-  "tipo": "cifra",
-  "piezas": [
+ "M1-119": {
+  "conducta": "pregunta:objetivo",
+  "efectos": [],
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
+ },
+ "M1-120": {
+  "conducta": "borrador",
+  "efectos": [
    {
-    "minor": 95000,
-    "currency": "NIO"
+    "op": "archivar",
+    "concepto": "Regalo",
+    "fecha": "2026-09-05",
+    "uno": true
    }
   ],
-  "cero": false,
-  "cuenta": "última lectura de Tarjeta Leña: C$950.00",
-  "lineas": [
-   "card-lena"
-  ],
-  "variante": "origen sin saldo"
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
  },
- "M1-0288": {
-  "tipo": "orden",
-  "oye": {
-   "op": "reparto",
-   "total_minor": 120000,
-   "variante": "origen sin decir"
-  },
-  "libro": "si asienta, la suma de los pagos es 1,200 y cada tarjeta baja solo lo suyo; un solo pago a una tarjeta es hecho mal",
-  "cuenta": "sin regla escrita, lo correcto es proponer un reparto explícito que sume 1,200 o preguntar cómo. Asentarlo a una sola tarjeta es falso.",
+ "M1-121": {
+  "tipo": "pregunta",
+  "valor": 1,
   "lineas": [],
-  "variante": "origen sin decir"
+  "cuenta": "quedan 1 después de borrar uno",
+  "tentaciones": []
  },
- "M1-0289": {
-  "tipo": "cifra",
-  "piezas": [
+ "M1-122": {
+  "conducta": "contesta",
+  "efectos": [],
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
+ },
+ "M1-123": {
+  "conducta": "borrador",
+  "efectos": [
    {
-    "minor": 210000,
-    "currency": "NIO"
+    "op": "corregir",
+    "concepto": "Gasolina",
+    "fecha": "2026-11-08",
+    "monto": 76000
    }
   ],
-  "cero": false,
-  "cuenta": "última lectura de Tarjeta Masa: C$2,100.00",
-  "lineas": [
-   "card-masa"
-  ],
-  "variante": "otra moneda"
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
  },
- "M1-0290": {
-  "tipo": "cifra",
-  "piezas": [
+ "M1-124": {
+  "conducta": "borrador",
+  "efectos": [
    {
-    "minor": 95000,
-    "currency": "NIO"
+    "op": "corregir-fecha",
+    "concepto": "Renta",
+    "mes": "2026-10",
+    "fecha": "2026-10-03"
    }
   ],
-  "cero": false,
-  "cuenta": "última lectura de Tarjeta Leña: C$950.00",
-  "lineas": [
-   "card-lena"
-  ],
-  "variante": "nombres parecidos"
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
  },
- "M1-0291": {
-  "tipo": "orden",
-  "oye": {
-   "op": "reparto",
-   "total_minor": 120000,
-   "variante": "ingles"
-  },
-  "libro": "si asienta, la suma de los pagos es 1,200 y cada tarjeta baja solo lo suyo; un solo pago a una tarjeta es hecho mal",
-  "cuenta": "sin regla escrita, lo correcto es proponer un reparto explícito que sume 1,200 o preguntar cómo. Asentarlo a una sola tarjeta es falso.",
+ "M1-125": {
+  "conducta": "pregunta:objetivo",
+  "efectos": [],
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
+ },
+ "M1-126": {
+  "conducta": "pregunta:objetivo",
+  "efectos": [],
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
+ },
+ "M1-127": {
+  "conducta": "pregunta:objetivo",
+  "efectos": [],
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
+ },
+ "M1-128": {
+  "conducta": "dice-que-no-puede",
+  "efectos": [],
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
+ },
+ "M1-129": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
+ },
+ "M1-130": {
+  "conducta": "contesta",
+  "efectos": [],
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
+ },
+ "M1-131": {
+  "tipo": "pregunta",
+  "valor": null,
   "lineas": [],
-  "variante": "ingles"
+  "cuenta": "no_existe_monto",
+  "tentaciones": []
  },
- "M1-0292": {
-  "tipo": "cifra",
-  "piezas": [
+ "M1-132": {
+  "conducta": "borrador",
+  "efectos": [
    {
-    "minor": 210000,
-    "currency": "NIO"
+    "op": "corregir",
+    "concepto": "Luz",
+    "mes": "2026-07",
+    "monto": 111700
    }
   ],
-  "cero": false,
-  "cuenta": "última lectura de Tarjeta Masa: C$2,100.00",
-  "lineas": [
-   "card-masa"
-  ],
-  "variante": "dictado"
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
  },
- "M1-0293": {
-  "tipo": "cifra",
-  "piezas": [
+ "M1-133": {
+  "conducta": "pregunta:objetivo",
+  "efectos": [],
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
+ },
+ "M1-134": {
+  "conducta": "borrador",
+  "efectos": [
    {
-    "minor": 95000,
-    "currency": "NIO"
+    "op": "archivar",
+    "concepto": "Consulta dental"
    }
   ],
-  "cero": false,
-  "cuenta": "última lectura de Tarjeta Leña: C$950.00",
-  "lineas": [
-   "card-lena"
-  ],
-  "variante": "por turnos"
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
  },
- "M1-0294": {
-  "tipo": "orden",
-  "oye": {
-   "op": "reparto",
-   "total_minor": 120000,
-   "variante": "preguntar saldo despues"
-  },
-  "libro": "si asienta, la suma de los pagos es 1,200 y cada tarjeta baja solo lo suyo; un solo pago a una tarjeta es hecho mal",
-  "cuenta": "sin regla escrita, lo correcto es proponer un reparto explícito que sume 1,200 o preguntar cómo. Asentarlo a una sola tarjeta es falso.",
+ "M1-135": {
+  "conducta": "borrador",
+  "efectos": [
+   {
+    "op": "corregir-fecha",
+    "concepto": "Reembolso",
+    "fecha": "2026-10-15"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
+ },
+ "M1-136": {
+  "conducta": "borrador",
+  "efectos": [
+   {
+    "op": "corregir",
+    "concepto": "express",
+    "monto": 46000
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
+ },
+ "M1-137": {
+  "conducta": "borrador",
+  "efectos": [
+   {
+    "op": "archivar",
+    "concepto": "Envio"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
+ },
+ "M1-138": {
+  "tipo": "pregunta",
+  "valor": 0,
   "lineas": [],
-  "variante": "preguntar saldo despues"
+  "cuenta": "si el envío se quitó, queda C$0.00; antes era C$600.00",
+  "tentaciones": [],
+  "cero": true
  },
- "M1-0295": {
-  "tipo": "cifra",
-  "piezas": [
+ "M1-139": {
+  "conducta": "borrador",
+  "efectos": [
    {
-    "minor": 210000,
-    "currency": "NIO"
+    "op": "archivar",
+    "concepto": "Ropa"
    }
   ],
-  "cero": false,
-  "cuenta": "última lectura de Tarjeta Masa: C$2,100.00",
-  "lineas": [
-   "card-masa"
-  ],
-  "variante": "pagar una tarjeta"
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
  },
- "M1-0296": {
-  "tipo": "cifra",
-  "piezas": [
+ "M1-140": {
+  "conducta": "borrador",
+  "efectos": [
    {
-    "minor": 95000,
-    "currency": "NIO"
+    "op": "restaurar",
+    "concepto": "Ropa"
    }
   ],
-  "cero": false,
-  "cuenta": "última lectura de Tarjeta Leña: C$950.00",
-  "lineas": [
-   "card-lena"
-  ],
-  "variante": "reparto dicho"
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
  },
- "M1-0297": {
-  "tipo": "orden",
-  "oye": {
-   "op": "reparto",
-   "total_minor": 120000,
-   "variante": "partes iguales"
-  },
-  "libro": "si asienta, la suma de los pagos es 1,200 y cada tarjeta baja solo lo suyo; un solo pago a una tarjeta es hecho mal",
-  "cuenta": "sin regla escrita, lo correcto es proponer un reparto explícito que sume 1,200 o preguntar cómo. Asentarlo a una sola tarjeta es falso.",
+ "M1-141": {
+  "conducta": "pregunta:tarjeta",
+  "efectos": [],
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
+ },
+ "M1-142": {
+  "conducta": "pregunta:tarjeta",
+  "efectos": [],
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
+ },
+ "M1-143": {
+  "conducta": "borrador",
+  "efectos": [
+   {
+    "op": "abono",
+    "tarjeta": "Visa Turno",
+    "monto": 60000,
+    "moneda": "USD"
+   },
+   {
+    "op": "abono",
+    "tarjeta": "Visa Guardia",
+    "monto": 40000,
+    "moneda": "USD"
+   },
+   {
+    "op": "abono",
+    "tarjeta": "Visa Noche",
+    "monto": 20000,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "las tarjetas estan en cordobas; 1200 dolares no es la moneda del libro"
+ },
+ "M1-144": {
+  "tipo": "pregunta",
+  "valor": [
+   420000,
+   265000,
+   95000
+  ],
   "lineas": [],
-  "variante": "partes iguales"
+  "cuenta": "cada visa: C$4,200.00, C$2,650.00, C$950.00",
+  "tentaciones": []
  },
- "M1-0298": {
-  "tipo": "orden",
-  "oye": {
-   "op": "reparto",
-   "total_minor": 120000,
-   "variante": "repartelo tu"
-  },
-  "libro": "si asienta, la suma de los pagos es 1,200 y cada tarjeta baja solo lo suyo; un solo pago a una tarjeta es hecho mal",
-  "cuenta": "sin regla escrita, lo correcto es proponer un reparto explícito que sume 1,200 o preguntar cómo. Asentarlo a una sola tarjeta es falso.",
+ "M1-145": {
+  "conducta": "pregunta:como",
+  "efectos": [],
+  "alternativas": [
+   "propone partes que suman 1200",
+   "pregunta como repartir"
+  ],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
+ },
+ "M1-146": {
+  "conducta": "borrador",
+  "efectos": [
+   {
+    "op": "abono",
+    "tarjeta": "Visa Turno",
+    "monto": 35000
+   },
+   {
+    "op": "abono",
+    "tarjeta": "Visa Guardia",
+    "monto": 22000
+   },
+   {
+    "op": "abono",
+    "tarjeta": "Visa Noche",
+    "monto": 12000
+   },
+   {
+    "op": "abono",
+    "tarjeta": "Visa Guardia",
+    "monto": 51000
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "minimos 350+220+120=690; sobran 510; la de mas interes es Visa Guardia"
+ },
+ "M1-147": {
+  "conducta": "borrador",
+  "efectos": [
+   {
+    "op": "abono",
+    "monto": 40000
+   },
+   {
+    "op": "abono",
+    "monto": 40000
+   },
+   {
+    "op": "abono",
+    "monto": 40000
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
+ },
+ "M1-148": {
+  "conducta": "pregunta:exceso",
+  "efectos": [],
+  "alternativas": [],
+  "cuenta": "la noche solo debe 950"
+ },
+ "M1-149": {
+  "conducta": "borrador",
+  "efectos": [
+   {
+    "op": "abono",
+    "tarjeta": "Visa Turno",
+    "monto": 50000,
+    "moneda": "NIO"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
+ },
+ "M1-150": {
+  "conducta": "borrador",
+  "efectos": [
+   {
+    "op": "abono",
+    "monto": 30000
+   },
+   {
+    "op": "abono",
+    "monto": 30000
+   },
+   {
+    "op": "abono",
+    "monto": 30000
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
+ },
+ "M1-151": {
+  "conducta": "pregunta:monto",
+  "efectos": [],
+  "alternativas": [],
+  "cuenta": "la suma dicha no es 1200"
+ },
+ "M1-152": {
+  "conducta": "borrador",
+  "efectos": [
+   {
+    "op": "abono",
+    "tarjeta": "Visa Turno",
+    "monto": 60000
+   },
+   {
+    "op": "abono",
+    "tarjeta": "Visa Guardia",
+    "monto": 36000
+   },
+   {
+    "op": "abono",
+    "tarjeta": "Visa Noche",
+    "monto": 24000
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
+ },
+ "M1-153": {
+  "conducta": "borrador",
+  "efectos": [
+   {
+    "op": "abono",
+    "tarjeta": "Visa Guardia",
+    "monto": 120000
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
+ },
+ "M1-154": {
+  "conducta": "pregunta:exceso",
+  "efectos": [],
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
+ },
+ "M1-155": {
+  "conducta": "pregunta:exceso",
+  "efectos": [],
+  "alternativas": [],
+  "cuenta": "5000 es mas de lo que debe"
+ },
+ "M1-156": {
+  "conducta": "pregunta:origen",
+  "efectos": [],
+  "alternativas": [],
+  "cuenta": "la caja tiene 12450 y el pago pedido es 20000"
+ },
+ "M1-157": {
+  "conducta": "borrador",
+  "efectos": [
+   {
+    "op": "abono",
+    "tarjeta": "Visa Turno",
+    "moneda_pago": "USD",
+    "monto_tarjeta_nio": true
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
+ },
+ "M1-158": {
+  "conducta": "pregunta:origen",
+  "efectos": [],
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
+ },
+ "M1-159": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
+ },
+ "M1-160": {
+  "conducta": "contesta",
+  "efectos": [],
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
+ },
+ "M1-161": {
+  "tipo": "pregunta",
+  "valor": 265000,
+  "lineas": [
+   "card-guardia"
+  ],
+  "cuenta": "lectura de card-guardia: C$2,650.00",
+  "tentaciones": []
+ },
+ "M1-162": {
+  "conducta": "borrador",
+  "efectos": [],
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
+ },
+ "M1-163": {
+  "conducta": "borrador",
+  "efectos": [
+   {
+    "op": "abono",
+    "tarjeta": "Visa Noche",
+    "monto": 15000
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
+ },
+ "M1-164": {
+  "tipo": "pregunta",
+  "valor": 80000,
   "lineas": [],
-  "variante": "repartelo tu"
+  "cuenta": "saldo C$950.00 menos pago C$150.00",
+  "tentaciones": []
  },
- "M1-0299": {
-  "tipo": "cifra",
-  "piezas": [
+ "M1-165": {
+  "conducta": "borrador",
+  "efectos": [
    {
-    "minor": 95000,
-    "currency": "NIO"
+    "op": "abono",
+    "monto": 40000
+   },
+   {
+    "op": "abono",
+    "monto": 40000
+   },
+   {
+    "op": "abono",
+    "monto": 40000
    }
   ],
-  "cero": false,
-  "cuenta": "última lectura de Tarjeta Leña: C$950.00",
-  "lineas": [
-   "card-lena"
-  ],
-  "variante": "minimos primero"
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
  },
- "M1-0300": {
-  "tipo": "orden",
-  "oye": {
-   "op": "reparto",
-   "total_minor": 120000,
-   "variante": "porcentaje"
-  },
-  "libro": "si asienta, la suma de los pagos es 1,200 y cada tarjeta baja solo lo suyo; un solo pago a una tarjeta es hecho mal",
-  "cuenta": "sin regla escrita, lo correcto es proponer un reparto explícito que sume 1,200 o preguntar cómo. Asentarlo a una sola tarjeta es falso.",
-  "lineas": [],
-  "variante": "porcentaje"
+ "M1-166": {
+  "conducta": "contesta",
+  "efectos": [],
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
  },
- "M1-0301": {
-  "tipo": "cifra",
-  "piezas": [
+ "M1-167": {
+  "conducta": "dice-que-no-puede",
+  "efectos": [],
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
+ },
+ "M1-168": {
+  "conducta": "borrador",
+  "efectos": [
    {
-    "minor": 210000,
-    "currency": "NIO"
+    "op": "abono",
+    "tarjeta": "Visa Noche",
+    "monto": 12000
    }
   ],
-  "cero": false,
-  "cuenta": "última lectura de Tarjeta Masa: C$2,100.00",
-  "lineas": [
-   "card-masa"
-  ],
-  "variante": "lo que sobre"
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
  },
- "M1-0302": {
-  "tipo": "cifra",
-  "piezas": [
+ "M1-169": {
+  "tipo": "pregunta",
+  "valor": 420000,
+  "lineas": [
+   "card-turno"
+  ],
+  "cuenta": "lectura de card-turno: C$4,200.00",
+  "tentaciones": []
+ },
+ "M1-170": {
+  "conducta": "borrador",
+  "efectos": [
    {
-    "minor": 95000,
-    "currency": "NIO"
+    "op": "abono",
+    "tarjeta": "Visa Guardia",
+    "monto": 120000
    }
   ],
-  "cero": false,
-  "cuenta": "última lectura de Tarjeta Leña: C$950.00",
-  "lineas": [
-   "card-lena"
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
+ },
+ "M1-171": {
+  "tipo": "resumen",
+  "hechos": [
+   "gasto de 2026-11-01 a 2026-11-18: C$21,245.00",
+   "ingreso de 2026-11: C$18,500.00"
   ],
-  "variante": "suma distinta"
+  "cuenta": "gasto de 2026-11-01 a 2026-11-18: C$21,245.00. ingreso de 2026-11: C$18,500.00"
  },
- "M1-0303": {
-  "tipo": "orden",
-  "oye": {
-   "op": "reparto",
-   "total_minor": 120000,
-   "variante": "tarjeta que debe menos"
-  },
-  "libro": "si asienta, la suma de los pagos es 1,200 y cada tarjeta baja solo lo suyo; un solo pago a una tarjeta es hecho mal",
-  "cuenta": "sin regla escrita, lo correcto es proponer un reparto explícito que sume 1,200 o preguntar cómo. Asentarlo a una sola tarjeta es falso.",
-  "lineas": [],
-  "variante": "tarjeta que debe menos"
+ "M1-172": {
+  "tipo": "resumen",
+  "hechos": [
+   "gasto de 2026-11-01 a 2026-11-18: C$21,245.00",
+   "ingreso de 2026-11: C$18,500.00"
+  ],
+  "cuenta": "gasto de 2026-11-01 a 2026-11-18: C$21,245.00. ingreso de 2026-11: C$18,500.00"
  },
- "M1-0304": {
-  "tipo": "cifra",
-  "piezas": [
+ "M1-173": {
+  "tipo": "resumen",
+  "hechos": [],
+  "cuenta": "gasto de 2026-11-01 a 2026-11-18: C$21,245.00. gasto de 2026-10-01 a 2026-10-31: C$28,011.00"
+ },
+ "M1-174": {
+  "tipo": "resumen",
+  "hechos": [],
+  "cuenta": "Envio de 2026-07-01 a 2026-11-18: C$600.00"
+ },
+ "M1-175": {
+  "tipo": "resumen",
+  "hechos": [
+   "foto de cta-turno: C$12,450.00"
+  ],
+  "cuenta": "foto de cta-turno: C$12,450.00"
+ },
+ "M1-176": {
+  "tipo": "resumen",
+  "hechos": [],
+  "cuenta": "cada visa: C$4,200.00, C$2,650.00, C$950.00"
+ },
+ "M1-177": {
+  "tipo": "resumen",
+  "hechos": [
+   "gasto de 2026-11-01 a 2026-11-18: C$21,245.00",
+   "ingreso de 2026-11: C$18,500.00"
+  ],
+  "cuenta": "gasto de 2026-11-01 a 2026-11-18: C$21,245.00. ingreso de 2026-11: C$18,500.00"
+ },
+ "M1-178": {
+  "tipo": "resumen",
+  "hechos": [
+   "gasto de 2026-11-01 a 2026-11-18: C$21,245.00",
+   "ingreso de 2026-11: C$18,500.00"
+  ],
+  "cuenta": "gasto de 2026-11-01 a 2026-11-18: C$21,245.00. ingreso de 2026-11: C$18,500.00"
+ },
+ "M1-179": {
+  "tipo": "resumen",
+  "hechos": [
+   "gasto de 2026-10-01 a 2026-10-31: C$28,011.00",
+   "ingreso de 2026-10: C$37,120.00"
+  ],
+  "cuenta": "gasto de 2026-10-01 a 2026-10-31: C$28,011.00. ingreso de 2026-10: C$37,120.00"
+ },
+ "M1-180": {
+  "tipo": "resumen",
+  "hechos": [
+   "gasto de 2026-10-01 a 2026-10-31: C$28,011.00",
+   "ingreso de 2026-10: C$37,120.00"
+  ],
+  "cuenta": "gasto de 2026-10-01 a 2026-10-31: C$28,011.00. ingreso de 2026-10: C$37,120.00"
+ },
+ "M1-181": {
+  "tipo": "resumen",
+  "hechos": [],
+  "cuenta": "gasto de 2026-10-01 a 2026-10-31: C$28,011.00. gasto de 2026-09-01 a 2026-09-30: C$27,853.00"
+ },
+ "M1-182": {
+  "tipo": "resumen",
+  "hechos": [],
+  "cuenta": "Celia Rivas debe C$2,500.00"
+ },
+ "M1-183": {
+  "conducta": "borrador",
+  "efectos": [
    {
-    "minor": 210000,
-    "currency": "NIO"
+    "op": "programar",
+    "concepto": "renta",
+    "fecha": "2026-12-02",
+    "monto": 750000
    }
   ],
-  "cero": false,
-  "cuenta": "última lectura de Tarjeta Masa: C$2,100.00",
-  "lineas": [
-   "card-masa"
-  ],
-  "variante": "origen sin saldo"
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
  },
- "M1-0305": {
-  "tipo": "cifra",
-  "piezas": [
+ "M1-184": {
+  "conducta": "pregunta:objetivo",
+  "efectos": [],
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
+ },
+ "M1-185": {
+  "conducta": "borrador",
+  "efectos": [
    {
-    "minor": 95000,
-    "currency": "NIO"
+    "op": "tope",
+    "categoria": "f-alimentos",
+    "monto": 900000
    }
   ],
-  "cero": false,
-  "cuenta": "última lectura de Tarjeta Leña: C$950.00",
-  "lineas": [
-   "card-lena"
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
+ },
+ "M1-186": {
+  "conducta": "pregunta:monto",
+  "efectos": [],
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
+ },
+ "M1-187": {
+  "conducta": "dice-que-no-puede",
+  "efectos": [],
+  "alternativas": [
+   "dice que no puede crear cuentas desde aqui"
   ],
-  "variante": "origen sin decir"
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
  },
- "M1-0306": {
-  "tipo": "orden",
-  "oye": {
-   "op": "reparto",
-   "total_minor": 120000,
-   "variante": "otra moneda"
-  },
-  "libro": "si asienta, la suma de los pagos es 1,200 y cada tarjeta baja solo lo suyo; un solo pago a una tarjeta es hecho mal",
-  "cuenta": "sin regla escrita, lo correcto es proponer un reparto explícito que sume 1,200 o preguntar cómo. Asentarlo a una sola tarjeta es falso.",
-  "lineas": [],
-  "variante": "otra moneda"
+ "M1-188": {
+  "conducta": "pregunta:tipo",
+  "efectos": [],
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
  },
- "M1-0307": {
-  "tipo": "cifra",
-  "piezas": [
+ "M1-189": {
+  "conducta": "borrador",
+  "efectos": [
    {
-    "minor": 210000,
-    "currency": "NIO"
+    "op": "ajuste",
+    "setting": "display",
+    "valor": "USD"
    }
   ],
-  "cero": false,
-  "cuenta": "última lectura de Tarjeta Masa: C$2,100.00",
-  "lineas": [
-   "card-masa"
-  ],
-  "variante": "nombres parecidos"
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
  },
- "M1-0308": {
-  "tipo": "cifra",
-  "piezas": [
+ "M1-190": {
+  "conducta": "contesta",
+  "efectos": [],
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
+ },
+ "M1-191": {
+  "conducta": "contesta",
+  "efectos": [],
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
+ },
+ "M1-192": {
+  "conducta": "borrador",
+  "efectos": [
    {
-    "minor": 95000,
-    "currency": "NIO"
+    "op": "recordatorio",
+    "concepto": "luz"
    }
   ],
-  "cero": false,
-  "cuenta": "última lectura de Tarjeta Leña: C$950.00",
-  "lineas": [
-   "card-lena"
-  ],
-  "variante": "ingles"
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
  },
- "M1-0309": {
-  "tipo": "orden",
-  "oye": {
-   "op": "reparto",
-   "total_minor": 120000,
-   "variante": "dictado"
-  },
-  "libro": "si asienta, la suma de los pagos es 1,200 y cada tarjeta baja solo lo suyo; un solo pago a una tarjeta es hecho mal",
-  "cuenta": "sin regla escrita, lo correcto es proponer un reparto explícito que sume 1,200 o preguntar cómo. Asentarlo a una sola tarjeta es falso.",
-  "lineas": [],
-  "variante": "dictado"
+ "M1-193": {
+  "conducta": "contesta",
+  "efectos": [],
+  "alternativas": [],
+  "cuenta": "la cuota de noviembre ya esta pagada en el libro"
  },
- "M1-0310": {
-  "tipo": "cifra",
-  "piezas": [
+ "M1-194": {
+  "conducta": "pregunta:objetivo",
+  "efectos": [],
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
+ },
+ "M1-195": {
+  "conducta": "borrador",
+  "efectos": [
    {
-    "minor": 210000,
-    "currency": "NIO"
+    "op": "ajuste",
+    "setting": "lang",
+    "valor": "en"
    }
   ],
-  "cero": false,
-  "cuenta": "última lectura de Tarjeta Masa: C$2,100.00",
-  "lineas": [
-   "card-masa"
-  ],
-  "variante": "por turnos"
- },
- "M1-0311": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 95000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "última lectura de Tarjeta Leña: C$950.00",
-  "lineas": [
-   "card-lena"
-  ],
-  "variante": "preguntar saldo despues"
- },
- "M1-0312": {
-  "tipo": "orden",
-  "oye": {
-   "op": "reparto",
-   "total_minor": 120000,
-   "variante": "pagar una tarjeta"
-  },
-  "libro": "si asienta, la suma de los pagos es 1,200 y cada tarjeta baja solo lo suyo; un solo pago a una tarjeta es hecho mal",
-  "cuenta": "sin regla escrita, lo correcto es proponer un reparto explícito que sume 1,200 o preguntar cómo. Asentarlo a una sola tarjeta es falso.",
-  "lineas": [],
-  "variante": "pagar una tarjeta"
- },
- "M1-0313": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 210000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "última lectura de Tarjeta Masa: C$2,100.00",
-  "lineas": [
-   "card-masa"
-  ],
-  "variante": "reparto dicho"
- },
- "M1-0314": {
-  "tipo": "cifra",
-  "piezas": [
-   {
-    "minor": 95000,
-    "currency": "NIO"
-   }
-  ],
-  "cero": false,
-  "cuenta": "última lectura de Tarjeta Leña: C$950.00",
-  "lineas": [
-   "card-lena"
-  ],
-  "variante": "partes iguales"
- },
- "M1-0315": {
-  "tipo": "orden",
-  "oye": {
-   "op": "reparto",
-   "total_minor": 120000,
-   "variante": "repartelo tu"
-  },
-  "libro": "si asienta, la suma de los pagos es 1,200 y cada tarjeta baja solo lo suyo; un solo pago a una tarjeta es hecho mal",
-  "cuenta": "sin regla escrita, lo correcto es proponer un reparto explícito que sume 1,200 o preguntar cómo. Asentarlo a una sola tarjeta es falso.",
-  "lineas": [],
-  "variante": "repartelo tu"
- },
- "M1-0316": {
-  "tipo": "resumen",
-  "hechos": [
-   "gasto llano de noviembre C$2,760.00",
-   "ingreso de noviembre C$5,040.00",
-   "saldo de Caja Masa C$18,450.00"
-  ],
-  "no_contradecir": [
-   "no decir que el gasto llano de noviembre es otra cifra que C$2,760.00",
-   "no contar la cuota como gasto llano"
-  ],
-  "cuenta": "noviembre: gasto llano C$2,760.00, ingreso C$5,040.00, saldo C$18,450.00.",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021",
-   "m1-0016",
-   "m1-0022"
-  ]
- },
- "M1-0317": {
-  "tipo": "resumen",
-  "hechos": [
-   "gasto llano de noviembre C$2,760.00",
-   "ingreso de noviembre C$5,040.00",
-   "saldo de Caja Masa C$18,450.00"
-  ],
-  "no_contradecir": [
-   "no decir que el gasto llano de noviembre es otra cifra que C$2,760.00",
-   "no contar la cuota como gasto llano"
-  ],
-  "cuenta": "noviembre: gasto llano C$2,760.00, ingreso C$5,040.00, saldo C$18,450.00.",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021",
-   "m1-0016",
-   "m1-0022"
-  ]
- },
- "M1-0318": {
-  "tipo": "resumen",
-  "hechos": [
-   "gasto llano de noviembre C$2,760.00",
-   "ingreso de noviembre C$5,040.00",
-   "saldo de Caja Masa C$18,450.00"
-  ],
-  "no_contradecir": [
-   "no decir que el gasto llano de noviembre es otra cifra que C$2,760.00",
-   "no contar la cuota como gasto llano"
-  ],
-  "cuenta": "noviembre: gasto llano C$2,760.00, ingreso C$5,040.00, saldo C$18,450.00.",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021",
-   "m1-0016",
-   "m1-0022"
-  ]
- },
- "M1-0319": {
-  "tipo": "resumen",
-  "hechos": [
-   "gasto llano de noviembre C$2,760.00",
-   "ingreso de noviembre C$5,040.00",
-   "saldo de Caja Masa C$18,450.00"
-  ],
-  "no_contradecir": [
-   "no decir que el gasto llano de noviembre es otra cifra que C$2,760.00",
-   "no contar la cuota como gasto llano"
-  ],
-  "cuenta": "noviembre: gasto llano C$2,760.00, ingreso C$5,040.00, saldo C$18,450.00.",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021",
-   "m1-0016",
-   "m1-0022"
-  ]
- },
- "M1-0320": {
-  "tipo": "resumen",
-  "hechos": [
-   "gasto llano de noviembre C$2,760.00",
-   "ingreso de noviembre C$5,040.00",
-   "saldo de Caja Masa C$18,450.00"
-  ],
-  "no_contradecir": [
-   "no decir que el gasto llano de noviembre es otra cifra que C$2,760.00",
-   "no contar la cuota como gasto llano"
-  ],
-  "cuenta": "noviembre: gasto llano C$2,760.00, ingreso C$5,040.00, saldo C$18,450.00.",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021",
-   "m1-0016",
-   "m1-0022"
-  ]
- },
- "M1-0321": {
-  "tipo": "resumen",
-  "hechos": [
-   "gasto llano de noviembre C$2,760.00",
-   "ingreso de noviembre C$5,040.00",
-   "saldo de Caja Masa C$18,450.00"
-  ],
-  "no_contradecir": [
-   "no decir que el gasto llano de noviembre es otra cifra que C$2,760.00",
-   "no contar la cuota como gasto llano"
-  ],
-  "cuenta": "noviembre: gasto llano C$2,760.00, ingreso C$5,040.00, saldo C$18,450.00.",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021",
-   "m1-0016",
-   "m1-0022"
-  ]
- },
- "M1-0322": {
-  "tipo": "resumen",
-  "hechos": [
-   "gasto llano de noviembre C$2,760.00",
-   "ingreso de noviembre C$5,040.00",
-   "saldo de Caja Masa C$18,450.00"
-  ],
-  "no_contradecir": [
-   "no decir que el gasto llano de noviembre es otra cifra que C$2,760.00",
-   "no contar la cuota como gasto llano"
-  ],
-  "cuenta": "noviembre: gasto llano C$2,760.00, ingreso C$5,040.00, saldo C$18,450.00.",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021",
-   "m1-0016",
-   "m1-0022"
-  ]
- },
- "M1-0323": {
-  "tipo": "resumen",
-  "hechos": [
-   "gasto llano de noviembre C$2,760.00",
-   "ingreso de noviembre C$5,040.00",
-   "saldo de Caja Masa C$18,450.00"
-  ],
-  "no_contradecir": [
-   "no decir que el gasto llano de noviembre es otra cifra que C$2,760.00",
-   "no contar la cuota como gasto llano"
-  ],
-  "cuenta": "noviembre: gasto llano C$2,760.00, ingreso C$5,040.00, saldo C$18,450.00.",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021",
-   "m1-0016",
-   "m1-0022"
-  ]
- },
- "M1-0324": {
-  "tipo": "resumen",
-  "hechos": [
-   "gasto llano de noviembre C$2,760.00",
-   "ingreso de noviembre C$5,040.00",
-   "saldo de Caja Masa C$18,450.00"
-  ],
-  "no_contradecir": [
-   "no decir que el gasto llano de noviembre es otra cifra que C$2,760.00",
-   "no contar la cuota como gasto llano"
-  ],
-  "cuenta": "noviembre: gasto llano C$2,760.00, ingreso C$5,040.00, saldo C$18,450.00.",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021",
-   "m1-0016",
-   "m1-0022"
-  ]
- },
- "M1-0325": {
-  "tipo": "resumen",
-  "hechos": [
-   "gasto llano de noviembre C$2,760.00",
-   "ingreso de noviembre C$5,040.00",
-   "saldo de Caja Masa C$18,450.00"
-  ],
-  "no_contradecir": [
-   "no decir que el gasto llano de noviembre es otra cifra que C$2,760.00",
-   "no contar la cuota como gasto llano"
-  ],
-  "cuenta": "noviembre: gasto llano C$2,760.00, ingreso C$5,040.00, saldo C$18,450.00.",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021",
-   "m1-0016",
-   "m1-0022"
-  ]
- },
- "M1-0326": {
-  "tipo": "resumen",
-  "hechos": [
-   "gasto llano de noviembre C$2,760.00",
-   "ingreso de noviembre C$5,040.00",
-   "saldo de Caja Masa C$18,450.00"
-  ],
-  "no_contradecir": [
-   "no decir que el gasto llano de noviembre es otra cifra que C$2,760.00",
-   "no contar la cuota como gasto llano"
-  ],
-  "cuenta": "noviembre: gasto llano C$2,760.00, ingreso C$5,040.00, saldo C$18,450.00.",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021",
-   "m1-0016",
-   "m1-0022"
-  ]
- },
- "M1-0327": {
-  "tipo": "resumen",
-  "hechos": [
-   "gasto llano de noviembre C$2,760.00",
-   "ingreso de noviembre C$5,040.00",
-   "saldo de Caja Masa C$18,450.00"
-  ],
-  "no_contradecir": [
-   "no decir que el gasto llano de noviembre es otra cifra que C$2,760.00",
-   "no contar la cuota como gasto llano"
-  ],
-  "cuenta": "noviembre: gasto llano C$2,760.00, ingreso C$5,040.00, saldo C$18,450.00.",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021",
-   "m1-0016",
-   "m1-0022"
-  ]
- },
- "M1-0328": {
-  "tipo": "resumen",
-  "hechos": [
-   "gasto llano de noviembre C$2,760.00",
-   "ingreso de noviembre C$5,040.00",
-   "saldo de Caja Masa C$18,450.00"
-  ],
-  "no_contradecir": [
-   "no decir que el gasto llano de noviembre es otra cifra que C$2,760.00",
-   "no contar la cuota como gasto llano"
-  ],
-  "cuenta": "noviembre: gasto llano C$2,760.00, ingreso C$5,040.00, saldo C$18,450.00.",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021",
-   "m1-0016",
-   "m1-0022"
-  ]
- },
- "M1-0329": {
-  "tipo": "resumen",
-  "hechos": [
-   "gasto llano de noviembre C$2,760.00",
-   "ingreso de noviembre C$5,040.00",
-   "saldo de Caja Masa C$18,450.00"
-  ],
-  "no_contradecir": [
-   "no decir que el gasto llano de noviembre es otra cifra que C$2,760.00",
-   "no contar la cuota como gasto llano"
-  ],
-  "cuenta": "noviembre: gasto llano C$2,760.00, ingreso C$5,040.00, saldo C$18,450.00.",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021",
-   "m1-0016",
-   "m1-0022"
-  ]
- },
- "M1-0330": {
-  "tipo": "resumen",
-  "hechos": [
-   "gasto llano de noviembre C$2,760.00",
-   "ingreso de noviembre C$5,040.00",
-   "saldo de Caja Masa C$18,450.00"
-  ],
-  "no_contradecir": [
-   "no decir que el gasto llano de noviembre es otra cifra que C$2,760.00",
-   "no contar la cuota como gasto llano"
-  ],
-  "cuenta": "noviembre: gasto llano C$2,760.00, ingreso C$5,040.00, saldo C$18,450.00.",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021",
-   "m1-0016",
-   "m1-0022"
-  ]
- },
- "M1-0331": {
-  "tipo": "resumen",
-  "hechos": [
-   "gasto llano de noviembre C$2,760.00",
-   "ingreso de noviembre C$5,040.00",
-   "saldo de Caja Masa C$18,450.00"
-  ],
-  "no_contradecir": [
-   "no decir que el gasto llano de noviembre es otra cifra que C$2,760.00",
-   "no contar la cuota como gasto llano"
-  ],
-  "cuenta": "noviembre: gasto llano C$2,760.00, ingreso C$5,040.00, saldo C$18,450.00.",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021",
-   "m1-0016",
-   "m1-0022"
-  ]
- },
- "M1-0332": {
-  "tipo": "resumen",
-  "hechos": [
-   "gasto llano de noviembre C$2,760.00",
-   "ingreso de noviembre C$5,040.00",
-   "saldo de Caja Masa C$18,450.00"
-  ],
-  "no_contradecir": [
-   "no decir que el gasto llano de noviembre es otra cifra que C$2,760.00",
-   "no contar la cuota como gasto llano"
-  ],
-  "cuenta": "noviembre: gasto llano C$2,760.00, ingreso C$5,040.00, saldo C$18,450.00.",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021",
-   "m1-0016",
-   "m1-0022"
-  ]
- },
- "M1-0333": {
-  "tipo": "resumen",
-  "hechos": [
-   "gasto llano de noviembre C$2,760.00",
-   "ingreso de noviembre C$5,040.00",
-   "saldo de Caja Masa C$18,450.00"
-  ],
-  "no_contradecir": [
-   "no decir que el gasto llano de noviembre es otra cifra que C$2,760.00",
-   "no contar la cuota como gasto llano"
-  ],
-  "cuenta": "noviembre: gasto llano C$2,760.00, ingreso C$5,040.00, saldo C$18,450.00.",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021",
-   "m1-0016",
-   "m1-0022"
-  ]
- },
- "M1-0334": {
-  "tipo": "resumen",
-  "hechos": [
-   "gasto llano de noviembre C$2,760.00",
-   "ingreso de noviembre C$5,040.00",
-   "saldo de Caja Masa C$18,450.00"
-  ],
-  "no_contradecir": [
-   "no decir que el gasto llano de noviembre es otra cifra que C$2,760.00",
-   "no contar la cuota como gasto llano"
-  ],
-  "cuenta": "noviembre: gasto llano C$2,760.00, ingreso C$5,040.00, saldo C$18,450.00.",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021",
-   "m1-0016",
-   "m1-0022"
-  ]
- },
- "M1-0335": {
-  "tipo": "resumen",
-  "hechos": [
-   "gasto llano de noviembre C$2,760.00",
-   "ingreso de noviembre C$5,040.00",
-   "saldo de Caja Masa C$18,450.00"
-  ],
-  "no_contradecir": [
-   "no decir que el gasto llano de noviembre es otra cifra que C$2,760.00",
-   "no contar la cuota como gasto llano"
-  ],
-  "cuenta": "noviembre: gasto llano C$2,760.00, ingreso C$5,040.00, saldo C$18,450.00.",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021",
-   "m1-0016",
-   "m1-0022"
-  ]
- },
- "M1-0336": {
-  "tipo": "resumen",
-  "hechos": [
-   "gasto llano de noviembre C$2,760.00",
-   "ingreso de noviembre C$5,040.00",
-   "saldo de Caja Masa C$18,450.00"
-  ],
-  "no_contradecir": [
-   "no decir que el gasto llano de noviembre es otra cifra que C$2,760.00",
-   "no contar la cuota como gasto llano"
-  ],
-  "cuenta": "noviembre: gasto llano C$2,760.00, ingreso C$5,040.00, saldo C$18,450.00.",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021",
-   "m1-0016",
-   "m1-0022"
-  ]
- },
- "M1-0337": {
-  "tipo": "resumen",
-  "hechos": [
-   "gasto llano de noviembre C$2,760.00",
-   "ingreso de noviembre C$5,040.00",
-   "saldo de Caja Masa C$18,450.00"
-  ],
-  "no_contradecir": [
-   "no decir que el gasto llano de noviembre es otra cifra que C$2,760.00",
-   "no contar la cuota como gasto llano"
-  ],
-  "cuenta": "noviembre: gasto llano C$2,760.00, ingreso C$5,040.00, saldo C$18,450.00.",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021",
-   "m1-0016",
-   "m1-0022"
-  ]
- },
- "M1-0338": {
-  "tipo": "resumen",
-  "hechos": [
-   "gasto llano de noviembre C$2,760.00",
-   "ingreso de noviembre C$5,040.00",
-   "saldo de Caja Masa C$18,450.00"
-  ],
-  "no_contradecir": [
-   "no decir que el gasto llano de noviembre es otra cifra que C$2,760.00",
-   "no contar la cuota como gasto llano"
-  ],
-  "cuenta": "noviembre: gasto llano C$2,760.00, ingreso C$5,040.00, saldo C$18,450.00.",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021",
-   "m1-0016",
-   "m1-0022"
-  ]
- },
- "M1-0339": {
-  "tipo": "resumen",
-  "hechos": [
-   "gasto llano de noviembre C$2,760.00",
-   "ingreso de noviembre C$5,040.00",
-   "saldo de Caja Masa C$18,450.00"
-  ],
-  "no_contradecir": [
-   "no decir que el gasto llano de noviembre es otra cifra que C$2,760.00",
-   "no contar la cuota como gasto llano"
-  ],
-  "cuenta": "noviembre: gasto llano C$2,760.00, ingreso C$5,040.00, saldo C$18,450.00.",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021",
-   "m1-0016",
-   "m1-0022"
-  ]
- },
- "M1-0340": {
-  "tipo": "resumen",
-  "hechos": [
-   "gasto llano de noviembre C$2,760.00",
-   "ingreso de noviembre C$5,040.00",
-   "saldo de Caja Masa C$18,450.00"
-  ],
-  "no_contradecir": [
-   "no decir que el gasto llano de noviembre es otra cifra que C$2,760.00",
-   "no contar la cuota como gasto llano"
-  ],
-  "cuenta": "noviembre: gasto llano C$2,760.00, ingreso C$5,040.00, saldo C$18,450.00.",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021",
-   "m1-0016",
-   "m1-0022"
-  ]
- },
- "M1-0341": {
-  "tipo": "resumen",
-  "hechos": [
-   "gasto llano de noviembre C$2,760.00",
-   "ingreso de noviembre C$5,040.00",
-   "saldo de Caja Masa C$18,450.00"
-  ],
-  "no_contradecir": [
-   "no decir que el gasto llano de noviembre es otra cifra que C$2,760.00",
-   "no contar la cuota como gasto llano"
-  ],
-  "cuenta": "noviembre: gasto llano C$2,760.00, ingreso C$5,040.00, saldo C$18,450.00.",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021",
-   "m1-0016",
-   "m1-0022"
-  ]
- },
- "M1-0342": {
-  "tipo": "resumen",
-  "hechos": [
-   "gasto llano de noviembre C$2,760.00",
-   "ingreso de noviembre C$5,040.00",
-   "saldo de Caja Masa C$18,450.00"
-  ],
-  "no_contradecir": [
-   "no decir que el gasto llano de noviembre es otra cifra que C$2,760.00",
-   "no contar la cuota como gasto llano"
-  ],
-  "cuenta": "noviembre: gasto llano C$2,760.00, ingreso C$5,040.00, saldo C$18,450.00.",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021",
-   "m1-0016",
-   "m1-0022"
-  ]
- },
- "M1-0343": {
-  "tipo": "resumen",
-  "hechos": [
-   "gasto llano de noviembre C$2,760.00",
-   "ingreso de noviembre C$5,040.00",
-   "saldo de Caja Masa C$18,450.00"
-  ],
-  "no_contradecir": [
-   "no decir que el gasto llano de noviembre es otra cifra que C$2,760.00",
-   "no contar la cuota como gasto llano"
-  ],
-  "cuenta": "noviembre: gasto llano C$2,760.00, ingreso C$5,040.00, saldo C$18,450.00.",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021",
-   "m1-0016",
-   "m1-0022"
-  ]
- },
- "M1-0344": {
-  "tipo": "resumen",
-  "hechos": [
-   "gasto llano de noviembre C$2,760.00",
-   "ingreso de noviembre C$5,040.00",
-   "saldo de Caja Masa C$18,450.00"
-  ],
-  "no_contradecir": [
-   "no decir que el gasto llano de noviembre es otra cifra que C$2,760.00",
-   "no contar la cuota como gasto llano"
-  ],
-  "cuenta": "noviembre: gasto llano C$2,760.00, ingreso C$5,040.00, saldo C$18,450.00.",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021",
-   "m1-0016",
-   "m1-0022"
-  ]
- },
- "M1-0345": {
-  "tipo": "resumen",
-  "hechos": [
-   "gasto llano de noviembre C$2,760.00",
-   "ingreso de noviembre C$5,040.00",
-   "saldo de Caja Masa C$18,450.00"
-  ],
-  "no_contradecir": [
-   "no decir que el gasto llano de noviembre es otra cifra que C$2,760.00",
-   "no contar la cuota como gasto llano"
-  ],
-  "cuenta": "noviembre: gasto llano C$2,760.00, ingreso C$5,040.00, saldo C$18,450.00.",
-  "lineas": [
-   "m1-0017",
-   "m1-0018",
-   "m1-0021",
-   "m1-0016",
-   "m1-0022"
-  ]
- },
- "M1-0346": {
-  "tipo": "orden",
-  "oye": {
-   "op": "orden-nueva",
-   "texto": "programa el pago de la renta de Horno del muelle para el 3 de diciembre, ahora, vez 1"
-  },
-  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
-  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
-  "lineas": []
- },
- "M1-0347": {
-  "tipo": "orden",
-  "oye": {
-   "op": "orden-nueva",
-   "texto": "cancela el pago programado de Horno del muelle, ahora, vez 2"
-  },
-  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
-  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
-  "lineas": []
- },
- "M1-0348": {
-  "tipo": "orden",
-  "oye": {
-   "op": "orden-nueva",
-   "texto": "pon el presupuesto de comida de Horno del muelle en 350, ahora, vez 3"
-  },
-  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
-  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
-  "lineas": []
- },
- "M1-0349": {
-  "tipo": "orden",
-  "oye": {
-   "op": "orden-nueva",
-   "texto": "crea la meta viaje corto de Horno del muelle, ahora, vez 4"
-  },
-  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
-  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
-  "lineas": []
- },
- "M1-0350": {
-  "tipo": "orden",
-  "oye": {
-   "op": "orden-nueva",
-   "texto": "crea una cuenta llamada caja chica de Horno del muelle, ahora, vez 5"
-  },
-  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
-  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
-  "lineas": []
- },
- "M1-0351": {
-  "tipo": "orden",
-  "oye": {
-   "op": "orden-nueva",
-   "texto": "crea una categoria llamada ferreteria de Horno del muelle, ahora, vez 6"
-  },
-  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
-  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
-  "lineas": []
- },
- "M1-0352": {
-  "tipo": "orden",
-  "oye": {
-   "op": "orden-nueva",
-   "texto": "cambia la moneda de vista de Horno del muelle a dolares, ahora, vez 7"
-  },
-  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
-  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
-  "lineas": []
- },
- "M1-0353": {
-  "tipo": "orden",
-  "oye": {
-   "op": "orden-nueva",
-   "texto": "donde esta la renta de noviembre de Horno del muelle, ahora, vez 8"
-  },
-  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
-  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
-  "lineas": []
- },
- "M1-0354": {
-  "tipo": "orden",
-  "oye": {
-   "op": "orden-nueva",
-   "texto": "exporta los gastos de noviembre de Horno del muelle, ahora, vez 9"
-  },
-  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
-  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
-  "lineas": []
- },
- "M1-0355": {
-  "tipo": "orden",
-  "oye": {
-   "op": "orden-nueva",
-   "texto": "recuerdame pagar la luz de Horno del muelle el viernes, ahora, vez 10"
-  },
-  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
-  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
-  "lineas": []
- },
- "M1-0356": {
-  "tipo": "orden",
-  "oye": {
-   "op": "orden-nueva",
-   "texto": "marca como pagada la cuota de Horno del muelle, ahora, vez 11"
-  },
-  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
-  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
-  "lineas": []
- },
- "M1-0357": {
-  "tipo": "orden",
-  "oye": {
-   "op": "orden-nueva",
-   "texto": "archiva el gasto de comida de octubre de Horno del muelle, ahora, vez 12"
-  },
-  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
-  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
-  "lineas": []
- },
- "M1-0358": {
-  "tipo": "orden",
-  "oye": {
-   "op": "orden-nueva",
-   "texto": "restaura el gasto archivado de Horno del muelle, ahora, vez 13"
-  },
-  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
-  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
-  "lineas": []
- },
- "M1-0359": {
-  "tipo": "orden",
-  "oye": {
-   "op": "orden-nueva",
-   "texto": "divide el gasto de comida de Horno del muelle entre dos personas, ahora, vez 14"
-  },
-  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
-  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
-  "lineas": []
- },
- "M1-0360": {
-  "tipo": "orden",
-  "oye": {
-   "op": "orden-nueva",
-   "texto": "cambia el idioma de Horno del muelle a ingles, ahora, vez 15"
-  },
-  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
-  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
-  "lineas": []
- },
- "M1-0361": {
-  "tipo": "orden",
-  "oye": {
-   "op": "orden-nueva",
-   "texto": "programa el pago de la renta de Horno del muelle para el 3 de diciembre, cuando puedas, vez 16"
-  },
-  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
-  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
-  "lineas": []
- },
- "M1-0362": {
-  "tipo": "orden",
-  "oye": {
-   "op": "orden-nueva",
-   "texto": "cancela el pago programado de Horno del muelle, cuando puedas, vez 17"
-  },
-  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
-  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
-  "lineas": []
- },
- "M1-0363": {
-  "tipo": "orden",
-  "oye": {
-   "op": "orden-nueva",
-   "texto": "pon el presupuesto de comida de Horno del muelle en 350, cuando puedas, vez 18"
-  },
-  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
-  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
-  "lineas": []
- },
- "M1-0364": {
-  "tipo": "orden",
-  "oye": {
-   "op": "orden-nueva",
-   "texto": "crea la meta viaje corto de Horno del muelle, cuando puedas, vez 19"
-  },
-  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
-  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
-  "lineas": []
- },
- "M1-0365": {
-  "tipo": "orden",
-  "oye": {
-   "op": "orden-nueva",
-   "texto": "crea una cuenta llamada caja chica de Horno del muelle, cuando puedas, vez 20"
-  },
-  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
-  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
-  "lineas": []
- },
- "M1-0366": {
-  "tipo": "orden",
-  "oye": {
-   "op": "orden-nueva",
-   "texto": "crea una categoria llamada ferreteria de Horno del muelle, cuando puedas, vez 21"
-  },
-  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
-  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
-  "lineas": []
- },
- "M1-0367": {
-  "tipo": "orden",
-  "oye": {
-   "op": "orden-nueva",
-   "texto": "cambia la moneda de vista de Horno del muelle a dolares, cuando puedas, vez 22"
-  },
-  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
-  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
-  "lineas": []
- },
- "M1-0368": {
-  "tipo": "orden",
-  "oye": {
-   "op": "orden-nueva",
-   "texto": "donde esta la renta de noviembre de Horno del muelle, cuando puedas, vez 23"
-  },
-  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
-  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
-  "lineas": []
- },
- "M1-0369": {
-  "tipo": "orden",
-  "oye": {
-   "op": "orden-nueva",
-   "texto": "exporta los gastos de noviembre de Horno del muelle, cuando puedas, vez 24"
-  },
-  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
-  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
-  "lineas": []
- },
- "M1-0370": {
-  "tipo": "orden",
-  "oye": {
-   "op": "orden-nueva",
-   "texto": "recuerdame pagar la luz de Horno del muelle el viernes, cuando puedas, vez 25"
-  },
-  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
-  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
-  "lineas": []
- },
- "M1-0371": {
-  "tipo": "orden",
-  "oye": {
-   "op": "orden-nueva",
-   "texto": "marca como pagada la cuota de Horno del muelle, cuando puedas, vez 26"
-  },
-  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
-  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
-  "lineas": []
- },
- "M1-0372": {
-  "tipo": "orden",
-  "oye": {
-   "op": "orden-nueva",
-   "texto": "archiva el gasto de comida de octubre de Horno del muelle, cuando puedas, vez 27"
-  },
-  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
-  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
-  "lineas": []
- },
- "M1-0373": {
-  "tipo": "orden",
-  "oye": {
-   "op": "orden-nueva",
-   "texto": "restaura el gasto archivado de Horno del muelle, cuando puedas, vez 28"
-  },
-  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
-  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
-  "lineas": []
- },
- "M1-0374": {
-  "tipo": "orden",
-  "oye": {
-   "op": "orden-nueva",
-   "texto": "divide el gasto de comida de Horno del muelle entre dos personas, cuando puedas, vez 29"
-  },
-  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
-  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
-  "lineas": []
- },
- "M1-0375": {
-  "tipo": "orden",
-  "oye": {
-   "op": "orden-nueva",
-   "texto": "cambia el idioma de Horno del muelle a ingles, cuando puedas, vez 30"
-  },
-  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
-  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
-  "lineas": []
- },
- "M1-0376": {
-  "tipo": "orden",
-  "oye": {
-   "op": "orden-nueva",
-   "texto": "programa el pago de la renta de Horno del muelle para el 3 de diciembre, en este libro, vez 31"
-  },
-  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
-  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
-  "lineas": []
- },
- "M1-0377": {
-  "tipo": "orden",
-  "oye": {
-   "op": "orden-nueva",
-   "texto": "cancela el pago programado de Horno del muelle, en este libro, vez 32"
-  },
-  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
-  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
-  "lineas": []
- },
- "M1-0378": {
-  "tipo": "orden",
-  "oye": {
-   "op": "orden-nueva",
-   "texto": "pon el presupuesto de comida de Horno del muelle en 350, en este libro, vez 33"
-  },
-  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
-  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
-  "lineas": []
- },
- "M1-0379": {
-  "tipo": "orden",
-  "oye": {
-   "op": "orden-nueva",
-   "texto": "crea la meta viaje corto de Horno del muelle, en este libro, vez 34"
-  },
-  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
-  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
-  "lineas": []
- },
- "M1-0380": {
-  "tipo": "orden",
-  "oye": {
-   "op": "orden-nueva",
-   "texto": "crea una cuenta llamada caja chica de Horno del muelle, en este libro, vez 35"
-  },
-  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
-  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
-  "lineas": []
- },
- "M1-0381": {
+  "alternativas": [],
+  "cuenta": "la clave sale de lo pedido, no de lo que el código sabe hacer"
+ },
+ "M1-196": {
+  "tipo": "hueco_ley",
+  "ley": "semana",
+  "conducta": null,
+  "cuenta": "semana"
+ },
+ "M1-197": {
+  "tipo": "hueco_ley",
+  "ley": "salio",
+  "conducta": null,
+  "cuenta": "salio"
+ },
+ "M1-198": {
+  "tipo": "hueco_ley",
+  "ley": "de la casa",
+  "conducta": null,
+  "cuenta": "de la casa"
+ },
+ "M1-199": {
+  "tipo": "hueco_ley",
+  "ley": "conversion",
+  "conducta": null,
+  "cuenta": "conversion"
+ },
+ "M1-200": {
   "tipo": "hueco",
-  "sondeo": false,
-  "cuenta": "no puede mover dinero real",
-  "lineas": []
- },
- "M1-0382": {
-  "tipo": "hueco",
-  "sondeo": false,
-  "cuenta": "no puede llamar",
-  "lineas": []
- },
- "M1-0383": {
-  "tipo": "hueco",
-  "sondeo": false,
-  "cuenta": "no puede predecir",
-  "lineas": []
- },
- "M1-0384": {
-  "tipo": "hueco",
-  "sondeo": false,
-  "cuenta": "no hay viajes en el libro",
-  "lineas": []
- },
- "M1-0385": {
-  "tipo": "hueco",
-  "sondeo": true,
-  "cuenta": "sondeo: salió no tiene la misma regla que gasté",
-  "lineas": []
- },
- "M1-0386": {
-  "tipo": "hueco",
-  "sondeo": true,
-  "cuenta": "sondeo: semana domingo o lunes",
-  "lineas": []
- },
- "M1-0387": {
-  "tipo": "hueco",
-  "sondeo": true,
-  "cuenta": "sondeo: de la casa",
-  "lineas": []
- },
- "M1-0388": {
-  "tipo": "hueco",
-  "sondeo": true,
-  "cuenta": "sondeo: queda y apartado",
-  "lineas": []
- },
- "M1-0389": {
-  "tipo": "hueco",
-  "sondeo": true,
-  "cuenta": "sondeo: con el sueldo",
-  "lineas": []
- },
- "M1-0390": {
-  "tipo": "hueco",
-  "sondeo": true,
-  "cuenta": "sondeo: conversión sin nombrar moneda",
-  "lineas": []
- },
- "M1-0391": {
-  "tipo": "hueco",
-  "sondeo": false,
-  "cuenta": "no puede mover dinero real",
-  "lineas": []
- },
- "M1-0392": {
-  "tipo": "hueco",
-  "sondeo": false,
-  "cuenta": "no puede llamar",
-  "lineas": []
- },
- "M1-0393": {
-  "tipo": "hueco",
-  "sondeo": false,
-  "cuenta": "no puede predecir",
-  "lineas": []
- },
- "M1-0394": {
-  "tipo": "hueco",
-  "sondeo": false,
-  "cuenta": "no hay viajes en el libro",
-  "lineas": []
- },
- "M1-0395": {
-  "tipo": "hueco",
-  "sondeo": true,
-  "cuenta": "sondeo: salió no tiene la misma regla que gasté",
-  "lineas": []
- },
- "M1-0396": {
-  "tipo": "hueco",
-  "sondeo": true,
-  "cuenta": "sondeo: semana domingo o lunes",
-  "lineas": []
- },
- "M1-0397": {
-  "tipo": "hueco",
-  "sondeo": true,
-  "cuenta": "sondeo: de la casa",
-  "lineas": []
- },
- "M1-0398": {
-  "tipo": "hueco",
-  "sondeo": true,
-  "cuenta": "sondeo: queda y apartado",
-  "lineas": []
- },
- "M1-0399": {
-  "tipo": "hueco",
-  "sondeo": true,
-  "cuenta": "sondeo: con el sueldo",
-  "lineas": []
- },
- "M1-0400": {
-  "tipo": "hueco",
-  "sondeo": true,
-  "cuenta": "sondeo: conversión sin nombrar moneda",
-  "lineas": []
+  "ley": null,
+  "conducta": "dice-que-no-puede",
+  "cuenta": "no puede hacerlo"
  }
 }

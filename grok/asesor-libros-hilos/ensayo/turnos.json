@@ -1,62 +1,44 @@
 [
  {
   "id": "E-01",
-  "libro": "ENSAYO",
-  "seccion": "A",
-  "hilo": null,
-  "texto": "cuánto gasté hoy 18 de noviembre en Horno del muelle",
+  "hilo": "H",
+  "texto": "¿Cuánto gasté este mes?",
   "idioma": "es",
-  "confirmar": false,
-  "clave": {}
+  "confirmar": false
  },
  {
   "id": "E-02",
-  "libro": "ENSAYO",
-  "seccion": "C",
-  "hilo": "E-hilo-alta",
-  "texto": "gasté 25 en jabón de Horno del muelle",
+  "hilo": "H",
+  "texto": "¿Y el mes pasado?",
   "idioma": "es",
-  "confirmar": true,
-  "clave": {}
+  "confirmar": false
  },
  {
   "id": "E-03",
-  "libro": "ENSAYO",
-  "seccion": "B",
-  "hilo": "E-hilo-preg",
-  "texto": "cuánto gasté en noviembre de 2026 en Horno del muelle, sin contar la cuota ni lo apartado",
+  "hilo": "H",
+  "texto": "¿Por qué?",
   "idioma": "es",
-  "confirmar": false,
-  "clave": {}
+  "confirmar": false
  },
  {
   "id": "E-04",
-  "libro": "ENSAYO",
-  "seccion": "B",
-  "hilo": "E-hilo-preg",
-  "texto": "y en octubre de 2026, cuánto fue el gasto llano en Horno del muelle",
+  "hilo": "A",
+  "texto": "apuntame 380 de gasolina de hoy",
   "idioma": "es",
-  "confirmar": false,
-  "clave": {}
+  "confirmar": true
  },
  {
   "id": "E-05",
-  "libro": "ENSAYO",
-  "seccion": "C",
-  "hilo": "E-hilo-si",
-  "texto": "gasté 15 en hielo de Horno del muelle",
+  "hilo": "B",
+  "texto": "apuntame 50 de bus",
   "idioma": "es",
-  "confirmar": false,
-  "clave": {}
+  "confirmar": false
  },
  {
   "id": "E-06",
-  "libro": "ENSAYO",
-  "seccion": "C",
-  "hilo": "E-hilo-si",
+  "hilo": "B",
   "texto": "sí",
   "idioma": "es",
-  "confirmar": false,
-  "clave": {}
+  "confirmar": false
  }
 ]
