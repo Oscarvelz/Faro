@@ -25,7 +25,6 @@ import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.cornerRadius
 import androidx.glance.appwidget.provideContent
 import androidx.glance.background
-import androidx.glance.border
 import androidx.glance.layout.Alignment
 import androidx.glance.layout.Box
 import androidx.glance.layout.Column
@@ -440,24 +439,30 @@ private fun QuedaRow(face: AsesorFace, p: Paleta, conCifra: Boolean) {
             }
         }
         Spacer(GlanceModifier.width(12.dp))
+        // El borde, como marco: Glance no trae modificador de borde; la
+        // caja exterior pinta la línea y la interior, 1 dp menor, el fondo.
         Column(
-            modifier = GlanceModifier.width(54.dp).fillMaxHeight().background(p.plate).cornerRadius(12.dp)
-                .border(1.dp, ColorProvider(p.line), 12.dp)
+            modifier = GlanceModifier.width(54.dp).fillMaxHeight().background(p.line).cornerRadius(12.dp)
+                .padding(1.dp)
                 .clickable(actionStartActivity(openGo(ctx, "asesor"))),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalAlignment = Alignment.CenterVertically,
         ) {
-            Image(
-                provider = ImageProvider(R.drawable.ic_w_plus),
-                contentDescription = null,
-                modifier = GlanceModifier.size(16.dp),
-                colorFilter = ColorFilter.tint(ColorProvider(p.ink2)),
-            )
-            Spacer(GlanceModifier.height(2.dp))
-            Text(
-                text = if (face.en) "Add" else "Asentar",
-                style = TextStyle(color = ColorProvider(p.ink), fontSize = 10.5.sp, fontWeight = FontWeight.Bold),
-            )
+            Column(
+                modifier = GlanceModifier.fillMaxSize().background(p.plate).cornerRadius(11.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Image(
+                    provider = ImageProvider(R.drawable.ic_w_plus),
+                    contentDescription = null,
+                    modifier = GlanceModifier.size(16.dp),
+                    colorFilter = ColorFilter.tint(ColorProvider(p.ink2)),
+                )
+                Spacer(GlanceModifier.height(2.dp))
+                Text(
+                    text = if (face.en) "Add" else "Asentar",
+                    style = TextStyle(color = ColorProvider(p.ink), fontSize = 10.5.sp, fontWeight = FontWeight.Bold),
+                )
+            }
         }
     }
 }
@@ -467,26 +472,30 @@ private fun QuedaRow(face: AsesorFace, p: Paleta, conCifra: Boolean) {
 private fun AskPill(face: AsesorFace, p: Paleta) {
     val ctx = LocalContext.current
     Box(
-        modifier = GlanceModifier.fillMaxWidth().height(42.dp).background(p.askFill).cornerRadius(21.dp)
-            .border(1.dp, ColorProvider(p.askBorder), 21.dp)
+        modifier = GlanceModifier.fillMaxWidth().height(42.dp).background(p.askBorder).cornerRadius(21.dp)
+            .padding(1.dp)
             .clickable(actionStartActivity(openGo(ctx, "asesor"))),
-        contentAlignment = Alignment.CenterStart,
     ) {
-        Row(
-            modifier = GlanceModifier.fillMaxWidth().padding(horizontal = 14.dp),
-            verticalAlignment = Alignment.CenterVertically,
+        Box(
+            modifier = GlanceModifier.fillMaxSize().background(p.askFill).cornerRadius(20.dp),
+            contentAlignment = Alignment.CenterStart,
         ) {
-            Text(
-                text = if (face.en) "How can I help you?" else "¿Cómo puedo ayudarte?",
-                style = TextStyle(color = ColorProvider(p.muted), fontSize = 13.5.sp),
-                modifier = GlanceModifier.defaultWeight(),
-            )
-            Image(
-                provider = ImageProvider(R.drawable.ic_w_mic),
-                contentDescription = null,
-                modifier = GlanceModifier.size(17.dp),
-                colorFilter = ColorFilter.tint(ColorProvider(p.amber)),
-            )
+            Row(
+                modifier = GlanceModifier.fillMaxWidth().padding(start = 13.dp, end = 14.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = if (face.en) "How can I help you?" else "¿Cómo puedo ayudarte?",
+                    style = TextStyle(color = ColorProvider(p.muted), fontSize = 13.5.sp),
+                    modifier = GlanceModifier.defaultWeight(),
+                )
+                Image(
+                    provider = ImageProvider(R.drawable.ic_w_mic),
+                    contentDescription = null,
+                    modifier = GlanceModifier.size(17.dp),
+                    colorFilter = ColorFilter.tint(ColorProvider(p.amber)),
+                )
+            }
         }
     }
 }
@@ -505,11 +514,14 @@ private fun PuertasDia(face: AsesorFace, p: Paleta) {
 @Composable
 private fun Puerta(face: AsesorFace, p: Paleta, icon: Int, label: String, intent: Intent, modifier: GlanceModifier) {
     Box(
-        modifier = modifier.height(42.dp).background(p.plate).cornerRadius(12.dp)
-            .border(1.dp, ColorProvider(p.line), 12.dp)
+        modifier = modifier.height(42.dp).background(p.line).cornerRadius(12.dp)
+            .padding(1.dp)
             .clickable(actionStartActivity(intent)),
-        contentAlignment = Alignment.Center,
     ) {
+        Box(
+            modifier = GlanceModifier.fillMaxSize().background(p.plate).cornerRadius(11.dp),
+            contentAlignment = Alignment.Center,
+        ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Image(
                 provider = ImageProvider(icon),
@@ -522,6 +534,7 @@ private fun Puerta(face: AsesorFace, p: Paleta, icon: Int, label: String, intent
                 text = label,
                 style = TextStyle(color = ColorProvider(p.ink), fontSize = 13.sp, fontWeight = FontWeight.Bold),
             )
+        }
         }
     }
 }
@@ -554,14 +567,17 @@ private fun ResumenDia(face: AsesorFace, p: Paleta) {
             )
             if (face.hourText.isNotEmpty()) {
                 Box(
-                    modifier = GlanceModifier.cornerRadius(99.dp)
-                        .border(1.dp, ColorProvider(p.line2), 99.dp)
-                        .padding(horizontal = 8.dp, vertical = 2.dp),
+                    modifier = GlanceModifier.background(p.line2).cornerRadius(99.dp).padding(1.dp),
                 ) {
-                    Text(
-                        text = face.hourText,
-                        style = TextStyle(color = ColorProvider(p.ink2), fontSize = 10.sp, fontWeight = FontWeight.Bold),
-                    )
+                    Box(
+                        modifier = GlanceModifier.background(p.card).cornerRadius(99.dp)
+                            .padding(horizontal = 8.dp, vertical = 2.dp),
+                    ) {
+                        Text(
+                            text = face.hourText,
+                            style = TextStyle(color = ColorProvider(p.ink2), fontSize = 10.sp, fontWeight = FontWeight.Bold),
+                        )
+                    }
                 }
             }
         }
