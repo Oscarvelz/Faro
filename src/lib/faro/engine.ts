@@ -57,7 +57,15 @@ export function isSpendLine(structure: Structure, l: Line): boolean {
 
 export function inView(line: Line, display: Currency, rateE4: number): number {
   // La puerta anti-fuga (descanso.ts): una línea que descansa no cuenta, en ninguna lectura.
-  if (!line.active || line.rest) return 0;
+  /* EL $3 FANTASMA (orden del comandante, 2026-12-24): la
+   * línea archivada tampoco cuenta. Las superficies de
+   * listado honran «archived» desde siempre y las de conteo
+   * no lo leían: un ingreso quitado con esa sola marca
+   * seguía entrando en Estudio, en la Queda y en cada
+   * resumen, sin línea visible que editar. La puerta de
+   * conteo honra las tres marcas por igual, y el libro que
+   * ya trae la marca se cura al leerse. */
+  if (!line.active || line.rest || line.archived) return 0;
   return convertMinor(line.amountMinor, line.currency, display, rateE4);
 }
 

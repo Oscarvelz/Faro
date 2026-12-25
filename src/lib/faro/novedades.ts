@@ -50,6 +50,17 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1065",
+    date: "2026-12-25",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "Lo que quitaste ya no cuenta", en: "What you removed no longer counts" },
+    points: {
+      es: ["Un movimiento que quitaste ya no sigue contando en tus totales ni en el resumen del mes: lo que borraste deja de sumar en todas partes, no solo en la lista."],
+      en: ["A movement you removed no longer keeps counting in your totals or in the month's summary: what you deleted stops adding up everywhere, not just in the list."],
+    },
+  },
+  {
     version: "1.3.1064",
     date: "2026-12-25",
     level: "menor",

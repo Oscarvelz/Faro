@@ -327,7 +327,10 @@ function allLines(c: Ctx): Line[] {
   for (const k of Object.keys(c.state.months).sort()) {
     if (k > c.key) continue;
     for (const l of c.state.months[k]?.lines ?? []) {
-      if (l.active && !l.rest && !l.xfer) out.push(l);
+      // 1.3.1065, la pieza del $3 fantasma del Constructor: una línea
+      // archivada ya no entra en ninguna lectura del libro; la misma
+      // marca entró en engine.ts (inView) y en advisor.ts, en su mano.
+      if (l.active && !l.rest && !l.xfer && !l.archived) out.push(l);
     }
   }
   return out;

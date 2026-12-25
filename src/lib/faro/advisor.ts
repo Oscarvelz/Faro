@@ -181,7 +181,10 @@ function isVaultSub(structure: Structure, subId: string): boolean {
 
 function inView(line: Line, display: Currency, rateE4: number): number {
   // La puerta anti-fuga (descanso.ts): una línea que descansa no cuenta, en ninguna lectura.
-  if (!line.active || line.rest) return 0;
+  /* EL $3 FANTASMA (2026-12-24): esta copia privada de la
+   * puerta honra la misma tercera marca que la del motor —
+   * la archivada no cuenta (ver engine.ts inView). */
+  if (!line.active || line.rest || line.archived) return 0;
   return convertMinor(line.amountMinor, line.currency, display, rateE4);
 }
 
