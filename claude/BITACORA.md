@@ -58,6 +58,7 @@ Y de fondo, recontrastar todo contra la última versión viva: ~~1.3.1070~~, en 
 | Recontraste contra la 1.3.1071 | `recontraste-1071/` | 11,528 filas: 0 distintas | hecho; es la base nueva |
 | Metas, tercera mano | `metas-3/` | 48 frases nuevas por idioma: motor 4 y 8, con la mano 44 y 40, sin falsos suyos; 0 de 48 de fuera | **no se propone**: estropea 2 filas viejas de `contrafactual`; sigue `metas-4/` con ese arreglo |
 | **Metas de ahorro, cuarta mano** | `metas-4/` | 48 frases nuevas por idioma: motor 2 y 10, con la mano delante 46 y 46, sin falsos suyos; 0 de 48 de fuera; 0 viejas estropeadas | **PROPUESTA**, delante de la fila y detrás de remesas; examen algo más fácil que `metas-2/`; 1 pregunta aparcada |
+| **Pagado y bolsillos, delante de `historia`** | `veto-historia/` | 44 por idioma: motor 22 y 18, base 12 y 18, con la pieza 44 y 42, sin falsos; gasto igual fila a fila; 0 de 24 de fuera; 39 viejas, todas bien | **PROPUESTA**; es un pleno, falta un segundo examen |
 
 **Especímenes del motor:** dieciséis más en `especimenes-2/`, contra la 1.3.1070; el peor, la meta de ahorro tomada por cuota. diez defectos con su cuenta en `especimenes-motor/`, uno de ellos dudoso.
 
@@ -77,4 +78,4 @@ Y de fondo, recontrastar todo contra la última versión viva: ~~1.3.1070~~, en 
 **Conjunto:** 17 piezas delante en un orden propuesto, 0 de 2,071 preguntas cambiadas al llegar a su dueña; 14 cruces malos y un agujero de remesas detrás del motor, declarados en `conjunto/LEEME.md`; 3 preguntas aparcadas.
 
 ## La fila
-Remesas, factibilidad y las 18 familias de solo manos están minadas. Las 12 que entraron desde `nada/` tienen examen y manos en `candidatas/`. El segundo examen (`candidatas-2/`) las retiró. Hecho `conjunto2/`. Hecha la mano de `metas/`. La casa publicó la 1.3.1071: es la base nueva. Recontrastada entera: nada cambia. El segundo examen (`metas-2/`) tumbó la mano por meterse donde no era. La mano que decide por el verbo pasó en `metas-4/` y queda propuesta. Sigue el veto delante de `historia`.
+Remesas, factibilidad y las 18 familias de solo manos están minadas. Las 12 que entraron desde `nada/` tienen examen y manos en `candidatas/`. El segundo examen (`candidatas-2/`) las retiró. Hecho `conjunto2/`. Hecha la mano de `metas/`. La casa publicó la 1.3.1071: es la base nueva. Recontrastada entera: nada cambia. El segundo examen (`metas-2/`) tumbó la mano por meterse donde no era. La mano que decide por el verbo pasó en `metas-4/` y queda propuesta. El veto delante de `historia` también pasó (`veto-historia/`). Sigue su segundo examen, y la ley 8 en promedios, rankings y categorías.
