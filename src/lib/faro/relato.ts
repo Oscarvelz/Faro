@@ -1259,8 +1259,18 @@ function prestClause(
    * pregunta quién prestó (la consulta del fallo 6 del frente),
    * sin inventar la persona ni descartar el movimiento. */
   const gotLoan = viV < 0 && (PREST_NOUN.has(vt) || vt === "prestado") && toks.slice(0, vi).some((t) => t === "got" || t === "get" || t === "pedi");
+  /* LA CONTINUACIÓN DE LA ESCRITURA (2026-12-24): los verbos
+   * de TOMAR con el nombre del préstamo («saqué / agarré /
+   * tomé / hice un préstamo de 300») asentaban ME-DEBEN con el
+   * verbo por persona — el lado entero al revés: tomar un
+   * préstamo es deberlo. Con un verbo de tomar antes del
+   * nombre, el lado es debo, el verbo no es la persona, y el
+   * prestamista sale del residuo («en el banco» → «Banco») o
+   * se pregunta (el fallo 6). */
+  const TOMA_PREST = new Set(["saque", "agarre", "tome", "cogi", "hice", "took", "take"]);
+  const tomaLoan = viV < 0 && PREST_NOUN.has(vt) && toks.slice(0, vi).some((t) => TOMA_PREST.has(t));
   const debo = (vi > 0 && toks[vi - 1] === "me") || vt === "borrowed" || ((vt === "lent" || vt === "loaned") && toks[vi + 1] === "me")
-    || (viV < 0 && (toks.slice(0, vi).includes("me") || toks.some((t) => INGRESO.has(t)))) || gotLoan;
+    || (viV < 0 && (toks.slice(0, vi).includes("me") || toks.some((t) => INGRESO.has(t)))) || gotLoan || tomaLoan;
   const spans = amountSpans(toks, dayTok, def, lang);
   const used = new Set<number>();
   spans.forEach((s) => { for (let i = s.start; i < s.end; i++) used.add(i); });
@@ -1275,6 +1285,7 @@ function prestClause(
    * tampoco son la persona: se marcan usados y la persona sale
    * del residuo de verdad («from the bank» → «bank»). */
   if (gotLoan) toks.forEach((t, i) => { if (i < vi && (t === "got" || t === "get" || t === "pedi" || t === "a" || t === "an" || t === "the" || t === "un" || t === "una")) used.add(i); });
+  if (tomaLoan) toks.forEach((t, i) => { if (i < vi && (TOMA_PREST.has(t) || t === "un" || t === "una" || t === "a" || t === "an" || t === "the")) used.add(i); });
   toks.forEach((t, i) => { if (FRAME.has(t) || CUR_WORDS.has(t) || dayTok.has(i)) used.add(i); });
   // La persona: en «yo presté» manda lo que sigue a «a/to»; en
   // «me prestaron» es el sujeto que queda en el residuo.
@@ -1292,6 +1303,14 @@ function prestClause(
     person = toks.filter((t, i) => !used.has(i) && !STOP.has(t) && !PERSON_DROP.has(t)).join(" ");
   }
   person = person.trim();
+  /* LA CONTINUACIÓN DE LA ESCRITURA (el fallo 27): «alguien
+   * del trabajo» no basta como persona — identifica un papel,
+   * no a alguien: se pregunta el nombre. Si la persona asienta
+   * el dictado con ese decir, el libro lo guarda con ese decir
+   * por la vía de la respuesta, como con cualquier pregunta. */
+  if (/^(alguien|someone|una persona)(\s+(del|de|from|at))?\s+(trabajo|mi trabajo|work)$/.test(person)) {
+    return { ask: { kind: "ask", missing: "concepto", question: L(lang, "¿Cómo se llama la persona del trabajo? Sin su nombre no lo asiento.", "What's the name of the person from work? Without a name I won't post it.") } };
+  }
   const personName = person ? person.charAt(0).toUpperCase() + person.slice(1) : "";
   if (!personName) {
     return { ask: { kind: "ask", missing: "concepto", question: debo
@@ -1899,7 +1918,7 @@ const ANOTA_HEAD = new Set(["anota", "anote", "anotame", "anotas", "anotar", "ap
  * misma pasada. */
 const ANOTA_NO_DICTADO = new Set(["split", "divide", "divided", "share", "shares", "together", "each", "total", "if", "when", "would", "could", "worth", "got"]);
 const ANOTA_GASTO = new Set(["gasto", "gastos", "expense", "expenses", "pago", "pagos", "payment", "payments", "compra", "compras", "purchase", "purchases", "egreso", "egresos"]);
-const ANOTA_INGRESO = new Set(["ingreso", "ingresos", "income", "sueldo", "salario", "salary", "venta", "ventas", "sale", "sales", "ganancia", "ganancias", "earnings"]);
+const ANOTA_INGRESO = new Set(["ingreso", "ingresos", "income", "sueldo", "salario", "salary", "paycheck", "venta", "ventas", "sale", "sales", "ganancia", "ganancias", "earnings"]);
 const ANOTA_AHORRO = new Set(["ahorro", "ahorros", "savings", "saving"]);
 const ANOTA_APERTURA = new Set(["oye", "bueno", "hey", "please"]);
 const ANOTA_PONER = new Set(["pon", "pone", "ponga", "poner", "ponelo", "ponela", "ponelos", "ponelas", "poneme", "ponle", "ponles"]);
@@ -2146,6 +2165,49 @@ function parseRelatoInterno(
           return { kind: "drafts", drafts, echo: buildEcho(lang, drafts), figures: [], projected: null };
         }
         return askResult(lang, "destino");
+      }
+    }
+  }
+
+  /* LA CONTINUACIÓN DE LA ESCRITURA (2026-12-24) · DOS FORMAS
+   * DEL DICTADO QUE EL ESTUDIO MIDIÓ:
+   * (a) El «di» con persona (el fallo 28): «le di 100 a Alvin»
+   * caía en la pregunta genérica de la acción, y «le di 100 a
+   * Alvin de gasolina» asentaba gasto con concepto «Di» y sin
+   * categoría. Con concepto de gasto nombrado tras la persona,
+   * asienta gasto con ese concepto resuelto; sin concepto, la
+   * pregunta es la específica del fallo: ¿préstamo o pago?
+   * (b) El depósito con nombre propio (el fallo 25):
+   * «drivenow deposit 588.90» asentaba ingreso sin preguntar,
+   * con el nombre por concepto. Un nombre que no es fuente
+   * conocida + «deposit» sin verbo de ingreso no es una fuente
+   * inequívoca: puede ser el depósito de una plataforma o una
+   * fianza, y se pregunta antes de asentar. */
+  {
+    const toksD = tokenize(folded);
+    const spansD = amountSpans(toksD, new Set<number>(), state.settings.display, lang);
+    if (spansD.length === 1) {
+      const darM = folded.match(/^(?:le\s+|les\s+)?(di|diste|dio|doy|gave|give|given)\s+(.+)$/);
+      if (darM) {
+        const resto = darM[2].replace(/\$?\d+(?:[.,]\d{1,2})?\s*(dolares|dollars|cordobas|pesos|usd|nio|bucks)?/g, " ").replace(/\s+/g, " ").trim();
+        const persM = resto.match(/^(?:a|to)\s+(.+?)(?:\s+(?:de|en|on|for)\s+(.+))?$/);
+        if (persM) {
+          const persona = persM[1].trim();
+          const conceptoTxt = (persM[2] ?? "").trim();
+          if (persona && !/^(el|la|los|las|the)$/.test(persona)) {
+            const personName = persona.charAt(0).toUpperCase() + persona.slice(1);
+            if (!conceptoTxt) {
+              return { kind: "ask", missing: "accion", question: L(lang, `¿Lo que le diste a ${personName} fue un préstamo o un pago? Sin saberlo no lo asiento.`, `Was what you gave ${personName} a loan or a payment? Without knowing, I won't post it.`) };
+            }
+            const fil = idx.get(foldQ(conceptoTxt));
+            const drafts: RelatoDraft[] = [{ op: "gasto", amountMinor: spansD[0].minor, currency: spansD[0].currency, concept: fil?.concept ?? (conceptoTxt.charAt(0).toUpperCase() + conceptoTxt.slice(1)), categoryId: fil?.categoryId ?? "", subId: fil?.subId ?? "", from: null, to: null, date: today, clause: folded, duplicate: null }];
+            return { kind: "drafts", drafts, echo: buildEcho(lang, drafts), figures: [], projected: null };
+          }
+        }
+      }
+      const FUENTE_CONOCIDA_D = new Set(["sueldo", "salario", "salary", "paycheck", "ventas", "venta", "sales", "sale", "propinas", "propina", "tips", "tip", "pension", "plataforma", "platform", "nomina", "payroll"]);
+      if ((toksD.includes("deposit") || toksD.includes("deposito")) && !toksD.some((t) => FUENTE_CONOCIDA_D.has(t)) && !toksD.some((t, i) => t !== "deposit" && t !== "deposito" && isVerbToken(toksD, i))) {
+        return { kind: "ask", missing: "accion", question: L(lang, "¿Ese depósito fue un ingreso o un depósito en garantía? Sin saberlo no lo asiento.", "Was that deposit income or a deposit held as a guarantee? Without knowing, I won't post it.") };
       }
     }
   }
@@ -2681,8 +2743,28 @@ function parseRelatoInterno(
           const SITIO_G = new Set(["cuenta", "cuentas", "account", "accounts", "banco", "bancos", "bank", "banks", "bolsillo", "bolsillos", "pocket", "pockets", "caja", "cartera", "wallet", "efectivo", "cash"]);
           const gob = (set: Set<string>) => toks.some((t, j) => set.has(t) && (toks[j - 1] === "de" || toks[j - 1] === "del" || toks[j - 1] === "from"
             || ((toks[j - 2] === "de" || toks[j - 2] === "del" || toks[j - 2] === "from") && ["la", "el", "los", "las", "the", "my", "mi", "su", "un", "una"].includes(toks[j - 1]))));
-          const esApartar = toks.some((t) => APARTAR_T.includes(t)) && (gob(ANOTA_INGRESO) || gob(SITIO_G));
-          const esSacar = toks.some((t) => SACAR_T.includes(t)) && gob(SITIO_G);
+          /* LA CONTINUACIÓN DE LA ESCRITURA (el resto del
+           * corte 2): la deformación a una letra del verbo
+           * («gyarda», «guarsa») asentaba ingreso con la
+           * deformación por concepto y la fuente sin oír. En
+           * esta puerta, un token a distancia de edición 1 de
+           * un verbo de apartar o de sacar (largo ≥ 5) cuenta
+           * como ese verbo: la puerta solo despierta con una
+           * fuente o un sitio gobernado detrás, que es su
+           * cerca de siempre. */
+          const dl1 = (a: string, b: string): boolean => {
+            if (Math.abs(a.length - b.length) > 1) return false;
+            let i = 0, j = 0, edits = 0;
+            while (i < a.length && j < b.length) {
+              if (a[i] === b[j]) { i++; j++; continue; }
+              if (++edits > 1) return false;
+              if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; }
+            }
+            return edits + (a.length - i) + (b.length - j) <= 1;
+          };
+          const cercaDe = (t: string, set: string[]): boolean => t.length >= 5 && set.some((w) => w.length >= 5 && dl1(t, w));
+          const esApartar = toks.some((t) => APARTAR_T.includes(t) || cercaDe(t, APARTAR_T)) && (gob(ANOTA_INGRESO) || gob(SITIO_G));
+          const esSacar = toks.some((t) => SACAR_T.includes(t) || cercaDe(t, SACAR_T)) && gob(SITIO_G);
           if (esApartar || esSacar) {
             const movOut = moverClause(toks, clauseText, date, timeToks, places, lang, defCur, forcedBox);
             if (movOut) {
@@ -2968,6 +3050,23 @@ function parseRelatoInterno(
       let projected = reading.left;
       for (const d of fresh) projected += d.op === "ingreso" ? d.amountMinor : -d.amountMinor;
       projectedLine = L(lang, `Con esto asentado, el mes te quedaría en ${formatMoney(projected, disp, lang)}.`, `With this posted, your month would be left at ${formatMoney(projected, disp, lang)}.`);
+    }
+  }
+  /* LA CONTINUACIÓN DE LA ESCRITURA (el fallo 31, su cara de
+   * asentamiento): «gasté en la cooperativa» con el préstamo de
+   * la cooperativa vivo en el libro ES su pago y baja el saldo,
+   * nombrado en la confirmación — no un gasto con su nombre. El
+   * gasto cuyo concepto ES el nombre de un prestamista con
+   * préstamo vivo se ata a ese préstamo (loanId) y su concepto
+   * pasa a nombrarlo como pago. Sin préstamo vivo con ese
+   * nombre, el gasto queda como está: es la otra mitad del
+   * fallo, medida en el estudio. */
+  for (const d of drafts) {
+    if (d.op !== "gasto" || d.lentId || !d.concept) continue;
+    const prestamista = loansOf(state).find((ln) => foldQ(ln.lender).trim() === foldQ(d.concept).trim() && loanState(state, ln, today).left > 0);
+    if (prestamista) {
+      if (!d.loanId) d.loanId = prestamista.id;
+      d.concept = L(lang, `Pago a ${prestamista.lender}`, `Payment to ${prestamista.lender}`);
     }
   }
   return { kind: "drafts", drafts, echo: buildEcho(lang, drafts), figures, projected: projectedLine, bareOnly: drafts.length > 0 && otherDraftCount === 0 && bareDraftCount > 0 };

@@ -50,6 +50,17 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1062",
+    date: "2026-12-25",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "Al anotar, pregunta antes de inventar", en: "When writing, it asks before inventing" },
+    points: {
+      es: ["Anota «tomé un préstamo de 300» y, si falta quién te prestó, el Asesor pregunta antes de anotar: ya no lo asienta del lado contrario ni con un nombre inventado. Lo mismo con un pago a quien te presta y con un depósito que no se sabe qué es."],
+      en: ["Write \"I took a loan of 300\" and, if who lent it is missing, the Advisor asks before writing: it no longer posts it on the wrong side or under an invented name. The same with a payment to your lender and with a deposit nobody can tell what it is."],
+    },
+  },
+  {
     version: "1.3.1061",
     date: "2026-12-24",
     level: "menor",
