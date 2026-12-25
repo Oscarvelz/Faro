@@ -42,6 +42,8 @@ Y de fondo, recontrastar todo contra la última versión viva. Los defectos del 
 | «Si gasto X, ¿quedo en rojo?» | `rojo/` | 36 de 36 (es) y 36 de 36 (en); motor y fila de hoy, 3 y 0; se mete en 0 de 72 y en 0 de 321 frases viejas. Mismo autor para examen y gramática: el pleno no mide cuántas formas entiende | propuesta; 2 preguntas aparcadas |
 | «¿Qué pasa si no pago X?» (ley 24) | `no-pago/` | 36 de 36 (es) y 36 de 36 (en); motor y fila de hoy, 0 y 0; se mete en 0 de 48. Pleno sospechoso: misma mano | propuesta; escribe la respuesta |
 
+**Especímenes del motor:** diez defectos con su cuenta en `especimenes-motor/`, uno de ellos dudoso.
+
 **Corrección a `ley-uno`:** 36 de sus aciertos arrancaban diciendo lo contrario («No, no puedes» a «¿quedo en rojo?»). Su cuenta justa es 54 de 72 por idioma, no 72.
 
 ## Fallos de la casa (2026-12-25)

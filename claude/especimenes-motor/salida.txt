@@ -1,0 +1,40 @@
+suma-el-un
+  regla: «un gasto de $X»: la cifra del gasto tiene que ser X, no X+1
+  falla: español 18 de 24 · inglés 0 de 0
+  [T2] ¿puedo pagar un gasto de $105? → Sí, puedes con ese gasto. Tu queda de hoy es $1,615; lo programado del mes te deja en $1,162; con el gasto de una vez ($106) el mes cierra en $1,056. Tu margen de seguridad: podrías gastar h
+no-resta-lo-programado
+  regla: ley 22: lo programado se resta y se nombra
+  falla: español 48 de 48 · inglés 36 de 48
+  [T1] ¿puedo gastar 60? → Sí. Después de ese gasto te quedan C$7,358 del mes.
+el-si-que-esconde
+  regla: ley 22: un gasto que cabe hoy y no cuando salga lo programado no es un «sí»
+  falla: español 12 de 12 · inglés 9 de 9
+  [T1] ¿puedo gastar 5082? → Sí. Después de ese gasto te quedan C$2,336 del mes.
+cierra-sin-contar-el-gasto
+  regla: «si gasto X, ¿quedo en rojo?»: el cierre tiene que llevar X restado
+  falla: español 16 de 16 · inglés 16 de 16
+  [T1] si gasto 60, ¿quedo en rojo? → No: con lo programado cierras el mes en C$1,578 y tu punto más bajo es C$1,578 — ningún día en negativo.
+cierra-sin-devolver-el-pago
+  regla: «¿cuánto me quedaría a fin de mes si no pago X?»: el cierre tiene que devolver el pago
+  falla: español 9 de 9 · inglés 9 de 9
+  [T1] ¿cuánto me quedaría a fin de mes si no pago el internet? → Llegarías a fin de mes con C$1,578. Tu queda de hoy es C$7,418 y lo programado del mes te deja en C$1,578 a fin de mes. Tu margen de seguridad: podrías gastar hasta C$1,578 más en el mes sin
+pago-mensual-repartido
+  regla: un pago mensual anotado rinde al mes lo que vale, no su parte entre los meses del libro
+  falla: español 13 de 13 · inglés 13 de 13
+  [T1] Si dejo de gastar en internet, ¿cuánto ahorro al mes? → Si dejaras de gastar en eso, juntarías C$42.67 al mes — C$512.04 en un año.
+libre-sin-lo-que-hay
+  regla: ley 13: en un libro sin cuentas declaradas, la resta del mes es dinero en mano; lo libre es la resta menos lo programado
+  falla: español 4 de 4 · inglés 3 de 4
+  [T1] ¿cuánto dinero libre tengo? → Hoy no hay dinero libre: la resta da -C$5,840. Abajo ves por qué, pieza por pieza.
+gusto-que-no-alcanza
+  regla: la misma ley 13, en «¿me puedo dar un gusto?»
+  falla: español 8 de 8 · inglés 6 de 8
+  [T1] ¿me puedo dar un gusto de 20? → No alcanza para gustos: libres hay -C$5,840 y el gusto cuesta C$20.
+cero-que-cubre
+  regla: «tus ahorros, $0, lo cubrirían» es falso
+  falla: español 4 de 4 · inglés 4 de 4
+  [T1] ¿debería gastar 11627? → Hoy no cabe: son C$11,627, el 97% de lo que te entró este mes, y tu Queda, ya con los pagos que faltan y los presupuestos reservados, es C$1,578. Te faltarían C$10,049; con lo guardado, C$0,
+ahorro-que-cuesta-cero
+  regla: «¿cuánto gasto en ahorro al mes?» no es un gasto con costo cero
+  falla: español 4 de 4 · inglés 0 de 0
+  [T1] ¿Cuánto gasto en ahorro al mes? →  Está en tu estructura, pero no trae gasto anotado en los meses que miro: su costo medido es $0.00 al mes.
