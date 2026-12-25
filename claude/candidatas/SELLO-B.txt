@@ -1,0 +1,8 @@
+# Sello B · 2026-12-25T15:55:57Z · pieza, material y pronóstico antes de correr
+f1c4df8c8d8db3cc59a4b6bf34944e8b0a745b29d02132ddb0a173930f0a032f  PRONOSTICO.md
+88d16bcfaee12fc7a5e78ef782a6cb8f0e1c85a82e7d21d5aec1efbbb0d77217  manos.ts
+a9e4714a0a291a60a7d09f3392f4fe8dd4bff44b52c44f61004b7b50f0d28a80  pieza.ts
+42ede3233858e99175750502cc1ce15118e303a57ca304c08eaafb2dfb2c3ebb  material.ts
+27d3ed5dd770466795105692fff682cdaa8812c2f9c125547bcda9d2f7df9613  corre.ts
+b859cd785d34f8a443ed36db0d00d70b3d7691b0d3961319d7c65a0269f79db4  ../espanol/oido.ts
+293098a3507f0637ec6c170c402fd80d756aba127bb8f9017151fdf867370f77  ../segundos/fila.ts

@@ -1,0 +1,2 @@
+/* LA PIEZA · detrás de la fila y delante del motor. Si la fila no toma la frase, las manos dicen la buena; se le pregunta a la fila y, si tampoco, al motor. */
+import { filaEntera, type Toma } from "../segundos/fila.ts"; import { lee } from "./manos.ts"; export function candidatas(q: string, a: "es" | "en", h: string, l: any, dice: (q: string) => any): Toma { const r = lee(q, a, l); if (!r) return null; const t = filaEntera(r.q, a, h, l, dice); return t ? { ...t, de: `candidatas · ${r.de} · ${t.de}` } : { de: `candidatas · ${r.de}`, pregunta: r.q }; }
