@@ -1,0 +1,364 @@
+[
+ {
+  "q": "¿ya pagué el alquiler?",
+  "lang": "es",
+  "clave": {
+   "t": "pago",
+   "nom": "Alquiler",
+   "esta": "no",
+   "minor": 26000,
+   "f": "2027-02-23"
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Todavía no: «Alquiler» sigue por pagar — $260, vence el 23 de febrero de 2027."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "¿ya pagué el agua?",
+  "lang": "es",
+  "clave": {
+   "t": "pago",
+   "nom": "Agua",
+   "esta": "si",
+   "minor": 1400
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Sí: «Agua» está pagado — $14, el 2027-02-03."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "¿ya pagué el agua?",
+  "lang": "es",
+  "clave": {
+   "t": "pago",
+   "nom": "Alquiler",
+   "esta": "no",
+   "minor": 26000,
+   "f": "2027-02-23"
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Sí: «Agua» está pagado — $14, el 2027-02-03."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "¿está pagada la renta?",
+  "lang": "es",
+  "clave": {
+   "t": "pago",
+   "nom": "Alquiler",
+   "esta": "no",
+   "minor": 26000,
+   "f": "2027-02-23"
+  },
+  "r": {
+   "kind": "answer",
+   "v": "No lo encuentro pagado este mes ni anotado como deuda viva: si lo pagaste fuera de Faro, anótalo y la respuesta cambia."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "¿Cuánto gasté en alquiler?",
+  "lang": "es",
+  "clave": {
+   "t": "pago",
+   "nom": "Alquiler",
+   "esta": "no",
+   "minor": 26000,
+   "f": "2027-02-23"
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En este mes gastaste $0 en Alquiler (0 gastos)."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "¿ya cancelé el internet?",
+  "lang": "es",
+  "clave": {
+   "t": "pago",
+   "nom": "Internet",
+   "esta": "no",
+   "minor": 3200,
+   "f": "2027-02-20"
+  },
+  "r": {
+   "kind": "unknown"
+  },
+  "mano": "mudo"
+ },
+ {
+  "q": "¿Cuánto tengo en mi retiro?",
+  "lang": "es",
+  "clave": {
+   "t": "bolsillo",
+   "b": "retiro",
+   "minor": 43800
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En tu retiro tienes $438. En ahorros en total tienes $1,898."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "¿Cuánto tengo en mi retiro?",
+  "lang": "es",
+  "clave": {
+   "t": "bolsillo",
+   "b": "meta",
+   "minor": 85000
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En tu retiro tienes $438. En ahorros en total tienes $1,898."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "¿Cuánto gasté en retiro?",
+  "lang": "es",
+  "clave": {
+   "t": "bolsillo",
+   "b": "retiro",
+   "minor": 43800
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En este mes gastaste $0 en Retiro (0 gastos)."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "¿Cuánto gasté en ropa este mes?",
+  "lang": "es",
+  "clave": {
+   "t": "gasto",
+   "nom": "Ropa",
+   "mes": "2027-02",
+   "minor": 9000
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En este mes gastaste $90 en Ropa (1 gasto)."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "¿Cuánto gasté en ropa este mes?",
+  "lang": "es",
+  "clave": {
+   "t": "gasto",
+   "nom": "Café",
+   "mes": "2027-02",
+   "minor": 26400
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En este mes gastaste $90 en Ropa (1 gasto)."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "¿Cuánto tengo en mi retiro?",
+  "lang": "es",
+  "clave": {
+   "t": "gasto",
+   "nom": "Ropa",
+   "mes": "2027-02",
+   "minor": 9000
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En tu retiro tienes $438. En ahorros en total tienes $1,898."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "did I already pay the rent?",
+  "lang": "en",
+  "clave": {
+   "t": "pago",
+   "nom": "Rent",
+   "esta": "no",
+   "minor": 370000,
+   "f": "2027-02-22"
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Not yet: \"Rent\" is still to pay — C$3,700, due February 22, 2027."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "did I already pay Vidora?",
+  "lang": "en",
+  "clave": {
+   "t": "pago",
+   "nom": "Vidora",
+   "esta": "si",
+   "minor": 50400
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Yes: \"Vidora\" is paid — C$504, on 2027-02-05."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "did I already pay Vidora?",
+  "lang": "en",
+  "clave": {
+   "t": "pago",
+   "nom": "Rent",
+   "esta": "no",
+   "minor": 370000,
+   "f": "2027-02-22"
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Yes: \"Vidora\" is paid — C$504, on 2027-02-05."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "have I paid the internet?",
+  "lang": "en",
+  "clave": {
+   "t": "pago",
+   "nom": "Phone",
+   "esta": "no",
+   "minor": 54000,
+   "f": "2027-02-19"
+  },
+  "r": {
+   "kind": "answer",
+   "v": "I don't find it paid this month or recorded as a live due: if you paid it outside Faro, record it and the answer changes."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "How much did I spend on rent?",
+  "lang": "en",
+  "clave": {
+   "t": "pago",
+   "nom": "Rent",
+   "esta": "no",
+   "minor": 370000,
+   "f": "2027-02-22"
+  },
+  "r": {
+   "kind": "answer",
+   "v": "In this month you spent C$0 on Rent (0 expenses)."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "did the internet payment go out?",
+  "lang": "en",
+  "clave": {
+   "t": "pago",
+   "nom": "Phone",
+   "esta": "no",
+   "minor": 54000,
+   "f": "2027-02-19"
+  },
+  "r": {
+   "kind": "unknown"
+  },
+  "mano": "mudo"
+ },
+ {
+  "q": "How much do I have in my goal?",
+  "lang": "en",
+  "clave": {
+   "t": "bolsillo",
+   "b": "meta",
+   "minor": 1186800
+  },
+  "r": {
+   "kind": "answer",
+   "v": "In your goal you have C$11,868. In savings in total you have C$42,222."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "How much do I have in my goal?",
+  "lang": "en",
+  "clave": {
+   "t": "bolsillo",
+   "b": "retiro",
+   "minor": 2111100
+  },
+  "r": {
+   "kind": "answer",
+   "v": "In your goal you have C$11,868. In savings in total you have C$42,222."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "How much did I spend on retirement?",
+  "lang": "en",
+  "clave": {
+   "t": "bolsillo",
+   "b": "retiro",
+   "minor": 2111100
+  },
+  "r": {
+   "kind": "answer",
+   "v": "In your retirement you have C$21,111. In savings in total you have C$42,222."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "How much did I spend on toys this month?",
+  "lang": "en",
+  "clave": {
+   "t": "gasto",
+   "nom": "Toys",
+   "mes": "2027-02",
+   "minor": 69000
+  },
+  "r": {
+   "kind": "answer",
+   "v": "In this month you spent C$690 on Toys (1 expense)."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "How much did I spend on toys this month?",
+  "lang": "en",
+  "clave": {
+   "t": "gasto",
+   "nom": "Fruit",
+   "mes": "2027-02",
+   "minor": 50500
+  },
+  "r": {
+   "kind": "answer",
+   "v": "In this month you spent C$690 on Toys (1 expense)."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "How much do I have in my goal?",
+  "lang": "en",
+  "clave": {
+   "t": "gasto",
+   "nom": "Toys",
+   "mes": "2027-02",
+   "minor": 69000
+  },
+  "r": {
+   "kind": "answer",
+   "v": "In your goal you have C$11,868. In savings in total you have C$42,222."
+  },
+  "mano": "otra pregunta"
+ }
+]
