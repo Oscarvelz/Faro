@@ -99,6 +99,8 @@ data class AsesorFace(
     val daysText: String,
     val appWidgetId: Int,
     val hourText: String = "",
+    /** La luciérnaga: algo amaneció sin caer en la cola del Asesor. */
+    val luciernaga: Boolean = false,
 ) {
     companion object {
         const val DATA = 0
@@ -106,8 +108,10 @@ data class AsesorFace(
         const val SIN_FOTO = 2
         const val CON_LLAVE = 3
 
-        fun of(ctx: Context, snap: Snap?, mode: Int, appWidgetId: Int): AsesorFace =
-            de(snap, mode, appWidgetId, LocalDate.now())
+        fun of(ctx: Context, snap: Snap?, mode: Int, appWidgetId: Int): AsesorFace {
+            val f = de(snap, mode, appWidgetId, LocalDate.now())
+            return if (f.kind == DATA && AsesorCola.amanecidoSinCaer(ctx)) f.copy(luciernaga = true) else f
+        }
 
         /** La cara contra un hoy dado: la medianoche se prueba aquí, con
          *  el mismo snap y dos hoy distintos, sin pedirle al reloj de la
@@ -644,33 +648,62 @@ private fun QuedaRow(face: AsesorFace, p: Paleta, conCifra: Boolean) {
             }
         }
         Spacer(GlanceModifier.width(12.dp))
-        // El borde, como marco: Glance no trae modificador de borde; la
-        // caja exterior pinta la línea y la interior, 1 dp menor, el fondo.
-        // Su alto es el del bloque, escrito: con alto entero la fila se
-        // bebe la carta entera y las puertas desaparecen (medido en la
-        // corrida 51744070810: la caja corría de arriba abajo).
-        Column(
-            modifier = GlanceModifier.width(54.dp).height(if (conCifra) 91.dp else 60.dp)
-                .background(ImageProvider(p.frameBg))
-                .padding(1.dp)
-                .clickable(actionStartActivity(openGo(ctx, "asesor"))),
+        // El borde, como marco: la caja exterior pinta la línea y la
+        // interior, 1 dp menor, el fondo. Su alto es el del bloque,
+        // escrito: con alto entero la fila se bebe la carta entera y
+        // las puertas desaparecen (medido en la corrida 51744070810).
+        // La puerta abre el formulario del shell (Tiempo 2a), no la app.
+        Box(
+            modifier = GlanceModifier.width(54.dp).height(if (conCifra) 91.dp else 60.dp),
         ) {
             Column(
-                modifier = GlanceModifier.fillMaxSize().background(ImageProvider(p.plateBg)),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalAlignment = Alignment.CenterVertically,
+                modifier = GlanceModifier.fillMaxSize()
+                    .background(ImageProvider(p.frameBg))
+                    .padding(1.dp)
+                    .clickable(actionStartActivity(
+                        Intent(ctx, AsentarActivity::class.java)
+                            .setData(Uri.parse("faro-widget://asentar/${face.appWidgetId}"))
+                            .putExtra(AsentarActivity.EXTRA_WIDGET, face.appWidgetId)
+                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    )),
             ) {
-                Image(
-                    provider = ImageProvider(R.drawable.ic_w_plus),
-                    contentDescription = null,
-                    modifier = GlanceModifier.size(16.dp),
-                    colorFilter = ColorFilter.tint(ColorProvider(p.ink2)),
-                )
-                Spacer(GlanceModifier.height(2.dp))
-                Text(
-                    text = if (face.en) "Add" else "Asentar",
-                    style = TextStyle(color = ColorProvider(p.ink), fontSize = 10.5.sp, fontWeight = FontWeight.Bold),
-                )
+                Column(
+                    modifier = GlanceModifier.fillMaxSize().background(ImageProvider(p.plateBg)),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Image(
+                        provider = ImageProvider(R.drawable.ic_w_plus),
+                        contentDescription = null,
+                        modifier = GlanceModifier.size(16.dp),
+                        colorFilter = ColorFilter.tint(ColorProvider(p.ink2)),
+                    )
+                    Spacer(GlanceModifier.height(2.dp))
+                    Text(
+                        text = if (face.en) "Add" else "Asentar",
+                        style = TextStyle(color = ColorProvider(p.ink), fontSize = 10.5.sp, fontWeight = FontWeight.Bold),
+                    )
+                }
+            }
+            if (face.luciernaga) {
+                // La luciérnaga: el punto de 7 con su halo, centrado a
+                // 10.5 del rincón de la puerta, como en la maqueta. Su
+                // toque abre la nota; el resto de la puerta, el formulario.
+                Box(
+                    modifier = GlanceModifier.size(26.dp).align(Alignment.TopEnd)
+                        .clickable(actionStartActivity(
+                            Intent(ctx, PendientesActivity::class.java)
+                                .setData(Uri.parse("faro-widget://pendientes/${face.appWidgetId}"))
+                                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                        ))
+                        .semantics { testTag = "w-luciernaga" },
+                    contentAlignment = Alignment.TopEnd,
+                ) {
+                    Box(
+                        modifier = GlanceModifier.size(21.dp)
+                            .background(ImageProvider(R.drawable.bg_fly)),
+                    ) {}
+                }
             }
         }
     }

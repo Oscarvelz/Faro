@@ -822,6 +822,28 @@ class MainActivity : Activity() {
             QuickAdd.ack(applicationContext, idsJson)
         }
 
+        /** La cola del Asesor (Tiempo 2a): la misma entrega en dos fases.
+         *  peek mira sin vaciar; el libro comprueba el identificador de
+         *  cada entrada (será el id de su línea: recoger dos veces nunca
+         *  duplica), escribe las que falten y confirma con ack los ids
+         *  asentados; lo que el libro rechaza se marca con rechazar y su
+         *  razón, y se queda en la cola a la vista. La mitad del libro
+         *  vive en la página (árbol de Canon); esta es la costura. */
+        @JavascriptInterface fun peekAsesorEntries(): String {
+            if (!trusted) return ""
+            return AsesorCola.peek(applicationContext)
+        }
+
+        @JavascriptInterface fun ackAsesorEntries(idsJson: String) {
+            if (!trusted) return
+            AsesorCola.ack(applicationContext, idsJson)
+        }
+
+        @JavascriptInterface fun rechazarAsesorEntry(id: String, razon: String) {
+            if (!trusted) return
+            AsesorCola.rechazar(applicationContext, id, razon)
+        }
+
         @JavascriptInterface fun sharedClear() {
             if (!trusted) return
             shareHint = null
