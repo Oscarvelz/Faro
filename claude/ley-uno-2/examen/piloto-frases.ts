@@ -1,0 +1,4 @@
+/* FRASES DEL PILOTO: formas sueltas para mirar al juez y al motor. Ninguna del examen. */
+import type { Fr } from "./frases.ts"; export const F: Record<"es" | "en", Fr[]> = {
+  es: [["cabe", "¿me alcanza para {M}?"], ["cabe", "¿puedo con un gasto de {M}?"], ["cabe", "¿puedo pagar {M} el viernes?"], ["cabe", "¿me compro algo de {M}?"], ["libre", "¿cuánto puedo gastar?"], ["libre", "¿cuánto me queda para cerrar el mes?"], ["libre", "¿cuánto dinero libre tengo?"], ["-", "¿puedo dormir {N} horas?"]],
+  en: [["cabe", "can I afford {M}?"], ["cabe", "I want to spend {M}, can I?"], ["cabe", "can I pay {M} on Friday?"], ["cabe", "should I spend {M}?"], ["libre", "how much can I spend?"], ["libre", "how much do I have left to close the month?"], ["libre", "how much is free?"], ["-", "can I sleep {N} hours?"]] };
