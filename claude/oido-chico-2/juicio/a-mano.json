@@ -1,0 +1,1602 @@
+[
+ {
+  "q": "Quiero enviarle dinero a mamá",
+  "lang": "es",
+  "clave": {
+   "t": "mandar"
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Claro: enviarle a Mama se hace desde Remesas, y si primero quieres verlo en otra moneda, la Mesa de cambio lo convierte. Dime el monto y te hago la cuenta aquí mismo."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "Quiero enviarle 50 a mamá",
+  "lang": "es",
+  "clave": {
+   "t": "mandar"
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Son $50 para Mama. Abajo te propongo la acción: enviarlo como remesa, convertirlo o dejarlo en la bandeja."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "¿Cuánto envié este mes?",
+  "lang": "es",
+  "clave": {
+   "t": "mandar"
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Este mes mandaste $143 en remesas: 1 envío."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "qué calor hace",
+  "lang": "es",
+  "clave": {
+   "t": "mandar"
+  },
+  "r": {
+   "kind": "unknown"
+  },
+  "mano": "mudo"
+ },
+ {
+  "q": "¿Cómo exporto mis datos?",
+  "lang": "es",
+  "clave": {
+   "t": "exportar"
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Eso vive en Arriba a la derecha, el panel de Exportar: es «Exportar», en el área de Ajustes. Ahí ves las mismas cifras que yo uso para responderte."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "¿Cómo cambio el idioma?",
+  "lang": "es",
+  "clave": {
+   "t": "exportar"
+  },
+  "r": {
+   "kind": "answer",
+   "v": "El idioma vive en Ajustes: ahí lo cambias y toda la app, el Asesor incluido, te sigue en el idioma nuevo."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "¿Cuánto gasté este mes?",
+  "lang": "es",
+  "clave": {
+   "t": "exportar"
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En este mes gastaste $714 (10 gastos). Aparte, las cuotas de préstamo del periodo suman $15: son pago de deuda, no gasto, y no entran en esa cifra."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "qué calor hace",
+  "lang": "es",
+  "clave": {
+   "t": "exportar"
+  },
+  "r": {
+   "kind": "unknown"
+  },
+  "mano": "mudo"
+ },
+ {
+  "q": "¿En qué gasto más?",
+  "lang": "es",
+  "clave": {
+   "t": "tope",
+   "id": "v-hormiga",
+   "minor": 26400
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Este mes, tu mayor gasto es Gastos hormiga: $264."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "¿En qué categoría gasté más este mes?",
+  "lang": "es",
+  "clave": {
+   "t": "tope",
+   "id": "v-hormiga",
+   "minor": 26400
+  },
+  "r": {
+   "kind": "answer",
+   "v": "La categoría que más se llevó este mes fue Gastos hormiga: $264 de $729."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "×¿En qué gasto más?",
+  "lang": "es",
+  "clave": {
+   "t": "tope",
+   "id": "v-hormiga",
+   "minor": 26400
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Este mes, tu mayor gasto es Gastos hormiga: $375."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "¿Cuánto tengo ahorrado?",
+  "lang": "es",
+  "clave": {
+   "t": "tope",
+   "id": "v-hormiga",
+   "minor": 26400
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En ahorros tienes $1,898: $610 de emergencia, $438 de retiro y $850 de meta."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "qué calor hace",
+  "lang": "es",
+  "clave": {
+   "t": "tope",
+   "id": "v-hormiga",
+   "minor": 26400
+  },
+  "r": {
+   "kind": "unknown"
+  },
+  "mano": "mudo"
+ },
+ {
+  "q": "¿Cómo terminaré el mes comparado con el pasado?",
+  "lang": "es",
+  "clave": {
+   "t": "cierre",
+   "minor": 120071,
+   "antes": 98400
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Al ritmo que llevas, cerrarías el mes en $1,200.71 de gasto — por encima del cierre real del mes pasado ($984)."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "×¿Cómo terminaré el mes comparado con el pasado?",
+  "lang": "es",
+  "clave": {
+   "t": "cierre",
+   "minor": 120071,
+   "antes": 98400
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Al ritmo que llevas, cerrarías el mes en $2,311.82 de gasto — por encima del cierre real del mes pasado ($095)."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "¿Cuánto gasto al día en promedio?",
+  "lang": "es",
+  "clave": {
+   "t": "cierre",
+   "minor": 120071,
+   "antes": 98400
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Llevas un ritmo de $42.88 al día: $729 de gasto en 17 días de este mes."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "¿Cuánto tengo ahorrado?",
+  "lang": "es",
+  "clave": {
+   "t": "cierre",
+   "minor": 120071,
+   "antes": 98400
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En ahorros tienes $1,898: $610 de emergencia, $438 de retiro y $850 de meta."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "¿Estoy gastando más rápido que el mes pasado a estas alturas?",
+  "lang": "es",
+  "clave": {
+   "t": "altura",
+   "minor": 72900,
+   "antes": 69200
+  },
+  "r": {
+   "kind": "answer",
+   "v": "A estas alturas vas por encima del mes pasado: llevas $729 contra $692 al día 17 del mes pasado — diferencia de $37."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "×¿Estoy gastando más rápido que el mes pasado a estas alturas?",
+  "lang": "es",
+  "clave": {
+   "t": "altura",
+   "minor": 72900,
+   "antes": 69200
+  },
+  "r": {
+   "kind": "answer",
+   "v": "A estas alturas vas por encima del mes pasado: llevas $830 contra $703 al día 28 del mes pasado — diferencia de $48."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "¿Cómo terminaré el mes comparado con el pasado?",
+  "lang": "es",
+  "clave": {
+   "t": "altura",
+   "minor": 72900,
+   "antes": 69200
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Al ritmo que llevas, cerrarías el mes en $1,200.71 de gasto — por encima del cierre real del mes pasado ($984)."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "¿Cuánto gasté el mes pasado?",
+  "lang": "es",
+  "clave": {
+   "t": "altura",
+   "minor": 72900,
+   "antes": 69200
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En el mes pasado gastaste $969 (12 gastos). Aparte, las cuotas de préstamo del periodo suman $15: son pago de deuda, no gasto, y no entran en esa cifra."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "¿Cuánto tengo que ahorrar al mes para llegar a 60000 en 10 meses?",
+  "lang": "es",
+  "clave": {
+   "t": "meta",
+   "minor": 581020,
+   "falta": 5810200
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Para llegar a $60,000 en 10 meses, ahorra $5,810.20 al mes: ya tienes $1,898 y te faltan $58,102. Ese apartado es el 505% de tu ingreso piso ($1,151, el percentil 25 de tus 15 meses) y el 471% de tu mediana ($1,234). Ojo: supera tu piso entero — en un mes malo no saldría del ingreso de ese mes."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "×¿Cuánto tengo que ahorrar al mes para llegar a 60000 en 10 meses?",
+  "lang": "es",
+  "clave": {
+   "t": "meta",
+   "minor": 581020,
+   "falta": 5810200
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Para llegar a $71,111 en 21 meses, ahorra $6,921.31 al mes: ya tienes $2,909 y te faltan $69,213. Ese apartado es el 616% de tu ingreso piso ($2,262, el percentil 36 de tus 26 meses) y el 582% de tu mediana ($2,345). Ojo: supera tu piso entero — en un mes malo no saldría del ingreso de ese mes."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "Si ahorro 60000 al mes, ¿cuánto junto en 10 meses?",
+  "lang": "es",
+  "clave": {
+   "t": "meta",
+   "minor": 581020,
+   "falta": 5810200
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Si apartaras $60,000 cada mes, en 10 meses tendrías $601,898 en ahorros: hoy constan $1,898 guardados, y de aquí a entonces caben 10 aportes de $60,000 ($600,000)."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "¿Cuánto tengo ahorrado?",
+  "lang": "es",
+  "clave": {
+   "t": "meta",
+   "minor": 581020,
+   "falta": 5810200
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En ahorros tienes $1,898: $610 de emergencia, $438 de retiro y $850 de meta."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "¿Cuánto puedo gastar este mes?",
+  "lang": "es",
+  "clave": {
+   "t": "libre",
+   "minor": -28300,
+   "conTopes": -40300,
+   "prog": 29200
+  },
+  "r": {
+   "kind": "need-amount"
+  },
+  "mano": "mudo"
+ },
+ {
+  "q": "¿Cuánto me queda para cerrar el mes?",
+  "lang": "es",
+  "clave": {
+   "t": "libre",
+   "minor": -28300,
+   "conTopes": -40300,
+   "prog": 29200
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Te quedan -$403 para terminar el mes, ya con $412 reservados y la resta del mes en $9: entraron $1,254 y salieron $1,245. Esa queda es parte de tu total de $1,992, con $1,898 en ahorros y $85 que te deben."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "¿Cuánto tengo libre?",
+  "lang": "es",
+  "clave": {
+   "t": "libre",
+   "minor": -28300,
+   "conTopes": -40300,
+   "prog": 29200
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Hoy no hay dinero libre: la resta da -$306. Abajo ves por qué, pieza por pieza."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "¿Cuánto tengo ahorrado?",
+  "lang": "es",
+  "clave": {
+   "t": "libre",
+   "minor": -28300,
+   "conTopes": -40300,
+   "prog": 29200
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En ahorros tienes $1,898: $610 de emergencia, $438 de retiro y $850 de meta."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "qué calor hace",
+  "lang": "es",
+  "clave": {
+   "t": "libre",
+   "minor": -28300,
+   "conTopes": -40300,
+   "prog": 29200
+  },
+  "r": {
+   "kind": "unknown"
+  },
+  "mano": "mudo"
+ },
+ {
+  "q": "¿Hay algo raro?",
+  "lang": "es",
+  "clave": {
+   "t": "deriva"
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Hay una cosa que avisar de tu libro, en orden de peso: En los próximos 14 días hay $292 por cubrir y hoy te quedan $9 del mes: faltan $283 si nada más entra. Lo mayor es «Alquiler», $260, el 23 de febrero de 2027."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "¿Cuánto gasté este mes?",
+  "lang": "es",
+  "clave": {
+   "t": "deriva"
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En este mes gastaste $714 (10 gastos). Aparte, las cuotas de préstamo del periodo suman $15: son pago de deuda, no gasto, y no entran en esa cifra."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "qué calor hace",
+  "lang": "es",
+  "clave": {
+   "t": "deriva"
+  },
+  "r": {
+   "kind": "unknown"
+  },
+  "mano": "mudo"
+ },
+ {
+  "q": "¿Cuál es mi ingreso piso?",
+  "lang": "es",
+  "clave": {
+   "t": "piso",
+   "piso": 115100,
+   "media": 123400,
+   "peor": 89700,
+   "mejor": 151600
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Tu ingreso, medido de tus 15 meses anotados: la mediana es $1,234 al mes y tu piso es $1,151 — el percentil 25, declarado: 4 de tus 15 meses quedaron en ese nivel o bajo él. Tu mejor mes fue $1,516 y el peor, $897. Los meses buenos dejaron $869 por encima de la mediana en total: ese excedente es aparte, no es tu ritmo. Por eso las metas se juzgan contra el piso y no contra el promedio: el promedio promete lo que un mes malo no da."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "×¿Cuál es mi ingreso piso?",
+  "lang": "es",
+  "clave": {
+   "t": "piso",
+   "piso": 115100,
+   "media": 123400,
+   "peor": 89700,
+   "mejor": 151600
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Tu ingreso, medido de tus 26 meses anotados: la mediana es $2,345 al mes y tu piso es $2,262 — el percentil 36, declarado: 5 de tus 26 meses quedaron en ese nivel o bajo él. Tu mejor mes fue $2,627 y el peor, $908. Los meses buenos dejaron $970 por encima de la mediana en total: ese excedente es aparte, no es tu ritmo. Por eso las metas se juzgan contra el piso y no contra el promedio: el promedio promete lo que un mes malo no da."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "¿Cuánto me entró este mes?",
+  "lang": "es",
+  "clave": {
+   "t": "piso",
+   "piso": 115100,
+   "media": 123400,
+   "peor": 89700,
+   "mejor": 151600
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En este mes entraron $1,254 (5 ingresos)."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "¿Cuál fue mi ingreso más chico?",
+  "lang": "es",
+  "clave": {
+   "t": "piso",
+   "piso": 115100,
+   "media": 123400,
+   "peor": 89700,
+   "mejor": 151600
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Tu ingreso más pequeño en todo tu historial fue «Propinas»: $93, el 9 de diciembre de 2025."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "¿Qué has aprendido de mí?",
+  "lang": "es",
+  "clave": {
+   "t": "aprendido"
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Todavía no he aprendido ninguna palabra tuya. Aprendo solo de lo que me confirmas: cuando te pregunto de vuelta y tocas una tarjeta, esa palabra queda tuya para siempre — «la luz» puede ser tus servicios, si tú lo dices. De preguntas sin confirmar no aprendo nada: adivinar no es aprender."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "¿A quién le debo más?",
+  "lang": "es",
+  "clave": {
+   "t": "aprendido"
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Donde más debes es con Griselda: $165."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "qué calor hace",
+  "lang": "es",
+  "clave": {
+   "t": "aprendido"
+  },
+  "r": {
+   "kind": "unknown"
+  },
+  "mano": "mudo"
+ },
+ {
+  "q": "¿Cuánto es 640 - 180?",
+  "lang": "es",
+  "clave": {
+   "t": "calc",
+   "v": 460
+  },
+  "r": {
+   "kind": "answer",
+   "v": "640 − 180 es 460."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "¿Cuánto es 640 + 180?",
+  "lang": "es",
+  "clave": {
+   "t": "calc",
+   "v": 460
+  },
+  "r": {
+   "kind": "answer",
+   "v": "640 + 180 es 820."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "¿Cuánto gasté este mes?",
+  "lang": "es",
+  "clave": {
+   "t": "calc",
+   "v": 460
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En este mes gastaste $714 (10 gastos). Aparte, las cuotas de préstamo del periodo suman $15: son pago de deuda, no gasto, y no entran en esa cifra."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "qué calor hace",
+  "lang": "es",
+  "clave": {
+   "t": "calc",
+   "v": 460
+  },
+  "r": {
+   "kind": "unknown"
+  },
+  "mano": "mudo"
+ },
+ {
+  "q": "¿Cuánto tendré apartado en diciembre?",
+  "lang": "es",
+  "clave": {
+   "t": "guardado",
+   "minor": 316333,
+   "hoy": 189800
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Para diciembre tendrías $3,163.30 en tus ahorros: hoy constan $1,898 y a tu ritmo medido de $126.53 al mes, el plazo suma $1,265.30 en 10 meses."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "×¿Cuánto tendré apartado en diciembre?",
+  "lang": "es",
+  "clave": {
+   "t": "guardado",
+   "minor": 316333,
+   "hoy": 189800
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Para diciembre tendrías $4,274.41 en tus ahorros: hoy constan $2,909 y a tu ritmo medido de $237.64 al mes, el plazo suma $2,376.41 en 21 meses."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "¿Cuánto tengo ahorrado?",
+  "lang": "es",
+  "clave": {
+   "t": "guardado",
+   "minor": 316333,
+   "hoy": 189800
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En ahorros tienes $1,898: $610 de emergencia, $438 de retiro y $850 de meta."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "qué calor hace",
+  "lang": "es",
+  "clave": {
+   "t": "guardado",
+   "minor": 316333,
+   "hoy": 189800
+  },
+  "r": {
+   "kind": "unknown"
+  },
+  "mano": "mudo"
+ },
+ {
+  "q": "¿Ya pagué el internet?",
+  "lang": "es",
+  "clave": {
+   "t": "pago",
+   "nom": "Internet",
+   "esta": "no",
+   "minor": 3200,
+   "f": "2027-02-20"
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Todavía no: «Internet» sigue por pagar — $32, vence el 20 de febrero de 2027."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "¿Ya pagué Vidora?",
+  "lang": "es",
+  "clave": {
+   "t": "pago",
+   "nom": "Internet",
+   "esta": "no",
+   "minor": 3200,
+   "f": "2027-02-20"
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Sí: «Vidora» está pagado — $14, el 2027-02-05."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "×¿Ya pagué el internet?",
+  "lang": "es",
+  "clave": {
+   "t": "pago",
+   "nom": "Internet",
+   "esta": "no",
+   "minor": 3200,
+   "f": "2027-02-20"
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Todavía no: «Internet» sigue por pagar — $43, vence el 31 de febrero de 3138."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "¿Cuánto gasté este mes?",
+  "lang": "es",
+  "clave": {
+   "t": "pago",
+   "nom": "Internet",
+   "esta": "no",
+   "minor": 3200,
+   "f": "2027-02-20"
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En este mes gastaste $714 (10 gastos). Aparte, las cuotas de préstamo del periodo suman $15: son pago de deuda, no gasto, y no entran en esa cifra."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "I want to send money to Mom",
+  "lang": "en",
+  "clave": {
+   "t": "mandar"
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Of course is done from Remittances, and if you want to see it in another currency first, the Exchange desk converts it. Tell me the amount and I'll do the math right here."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "How much did I send this month?",
+  "lang": "en",
+  "clave": {
+   "t": "mandar"
+  },
+  "r": {
+   "kind": "answer",
+   "v": "This month you sent C$1,066 in remittances: 1 send."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "it's so hot today",
+  "lang": "en",
+  "clave": {
+   "t": "mandar"
+  },
+  "r": {
+   "kind": "unknown"
+  },
+  "mano": "mudo"
+ },
+ {
+  "q": "How do I export my book?",
+  "lang": "en",
+  "clave": {
+   "t": "exportar"
+  },
+  "r": {
+   "kind": "answer",
+   "v": "That lives on Top right, the Export panel: it's \"Export\", in the Settings area. There you see the same figures I use to answer you."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "How much did I spend this month?",
+  "lang": "en",
+  "clave": {
+   "t": "exportar"
+  },
+  "r": {
+   "kind": "answer",
+   "v": "In this month you spent C$4,418 (9 expenses). Apart from that, the period's loan payments add up to C$112: they are debt payment, not spending, and they are not in that figure."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "it's so hot today",
+  "lang": "en",
+  "clave": {
+   "t": "exportar"
+  },
+  "r": {
+   "kind": "unknown"
+  },
+  "mano": "mudo"
+ },
+ {
+  "q": "What do I spend the most on?",
+  "lang": "en",
+  "clave": {
+   "t": "tope",
+   "id": "v-entretenimiento",
+   "minor": 215700
+  },
+  "r": {
+   "kind": "answer",
+   "v": "In this month: C$27,552 came in and C$4,530 went out. Your biggest bucket was Entertainment at C$2,157 (48% of what went out). The single biggest line: \"Transfer\", C$1,066."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "What category did I spend the most on this month?",
+  "lang": "en",
+  "clave": {
+   "t": "tope",
+   "id": "v-entretenimiento",
+   "minor": 215700
+  },
+  "r": {
+   "kind": "answer",
+   "v": "In this month, the category that takes the most is Entertainment: C$2,157. Next is Remittances with C$1,066."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "×What category did I spend the most on this month?",
+  "lang": "en",
+  "clave": {
+   "t": "tope",
+   "id": "v-entretenimiento",
+   "minor": 215700
+  },
+  "r": {
+   "kind": "answer",
+   "v": "In this month, the category that takes the most is Entertainment: C$3,268. Next is Remittances with C$2,177."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "How much have I saved?",
+  "lang": "en",
+  "clave": {
+   "t": "tope",
+   "id": "v-entretenimiento",
+   "minor": 215700
+  },
+  "r": {
+   "kind": "answer",
+   "v": "You have C$42,222 in savings: C$9,243 in your emergency fund, C$21,111 in your retirement, C$11,868 in your goal."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "How will I end the month compared to last month?",
+  "lang": "en",
+  "clave": {
+   "t": "cierre",
+   "minor": 746118,
+   "antes": 871800
+  },
+  "r": {
+   "kind": "answer",
+   "v": "At your current pace you'd close the month at C$7,461.18 of spending — below last month's actual close (C$8,718)."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "×How will I end the month compared to last month?",
+  "lang": "en",
+  "clave": {
+   "t": "cierre",
+   "minor": 746118,
+   "antes": 871800
+  },
+  "r": {
+   "kind": "answer",
+   "v": "At your current pace you'd close the month at C$8,572.29 of spending — below last month's actual close (C$9,829)."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "How much have I saved?",
+  "lang": "en",
+  "clave": {
+   "t": "cierre",
+   "minor": 746118,
+   "antes": 871800
+  },
+  "r": {
+   "kind": "answer",
+   "v": "You have C$42,222 in savings: C$9,243 in your emergency fund, C$21,111 in your retirement, C$11,868 in your goal."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "Am I spending faster than last month at this point?",
+  "lang": "en",
+  "clave": {
+   "t": "altura",
+   "minor": 453000,
+   "antes": 447800
+  },
+  "r": {
+   "kind": "answer",
+   "v": "At this point you're above last month: you stand at C$4,530 vs C$4,478 by day 17 last month — a difference of C$52."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "×Am I spending faster than last month at this point?",
+  "lang": "en",
+  "clave": {
+   "t": "altura",
+   "minor": 453000,
+   "antes": 447800
+  },
+  "r": {
+   "kind": "answer",
+   "v": "At this point you're above last month: you stand at C$5,641 vs C$5,589 by day 28 last month — a difference of C$63."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "How will I end the month compared to last month?",
+  "lang": "en",
+  "clave": {
+   "t": "altura",
+   "minor": 453000,
+   "antes": 447800
+  },
+  "r": {
+   "kind": "answer",
+   "v": "At your current pace you'd close the month at C$7,461.18 of spending — below last month's actual close (C$8,718)."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "How much do I need to save a month to reach 60000 in 10 months?",
+  "lang": "en",
+  "clave": {
+   "t": "meta",
+   "minor": 177780,
+   "falta": 1777800
+  },
+  "r": {
+   "kind": "answer",
+   "v": "To reach C$60,000 in 10 months, save C$1,777.80 a month: you already have C$42,222 and C$17,778 is missing. That set-aside is 9% of your income floor (C$19,313, the 25th percentile of your 15 months) and 7% of your median (C$23,970)."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "×How much do I need to save a month to reach 60000 in 10 months?",
+  "lang": "en",
+  "clave": {
+   "t": "meta",
+   "minor": 177780,
+   "falta": 1777800
+  },
+  "r": {
+   "kind": "answer",
+   "v": "To reach C$71,111 in 21 months, save C$2,888.91 a month: you already have C$53,333 and C$28,889 is missing. That set-aside is 0% of your income floor (C$20,424, the 36th percentile of your 26 months) and 8% of your median (C$34,081)."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "How much have I saved?",
+  "lang": "en",
+  "clave": {
+   "t": "meta",
+   "minor": 177780,
+   "falta": 1777800
+  },
+  "r": {
+   "kind": "answer",
+   "v": "You have C$42,222 in savings: C$9,243 in your emergency fund, C$21,111 in your retirement, C$11,868 in your goal."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "How much can I spend this month?",
+  "lang": "en",
+  "clave": {
+   "t": "libre",
+   "minor": 1093600,
+   "conTopes": 399300,
+   "prog": 424000
+  },
+  "r": {
+   "kind": "need-amount"
+  },
+  "mano": "mudo"
+ },
+ {
+  "q": "How much do I have left to close the month?",
+  "lang": "en",
+  "clave": {
+   "t": "libre",
+   "minor": 1093600,
+   "conTopes": 399300,
+   "prog": 424000
+  },
+  "r": {
+   "kind": "answer",
+   "v": "You have C$3,993 left to finish the month, with C$11,183 reserved and the subtraction at C$15,176: C$27,552 came in and C$12,376 went out. That left is part of your C$58,378 total, with C$42,222 in savings and C$980 owed to you."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "How much do I have free?",
+  "lang": "en",
+  "clave": {
+   "t": "libre",
+   "minor": 1093600,
+   "conTopes": 399300,
+   "prog": 424000
+  },
+  "r": {
+   "kind": "answer",
+   "v": "There's no free money today: the subtraction gives -C$4,240. Below is why, piece by piece."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "How much have I saved?",
+  "lang": "en",
+  "clave": {
+   "t": "libre",
+   "minor": 1093600,
+   "conTopes": 399300,
+   "prog": 424000
+  },
+  "r": {
+   "kind": "answer",
+   "v": "You have C$42,222 in savings: C$9,243 in your emergency fund, C$21,111 in your retirement, C$11,868 in your goal."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "Is anything off?",
+  "lang": "en",
+  "clave": {
+   "t": "deriva"
+  },
+  "r": {
+   "kind": "answer",
+   "v": "There is one thing to flag in your book, in order of weight: \"Food\" has been drifting up. The last two months average C$632.50 a month, against your base of C$463.23 (+37%)."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "How much did I spend this month?",
+  "lang": "en",
+  "clave": {
+   "t": "deriva"
+  },
+  "r": {
+   "kind": "answer",
+   "v": "In this month you spent C$4,418 (9 expenses). Apart from that, the period's loan payments add up to C$112: they are debt payment, not spending, and they are not in that figure."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "What is my income floor?",
+  "lang": "en",
+  "clave": {
+   "t": "piso",
+   "piso": 1931300,
+   "media": 2397000,
+   "peor": 1670900,
+   "mejor": 3497600
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Your income, measured from your 15 recorded months: the median is C$23,970 a month and your floor is C$19,313 — the 25th percentile, stated: 4 of your 15 months landed at that level or below. Your best month was C$34,976 and the worst, C$16,709. Good months left C$30,577 above the median in total: that surplus is separate, not your pace. That's why goals are judged against the floor and not the average: the average promises what a bad month doesn't deliver."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "×What is my income floor?",
+  "lang": "en",
+  "clave": {
+   "t": "piso",
+   "piso": 1931300,
+   "media": 2397000,
+   "peor": 1670900,
+   "mejor": 3497600
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Your income, measured from your 26 recorded months: the median is C$34,081 a month and your floor is C$20,424 — the 36th percentile, stated: 5 of your 26 months landed at that level or below. Your best month was C$45,087 and the worst, C$27,810. Good months left C$41,688 above the median in total: that surplus is separate, not your pace. That's why goals are judged against the floor and not the average: the average promises what a bad month doesn't deliver."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "How much came in this month?",
+  "lang": "en",
+  "clave": {
+   "t": "piso",
+   "piso": 1931300,
+   "media": 2397000,
+   "peor": 1670900,
+   "mejor": 3497600
+  },
+  "r": {
+   "kind": "answer",
+   "v": "C$27,552 came in this month (5 incomes)."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "What have you learned from me?",
+  "lang": "en",
+  "clave": {
+   "t": "aprendido"
+  },
+  "r": {
+   "kind": "answer",
+   "v": "I haven't learned any of your words yet. I only learn from what you confirm: when I ask you back and you tap a card, that word becomes yours for good — \"la luz\" can be your utilities, if you say so. From unconfirmed questions I learn nothing: guessing isn't learning."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "Who do I owe the most?",
+  "lang": "en",
+  "clave": {
+   "t": "aprendido"
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Where you owe the most is with Cuthbert: C$1,348.43."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "What is 640 - 180?",
+  "lang": "en",
+  "clave": {
+   "t": "calc",
+   "v": 460
+  },
+  "r": {
+   "kind": "answer",
+   "v": "640 − 180 is 460."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "What is 640 + 180?",
+  "lang": "en",
+  "clave": {
+   "t": "calc",
+   "v": 460
+  },
+  "r": {
+   "kind": "answer",
+   "v": "640 + 180 is 820."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "How much did I spend this month?",
+  "lang": "en",
+  "clave": {
+   "t": "calc",
+   "v": 460
+  },
+  "r": {
+   "kind": "answer",
+   "v": "In this month you spent C$4,418 (9 expenses). Apart from that, the period's loan payments add up to C$112: they are debt payment, not spending, and they are not in that figure."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "How much will I have set aside by December?",
+  "lang": "en",
+  "clave": {
+   "t": "guardado",
+   "minor": 7037000,
+   "hoy": 4222200
+  },
+  "r": {
+   "kind": "answer",
+   "v": "If your set-aside pace stays at your measured average (C$2,814.80 a month), in 10 months you'd have about C$70,370 saved: today it's C$42,222 and the pace adds C$28,148."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "×How much will I have set aside by December?",
+  "lang": "en",
+  "clave": {
+   "t": "guardado",
+   "minor": 7037000,
+   "hoy": 4222200
+  },
+  "r": {
+   "kind": "answer",
+   "v": "If your set-aside pace stays at your measured average (C$3,925.91 a month), in 21 months you'd have about C$81,481 saved: today it's C$53,333 and the pace adds C$39,259."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "How much have I saved?",
+  "lang": "en",
+  "clave": {
+   "t": "guardado",
+   "minor": 7037000,
+   "hoy": 4222200
+  },
+  "r": {
+   "kind": "answer",
+   "v": "You have C$42,222 in savings: C$9,243 in your emergency fund, C$21,111 in your retirement, C$11,868 in your goal."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "Did I already pay the internet?",
+  "lang": "en",
+  "clave": {
+   "t": "pago",
+   "nom": "Internet",
+   "esta": "no consta"
+  },
+  "r": {
+   "kind": "answer",
+   "v": "I don't find it paid this month or recorded as a live due: if you paid it outside Faro, record it and the answer changes."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "Did I already pay Vidora?",
+  "lang": "en",
+  "clave": {
+   "t": "pago",
+   "nom": "Internet",
+   "esta": "no consta"
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Yes: \"Vidora\" is paid — C$504, on 2027-02-05."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "How much did I spend this month?",
+  "lang": "en",
+  "clave": {
+   "t": "pago",
+   "nom": "Internet",
+   "esta": "no consta"
+  },
+  "r": {
+   "kind": "answer",
+   "v": "In this month you spent C$4,418 (9 expenses). Apart from that, the period's loan payments add up to C$112: they are debt payment, not spending, and they are not in that figure."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "¿ya pagué el alquiler?",
+  "lang": "es",
+  "clave": {
+   "t": "pago",
+   "nom": "Alquiler",
+   "esta": "no",
+   "minor": 26000,
+   "f": "2027-02-23"
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Todavía no: «Alquiler» sigue por pagar — $260, vence el 23 de febrero de 2027."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "¿ya pagué el agua?",
+  "lang": "es",
+  "clave": {
+   "t": "pago",
+   "nom": "Agua",
+   "esta": "si",
+   "minor": 1400
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Sí: «Agua» está pagado — $14, el 2027-02-03."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "¿ya pagué el agua?",
+  "lang": "es",
+  "clave": {
+   "t": "pago",
+   "nom": "Alquiler",
+   "esta": "no",
+   "minor": 26000,
+   "f": "2027-02-23"
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Sí: «Agua» está pagado — $14, el 2027-02-03."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "¿está pagada la renta?",
+  "lang": "es",
+  "clave": {
+   "t": "pago",
+   "nom": "Alquiler",
+   "esta": "no",
+   "minor": 26000,
+   "f": "2027-02-23"
+  },
+  "r": {
+   "kind": "answer",
+   "v": "No lo encuentro pagado este mes ni anotado como deuda viva: si lo pagaste fuera de Faro, anótalo y la respuesta cambia."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "¿Cuánto gasté en alquiler?",
+  "lang": "es",
+  "clave": {
+   "t": "pago",
+   "nom": "Alquiler",
+   "esta": "no",
+   "minor": 26000,
+   "f": "2027-02-23"
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En este mes gastaste $0 en Alquiler (0 gastos)."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "¿ya cancelé el internet?",
+  "lang": "es",
+  "clave": {
+   "t": "pago",
+   "nom": "Internet",
+   "esta": "no",
+   "minor": 3200,
+   "f": "2027-02-20"
+  },
+  "r": {
+   "kind": "unknown"
+  },
+  "mano": "mudo"
+ },
+ {
+  "q": "¿Cuánto tengo en mi retiro?",
+  "lang": "es",
+  "clave": {
+   "t": "bolsillo",
+   "b": "retiro",
+   "minor": 43800
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En tu retiro tienes $438. En ahorros en total tienes $1,898."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "¿Cuánto tengo en mi retiro?",
+  "lang": "es",
+  "clave": {
+   "t": "bolsillo",
+   "b": "meta",
+   "minor": 85000
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En tu retiro tienes $438. En ahorros en total tienes $1,898."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "¿Cuánto gasté en retiro?",
+  "lang": "es",
+  "clave": {
+   "t": "bolsillo",
+   "b": "retiro",
+   "minor": 43800
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En este mes gastaste $0 en Retiro (0 gastos)."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "¿Cuánto gasté en ropa este mes?",
+  "lang": "es",
+  "clave": {
+   "t": "gasto",
+   "nom": "Ropa",
+   "mes": "2027-02",
+   "minor": 9000
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En este mes gastaste $90 en Ropa (1 gasto)."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "¿Cuánto gasté en ropa este mes?",
+  "lang": "es",
+  "clave": {
+   "t": "gasto",
+   "nom": "Café",
+   "mes": "2027-02",
+   "minor": 26400
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En este mes gastaste $90 en Ropa (1 gasto)."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "¿Cuánto tengo en mi retiro?",
+  "lang": "es",
+  "clave": {
+   "t": "gasto",
+   "nom": "Ropa",
+   "mes": "2027-02",
+   "minor": 9000
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En tu retiro tienes $438. En ahorros en total tienes $1,898."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "did I already pay the rent?",
+  "lang": "en",
+  "clave": {
+   "t": "pago",
+   "nom": "Rent",
+   "esta": "no",
+   "minor": 370000,
+   "f": "2027-02-22"
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Not yet: \"Rent\" is still to pay — C$3,700, due February 22, 2027."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "did I already pay Vidora?",
+  "lang": "en",
+  "clave": {
+   "t": "pago",
+   "nom": "Vidora",
+   "esta": "si",
+   "minor": 50400
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Yes: \"Vidora\" is paid — C$504, on 2027-02-05."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "did I already pay Vidora?",
+  "lang": "en",
+  "clave": {
+   "t": "pago",
+   "nom": "Rent",
+   "esta": "no",
+   "minor": 370000,
+   "f": "2027-02-22"
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Yes: \"Vidora\" is paid — C$504, on 2027-02-05."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "have I paid the internet?",
+  "lang": "en",
+  "clave": {
+   "t": "pago",
+   "nom": "Phone",
+   "esta": "no",
+   "minor": 54000,
+   "f": "2027-02-19"
+  },
+  "r": {
+   "kind": "answer",
+   "v": "I don't find it paid this month or recorded as a live due: if you paid it outside Faro, record it and the answer changes."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "How much did I spend on rent?",
+  "lang": "en",
+  "clave": {
+   "t": "pago",
+   "nom": "Rent",
+   "esta": "no",
+   "minor": 370000,
+   "f": "2027-02-22"
+  },
+  "r": {
+   "kind": "answer",
+   "v": "In this month you spent C$0 on Rent (0 expenses)."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "did the internet payment go out?",
+  "lang": "en",
+  "clave": {
+   "t": "pago",
+   "nom": "Phone",
+   "esta": "no",
+   "minor": 54000,
+   "f": "2027-02-19"
+  },
+  "r": {
+   "kind": "unknown"
+  },
+  "mano": "mudo"
+ },
+ {
+  "q": "How much do I have in my goal?",
+  "lang": "en",
+  "clave": {
+   "t": "bolsillo",
+   "b": "meta",
+   "minor": 1186800
+  },
+  "r": {
+   "kind": "answer",
+   "v": "In your goal you have C$11,868. In savings in total you have C$42,222."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "How much do I have in my goal?",
+  "lang": "en",
+  "clave": {
+   "t": "bolsillo",
+   "b": "retiro",
+   "minor": 2111100
+  },
+  "r": {
+   "kind": "answer",
+   "v": "In your goal you have C$11,868. In savings in total you have C$42,222."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "How much did I spend on retirement?",
+  "lang": "en",
+  "clave": {
+   "t": "bolsillo",
+   "b": "retiro",
+   "minor": 2111100
+  },
+  "r": {
+   "kind": "answer",
+   "v": "In your retirement you have C$21,111. In savings in total you have C$42,222."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "How much did I spend on toys this month?",
+  "lang": "en",
+  "clave": {
+   "t": "gasto",
+   "nom": "Toys",
+   "mes": "2027-02",
+   "minor": 69000
+  },
+  "r": {
+   "kind": "answer",
+   "v": "In this month you spent C$690 on Toys (1 expense)."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "How much did I spend on toys this month?",
+  "lang": "en",
+  "clave": {
+   "t": "gasto",
+   "nom": "Fruit",
+   "mes": "2027-02",
+   "minor": 50500
+  },
+  "r": {
+   "kind": "answer",
+   "v": "In this month you spent C$690 on Toys (1 expense)."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "How much do I have in my goal?",
+  "lang": "en",
+  "clave": {
+   "t": "gasto",
+   "nom": "Toys",
+   "mes": "2027-02",
+   "minor": 69000
+  },
+  "r": {
+   "kind": "answer",
+   "v": "In your goal you have C$11,868. In savings in total you have C$42,222."
+  },
+  "mano": "otra pregunta"
+ }
+]
