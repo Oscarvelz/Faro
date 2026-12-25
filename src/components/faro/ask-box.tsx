@@ -1749,7 +1749,13 @@ export function AskBox() {
           una sola vez, bajo la primera respuesta guardada. */}
       {result?.kind === "answer" && echo ? (
         <button type="button" className="ask-echo" data-anchor="ask-echo" onClick={() => { setRecFocus(echo.id); setRecOpen(true); }}>
-          <History size={13} aria-hidden /> <span>{L(`Ya preguntaste esto el ${entryDateLabel(echo, lang)}: ${echo.verdict}`, `You already asked this on ${entryDateLabel(echo, lang)}: ${echo.verdict}`)}</span>
+          {/* 1.3.1058: la forma asentada por Oscar en el banco del
+              principal: la tableta de 48 con el icono de 24 centrado
+              y estirada al alto del texto, el texto a 13 con
+              interlineado 1.35, y la cita en pasado con su
+              introducción («La respuesta fue:»). */}
+          <span className="ask-echo-tab" aria-hidden><History size={24} /></span>
+          <span className="ask-echo-text">{L(`Preguntaste esto el ${entryDateLabel(echo, lang)}. La respuesta fue: ${echo.verdict}`, `You asked this on ${entryDateLabel(echo, lang)}. The answer was: ${echo.verdict}`)}</span>
         </button>
       ) : null}
       {result?.kind === "answer" && taught ? (

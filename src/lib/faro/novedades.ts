@@ -50,6 +50,17 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1058",
+    date: "2026-12-24",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "La pregunta repetida, en su tarjeta", en: "The repeated question, in its card" },
+    points: {
+      es: ["Cuando preguntas algo que ya habías preguntado, la tarjeta que te lo recuerda lleva su icono en su propia tableta y la respuesta de aquel día citada en pasado: «Preguntaste esto el… La respuesta fue: …»."],
+      en: ["When you ask something you had already asked, the card that reminds you carries its icon in its own tablet and that day's answer quoted in the past: \"You asked this on… The answer was: …\"."],
+    },
+  },
+  {
     version: "1.3.1057",
     date: "2026-12-24",
     level: "menor",
