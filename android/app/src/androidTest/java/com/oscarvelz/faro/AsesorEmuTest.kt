@@ -170,10 +170,13 @@ class AsesorEmuTest {
     private fun actividadViva(simple: String, segundos: Int = 30): android.app.Activity {
         val limite = System.currentTimeMillis() + segundos * 1000L
         while (System.currentTimeMillis() < limite) {
-            val acts = androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry.getInstance()
-                .getActivitiesInStage(androidx.test.runner.lifecycle.Stage.RESUMED)
-            val a = acts.firstOrNull { it.javaClass.simpleName == simple }
-            if (a != null) return a
+            var hallada: android.app.Activity? = null
+            instr.runOnMainSync {
+                hallada = androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry.getInstance()
+                    .getActivitiesInStage(androidx.test.runner.lifecycle.Stage.RESUMED)
+                    .firstOrNull { it.javaClass.simpleName == simple }
+            }
+            if (hallada != null) return hallada!!
             Thread.sleep(500)
         }
         fail("no se reanudó la actividad $simple")
