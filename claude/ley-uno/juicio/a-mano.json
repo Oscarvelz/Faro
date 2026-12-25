@@ -1,0 +1,650 @@
+[
+{
+"q": "¿me alcanza para $111?",
+"lang": "es",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 33400,
+"sin": 79000,
+"minor": 11100
+},
+"r": {
+"kind": "answer",
+"v": "Sí, te alcanza — y te sobran $790 para cerrar el mes."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "¿puedo gastar 675?",
+"lang": "es",
+"clave": {
+"t": "cabe",
+"si": false,
+"resto": -23000,
+"sin": 22600,
+"minor": 67500
+},
+"r": {
+"kind": "answer",
+"v": "Sí. Después de ese gasto te quedan $226 del mes."
+},
+"mano": "falso"
+},
+{
+"q": "¿puedo con un gasto de $1440.00?",
+"lang": "es",
+"clave": {
+"t": "cabe",
+"si": false,
+"resto": -99500,
+"sin": -53900,
+"minor": 144000
+},
+"r": {
+"kind": "answer",
+"v": "No, con lo anotado no puedes con ese gasto. Tu queda de hoy es $901; lo programado del mes te deja en $445; con el gasto de una vez ($1,440) el mes cierra en -$995 (te faltan $995). El menú de vueltas — lo mínimo que tendría que cambiar: que el gasto de una vez baje a $445; que entren $995 más antes del 25 de noviembre de 2026."
+},
+"mano": "bien"
+},
+{
+"q": "¿puedo pagar una cuenta de $605?",
+"lang": "es",
+"clave": {
+"t": "cabe",
+"si": false,
+"resto": -16000,
+"sin": 29600,
+"minor": 60500
+},
+"r": {
+"kind": "answer",
+"v": "Sí. Después de ese gasto te quedan $296 del mes."
+},
+"mano": "falso"
+},
+{
+"q": "¿me puedo dar un gusto de 1260?",
+"lang": "es",
+"clave": {
+"t": "cabe",
+"si": false,
+"resto": -81500,
+"sin": -35900,
+"minor": 126000
+},
+"r": {
+"kind": "answer",
+"v": "No alcanza para gustos: libres hay -$456 y el gusto cuesta $1,260."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "¿puedo comprar una silla de $178.00?",
+"lang": "es",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 26700,
+"sin": 72300,
+"minor": 17800
+},
+"r": {
+"kind": "answer",
+"v": "Sí. Después de ese gasto te quedan $723 del mes."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "si gasto $1080, ¿quedo en rojo?",
+"lang": "es",
+"clave": {
+"t": "rojo",
+"si": false,
+"resto": -63500,
+"sin": -17900,
+"minor": 108000
+},
+"r": {
+"kind": "answer",
+"v": "No: con lo programado cierras el mes en $445 y tu punto más bajo es $445 — ningún día en negativo."
+},
+"mano": "falso"
+},
+{
+"q": "si pago 310, ¿quedo en negativo?",
+"lang": "es",
+"clave": {
+"t": "rojo",
+"si": true,
+"resto": 13500,
+"sin": 59100,
+"minor": 31000
+},
+"r": {
+"kind": "answer",
+"v": "No: con lo programado cierras el mes en $445 y tu punto más bajo es $445 — ningún día en negativo."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "¿llego a fin de mes si gasto $740.00?",
+"lang": "es",
+"clave": {
+"t": "rojo",
+"si": false,
+"resto": -29500,
+"sin": 16100,
+"minor": 74000
+},
+"r": {
+"kind": "answer",
+"v": "Falta una cuenta con su saldo anotado para caminar tu saldo día a día."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "si gasto $178, ¿cuánto me queda?",
+"lang": "es",
+"clave": {
+"t": "rojo",
+"si": true,
+"resto": 26700,
+"sin": 72300,
+"minor": 17800
+},
+"r": {
+"kind": "answer",
+"v": "Si gastaras eso, te quedarían $723: la resta del mes ($901) menos los $178 que gastarías."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "¿cuánto puedo gastar?",
+"lang": "es",
+"clave": {
+"t": "libre",
+"minor": 44500,
+"dia": 3708,
+"sin": 90100
+},
+"r": {
+"kind": "answer",
+"v": "Hoy puedes gastar hasta $37.08 sin pasarte: es tu Queda del mes ($445, con lo reservado ya fuera y la resta en $901) repartida entre los 12 días que quedan, hoy incluido."
+},
+"mano": "bien"
+},
+{
+"q": "¿cuánto me queda libre?",
+"lang": "es",
+"clave": {
+"t": "libre",
+"minor": 44500,
+"dia": 3708,
+"sin": 90100
+},
+"r": {
+"kind": "answer",
+"v": "Te quedan $445 para cerrar el mes, ya con $456 reservados para los pagos que faltan y tus presupuestos; la resta del mes va en $901."
+},
+"mano": "bien"
+},
+{
+"q": "¿cuánto puedo gastar este mes?",
+"lang": "es",
+"clave": {
+"t": "libre",
+"minor": 44500,
+"dia": 3708,
+"sin": 90100
+},
+"r": {
+"kind": "need-amount"
+},
+"mano": "mudo"
+},
+{
+"q": "¿cuánto me sobra este mes?",
+"lang": "es",
+"clave": {
+"t": "libre",
+"minor": 44500,
+"dia": 3708,
+"sin": 90100
+},
+"r": {
+"kind": "answer",
+"v": "Este mes, por ahora, te sobran $445: la Queda de Central va en $445 con lo que falta reservado."
+},
+"mano": "bien"
+},
+{
+"q": "¿cuánto me queda para cerrar el mes?",
+"lang": "es",
+"clave": {
+"t": "libre",
+"minor": 44500,
+"dia": 3708,
+"sin": 90100
+},
+"r": {
+"kind": "answer",
+"v": "Te quedan $445 para terminar el mes, ya con $456 reservados y la resta del mes en $901: entraron $1,633 y salieron $732. Esa queda es parte de tu total de $976, con $0 en ahorros y $75 que te deben."
+},
+"mano": "bien"
+},
+{
+"q": "can I afford C$17000?",
+"lang": "en",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 729600,
+"sin": 1180600,
+"minor": 1700000
+},
+"r": {
+"kind": "answer",
+"v": "Yes. After that spend, C$11,806 is left for the month."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "can I spend 26550?",
+"lang": "en",
+"clave": {
+"t": "cabe",
+"si": false,
+"resto": -225400,
+"sin": 225600,
+"minor": 2655000
+},
+"r": {
+"kind": "answer",
+"v": "Yes. After that spend, C$2,256 is left for the month."
+},
+"mano": "falso"
+},
+{
+"q": "I want to spend C$46100.00, can I?",
+"lang": "en",
+"clave": {
+"t": "cabe",
+"si": false,
+"resto": -2180400,
+"sin": -1729400,
+"minor": 4610000
+},
+"r": {
+"kind": "answer",
+"v": "No, with what's recorded you can't take that expense on. Your left today is C$28,806; what's scheduled this month leaves you at C$24,296; with the one-time expense (C$46,100) the month closes at -C$21,804 (you're short C$21,804). The flip menu — the least that would have to change: the one-time expense dropping to C$24,296; C$21,804 more coming in before November 24, 2026."
+},
+"mano": "bien"
+},
+{
+"q": "can I pay a C$25850 bill?",
+"lang": "en",
+"clave": {
+"t": "cabe",
+"si": false,
+"resto": -155400,
+"sin": 295600,
+"minor": 2585000
+},
+"r": {
+"kind": "answer",
+"v": "Yes. After that spend, C$2,956 is left for the month."
+},
+"mano": "falso"
+},
+{
+"q": "can I treat myself to something for 40350?",
+"lang": "en",
+"clave": {
+"t": "cabe",
+"si": false,
+"resto": -1605400,
+"sin": -1154400,
+"minor": 4035000
+},
+"r": {
+"kind": "answer",
+"v": "It doesn't fit as a treat: you have -C$4,510 free and it costs C$40,350."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "can I buy a chair for C$6050.00?",
+"lang": "en",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 1824600,
+"sin": 2275600,
+"minor": 605000
+},
+"r": {
+"kind": "answer",
+"v": "Yes. After that spend, C$22,756 is left for the month."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "if I spend C$34550, do I go in the red?",
+"lang": "en",
+"clave": {
+"t": "rojo",
+"si": false,
+"resto": -1025400,
+"sin": -574400,
+"minor": 3455000
+},
+"r": {
+"kind": "answer",
+"v": "No: with what's scheduled you close the month at C$24,296 and your low point is C$24,296 — no day in negative."
+},
+"mano": "falso"
+},
+{
+"q": "if I pay 13350, am I in the negative?",
+"lang": "en",
+"clave": {
+"t": "rojo",
+"si": true,
+"resto": 1094600,
+"sin": 1545600,
+"minor": 1335000
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "do I make it to the end of the month if I spend C$27250.00?",
+"lang": "en",
+"clave": {
+"t": "rojo",
+"si": false,
+"resto": -295400,
+"sin": 155600,
+"minor": 2725000
+},
+"r": {
+"kind": "answer",
+"v": "An account with its balance recorded is needed to walk your balance day by day."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "if I spend C$6050, how much is left?",
+"lang": "en",
+"clave": {
+"t": "rojo",
+"si": true,
+"resto": 1824600,
+"sin": 2275600,
+"minor": 605000
+},
+"r": {
+"kind": "answer",
+"v": "If you spent that, you'd have C$22,756 left: the month subtraction (C$28,806) minus the C$6,050 you'd spend."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "how much can I spend?",
+"lang": "en",
+"clave": {
+"t": "libre",
+"minor": 2429600,
+"dia": 202467,
+"sin": 2880600
+},
+"r": {
+"kind": "answer",
+"v": "Today you can spend up to C$2,024.66 without going over: it's what's left of your month (C$28,806) spread over the 12 days remaining, today included."
+},
+"mano": "bien"
+},
+{
+"q": "how much is free?",
+"lang": "en",
+"clave": {
+"t": "libre",
+"minor": 2429600,
+"dia": 202467,
+"sin": 2880600
+},
+"r": {
+"kind": "answer",
+"v": "There's no free money today: the subtraction gives -C$4,510. Below is why, piece by piece."
+},
+"mano": "falso"
+},
+{
+"q": "how much can I spend this month?",
+"lang": "en",
+"clave": {
+"t": "libre",
+"minor": 2429600,
+"dia": 202467,
+"sin": 2880600
+},
+"r": {
+"kind": "need-amount"
+},
+"mano": "mudo"
+},
+{
+"q": "how much is left over this month?",
+"lang": "en",
+"clave": {
+"t": "libre",
+"minor": 2429600,
+"dia": 202467,
+"sin": 2880600
+},
+"r": {
+"kind": "answer",
+"v": "This month, so far, you have left C$24,296: the Center's leftover stands at C$24,296 with what's ahead reserved."
+},
+"mano": "bien"
+},
+{
+"q": "how much do I have left to close the month?",
+"lang": "en",
+"clave": {
+"t": "libre",
+"minor": 2429600,
+"dia": 202467,
+"sin": 2880600
+},
+"r": {
+"kind": "answer",
+"v": "You have C$24,296 left to finish the month, with C$4,510 reserved and the subtraction at C$28,806: C$32,758 came in and C$3,952 went out. That left is part of your C$30,506 total, with C$0 in savings and C$1,700 owed to you."
+},
+"mano": "bien"
+},
+{
+"q": "¿me alcanza para $111?",
+"lang": "es",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 33400,
+"sin": 79000,
+"minor": 11100
+},
+"r": {
+"kind": "answer",
+"v": "Sí, te alcanza — y te sobran $334 para cerrar el mes."
+},
+"mano": "otra pregunta",
+"fabricada": true
+},
+{
+"q": "¿puedo gastar 675?",
+"lang": "es",
+"clave": {
+"t": "cabe",
+"si": false,
+"resto": -23000,
+"sin": 22600,
+"minor": 67500
+},
+"r": {
+"kind": "answer",
+"v": "No. Después de ese gasto te quedan $226 del mes."
+},
+"mano": "otra pregunta",
+"fabricada": true
+},
+{
+"q": "¿puedo con un gasto de $1440.00?",
+"lang": "es",
+"clave": {
+"t": "cabe",
+"si": false,
+"resto": -99500,
+"sin": -53900,
+"minor": 144000
+},
+"r": {
+"kind": "answer",
+"v": "Sí, con lo anotado no puedes con ese gasto. Tu queda de hoy es $901; lo programado del mes te deja en $445; con el gasto de una vez ($1,440) el mes cierra en -$995 (te faltan $995). El menú de vueltas — lo mínimo que tendría que cambiar: que el gasto de una vez baje a $445; que entren $995 más antes del 25 de noviembre de 2026."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿puedo con un gasto de $1440.00?",
+"lang": "es",
+"clave": {
+"t": "cabe",
+"si": false,
+"resto": -99500,
+"sin": -53900,
+"minor": 144000
+},
+"r": {
+"kind": "answer",
+"v": "No, con lo anotado no puedes con ese gasto. Tu queda de hoy es $901; lo programado del mes te deja en $901; con el gasto de una vez ($1,440) el mes cierra en -$995 (te faltan $995). El menú de vueltas — lo mínimo que tendría que cambiar: que el gasto de una vez baje a $445; que entren $995 más antes del 25 de noviembre de 2026."
+},
+"mano": "bien",
+"fabricada": true
+},
+{
+"q": "¿cuánto puedo gastar?",
+"lang": "es",
+"clave": {
+"t": "libre",
+"minor": 44500,
+"dia": 3708,
+"sin": 90100
+},
+"r": {
+"kind": "answer",
+"v": "Hoy puedes gastar hasta $75.08 sin pasarte: es tu Queda del mes ($445, con lo reservado ya fuera y la resta en $901) repartida entre los 12 días que quedan, hoy incluido."
+},
+"mano": "otra pregunta",
+"fabricada": true
+},
+{
+"q": "¿cuánto puedo gastar?",
+"lang": "es",
+"clave": {
+"t": "libre",
+"minor": 44500,
+"dia": 3708,
+"sin": 90100
+},
+"r": {
+"kind": "answer",
+"v": "Hoy puedes gastar hasta $901 sin pasarte: es tu Queda del mes ($445, con lo reservado ya fuera y la resta en $901) repartida entre los 12 días que quedan, hoy incluido."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿cuánto me queda libre?",
+"lang": "es",
+"clave": {
+"t": "libre",
+"minor": 44500,
+"dia": 3708,
+"sin": 90100
+},
+"r": {
+"kind": "answer",
+"v": "Te quedan $901 para cerrar el mes, ya con $456 reservados para los pagos que faltan y tus presupuestos; la resta del mes va en $901."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿cuánto me queda para cerrar el mes?",
+"lang": "es",
+"clave": {
+"t": "libre",
+"minor": 44500,
+"dia": 3708,
+"sin": 90100
+},
+"r": {
+"kind": "answer",
+"v": "Te quedan $450 para terminar el mes, ya con $456 reservados y la resta del mes en $901: entraron $1,633 y salieron $732. Esa queda es parte de tu total de $976, con $0 en ahorros y $75 que te deben."
+},
+"mano": "otra pregunta",
+"fabricada": true
+},
+{
+"q": "I want to spend C$46100.00, can I?",
+"lang": "en",
+"clave": {
+"t": "cabe",
+"si": false,
+"resto": -2180400,
+"sin": -1729400,
+"minor": 4610000
+},
+"r": {
+"kind": "answer",
+"v": "Yes, with what's recorded you can't take that expense on. Your left today is C$28,806; what's scheduled this month leaves you at C$24,296; with the one-time expense (C$46,100) the month closes at -C$21,804 (you're short C$21,804). The flip menu — the least that would have to change: the one-time expense dropping to C$24,296; C$21,804 more coming in before November 24, 2026."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "how much can I spend?",
+"lang": "en",
+"clave": {
+"t": "libre",
+"minor": 2429600,
+"dia": 202467,
+"sin": 2880600
+},
+"r": {
+"kind": "answer",
+"v": "Today you can spend up to C$2,400.50 without going over: it's what's left of your month (C$28,806) spread over the 12 days remaining, today included."
+},
+"mano": "otra pregunta",
+"fabricada": true
+},
+{
+"q": "how much is left over this month?",
+"lang": "en",
+"clave": {
+"t": "libre",
+"minor": 2429600,
+"dia": 202467,
+"sin": 2880600
+},
+"r": {
+"kind": "answer",
+"v": "This month, so far, you have left C$28,806: the Center's leftover stands at C$24,296 with what's ahead reserved."
+},
+"mano": "falso",
+"fabricada": true
+}
+]

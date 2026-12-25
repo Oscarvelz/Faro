@@ -1,0 +1,5 @@
+/* LIBROS DE LA LEY UNO · los del taller con dos o tres pagos programados que faltan por salir este mes. Los de agenda, pero sin cobros con fecha: el motor suma esos cobros a lo programado y la casa aún no ha fallado si debe. */
+import { HOY, LIBROS as LS, PILOTOS as PS, PROG, TODOS as TS, libroDe as base, type Libro } from "../../agenda/examen/libros.ts"; import { hechos } from "../../taller/libros.ts"; export { HOY, PROG, type Libro }; export const LIBROS = LS, PILOTOS = PS, TODOS = TS;
+export function libroDe(L: Libro): any { const s = base(L); for (const x of s.lent) delete x.dueOn; return s; }
+/** Enteros en la moneda del libro: lo que queda hoy, y lo programado que falta por salir este mes. */
+export const cuentas = (L: Libro) => { const s = (o: any) => hechos(L, o, "2026-11-01", HOY).reduce((a, x) => a + x.amt, 0), queda = s("ingreso") - s("gasto"), prog = PROG[L.id].filter((x) => x[0] <= "2026-11-30").reduce((a, x) => a + x[1], 0); return { queda, prog, libre: queda - prog }; };

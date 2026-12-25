@@ -5,7 +5,7 @@ Orden permanente de la casa (2026-12-25): especializar el territorio de la cabez
 ## Dónde estoy
 La fila está terminada: 18 familias, el repaso de mis jueces (`repaso-jueces/`) y la mirada de conjunto (`conjunto/`). Sigue lo que la casa falle y las versiones 2, que piden material nuevo.
 
-Cerrada la fila entera con vetos de frontera (`fila/`). Sigue `ley-uno`: las formas de «¿puedo gastar X?» que el motor contesta solo sin restar lo programado.
+Cerrada la fila entera con vetos de frontera (`fila/`). Abierta: **ley-uno** (`ley-uno/`), las formas de «¿puedo gastar X?» que el motor contesta sin restar lo programado. Sello A puesto.
 
 ## Cerrado
 | Veta | Carpeta | Cuenta | Estado |
