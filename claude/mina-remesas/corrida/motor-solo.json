@@ -1,0 +1,75 @@
+{
+ "examen 1 · dentro": {
+  "motor solo": {
+   "otra pregunta": 52,
+   "bien": 47,
+   "mudo": 39,
+   "falso": 3,
+   "otra pregunta, con la cifra buena": 19
+  },
+  "manos 2 delante": {
+   "reescribe: bien": 149,
+   "deja pasar: otra pregunta": 7,
+   "deja pasar: mudo": 2,
+   "deja pasar: bien": 2
+  }
+ },
+ "examen 1 · fuera": {
+  "motor solo": {
+   "contesta algo": 166,
+   "no contesta": 99
+  },
+  "manos 2 delante": {
+   "deja pasar": 262,
+   "se mete": 3
+  }
+ },
+ "examen 2 · dentro": {
+  "motor solo": {
+   "otra pregunta": 79,
+   "mudo": 25,
+   "bien": 26,
+   "falso": 2,
+   "otra pregunta, con la cifra buena": 2
+  },
+  "manos 2 delante": {
+   "deja pasar: otra pregunta": 50,
+   "deja pasar: mudo": 12,
+   "reescribe: bien": 63,
+   "deja pasar: bien": 9
+  }
+ },
+ "examen 2 · fuera": {
+  "motor solo": {
+   "contesta algo": 83,
+   "no contesta": 61
+  },
+  "manos 2 delante": {
+   "deja pasar": 144
+  }
+ },
+ "examen 3 · dentro": {
+  "motor solo": {
+   "otra pregunta": 61,
+   "otra pregunta, con la cifra buena": 15,
+   "bien": 37,
+   "mudo": 16
+  },
+  "manos 2 delante": {
+   "reescribe: bien": 75,
+   "deja pasar: otra pregunta": 26,
+   "deja pasar: bien": 18,
+   "reescribe: otra pregunta": 2,
+   "deja pasar: mudo": 8
+  }
+ },
+ "examen 3 · fuera": {
+  "motor solo": {
+   "contesta algo": 94,
+   "no contesta": 66
+  },
+  "manos 2 delante": {
+   "deja pasar": 160
+  }
+ }
+}

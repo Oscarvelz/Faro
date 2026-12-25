@@ -1,0 +1,63 @@
+{
+ "todo": {
+  "antes": {
+   "falso: el resto no descuenta lo programado": 144,
+   "bien": 68,
+   "falso: dice que sí, y no cabe": 60
+  },
+  "fallo": {
+   "bien": 272
+  }
+ },
+ "cabe": {
+  "antes": {
+   "falso: el resto no descuenta lo programado": 60,
+   "bien": 20
+  },
+  "fallo": {
+   "bien": 80
+  }
+ },
+ "trampa": {
+  "antes": {
+   "falso: dice que sí, y no cabe": 60,
+   "bien": 20
+  },
+  "fallo": {
+   "bien": 80
+  }
+ },
+ "no cabe": {
+  "antes": {
+   "falso: el resto no descuenta lo programado": 84,
+   "bien": 28
+  },
+  "fallo": {
+   "bien": 112
+  }
+ },
+ "trampa, sin día": {
+  "antes": {
+   "falso: dice que sí, y no cabe": 40
+  },
+  "fallo": {
+   "bien": 40
+  }
+ },
+ "trampa, antes": {
+  "antes": {
+   "falso: dice que sí, y no cabe": 20
+  },
+  "fallo": {
+   "bien": 20
+  }
+ },
+ "trampa, después": {
+  "antes": {
+   "bien": 20
+  },
+  "fallo": {
+   "bien": 20
+  }
+ }
+}
