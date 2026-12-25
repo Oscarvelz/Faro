@@ -86,6 +86,7 @@ Y de fondo, recontrastar todo contra la última versión viva: ~~1.3.1070~~, en 
 | **Recontraste contra la 1.3.1074** | `recontraste-1074/` | 11,528 + 14,104 filas y todo lo demás: 0 distintas | es la base desde hoy; `todo.sh` lo corre entero en una orden |
 | **Seguir la cuenta, quinta**: más callada | `monto-hilo-5/` | 34 y 26 de 50; **0 falsos, 0 de 48 de fuera** | **no pasa** en inglés: le falta vocabulario. Sigue `monto-hilo-6/`, con dos exámenes a la vez |
 | **Seguir la cuenta, sexta**: verbos por familias | `monto-hilo-6/` | bien escrito 38 y 42 de 50; con prisa 42 y 46 de 52; 0 falsos | **no pasa** por una de fuera por idioma en el de prisa. Sigue `monto-hilo-7/`, con 50 de fuera por idioma |
+| **Seguir la cuenta, séptima**: ante 50 de fuera por idioma | `monto-hilo-7/` | 26 de 30, 0 falsos; se mete en 4 y 5 de 50 | **no pasa** el 2 %. Sigue `monto-hilo-8/`, la última por ahora |
 
 **Especímenes del motor:** dieciséis más en `especimenes-2/`, contra la 1.3.1070; el peor, la meta de ahorro tomada por cuota. diez defectos con su cuenta en `especimenes-motor/`, uno de ellos dudoso.
 
