@@ -1,4 +1,4 @@
-# Sello C · 2026-12-25T09:19:17Z · la carpeta entera al entregar
+# Sello C · 2026-12-25T09:19:48Z · la carpeta entera al entregar
 7e0d16cbc75fc6127133968de8f71c7f6f9f80a9c2647203efd25edc586328a7  ./LEEME.md
 81fd36703708e0597348f48141940ed33f54053c1a1934e7e1d60dc3041fa6eb  ./PRONOSTICO.md
 7bb1ca4655deb3a1aec4b38d4adada0acbbf5f97707057d2166420992d1e764a  ./REGLAS.md
