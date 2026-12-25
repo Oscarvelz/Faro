@@ -1,28 +1,84 @@
 {
  "id": "M5",
- "hoy": "2026-11-18",
+ "quien": "estilista que renta una silla en un salon de Houston",
+ "oficio": "estilista",
+ "retrato": "Mujer inventada, estilista, renta una silla en un salon de Houston. Madre sola de dos ninas. Manda dinero a su mama en Chinandega. Cobra por dia en efectivo y con tarjeta, mas propinas, muy disparejo. Paga la renta de la silla cada semana, productos, renta del apartamento, daycare, super, gasolina, telefono, ofrenda de la iglesia y remesas. Tres tarjetas en dolares, una compra a plazos en Ashley, checking, savings, caja de efectivo y una cuenta pequena en cordobas en Nicaragua. Una clienta, Keisha Brown, le debe.",
+ "hoy": "2026-11-20",
  "display": "USD",
- "movimientos": 250,
+ "tasa": {
+  "rateE4": 366243,
+  "cordobasPorDolar": 36.6243
+ },
  "cuentas": [
   {
-   "id": "cta-shop",
-   "nombre": "Shop Cash",
+   "id": "cta-checking",
+   "nombre": "Chase Checking",
    "moneda": "USD",
-   "saldo": 275000
+   "saldo": 142650
   },
   {
-   "id": "cta-cord",
-   "nombre": "Caja Cordoba",
+   "id": "cta-savings",
+   "nombre": "Savings Kids",
+   "moneda": "USD",
+   "saldo": 86000
+  },
+  {
+   "id": "cta-cash",
+   "nombre": "Cash Box",
+   "moneda": "USD",
+   "saldo": 41200
+  },
+  {
+   "id": "cta-nica",
+   "nombre": "Cuenta Nicaragua",
    "moneda": "NIO",
-   "saldo": 380000
+   "saldo": 530000
   }
  ],
  "tarjetas": [
   {
-   "id": "card-shop",
-   "nombre": "Shop Visa",
+   "id": "card-capital",
+   "nombre": "Capital One",
    "moneda": "USD",
-   "saldo": 134000
+   "saldo": 248000,
+   "minimo": 7500,
+   "venceDia": 8,
+   "aprBps": 2899,
+   "limite": 400000
+  },
+  {
+   "id": "card-discover",
+   "nombre": "Discover",
+   "moneda": "USD",
+   "saldo": 96500,
+   "minimo": 3500,
+   "venceDia": 17,
+   "aprBps": 2499,
+   "limite": 250000
+  },
+  {
+   "id": "card-chase",
+   "nombre": "Chase Freedom",
+   "moneda": "USD",
+   "saldo": 31500,
+   "minimo": 2500,
+   "venceDia": 23,
+   "aprBps": 2199,
+   "limite": 150000
   }
- ]
+ ],
+ "prestamo": {
+  "id": "loan-ashley",
+  "nombre": "Ashley Furniture",
+  "monto": 144000,
+  "moneda": "USD",
+  "cuota": 12000
+ },
+ "leDebe": {
+  "id": "lent-keisha",
+  "persona": "Keisha Brown",
+  "monto": 14500,
+  "moneda": "USD"
+ },
+ "movimientos": 393
 }

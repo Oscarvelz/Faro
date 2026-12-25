@@ -1,142 +1,783 @@
-[
- {
-  "id": "E-01",
-  "texto": "¿Cuánto gasté este mes?",
-  "via": "cascada",
-  "kind": "answer",
-  "visible": "En este mes gastaste C$25,529.59 (34 gastos). Aparte, las cuotas de préstamo del periodo suman C$1,200: son pago de deuda, no gasto, y no entran en esa cifra.",
-  "eco": null,
-  "pregunta": null,
-  "filas": [],
-  "oferta": null,
-  "oidoGrande": false,
-  "diff": {
-   "cambios": []
-  }
- },
- {
-  "id": "E-02",
-  "texto": "¿Y el mes pasado?",
-  "via": "seguimiento",
-  "kind": "answer",
-  "visible": "Siguiendo tu pregunta — en el mes pasado gastaste C$34,028 — de 49 líneas.",
-  "eco": null,
-  "pregunta": null,
-  "filas": [],
-  "oferta": null,
-  "oidoGrande": false,
-  "diff": {
-   "cambios": []
-  }
- },
- {
-  "id": "E-03",
-  "texto": "¿Por qué?",
-  "via": "cascada",
-  "kind": "answer",
-  "visible": "Sale de tu pregunta «¿cuanto gaste el mes pasado?», contando estas piezas: el mes pasado C$34,028.",
-  "eco": null,
-  "pregunta": null,
-  "filas": [],
-  "oferta": null,
-  "oidoGrande": false,
-  "diff": {
-   "cambios": []
-  }
- },
- {
-  "id": "E-04",
-  "texto": "apuntame 380 de gasolina de hoy",
-  "via": "relato",
-  "kind": null,
-  "visible": "Esto es lo que entendí:\n\n¿Lo asiento así?",
-  "eco": "Esto es lo que entendí:\n\n¿Lo asiento así?",
-  "pregunta": null,
-  "filas": [
-   {
-    "monto": 38000,
-    "desde": null,
-    "hacia": null,
-    "fecha": "2026-11-18",
-    "categoria": "f-transporte",
-    "concepto": "Gasolina"
-   }
-  ],
-  "oferta": null,
-  "oidoGrande": false,
-  "diff": {
-   "cambios": [
-    {
-     "tipo": "linea_agregada",
-     "id": "02c38522-297f-4a12-aa1f-6d53d7d97a1d",
-     "despues": {
-      "id": "02c38522-297f-4a12-aa1f-6d53d7d97a1d",
-      "seriesId": "2bbfa256-328a-4b5a-96ce-290fb5da1684",
-      "monthKey": "2026-11",
-      "kind": "expense-variable",
-      "concept": "Gasolina",
-      "amountMinor": 38000,
-      "currency": "NIO",
-      "active": true,
-      "note": "",
-      "categoryId": "f-transporte",
-      "subId": "f.transporte.gasolina",
-      "recurring": false,
-      "storeId": "",
-      "providerId": "",
-      "productCode": "",
-      "productUrl": "",
-      "cadence": "",
-      "nextDue": "",
-      "aprBps": 0,
-      "balanceMinor": null,
-      "balanceCurrency": "NIO",
-      "icon": "",
-      "history": [],
-      "bookedOn": "2026-11-18",
-      "startedOn": ""
-     }
+{
+  "versionApp": "1.3.1059",
+  "mundo": "M1",
+  "hoy": "2026-11-18",
+  "sinCabeza": null,
+  "totalTurnos": 12,
+  "resumenCabezas": {
+    "oido": {
+      "llamadas": 7,
+      "votos": 7,
+      "abstenciones": 0
+    },
+    "forma": {
+      "llamadas": 5,
+      "votos": 2,
+      "abstenciones": 3
+    },
+    "familia-segunda": {
+      "llamadas": 7,
+      "votos": 7,
+      "abstenciones": 0
+    },
+    "ciudadano": {
+      "llamadas": 1,
+      "votos": 0,
+      "abstenciones": 1
     }
-   ]
-  }
- },
- {
-  "id": "E-05",
-  "texto": "apuntame 50 de bus",
-  "via": "relato",
-  "kind": null,
-  "visible": "Esto es lo que entendí:\n\n¿Lo asiento así?",
-  "eco": "Esto es lo que entendí:\n\n¿Lo asiento así?",
-  "pregunta": null,
-  "filas": [
-   {
-    "monto": 5000,
-    "desde": null,
-    "hacia": null,
-    "fecha": "2026-11-18",
-    "categoria": "f-transporte",
-    "concepto": "Bus de la ruta 110"
-   }
-  ],
-  "oferta": null,
-  "oidoGrande": false,
-  "diff": {
-   "cambios": []
-  }
- },
- {
-  "id": "E-06",
-  "texto": "sí",
-  "via": "acuse",
-  "kind": "unknown",
-  "visible": "",
-  "eco": null,
-  "pregunta": null,
-  "filas": [],
-  "oferta": null,
-  "oidoGrande": false,
-  "diff": {
-   "cambios": []
-  }
- }
-]
+  },
+  "turnos": [
+    {
+      "id": "E-01",
+      "hilo": "H",
+      "idioma": "es",
+      "texto": "¿Cuánto gasté este mes?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "historia",
+      "verdict": "En este mes gastaste C$25,529.59 (34 gastos). Aparte, las cuotas de préstamo del periodo suman C$1,200: son pago de deuda, no gasto, y no entran en esa cifra.",
+      "pieces": [
+        {
+          "label": "este mes",
+          "value": ""
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "historia",
+              "p": 0.9729635910723046
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "E-02",
+      "hilo": "H",
+      "idioma": "es",
+      "texto": "¿Y el mes pasado?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "seguimiento",
+      "kind": "answer",
+      "family": "historia",
+      "verdict": "Siguiendo tu pregunta — en el mes pasado gastaste C$34,028 — de 49 líneas.",
+      "pieces": [
+        {
+          "label": "el mes pasado",
+          "value": ""
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "E-03",
+      "hilo": "H",
+      "idioma": "es",
+      "texto": "¿Por qué?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "porque",
+      "verdict": "Sale de tu pregunta «¿cuanto gaste el mes pasado?», contando estas piezas: el mes pasado C$34,028.",
+      "pieces": [
+        {
+          "label": "el mes pasado",
+          "value": ""
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "historia",
+              "p": 0.7688967433309537
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "E-04",
+      "hilo": "A",
+      "idioma": "es",
+      "texto": "apuntame 380 de gasolina de hoy",
+      "confirmar": true,
+      "tocaCrear": false,
+      "via": "relato",
+      "kind": "drafts",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": "Esto es lo que entendí:\n\n¿Lo asiento así?",
+      "question": null,
+      "filas": [
+        {
+          "origen": "relato",
+          "op": "gasto",
+          "monto": 38000,
+          "moneda": "NIO",
+          "concepto": "Gasolina",
+          "categoria": "f-transporte",
+          "subcategoria": "f.transporte.gasolina",
+          "desde": null,
+          "desdeEtiqueta": null,
+          "hacia": null,
+          "haciaEtiqueta": null,
+          "fecha": "2026-11-18",
+          "duplicado": null,
+          "tarjeta": null,
+          "montoOrigen": null,
+          "monedaOrigen": null,
+          "estimado": false,
+          "ladoDeuda": null,
+          "prestamo": null,
+          "meDeben": null,
+          "saldoRestante": null,
+          "monedaDeuda": null
+        }
+      ],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": "relato",
+      "toast": "Quedó asentado en tu libro.",
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": [
+        {
+          "zona": "lines",
+          "tipo": "linea_agregada",
+          "id": "arnes-000001",
+          "antes": null,
+          "despues": {
+            "monthKey": "2026-11",
+            "id": "arnes-000001",
+            "seriesId": "arnes-000002",
+            "kind": "expense-variable",
+            "concept": "Gasolina",
+            "amountMinor": 38000,
+            "currency": "NIO",
+            "active": true,
+            "note": "",
+            "categoryId": "f-transporte",
+            "subId": "f.transporte.gasolina",
+            "recurring": false,
+            "storeId": "",
+            "providerId": "",
+            "productCode": "",
+            "productUrl": "",
+            "cadence": "",
+            "nextDue": "",
+            "aprBps": 0,
+            "balanceMinor": null,
+            "balanceCurrency": "NIO",
+            "icon": "",
+            "history": [],
+            "bookedOn": "2026-11-18",
+            "startedOn": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "E-05",
+      "hilo": "B",
+      "idioma": "es",
+      "texto": "apuntame 50 de bus",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "relato",
+      "kind": "drafts",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": "Esto es lo que entendí:\n\n¿Lo asiento así?",
+      "question": null,
+      "filas": [
+        {
+          "origen": "relato",
+          "op": "gasto",
+          "monto": 5000,
+          "moneda": "NIO",
+          "concepto": "Bus de la ruta 110",
+          "categoria": "f-transporte",
+          "subcategoria": "f.transporte.publico",
+          "desde": null,
+          "desdeEtiqueta": null,
+          "hacia": null,
+          "haciaEtiqueta": null,
+          "fecha": "2026-11-18",
+          "duplicado": null,
+          "tarjeta": null,
+          "montoOrigen": null,
+          "monedaOrigen": null,
+          "estimado": false,
+          "ladoDeuda": null,
+          "prestamo": null,
+          "meDeben": null,
+          "saldoRestante": null,
+          "monedaDeuda": null
+        }
+      ],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "E-06",
+      "hilo": "B",
+      "idioma": "es",
+      "texto": "sí",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "acuse",
+      "kind": "acuse",
+      "family": null,
+      "verdict": "",
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "ninguna",
+              "p": 0.8207070802647494
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "E-07",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "¿me registras un gasto de 300 en farmacia?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "unknown",
+      "family": null,
+      "verdict": null,
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": true,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "ninguna",
+              "p": 0.36789730151181693
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "E-08",
+      "hilo": null,
+      "idioma": "en",
+      "texto": "what about spending in October",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "historia",
+      "verdict": "Leak spending · October 2026: C$400 went out over 4 entries.",
+      "pieces": [
+        {
+          "label": "Leak spending",
+          "value": ""
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 2,
+          "votos": 2,
+          "abstenciones": 0,
+          "detalle": [
+            "F6",
+            "F6"
+          ]
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "historia",
+              "p": 0.5501193184815936
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "E-09",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "deuda que tengo con mi hermano",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "deudas",
+      "verdict": "No tienes a Mi hermano en tu libro: no hay ninguna deuda anotada con ese nombre.",
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 2,
+          "votos": 2,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar",
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "deudas",
+              "p": 0.7927346852304189
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "E-10",
+      "hilo": null,
+      "idioma": "es",
+      "texto": "¿cuánto debo en la tarjeta?",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "cascada",
+      "kind": "answer",
+      "family": "deudas",
+      "verdict": "En tarjetas debes C$69,530: Visa Turno C$38,400 · Visa Guardia C$21,750 · Visa Noche C$9,380.",
+      "pieces": [
+        {
+          "label": "Visa Turno",
+          "value": ""
+        },
+        {
+          "label": "Visa Guardia",
+          "value": ""
+        },
+        {
+          "label": "Visa Noche",
+          "value": ""
+        }
+      ],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            "no-anotar"
+          ]
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 1,
+          "votos": 1,
+          "abstenciones": 0,
+          "detalle": [
+            {
+              "familia": "deudas",
+              "p": 0.8222567701353654
+            }
+          ]
+        },
+        "ciudadano": {
+          "llamadas": 1,
+          "votos": 0,
+          "abstenciones": 1,
+          "detalle": [
+            null
+          ]
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "E-11",
+      "hilo": "EXP",
+      "idioma": "es",
+      "texto": "exporta mis gastos de octubre",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "exportacion",
+      "kind": "tarjeta",
+      "family": null,
+      "verdict": "Tarjeta de exportación lista: alcance=month, clave=2026-10, territorios=[gastos]",
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    },
+    {
+      "id": "E-12",
+      "hilo": "EXP",
+      "idioma": "es",
+      "texto": "mejor de noviembre",
+      "confirmar": false,
+      "tocaCrear": false,
+      "via": "exportacion-ajuste",
+      "kind": "tarjeta",
+      "family": null,
+      "verdict": "Tarjeta de exportación lista: alcance=month, clave=2026-11, territorios=[gastos]",
+      "pieces": [],
+      "echo": null,
+      "question": null,
+      "filas": [],
+      "duplicadosBorrador": false,
+      "offer": null,
+      "oidoGrande": false,
+      "confirmado": null,
+      "toast": null,
+      "cabezas": {
+        "oido": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "forma": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "familia-segunda": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        },
+        "ciudadano": {
+          "llamadas": 0,
+          "votos": 0,
+          "abstenciones": 0,
+          "detalle": []
+        }
+      },
+      "diffLibro": []
+    }
+  ]
+}

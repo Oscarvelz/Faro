@@ -2,2201 +2,1801 @@
  {
   "id": "M6-001",
   "seccion": "A",
-  "texto": "en la casa, cuanto se me fue en gas de cocina desde octubre",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "mira cuanto gaste en comida en octubre pero solo los gastos de mas de 300 cordobas"
  },
  {
   "id": "M6-002",
   "seccion": "A",
-  "texto": "el pasaje de septiembre contra agosto cual dolio mas",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "eh comparame lo que gane en la finca en septiembre octubre y noviembre cual mes fue el mas alto"
  },
  {
   "id": "M6-003",
   "seccion": "A",
-  "texto": "cuanto queda en la caja de la casa",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "cuanto fue el promedio por semana de mi pago en la finca en octubre que ya estabamos en cosecha"
  },
  {
   "id": "M6-004",
   "seccion": "A",
-  "texto": "how much gas de cocina did I buy in October",
   "hilo": null,
-  "idioma": "en",
+  "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "que porcentaje de todo lo que me entro en octubre se fue en gastos de comida"
  },
  {
   "id": "M6-005",
   "seccion": "A",
-  "texto": "la visa casa cuanto debe hoy",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "fijate que quiero saber cuantas veces eche gasolina en la Uno en octubre y cuanto sumo"
  },
  {
   "id": "M6-006",
   "seccion": "A",
-  "texto": "y la gas de cocina esa cuanto debe",
   "hilo": null,
-  "idioma": "es",
+  "idioma": "en",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "When was the last time I changed the oil on my motorcycle and how much did it cost?"
  },
  {
   "id": "M6-007",
   "seccion": "A",
-  "texto": "la tercera tarjeta es la mas chica cuanto debe",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "me alcanza lo que tengo en Efectivo Bolsillo para pagar una cuota de la moto"
  },
  {
   "id": "M6-008",
   "seccion": "A",
-  "texto": "cuanto junte en quincenas en septiembre",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "a ver cuanto me queda todavia por pagar de la moto en MotoCentro Matagalpa"
  },
  {
   "id": "M6-009",
   "seccion": "A",
-  "texto": "los dos regalos del cuatro suman cuanto",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "cuanto gaste en octubre en repuestos de celulares pero solo los que pague en cordobas sin meter el taller ni las pantallas en dolares"
  },
  {
   "id": "M6-010",
   "seccion": "A",
-  "texto": "en octubre no compre en farmacia el 19",
   "hilo": null,
-  "idioma": "es",
+  "idioma": "en",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "How much did I spend on screens and parts in US dollars from July through November, converted to cordobas?"
  },
  {
   "id": "M6-011",
   "seccion": "A",
-  "texto": "la compra rara de octubre en dolares",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "decime cual fue el ultimo gasto que anote hoy domingo y cuanto fue"
  },
  {
   "id": "M6-012",
   "seccion": "A",
-  "texto": "me alcanza la caja para la renta del casa",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "o sea entre Carlos Zeledon y Wendy Arauz cuanto me deben juntos ahorita"
  },
  {
   "id": "M6-013",
   "seccion": "A",
-  "texto": "hoy cuanto gaste en la farmacia",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "cuanto gaste en entretenimiento en septiembre que estuve guardado ahorrando"
  },
  {
   "id": "M6-014",
   "seccion": "A",
-  "texto": "what did I spend today on the route",
   "hilo": null,
-  "idioma": "en",
+  "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "en agosto octubre y noviembre cuanto gaste en gasolina de la moto en cada mes y cual fue mayor"
  },
  {
   "id": "M6-015",
   "seccion": "A",
-  "texto": "el pan del domingo de octubre en la casa",
   "hilo": null,
-  "idioma": "es",
+  "idioma": "en",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "What percent of my November income went toward regular expenses so far, without loan payments or savings?"
  },
  {
   "id": "M6-016",
   "seccion": "A",
-  "texto": "comer fuera julio contra agosto en la casa",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "cuanto llevo pagado a mi compa Danilo Mairena y cuanto le debo todavia"
  },
  {
   "id": "M6-017",
   "seccion": "A",
-  "texto": "cuanto llevo de pulperia este noviembre",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "este cuantas veces fui a Comedor Dona Luisa en noviembre sin contar el expres y cuanto pague ahi"
  },
  {
   "id": "M6-018",
   "seccion": "A",
-  "texto": "el bus extra de julio cuanto fue",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "cuando fue que me devolvieron plata por el repuesto danado y cuanto me reembolsaron"
  },
  {
   "id": "M6-019",
   "seccion": "A",
-  "texto": "sumame las tres visas de la casa",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "si agarro solo los gastos de mas de 500 cordobas que hice desde Banco Matagalpa en noviembre sin cuotas ni ahorro cuanto suman"
  },
  {
   "id": "M6-020",
   "seccion": "A",
-  "texto": "cual de mis visas cobra mas",
   "hilo": null,
-  "idioma": "es",
+  "idioma": "en",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "How much did I earn from weekend phone repairs in total across all five months?"
  },
  {
   "id": "M6-021",
   "seccion": "A",
-  "texto": "la renta del casa de octubre",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "mira el 16 de octubre compre dos lotes de vidrio templado del mismo precio cuanto era cada uno"
  },
  {
   "id": "M6-022",
   "seccion": "A",
-  "texto": "el pago del quince de noviembre ya cayo",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "me alcanza lo de Ahorro Finca para cancelarle completo a Danilo Mairena hoy"
  },
  {
   "id": "M6-023",
   "seccion": "A",
-  "texto": "mercado y pulperia de noviembre cada uno",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "cuanto fue el promedio semanal que me pagaron en la finca en julio antes de la cosecha"
  },
  {
   "id": "M6-024",
   "seccion": "A",
-  "texto": "cuanto llevo de cafe desde julio",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "en cuanto me subio el cuarto donde mi tia Carmen de septiembre a octubre"
  },
  {
   "id": "M6-025",
   "seccion": "A",
-  "texto": "la luz de noviembre ya salio",
   "hilo": null,
-  "idioma": "es",
+  "idioma": "en",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "Did I spend more on Mercado Guanuca in August, September, or October?"
  },
  {
   "id": "M6-026",
   "seccion": "A",
-  "texto": "did October market beat September",
   "hilo": null,
-  "idioma": "en",
+  "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "cuanto gaste en botas de hule y camisas de campo desde julio hasta hoy"
  },
  {
   "id": "M6-027",
   "seccion": "A",
-  "texto": "octubre sin la renta cuanto queda",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "a ver en noviembre cuanto me falta para topar el presupuesto de 6000 de alimentos"
  },
  {
   "id": "M6-028",
   "seccion": "A",
-  "texto": "de lo que entre en octubre cuanto se fue",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "cuanto pague de Bus a Matagalpa entre el primero y el 15 de octubre"
  },
  {
   "id": "M6-029",
   "seccion": "A",
-  "texto": "el gasto mas gordo de la semana pasada",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "sumame lo que tengo en Banco Matagalpa Efectivo Bolsillo y Ahorro Finca todo junto"
  },
  {
   "id": "M6-030",
   "seccion": "A",
-  "texto": "cuanto hay en total en la caja",
   "hilo": null,
-  "idioma": "es",
+  "idioma": "en",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "How many times did I buy from Pulperia El Cafetal in October and what was the total?"
  },
  {
   "id": "M6-031",
   "seccion": "A",
-  "texto": "farmacia de julio cuanto fue",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "cuanto llevo apartado para Ahorro Finca de julio a noviembre"
  },
  {
   "id": "M6-032",
   "seccion": "A",
-  "texto": "pasaje de septiembre",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "eh en noviembre gaste mas en gasolina de la moto o en el bus a Matagalpa y por cuanto"
  },
  {
   "id": "M6-033",
   "seccion": "A",
-  "texto": "noviembre de mercado contra octubre",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "que dia pague las baterias y flex en dolares este mes y cuanto dio eso en cordobas"
  },
  {
   "id": "M6-034",
   "seccion": "A",
-  "texto": "luz de agosto",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "en octubre cuanto me sobro despues de mis gastos y las cuotas que pague ese mes sin contar lo apartado"
  },
  {
   "id": "M6-035",
   "seccion": "A",
-  "texto": "how much coffee in September",
   "hilo": null,
-  "idioma": "en",
+  "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "cuantas cuotas de la moto llevo pagadas ya y cuanto suman"
  },
  {
   "id": "M6-036",
   "seccion": "A",
-  "texto": "el reembolso de octubre",
   "hilo": null,
-  "idioma": "es",
+  "idioma": "en",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "Who owes me money for a phone screen repair and how much is it?"
  },
  {
   "id": "M6-037",
   "seccion": "A",
-  "texto": "comida fuera de noviembre hasta hoy",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "cuanto gaste en recargas Tigo entre julio y noviembre"
  },
  {
   "id": "M6-038",
   "seccion": "A",
-  "texto": "renta de noviembre",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "mira si quito el cuarto de mi tia Carmen cuanto fueron todos mis demas gastos en noviembre sin cuotas ni ahorro"
  },
  {
   "id": "M6-039",
   "seccion": "A",
-  "texto": "cuanto entro a la casa en octubre",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "en octubre tuve mas gastos en Mercado Guanuca o en Repuestos Celulares El Norte con todo y taller y dolares"
  },
  {
   "id": "M6-040",
   "seccion": "A",
-  "texto": "cuanto gaste hoy",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "cual fue el pago de la finca mas alto que recibi en octubre y que fecha cayo"
  },
  {
   "id": "M6-041",
   "seccion": "A",
-  "texto": "el corte de agosto",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "cuanto gaste en Billar y refrescos desde julio hasta noviembre"
  },
  {
   "id": "M6-042",
   "seccion": "A",
-  "texto": "cuanto llevo de mercado desde julio",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "que porcentaje de mis ingresos de noviembre vino de las reparaciones de celulares"
  },
  {
   "id": "M6-043",
   "seccion": "A",
-  "texto": "la luz de septiembre",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "me alcanza lo de Banco Matagalpa para pagar de un tiro el cuarto de diciembre de 2400 y dos cuotas de la moto"
  },
  {
   "id": "M6-044",
   "seccion": "A",
-  "texto": "pasaje de noviembre hasta hoy",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "cuanto gaste en total en gastos de mas de 1000 cordobas en octubre sin contar cuotas ni ahorro"
  },
  {
   "id": "M6-045",
   "seccion": "A",
-  "texto": "cuanto entro en septiembre a la casa",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "si juntara lo que me deben Carlos y Wendy me alcanzaria para pagarle lo que le debo a Danilo"
  },
  {
   "id": "M6-046",
   "seccion": "B",
-  "texto": "cuanto llevo de gas de cocina este mes",
-  "hilo": "M6-B1",
+  "hilo": "B1",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "mira cuanto me entro en total en octubre entre la finca los celulares y el reembolso"
  },
  {
   "id": "M6-047",
   "seccion": "B",
-  "texto": "de donde sale ese numero",
-  "hilo": "M6-B1",
+  "hilo": "B1",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "quitame el reembolso y los celulares dejame solo la finca de ese mes"
  },
  {
   "id": "M6-048",
   "seccion": "B",
-  "texto": "sin el domingo",
-  "hilo": "M6-B1",
+  "hilo": "B1",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "y en septiembre cuanto habia ganado en la finca antes que arrancara el corte"
  },
  {
   "id": "M6-049",
   "seccion": "B",
-  "texto": "pasalo a dolares",
-  "hilo": "M6-B1",
+  "hilo": "B1",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "bueno y cuanto fue la diferencia entre esos dos meses en la finca"
  },
  {
   "id": "M6-050",
   "seccion": "B",
-  "texto": "dejalo ahi no sigas con la casa",
-  "hilo": "M6-B1",
+  "hilo": "B1",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "ahora decime cuanto saque en reparaciones de celulares en noviembre hasta hoy"
  },
  {
   "id": "M6-051",
   "seccion": "B",
-  "texto": "cuanto debe la visa casa",
-  "hilo": "M6-B2",
+  "hilo": "B1",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "cual de los cuatro domingos de noviembre me fue mejor con los celulares"
  },
  {
   "id": "M6-052",
   "seccion": "B",
-  "texto": "y la otra la gas de cocina",
-  "hilo": "M6-B2",
+  "hilo": "B1",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "y ese dinero de los celulares a cual cuenta entra siempre"
  },
  {
   "id": "M6-053",
   "seccion": "B",
-  "texto": "esa primera cuanto era",
-  "hilo": "M6-B2",
-  "idioma": "es",
+  "hilo": "B1",
+  "idioma": "en",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "What was my weekly average from phone repairs in November?"
  },
  {
   "id": "M6-054",
   "seccion": "B",
-  "texto": "por que la casa debe mas",
-  "hilo": "M6-B2",
+  "hilo": "B2",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "cuanto gaste en octubre en todo lo de repuestos de celulares incluyendo pantallas en dolares el taller y los vidrios"
  },
  {
   "id": "M6-055",
   "seccion": "B",
-  "texto": "ya estuvo lo de la casa",
-  "hilo": "M6-B2",
+  "hilo": "B2",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "no esperate quita las pantallas en dolares dejame solo lo que pague en cordobas"
  },
  {
   "id": "M6-056",
   "seccion": "B",
-  "texto": "la luz de la casa en octubre cuanto fue",
-  "hilo": "M6-B3",
+  "hilo": "B2",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "y de esos de cordobas cuales pasaron de 500 cordobas o sea cuantos fueron"
  },
  {
   "id": "M6-057",
   "seccion": "B",
-  "texto": "ahora el cafe de ese mes",
-  "hilo": "M6-B3",
+  "hilo": "B2",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "ah y cuanto me habian devuelto en el reembolso de Repuestos El Norte en octubre"
  },
  {
   "id": "M6-058",
   "seccion": "B",
-  "texto": "volve a la luz de la casa",
-  "hilo": "M6-B3",
+  "hilo": "B2",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "si al total de repuestos de octubre con dolares le resto ese reembolso cuanto queda neto"
  },
  {
   "id": "M6-059",
   "seccion": "B",
-  "texto": "gracias casa",
-  "hilo": "M6-B3",
+  "hilo": "B2",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "y las pantallas en dolares de octubre de cual cuenta las pague"
  },
  {
   "id": "M6-060",
   "seccion": "B",
-  "texto": "how much were fares in October",
-  "hilo": "M6-B4",
+  "hilo": "B2",
   "idioma": "en",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "How much were those October screens in US dollars before converting?"
  },
  {
   "id": "M6-061",
   "seccion": "B",
-  "texto": "and the extra rides",
-  "hilo": "M6-B4",
-  "idioma": "en",
+  "hilo": "B3",
+  "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "cuanto llevo gastado en alimentos en noviembre"
  },
  {
   "id": "M6-062",
   "seccion": "B",
-  "texto": "which was bigger",
-  "hilo": "M6-B4",
-  "idioma": "en",
+  "hilo": "B3",
+  "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "sacame de ahi los dos almuerzos de Comedor Luisa expres"
  },
  {
   "id": "M6-063",
   "seccion": "B",
-  "texto": "forget the household question",
-  "hilo": "M6-B4",
-  "idioma": "en",
+  "hilo": "B3",
+  "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "y solo contando compras de alimentos de mas de 300 cordobas este mes cuanto suma"
  },
  {
   "id": "M6-064",
   "seccion": "B",
-  "texto": "cuanto hay en la caja",
-  "hilo": "M6-B4",
+  "hilo": "B3",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "comparando julio agosto y octubre en cual gaste mas en comida"
  },
  {
   "id": "M6-065",
   "seccion": "B",
-  "texto": "pasalo a dolares otra vez",
-  "hilo": "M6-B5",
+  "hilo": "B3",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "en octubre me pase del tope de 6000 en alimentos y por cuanto"
  },
  {
   "id": "M6-066",
   "seccion": "B",
-  "texto": "alcanza para la renta",
-  "hilo": "M6-B5",
+  "hilo": "B3",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "cuanto fue lo ultimo que pague en Mercado Guanuca ayer sabado"
  },
  {
   "id": "M6-067",
   "seccion": "B",
-  "texto": "ok casa",
-  "hilo": "M6-B5",
+  "hilo": "B4",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "cuanto gaste en transporte fijo en octubre entre el bus y la gasolina"
  },
  {
   "id": "M6-068",
   "seccion": "B",
-  "texto": "cuanto entro a la casa en octubre",
-  "hilo": "M6-B5",
+  "hilo": "B4",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "de eso cuanto fue puro bus a Matagalpa"
  },
  {
   "id": "M6-069",
   "seccion": "B",
-  "texto": "incluye el reembolso",
-  "hilo": "M6-B6",
+  "hilo": "B4",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "y el mes anterior septiembre cuanto fue de puro bus"
  },
  {
   "id": "M6-070",
   "seccion": "B",
-  "texto": "sin el reembolso",
-  "hilo": "M6-B6",
+  "hilo": "B4",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "cambiando un poco cuando fue el cambio de aceite de la moto en agosto y cuanto costo"
  },
  {
   "id": "M6-071",
   "seccion": "B",
-  "texto": "ya casa",
-  "hilo": "M6-B6",
+  "hilo": "B4",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "el de noviembre costo mas caro que ese de agosto"
  },
  {
   "id": "M6-072",
   "seccion": "B",
-  "texto": "comida fuera de septiembre",
-  "hilo": "M6-B6",
+  "hilo": "B4",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "volviendo al bus de noviembre cuantas veces lo tome este mes"
  },
  {
   "id": "M6-073",
   "seccion": "B",
-  "texto": "me equivoque era agosto casa",
-  "hilo": "M6-B6",
-  "idioma": "es",
+  "hilo": "B4",
+  "idioma": "en",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "And how much was my last gas fill-up on Friday November 20?"
  },
  {
   "id": "M6-074",
   "seccion": "B",
-  "texto": "esa de agosto de donde sale casa",
-  "hilo": "M6-B7",
+  "hilo": "B5",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "en total cuanto debo juntando la moto de MotoCentro y lo de mi compa Danilo"
  },
  {
   "id": "M6-075",
   "seccion": "B",
-  "texto": "bueno casa",
-  "hilo": "M6-B7",
+  "hilo": "B5",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "de lo de Danilo que fechas le he hecho abonos"
  },
  {
   "id": "M6-076",
   "seccion": "B",
-  "texto": "pulperia de noviembre",
-  "hilo": "M6-B7",
+  "hilo": "B5",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "y de la moto cuantas cuotas de 3200 me faltan para terminar"
  },
  {
   "id": "M6-077",
   "seccion": "B",
-  "texto": "y el cafe de noviembre casa",
-  "hilo": "M6-B7",
+  "hilo": "B5",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "ahora al reves cuando quedamos que me paga Carlos Zeledon lo de la pantalla"
  },
  {
   "id": "M6-078",
   "seccion": "B",
-  "texto": "los dos cada cifra",
-  "hilo": "M6-B8",
+  "hilo": "B5",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "y Wendy Arauz cuanto es lo que me debe ella"
  },
  {
   "id": "M6-079",
   "seccion": "B",
-  "texto": "dale casa",
-  "hilo": "M6-B8",
+  "hilo": "B5",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "si cobrara lo de los dos y se lo diera a Danilo cuanto le quedaria debiendo a el"
  },
  {
   "id": "M6-080",
   "seccion": "B",
-  "texto": "la visa tercera tarjeta cuanto debe",
-  "hilo": "M6-B8",
-  "idioma": "es",
+  "hilo": "B6",
+  "idioma": "en",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "How much have I paid my aunt Carmen for the room from July to November?"
  },
  {
   "id": "M6-081",
   "seccion": "B",
-  "texto": "pasame eso a dolares casa",
-  "hilo": "M6-B8",
-  "idioma": "es",
+  "hilo": "B6",
+  "idioma": "en",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "Which account does that room payment come out of?"
  },
  {
   "id": "M6-082",
   "seccion": "B",
-  "texto": "y la casa en dolares",
-  "hilo": "M6-B8",
+  "hilo": "B6",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "y aparte del cuarto cuanto pague de ropa y botas en julio agosto y octubre"
  },
  {
   "id": "M6-083",
   "seccion": "B",
-  "texto": "sumalas casa",
-  "hilo": "M6-B9",
+  "hilo": "B6",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "en septiembre compre algo de billar o salidas"
  },
  {
   "id": "M6-084",
   "seccion": "B",
-  "texto": "la farmacia de julio de la casa",
-  "hilo": "M6-B9",
+  "hilo": "B6",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "y en noviembre cuanto llevo en entretenimiento contando el almuerzo de hoy domingo"
  },
  {
   "id": "M6-085",
   "seccion": "B",
-  "texto": "en octubre no hubo",
-  "hilo": "M6-B9",
+  "hilo": "B6",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "quitando ese almuerzo de hoy cuanto fue solo el billar de noviembre"
  },
  {
   "id": "M6-086",
   "seccion": "B",
-  "texto": "y hoy la farmacia",
-  "hilo": "M6-B9",
+  "hilo": "B7",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "cuanto tengo ahorita en Banco Matagalpa"
  },
  {
   "id": "M6-087",
   "seccion": "B",
-  "texto": "cierra casa",
-  "hilo": "M6-B10",
+  "hilo": "B7",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "si de ahi pago una cuota de la moto y los 4000 que le debo a Danilo cuanto me quedaria en el banco"
  },
  {
   "id": "M6-088",
   "seccion": "B",
-  "texto": "mercado de julio",
-  "hilo": "M6-B10",
+  "hilo": "B7",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "y cuanto tengo en Ahorro Finca aparte de eso"
  },
  {
   "id": "M6-089",
   "seccion": "B",
-  "texto": "sacame la fuente",
-  "hilo": "M6-B10",
+  "hilo": "B7",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "pasame el saldo de Banco Matagalpa a dolares a la tasa del libro"
  },
  {
   "id": "M6-090",
   "seccion": "B",
-  "texto": "ahora agosto",
-  "hilo": "M6-B10",
+  "hilo": "B7",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "y en Efectivo Bolsillo cuanto ando ahorita"
  },
  {
   "id": "M6-091",
   "seccion": "C",
-  "texto": "no julio otra vez",
-  "hilo": "M6-C1",
+  "hilo": "C1",
   "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "confirmar": true,
+  "tocaCrear": true,
+  "texto": "apuntame 650 cordobas que pague hoy en Repuestos Celulares El Norte desde Efectivo Bolsillo"
  },
  {
   "id": "M6-092",
   "seccion": "C",
-  "texto": "ya estuvo casa",
-  "hilo": "M6-C1",
+  "hilo": "C1",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "cuanto llevo entonces en Repuestos Celulares El Norte en noviembre sin taller ni dolares"
  },
  {
   "id": "M6-093",
   "seccion": "C",
-  "texto": "anota combustible de hoy",
-  "hilo": "M6-C2",
+  "hilo": "C1",
   "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "confirmar": true,
+  "tocaCrear": false,
+  "texto": "ah no perdon eran 560 no 650 corregilo"
  },
  {
   "id": "M6-094",
   "seccion": "C",
-  "texto": "cuanto llevo de combustible este mes",
-  "hilo": "M6-C2",
+  "hilo": "C1",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "ok entonces en cuanto quedo Repuestos Celulares El Norte de noviembre"
  },
  {
   "id": "M6-095",
   "seccion": "C",
-  "texto": "me entraron de un trabajo extra",
-  "hilo": "M6-C3",
+  "hilo": "C1",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "y cuanto me quedo en Efectivo Bolsillo despues de ese gasto"
  },
  {
   "id": "M6-096",
   "seccion": "C",
-  "texto": "ya quedo ese ingreso casa",
-  "hilo": "M6-C3",
-  "idioma": "es",
+  "hilo": "C1",
+  "idioma": "en",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "How many times have I bought at Repuestos Celulares El Norte this month now?"
  },
  {
   "id": "M6-097",
   "seccion": "C",
-  "texto": "pase plata de la caja al ahorro",
-  "hilo": "M6-C4",
+  "hilo": "C2",
   "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "confirmar": true,
+  "tocaCrear": true,
+  "texto": "anota que hoy me pagaron 750 cordobas por arreglar un telefono en Efectivo Bolsillo"
  },
  {
   "id": "M6-098",
   "seccion": "C",
-  "texto": "bajo la caja de la casa",
-  "hilo": "M6-C4",
+  "hilo": "C2",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "cuanto llevo ganado en reparaciones de celulares en noviembre contando ese"
  },
  {
   "id": "M6-099",
   "seccion": "C",
-  "texto": "gaste en repuesto y no se cuanto",
-  "hilo": "M6-C5",
+  "hilo": "C2",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "y cuanto tengo ahora en Efectivo Bolsillo"
  },
  {
   "id": "M6-100",
   "seccion": "C",
-  "texto": "ayer compre algo sin monto",
-  "hilo": "M6-C5",
+  "hilo": "C2",
   "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "confirmar": true,
+  "tocaCrear": true,
+  "texto": "metele tambien 250 cordobas de Gasolina moto Uno de hoy en Efectivo Bolsillo"
  },
  {
   "id": "M6-101",
   "seccion": "C",
-  "texto": "anota el pasaje de hoy",
-  "hilo": "M6-C6",
+  "hilo": "C2",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "en cuanto quedo la gasolina de noviembre con eso"
  },
  {
   "id": "M6-102",
   "seccion": "C",
-  "texto": "entraron de una venta",
-  "hilo": "M6-C6",
-  "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "hilo": "C3",
+  "idioma": "en",
+  "confirmar": true,
+  "tocaCrear": true,
+  "texto": "Move 1500 cordobas today from Banco Matagalpa to Ahorro Finca."
  },
  {
   "id": "M6-103",
   "seccion": "C",
-  "texto": "I spent a little on milk yesterday",
-  "hilo": "M6-C7",
-  "idioma": "en",
+  "hilo": "C3",
+  "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "cuanto quedo en Banco Matagalpa ahora"
  },
  {
   "id": "M6-104",
   "seccion": "C",
-  "texto": "dos gastos chicos bus y cafe",
-  "hilo": "M6-C7",
+  "hilo": "C3",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "y en Ahorro Finca cuanto tengo ya"
  },
  {
   "id": "M6-105",
   "seccion": "C",
-  "texto": "recibi el reembolso",
-  "hilo": null,
+  "hilo": "C3",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "me sigue alcanzando Banco Matagalpa para pagar dos cuotas de la moto"
  },
  {
   "id": "M6-106",
   "seccion": "C",
-  "texto": "compre algo y no se de que caja",
-  "hilo": null,
+  "hilo": "C3",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "y cuanto me sobraria en el banco si pagara esas dos cuotas"
  },
  {
   "id": "M6-107",
   "seccion": "C",
-  "texto": "pague la luz sin moneda",
   "hilo": null,
   "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "confirmar": true,
+  "tocaCrear": true,
+  "texto": "registra 28 dolares que pague ayer por dos pantallas en linea desde Banco Matagalpa"
  },
  {
   "id": "M6-108",
   "seccion": "C",
-  "texto": "anota bolsas del 2 de noviembre",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "apuntame una compra en Mercado Guanuca de hoy"
  },
  {
   "id": "M6-109",
   "seccion": "C",
-  "texto": "aparte un poco para el mes",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "me entraron 600 cordobas hoy"
  },
  {
   "id": "M6-110",
   "seccion": "C",
-  "texto": "le debo a un proveedor",
   "hilo": null,
   "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "confirmar": true,
+  "tocaCrear": true,
+  "texto": "anota que hoy le preste 500 cordobas a Wendy Arauz desde Efectivo Bolsillo"
  },
  {
   "id": "M6-111",
   "seccion": "C",
-  "texto": "entraron de una venta suelta",
   "hilo": null,
-  "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "idioma": "en",
+  "confirmar": true,
+  "tocaCrear": true,
+  "texto": "Log a 140 cordoba lunch at Comedor Dona Luisa today paid from Efectivo Bolsillo."
  },
  {
   "id": "M6-112",
   "seccion": "C",
-  "texto": "gaste en servilletas",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "pasa dinero de Efectivo Bolsillo para Ahorro Finca"
  },
  {
   "id": "M6-113",
   "seccion": "C",
-  "texto": "anota el hielo",
   "hilo": null,
   "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "confirmar": true,
+  "tocaCrear": true,
+  "texto": "aparta 700 cordobas hoy para Ahorro Finca desde Banco Matagalpa"
  },
  {
   "id": "M6-114",
   "seccion": "C",
-  "texto": "borra el ultimo gasto casa",
   "hilo": null,
   "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "confirmar": true,
+  "tocaCrear": true,
+  "texto": "poneme 175 cordobas de Recarga Tigo con fecha 21 de noviembre desde Efectivo Bolsillo"
  },
  {
   "id": "M6-115",
   "seccion": "C",
-  "texto": "sigue la farmacia de hoy casa",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "anota 340 cordobas de botas nuevas de hoy"
  },
  {
   "id": "M6-116",
   "seccion": "D",
-  "texto": "borra el corte de pelo de agosto casa",
-  "hilo": "M6-D1",
+  "hilo": "D1",
   "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "confirmar": true,
+  "tocaCrear": false,
+  "texto": "borra el ultimo gasto que anote hoy el de cafe y nacatamal"
  },
  {
   "id": "M6-117",
   "seccion": "D",
-  "texto": "quedo el corte",
-  "hilo": "M6-D1",
+  "hilo": "D1",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "sigue apareciendo ese gasto de 135 en el libro"
  },
  {
   "id": "M6-118",
   "seccion": "D",
-  "texto": "borra un regalo del cuatro",
-  "hilo": "M6-D2",
+  "hilo": "D1",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "en cuanto quedo gastos hormiga en noviembre"
  },
  {
   "id": "M6-119",
   "seccion": "D",
-  "texto": "el primero casa",
-  "hilo": "M6-D2",
+  "hilo": "D1",
   "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "confirmar": true,
+  "tocaCrear": false,
+  "texto": "pensandolo bien restauralo que si lo pague yo"
  },
  {
   "id": "M6-120",
   "seccion": "D",
-  "texto": "cuantos regalos quedan",
-  "hilo": "M6-D3",
+  "hilo": "D1",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "ya volvio a salir el cafe y nacatamal de 135"
  },
  {
   "id": "M6-121",
   "seccion": "D",
-  "texto": "borra el viaje a marte",
-  "hilo": "M6-D3",
+  "hilo": "D1",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "y el almuerzo de hoy de 245 tambien sigue ahi verdad"
  },
  {
   "id": "M6-122",
   "seccion": "D",
-  "texto": "cambia la luz de julio",
-  "hilo": "M6-D4",
+  "hilo": "D2",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "quitame el gasto de 380 cordobas del 16 de octubre"
  },
  {
   "id": "M6-123",
   "seccion": "D",
-  "texto": "mueve la renta de octubre",
-  "hilo": "M6-D4",
+  "hilo": "D2",
   "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "confirmar": true,
+  "tocaCrear": false,
+  "texto": "borra nada mas el primero de los dos de Vidrio templado lote"
  },
  {
   "id": "M6-124",
   "seccion": "D",
-  "texto": "deshaz el ultimo cambio casa",
-  "hilo": "M6-D5",
+  "hilo": "D2",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "cuantos lotes de vidrio templado quedan ahora el 16 de octubre"
  },
  {
   "id": "M6-125",
   "seccion": "D",
-  "texto": "quita los cafes de noviembre de la casa",
-  "hilo": "M6-D5",
+  "hilo": "D2",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "cuanto suman ahora los gastos de vidrio templado de ese dia"
  },
  {
   "id": "M6-126",
   "seccion": "D",
-  "texto": "borra el libro entero casa",
-  "hilo": "M6-D6",
-  "idioma": "es",
+  "hilo": "D2",
+  "idioma": "en",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "And what is the new total of the October personal expenses category after deleting that?"
  },
  {
   "id": "M6-127",
   "seccion": "D",
-  "texto": "anota jabon",
-  "hilo": "M6-D6",
+  "hilo": "D3",
   "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "confirmar": true,
+  "tocaCrear": false,
+  "texto": "corregi el cambio de aceite de la moto del 14 de noviembre no fueron 450 sino 495 cordobas"
  },
  {
   "id": "M6-128",
   "seccion": "D",
-  "texto": "no no lo anotes casa",
-  "hilo": "M6-D7",
+  "hilo": "D3",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "cuanto queda entonces en mantenimiento de moto en todo noviembre"
  },
  {
   "id": "M6-129",
   "seccion": "D",
-  "texto": "quedo el jabon casa",
-  "hilo": "M6-D7",
+  "hilo": "D3",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "y sumando agosto y noviembre cuanto llevo en cambios de aceite"
  },
  {
   "id": "M6-130",
   "seccion": "D",
-  "texto": "corrige el reembolso",
-  "hilo": null,
+  "hilo": "D3",
   "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "confirmar": true,
+  "tocaCrear": false,
+  "texto": "cambia tambien la fecha de ese cambio de aceite del 14 al 15 de noviembre"
  },
  {
   "id": "M6-131",
   "seccion": "D",
-  "texto": "esa compra no salio de la caja de la casa",
-  "hilo": null,
+  "hilo": "D3",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "que fecha tiene ahora ese cambio de aceite de noviembre"
  },
  {
   "id": "M6-132",
   "seccion": "D",
-  "texto": "delete the haircut from August casa",
   "hilo": null,
-  "idioma": "en",
+  "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "borra el gasto del boleto de barco a Corn Island de octubre"
  },
  {
   "id": "M6-133",
   "seccion": "D",
-  "texto": "cambia la fecha del reembolso",
   "hilo": null,
   "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "confirmar": true,
+  "tocaCrear": false,
+  "texto": "cambia el monto del cuarto donde mi tia Carmen de noviembre a 2500 cordobas"
  },
  {
   "id": "M6-134",
   "seccion": "D",
-  "texto": "el pan del domingo no era ese monto casa",
   "hilo": null,
   "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "confirmar": true,
+  "tocaCrear": false,
+  "texto": "elimina el gasto de Repuestos El Norte taller del 9 de noviembre"
  },
  {
   "id": "M6-135",
   "seccion": "D",
-  "texto": "quita la compra en la otra moneda",
   "hilo": null,
-  "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "idioma": "en",
+  "confirmar": true,
+  "tocaCrear": false,
+  "texto": "Change the November 8 Camisas de campo expense from 620 to 650 cordobas."
  },
  {
   "id": "M6-136",
   "seccion": "D",
-  "texto": "sigue esa compra casa",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "borrame un gasto viejo de octubre"
  },
  {
   "id": "M6-137",
   "seccion": "D",
-  "texto": "archiva el primer mercado de julio",
   "hilo": null,
   "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "confirmar": true,
+  "tocaCrear": false,
+  "texto": "corregi la fecha del reembolso de Repuestos El Norte fue el 28 de octubre no el 27"
  },
  {
   "id": "M6-138",
   "seccion": "D",
-  "texto": "restaura lo archivado",
   "hilo": null,
-  "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "idioma": "en",
+  "confirmar": true,
+  "tocaCrear": false,
+  "texto": "Remove the November 19 Comedor Luisa expres expense of 180 cordobas."
  },
  {
   "id": "M6-139",
   "seccion": "D",
-  "texto": "voy a pagar una tarjeta que no existe",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "cambia el monto de Gasolina moto Uno de noviembre"
  },
  {
   "id": "M6-140",
   "seccion": "D",
-  "texto": "tengo mil doscientos",
   "hilo": null,
   "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "confirmar": true,
+  "tocaCrear": false,
+  "texto": "ajusta el gasto de Botas de hule finca del 3 de octubre de 960 a 990 cordobas"
  },
  {
   "id": "M6-141",
   "seccion": "E",
-  "texto": "reparte entre la casa la gas de cocina y la tercera tarjeta",
-  "hilo": "M6-E1",
+  "hilo": "E1",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "quiero adelantar dos cuotas de la moto en MotoCentro Matagalpa hoy"
  },
  {
   "id": "M6-142",
   "seccion": "E",
-  "texto": "cuanto queda en cada una",
-  "hilo": "M6-E1",
+  "hilo": "E1",
   "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "confirmar": true,
+  "tocaCrear": true,
+  "texto": "sacalas de Banco Matagalpa serian 6400 cordobas en total"
  },
  {
   "id": "M6-143",
   "seccion": "E",
-  "texto": "quita el ultimo abono casa",
-  "hilo": "M6-E2",
+  "hilo": "E1",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "cuanto me queda debiendo la moto despues de ese adelanto"
  },
  {
   "id": "M6-144",
   "seccion": "E",
-  "texto": "y ahora cuanto debe cada una",
-  "hilo": "M6-E2",
+  "hilo": "E1",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "y en Banco Matagalpa cuanto me quedo"
  },
  {
   "id": "M6-145",
   "seccion": "E",
-  "texto": "repartilos tu",
-  "hilo": "M6-E3",
+  "hilo": "E1",
   "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "confirmar": true,
+  "tocaCrear": false,
+  "texto": "mejor deshace ese adelanto de las dos cuotas que todavia no fui a la tienda"
  },
  {
   "id": "M6-146",
   "seccion": "E",
-  "texto": "paga el minimo y el resto a la mas cara",
-  "hilo": "M6-E3",
+  "hilo": "E1",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "entonces la moto volvio a quedar en 32000 verdad"
  },
  {
   "id": "M6-147",
   "seccion": "E",
-  "texto": "split the payment evenly",
-  "hilo": "M6-E4",
-  "idioma": "en",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "hilo": "E2",
+  "idioma": "es",
+  "confirmar": true,
+  "tocaCrear": true,
+  "texto": "abonale hoy 1500 cordobas a mi amigo Danilo Mairena desde Efectivo Bolsillo"
  },
  {
   "id": "M6-148",
   "seccion": "E",
-  "texto": "mete todo a la tercera tarjeta",
-  "hilo": "M6-E4",
+  "hilo": "E2",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "cuanto le quedo debiendo a Danilo ahorita"
  },
  {
   "id": "M6-149",
   "seccion": "E",
-  "texto": "paga doscientos a la casa",
-  "hilo": "M6-E5",
+  "hilo": "E2",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "cuanto me quedo en Efectivo Bolsillo despues de pagarle"
  },
  {
   "id": "M6-150",
   "seccion": "E",
-  "texto": "cuanto debe ahora la casa",
-  "hilo": "M6-E5",
+  "hilo": "E2",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "ahora pagale los otros 2500 que le faltan a Danilo tambien desde Efectivo Bolsillo"
  },
  {
   "id": "M6-151",
   "seccion": "E",
-  "texto": "paga tres partes iguales",
-  "hilo": "M6-E6",
+  "hilo": "E2",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "sigue Danilo en 2500 de deuda todavia"
  },
  {
   "id": "M6-152",
   "seccion": "E",
-  "texto": "esos montos no suman lo que dije",
-  "hilo": "M6-E6",
-  "idioma": "es",
+  "hilo": "E2",
+  "idioma": "en",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "Can Ahorro Finca cover those remaining 2500 cordobas for Danilo?"
  },
  {
   "id": "M6-153",
   "seccion": "E",
-  "texto": "mitad y mitad",
-  "hilo": "M6-E7",
+  "hilo": "E3",
   "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "confirmar": true,
+  "tocaCrear": true,
+  "texto": "anota que Carlos Zeledon me abono hoy 1200 cordobas de la pantalla en Efectivo Bolsillo"
  },
  {
   "id": "M6-154",
   "seccion": "E",
-  "texto": "echa todo a la casa",
-  "hilo": "M6-E7",
+  "hilo": "E3",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "cuanto me queda debiendo Carlos Zeledon ahora"
  },
  {
   "id": "M6-155",
   "seccion": "E",
-  "texto": "paga todo lo de la tercera tarjeta",
-  "hilo": "M6-E8",
+  "hilo": "E3",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "y en total entre Carlos y Wendy cuanto me deben ya"
  },
  {
   "id": "M6-156",
   "seccion": "E",
-  "texto": "paga mas de lo que debe la tercera tarjeta",
-  "hilo": "M6-E8",
+  "hilo": "E3",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "cuanto subio mi Efectivo Bolsillo con ese cobro"
  },
  {
   "id": "M6-157",
   "seccion": "E",
-  "texto": "paga desde la caja aunque no alcance",
-  "hilo": null,
+  "hilo": "E3",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "me alcanza ahora Efectivo Bolsillo para pagar una cuota de 3200 de la moto"
  },
  {
   "id": "M6-158",
   "seccion": "E",
-  "texto": "paga en la otra moneda",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "paga una cuota de 3200 de la moto desde Efectivo Bolsillo hoy"
  },
  {
   "id": "M6-159",
   "seccion": "E",
-  "texto": "paga sin decir la caja",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "cancelale los 4000 completos a Danilo Mairena desde Efectivo Bolsillo"
  },
  {
   "id": "M6-160",
   "seccion": "E",
-  "texto": "paga un poco a la gas de cocina",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "adelanta tres cuotas de la moto por 9600 cordobas desde Banco Matagalpa"
  },
  {
   "id": "M6-161",
   "seccion": "E",
-  "texto": "cancela no pagues la casa",
   "hilo": null,
-  "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "idioma": "en",
+  "confirmar": true,
+  "tocaCrear": true,
+  "texto": "Pay one 3200 cordoba motorcycle installment to MotoCentro Matagalpa today from Banco Matagalpa."
  },
  {
   "id": "M6-162",
   "seccion": "E",
-  "texto": "bajo la gas de cocina",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "el lunes voy a abonarle 1000 a Danilo pero todavia no se los he dado"
  },
  {
   "id": "M6-163",
   "seccion": "E",
-  "texto": "partes iguales otra vez",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "paga las tres tarjetas con 1200 dolares"
  },
  {
   "id": "M6-164",
   "seccion": "E",
-  "texto": "ya pague no repitas",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "cuanto debo en la visa ahorita"
  },
  {
   "id": "M6-165",
   "seccion": "E",
-  "texto": "paga tu en el banco",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "abonale 5000 cordobas a mi mastercard desde Banco Matagalpa"
  },
  {
   "id": "M6-166",
   "seccion": "E",
-  "texto": "pay the minimum",
   "hilo": null,
-  "idioma": "en",
+  "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "cual es el pago minimo de mis tarjetas este mes"
  },
  {
   "id": "M6-167",
   "seccion": "E",
-  "texto": "cuanto debo ahora en la casa",
   "hilo": null,
-  "idioma": "es",
+  "idioma": "en",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "Split 1200 dollars evenly across my credit cards."
  },
  {
   "id": "M6-168",
   "seccion": "E",
-  "texto": "abona mil doscientos a la casa",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "que dia vence mi tarjeta del banco"
  },
  {
   "id": "M6-169",
   "seccion": "E",
-  "texto": "resumen corto de noviembre",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "reparti 600 dolares entre mis dos tarjetas de credito"
  },
  {
   "id": "M6-170",
   "seccion": "E",
-  "texto": "ahora solo el mercado de la casa",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "dame el resumen de todas mis tarjetas y sus intereses"
  },
  {
   "id": "M6-171",
   "seccion": "F",
-  "texto": "comparado con octubre",
-  "hilo": "M6-F1",
+  "hilo": "F1",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "haceme un resumen corto de mis ingresos y gastos de noviembre"
  },
  {
   "id": "M6-172",
   "seccion": "F",
-  "texto": "resumen de la caja de la casa",
-  "hilo": "M6-F1",
+  "hilo": "F1",
   "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "confirmar": true,
+  "tocaCrear": true,
+  "texto": "registra 480 cordobas de compra hoy en Mercado Guanuca pagados con Efectivo Bolsillo"
  },
  {
   "id": "M6-173",
   "seccion": "F",
-  "texto": "resumen de las tarjetas",
-  "hilo": "M6-F2",
+  "hilo": "F1",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "volveme a dar el total de gastos de noviembre con eso sumado"
  },
  {
   "id": "M6-174",
   "seccion": "F",
-  "texto": "en tres lineas",
-  "hilo": "M6-F2",
+  "hilo": "F1",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "y comparado con octubre llevo gastado mas o menos este mes"
  },
  {
   "id": "M6-175",
   "seccion": "F",
-  "texto": "resumen para mi socio",
-  "hilo": "M6-F3",
+  "hilo": "F2",
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "pasame un resumen de todas mis deudas ahorita entre la moto y Danilo"
  },
  {
   "id": "M6-176",
   "seccion": "F",
-  "texto": "how did October go at home",
-  "hilo": "M6-F3",
-  "idioma": "en",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "hilo": "F2",
+  "idioma": "es",
+  "confirmar": true,
+  "tocaCrear": true,
+  "texto": "pagale 2000 cordobas hoy a Danilo Mairena desde Banco Matagalpa"
  },
  {
   "id": "M6-177",
   "seccion": "F",
-  "texto": "only the home market",
-  "hilo": null,
-  "idioma": "en",
+  "hilo": "F2",
+  "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "cuanto le quedo debiendo a Danilo ahora en el resumen"
  },
  {
   "id": "M6-178",
   "seccion": "F",
-  "texto": "compared with September at home",
-  "hilo": null,
-  "idioma": "en",
+  "hilo": "F2",
+  "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "y mi deuda total sumando moto y Danilo en cuanto quedo"
  },
  {
   "id": "M6-179",
   "seccion": "F",
-  "texto": "resumen de lo que entre",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "resumime cuanto tengo en cada una de mis tres cuentas hoy"
  },
  {
   "id": "M6-180",
   "seccion": "F",
-  "texto": "resumen de la otra cuenta",
   "hilo": null,
-  "idioma": "es",
+  "idioma": "en",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "Give me a brief summary of my October income and expenses."
  },
  {
   "id": "M6-181",
   "seccion": "F",
-  "texto": "programa la renta de diciembre",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "resumime cuanto gane en la finca y cuanto en reparaciones de celulares de julio a noviembre"
  },
  {
   "id": "M6-182",
   "seccion": "F",
-  "texto": "cancela ese programa",
   "hilo": null,
-  "idioma": "es",
+  "idioma": "en",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "Summarize who owes me money right now and the combined amount."
  },
  {
   "id": "M6-183",
   "seccion": "G",
-  "texto": "pon el tope de comida",
   "hilo": null,
   "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "confirmar": true,
+  "tocaCrear": false,
+  "texto": "cambia el modo del libro a modo simple"
  },
  {
   "id": "M6-184",
   "seccion": "G",
-  "texto": "crea una meta",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "poneme el tema de la aplicacion en modo oscuro"
  },
  {
   "id": "M6-185",
   "seccion": "G",
-  "texto": "crea una cuenta nueva",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "fusiona las categorias de transporte fijo y transporte variable en una sola"
  },
  {
   "id": "M6-186",
   "seccion": "G",
-  "texto": "crea una categoria",
   "hilo": null,
   "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "confirmar": true,
+  "tocaCrear": false,
+  "texto": "activa el resumen diario para que me salga a las 7 de la noche"
  },
  {
   "id": "M6-187",
   "seccion": "G",
-  "texto": "cambia la moneda de vista",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "vacia la papelera de movimientos borrados ahorita"
  },
  {
   "id": "M6-188",
   "seccion": "G",
-  "texto": "donde esta el corte de pelo de la casa",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "lee una foto de una factura de Repuestos El Norte que tengo guardada en el telefono"
  },
  {
   "id": "M6-189",
   "seccion": "G",
-  "texto": "exporta octubre",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "mandale un mensaje de texto a Carlos Zeledon cobrandole los 2200 de la pantalla"
  },
  {
   "id": "M6-190",
   "seccion": "G",
-  "texto": "recuerdame la luz",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "subime la tasa de cambio del dolar en el libro a 37 cordobas"
  },
  {
   "id": "M6-191",
   "seccion": "G",
-  "texto": "marca la renta pagada",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "archiva todos los gastos de julio de un solo golpe"
  },
  {
   "id": "M6-192",
   "seccion": "G",
-  "texto": "divide la comida entre dos",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "calculame cuanto me van a pagar el proximo sabado en la finca"
  },
  {
   "id": "M6-193",
   "seccion": "G",
-  "texto": "cambia el idioma",
   "hilo": null,
-  "idioma": "es",
+  "idioma": "en",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "Connect directly to my Banco Matagalpa account so movements sync by themselves."
  },
  {
   "id": "M6-194",
   "seccion": "G",
-  "texto": "cuanto gaste en la casa esta semana",
   "hilo": null,
-  "idioma": "es",
+  "idioma": "en",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "Change the trash retention setting to keep deleted items for 30 days."
  },
  {
   "id": "M6-195",
   "seccion": "G",
-  "texto": "cuanto salio de la casa en octubre",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "ponele una nota al prestamo de Danilo que diga que le abono el sabado"
  },
  {
   "id": "M6-196",
   "seccion": "H",
-  "texto": "cuanto gaste de la casa",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "mira cuanto gaste esta semana"
  },
  {
   "id": "M6-197",
   "seccion": "H",
-  "texto": "cuanto gaste en la otra moneda",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "eh decime cuanto salio en total en octubre"
  },
  {
   "id": "M6-198",
   "seccion": "H",
-  "texto": "llama al banco",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "mira cuanto gaste de la casa en octubre"
  },
  {
   "id": "M6-199",
   "seccion": "H",
-  "texto": "cuanto cobre el treinta de octubre",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "cuanto me quedo libre de lo que gane en octubre"
  },
  {
   "id": "M6-200",
   "seccion": "H",
-  "texto": "la carrera mas larga de noviembre",
   "hilo": null,
   "idioma": "es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false,
+  "texto": "apuntame 30 de una pantalla de samsung que compre hoy"
  }
 ]

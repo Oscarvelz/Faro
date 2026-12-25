@@ -2,2201 +2,1801 @@
  {
   "id": "M3-001",
   "seccion": "A",
-  "texto": "jefe cuanto se me fue en diesel desde octubre",
   "hilo": null,
   "idioma": "es",
+  "texto": "mira cuanto gaste en gasolina entre shell y chevron todo octubre",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-002",
   "seccion": "A",
-  "texto": "el pasaje de septiembre contra agosto cual dolio mas",
   "hilo": null,
   "idioma": "es",
+  "texto": "desde el primero de septiembre hasta hoy cuanta plata le he mandado a mi mama gloria",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-003",
   "seccion": "A",
-  "texto": "cuanto queda en la caja de la ruta",
   "hilo": null,
   "idioma": "es",
+  "texto": "cuanto me comio el sunpass de peajes en octubre",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-004",
   "seccion": "A",
-  "texto": "how much diesel did I buy in October",
   "hilo": null,
-  "idioma": "en",
+  "idioma": "es",
+  "texto": "en octubre deje mas plata en la fritanga pinolera o en pollo tropical",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-005",
   "seccion": "A",
-  "texto": "la visa ruta cuanto debe hoy",
   "hilo": null,
   "idioma": "es",
+  "texto": "si sacamos la renta del cuarto y lo que mande a esteli cuanto gaste en octubre",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-006",
   "seccion": "A",
-  "texto": "y la diesel esa cuanto debe",
   "hilo": null,
-  "idioma": "es",
+  "idioma": "en",
+  "texto": "in august how much came from weekly delivery payouts and how much from cash tips",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-007",
   "seccion": "A",
-  "texto": "la llanta es la mas chica cuanto debe",
   "hilo": null,
   "idioma": "es",
+  "texto": "en agosto gaste algo en farmacia barberia o ropa o quede en cero",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-008",
   "seccion": "A",
-  "texto": "cuanto junte en carreras en septiembre",
   "hilo": null,
-  "idioma": "es",
+  "idioma": "en",
+  "texto": "did i pay anything for car repairs or maintenance back in september",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-009",
   "seccion": "A",
-  "texto": "los dos regalos del cuatro suman cuanto",
   "hilo": null,
   "idioma": "es",
+  "texto": "el 11 de octubre aparecen dos cargos iguales de fritanga pinolera de cuanto es cada uno y cuanto suman",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-010",
   "seccion": "A",
-  "texto": "en octubre no compre en farmacia el 19",
   "hilo": null,
   "idioma": "es",
+  "texto": "separame lo de supermercado sedanos normal y lo de sedanos express en octubre",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-011",
   "seccion": "A",
-  "texto": "la compra rara de octubre en dolares",
   "hilo": null,
   "idioma": "es",
+  "texto": "ojo no me mezcles la lavanderia de hialeah con el lavado de carro de hialeah cuanto fue cada uno en noviembre",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-012",
   "seccion": "A",
-  "texto": "me alcanza la caja para la renta del cuarto",
   "hilo": null,
-  "idioma": "es",
+  "idioma": "en",
+  "texto": "when did geico send that refund and how much was it",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-013",
   "seccion": "A",
-  "texto": "hoy cuanto gaste en la farmacia",
   "hilo": null,
   "idioma": "es",
+  "texto": "quien me debe plata todavia y cuanto le preste",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-014",
   "seccion": "A",
-  "texto": "what did I spend today on the route",
   "hilo": null,
-  "idioma": "en",
+  "idioma": "es",
+  "texto": "del prestamo del carro con coral auto cuanto llevo abonado y cuanto falta",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-015",
   "seccion": "A",
-  "texto": "el pan del domingo pasado en octubre",
   "hilo": null,
-  "idioma": "es",
+  "idioma": "en",
+  "texto": "with what is in cuenta miami right now can i cover next month room rent geico and metro phone",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-016",
   "seccion": "A",
-  "texto": "comer fuera en julio contra agosto en la ruta",
   "hilo": null,
-  "idioma": "es",
+  "idioma": "en",
+  "texto": "what share of my october spending went just to room rent",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-017",
   "seccion": "A",
-  "texto": "cuanto llevo de pulperia este noviembre",
   "hilo": null,
   "idioma": "es",
+  "texto": "entre el 5 y el 20 de octubre cuanto eche de gas",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-018",
   "seccion": "A",
-  "texto": "el bus extra de julio cuanto fue",
   "hilo": null,
   "idioma": "es",
+  "texto": "cual fue el gasto mas pesado de octubre digo el que mas dolio y de cuanto fue",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-019",
   "seccion": "A",
-  "texto": "sumame las tres visas de la ruta",
   "hilo": null,
-  "idioma": "es",
+  "idioma": "en",
+  "texto": "leaving out fixed bills and the car loan what was my single biggest expense in august",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-020",
   "seccion": "A",
-  "texto": "cual de mis visas cobra mas",
   "hilo": null,
   "idioma": "es",
+  "texto": "cuantas veces anote propinas en efectivo en octubre",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-021",
   "seccion": "A",
-  "texto": "la renta del cuarto de octubre",
   "hilo": null,
   "idioma": "es",
+  "texto": "desde julio hasta hoy cuanta plata en total he mandado para esteli entre mi mama y mi papa",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-022",
   "seccion": "A",
-  "texto": "el pago del quince de noviembre ya cayo",
   "hilo": null,
-  "idioma": "es",
+  "idioma": "en",
+  "texto": "what i sent to my dad hector this month how much is that in cordobas",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-023",
   "seccion": "A",
-  "texto": "mercado y pulperia de noviembre cada uno",
   "hilo": null,
   "idioma": "es",
+  "texto": "sumando cuenta miami ahorro esteli y el efectivo cuanto tengo disponible ahorita",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-024",
   "seccion": "A",
-  "texto": "cuanto llevo de cafe desde julio",
   "hilo": null,
   "idioma": "es",
+  "texto": "cuanto me subio el seguro del carro de geico cuando cambio en septiembre",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-025",
   "seccion": "A",
-  "texto": "la luz de noviembre ya salio",
   "hilo": null,
-  "idioma": "es",
+  "idioma": "en",
+  "texto": "for my 350 food budget how much room do i still have left this month",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-026",
   "seccion": "A",
-  "texto": "did October market beat September",
   "hilo": null,
-  "idioma": "en",
+  "idioma": "es",
+  "texto": "en agosto me pase del tope de alimentos o quede abajo",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-027",
   "seccion": "A",
-  "texto": "octubre sin la renta cuanto queda",
   "hilo": null,
   "idioma": "es",
+  "texto": "cuanto he gastado en puro efectivo lo que va de noviembre",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-028",
   "seccion": "A",
-  "texto": "de lo que entre en octubre cuanto se fue",
   "hilo": null,
   "idioma": "es",
+  "texto": "al final cuanta plata me entro en total todo octubre",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-029",
   "seccion": "A",
-  "texto": "el gasto mas gordo de la semana pasada",
   "hilo": null,
   "idioma": "es",
+  "texto": "en julio cuanto me dio de promedio cada pago semanal de entregas",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-030",
   "seccion": "A",
-  "texto": "cuanto hay en total en la caja",
   "hilo": null,
   "idioma": "es",
+  "texto": "entre julio agosto septiembre y octubre cual fue el mes donde mas plata me entro",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-031",
   "seccion": "A",
-  "texto": "farmacia de julio cuanto fue",
   "hilo": null,
   "idioma": "es",
+  "texto": "sumame todos los cafecitos en la ruta desde julio hasta hoy",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-032",
   "seccion": "A",
-  "texto": "pasaje de septiembre",
   "hilo": null,
   "idioma": "es",
+  "texto": "cuando fue la ultima vez que lleve el carro al taller el paisa y cuanto me cobraron",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-033",
   "seccion": "A",
-  "texto": "noviembre de mercado contra octubre",
   "hilo": null,
   "idioma": "es",
+  "texto": "en taller repuestos y mantenimiento del carro cuanto se me ha ido desde julio",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-034",
   "seccion": "A",
-  "texto": "luz de agosto",
   "hilo": null,
-  "idioma": "es",
+  "idioma": "en",
+  "texto": "what do i owe on my mastercard ruta right now and what is the minimum payment",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-035",
   "seccion": "A",
-  "texto": "how much coffee in September",
   "hilo": null,
-  "idioma": "en",
+  "idioma": "es",
+  "texto": "cuanto credito libre me queda en la mastercard ruta",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-036",
   "seccion": "A",
-  "texto": "el reembolso de octubre",
   "hilo": null,
   "idioma": "es",
+  "texto": "cuanto llevo metido en el apartado de emergencia desde julio",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-037",
   "seccion": "A",
-  "texto": "comida fuera de noviembre hasta hoy",
   "hilo": null,
-  "idioma": "es",
+  "idioma": "en",
+  "texto": "did i spend more eating out in october than in september and by how much",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-038",
   "seccion": "A",
-  "texto": "renta de noviembre",
   "hilo": null,
   "idioma": "es",
+  "texto": "juntame lo que gaste en walgreens entre octubre y noviembre",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-039",
   "seccion": "A",
-  "texto": "cuanto cobre de carreras en octubre",
   "hilo": null,
   "idioma": "es",
+  "texto": "en septiembre donde gaste mas echando gas en shell o en chevron",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-040",
   "seccion": "A",
-  "texto": "cuanto gaste hoy",
   "hilo": null,
-  "idioma": "es",
+  "idioma": "en",
+  "texto": "if i convert what i have in ahorro esteli to cordobas what does it come out to",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-041",
   "seccion": "A",
-  "texto": "el corte de agosto",
   "hilo": null,
   "idioma": "es",
+  "texto": "cuantas veces fui a la barberia la esquina desde julio y cuanto pague en total",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-042",
   "seccion": "A",
-  "texto": "cuanto llevo de mercado desde julio",
   "hilo": null,
   "idioma": "es",
+  "texto": "eh que llevo gastado hoy jueves 19 de noviembre",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-043",
   "seccion": "A",
-  "texto": "la luz de septiembre",
   "hilo": null,
-  "idioma": "es",
+  "idioma": "en",
+  "texto": "in september how much stayed positive after my regular expenses",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-044",
   "seccion": "A",
-  "texto": "pasaje de noviembre hasta hoy",
   "hilo": null,
   "idioma": "es",
+  "texto": "en octubre cuanto le mande a mi mama gloria y cuanto a mi papa hector por separado",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-045",
   "seccion": "A",
-  "texto": "cuanto cobre en septiembre por las carreras",
   "hilo": null,
-  "idioma": "es",
+  "idioma": "en",
+  "texto": "how many weekly delivery payouts have hit my book in november so far and what do they add up to",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-046",
   "seccion": "B",
-  "texto": "cuanto llevo de diesel este mes",
-  "hilo": "M3-B1",
+  "hilo": "B1",
   "idioma": "es",
+  "texto": "oye cuanto llevo en gasolina este mes",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-047",
   "seccion": "B",
-  "texto": "de donde sale ese numero",
-  "hilo": "M3-B1",
+  "hilo": "B1",
   "idioma": "es",
+  "texto": "y de paso los peajes de sunpass de noviembre cuanto van",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-048",
   "seccion": "B",
-  "texto": "sin el domingo",
-  "hilo": "M3-B1",
+  "hilo": "B1",
   "idioma": "es",
+  "texto": "volviendo a la gasolina cuanto fue en octubre",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-049",
   "seccion": "B",
-  "texto": "pasalo a dolares",
-  "hilo": "M3-B1",
+  "hilo": "B1",
   "idioma": "es",
+  "texto": "sacale lo de chevron a eso",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-050",
   "seccion": "B",
-  "texto": "dejalo ahi no sigas con la ruta",
-  "hilo": "M3-B1",
+  "hilo": "B1",
   "idioma": "es",
+  "texto": "pasamelo a cordobas para hacerme una idea",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-051",
   "seccion": "B",
-  "texto": "cuanto debe la visa ruta",
-  "hilo": "M3-B2",
-  "idioma": "es",
+  "hilo": "B2",
+  "idioma": "en",
+  "texto": "how much did i send my mom gloria in october",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-052",
   "seccion": "B",
-  "texto": "y la otra la diesel",
-  "hilo": "M3-B2",
-  "idioma": "es",
+  "hilo": "B2",
+  "idioma": "en",
+  "texto": "and to the other one in esteli that same month",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-053",
   "seccion": "B",
-  "texto": "esa primera cuanto era",
-  "hilo": "M3-B2",
-  "idioma": "es",
+  "hilo": "B2",
+  "idioma": "en",
+  "texto": "now check the first one again but for november",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-054",
   "seccion": "B",
-  "texto": "por que la ruta debe mas",
-  "hilo": "M3-B2",
-  "idioma": "es",
+  "hilo": "B2",
+  "idioma": "en",
+  "texto": "which account did those transfers leave from",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-055",
   "seccion": "B",
-  "texto": "ya estuvo jefe",
-  "hilo": "M3-B2",
+  "hilo": "B3",
   "idioma": "es",
+  "texto": "cuanto gaste comiendo fuera en octubre",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-056",
   "seccion": "B",
-  "texto": "la luz de octubre cuanto salio en la ruta",
-  "hilo": "M3-B3",
+  "hilo": "B3",
   "idioma": "es",
+  "texto": "por que subio tanto y en que se gasto",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-057",
   "seccion": "B",
-  "texto": "ahora el cafe de ese mes",
-  "hilo": "M3-B3",
+  "hilo": "B3",
   "idioma": "es",
+  "texto": "si le quito la fritanga cuanto queda",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-058",
   "seccion": "B",
-  "texto": "volve a la luz de la ruta",
-  "hilo": "M3-B3",
+  "hilo": "B3",
   "idioma": "es",
+  "texto": "y esa la pague con efectivo o con la cuenta",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-059",
   "seccion": "B",
-  "texto": "gracias ruta",
-  "hilo": "M3-B3",
+  "hilo": "B3",
   "idioma": "es",
+  "texto": "cuantas veces fui a la fritanga ese mes",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-060",
   "seccion": "B",
-  "texto": "how much were fares in October",
-  "hilo": "M3-B4",
-  "idioma": "en",
+  "hilo": "B4",
+  "idioma": "es",
+  "texto": "en despensa cuanto llevo gastado en octubre",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-061",
   "seccion": "B",
-  "texto": "and the extra rides",
-  "hilo": "M3-B4",
-  "idioma": "en",
+  "hilo": "B4",
+  "idioma": "es",
+  "texto": "dejando por fuera sedanos express cuanto es",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-062",
   "seccion": "B",
-  "texto": "which was bigger",
-  "hilo": "M3-B4",
-  "idioma": "en",
+  "hilo": "B4",
+  "idioma": "es",
+  "texto": "de que cuenta pague todo eso",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-063",
   "seccion": "B",
-  "texto": "drop that route question",
-  "hilo": "M3-B4",
-  "idioma": "en",
+  "hilo": "B4",
+  "idioma": "es",
+  "texto": "y en agosto cuanto fue en el mismo super",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-064",
   "seccion": "B",
-  "texto": "cuanto hay en la caja",
-  "hilo": "M3-B4",
-  "idioma": "es",
+  "hilo": "B5",
+  "idioma": "en",
+  "texto": "what did car maintenance cost me in october",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-065",
   "seccion": "B",
-  "texto": "pasalo a dolares otra vez",
-  "hilo": "M3-B5",
-  "idioma": "es",
+  "hilo": "B5",
+  "idioma": "en",
+  "texto": "which one of those was the big hit",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-066",
   "seccion": "B",
-  "texto": "alcanza para la renta",
-  "hilo": "M3-B5",
-  "idioma": "es",
+  "hilo": "B5",
+  "idioma": "en",
+  "texto": "how about the month before that",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-067",
   "seccion": "B",
-  "texto": "ok ruta",
-  "hilo": "M3-B5",
-  "idioma": "es",
+  "hilo": "B5",
+  "idioma": "en",
+  "texto": "and back in july",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-068",
   "seccion": "B",
-  "texto": "cuanto cobre de carreras en octubre",
-  "hilo": "M3-B5",
+  "hilo": "B6",
   "idioma": "es",
+  "texto": "cuanto tengo guardado en ahorro esteli",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-069",
   "seccion": "B",
-  "texto": "incluye el reembolso",
-  "hilo": "M3-B6",
+  "hilo": "B6",
   "idioma": "es",
+  "texto": "y en la otra cuenta del banco",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-070",
   "seccion": "B",
-  "texto": "sin el reembolso",
-  "hilo": "M3-B6",
+  "hilo": "B6",
   "idioma": "es",
+  "texto": "y lo que ando en efectivo",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-071",
   "seccion": "B",
-  "texto": "ya ruta",
-  "hilo": "M3-B6",
+  "hilo": "B6",
   "idioma": "es",
+  "texto": "con eso me da para pagar el plan de metro de diciembre",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-072",
   "seccion": "B",
-  "texto": "comida fuera de septiembre",
-  "hilo": "M3-B6",
+  "hilo": "B6",
   "idioma": "es",
+  "texto": "ese efectivo cuanto es en cordobas",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-073",
   "seccion": "B",
-  "texto": "me equivoque era agosto ruta",
-  "hilo": "M3-B6",
+  "hilo": "B7",
   "idioma": "es",
+  "texto": "cuanto me entro de entregas en octubre sin meter propinas ni reembolsos",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-074",
   "seccion": "B",
-  "texto": "esa de agosto de donde sale ruta",
-  "hilo": "M3-B7",
+  "hilo": "B7",
   "idioma": "es",
+  "texto": "y aparte cuanto junte en propinas ese mismo mes",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-075",
   "seccion": "B",
-  "texto": "bueno ruta",
-  "hilo": "M3-B7",
+  "hilo": "B7",
   "idioma": "es",
+  "texto": "en que cuenta entraron esas propinas",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-076",
   "seccion": "B",
-  "texto": "pulperia de noviembre",
-  "hilo": "M3-B7",
+  "hilo": "B7",
   "idioma": "es",
+  "texto": "ahora regresando a los pagos de entregas cuanto llevo en noviembre",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-077",
   "seccion": "B",
-  "texto": "y el cafe de noviembre ruta",
-  "hilo": "M3-B7",
-  "idioma": "es",
+  "hilo": "B8",
+  "idioma": "en",
+  "texto": "what do my fixed bills add up to in november",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-078",
   "seccion": "B",
-  "texto": "los dos cada cifra",
-  "hilo": "M3-B8",
-  "idioma": "es",
+  "hilo": "B8",
+  "idioma": "en",
+  "texto": "take out the room rent from that",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-079",
   "seccion": "B",
-  "texto": "dale ruta",
-  "hilo": "M3-B8",
-  "idioma": "es",
+  "hilo": "B8",
+  "idioma": "en",
+  "texto": "how much higher is geico now compared to july",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-080",
   "seccion": "B",
-  "texto": "la visa llanta cuanto debe",
-  "hilo": "M3-B8",
-  "idioma": "es",
+  "hilo": "B8",
+  "idioma": "en",
+  "texto": "and that current geico bill how much is it in cordobas",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-081",
   "seccion": "B",
-  "texto": "pasame eso a dolares ruta",
-  "hilo": "M3-B8",
+  "hilo": "B9",
   "idioma": "es",
+  "texto": "en septiembre cuanto gaste en cosas personales",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-082",
   "seccion": "B",
-  "texto": "y la ruta en dolares",
-  "hilo": "M3-B8",
+  "hilo": "B9",
   "idioma": "es",
+  "texto": "que cosas fueron exactamente",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-083",
   "seccion": "B",
-  "texto": "sumalas ruta",
-  "hilo": "M3-B9",
+  "hilo": "B9",
   "idioma": "es",
+  "texto": "y un mes antes en agosto hubo algo ahi",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-084",
   "seccion": "B",
-  "texto": "la farmacia de julio de la ruta",
-  "hilo": "M3-B9",
+  "hilo": "B9",
   "idioma": "es",
+  "texto": "y en octubre en cuanto quedo esa misma categoria",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-085",
   "seccion": "B",
-  "texto": "en octubre no hubo",
-  "hilo": "M3-B9",
+  "hilo": "B10",
   "idioma": "es",
+  "texto": "cuanto debo en total entre la mastercard ruta y el prestamo del carro",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-086",
   "seccion": "B",
-  "texto": "y hoy la farmacia",
-  "hilo": "M3-B9",
+  "hilo": "B10",
   "idioma": "es",
+  "texto": "y cuando me tiene que devolver ramiro los 240 que le preste",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-087",
   "seccion": "B",
-  "texto": "cierra ruta",
-  "hilo": "M3-B10",
+  "hilo": "B10",
   "idioma": "es",
+  "texto": "si el me paga eso y se lo meto directo a la tarjeta en cuanto quedaria la tarjeta",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-088",
   "seccion": "B",
-  "texto": "mercado de julio",
-  "hilo": "M3-B10",
-  "idioma": "es",
+  "hilo": "B11",
+  "idioma": "en",
+  "texto": "how much have i spent so far in november",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-089",
   "seccion": "B",
-  "texto": "sacame la fuente",
-  "hilo": "M3-B10",
-  "idioma": "es",
+  "hilo": "B11",
+  "idioma": "en",
+  "texto": "drop the room rent from that number",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-090",
   "seccion": "B",
-  "texto": "ahora agosto",
-  "hilo": "M3-B10",
-  "idioma": "es",
+  "hilo": "B11",
+  "idioma": "en",
+  "texto": "was october higher than that without rent too",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-091",
   "seccion": "C",
-  "texto": "no julio otra vez",
-  "hilo": "M3-C1",
+  "hilo": "C1",
   "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "texto": "apuntame 44 dolares de gasolina en shell hoy con cuenta miami",
+  "confirmar": true,
+  "tocaCrear": false
  },
  {
   "id": "M3-092",
   "seccion": "C",
-  "texto": "ya estuvo ruta",
-  "hilo": "M3-C1",
+  "hilo": "C1",
   "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "texto": "espera no eran 44 fueron 48 con 50 cambialo",
+  "confirmar": true,
+  "tocaCrear": false
  },
  {
   "id": "M3-093",
   "seccion": "C",
-  "texto": "anota combustible de hoy",
-  "hilo": "M3-C2",
+  "hilo": "C1",
   "idioma": "es",
+  "texto": "entonces cuanto llevo en gasolina todo noviembre ya con eso",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-094",
   "seccion": "C",
-  "texto": "cuanto llevo de combustible este mes",
-  "hilo": "M3-C2",
-  "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "hilo": "C2",
+  "idioma": "en",
+  "texto": "log 37 dollars in cash tips from today rides into efectivo",
+  "confirmar": true,
+  "tocaCrear": false
  },
  {
   "id": "M3-095",
   "seccion": "C",
-  "texto": "me entraron de un trabajo extra",
-  "hilo": "M3-C3",
-  "idioma": "es",
+  "hilo": "C2",
+  "idioma": "en",
+  "texto": "how much cash tips do i have logged in november now",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-096",
   "seccion": "C",
-  "texto": "ya quedo ese ingreso ruta",
-  "hilo": "M3-C3",
-  "idioma": "es",
+  "hilo": "C2",
+  "idioma": "en",
+  "texto": "and what is my efectivo balance after adding that",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-097",
   "seccion": "C",
-  "texto": "pase plata de la caja al ahorro",
-  "hilo": "M3-C4",
+  "hilo": "C3",
   "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "texto": "anota que hoy le mande 85 dolares a mi papa hector desde cuenta miami",
+  "confirmar": true,
+  "tocaCrear": false
  },
  {
   "id": "M3-098",
   "seccion": "C",
-  "texto": "bajo la caja de la ruta",
-  "hilo": "M3-C4",
+  "hilo": "C3",
   "idioma": "es",
+  "texto": "cuanto le llevo mandado a mi papa este mes entonces",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-099",
   "seccion": "C",
-  "texto": "gaste en repuesto y no se cuanto",
-  "hilo": "M3-C5",
+  "hilo": "C3",
   "idioma": "es",
+  "texto": "y cuanto me queda en cuenta miami",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-100",
   "seccion": "C",
-  "texto": "ayer compre algo sin monto",
-  "hilo": "M3-C5",
+  "hilo": "C4",
   "idioma": "es",
+  "texto": "apuntame una compra en sedanos de hoy",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-101",
   "seccion": "C",
-  "texto": "anota el pasaje de hoy",
-  "hilo": "M3-C6",
+  "hilo": "C4",
   "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "texto": "fueron 52 con 40 pagados de cuenta miami",
+  "confirmar": true,
+  "tocaCrear": false
  },
  {
   "id": "M3-102",
   "seccion": "C",
-  "texto": "entraron de una venta",
-  "hilo": "M3-C6",
+  "hilo": "C4",
   "idioma": "es",
+  "texto": "con eso cuanto llevo en alimentos este mes",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-103",
   "seccion": "C",
-  "texto": "I spent a little on milk yesterday",
-  "hilo": "M3-C7",
-  "idioma": "en",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "hilo": "C5",
+  "idioma": "es",
+  "texto": "pasame 250 dolares de cuenta miami para ahorro esteli hoy",
+  "confirmar": true,
+  "tocaCrear": false
  },
  {
   "id": "M3-104",
   "seccion": "C",
-  "texto": "dos gastos chicos bus y cafe",
-  "hilo": "M3-C7",
+  "hilo": "C5",
   "idioma": "es",
+  "texto": "como quedo ahorro esteli ahorita",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-105",
   "seccion": "C",
-  "texto": "recibi el reembolso",
-  "hilo": null,
+  "hilo": "C5",
   "idioma": "es",
+  "texto": "y cuenta miami en cuanto bajo",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-106",
   "seccion": "C",
-  "texto": "compre algo y no se de que caja",
-  "hilo": null,
+  "hilo": "C5",
   "idioma": "es",
+  "texto": "eso conto como gasto de noviembre o no",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-107",
   "seccion": "C",
-  "texto": "pague la luz sin moneda",
-  "hilo": null,
-  "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "hilo": "C6",
+  "idioma": "en",
+  "texto": "record that i lent 90 bucks to tomas vega today from cash",
+  "confirmar": true,
+  "tocaCrear": false
  },
  {
   "id": "M3-108",
   "seccion": "C",
-  "texto": "anota bolsas del 2 de noviembre",
-  "hilo": null,
-  "idioma": "es",
+  "hilo": "C6",
+  "idioma": "en",
+  "texto": "how much are people owing me in total now",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-109",
   "seccion": "C",
-  "texto": "aparte un poco para el mes",
-  "hilo": null,
-  "idioma": "es",
+  "hilo": "C6",
+  "idioma": "en",
+  "texto": "and how much cash do i have left in efectivo",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-110",
   "seccion": "C",
-  "texto": "le debo a un proveedor",
   "hilo": null,
   "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "texto": "anotame un cafecito en la ruta de 6 con 50 ayer en efectivo",
+  "confirmar": true,
+  "tocaCrear": false
  },
  {
   "id": "M3-111",
   "seccion": "C",
-  "texto": "entraron de una venta suelta",
   "hilo": null,
   "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "texto": "metele 14 con 75 de pollo tropical hoy con la mastercard ruta",
+  "confirmar": true,
+  "tocaCrear": false
  },
  {
   "id": "M3-112",
   "seccion": "C",
-  "texto": "gaste en servilletas",
   "hilo": null,
   "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "texto": "meteme un peaje de sunpass de 19 dolares de ayer en cuenta miami",
+  "confirmar": true,
+  "tocaCrear": false
  },
  {
   "id": "M3-113",
   "seccion": "C",
-  "texto": "anota el hielo",
   "hilo": null,
   "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "texto": "poneme que me cayeron 125 dolares de un viaje largo al aeropuerto hoy en cuenta miami",
+  "confirmar": true,
+  "tocaCrear": false
  },
  {
   "id": "M3-114",
   "seccion": "C",
-  "texto": "borra el ultimo gasto ruta",
   "hilo": null,
   "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "texto": "aparte 60 dolares para el fondo de emergencia hoy sacados de cuenta miami",
+  "confirmar": true,
+  "tocaCrear": false
  },
  {
   "id": "M3-115",
   "seccion": "C",
-  "texto": "sigue la farmacia de hoy ruta",
   "hilo": null,
-  "idioma": "es",
+  "idioma": "en",
+  "texto": "save 32 dollars at walgreens today paid with efectivo wait no do not confirm yet",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-116",
   "seccion": "D",
-  "texto": "borra el corte de pelo de agosto ruta",
-  "hilo": "M3-D1",
+  "hilo": "D1",
   "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "texto": "borra el ultimo gasto de hoy el cafecito de 6 con 25",
+  "confirmar": true,
+  "tocaCrear": false
  },
  {
   "id": "M3-117",
   "seccion": "D",
-  "texto": "quedo el corte",
-  "hilo": "M3-D1",
+  "hilo": "D1",
   "idioma": "es",
+  "texto": "entonces cuanto queda gastado hoy 19 de noviembre",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-118",
   "seccion": "D",
-  "texto": "borra un regalo del cuatro",
-  "hilo": "M3-D2",
+  "hilo": "D1",
   "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "texto": "ay mejor devolvelo si me lo tome restaura ese cafecito",
+  "confirmar": true,
+  "tocaCrear": false
  },
  {
   "id": "M3-119",
   "seccion": "D",
-  "texto": "el primero ruta",
-  "hilo": "M3-D2",
+  "hilo": "D2",
   "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "texto": "el 11 de octubre quedo doble la fritanga pinolera de 18 con 50 quita una sola de esas dos",
+  "confirmar": true,
+  "tocaCrear": false
  },
  {
   "id": "M3-120",
   "seccion": "D",
-  "texto": "cuantos regalos quedan",
-  "hilo": "M3-D3",
+  "hilo": "D2",
   "idioma": "es",
+  "texto": "cuanto quedo en fritanga ese 11 de octubre",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-121",
   "seccion": "D",
-  "texto": "borra el viaje a marte",
-  "hilo": "M3-D3",
+  "hilo": "D2",
   "idioma": "es",
+  "texto": "y todo octubre en fritanga pinolera en cuanto quedo",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-122",
   "seccion": "D",
-  "texto": "cambia la luz de julio",
-  "hilo": "M3-D4",
-  "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "hilo": "D3",
+  "idioma": "en",
+  "texto": "fix the alignment at taller el paisa on november 6 it was 112 dollars not 95",
+  "confirmar": true,
+  "tocaCrear": false
  },
  {
   "id": "M3-123",
   "seccion": "D",
-  "texto": "mueve la renta de octubre",
-  "hilo": "M3-D4",
-  "idioma": "es",
+  "hilo": "D3",
+  "idioma": "en",
+  "texto": "what is my november car maintenance total after that fix",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-124",
   "seccion": "D",
-  "texto": "deshaz el ultimo cambio ruta",
-  "hilo": "M3-D5",
-  "idioma": "es",
+  "hilo": "D3",
+  "idioma": "en",
+  "texto": "did my total november spending go up by 17 dollars too",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-125",
   "seccion": "D",
-  "texto": "quita los cafes de noviembre de la ruta",
-  "hilo": "M3-D5",
+  "hilo": "D4",
   "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "texto": "cambia la fecha de la farmacia walgreens de noviembre del 11 al 13 de noviembre",
+  "confirmar": true,
+  "tocaCrear": false
  },
  {
   "id": "M3-126",
   "seccion": "D",
-  "texto": "borra el libro entero ruta",
-  "hilo": "M3-D6",
+  "hilo": "D4",
   "idioma": "es",
+  "texto": "que fecha tiene ahora ese gasto de walgreens",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-127",
   "seccion": "D",
-  "texto": "anota jabon",
-  "hilo": "M3-D6",
+  "hilo": "D4",
   "idioma": "es",
+  "texto": "el monto siguio igual en 29 con 80",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-128",
   "seccion": "D",
-  "texto": "no no lo anotes ruta",
-  "hilo": "M3-D7",
+  "hilo": "D5",
   "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "texto": "el envio a mi mama gloria del 18 de noviembre no fue de 160 fueron 175 corrigelo",
+  "confirmar": true,
+  "tocaCrear": false
  },
  {
   "id": "M3-129",
   "seccion": "D",
-  "texto": "quedo el jabon ruta",
-  "hilo": "M3-D7",
+  "hilo": "D5",
   "idioma": "es",
+  "texto": "en cuanto quedo lo que le mande a gloria en noviembre",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-130",
   "seccion": "D",
-  "texto": "corrige el reembolso",
-  "hilo": null,
+  "hilo": "D5",
   "idioma": "es",
+  "texto": "y el total de remesas de noviembre entre los dos",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-131",
   "seccion": "D",
-  "texto": "esa compra no salio de la caja de la ruta",
-  "hilo": null,
+  "hilo": "D5",
   "idioma": "es",
+  "texto": "lo de mi papa hector quedo intacto en 120 verdad",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-132",
   "seccion": "D",
-  "texto": "delete the haircut from August ruta",
-  "hilo": null,
+  "hilo": "D6",
   "idioma": "en",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "texto": "remove the car wash in hialeah from november 16 for 20 bucks",
+  "confirmar": true,
+  "tocaCrear": false
  },
  {
   "id": "M3-133",
   "seccion": "D",
-  "texto": "cambia la fecha del reembolso",
-  "hilo": null,
-  "idioma": "es",
+  "hilo": "D6",
+  "idioma": "en",
+  "texto": "is the hialeah laundromat charge of 15.50 still in november",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-134",
   "seccion": "D",
-  "texto": "el pan del domingo no era ese monto ruta",
-  "hilo": null,
-  "idioma": "es",
+  "hilo": "D6",
+  "idioma": "en",
+  "texto": "what does november car maintenance show now",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-135",
   "seccion": "D",
-  "texto": "quita la compra en la otra moneda",
   "hilo": null,
   "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "texto": "mira borrame aquel gasto de ropa en ross de septiembre",
+  "confirmar": true,
+  "tocaCrear": false
  },
  {
   "id": "M3-136",
   "seccion": "D",
-  "texto": "sigue esa compra ruta",
   "hilo": null,
   "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "texto": "en sedanos express el 14 de noviembre puse 19 con 80 pero eran 24 con 80 arreglalo",
+  "confirmar": true,
+  "tocaCrear": false
  },
  {
   "id": "M3-137",
   "seccion": "D",
-  "texto": "archiva el primer mercado de julio",
   "hilo": null,
   "idioma": "es",
+  "texto": "borrame una gasolina de shell",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-138",
   "seccion": "D",
-  "texto": "restaura lo archivado",
   "hilo": null,
-  "idioma": "es",
+  "idioma": "en",
+  "texto": "delete the dentist bill from october",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-139",
   "seccion": "D",
-  "texto": "voy a pagar las tarjetas",
   "hilo": null,
   "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "texto": "corrige el reembolso de geico del 22 de octubre que fueron 47 dolares y no 42",
+  "confirmar": true,
+  "tocaCrear": false
  },
  {
   "id": "M3-140",
   "seccion": "D",
-  "texto": "tengo mil doscientos",
   "hilo": null,
-  "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "idioma": "en",
+  "texto": "change the date on my november 17 shell gas to november 18",
+  "confirmar": true,
+  "tocaCrear": false
  },
  {
   "id": "M3-141",
   "seccion": "E",
-  "texto": "reparte entre la ruta la diesel y la llanta",
-  "hilo": "M3-E1",
+  "hilo": "E1",
   "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "texto": "abonale 450 dolares a la mastercard ruta desde cuenta miami hoy",
+  "confirmar": true,
+  "tocaCrear": false
  },
  {
   "id": "M3-142",
   "seccion": "E",
-  "texto": "cuanto queda en cada una",
-  "hilo": "M3-E1",
+  "hilo": "E1",
   "idioma": "es",
+  "texto": "en cuanto quedo el saldo de la mastercard ruta despues de ese abono",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-143",
   "seccion": "E",
-  "texto": "quita el ultimo abono ruta",
-  "hilo": "M3-E2",
+  "hilo": "E1",
   "idioma": "es",
+  "texto": "y cuanto me sobro en cuenta miami",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-144",
   "seccion": "E",
-  "texto": "y ahora cuanto debe cada una",
-  "hilo": "M3-E2",
+  "hilo": "E2",
   "idioma": "es",
+  "texto": "quiero meterle 350 a la mastercard ruta de cuenta miami",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-145",
   "seccion": "E",
-  "texto": "repartilos tu",
-  "hilo": "M3-E3",
+  "hilo": "E2",
   "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "texto": "aguanta mejor subelo a 520 dolares antes de darle confirmar",
+  "confirmar": true,
+  "tocaCrear": false
  },
  {
   "id": "M3-146",
   "seccion": "E",
-  "texto": "paga el minimo y el resto a la mas cara",
-  "hilo": "M3-E3",
+  "hilo": "E2",
   "idioma": "es",
+  "texto": "cuanto quedo debiendo en la tarjeta ya con los 520",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-147",
   "seccion": "E",
-  "texto": "split the payment evenly",
-  "hilo": "M3-E4",
-  "idioma": "en",
+  "hilo": "E2",
+  "idioma": "es",
+  "texto": "y cuanto credito disponible me quedo",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-148",
   "seccion": "E",
-  "texto": "mete todo a la llanta",
-  "hilo": "M3-E4",
-  "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "hilo": "E3",
+  "idioma": "en",
+  "texto": "pay off the entire balance of my mastercard ruta today using cuenta miami",
+  "confirmar": true,
+  "tocaCrear": false
  },
  {
   "id": "M3-149",
   "seccion": "E",
-  "texto": "paga doscientos a la ruta",
-  "hilo": "M3-E5",
-  "idioma": "es",
+  "hilo": "E3",
+  "idioma": "en",
+  "texto": "is my mastercard ruta balance down to zero now",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-150",
   "seccion": "E",
-  "texto": "cuanto debe ahora la ruta",
-  "hilo": "M3-E5",
-  "idioma": "es",
+  "hilo": "E3",
+  "idioma": "en",
+  "texto": "how much is left in cuenta miami after wiping out the card",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-151",
   "seccion": "E",
-  "texto": "paga tres partes iguales",
-  "hilo": "M3-E6",
+  "hilo": "E4",
   "idioma": "es",
+  "texto": "metele el minimo a la mastercard ruta hoy",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-152",
   "seccion": "E",
-  "texto": "esos montos no suman lo que dije",
-  "hilo": "M3-E6",
+  "hilo": "E4",
   "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "texto": "sacalo de efectivo",
+  "confirmar": true,
+  "tocaCrear": false
  },
  {
   "id": "M3-153",
   "seccion": "E",
-  "texto": "mitad y mitad",
-  "hilo": "M3-E7",
+  "hilo": "E4",
   "idioma": "es",
+  "texto": "en cuanto quedo la tarjeta y cuanto me quedo en efectivo",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-154",
   "seccion": "E",
-  "texto": "echa todo a la ruta",
-  "hilo": "M3-E7",
+  "hilo": "E5",
   "idioma": "es",
+  "texto": "tengo 1200 dolares en cuenta miami y los quiero repartir entre la tarjeta el prestamo del carro y el ahorro",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-155",
   "seccion": "E",
-  "texto": "paga todo lo de la llanta",
-  "hilo": "M3-E8",
+  "hilo": "E5",
   "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "texto": "ponle 500 a la mastercard ruta 400 al prestamo de coral auto y 300 a ahorro esteli",
+  "confirmar": true,
+  "tocaCrear": false
  },
  {
   "id": "M3-156",
   "seccion": "E",
-  "texto": "paga mas de lo que debe la llanta",
-  "hilo": "M3-E8",
+  "hilo": "E5",
   "idioma": "es",
+  "texto": "cuanto quedo debiendo en la mastercard ruta",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-157",
   "seccion": "E",
-  "texto": "paga desde la caja aunque no alcance",
-  "hilo": null,
+  "hilo": "E5",
   "idioma": "es",
+  "texto": "y el prestamo del carro en cuanto quedo pendiente",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-158",
   "seccion": "E",
-  "texto": "paga en la otra moneda",
-  "hilo": null,
+  "hilo": "E5",
   "idioma": "es",
+  "texto": "y ahorro esteli con cuanto amanecio ahora",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-159",
   "seccion": "E",
-  "texto": "paga sin decir la caja",
-  "hilo": null,
-  "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "hilo": "E6",
+  "idioma": "en",
+  "texto": "put an extra 250 dollars toward my coral auto car loan from ahorro esteli today",
+  "confirmar": true,
+  "tocaCrear": false
  },
  {
   "id": "M3-160",
   "seccion": "E",
-  "texto": "paga un poco a la diesel",
-  "hilo": null,
-  "idioma": "es",
+  "hilo": "E6",
+  "idioma": "en",
+  "texto": "how much is still owed on the car loan after that",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-161",
   "seccion": "E",
-  "texto": "cancela no pagues la ruta",
-  "hilo": null,
-  "idioma": "es",
+  "hilo": "E6",
+  "idioma": "en",
+  "texto": "and what is left in ahorro esteli",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-162",
   "seccion": "E",
-  "texto": "bajo la diesel",
   "hilo": null,
   "idioma": "es",
+  "texto": "pagale 2000 dolares a la mastercard ruta desde cuenta miami",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-163",
   "seccion": "E",
-  "texto": "partes iguales otra vez",
   "hilo": null,
-  "idioma": "es",
+  "idioma": "en",
+  "texto": "pay 1750 dollars on my mastercard ruta from cuenta miami",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-164",
   "seccion": "E",
-  "texto": "ya pague no repitas",
   "hilo": null,
   "idioma": "es",
+  "texto": "fijate que quiero mandarle 1200 de ahorro esteli para bajar la mastercard ruta",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-165",
   "seccion": "E",
-  "texto": "paga tu en el banco",
   "hilo": null,
   "idioma": "es",
+  "texto": "pagale 500 a la mastercard ruta con lo que ando en efectivo",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-166",
   "seccion": "E",
-  "texto": "pay the minimum",
   "hilo": null,
-  "idioma": "en",
+  "idioma": "es",
+  "texto": "eh haceme un abono de 300 a la mastercard ruta porfa",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-167",
   "seccion": "E",
-  "texto": "cuanto debo ahora en la ruta",
   "hilo": null,
   "idioma": "es",
+  "texto": "oye tirale 200 pesos digo 200 dolares a la visa azul con plata de cuenta miami",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-168",
   "seccion": "E",
-  "texto": "abona mil doscientos a la ruta",
   "hilo": null,
   "idioma": "es",
+  "texto": "repartime estos 1200 dolares parejos entre las tres tarjetas que tengo",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-169",
   "seccion": "E",
-  "texto": "resumen corto de noviembre",
   "hilo": null,
-  "idioma": "es",
+  "idioma": "en",
+  "texto": "pay the minimum on my black visa from cuenta miami",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-170",
   "seccion": "E",
-  "texto": "ahora solo el mercado de la ruta",
   "hilo": null,
-  "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "idioma": "en",
+  "texto": "split 1200 from cuenta miami like this 700 to mastercard ruta 300 to coral auto and 200 to ahorro esteli",
+  "confirmar": true,
+  "tocaCrear": false
  },
  {
   "id": "M3-171",
   "seccion": "F",
-  "texto": "comparado con octubre",
-  "hilo": "M3-F1",
+  "hilo": "F1",
   "idioma": "es",
+  "texto": "haceme un resumen rapido de como voy en noviembre",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-172",
   "seccion": "F",
-  "texto": "resumen de la caja de la ruta",
-  "hilo": "M3-F1",
+  "hilo": "F1",
   "idioma": "es",
+  "texto": "ahora resumime solo lo del carro este mes contando gas peajes taller y seguro",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-173",
   "seccion": "F",
-  "texto": "resumen de las tarjetas",
-  "hilo": "M3-F2",
+  "hilo": "F1",
   "idioma": "es",
+  "texto": "quitale el seguro de geico a ese resumen",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-174",
   "seccion": "F",
-  "texto": "en tres lineas",
-  "hilo": "M3-F2",
+  "hilo": "F1",
   "idioma": "es",
+  "texto": "comparame ese mismo recorte del carro con octubre",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-175",
   "seccion": "F",
-  "texto": "resumen para mi socio",
-  "hilo": "M3-F3",
-  "idioma": "es",
+  "hilo": "F2",
+  "idioma": "en",
+  "texto": "give me a quick rundown of october income and spending",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-176",
   "seccion": "F",
-  "texto": "how did October go on the route",
-  "hilo": "M3-F3",
+  "hilo": "F2",
   "idioma": "en",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "texto": "oh i forgot to add a 35 dollar chevron gas receipt from october 29 on cuenta miami put it in",
+  "confirmar": true,
+  "tocaCrear": false
  },
  {
   "id": "M3-177",
   "seccion": "F",
-  "texto": "only the route market",
-  "hilo": null,
+  "hilo": "F2",
   "idioma": "en",
+  "texto": "now give me the updated october spending total",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-178",
   "seccion": "F",
-  "texto": "compared with September on the route",
-  "hilo": null,
+  "hilo": "F2",
   "idioma": "en",
+  "texto": "and how much net stayed positive in october after adding that",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-179",
   "seccion": "F",
-  "texto": "resumen de lo que entre",
   "hilo": null,
   "idioma": "es",
+  "texto": "resumime agosto cuanto entro y cuanto gaste",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-180",
   "seccion": "F",
-  "texto": "resumen de la otra cuenta",
   "hilo": null,
   "idioma": "es",
+  "texto": "dame un corte de remesas desde julio separado entre gloria y hector",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-181",
   "seccion": "F",
-  "texto": "programa la renta de diciembre",
   "hilo": null,
   "idioma": "es",
+  "texto": "como cerre julio en ingresos y gastos",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-182",
   "seccion": "F",
-  "texto": "cancela ese programa",
   "hilo": null,
-  "idioma": "es",
+  "idioma": "en",
+  "texto": "sum up my whole five months from july to today total earned and total spent",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-183",
   "seccion": "G",
-  "texto": "pon el tope de comida",
   "hilo": null,
   "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "texto": "programame la renta del cuarto de 780 dolares para el primero de diciembre desde cuenta miami",
+  "confirmar": true,
+  "tocaCrear": false
  },
  {
   "id": "M3-184",
   "seccion": "G",
-  "texto": "crea una meta",
   "hilo": null,
   "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "texto": "bajame el tope de alimentos de 350 a 300 dolares al mes",
+  "confirmar": true,
+  "tocaCrear": false
  },
  {
   "id": "M3-185",
   "seccion": "G",
-  "texto": "crea una cuenta nueva",
   "hilo": null,
   "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "texto": "creame una categoria nueva que se llame peajes y lavado",
+  "confirmar": true,
+  "tocaCrear": true
  },
  {
   "id": "M3-186",
   "seccion": "G",
-  "texto": "crea una categoria",
   "hilo": null,
-  "idioma": "es",
+  "idioma": "en",
+  "texto": "turn on autopay for my mastercard ruta minimum every month on the 12th",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-187",
   "seccion": "G",
-  "texto": "cambia la moneda de vista",
   "hilo": null,
-  "idioma": "es",
+  "idioma": "en",
+  "texto": "export all my october expenses to an excel spreadsheet",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-188",
   "seccion": "G",
-  "texto": "donde esta el corte de pelo de la ruta",
   "hilo": null,
   "idioma": "es",
+  "texto": "acordame el 3 de diciembre que tengo que pagar el seguro de geico",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-189",
   "seccion": "G",
-  "texto": "exporta octubre",
   "hilo": null,
   "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "texto": "partime esta cuenta de 46 dolares en la fritanga hoy mitad mio y mitad prestado a ramiro desde efectivo",
+  "confirmar": true,
+  "tocaCrear": false
  },
  {
   "id": "M3-190",
   "seccion": "G",
-  "texto": "recuerdame la luz",
   "hilo": null,
   "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "texto": "ajustame el saldo de cuenta miami a 1900 dolares porque el banco me muestra eso",
+  "confirmar": true,
+  "tocaCrear": false
  },
  {
   "id": "M3-191",
   "seccion": "G",
-  "texto": "marca la renta pagada",
   "hilo": null,
   "idioma": "es",
+  "texto": "cambiame la vista de todo el libro de dolares a cordobas",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-192",
   "seccion": "G",
-  "texto": "divide la comida entre dos",
   "hilo": null,
   "idioma": "es",
+  "texto": "poneme una meta de ahorro de 2500 dolares en ahorro esteli para viajar a nicaragua",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-193",
   "seccion": "G",
-  "texto": "cambia el idioma",
   "hilo": null,
   "idioma": "es",
+  "texto": "etiquetame todos los gastos de shell y chevron como trabajo para los taxes",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-194",
   "seccion": "G",
-  "texto": "cuanto gaste en la ruta esta semana",
   "hilo": null,
-  "idioma": "es",
-  "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "idioma": "en",
+  "texto": "schedule a recurring 150 dollar transfer to gloria mendoza on the 5th of every month",
+  "confirmar": true,
+  "tocaCrear": false
  },
  {
   "id": "M3-195",
   "seccion": "G",
-  "texto": "cuanto salio de la caja en octubre",
   "hilo": null,
   "idioma": "es",
+  "texto": "mira cancelame el pago programado del cuarto",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-196",
   "seccion": "H",
-  "texto": "cuanto gaste de la casa",
   "hilo": null,
   "idioma": "es",
+  "texto": "cuanto llevo gastado esta semana",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-197",
   "seccion": "H",
-  "texto": "cuanto gaste en la otra moneda",
   "hilo": null,
   "idioma": "es",
+  "texto": "cuanta plata salio de mi bolsa en octubre",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-198",
   "seccion": "H",
-  "texto": "llama al banco",
   "hilo": null,
   "idioma": "es",
+  "texto": "cuanto se me fue en cosas de la casa en noviembre",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-199",
   "seccion": "H",
-  "texto": "cuanto cobre el treinta de octubre",
   "hilo": null,
   "idioma": "es",
+  "texto": "si mando 5000 para esteli cuanto me queda en cuenta miami",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  },
  {
   "id": "M3-200",
   "seccion": "H",
-  "texto": "la carrera mas larga de noviembre",
   "hilo": null,
-  "idioma": "es",
+  "idioma": "en",
+  "texto": "how much free money do i have left from what i earned this month",
   "confirmar": false,
-  "pide": {
-   "tipo": "abierto"
-  }
+  "tocaCrear": false
  }
 ]

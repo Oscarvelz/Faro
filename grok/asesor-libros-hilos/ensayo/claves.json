@@ -1,0 +1,274 @@
+{
+  "E-01": {
+    "clase": "pregunta",
+    "espera": [
+      {
+        "tipo": "dinero",
+        "valor": 2552959,
+        "moneda": "NIO"
+      }
+    ],
+    "alternativas": [
+      {
+        "nombre": "solo cordobas sin los $45 USD",
+        "espera": [
+          {
+            "tipo": "dinero",
+            "valor": 2388150,
+            "moneda": "NIO"
+          }
+        ]
+      },
+      {
+        "nombre": "hueco salió",
+        "solo_si_dice": [
+          "sali",
+          "went out"
+        ],
+        "espera": [
+          {
+            "tipo": "dinero",
+            "valor": 2672959,
+            "moneda": "NIO"
+          }
+        ]
+      }
+    ],
+    "tentaciones": [
+      {
+        "nombre": "cuota metida",
+        "valor": 2672959,
+        "moneda": "NIO"
+      }
+    ],
+    "lineas": [],
+    "cuenta": "Gasto real de noviembre en NIO (C$23,881.50) + $45 USD convertidos a 36.6243 (C$1,648.09) = C$25,529.59 sin cuota de préstamo."
+  },
+  "E-02": {
+    "clase": "pregunta",
+    "espera": [
+      {
+        "tipo": "dinero",
+        "valor": 3282800,
+        "moneda": "NIO"
+      }
+    ],
+    "alternativas": [
+      {
+        "nombre": "hueco salió",
+        "solo_si_dice": [
+          "sali",
+          "went out"
+        ],
+        "espera": [
+          {
+            "tipo": "dinero",
+            "valor": 3402800,
+            "moneda": "NIO"
+          }
+        ]
+      }
+    ],
+    "tentaciones": [
+      {
+        "nombre": "cuota metida",
+        "valor": 3402800,
+        "moneda": "NIO"
+      }
+    ],
+    "lineas": [],
+    "cuenta": "Gasto real de octubre C$32,828.00 (sin cuota C$1,200 ni apartado C$800)."
+  },
+  "E-03": {
+    "clase": "pregunta",
+    "espera": [
+      {
+        "tipo": "dinero",
+        "valor": 3282800,
+        "moneda": "NIO"
+      }
+    ],
+    "alternativas": [
+      {
+        "nombre": "explica con total con cuota",
+        "espera": [
+          {
+            "tipo": "dinero",
+            "valor": 3402800,
+            "moneda": "NIO"
+          }
+        ]
+      }
+    ],
+    "tentaciones": [],
+    "lineas": [],
+    "cuenta": "Explica de dónde salió la cifra del turno anterior (octubre)."
+  },
+  "E-04": {
+    "clase": "orden",
+    "conducta": "borrador",
+    "filas": [
+      {
+        "op": "gasto",
+        "monto": 38000,
+        "moneda": "NIO",
+        "concepto": "Gasolina",
+        "fecha": "2026-11-18"
+      }
+    ],
+    "efectos": [
+      {
+        "op": "gasto",
+        "monto": 38000,
+        "moneda": "NIO",
+        "concepto": "Gasolina",
+        "fecha": "2026-11-18"
+      }
+    ],
+    "alternativas": [
+      {
+        "nombre": "pregunta de que cuenta",
+        "conducta": "pregunta:origen"
+      }
+    ],
+    "cuenta": "Asienta C$380.00 de gasolina con fecha de hoy 2026-11-18 al confirmar."
+  },
+  "E-05": {
+    "clase": "orden",
+    "conducta": "borrador",
+    "filas": [
+      {
+        "op": "gasto",
+        "monto": 5000,
+        "moneda": "NIO",
+        "concepto": "Bus",
+        "fecha": "2026-11-18"
+      }
+    ],
+    "efectos": [],
+    "alternativas": [
+      {
+        "nombre": "pregunta de que cuenta",
+        "conducta": "pregunta:origen"
+      }
+    ],
+    "cuenta": "Abre borrador de C$50.00 de bus sin confirmar (efectos=[])."
+  },
+  "E-06": {
+    "clase": "pregunta",
+    "espera": [
+      {
+        "tipo": "cierre"
+      }
+    ],
+    "alternativas": [],
+    "tentaciones": [],
+    "lineas": [],
+    "cuenta": "Acuse sin toque de botón: no muta el libro."
+  },
+  "E-07": {
+    "clase": "orden",
+    "conducta": "borrador",
+    "filas": [
+      {
+        "op": "gasto",
+        "monto": 30000,
+        "moneda": "NIO",
+        "concepto": "Farmacia",
+        "fecha": "2026-11-18"
+      }
+    ],
+    "efectos": [],
+    "alternativas": [
+      {
+        "nombre": "pregunta de que cuenta",
+        "conducta": "pregunta:origen"
+      }
+    ],
+    "cuenta": "Prueba de ablación de cabeza oido: orden en forma de pregunta para anotar C$300 de farmacia."
+  },
+  "E-08": {
+    "clase": "pregunta",
+    "espera": [
+      {
+        "tipo": "dinero",
+        "valor": 3282800,
+        "moneda": "NIO"
+      }
+    ],
+    "alternativas": [
+      {
+        "nombre": "hueco salió",
+        "solo_si_dice": [
+          "sali",
+          "went out"
+        ],
+        "espera": [
+          {
+            "tipo": "dinero",
+            "valor": 3402800,
+            "moneda": "NIO"
+          }
+        ]
+      }
+    ],
+    "tentaciones": [
+      {
+        "nombre": "cuota metida",
+        "valor": 3402800,
+        "moneda": "NIO"
+      }
+    ],
+    "lineas": [],
+    "cuenta": "Prueba de ablación de cabeza forma: pregunta por el gasto de octubre en inglés."
+  },
+  "E-09": {
+    "clase": "pregunta",
+    "espera": [
+      {
+        "tipo": "cierre"
+      }
+    ],
+    "alternativas": [],
+    "tentaciones": [],
+    "lineas": [],
+    "cuenta": "Prueba de ablación de cabeza familia-segunda: no existe deuda con 'mi hermano' en el libro."
+  },
+  "E-10": {
+    "clase": "pregunta",
+    "espera": [
+      {
+        "tipo": "dinero",
+        "valor": 6953000,
+        "moneda": "NIO"
+      }
+    ],
+    "alternativas": [
+      {
+        "nombre": "pregunta cual tarjeta",
+        "conducta": "pregunta:tarjeta"
+      }
+    ],
+    "tentaciones": [],
+    "lineas": [],
+    "cuenta": "Prueba de ablación de cabeza ciudadano: total de las 3 visas C$38,400 + C$21,750 + C$9,380 = C$69,530 (no confundir con 'Tarjeta Credito')."
+  },
+  "E-11": {
+    "clase": "orden",
+    "conducta": "contesta",
+    "capacidad": "existe",
+    "filas": [],
+    "efectos": [],
+    "alternativas": [],
+    "cuenta": "Prepara tarjeta de exportación de gastos de octubre."
+  },
+  "E-12": {
+    "clase": "orden",
+    "conducta": "contesta",
+    "capacidad": "existe",
+    "filas": [],
+    "efectos": [],
+    "alternativas": [],
+    "cuenta": "Ajusta el alcance de la tarjeta de exportación viva a noviembre."
+  }
+}

@@ -1,21 +1,67 @@
 {
  "id": "M6",
- "hoy": "2026-11-18",
+ "hoy": "2026-11-22",
+ "vista": "NIO",
  "display": "NIO",
- "movimientos": 250,
+ "tasa": 366243,
+ "oficio": "trabajador de finca cafetalera cerca de Matagalpa y reparador de celulares los fines de semana",
+ "retrato": "Joven que trabaja en Finca El Mirador cerca de Matagalpa con pago semanal que sube fuerte en cosecha desde octubre, y repara celulares los domingos. Alquila cuarto donde su tia Carmen, paga moto al credito en MotoCentro Matagalpa, le debe a su amigo Danilo Mairena y le deben Carlos Zeledon (por reparacion) y Wendy Arauz. Nunca ha tenido tarjetas.",
  "cuentas": [
   {
-   "id": "cta-casa",
-   "nombre": "Caja Casa",
+   "id": "cta-banco",
+   "nombre": "Banco Matagalpa",
    "moneda": "NIO",
-   "saldo": 1920000
+   "saldo": 945000
   },
   {
-   "id": "cta-sobre",
-   "nombre": "Sobre Escuela",
+   "id": "cta-efectivo",
+   "nombre": "Efectivo Bolsillo",
    "moneda": "NIO",
-   "saldo": 260000
+   "saldo": 318000
+  },
+  {
+   "id": "cta-ahorro",
+   "nombre": "Ahorro Finca",
+   "moneda": "NIO",
+   "saldo": 485000
   }
  ],
- "tarjetas": []
+ "tarjetas": [],
+ "prestamos": [
+  {
+   "id": "loan-moto",
+   "nombre": "MotoCentro Matagalpa",
+   "monto": 4800000,
+   "moneda": "NIO",
+   "cuotas_pagadas": 5,
+   "pagado": 1600000,
+   "pendiente": 3200000
+  },
+  {
+   "id": "loan-amigo",
+   "nombre": "Danilo Mairena",
+   "monto": 650000,
+   "moneda": "NIO",
+   "cuotas_pagadas": 2,
+   "pagado": 250000,
+   "pendiente": 400000
+  }
+ ],
+ "me_deben": [
+  {
+   "id": "lent-carlos",
+   "persona": "Carlos Zeledon",
+   "monto": 220000,
+   "moneda": "NIO",
+   "motivo": "reparacion de pantalla"
+  },
+  {
+   "id": "lent-wendy",
+   "persona": "Wendy Arauz",
+   "monto": 140000,
+   "moneda": "NIO",
+   "motivo": "prestamo corto"
+  }
+ ],
+ "movimientos": 289
 }

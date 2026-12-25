@@ -1,0 +1,243 @@
+--- faro-src-1059/src/lib/faro/money.ts	2026-12-24 23:31:50.651562216 -0500
++++ faro-arnes-1059/src/lib/faro/money.ts	2026-12-24 23:55:21.139826743 -0500
+@@ -306,7 +306,8 @@
+ }
+ 
+ export function uid(): string {
+-  return crypto.randomUUID();
++  const fn = (globalThis as unknown as { __FARO_UID__?: () => string }).__FARO_UID__;
++  return fn ? fn() : crypto.randomUUID();
+ }
+ 
+ export function eventCombo(e: KeyboardEvent): string {
+--- faro-src-1059/src/lib/faro/reducer.ts	2026-12-24 23:31:50.667561983 -0500
++++ faro-arnes-1059/src/lib/faro/reducer.ts	2026-12-24 23:58:06.691981374 -0500
+@@ -24,7 +24,7 @@
+ }
+ 
+ function frameCommit(session: Session, snap: LedgerState, drafted: LedgerState, detail: string | (() => string)): Session {
+-  const updatedAt = new Date().toISOString();
++  const updatedAt = ((globalThis as unknown as { __FARO_NOW__?: () => string }).__FARO_NOW__?.() ?? new Date().toISOString());
+   const ledger: LedgerState = {
+     ...drafted,
+     revision: snap.revision + 1,
+@@ -152,7 +152,7 @@
+   const snap: LedgerState = session.ledger;
+   const drafted = recipe(snap);
+   if (drafted !== null && drafted !== snap) return frameCommit(session, snap, drafted, detail);
+-  const updatedAt = new Date().toISOString();
++  const updatedAt = ((globalThis as unknown as { __FARO_NOW__?: () => string }).__FARO_NOW__?.() ?? new Date().toISOString());
+   const ledger: LedgerState = {
+     ...snap,
+     updatedAt,
+@@ -186,7 +186,7 @@
+   // se cambia por su puerta, en Ajustes. La entrada de Actividad del cambio
+   // queda a este lado de la frontera: sobrevive.
+   if (modeOf(prev.settings) !== modeOf(session.ledger.settings)) return session;
+-  const updatedAt = new Date().toISOString();
++  const updatedAt = ((globalThis as unknown as { __FARO_NOW__?: () => string }).__FARO_NOW__?.() ?? new Date().toISOString());
+   return {
+     ledger: { ...prev, revision: session.ledger.revision + 1, updatedAt, audit: auditRestored(session.ledger, prev) },
+     past: session.past.slice(0, -1),
+@@ -219,7 +219,7 @@
+   const snap: LedgerState = session.ledger;
+   const drafted = recipe(snap);
+   if (drafted === snap) return { ...session };
+-  const updatedAt = new Date().toISOString();
++  const updatedAt = ((globalThis as unknown as { __FARO_NOW__?: () => string }).__FARO_NOW__?.() ?? new Date().toISOString());
+   const ledger: LedgerState = {
+     ...drafted,
+     revision: snap.revision + 1,
+@@ -240,7 +240,7 @@
+   // Ola 2 (C2-1): la frontera del modo guarda también el Rehacer — rehacer
+   // un cambio de modo lo repondría sin su ceremonia, igual que deshacerlo.
+   if (modeOf(next.settings) !== modeOf(session.ledger.settings)) return session;
+-  const updatedAt = new Date().toISOString();
++  const updatedAt = ((globalThis as unknown as { __FARO_NOW__?: () => string }).__FARO_NOW__?.() ?? new Date().toISOString());
+   return {
+     ledger: { ...next, revision: session.ledger.revision + 1, updatedAt, audit: auditRestored(session.ledger, next) },
+     past: [...session.past, session.ledger].slice(-40),
+@@ -336,7 +336,7 @@
+   // con su mes y su fecha, para poder volver. El movimiento de mes no
+   // deja fantasma: su upsert gemelo retira la entrada (upsertLine).
+   const gone = bucket.lines.find((l) => l.id === id);
+-  return gone ? withTrashed(migrated, gone, monthKey, new Date().toISOString()) : migrated;
++  return gone ? withTrashed(migrated, gone, monthKey, ((globalThis as unknown as { __FARO_NOW__?: () => string }).__FARO_NOW__?.() ?? new Date().toISOString())) : migrated;
+ }
+ 
+ export function copyRecurring(state: LedgerState, from: string, to: string): { state: LedgerState; count: number } {
+--- faro-src-1059/src/lib/faro/cabeza-oido.ts	2026-12-24 23:31:50.599562972 -0500
++++ faro-arnes-1059/src/lib/faro/cabeza-oido.ts	2026-12-24 23:55:21.419832348 -0500
+@@ -51,7 +51,16 @@
+   pesos = p;
+ }
+ 
++
++type __HeadHook = {
++  disabled?: Record<string, boolean>;
++  record?: (head: string, voted: boolean, value: unknown) => void;
++};
++function __headHook(): __HeadHook | undefined {
++  return (globalThis as unknown as { __FARO_HEADS__?: __HeadHook }).__FARO_HEADS__;
++}
+ export function cabezaOidoLista(): boolean {
++  if (__headHook()?.disabled?.oido) return false;
+   return pesos !== null;
+ }
+ 
+@@ -173,10 +182,19 @@
+ /** El voto de la cabeza sobre el turno crudo; null sin pesos
+  * (la puerta se comporta como siempre). */
+ export function cabezaOidoVota(texto: string): VotoOido | null {
+-  if (!pesos) return null;
+-  if (cabezaOidoCerca(texto)) return "no-anotar";
+-  const p = cabezaOidoProbabilidades(texto);
+-  if (!p) return null;
+-  const pa = p[pesos.clases.indexOf("anotar")];
+-  return pa >= 0.5 ? "anotar" : pa >= 0.3 ? "abstiene" : "no-anotar";
++  const h = __headHook();
++  if (h?.disabled?.oido) return null;
++  let res: VotoOido | null = null;
++  if (pesos) {
++    if (cabezaOidoCerca(texto)) res = "no-anotar";
++    else {
++      const p = cabezaOidoProbabilidades(texto);
++      if (p) {
++        const pa = p[pesos.clases.indexOf("anotar")];
++        res = pa >= 0.5 ? "anotar" : pa >= 0.3 ? "abstiene" : "no-anotar";
++      }
++    }
++  }
++  h?.record?.("oido", res !== null && res !== "abstiene", res);
++  return res;
+ }
+--- faro-src-1059/src/lib/faro/cabeza-forma.ts	2026-12-24 23:31:50.599562972 -0500
++++ faro-arnes-1059/src/lib/faro/cabeza-forma.ts	2026-12-24 23:55:21.699837954 -0500
+@@ -26,7 +26,16 @@
+   pesos = p;
+ }
+ 
++
++type __HeadHook = {
++  disabled?: Record<string, boolean>;
++  record?: (head: string, voted: boolean, value: unknown) => void;
++};
++function __headHook(): __HeadHook | undefined {
++  return (globalThis as unknown as { __FARO_HEADS__?: __HeadHook }).__FARO_HEADS__;
++}
+ export function cabezaFormaLista(): boolean {
++  if (__headHook()?.disabled?.forma) return false;
+   return pesos !== null;
+ }
+ 
+@@ -98,12 +107,19 @@
+ /** La familia D9 votada (F1..F8), «ninguna», o null si la
+  * cabeza se abstiene o los pesos no han cargado. */
+ export function cabezaFormaVota(ctx: string, q: string): string | null {
+-  if (!pesos) return null;
+-  const probs = cabezaFormaProbabilidades(ctx, q);
+-  if (!probs) return null;
+-  const orden = probs.map((p, i) => [p, i] as const).sort((a, b) => b[0] - a[0]);
+-  const f1 = pesos.clases[orden[0][1]];
+-  if (orden[0][0] < pesos.umbral || orden[0][0] - orden[1][0] < pesos.margen) return null;
+-  if (f1 === "F7" && !marcasNarrado(ctx, q)) return null;
+-  return f1;
++  const h = __headHook();
++  if (h?.disabled?.forma) return null;
++  let res: string | null = null;
++  if (pesos) {
++    const probs = cabezaFormaProbabilidades(ctx, q);
++    if (probs) {
++      const orden = probs.map((p, i) => [p, i] as const).sort((a, b) => b[0] - a[0]);
++      const f1 = pesos.clases[orden[0][1]];
++      if (orden[0][0] >= pesos.umbral && orden[0][0] - orden[1][0] >= pesos.margen) {
++        if (!(f1 === "F7" && !marcasNarrado(ctx, q))) res = f1;
++      }
++    }
++  }
++  h?.record?.("forma", res !== null, res);
++  return res;
+ }
+--- faro-src-1059/src/lib/faro/cabeza-familia-segunda.ts	2026-12-24 23:31:50.599562972 -0500
++++ faro-arnes-1059/src/lib/faro/cabeza-familia-segunda.ts	2026-12-24 23:55:21.839840756 -0500
+@@ -29,7 +29,16 @@
+   pesos = p;
+ }
+ 
++
++type __HeadHook = {
++  disabled?: Record<string, boolean>;
++  record?: (head: string, voted: boolean, value: unknown) => void;
++};
++function __headHook(): __HeadHook | undefined {
++  return (globalThis as unknown as { __FARO_HEADS__?: __HeadHook }).__FARO_HEADS__;
++}
+ export function cabezaFamiliaSegundaLista(): boolean {
++  if (__headHook()?.disabled?.["familia-segunda"]) return false;
+   return pesos !== null;
+ }
+ 
+@@ -75,10 +84,17 @@
+  * abstiene: el voto entero queda asentado y la cuenta de
+  * la sombra decide después qué peso tiene cada tramo. */
+ export function cabezaFamiliaSegundaVota(ctx: string, q: string): { familia: string; p: number } | null {
+-  if (!pesos) return null;
+-  const probs = cabezaFamiliaSegundaProbabilidades(ctx, q);
+-  if (!probs) return null;
+-  let bi = 0;
+-  for (let i = 1; i < probs.length; i++) if (probs[i] > probs[bi]) bi = i;
+-  return { familia: pesos.clases[bi], p: probs[bi] };
++  const h = __headHook();
++  if (h?.disabled?.["familia-segunda"]) return null;
++  let res: { familia: string; p: number } | null = null;
++  if (pesos) {
++    const probs = cabezaFamiliaSegundaProbabilidades(ctx, q);
++    if (probs) {
++      let bi = 0;
++      for (let i = 1; i < probs.length; i++) if (probs[i] > probs[bi]) bi = i;
++      res = { familia: pesos.clases[bi], p: probs[bi] };
++    }
++  }
++  h?.record?.("familia-segunda", res !== null, res);
++  return res;
+ }
+--- faro-src-1059/src/lib/faro/cabeza-ciudadano.ts	2026-12-24 23:31:50.599562972 -0500
++++ faro-arnes-1059/src/lib/faro/cabeza-ciudadano.ts	2026-12-24 23:55:22.107846074 -0500
+@@ -26,7 +26,16 @@
+   pesos = p;
+ }
+ 
++
++type __HeadHook = {
++  disabled?: Record<string, boolean>;
++  record?: (head: string, voted: boolean, value: unknown) => void;
++};
++function __headHook(): __HeadHook | undefined {
++  return (globalThis as unknown as { __FARO_HEADS__?: __HeadHook }).__FARO_HEADS__;
++}
+ export function cabezaCiudadanoLista(): boolean {
++  if (__headHook()?.disabled?.ciudadano) return false;
+   return pesos !== null;
+ }
+ 
+@@ -118,10 +127,14 @@
+ /* La resolución: el id del ciudadano o null (abstención,
+  * también cuando los pesos no han cargado). */
+ export function cabezaCiudadanoResuelve(mencion: string, libro: CiudadanoLibro[]): string | null {
+-  if (!pesos || libro.length === 0) return null;
+-  if (cabezaCiudadanoGuarda(mencion, libro)) return null;
+-  const probs = libro.map((x) => pMatch(rasgos(mencion, x, libro)));
+-  const cand = probs.map((p, i) => [p, i] as const).filter(([p]) => p >= 0.5);
+-  if (cand.length === 1 && cand[0][0] >= 0.9) return libro[cand[0][1]].id;
+-  return null;
++  const h = __headHook();
++  if (h?.disabled?.ciudadano) return null;
++  let res: string | null = null;
++  if (pesos && libro.length > 0 && !cabezaCiudadanoGuarda(mencion, libro)) {
++    const probs = libro.map((x) => pMatch(rasgos(mencion, x, libro)));
++    const cand = probs.map((p, i) => [p, i] as const).filter(([p]) => p >= 0.5);
++    if (cand.length === 1 && cand[0][0] >= 0.9) res = libro[cand[0][1]].id;
++  }
++  h?.record?.("ciudadano", res !== null, res);
++  return res;
+ }

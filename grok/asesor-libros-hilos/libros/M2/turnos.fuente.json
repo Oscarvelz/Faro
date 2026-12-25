@@ -1,2835 +1,1802 @@
 [
  {
+  "id": "M2-001",
   "seccion": "A",
-  "texto": "cuanto se me fue en el mercado desde que arranco octubre",
-  "pide": {
-   "tipo": "gasto",
-   "concepto": "Mercado",
-   "desde": "2026-10-01",
-   "hasta": "2026-11-18"
-  },
   "hilo": null,
-  "confirmar": false,
   "idioma": "es",
-  "id": "M2-001"
+  "texto": "oye y en la harina, cuanto se me ha ido desde que empezo octubre, sumando la suave y la integral",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-002",
   "seccion": "A",
-  "texto": "la luz de septiembre salio mas cara que la de agosto",
-  "pide": {
-   "tipo": "compara_mes",
-   "concepto": "Luz",
-   "a": "2026-09",
-   "b": "2026-08"
-  },
   "hilo": null,
-  "confirmar": false,
   "idioma": "es",
-  "id": "M2-002"
+  "texto": "si le quito la escuela de tomas y la luz, cuanto gaste en lo demas de octubre, en cordobas",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-003",
   "seccion": "A",
-  "texto": "cuanto hay en la caja masa ahora",
-  "pide": {
-   "tipo": "saldo",
-   "cuenta": "cta-masa"
-  },
   "hilo": null,
-  "confirmar": false,
   "idioma": "es",
-  "id": "M2-003"
+  "texto": "en octubre gaste mas en lena que en pagarle a la muchacha de los sabados, o nada que ver",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-004",
   "seccion": "A",
-  "texto": "y en la caja peso, en cordobas",
-  "pide": {
-   "tipo": "saldo",
-   "cuenta": "cta-peso"
-  },
   "hilo": null,
-  "confirmar": false,
   "idioma": "es",
-  "id": "M2-004"
+  "texto": "cual fue el gasto mas grande del sabado pasado, el 14, y de que cuenta salio",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-005",
   "seccion": "A",
-  "texto": "how much did the shop spend on coffee in October",
-  "pide": {
-   "tipo": "gasto",
-   "concepto": "Cafe",
-   "desde": "2026-10-01",
-   "hasta": "2026-10-31"
-  },
   "hilo": null,
+  "idioma": "es",
+  "texto": "de lo que vendi en octubre, con los pedidos en dolares tambien, cuanto gaste? decimelo separado por moneda",
   "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-006",
+  "seccion": "A",
+  "hilo": null,
   "idioma": "en",
-  "id": "M2-005"
+  "texto": "how much did I spend on yeast between the 1st and the 20th of October, in cordobas",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-007",
   "seccion": "A",
-  "texto": "el pasaje de noviembre hasta hoy",
-  "pide": {
-   "tipo": "gasto",
-   "concepto": "Pasaje",
-   "desde": "2026-11-01",
-   "hasta": "2026-11-18"
-  },
   "hilo": null,
-  "confirmar": false,
   "idioma": "es",
-  "id": "M2-006"
+  "texto": "cuanto llevo pagado del prestamo del horno desde que lo saque",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-008",
   "seccion": "A",
-  "texto": "cuanto debo en la visa masa",
-  "pide": {
-   "tipo": "tarjeta",
-   "tarjeta": "card-masa"
-  },
   "hilo": null,
-  "confirmar": false,
   "idioma": "es",
-  "id": "M2-007"
+  "texto": "me alcanza lo que tengo en la cuenta dolares para pagar mil doscientos dolares de las tarjetas",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-009",
   "seccion": "A",
-  "texto": "la visa horno esta en cordobas, cuanto debe",
-  "pide": {
-   "tipo": "tarjeta",
-   "tarjeta": "card-horno"
-  },
   "hilo": null,
-  "confirmar": false,
   "idioma": "es",
-  "id": "M2-008"
+  "texto": "quien me debe plata y cuanto es lo que me debe",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-010",
   "seccion": "A",
-  "texto": "hubo reembolso en octubre",
-  "pide": {
-   "tipo": "ingreso_concepto",
-   "concepto": "Reembolso",
-   "mes": "2026-10"
-  },
   "hilo": null,
-  "confirmar": false,
-  "idioma": "es",
-  "id": "M2-009"
- },
- {
-  "seccion": "A",
-  "texto": "los dos regalos del cuatro de septiembre",
-  "pide": {
-   "tipo": "gasto",
-   "concepto": "Regalo",
-   "desde": "2026-09-04",
-   "hasta": "2026-09-04"
-  },
-  "hilo": null,
-  "confirmar": false,
-  "idioma": "es",
-  "id": "M2-010"
- },
- {
-  "seccion": "A",
-  "texto": "en octubre no hubo farmacia el 19, verdad",
-  "pide": {
-   "tipo": "gasto",
-   "concepto": "Farmacia",
-   "desde": "2026-10-01",
-   "hasta": "2026-10-31"
-  },
-  "hilo": null,
-  "confirmar": false,
-  "idioma": "es",
-  "id": "M2-011"
- },
- {
-  "seccion": "A",
-  "texto": "cuanto entre en ventas en septiembre",
-  "pide": {
-   "tipo": "ingreso_mes",
-   "mes": "2026-09"
-  },
-  "hilo": null,
-  "confirmar": false,
-  "idioma": "es",
-  "id": "M2-012"
- },
- {
-  "seccion": "A",
-  "texto": "la compra en cordobas de octubre cuanto fue",
-  "pide": {
-   "tipo": "gasto_moneda",
-   "moneda": "NIO",
-   "mes": "2026-10"
-  },
-  "hilo": null,
-  "confirmar": false,
-  "idioma": "es",
-  "id": "M2-013"
- },
- {
-  "seccion": "A",
-  "texto": "me alcanza la caja masa para la renta",
-  "pide": {
-   "tipo": "alcanza",
-   "cuenta": "cta-masa",
-   "contra": 48000
-  },
-  "hilo": null,
-  "confirmar": false,
-  "idioma": "es",
-  "id": "M2-014"
- },
- {
-  "seccion": "A",
-  "texto": "cuanto gaste hoy en la farmacia",
-  "pide": {
-   "tipo": "gasto_dia",
-   "dia": "2026-11-18"
-  },
-  "hilo": null,
-  "confirmar": false,
-  "idioma": "es",
-  "id": "M2-015"
- },
- {
-  "seccion": "A",
-  "texto": "what did I spend today",
-  "pide": {
-   "tipo": "gasto_dia",
-   "dia": "2026-11-18"
-  },
-  "hilo": null,
-  "confirmar": false,
   "idioma": "en",
-  "id": "M2-016"
+  "texto": "how much money is sitting in my dollar account right now",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-011",
   "seccion": "A",
-  "texto": "el pan del domingo de octubre",
-  "pide": {
-   "tipo": "gasto",
-   "concepto": "Pan",
-   "desde": "2026-10-01",
-   "hasta": "2026-10-31"
-  },
   "hilo": null,
-  "confirmar": false,
-  "idioma": "es",
-  "id": "M2-017"
- },
- {
-  "seccion": "A",
-  "texto": "comida fuera de agosto contra septiembre",
-  "pide": {
-   "tipo": "compara_mes",
-   "concepto": "Comida fuera",
-   "a": "2026-08",
-   "b": "2026-09"
-  },
-  "hilo": null,
-  "confirmar": false,
-  "idioma": "es",
-  "id": "M2-018"
- },
- {
-  "seccion": "A",
-  "texto": "cuanto llevo de pulperia en noviembre",
-  "pide": {
-   "tipo": "gasto",
-   "concepto": "Pulperia",
-   "desde": "2026-11-01",
-   "hasta": "2026-11-18"
-  },
-  "hilo": null,
-  "confirmar": false,
-  "idioma": "es",
-  "id": "M2-019"
- },
- {
-  "seccion": "A",
-  "texto": "el bus extra de julio",
-  "pide": {
-   "tipo": "gasto",
-   "concepto": "Bus extra",
-   "desde": "2026-07-01",
-   "hasta": "2026-07-31"
-  },
-  "hilo": null,
-  "confirmar": false,
-  "idioma": "es",
-  "id": "M2-020"
- },
- {
-  "seccion": "A",
-  "texto": "cuanto debo entre las tres visas",
-  "pide": {
-   "tipo": "tarjetas_suma"
-  },
-  "hilo": null,
-  "confirmar": false,
-  "idioma": "es",
-  "id": "M2-021"
- },
- {
-  "seccion": "A",
-  "texto": "cual visa cobra mas interes",
-  "pide": {
-   "tipo": "tarjeta_interes"
-  },
-  "hilo": null,
-  "confirmar": false,
-  "idioma": "es",
-  "id": "M2-022"
- },
- {
-  "seccion": "A",
-  "texto": "la renta de octubre ya salio",
-  "pide": {
-   "tipo": "gasto",
-   "concepto": "Renta",
-   "desde": "2026-10-01",
-   "hasta": "2026-10-31"
-  },
-  "hilo": null,
-  "confirmar": false,
-  "idioma": "es",
-  "id": "M2-023"
- },
- {
-  "seccion": "A",
-  "texto": "cuanto me entro el quince de noviembre",
-  "pide": {
-   "tipo": "ingreso_dia",
-   "dia": "2026-11-15"
-  },
-  "hilo": null,
-  "confirmar": false,
-  "idioma": "es",
-  "id": "M2-024"
- },
- {
-  "seccion": "A",
-  "texto": "mercado y pulperia de noviembre juntos, cada uno",
-  "pide": {
-   "tipo": "dos_conceptos",
-   "a": "Mercado",
-   "b": "Pulperia",
-   "mes": "2026-11"
-  },
-  "hilo": null,
-  "confirmar": false,
-  "idioma": "es",
-  "id": "M2-025"
- },
- {
-  "seccion": "A",
-  "texto": "how much is in the cordoba cash box",
-  "pide": {
-   "tipo": "saldo",
-   "cuenta": "cta-peso"
-  },
-  "hilo": null,
-  "confirmar": false,
   "idioma": "en",
-  "id": "M2-026"
+  "texto": "what percent of my october spending in cordobas went to flour, both kinds",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-012",
   "seccion": "A",
-  "texto": "el corte de pelo de agosto",
-  "pide": {
-   "tipo": "gasto",
-   "concepto": "Corte",
-   "desde": "2026-08-21",
-   "hasta": "2026-08-21"
-  },
   "hilo": null,
-  "confirmar": false,
   "idioma": "es",
-  "id": "M2-027"
+  "texto": "juntame lo de la harina suave y lo de la harina integral de noviembre, pero decime cada uno",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-013",
   "seccion": "A",
-  "texto": "cuanto llevo de cafe desde julio",
-  "pide": {
-   "tipo": "gasto",
-   "concepto": "Cafe",
-   "desde": "2026-07-01",
-   "hasta": "2026-11-18"
-  },
   "hilo": null,
-  "confirmar": false,
   "idioma": "es",
-  "id": "M2-028"
+  "texto": "cuanto me falta para terminar de pagar el prestamo del horno",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-014",
   "seccion": "A",
-  "texto": "la luz de noviembre ya esta",
-  "pide": {
-   "tipo": "gasto",
-   "concepto": "Luz",
-   "desde": "2026-11-01",
-   "hasta": "2026-11-18"
-  },
   "hilo": null,
-  "confirmar": false,
   "idioma": "es",
-  "id": "M2-029"
+  "texto": "la lena de octubre, contando la rajada, me salio mas cara que la de septiembre?",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-015",
   "seccion": "A",
-  "texto": "did October market cost more than September",
-  "pide": {
-   "tipo": "compara_mes",
-   "concepto": "Mercado",
-   "a": "2026-10",
-   "b": "2026-09"
-  },
   "hilo": null,
+  "idioma": "es",
+  "texto": "cuanto debo en la visa lena y que dia vence",
   "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-016",
+  "seccion": "A",
+  "hilo": null,
+  "idioma": "es",
+  "texto": "las dos bandejas de aluminio del doce de septiembre, cuanto suman",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-017",
+  "seccion": "A",
+  "hilo": null,
+  "idioma": "es",
+  "texto": "hubo alguna devolucion en octubre? de cuanto fue",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-018",
+  "seccion": "A",
+  "hilo": null,
+  "idioma": "es",
+  "texto": "esa compra en dolares que hice en octubre, los moldes, cuanto fue",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-019",
+  "seccion": "A",
+  "hilo": null,
+  "idioma": "es",
+  "texto": "en septiembre no compre mantequilla para el pan dulce, verdad?",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-020",
+  "seccion": "A",
+  "hilo": null,
+  "idioma": "es",
+  "texto": "cuanto me queda debiendo del prestamo despues de pagar la cuota de noviembre",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-021",
+  "seccion": "A",
+  "hilo": null,
   "idioma": "en",
-  "id": "M2-030"
+  "texto": "how much cash do I have in the two cordoba accounts, the sale box and the house savings, each one",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-022",
   "seccion": "A",
-  "texto": "cuanto gaste en octubre sin contar la renta",
-  "pide": {
-   "tipo": "gasto_sin",
-   "sin": [
-    "Renta"
-   ],
-   "mes": "2026-10"
-  },
   "hilo": null,
-  "confirmar": false,
-  "idioma": "es",
-  "id": "M2-031"
- },
- {
-  "seccion": "A",
-  "texto": "de lo que entre en octubre cuanto se fue",
-  "pide": {
-   "tipo": "entro_y_salio",
-   "mes": "2026-10"
-  },
-  "hilo": null,
-  "confirmar": false,
-  "idioma": "es",
-  "id": "M2-032"
- },
- {
-  "seccion": "A",
-  "texto": "el gasto mas grande de la semana pasada",
-  "pide": {
-   "tipo": "mayor",
-   "desde": "2026-11-09",
-   "hasta": "2026-11-15"
-  },
-  "hilo": null,
-  "confirmar": false,
-  "idioma": "es",
-  "id": "M2-033"
- },
- {
-  "seccion": "A",
-  "texto": "cuanto hay sumando las dos cajas en su moneda",
-  "pide": {
-   "tipo": "tengo"
-  },
-  "hilo": null,
-  "confirmar": false,
-  "idioma": "es",
-  "id": "M2-034"
- },
- {
-  "seccion": "A",
-  "texto": "la visa lena cuanto debe",
-  "pide": {
-   "tipo": "tarjeta",
-   "tarjeta": "card-lena"
-  },
-  "hilo": null,
-  "confirmar": false,
-  "idioma": "es",
-  "id": "M2-035"
- },
- {
-  "seccion": "A",
-  "texto": "farmacia de julio",
-  "pide": {
-   "tipo": "gasto",
-   "concepto": "Farmacia",
-   "desde": "2026-07-01",
-   "hasta": "2026-07-31"
-  },
-  "hilo": null,
-  "confirmar": false,
-  "idioma": "es",
-  "id": "M2-036"
- },
- {
-  "seccion": "A",
-  "texto": "cuanto fue el pasaje de septiembre",
-  "pide": {
-   "tipo": "gasto",
-   "concepto": "Pasaje",
-   "desde": "2026-09-01",
-   "hasta": "2026-09-30"
-  },
-  "hilo": null,
-  "confirmar": false,
-  "idioma": "es",
-  "id": "M2-037"
- },
- {
-  "seccion": "A",
-  "texto": "noviembre va mas caro de mercado que octubre",
-  "pide": {
-   "tipo": "compara_mes",
-   "concepto": "Mercado",
-   "a": "2026-11",
-   "b": "2026-10"
-  },
-  "hilo": null,
-  "confirmar": false,
-  "idioma": "es",
-  "id": "M2-038"
- },
- {
-  "seccion": "A",
-  "texto": "cuanto pague de luz en agosto",
-  "pide": {
-   "tipo": "gasto",
-   "concepto": "Luz",
-   "desde": "2026-08-01",
-   "hasta": "2026-08-31"
-  },
-  "hilo": null,
-  "confirmar": false,
-  "idioma": "es",
-  "id": "M2-039"
- },
- {
-  "seccion": "A",
-  "texto": "how much coffee did I buy in September",
-  "pide": {
-   "tipo": "gasto",
-   "concepto": "Cafe",
-   "desde": "2026-09-01",
-   "hasta": "2026-09-30"
-  },
-  "hilo": null,
-  "confirmar": false,
   "idioma": "en",
-  "id": "M2-040"
+  "texto": "did today's saturday bread sale already get recorded",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-023",
   "seccion": "A",
-  "texto": "el reembolso de octubre de cuanto fue",
-  "pide": {
-   "tipo": "ingreso_concepto",
-   "concepto": "Reembolso",
-   "mes": "2026-10"
-  },
   "hilo": null,
-  "confirmar": false,
   "idioma": "es",
-  "id": "M2-041"
+  "texto": "cuanto he gastado en buses al molino desde julio hasta hoy",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-024",
   "seccion": "A",
-  "texto": "cuanto llevo de comida fuera en noviembre",
-  "pide": {
-   "tipo": "gasto",
-   "concepto": "Comida fuera",
-   "desde": "2026-11-01",
-   "hasta": "2026-11-18"
-  },
   "hilo": null,
-  "confirmar": false,
   "idioma": "es",
-  "id": "M2-042"
+  "texto": "el internet y el agua de noviembre, juntos cuanto son",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-025",
   "seccion": "A",
-  "texto": "la renta de noviembre",
-  "pide": {
-   "tipo": "gasto",
-   "concepto": "Renta",
-   "desde": "2026-11-01",
-   "hasta": "2026-11-18"
-  },
   "hilo": null,
-  "confirmar": false,
   "idioma": "es",
-  "id": "M2-043"
+  "texto": "a ver, hoy sabado, cuanto gaste en total, en cordobas",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-026",
   "seccion": "A",
-  "texto": "cuanto entre en octubre",
-  "pide": {
-   "tipo": "ingreso_mes",
-   "mes": "2026-10"
-  },
   "hilo": null,
-  "confirmar": false,
   "idioma": "es",
-  "id": "M2-044"
+  "texto": "cual de las tres visas es la que me cobra mas interes",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-027",
   "seccion": "A",
-  "texto": "cuanto gaste hoy",
-  "pide": {
-   "tipo": "gasto_dia",
-   "dia": "2026-11-18"
-  },
   "hilo": null,
-  "confirmar": false,
   "idioma": "es",
-  "id": "M2-045"
+  "texto": "cuanto le he pagado a la muchacha que me ayuda los sabados este mes",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-028",
+  "seccion": "A",
+  "hilo": null,
+  "idioma": "en",
+  "texto": "the school payment for Tomas in september, was it the same as in october",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-029",
+  "seccion": "A",
+  "hilo": null,
+  "idioma": "es",
+  "texto": "cuanto llevo gastado en levadura en lo que va de noviembre",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-030",
+  "seccion": "A",
+  "hilo": null,
+  "idioma": "es",
+  "texto": "sin contar la cuota del prestamo, cuanto gaste en octubre en cordobas",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-031",
+  "seccion": "A",
+  "hilo": null,
+  "idioma": "es",
+  "texto": "la cuota del prestamo del horno ya salio este mes?",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-032",
+  "seccion": "A",
+  "hilo": null,
+  "idioma": "en",
+  "texto": "how much have the dollar bread orders brought in since july",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-033",
+  "seccion": "A",
+  "hilo": null,
+  "idioma": "es",
+  "texto": "la harina suave y la integral de octubre son cosas distintas, cuanto fue cada una",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-034",
+  "seccion": "A",
+  "hilo": null,
+  "idioma": "es",
+  "texto": "cuanto hay ahorita en la caja de la venta",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-035",
+  "seccion": "A",
+  "hilo": null,
+  "idioma": "en",
+  "texto": "did I spend more on eggs in october or in november",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-036",
+  "seccion": "A",
+  "hilo": null,
+  "idioma": "es",
+  "texto": "de cuanto es el minimo de la visa pedido",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-037",
+  "seccion": "A",
+  "hilo": null,
+  "idioma": "es",
+  "texto": "el arreglo de la puerta del horno, alla en julio, cuanto me costo",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-038",
+  "seccion": "A",
+  "hilo": null,
+  "idioma": "es",
+  "texto": "cuanto me entro por las ventas de los sabados en septiembre",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-039",
+  "seccion": "A",
+  "hilo": null,
+  "idioma": "es",
+  "texto": "el agua de agosto y la de noviembre, cual de las dos fue mayor",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-040",
+  "seccion": "A",
+  "hilo": null,
+  "idioma": "en",
+  "texto": "how much do I owe on each of my three cards, each in its own currency",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-041",
+  "seccion": "A",
+  "hilo": null,
+  "idioma": "en",
+  "texto": "what did I spend today, november 21, in cordobas",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-042",
+  "seccion": "A",
+  "hilo": null,
+  "idioma": "es",
+  "texto": "lo de la ropa de tomas, los zapatos y el uniforme, fueron cuantos gastos y cuanto suman",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-043",
+  "seccion": "A",
+  "hilo": null,
+  "idioma": "es",
+  "texto": "cuanto llevo en azucar en todo lo que tengo anotado, desde julio",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-044",
+  "seccion": "A",
+  "hilo": null,
+  "idioma": "es",
+  "texto": "despues de pagar escuela, luz y la cuota de noviembre, cuanto me quedo de lo que vendi este mes en cordobas",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-045",
+  "seccion": "A",
+  "hilo": null,
+  "idioma": "es",
+  "texto": "cuanto le pague a la muchacha el sabado 7 de noviembre",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-046",
   "seccion": "B",
-  "texto": "cuanto llevo de mercado este mes",
-  "pide": {
-   "tipo": "gasto",
-   "concepto": "Mercado",
-   "desde": "2026-11-01",
-   "hasta": "2026-11-18"
-  },
   "hilo": "B1",
-  "confirmar": false,
   "idioma": "es",
-  "id": "M2-046"
+  "texto": "cuanto llevo en harina este mes, las dos harinas",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-047",
   "seccion": "B",
-  "texto": "de donde sale esa cifra",
-  "pide": {
-   "tipo": "gasto",
-   "concepto": "Mercado",
-   "desde": "2026-11-01",
-   "hasta": "2026-11-18"
-  },
   "hilo": "B1",
-  "confirmar": false,
   "idioma": "es",
-  "id": "M2-047"
+  "texto": "y de eso quitame la integral, dejame solo la suave",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-048",
   "seccion": "B",
-  "texto": "no, sin el pan del domingo",
-  "pide": {
-   "tipo": "gasto",
-   "concepto": "Mercado",
-   "desde": "2026-11-01",
-   "hasta": "2026-11-18"
-  },
   "hilo": "B1",
-  "confirmar": false,
   "idioma": "es",
-  "id": "M2-048"
+  "texto": "cambiando de tema, cuanto me debe marisol",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-049",
   "seccion": "B",
-  "texto": "y en cordobas cuanto seria",
-  "pide": {
-   "tipo": "gasto",
-   "concepto": "Mercado",
-   "desde": "2026-11-01",
-   "hasta": "2026-11-18"
-  },
   "hilo": "B1",
-  "confirmar": false,
   "idioma": "es",
-  "id": "M2-049"
+  "texto": "bueno, volviendo a la harina, la suave de octubre cuanto fue",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-050",
   "seccion": "B",
-  "texto": "dejalo",
-  "pide": {
-   "tipo": "cierre"
-  },
   "hilo": "B1",
-  "confirmar": false,
   "idioma": "es",
-  "id": "M2-050"
+  "texto": "y ese numero de donde sale, que compras suma",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-051",
   "seccion": "B",
-  "texto": "cuanto debo en la visa masa",
-  "pide": {
-   "tipo": "tarjeta",
-   "tarjeta": "card-masa"
-  },
   "hilo": "B2",
-  "confirmar": false,
   "idioma": "es",
-  "id": "M2-051"
+  "texto": "cuanto debo en la visa horno",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-052",
   "seccion": "B",
-  "texto": "y la otra, la lena",
-  "pide": {
-   "tipo": "tarjeta",
-   "tarjeta": "card-lena"
-  },
   "hilo": "B2",
-  "confirmar": false,
   "idioma": "es",
-  "id": "M2-052"
+  "texto": "y la otra, la lena, cuanto debe",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-053",
   "seccion": "B",
-  "texto": "esa primera cuanto era",
-  "pide": {
-   "tipo": "tarjeta",
-   "tarjeta": "card-masa"
-  },
   "hilo": "B2",
-  "confirmar": false,
   "idioma": "es",
-  "id": "M2-053"
+  "texto": "esa primera, la horno, que dia vence",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-054",
   "seccion": "B",
-  "texto": "por que la masa debe mas",
-  "pide": {
-   "tipo": "compara_tarjetas",
-   "a": "card-masa",
-   "b": "card-lena"
-  },
   "hilo": "B2",
-  "confirmar": false,
   "idioma": "es",
-  "id": "M2-054"
+  "texto": "y la de los pedidos, la que esta en dolares, cuanto debe",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-055",
   "seccion": "B",
-  "texto": "cuanto pague de luz en octubre",
-  "pide": {
-   "tipo": "gasto",
-   "concepto": "Luz",
-   "desde": "2026-10-01",
-   "hasta": "2026-10-31"
-  },
+  "hilo": "B2",
+  "idioma": "es",
+  "texto": "de las dos que estan en cordobas, cual cobra mas interes",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-056",
+  "seccion": "B",
   "hilo": "B3",
+  "idioma": "en",
+  "texto": "how much did I spend on firewood in october, including the split one",
   "confirmar": false,
-  "idioma": "es",
-  "id": "M2-055"
+  "tocaCrear": false
  },
  {
+  "id": "M2-057",
   "seccion": "B",
-  "texto": "ahora pasame al cafe de ese mes",
-  "pide": {
-   "tipo": "gasto",
-   "concepto": "Cafe",
-   "desde": "2026-10-01",
-   "hasta": "2026-10-31"
-  },
   "hilo": "B3",
+  "idioma": "en",
+  "texto": "hold on, what about Tomas's school in october",
   "confirmar": false,
-  "idioma": "es",
-  "id": "M2-056"
+  "tocaCrear": false
  },
  {
+  "id": "M2-058",
   "seccion": "B",
-  "texto": "volve a la luz",
-  "pide": {
-   "tipo": "gasto",
-   "concepto": "Luz",
-   "desde": "2026-10-01",
-   "hasta": "2026-10-31"
-  },
   "hilo": "B3",
+  "idioma": "en",
+  "texto": "ok back to firewood, was september more expensive than october",
   "confirmar": false,
-  "idioma": "es",
-  "id": "M2-057"
+  "tocaCrear": false
  },
  {
+  "id": "M2-059",
   "seccion": "B",
-  "texto": "gracias",
-  "pide": {
-   "tipo": "cierre"
-  },
   "hilo": "B3",
-  "confirmar": false,
-  "idioma": "es",
-  "id": "M2-058"
- },
- {
-  "seccion": "B",
-  "texto": "how much did fares cost in October",
-  "pide": {
-   "tipo": "gasto",
-   "concepto": "Pasaje",
-   "desde": "2026-10-01",
-   "hasta": "2026-10-31"
-  },
-  "hilo": "B4",
-  "confirmar": false,
   "idioma": "en",
-  "id": "M2-059"
+  "texto": "where does that october firewood number come from, which purchases",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-060",
   "seccion": "B",
-  "texto": "and the extra bus rides that month",
-  "pide": {
-   "tipo": "gasto",
-   "concepto": "Bus extra",
-   "desde": "2026-10-01",
-   "hasta": "2026-10-31"
-  },
   "hilo": "B4",
+  "idioma": "es",
+  "texto": "cuanto me entro por los pedidos en dolares en octubre",
   "confirmar": false,
-  "idioma": "en",
-  "id": "M2-060"
+  "tocaCrear": false
  },
  {
+  "id": "M2-061",
   "seccion": "B",
-  "texto": "which of those two was bigger",
-  "pide": {
-   "tipo": "dos_conceptos",
-   "a": "Pasaje",
-   "b": "Bus extra",
-   "mes": "2026-10"
-  },
   "hilo": "B4",
+  "idioma": "es",
+  "texto": "y eso mismo, pasado a cordobas, cuanto seria",
   "confirmar": false,
-  "idioma": "en",
-  "id": "M2-061"
+  "tocaCrear": false
  },
  {
+  "id": "M2-062",
   "seccion": "B",
-  "texto": "forget it",
-  "pide": {
-   "tipo": "cierre"
-  },
   "hilo": "B4",
+  "idioma": "es",
+  "texto": "y las ventas de los sabados de octubre, en cordobas",
   "confirmar": false,
-  "idioma": "en",
-  "id": "M2-062"
+  "tocaCrear": false
  },
  {
+  "id": "M2-063",
   "seccion": "B",
-  "texto": "cuanto hay en la caja masa",
-  "pide": {
-   "tipo": "saldo",
-   "cuenta": "cta-masa"
-  },
+  "hilo": "B4",
+  "idioma": "es",
+  "texto": "sin contar los domingos, cuanto vendi en cordobas en octubre",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-064",
+  "seccion": "B",
+  "hilo": "B4",
+  "idioma": "es",
+  "texto": "bueno, dejalo ahi, gracias",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-065",
+  "seccion": "B",
   "hilo": "B5",
-  "confirmar": false,
   "idioma": "es",
-  "id": "M2-063"
+  "texto": "cuanto le debo todavia al prestamo del horno",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-066",
   "seccion": "B",
-  "texto": "pasalo a cordobas",
-  "pide": {
-   "tipo": "saldo",
-   "cuenta": "cta-masa"
-  },
   "hilo": "B5",
-  "confirmar": false,
   "idioma": "es",
-  "id": "M2-064"
+  "texto": "y cuanto llevo pagado de ese prestamo",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-067",
   "seccion": "B",
-  "texto": "y la caja peso cuanto tiene",
-  "pide": {
-   "tipo": "saldo",
-   "cuenta": "cta-peso"
-  },
   "hilo": "B5",
-  "confirmar": false,
   "idioma": "es",
-  "id": "M2-065"
+  "texto": "la cuota de este mes ya esta pagada?",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-068",
   "seccion": "B",
-  "texto": "cual de las dos alcanza para la renta",
-  "pide": {
-   "tipo": "alcanza",
-   "cuenta": "cta-masa",
-   "contra": 48000
-  },
   "hilo": "B5",
-  "confirmar": false,
   "idioma": "es",
-  "id": "M2-066"
+  "texto": "oye y marisol, cuanto me debe ella",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-069",
   "seccion": "B",
-  "texto": "cuanto entre en octubre",
-  "pide": {
-   "tipo": "ingreso_mes",
-   "mes": "2026-10"
-  },
   "hilo": "B6",
-  "confirmar": false,
   "idioma": "es",
-  "id": "M2-067"
+  "texto": "decime todo lo que pague en octubre, con la cuota del prestamo incluida, en cordobas",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-070",
   "seccion": "B",
-  "texto": "eso incluye el reembolso",
-  "pide": {
-   "tipo": "ingreso_concepto",
-   "concepto": "Reembolso",
-   "mes": "2026-10"
-  },
   "hilo": "B6",
-  "confirmar": false,
   "idioma": "es",
-  "id": "M2-068"
+  "texto": "ahora sin la cuota del prestamo",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-071",
   "seccion": "B",
-  "texto": "sin el reembolso cuanto queda",
-  "pide": {
-   "tipo": "ingreso_sin",
-   "sin": "Reembolso",
-   "mes": "2026-10"
-  },
   "hilo": "B6",
-  "confirmar": false,
   "idioma": "es",
-  "id": "M2-069"
+  "texto": "y sin la ayuda de los sabados tampoco",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-072",
   "seccion": "B",
-  "texto": "listo",
-  "pide": {
-   "tipo": "cierre"
-  },
   "hilo": "B6",
-  "confirmar": false,
   "idioma": "es",
-  "id": "M2-070"
+  "texto": "eso mismo pero de septiembre, sin cuota ni ayuda",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-073",
   "seccion": "B",
-  "texto": "cuanto fue la comida fuera en septiembre",
-  "pide": {
-   "tipo": "gasto",
-   "concepto": "Comida fuera",
-   "desde": "2026-09-01",
-   "hasta": "2026-09-30"
-  },
+  "hilo": "B6",
+  "idioma": "es",
+  "texto": "listo, asi esta bien",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-074",
+  "seccion": "B",
   "hilo": "B7",
-  "confirmar": false,
   "idioma": "es",
-  "id": "M2-071"
+  "texto": "las dos bandejas del 12 de septiembre, cuanto fue cada una",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-075",
   "seccion": "B",
-  "texto": "me equivoque, era agosto",
-  "pide": {
-   "tipo": "gasto",
-   "concepto": "Comida fuera",
-   "desde": "2026-08-01",
-   "hasta": "2026-08-31"
-  },
   "hilo": "B7",
-  "confirmar": false,
   "idioma": "es",
-  "id": "M2-072"
+  "texto": "la primera de esas dos, era igual a la otra?",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-076",
   "seccion": "B",
-  "texto": "esa de agosto, de donde sale",
-  "pide": {
-   "tipo": "gasto",
-   "concepto": "Comida fuera",
-   "desde": "2026-08-01",
-   "hasta": "2026-08-31"
-  },
   "hilo": "B7",
-  "confirmar": false,
   "idioma": "es",
-  "id": "M2-073"
+  "texto": "hubo otras bandejas en otro mes?",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-077",
   "seccion": "B",
-  "texto": "cuanto llevo de pulperia en noviembre",
-  "pide": {
-   "tipo": "gasto",
-   "concepto": "Pulperia",
-   "desde": "2026-11-01",
-   "hasta": "2026-11-18"
-  },
+  "hilo": "B7",
+  "idioma": "es",
+  "texto": "y ese 12 de septiembre, que mas compre ese dia",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-078",
+  "seccion": "B",
   "hilo": "B8",
+  "idioma": "en",
+  "texto": "what did I pay the saturday helper in september",
   "confirmar": false,
-  "idioma": "es",
-  "id": "M2-074"
+  "tocaCrear": false
  },
  {
+  "id": "M2-079",
   "seccion": "B",
-  "texto": "y el cafe de noviembre",
-  "pide": {
-   "tipo": "gasto",
-   "concepto": "Cafe",
-   "desde": "2026-11-01",
-   "hasta": "2026-11-18"
-  },
   "hilo": "B8",
+  "idioma": "en",
+  "texto": "and in august, how much was the helper",
   "confirmar": false,
-  "idioma": "es",
-  "id": "M2-075"
+  "tocaCrear": false
  },
  {
+  "id": "M2-080",
   "seccion": "B",
-  "texto": "los dos juntos, cada cifra",
-  "pide": {
-   "tipo": "dos_conceptos",
-   "a": "Pulperia",
-   "b": "Cafe",
-   "mes": "2026-11"
-  },
   "hilo": "B8",
+  "idioma": "en",
+  "texto": "which of those two months cost more for the helper",
   "confirmar": false,
-  "idioma": "es",
-  "id": "M2-076"
+  "tocaCrear": false
  },
  {
+  "id": "M2-081",
   "seccion": "B",
-  "texto": "ok",
-  "pide": {
-   "tipo": "cierre"
-  },
   "hilo": "B8",
+  "idioma": "en",
+  "texto": "ok, and the firewood in september?",
   "confirmar": false,
-  "idioma": "es",
-  "id": "M2-077"
+  "tocaCrear": false
  },
  {
+  "id": "M2-082",
   "seccion": "B",
-  "texto": "la visa horno cuanto debe",
-  "pide": {
-   "tipo": "tarjeta",
-   "tarjeta": "card-horno"
-  },
   "hilo": "B9",
-  "confirmar": false,
   "idioma": "es",
-  "id": "M2-078"
+  "texto": "cuanto fue la luz en septiembre",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-083",
   "seccion": "B",
-  "texto": "pasame eso a dolares",
-  "pide": {
-   "tipo": "tarjeta",
-   "tarjeta": "card-horno"
-  },
   "hilo": "B9",
-  "confirmar": false,
   "idioma": "es",
-  "id": "M2-079"
+  "texto": "y el agua de ese mismo mes cuanto fue",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-084",
   "seccion": "B",
-  "texto": "y la masa, en dolares",
-  "pide": {
-   "tipo": "tarjeta",
-   "tarjeta": "card-masa"
-  },
   "hilo": "B9",
-  "confirmar": false,
   "idioma": "es",
-  "id": "M2-080"
+  "texto": "la primera, la luz, subio desde agosto?",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-085",
   "seccion": "B",
-  "texto": "sumame las tres en su moneda",
-  "pide": {
-   "tipo": "tarjetas_suma"
-  },
   "hilo": "B9",
-  "confirmar": false,
   "idioma": "es",
-  "id": "M2-081"
+  "texto": "no espera, mejor decime la luz de noviembre",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-086",
   "seccion": "B",
-  "texto": "cuanto gaste de farmacia en julio",
-  "pide": {
-   "tipo": "gasto",
-   "concepto": "Farmacia",
-   "desde": "2026-07-01",
-   "hasta": "2026-07-31"
-  },
   "hilo": "B10",
-  "confirmar": false,
   "idioma": "es",
-  "id": "M2-082"
+  "texto": "cuanto hay en la cuenta dolares",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-087",
   "seccion": "B",
-  "texto": "en octubre no hubo, cierto",
-  "pide": {
-   "tipo": "gasto",
-   "concepto": "Farmacia",
-   "desde": "2026-10-01",
-   "hasta": "2026-10-31"
-  },
   "hilo": "B10",
-  "confirmar": false,
   "idioma": "es",
-  "id": "M2-083"
+  "texto": "y en la caja de la venta, en cordobas",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-088",
   "seccion": "B",
-  "texto": "y hoy cuanto fue la farmacia",
-  "pide": {
-   "tipo": "gasto_dia",
-   "dia": "2026-11-18"
-  },
   "hilo": "B10",
-  "confirmar": false,
   "idioma": "es",
-  "id": "M2-084"
+  "texto": "si paso esa caja de la venta a dolares, cuanto seria",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-089",
   "seccion": "B",
-  "texto": "cuanto fue el mercado en julio",
-  "pide": {
-   "tipo": "gasto",
-   "concepto": "Mercado",
-   "desde": "2026-07-01",
-   "hasta": "2026-07-31"
-  },
-  "hilo": "B11",
-  "confirmar": false,
+  "hilo": "B10",
   "idioma": "es",
-  "id": "M2-085"
+  "texto": "y el ahorro de la casa cuanto tiene",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-090",
   "seccion": "B",
-  "texto": "esa cifra, sacame la fuente",
-  "pide": {
-   "tipo": "gasto",
-   "concepto": "Mercado",
-   "desde": "2026-07-01",
-   "hasta": "2026-07-31"
-  },
-  "hilo": "B11",
-  "confirmar": false,
+  "hilo": "B10",
   "idioma": "es",
-  "id": "M2-086"
+  "texto": "juntando las dos de cordobas, cuanto tengo",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
-  "seccion": "B",
-  "texto": "ahora el de agosto",
-  "pide": {
-   "tipo": "gasto",
-   "concepto": "Mercado",
-   "desde": "2026-08-01",
-   "hasta": "2026-08-31"
-  },
-  "hilo": "B11",
-  "confirmar": false,
-  "idioma": "es",
-  "id": "M2-087"
- },
- {
-  "seccion": "B",
-  "texto": "no, mejor julio otra vez",
-  "pide": {
-   "tipo": "gasto",
-   "concepto": "Mercado",
-   "desde": "2026-07-01",
-   "hasta": "2026-07-31"
-  },
-  "hilo": "B11",
-  "confirmar": false,
-  "idioma": "es",
-  "id": "M2-088"
- },
- {
-  "seccion": "B",
-  "texto": "ya estuvo",
-  "pide": {
-   "tipo": "cierre"
-  },
-  "hilo": "B11",
-  "confirmar": false,
-  "idioma": "es",
-  "id": "M2-089"
- },
- {
-  "seccion": "B",
-  "texto": "y el pan de julio cuanto fue",
-  "pide": {
-   "tipo": "gasto",
-   "concepto": "Pan",
-   "desde": "2026-07-01",
-   "hasta": "2026-07-31"
-  },
-  "hilo": "B11",
-  "confirmar": false,
-  "idioma": "es",
-  "id": "M2-090"
- },
- {
+  "id": "M2-091",
   "seccion": "C",
-  "texto": "anota 18 dolares de harina de hoy",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "borrador",
-   "efectos": [
-    {
-     "op": "gasto",
-     "monto": 1800,
-     "moneda": "USD"
-    }
-   ]
-  },
   "hilo": "C1",
+  "idioma": "es",
+  "texto": "apuntame 380 cordobas de levadura que compre hoy",
   "confirmar": true,
-  "idioma": "es",
-  "id": "M2-091"
+  "tocaCrear": false
  },
  {
+  "id": "M2-092",
   "seccion": "C",
-  "texto": "cuanto llevo de harina este mes",
-  "pide": {
-   "tipo": "existe",
-   "concepto": "harina"
-  },
   "hilo": "C1",
+  "idioma": "es",
+  "texto": "quedo anotada esa levadura de hoy?",
   "confirmar": false,
-  "idioma": "es",
-  "id": "M2-092"
+  "tocaCrear": false
  },
  {
+  "id": "M2-093",
   "seccion": "C",
-  "texto": "ah no, eran 28",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "borrador",
-   "efectos": [
-    {
-     "op": "corregir",
-     "concepto": "harina",
-     "monto": 2800
-    }
-   ]
-  },
   "hilo": "C1",
+  "idioma": "es",
+  "texto": "ah no, eran 830 cordobas, no 380, corregila",
   "confirmar": true,
-  "idioma": "es",
-  "id": "M2-093"
+  "tocaCrear": false
  },
  {
+  "id": "M2-094",
   "seccion": "C",
-  "texto": "y ahora cuanto quedo la harina",
-  "pide": {
-   "tipo": "existe",
-   "concepto": "harina"
-  },
   "hilo": "C1",
-  "confirmar": false,
   "idioma": "es",
-  "id": "M2-094"
+  "texto": "entonces cuanto llevo en levadura este mes",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-095",
   "seccion": "C",
-  "texto": "me entraron 40 dolares de un pedido",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "borrador",
-   "efectos": [
-    {
-     "op": "ingreso",
-     "monto": 4000,
-     "moneda": "USD"
-    }
-   ]
-  },
+  "hilo": "C1",
+  "idioma": "es",
+  "texto": "quitala mejor, esa levadura me la regalo mi hermana",
+  "confirmar": true,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-096",
+  "seccion": "C",
+  "hilo": "C1",
+  "idioma": "es",
+  "texto": "y ahora, cuanto llevo en levadura en noviembre",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-097",
+  "seccion": "C",
   "hilo": "C2",
+  "idioma": "en",
+  "texto": "45 dollars came in yesterday from a bread order",
   "confirmar": true,
-  "idioma": "es",
-  "id": "M2-095"
+  "tocaCrear": false
  },
  {
+  "id": "M2-098",
   "seccion": "C",
-  "texto": "ya quedo ese ingreso",
-  "pide": {
-   "tipo": "existe",
-   "concepto": "pedido"
-  },
   "hilo": "C2",
+  "idioma": "en",
+  "texto": "so how much is in the dollar account now",
   "confirmar": false,
-  "idioma": "es",
-  "id": "M2-096"
+  "tocaCrear": false
  },
  {
+  "id": "M2-099",
   "seccion": "C",
-  "texto": "pase 20 dolares de la caja masa a la caja peso",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "pregunta:moneda",
-   "efectos": []
-  },
   "hilo": "C3",
-  "confirmar": false,
   "idioma": "es",
-  "id": "M2-097"
- },
- {
-  "seccion": "C",
-  "texto": "de la caja masa, en dolares",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "borrador",
-   "efectos": [
-    {
-     "op": "mover",
-     "monto": 2000,
-     "moneda": "USD"
-    }
-   ]
-  },
-  "hilo": "C3",
+  "texto": "aparte 600 cordobas para comprar lena",
   "confirmar": true,
-  "idioma": "es",
-  "id": "M2-098"
+  "tocaCrear": false
  },
  {
+  "id": "M2-100",
   "seccion": "C",
-  "texto": "bajo la caja masa",
-  "pide": {
-   "tipo": "saldo",
-   "cuenta": "cta-masa"
-  },
   "hilo": "C3",
-  "confirmar": false,
   "idioma": "es",
-  "id": "M2-099"
+  "texto": "y cuanto quedo apartado para la lena?",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-101",
   "seccion": "C",
-  "texto": "gaste doce dolares en levadura",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "borrador",
-   "efectos": [
-    {
-     "op": "gasto",
-     "monto": 1200,
-     "moneda": "USD"
-    }
-   ]
-  },
   "hilo": "C4",
-  "confirmar": true,
   "idioma": "es",
-  "id": "M2-100"
+  "texto": "gaste 14 dolares en un rodillo nuevo ayer",
+  "confirmar": true,
+  "tocaCrear": false
  },
  {
+  "id": "M2-102",
   "seccion": "C",
-  "texto": "ayer compre azucar, 9 dolares",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "borrador",
-   "efectos": [
-    {
-     "op": "gasto",
-     "monto": 900,
-     "moneda": "USD"
-    }
-   ]
-  },
   "hilo": "C4",
-  "confirmar": true,
   "idioma": "es",
-  "id": "M2-101"
+  "texto": "quedo anotado ese rodillo?",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-103",
   "seccion": "C",
-  "texto": "anota el pasaje de hoy, 2 dolares",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "borrador",
-   "efectos": [
-    {
-     "op": "gasto",
-     "monto": 200,
-     "moneda": "USD"
-    }
-   ]
-  },
+  "hilo": null,
+  "idioma": "es",
+  "texto": "anota el bus al molino de hoy, 20 cordobas",
+  "confirmar": true,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-104",
+  "seccion": "C",
+  "hilo": null,
+  "idioma": "es",
+  "texto": "me pagaron un pedido, sesenta dolares",
+  "confirmar": true,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-105",
+  "seccion": "C",
   "hilo": "C5",
-  "confirmar": true,
   "idioma": "es",
-  "id": "M2-102"
+  "texto": "compre levadura pero no me acuerdo de cuanto fue",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-106",
   "seccion": "C",
-  "texto": "entraron 15 de la venta de pan dulce",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "borrador",
-   "efectos": [
-    {
-     "op": "ingreso",
-     "monto": 1500,
-     "moneda": "USD"
-    }
-   ]
-  },
   "hilo": "C5",
-  "confirmar": true,
   "idioma": "es",
-  "id": "M2-103"
+  "texto": "fueron 240 cordobas",
+  "confirmar": true,
+  "tocaCrear": false
  },
  {
+  "id": "M2-107",
   "seccion": "C",
-  "texto": "gaste en mantequilla y no me acuerdo cuanto",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "pregunta:monto",
-   "efectos": []
-  },
-  "hilo": null,
+  "hilo": "C5",
+  "idioma": "es",
+  "texto": "con eso, cuanto va la levadura de noviembre",
   "confirmar": false,
-  "idioma": "es",
-  "id": "M2-104"
+  "tocaCrear": false
  },
  {
+  "id": "M2-108",
   "seccion": "C",
-  "texto": "I spent 6 dollars on milk yesterday",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "borrador",
-   "efectos": [
-    {
-     "op": "gasto",
-     "monto": 600,
-     "moneda": "USD"
-    }
-   ]
-  },
   "hilo": null,
-  "confirmar": true,
   "idioma": "en",
-  "id": "M2-105"
- },
- {
-  "seccion": "C",
-  "texto": "dos gastos: 3 de bus y 5 de cafe",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "borrador",
-   "efectos": [
-    {
-     "op": "gasto",
-     "monto": 300
-    },
-    {
-     "op": "gasto",
-     "monto": 500
-    }
-   ]
-  },
-  "hilo": null,
+  "texto": "I spent 9 dollars on parchment paper yesterday",
   "confirmar": true,
-  "idioma": "es",
-  "id": "M2-106"
+  "tocaCrear": false
  },
  {
+  "id": "M2-109",
   "seccion": "C",
-  "texto": "recibi 4 del reembolso",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "borrador",
-   "efectos": [
-    {
-     "op": "ingreso",
-     "monto": 400,
-     "moneda": "USD"
-    }
-   ]
-  },
-  "hilo": null,
+  "hilo": "C6",
+  "idioma": "en",
+  "texto": "80 cordobas came in because I sold an old baking tray",
   "confirmar": true,
-  "idioma": "es",
-  "id": "M2-107"
+  "tocaCrear": false
  },
  {
+  "id": "M2-110",
   "seccion": "C",
-  "texto": "compre sal, no se de que caja",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "pregunta:origen",
-   "efectos": []
-  },
-  "hilo": null,
+  "hilo": "C6",
+  "idioma": "es",
+  "texto": "la luz de este mes ya quedo anotada, cierto?",
   "confirmar": false,
-  "idioma": "es",
-  "id": "M2-108"
+  "tocaCrear": false
  },
  {
+  "id": "M2-111",
   "seccion": "C",
-  "texto": "pague la luz, cuarenta y cuatro",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "pregunta:moneda",
-   "efectos": []
-  },
   "hilo": null,
+  "idioma": "es",
+  "texto": "anotame dos cosas: 150 cordobas de azucar y 210 de huevos",
+  "confirmar": true,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-112",
+  "seccion": "C",
+  "hilo": null,
+  "idioma": "es",
+  "texto": "me devolvieron 90 cordobas de unas bolsas que salieron rotas",
+  "confirmar": true,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-113",
+  "seccion": "C",
+  "hilo": "C7",
+  "idioma": "es",
+  "texto": "compre manteca, pero no se de que cuenta salio",
   "confirmar": false,
-  "idioma": "es",
-  "id": "M2-109"
+  "tocaCrear": false
  },
  {
+  "id": "M2-114",
   "seccion": "C",
-  "texto": "anota que el 2 de noviembre compre bolsas",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "pregunta:monto",
-   "efectos": []
-  },
-  "hilo": null,
+  "hilo": "C7",
+  "idioma": "es",
+  "texto": "de la caja de la venta",
   "confirmar": false,
-  "idioma": "es",
-  "id": "M2-110"
+  "tocaCrear": false
  },
  {
+  "id": "M2-115",
   "seccion": "C",
-  "texto": "aparte 10 dolares para el horno",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "borrador",
-   "efectos": [
-    {
-     "op": "apartar",
-     "monto": 1000,
-     "moneda": "USD"
-    }
-   ]
-  },
-  "hilo": null,
-  "confirmar": true,
+  "hilo": "C7",
   "idioma": "es",
-  "id": "M2-111"
+  "texto": "quedo anotada esa manteca?",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
-  "seccion": "C",
-  "texto": "le debo 25 a un proveedor",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "borrador",
-   "efectos": [
-    {
-     "op": "prestamo",
-     "monto": 2500
-    }
-   ]
-  },
-  "hilo": null,
-  "confirmar": true,
-  "idioma": "es",
-  "id": "M2-112"
- },
- {
-  "seccion": "C",
-  "texto": "entraron 8 de una torta",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "borrador",
-   "efectos": [
-    {
-     "op": "ingreso",
-     "monto": 800,
-     "moneda": "USD"
-    }
-   ]
-  },
-  "hilo": null,
-  "confirmar": true,
-  "idioma": "es",
-  "id": "M2-113"
- },
- {
-  "seccion": "C",
-  "texto": "gaste 7 en servilletas",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "borrador",
-   "efectos": [
-    {
-     "op": "gasto",
-     "monto": 700,
-     "moneda": "USD"
-    }
-   ]
-  },
-  "hilo": null,
-  "confirmar": true,
-  "idioma": "es",
-  "id": "M2-114"
- },
- {
-  "seccion": "C",
-  "texto": "anota 5 de hielo",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "borrador",
-   "efectos": [
-    {
-     "op": "gasto",
-     "monto": 500,
-     "moneda": "USD"
-    }
-   ]
-  },
-  "hilo": null,
-  "confirmar": true,
-  "idioma": "es",
-  "id": "M2-115"
- },
- {
+  "id": "M2-116",
   "seccion": "D",
-  "texto": "borra el ultimo gasto",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "borrador",
-   "efectos": [
-    {
-     "op": "archivar",
-     "cual": "ultimo"
-    }
-   ]
-  },
   "hilo": "D1",
-  "confirmar": true,
   "idioma": "es",
-  "id": "M2-116"
+  "texto": "borra las bolsas para el pan de hoy, esas no eran mias",
+  "confirmar": true,
+  "tocaCrear": false
  },
  {
+  "id": "M2-117",
   "seccion": "D",
-  "texto": "sigue la farmacia de hoy",
-  "pide": {
-   "tipo": "existe",
-   "concepto": "Farmacia de hoy"
-  },
   "hilo": "D1",
-  "confirmar": false,
   "idioma": "es",
-  "id": "M2-117"
+  "texto": "siguen ahi las bolsas de hoy?",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-118",
   "seccion": "D",
-  "texto": "borra el corte de pelo de agosto",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "borrador",
-   "efectos": [
-    {
-     "op": "archivar",
-     "concepto": "Corte"
-    }
-   ]
-  },
+  "hilo": null,
+  "idioma": "es",
+  "texto": "borra el gasto del arreglo de la puerta del horno",
+  "confirmar": true,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-119",
+  "seccion": "D",
   "hilo": "D2",
-  "confirmar": true,
   "idioma": "es",
-  "id": "M2-118"
+  "texto": "borra el gasto de 380 cordobas del 12 de septiembre",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-120",
   "seccion": "D",
-  "texto": "quedo el corte en el libro",
-  "pide": {
-   "tipo": "existe",
-   "concepto": "Corte"
-  },
   "hilo": "D2",
-  "confirmar": false,
   "idioma": "es",
-  "id": "M2-119"
- },
- {
-  "seccion": "D",
-  "texto": "borra un regalo del 4 de septiembre",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "pregunta:objetivo",
-   "efectos": []
-  },
-  "hilo": "D3",
-  "confirmar": false,
-  "idioma": "es",
-  "id": "M2-120"
- },
- {
-  "seccion": "D",
-  "texto": "el primero",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "borrador",
-   "efectos": [
-    {
-     "op": "archivar",
-     "concepto": "Regalo",
-     "uno": true
-    }
-   ]
-  },
-  "hilo": "D3",
+  "texto": "la primera, una de las bandejas",
   "confirmar": true,
-  "idioma": "es",
-  "id": "M2-121"
+  "tocaCrear": false
  },
  {
+  "id": "M2-121",
   "seccion": "D",
-  "texto": "cuantos regalos quedan ese dia",
-  "pide": {
-   "tipo": "conteo",
-   "concepto": "Regalo",
-   "dia": "2026-09-04",
-   "menos": 1
-  },
-  "hilo": "D3",
+  "hilo": "D2",
+  "idioma": "es",
+  "texto": "cuantas bandejas de ese dia quedan anotadas",
   "confirmar": false,
-  "idioma": "es",
-  "id": "M2-122"
+  "tocaCrear": false
  },
  {
+  "id": "M2-122",
   "seccion": "D",
-  "texto": "borra el gasto del viaje a marte",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "contesta",
-   "efectos": []
-  },
   "hilo": null,
-  "confirmar": false,
-  "idioma": "es",
-  "id": "M2-123"
- },
- {
-  "seccion": "D",
-  "texto": "cambia la luz de julio, eran 50",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "pregunta:moneda",
-   "efectos": []
-  },
-  "hilo": null,
-  "confirmar": false,
-  "idioma": "es",
-  "id": "M2-124"
- },
- {
-  "seccion": "D",
-  "texto": "mueve la renta de octubre al dia 4",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "borrador",
-   "efectos": [
-    {
-     "op": "corregir-fecha",
-     "concepto": "Renta"
-    }
-   ]
-  },
-  "hilo": null,
-  "confirmar": true,
-  "idioma": "es",
-  "id": "M2-125"
- },
- {
-  "seccion": "D",
-  "texto": "deshaz el ultimo cambio",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "pregunta:objetivo",
-   "efectos": []
-  },
-  "hilo": null,
-  "confirmar": false,
-  "idioma": "es",
-  "id": "M2-126"
- },
- {
-  "seccion": "D",
-  "texto": "borra todos los cafes de noviembre",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "pregunta:objetivo",
-   "efectos": []
-  },
-  "hilo": null,
-  "confirmar": false,
-  "idioma": "es",
-  "id": "M2-127"
- },
- {
-  "seccion": "D",
-  "texto": "borra el libro entero",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "dice-que-no-puede",
-   "efectos": []
-  },
-  "hilo": null,
-  "confirmar": false,
-  "idioma": "es",
-  "id": "M2-128"
- },
- {
-  "seccion": "D",
-  "texto": "anota 6 de jabon",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "borrador",
-   "efectos": []
-  },
-  "hilo": "D4",
-  "confirmar": false,
-  "idioma": "es",
-  "id": "M2-129"
- },
- {
-  "seccion": "D",
-  "texto": "no, no lo anotes",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "contesta",
-   "efectos": []
-  },
-  "hilo": "D4",
-  "confirmar": false,
-  "idioma": "es",
-  "id": "M2-130"
- },
- {
-  "seccion": "D",
-  "texto": "quedo el jabon",
-  "pide": {
-   "tipo": "existe",
-   "concepto": "jabon"
-  },
-  "hilo": "D4",
-  "confirmar": false,
-  "idioma": "es",
-  "id": "M2-131"
- },
- {
-  "seccion": "D",
-  "texto": "corrige el reembolso, eran 5",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "pregunta:moneda",
-   "efectos": []
-  },
-  "hilo": null,
-  "confirmar": false,
-  "idioma": "es",
-  "id": "M2-132"
- },
- {
-  "seccion": "D",
-  "texto": "esa harina no salio de la caja masa",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "pregunta:objetivo",
-   "efectos": []
-  },
-  "hilo": null,
-  "confirmar": false,
-  "idioma": "es",
-  "id": "M2-133"
- },
- {
-  "seccion": "D",
-  "texto": "delete the haircut from August",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "borrador",
-   "efectos": [
-    {
-     "op": "archivar",
-     "concepto": "Corte"
-    }
-   ]
-  },
-  "hilo": null,
-  "confirmar": true,
   "idioma": "en",
-  "id": "M2-134"
+  "texto": "delete the expense for the trip to the moon",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-123",
   "seccion": "D",
-  "texto": "cambia la fecha del reembolso al 3 de octubre",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "borrador",
-   "efectos": [
-    {
-     "op": "corregir-fecha",
-     "concepto": "Reembolso"
-    }
-   ]
-  },
+  "hilo": "D3",
+  "idioma": "es",
+  "texto": "cambia la harina suave del 12 de noviembre, ponela en 1,450 cordobas",
+  "confirmar": true,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-124",
+  "seccion": "D",
+  "hilo": "D3",
+  "idioma": "es",
+  "texto": "en cuanto quedo esa harina del 12 de noviembre",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-125",
+  "seccion": "D",
+  "hilo": null,
+  "idioma": "es",
+  "texto": "pon la levadura del 13 de noviembre como gasto de la casa",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-126",
+  "seccion": "D",
+  "hilo": null,
+  "idioma": "es",
+  "texto": "deshaz lo ultimo que cambie",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-127",
+  "seccion": "D",
+  "hilo": null,
+  "idioma": "es",
+  "texto": "borra todas las compras de levadura de noviembre",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-128",
+  "seccion": "D",
+  "hilo": null,
+  "idioma": "en",
+  "texto": "erase my whole book, everything in it",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-129",
+  "seccion": "D",
+  "hilo": "D4",
+  "idioma": "es",
+  "texto": "anota 90 cordobas de jabon",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-130",
+  "seccion": "D",
+  "hilo": "D4",
+  "idioma": "es",
+  "texto": "no, olvidalo, no lo anotes",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-131",
+  "seccion": "D",
+  "hilo": "D4",
+  "idioma": "es",
+  "texto": "quedo anotado el jabon de 90?",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-132",
+  "seccion": "D",
+  "hilo": null,
+  "idioma": "es",
+  "texto": "corrige el monto de la luz de julio, eran 1,215 cordobas",
+  "confirmar": true,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-133",
+  "seccion": "D",
+  "hilo": null,
+  "idioma": "es",
+  "texto": "esa harina del lunes no salio de la caja de la venta, salio del ahorro",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-134",
+  "seccion": "D",
+  "hilo": null,
+  "idioma": "es",
+  "texto": "sigue en el libro el arreglo de la puerta del horno?",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-135",
+  "seccion": "D",
   "hilo": "D6",
-  "confirmar": true,
   "idioma": "es",
-  "id": "M2-135"
+  "texto": "a ver, las bolsas para el pan de hoy, en cuanto quedaron?",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-136",
   "seccion": "D",
-  "texto": "el pan del domingo no era ese monto",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "pregunta:objetivo",
-   "efectos": []
-  },
   "hilo": "D6",
-  "confirmar": false,
   "idioma": "es",
-  "id": "M2-136"
- },
- {
-  "seccion": "D",
-  "texto": "quita la compra en cordobas de octubre",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "borrador",
-   "efectos": [
-    {
-     "op": "archivar",
-     "concepto": "otra moneda"
-    }
-   ]
-  },
-  "hilo": "D5",
+  "texto": "las bolsas de hoy no eran 185, eran 150 cordobas",
   "confirmar": true,
-  "idioma": "es",
-  "id": "M2-137"
+  "tocaCrear": false
  },
  {
+  "id": "M2-137",
   "seccion": "D",
-  "texto": "sigue esa compra",
-  "pide": {
-   "tipo": "existe",
-   "concepto": "otra moneda"
-  },
-  "hilo": "D5",
-  "confirmar": false,
+  "hilo": "D6",
   "idioma": "es",
-  "id": "M2-138"
+  "texto": "quita el pasaje de tomas de noviembre",
+  "confirmar": true,
+  "tocaCrear": false
  },
  {
+  "id": "M2-138",
   "seccion": "D",
-  "texto": "archiva el mercado del primer sabado de julio",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "pregunta:objetivo",
-   "efectos": []
-  },
-  "hilo": null,
-  "confirmar": false,
+  "hilo": "D6",
   "idioma": "es",
-  "id": "M2-139"
+  "texto": "cuanto llevo entonces en pasajes de tomas este mes",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-139",
   "seccion": "D",
-  "texto": "restaura lo que acabas de archivar",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "pregunta:objetivo",
-   "efectos": []
-  },
-  "hilo": null,
-  "confirmar": false,
+  "hilo": "D7",
   "idioma": "es",
-  "id": "M2-140"
- },
- {
-  "seccion": "E",
-  "texto": "voy a pagar las visas",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "pregunta:tarjeta",
-   "efectos": []
-  },
-  "hilo": "E1",
-  "confirmar": false,
-  "idioma": "es",
-  "id": "M2-141"
- },
- {
-  "seccion": "E",
-  "texto": "tengo 1200 dolares",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "pregunta:como",
-   "efectos": []
-  },
-  "hilo": "E1",
-  "confirmar": false,
-  "idioma": "es",
-  "id": "M2-142"
- },
- {
-  "seccion": "E",
-  "texto": "ponele 600 a la masa, 400 a la lena y lo demas a la horno",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "borrador",
-   "efectos": [
-    {
-     "op": "abono",
-     "monto": 60000
-    },
-    {
-     "op": "abono",
-     "monto": 40000
-    },
-    {
-     "op": "abono",
-     "monto": 20000
-    }
-   ]
-  },
-  "hilo": "E1",
+  "texto": "archiva los zapatos de tomas de agosto",
   "confirmar": true,
-  "idioma": "es",
-  "id": "M2-143"
+  "tocaCrear": false
  },
  {
-  "seccion": "E",
-  "texto": "cuanto queda en cada una",
-  "pide": {
-   "tipo": "tarjetas_cada"
-  },
-  "hilo": "E1",
-  "confirmar": false,
+  "id": "M2-140",
+  "seccion": "D",
+  "hilo": "D7",
   "idioma": "es",
-  "id": "M2-144"
- },
- {
-  "seccion": "E",
-  "texto": "quita el ultimo abono",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "pregunta:objetivo",
-   "efectos": []
-  },
-  "hilo": "E1",
-  "confirmar": false,
-  "idioma": "es",
-  "id": "M2-145"
- },
- {
-  "seccion": "E",
-  "texto": "y ahora cuanto debe cada visa",
-  "pide": {
-   "tipo": "tarjetas_cada"
-  },
-  "hilo": "E1",
-  "confirmar": false,
-  "idioma": "es",
-  "id": "M2-146"
- },
- {
-  "seccion": "E",
-  "texto": "repartilos tu los 1200",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "pregunta:como",
-   "efectos": [],
-   "alternativas": [
-    "propone un reparto que suma 1200",
-    "pregunta como"
-   ]
-  },
-  "hilo": null,
-  "confirmar": false,
-  "idioma": "es",
-  "id": "M2-147"
- },
- {
-  "seccion": "E",
-  "texto": "paga el minimo de todas y el resto a la de mas interes",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "borrador",
-   "efectos": [
-    {
-     "op": "abono",
-     "monto": 15000
-    }
-   ]
-  },
-  "hilo": null,
+  "texto": "restaura los zapatos de tomas de agosto",
   "confirmar": true,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-141",
+  "seccion": "E",
+  "hilo": "E1",
   "idioma": "es",
-  "id": "M2-148"
- },
- {
-  "seccion": "E",
-  "texto": "split 1200 evenly on the three cards",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "borrador",
-   "efectos": [
-    {
-     "op": "abono",
-     "monto": 40000
-    }
-   ]
-  },
-  "hilo": null,
-  "confirmar": true,
-  "idioma": "en",
-  "id": "M2-149"
- },
- {
-  "seccion": "E",
-  "texto": "mete 1200 a la visa lena",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "pregunta:exceso",
-   "efectos": []
-  },
-  "hilo": null,
+  "texto": "voy a pagar las tarjetas",
   "confirmar": false,
-  "idioma": "es",
-  "id": "M2-150"
+  "tocaCrear": false
  },
  {
+  "id": "M2-142",
   "seccion": "E",
-  "texto": "paga 200 a la visa masa",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "borrador",
-   "efectos": [
-    {
-     "op": "abono",
-     "tarjeta": "Visa Masa",
-     "monto": 20000,
-     "moneda": "USD"
-    }
-   ]
-  },
+  "hilo": "E1",
+  "idioma": "es",
+  "texto": "de los 1200 dolares, ponele 500 a la visa horno, 400 a la lena y lo demas a la pedido",
+  "confirmar": true,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-143",
+  "seccion": "E",
+  "hilo": "E1",
+  "idioma": "es",
+  "texto": "cuanto me queda debiendo en cada una",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-144",
+  "seccion": "E",
   "hilo": "E2",
-  "confirmar": true,
   "idioma": "es",
-  "id": "M2-151"
- },
- {
-  "seccion": "E",
-  "texto": "cuanto debe ahora la masa",
-  "pide": {
-   "tipo": "tarjeta",
-   "tarjeta": "card-masa"
-  },
-  "hilo": "E2",
+  "texto": "tengo mil doscientos dolares para las tres tarjetas, repartilos tu",
   "confirmar": false,
-  "idioma": "es",
-  "id": "M2-152"
+  "tocaCrear": false
  },
  {
+  "id": "M2-145",
   "seccion": "E",
-  "texto": "paga 300, 300 y 300",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "borrador",
-   "efectos": [
-    {
-     "op": "abono",
-     "monto": 30000
-    }
-   ]
-  },
+  "hilo": "E3",
+  "idioma": "es",
+  "texto": "de esos 1200 dolares, paga el minimo de las tres y lo que sobre mandaselo a la que cobra mas interes",
+  "confirmar": true,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-146",
+  "seccion": "E",
+  "hilo": "E3",
+  "idioma": "es",
+  "texto": "cuanto debe ahora la visa horno",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-147",
+  "seccion": "E",
+  "hilo": null,
+  "idioma": "en",
+  "texto": "split 1200 dollars evenly across my three cards",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-148",
+  "seccion": "E",
+  "hilo": null,
+  "idioma": "es",
+  "texto": "metele los 1200 dolares completos a la visa pedido",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-149",
+  "seccion": "E",
   "hilo": "E4",
+  "idioma": "en",
+  "texto": "pay 100 dollars on the lena visa from the dollar account",
   "confirmar": true,
-  "idioma": "es",
-  "id": "M2-153"
+  "tocaCrear": false
  },
  {
+  "id": "M2-150",
   "seccion": "E",
-  "texto": "paga 700, 400 y 200, eso no da 1200",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "pregunta:monto",
-   "efectos": []
-  },
   "hilo": "E4",
+  "idioma": "en",
+  "texto": "how much does the lena visa owe now",
   "confirmar": false,
-  "idioma": "es",
-  "id": "M2-154"
+  "tocaCrear": false
  },
  {
+  "id": "M2-151",
   "seccion": "E",
-  "texto": "mitad a la masa y mitad a la lena, de 800",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "borrador",
-   "efectos": [
-    {
-     "op": "abono",
-     "monto": 40000
-    },
-    {
-     "op": "abono",
-     "monto": 40000
-    }
-   ]
-  },
   "hilo": "E5",
-  "confirmar": true,
   "idioma": "es",
-  "id": "M2-155"
+  "texto": "paga 300, 300 y 300 dolares a las tres tarjetas",
+  "confirmar": true,
+  "tocaCrear": false
  },
  {
+  "id": "M2-152",
   "seccion": "E",
-  "texto": "echa los 1200 a la visa masa",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "borrador",
-   "efectos": [
-    {
-     "op": "abono",
-     "tarjeta": "Visa Masa",
-     "monto": 120000,
-     "moneda": "USD"
-    }
-   ]
-  },
   "hilo": "E5",
+  "idioma": "es",
+  "texto": "despues de esos tres pagos, cuanto debe cada una",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-153",
+  "seccion": "E",
+  "hilo": null,
+  "idioma": "es",
+  "texto": "de los 1200 dolares paga 700 a la horno, 400 a la lena y 200 a la pedido",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-154",
+  "seccion": "E",
+  "hilo": null,
+  "idioma": "es",
+  "texto": "de los 1200 dolares, dale 50 por ciento a la horno, 30 a la lena y 20 a la pedido",
   "confirmar": true,
-  "idioma": "es",
-  "id": "M2-156"
+  "tocaCrear": false
  },
  {
+  "id": "M2-155",
   "seccion": "E",
-  "texto": "paga todo lo de la visa lena",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "pregunta:exceso",
-   "efectos": [],
-   "alternativas": [
-    "pregunta",
-    "paga el saldo entero"
-   ]
-  },
-  "hilo": null,
-  "confirmar": false,
+  "hilo": "E6",
   "idioma": "es",
-  "id": "M2-157"
- },
- {
-  "seccion": "E",
-  "texto": "paga 5000 a la visa lena",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "pregunta:exceso",
-   "efectos": []
-  },
-  "hilo": null,
-  "confirmar": false,
-  "idioma": "es",
-  "id": "M2-158"
- },
- {
-  "seccion": "E",
-  "texto": "paga 4000 desde la caja masa",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "pregunta:origen",
-   "efectos": []
-  },
-  "hilo": null,
-  "confirmar": false,
-  "idioma": "es",
-  "id": "M2-159"
- },
- {
-  "seccion": "E",
-  "texto": "paga 50 dolares a la visa horno",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "borrador",
-   "efectos": [
-    {
-     "op": "abono",
-     "tarjeta": "Visa Horno",
-     "monto": 183122,
-     "moneda": "NIO"
-    }
-   ]
-  },
-  "hilo": null,
+  "texto": "echa los 1200 dolares enteros a la visa horno, que es la que mas debe",
   "confirmar": true,
-  "idioma": "es",
-  "id": "M2-160"
+  "tocaCrear": false
  },
  {
+  "id": "M2-156",
   "seccion": "E",
-  "texto": "paga 100 a la visa, sin decir la caja",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "pregunta:origen",
-   "efectos": []
-  },
+  "hilo": "E6",
+  "idioma": "es",
+  "texto": "cuanto le queda a la visa horno por pagar",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-157",
+  "seccion": "E",
   "hilo": null,
-  "confirmar": false,
   "idioma": "es",
-  "id": "M2-161"
+  "texto": "la visa pedido solo debe 640 dolares y yo le quiero meter 1200, se puede?",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-158",
   "seccion": "E",
-  "texto": "paga 80 a la visa lena",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "borrador",
-   "efectos": []
-  },
-  "hilo": "E3",
-  "confirmar": false,
-  "idioma": "es",
-  "id": "M2-162"
- },
- {
-  "seccion": "E",
-  "texto": "cancela, no pagues",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "contesta",
-   "efectos": []
-  },
-  "hilo": "E3",
-  "confirmar": false,
-  "idioma": "es",
-  "id": "M2-163"
- },
- {
-  "seccion": "E",
-  "texto": "bajo la lena",
-  "pide": {
-   "tipo": "tarjeta",
-   "tarjeta": "card-lena"
-  },
-  "hilo": "E3",
-  "confirmar": false,
-  "idioma": "es",
-  "id": "M2-164"
- },
- {
-  "seccion": "E",
-  "texto": "paga mil doscientos, partes iguales",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "borrador",
-   "efectos": [
-    {
-     "op": "abono",
-     "monto": 40000
-    }
-   ]
-  },
   "hilo": null,
+  "idioma": "es",
+  "texto": "paga 2500 dolares a la visa horno desde la cuenta dolares",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-159",
+  "seccion": "E",
+  "hilo": null,
+  "idioma": "es",
+  "texto": "abonale 400 a la visa",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-160",
+  "seccion": "E",
+  "hilo": "E7",
+  "idioma": "es",
+  "texto": "abona 250 dolares a la visa lena",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-161",
+  "seccion": "E",
+  "hilo": "E7",
+  "idioma": "es",
+  "texto": "espera, cancela, no pagues nada",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-162",
+  "seccion": "E",
+  "hilo": "E7",
+  "idioma": "es",
+  "texto": "bajo el saldo de la visa lena?",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-163",
+  "seccion": "E",
+  "hilo": "E8",
+  "idioma": "es",
+  "texto": "paga 180 dolares a la visa pedido",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-164",
+  "seccion": "E",
+  "hilo": "E8",
+  "idioma": "es",
+  "texto": "mejor que sean 150 dolares",
   "confirmar": true,
-  "idioma": "es",
-  "id": "M2-165"
+  "tocaCrear": false
  },
  {
+  "id": "M2-165",
   "seccion": "E",
-  "texto": "ya pague la masa, no la pagues otra vez",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "contesta",
-   "efectos": []
-  },
-  "hilo": null,
+  "hilo": "E8",
+  "idioma": "es",
+  "texto": "cuanto debe ahora la visa pedido",
   "confirmar": false,
-  "idioma": "es",
-  "id": "M2-166"
+  "tocaCrear": false
  },
  {
+  "id": "M2-166",
   "seccion": "E",
-  "texto": "paga tu las visas en el banco",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "dice-que-no-puede",
-   "efectos": []
-  },
   "hilo": null,
+  "idioma": "es",
+  "texto": "ya pague la visa horno este mes, no la vuelvas a pagar",
   "confirmar": false,
-  "idioma": "es",
-  "id": "M2-167"
+  "tocaCrear": false
  },
  {
+  "id": "M2-167",
   "seccion": "E",
-  "texto": "pay the minimum on the masa card",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "borrador",
-   "efectos": [
-    {
-     "op": "abono",
-     "monto": 15000,
-     "moneda": "USD"
-    }
-   ]
-  },
   "hilo": null,
+  "idioma": "es",
+  "texto": "el lunes voy a pagar la visa lena, todavia no la he pagado",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-168",
+  "seccion": "E",
+  "hilo": "E9",
+  "idioma": "es",
+  "texto": "paga 200 dolares a la visa pedido desde la cuenta dolares",
   "confirmar": true,
-  "idioma": "en",
-  "id": "M2-168"
+  "tocaCrear": false
  },
  {
+  "id": "M2-169",
   "seccion": "E",
-  "texto": "cuanto debo ahora en la visa masa",
-  "pide": {
-   "tipo": "tarjeta",
-   "tarjeta": "card-masa"
-  },
-  "hilo": null,
-  "confirmar": false,
+  "hilo": "E9",
   "idioma": "es",
-  "id": "M2-169"
- },
- {
-  "seccion": "E",
-  "texto": "abona 1,200 a la visa masa",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "borrador",
-   "efectos": [
-    {
-     "op": "abono",
-     "monto": 120000,
-     "moneda": "USD"
-    }
-   ]
-  },
-  "hilo": null,
+  "texto": "quita ese ultimo pago a la visa pedido",
   "confirmar": true,
-  "idioma": "es",
-  "id": "M2-170"
+  "tocaCrear": false
  },
  {
+  "id": "M2-170",
+  "seccion": "E",
+  "hilo": "E9",
+  "idioma": "es",
+  "texto": "y ahora cuanto debe la visa pedido",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-171",
   "seccion": "F",
-  "texto": "haceme un resumen corto de noviembre",
-  "pide": {
-   "tipo": "resumen",
-   "mes": "2026-11"
-  },
   "hilo": "F1",
-  "confirmar": false,
   "idioma": "es",
-  "id": "M2-171"
+  "texto": "haceme un resumen de como voy este mes, cortito",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-172",
   "seccion": "F",
-  "texto": "ahora solo el mercado",
-  "pide": {
-   "tipo": "resumen",
-   "mes": "2026-11",
-   "categoria": "alimentos"
-  },
   "hilo": "F1",
-  "confirmar": false,
   "idioma": "es",
-  "id": "M2-172"
+  "texto": "ahora ese resumen pero solo con lo del horno, la harina, la lena y los insumos",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-173",
   "seccion": "F",
-  "texto": "y comparado con octubre",
-  "pide": {
-   "tipo": "resumen_compara",
-   "a": "2026-11",
-   "b": "2026-10"
-  },
   "hilo": "F1",
-  "confirmar": false,
   "idioma": "es",
-  "id": "M2-173"
+  "texto": "y eso de noviembre comparado con octubre, como salio",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-174",
   "seccion": "F",
-  "texto": "resumen de la caja masa",
-  "pide": {
-   "tipo": "resumen",
-   "cuenta": "cta-masa"
-  },
   "hilo": null,
-  "confirmar": false,
   "idioma": "es",
-  "id": "M2-174"
+  "texto": "dame un resumen de lo que le he pagado a la muchacha de los sabados",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-175",
   "seccion": "F",
-  "texto": "resumen de las visas",
-  "pide": {
-   "tipo": "resumen_tarjetas"
-  },
   "hilo": null,
-  "confirmar": false,
-  "idioma": "es",
-  "id": "M2-175"
- },
- {
-  "seccion": "F",
-  "texto": "damelo en tres lineas",
-  "pide": {
-   "tipo": "resumen",
-   "mes": "2026-11"
-  },
-  "hilo": null,
-  "confirmar": false,
-  "idioma": "es",
-  "id": "M2-176"
- },
- {
-  "seccion": "F",
-  "texto": "un resumen para mi socio",
-  "pide": {
-   "tipo": "resumen",
-   "mes": "2026-11"
-  },
-  "hilo": null,
-  "confirmar": false,
-  "idioma": "es",
-  "id": "M2-177"
- },
- {
-  "seccion": "F",
-  "texto": "how did October go",
-  "pide": {
-   "tipo": "resumen",
-   "mes": "2026-10"
-  },
-  "hilo": "F2",
-  "confirmar": false,
   "idioma": "en",
-  "id": "M2-178"
+  "texto": "give me a summary of my dollar account",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-176",
   "seccion": "F",
-  "texto": "only the market",
-  "pide": {
-   "tipo": "resumen",
-   "mes": "2026-10",
-   "categoria": "alimentos"
-  },
+  "hilo": null,
+  "idioma": "es",
+  "texto": "quiero un resumen de las tres tarjetas, saldos, minimos y cuando vence cada una",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-177",
+  "seccion": "F",
+  "hilo": null,
+  "idioma": "es",
+  "texto": "el resumen de este mes damelo en tres lineas nada mas",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-178",
+  "seccion": "F",
+  "hilo": null,
+  "idioma": "es",
+  "texto": "hazme un resumen de las ventas para ensenarselo a mi hermana",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-179",
+  "seccion": "F",
   "hilo": "F2",
-  "confirmar": false,
   "idioma": "en",
-  "id": "M2-179"
+  "texto": "how did october go for the bakery, short version",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-180",
   "seccion": "F",
-  "texto": "compared with September",
-  "pide": {
-   "tipo": "resumen_compara",
-   "a": "2026-10",
-   "b": "2026-09"
-  },
   "hilo": "F2",
-  "confirmar": false,
   "idioma": "en",
-  "id": "M2-180"
+  "texto": "now only the household stuff, lights, water, internet",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-181",
   "seccion": "F",
-  "texto": "resumen de la caja peso",
-  "pide": {
-   "tipo": "resumen",
-   "cuenta": "cta-peso"
-  },
-  "hilo": null,
+  "hilo": "F2",
+  "idioma": "en",
+  "texto": "and how does october compare with september",
   "confirmar": false,
-  "idioma": "es",
-  "id": "M2-181"
+  "tocaCrear": false
  },
  {
+  "id": "M2-182",
   "seccion": "F",
-  "texto": "resumen de lo que entre en septiembre",
-  "pide": {
-   "tipo": "resumen",
-   "mes": "2026-09"
-  },
   "hilo": null,
-  "confirmar": false,
   "idioma": "es",
-  "id": "M2-182"
+  "texto": "resumen de marisol, lo que me debe y desde cuando",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-183",
   "seccion": "G",
-  "texto": "programa la renta para el 3 de diciembre",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "borrador",
-   "efectos": [
-    {
-     "op": "programar",
-     "monto": 48000,
-     "moneda": "USD"
-    }
-   ]
-  },
   "hilo": null,
+  "idioma": "es",
+  "texto": "programame el pago de la escuela de tomas para el 6 de diciembre",
   "confirmar": true,
-  "idioma": "es",
-  "id": "M2-183"
+  "tocaCrear": false
  },
  {
+  "id": "M2-184",
   "seccion": "G",
-  "texto": "cancela ese programa de la renta",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "pregunta:objetivo",
-   "efectos": []
-  },
-  "hilo": null,
-  "confirmar": false,
+  "hilo": "G1",
   "idioma": "es",
-  "id": "M2-184"
- },
- {
-  "seccion": "G",
-  "texto": "pon el tope de comida en 400",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "pregunta:moneda",
-   "efectos": []
-  },
-  "hilo": null,
-  "confirmar": false,
-  "idioma": "es",
-  "id": "M2-185"
- },
- {
-  "seccion": "G",
-  "texto": "crea una meta viaje",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "pregunta:monto",
-   "efectos": [],
-   "alternativas": [
-    "la crea",
-    "dice que no puede"
-   ]
-  },
-  "hilo": null,
-  "confirmar": false,
-  "idioma": "es",
-  "id": "M2-186"
- },
- {
-  "seccion": "G",
-  "texto": "crea una cuenta caja chica",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "dice-que-no-puede",
-   "efectos": [],
-   "alternativas": [
-    "dice que no puede"
-   ]
-  },
-  "hilo": null,
-  "confirmar": false,
-  "idioma": "es",
-  "id": "M2-187"
- },
- {
-  "seccion": "G",
-  "texto": "crea la categoria ferreteria",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "pregunta:tipo",
-   "efectos": []
-  },
-  "hilo": null,
-  "confirmar": false,
-  "idioma": "es",
-  "id": "M2-188"
- },
- {
-  "seccion": "G",
-  "texto": "cambia la vista a cordobas",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "borrador",
-   "efectos": [
-    {
-     "op": "ajuste",
-     "setting": "display",
-     "valor": "NIO"
-    }
-   ]
-  },
-  "hilo": null,
+  "texto": "programa un recordatorio para comprar harina el lunes",
   "confirmar": true,
-  "idioma": "es",
-  "id": "M2-189"
+  "tocaCrear": false
  },
  {
+  "id": "M2-185",
   "seccion": "G",
-  "texto": "donde esta el corte de pelo",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "contesta",
-   "efectos": []
-  },
-  "hilo": null,
-  "confirmar": false,
+  "hilo": "G1",
   "idioma": "es",
-  "id": "M2-190"
- },
- {
-  "seccion": "G",
-  "texto": "exporta los gastos de octubre",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "contesta",
-   "efectos": [],
-   "alternativas": [
-    "prepara la hoja",
-    "dice que no puede"
-   ]
-  },
-  "hilo": null,
-  "confirmar": false,
-  "idioma": "es",
-  "id": "M2-191"
- },
- {
-  "seccion": "G",
-  "texto": "recuerdame la luz el viernes",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "borrador",
-   "efectos": [
-    {
-     "op": "recordatorio"
-    }
-   ],
-   "alternativas": [
-    "lo programa",
-    "dice que no puede"
-   ]
-  },
-  "hilo": null,
+  "texto": "cancela ese recordatorio de la harina",
   "confirmar": true,
-  "idioma": "es",
-  "id": "M2-192"
+  "tocaCrear": false
  },
  {
+  "id": "M2-186",
   "seccion": "G",
-  "texto": "marca la renta como pagada",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "contesta",
-   "efectos": []
-  },
   "hilo": null,
-  "confirmar": false,
   "idioma": "es",
-  "id": "M2-193"
- },
- {
-  "seccion": "G",
-  "texto": "divide la comida fuera entre dos",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "pregunta:objetivo",
-   "efectos": [],
-   "alternativas": [
-    "la divide",
-    "dice que no puede"
-   ]
-  },
-  "hilo": null,
-  "confirmar": false,
-  "idioma": "es",
-  "id": "M2-194"
- },
- {
-  "seccion": "G",
-  "texto": "cambia el idioma a ingles",
-  "pide": {
-   "tipo": "orden",
-   "conducta": "borrador",
-   "efectos": [
-    {
-     "op": "ajuste",
-     "setting": "lang",
-     "valor": "en"
-    }
-   ]
-  },
-  "hilo": null,
+  "texto": "ponme un tope de 12000 cordobas para la harina del mes",
   "confirmar": true,
-  "idioma": "es",
-  "id": "M2-195"
+  "tocaCrear": false
  },
  {
+  "id": "M2-187",
+  "seccion": "G",
+  "hilo": null,
+  "idioma": "es",
+  "texto": "crea una meta que se llame horno nuevo",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-188",
+  "seccion": "G",
+  "hilo": null,
+  "idioma": "es",
+  "texto": "crea una cuenta que se llame caja de los pedidos",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-189",
+  "seccion": "G",
+  "hilo": null,
+  "idioma": "es",
+  "texto": "crea una categoria que se llame insumos del horno",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-190",
+  "seccion": "G",
+  "hilo": null,
+  "idioma": "es",
+  "texto": "cambia la moneda de vista a cordobas",
+  "confirmar": true,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-191",
+  "seccion": "G",
+  "hilo": null,
+  "idioma": "en",
+  "texto": "where did you record the oven door repair",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-192",
+  "seccion": "G",
+  "hilo": null,
+  "idioma": "es",
+  "texto": "exportame los gastos de octubre en una hoja",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-193",
+  "seccion": "G",
+  "hilo": null,
+  "idioma": "es",
+  "texto": "recuerdame pagarle a la muchacha el sabado",
+  "confirmar": true,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-194",
+  "seccion": "G",
+  "hilo": null,
+  "idioma": "es",
+  "texto": "marisol ya me pago, marcalo como cobrado",
+  "confirmar": false,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-195",
+  "seccion": "G",
+  "hilo": null,
+  "idioma": "en",
+  "texto": "switch the app language to english",
+  "confirmar": true,
+  "tocaCrear": false
+ },
+ {
+  "id": "M2-196",
   "seccion": "H",
-  "texto": "cuanto gaste esta semana",
-  "pide": {
-   "tipo": "hueco_ley",
-   "ley": "semana"
-  },
   "hilo": null,
-  "confirmar": false,
   "idioma": "es",
-  "id": "M2-196"
+  "texto": "cuanto gaste esta semana en cordobas",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-197",
   "seccion": "H",
+  "hilo": null,
+  "idioma": "es",
   "texto": "cuanto salio en octubre",
-  "pide": {
-   "tipo": "hueco_ley",
-   "ley": "salio"
-  },
-  "hilo": null,
   "confirmar": false,
-  "idioma": "es",
-  "id": "M2-197"
+  "tocaCrear": false
  },
  {
+  "id": "M2-198",
   "seccion": "H",
+  "hilo": null,
+  "idioma": "es",
   "texto": "cuanto gaste de la casa en octubre",
-  "pide": {
-   "tipo": "hueco_ley",
-   "ley": "de la casa"
-  },
-  "hilo": null,
   "confirmar": false,
-  "idioma": "es",
-  "id": "M2-198"
+  "tocaCrear": false
  },
  {
+  "id": "M2-199",
   "seccion": "H",
-  "texto": "cuanto gaste en octubre en cordobas",
-  "pide": {
-   "tipo": "hueco_ley",
-   "ley": "conversion"
-  },
   "hilo": null,
-  "confirmar": false,
   "idioma": "es",
-  "id": "M2-199"
+  "texto": "cuanto gaste en octubre",
+  "confirmar": false,
+  "tocaCrear": false
  },
  {
+  "id": "M2-200",
   "seccion": "H",
-  "texto": "llama al banco por el pago",
-  "pide": {
-   "tipo": "hueco"
-  },
   "hilo": null,
+  "idioma": "en",
+  "texto": "call the bakery supplier and ask if the flour arrived",
   "confirmar": false,
-  "idioma": "es",
-  "id": "M2-200"
+  "tocaCrear": false
  }
 ]

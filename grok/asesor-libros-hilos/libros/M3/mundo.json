@@ -1,34 +1,69 @@
 {
  "id": "M3",
- "hoy": "2026-11-18",
- "display": "NIO",
- "movimientos": 250,
+ "quien": "conductor de entregas y viajes en Miami que manda plata a sus padres en Esteli",
+ "hoy": "2026-11-19",
+ "display": "USD",
+ "tasa": 36.6243,
  "cuentas": [
   {
-   "id": "cta-ruta",
-   "nombre": "Caja Ruta",
-   "moneda": "NIO",
-   "saldo": 2100000
+   "id": "cta-miami",
+   "nombre": "Cuenta Miami",
+   "moneda": "USD",
+   "saldo": 184000
+  },
+  {
+   "id": "cta-ahorro",
+   "nombre": "Ahorro Esteli",
+   "moneda": "USD",
+   "saldo": 92000
+  },
+  {
+   "id": "cta-efectivo",
+   "nombre": "Efectivo",
+   "moneda": "USD",
+   "saldo": 31500
   }
  ],
  "tarjetas": [
   {
    "id": "card-ruta",
-   "nombre": "Visa Ruta",
-   "moneda": "NIO",
-   "saldo": 1560000
-  },
-  {
-   "id": "card-diesel",
-   "nombre": "Visa Diesel",
-   "moneda": "NIO",
-   "saldo": 870000
-  },
-  {
-   "id": "card-llanta",
-   "nombre": "Visa Llanta",
-   "moneda": "NIO",
-   "saldo": 410000
+   "nombre": "Mastercard Ruta",
+   "moneda": "USD",
+   "saldo": 164000,
+   "minimo": 6500,
+   "limite": 450000,
+   "aprBps": 2499,
+   "dueDay": 12
   }
- ]
+ ],
+ "prestamos": [
+  {
+   "id": "loan-carro",
+   "nombre": "Financiera Coral Auto",
+   "moneda": "USD",
+   "monto": 960000,
+   "cuota": 32000,
+   "pagado": 160000,
+   "pendiente": 800000
+  }
+ ],
+ "me_deben": [
+  {
+   "id": "lent-ramiro",
+   "persona": "Ramiro Solis",
+   "moneda": "USD",
+   "monto": 24000
+  }
+ ],
+ "remesas_personas": [
+  {
+   "id": "rem-gloria",
+   "nombre": "Gloria Mendoza"
+  },
+  {
+   "id": "rem-hector",
+   "nombre": "Hector Mendoza"
+  }
+ ],
+ "movimientos": 263
 }

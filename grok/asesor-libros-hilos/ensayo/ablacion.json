@@ -1,11 +1,653 @@
 {
- "base": [
-  "En este mes gastaste C$25,529.59 (34 gastos). Aparte, las cuotas de préstamo del periodo suman C$1,200: son pago de deuda, no gasto, y no entran en esa cifra.",
-  "En «Visa Turno» debes C$38,400. En «Visa Guardia» debes C$21,750. En «Visa Noche» debes C$9,380.",
-  "En «Visa Turno» debes C$38,400. En «Visa Guardia» debes C$21,750. En «Visa Noche» debes C$9,380. En «Prestamo Guardia» debes C$12,000."
- ],
- "oido": 0,
- "forma": 0,
- "familia": 0,
- "ciudadano": 0
+  "versionApp": "1.3.1059",
+  "mundo": "M1",
+  "totalTurnos": 12,
+  "resumenCabezasBase": {
+    "oido": {
+      "llamadas": 7,
+      "votos": 7,
+      "abstenciones": 0
+    },
+    "forma": {
+      "llamadas": 5,
+      "votos": 2,
+      "abstenciones": 3
+    },
+    "familia-segunda": {
+      "llamadas": 7,
+      "votos": 7,
+      "abstenciones": 0
+    },
+    "ciudadano": {
+      "llamadas": 1,
+      "votos": 0,
+      "abstenciones": 1
+    }
+  },
+  "ablacion": {
+    "oido": {
+      "resumenBase": {
+        "llamadas": 7,
+        "votos": 7,
+        "abstenciones": 0
+      },
+      "turnosConCambio": 1,
+      "cambios": [
+        {
+          "id": "E-07",
+          "texto": "¿me registras un gasto de 300 en farmacia?",
+          "votoBase": {
+            "llamadas": 1,
+            "votos": 1,
+            "abstenciones": 0,
+            "detalle": [
+              "anotar"
+            ]
+          },
+          "conCabeza": {
+            "via": "cascada",
+            "kind": "unknown",
+            "verdict": null,
+            "echo": null,
+            "question": null,
+            "diffLen": 0
+          },
+          "sinCabeza": {
+            "via": "cascada",
+            "kind": "answer",
+            "verdict": "Anotas en la Hoja de Captura, con el + o el −: escribes el monto y el concepto en tus palabras, también pegando una lista o escaneando. Lo que escribes nace como borrador y solo al guardarlo en la mesa se vuelve línea.",
+            "echo": null,
+            "question": null,
+            "diffLen": 0
+          },
+          "respCon": {
+            "id": "E-07",
+            "hilo": null,
+            "idioma": "es",
+            "texto": "¿me registras un gasto de 300 en farmacia?",
+            "confirmar": false,
+            "tocaCrear": false,
+            "via": "cascada",
+            "kind": "unknown",
+            "family": null,
+            "verdict": null,
+            "pieces": [],
+            "echo": null,
+            "question": null,
+            "filas": [],
+            "duplicadosBorrador": false,
+            "offer": null,
+            "oidoGrande": true,
+            "confirmado": null,
+            "toast": null,
+            "cabezas": {
+              "oido": {
+                "llamadas": 1,
+                "votos": 1,
+                "abstenciones": 0,
+                "detalle": [
+                  "anotar"
+                ]
+              },
+              "forma": {
+                "llamadas": 1,
+                "votos": 0,
+                "abstenciones": 1,
+                "detalle": [
+                  null
+                ]
+              },
+              "familia-segunda": {
+                "llamadas": 1,
+                "votos": 1,
+                "abstenciones": 0,
+                "detalle": [
+                  {
+                    "familia": "ninguna",
+                    "p": 0.36789730151181693
+                  }
+                ]
+              },
+              "ciudadano": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              }
+            },
+            "diffLibro": []
+          },
+          "respSin": {
+            "id": "E-07",
+            "hilo": null,
+            "idioma": "es",
+            "texto": "¿me registras un gasto de 300 en farmacia?",
+            "confirmar": false,
+            "tocaCrear": false,
+            "via": "cascada",
+            "kind": "answer",
+            "family": "faro-mismo",
+            "verdict": "Anotas en la Hoja de Captura, con el + o el −: escribes el monto y el concepto en tus palabras, también pegando una lista o escaneando. Lo que escribes nace como borrador y solo al guardarlo en la mesa se vuelve línea.",
+            "pieces": [],
+            "echo": null,
+            "question": null,
+            "filas": [],
+            "duplicadosBorrador": false,
+            "offer": null,
+            "oidoGrande": false,
+            "confirmado": null,
+            "toast": null,
+            "cabezas": {
+              "oido": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "forma": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "familia-segunda": {
+                "llamadas": 1,
+                "votos": 1,
+                "abstenciones": 0,
+                "detalle": [
+                  {
+                    "familia": "ninguna",
+                    "p": 0.36789730151181693
+                  }
+                ]
+              },
+              "ciudadano": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              }
+            },
+            "diffLibro": []
+          }
+        }
+      ]
+    },
+    "forma": {
+      "resumenBase": {
+        "llamadas": 5,
+        "votos": 2,
+        "abstenciones": 3
+      },
+      "turnosConCambio": 1,
+      "cambios": [
+        {
+          "id": "E-08",
+          "texto": "what about spending in October",
+          "votoBase": {
+            "llamadas": 2,
+            "votos": 2,
+            "abstenciones": 0,
+            "detalle": [
+              "F6",
+              "F6"
+            ]
+          },
+          "conCabeza": {
+            "via": "cascada",
+            "kind": "answer",
+            "verdict": "Leak spending · October 2026: C$400 went out over 4 entries.",
+            "echo": null,
+            "question": null,
+            "diffLen": 0
+          },
+          "sinCabeza": {
+            "via": "cascada",
+            "kind": "unknown",
+            "verdict": null,
+            "echo": null,
+            "question": null,
+            "diffLen": 0
+          },
+          "respCon": {
+            "id": "E-08",
+            "hilo": null,
+            "idioma": "en",
+            "texto": "what about spending in October",
+            "confirmar": false,
+            "tocaCrear": false,
+            "via": "cascada",
+            "kind": "answer",
+            "family": "historia",
+            "verdict": "Leak spending · October 2026: C$400 went out over 4 entries.",
+            "pieces": [
+              {
+                "label": "Leak spending",
+                "value": ""
+              }
+            ],
+            "echo": null,
+            "question": null,
+            "filas": [],
+            "duplicadosBorrador": false,
+            "offer": null,
+            "oidoGrande": false,
+            "confirmado": null,
+            "toast": null,
+            "cabezas": {
+              "oido": {
+                "llamadas": 1,
+                "votos": 1,
+                "abstenciones": 0,
+                "detalle": [
+                  "no-anotar"
+                ]
+              },
+              "forma": {
+                "llamadas": 2,
+                "votos": 2,
+                "abstenciones": 0,
+                "detalle": [
+                  "F6",
+                  "F6"
+                ]
+              },
+              "familia-segunda": {
+                "llamadas": 1,
+                "votos": 1,
+                "abstenciones": 0,
+                "detalle": [
+                  {
+                    "familia": "historia",
+                    "p": 0.5501193184815936
+                  }
+                ]
+              },
+              "ciudadano": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              }
+            },
+            "diffLibro": []
+          },
+          "respSin": {
+            "id": "E-08",
+            "hilo": null,
+            "idioma": "en",
+            "texto": "what about spending in October",
+            "confirmar": false,
+            "tocaCrear": false,
+            "via": "cascada",
+            "kind": "unknown",
+            "family": null,
+            "verdict": null,
+            "pieces": [],
+            "echo": null,
+            "question": null,
+            "filas": [],
+            "duplicadosBorrador": false,
+            "offer": null,
+            "oidoGrande": true,
+            "confirmado": null,
+            "toast": null,
+            "cabezas": {
+              "oido": {
+                "llamadas": 1,
+                "votos": 1,
+                "abstenciones": 0,
+                "detalle": [
+                  "no-anotar"
+                ]
+              },
+              "forma": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "familia-segunda": {
+                "llamadas": 1,
+                "votos": 1,
+                "abstenciones": 0,
+                "detalle": [
+                  {
+                    "familia": "historia",
+                    "p": 0.5501193184815936
+                  }
+                ]
+              },
+              "ciudadano": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              }
+            },
+            "diffLibro": []
+          }
+        }
+      ]
+    },
+    "familia-segunda": {
+      "resumenBase": {
+        "llamadas": 7,
+        "votos": 7,
+        "abstenciones": 0
+      },
+      "turnosConCambio": 1,
+      "cambios": [
+        {
+          "id": "E-09",
+          "texto": "deuda que tengo con mi hermano",
+          "votoBase": {
+            "llamadas": 1,
+            "votos": 1,
+            "abstenciones": 0,
+            "detalle": [
+              {
+                "familia": "deudas",
+                "p": 0.7927346852304189
+              }
+            ]
+          },
+          "conCabeza": {
+            "via": "cascada",
+            "kind": "answer",
+            "verdict": "No tienes a Mi hermano en tu libro: no hay ninguna deuda anotada con ese nombre.",
+            "echo": null,
+            "question": null,
+            "diffLen": 0
+          },
+          "sinCabeza": {
+            "via": "cascada",
+            "kind": "unknown",
+            "verdict": null,
+            "echo": null,
+            "question": null,
+            "diffLen": 0
+          },
+          "respCon": {
+            "id": "E-09",
+            "hilo": null,
+            "idioma": "es",
+            "texto": "deuda que tengo con mi hermano",
+            "confirmar": false,
+            "tocaCrear": false,
+            "via": "cascada",
+            "kind": "answer",
+            "family": "deudas",
+            "verdict": "No tienes a Mi hermano en tu libro: no hay ninguna deuda anotada con ese nombre.",
+            "pieces": [],
+            "echo": null,
+            "question": null,
+            "filas": [],
+            "duplicadosBorrador": false,
+            "offer": null,
+            "oidoGrande": false,
+            "confirmado": null,
+            "toast": null,
+            "cabezas": {
+              "oido": {
+                "llamadas": 2,
+                "votos": 2,
+                "abstenciones": 0,
+                "detalle": [
+                  "no-anotar",
+                  "no-anotar"
+                ]
+              },
+              "forma": {
+                "llamadas": 1,
+                "votos": 0,
+                "abstenciones": 1,
+                "detalle": [
+                  null
+                ]
+              },
+              "familia-segunda": {
+                "llamadas": 1,
+                "votos": 1,
+                "abstenciones": 0,
+                "detalle": [
+                  {
+                    "familia": "deudas",
+                    "p": 0.7927346852304189
+                  }
+                ]
+              },
+              "ciudadano": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              }
+            },
+            "diffLibro": []
+          },
+          "respSin": {
+            "id": "E-09",
+            "hilo": null,
+            "idioma": "es",
+            "texto": "deuda que tengo con mi hermano",
+            "confirmar": false,
+            "tocaCrear": false,
+            "via": "cascada",
+            "kind": "unknown",
+            "family": null,
+            "verdict": null,
+            "pieces": [],
+            "echo": null,
+            "question": null,
+            "filas": [],
+            "duplicadosBorrador": false,
+            "offer": null,
+            "oidoGrande": true,
+            "confirmado": null,
+            "toast": null,
+            "cabezas": {
+              "oido": {
+                "llamadas": 1,
+                "votos": 1,
+                "abstenciones": 0,
+                "detalle": [
+                  "no-anotar"
+                ]
+              },
+              "forma": {
+                "llamadas": 1,
+                "votos": 0,
+                "abstenciones": 1,
+                "detalle": [
+                  null
+                ]
+              },
+              "familia-segunda": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "ciudadano": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              }
+            },
+            "diffLibro": []
+          }
+        }
+      ]
+    },
+    "ciudadano": {
+      "resumenBase": {
+        "llamadas": 1,
+        "votos": 0,
+        "abstenciones": 1
+      },
+      "turnosConCambio": 1,
+      "cambios": [
+        {
+          "id": "E-10",
+          "texto": "¿cuánto debo en la tarjeta?",
+          "votoBase": {
+            "llamadas": 1,
+            "votos": 0,
+            "abstenciones": 1,
+            "detalle": [
+              null
+            ]
+          },
+          "conCabeza": {
+            "via": "cascada",
+            "kind": "answer",
+            "verdict": "En tarjetas debes C$69,530: Visa Turno C$38,400 · Visa Guardia C$21,750 · Visa Noche C$9,380.",
+            "echo": null,
+            "question": null,
+            "diffLen": 0
+          },
+          "sinCabeza": {
+            "via": "cascada",
+            "kind": "answer",
+            "verdict": "De «Tarjeta Credito» no consta ningún corte todavía: no hay saldo anotado.",
+            "echo": null,
+            "question": null,
+            "diffLen": 0
+          },
+          "respCon": {
+            "id": "E-10",
+            "hilo": null,
+            "idioma": "es",
+            "texto": "¿cuánto debo en la tarjeta?",
+            "confirmar": false,
+            "tocaCrear": false,
+            "via": "cascada",
+            "kind": "answer",
+            "family": "deudas",
+            "verdict": "En tarjetas debes C$69,530: Visa Turno C$38,400 · Visa Guardia C$21,750 · Visa Noche C$9,380.",
+            "pieces": [
+              {
+                "label": "Visa Turno",
+                "value": ""
+              },
+              {
+                "label": "Visa Guardia",
+                "value": ""
+              },
+              {
+                "label": "Visa Noche",
+                "value": ""
+              }
+            ],
+            "echo": null,
+            "question": null,
+            "filas": [],
+            "duplicadosBorrador": false,
+            "offer": null,
+            "oidoGrande": false,
+            "confirmado": null,
+            "toast": null,
+            "cabezas": {
+              "oido": {
+                "llamadas": 1,
+                "votos": 1,
+                "abstenciones": 0,
+                "detalle": [
+                  "no-anotar"
+                ]
+              },
+              "forma": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "familia-segunda": {
+                "llamadas": 1,
+                "votos": 1,
+                "abstenciones": 0,
+                "detalle": [
+                  {
+                    "familia": "deudas",
+                    "p": 0.8222567701353654
+                  }
+                ]
+              },
+              "ciudadano": {
+                "llamadas": 1,
+                "votos": 0,
+                "abstenciones": 1,
+                "detalle": [
+                  null
+                ]
+              }
+            },
+            "diffLibro": []
+          },
+          "respSin": {
+            "id": "E-10",
+            "hilo": null,
+            "idioma": "es",
+            "texto": "¿cuánto debo en la tarjeta?",
+            "confirmar": false,
+            "tocaCrear": false,
+            "via": "cascada",
+            "kind": "answer",
+            "family": "deudas",
+            "verdict": "De «Tarjeta Credito» no consta ningún corte todavía: no hay saldo anotado.",
+            "pieces": [
+              {
+                "label": "Tarjeta Credito",
+                "value": ""
+              }
+            ],
+            "echo": null,
+            "question": null,
+            "filas": [],
+            "duplicadosBorrador": false,
+            "offer": null,
+            "oidoGrande": false,
+            "confirmado": null,
+            "toast": null,
+            "cabezas": {
+              "oido": {
+                "llamadas": 1,
+                "votos": 1,
+                "abstenciones": 0,
+                "detalle": [
+                  "no-anotar"
+                ]
+              },
+              "forma": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "familia-segunda": {
+                "llamadas": 1,
+                "votos": 1,
+                "abstenciones": 0,
+                "detalle": [
+                  {
+                    "familia": "deudas",
+                    "p": 0.8222567701353654
+                  }
+                ]
+              },
+              "ciudadano": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              }
+            },
+            "diffLibro": []
+          }
+        }
+      ]
+    }
+  }
 }

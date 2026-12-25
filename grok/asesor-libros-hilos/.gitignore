@@ -1,5 +1,7 @@
 # El oído grande vive fuera del repo. Ningún peso entra aquí.
-oido-grande/
+oido-grande/*
+!oido-grande/hilos.mjs
+!oido-grande/PRONOSTICO-OIDO-2.md
 **/manifest.json
 **/vocab.json
 **/cabeza.json

@@ -1,44 +1,110 @@
 [
- {
-  "id": "E-01",
-  "hilo": "H",
-  "texto": "¿Cuánto gasté este mes?",
-  "idioma": "es",
-  "confirmar": false
- },
- {
-  "id": "E-02",
-  "hilo": "H",
-  "texto": "¿Y el mes pasado?",
-  "idioma": "es",
-  "confirmar": false
- },
- {
-  "id": "E-03",
-  "hilo": "H",
-  "texto": "¿Por qué?",
-  "idioma": "es",
-  "confirmar": false
- },
- {
-  "id": "E-04",
-  "hilo": "A",
-  "texto": "apuntame 380 de gasolina de hoy",
-  "idioma": "es",
-  "confirmar": true
- },
- {
-  "id": "E-05",
-  "hilo": "B",
-  "texto": "apuntame 50 de bus",
-  "idioma": "es",
-  "confirmar": false
- },
- {
-  "id": "E-06",
-  "hilo": "B",
-  "texto": "sí",
-  "idioma": "es",
-  "confirmar": false
- }
+  {
+    "id": "E-01",
+    "seccion": "B",
+    "hilo": "H",
+    "texto": "¿Cuánto gasté este mes?",
+    "idioma": "es",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "E-02",
+    "seccion": "B",
+    "hilo": "H",
+    "texto": "¿Y el mes pasado?",
+    "idioma": "es",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "E-03",
+    "seccion": "B",
+    "hilo": "H",
+    "texto": "¿Por qué?",
+    "idioma": "es",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "E-04",
+    "seccion": "C",
+    "hilo": "A",
+    "texto": "apuntame 380 de gasolina de hoy",
+    "idioma": "es",
+    "confirmar": true,
+    "tocaCrear": false
+  },
+  {
+    "id": "E-05",
+    "seccion": "C",
+    "hilo": "B",
+    "texto": "apuntame 50 de bus",
+    "idioma": "es",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "E-06",
+    "seccion": "B",
+    "hilo": "B",
+    "texto": "sí",
+    "idioma": "es",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "E-07",
+    "seccion": "C",
+    "hilo": null,
+    "texto": "¿me registras un gasto de 300 en farmacia?",
+    "idioma": "es",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "E-08",
+    "seccion": "A",
+    "hilo": null,
+    "texto": "what about spending in October",
+    "idioma": "en",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "E-09",
+    "seccion": "A",
+    "hilo": null,
+    "texto": "deuda que tengo con mi hermano",
+    "idioma": "es",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "E-10",
+    "seccion": "A",
+    "hilo": null,
+    "texto": "¿cuánto debo en la tarjeta?",
+    "idioma": "es",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "E-11",
+    "seccion": "G",
+    "hilo": "EXP",
+    "texto": "exporta mis gastos de octubre",
+    "idioma": "es",
+    "confirmar": false,
+    "tocaCrear": false
+  },
+  {
+    "id": "E-12",
+    "seccion": "G",
+    "hilo": "EXP",
+    "texto": "mejor de noviembre",
+    "idioma": "es",
+    "confirmar": false,
+    "tocaCrear": false
+  }
 ]

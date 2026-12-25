@@ -1,40 +1,99 @@
-/* Ablación solo del ensayo. No corre libros contados. */
-import { readFileSync, writeFileSync } from "node:fs";
-import { pathToFileURL } from "node:url";
-const SRC = "/tmp/faro-1059";
-const PESOS = "/tmp/faro-main";
-const load = (p) => import(pathToFileURL(SRC + p).href);
-const { makeNamer } = await load("/src/lib/faro/defaults.ts");
-const { answerBankQuestion, answerFollowUp } = await load("/src/lib/faro/ask2.ts");
-const heads = {
-  oido: await load("/src/lib/faro/cabeza-oido.ts"),
-  ciudadano: await load("/src/lib/faro/cabeza-ciudadano.ts"),
-  forma: await load("/src/lib/faro/cabeza-forma.ts"),
-  familia: await load("/src/lib/faro/cabeza-familia-segunda.ts"),
-};
-function cargar(excepto) {
-  if (excepto !== "oido") heads.oido.cabezaOidoCargar(JSON.parse(readFileSync(PESOS + "/cabeza-oido/pesos.json", "utf8")));
-  if (excepto !== "ciudadano") heads.ciudadano.cabezaCiudadanoCargar(JSON.parse(readFileSync(PESOS + "/cabeza-ciudadano/pesos.json", "utf8")));
-  if (excepto !== "forma") heads.forma.cabezaFormaCargar(JSON.parse(readFileSync(PESOS + "/cabeza-forma/pesos.json", "utf8")));
-  if (excepto !== "familia") heads.familia.cabezaFamiliaSegundaCargar(JSON.parse(readFileSync(PESOS + "/cabeza-familia-segunda/pesos.json", "utf8")));
+/* ============================================================================
+ * arnes/ablacion.mjs — Ablación real por cabeza (subprocesos separados)
+ *
+ * Uso:
+ *   node arnes/ablacion.mjs <carpeta> <salida.json>
+ *
+ * Corre arnes/correr.mjs 5 veces en subprocesos independientes:
+ *   1. base (todas las cabezas cargadas)
+ *   2. --sin-cabeza oido
+ *   3. --sin-cabeza forma
+ *   4. --sin-cabeza familia-segunda
+ *   5. --sin-cabeza ciudadano
+ *
+ * Cada corrida sin cabeza NO carga los pesos de esa cabeza y sus funciones
+ * devuelven null/false. Se reportan las cuentas de llamadas/votos/abstenciones
+ * de la corrida base y la lista exacta de turnos cuya respuesta visible o
+ * diffLibro cambia al apagar cada cabeza.
+ * ============================================================================ */
+
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const CORRER = fileURLToPath(new URL("./correr.mjs", import.meta.url));
+const HEADS = ["oido", "forma", "familia-segunda", "ciudadano"];
+
+const args = process.argv.slice(2);
+if (args.length < 2) {
+  console.error("Uso: node arnes/ablacion.mjs <carpeta> <salida.json>");
+  process.exit(2);
 }
-const libro = JSON.parse(readFileSync("/agent/repos/Faro/grok/asesor-libros-hilos/ensayo/libro.json", "utf8"));
-const textos = ["¿Cuánto gasté este mes?", "cuanto debo en la visa turno", "Visa Turno y Visa Guardia, cual debe mas"];
-function correr() {
-  const names = makeNamer(libro.structure, "es");
-  const ctx = { ledger: libro, lang: "es", today: "2026-11-18", display: "NIO", makeId: () => "a", now: "2026-11-18T12:00:00.000Z" };
-  return textos.map((q) => {
-    const r = answerBankQuestion(libro, "2026-11", "es", names, q, ctx, "2026-11-18", undefined, "completo", [], null, null, {}, null);
-    return r?.verdict ?? "";
-  });
+const carpeta = resolve(args[0]);
+const salida = resolve(args[1]);
+
+const tmp = mkdtempSync(join(tmpdir(), "faro-ablacion-"));
+function runOne(sinCabeza) {
+  const outPath = join(tmp, `run-${sinCabeza ?? "base"}.json`);
+  const cmdArgs = [CORRER, carpeta, outPath];
+  if (sinCabeza) cmdArgs.push("--sin-cabeza", sinCabeza);
+  execFileSync(process.execPath, cmdArgs, { stdio: "inherit" });
+  return JSON.parse(readFileSync(outPath, "utf8"));
 }
-cargar(null);
-const base = correr();
-const out = { base };
-for (const h of ["oido", "forma", "familia", "ciudadano"]) {
-  // recargar no descarga: se declara el límite. Se compara la corrida con pesos ya cargados.
-  const otra = correr();
-  out[h] = otra.map((v, i) => v !== base[i]).filter(Boolean).length;
+
+function visibleSnapshot(t) {
+  return {
+    via: t.via,
+    kind: t.kind,
+    verdict: t.verdict,
+    pieces: t.pieces,
+    echo: t.echo,
+    question: t.question,
+    filas: t.filas,
+    diffLibro: t.diffLibro,
+  };
 }
-writeFileSync("/agent/repos/Faro/grok/asesor-libros-hilos/ensayo/ablacion.json", JSON.stringify(out, null, 1));
-console.log(JSON.stringify(out));
+
+try {
+  const base = runOne(null);
+  const ablacion = {};
+  for (const h of HEADS) {
+    const sin = runOne(h);
+    const cambios = [];
+    for (let i = 0; i < base.turnos.length; i++) {
+      const a = base.turnos[i];
+      const b = sin.turnos[i];
+      const sa = visibleSnapshot(a);
+      const sb = visibleSnapshot(b);
+      if (JSON.stringify(sa) !== JSON.stringify(sb)) {
+        cambios.push({
+          id: a.id,
+          texto: a.texto,
+          votoBase: a.cabezas[h],
+          conCabeza: { via: a.via, kind: a.kind, verdict: a.verdict, echo: a.echo, question: a.question, diffLen: a.diffLibro.length },
+          sinCabeza: { via: b.via, kind: b.kind, verdict: b.verdict, echo: b.echo, question: b.question, diffLen: b.diffLibro.length },
+          respCon: a,
+          respSin: b,
+        });
+      }
+    }
+    ablacion[h] = {
+      resumenBase: base.resumenCabezas[h],
+      turnosConCambio: cambios.length,
+      cambios,
+    };
+  }
+
+  const report = {
+    versionApp: base.versionApp,
+    mundo: base.mundo,
+    totalTurnos: base.totalTurnos,
+    resumenCabezasBase: base.resumenCabezas,
+    ablacion,
+  };
+  writeFileSync(salida, JSON.stringify(report, null, 2) + "\n", "utf8");
+} finally {
+  rmSync(tmp, { recursive: true, force: true });
+}

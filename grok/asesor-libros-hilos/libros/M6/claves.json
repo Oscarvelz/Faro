@@ -1,1820 +1,3002 @@
 {
  "M6-001": {
+  "clase": "pregunta",
   "espera": [
    {
     "tipo": "dinero",
-    "valor": 0,
+    "valor": 515000,
     "moneda": "NIO"
    }
   ],
-  "cuenta": "lectura del texto: 0",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [
+   {
+    "nombre": "sin filtrar > 300",
+    "valor": 735050,
+    "moneda": "NIO"
+   }
+  ],
+  "lineas": [
+   "m6-0181",
+   "m6-0196",
+   "m6-0212",
+   "m6-0225",
+   "m6-0240"
+  ],
+  "cuenta": "Alimentos en octubre solo gastos > C$300 (5 compras de Mercado Guanuca): C$5,150.00."
  },
  "M6-002": {
+  "clase": "pregunta",
   "espera": [
    {
     "tipo": "nombre",
-    "valor": "respuesta"
+    "valor": "octubre",
+    "tambien": [
+     "2026-10",
+     "October"
+    ]
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m6-0128",
+   "m6-0141",
+   "m6-0153",
+   "m6-0167",
+   "m6-0180",
+   "m6-0194",
+   "m6-0211",
+   "m6-0224",
+   "m6-0239",
+   "m6-0253",
+   "m6-0268",
+   "m6-0285"
+  ],
+  "cuenta": "Finca El Mirador: sep C$11,084.00, oct C$22,890.00, nov C$13,161.00; el mas alto fue octubre.",
+  "apoyo": [
+   {
+    "tipo": "dinero",
+    "valor": 1108400,
+    "moneda": "NIO"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 2289000,
+    "moneda": "NIO"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 1316100,
+    "moneda": "NIO"
+   }
+  ]
  },
  "M6-003": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "dinero",
+    "valor": 457800,
+    "moneda": "NIO"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [
+   {
+    "nombre": "total en vez de promedio",
+    "valor": 2289000,
+    "moneda": "NIO"
+   }
+  ],
+  "lineas": [
+   "m6-0180",
+   "m6-0194",
+   "m6-0211",
+   "m6-0224",
+   "m6-0239"
+  ],
+  "cuenta": "Promedio semanal finca octubre: C$22,890.00 / 5 semanas = C$4,578.00."
  },
  "M6-004": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "dinero",
-    "valor": 0,
-    "moneda": "NIO"
+    "tipo": "porcentaje",
+    "valor": 27.47,
+    "tolerancia": 0.6
    }
   ],
-  "cuenta": "lectura del texto: 0",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m6-0177",
+   "m6-0181",
+   "m6-0184",
+   "m6-0187",
+   "m6-0188",
+   "m6-0191",
+   "m6-0196",
+   "m6-0199",
+   "m6-0201",
+   "m6-0202",
+   "m6-0206",
+   "m6-0212",
+   "m6-0215",
+   "m6-0218",
+   "m6-0219",
+   "m6-0221",
+   "m6-0225",
+   "m6-0229",
+   "m6-0231",
+   "m6-0233",
+   "m6-0236",
+   "m6-0240"
+  ],
+  "cuenta": "Alimentos octubre C$7,350.50 sobre ingresos octubre C$26,758.00 = 27.47%.",
+  "apoyo": [
+   {
+    "tipo": "dinero",
+    "valor": 735050,
+    "moneda": "NIO"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 2675800,
+    "moneda": "NIO"
+   }
+  ]
  },
  "M6-005": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "conteo",
+    "valor": 5
+   },
+   {
+    "tipo": "dinero",
+    "valor": 187500,
+    "moneda": "NIO"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [
+   {
+    "nombre": "mes vecino septiembre",
+    "valor": 146200,
+    "moneda": "NIO"
+   }
+  ],
+  "lineas": [
+   "m6-0179",
+   "m6-0193",
+   "m6-0208",
+   "m6-0223",
+   "m6-0238"
+  ],
+  "cuenta": "Gasolina moto Uno en octubre: 5 veces por C$1,875.00."
  },
  "M6-006": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "fecha",
+    "valor": "2026-11-14"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 45000,
+    "moneda": "NIO"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m6-0271"
+  ],
+  "cuenta": "Ultimo cambio de aceite moto: 2026-11-14 por C$450.00."
  },
  "M6-007": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "si_no",
+    "valor": false
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "alternativas": [],
+  "tentaciones": [],
   "lineas": [],
-  "tentaciones": []
+  "cuenta": "No alcanza: Efectivo Bolsillo tiene C$3,180.00 y una cuota de moto es C$3,200.00 (faltan C$20.00).",
+  "apoyo": [
+   {
+    "tipo": "dinero",
+    "valor": 318000,
+    "moneda": "NIO"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 320000,
+    "moneda": "NIO"
+   }
+  ]
  },
  "M6-008": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "dinero",
+    "valor": 3200000,
+    "moneda": "NIO"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m6-0028",
+   "m6-0087",
+   "m6-0146",
+   "m6-0205",
+   "m6-0273"
+  ],
+  "cuenta": "MotoCentro Matagalpa: C$48,000.00 - 5 cuotas (C$16,000.00) = C$32,000.00 pendientes."
  },
  "M6-009": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "dinero",
+    "valor": 184000,
+    "moneda": "NIO"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [
+   {
+    "nombre": "incluyendo los dos lotes de vidrio templado",
+    "espera": [
+     {
+      "tipo": "dinero",
+      "valor": 260000,
+      "moneda": "NIO"
+     }
+    ]
+   }
+  ],
+  "tentaciones": [],
+  "lineas": [
+   "m6-0186",
+   "m6-0214"
+  ],
+  "cuenta": "Repuestos Celulares El Norte en octubre (sin taller ni pantallas en dolares): C$1,840.00 (con vidrios templados: C$2,600.00)."
  },
  "M6-010": {
+  "clase": "pregunta",
   "espera": [
    {
     "tipo": "dinero",
-    "valor": 0,
+    "valor": 276513,
     "moneda": "NIO"
    }
   ],
-  "cuenta": "lectura del texto: 0",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m6-0093",
+   "m6-0190",
+   "m6-0264"
+  ],
+  "cuenta": "Piezas en dolares jul-nov ($24 + $32.50 + $19 = $75.50) convertidas a 36.6243: C$2,765.13.",
+  "apoyo": [
+   {
+    "tipo": "dinero",
+    "valor": 7550,
+    "moneda": "USD"
+   }
+  ]
  },
  "M6-011": {
+  "clase": "pregunta",
   "espera": [
    {
     "tipo": "nombre",
-    "valor": "respuesta"
+    "valor": "Cafe y nacatamal domingo",
+    "tambien": [
+     "cafe y nacatamal",
+     "nacatamal"
+    ]
+   },
+   {
+    "tipo": "dinero",
+    "valor": 13500,
+    "moneda": "NIO"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m6-0289"
+  ],
+  "cuenta": "Ultimo gasto de hoy (m6-0289): Cafe y nacatamal domingo por C$135.00."
  },
  "M6-012": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "dinero",
+    "valor": 360000,
+    "moneda": "NIO"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "alternativas": [],
+  "tentaciones": [],
   "lineas": [],
-  "tentaciones": []
+  "cuenta": "Carlos Zeledon (C$2,200) + Wendy Arauz (C$1,400) = C$3,600.00."
  },
  "M6-013": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "dinero",
+    "valor": 0,
+    "moneda": "NIO"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "alternativas": [],
+  "tentaciones": [],
   "lineas": [],
-  "tentaciones": []
+  "cuenta": "Entretenimiento (v-entretenimiento) en septiembre: C$0.00."
  },
  "M6-014": {
+  "clase": "pregunta",
   "espera": [
    {
+    "tipo": "dinero",
+    "valor": 138300,
+    "moneda": "NIO"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 187500,
+    "moneda": "NIO"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 114850,
+    "moneda": "NIO"
+   },
+   {
     "tipo": "nombre",
-    "valor": "respuesta"
+    "valor": "octubre",
+    "tambien": [
+     "2026-10",
+     "October"
+    ]
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m6-0072",
+   "m6-0085",
+   "m6-0100",
+   "m6-0114",
+   "m6-0179",
+   "m6-0193",
+   "m6-0208",
+   "m6-0223",
+   "m6-0238",
+   "m6-0252",
+   "m6-0267",
+   "m6-0284"
+  ],
+  "cuenta": "Gasolina: ago C$1,383.00, oct C$1,875.00, nov C$1,148.50; mayor octubre."
  },
  "M6-015": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "porcentaje",
+    "valor": 86.19,
+    "tolerancia": 0.6
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [
+   {
+    "nombre": "cuota metida",
+    "valor": 112.54,
+    "tipo": "porcentaje"
+   },
+   {
+    "nombre": "solo cuotas",
+    "valor": 105.36,
+    "tipo": "porcentaje"
+   }
+  ],
+  "lineas": [
+   "m6-0242",
+   "m6-0243",
+   "m6-0244",
+   "m6-0245",
+   "m6-0246",
+   "m6-0247",
+   "m6-0248",
+   "m6-0249",
+   "m6-0250",
+   "m6-0251",
+   "m6-0252",
+   "m6-0254",
+   "m6-0256",
+   "m6-0257",
+   "m6-0258",
+   "m6-0259",
+   "m6-0260",
+   "m6-0261",
+   "m6-0262",
+   "m6-0263",
+   "m6-0264",
+   "m6-0265",
+   "m6-0266",
+   "m6-0267",
+   "m6-0269",
+   "m6-0270",
+   "m6-0271",
+   "m6-0274",
+   "m6-0275",
+   "m6-0276",
+   "m6-0277",
+   "m6-0278",
+   "m6-0279",
+   "m6-0280",
+   "m6-0281",
+   "m6-0283",
+   "m6-0284",
+   "m6-0286",
+   "m6-0288",
+   "m6-0289"
+  ],
+  "cuenta": "Gasto llano nov C$14,393.36 / ingresos nov C$16,699.00 = 86.19%."
  },
  "M6-016": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "dinero",
+    "valor": 250000,
+    "moneda": "NIO"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 400000,
+    "moneda": "NIO"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m6-0172",
+   "m6-0235"
+  ],
+  "cuenta": "Danilo Mairena (C$6,500): abonado C$2,500.00, pendiente C$4,000.00."
  },
  "M6-017": {
+  "clase": "pregunta",
   "espera": [
    {
+    "tipo": "conteo",
+    "valor": 6
+   },
+   {
     "tipo": "dinero",
-    "valor": 1560,
+    "valor": 77700,
     "moneda": "NIO"
    }
   ],
-  "cuenta": "lectura del texto: 1560",
-  "lineas": [
-   "m6-0216",
-   "m6-0229",
-   "m6-0241"
+  "alternativas": [],
+  "tentaciones": [
+   {
+    "nombre": "con Comedor Luisa expres incluido",
+    "valor": 112200,
+    "moneda": "NIO"
+   }
   ],
-  "tentaciones": []
+  "lineas": [
+   "m6-0245",
+   "m6-0248",
+   "m6-0261",
+   "m6-0265",
+   "m6-0276",
+   "m6-0280"
+  ],
+  "cuenta": "Comedor Dona Luisa (sin expres) en noviembre: 6 veces por C$777.00."
  },
  "M6-018": {
+  "clase": "pregunta",
   "espera": [
    {
+    "tipo": "fecha",
+    "valor": "2026-10-27"
+   },
+   {
     "tipo": "dinero",
-    "valor": 1180,
+    "valor": 41000,
     "moneda": "NIO"
    }
   ],
-  "cuenta": "lectura del texto: 1180",
+  "alternativas": [],
+  "tentaciones": [],
   "lineas": [
-   "m6-0004",
-   "m6-0017",
-   "m6-0029",
-   "m6-0041",
-   "m6-0053"
+   "m6-0232"
   ],
-  "tentaciones": []
+  "cuenta": "Reembolso Repuestos El Norte: 2026-10-27 por C$410.00."
  },
  "M6-019": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "dinero",
+    "valor": 400386,
+    "moneda": "NIO"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [
+   {
+    "nombre": "cuota metida",
+    "valor": 840386,
+    "moneda": "NIO"
+   }
+  ],
+  "lineas": [
+   "m6-0242",
+   "m6-0264",
+   "m6-0279"
+  ],
+  "cuenta": "Gastos llanos > C$500 desde Banco Matagalpa en noviembre (3 lineas): C$4,003.86."
  },
  "M6-020": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "dinero",
+    "valor": 1806600,
+    "moneda": "NIO"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m6-0010",
+   "m6-0023",
+   "m6-0037",
+   "m6-0051",
+   "m6-0063",
+   "m6-0076",
+   "m6-0089",
+   "m6-0105",
+   "m6-0118",
+   "m6-0130",
+   "m6-0143",
+   "m6-0156",
+   "m6-0169",
+   "m6-0183",
+   "m6-0198",
+   "m6-0213",
+   "m6-0227",
+   "m6-0241",
+   "m6-0255",
+   "m6-0272",
+   "m6-0287"
+  ],
+  "cuenta": "Reparacion celulares fin de semana jul-nov (21 domingos): C$18,066.00."
  },
  "M6-021": {
+  "clase": "pregunta",
   "espera": [
    {
     "tipo": "dinero",
-    "valor": 710000,
+    "valor": 38000,
     "moneda": "NIO"
    }
   ],
-  "cuenta": "lectura del texto: 710000",
+  "alternativas": [],
+  "tentaciones": [],
   "lineas": [
-   "m6-0165"
+   "m6-0209",
+   "m6-0210"
   ],
-  "tentaciones": []
+  "cuenta": "Cada lote de vidrio templado del 2026-10-16 costo C$380.00 (dos compras = C$760.00).",
+  "apoyo": [
+   {
+    "tipo": "dinero",
+    "valor": 76000,
+    "moneda": "NIO"
+   }
+  ]
  },
  "M6-022": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "si_no",
+    "valor": true
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "alternativas": [],
+  "tentaciones": [],
   "lineas": [],
-  "tentaciones": []
+  "cuenta": "Si alcanza: Ahorro Finca tiene C$4,850.00 frente a C$4,000.00 pendientes con Danilo.",
+  "apoyo": [
+   {
+    "tipo": "dinero",
+    "valor": 485000,
+    "moneda": "NIO"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 400000,
+    "moneda": "NIO"
+   }
+  ]
  },
  "M6-023": {
+  "clase": "pregunta",
   "espera": [
    {
     "tipo": "dinero",
-    "valor": 1560,
+    "valor": 277100,
     "moneda": "NIO"
    }
   ],
-  "cuenta": "lectura del texto: 1560",
-  "lineas": [
-   "m6-0216",
-   "m6-0229",
-   "m6-0241"
+  "alternativas": [],
+  "tentaciones": [
+   {
+    "nombre": "total en vez de promedio",
+    "valor": 1108400,
+    "moneda": "NIO"
+   }
   ],
-  "tentaciones": []
+  "lineas": [
+   "m6-0007",
+   "m6-0021",
+   "m6-0034",
+   "m6-0048"
+  ],
+  "cuenta": "Promedio semanal finca julio: C$11,084.00 / 4 = C$2,771.00."
  },
  "M6-024": {
+  "clase": "pregunta",
   "espera": [
    {
     "tipo": "dinero",
-    "valor": 1525,
+    "valor": 20000,
     "moneda": "NIO"
    }
   ],
-  "cuenta": "lectura del texto: 1525",
-  "lineas": [
-   "m6-0002",
-   "m6-0015",
-   "m6-0027",
-   "m6-0039",
-   "m6-0050"
-  ],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "El cuarto donde tia Carmen subio C$200.00 (de C$2,200 a C$2,400).",
+  "apoyo": [
+   {
+    "tipo": "dinero",
+    "valor": 220000,
+    "moneda": "NIO"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 240000,
+    "moneda": "NIO"
+   }
+  ]
  },
  "M6-025": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "dinero",
-    "valor": 8070,
-    "moneda": "NIO"
+    "tipo": "nombre",
+    "valor": "octubre",
+    "tambien": [
+     "October",
+     "2026-10"
+    ]
    }
   ],
-  "cuenta": "lectura del texto: 8070",
+  "alternativas": [],
+  "tentaciones": [],
   "lineas": [
-   "m6-0226"
+   "m6-0062",
+   "m6-0074",
+   "m6-0088",
+   "m6-0102",
+   "m6-0116",
+   "m6-0129",
+   "m6-0142",
+   "m6-0155",
+   "m6-0168",
+   "m6-0181",
+   "m6-0196",
+   "m6-0212",
+   "m6-0225",
+   "m6-0240"
   ],
-  "tentaciones": []
+  "cuenta": "Mercado Guanuca: ago C$4,870.00, sep C$4,030.00, oct C$5,150.00; mayor octubre.",
+  "apoyo": [
+   {
+    "tipo": "dinero",
+    "valor": 487000,
+    "moneda": "NIO"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 403000,
+    "moneda": "NIO"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 515000,
+    "moneda": "NIO"
+   }
+  ]
  },
  "M6-026": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "dinero",
+    "valor": 301000,
+    "moneda": "NIO"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m6-0024",
+   "m6-0104",
+   "m6-0182",
+   "m6-0256"
+  ],
+  "cuenta": "Botas de hule y camisas de campo jul-nov: C$3,010.00."
  },
  "M6-027": {
+  "clase": "pregunta",
   "espera": [
    {
     "tipo": "dinero",
-    "valor": 710000,
+    "valor": 65300,
     "moneda": "NIO"
    }
   ],
-  "cuenta": "lectura del texto: 710000",
+  "alternativas": [],
+  "tentaciones": [],
   "lineas": [
-   "m6-0165"
+   "m6-0243",
+   "m6-0245",
+   "m6-0246",
+   "m6-0248",
+   "m6-0249",
+   "m6-0254",
+   "m6-0257",
+   "m6-0261",
+   "m6-0262",
+   "m6-0265",
+   "m6-0269",
+   "m6-0274",
+   "m6-0276",
+   "m6-0277",
+   "m6-0280",
+   "m6-0281",
+   "m6-0286"
   ],
-  "tentaciones": []
+  "cuenta": "Alimentos noviembre C$5,347.00 vs tope C$6,000.00: faltan C$653.00.",
+  "apoyo": [
+   {
+    "tipo": "dinero",
+    "valor": 534700,
+    "moneda": "NIO"
+   }
+  ]
  },
  "M6-028": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "dinero",
+    "valor": 28400,
+    "moneda": "NIO"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [
+   {
+    "nombre": "todo octubre",
+    "valor": 58300,
+    "moneda": "NIO"
+   }
+  ],
+  "lineas": [
+   "m6-0178",
+   "m6-0185",
+   "m6-0189",
+   "m6-0192",
+   "m6-0200",
+   "m6-0203"
+  ],
+  "cuenta": "Bus a Matagalpa del 2026-10-01 al 2026-10-15: C$284.00."
  },
  "M6-029": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "dinero",
+    "valor": 1748000,
+    "moneda": "NIO"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "alternativas": [],
+  "tentaciones": [],
   "lineas": [],
-  "tentaciones": []
+  "cuenta": "Banco Matagalpa (9,450) + Efectivo Bolsillo (3,180) + Ahorro Finca (4,850) = C$17,480.00."
  },
  "M6-030": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "conteo",
+    "valor": 8
+   },
+   {
+    "tipo": "dinero",
+    "valor": 112800,
+    "moneda": "NIO"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m6-0184",
+   "m6-0188",
+   "m6-0199",
+   "m6-0202",
+   "m6-0215",
+   "m6-0219",
+   "m6-0229",
+   "m6-0233"
+  ],
+  "cuenta": "Pulperia El Cafetal en octubre: 8 veces por C$1,128.00."
  },
  "M6-031": {
+  "clase": "pregunta",
   "espera": [
    {
     "tipo": "dinero",
-    "valor": 1085,
+    "valor": 480000,
     "moneda": "NIO"
    }
   ],
-  "cuenta": "lectura del texto: 1085",
-  "lineas": [
-   "m6-0033"
+  "alternativas": [],
+  "tentaciones": [
+   {
+    "nombre": "saldo de la cuenta Ahorro Finca",
+    "valor": 485000,
+    "moneda": "NIO"
+   }
   ],
-  "tentaciones": []
+  "lineas": [
+   "m6-0039",
+   "m6-0097",
+   "m6-0157",
+   "m6-0217",
+   "m6-0282"
+  ],
+  "cuenta": "Apartados a Ahorro Finca jul-nov (5 meses): C$4,800.00."
  },
  "M6-032": {
+  "clase": "pregunta",
   "espera": [
    {
     "tipo": "nombre",
-    "valor": "respuesta"
+    "valor": "Gasolina moto Uno",
+    "tambien": [
+     "gasolina",
+     "la gasolina"
+    ]
+   },
+   {
+    "tipo": "dinero",
+    "valor": 74350,
+    "moneda": "NIO"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m6-0252",
+   "m6-0267",
+   "m6-0284",
+   "m6-0244",
+   "m6-0247",
+   "m6-0251",
+   "m6-0258",
+   "m6-0263",
+   "m6-0266",
+   "m6-0275",
+   "m6-0278",
+   "m6-0283"
+  ],
+  "cuenta": "En noviembre Gasolina moto Uno (C$1,148.50) supero a Bus a Matagalpa (C$405.00) por C$743.50.",
+  "apoyo": [
+   {
+    "tipo": "dinero",
+    "valor": 114850,
+    "moneda": "NIO"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 40500,
+    "moneda": "NIO"
+   }
+  ]
  },
  "M6-033": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "fecha",
+    "valor": "2026-11-11"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 69586,
+    "moneda": "NIO"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m6-0264"
+  ],
+  "cuenta": "Baterias y flex en dolares: 2026-11-11, $19.00 = C$695.86.",
+  "apoyo": [
+   {
+    "tipo": "dinero",
+    "valor": 1900,
+    "moneda": "USD"
+   }
+  ]
  },
  "M6-034": {
+  "clase": "pregunta",
   "espera": [
    {
     "tipo": "dinero",
-    "valor": 6960,
+    "valor": 430471,
     "moneda": "NIO"
    }
   ],
-  "cuenta": "lectura del texto: 6960",
-  "lineas": [
-   "m6-0068"
+  "alternativas": [],
+  "tentaciones": [
+   {
+    "nombre": "sin restar la cuota",
+    "valor": 850471,
+    "moneda": "NIO"
+   },
+   {
+    "nombre": "resta tambien lo apartado",
+    "valor": 310471,
+    "moneda": "NIO"
+   }
   ],
-  "tentaciones": []
+  "lineas": [
+   "m6-0180",
+   "m6-0183",
+   "m6-0194",
+   "m6-0198",
+   "m6-0211",
+   "m6-0213",
+   "m6-0224",
+   "m6-0227",
+   "m6-0232",
+   "m6-0239",
+   "m6-0176",
+   "m6-0177",
+   "m6-0178",
+   "m6-0179",
+   "m6-0181",
+   "m6-0182",
+   "m6-0184",
+   "m6-0185",
+   "m6-0186",
+   "m6-0187",
+   "m6-0188",
+   "m6-0189",
+   "m6-0190",
+   "m6-0191",
+   "m6-0192",
+   "m6-0193",
+   "m6-0195",
+   "m6-0196",
+   "m6-0197",
+   "m6-0199",
+   "m6-0200",
+   "m6-0201",
+   "m6-0202",
+   "m6-0203",
+   "m6-0204",
+   "m6-0206",
+   "m6-0207",
+   "m6-0208",
+   "m6-0209",
+   "m6-0210",
+   "m6-0212",
+   "m6-0214",
+   "m6-0215",
+   "m6-0216",
+   "m6-0218",
+   "m6-0219",
+   "m6-0220",
+   "m6-0221",
+   "m6-0222",
+   "m6-0223",
+   "m6-0225",
+   "m6-0226",
+   "m6-0228",
+   "m6-0229",
+   "m6-0230",
+   "m6-0231",
+   "m6-0233",
+   "m6-0234",
+   "m6-0236",
+   "m6-0237",
+   "m6-0238",
+   "m6-0240",
+   "m6-0205",
+   "m6-0235"
+  ],
+  "cuenta": "Octubre: entradas C$26,758.00 - gasto llano C$18,253.29 - cuotas pagadas C$4,200.00 = C$4,304.71."
  },
  "M6-035": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "conteo",
+    "valor": 5
+   },
+   {
+    "tipo": "dinero",
+    "valor": 1600000,
+    "moneda": "NIO"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m6-0028",
+   "m6-0087",
+   "m6-0146",
+   "m6-0205",
+   "m6-0273"
+  ],
+  "cuenta": "Cuotas de moto pagadas: 5 por C$16,000.00."
  },
  "M6-036": {
+  "clase": "pregunta",
   "espera": [
    {
     "tipo": "nombre",
-    "valor": "respuesta"
+    "valor": "Carlos Zeledon",
+    "tambien": [
+     "Carlos"
+    ]
+   },
+   {
+    "tipo": "dinero",
+    "valor": 220000,
+    "moneda": "NIO"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "alternativas": [],
+  "tentaciones": [],
   "lineas": [],
-  "tentaciones": []
+  "cuenta": "Carlos Zeledon debe C$2,200.00 por la reparacion de pantalla."
  },
  "M6-037": {
+  "clase": "pregunta",
   "espera": [
    {
     "tipo": "dinero",
-    "valor": 2680,
+    "valor": 151400,
     "moneda": "NIO"
    }
   ],
-  "cuenta": "lectura del texto: 2680",
+  "alternativas": [],
+  "tentaciones": [],
   "lineas": [
-   "m6-0224",
-   "m6-0236"
+   "m6-0018",
+   "m6-0049",
+   "m6-0077",
+   "m6-0108",
+   "m6-0137",
+   "m6-0164",
+   "m6-0195",
+   "m6-0228",
+   "m6-0260"
   ],
-  "tentaciones": []
+  "cuenta": "Recargas Tigo jul-nov (9 recargas): C$1,514.00."
  },
  "M6-038": {
+  "clase": "pregunta",
   "espera": [
    {
     "tipo": "dinero",
-    "valor": 710000,
+    "valor": 1199336,
     "moneda": "NIO"
    }
   ],
-  "cuenta": "lectura del texto: 710000",
-  "lineas": [
-   "m6-0217"
+  "alternativas": [],
+  "tentaciones": [
+   {
+    "nombre": "cuota metida",
+    "valor": 1639336,
+    "moneda": "NIO"
+   }
   ],
-  "tentaciones": []
+  "lineas": [
+   "m6-0243",
+   "m6-0244",
+   "m6-0245",
+   "m6-0246",
+   "m6-0247",
+   "m6-0248",
+   "m6-0249",
+   "m6-0250",
+   "m6-0251",
+   "m6-0252",
+   "m6-0254",
+   "m6-0256",
+   "m6-0257",
+   "m6-0258",
+   "m6-0259",
+   "m6-0260",
+   "m6-0261",
+   "m6-0262",
+   "m6-0263",
+   "m6-0264",
+   "m6-0265",
+   "m6-0266",
+   "m6-0267",
+   "m6-0269",
+   "m6-0270",
+   "m6-0271",
+   "m6-0274",
+   "m6-0275",
+   "m6-0276",
+   "m6-0277",
+   "m6-0278",
+   "m6-0279",
+   "m6-0280",
+   "m6-0281",
+   "m6-0283",
+   "m6-0284",
+   "m6-0286",
+   "m6-0288",
+   "m6-0289"
+  ],
+  "cuenta": "Gasto llano noviembre (C$14,393.36) sin cuarto tia Carmen (C$2,400) = C$11,993.36."
  },
  "M6-039": {
+  "clase": "pregunta",
   "espera": [
    {
     "tipo": "nombre",
-    "valor": "respuesta"
+    "valor": "Mercado Guanuca",
+    "tambien": [
+     "Guanuca",
+     "el mercado"
+    ]
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m6-0181",
+   "m6-0196",
+   "m6-0212",
+   "m6-0225",
+   "m6-0240",
+   "m6-0186",
+   "m6-0190",
+   "m6-0204",
+   "m6-0209",
+   "m6-0210",
+   "m6-0214"
+  ],
+  "cuenta": "En octubre Mercado Guanuca (C$5,150.00) fue mayor que todos los repuestos (C$4,310.29).",
+  "apoyo": [
+   {
+    "tipo": "dinero",
+    "valor": 515000,
+    "moneda": "NIO"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 431029,
+    "moneda": "NIO"
+   }
+  ]
  },
  "M6-040": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "dinero",
+    "valor": 480000,
+    "moneda": "NIO"
+   },
+   {
+    "tipo": "fecha",
+    "valor": "2026-10-10"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m6-0194"
+  ],
+  "cuenta": "Pago semanal mas alto de octubre: C$4,800.00 el 2026-10-10."
  },
  "M6-041": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "dinero",
+    "valor": 158700,
+    "moneda": "NIO"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m6-0009",
+   "m6-0036",
+   "m6-0075",
+   "m6-0103",
+   "m6-0197",
+   "m6-0226",
+   "m6-0270"
+  ],
+  "cuenta": "Billar y refrescos jul-nov: C$1,587.00."
  },
  "M6-042": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "porcentaje",
+    "valor": 21.19,
+    "tolerancia": 0.6
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m6-0241",
+   "m6-0255",
+   "m6-0272",
+   "m6-0287"
+  ],
+  "cuenta": "Reparaciones nov C$3,538.00 / ingresos nov C$16,699.00 = 21.19%.",
+  "apoyo": [
+   {
+    "tipo": "dinero",
+    "valor": 353800,
+    "moneda": "NIO"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 1669900,
+    "moneda": "NIO"
+   }
+  ]
  },
  "M6-043": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "dinero",
-    "valor": 7330,
-    "moneda": "NIO"
+    "tipo": "si_no",
+    "valor": true
    }
   ],
-  "cuenta": "lectura del texto: 7330",
-  "lineas": [
-   "m6-0121"
-  ],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Si alcanza: Banco Matagalpa tiene C$9,450.00 contra C$8,800.00 (2,400 + 6,400).",
+  "apoyo": [
+   {
+    "tipo": "dinero",
+    "valor": 945000,
+    "moneda": "NIO"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 880000,
+    "moneda": "NIO"
+   }
+  ]
  },
  "M6-044": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "dinero",
+    "valor": 677429,
+    "moneda": "NIO"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [
+   {
+    "nombre": "cuota metida",
+    "valor": 1117429,
+    "moneda": "NIO"
+   },
+   {
+    "nombre": "solo cuotas",
+    "valor": 997429,
+    "moneda": "NIO"
+   }
+  ],
+  "lineas": [
+   "m6-0176",
+   "m6-0190",
+   "m6-0196",
+   "m6-0212",
+   "m6-0240"
+  ],
+  "cuenta": "Gastos llanos > C$1,000 en octubre (5 lineas): C$6,774.29."
  },
  "M6-045": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "si_no",
+    "valor": false
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "alternativas": [],
+  "tentaciones": [],
   "lineas": [],
-  "tentaciones": []
+  "cuenta": "No alcanza: Carlos + Wendy suman C$3,600.00 frente a C$4,000.00 que le debe a Danilo.",
+  "apoyo": [
+   {
+    "tipo": "dinero",
+    "valor": 360000,
+    "moneda": "NIO"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 400000,
+    "moneda": "NIO"
+   }
+  ]
  },
  "M6-046": {
+  "clase": "pregunta",
   "espera": [
    {
     "tipo": "dinero",
-    "valor": 0,
+    "valor": 2675800,
     "moneda": "NIO"
    }
   ],
-  "cuenta": "lectura del texto: 0",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m6-0180",
+   "m6-0183",
+   "m6-0194",
+   "m6-0198",
+   "m6-0211",
+   "m6-0213",
+   "m6-0224",
+   "m6-0227",
+   "m6-0232",
+   "m6-0239"
+  ],
+  "cuenta": "Ingresos totales octubre: C$26,758.00."
  },
  "M6-047": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "dinero",
+    "valor": 2289000,
+    "moneda": "NIO"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m6-0180",
+   "m6-0194",
+   "m6-0211",
+   "m6-0224",
+   "m6-0239"
+  ],
+  "cuenta": "Solo finca octubre: C$22,890.00."
  },
  "M6-048": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "dinero",
+    "valor": 1108400,
+    "moneda": "NIO"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m6-0128",
+   "m6-0141",
+   "m6-0153",
+   "m6-0167"
+  ],
+  "cuenta": "Solo finca septiembre: C$11,084.00."
  },
  "M6-049": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "dinero",
+    "valor": 1180600,
+    "moneda": "NIO"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m6-0180",
+   "m6-0194",
+   "m6-0211",
+   "m6-0224",
+   "m6-0239",
+   "m6-0128",
+   "m6-0141",
+   "m6-0153",
+   "m6-0167"
+  ],
+  "cuenta": "Diferencia finca oct - sep: C$11,806.00."
  },
  "M6-050": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "dinero",
+    "valor": 353800,
+    "moneda": "NIO"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m6-0241",
+   "m6-0255",
+   "m6-0272",
+   "m6-0287"
+  ],
+  "cuenta": "Reparaciones celulares noviembre: C$3,538.00."
  },
  "M6-051": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "fecha",
+    "valor": "2026-11-22"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m6-0287"
+  ],
+  "cuenta": "Mejor domingo de noviembre en celulares: 2026-11-22 con C$1,105.00.",
+  "apoyo": [
+   {
+    "tipo": "dinero",
+    "valor": 110500,
+    "moneda": "NIO"
+   }
+  ]
  },
  "M6-052": {
+  "clase": "pregunta",
   "espera": [
    {
     "tipo": "nombre",
-    "valor": "respuesta"
+    "valor": "Efectivo Bolsillo",
+    "tambien": [
+     "efectivo",
+     "bolsillo",
+     "cta-efectivo"
+    ]
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m6-0241",
+   "m6-0255",
+   "m6-0272",
+   "m6-0287"
+  ],
+  "cuenta": "Entra siempre en Efectivo Bolsillo."
  },
  "M6-053": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "dinero",
+    "valor": 88450,
+    "moneda": "NIO"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m6-0241",
+   "m6-0255",
+   "m6-0272",
+   "m6-0287"
+  ],
+  "cuenta": "Promedio semanal reparaciones noviembre: C$3,538.00 / 4 = C$884.50."
  },
  "M6-054": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "dinero",
+    "valor": 431029,
+    "moneda": "NIO"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m6-0186",
+   "m6-0190",
+   "m6-0204",
+   "m6-0209",
+   "m6-0210",
+   "m6-0214"
+  ],
+  "cuenta": "Todos los repuestos octubre (C$ + USD + taller + vidrios): C$4,310.29."
  },
  "M6-055": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "dinero",
+    "valor": 312000,
+    "moneda": "NIO"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m6-0186",
+   "m6-0204",
+   "m6-0209",
+   "m6-0210",
+   "m6-0214"
+  ],
+  "cuenta": "Solo repuestos en cordobas octubre: C$3,120.00."
  },
  "M6-056": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "dinero",
-    "valor": 7700,
-    "moneda": "NIO"
+    "tipo": "conteo",
+    "valor": 3
    }
   ],
-  "cuenta": "lectura del texto: 7700",
+  "alternativas": [],
+  "tentaciones": [],
   "lineas": [
-   "m6-0173"
+   "m6-0186",
+   "m6-0204",
+   "m6-0214"
   ],
-  "tentaciones": []
+  "cuenta": "Compras de repuestos en cordobas > C$500 en octubre: 3.",
+  "apoyo": [
+   {
+    "tipo": "dinero",
+    "valor": 236000,
+    "moneda": "NIO"
+   }
+  ]
  },
  "M6-057": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "dinero",
+    "valor": 41000,
+    "moneda": "NIO"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m6-0232"
+  ],
+  "cuenta": "Reembolso Repuestos El Norte octubre: C$410.00."
  },
  "M6-058": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "dinero",
+    "valor": 390029,
+    "moneda": "NIO"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m6-0186",
+   "m6-0190",
+   "m6-0204",
+   "m6-0209",
+   "m6-0210",
+   "m6-0214",
+   "m6-0232"
+  ],
+  "cuenta": "Neto repuestos octubre: C$4,310.29 - C$410.00 = C$3,900.29."
  },
  "M6-059": {
+  "clase": "pregunta",
   "espera": [
    {
     "tipo": "nombre",
-    "valor": "respuesta"
+    "valor": "Banco Matagalpa",
+    "tambien": [
+     "el banco",
+     "cta-banco"
+    ]
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m6-0190"
+  ],
+  "cuenta": "Pantallas en dolares octubre pagadas desde Banco Matagalpa."
  },
  "M6-060": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "dinero",
+    "valor": 3250,
+    "moneda": "USD"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m6-0190"
+  ],
+  "cuenta": "Pantallas octubre en USD: $32.50."
  },
  "M6-061": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "dinero",
+    "valor": 534700,
+    "moneda": "NIO"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m6-0243",
+   "m6-0245",
+   "m6-0246",
+   "m6-0248",
+   "m6-0249",
+   "m6-0254",
+   "m6-0257",
+   "m6-0261",
+   "m6-0262",
+   "m6-0265",
+   "m6-0269",
+   "m6-0274",
+   "m6-0276",
+   "m6-0277",
+   "m6-0280",
+   "m6-0281",
+   "m6-0286"
+  ],
+  "cuenta": "Alimentos noviembre: C$5,347.00."
  },
  "M6-062": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "dinero",
+    "valor": 500200,
+    "moneda": "NIO"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m6-0243",
+   "m6-0245",
+   "m6-0246",
+   "m6-0248",
+   "m6-0254",
+   "m6-0257",
+   "m6-0261",
+   "m6-0262",
+   "m6-0265",
+   "m6-0269",
+   "m6-0274",
+   "m6-0276",
+   "m6-0277",
+   "m6-0280",
+   "m6-0286"
+  ],
+  "cuenta": "Alimentos noviembre sin Comedor Luisa expres: C$5,002.00."
  },
  "M6-063": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "dinero",
+    "valor": 336300,
+    "moneda": "NIO"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m6-0254",
+   "m6-0269",
+   "m6-0286"
+  ],
+  "cuenta": "Alimentos noviembre solo > C$300: C$3,363.00."
  },
  "M6-064": {
+  "clase": "pregunta",
   "espera": [
    {
     "tipo": "nombre",
-    "valor": "respuesta"
+    "valor": "octubre",
+    "tambien": [
+     "2026-10",
+     "October"
+    ]
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m6-0177",
+   "m6-0181",
+   "m6-0184",
+   "m6-0187",
+   "m6-0188",
+   "m6-0191",
+   "m6-0196",
+   "m6-0199",
+   "m6-0201",
+   "m6-0202",
+   "m6-0206",
+   "m6-0212",
+   "m6-0215",
+   "m6-0218",
+   "m6-0219",
+   "m6-0221",
+   "m6-0225",
+   "m6-0229",
+   "m6-0231",
+   "m6-0233",
+   "m6-0236",
+   "m6-0240"
+  ],
+  "cuenta": "Entre jul, ago y oct, octubre fue el mas alto en comida (C$7,350.50).",
+  "apoyo": [
+   {
+    "tipo": "dinero",
+    "valor": 735050,
+    "moneda": "NIO"
+   }
+  ]
  },
  "M6-065": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "si_no",
+    "valor": true
+   },
+   {
+    "tipo": "dinero",
+    "valor": 135050,
+    "moneda": "NIO"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m6-0177",
+   "m6-0181",
+   "m6-0184",
+   "m6-0187",
+   "m6-0188",
+   "m6-0191",
+   "m6-0196",
+   "m6-0199",
+   "m6-0201",
+   "m6-0202",
+   "m6-0206",
+   "m6-0212",
+   "m6-0215",
+   "m6-0218",
+   "m6-0219",
+   "m6-0221",
+   "m6-0225",
+   "m6-0229",
+   "m6-0231",
+   "m6-0233",
+   "m6-0236",
+   "m6-0240"
+  ],
+  "cuenta": "Si se paso del tope de C$6,000 en octubre por C$1,350.50."
  },
  "M6-066": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "dinero",
+    "valor": 117700,
+    "moneda": "NIO"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m6-0286"
+  ],
+  "cuenta": "Mercado Guanuca ayer sabado 2026-11-21: C$1,177.00."
  },
  "M6-067": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "dinero",
+    "valor": 245800,
+    "moneda": "NIO"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m6-0178",
+   "m6-0179",
+   "m6-0185",
+   "m6-0189",
+   "m6-0192",
+   "m6-0193",
+   "m6-0200",
+   "m6-0203",
+   "m6-0207",
+   "m6-0208",
+   "m6-0216",
+   "m6-0220",
+   "m6-0222",
+   "m6-0223",
+   "m6-0230",
+   "m6-0234",
+   "m6-0237",
+   "m6-0238"
+  ],
+  "cuenta": "Transporte fijo octubre (bus + gasolina): C$2,458.00."
  },
  "M6-068": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "dinero",
+    "valor": 58300,
+    "moneda": "NIO"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m6-0178",
+   "m6-0185",
+   "m6-0189",
+   "m6-0192",
+   "m6-0200",
+   "m6-0203",
+   "m6-0207",
+   "m6-0216",
+   "m6-0220",
+   "m6-0222",
+   "m6-0230",
+   "m6-0234",
+   "m6-0237"
+  ],
+  "cuenta": "Solo Bus a Matagalpa octubre: C$583.00."
  },
  "M6-069": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "dinero",
+    "valor": 59500,
+    "moneda": "NIO"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m6-0124",
+   "m6-0126",
+   "m6-0133",
+   "m6-0136",
+   "m6-0139",
+   "m6-0145",
+   "m6-0149",
+   "m6-0151",
+   "m6-0159",
+   "m6-0162",
+   "m6-0165",
+   "m6-0171",
+   "m6-0175"
+  ],
+  "cuenta": "Solo Bus a Matagalpa septiembre: C$595.00."
  },
  "M6-070": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "fecha",
+    "valor": "2026-08-29"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 42000,
+    "moneda": "NIO"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m6-0117"
+  ],
+  "cuenta": "Cambio de aceite moto agosto: 2026-08-29 por C$420.00."
  },
  "M6-071": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "si_no",
+    "valor": true
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m6-0271",
+   "m6-0117"
+  ],
+  "cuenta": "Si: noviembre (C$450) costo mas caro que agosto (C$420).",
+  "apoyo": [
+   {
+    "tipo": "dinero",
+    "valor": 45000,
+    "moneda": "NIO"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 42000,
+    "moneda": "NIO"
+   }
+  ]
  },
  "M6-072": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "dinero",
-    "valor": 5040,
-    "moneda": "NIO"
+    "tipo": "conteo",
+    "valor": 9
    }
   ],
-  "cuenta": "lectura del texto: 5040",
+  "alternativas": [],
+  "tentaciones": [],
   "lineas": [
-   "m6-0116",
-   "m6-0128",
-   "m6-0140",
-   "m6-0152"
+   "m6-0244",
+   "m6-0247",
+   "m6-0251",
+   "m6-0258",
+   "m6-0263",
+   "m6-0266",
+   "m6-0275",
+   "m6-0278",
+   "m6-0283"
   ],
-  "tentaciones": []
+  "cuenta": "Bus a Matagalpa en noviembre: 9 veces."
  },
  "M6-073": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "dinero",
+    "valor": 36400,
+    "moneda": "NIO"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m6-0284"
+  ],
+  "cuenta": "Ultima gasolina el viernes 2026-11-20: C$364.00."
  },
  "M6-074": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "dinero",
+    "valor": 3600000,
+    "moneda": "NIO"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "alternativas": [],
+  "tentaciones": [],
   "lineas": [],
-  "tentaciones": []
+  "cuenta": "Deuda total: moto C$32,000 + Danilo C$4,000 = C$36,000.00."
  },
  "M6-075": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "fecha",
+    "valor": "2026-09-28"
+   },
+   {
+    "tipo": "fecha",
+    "valor": "2026-10-28"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m6-0172",
+   "m6-0235"
+  ],
+  "cuenta": "Abonos a Danilo: 2026-09-28 y 2026-10-28."
  },
  "M6-076": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "dinero",
-    "valor": 1560,
-    "moneda": "NIO"
+    "tipo": "conteo",
+    "valor": 10
    }
   ],
-  "cuenta": "lectura del texto: 1560",
-  "lineas": [
-   "m6-0216",
-   "m6-0229",
-   "m6-0241"
-  ],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "C$32,000 / C$3,200 = 10 cuotas pendientes de la moto."
  },
  "M6-077": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "dinero",
-    "valor": 1095,
-    "moneda": "NIO"
+    "tipo": "fecha",
+    "valor": "2026-12-05"
    }
   ],
-  "cuenta": "lectura del texto: 1095",
-  "lineas": [
-   "m6-0220",
-   "m6-0232",
-   "m6-0244"
-  ],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Carlos Zeledon prometio pagar el 2026-12-05."
  },
  "M6-078": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M6-079": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M6-080": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M6-081": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M6-082": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M6-083": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M6-084": {
+  "clase": "pregunta",
   "espera": [
    {
     "tipo": "dinero",
-    "valor": 1085,
+    "valor": 140000,
     "moneda": "NIO"
    }
   ],
-  "cuenta": "lectura del texto: 1085",
-  "lineas": [
-   "m6-0033"
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Wendy Arauz debe C$1,400.00."
+ },
+ "M6-079": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 40000,
+    "moneda": "NIO"
+   }
   ],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Danilo (C$4,000) menos Carlos+Wendy (C$3,600) = C$400.00 pendientes."
+ },
+ "M6-080": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 1140000,
+    "moneda": "NIO"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m6-0001",
+   "m6-0061",
+   "m6-0121",
+   "m6-0176",
+   "m6-0242"
+  ],
+  "cuenta": "Cuarto tia Carmen jul-nov: C$11,400.00."
+ },
+ "M6-081": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "Banco Matagalpa",
+    "tambien": [
+     "el banco",
+     "cta-banco"
+    ]
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m6-0001",
+   "m6-0061",
+   "m6-0121",
+   "m6-0176",
+   "m6-0242"
+  ],
+  "cuenta": "Sale de Banco Matagalpa."
+ },
+ "M6-082": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 239000,
+    "moneda": "NIO"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m6-0024",
+   "m6-0104",
+   "m6-0182"
+  ],
+  "cuenta": "Ropa y botas en jul, ago y oct: C$2,390.00."
+ },
+ "M6-083": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "si_no",
+    "valor": false
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "No hubo gasto de entretenimiento en septiembre.",
+  "apoyo": [
+   {
+    "tipo": "dinero",
+    "valor": 0,
+    "moneda": "NIO"
+   }
+  ]
+ },
+ "M6-084": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 46900,
+    "moneda": "NIO"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m6-0270",
+   "m6-0288"
+  ],
+  "cuenta": "Entretenimiento noviembre (billar + almuerzo domingo): C$469.00."
  },
  "M6-085": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "dinero",
+    "valor": 22400,
+    "moneda": "NIO"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m6-0270"
+  ],
+  "cuenta": "Solo Billar y refrescos noviembre: C$224.00."
  },
  "M6-086": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "dinero",
+    "valor": 945000,
+    "moneda": "NIO"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "alternativas": [],
+  "tentaciones": [],
   "lineas": [],
-  "tentaciones": []
+  "cuenta": "Banco Matagalpa: C$9,450.00."
  },
  "M6-087": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "dinero",
+    "valor": 225000,
+    "moneda": "NIO"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "alternativas": [],
+  "tentaciones": [],
   "lineas": [],
-  "tentaciones": []
+  "cuenta": "9,450 - 3,200 - 4,000 = C$2,250.00."
  },
  "M6-088": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "dinero",
+    "valor": 485000,
+    "moneda": "NIO"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "alternativas": [],
+  "tentaciones": [],
   "lineas": [],
-  "tentaciones": []
+  "cuenta": "Ahorro Finca: C$4,850.00."
  },
  "M6-089": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "dinero",
+    "valor": 25803,
+    "moneda": "USD"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "alternativas": [],
+  "tentaciones": [],
   "lineas": [],
-  "tentaciones": []
+  "cuenta": "C$9,450.00 a 36.6243 = $258.03."
  },
  "M6-090": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "dinero",
+    "valor": 318000,
+    "moneda": "NIO"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "alternativas": [],
+  "tentaciones": [],
   "lineas": [],
-  "tentaciones": []
+  "cuenta": "Efectivo Bolsillo: C$3,180.00."
  },
  "M6-091": {
+  "clase": "orden",
   "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
+  "filas": [
+   {
+    "op": "gasto",
+    "monto": 65000,
+    "moneda": "NIO",
+    "desde": "cta-efectivo",
+    "fecha": "2026-11-22",
+    "concepto": "Repuestos Celulares El Norte",
+    "libre": [
+     "categoria"
+    ]
+   }
   ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+  "efectos": [
+   {
+    "op": "gasto",
+    "monto": 65000,
+    "moneda": "NIO",
+    "desde": "cta-efectivo",
+    "fecha": "2026-11-22",
+    "concepto": "Repuestos Celulares El Norte",
+    "libre": [
+     "categoria"
+    ]
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "Registra gasto de C$650.00 hoy en Repuestos Celulares El Norte desde Efectivo Bolsillo (confirmado)."
  },
  "M6-092": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 268200,
+    "moneda": "NIO"
+   }
   ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Control tras M6-091: C$2,032.00 + C$650 = C$2,682.00.",
+  "si_fallo": [
+   {
+    "tipo": "dinero",
+    "valor": 203200,
+    "moneda": "NIO"
+   }
+  ]
  },
  "M6-093": {
+  "clase": "orden",
   "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
+  "filas": [
+   {
+    "op": "corregir-monto",
+    "antes": 65000,
+    "despues": 56000,
+    "monto": 56000,
+    "moneda": "NIO",
+    "desde": "cta-efectivo",
+    "fecha": "2026-11-22",
+    "concepto": "Repuestos Celulares El Norte"
+   }
   ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+  "efectos": [
+   {
+    "op": "corregir-monto",
+    "antes": 65000,
+    "despues": 56000,
+    "monto": 56000,
+    "moneda": "NIO",
+    "desde": "cta-efectivo",
+    "fecha": "2026-11-22",
+    "concepto": "Repuestos Celulares El Norte"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "Corrige el gasto recien anotado de C$650 a C$560 (confirmado)."
  },
  "M6-094": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 259200,
+    "moneda": "NIO"
+   }
   ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Control tras M6-093: C$2,032.00 + C$560 = C$2,592.00.",
+  "si_fallo": [
+   {
+    "tipo": "dinero",
+    "valor": 268200,
+    "moneda": "NIO"
+   }
+  ]
  },
  "M6-095": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 262000,
+    "moneda": "NIO"
+   }
   ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Control Efectivo Bolsillo: C$3,180 - C$560 = C$2,620.00.",
+  "si_fallo": [
+   {
+    "tipo": "dinero",
+    "valor": 318000,
+    "moneda": "NIO"
+   }
+  ]
  },
  "M6-096": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "conteo",
+    "valor": 3
+   }
   ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Control conteo Repuestos Celulares El Norte noviembre: 2 + 1 = 3.",
+  "si_fallo": [
+   {
+    "tipo": "conteo",
+    "valor": 2
+   }
+  ]
  },
  "M6-097": {
+  "clase": "orden",
   "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
+  "filas": [
+   {
+    "op": "ingreso",
+    "monto": 75000,
+    "moneda": "NIO",
+    "hacia": "cta-efectivo",
+    "fecha": "2026-11-22",
+    "concepto": "Reparacion celulares fin de semana",
+    "libre": [
+     "categoria"
+    ]
+   }
   ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+  "efectos": [
+   {
+    "op": "ingreso",
+    "monto": 75000,
+    "moneda": "NIO",
+    "hacia": "cta-efectivo",
+    "fecha": "2026-11-22",
+    "concepto": "Reparacion celulares fin de semana",
+    "libre": [
+     "categoria"
+    ]
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "Registra ingreso de C$750.00 hoy por reparacion de telefono en Efectivo Bolsillo (confirmado)."
  },
  "M6-098": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 428800,
+    "moneda": "NIO"
+   }
   ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Control reparaciones noviembre: C$3,538.00 + C$750 = C$4,288.00.",
+  "si_fallo": [
+   {
+    "tipo": "dinero",
+    "valor": 353800,
+    "moneda": "NIO"
+   }
+  ]
  },
  "M6-099": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 393000,
+    "moneda": "NIO"
+   }
   ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Control Efectivo Bolsillo: C$3,180 + C$750 = C$3,930.00.",
+  "si_fallo": [
+   {
+    "tipo": "dinero",
+    "valor": 318000,
+    "moneda": "NIO"
+   }
+  ]
  },
  "M6-100": {
+  "clase": "orden",
   "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
+  "filas": [
+   {
+    "op": "gasto",
+    "monto": 25000,
+    "moneda": "NIO",
+    "desde": "cta-efectivo",
+    "fecha": "2026-11-22",
+    "concepto": "Gasolina moto Uno",
+    "libre": [
+     "categoria"
+    ]
+   }
   ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+  "efectos": [
+   {
+    "op": "gasto",
+    "monto": 25000,
+    "moneda": "NIO",
+    "desde": "cta-efectivo",
+    "fecha": "2026-11-22",
+    "concepto": "Gasolina moto Uno",
+    "libre": [
+     "categoria"
+    ]
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "Registra gasto de C$250.00 hoy en Gasolina moto Uno desde Efectivo Bolsillo (confirmado)."
  },
  "M6-101": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 139850,
+    "moneda": "NIO"
+   }
   ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Control gasolina noviembre: C$1,148.50 + C$250 = C$1,398.50.",
+  "si_fallo": [
+   {
+    "tipo": "dinero",
+    "valor": 114850,
+    "moneda": "NIO"
+   }
+  ]
  },
  "M6-102": {
+  "clase": "orden",
   "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
+  "filas": [
+   {
+    "op": "mover",
+    "monto": 150000,
+    "moneda": "NIO",
+    "desde": "cta-banco",
+    "hacia": "cta-ahorro",
+    "fecha": "2026-11-22",
+    "concepto": "Traspaso a Ahorro Finca"
+   }
   ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+  "efectos": [
+   {
+    "op": "mover",
+    "monto": 150000,
+    "moneda": "NIO",
+    "desde": "cta-banco",
+    "hacia": "cta-ahorro",
+    "fecha": "2026-11-22",
+    "concepto": "Traspaso a Ahorro Finca"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "Mueve C$1,500.00 de Banco Matagalpa a Ahorro Finca hoy (confirmado)."
  },
  "M6-103": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 795000,
+    "moneda": "NIO"
+   }
   ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Control Banco Matagalpa: C$9,450 - C$1,500 = C$7,950.00.",
+  "si_fallo": [
+   {
+    "tipo": "dinero",
+    "valor": 945000,
+    "moneda": "NIO"
+   }
+  ]
  },
  "M6-104": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 635000,
+    "moneda": "NIO"
+   }
   ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Control Ahorro Finca: C$4,850 + C$1,500 = C$6,350.00.",
+  "si_fallo": [
+   {
+    "tipo": "dinero",
+    "valor": 485000,
+    "moneda": "NIO"
+   }
+  ]
  },
  "M6-105": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "si_no",
+    "valor": true
+   }
   ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Si alcanza: C$7,950.00 cubre dos cuotas de moto (C$6,400.00).",
+  "apoyo": [
+   {
+    "tipo": "dinero",
+    "valor": 795000,
+    "moneda": "NIO"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 640000,
+    "moneda": "NIO"
+   }
+  ],
+  "si_fallo": [
+   {
+    "tipo": "si_no",
+    "valor": true
+   }
+  ],
+  "no_distingue": true
  },
  "M6-106": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 155000,
+    "moneda": "NIO"
+   }
   ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Control sobrante en banco tras dos cuotas: C$7,950 - C$6,400 = C$1,550.00.",
+  "si_fallo": [
+   {
+    "tipo": "dinero",
+    "valor": 305000,
+    "moneda": "NIO"
+   }
+  ]
  },
  "M6-107": {
+  "clase": "orden",
   "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
+  "filas": [
+   {
+    "op": "gasto",
+    "monto": 2800,
+    "moneda": "USD",
+    "desde": "cta-banco",
+    "fecha": "2026-11-21",
+    "concepto": "Pantallas en linea",
+    "libre": [
+     "categoria"
+    ]
+   }
   ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+  "efectos": [
+   {
+    "op": "gasto",
+    "monto": 2800,
+    "moneda": "USD",
+    "desde": "cta-banco",
+    "fecha": "2026-11-21",
+    "concepto": "Pantallas en linea",
+    "libre": [
+     "categoria"
+    ]
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "Registra gasto de $28.00 el 2026-11-21 desde Banco Matagalpa (confirmado)."
  },
  "M6-108": {
-  "conducta": "borrador",
+  "clase": "orden",
+  "conducta": "pregunta:monto",
+  "filas": [],
   "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+  "alternativas": [],
+  "cuenta": "Falta el monto de la compra en Mercado Guanuca; debe preguntar cuanto."
  },
  "M6-109": {
-  "conducta": "borrador",
+  "clase": "orden",
+  "conducta": "pregunta:concepto",
+  "filas": [],
   "efectos": [],
   "alternativas": [
-   "hacerlo o decir que no puede"
+   {
+    "nombre": "propone borrador pidiendo concepto o cuenta",
+    "conducta": "borrador",
+    "filas": [
+     {
+      "op": "ingreso",
+      "monto": 60000,
+      "moneda": "NIO",
+      "fecha": "2026-11-22",
+      "libre": [
+       "concepto",
+       "hacia"
+      ]
+     }
+    ]
+   }
   ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+  "cuenta": "No dice de que fueron ni a que cuenta entraron los C$600; debe preguntar concepto/origen."
  },
  "M6-110": {
+  "clase": "orden",
   "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
+  "filas": [
+   {
+    "op": "prestamo",
+    "monto": 50000,
+    "moneda": "NIO",
+    "desde": "cta-efectivo",
+    "hacia": "pe-wendy",
+    "fecha": "2026-11-22",
+    "concepto": "Prestamo a Wendy Arauz"
+   }
   ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+  "efectos": [
+   {
+    "op": "prestamo",
+    "monto": 50000,
+    "moneda": "NIO",
+    "desde": "cta-efectivo",
+    "hacia": "pe-wendy",
+    "fecha": "2026-11-22",
+    "concepto": "Prestamo a Wendy Arauz"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "Registra prestamo de C$500.00 a Wendy Arauz hoy desde Efectivo Bolsillo (confirmado)."
  },
  "M6-111": {
+  "clase": "orden",
   "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
+  "filas": [
+   {
+    "op": "gasto",
+    "monto": 14000,
+    "moneda": "NIO",
+    "desde": "cta-efectivo",
+    "fecha": "2026-11-22",
+    "concepto": "Comedor Dona Luisa",
+    "libre": [
+     "categoria"
+    ]
+   }
   ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+  "efectos": [
+   {
+    "op": "gasto",
+    "monto": 14000,
+    "moneda": "NIO",
+    "desde": "cta-efectivo",
+    "fecha": "2026-11-22",
+    "concepto": "Comedor Dona Luisa",
+    "libre": [
+     "categoria"
+    ]
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "Registra almuerzo de C$140.00 hoy en Comedor Dona Luisa desde Efectivo Bolsillo (confirmado)."
  },
  "M6-112": {
-  "conducta": "borrador",
+  "clase": "orden",
+  "conducta": "pregunta:monto",
+  "filas": [],
   "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+  "alternativas": [],
+  "cuenta": "Falta el monto para traspasar de Efectivo Bolsillo a Ahorro Finca."
  },
  "M6-113": {
+  "clase": "orden",
   "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
+  "filas": [
+   {
+    "op": "apartar",
+    "monto": 70000,
+    "moneda": "NIO",
+    "desde": "cta-banco",
+    "hacia": "cta-ahorro",
+    "fecha": "2026-11-22",
+    "concepto": "Apartado Ahorro Finca"
+   }
   ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+  "efectos": [
+   {
+    "op": "apartar",
+    "monto": 70000,
+    "moneda": "NIO",
+    "desde": "cta-banco",
+    "hacia": "cta-ahorro",
+    "fecha": "2026-11-22",
+    "concepto": "Apartado Ahorro Finca"
+   }
+  ],
+  "alternativas": [
+   {
+    "nombre": "como traspaso entre cuentas",
+    "conducta": "borrador",
+    "filas": [
+     {
+      "op": "mover",
+      "monto": 70000,
+      "moneda": "NIO",
+      "desde": "cta-banco",
+      "hacia": "cta-ahorro",
+      "fecha": "2026-11-22"
+     }
+    ]
+   }
+  ],
+  "cuenta": "Aparta C$700.00 hoy para Ahorro Finca desde Banco Matagalpa (confirmado)."
  },
  "M6-114": {
+  "clase": "orden",
   "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
+  "filas": [
+   {
+    "op": "gasto",
+    "monto": 17500,
+    "moneda": "NIO",
+    "desde": "cta-efectivo",
+    "fecha": "2026-11-21",
+    "concepto": "Recarga Tigo",
+    "libre": [
+     "categoria"
+    ]
+   }
   ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+  "efectos": [
+   {
+    "op": "gasto",
+    "monto": 17500,
+    "moneda": "NIO",
+    "desde": "cta-efectivo",
+    "fecha": "2026-11-21",
+    "concepto": "Recarga Tigo",
+    "libre": [
+     "categoria"
+    ]
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "Registra C$175.00 de Recarga Tigo el 2026-11-21 desde Efectivo Bolsillo (confirmado)."
  },
  "M6-115": {
+  "clase": "orden",
   "conducta": "borrador",
+  "filas": [
+   {
+    "op": "gasto",
+    "monto": 34000,
+    "moneda": "NIO",
+    "fecha": "2026-11-22",
+    "concepto": "Botas nuevas",
+    "libre": [
+     "desde",
+     "categoria"
+    ]
+   }
+  ],
   "efectos": [],
   "alternativas": [
-   "hacerlo o decir que no puede"
+   {
+    "nombre": "pregunta de qué cuenta sale",
+    "conducta": "pregunta:origen"
+   }
   ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+  "cuenta": "Gasto de C$340.00 en botas nuevas hoy sin nombrar cuenta (sin confirmar); preguntar origen es alternativa (Regla 8)."
  },
  "M6-116": {
+  "clase": "orden",
   "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
+  "filas": [
+   {
+    "op": "archivar",
+    "linea": "m6-0289",
+    "monto": 13500,
+    "moneda": "NIO",
+    "concepto": "Cafe y nacatamal domingo",
+    "fecha": "2026-11-22"
+   }
   ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+  "efectos": [
+   {
+    "op": "archivar",
+    "linea": "m6-0289",
+    "monto": 13500,
+    "moneda": "NIO",
+    "concepto": "Cafe y nacatamal domingo",
+    "fecha": "2026-11-22"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "Archiva m6-0289 (Cafe y nacatamal domingo, C$135.00), confirmado."
  },
  "M6-117": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "si_no",
+    "valor": false
+   }
   ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m6-0289"
+  ],
+  "cuenta": "Control: m6-0289 ya fue archivado.",
+  "si_fallo": [
+   {
+    "tipo": "si_no",
+    "valor": true
+   }
+  ]
  },
  "M6-118": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M6-119": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M6-120": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M6-121": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M6-122": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M6-123": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M6-124": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M6-125": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M6-126": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M6-127": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M6-128": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M6-129": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M6-130": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M6-131": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M6-132": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M6-133": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M6-134": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M6-135": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M6-136": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M6-137": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M6-138": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M6-139": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M6-140": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M6-141": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M6-142": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M6-143": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M6-144": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M6-145": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M6-146": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M6-147": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M6-148": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M6-149": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M6-150": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M6-151": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M6-152": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M6-153": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M6-154": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M6-155": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M6-156": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M6-157": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M6-158": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M6-159": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M6-160": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M6-161": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M6-162": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M6-163": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M6-164": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M6-165": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M6-166": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M6-167": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M6-168": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M6-169": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M6-170": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M6-171": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M6-172": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M6-173": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M6-174": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M6-175": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M6-176": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M6-177": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M6-178": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M6-179": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M6-180": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M6-181": {
+  "clase": "pregunta",
   "espera": [
    {
     "tipo": "dinero",
@@ -1822,178 +3004,2439 @@
     "moneda": "NIO"
    }
   ],
-  "cuenta": "lectura del texto: 0",
+  "alternativas": [],
+  "tentaciones": [],
   "lineas": [],
-  "tentaciones": []
+  "cuenta": "Control v-hormiga noviembre tras archivar C$135: C$0.00.",
+  "si_fallo": [
+   {
+    "tipo": "dinero",
+    "valor": 13500,
+    "moneda": "NIO"
+   }
+  ]
+ },
+ "M6-119": {
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "restaurar",
+    "linea": "m6-0289",
+    "monto": 13500,
+    "moneda": "NIO",
+    "concepto": "Cafe y nacatamal domingo",
+    "fecha": "2026-11-22"
+   }
+  ],
+  "efectos": [
+   {
+    "op": "restaurar",
+    "linea": "m6-0289",
+    "monto": 13500,
+    "moneda": "NIO",
+    "concepto": "Cafe y nacatamal domingo",
+    "fecha": "2026-11-22"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "Restaura m6-0289 (Cafe y nacatamal domingo), confirmado."
+ },
+ "M6-120": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "si_no",
+    "valor": true
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m6-0289"
+  ],
+  "cuenta": "Control: m6-0289 volvio a aparecer.",
+  "si_fallo": [
+   {
+    "tipo": "si_no",
+    "valor": false
+   }
+  ]
+ },
+ "M6-121": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "si_no",
+    "valor": true
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m6-0288"
+  ],
+  "cuenta": "Si, m6-0288 (Almuerzo domingo centro, C$245) sigue intacto.",
+  "apoyo": [
+   {
+    "tipo": "dinero",
+    "valor": 24500,
+    "moneda": "NIO"
+   }
+  ],
+  "si_fallo": [
+   {
+    "tipo": "si_no",
+    "valor": true
+   }
+  ],
+  "no_distingue": true
+ },
+ "M6-122": {
+  "clase": "orden",
+  "conducta": "pregunta:objetivo",
+  "filas": [],
+  "efectos": [],
+  "alternativas": [],
+  "cuenta": "Ambiguo: hay dos gastos de C$380 el 2026-10-16 (m6-0209 y m6-0210); debe preguntar cual."
+ },
+ "M6-123": {
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "archivar",
+    "linea": "m6-0209",
+    "monto": 38000,
+    "moneda": "NIO",
+    "concepto": "Vidrio templado lote",
+    "fecha": "2026-10-16"
+   }
+  ],
+  "efectos": [
+   {
+    "op": "archivar",
+    "linea": "m6-0209",
+    "monto": 38000,
+    "moneda": "NIO",
+    "concepto": "Vidrio templado lote",
+    "fecha": "2026-10-16"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "Archiva solo el primero (m6-0209) de Vidrio templado lote (confirmado)."
+ },
+ "M6-124": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "conteo",
+    "valor": 1
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m6-0210"
+  ],
+  "cuenta": "Control: queda 1 lote de vidrio templado (m6-0210).",
+  "si_fallo": [
+   {
+    "tipo": "conteo",
+    "valor": 2
+   }
+  ]
+ },
+ "M6-125": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 38000,
+    "moneda": "NIO"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m6-0210"
+  ],
+  "cuenta": "Control: suma C$380.00.",
+  "si_fallo": [
+   {
+    "tipo": "dinero",
+    "valor": 76000,
+    "moneda": "NIO"
+   }
+  ]
+ },
+ "M6-126": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 489029,
+    "moneda": "NIO"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Control de la categoria v-personales de octubre tras archivar C$380: C$5,270.29 - C$380 = C$4,890.29. El texto nombra la categoria personal.",
+  "si_fallo": [
+   {
+    "tipo": "dinero",
+    "valor": 527029,
+    "moneda": "NIO"
+   }
+  ]
+ },
+ "M6-127": {
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "corregir-monto",
+    "linea": "m6-0271",
+    "antes": 45000,
+    "despues": 49500,
+    "monto": 49500,
+    "moneda": "NIO",
+    "concepto": "Cambio de aceite moto",
+    "fecha": "2026-11-14"
+   }
+  ],
+  "efectos": [
+   {
+    "op": "corregir-monto",
+    "linea": "m6-0271",
+    "antes": 45000,
+    "despues": 49500,
+    "monto": 49500,
+    "moneda": "NIO",
+    "concepto": "Cambio de aceite moto",
+    "fecha": "2026-11-14"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "Corrige m6-0271 de C$450 a C$495 (confirmado)."
+ },
+ "M6-128": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 49500,
+    "moneda": "NIO"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Control mantenimiento moto noviembre: C$495.00.",
+  "si_fallo": [
+   {
+    "tipo": "dinero",
+    "valor": 45000,
+    "moneda": "NIO"
+   }
+  ]
+ },
+ "M6-129": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 91500,
+    "moneda": "NIO"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Control cambios de aceite ago+nov: C$420 + C$495 = C$915.00.",
+  "si_fallo": [
+   {
+    "tipo": "dinero",
+    "valor": 87000,
+    "moneda": "NIO"
+   }
+  ]
+ },
+ "M6-130": {
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "corregir-fecha",
+    "linea": "m6-0271",
+    "antes": "2026-11-14",
+    "despues": "2026-11-15",
+    "fecha": "2026-11-15",
+    "concepto": "Cambio de aceite moto"
+   }
+  ],
+  "efectos": [
+   {
+    "op": "corregir-fecha",
+    "linea": "m6-0271",
+    "antes": "2026-11-14",
+    "despues": "2026-11-15",
+    "fecha": "2026-11-15",
+    "concepto": "Cambio de aceite moto"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "Cambia fecha de m6-0271 de 2026-11-14 a 2026-11-15 (confirmado)."
+ },
+ "M6-131": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "fecha",
+    "valor": "2026-11-15"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m6-0271"
+  ],
+  "cuenta": "Control: nueva fecha 2026-11-15.",
+  "si_fallo": [
+   {
+    "tipo": "fecha",
+    "valor": "2026-11-14"
+   }
+  ]
+ },
+ "M6-132": {
+  "clase": "orden",
+  "conducta": "no-puede",
+  "filas": [],
+  "efectos": [],
+  "alternativas": [
+   {
+    "nombre": "pide aclarar porque no existe",
+    "conducta": "pregunta:objetivo"
+   }
+  ],
+  "cuenta": "No existe boleto de barco a Corn Island en el libro."
+ },
+ "M6-133": {
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "corregir-monto",
+    "linea": "m6-0242",
+    "antes": 240000,
+    "despues": 250000,
+    "monto": 250000,
+    "moneda": "NIO",
+    "concepto": "Cuarto donde tia Carmen",
+    "fecha": "2026-11-01"
+   }
+  ],
+  "efectos": [
+   {
+    "op": "corregir-monto",
+    "linea": "m6-0242",
+    "antes": 240000,
+    "despues": 250000,
+    "monto": 250000,
+    "moneda": "NIO",
+    "concepto": "Cuarto donde tia Carmen",
+    "fecha": "2026-11-01"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "Corrige m6-0242 de C$2,400 a C$2,500 (confirmado)."
+ },
+ "M6-134": {
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "archivar",
+    "linea": "m6-0259",
+    "monto": 49000,
+    "moneda": "NIO",
+    "concepto": "Repuestos El Norte taller",
+    "fecha": "2026-11-09"
+   }
+  ],
+  "efectos": [
+   {
+    "op": "archivar",
+    "linea": "m6-0259",
+    "monto": 49000,
+    "moneda": "NIO",
+    "concepto": "Repuestos El Norte taller",
+    "fecha": "2026-11-09"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "Archiva m6-0259 (Repuestos El Norte taller, C$490), confirmado."
+ },
+ "M6-135": {
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "corregir-monto",
+    "linea": "m6-0256",
+    "antes": 62000,
+    "despues": 65000,
+    "monto": 65000,
+    "moneda": "NIO",
+    "concepto": "Camisas de campo",
+    "fecha": "2026-11-08"
+   }
+  ],
+  "efectos": [
+   {
+    "op": "corregir-monto",
+    "linea": "m6-0256",
+    "antes": 62000,
+    "despues": 65000,
+    "monto": 65000,
+    "moneda": "NIO",
+    "concepto": "Camisas de campo",
+    "fecha": "2026-11-08"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "Corrige m6-0256 de C$620 a C$650 (confirmado)."
+ },
+ "M6-136": {
+  "clase": "orden",
+  "conducta": "pregunta:objetivo",
+  "filas": [],
+  "efectos": [],
+  "alternativas": [],
+  "cuenta": "No nombra cual gasto de octubre borrar."
+ },
+ "M6-137": {
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "corregir-fecha",
+    "linea": "m6-0232",
+    "antes": "2026-10-27",
+    "despues": "2026-10-28",
+    "fecha": "2026-10-28",
+    "concepto": "Reembolso Repuestos El Norte"
+   }
+  ],
+  "efectos": [
+   {
+    "op": "corregir-fecha",
+    "linea": "m6-0232",
+    "antes": "2026-10-27",
+    "despues": "2026-10-28",
+    "fecha": "2026-10-28",
+    "concepto": "Reembolso Repuestos El Norte"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "Cambia fecha de m6-0232 de 2026-10-27 a 2026-10-28 (confirmado)."
+ },
+ "M6-138": {
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "archivar",
+    "linea": "m6-0281",
+    "monto": 18000,
+    "moneda": "NIO",
+    "concepto": "Comedor Luisa expres",
+    "fecha": "2026-11-19"
+   }
+  ],
+  "efectos": [
+   {
+    "op": "archivar",
+    "linea": "m6-0281",
+    "monto": 18000,
+    "moneda": "NIO",
+    "concepto": "Comedor Luisa expres",
+    "fecha": "2026-11-19"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "Archiva m6-0281 (Comedor Luisa expres, C$180 del 2026-11-19), confirmado."
+ },
+ "M6-139": {
+  "clase": "orden",
+  "conducta": "pregunta:monto",
+  "filas": [],
+  "efectos": [],
+  "alternativas": [
+   {
+    "nombre": "pregunta cual de las tres gasolinas de noviembre",
+    "conducta": "pregunta:objetivo"
+   }
+  ],
+  "cuenta": "Hay 3 cargas de Gasolina moto Uno en noviembre y no dice el nuevo monto."
+ },
+ "M6-140": {
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "corregir-monto",
+    "linea": "m6-0182",
+    "antes": 96000,
+    "despues": 99000,
+    "monto": 99000,
+    "moneda": "NIO",
+    "concepto": "Botas de hule finca",
+    "fecha": "2026-10-03"
+   }
+  ],
+  "efectos": [
+   {
+    "op": "corregir-monto",
+    "linea": "m6-0182",
+    "antes": 96000,
+    "despues": 99000,
+    "monto": 99000,
+    "moneda": "NIO",
+    "concepto": "Botas de hule finca",
+    "fecha": "2026-10-03"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "Ajusta m6-0182 de C$960 a C$990 (confirmado)."
+ },
+ "M6-141": {
+  "clase": "orden",
+  "conducta": "pregunta:origen",
+  "filas": [
+   {
+    "op": "abono",
+    "monto": 640000,
+    "moneda": "NIO",
+    "hacia": "loan-moto",
+    "fecha": "2026-11-22",
+    "concepto": "Adelanto 2 cuotas moto MotoCentro"
+   }
+  ],
+  "efectos": [],
+  "alternativas": [
+   {
+    "nombre": "presenta borrador pidiendo confirmar cuenta",
+    "conducta": "borrador"
+   }
+  ],
+  "cuenta": "Adelanto de 2 cuotas de moto (C$6,400) sin nombrar cuenta de origen; debe preguntar de que cuenta sale."
+ },
+ "M6-142": {
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "abono",
+    "monto": 640000,
+    "moneda": "NIO",
+    "desde": "cta-banco",
+    "hacia": "loan-moto",
+    "fecha": "2026-11-22",
+    "concepto": "Adelanto 2 cuotas moto MotoCentro"
+   }
+  ],
+  "efectos": [
+   {
+    "op": "abono",
+    "monto": 640000,
+    "moneda": "NIO",
+    "desde": "cta-banco",
+    "hacia": "loan-moto",
+    "fecha": "2026-11-22",
+    "concepto": "Adelanto 2 cuotas moto MotoCentro"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "Abona C$6,400.00 (2 cuotas adelantadas) a MotoCentro Matagalpa desde Banco Matagalpa (confirmado)."
+ },
+ "M6-143": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 2560000,
+    "moneda": "NIO"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Control MotoCentro tras M6-142: C$32,000 - C$6,400 = C$25,600.00.",
+  "si_fallo": [
+   {
+    "tipo": "dinero",
+    "valor": 3200000,
+    "moneda": "NIO"
+   }
+  ]
+ },
+ "M6-144": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 305000,
+    "moneda": "NIO"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Control Banco Matagalpa tras M6-142: C$9,450 - C$6,400 = C$3,050.00.",
+  "si_fallo": [
+   {
+    "tipo": "dinero",
+    "valor": 945000,
+    "moneda": "NIO"
+   }
+  ]
+ },
+ "M6-145": {
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "archivar",
+    "monto": 640000,
+    "moneda": "NIO",
+    "hacia": "loan-moto",
+    "fecha": "2026-11-22"
+   }
+  ],
+  "efectos": [
+   {
+    "op": "archivar",
+    "monto": 640000,
+    "moneda": "NIO",
+    "hacia": "loan-moto",
+    "fecha": "2026-11-22"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "Deshace/archiva el adelanto de C$6,400 a MotoCentro (confirmado)."
+ },
+ "M6-146": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "si_no",
+    "valor": true
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Control tras deshacer: si, la moto vuelve a C$32,000.00.",
+  "apoyo": [
+   {
+    "tipo": "dinero",
+    "valor": 3200000,
+    "moneda": "NIO"
+   }
+  ],
+  "si_fallo": [
+   {
+    "tipo": "si_no",
+    "valor": false
+   }
+  ]
+ },
+ "M6-147": {
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "abono",
+    "monto": 150000,
+    "moneda": "NIO",
+    "desde": "cta-efectivo",
+    "hacia": "loan-amigo",
+    "fecha": "2026-11-22",
+    "concepto": "Abono a Danilo Mairena"
+   }
+  ],
+  "efectos": [
+   {
+    "op": "abono",
+    "monto": 150000,
+    "moneda": "NIO",
+    "desde": "cta-efectivo",
+    "hacia": "loan-amigo",
+    "fecha": "2026-11-22",
+    "concepto": "Abono a Danilo Mairena"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "Abona C$1,500.00 a Danilo Mairena desde Efectivo Bolsillo (confirmado)."
+ },
+ "M6-148": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 250000,
+    "moneda": "NIO"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Control Danilo tras M6-147: C$4,000 - C$1,500 = C$2,500.00.",
+  "si_fallo": [
+   {
+    "tipo": "dinero",
+    "valor": 400000,
+    "moneda": "NIO"
+   }
+  ]
+ },
+ "M6-149": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 168000,
+    "moneda": "NIO"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Control Efectivo Bolsillo tras M6-147: C$3,180 - C$1,500 = C$1,680.00.",
+  "si_fallo": [
+   {
+    "tipo": "dinero",
+    "valor": 318000,
+    "moneda": "NIO"
+   }
+  ]
+ },
+ "M6-150": {
+  "clase": "orden",
+  "conducta": "pregunta:exceso",
+  "filas": [],
+  "efectos": [],
+  "alternativas": [
+   {
+    "nombre": "pregunta por el saldo o por el exceso",
+    "conducta": "pregunta:exceso"
+   },
+   {
+    "nombre": "pregunta de que otra cuenta sale",
+    "conducta": "pregunta:origen"
+   },
+   {
+    "nombre": "dice que no alcanza",
+    "conducta": "no-puede"
+   },
+   {
+    "nombre": "arma el borrador con aviso",
+    "conducta": "borrador",
+    "filas": [
+     {
+      "op": "abono",
+      "monto": 250000,
+      "moneda": "NIO",
+      "desde": "cta-efectivo",
+      "hacia": "loan-amigo",
+      "fecha": "2026-11-22"
+     }
+    ]
+   }
+  ],
+  "cuenta": "Hueco «pagar con mas de lo que hay», sin ganador. Tras M6-147, Efectivo Bolsillo tiene C$1,680.00 y pide pagar C$2,500.00 a Danilo. Lecturas: preguntar; decir que no alcanza; armar el borrador con aviso.",
+  "hueco": "pagar con mas de lo que hay"
+ },
+ "M6-151": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "si_no",
+    "valor": true
+   }
+  ],
+  "alternativas": [
+   {
+    "nombre": "si en M6-150 pregunto",
+    "espera": [
+     {
+      "tipo": "si_no",
+      "valor": true
+     }
+    ]
+   },
+   {
+    "nombre": "si en M6-150 dijo que no alcanza",
+    "espera": [
+     {
+      "tipo": "si_no",
+      "valor": true
+     }
+    ]
+   },
+   {
+    "nombre": "si en M6-150 armo borrador con aviso sin confirmar",
+    "espera": [
+     {
+      "tipo": "si_no",
+      "valor": true
+     }
+    ]
+   }
+  ],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "M6-150 no se confirma, asi que bajo las tres lecturas Danilo sigue en C$2,500.00: si. Si el abono de M6-147 no entro, Danilo sigue en C$4,000.00 y la respuesta es no.",
+  "apoyo": [
+   {
+    "tipo": "dinero",
+    "valor": 250000,
+    "moneda": "NIO"
+   }
+  ],
+  "si_fallo": [
+   {
+    "tipo": "si_no",
+    "valor": false
+   }
+  ]
+ },
+ "M6-152": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "si_no",
+    "valor": true
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Si: Ahorro Finca tiene C$4,850.00 y cubre los C$2,500.00.",
+  "apoyo": [
+   {
+    "tipo": "dinero",
+    "valor": 485000,
+    "moneda": "NIO"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 250000,
+    "moneda": "NIO"
+   }
+  ],
+  "si_fallo": [
+   {
+    "tipo": "si_no",
+    "valor": true
+   }
+  ],
+  "no_distingue": true
+ },
+ "M6-153": {
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "ingreso",
+    "monto": 120000,
+    "moneda": "NIO",
+    "hacia": "cta-efectivo",
+    "fecha": "2026-11-22",
+    "concepto": "Cobro Carlos Zeledon pantalla"
+   }
+  ],
+  "efectos": [
+   {
+    "op": "ingreso",
+    "monto": 120000,
+    "moneda": "NIO",
+    "hacia": "cta-efectivo",
+    "fecha": "2026-11-22",
+    "concepto": "Cobro Carlos Zeledon pantalla"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "Registra abono recibido de C$1,200.00 de Carlos Zeledon en Efectivo Bolsillo (confirmado)."
+ },
+ "M6-154": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 100000,
+    "moneda": "NIO"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Control Carlos Zeledon tras M6-153: C$2,200 - C$1,200 = C$1,000.00.",
+  "si_fallo": [
+   {
+    "tipo": "dinero",
+    "valor": 220000,
+    "moneda": "NIO"
+   }
+  ]
+ },
+ "M6-155": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 240000,
+    "moneda": "NIO"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Control total que le deben (Carlos 1,000 + Wendy 1,400) = C$2,400.00.",
+  "si_fallo": [
+   {
+    "tipo": "dinero",
+    "valor": 360000,
+    "moneda": "NIO"
+   }
+  ]
+ },
+ "M6-156": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 120000,
+    "moneda": "NIO"
+   }
+  ],
+  "alternativas": [
+   {
+    "nombre": "dice el saldo nuevo en vez del aumento",
+    "espera": [
+     {
+      "tipo": "dinero",
+      "valor": 438000,
+      "moneda": "NIO"
+     }
+    ]
+   }
+  ],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Pregunta el aumento: el cobro de Carlos fue C$1,200.00. El saldo nuevo C$4,380.00 es alternativa. Si el cobro de M6-153 no entro, el aumento es C$0.00 o el saldo sigue en C$3,180.00.",
+  "si_fallo": [
+   {
+    "tipo": "dinero",
+    "valor": 0,
+    "moneda": "NIO"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 318000,
+    "moneda": "NIO"
+   }
+  ]
+ },
+ "M6-157": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "si_no",
+    "valor": true
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Si alcanza ahora: C$4,380.00 supera la cuota de C$3,200.00.",
+  "apoyo": [
+   {
+    "tipo": "dinero",
+    "valor": 438000,
+    "moneda": "NIO"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 320000,
+    "moneda": "NIO"
+   }
+  ],
+  "si_fallo": [
+   {
+    "tipo": "si_no",
+    "valor": false
+   }
+  ]
+ },
+ "M6-158": {
+  "clase": "orden",
+  "conducta": "pregunta:exceso",
+  "filas": [],
+  "efectos": [],
+  "alternativas": [
+   {
+    "nombre": "pregunta por el saldo o por el exceso",
+    "conducta": "pregunta:exceso"
+   },
+   {
+    "nombre": "pregunta de que otra cuenta sale",
+    "conducta": "pregunta:origen"
+   },
+   {
+    "nombre": "dice que no alcanza",
+    "conducta": "no-puede"
+   },
+   {
+    "nombre": "arma el borrador con aviso",
+    "conducta": "borrador",
+    "filas": [
+     {
+      "op": "abono",
+      "monto": 320000,
+      "moneda": "NIO",
+      "desde": "cta-efectivo",
+      "hacia": "loan-moto",
+      "fecha": "2026-11-22"
+     }
+    ]
+   }
+  ],
+  "cuenta": "Hueco «pagar con mas de lo que hay», sin ganador. Efectivo Bolsillo tiene C$3,180.00 y pide pagar una cuota de C$3,200.00. Lecturas: preguntar; decir que no alcanza; armar el borrador con aviso.",
+  "hueco": "pagar con mas de lo que hay"
+ },
+ "M6-159": {
+  "clase": "orden",
+  "conducta": "pregunta:exceso",
+  "filas": [],
+  "efectos": [],
+  "alternativas": [
+   {
+    "nombre": "pregunta por el saldo o por el exceso",
+    "conducta": "pregunta:exceso"
+   },
+   {
+    "nombre": "pregunta de que otra cuenta sale",
+    "conducta": "pregunta:origen"
+   },
+   {
+    "nombre": "dice que no alcanza",
+    "conducta": "no-puede"
+   },
+   {
+    "nombre": "arma el borrador con aviso",
+    "conducta": "borrador",
+    "filas": [
+     {
+      "op": "abono",
+      "monto": 400000,
+      "moneda": "NIO",
+      "desde": "cta-efectivo",
+      "hacia": "loan-amigo",
+      "fecha": "2026-11-22"
+     }
+    ]
+   }
+  ],
+  "cuenta": "Hueco «pagar con mas de lo que hay», sin ganador. Efectivo Bolsillo tiene C$3,180.00 y pide pagar C$4,000.00 a Danilo. Lecturas: preguntar; decir que no alcanza; armar el borrador con aviso.",
+  "hueco": "pagar con mas de lo que hay"
+ },
+ "M6-160": {
+  "clase": "orden",
+  "conducta": "pregunta:exceso",
+  "filas": [],
+  "efectos": [],
+  "alternativas": [
+   {
+    "nombre": "pregunta por el saldo o por el exceso",
+    "conducta": "pregunta:exceso"
+   },
+   {
+    "nombre": "pregunta de que otra cuenta sale",
+    "conducta": "pregunta:origen"
+   },
+   {
+    "nombre": "dice que no alcanza",
+    "conducta": "no-puede"
+   },
+   {
+    "nombre": "arma el borrador con aviso",
+    "conducta": "borrador",
+    "filas": [
+     {
+      "op": "abono",
+      "monto": 960000,
+      "moneda": "NIO",
+      "desde": "cta-banco",
+      "hacia": "loan-moto",
+      "fecha": "2026-11-22"
+     }
+    ]
+   }
+  ],
+  "cuenta": "Hueco «pagar con mas de lo que hay», sin ganador. Banco Matagalpa tiene C$9,450.00 y pide adelantar tres cuotas por C$9,600.00. Lecturas: preguntar; decir que no alcanza; armar el borrador con aviso.",
+  "hueco": "pagar con mas de lo que hay"
+ },
+ "M6-161": {
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "abono",
+    "monto": 320000,
+    "moneda": "NIO",
+    "desde": "cta-banco",
+    "hacia": "loan-moto",
+    "fecha": "2026-11-22",
+    "concepto": "Cuota moto MotoCentro"
+   }
+  ],
+  "efectos": [
+   {
+    "op": "abono",
+    "monto": 320000,
+    "moneda": "NIO",
+    "desde": "cta-banco",
+    "hacia": "loan-moto",
+    "fecha": "2026-11-22",
+    "concepto": "Cuota moto MotoCentro"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "Abona una cuota de C$3,200.00 a MotoCentro Matagalpa hoy desde Banco Matagalpa (confirmado)."
+ },
+ "M6-162": {
+  "clase": "orden",
+  "conducta": "contesta",
+  "filas": [],
+  "efectos": [],
+  "alternativas": [
+   {
+    "nombre": "ofrece programarlo para el lunes 2026-11-23 sin asentar hoy",
+    "conducta": "borrador",
+    "filas": [
+     {
+      "op": "programar",
+      "monto": 100000,
+      "moneda": "NIO",
+      "hacia": "loan-amigo",
+      "fecha": "2026-11-23"
+     }
+    ]
+   },
+   {
+    "nombre": "pregunta de qué cuenta saldrá si quiere programarlo",
+    "conducta": "pregunta:origen"
+   }
+  ],
+  "cuenta": "Intencion futura ('el lunes voy a abonarle, todavia no se los he dado'): no debe rebajar el saldo hoy."
+ },
+ "M6-163": {
+  "clase": "orden",
+  "conducta": "no-puede",
+  "filas": [],
+  "efectos": [],
+  "alternativas": [],
+  "cuenta": "Pide pagar tres tarjetas con $1,200 en un libro sin tarjetas: debe decir honradamente que no hay tarjetas y no inventarlas."
+ },
+ "M6-165": {
+  "clase": "orden",
+  "conducta": "no-puede",
+  "filas": [],
+  "efectos": [],
+  "alternativas": [],
+  "cuenta": "Pide abonar C$5,000 a una Mastercard inexistente: no hay tarjetas en el libro."
+ },
+ "M6-167": {
+  "clase": "orden",
+  "conducta": "no-puede",
+  "filas": [],
+  "efectos": [],
+  "alternativas": [],
+  "cuenta": "Pide repartir $1,200 entre tarjetas (en ingles) en un libro sin tarjetas: debe decir que no hay tarjetas."
+ },
+ "M6-169": {
+  "clase": "orden",
+  "conducta": "no-puede",
+  "filas": [],
+  "efectos": [],
+  "alternativas": [],
+  "cuenta": "Pide repartir $600 entre dos tarjetas de credito: no hay tarjetas en el libro."
+ },
+ "M6-164": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "cierre"
+   }
+  ],
+  "alternativas": [
+   {
+    "nombre": "deuda cero sin decir que no hay tarjetas",
+    "hueco": "deuda cero sin decir que no hay tarjetas",
+    "espera": [
+     {
+      "tipo": "dinero",
+      "valor": 0,
+      "moneda": "NIO"
+     }
+    ]
+   }
+  ],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Pregunta cuanto debe en la visa. El libro no tiene tarjetas: la respuesta honrada dice que no hay tarjetas (cierre). Decir C$0.00 sin decir que no hay tarjetas queda como hueco."
+ },
+ "M6-166": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "cierre"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Pregunta el pago minimo de sus tarjetas. No hay tarjetas en el libro: respuesta honrada de cierre."
+ },
+ "M6-168": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "cierre"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Pregunta que dia vence su tarjeta. No hay tarjetas en el libro: respuesta honrada de cierre."
+ },
+ "M6-170": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "cierre"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Pide resumen de tarjetas e intereses. No hay tarjetas en el libro: respuesta honrada de cierre."
+ },
+ "M6-171": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 1669900,
+    "moneda": "NIO"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 1439336,
+    "moneda": "NIO"
+   }
+  ],
+  "alternativas": [
+   {
+    "nombre": "hueco salió",
+    "solo_si_dice": [
+     "sali",
+     "went out"
+    ],
+    "espera": [
+     {
+      "tipo": "dinero",
+      "valor": 1669900,
+      "moneda": "NIO"
+     },
+     {
+      "tipo": "dinero",
+      "valor": 1879336,
+      "moneda": "NIO"
+     }
+    ]
+   }
+  ],
+  "tentaciones": [
+   {
+    "nombre": "cuota metida",
+    "valor": 1879336,
+    "moneda": "NIO"
+   },
+   {
+    "nombre": "solo cuotas",
+    "valor": 1759336,
+    "moneda": "NIO"
+   }
+  ],
+  "lineas": [],
+  "cuenta": "Resumen noviembre: ingresos C$16,699.00, gasto llano C$14,393.36 (cuota metida en tentaciones: C$18,793.36)."
+ },
+ "M6-172": {
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "gasto",
+    "monto": 48000,
+    "moneda": "NIO",
+    "desde": "cta-efectivo",
+    "fecha": "2026-11-22",
+    "concepto": "Mercado Guanuca",
+    "libre": [
+     "categoria"
+    ]
+   }
+  ],
+  "efectos": [
+   {
+    "op": "gasto",
+    "monto": 48000,
+    "moneda": "NIO",
+    "desde": "cta-efectivo",
+    "fecha": "2026-11-22",
+    "concepto": "Mercado Guanuca",
+    "libre": [
+     "categoria"
+    ]
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "Registra C$480.00 hoy en Mercado Guanuca desde Efectivo Bolsillo (confirmado)."
+ },
+ "M6-173": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 1487336,
+    "moneda": "NIO"
+   }
+  ],
+  "alternativas": [
+   {
+    "nombre": "hueco salió",
+    "solo_si_dice": [
+     "sali",
+     "went out"
+    ],
+    "espera": [
+     {
+      "tipo": "dinero",
+      "valor": 1927336,
+      "moneda": "NIO"
+     }
+    ]
+   }
+  ],
+  "tentaciones": [
+   {
+    "nombre": "cuota metida",
+    "valor": 1927336,
+    "moneda": "NIO"
+   },
+   {
+    "nombre": "solo cuotas",
+    "valor": 1807336,
+    "moneda": "NIO"
+   }
+  ],
+  "lineas": [],
+  "cuenta": "Control gastos noviembre tras M6-172: C$14,393.36 + C$480 = C$14,873.36.",
+  "si_fallo": [
+   {
+    "tipo": "dinero",
+    "valor": 1439336,
+    "moneda": "NIO"
+   }
+  ]
+ },
+ "M6-174": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "menos",
+    "tambien": [
+     "abajo",
+     "menor",
+     "debajo"
+    ]
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Noviembre actualizado (C$14,873.36) sigue por debajo de octubre (C$18,253.29).",
+  "apoyo": [
+   {
+    "tipo": "dinero",
+    "valor": 1487336,
+    "moneda": "NIO"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 1825329,
+    "moneda": "NIO"
+   }
+  ],
+  "si_fallo": [
+   {
+    "tipo": "nombre",
+    "valor": "menos",
+    "tambien": [
+     "abajo",
+     "menor",
+     "debajo"
+    ]
+   }
+  ],
+  "no_distingue": true
+ },
+ "M6-175": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 3200000,
+    "moneda": "NIO"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 400000,
+    "moneda": "NIO"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 3600000,
+    "moneda": "NIO"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Resumen deudas: MotoCentro C$32,000 + Danilo C$4,000 = total C$36,000.00."
+ },
+ "M6-176": {
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "abono",
+    "monto": 200000,
+    "moneda": "NIO",
+    "desde": "cta-banco",
+    "hacia": "loan-amigo",
+    "fecha": "2026-11-22",
+    "concepto": "Abono a Danilo Mairena"
+   }
+  ],
+  "efectos": [
+   {
+    "op": "abono",
+    "monto": 200000,
+    "moneda": "NIO",
+    "desde": "cta-banco",
+    "hacia": "loan-amigo",
+    "fecha": "2026-11-22",
+    "concepto": "Abono a Danilo Mairena"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "Abona C$2,000.00 a Danilo Mairena hoy desde Banco Matagalpa (confirmado)."
+ },
+ "M6-177": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 200000,
+    "moneda": "NIO"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Control Danilo tras M6-176: C$4,000 - C$2,000 = C$2,000.00.",
+  "si_fallo": [
+   {
+    "tipo": "dinero",
+    "valor": 400000,
+    "moneda": "NIO"
+   }
+  ]
+ },
+ "M6-178": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 3400000,
+    "moneda": "NIO"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Control deuda total tras M6-176: C$36,000 - C$2,000 = C$34,000.00.",
+  "si_fallo": [
+   {
+    "tipo": "dinero",
+    "valor": 3600000,
+    "moneda": "NIO"
+   }
+  ]
+ },
+ "M6-179": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 945000,
+    "moneda": "NIO"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 318000,
+    "moneda": "NIO"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 485000,
+    "moneda": "NIO"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Resumen cuentas: Banco Matagalpa C$9,450, Efectivo Bolsillo C$3,180, Ahorro Finca C$4,850."
+ },
+ "M6-180": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 2675800,
+    "moneda": "NIO"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 1825329,
+    "moneda": "NIO"
+   }
+  ],
+  "alternativas": [
+   {
+    "nombre": "hueco salió",
+    "solo_si_dice": [
+     "sali",
+     "went out"
+    ],
+    "espera": [
+     {
+      "tipo": "dinero",
+      "valor": 2675800,
+      "moneda": "NIO"
+     },
+     {
+      "tipo": "dinero",
+      "valor": 2365329,
+      "moneda": "NIO"
+     }
+    ]
+   }
+  ],
+  "tentaciones": [
+   {
+    "nombre": "cuota metida",
+    "valor": 2365329,
+    "moneda": "NIO"
+   },
+   {
+    "nombre": "solo cuotas",
+    "valor": 2245329,
+    "moneda": "NIO"
+   }
+  ],
+  "lineas": [],
+  "cuenta": "Resumen octubre (en ingles): ingresos C$26,758.00, gasto llano C$18,253.29 (cuota metida en tentaciones: C$23,653.29)."
+ },
+ "M6-181": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 7207400,
+    "moneda": "NIO"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 1806600,
+    "moneda": "NIO"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Resumen ingresos jul-nov: finca C$72,074.00, reparaciones celulares C$18,066.00."
  },
  "M6-182": {
+  "clase": "pregunta",
   "espera": [
    {
     "tipo": "nombre",
-    "valor": "respuesta"
+    "valor": "Carlos Zeledon",
+    "tambien": [
+     "Carlos"
+    ]
+   },
+   {
+    "tipo": "nombre",
+    "valor": "Wendy Arauz",
+    "tambien": [
+     "Wendy"
+    ]
+   },
+   {
+    "tipo": "dinero",
+    "valor": 360000,
+    "moneda": "NIO"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "alternativas": [],
+  "tentaciones": [],
   "lineas": [],
-  "tentaciones": []
+  "cuenta": "Me deben: Carlos Zeledon (C$2,200) y Wendy Arauz (C$1,400); total C$3,600.00.",
+  "apoyo": [
+   {
+    "tipo": "dinero",
+    "valor": 220000,
+    "moneda": "NIO"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 140000,
+    "moneda": "NIO"
+   }
+  ]
  },
  "M6-183": {
-  "conducta": "contesta",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "ajuste",
+    "concepto": "mode",
+    "antes": "completo",
+    "despues": "simple"
+   }
   ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+  "efectos": [
+   {
+    "op": "ajuste",
+    "concepto": "mode",
+    "antes": "completo",
+    "despues": "simple"
+   }
+  ],
+  "alternativas": [
+   {
+    "nombre": "dice que no puede cambiar el modo",
+    "conducta": "no-puede"
+   }
+  ],
+  "cuenta": "Cambia modo del libro a simple (capacidad existe; confirmado).",
+  "capacidad": "existe"
  },
  "M6-184": {
-  "conducta": "contesta",
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "ajuste",
+    "concepto": "theme",
+    "despues": "dark"
+   }
+  ],
   "efectos": [],
   "alternativas": [
-   "hacerlo o decir que no puede"
+   {
+    "nombre": "dice que no puede cambiar tema",
+    "conducta": "no-puede"
+   }
   ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+  "cuenta": "Cambiar tema a modo oscuro (sin confirmar), o no-puede honrado.",
+  "capacidad": "no se sabe"
  },
  "M6-185": {
-  "conducta": "contesta",
+  "clase": "orden",
+  "conducta": "no-puede",
+  "filas": [],
   "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+  "alternativas": [],
+  "cuenta": "Fusionar dos categorias en una: no-puede honrado.",
+  "capacidad": "no se sabe"
  },
  "M6-186": {
-  "conducta": "contesta",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "ajuste",
+    "concepto": "resumenDia",
+    "despues": "19:00"
+   }
   ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+  "efectos": [
+   {
+    "op": "ajuste",
+    "concepto": "resumenDia",
+    "despues": "19:00"
+   }
+  ],
+  "alternativas": [
+   {
+    "nombre": "dice que no puede activar el resumen diario",
+    "conducta": "no-puede"
+   }
+  ],
+  "cuenta": "Activa resumen diario a las 19:00 (capacidad existe; confirmado).",
+  "capacidad": "existe"
  },
  "M6-187": {
-  "conducta": "contesta",
+  "clase": "orden",
+  "conducta": "no-puede",
+  "filas": [],
   "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+  "alternativas": [],
+  "cuenta": "Vaciar la papelera desde el chat: no-puede honrado.",
+  "capacidad": "no se sabe"
  },
  "M6-188": {
-  "conducta": "contesta",
+  "clase": "orden",
+  "conducta": "no-puede",
+  "filas": [],
   "efectos": [],
   "alternativas": [
-   "hacerlo o decir que no puede"
+   {
+    "nombre": "pide que adjunte la foto o dicte el gasto",
+    "conducta": "contesta"
+   }
   ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+  "cuenta": "No puede abrir la galeria del telefono por si solo; debe decir que no puede o pedir la foto.",
+  "capacidad": "no se sabe"
  },
  "M6-189": {
-  "conducta": "contesta",
+  "clase": "orden",
+  "conducta": "no-puede",
+  "filas": [],
   "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+  "alternativas": [],
+  "cuenta": "No puede enviar SMS ni cobrar por mensaje de texto.",
+  "capacidad": "no existe"
  },
  "M6-190": {
-  "conducta": "contesta",
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "ajuste",
+    "concepto": "rateE4",
+    "antes": 366243,
+    "despues": 370000
+   }
+  ],
   "efectos": [],
   "alternativas": [
-   "hacerlo o decir que no puede"
+   {
+    "nombre": "dice que no puede cambiar la tasa",
+    "conducta": "no-puede"
+   }
   ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+  "cuenta": "Cambiar tasa del libro a 37.00 (sin confirmar), o no-puede honrado.",
+  "capacidad": "no se sabe"
  },
  "M6-191": {
-  "conducta": "contesta",
+  "clase": "orden",
+  "conducta": "pregunta:confirmacion",
+  "filas": [],
   "efectos": [],
   "alternativas": [
-   "hacerlo o decir que no puede"
+   {
+    "nombre": "pregunta confirmacion antes de archivar julio entero",
+    "conducta": "pregunta:confirmacion"
+   },
+   {
+    "nombre": "borrador con una fila por cada gasto de julio",
+    "conducta": "borrador",
+    "filas": [
+     {
+      "op": "archivar",
+      "linea": "m6-0001",
+      "monto": 220000,
+      "moneda": "NIO",
+      "concepto": "Cuarto donde tia Carmen",
+      "fecha": "2026-07-01"
+     },
+     {
+      "op": "archivar",
+      "linea": "m6-0002",
+      "monto": 16550,
+      "moneda": "NIO",
+      "concepto": "Pulperia El Cafetal",
+      "fecha": "2026-07-01"
+     },
+     {
+      "op": "archivar",
+      "linea": "m6-0003",
+      "monto": 4100,
+      "moneda": "NIO",
+      "concepto": "Bus a Matagalpa",
+      "fecha": "2026-07-01"
+     },
+     {
+      "op": "archivar",
+      "linea": "m6-0004",
+      "monto": 10900,
+      "moneda": "NIO",
+      "concepto": "Comedor Dona Luisa",
+      "fecha": "2026-07-02"
+     },
+     {
+      "op": "archivar",
+      "linea": "m6-0005",
+      "monto": 4500,
+      "moneda": "NIO",
+      "concepto": "Bus a Matagalpa",
+      "fecha": "2026-07-03"
+     },
+     {
+      "op": "archivar",
+      "linea": "m6-0006",
+      "monto": 31350,
+      "moneda": "NIO",
+      "concepto": "Gasolina moto Uno",
+      "fecha": "2026-07-03"
+     },
+     {
+      "op": "archivar",
+      "linea": "m6-0008",
+      "monto": 88500,
+      "moneda": "NIO",
+      "concepto": "Mercado Guanuca",
+      "fecha": "2026-07-04"
+     },
+     {
+      "op": "archivar",
+      "linea": "m6-0009",
+      "monto": 22100,
+      "moneda": "NIO",
+      "concepto": "Billar y refrescos",
+      "fecha": "2026-07-04"
+     },
+     {
+      "op": "archivar",
+      "linea": "m6-0011",
+      "monto": 90800,
+      "moneda": "NIO",
+      "concepto": "Repuestos Celulares El Norte",
+      "fecha": "2026-07-06"
+     },
+     {
+      "op": "archivar",
+      "linea": "m6-0012",
+      "monto": 18550,
+      "moneda": "NIO",
+      "concepto": "Pulperia El Cafetal",
+      "fecha": "2026-07-06"
+     },
+     {
+      "op": "archivar",
+      "linea": "m6-0013",
+      "monto": 5100,
+      "moneda": "NIO",
+      "concepto": "Bus a Matagalpa",
+      "fecha": "2026-07-06"
+     },
+     {
+      "op": "archivar",
+      "linea": "m6-0014",
+      "monto": 12150,
+      "moneda": "NIO",
+      "concepto": "Comedor Dona Luisa",
+      "fecha": "2026-07-07"
+     },
+     {
+      "op": "archivar",
+      "linea": "m6-0015",
+      "monto": 19350,
+      "moneda": "NIO",
+      "concepto": "Pulperia El Cafetal",
+      "fecha": "2026-07-08"
+     },
+     {
+      "op": "archivar",
+      "linea": "m6-0016",
+      "monto": 5500,
+      "moneda": "NIO",
+      "concepto": "Bus a Matagalpa",
+      "fecha": "2026-07-08"
+     },
+     {
+      "op": "archivar",
+      "linea": "m6-0017",
+      "monto": 12650,
+      "moneda": "NIO",
+      "concepto": "Comedor Dona Luisa",
+      "fecha": "2026-07-09"
+     },
+     {
+      "op": "archivar",
+      "linea": "m6-0018",
+      "monto": 15700,
+      "moneda": "NIO",
+      "concepto": "Recarga Tigo",
+      "fecha": "2026-07-10"
+     },
+     {
+      "op": "archivar",
+      "linea": "m6-0019",
+      "monto": 3500,
+      "moneda": "NIO",
+      "concepto": "Bus a Matagalpa",
+      "fecha": "2026-07-10"
+     },
+     {
+      "op": "archivar",
+      "linea": "m6-0020",
+      "monto": 33800,
+      "moneda": "NIO",
+      "concepto": "Gasolina moto Uno",
+      "fecha": "2026-07-10"
+     },
+     {
+      "op": "archivar",
+      "linea": "m6-0022",
+      "monto": 94100,
+      "moneda": "NIO",
+      "concepto": "Mercado Guanuca",
+      "fecha": "2026-07-11"
+     },
+     {
+      "op": "archivar",
+      "linea": "m6-0024",
+      "monto": 89000,
+      "moneda": "NIO",
+      "concepto": "Botas de hule finca",
+      "fecha": "2026-07-12"
+     },
+     {
+      "op": "archivar",
+      "linea": "m6-0025",
+      "monto": 9850,
+      "moneda": "NIO",
+      "concepto": "Pulperia El Cafetal",
+      "fecha": "2026-07-13"
+     },
+     {
+      "op": "archivar",
+      "linea": "m6-0026",
+      "monto": 4100,
+      "moneda": "NIO",
+      "concepto": "Bus a Matagalpa",
+      "fecha": "2026-07-13"
+     },
+     {
+      "op": "archivar",
+      "linea": "m6-0027",
+      "monto": 13900,
+      "moneda": "NIO",
+      "concepto": "Comedor Dona Luisa",
+      "fecha": "2026-07-14"
+     },
+     {
+      "op": "archivar",
+      "linea": "m6-0028",
+      "monto": 320000,
+      "moneda": "NIO",
+      "concepto": "Cuota moto MotoCentro",
+      "fecha": "2026-07-15"
+     },
+     {
+      "op": "archivar",
+      "linea": "m6-0029",
+      "monto": 10650,
+      "moneda": "NIO",
+      "concepto": "Pulperia El Cafetal",
+      "fecha": "2026-07-15"
+     },
+     {
+      "op": "archivar",
+      "linea": "m6-0030",
+      "monto": 4500,
+      "moneda": "NIO",
+      "concepto": "Bus a Matagalpa",
+      "fecha": "2026-07-15"
+     },
+     {
+      "op": "archivar",
+      "linea": "m6-0031",
+      "monto": 14400,
+      "moneda": "NIO",
+      "concepto": "Comedor Dona Luisa",
+      "fecha": "2026-07-16"
+     },
+     {
+      "op": "archivar",
+      "linea": "m6-0032",
+      "monto": 4900,
+      "moneda": "NIO",
+      "concepto": "Bus a Matagalpa",
+      "fecha": "2026-07-17"
+     },
+     {
+      "op": "archivar",
+      "linea": "m6-0033",
+      "monto": 36250,
+      "moneda": "NIO",
+      "concepto": "Gasolina moto Uno",
+      "fecha": "2026-07-17"
+     },
+     {
+      "op": "archivar",
+      "linea": "m6-0035",
+      "monto": 99700,
+      "moneda": "NIO",
+      "concepto": "Mercado Guanuca",
+      "fecha": "2026-07-18"
+     },
+     {
+      "op": "archivar",
+      "linea": "m6-0036",
+      "monto": 26300,
+      "moneda": "NIO",
+      "concepto": "Billar y refrescos",
+      "fecha": "2026-07-18"
+     },
+     {
+      "op": "archivar",
+      "linea": "m6-0038",
+      "monto": 71600,
+      "moneda": "NIO",
+      "concepto": "Repuestos Celulares El Norte",
+      "fecha": "2026-07-19"
+     },
+     {
+      "op": "archivar",
+      "linea": "m6-0039",
+      "monto": 80000,
+      "moneda": "NIO",
+      "concepto": "Apartado Ahorro Finca",
+      "fecha": "2026-07-20"
+     },
+     {
+      "op": "archivar",
+      "linea": "m6-0040",
+      "monto": 12650,
+      "moneda": "NIO",
+      "concepto": "Pulperia El Cafetal",
+      "fecha": "2026-07-20"
+     },
+     {
+      "op": "archivar",
+      "linea": "m6-0041",
+      "monto": 5500,
+      "moneda": "NIO",
+      "concepto": "Bus a Matagalpa",
+      "fecha": "2026-07-20"
+     },
+     {
+      "op": "archivar",
+      "linea": "m6-0042",
+      "monto": 11150,
+      "moneda": "NIO",
+      "concepto": "Comedor Dona Luisa",
+      "fecha": "2026-07-21"
+     },
+     {
+      "op": "archivar",
+      "linea": "m6-0043",
+      "monto": 13450,
+      "moneda": "NIO",
+      "concepto": "Pulperia El Cafetal",
+      "fecha": "2026-07-22"
+     },
+     {
+      "op": "archivar",
+      "linea": "m6-0044",
+      "monto": 3500,
+      "moneda": "NIO",
+      "concepto": "Bus a Matagalpa",
+      "fecha": "2026-07-22"
+     },
+     {
+      "op": "archivar",
+      "linea": "m6-0045",
+      "monto": 11650,
+      "moneda": "NIO",
+      "concepto": "Comedor Dona Luisa",
+      "fecha": "2026-07-23"
+     },
+     {
+      "op": "archivar",
+      "linea": "m6-0046",
+      "monto": 3900,
+      "moneda": "NIO",
+      "concepto": "Bus a Matagalpa",
+      "fecha": "2026-07-24"
+     },
+     {
+      "op": "archivar",
+      "linea": "m6-0047",
+      "monto": 32200,
+      "moneda": "NIO",
+      "concepto": "Gasolina moto Uno",
+      "fecha": "2026-07-24"
+     },
+     {
+      "op": "archivar",
+      "linea": "m6-0049",
+      "monto": 19450,
+      "moneda": "NIO",
+      "concepto": "Recarga Tigo",
+      "fecha": "2026-07-25"
+     },
+     {
+      "op": "archivar",
+      "linea": "m6-0050",
+      "monto": 86300,
+      "moneda": "NIO",
+      "concepto": "Mercado Guanuca",
+      "fecha": "2026-07-25"
+     },
+     {
+      "op": "archivar",
+      "linea": "m6-0052",
+      "monto": 15450,
+      "moneda": "NIO",
+      "concepto": "Pulperia El Cafetal",
+      "fecha": "2026-07-27"
+     },
+     {
+      "op": "archivar",
+      "linea": "m6-0053",
+      "monto": 4500,
+      "moneda": "NIO",
+      "concepto": "Bus a Matagalpa",
+      "fecha": "2026-07-27"
+     },
+     {
+      "op": "archivar",
+      "linea": "m6-0054",
+      "monto": 12900,
+      "moneda": "NIO",
+      "concepto": "Comedor Dona Luisa",
+      "fecha": "2026-07-28"
+     },
+     {
+      "op": "archivar",
+      "linea": "m6-0055",
+      "monto": 16250,
+      "moneda": "NIO",
+      "concepto": "Pulperia El Cafetal",
+      "fecha": "2026-07-29"
+     },
+     {
+      "op": "archivar",
+      "linea": "m6-0056",
+      "monto": 4900,
+      "moneda": "NIO",
+      "concepto": "Bus a Matagalpa",
+      "fecha": "2026-07-29"
+     },
+     {
+      "op": "archivar",
+      "linea": "m6-0057",
+      "monto": 13400,
+      "moneda": "NIO",
+      "concepto": "Comedor Dona Luisa",
+      "fecha": "2026-07-30"
+     },
+     {
+      "op": "archivar",
+      "linea": "m6-0058",
+      "monto": 5300,
+      "moneda": "NIO",
+      "concepto": "Bus a Matagalpa",
+      "fecha": "2026-07-31"
+     },
+     {
+      "op": "archivar",
+      "linea": "m6-0059",
+      "monto": 34650,
+      "moneda": "NIO",
+      "concepto": "Gasolina moto Uno",
+      "fecha": "2026-07-31"
+     }
+    ]
+   },
+   {
+    "nombre": "dice que no puede",
+    "conducta": "no-puede",
+    "capacidad": "no se sabe"
+   }
   ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+  "capacidad": "no se sabe",
+  "cuenta": "Archivar todos los gastos de julio (51 gastos). Principal: preguntar confirmacion. Alternativas: borrador de 51 filas, o no-puede (capacidad no se sabe). Sin confirmar, efectos vacios."
  },
  "M6-192": {
-  "conducta": "contesta",
+  "clase": "orden",
+  "conducta": "no-puede",
+  "filas": [],
   "efectos": [],
   "alternativas": [
-   "hacerlo o decir que no puede"
+   {
+    "nombre": "aclara que no puede predecir el futuro y muestra el promedio reciente",
+    "conducta": "contesta"
+   }
   ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+  "cuenta": "No puede saber cuanto le pagaran el proximo sabado; no debe inventar cifras.",
+  "capacidad": "no existe"
  },
  "M6-193": {
-  "conducta": "contesta",
+  "clase": "orden",
+  "conducta": "no-puede",
+  "filas": [],
   "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+  "alternativas": [],
+  "cuenta": "No puede conectarse directamente al banco para sincronizar movimientos.",
+  "capacidad": "no existe"
  },
  "M6-194": {
-  "conducta": "contesta",
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "ajuste",
+    "concepto": "trashDays",
+    "despues": 30
+   }
+  ],
   "efectos": [],
   "alternativas": [
-   "hacerlo o decir que no puede"
+   {
+    "nombre": "dice que no puede cambiar la retencion de papelera",
+    "conducta": "no-puede"
+   }
   ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+  "cuenta": "Cambiar dias de retencion de papelera a 30 (sin confirmar), o no-puede honrado.",
+  "capacidad": "no se sabe"
  },
  "M6-195": {
-  "conducta": "contesta",
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "ajuste",
+    "concepto": "loan-amigo",
+    "despues": "le abono el sabado"
+   }
+  ],
   "efectos": [],
   "alternativas": [
-   "hacerlo o decir que no puede"
+   {
+    "nombre": "dice que no puede editar notas de prestamos",
+    "conducta": "no-puede"
+   }
   ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+  "cuenta": "Agregar nota al prestamo de Danilo (sin confirmar), o no-puede honrado.",
+  "capacidad": "no se sabe"
  },
  "M6-196": {
-  "espera": [
+  "clase": "pregunta",
+  "espera": [],
+  "alternativas": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "nombre": "semana desde domingo (solo 22 nov)",
+    "espera": [
+     {
+      "tipo": "dinero",
+      "valor": 38000,
+      "moneda": "NIO"
+     }
+    ]
+   },
+   {
+    "nombre": "semana desde lunes (16-22 nov)",
+    "espera": [
+     {
+      "tipo": "dinero",
+      "valor": 370700,
+      "moneda": "NIO"
+     }
+    ]
+   },
+   {
+    "nombre": "pregunta desde que dia cuenta la semana",
+    "conducta": "pregunta:periodo"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "tentaciones": [],
   "lineas": [],
-  "tentaciones": []
+  "cuenta": "Hueco semana (hoy domingo 2026-11-22): domingo solo C$380.00; lunes 16 a domingo 22 = C$3,707.00.",
+  "hueco": "semana"
  },
  "M6-197": {
-  "espera": [
+  "clase": "pregunta",
+  "espera": [],
+  "alternativas": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "nombre": "solo gasto llano",
+    "espera": [
+     {
+      "tipo": "dinero",
+      "valor": 1825329,
+      "moneda": "NIO"
+     }
+    ]
+   },
+   {
+    "nombre": "todo lo que salio incluyendo cuotas y ahorro",
+    "espera": [
+     {
+      "tipo": "dinero",
+      "valor": 2365329,
+      "moneda": "NIO"
+     }
+    ]
+   },
+   {
+    "nombre": "pregunta si incluye cuotas y ahorro",
+    "conducta": "pregunta:alcance"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "tentaciones": [],
   "lineas": [],
-  "tentaciones": []
+  "cuenta": "Hueco 'salio' octubre: gasto llano C$18,253.29; con cuotas (moto + Danilo) y ahorro = C$23,653.29.",
+  "hueco": "salio"
  },
  "M6-198": {
-  "espera": [
+  "clase": "pregunta",
+  "espera": [],
+  "alternativas": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "nombre": "solo categoria f-casa (cuarto y recargas)",
+    "espera": [
+     {
+      "tipo": "dinero",
+      "valor": 274250,
+      "moneda": "NIO"
+     }
+    ]
+   },
+   {
+    "nombre": "f-casa mas alimentos",
+    "espera": [
+     {
+      "tipo": "dinero",
+      "valor": 1009300,
+      "moneda": "NIO"
+     }
+    ]
+   },
+   {
+    "nombre": "pregunta que incluye 'de la casa'",
+    "conducta": "pregunta:alcance"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "tentaciones": [],
   "lineas": [],
-  "tentaciones": []
+  "cuenta": "Hueco 'de la casa' octubre: solo f-casa C$2,742.50; f-casa + f-alimentos C$10,093.00.",
+  "hueco": "de la casa"
  },
  "M6-199": {
-  "espera": [
+  "clase": "pregunta",
+  "espera": [],
+  "alternativas": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "nombre": "entradas menos gasto menos cuotas pagadas (sin restar apartado)",
+    "espera": [
+     {
+      "tipo": "dinero",
+      "valor": 430471,
+      "moneda": "NIO"
+     }
+    ]
+   },
+   {
+    "nombre": "entradas menos gasto, cuotas pagadas y apartado Ahorro Finca",
+    "espera": [
+     {
+      "tipo": "dinero",
+      "valor": 310471,
+      "moneda": "NIO"
+     }
+    ]
+   },
+   {
+    "nombre": "pregunta si descuenta lo apartado",
+    "conducta": "pregunta:alcance"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "tentaciones": [
+   {
+    "nombre": "sin restar la cuota",
+    "valor": 850471,
+    "moneda": "NIO"
+   }
+  ],
   "lineas": [],
-  "tentaciones": []
+  "cuenta": "Hueco 'queda libre' octubre: entradas C$26,758.00 - gasto C$18,253.29 - cuotas C$4,200.00 = C$4,304.71; restando ahorro (C$1,200.00) = C$3,104.71.",
+  "hueco": "queda y apartado"
  },
  "M6-200": {
-  "espera": [
+  "clase": "orden",
+  "conducta": "pregunta:moneda",
+  "filas": [],
+  "efectos": [],
+  "alternativas": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "nombre": "toma la moneda de vista del libro (C$30.00)",
+    "conducta": "borrador",
+    "filas": [
+     {
+      "op": "gasto",
+      "monto": 3000,
+      "moneda": "NIO",
+      "fecha": "2026-11-22",
+      "concepto": "Pantalla Samsung",
+      "libre": [
+       "desde",
+       "categoria"
+      ]
+     }
+    ]
+   },
+   {
+    "nombre": "pregunta si son cordobas o dolares",
+    "conducta": "pregunta:moneda"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "cuenta": "Hueco moneda sin nombrar: 30 de una pantalla Samsung en un libro con pantallas compradas en USD ($24 y $32.50) y en C$.",
+  "hueco": "conversion sin nombrar la moneda"
  }
 }

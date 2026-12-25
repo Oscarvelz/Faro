@@ -7704,7 +7704,7 @@
    "network": "visa",
    "last4": "6101",
    "currency": "NIO",
-   "limitMinor": 800000,
+   "limitMinor": 5000000,
    "dueDay": 8,
    "aprBps": 2600,
    "autopay": false,
@@ -7715,7 +7715,7 @@
      "at": "2026-11-01T12:00:00.000Z",
      "balanceMinor": 3840000,
      "minMinor": 180000,
-     "limitMinor": 800000,
+     "limitMinor": 5000000,
      "aprBps": 2600,
      "src": "manual"
     }
@@ -7731,7 +7731,7 @@
    "network": "visa",
    "last4": "6102",
    "currency": "NIO",
-   "limitMinor": 800000,
+   "limitMinor": 3000000,
    "dueDay": 14,
    "aprBps": 3400,
    "autopay": false,
@@ -7742,7 +7742,7 @@
      "at": "2026-11-01T12:00:00.000Z",
      "balanceMinor": 2175000,
      "minMinor": 140000,
-     "limitMinor": 800000,
+     "limitMinor": 3000000,
      "aprBps": 3400,
      "src": "manual"
     }
@@ -7758,7 +7758,7 @@
    "network": "visa",
    "last4": "6103",
    "currency": "NIO",
-   "limitMinor": 800000,
+   "limitMinor": 1500000,
    "dueDay": 22,
    "aprBps": 1900,
    "autopay": false,
@@ -7769,7 +7769,7 @@
      "at": "2026-11-01T12:00:00.000Z",
      "balanceMinor": 938000,
      "minMinor": 80000,
-     "limitMinor": 800000,
+     "limitMinor": 1500000,
      "aprBps": 1900,
      "src": "manual"
     }

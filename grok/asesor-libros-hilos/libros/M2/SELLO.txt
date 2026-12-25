@@ -1,0 +1,7 @@
+# Sello del libro contado, antes de correr.
+# Fecha: 2026-12-25 00:29:40 EST (America/New_York).
+dd8975ffe9b365e7eac4c3edc72a0482abf6ab95a4849e0078d7b19d4fba3526  mundo.json
+c5a588db6f097b207300a62da822eddab93142245d8b597484867e7c2598a7c9  libro.json
+4dd119e78343dd45aa5fbbba237ccddc66e046cc7463aad342420415ff410bab  turnos.fuente.json
+f5311323769fa8e0f6851c2470002acea5cb74aaaac33ab7ec1f8e8bfda69a1a  claves.json
+886146ba2b3d2d21190b2caf6ae2d555586257e84f36050d45ef1fbd7067785b  arnes/correr.mjs

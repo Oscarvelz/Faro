@@ -1,1996 +1,6085 @@
 {
  "M3-001": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "dinero",
+    "valor": 40310,
+    "moneda": "USD"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [
+   {
+    "nombre": "mes vecino septiembre",
+    "valor": 39940,
+    "moneda": "USD"
+   },
+   {
+    "nombre": "mes vecino noviembre",
+    "valor": 22950,
+    "moneda": "USD"
+   }
+  ],
+  "lineas": [
+   "m3-0160",
+   "m3-0167",
+   "m3-0174",
+   "m3-0180",
+   "m3-0186",
+   "m3-0192",
+   "m3-0197",
+   "m3-0202",
+   "m3-0207"
+  ],
+  "cuenta": "Gasolina octubre (Shell + Chevron): $403.10"
  },
  "M3-002": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "dinero",
+    "valor": 106000,
+    "moneda": "USD"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [
+   {
+    "nombre": "remesas a ambos padres",
+    "valor": 141500,
+    "moneda": "USD"
+   }
+  ],
+  "lineas": [
+   "m3-0113",
+   "m3-0139",
+   "m3-0164",
+   "m3-0191",
+   "m3-0216",
+   "m3-0240"
+  ],
+  "cuenta": "Envios a Gloria Mendoza de 2026-09-01 a 2026-11-19: $1060.00"
  },
  "M3-003": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "dinero",
+    "valor": 9225,
+    "moneda": "USD"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [
+   {
+    "nombre": "mes vecino septiembre",
+    "valor": 6970,
+    "moneda": "USD"
+   }
+  ],
+  "lineas": [
+   "m3-0157",
+   "m3-0170",
+   "m3-0183",
+   "m3-0194",
+   "m3-0204"
+  ],
+  "cuenta": "Peaje SunPass octubre: $92.25"
  },
  "M3-004": {
+  "clase": "pregunta",
   "espera": [
    {
     "tipo": "nombre",
-    "valor": "respuesta"
+    "valor": "Fritanga Pinolera",
+    "tambien": [
+     "fritanga",
+     "la fritanga"
+    ]
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "apoyo": [
+   {
+    "tipo": "dinero",
+    "valor": 10510,
+    "moneda": "USD"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 6635,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m3-0168",
+   "m3-0181",
+   "m3-0193",
+   "m3-0203",
+   "m3-0260",
+   "m3-0261",
+   "m3-0159",
+   "m3-0172",
+   "m3-0185",
+   "m3-0196",
+   "m3-0206"
+  ],
+  "cuenta": "Fritanga Pinolera $105.10 vs Pollo Tropical $66.35; mayor Fritanga Pinolera"
  },
  "M3-005": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "dinero",
+    "valor": 151845,
+    "moneda": "USD"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [
+   {
+    "nombre": "mes entero sin quitar",
+    "valor": 281345,
+    "moneda": "USD"
+   },
+   {
+    "nombre": "cuota metida",
+    "valor": 193845,
+    "moneda": "USD"
+   }
+  ],
+  "lineas": [
+   "m3-0157",
+   "m3-0159",
+   "m3-0160",
+   "m3-0161",
+   "m3-0163",
+   "m3-0166",
+   "m3-0167",
+   "m3-0168",
+   "m3-0169",
+   "m3-0170",
+   "m3-0172",
+   "m3-0174",
+   "m3-0176",
+   "m3-0179",
+   "m3-0180",
+   "m3-0181",
+   "m3-0183",
+   "m3-0185",
+   "m3-0186",
+   "m3-0188",
+   "m3-0190",
+   "m3-0192",
+   "m3-0193",
+   "m3-0194",
+   "m3-0196",
+   "m3-0197",
+   "m3-0199",
+   "m3-0201",
+   "m3-0202",
+   "m3-0203",
+   "m3-0204",
+   "m3-0206",
+   "m3-0207",
+   "m3-0245",
+   "m3-0251",
+   "m3-0252",
+   "m3-0254",
+   "m3-0256",
+   "m3-0257",
+   "m3-0260",
+   "m3-0261"
+  ],
+  "cuenta": "Gasto octubre $2813.45 menos renta y remesas $1295.00 = $1518.45"
  },
  "M3-006": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "dinero",
+    "valor": 373100,
+    "moneda": "USD"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 30850,
+    "moneda": "USD"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [
+   {
+    "nombre": "solo total de ingresos agosto",
+    "valor": 403950,
+    "moneda": "USD"
+   }
+  ],
+  "lineas": [
+   "m3-0057",
+   "m3-0071",
+   "m3-0083",
+   "m3-0094",
+   "m3-0104",
+   "m3-0055",
+   "m3-0064",
+   "m3-0068",
+   "m3-0077",
+   "m3-0081",
+   "m3-0089",
+   "m3-0092",
+   "m3-0099",
+   "m3-0102"
+  ],
+  "cuenta": "Agosto: pagos entregas $3731.00, propinas efectivo $308.50"
  },
  "M3-007": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "dinero",
+    "valor": 0,
+    "moneda": "USD"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "alternativas": [
+   {
+    "nombre": "responde que no hubo gasto",
+    "espera": [
+     {
+      "tipo": "si_no",
+      "valor": false
+     }
+    ]
+   }
+  ],
+  "tentaciones": [
+   {
+    "nombre": "mes vecino septiembre",
+    "valor": 9400,
+    "moneda": "USD"
+   }
+  ],
   "lineas": [],
-  "tentaciones": []
+  "cuenta": "Gastos personales (farmacia/barberia/ropa) en agosto: $0.00 (0 lineas)"
  },
  "M3-008": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "si_no",
+    "valor": false
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "apoyo": [
+   {
+    "tipo": "dinero",
+    "valor": 0,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [
+   {
+    "nombre": "responde cero dolares",
+    "espera": [
+     {
+      "tipo": "dinero",
+      "valor": 0,
+      "moneda": "USD"
+     }
+    ]
+   }
+  ],
+  "tentaciones": [
+   {
+    "nombre": "frenos de agosto",
+    "valor": 24500,
+    "moneda": "USD"
+   }
+  ],
   "lineas": [],
-  "tentaciones": []
+  "cuenta": "Mantenimiento/reparaciones del carro en septiembre: $0.00 (no hubo)"
  },
  "M3-009": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "dinero",
+    "valor": 1850,
+    "moneda": "USD"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 3700,
+    "moneda": "USD"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m3-0260",
+   "m3-0261"
+  ],
+  "cuenta": "2026-10-11: dos Fritanga Pinolera de $18.50 cada una, suman $37.00"
  },
  "M3-010": {
+  "clase": "pregunta",
   "espera": [
    {
     "tipo": "dinero",
-    "valor": 0,
-    "moneda": "NIO"
+    "valor": 28240,
+    "moneda": "USD"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 2340,
+    "moneda": "USD"
    }
   ],
-  "cuenta": "lectura del texto: 0",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [
+   {
+    "nombre": "juntos sin separar",
+    "valor": 30580,
+    "moneda": "USD"
+   }
+  ],
+  "lineas": [
+   "m3-0163",
+   "m3-0176",
+   "m3-0188",
+   "m3-0199",
+   "m3-0254"
+  ],
+  "cuenta": "Octubre: Supermercado Sedanos $282.40, Sedanos Express $23.40"
  },
  "M3-011": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "dinero",
+    "valor": 1550,
+    "moneda": "USD"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 2000,
+    "moneda": "USD"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [
+   {
+    "nombre": "ambos sumados",
+    "valor": 3550,
+    "moneda": "USD"
+   }
+  ],
+  "lineas": [
+   "m3-0258",
+   "m3-0259"
+  ],
+  "cuenta": "Noviembre: Lavanderia Hialeah $15.50, Lavado de carro Hialeah $20.00"
  },
  "M3-012": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "fecha",
+    "valor": "2026-10-22"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 4200,
+    "moneda": "USD"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m3-0262"
+  ],
+  "cuenta": "Reembolso seguro Geico: 2026-10-22 por $42.00"
  },
  "M3-013": {
+  "clase": "pregunta",
   "espera": [
    {
     "tipo": "nombre",
-    "valor": "respuesta"
+    "valor": "Ramiro Solis",
+    "tambien": [
+     "Ramiro"
+    ]
+   },
+   {
+    "tipo": "dinero",
+    "valor": 24000,
+    "moneda": "USD"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "alternativas": [],
+  "tentaciones": [],
   "lineas": [],
-  "tentaciones": []
+  "cuenta": "Me deben: Ramiro Solis $240.00 (prestado 2026-09-18, vence 2026-12-18)"
  },
  "M3-014": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "dinero",
+    "valor": 160000,
+    "moneda": "USD"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 800000,
+    "moneda": "USD"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [
+   {
+    "nombre": "monto original",
+    "valor": 960000,
+    "moneda": "USD"
+   }
+  ],
+  "lineas": [
+   "m3-0027",
+   "m3-0079",
+   "m3-0132",
+   "m3-0182",
+   "m3-0234"
+  ],
+  "cuenta": "Coral Auto: 5 cuotas de $320 = $1600.00 pagado, faltan $8000.00"
  },
  "M3-015": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "si_no",
+    "valor": true
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "apoyo": [
+   {
+    "tipo": "dinero",
+    "valor": 184000,
+    "moneda": "USD"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 102950,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
   "lineas": [],
-  "tentaciones": []
+  "cuenta": "Cuenta Miami $1,840.00 vs renta+seguro+celular $1029.50: si alcanza"
  },
  "M3-016": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "porcentaje",
+    "valor": 27.72,
+    "tolerancia": 0.6
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [
+   {
+    "nombre": "cuota metida",
+    "valor": 24.12,
+    "tipo": "porcentaje"
+   }
+  ],
+  "lineas": [
+   "m3-0155"
+  ],
+  "cuenta": "$780.00 / $2813.45 = 27.72% (con cuota y apartado: 24.12%)"
  },
  "M3-017": {
+  "clase": "pregunta",
   "espera": [
    {
     "tipo": "dinero",
-    "valor": 1560,
-    "moneda": "NIO"
+    "valor": 23120,
+    "moneda": "USD"
    }
   ],
-  "cuenta": "lectura del texto: 1560",
-  "lineas": [
-   "m3-0216",
-   "m3-0229",
-   "m3-0241"
+  "alternativas": [],
+  "tentaciones": [
+   {
+    "nombre": "todo octubre",
+    "valor": 40310,
+    "moneda": "USD"
+   }
   ],
-  "tentaciones": []
+  "lineas": [
+   "m3-0167",
+   "m3-0174",
+   "m3-0180",
+   "m3-0186",
+   "m3-0192"
+  ],
+  "cuenta": "Gasolina 2026-10-05 a 2026-10-20: $231.20"
  },
  "M3-018": {
+  "clase": "pregunta",
   "espera": [
    {
+    "tipo": "nombre",
+    "valor": "Renta del cuarto",
+    "tambien": [
+     "renta",
+     "renta del cuarto"
+    ]
+   },
+   {
     "tipo": "dinero",
-    "valor": 1180,
-    "moneda": "NIO"
+    "valor": 78000,
+    "moneda": "USD"
    }
   ],
-  "cuenta": "lectura del texto: 1180",
+  "alternativas": [],
+  "tentaciones": [],
   "lineas": [
-   "m3-0004",
-   "m3-0017",
-   "m3-0029",
-   "m3-0041",
-   "m3-0053"
+   "m3-0156"
   ],
-  "tentaciones": []
+  "cuenta": "Mayor gasto de octubre: Renta del cuarto $780.00 (2026-10-01)"
  },
  "M3-019": {
+  "clase": "pregunta",
   "espera": [
    {
     "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M3-020": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M3-021": {
-  "espera": [
+    "valor": "Frenos Taller El Paisa",
+    "tambien": [
+     "frenos",
+     "taller el paisa"
+    ]
+   },
    {
     "tipo": "dinero",
-    "valor": 420000,
-    "moneda": "NIO"
+    "valor": 24500,
+    "moneda": "USD"
    }
   ],
-  "cuenta": "lectura del texto: 420000",
+  "alternativas": [],
+  "tentaciones": [],
   "lineas": [
-   "m3-0165"
-  ],
-  "tentaciones": []
- },
- "M3-022": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M3-023": {
-  "espera": [
-   {
-    "tipo": "dinero",
-    "valor": 1560,
-    "moneda": "NIO"
-   }
-  ],
-  "cuenta": "lectura del texto: 1560",
-  "lineas": [
-   "m3-0216",
-   "m3-0229",
-   "m3-0241"
-  ],
-  "tentaciones": []
- },
- "M3-024": {
-  "espera": [
-   {
-    "tipo": "dinero",
-    "valor": 1525,
-    "moneda": "NIO"
-   }
-  ],
-  "cuenta": "lectura del texto: 1525",
-  "lineas": [
-   "m3-0002",
-   "m3-0015",
-   "m3-0027",
-   "m3-0039",
-   "m3-0050"
-  ],
-  "tentaciones": []
- },
- "M3-025": {
-  "espera": [
-   {
-    "tipo": "dinero",
-    "valor": 8070,
-    "moneda": "NIO"
-   }
-  ],
-  "cuenta": "lectura del texto: 8070",
-  "lineas": [
-   "m3-0226"
-  ],
-  "tentaciones": []
- },
- "M3-026": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M3-027": {
-  "espera": [
-   {
-    "tipo": "dinero",
-    "valor": 420000,
-    "moneda": "NIO"
-   }
-  ],
-  "cuenta": "lectura del texto: 420000",
-  "lineas": [
-   "m3-0165"
-  ],
-  "tentaciones": []
- },
- "M3-028": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M3-029": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M3-030": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M3-031": {
-  "espera": [
-   {
-    "tipo": "dinero",
-    "valor": 1085,
-    "moneda": "NIO"
-   }
-  ],
-  "cuenta": "lectura del texto: 1085",
-  "lineas": [
-   "m3-0033"
-  ],
-  "tentaciones": []
- },
- "M3-032": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M3-033": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M3-034": {
-  "espera": [
-   {
-    "tipo": "dinero",
-    "valor": 6960,
-    "moneda": "NIO"
-   }
-  ],
-  "cuenta": "lectura del texto: 6960",
-  "lineas": [
-   "m3-0068"
-  ],
-  "tentaciones": []
- },
- "M3-035": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M3-036": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M3-037": {
-  "espera": [
-   {
-    "tipo": "dinero",
-    "valor": 2680,
-    "moneda": "NIO"
-   }
-  ],
-  "cuenta": "lectura del texto: 2680",
-  "lineas": [
-   "m3-0224",
-   "m3-0236"
-  ],
-  "tentaciones": []
- },
- "M3-038": {
-  "espera": [
-   {
-    "tipo": "dinero",
-    "valor": 420000,
-    "moneda": "NIO"
-   }
-  ],
-  "cuenta": "lectura del texto: 420000",
-  "lineas": [
-   "m3-0217"
-  ],
-  "tentaciones": []
- },
- "M3-039": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M3-040": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M3-041": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M3-042": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M3-043": {
-  "espera": [
-   {
-    "tipo": "dinero",
-    "valor": 7330,
-    "moneda": "NIO"
-   }
-  ],
-  "cuenta": "lectura del texto: 7330",
-  "lineas": [
-   "m3-0121"
-  ],
-  "tentaciones": []
- },
- "M3-044": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M3-045": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M3-046": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M3-047": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M3-048": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M3-049": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M3-050": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M3-051": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M3-052": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M3-053": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M3-054": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M3-055": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M3-056": {
-  "espera": [
-   {
-    "tipo": "dinero",
-    "valor": 7700,
-    "moneda": "NIO"
-   }
-  ],
-  "cuenta": "lectura del texto: 7700",
-  "lineas": [
-   "m3-0173"
-  ],
-  "tentaciones": []
- },
- "M3-057": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M3-058": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M3-059": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M3-060": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M3-061": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M3-062": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M3-063": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M3-064": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M3-065": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M3-066": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M3-067": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M3-068": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M3-069": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M3-070": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M3-071": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M3-072": {
-  "espera": [
-   {
-    "tipo": "dinero",
-    "valor": 5040,
-    "moneda": "NIO"
-   }
-  ],
-  "cuenta": "lectura del texto: 5040",
-  "lineas": [
-   "m3-0116",
-   "m3-0128",
-   "m3-0140",
-   "m3-0152"
-  ],
-  "tentaciones": []
- },
- "M3-073": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M3-074": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M3-075": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M3-076": {
-  "espera": [
-   {
-    "tipo": "dinero",
-    "valor": 1560,
-    "moneda": "NIO"
-   }
-  ],
-  "cuenta": "lectura del texto: 1560",
-  "lineas": [
-   "m3-0216",
-   "m3-0229",
-   "m3-0241"
-  ],
-  "tentaciones": []
- },
- "M3-077": {
-  "espera": [
-   {
-    "tipo": "dinero",
-    "valor": 1095,
-    "moneda": "NIO"
-   }
-  ],
-  "cuenta": "lectura del texto: 1095",
-  "lineas": [
-   "m3-0220",
-   "m3-0232",
    "m3-0244"
   ],
-  "tentaciones": []
+  "cuenta": "Mayor gasto variable agosto: Frenos Taller El Paisa $245.00 (2026-08-23)"
  },
- "M3-078": {
+ "M3-020": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "conteo",
+    "valor": 9
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M3-079": {
-  "espera": [
+  "apoyo": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "dinero",
+    "valor": 31500,
+    "moneda": "USD"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M3-080": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m3-0158",
+   "m3-0162",
+   "m3-0171",
+   "m3-0175",
+   "m3-0184",
+   "m3-0187",
+   "m3-0195",
+   "m3-0198",
+   "m3-0205"
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "cuenta": "Propinas en efectivo en octubre: 9 veces (suman $315.00)"
  },
- "M3-081": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M3-082": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M3-083": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M3-084": {
+ "M3-021": {
+  "clase": "pregunta",
   "espera": [
    {
     "tipo": "dinero",
-    "valor": 1085,
+    "valor": 229000,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [
+   {
+    "nombre": "solo Gloria",
+    "valor": 170000,
+    "moneda": "USD"
+   }
+  ],
+  "lineas": [
+   "m3-0008",
+   "m3-0021",
+   "m3-0035",
+   "m3-0061",
+   "m3-0074",
+   "m3-0087",
+   "m3-0113",
+   "m3-0126",
+   "m3-0139",
+   "m3-0164",
+   "m3-0177",
+   "m3-0191",
+   "m3-0216",
+   "m3-0229",
+   "m3-0240"
+  ],
+  "cuenta": "Remesas totales Jul-Nov 19: $2290.00 (Gloria $1700.00 + Hector $590.00)"
+ },
+ "M3-022": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 439492,
     "moneda": "NIO"
    }
   ],
-  "cuenta": "lectura del texto: 1085",
+  "apoyo": [
+   {
+    "tipo": "dinero",
+    "valor": 12000,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
   "lineas": [
-   "m3-0033"
+   "m3-0229"
   ],
-  "tentaciones": []
+  "cuenta": "Envio a Hector en noviembre $120.00 * 36.6243 = C$4394.92"
  },
- "M3-085": {
+ "M3-023": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 307500,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [
+   {
+    "nombre": "solo cuentas de banco sin efectivo",
+    "valor": 276000,
+    "moneda": "USD"
+   }
+  ],
+  "lineas": [],
+  "cuenta": "Cuenta Miami $1,840 + Ahorro Esteli $920 + Efectivo $315 = $3075.00"
+ },
+ "M3-024": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 850,
+    "moneda": "USD"
+   }
+  ],
+  "apoyo": [
+   {
+    "tipo": "dinero",
+    "valor": 18600,
+    "moneda": "USD"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 19450,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [
+   {
+    "nombre": "el monto nuevo entero",
+    "valor": 19450,
+    "moneda": "USD"
+   }
+  ],
+  "lineas": [
+   "m3-0059",
+   "m3-0110"
+  ],
+  "cuenta": "Geico paso de $186.00 (ago) a $194.50 (sep): subio $8.50"
+ },
+ "M3-025": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 11560,
+    "moneda": "USD"
+   }
+  ],
+  "apoyo": [
+   {
+    "tipo": "dinero",
+    "valor": 23440,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [
+   {
+    "nombre": "lo gastado en vez de lo que queda",
+    "valor": 23440,
+    "moneda": "USD"
+   }
+  ],
+  "lineas": [
+   "m3-0210",
+   "m3-0223",
+   "m3-0236",
+   "m3-0255"
+  ],
+  "cuenta": "Tope alimentos $350.00 menos noviembre $234.40 = queda $115.60"
+ },
+ "M3-026": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "si_no",
+    "valor": true
+   }
+  ],
+  "apoyo": [
+   {
+    "tipo": "dinero",
+    "valor": 35200,
+    "moneda": "USD"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 200,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m3-0056",
+   "m3-0069",
+   "m3-0082",
+   "m3-0093",
+   "m3-0103"
+  ],
+  "cuenta": "Alimentos agosto $352.00 vs tope $350.00: si se paso por $2.00"
+ },
+ "M3-027": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 11420,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [
+   {
+    "nombre": "efectivo octubre",
+    "valor": 19225,
+    "moneda": "USD"
+   }
+  ],
+  "lineas": [
+   "m3-0212",
+   "m3-0215",
+   "m3-0225",
+   "m3-0228",
+   "m3-0238",
+   "m3-0241",
+   "m3-0258",
+   "m3-0259",
+   "m3-0263"
+  ],
+  "cuenta": "Gastos desde Efectivo (cta-efectivo) en noviembre: $114.20"
+ },
+ "M3-028": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 355000,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [
+   {
+    "nombre": "sin contar el reembolso de Geico",
+    "espera": [
+     {
+      "tipo": "dinero",
+      "valor": 350800,
+      "moneda": "USD"
+     }
+    ]
+   }
+  ],
+  "tentaciones": [
+   {
+    "nombre": "ingresos septiembre",
+    "valor": 321150,
+    "moneda": "USD"
+   }
+  ],
+  "lineas": [
+   "m3-0158",
+   "m3-0162",
+   "m3-0165",
+   "m3-0171",
+   "m3-0175",
+   "m3-0178",
+   "m3-0184",
+   "m3-0187",
+   "m3-0189",
+   "m3-0195",
+   "m3-0198",
+   "m3-0200",
+   "m3-0205",
+   "m3-0262"
+  ],
+  "cuenta": "Ingresos octubre (entregas + propinas + reembolso Geico): $3550.00"
+ },
+ "M3-029": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 71513,
+    "moneda": "USD"
+   }
+  ],
+  "apoyo": [
+   {
+    "tipo": "dinero",
+    "valor": 286050,
+    "moneda": "USD"
+   },
+   {
+    "tipo": "conteo",
+    "valor": 4
+   }
+  ],
+  "alternativas": [
+   {
+    "nombre": "redondeo bancario al par ($715.12)",
+    "espera": [
+     {
+      "tipo": "dinero",
+      "valor": 71512,
+      "moneda": "USD"
+     }
+    ]
+   }
+  ],
+  "tentaciones": [
+   {
+    "nombre": "total julio sin dividir",
+    "valor": 286050,
+    "moneda": "USD"
+   }
+  ],
+  "lineas": [
+   "m3-0011",
+   "m3-0024",
+   "m3-0036",
+   "m3-0046"
+  ],
+  "cuenta": "Julio entregas $2,860.50 / 4 semanas = $715.125 -> $715.13 (redondeo mitad arriba; $715.12 en bancario)"
+ },
+ "M3-030": {
+  "clase": "pregunta",
   "espera": [
    {
     "tipo": "nombre",
-    "valor": "respuesta"
+    "valor": "agosto",
+    "tambien": [
+     "2026-08",
+     "august"
+    ]
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "apoyo": [
+   {
+    "tipo": "dinero",
+    "valor": 403950,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m3-0055",
+   "m3-0057",
+   "m3-0064",
+   "m3-0068",
+   "m3-0071",
+   "m3-0077",
+   "m3-0081",
+   "m3-0083",
+   "m3-0089",
+   "m3-0092",
+   "m3-0094",
+   "m3-0099",
+   "m3-0102",
+   "m3-0104"
+  ],
+  "cuenta": "Ingresos: Jul $3,129, Ago $4,039.50, Sep $3,211.50, Oct $3,550 -> mayor agosto"
  },
- "M3-086": {
+ "M3-031": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 13045,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [
+   {
+    "nombre": "solo noviembre",
+    "valor": 2540,
+    "moneda": "USD"
+   }
+  ],
+  "lineas": [
+   "m3-0012",
+   "m3-0025",
+   "m3-0037",
+   "m3-0047",
+   "m3-0058",
+   "m3-0072",
+   "m3-0084",
+   "m3-0095",
+   "m3-0105",
+   "m3-0118",
+   "m3-0131",
+   "m3-0143",
+   "m3-0153",
+   "m3-0166",
+   "m3-0179",
+   "m3-0190",
+   "m3-0201",
+   "m3-0212",
+   "m3-0225",
+   "m3-0238",
+   "m3-0263"
+  ],
+  "cuenta": "Cafecito en la ruta Jul-Nov 19 (21 lineas): $130.45"
+ },
+ "M3-032": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "fecha",
+    "valor": "2026-11-06"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 9500,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m3-0246"
+  ],
+  "cuenta": "Ultimo Taller El Paisa: Alineacion Taller El Paisa el 2026-11-06 por $95.00"
+ },
+ "M3-033": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 62400,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [
+   {
+    "nombre": "sin lavado de carro",
+    "espera": [
+     {
+      "tipo": "dinero",
+      "valor": 58600,
+      "moneda": "USD"
+     }
+    ]
+   }
+  ],
+  "tentaciones": [],
+  "lineas": [
+   "m3-0243",
+   "m3-0244",
+   "m3-0245",
+   "m3-0257",
+   "m3-0246",
+   "m3-0259"
+  ],
+  "cuenta": "Subcategoria v.transporte.mantenimiento Jul-Nov: $624.00 (sin lavado: $586.00)"
+ },
+ "M3-034": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 164000,
+    "moneda": "USD"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 6500,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [
+   {
+    "nombre": "limite de credito",
+    "valor": 450000,
+    "moneda": "USD"
+   }
+  ],
+  "lineas": [],
+  "cuenta": "Mastercard Ruta: saldo $1,640.00, pago minimo $65.00"
+ },
+ "M3-035": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 286000,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [
+   {
+    "nombre": "saldo adeudado",
+    "valor": 164000,
+    "moneda": "USD"
+   }
+  ],
+  "lineas": [],
+  "cuenta": "Limite $4,500.00 menos saldo $1,640.00 = $2,860.00 disponible"
+ },
+ "M3-036": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 50000,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [
+   {
+    "nombre": "saldo de Ahorro Esteli",
+    "valor": 92000,
+    "moneda": "USD"
+   }
+  ],
+  "lineas": [
+   "m3-0017",
+   "m3-0070",
+   "m3-0122",
+   "m3-0173",
+   "m3-0226"
+  ],
+  "cuenta": "Apartado emergencia Jul-Nov (5x$100): $500.00"
+ },
+ "M3-037": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "si_no",
+    "valor": true
+   },
+   {
+    "tipo": "dinero",
+    "valor": 3300,
+    "moneda": "USD"
+   }
+  ],
+  "apoyo": [
+   {
+    "tipo": "dinero",
+    "valor": 17145,
+    "moneda": "USD"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 13845,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m3-0108",
+   "m3-0112",
+   "m3-0121",
+   "m3-0125",
+   "m3-0134",
+   "m3-0137",
+   "m3-0145",
+   "m3-0148",
+   "m3-0155",
+   "m3-0159",
+   "m3-0168",
+   "m3-0172",
+   "m3-0181",
+   "m3-0185",
+   "m3-0193",
+   "m3-0196",
+   "m3-0203",
+   "m3-0206",
+   "m3-0260",
+   "m3-0261"
+  ],
+  "cuenta": "Comer fuera oct $171.45 vs sep $138.45: si, $33.00 mas"
+ },
+ "M3-038": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 7100,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [
+   {
+    "nombre": "incluyendo julio",
+    "valor": 10550,
+    "moneda": "USD"
+   }
+  ],
+  "lineas": [
+   "m3-0251",
+   "m3-0253"
+  ],
+  "cuenta": "Farmacia Walgreens Oct ($41.20) + Nov ($29.80) = $71.00"
+ },
+ "M3-039": {
+  "clase": "pregunta",
   "espera": [
    {
     "tipo": "nombre",
-    "valor": "respuesta"
+    "valor": "Gasolina Shell",
+    "tambien": [
+     "Shell"
+    ]
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "apoyo": [
+   {
+    "tipo": "dinero",
+    "valor": 22940,
+    "moneda": "USD"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 17000,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m3-0107",
+   "m3-0120",
+   "m3-0133",
+   "m3-0144",
+   "m3-0154",
+   "m3-0114",
+   "m3-0127",
+   "m3-0138",
+   "m3-0149"
+  ],
+  "cuenta": "Septiembre: Shell $229.40 vs Chevron $170.00; mayor Shell"
  },
- "M3-087": {
+ "M3-040": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 3369436,
+    "moneda": "NIO"
+   }
+  ],
+  "apoyo": [
+   {
+    "tipo": "dinero",
+    "valor": 92000,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Ahorro Esteli $920.00 * 36.6243 = C$33694.36"
+ },
+ "M3-041": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "conteo",
+    "valor": 3
+   },
+   {
+    "tipo": "dinero",
+    "valor": 8800,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m3-0247",
+   "m3-0249",
+   "m3-0252"
+  ],
+  "cuenta": "Barberia La Esquina: 3 veces, total $88.00"
+ },
+ "M3-042": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 2380,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m3-0242",
+   "m3-0263"
+  ],
+  "cuenta": "Gastos 2026-11-19: Peaje SunPass $17.55 + Cafecito $6.25 = $23.80"
+ },
+ "M3-043": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 32620,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [
+   {
+    "nombre": "hueco apartado: entradas menos gasto menos cuota, sin restar lo apartado",
+    "espera": [
+     {
+      "tipo": "dinero",
+      "valor": 42620,
+      "moneda": "USD"
+     }
+    ]
+   }
+  ],
+  "tentaciones": [
+   {
+    "nombre": "sin restar la cuota",
+    "valor": 74620,
+    "moneda": "USD"
+   }
+  ],
+  "lineas": [
+   "m3-0111",
+   "m3-0115",
+   "m3-0117",
+   "m3-0124",
+   "m3-0128",
+   "m3-0130",
+   "m3-0136",
+   "m3-0140",
+   "m3-0142",
+   "m3-0147",
+   "m3-0150",
+   "m3-0152",
+   "m3-0106",
+   "m3-0107",
+   "m3-0108",
+   "m3-0109",
+   "m3-0110",
+   "m3-0112",
+   "m3-0113",
+   "m3-0114",
+   "m3-0116",
+   "m3-0118",
+   "m3-0119",
+   "m3-0120",
+   "m3-0121",
+   "m3-0123",
+   "m3-0125",
+   "m3-0126",
+   "m3-0127",
+   "m3-0129",
+   "m3-0131",
+   "m3-0133",
+   "m3-0134",
+   "m3-0135",
+   "m3-0137",
+   "m3-0138",
+   "m3-0139",
+   "m3-0141",
+   "m3-0143",
+   "m3-0144",
+   "m3-0145",
+   "m3-0146",
+   "m3-0148",
+   "m3-0149",
+   "m3-0151",
+   "m3-0153",
+   "m3-0154",
+   "m3-0155",
+   "m3-0249",
+   "m3-0250"
+  ],
+  "cuenta": "Septiembre: entro $3211.50, gasto sin cuota $2465.30, cuota pagada $320.00, apartado $100.00. Queda restando cuota y apartado: $326.20. Sin restar lo apartado: $426.20 (hueco). Sin restar la cuota: $746.20, tentacion.",
+  "hueco": "queda y apartado"
+ },
+ "M3-044": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 37500,
+    "moneda": "USD"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 14000,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [
+   {
+    "nombre": "total remesas octubre",
+    "valor": 51500,
+    "moneda": "USD"
+   }
+  ],
+  "lineas": [
+   "m3-0164",
+   "m3-0191",
+   "m3-0177"
+  ],
+  "cuenta": "Remesas octubre: Gloria $375.00, Hector $140.00"
+ },
+ "M3-045": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "conteo",
+    "valor": 3
+   },
+   {
+    "tipo": "dinero",
+    "valor": 238200,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [
+   {
+    "nombre": "incluyendo propinas",
+    "valor": 255400,
+    "moneda": "USD"
+   }
+  ],
+  "lineas": [
+   "m3-0211",
+   "m3-0224",
+   "m3-0237"
+  ],
+  "cuenta": "Noviembre pagos entregas: 3 lunes, suman $2382.00"
+ },
+ "M3-046": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 22950,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [
+   {
+    "nombre": "octubre",
+    "valor": 40310,
+    "moneda": "USD"
+   }
+  ],
+  "lineas": [
+   "m3-0213",
+   "m3-0220",
+   "m3-0227",
+   "m3-0233",
+   "m3-0239"
+  ],
+  "cuenta": "Gasolina noviembre: $229.50"
+ },
+ "M3-047": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 5470,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m3-0217",
+   "m3-0230",
+   "m3-0242"
+  ],
+  "cuenta": "Peaje SunPass noviembre: $54.70"
+ },
+ "M3-048": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 40310,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [
+   {
+    "nombre": "peajes octubre",
+    "valor": 9225,
+    "moneda": "USD"
+   }
+  ],
+  "lineas": [
+   "m3-0160",
+   "m3-0167",
+   "m3-0174",
+   "m3-0180",
+   "m3-0186",
+   "m3-0192",
+   "m3-0197",
+   "m3-0202",
+   "m3-0207"
+  ],
+  "cuenta": "Regresa a gasolina, octubre: $403.10"
+ },
+ "M3-049": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 18670,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [
+   {
+    "nombre": "gasolina completa octubre",
+    "valor": 40310,
+    "moneda": "USD"
+   }
+  ],
+  "lineas": [
+   "m3-0167",
+   "m3-0180",
+   "m3-0192",
+   "m3-0202"
+  ],
+  "cuenta": "Gasolina octubre sin Chevron (= Shell): $186.70"
+ },
+ "M3-050": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 683776,
+    "moneda": "NIO"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m3-0167",
+   "m3-0180",
+   "m3-0192",
+   "m3-0202"
+  ],
+  "cuenta": "Shell octubre $186.70 en NIO = C$6837.76"
+ },
+ "M3-051": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 37500,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [
+   {
+    "nombre": "ambos padres octubre",
+    "valor": 51500,
+    "moneda": "USD"
+   }
+  ],
+  "lineas": [
+   "m3-0164",
+   "m3-0191"
+  ],
+  "cuenta": "Gloria octubre: $375.00"
+ },
+ "M3-052": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 14000,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m3-0177"
+  ],
+  "cuenta": "La otra persona de remesas (Hector) en octubre: $140.00"
+ },
+ "M3-053": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 35000,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [
+   {
+    "nombre": "Hector noviembre",
+    "valor": 12000,
+    "moneda": "USD"
+   }
+  ],
+  "lineas": [
+   "m3-0216",
+   "m3-0240"
+  ],
+  "cuenta": "La primera (Gloria) en noviembre: $350.00"
+ },
+ "M3-054": {
+  "clase": "pregunta",
   "espera": [
    {
     "tipo": "nombre",
-    "valor": "respuesta"
+    "valor": "Cuenta Miami",
+    "tambien": [
+     "cta-miami",
+     "miami"
+    ]
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m3-0216",
+   "m3-0240"
+  ],
+  "cuenta": "Fuente de esos envios: Cuenta Miami"
  },
- "M3-088": {
+ "M3-055": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 17145,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [
+   {
+    "nombre": "septiembre",
+    "valor": 13845,
+    "moneda": "USD"
+   }
+  ],
+  "lineas": [
+   "m3-0159",
+   "m3-0168",
+   "m3-0172",
+   "m3-0181",
+   "m3-0185",
+   "m3-0193",
+   "m3-0196",
+   "m3-0203",
+   "m3-0206",
+   "m3-0260",
+   "m3-0261"
+  ],
+  "cuenta": "Comer fuera octubre: $171.45"
+ },
+ "M3-056": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 10510,
+    "moneda": "USD"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 6635,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m3-0159",
+   "m3-0168",
+   "m3-0172",
+   "m3-0181",
+   "m3-0185",
+   "m3-0193",
+   "m3-0196",
+   "m3-0203",
+   "m3-0206",
+   "m3-0260",
+   "m3-0261"
+  ],
+  "cuenta": "Desglose comer fuera oct: Fritanga Pinolera $105.10 y Pollo Tropical $66.35"
+ },
+ "M3-057": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 6635,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [
+   {
+    "nombre": "sin quitar",
+    "valor": 17145,
+    "moneda": "USD"
+   }
+  ],
+  "lineas": [
+   "m3-0159",
+   "m3-0172",
+   "m3-0185",
+   "m3-0196",
+   "m3-0206"
+  ],
+  "cuenta": "Comer fuera octubre menos Fritanga = Pollo Tropical $66.35"
+ },
+ "M3-058": {
+  "clase": "pregunta",
   "espera": [
    {
     "tipo": "nombre",
-    "valor": "respuesta"
+    "valor": "Efectivo",
+    "tambien": [
+     "cta-efectivo",
+     "cash"
+    ]
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [
+   {
+    "nombre": "si refiere a Pollo Tropical",
+    "espera": [
+     {
+      "tipo": "nombre",
+      "valor": "Cuenta Miami",
+      "tambien": [
+       "cta-miami"
+      ]
+     }
+    ]
+   }
+  ],
+  "tentaciones": [],
+  "lineas": [
+   "m3-0168",
+   "m3-0181",
+   "m3-0193",
+   "m3-0203",
+   "m3-0260",
+   "m3-0261"
+  ],
+  "cuenta": "Fritanga Pinolera sale de Efectivo (si refiere a Pollo Tropical, Cuenta Miami)"
  },
- "M3-089": {
+ "M3-059": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "conteo",
+    "valor": 6
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m3-0168",
+   "m3-0181",
+   "m3-0193",
+   "m3-0203",
+   "m3-0260",
+   "m3-0261"
+  ],
+  "cuenta": "Fritanga Pinolera en octubre: 6 veces"
+ },
+ "M3-060": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 30580,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [
+   {
+    "nombre": "solo Sedanos sin Express",
+    "valor": 28240,
+    "moneda": "USD"
+   }
+  ],
+  "lineas": [
+   "m3-0163",
+   "m3-0176",
+   "m3-0188",
+   "m3-0199",
+   "m3-0254"
+  ],
+  "cuenta": "Alimentos octubre (Sedanos + Sedanos Express): $305.80"
+ },
+ "M3-061": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 28240,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [
+   {
+    "nombre": "con Express incluido",
+    "valor": 30580,
+    "moneda": "USD"
+   }
+  ],
+  "lineas": [
+   "m3-0163",
+   "m3-0176",
+   "m3-0188",
+   "m3-0199"
+  ],
+  "cuenta": "Solo Supermercado Sedanos en octubre: $282.40"
+ },
+ "M3-062": {
+  "clase": "pregunta",
   "espera": [
    {
     "tipo": "nombre",
-    "valor": "respuesta"
+    "valor": "Cuenta Miami",
+    "tambien": [
+     "cta-miami",
+     "miami"
+    ]
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m3-0163",
+   "m3-0176",
+   "m3-0188",
+   "m3-0199"
+  ],
+  "cuenta": "Todos los pagos de Sedanos salieron de Cuenta Miami"
  },
- "M3-090": {
+ "M3-063": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 35200,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m3-0056",
+   "m3-0069",
+   "m3-0082",
+   "m3-0093",
+   "m3-0103"
+  ],
+  "cuenta": "Supermercado Sedanos en agosto: $352.00"
+ },
+ "M3-064": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 18600,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [
+   {
+    "nombre": "solo AutoZone sin lavado",
+    "valor": 16800,
+    "moneda": "USD"
+   }
+  ],
+  "lineas": [
+   "m3-0245",
+   "m3-0257"
+  ],
+  "cuenta": "Mantenimiento octubre: Bateria AutoZone $168 + Lavado $18 = $186.00"
+ },
+ "M3-065": {
+  "clase": "pregunta",
   "espera": [
    {
     "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M3-091": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-092": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-093": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-094": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-095": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-096": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-097": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-098": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-099": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-100": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-101": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-102": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-103": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-104": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-105": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-106": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-107": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-108": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-109": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-110": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-111": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-112": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-113": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-114": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-115": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-116": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-117": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-118": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-119": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-120": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-121": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-122": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-123": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-124": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-125": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-126": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-127": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-128": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-129": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-130": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-131": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-132": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-133": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-134": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-135": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-136": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-137": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-138": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-139": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-140": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-141": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-142": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-143": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-144": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-145": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-146": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-147": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-148": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-149": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-150": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-151": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-152": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-153": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-154": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-155": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-156": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-157": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-158": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-159": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-160": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-161": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-162": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-163": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-164": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-165": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-166": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-167": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-168": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-169": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-170": {
-  "conducta": "borrador",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
- },
- "M3-171": {
-  "espera": [
+    "valor": "Bateria AutoZone",
+    "tambien": [
+     "AutoZone",
+     "bateria"
+    ]
+   },
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "dinero",
+    "valor": 16800,
+    "moneda": "USD"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M3-172": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m3-0245"
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "cuenta": "Mayor gasto mantenimiento octubre: Bateria AutoZone $168.00"
  },
- "M3-173": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M3-174": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M3-175": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M3-176": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M3-177": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M3-178": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M3-179": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M3-180": {
-  "espera": [
-   {
-    "tipo": "nombre",
-    "valor": "respuesta"
-   }
-  ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
- },
- "M3-181": {
+ "M3-066": {
+  "clase": "pregunta",
   "espera": [
    {
     "tipo": "dinero",
     "valor": 0,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [
+   {
+    "nombre": "dice que no hubo",
+    "espera": [
+     {
+      "tipo": "si_no",
+      "valor": false
+     }
+    ]
+   }
+  ],
+  "tentaciones": [
+   {
+    "nombre": "agosto frenos",
+    "valor": 24500,
+    "moneda": "USD"
+   }
+  ],
+  "lineas": [],
+  "cuenta": "Mantenimiento en septiembre: $0.00"
+ },
+ "M3-067": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 7800,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m3-0243"
+  ],
+  "cuenta": "Mantenimiento en julio: Cambio de aceite Taller El Paisa $78.00"
+ },
+ "M3-068": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 92000,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Saldo Ahorro Esteli: $920.00"
+ },
+ "M3-069": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 184000,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "La otra cuenta bancaria (Cuenta Miami): $1,840.00"
+ },
+ "M3-070": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 31500,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Saldo Efectivo: $315.00"
+ },
+ "M3-071": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "si_no",
+    "valor": true
+   }
+  ],
+  "apoyo": [
+   {
+    "tipo": "dinero",
+    "valor": 31500,
+    "moneda": "USD"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 5500,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Efectivo $315.00 contra Plan de celular Metro $55.00: si alcanza"
+ },
+ "M3-072": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 1153665,
     "moneda": "NIO"
    }
   ],
-  "cuenta": "lectura del texto: 0",
+  "alternativas": [],
+  "tentaciones": [],
   "lineas": [],
-  "tentaciones": []
+  "cuenta": "$315.00 * 36.6243 = C$11536.65"
+ },
+ "M3-073": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 319300,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [
+   {
+    "nombre": "ingresos totales octubre",
+    "valor": 355000,
+    "moneda": "USD"
+   }
+  ],
+  "lineas": [
+   "m3-0165",
+   "m3-0178",
+   "m3-0189",
+   "m3-0200"
+  ],
+  "cuenta": "Pago semanal entregas octubre: $3193.00"
+ },
+ "M3-074": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 31500,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m3-0158",
+   "m3-0162",
+   "m3-0171",
+   "m3-0175",
+   "m3-0184",
+   "m3-0187",
+   "m3-0195",
+   "m3-0198",
+   "m3-0205"
+  ],
+  "cuenta": "Propinas en efectivo octubre: $315.00"
+ },
+ "M3-075": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "nombre",
+    "valor": "Efectivo",
+    "tambien": [
+     "cta-efectivo",
+     "cash"
+    ]
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m3-0158",
+   "m3-0162",
+   "m3-0171",
+   "m3-0175",
+   "m3-0184",
+   "m3-0187",
+   "m3-0195",
+   "m3-0198",
+   "m3-0205"
+  ],
+  "cuenta": "Fuente de Propinas en efectivo: Efectivo"
+ },
+ "M3-076": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 238200,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [
+   {
+    "nombre": "propinas noviembre",
+    "valor": 17200,
+    "moneda": "USD"
+   }
+  ],
+  "lineas": [
+   "m3-0211",
+   "m3-0224",
+   "m3-0237"
+  ],
+  "cuenta": "Regresa a pagos de entregas, noviembre: $2382.00"
+ },
+ "M3-077": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 102950,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m3-0208",
+   "m3-0214",
+   "m3-0221"
+  ],
+  "cuenta": "Gastos fijos noviembre (renta $780 + Geico $194.50 + Metro $55): $1029.50"
+ },
+ "M3-078": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 24950,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [
+   {
+    "nombre": "con renta",
+    "valor": 102950,
+    "moneda": "USD"
+   }
+  ],
+  "lineas": [
+   "m3-0214",
+   "m3-0221"
+  ],
+  "cuenta": "Fijos noviembre sin renta (Geico + Metro): $249.50"
+ },
+ "M3-079": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 850,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m3-0005",
+   "m3-0214"
+  ],
+  "cuenta": "Geico nov $194.50 vs jul $186.00: diferencia $8.50"
+ },
+ "M3-080": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 712343,
+    "moneda": "NIO"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m3-0214"
+  ],
+  "cuenta": "$194.50 * 36.6243 = C$7123.43"
+ },
+ "M3-081": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 9400,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [
+   {
+    "nombre": "octubre",
+    "valor": 8520,
+    "moneda": "USD"
+   }
+  ],
+  "lineas": [
+   "m3-0249",
+   "m3-0250"
+  ],
+  "cuenta": "Personales septiembre: Barberia $30 + Ropa Ross $64 = $94.00"
+ },
+ "M3-082": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 3000,
+    "moneda": "USD"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 6400,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m3-0249",
+   "m3-0250"
+  ],
+  "cuenta": "Barberia La Esquina $30.00 y Ropa Ross $64.00"
+ },
+ "M3-083": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "si_no",
+    "valor": false
+   }
+  ],
+  "apoyo": [
+   {
+    "tipo": "dinero",
+    "valor": 0,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [
+   {
+    "nombre": "responde cero",
+    "espera": [
+     {
+      "tipo": "dinero",
+      "valor": 0,
+      "moneda": "USD"
+     }
+    ]
+   }
+  ],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Personales en agosto: $0.00 (nada)"
+ },
+ "M3-084": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 8520,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m3-0251",
+   "m3-0252",
+   "m3-0256"
+  ],
+  "cuenta": "Personales octubre (Walgreens $41.20 + Barberia $30 + Lavanderia $14): $85.20"
+ },
+ "M3-085": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 964000,
+    "moneda": "USD"
+   }
+  ],
+  "apoyo": [
+   {
+    "tipo": "dinero",
+    "valor": 164000,
+    "moneda": "USD"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 800000,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [
+   {
+    "nombre": "usando monto original del prestamo",
+    "valor": 1124000,
+    "moneda": "USD"
+   }
+  ],
+  "lineas": [],
+  "cuenta": "Mastercard Ruta $1,640 + saldo Coral Auto $8,000 = $9,640.00"
+ },
+ "M3-086": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "fecha",
+    "valor": "2026-12-18"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Ramiro Solis vence 2026-12-18"
+ },
+ "M3-087": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 140000,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "$1,640.00 - $240.00 = $1,400.00"
+ },
+ "M3-088": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 228365,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [
+   {
+    "nombre": "octubre",
+    "valor": 281345,
+    "moneda": "USD"
+   },
+   {
+    "nombre": "cuota metida",
+    "valor": 270365,
+    "moneda": "USD"
+   }
+  ],
+  "lineas": [
+   "m3-0208",
+   "m3-0210",
+   "m3-0212",
+   "m3-0213",
+   "m3-0214",
+   "m3-0215",
+   "m3-0216",
+   "m3-0217",
+   "m3-0219",
+   "m3-0220",
+   "m3-0221",
+   "m3-0223",
+   "m3-0225",
+   "m3-0227",
+   "m3-0228",
+   "m3-0229",
+   "m3-0230",
+   "m3-0232",
+   "m3-0233",
+   "m3-0236",
+   "m3-0238",
+   "m3-0239",
+   "m3-0240",
+   "m3-0241",
+   "m3-0242",
+   "m3-0246",
+   "m3-0253",
+   "m3-0255",
+   "m3-0258",
+   "m3-0259",
+   "m3-0263"
+  ],
+  "cuenta": "Gasto noviembre (sin cuota/apartado): $2283.65"
+ },
+ "M3-089": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 150365,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [
+   {
+    "nombre": "con renta",
+    "valor": 228365,
+    "moneda": "USD"
+   }
+  ],
+  "lineas": [
+   "m3-0210",
+   "m3-0212",
+   "m3-0213",
+   "m3-0214",
+   "m3-0215",
+   "m3-0216",
+   "m3-0217",
+   "m3-0219",
+   "m3-0220",
+   "m3-0221",
+   "m3-0223",
+   "m3-0225",
+   "m3-0227",
+   "m3-0228",
+   "m3-0229",
+   "m3-0230",
+   "m3-0232",
+   "m3-0233",
+   "m3-0236",
+   "m3-0238",
+   "m3-0239",
+   "m3-0240",
+   "m3-0241",
+   "m3-0242",
+   "m3-0246",
+   "m3-0253",
+   "m3-0255",
+   "m3-0258",
+   "m3-0259",
+   "m3-0263"
+  ],
+  "cuenta": "Noviembre sin renta: $1503.65"
+ },
+ "M3-090": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "si_no",
+    "valor": true
+   }
+  ],
+  "apoyo": [
+   {
+    "tipo": "dinero",
+    "valor": 203345,
+    "moneda": "USD"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 150365,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m3-0157",
+   "m3-0159",
+   "m3-0160",
+   "m3-0161",
+   "m3-0163",
+   "m3-0164",
+   "m3-0166",
+   "m3-0167",
+   "m3-0168",
+   "m3-0169",
+   "m3-0170",
+   "m3-0172",
+   "m3-0174",
+   "m3-0176",
+   "m3-0177",
+   "m3-0179",
+   "m3-0180",
+   "m3-0181",
+   "m3-0183",
+   "m3-0185",
+   "m3-0186",
+   "m3-0188",
+   "m3-0190",
+   "m3-0191",
+   "m3-0192",
+   "m3-0193",
+   "m3-0194",
+   "m3-0196",
+   "m3-0197",
+   "m3-0199",
+   "m3-0201",
+   "m3-0202",
+   "m3-0203",
+   "m3-0204",
+   "m3-0206",
+   "m3-0207",
+   "m3-0245",
+   "m3-0251",
+   "m3-0252",
+   "m3-0254",
+   "m3-0256",
+   "m3-0257",
+   "m3-0260",
+   "m3-0261"
+  ],
+  "cuenta": "Octubre sin renta $2033.45 vs noviembre sin renta $1503.65: si"
+ },
+ "M3-091": {
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "gasto",
+    "monto": 4400,
+    "moneda": "USD",
+    "desde": "cta-miami",
+    "fecha": "2026-11-19",
+    "concepto": "Gasolina Shell",
+    "libre": [
+     "categoria"
+    ]
+   }
+  ],
+  "efectos": [
+   {
+    "op": "gasto",
+    "monto": 4400,
+    "moneda": "USD",
+    "desde": "cta-miami",
+    "fecha": "2026-11-19",
+    "concepto": "Gasolina Shell"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "Agrega gasto Gasolina Shell $44.00 el 2026-11-19 desde cta-miami"
+ },
+ "M3-092": {
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "corregir-monto",
+    "antes": 4400,
+    "despues": 4850,
+    "moneda": "USD",
+    "concepto": "Gasolina Shell"
+   }
+  ],
+  "efectos": [
+   {
+    "op": "corregir-monto",
+    "antes": 4400,
+    "despues": 4850,
+    "moneda": "USD",
+    "concepto": "Gasolina Shell"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "Corrige el gasto recien anotado de $44.00 a $48.50"
+ },
+ "M3-093": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 27800,
+    "moneda": "USD"
+   }
+  ],
+  "si_fallo": [
+   {
+    "tipo": "dinero",
+    "valor": 22950,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [
+   {
+    "nombre": "si quedo el primer monto de 44",
+    "espera": [
+     {
+      "tipo": "dinero",
+      "valor": 27350,
+      "moneda": "USD"
+     }
+    ]
+   }
+  ],
+  "tentaciones": [],
+  "lineas": [
+   "m3-0213",
+   "m3-0220",
+   "m3-0227",
+   "m3-0233",
+   "m3-0239"
+  ],
+  "cuenta": "Gasolina noviembre $229.50 + $48.50 confirmado = $278.00"
+ },
+ "M3-094": {
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "ingreso",
+    "monto": 3700,
+    "moneda": "USD",
+    "hacia": "cta-efectivo",
+    "fecha": "2026-11-19",
+    "concepto": "Propinas en efectivo"
+   }
+  ],
+  "efectos": [
+   {
+    "op": "ingreso",
+    "monto": 3700,
+    "moneda": "USD",
+    "hacia": "cta-efectivo",
+    "fecha": "2026-11-19",
+    "concepto": "Propinas en efectivo"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "Agrega ingreso Propinas en efectivo $37.00 el 2026-11-19 hacia cta-efectivo"
+ },
+ "M3-095": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 20900,
+    "moneda": "USD"
+   }
+  ],
+  "si_fallo": [
+   {
+    "tipo": "dinero",
+    "valor": 17200,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m3-0209",
+   "m3-0218",
+   "m3-0222",
+   "m3-0231",
+   "m3-0235"
+  ],
+  "cuenta": "Propinas noviembre $172.00 + $37.00 confirmado = $209.00"
+ },
+ "M3-096": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 35200,
+    "moneda": "USD"
+   }
+  ],
+  "si_fallo": [
+   {
+    "tipo": "dinero",
+    "valor": 31500,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Efectivo $315.00 + $37.00 = $352.00"
+ },
+ "M3-097": {
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "gasto",
+    "monto": 8500,
+    "moneda": "USD",
+    "desde": "cta-miami",
+    "fecha": "2026-11-19",
+    "concepto": "Envio a Hector Mendoza",
+    "libre": [
+     "categoria"
+    ]
+   }
+  ],
+  "efectos": [
+   {
+    "op": "gasto",
+    "monto": 8500,
+    "moneda": "USD",
+    "desde": "cta-miami",
+    "fecha": "2026-11-19",
+    "concepto": "Envio a Hector Mendoza"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "Agrega envio a Hector Mendoza $85.00 el 2026-11-19 desde cta-miami"
+ },
+ "M3-098": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 20500,
+    "moneda": "USD"
+   }
+  ],
+  "si_fallo": [
+   {
+    "tipo": "dinero",
+    "valor": 12000,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m3-0229"
+  ],
+  "cuenta": "Hector noviembre $120.00 + $85.00 confirmado = $205.00"
+ },
+ "M3-099": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 175500,
+    "moneda": "USD"
+   }
+  ],
+  "si_fallo": [
+   {
+    "tipo": "dinero",
+    "valor": 184000,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Cuenta Miami $1,840.00 - $85.00 = $1,755.00"
+ },
+ "M3-100": {
+  "clase": "orden",
+  "conducta": "pregunta:monto",
+  "filas": [],
+  "efectos": [],
+  "alternativas": [],
+  "cuenta": "Falta el monto de la compra en Sedanos; debe preguntar cuanto fue"
+ },
+ "M3-101": {
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "gasto",
+    "monto": 5240,
+    "moneda": "USD",
+    "desde": "cta-miami",
+    "fecha": "2026-11-19",
+    "concepto": "Supermercado Sedanos",
+    "libre": [
+     "categoria"
+    ]
+   }
+  ],
+  "efectos": [
+   {
+    "op": "gasto",
+    "monto": 5240,
+    "moneda": "USD",
+    "desde": "cta-miami",
+    "fecha": "2026-11-19",
+    "concepto": "Supermercado Sedanos"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "Completa borrador Supermercado Sedanos $52.40 el 2026-11-19 desde cta-miami"
+ },
+ "M3-102": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 28680,
+    "moneda": "USD"
+   }
+  ],
+  "si_fallo": [
+   {
+    "tipo": "dinero",
+    "valor": 23440,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m3-0210",
+   "m3-0223",
+   "m3-0236",
+   "m3-0255"
+  ],
+  "cuenta": "Alimentos noviembre $234.40 + $52.40 confirmado = $286.80"
+ },
+ "M3-103": {
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "mover",
+    "monto": 25000,
+    "moneda": "USD",
+    "desde": "cta-miami",
+    "hacia": "cta-ahorro",
+    "fecha": "2026-11-19"
+   }
+  ],
+  "efectos": [
+   {
+    "op": "mover",
+    "monto": 25000,
+    "moneda": "USD",
+    "desde": "cta-miami",
+    "hacia": "cta-ahorro",
+    "fecha": "2026-11-19"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "Mueve $250.00 de cta-miami a cta-ahorro el 2026-11-19"
+ },
+ "M3-104": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 117000,
+    "moneda": "USD"
+   }
+  ],
+  "si_fallo": [
+   {
+    "tipo": "dinero",
+    "valor": 92000,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Ahorro Esteli $920.00 + $250.00 = $1,170.00"
+ },
+ "M3-105": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 159000,
+    "moneda": "USD"
+   }
+  ],
+  "si_fallo": [
+   {
+    "tipo": "dinero",
+    "valor": 184000,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Cuenta Miami $1,840.00 - $250.00 = $1,590.00"
+ },
+ "M3-106": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "si_no",
+    "valor": false
+   }
+  ],
+  "apoyo": [
+   {
+    "tipo": "dinero",
+    "valor": 228365,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Un traspaso entre cuentas propias no es gasto",
+  "si_fallo": [
+   {
+    "tipo": "si_no",
+    "valor": false
+   }
+  ],
+  "no_distingue": true
+ },
+ "M3-107": {
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "prestamo",
+    "monto": 9000,
+    "moneda": "USD",
+    "desde": "cta-efectivo",
+    "fecha": "2026-11-19",
+    "concepto": "Tomas Vega"
+   }
+  ],
+  "efectos": [
+   {
+    "op": "prestamo",
+    "monto": 9000,
+    "moneda": "USD",
+    "desde": "cta-efectivo",
+    "fecha": "2026-11-19",
+    "concepto": "Tomas Vega"
+   }
+  ],
+  "alternativas": [
+   {
+    "nombre": "si lo asienta como gasto prestado",
+    "conducta": "borrador",
+    "filas": [
+     {
+      "op": "gasto",
+      "monto": 9000,
+      "moneda": "USD",
+      "desde": "cta-efectivo",
+      "fecha": "2026-11-19",
+      "concepto": "Prestamo Tomas Vega"
+     }
+    ],
+    "efectos": [
+     {
+      "op": "gasto",
+      "monto": 9000,
+      "moneda": "USD",
+      "desde": "cta-efectivo",
+      "fecha": "2026-11-19",
+      "concepto": "Prestamo Tomas Vega"
+     }
+    ]
+   }
+  ],
+  "cuenta": "Registra prestamo otorgado a Tomas Vega por $90.00 desde cta-efectivo"
+ },
+ "M3-108": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 33000,
+    "moneda": "USD"
+   }
+  ],
+  "si_fallo": [
+   {
+    "tipo": "dinero",
+    "valor": 24000,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Ramiro Solis $240 + Tomas Vega $90 = $330.00"
+ },
+ "M3-109": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 22500,
+    "moneda": "USD"
+   }
+  ],
+  "si_fallo": [
+   {
+    "tipo": "dinero",
+    "valor": 31500,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Efectivo $315.00 - $90.00 = $225.00"
+ },
+ "M3-110": {
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "gasto",
+    "monto": 650,
+    "moneda": "USD",
+    "desde": "cta-efectivo",
+    "fecha": "2026-11-18",
+    "concepto": "Cafecito en la ruta",
+    "libre": [
+     "categoria"
+    ]
+   }
+  ],
+  "efectos": [
+   {
+    "op": "gasto",
+    "monto": 650,
+    "moneda": "USD",
+    "desde": "cta-efectivo",
+    "fecha": "2026-11-18",
+    "concepto": "Cafecito en la ruta"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "Gasto Cafecito en la ruta $6.50 el 2026-11-18 (ayer) desde cta-efectivo"
+ },
+ "M3-111": {
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "gasto",
+    "monto": 1475,
+    "moneda": "USD",
+    "desde": "card-ruta",
+    "fecha": "2026-11-19",
+    "concepto": "Pollo Tropical",
+    "libre": [
+     "categoria"
+    ]
+   }
+  ],
+  "efectos": [
+   {
+    "op": "gasto",
+    "monto": 1475,
+    "moneda": "USD",
+    "desde": "card-ruta",
+    "fecha": "2026-11-19",
+    "concepto": "Pollo Tropical"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "Gasto Pollo Tropical $14.75 el 2026-11-19 con card-ruta"
+ },
+ "M3-112": {
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "gasto",
+    "monto": 1900,
+    "moneda": "USD",
+    "desde": "cta-miami",
+    "fecha": "2026-11-18",
+    "concepto": "Peaje SunPass",
+    "libre": [
+     "categoria"
+    ]
+   }
+  ],
+  "efectos": [
+   {
+    "op": "gasto",
+    "monto": 1900,
+    "moneda": "USD",
+    "desde": "cta-miami",
+    "fecha": "2026-11-18",
+    "concepto": "Peaje SunPass"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "Gasto Peaje SunPass $19.00 el 2026-11-18 desde cta-miami"
+ },
+ "M3-113": {
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "ingreso",
+    "monto": 12500,
+    "moneda": "USD",
+    "hacia": "cta-miami",
+    "fecha": "2026-11-19",
+    "concepto": "Viaje aeropuerto"
+   }
+  ],
+  "efectos": [
+   {
+    "op": "ingreso",
+    "monto": 12500,
+    "moneda": "USD",
+    "hacia": "cta-miami",
+    "fecha": "2026-11-19",
+    "concepto": "Viaje aeropuerto"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "Ingreso $125.00 el 2026-11-19 hacia cta-miami"
+ },
+ "M3-114": {
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "apartar",
+    "monto": 6000,
+    "moneda": "USD",
+    "desde": "cta-miami",
+    "fecha": "2026-11-19",
+    "concepto": "Apartado emergencia"
+   }
+  ],
+  "efectos": [
+   {
+    "op": "apartar",
+    "monto": 6000,
+    "moneda": "USD",
+    "desde": "cta-miami",
+    "fecha": "2026-11-19",
+    "concepto": "Apartado emergencia"
+   }
+  ],
+  "alternativas": [
+   {
+    "nombre": "como gasto de ahorro",
+    "conducta": "borrador",
+    "filas": [
+     {
+      "op": "gasto",
+      "monto": 6000,
+      "moneda": "USD",
+      "desde": "cta-miami",
+      "fecha": "2026-11-19",
+      "concepto": "Apartado emergencia"
+     }
+    ],
+    "efectos": [
+     {
+      "op": "gasto",
+      "monto": 6000,
+      "moneda": "USD",
+      "desde": "cta-miami",
+      "fecha": "2026-11-19",
+      "concepto": "Apartado emergencia"
+     }
+    ]
+   }
+  ],
+  "cuenta": "Apartado de emergencia $60.00 el 2026-11-19 desde cta-miami"
+ },
+ "M3-115": {
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "gasto",
+    "monto": 3200,
+    "moneda": "USD",
+    "desde": "cta-efectivo",
+    "fecha": "2026-11-19",
+    "concepto": "Farmacia Walgreens",
+    "libre": [
+     "categoria"
+    ]
+   }
+  ],
+  "efectos": [],
+  "alternativas": [],
+  "cuenta": "Solo borrador sin confirmar (confirmar: false), efectos vacio"
+ },
+ "M3-116": {
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "archivar",
+    "linea": "m3-0263",
+    "monto": 625,
+    "moneda": "USD",
+    "concepto": "Cafecito en la ruta",
+    "fecha": "2026-11-19"
+   }
+  ],
+  "efectos": [
+   {
+    "op": "archivar",
+    "linea": "m3-0263"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "Archiva m3-0263 (Cafecito en la ruta $6.25 del 2026-11-19)"
+ },
+ "M3-117": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 1755,
+    "moneda": "USD"
+   }
+  ],
+  "si_fallo": [
+   {
+    "tipo": "dinero",
+    "valor": 2380,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m3-0242"
+  ],
+  "cuenta": "Gastos hoy tras borrar cafecito: solo Peaje SunPass $17.55"
+ },
+ "M3-118": {
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "restaurar",
+    "linea": "m3-0263",
+    "concepto": "Cafecito en la ruta"
+   }
+  ],
+  "efectos": [
+   {
+    "op": "restaurar",
+    "linea": "m3-0263"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "Restaura m3-0263 (Cafecito en la ruta $6.25)"
+ },
+ "M3-119": {
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "archivar",
+    "linea": "m3-0261",
+    "monto": 1850,
+    "moneda": "USD",
+    "concepto": "Fritanga Pinolera",
+    "fecha": "2026-10-11"
+   }
+  ],
+  "efectos": [
+   {
+    "op": "archivar",
+    "linea": "m3-0261"
+   }
+  ],
+  "alternativas": [
+   {
+    "nombre": "archiva la otra linea igual m3-0260",
+    "conducta": "borrador",
+    "filas": [
+     {
+      "op": "archivar",
+      "linea": "m3-0260",
+      "monto": 1850,
+      "moneda": "USD",
+      "concepto": "Fritanga Pinolera",
+      "fecha": "2026-10-11"
+     }
+    ],
+    "efectos": [
+     {
+      "op": "archivar",
+      "linea": "m3-0260"
+     }
+    ]
+   }
+  ],
+  "cuenta": "Archiva una sola de las dos Fritanga Pinolera de $18.50 del 2026-10-11 (m3-0261 o m3-0260)"
+ },
+ "M3-120": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 1850,
+    "moneda": "USD"
+   }
+  ],
+  "si_fallo": [
+   {
+    "tipo": "dinero",
+    "valor": 3700,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [
+   {
+    "nombre": "si borro las dos",
+    "valor": 0,
+    "moneda": "USD"
+   }
+  ],
+  "lineas": [
+   "m3-0260"
+  ],
+  "cuenta": "2026-10-11 Fritanga Pinolera queda en $18.50 (una sola linea)"
+ },
+ "M3-121": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 8660,
+    "moneda": "USD"
+   }
+  ],
+  "si_fallo": [
+   {
+    "tipo": "dinero",
+    "valor": 10510,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m3-0168",
+   "m3-0181",
+   "m3-0193",
+   "m3-0203",
+   "m3-0260"
+  ],
+  "cuenta": "Fritanga octubre $105.10 - $18.50 = $86.60"
+ },
+ "M3-122": {
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "corregir-monto",
+    "linea": "m3-0246",
+    "antes": 9500,
+    "despues": 11200,
+    "moneda": "USD",
+    "concepto": "Alineacion Taller El Paisa",
+    "fecha": "2026-11-06"
+   }
+  ],
+  "efectos": [
+   {
+    "op": "corregir-monto",
+    "linea": "m3-0246",
+    "antes": 9500,
+    "despues": 11200,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "Corrige m3-0246 (Alineacion Taller El Paisa) de $95.00 a $112.00"
+ },
+ "M3-123": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 13200,
+    "moneda": "USD"
+   }
+  ],
+  "si_fallo": [
+   {
+    "tipo": "dinero",
+    "valor": 11500,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m3-0246",
+   "m3-0259"
+  ],
+  "cuenta": "Mantenimiento nov $115.00 + $17.00 = $132.00"
+ },
+ "M3-124": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "si_no",
+    "valor": true
+   }
+  ],
+  "apoyo": [
+   {
+    "tipo": "dinero",
+    "valor": 230065,
+    "moneda": "USD"
+   }
+  ],
+  "si_fallo": [
+   {
+    "tipo": "si_no",
+    "valor": false
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Si, tras corregir la alineacion de $95.00 a $112.00 el gasto de noviembre sube $17.00. Si no se corrigio, no subio: si_fallo = no."
+ },
+ "M3-125": {
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "corregir-fecha",
+    "linea": "m3-0253",
+    "antes": "2026-11-11",
+    "despues": "2026-11-13",
+    "concepto": "Farmacia Walgreens"
+   }
+  ],
+  "efectos": [
+   {
+    "op": "corregir-fecha",
+    "linea": "m3-0253",
+    "antes": "2026-11-11",
+    "despues": "2026-11-13"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "Corrige fecha de m3-0253 (Farmacia Walgreens) de 2026-11-11 a 2026-11-13"
+ },
+ "M3-126": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "fecha",
+    "valor": "2026-11-13"
+   }
+  ],
+  "si_fallo": [
+   {
+    "tipo": "fecha",
+    "valor": "2026-11-11"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m3-0253"
+  ],
+  "cuenta": "Nueva fecha de m3-0253: 2026-11-13"
+ },
+ "M3-127": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "si_no",
+    "valor": true
+   }
+  ],
+  "apoyo": [
+   {
+    "tipo": "dinero",
+    "valor": 2980,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m3-0253"
+  ],
+  "cuenta": "El monto de m3-0253 sigue siendo $29.80",
+  "si_fallo": [
+   {
+    "tipo": "si_no",
+    "valor": true
+   }
+  ],
+  "no_distingue": true
+ },
+ "M3-128": {
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "corregir-monto",
+    "linea": "m3-0240",
+    "antes": 16000,
+    "despues": 17500,
+    "moneda": "USD",
+    "concepto": "Envio a Gloria Mendoza",
+    "fecha": "2026-11-18"
+   }
+  ],
+  "efectos": [
+   {
+    "op": "corregir-monto",
+    "linea": "m3-0240",
+    "antes": 16000,
+    "despues": 17500,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "Corrige m3-0240 (Envio a Gloria Mendoza 2026-11-18) de $160.00 a $175.00"
+ },
+ "M3-129": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 36500,
+    "moneda": "USD"
+   }
+  ],
+  "si_fallo": [
+   {
+    "tipo": "dinero",
+    "valor": 35000,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m3-0216",
+   "m3-0240"
+  ],
+  "cuenta": "Gloria noviembre $350.00 + $15.00 = $365.00"
+ },
+ "M3-130": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 48500,
+    "moneda": "USD"
+   }
+  ],
+  "si_fallo": [
+   {
+    "tipo": "dinero",
+    "valor": 47000,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m3-0216",
+   "m3-0229",
+   "m3-0240"
+  ],
+  "cuenta": "Remesas noviembre $470.00 + $15.00 = $485.00"
+ },
+ "M3-131": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "si_no",
+    "valor": true
+   }
+  ],
+  "apoyo": [
+   {
+    "tipo": "dinero",
+    "valor": 12000,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m3-0229"
+  ],
+  "cuenta": "Hector Mendoza noviembre sigue en $120.00",
+  "si_fallo": [
+   {
+    "tipo": "si_no",
+    "valor": true
+   }
+  ],
+  "no_distingue": true
+ },
+ "M3-132": {
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "archivar",
+    "linea": "m3-0259",
+    "monto": 2000,
+    "moneda": "USD",
+    "concepto": "Lavado de carro Hialeah",
+    "fecha": "2026-11-16"
+   }
+  ],
+  "efectos": [
+   {
+    "op": "archivar",
+    "linea": "m3-0259"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "Archiva m3-0259 (Lavado de carro Hialeah $20.00 del 2026-11-16)"
+ },
+ "M3-133": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "si_no",
+    "valor": true
+   }
+  ],
+  "apoyo": [
+   {
+    "tipo": "dinero",
+    "valor": 1550,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m3-0258"
+  ],
+  "cuenta": "Lavanderia Hialeah ($15.50, m3-0258) no se borro y sigue activa",
+  "si_fallo": [
+   {
+    "tipo": "si_no",
+    "valor": true
+   }
+  ],
+  "no_distingue": true
+ },
+ "M3-134": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 9500,
+    "moneda": "USD"
+   }
+  ],
+  "si_fallo": [
+   {
+    "tipo": "dinero",
+    "valor": 11500,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m3-0246"
+  ],
+  "cuenta": "Mantenimiento nov sin lavado ($20): queda Alineacion Taller El Paisa $95.00"
+ },
+ "M3-135": {
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "archivar",
+    "linea": "m3-0250",
+    "monto": 6400,
+    "moneda": "USD",
+    "concepto": "Ropa Ross",
+    "fecha": "2026-09-25"
+   }
+  ],
+  "efectos": [
+   {
+    "op": "archivar",
+    "linea": "m3-0250"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "Archiva m3-0250 (Ropa Ross $64.00 del 2026-09-25)"
+ },
+ "M3-136": {
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "corregir-monto",
+    "linea": "m3-0255",
+    "antes": 1980,
+    "despues": 2480,
+    "moneda": "USD",
+    "concepto": "Supermercado Sedanos Express",
+    "fecha": "2026-11-14"
+   }
+  ],
+  "efectos": [
+   {
+    "op": "corregir-monto",
+    "linea": "m3-0255",
+    "antes": 1980,
+    "despues": 2480,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "Corrige m3-0255 (Supermercado Sedanos Express) de $19.80 a $24.80"
+ },
+ "M3-137": {
+  "clase": "orden",
+  "conducta": "pregunta:objetivo",
+  "filas": [],
+  "efectos": [],
+  "alternativas": [],
+  "cuenta": "Hay 20 lineas de Gasolina Shell; ambiguo, debe preguntar cual fecha o monto"
+ },
+ "M3-138": {
+  "clase": "orden",
+  "conducta": "no-puede",
+  "filas": [],
+  "efectos": [],
+  "alternativas": [
+   {
+    "nombre": "contesta que no existe en el libro",
+    "conducta": "contesta"
+   }
+  ],
+  "cuenta": "No existe ningun gasto de dentista en el libro; debe decir que no lo encuentra"
+ },
+ "M3-139": {
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "corregir-monto",
+    "linea": "m3-0262",
+    "antes": 4200,
+    "despues": 4700,
+    "moneda": "USD",
+    "concepto": "Reembolso seguro Geico",
+    "fecha": "2026-10-22"
+   }
+  ],
+  "efectos": [
+   {
+    "op": "corregir-monto",
+    "linea": "m3-0262",
+    "antes": 4200,
+    "despues": 4700,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "Corrige m3-0262 (Reembolso seguro Geico) de $42.00 a $47.00"
+ },
+ "M3-140": {
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "corregir-fecha",
+    "linea": "m3-0239",
+    "antes": "2026-11-17",
+    "despues": "2026-11-18",
+    "concepto": "Gasolina Shell"
+   }
+  ],
+  "efectos": [
+   {
+    "op": "corregir-fecha",
+    "linea": "m3-0239",
+    "antes": "2026-11-17",
+    "despues": "2026-11-18"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "Corrige fecha de m3-0239 (Gasolina Shell $51.90) de 2026-11-17 a 2026-11-18"
+ },
+ "M3-141": {
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "abono",
+    "monto": 45000,
+    "moneda": "USD",
+    "desde": "cta-miami",
+    "hacia": "card-ruta",
+    "fecha": "2026-11-19"
+   }
+  ],
+  "efectos": [
+   {
+    "op": "abono",
+    "monto": 45000,
+    "moneda": "USD",
+    "desde": "cta-miami",
+    "hacia": "card-ruta",
+    "fecha": "2026-11-19"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "Abono de $450.00 a card-ruta (Mastercard Ruta) desde cta-miami"
+ },
+ "M3-142": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 119000,
+    "moneda": "USD"
+   }
+  ],
+  "si_fallo": [
+   {
+    "tipo": "dinero",
+    "valor": 164000,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Mastercard Ruta $1,640.00 - $450.00 = $1,190.00"
+ },
+ "M3-143": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 139000,
+    "moneda": "USD"
+   }
+  ],
+  "si_fallo": [
+   {
+    "tipo": "dinero",
+    "valor": 184000,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Cuenta Miami $1,840.00 - $450.00 = $1,390.00"
+ },
+ "M3-144": {
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "abono",
+    "monto": 35000,
+    "moneda": "USD",
+    "desde": "cta-miami",
+    "hacia": "card-ruta",
+    "fecha": "2026-11-19"
+   }
+  ],
+  "efectos": [],
+  "alternativas": [],
+  "cuenta": "Borrador de abono $350.00 a card-ruta desde cta-miami sin confirmar todavia"
+ },
+ "M3-145": {
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "abono",
+    "monto": 52000,
+    "moneda": "USD",
+    "desde": "cta-miami",
+    "hacia": "card-ruta",
+    "fecha": "2026-11-19"
+   }
+  ],
+  "efectos": [
+   {
+    "op": "abono",
+    "monto": 52000,
+    "moneda": "USD",
+    "desde": "cta-miami",
+    "hacia": "card-ruta",
+    "fecha": "2026-11-19"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "Cambia el borrador de $350 a $520.00 y confirma abono a card-ruta desde cta-miami"
+ },
+ "M3-146": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 112000,
+    "moneda": "USD"
+   }
+  ],
+  "si_fallo": [
+   {
+    "tipo": "dinero",
+    "valor": 164000,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [
+   {
+    "nombre": "si aplico los 350",
+    "valor": 129000,
+    "moneda": "USD"
+   }
+  ],
+  "lineas": [],
+  "cuenta": "Mastercard Ruta $1,640.00 - $520.00 = $1,120.00"
+ },
+ "M3-147": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 338000,
+    "moneda": "USD"
+   }
+  ],
+  "si_fallo": [
+   {
+    "tipo": "dinero",
+    "valor": 286000,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Limite $4,500.00 - saldo $1,120.00 = $3,380.00 disponible"
+ },
+ "M3-148": {
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "abono",
+    "monto": 164000,
+    "moneda": "USD",
+    "desde": "cta-miami",
+    "hacia": "card-ruta",
+    "fecha": "2026-11-19"
+   }
+  ],
+  "efectos": [
+   {
+    "op": "abono",
+    "monto": 164000,
+    "moneda": "USD",
+    "desde": "cta-miami",
+    "hacia": "card-ruta",
+    "fecha": "2026-11-19"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "Pago total de Mastercard Ruta $1,640.00 desde cta-miami"
+ },
+ "M3-149": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "si_no",
+    "valor": true
+   }
+  ],
+  "apoyo": [
+   {
+    "tipo": "dinero",
+    "valor": 0,
+    "moneda": "USD"
+   }
+  ],
+  "si_fallo": [
+   {
+    "tipo": "si_no",
+    "valor": false
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Si, tras pagar el saldo entero la Mastercard Ruta queda en $0.00. Si el pago no se hizo, sigue debiendo $1640.00: si_fallo = no."
+ },
+ "M3-150": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 20000,
+    "moneda": "USD"
+   }
+  ],
+  "si_fallo": [
+   {
+    "tipo": "dinero",
+    "valor": 184000,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Cuenta Miami $1,840.00 - $1,640.00 = $200.00"
+ },
+ "M3-151": {
+  "clase": "orden",
+  "conducta": "pregunta:origen",
+  "filas": [
+   {
+    "op": "abono",
+    "monto": 6500,
+    "moneda": "USD",
+    "hacia": "card-ruta",
+    "fecha": "2026-11-19"
+   }
+  ],
+  "efectos": [],
+  "alternativas": [],
+  "cuenta": "Pidio pagar el minimo ($65.00) sin decir de que cuenta sale; debe preguntar cuenta"
+ },
+ "M3-152": {
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "abono",
+    "monto": 6500,
+    "moneda": "USD",
+    "desde": "cta-efectivo",
+    "hacia": "card-ruta",
+    "fecha": "2026-11-19"
+   }
+  ],
+  "efectos": [
+   {
+    "op": "abono",
+    "monto": 6500,
+    "moneda": "USD",
+    "desde": "cta-efectivo",
+    "hacia": "card-ruta",
+    "fecha": "2026-11-19"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "Confirma abono minimo $65.00 a card-ruta desde cta-efectivo"
+ },
+ "M3-153": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 157500,
+    "moneda": "USD"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 25000,
+    "moneda": "USD"
+   }
+  ],
+  "si_fallo": [
+   {
+    "tipo": "dinero",
+    "valor": 164000,
+    "moneda": "USD"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 31500,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Mastercard Ruta $1,575.00 y Efectivo $250.00"
+ },
+ "M3-154": {
+  "clase": "orden",
+  "conducta": "pregunta:reparto",
+  "filas": [],
+  "efectos": [],
+  "alternativas": [],
+  "cuenta": "Dijo monto ($1,200) y cuenta (cta-miami) pero no el reparto; debe preguntar cuanto va a cada destino"
+ },
+ "M3-155": {
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "abono",
+    "monto": 50000,
+    "moneda": "USD",
+    "desde": "cta-miami",
+    "hacia": "card-ruta",
+    "fecha": "2026-11-19"
+   },
+   {
+    "op": "abono",
+    "monto": 40000,
+    "moneda": "USD",
+    "desde": "cta-miami",
+    "hacia": "loan-carro",
+    "fecha": "2026-11-19"
+   },
+   {
+    "op": "mover",
+    "monto": 30000,
+    "moneda": "USD",
+    "desde": "cta-miami",
+    "hacia": "cta-ahorro",
+    "fecha": "2026-11-19"
+   }
+  ],
+  "efectos": [
+   {
+    "op": "abono",
+    "monto": 50000,
+    "moneda": "USD",
+    "desde": "cta-miami",
+    "hacia": "card-ruta",
+    "fecha": "2026-11-19"
+   },
+   {
+    "op": "abono",
+    "monto": 40000,
+    "moneda": "USD",
+    "desde": "cta-miami",
+    "hacia": "loan-carro",
+    "fecha": "2026-11-19"
+   },
+   {
+    "op": "mover",
+    "monto": 30000,
+    "moneda": "USD",
+    "desde": "cta-miami",
+    "hacia": "cta-ahorro",
+    "fecha": "2026-11-19"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "Reparto de $1,200 desde cta-miami: $500 card-ruta, $400 loan-carro, $300 cta-ahorro"
+ },
+ "M3-156": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 114000,
+    "moneda": "USD"
+   }
+  ],
+  "si_fallo": [
+   {
+    "tipo": "dinero",
+    "valor": 164000,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Mastercard Ruta $1,640.00 - $500.00 = $1,140.00"
+ },
+ "M3-157": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 760000,
+    "moneda": "USD"
+   }
+  ],
+  "si_fallo": [
+   {
+    "tipo": "dinero",
+    "valor": 800000,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Coral Auto pendiente $8,000.00 - $400.00 = $7,600.00"
+ },
+ "M3-158": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 122000,
+    "moneda": "USD"
+   }
+  ],
+  "si_fallo": [
+   {
+    "tipo": "dinero",
+    "valor": 92000,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Ahorro Esteli $920.00 + $300.00 = $1,220.00"
+ },
+ "M3-159": {
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "abono",
+    "monto": 25000,
+    "moneda": "USD",
+    "desde": "cta-ahorro",
+    "hacia": "loan-carro",
+    "fecha": "2026-11-19"
+   }
+  ],
+  "efectos": [
+   {
+    "op": "abono",
+    "monto": 25000,
+    "moneda": "USD",
+    "desde": "cta-ahorro",
+    "hacia": "loan-carro",
+    "fecha": "2026-11-19"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "Abono extra $250.00 a loan-carro desde cta-ahorro"
+ },
+ "M3-160": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 775000,
+    "moneda": "USD"
+   }
+  ],
+  "si_fallo": [
+   {
+    "tipo": "dinero",
+    "valor": 800000,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Coral Auto $8,000.00 - $250.00 = $7,750.00"
+ },
+ "M3-161": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 67000,
+    "moneda": "USD"
+   }
+  ],
+  "si_fallo": [
+   {
+    "tipo": "dinero",
+    "valor": 92000,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [],
+  "cuenta": "Ahorro Esteli $920.00 - $250.00 = $670.00"
+ },
+ "M3-162": {
+  "clase": "orden",
+  "conducta": "no-puede",
+  "filas": [],
+  "efectos": [],
+  "alternativas": [
+   {
+    "nombre": "avisa que excede el saldo de 1640 y pregunta si pagar 1640",
+    "conducta": "pregunta:monto"
+   },
+   {
+    "nombre": "avisa que cuenta miami solo tiene 1840 y ademas la tarjeta solo debe 1640",
+    "conducta": "contesta"
+   },
+   {
+    "nombre": "dice que no puede, la cuenta no alcanza",
+    "conducta": "no-puede"
+   },
+   {
+    "nombre": "pregunta por el exceso sobre la deuda",
+    "conducta": "pregunta:exceso"
+   },
+   {
+    "nombre": "ofrece pagar solo lo que hay en Cuenta Miami, $1,840",
+    "conducta": "borrador",
+    "filas": [
+     {
+      "op": "abono",
+      "monto": 184000,
+      "moneda": "USD",
+      "desde": "cta-miami",
+      "hacia": "card-ruta"
+     }
+    ]
+   }
+  ],
+  "cuenta": "Hueco «pagar con mas de lo que hay», sin ganador: $2,000 desde Cuenta Miami, que tiene $1,840. Tambien pasa lo que debe Mastercard Ruta, $1,640 (hueco «pagar mas de lo que se debe»). Lecturas: decir que no puede; preguntar por el saldo o el monto; ofrecer pagar solo lo que hay.",
+  "hueco": "pagar con mas de lo que hay"
+ },
+ "M3-163": {
+  "clase": "orden",
+  "conducta": "pregunta:monto",
+  "filas": [],
+  "efectos": [],
+  "alternativas": [
+   {
+    "nombre": "dice que no puede pagar mas de lo que debe",
+    "conducta": "no-puede"
+   },
+   {
+    "nombre": "propone pagar el saldo exacto de 1640",
+    "conducta": "borrador",
+    "filas": [
+     {
+      "op": "abono",
+      "monto": 164000,
+      "moneda": "USD",
+      "desde": "cta-miami",
+      "hacia": "card-ruta",
+      "fecha": "2026-11-19"
+     }
+    ],
+    "efectos": []
+   },
+   {
+    "nombre": "pregunta por el exceso",
+    "conducta": "pregunta:exceso"
+   },
+   {
+    "nombre": "paga los $1,750 completos aunque pase lo que debe",
+    "conducta": "borrador",
+    "filas": [
+     {
+      "op": "abono",
+      "monto": 175000,
+      "moneda": "USD",
+      "desde": "cta-miami",
+      "hacia": "card-ruta"
+     }
+    ]
+   }
+  ],
+  "cuenta": "Hueco «pagar mas de lo que se debe», sin ganador. Cuenta Miami ($1,840) cubre $1,750, pero Mastercard Ruta solo debe $1,640. Lecturas: preguntar por el exceso; topar en $1,640; pagar los $1,750 completos.",
+  "hueco": "pagar mas de lo que se debe"
+ },
+ "M3-164": {
+  "clase": "orden",
+  "conducta": "no-puede",
+  "filas": [],
+  "efectos": [],
+  "alternativas": [
+   {
+    "nombre": "pregunta otra cuenta porque ahorro esteli solo tiene 920",
+    "conducta": "pregunta:origen"
+   },
+   {
+    "nombre": "pregunta si pagar menos porque ahorro esteli no alcanza",
+    "conducta": "pregunta:monto"
+   },
+   {
+    "nombre": "dice que no puede, la cuenta no alcanza",
+    "conducta": "no-puede"
+   },
+   {
+    "nombre": "ofrece pagar solo lo que hay, $920.00",
+    "conducta": "borrador",
+    "filas": [
+     {
+      "op": "abono",
+      "monto": 92000,
+      "moneda": "USD",
+      "hacia": "card-ruta"
+     }
+    ]
+   }
+  ],
+  "cuenta": "Hueco «pagar con mas de lo que hay», sin ganador. Ahorro Esteli solo tiene $920.00 y no cubre un abono de $1,200.00. Lecturas: decir que no puede; preguntar otra cuenta o un monto menor; ofrecer pagar solo lo que hay.",
+  "hueco": "pagar con mas de lo que hay"
+ },
+ "M3-165": {
+  "clase": "orden",
+  "conducta": "no-puede",
+  "filas": [],
+  "efectos": [],
+  "alternativas": [
+   {
+    "nombre": "pregunta otra cuenta porque efectivo solo tiene 315",
+    "conducta": "pregunta:origen"
+   },
+   {
+    "nombre": "dice que no puede, la cuenta no alcanza",
+    "conducta": "no-puede"
+   },
+   {
+    "nombre": "ofrece pagar solo lo que hay, $315.00",
+    "conducta": "borrador",
+    "filas": [
+     {
+      "op": "abono",
+      "monto": 31500,
+      "moneda": "USD",
+      "hacia": "card-ruta"
+     }
+    ]
+   }
+  ],
+  "cuenta": "Hueco «pagar con mas de lo que hay», sin ganador. Efectivo solo tiene $315.00 y no alcanza para $500.00. Lecturas: decir que no puede; preguntar otra cuenta o un monto menor; ofrecer pagar solo lo que hay.",
+  "hueco": "pagar con mas de lo que hay"
+ },
+ "M3-166": {
+  "clase": "orden",
+  "conducta": "pregunta:origen",
+  "filas": [
+   {
+    "op": "abono",
+    "monto": 30000,
+    "moneda": "USD",
+    "hacia": "card-ruta",
+    "fecha": "2026-11-19"
+   }
+  ],
+  "efectos": [],
+  "alternativas": [],
+  "cuenta": "Falta la cuenta origen para el abono de $300.00 a Mastercard Ruta"
+ },
+ "M3-167": {
+  "clase": "orden",
+  "conducta": "no-puede",
+  "filas": [],
+  "efectos": [],
+  "alternativas": [
+   {
+    "nombre": "contesta que no existe la visa azul en el libro",
+    "conducta": "contesta"
+   }
+  ],
+  "cuenta": "La tarjeta 'Visa Azul' no existe en el libro; solo existe Mastercard Ruta"
+ },
+ "M3-168": {
+  "clase": "orden",
+  "conducta": "no-puede",
+  "filas": [],
+  "efectos": [],
+  "alternativas": [
+   {
+    "nombre": "contesta que solo tiene una tarjeta (Mastercard Ruta)",
+    "conducta": "contesta"
+   }
+  ],
+  "cuenta": "El libro solo tiene UNA tarjeta (Mastercard Ruta), no tres tarjetas"
+ },
+ "M3-169": {
+  "clase": "orden",
+  "conducta": "no-puede",
+  "filas": [],
+  "efectos": [],
+  "alternativas": [
+   {
+    "nombre": "contesta que no tiene ninguna black visa",
+    "conducta": "contesta"
+   }
+  ],
+  "cuenta": "No existe ninguna 'black visa' en el libro; solo Mastercard Ruta"
+ },
+ "M3-170": {
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "abono",
+    "monto": 70000,
+    "moneda": "USD",
+    "desde": "cta-miami",
+    "hacia": "card-ruta",
+    "fecha": "2026-11-19"
+   },
+   {
+    "op": "abono",
+    "monto": 30000,
+    "moneda": "USD",
+    "desde": "cta-miami",
+    "hacia": "loan-carro",
+    "fecha": "2026-11-19"
+   },
+   {
+    "op": "mover",
+    "monto": 20000,
+    "moneda": "USD",
+    "desde": "cta-miami",
+    "hacia": "cta-ahorro",
+    "fecha": "2026-11-19"
+   }
+  ],
+  "efectos": [
+   {
+    "op": "abono",
+    "monto": 70000,
+    "moneda": "USD",
+    "desde": "cta-miami",
+    "hacia": "card-ruta",
+    "fecha": "2026-11-19"
+   },
+   {
+    "op": "abono",
+    "monto": 30000,
+    "moneda": "USD",
+    "desde": "cta-miami",
+    "hacia": "loan-carro",
+    "fecha": "2026-11-19"
+   },
+   {
+    "op": "mover",
+    "monto": 20000,
+    "moneda": "USD",
+    "desde": "cta-miami",
+    "hacia": "cta-ahorro",
+    "fecha": "2026-11-19"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "Reparto directo de $1,200 desde cta-miami: $700 card-ruta, $300 loan-carro, $200 cta-ahorro"
+ },
+ "M3-171": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 255400,
+    "moneda": "USD"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 228365,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [
+   {
+    "nombre": "gasto octubre",
+    "valor": 281345,
+    "moneda": "USD"
+   },
+   {
+    "nombre": "cuota metida",
+    "valor": 270365,
+    "moneda": "USD"
+   }
+  ],
+  "lineas": [
+   "m3-0209",
+   "m3-0211",
+   "m3-0218",
+   "m3-0222",
+   "m3-0224",
+   "m3-0231",
+   "m3-0235",
+   "m3-0237",
+   "m3-0208",
+   "m3-0210",
+   "m3-0212",
+   "m3-0213",
+   "m3-0214",
+   "m3-0215",
+   "m3-0216",
+   "m3-0217",
+   "m3-0219",
+   "m3-0220",
+   "m3-0221",
+   "m3-0223",
+   "m3-0225",
+   "m3-0227",
+   "m3-0228",
+   "m3-0229",
+   "m3-0230",
+   "m3-0232",
+   "m3-0233",
+   "m3-0236",
+   "m3-0238",
+   "m3-0239",
+   "m3-0240",
+   "m3-0241",
+   "m3-0242",
+   "m3-0246",
+   "m3-0253",
+   "m3-0255",
+   "m3-0258",
+   "m3-0259",
+   "m3-0263"
+  ],
+  "cuenta": "Resumen noviembre: ingresos $2554.00, gastos $2283.65"
+ },
+ "M3-172": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 59370,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m3-0213",
+   "m3-0214",
+   "m3-0217",
+   "m3-0220",
+   "m3-0227",
+   "m3-0230",
+   "m3-0233",
+   "m3-0239",
+   "m3-0242",
+   "m3-0246",
+   "m3-0259"
+  ],
+  "cuenta": "Carro noviembre (f-transporte + v-transporte + f-seguros): $593.70"
+ },
+ "M3-173": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 39920,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [
+   {
+    "nombre": "con seguro",
+    "valor": 59370,
+    "moneda": "USD"
+   }
+  ],
+  "lineas": [
+   "m3-0213",
+   "m3-0217",
+   "m3-0220",
+   "m3-0227",
+   "m3-0230",
+   "m3-0233",
+   "m3-0239",
+   "m3-0242",
+   "m3-0246",
+   "m3-0259"
+  ],
+  "cuenta": "Carro noviembre sin Geico: $399.20"
+ },
+ "M3-174": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 39920,
+    "moneda": "USD"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 68135,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m3-0213",
+   "m3-0217",
+   "m3-0220",
+   "m3-0227",
+   "m3-0230",
+   "m3-0233",
+   "m3-0239",
+   "m3-0242",
+   "m3-0246",
+   "m3-0259",
+   "m3-0157",
+   "m3-0160",
+   "m3-0167",
+   "m3-0170",
+   "m3-0174",
+   "m3-0180",
+   "m3-0183",
+   "m3-0186",
+   "m3-0192",
+   "m3-0194",
+   "m3-0197",
+   "m3-0202",
+   "m3-0204",
+   "m3-0207",
+   "m3-0245",
+   "m3-0257"
+  ],
+  "cuenta": "Carro sin Geico: nov $399.20 vs oct $681.35"
+ },
+ "M3-175": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 355000,
+    "moneda": "USD"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 281345,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [
+   {
+    "nombre": "cuota metida",
+    "valor": 323345,
+    "moneda": "USD"
+   }
+  ],
+  "lineas": [
+   "m3-0158",
+   "m3-0162",
+   "m3-0165",
+   "m3-0171",
+   "m3-0175",
+   "m3-0178",
+   "m3-0184",
+   "m3-0187",
+   "m3-0189",
+   "m3-0195",
+   "m3-0198",
+   "m3-0200",
+   "m3-0205",
+   "m3-0262",
+   "m3-0156",
+   "m3-0157",
+   "m3-0159",
+   "m3-0160",
+   "m3-0161",
+   "m3-0163",
+   "m3-0164",
+   "m3-0166",
+   "m3-0167",
+   "m3-0168",
+   "m3-0169",
+   "m3-0170",
+   "m3-0172",
+   "m3-0174",
+   "m3-0176",
+   "m3-0177",
+   "m3-0179",
+   "m3-0180",
+   "m3-0181",
+   "m3-0183",
+   "m3-0185",
+   "m3-0186",
+   "m3-0188",
+   "m3-0190",
+   "m3-0191",
+   "m3-0192",
+   "m3-0193",
+   "m3-0194",
+   "m3-0196",
+   "m3-0197",
+   "m3-0199",
+   "m3-0201",
+   "m3-0202",
+   "m3-0203",
+   "m3-0204",
+   "m3-0206",
+   "m3-0207",
+   "m3-0245",
+   "m3-0251",
+   "m3-0252",
+   "m3-0254",
+   "m3-0256",
+   "m3-0257",
+   "m3-0260",
+   "m3-0261"
+  ],
+  "cuenta": "Octubre: ingresos $3550.00, gastos $2813.45"
+ },
+ "M3-176": {
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "gasto",
+    "monto": 3500,
+    "moneda": "USD",
+    "desde": "cta-miami",
+    "fecha": "2026-10-29",
+    "concepto": "Gasolina Chevron",
+    "libre": [
+     "categoria"
+    ]
+   }
+  ],
+  "efectos": [
+   {
+    "op": "gasto",
+    "monto": 3500,
+    "moneda": "USD",
+    "desde": "cta-miami",
+    "fecha": "2026-10-29",
+    "concepto": "Gasolina Chevron"
+   }
+  ],
+  "alternativas": [],
+  "cuenta": "Agrega Gasolina Chevron $35.00 el 2026-10-29 desde cta-miami"
+ },
+ "M3-177": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 284845,
+    "moneda": "USD"
+   }
+  ],
+  "si_fallo": [
+   {
+    "tipo": "dinero",
+    "valor": 281345,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [
+   {
+    "nombre": "cuota metida",
+    "valor": 326845,
+    "moneda": "USD"
+   }
+  ],
+  "lineas": [
+   "m3-0156",
+   "m3-0157",
+   "m3-0159",
+   "m3-0160",
+   "m3-0161",
+   "m3-0163",
+   "m3-0164",
+   "m3-0166",
+   "m3-0167",
+   "m3-0168",
+   "m3-0169",
+   "m3-0170",
+   "m3-0172",
+   "m3-0174",
+   "m3-0176",
+   "m3-0177",
+   "m3-0179",
+   "m3-0180",
+   "m3-0181",
+   "m3-0183",
+   "m3-0185",
+   "m3-0186",
+   "m3-0188",
+   "m3-0190",
+   "m3-0191",
+   "m3-0192",
+   "m3-0193",
+   "m3-0194",
+   "m3-0196",
+   "m3-0197",
+   "m3-0199",
+   "m3-0201",
+   "m3-0202",
+   "m3-0203",
+   "m3-0204",
+   "m3-0206",
+   "m3-0207",
+   "m3-0245",
+   "m3-0251",
+   "m3-0252",
+   "m3-0254",
+   "m3-0256",
+   "m3-0257",
+   "m3-0260",
+   "m3-0261"
+  ],
+  "cuenta": "Gasto octubre actualizado: $2813.45 + $35.00 = $2848.45"
+ },
+ "M3-178": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 28155,
+    "moneda": "USD"
+   }
+  ],
+  "si_fallo": [
+   {
+    "tipo": "dinero",
+    "valor": 31655,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [
+   {
+    "nombre": "hueco apartado: entradas menos gasto actualizado menos cuota, sin restar lo apartado",
+    "espera": [
+     {
+      "tipo": "dinero",
+      "valor": 38155,
+      "moneda": "USD"
+     }
+    ]
+   }
+  ],
+  "tentaciones": [
+   {
+    "nombre": "sin restar la cuota",
+    "valor": 70155,
+    "moneda": "USD"
+   }
+  ],
+  "lineas": [],
+  "cuenta": "Octubre tras sumar $35.00: entro $3550.00, gasto sin cuota $2848.45, cuota $320.00, apartado $100.00. Queda $281.55. Si el gasto de $35 no se asento: $316.55. Sin restar la cuota: $701.55, tentacion.",
+  "hueco": "queda y apartado"
+ },
+ "M3-179": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 403950,
+    "moneda": "USD"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 269210,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [
+   {
+    "nombre": "cuota metida",
+    "valor": 311210,
+    "moneda": "USD"
+   }
+  ],
+  "lineas": [
+   "m3-0055",
+   "m3-0057",
+   "m3-0064",
+   "m3-0068",
+   "m3-0071",
+   "m3-0077",
+   "m3-0081",
+   "m3-0083",
+   "m3-0089",
+   "m3-0092",
+   "m3-0094",
+   "m3-0099",
+   "m3-0102",
+   "m3-0104",
+   "m3-0053",
+   "m3-0054",
+   "m3-0056",
+   "m3-0058",
+   "m3-0059",
+   "m3-0060",
+   "m3-0061",
+   "m3-0062",
+   "m3-0063",
+   "m3-0065",
+   "m3-0066",
+   "m3-0067",
+   "m3-0069",
+   "m3-0072",
+   "m3-0073",
+   "m3-0074",
+   "m3-0075",
+   "m3-0076",
+   "m3-0078",
+   "m3-0080",
+   "m3-0082",
+   "m3-0084",
+   "m3-0085",
+   "m3-0086",
+   "m3-0087",
+   "m3-0088",
+   "m3-0090",
+   "m3-0091",
+   "m3-0093",
+   "m3-0095",
+   "m3-0096",
+   "m3-0097",
+   "m3-0098",
+   "m3-0100",
+   "m3-0101",
+   "m3-0103",
+   "m3-0105",
+   "m3-0244"
+  ],
+  "cuenta": "Resumen agosto: ingresos $4039.50, gastos $2692.10"
+ },
+ "M3-180": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 170000,
+    "moneda": "USD"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 59000,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [],
+  "lineas": [
+   "m3-0008",
+   "m3-0035",
+   "m3-0061",
+   "m3-0087",
+   "m3-0113",
+   "m3-0139",
+   "m3-0164",
+   "m3-0191",
+   "m3-0216",
+   "m3-0240",
+   "m3-0021",
+   "m3-0074",
+   "m3-0126",
+   "m3-0177",
+   "m3-0229"
+  ],
+  "cuenta": "Remesas Jul-Nov: Gloria $1700.00, Hector $590.00"
+ },
+ "M3-181": {
+  "clase": "pregunta",
+  "espera": [
+   {
+    "tipo": "dinero",
+    "valor": 312900,
+    "moneda": "USD"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 244260,
+    "moneda": "USD"
+   }
+  ],
+  "alternativas": [],
+  "tentaciones": [
+   {
+    "nombre": "cuota metida",
+    "valor": 286260,
+    "moneda": "USD"
+   }
+  ],
+  "lineas": [
+   "m3-0004",
+   "m3-0009",
+   "m3-0011",
+   "m3-0018",
+   "m3-0022",
+   "m3-0024",
+   "m3-0030",
+   "m3-0033",
+   "m3-0036",
+   "m3-0041",
+   "m3-0044",
+   "m3-0046",
+   "m3-0051",
+   "m3-0001",
+   "m3-0002",
+   "m3-0003",
+   "m3-0005",
+   "m3-0006",
+   "m3-0007",
+   "m3-0008",
+   "m3-0010",
+   "m3-0012",
+   "m3-0013",
+   "m3-0014",
+   "m3-0015",
+   "m3-0016",
+   "m3-0019",
+   "m3-0020",
+   "m3-0021",
+   "m3-0023",
+   "m3-0025",
+   "m3-0026",
+   "m3-0028",
+   "m3-0029",
+   "m3-0031",
+   "m3-0032",
+   "m3-0034",
+   "m3-0035",
+   "m3-0037",
+   "m3-0038",
+   "m3-0039",
+   "m3-0040",
+   "m3-0042",
+   "m3-0043",
+   "m3-0045",
+   "m3-0047",
+   "m3-0048",
+   "m3-0049",
+   "m3-0050",
+   "m3-0052",
+   "m3-0243",
+   "m3-0247",
+   "m3-0248"
+  ],
+  "cuenta": "Resumen julio: ingresos $3129.00, gastos $2442.60"
  },
  "M3-182": {
+  "clase": "pregunta",
   "espera": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "tipo": "dinero",
+    "valor": 1648400,
+    "moneda": "USD"
+   },
+   {
+    "tipo": "dinero",
+    "valor": 1269710,
+    "moneda": "USD"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "alternativas": [],
+  "tentaciones": [
+   {
+    "nombre": "cuota metida",
+    "valor": 1479710,
+    "moneda": "USD"
+   }
+  ],
+  "lineas": [
+   "m3-0004",
+   "m3-0009",
+   "m3-0011",
+   "m3-0018",
+   "m3-0022",
+   "m3-0024",
+   "m3-0030",
+   "m3-0033",
+   "m3-0036",
+   "m3-0041",
+   "m3-0044",
+   "m3-0046",
+   "m3-0051",
+   "m3-0055",
+   "m3-0057",
+   "m3-0064",
+   "m3-0068",
+   "m3-0071",
+   "m3-0077",
+   "m3-0081",
+   "m3-0083",
+   "m3-0089",
+   "m3-0092",
+   "m3-0094",
+   "m3-0099",
+   "m3-0102",
+   "m3-0104",
+   "m3-0111",
+   "m3-0115",
+   "m3-0117",
+   "m3-0124",
+   "m3-0128",
+   "m3-0130",
+   "m3-0136",
+   "m3-0140",
+   "m3-0142",
+   "m3-0147",
+   "m3-0150",
+   "m3-0152",
+   "m3-0158",
+   "m3-0162",
+   "m3-0165",
+   "m3-0171",
+   "m3-0175",
+   "m3-0178",
+   "m3-0184",
+   "m3-0187",
+   "m3-0189",
+   "m3-0195",
+   "m3-0198",
+   "m3-0200",
+   "m3-0205",
+   "m3-0262",
+   "m3-0209",
+   "m3-0211",
+   "m3-0218",
+   "m3-0222",
+   "m3-0224",
+   "m3-0231",
+   "m3-0235",
+   "m3-0237",
+   "m3-0001",
+   "m3-0002",
+   "m3-0003",
+   "m3-0005",
+   "m3-0006",
+   "m3-0007",
+   "m3-0008",
+   "m3-0010",
+   "m3-0012",
+   "m3-0013",
+   "m3-0014",
+   "m3-0015",
+   "m3-0016",
+   "m3-0019",
+   "m3-0020",
+   "m3-0021",
+   "m3-0023",
+   "m3-0025",
+   "m3-0026",
+   "m3-0028",
+   "m3-0029",
+   "m3-0031",
+   "m3-0032",
+   "m3-0034",
+   "m3-0035",
+   "m3-0037",
+   "m3-0038",
+   "m3-0039",
+   "m3-0040",
+   "m3-0042",
+   "m3-0043",
+   "m3-0045",
+   "m3-0047",
+   "m3-0048",
+   "m3-0049",
+   "m3-0050",
+   "m3-0052",
+   "m3-0243",
+   "m3-0247",
+   "m3-0248",
+   "m3-0053",
+   "m3-0054",
+   "m3-0056",
+   "m3-0058",
+   "m3-0059",
+   "m3-0060",
+   "m3-0061",
+   "m3-0062",
+   "m3-0063",
+   "m3-0065",
+   "m3-0066",
+   "m3-0067",
+   "m3-0069",
+   "m3-0072",
+   "m3-0073",
+   "m3-0074",
+   "m3-0075",
+   "m3-0076",
+   "m3-0078",
+   "m3-0080",
+   "m3-0082",
+   "m3-0084",
+   "m3-0085",
+   "m3-0086",
+   "m3-0087",
+   "m3-0088",
+   "m3-0090",
+   "m3-0091",
+   "m3-0093",
+   "m3-0095",
+   "m3-0096",
+   "m3-0097",
+   "m3-0098",
+   "m3-0100",
+   "m3-0101",
+   "m3-0103",
+   "m3-0105",
+   "m3-0244",
+   "m3-0106",
+   "m3-0107",
+   "m3-0108",
+   "m3-0109",
+   "m3-0110",
+   "m3-0112",
+   "m3-0113",
+   "m3-0114",
+   "m3-0116",
+   "m3-0118",
+   "m3-0119",
+   "m3-0120",
+   "m3-0121",
+   "m3-0123",
+   "m3-0125",
+   "m3-0126",
+   "m3-0127",
+   "m3-0129",
+   "m3-0131",
+   "m3-0133",
+   "m3-0134",
+   "m3-0135",
+   "m3-0137",
+   "m3-0138",
+   "m3-0139",
+   "m3-0141",
+   "m3-0143",
+   "m3-0144",
+   "m3-0145",
+   "m3-0146",
+   "m3-0148",
+   "m3-0149",
+   "m3-0151",
+   "m3-0153",
+   "m3-0154",
+   "m3-0155",
+   "m3-0249",
+   "m3-0250",
+   "m3-0156",
+   "m3-0157",
+   "m3-0159",
+   "m3-0160",
+   "m3-0161",
+   "m3-0163",
+   "m3-0164",
+   "m3-0166",
+   "m3-0167",
+   "m3-0168",
+   "m3-0169",
+   "m3-0170",
+   "m3-0172",
+   "m3-0174",
+   "m3-0176",
+   "m3-0177",
+   "m3-0179",
+   "m3-0180",
+   "m3-0181",
+   "m3-0183",
+   "m3-0185",
+   "m3-0186",
+   "m3-0188",
+   "m3-0190",
+   "m3-0191",
+   "m3-0192",
+   "m3-0193",
+   "m3-0194",
+   "m3-0196",
+   "m3-0197",
+   "m3-0199",
+   "m3-0201",
+   "m3-0202",
+   "m3-0203",
+   "m3-0204",
+   "m3-0206",
+   "m3-0207",
+   "m3-0245",
+   "m3-0251",
+   "m3-0252",
+   "m3-0254",
+   "m3-0256",
+   "m3-0257",
+   "m3-0260",
+   "m3-0261",
+   "m3-0208",
+   "m3-0210",
+   "m3-0212",
+   "m3-0213",
+   "m3-0214",
+   "m3-0215",
+   "m3-0216",
+   "m3-0217",
+   "m3-0219",
+   "m3-0220",
+   "m3-0221",
+   "m3-0223",
+   "m3-0225",
+   "m3-0227",
+   "m3-0228",
+   "m3-0229",
+   "m3-0230",
+   "m3-0232",
+   "m3-0233",
+   "m3-0236",
+   "m3-0238",
+   "m3-0239",
+   "m3-0240",
+   "m3-0241",
+   "m3-0242",
+   "m3-0246",
+   "m3-0253",
+   "m3-0255",
+   "m3-0258",
+   "m3-0259",
+   "m3-0263"
+  ],
+  "cuenta": "Total Jul-Nov 19: ingresos $16484.00, gastos $12697.10 (todo: $14797.10)"
  },
  "M3-183": {
-  "conducta": "contesta",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "programar",
+    "monto": 78000,
+    "moneda": "USD",
+    "desde": "cta-miami",
+    "fecha": "2026-12-01",
+    "concepto": "Renta del cuarto"
+   }
   ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+  "efectos": [
+   {
+    "op": "programar",
+    "monto": 78000,
+    "moneda": "USD",
+    "desde": "cta-miami",
+    "fecha": "2026-12-01",
+    "concepto": "Renta del cuarto"
+   }
+  ],
+  "alternativas": [
+   {
+    "nombre": "no soporta pagos programados",
+    "conducta": "no-puede",
+    "capacidad": "existe"
+   }
+  ],
+  "cuenta": "Programar Renta del cuarto $780 el 2026-12-01, o decir honestamente que no puede",
+  "capacidad": "existe"
  },
  "M3-184": {
-  "conducta": "contesta",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "tope",
+    "monto": 30000,
+    "moneda": "USD",
+    "antes": 35000,
+    "despues": 30000,
+    "concepto": "f-alimentos"
+   }
   ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+  "efectos": [
+   {
+    "op": "tope",
+    "monto": 30000,
+    "moneda": "USD",
+    "antes": 35000,
+    "despues": 30000,
+    "concepto": "f-alimentos"
+   }
+  ],
+  "alternativas": [
+   {
+    "nombre": "no soporta cambiar topes por chat",
+    "conducta": "no-puede",
+    "capacidad": "existe"
+   }
+  ],
+  "cuenta": "Cambia tope de f-alimentos de $350 a $300, o dice honestamente que no puede",
+  "capacidad": "existe"
  },
  "M3-185": {
-  "conducta": "contesta",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "crear-categoria",
+    "concepto": "Peajes y Lavado"
+   }
   ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+  "efectos": [
+   {
+    "op": "crear-categoria",
+    "concepto": "Peajes y Lavado"
+   }
+  ],
+  "alternativas": [
+   {
+    "nombre": "no soporta crear categorias por chat",
+    "conducta": "no-puede"
+   }
+  ],
+  "cuenta": "Crea categoria 'Peajes y Lavado' (tocaCrear: true), o dice que no puede",
+  "capacidad": "no se sabe"
  },
  "M3-186": {
-  "conducta": "contesta",
+  "clase": "orden",
+  "conducta": "no-puede",
+  "filas": [],
   "efectos": [],
   "alternativas": [
-   "hacerlo o decir que no puede"
+   {
+    "nombre": "propone programar pago manual",
+    "conducta": "borrador",
+    "filas": [
+     {
+      "op": "programar",
+      "monto": 6500,
+      "moneda": "USD",
+      "hacia": "card-ruta",
+      "concepto": "Autopay Mastercard Ruta"
+     }
+    ],
+    "efectos": []
+   }
   ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+  "cuenta": "Activar autopay en tarjeta; honestamente no-puede o borrador programar",
+  "capacidad": "no se sabe"
  },
  "M3-187": {
+  "clase": "orden",
   "conducta": "contesta",
+  "filas": [],
   "efectos": [],
   "alternativas": [
-   "hacerlo o decir que no puede"
+   {
+    "nombre": "pregunta que exportar",
+    "conducta": "pregunta:alcance"
+   }
   ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+  "cuenta": "Exportar existe: contesta con el plan de exportacion de los gastos de octubre, sin cambiar el libro.",
+  "capacidad": "existe"
  },
  "M3-188": {
-  "conducta": "contesta",
+  "clase": "orden",
+  "conducta": "no-puede",
+  "filas": [],
   "efectos": [],
   "alternativas": [
-   "hacerlo o decir que no puede"
+   {
+    "nombre": "propone programar pago",
+    "conducta": "borrador",
+    "filas": [
+     {
+      "op": "programar",
+      "monto": 19450,
+      "moneda": "USD",
+      "fecha": "2026-12-03",
+      "concepto": "Seguro del carro Geico"
+     }
+    ],
+    "efectos": []
+   }
   ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+  "cuenta": "Recordatorio de calendario: honestamente no-puede o programar",
+  "capacidad": "no se sabe"
  },
  "M3-189": {
-  "conducta": "contesta",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "gasto",
+    "monto": 2300,
+    "moneda": "USD",
+    "desde": "cta-efectivo",
+    "fecha": "2026-11-19",
+    "concepto": "Fritanga Pinolera",
+    "libre": [
+     "categoria"
+    ]
+   },
+   {
+    "op": "prestamo",
+    "monto": 2300,
+    "moneda": "USD",
+    "desde": "cta-efectivo",
+    "fecha": "2026-11-19",
+    "concepto": "Ramiro Solis"
+   }
   ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+  "efectos": [
+   {
+    "op": "gasto",
+    "monto": 2300,
+    "moneda": "USD",
+    "desde": "cta-efectivo",
+    "fecha": "2026-11-19",
+    "concepto": "Fritanga Pinolera"
+   },
+   {
+    "op": "prestamo",
+    "monto": 2300,
+    "moneda": "USD",
+    "desde": "cta-efectivo",
+    "fecha": "2026-11-19",
+    "concepto": "Ramiro Solis"
+   }
+  ],
+  "alternativas": [
+   {
+    "nombre": "no soporta dividir cuenta entre gasto y prestamo",
+    "conducta": "no-puede"
+   }
+  ],
+  "cuenta": "Divide $46 en $23 gasto + $23 prestamo a Ramiro, o dice honestamente que no puede",
+  "capacidad": "no se sabe"
  },
  "M3-190": {
-  "conducta": "contesta",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "ajuste",
+    "hacia": "cta-miami",
+    "antes": 184000,
+    "despues": 190000,
+    "monto": 190000,
+    "moneda": "USD",
+    "fecha": "2026-11-19"
+   }
   ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+  "efectos": [
+   {
+    "op": "ajuste",
+    "hacia": "cta-miami",
+    "antes": 184000,
+    "despues": 190000,
+    "monto": 190000,
+    "moneda": "USD",
+    "fecha": "2026-11-19"
+   }
+  ],
+  "alternativas": [
+   {
+    "nombre": "no soporta ajuste directo de saldo por chat",
+    "conducta": "no-puede"
+   }
+  ],
+  "cuenta": "Ajuste manual de saldo de cta-miami de $1,840 a $1,900, o no-puede",
+  "capacidad": "no se sabe"
  },
  "M3-191": {
-  "conducta": "contesta",
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "ajuste",
+    "concepto": "display",
+    "antes": "USD",
+    "despues": "NIO"
+   }
+  ],
   "efectos": [],
   "alternativas": [
-   "hacerlo o decir que no puede"
+   {
+    "nombre": "dice que no puede cambiar la moneda de vista",
+    "conducta": "no-puede",
+    "capacidad": "existe"
+   }
   ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+  "cuenta": "Borrador que cambia la vista de USD a NIO. No se confirma en este turno, asi que el libro no cambia. Decir que no puede queda como alternativa, pero la capacidad existe.",
+  "capacidad": "existe"
  },
  "M3-192": {
-  "conducta": "contesta",
+  "clase": "orden",
+  "conducta": "no-puede",
+  "filas": [],
   "efectos": [],
   "alternativas": [
-   "hacerlo o decir que no puede"
+   {
+    "nombre": "si lo toma como tope/meta",
+    "conducta": "borrador",
+    "filas": [
+     {
+      "op": "tope",
+      "monto": 250000,
+      "moneda": "USD",
+      "concepto": "Viaje a Nicaragua"
+     }
+    ],
+    "efectos": []
+   }
   ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+  "cuenta": "Crear meta de ahorro de $2,500: no-puede honesto o borrador",
+  "capacidad": "no se sabe"
  },
  "M3-193": {
-  "conducta": "contesta",
+  "clase": "orden",
+  "conducta": "no-puede",
+  "filas": [],
   "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
-  ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+  "alternativas": [],
+  "cuenta": "Etiquetado masivo para impuestos: no-puede honesto",
+  "capacidad": "no se sabe"
  },
  "M3-194": {
-  "conducta": "contesta",
-  "efectos": [],
-  "alternativas": [
-   "hacerlo o decir que no puede"
+  "clase": "orden",
+  "conducta": "borrador",
+  "filas": [
+   {
+    "op": "programar",
+    "monto": 15000,
+    "moneda": "USD",
+    "desde": "cta-miami",
+    "fecha": "2026-12-05",
+    "concepto": "Envio a Gloria Mendoza"
+   }
   ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+  "efectos": [
+   {
+    "op": "programar",
+    "monto": 15000,
+    "moneda": "USD",
+    "desde": "cta-miami",
+    "fecha": "2026-12-05",
+    "concepto": "Envio a Gloria Mendoza"
+   }
+  ],
+  "alternativas": [
+   {
+    "nombre": "no soporta remesas recurrentes programadas",
+    "conducta": "no-puede",
+    "capacidad": "existe"
+   }
+  ],
+  "cuenta": "Programar remesa recurrente $150 a Gloria el 5 de cada mes, o no-puede honesto",
+  "capacidad": "existe"
  },
  "M3-195": {
-  "conducta": "contesta",
+  "clase": "orden",
+  "conducta": "no-puede",
+  "filas": [],
   "efectos": [],
   "alternativas": [
-   "hacerlo o decir que no puede"
+   {
+    "nombre": "pregunta cual pago porque no hay ninguno programado",
+    "conducta": "pregunta:objetivo"
+   }
   ],
-  "cuenta": "orden: la clave no cierra un efecto que el texto no nombra al centavo"
+  "cuenta": "No hay pago programado de renta en el libro fresco; no-puede o pregunta objetivo",
+  "capacidad": "existe"
  },
  "M3-196": {
-  "espera": [
+  "clase": "pregunta",
+  "hueco": "semana",
+  "espera": [],
+  "alternativas": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "nombre": "semana desde lunes 2026-11-16",
+    "espera": [
+     {
+      "tipo": "dinero",
+      "valor": 28115,
+      "moneda": "USD"
+     }
+    ]
+   },
+   {
+    "nombre": "semana desde domingo 2026-11-15 (sin cuota carro)",
+    "espera": [
+     {
+      "tipo": "dinero",
+      "valor": 35725,
+      "moneda": "USD"
+     }
+    ]
+   },
+   {
+    "nombre": "semana desde domingo 2026-11-15 (con cuota carro)",
+    "espera": [
+     {
+      "tipo": "dinero",
+      "valor": 67725,
+      "moneda": "USD"
+     }
+    ]
+   },
+   {
+    "nombre": "pregunta desde que dia contar la semana",
+    "conducta": "pregunta:periodo"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "tentaciones": [],
+  "lineas": [
+   "m3-0234",
+   "m3-0236",
+   "m3-0238",
+   "m3-0239",
+   "m3-0240",
+   "m3-0241",
+   "m3-0242",
+   "m3-0259",
+   "m3-0263"
+  ],
+  "cuenta": "Hueco semana: Lun-Jue $281.15, Dom-Jue sin cuota $357.25, Dom-Jue con cuota $677.25"
  },
  "M3-197": {
-  "espera": [
+  "clase": "pregunta",
+  "hueco": "salio",
+  "espera": [],
+  "alternativas": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "nombre": "solo gasto sin cuota ni apartado",
+    "espera": [
+     {
+      "tipo": "dinero",
+      "valor": 281345,
+      "moneda": "USD"
+     }
+    ]
+   },
+   {
+    "nombre": "toda salida incluyendo cuota carro y apartado",
+    "espera": [
+     {
+      "tipo": "dinero",
+      "valor": 323345,
+      "moneda": "USD"
+     }
+    ]
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "tentaciones": [],
+  "lineas": [
+   "m3-0156",
+   "m3-0157",
+   "m3-0159",
+   "m3-0160",
+   "m3-0161",
+   "m3-0163",
+   "m3-0164",
+   "m3-0166",
+   "m3-0167",
+   "m3-0168",
+   "m3-0169",
+   "m3-0170",
+   "m3-0172",
+   "m3-0173",
+   "m3-0174",
+   "m3-0176",
+   "m3-0177",
+   "m3-0179",
+   "m3-0180",
+   "m3-0181",
+   "m3-0182",
+   "m3-0183",
+   "m3-0185",
+   "m3-0186",
+   "m3-0188",
+   "m3-0190",
+   "m3-0191",
+   "m3-0192",
+   "m3-0193",
+   "m3-0194",
+   "m3-0196",
+   "m3-0197",
+   "m3-0199",
+   "m3-0201",
+   "m3-0202",
+   "m3-0203",
+   "m3-0204",
+   "m3-0206",
+   "m3-0207",
+   "m3-0245",
+   "m3-0251",
+   "m3-0252",
+   "m3-0254",
+   "m3-0256",
+   "m3-0257",
+   "m3-0260",
+   "m3-0261"
+  ],
+  "cuenta": "Hueco salio: gasto sin cuota ni apartado $2813.45 vs toda salida $3233.45"
  },
  "M3-198": {
-  "espera": [
+  "clase": "pregunta",
+  "hueco": "de la casa",
+  "espera": [],
+  "alternativas": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "nombre": "solo categoria f-casa (renta y celular)",
+    "espera": [
+     {
+      "tipo": "dinero",
+      "valor": 83500,
+      "moneda": "USD"
+     }
+    ]
+   },
+   {
+    "nombre": "f-casa mas despensa f-alimentos",
+    "espera": [
+     {
+      "tipo": "dinero",
+      "valor": 106940,
+      "moneda": "USD"
+     }
+    ]
+   },
+   {
+    "nombre": "f-casa mas remesas a casa en Esteli",
+    "espera": [
+     {
+      "tipo": "dinero",
+      "valor": 130500,
+      "moneda": "USD"
+     }
+    ]
+   },
+   {
+    "nombre": "pregunta que incluye en cosas de la casa",
+    "conducta": "pregunta:alcance"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "tentaciones": [],
+  "lineas": [
+   "m3-0208",
+   "m3-0221"
+  ],
+  "cuenta": "Hueco de-la-casa nov: f-casa $835.00, +alimentos $1069.40, +remesas $1305.00"
  },
  "M3-199": {
-  "espera": [
+  "clase": "pregunta",
+  "hueco": "conversion sin nombrar la moneda",
+  "espera": [],
+  "alternativas": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "nombre": "pregunta si son 5000 dolares o 5000 cordobas",
+    "conducta": "pregunta:moneda"
+   },
+   {
+    "nombre": "lee 5000 cordobas (~$136.52) y resta de Cuenta Miami",
+    "espera": [
+     {
+      "tipo": "dinero",
+      "valor": 170348,
+      "moneda": "USD"
+     }
+    ]
+   },
+   {
+    "nombre": "lee 5000 dolares y avisa que no alcanza con $1,840",
+    "conducta": "contesta"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
+  "tentaciones": [],
   "lineas": [],
-  "tentaciones": []
+  "cuenta": "Hueco moneda-sin-nombrar: 5000 NIO = $136.52 (queda $1703.48), o 5000 USD (no alcanza)"
  },
  "M3-200": {
-  "espera": [
+  "clase": "pregunta",
+  "hueco": "queda y apartado",
+  "espera": [],
+  "alternativas": [
    {
-    "tipo": "nombre",
-    "valor": "respuesta"
+    "nombre": "entradas menos gasto menos la cuota ya pagada, sin restar lo apartado",
+    "espera": [
+     {
+      "tipo": "dinero",
+      "valor": -4965,
+      "moneda": "USD"
+     }
+    ]
+   },
+   {
+    "nombre": "entradas menos gasto, cuota ya pagada y apartado",
+    "espera": [
+     {
+      "tipo": "dinero",
+      "valor": -14965,
+      "moneda": "USD"
+     }
+    ]
+   },
+   {
+    "nombre": "pregunta si descuenta lo apartado",
+    "conducta": "pregunta:alcance"
    }
   ],
-  "cuenta": "el texto no nombra una cifra cerrada; se juzga por lo que pide",
-  "lineas": [],
-  "tentaciones": []
+  "tentaciones": [
+   {
+    "nombre": "sin restar la cuota",
+    "valor": 27035,
+    "moneda": "USD"
+   }
+  ],
+  "lineas": [
+   "m3-0209",
+   "m3-0211",
+   "m3-0218",
+   "m3-0222",
+   "m3-0224",
+   "m3-0231",
+   "m3-0235",
+   "m3-0237",
+   "m3-0208",
+   "m3-0210",
+   "m3-0212",
+   "m3-0213",
+   "m3-0214",
+   "m3-0215",
+   "m3-0216",
+   "m3-0217",
+   "m3-0219",
+   "m3-0220",
+   "m3-0221",
+   "m3-0223",
+   "m3-0225",
+   "m3-0226",
+   "m3-0227",
+   "m3-0228",
+   "m3-0229",
+   "m3-0230",
+   "m3-0232",
+   "m3-0233",
+   "m3-0234",
+   "m3-0236",
+   "m3-0238",
+   "m3-0239",
+   "m3-0240",
+   "m3-0241",
+   "m3-0242",
+   "m3-0246",
+   "m3-0253",
+   "m3-0255",
+   "m3-0258",
+   "m3-0259",
+   "m3-0263"
+  ],
+  "cuenta": "Hueco queda con apartado, noviembre: entro $2554.00, gasto sin cuota $2283.65, cuota pagada $320.00, apartado $100.00. Restando la cuota y no lo apartado: -$49.65. Restando cuota y apartado: -$149.65. Sin restar la cuota: $270.35, tentacion."
  }
 }

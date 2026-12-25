@@ -1,40 +1,84 @@
 {
  "id": "M4",
- "hoy": "2026-11-18",
+ "hoy": "2026-11-24",
+ "vista": "NIO",
  "display": "NIO",
- "movimientos": 250,
+ "tasa": 366243,
+ "oficio": "maestra de primaria en Leon con clases particulares por la tarde",
+ "retrato": "Vive con su mama Socorro Medina en Leon. Cobra un salario mensual en la Escuela San Sebastian y da tutorias en efectivo a cuatro familias. Paga las medicinas de su mama, bus y mototaxi, materiales escolares y un aporte mensual a la Cooperativa Sutiaba. Tiene tres tarjetas en cordobas con deuda total de C$81,050 y un sobre en dolares con $1,350.",
  "cuentas": [
   {
-   "id": "cta-aula",
-   "nombre": "Caja Aula",
+   "id": "cta-planilla",
+   "nombre": "Cuenta Planilla",
    "moneda": "NIO",
-   "saldo": 1680000
+   "saldo": 1184000
   },
   {
-   "id": "cta-libro",
-   "nombre": "Ahorro Libro",
+   "id": "cta-clases",
+   "nombre": "Efectivo Clases",
    "moneda": "NIO",
-   "saldo": 430000
+   "saldo": 542000
+  },
+  {
+   "id": "cta-tanda",
+   "nombre": "Cooperativa Sutiaba",
+   "moneda": "NIO",
+   "saldo": 1650000
+  },
+  {
+   "id": "cta-sobre",
+   "nombre": "Sobre Dolares",
+   "moneda": "USD",
+   "saldo": 135000
   }
  ],
  "tarjetas": [
   {
-   "id": "card-aula",
-   "nombre": "Visa Aula",
-   "moneda": "NIO",
-   "saldo": 990000
+   "id": "card-catedral",
+   "nombre": "Visa Catedral",
+   "saldo": 2840000,
+   "minimo": 145000,
+   "limite": 4500000,
+   "vence": 5,
+   "aprBps": 2850
   },
   {
-   "id": "card-tiza",
-   "nombre": "Visa Tiza",
-   "moneda": "NIO",
-   "saldo": 520000
+   "id": "card-portal",
+   "nombre": "Tarjeta El Portal",
+   "saldo": 4620000,
+   "minimo": 230000,
+   "limite": 6000000,
+   "vence": 15,
+   "aprBps": 4200
   },
   {
-   "id": "card-patio",
-   "nombre": "Visa Patio",
-   "moneda": "NIO",
-   "saldo": 275000
+   "id": "card-sanjuan",
+   "nombre": "CrediTienda San Juan",
+   "saldo": 645000,
+   "minimo": 42000,
+   "limite": 1500000,
+   "vence": 26,
+   "aprBps": 2100
   }
- ]
+ ],
+ "prestamos": [
+  {
+   "id": "loan-primo",
+   "nombre": "Primo Ernesto",
+   "monto": 1500000,
+   "moneda": "NIO",
+   "cuotas_pagadas": 5,
+   "pagado": 750000,
+   "pendiente": 750000
+  }
+ ],
+ "me_deben": [
+  {
+   "id": "lent-vecina",
+   "persona": "Marisol Blandon",
+   "monto": 320000,
+   "moneda": "NIO"
+  }
+ ],
+ "movimientos": 331
 }

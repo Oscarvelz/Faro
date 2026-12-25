@@ -1,40 +1,78 @@
 {
  "id": "M2",
- "hoy": "2026-11-18",
+ "quien": "panadera que hornea y vende pan desde su casa en Masaya",
+ "oficio": "panadera en casa",
+ "retrato": "Mujer inventada que hornea y vende pan desde su casa en Masaya. Cobra las ventas del barrio en cordobas y algunos pedidos en dolares. Compra harina, levadura, azucar, huevos, manteca y mantequilla, y lena para el horno; los sabados le paga a una muchacha que la ayuda. Su hijo Tomas esta en la escuela. Tiene tres visas: Horno y Lena en cordobas, Pedido en dolares. Debe un prestamo del horno y Marisol Espinoza le debe a ella.",
+ "hoy": "2026-11-21",
  "display": "USD",
- "movimientos": 250,
+ "tasa": {
+  "rateE4": 366243,
+  "cordobasPorDolar": 36.6243
+ },
  "cuentas": [
   {
-   "id": "cta-masa",
-   "nombre": "Caja Masa",
+   "id": "cta-dolares",
+   "nombre": "Cuenta Dolares",
    "moneda": "USD",
-   "saldo": 310000
+   "saldo": 186500
   },
   {
-   "id": "cta-peso",
-   "nombre": "Caja Peso",
+   "id": "cta-venta",
+   "nombre": "Caja de la Venta",
    "moneda": "NIO",
-   "saldo": 540000
+   "saldo": 2143000
+  },
+  {
+   "id": "cta-casa",
+   "nombre": "Ahorro Casa",
+   "moneda": "NIO",
+   "saldo": 680000
   }
  ],
  "tarjetas": [
   {
-   "id": "card-masa",
-   "nombre": "Visa Masa",
-   "moneda": "USD",
-   "saldo": 180000
+   "id": "card-horno",
+   "nombre": "Visa Horno",
+   "moneda": "NIO",
+   "saldo": 5235000,
+   "minimo": 210000,
+   "venceDia": 5,
+   "aprBps": 3200,
+   "limite": 9000000
   },
   {
    "id": "card-lena",
    "nombre": "Visa Lena",
-   "moneda": "USD",
-   "saldo": 92000
+   "moneda": "NIO",
+   "saldo": 1642000,
+   "minimo": 85000,
+   "venceDia": 14,
+   "aprBps": 2650,
+   "limite": 4000000
   },
   {
-   "id": "card-horno",
-   "nombre": "Visa Horno",
-   "moneda": "NIO",
-   "saldo": 640000
+   "id": "card-pedido",
+   "nombre": "Visa Pedido",
+   "moneda": "USD",
+   "saldo": 64000,
+   "minimo": 2500,
+   "venceDia": 26,
+   "aprBps": 1990,
+   "limite": 150000
   }
- ]
+ ],
+ "prestamo": {
+  "id": "loan-horno",
+  "nombre": "Prestamo Horno",
+  "monto": 3000000,
+  "moneda": "NIO",
+  "cuota": 180000
+ },
+ "leDebe": {
+  "id": "lent-marisol",
+  "persona": "Marisol Espinoza",
+  "monto": 320000,
+  "moneda": "NIO"
+ },
+ "movimientos": 460
 }
