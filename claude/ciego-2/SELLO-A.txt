@@ -1,0 +1,4 @@
+# Sello A · 2026-12-25T22:37:52Z · reglas y trampas, antes de correr
+b85c60add08a707443c2dd117f0dd5b87e6976d0dabbfcc1a2b4e04691739c1c  REGLAS.md
+e25b4f78da7d48ee9d728b56a92f98f9db548ae4581329f5739178b62065cbc8  examen/armar.ts
+0be846fab50ad852d7aa33c37218ff5532e63b2ec4bd7238f8c198ab6378d189  examen/examen.jsonl

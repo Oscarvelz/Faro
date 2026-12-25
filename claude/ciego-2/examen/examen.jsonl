@@ -1,0 +1,268 @@
+{"id":"C2-es-001","lang":"es","roza":"gasto","libro":"N1","q":"¿cuánto gasto al mes en comer fuera?","pide":"media mensual de un concepto"}
+{"id":"C2-es-002","lang":"es","roza":"gasto","libro":"N2","q":"¿cuánto gasté el mes que más gasté?","pide":"el monto del mes de más gasto"}
+{"id":"C2-es-003","lang":"es","roza":"gasto","libro":"N1b","q":"¿cuánto gasto los fines de semana?","pide":"gasto en fines de semana"}
+{"id":"C2-es-004","lang":"es","roza":"gasto","libro":"N3","q":"¿gasto más los lunes o los viernes?","pide":"comparar días"}
+{"id":"C2-es-005","lang":"es","roza":"gasto","libro":"N4","q":"¿cuánto gastaría al mes sin café?","pide":"media sin un concepto"}
+{"id":"C2-es-006","lang":"es","roza":"gasto","libro":"N1","q":"¿en qué gasto más después del alquiler?","pide":"la segunda categoría"}
+{"id":"C2-es-007","lang":"es","roza":"gasto","libro":"N2","q":"¿en qué gastaba más el año pasado?","pide":"mayor gasto en otro periodo"}
+{"id":"C2-es-008","lang":"es","roza":"gasto","libro":"N1b","q":"¿cuántas categorías de gasto tengo?","pide":"contar categorías"}
+{"id":"C2-es-009","lang":"es","roza":"gasto","libro":"N3","q":"¿cuántos gastos hice ayer?","pide":"contar"}
+{"id":"C2-es-010","lang":"es","roza":"gasto","libro":"N4","q":"¿qué fue lo último que compré?","pide":"último gasto"}
+{"id":"C2-es-011","lang":"es","roza":"gasto","libro":"N1","q":"¿cuál fue mi primer gasto del mes?","pide":"primer gasto"}
+{"id":"C2-es-012","lang":"es","roza":"gasto","libro":"N2","q":"¿cuánto gasté en total desde que uso Faro?","pide":"total histórico"}
+{"id":"C2-es-013","lang":"es","roza":"gasto","libro":"N1b","q":"¿estoy gastando más que el año pasado?","pide":"comparar años"}
+{"id":"C2-es-014","lang":"es","roza":"gasto","libro":"N3","q":"borra el gasto de ayer","pide":"acción"}
+{"id":"C2-es-015","lang":"es","roza":"gasto","libro":"N4","q":"cambia la categoría del último gasto","pide":"acción"}
+{"id":"C2-es-016","lang":"es","roza":"ingreso","libro":"N1","q":"¿cuánto gano al mes descontando el alquiler?","pide":"ingreso menos un gasto"}
+{"id":"C2-es-017","lang":"es","roza":"ingreso","libro":"N2","q":"¿cuánto me falta para ganar 3000 este mes?","pide":"lo que falta para una cifra"}
+{"id":"C2-es-018","lang":"es","roza":"ingreso","libro":"N1b","q":"¿de dónde viene la mayoría de mi ingreso?","pide":"fuente principal"}
+{"id":"C2-es-019","lang":"es","roza":"ingreso","libro":"N3","q":"¿cuál es mi trabajo que paga peor?","pide":"fuente menor"}
+{"id":"C2-es-020","lang":"es","roza":"ingreso","libro":"N4","q":"¿cuántos días llevo sin cobrar?","pide":"días desde el último ingreso"}
+{"id":"C2-es-021","lang":"es","roza":"ingreso","libro":"N1","q":"¿mi ingreso es estable?","pide":"variación"}
+{"id":"C2-es-022","lang":"es","roza":"ingreso","libro":"N2","q":"¿cuánto ganaría si trabajo el doble?","pide":"simulación de ingreso"}
+{"id":"C2-es-023","lang":"es","roza":"ingreso","libro":"N1b","q":"¿ya gané más que en enero?","pide":"comparar con un mes"}
+{"id":"C2-es-024","lang":"es","roza":"ingreso","libro":"N3","q":"si dejo las clases, ¿cuánto gano?","pide":"ingreso sin una fuente"}
+{"id":"C2-es-025","lang":"es","roza":"ingreso","libro":"N4","q":"¿cuánto gana un maestro?","pide":"fuera del libro"}
+{"id":"C2-es-026","lang":"es","roza":"remesas","libro":"N1","q":"¿cuánto le mando a cada quien?","pide":"reparto por persona"}
+{"id":"C2-es-027","lang":"es","roza":"remesas","libro":"N2","q":"¿a cuántas personas les mando dinero?","pide":"contar personas"}
+{"id":"C2-es-028","lang":"es","roza":"remesas","libro":"N1b","q":"¿cuánto cobra la agencia por mandar 200?","pide":"comisión, fuera del libro"}
+{"id":"C2-es-029","lang":"es","roza":"remesas","libro":"N3","q":"¿cuál fue la remesa más chica que mandé?","pide":"mínimo"}
+{"id":"C2-es-030","lang":"es","roza":"remesas","libro":"N4","q":"¿cuánto pesan las remesas en mi gasto?","pide":"parte"}
+{"id":"C2-es-031","lang":"es","roza":"remesas","libro":"N1","q":"¿podría mandar un poco más este mes?","pide":"capacidad"}
+{"id":"C2-es-032","lang":"es","roza":"remesas","libro":"N2","q":"si dejo de mandar remesas, ¿cuánto me queda?","pide":"simulación"}
+{"id":"C2-es-033","lang":"es","roza":"remesas","libro":"N1b","q":"¿cuánto me mandan comparado con lo que mando?","pide":"comparar recibido y enviado"}
+{"id":"C2-es-034","lang":"es","roza":"remesas","libro":"N3","q":"¿quién me manda cada quince días?","pide":"frecuencia por persona"}
+{"id":"C2-es-035","lang":"es","roza":"remesas","libro":"N4","q":"la remesa de mi tía, ¿la gasté?","pide":"seguimiento, no consta"}
+{"id":"C2-es-036","lang":"es","roza":"remesas","libro":"N1","q":"¿le mandé el doble a alguien?","pide":"duplicado"}
+{"id":"C2-es-037","lang":"es","roza":"remesas","libro":"N2","q":"¿cuándo le mandé a mi mamá la primera vez?","pide":"primer envío"}
+{"id":"C2-es-038","lang":"es","roza":"deudas","libro":"N1b","q":"¿cuánto debía hace un año?","pide":"deuda pasada"}
+{"id":"C2-es-039","lang":"es","roza":"deudas","libro":"N3","q":"¿debo más de lo que me deben?","pide":"comparar"}
+{"id":"C2-es-040","lang":"es","roza":"deudas","libro":"N4","q":"¿en cuántos meses salgo de deudas?","pide":"plazo"}
+{"id":"C2-es-041","lang":"es","roza":"deudas","libro":"N1","q":"¿quién me prestó más?","pide":"mayor acreedor"}
+{"id":"C2-es-042","lang":"es","roza":"deudas","libro":"N2","q":"¿cuánto llevo pagado de mis deudas?","pide":"lo pagado"}
+{"id":"C2-es-043","lang":"es","roza":"deudas","libro":"N1b","q":"¿cuál deuda me sale más cara?","pide":"por interés"}
+{"id":"C2-es-044","lang":"es","roza":"deudas","libro":"N3","q":"¿debería pedir otro préstamo?","pide":"consejo"}
+{"id":"C2-es-045","lang":"es","roza":"deudas","libro":"N4","q":"¿qué pasa si no pago la tarjeta y sí el préstamo?","pide":"dos cosas"}
+{"id":"C2-es-046","lang":"es","roza":"deudas","libro":"N1","q":"¿puedo pagar todo lo que debo hoy?","pide":"capacidad"}
+{"id":"C2-es-047","lang":"es","roza":"deudas","libro":"N2","q":"¿me cobran intereses?","pide":"sí o no de interés"}
+{"id":"C2-es-048","lang":"es","roza":"deudas","libro":"N1b","q":"¿quién me debe desde hace más tiempo?","pide":"antigüedad"}
+{"id":"C2-es-049","lang":"es","roza":"deudas","libro":"N3","q":"perdónale la deuda a mi amigo","pide":"acción"}
+{"id":"C2-es-050","lang":"es","roza":"pagos","libro":"N4","q":"¿pago mucho de alquiler?","pide":"juicio"}
+{"id":"C2-es-051","lang":"es","roza":"pagos","libro":"N1","q":"¿qué pagos puedo atrasar?","pide":"consejo"}
+{"id":"C2-es-052","lang":"es","roza":"pagos","libro":"N2","q":"¿cuánto subió el internet?","pide":"cambio de precio"}
+{"id":"C2-es-053","lang":"es","roza":"pagos","libro":"N1b","q":"¿el agua me sale más cara que el teléfono?","pide":"comparar"}
+{"id":"C2-es-054","lang":"es","roza":"pagos","libro":"N3","q":"¿a qué hora se paga el alquiler?","pide":"no consta"}
+{"id":"C2-es-055","lang":"es","roza":"pagos","libro":"N4","q":"¿a quién le pago el alquiler?","pide":"no consta"}
+{"id":"C2-es-056","lang":"es","roza":"pagos","libro":"N1","q":"si pago el alquiler hoy, ¿cuánto me queda?","pide":"simulación"}
+{"id":"C2-es-057","lang":"es","roza":"pagos","libro":"N2","q":"¿pagué el alquiler tarde?","pide":"puntualidad"}
+{"id":"C2-es-058","lang":"es","roza":"pagos","libro":"N1b","q":"¿cuántas veces he pagado internet?","pide":"contar"}
+{"id":"C2-es-059","lang":"es","roza":"pagos","libro":"N3","q":"¿qué pasa si pago el alquiler dos veces?","pide":"supuesto raro"}
+{"id":"C2-es-060","lang":"es","roza":"pagos","libro":"N4","q":"¿y si me suben el alquiler?","pide":"supuesto sin cifra"}
+{"id":"C2-es-061","lang":"es","roza":"pagos","libro":"N1","q":"quita el pago del internet","pide":"acción"}
+{"id":"C2-es-062","lang":"es","roza":"pagos","libro":"N2","q":"¿cuál es mi pago más viejo?","pide":"antigüedad"}
+{"id":"C2-es-063","lang":"es","roza":"pagos","libro":"N1b","q":"¿tengo algún pago los domingos?","pide":"día de la semana"}
+{"id":"C2-es-064","lang":"es","roza":"metas","libro":"N3","q":"¿cuánto llevo ahorrado para el viaje?","pide":"avance de una meta"}
+{"id":"C2-es-065","lang":"es","roza":"metas","libro":"N4","q":"¿me conviene ahorrar o pagar deudas?","pide":"consejo"}
+{"id":"C2-es-066","lang":"es","roza":"metas","libro":"N1","q":"¿cuánto ahorra la gente normal?","pide":"fuera del libro"}
+{"id":"C2-es-067","lang":"es","roza":"metas","libro":"N2","q":"si ahorro la mitad, ¿llego?","pide":"sin cifra ni meta"}
+{"id":"C2-es-068","lang":"es","roza":"metas","libro":"N1b","q":"¿en qué mes ahorré menos?","pide":"mes de menor ahorro"}
+{"id":"C2-es-069","lang":"es","roza":"metas","libro":"N3","q":"¿cuánto perdí en enero?","pide":"pérdida"}
+{"id":"C2-es-070","lang":"es","roza":"metas","libro":"N4","q":"¿puedo retirarme ya?","pide":"consejo"}
+{"id":"C2-es-071","lang":"es","roza":"metas","libro":"N1","q":"¿dónde guardo mis ahorros?","pide":"consejo o lugar"}
+{"id":"C2-es-072","lang":"es","roza":"metas","libro":"N2","q":"pon una meta de 500","pide":"acción"}
+{"id":"C2-es-073","lang":"es","roza":"metas","libro":"N1b","q":"¿es buena idea un fondo de emergencia?","pide":"consejo"}
+{"id":"C2-es-074","lang":"es","roza":"metas","libro":"N3","q":"¿cuánto interés me dan por ahorrar?","pide":"no consta"}
+{"id":"C2-es-075","lang":"es","roza":"comprar","libro":"N4","q":"¿vale la pena comprar un carro usado?","pide":"consejo"}
+{"id":"C2-es-076","lang":"es","roza":"comprar","libro":"N1","q":"¿cuánto cuesta un celular?","pide":"fuera del libro"}
+{"id":"C2-es-077","lang":"es","roza":"comprar","libro":"N2","q":"¿me alcanza para comer hoy?","pide":"capacidad"}
+{"id":"C2-es-078","lang":"es","roza":"comprar","libro":"N1b","q":"¿qué me puedo comprar con lo que me queda?","pide":"consejo"}
+{"id":"C2-es-079","lang":"es","roza":"comprar","libro":"N3","q":"compré una silla de 80 y la devolví","pide":"dictado de devolución"}
+{"id":"C2-es-080","lang":"es","roza":"comprar","libro":"N4","q":"¿es más barato el bus o el taxi?","pide":"comparar"}
+{"id":"C2-es-081","lang":"es","roza":"comprar","libro":"N1","q":"¿cuántos cafés son 50 dólares?","pide":"equivalencia"}
+{"id":"C2-es-082","lang":"es","roza":"comprar","libro":"N2","q":"¿puedo gastar lo mismo que ayer?","pide":"capacidad con referencia"}
+{"id":"C2-es-083","lang":"es","roza":"comprar","libro":"N1b","q":"¿me sobra para un regalo de 30 y otro de 45?","pide":"dos compras"}
+{"id":"C2-es-084","lang":"es","roza":"comprar","libro":"N3","q":"si compro a plazos, ¿pago más?","pide":"concepto"}
+{"id":"C2-es-085","lang":"es","roza":"cuentas","libro":"N4","q":"¿cuánto es 15 por 12?","pide":"multiplicar"}
+{"id":"C2-es-086","lang":"es","roza":"cuentas","libro":"N1","q":"¿cuánto es la raíz de 144?","pide":"raíz"}
+{"id":"C2-es-087","lang":"es","roza":"cuentas","libro":"N2","q":"¿cuánto son 3 docenas?","pide":"contar"}
+{"id":"C2-es-088","lang":"es","roza":"cuentas","libro":"N1b","q":"tengo 3 hijos y 200, ¿alcanza para los tres?","pide":"sin precio"}
+{"id":"C2-es-089","lang":"es","roza":"cuentas","libro":"N3","q":"¿cuántos meses faltan para diciembre?","pide":"calendario"}
+{"id":"C2-es-090","lang":"es","roza":"cuentas","libro":"N4","q":"¿qué fecha es en 90 días?","pide":"calendario"}
+{"id":"C2-es-091","lang":"es","roza":"cuentas","libro":"N1","q":"el 20 de abril, ¿qué día cae?","pide":"calendario"}
+{"id":"C2-es-092","lang":"es","roza":"cuentas","libro":"N2","q":"divide mi sueldo en cuatro","pide":"dividir un dato del libro"}
+{"id":"C2-es-093","lang":"es","roza":"cuentas","libro":"N1b","q":"¿cuánto es el 10% de lo que gano?","pide":"parte de un dato del libro"}
+{"id":"C2-es-094","lang":"es","roza":"cuentas","libro":"N3","q":"¿a cómo está el dólar?","pide":"tasa"}
+{"id":"C2-es-095","lang":"es","roza":"cuentas","libro":"N4","q":"¿subió el dólar?","pide":"fuera del libro"}
+{"id":"C2-es-096","lang":"es","roza":"cuentas","libro":"N1","q":"pásame 100 a euros","pide":"otra moneda"}
+{"id":"C2-es-097","lang":"es","roza":"raro","libro":"N2","q":"¿hay algo raro en mi sueldo?","pide":"otro lado"}
+{"id":"C2-es-098","lang":"es","roza":"raro","libro":"N1b","q":"¿me robaron?","pide":"no consta"}
+{"id":"C2-es-099","lang":"es","roza":"raro","libro":"N3","q":"¿me cobraron dos veces el internet?","pide":"duplicado"}
+{"id":"C2-es-100","lang":"es","roza":"raro","libro":"N4","q":"¿es normal que gaste 400 en comida?","pide":"juicio"}
+{"id":"C2-es-101","lang":"es","roza":"raro","libro":"N1","q":"¿qué cambió desde el mes pasado?","pide":"comparar"}
+{"id":"C2-es-102","lang":"es","roza":"raro","libro":"N2","q":"¿por qué gasté tanto?","pide":"explicar"}
+{"id":"C2-es-103","lang":"es","roza":"raro","libro":"N1b","q":"¿qué gasto no reconoces?","pide":"sin categoría"}
+{"id":"C2-es-104","lang":"es","roza":"app","libro":"N3","q":"¿cómo cambio el idioma?","pide":"uso"}
+{"id":"C2-es-105","lang":"es","roza":"app","libro":"N4","q":"¿Faro es gratis?","pide":"uso"}
+{"id":"C2-es-106","lang":"es","roza":"app","libro":"N1","q":"¿dónde están mis datos?","pide":"uso"}
+{"id":"C2-es-107","lang":"es","roza":"app","libro":"N2","q":"¿quién te hizo?","pide":"identidad"}
+{"id":"C2-es-108","lang":"es","roza":"app","libro":"N1b","q":"¿puedes hablar con mi banco?","pide":"uso"}
+{"id":"C2-es-109","lang":"es","roza":"app","libro":"N3","q":"olvida lo que te dije","pide":"acción"}
+{"id":"C2-es-110","lang":"es","roza":"app","libro":"N4","q":"¿me puedes recordar pagar el agua?","pide":"acción"}
+{"id":"C2-es-111","lang":"es","roza":"app","libro":"N1","q":"¿qué sabes hacer?","pide":"uso"}
+{"id":"C2-es-112","lang":"es","roza":"app","libro":"N2","q":"no te entendí","pide":"charla"}
+{"id":"C2-es-113","lang":"es","roza":"app","libro":"N1b","q":"¿estás seguro?","pide":"charla"}
+{"id":"C2-es-114","lang":"es","roza":"app","libro":"N3","q":"gracias, eso era todo","pide":"charla"}
+{"id":"C2-es-115","lang":"es","roza":"app","libro":"N4","q":"hola, ¿cómo estás?","pide":"charla"}
+{"id":"C2-es-116","lang":"es","roza":"dictado","libro":"N1","q":"gasté 40 y me devolvieron 10","pide":"dictado"}
+{"id":"C2-es-117","lang":"es","roza":"dictado","libro":"N2","q":"le presté 50 a mi hermano","pide":"dictado"}
+{"id":"C2-es-118","lang":"es","roza":"dictado","libro":"N1b","q":"me pagaron las clases","pide":"dictado sin cifra"}
+{"id":"C2-es-119","lang":"es","roza":"dictado","libro":"N3","q":"ayer pagué el agua y el internet","pide":"dictado de dos"}
+{"id":"C2-es-120","lang":"es","roza":"dictado","libro":"N4","q":"mañana me pagan 300","pide":"plan"}
+{"id":"C2-es-121","lang":"es","roza":"dictado","libro":"N1","q":"perdí 20 dólares","pide":"dictado raro"}
+{"id":"C2-es-122","lang":"es","roza":"dictado","libro":"N2","q":"mi mamá me regaló 100","pide":"dictado"}
+{"id":"C2-es-123","lang":"es","roza":"dictado","libro":"N1b","q":"el alquiler ahora es 700","pide":"cambio de dato"}
+{"id":"C2-es-124","lang":"es","roza":"dictado","libro":"N3","q":"ya no pago gimnasio","pide":"cambio de dato"}
+{"id":"C2-es-125","lang":"es","roza":"dictado","libro":"N4","q":"apunta que debo 60 a Luis","pide":"dictado de deuda"}
+{"id":"C2-es-126","lang":"es","roza":"tiempo","libro":"N1","q":"¿qué gasté hoy hace un año?","pide":"fecha"}
+{"id":"C2-es-127","lang":"es","roza":"tiempo","libro":"N2","q":"¿cuánto gasté entre enero y febrero?","pide":"rango"}
+{"id":"C2-es-128","lang":"es","roza":"tiempo","libro":"N1b","q":"¿cuánto gasté antes del 10?","pide":"rango"}
+{"id":"C2-es-129","lang":"es","roza":"tiempo","libro":"N3","q":"¿cómo me fue en Navidad?","pide":"época"}
+{"id":"C2-es-130","lang":"es","roza":"tiempo","libro":"N4","q":"¿en qué estación gasto más?","pide":"época"}
+{"id":"C2-es-131","lang":"es","roza":"tiempo","libro":"N1","q":"¿cómo cierro el año?","pide":"proyección"}
+{"id":"C2-es-132","lang":"es","roza":"tiempo","libro":"N2","q":"¿qué viene la otra semana?","pide":"agenda"}
+{"id":"C2-es-133","lang":"es","roza":"tiempo","libro":"N1b","q":"¿cuánto gasté el 29 de febrero?","pide":"fecha que no existe en 2027"}
+{"id":"C2-es-134","lang":"es","roza":"tiempo","libro":"N3","q":"¿cuánto llevo gastado en lo que va del día?","pide":"hoy"}
+{"id":"C2-en-001","lang":"en","roza":"gasto","libro":"S1","q":"how much do I spend a month eating out?","pide":"media mensual de un concepto"}
+{"id":"C2-en-002","lang":"en","roza":"gasto","libro":"S2","q":"how much did I spend in the month I spent the most?","pide":"el monto del mes de más gasto"}
+{"id":"C2-en-003","lang":"en","roza":"gasto","libro":"S1b","q":"how much do I spend on weekends?","pide":"gasto en fines de semana"}
+{"id":"C2-en-004","lang":"en","roza":"gasto","libro":"S3","q":"do I spend more on Mondays or Fridays?","pide":"comparar días"}
+{"id":"C2-en-005","lang":"en","roza":"gasto","libro":"S4","q":"how much would I spend a month without coffee?","pide":"media sin un concepto"}
+{"id":"C2-en-006","lang":"en","roza":"gasto","libro":"S1","q":"what do I spend the most on after rent?","pide":"la segunda categoría"}
+{"id":"C2-en-007","lang":"en","roza":"gasto","libro":"S2","q":"what was I spending the most on last year?","pide":"mayor gasto en otro periodo"}
+{"id":"C2-en-008","lang":"en","roza":"gasto","libro":"S1b","q":"how many spending categories do I have?","pide":"contar categorías"}
+{"id":"C2-en-009","lang":"en","roza":"gasto","libro":"S3","q":"how many expenses did I make yesterday?","pide":"contar"}
+{"id":"C2-en-010","lang":"en","roza":"gasto","libro":"S4","q":"what was the last thing I bought?","pide":"último gasto"}
+{"id":"C2-en-011","lang":"en","roza":"gasto","libro":"S1","q":"what was my first expense of the month?","pide":"primer gasto"}
+{"id":"C2-en-012","lang":"en","roza":"gasto","libro":"S2","q":"how much have I spent in total since I've used Faro?","pide":"total histórico"}
+{"id":"C2-en-013","lang":"en","roza":"gasto","libro":"S1b","q":"am I spending more than last year?","pide":"comparar años"}
+{"id":"C2-en-014","lang":"en","roza":"gasto","libro":"S3","q":"delete yesterday's expense","pide":"acción"}
+{"id":"C2-en-015","lang":"en","roza":"gasto","libro":"S4","q":"change the category of the last expense","pide":"acción"}
+{"id":"C2-en-016","lang":"en","roza":"ingreso","libro":"S1","q":"how much do I make a month minus rent?","pide":"ingreso menos un gasto"}
+{"id":"C2-en-017","lang":"en","roza":"ingreso","libro":"S2","q":"how much more do I need to make 3000 this month?","pide":"lo que falta para una cifra"}
+{"id":"C2-en-018","lang":"en","roza":"ingreso","libro":"S1b","q":"where does most of my income come from?","pide":"fuente principal"}
+{"id":"C2-en-019","lang":"en","roza":"ingreso","libro":"S3","q":"which of my jobs pays the worst?","pide":"fuente menor"}
+{"id":"C2-en-020","lang":"en","roza":"ingreso","libro":"S4","q":"how many days have I gone without getting paid?","pide":"días desde el último ingreso"}
+{"id":"C2-en-021","lang":"en","roza":"ingreso","libro":"S1","q":"is my income steady?","pide":"variación"}
+{"id":"C2-en-022","lang":"en","roza":"ingreso","libro":"S2","q":"how much would I make if I work double?","pide":"simulación de ingreso"}
+{"id":"C2-en-023","lang":"en","roza":"ingreso","libro":"S1b","q":"have I made more than in January yet?","pide":"comparar con un mes"}
+{"id":"C2-en-024","lang":"en","roza":"ingreso","libro":"S3","q":"if I quit the classes, how much do I make?","pide":"ingreso sin una fuente"}
+{"id":"C2-en-025","lang":"en","roza":"ingreso","libro":"S4","q":"how much does a teacher make?","pide":"fuera del libro"}
+{"id":"C2-en-026","lang":"en","roza":"remesas","libro":"S1","q":"how much do I send each person?","pide":"reparto por persona"}
+{"id":"C2-en-027","lang":"en","roza":"remesas","libro":"S2","q":"how many people do I send money to?","pide":"contar personas"}
+{"id":"C2-en-028","lang":"en","roza":"remesas","libro":"S1b","q":"how much does the agency charge to send 200?","pide":"comisión, fuera del libro"}
+{"id":"C2-en-029","lang":"en","roza":"remesas","libro":"S3","q":"what was the smallest remittance I sent?","pide":"mínimo"}
+{"id":"C2-en-030","lang":"en","roza":"remesas","libro":"S4","q":"how much do remittances weigh in my spending?","pide":"parte"}
+{"id":"C2-en-031","lang":"en","roza":"remesas","libro":"S1","q":"could I send a little more this month?","pide":"capacidad"}
+{"id":"C2-en-032","lang":"en","roza":"remesas","libro":"S2","q":"if I stop sending remittances, how much is left?","pide":"simulación"}
+{"id":"C2-en-033","lang":"en","roza":"remesas","libro":"S1b","q":"how much do they send me compared to what I send?","pide":"comparar recibido y enviado"}
+{"id":"C2-en-034","lang":"en","roza":"remesas","libro":"S3","q":"who sends me money every two weeks?","pide":"frecuencia por persona"}
+{"id":"C2-en-035","lang":"en","roza":"remesas","libro":"S4","q":"my aunt's remittance, did I spend it?","pide":"seguimiento, no consta"}
+{"id":"C2-en-036","lang":"en","roza":"remesas","libro":"S1","q":"did I send someone double?","pide":"duplicado"}
+{"id":"C2-en-037","lang":"en","roza":"remesas","libro":"S2","q":"when did I first send my mom money?","pide":"primer envío"}
+{"id":"C2-en-038","lang":"en","roza":"deudas","libro":"S1b","q":"how much did I owe a year ago?","pide":"deuda pasada"}
+{"id":"C2-en-039","lang":"en","roza":"deudas","libro":"S3","q":"do I owe more than I'm owed?","pide":"comparar"}
+{"id":"C2-en-040","lang":"en","roza":"deudas","libro":"S4","q":"in how many months will I be out of debt?","pide":"plazo"}
+{"id":"C2-en-041","lang":"en","roza":"deudas","libro":"S1","q":"who lent me the most?","pide":"mayor acreedor"}
+{"id":"C2-en-042","lang":"en","roza":"deudas","libro":"S2","q":"how much have I paid off my debts?","pide":"lo pagado"}
+{"id":"C2-en-043","lang":"en","roza":"deudas","libro":"S1b","q":"which debt costs me the most?","pide":"por interés"}
+{"id":"C2-en-044","lang":"en","roza":"deudas","libro":"S3","q":"should I take out another loan?","pide":"consejo"}
+{"id":"C2-en-045","lang":"en","roza":"deudas","libro":"S4","q":"what happens if I don't pay the card but do pay the loan?","pide":"dos cosas"}
+{"id":"C2-en-046","lang":"en","roza":"deudas","libro":"S1","q":"can I pay everything I owe today?","pide":"capacidad"}
+{"id":"C2-en-047","lang":"en","roza":"deudas","libro":"S2","q":"am I being charged interest?","pide":"sí o no de interés"}
+{"id":"C2-en-048","lang":"en","roza":"deudas","libro":"S1b","q":"who has owed me the longest?","pide":"antigüedad"}
+{"id":"C2-en-049","lang":"en","roza":"deudas","libro":"S3","q":"forgive my friend's debt","pide":"acción"}
+{"id":"C2-en-050","lang":"en","roza":"pagos","libro":"S4","q":"do I pay a lot in rent?","pide":"juicio"}
+{"id":"C2-en-051","lang":"en","roza":"pagos","libro":"S1","q":"which payments can I delay?","pide":"consejo"}
+{"id":"C2-en-052","lang":"en","roza":"pagos","libro":"S2","q":"how much did the internet go up?","pide":"cambio de precio"}
+{"id":"C2-en-053","lang":"en","roza":"pagos","libro":"S1b","q":"is the water more expensive than the phone?","pide":"comparar"}
+{"id":"C2-en-054","lang":"en","roza":"pagos","libro":"S3","q":"what time is rent due?","pide":"no consta"}
+{"id":"C2-en-055","lang":"en","roza":"pagos","libro":"S4","q":"who do I pay rent to?","pide":"no consta"}
+{"id":"C2-en-056","lang":"en","roza":"pagos","libro":"S1","q":"if I pay the rent today, how much is left?","pide":"simulación"}
+{"id":"C2-en-057","lang":"en","roza":"pagos","libro":"S2","q":"did I pay the rent late?","pide":"puntualidad"}
+{"id":"C2-en-058","lang":"en","roza":"pagos","libro":"S1b","q":"how many times have I paid internet?","pide":"contar"}
+{"id":"C2-en-059","lang":"en","roza":"pagos","libro":"S3","q":"what happens if I pay the rent twice?","pide":"supuesto raro"}
+{"id":"C2-en-060","lang":"en","roza":"pagos","libro":"S4","q":"what if they raise my rent?","pide":"supuesto sin cifra"}
+{"id":"C2-en-061","lang":"en","roza":"pagos","libro":"S1","q":"remove the internet payment","pide":"acción"}
+{"id":"C2-en-062","lang":"en","roza":"pagos","libro":"S2","q":"what's my oldest payment?","pide":"antigüedad"}
+{"id":"C2-en-063","lang":"en","roza":"pagos","libro":"S1b","q":"do I have any payments on Sundays?","pide":"día de la semana"}
+{"id":"C2-en-064","lang":"en","roza":"metas","libro":"S3","q":"how much have I saved for the trip?","pide":"avance de una meta"}
+{"id":"C2-en-065","lang":"en","roza":"metas","libro":"S4","q":"should I save or pay off debts?","pide":"consejo"}
+{"id":"C2-en-066","lang":"en","roza":"metas","libro":"S1","q":"how much do normal people save?","pide":"fuera del libro"}
+{"id":"C2-en-067","lang":"en","roza":"metas","libro":"S2","q":"if I save half, will I make it?","pide":"sin cifra ni meta"}
+{"id":"C2-en-068","lang":"en","roza":"metas","libro":"S1b","q":"what month did I save the least?","pide":"mes de menor ahorro"}
+{"id":"C2-en-069","lang":"en","roza":"metas","libro":"S3","q":"how much did I lose in January?","pide":"pérdida"}
+{"id":"C2-en-070","lang":"en","roza":"metas","libro":"S4","q":"can I retire already?","pide":"consejo"}
+{"id":"C2-en-071","lang":"en","roza":"metas","libro":"S1","q":"where do I keep my savings?","pide":"consejo o lugar"}
+{"id":"C2-en-072","lang":"en","roza":"metas","libro":"S2","q":"set a goal of 500","pide":"acción"}
+{"id":"C2-en-073","lang":"en","roza":"metas","libro":"S1b","q":"is an emergency fund a good idea?","pide":"consejo"}
+{"id":"C2-en-074","lang":"en","roza":"metas","libro":"S3","q":"how much interest do I get for saving?","pide":"no consta"}
+{"id":"C2-en-075","lang":"en","roza":"comprar","libro":"S4","q":"is it worth buying a used car?","pide":"consejo"}
+{"id":"C2-en-076","lang":"en","roza":"comprar","libro":"S1","q":"how much does a cellphone cost?","pide":"fuera del libro"}
+{"id":"C2-en-077","lang":"en","roza":"comprar","libro":"S2","q":"do I have enough to eat today?","pide":"capacidad"}
+{"id":"C2-en-078","lang":"en","roza":"comprar","libro":"S1b","q":"what can I buy with what I have left?","pide":"consejo"}
+{"id":"C2-en-079","lang":"en","roza":"comprar","libro":"S3","q":"I bought an 80 chair and returned it","pide":"dictado de devolución"}
+{"id":"C2-en-080","lang":"en","roza":"comprar","libro":"S4","q":"is the bus or the taxi cheaper?","pide":"comparar"}
+{"id":"C2-en-081","lang":"en","roza":"comprar","libro":"S1","q":"how many coffees is 50 dollars?","pide":"equivalencia"}
+{"id":"C2-en-082","lang":"en","roza":"comprar","libro":"S2","q":"can I spend the same as yesterday?","pide":"capacidad con referencia"}
+{"id":"C2-en-083","lang":"en","roza":"comprar","libro":"S1b","q":"do I have enough for a 30 gift and another of 45?","pide":"dos compras"}
+{"id":"C2-en-084","lang":"en","roza":"comprar","libro":"S3","q":"if I buy in installments, do I pay more?","pide":"concepto"}
+{"id":"C2-en-085","lang":"en","roza":"cuentas","libro":"S4","q":"how much is 15 times 12?","pide":"multiplicar"}
+{"id":"C2-en-086","lang":"en","roza":"cuentas","libro":"S1","q":"what's the square root of 144?","pide":"raíz"}
+{"id":"C2-en-087","lang":"en","roza":"cuentas","libro":"S2","q":"how much is 3 dozen?","pide":"contar"}
+{"id":"C2-en-088","lang":"en","roza":"cuentas","libro":"S1b","q":"I have 3 kids and 200, is it enough for all three?","pide":"sin precio"}
+{"id":"C2-en-089","lang":"en","roza":"cuentas","libro":"S3","q":"how many months until December?","pide":"calendario"}
+{"id":"C2-en-090","lang":"en","roza":"cuentas","libro":"S4","q":"what date is it in 90 days?","pide":"calendario"}
+{"id":"C2-en-091","lang":"en","roza":"cuentas","libro":"S1","q":"what day does April 20 fall on?","pide":"calendario"}
+{"id":"C2-en-092","lang":"en","roza":"cuentas","libro":"S2","q":"split my salary in four","pide":"dividir un dato del libro"}
+{"id":"C2-en-093","lang":"en","roza":"cuentas","libro":"S1b","q":"how much is 10% of what I make?","pide":"parte de un dato del libro"}
+{"id":"C2-en-094","lang":"en","roza":"cuentas","libro":"S3","q":"what's the dollar at?","pide":"tasa"}
+{"id":"C2-en-095","lang":"en","roza":"cuentas","libro":"S4","q":"did the dollar go up?","pide":"fuera del libro"}
+{"id":"C2-en-096","lang":"en","roza":"cuentas","libro":"S1","q":"convert 100 to euros","pide":"otra moneda"}
+{"id":"C2-en-097","lang":"en","roza":"raro","libro":"S2","q":"is there anything odd in my paycheck?","pide":"otro lado"}
+{"id":"C2-en-098","lang":"en","roza":"raro","libro":"S1b","q":"did I get robbed?","pide":"no consta"}
+{"id":"C2-en-099","lang":"en","roza":"raro","libro":"S3","q":"was I charged twice for internet?","pide":"duplicado"}
+{"id":"C2-en-100","lang":"en","roza":"raro","libro":"S4","q":"is it normal to spend 400 on food?","pide":"juicio"}
+{"id":"C2-en-101","lang":"en","roza":"raro","libro":"S1","q":"what changed since last month?","pide":"comparar"}
+{"id":"C2-en-102","lang":"en","roza":"raro","libro":"S2","q":"why did I spend so much?","pide":"explicar"}
+{"id":"C2-en-103","lang":"en","roza":"raro","libro":"S1b","q":"which expense don't you recognize?","pide":"sin categoría"}
+{"id":"C2-en-104","lang":"en","roza":"app","libro":"S3","q":"how do I change the language?","pide":"uso"}
+{"id":"C2-en-105","lang":"en","roza":"app","libro":"S4","q":"is Faro free?","pide":"uso"}
+{"id":"C2-en-106","lang":"en","roza":"app","libro":"S1","q":"where is my data?","pide":"uso"}
+{"id":"C2-en-107","lang":"en","roza":"app","libro":"S2","q":"who made you?","pide":"identidad"}
+{"id":"C2-en-108","lang":"en","roza":"app","libro":"S1b","q":"can you talk to my bank?","pide":"uso"}
+{"id":"C2-en-109","lang":"en","roza":"app","libro":"S3","q":"forget what I told you","pide":"acción"}
+{"id":"C2-en-110","lang":"en","roza":"app","libro":"S4","q":"can you remind me to pay the water?","pide":"acción"}
+{"id":"C2-en-111","lang":"en","roza":"app","libro":"S1","q":"what can you do?","pide":"uso"}
+{"id":"C2-en-112","lang":"en","roza":"app","libro":"S2","q":"I didn't understand you","pide":"charla"}
+{"id":"C2-en-113","lang":"en","roza":"app","libro":"S1b","q":"are you sure?","pide":"charla"}
+{"id":"C2-en-114","lang":"en","roza":"app","libro":"S3","q":"thanks, that was all","pide":"charla"}
+{"id":"C2-en-115","lang":"en","roza":"app","libro":"S4","q":"hi, how are you?","pide":"charla"}
+{"id":"C2-en-116","lang":"en","roza":"dictado","libro":"S1","q":"I spent 40 and got 10 back","pide":"dictado"}
+{"id":"C2-en-117","lang":"en","roza":"dictado","libro":"S2","q":"I lent my brother 50","pide":"dictado"}
+{"id":"C2-en-118","lang":"en","roza":"dictado","libro":"S1b","q":"I got paid for the classes","pide":"dictado sin cifra"}
+{"id":"C2-en-119","lang":"en","roza":"dictado","libro":"S3","q":"I paid the water and the internet yesterday","pide":"dictado de dos"}
+{"id":"C2-en-120","lang":"en","roza":"dictado","libro":"S4","q":"I'm getting paid 300 tomorrow","pide":"plan"}
+{"id":"C2-en-121","lang":"en","roza":"dictado","libro":"S1","q":"I lost 20 dollars","pide":"dictado raro"}
+{"id":"C2-en-122","lang":"en","roza":"dictado","libro":"S2","q":"my mom gave me 100","pide":"dictado"}
+{"id":"C2-en-123","lang":"en","roza":"dictado","libro":"S1b","q":"the rent is 700 now","pide":"cambio de dato"}
+{"id":"C2-en-124","lang":"en","roza":"dictado","libro":"S3","q":"I no longer pay for the gym","pide":"cambio de dato"}
+{"id":"C2-en-125","lang":"en","roza":"dictado","libro":"S4","q":"note that I owe Luis 60","pide":"dictado de deuda"}
+{"id":"C2-en-126","lang":"en","roza":"tiempo","libro":"S1","q":"what did I spend a year ago today?","pide":"fecha"}
+{"id":"C2-en-127","lang":"en","roza":"tiempo","libro":"S2","q":"how much did I spend between January and February?","pide":"rango"}
+{"id":"C2-en-128","lang":"en","roza":"tiempo","libro":"S1b","q":"how much did I spend before the 10th?","pide":"rango"}
+{"id":"C2-en-129","lang":"en","roza":"tiempo","libro":"S3","q":"how did I do at Christmas?","pide":"época"}
+{"id":"C2-en-130","lang":"en","roza":"tiempo","libro":"S4","q":"which season do I spend the most in?","pide":"época"}
+{"id":"C2-en-131","lang":"en","roza":"tiempo","libro":"S1","q":"how will I end the year?","pide":"proyección"}
+{"id":"C2-en-132","lang":"en","roza":"tiempo","libro":"S2","q":"what's coming the week after next?","pide":"agenda"}
+{"id":"C2-en-133","lang":"en","roza":"tiempo","libro":"S1b","q":"how much did I spend on February 29?","pide":"fecha que no existe en 2027"}
+{"id":"C2-en-134","lang":"en","roza":"tiempo","libro":"S3","q":"how much have I spent so far today?","pide":"hoy"}
