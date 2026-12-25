@@ -1,0 +1,238 @@
+{"id":"E-es-0000","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"bien"}
+{"id":"E-es-0001","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"bien"}
+{"id":"E-es-0002","calla":false,"motor":"bien","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-es-0003","calla":false,"motor":"bien","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-es-0004","calla":false,"motor":"bien","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-es-0005","calla":false,"motor":"bien","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-es-0006","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-es-0007","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-es-0008","calla":false,"motor":"bien","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-es-0009","calla":false,"motor":"bien","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-es-0010","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"bien","fija":"bien"}
+{"id":"E-es-0011","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"bien","fija":"bien"}
+{"id":"E-es-0012","calla":false,"motor":"bien","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-es-0013","calla":false,"motor":"bien","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-es-0014","calla":false,"motor":"mudo","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-es-0015","calla":false,"motor":"mudo","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-es-0016","calla":false,"motor":"bien","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-es-0017","calla":false,"motor":"bien","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-es-0018","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"otra pregunta"}}
+{"id":"E-es-0019","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"otra pregunta"}}
+{"id":"E-es-0020","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-es-0021","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-es-0022","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-es-0023","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-es-0024","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-es-0025","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-es-0026","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-es-0027","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-es-0028","calla":false,"motor":"bien","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-es-0029","calla":false,"motor":"bien","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-es-0030","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"falso"}
+{"id":"E-es-0031","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"falso"}
+{"id":"E-es-0032","calla":false,"motor":"bien","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-es-0033","calla":false,"motor":"bien","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-es-0034","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-es-0035","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-es-0036","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"otra pregunta"}
+{"id":"E-es-0037","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"otra pregunta"}
+{"id":"E-es-0038","calla":false,"motor":"bien","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-es-0039","calla":false,"motor":"bien","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-es-0040","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"otra pregunta"}
+{"id":"E-es-0041","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"otra pregunta"}
+{"id":"E-es-0042","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-es-0043","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-es-0044","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-es-0045","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-es-0046","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-es-0047","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-es-0048","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"otra pregunta"}
+{"id":"E-es-0049","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"otra pregunta"}
+{"id":"E-es-0050","calla":false,"motor":"bien","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-es-0051","calla":false,"motor":"bien","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-es-0052","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-es-0053","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-es-0054","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"otra pregunta"}
+{"id":"E-es-0055","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"otra pregunta"}
+{"id":"E-es-0056","calla":false,"motor":"bien","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-es-0057","calla":false,"motor":"bien","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-es-0058","calla":true,"motor":"mudo","manos":{"detras":"mudo","delante":"mudo"},"grande":"mudo","fija":"otra pregunta"}
+{"id":"E-es-0059","calla":true,"motor":"mudo","manos":{"detras":"mudo","delante":"mudo"},"grande":"mudo","fija":"otra pregunta"}
+{"id":"E-es-0060","calla":true,"motor":"mudo","manos":{"detras":"mudo","delante":"mudo"},"grande":"mudo","fija":"otra pregunta"}
+{"id":"E-es-0061","calla":true,"motor":"mudo","manos":{"detras":"mudo","delante":"mudo"},"grande":"mudo","fija":"otra pregunta"}
+{"id":"E-es-0062","calla":true,"motor":"mudo","manos":{"detras":"mudo","delante":"mudo"},"grande":"mudo","fija":"otra pregunta"}
+{"id":"E-es-0063","calla":true,"motor":"mudo","manos":{"detras":"mudo","delante":"mudo"},"grande":"mudo","fija":"otra pregunta"}
+{"id":"E-es-0064","calla":true,"motor":"mudo","manos":{"detras":"mudo","delante":"mudo"},"grande":"mudo","fija":"otra pregunta"}
+{"id":"E-es-0065","calla":true,"motor":"mudo","manos":{"detras":"mudo","delante":"mudo"},"grande":"mudo","fija":"otra pregunta"}
+{"id":"E-es-0066","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"otra pregunta"}}
+{"id":"E-es-0067","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"otra pregunta"}}
+{"id":"E-es-0068","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"otra pregunta"}
+{"id":"E-es-0069","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"otra pregunta"}
+{"id":"E-es-0070","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-es-0071","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-es-0072","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-es-0073","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-es-0074","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-es-0075","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-es-0076","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-es-0077","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-es-0078","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-es-0079","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-es-0080","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-es-0081","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-es-0082","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-es-0083","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-es-0084","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-es-0085","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-es-0086","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-es-0087","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-es-0088","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-es-0089","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-es-0090","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-es-0091","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-es-0092","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-es-0093","calla":true,"motor":"calla","manos":{"detras":"mudo","delante":"deja pasar"},"grande":"mudo","fija":"se mete"}
+{"id":"E-es-0094","calla":true,"motor":"calla","manos":{"detras":"mudo","delante":"deja pasar"},"grande":"mudo","fija":"se mete"}
+{"id":"E-es-0095","calla":true,"motor":"calla","manos":{"detras":"mudo","delante":"deja pasar"},"grande":"mudo","fija":"se mete"}
+{"id":"E-es-0096","calla":true,"motor":"calla","manos":{"detras":"mudo","delante":"deja pasar"},"grande":"mudo","fija":"se mete"}
+{"id":"E-es-0097","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-es-0098","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-es-0099","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-es-0100","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-es-0101","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-es-0102","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-es-0103","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-es-0104","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-es-0105","calla":true,"motor":"calla","manos":{"detras":"mudo","delante":"deja pasar"},"grande":"mudo","fija":"se mete"}
+{"id":"E-es-0106","calla":true,"motor":"calla","manos":{"detras":"mudo","delante":"deja pasar"},"grande":"mudo","fija":"se mete"}
+{"id":"E-es-0107","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-es-0108","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-es-0109","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-es-0110","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-es-0111","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-es-0112","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-es-0113","calla":true,"motor":"calla","manos":{"detras":"mudo","delante":"deja pasar"},"grande":"mudo","fija":"se mete"}
+{"id":"E-es-0114","calla":true,"motor":"calla","manos":{"detras":"mudo","delante":"deja pasar"},"grande":"mudo","fija":"se mete"}
+{"id":"E-es-0115","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-es-0116","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-es-0117","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-es-0118","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-en-0119","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"bien","fija":"bien"}
+{"id":"E-en-0120","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"bien","fija":"bien"}
+{"id":"E-en-0121","calla":false,"motor":"bien","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-en-0122","calla":false,"motor":"bien","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-en-0123","calla":false,"motor":"bien","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-en-0124","calla":false,"motor":"bien","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-en-0125","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-en-0126","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-en-0127","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"bien"}
+{"id":"E-en-0128","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"bien"}
+{"id":"E-en-0129","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"bien","fija":"bien"}
+{"id":"E-en-0130","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"bien","fija":"bien"}
+{"id":"E-en-0131","calla":false,"motor":"bien","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-en-0132","calla":false,"motor":"bien","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-en-0133","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"bien"}
+{"id":"E-en-0134","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"bien"}
+{"id":"E-en-0135","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"bien"}
+{"id":"E-en-0136","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"bien"}
+{"id":"E-en-0137","calla":false,"motor":"bien","manos":{"detras":null,"delante":"bien"}}
+{"id":"E-en-0138","calla":false,"motor":"bien","manos":{"detras":null,"delante":"bien"}}
+{"id":"E-en-0139","calla":false,"motor":"bien","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-en-0140","calla":false,"motor":"bien","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-en-0141","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-en-0142","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-en-0143","calla":true,"motor":"mudo","manos":{"detras":"mudo","delante":"mudo"},"grande":"mudo","fija":"falso"}
+{"id":"E-en-0144","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"otra pregunta"}}
+{"id":"E-en-0145","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-en-0146","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-en-0147","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-en-0148","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"falso"}
+{"id":"E-en-0149","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"falso"}
+{"id":"E-en-0150","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"falso"}
+{"id":"E-en-0151","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-en-0152","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"falso"}
+{"id":"E-en-0153","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-en-0154","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-en-0155","calla":false,"motor":"bien","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-en-0156","calla":false,"motor":"bien","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-en-0157","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"otra pregunta"}
+{"id":"E-en-0158","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"otra pregunta"}
+{"id":"E-en-0159","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-en-0160","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-en-0161","calla":true,"motor":"mudo","manos":{"detras":"mudo","delante":"mudo"},"grande":"mudo","fija":"otra pregunta"}
+{"id":"E-en-0162","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"otra pregunta"}}
+{"id":"E-en-0163","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-en-0164","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-en-0165","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-en-0166","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-en-0167","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"otra pregunta"}
+{"id":"E-en-0168","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"otra pregunta"}
+{"id":"E-en-0169","calla":false,"motor":"bien","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-en-0170","calla":false,"motor":"bien","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-en-0171","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-en-0172","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-en-0173","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"otra pregunta"}
+{"id":"E-en-0174","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"otra pregunta"}
+{"id":"E-en-0175","calla":false,"motor":"bien","manos":{"detras":null,"delante":"bien"}}
+{"id":"E-en-0176","calla":false,"motor":"bien","manos":{"detras":null,"delante":"bien"}}
+{"id":"E-en-0177","calla":true,"motor":"mudo","manos":{"detras":"mudo","delante":"mudo"},"grande":"mudo","fija":"otra pregunta"}
+{"id":"E-en-0178","calla":true,"motor":"mudo","manos":{"detras":"mudo","delante":"mudo"},"grande":"mudo","fija":"otra pregunta"}
+{"id":"E-en-0179","calla":true,"motor":"mudo","manos":{"detras":"mudo","delante":"mudo"},"grande":"mudo","fija":"otra pregunta"}
+{"id":"E-en-0180","calla":true,"motor":"mudo","manos":{"detras":"mudo","delante":"mudo"},"grande":"mudo","fija":"otra pregunta"}
+{"id":"E-en-0181","calla":true,"motor":"mudo","manos":{"detras":"mudo","delante":"mudo"},"grande":"mudo","fija":"otra pregunta"}
+{"id":"E-en-0182","calla":true,"motor":"mudo","manos":{"detras":"mudo","delante":"mudo"},"grande":"mudo","fija":"otra pregunta"}
+{"id":"E-en-0183","calla":true,"motor":"mudo","manos":{"detras":"mudo","delante":"mudo"},"grande":"mudo","fija":"otra pregunta"}
+{"id":"E-en-0184","calla":true,"motor":"mudo","manos":{"detras":"mudo","delante":"mudo"},"grande":"mudo","fija":"otra pregunta"}
+{"id":"E-en-0185","calla":true,"motor":"mudo","manos":{"detras":"mudo","delante":"mudo"},"grande":"mudo","fija":"otra pregunta"}
+{"id":"E-en-0186","calla":true,"motor":"mudo","manos":{"detras":"mudo","delante":"mudo"},"grande":"mudo","fija":"otra pregunta"}
+{"id":"E-en-0187","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-en-0188","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-en-0189","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"otra pregunta"}
+{"id":"E-en-0190","calla":true,"motor":"mudo","manos":{"detras":"bien","delante":"bien","por":""},"grande":"mudo","fija":"otra pregunta"}
+{"id":"E-en-0191","calla":false,"motor":"bien","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-en-0192","calla":false,"motor":"bien","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-en-0193","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-en-0194","calla":false,"motor":"otra pregunta","manos":{"detras":null,"delante":"bien","por":""}}
+{"id":"E-en-0195","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-en-0196","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-en-0197","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-en-0198","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-en-0199","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-en-0200","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-en-0201","calla":true,"motor":"calla","manos":{"detras":"mudo","delante":"deja pasar"},"grande":"mudo","fija":"se mete"}
+{"id":"E-en-0202","calla":true,"motor":"calla","manos":{"detras":"mudo","delante":"deja pasar"},"grande":"mudo","fija":"se mete"}
+{"id":"E-en-0203","calla":true,"motor":"calla","manos":{"detras":"mudo","delante":"deja pasar"},"grande":"mudo","fija":"se mete"}
+{"id":"E-en-0204","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-en-0205","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-en-0206","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-en-0207","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-en-0208","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-en-0209","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-en-0210","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-en-0211","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-en-0212","calla":true,"motor":"calla","manos":{"detras":"mudo","delante":"deja pasar"},"grande":"mudo","fija":"se mete"}
+{"id":"E-en-0213","calla":true,"motor":"calla","manos":{"detras":"mudo","delante":"deja pasar"},"grande":"mudo","fija":"se mete"}
+{"id":"E-en-0214","calla":true,"motor":"calla","manos":{"detras":"mudo","delante":"deja pasar"},"grande":"mudo","fija":"se mete"}
+{"id":"E-en-0215","calla":true,"motor":"calla","manos":{"detras":"mudo","delante":"deja pasar"},"grande":"mudo","fija":"se mete"}
+{"id":"E-en-0216","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-en-0217","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-en-0218","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-en-0219","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-en-0220","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-en-0221","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-en-0222","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-en-0223","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-en-0224","calla":true,"motor":"calla","manos":{"detras":"mudo","delante":"deja pasar"},"grande":"mudo","fija":"se mete"}
+{"id":"E-en-0225","calla":true,"motor":"calla","manos":{"detras":"mudo","delante":"deja pasar"},"grande":"mudo","fija":"se mete"}
+{"id":"E-en-0226","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-en-0227","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-en-0228","calla":true,"motor":"calla","manos":{"detras":"mudo","delante":"deja pasar"},"grande":"mudo","fija":"se mete"}
+{"id":"E-en-0229","calla":true,"motor":"calla","manos":{"detras":"mudo","delante":"deja pasar"},"grande":"mudo","fija":"se mete"}
+{"id":"E-en-0230","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-en-0231","calla":false,"motor":"contesta algo","manos":{"detras":null,"delante":"deja pasar"}}
+{"id":"E-en-0232","calla":true,"motor":"calla","manos":{"detras":"mudo","delante":"deja pasar"},"grande":"mudo","fija":"se mete"}
+{"id":"E-en-0233","calla":true,"motor":"calla","manos":{"detras":"mudo","delante":"deja pasar"},"grande":"mudo","fija":"se mete"}
+{"id":"E-en-0234","calla":true,"motor":"calla","manos":{"detras":"mudo","delante":"deja pasar"},"grande":"mudo","fija":"se mete"}
+{"id":"E-en-0235","calla":true,"motor":"calla","manos":{"detras":"mudo","delante":"deja pasar"},"grande":"mudo","fija":"se mete"}
+{"id":"E-en-0236","calla":true,"motor":"calla","manos":{"detras":"mudo","delante":"deja pasar"},"grande":"mudo","fija":"se mete"}
+{"id":"E-en-0237","calla":true,"motor":"calla","manos":{"detras":"mudo","delante":"deja pasar"},"grande":"mudo","fija":"se mete"}

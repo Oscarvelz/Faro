@@ -3,7 +3,7 @@
 Orden permanente de la casa (2026-12-25): especializar el territorio de la cabeza grande en piezas pequeñas. Se actualiza al cerrar cada pieza. Las piezas quedan **propuestas**: la casa reproduce, adjudica y aterriza. Aparcado = pregunta exacta para la casa, escrita en el LEEME de la veta.
 
 ## Dónde estoy
-Abierta: **estacionalidad** (`estacionalidad/`), sello A puesto.
+Cerrada estacionalidad. Sigue ranking.
 
 ## Cerrado
 | Veta | Carpeta | Cuenta | Estado |
@@ -14,6 +14,7 @@ Abierta: **estacionalidad** (`estacionalidad/`), sello A puesto.
 | Extremos | `extremos/` | delante: 19 → 89 de 136 (es 44 de 68, en 45 de 68), 0 falsos, 0 de 112 se mete | propuesta; 1 pregunta aparcada |
 | Frecuencia | `frecuencia/` | delante: 55 → 120 de 136 (es 60 de 68, en 60 de 68), 0 falsos, 0 de 102 se mete | propuesta; 1 pregunta aparcada; 1 defecto declarado (`voy a`) |
 | Promedio | `promedio/` | delante: 47 → 145 de 160 (es 72 de 80, en 73 de 80), 0 falsos, 2 de 100 se mete | propuesta; 2 preguntas aparcadas |
+| Estacionalidad | `estacionalidad/` | delante: 38 → 126 de 152 (es 64 de 76, en 62 de 76), 0 falsos, 0 de 86 se mete | propuesta, antes que promedio; 1 pregunta aparcada |
 
 ## La fila
-Remesas y factibilidad ya se minaron. De las 18 faltan 13: ahorros, ranking, identidad y cargo, calendario, agenda, estacionalidad, contrafactual, hipotetico, simulador, reparto, seguro, faro-mismo.
+Remesas y factibilidad ya se minaron. De las 18 faltan 12: ahorros, ranking, identidad y cargo, calendario, agenda, contrafactual, hipotetico, simulador, reparto, seguro, faro-mismo.

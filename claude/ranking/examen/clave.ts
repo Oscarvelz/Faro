@@ -1,0 +1,6 @@
+/* LA CLAVE, sin motor: quién va primero en cada lista. En gastos se aceptan la categoría mayor y el concepto mayor, cada uno con su suma. */
+import { LABELS } from "@/lib/faro/defaults.ts"; import { CON, FTE, hechos, ventanas, type Libro } from "../../taller/libros.ts"; import type { Hueco } from "../../taller/arma.ts";
+export const nomCat = (id: string, lang: "es" | "en") => (LABELS as any)[id]?.[lang] ?? id;
+export const clave = (c: string, L: Libro, h: Hueco) => { const [dir, o] = c.split("-"), saca = (m: Record<string, number>) => { const E = Object.entries(m).sort((a, b) => b[1] - a[1]), e = dir === "max" ? E[0] : E.at(-1); return e ? [{ nom: e[0], minor: e[1] }] : []; };
+  if (o === "deben" || o === "debo") return { t: "persona", dir, lado: o, vale: saca(Object.fromEntries((o === "deben" ? L.medeben : L.debo).map((x) => [x.quien, x.amt * 100]))) };
+  return { t: "cosa", dir, lado: o, vent: ventanas(h.per).map(([k, a, b]) => { const H = hechos(L, o === "gasto" ? "gasto" : "ingreso", a, b), S = (f: (x: any) => string) => { const m: any = {}; for (const x of H) m[f(x)] = (m[f(x)] ?? 0) + x.amt * 100; return m; }; return { k, n: H.length, vale: o === "gasto" ? [...saca(S((x) => nomCat(CON[x.k].cat, L.lang))), ...saca(S((x) => CON[x.k][L.lang]))] : saca(S((x) => FTE[x.k][L.lang])) }; }) }; };
