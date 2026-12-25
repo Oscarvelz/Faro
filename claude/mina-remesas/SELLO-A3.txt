@@ -1,0 +1,5 @@
+# Sello A3 · 2026-12-25T08:45:26Z · tercer examen, escrito después del sello B2 y antes de correrlo
+036921226df7688c0a9612ccbb5e7a4733fef0abba92a3edc26d4d561d4594f2  examen/tercera-frases.ts
+bd245d99a8a096d4a39ddf4cfb7f27642b321e2af8b83d2faf79880c75632e78  examen/armar3.ts
+5834c7c9021f947a268216b3a053a8ed393d80882236d6ee4eedb36301c46613  examen/tercera.jsonl
+0e0d38c22ae8a49e8a4aaa50128697191f0d490831e39236170111b7ccf68480  medir3.ts
