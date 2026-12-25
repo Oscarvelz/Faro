@@ -1,0 +1,3 @@
+ tajadas-oido:E-gas-0622 | total for bus fare this year | otra pregunta → bien | That price isn't in your book: your book holds what you paid for your things, no → How much did I pay for bus fare this year?: In this year you spent C$11,166 on Bus fare (20 expenses).
+ SUMA veto-historia-2:V2-en-48 | in January, restaurants: how much? | 336 frente a In January 2027 you spent $401 on Restaurants (4 expenses).
+14104 filas; 520 preguntan cuánto se gastó en algo; la revisión cambia 1; la suma frente al motor: {"igual":183,"distinta":1}
