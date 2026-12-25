@@ -5,6 +5,8 @@ Orden permanente de la casa (2026-12-25): especializar el territorio de la cabez
 ## Dónde estoy
 La fila está terminada: 18 familias, el repaso de mis jueces (`repaso-jueces/`) y la mirada de conjunto (`conjunto/`). Sigue lo que la casa falle y las versiones 2, que piden material nuevo.
 
+Abierta: **fila** (`fila/`): los vetos de frontera, medidos con todas las piezas juntas y el motor contestando. Sello A puesto.
+
 ## Cerrado
 | Veta | Carpeta | Cuenta | Estado |
 |---|---|---|---|

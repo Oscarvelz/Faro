@@ -1,0 +1,6 @@
+/* LIBROS DE LA FILA · los de seis vetas, sin tocar, con el nombre de la veta delante: a: ahorros · g: agenda · t: taller · c: cargo · r: remesas · f: factibilidad con un pago programado. */
+import * as A from "../../ahorros/examen/libros.ts"; import * as G from "../../agenda/examen/libros.ts"; import * as T from "../../taller/libros.ts"; import * as C from "../../cargo/examen/libros.ts"; import * as R from "../../mina-remesas/examen/libros.ts"; import * as P from "../../fallo-programado/examen.ts"; export const HOY = T.HOY;
+export type Libro = { id: string; de: string; lang: "es" | "en"; cur: string; L: any; piloto: boolean };
+const pon = (de: string, Ls: any[], pil: (l: any) => boolean): Libro[] => Ls.map((L) => ({ id: `${de}:${L.id}`, de, lang: L.lang, cur: L.cur, L, piloto: pil(L) })); const c = (l: any) => l.id[0] === "C";
+export const TODOS: Libro[] = [...pon("a", A.TODOS, c), ...pon("g", G.TODOS, c), ...pon("t", T.TODOS, c), ...pon("c", C.TODOS, c), ...pon("r", R.LIBROS, (l) => l.id[0] === "Y"), ...pon("f", P.LIBROS, (l) => ["F3", "F6"].includes(l.id))];
+export const PILOTOS = TODOS.filter((l) => l.piloto), LIBROS = TODOS.filter((l) => !l.piloto); const H: any = { a: A.libroDe, g: G.libroDe, t: T.libroDe, c: C.libroDe, r: R.libroDe, f: (L: any) => P.libroDe(L.id) }; export const libroDe = (l: Libro): any => H[l.de](l.L);

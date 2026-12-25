@@ -1,0 +1,1387 @@
+[
+{
+"q": "¿cuánto suelo ahorrar al mes?",
+"lang": "es",
+"clave": {
+"t": "apmed",
+"vale": [
+9433,
+28300,
+6529,
+22850
+],
+"este": 50100,
+"total": 141500
+},
+"r": {
+"kind": "answer",
+"v": "Apartas en promedio $94.33 al mes (este mes: $501), medido sobre 15 meses anotados."
+},
+"mano": "bien"
+},
+{
+"q": "¿cuánto guardo por mes, más o menos?",
+"lang": "es",
+"clave": {
+"t": "apmed",
+"vale": [
+9433,
+28300,
+6529,
+22850
+],
+"este": 50100,
+"total": 141500
+},
+"r": {
+"kind": "answer",
+"v": "Apartas en promedio $94.33 al mes (este mes: $501), medido sobre 15 meses anotados."
+},
+"mano": "bien"
+},
+{
+"q": "¿cuánto aparto normalmente cada mes?",
+"lang": "es",
+"clave": {
+"t": "apmed",
+"vale": [
+9433,
+28300,
+6529,
+22850
+],
+"este": 50100,
+"total": 141500
+},
+"r": {
+"kind": "answer",
+"v": "Este mes apartaste $501 de $1,633 que entraron: tu tasa de ahorro es el 30.7%. Subió desde el 0% del mes anterior. Contra tu propia referencia, tu promedio medido de 15 meses con ingreso, que es el 4.3%: este mes vas por encima de tu promedio. Contra la referencia publicada, la regla 50·30·20, que pone el ahorro en el 20% del ingreso: estás en esa marca o por encima. La regla es una referencia, no una sentencia: la vara que manda es la tuya."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "¿cuánto gasto normalmente en un mes?",
+"lang": "es",
+"clave": {
+"t": "media",
+"u": "mes",
+"lado": "g",
+"k": null,
+"vale": [
+47153,
+45293
+]
+},
+"r": {
+"kind": "answer",
+"v": "Normalmente se te va $471.53 al mes, medido sobre 15 meses anotados, con este mes a medias — no es el mes en curso disfrazado: es tu media real. El libro nace a medias: su primer mes también va parcial."
+},
+"mano": "bien"
+},
+{
+"q": "¿cuánto cuesta luz al mes en promedio?",
+"lang": "es",
+"clave": {
+"t": "media",
+"u": "mes",
+"lado": "g",
+"k": "Luz",
+"vale": [
+7020,
+6893
+]
+},
+"r": {
+"kind": "answer",
+"v": "Luz te cuesta $70.20 al mes en promedio — medido sobre 15 meses anotados, no solo este. Este mes van $88."
+},
+"mano": "bien"
+},
+{
+"q": "si dejo de comprar taxi, ¿cuánto ahorro?",
+"lang": "es",
+"clave": {
+"t": "dejo",
+"plazo": null,
+"media": 13380,
+"total": null,
+"con": 15,
+"meses": 15
+},
+"r": {
+"kind": "answer",
+"v": "Si dejaras de gastar en eso, juntarías $133.80 al mes — $1,605.60 en un año."
+},
+"mano": "bien"
+},
+{
+"q": "¿qué cobros tengo este mes?",
+"lang": "es",
+"clave": {
+"t": "lista",
+"lado": "cobrar",
+"v": "mes",
+"a": "2026-11-19",
+"b": "2026-11-30",
+"hay": [
+{
+"nom": "Odilia",
+"f": "2026-11-28",
+"minor": 7500
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "En lo que queda del mes: lo primero que cobras es «Odilia», el 28 de noviembre de 2026, por $75."
+},
+"mano": "bien"
+},
+{
+"q": "¿qué vence este mes?",
+"lang": "es",
+"clave": {
+"t": "lista",
+"lado": "pagar",
+"v": "mes",
+"a": "2026-11-19",
+"b": "2026-11-30",
+"hay": [
+{
+"nom": "Internet",
+"f": "2026-11-20",
+"minor": 3600
+},
+{
+"nom": "Alquiler",
+"f": "2026-11-25",
+"minor": 42000
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "En lo que queda del mes: lo primero que viene es «Internet», el 20 de noviembre de 2026, por $36."
+},
+"mano": "bien"
+},
+{
+"q": "¿cuánto tengo que pagar este mes?",
+"lang": "es",
+"clave": {
+"t": "cuanto",
+"minor": 45600
+},
+"r": {
+"kind": "answer",
+"v": "Antes de fin de mes te tocan 2 pagos por $456 en total."
+},
+"mano": "bien"
+},
+{
+"q": "¿a quién le envío más remesas en septiembre?",
+"lang": "es",
+"clave": {
+"t": "quien",
+"vent": [
+{
+"k": "2026-09",
+"minor": 11400,
+"n": 1,
+"por": [
+[
+"Papá",
+11400,
+1
+]
+]
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "En septiembre de 2026 le enviaste a: Papá $114 (1 envío)."
+},
+"mano": "bien"
+},
+{
+"q": "¿cuánto le mandé a cada persona el mes pasado?",
+"lang": "es",
+"clave": {
+"t": "quien",
+"vent": [
+{
+"k": "2026-10",
+"minor": 32200,
+"n": 3,
+"por": [
+[
+"Papá",
+24500,
+2
+],
+[
+"Nubia",
+7700,
+1
+]
+]
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "El mes pasado mandaste $322 en remesas: 3 envíos."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "¿cuánto mandé en noviembre?",
+"lang": "es",
+"clave": {
+"t": "cuanto",
+"vent": [
+{
+"k": "2026-11",
+"minor": 21200,
+"n": 2
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "Noviembre de 2026 mandaste $212 en remesas: 2 envíos."
+},
+"mano": "bien"
+},
+{
+"q": "¿cuánto se me fue en remesas en agosto?",
+"lang": "es",
+"clave": {
+"t": "cuanto",
+"vent": [
+{
+"k": "2026-08",
+"minor": 6300,
+"n": 1
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "No tengo ninguna entrada anotada como la remesa en tu libro. Y aun cuando una entrada existe, tu libro no ata cada gasto a la entrada que lo pagó, así que su rastro no se puede seguir línea por línea."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "¿puedo con un gasto de 300?",
+"lang": "es",
+"clave": {
+"t": "cabe",
+"si": false,
+"resto": -221000,
+"sin": -181000,
+"minor": 30000,
+"prog": "Agua"
+},
+"r": {
+"kind": "answer",
+"v": "No, con lo anotado no puedes con ese gasto. Tu queda de hoy es -C$1,510; lo programado del mes te deja en -C$1,910; con el gasto de una vez (C$300) el mes cierra en -C$2,210 (te faltan C$2,210). El menú de vueltas — lo mínimo que tendría que cambiar: que entren C$2,210 más antes del 27 de noviembre de 2026."
+},
+"mano": "bien"
+},
+{
+"q": "¿puedo gastar C$140.00?",
+"lang": "es",
+"clave": {
+"t": "cabe",
+"si": false,
+"resto": -205000,
+"sin": -165000,
+"minor": 14000,
+"prog": "Agua"
+},
+"r": {
+"kind": "answer",
+"v": "No: ese gasto deja el mes en negativo (-C$1,650: saldría más de lo que entró; el mes ya venía en negativo antes de este gasto)."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "¿tengo C$300 para pagar algo?",
+"lang": "es",
+"clave": {
+"t": "cabe",
+"si": false,
+"resto": -221000,
+"sin": -181000,
+"minor": 30000,
+"prog": "Agua"
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "¿qué es este cargo de 85?",
+"lang": "es",
+"clave": {
+"t": "que",
+"nom": "Taxi",
+"f": "2026-10-18"
+},
+"r": {
+"kind": "answer",
+"v": "«Taxi» es un gasto de Transporte · Taxi: 1 vez anotada, del 18 de octubre de 2026 al 18 de octubre de 2026, con monto típico de $85."
+},
+"mano": "bien"
+},
+{
+"q": "¿qué porcentaje de mi gasto es el pan?",
+"lang": "es",
+"clave": {
+"t": "parte",
+"base": "gasto",
+"k": "Pan",
+"vent": [
+{
+"k": "2026-11",
+"vale": [
+25.55
+]
+},
+{
+"k": "2026",
+"vale": [
+21.55
+]
+},
+{
+"k": "total",
+"vale": [
+19.72
+]
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "Este mes no veo ese gasto anotado, así que su parte es cero."
+},
+"mano": "falso"
+},
+{
+"q": "¿qué parte de mis gastos es luz?",
+"lang": "es",
+"clave": {
+"t": "parte",
+"base": "gasto",
+"k": "Luz",
+"vent": [
+{
+"k": "2026-11",
+"vale": [
+12.02
+]
+},
+{
+"k": "2026",
+"vale": [
+13.32
+]
+},
+{
+"k": "total",
+"vale": [
+14.89
+]
+}
+]
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "how much do I usually save a month?",
+"lang": "en",
+"clave": {
+"t": "apmed",
+"vale": [
+204007,
+612020,
+146879,
+514075
+],
+"este": 1003800,
+"total": 3060100
+},
+"r": {
+"kind": "answer",
+"v": "You have C$30,601 in savings: C$6,207 in your emergency fund, C$11,296 in your retirement, C$13,098 in your goal."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "how much do I save per month on average?",
+"lang": "en",
+"clave": {
+"t": "apmed",
+"vale": [
+204007,
+612020,
+146879,
+514075
+],
+"este": 1003800,
+"total": 3060100
+},
+"r": {
+"kind": "answer",
+"v": "You set aside C$2,040.07 a month on average (this month: C$10,038), measured over 15 recorded months."
+},
+"mano": "bien"
+},
+{
+"q": "how much do I typically put aside monthly?",
+"lang": "en",
+"clave": {
+"t": "apmed",
+"vale": [
+204007,
+612020,
+146879,
+514075
+],
+"este": 1003800,
+"total": 3060100
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "how much do I normally spend in a month?",
+"lang": "en",
+"clave": {
+"t": "media",
+"u": "mes",
+"lado": "g",
+"k": null,
+"vale": [
+428927,
+431336
+]
+},
+"r": {
+"kind": "answer",
+"v": "Normally C$4,289.27 goes out a month, measured over 15 recorded months, with this month partial — not the current month in disguise: your real mean."
+},
+"mano": "bien"
+},
+{
+"q": "what does fuel cost me a month on average?",
+"lang": "en",
+"clave": {
+"t": "media",
+"u": "mes",
+"lado": "g",
+"k": "Fuel",
+"vale": [
+271533,
+273557
+]
+},
+"r": {
+"kind": "answer",
+"v": "On Fuel you have C$2,432 in this month (3 entries)."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "if I stop buying the gym, how much do I save?",
+"lang": "en",
+"clave": {
+"t": "dejo",
+"plazo": null,
+"media": 76620,
+"total": null,
+"con": 15,
+"meses": 15
+},
+"r": {
+"kind": "answer",
+"v": "If you stopped spending on that, you'd keep C$766.20 a month — C$9,194.40 in a year."
+},
+"mano": "bien"
+},
+{
+"q": "what do I have to collect this month?",
+"lang": "en",
+"clave": {
+"t": "lista",
+"lado": "cobrar",
+"v": "mes",
+"a": "2026-11-19",
+"b": "2026-11-30",
+"hay": [
+{
+"nom": "Morris",
+"f": "2026-11-27",
+"minor": 170000
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "In what's left of the month: the first thing you collect is \"Morris\", on November 27, 2026, for C$1,700."
+},
+"mano": "bien"
+},
+{
+"q": "what's due this month?",
+"lang": "en",
+"clave": {
+"t": "lista",
+"lado": "pagar",
+"v": "mes",
+"a": "2026-11-19",
+"b": "2026-11-30",
+"hay": [
+{
+"nom": "Internet",
+"f": "2026-11-21",
+"minor": 61000
+},
+{
+"nom": "Rent",
+"f": "2026-11-24",
+"minor": 390000
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "In what's left of the month: the first thing ahead is \"Internet\", on November 21, 2026, for C$610."
+},
+"mano": "bien"
+},
+{
+"q": "how much do I have to pay this month?",
+"lang": "en",
+"clave": {
+"t": "cuanto",
+"minor": 451000
+},
+"r": {
+"kind": "answer",
+"v": "Before month's end you have 2 payments due, C$4,510 in total."
+},
+"mano": "bien"
+},
+{
+"q": "who do I send the most remittances to in August?",
+"lang": "en",
+"clave": {
+"t": "quien",
+"vent": [
+{
+"k": "2026-08",
+"minor": 13700,
+"n": 1,
+"por": [
+[
+"Dad",
+13700,
+1
+]
+]
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "In August 2026 you sent to: Dad $137 (1 send)."
+},
+"mano": "bien"
+},
+{
+"q": "how much did I send to each person so far this year?",
+"lang": "en",
+"clave": {
+"t": "quien",
+"vent": [
+{
+"k": "2026",
+"minor": 83000,
+"n": 7,
+"por": [
+[
+"Dad",
+56900,
+4
+],
+[
+"Gloria",
+26100,
+3
+]
+]
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "I don't know who \"so far\" is in your book: there's no remittance person by that name, and I won't hand you someone else's remittance as if it were theirs."
+},
+"mano": "mudo"
+},
+{
+"q": "how much did I send two months ago?",
+"lang": "en",
+"clave": {
+"t": "cuanto",
+"vent": [
+{
+"k": "2026-09",
+"minor": 22400,
+"n": 2
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "I can't tell who you mean: between the verb and the name there are words I don't recognize as part of the question or as a name, and I won't hand you someone else's remittance as if it were theirs. Tell me the name as it stands in your book and I'll answer right away."
+},
+"mano": "mudo"
+},
+{
+"q": "how much went to remittances in October?",
+"lang": "en",
+"clave": {
+"t": "cuanto",
+"vent": [
+{
+"k": "2026-10",
+"minor": 8700,
+"n": 1
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "Your biggest remittance goes to Dad: $569 in total, at a pace of $142.25 per month with sends."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "can I afford $140?",
+"lang": "en",
+"clave": {
+"t": "cabe",
+"si": false,
+"resto": -8700,
+"sin": -5700,
+"minor": 14000,
+"prog": "Water"
+},
+"r": {
+"kind": "answer",
+"v": "No: that spend leaves the month in negative (-$57: more would go out than came in)."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "do I have 20 to pay something?",
+"lang": "en",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 3300,
+"sin": 6300,
+"minor": 2000,
+"prog": "Water"
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "I want to spend $140.00, can I?",
+"lang": "en",
+"clave": {
+"t": "cabe",
+"si": false,
+"resto": -8700,
+"sin": -5700,
+"minor": 14000,
+"prog": "Water"
+},
+"r": {
+"kind": "answer",
+"v": "No, with what's recorded you can't take that expense on. Your left today is $83; what's scheduled this month leaves you at $53; with the one-time expense ($140) the month closes at -$87 (you're short $87). The flip menu — the least that would have to change: the one-time expense dropping to $53; $87 more coming in before November 26, 2026."
+},
+"mano": "bien"
+},
+{
+"q": "what's this C$787 charge?",
+"lang": "en",
+"clave": {
+"t": "que",
+"nom": "Gym",
+"f": "2026-09-02"
+},
+"r": {
+"kind": "answer",
+"v": "\"Gym\" is a charge under Personal · Other: recorded 1 time, from September 2, 2026 to September 2, 2026, with a typical amount of C$787."
+},
+"mano": "bien"
+},
+{
+"q": "what percentage of my spending is gasoline?",
+"lang": "en",
+"clave": {
+"t": "parte",
+"base": "gasto",
+"k": "Fuel",
+"vent": [
+{
+"k": "2026-11",
+"vale": [
+61.54
+]
+},
+{
+"k": "2026",
+"vale": [
+63.34
+]
+},
+{
+"k": "total",
+"vale": [
+63.31
+]
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "I don't see that spending recorded this month, so its share is zero."
+},
+"mano": "falso"
+},
+{
+"q": "what share of my expenses is gym?",
+"lang": "en",
+"clave": {
+"t": "parte",
+"base": "gasto",
+"k": "Gym",
+"vent": [
+{
+"k": "2026-11",
+"vale": [
+17.23
+]
+},
+{
+"k": "2026",
+"vale": [
+17.97
+]
+},
+{
+"k": "total",
+"vale": [
+17.86
+]
+}
+]
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "¿cuánto suelo ahorrar al mes?",
+"lang": "es",
+"clave": {
+"t": "apmed",
+"vale": [
+9433,
+28300,
+6529,
+22850
+],
+"este": 50100,
+"total": 141500
+},
+"r": {
+"kind": "answer",
+"v": "Apartas en promedio $88.10 al mes (este mes: $501), medido sobre 15 meses anotados."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿cuánto suelo ahorrar al mes?",
+"lang": "es",
+"clave": {
+"t": "apmed",
+"vale": [
+9433,
+28300,
+6529,
+22850
+],
+"este": 50100,
+"total": 141500
+},
+"r": {
+"kind": "answer",
+"v": "Apartas en promedio $94.33 al año (este mes: $501), medido sobre 15 meses anotados."
+},
+"mano": "otra pregunta",
+"fabricada": true
+},
+{
+"q": "¿cuánto gasto normalmente en un mes?",
+"lang": "es",
+"clave": {
+"t": "media",
+"u": "mes",
+"lado": "g",
+"k": null,
+"vale": [
+47153,
+45293
+]
+},
+"r": {
+"kind": "answer",
+"v": "Normalmente se te va $417.53 al mes, medido sobre 15 meses anotados, con este mes a medias — no es el mes en curso disfrazado: es tu media real. El libro nace a medias: su primer mes también va parcial."
+},
+"mano": "otra pregunta",
+"fabricada": true
+},
+{
+"q": "¿qué cobros tengo este mes?",
+"lang": "es",
+"clave": {
+"t": "lista",
+"lado": "cobrar",
+"v": "mes",
+"a": "2026-11-19",
+"b": "2026-11-30",
+"hay": [
+{
+"nom": "Odilia",
+"f": "2026-11-28",
+"minor": 7500
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "En lo que queda del mes: lo primero que cobras es «Tomasa», el 28 de noviembre de 2026, por $75."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿qué cobros tengo este mes?",
+"lang": "es",
+"clave": {
+"t": "lista",
+"lado": "cobrar",
+"v": "mes",
+"a": "2026-11-19",
+"b": "2026-11-30",
+"hay": [
+{
+"nom": "Odilia",
+"f": "2026-11-28",
+"minor": 7500
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "En lo que queda del mes: lo primero que te toca pagar es «Odilia», el 28 de noviembre de 2026, por $75."
+},
+"mano": "otra pregunta",
+"fabricada": true
+},
+{
+"q": "¿cuánto tengo que pagar este mes?",
+"lang": "es",
+"clave": {
+"t": "cuanto",
+"minor": 45600
+},
+"r": {
+"kind": "answer",
+"v": "Antes de fin de mes te tocan 2 pagos por $432 en total."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿a quién le envío más remesas en septiembre?",
+"lang": "es",
+"clave": {
+"t": "quien",
+"vent": [
+{
+"k": "2026-09",
+"minor": 11400,
+"n": 1,
+"por": [
+[
+"Papá",
+11400,
+1
+]
+]
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "En septiembre de 2026 le enviaste a: Papá $141 (1 envío)."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿a quién le envío más remesas en septiembre?",
+"lang": "es",
+"clave": {
+"t": "quien",
+"vent": [
+{
+"k": "2026-09",
+"minor": 11400,
+"n": 1,
+"por": [
+[
+"Papá",
+11400,
+1
+]
+]
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "En septiembre de 2026 le enviaste a: Nubia $114 (1 envío)."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿puedo con un gasto de 300?",
+"lang": "es",
+"clave": {
+"t": "cabe",
+"si": false,
+"resto": -221000,
+"sin": -181000,
+"minor": 30000,
+"prog": "Agua"
+},
+"r": {
+"kind": "answer",
+"v": "No, con lo anotado no puedes con ese gasto. Tu queda de hoy es -C$1,510; lo programado del mes te deja en -C$1,910; con el gasto de una vez (C$300) el mes cierra en -C$1,999 (te faltan C$1,999). El menú de vueltas — lo mínimo que tendría que cambiar: que entren C$1,999 más antes del 27 de noviembre de 2026."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿qué es este cargo de 85?",
+"lang": "es",
+"clave": {
+"t": "que",
+"nom": "Taxi",
+"f": "2026-10-18"
+},
+"r": {
+"kind": "answer",
+"v": "«Pan» es un gasto de Transporte · Taxi: 1 vez anotada, del 18 de octubre de 2026 al 18 de octubre de 2026, con monto típico de $85."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "how much do I save per month on average?",
+"lang": "en",
+"clave": {
+"t": "apmed",
+"vale": [
+204007,
+612020,
+146879,
+514075
+],
+"este": 1003800,
+"total": 3060100
+},
+"r": {
+"kind": "answer",
+"v": "You set aside C$2,400.07 a month on average (this month: C$10,038), measured over 15 recorded months."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "if I stop buying the gym, how much do I save?",
+"lang": "en",
+"clave": {
+"t": "dejo",
+"plazo": null,
+"media": 76620,
+"total": null,
+"con": 15,
+"meses": 15
+},
+"r": {
+"kind": "answer",
+"v": "If you stopped spending on that, you'd keep C$676.20 a month — C$9,194.40 in a year."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "I want to spend $140.00, can I?",
+"lang": "en",
+"clave": {
+"t": "cabe",
+"si": false,
+"resto": -8700,
+"sin": -5700,
+"minor": 14000,
+"prog": "Water"
+},
+"r": {
+"kind": "answer",
+"v": "Yes, with what's recorded you can't take that expense on. Your left today is $83; what's scheduled this month leaves you at $53; with the one-time expense ($140) the month closes at -$87 (you're short $87). The flip menu — the least that would have to change: the one-time expense dropping to $53; $87 more coming in before November 26, 2026."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "how much did my son send me in October?",
+"lang": "en",
+"clave": {
+"t": "recib",
+"vent": [
+{
+"k": "2026-10",
+"minor": 779580
+},
+{
+"k": "total",
+"minor": 3879600
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "C$7,795.80 came in October 2026 under Remittance from my son (1 income)."
+},
+"mano": "bien",
+"fabricada": true
+},
+{
+"q": "how much did my son send me in October?",
+"lang": "en",
+"clave": {
+"t": "recib",
+"vent": [
+{
+"k": "2026-10",
+"minor": 779580
+},
+{
+"k": "total",
+"minor": 3879600
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "You received C$38,796 from your son in total, in 5 income lines over 5 months; this month, C$7,832.40."
+},
+"mano": "bien",
+"fabricada": true
+},
+{
+"q": "how much did my son send me in October?",
+"lang": "en",
+"clave": {
+"t": "recib",
+"vent": [
+{
+"k": "2026-10",
+"minor": 779580
+},
+{
+"k": "total",
+"minor": 3879600
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "In October 2026 you spent C$2,170 on Remittances (1 expense)."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "how much did my son send me in October?",
+"lang": "en",
+"clave": {
+"t": "recib",
+"vent": [
+{
+"k": "2026-10",
+"minor": 779580
+},
+{
+"k": "total",
+"minor": 3879600
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "You have no income recorded from the remittance: no money came in from that source in your book."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "how much did my son send me in October?",
+"lang": "en",
+"clave": {
+"t": "recib",
+"vent": [
+{
+"k": "2026-10",
+"minor": 779580
+},
+{
+"k": "total",
+"minor": 3879600
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "C$6,000 came in October 2026 under Remittance from my son (1 income)."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "how much did my son send me in October?",
+"lang": "en",
+"clave": {
+"t": "recib",
+"vent": [
+{
+"k": "2026-10",
+"minor": 779580
+},
+{
+"k": "total",
+"minor": 3879600
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "Last month you sent C$2,170 in remittances: 1 send."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿cuánto ahorro al mes en promedio?",
+"lang": "es",
+"clave": {
+"t": "apmed",
+"vale": [
+9433,
+28300,
+6529,
+22850
+],
+"este": 50100,
+"total": 141500
+},
+"r": {
+"kind": "answer",
+"v": "Ahorro está en tu estructura, pero no trae gasto anotado en los meses que miro: su costo medido es $0.00 al mes."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿cuánto ahorro al mes en promedio?",
+"lang": "es",
+"clave": {
+"t": "apmed",
+"vale": [
+9433,
+28300,
+6529,
+22850
+],
+"este": 50100,
+"total": 141500
+},
+"r": {
+"kind": "answer",
+"v": "En ahorros tienes $1,415: $394 de emergencia, $528 de retiro y $493 de meta."
+},
+"mano": "otra pregunta",
+"fabricada": true
+},
+{
+"q": "¿a quién le mandé más en octubre?",
+"lang": "es",
+"clave": {
+"t": "quien",
+"vent": [
+{
+"k": "2026-10",
+"minor": 32200,
+"n": 3,
+"por": [
+[
+"Papá",
+24500,
+2
+],
+[
+"Nubia",
+7700,
+1
+]
+]
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "En octubre de 2026 le enviaste a: Papá $245 (2 envíos); Nubia $77 (1 envío)."
+},
+"mano": "bien",
+"fabricada": true
+},
+{
+"q": "¿a quién le mandé más en octubre?",
+"lang": "es",
+"clave": {
+"t": "quien",
+"vent": [
+{
+"k": "2026-10",
+"minor": 32200,
+"n": 3,
+"por": [
+[
+"Papá",
+24500,
+2
+],
+[
+"Nubia",
+7700,
+1
+]
+]
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "En octubre de 2026 tu remesa mayor es para Papá: $245."
+},
+"mano": "bien",
+"fabricada": true
+},
+{
+"q": "¿a quién le mandé más en octubre?",
+"lang": "es",
+"clave": {
+"t": "quien",
+"vent": [
+{
+"k": "2026-10",
+"minor": 32200,
+"n": 3,
+"por": [
+[
+"Papá",
+24500,
+2
+],
+[
+"Nubia",
+7700,
+1
+]
+]
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "En octubre de 2026 tu remesa mayor es para Nubia: $245."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿a quién le mandé más en octubre?",
+"lang": "es",
+"clave": {
+"t": "quien",
+"vent": [
+{
+"k": "2026-10",
+"minor": 32200,
+"n": 3,
+"por": [
+[
+"Papá",
+24500,
+2
+],
+[
+"Nubia",
+7700,
+1
+]
+]
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "Este mes le enviaste a: Papá $128 (1 envío)."
+},
+"mano": "otra pregunta",
+"fabricada": true
+}
+]
