@@ -106,8 +106,13 @@ data class AsesorFace(
         const val SIN_FOTO = 2
         const val CON_LLAVE = 3
 
-        fun of(ctx: Context, snap: Snap?, mode: Int, appWidgetId: Int): AsesorFace {
-            val today = LocalDate.now()
+        fun of(ctx: Context, snap: Snap?, mode: Int, appWidgetId: Int): AsesorFace =
+            de(snap, mode, appWidgetId, LocalDate.now())
+
+        /** La cara contra un hoy dado: la medianoche se prueba aquí, con
+         *  el mismo snap y dos hoy distintos, sin pedirle al reloj de la
+         *  lupa lo que el reloj del sistema no le promete. */
+        fun de(snap: Snap?, mode: Int, appWidgetId: Int, today: LocalDate): AsesorFace {
             if (snap == null) {
                 return AsesorFace(SIN_FOTO, false, "Asesor de Faro", mode, "", null, null, null, "asesor", null, null, "", appWidgetId)
             }

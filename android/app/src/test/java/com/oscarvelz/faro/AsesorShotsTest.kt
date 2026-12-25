@@ -160,16 +160,13 @@ class AsesorShotsTest {
     }
 
     @Test fun laMedianocheApagaLaFoto() {
-        try {
-            val snap = foto()
-            org.junit.Assert.assertEquals(AsesorFace.DATA, cara(snap, AsesorMode.SHOW).kind)
-            // El día forzado: el reloj cruza la medianoche y la foto de
-            // ayer ya no se enseña como cifra de hoy.
-            org.robolectric.shadows.ShadowSystemClock.advanceBy(java.time.Duration.ofHours(25))
-            org.junit.Assert.assertEquals(AsesorFace.SIN_DATO, cara(snap, AsesorMode.SHOW).kind)
-        } finally {
-            org.robolectric.shadows.ShadowSystemClock.reset()
-        }
+        // El día forzado: la misma foto, con el hoy de su nacimiento y
+        // con el hoy de mañana. Cruzada la medianoche, la cifra de ayer
+        // ya no se enseña como la de hoy.
+        val snap = foto()
+        val hoy = LocalDate.now()
+        org.junit.Assert.assertEquals(AsesorFace.DATA, AsesorFace.de(snap, AsesorMode.SHOW, 7, hoy).kind)
+        org.junit.Assert.assertEquals(AsesorFace.SIN_DATO, AsesorFace.de(snap, AsesorMode.SHOW, 7, hoy.plusDays(1)).kind)
     }
 
     /* ---------- la lectura de la foto: formas que no deben romperla ---------- */
