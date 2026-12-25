@@ -1,0 +1,5 @@
+# Sello C · 2026-12-25T18:30:27Z · la carpeta entera al entregar
+e67ba1dcf71f29cd0c43cdfb74843e8b4bd6bc09dc6ece6660f086010a124e96  ./LEEME.md
+7dc6a2390d9d452fb3e2118926b64ead0e73d246d7cd1e3187e7e74ca94f619b  ./cadenas.ts
+0f2092760704d147a997ac3ca0d7f87752c5d3ffbb14eda8eea2468b740cddd9  ./recontraste-1073.test.ts
+593e70548c2b986d50068e3ffb4096b003e486bd65c0c2559f847146fcd56bb8  ./salida.txt

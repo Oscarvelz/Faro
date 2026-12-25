@@ -1,0 +1,4 @@
+import { test } from "node:test"; import assert from "node:assert/strict"; import { createHash } from "node:crypto"; import { gunzipSync } from "node:zlib"; import { readFileSync } from "node:fs"; const S = readFileSync(new URL("salida.txt", import.meta.url), "utf8").trim().split("\n"), A = readFileSync(new URL("../recontraste-1072/salida.txt", import.meta.url), "utf8").trim().split("\n");
+test("lo mismo que en la 1.3.1072, línea a línea", () => { assert.match(S[0], /motor 1\.3\.1073/); assert.match(S[1], /11528 filas, 0 distintas/); assert.deepEqual(S.slice(2, 12), A.slice(2)); });
+test("las conversaciones, iguales en las dos", () => assert.equal(S[12].split("sha256 ")[1], S[13].split("sha256 ")[1]));
+test("conjunto3, igual a lo guardado de la 1.3.1072", () => assert.ok(S[14].endsWith(createHash("sha256").update(gunzipSync(readFileSync(new URL("../conjunto3/corrida/1.3.1072.jsonl.gz", import.meta.url)))).digest("hex"))));
