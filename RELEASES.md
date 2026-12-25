@@ -9713,3 +9713,13 @@ Del Constructor, entrega urgente por orden del comandante (acta en traslado/inte
 - Cerca nueva fantasma.test.ts (cdf1372e). El libro de Oscar se cura al leerse, sin migración.
 - Medida del Constructor: batería fantasma 5 de 5 y conjunta 16 de 16, tipos en cero. En Canon: huellas exactas y el grupo del frente con la cerca nueva, 510 de 510, tipos en cero.
 Corrida red1065: 7.959 pruebas, tipos en cero, y el conjunto de fallos idéntico al de la 1064, verificado nombre a nombre; ninguno de la pieza.
+
+## 1.3.1066 — LA TARJETA «TE FALTAN» NOMBRA SU REFERENCIA (2026-12-25)
+
+Fallo de Oscar desde su teléfono, en sus dos defectos sobre la misma tarjeta (la torre del mes del Asesor):
+
+- Su punto ámbar estaba solo de adorno: la fila total de la torre era la única fila de su tabla que no abría nada, con su «luciérnaga» en aria-hidden. Ahora la fila entera es botón, como sus hermanas, y abre la cuenta de la Queda con sus cifras: lo que entró menos lo que salió, los pagos que faltan y lo apartado en los presupuestos, cada parte solo si pesa. Sin sesión no hay desglose y la fila queda en su forma de siempre: ninguna puerta falsa.
+- La cifra no nombraba contra qué faltaba: «Los mil doscientos que faltan son los mil doscientos que establecí para mi presupuesto... pero eso no lo voy a saber mágicamente». Cuando falta, bajo la cifra va su referencia con su monto: «Tus presupuestos apartan $…» y «Pagos que faltan: $…», las partes que componen la falta; si ninguna pesa, la referencia es lo que entró.
+- La pieza: MonthTower (advisor2.tsx) recibe el desglose de quedaFigure (screens.tsx lo pasa entero; la cifra no cambia) y lo sirve en la insignia del estado corto y en la regla de su fila total.
+- Medida en banco sobre la app real con datos sucios (libro con tope de $1,200 y entrada de $100): el titular leyó «Este mes te faltan $1,100» con la referencia «Tus presupuestos apartan $1,200», la fila total midió BUTTON y al tocarla abrió «La cuenta: entró menos salió, quedan $100; y lo apartado en tus presupuestos, $1,200». La ayudita de la torre sigue abriendo su burbuja, verificado en el mismo banco.
+Corrida red1066: 7.959 pruebas, tipos en cero, y el conjunto de fallos idéntico al de la 1065, verificado nombre a nombre; ninguno de la pieza. La corrida madre murió en el chunk 03 con un reinicio de la máquina y se reanudó sobre la misma copia.
