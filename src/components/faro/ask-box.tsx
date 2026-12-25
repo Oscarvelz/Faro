@@ -101,11 +101,7 @@ import { uid } from "@/lib/faro/money";
 import type { ParseCtx } from "@/lib/faro/textparse";
 import { findTopic } from "@/lib/manual/topics";
 import { Hint } from "./hint";
-import { OidoError, descargarOido, guardarCorreccion, oidoDisponible, oidoInstalado, oidoNuevoDisponible, oir } from "@/lib/faro/oido/cliente";
-import { decidir } from "@/lib/faro/oido/decidir";
-import { familiaDelBanco } from "@/lib/faro/oido/mapa";
-import { acuseLine, acuseSolo, sinMuletillas } from "@/lib/faro/acuse";
-import type { BankFamily } from "@/lib/faro/questionbank";
+import { acuseLine, acuseSolo } from "@/lib/faro/acuse";
 import { importToast } from "./bank-dock";
 import { useFaro } from "./provider";
 import { useFaroUser } from "@/spa/gates";
@@ -258,15 +254,13 @@ export function AskBox() {
   const [echo, setEcho] = useState<AskEntry | null>(null);
   const [taught, setTaught] = useState(false);
   const pendingEchoRef = useRef<AskEntry | null>(null);
-  // 2026-12-04 · EL OÍDO (vara partida): cuando la cascada se abstiene,
-  // el oído del teléfono oye la familia; Faro contesta su pregunta
-  // canónica con «Entendí:» y deja 2–3 tarjetas para corregir.
-  type OidoCand = { oido: string; fam: BankFamily };
-  const [oido, setOido] = useState<{ texto: string; cands: OidoCand[]; actual: string | null } | null>(null);
-  const [oidoBaja, setOidoBaja] = useState<number | null>(null);
-  const [oidoListo, setOidoListo] = useState(() => oidoInstalado());
-  const [oidoNuevo, setOidoNuevo] = useState(false);
-  useEffect(() => { if (oidoListo && session) void oidoNuevoDisponible().then(setOidoNuevo); }, [oidoListo, session]);
+  // 1.3.1063 · LA SALIDA DE LA CABEZA GRANDE DEL OÍDO (decisión de
+  // Oscar, 2026-12-25; diagnóstico en traslado/DIAGNOSTICO-SALIDA-
+  // OIDO.md): el paquete descargable del oído sale del circuito; lo
+  // que la cascada no sabe vuelve a decirse en su forma honesta, con
+  // las chips del banco. El paquete y su cerca viven en custodia
+  // (~/workspace/oido-grande/). La cabeza OÍDO del motor
+  // (cabeza-oido.ts) no es este paquete y no se toca.
   // LAS CABEZAS DEL TRASLADO (OÍDO 1.3.925, CIUDADANO, FORMA y la
   // SEGUNDA OPINIÓN de familia, en sombra): sus pesos viven en activos
   // perezosos fuera del precache; la caja los pide una vez al abrir y
@@ -274,7 +268,6 @@ export function AskBox() {
   // la pantalla (cabezas-carga.ts). Sin red o sin activo, la cabeza no
   // vota y nada cambia.
   useEffect(() => { if (session) pedirCabezas(); }, [session]);
-  const oidoTurno = useRef(0);
   const [caps, setCaps] = useState(false);
   // 1.3.412: el acordeón de la descripción — qué grupo está abierto
   // (-1 = ninguno: la descripción llega con todas sus tarjetas cerradas).
@@ -391,77 +384,9 @@ export function AskBox() {
     };
   }
 
-  function oirPregunta(clean: string) {
-    const turno = oidoTurno.current;
-    if (acuseSolo(clean)) return;
-    void oir(sinMuletillas(clean)).then((fams) => {
-      if (turno !== oidoTurno.current) return;
-      const decision = decidir(fams);
-      if (decision.modo === "NO ENTENDI") return;
-      const cands: OidoCand[] = [];
-      for (const f of decision.familias) {
-        const fam = familiaDelBanco(f.familia);
-        if (!fam || cands.some((c) => c.fam.id === fam.id)) continue;
-        cands.push({ oido: f.familia, fam });
-      }
-      if (!cands.length) return;
-      const unica = decision.modo === "UNICA" ? cands[0] : null;
-      setOido({ texto: clean, cands, actual: unica ? unica.fam.id : null });
-      if (unica) ask(canonDe(unica.fam), undefined, true);
-    }).catch(() => { /* el oído falló: queda la respuesta de siempre */ });
-  }
-  function canonDe(f: BankFamily): string {
-    return (lang === "en" ? f.canonical.en : f.canonical.es)[0];
-  }
-  function elegirOido(c: OidoCand) {
-    if (!oido) return;
-    guardarCorreccion(oido.texto, oido.cands[0].oido, c.oido);
-    setOido({ ...oido, actual: c.fam.id });
-    ask(canonDe(c.fam), undefined, true);
-  }
-  function bajarOido() {
-    if (oidoBaja != null) return;
-    // 1.3.669 (Oscar, 2026-12-06): baja con Wi‑Fi o con datos; antes de empezar, una ventana
-    // dice el tamaño y que con datos gasta del plan. Nada exige Wi‑Fi.
-    confirm({
-      title: L("Bajar la mente del Asesor", "Get the Advisor's mind"),
-      body: L(
-        "Son 236 MB, una sola vez. Con datos móviles se descuenta de tu plan; con Wi‑Fi no. Mientras baja puedes seguir usando Faro.",
-        "It's 236 MB, only once. On mobile data it counts against your plan; on Wi‑Fi it doesn't. You can keep using Faro while it downloads."),
-      yes: L("Bajar", "Download"),
-      run: empezarBajada,
-    });
-  }
-  function empezarBajada() {
-    if (oidoBaja != null) return;
-    setOidoBaja(0);
-    void descargarOido((p) => setOidoBaja(p)).then(() => {
-      setOidoBaja(null);
-      setOidoListo(true);
-      setOidoNuevo(false);
-      if (asked) oirPregunta(asked);
-    }).catch((e: unknown) => {
-      setOidoBaja(null);
-      const causa = e instanceof OidoError ? e.causa : "red";
-      const base =
-        causa === "sesion" ? L("No pude bajar la mente: tu sesión se cerró. Entra de nuevo y vuelve a intentarlo.", "I couldn't download the mind: you're signed out. Sign in again and retry.")
-        : causa === "espacio" ? L("No pude bajar la mente: el teléfono no tiene 236 MB libres para Faro.", "I couldn't download the mind: the phone doesn't have 236 MB free for Faro.")
-        : causa === "servidor" ? L("No pude bajar la mente: el servidor no respondió. Vuelve a intentarlo en un rato.", "I couldn't download the mind: the server didn't answer. Try again in a while.")
-        : L("No pude bajar la mente: se cortó la conexión. Vuelve a intentarlo; sigue donde quedó.", "I couldn't download the mind: the connection dropped. Try again; it picks up where it left off.");
-      // 1.3.700: el aviso lleva la respuesta verdadera del servidor, en
-      // letra seguida tras la frase. Hasta aquí el detalle se tiraba y
-      // todo fallo decía lo mismo; ahora el fallo se nombra a sí mismo.
-      const detalle = e instanceof OidoError ? e.message.trim() : "";
-      const text = detalle && !base.includes(detalle) ? `${base} (${detalle.slice(0, 140)})` : base;
-      console.warn("oido", e);
-      importToast({ text });
-    });
-  }
-
-  function ask(q: string, pin?: { accountId: string }, delOido?: boolean) {
+  function ask(q: string, pin?: { accountId: string }) {
     const clean = q.trim();
     if (!clean || !session) return;
-    if (!delOido) { oidoTurno.current++; setOido(null); }
     // 1.3.448 · E5: EL DIÁLOGO DE CREAR MANDA EN SU TURNO — si una
     // pregunta de crear preguntando espera respuesta, lo escrito ES
     // esa respuesta (crearRespuesta la lee; lo que no contesta la
@@ -868,7 +793,6 @@ export function AskBox() {
       }
     }
     setResult(r);
-    if (r.kind === "unknown" && !pin && !delOido && oidoListo) oirPregunta(clean);
     // EL TURNO MUERTO (paso cero de HILO): un turno sin respuesta ya
     // no deja el hilo como estaba — la caja guarda el turno muerto
     // como el convo vivo, con su texto y su familia clasificada, y
@@ -1542,48 +1466,14 @@ export function AskBox() {
           </div>
         </div>
       ) : null}
-      {oido && oido.actual && result?.kind !== "unknown" ? (
-        <div className="ask-card" data-anchor="ask-oido">
-          <p className="ask-verdict">{L("Entendí: ", "I understood: ")}{(() => { const c = oido.cands.find((x) => x.fam.id === oido.actual); return c ? (lang === "en" ? c.fam.name.en : c.fam.name.es) : ""; })()}</p>
-          {oido.cands.length > 1 ? (
-            <div className="ask-chips">
-              {oido.cands.filter((c) => c.fam.id !== oido.actual).map((c) => (
-                <button key={c.fam.id} type="button" className="ask-chip" data-anchor="ask-oido-chip" onClick={() => elegirOido(c)}>{canonDe(c.fam)}</button>
-              ))}
-            </div>
-          ) : null}
-        </div>
-      ) : null}
       {result?.kind === "unknown" ? (
         <div className="ask-card" data-anchor="ask-card">
-          {oido && !oido.actual ? (
-            <>
-              <p className="ask-verdict">{L("No estoy seguro. ¿Quisiste decir…?", "I'm not sure. Did you mean…?")}</p>
-              <div className="ask-chips">
-                {oido.cands.map((c) => (
-                  <button key={c.fam.id} type="button" className="ask-chip" data-anchor="ask-oido-chip" onClick={() => elegirOido(c)}>{canonDe(c.fam)}</button>
-                ))}
-              </div>
-            </>
-          ) : (
-            <>
-              <p className="ask-verdict">{L("Eso todavía no lo sé responder. Esto sí:", "That I can't answer yet. This I can:")}</p>
-              <div className="ask-chips">
-                {chips.map((c) => (
-                  <button key={c} type="button" className="ask-chip" data-anchor="ask-chip" onClick={() => { setText(c); ask(c); }}>{c}</button>
-                ))}
-              </div>
-              {(!oidoListo || oidoNuevo) && oidoDisponible() ? (
-                <div className="ask-chips">
-                  <button type="button" className="ask-chip is-fixed" data-anchor="ask-oido-bajar" onClick={bajarOido}>
-                    {oidoBaja == null
-                      ? L("Bajar la mente nueva · 236 MB, una vez", "Get the new mind · 236 MB, once")
-                      : L(`Bajando la mente · ${Math.round(oidoBaja * 100)} %`, `Downloading the mind · ${Math.round(oidoBaja * 100)}%`)}
-                  </button>
-                </div>
-              ) : null}
-            </>
-          )}
+          <p className="ask-verdict">{L("Eso todavía no lo sé responder. Esto sí:", "That I can't answer yet. This I can:")}</p>
+          <div className="ask-chips">
+            {chips.map((c) => (
+              <button key={c} type="button" className="ask-chip" data-anchor="ask-chip" onClick={() => { setText(c); ask(c); }}>{c}</button>
+            ))}
+          </div>
         </div>
       ) : null}
       {result?.kind === "need-amount" ? (
@@ -1845,24 +1735,6 @@ export function AskBox() {
             {suggestionTrio(chips, entry).map((c) => (
               <button key={c} type="button" className="ask-chip" data-anchor="ask-chip" onClick={() => { setText(c); ask(c); }}>{c}</button>
             ))}
-          </div>
-        </div>
-      ) : null}
-      {/* 1.3.657 · EL OÍDO A LA VISTA (Oscar 12-06 13:43: «si tú no me
-          dices, yo no me entero»): la bajada ya no espera a una
-          pregunta que el banco no sepa; en reposo, mientras el oído no
-          esté en el aparato o haya uno nuevo, su chip vive aquí. */}
-      {!result && session && (!oidoListo || oidoNuevo) && oidoDisponible() ? (
-        <div className="ask-presets" data-anchor="ask-oido-reposo">
-          <span className="ask-presets-label">{L("Mente", "Mind")}</span>
-          <div className="ask-chips">
-            <button type="button" className="ask-chip is-fixed" data-anchor="ask-oido-bajar" onClick={bajarOido}>
-              {oidoBaja == null
-                ? (oidoListo
-                    ? L("Bajar la mente nueva · 236 MB, una vez", "Get the new mind · 236 MB, once")
-                    : L("Bajar la mente del Asesor · 236 MB, una vez", "Get the Advisor's mind · 236 MB, once"))
-                : L(`Bajando la mente · ${Math.round(oidoBaja * 100)} %`, `Downloading the mind · ${Math.round(oidoBaja * 100)}%`)}
-            </button>
           </div>
         </div>
       ) : null}

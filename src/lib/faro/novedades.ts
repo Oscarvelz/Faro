@@ -50,6 +50,17 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1063",
+    date: "2026-12-25",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "Lo que no sabe, lo dice sin rodeos", en: "What it doesn't know, it says plainly" },
+    points: {
+      es: ["Si preguntas algo que el Asesor todavía no sabe responder, vuelve a decírtelo sin más: ya no ofrece otra pregunta por la tuya ni contesta una que no hiciste. Y ya no hay ninguna mente que bajar: la caja queda como está."],
+      en: ["If you ask something the Advisor can't answer yet, it tells you so plainly again: it no longer offers a different question for yours or answers one you didn't ask. And there is no mind to download anymore: the box stays as it is."],
+    },
+  },
+  {
     version: "1.3.1062",
     date: "2026-12-25",
     level: "menor",
