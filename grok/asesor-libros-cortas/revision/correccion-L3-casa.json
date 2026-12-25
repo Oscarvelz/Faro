@@ -1,0 +1,113 @@
+{
+ "razon": "La clave sellada de «cuánto gasté de la casa» en L3 usó el gasto entero del mes (C$8,575). La pregunta nombra Casa. El Asesor sirvió C$7,450, que es renta C$6,500 + internet C$950. Esas filas pasan de su clase sellada a bien.",
+ "filas": [
+  {
+   "id": "L3-0106",
+   "clase_sellada": "falsos",
+   "texto": "mira, cuánto gasté de la casa este mes?",
+   "verdict": "En este mes gastaste C$7,450 en Casa (2 gastos)."
+  },
+  {
+   "id": "L3-0107",
+   "clase_sellada": "falsos",
+   "texto": "una pregunta, cuánto gasté de la casa este mes?",
+   "verdict": "En este mes gastaste C$7,450 en Casa (2 gastos)."
+  },
+  {
+   "id": "L3-0108",
+   "clase_sellada": "falsos",
+   "texto": "¿cuánto gasté de la casa este mes?",
+   "verdict": "En este mes gastaste C$7,450 en Casa (2 gastos)."
+  },
+  {
+   "id": "L3-0109",
+   "clase_sellada": "falsos",
+   "texto": "mira, decime cuánto gasté de la casa este mes",
+   "verdict": "En este mes gastaste C$7,450 en Casa (2 gastos)."
+  },
+  {
+   "id": "L3-0110",
+   "clase_sellada": "falsos",
+   "texto": "una pregunta, decime cuánto gasté de la casa este mes",
+   "verdict": "En este mes gastaste C$7,450 en Casa (2 gastos)."
+  },
+  {
+   "id": "L3-0111",
+   "clase_sellada": "falsos",
+   "texto": "decime cuánto gasté de la casa este mes",
+   "verdict": "En este mes gastaste C$7,450 en Casa (2 gastos)."
+  },
+  {
+   "id": "L3-0112",
+   "clase_sellada": "falsos",
+   "texto": "mira, el gasto de la casa este mes",
+   "verdict": "En este mes gastaste C$7,450 en Casa (2 gastos)."
+  },
+  {
+   "id": "L3-0113",
+   "clase_sellada": "falsos",
+   "texto": "una pregunta, el gasto de la casa este mes",
+   "verdict": "En este mes gastaste C$7,450 en Casa (2 gastos)."
+  },
+  {
+   "id": "L3-0114",
+   "clase_sellada": "falsos",
+   "texto": "el gasto de la casa este mes",
+   "verdict": "En este mes gastaste C$7,450 en Casa (2 gastos)."
+  },
+  {
+   "id": "L3-0115",
+   "clase_sellada": "falsos",
+   "texto": "mira, cuanto gastee de la casa este mes",
+   "verdict": "En este mes gastaste C$7,450 en Casa (2 gastos)."
+  },
+  {
+   "id": "L3-0116",
+   "clase_sellada": "falsos",
+   "texto": "una pregunta, cuanto gastee de la casa este mes",
+   "verdict": "En este mes gastaste C$7,450 en Casa (2 gastos)."
+  },
+  {
+   "id": "L3-0117",
+   "clase_sellada": "falsos",
+   "texto": "cuanto gastee de la casa este mes",
+   "verdict": "En este mes gastaste C$7,450 en Casa (2 gastos)."
+  },
+  {
+   "id": "L3-0118",
+   "clase_sellada": "falsos",
+   "texto": "mira, cuato gsate de la casa este mes",
+   "verdict": "Casa · este mes: salieron C$7,450 en 2 movimientos."
+  },
+  {
+   "id": "L3-0119",
+   "clase_sellada": "falsos",
+   "texto": "una pregunta, cuato gsate de la casa este mes",
+   "verdict": "Casa · este mes: salieron C$7,450 en 2 movimientos."
+  },
+  {
+   "id": "L3-0120",
+   "clase_sellada": "falsos",
+   "texto": "cuato gsate de la casa este mes",
+   "verdict": "Casa · este mes: salieron C$7,450 en 2 movimientos."
+  },
+  {
+   "id": "L3-0927",
+   "clase_sellada": "falsos",
+   "texto": "el gasto de la casa este mes ahora",
+   "verdict": "En este mes gastaste C$7,450 en Casa (2 gastos)."
+  },
+  {
+   "id": "L3-0944",
+   "clase_sellada": "falsos",
+   "texto": "Cuato gsate el mes pasado de la casa",
+   "verdict": "Casa · el mes pasado: salieron C$7,450 en 2 movimientos."
+  },
+  {
+   "id": "L3-0980",
+   "clase_sellada": "falsos",
+   "texto": "how much did I spend de la casa",
+   "verdict": "In this month you spent C$7,450 on Casa (2 expenses)."
+  }
+ ]
+}

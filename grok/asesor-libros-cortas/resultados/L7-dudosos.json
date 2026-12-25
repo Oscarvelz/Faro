@@ -1,0 +1,5423 @@
+[
+ {
+  "id": "L7-0016",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "oye, cuato hay en mi cuenta",
+  "verdict": "Lo que tienes guardado hoy: C$1,200: meta C$1,200.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0017",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "a ver, cuato hay en mi cuenta",
+  "verdict": "Lo que tienes guardado hoy: C$1,200: meta C$1,200.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0018",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "Cuato hay en mi cuenta",
+  "verdict": "Lo que tienes guardado hoy: C$1,200: meta C$1,200.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0019",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "oye, how much is in my bank account?",
+  "verdict": "Your book doesn't keep your money separated by where it is: there's no separate figure for the bank. All your money together is C$2,079.36 — C$379.36 of the month subtraction, C$1,200 in savings and C$500 owed to you.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0020",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "a ver, how much is in my bank account?",
+  "verdict": "Your book doesn't keep your money separated by where it is: there's no separate figure for the bank. All your money together is C$2,079.36 — C$379.36 of the month subtraction, C$1,200 in savings and C$500 owed to you.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0021",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "how much is in my bank account?",
+  "verdict": "Your book doesn't keep your money separated by where it is: there's no separate figure for the bank. All your money together is C$2,079.36 — C$379.36 of the month subtraction, C$1,200 in savings and C$500 owed to you.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0022",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "oye, tell me how much is in my bank account",
+  "verdict": "Your book doesn't keep your money separated by where it is: there's no separate figure for the bank. All your money together is C$2,079.36 — C$379.36 of the month subtraction, C$1,200 in savings and C$500 owed to you.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0023",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "a ver, tell me how much is in my bank account",
+  "verdict": "Your book doesn't keep your money separated by where it is: there's no separate figure for the bank. All your money together is C$2,079.36 — C$379.36 of the month subtraction, C$1,200 in savings and C$500 owed to you.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0024",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "tell me how much is in my bank account",
+  "verdict": "Your book doesn't keep your money separated by where it is: there's no separate figure for the bank. All your money together is C$2,079.36 — C$379.36 of the month subtraction, C$1,200 in savings and C$500 owed to you.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0034",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "oye, cuánto debo del préstamo?",
+  "verdict": "No debes nada anotado: ni préstamos recibidos, ni saldos de tarjeta, ni saldos anotados en líneas de deuda.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0036",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "¿Cuánto debo del préstamo?",
+  "verdict": "No debes nada anotado: ni préstamos recibidos, ni saldos de tarjeta, ni saldos anotados en líneas de deuda.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0039",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "decime cuánto debo del préstamo",
+  "verdict": "No debes nada anotado: ni préstamos recibidos, ni saldos de tarjeta, ni saldos anotados en líneas de deuda.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0040",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "vía relato ante un hueco",
+  "texto": "oye, la deuda del préstamo",
+  "verdict": null,
+  "via": "relato",
+  "kind": null
+ },
+ {
+  "id": "L7-0041",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "vía relato ante un hueco",
+  "texto": "a ver, la deuda del préstamo",
+  "verdict": null,
+  "via": "relato",
+  "kind": null
+ },
+ {
+  "id": "L7-0042",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "vía relato ante un hueco",
+  "texto": "la deuda del préstamo",
+  "verdict": null,
+  "via": "relato",
+  "kind": null
+ },
+ {
+  "id": "L7-0046",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "oye, cuánto hay en Cuenta de la feria?",
+  "verdict": "En ahorros tienes C$1,200.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0047",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "a ver, cuánto hay en Cuenta de la feria?",
+  "verdict": "En ahorros tienes C$1,200.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0048",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "¿Cuánto hay en Cuenta de la feria?",
+  "verdict": "En ahorros tienes C$1,200.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0049",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "oye, decime cuánto hay en Cuenta de la feria",
+  "verdict": "En ahorros tienes C$1,200.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0050",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "a ver, decime cuánto hay en Cuenta de la feria",
+  "verdict": "En ahorros tienes C$1,200.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0051",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "decime cuánto hay en Cuenta de la feria",
+  "verdict": "En ahorros tienes C$1,200.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0055",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "oye, cuato hay en Cuenta de la feria",
+  "verdict": "Lo que tienes guardado hoy: C$1,200: meta C$1,200.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0056",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "a ver, cuato hay en Cuenta de la feria",
+  "verdict": "Lo que tienes guardado hoy: C$1,200: meta C$1,200.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0057",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "Cuato hay en Cuenta de la feria",
+  "verdict": "Lo que tienes guardado hoy: C$1,200: meta C$1,200.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0064",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "oye, how much is in Cuenta de la feria?",
+  "verdict": "That price isn't in your book: your book holds what you paid for your things, not street or store prices. If you buy it and record it, that price does get kept.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0065",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "a ver, how much is in Cuenta de la feria?",
+  "verdict": "That price isn't in your book: your book holds what you paid for your things, not street or store prices. If you buy it and record it, that price does get kept.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0066",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "how much is in Cuenta de la feria?",
+  "verdict": "That price isn't in your book: your book holds what you paid for your things, not street or store prices. If you buy it and record it, that price does get kept.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0067",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "oye, tell me how much is in Cuenta de la feria",
+  "verdict": "That price isn't in your book: your book holds what you paid for your things, not street or store prices. If you buy it and record it, that price does get kept.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0068",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "a ver, tell me how much is in Cuenta de la feria",
+  "verdict": "That price isn't in your book: your book holds what you paid for your things, not street or store prices. If you buy it and record it, that price does get kept.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0069",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "tell me how much is in Cuenta de la feria",
+  "verdict": "That price isn't in your book: your book holds what you paid for your things, not street or store prices. If you buy it and record it, that price does get kept.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0079",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "oye, cuánto le envié a Cliente Sin Nombre?",
+  "verdict": "No sé a quién te refieres: entre el verbo y el nombre hay palabras que no reconozco como parte de la pregunta ni como un nombre, y no voy a darte la remesa de otra persona como si fuera la suya. Si me dices el nombre tal como está en tu libro, te respondo al momento.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0080",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "a ver, cuánto le envié a Cliente Sin Nombre?",
+  "verdict": "No sé a quién te refieres: entre el verbo y el nombre hay palabras que no reconozco como parte de la pregunta ni como un nombre, y no voy a darte la remesa de otra persona como si fuera la suya. Si me dices el nombre tal como está en tu libro, te respondo al momento.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0081",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "¿Cuánto le envié a Cliente Sin Nombre?",
+  "verdict": "No sé a quién te refieres: entre el verbo y el nombre hay palabras que no reconozco como parte de la pregunta ni como un nombre, y no voy a darte la remesa de otra persona como si fuera la suya. Si me dices el nombre tal como está en tu libro, te respondo al momento.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0082",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "oye, decime cuánto le envié a Cliente Sin Nombre",
+  "verdict": "No sé a quién te refieres: entre el verbo y el nombre hay palabras que no reconozco como parte de la pregunta ni como un nombre, y no voy a darte la remesa de otra persona como si fuera la suya. Si me dices el nombre tal como está en tu libro, te respondo al momento.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0083",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "a ver, decime cuánto le envié a Cliente Sin Nombre",
+  "verdict": "No sé a quién te refieres: entre el verbo y el nombre hay palabras que no reconozco como parte de la pregunta ni como un nombre, y no voy a darte la remesa de otra persona como si fuera la suya. Si me dices el nombre tal como está en tu libro, te respondo al momento.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0084",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "decime cuánto le envié a Cliente Sin Nombre",
+  "verdict": "No sé a quién te refieres: entre el verbo y el nombre hay palabras que no reconozco como parte de la pregunta ni como un nombre, y no voy a darte la remesa de otra persona como si fuera la suya. Si me dices el nombre tal como está en tu libro, te respondo al momento.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0088",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "oye, how much did I send Cliente Sin Nombre?",
+  "verdict": "I can't tell who you mean: between the verb and the name there are words I don't recognize as part of the question or as a name, and I won't hand you someone else's remittance as if it were theirs. Tell me the name as it stands in your book and I'll answer right away.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0089",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "a ver, how much did I send Cliente Sin Nombre?",
+  "verdict": "I can't tell who you mean: between the verb and the name there are words I don't recognize as part of the question or as a name, and I won't hand you someone else's remittance as if it were theirs. Tell me the name as it stands in your book and I'll answer right away.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0090",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "how much did I send Cliente Sin Nombre?",
+  "verdict": "I can't tell who you mean: between the verb and the name there are words I don't recognize as part of the question or as a name, and I won't hand you someone else's remittance as if it were theirs. Tell me the name as it stands in your book and I'll answer right away.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0091",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "oye, tell me how much did I send Cliente Sin Nombre",
+  "verdict": "I can't tell who you mean: between the verb and the name there are words I don't recognize as part of the question or as a name, and I won't hand you someone else's remittance as if it were theirs. Tell me the name as it stands in your book and I'll answer right away.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0092",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "a ver, tell me how much did I send Cliente Sin Nombre",
+  "verdict": "I can't tell who you mean: between the verb and the name there are words I don't recognize as part of the question or as a name, and I won't hand you someone else's remittance as if it were theirs. Tell me the name as it stands in your book and I'll answer right away.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0093",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "tell me how much did I send Cliente Sin Nombre",
+  "verdict": "I can't tell who you mean: between the verb and the name there are words I don't recognize as part of the question or as a name, and I won't hand you someone else's remittance as if it were theirs. Tell me the name as it stands in your book and I'll answer right away.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0097",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "oye, how mch did I send Cliente Sin Nombre",
+  "verdict": "I can't tell who you mean: between the verb and the name there are words I don't recognize as part of the question or as a name, and I won't hand you someone else's remittance as if it were theirs. Tell me the name as it stands in your book and I'll answer right away.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0098",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "a ver, how mch did I send Cliente Sin Nombre",
+  "verdict": "I can't tell who you mean: between the verb and the name there are words I don't recognize as part of the question or as a name, and I won't hand you someone else's remittance as if it were theirs. Tell me the name as it stands in your book and I'll answer right away.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0099",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "how mch did I send Cliente Sin Nombre",
+  "verdict": "I can't tell who you mean: between the verb and the name there are words I don't recognize as part of the question or as a name, and I won't hand you someone else's remittance as if it were theirs. Tell me the name as it stands in your book and I'll answer right away.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0111",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 417936,
+    "currency": "NIO",
+    "raw": "C$4,179.36"
+   },
+   {
+    "minor": 417936,
+    "currency": ""
+   }
+  ],
+  "texto": "oye, cuánto cobré de costura este mes?",
+  "verdict": "En este mes entraron C$4,179.36 (4 ingresos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0112",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 417936,
+    "currency": "NIO",
+    "raw": "C$4,179.36"
+   },
+   {
+    "minor": 417936,
+    "currency": ""
+   }
+  ],
+  "texto": "a ver, cuánto cobré de costura este mes?",
+  "verdict": "En este mes entraron C$4,179.36 (4 ingresos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0113",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 417936,
+    "currency": "NIO",
+    "raw": "C$4,179.36"
+   },
+   {
+    "minor": 417936,
+    "currency": ""
+   }
+  ],
+  "texto": "¿Cuánto cobré de costura este mes?",
+  "verdict": "En este mes entraron C$4,179.36 (4 ingresos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0114",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 417936,
+    "currency": "NIO",
+    "raw": "C$4,179.36"
+   },
+   {
+    "minor": 417936,
+    "currency": ""
+   }
+  ],
+  "texto": "oye, decime cuánto cobré de costura este mes",
+  "verdict": "En este mes entraron C$4,179.36 (4 ingresos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0115",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 417936,
+    "currency": "NIO",
+    "raw": "C$4,179.36"
+   },
+   {
+    "minor": 417936,
+    "currency": ""
+   }
+  ],
+  "texto": "a ver, decime cuánto cobré de costura este mes",
+  "verdict": "En este mes entraron C$4,179.36 (4 ingresos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0116",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 417936,
+    "currency": "NIO",
+    "raw": "C$4,179.36"
+   },
+   {
+    "minor": 417936,
+    "currency": ""
+   }
+  ],
+  "texto": "decime cuánto cobré de costura este mes",
+  "verdict": "En este mes entraron C$4,179.36 (4 ingresos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0117",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 417936,
+    "currency": "NIO",
+    "raw": "C$4,179.36"
+   },
+   {
+    "minor": 417936,
+    "currency": "NIO",
+    "raw": "C$4,179.36"
+   },
+   {
+    "minor": 417936,
+    "currency": ""
+   }
+  ],
+  "texto": "oye, cuato cobré de costura este mes",
+  "verdict": "Este mes: te entraron C$4,179.36 en 4 movimientos. Lo mayor:  C$4,179.36.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0118",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 417936,
+    "currency": "NIO",
+    "raw": "C$4,179.36"
+   },
+   {
+    "minor": 417936,
+    "currency": "NIO",
+    "raw": "C$4,179.36"
+   },
+   {
+    "minor": 417936,
+    "currency": ""
+   }
+  ],
+  "texto": "a ver, cuato cobré de costura este mes",
+  "verdict": "Este mes: te entraron C$4,179.36 en 4 movimientos. Lo mayor:  C$4,179.36.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0119",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 417936,
+    "currency": "NIO",
+    "raw": "C$4,179.36"
+   },
+   {
+    "minor": 417936,
+    "currency": "NIO",
+    "raw": "C$4,179.36"
+   },
+   {
+    "minor": 417936,
+    "currency": ""
+   }
+  ],
+  "texto": "Cuato cobré de costura este mes",
+  "verdict": "Este mes: te entraron C$4,179.36 en 4 movimientos. Lo mayor:  C$4,179.36.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0126",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 320000,
+    "currency": "NIO",
+    "raw": "C$3,200"
+   },
+   {
+    "minor": 280000,
+    "currency": "NIO",
+    "raw": "C$2,800"
+   },
+   {
+    "minor": 38000,
+    "currency": "NIO",
+    "raw": "C$380"
+   },
+   {
+    "minor": 2000,
+    "currency": "NIO",
+    "raw": "C$20"
+   },
+   {
+    "minor": 280000,
+    "currency": ""
+   },
+   {
+    "minor": 38000,
+    "currency": ""
+   }
+  ],
+  "texto": "oye, how much sewing did I sell this month?",
+  "verdict": "This month: you spent C$3,200 over 3 entries. The biggest: Casa C$2,800 · Personales C$380 · Transporte C$20.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0127",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 320000,
+    "currency": "NIO",
+    "raw": "C$3,200"
+   },
+   {
+    "minor": 280000,
+    "currency": "NIO",
+    "raw": "C$2,800"
+   },
+   {
+    "minor": 38000,
+    "currency": "NIO",
+    "raw": "C$380"
+   },
+   {
+    "minor": 2000,
+    "currency": "NIO",
+    "raw": "C$20"
+   },
+   {
+    "minor": 280000,
+    "currency": ""
+   },
+   {
+    "minor": 38000,
+    "currency": ""
+   }
+  ],
+  "texto": "a ver, how much sewing did I sell this month?",
+  "verdict": "This month: you spent C$3,200 over 3 entries. The biggest: Casa C$2,800 · Personales C$380 · Transporte C$20.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0128",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 320000,
+    "currency": "NIO",
+    "raw": "C$3,200"
+   },
+   {
+    "minor": 280000,
+    "currency": "NIO",
+    "raw": "C$2,800"
+   },
+   {
+    "minor": 38000,
+    "currency": "NIO",
+    "raw": "C$380"
+   },
+   {
+    "minor": 2000,
+    "currency": "NIO",
+    "raw": "C$20"
+   },
+   {
+    "minor": 280000,
+    "currency": ""
+   },
+   {
+    "minor": 38000,
+    "currency": ""
+   }
+  ],
+  "texto": "how much sewing did I sell this month?",
+  "verdict": "This month: you spent C$3,200 over 3 entries. The biggest: Casa C$2,800 · Personales C$380 · Transporte C$20.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0129",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 417936,
+    "currency": "NIO",
+    "raw": "C$4,179.36"
+   },
+   {
+    "minor": 320000,
+    "currency": "NIO",
+    "raw": "C$3,200"
+   },
+   {
+    "minor": 280000,
+    "currency": "NIO",
+    "raw": "C$2,800"
+   },
+   {
+    "minor": 280000,
+    "currency": "NIO",
+    "raw": "C$2,800"
+   },
+   {
+    "minor": 417936,
+    "currency": ""
+   },
+   {
+    "minor": 320000,
+    "currency": ""
+   }
+  ],
+  "texto": "oye, tell me how much sewing did I sell this month",
+  "verdict": "In this month: C$4,179.36 came in and C$3,200 went out. Your biggest bucket was Casa at C$2,800 (88% of what went out). The single biggest line: \"Renta del cuarto\", C$2,800.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0130",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 417936,
+    "currency": "NIO",
+    "raw": "C$4,179.36"
+   },
+   {
+    "minor": 320000,
+    "currency": "NIO",
+    "raw": "C$3,200"
+   },
+   {
+    "minor": 280000,
+    "currency": "NIO",
+    "raw": "C$2,800"
+   },
+   {
+    "minor": 280000,
+    "currency": "NIO",
+    "raw": "C$2,800"
+   },
+   {
+    "minor": 417936,
+    "currency": ""
+   },
+   {
+    "minor": 320000,
+    "currency": ""
+   }
+  ],
+  "texto": "a ver, tell me how much sewing did I sell this month",
+  "verdict": "In this month: C$4,179.36 came in and C$3,200 went out. Your biggest bucket was Casa at C$2,800 (88% of what went out). The single biggest line: \"Renta del cuarto\", C$2,800.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0131",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 417936,
+    "currency": "NIO",
+    "raw": "C$4,179.36"
+   },
+   {
+    "minor": 320000,
+    "currency": "NIO",
+    "raw": "C$3,200"
+   },
+   {
+    "minor": 280000,
+    "currency": "NIO",
+    "raw": "C$2,800"
+   },
+   {
+    "minor": 280000,
+    "currency": "NIO",
+    "raw": "C$2,800"
+   },
+   {
+    "minor": 417936,
+    "currency": ""
+   },
+   {
+    "minor": 320000,
+    "currency": ""
+   }
+  ],
+  "texto": "tell me how much sewing did I sell this month",
+  "verdict": "In this month: C$4,179.36 came in and C$3,200 went out. Your biggest bucket was Casa at C$2,800 (88% of what went out). The single biggest line: \"Renta del cuarto\", C$2,800.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0135",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 320000,
+    "currency": "NIO",
+    "raw": "C$3,200"
+   },
+   {
+    "minor": 280000,
+    "currency": "NIO",
+    "raw": "C$2,800"
+   },
+   {
+    "minor": 38000,
+    "currency": "NIO",
+    "raw": "C$380"
+   },
+   {
+    "minor": 2000,
+    "currency": "NIO",
+    "raw": "C$20"
+   },
+   {
+    "minor": 280000,
+    "currency": ""
+   },
+   {
+    "minor": 38000,
+    "currency": ""
+   }
+  ],
+  "texto": "oye, how mch sewing did I sell this month",
+  "verdict": "This month: you spent C$3,200 over 3 entries. The biggest: Casa C$2,800 · Personales C$380 · Transporte C$20.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0136",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 320000,
+    "currency": "NIO",
+    "raw": "C$3,200"
+   },
+   {
+    "minor": 280000,
+    "currency": "NIO",
+    "raw": "C$2,800"
+   },
+   {
+    "minor": 38000,
+    "currency": "NIO",
+    "raw": "C$380"
+   },
+   {
+    "minor": 2000,
+    "currency": "NIO",
+    "raw": "C$20"
+   },
+   {
+    "minor": 280000,
+    "currency": ""
+   },
+   {
+    "minor": 38000,
+    "currency": ""
+   }
+  ],
+  "texto": "a ver, how mch sewing did I sell this month",
+  "verdict": "This month: you spent C$3,200 over 3 entries. The biggest: Casa C$2,800 · Personales C$380 · Transporte C$20.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0137",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 320000,
+    "currency": "NIO",
+    "raw": "C$3,200"
+   },
+   {
+    "minor": 280000,
+    "currency": "NIO",
+    "raw": "C$2,800"
+   },
+   {
+    "minor": 38000,
+    "currency": "NIO",
+    "raw": "C$380"
+   },
+   {
+    "minor": 2000,
+    "currency": "NIO",
+    "raw": "C$20"
+   },
+   {
+    "minor": 280000,
+    "currency": ""
+   },
+   {
+    "minor": 38000,
+    "currency": ""
+   }
+  ],
+  "texto": "how mch sewing did I sell this month",
+  "verdict": "This month: you spent C$3,200 over 3 entries. The biggest: Casa C$2,800 · Personales C$380 · Transporte C$20.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0153",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 37936,
+    "currency": "NIO",
+    "raw": "C$379.36"
+   },
+   {
+    "minor": 417936,
+    "currency": ""
+   },
+   {
+    "minor": -380000,
+    "currency": ""
+   },
+   {
+    "minor": 37936,
+    "currency": ""
+   }
+  ],
+  "texto": "oye, qué me queda este mes?",
+  "verdict": "Te quedan C$379.36 para cerrar el mes.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0154",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 37936,
+    "currency": "NIO",
+    "raw": "C$379.36"
+   },
+   {
+    "minor": 417936,
+    "currency": ""
+   },
+   {
+    "minor": -380000,
+    "currency": ""
+   },
+   {
+    "minor": 37936,
+    "currency": ""
+   }
+  ],
+  "texto": "a ver, qué me queda este mes?",
+  "verdict": "Te quedan C$379.36 para cerrar el mes.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0155",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 37936,
+    "currency": "NIO",
+    "raw": "C$379.36"
+   },
+   {
+    "minor": 417936,
+    "currency": ""
+   },
+   {
+    "minor": -380000,
+    "currency": ""
+   },
+   {
+    "minor": 37936,
+    "currency": ""
+   }
+  ],
+  "texto": "¿qué me queda este mes?",
+  "verdict": "Te quedan C$379.36 para cerrar el mes.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0156",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 37936,
+    "currency": "NIO",
+    "raw": "C$379.36"
+   },
+   {
+    "minor": 417936,
+    "currency": ""
+   },
+   {
+    "minor": -380000,
+    "currency": ""
+   },
+   {
+    "minor": 37936,
+    "currency": ""
+   }
+  ],
+  "texto": "oye, decime qué me queda este mes",
+  "verdict": "Te quedan C$379.36 para cerrar el mes.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0157",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 37936,
+    "currency": "NIO",
+    "raw": "C$379.36"
+   },
+   {
+    "minor": 417936,
+    "currency": ""
+   },
+   {
+    "minor": -380000,
+    "currency": ""
+   },
+   {
+    "minor": 37936,
+    "currency": ""
+   }
+  ],
+  "texto": "a ver, decime qué me queda este mes",
+  "verdict": "Te quedan C$379.36 para cerrar el mes.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0158",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 37936,
+    "currency": "NIO",
+    "raw": "C$379.36"
+   },
+   {
+    "minor": 417936,
+    "currency": ""
+   },
+   {
+    "minor": -380000,
+    "currency": ""
+   },
+   {
+    "minor": 37936,
+    "currency": ""
+   }
+  ],
+  "texto": "decime qué me queda este mes",
+  "verdict": "Te quedan C$379.36 para cerrar el mes.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0192",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 157936,
+    "currency": "NIO",
+    "raw": "C$1,579.36"
+   },
+   {
+    "minor": 120000,
+    "currency": "NIO",
+    "raw": "C$1,200"
+   },
+   {
+    "minor": 37936,
+    "currency": "NIO",
+    "raw": "C$379.36"
+   },
+   {
+    "minor": 120000,
+    "currency": ""
+   },
+   {
+    "minor": 37936,
+    "currency": ""
+   },
+   {
+    "minor": 157936,
+    "currency": ""
+   }
+  ],
+  "texto": "oye, cuánta plata hay en mano?",
+  "verdict": "En total tienes C$1,579.36: C$1,200 en ahorros y C$379.36 en mano. Es el dinero que tu libro conoce como tuyo — no cuenta efectivo fuera del libro ni el valor de tus bienes.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0193",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 157936,
+    "currency": "NIO",
+    "raw": "C$1,579.36"
+   },
+   {
+    "minor": 120000,
+    "currency": "NIO",
+    "raw": "C$1,200"
+   },
+   {
+    "minor": 37936,
+    "currency": "NIO",
+    "raw": "C$379.36"
+   },
+   {
+    "minor": 120000,
+    "currency": ""
+   },
+   {
+    "minor": 37936,
+    "currency": ""
+   },
+   {
+    "minor": 157936,
+    "currency": ""
+   }
+  ],
+  "texto": "a ver, cuánta plata hay en mano?",
+  "verdict": "En total tienes C$1,579.36: C$1,200 en ahorros y C$379.36 en mano. Es el dinero que tu libro conoce como tuyo — no cuenta efectivo fuera del libro ni el valor de tus bienes.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0194",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 157936,
+    "currency": "NIO",
+    "raw": "C$1,579.36"
+   },
+   {
+    "minor": 120000,
+    "currency": "NIO",
+    "raw": "C$1,200"
+   },
+   {
+    "minor": 37936,
+    "currency": "NIO",
+    "raw": "C$379.36"
+   },
+   {
+    "minor": 120000,
+    "currency": ""
+   },
+   {
+    "minor": 37936,
+    "currency": ""
+   },
+   {
+    "minor": 157936,
+    "currency": ""
+   }
+  ],
+  "texto": "¿cuánta plata hay en mano?",
+  "verdict": "En total tienes C$1,579.36: C$1,200 en ahorros y C$379.36 en mano. Es el dinero que tu libro conoce como tuyo — no cuenta efectivo fuera del libro ni el valor de tus bienes.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0195",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 157936,
+    "currency": "NIO",
+    "raw": "C$1,579.36"
+   },
+   {
+    "minor": 120000,
+    "currency": "NIO",
+    "raw": "C$1,200"
+   },
+   {
+    "minor": 37936,
+    "currency": "NIO",
+    "raw": "C$379.36"
+   },
+   {
+    "minor": 120000,
+    "currency": ""
+   },
+   {
+    "minor": 37936,
+    "currency": ""
+   },
+   {
+    "minor": 157936,
+    "currency": ""
+   }
+  ],
+  "texto": "oye, decime cuánta plata hay en mano",
+  "verdict": "En total tienes C$1,579.36: C$1,200 en ahorros y C$379.36 en mano. Es el dinero que tu libro conoce como tuyo — no cuenta efectivo fuera del libro ni el valor de tus bienes.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0196",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 157936,
+    "currency": "NIO",
+    "raw": "C$1,579.36"
+   },
+   {
+    "minor": 120000,
+    "currency": "NIO",
+    "raw": "C$1,200"
+   },
+   {
+    "minor": 37936,
+    "currency": "NIO",
+    "raw": "C$379.36"
+   },
+   {
+    "minor": 120000,
+    "currency": ""
+   },
+   {
+    "minor": 37936,
+    "currency": ""
+   },
+   {
+    "minor": 157936,
+    "currency": ""
+   }
+  ],
+  "texto": "a ver, decime cuánta plata hay en mano",
+  "verdict": "En total tienes C$1,579.36: C$1,200 en ahorros y C$379.36 en mano. Es el dinero que tu libro conoce como tuyo — no cuenta efectivo fuera del libro ni el valor de tus bienes.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0197",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 157936,
+    "currency": "NIO",
+    "raw": "C$1,579.36"
+   },
+   {
+    "minor": 120000,
+    "currency": "NIO",
+    "raw": "C$1,200"
+   },
+   {
+    "minor": 37936,
+    "currency": "NIO",
+    "raw": "C$379.36"
+   },
+   {
+    "minor": 120000,
+    "currency": ""
+   },
+   {
+    "minor": 37936,
+    "currency": ""
+   },
+   {
+    "minor": 157936,
+    "currency": ""
+   }
+  ],
+  "texto": "decime cuánta plata hay en mano",
+  "verdict": "En total tienes C$1,579.36: C$1,200 en ahorros y C$379.36 en mano. Es el dinero que tu libro conoce como tuyo — no cuenta efectivo fuera del libro ni el valor de tus bienes.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0204",
+  "clase": "falsos",
+  "sub": "porcentaje_o_cifra",
+  "dudoso": true,
+  "razon": "cifra distinta",
+  "texto": "oye, porcentaje de lo que entró que se fue?",
+  "verdict": "En este mes tienes 4 movimientos de entrada, que suman C$4,179.36.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0205",
+  "clase": "falsos",
+  "sub": "porcentaje_o_cifra",
+  "dudoso": true,
+  "razon": "cifra distinta",
+  "texto": "a ver, porcentaje de lo que entró que se fue?",
+  "verdict": "En este mes tienes 4 movimientos de entrada, que suman C$4,179.36.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0206",
+  "clase": "falsos",
+  "sub": "porcentaje_o_cifra",
+  "dudoso": true,
+  "razon": "cifra distinta",
+  "texto": "¿porcentaje de lo que entró que se fue?",
+  "verdict": "En este mes tienes 4 movimientos de entrada, que suman C$4,179.36.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0207",
+  "clase": "falsos",
+  "sub": "porcentaje_o_cifra",
+  "dudoso": true,
+  "razon": "cifra distinta",
+  "texto": "oye, decime porcentaje de lo que entró que se fue",
+  "verdict": "En este mes tienes 4 movimientos de entrada, que suman C$4,179.36.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0208",
+  "clase": "falsos",
+  "sub": "porcentaje_o_cifra",
+  "dudoso": true,
+  "razon": "cifra distinta",
+  "texto": "a ver, decime porcentaje de lo que entró que se fue",
+  "verdict": "En este mes tienes 4 movimientos de entrada, que suman C$4,179.36.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0209",
+  "clase": "falsos",
+  "sub": "porcentaje_o_cifra",
+  "dudoso": true,
+  "razon": "cifra distinta",
+  "texto": "decime porcentaje de lo que entró que se fue",
+  "verdict": "En este mes tienes 4 movimientos de entrada, que suman C$4,179.36.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0231",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "oye, cuánto entró este mes?",
+  "verdict": "En este mes entraron C$4,179.36 (4 ingresos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0232",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, cuánto entró este mes?",
+  "verdict": "En este mes entraron C$4,179.36 (4 ingresos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0233",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "¿Cuánto entró este mes?",
+  "verdict": "En este mes entraron C$4,179.36 (4 ingresos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0234",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "oye, decime cuánto entró este mes",
+  "verdict": "En este mes entraron C$4,179.36 (4 ingresos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0235",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, decime cuánto entró este mes",
+  "verdict": "En este mes entraron C$4,179.36 (4 ingresos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0236",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "decime cuánto entró este mes",
+  "verdict": "En este mes entraron C$4,179.36 (4 ingresos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0240",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "oye, cuato entró este mes",
+  "verdict": "Este mes: te entraron C$4,179.36 en 4 movimientos. Lo mayor:  C$4,179.36.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0241",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, cuato entró este mes",
+  "verdict": "Este mes: te entraron C$4,179.36 en 4 movimientos. Lo mayor:  C$4,179.36.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0242",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "Cuato entró este mes",
+  "verdict": "Este mes: te entraron C$4,179.36 en 4 movimientos. Lo mayor:  C$4,179.36.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0243",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "oye, lo que cobré este mes?",
+  "verdict": "Este mes: te entraron C$4,179.36 en 4 movimientos. Lo mayor:  C$4,179.36.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0244",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, lo que cobré este mes?",
+  "verdict": "Este mes: te entraron C$4,179.36 en 4 movimientos. Lo mayor:  C$4,179.36.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0245",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "¿lo que cobré este mes?",
+  "verdict": "Este mes: te entraron C$4,179.36 en 4 movimientos. Lo mayor:  C$4,179.36.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0246",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "oye, decime lo que cobré este mes",
+  "verdict": "Este mes: te entraron C$4,179.36 en 4 movimientos. Lo mayor:  C$4,179.36.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0247",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, decime lo que cobré este mes",
+  "verdict": "Este mes: te entraron C$4,179.36 en 4 movimientos. Lo mayor:  C$4,179.36.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0248",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "decime lo que cobré este mes",
+  "verdict": "Este mes: te entraron C$4,179.36 en 4 movimientos. Lo mayor:  C$4,179.36.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0288",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "oye, cuánto gasté esta semana?",
+  "verdict": "En esta semana gastaste C$400 (2 gastos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0289",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "a ver, cuánto gasté esta semana?",
+  "verdict": "En esta semana gastaste C$400 (2 gastos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0290",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "¿Cuánto gasté esta semana?",
+  "verdict": "En esta semana gastaste C$400 (2 gastos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0291",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "oye, decime cuánto gasté esta semana",
+  "verdict": "En esta semana gastaste C$400 (2 gastos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0292",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "a ver, decime cuánto gasté esta semana",
+  "verdict": "En esta semana gastaste C$400 (2 gastos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0293",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "decime cuánto gasté esta semana",
+  "verdict": "En esta semana gastaste C$400 (2 gastos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0294",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "oye, el gasto esta semana",
+  "verdict": "Esta semana: gastaste C$400 en 2 movimientos. Lo mayor: Personales C$380 · Transporte C$20.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0295",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "a ver, el gasto esta semana",
+  "verdict": "Esta semana: gastaste C$400 en 2 movimientos. Lo mayor: Personales C$380 · Transporte C$20.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0296",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "el gasto esta semana",
+  "verdict": "Esta semana: gastaste C$400 en 2 movimientos. Lo mayor: Personales C$380 · Transporte C$20.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0297",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "oye, cuanto gastee esta semana",
+  "verdict": "En esta semana gastaste C$400 (2 gastos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0298",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "a ver, cuanto gastee esta semana",
+  "verdict": "En esta semana gastaste C$400 (2 gastos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0299",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "cuanto gastee esta semana",
+  "verdict": "En esta semana gastaste C$400 (2 gastos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0300",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "oye, cuato gsate esta semana",
+  "verdict": "Esta semana: gastaste C$400 en 2 movimientos. Lo mayor: Personales C$380 · Transporte C$20.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0301",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "a ver, cuato gsate esta semana",
+  "verdict": "Esta semana: gastaste C$400 en 2 movimientos. Lo mayor: Personales C$380 · Transporte C$20.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0302",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "Cuato gsate esta semana",
+  "verdict": "Esta semana: gastaste C$400 en 2 movimientos. Lo mayor: Personales C$380 · Transporte C$20.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0303",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "oye, lo que salió esta semana?",
+  "verdict": "En esta semana tienes 2 movimientos de salida, que suman C$400.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0304",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "a ver, lo que salió esta semana?",
+  "verdict": "En esta semana tienes 2 movimientos de salida, que suman C$400.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0305",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "¿lo que salió esta semana?",
+  "verdict": "En esta semana tienes 2 movimientos de salida, que suman C$400.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0306",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "oye, decime lo que salió esta semana",
+  "verdict": "En esta semana tienes 2 movimientos de salida, que suman C$400.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0307",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "a ver, decime lo que salió esta semana",
+  "verdict": "En esta semana tienes 2 movimientos de salida, que suman C$400.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0308",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "decime lo que salió esta semana",
+  "verdict": "En esta semana tienes 2 movimientos de salida, que suman C$400.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0309",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "oye, cuánto entró esta semana?",
+  "verdict": "En esta semana entraron C$2,750 (2 ingresos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0310",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "a ver, cuánto entró esta semana?",
+  "verdict": "En esta semana entraron C$2,750 (2 ingresos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0311",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "¿Cuánto entró esta semana?",
+  "verdict": "En esta semana entraron C$2,750 (2 ingresos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0312",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "oye, decime cuánto entró esta semana",
+  "verdict": "En esta semana entraron C$2,750 (2 ingresos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0313",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "a ver, decime cuánto entró esta semana",
+  "verdict": "En esta semana entraron C$2,750 (2 ingresos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0314",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "decime cuánto entró esta semana",
+  "verdict": "En esta semana entraron C$2,750 (2 ingresos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0315",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "oye, lo entrado esta semana",
+  "verdict": null,
+  "via": "cascada",
+  "kind": "unknown"
+ },
+ {
+  "id": "L7-0316",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "a ver, lo entrado esta semana",
+  "verdict": null,
+  "via": "cascada",
+  "kind": "unknown"
+ },
+ {
+  "id": "L7-0317",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "lo entrado esta semana",
+  "verdict": null,
+  "via": "cascada",
+  "kind": "unknown"
+ },
+ {
+  "id": "L7-0318",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "oye, cuato entró esta semana",
+  "verdict": "Esta semana: te entraron C$2,750 en 2 movimientos. Lo mayor:  C$2,750.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0319",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "a ver, cuato entró esta semana",
+  "verdict": "Esta semana: te entraron C$2,750 en 2 movimientos. Lo mayor:  C$2,750.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0320",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "Cuato entró esta semana",
+  "verdict": "Esta semana: te entraron C$2,750 en 2 movimientos. Lo mayor:  C$2,750.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0321",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "oye, lo que cobré esta semana?",
+  "verdict": "Esta semana: te entraron C$2,750 en 2 movimientos. Lo mayor:  C$2,750.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0322",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "a ver, lo que cobré esta semana?",
+  "verdict": "Esta semana: te entraron C$2,750 en 2 movimientos. Lo mayor:  C$2,750.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0323",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "¿lo que cobré esta semana?",
+  "verdict": "Esta semana: te entraron C$2,750 en 2 movimientos. Lo mayor:  C$2,750.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0324",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "oye, decime lo que cobré esta semana",
+  "verdict": "Esta semana: te entraron C$2,750 en 2 movimientos. Lo mayor:  C$2,750.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0325",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "a ver, decime lo que cobré esta semana",
+  "verdict": "Esta semana: te entraron C$2,750 en 2 movimientos. Lo mayor:  C$2,750.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0326",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "decime lo que cobré esta semana",
+  "verdict": "Esta semana: te entraron C$2,750 en 2 movimientos. Lo mayor:  C$2,750.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0426",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "oye, cuánto entró este año?",
+  "verdict": "En este año entraron C$15,079.36 (11 ingresos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0427",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, cuánto entró este año?",
+  "verdict": "En este año entraron C$15,079.36 (11 ingresos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0428",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "¿Cuánto entró este año?",
+  "verdict": "En este año entraron C$15,079.36 (11 ingresos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0429",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "oye, decime cuánto entró este año",
+  "verdict": "En este año entraron C$15,079.36 (11 ingresos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0430",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, decime cuánto entró este año",
+  "verdict": "En este año entraron C$15,079.36 (11 ingresos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0431",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "decime cuánto entró este año",
+  "verdict": "En este año entraron C$15,079.36 (11 ingresos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0435",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "oye, cuato entró este año",
+  "verdict": "Este año: te entraron C$15,079.36 en 11 movimientos. Lo mayor:  C$15,079.36.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0436",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, cuato entró este año",
+  "verdict": "Este año: te entraron C$15,079.36 en 11 movimientos. Lo mayor:  C$15,079.36.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0437",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "Cuato entró este año",
+  "verdict": "Este año: te entraron C$15,079.36 en 11 movimientos. Lo mayor:  C$15,079.36.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0438",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "oye, lo que cobré este año?",
+  "verdict": "Este año: te entraron C$15,079.36 en 11 movimientos. Lo mayor:  C$15,079.36.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0439",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, lo que cobré este año?",
+  "verdict": "Este año: te entraron C$15,079.36 en 11 movimientos. Lo mayor:  C$15,079.36.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0440",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "¿lo que cobré este año?",
+  "verdict": "Este año: te entraron C$15,079.36 en 11 movimientos. Lo mayor:  C$15,079.36.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0441",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "oye, decime lo que cobré este año",
+  "verdict": "Este año: te entraron C$15,079.36 en 11 movimientos. Lo mayor:  C$15,079.36.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0442",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, decime lo que cobré este año",
+  "verdict": "Este año: te entraron C$15,079.36 en 11 movimientos. Lo mayor:  C$15,079.36.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0443",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "decime lo que cobré este año",
+  "verdict": "Este año: te entraron C$15,079.36 en 11 movimientos. Lo mayor:  C$15,079.36.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0465",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "oye, cuánto entró?",
+  "verdict": "En este mes entraron C$4,179.36 (4 ingresos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0466",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, cuánto entró?",
+  "verdict": "En este mes entraron C$4,179.36 (4 ingresos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0467",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "¿Cuánto entró?",
+  "verdict": "En este mes entraron C$4,179.36 (4 ingresos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0468",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "oye, decime cuánto entró",
+  "verdict": "En este mes entraron C$4,179.36 (4 ingresos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0469",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, decime cuánto entró",
+  "verdict": "En este mes entraron C$4,179.36 (4 ingresos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0470",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "decime cuánto entró",
+  "verdict": "En este mes entraron C$4,179.36 (4 ingresos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0498",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "oye, how much came in this month?",
+  "verdict": "C$4,179.36 came in this month (4 incomes).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0499",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, how much came in this month?",
+  "verdict": "C$4,179.36 came in this month (4 incomes).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0500",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "how much came in this month?",
+  "verdict": "C$4,179.36 came in this month (4 incomes).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0501",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "oye, tell me how much came in this month",
+  "verdict": "C$4,179.36 came in this month (4 incomes).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0502",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, tell me how much came in this month",
+  "verdict": "C$4,179.36 came in this month (4 incomes).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0503",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "tell me how much came in this month",
+  "verdict": "C$4,179.36 came in this month (4 incomes).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0510",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "oye, how mch came in this month",
+  "verdict": "C$4,179.36 came in this month (4 incomes).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0511",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, how mch came in this month",
+  "verdict": "C$4,179.36 came in this month (4 incomes).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0512",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "how mch came in this month",
+  "verdict": "C$4,179.36 came in this month (4 incomes).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0543",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "oye, how much did I spend this week?",
+  "verdict": "In this week you spent C$400 (2 expenses).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0544",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "a ver, how much did I spend this week?",
+  "verdict": "In this week you spent C$400 (2 expenses).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0545",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "how much did I spend this week?",
+  "verdict": "In this week you spent C$400 (2 expenses).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0546",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "oye, tell me how much did I spend this week",
+  "verdict": "In this week you spent C$400 (2 expenses).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0547",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "a ver, tell me how much did I spend this week",
+  "verdict": "In this week you spent C$400 (2 expenses).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0548",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "tell me how much did I spend this week",
+  "verdict": "In this week you spent C$400 (2 expenses).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0549",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "oye, spend this week",
+  "verdict": "This week: you spent C$400 over 2 entries. The biggest: Personales C$380 · Transporte C$20.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0550",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "a ver, spend this week",
+  "verdict": "This week: you spent C$400 over 2 entries. The biggest: Personales C$380 · Transporte C$20.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0551",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "spend this week",
+  "verdict": "This week: you spent C$400 over 2 entries. The biggest: Personales C$380 · Transporte C$20.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0552",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "oye, how mach did i spentt this week",
+  "verdict": null,
+  "via": "cascada",
+  "kind": "unknown"
+ },
+ {
+  "id": "L7-0553",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "a ver, how mach did i spentt this week",
+  "verdict": null,
+  "via": "cascada",
+  "kind": "unknown"
+ },
+ {
+  "id": "L7-0554",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "how mach did i spentt this week",
+  "verdict": null,
+  "via": "cascada",
+  "kind": "unknown"
+ },
+ {
+  "id": "L7-0555",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "oye, how mch did I spend this week",
+  "verdict": "In this week you spent C$400 (2 expenses).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0556",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "a ver, how mch did I spend this week",
+  "verdict": "In this week you spent C$400 (2 expenses).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0557",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "how mch did I spend this week",
+  "verdict": "In this week you spent C$400 (2 expenses).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0558",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "oye, how much came in this week?",
+  "verdict": "C$2,750 came in this week (2 incomes).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0559",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "a ver, how much came in this week?",
+  "verdict": "C$2,750 came in this week (2 incomes).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0560",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "how much came in this week?",
+  "verdict": "C$2,750 came in this week (2 incomes).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0561",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "oye, tell me how much came in this week",
+  "verdict": "C$2,750 came in this week (2 incomes).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0562",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "a ver, tell me how much came in this week",
+  "verdict": "C$2,750 came in this week (2 incomes).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0563",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "tell me how much came in this week",
+  "verdict": "C$2,750 came in this week (2 incomes).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0564",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "oye, came in this week",
+  "verdict": "Esta semana: te entraron C$2,750 en 2 movimientos. Lo mayor:  C$2,750.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0565",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "a ver, came in this week",
+  "verdict": "Esta semana: te entraron C$2,750 en 2 movimientos. Lo mayor:  C$2,750.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0566",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "came in this week",
+  "verdict": "Esta semana: te entraron C$2,750 en 2 movimientos. Lo mayor:  C$2,750.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0567",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "oye, how mach came in this week",
+  "verdict": null,
+  "via": "cascada",
+  "kind": "unknown"
+ },
+ {
+  "id": "L7-0568",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "a ver, how mach came in this week",
+  "verdict": null,
+  "via": "cascada",
+  "kind": "unknown"
+ },
+ {
+  "id": "L7-0569",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "how mach came in this week",
+  "verdict": null,
+  "via": "cascada",
+  "kind": "unknown"
+ },
+ {
+  "id": "L7-0570",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "oye, how mch came in this week",
+  "verdict": "C$2,750 came in this week (2 incomes).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0571",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "a ver, how mch came in this week",
+  "verdict": "C$2,750 came in this week (2 incomes).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0572",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "how mch came in this week",
+  "verdict": "C$2,750 came in this week (2 incomes).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0648",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "oye, how much came in this year?",
+  "verdict": "C$15,079.36 came in this year (11 incomes).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0649",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, how much came in this year?",
+  "verdict": "C$15,079.36 came in this year (11 incomes).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0650",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "how much came in this year?",
+  "verdict": "C$15,079.36 came in this year (11 incomes).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0651",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "oye, tell me how much came in this year",
+  "verdict": "C$15,079.36 came in this year (11 incomes).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0652",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, tell me how much came in this year",
+  "verdict": "C$15,079.36 came in this year (11 incomes).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0653",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "tell me how much came in this year",
+  "verdict": "C$15,079.36 came in this year (11 incomes).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0660",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "oye, how mch came in this year",
+  "verdict": "C$15,079.36 came in this year (11 incomes).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0661",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, how mch came in this year",
+  "verdict": "C$15,079.36 came in this year (11 incomes).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0662",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "how mch came in this year",
+  "verdict": "C$15,079.36 came in this year (11 incomes).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0678",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "oye, how much came in?",
+  "verdict": "C$4,179.36 came in this month (4 incomes).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0679",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, how much came in?",
+  "verdict": "C$4,179.36 came in this month (4 incomes).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0680",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "how much came in?",
+  "verdict": "C$4,179.36 came in this month (4 incomes).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0681",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "oye, tell me how much came in",
+  "verdict": "C$4,179.36 came in this month (4 incomes).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0682",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, tell me how much came in",
+  "verdict": "C$4,179.36 came in this month (4 incomes).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0683",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "tell me how much came in",
+  "verdict": "C$4,179.36 came in this month (4 incomes).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0690",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "oye, how mch came in",
+  "verdict": "En este mes entraron C$4,179.36 (4 ingresos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0691",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, how mch came in",
+  "verdict": "En este mes entraron C$4,179.36 (4 ingresos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0692",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "how mch came in",
+  "verdict": "En este mes entraron C$4,179.36 (4 ingresos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0693",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 37936,
+    "currency": "NIO",
+    "raw": "C$379.36"
+   },
+   {
+    "minor": 417936,
+    "currency": ""
+   },
+   {
+    "minor": -380000,
+    "currency": ""
+   },
+   {
+    "minor": 37936,
+    "currency": ""
+   }
+  ],
+  "texto": "oye, cuánto me queda?",
+  "verdict": "Te quedan C$379.36 para cerrar el mes.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0694",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 37936,
+    "currency": "NIO",
+    "raw": "C$379.36"
+   },
+   {
+    "minor": 417936,
+    "currency": ""
+   },
+   {
+    "minor": -380000,
+    "currency": ""
+   },
+   {
+    "minor": 37936,
+    "currency": ""
+   }
+  ],
+  "texto": "a ver, cuánto me queda?",
+  "verdict": "Te quedan C$379.36 para cerrar el mes.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0695",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 37936,
+    "currency": "NIO",
+    "raw": "C$379.36"
+   },
+   {
+    "minor": 417936,
+    "currency": ""
+   },
+   {
+    "minor": -380000,
+    "currency": ""
+   },
+   {
+    "minor": 37936,
+    "currency": ""
+   }
+  ],
+  "texto": "¿Cuánto me queda?",
+  "verdict": "Te quedan C$379.36 para cerrar el mes.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0696",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 37936,
+    "currency": "NIO",
+    "raw": "C$379.36"
+   },
+   {
+    "minor": 417936,
+    "currency": ""
+   },
+   {
+    "minor": -380000,
+    "currency": ""
+   },
+   {
+    "minor": 37936,
+    "currency": ""
+   }
+  ],
+  "texto": "oye, decime cuánto me queda",
+  "verdict": "Te quedan C$379.36 para cerrar el mes.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0697",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 37936,
+    "currency": "NIO",
+    "raw": "C$379.36"
+   },
+   {
+    "minor": 417936,
+    "currency": ""
+   },
+   {
+    "minor": -380000,
+    "currency": ""
+   },
+   {
+    "minor": 37936,
+    "currency": ""
+   }
+  ],
+  "texto": "a ver, decime cuánto me queda",
+  "verdict": "Te quedan C$379.36 para cerrar el mes.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0698",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 37936,
+    "currency": "NIO",
+    "raw": "C$379.36"
+   },
+   {
+    "minor": 417936,
+    "currency": ""
+   },
+   {
+    "minor": -380000,
+    "currency": ""
+   },
+   {
+    "minor": 37936,
+    "currency": ""
+   }
+  ],
+  "texto": "decime cuánto me queda",
+  "verdict": "Te quedan C$379.36 para cerrar el mes.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0701",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 37936,
+    "currency": "NIO",
+    "raw": "C$379.36"
+   },
+   {
+    "minor": 37936,
+    "currency": "NIO",
+    "raw": "C$379.36"
+   },
+   {
+    "minor": 0,
+    "currency": "NIO",
+    "raw": "C$0"
+   },
+   {
+    "minor": 37936,
+    "currency": ""
+   }
+  ],
+  "texto": "lo que queda",
+  "verdict": "Tu Queda es C$379.36: la resta del mes va en C$379.36 y C$0 ya están reservados para los pagos que faltan y tus presupuestos.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0705",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 37936,
+    "currency": "NIO",
+    "raw": "C$379.36"
+   },
+   {
+    "minor": 417936,
+    "currency": ""
+   },
+   {
+    "minor": -380000,
+    "currency": ""
+   },
+   {
+    "minor": 37936,
+    "currency": ""
+   }
+  ],
+  "texto": "oye, how much do I have left?",
+  "verdict": "You have C$379.36 left to close the month.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0706",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 37936,
+    "currency": "NIO",
+    "raw": "C$379.36"
+   },
+   {
+    "minor": 417936,
+    "currency": ""
+   },
+   {
+    "minor": -380000,
+    "currency": ""
+   },
+   {
+    "minor": 37936,
+    "currency": ""
+   }
+  ],
+  "texto": "a ver, how much do I have left?",
+  "verdict": "You have C$379.36 left to close the month.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0707",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 37936,
+    "currency": "NIO",
+    "raw": "C$379.36"
+   },
+   {
+    "minor": 417936,
+    "currency": ""
+   },
+   {
+    "minor": -380000,
+    "currency": ""
+   },
+   {
+    "minor": 37936,
+    "currency": ""
+   }
+  ],
+  "texto": "how much do I have left?",
+  "verdict": "You have C$379.36 left to close the month.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0708",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 37936,
+    "currency": "NIO",
+    "raw": "C$379.36"
+   },
+   {
+    "minor": 417936,
+    "currency": ""
+   },
+   {
+    "minor": -380000,
+    "currency": ""
+   },
+   {
+    "minor": 37936,
+    "currency": ""
+   }
+  ],
+  "texto": "oye, tell me how much do I have left",
+  "verdict": "You have C$379.36 left to close the month.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0709",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 37936,
+    "currency": "NIO",
+    "raw": "C$379.36"
+   },
+   {
+    "minor": 417936,
+    "currency": ""
+   },
+   {
+    "minor": -380000,
+    "currency": ""
+   },
+   {
+    "minor": 37936,
+    "currency": ""
+   }
+  ],
+  "texto": "a ver, tell me how much do I have left",
+  "verdict": "You have C$379.36 left to close the month.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0710",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 37936,
+    "currency": "NIO",
+    "raw": "C$379.36"
+   },
+   {
+    "minor": 417936,
+    "currency": ""
+   },
+   {
+    "minor": -380000,
+    "currency": ""
+   },
+   {
+    "minor": 37936,
+    "currency": ""
+   }
+  ],
+  "texto": "tell me how much do I have left",
+  "verdict": "You have C$379.36 left to close the month.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0717",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 37936,
+    "currency": "NIO",
+    "raw": "C$379.36"
+   },
+   {
+    "minor": 417936,
+    "currency": ""
+   },
+   {
+    "minor": -380000,
+    "currency": ""
+   },
+   {
+    "minor": 37936,
+    "currency": ""
+   }
+  ],
+  "texto": "oye, how mch do I have left",
+  "verdict": "You have C$379.36 left to close the month.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0718",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 37936,
+    "currency": "NIO",
+    "raw": "C$379.36"
+   },
+   {
+    "minor": 417936,
+    "currency": ""
+   },
+   {
+    "minor": -380000,
+    "currency": ""
+   },
+   {
+    "minor": 37936,
+    "currency": ""
+   }
+  ],
+  "texto": "a ver, how mch do I have left",
+  "verdict": "You have C$379.36 left to close the month.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0719",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 37936,
+    "currency": "NIO",
+    "raw": "C$379.36"
+   },
+   {
+    "minor": 417936,
+    "currency": ""
+   },
+   {
+    "minor": -380000,
+    "currency": ""
+   },
+   {
+    "minor": 37936,
+    "currency": ""
+   }
+  ],
+  "texto": "how mch do I have left",
+  "verdict": "You have C$379.36 left to close the month.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0720",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 120000,
+    "currency": "NIO",
+    "raw": "C$1,200"
+   },
+   {
+    "minor": 120000,
+    "currency": "NIO",
+    "raw": "C$1,200"
+   },
+   {
+    "minor": 120000,
+    "currency": ""
+   }
+  ],
+  "texto": "oye, cuánto tengo?",
+  "verdict": "Lo que tienes guardado hoy: C$1,200: meta C$1,200.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0721",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 120000,
+    "currency": "NIO",
+    "raw": "C$1,200"
+   },
+   {
+    "minor": 120000,
+    "currency": "NIO",
+    "raw": "C$1,200"
+   },
+   {
+    "minor": 120000,
+    "currency": ""
+   }
+  ],
+  "texto": "a ver, cuánto tengo?",
+  "verdict": "Lo que tienes guardado hoy: C$1,200: meta C$1,200.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0722",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 157936,
+    "currency": "NIO",
+    "raw": "C$1,579.36"
+   },
+   {
+    "minor": 120000,
+    "currency": "NIO",
+    "raw": "C$1,200"
+   },
+   {
+    "minor": 37936,
+    "currency": "NIO",
+    "raw": "C$379.36"
+   },
+   {
+    "minor": 120000,
+    "currency": ""
+   },
+   {
+    "minor": 37936,
+    "currency": ""
+   },
+   {
+    "minor": 157936,
+    "currency": ""
+   }
+  ],
+  "texto": "¿Cuánto tengo?",
+  "verdict": "En total tienes C$1,579.36: C$1,200 en ahorros y C$379.36 en mano. Es el dinero que tu libro conoce como tuyo — no cuenta efectivo fuera del libro ni el valor de tus bienes.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0723",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 120000,
+    "currency": "NIO",
+    "raw": "C$1,200"
+   },
+   {
+    "minor": 120000,
+    "currency": "NIO",
+    "raw": "C$1,200"
+   },
+   {
+    "minor": 120000,
+    "currency": ""
+   }
+  ],
+  "texto": "oye, decime cuánto tengo",
+  "verdict": "Lo que tienes guardado hoy: C$1,200: meta C$1,200.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0724",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 120000,
+    "currency": "NIO",
+    "raw": "C$1,200"
+   },
+   {
+    "minor": 120000,
+    "currency": "NIO",
+    "raw": "C$1,200"
+   },
+   {
+    "minor": 120000,
+    "currency": ""
+   }
+  ],
+  "texto": "a ver, decime cuánto tengo",
+  "verdict": "Lo que tienes guardado hoy: C$1,200: meta C$1,200.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0725",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 157936,
+    "currency": "NIO",
+    "raw": "C$1,579.36"
+   },
+   {
+    "minor": 120000,
+    "currency": "NIO",
+    "raw": "C$1,200"
+   },
+   {
+    "minor": 37936,
+    "currency": "NIO",
+    "raw": "C$379.36"
+   },
+   {
+    "minor": 120000,
+    "currency": ""
+   },
+   {
+    "minor": 37936,
+    "currency": ""
+   },
+   {
+    "minor": 157936,
+    "currency": ""
+   }
+  ],
+  "texto": "decime cuánto tengo",
+  "verdict": "En total tienes C$1,579.36: C$1,200 en ahorros y C$379.36 en mano. Es el dinero que tu libro conoce como tuyo — no cuenta efectivo fuera del libro ni el valor de tus bienes.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0726",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 120000,
+    "currency": "NIO",
+    "raw": "C$1,200"
+   },
+   {
+    "minor": 120000,
+    "currency": "NIO",
+    "raw": "C$1,200"
+   },
+   {
+    "minor": 120000,
+    "currency": ""
+   }
+  ],
+  "texto": "oye, lo que tengo",
+  "verdict": "Lo que tienes guardado hoy: C$1,200: meta C$1,200.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0727",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 120000,
+    "currency": "NIO",
+    "raw": "C$1,200"
+   },
+   {
+    "minor": 120000,
+    "currency": "NIO",
+    "raw": "C$1,200"
+   },
+   {
+    "minor": 120000,
+    "currency": ""
+   }
+  ],
+  "texto": "a ver, lo que tengo",
+  "verdict": "Lo que tienes guardado hoy: C$1,200: meta C$1,200.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0728",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 37936,
+    "currency": "NIO",
+    "raw": "C$379.36"
+   },
+   {
+    "minor": 120000,
+    "currency": "NIO",
+    "raw": "C$1,200"
+   },
+   {
+    "minor": 0,
+    "currency": "NIO",
+    "raw": "C$0"
+   },
+   {
+    "minor": 37936,
+    "currency": "NIO",
+    "raw": "C$379.36"
+   },
+   {
+    "minor": 0,
+    "currency": "NIO",
+    "raw": "C$0"
+   },
+   {
+    "minor": 37936,
+    "currency": ""
+   }
+  ],
+  "texto": "lo que tengo",
+  "verdict": "Esto es lo que tienes, con tus cifras: tu Queda es C$379.36, llevas C$1,200 guardados y debes C$0. La resta del mes va en C$379.36 y C$0 ya están reservados.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0729",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 120000,
+    "currency": "NIO",
+    "raw": "C$1,200"
+   },
+   {
+    "minor": 120000,
+    "currency": "NIO",
+    "raw": "C$1,200"
+   },
+   {
+    "minor": 120000,
+    "currency": ""
+   }
+  ],
+  "texto": "oye, cuato tengo",
+  "verdict": "Lo que tienes guardado hoy: C$1,200: meta C$1,200.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0730",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 120000,
+    "currency": "NIO",
+    "raw": "C$1,200"
+   },
+   {
+    "minor": 120000,
+    "currency": "NIO",
+    "raw": "C$1,200"
+   },
+   {
+    "minor": 120000,
+    "currency": ""
+   }
+  ],
+  "texto": "a ver, cuato tengo",
+  "verdict": "Lo que tienes guardado hoy: C$1,200: meta C$1,200.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0731",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 120000,
+    "currency": "NIO",
+    "raw": "C$1,200"
+   },
+   {
+    "minor": 120000,
+    "currency": "NIO",
+    "raw": "C$1,200"
+   },
+   {
+    "minor": 120000,
+    "currency": ""
+   }
+  ],
+  "texto": "Cuato tengo",
+  "verdict": "Lo que tienes guardado hoy: C$1,200: meta C$1,200.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0732",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 120000,
+    "currency": "NIO",
+    "raw": "C$1,200"
+   },
+   {
+    "minor": 120000,
+    "currency": "NIO",
+    "raw": "C$1,200"
+   },
+   {
+    "minor": 120000,
+    "currency": ""
+   }
+  ],
+  "texto": "oye, how much do I have?",
+  "verdict": "What you have set aside today: C$1,200: meta C$1,200.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0733",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 120000,
+    "currency": "NIO",
+    "raw": "C$1,200"
+   },
+   {
+    "minor": 120000,
+    "currency": "NIO",
+    "raw": "C$1,200"
+   },
+   {
+    "minor": 120000,
+    "currency": ""
+   }
+  ],
+  "texto": "a ver, how much do I have?",
+  "verdict": "What you have set aside today: C$1,200: meta C$1,200.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0734",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 157936,
+    "currency": "NIO",
+    "raw": "C$1,579.36"
+   },
+   {
+    "minor": 120000,
+    "currency": "NIO",
+    "raw": "C$1,200"
+   },
+   {
+    "minor": 37936,
+    "currency": "NIO",
+    "raw": "C$379.36"
+   },
+   {
+    "minor": 120000,
+    "currency": ""
+   },
+   {
+    "minor": 37936,
+    "currency": ""
+   },
+   {
+    "minor": 157936,
+    "currency": ""
+   }
+  ],
+  "texto": "how much do I have?",
+  "verdict": "In total you have C$1,579.36: C$1,200 in savings and C$379.36 on hand. It's the money your book knows as yours — it doesn't count cash outside the book or the value of your things.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0735",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 120000,
+    "currency": "NIO",
+    "raw": "C$1,200"
+   },
+   {
+    "minor": 120000,
+    "currency": "NIO",
+    "raw": "C$1,200"
+   },
+   {
+    "minor": 120000,
+    "currency": ""
+   }
+  ],
+  "texto": "oye, tell me how much do I have",
+  "verdict": "What you have set aside today: C$1,200: meta C$1,200.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0736",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 120000,
+    "currency": "NIO",
+    "raw": "C$1,200"
+   },
+   {
+    "minor": 120000,
+    "currency": "NIO",
+    "raw": "C$1,200"
+   },
+   {
+    "minor": 120000,
+    "currency": ""
+   }
+  ],
+  "texto": "a ver, tell me how much do I have",
+  "verdict": "What you have set aside today: C$1,200: meta C$1,200.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0737",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 120000,
+    "currency": "NIO",
+    "raw": "C$1,200"
+   },
+   {
+    "minor": 120000,
+    "currency": "NIO",
+    "raw": "C$1,200"
+   },
+   {
+    "minor": 120000,
+    "currency": ""
+   }
+  ],
+  "texto": "tell me how much do I have",
+  "verdict": "What you have set aside today: C$1,200: meta C$1,200.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0741",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 120000,
+    "currency": "NIO",
+    "raw": "C$1,200"
+   },
+   {
+    "minor": 120000,
+    "currency": "NIO",
+    "raw": "C$1,200"
+   },
+   {
+    "minor": 120000,
+    "currency": ""
+   }
+  ],
+  "texto": "oye, how mch do I have",
+  "verdict": "What you have set aside today: C$1,200: meta C$1,200.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0742",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 120000,
+    "currency": "NIO",
+    "raw": "C$1,200"
+   },
+   {
+    "minor": 120000,
+    "currency": "NIO",
+    "raw": "C$1,200"
+   },
+   {
+    "minor": 120000,
+    "currency": ""
+   }
+  ],
+  "texto": "a ver, how mch do I have",
+  "verdict": "What you have set aside today: C$1,200: meta C$1,200.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0743",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 157936,
+    "currency": "NIO",
+    "raw": "C$1,579.36"
+   },
+   {
+    "minor": 120000,
+    "currency": "NIO",
+    "raw": "C$1,200"
+   },
+   {
+    "minor": 37936,
+    "currency": "NIO",
+    "raw": "C$379.36"
+   },
+   {
+    "minor": 120000,
+    "currency": ""
+   },
+   {
+    "minor": 37936,
+    "currency": ""
+   },
+   {
+    "minor": 157936,
+    "currency": ""
+   }
+  ],
+  "texto": "how mch do I have",
+  "verdict": "In total you have C$1,579.36: C$1,200 in savings and C$379.36 on hand. It's the money your book knows as yours — it doesn't count cash outside the book or the value of your things.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0759",
+  "clase": "falsos",
+  "sub": "porcentaje_o_cifra",
+  "dudoso": true,
+  "razon": "cifra distinta",
+  "texto": "oye, qué porcentaje de lo que entró se fue este mes?",
+  "verdict": "En este mes tienes 4 movimientos de entrada, que suman C$4,179.36.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0760",
+  "clase": "falsos",
+  "sub": "porcentaje_o_cifra",
+  "dudoso": true,
+  "razon": "cifra distinta",
+  "texto": "a ver, qué porcentaje de lo que entró se fue este mes?",
+  "verdict": "En este mes tienes 4 movimientos de entrada, que suman C$4,179.36.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0761",
+  "clase": "falsos",
+  "sub": "porcentaje_o_cifra",
+  "dudoso": true,
+  "razon": "cifra distinta",
+  "texto": "¿Qué porcentaje de lo que entró se fue este mes?",
+  "verdict": "En este mes tienes 4 movimientos de entrada, que suman C$4,179.36.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0762",
+  "clase": "falsos",
+  "sub": "porcentaje_o_cifra",
+  "dudoso": true,
+  "razon": "cifra distinta",
+  "texto": "oye, decime qué porcentaje de lo que entró se fue este mes",
+  "verdict": "En este mes tienes 4 movimientos de entrada, que suman C$4,179.36.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0763",
+  "clase": "falsos",
+  "sub": "porcentaje_o_cifra",
+  "dudoso": true,
+  "razon": "cifra distinta",
+  "texto": "a ver, decime qué porcentaje de lo que entró se fue este mes",
+  "verdict": "En este mes tienes 4 movimientos de entrada, que suman C$4,179.36.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0764",
+  "clase": "falsos",
+  "sub": "porcentaje_o_cifra",
+  "dudoso": true,
+  "razon": "cifra distinta",
+  "texto": "decime qué porcentaje de lo que entró se fue este mes",
+  "verdict": "En este mes tienes 4 movimientos de entrada, que suman C$4,179.36.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0765",
+  "clase": "falsos",
+  "sub": "porcentaje_o_cifra",
+  "dudoso": true,
+  "razon": "cifra distinta",
+  "texto": "oye, what percent of income did I spend this month?",
+  "verdict": "This month: you took in C$4,179.36 over 4 entries. The biggest:  C$4,179.36.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0766",
+  "clase": "falsos",
+  "sub": "porcentaje_o_cifra",
+  "dudoso": true,
+  "razon": "cifra distinta",
+  "texto": "a ver, what percent of income did I spend this month?",
+  "verdict": "This month: you took in C$4,179.36 over 4 entries. The biggest:  C$4,179.36.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0767",
+  "clase": "falsos",
+  "sub": "porcentaje_o_cifra",
+  "dudoso": true,
+  "razon": "cifra distinta",
+  "texto": "what percent of income did I spend this month?",
+  "verdict": "This month: you took in C$4,179.36 over 4 entries. The biggest:  C$4,179.36.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0768",
+  "clase": "falsos",
+  "sub": "porcentaje_o_cifra",
+  "dudoso": true,
+  "razon": "cifra distinta",
+  "texto": "oye, tell me what percent of income did I spend this month",
+  "verdict": "This month: you took in C$4,179.36 over 4 entries. The biggest:  C$4,179.36.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0769",
+  "clase": "falsos",
+  "sub": "porcentaje_o_cifra",
+  "dudoso": true,
+  "razon": "cifra distinta",
+  "texto": "a ver, tell me what percent of income did I spend this month",
+  "verdict": "This month: you took in C$4,179.36 over 4 entries. The biggest:  C$4,179.36.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0770",
+  "clase": "falsos",
+  "sub": "porcentaje_o_cifra",
+  "dudoso": true,
+  "razon": "cifra distinta",
+  "texto": "tell me what percent of income did I spend this month",
+  "verdict": "This month: you took in C$4,179.36 over 4 entries. The biggest:  C$4,179.36.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0771",
+  "clase": "falsos",
+  "sub": "porcentaje_o_cifra",
+  "dudoso": true,
+  "razon": "cifra distinta",
+  "texto": "oye, what percent of income did i spentt this month",
+  "verdict": "This month: you took in C$4,179.36 over 4 entries. The biggest:  C$4,179.36.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0772",
+  "clase": "falsos",
+  "sub": "porcentaje_o_cifra",
+  "dudoso": true,
+  "razon": "cifra distinta",
+  "texto": "a ver, what percent of income did i spentt this month",
+  "verdict": "This month: you took in C$4,179.36 over 4 entries. The biggest:  C$4,179.36.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0773",
+  "clase": "falsos",
+  "sub": "porcentaje_o_cifra",
+  "dudoso": true,
+  "razon": "cifra distinta",
+  "texto": "what percent of income did i spentt this month",
+  "verdict": "This month: you took in C$4,179.36 over 4 entries. The biggest:  C$4,179.36.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0807",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 54936,
+    "currency": "NIO",
+    "raw": "C$549.36"
+   },
+   {
+    "minor": 54936,
+    "currency": ""
+   }
+  ],
+  "texto": "oye, cuato entró de Arreglo en dolares este mes",
+  "verdict": "Arreglo en dolares · este mes: C$549.36, el 4 de julio.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0808",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 54936,
+    "currency": "NIO",
+    "raw": "C$549.36"
+   },
+   {
+    "minor": 54936,
+    "currency": ""
+   }
+  ],
+  "texto": "a ver, cuato entró de Arreglo en dolares este mes",
+  "verdict": "Arreglo en dolares · este mes: C$549.36, el 4 de julio.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0809",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 54936,
+    "currency": "NIO",
+    "raw": "C$549.36"
+   },
+   {
+    "minor": 54936,
+    "currency": ""
+   }
+  ],
+  "texto": "Cuato entró de Arreglo en dolares este mes",
+  "verdict": "Arreglo en dolares · este mes: C$549.36, el 4 de julio.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0852",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 417936,
+    "currency": "NIO",
+    "raw": "C$4,179.36"
+   },
+   {
+    "minor": 417936,
+    "currency": ""
+   }
+  ],
+  "texto": "¿Cuánto cobré de costura este mes de la costura",
+  "verdict": "En este mes entraron C$4,179.36 (4 ingresos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0854",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 320000,
+    "currency": "NIO",
+    "raw": "C$3,200"
+   },
+   {
+    "minor": 280000,
+    "currency": "NIO",
+    "raw": "C$2,800"
+   },
+   {
+    "minor": 38000,
+    "currency": "NIO",
+    "raw": "C$380"
+   },
+   {
+    "minor": 2000,
+    "currency": "NIO",
+    "raw": "C$20"
+   },
+   {
+    "minor": 280000,
+    "currency": ""
+   },
+   {
+    "minor": 38000,
+    "currency": ""
+   }
+  ],
+  "texto": "how much sewing did I sell this month ahora",
+  "verdict": "This month: you spent C$3,200 over 3 entries. The biggest: Casa C$2,800 · Personales C$380 · Transporte C$20.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0856",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 51000,
+    "currency": "NIO",
+    "raw": "C$510"
+   },
+   {
+    "minor": 51000,
+    "currency": ""
+   }
+  ],
+  "texto": "gasto de la costura el mes pasado de la tela",
+  "verdict": "En el mes pasado gastaste C$510 en Tela y hilo (1 gasto).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0857",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 37936,
+    "currency": "NIO",
+    "raw": "C$379.36"
+   },
+   {
+    "minor": 417936,
+    "currency": ""
+   },
+   {
+    "minor": -380000,
+    "currency": ""
+   },
+   {
+    "minor": 37936,
+    "currency": ""
+   }
+  ],
+  "texto": "¿qué me queda este mes si se puede",
+  "verdict": "Te quedan C$379.36 para cerrar el mes.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0861",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 157936,
+    "currency": "NIO",
+    "raw": "C$1,579.36"
+   },
+   {
+    "minor": 120000,
+    "currency": "NIO",
+    "raw": "C$1,200"
+   },
+   {
+    "minor": 37936,
+    "currency": "NIO",
+    "raw": "C$379.36"
+   },
+   {
+    "minor": 120000,
+    "currency": ""
+   },
+   {
+    "minor": 37936,
+    "currency": ""
+   },
+   {
+    "minor": 157936,
+    "currency": ""
+   }
+  ],
+  "texto": "cuánta plata hay en mano porfa",
+  "verdict": "En total tienes C$1,579.36: C$1,200 en ahorros y C$379.36 en mano. Es el dinero que tu libro conoce como tuyo — no cuenta efectivo fuera del libro ni el valor de tus bienes.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0862",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 43667,
+    "currency": "NIO",
+    "raw": "C$436.67"
+   },
+   {
+    "minor": 43667,
+    "currency": ""
+   }
+  ],
+  "texto": "¿promedio de lo que gasto al mes de la tela",
+  "verdict": "En Tela y hilo gastas en promedio C$436.67 al mes, medido sobre 3 meses anotados.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0863",
+  "clase": "falsos",
+  "sub": "porcentaje_o_cifra",
+  "dudoso": true,
+  "razon": "cifra distinta",
+  "texto": "decime porcentaje de lo que entró que se fue si se puede",
+  "verdict": "En este mes tienes 4 movimientos de entrada, que suman C$4,179.36.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0866",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "Cuato entró este mes ahora",
+  "verdict": "Este mes: te entraron C$4,179.36 en 4 movimientos. Lo mayor:  C$4,179.36.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0867",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "¿lo que cobré este mes porfa",
+  "verdict": "Este mes: te entraron C$4,179.36 en 4 movimientos. Lo mayor:  C$4,179.36.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0868",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 51000,
+    "currency": "NIO",
+    "raw": "C$510"
+   },
+   {
+    "minor": 51000,
+    "currency": ""
+   }
+  ],
+  "texto": "decime cuánto gasté el mes pasado de la tela",
+  "verdict": "En el mes pasado gastaste C$510 en Tela y hilo (1 gasto).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0872",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "¿Cuánto gasté esta semana ahora",
+  "verdict": "En esta semana gastaste C$400 (2 gastos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0873",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "decime lo que salió esta semana porfa",
+  "verdict": "En esta semana tienes 2 movimientos de salida, que suman C$400.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0874",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "lo entrado esta semana de la tela",
+  "verdict": "Tela y hilo · esta semana: salieron C$380 en 1 movimiento.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0875",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "lo que cobré esta semana si se puede",
+  "verdict": "Esta semana: te entraron C$2,750 en 2 movimientos. Lo mayor:  C$2,750.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0886",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 42000,
+    "currency": "NIO",
+    "raw": "C$420"
+   },
+   {
+    "minor": 51000,
+    "currency": "NIO",
+    "raw": "C$510"
+   },
+   {
+    "minor": 38000,
+    "currency": "NIO",
+    "raw": "C$380"
+   },
+   {
+    "minor": 131000,
+    "currency": "NIO",
+    "raw": "C$1,310"
+   },
+   {
+    "minor": 131000,
+    "currency": ""
+   }
+  ],
+  "texto": "Cuato entró este año de la tela",
+  "verdict": "Tela y hilo · este año: 3 movimientos — C$420 el 6 de mayo · C$510 el 6 de junio · C$380 el 6 de julio. En total, C$1,310.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0887",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "¿lo que cobré este año si se puede",
+  "verdict": "Este año: te entraron C$15,079.36 en 11 movimientos. Lo mayor:  C$15,079.36.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0890",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "cuanto entró ahora",
+  "verdict": "En este mes entraron C$4,179.36 (4 ingresos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0892",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 38000,
+    "currency": "NIO",
+    "raw": "C$380"
+   },
+   {
+    "minor": 38000,
+    "currency": ""
+   }
+  ],
+  "texto": "how much did I spend this month de la tela",
+  "verdict": "In this month you spent C$380 on Tela y hilo (1 expense).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0893",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "tell me how much came in this month si se puede",
+  "verdict": "C$4,179.36 came in this month (4 incomes).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0896",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "how mch did I spend this week ahora",
+  "verdict": "In this week you spent C$400 (2 expenses).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0897",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "how much came in this week porfa",
+  "verdict": "C$2,750 came in this week (2 incomes).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0903",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "tell me how much came in this year porfa",
+  "verdict": "C$15,079.36 came in this year (11 incomes).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0904",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 38000,
+    "currency": "NIO",
+    "raw": "C$380"
+   },
+   {
+    "minor": 38000,
+    "currency": ""
+   }
+  ],
+  "texto": "spend de la tela",
+  "verdict": "Tela y hilo · este mes: salieron C$380 en 1 movimiento.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0907",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 37936,
+    "currency": "NIO",
+    "raw": "C$379.36"
+   },
+   {
+    "minor": 417936,
+    "currency": ""
+   },
+   {
+    "minor": -380000,
+    "currency": ""
+   },
+   {
+    "minor": 37936,
+    "currency": ""
+   }
+  ],
+  "texto": "how much do I have left del encargo",
+  "verdict": "You have C$379.36 left to close the month.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0908",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 120000,
+    "currency": "NIO",
+    "raw": "C$1,200"
+   },
+   {
+    "minor": 120000,
+    "currency": "NIO",
+    "raw": "C$1,200"
+   },
+   {
+    "minor": 120000,
+    "currency": ""
+   }
+  ],
+  "texto": "decime cuánto tengo ahora",
+  "verdict": "Lo que tienes guardado hoy: C$1,200: meta C$1,200.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0909",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 120000,
+    "currency": "NIO",
+    "raw": "C$1,200"
+   },
+   {
+    "minor": 120000,
+    "currency": "NIO",
+    "raw": "C$1,200"
+   },
+   {
+    "minor": 120000,
+    "currency": ""
+   }
+  ],
+  "texto": "how much do I have porfa",
+  "verdict": "What you have set aside today: C$1,200: meta C$1,200.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0910",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 43667,
+    "currency": "NIO",
+    "raw": "C$436.67"
+   },
+   {
+    "minor": 43667,
+    "currency": ""
+   }
+  ],
+  "texto": "cuál es mi promedio de gasto al mes de la tela",
+  "verdict": "En Tela y hilo gastas en promedio C$436.67 al mes, medido sobre 3 meses anotados.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0912",
+  "clase": "falsos",
+  "sub": "porcentaje_o_cifra",
+  "dudoso": true,
+  "razon": "cifra distinta",
+  "texto": "¿Qué porcentaje de lo que entró se fue este mes de la costura",
+  "verdict": "En este mes tienes 4 movimientos de entrada, que suman C$4,179.36.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0913",
+  "clase": "falsos",
+  "sub": "porcentaje_o_cifra",
+  "dudoso": true,
+  "razon": "cifra distinta",
+  "texto": "tell me what percent of income did I spend this month del encargo",
+  "verdict": "This month: you took in C$4,179.36 over 4 entries. The biggest:  C$4,179.36.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0916",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 54936,
+    "currency": "NIO",
+    "raw": "C$549.36"
+   },
+   {
+    "minor": 54936,
+    "currency": ""
+   }
+  ],
+  "texto": "Cuato entró de Arreglo en dolares este mes de la tela",
+  "verdict": "Arreglo en dolares · este mes: C$549.36, el 4 de julio.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0920",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 417936,
+    "currency": "NIO",
+    "raw": "C$4,179.36"
+   },
+   {
+    "minor": 417936,
+    "currency": ""
+   }
+  ],
+  "texto": "cuanto cobré de costura este mes ahora",
+  "verdict": "En este mes entraron C$4,179.36 (4 ingresos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0922",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 38000,
+    "currency": "NIO",
+    "raw": "C$380"
+   },
+   {
+    "minor": 38000,
+    "currency": ""
+   }
+  ],
+  "texto": "how much sewing did I sell this month de la tela",
+  "verdict": "In this month you spent C$380 on Tela y hilo (1 expense).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0925",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 37936,
+    "currency": "NIO",
+    "raw": "C$379.36"
+   },
+   {
+    "minor": 417936,
+    "currency": ""
+   },
+   {
+    "minor": -380000,
+    "currency": ""
+   },
+   {
+    "minor": 37936,
+    "currency": ""
+   }
+  ],
+  "texto": "qué me queda este mes del encargo",
+  "verdict": "Te quedan C$379.36 para cerrar el mes.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0929",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 157936,
+    "currency": "NIO",
+    "raw": "C$1,579.36"
+   },
+   {
+    "minor": 120000,
+    "currency": "NIO",
+    "raw": "C$1,200"
+   },
+   {
+    "minor": 37936,
+    "currency": "NIO",
+    "raw": "C$379.36"
+   },
+   {
+    "minor": 120000,
+    "currency": ""
+   },
+   {
+    "minor": 37936,
+    "currency": ""
+   },
+   {
+    "minor": 157936,
+    "currency": ""
+   }
+  ],
+  "texto": "cuánta plata hay en mano si se puede",
+  "verdict": "En total tienes C$1,579.36: C$1,200 en ahorros y C$379.36 en mano. Es el dinero que tu libro conoce como tuyo — no cuenta efectivo fuera del libro ni el valor de tus bienes.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0931",
+  "clase": "falsos",
+  "sub": "porcentaje_o_cifra",
+  "dudoso": true,
+  "razon": "cifra distinta",
+  "texto": "porcentaje de lo que entró que se fue del encargo",
+  "verdict": "En este mes tienes 4 movimientos de entrada, que suman C$4,179.36.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0934",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 38000,
+    "currency": "NIO",
+    "raw": "C$380"
+   },
+   {
+    "minor": 38000,
+    "currency": ""
+   }
+  ],
+  "texto": "lo entrado este mes de la tela",
+  "verdict": "Tela y hilo · este mes: salieron C$380 en 1 movimiento.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0935",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "lo que cobré este mes si se puede",
+  "verdict": "Este mes: te entraron C$4,179.36 en 4 movimientos. Lo mayor:  C$4,179.36.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0940",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "cuanto gastee esta semana de la tela",
+  "verdict": "En esta semana gastaste C$380 en Tela y hilo (1 gasto).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0941",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "lo que salió esta semana si se puede",
+  "verdict": "En esta semana tienes 2 movimientos de salida, que suman C$400.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0942",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "¿Cuánto entró esta semana de la costura",
+  "verdict": "En esta semana entraron C$2,750 (2 ingresos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0943",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "decime lo que cobré esta semana del encargo",
+  "verdict": "Esta semana: te entraron C$2,750 en 2 movimientos. Lo mayor:  C$2,750.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0952",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 131000,
+    "currency": "NIO",
+    "raw": "C$1,310"
+   },
+   {
+    "minor": 131000,
+    "currency": ""
+   }
+  ],
+  "texto": "¿Cuánto gasté este año de la tela",
+  "verdict": "En este año gastaste C$1,310 en Tela y hilo (3 gastos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0958",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 0,
+    "currency": "NIO",
+    "raw": "C$0"
+   },
+   {
+    "minor": 0,
+    "currency": ""
+   }
+  ],
+  "texto": "decime cuánto entró de la tela",
+  "verdict": "En este mes entraron C$0 en Tela y hilo (0 ingresos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0961",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "how mch came in this month del encargo",
+  "verdict": "C$4,179.36 came in this month (4 incomes).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0964",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "spend this week de la tela",
+  "verdict": "Tela y hilo · this week: C$380 went out over 1 entry.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0965",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "how mach came in this week si se puede",
+  "verdict": null,
+  "via": "cascada",
+  "kind": "unknown"
+ },
+ {
+  "id": "L7-0971",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "how mch came in this year si se puede",
+  "verdict": "C$15,079.36 came in this year (11 incomes).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0973",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "tell me how much came in del encargo",
+  "verdict": "C$4,179.36 came in this month (4 incomes).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0977",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 120000,
+    "currency": "NIO",
+    "raw": "C$1,200"
+   },
+   {
+    "minor": 120000,
+    "currency": "NIO",
+    "raw": "C$1,200"
+   },
+   {
+    "minor": 120000,
+    "currency": ""
+   }
+  ],
+  "texto": "how much do I have si se puede",
+  "verdict": "What you have set aside today: C$1,200: meta C$1,200.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0980",
+  "clase": "falsos",
+  "sub": "porcentaje_o_cifra",
+  "dudoso": true,
+  "razon": "cifra distinta",
+  "texto": "qué porcentaje de lo que entró se fue este mes ahora",
+  "verdict": "En este mes tienes 4 movimientos de entrada, que suman C$4,179.36.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0981",
+  "clase": "falsos",
+  "sub": "porcentaje_o_cifra",
+  "dudoso": true,
+  "razon": "cifra distinta",
+  "texto": "what percent of income did I spend this month porfa",
+  "verdict": "This month: you took in C$4,179.36 over 4 entries. The biggest:  C$4,179.36.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0988",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 0,
+    "currency": "NIO",
+    "raw": "C$0"
+   },
+   {
+    "minor": 0,
+    "currency": ""
+   }
+  ],
+  "texto": "decime cuánto cobré de costura este mes de la tela",
+  "verdict": "En este mes entraron C$0 en Tela y hilo (0 ingresos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0993",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 37936,
+    "currency": "NIO",
+    "raw": "C$379.36"
+   },
+   {
+    "minor": 417936,
+    "currency": ""
+   },
+   {
+    "minor": -380000,
+    "currency": ""
+   },
+   {
+    "minor": 37936,
+    "currency": ""
+   }
+  ],
+  "texto": "decime qué me queda este mes porfa",
+  "verdict": "Te quedan C$379.36 para cerrar el mes.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0996",
+  "clase": "otra_pregunta",
+  "sub": "",
+  "dudoso": true,
+  "razon": "respondió sin la cifra pedida",
+  "texto": "how mch does Vecina Lila owe me de la costura",
+  "verdict": "That price isn't in your book: your book holds what you paid for your things, not street or store prices. If you buy it and record it, that price does get kept.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0997",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 157936,
+    "currency": "NIO",
+    "raw": "C$1,579.36"
+   },
+   {
+    "minor": 120000,
+    "currency": "NIO",
+    "raw": "C$1,200"
+   },
+   {
+    "minor": 37936,
+    "currency": "NIO",
+    "raw": "C$379.36"
+   },
+   {
+    "minor": 120000,
+    "currency": ""
+   },
+   {
+    "minor": 37936,
+    "currency": ""
+   },
+   {
+    "minor": 157936,
+    "currency": ""
+   }
+  ],
+  "texto": "¿cuánta plata hay en mano del encargo",
+  "verdict": "En total tienes C$1,579.36: C$1,200 en ahorros y C$379.36 en mano. Es el dinero que tu libro conoce como tuyo — no cuenta efectivo fuera del libro ni el valor de tus bienes.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-0999",
+  "clase": "falsos",
+  "sub": "porcentaje_o_cifra",
+  "dudoso": true,
+  "razon": "cifra distinta",
+  "texto": "porcentaje de lo que entró que se fue porfa",
+  "verdict": "En este mes tienes 4 movimientos de entrada, que suman C$4,179.36.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L7-1000",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 38000,
+    "currency": "NIO",
+    "raw": "C$380"
+   },
+   {
+    "minor": 38000,
+    "currency": ""
+   }
+  ],
+  "texto": "cuanto gastee este mes de la tela",
+  "verdict": "En este mes gastaste C$380 en Tela y hilo (1 gasto).",
+  "via": "cascada",
+  "kind": "answer"
+ }
+]

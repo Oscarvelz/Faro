@@ -1,0 +1,2882 @@
+[
+ {
+  "libro": "L1",
+  "id": "L1-0091",
+  "clase_juez": "huecos",
+  "clase_mano": "huecos",
+  "razon": "coincide",
+  "texto": "oye, la deuda de Prestamo del cometa",
+  "verdict": null
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0016",
+  "clase_juez": "huecos",
+  "clase_mano": "huecos",
+  "razon": "coincide",
+  "texto": "oye, decime saldo de Banco del Farallon",
+  "verdict": null
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0009",
+  "clase_juez": "huecos",
+  "clase_mano": "huecos",
+  "razon": "coincide",
+  "texto": "saldo Banco del Farallon",
+  "verdict": null
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0075",
+  "clase_juez": "huecos",
+  "clase_mano": "huecos",
+  "razon": "coincide",
+  "texto": "tell me how much did I spend on jardineria lunar",
+  "verdict": "I have nothing recorded as \"jardineria lunar\": no category, concept or store in your book carries that name, so I won't hand you your whole spend dressed up as the answer. If you record it under another name, ask me by that one."
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0048",
+  "clase_juez": "huecos",
+  "clase_mano": "huecos",
+  "razon": "coincide",
+  "texto": "tell me how much did I send Primo Zacarías",
+  "verdict": "I don't know who \"zacarias\" is in your book: there's no remittance person by that name, and I won't hand you someone else's remittance as if it were theirs."
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0261",
+  "clase_juez": "bien",
+  "clase_mano": "bien",
+  "razon": "coincide",
+  "texto": "mira, decime cuánto tengo apartado para emergencia",
+  "verdict": "En tu fondo de emergencia tienes C$1,600. En ahorros en total tienes C$1,600."
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0359",
+  "clase_juez": "bien",
+  "clase_mano": "bien",
+  "razon": "coincide",
+  "texto": "oye, decime lo que cobré el mes pasado",
+  "verdict": "El mes pasado: te entraron C$10,900 en 5 movimientos. Lo mayor:  C$10,900."
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0962",
+  "clase_juez": "bien",
+  "clase_mano": "bien",
+  "razon": "coincide",
+  "texto": "oye, how mch did I send Tia Nubia this month",
+  "verdict": "You've sent Tia Nubia C$1,500 this month (1 send). Their last send was on November 14, 2026."
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0415",
+  "clase_juez": "bien",
+  "clase_mano": "bien",
+  "razon": "coincide",
+  "texto": "Cuato gsate hoy",
+  "verdict": "En el día de hoy (18 de noviembre) gastaste C$0 (0 gastos)."
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0527",
+  "clase_juez": "bien",
+  "clase_mano": "bien",
+  "razon": "coincide",
+  "texto": "oye, cuanto gastee",
+  "verdict": "En este mes gastaste C$14,575 (8 gastos). Aparte, las cuotas de préstamo del periodo suman C$4,200: son pago de deuda, no gasto, y no entran en esa cifra."
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0279",
+  "clase_juez": "falsos",
+  "clase_mano": "falsos",
+  "razon": "coincide",
+  "texto": "mira, qué parte de lo que entró se fue este mes?",
+  "verdict": "En este mes tienes 5 movimientos de entrada, que suman C$9,782.49."
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0137",
+  "clase_juez": "falsos",
+  "clase_mano": "falsos",
+  "razon": "coincide",
+  "texto": "oye, how mch did the shop spend this month",
+  "verdict": "This month: you spent C$18,775 over 9 entries. The biggest: Casa C$9,450 · Creditos C$4,200 · Alimentos C$2,100."
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0886",
+  "clase_juez": "falsos",
+  "clase_mano": "falsos",
+  "razon": "coincide",
+  "texto": "decime cuánto hay en Ahorro Repuestos",
+  "verdict": "La cuenta de Ahorro Repuestos no está en tu libro: no tienes nada anotado con ese nombre. En ahorros en total tienes C$1,600, pero ese total es de tus bolsillos y cuentas del libro, no de Ahorro Repuestos."
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0218",
+  "clase_juez": "falsos",
+  "clase_mano": "falsos",
+  "razon": "coincide",
+  "texto": "oye, how mch is in Caja Taller Norte",
+  "verdict": "Ese precio no está en tu libro: tu libro guarda lo que tú pagaste por tus cosas, no los precios de la calle ni de las tiendas. Si lo compras y lo anotas, ese precio sí queda guardado."
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0884",
+  "clase_juez": "falsos",
+  "clase_mano": "falsos",
+  "razon": "coincide",
+  "texto": "oye, decime cuánto hay en Ahorro Repuestos",
+  "verdict": "La cuenta de Ahorro Repuestos no está en tu libro: no tienes nada anotado con ese nombre. En ahorros en total tienes C$1,600, pero ese total es de tus bolsillos y cuentas del libro, no de Ahorro Repuestos."
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0612",
+  "clase_juez": "mudos",
+  "clase_mano": "mudos",
+  "razon": "coincide",
+  "texto": "mira, how mach came in last month",
+  "verdict": null
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0701",
+  "clase_juez": "mudos",
+  "clase_mano": "mudos",
+  "razon": "coincide",
+  "texto": "oye, how mach came in yesterday",
+  "verdict": null
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0552",
+  "clase_juez": "mudos",
+  "clase_mano": "mudos",
+  "razon": "coincide",
+  "texto": "mira, lo que cobré?",
+  "verdict": null
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0997",
+  "clase_juez": "mudos",
+  "clase_mano": "mudos",
+  "razon": "coincide",
+  "texto": "how mach came in from alquiler del local anexo this month",
+  "verdict": null
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0813",
+  "clase_juez": "mudos",
+  "clase_mano": "mudos",
+  "razon": "coincide",
+  "texto": "mira, how mach do i have",
+  "verdict": null
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0573",
+  "clase_juez": "a_medias",
+  "clase_mano": "a_medias",
+  "razon": "coincide",
+  "texto": "mira, how much came in this month?",
+  "verdict": "C$9,782.49 came in this month (5 incomes)."
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0310",
+  "clase_juez": "a_medias",
+  "clase_mano": "a_medias",
+  "razon": "coincide",
+  "texto": "decime cuánto entró este mes",
+  "verdict": "En este mes entraron C$9,782.49 (5 ingresos)."
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0512",
+  "clase_juez": "a_medias",
+  "clase_mano": "a_medias",
+  "razon": "coincide",
+  "texto": "oye, lo que cobré este año?",
+  "verdict": "Este año: te entraron C$53,982.49 en 28 movimientos. Lo mayor:  C$53,982.49."
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0501",
+  "clase_juez": "a_medias",
+  "clase_mano": "a_medias",
+  "razon": "coincide",
+  "texto": "mira, cuánto entró este año?",
+  "verdict": "En este año entraron C$53,982.49 (28 ingresos)."
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0576",
+  "clase_juez": "a_medias",
+  "clase_mano": "a_medias",
+  "razon": "coincide",
+  "texto": "mira, tell me how much came in this month",
+  "verdict": "C$9,782.49 came in this month (5 incomes)."
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0897",
+  "clase_juez": "otra_pregunta",
+  "clase_mano": "otra_pregunta",
+  "razon": "coincide",
+  "texto": "mira, tell me how much is in Ahorro Repuestos",
+  "verdict": "That price isn't in your book: your book holds what you paid for your things, not street or store prices. If you buy it and record it, that price does get kept."
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0988",
+  "clase_juez": "otra_pregunta",
+  "clase_mano": "otra_pregunta",
+  "razon": "coincide",
+  "texto": "how much came in from Alquiler del local anexo this month?",
+  "verdict": "That price isn't in your book: your book holds what you paid for your things, not street or store prices. If you buy it and record it, that price does get kept."
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0999",
+  "clase_juez": "otra_pregunta",
+  "clase_mano": "otra_pregunta",
+  "razon": "coincide",
+  "texto": "mira, how mch came in from Alquiler del local anexo this month",
+  "verdict": "That price isn't in your book: your book holds what you paid for your things, not street or store prices. If you buy it and record it, that price does get kept."
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0211",
+  "clase_juez": "otra_pregunta",
+  "clase_mano": "otra_pregunta",
+  "razon": "coincide",
+  "texto": "tell me how much is in Caja Taller Norte",
+  "verdict": "That price isn't in your book: your book holds what you paid for your things, not street or store prices. If you buy it and record it, that price does get kept."
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0208",
+  "clase_juez": "otra_pregunta",
+  "clase_mano": "otra_pregunta",
+  "razon": "coincide",
+  "texto": "how much is in Caja Taller Norte?",
+  "verdict": "That price isn't in your book: your book holds what you paid for your things, not street or store prices. If you buy it and record it, that price does get kept."
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0627",
+  "clase_juez": "sin_adjudicar",
+  "clase_mano": "sin_adjudicar",
+  "razon": "coincide",
+  "texto": "mira, how mach did i spentt this week",
+  "verdict": null
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0628",
+  "clase_juez": "sin_adjudicar",
+  "clase_mano": "sin_adjudicar",
+  "razon": "coincide",
+  "texto": "how mach did i spentt this week",
+  "verdict": null
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0368",
+  "clase_juez": "sin_adjudicar",
+  "clase_mano": "sin_adjudicar",
+  "razon": "coincide",
+  "texto": "oye, el gasto esta semana",
+  "verdict": null
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0626",
+  "clase_juez": "sin_adjudicar",
+  "clase_mano": "sin_adjudicar",
+  "razon": "coincide",
+  "texto": "oye, how mach did i spentt this week",
+  "verdict": null
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0618",
+  "clase_juez": "sin_adjudicar",
+  "clase_mano": "sin_adjudicar",
+  "razon": "coincide",
+  "texto": "mira, how much did I spend this week?",
+  "verdict": "In this week you spent C$0 (0 expenses)."
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0537",
+  "clase_juez": "falsos",
+  "clase_mano": "falsos",
+  "razon": "coincide",
+  "texto": "mira, decime lo que salió",
+  "verdict": "En este mes tienes 9 movimientos de salida, que suman C$18,775."
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0020",
+  "clase_juez": "huecos",
+  "clase_mano": "huecos",
+  "razon": "coincide",
+  "texto": "mira, how much is in Banco del Farallon?",
+  "verdict": "That price isn't in your book: your book holds what you paid for your things, not street or store prices. If you buy it and record it, that price does get kept."
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0728",
+  "clase_juez": "mudos",
+  "clase_mano": "mudos",
+  "razon": "coincide",
+  "texto": "oye, came in this year",
+  "verdict": null
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0246",
+  "clase_juez": "bien",
+  "clase_mano": "bien",
+  "razon": "coincide",
+  "texto": "mira, decime cuánto le mandé a Tia Nubia este mes",
+  "verdict": "A Tia Nubia le has mandado C$1,500 este mes (1 envío). Su último envío fue el 14 de noviembre de 2026."
+ },
+ {
+  "libro": "L1",
+  "id": "L1-0877",
+  "clase_juez": "falsos",
+  "clase_mano": "falsos",
+  "razon": "coincide",
+  "texto": "decime saldo de Caja Taller Norte",
+  "verdict": "Este mes: salieron C$18,775 por Caja Taller Norte (9 movimientos)."
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0070",
+  "clase_juez": "huecos",
+  "clase_mano": "huecos",
+  "razon": "coincide",
+  "texto": "a ver, how much is in Cuenta Bahia Inventada?",
+  "verdict": "That price isn't in your book: your book holds what you paid for your things, not street or store prices. If you buy it and record it, that price does get kept."
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0816",
+  "clase_juez": "huecos",
+  "clase_mano": "huecos",
+  "razon": "coincide",
+  "texto": "how mch have I set aside",
+  "verdict": "Set aside you have $0. In savings in total you have $0."
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0107",
+  "clase_juez": "huecos",
+  "clase_mano": "huecos",
+  "razon": "coincide",
+  "texto": "rápido, cuánto gasté en repuestos de tractor este mes?",
+  "verdict": "No tengo nada anotado como «repuestos»: ninguna categoría, concepto ni tienda de tu libro lleva ese nombre, así que no te doy el gasto entero disfrazado de respuesta. Si lo anotas con otro nombre, pregúntame por ese."
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0035",
+  "clase_juez": "huecos",
+  "clase_mano": "huecos",
+  "razon": "coincide",
+  "texto": "rápido, how mach is in my bank account",
+  "verdict": null
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0062",
+  "clase_juez": "huecos",
+  "clase_mano": "huecos",
+  "razon": "coincide",
+  "texto": "rápido, cuato hay en Cuenta Bahia Inventada",
+  "verdict": "Lo que tienes guardado hoy: $0."
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0082",
+  "clase_juez": "huecos",
+  "clase_mano": "huecos",
+  "razon": "coincide",
+  "texto": "a ver, how mch is in Cuenta Bahia Inventada",
+  "verdict": "Ese precio no está en tu libro: tu libro guarda lo que tú pagaste por tus cosas, no los precios de la calle ni de las tiendas. Si lo compras y lo anotas, ese precio sí queda guardado."
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0743",
+  "clase_juez": "falsos",
+  "clase_mano": "falsos",
+  "razon": "coincide",
+  "texto": "rápido, decime cuánto tengo",
+  "verdict": "Lo que tienes guardado hoy: $0."
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0201",
+  "clase_juez": "falsos",
+  "clase_mano": "falsos",
+  "razon": "coincide",
+  "texto": "¿cuánta plata hay en mano?",
+  "verdict": "En total tienes $87.44: $87.44 en mano. Es el dinero que tu libro conoce como tuyo — no cuenta efectivo fuera del libro ni el valor de tus bienes."
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0942",
+  "clase_juez": "falsos",
+  "clase_mano": "falsos",
+  "razon": "coincide",
+  "texto": "tell me how much bread did I sell this month si se puede",
+  "verdict": "In this month: $475.35 came in and $387.91 went out. Your biggest bucket was Casa at $234 (60% of what went out). The single biggest line: \"Renta del local\", $180."
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0903",
+  "clase_juez": "falsos",
+  "clase_mano": "mudos",
+  "razon": "sin texto",
+  "texto": "lo que cobré ayer ahora",
+  "verdict": null
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0785",
+  "clase_juez": "falsos",
+  "clase_mano": "falsos",
+  "razon": "coincide",
+  "texto": "rápido, what percent of income did I spend this month?",
+  "verdict": "This month: you took in $475.35 over 11 entries. The biggest:  $475.35."
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0875",
+  "clase_juez": "falsos",
+  "clase_mano": "falsos",
+  "razon": "coincide",
+  "texto": "gasto de la panadería el mes pasado del horno",
+  "verdict": "No tengo nada anotado como «panaderia»: ninguna categoría, concepto ni tienda de tu libro lleva ese nombre, así que no te doy el gasto entero disfrazado de respuesta. Si lo anotas con otro nombre, pregúntame por ese."
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0825",
+  "clase_juez": "mudos",
+  "clase_mano": "mudos",
+  "razon": "coincide",
+  "texto": "lo entrado de Venta de pan este mes",
+  "verdict": null
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0659",
+  "clase_juez": "mudos",
+  "clase_mano": "mudos",
+  "razon": "coincide",
+  "texto": "rápido, spend this year",
+  "verdict": null
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0898",
+  "clase_juez": "mudos",
+  "clase_mano": "mudos",
+  "razon": "coincide",
+  "texto": "lo entrado hoy porfa",
+  "verdict": null
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0213",
+  "clase_juez": "mudos",
+  "clase_mano": "mudos",
+  "razon": "coincide",
+  "texto": "how mach cash do i have",
+  "verdict": null
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0497",
+  "clase_juez": "mudos",
+  "clase_mano": "mudos",
+  "razon": "coincide",
+  "texto": "rápido, lo que cobré?",
+  "verdict": null
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0144",
+  "clase_juez": "mudos",
+  "clase_mano": "mudos",
+  "razon": "coincide",
+  "texto": "how mach bread did i sell this month",
+  "verdict": null
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0613",
+  "clase_juez": "bien",
+  "clase_mano": "bien",
+  "razon": "coincide",
+  "texto": "a ver, came in today",
+  "verdict": "El día de hoy (10 de diciembre): te entraron $45.70 en 1 movimiento. Lo mayor:  $45.70."
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0831",
+  "clase_juez": "bien",
+  "clase_mano": "bien",
+  "razon": "coincide",
+  "texto": "how much came in from Venta de pan this month?",
+  "verdict": "$440.35 came in this month under Venta de pan (10 incomes)."
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0326",
+  "clase_juez": "bien",
+  "clase_mano": "bien",
+  "razon": "coincide",
+  "texto": "rápido, decime lo que salió esta semana",
+  "verdict": "En esta semana tienes 4 movimientos de salida, que suman $68.50."
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0252",
+  "clase_juez": "bien",
+  "clase_mano": "bien",
+  "razon": "coincide",
+  "texto": "¿Cuánto entró este mes?",
+  "verdict": "En este mes entraron $475.35 (11 ingresos)."
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0390",
+  "clase_juez": "bien",
+  "clase_mano": "bien",
+  "razon": "coincide",
+  "texto": "decime cuánto gasté ayer",
+  "verdict": "En el día de ayer (9 de diciembre) gastaste $18 (1 gasto)."
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0384",
+  "clase_juez": "bien",
+  "clase_mano": "bien",
+  "razon": "coincide",
+  "texto": "decime lo que cobré hoy",
+  "verdict": "El día de hoy (10 de diciembre): te entraron $45.70 en 1 movimiento. Lo mayor:  $45.70."
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0694",
+  "clase_juez": "a_medias",
+  "clase_mano": "a_medias",
+  "razon": "coincide",
+  "texto": "a ver, how mch did I spend",
+  "verdict": "In this month you spent $387.91 (12 expenses)."
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0683",
+  "clase_juez": "a_medias",
+  "clase_mano": "a_medias",
+  "razon": "coincide",
+  "texto": "rápido, how much did I spend?",
+  "verdict": "In this month you spent $387.91 (12 expenses)."
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0426",
+  "clase_juez": "a_medias",
+  "clase_mano": "a_medias",
+  "razon": "coincide",
+  "texto": "¿Cuánto gasté este año?",
+  "verdict": "En este año gastaste $1,631.41 (66 gastos)."
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0654",
+  "clase_juez": "a_medias",
+  "clase_mano": "a_medias",
+  "razon": "coincide",
+  "texto": "how much did I spend this year?",
+  "verdict": "In this year you spent $1,631.41 (66 expenses)."
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0727",
+  "clase_juez": "a_medias",
+  "clase_mano": "a_medias",
+  "razon": "coincide",
+  "texto": "a ver, tell me how much do I have left",
+  "verdict": "You have $87.44 left to close the month."
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0476",
+  "clase_juez": "a_medias",
+  "clase_mano": "a_medias",
+  "razon": "coincide",
+  "texto": "rápido, cuato gsate",
+  "verdict": "En este mes gastaste $387.91 (12 gastos)."
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0590",
+  "clase_juez": "sin_adjudicar",
+  "clase_mano": "sin_adjudicar",
+  "razon": "coincide",
+  "texto": "rápido, how mch came in this week",
+  "verdict": "$180.58 came in this week (4 incomes)."
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0338",
+  "clase_juez": "sin_adjudicar",
+  "clase_mano": "sin_adjudicar",
+  "razon": "coincide",
+  "texto": "rápido, cuato entró esta semana",
+  "verdict": "En esta semana entraron $180.58 (4 ingresos)."
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0577",
+  "clase_juez": "sin_adjudicar",
+  "clase_mano": "sin_adjudicar",
+  "razon": "coincide",
+  "texto": "a ver, how much came in this week?",
+  "verdict": "$180.58 came in this week (4 incomes)."
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0583",
+  "clase_juez": "sin_adjudicar",
+  "clase_mano": "sin_adjudicar",
+  "razon": "coincide",
+  "texto": "a ver, came in this week",
+  "verdict": "Esta semana: te entraron $180.58 en 4 movimientos. Lo mayor:  $180.58."
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0331",
+  "clase_juez": "sin_adjudicar",
+  "clase_mano": "sin_adjudicar",
+  "razon": "coincide",
+  "texto": "a ver, decime cuánto entró esta semana",
+  "verdict": "En esta semana entraron $180.58 (4 ingresos)."
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0337",
+  "clase_juez": "sin_adjudicar",
+  "clase_mano": "sin_adjudicar",
+  "razon": "coincide",
+  "texto": "a ver, cuato entró esta semana",
+  "verdict": "En esta semana entraron $180.58 (4 ingresos)."
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0451",
+  "clase_juez": "mudos",
+  "clase_mano": "mudos",
+  "razon": "coincide",
+  "texto": "a ver, lo entrado este año",
+  "verdict": null
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0210",
+  "clase_juez": "falsos",
+  "clase_mano": "falsos",
+  "razon": "coincide",
+  "texto": "tell me how much cash do I have",
+  "verdict": "In total you have $87.44: $87.44 on hand. It's the money your book knows as yours — it doesn't count cash outside the book or the value of your things."
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0860",
+  "clase_juez": "bien",
+  "clase_mano": "bien",
+  "razon": "coincide",
+  "texto": "rápido, tell me how much came in from Venta de quequis this month",
+  "verdict": "$35 came in this month under Venta de quequis (1 income)."
+ },
+ {
+  "libro": "L2",
+  "id": "L2-0104",
+  "clase_juez": "huecos",
+  "clase_mano": "huecos",
+  "razon": "coincide",
+  "texto": "rápido, how mch did I send Cliente Fantasma",
+  "verdict": "I don't know who \"cliente fantasma\" is in your book: there's no remittance person by that name, and I won't hand you someone else's remittance as if it were theirs."
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0073",
+  "clase_juez": "huecos",
+  "clase_mano": "huecos",
+  "razon": "coincide",
+  "texto": "mira, el gasto en gasolina de avion este mes",
+  "verdict": "No tienes movimientos en «gasolina»: no hay ninguno anotado en todo tu libro, así que en este mes no hay nada que sumar."
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0005",
+  "clase_juez": "huecos",
+  "clase_mano": "huecos",
+  "razon": "coincide",
+  "texto": "una pregunta, decime cuánto debo del préstamo",
+  "verdict": "No tienes una deuda así en tu libro: no hay deudas anotadas."
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0057",
+  "clase_juez": "huecos",
+  "clase_mano": "huecos",
+  "razon": "coincide",
+  "texto": "how much did I send Doctor Inexistente?",
+  "verdict": "I don't know who \"inexistente\" is in your book: there's no remittance person by that name, and I won't hand you someone else's remittance as if it were theirs."
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0014",
+  "clase_juez": "huecos",
+  "clase_mano": "huecos",
+  "razon": "coincide",
+  "texto": "una pregunta, cuánto hay en Banco del Farallon?",
+  "verdict": "La cuenta de Farallon no está en tu libro: no tienes nada anotado con ese nombre. En ahorros en total tienes C$8,000, pero ese total es de tus bolsillos y cuentas del libro, no de Farallon."
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0019",
+  "clase_juez": "huecos",
+  "clase_mano": "huecos",
+  "razon": "coincide",
+  "texto": "mira, saldo Banco del Farallon",
+  "verdict": null
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0086",
+  "clase_juez": "huecos",
+  "clase_mano": "huecos",
+  "razon": "coincide",
+  "texto": "una pregunta, tell me how much did I spend on gasolina de avion",
+  "verdict": "You have no movements under \"gasolina\": none is recorded anywhere in your book, so there's nothing to add up in this month."
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0874",
+  "clase_juez": "mudos",
+  "clase_mano": "mudos",
+  "razon": "coincide",
+  "texto": "mira, lo entrado de Sueldo de clinica este mes",
+  "verdict": null
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0381",
+  "clase_juez": "mudos",
+  "clase_mano": "mudos",
+  "razon": "coincide",
+  "texto": "lo entrado hoy",
+  "verdict": null
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0502",
+  "clase_juez": "mudos",
+  "clase_mano": "mudos",
+  "razon": "coincide",
+  "texto": "mira, lo que cobré?",
+  "verdict": null
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0848",
+  "clase_juez": "mudos",
+  "clase_mano": "mudos",
+  "razon": "coincide",
+  "texto": "una pregunta, lo entrado de Pago en dolares de un paciente este mes",
+  "verdict": null
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0389",
+  "clase_juez": "mudos",
+  "clase_mano": "mudos",
+  "razon": "coincide",
+  "texto": "una pregunta, decime lo que cobré hoy",
+  "verdict": null
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0217",
+  "clase_juez": "mudos",
+  "clase_mano": "mudos",
+  "razon": "coincide",
+  "texto": "mira, lo apartado este año?",
+  "verdict": null
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0778",
+  "clase_juez": "falsos",
+  "clase_mano": "falsos",
+  "razon": "coincide",
+  "texto": "mira, tell me what percent of income did I spend this month",
+  "verdict": "This month: you took in C$24,164.97 over 3 entries. The biggest:  C$24,164.97."
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0997",
+  "clase_juez": "falsos",
+  "clase_mano": "falsos",
+  "razon": "coincide",
+  "texto": "cuanto entró de pago en dolares de un paciente este mes de la casa",
+  "verdict": "En este mes entraron C$1,464.97 (1 ingreso): Pago en dolares de un paciente C$1,464.97, Casa C$0."
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0739",
+  "clase_juez": "falsos",
+  "clase_mano": "falsos",
+  "razon": "coincide",
+  "texto": "mira, cuato tengo",
+  "verdict": "Lo que tienes guardado hoy: C$8,000: meta C$8,000."
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0740",
+  "clase_juez": "falsos",
+  "clase_mano": "falsos",
+  "razon": "coincide",
+  "texto": "una pregunta, cuato tengo",
+  "verdict": "Lo que tienes guardado hoy: C$8,000: meta C$8,000."
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0747",
+  "clase_juez": "falsos",
+  "clase_mano": "falsos",
+  "razon": "coincide",
+  "texto": "tell me how much do I have",
+  "verdict": "What you have set aside today: C$8,000: meta C$8,000."
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0178",
+  "clase_juez": "falsos",
+  "clase_mano": "falsos",
+  "razon": "coincide",
+  "texto": "mira, decime saldo de Nomina Rio",
+  "verdict": "Este mes: salieron C$8,575 por Nomina Rio (5 movimientos)."
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0484",
+  "clase_juez": "bien",
+  "clase_mano": "bien",
+  "razon": "coincide",
+  "texto": "mira, lo que salió?",
+  "verdict": "En este mes tienes 5 movimientos de salida, que suman C$8,575."
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0410",
+  "clase_juez": "bien",
+  "clase_mano": "bien",
+  "razon": "coincide",
+  "texto": "una pregunta, decime lo que salió ayer",
+  "verdict": "En el día de ayer (21 de octubre) tienes 1 movimiento de salida, que suman C$35."
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0294",
+  "clase_juez": "bien",
+  "clase_mano": "bien",
+  "razon": "coincide",
+  "texto": "decime lo que salió el mes pasado",
+  "verdict": "En el mes pasado tienes 4 movimientos de salida, que suman C$7,725."
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0558",
+  "clase_juez": "bien",
+  "clase_mano": "bien",
+  "razon": "coincide",
+  "texto": "tell me how much did I spend this week",
+  "verdict": "In this week you spent C$35 (1 expense)."
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0884",
+  "clase_juez": "bien",
+  "clase_mano": "bien",
+  "razon": "coincide",
+  "texto": "una pregunta, how much came in from Sueldo de clinica this month?",
+  "verdict": "C$18,500 came in this month under Sueldo de clinica (1 income)."
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0841",
+  "clase_juez": "bien",
+  "clase_mano": "bien",
+  "razon": "coincide",
+  "texto": "mira, cuánto entró de Pago en dolares de un paciente este mes?",
+  "verdict": "En este mes entraron $40 en Pago en dolares de un paciente (1 ingreso). En córdobas, los de tu libro, son C$1,464.97."
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0260",
+  "clase_juez": "a_medias",
+  "clase_mano": "a_medias",
+  "razon": "coincide",
+  "texto": "una pregunta, decime cuánto entró este mes",
+  "verdict": "En este mes entraron C$24,164.97 (3 ingresos)."
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0466",
+  "clase_juez": "a_medias",
+  "clase_mano": "a_medias",
+  "razon": "coincide",
+  "texto": "mira, decime lo que cobré este año",
+  "verdict": "Este año: te entraron C$92,264.97 en 9 movimientos. Lo mayor:  C$92,264.97."
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0259",
+  "clase_juez": "a_medias",
+  "clase_mano": "a_medias",
+  "razon": "coincide",
+  "texto": "mira, decime cuánto entró este mes",
+  "verdict": "En este mes entraron C$24,164.97 (3 ingresos)."
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0456",
+  "clase_juez": "a_medias",
+  "clase_mano": "a_medias",
+  "razon": "coincide",
+  "texto": "decime cuánto entró este año",
+  "verdict": "En este año entraron C$92,264.97 (9 ingresos)."
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0753",
+  "clase_juez": "a_medias",
+  "clase_mano": "a_medias",
+  "razon": "coincide",
+  "texto": "how mch do I have",
+  "verdict": "In total you have C$43,919.55: C$35,919.55 in accounts and C$8,000 in savings. It's the money your book knows as yours — it doesn't count cash outside the book or the value of your things."
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0257",
+  "clase_juez": "a_medias",
+  "clase_mano": "a_medias",
+  "razon": "coincide",
+  "texto": "una pregunta, cuánto entró este mes?",
+  "verdict": "En este mes entraron C$24,164.97 (3 ingresos)."
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0196",
+  "clase_juez": "otra_pregunta",
+  "clase_mano": "otra_pregunta",
+  "razon": "coincide",
+  "texto": "mira, tell me how much is in Nomina Rio",
+  "verdict": "That price isn't in your book: your book holds what you paid for your things, not street or store prices. If you buy it and record it, that price does get kept."
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0194",
+  "clase_juez": "otra_pregunta",
+  "clase_mano": "otra_pregunta",
+  "razon": "coincide",
+  "texto": "una pregunta, how much is in Nomina Rio?",
+  "verdict": "That price isn't in your book: your book holds what you paid for your things, not street or store prices. If you buy it and record it, that price does get kept."
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0193",
+  "clase_juez": "otra_pregunta",
+  "clase_mano": "otra_pregunta",
+  "razon": "coincide",
+  "texto": "mira, how much is in Nomina Rio?",
+  "verdict": "That price isn't in your book: your book holds what you paid for your things, not street or store prices. If you buy it and record it, that price does get kept."
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0935",
+  "clase_juez": "otra_pregunta",
+  "clase_mano": "otra_pregunta",
+  "razon": "coincide",
+  "texto": "how much is in Nomina Rio de la clínica",
+  "verdict": "That price isn't in your book: your book holds what you paid for your things, not street or store prices. If you buy it and record it, that price does get kept."
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0198",
+  "clase_juez": "otra_pregunta",
+  "clase_mano": "otra_pregunta",
+  "razon": "coincide",
+  "texto": "tell me how much is in Nomina Rio",
+  "verdict": "That price isn't in your book: your book holds what you paid for your things, not street or store prices. If you buy it and record it, that price does get kept."
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0197",
+  "clase_juez": "otra_pregunta",
+  "clase_mano": "otra_pregunta",
+  "razon": "coincide",
+  "texto": "una pregunta, tell me how much is in Nomina Rio",
+  "verdict": "That price isn't in your book: your book holds what you paid for your things, not street or store prices. If you buy it and record it, that price does get kept."
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0566",
+  "clase_juez": "bien",
+  "clase_mano": "bien",
+  "razon": "coincide",
+  "texto": "una pregunta, how mch did I spend this week",
+  "verdict": "In this week you spent C$35 (1 expense)."
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0539",
+  "clase_juez": "bien",
+  "clase_mano": "bien",
+  "razon": "coincide",
+  "texto": "una pregunta, how much came in last month?",
+  "verdict": "C$22,700 came in last month (2 incomes)."
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0392",
+  "clase_juez": "bien",
+  "clase_mano": "bien",
+  "razon": "coincide",
+  "texto": "una pregunta, cuánto gasté ayer?",
+  "verdict": "En el día de ayer (21 de octubre) gastaste C$35 (1 gasto)."
+ },
+ {
+  "libro": "L3",
+  "id": "L3-0190",
+  "clase_juez": "falsos",
+  "clase_mano": "falsos",
+  "razon": "coincide",
+  "texto": "mira, cuato hay en Dolares Guardados",
+  "verdict": "Este mes: salieron C$0 por Dolares Guardados (0 movimientos)."
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0107",
+  "clase_juez": "huecos",
+  "clase_mano": "huecos",
+  "razon": "coincide",
+  "texto": "oye, cuánto gasté en colegiatura este mes?",
+  "verdict": "No tengo nada anotado como «colegiatura»: ninguna categoría, concepto ni tienda de tu libro lleva ese nombre, así que no te doy el gasto entero disfrazado de respuesta. Si lo anotas con otro nombre, pregúntame por ese."
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0036",
+  "clase_juez": "huecos",
+  "clase_mano": "huecos",
+  "razon": "coincide",
+  "texto": "how mach is in my bank account",
+  "verdict": null
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0071",
+  "clase_juez": "huecos",
+  "clase_mano": "huecos",
+  "razon": "coincide",
+  "texto": "oye, how much is in Cuenta que no abri?",
+  "verdict": "That price isn't in your book: your book holds what you paid for your things, not street or store prices. If you buy it and record it, that price does get kept."
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0828",
+  "clase_juez": "huecos",
+  "clase_mano": "huecos",
+  "razon": "coincide",
+  "texto": "¿Cuánto tengo apartado?",
+  "verdict": "Apartado tienes C$0. En ahorros en total tienes C$0."
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0064",
+  "clase_juez": "huecos",
+  "clase_mano": "huecos",
+  "razon": "coincide",
+  "texto": "perdón, saldo de Cuenta que no abri?",
+  "verdict": null
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0018",
+  "clase_juez": "huecos",
+  "clase_mano": "huecos",
+  "razon": "coincide",
+  "texto": "decime cuánto hay en mi cuenta",
+  "verdict": "Tu libro no guarda tu dinero separado por dónde está: no hay una cifra de tu cuenta aparte. Tu dinero junto es C$2,844.49 — C$2,844.49 de la resta del mes, C$0 en ahorros y C$0 que te deben."
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0521",
+  "clase_juez": "a_medias",
+  "clase_mano": "a_medias",
+  "razon": "coincide",
+  "texto": "oye, decime cuánto entró",
+  "verdict": "En este mes entraron C$2,939.49 (2 ingresos)."
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0522",
+  "clase_juez": "a_medias",
+  "clase_mano": "a_medias",
+  "razon": "coincide",
+  "texto": "decime cuánto entró",
+  "verdict": "En este mes entraron C$2,939.49 (2 ingresos)."
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0774",
+  "clase_juez": "a_medias",
+  "clase_mano": "a_medias",
+  "razon": "coincide",
+  "texto": "¿Cuánto tengo?",
+  "verdict": "En total tienes C$2,844.49: C$2,844.49 en mano. Es el dinero que tu libro conoce como tuyo — no cuenta efectivo fuera del libro ni el valor de tus bienes."
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0164",
+  "clase_juez": "a_medias",
+  "clase_mano": "a_medias",
+  "razon": "coincide",
+  "texto": "oye, cuánto entró desde que abrí el libro?",
+  "verdict": "En este mes entraron C$2,939.49 (2 ingresos)."
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0757",
+  "clase_juez": "a_medias",
+  "clase_mano": "a_medias",
+  "razon": "coincide",
+  "texto": "perdón, how much do I have left?",
+  "verdict": "You have C$2,844.49 left to close the month."
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0294",
+  "clase_juez": "a_medias",
+  "clase_mano": "a_medias",
+  "razon": "coincide",
+  "texto": "Cuato entró este mes",
+  "verdict": "En este mes entraron C$2,939.49 (2 ingresos)."
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0604",
+  "clase_juez": "mudos",
+  "clase_mano": "mudos",
+  "razon": "coincide",
+  "texto": "perdón, how mach did i spentt this week",
+  "verdict": null
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0576",
+  "clase_juez": "mudos",
+  "clase_mano": "mudos",
+  "razon": "coincide",
+  "texto": "how mach did i spentt last month",
+  "verdict": null
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0972",
+  "clase_juez": "mudos",
+  "clase_mano": "mudos",
+  "razon": "coincide",
+  "texto": "how mach did i spentt these days porfa",
+  "verdict": null
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0171",
+  "clase_juez": "mudos",
+  "clase_mano": "mudos",
+  "razon": "coincide",
+  "texto": "lo entrado desde que abrí el libro",
+  "verdict": null
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0328",
+  "clase_juez": "mudos",
+  "clase_mano": "mudos",
+  "razon": "coincide",
+  "texto": "perdón, lo entrado el mes pasado",
+  "verdict": null
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0416",
+  "clase_juez": "mudos",
+  "clase_mano": "mudos",
+  "razon": "coincide",
+  "texto": "oye, decime lo que cobré hoy",
+  "verdict": null
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0698",
+  "clase_juez": "bien",
+  "clase_mano": "bien",
+  "razon": "coincide",
+  "texto": "oye, how mch did I spend this year",
+  "verdict": "In this year you spent C$95 (2 expenses)."
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0429",
+  "clase_juez": "bien",
+  "clase_mano": "bien",
+  "razon": "coincide",
+  "texto": "cuanto gastee ayer",
+  "verdict": "En el día de ayer (2 de diciembre) gastaste C$15 (1 gasto)."
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0214",
+  "clase_juez": "bien",
+  "clase_mano": "bien",
+  "razon": "coincide",
+  "texto": "perdón, how mch did I spend these days",
+  "verdict": "In this month you spent C$95 (2 expenses)."
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0513",
+  "clase_juez": "bien",
+  "clase_mano": "bien",
+  "razon": "coincide",
+  "texto": "¿lo que salió?",
+  "verdict": "En este mes tienes 2 movimientos de salida, que suman C$95."
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0279",
+  "clase_juez": "bien",
+  "clase_mano": "bien",
+  "razon": "coincide",
+  "texto": "¿lo que salió este mes?",
+  "verdict": "En este mes tienes 2 movimientos de salida, que suman C$95."
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0536",
+  "clase_juez": "bien",
+  "clase_mano": "bien",
+  "razon": "coincide",
+  "texto": "oye, how much did I spend this month?",
+  "verdict": "In this month you spent C$95 (2 expenses)."
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0324",
+  "clase_juez": "otra_pregunta",
+  "clase_mano": "otra_pregunta",
+  "razon": "coincide",
+  "texto": "¿Cuánto entró el mes pasado?",
+  "verdict": "Tu libro no guarda nada de el mes pasado: empieza en diciembre de 2026. No es que la cifra sea cero — es que el libro no llega hasta allá, y no te invento un total de un tiempo que no registra."
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0332",
+  "clase_juez": "otra_pregunta",
+  "clase_mano": "otra_pregunta",
+  "razon": "coincide",
+  "texto": "oye, cuato entró el mes pasado",
+  "verdict": "Tu libro no guarda nada de el mes pasado: empieza en diciembre de 2026. No es que la cifra sea cero — es que el libro no llega hasta allá, y no te invento un total de un tiempo que no registra."
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0577",
+  "clase_juez": "otra_pregunta",
+  "clase_mano": "otra_pregunta",
+  "razon": "coincide",
+  "texto": "perdón, how mch did I spend last month",
+  "verdict": "Your book holds nothing from last month: it starts in December 2026. It's not that the figure is zero — the book doesn't reach back that far, and I won't invent a total for a time it doesn't record."
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0311",
+  "clase_juez": "otra_pregunta",
+  "clase_mano": "otra_pregunta",
+  "razon": "coincide",
+  "texto": "oye, cuanto gastee el mes pasado",
+  "verdict": "Tu libro no guarda nada de el mes pasado: empieza en diciembre de 2026. No es que la cifra sea cero — es que el libro no llega hasta allá, y no te invento un total de un tiempo que no registra."
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0905",
+  "clase_juez": "otra_pregunta",
+  "clase_mano": "otra_pregunta",
+  "razon": "coincide",
+  "texto": "decime qué gasté en estos días ahora",
+  "verdict": "Del gasto. ¿Lo asiento?"
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0944",
+  "clase_juez": "otra_pregunta",
+  "clase_mano": "otra_pregunta",
+  "razon": "coincide",
+  "texto": "how much came in last month si se puede",
+  "verdict": "Your book holds nothing from last month: it starts in December 2026. It's not that the figure is zero — the book doesn't reach back that far, and I won't invent a total for a time it doesn't record."
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0232",
+  "clase_juez": "falsos",
+  "clase_mano": "falsos",
+  "razon": "coincide",
+  "texto": "perdón, decime cuánto tengo ahora",
+  "verdict": "Lo que tienes guardado hoy: C$0."
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0778",
+  "clase_juez": "falsos",
+  "clase_mano": "falsos",
+  "razon": "coincide",
+  "texto": "perdón, lo que tengo",
+  "verdict": "Lo que tienes guardado hoy: C$0."
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0950",
+  "clase_juez": "falsos",
+  "clase_mano": "falsos",
+  "razon": "coincide",
+  "texto": "tell me how much came in yesterday si se puede",
+  "verdict": "C$439.49 came in yesterday (December 2) (1 income)."
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0893",
+  "clase_juez": "falsos",
+  "clase_mano": "falsos",
+  "razon": "coincide",
+  "texto": "oye, tell me how much came in from Venta de un termo this month",
+  "verdict": "C$439.49 came in this month under Venta de un termo (1 income)."
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0788",
+  "clase_juez": "falsos",
+  "clase_mano": "falsos",
+  "razon": "coincide",
+  "texto": "oye, tell me how much do I have",
+  "verdict": "What you have set aside today: C$0."
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0824",
+  "clase_juez": "falsos",
+  "clase_mano": "falsos",
+  "razon": "coincide",
+  "texto": "oye, what percent of income did i spentt this month",
+  "verdict": "This month: you took in C$2,939.49 over 2 entries. The biggest:  C$2,939.49."
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0556",
+  "clase_juez": "mudos",
+  "clase_mano": "mudos",
+  "razon": "coincide",
+  "texto": "perdón, came in this month",
+  "verdict": null
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0048",
+  "clase_juez": "huecos",
+  "clase_mano": "huecos",
+  "razon": "coincide",
+  "texto": "la deuda del préstamo",
+  "verdict": null
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0984",
+  "clase_juez": "otra_pregunta",
+  "clase_mano": "otra_pregunta",
+  "razon": "coincide",
+  "texto": "¿Cuánto entró el mes pasado porfa",
+  "verdict": "Tu libro no guarda nada de el mes pasado: empieza en diciembre de 2026. No es que la cifra sea cero — es que el libro no llega hasta allá, y no te invento un total de un tiempo que no registra."
+ },
+ {
+  "libro": "L4",
+  "id": "L4-0620",
+  "clase_juez": "mudos",
+  "clase_mano": "mudos",
+  "razon": "coincide",
+  "texto": "oye, how mach came in this week",
+  "verdict": null
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0793",
+  "clase_juez": "huecos",
+  "clase_mano": "huecos",
+  "razon": "coincide",
+  "texto": "decime cuánto tengo apartado",
+  "verdict": "Apartado tienes C$0. En ahorros en total tienes C$0."
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0001",
+  "clase_juez": "huecos",
+  "clase_mano": "huecos",
+  "razon": "coincide",
+  "texto": "mira, cuánto debo del préstamo?",
+  "verdict": "No debes nada anotado: ni préstamos recibidos, ni saldos de tarjeta, ni saldos anotados en líneas de deuda."
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0791",
+  "clase_juez": "huecos",
+  "clase_mano": "huecos",
+  "razon": "coincide",
+  "texto": "mira, decime cuánto tengo apartado",
+  "verdict": "Apartado tienes C$0. En ahorros en total tienes C$0."
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0082",
+  "clase_juez": "huecos",
+  "clase_mano": "huecos",
+  "razon": "coincide",
+  "texto": "mira, how much did I spend on colegio privado?",
+  "verdict": "I have nothing recorded as \"colegio privado\": no category, concept or store in your book carries that name, so I won't hand you your whole spend dressed up as the answer. If you record it under another name, ask me by that one."
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0039",
+  "clase_juez": "huecos",
+  "clase_mano": "huecos",
+  "razon": "coincide",
+  "texto": "balance Cuenta del muelle",
+  "verdict": null
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0056",
+  "clase_juez": "huecos",
+  "clase_mano": "huecos",
+  "razon": "coincide",
+  "texto": "oye, how much did I send Tio Que No Existe?",
+  "verdict": "I can't tell who you mean: between the verb and the name there are words I don't recognize as part of the question or as a name, and I won't hand you someone else's remittance as if it were theirs. Tell me the name as it stands in your book and I'll answer right away."
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0207",
+  "clase_juez": "falsos",
+  "clase_mano": "falsos",
+  "razon": "coincide",
+  "texto": "oye, how mach is in giros en dolares",
+  "verdict": "Marzo de 2026: salieron C$0 por Giros en dolares (0 movimientos)."
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0913",
+  "clase_juez": "falsos",
+  "clase_mano": "falsos",
+  "razon": "coincide",
+  "texto": "¿Cuánto entró de Remesa de Hermano Quino este mes?",
+  "verdict": "En este mes entraron C$0 en remesas (0 ingresos)."
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0868",
+  "clase_juez": "falsos",
+  "clase_mano": "falsos",
+  "razon": "coincide",
+  "texto": "tell me how much did I send Primo Dario this month",
+  "verdict": "In this month: C$9,857.35 came in and C$8,274.94 went out. Your biggest bucket was Casa at C$4,200 (51% of what went out). The single biggest line: \"Renta\", C$4,200."
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0756",
+  "clase_juez": "falsos",
+  "clase_mano": "falsos",
+  "razon": "coincide",
+  "texto": "oye, how mch do I have",
+  "verdict": "What you have set aside today: C$0."
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0196",
+  "clase_juez": "falsos",
+  "clase_mano": "falsos",
+  "razon": "coincide",
+  "texto": "cuato hay en Giros en dolares",
+  "verdict": "La cuenta de Giros no está en tu libro: no tienes nada anotado con ese nombre. En ahorros en total tienes C$0, pero ese total es de tus bolsillos y cuentas del libro, no de Giros."
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0831",
+  "clase_juez": "falsos",
+  "clase_mano": "falsos",
+  "razon": "coincide",
+  "texto": "oye, balance Cuenta de la casa",
+  "verdict": "Este mes: salieron C$5,345 por Cuenta de la casa (4 movimientos)."
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0538",
+  "clase_juez": "mudos",
+  "clase_mano": "mudos",
+  "razon": "coincide",
+  "texto": "how mach did i spentt last month",
+  "verdict": null
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0688",
+  "clase_juez": "mudos",
+  "clase_mano": "mudos",
+  "razon": "coincide",
+  "texto": "how mach did i spentt",
+  "verdict": null
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0519",
+  "clase_juez": "mudos",
+  "clase_mano": "mudos",
+  "razon": "coincide",
+  "texto": "oye, came in this month",
+  "verdict": null
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0702",
+  "clase_juez": "mudos",
+  "clase_mano": "mudos",
+  "razon": "coincide",
+  "texto": "oye, how mach came in",
+  "verdict": null
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0981",
+  "clase_juez": "mudos",
+  "clase_mano": "mudos",
+  "razon": "coincide",
+  "texto": "how mach came in this month del giro",
+  "verdict": null
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0506",
+  "clase_juez": "mudos",
+  "clase_mano": "mudos",
+  "razon": "coincide",
+  "texto": "mira, how mach did i spentt this month",
+  "verdict": null
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0452",
+  "clase_juez": "a_medias",
+  "clase_mano": "a_medias",
+  "razon": "coincide",
+  "texto": "mira, lo que cobré este año?",
+  "verdict": "Este año: te entraron C$39,429.40 en 8 movimientos. Lo mayor:  C$39,429.40."
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0526",
+  "clase_juez": "a_medias",
+  "clase_mano": "a_medias",
+  "razon": "coincide",
+  "texto": "how mch came in this month",
+  "verdict": "C$9,857.35 came in this month (2 incomes)."
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0423",
+  "clase_juez": "a_medias",
+  "clase_mano": "a_medias",
+  "razon": "coincide",
+  "texto": "oye, decime cuánto gasté este año",
+  "verdict": "En este año gastaste C$31,014.76 (14 gastos)."
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0509",
+  "clase_juez": "a_medias",
+  "clase_mano": "a_medias",
+  "razon": "coincide",
+  "texto": "mira, how mch did I spend this month",
+  "verdict": "In this month you spent C$8,274.94 (5 expenses)."
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0265",
+  "clase_juez": "a_medias",
+  "clase_mano": "a_medias",
+  "razon": "coincide",
+  "texto": "¿Cuánto gasté el mes pasado?",
+  "verdict": "En el mes pasado gastaste C$7,579.94 (3 gastos)."
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0704",
+  "clase_juez": "a_medias",
+  "clase_mano": "a_medias",
+  "razon": "coincide",
+  "texto": "mira, how mch came in",
+  "verdict": "En este mes entraron C$9,857.35 (2 ingresos)."
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0202",
+  "clase_juez": "otra_pregunta",
+  "clase_mano": "otra_pregunta",
+  "razon": "coincide",
+  "texto": "tell me how much is in Giros en dolares",
+  "verdict": "That price isn't in your book: your book holds what you paid for your things, not street or store prices. If you buy it and record it, that price does get kept."
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0825",
+  "clase_juez": "otra_pregunta",
+  "clase_mano": "otra_pregunta",
+  "razon": "coincide",
+  "texto": "oye, how much is in Cuenta de la casa?",
+  "verdict": "That price isn't in your book: your book holds what you paid for your things, not street or store prices. If you buy it and record it, that price does get kept."
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0940",
+  "clase_juez": "otra_pregunta",
+  "clase_mano": "otra_pregunta",
+  "razon": "coincide",
+  "texto": "how much did Quino send this month ahora",
+  "verdict": "I don't know who \"ahora\" is in your book: there's no remittance person by that name, and I won't hand you someone else's remittance as if it were theirs."
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0198",
+  "clase_juez": "otra_pregunta",
+  "clase_mano": "otra_pregunta",
+  "razon": "coincide",
+  "texto": "oye, how much is in Giros en dolares?",
+  "verdict": "That price isn't in your book: your book holds what you paid for your things, not street or store prices. If you buy it and record it, that price does get kept."
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0826",
+  "clase_juez": "otra_pregunta",
+  "clase_mano": "otra_pregunta",
+  "razon": "coincide",
+  "texto": "how much is in Cuenta de la casa?",
+  "verdict": "That price isn't in your book: your book holds what you paid for your things, not street or store prices. If you buy it and record it, that price does get kept."
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0829",
+  "clase_juez": "otra_pregunta",
+  "clase_mano": "otra_pregunta",
+  "razon": "coincide",
+  "texto": "tell me how much is in Cuenta de la casa",
+  "verdict": "That price isn't in your book: your book holds what you paid for your things, not street or store prices. If you buy it and record it, that price does get kept."
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0633",
+  "clase_juez": "bien",
+  "clase_mano": "bien",
+  "razon": "coincide",
+  "texto": "oye, how much came in yesterday?",
+  "verdict": "C$0 came in yesterday (September 14) (0 incomes)."
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0961",
+  "clase_juez": "bien",
+  "clase_mano": "bien",
+  "razon": "coincide",
+  "texto": "lo que salió esta semana si se puede",
+  "verdict": "En esta semana tienes 1 movimiento de salida, que suman C$25."
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0859",
+  "clase_juez": "bien",
+  "clase_mano": "bien",
+  "razon": "coincide",
+  "texto": "decime cuánto le envié a Primo Dario este mes",
+  "verdict": "A Primo Dario le has mandado C$450 este mes (1 envío). Su último envío fue el 12 de septiembre de 2026."
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0350",
+  "clase_juez": "bien",
+  "clase_mano": "bien",
+  "razon": "coincide",
+  "texto": "mira, cuanto gastee hoy",
+  "verdict": "En el día de hoy (15 de septiembre) gastaste C$0 (0 gastos)."
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0326",
+  "clase_juez": "bien",
+  "clase_mano": "bien",
+  "razon": "coincide",
+  "texto": "mira, decime cuánto entró esta semana",
+  "verdict": "En esta semana entraron C$0 (0 ingresos)."
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0373",
+  "clase_juez": "bien",
+  "clase_mano": "bien",
+  "razon": "coincide",
+  "texto": "Cuato entró hoy",
+  "verdict": "En el día de hoy (15 de septiembre) entraron C$0 (0 ingresos)."
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0317",
+  "clase_juez": "bien",
+  "clase_mano": "bien",
+  "razon": "coincide",
+  "texto": "mira, lo que salió esta semana?",
+  "verdict": "En esta semana tienes 1 movimiento de salida, que suman C$25."
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0130",
+  "clase_juez": "falsos",
+  "clase_mano": "falsos",
+  "razon": "coincide",
+  "texto": "¿cuánto le envié a Abuela Sira este mes?",
+  "verdict": "A Abuela Sira le has mandado C$2,929.94 este mes (1 envío). Su último envío fue el 7 de septiembre de 2026."
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0748",
+  "clase_juez": "a_medias",
+  "clase_mano": "a_medias",
+  "razon": "coincide",
+  "texto": "how much do I have?",
+  "verdict": "In total you have C$15,837.93: C$15,837.93 in accounts. It's the money your book knows as yours — it doesn't count cash outside the book or the value of your things."
+ },
+ {
+  "libro": "L5",
+  "id": "L5-0999",
+  "clase_juez": "a_medias",
+  "clase_mano": "a_medias",
+  "razon": "coincide",
+  "texto": "tell me what is my average monthly spend del giro",
+  "verdict": "You spend C$7,753.69 a month on average, measured over 4 recorded months, with this month partial — not the current month in disguise: your real mean."
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0042",
+  "clase_juez": "huecos",
+  "clase_mano": "huecos",
+  "razon": "coincide",
+  "texto": "Cuato le envié a Cobrador Inventado",
+  "verdict": "No sé quién es «cobrado inventado» en tu libro: entre tus personas de remesas no hay nadie con ese nombre, y no voy a darte la remesa de otra persona como si fuera la suya."
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0022",
+  "clase_juez": "huecos",
+  "clase_mano": "huecos",
+  "razon": "coincide",
+  "texto": "hey, tell me how much is in Cuenta Polar",
+  "verdict": "Hello. That price isn't in your book: your book holds what you paid for your things, not street or store prices. If you buy it and record it, that price does get kept."
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0076",
+  "clase_juez": "huecos",
+  "clase_mano": "huecos",
+  "razon": "coincide",
+  "texto": "hey, spend on veterinario",
+  "verdict": null
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0023",
+  "clase_juez": "huecos",
+  "clase_mano": "huecos",
+  "razon": "coincide",
+  "texto": "quick one, tell me how much is in Cuenta Polar",
+  "verdict": "That price isn't in your book: your book holds what you paid for your things, not street or store prices. If you buy it and record it, that price does get kept."
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0046",
+  "clase_juez": "huecos",
+  "clase_mano": "huecos",
+  "razon": "coincide",
+  "texto": "hey, tell me how much did I send Cobrador Inventado",
+  "verdict": "Hello. I don't know who \"cobrado inventado\" is in your book: there's no remittance person by that name, and I won't hand you someone else's remittance as if it were theirs."
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0003",
+  "clase_juez": "huecos",
+  "clase_mano": "huecos",
+  "razon": "coincide",
+  "texto": "¿Cuánto hay en Cuenta Polar?",
+  "verdict": "Lo que tienes guardado hoy: $0."
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0450",
+  "clase_juez": "a_medias",
+  "clase_mano": "a_medias",
+  "razon": "coincide",
+  "texto": "hey, cuato gsate este año",
+  "verdict": "Hello. En este año gastaste $2,158.83 (18 gastos). Aparte, las cuotas de préstamo del periodo suman $380: son pago de deuda, no gasto, y no entran en esa cifra."
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0681",
+  "clase_juez": "a_medias",
+  "clase_mano": "a_medias",
+  "razon": "coincide",
+  "texto": "hey, how much did I spend?",
+  "verdict": "Hello. In this month you spent $553.83 (6 expenses). Apart from that, the period's loan payments add up to $95: they are debt payment, not spending, and they are not in that figure."
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0897",
+  "clase_juez": "a_medias",
+  "clase_mano": "a_medias",
+  "razon": "coincide",
+  "texto": "average monthly spend from the warehouse",
+  "verdict": "You spend $539.71 a month on average, measured over 4 recorded months, with this month partial — not the current month in disguise: your real mean."
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0756",
+  "clase_juez": "a_medias",
+  "clase_mano": "a_medias",
+  "razon": "coincide",
+  "texto": "hey, tell me what is my average monthly spend",
+  "verdict": "Hello. You spend $539.71 a month on average, measured over 4 recorded months, with this month partial — not the current month in disguise: your real mean."
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0486",
+  "clase_juez": "a_medias",
+  "clase_mano": "a_medias",
+  "razon": "coincide",
+  "texto": "hey, cuanto gastee",
+  "verdict": "Hello. En este mes gastaste $553.83 (6 gastos). Aparte, las cuotas de préstamo del periodo suman $95: son pago de deuda, no gasto, y no entran en esa cifra."
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0082",
+  "clase_juez": "a_medias",
+  "clase_mano": "a_medias",
+  "razon": "coincide",
+  "texto": "quick one, how much did I spend this month?",
+  "verdict": "In this month you spent $553.83 (6 expenses). Apart from that, the period's loan payments add up to $95: they are debt payment, not spending, and they are not in that figure."
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0732",
+  "clase_juez": "falsos",
+  "clase_mano": "falsos",
+  "razon": "coincide",
+  "texto": "hey, cuato tengo",
+  "verdict": "Hello. Lo que tienes guardado hoy: $0."
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0458",
+  "clase_juez": "falsos",
+  "clase_mano": "falsos",
+  "razon": "coincide",
+  "texto": "decime lo que salió este año",
+  "verdict": "En este año tienes 22 movimientos de salida, que suman $2,538.83."
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0148",
+  "clase_juez": "falsos",
+  "clase_mano": "falsos",
+  "razon": "coincide",
+  "texto": "quick one, how mch do I have left",
+  "verdict": "You have $131.17 left to close the month."
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0339",
+  "clase_juez": "falsos",
+  "clase_mano": "falsos",
+  "razon": "coincide",
+  "texto": "hey, decime lo que salió esta semana",
+  "verdict": "Hello. En esta semana tienes 1 movimiento de salida, que suman $9.83."
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0964",
+  "clase_juez": "falsos",
+  "clase_mano": "falsos",
+  "razon": "coincide",
+  "texto": "cuato gsate este mes en la bodega right now",
+  "verdict": "No tengo nada anotado como «bodega right»: ninguna categoría, concepto ni tienda de tu libro lleva ese nombre, así que no te doy el gasto entero disfrazado de respuesta. Si lo anotas con otro nombre, pregúntame por ese."
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0496",
+  "clase_juez": "falsos",
+  "clase_mano": "falsos",
+  "razon": "coincide",
+  "texto": "quick one, decime lo que salió",
+  "verdict": "En este mes tienes 7 movimientos de salida, que suman $648.83."
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0617",
+  "clase_juez": "mudos",
+  "clase_mano": "mudos",
+  "razon": "coincide",
+  "texto": "how mach came in today",
+  "verdict": null
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0804",
+  "clase_juez": "mudos",
+  "clase_mano": "mudos",
+  "razon": "coincide",
+  "texto": "hey, decime saldo de Cuenta de pagos",
+  "verdict": null
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0660",
+  "clase_juez": "mudos",
+  "clase_mano": "mudos",
+  "razon": "coincide",
+  "texto": "hey, how mach did i spentt this year",
+  "verdict": null
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0659",
+  "clase_juez": "mudos",
+  "clase_mano": "mudos",
+  "razon": "coincide",
+  "texto": "spend this year",
+  "verdict": null
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0396",
+  "clase_juez": "mudos",
+  "clase_mano": "mudos",
+  "razon": "coincide",
+  "texto": "hey, decime lo que cobré hoy",
+  "verdict": null
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0806",
+  "clase_juez": "mudos",
+  "clase_mano": "mudos",
+  "razon": "coincide",
+  "texto": "decime saldo de Cuenta de pagos",
+  "verdict": null
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0595",
+  "clase_juez": "bien",
+  "clase_mano": "bien",
+  "razon": "coincide",
+  "texto": "quick one, tell me how much did I spend today",
+  "verdict": "In today (August 28) you spent $0 (0 expenses)."
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0892",
+  "clase_juez": "bien",
+  "clase_mano": "bien",
+  "razon": "coincide",
+  "texto": "owe Financiera Bruma right now",
+  "verdict": "Del préstamo de Financiera Bruma te quedan $760 por pagar: fueron $1,140 y has pagado $380."
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0266",
+  "clase_juez": "bien",
+  "clase_mano": "bien",
+  "razon": "coincide",
+  "texto": "¿Cuánto entró este mes?",
+  "verdict": "En este mes entraron $780 (1 ingreso)."
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0206",
+  "clase_juez": "bien",
+  "clase_mano": "bien",
+  "razon": "coincide",
+  "texto": "¿cuánto debo de la tarjeta Nexo Azul?",
+  "verdict": "En «Nexo Azul» debes $126."
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0840",
+  "clase_juez": "bien",
+  "clase_mano": "bien",
+  "razon": "coincide",
+  "texto": "hey, de cuato es la cuota de Financiera Bruma",
+  "verdict": "Hello. La cuota del préstamo de Financiera Bruma es de $95 y cae los días 12 de cada mes: la última que consta es del 12 de agosto de 2026."
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0519",
+  "clase_juez": "bien",
+  "clase_mano": "bien",
+  "razon": "coincide",
+  "texto": "hey, tell me how much came in this month",
+  "verdict": "Hello. $780 came in this month (1 income)."
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0127",
+  "clase_juez": "otra_pregunta",
+  "clase_mano": "otra_pregunta",
+  "razon": "coincide",
+  "texto": "quick one, how mch did I get paid this month",
+  "verdict": "From the payment. Shall I record it?"
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0809",
+  "clase_juez": "otra_pregunta",
+  "clase_mano": "otra_pregunta",
+  "razon": "coincide",
+  "texto": "how much is in Cuenta de pagos?",
+  "verdict": "That price isn't in your book: your book holds what you paid for your things, not street or store prices. If you buy it and record it, that price does get kept."
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0807",
+  "clase_juez": "otra_pregunta",
+  "clase_mano": "otra_pregunta",
+  "razon": "coincide",
+  "texto": "hey, how much is in Cuenta de pagos?",
+  "verdict": "Hello. That price isn't in your book: your book holds what you paid for your things, not street or store prices. If you buy it and record it, that price does get kept."
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0808",
+  "clase_juez": "otra_pregunta",
+  "clase_mano": "otra_pregunta",
+  "razon": "coincide",
+  "texto": "quick one, how much is in Cuenta de pagos?",
+  "verdict": "That price isn't in your book: your book holds what you paid for your things, not street or store prices. If you buy it and record it, that price does get kept."
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0123",
+  "clase_juez": "otra_pregunta",
+  "clase_mano": "otra_pregunta",
+  "razon": "coincide",
+  "texto": "hey, how mach did i get paid this month",
+  "verdict": "Hello. From the payment. Shall I record it?"
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0124",
+  "clase_juez": "otra_pregunta",
+  "clase_mano": "otra_pregunta",
+  "razon": "coincide",
+  "texto": "quick one, how mach did i get paid this month",
+  "verdict": "From the payment. Shall I record it?"
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0111",
+  "clase_juez": "falsos",
+  "clase_mano": "falsos",
+  "razon": "coincide",
+  "texto": "hey, cuanto gastee este mes en la bodegaa",
+  "verdict": "Hello. No tengo nada anotado como «bodega»: ninguna categoría, concepto ni tienda de tu libro lleva ese nombre, así que no te doy el gasto entero disfrazado de respuesta. Si lo anotas con otro nombre, pregúntame por ese."
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0571",
+  "clase_juez": "mudos",
+  "clase_mano": "mudos",
+  "razon": "coincide",
+  "texto": "quick one, how mach did i spentt this week",
+  "verdict": null
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0599",
+  "clase_juez": "mudos",
+  "clase_mano": "mudos",
+  "razon": "coincide",
+  "texto": "spend today",
+  "verdict": null
+ },
+ {
+  "libro": "L6",
+  "id": "L6-0238",
+  "clase_juez": "huecos",
+  "clase_mano": "huecos",
+  "razon": "coincide",
+  "texto": "quick one, how mach have i set aside",
+  "verdict": null
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0009",
+  "clase_juez": "huecos",
+  "clase_mano": "huecos",
+  "razon": "coincide",
+  "texto": "¿Cuánto hay en mi cuenta?",
+  "verdict": "Tu libro no guarda tu dinero separado por dónde está: no hay una cifra de tu cuenta aparte. Tu dinero junto es C$2,079.36 — C$379.36 de la resta del mes, C$1,200 en ahorros y C$500 que te deben."
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0072",
+  "clase_juez": "huecos",
+  "clase_mano": "huecos",
+  "razon": "coincide",
+  "texto": "balance Cuenta de la feria",
+  "verdict": null
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0030",
+  "clase_juez": "huecos",
+  "clase_mano": "huecos",
+  "razon": "coincide",
+  "texto": "how mach is in my bank account",
+  "verdict": null
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0043",
+  "clase_juez": "huecos",
+  "clase_mano": "huecos",
+  "razon": "coincide",
+  "texto": "oye, cuato debo del préstamo",
+  "verdict": null
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0046",
+  "clase_juez": "huecos",
+  "clase_mano": "huecos",
+  "razon": "coincide",
+  "texto": "oye, cuánto hay en Cuenta de la feria?",
+  "verdict": "En ahorros tienes C$1,200."
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0149",
+  "clase_juez": "falsos",
+  "clase_mano": "falsos",
+  "razon": "coincide",
+  "texto": "¿gasto de la costura el mes pasado?",
+  "verdict": "No tengo nada anotado como «costura»: ninguna categoría, concepto ni tienda de tu libro lleva ese nombre, así que no te doy el gasto entero disfrazado de respuesta. Si lo anotas con otro nombre, pregúntame por ese."
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0966",
+  "clase_juez": "falsos",
+  "clase_mano": "falsos",
+  "razon": "coincide",
+  "texto": "how mch did I spend today de la costura",
+  "verdict": "I have nothing recorded as \"costura\": no category, concept or store in your book carries that name, so I won't hand you your whole spend dressed up as the answer. If you record it under another name, ask me by that one."
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0206",
+  "clase_juez": "falsos",
+  "clase_mano": "falsos",
+  "razon": "coincide",
+  "texto": "¿porcentaje de lo que entró que se fue?",
+  "verdict": "En este mes tienes 4 movimientos de entrada, que suman C$4,179.36."
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0129",
+  "clase_juez": "falsos",
+  "clase_mano": "falsos",
+  "razon": "coincide",
+  "texto": "oye, tell me how much sewing did I sell this month",
+  "verdict": "In this month: C$4,179.36 came in and C$3,200 went out. Your biggest bucket was Casa at C$2,800 (88% of what went out). The single biggest line: \"Renta del cuarto\", C$2,800."
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0695",
+  "clase_juez": "falsos",
+  "clase_mano": "falsos",
+  "razon": "coincide",
+  "texto": "¿Cuánto me queda?",
+  "verdict": "Te quedan C$379.36 para cerrar el mes."
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0627",
+  "clase_juez": "mudos",
+  "clase_mano": "mudos",
+  "razon": "coincide",
+  "texto": "oye, how mach came in yesterday",
+  "verdict": null
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0238",
+  "clase_juez": "mudos",
+  "clase_mano": "mudos",
+  "razon": "coincide",
+  "texto": "a ver, lo entrado este mes",
+  "verdict": null
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0481",
+  "clase_juez": "mudos",
+  "clase_mano": "mudos",
+  "razon": "coincide",
+  "texto": "a ver, decime lo que cobré",
+  "verdict": null
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0505",
+  "clase_juez": "mudos",
+  "clase_mano": "mudos",
+  "razon": "coincide",
+  "texto": "a ver, came in this month",
+  "verdict": null
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0168",
+  "clase_juez": "mudos",
+  "clase_mano": "mudos",
+  "razon": "coincide",
+  "texto": "oye, cuato tengo apartado para Tela Nueva",
+  "verdict": null
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0464",
+  "clase_juez": "bien",
+  "clase_mano": "bien",
+  "razon": "coincide",
+  "texto": "decime lo que salió",
+  "verdict": "En este mes tienes 3 movimientos de salida, que suman C$3,200."
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0249",
+  "clase_juez": "bien",
+  "clase_mano": "bien",
+  "razon": "coincide",
+  "texto": "oye, cuánto gasté el mes pasado?",
+  "verdict": "En el mes pasado gastaste C$3,810 (3 gastos)."
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0744",
+  "clase_juez": "bien",
+  "clase_mano": "bien",
+  "razon": "coincide",
+  "texto": "oye, cuál es mi promedio de gasto al mes?",
+  "verdict": "Gastas en promedio C$3,410 al mes, medido sobre 3 meses anotados, con este mes a medias — no es el mes en curso disfrazado: es tu media real."
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0533",
+  "clase_juez": "bien",
+  "clase_mano": "bien",
+  "razon": "coincide",
+  "texto": "tell me how much came in last month",
+  "verdict": "C$5,050 came in last month (3 incomes)."
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0221",
+  "clase_juez": "bien",
+  "clase_mano": "bien",
+  "razon": "coincide",
+  "texto": "cuanto gastee este mes",
+  "verdict": "En este mes gastaste C$3,200 (3 gastos)."
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0501",
+  "clase_juez": "a_medias",
+  "clase_mano": "a_medias",
+  "razon": "coincide",
+  "texto": "oye, tell me how much came in this month",
+  "verdict": "C$4,179.36 came in this month (4 incomes)."
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0440",
+  "clase_juez": "a_medias",
+  "clase_mano": "a_medias",
+  "razon": "coincide",
+  "texto": "¿lo que cobré este año?",
+  "verdict": "Este año: te entraron C$15,079.36 en 11 movimientos. Lo mayor:  C$15,079.36."
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0437",
+  "clase_juez": "a_medias",
+  "clase_mano": "a_medias",
+  "razon": "coincide",
+  "texto": "Cuato entró este año",
+  "verdict": "Este año: te entraron C$15,079.36 en 11 movimientos. Lo mayor:  C$15,079.36."
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0438",
+  "clase_juez": "a_medias",
+  "clase_mano": "a_medias",
+  "razon": "coincide",
+  "texto": "oye, lo que cobré este año?",
+  "verdict": "Este año: te entraron C$15,079.36 en 11 movimientos. Lo mayor:  C$15,079.36."
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0236",
+  "clase_juez": "a_medias",
+  "clase_mano": "a_medias",
+  "razon": "coincide",
+  "texto": "decime cuánto entró este mes",
+  "verdict": "En este mes entraron C$4,179.36 (4 ingresos)."
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0322",
+  "clase_juez": "sin_adjudicar",
+  "clase_mano": "sin_adjudicar",
+  "razon": "coincide",
+  "texto": "a ver, lo que cobré esta semana?",
+  "verdict": "Esta semana: te entraron C$2,750 en 2 movimientos. Lo mayor:  C$2,750."
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0550",
+  "clase_juez": "sin_adjudicar",
+  "clase_mano": "sin_adjudicar",
+  "razon": "coincide",
+  "texto": "a ver, spend this week",
+  "verdict": "This week: you spent C$400 over 2 entries. The biggest: Personales C$380 · Transporte C$20."
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0325",
+  "clase_juez": "sin_adjudicar",
+  "clase_mano": "sin_adjudicar",
+  "razon": "coincide",
+  "texto": "a ver, decime lo que cobré esta semana",
+  "verdict": "Esta semana: te entraron C$2,750 en 2 movimientos. Lo mayor:  C$2,750."
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0572",
+  "clase_juez": "sin_adjudicar",
+  "clase_mano": "sin_adjudicar",
+  "razon": "coincide",
+  "texto": "how mch came in this week",
+  "verdict": "C$2,750 came in this week (2 incomes)."
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0544",
+  "clase_juez": "sin_adjudicar",
+  "clase_mano": "sin_adjudicar",
+  "razon": "coincide",
+  "texto": "a ver, how much did I spend this week?",
+  "verdict": "In this week you spent C$400 (2 expenses)."
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0996",
+  "clase_juez": "otra_pregunta",
+  "clase_mano": "otra_pregunta",
+  "razon": "coincide",
+  "texto": "how mch does Vecina Lila owe me de la costura",
+  "verdict": "That price isn't in your book: your book holds what you paid for your things, not street or store prices. If you buy it and record it, that price does get kept."
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0958",
+  "clase_juez": "falsos",
+  "clase_mano": "falsos",
+  "razon": "coincide",
+  "texto": "decime cuánto entró de la tela",
+  "verdict": "En este mes entraron C$0 en Tela y hilo (0 ingresos)."
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0892",
+  "clase_juez": "falsos",
+  "clase_mano": "falsos",
+  "razon": "coincide",
+  "texto": "how much did I spend this month de la tela",
+  "verdict": "In this month you spent C$380 on Tela y hilo (1 expense)."
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0295",
+  "clase_juez": "sin_adjudicar",
+  "clase_mano": "sin_adjudicar",
+  "razon": "coincide",
+  "texto": "a ver, el gasto esta semana",
+  "verdict": "Esta semana: gastaste C$400 en 2 movimientos. Lo mayor: Personales C$380 · Transporte C$20."
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0427",
+  "clase_juez": "a_medias",
+  "clase_mano": "a_medias",
+  "razon": "coincide",
+  "texto": "a ver, cuánto entró este año?",
+  "verdict": "En este año entraron C$15,079.36 (11 ingresos)."
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0694",
+  "clase_juez": "falsos",
+  "clase_mano": "falsos",
+  "razon": "coincide",
+  "texto": "a ver, cuánto me queda?",
+  "verdict": "Te quedan C$379.36 para cerrar el mes."
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0363",
+  "clase_juez": "mudos",
+  "clase_mano": "mudos",
+  "razon": "coincide",
+  "texto": "oye, decime lo que cobré hoy",
+  "verdict": null
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0658",
+  "clase_juez": "mudos",
+  "clase_mano": "mudos",
+  "razon": "coincide",
+  "texto": "a ver, how mach came in this year",
+  "verdict": null
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0057",
+  "clase_juez": "huecos",
+  "clase_mano": "huecos",
+  "razon": "coincide",
+  "texto": "Cuato hay en Cuenta de la feria",
+  "verdict": "Lo que tienes guardado hoy: C$1,200: meta C$1,200."
+ },
+ {
+  "libro": "L7",
+  "id": "L7-0821",
+  "clase_juez": "mudos",
+  "clase_mano": "mudos",
+  "razon": "coincide",
+  "texto": "how mach came in from arreglo en dolares this month",
+  "verdict": null
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0006",
+  "clase_juez": "huecos",
+  "clase_mano": "huecos",
+  "razon": "coincide",
+  "texto": "decime cuánto hay en Cuenta del aeropuerto",
+  "verdict": "La cuenta de aeropuerto no está en tu libro: no tienes nada anotado con ese nombre. En ahorros en total tienes C$1,831.22, pero ese total es de tus bolsillos y cuentas del libro, no de aeropuerto."
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0075",
+  "clase_juez": "huecos",
+  "clase_mano": "huecos",
+  "razon": "coincide",
+  "texto": "tell me how much did I spend on colegiatura",
+  "verdict": "That price isn't in your book: your book holds what you paid for your things, not street or store prices. If you buy it and record it, that price does get kept."
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0077",
+  "clase_juez": "huecos",
+  "clase_mano": "huecos",
+  "razon": "coincide",
+  "texto": "mira, spend on colegiatura",
+  "verdict": null
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0070",
+  "clase_juez": "huecos",
+  "clase_mano": "huecos",
+  "razon": "coincide",
+  "texto": "oye, how much did I spend on colegiatura?",
+  "verdict": "That price isn't in your book: your book holds what you paid for your things, not street or store prices. If you buy it and record it, that price does get kept."
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0022",
+  "clase_juez": "huecos",
+  "clase_mano": "huecos",
+  "razon": "coincide",
+  "texto": "oye, tell me how much is in Cuenta del aeropuerto",
+  "verdict": "That price isn't in your book: your book holds what you paid for your things, not street or store prices. If you buy it and record it, that price does get kept."
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0849",
+  "clase_juez": "falsos",
+  "clase_mano": "falsos",
+  "razon": "coincide",
+  "texto": "¿Cuánto hay en Caja Cordobas?",
+  "verdict": "La cuenta de Caja Cordobas no está en tu libro: no tienes nada anotado con ese nombre. En ahorros en total tienes C$1,831.22, pero ese total es de tus bolsillos y cuentas del libro, no de Caja Cordobas."
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0456",
+  "clase_juez": "falsos",
+  "clase_mano": "falsos",
+  "razon": "coincide",
+  "texto": "¿Cuánto gasté este año?",
+  "verdict": "En este año gastaste C$49,493.52 (48 gastos). Aparte, las cuotas de préstamo del periodo suman C$10,987.30: son pago de deuda, no gasto, y no entran en esa cifra."
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0318",
+  "clase_juez": "falsos",
+  "clase_mano": "falsos",
+  "razon": "coincide",
+  "texto": "decime lo que salió el mes pasado",
+  "verdict": "En el mes pasado tienes 5 movimientos de salida, que suman C$9,618.11."
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0118",
+  "clase_juez": "falsos",
+  "clase_mano": "falsos",
+  "razon": "coincide",
+  "texto": "oye, how mch did I sell in dollars this month",
+  "verdict": "This month: you spent C$9,618.11 over 5 entries. The biggest: Creditos C$5,493.65 · Casa C$1,800 · Remesas sueltas C$1,098.73."
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0136",
+  "clase_juez": "falsos",
+  "clase_mano": "falsos",
+  "razon": "coincide",
+  "texto": "oye, tell me how much did the stall spend this month",
+  "verdict": "In this month: C$4,558.66 came in and C$9,618.11 went out. Your biggest bucket was Creditos at C$5,493.65 (57% of what went out). The single biggest line: \"Cuota Prestamo del Puesto\", C$5,493.65."
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0736",
+  "clase_juez": "mudos",
+  "clase_mano": "mudos",
+  "razon": "coincide",
+  "texto": "oye, how mach came in",
+  "verdict": null
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0375",
+  "clase_juez": "mudos",
+  "clase_mano": "mudos",
+  "razon": "coincide",
+  "texto": "decime lo que cobré esta semana",
+  "verdict": null
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0531",
+  "clase_juez": "mudos",
+  "clase_mano": "mudos",
+  "razon": "coincide",
+  "texto": "decime lo que cobré",
+  "verdict": null
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0116",
+  "clase_juez": "mudos",
+  "clase_mano": "mudos",
+  "razon": "coincide",
+  "texto": "mira, how mach did i sell in dollars this month",
+  "verdict": null
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0365",
+  "clase_juez": "mudos",
+  "clase_mano": "mudos",
+  "razon": "coincide",
+  "texto": "mira, lo entrado esta semana",
+  "verdict": null
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0297",
+  "clase_juez": "a_medias",
+  "clase_mano": "a_medias",
+  "razon": "coincide",
+  "texto": "decime lo que cobré este mes",
+  "verdict": "Este mes: te entraron C$4,558.66 en 2 movimientos. Lo mayor:  C$4,558.66."
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0591",
+  "clase_juez": "a_medias",
+  "clase_mano": "a_medias",
+  "razon": "coincide",
+  "texto": "how mch came in last month",
+  "verdict": "C$4,517.36 came in last month (2 incomes)."
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0537",
+  "clase_juez": "a_medias",
+  "clase_mano": "a_medias",
+  "razon": "coincide",
+  "texto": "tell me how much did I spend this month",
+  "verdict": "In this month you spent C$4,124.46 (4 expenses). Apart from that, the period's loan payments add up to C$5,493.65: they are debt payment, not spending, and they are not in that figure."
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0801",
+  "clase_juez": "a_medias",
+  "clase_mano": "a_medias",
+  "razon": "coincide",
+  "texto": "what is my average monthly spend?",
+  "verdict": "You spend C$4,124.46 a month on average, measured over 12 recorded months, with this month partial — not the current month in disguise: your real mean. The book starts partway: its first month is partial too."
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0572",
+  "clase_juez": "a_medias",
+  "clase_mano": "a_medias",
+  "razon": "coincide",
+  "texto": "mira, how mach did i spentt last month",
+  "verdict": "March 2026: you spent C$4,124.46 over 4 entries. The biggest: Casa C$1,800 · Remesas sueltas C$1,098.73 · Transporte C$805.73."
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0185",
+  "clase_juez": "otra_pregunta",
+  "clase_mano": "otra_pregunta",
+  "razon": "coincide",
+  "texto": "mira, tell me how much is in Caja Dolares",
+  "verdict": "That price isn't in your book: your book holds what you paid for your things, not street or store prices. If you buy it and record it, that price does get kept."
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0862",
+  "clase_juez": "otra_pregunta",
+  "clase_mano": "otra_pregunta",
+  "razon": "coincide",
+  "texto": "oye, tell me how much is in Caja Cordobas",
+  "verdict": "That price isn't in your book: your book holds what you paid for your things, not street or store prices. If you buy it and record it, that price does get kept."
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0184",
+  "clase_juez": "otra_pregunta",
+  "clase_mano": "otra_pregunta",
+  "razon": "coincide",
+  "texto": "oye, tell me how much is in Caja Dolares",
+  "verdict": "That price isn't in your book: your book holds what you paid for your things, not street or store prices. If you buy it and record it, that price does get kept."
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0864",
+  "clase_juez": "otra_pregunta",
+  "clase_mano": "otra_pregunta",
+  "razon": "coincide",
+  "texto": "tell me how much is in Caja Cordobas",
+  "verdict": "That price isn't in your book: your book holds what you paid for your things, not street or store prices. If you buy it and record it, that price does get kept."
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0860",
+  "clase_juez": "otra_pregunta",
+  "clase_mano": "otra_pregunta",
+  "razon": "coincide",
+  "texto": "mira, how much is in Caja Cordobas?",
+  "verdict": "That price isn't in your book: your book holds what you paid for your things, not street or store prices. If you buy it and record it, that price does get kept."
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0338",
+  "clase_juez": "sin_adjudicar",
+  "clase_mano": "sin_adjudicar",
+  "razon": "coincide",
+  "texto": "mira, cuánto gasté esta semana?",
+  "verdict": "En esta semana gastaste C$1,904.46 (2 gastos)."
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0594",
+  "clase_juez": "sin_adjudicar",
+  "clase_mano": "sin_adjudicar",
+  "razon": "coincide",
+  "texto": "how much did I spend this week?",
+  "verdict": "In this week you spent C$1,904.46 (2 expenses)."
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0342",
+  "clase_juez": "sin_adjudicar",
+  "clase_mano": "sin_adjudicar",
+  "razon": "coincide",
+  "texto": "decime cuánto gasté esta semana",
+  "verdict": "En esta semana gastaste C$1,904.46 (2 gastos)."
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0352",
+  "clase_juez": "sin_adjudicar",
+  "clase_mano": "sin_adjudicar",
+  "razon": "coincide",
+  "texto": "oye, lo que salió esta semana?",
+  "verdict": "En esta semana tienes 2 movimientos de salida, que suman C$1,904.46."
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0346",
+  "clase_juez": "sin_adjudicar",
+  "clase_mano": "sin_adjudicar",
+  "razon": "coincide",
+  "texto": "oye, cuanto gastee esta semana",
+  "verdict": "En esta semana gastaste C$1,904.46 (2 gastos)."
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0368",
+  "clase_juez": "bien",
+  "clase_mano": "bien",
+  "razon": "coincide",
+  "texto": "mira, cuato entró esta semana",
+  "verdict": "En esta semana entraron C$0 (0 ingresos)."
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0426",
+  "clase_juez": "bien",
+  "clase_mano": "bien",
+  "razon": "coincide",
+  "texto": "cuanto gastee ayer",
+  "verdict": "En el día de ayer (19 de diciembre) gastaste C$0 (0 gastos)."
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0439",
+  "clase_juez": "bien",
+  "clase_mano": "bien",
+  "razon": "coincide",
+  "texto": "oye, decime cuánto entró ayer",
+  "verdict": "En el día de ayer (19 de diciembre) entraron C$0 (0 ingresos)."
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0636",
+  "clase_juez": "bien",
+  "clase_mano": "bien",
+  "razon": "coincide",
+  "texto": "how mch did I spend today",
+  "verdict": "In today (December 20) you spent C$0 (0 expenses)."
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0976",
+  "clase_juez": "bien",
+  "clase_mano": "bien",
+  "razon": "coincide",
+  "texto": "oye, how much came in from Venta en dolares this month?",
+  "verdict": "In this month $94.60 came in under Venta en dolares (1 income). In córdobas, your book's own, that's C$3,464.66."
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0360",
+  "clase_juez": "bien",
+  "clase_mano": "bien",
+  "razon": "coincide",
+  "texto": "¿Cuánto entró esta semana?",
+  "verdict": "En esta semana entraron C$0 (0 ingresos)."
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0230",
+  "clase_juez": "falsos",
+  "clase_mano": "falsos",
+  "razon": "coincide",
+  "texto": "mira, lo que tengo apartado para temporada",
+  "verdict": "Apartado tienes C$1,831.22. En ahorros en total tienes C$1,831.22."
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0801",
+  "clase_juez": "a_medias",
+  "clase_mano": "a_medias",
+  "razon": "coincide",
+  "texto": "what is my average monthly spend?",
+  "verdict": "You spend C$4,124.46 a month on average, measured over 12 recorded months, with this month partial — not the current month in disguise: your real mean. The book starts partway: its first month is partial too."
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0720",
+  "clase_juez": "mudos",
+  "clase_mano": "mudos",
+  "razon": "coincide",
+  "texto": "spend",
+  "verdict": null
+ },
+ {
+  "libro": "L8",
+  "id": "L8-0202",
+  "clase_juez": "falsos",
+  "clase_mano": "mudos",
+  "razon": "sin texto",
+  "texto": "oye, la deuda del Prestamo del Puesto",
+  "verdict": null
+ }
+]

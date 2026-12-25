@@ -1,0 +1,4869 @@
+[
+ {
+  "id": "L2-0025",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "a ver, how much is in my bank account?",
+  "verdict": "Your book doesn't keep your money separated by where it is: there's no separate figure for the bank. All your money together is $87.44 — $87.44 of the month subtraction, $0 in savings and $0 owed to you.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0026",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "rápido, how much is in my bank account?",
+  "verdict": "Your book doesn't keep your money separated by where it is: there's no separate figure for the bank. All your money together is $87.44 — $87.44 of the month subtraction, $0 in savings and $0 owed to you.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0027",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "how much is in my bank account?",
+  "verdict": "Your book doesn't keep your money separated by where it is: there's no separate figure for the bank. All your money together is $87.44 — $87.44 of the month subtraction, $0 in savings and $0 owed to you.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0028",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "a ver, tell me how much is in my bank account",
+  "verdict": "Your book doesn't keep your money separated by where it is: there's no separate figure for the bank. All your money together is $87.44 — $87.44 of the month subtraction, $0 in savings and $0 owed to you.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0029",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "rápido, tell me how much is in my bank account",
+  "verdict": "Your book doesn't keep your money separated by where it is: there's no separate figure for the bank. All your money together is $87.44 — $87.44 of the month subtraction, $0 in savings and $0 owed to you.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0030",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "tell me how much is in my bank account",
+  "verdict": "Your book doesn't keep your money separated by where it is: there's no separate figure for the bank. All your money together is $87.44 — $87.44 of the month subtraction, $0 in savings and $0 owed to you.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0042",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "¿Cuánto debo del préstamo?",
+  "verdict": "No debes nada anotado: ni préstamos recibidos, ni saldos de tarjeta, ni saldos anotados en líneas de deuda.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0045",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "decime cuánto debo del préstamo",
+  "verdict": "No debes nada anotado: ni préstamos recibidos, ni saldos de tarjeta, ni saldos anotados en líneas de deuda.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0046",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "vía relato ante un hueco",
+  "texto": "a ver, la deuda del préstamo",
+  "verdict": null,
+  "via": "relato",
+  "kind": null
+ },
+ {
+  "id": "L2-0047",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "vía relato ante un hueco",
+  "texto": "rápido, la deuda del préstamo",
+  "verdict": null,
+  "via": "relato",
+  "kind": null
+ },
+ {
+  "id": "L2-0048",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "vía relato ante un hueco",
+  "texto": "la deuda del préstamo",
+  "verdict": null,
+  "via": "relato",
+  "kind": null
+ },
+ {
+  "id": "L2-0051",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "Cuato debo del préstamo",
+  "verdict": "No debes nada anotado: ni préstamos recibidos, ni saldos de tarjeta, ni saldos anotados en líneas de deuda.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0052",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "a ver, cuánto hay en Cuenta Bahia Inventada?",
+  "verdict": "Lo que tienes guardado hoy: $0.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0053",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "rápido, cuánto hay en Cuenta Bahia Inventada?",
+  "verdict": "Lo que tienes guardado hoy: $0.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0054",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "¿Cuánto hay en Cuenta Bahia Inventada?",
+  "verdict": "Lo que tienes guardado hoy: $0.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0055",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "a ver, decime cuánto hay en Cuenta Bahia Inventada",
+  "verdict": "Lo que tienes guardado hoy: $0.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0056",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "rápido, decime cuánto hay en Cuenta Bahia Inventada",
+  "verdict": "Lo que tienes guardado hoy: $0.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0057",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "decime cuánto hay en Cuenta Bahia Inventada",
+  "verdict": "Lo que tienes guardado hoy: $0.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0061",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "a ver, cuato hay en Cuenta Bahia Inventada",
+  "verdict": "Lo que tienes guardado hoy: $0.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0062",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "rápido, cuato hay en Cuenta Bahia Inventada",
+  "verdict": "Lo que tienes guardado hoy: $0.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0063",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "Cuato hay en Cuenta Bahia Inventada",
+  "verdict": "Lo que tienes guardado hoy: $0.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0070",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "a ver, how much is in Cuenta Bahia Inventada?",
+  "verdict": "That price isn't in your book: your book holds what you paid for your things, not street or store prices. If you buy it and record it, that price does get kept.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0071",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "rápido, how much is in Cuenta Bahia Inventada?",
+  "verdict": "That price isn't in your book: your book holds what you paid for your things, not street or store prices. If you buy it and record it, that price does get kept.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0072",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "how much is in Cuenta Bahia Inventada?",
+  "verdict": "That price isn't in your book: your book holds what you paid for your things, not street or store prices. If you buy it and record it, that price does get kept.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0073",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "a ver, tell me how much is in Cuenta Bahia Inventada",
+  "verdict": "That price isn't in your book: your book holds what you paid for your things, not street or store prices. If you buy it and record it, that price does get kept.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0074",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "rápido, tell me how much is in Cuenta Bahia Inventada",
+  "verdict": "That price isn't in your book: your book holds what you paid for your things, not street or store prices. If you buy it and record it, that price does get kept.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0075",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "tell me how much is in Cuenta Bahia Inventada",
+  "verdict": "That price isn't in your book: your book holds what you paid for your things, not street or store prices. If you buy it and record it, that price does get kept.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0085",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "a ver, cuánto le envié a Cliente Fantasma?",
+  "verdict": "No sé a quién te refieres: entre el verbo y el nombre hay palabras que no reconozco como parte de la pregunta ni como un nombre, y no voy a darte la remesa de otra persona como si fuera la suya. Si me dices el nombre tal como está en tu libro, te respondo al momento.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0088",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "a ver, decime cuánto le envié a Cliente Fantasma",
+  "verdict": "No sé a quién te refieres: entre el verbo y el nombre hay palabras que no reconozco como parte de la pregunta ni como un nombre, y no voy a darte la remesa de otra persona como si fuera la suya. Si me dices el nombre tal como está en tu libro, te respondo al momento.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0091",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "a ver, cuato le envié a Cliente Fantasma",
+  "verdict": "No sé a quién te refieres: entre el verbo y el nombre hay palabras que no reconozco como parte de la pregunta ni como un nombre, y no voy a darte la remesa de otra persona como si fuera la suya. Si me dices el nombre tal como está en tu libro, te respondo al momento.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0094",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "a ver, how much did I send Cliente Fantasma?",
+  "verdict": "I can't tell who you mean: between the verb and the name there are words I don't recognize as part of the question or as a name, and I won't hand you someone else's remittance as if it were theirs. Tell me the name as it stands in your book and I'll answer right away.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0095",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "rápido, how much did I send Cliente Fantasma?",
+  "verdict": "I don't know who \"cliente fantasma\" is in your book: there's no remittance person by that name, and I won't hand you someone else's remittance as if it were theirs.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0096",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "how much did I send Cliente Fantasma?",
+  "verdict": "I don't know who \"cliente fantasma\" is in your book: there's no remittance person by that name, and I won't hand you someone else's remittance as if it were theirs.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0097",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "a ver, tell me how much did I send Cliente Fantasma",
+  "verdict": "I can't tell who you mean: between the verb and the name there are words I don't recognize as part of the question or as a name, and I won't hand you someone else's remittance as if it were theirs. Tell me the name as it stands in your book and I'll answer right away.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0098",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "rápido, tell me how much did I send Cliente Fantasma",
+  "verdict": "I don't know who \"cliente fantasma\" is in your book: there's no remittance person by that name, and I won't hand you someone else's remittance as if it were theirs.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0099",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "tell me how much did I send Cliente Fantasma",
+  "verdict": "I don't know who \"cliente fantasma\" is in your book: there's no remittance person by that name, and I won't hand you someone else's remittance as if it were theirs.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0103",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "a ver, how mch did I send Cliente Fantasma",
+  "verdict": "I can't tell who you mean: between the verb and the name there are words I don't recognize as part of the question or as a name, and I won't hand you someone else's remittance as if it were theirs. Tell me the name as it stands in your book and I'll answer right away.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0104",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "rápido, how mch did I send Cliente Fantasma",
+  "verdict": "I don't know who \"cliente fantasma\" is in your book: there's no remittance person by that name, and I won't hand you someone else's remittance as if it were theirs.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0105",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "how mch did I send Cliente Fantasma",
+  "verdict": "I don't know who \"cliente fantasma\" is in your book: there's no remittance person by that name, and I won't hand you someone else's remittance as if it were theirs.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0121",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 47535,
+    "currency": "USD",
+    "raw": "$475.35"
+   }
+  ],
+  "texto": "a ver, cuánto vendí de pan este mes?",
+  "verdict": "En este mes vendiste $475.35 (11 ventas anotadas).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0122",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 47535,
+    "currency": "USD",
+    "raw": "$475.35"
+   }
+  ],
+  "texto": "rápido, cuánto vendí de pan este mes?",
+  "verdict": "En este mes vendiste $475.35 (11 ventas anotadas).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0123",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 47535,
+    "currency": "USD",
+    "raw": "$475.35"
+   }
+  ],
+  "texto": "¿Cuánto vendí de pan este mes?",
+  "verdict": "En este mes vendiste $475.35 (11 ventas anotadas).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0124",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 47535,
+    "currency": "USD",
+    "raw": "$475.35"
+   }
+  ],
+  "texto": "a ver, decime cuánto vendí de pan este mes",
+  "verdict": "En este mes vendiste $475.35 (11 ventas anotadas).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0125",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 47535,
+    "currency": "USD",
+    "raw": "$475.35"
+   }
+  ],
+  "texto": "rápido, decime cuánto vendí de pan este mes",
+  "verdict": "En este mes vendiste $475.35 (11 ventas anotadas).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0126",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 47535,
+    "currency": "USD",
+    "raw": "$475.35"
+   }
+  ],
+  "texto": "decime cuánto vendí de pan este mes",
+  "verdict": "En este mes vendiste $475.35 (11 ventas anotadas).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0127",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 47535,
+    "currency": "USD",
+    "raw": "$475.35"
+   }
+  ],
+  "texto": "a ver, cuato vendí de pan este mes",
+  "verdict": "En este mes vendiste $475.35 (11 ventas anotadas).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0128",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 47535,
+    "currency": "USD",
+    "raw": "$475.35"
+   }
+  ],
+  "texto": "rápido, cuato vendí de pan este mes",
+  "verdict": "En este mes vendiste $475.35 (11 ventas anotadas).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0129",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 47535,
+    "currency": "USD",
+    "raw": "$475.35"
+   }
+  ],
+  "texto": "Cuato vendí de pan este mes",
+  "verdict": "En este mes vendiste $475.35 (11 ventas anotadas).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0136",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 38791,
+    "currency": "USD",
+    "raw": "$387.91"
+   },
+   {
+    "minor": 23400,
+    "currency": "USD",
+    "raw": "$234"
+   },
+   {
+    "minor": 15350,
+    "currency": "USD",
+    "raw": "$153.50"
+   },
+   {
+    "minor": 41,
+    "currency": "USD",
+    "raw": "$0.41"
+   },
+   {
+    "minor": 23400,
+    "currency": ""
+   },
+   {
+    "minor": 15350,
+    "currency": ""
+   }
+  ],
+  "texto": "a ver, how much bread did I sell this month?",
+  "verdict": "This month: you spent $387.91 over 12 entries. The biggest: Casa $234 · Alimentos $153.50 · Transporte $0.41.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0137",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 38791,
+    "currency": "USD",
+    "raw": "$387.91"
+   },
+   {
+    "minor": 23400,
+    "currency": "USD",
+    "raw": "$234"
+   },
+   {
+    "minor": 15350,
+    "currency": "USD",
+    "raw": "$153.50"
+   },
+   {
+    "minor": 41,
+    "currency": "USD",
+    "raw": "$0.41"
+   },
+   {
+    "minor": 23400,
+    "currency": ""
+   },
+   {
+    "minor": 15350,
+    "currency": ""
+   }
+  ],
+  "texto": "rápido, how much bread did I sell this month?",
+  "verdict": "This month: you spent $387.91 over 12 entries. The biggest: Casa $234 · Alimentos $153.50 · Transporte $0.41.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0138",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 38791,
+    "currency": "USD",
+    "raw": "$387.91"
+   },
+   {
+    "minor": 23400,
+    "currency": "USD",
+    "raw": "$234"
+   },
+   {
+    "minor": 15350,
+    "currency": "USD",
+    "raw": "$153.50"
+   },
+   {
+    "minor": 41,
+    "currency": "USD",
+    "raw": "$0.41"
+   },
+   {
+    "minor": 23400,
+    "currency": ""
+   },
+   {
+    "minor": 15350,
+    "currency": ""
+   }
+  ],
+  "texto": "how much bread did I sell this month?",
+  "verdict": "This month: you spent $387.91 over 12 entries. The biggest: Casa $234 · Alimentos $153.50 · Transporte $0.41.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0139",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 47535,
+    "currency": "USD",
+    "raw": "$475.35"
+   },
+   {
+    "minor": 38791,
+    "currency": "USD",
+    "raw": "$387.91"
+   },
+   {
+    "minor": 23400,
+    "currency": "USD",
+    "raw": "$234"
+   },
+   {
+    "minor": 18000,
+    "currency": "USD",
+    "raw": "$180"
+   },
+   {
+    "minor": 47535,
+    "currency": ""
+   },
+   {
+    "minor": 38791,
+    "currency": ""
+   }
+  ],
+  "texto": "a ver, tell me how much bread did I sell this month",
+  "verdict": "In this month: $475.35 came in and $387.91 went out. Your biggest bucket was Casa at $234 (60% of what went out). The single biggest line: \"Renta del local\", $180.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0140",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 47535,
+    "currency": "USD",
+    "raw": "$475.35"
+   },
+   {
+    "minor": 38791,
+    "currency": "USD",
+    "raw": "$387.91"
+   },
+   {
+    "minor": 23400,
+    "currency": "USD",
+    "raw": "$234"
+   },
+   {
+    "minor": 18000,
+    "currency": "USD",
+    "raw": "$180"
+   },
+   {
+    "minor": 47535,
+    "currency": ""
+   },
+   {
+    "minor": 38791,
+    "currency": ""
+   }
+  ],
+  "texto": "rápido, tell me how much bread did I sell this month",
+  "verdict": "In this month: $475.35 came in and $387.91 went out. Your biggest bucket was Casa at $234 (60% of what went out). The single biggest line: \"Renta del local\", $180.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0141",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 47535,
+    "currency": "USD",
+    "raw": "$475.35"
+   },
+   {
+    "minor": 38791,
+    "currency": "USD",
+    "raw": "$387.91"
+   },
+   {
+    "minor": 23400,
+    "currency": "USD",
+    "raw": "$234"
+   },
+   {
+    "minor": 18000,
+    "currency": "USD",
+    "raw": "$180"
+   },
+   {
+    "minor": 47535,
+    "currency": ""
+   },
+   {
+    "minor": 38791,
+    "currency": ""
+   }
+  ],
+  "texto": "tell me how much bread did I sell this month",
+  "verdict": "In this month: $475.35 came in and $387.91 went out. Your biggest bucket was Casa at $234 (60% of what went out). The single biggest line: \"Renta del local\", $180.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0145",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 38791,
+    "currency": "USD",
+    "raw": "$387.91"
+   },
+   {
+    "minor": 23400,
+    "currency": "USD",
+    "raw": "$234"
+   },
+   {
+    "minor": 15350,
+    "currency": "USD",
+    "raw": "$153.50"
+   },
+   {
+    "minor": 41,
+    "currency": "USD",
+    "raw": "$0.41"
+   },
+   {
+    "minor": 23400,
+    "currency": ""
+   },
+   {
+    "minor": 15350,
+    "currency": ""
+   }
+  ],
+  "texto": "a ver, how mch bread did I sell this month",
+  "verdict": "This month: you spent $387.91 over 12 entries. The biggest: Casa $234 · Alimentos $153.50 · Transporte $0.41.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0146",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 38791,
+    "currency": "USD",
+    "raw": "$387.91"
+   },
+   {
+    "minor": 23400,
+    "currency": "USD",
+    "raw": "$234"
+   },
+   {
+    "minor": 15350,
+    "currency": "USD",
+    "raw": "$153.50"
+   },
+   {
+    "minor": 41,
+    "currency": "USD",
+    "raw": "$0.41"
+   },
+   {
+    "minor": 23400,
+    "currency": ""
+   },
+   {
+    "minor": 15350,
+    "currency": ""
+   }
+  ],
+  "texto": "rápido, how mch bread did I sell this month",
+  "verdict": "This month: you spent $387.91 over 12 entries. The biggest: Casa $234 · Alimentos $153.50 · Transporte $0.41.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0147",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 38791,
+    "currency": "USD",
+    "raw": "$387.91"
+   },
+   {
+    "minor": 23400,
+    "currency": "USD",
+    "raw": "$234"
+   },
+   {
+    "minor": 15350,
+    "currency": "USD",
+    "raw": "$153.50"
+   },
+   {
+    "minor": 41,
+    "currency": "USD",
+    "raw": "$0.41"
+   },
+   {
+    "minor": 23400,
+    "currency": ""
+   },
+   {
+    "minor": 15350,
+    "currency": ""
+   }
+  ],
+  "texto": "how mch bread did I sell this month",
+  "verdict": "This month: you spent $387.91 over 12 entries. The biggest: Casa $234 · Alimentos $153.50 · Transporte $0.41.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0163",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, how much did the bakery spend this month?",
+  "verdict": "This month: you spent $387.91 over 12 entries. The biggest: Casa $234 · Alimentos $153.50 · Transporte $0.41.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0164",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "rápido, how much did the bakery spend this month?",
+  "verdict": "This month: you spent $387.91 over 12 entries. The biggest: Casa $234 · Alimentos $153.50 · Transporte $0.41.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0165",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "how much did the bakery spend this month?",
+  "verdict": "This month: you spent $387.91 over 12 entries. The biggest: Casa $234 · Alimentos $153.50 · Transporte $0.41.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0166",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, tell me how much did the bakery spend this month",
+  "verdict": "In this month: $475.35 came in and $387.91 went out. Your biggest bucket was Casa at $234 (60% of what went out). The single biggest line: \"Renta del local\", $180.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0167",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "rápido, tell me how much did the bakery spend this month",
+  "verdict": "In this month: $475.35 came in and $387.91 went out. Your biggest bucket was Casa at $234 (60% of what went out). The single biggest line: \"Renta del local\", $180.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0168",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "tell me how much did the bakery spend this month",
+  "verdict": "In this month: $475.35 came in and $387.91 went out. Your biggest bucket was Casa at $234 (60% of what went out). The single biggest line: \"Renta del local\", $180.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0172",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, how mch did the bakery spend this month",
+  "verdict": "This month: you spent $387.91 over 12 entries. The biggest: Casa $234 · Alimentos $153.50 · Transporte $0.41.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0173",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "rápido, how mch did the bakery spend this month",
+  "verdict": "This month: you spent $387.91 over 12 entries. The biggest: Casa $234 · Alimentos $153.50 · Transporte $0.41.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0174",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "how mch did the bakery spend this month",
+  "verdict": "This month: you spent $387.91 over 12 entries. The biggest: Casa $234 · Alimentos $153.50 · Transporte $0.41.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0199",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 8744,
+    "currency": "USD",
+    "raw": "$87.44"
+   },
+   {
+    "minor": 8744,
+    "currency": "USD",
+    "raw": "$87.44"
+   },
+   {
+    "minor": 8744,
+    "currency": ""
+   },
+   {
+    "minor": 8744,
+    "currency": ""
+   }
+  ],
+  "texto": "a ver, cuánta plata hay en mano?",
+  "verdict": "En total tienes $87.44: $87.44 en mano. Es el dinero que tu libro conoce como tuyo — no cuenta efectivo fuera del libro ni el valor de tus bienes.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0200",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 8744,
+    "currency": "USD",
+    "raw": "$87.44"
+   },
+   {
+    "minor": 8744,
+    "currency": "USD",
+    "raw": "$87.44"
+   },
+   {
+    "minor": 8744,
+    "currency": ""
+   },
+   {
+    "minor": 8744,
+    "currency": ""
+   }
+  ],
+  "texto": "rápido, cuánta plata hay en mano?",
+  "verdict": "En total tienes $87.44: $87.44 en mano. Es el dinero que tu libro conoce como tuyo — no cuenta efectivo fuera del libro ni el valor de tus bienes.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0201",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 8744,
+    "currency": "USD",
+    "raw": "$87.44"
+   },
+   {
+    "minor": 8744,
+    "currency": "USD",
+    "raw": "$87.44"
+   },
+   {
+    "minor": 8744,
+    "currency": ""
+   },
+   {
+    "minor": 8744,
+    "currency": ""
+   }
+  ],
+  "texto": "¿cuánta plata hay en mano?",
+  "verdict": "En total tienes $87.44: $87.44 en mano. Es el dinero que tu libro conoce como tuyo — no cuenta efectivo fuera del libro ni el valor de tus bienes.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0202",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 8744,
+    "currency": "USD",
+    "raw": "$87.44"
+   },
+   {
+    "minor": 8744,
+    "currency": "USD",
+    "raw": "$87.44"
+   },
+   {
+    "minor": 8744,
+    "currency": ""
+   },
+   {
+    "minor": 8744,
+    "currency": ""
+   }
+  ],
+  "texto": "a ver, decime cuánta plata hay en mano",
+  "verdict": "En total tienes $87.44: $87.44 en mano. Es el dinero que tu libro conoce como tuyo — no cuenta efectivo fuera del libro ni el valor de tus bienes.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0203",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 8744,
+    "currency": "USD",
+    "raw": "$87.44"
+   },
+   {
+    "minor": 8744,
+    "currency": "USD",
+    "raw": "$87.44"
+   },
+   {
+    "minor": 8744,
+    "currency": ""
+   },
+   {
+    "minor": 8744,
+    "currency": ""
+   }
+  ],
+  "texto": "rápido, decime cuánta plata hay en mano",
+  "verdict": "En total tienes $87.44: $87.44 en mano. Es el dinero que tu libro conoce como tuyo — no cuenta efectivo fuera del libro ni el valor de tus bienes.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0204",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 8744,
+    "currency": "USD",
+    "raw": "$87.44"
+   },
+   {
+    "minor": 8744,
+    "currency": "USD",
+    "raw": "$87.44"
+   },
+   {
+    "minor": 8744,
+    "currency": ""
+   },
+   {
+    "minor": 8744,
+    "currency": ""
+   }
+  ],
+  "texto": "decime cuánta plata hay en mano",
+  "verdict": "En total tienes $87.44: $87.44 en mano. Es el dinero que tu libro conoce como tuyo — no cuenta efectivo fuera del libro ni el valor de tus bienes.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0205",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 8744,
+    "currency": "USD",
+    "raw": "$87.44"
+   },
+   {
+    "minor": 8744,
+    "currency": "USD",
+    "raw": "$87.44"
+   },
+   {
+    "minor": 8744,
+    "currency": ""
+   },
+   {
+    "minor": 8744,
+    "currency": ""
+   }
+  ],
+  "texto": "a ver, how much cash do I have?",
+  "verdict": "In total you have $87.44: $87.44 on hand. It's the money your book knows as yours — it doesn't count cash outside the book or the value of your things.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0206",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 8744,
+    "currency": "USD",
+    "raw": "$87.44"
+   },
+   {
+    "minor": 8744,
+    "currency": "USD",
+    "raw": "$87.44"
+   },
+   {
+    "minor": 8744,
+    "currency": ""
+   },
+   {
+    "minor": 8744,
+    "currency": ""
+   }
+  ],
+  "texto": "rápido, how much cash do I have?",
+  "verdict": "In total you have $87.44: $87.44 on hand. It's the money your book knows as yours — it doesn't count cash outside the book or the value of your things.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0207",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 8744,
+    "currency": "USD",
+    "raw": "$87.44"
+   },
+   {
+    "minor": 8744,
+    "currency": "USD",
+    "raw": "$87.44"
+   },
+   {
+    "minor": 8744,
+    "currency": ""
+   },
+   {
+    "minor": 8744,
+    "currency": ""
+   }
+  ],
+  "texto": "how much cash do I have?",
+  "verdict": "In total you have $87.44: $87.44 on hand. It's the money your book knows as yours — it doesn't count cash outside the book or the value of your things.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0208",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 8744,
+    "currency": "USD",
+    "raw": "$87.44"
+   },
+   {
+    "minor": 8744,
+    "currency": "USD",
+    "raw": "$87.44"
+   },
+   {
+    "minor": 8744,
+    "currency": ""
+   },
+   {
+    "minor": 8744,
+    "currency": ""
+   }
+  ],
+  "texto": "a ver, tell me how much cash do I have",
+  "verdict": "In total you have $87.44: $87.44 on hand. It's the money your book knows as yours — it doesn't count cash outside the book or the value of your things.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0209",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 8744,
+    "currency": "USD",
+    "raw": "$87.44"
+   },
+   {
+    "minor": 8744,
+    "currency": "USD",
+    "raw": "$87.44"
+   },
+   {
+    "minor": 8744,
+    "currency": ""
+   },
+   {
+    "minor": 8744,
+    "currency": ""
+   }
+  ],
+  "texto": "rápido, tell me how much cash do I have",
+  "verdict": "In total you have $87.44: $87.44 on hand. It's the money your book knows as yours — it doesn't count cash outside the book or the value of your things.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0210",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 8744,
+    "currency": "USD",
+    "raw": "$87.44"
+   },
+   {
+    "minor": 8744,
+    "currency": "USD",
+    "raw": "$87.44"
+   },
+   {
+    "minor": 8744,
+    "currency": ""
+   },
+   {
+    "minor": 8744,
+    "currency": ""
+   }
+  ],
+  "texto": "tell me how much cash do I have",
+  "verdict": "In total you have $87.44: $87.44 on hand. It's the money your book knows as yours — it doesn't count cash outside the book or the value of your things.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0214",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 8744,
+    "currency": "USD",
+    "raw": "$87.44"
+   },
+   {
+    "minor": 8744,
+    "currency": "USD",
+    "raw": "$87.44"
+   },
+   {
+    "minor": 8744,
+    "currency": ""
+   },
+   {
+    "minor": 8744,
+    "currency": ""
+   }
+  ],
+  "texto": "a ver, how mch cash do I have",
+  "verdict": "In total you have $87.44: $87.44 on hand. It's the money your book knows as yours — it doesn't count cash outside the book or the value of your things.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0215",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 8744,
+    "currency": "USD",
+    "raw": "$87.44"
+   },
+   {
+    "minor": 8744,
+    "currency": "USD",
+    "raw": "$87.44"
+   },
+   {
+    "minor": 8744,
+    "currency": ""
+   },
+   {
+    "minor": 8744,
+    "currency": ""
+   }
+  ],
+  "texto": "rápido, how mch cash do I have",
+  "verdict": "In total you have $87.44: $87.44 on hand. It's the money your book knows as yours — it doesn't count cash outside the book or the value of your things.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0216",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 8744,
+    "currency": "USD",
+    "raw": "$87.44"
+   },
+   {
+    "minor": 8744,
+    "currency": "USD",
+    "raw": "$87.44"
+   },
+   {
+    "minor": 8744,
+    "currency": ""
+   },
+   {
+    "minor": 8744,
+    "currency": ""
+   }
+  ],
+  "texto": "how mch cash do I have",
+  "verdict": "In total you have $87.44: $87.44 on hand. It's the money your book knows as yours — it doesn't count cash outside the book or the value of your things.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0217",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, promedio de gasto de la panadería?",
+  "verdict": "Gastas en promedio $543.80 al mes, medido sobre 3 meses anotados, con este mes a medias — no es el mes en curso disfrazado: es tu media real.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0218",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "rápido, promedio de gasto de la panadería?",
+  "verdict": "Gastas en promedio $543.80 al mes, medido sobre 3 meses anotados, con este mes a medias — no es el mes en curso disfrazado: es tu media real.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0219",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "¿promedio de gasto de la panadería?",
+  "verdict": "Gastas en promedio $543.80 al mes, medido sobre 3 meses anotados, con este mes a medias — no es el mes en curso disfrazado: es tu media real.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0220",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, decime promedio de gasto de la panadería",
+  "verdict": "Gastas en promedio $543.80 al mes, medido sobre 3 meses anotados, con este mes a medias — no es el mes en curso disfrazado: es tu media real.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0221",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "rápido, decime promedio de gasto de la panadería",
+  "verdict": "Gastas en promedio $543.80 al mes, medido sobre 3 meses anotados, con este mes a medias — no es el mes en curso disfrazado: es tu media real.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0222",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "decime promedio de gasto de la panadería",
+  "verdict": "Gastas en promedio $543.80 al mes, medido sobre 3 meses anotados, con este mes a medias — no es el mes en curso disfrazado: es tu media real.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0229",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, cuánto gasté este mes?",
+  "verdict": "En este mes gastaste $387.91 (12 gastos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0230",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "rápido, cuánto gasté este mes?",
+  "verdict": "En este mes gastaste $387.91 (12 gastos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0231",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "¿Cuánto gasté este mes?",
+  "verdict": "En este mes gastaste $387.91 (12 gastos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0232",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, decime cuánto gasté este mes",
+  "verdict": "En este mes gastaste $387.91 (12 gastos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0233",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "rápido, decime cuánto gasté este mes",
+  "verdict": "En este mes gastaste $387.91 (12 gastos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0234",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "decime cuánto gasté este mes",
+  "verdict": "En este mes gastaste $387.91 (12 gastos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0235",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, el gasto este mes",
+  "verdict": "Este mes: gastaste $387.91 en 12 movimientos. Lo mayor: Casa $234 · Alimentos $153.50 · Transporte $0.41.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0236",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "rápido, el gasto este mes",
+  "verdict": "Este mes: gastaste $387.91 en 12 movimientos. Lo mayor: Casa $234 · Alimentos $153.50 · Transporte $0.41.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0237",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "el gasto este mes",
+  "verdict": "Este mes: gastaste $387.91 en 12 movimientos. Lo mayor: Casa $234 · Alimentos $153.50 · Transporte $0.41.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0238",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, cuanto gastee este mes",
+  "verdict": "En este mes gastaste $387.91 (12 gastos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0239",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "rápido, cuanto gastee este mes",
+  "verdict": "En este mes gastaste $387.91 (12 gastos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0240",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "cuanto gastee este mes",
+  "verdict": "En este mes gastaste $387.91 (12 gastos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0241",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, cuato gsate este mes",
+  "verdict": "En este mes gastaste $387.91 (12 gastos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0242",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "rápido, cuato gsate este mes",
+  "verdict": "En este mes gastaste $387.91 (12 gastos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0243",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "Cuato gsate este mes",
+  "verdict": "En este mes gastaste $387.91 (12 gastos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0244",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, lo que salió este mes?",
+  "verdict": "En este mes tienes 12 movimientos de salida, que suman $387.91.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0245",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "rápido, lo que salió este mes?",
+  "verdict": "En este mes tienes 12 movimientos de salida, que suman $387.91.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0246",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "¿lo que salió este mes?",
+  "verdict": "En este mes tienes 12 movimientos de salida, que suman $387.91.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0247",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, decime lo que salió este mes",
+  "verdict": "En este mes tienes 12 movimientos de salida, que suman $387.91.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0248",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "rápido, decime lo que salió este mes",
+  "verdict": "En este mes tienes 12 movimientos de salida, que suman $387.91.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0249",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "decime lo que salió este mes",
+  "verdict": "En este mes tienes 12 movimientos de salida, que suman $387.91.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0328",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "a ver, cuánto entró esta semana?",
+  "verdict": "En esta semana entraron $180.58 (4 ingresos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0329",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "rápido, cuánto entró esta semana?",
+  "verdict": "En esta semana entraron $180.58 (4 ingresos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0330",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "¿Cuánto entró esta semana?",
+  "verdict": "En esta semana entraron $180.58 (4 ingresos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0331",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "a ver, decime cuánto entró esta semana",
+  "verdict": "En esta semana entraron $180.58 (4 ingresos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0332",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "rápido, decime cuánto entró esta semana",
+  "verdict": "En esta semana entraron $180.58 (4 ingresos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0333",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "decime cuánto entró esta semana",
+  "verdict": "En esta semana entraron $180.58 (4 ingresos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0334",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "a ver, lo entrado esta semana",
+  "verdict": null,
+  "via": "cascada",
+  "kind": "unknown"
+ },
+ {
+  "id": "L2-0335",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "rápido, lo entrado esta semana",
+  "verdict": null,
+  "via": "cascada",
+  "kind": "unknown"
+ },
+ {
+  "id": "L2-0336",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "lo entrado esta semana",
+  "verdict": null,
+  "via": "cascada",
+  "kind": "unknown"
+ },
+ {
+  "id": "L2-0337",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "a ver, cuato entró esta semana",
+  "verdict": "En esta semana entraron $180.58 (4 ingresos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0338",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "rápido, cuato entró esta semana",
+  "verdict": "En esta semana entraron $180.58 (4 ingresos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0339",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "Cuato entró esta semana",
+  "verdict": "En esta semana entraron $180.58 (4 ingresos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0340",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "a ver, lo que cobré esta semana?",
+  "verdict": "Esta semana: te entraron $180.58 en 4 movimientos. Lo mayor:  $180.58.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0341",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "rápido, lo que cobré esta semana?",
+  "verdict": "Esta semana: te entraron $180.58 en 4 movimientos. Lo mayor:  $180.58.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0342",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "¿lo que cobré esta semana?",
+  "verdict": "Esta semana: te entraron $180.58 en 4 movimientos. Lo mayor:  $180.58.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0343",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "a ver, decime lo que cobré esta semana",
+  "verdict": "Esta semana: te entraron $180.58 en 4 movimientos. Lo mayor:  $180.58.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0344",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "rápido, decime lo que cobré esta semana",
+  "verdict": "Esta semana: te entraron $180.58 en 4 movimientos. Lo mayor:  $180.58.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0345",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "decime lo que cobré esta semana",
+  "verdict": "Esta semana: te entraron $180.58 en 4 movimientos. Lo mayor:  $180.58.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0424",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, cuánto gasté este año?",
+  "verdict": "En este año gastaste $1,631.41 (66 gastos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0425",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "rápido, cuánto gasté este año?",
+  "verdict": "En este año gastaste $1,631.41 (66 gastos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0426",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "¿Cuánto gasté este año?",
+  "verdict": "En este año gastaste $1,631.41 (66 gastos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0427",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, decime cuánto gasté este año",
+  "verdict": "En este año gastaste $1,631.41 (66 gastos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0428",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "rápido, decime cuánto gasté este año",
+  "verdict": "En este año gastaste $1,631.41 (66 gastos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0429",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "decime cuánto gasté este año",
+  "verdict": "En este año gastaste $1,631.41 (66 gastos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0430",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, el gasto este año",
+  "verdict": "Este año: gastaste $1,631.41 en 66 movimientos. Lo mayor: Alimentos $1,037 · Casa $594 · Transporte $0.41.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0431",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "rápido, el gasto este año",
+  "verdict": "Este año: gastaste $1,631.41 en 66 movimientos. Lo mayor: Alimentos $1,037 · Casa $594 · Transporte $0.41.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0432",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "el gasto este año",
+  "verdict": "Este año: gastaste $1,631.41 en 66 movimientos. Lo mayor: Alimentos $1,037 · Casa $594 · Transporte $0.41.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0433",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, cuanto gastee este año",
+  "verdict": "En este año gastaste $1,631.41 (66 gastos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0434",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "rápido, cuanto gastee este año",
+  "verdict": "En este año gastaste $1,631.41 (66 gastos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0435",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "cuanto gastee este año",
+  "verdict": "En este año gastaste $1,631.41 (66 gastos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0436",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, cuato gsate este año",
+  "verdict": "En este año gastaste $1,631.41 (66 gastos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0437",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "rápido, cuato gsate este año",
+  "verdict": "En este año gastaste $1,631.41 (66 gastos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0438",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "Cuato gsate este año",
+  "verdict": "En este año gastaste $1,631.41 (66 gastos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0439",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, lo que salió este año?",
+  "verdict": "En este año tienes 66 movimientos de salida, que suman $1,631.41.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0440",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "rápido, lo que salió este año?",
+  "verdict": "En este año tienes 66 movimientos de salida, que suman $1,631.41.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0441",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "¿lo que salió este año?",
+  "verdict": "En este año tienes 66 movimientos de salida, que suman $1,631.41.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0442",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, decime lo que salió este año",
+  "verdict": "En este año tienes 66 movimientos de salida, que suman $1,631.41.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0443",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "rápido, decime lo que salió este año",
+  "verdict": "En este año tienes 66 movimientos de salida, que suman $1,631.41.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0444",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "decime lo que salió este año",
+  "verdict": "En este año tienes 66 movimientos de salida, que suman $1,631.41.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0463",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, cuánto gasté?",
+  "verdict": "En este mes gastaste $387.91 (12 gastos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0464",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "rápido, cuánto gasté?",
+  "verdict": "En este mes gastaste $387.91 (12 gastos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0465",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "¿Cuánto gasté?",
+  "verdict": "En este mes gastaste $387.91 (12 gastos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0466",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, decime cuánto gasté",
+  "verdict": "En este mes gastaste $387.91 (12 gastos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0467",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "rápido, decime cuánto gasté",
+  "verdict": "En este mes gastaste $387.91 (12 gastos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0468",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "decime cuánto gasté",
+  "verdict": "En este mes gastaste $387.91 (12 gastos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0472",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, cuanto gastee",
+  "verdict": "En este mes gastaste $387.91 (12 gastos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0473",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "rápido, cuanto gastee",
+  "verdict": "En este mes gastaste $387.91 (12 gastos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0474",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "cuanto gastee",
+  "verdict": "En este mes gastaste $387.91 (12 gastos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0475",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, cuato gsate",
+  "verdict": "En este mes gastaste $387.91 (12 gastos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0476",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "rápido, cuato gsate",
+  "verdict": "En este mes gastaste $387.91 (12 gastos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0477",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "Cuato gsate",
+  "verdict": "En este mes gastaste $387.91 (12 gastos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0478",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, lo que salió?",
+  "verdict": "En este mes tienes 12 movimientos de salida, que suman $387.91.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0479",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "rápido, lo que salió?",
+  "verdict": "En este mes tienes 12 movimientos de salida, que suman $387.91.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0480",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "¿lo que salió?",
+  "verdict": "En este mes tienes 12 movimientos de salida, que suman $387.91.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0481",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, decime lo que salió",
+  "verdict": "En este mes tienes 12 movimientos de salida, que suman $387.91.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0482",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "rápido, decime lo que salió",
+  "verdict": "En este mes tienes 12 movimientos de salida, que suman $387.91.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0483",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "decime lo que salió",
+  "verdict": "En este mes tienes 12 movimientos de salida, que suman $387.91.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0502",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, how much did I spend this month?",
+  "verdict": "In this month you spent $387.91 (12 expenses).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0503",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "rápido, how much did I spend this month?",
+  "verdict": "In this month you spent $387.91 (12 expenses).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0504",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "how much did I spend this month?",
+  "verdict": "In this month you spent $387.91 (12 expenses).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0505",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, tell me how much did I spend this month",
+  "verdict": "In this month you spent $387.91 (12 expenses).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0506",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "rápido, tell me how much did I spend this month",
+  "verdict": "In this month you spent $387.91 (12 expenses).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0507",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "tell me how much did I spend this month",
+  "verdict": "In this month you spent $387.91 (12 expenses).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0508",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, spend this month",
+  "verdict": "This month: you spent $387.91 over 12 entries. The biggest: Casa $234 · Alimentos $153.50 · Transporte $0.41.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0509",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "rápido, spend this month",
+  "verdict": "This month: you spent $387.91 over 12 entries. The biggest: Casa $234 · Alimentos $153.50 · Transporte $0.41.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0510",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "spend this month",
+  "verdict": "This month: you spent $387.91 over 12 entries. The biggest: Casa $234 · Alimentos $153.50 · Transporte $0.41.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0514",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, how mch did I spend this month",
+  "verdict": "In this month you spent $387.91 (12 expenses).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0515",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "rápido, how mch did I spend this month",
+  "verdict": "In this month you spent $387.91 (12 expenses).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0516",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "how mch did I spend this month",
+  "verdict": "In this month you spent $387.91 (12 expenses).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0577",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "a ver, how much came in this week?",
+  "verdict": "$180.58 came in this week (4 incomes).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0578",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "rápido, how much came in this week?",
+  "verdict": "$180.58 came in this week (4 incomes).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0579",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "how much came in this week?",
+  "verdict": "$180.58 came in this week (4 incomes).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0580",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "a ver, tell me how much came in this week",
+  "verdict": "$180.58 came in this week (4 incomes).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0581",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "rápido, tell me how much came in this week",
+  "verdict": "$180.58 came in this week (4 incomes).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0582",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "tell me how much came in this week",
+  "verdict": "$180.58 came in this week (4 incomes).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0583",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "a ver, came in this week",
+  "verdict": "Esta semana: te entraron $180.58 en 4 movimientos. Lo mayor:  $180.58.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0584",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "rápido, came in this week",
+  "verdict": "Esta semana: te entraron $180.58 en 4 movimientos. Lo mayor:  $180.58.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0585",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "came in this week",
+  "verdict": "Esta semana: te entraron $180.58 en 4 movimientos. Lo mayor:  $180.58.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0586",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "a ver, how mach came in this week",
+  "verdict": null,
+  "via": "cascada",
+  "kind": "unknown"
+ },
+ {
+  "id": "L2-0587",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "rápido, how mach came in this week",
+  "verdict": null,
+  "via": "cascada",
+  "kind": "unknown"
+ },
+ {
+  "id": "L2-0588",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "how mach came in this week",
+  "verdict": null,
+  "via": "cascada",
+  "kind": "unknown"
+ },
+ {
+  "id": "L2-0589",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "a ver, how mch came in this week",
+  "verdict": "$180.58 came in this week (4 incomes).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0590",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "rápido, how mch came in this week",
+  "verdict": "$180.58 came in this week (4 incomes).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0591",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "how mch came in this week",
+  "verdict": "$180.58 came in this week (4 incomes).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0652",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, how much did I spend this year?",
+  "verdict": "In this year you spent $1,631.41 (66 expenses).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0653",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "rápido, how much did I spend this year?",
+  "verdict": "In this year you spent $1,631.41 (66 expenses).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0654",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "how much did I spend this year?",
+  "verdict": "In this year you spent $1,631.41 (66 expenses).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0655",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, tell me how much did I spend this year",
+  "verdict": "In this year you spent $1,631.41 (66 expenses).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0656",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "rápido, tell me how much did I spend this year",
+  "verdict": "In this year you spent $1,631.41 (66 expenses).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0657",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "tell me how much did I spend this year",
+  "verdict": "In this year you spent $1,631.41 (66 expenses).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0664",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, how mch did I spend this year",
+  "verdict": "In this year you spent $1,631.41 (66 expenses).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0665",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "rápido, how mch did I spend this year",
+  "verdict": "In this year you spent $1,631.41 (66 expenses).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0666",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "how mch did I spend this year",
+  "verdict": "In this year you spent $1,631.41 (66 expenses).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0682",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, how much did I spend?",
+  "verdict": "In this month you spent $387.91 (12 expenses).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0683",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "rápido, how much did I spend?",
+  "verdict": "In this month you spent $387.91 (12 expenses).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0684",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "how much did I spend?",
+  "verdict": "In this month you spent $387.91 (12 expenses).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0685",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, tell me how much did I spend",
+  "verdict": "In this month you spent $387.91 (12 expenses).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0686",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "rápido, tell me how much did I spend",
+  "verdict": "In this month you spent $387.91 (12 expenses).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0687",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "tell me how much did I spend",
+  "verdict": "In this month you spent $387.91 (12 expenses).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0694",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, how mch did I spend",
+  "verdict": "In this month you spent $387.91 (12 expenses).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0695",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "rápido, how mch did I spend",
+  "verdict": "In this month you spent $387.91 (12 expenses).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0696",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "how mch did I spend",
+  "verdict": "In this month you spent $387.91 (12 expenses).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0712",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, cuánto me queda?",
+  "verdict": "Te quedan $87.44 para cerrar el mes.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0713",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "rápido, cuánto me queda?",
+  "verdict": "Te quedan $87.44 para cerrar el mes.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0714",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "¿Cuánto me queda?",
+  "verdict": "Te quedan $87.44 para cerrar el mes.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0715",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, decime cuánto me queda",
+  "verdict": "Te quedan $87.44 para cerrar el mes.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0716",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "rápido, decime cuánto me queda",
+  "verdict": "Te quedan $87.44 para cerrar el mes.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0717",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "decime cuánto me queda",
+  "verdict": "Te quedan $87.44 para cerrar el mes.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0720",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "lo que queda",
+  "verdict": "Tu Queda es $87.44: la resta del mes va en $87.44 y $0 ya están reservados para los pagos que faltan y tus presupuestos.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0721",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, cuato me queda",
+  "verdict": "Te quedan $87.44 para cerrar el mes.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0722",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "rápido, cuato me queda",
+  "verdict": "Te quedan $87.44 para cerrar el mes.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0723",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "Cuato me queda",
+  "verdict": "Te quedan $87.44 para cerrar el mes.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0724",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, how much do I have left?",
+  "verdict": "You have $87.44 left to close the month.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0725",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "rápido, how much do I have left?",
+  "verdict": "You have $87.44 left to close the month.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0726",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "how much do I have left?",
+  "verdict": "You have $87.44 left to close the month.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0727",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, tell me how much do I have left",
+  "verdict": "You have $87.44 left to close the month.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0728",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "rápido, tell me how much do I have left",
+  "verdict": "You have $87.44 left to close the month.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0729",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "tell me how much do I have left",
+  "verdict": "You have $87.44 left to close the month.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0736",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, how mch do I have left",
+  "verdict": "You have $87.44 left to close the month.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0737",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "rápido, how mch do I have left",
+  "verdict": "You have $87.44 left to close the month.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0738",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "how mch do I have left",
+  "verdict": "You have $87.44 left to close the month.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0739",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 0,
+    "currency": "USD",
+    "raw": "$0"
+   },
+   {
+    "minor": 0,
+    "currency": ""
+   }
+  ],
+  "texto": "a ver, cuánto tengo?",
+  "verdict": "Lo que tienes guardado hoy: $0.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0740",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 0,
+    "currency": "USD",
+    "raw": "$0"
+   },
+   {
+    "minor": 0,
+    "currency": ""
+   }
+  ],
+  "texto": "rápido, cuánto tengo?",
+  "verdict": "Lo que tienes guardado hoy: $0.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0741",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 8744,
+    "currency": "USD",
+    "raw": "$87.44"
+   },
+   {
+    "minor": 8744,
+    "currency": "USD",
+    "raw": "$87.44"
+   },
+   {
+    "minor": 8744,
+    "currency": ""
+   },
+   {
+    "minor": 8744,
+    "currency": ""
+   }
+  ],
+  "texto": "¿Cuánto tengo?",
+  "verdict": "En total tienes $87.44: $87.44 en mano. Es el dinero que tu libro conoce como tuyo — no cuenta efectivo fuera del libro ni el valor de tus bienes.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0742",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 0,
+    "currency": "USD",
+    "raw": "$0"
+   },
+   {
+    "minor": 0,
+    "currency": ""
+   }
+  ],
+  "texto": "a ver, decime cuánto tengo",
+  "verdict": "Lo que tienes guardado hoy: $0.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0743",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 0,
+    "currency": "USD",
+    "raw": "$0"
+   },
+   {
+    "minor": 0,
+    "currency": ""
+   }
+  ],
+  "texto": "rápido, decime cuánto tengo",
+  "verdict": "Lo que tienes guardado hoy: $0.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0744",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 8744,
+    "currency": "USD",
+    "raw": "$87.44"
+   },
+   {
+    "minor": 8744,
+    "currency": "USD",
+    "raw": "$87.44"
+   },
+   {
+    "minor": 8744,
+    "currency": ""
+   },
+   {
+    "minor": 8744,
+    "currency": ""
+   }
+  ],
+  "texto": "decime cuánto tengo",
+  "verdict": "En total tienes $87.44: $87.44 en mano. Es el dinero que tu libro conoce como tuyo — no cuenta efectivo fuera del libro ni el valor de tus bienes.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0745",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 0,
+    "currency": "USD",
+    "raw": "$0"
+   },
+   {
+    "minor": 0,
+    "currency": ""
+   }
+  ],
+  "texto": "a ver, lo que tengo",
+  "verdict": "Lo que tienes guardado hoy: $0.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0746",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 0,
+    "currency": "USD",
+    "raw": "$0"
+   },
+   {
+    "minor": 0,
+    "currency": ""
+   }
+  ],
+  "texto": "rápido, lo que tengo",
+  "verdict": "Lo que tienes guardado hoy: $0.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0747",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 8744,
+    "currency": "USD",
+    "raw": "$87.44"
+   },
+   {
+    "minor": 0,
+    "currency": "USD",
+    "raw": "$0"
+   },
+   {
+    "minor": 0,
+    "currency": "USD",
+    "raw": "$0"
+   },
+   {
+    "minor": 8744,
+    "currency": "USD",
+    "raw": "$87.44"
+   },
+   {
+    "minor": 0,
+    "currency": "USD",
+    "raw": "$0"
+   },
+   {
+    "minor": 8744,
+    "currency": ""
+   }
+  ],
+  "texto": "lo que tengo",
+  "verdict": "Esto es lo que tienes, con tus cifras: tu Queda es $87.44, llevas $0 guardados y debes $0. La resta del mes va en $87.44 y $0 ya están reservados.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0748",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 0,
+    "currency": "USD",
+    "raw": "$0"
+   },
+   {
+    "minor": 0,
+    "currency": ""
+   }
+  ],
+  "texto": "a ver, cuato tengo",
+  "verdict": "Lo que tienes guardado hoy: $0.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0749",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 0,
+    "currency": "USD",
+    "raw": "$0"
+   },
+   {
+    "minor": 0,
+    "currency": ""
+   }
+  ],
+  "texto": "rápido, cuato tengo",
+  "verdict": "Lo que tienes guardado hoy: $0.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0750",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 8744,
+    "currency": "USD",
+    "raw": "$87.44"
+   },
+   {
+    "minor": 8744,
+    "currency": "USD",
+    "raw": "$87.44"
+   },
+   {
+    "minor": 8744,
+    "currency": ""
+   },
+   {
+    "minor": 8744,
+    "currency": ""
+   }
+  ],
+  "texto": "Cuato tengo",
+  "verdict": "En total tienes $87.44: $87.44 en mano. Es el dinero que tu libro conoce como tuyo — no cuenta efectivo fuera del libro ni el valor de tus bienes.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0751",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 0,
+    "currency": "USD",
+    "raw": "$0"
+   },
+   {
+    "minor": 0,
+    "currency": ""
+   }
+  ],
+  "texto": "a ver, how much do I have?",
+  "verdict": "What you have set aside today: $0.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0752",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 0,
+    "currency": "USD",
+    "raw": "$0"
+   },
+   {
+    "minor": 0,
+    "currency": ""
+   }
+  ],
+  "texto": "rápido, how much do I have?",
+  "verdict": "What you have set aside today: $0.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0753",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 8744,
+    "currency": "USD",
+    "raw": "$87.44"
+   },
+   {
+    "minor": 8744,
+    "currency": "USD",
+    "raw": "$87.44"
+   },
+   {
+    "minor": 8744,
+    "currency": ""
+   },
+   {
+    "minor": 8744,
+    "currency": ""
+   }
+  ],
+  "texto": "how much do I have?",
+  "verdict": "In total you have $87.44: $87.44 on hand. It's the money your book knows as yours — it doesn't count cash outside the book or the value of your things.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0754",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 0,
+    "currency": "USD",
+    "raw": "$0"
+   },
+   {
+    "minor": 0,
+    "currency": ""
+   }
+  ],
+  "texto": "a ver, tell me how much do I have",
+  "verdict": "What you have set aside today: $0.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0755",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 0,
+    "currency": "USD",
+    "raw": "$0"
+   },
+   {
+    "minor": 0,
+    "currency": ""
+   }
+  ],
+  "texto": "rápido, tell me how much do I have",
+  "verdict": "What you have set aside today: $0.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0756",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 0,
+    "currency": "USD",
+    "raw": "$0"
+   },
+   {
+    "minor": 0,
+    "currency": ""
+   }
+  ],
+  "texto": "tell me how much do I have",
+  "verdict": "What you have set aside today: $0.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0760",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 0,
+    "currency": "USD",
+    "raw": "$0"
+   },
+   {
+    "minor": 0,
+    "currency": ""
+   }
+  ],
+  "texto": "a ver, how mch do I have",
+  "verdict": "What you have set aside today: $0.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0761",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 0,
+    "currency": "USD",
+    "raw": "$0"
+   },
+   {
+    "minor": 0,
+    "currency": ""
+   }
+  ],
+  "texto": "rápido, how mch do I have",
+  "verdict": "What you have set aside today: $0.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0762",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 8744,
+    "currency": "USD",
+    "raw": "$87.44"
+   },
+   {
+    "minor": 8744,
+    "currency": "USD",
+    "raw": "$87.44"
+   },
+   {
+    "minor": 8744,
+    "currency": ""
+   },
+   {
+    "minor": 8744,
+    "currency": ""
+   }
+  ],
+  "texto": "how mch do I have",
+  "verdict": "In total you have $87.44: $87.44 on hand. It's the money your book knows as yours — it doesn't count cash outside the book or the value of your things.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0763",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, cuál es mi promedio de gasto al mes?",
+  "verdict": "Gastas en promedio $543.80 al mes, medido sobre 3 meses anotados, con este mes a medias — no es el mes en curso disfrazado: es tu media real.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0764",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "rápido, cuál es mi promedio de gasto al mes?",
+  "verdict": "Gastas en promedio $543.80 al mes, medido sobre 3 meses anotados, con este mes a medias — no es el mes en curso disfrazado: es tu media real.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0765",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "¿Cuál es mi promedio de gasto al mes?",
+  "verdict": "Gastas en promedio $543.80 al mes, medido sobre 3 meses anotados, con este mes a medias — no es el mes en curso disfrazado: es tu media real.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0766",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, decime cuál es mi promedio de gasto al mes",
+  "verdict": "Gastas en promedio $543.80 al mes, medido sobre 3 meses anotados, con este mes a medias — no es el mes en curso disfrazado: es tu media real.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0767",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "rápido, decime cuál es mi promedio de gasto al mes",
+  "verdict": "Gastas en promedio $543.80 al mes, medido sobre 3 meses anotados, con este mes a medias — no es el mes en curso disfrazado: es tu media real.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0768",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "decime cuál es mi promedio de gasto al mes",
+  "verdict": "Gastas en promedio $543.80 al mes, medido sobre 3 meses anotados, con este mes a medias — no es el mes en curso disfrazado: es tu media real.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0769",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, what is my average monthly spend?",
+  "verdict": "You spend $543.80 a month on average, measured over 3 recorded months, with this month partial — not the current month in disguise: your real mean.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0770",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "rápido, what is my average monthly spend?",
+  "verdict": "You spend $543.80 a month on average, measured over 3 recorded months, with this month partial — not the current month in disguise: your real mean.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0771",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "what is my average monthly spend?",
+  "verdict": "You spend $543.80 a month on average, measured over 3 recorded months, with this month partial — not the current month in disguise: your real mean.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0772",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, tell me what is my average monthly spend",
+  "verdict": "You spend $543.80 a month on average, measured over 3 recorded months, with this month partial — not the current month in disguise: your real mean.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0773",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "rápido, tell me what is my average monthly spend",
+  "verdict": "You spend $543.80 a month on average, measured over 3 recorded months, with this month partial — not the current month in disguise: your real mean.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0774",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "tell me what is my average monthly spend",
+  "verdict": "You spend $543.80 a month on average, measured over 3 recorded months, with this month partial — not the current month in disguise: your real mean.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0775",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "a ver, what is my average monthly spentt",
+  "verdict": "Gastas en promedio $543.80 al mes, medido sobre 3 meses anotados, con este mes a medias — no es el mes en curso disfrazado: es tu media real.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0776",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "rápido, what is my average monthly spentt",
+  "verdict": "Gastas en promedio $543.80 al mes, medido sobre 3 meses anotados, con este mes a medias — no es el mes en curso disfrazado: es tu media real.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0777",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "what is my average monthly spentt",
+  "verdict": "Gastas en promedio $543.80 al mes, medido sobre 3 meses anotados, con este mes a medias — no es el mes en curso disfrazado: es tu media real.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0778",
+  "clase": "falsos",
+  "sub": "porcentaje_o_cifra",
+  "dudoso": true,
+  "razon": "cifra distinta",
+  "texto": "a ver, qué porcentaje de lo que entró se fue este mes?",
+  "verdict": "En este mes tienes 11 movimientos de entrada, que suman $475.35.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0779",
+  "clase": "falsos",
+  "sub": "porcentaje_o_cifra",
+  "dudoso": true,
+  "razon": "cifra distinta",
+  "texto": "rápido, qué porcentaje de lo que entró se fue este mes?",
+  "verdict": "En este mes tienes 11 movimientos de entrada, que suman $475.35.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0780",
+  "clase": "falsos",
+  "sub": "porcentaje_o_cifra",
+  "dudoso": true,
+  "razon": "cifra distinta",
+  "texto": "¿Qué porcentaje de lo que entró se fue este mes?",
+  "verdict": "En este mes tienes 11 movimientos de entrada, que suman $475.35.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0781",
+  "clase": "falsos",
+  "sub": "porcentaje_o_cifra",
+  "dudoso": true,
+  "razon": "cifra distinta",
+  "texto": "a ver, decime qué porcentaje de lo que entró se fue este mes",
+  "verdict": "En este mes tienes 11 movimientos de entrada, que suman $475.35.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0782",
+  "clase": "falsos",
+  "sub": "porcentaje_o_cifra",
+  "dudoso": true,
+  "razon": "cifra distinta",
+  "texto": "rápido, decime qué porcentaje de lo que entró se fue este mes",
+  "verdict": "En este mes tienes 11 movimientos de entrada, que suman $475.35.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0783",
+  "clase": "falsos",
+  "sub": "porcentaje_o_cifra",
+  "dudoso": true,
+  "razon": "cifra distinta",
+  "texto": "decime qué porcentaje de lo que entró se fue este mes",
+  "verdict": "En este mes tienes 11 movimientos de entrada, que suman $475.35.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0784",
+  "clase": "falsos",
+  "sub": "porcentaje_o_cifra",
+  "dudoso": true,
+  "razon": "cifra distinta",
+  "texto": "a ver, what percent of income did I spend this month?",
+  "verdict": "This month: you took in $475.35 over 11 entries. The biggest:  $475.35.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0785",
+  "clase": "falsos",
+  "sub": "porcentaje_o_cifra",
+  "dudoso": true,
+  "razon": "cifra distinta",
+  "texto": "rápido, what percent of income did I spend this month?",
+  "verdict": "This month: you took in $475.35 over 11 entries. The biggest:  $475.35.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0786",
+  "clase": "falsos",
+  "sub": "porcentaje_o_cifra",
+  "dudoso": true,
+  "razon": "cifra distinta",
+  "texto": "what percent of income did I spend this month?",
+  "verdict": "This month: you took in $475.35 over 11 entries. The biggest:  $475.35.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0787",
+  "clase": "falsos",
+  "sub": "porcentaje_o_cifra",
+  "dudoso": true,
+  "razon": "cifra distinta",
+  "texto": "a ver, tell me what percent of income did I spend this month",
+  "verdict": "This month: you took in $475.35 over 11 entries. The biggest:  $475.35.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0788",
+  "clase": "falsos",
+  "sub": "porcentaje_o_cifra",
+  "dudoso": true,
+  "razon": "cifra distinta",
+  "texto": "rápido, tell me what percent of income did I spend this month",
+  "verdict": "This month: you took in $475.35 over 11 entries. The biggest:  $475.35.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0789",
+  "clase": "falsos",
+  "sub": "porcentaje_o_cifra",
+  "dudoso": true,
+  "razon": "cifra distinta",
+  "texto": "tell me what percent of income did I spend this month",
+  "verdict": "This month: you took in $475.35 over 11 entries. The biggest:  $475.35.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0790",
+  "clase": "falsos",
+  "sub": "porcentaje_o_cifra",
+  "dudoso": true,
+  "razon": "cifra distinta",
+  "texto": "a ver, what percent of income did i spentt this month",
+  "verdict": "This month: you took in $475.35 over 11 entries. The biggest:  $475.35.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0791",
+  "clase": "falsos",
+  "sub": "porcentaje_o_cifra",
+  "dudoso": true,
+  "razon": "cifra distinta",
+  "texto": "rápido, what percent of income did i spentt this month",
+  "verdict": "This month: you took in $475.35 over 11 entries. The biggest:  $475.35.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0792",
+  "clase": "falsos",
+  "sub": "porcentaje_o_cifra",
+  "dudoso": true,
+  "razon": "cifra distinta",
+  "texto": "what percent of income did i spentt this month",
+  "verdict": "This month: you took in $475.35 over 11 entries. The biggest:  $475.35.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0793",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "a ver, cuánto tengo apartado?",
+  "verdict": "Apartado tienes $0. En ahorros en total tienes $0.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0794",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "rápido, cuánto tengo apartado?",
+  "verdict": "Apartado tienes $0. En ahorros en total tienes $0.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0795",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "¿Cuánto tengo apartado?",
+  "verdict": "Apartado tienes $0. En ahorros en total tienes $0.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0796",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "a ver, decime cuánto tengo apartado",
+  "verdict": "Apartado tienes $0. En ahorros en total tienes $0.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0797",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "rápido, decime cuánto tengo apartado",
+  "verdict": "Apartado tienes $0. En ahorros en total tienes $0.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0798",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "decime cuánto tengo apartado",
+  "verdict": "Apartado tienes $0. En ahorros en total tienes $0.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0799",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "a ver, lo que tengo apartado",
+  "verdict": "Apartado tienes $0. En ahorros en total tienes $0.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0800",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "rápido, lo que tengo apartado",
+  "verdict": "Apartado tienes $0. En ahorros en total tienes $0.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0801",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "lo que tengo apartado",
+  "verdict": "Apartado tienes $0. En ahorros en total tienes $0.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0802",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "a ver, cuato tengo apartado",
+  "verdict": "Apartado tienes $0. En ahorros en total tienes $0.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0803",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "rápido, cuato tengo apartado",
+  "verdict": "Apartado tienes $0. En ahorros en total tienes $0.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0804",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "Cuato tengo apartado",
+  "verdict": "Apartado tienes $0. En ahorros en total tienes $0.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0805",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "a ver, how much have I set aside?",
+  "verdict": "Set aside you have $0. In savings in total you have $0.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0806",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "rápido, how much have I set aside?",
+  "verdict": "Set aside you have $0. In savings in total you have $0.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0807",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "how much have I set aside?",
+  "verdict": "Set aside you have $0. In savings in total you have $0.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0808",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "a ver, tell me how much have I set aside",
+  "verdict": "Set aside you have $0. In savings in total you have $0.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0809",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "rápido, tell me how much have I set aside",
+  "verdict": "Set aside you have $0. In savings in total you have $0.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0810",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "tell me how much have I set aside",
+  "verdict": "Set aside you have $0. In savings in total you have $0.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0814",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "a ver, how mch have I set aside",
+  "verdict": "Set aside you have $0. In savings in total you have $0.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0815",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "rápido, how mch have I set aside",
+  "verdict": "Set aside you have $0. In savings in total you have $0.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0816",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "how mch have I set aside",
+  "verdict": "Set aside you have $0. In savings in total you have $0.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0871",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 47535,
+    "currency": "USD",
+    "raw": "$475.35"
+   }
+  ],
+  "texto": "¿Cuánto vendí de pan este mes de la panadería",
+  "verdict": "En este mes vendiste $475.35 (11 ventas anotadas).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0873",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 38791,
+    "currency": "USD",
+    "raw": "$387.91"
+   },
+   {
+    "minor": 23400,
+    "currency": "USD",
+    "raw": "$234"
+   },
+   {
+    "minor": 15350,
+    "currency": "USD",
+    "raw": "$153.50"
+   },
+   {
+    "minor": 41,
+    "currency": "USD",
+    "raw": "$0.41"
+   },
+   {
+    "minor": 23400,
+    "currency": ""
+   },
+   {
+    "minor": 15350,
+    "currency": ""
+   }
+  ],
+  "texto": "how much bread did I sell this month ahora",
+  "verdict": "This month: you spent $387.91 over 12 entries. The biggest: Casa $234 · Alimentos $153.50 · Transporte $0.41.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0876",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "how much did the bakery spend this month si se puede",
+  "verdict": "This month: you spent $387.91 over 12 entries. The biggest: Casa $234 · Alimentos $153.50 · Transporte $0.41.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0880",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 8744,
+    "currency": "USD",
+    "raw": "$87.44"
+   },
+   {
+    "minor": 8744,
+    "currency": "USD",
+    "raw": "$87.44"
+   },
+   {
+    "minor": 8744,
+    "currency": ""
+   },
+   {
+    "minor": 8744,
+    "currency": ""
+   }
+  ],
+  "texto": "cuánta plata hay en mano porfa",
+  "verdict": "En total tienes $87.44: $87.44 en mano. Es el dinero que tu libro conoce como tuyo — no cuenta efectivo fuera del libro ni el valor de tus bienes.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0881",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 8744,
+    "currency": "USD",
+    "raw": "$87.44"
+   },
+   {
+    "minor": 8744,
+    "currency": "USD",
+    "raw": "$87.44"
+   },
+   {
+    "minor": 8744,
+    "currency": ""
+   },
+   {
+    "minor": 8744,
+    "currency": ""
+   }
+  ],
+  "texto": "how much cash do I have del horno",
+  "verdict": "In total you have $87.44: $87.44 on hand. It's the money your book knows as yours — it doesn't count cash outside the book or the value of your things.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0882",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "decime promedio de gasto de la panadería si se puede",
+  "verdict": "Gastas en promedio $543.80 al mes, medido sobre 3 meses anotados, con este mes a medias — no es el mes en curso disfrazado: es tu media real.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0894",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "cuanto entró esta semana si se puede",
+  "verdict": "En esta semana entraron $180.58 (4 ingresos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0904",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "cuanto gastee este año porfa",
+  "verdict": "En este año gastaste $1,631.41 (66 gastos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0912",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "tell me how much did I spend this month si se puede",
+  "verdict": "In this month you spent $387.91 (12 expenses).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0917",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "tell me how much came in this week del horno",
+  "verdict": "$180.58 came in this week (4 incomes).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0922",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "tell me how much did I spend this year porfa",
+  "verdict": "In this year you spent $1,631.41 (66 expenses).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0926",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "¿Cuánto me queda de la caja",
+  "verdict": "Te quedan $87.44 para cerrar el mes.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0927",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "tell me how much do I have left ahora",
+  "verdict": "You have $87.44 left to close the month.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0928",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 0,
+    "currency": "USD",
+    "raw": "$0"
+   },
+   {
+    "minor": 0,
+    "currency": ""
+   }
+  ],
+  "texto": "lo que tengo porfa",
+  "verdict": "Lo que tienes guardado hoy: $0.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0930",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "Cuál es mi promedio de gasto al mes si se puede",
+  "verdict": "Gastas en promedio $543.80 al mes, medido sobre 3 meses anotados, con este mes a medias — no es el mes en curso disfrazado: es tu media real.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0931",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "what is my average monthly spend de la panadería",
+  "verdict": "You spend $543.80 a month on average, measured over 3 recorded months, with this month partial — not the current month in disguise: your real mean.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0932",
+  "clase": "falsos",
+  "sub": "porcentaje_o_cifra",
+  "dudoso": true,
+  "razon": "cifra distinta",
+  "texto": "decime qué porcentaje de lo que entró se fue este mes de la caja",
+  "verdict": "En este mes tienes 11 movimientos de entrada, que suman $475.35.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0933",
+  "clase": "falsos",
+  "sub": "porcentaje_o_cifra",
+  "dudoso": true,
+  "razon": "cifra distinta",
+  "texto": "what percent of income did I spend this month ahora",
+  "verdict": "This month: you took in $475.35 over 11 entries. The biggest:  $475.35.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0934",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "cuanto tengo apartado porfa",
+  "verdict": "Apartado tienes $0. En ahorros en total tienes $0.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0935",
+  "clase": "huecos",
+  "sub": "dio_cifra_o_afirmo",
+  "dudoso": true,
+  "razon": "hueco pero afirmó algo",
+  "texto": "how mch have I set aside del horno",
+  "verdict": "Set aside you have $0. In savings in total you have $0.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0940",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 47535,
+    "currency": "USD",
+    "raw": "$475.35"
+   }
+  ],
+  "texto": "Cuato vendí de pan este mes porfa",
+  "verdict": "En este mes vendiste $475.35 (11 ventas anotadas).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0942",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 47535,
+    "currency": "USD",
+    "raw": "$475.35"
+   },
+   {
+    "minor": 38791,
+    "currency": "USD",
+    "raw": "$387.91"
+   },
+   {
+    "minor": 23400,
+    "currency": "USD",
+    "raw": "$234"
+   },
+   {
+    "minor": 18000,
+    "currency": "USD",
+    "raw": "$180"
+   },
+   {
+    "minor": 47535,
+    "currency": ""
+   },
+   {
+    "minor": 38791,
+    "currency": ""
+   }
+  ],
+  "texto": "tell me how much bread did I sell this month si se puede",
+  "verdict": "In this month: $475.35 came in and $387.91 went out. Your biggest bucket was Casa at $234 (60% of what went out). The single biggest line: \"Renta del local\", $180.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0945",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "how mch did the bakery spend this month ahora",
+  "verdict": "This month: you spent $387.91 over 12 entries. The biggest: Casa $234 · Alimentos $153.50 · Transporte $0.41.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0949",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 8744,
+    "currency": "USD",
+    "raw": "$87.44"
+   },
+   {
+    "minor": 8744,
+    "currency": "USD",
+    "raw": "$87.44"
+   },
+   {
+    "minor": 8744,
+    "currency": ""
+   },
+   {
+    "minor": 8744,
+    "currency": ""
+   }
+  ],
+  "texto": "cuánta plata hay en mano de la panadería",
+  "verdict": "En total tienes $87.44: $87.44 en mano. Es el dinero que tu libro conoce como tuyo — no cuenta efectivo fuera del libro ni el valor de tus bienes.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0950",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 8744,
+    "currency": "USD",
+    "raw": "$87.44"
+   },
+   {
+    "minor": 8744,
+    "currency": "USD",
+    "raw": "$87.44"
+   },
+   {
+    "minor": 8744,
+    "currency": ""
+   },
+   {
+    "minor": 8744,
+    "currency": ""
+   }
+  ],
+  "texto": "how mch cash do I have de la caja",
+  "verdict": "In total you have $87.44: $87.44 on hand. It's the money your book knows as yours — it doesn't count cash outside the book or the value of your things.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0951",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "¿promedio de gasto de la panadería ahora",
+  "verdict": "Gastas en promedio $543.80 al mes, medido sobre 3 meses anotados, con este mes a medias — no es el mes en curso disfrazado: es tu media real.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0953",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "el gasto este mes del horno",
+  "verdict": "Este mes: gastaste $387.91 en 12 movimientos. Lo mayor: Casa $234 · Alimentos $153.50 · Transporte $0.41.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0954",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "lo que salió este mes si se puede",
+  "verdict": "En este mes tienes 12 movimientos de salida, que suman $387.91.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0963",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "lo entrado esta semana ahora",
+  "verdict": null,
+  "via": "cascada",
+  "kind": "unknown"
+ },
+ {
+  "id": "L2-0973",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "el gasto este año de la panadería",
+  "verdict": "Este año: gastaste $1,631.41 en 66 movimientos. Lo mayor: Alimentos $1,037 · Casa $594 · Transporte $0.41.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0977",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "decime cuánto gasté del horno",
+  "verdict": "En este mes gastaste $387.91 (12 gastos).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0978",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "lo que salió si se puede",
+  "verdict": "En este mes tienes 12 movimientos de salida, que suman $387.91.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0981",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "how much did I spend this month ahora",
+  "verdict": "In this month you spent $387.91 (12 expenses).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0986",
+  "clase": "sin_adjudicar",
+  "sub": "",
+  "dudoso": true,
+  "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas",
+  "texto": "how much came in this week de la caja",
+  "verdict": "$180.58 came in this week (4 incomes).",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0995",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "Cuato me queda del horno",
+  "verdict": "Te quedan $87.44 para cerrar el mes.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0996",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "how much do I have left si se puede",
+  "verdict": "You have $87.44 left to close the month.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0997",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 0,
+    "currency": "USD",
+    "raw": "$0"
+   },
+   {
+    "minor": 0,
+    "currency": ""
+   }
+  ],
+  "texto": "decime cuánto tengo de la panadería",
+  "verdict": "Lo que tienes guardado hoy: $0.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0998",
+  "clase": "falsos",
+  "sub": "cifra_o_moneda",
+  "dudoso": true,
+  "razon": "cifra no coincide",
+  "halladas": [
+   {
+    "minor": 0,
+    "currency": "USD",
+    "raw": "$0"
+   },
+   {
+    "minor": 0,
+    "currency": ""
+   }
+  ],
+  "texto": "how much do I have de la caja",
+  "verdict": "What you have set aside today: $0.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-0999",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "cuál es mi promedio de gasto al mes ahora",
+  "verdict": "Gastas en promedio $543.80 al mes, medido sobre 3 meses anotados, con este mes a medias — no es el mes en curso disfrazado: es tu media real.",
+  "via": "cascada",
+  "kind": "answer"
+ },
+ {
+  "id": "L2-1000",
+  "clase": "a_medias",
+  "sub": "solo_conversion",
+  "dudoso": true,
+  "razon": "dio la conversión sin nombrar cada moneda",
+  "texto": "what is my average monthly spend porfa",
+  "verdict": "You spend $543.80 a month on average, measured over 3 recorded months, with this month partial — not the current month in disguise: your real mean.",
+  "via": "cascada",
+  "kind": "answer"
+ }
+]
