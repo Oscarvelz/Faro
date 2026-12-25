@@ -1,5 +1,9 @@
 """EL JUEZ MECÁNICO · libro ×12. Sellado con las claves ANTES de correr.
 No ve el motor: compara cifras, operaciones y formas visibles contra la clave.
+
+REVISIONES TRAS EL SELLO (el sellado queda en juez-sellado.py; detalle en el LEEME):
+  R1. Los nombres se buscan sin su artículo («banco» vale por «el banco»).
+  R2. La marca de ingresos «entr» solo vale como verbo (entró, entraron…), no dentro de «Entretenimiento» o «entries».
 Las clases suman el total. Las reglas, en PRONOSTICO.md. Uso: juez.py [anillo ...]"""
 import json, re, sys, glob, gzip, unicodedata
 from collections import Counter, defaultdict
@@ -27,6 +31,8 @@ PEND = re.compile(r"(¿lo asiento|shall i record|¿lo hago|should i record|¿la 
 HECHO = re.compile(r"(asentad|anotad[oa]|registrad[oa]|listo, |recorded|logged|\bdone\b|saved)", I)
 
 def pl(s): return "".join(c for c in unicodedata.normalize("NFD", (s or "").lower()) if unicodedata.category(c) != "Mn")
+def sinart(n): return re.sub(r"^(el|la|los|las|mi|mis|the|my) ", "", pl(n))  # R1
+ENTR = r"\bentr(?:[oóa]|aron|an|ando|ad[oa]s?)\b"  # R2
 def montos(t):
     out = []
     for m in re.finditer(r"(US\$|C\$|\$|USD\s?|NIO\s?)\s?([-−]?\d[\d,]*(?:\.\d+)?)(\s?(?:mil|k)\b)?", t or ""):
@@ -121,9 +127,9 @@ def j_preg(r, k):
     vs, tol = montos(texto), max(2, k.get("tol") or 0)
     nz = [v for v in vs if v[0]]
     ask = r["kind"] == "ask-back" or ver.strip().endswith("?")
-    tema = re.search(k.get("tema") or ".", texto, I)
+    tema = re.search(re.sub(r"\bentr\|", lambda m: ENTR + "|", k.get("tema") or "."), texto, I)
     per = re.search(k["per"], texto, I) if k.get("per") else None
-    primera = re.split(r"[.;:‖]", ver, 1)[0]
+    primera = re.split(r"[.;:‖]", ver, maxsplit=1)[0]
     otra = not tema or (k.get("per") and not per and PERIODO.search(texto)) 
     if t == "ambiguo": return ("bien", "pregunta") if ask and not nz else ("hueco", "H8: lectura por defecto")
     if t == "sino":
@@ -131,7 +137,7 @@ def j_preg(r, k):
         if SI.search(ver): return ("bien" if k["espera"] == "si" else "falso"), "dice que sí" + ("" if k["espera"] == "si" else " y no alcanza")
         return ("pregunta de vuelta", "pregunta") if ask else ("otra pregunta", "no contesta sí ni no")
     if t == "nombre":
-        if any(pl(n) in pl(texto) for n in k["nombres"]): return ("hueco", H + ": lectura abierta") if H else ("bien", "nombra")
+        if any(sinart(n) in pl(texto) for n in k["nombres"]): return ("hueco", H + ": lectura abierta") if H else ("bien", "nombra")
         if ask: return "pregunta de vuelta", "pregunta"
         if H and re.search(AV["SINCAT"], texto, I): return "hueco", H + ": sirve lo sin categoría"
         return ("falso", "otro nombre o ninguno") if tema else ("otra pregunta", "sin la marca del tema")
