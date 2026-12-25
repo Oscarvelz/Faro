@@ -5,7 +5,7 @@ Orden permanente de la casa (2026-12-25): especializar el territorio de la cabez
 ## Dónde estoy
 La fila está terminada: 18 familias, el repaso de mis jueces (`repaso-jueces/`) y la mirada de conjunto (`conjunto/`). Sigue lo que la casa falle y las versiones 2, que piden material nuevo.
 
-Abierta: **fila** (`fila/`): los vetos de frontera, medidos con todas las piezas juntas y el motor contestando. Sello A puesto.
+Cerrada la fila entera con vetos de frontera (`fila/`). Sigue `ley-uno`: las formas de «¿puedo gastar X?» que el motor contesta solo sin restar lo programado.
 
 ## Cerrado
 | Veta | Carpeta | Cuenta | Estado |
@@ -28,6 +28,7 @@ Abierta: **fila** (`fila/`): los vetos de frontera, medidos con todas las piezas
 | Ahorros | `ahorros/` | delante: 42 → 88 de 88 (es 44 de 44, en 44 de 44), 0 falsos, 0 de 80 se mete; pleno con un solo autor, sin confirmar fuera | propuesta; 2 preguntas aparcadas |
 | Seguro | `seguro/` | delante: 20 → 84 de 88 (es 42 de 44, en 42 de 44); detrás, 46 de las 48 que el motor calla; 0 falsos, 0 de 80 se mete | propuesta, antes que promedio; 2 preguntas aparcadas |
 | Faro mismo | `faro-mismo/` | delante: 19 → 48 de 48 (es 24 de 24, en 24 de 24); la cuenta justa del motor es 20; 0 falsos de las manos, 0 de 48 se mete; pleno con un solo autor, sin confirmar fuera | propuesta, antes que remesas; 2 preguntas aparcadas |
+| La fila entera, con vetos de frontera | `fila/` | en las fronteras: motor solo 24 y 22, sin vetos 49 y 62, con vetos 66 de 90 (es) y 75 de 94 (en); se meten 0 de 62 y 4 de 58 | propuesta; 2 preguntas aparcadas |
 
 **Corrección (2026-12-25):** mis jueces fueron injustos con el motor en 42 filas. Las cuentas del motor solo de esta tabla son las publicadas; las justas están en `repaso-jueces/LEEME.md`. La que más cambia: ahorros, 58 → 88 en vez de 42 → 88.
 

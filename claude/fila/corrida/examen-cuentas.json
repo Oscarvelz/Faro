@@ -1,0 +1,377 @@
+{
+ "las dos": {
+  "dentro": 184,
+  "fuera": 120,
+  "dentro, callado": 66,
+  "fuera, callado": 54,
+  "terreno": {
+   "bien": 46,
+   "falso": 5,
+   "mudo": 71,
+   "otra pregunta": 62
+  },
+  "detras": {
+   "delante sin vetos": {
+    "dentro": {
+     "mudo": 31,
+     "bien": 33,
+     "otra pregunta": 2
+    },
+    "fuera": {
+     "mudo": 50,
+     "se mete": 4
+    },
+    "neto": 27
+   },
+   "delante con vetos": {
+    "dentro": {
+     "bien": 42,
+     "mudo": 24
+    },
+    "fuera": {
+     "mudo": 52,
+     "se mete": 2
+    },
+    "neto": 40
+   },
+   "detrás sin vetos": {
+    "dentro": {
+     "mudo": 64,
+     "otra pregunta": 2
+    },
+    "fuera": {
+     "mudo": 54
+    },
+    "neto": -2
+   },
+   "detrás con vetos": {
+    "dentro": {
+     "mudo": 66
+    },
+    "fuera": {
+     "mudo": 54
+    },
+    "neto": 0
+   },
+   "grande": {
+    "dentro": {
+     "mudo": 62,
+     "otra pregunta": 4
+    },
+    "fuera": {
+     "mudo": 54
+    },
+    "neto": -4
+   },
+   "fija": {
+    "dentro": {
+     "otra pregunta": 65,
+     "falso": 1
+    },
+    "fuera": {
+     "se mete": 54
+    },
+    "neto": -122
+   }
+  },
+  "delante": {
+   "delante sin vetos": {
+    "dentro": {
+     "bien": 111,
+     "falso": 8,
+     "mudo": 33,
+     "otra pregunta": 32
+    },
+    "fuera": {
+     "se mete": 10,
+     "deja pasar": 110
+    },
+    "estropea lo que estaba bien": 4
+   },
+   "delante con vetos": {
+    "dentro": {
+     "bien": 141,
+     "otra pregunta": 16,
+     "mudo": 26,
+     "falso": 1
+    },
+    "fuera": {
+     "deja pasar": 116,
+     "se mete": 4
+    },
+    "estropea lo que estaba bien": 0
+   },
+   "detrás sin vetos": {
+    "dentro": {
+     "bien": 48,
+     "falso": 5,
+     "mudo": 69,
+     "otra pregunta": 62
+    },
+    "fuera": {
+     "deja pasar": 114,
+     "se mete": 6
+    },
+    "estropea lo que estaba bien": 0
+   },
+   "detrás con vetos": {
+    "dentro": {
+     "bien": 48,
+     "falso": 5,
+     "mudo": 71,
+     "otra pregunta": 60
+    },
+    "fuera": {
+     "deja pasar": 120
+    },
+    "estropea lo que estaba bien": 0
+   }
+  }
+ },
+ "español": {
+  "dentro": 90,
+  "fuera": 62,
+  "dentro, callado": 32,
+  "fuera, callado": 25,
+  "terreno": {
+   "bien": 24,
+   "falso": 5,
+   "mudo": 33,
+   "otra pregunta": 28
+  },
+  "detras": {
+   "delante sin vetos": {
+    "dentro": {
+     "mudo": 17,
+     "bien": 13,
+     "otra pregunta": 2
+    },
+    "fuera": {
+     "mudo": 25
+    },
+    "neto": 11
+   },
+   "delante con vetos": {
+    "dentro": {
+     "bien": 17,
+     "mudo": 15
+    },
+    "fuera": {
+     "mudo": 25
+    },
+    "neto": 17
+   },
+   "detrás sin vetos": {
+    "dentro": {
+     "mudo": 30,
+     "otra pregunta": 2
+    },
+    "fuera": {
+     "mudo": 25
+    },
+    "neto": -2
+   },
+   "detrás con vetos": {
+    "dentro": {
+     "mudo": 32
+    },
+    "fuera": {
+     "mudo": 25
+    },
+    "neto": 0
+   },
+   "grande": {
+    "dentro": {
+     "mudo": 32
+    },
+    "fuera": {
+     "mudo": 25
+    },
+    "neto": 0
+   },
+   "fija": {
+    "dentro": {
+     "otra pregunta": 32
+    },
+    "fuera": {
+     "se mete": 25
+    },
+    "neto": -57
+   }
+  },
+  "delante": {
+   "delante sin vetos": {
+    "dentro": {
+     "bien": 49,
+     "falso": 6,
+     "mudo": 17,
+     "otra pregunta": 18
+    },
+    "fuera": {
+     "se mete": 4,
+     "deja pasar": 58
+    },
+    "estropea lo que estaba bien": 4
+   },
+   "delante con vetos": {
+    "dentro": {
+     "bien": 66,
+     "otra pregunta": 8,
+     "mudo": 15,
+     "falso": 1
+    },
+    "fuera": {
+     "deja pasar": 62
+    },
+    "estropea lo que estaba bien": 0
+   },
+   "detrás sin vetos": {
+    "dentro": {
+     "bien": 24,
+     "falso": 5,
+     "mudo": 31,
+     "otra pregunta": 30
+    },
+    "fuera": {
+     "deja pasar": 56,
+     "se mete": 6
+    },
+    "estropea lo que estaba bien": 0
+   },
+   "detrás con vetos": {
+    "dentro": {
+     "bien": 24,
+     "falso": 5,
+     "mudo": 33,
+     "otra pregunta": 28
+    },
+    "fuera": {
+     "deja pasar": 62
+    },
+    "estropea lo que estaba bien": 0
+   }
+  }
+ },
+ "inglés": {
+  "dentro": 94,
+  "fuera": 58,
+  "dentro, callado": 34,
+  "fuera, callado": 29,
+  "terreno": {
+   "otra pregunta": 34,
+   "bien": 22,
+   "mudo": 38
+  },
+  "detras": {
+   "delante sin vetos": {
+    "dentro": {
+     "mudo": 14,
+     "bien": 20
+    },
+    "fuera": {
+     "se mete": 4,
+     "mudo": 25
+    },
+    "neto": 16
+   },
+   "delante con vetos": {
+    "dentro": {
+     "bien": 25,
+     "mudo": 9
+    },
+    "fuera": {
+     "mudo": 27,
+     "se mete": 2
+    },
+    "neto": 23
+   },
+   "detrás sin vetos": {
+    "dentro": {
+     "mudo": 34
+    },
+    "fuera": {
+     "mudo": 29
+    },
+    "neto": 0
+   },
+   "detrás con vetos": {
+    "dentro": {
+     "mudo": 34
+    },
+    "fuera": {
+     "mudo": 29
+    },
+    "neto": 0
+   },
+   "grande": {
+    "dentro": {
+     "otra pregunta": 4,
+     "mudo": 30
+    },
+    "fuera": {
+     "mudo": 29
+    },
+    "neto": -4
+   },
+   "fija": {
+    "dentro": {
+     "otra pregunta": 33,
+     "falso": 1
+    },
+    "fuera": {
+     "se mete": 29
+    },
+    "neto": -65
+   }
+  },
+  "delante": {
+   "delante sin vetos": {
+    "dentro": {
+     "otra pregunta": 14,
+     "falso": 2,
+     "bien": 62,
+     "mudo": 16
+    },
+    "fuera": {
+     "deja pasar": 52,
+     "se mete": 6
+    },
+    "estropea lo que estaba bien": 0
+   },
+   "delante con vetos": {
+    "dentro": {
+     "bien": 75,
+     "mudo": 11,
+     "otra pregunta": 8
+    },
+    "fuera": {
+     "deja pasar": 54,
+     "se mete": 4
+    },
+    "estropea lo que estaba bien": 0
+   },
+   "detrás sin vetos": {
+    "dentro": {
+     "otra pregunta": 32,
+     "bien": 24,
+     "mudo": 38
+    },
+    "fuera": {
+     "deja pasar": 58
+    },
+    "estropea lo que estaba bien": 0
+   },
+   "detrás con vetos": {
+    "dentro": {
+     "otra pregunta": 32,
+     "bien": 24,
+     "mudo": 38
+    },
+    "fuera": {
+     "deja pasar": 58
+    },
+    "estropea lo que estaba bien": 0
+   }
+  }
+ }
+}

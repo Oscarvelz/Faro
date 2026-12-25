@@ -1,0 +1,157 @@
+{
+ "T": {
+  "español": {
+   "dentro": {
+    "motor solo": {
+     "bien": 24,
+     "falso": 5,
+     "mudo": 33,
+     "otra pregunta": 28
+    },
+    "sin vetos": {
+     "bien": 49,
+     "falso": 6,
+     "mudo": 16,
+     "otra pregunta": 19
+    },
+    "con vetos": {
+     "bien": 66,
+     "otra pregunta": 8,
+     "mudo": 15,
+     "falso": 1
+    }
+   },
+   "fuera": {
+    "motor solo": {
+     "callan": 62
+    },
+    "sin vetos": {
+     "se mete": 4,
+     "callan": 58
+    },
+    "con vetos": {
+     "callan": 62
+    }
+   }
+  },
+  "inglés": {
+   "dentro": {
+    "motor solo": {
+     "otra pregunta": 34,
+     "bien": 22,
+     "mudo": 38
+    },
+    "sin vetos": {
+     "otra pregunta": 14,
+     "falso": 2,
+     "bien": 62,
+     "mudo": 16
+    },
+    "con vetos": {
+     "bien": 75,
+     "mudo": 11,
+     "otra pregunta": 8
+    }
+   },
+   "fuera": {
+    "motor solo": {
+     "callan": 58
+    },
+    "sin vetos": {
+     "callan": 52,
+     "se mete": 6
+    },
+    "con vetos": {
+     "callan": 54,
+     "se mete": 4
+    }
+   }
+  }
+ },
+ "C": {
+  "apmed": {
+   "filas": 28,
+   "motor solo": 10,
+   "sin vetos": 6,
+   "con vetos": 28
+  },
+  "gmed": {
+   "filas": 16,
+   "motor solo": 10,
+   "sin vetos": 14,
+   "con vetos": 14
+  },
+  "- callar": {
+   "filas": 100,
+   "motor solo": 0,
+   "sin vetos": 8,
+   "con vetos": 2
+  },
+  "dejo": {
+   "filas": 16,
+   "motor solo": 4,
+   "sin vetos": 10,
+   "con vetos": 10
+  },
+  "cobra": {
+   "filas": 8,
+   "motor solo": 0,
+   "sin vetos": 6,
+   "con vetos": 6
+  },
+  "paga": {
+   "filas": 8,
+   "motor solo": 0,
+   "sin vetos": 8,
+   "con vetos": 8
+  },
+  "falta": {
+   "filas": 12,
+   "motor solo": 2,
+   "sin vetos": 12,
+   "con vetos": 12
+  },
+  "quien": {
+   "filas": 28,
+   "motor solo": 6,
+   "sin vetos": 12,
+   "con vetos": 12
+  },
+  "cuanto": {
+   "filas": 12,
+   "motor solo": 6,
+   "sin vetos": 12,
+   "con vetos": 12
+  },
+  "cabe": {
+   "filas": 24,
+   "motor solo": 0,
+   "sin vetos": 14,
+   "con vetos": 22
+  },
+  "que": {
+   "filas": 12,
+   "motor solo": 6,
+   "sin vetos": 10,
+   "con vetos": 10
+  },
+  "recib (sin remesas)": {
+   "filas": 20,
+   "motor solo": 0,
+   "sin vetos": 2,
+   "con vetos": 2
+  },
+  "parte": {
+   "filas": 16,
+   "motor solo": 2,
+   "sin vetos": 7,
+   "con vetos": 7
+  },
+  "recib": {
+   "filas": 4,
+   "motor solo": 0,
+   "sin vetos": 0,
+   "con vetos": 0
+  }
+ }
+}
