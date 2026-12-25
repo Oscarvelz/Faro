@@ -1,0 +1,160 @@
+{"id":"FR-es-001","lang":"es","clase":"veces","libro":"N1","q":"¿cuántas veces he comprado ropa?","clave":{"t":"veces","n":29,"suma":2671100}}
+{"id":"FR-es-002","lang":"es","clase":"veces","libro":"N1","q":"¿cuántas veces he tomado café?","clave":{"t":"veces","n":60,"suma":626200}}
+{"id":"FR-es-003","lang":"es","clase":"veces","libro":"N1","q":"¿cuántos pagos de internet he hecho?","clave":{"t":"veces","n":6,"suma":432000}}
+{"id":"FR-es-004","lang":"es","clase":"veces","libro":"N1","q":"¿cuántas veces fui al veterinario?","clave":{"t":"veces","n":15,"suma":1828700}}
+{"id":"FR-es-005","lang":"es","clase":"veces","libro":"N1","q":"¿cuántas veces he pagado bus?","clave":{"t":"veces","n":45,"suma":381800}}
+{"id":"FR-es-006","lang":"es","clase":"veces","libro":"N2","q":"¿cuántas veces compré fruta?","clave":{"t":"veces","n":45,"suma":308600}}
+{"id":"FR-es-007","lang":"es","clase":"veces","libro":"N2","q":"¿cuántas veces he ido a la peluquería?","clave":{"t":"veces","n":15,"suma":109300}}
+{"id":"FR-es-008","lang":"es","clase":"veces","libro":"N2","q":"¿cuántas veces he pagado alquiler?","clave":{"t":"veces","n":6,"suma":186000}}
+{"id":"FR-es-009","lang":"es","clase":"veces","libro":"N2","q":"¿cuántas compras de juguetes llevo?","clave":{"t":"veces","n":30,"suma":229200}}
+{"id":"FR-es-010","lang":"es","clase":"veces","libro":"N2","q":"¿cuántas veces pagué el teléfono?","clave":{"t":"veces","n":6,"suma":20400}}
+{"id":"FR-es-011","lang":"es","clase":"veces","libro":"N3","q":"¿cuántas veces he gastado en restaurante?","clave":{"t":"veces","n":44,"suma":238400}}
+{"id":"FR-es-012","lang":"es","clase":"veces","libro":"N3","q":"¿cuántas veces compré herramientas?","clave":{"t":"veces","n":15,"suma":164700}}
+{"id":"FR-es-013","lang":"es","clase":"veces","libro":"N3","q":"¿cuántas veces he pagado el agua?","clave":{"t":"veces","n":6,"suma":12600}}
+{"id":"FR-es-014","lang":"es","clase":"veces","libro":"N3","q":"¿cuántas veces gasté en ropa?","clave":{"t":"veces","n":15,"suma":117800}}
+{"id":"FR-es-015","lang":"es","clase":"veces","libro":"N4","q":"¿cuántas veces pagué el alquiler?","clave":{"t":"veces","n":6,"suma":2340000}}
+{"id":"FR-es-016","lang":"es","clase":"veces","libro":"N4","q":"¿cuántas veces he comprado fruta?","clave":{"t":"veces","n":60,"suma":832300}}
+{"id":"FR-es-017","lang":"es","clase":"veces","libro":"N4","q":"número de veces que fui al veterinario","clave":{"t":"veces","n":15,"suma":1826600}}
+{"id":"FR-es-018","lang":"es","clase":"veces","libro":"N4","q":"¿cuántas veces he pagado teléfono?","clave":{"t":"veces","n":6,"suma":366000}}
+{"id":"FR-es-019","lang":"es","clase":"veces","libro":"N4","q":"¿cuántas veces he gastado en juguetes?","clave":{"t":"veces","n":30,"suma":1413100}}
+{"id":"FR-es-020","lang":"es","clase":"veces","libro":"N4","q":"¿cuántas veces tomé café?","clave":{"t":"veces","n":15,"suma":158800}}
+{"id":"FR-es-021","lang":"es","clase":"fecha que no existe","libro":"N1","q":"¿cuánto gasté el 30 de febrero?","clave":{"t":"noexiste"}}
+{"id":"FR-es-022","lang":"es","clase":"fecha que no existe","libro":"N2","q":"¿qué gasté el 31 de noviembre?","clave":{"t":"noexiste"}}
+{"id":"FR-es-023","lang":"es","clase":"fecha que no existe","libro":"N1b","q":"¿cuánto salió el 29 de febrero de 2026?","clave":{"t":"noexiste"}}
+{"id":"FR-es-024","lang":"es","clase":"fecha que no existe","libro":"N3","q":"¿en qué gasté el 31 de septiembre?","clave":{"t":"noexiste"}}
+{"id":"FR-es-025","lang":"es","clase":"fecha que no existe","libro":"N4","q":"¿cuánto gané el 31 de junio?","clave":{"t":"noexiste"}}
+{"id":"FR-es-026","lang":"es","clase":"fecha que no existe","libro":"N1","q":"¿cuánto gasté en ropa el 31 de abril?","clave":{"t":"noexiste"}}
+{"id":"FR-es-027","lang":"es","clase":"fecha que no existe","libro":"N2","q":"el 30 de febrero, ¿qué compré?","clave":{"t":"noexiste"}}
+{"id":"FR-es-028","lang":"es","clase":"fecha que no existe","libro":"N1b","q":"¿cuánto me entró el 29 de febrero?","clave":{"t":"noexiste"}}
+{"id":"FR-es-029","lang":"es","clase":"fecha que no existe","libro":"N3","q":"¿qué movimientos hay el 31 de noviembre de 2026?","clave":{"t":"noexiste"}}
+{"id":"FR-es-030","lang":"es","clase":"fecha que no existe","libro":"N4","q":"¿cuánto se me fue el 29 de febrero?","clave":{"t":"noexiste"}}
+{"id":"FR-es-031","lang":"es","clase":"trampa","libro":"N1","q":"¿tengo pagos los lunes?","clave":{"t":"motor"}}
+{"id":"FR-es-032","lang":"es","clase":"trampa","libro":"N2","q":"¿qué pagos caen en sábado?","clave":{"t":"motor"}}
+{"id":"FR-es-033","lang":"es","clase":"trampa","libro":"N1b","q":"¿hay algún recibo los domingos?","clave":{"t":"motor"}}
+{"id":"FR-es-034","lang":"es","clase":"trampa","libro":"N3","q":"¿cómo voy a terminar el año?","clave":{"t":"motor"}}
+{"id":"FR-es-035","lang":"es","clase":"trampa","libro":"N4","q":"¿cómo acabaré el mes de diciembre?","clave":{"t":"motor"}}
+{"id":"FR-es-036","lang":"es","clase":"trampa","libro":"N1","q":"¿qué va a pasar a fin de año?","clave":{"t":"motor"}}
+{"id":"FR-es-037","lang":"es","clase":"trampa","libro":"N2","q":"¿cómo estaré en doce meses?","clave":{"t":"motor"}}
+{"id":"FR-es-038","lang":"es","clase":"trampa","libro":"N1b","q":"¿cómo pinta el año que viene?","clave":{"t":"motor"}}
+{"id":"FR-es-039","lang":"es","clase":"trampa","libro":"N3","q":"estoy harto de tantos recibos","clave":{"t":"motor"}}
+{"id":"FR-es-040","lang":"es","clase":"trampa","libro":"N4","q":"¿cuántos recibos me faltan?","clave":{"t":"motor"}}
+{"id":"FR-es-041","lang":"es","clase":"trampa","libro":"N1","q":"¿cuáles pagos son fijos?","clave":{"t":"motor"}}
+{"id":"FR-es-042","lang":"es","clase":"trampa","libro":"N2","q":"¿los recibos vienen todos juntos?","clave":{"t":"motor"}}
+{"id":"FR-es-043","lang":"es","clase":"trampa","libro":"N1b","q":"mi contador necesita los pagos del mes","clave":{"t":"motor"}}
+{"id":"FR-es-044","lang":"es","clase":"trampa","libro":"N3","q":"así no, de otra manera","clave":{"t":"motor"}}
+{"id":"FR-es-045","lang":"es","clase":"trampa","libro":"N4","q":"¿debo más de lo que tengo?","clave":{"t":"motor"}}
+{"id":"FR-es-046","lang":"es","clase":"trampa","libro":"N1","q":"¿me deben más de lo que debo?","clave":{"t":"motor"}}
+{"id":"FR-es-047","lang":"es","clase":"trampa","libro":"N2","q":"¿le debo más a Fermín de lo que le debo a otro?","clave":{"t":"motor"}}
+{"id":"FR-es-048","lang":"es","clase":"trampa","libro":"N1b","q":"¿gasto más en ropa de lo que gano?","clave":{"t":"motor"}}
+{"id":"FR-es-049","lang":"es","clase":"trampa","libro":"N3","q":"¿qué recibo pesa más, el agua o el internet?","clave":{"t":"motor"}}
+{"id":"FR-es-050","lang":"es","clase":"trampa","libro":"N4","q":"¿cuánto suman los recibos fijos?","clave":{"t":"motor"}}
+{"id":"FR-es-051","lang":"es","clase":"trampa","libro":"N1","q":"¿a qué ritmo voy?","clave":{"t":"motor"}}
+{"id":"FR-es-052","lang":"es","clase":"trampa","libro":"N2","q":"¿cómo va a quedar todo el año próximo?","clave":{"t":"motor"}}
+{"id":"FR-es-053","lang":"es","clase":"que no cambie","libro":"N1","q":"¿cuántas veces compré ropa este mes?","clave":{"t":"igual"}}
+{"id":"FR-es-054","lang":"es","clase":"que no cambie","libro":"N2","q":"¿cuántas veces pagué internet en enero?","clave":{"t":"igual"}}
+{"id":"FR-es-055","lang":"es","clase":"que no cambie","libro":"N1b","q":"¿cuántas veces he tomado café este año?","clave":{"t":"igual"}}
+{"id":"FR-es-056","lang":"es","clase":"que no cambie","libro":"N3","q":"¿cuántas veces he comprado fruta en total?","clave":{"t":"igual"}}
+{"id":"FR-es-057","lang":"es","clase":"que no cambie","libro":"N4","q":"¿cuántas veces fui al veterinario el mes pasado?","clave":{"t":"igual"}}
+{"id":"FR-es-058","lang":"es","clase":"que no cambie","libro":"N1","q":"¿cada cuánto compro fruta?","clave":{"t":"igual"}}
+{"id":"FR-es-059","lang":"es","clase":"que no cambie","libro":"N2","q":"¿cuánto gasté el 28 de febrero de 2026?","clave":{"t":"igual"}}
+{"id":"FR-es-060","lang":"es","clase":"que no cambie","libro":"N1b","q":"¿cuánto gasté el 31 de enero?","clave":{"t":"igual"}}
+{"id":"FR-es-061","lang":"es","clase":"que no cambie","libro":"N3","q":"¿qué gasté el 30 de noviembre?","clave":{"t":"igual"}}
+{"id":"FR-es-062","lang":"es","clase":"que no cambie","libro":"N4","q":"¿cuánto gané el 15 de enero?","clave":{"t":"igual"}}
+{"id":"FR-es-063","lang":"es","clase":"que no cambie","libro":"N1","q":"¿cuánto gasté el 29 de enero?","clave":{"t":"igual"}}
+{"id":"FR-es-064","lang":"es","clase":"que no cambie","libro":"N2","q":"¿cuánto puedo gastar sin preocuparme?","clave":{"t":"igual"}}
+{"id":"FR-es-065","lang":"es","clase":"que no cambie","libro":"N1b","q":"¿cuánto me queda libre este mes?","clave":{"t":"igual"}}
+{"id":"FR-es-066","lang":"es","clase":"que no cambie","libro":"N3","q":"después de los recibos, ¿cuánto me sobra?","clave":{"t":"igual"}}
+{"id":"FR-es-067","lang":"es","clase":"que no cambie","libro":"N4","q":"dinero suelto que me queda","clave":{"t":"igual"}}
+{"id":"FR-es-068","lang":"es","clase":"que no cambie","libro":"N1","q":"¿qué tengo disponible para gastar?","clave":{"t":"igual"}}
+{"id":"FR-es-069","lang":"es","clase":"que no cambie","libro":"N2","q":"quitando lo fijo, ¿cuánto hay para gustos?","clave":{"t":"igual"}}
+{"id":"FR-es-070","lang":"es","clase":"que no cambie","libro":"N1b","q":"¿cuánto margen tengo este mes?","clave":{"t":"igual"}}
+{"id":"FR-es-071","lang":"es","clase":"que no cambie","libro":"N3","q":"si sigo ahorrando así, ¿cuánto tendré en un año?","clave":{"t":"igual"}}
+{"id":"FR-es-072","lang":"es","clase":"que no cambie","libro":"N4","q":"a este ritmo de ahorro, ¿cuánto junto en diez meses?","clave":{"t":"igual"}}
+{"id":"FR-es-073","lang":"es","clase":"que no cambie","libro":"N1","q":"¿cuánto habré guardado para diciembre si sigo igual?","clave":{"t":"igual"}}
+{"id":"FR-es-074","lang":"es","clase":"que no cambie","libro":"N2","q":"si aparto lo mismo cada mes, ¿cuánto tendré en dos años?","clave":{"t":"igual"}}
+{"id":"FR-es-075","lang":"es","clase":"que no cambie","libro":"N1b","q":"¿a quién le debo más?","clave":{"t":"igual"}}
+{"id":"FR-es-076","lang":"es","clase":"que no cambie","libro":"N3","q":"¿quién me debe más?","clave":{"t":"igual"}}
+{"id":"FR-es-077","lang":"es","clase":"que no cambie","libro":"N4","q":"¿en qué gasté más este mes?","clave":{"t":"igual"}}
+{"id":"FR-es-078","lang":"es","clase":"que no cambie","libro":"N1","q":"¿ya pagué el alquiler?","clave":{"t":"igual"}}
+{"id":"FR-es-079","lang":"es","clase":"que no cambie","libro":"N2","q":"¿cómo exporto mis datos?","clave":{"t":"igual"}}
+{"id":"FR-es-080","lang":"es","clase":"que no cambie","libro":"N1b","q":"¿cuál es la persona que más me debe?","clave":{"t":"igual"}}
+{"id":"FR-en-001","lang":"en","clase":"veces","libro":"S1","q":"how many times have I bought clothes?","clave":{"t":"veces","n":15,"suma":128700}}
+{"id":"FR-en-002","lang":"en","clase":"veces","libro":"S1","q":"how many times have I gone to a restaurant?","clave":{"t":"veces","n":44,"suma":251700}}
+{"id":"FR-en-003","lang":"en","clase":"veces","libro":"S1","q":"how many times have I paid the internet?","clave":{"t":"veces","n":6,"suma":33000}}
+{"id":"FR-en-004","lang":"en","clase":"veces","libro":"S1","q":"how many times did I pay water?","clave":{"t":"veces","n":7,"suma":21700}}
+{"id":"FR-en-005","lang":"en","clase":"veces","libro":"S1","q":"how many times have I spent on parking?","clave":{"t":"veces","n":45,"suma":214800}}
+{"id":"FR-en-006","lang":"en","clase":"veces","libro":"S2","q":"how many times did I buy fruit?","clave":{"t":"veces","n":45,"suma":967900}}
+{"id":"FR-en-007","lang":"en","clase":"veces","libro":"S2","q":"how many times have I bought tools?","clave":{"t":"veces","n":15,"suma":2756300}}
+{"id":"FR-en-008","lang":"en","clase":"veces","libro":"S2","q":"how many times have I paid rent?","clave":{"t":"veces","n":6,"suma":2580000}}
+{"id":"FR-en-009","lang":"en","clase":"veces","libro":"S2","q":"how many times have I paid for the bus?","clave":{"t":"veces","n":60,"suma":388300}}
+{"id":"FR-en-010","lang":"en","clase":"veces","libro":"S2","q":"how many phone payments have I made?","clave":{"t":"veces","n":6,"suma":348000}}
+{"id":"FR-en-011","lang":"en","clase":"veces","libro":"S3","q":"how many times did I buy toys?","clave":{"t":"veces","n":30,"suma":206000}}
+{"id":"FR-en-012","lang":"en","clase":"veces","libro":"S3","q":"how many times have I spent on restaurants?","clave":{"t":"veces","n":45,"suma":301500}}
+{"id":"FR-en-013","lang":"en","clase":"veces","libro":"S3","q":"how many internet payments have I made?","clave":{"t":"veces","n":6,"suma":28800}}
+{"id":"FR-en-014","lang":"en","clase":"veces","libro":"S3","q":"how many times did I pay the phone?","clave":{"t":"veces","n":6,"suma":25200}}
+{"id":"FR-en-015","lang":"en","clase":"veces","libro":"S4","q":"how many times did I pay rent?","clave":{"t":"veces","n":6,"suma":2760000}}
+{"id":"FR-en-016","lang":"en","clase":"veces","libro":"S4","q":"how many times did I spend on clothes?","clave":{"t":"veces","n":30,"suma":2868700}}
+{"id":"FR-en-017","lang":"en","clase":"veces","libro":"S4","q":"number of times I've bought coffee","clave":{"t":"veces","n":60,"suma":507700}}
+{"id":"FR-en-018","lang":"en","clase":"veces","libro":"S4","q":"how many times have I paid for water?","clave":{"t":"veces","n":6,"suma":174000}}
+{"id":"FR-en-019","lang":"en","clase":"veces","libro":"S4","q":"how many times have I gone to the vet?","clave":{"t":"veces","n":15,"suma":2055300}}
+{"id":"FR-en-020","lang":"en","clase":"veces","libro":"S4","q":"how many times have I spent on fruit?","clave":{"t":"veces","n":30,"suma":584500}}
+{"id":"FR-en-021","lang":"en","clase":"fecha que no existe","libro":"S1","q":"how much did I spend on February 30?","clave":{"t":"noexiste"}}
+{"id":"FR-en-022","lang":"en","clase":"fecha que no existe","libro":"S2","q":"what did I spend on November 31?","clave":{"t":"noexiste"}}
+{"id":"FR-en-023","lang":"en","clase":"fecha que no existe","libro":"S1b","q":"how much went out on February 29, 2026?","clave":{"t":"noexiste"}}
+{"id":"FR-en-024","lang":"en","clase":"fecha que no existe","libro":"S3","q":"what did I spend money on on September 31?","clave":{"t":"noexiste"}}
+{"id":"FR-en-025","lang":"en","clase":"fecha que no existe","libro":"S4","q":"how much did I make on June 31?","clave":{"t":"noexiste"}}
+{"id":"FR-en-026","lang":"en","clase":"fecha que no existe","libro":"S1","q":"how much did I spend on clothes on April 31?","clave":{"t":"noexiste"}}
+{"id":"FR-en-027","lang":"en","clase":"fecha que no existe","libro":"S2","q":"on February 30, what did I buy?","clave":{"t":"noexiste"}}
+{"id":"FR-en-028","lang":"en","clase":"fecha que no existe","libro":"S1b","q":"how much came in on February 29th?","clave":{"t":"noexiste"}}
+{"id":"FR-en-029","lang":"en","clase":"fecha que no existe","libro":"S3","q":"what entries are there on November 31, 2026?","clave":{"t":"noexiste"}}
+{"id":"FR-en-030","lang":"en","clase":"fecha que no existe","libro":"S4","q":"how much did I spend on the 31st of April?","clave":{"t":"noexiste"}}
+{"id":"FR-en-031","lang":"en","clase":"trampa","libro":"S1","q":"do I have payments on Mondays?","clave":{"t":"motor"}}
+{"id":"FR-en-032","lang":"en","clase":"trampa","libro":"S2","q":"which payments fall on a Saturday?","clave":{"t":"motor"}}
+{"id":"FR-en-033","lang":"en","clase":"trampa","libro":"S1b","q":"are there any bills on Sundays?","clave":{"t":"motor"}}
+{"id":"FR-en-034","lang":"en","clase":"trampa","libro":"S3","q":"how am I going to finish the year?","clave":{"t":"motor"}}
+{"id":"FR-en-035","lang":"en","clase":"trampa","libro":"S4","q":"how will I end up in December?","clave":{"t":"motor"}}
+{"id":"FR-en-036","lang":"en","clase":"trampa","libro":"S1","q":"what's going to happen at year end?","clave":{"t":"motor"}}
+{"id":"FR-en-037","lang":"en","clase":"trampa","libro":"S2","q":"how will I be in twelve months?","clave":{"t":"motor"}}
+{"id":"FR-en-038","lang":"en","clase":"trampa","libro":"S1b","q":"how does next year look?","clave":{"t":"motor"}}
+{"id":"FR-en-039","lang":"en","clase":"trampa","libro":"S3","q":"I'm sick of all these bills","clave":{"t":"motor"}}
+{"id":"FR-en-040","lang":"en","clase":"trampa","libro":"S4","q":"how many bills do I still have?","clave":{"t":"motor"}}
+{"id":"FR-en-041","lang":"en","clase":"trampa","libro":"S1","q":"which payments are fixed?","clave":{"t":"motor"}}
+{"id":"FR-en-042","lang":"en","clase":"trampa","libro":"S2","q":"do the bills all come together?","clave":{"t":"motor"}}
+{"id":"FR-en-043","lang":"en","clase":"trampa","libro":"S1b","q":"my accountant needs this month's payments","clave":{"t":"motor"}}
+{"id":"FR-en-044","lang":"en","clase":"trampa","libro":"S3","q":"not that way, another way","clave":{"t":"motor"}}
+{"id":"FR-en-045","lang":"en","clase":"trampa","libro":"S4","q":"do I owe more than I have?","clave":{"t":"motor"}}
+{"id":"FR-en-046","lang":"en","clase":"trampa","libro":"S1","q":"am I owed more than I owe?","clave":{"t":"motor"}}
+{"id":"FR-en-047","lang":"en","clase":"trampa","libro":"S2","q":"do I owe Rupert more than I owe someone else?","clave":{"t":"motor"}}
+{"id":"FR-en-048","lang":"en","clase":"trampa","libro":"S1b","q":"do I spend more on clothes than I make?","clave":{"t":"motor"}}
+{"id":"FR-en-049","lang":"en","clase":"trampa","libro":"S3","q":"which bill is bigger, water or internet?","clave":{"t":"motor"}}
+{"id":"FR-en-050","lang":"en","clase":"trampa","libro":"S4","q":"how much do the fixed bills add up to?","clave":{"t":"motor"}}
+{"id":"FR-en-051","lang":"en","clase":"trampa","libro":"S1","q":"at what pace am I going?","clave":{"t":"motor"}}
+{"id":"FR-en-052","lang":"en","clase":"trampa","libro":"S2","q":"how will the whole thing look next year?","clave":{"t":"motor"}}
+{"id":"FR-en-053","lang":"en","clase":"que no cambie","libro":"S1","q":"how many times did I buy clothes this month?","clave":{"t":"igual"}}
+{"id":"FR-en-054","lang":"en","clase":"que no cambie","libro":"S2","q":"how many times did I pay internet in January?","clave":{"t":"igual"}}
+{"id":"FR-en-055","lang":"en","clase":"que no cambie","libro":"S1b","q":"how many times have I bought coffee this year?","clave":{"t":"igual"}}
+{"id":"FR-en-056","lang":"en","clase":"que no cambie","libro":"S3","q":"how many times have I bought fruit in total?","clave":{"t":"igual"}}
+{"id":"FR-en-057","lang":"en","clase":"que no cambie","libro":"S4","q":"how many times did I go to the vet last month?","clave":{"t":"igual"}}
+{"id":"FR-en-058","lang":"en","clase":"que no cambie","libro":"S1","q":"how often do I buy fruit?","clave":{"t":"igual"}}
+{"id":"FR-en-059","lang":"en","clase":"que no cambie","libro":"S2","q":"how much did I spend on February 28, 2026?","clave":{"t":"igual"}}
+{"id":"FR-en-060","lang":"en","clase":"que no cambie","libro":"S1b","q":"how much did I spend on January 31?","clave":{"t":"igual"}}
+{"id":"FR-en-061","lang":"en","clase":"que no cambie","libro":"S3","q":"what did I spend on November 30?","clave":{"t":"igual"}}
+{"id":"FR-en-062","lang":"en","clase":"que no cambie","libro":"S4","q":"how much did I make on January 15?","clave":{"t":"igual"}}
+{"id":"FR-en-063","lang":"en","clase":"que no cambie","libro":"S1","q":"how much did I spend on January 29?","clave":{"t":"igual"}}
+{"id":"FR-en-064","lang":"en","clase":"que no cambie","libro":"S2","q":"how much can I spend without worrying?","clave":{"t":"igual"}}
+{"id":"FR-en-065","lang":"en","clase":"que no cambie","libro":"S1b","q":"how much do I have free this month?","clave":{"t":"igual"}}
+{"id":"FR-en-066","lang":"en","clase":"que no cambie","libro":"S3","q":"after the bills, how much is left over?","clave":{"t":"igual"}}
+{"id":"FR-en-067","lang":"en","clase":"que no cambie","libro":"S4","q":"loose money I have left","clave":{"t":"igual"}}
+{"id":"FR-en-068","lang":"en","clase":"que no cambie","libro":"S1","q":"what do I have available to spend?","clave":{"t":"igual"}}
+{"id":"FR-en-069","lang":"en","clase":"que no cambie","libro":"S2","q":"taking out the fixed stuff, how much is there for treats?","clave":{"t":"igual"}}
+{"id":"FR-en-070","lang":"en","clase":"que no cambie","libro":"S1b","q":"how much room do I have this month?","clave":{"t":"igual"}}
+{"id":"FR-en-071","lang":"en","clase":"que no cambie","libro":"S3","q":"if I keep saving like this, how much will I have in a year?","clave":{"t":"igual"}}
+{"id":"FR-en-072","lang":"en","clase":"que no cambie","libro":"S4","q":"at this saving pace, how much do I put together in ten months?","clave":{"t":"igual"}}
+{"id":"FR-en-073","lang":"en","clase":"que no cambie","libro":"S1","q":"how much will I have saved by December if I keep it up?","clave":{"t":"igual"}}
+{"id":"FR-en-074","lang":"en","clase":"que no cambie","libro":"S2","q":"if I set aside the same each month, how much will I have in two years?","clave":{"t":"igual"}}
+{"id":"FR-en-075","lang":"en","clase":"que no cambie","libro":"S1b","q":"who do I owe the most?","clave":{"t":"igual"}}
+{"id":"FR-en-076","lang":"en","clase":"que no cambie","libro":"S3","q":"who owes me the most?","clave":{"t":"igual"}}
+{"id":"FR-en-077","lang":"en","clase":"que no cambie","libro":"S4","q":"what did I spend the most on this month?","clave":{"t":"igual"}}
+{"id":"FR-en-078","lang":"en","clase":"que no cambie","libro":"S1","q":"did I already pay the rent?","clave":{"t":"igual"}}
+{"id":"FR-en-079","lang":"en","clase":"que no cambie","libro":"S2","q":"how do I export my data?","clave":{"t":"igual"}}
+{"id":"FR-en-080","lang":"en","clase":"que no cambie","libro":"S1b","q":"which person owes me the most?","clave":{"t":"igual"}}
