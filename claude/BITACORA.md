@@ -50,6 +50,7 @@ Y de fondo, recontrastar todo contra la última versión viva. Los defectos del 
 | Las 42 de «nada» | `nada/` | 12 se mueven (acciones, archivo, recorte, sintesis, meta, deriva, disponible, ingreso, persona, calculadora, futuro, ya-pague); 30 confirmadas; 52 de 340 filas donde el motor contesta mal | cerrada; siguen los exámenes de las 12 |
 | Pasada de español | `espanol/` | tres bocas, 552 filas: motor 144, la fila 273, con `bocas` 492; pero `bocas` se mete en 356 de 1,157 frases viejas de fuera (tope 2 %) | **`bocas` no se propone**; sigue `espanol-2/` |
 | Español, segunda pasada | `espanol-2/` | examen nuevo, 276 filas: motor 58, la fila 146, con `bocas2` 222; se mete en 0 de 120 nuevas y 10 de 1,157 viejas; añade 1 falso | **no pasa mi puerta** (pedía 0 falsos); faltan dos arreglos con su examen |
+| Las 12 candidatas de `nada` | `candidatas/` | detrás de la fila: 28 → 93 de 96 (es) y 19 → 91 de 96 (en); con la grande, 34 y 30; 0 falsos; 0 de 96 de fuera y 33 de 2,343 viejas. Casi pleno de una sola mano: sospechoso | 11 propuestas; `ingreso` no pasa; 1 pregunta aparcada; pide segundo examen |
 
 **Especímenes del motor:** diez defectos con su cuenta en `especimenes-motor/`, uno de ellos dudoso.
 
@@ -69,4 +70,4 @@ Y de fondo, recontrastar todo contra la última versión viva. Los defectos del 
 **Conjunto:** 17 piezas delante en un orden propuesto, 0 de 2,071 preguntas cambiadas al llegar a su dueña; 14 cruces malos y un agujero de remesas detrás del motor, declarados en `conjunto/LEEME.md`; 3 preguntas aparcadas.
 
 ## La fila
-Remesas, factibilidad y las 18 familias de solo manos están minadas. Entran 12 nuevas desde `nada/`.
+Remesas, factibilidad y las 18 familias de solo manos están minadas. Las 12 que entraron desde `nada/` tienen examen y manos en `candidatas/`. Sigue `conjunto2/`: la fila completa sobre todos los exámenes.

@@ -1,0 +1,4 @@
+import { test } from "node:test"; import assert from "node:assert/strict"; import { readFileSync } from "node:fs"; import { vigila } from "../taller/vigila.ts"; import { MATERIAL } from "./material.ts"; import { lee } from "./manos.ts"; import { PILOTOS, libroDe } from "./examen/libros.ts";
+vigila(import.meta.url, MATERIAL.map((m) => m[1])); const Bs: any = Object.fromEntries(PILOTOS.map((l: any) => [l.lang, libroDe(l)]));
+test("las manos toman lo que dice su material y dejan pasar lo demás", () => { for (const [a, q, w] of MATERIAL) assert.equal(lee(q, a, Bs[a])?.de ?? null, w, q); });
+test("la corrida guarda las 288 filas del examen, en orden", () => { const L = (p: string) => readFileSync(new URL(p, import.meta.url), "utf8").trim().split("\n").map((l) => JSON.parse(l).id); assert.deepEqual(L("corrida/examen.jsonl"), L("examen/examen.jsonl")); });
