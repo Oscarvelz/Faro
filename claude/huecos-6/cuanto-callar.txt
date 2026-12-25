@@ -1,0 +1,8 @@
+es hasta 0 nuevas · dentro 20 de 80 · fuera cambia 1 de 60
+es hasta 1 nuevas · dentro 45 de 80 · fuera cambia 4 de 60
+es hasta 2 nuevas · dentro 64 de 80 · fuera cambia 8 de 60
+es sin tope · dentro 66 de 80 · fuera cambia 9 de 60
+en hasta 0 nuevas · dentro 23 de 80 · fuera cambia 1 de 60
+en hasta 1 nuevas · dentro 47 de 80 · fuera cambia 9 de 60
+en hasta 2 nuevas · dentro 60 de 80 · fuera cambia 11 de 60
+en sin tope · dentro 64 de 80 · fuera cambia 13 de 60
