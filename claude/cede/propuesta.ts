@@ -1,0 +1,2 @@
+/* LO QUE SE PROPONE · los vetos 1 a 5 de pieza.ts. El 6 (la pregunta de la pieza no obtiene respuesta) queda fuera: en los exámenes viejos cambió tres silencios por respuestas a otra pregunta y solo una vez acertó. Escrito después de correr. */
+import { porQue } from "./pieza.ts"; import type { Toma } from "../segundos/fila.ts"; const SEIS = "la pregunta de la pieza no obtiene respuesta"; export const propuesta = (q: string, a: "es" | "en", t: Toma, dice: (q: string) => any): Toma => { const p = porQue(q, a, t, dice); return p && p !== SEIS ? null : t; };
