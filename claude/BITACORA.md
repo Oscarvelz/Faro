@@ -91,6 +91,7 @@ Y de fondo, recontrastar todo contra la última versión viva: ~~1.3.1070~~, en 
 | **Revisar lo que rehicieron mis piezas** | `vuelta/` | conceptos que suenan a precio («rent», «alquiler»): español 43 → 46 de 48, inglés 32 → 44; 0 de fuera | **propuesta**, detrás de todas. `historia` estropeaba «how much did I pay for rent last year?», que el motor contesta bien |
 | **Nombres corrientes que confunden al motor** | `vuelta-2/` | 103 y 105 de 120; 4 de 30 nombres por idioma confunden siempre («guardería», «lotería», «suscripción», «ahorro navideño»; en inglés, «car loan») | **no pasa**; sigue `vuelta-3/`, que suma las líneas del libro |
 | **Si nada sirve, sumar las líneas del libro** | `vuelta-3/` | 96 y 96 de 96 (motor solo, 65 y 62); la suma coincide con la del motor en 183 de 184 | **no pasa** por una de fuera que cambió, a mejor: la puerta decía cero. La misma pieza va a otro examen, `vuelta-4/` |
+| **Revisar lo gastado en un concepto** | `vuelta-4/` | nombres corrientes: 90 y 89 de 96 (motor solo, 71 y 62); 0 de 96 de fuera; ningún acierto anterior perdido | **propuesta** en el sitio de `vuelta/`. Casi toda la mejora viene de «desde octubre» |
 
 **Especímenes del motor:** otros dieciséis en `especimenes-3/`, contra la 1.3.1074, muchos de conversación; con mis piezas delante quedan seis (`huecos/`). Dieciséis más en `especimenes-2/`, contra la 1.3.1070; el peor, la meta de ahorro tomada por cuota. diez defectos con su cuenta en `especimenes-motor/`, uno de ellos dudoso.
 
