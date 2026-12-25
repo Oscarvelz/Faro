@@ -1,0 +1,65 @@
+motor 1.3.1074
+cuatro-que-son-uno
+  regla: «¿me alcanza para cuatro X de P?» no es lo mismo que uno de P, ni una pregunta por los ahorros
+  falla: español 0 de 8 · inglés 0 de 8
+  
+mitad-que-es-entero
+  regla: «¿puedo gastar la mitad de 300?» no es «¿puedo gastar 300?», ni una división
+  falla: español 0 de 8 · inglés 0 de 8
+  
+rebaja-sin-veredicto
+  regla: «¿puedo comprar X de P con 25% de descuento?» pide un sí o un no
+  falla: español 0 de 8 · inglés 0 de 8
+  
+propina-sin-veredicto
+  regla: «¿puedo pagar P más 10% de propina?» pide un sí o un no
+  falla: español 0 de 8 · inglés 0 de 8
+  
+rojo-sin-la-compra
+  regla: «¿me quedo en rojo si compro…?» tiene que contar la compra
+  falla: español 0 de 8 · inglés 8 de 8
+  [S1a] will I be in the red if I buy a 9000 bed? → No: with what's scheduled you close the month at $786 and your low point is $786 — no day in negative.
+el-doble-de-eso
+  regla: tras «¿puedo gastar P?», «y el doble de eso» no es el doble de lo que queda del mes
+  falla: español 8 de 8 · inglés 8 de 8
+  [N1a] ¿puedo gastar 300? → y el doble de eso → El doble de «Cierre con el gasto» — -C$1,340 — son -C$2,680.
+mes-pasado-que-no-es
+  regla: «el mes pasado» es enero aunque se venga hablando de enero
+  falla: español 0 de 4 · inglés 0 de 4
+  
+menos-que-repite-mas
+  regla: tras «¿en qué mes gasté más?», «¿y en cuál menos?» no es el mismo mes
+  falla: español 0 de 4 · inglés 0 de 4
+  
+concepto-que-vuelve
+  regla: tras café, internet y «¿y en diciembre?», se sigue hablando de internet
+  falla: español 0 de 4 · inglés 0 de 4
+  
+ahorro-de-hoy
+  regla: «¿cuánto tenía ahorrado el mes pasado?» no es lo de hoy sin decirlo
+  falla: español 4 de 4 · inglés 0 de 4
+  [N1a] ¿cuánto tenía ahorrado el mes pasado? → En ahorros tienes C$25,958: C$6,976 de emergencia, C$6,246 de retiro, C$12,736 de meta.
+pagado-en-otro-mes
+  regla: «¿pagué X en diciembre?» no se contesta con el pago que viene
+  falla: español 0 de 8 · inglés 8 de 8
+  [S1a] did I pay the internet in December? → Not yet: "Internet" is still to pay — $55, due February 19, 2027.
+cuanto-pague-antes
+  regla: «¿cuánto pagué de X el mes pasado?» no se contesta con el pago que viene
+  falla: español 0 de 8 · inglés 0 de 8
+  
+gane-que-es-gaste
+  regla: «¿cuánto gané el mes pasado?» no es lo gastado
+  falla: español 0 de 4 · inglés 0 de 4
+  
+mil-que-se-pierde
+  regla: «240k» son 240,000
+  falla: español 0 de 8 · inglés 0 de 8
+  
+entro-que-es-salio
+  regla: «la última vez que entró dinero» no es un gasto
+  falla: español 0 de 4 · inglés 2 de 4
+  [S1a] when was the last time money came in? → This was the last entry: "Parking", $111, on February 16, 2027 (2027-02-16).
+dos-anos-y-medio
+  regla: «dos años y medio ahorrando 100 al mes» son 3,000
+  falla: español 4 de 4 · inglés 4 de 4
+  [N1a] dos años y medio ahorrando 100 al mes, ¿cuánto es? → Apartas en promedio C$1,730.53 al mes (este mes: C$7,908), medido sobre 15 meses anotados.
