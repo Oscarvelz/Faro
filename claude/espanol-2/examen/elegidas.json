@@ -1,0 +1,140 @@
+{
+ "historia-2": [
+  "H2-es-0002",
+  "H2-es-0022",
+  "H2-es-0038",
+  "H2-es-0024"
+ ],
+ "mina-factibilidad": [
+  "F-den-0037",
+  "F-den-0003",
+  "F-den-0082",
+  "F-den-0045"
+ ],
+ "mina-remesas": [
+  "R-den-0022",
+  "R-den-0026",
+  "R-den-0016",
+  "R-den-0018"
+ ],
+ "extremos": [
+  "X-es-0006",
+  "X-es-0047",
+  "X-es-0030",
+  "X-es-0060"
+ ],
+ "frecuencia": [
+  "F-es-0019",
+  "F-es-0012",
+  "F-es-0048",
+  "F-es-0061"
+ ],
+ "promedio": [
+  "P-es-0041",
+  "P-es-0067",
+  "P-es-0049",
+  "P-es-0054"
+ ],
+ "estacionalidad": [
+  "E-es-0004",
+  "E-es-0043",
+  "E-es-0001",
+  "E-es-0008"
+ ],
+ "ranking": [
+  "K-es-0043",
+  "K-es-0009",
+  "K-es-0064",
+  "K-es-0020"
+ ],
+ "contrafactual": [
+  "C-es-0015",
+  "C-es-0053",
+  "C-es-0021",
+  "C-es-0035"
+ ],
+ "calendario": [
+  "D-es-0055",
+  "D-es-0008",
+  "D-es-0040",
+  "D-es-0039"
+ ],
+ "reparto": [
+  "R-es-0029",
+  "R-es-0021",
+  "R-es-0036",
+  "R-es-0030"
+ ],
+ "agenda": [
+  "A-es-0048",
+  "A-es-0014",
+  "A-es-0057",
+  "A-es-0036"
+ ],
+ "cargo": [
+  "I-es-0009",
+  "I-es-0032",
+  "I-es-0012",
+  "I-es-0038"
+ ],
+ "hipotetico": [
+  "H-es-0014",
+  "H-es-0023",
+  "H-es-0028",
+  "H-es-0027"
+ ],
+ "simulador": [
+  "S-es-0017",
+  "S-es-0013",
+  "S-es-0005",
+  "S-es-0027"
+ ],
+ "ahorros": [
+  "A-es-0025",
+  "A-es-0042",
+  "A-es-0031",
+  "A-es-0013"
+ ],
+ "seguro": [
+  "G-es-0023",
+  "G-es-0001",
+  "G-es-0025",
+  "G-es-0004"
+ ],
+ "faro-mismo": [
+  "F-es-0016",
+  "F-es-0003",
+  "F-es-0020",
+  "F-es-0001"
+ ],
+ "rojo": [
+  "R-es-0025",
+  "R-es-0004",
+  "R-es-0010",
+  "R-es-0030"
+ ],
+ "no-pago": [
+  "N-es-0035",
+  "N-es-0025",
+  "N-es-0011",
+  "N-es-0032"
+ ],
+ "ley-uno-2": [
+  "V-es-0016",
+  "V-es-0014",
+  "V-es-0005",
+  "V-es-0052"
+ ],
+ "cruces": [
+  "X-es-0021",
+  "X-es-0001",
+  "X-es-0075",
+  "X-es-0064"
+ ],
+ "preguntas": [
+  "P-es-0048",
+  "P-es-0019",
+  "P-es-0011",
+  "P-es-0003"
+ ]
+}
