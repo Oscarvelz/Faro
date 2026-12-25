@@ -1,0 +1,5 @@
+# Sello C · 2026-12-25T19:15:20Z · la carpeta entera al entregar
+0b70208ec35c7aacd4828ba0f3fa227053f67dfbe581be20018cc91611dfaf94  ./LEEME.md
+8e50df4eb8e7b264fdbbf7b3172bfcfd59c31e9687912705c6b4ea95d5799246  ./ley-ocho-2.test.ts
+9cf532f6e27584b47d28f371f20e239ba233c1568b0415327fb555ee80e2e1e8  ./ley-ocho-2.ts
+6720c57ea81bfd2331e141d819caf6eb565451a72996b8c779ab35a4d224d42d  ./salida-1.3.1073.txt

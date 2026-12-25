@@ -1,0 +1,49 @@
+motor 1.3.1073
+cumple / falla / otra, de 4 libros por idioma (menos si la cuota no cambia la cifra)
+
+PRÉSTAMO EN FIJOS
+la categoría mayor: español 0 / 0 / 0 · inglés 0 / 0 / 0 · con todo junto cumplen 0 y 0
+mes pasado: español 4 / 0 / 0 · inglés 4 / 0 / 0 · con todo junto cumplen 4 y 4
+este mes: español 4 / 0 / 0 · inglés 4 / 0 / 0 · con todo junto cumplen 4 y 4
+un año: español 4 / 0 / 0 · inglés 4 / 0 / 0 · con todo junto cumplen 4 y 4
+últimos tres meses: español 4 / 0 / 0 · inglés 4 / 0 / 0 · con todo junto cumplen 4 y 4
+semana pasada: español 4 / 0 / 0 · inglés 4 / 0 / 0 · con todo junto cumplen 4 y 4
+un día: español 3 / 1 / 0 · inglés 3 / 1 / 0 · con todo junto cumplen 3 y 3
+   [N3a] ¿cuánto gasté el 10 de febrero? → El 10 de febrero de 2027 salieron $50: Préstamo · Gumersindo $50.  (sin la cuota: 0)
+entre dos fechas: español 0 / 4 / 0 · inglés 0 / 0 / 4 · con todo junto cumplen 0 y 0
+   [N1a] ¿cuánto gasté entre el 5 y el 12 de febrero? → Del 5 al 12 de 2027-02 gastaste C$4,343, en 9 anotaciones con fecha en esa ventana.  (sin la cuota: 4161)
+promedio al mes: español 4 / 0 / 0 · inglés 4 / 0 / 0 · con todo junto cumplen 4 y 4
+promedio al día: español 4 / 0 / 0 · inglés 4 / 0 / 0 · con todo junto cumplen 4 y 4
+mes a mes: español 0 / 0 / 4 · inglés 0 / 0 / 4 · con todo junto cumplen 0 y 0
+la categoría: español 0 / 4 / 0 · inglés 0 / 4 / 0 · con todo junto cumplen 0 y 0
+   [N1a] ¿cuánto gasté en créditos en enero? → En enero de 2027 gastaste C$182 en Créditos (1 gasto).  (sin la cuota: 0)
+el rubro: español 0 / 0 / 0 · inglés 0 / 0 / 0 · con todo junto cumplen 0 y 0
+qué parte: español 0 / 4 / 0 · inglés 0 / 4 / 0 · con todo junto cumplen 0 y 0
+   [N1a] ¿cuánto de lo que gasté en enero fue en créditos? → En enero de 2027 tienes 1 movimiento de salida en Créditos, que suman C$182.  (sin la cuota: 0)
+mes más caro: español 0 / 4 / 0 · inglés 0 / 4 / 0 · con todo junto cumplen 0 y 0
+   [N1a] ¿cuál fue mi mes más caro? → Tu mes más fuerte es diciembre 2026: C$13,290. Tu media por mes anotado es C$6,971 — ese mes gastaste C$6,319 por encima.  (sin la cuota: 13108)
+mes más barato: español 0 / 0 / 0 · inglés 0 / 0 / 0 · con todo junto cumplen 0 y 0
+ritmo: español 4 / 0 / 0 · inglés 4 / 0 / 0 · con todo junto cumplen 4 y 4
+
+PRÉSTAMO EN VARIABLES
+la categoría mayor: español 3 / 0 / 0 · inglés 0 / 4 / 0 · con todo junto cumplen 3 y 0
+   [S1a] what category did I spend the most on in January? → In January 2027, the category that takes the most is Home: $812. Next is Entertainment with $314.  (sin la cuota: 776)
+mes pasado: español 4 / 0 / 0 · inglés 4 / 0 / 0 · con todo junto cumplen 4 y 4
+este mes: español 4 / 0 / 0 · inglés 4 / 0 / 0 · con todo junto cumplen 4 y 4
+un año: español 4 / 0 / 0 · inglés 4 / 0 / 0 · con todo junto cumplen 4 y 4
+últimos tres meses: español 4 / 0 / 0 · inglés 4 / 0 / 0 · con todo junto cumplen 4 y 4
+semana pasada: español 4 / 0 / 0 · inglés 4 / 0 / 0 · con todo junto cumplen 4 y 4
+un día: español 3 / 1 / 0 · inglés 3 / 1 / 0 · con todo junto cumplen 3 y 3
+   [N3a] ¿cuánto gasté el 10 de febrero? → El 10 de febrero de 2027 salieron $50: Préstamo · Gumersindo $50.  (sin la cuota: 0)
+entre dos fechas: español 0 / 4 / 0 · inglés 0 / 0 / 4 · con todo junto cumplen 0 y 0
+   [N1a] ¿cuánto gasté entre el 5 y el 12 de febrero? → Del 5 al 12 de 2027-02 gastaste C$4,343, en 9 anotaciones con fecha en esa ventana.  (sin la cuota: 4161)
+promedio al mes: español 4 / 0 / 0 · inglés 4 / 0 / 0 · con todo junto cumplen 4 y 4
+promedio al día: español 4 / 0 / 0 · inglés 4 / 0 / 0 · con todo junto cumplen 4 y 4
+mes a mes: español 0 / 0 / 4 · inglés 0 / 0 / 4 · con todo junto cumplen 0 y 0
+la categoría: español 4 / 0 / 0 · inglés 4 / 0 / 0 · con todo junto cumplen 4 y 4
+el rubro: español 0 / 0 / 0 · inglés 0 / 0 / 0 · con todo junto cumplen 0 y 0
+qué parte: español 4 / 0 / 0 · inglés 4 / 0 / 0 · con todo junto cumplen 4 y 4
+mes más caro: español 0 / 4 / 0 · inglés 0 / 4 / 0 · con todo junto cumplen 0 y 0
+   [N1a] ¿cuál fue mi mes más caro? → Tu mes más fuerte es diciembre 2026: C$13,290. Tu media por mes anotado es C$6,971 — ese mes gastaste C$6,319 por encima.  (sin la cuota: 13108)
+mes más barato: español 0 / 0 / 0 · inglés 0 / 0 / 0 · con todo junto cumplen 0 y 0
+ritmo: español 4 / 0 / 0 · inglés 4 / 0 / 0 · con todo junto cumplen 4 y 4
