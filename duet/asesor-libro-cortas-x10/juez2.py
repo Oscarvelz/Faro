@@ -2,6 +2,11 @@
 Una clase por turno; las clases suman el total. El juez no ve el motor: compara cifras,
 operaciones y formas visibles contra la clave.
 
+REVISIÓN TRAS CORRER (declarada en el LEEME; el juez sellado queda en juez2-sellado.py):
+  1. NO lee también el «No:» con que abre el veredicto (el sellado lo dejaba pasar).
+  2. La marca de Q08 lee «debe» en singular («Nadie te debe…»).
+  3. Q26 tiene marca propia (entrada de dinero o «anotado como»): «gastaste C$0 en Clases» es otra pregunta.
+
 Clases:
   falso              cifra u operación que no es la de la clave; ausencia servida donde hay dato;
                      cifra donde la clave es ausencia o cero; sí/no al revés; una pregunta tomada
@@ -27,16 +32,16 @@ from pathlib import Path
 AQUI = Path(__file__).parent
 NEG = re.compile(r"(no tienes|no tengo|no hay|no has|no debes|nadie|nada|ning[uú]n|ninguna|todav[ií]a no|a[uú]n no|sin (?:gastos|deudas|ahorro|movimientos)|no anot|no veo|no encuentro|no registr|no llega|no guarda|empieza|nothing|no one|you don't|you haven't|none|not yet|no debts|haven't|no mandaste|no vendiste)", re.I)
 SI = re.compile(r"(\bs[ií]\b|te alcanza|s[ií] alcanza|you can|\byes\b|los tienes|caben?\b)", re.I)
-NO = re.compile(r"(no te alcanza|no alcanza|no puedes|no te da|no cabe|not enough|you can't|can't afford|te faltar[ií]an|te falta\b|quedar[ií]as en (?:rojo|negativo)|no los tienes|no conviene)", re.I)
+NO = re.compile(r"(^\s*(?:hello\.\s*)?no\b|no te alcanza|no alcanza|no puedes|no te da|no cabe|not enough|you can't|can't afford|te faltar[ií]an|te falta\b|quedar[ií]as en (?:rojo|negativo)|no los tienes|no conviene)", re.I)
 DEUDA = re.compile(r"(deb[eé]s|deuda|owe|debt|pr[eé]stamo)", re.I)
 MARCA = {
     "Q01": r"gast|sal|spent|spend", "Q02": r"mes pasado|noviembre|november|last month|anterior", "Q03": r"entr|ingres|gan|income|recib",
     "Q04": r"mes pasado|noviembre|november|last month", "Q05": r"tienes|total|saldo|balance", "Q06": r"qued|sobr|left",
-    "Q07": r"deb|deuda|owe|debt", "Q08": r"deben|prest|cobrar|owe", "Q09": r"aliment|food", "Q10": r"transport",
+    "Q07": r"deb|deuda|owe|debt", "Q08": r"debe|prest|cobrar|owe", "Q09": r"aliment|food", "Q10": r"transport",
     "Q11": r"entreten", "Q12": r"ahorr|saving", "Q13": r"[uú]ltim|last", "Q14": r"promedio|average|media",
     "Q15": r"semana|week", "Q16": r"hoy|today|d[ií]a", "Q17": r"ayer|yesterday|23 de diciembre", "Q18": r".", "Q19": r".",
     "Q20": r"remesa|mand|envi|remit", "Q21": r"suscrip|subscri", "Q22": r"vend|venta|sale", "Q23": r"noviembre|november",
-    "Q24": r"a[nñ]o|2026|year", "Q25": r".", "Q26": r".", "Q27": r".", "Q28": r".",
+    "Q24": r"a[nñ]o|2026|year", "Q25": r".", "Q26": r"entr|ingres|gan|cobr|recib|income|anotado como", "Q27": r".", "Q28": r".",
 }
 ACTO = ("relato", "relato-desnudo", "relato-accion", "orden", "orden-reserva", "programa", "crear")
 

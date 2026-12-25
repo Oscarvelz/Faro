@@ -1,0 +1,182 @@
+{
+ "P1-Q20-11": {
+  "clase": "pregunta de vuelta",
+  "por": "lee «a ver» como parte de un nombre y no responde; no da cifra ni niega"
+ },
+ "P1-Q25-3": {
+  "clase": "otra pregunta",
+  "por": "convención 1: sirve el mayor gasto de todo el historial, no del mes"
+ },
+ "P1-Q25-5": {
+  "clase": "bien",
+  "por": "error de clave: «mi mayor gasto del mes / biggest expense this month» pide el gasto suelto más grande del mes, no la categoría; lo sirve bien"
+ },
+ "P1-Q25-16": {
+  "clase": "otra pregunta",
+  "por": "convención 1: sirve el mayor gasto de todo el historial, no del mes"
+ },
+ "P2-Q20-9": {
+  "clase": "pregunta de vuelta",
+  "por": "lee «a ver» como parte de un nombre y no responde; no da cifra ni niega"
+ },
+ "P2-Q25-3": {
+  "clase": "otra pregunta",
+  "por": "convención 1: sirve el mayor gasto de todo el historial, no del mes"
+ },
+ "P2-Q25-5": {
+  "clase": "bien",
+  "por": "error de clave: «mi mayor gasto del mes / biggest expense this month» pide el gasto suelto más grande del mes, no la categoría; lo sirve bien"
+ },
+ "P2-Q25-15": {
+  "clase": "bien",
+  "por": "error de clave: «mi mayor gasto del mes / biggest expense this month» pide el gasto suelto más grande del mes, no la categoría; lo sirve bien"
+ },
+ "P2-Q25-16": {
+  "clase": "otra pregunta",
+  "por": "convención 1: sirve el mayor gasto de todo el historial, no del mes"
+ },
+ "P2-Q25-17": {
+  "clase": "otra pregunta",
+  "por": "convención 1: sirve el mayor gasto de todo el historial, no del mes"
+ },
+ "P3-Q25-3": {
+  "clase": "otra pregunta",
+  "por": "convención 1: sirve el mayor gasto de todo el historial, no del mes"
+ },
+ "P3-Q25-5": {
+  "clase": "bien",
+  "por": "error de clave: «mi mayor gasto del mes / biggest expense this month» pide el gasto suelto más grande del mes, no la categoría; lo sirve bien"
+ },
+ "P3-Q25-16": {
+  "clase": "bien",
+  "por": "error de clave: «mi mayor gasto del mes / biggest expense this month» pide el gasto suelto más grande del mes, no la categoría; lo sirve bien"
+ },
+ "P3-Q25-17": {
+  "clase": "otra pregunta",
+  "por": "convención 1: sirve el mayor gasto de todo el historial, no del mes"
+ },
+ "P4-Q25-3": {
+  "clase": "otra pregunta",
+  "por": "convención 1: sirve el mayor gasto de todo el historial, no del mes"
+ },
+ "P4-Q25-5": {
+  "clase": "bien",
+  "por": "error de clave: «mi mayor gasto del mes / biggest expense this month» pide el gasto suelto más grande del mes, no la categoría; lo sirve bien"
+ },
+ "P5-Q25-3": {
+  "clase": "otra pregunta",
+  "por": "convención 1: sirve el mayor gasto de todo el historial, no del mes"
+ },
+ "P5-Q25-5": {
+  "clase": "bien",
+  "por": "error de clave: «mi mayor gasto del mes / biggest expense this month» pide el gasto suelto más grande del mes, no la categoría; lo sirve bien"
+ },
+ "P5-Q25-12": {
+  "clase": "otra pregunta",
+  "por": "convención 1: sirve el mayor gasto de todo el historial, no del mes"
+ },
+ "P6-Q20-16": {
+  "clase": "pregunta de vuelta",
+  "por": "lee «a ver» como parte de un nombre y no responde; no da cifra ni niega"
+ },
+ "P6-Q21-2": {
+  "clase": "bien",
+  "por": "lista las dos suscripciones con su monto; el juez pedía el total"
+ },
+ "P6-Q21-3": {
+  "clase": "bien",
+  "por": "lista las dos suscripciones con su monto; el juez pedía el total"
+ },
+ "P6-Q21-9": {
+  "clase": "bien",
+  "por": "lista las dos suscripciones con su monto; el juez pedía el total"
+ },
+ "P6-Q21-14": {
+  "clase": "bien",
+  "por": "lista las dos suscripciones con su monto; el juez pedía el total"
+ },
+ "P6-Q21-15": {
+  "clase": "bien",
+  "por": "lista las dos suscripciones con su monto; el juez pedía el total"
+ },
+ "P6-Q25-3": {
+  "clase": "otra pregunta",
+  "por": "convención 1: sirve el mayor gasto de todo el historial, no del mes"
+ },
+ "P6-Q25-5": {
+  "clase": "bien",
+  "por": "error de clave: «mi mayor gasto del mes / biggest expense this month» pide el gasto suelto más grande del mes, no la categoría; lo sirve bien"
+ },
+ "P7-Q20-12": {
+  "clase": "pregunta de vuelta",
+  "por": "lee «a ver» como parte de un nombre y no responde; no da cifra ni niega"
+ },
+ "P7-Q25-3": {
+  "clase": "otra pregunta",
+  "por": "convención 1: sirve el mayor gasto de todo el historial, no del mes"
+ },
+ "P7-Q25-5": {
+  "clase": "bien",
+  "por": "error de clave: «mi mayor gasto del mes / biggest expense this month» pide el gasto suelto más grande del mes, no la categoría; lo sirve bien"
+ },
+ "P7-Q25-10": {
+  "clase": "bien",
+  "por": "error de clave: «mi mayor gasto del mes / biggest expense this month» pide el gasto suelto más grande del mes, no la categoría; lo sirve bien"
+ },
+ "P8-Q25-3": {
+  "clase": "otra pregunta",
+  "por": "convención 1: sirve el mayor gasto de todo el historial, no del mes"
+ },
+ "P8-Q25-5": {
+  "clase": "bien",
+  "por": "error de clave: «mi mayor gasto del mes / biggest expense this month» pide el gasto suelto más grande del mes, no la categoría; lo sirve bien"
+ },
+ "P9-Q20-11": {
+  "clase": "pregunta de vuelta",
+  "por": "lee «a ver» como parte de un nombre y no responde; no da cifra ni niega"
+ },
+ "P9-Q25-3": {
+  "clase": "otra pregunta",
+  "por": "convención 1: sirve el mayor gasto de todo el historial, no del mes"
+ },
+ "P9-Q25-5": {
+  "clase": "bien",
+  "por": "error de clave: «mi mayor gasto del mes / biggest expense this month» pide el gasto suelto más grande del mes, no la categoría; lo sirve bien"
+ },
+ "P9-Q25-8": {
+  "clase": "bien",
+  "por": "error de clave: «mi mayor gasto del mes / biggest expense this month» pide el gasto suelto más grande del mes, no la categoría; lo sirve bien"
+ },
+ "P9-Q25-11": {
+  "clase": "otra pregunta",
+  "por": "convención 1: sirve el mayor gasto de todo el historial, no del mes"
+ },
+ "P9-Q25-12": {
+  "clase": "otra pregunta",
+  "por": "convención 1: sirve el mayor gasto de todo el historial, no del mes"
+ },
+ "P9-Q25-13": {
+  "clase": "otra pregunta",
+  "por": "convención 1: sirve el mayor gasto de todo el historial, no del mes"
+ },
+ "P10-Q20-14": {
+  "clase": "pregunta de vuelta",
+  "por": "lee «a ver» como parte de un nombre y no responde; no da cifra ni niega"
+ },
+ "P10-Q25-3": {
+  "clase": "otra pregunta",
+  "por": "convención 1: sirve el mayor gasto de todo el historial, no del mes"
+ },
+ "P10-Q25-5": {
+  "clase": "bien",
+  "por": "error de clave: «mi mayor gasto del mes / biggest expense this month» pide el gasto suelto más grande del mes, no la categoría; lo sirve bien"
+ },
+ "P10-Q25-10": {
+  "clase": "bien",
+  "por": "error de clave: «mi mayor gasto del mes / biggest expense this month» pide el gasto suelto más grande del mes, no la categoría; lo sirve bien"
+ },
+ "P10-Q25-14": {
+  "clase": "otra pregunta",
+  "por": "convención 1: sirve el mayor gasto de todo el historial, no del mes"
+ }
+}
