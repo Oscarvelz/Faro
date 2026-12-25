@@ -1,0 +1,310 @@
+{
+ "mapa es": {
+  "alumna": {
+   "filas": 165,
+   "bien": 70,
+   "segura": 45,
+   "segura y bien": 31
+  },
+  "grande": {
+   "filas": 165,
+   "bien": 120,
+   "segura": 96,
+   "segura y bien": 83
+  }
+ },
+ "mapa en": {
+  "alumna": {
+   "filas": 110,
+   "bien": 51,
+   "segura": 34,
+   "segura y bien": 24
+  },
+  "grande": {
+   "filas": 110,
+   "bien": 83,
+   "segura": 73,
+   "segura y bien": 63
+  }
+ },
+ "segundos es": {
+  "alumna": {
+   "filas": 417,
+   "bien": 237,
+   "segura": 150,
+   "segura y bien": 120
+  },
+  "grande": {
+   "filas": 417,
+   "bien": 323,
+   "segura": 237,
+   "segura y bien": 212
+  }
+ },
+ "  ahorros es": {
+  "alumna": {
+   "filas": 54,
+   "bien": 24,
+   "segura": 9,
+   "segura y bien": 8
+  },
+  "grande": {
+   "filas": 54,
+   "bien": 38,
+   "segura": 33,
+   "segura y bien": 28
+  }
+ },
+ "segundos en": {
+  "alumna": {
+   "filas": 417,
+   "bien": 240,
+   "segura": 147,
+   "segura y bien": 121
+  },
+  "grande": {
+   "filas": 417,
+   "bien": 341,
+   "segura": 249,
+   "segura y bien": 218
+  }
+ },
+ "  ahorros en": {
+  "alumna": {
+   "filas": 54,
+   "bien": 21,
+   "segura": 13,
+   "segura y bien": 10
+  },
+  "grande": {
+   "filas": 54,
+   "bien": 44,
+   "segura": 28,
+   "segura y bien": 24
+  }
+ },
+ "  cargo es": {
+  "alumna": {
+   "filas": 54,
+   "bien": 30,
+   "segura": 16,
+   "segura y bien": 14
+  },
+  "grande": {
+   "filas": 54,
+   "bien": 41,
+   "segura": 20,
+   "segura y bien": 20
+  }
+ },
+ "  cargo en": {
+  "alumna": {
+   "filas": 54,
+   "bien": 31,
+   "segura": 12,
+   "segura y bien": 8
+  },
+  "grande": {
+   "filas": 54,
+   "bien": 47,
+   "segura": 25,
+   "segura y bien": 25
+  }
+ },
+ "  simulador es": {
+  "alumna": {
+   "filas": 52,
+   "bien": 32,
+   "segura": 28,
+   "segura y bien": 22
+  },
+  "grande": {
+   "filas": 52,
+   "bien": 47,
+   "segura": 34,
+   "segura y bien": 33
+  }
+ },
+ "  simulador en": {
+  "alumna": {
+   "filas": 52,
+   "bien": 36,
+   "segura": 32,
+   "segura y bien": 30
+  },
+  "grande": {
+   "filas": 52,
+   "bien": 50,
+   "segura": 37,
+   "segura y bien": 37
+  }
+ },
+ "  seguro es": {
+  "alumna": {
+   "filas": 54,
+   "bien": 38,
+   "segura": 26,
+   "segura y bien": 22
+  },
+  "grande": {
+   "filas": 54,
+   "bien": 50,
+   "segura": 44,
+   "segura y bien": 42
+  }
+ },
+ "  seguro en": {
+  "alumna": {
+   "filas": 54,
+   "bien": 34,
+   "segura": 22,
+   "segura y bien": 18
+  },
+  "grande": {
+   "filas": 54,
+   "bien": 50,
+   "segura": 50,
+   "segura y bien": 50
+  }
+ },
+ "  hipotetico es": {
+  "alumna": {
+   "filas": 52,
+   "bien": 30,
+   "segura": 13,
+   "segura y bien": 8
+  },
+  "grande": {
+   "filas": 52,
+   "bien": 33,
+   "segura": 23,
+   "segura y bien": 19
+  }
+ },
+ "  hipotetico en": {
+  "alumna": {
+   "filas": 52,
+   "bien": 24,
+   "segura": 11,
+   "segura y bien": 4
+  },
+  "grande": {
+   "filas": 52,
+   "bien": 35,
+   "segura": 27,
+   "segura y bien": 18
+  }
+ },
+ "  rojo es": {
+  "alumna": {
+   "filas": 51,
+   "bien": 33,
+   "segura": 24,
+   "segura y bien": 18
+  },
+  "grande": {
+   "filas": 51,
+   "bien": 35,
+   "segura": 12,
+   "segura y bien": 11
+  }
+ },
+ "  rojo en": {
+  "alumna": {
+   "filas": 51,
+   "bien": 43,
+   "segura": 21,
+   "segura y bien": 21
+  },
+  "grande": {
+   "filas": 51,
+   "bien": 40,
+   "segura": 7,
+   "segura y bien": 7
+  }
+ },
+ "  faro-mismo es": {
+  "alumna": {
+   "filas": 48,
+   "bien": 18,
+   "segura": 8,
+   "segura y bien": 6
+  },
+  "grande": {
+   "filas": 48,
+   "bien": 39,
+   "segura": 35,
+   "segura y bien": 32
+  }
+ },
+ "  faro-mismo en": {
+  "alumna": {
+   "filas": 48,
+   "bien": 27,
+   "segura": 19,
+   "segura y bien": 19
+  },
+  "grande": {
+   "filas": 48,
+   "bien": 41,
+   "segura": 35,
+   "segura y bien": 32
+  }
+ },
+ "  reparto es": {
+  "alumna": {
+   "filas": 52,
+   "bien": 32,
+   "segura": 26,
+   "segura y bien": 22
+  },
+  "grande": {
+   "filas": 52,
+   "bien": 40,
+   "segura": 36,
+   "segura y bien": 27
+  }
+ },
+ "  reparto en": {
+  "alumna": {
+   "filas": 52,
+   "bien": 24,
+   "segura": 17,
+   "segura y bien": 11
+  },
+  "grande": {
+   "filas": 52,
+   "bien": 34,
+   "segura": 40,
+   "segura y bien": 25
+  }
+ },
+ "historia-2 es": {
+  "alumna": {
+   "filas": 80,
+   "bien": 74,
+   "segura": 55,
+   "segura y bien": 55
+  },
+  "grande": {
+   "filas": 80,
+   "bien": 79,
+   "segura": 72,
+   "segura y bien": 72
+  }
+ },
+ "historia-2 en": {
+  "alumna": {
+   "filas": 80,
+   "bien": 73,
+   "segura": 53,
+   "segura y bien": 53
+  },
+  "grande": {
+   "filas": 80,
+   "bien": 79,
+   "segura": 71,
+   "segura y bien": 71
+  }
+ }
+}

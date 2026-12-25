@@ -11,7 +11,7 @@ Cerrada la fila entera con vetos de frontera (`fila/`). Cerradas `ley-uno-2/`, `
 3. ~~Responder las preguntas aparcadas~~: 34 falladas en `preguntas/FALLOS.md`; 9 esperan quien las cumpla.
 4. Segundo examen para cada familia con menos de 100 filas de dentro. ~~Hecho~~: `historia-2/` y las otras nueve en `segundos/`. Bajan de casi 100 % a 66 % y 57 %; faltan versiones 2 más anchas.
 5. ~~Factibilidad y la ley uno en libros con pagos programados~~: medido en `ley-uno-2/`, con los libros nuevos de `taller2/`.
-6. La alumna destilada de la mina, reproducible.
+6. ~~La alumna destilada de la mina, reproducible~~: hecho en `alumna/`, sin el modelo privado.
 7. Las 42 familias de «nada», una pasada de confirmación.
 8. Pasada de español: bocas corta, calle y dictado.
 Y de fondo, recontrastar todo contra la última versión viva. Los defectos del motor van como especímenes a carpeta propia.
@@ -46,6 +46,7 @@ Y de fondo, recontrastar todo contra la última versión viva. Los defectos del 
 | Las preguntas aparcadas, falladas | `preguntas/` | 34 falladas, 25 con su fila cumplida; piezas nuevas 87 de 87 y 87 de 87; fila de hoy 5 y 7. Pleno sospechoso | propuesta |
 | Historia, segundo examen | `historia-2/` | delante del motor 70 de 80 (es) y 63 de 80 (en); detrás 51 y 48; motor 45 y 39; 0 falsos; no estropea ninguna de 8,479 filas ajenas | propuesta: delante |
 | Segundo examen de nueve familias | `segundos/` | la fila entera 309 de 468 (es) y 269 de 468 (en); motor 99 y 109; las piezas, 0 falsos. Los plenos de los primeros exámenes eran engañosos | medido; pide versiones 2 |
+| La alumna, reproducible | `alumna/` | pesos subidos, iguales byte a byte al reentrenar; acierta la familia en 57 % (es) y 58 % (en) de `segundos`; la grande, 77 % y 82 % | cerrada; no es para servir |
 
 **Especímenes del motor:** diez defectos con su cuenta en `especimenes-motor/`, uno de ellos dudoso.
 
