@@ -1,0 +1,74 @@
+{
+ "L1": {
+  "bien": 404,
+  "falsos": 42,
+  "mudos": 158,
+  "otra_pregunta": 115,
+  "a_medias": 0,
+  "huecos": 100,
+  "sin_adjudicar": 181
+ },
+ "L2": {
+  "bien": 398,
+  "falsos": 15,
+  "mudos": 148,
+  "otra_pregunta": 57,
+  "a_medias": 0,
+  "huecos": 146,
+  "sin_adjudicar": 236
+ },
+ "L3": {
+  "bien": 407,
+  "falsos": 33,
+  "mudos": 232,
+  "otra_pregunta": 73,
+  "a_medias": 0,
+  "huecos": 90,
+  "sin_adjudicar": 165
+ },
+ "L4": {
+  "bien": 354,
+  "falsos": 22,
+  "mudos": 168,
+  "otra_pregunta": 48,
+  "a_medias": 0,
+  "huecos": 196,
+  "sin_adjudicar": 212
+ },
+ "L5": {
+  "bien": 200,
+  "falsos": 39,
+  "mudos": 193,
+  "otra_pregunta": 102,
+  "a_medias": 11,
+  "huecos": 124,
+  "sin_adjudicar": 331
+ },
+ "L6": {
+  "bien": 383,
+  "falsos": 61,
+  "mudos": 183,
+  "otra_pregunta": 61,
+  "a_medias": 0,
+  "huecos": 108,
+  "sin_adjudicar": 204
+ },
+ "L7": {
+  "bien": 355,
+  "falsos": 11,
+  "mudos": 191,
+  "otra_pregunta": 75,
+  "a_medias": 0,
+  "huecos": 110,
+  "sin_adjudicar": 258
+ },
+ "L8": {
+  "bien": 144,
+  "falsos": 121,
+  "mudos": 134,
+  "otra_pregunta": 125,
+  "a_medias": 0,
+  "huecos": 90,
+  "sin_adjudicar": 386
+ }
+}

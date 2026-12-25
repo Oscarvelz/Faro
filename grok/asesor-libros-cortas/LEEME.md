@@ -69,44 +69,65 @@ Se comprobó `ask-box.tsx` de 1.3.1058. El orden sigue: entrega, relato/programa
 
 ## Pronóstico contra resultado
 
-| Libro | Bien pron. | Bien sellado | Falsos pron. | Falsos sellado | Bien v3 | Falsos v3 |
+| Libro | Bien pron. | Bien sellado | Falsos pron. | Falsos sellado | Bien v4 | Falsos v4 |
 |---|---:|---:|---:|---:|---:|---:|
-| L1 | 380 | 413 | 280 | 197 | 404 | 48 |
-| L2 | 420 | 398 | 240 | 111 | 398 | 19 |
-| L3 | 400 | 434 | 260 | 166 | 407 | 44 |
+| L1 | 380 | 413 | 280 | 197 | 404 | 42 |
+| L2 | 420 | 398 | 240 | 111 | 398 | 15 |
+| L3 | 400 | 434 | 260 | 166 | 407 | 33 |
 | L4 | 360 | 309 | 220 | 116 | 354 | 22 |
-| L5 | 340 | 200 | 300 | 186 | 200 | 60 |
-| L6 | 330 | 383 | 310 | 222 | 383 | 69 |
-| L7 | 350 | 396 | 270 | 148 | 355 | 33 |
-| L8 | 320 | 144 | 320 | 383 | 144 | 157 |
-| Total | 2900 | 2677 | 2200 | 1529 | 2645 | 452 |
+| L5 | 340 | 200 | 300 | 186 | 200 | 39 |
+| L6 | 330 | 383 | 310 | 222 | 383 | 61 |
+| L7 | 350 | 396 | 270 | 148 | 355 | 11 |
+| L8 | 320 | 144 | 320 | 383 | 144 | 121 |
+| Total | 2900 | 2677 | 2200 | 1529 | 2645 | 344 |
 
 El pronóstico acertó el orden de magnitud de los bien sellados, salvo L5 y L8, donde las dos monedas y la conversión tumbaron más filas. Los mudos sellados (1,409) quedaron por encima del pronóstico (730): el dictado y el fragmento callan más de lo esperado.
 
-La v3 no se compara limpia con el pronóstico: 1,901 filas quedaron apartadas en sin adjudicar. El pronóstico no apartaba esas filas.
+La v4 no se compara limpia con el pronóstico: 1,973 filas quedaron apartadas en sin adjudicar. El pronóstico no apartaba esas filas. Los bien no cambian de la v3 a la v4.
 
 ## Cuentas
 
 Ver `resultados/CUENTAS.md`. Juez sellado: bien 2677, falsos 1529, mudos 1409, otra pregunta 115, a medias 1116, huecos 964, sin adjudicar 190. Tras la corrección de L3: bien 2695, falsos 1511.
 
-## Patrones de falso de la v3
+## Patrones de falso de la v4
 
-Total de falsos v3: 452.
+Total de falsos v4: 344. La casa esperaba 347 y cuota metida 82. El resumen del mes aparece en 22 filas, no en 19. Las 3 de más son L1-0131, L1-0132 y L1-0133: «tell me how much did the shop spend this month» → «In this month: C$9,782.49 came in and C$18,775 went out». La regla las manda a sin adjudicar, hueco «salió». Si esas 3 se quedaran en falsos, la cuota sería 82 y los falsos 347.
 
-1. **Cifra o moneda distinta** — 212 filas. L1 27, L2 4, L3 17, L5 30, L6 40, L7 22, L8 72.
-   - L8 «oye, tell me how much did I sell in dollars this month» → «In this month: C$4,558.66 came in and C$9,618.11 went out».
+1. **Cuota metida en el gasto** — 79 filas. L1 21, L6 22, L8 36.
+   - L1 «el gasto este mes» → «Este mes: gastaste C$18,775». La cuota de C$4,200 va dentro.
 
 2. **Trató la pregunta como relato u orden** — 92 filas. L1 3, L2 15, L3 8, L4 22, L5 5, L6 19, L7 11, L8 9.
    - L4-0178 «perdón, decime qué gasté en estos días» → «Del gasto. ¿Lo asiento?»
 
-3. **Negó una cuenta que sí está** — 73 filas. L1 18, L3 16, L5 10, L6 10, L8 19.
-   - L1 «oye, cuánto hay en Caja Taller Norte?» → «La cuenta de Caja Taller Norte no está en tu libro».
+3. **Negó una cuenta que sí está** — 89 filas. L1 18, L3 22, L5 10, L6 20, L8 19. Entran las 16 de «The X account is not in your book».
+   - L3 «how much is in Dolares Guardados?» → «The Dolares Guardados account is not in your book».
 
-4. **Periodo** — 57 filas. L3 3, L5 6, L8 48. Se quedan en falsos. «mach», dedo de «much», lo leyó como marzo.
+4. **Periodo** — 57 filas. L3 3, L5 6, L8 48. «mach», dedo de «much», lo leyó como marzo.
    - L8 «oye, how mach did the stall spentt this month» → «March 2026: you spent C$4,124.46».
 
 5. **Negó lo que el libro tiene** — 18 filas. L5 9, L8 9.
-   - L5 «mira, cuánto entró de Remesa de Hermano Quino» → «En este mes entraron C$0 en remesas».
+   - L8 «de cuánto es la cuota de Prestamo del Puesto?» → «La cuota no vive en tu libro».
+
+6. **C$0 en remesas** — 9 filas, L5. Quino mandó $220.
+   - L5 «how much came in from Remesa de Hermano Quino this month?» → «C$0 came in this month under remittances».
+
+## La misma pregunta, dos cifras
+
+En L8, «¿Cuánto gasté este mes?» → «En este mes gastaste C$4,124.46» y aparta la cuota de C$5,493.65. «el gasto este mes» → «Este mes: gastaste C$9,618.11», con la cuota dentro. El par limpio, sin nombre de oficio:
+
+- L1. «¿Cuánto gasté este mes?» → C$14,575, y aparta la cuota de C$4,200. «el gasto este mes» → C$18,775, con Creditos C$4,200 dentro.
+- L6. «¿Cuánto gasté este mes?» → $553.83, y aparta la cuota de $95. «el gasto este mes» → $648.83, con Creditos $95 dentro.
+- L8. «¿Cuánto gasté este mes?» → C$4,124.46, y aparta la cuota de C$5,493.65. «el gasto este mes» → C$9,618.11, con Creditos C$5,493.65 dentro.
+
+## Clave de «tengo» en L7
+
+La clave v2 de L7 sumaba dos veces los C$600 apartados el 9 de julio: una en los C$1,200 de ahorro y otra en la resta del mes. La clave correcta es C$1,030 + $15. Convertida da C$1,579.36, lo que dijo el Asesor. `libros/L7/claves-v4.json` corrige las 37 claves `tengo` de L7. Las claves v2 no se tocaron.
+
+L2 y L4 tampoco tienen cuentas. En los dos el ahorro es cero y lo apartado del mes es cero, así que el doble conteo es cero. La clave de «tengo» de L2 sigue en $87.85 y la de L4 en C$2,405 + $12.
+
+## Coletilla pegada
+
+22 filas. L3 9, L5 4, L7 9. La coletilla cambió la pregunta y la clave la ignoró. Ejemplo: «how much did I spend this month de la tela» → C$380 en Tela y hilo. Es defecto del libro. No es hueco de ley.
 
 ## Votos por cabeza
 
@@ -129,7 +150,8 @@ El detalle está en `libros/L#/votos.json`.
 
 1. **Sellado.** `SELLO.txt` en `2523e4c3`, antes de correr. Juicio sellado en `resultados/`. Después de las respuestas hubo una corrección de 18 filas de L3, falsos → bien, sin editar la clave sellada. Ver `revision/correccion-L3-casa.json`.
 2. **v2.** La casa revisó el juicio sellado. Juicio sucesor en `resultados-v2/`, sello `SELLO-v2.txt`, commit `ec7e8328`. No se volvió a correr.
-3. **v3.** Esta ronda. Juicio en `resultados-v3/`, juez `arnes/juez_v3.py`, sello `SELLO-v3.txt`. No se volvió a correr. No se tocaron claves, respuestas ni juicios ya empujados.
+3. **v3.** Juicio en `resultados-v3/`, juez `arnes/juez_v3.py`, sello `SELLO-v3.txt`, commit `74121c56`. No se volvió a correr.
+4. **v4.** Esta ronda. Juicio en `resultados-v4/`, juez `arnes/juez_v4.py`, sello `SELLO-v4.txt`. Clave sucesora `libros/L7/claves-v4.json`. No se volvió a correr. No se tocaron claves v2, respuestas ni juicios ya empujados.
 
 **Archivo sellado tocado.** `HUECOS-DE-LEY.md` está en `SELLO.txt`. La revisión v2 pidió actualizarlo sin ver que estaba sellado, y el hash dejó de cuadrar. Se restauró byte a byte desde `2523e4c3`. La lista actual está en `HUECOS-DE-LEY-v2.md`.
 
@@ -248,8 +270,9 @@ Los pesos se leen de `cabeza-*/pesos.json` de `main`.
 
 - `MUNDOS.md`, `mundos/`, `libros/L#/`
 - `arnes/` arnés, calculador, juez
-- `SELLO.txt`, `SELLO-v2.txt`, `SELLO-v3.txt`, `PRONOSTICO.md`, `HUECOS-DE-LEY.md`, `HUECOS-DE-LEY-v2.md`
-- `resultados/` juicio sellado, `resultados-v2/`, `resultados-v3/`
+- `SELLO.txt`, `SELLO-v2.txt`, `SELLO-v3.txt`, `SELLO-v4.txt`, `PRONOSTICO.md`, `HUECOS-DE-LEY.md`, `HUECOS-DE-LEY-v2.md`
+- `resultados/` juicio sellado, `resultados-v2/`, `resultados-v3/`, `resultados-v4/`
+- `libros/L7/claves-v4.json` clave sucesora de «tengo»
 - `revision/` y `revision-v2/`
 - `ensayo/` juguete no contado
 
