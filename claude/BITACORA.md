@@ -13,7 +13,7 @@ Cerrada la fila entera con vetos de frontera (`fila/`). Cerradas `ley-uno-2/`, `
 5. ~~Factibilidad y la ley uno en libros con pagos programados~~: medido en `ley-uno-2/`, con los libros nuevos de `taller2/`.
 6. ~~La alumna destilada de la mina, reproducible~~: hecho en `alumna/`, sin el modelo privado.
 7. ~~Las 42 familias de «nada», una pasada de confirmación~~: hecho en `nada/`. 30 confirmadas; 12 pasan a candidatas y necesitan examen.
-8. Pasada de español: bocas corta, calle y dictado.
+8. Pasada de español: bocas corta, calle y dictado. **Hecho** (`espanol/`); la pieza `bocas` no pasó y sigue en `espanol-2/`.
 Y de fondo, recontrastar todo contra la última versión viva. Los defectos del motor van como especímenes a carpeta propia.
 
 ## Cerrado
@@ -48,6 +48,7 @@ Y de fondo, recontrastar todo contra la última versión viva. Los defectos del 
 | Segundo examen de nueve familias | `segundos/` | la fila entera 309 de 468 (es) y 269 de 468 (en); motor 99 y 109; las piezas, 0 falsos. Los plenos de los primeros exámenes eran engañosos | medido; pide versiones 2 |
 | La alumna, reproducible | `alumna/` | pesos subidos, iguales byte a byte al reentrenar; acierta la familia en 57 % (es) y 58 % (en) de `segundos`; la grande, 77 % y 82 % | cerrada; no es para servir |
 | Las 42 de «nada» | `nada/` | 12 se mueven (acciones, archivo, recorte, sintesis, meta, deriva, disponible, ingreso, persona, calculadora, futuro, ya-pague); 30 confirmadas; 52 de 340 filas donde el motor contesta mal | cerrada; siguen los exámenes de las 12 |
+| Pasada de español | `espanol/` | tres bocas, 552 filas: motor 144, la fila 273, con `bocas` 492; pero `bocas` se mete en 356 de 1,157 frases viejas de fuera (tope 2 %) | **`bocas` no se propone**; sigue `espanol-2/` |
 
 **Especímenes del motor:** diez defectos con su cuenta en `especimenes-motor/`, uno de ellos dudoso.
 
