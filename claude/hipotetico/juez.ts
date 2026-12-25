@@ -1,0 +1,6 @@
+/* EL JUEZ de hipotético, con la ley 1: mira la clave y lo que se lee en pantalla. */
+import { cerca, cifras, pl, type Clase } from "../taller/leer.ts"; const N = "(-?(?:c?\\$)[\\d,]+(?:\\.\\d+)?)";
+export function juzga(f: any, r: any): [Clase, string] { const k = f.clave; if (!r || r.kind !== "answer") return ["mudo", String(r?.kind ?? "")]; if (k.t === "callar") return ["otra pregunta", "había que callar"]; const t = pl(String(r.v ?? "")), c = (s: string) => cifras(s.toUpperCase())[0];
+  const a = t.match(new RegExp(`(?:el mes cierra en|the month closes at) ${N}`)), b = t.match(new RegExp(`(?:te quedarian|you'd have|te quedan|is left for the month|you have) ${N}`)) ?? t.match(new RegExp(`${N} is left`)); const gasto = a ? t.match(new RegExp(`(?:con el gasto|with the)[^(]*\\(${N}\\)`)) : null;
+  if (a) { if (!/lo programado|what's scheduled/.test(t)) return ["falso", "no nombra lo programado"]; if (cerca(c(a[1]), k.resto)) return ["bien", ""]; return ["falso", `dice ${c(a[1])}, es ${k.resto}${gasto ? "; restó " + c(gasto[1]) : ""}`]; }
+  if (b && /si gastaras eso|if you spent that|si eso pasara|if that happened|despues de ese gasto|after that spend/.test(t)) return cerca(c(b[1]), k.sin) ? ["falso", "olvida lo programado"] : ["falso", "otra cifra, y olvida lo programado"]; return ["otra pregunta", "no resta el gasto"]; }

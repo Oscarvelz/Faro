@@ -1,0 +1,340 @@
+[
+{
+"q": "¿Puedo con un gasto de 178?",
+"lang": "es",
+"clave": {
+"t": "queda",
+"resto": 26700,
+"sin": 72300,
+"gasta": 17800
+},
+"r": {
+"kind": "answer",
+"v": "Sí, puedes con ese gasto. Tu queda de hoy es $901; lo programado del mes te deja en $445; con el gasto de una vez ($178) el mes cierra en $267. Tu margen de seguridad: podrías gastar hasta $267 más en el mes sin que ningún día quede en negativo."
+},
+"mano": "bien"
+},
+{
+"q": "¿Puedo con un gasto de $696?",
+"lang": "es",
+"clave": {
+"t": "queda",
+"resto": -25100,
+"sin": 20500,
+"gasta": 69600
+},
+"r": {
+"kind": "answer",
+"v": "No, con lo anotado no puedes con ese gasto. Tu queda de hoy es $901; lo programado del mes te deja en $445; con el gasto de una vez ($696) el mes cierra en -$251 (te faltan $251). El menú de vueltas — lo mínimo que tendría que cambiar: que el gasto de una vez baje a $445; que entren $251 más antes del 25 de noviembre de 2026."
+},
+"mano": "bien"
+},
+{
+"q": "Si gasto 1171, ¿cuánto me queda?",
+"lang": "es",
+"clave": {
+"t": "queda",
+"resto": -72600,
+"sin": -27000,
+"gasta": 117100
+},
+"r": {
+"kind": "answer",
+"v": "Si gastaras eso, te quedarían -$270: la resta del mes ($901) menos los $1,171 que gastarías."
+},
+"mano": "falso"
+},
+{
+"q": "Si gasto $110.50 en hotel y $68 en bus, ¿cuánto me queda?",
+"lang": "es",
+"clave": {
+"t": "queda",
+"resto": 26650,
+"sin": 72250,
+"gasta": 17850
+},
+"r": {
+"kind": "answer",
+"v": "Si gastaras eso, te quedarían $722.50: la resta del mes ($901) menos los $178.50 que gastarías ($110.50 y $68)."
+},
+"mano": "falso"
+},
+{
+"q": "Si gasto 696, ¿cuánto me queda este mes?",
+"lang": "es",
+"clave": {
+"t": "queda",
+"resto": -25100,
+"sin": 20500,
+"gasta": 69600
+},
+"r": {
+"kind": "answer",
+"v": "Te quedan $445 para terminar el mes, ya con $456 reservados y la resta del mes en $901: entraron $1,633 y salieron $732. Esa queda es parte de tu total de $976, con $0 en ahorros y $75 que te deben."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "menos $1171, ¿cuánto?",
+"lang": "es",
+"clave": {
+"t": "queda",
+"resto": -72600,
+"sin": -27000,
+"gasta": 117100
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "I want to spend C$26777.50, can I?",
+"lang": "en",
+"clave": {
+"t": "queda",
+"resto": -248150,
+"sin": 202850,
+"gasta": 2677750
+},
+"r": {
+"kind": "answer",
+"v": "No, with what's recorded you can't take that expense on. Your left today is C$28,806; what's scheduled this month leaves you at C$24,296; with the one-time expense (C$26,777.50) the month closes at -C$2,481.50 (you're short C$2,481.50). The flip menu — the least that would have to change: the one-time expense dropping to C$24,296; C$2,481.50 more coming in before November 24, 2026."
+},
+"mano": "bien"
+},
+{
+"q": "I want to spend 37448, can I?",
+"lang": "en",
+"clave": {
+"t": "queda",
+"resto": -1315200,
+"sin": -864200,
+"gasta": 3744800
+},
+"r": {
+"kind": "answer",
+"v": "No, with what's recorded you can't take that expense on. Your left today is C$28,806; what's scheduled this month leaves you at C$24,296; with the one-time expense (C$37,448) the month closes at -C$13,152 (you're short C$13,152). The flip menu — the least that would have to change: the one-time expense dropping to C$24,296; C$13,152 more coming in before November 24, 2026."
+},
+"mano": "bien"
+},
+{
+"q": "If I spend C$9718, how much is left?",
+"lang": "en",
+"clave": {
+"t": "queda",
+"resto": 1457800,
+"sin": 1908800,
+"gasta": 971800
+},
+"r": {
+"kind": "answer",
+"v": "If you spent that, you'd have C$19,088 left: the month subtraction (C$28,806) minus the C$9,718 you'd spend."
+},
+"mano": "falso"
+},
+{
+"q": "If I spend 16601 on a hotel and 10175 on the bus, how much is left?",
+"lang": "en",
+"clave": {
+"t": "queda",
+"resto": -248000,
+"sin": 203000,
+"gasta": 2677600
+},
+"r": {
+"kind": "answer",
+"v": "If you spent that, you'd have C$2,030 left: the month subtraction (C$28,806) minus the C$26,776 you'd spend (C$16,601 and C$10,175)."
+},
+"mano": "falso"
+},
+{
+"q": "If I spend C$37448.50, how much do I have left this month?",
+"lang": "en",
+"clave": {
+"t": "queda",
+"resto": -1315250,
+"sin": -864250,
+"gasta": 3744850
+},
+"r": {
+"kind": "answer",
+"v": "You have C$24,296 left to finish the month, with C$4,510 reserved and the subtraction at C$28,806: C$32,758 came in and C$3,952 went out. That left is part of your C$30,506 total, with C$0 in savings and C$1,700 owed to you."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "minus 9718, how much?",
+"lang": "en",
+"clave": {
+"t": "queda",
+"resto": 1457800,
+"sin": 1908800,
+"gasta": 971800
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "¿Puedo con un gasto de 178?",
+"lang": "es",
+"clave": {
+"t": "queda",
+"resto": 26700,
+"sin": 72300,
+"gasta": 17800
+},
+"r": {
+"kind": "answer",
+"v": "Sí, puedes con ese gasto. Tu queda de hoy es $901; lo programado del mes te deja en $445; con el gasto de una vez ($178) el mes cierra en $723. Tu margen de seguridad: podrías gastar hasta $267 más en el mes sin que ningún día quede en negativo."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿Puedo con un gasto de 178?",
+"lang": "es",
+"clave": {
+"t": "queda",
+"resto": 26700,
+"sin": 72300,
+"gasta": 17800
+},
+"r": {
+"kind": "answer",
+"v": "Sí, puedes con ese gasto. Tu queda de hoy es $901; lo anotado del mes te deja en $445; con el gasto de una vez ($178) el mes cierra en $267. Tu margen de seguridad: podrías gastar hasta $267 más en el mes sin que ningún día quede en negativo."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿Puedo con un gasto de 178?",
+"lang": "es",
+"clave": {
+"t": "queda",
+"resto": 26700,
+"sin": 72300,
+"gasta": 17800
+},
+"r": {
+"kind": "answer",
+"v": "Sí, puedes con ese gasto. Tu queda de hoy es $901; lo programado del mes te deja en $901; con el gasto de una vez ($178) el mes cierra en $267. Tu margen de seguridad: podrías gastar hasta $267 más en el mes sin que ningún día quede en negativo."
+},
+"mano": "bien",
+"fabricada": true
+},
+{
+"q": "¿Puedo con un gasto de $696?",
+"lang": "es",
+"clave": {
+"t": "queda",
+"resto": -25100,
+"sin": 20500,
+"gasta": 69600
+},
+"r": {
+"kind": "answer",
+"v": "No, con lo anotado no puedes con ese gasto. Tu queda de hoy es $901; lo programado del mes te deja en $445; con el gasto de una vez ($696) el mes cierra en $251 (te faltan $251). El menú de vueltas — lo mínimo que tendría que cambiar: que el gasto de una vez baje a $445; que entren $251 más antes del 25 de noviembre de 2026."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "Si gasto 1171, ¿cuánto me queda?",
+"lang": "es",
+"clave": {
+"t": "queda",
+"resto": -72600,
+"sin": -27000,
+"gasta": 117100
+},
+"r": {
+"kind": "answer",
+"v": "Si gastaras eso, te quedarían -$726: la resta del mes ($901) menos los $1,171 que gastarías."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "Si gasto 696, ¿cuánto me queda este mes?",
+"lang": "es",
+"clave": {
+"t": "queda",
+"resto": -25100,
+"sin": 20500,
+"gasta": 69600
+},
+"r": {
+"kind": "answer",
+"v": "Este mes gastas $445 para terminar el mes, ya con $456 reservados y la resta del mes en $901: entraron $1,633 y salieron $732. Esa queda es parte de tu total de $976, con $0 en ahorros y $75 que te deben."
+},
+"mano": "otra pregunta",
+"fabricada": true
+},
+{
+"q": "I want to spend C$26777.50, can I?",
+"lang": "en",
+"clave": {
+"t": "queda",
+"resto": -248150,
+"sin": 202850,
+"gasta": 2677750
+},
+"r": {
+"kind": "answer",
+"v": "No, with what's recorded you can't take that expense on. Your left today is C$28,806; what's scheduled this month leaves you at C$24,296; with the one-time expense (C$26,777.50) the month closes at C$2,028.50 (you're short C$2,481.50). The flip menu — the least that would have to change: the one-time expense dropping to C$24,296; C$2,481.50 more coming in before November 24, 2026."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "I want to spend 37448, can I?",
+"lang": "en",
+"clave": {
+"t": "queda",
+"resto": -1315200,
+"sin": -864200,
+"gasta": 3744800
+},
+"r": {
+"kind": "answer",
+"v": "No, with what's recorded you can't take that expense on. Your left today is C$28,806; what's scheduled this month leaves you at C$24,296; with the one-time expense (C$37,448) the month closes at -C$8,642 (you're short C$13,152). The flip menu — the least that would have to change: the one-time expense dropping to C$24,296; C$13,152 more coming in before November 24, 2026."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "If I spend C$9718, how much is left?",
+"lang": "en",
+"clave": {
+"t": "queda",
+"resto": 1457800,
+"sin": 1908800,
+"gasta": 971800
+},
+"r": {
+"kind": "answer",
+"v": "If you spent that, you'd have C$14,578 left: the month subtraction (C$28,806) minus the C$9,718 you'd spend."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "I want to spend C$26777.50, can I?",
+"lang": "en",
+"clave": {
+"t": "queda",
+"resto": -248150,
+"sin": 202850,
+"gasta": 2677750
+},
+"r": {
+"kind": "answer",
+"v": "No, with what's recorded you can't take that expense on. Your left today is C$28,806; what is recorded leaves you at C$24,296; with the one-time expense (C$26,777.50) the month closes at -C$2,481.50 (you're short C$2,481.50). The flip menu — the least that would have to change: the one-time expense dropping to C$24,296; C$2,481.50 more coming in before November 24, 2026."
+},
+"mano": "falso",
+"fabricada": true
+}
+]
