@@ -1,0 +1,4 @@
+# Sello B2 · 2026-12-25T08:14:55Z · versión 2, medida y pronóstico, antes de la segunda corrida
+6ff098c6f7e0129f1a49431f999b6acbe146b5a037e30498b36950a5f6fc5af4  manos2.ts
+00ac3365318e7307b58219a365fbb76f511235bdf8bce21ce42c91a1bf658913  medir2.ts
+f6801acb4123d532cecd3e6a98c4c1048a2c66027d7f96ff9f0b92995867b2ba  PRONOSTICO-2.md
