@@ -1,0 +1,3 @@
+/* LA PIEZA · bocas2, detrás de la fila y delante del motor. Si la fila no toma la frase, las manos la dicen en llano y se le vuelve a preguntar. Solo sale lo que la fila toma, o las dos formas que el motor contesta bien solo. */
+import { filaEntera, type Toma } from "../segundos/fila.ts"; import { lee } from "./manos.ts"; const SOLO = /^Divide |^¿cuánto (?:le )?envié .*entre /;
+export function bocas2(q: string, h: string, l: any, dice: (q: string) => any): Toma { const r = lee(q, h, l); if (!r) return null; const t = filaEntera(r.q, "es", h, l, dice); if (t) return { ...t, de: `bocas2 · ${r.de} · ${t.de}` }; return SOLO.test(r.q) ? { de: `bocas2 · ${r.de}`, pregunta: r.q } : null; }
