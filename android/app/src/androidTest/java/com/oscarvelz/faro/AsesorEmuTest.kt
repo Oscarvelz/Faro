@@ -28,9 +28,12 @@ import java.time.YearMonth
 /**
  * El paso del emulador: la torre del Asesor alojada de verdad en un
  * AppWidgetHost, sobre la foto del libro de la maqueta, fotografiada en
- * píxeles (día, noche y su forma corta). La lupa de Glance juzga la
- * composición; esto juzga la pintura. Las fotos caen en los archivos
- * externos de la app y el flujo las recoge del emulador.
+ * píxeles. Dos métodos porque el modo noche se juzga con el proceso
+ * recién nacido bajo esa configuración (el flujo voltea el modo del
+ * sistema entre corrida y corrida y fuerza la parada de la app):
+ * torreDia pinta de día y torreNoche pinta de noche, la torre y su
+ * forma corta. La lupa de Glance juzga la composición; esto juzga la
+ * pintura, y cada foto espera su cara entera antes de disparar.
  */
 @RunWith(AndroidJUnit4::class)
 class AsesorEmuTest {
@@ -97,16 +100,26 @@ class AsesorEmuTest {
     }
 
     /**
-     * Espera a que la torre pinte DE VERDAD: la vista de error del sistema
-     * («Couldn't add widget.») también pinta píxeles y ya engañó a una
-     * sonda de píxeles. La prueba de la pintura es el nombre en la
-     * jerarquía; al agotar el tiempo, el fallo nombra lo que sí había.
+     * Espera la cara entera: el nombre, la paleta pedida y la bandeja del
+     * Día presente o ausente según la forma. La vista de error del
+     * sistema también pinta píxeles y ya engañó a una sonda ingenua; el
+     * nombre y la bandeja no engañan. Al agotar el tiempo, el fallo
+     * nombra lo que sí había y las opciones de tamaño que el sistema
+     * guardó para el widget.
      */
-    private fun esperaPintura(hostView: AppWidgetHostView, wDp: Int, hDp: Int, oscuro: Boolean) {
+    private fun esperaCara(
+        hostView: AppWidgetHostView,
+        manager: AppWidgetManager,
+        id: Int,
+        wDp: Int,
+        hDp: Int,
+        oscuro: Boolean,
+        conDia: Boolean,
+    ) {
         val d = appCtx.resources.displayMetrics.density
         val w = Math.round(wDp * d)
         val h = Math.round(hDp * d)
-        val limite = System.currentTimeMillis() + 45_000
+        val limite = System.currentTimeMillis() + 60_000
         var vistos: List<String> = emptyList()
         var rojoFondo = -1
         while (System.currentTimeMillis() < limite) {
@@ -121,59 +134,80 @@ class AsesorEmuTest {
             val textos = mutableListOf<String>()
             textosDe(frame, textos)
             vistos = textos
-            // La paleta se juzga por el fondo de la tarjeta, abajo de todo
-            // el contenido: noche es carbón (< 70 de rojo), día es claro.
             val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
             frame.draw(Canvas(bmp))
             rojoFondo = Color.red(bmp.getPixel(w / 2, h - Math.round(10 * d)))
             val paletaOk = if (oscuro) rojoFondo in 1..70 else rojoFondo > 180
-            if (textos.any { it.contains("Asesor de Faro") } && paletaOk) return
+            val diaOk = if (conDia) textos.any { it == "Tu día" } else textos.none { it == "Tu día" }
+            if (textos.any { it.contains("Asesor de Faro") } && paletaOk && diaOk) return
             Thread.sleep(700)
         }
-        fail("la torre no pintó su cara (oscuro=$oscuro) en 45 s; textos vivos: $vistos; rojo del fondo: $rojoFondo")
+        val op = manager.getAppWidgetOptions(id)
+        fail(
+            "la cara no llegó en 60 s (oscuro=$oscuro, conDia=$conDia); textos vivos: $vistos; " +
+                "rojo del fondo: $rojoFondo; opciones: minH=${op.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, -1)} " +
+                "maxH=${op.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, -1)} " +
+                "minW=${op.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, -1)} " +
+                "maxW=${op.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH, -1)}"
+        )
     }
 
-    @Test
-    fun torreEnElEmulador() {
+    /** Aloja la torre y la deja en el tamaño pedido, con su vista y su gestor. */
+    private fun aloja(host: AppWidgetHost, hDp: Int): Triple<AppWidgetHostView, AppWidgetManager, Int> {
+        val id = host.allocateAppWidgetId()
+        val manager = AppWidgetManager.getInstance(appCtx)
+        val comp = ComponentName(appCtx, AsesorWidgetReceiver::class.java)
+        val bound = manager.bindAppWidgetIdIfAllowed(id, comp)
+        assertTrue("bindAppWidgetIdIfAllowed devolvió false: sin permiso de alojar", bound)
+        val info = manager.getAppWidgetInfo(id)
+        lateinit var view: AppWidgetHostView
+        instr.runOnMainSync {
+            view = host.createView(appCtx, id, info) as AppWidgetHostView
+            view.updateAppWidgetSize(Bundle(), 340, 340, hDp, hDp)
+        }
+        // Una composición fresca ya con el tamaño en las opciones.
+        runBlocking { AsesorWidget().updateAll(appCtx) }
+        return Triple(view, manager, id)
+    }
+
+    private fun conHost(block: (AppWidgetHost) -> Unit) {
         semilla()
-        val grant = shell("cmd appwidget grantbind --package ${appCtx.packageName} --user 0")
+        shell("cmd appwidget grantbind --package ${appCtx.packageName} --user 0")
         // Alojar un widget sin el selector del sistema pide BIND_APPWIDGET:
         // la prueba toma la identidad de la shell, que en el emulador la tiene.
         instr.uiAutomation.adoptShellPermissionIdentity("android.permission.BIND_APPWIDGET")
         val host = AppWidgetHost(appCtx, 77)
         host.startListening()
         try {
-            val id = host.allocateAppWidgetId()
-            val manager = AppWidgetManager.getInstance(appCtx)
-            val comp = ComponentName(appCtx, AsesorWidgetReceiver::class.java)
-            val bound = manager.bindAppWidgetIdIfAllowed(id, comp)
-            assertTrue("bindAppWidgetIdIfAllowed devolvió false (grantbind dijo: ${grant.trim()})", bound)
-            val info = manager.getAppWidgetInfo(id)
-            lateinit var view: AppWidgetHostView
-            instr.runOnMainSync {
-                view = host.createView(appCtx, id, info) as AppWidgetHostView
-                // Día, la torre con Día (340×292).
-                view.updateAppWidgetSize(Bundle(), 340, 340, 292, 292)
-            }
-            esperaPintura(view, 360, 292, oscuro = false)
-            tiro(view, 360, 292, false, "asesor-torre-day")
-
-            // Noche: el sistema cambia de modo y la torre se recompone.
-            shell("cmd uimode night yes")
-            runBlocking { AsesorWidget().updateAll(appCtx) }
-            esperaPintura(view, 360, 292, oscuro = true)
-            tiro(view, 360, 292, true, "asesor-torre-night")
-
-            // La forma corta (340×196): sin la bandeja del Día.
-            instr.runOnMainSync { view.updateAppWidgetSize(Bundle(), 340, 340, 196, 196) }
-            esperaPintura(view, 360, 196, oscuro = true)
-            tiro(view, 360, 196, true, "asesor-corta-night")
-
-            shell("cmd uimode night no")
-            host.deleteAppWidgetId(id)
+            block(host)
         } finally {
             host.stopListening()
             instr.uiAutomation.dropShellPermissionIdentity()
+        }
+    }
+
+    @Test
+    fun torreDia() {
+        conHost { host ->
+            val (view, manager, id) = aloja(host, 292)
+            esperaCara(view, manager, id, 360, 292, oscuro = false, conDia = true)
+            tiro(view, 360, 292, false, "asesor-torre-day")
+            host.deleteAppWidgetId(id)
+        }
+    }
+
+    @Test
+    fun torreNoche() {
+        conHost { host ->
+            val (view, manager, id) = aloja(host, 292)
+            esperaCara(view, manager, id, 360, 292, oscuro = true, conDia = true)
+            tiro(view, 360, 292, true, "asesor-torre-night")
+            // La forma corta: mismo widget, otro tamaño en las opciones.
+            instr.runOnMainSync { view.updateAppWidgetSize(Bundle(), 340, 340, 196, 196) }
+            runBlocking { AsesorWidget().updateAll(appCtx) }
+            esperaCara(view, manager, id, 360, 196, oscuro = true, conDia = false)
+            tiro(view, 360, 196, true, "asesor-corta-night")
+            host.deleteAppWidgetId(id)
         }
     }
 }
