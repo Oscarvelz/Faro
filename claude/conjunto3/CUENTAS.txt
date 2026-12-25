@@ -1,0 +1,314 @@
++ cede                     en        {"bien → otra pregunta":2,"otra pregunta → otra pregunta":5,"mudo → otra pregunta":1,"otra pregunta → bien":7,"bien → bien":10}
++ cede                     es        {"otra pregunta → otra pregunta":4,"mudo → otra pregunta":1,"otra pregunta → bien":24,"bien → bien":2,"otra pregunta → falso":2}
++ metas                    en        {"bien → bien":57,"otra pregunta → bien":64,"falso → bien":123,"mudo → bien":70}
++ metas                    es        {"otra pregunta → bien":98,"bien → bien":38,"falso → bien":179,"mudo → bien":24}
++ oido · ahorro-futuro     en        {"otra pregunta → bien":7,"bien → bien":4,"mudo → bien":17}
++ oido · ahorro-futuro     es        {"bien → bien":9,"otra pregunta → bien":10,"mudo → bien":9}
++ oido · disponible        en        {"otra pregunta → bien":7,"otra pregunta → otra pregunta":3,"bien → otra pregunta":2,"mudo → otra pregunta":1,"falso → bien":4,"bien → bien":4,"mudo → bien":7}
++ oido · disponible        es        {"mudo → bien":6,"otra pregunta → otra pregunta":5,"bien → otra pregunta":1,"mudo → otra pregunta":1,"falso → bien":4,"otra pregunta → bien":14,"falso → otra pregunta":1,"bien → bien":2}
++ oido · exportar          en        {"mudo → bien":21,"mudo → falso":1,"otra pregunta → bien":3,"bien → bien":1}
++ oido · exportar          es        {"mudo → bien":24,"mudo → falso":3,"otra pregunta → bien":2}
++ oido · pagado            en        {"falso → bien":1,"bien → bien":10,"mudo → bien":23,"otra pregunta → bien":20}
++ oido · pagado            es        {"mudo → otra pregunta":1,"bien → bien":21,"mudo → bien":30,"otra pregunta → bien":14}
+= TODO en 1 motor                    {"mudo":2181,"otra pregunta":763,"bien":710,"falso":337}
+= TODO en 2 la fila                  {"mudo":1012,"bien":2424,"otra pregunta":368,"falso":187}
+= TODO en 3 todo junto               {"mudo":871,"bien":2794,"otra pregunta":266,"falso":60}
+= TODO es 1 motor                    {"mudo":2579,"otra pregunta":1142,"bien":939,"falso":495}
+= TODO es 2 la fila                  {"mudo":1276,"bien":2989,"otra pregunta":626,"falso":264}
+= TODO es 3 todo junto               {"mudo":1177,"bien":3426,"otra pregunta":467,"falso":85}
+agenda             en 1 motor        {"otra pregunta":14,"falso":1,"mudo":39,"bien":10}
+agenda             en 2 la fila      {"otra pregunta":10,"bien":43,"mudo":11}
+agenda             en 3 todo junto   {"otra pregunta":10,"bien":43,"mudo":11}
+agenda             es 1 motor        {"bien":14,"mudo":29,"otra pregunta":20,"falso":1}
+agenda             es 2 la fila      {"otra pregunta":12,"bien":46,"mudo":2,"falso":4}
+agenda             es 3 todo junto   {"otra pregunta":12,"bien":46,"mudo":2,"falso":4}
+ahorros            en 1 motor        {"mudo":4,"bien":22,"otra pregunta":18}
+ahorros            en 2 la fila      {"bien":44}
+ahorros            en 3 todo junto   {"bien":44}
+ahorros            es 1 motor        {"otra pregunta":22,"bien":20,"mudo":2}
+ahorros            es 2 la fila      {"bien":44}
+ahorros            es 3 todo junto   {"bien":44}
+calendario         en 1 motor        {"otra pregunta":8,"mudo":41,"bien":13,"falso":4}
+calendario         en 2 la fila      {"bien":57,"mudo":5,"otra pregunta":2,"falso":2}
+calendario         en 3 todo junto   {"bien":57,"mudo":5,"otra pregunta":2,"falso":2}
+calendario         es 1 motor        {"otra pregunta":15,"mudo":37,"bien":8,"falso":6}
+calendario         es 2 la fila      {"bien":58,"otra pregunta":3,"mudo":3,"falso":2}
+calendario         es 3 todo junto   {"bien":58,"otra pregunta":3,"mudo":3,"falso":2}
+candidatas         en 1 motor        {"mudo":53,"otra pregunta":18,"bien":20,"falso":5}
+candidatas         en 2 la fila      {"mudo":52,"otra pregunta":21,"bien":19,"falso":4}
+candidatas         en 3 todo junto   {"mudo":39,"otra pregunta":15,"bien":42}
+candidatas         es 1 motor        {"mudo":39,"otra pregunta":22,"bien":28,"falso":7}
+candidatas         es 2 la fila      {"mudo":39,"otra pregunta":22,"bien":28,"falso":7}
+candidatas         es 3 todo junto   {"mudo":31,"bien":47,"otra pregunta":16,"falso":2}
+candidatas-2       en 1 motor        {"mudo":73,"otra pregunta":19,"bien":21,"falso":7}
+candidatas-2       en 2 la fila      {"mudo":72,"otra pregunta":20,"bien":21,"falso":7}
+candidatas-2       en 3 todo junto   {"mudo":59,"otra pregunta":14,"bien":44,"falso":3}
+candidatas-2       es 1 motor        {"mudo":59,"bien":28,"otra pregunta":29,"falso":4}
+candidatas-2       es 2 la fila      {"mudo":57,"bien":28,"otra pregunta":31,"falso":4}
+candidatas-2       es 3 todo junto   {"mudo":47,"bien":50,"otra pregunta":21,"falso":2}
+cargo              en 1 motor        {"bien":22,"mudo":18,"otra pregunta":5,"falso":3}
+cargo              en 2 la fila      {"bien":45,"mudo":2,"falso":1}
+cargo              en 3 todo junto   {"bien":45,"mudo":2,"falso":1}
+cargo              es 1 motor        {"bien":17,"mudo":24,"otra pregunta":6,"falso":1}
+cargo              es 2 la fila      {"bien":46,"mudo":2}
+cargo              es 3 todo junto   {"bien":46,"mudo":2}
+cede               en 1 motor        {"bien":43,"mudo":23,"otra pregunta":14,"falso":4}
+cede               en 2 la fila      {"otra pregunta":24,"bien":39,"mudo":17,"falso":4}
+cede               en 3 todo junto   {"bien":56,"otra pregunta":13,"mudo":11,"falso":4}
+cede               es 1 motor        {"bien":65,"otra pregunta":11,"mudo":8}
+cede               es 2 la fila      {"otra pregunta":30,"bien":48,"mudo":6}
+cede               es 3 todo junto   {"bien":69,"otra pregunta":11,"mudo":4}
+contrafactual      en 1 motor        {"otra pregunta":36,"bien":18,"mudo":2}
+contrafactual      en 2 la fila      {"bien":52,"otra pregunta":4}
+contrafactual      en 3 todo junto   {"bien":52,"otra pregunta":4}
+contrafactual      es 1 motor        {"bien":18,"mudo":8,"otra pregunta":30}
+contrafactual      es 2 la fila      {"bien":56}
+contrafactual      es 3 todo junto   {"bien":56}
+cruces             en 1 motor        {"mudo":57,"falso":27,"otra pregunta":15,"bien":7}
+cruces             en 2 la fila      {"bien":106}
+cruces             en 3 todo junto   {"bien":106}
+cruces             es 1 motor        {"mudo":38,"falso":28,"bien":7,"otra pregunta":27}
+cruces             es 2 la fila      {"bien":100}
+cruces             es 3 todo junto   {"bien":100}
+espanol            es 1 motor        {"bien":144,"otra pregunta":164,"mudo":210,"falso":34}
+espanol            es 2 la fila      {"bien":273,"otra pregunta":121,"mudo":132,"falso":26}
+espanol            es 3 todo junto   {"bien":277,"otra pregunta":118,"mudo":131,"falso":26}
+espanol-2          es 1 motor        {"otra pregunta":75,"bien":58,"mudo":125,"falso":18}
+espanol-2          es 2 la fila      {"bien":146,"otra pregunta":46,"falso":10,"mudo":74}
+espanol-2          es 3 todo junto   {"bien":149,"otra pregunta":45,"falso":11,"mudo":71}
+estacionalidad     en 1 motor        {"mudo":34,"bien":18,"otra pregunta":24}
+estacionalidad     en 2 la fila      {"bien":66,"mudo":6,"otra pregunta":4}
+estacionalidad     en 3 todo junto   {"bien":66,"mudo":6,"otra pregunta":4}
+estacionalidad     es 1 motor        {"mudo":26,"bien":20,"otra pregunta":30}
+estacionalidad     es 2 la fila      {"bien":68,"otra pregunta":4,"mudo":4}
+estacionalidad     es 3 todo junto   {"bien":68,"otra pregunta":4,"mudo":4}
+extremos           en 1 motor        {"otra pregunta":36,"bien":8,"mudo":23,"falso":1}
+extremos           en 2 la fila      {"otra pregunta":16,"bien":45,"mudo":7}
+extremos           en 3 todo junto   {"otra pregunta":16,"bien":45,"mudo":7}
+extremos           es 1 motor        {"bien":11,"otra pregunta":40,"mudo":16,"falso":1}
+extremos           es 2 la fila      {"bien":44,"otra pregunta":21,"mudo":3}
+extremos           es 3 todo junto   {"bien":44,"otra pregunta":21,"mudo":3}
+fallo-programado   en 1 motor        {"mudo":108,"falso":18,"bien":18}
+fallo-programado   en 2 la fila      {"bien":144}
+fallo-programado   en 3 todo junto   {"bien":144}
+fallo-programado   es 1 motor        {"falso":64,"bien":32,"mudo":32}
+fallo-programado   es 2 la fila      {"bien":128}
+fallo-programado   es 3 todo junto   {"bien":128}
+faro-mismo         en 1 motor        {"mudo":9,"bien":10,"falso":2,"otra pregunta":3}
+faro-mismo         en 2 la fila      {"bien":24}
+faro-mismo         en 3 todo junto   {"bien":24}
+faro-mismo         es 1 motor        {"mudo":9,"bien":9,"otra pregunta":6}
+faro-mismo         es 2 la fila      {"bien":24}
+faro-mismo         es 3 todo junto   {"bien":24}
+fila               en 1 motor        {"otra pregunta":34,"bien":22,"mudo":38}
+fila               en 2 la fila      {"bien":76,"mudo":10,"otra pregunta":8}
+fila               en 3 todo junto   {"bien":76,"mudo":10,"otra pregunta":8}
+fila               es 1 motor        {"bien":24,"falso":5,"mudo":33,"otra pregunta":28}
+fila               es 2 la fila      {"bien":67,"otra pregunta":8,"mudo":13,"falso":2}
+fila               es 3 todo junto   {"bien":67,"otra pregunta":8,"mudo":13,"falso":2}
+frecuencia         en 1 motor        {"mudo":29,"otra pregunta":12,"bien":25,"falso":2}
+frecuencia         en 2 la fila      {"bien":63,"falso":3,"mudo":2}
+frecuencia         en 3 todo junto   {"bien":63,"falso":3,"mudo":2}
+frecuencia         es 1 motor        {"mudo":22,"bien":30,"otra pregunta":16}
+frecuencia         es 2 la fila      {"bien":63,"falso":5}
+frecuencia         es 3 todo junto   {"bien":63,"falso":5}
+hipotetico         en 1 motor        {"otra pregunta":14,"falso":16,"bien":2,"mudo":4}
+hipotetico         en 2 la fila      {"bien":34,"falso":2}
+hipotetico         en 3 todo junto   {"bien":34,"falso":2}
+hipotetico         es 1 motor        {"bien":4,"mudo":6,"otra pregunta":12,"falso":14}
+hipotetico         es 2 la fila      {"bien":36}
+hipotetico         es 3 todo junto   {"bien":36}
+historia-2         en 1 motor        {"bien":39,"otra pregunta":17,"mudo":23,"falso":1}
+historia-2         en 2 la fila      {"bien":63,"otra pregunta":9,"mudo":8}
+historia-2         en 3 todo junto   {"bien":63,"otra pregunta":9,"mudo":8}
+historia-2         es 1 motor        {"bien":45,"otra pregunta":21,"mudo":13,"falso":1}
+historia-2         es 2 la fila      {"bien":70,"otra pregunta":7,"mudo":3}
+historia-2         es 3 todo junto   {"bien":70,"otra pregunta":7,"mudo":3}
+ley-uno            en 1 motor        {"otra pregunta":30,"falso":11,"mudo":20,"bien":11}
+ley-uno            en 2 la fila      {"bien":60,"falso":2,"otra pregunta":7,"mudo":3}
+ley-uno            en 3 todo junto   {"bien":61,"falso":2,"otra pregunta":6,"mudo":3}
+ley-uno            es 1 motor        {"otra pregunta":22,"falso":11,"bien":11,"mudo":28}
+ley-uno            es 2 la fila      {"bien":62,"otra pregunta":9,"mudo":1}
+ley-uno            es 3 todo junto   {"bien":63,"otra pregunta":9}
+ley-uno-2          en 1 motor        {"otra pregunta":24,"falso":8,"mudo":21,"bien":5}
+ley-uno-2          en 2 la fila      {"bien":58}
+ley-uno-2          en 3 todo junto   {"bien":58}
+ley-uno-2          es 1 motor        {"otra pregunta":17,"falso":4,"mudo":30,"bien":7}
+ley-uno-2          es 2 la fila      {"bien":58}
+ley-uno-2          es 3 todo junto   {"bien":58}
+metas              en 1 motor        {"falso":21,"mudo":12,"otra pregunta":4,"bien":11}
+metas              en 2 la fila      {"falso":22,"mudo":11,"otra pregunta":4,"bien":11}
+metas              en 3 todo junto   {"bien":48}
+metas              es 1 motor        {"falso":18,"mudo":8,"otra pregunta":10,"bien":12}
+metas              es 2 la fila      {"falso":18,"mudo":8,"otra pregunta":10,"bien":12}
+metas              es 3 todo junto   {"bien":48}
+metas-2            en 1 motor        {"falso":24,"otra pregunta":10,"mudo":10,"bien":4}
+metas-2            en 2 la fila      {"falso":25,"otra pregunta":10,"mudo":10,"bien":3}
+metas-2            en 3 todo junto   {"bien":34,"mudo":4,"falso":8,"otra pregunta":2}
+metas-2            es 1 motor        {"otra pregunta":14,"falso":28,"mudo":4,"bien":2}
+metas-2            es 2 la fila      {"otra pregunta":14,"falso":29,"mudo":4,"bien":1}
+metas-2            es 3 todo junto   {"bien":45,"mudo":2,"falso":1}
+metas-3            en 1 motor        {"falso":18,"mudo":8,"bien":8,"otra pregunta":14}
+metas-3            en 2 la fila      {"falso":18,"mudo":8,"bien":8,"otra pregunta":14}
+metas-3            en 3 todo junto   {"bien":46,"falso":2}
+metas-3            es 1 motor        {"otra pregunta":26,"falso":18,"bien":4}
+metas-3            es 2 la fila      {"otra pregunta":26,"falso":18,"bien":4}
+metas-3            es 3 todo junto   {"bien":48}
+metas-4            en 1 motor        {"mudo":8,"falso":24,"bien":10,"otra pregunta":6}
+metas-4            en 2 la fila      {"mudo":8,"falso":24,"bien":10,"otra pregunta":6}
+metas-4            en 3 todo junto   {"bien":46,"mudo":2}
+metas-4            es 1 motor        {"otra pregunta":12,"falso":32,"mudo":2,"bien":2}
+metas-4            es 2 la fila      {"otra pregunta":12,"falso":32,"mudo":2,"bien":2}
+metas-4            es 3 todo junto   {"bien":46,"falso":2}
+metas-5            en 1 motor        {"falso":22,"otra pregunta":4,"bien":14,"mudo":8}
+metas-5            en 2 la fila      {"falso":23,"otra pregunta":4,"bien":13,"mudo":8}
+metas-5            en 3 todo junto   {"bien":48}
+metas-5            es 1 motor        {"falso":20,"otra pregunta":16,"mudo":6,"bien":6}
+metas-5            es 2 la fila      {"falso":20,"otra pregunta":16,"mudo":6,"bien":6}
+metas-5            es 3 todo junto   {"bien":46,"falso":2}
+metas-6            en 1 motor        {"bien":12,"otra pregunta":29,"mudo":35,"falso":20}
+metas-6            en 2 la fila      {"bien":12,"otra pregunta":28,"mudo":35,"falso":21}
+metas-6            en 3 todo junto   {"bien":83,"falso":6,"otra pregunta":3,"mudo":4}
+metas-6            es 1 motor        {"falso":65,"otra pregunta":17,"bien":10,"mudo":4}
+metas-6            es 2 la fila      {"falso":65,"otra pregunta":17,"bien":10,"mudo":4}
+metas-6            es 3 todo junto   {"bien":94,"falso":2}
+mina-factibilidad  en 1 motor        {"mudo":103}
+mina-factibilidad  en 2 la fila      {"bien":82,"mudo":9,"otra pregunta":12}
+mina-factibilidad  en 3 todo junto   {"bien":82,"mudo":9,"otra pregunta":12}
+mina-factibilidad  es 1 motor        {"mudo":87}
+mina-factibilidad  es 2 la fila      {"bien":63,"mudo":6,"otra pregunta":18}
+mina-factibilidad  es 3 todo junto   {"bien":63,"mudo":6,"otra pregunta":18}
+mina-factibilidad/segunda en 1 motor {"mudo":54}
+mina-factibilidad/segunda en 2 la fila {"bien":33,"mudo":12,"otra pregunta":9}
+mina-factibilidad/segunda en 3 todo junto {"bien":33,"mudo":12,"otra pregunta":9}
+mina-factibilidad/segunda es 1 motor {"mudo":47}
+mina-factibilidad/segunda es 2 la fila {"mudo":31,"bien":10,"otra pregunta":6}
+mina-factibilidad/segunda es 3 todo junto {"mudo":31,"bien":10,"otra pregunta":6}
+mina-oido          en 1 motor        {"mudo":222}
+mina-oido          en 2 la fila      {"mudo":124,"bien":98}
+mina-oido          en 3 todo junto   {"mudo":124,"bien":98}
+mina-oido          es 1 motor        {"mudo":330}
+mina-oido          es 2 la fila      {"mudo":176,"bien":154}
+mina-oido          es 3 todo junto   {"mudo":176,"bien":154}
+mina-oido/segunda  en 1 motor        {"mudo":54}
+mina-oido/segunda  en 2 la fila      {"bien":48,"mudo":6}
+mina-oido/segunda  en 3 todo junto   {"bien":48,"mudo":6}
+mina-oido/segunda  es 1 motor        {"mudo":71}
+mina-oido/segunda  es 2 la fila      {"bien":63,"mudo":5,"otra pregunta":3}
+mina-oido/segunda  es 3 todo junto   {"bien":63,"mudo":5,"otra pregunta":3}
+mina-oido/tercera  en 1 motor        {"mudo":17}
+mina-oido/tercera  en 2 la fila      {"mudo":6,"bien":11}
+mina-oido/tercera  en 3 todo junto   {"mudo":6,"bien":11}
+mina-oido/tercera  es 1 motor        {"mudo":3}
+mina-oido/tercera  es 2 la fila      {"bien":3}
+mina-oido/tercera  es 3 todo junto   {"bien":3}
+mina-remesas       en 1 motor        {"mudo":71}
+mina-remesas       en 2 la fila      {"bien":69,"mudo":2}
+mina-remesas       en 3 todo junto   {"bien":69,"mudo":2}
+mina-remesas       es 1 motor        {"mudo":67}
+mina-remesas       es 2 la fila      {"bien":65,"mudo":2}
+mina-remesas       es 3 todo junto   {"bien":65,"mudo":2}
+mina-remesas/segunda en 1 motor      {"mudo":72}
+mina-remesas/segunda en 2 la fila    {"bien":70,"mudo":2}
+mina-remesas/segunda en 3 todo junto {"bien":70,"mudo":2}
+mina-remesas/segunda es 1 motor      {"mudo":57}
+mina-remesas/segunda es 2 la fila    {"bien":47,"mudo":10}
+mina-remesas/segunda es 3 todo junto {"bien":47,"mudo":10}
+mina-remesas/tercera en 1 motor      {"mudo":76}
+mina-remesas/tercera en 2 la fila    {"mudo":41,"bien":35}
+mina-remesas/tercera en 3 todo junto {"mudo":41,"bien":35}
+mina-remesas/tercera es 1 motor      {"mudo":79}
+mina-remesas/tercera es 2 la fila    {"mudo":34,"bien":44,"otra pregunta":1}
+mina-remesas/tercera es 3 todo junto {"mudo":34,"bien":44,"otra pregunta":1}
+nada               en 1 motor        {"mudo":85,"bien":60,"otra pregunta":23,"falso":2}
+nada               en 2 la fila      {"mudo":82,"bien":61,"otra pregunta":25,"falso":2}
+nada               en 3 todo junto   {"mudo":78,"bien":68,"otra pregunta":23,"falso":1}
+nada               es 1 motor        {"bien":72,"mudo":62,"otra pregunta":31,"falso":5}
+nada               es 2 la fila      {"bien":71,"mudo":61,"otra pregunta":33,"falso":5}
+nada               es 3 todo junto   {"bien":79,"mudo":56,"otra pregunta":30,"falso":5}
+no-pago            en 1 motor        {"mudo":28,"otra pregunta":8}
+no-pago            en 2 la fila      {"bien":36}
+no-pago            en 3 todo junto   {"bien":36}
+no-pago            es 1 motor        {"mudo":26,"falso":1,"otra pregunta":9}
+no-pago            es 2 la fila      {"bien":36}
+no-pago            es 3 todo junto   {"bien":36}
+oido-chico         en 1 motor        {"mudo":66,"otra pregunta":15,"bien":6,"falso":1}
+oido-chico         en 2 la fila      {"mudo":66,"otra pregunta":15,"bien":6,"falso":1}
+oido-chico         en 3 todo junto   {"bien":22,"otra pregunta":12,"mudo":54}
+oido-chico         es 1 motor        {"otra pregunta":20,"mudo":60,"bien":8}
+oido-chico         es 2 la fila      {"otra pregunta":20,"mudo":60,"bien":8}
+oido-chico         es 3 todo junto   {"bien":27,"otra pregunta":14,"mudo":47}
+oido-chico-2       en 1 motor        {"otra pregunta":23,"mudo":102,"bien":16,"falso":3}
+oido-chico-2       en 2 la fila      {"otra pregunta":24,"mudo":100,"bien":17,"falso":3}
+oido-chico-2       en 3 todo junto   {"bien":43,"otra pregunta":16,"mudo":83,"falso":2}
+oido-chico-2       es 1 motor        {"otra pregunta":40,"mudo":86,"falso":2,"bien":16}
+oido-chico-2       es 2 la fila      {"otra pregunta":41,"mudo":84,"falso":2,"bien":17}
+oido-chico-2       es 3 todo junto   {"bien":45,"otra pregunta":31,"mudo":67,"falso":1}
+preguntas          en 1 motor        {"mudo":32,"otra pregunta":32,"bien":3,"falso":20}
+preguntas          en 2 la fila      {"bien":87}
+preguntas          en 3 todo junto   {"bien":87}
+preguntas          es 1 motor        {"bien":3,"falso":39,"otra pregunta":30,"mudo":15}
+preguntas          es 2 la fila      {"bien":87}
+preguntas          es 3 todo junto   {"bien":87}
+promedio           en 1 motor        {"bien":19,"otra pregunta":39,"mudo":22}
+promedio           en 2 la fila      {"bien":67,"otra pregunta":12,"mudo":1}
+promedio           en 3 todo junto   {"bien":67,"otra pregunta":12,"mudo":1}
+promedio           es 1 motor        {"bien":28,"otra pregunta":38,"mudo":14}
+promedio           es 2 la fila      {"bien":66,"otra pregunta":13,"mudo":1}
+promedio           es 3 todo junto   {"bien":66,"otra pregunta":13,"mudo":1}
+ranking            en 1 motor        {"otra pregunta":9,"mudo":28,"bien":29}
+ranking            en 2 la fila      {"bien":63,"mudo":3}
+ranking            en 3 todo junto   {"bien":63,"mudo":3}
+ranking            es 1 motor        {"otra pregunta":33,"mudo":21,"bien":12}
+ranking            es 2 la fila      {"bien":59,"mudo":1,"otra pregunta":6}
+ranking            es 3 todo junto   {"bien":59,"mudo":1,"otra pregunta":6}
+reparto            en 1 motor        {"mudo":27,"bien":7,"falso":2,"otra pregunta":5}
+reparto            en 2 la fila      {"bien":34,"mudo":7}
+reparto            en 3 todo junto   {"bien":34,"mudo":7}
+reparto            es 1 motor        {"mudo":24,"bien":6,"otra pregunta":7,"falso":4}
+reparto            es 2 la fila      {"bien":40,"falso":1}
+reparto            es 3 todo junto   {"bien":40,"falso":1}
+rojo               en 1 motor        {"otra pregunta":18,"falso":6,"mudo":12}
+rojo               en 2 la fila      {"bien":36}
+rojo               en 3 todo junto   {"bien":36}
+rojo               es 1 motor        {"otra pregunta":11,"falso":7,"mudo":15,"bien":3}
+rojo               es 2 la fila      {"bien":36}
+rojo               es 3 todo junto   {"bien":36}
+segundos           en 1 motor        {"bien":109,"mudo":175,"otra pregunta":130,"falso":54}
+segundos           en 2 la fila      {"bien":269,"mudo":117,"otra pregunta":62,"falso":20}
+segundos           en 3 todo junto   {"bien":268,"mudo":114,"otra pregunta":65,"falso":21}
+segundos           es 1 motor        {"bien":99,"otra pregunta":160,"mudo":164,"falso":45}
+segundos           es 2 la fila      {"bien":309,"otra pregunta":51,"mudo":96,"falso":12}
+segundos           es 3 todo junto   {"bien":311,"otra pregunta":53,"mudo":91,"falso":13}
+seguro             en 1 motor        {"otra pregunta":14,"mudo":20,"bien":10}
+seguro             en 2 la fila      {"bien":42,"mudo":2}
+seguro             en 3 todo junto   {"bien":42,"mudo":2}
+seguro             es 1 motor        {"otra pregunta":6,"mudo":28,"bien":10}
+seguro             es 2 la fila      {"bien":42,"otra pregunta":2}
+seguro             es 3 todo junto   {"bien":42,"otra pregunta":2}
+simulador          en 1 motor        {"bien":12,"otra pregunta":9,"mudo":12,"falso":7}
+simulador          en 2 la fila      {"bien":38,"falso":1,"otra pregunta":1}
+simulador          en 3 todo junto   {"bien":38,"falso":1,"otra pregunta":1}
+simulador          es 1 motor        {"mudo":8,"otra pregunta":20,"falso":8,"bien":4}
+simulador          es 2 la fila      {"bien":40}
+simulador          es 3 todo junto   {"bien":40}
+tajadas-oido       en 1 motor        {"mudo":170}
+tajadas-oido       en 2 la fila      {"mudo":145,"bien":23,"otra pregunta":2}
+tajadas-oido       en 3 todo junto   {"mudo":145,"bien":23,"otra pregunta":2}
+tajadas-oido       es 1 motor        {"mudo":460}
+tajadas-oido       es 2 la fila      {"mudo":327,"bien":133}
+tajadas-oido       es 3 todo junto   {"mudo":327,"bien":133}
+veto-historia-2    en 1 motor        {"otra pregunta":16,"mudo":12,"bien":30,"falso":2}
+veto-historia-2    en 2 la fila      {"otra pregunta":14,"mudo":12,"bien":32,"falso":2}
+veto-historia-2    en 3 todo junto   {"bien":42,"mudo":9,"otra pregunta":7,"falso":2}
+veto-historia-2    es 1 motor        {"mudo":18,"otra pregunta":15,"bien":23,"falso":4}
+veto-historia-2    es 2 la fila      {"mudo":15,"otra pregunta":19,"bien":24,"falso":2}
+veto-historia-2    es 3 todo junto   {"bien":42,"otra pregunta":11,"mudo":3,"falso":4}
+veto-remesas       en 1 motor        {"mudo":21,"otra pregunta":14,"bien":16,"falso":1}
+veto-remesas       en 2 la fila      {"bien":51,"otra pregunta":1}
+veto-remesas       en 3 todo junto   {"bien":51,"otra pregunta":1}
+veto-remesas       es 1 motor        {"otra pregunta":14,"bien":19,"mudo":19}
+veto-remesas       es 2 la fila      {"bien":44,"mudo":4,"otra pregunta":4}
+veto-remesas       es 3 todo junto   {"bien":44,"mudo":4,"otra pregunta":4}
+~ fuera en                           {"filas":2359,"oido · disponible":3,"oido · ahorro-futuro":2,"oido · pagado":4,"cede":2,"oido · exportar":2}
+~ fuera es                           {"filas":2599,"oido · pagado":3,"oido · disponible":3,"oido · exportar":3,"cede":1,"metas":1}
