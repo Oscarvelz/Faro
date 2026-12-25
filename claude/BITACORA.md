@@ -93,6 +93,7 @@ Y de fondo, recontrastar todo contra la última versión viva: ~~1.3.1070~~, en 
 | **Si nada sirve, sumar las líneas del libro** | `vuelta-3/` | 96 y 96 de 96 (motor solo, 65 y 62); la suma coincide con la del motor en 183 de 184 | **no pasa** por una de fuera que cambió, a mejor: la puerta decía cero. La misma pieza va a otro examen, `vuelta-4/` |
 | **Revisar lo gastado en un concepto** | `vuelta-4/` | nombres corrientes: 90 y 89 de 96 (motor solo, 71 y 62); 0 de 96 de fuera; ningún acierto anterior perdido | **propuesta** en el sitio de `vuelta/`. Casi toda la mejora viene de «desde octubre» |
 | **¿Lo pagué ese mes?** | `pague/` | 56 y 56 de 56 (motor solo, 13 y 4): el motor dice «Todavía no» de meses ya pagados | pasa el primero; pleno sospechoso, sigue `pague-2/` |
+| **¿Lo pagué ese mes?, otras maneras** | `pague-2/` | 46 y 46 de 48 (motor solo, 14 y 11); 0 de 96 de fuera; calla si queda una palabra que no conoce | **propuesta**, delante de las demás salvo la cuenta y el veto de los dictados |
 
 **Especímenes del motor:** otros dieciséis en `especimenes-3/`, contra la 1.3.1074, muchos de conversación; con mis piezas delante quedan seis (`huecos/`). Dieciséis más en `especimenes-2/`, contra la 1.3.1070; el peor, la meta de ahorro tomada por cuota. diez defectos con su cuenta en `especimenes-motor/`, uno de ellos dudoso.
 
