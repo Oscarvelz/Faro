@@ -69,6 +69,8 @@ class MainActivity : Activity() {
     private var camUri: Uri? = null
     /** The page's camera request (getUserMedia), waiting for the user's answer to the phone's permission dialog. */
     private var camAsk: PermissionRequest? = null
+    /** 1.3.1055: la petición de micrófono de la página, aparcada mientras el teléfono pregunta su permiso. */
+    private var micAsk: PermissionRequest? = null
     @Volatile private var trusted = false
     @Volatile private var pageReady = false
     private var lastBack = 0L
@@ -103,6 +105,8 @@ class MainActivity : Activity() {
         /** Runtime CAMERA permission: for the page's viewfinder, and for a file input with capture. */
         private const val RQ_CAM_VIEW = 13
         private const val RQ_CAM_FILE = 14
+        /** 1.3.1055: Runtime RECORD_AUDIO permission: for the page's dictation (the Advisor's microphone seat). */
+        private const val RQ_MIC_VIEW = 15
         private const val AUTH = BiometricManager.Authenticators.BIOMETRIC_WEAK or BiometricManager.Authenticators.DEVICE_CREDENTIAL
         private const val REPO_RELEASES = "https://api.github.com/repos/Oscarvelz/Faro/releases?per_page=30"
     }
@@ -174,16 +178,33 @@ class MainActivity : Activity() {
         }
         web.webChromeClient = object : WebChromeClient() {
             // Without this answer WebView refuses every getUserMedia: the receipt camera said "not available" on each
-            // phone. Only Faro's page, and only the picture: never the microphone.
+            // phone. Only Faro's page, and only what it asks: the picture for the camera (1.3.1051) and, since 1.3.1055,
+            // the voice for the Advisor's dictation — each behind its own phone permission, asked first, never granted
+            // in bulk and never to another origin.
             override fun onPermissionRequest(r: PermissionRequest) {
                 val video = PermissionRequest.RESOURCE_VIDEO_CAPTURE
-                if (!trusted || r.origin.scheme != "https" || r.origin.host != "oscarvelz.github.io" || video !in r.resources) { r.deny(); return }
-                if (hasCamera()) { r.grant(arrayOf(video)); return }
-                camAsk?.let { old -> runCatching { old.deny() } }
-                camAsk = r
-                requestPermissions(arrayOf(android.Manifest.permission.CAMERA), RQ_CAM_VIEW)
+                val audio = PermissionRequest.RESOURCE_AUDIO_CAPTURE
+                val wantVideo = video in r.resources
+                val wantAudio = audio in r.resources
+                if (!trusted || r.origin.scheme != "https" || r.origin.host != "oscarvelz.github.io" || (!wantVideo && !wantAudio)) { r.deny(); return }
+                if (wantVideo && !hasCamera()) {
+                    camAsk?.let { old -> runCatching { old.deny() } }
+                    camAsk = r
+                    requestPermissions(arrayOf(android.Manifest.permission.CAMERA), RQ_CAM_VIEW)
+                    return
+                }
+                if (wantAudio && !hasMic()) {
+                    micAsk?.let { old -> runCatching { old.deny() } }
+                    micAsk = r
+                    requestPermissions(arrayOf(android.Manifest.permission.RECORD_AUDIO), RQ_MIC_VIEW)
+                    return
+                }
+                val give = mutableListOf<String>()
+                if (wantVideo) give.add(video)
+                if (wantAudio) give.add(audio)
+                r.grant(give.toTypedArray())
             }
-            override fun onPermissionRequestCanceled(r: PermissionRequest) { if (camAsk === r) camAsk = null }
+            override fun onPermissionRequestCanceled(r: PermissionRequest) { if (camAsk === r) camAsk = null; if (micAsk === r) micAsk = null }
             // WebView's own poster is a big grey play button, stretched over the viewfinder while the camera opens.
             override fun getDefaultVideoPoster(): Bitmap = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888)
             override fun onShowFileChooser(v: WebView, cb: ValueCallback<Array<Uri>>, p: FileChooserParams): Boolean {
@@ -274,13 +295,35 @@ class MainActivity : Activity() {
 
     private fun hasCamera() = checkSelfPermission(android.Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED
 
+    /** 1.3.1055: el permiso de micrófono del teléfono, gemelo del de la cámara. */
+    private fun hasMic() = checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
+
     override fun onRequestPermissionsResult(rq: Int, perms: Array<out String>, res: IntArray) {
         super.onRequestPermissionsResult(rq, perms, res)
         when (rq) {
             RQ_CAM_VIEW -> {
                 val r = camAsk ?: return
                 camAsk = null
-                runCatching { if (hasCamera()) r.grant(arrayOf(PermissionRequest.RESOURCE_VIDEO_CAPTURE)) else r.deny() }
+                if (!hasCamera()) { runCatching { r.deny() }; return }
+                // 1.3.1055: si la misma petición también pedía la voz y su permiso aún falta, la petición
+                // sigue su camino a la pregunta del micrófono antes de conceder nada.
+                if (PermissionRequest.RESOURCE_AUDIO_CAPTURE in r.resources && !hasMic()) {
+                    micAsk?.let { old -> runCatching { old.deny() } }
+                    micAsk = r
+                    requestPermissions(arrayOf(android.Manifest.permission.RECORD_AUDIO), RQ_MIC_VIEW)
+                    return
+                }
+                val give = mutableListOf(PermissionRequest.RESOURCE_VIDEO_CAPTURE)
+                if (PermissionRequest.RESOURCE_AUDIO_CAPTURE in r.resources) give.add(PermissionRequest.RESOURCE_AUDIO_CAPTURE)
+                runCatching { r.grant(give.toTypedArray()) }
+            }
+            RQ_MIC_VIEW -> {
+                val r = micAsk ?: return
+                micAsk = null
+                if (!hasMic()) { runCatching { r.deny() }; return }
+                val give = mutableListOf(PermissionRequest.RESOURCE_AUDIO_CAPTURE)
+                if (PermissionRequest.RESOURCE_VIDEO_CAPTURE in r.resources && hasCamera()) give.add(PermissionRequest.RESOURCE_VIDEO_CAPTURE)
+                runCatching { r.grant(give.toTypedArray()) }
             }
             RQ_CAM_FILE -> {
                 val ok = hasCamera() && runCatching { takePhoto() }.isSuccess

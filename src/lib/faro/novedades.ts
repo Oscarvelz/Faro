@@ -50,6 +50,28 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1055",
+    date: "2026-12-24",
+    level: "grande",
+    topic: "asesor",
+    title: {
+      es: "El Asesor ya escucha: dicta tu pregunta",
+      en: "The Advisor listens now: dictate your question",
+    },
+    points: {
+      es: [
+        "Dentro de la barra de preguntar vive un micrófono. Tócalo y dicta tu pregunta: cae escrita en la caja, la revisas y la envías como siempre.",
+        "Mientras escucha, la barra entera se ilumina. Si algo no puede, una línea bajo la barra dice la causa: sin permiso, sin conexión o sin micrófono.",
+        "En la app de Android, el dictado llega con la actualización de la app: Faro pide el permiso de micrófono la primera vez que tocas la puerta, nunca antes.",
+      ],
+      en: [
+        "A microphone now lives inside the ask bar. Tap it and dictate your question: it lands written in the box, you check it, and you send it as always.",
+        "While it listens, the whole bar lights up. If something can't, one line under the bar names the cause: no permission, no connection, or no microphone.",
+        "In the Android app, dictation arrives with the app update: Faro asks for the microphone permission the first time you tap the door, never before.",
+      ],
+    },
+  },
+  {
     version: "1.3.1054",
     date: "2026-12-24",
     level: "menor",

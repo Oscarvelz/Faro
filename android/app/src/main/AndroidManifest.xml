@@ -15,6 +15,10 @@
          MainActivity.pickFiles and CapturePhotoActivity ask first. Not required: a device without a camera installs Faro. -->
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <!-- 1.3.1055: Faro's own microphone (the Advisor's dictation, SpeechRecognition in the page). Asked for the first
+         time the microphone seat is used, never at launch. Not required: a device without a microphone installs Faro. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
     <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
     <queries>
         <intent><action android:name="android.media.action.IMAGE_CAPTURE" /></intent>

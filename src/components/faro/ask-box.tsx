@@ -70,7 +70,7 @@ import { takeTurn } from "@/lib/faro/turns";
  * emitido resuelva a un tema con ruta.
  */
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, ChevronDown, Compass, CreditCard, Flag, History, Hourglass, LogIn, LogOut, PiggyBank, Scale, Send, Settings, Shield, Sunrise, ThumbsDown, ThumbsUp, Wallet, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Compass, CreditCard, Flag, History, Hourglass, LogIn, LogOut, Mic, PiggyBank, Scale, Send, Settings, Shield, Sunrise, ThumbsDown, ThumbsUp, Wallet, X } from "lucide-react";
 import { answerBankQuestion, preparaRespuesta, answerFollowUp, bankChips, classifyBankQuestion, convoAfterFollowUp, convoTurnoMuerto, type AskFrame, type BankResult, type ConvoFrame } from "@/lib/faro/ask2";
 import { alPreguntar, aplicarTurno, sesionVacia, type SesionHilo } from "@/lib/faro/libreta";
 import { pedirCabezas } from "@/lib/faro/cabezas-carga";
@@ -116,6 +116,7 @@ import { componerResumenDia, resumenDeFecha, resumenDiaAjustesDe, resumenPrevio,
 import { weaveFarewellName, weaveGreetingName } from "@/lib/faro/social";
 import { advisorNameOf, askTitle, cleanAdvisorName, greetCallLine, houseQuestion, renameAskBack, renameQuestion, selfIntro, summonLine } from "@/lib/faro/advisorname";
 import { saveAdvisorName } from "@/spa/cloud";
+import { textoDictado, vozDisponible, vozFallo, vozIdioma } from "@/lib/faro/voz";
 
 /** LA PALABRA DEL USUARIO PARA SU CUENTA (Ola 11, integración
  * 1.3.383): de la pregunta que trajo la vuelta («¿cuánto me queda en
@@ -204,6 +205,48 @@ export function AskBox() {
   // (el módulo samples.ts y su cerca con ella); el campo trae una
   // sola pregunta, la del Asesor: «¿Cómo puedo ayudarte?».
   const [text, setText] = useState("");
+  // EL MICRÓFONO (Oscar, 2026-12-24; el motor es el dictado del
+  // sistema por su palabra del 2026-12-22): la puerta vive en la
+  // fila de la caja; lo dictado cae en la caja, provisional en vivo
+  // y editable antes de enviar, y entra por el camino de siempre.
+  // Sin dictado en la vista, la puerta no se pinta (voz.ts).
+  const [escucha, setEscucha] = useState(false);
+  const [vozAviso, setVozAviso] = useState<string | null>(null);
+  const recRef = useRef<{ stop: () => void; abort: () => void } | null>(null);
+  const vozBaseRef = useRef("");
+  const vozCerradoRef = useRef("");
+  useEffect(() => () => { recRef.current?.abort(); }, []);
+  const alternarVoz = () => {
+    if (escucha) { recRef.current?.stop(); return; }
+    const w = window as unknown as Record<string, unknown>;
+    const Ctor = (w["SpeechRecognition"] ?? w["webkitSpeechRecognition"]) as (new () => { start: () => void; stop: () => void; abort: () => void }) | undefined;
+    if (!Ctor) return;
+    const rec = new Ctor() as { start: () => void; stop: () => void; abort: () => void } & Record<string, unknown>;
+    recRef.current = rec;
+    vozBaseRef.current = text;
+    vozCerradoRef.current = "";
+    rec["lang"] = vozIdioma(lang);
+    rec["interimResults"] = true;
+    rec["continuous"] = false;
+    rec["maxAlternatives"] = 1;
+    rec["onresult"] = (e: { resultIndex: number; results: ArrayLike<{ isFinal: boolean; 0: { transcript: string } }> }) => {
+      let provisional = "";
+      for (let i = e.resultIndex; i < e.results.length; i++) {
+        const r = e.results[i]!;
+        if (r.isFinal) vozCerradoRef.current = textoDictado(vozCerradoRef.current, r[0].transcript, "");
+        else provisional = textoDictado(provisional, r[0].transcript, "");
+      }
+      setText(textoDictado(vozBaseRef.current, vozCerradoRef.current, provisional));
+    };
+    rec["onerror"] = (e: { error: string }) => {
+      const aviso = vozFallo(e.error, lang);
+      if (aviso) setVozAviso(aviso);
+      setEscucha(false);
+    };
+    rec["onend"] = () => setEscucha(false);
+    setVozAviso(null);
+    try { rec.start(); setEscucha(true); } catch { setVozAviso(vozFallo("start", lang)); }
+  };
   const [result, setResult] = useState<BankResult | null>(null);
   const [asked, setAsked] = useState("");
   // TUS PREGUNTAS (1.3.923): la página del registro vive como vista de
@@ -1219,21 +1262,29 @@ export function AskBox() {
         ) : null}
       </div>
       <div className="ask-row">
-        <textarea
-          ref={taRef}
-          className="ask-input"
-          data-anchor="ask-input"
-          rows={1}
-          value={text}
-          placeholder={L("¿Cómo puedo ayudarte?", "How can I help you?")}
-          onFocus={() => setNear(true)}
-          onChange={(e) => setText(e.target.value)}
-          onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask(text); } }}
-        />
+        <div className={`ask-field${escucha ? " is-on" : ""}`}>
+          <textarea
+            ref={taRef}
+            className="ask-input"
+            data-anchor="ask-input"
+            rows={1}
+            value={text}
+            placeholder={L("¿Cómo puedo ayudarte?", "How can I help you?")}
+            onFocus={() => setNear(true)}
+            onChange={(e) => setText(e.target.value)}
+            onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask(text); } }}
+          />
+          {vozDisponible() ? (
+            <button type="button" className="ask-mic" data-anchor="ask-mic" onClick={alternarVoz} aria-label={L("Dictar por voz", "Dictate by voice")} aria-pressed={escucha}>
+              <Mic size={16} />
+            </button>
+          ) : null}
+        </div>
         <button type="button" className="ask-go" data-anchor="ask-go" onClick={() => ask(text)} aria-label={L("Preguntar", "Ask")}>
           <Send size={15} />
         </button>
       </div>
+      {vozAviso ? <div className="ask-voz-aviso" role="status">{vozAviso}</div> : null}
       {(result || caps || relato || programa || orden || crear || expediente || expCorte || expQue) && asked ? (
         <div className="ask-q-wrap">
           <button type="button" className="ask-q" data-anchor="ask-q" onClick={editAsked} aria-label={L("Reeditar tu pregunta", "Re-edit your question")}>

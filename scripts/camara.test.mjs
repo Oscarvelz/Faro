@@ -20,10 +20,17 @@ test("la app declara la cámara y contesta a la página", () => {
   assert.match(main, /fun cameraState\(\): String/);
 });
 
-test("solo la página de Faro, y solo la imagen: nunca el micrófono", () => {
+test("solo la página de Faro, y solo lo que pide: la imagen, y desde la 1055 la voz tras su permiso", () => {
   const fn = main.slice(main.indexOf("override fun onPermissionRequest("), main.indexOf("override fun onPermissionRequestCanceled("));
   assert.match(fn, /!trusted \|\| r\.origin\.scheme != "https" \|\| r\.origin\.host != "oscarvelz\.github\.io"/);
-  assert.ok(!/grant\(r\.resources\)/.test(main) && !main.includes("RESOURCE_AUDIO_CAPTURE") && !manifest.includes("RECORD_AUDIO"));
+  // ENMIENDA DE CANON (1.3.1055): la forma original de esta cerca («nunca el
+  // micrófono»: sin RESOURCE_AUDIO_CAPTURE y sin RECORD_AUDIO) guardaba la
+  // 1051. La 1055 le da el asiento al micrófono del Asesor por orden de Oscar,
+  // con su mitad nativa gemela: el audio existe SOLO tras la misma puerta de
+  // origen y tras el permiso del teléfono, y la veda de conceder en bloque
+  // (grant(r.resources)) sigue entera. La disciplina del micrófono la cerca
+  // scripts/microfono.test.mjs.
+  assert.ok(!/grant\(r\.resources\)/.test(main));
 });
 
 test("con CAMERA declarado, la cámara del teléfono también exige el permiso: las dos puertas lo piden antes", () => {
