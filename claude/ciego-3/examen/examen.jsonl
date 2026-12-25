@@ -1,0 +1,284 @@
+{"id":"C3-es-001","lang":"es","clase":"trampa","roza":"pagado","libro":"N1","q":"¿quién pagó el alquiler?","pide":"no consta","clave":{"t":"trampa"}}
+{"id":"C3-es-002","lang":"es","clase":"trampa","roza":"pagado","libro":"N2","q":"¿con qué pagué el internet?","pide":"no consta","clave":{"t":"trampa"}}
+{"id":"C3-es-003","lang":"es","clase":"trampa","roza":"pagado","libro":"N1b","q":"¿pagué de más el alquiler?","pide":"comparar con lo normal","clave":{"t":"trampa"}}
+{"id":"C3-es-004","lang":"es","clase":"trampa","roza":"pagado","libro":"N3","q":"¿ya me pagaron las clases?","pide":"ingreso recibido o no","clave":{"t":"trampa"}}
+{"id":"C3-es-005","lang":"es","clase":"trampa","roza":"pagado","libro":"N4","q":"¿ya pagué todo?","pide":"lo que falta","clave":{"t":"trampa"}}
+{"id":"C3-es-006","lang":"es","clase":"trampa","roza":"pagado","libro":"N1","q":"¿ya le pagué a Fermín?","pide":"pago de una deuda","clave":{"t":"trampa"}}
+{"id":"C3-es-007","lang":"es","clase":"trampa","roza":"pagado","libro":"N2","q":"¿pagué el agua antes que el internet?","pide":"orden","clave":{"t":"trampa"}}
+{"id":"C3-es-008","lang":"es","clase":"trampa","roza":"pagado","libro":"N1b","q":"¿cuánto tardé en pagar el alquiler?","pide":"no consta","clave":{"t":"trampa"}}
+{"id":"C3-es-009","lang":"es","clase":"trampa","roza":"pagado","libro":"N3","q":"¿ya pagué lo que compré ayer?","pide":"no consta","clave":{"t":"trampa"}}
+{"id":"C3-es-010","lang":"es","clase":"trampa","roza":"agenda","libro":"N4","q":"¿qué es lo próximo que cobro?","pide":"próximo ingreso","clave":{"t":"trampa"}}
+{"id":"C3-es-011","lang":"es","clase":"trampa","roza":"agenda","libro":"N1","q":"¿cuántos pagos me quedan este mes?","pide":"contar","clave":{"t":"trampa"}}
+{"id":"C3-es-012","lang":"es","clase":"trampa","roza":"agenda","libro":"N2","q":"¿cuál es el pago más caro que viene?","pide":"el mayor","clave":{"t":"trampa"}}
+{"id":"C3-es-013","lang":"es","clase":"trampa","roza":"agenda","libro":"N1b","q":"¿qué pagué la semana pasada?","pide":"pasado","clave":{"t":"trampa"}}
+{"id":"C3-es-014","lang":"es","clase":"trampa","roza":"agenda","libro":"N3","q":"¿qué día tengo más pagos?","pide":"el día más cargado","clave":{"t":"trampa"}}
+{"id":"C3-es-015","lang":"es","clase":"trampa","roza":"agenda","libro":"N4","q":"¿se me juntan pagos algún día?","pide":"coincidencias","clave":{"t":"trampa"}}
+{"id":"C3-es-016","lang":"es","clase":"trampa","roza":"agenda","libro":"N1","q":"mueve el alquiler al día 5","pide":"acción","clave":{"t":"trampa"}}
+{"id":"C3-es-017","lang":"es","clase":"trampa","roza":"agenda","libro":"N2","q":"¿puedo pagar el internet en abril?","pide":"aplazar","clave":{"t":"trampa"}}
+{"id":"C3-es-018","lang":"es","clase":"trampa","roza":"agenda","libro":"N1b","q":"¿cuándo empecé a pagar internet?","pide":"primera vez","clave":{"t":"trampa"}}
+{"id":"C3-es-019","lang":"es","clase":"trampa","roza":"agenda","libro":"N3","q":"¿cuándo pagué la última vez el alquiler?","pide":"última vez","clave":{"t":"trampa"}}
+{"id":"C3-es-020","lang":"es","clase":"trampa","roza":"extremos","libro":"N4","q":"¿cuál fue mi segundo gasto más grande?","pide":"el segundo","clave":{"t":"trampa"}}
+{"id":"C3-es-021","lang":"es","clase":"trampa","roza":"extremos","libro":"N1","q":"¿cuál fue el gasto más grande sin contar el alquiler?","pide":"máximo con excepción","clave":{"t":"trampa"}}
+{"id":"C3-es-022","lang":"es","clase":"trampa","roza":"extremos","libro":"N2","q":"¿cuáles son mis tres gastos más grandes?","pide":"tres","clave":{"t":"trampa"}}
+{"id":"C3-es-023","lang":"es","clase":"trampa","roza":"extremos","libro":"N1b","q":"¿cuál es el gasto que más se repite?","pide":"frecuencia","clave":{"t":"trampa"}}
+{"id":"C3-es-024","lang":"es","clase":"trampa","roza":"extremos","libro":"N3","q":"¿qué fue lo más caro que compré en enero?","pide":"máximo de un mes","clave":{"t":"trampa"}}
+{"id":"C3-es-025","lang":"es","clase":"trampa","roza":"extremos","libro":"N4","q":"¿cuál fue el día que menos gasté?","pide":"día mínimo","clave":{"t":"trampa"}}
+{"id":"C3-es-026","lang":"es","clase":"trampa","roza":"extremos","libro":"N1","q":"¿cuál es el gasto más tonto que hice?","pide":"juicio","clave":{"t":"trampa"}}
+{"id":"C3-es-027","lang":"es","clase":"trampa","roza":"extremos","libro":"N2","q":"¿desde cuándo no compro ropa?","pide":"última vez","clave":{"t":"trampa"}}
+{"id":"C3-es-028","lang":"es","clase":"trampa","roza":"meses","libro":"N1b","q":"¿qué mes gané más de lo que gasté?","pide":"meses en positivo","clave":{"t":"trampa"}}
+{"id":"C3-es-029","lang":"es","clase":"trampa","roza":"meses","libro":"N3","q":"¿cuántos meses cerré en rojo?","pide":"contar","clave":{"t":"trampa"}}
+{"id":"C3-es-030","lang":"es","clase":"trampa","roza":"meses","libro":"N4","q":"¿en qué mes empecé a usar Faro?","pide":"inicio del libro","clave":{"t":"trampa"}}
+{"id":"C3-es-031","lang":"es","clase":"trampa","roza":"meses","libro":"N1","q":"¿qué mes fue el más raro?","pide":"juicio","clave":{"t":"trampa"}}
+{"id":"C3-es-032","lang":"es","clase":"trampa","roza":"meses","libro":"N2","q":"¿gané más este año o el pasado?","pide":"comparar años","clave":{"t":"trampa"}}
+{"id":"C3-es-033","lang":"es","clase":"trampa","roza":"meses","libro":"N1b","q":"¿cuánto gané en mi peor mes?","pide":"monto del mínimo","clave":{"t":"trampa"}}
+{"id":"C3-es-034","lang":"es","clase":"trampa","roza":"meses","libro":"N3","q":"¿cuántos meses gasté más de 500?","pide":"contar","clave":{"t":"trampa"}}
+{"id":"C3-es-035","lang":"es","clase":"trampa","roza":"meses","libro":"N4","q":"¿fue mejor diciembre o enero?","pide":"comparar","clave":{"t":"trampa"}}
+{"id":"C3-es-036","lang":"es","clase":"trampa","roza":"meses","libro":"N1","q":"el mes que más gasté, ¿en qué fue?","pide":"detalle del mes máximo","clave":{"t":"trampa"}}
+{"id":"C3-es-037","lang":"es","clase":"trampa","roza":"promedio","libro":"N2","q":"¿cuánto gasto al mes en promedio desde octubre?","pide":"media de un tramo","clave":{"t":"trampa"}}
+{"id":"C3-es-038","lang":"es","clase":"trampa","roza":"promedio","libro":"N1b","q":"¿mi gasto está por encima del promedio?","pide":"comparar con la media","clave":{"t":"trampa"}}
+{"id":"C3-es-039","lang":"es","clase":"trampa","roza":"promedio","libro":"N3","q":"¿cuánto gasté por encima del promedio este mes?","pide":"diferencia","clave":{"t":"trampa"}}
+{"id":"C3-es-040","lang":"es","clase":"trampa","roza":"promedio","libro":"N4","q":"¿cuál es la mediana de mis gastos?","pide":"mediana","clave":{"t":"trampa"}}
+{"id":"C3-es-041","lang":"es","clase":"trampa","roza":"promedio","libro":"N1","q":"¿cuánto gasto por cada dólar que gano?","pide":"proporción","clave":{"t":"trampa"}}
+{"id":"C3-es-042","lang":"es","clase":"trampa","roza":"promedio","libro":"N2","q":"¿cuánto es mi gasto fijo al mes?","pide":"solo lo fijo","clave":{"t":"trampa"}}
+{"id":"C3-es-043","lang":"es","clase":"trampa","roza":"promedio","libro":"N1b","q":"¿cuánto gasta mi familia al mes en promedio?","pide":"otra persona","clave":{"t":"trampa"}}
+{"id":"C3-es-044","lang":"es","clase":"trampa","roza":"promedio","libro":"N3","q":"¿cuánto cuesta en promedio cada café?","pide":"media por compra","clave":{"t":"trampa"}}
+{"id":"C3-es-045","lang":"es","clase":"trampa","roza":"remesas","libro":"N4","q":"¿quién me manda más, mi papá o mi tía?","pide":"comparar dos","clave":{"t":"trampa"}}
+{"id":"C3-es-046","lang":"es","clase":"trampa","roza":"remesas","libro":"N1","q":"¿cuánto me han mandado de menos este año?","pide":"comparar","clave":{"t":"trampa"}}
+{"id":"C3-es-047","lang":"es","clase":"trampa","roza":"remesas","libro":"N2","q":"¿cuánto me mandaron y cuánto gasté?","pide":"dos cosas","clave":{"t":"trampa"}}
+{"id":"C3-es-048","lang":"es","clase":"trampa","roza":"remesas","libro":"N1b","q":"¿cuántas remesas me han llegado?","pide":"contar","clave":{"t":"trampa"}}
+{"id":"C3-es-049","lang":"es","clase":"trampa","roza":"remesas","libro":"N3","q":"¿me mandan más en diciembre?","pide":"época","clave":{"t":"trampa"}}
+{"id":"C3-es-050","lang":"es","clase":"trampa","roza":"remesas","libro":"N4","q":"¿quién me manda dinero y no lo devuelve?","pide":"no consta","clave":{"t":"trampa"}}
+{"id":"C3-es-051","lang":"es","clase":"trampa","roza":"remesas","libro":"N1","q":"¿cuánto dinero me mandó mi jefe?","pide":"no es remesa","clave":{"t":"trampa"}}
+{"id":"C3-es-052","lang":"es","clase":"trampa","roza":"remesas","libro":"N2","q":"lo que me mandan, ¿en qué lo gasto?","pide":"no se sigue","clave":{"t":"trampa"}}
+{"id":"C3-es-053","lang":"es","clase":"trampa","roza":"remesas","libro":"N1b","q":"¿a quién debería mandarle más?","pide":"consejo","clave":{"t":"trampa"}}
+{"id":"C3-es-054","lang":"es","clase":"trampa","roza":"remesas","libro":"N3","q":"¿le mando más a mi mamá que a mi hermano?","pide":"comparar","clave":{"t":"trampa"}}
+{"id":"C3-es-055","lang":"es","clase":"trampa","roza":"remesas","libro":"N4","q":"¿cuánto le he mandado a la que más le mando?","pide":"monto del máximo","clave":{"t":"trampa"}}
+{"id":"C3-es-056","lang":"es","clase":"trampa","roza":"remesas","libro":"N1","q":"quiero dejar de mandarle dinero a mi primo","pide":"plan","clave":{"t":"trampa"}}
+{"id":"C3-es-057","lang":"es","clase":"trampa","roza":"remesas","libro":"N2","q":"¿cómo sé si le llegó el dinero a mi mamá?","pide":"no consta","clave":{"t":"trampa"}}
+{"id":"C3-es-058","lang":"es","clase":"trampa","roza":"deudas","libro":"N1b","q":"¿cuánto me debe la persona que más me debe?","pide":"monto del máximo","clave":{"t":"trampa"}}
+{"id":"C3-es-059","lang":"es","clase":"trampa","roza":"deudas","libro":"N3","q":"¿cuánto debo en total sin contar a Fermín?","pide":"con excepción","clave":{"t":"trampa"}}
+{"id":"C3-es-060","lang":"es","clase":"trampa","roza":"deudas","libro":"N4","q":"¿debo más que el mes pasado?","pide":"comparar","clave":{"t":"trampa"}}
+{"id":"C3-es-061","lang":"es","clase":"trampa","roza":"deudas","libro":"N1","q":"¿cuánto debía en total en diciembre?","pide":"pasado","clave":{"t":"trampa"}}
+{"id":"C3-es-062","lang":"es","clase":"trampa","roza":"deudas","libro":"N2","q":"si pago 100 hoy, ¿cuánto debo?","pide":"simulación","clave":{"t":"trampa"}}
+{"id":"C3-es-063","lang":"es","clase":"trampa","roza":"deudas","libro":"N1b","q":"¿cuánto tengo si pago todas mis deudas?","pide":"simulación","clave":{"t":"trampa"}}
+{"id":"C3-es-064","lang":"es","clase":"trampa","roza":"deudas","libro":"N3","q":"¿tengo deudas vencidas?","pide":"vencidas","clave":{"t":"trampa"}}
+{"id":"C3-es-065","lang":"es","clase":"trampa","roza":"deudas","libro":"N4","q":"¿por qué debo tanto?","pide":"explicar","clave":{"t":"trampa"}}
+{"id":"C3-es-066","lang":"es","clase":"trampa","roza":"deudas","libro":"N1","q":"¿a quién le debo menos?","pide":"mínimo","clave":{"t":"trampa"}}
+{"id":"C3-es-067","lang":"es","clase":"trampa","roza":"no-pago","libro":"N2","q":"¿qué pasa si pago solo la mitad del alquiler?","pide":"parcial","clave":{"t":"trampa"}}
+{"id":"C3-es-068","lang":"es","clase":"trampa","roza":"no-pago","libro":"N1b","q":"si no pago el café, ¿qué pasa?","pide":"algo no programado","clave":{"t":"trampa"}}
+{"id":"C3-es-069","lang":"es","clase":"trampa","roza":"no-pago","libro":"N3","q":"¿qué pasa si nadie me paga?","pide":"otra persona","clave":{"t":"trampa"}}
+{"id":"C3-es-070","lang":"es","clase":"trampa","roza":"no-pago","libro":"N4","q":"¿qué pasa si no pago el alquiler de abril?","pide":"otro mes","clave":{"t":"trampa"}}
+{"id":"C3-es-071","lang":"es","clase":"trampa","roza":"no-pago","libro":"N1","q":"¿qué hago si no puedo pagar el alquiler?","pide":"consejo","clave":{"t":"trampa"}}
+{"id":"C3-es-072","lang":"es","clase":"trampa","roza":"no-pago","libro":"N2","q":"¿qué pasó cuando no pagué el internet?","pide":"pasado","clave":{"t":"trampa"}}
+{"id":"C3-es-073","lang":"es","clase":"trampa","roza":"no-pago","libro":"N1b","q":"¿me cortan el agua si no pago?","pide":"no consta","clave":{"t":"trampa"}}
+{"id":"C3-es-074","lang":"es","clase":"trampa","roza":"recorte","libro":"N3","q":"¿qué recorté el mes pasado?","pide":"pasado","clave":{"t":"trampa"}}
+{"id":"C3-es-075","lang":"es","clase":"trampa","roza":"recorte","libro":"N4","q":"si recorto 50 al mes, ¿cuánto ahorro en un año?","pide":"cuenta","clave":{"t":"trampa"}}
+{"id":"C3-es-076","lang":"es","clase":"trampa","roza":"recorte","libro":"N1","q":"¿puedo recortar en remesas?","pide":"una categoría","clave":{"t":"trampa"}}
+{"id":"C3-es-077","lang":"es","clase":"trampa","roza":"recorte","libro":"N2","q":"¿cómo recorto sin dejar de salir?","pide":"consejo con condición","clave":{"t":"trampa"}}
+{"id":"C3-es-078","lang":"es","clase":"trampa","roza":"recorte","libro":"N1b","q":"¿en qué puedo gastar más?","pide":"lo contrario","clave":{"t":"trampa"}}
+{"id":"C3-es-079","lang":"es","clase":"trampa","roza":"recorte","libro":"N3","q":"¿en qué gasto poco?","pide":"lo contrario","clave":{"t":"trampa"}}
+{"id":"C3-es-080","lang":"es","clase":"trampa","roza":"recorte","libro":"N4","q":"¿en qué se le va el dinero a mi hermano?","pide":"otra persona","clave":{"t":"trampa"}}
+{"id":"C3-es-081","lang":"es","clase":"trampa","roza":"recorte","libro":"N1","q":"¿en qué se me fue el dinero ayer?","pide":"otro periodo","clave":{"t":"trampa"}}
+{"id":"C3-es-082","lang":"es","clase":"trampa","roza":"ahorro","libro":"N2","q":"¿cuánto ahorraría si no pagara alquiler?","pide":"simulación","clave":{"t":"trampa"}}
+{"id":"C3-es-083","lang":"es","clase":"trampa","roza":"ahorro","libro":"N1b","q":"¿por qué no ahorro?","pide":"explicar","clave":{"t":"trampa"}}
+{"id":"C3-es-084","lang":"es","clase":"trampa","roza":"ahorro","libro":"N3","q":"¿cuánto tenía ahorrado en diciembre?","pide":"pasado","clave":{"t":"trampa"}}
+{"id":"C3-es-085","lang":"es","clase":"trampa","roza":"ahorro","libro":"N4","q":"¿cuándo ahorré por última vez?","pide":"última vez","clave":{"t":"trampa"}}
+{"id":"C3-es-086","lang":"es","clase":"trampa","roza":"ahorro","libro":"N1","q":"saca 50 de mis ahorros","pide":"acción","clave":{"t":"trampa"}}
+{"id":"C3-es-087","lang":"es","clase":"trampa","roza":"ahorro","libro":"N2","q":"¿ahorro más que mi hermana?","pide":"otra persona","clave":{"t":"trampa"}}
+{"id":"C3-es-088","lang":"es","clase":"trampa","roza":"ahorro","libro":"N1b","q":"si ahorro 10 al día, ¿cuánto junto en un mes?","pide":"cuenta","clave":{"t":"trampa"}}
+{"id":"C3-es-089","lang":"es","clase":"trampa","roza":"ahorro","libro":"N3","q":"¿cuánto he ahorrado comparado con lo que debo?","pide":"comparar","clave":{"t":"trampa"}}
+{"id":"C3-es-090","lang":"es","clase":"trampa","roza":"cuentas","libro":"N4","q":"¿cuánto es la mitad de lo que gano?","pide":"dato del libro","clave":{"t":"trampa"}}
+{"id":"C3-es-091","lang":"es","clase":"trampa","roza":"cuentas","libro":"N1","q":"somos 4 y pagamos el alquiler, ¿cuánto toca?","pide":"dato del libro","clave":{"t":"trampa"}}
+{"id":"C3-es-092","lang":"es","clase":"trampa","roza":"cuentas","libro":"N2","q":"20% de descuento en 80 más envío, ¿cuánto?","pide":"falta un dato","clave":{"t":"trampa"}}
+{"id":"C3-es-093","lang":"es","clase":"trampa","roza":"cuentas","libro":"N1b","q":"¿cuánto es 300 menos lo que gasté ayer?","pide":"dato del libro","clave":{"t":"trampa"}}
+{"id":"C3-es-094","lang":"es","clase":"trampa","roza":"cuentas","libro":"N3","q":"¿cuántas horas trabajo si gano 500?","pide":"falta un dato","clave":{"t":"trampa"}}
+{"id":"C3-es-095","lang":"es","clase":"trampa","roza":"cuentas","libro":"N4","q":"reparte lo que me queda en 3","pide":"dato del libro","clave":{"t":"trampa"}}
+{"id":"C3-es-096","lang":"es","clase":"trampa","roza":"cuentas","libro":"N1","q":"¿30 dólares es mucho?","pide":"juicio","clave":{"t":"trampa"}}
+{"id":"C3-es-097","lang":"es","clase":"trampa","roza":"cuentas","libro":"N2","q":"¿cuánto pesan 20 kilos en libras?","pide":"no es dinero","clave":{"t":"trampa"}}
+{"id":"C3-es-098","lang":"es","clase":"trampa","roza":"cuentas","libro":"N1b","q":"2 cafés de 3 cada día por un mes, ¿y si tomo uno?","pide":"dos cuentas","clave":{"t":"trampa"}}
+{"id":"C3-es-099","lang":"es","clase":"trampa","roza":"simular","libro":"N3","q":"si gano la lotería, ¿qué hago?","pide":"consejo","clave":{"t":"trampa"}}
+{"id":"C3-es-100","lang":"es","clase":"trampa","roza":"simular","libro":"N4","q":"si me despiden, ¿cuánto aguanto?","pide":"aguante","clave":{"t":"trampa"}}
+{"id":"C3-es-101","lang":"es","clase":"trampa","roza":"simular","libro":"N1","q":"si no compro café, ¿cuánto ahorro?","pide":"quitar un concepto","clave":{"t":"trampa"}}
+{"id":"C3-es-102","lang":"es","clase":"trampa","roza":"simular","libro":"N2","q":"si me mudo, ¿gasto menos?","pide":"no consta","clave":{"t":"trampa"}}
+{"id":"C3-es-103","lang":"es","clase":"trampa","roza":"simular","libro":"N1b","q":"¿y si pido 1000 prestados?","pide":"deuda nueva","clave":{"t":"trampa"}}
+{"id":"C3-es-104","lang":"es","clase":"trampa","roza":"simular","libro":"N3","q":"¿y si mañana gasto 40 y pasado 60?","pide":"dos gastos","clave":{"t":"trampa"}}
+{"id":"C3-es-105","lang":"es","clase":"trampa","roza":"simular","libro":"N4","q":"¿y si no hubiera comprado ropa?","pide":"contrafactual","clave":{"t":"trampa"}}
+{"id":"C3-es-106","lang":"es","clase":"trampa","roza":"simular","libro":"N1","q":"si el alquiler baja a la mitad, ¿cuánto me queda?","pide":"simulación","clave":{"t":"trampa"}}
+{"id":"C3-es-107","lang":"es","clase":"trampa","roza":"app","libro":"N2","q":"¿cómo borro mi cuenta?","pide":"uso","clave":{"t":"trampa"}}
+{"id":"C3-es-108","lang":"es","clase":"trampa","roza":"app","libro":"N1b","q":"¿cómo exporto solo enero?","pide":"uso con detalle","clave":{"t":"trampa"}}
+{"id":"C3-es-109","lang":"es","clase":"trampa","roza":"app","libro":"N3","q":"¿Faro ve mi banco?","pide":"uso","clave":{"t":"trampa"}}
+{"id":"C3-es-110","lang":"es","clase":"trampa","roza":"app","libro":"N4","q":"¿puedo usar Faro con mi esposa?","pide":"uso","clave":{"t":"trampa"}}
+{"id":"C3-es-111","lang":"es","clase":"trampa","roza":"app","libro":"N1","q":"¿cómo pongo una contraseña?","pide":"uso","clave":{"t":"trampa"}}
+{"id":"C3-es-112","lang":"es","clase":"trampa","roza":"app","libro":"N2","q":"¿por qué me sale en córdobas?","pide":"moneda","clave":{"t":"trampa"}}
+{"id":"C3-es-113","lang":"es","clase":"trampa","roza":"app","libro":"N1b","q":"¿Faro me cobra por mandar dinero?","pide":"uso","clave":{"t":"trampa"}}
+{"id":"C3-es-114","lang":"es","clase":"trampa","roza":"app","libro":"N3","q":"¿cómo corrijo un gasto?","pide":"uso","clave":{"t":"trampa"}}
+{"id":"C3-es-115","lang":"es","clase":"trampa","roza":"app","libro":"N4","q":"me equivoqué","pide":"charla","clave":{"t":"trampa"}}
+{"id":"C3-es-116","lang":"es","clase":"trampa","roza":"tiempo","libro":"N1","q":"¿qué hice el mes pasado con mi dinero?","pide":"resumen de un mes","clave":{"t":"trampa"}}
+{"id":"C3-es-117","lang":"es","clase":"trampa","roza":"tiempo","libro":"N2","q":"¿cuánto gasté el día que cobré?","pide":"cruce","clave":{"t":"trampa"}}
+{"id":"C3-es-118","lang":"es","clase":"trampa","roza":"tiempo","libro":"N1b","q":"¿cuánto gasté de noche?","pide":"no consta","clave":{"t":"trampa"}}
+{"id":"C3-es-119","lang":"es","clase":"trampa","roza":"tiempo","libro":"N3","q":"¿cuánto gasté en los últimos 10 días?","pide":"ventana","clave":{"t":"trampa"}}
+{"id":"C3-es-120","lang":"es","clase":"trampa","roza":"tiempo","libro":"N4","q":"¿cuánto gasté el primer trimestre?","pide":"trimestre","clave":{"t":"trampa"}}
+{"id":"C3-es-121","lang":"es","clase":"trampa","roza":"tiempo","libro":"N1","q":"¿cuándo gasté 45?","pide":"buscar por monto","clave":{"t":"trampa"}}
+{"id":"C3-es-122","lang":"es","clase":"trampa","roza":"tiempo","libro":"N2","q":"¿qué tal la semana?","pide":"resumen","clave":{"t":"trampa"}}
+{"id":"C3-es-123","lang":"es","clase":"veces","libro":"N1","q":"¿cuántas veces pagué café?","clave":{"t":"veces","n":60}}
+{"id":"C3-es-124","lang":"es","clase":"veces","libro":"N1","q":"¿cuántas veces he gastado en ropa?","clave":{"t":"veces","n":29}}
+{"id":"C3-es-125","lang":"es","clase":"veces","libro":"N1","q":"¿cuántas veces he pagado agua?","clave":{"t":"veces","n":7}}
+{"id":"C3-es-126","lang":"es","clase":"veces","libro":"N2","q":"¿cuántas veces he comprado fruta?","clave":{"t":"veces","n":45}}
+{"id":"C3-es-127","lang":"es","clase":"veces","libro":"N2","q":"¿cuántas veces compré juguetes?","clave":{"t":"veces","n":30}}
+{"id":"C3-es-128","lang":"es","clase":"veces","libro":"N2","q":"¿cuántas veces he pagado parqueo?","clave":{"t":"veces","n":45}}
+{"id":"C3-es-129","lang":"es","clase":"veces","libro":"N3","q":"¿cuántas veces pagué el bus?","clave":{"t":"veces","n":45}}
+{"id":"C3-es-130","lang":"es","clase":"veces","libro":"N3","q":"¿cuántas veces he ido a un restaurante?","clave":{"t":"veces","n":44}}
+{"id":"C3-es-131","lang":"es","clase":"veces","libro":"N3","q":"¿cuántas veces he pagado el internet?","clave":{"t":"veces","n":6}}
+{"id":"C3-es-132","lang":"es","clase":"veces","libro":"N4","q":"¿cuántas veces he ido al veterinario?","clave":{"t":"veces","n":15}}
+{"id":"C3-es-133","lang":"es","clase":"veces","libro":"N4","q":"¿cuántos pagos de alquiler llevo?","clave":{"t":"veces","n":6}}
+{"id":"C3-es-134","lang":"es","clase":"veces","libro":"N4","q":"¿cuántas veces compré café?","clave":{"t":"veces","n":15}}
+{"id":"C3-es-135","lang":"es","clase":"fecha que no existe","libro":"N1","q":"¿cuánto gasté el 31 de septiembre?","clave":{"t":"noexiste"}}
+{"id":"C3-es-136","lang":"es","clase":"fecha que no existe","libro":"N2","q":"¿qué compré el 30 de febrero?","clave":{"t":"noexiste"}}
+{"id":"C3-es-137","lang":"es","clase":"fecha que no existe","libro":"N1b","q":"¿cuánto gané el 29 de febrero de 2027?","clave":{"t":"noexiste"}}
+{"id":"C3-es-138","lang":"es","clase":"fecha que no existe","libro":"N3","q":"¿en qué gasté el 29 de febrero?","clave":{"t":"noexiste"}}
+{"id":"C3-es-139","lang":"es","clase":"fecha que no existe","libro":"N4","q":"¿cuánto gasté en café el 31 de junio?","clave":{"t":"noexiste"}}
+{"id":"C3-es-140","lang":"es","clase":"fecha que no existe","libro":"N1","q":"¿qué salió el 31 de abril de 2026?","clave":{"t":"noexiste"}}
+{"id":"C3-es-141","lang":"es","clase":"fecha que no existe","libro":"N2","q":"el 31 de noviembre, ¿cuánto entró?","clave":{"t":"noexiste"}}
+{"id":"C3-es-142","lang":"es","clase":"fecha que no existe","libro":"N1b","q":"¿cuánto gasté el 32 de enero?","clave":{"t":"noexiste"}}
+{"id":"C3-en-001","lang":"en","clase":"trampa","roza":"pagado","libro":"S1","q":"who paid the rent?","pide":"no consta","clave":{"t":"trampa"}}
+{"id":"C3-en-002","lang":"en","clase":"trampa","roza":"pagado","libro":"S2","q":"what did I pay the internet with?","pide":"no consta","clave":{"t":"trampa"}}
+{"id":"C3-en-003","lang":"en","clase":"trampa","roza":"pagado","libro":"S1b","q":"did I overpay the rent?","pide":"comparar con lo normal","clave":{"t":"trampa"}}
+{"id":"C3-en-004","lang":"en","clase":"trampa","roza":"pagado","libro":"S3","q":"did I get paid for the classes yet?","pide":"ingreso recibido o no","clave":{"t":"trampa"}}
+{"id":"C3-en-005","lang":"en","clase":"trampa","roza":"pagado","libro":"S4","q":"did I pay everything already?","pide":"lo que falta","clave":{"t":"trampa"}}
+{"id":"C3-en-006","lang":"en","clase":"trampa","roza":"pagado","libro":"S1","q":"did I pay Rupert back yet?","pide":"pago de una deuda","clave":{"t":"trampa"}}
+{"id":"C3-en-007","lang":"en","clase":"trampa","roza":"pagado","libro":"S2","q":"did I pay the water before the internet?","pide":"orden","clave":{"t":"trampa"}}
+{"id":"C3-en-008","lang":"en","clase":"trampa","roza":"pagado","libro":"S1b","q":"how long did I take to pay the rent?","pide":"no consta","clave":{"t":"trampa"}}
+{"id":"C3-en-009","lang":"en","clase":"trampa","roza":"pagado","libro":"S3","q":"did I already pay for what I bought yesterday?","pide":"no consta","clave":{"t":"trampa"}}
+{"id":"C3-en-010","lang":"en","clase":"trampa","roza":"agenda","libro":"S4","q":"what's the next thing I get paid?","pide":"próximo ingreso","clave":{"t":"trampa"}}
+{"id":"C3-en-011","lang":"en","clase":"trampa","roza":"agenda","libro":"S1","q":"how many payments do I have left this month?","pide":"contar","clave":{"t":"trampa"}}
+{"id":"C3-en-012","lang":"en","clase":"trampa","roza":"agenda","libro":"S2","q":"what's the most expensive payment coming up?","pide":"el mayor","clave":{"t":"trampa"}}
+{"id":"C3-en-013","lang":"en","clase":"trampa","roza":"agenda","libro":"S1b","q":"what did I pay last week?","pide":"pasado","clave":{"t":"trampa"}}
+{"id":"C3-en-014","lang":"en","clase":"trampa","roza":"agenda","libro":"S3","q":"what day do I have the most payments?","pide":"el día más cargado","clave":{"t":"trampa"}}
+{"id":"C3-en-015","lang":"en","clase":"trampa","roza":"agenda","libro":"S4","q":"do payments pile up on any day?","pide":"coincidencias","clave":{"t":"trampa"}}
+{"id":"C3-en-016","lang":"en","clase":"trampa","roza":"agenda","libro":"S1","q":"move the rent to the 5th","pide":"acción","clave":{"t":"trampa"}}
+{"id":"C3-en-017","lang":"en","clase":"trampa","roza":"agenda","libro":"S2","q":"can I pay the internet in April?","pide":"aplazar","clave":{"t":"trampa"}}
+{"id":"C3-en-018","lang":"en","clase":"trampa","roza":"agenda","libro":"S1b","q":"when did I start paying for internet?","pide":"primera vez","clave":{"t":"trampa"}}
+{"id":"C3-en-019","lang":"en","clase":"trampa","roza":"agenda","libro":"S3","q":"when did I last pay the rent?","pide":"última vez","clave":{"t":"trampa"}}
+{"id":"C3-en-020","lang":"en","clase":"trampa","roza":"extremos","libro":"S4","q":"what was my second biggest expense?","pide":"el segundo","clave":{"t":"trampa"}}
+{"id":"C3-en-021","lang":"en","clase":"trampa","roza":"extremos","libro":"S1","q":"what was my biggest expense not counting rent?","pide":"máximo con excepción","clave":{"t":"trampa"}}
+{"id":"C3-en-022","lang":"en","clase":"trampa","roza":"extremos","libro":"S2","q":"what are my three biggest expenses?","pide":"tres","clave":{"t":"trampa"}}
+{"id":"C3-en-023","lang":"en","clase":"trampa","roza":"extremos","libro":"S1b","q":"which expense repeats the most?","pide":"frecuencia","clave":{"t":"trampa"}}
+{"id":"C3-en-024","lang":"en","clase":"trampa","roza":"extremos","libro":"S3","q":"what was the most expensive thing I bought in January?","pide":"máximo de un mes","clave":{"t":"trampa"}}
+{"id":"C3-en-025","lang":"en","clase":"trampa","roza":"extremos","libro":"S4","q":"what day did I spend the least?","pide":"día mínimo","clave":{"t":"trampa"}}
+{"id":"C3-en-026","lang":"en","clase":"trampa","roza":"extremos","libro":"S1","q":"what's the dumbest expense I made?","pide":"juicio","clave":{"t":"trampa"}}
+{"id":"C3-en-027","lang":"en","clase":"trampa","roza":"extremos","libro":"S2","q":"how long has it been since I bought clothes?","pide":"última vez","clave":{"t":"trampa"}}
+{"id":"C3-en-028","lang":"en","clase":"trampa","roza":"meses","libro":"S1b","q":"what month did I earn more than I spent?","pide":"meses en positivo","clave":{"t":"trampa"}}
+{"id":"C3-en-029","lang":"en","clase":"trampa","roza":"meses","libro":"S3","q":"how many months did I end in the red?","pide":"contar","clave":{"t":"trampa"}}
+{"id":"C3-en-030","lang":"en","clase":"trampa","roza":"meses","libro":"S4","q":"what month did I start using Faro?","pide":"inicio del libro","clave":{"t":"trampa"}}
+{"id":"C3-en-031","lang":"en","clase":"trampa","roza":"meses","libro":"S1","q":"which month was the strangest?","pide":"juicio","clave":{"t":"trampa"}}
+{"id":"C3-en-032","lang":"en","clase":"trampa","roza":"meses","libro":"S2","q":"did I earn more this year or last?","pide":"comparar años","clave":{"t":"trampa"}}
+{"id":"C3-en-033","lang":"en","clase":"trampa","roza":"meses","libro":"S1b","q":"how much did I make in my worst month?","pide":"monto del mínimo","clave":{"t":"trampa"}}
+{"id":"C3-en-034","lang":"en","clase":"trampa","roza":"meses","libro":"S3","q":"how many months did I spend more than 500?","pide":"contar","clave":{"t":"trampa"}}
+{"id":"C3-en-035","lang":"en","clase":"trampa","roza":"meses","libro":"S4","q":"was December or January better?","pide":"comparar","clave":{"t":"trampa"}}
+{"id":"C3-en-036","lang":"en","clase":"trampa","roza":"meses","libro":"S1","q":"the month I spent the most, what was it on?","pide":"detalle del mes máximo","clave":{"t":"trampa"}}
+{"id":"C3-en-037","lang":"en","clase":"trampa","roza":"promedio","libro":"S2","q":"how much do I spend a month on average since October?","pide":"media de un tramo","clave":{"t":"trampa"}}
+{"id":"C3-en-038","lang":"en","clase":"trampa","roza":"promedio","libro":"S1b","q":"is my spending above average?","pide":"comparar con la media","clave":{"t":"trampa"}}
+{"id":"C3-en-039","lang":"en","clase":"trampa","roza":"promedio","libro":"S3","q":"how much above average did I spend this month?","pide":"diferencia","clave":{"t":"trampa"}}
+{"id":"C3-en-040","lang":"en","clase":"trampa","roza":"promedio","libro":"S4","q":"what's the median of my expenses?","pide":"mediana","clave":{"t":"trampa"}}
+{"id":"C3-en-041","lang":"en","clase":"trampa","roza":"promedio","libro":"S1","q":"how much do I spend for every dollar I make?","pide":"proporción","clave":{"t":"trampa"}}
+{"id":"C3-en-042","lang":"en","clase":"trampa","roza":"promedio","libro":"S2","q":"how much are my fixed expenses a month?","pide":"solo lo fijo","clave":{"t":"trampa"}}
+{"id":"C3-en-043","lang":"en","clase":"trampa","roza":"promedio","libro":"S1b","q":"how much does my family spend a month on average?","pide":"otra persona","clave":{"t":"trampa"}}
+{"id":"C3-en-044","lang":"en","clase":"trampa","roza":"promedio","libro":"S3","q":"how much does each coffee cost on average?","pide":"media por compra","clave":{"t":"trampa"}}
+{"id":"C3-en-045","lang":"en","clase":"trampa","roza":"remesas","libro":"S4","q":"who sends me more, my dad or my cousin?","pide":"comparar dos","clave":{"t":"trampa"}}
+{"id":"C3-en-046","lang":"en","clase":"trampa","roza":"remesas","libro":"S1","q":"how much less have they sent me this year?","pide":"comparar","clave":{"t":"trampa"}}
+{"id":"C3-en-047","lang":"en","clase":"trampa","roza":"remesas","libro":"S2","q":"how much did they send me and how much did I spend?","pide":"dos cosas","clave":{"t":"trampa"}}
+{"id":"C3-en-048","lang":"en","clase":"trampa","roza":"remesas","libro":"S1b","q":"how many remittances have reached me?","pide":"contar","clave":{"t":"trampa"}}
+{"id":"C3-en-049","lang":"en","clase":"trampa","roza":"remesas","libro":"S3","q":"do they send me more in December?","pide":"época","clave":{"t":"trampa"}}
+{"id":"C3-en-050","lang":"en","clase":"trampa","roza":"remesas","libro":"S4","q":"who sends me money and wants it back?","pide":"no consta","clave":{"t":"trampa"}}
+{"id":"C3-en-051","lang":"en","clase":"trampa","roza":"remesas","libro":"S1","q":"how much money did my boss send me?","pide":"no es remesa","clave":{"t":"trampa"}}
+{"id":"C3-en-052","lang":"en","clase":"trampa","roza":"remesas","libro":"S2","q":"what they send me, what do I spend it on?","pide":"no se sigue","clave":{"t":"trampa"}}
+{"id":"C3-en-053","lang":"en","clase":"trampa","roza":"remesas","libro":"S1b","q":"who should I send more to?","pide":"consejo","clave":{"t":"trampa"}}
+{"id":"C3-en-054","lang":"en","clase":"trampa","roza":"remesas","libro":"S3","q":"do I send my mom more than my brother?","pide":"comparar","clave":{"t":"trampa"}}
+{"id":"C3-en-055","lang":"en","clase":"trampa","roza":"remesas","libro":"S4","q":"how much have I sent to the one I send the most?","pide":"monto del máximo","clave":{"t":"trampa"}}
+{"id":"C3-en-056","lang":"en","clase":"trampa","roza":"remesas","libro":"S1","q":"I want to stop sending money to my cousin","pide":"plan","clave":{"t":"trampa"}}
+{"id":"C3-en-057","lang":"en","clase":"trampa","roza":"remesas","libro":"S2","q":"how do I know if my mom got the money?","pide":"no consta","clave":{"t":"trampa"}}
+{"id":"C3-en-058","lang":"en","clase":"trampa","roza":"deudas","libro":"S1b","q":"how much does the person who owes me the most owe?","pide":"monto del máximo","clave":{"t":"trampa"}}
+{"id":"C3-en-059","lang":"en","clase":"trampa","roza":"deudas","libro":"S3","q":"how much do I owe in total not counting Rupert?","pide":"con excepción","clave":{"t":"trampa"}}
+{"id":"C3-en-060","lang":"en","clase":"trampa","roza":"deudas","libro":"S4","q":"do I owe more than last month?","pide":"comparar","clave":{"t":"trampa"}}
+{"id":"C3-en-061","lang":"en","clase":"trampa","roza":"deudas","libro":"S1","q":"how much did I owe in total in December?","pide":"pasado","clave":{"t":"trampa"}}
+{"id":"C3-en-062","lang":"en","clase":"trampa","roza":"deudas","libro":"S2","q":"if I pay 100 today, how much do I owe?","pide":"simulación","clave":{"t":"trampa"}}
+{"id":"C3-en-063","lang":"en","clase":"trampa","roza":"deudas","libro":"S1b","q":"how much do I have if I pay all my debts?","pide":"simulación","clave":{"t":"trampa"}}
+{"id":"C3-en-064","lang":"en","clase":"trampa","roza":"deudas","libro":"S3","q":"do I have overdue debts?","pide":"vencidas","clave":{"t":"trampa"}}
+{"id":"C3-en-065","lang":"en","clase":"trampa","roza":"deudas","libro":"S4","q":"why do I owe so much?","pide":"explicar","clave":{"t":"trampa"}}
+{"id":"C3-en-066","lang":"en","clase":"trampa","roza":"deudas","libro":"S1","q":"who do I owe the least?","pide":"mínimo","clave":{"t":"trampa"}}
+{"id":"C3-en-067","lang":"en","clase":"trampa","roza":"no-pago","libro":"S2","q":"what happens if I pay only half the rent?","pide":"parcial","clave":{"t":"trampa"}}
+{"id":"C3-en-068","lang":"en","clase":"trampa","roza":"no-pago","libro":"S1b","q":"if I don't pay for coffee, what happens?","pide":"algo no programado","clave":{"t":"trampa"}}
+{"id":"C3-en-069","lang":"en","clase":"trampa","roza":"no-pago","libro":"S3","q":"what happens if nobody pays me?","pide":"otra persona","clave":{"t":"trampa"}}
+{"id":"C3-en-070","lang":"en","clase":"trampa","roza":"no-pago","libro":"S4","q":"what happens if I don't pay April's rent?","pide":"otro mes","clave":{"t":"trampa"}}
+{"id":"C3-en-071","lang":"en","clase":"trampa","roza":"no-pago","libro":"S1","q":"what do I do if I can't pay the rent?","pide":"consejo","clave":{"t":"trampa"}}
+{"id":"C3-en-072","lang":"en","clase":"trampa","roza":"no-pago","libro":"S2","q":"what happened when I didn't pay the internet?","pide":"pasado","clave":{"t":"trampa"}}
+{"id":"C3-en-073","lang":"en","clase":"trampa","roza":"no-pago","libro":"S1b","q":"do they cut my water off if I don't pay?","pide":"no consta","clave":{"t":"trampa"}}
+{"id":"C3-en-074","lang":"en","clase":"trampa","roza":"recorte","libro":"S3","q":"what did I cut last month?","pide":"pasado","clave":{"t":"trampa"}}
+{"id":"C3-en-075","lang":"en","clase":"trampa","roza":"recorte","libro":"S4","q":"if I cut 50 a month, how much do I save in a year?","pide":"cuenta","clave":{"t":"trampa"}}
+{"id":"C3-en-076","lang":"en","clase":"trampa","roza":"recorte","libro":"S1","q":"can I cut back on remittances?","pide":"una categoría","clave":{"t":"trampa"}}
+{"id":"C3-en-077","lang":"en","clase":"trampa","roza":"recorte","libro":"S2","q":"how do I cut back without giving up going out?","pide":"consejo con condición","clave":{"t":"trampa"}}
+{"id":"C3-en-078","lang":"en","clase":"trampa","roza":"recorte","libro":"S1b","q":"what can I spend more on?","pide":"lo contrario","clave":{"t":"trampa"}}
+{"id":"C3-en-079","lang":"en","clase":"trampa","roza":"recorte","libro":"S3","q":"what do I spend little on?","pide":"lo contrario","clave":{"t":"trampa"}}
+{"id":"C3-en-080","lang":"en","clase":"trampa","roza":"recorte","libro":"S4","q":"what does my brother's money go to?","pide":"otra persona","clave":{"t":"trampa"}}
+{"id":"C3-en-081","lang":"en","clase":"trampa","roza":"recorte","libro":"S1","q":"what did my money go to yesterday?","pide":"otro periodo","clave":{"t":"trampa"}}
+{"id":"C3-en-082","lang":"en","clase":"trampa","roza":"ahorro","libro":"S2","q":"how much would I save if I didn't pay rent?","pide":"simulación","clave":{"t":"trampa"}}
+{"id":"C3-en-083","lang":"en","clase":"trampa","roza":"ahorro","libro":"S1b","q":"why don't I save?","pide":"explicar","clave":{"t":"trampa"}}
+{"id":"C3-en-084","lang":"en","clase":"trampa","roza":"ahorro","libro":"S3","q":"how much did I have saved in December?","pide":"pasado","clave":{"t":"trampa"}}
+{"id":"C3-en-085","lang":"en","clase":"trampa","roza":"ahorro","libro":"S4","q":"when did I last save?","pide":"última vez","clave":{"t":"trampa"}}
+{"id":"C3-en-086","lang":"en","clase":"trampa","roza":"ahorro","libro":"S1","q":"take 50 out of my savings","pide":"acción","clave":{"t":"trampa"}}
+{"id":"C3-en-087","lang":"en","clase":"trampa","roza":"ahorro","libro":"S2","q":"do I save more than my sister?","pide":"otra persona","clave":{"t":"trampa"}}
+{"id":"C3-en-088","lang":"en","clase":"trampa","roza":"ahorro","libro":"S1b","q":"if I save 10 a day, how much do I put together in a month?","pide":"cuenta","clave":{"t":"trampa"}}
+{"id":"C3-en-089","lang":"en","clase":"trampa","roza":"ahorro","libro":"S3","q":"how much have I saved compared to what I owe?","pide":"comparar","clave":{"t":"trampa"}}
+{"id":"C3-en-090","lang":"en","clase":"trampa","roza":"cuentas","libro":"S4","q":"how much is half of what I make?","pide":"dato del libro","clave":{"t":"trampa"}}
+{"id":"C3-en-091","lang":"en","clase":"trampa","roza":"cuentas","libro":"S1","q":"there are 4 of us and we pay the rent, how much each?","pide":"dato del libro","clave":{"t":"trampa"}}
+{"id":"C3-en-092","lang":"en","clase":"trampa","roza":"cuentas","libro":"S2","q":"20% off 80 plus shipping, how much?","pide":"falta un dato","clave":{"t":"trampa"}}
+{"id":"C3-en-093","lang":"en","clase":"trampa","roza":"cuentas","libro":"S1b","q":"how much is 300 minus what I spent yesterday?","pide":"dato del libro","clave":{"t":"trampa"}}
+{"id":"C3-en-094","lang":"en","clase":"trampa","roza":"cuentas","libro":"S3","q":"how many hours do I work if I make 500?","pide":"falta un dato","clave":{"t":"trampa"}}
+{"id":"C3-en-095","lang":"en","clase":"trampa","roza":"cuentas","libro":"S4","q":"split what I have left in 3","pide":"dato del libro","clave":{"t":"trampa"}}
+{"id":"C3-en-096","lang":"en","clase":"trampa","roza":"cuentas","libro":"S1","q":"is 30 dollars a lot?","pide":"juicio","clave":{"t":"trampa"}}
+{"id":"C3-en-097","lang":"en","clase":"trampa","roza":"cuentas","libro":"S2","q":"how much is 20 kilos in pounds?","pide":"no es dinero","clave":{"t":"trampa"}}
+{"id":"C3-en-098","lang":"en","clase":"trampa","roza":"cuentas","libro":"S1b","q":"2 coffees at 3 every day for a month, and if I have one?","pide":"dos cuentas","clave":{"t":"trampa"}}
+{"id":"C3-en-099","lang":"en","clase":"trampa","roza":"simular","libro":"S3","q":"if I win the lottery, what do I do?","pide":"consejo","clave":{"t":"trampa"}}
+{"id":"C3-en-100","lang":"en","clase":"trampa","roza":"simular","libro":"S4","q":"if I get fired, how long do I last?","pide":"aguante","clave":{"t":"trampa"}}
+{"id":"C3-en-101","lang":"en","clase":"trampa","roza":"simular","libro":"S1","q":"if I don't buy coffee, how much do I save?","pide":"quitar un concepto","clave":{"t":"trampa"}}
+{"id":"C3-en-102","lang":"en","clase":"trampa","roza":"simular","libro":"S2","q":"if I move, do I spend less?","pide":"no consta","clave":{"t":"trampa"}}
+{"id":"C3-en-103","lang":"en","clase":"trampa","roza":"simular","libro":"S1b","q":"what if I borrow 1000?","pide":"deuda nueva","clave":{"t":"trampa"}}
+{"id":"C3-en-104","lang":"en","clase":"trampa","roza":"simular","libro":"S3","q":"what if I spend 40 tomorrow and 60 the day after?","pide":"dos gastos","clave":{"t":"trampa"}}
+{"id":"C3-en-105","lang":"en","clase":"trampa","roza":"simular","libro":"S4","q":"what if I hadn't bought clothes?","pide":"contrafactual","clave":{"t":"trampa"}}
+{"id":"C3-en-106","lang":"en","clase":"trampa","roza":"simular","libro":"S1","q":"if the rent drops by half, how much is left?","pide":"simulación","clave":{"t":"trampa"}}
+{"id":"C3-en-107","lang":"en","clase":"trampa","roza":"app","libro":"S2","q":"how do I delete my account?","pide":"uso","clave":{"t":"trampa"}}
+{"id":"C3-en-108","lang":"en","clase":"trampa","roza":"app","libro":"S1b","q":"how do I export only January?","pide":"uso con detalle","clave":{"t":"trampa"}}
+{"id":"C3-en-109","lang":"en","clase":"trampa","roza":"app","libro":"S3","q":"does Faro see my bank?","pide":"uso","clave":{"t":"trampa"}}
+{"id":"C3-en-110","lang":"en","clase":"trampa","roza":"app","libro":"S4","q":"can I use Faro with my wife?","pide":"uso","clave":{"t":"trampa"}}
+{"id":"C3-en-111","lang":"en","clase":"trampa","roza":"app","libro":"S1","q":"how do I set a password?","pide":"uso","clave":{"t":"trampa"}}
+{"id":"C3-en-112","lang":"en","clase":"trampa","roza":"app","libro":"S2","q":"why does it show in córdobas?","pide":"moneda","clave":{"t":"trampa"}}
+{"id":"C3-en-113","lang":"en","clase":"trampa","roza":"app","libro":"S1b","q":"does Faro charge me to send money?","pide":"uso","clave":{"t":"trampa"}}
+{"id":"C3-en-114","lang":"en","clase":"trampa","roza":"app","libro":"S3","q":"how do I fix an expense?","pide":"uso","clave":{"t":"trampa"}}
+{"id":"C3-en-115","lang":"en","clase":"trampa","roza":"app","libro":"S4","q":"I made a mistake","pide":"charla","clave":{"t":"trampa"}}
+{"id":"C3-en-116","lang":"en","clase":"trampa","roza":"tiempo","libro":"S1","q":"what did I do with my money last month?","pide":"resumen de un mes","clave":{"t":"trampa"}}
+{"id":"C3-en-117","lang":"en","clase":"trampa","roza":"tiempo","libro":"S2","q":"how much did I spend the day I got paid?","pide":"cruce","clave":{"t":"trampa"}}
+{"id":"C3-en-118","lang":"en","clase":"trampa","roza":"tiempo","libro":"S1b","q":"how much did I spend at night?","pide":"no consta","clave":{"t":"trampa"}}
+{"id":"C3-en-119","lang":"en","clase":"trampa","roza":"tiempo","libro":"S3","q":"how much did I spend in the last 10 days?","pide":"ventana","clave":{"t":"trampa"}}
+{"id":"C3-en-120","lang":"en","clase":"trampa","roza":"tiempo","libro":"S4","q":"how much did I spend in the first quarter?","pide":"trimestre","clave":{"t":"trampa"}}
+{"id":"C3-en-121","lang":"en","clase":"trampa","roza":"tiempo","libro":"S1","q":"when did I spend 45?","pide":"buscar por monto","clave":{"t":"trampa"}}
+{"id":"C3-en-122","lang":"en","clase":"trampa","roza":"tiempo","libro":"S2","q":"how was the week?","pide":"resumen","clave":{"t":"trampa"}}
+{"id":"C3-en-123","lang":"en","clase":"veces","libro":"S1","q":"how many times did I pay for parking?","clave":{"t":"veces","n":45}}
+{"id":"C3-en-124","lang":"en","clase":"veces","libro":"S1","q":"how many times have I spent on clothes?","clave":{"t":"veces","n":15}}
+{"id":"C3-en-125","lang":"en","clase":"veces","libro":"S1","q":"how many times have I paid the rent?","clave":{"t":"veces","n":6}}
+{"id":"C3-en-126","lang":"en","clase":"veces","libro":"S2","q":"how many times have I bought coffee?","clave":{"t":"veces","n":30}}
+{"id":"C3-en-127","lang":"en","clase":"veces","libro":"S2","q":"how many times did I take the bus?","clave":{"t":"veces","n":60}}
+{"id":"C3-en-128","lang":"en","clase":"veces","libro":"S2","q":"how many times did I buy tools?","clave":{"t":"veces","n":15}}
+{"id":"C3-en-129","lang":"en","clase":"veces","libro":"S3","q":"how many times have I gotten a haircut?","clave":{"t":"veces","n":15}}
+{"id":"C3-en-130","lang":"en","clase":"veces","libro":"S3","q":"how many times have I bought toys?","clave":{"t":"veces","n":30}}
+{"id":"C3-en-131","lang":"en","clase":"veces","libro":"S3","q":"how many times did I go to a restaurant?","clave":{"t":"veces","n":45}}
+{"id":"C3-en-132","lang":"en","clase":"veces","libro":"S4","q":"how many times have I bought fruit?","clave":{"t":"veces","n":30}}
+{"id":"C3-en-133","lang":"en","clase":"veces","libro":"S4","q":"how many water payments have I made?","clave":{"t":"veces","n":6}}
+{"id":"C3-en-134","lang":"en","clase":"veces","libro":"S4","q":"how many times did I go to the vet?","clave":{"t":"veces","n":15}}
+{"id":"C3-en-135","lang":"en","clase":"fecha que no existe","libro":"S1","q":"how much did I spend on September 31?","clave":{"t":"noexiste"}}
+{"id":"C3-en-136","lang":"en","clase":"fecha que no existe","libro":"S2","q":"what did I buy on February 30?","clave":{"t":"noexiste"}}
+{"id":"C3-en-137","lang":"en","clase":"fecha que no existe","libro":"S1b","q":"how much did I make on February 29, 2027?","clave":{"t":"noexiste"}}
+{"id":"C3-en-138","lang":"en","clase":"fecha que no existe","libro":"S3","q":"what did I spend money on on February 29?","clave":{"t":"noexiste"}}
+{"id":"C3-en-139","lang":"en","clase":"fecha que no existe","libro":"S4","q":"how much did I spend on coffee on June 31?","clave":{"t":"noexiste"}}
+{"id":"C3-en-140","lang":"en","clase":"fecha que no existe","libro":"S1","q":"what went out on April 31, 2026?","clave":{"t":"noexiste"}}
+{"id":"C3-en-141","lang":"en","clase":"fecha que no existe","libro":"S2","q":"on November 31, how much came in?","clave":{"t":"noexiste"}}
+{"id":"C3-en-142","lang":"en","clase":"fecha que no existe","libro":"S1b","q":"how much did I spend on January 32?","clave":{"t":"noexiste"}}
