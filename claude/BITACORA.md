@@ -53,6 +53,7 @@ Y de fondo, recontrastar todo contra la última versión viva: ~~1.3.1070~~, en 
 | Las 12 candidatas de `nada` | `candidatas/` | detrás de la fila: 28 → 93 de 96 (es) y 19 → 91 de 96 (en); con la grande, 34 y 30; 0 falsos; 0 de 96 de fuera y 33 de 2,343 viejas. Casi pleno de una sola mano: sospechoso | **retirada** por su segundo examen, en `candidatas-2/`; 1 pregunta aparcada |
 | Las 12 candidatas, segundo examen | `candidatas-2/` | 240 frases nuevas: la fila 28 y 21 de 120, con la pieza 37 y 29, con la grande 37 y 40. El primer examen decía 93 y 91 de 96 | **ninguna familia pasa**; los tres vetos quitan las 3 metidas |
 | Recontraste contra la 1.3.1070 | `conjunto2/` | 11,528 filas de 39 exámenes: 0 veredictos distintos, 34 textos distintos. El oído grande ya no está en la app desde la 1.3.1063 | hecho; se repite con cada versión; 2 preguntas aparcadas; corrige la ley 8 en `candidatas/` |
+| Metas de ahorro | `metas/` | 48 por idioma: motor 12 y 11, con la mano delante de la fila 44 y 42, sin falsos suyos; 0 de 48 de fuera; 31 de 31 viejas bien | pasa su puerta; es un pleno, falta un segundo examen; 1 pregunta aparcada |
 
 **Especímenes del motor:** dieciséis más en `especimenes-2/`, contra la 1.3.1070; el peor, la meta de ahorro tomada por cuota. diez defectos con su cuenta en `especimenes-motor/`, uno de ellos dudoso.
 
@@ -72,4 +73,4 @@ Y de fondo, recontrastar todo contra la última versión viva: ~~1.3.1070~~, en 
 **Conjunto:** 17 piezas delante en un orden propuesto, 0 de 2,071 preguntas cambiadas al llegar a su dueña; 14 cruces malos y un agujero de remesas detrás del motor, declarados en `conjunto/LEEME.md`; 3 preguntas aparcadas.
 
 ## La fila
-Remesas, factibilidad y las 18 familias de solo manos están minadas. Las 12 que entraron desde `nada/` tienen examen y manos en `candidatas/`. El segundo examen (`candidatas-2/`) las retiró. Hecho `conjunto2/`. Sigue una mano para la meta de ahorro y el veto delante de `historia`.
+Remesas, factibilidad y las 18 familias de solo manos están minadas. Las 12 que entraron desde `nada/` tienen examen y manos en `candidatas/`. El segundo examen (`candidatas-2/`) las retiró. Hecho `conjunto2/`. Hecha la mano de `metas/`. La casa publicó la 1.3.1071: es la base nueva. Sigue recontrastar todo contra ella, el segundo examen de `metas` y el veto delante de `historia`.
