@@ -42,6 +42,8 @@ Y de fondo, recontrastar todo contra la última versión viva. Los defectos del 
 | «Si gasto X, ¿quedo en rojo?» | `rojo/` | 36 de 36 (es) y 36 de 36 (en); motor y fila de hoy, 3 y 0; se mete en 0 de 72 y en 0 de 321 frases viejas. Mismo autor para examen y gramática: el pleno no mide cuántas formas entiende | propuesta; 2 preguntas aparcadas |
 | «¿Qué pasa si no pago X?» (ley 24) | `no-pago/` | 36 de 36 (es) y 36 de 36 (en); motor y fila de hoy, 0 y 0; se mete en 0 de 48. Pleno sospechoso: misma mano | propuesta; escribe la respuesta |
 | La ley 22 en vocabulario cerrado | `ley-uno-2/` | 58 de 58 (es) y 58 de 58 (en); fila de hoy 34 y 32; motor 7 y 5; no añade ninguna metida (la primera versión, 31) y 0 de 321 frases viejas. Pleno sospechoso | propuesta; sustituye a `ley-uno` |
+| Los 14 cruces, y lo recibido en remesas | `cruces/` | 100 de 100 (es) y 106 de 106 (en); fila de hoy 13 y 15; motor 7 y 7; falsos 0. Veto crudo delante de todo: calla 314 de 4,270 buenas; limitado, 7. Pleno sospechoso | propuesta |
+| Las preguntas aparcadas, falladas | `preguntas/` | 34 falladas, 25 con su fila cumplida; piezas nuevas 87 de 87 y 87 de 87; fila de hoy 5 y 7. Pleno sospechoso | propuesta |
 
 **Especímenes del motor:** diez defectos con su cuenta en `especimenes-motor/`, uno de ellos dudoso.
 
