@@ -1,0 +1,4 @@
+/* CRUCE · antes del sello B: ninguna frase del material puede estar en el examen. VETA=. node … ../taller/cruce.ts */
+import { readdirSync, readFileSync } from "node:fs"; import { pathToFileURL } from "node:url"; import { resolve } from "node:path";
+const V = process.env.VETA ?? ".", pl = (s: string) => s.normalize("NFD").replace(/\p{Mn}/gu, "").toLowerCase().replace(/[^\p{L}\d]+/gu, " ").trim(), { MATERIAL } = await import(pathToFileURL(resolve(V, "material.ts")).href), M = new Set(MATERIAL.map((m: any) => pl(m[1]))); let n = 0;
+for (const e of readdirSync(V + "/examen").filter((f) => f.endsWith(".jsonl") && f !== "piloto.jsonl")) for (const l of readFileSync(`${V}/examen/${e}`, "utf8").trim().split("\n")) { const q = JSON.parse(l).q; if (M.has(pl(q))) { n++; console.log("REPETIDA en", e, "·", q); } } console.log(n ? `${n} repetidas: no selles` : "cruce limpio"); process.exitCode = n ? 1 : 0;

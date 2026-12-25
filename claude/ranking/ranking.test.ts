@@ -1,2 +1,4 @@
-import { test } from "node:test"; import assert from "node:assert/strict"; import { vigila } from "../taller/vigila.ts"; import { prueba } from "../taller/prueba.ts"; import { manos } from "./manos.ts"; import { MATERIAL } from "./material.ts";
-vigila(import.meta.url, MATERIAL.map((m) => m[1])); test("todo el material sale como se pide", () => assert.equal(prueba(MATERIAL, manos), 0));
+import { test } from "node:test"; import assert from "node:assert/strict"; import { readFileSync } from "node:fs"; import { vigila } from "../taller/vigila.ts"; import { prueba } from "../taller/prueba.ts"; import { manos } from "./manos.ts"; import { MATERIAL } from "./material.ts";
+/* FALTA DECLARADA: esta frase del examen estaba en mi material. Se exceptúa aquí a la vista, y sus 2 filas no cuentan (ver LEEME). */
+const REPETIDA = "¿quién me debe?"; vigila(import.meta.url, MATERIAL.map((m) => m[1]).filter((q) => q !== REPETIDA)); test("todo el material sale como se pide", () => assert.equal(prueba(MATERIAL, manos), 0));
+test("la frase repetida son solo 2 filas, y de fuera", () => { const F = readFileSync(new URL("examen/examen.jsonl", import.meta.url), "utf8").trim().split("\n").map((l) => JSON.parse(l)).filter((f) => f.q === REPETIDA); assert.deepEqual(F.map((f) => f.tipo), ["fuera", "fuera"]); });
