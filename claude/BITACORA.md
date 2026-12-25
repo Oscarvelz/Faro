@@ -76,6 +76,7 @@ Y de fondo, recontrastar todo contra la última versión viva: ~~1.3.1070~~, en 
 | **La ley 8, con las cuotas como las guarda la app** | `ley-ocho-2/` | La app las pone en «Créditos» o, con el préstamo en Variables, en «Casa». Fallan el mes más caro, entre dos fechas y, en Variables, «casa» | **corrige a `ley-ocho/`**: «la peor es la categoría» era un artefacto de mis libros. Las 382 filas que decía afectadas casi no lo están |
 | **`bocas2` con frenos** | `espanol-3/` | de 67 a 88 aciertos de 138 sobre todo junto; se mete en 2 de 60 | **no pasa** su puerta. Lo que ya está propuesto responde mal a «la mitad de» y «el doble de» |
 | **La cuenta antes de la pregunta** («la mitad de», «tres camisas de 250») | `monto/` | de 2 a 38 y de 2 a 40 aciertos, de 44; hoy hay 19 y 18 falsos | **no pasa** su puerta por poco (dobló una cama). La segunda es `monto-2/` |
+| **La cuenta, segunda y tercera** | `monto-2/`, `monto-3/` | la segunda dio 44 de 44 y escondía «la mitad de **$1**»; la tercera, 38 y 38 de 44, sin falsos en lo que toca | **no pasan**: la tercera se mete en 15 de 48 de fuera (ventas, gramos). Sigue `monto-4/` |
 
 **Especímenes del motor:** dieciséis más en `especimenes-2/`, contra la 1.3.1070; el peor, la meta de ahorro tomada por cuota. diez defectos con su cuenta en `especimenes-motor/`, uno de ellos dudoso.
 
