@@ -215,7 +215,7 @@ class AsesorWidget : GlanceAppWidget() {
 /** La anatomía la manda el tamaño útil: la barra por su alto, la cifra
  *  por su ancho, y la torre en sus dos formas por el suyo. */
 @Composable
-private fun Cara(face: AsesorFace) {
+fun Cara(face: AsesorFace) {
     val size = LocalSize.current
     val dark = (LocalContext.current.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) != Configuration.UI_MODE_NIGHT_NO
     val p = paleta(dark)

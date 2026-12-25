@@ -55,16 +55,19 @@ class AsesorEmuTest {
     }
 
     /** Lanza la ventana anfitrión y espera el parte que deja al cerrar. */
-    private fun ventana(archivo: String, oscuro: Boolean, conDia: Boolean, alto: Int, corta: Int) {
+    private fun ventana(archivo: String, oscuro: Boolean, conDia: Boolean, alto: Int, corta: Int, ancho: Int = 360, cara: String = "torre", dues: Boolean = false) {
         val dir = File(appCtx.getExternalFilesDir(null), "shots").apply { mkdirs() }
         File(dir, "$archivo.txt").delete()
         val intent = Intent()
             .setComponent(ComponentName(appCtx.packageName, "com.oscarvelz.faro.HostActivity"))
             .putExtra("alto", alto)
+            .putExtra("ancho", ancho)
             .putExtra("oscuro", oscuro)
             .putExtra("conDia", conDia)
             .putExtra("archivo", archivo)
             .putExtra("corta", corta)
+            .putExtra("cara", cara)
+            .putExtra("dues", dues)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         // La ventana vive en el juego debug de la app: corre en el
         // proceso de la app, con su cargador de clases entero (en el
@@ -111,6 +114,41 @@ class AsesorEmuTest {
         try {
             ventana("asesor-torre-night", oscuro = true, conDia = true, alto = 437, corta = 250)
             esperaParte("asesor-corta-night")
+        } finally {
+            instr.uiAutomation.dropShellPermissionIdentity()
+        }
+    }
+
+    @Test
+    fun barraNoche() {
+        prepara()
+        try {
+            // La barra a su medida de maqueta: 342×58 de celda, con el
+            // acolchado de la vista en cada dimensión.
+            ventana("asesor-barra-night", oscuro = true, conDia = false, alto = 74, corta = 0, ancho = 358, cara = "barra")
+        } finally {
+            instr.uiAutomation.dropShellPermissionIdentity()
+        }
+    }
+
+    @Test
+    fun cifraDia() {
+        prepara()
+        try {
+            // La cifra a la suya: 160×110 de celda, con su acolchado.
+            ventana("asesor-cifra-day", oscuro = false, conDia = false, alto = 126, corta = 0, ancho = 176, cara = "cifra")
+        } finally {
+            instr.uiAutomation.dropShellPermissionIdentity()
+        }
+    }
+
+    @Test
+    fun conviven() {
+        prepara()
+        try {
+            // La torre del Asesor y el widget de vencimientos de la casa
+            // en la misma ventana: los dos se pintan y ninguno pisa al otro.
+            ventana("asesor-convive-day", oscuro = false, conDia = true, alto = 437, corta = 0, dues = true)
         } finally {
             instr.uiAutomation.dropShellPermissionIdentity()
         }

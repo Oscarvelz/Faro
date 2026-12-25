@@ -24,10 +24,13 @@ import java.util.concurrent.TimeUnit
  * composición corta siempre (medido en las corridas 51722582474 a
  * 51730068503).
  *
- * Recibe por extras: alto (dp), oscuro (bool), conDia (bool), archivo
- * (nombre de la foto) y, si corta > 0, una segunda foto en ese alto con
- * la bandeja ausente. Escribe la foto y un parte (ok o los textos
- * vivos) en los archivos externos de la app y se cierra.
+ * Recibe por extras: alto (dp), ancho (dp), oscuro (bool), conDia
+ * (bool), archivo (nombre de la foto), cara (torre, barra o cifra) y,
+ * si corta > 0, una segunda foto en ese alto con la bandeja ausente.
+ * Con dues = true aloja además el widget de vencimientos de la casa
+ * bajo el del Asesor, para la foto de la convivencia. Escribe la foto
+ * y un parte (ok o los textos vivos) en los archivos externos de la
+ * app y se cierra.
  */
 class HostActivity : Activity() {
 
@@ -50,21 +53,25 @@ class HostActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val alto = intent.getIntExtra("alto", 292)
+        val ancho = intent.getIntExtra("ancho", 360)
         val oscuro = intent.getBooleanExtra("oscuro", false)
         val conDia = intent.getBooleanExtra("conDia", true)
         val archivo = intent.getStringExtra("archivo") ?: "asesor-torre"
         val corta = intent.getIntExtra("corta", 0)
-        Thread { trabaja(alto, oscuro, conDia, archivo, corta) }.start()
+        val cara = intent.getStringExtra("cara") ?: "torre"
+        val dues = intent.getBooleanExtra("dues", false)
+        Thread { trabaja(alto, ancho, oscuro, conDia, archivo, corta, cara, dues) }.start()
     }
 
     private fun parte(dir: File, nombre: String, texto: String) {
         File(dir, "$nombre.txt").writeText(texto)
     }
 
-    private fun trabaja(alto: Int, oscuro: Boolean, conDia: Boolean, archivo: String, corta: Int) {
+    private fun trabaja(alto: Int, ancho: Int, oscuro: Boolean, conDia: Boolean, archivo: String, corta: Int, cara: String, dues: Boolean) {
         val dir = File(getExternalFilesDir(null) ?: filesDir, "shots").apply { mkdirs() }
         val host = AppWidgetHost(this, 78)
         var id = -1
+        var idDues = -1
         try {
             host.startListening()
             val manager = AppWidgetManager.getInstance(this)
@@ -76,29 +83,46 @@ class HostActivity : Activity() {
             }
             val info = manager.getAppWidgetInfo(id)
             lateinit var view: AppWidgetHostView
+            var viewDues: AppWidgetHostView? = null
+            lateinit var root: View
             val latchVista = CountDownLatch(1)
             runOnUiThread {
                 view = host.createView(this, id, info) as AppWidgetHostView
                 val d = resources.displayMetrics.density
-                val root = FrameLayout(this)
-                root.addView(view, FrameLayout.LayoutParams(Math.round(360 * d), Math.round(alto * d)))
-                setContentView(root)
-                view.updateAppWidgetSize(Bundle(), listOf(android.util.SizeF(340f, alto.toFloat())))
+                val col = android.widget.LinearLayout(this)
+                col.orientation = android.widget.LinearLayout.VERTICAL
+                col.addView(view, android.widget.LinearLayout.LayoutParams(Math.round(ancho * d), Math.round(alto * d)))
+                if (dues) {
+                    idDues = host.allocateAppWidgetId()
+                    val compDues = ComponentName("com.oscarvelz.faro", "com.oscarvelz.faro.DuesWidget")
+                    if (manager.bindAppWidgetIdIfAllowed(idDues, compDues)) {
+                        val vd = host.createView(this, idDues, manager.getAppWidgetInfo(idDues)) as AppWidgetHostView
+                        val lp = android.widget.LinearLayout.LayoutParams(Math.round(ancho * d), Math.round(150 * d))
+                        lp.topMargin = Math.round(12 * d)
+                        col.addView(vd, lp)
+                        vd.updateAppWidgetSize(Bundle(), listOf(android.util.SizeF(340f, 150f)))
+                        viewDues = vd
+                    }
+                }
+                root = col
+                setContentView(col)
+                view.updateAppWidgetSize(Bundle(), listOf(android.util.SizeF((ancho - 18).toFloat(), alto.toFloat())))
                 latchVista.countDown()
             }
             latchVista.await(10, TimeUnit.SECONDS)
-            if (esperaCara(view, oscuro, conDia, dir, archivo, alto)) {
-                tiro(view, 360, alto, oscuro, archivo, dir)
+            val altoFoto = if (dues) alto + 162 else alto
+            if (esperaCara(view, oscuro, conDia, dir, archivo, alto, cara, ancho, viewDues)) {
+                tiro(root, ancho, altoFoto, oscuro, archivo, dir)
                 if (corta > 0) {
                     runOnUiThread {
-                        view.updateAppWidgetSize(Bundle(), listOf(android.util.SizeF(340f, corta.toFloat())))
+                        view.updateAppWidgetSize(Bundle(), listOf(android.util.SizeF((ancho - 18).toFloat(), corta.toFloat())))
                         val lp = view.layoutParams
                         lp.height = Math.round(corta * resources.displayMetrics.density)
                         view.layoutParams = lp
                     }
                     val nombreCorta = archivo.replace("torre", "corta")
-                    if (esperaCara(view, oscuro, false, dir, nombreCorta, corta)) {
-                        tiro(view, 360, corta, oscuro, nombreCorta, dir)
+                    if (esperaCara(view, oscuro, false, dir, nombreCorta, corta, "torre", ancho, null)) {
+                        tiro(root, ancho, corta, oscuro, nombreCorta, dir)
                     }
                 }
             }
@@ -106,19 +130,21 @@ class HostActivity : Activity() {
             parte(dir, archivo, "FALLO ${t.javaClass.simpleName}: ${t.message}")
         } finally {
             if (id >= 0) runCatching { host.deleteAppWidgetId(id) }
+            if (idDues >= 0) runCatching { host.deleteAppWidgetId(idDues) }
             runCatching { host.stopListening() }
             finish()
         }
     }
 
     /** Espera la cara entera en la jerarquía de la ventana; si no llega, deja el parte. */
-    private fun esperaCara(view: AppWidgetHostView, oscuro: Boolean, conDia: Boolean, dir: File, nombre: String, altoDp: Int): Boolean {
+    private fun esperaCara(view: AppWidgetHostView, oscuro: Boolean, conDia: Boolean, dir: File, nombre: String, altoDp: Int, cara: String, anchoDp: Int, vistaDues: AppWidgetHostView?): Boolean {
         val limite = System.currentTimeMillis() + 60_000
         var vistos: List<String> = emptyList()
         var rojoFondo = -1
         while (System.currentTimeMillis() < limite) {
             Thread.sleep(700)
             val textos = mutableListOf<String>()
+            val textosDues = mutableListOf<String>()
             val franjas = mutableListOf<Triple<String, Int, Int>>()
             val latch = CountDownLatch(1)
             var rojo = -1
@@ -128,8 +154,9 @@ class HostActivity : Activity() {
                 // anfitrión elige la composición contra ese tamaño. Sin la
                 // reafirmación se queda con la composición de su nacimiento
                 // (medido: la corta, aun en ventana de verdad).
-                view.updateAppWidgetSize(Bundle(), listOf(android.util.SizeF(340f, altoDp.toFloat())))
+                view.updateAppWidgetSize(Bundle(), listOf(android.util.SizeF((anchoDp - 18).toFloat(), altoDp.toFloat())))
                 textosDe(view, textos)
+                if (vistaDues != null) textosDe(vistaDues, textosDues)
                 textosConFranja(view, view, franjas)
                 altoVista = view.height
                 val d = resources.displayMetrics.density
@@ -152,18 +179,26 @@ class HostActivity : Activity() {
             val dias = franjaDe("cerrar el mes")
             val pregunta = franjaDe("puedo ayudarte")
             val resumen = franjaDe("DÍA EN BREVE")
+            val dentroOk = franjas.all { it.third <= altoVista + 4 }
             val ordenOk = dias != null && pregunta != null &&
                 pregunta.second > dias.second &&
-                (resumen == null || resumen.second > pregunta.second) &&
-                franjas.all { it.third <= altoVista + 4 }
-            val diaOk = if (conDia) {
-                resumen != null &&
-                    textos.any { it.contains("vence") } &&
-                    textos.any { it.contains("Ayer") } && ordenOk
-            } else {
-                resumen == null && ordenOk
+                (resumen == null || resumen.second > pregunta.second) && dentroOk
+            val duesOk = vistaDues == null || textosDues.any { it.isNotBlank() }
+            val caraOk = when (cara) {
+                "barra" -> textos.any { it.contains("$") } && pregunta == null && resumen == null && dentroOk
+                "cifra" -> textos.any { it.contains("$") } && textos.any { it.contains("PUEDES GASTAR") } && pregunta == null && dentroOk
+                else -> {
+                    val diaOk = if (conDia) {
+                        resumen != null &&
+                            textos.any { it.contains("vence") } &&
+                            textos.any { it.contains("Ayer") } && ordenOk
+                    } else {
+                        resumen == null && ordenOk
+                    }
+                    textos.any { it.contains("Asesor de Faro") } && diaOk
+                }
             }
-            if (textos.any { it.contains("Asesor de Faro") } && paletaOk && diaOk) {
+            if (paletaOk && caraOk && duesOk) {
                 parte(dir, nombre, "ok")
                 return true
             }
@@ -173,7 +208,7 @@ class HostActivity : Activity() {
     }
 
     /** La foto: la vista anfitrión sobre papel pintado, como las fotos de la casa. */
-    private fun tiro(view: AppWidgetHostView, wDp: Int, hDp: Int, night: Boolean, nombre: String, dir: File) {
+    private fun tiro(view: View, wDp: Int, hDp: Int, night: Boolean, nombre: String, dir: File) {
         val latch = CountDownLatch(1)
         runOnUiThread {
             val d = resources.displayMetrics.density
