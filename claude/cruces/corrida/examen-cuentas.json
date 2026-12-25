@@ -1,0 +1,258 @@
+{
+ "las dos": {
+  "dentro": 206,
+  "fuera": 60,
+  "dentro, callado": 85,
+  "fuera, callado": 22,
+  "terreno": {
+   "mudo": 95,
+   "falso": 55,
+   "bien": 14,
+   "otra pregunta": 42
+  },
+  "detras": {
+   "la fila": {
+    "dentro": {
+     "mudo": 71,
+     "bien": 12,
+     "falso": 1,
+     "otra pregunta": 1
+    },
+    "fuera": {
+     "mudo": 19,
+     "se mete": 3
+    },
+    "neto": 5
+   },
+   "con lo nuevo": {
+    "dentro": {
+     "mudo": 30,
+     "bien": 55
+    },
+    "fuera": {
+     "mudo": 19,
+     "se mete": 3
+    },
+    "neto": 52
+   },
+   "grande": {
+    "dentro": {
+     "mudo": 85
+    },
+    "fuera": {
+     "mudo": 22
+    },
+    "neto": 0
+   },
+   "fija": {
+    "dentro": {
+     "falso": 33,
+     "otra pregunta": 42,
+     "bien": 10
+    },
+    "fuera": {
+     "se mete": 22
+    },
+    "neto": -153
+   }
+  },
+  "delante": {
+   "la fila": {
+    "dentro": {
+     "mudo": 81,
+     "falso": 56,
+     "bien": 28,
+     "otra pregunta": 41
+    },
+    "fuera": {
+     "deja pasar": 46,
+     "se mete": 14
+    },
+    "estropea lo que estaba bien": 0
+   },
+   "con lo nuevo": {
+    "dentro": {
+     "mudo": 40,
+     "falso": 47,
+     "bien": 94,
+     "otra pregunta": 25
+    },
+    "fuera": {
+     "deja pasar": 46,
+     "se mete": 14
+    },
+    "estropea lo que estaba bien": 0
+   }
+  }
+ },
+ "español": {
+  "dentro": 100,
+  "fuera": 30,
+  "dentro, callado": 38,
+  "fuera, callado": 11,
+  "terreno": {
+   "mudo": 38,
+   "falso": 28,
+   "bien": 7,
+   "otra pregunta": 27
+  },
+  "detras": {
+   "la fila": {
+    "dentro": {
+     "mudo": 34,
+     "bien": 4
+    },
+    "fuera": {
+     "mudo": 9,
+     "se mete": 2
+    },
+    "neto": 2
+   },
+   "con lo nuevo": {
+    "dentro": {
+     "mudo": 15,
+     "bien": 23
+    },
+    "fuera": {
+     "mudo": 9,
+     "se mete": 2
+    },
+    "neto": 21
+   },
+   "grande": {
+    "dentro": {
+     "mudo": 38
+    },
+    "fuera": {
+     "mudo": 11
+    },
+    "neto": 0
+   },
+   "fija": {
+    "dentro": {
+     "falso": 16,
+     "otra pregunta": 17,
+     "bien": 5
+    },
+    "fuera": {
+     "se mete": 11
+    },
+    "neto": -71
+   }
+  },
+  "delante": {
+   "la fila": {
+    "dentro": {
+     "mudo": 34,
+     "falso": 28,
+     "bien": 13,
+     "otra pregunta": 25
+    },
+    "fuera": {
+     "deja pasar": 22,
+     "se mete": 8
+    },
+    "estropea lo que estaba bien": 0
+   },
+   "con lo nuevo": {
+    "dentro": {
+     "mudo": 15,
+     "falso": 24,
+     "bien": 45,
+     "otra pregunta": 16
+    },
+    "fuera": {
+     "deja pasar": 22,
+     "se mete": 8
+    },
+    "estropea lo que estaba bien": 0
+   }
+  }
+ },
+ "inglés": {
+  "dentro": 106,
+  "fuera": 30,
+  "dentro, callado": 47,
+  "fuera, callado": 11,
+  "terreno": {
+   "mudo": 57,
+   "falso": 27,
+   "otra pregunta": 15,
+   "bien": 7
+  },
+  "detras": {
+   "la fila": {
+    "dentro": {
+     "mudo": 37,
+     "falso": 1,
+     "otra pregunta": 1,
+     "bien": 8
+    },
+    "fuera": {
+     "mudo": 10,
+     "se mete": 1
+    },
+    "neto": 3
+   },
+   "con lo nuevo": {
+    "dentro": {
+     "mudo": 15,
+     "bien": 32
+    },
+    "fuera": {
+     "mudo": 10,
+     "se mete": 1
+    },
+    "neto": 31
+   },
+   "grande": {
+    "dentro": {
+     "mudo": 47
+    },
+    "fuera": {
+     "mudo": 11
+    },
+    "neto": 0
+   },
+   "fija": {
+    "dentro": {
+     "falso": 17,
+     "otra pregunta": 25,
+     "bien": 5
+    },
+    "fuera": {
+     "se mete": 11
+    },
+    "neto": -82
+   }
+  },
+  "delante": {
+   "la fila": {
+    "dentro": {
+     "mudo": 47,
+     "falso": 28,
+     "otra pregunta": 16,
+     "bien": 15
+    },
+    "fuera": {
+     "deja pasar": 24,
+     "se mete": 6
+    },
+    "estropea lo que estaba bien": 0
+   },
+   "con lo nuevo": {
+    "dentro": {
+     "mudo": 25,
+     "falso": 23,
+     "otra pregunta": 9,
+     "bien": 49
+    },
+    "fuera": {
+     "deja pasar": 24,
+     "se mete": 6
+    },
+    "estropea lo que estaba bien": 0
+   }
+  }
+ }
+}
