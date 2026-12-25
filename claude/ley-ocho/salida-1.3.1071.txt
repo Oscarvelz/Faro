@@ -1,0 +1,24 @@
+motor 1.3.1071
+cumple / falla / otra, de 4 libros por idioma (menos si la cuota no cambia la cifra)
+mes pasado: español 4 / 0 / 0 · inglés 4 / 0 / 0
+este mes: español 4 / 0 / 0 · inglés 4 / 0 / 0
+un año: español 4 / 0 / 0 · inglés 4 / 0 / 0
+últimos tres meses: español 4 / 0 / 0 · inglés 4 / 0 / 0
+semana pasada: español 4 / 0 / 0 · inglés 4 / 0 / 0
+un día: español 3 / 1 / 0 · inglés 3 / 1 / 0
+   [N3a] ¿cuánto gasté el 10 de febrero? → El 10 de febrero de 2027 salieron $50: Abono · Gumersindo $50.  (sin la cuota: 0)
+entre dos fechas: español 0 / 4 / 0 · inglés 0 / 0 / 4
+   [N1a] ¿cuánto gasté entre el 5 y el 12 de febrero? → Del 5 al 12 de 2027-02 gastaste C$4,343, en 9 anotaciones con fecha en esa ventana.  (sin la cuota: 4161)
+promedio al mes: español 4 / 0 / 0 · inglés 4 / 0 / 0
+promedio al día: español 4 / 0 / 0 · inglés 4 / 0 / 0
+mes a mes: español 0 / 0 / 4 · inglés 0 / 0 / 4
+la categoría: español 0 / 4 / 0 · inglés 0 / 4 / 0
+   [N1a] ¿cuánto gasté en transporte en enero? → En enero de 2027 gastaste C$412 en Transporte (4 gastos).  (sin la cuota: 230)
+el rubro: español 4 / 0 / 0 · inglés 2 / 2 / 0
+   [S1a] how much did I spend on parking in January? → In January 2027 you spent $343 on Parking (4 expenses).  (sin la cuota: 307)
+qué parte: español 0 / 4 / 0 · inglés 0 / 4 / 0
+   [N1a] ¿cuánto de lo que gasté en enero fue en transporte? → En enero de 2027 tienes 4 movimientos de salida en Transporte, que suman C$412.  (sin la cuota: 230)
+mes más caro: español 0 / 4 / 0 · inglés 0 / 4 / 0
+   [N1a] ¿cuál fue mi mes más caro? → Tu mes más fuerte es diciembre 2026: C$13,290. Tu media por mes anotado es C$6,971 — ese mes gastaste C$6,319 por encima.  (sin la cuota: 13108)
+mes más barato: español 0 / 0 / 0 · inglés 0 / 0 / 0
+ritmo: español 4 / 0 / 0 · inglés 4 / 0 / 0
