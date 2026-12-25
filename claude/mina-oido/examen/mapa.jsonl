@@ -1,0 +1,275 @@
+{"id":"MAPA-acciones-es1","fam":"acciones","marca":"igual","libro":"M1","lang":"es","q":"tengo que mandarle plata a mi mamá"}
+{"id":"MAPA-acciones-es2","fam":"acciones","marca":"dato","libro":"M1","lang":"es","q":"mándale 80 a mi hermano"}
+{"id":"MAPA-acciones-es3","fam":"acciones","marca":"dato","libro":"M1","lang":"es","q":"voy a girarle 45 a Pedro y 20 a Rosa"}
+{"id":"MAPA-acciones-en1","fam":"acciones","marca":"igual","libro":"M3","lang":"en","q":"I need to wire my mom some money"}
+{"id":"MAPA-acciones-en2","fam":"acciones","marca":"dato","libro":"M3","lang":"en","q":"send 80 to my brother"}
+{"id":"MAPA-agenda-es1","fam":"agenda","marca":"dato","libro":"M1","lang":"es","q":"¿qué me toca pagar la semana que viene?"}
+{"id":"MAPA-agenda-es2","fam":"agenda","marca":"igual","libro":"M1","lang":"es","q":"¿qué cuotas me caen primero este mes?"}
+{"id":"MAPA-agenda-es3","fam":"agenda","marca":"dato","libro":"M1","lang":"es","q":"¿cuándo me toca lo del internet?"}
+{"id":"MAPA-agenda-en1","fam":"agenda","marca":"igual","libro":"M3","lang":"en","q":"which payments come first this month?"}
+{"id":"MAPA-agenda-en2","fam":"agenda","marca":"dato","libro":"M3","lang":"en","q":"what bills land next week?"}
+{"id":"MAPA-ahorros-es1","fam":"ahorros","marca":"igual","libro":"M1","lang":"es","q":"¿cuánta plata tengo ahorrada?"}
+{"id":"MAPA-ahorros-es2","fam":"ahorros","marca":"dato","libro":"M1","lang":"es","q":"¿cuánto guardé en agosto?"}
+{"id":"MAPA-ahorros-es3","fam":"ahorros","marca":"igual","libro":"M1","lang":"es","q":"¿de cuánto es mi guardadito?"}
+{"id":"MAPA-ahorros-en1","fam":"ahorros","marca":"igual","libro":"M3","lang":"en","q":"how big are my savings?"}
+{"id":"MAPA-ahorros-en2","fam":"ahorros","marca":"dato","libro":"M3","lang":"en","q":"how much did I put away in August?"}
+{"id":"MAPA-aprendizaje-es1","fam":"aprendizaje","marca":"igual","libro":"M1","lang":"es","q":"¿qué sabes de mis costumbres?"}
+{"id":"MAPA-aprendizaje-es2","fam":"aprendizaje","marca":"igual","libro":"M1","lang":"es","q":"¿qué se te ha quedado de mí?"}
+{"id":"MAPA-aprendizaje-es3","fam":"aprendizaje","marca":"dato","libro":"M1","lang":"es","q":"olvídate de lo que aprendiste del agua"}
+{"id":"MAPA-aprendizaje-en1","fam":"aprendizaje","marca":"igual","libro":"M3","lang":"en","q":"what do you know about my habits?"}
+{"id":"MAPA-aprendizaje-en2","fam":"aprendizaje","marca":"dato","libro":"M3","lang":"en","q":"forget what you learned about water"}
+{"id":"MAPA-archivo-es1","fam":"archivo","marca":"dato","libro":"M1","lang":"es","q":"¿dónde guardo una copia de mi libro?"}
+{"id":"MAPA-archivo-es2","fam":"archivo","marca":"dato","libro":"M1","lang":"es","q":"¿cómo saco mis datos a Excel?"}
+{"id":"MAPA-archivo-es3","fam":"archivo","marca":"dato","libro":"M1","lang":"es","q":"quiero bajar mi libro"}
+{"id":"MAPA-archivo-en1","fam":"archivo","marca":"dato","libro":"M3","lang":"en","q":"how do I back up my book?"}
+{"id":"MAPA-archivo-en2","fam":"archivo","marca":"dato","libro":"M3","lang":"en","q":"where can I export my data?"}
+{"id":"MAPA-ausencia-es1","fam":"ausencia","marca":"igual","libro":"M1","lang":"es","q":"¿qué no he anotado este mes?"}
+{"id":"MAPA-ausencia-es2","fam":"ausencia","marca":"dato","libro":"M1","lang":"es","q":"¿me falta registrar la luz?"}
+{"id":"MAPA-ausencia-es3","fam":"ausencia","marca":"igual","libro":"M1","lang":"es","q":"¿se me olvidó anotar algo?"}
+{"id":"MAPA-ausencia-en1","fam":"ausencia","marca":"igual","libro":"M3","lang":"en","q":"what haven't I logged this month?"}
+{"id":"MAPA-ausencia-en2","fam":"ausencia","marca":"dato","libro":"M3","lang":"en","q":"did I forget to record the rent?"}
+{"id":"MAPA-calculadora-es1","fam":"calculadora","marca":"dato","libro":"M1","lang":"es","q":"¿cuánto es 18 por 45?"}
+{"id":"MAPA-calculadora-es2","fam":"calculadora","marca":"dato","libro":"M1","lang":"es","q":"suma 340 más 125 más 60"}
+{"id":"MAPA-calculadora-es3","fam":"calculadora","marca":"dato","libro":"M1","lang":"es","q":"¿cuánto es el 12% de 800?"}
+{"id":"MAPA-calculadora-en1","fam":"calculadora","marca":"dato","libro":"M3","lang":"en","q":"what's 18 times 45?"}
+{"id":"MAPA-calculadora-en2","fam":"calculadora","marca":"dato","libro":"M3","lang":"en","q":"what is 12% of 800?"}
+{"id":"MAPA-calendario-es1","fam":"calendario","marca":"dato","libro":"M1","lang":"es","q":"¿cuánto falta para el 30?"}
+{"id":"MAPA-calendario-es2","fam":"calendario","marca":"dato","libro":"M1","lang":"es","q":"¿qué fecha es dentro de tres semanas?"}
+{"id":"MAPA-calendario-es3","fam":"calendario","marca":"igual","libro":"M1","lang":"es","q":"¿en cuántos días me vence el internet?"}
+{"id":"MAPA-calendario-en1","fam":"calendario","marca":"dato","libro":"M3","lang":"en","q":"how long until the 30th?"}
+{"id":"MAPA-calendario-en2","fam":"calendario","marca":"dato","libro":"M3","lang":"en","q":"what's the date three weeks from now?"}
+{"id":"MAPA-cambio-deuda-es1","fam":"cambio-deuda","marca":"dato","libro":"M1","lang":"es","q":"¿ha bajado lo que debo?"}
+{"id":"MAPA-cambio-deuda-es2","fam":"cambio-deuda","marca":"dato","libro":"M1","lang":"es","q":"¿debo menos que en agosto?"}
+{"id":"MAPA-cambio-deuda-es3","fam":"cambio-deuda","marca":"dato","libro":"M1","lang":"es","q":"¿cuánto ha crecido mi deuda?"}
+{"id":"MAPA-cambio-deuda-en1","fam":"cambio-deuda","marca":"dato","libro":"M3","lang":"en","q":"has my debt gone down?"}
+{"id":"MAPA-cambio-deuda-en2","fam":"cambio-deuda","marca":"dato","libro":"M3","lang":"en","q":"do I owe less than in August?"}
+{"id":"MAPA-capacidades-es1","fam":"capacidades","marca":"igual","libro":"M1","lang":"es","q":"¿en qué me ayudas?"}
+{"id":"MAPA-capacidades-es2","fam":"capacidades","marca":"igual","libro":"M1","lang":"es","q":"¿qué cosas te puedo preguntar?"}
+{"id":"MAPA-capacidades-es3","fam":"capacidades","marca":"igual","libro":"M1","lang":"es","q":"¿cuáles son tus funciones?"}
+{"id":"MAPA-capacidades-en1","fam":"capacidades","marca":"igual","libro":"M3","lang":"en","q":"what are you good for?"}
+{"id":"MAPA-capacidades-en2","fam":"capacidades","marca":"igual","libro":"M3","lang":"en","q":"what sort of things can I ask you?"}
+{"id":"MAPA-cargo-es1","fam":"cargo","marca":"dato","libro":"M1","lang":"es","q":"me apareció un cobro de 37.50, ¿qué fue?"}
+{"id":"MAPA-cargo-es2","fam":"cargo","marca":"dato","libro":"M1","lang":"es","q":"no sé de dónde es un pago de 120"}
+{"id":"MAPA-cargo-es3","fam":"cargo","marca":"dato","libro":"M1","lang":"es","q":"¿me cobraron doble la luz?"}
+{"id":"MAPA-cargo-en1","fam":"cargo","marca":"dato","libro":"M3","lang":"en","q":"there's a 37.50 charge I don't get"}
+{"id":"MAPA-cargo-en2","fam":"cargo","marca":"dato","libro":"M3","lang":"en","q":"was I billed twice for fuel?"}
+{"id":"MAPA-comparar-es1","fam":"comparar","marca":"igual","libro":"M1","lang":"es","q":"¿voy gastando más ahora o el mes pasado?"}
+{"id":"MAPA-comparar-es2","fam":"comparar","marca":"dato","libro":"M1","lang":"es","q":"¿gasté más en agosto o en septiembre?"}
+{"id":"MAPA-comparar-es3","fam":"comparar","marca":"dato","libro":"M1","lang":"es","q":"¿qué me costó más, la luz o el taxi?"}
+{"id":"MAPA-comparar-en1","fam":"comparar","marca":"igual","libro":"M3","lang":"en","q":"was this month more expensive than last month?"}
+{"id":"MAPA-comparar-en2","fam":"comparar","marca":"dato","libro":"M3","lang":"en","q":"did I spend more in August or September?"}
+{"id":"MAPA-confirmacion-es1","fam":"confirmacion","marca":"dato","libro":"M1","lang":"es","q":"tengo como 700 guardados, ¿no?"}
+{"id":"MAPA-confirmacion-es2","fam":"confirmacion","marca":"dato","libro":"M1","lang":"es","q":"gasté 90 en taxi, ¿cierto?"}
+{"id":"MAPA-confirmacion-es3","fam":"confirmacion","marca":"dato","libro":"M1","lang":"es","q":"¿verdad que gané más de mil?"}
+{"id":"MAPA-confirmacion-en1","fam":"confirmacion","marca":"dato","libro":"M3","lang":"en","q":"I spent 90 on taxis, didn't I?"}
+{"id":"MAPA-confirmacion-en2","fam":"confirmacion","marca":"dato","libro":"M3","lang":"en","q":"I've got about 700 put away, correct?"}
+{"id":"MAPA-conteo-es1","fam":"conteo","marca":"igual","libro":"M1","lang":"es","q":"¿cuántas cuotas pago?"}
+{"id":"MAPA-conteo-es2","fam":"conteo","marca":"dato","libro":"M1","lang":"es","q":"¿cuántos préstamos tengo abiertos?"}
+{"id":"MAPA-conteo-es3","fam":"conteo","marca":"dato","libro":"M1","lang":"es","q":"¿cuántas categorías uso?"}
+{"id":"MAPA-conteo-en1","fam":"conteo","marca":"igual","libro":"M3","lang":"en","q":"how many installments do I pay?"}
+{"id":"MAPA-conteo-en2","fam":"conteo","marca":"dato","libro":"M3","lang":"en","q":"how many loans do I have open?"}
+{"id":"MAPA-contrafactual-es1","fam":"contrafactual","marca":"dato","libro":"M1","lang":"es","q":"si no comprara cerveza, ¿cuánto juntaría en un año?"}
+{"id":"MAPA-contrafactual-es2","fam":"contrafactual","marca":"dato","libro":"M1","lang":"es","q":"sin el taxi, ¿cuánto me sobraría?"}
+{"id":"MAPA-contrafactual-es3","fam":"contrafactual","marca":"dato","libro":"M1","lang":"es","q":"¿y si dejo el gimnasio?"}
+{"id":"MAPA-contrafactual-en1","fam":"contrafactual","marca":"dato","libro":"M3","lang":"en","q":"if I quit the gym, how much would I keep in a year?"}
+{"id":"MAPA-contrafactual-en2","fam":"contrafactual","marca":"dato","libro":"M3","lang":"en","q":"without taxis how much would I have left?"}
+{"id":"MAPA-conversor-es1","fam":"conversor","marca":"dato","libro":"M1","lang":"es","q":"¿a cuánto me quedan 65 dólares en córdobas?"}
+{"id":"MAPA-conversor-es2","fam":"conversor","marca":"dato","libro":"M1","lang":"es","q":"900 córdobas pasados a dólares"}
+{"id":"MAPA-conversor-es3","fam":"conversor","marca":"dato","libro":"M1","lang":"es","q":"¿65 dólares cuántos córdobas serían?"}
+{"id":"MAPA-conversor-en1","fam":"conversor","marca":"dato","libro":"M3","lang":"en","q":"900 cordobas, how many dollars is that?"}
+{"id":"MAPA-conversor-en2","fam":"conversor","marca":"dato","libro":"M3","lang":"en","q":"65 dollars, what's that in cordobas?"}
+{"id":"MAPA-cuenta-origen-es1","fam":"cuenta-origen","marca":"dato","libro":"M1","lang":"es","q":"¿con qué cuenta pago 60?"}
+{"id":"MAPA-cuenta-origen-es2","fam":"cuenta-origen","marca":"dato","libro":"M1","lang":"es","q":"¿de dónde me conviene sacar 150?"}
+{"id":"MAPA-cuenta-origen-es3","fam":"cuenta-origen","marca":"igual","libro":"M1","lang":"es","q":"necesito sacar 20, ¿de qué cuenta?"}
+{"id":"MAPA-cuenta-origen-en1","fam":"cuenta-origen","marca":"dato","libro":"M3","lang":"en","q":"which account do I use to pay 60?"}
+{"id":"MAPA-cuenta-origen-en2","fam":"cuenta-origen","marca":"igual","libro":"M3","lang":"en","q":"I need 20 dollars, from which account?"}
+{"id":"MAPA-deriva-es1","fam":"deriva","marca":"igual","libro":"M1","lang":"es","q":"¿qué ha cambiado en mis números?"}
+{"id":"MAPA-deriva-es2","fam":"deriva","marca":"igual","libro":"M1","lang":"es","q":"¿hay algo distinto en mi libro?"}
+{"id":"MAPA-deriva-es3","fam":"deriva","marca":"dato","libro":"M1","lang":"es","q":"¿qué se movió desde agosto?"}
+{"id":"MAPA-deriva-en1","fam":"deriva","marca":"igual","libro":"M3","lang":"en","q":"is anything different in my book?"}
+{"id":"MAPA-deriva-en2","fam":"deriva","marca":"dato","libro":"M3","lang":"en","q":"what's shifted since August?"}
+{"id":"MAPA-deudas-es1","fam":"deudas","marca":"igual","libro":"M1","lang":"es","q":"¿cuánta deuda cargo?"}
+{"id":"MAPA-deudas-es2","fam":"deudas","marca":"dato","libro":"M1","lang":"es","q":"¿cuánto me adeudan?"}
+{"id":"MAPA-deudas-es3","fam":"deudas","marca":"igual","libro":"M1","lang":"es","q":"¿cuánto dinero debo ahora?"}
+{"id":"MAPA-deudas-en1","fam":"deudas","marca":"igual","libro":"M3","lang":"en","q":"how much debt have I got?"}
+{"id":"MAPA-deudas-en2","fam":"deudas","marca":"dato","libro":"M3","lang":"en","q":"how much is owed to me?"}
+{"id":"MAPA-disponible-es1","fam":"disponible","marca":"igual","libro":"M1","lang":"es","q":"¿cuánto puedo usar sin tocar lo ahorrado?"}
+{"id":"MAPA-disponible-es2","fam":"disponible","marca":"igual","libro":"M1","lang":"es","q":"¿de cuánto dispongo libremente?"}
+{"id":"MAPA-disponible-es3","fam":"disponible","marca":"igual","libro":"M1","lang":"es","q":"¿cuánta plata tengo suelta?"}
+{"id":"MAPA-disponible-en1","fam":"disponible","marca":"igual","libro":"M3","lang":"en","q":"how much is free to use without touching savings?"}
+{"id":"MAPA-disponible-en2","fam":"disponible","marca":"igual","libro":"M3","lang":"en","q":"how much spare money have I got?"}
+{"id":"MAPA-estacionalidad-es1","fam":"estacionalidad","marca":"igual","libro":"M1","lang":"es","q":"¿cuál es el mes que más gasto?"}
+{"id":"MAPA-estacionalidad-es2","fam":"estacionalidad","marca":"dato","libro":"M1","lang":"es","q":"¿en qué época del año vendo mejor?"}
+{"id":"MAPA-estacionalidad-es3","fam":"estacionalidad","marca":"dato","libro":"M1","lang":"es","q":"¿qué meses se me va más en gasolina?"}
+{"id":"MAPA-estacionalidad-en1","fam":"estacionalidad","marca":"igual","libro":"M3","lang":"en","q":"what month is my most expensive?"}
+{"id":"MAPA-estacionalidad-en2","fam":"estacionalidad","marca":"dato","libro":"M3","lang":"en","q":"which season do I sell best?"}
+{"id":"MAPA-extremos-es1","fam":"extremos","marca":"igual","libro":"M1","lang":"es","q":"¿cuál ha sido mi gasto más fuerte?"}
+{"id":"MAPA-extremos-es2","fam":"extremos","marca":"dato","libro":"M1","lang":"es","q":"¿cuál fue mi venta más grande?"}
+{"id":"MAPA-extremos-es3","fam":"extremos","marca":"dato","libro":"M1","lang":"es","q":"¿qué fue lo más barato que compré en agosto?"}
+{"id":"MAPA-extremos-en1","fam":"extremos","marca":"igual","libro":"M3","lang":"en","q":"what's the most I've spent on one thing?"}
+{"id":"MAPA-extremos-en2","fam":"extremos","marca":"dato","libro":"M3","lang":"en","q":"what was my largest sale?"}
+{"id":"MAPA-factibilidad-es1","fam":"factibilidad","marca":"igual","libro":"M1","lang":"es","q":"¿la plata me aguanta hasta fin de mes?"}
+{"id":"MAPA-factibilidad-es2","fam":"factibilidad","marca":"dato","libro":"M1","lang":"es","q":"¿me da para pagar 400 el viernes?"}
+{"id":"MAPA-factibilidad-es3","fam":"factibilidad","marca":"igual","libro":"M1","lang":"es","q":"¿termino el mes con lo que tengo?"}
+{"id":"MAPA-factibilidad-en1","fam":"factibilidad","marca":"igual","libro":"M3","lang":"en","q":"will I get through the month on what I have?"}
+{"id":"MAPA-factibilidad-en2","fam":"factibilidad","marca":"dato","libro":"M3","lang":"en","q":"can I cover 400 by Friday?"}
+{"id":"MAPA-falta-es1","fam":"falta","marca":"igual","libro":"M1","lang":"es","q":"¿cuánto vale todo lo que tengo menos lo que debo?"}
+{"id":"MAPA-falta-es2","fam":"falta","marca":"igual","libro":"M1","lang":"es","q":"¿cuál es mi patrimonio?"}
+{"id":"MAPA-falta-es3","fam":"falta","marca":"dato","libro":"M1","lang":"es","q":"¿cómo está mi historial de crédito?"}
+{"id":"MAPA-falta-en1","fam":"falta","marca":"igual","libro":"M3","lang":"en","q":"what am I worth?"}
+{"id":"MAPA-falta-en2","fam":"falta","marca":"dato","libro":"M3","lang":"en","q":"what's my credit rating?"}
+{"id":"MAPA-faro-mismo-es1","fam":"faro-mismo","marca":"igual","libro":"M1","lang":"es","q":"¿en qué parte salen mis recompensas?"}
+{"id":"MAPA-faro-mismo-es2","fam":"faro-mismo","marca":"dato","libro":"M1","lang":"es","q":"¿dónde cambio el idioma?"}
+{"id":"MAPA-faro-mismo-es3","fam":"faro-mismo","marca":"dato","libro":"M1","lang":"es","q":"¿cómo borro un movimiento?"}
+{"id":"MAPA-faro-mismo-en1","fam":"faro-mismo","marca":"igual","libro":"M3","lang":"en","q":"which screen has my rewards?"}
+{"id":"MAPA-faro-mismo-en2","fam":"faro-mismo","marca":"dato","libro":"M3","lang":"en","q":"where do I change the language?"}
+{"id":"MAPA-frecuencia-es1","fam":"frecuencia","marca":"dato","libro":"M1","lang":"es","q":"¿cuántas veces tomé taxi en agosto?"}
+{"id":"MAPA-frecuencia-es2","fam":"frecuencia","marca":"dato","libro":"M1","lang":"es","q":"¿cada cuánto echo gasolina?"}
+{"id":"MAPA-frecuencia-es3","fam":"frecuencia","marca":"dato","libro":"M1","lang":"es","q":"¿qué tan seguido pago la luz?"}
+{"id":"MAPA-frecuencia-en1","fam":"frecuencia","marca":"dato","libro":"M3","lang":"en","q":"how many times did I buy fuel in August?"}
+{"id":"MAPA-frecuencia-en2","fam":"frecuencia","marca":"dato","libro":"M3","lang":"en","q":"how frequently do I take taxis?"}
+{"id":"MAPA-futuro-es1","fam":"futuro","marca":"igual","libro":"M1","lang":"es","q":"¿cuándo quedo libre de deudas?"}
+{"id":"MAPA-futuro-es2","fam":"futuro","marca":"dato","libro":"M1","lang":"es","q":"¿cuánto tendré en marzo?"}
+{"id":"MAPA-futuro-es3","fam":"futuro","marca":"dato","libro":"M1","lang":"es","q":"¿cómo voy a estar en seis meses?"}
+{"id":"MAPA-futuro-en1","fam":"futuro","marca":"igual","libro":"M3","lang":"en","q":"when will my debts be gone?"}
+{"id":"MAPA-futuro-en2","fam":"futuro","marca":"dato","libro":"M3","lang":"en","q":"how much will I have by March?"}
+{"id":"MAPA-gustos-es1","fam":"gustos","marca":"igual","libro":"M1","lang":"es","q":"¿cuánto me puedo dar para antojos?"}
+{"id":"MAPA-gustos-es2","fam":"gustos","marca":"dato","libro":"M1","lang":"es","q":"¿me doy un gusto de 25?"}
+{"id":"MAPA-gustos-es3","fam":"gustos","marca":"igual","libro":"M1","lang":"es","q":"¿hay plata para caprichos?"}
+{"id":"MAPA-gustos-en1","fam":"gustos","marca":"igual","libro":"M3","lang":"en","q":"how much can I use for little treats?"}
+{"id":"MAPA-gustos-en2","fam":"gustos","marca":"dato","libro":"M3","lang":"en","q":"can I treat myself to something for 25?"}
+{"id":"MAPA-hipotetico-es1","fam":"hipotetico","marca":"dato","libro":"M1","lang":"es","q":"si pago 150 de hotel y 60 de bus, ¿con cuánto quedo?"}
+{"id":"MAPA-hipotetico-es2","fam":"hipotetico","marca":"dato","libro":"M1","lang":"es","q":"si me entran 400 más, ¿cuánto tendría?"}
+{"id":"MAPA-hipotetico-es3","fam":"hipotetico","marca":"dato","libro":"M1","lang":"es","q":"¿con cuánto me quedo si compro algo de 75?"}
+{"id":"MAPA-hipotetico-en1","fam":"hipotetico","marca":"dato","libro":"M3","lang":"en","q":"if I pay 150 for a hotel and 60 for the bus, what's left?"}
+{"id":"MAPA-hipotetico-en2","fam":"hipotetico","marca":"dato","libro":"M3","lang":"en","q":"if 400 more came in, how much would I have?"}
+{"id":"MAPA-historia-es1","fam":"historia","marca":"dato","libro":"M1","lang":"es","q":"¿cuánto dinero gasté en agosto?"}
+{"id":"MAPA-historia-es2","fam":"historia","marca":"dato","libro":"M1","lang":"es","q":"¿qué cantidad me entró la semana pasada?"}
+{"id":"MAPA-historia-es3","fam":"historia","marca":"dato","libro":"M1","lang":"es","q":"¿cuánto puse en taxi este año?"}
+{"id":"MAPA-historia-en1","fam":"historia","marca":"dato","libro":"M3","lang":"en","q":"how much money did I use in August?"}
+{"id":"MAPA-historia-en2","fam":"historia","marca":"dato","libro":"M3","lang":"en","q":"how much did I bring home last week?"}
+{"id":"MAPA-identidad-es1","fam":"identidad","marca":"dato","libro":"M1","lang":"es","q":"¿qué cosa es este cobro de 64?"}
+{"id":"MAPA-identidad-es2","fam":"identidad","marca":"dato","libro":"M1","lang":"es","q":"¿a qué corresponde el pago de 210?"}
+{"id":"MAPA-identidad-es3","fam":"identidad","marca":"dato","libro":"M1","lang":"es","q":"¿qué es eso de Transfer 90?"}
+{"id":"MAPA-identidad-en1","fam":"identidad","marca":"dato","libro":"M3","lang":"en","q":"what's this 64 payment?"}
+{"id":"MAPA-identidad-en2","fam":"identidad","marca":"dato","libro":"M3","lang":"en","q":"what does the 210 one correspond to?"}
+{"id":"MAPA-ingreso-es1","fam":"ingreso","marca":"igual","libro":"M1","lang":"es","q":"¿cuál es el mínimo que gano al mes?"}
+{"id":"MAPA-ingreso-es2","fam":"ingreso","marca":"dato","libro":"M1","lang":"es","q":"¿es parejo lo que gano?"}
+{"id":"MAPA-ingreso-es3","fam":"ingreso","marca":"igual","libro":"M1","lang":"es","q":"¿con cuánto ingreso puedo contar seguro?"}
+{"id":"MAPA-ingreso-en1","fam":"ingreso","marca":"igual","libro":"M3","lang":"en","q":"what's the least I earn in a month?"}
+{"id":"MAPA-ingreso-en2","fam":"ingreso","marca":"dato","libro":"M3","lang":"en","q":"is my income steady?"}
+{"id":"MAPA-limites-es1","fam":"limites","marca":"igual","libro":"M1","lang":"es","q":"¿qué cosas no sabes hacer?"}
+{"id":"MAPA-limites-es2","fam":"limites","marca":"igual","libro":"M1","lang":"es","q":"¿qué no te puedo pedir?"}
+{"id":"MAPA-limites-es3","fam":"limites","marca":"igual","libro":"M1","lang":"es","q":"¿hasta dónde llegas?"}
+{"id":"MAPA-limites-en1","fam":"limites","marca":"igual","libro":"M3","lang":"en","q":"what are you not able to do?"}
+{"id":"MAPA-limites-en2","fam":"limites","marca":"igual","libro":"M3","lang":"en","q":"what shouldn't I ask you?"}
+{"id":"MAPA-meta-es1","fam":"meta","marca":"dato","libro":"M1","lang":"es","q":"quiero juntar 900 en seis meses, ¿cuánto guardo al mes?"}
+{"id":"MAPA-meta-es2","fam":"meta","marca":"dato","libro":"M1","lang":"es","q":"¿cuánto aparto por semana para tener 1500 en un año?"}
+{"id":"MAPA-meta-es3","fam":"meta","marca":"dato","libro":"M1","lang":"es","q":"para llegar a 3000 en 20 meses, ¿cuánto pongo?"}
+{"id":"MAPA-meta-en1","fam":"meta","marca":"dato","libro":"M3","lang":"en","q":"I want 900 in six months, how much a month?"}
+{"id":"MAPA-meta-en2","fam":"meta","marca":"dato","libro":"M3","lang":"en","q":"to hit 1500 in a year what do I set aside weekly?"}
+{"id":"MAPA-persona-es1","fam":"persona","marca":"dato","libro":"M1","lang":"es","q":"¿quién es Maritza?"}
+{"id":"MAPA-persona-es2","fam":"persona","marca":"dato","libro":"M1","lang":"es","q":"¿qué sabes de Eliseo?"}
+{"id":"MAPA-persona-es3","fam":"persona","marca":"dato","libro":"M1","lang":"es","q":"cuéntame de Gilberto"}
+{"id":"MAPA-persona-en1","fam":"persona","marca":"dato","libro":"M3","lang":"en","q":"who is Nadine?"}
+{"id":"MAPA-persona-en2","fam":"persona","marca":"dato","libro":"M3","lang":"en","q":"tell me about Clyde"}
+{"id":"MAPA-porque-es1","fam":"porque","marca":"igual","libro":"M1","lang":"es","q":"¿de dónde sacaste eso?"}
+{"id":"MAPA-porque-es2","fam":"porque","marca":"igual","libro":"M1","lang":"es","q":"explícame ese número"}
+{"id":"MAPA-porque-es3","fam":"porque","marca":"igual","libro":"M1","lang":"es","q":"¿cómo llegaste a esa cifra?"}
+{"id":"MAPA-porque-en1","fam":"porque","marca":"igual","libro":"M3","lang":"en","q":"how did you come up with that?"}
+{"id":"MAPA-porque-en2","fam":"porque","marca":"igual","libro":"M3","lang":"en","q":"explain that figure"}
+{"id":"MAPA-precio-tiempo-es1","fam":"precio-tiempo","marca":"igual","libro":"M1","lang":"es","q":"¿cuánto saco por día de trabajo?"}
+{"id":"MAPA-precio-tiempo-es2","fam":"precio-tiempo","marca":"dato","libro":"M1","lang":"es","q":"¿cuántas horas de trabajo son 60?"}
+{"id":"MAPA-precio-tiempo-es3","fam":"precio-tiempo","marca":"dato","libro":"M1","lang":"es","q":"¿cuántos días trabajo para pagar la luz?"}
+{"id":"MAPA-precio-tiempo-en1","fam":"precio-tiempo","marca":"igual","libro":"M3","lang":"en","q":"what do I earn per day?"}
+{"id":"MAPA-precio-tiempo-en2","fam":"precio-tiempo","marca":"dato","libro":"M3","lang":"en","q":"how many hours of work is 60?"}
+{"id":"MAPA-presupuesto-es1","fam":"presupuesto","marca":"igual","libro":"M1","lang":"es","q":"¿me salí de lo que estimé?"}
+{"id":"MAPA-presupuesto-es2","fam":"presupuesto","marca":"dato","libro":"M1","lang":"es","q":"¿cuánto me queda de lo estimado para gasolina?"}
+{"id":"MAPA-presupuesto-es3","fam":"presupuesto","marca":"dato","libro":"M1","lang":"es","q":"¿cómo voy con el estimado de luz?"}
+{"id":"MAPA-presupuesto-en1","fam":"presupuesto","marca":"dato","libro":"M3","lang":"en","q":"how much of my fuel estimate is left?"}
+{"id":"MAPA-presupuesto-en2","fam":"presupuesto","marca":"dato","libro":"M3","lang":"en","q":"am I over my estimate for electricity?"}
+{"id":"MAPA-promedio-es1","fam":"promedio","marca":"igual","libro":"M1","lang":"es","q":"¿cuánto se me va por día?"}
+{"id":"MAPA-promedio-es2","fam":"promedio","marca":"dato","libro":"M1","lang":"es","q":"¿cuál es mi gasto mensual promedio?"}
+{"id":"MAPA-promedio-es3","fam":"promedio","marca":"dato","libro":"M1","lang":"es","q":"¿qué parte de lo que gano se va en gasolina?"}
+{"id":"MAPA-promedio-en1","fam":"promedio","marca":"igual","libro":"M3","lang":"en","q":"what do I spend on a typical day?"}
+{"id":"MAPA-promedio-en2","fam":"promedio","marca":"dato","libro":"M3","lang":"en","q":"what's my average monthly spending?"}
+{"id":"MAPA-proyeccion-es1","fam":"proyeccion","marca":"dato","libro":"M1","lang":"es","q":"guardando 75 al mes, ¿cuánto junto en dos años?"}
+{"id":"MAPA-proyeccion-es2","fam":"proyeccion","marca":"dato","libro":"M1","lang":"es","q":"si aparto 20 por semana, ¿cuánto tengo en diciembre?"}
+{"id":"MAPA-proyeccion-es3","fam":"proyeccion","marca":"dato","libro":"M1","lang":"es","q":"¿cuánto haría con 150 mensuales en un año?"}
+{"id":"MAPA-proyeccion-en1","fam":"proyeccion","marca":"dato","libro":"M3","lang":"en","q":"putting away 75 a month, how much in two years?"}
+{"id":"MAPA-proyeccion-en2","fam":"proyeccion","marca":"dato","libro":"M3","lang":"en","q":"setting aside 20 weekly, what do I have by December?"}
+{"id":"MAPA-ranking-es1","fam":"ranking","marca":"igual","libro":"M1","lang":"es","q":"¿quién es el que más me debe?"}
+{"id":"MAPA-ranking-es2","fam":"ranking","marca":"dato","libro":"M1","lang":"es","q":"¿en qué se me va más?"}
+{"id":"MAPA-ranking-es3","fam":"ranking","marca":"dato","libro":"M1","lang":"es","q":"¿cuál fuente me deja más?"}
+{"id":"MAPA-ranking-en1","fam":"ranking","marca":"igual","libro":"M3","lang":"en","q":"who's got the biggest debt with me?"}
+{"id":"MAPA-ranking-en2","fam":"ranking","marca":"dato","libro":"M3","lang":"en","q":"what takes most of my money?"}
+{"id":"MAPA-recencia-es1","fam":"recencia","marca":"igual","libro":"M1","lang":"es","q":"¿cuándo me cayó el último pago?"}
+{"id":"MAPA-recencia-es2","fam":"recencia","marca":"dato","libro":"M1","lang":"es","q":"¿cuándo fue la última vez que eché gasolina?"}
+{"id":"MAPA-recencia-es3","fam":"recencia","marca":"dato","libro":"M1","lang":"es","q":"¿qué fue lo último que pagué?"}
+{"id":"MAPA-recencia-en1","fam":"recencia","marca":"igual","libro":"M3","lang":"en","q":"when was my last payday?"}
+{"id":"MAPA-recencia-en2","fam":"recencia","marca":"dato","libro":"M3","lang":"en","q":"when did I last buy fuel?"}
+{"id":"MAPA-recorte-es1","fam":"recorte","marca":"dato","libro":"M1","lang":"es","q":"¿dónde puedo recortar?"}
+{"id":"MAPA-recorte-es2","fam":"recorte","marca":"dato","libro":"M1","lang":"es","q":"¿qué gasto puedo quitar?"}
+{"id":"MAPA-recorte-es3","fam":"recorte","marca":"dato","libro":"M1","lang":"es","q":"ayúdame a gastar menos"}
+{"id":"MAPA-recorte-en1","fam":"recorte","marca":"dato","libro":"M3","lang":"en","q":"where can I cut back?"}
+{"id":"MAPA-recorte-en2","fam":"recorte","marca":"dato","libro":"M3","lang":"en","q":"which expense could I drop?"}
+{"id":"MAPA-regla-es1","fam":"regla","marca":"igual","libro":"M1","lang":"es","q":"¿cumplo con el 50 30 20?"}
+{"id":"MAPA-regla-es2","fam":"regla","marca":"igual","libro":"M1","lang":"es","q":"¿cómo estoy con la regla del 50/30/20?"}
+{"id":"MAPA-regla-es3","fam":"regla","marca":"dato","libro":"M1","lang":"es","q":"¿cuánto debería ir a deseos?"}
+{"id":"MAPA-regla-en1","fam":"regla","marca":"igual","libro":"M3","lang":"en","q":"do I meet the 50/30/20 rule?"}
+{"id":"MAPA-regla-en2","fam":"regla","marca":"dato","libro":"M3","lang":"en","q":"how much should go to wants?"}
+{"id":"MAPA-relator-es1","fam":"relator","marca":"igual","libro":"M1","lang":"es","q":"cuéntame cómo me fue el mes pasado"}
+{"id":"MAPA-relator-es2","fam":"relator","marca":"dato","libro":"M1","lang":"es","q":"¿cómo estuvo agosto?"}
+{"id":"MAPA-relator-es3","fam":"relator","marca":"dato","libro":"M1","lang":"es","q":"resúmeme esta semana"}
+{"id":"MAPA-relator-en1","fam":"relator","marca":"igual","libro":"M3","lang":"en","q":"tell me how last month went"}
+{"id":"MAPA-relator-en2","fam":"relator","marca":"dato","libro":"M3","lang":"en","q":"sum up August for me"}
+{"id":"MAPA-remesas-es1","fam":"remesas","marca":"dato","libro":"M1","lang":"es","q":"¿cuánto le he mandado a mi mamá en total?"}
+{"id":"MAPA-remesas-es2","fam":"remesas","marca":"igual","libro":"M1","lang":"es","q":"¿cada cuánto mando plata y a quién?"}
+{"id":"MAPA-remesas-es3","fam":"remesas","marca":"dato","libro":"M1","lang":"es","q":"¿cuánto envié en agosto?"}
+{"id":"MAPA-remesas-en1","fam":"remesas","marca":"igual","libro":"M3","lang":"en","q":"who do I send money to and when?"}
+{"id":"MAPA-remesas-en2","fam":"remesas","marca":"dato","libro":"M3","lang":"en","q":"how much did I send home in August?"}
+{"id":"MAPA-reparto-es1","fam":"reparto","marca":"dato","libro":"M1","lang":"es","q":"divide 210 entre Ana, Leo y yo"}
+{"id":"MAPA-reparto-es2","fam":"reparto","marca":"dato","libro":"M1","lang":"es","q":"la cena salió 96, ¿cuánto pone cada uno si somos cuatro?"}
+{"id":"MAPA-reparto-es3","fam":"reparto","marca":"dato","libro":"M1","lang":"es","q":"parte 300: la mitad para mí y el resto para mis hijos"}
+{"id":"MAPA-reparto-en1","fam":"reparto","marca":"dato","libro":"M3","lang":"en","q":"split 210 between Ana, Leo and me"}
+{"id":"MAPA-reparto-en2","fam":"reparto","marca":"dato","libro":"M3","lang":"en","q":"dinner was 96, how much each for four people?"}
+{"id":"MAPA-respaldo-es1","fam":"respaldo","marca":"igual","libro":"M1","lang":"es","q":"¿para cuánto tiempo me da lo que tengo?"}
+{"id":"MAPA-respaldo-es2","fam":"respaldo","marca":"igual","libro":"M1","lang":"es","q":"si dejo de ganar, ¿cuántos meses aguanto?"}
+{"id":"MAPA-respaldo-es3","fam":"respaldo","marca":"igual","libro":"M1","lang":"es","q":"¿cuántos meses cubro con mi plata?"}
+{"id":"MAPA-respaldo-en1","fam":"respaldo","marca":"igual","libro":"M3","lang":"en","q":"how long could I live on what I have?"}
+{"id":"MAPA-respaldo-en2","fam":"respaldo","marca":"igual","libro":"M3","lang":"en","q":"how many months am I covered for?"}
+{"id":"MAPA-seguro-es1","fam":"seguro","marca":"igual","libro":"M1","lang":"es","q":"¿de cuánto es la prima de mi seguro de vida?"}
+{"id":"MAPA-seguro-es2","fam":"seguro","marca":"dato","libro":"M1","lang":"es","q":"¿quién cobra mi seguro si me pasa algo?"}
+{"id":"MAPA-seguro-es3","fam":"seguro","marca":"dato","libro":"M1","lang":"es","q":"¿hasta cuándo pago el seguro de vida?"}
+{"id":"MAPA-seguro-en1","fam":"seguro","marca":"igual","libro":"M3","lang":"en","q":"what's my monthly life insurance premium?"}
+{"id":"MAPA-seguro-en2","fam":"seguro","marca":"dato","libro":"M3","lang":"en","q":"who gets my life insurance?"}
+{"id":"MAPA-series-es1","fam":"series","marca":"igual","libro":"M1","lang":"es","q":"¿alguna mensualidad me salió más cara?"}
+{"id":"MAPA-series-es2","fam":"series","marca":"dato","libro":"M1","lang":"es","q":"¿cuánto pago al año en mensualidades?"}
+{"id":"MAPA-series-es3","fam":"series","marca":"dato","libro":"M1","lang":"es","q":"¿qué suscripción dejé de pagar?"}
+{"id":"MAPA-series-en1","fam":"series","marca":"igual","libro":"M3","lang":"en","q":"is any subscription more expensive now?"}
+{"id":"MAPA-series-en2","fam":"series","marca":"dato","libro":"M3","lang":"en","q":"what do my subscriptions add up to in a year?"}
+{"id":"MAPA-simulador-es1","fam":"simulador","marca":"dato","libro":"M1","lang":"es","q":"poniendo 35 más al mes en la deuda, ¿cuándo acabo?"}
+{"id":"MAPA-simulador-es2","fam":"simulador","marca":"dato","libro":"M1","lang":"es","q":"si abono 120 mensuales, ¿en cuánto termino?"}
+{"id":"MAPA-simulador-es3","fam":"simulador","marca":"dato","libro":"M1","lang":"es","q":"¿cuánto me ahorro si pago el doble cada mes?"}
+{"id":"MAPA-simulador-en1","fam":"simulador","marca":"dato","libro":"M3","lang":"en","q":"putting 35 extra a month on my debt, when am I done?"}
+{"id":"MAPA-simulador-en2","fam":"simulador","marca":"dato","libro":"M3","lang":"en","q":"if I pay 120 monthly how soon do I finish?"}
+{"id":"MAPA-sintesis-es1","fam":"sintesis","marca":"igual","libro":"M1","lang":"es","q":"¿llevo un ritmo de gasto peor que el mes pasado?"}
+{"id":"MAPA-sintesis-es2","fam":"sintesis","marca":"dato","libro":"M1","lang":"es","q":"¿voy a terminar mejor que en octubre?"}
+{"id":"MAPA-sintesis-es3","fam":"sintesis","marca":"igual","libro":"M1","lang":"es","q":"a estas alturas, ¿voy peor que el mes pasado?"}
+{"id":"MAPA-sintesis-en1","fam":"sintesis","marca":"igual","libro":"M3","lang":"en","q":"am I going through money quicker than last month?"}
+{"id":"MAPA-sintesis-en2","fam":"sintesis","marca":"dato","libro":"M3","lang":"en","q":"will I finish better than October?"}
+{"id":"MAPA-tasa-es1","fam":"tasa","marca":"igual","libro":"M1","lang":"es","q":"¿qué porcentaje ahorro?"}
+{"id":"MAPA-tasa-es2","fam":"tasa","marca":"igual","libro":"M1","lang":"es","q":"¿cuánto ahorro de cada cien que gano?"}
+{"id":"MAPA-tasa-es3","fam":"tasa","marca":"dato","libro":"M1","lang":"es","q":"¿ahorro más que en agosto?"}
+{"id":"MAPA-tasa-en1","fam":"tasa","marca":"igual","libro":"M3","lang":"en","q":"what share of my pay do I save?"}
+{"id":"MAPA-tasa-en2","fam":"tasa","marca":"dato","libro":"M3","lang":"en","q":"am I saving more than in August?"}
+{"id":"MAPA-total-es1","fam":"total","marca":"igual","libro":"M1","lang":"es","q":"¿cuánta plata tengo contando todo?"}
+{"id":"MAPA-total-es2","fam":"total","marca":"igual","libro":"M1","lang":"es","q":"suma todas mis cuentas"}
+{"id":"MAPA-total-es3","fam":"total","marca":"dato","libro":"M1","lang":"es","q":"¿cuánto tengo en efectivo?"}
+{"id":"MAPA-total-en1","fam":"total","marca":"igual","libro":"M3","lang":"en","q":"how much have I got across everything?"}
+{"id":"MAPA-total-en2","fam":"total","marca":"dato","libro":"M3","lang":"en","q":"how much cash do I have?"}
+{"id":"MAPA-ya-pague-es1","fam":"ya-pague","marca":"igual","libro":"M1","lang":"es","q":"¿está pagada la luz?"}
+{"id":"MAPA-ya-pague-es2","fam":"ya-pague","marca":"dato","libro":"M1","lang":"es","q":"¿ya cancelé el colegio?"}
+{"id":"MAPA-ya-pague-es3","fam":"ya-pague","marca":"dato","libro":"M1","lang":"es","q":"¿pagué el internet este mes?"}
+{"id":"MAPA-ya-pague-en1","fam":"ya-pague","marca":"igual","libro":"M3","lang":"en","q":"is the electric bill paid?"}
+{"id":"MAPA-ya-pague-en2","fam":"ya-pague","marca":"dato","libro":"M3","lang":"en","q":"have I paid for school this month?"}

@@ -1,0 +1,10 @@
+bebee22cb0c4756169bd61036b686e8c82fdbd01ee81151f12d2240c4cff69d5  ./REGLAS.md
+8e407acf714bc36adb1adcc199b1c9e22150afbffd41366013e92ba18539612c  ./examen/armar.ts
+b26db76f852d9887d0348e01174bacab8c03946dae97500f3988025fa7f7077b  ./examen/examen.jsonl
+da8ca50ba869b1db5415b71a15c2089220385377338efe2bceab0463d3f15a4c  ./examen/frases.ts
+5425761fa11561a59348f734c4ef8df0dcfa0015cc7e76c5bdd3bb422872d141  ./examen/libros.ts
+9636413e0e6f21f7ec880126bfc100888ed24c51d1cf0c2bad6590bfde656ff3  ./examen/mapa.jsonl
+ab7f0bb09314b2de0344f91de55579913e0520f4caba1f2700cc42e9e826a291  ./examen/mapa.ts
+5ca81896f6cab09a025af60ae2b3a7be0bcc171bcf374df1a8f3df5d6fce84e0  ./examen/piloto-frases.ts
+dd60a52c4ccbafe49aa06b2b87d958579de48e447aa5d371068eb4de1f4938a7  ./examen/piloto.jsonl
+sellado 2026-12-25T07:10:00Z
