@@ -9755,3 +9755,13 @@ Del Constructor (acta en traslado/integracion/libros-duet/ACTA-DEVOLUCION-CORTE-
 - Como en la 1068, la pieza de la pantalla dividida no viaja: su estilo quedó aparcado fuera del árbol durante la publicación, a la espera del visto de Oscar sobre su foto.
 Corrida red1069: 7.972 pruebas, tipos en cero, y el conjunto de fallos idéntico al de la 1068, verificado nombre a nombre; ninguno de la pieza. El CSS publicado se verificó sin la regla de la ventana encogida (0 apariciones), como manda el aparcado.
 - Nota de la publicación de la 1069: el corte de red mató publish.py en su tercer lote (quedaron 6 archivos de dist fuera y la cola sin subir); la curación corrió solo el paso que faltaba, por commit directo de esos 6 archivos y de la cola, y la poda cerró con 64 archivos. El árbol de main contra dist quedó en diferencia cero y la verificación en vivo salió entera.
+
+## 1.3.1070 — H9 EN SU FORMA CORTA (2026-12-25)
+
+Del Constructor (acta en traslado/integracion/libros-duet/ACTA-H9-CORTA.md, árbol arbol-h9):
+
+- La forma corta de H9: en answerFollowUp, la lectura sin marco de la descomposición, «¿en qué gasto más?» ya no corona a lo sin categoría como si fuera una categoría. Si lo que más suma es gasto sin categoría, la respuesta lo dice como lo que es, con su cifra, y nombra después la mayor categoría verdadera.
+- Composición por fusión de tres vías contra su base declarada (la 1068, ask2 4bb8f1e7), adjudicada por multiconjunto: del vivo solo sale la línea de veredicto que el bloque reemplaza; de la pieza solo quedan fuera las tres líneas viejas de historiaAnswer que la devolución de la 1069 ya sustituyó (puerta distinta: esta pieza vive en answerFollowUp). Cerca nueva h9-corta.test.ts (7ffdabb0).
+- Medida del Constructor: batería 4 de 4 y frente 26 de 26, tipos en cero, campo 0 de 4.939 contra el control de la 1068 probado por huella. En Canon: el grupo del frente cerró 490 de 490 y tipos en cero.
+- Como en la 1068 y la 1069, la pieza de la pantalla dividida no viaja: su estilo quedó aparcado fuera del árbol durante la publicación, a la espera del visto de Oscar sobre su foto.
+Corrida red1070: 7.976 pruebas, tipos en cero, y el conjunto de fallos idéntico al de la 1069, verificado nombre a nombre; ninguno de la pieza. El CSS publicado se verificó sin la regla de la ventana encogida (0 apariciones), como manda el aparcado.
