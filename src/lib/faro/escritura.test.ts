@@ -112,6 +112,14 @@ test("especie 5 · control: el mes pasado sirve el mes pasado verdadero (declara
     const r: any = answerBankQuestion(st, KEY_PRUEBA, "es", makeNamer(st.structure, "es"), raw, ctx, HOY_PRUEBA);
     return r.kind === "answer" ? String(r.verdict) : `(${r.kind})`;
   };
-  assert.match(q("cuánto gasté el mes pasado"), /2,609\.44/);
-  assert.match(q("cuánto gasté este mes"), /3,434\.44/);
+  /* RE-FIJADO en el corte de lectura (2026-12-24): el control
+   * nació fijando la cifra bruta del mes ($2,609.44 / $3,434.44)
+   * cuando la cuota aún entraba en el gasto. El fallo 9 del
+   * frente la sacó (corte 3, grupo A): el mes servido sigue
+   * siendo el mes pasado verdadero — que es lo que este control
+   * guarda — y la cifra es la del gasto sin la cuota, con la
+   * cuota nombrada aparte. */
+  assert.match(q("cuánto gasté el mes pasado"), /2,324\.44/);
+  assert.match(q("cuánto gasté el mes pasado"), /cuotas de préstamo del periodo suman \$285/);
+  assert.match(q("cuánto gasté este mes"), /3,149\.44/);
 });

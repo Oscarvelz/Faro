@@ -50,6 +50,17 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1056",
+    date: "2026-12-24",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "El Asesor lee tu libro con las cuentas claras", en: "The Advisor reads your book with clear accounts" },
+    points: {
+      es: ["Las cuotas de préstamo ya no se cuentan como gasto: se nombran aparte, como pago de deuda. Y lo que te devuelven de un préstamo que diste ya no se cuenta como ingreso: es tu capital que vuelve.", "Tus promedios y tus totales respetan lo que de verdad tienes y lo que de verdad debes, y el Asesor entiende preguntas en el otro idioma y por la fuente: «cuánto gané de propinas» ya no se contesta con el total equivocado."],
+      en: ["Loan installments no longer count as spending: they are named apart, as debt payment. And what you are paid back on a loan you gave no longer counts as income: it is your capital coming back.", "Your averages and totals respect what you truly have and what you truly owe, and the Advisor understands questions in the other language and by source: \"how much did I make in tips\" is no longer answered with the wrong total."],
+    },
+  },
+  {
     version: "1.3.1055",
     date: "2026-12-24",
     level: "grande",

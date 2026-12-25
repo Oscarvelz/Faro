@@ -5050,6 +5050,28 @@ function periodOf(c: Ctx, folded: string): Period {
       return { kind: "year", year: y, label: L(c.lang, `hace ${n} año${n === 1 ? "" : "s"}`, `${n} year${n === 1 ? "" : "s"} ago`) };
     }
   }
+  /* CORTE LECTURA (frente de los libros de Duet, fallos 4 y 21):
+   * «los últimos N meses» ES un periodo — el mes en curso entra
+   * entero en la cuenta, parcial hasta hoy, y la ventana corre
+   * N meses hacia atrás desde el día 1 del mes que abre la
+   * ventana. Sin esta rama la forma caía en la falta del nombre
+   * («ultimos tres» como concepto) en español y en el mes en
+   * curso en inglés. El rótulo nombra la ventana y su parcial. */
+  {
+    const ultM = /(?:ultimos|ultimas|last)\s+(\d+|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+(?:meses|months)/.exec(folded);
+    if (ultM) {
+      const n = Number(ultM[1]) || TIME_NUM[ultM[1]] || 0;
+      if (n >= 2) {
+        const y = Number(c.key.slice(0, 4));
+        const m0 = Number(c.key.slice(5, 7));
+        const totalM = y * 12 + (m0 - 1) - (n - 1);
+        const fromY = Math.floor(totalM / 12);
+        const fromM = (totalM % 12) + 1;
+        const from = `${fromY}-${String(fromM).padStart(2, "0")}-01`;
+        return { kind: "range", from, to: c.today, label: L(c.lang, `los últimos ${n} meses (con este mes a medias, hasta hoy)`, `the last ${n} months (with this month partial, up to today)`) };
+      }
+    }
+  }
   /* HISTORIA (Regla de 50, 2026-12-03): el mes antepasado también
    * se nombra — «el mes antepasado» caía al mes en curso porque la
    * rama del pasado exige «mes pasado» entero y esta forma no lo
@@ -5108,6 +5130,16 @@ function periodOf(c: Ctx, folded: string): Period {
     return null;
   })();
   if (dayAnchorP1) return { kind: "range", ...dayAnchorP1 };
+  /* CORTE LECTURA (fallo 15, EN CONFLICTO — no se cura en
+   * este corte): el fallo 15 del frente fija la semana desde
+   * el domingo, pero la Regla de tiempo de la casa (orden de
+   * Oscar del 2026-11-29, con sus cifras fijadas desde su
+   * lista antes de curar, batería logico50/sondas-tiempo)
+   * corre la semana de lunes a domingo, y sus asientos ya
+   * nacían en lunes. Las dos leyes chocan sobre la misma
+   * superficie; este corte NO mueve la convención de la casa
+   * y deja la especie declarada en su acta para que las
+   * sillas la diriman. Las ramas quedan como la base. */
   if (/semana pasada|last week/.test(folded)) {
     const anchor = new Date(`${c.today}T12:00:00`);
     anchor.setDate(anchor.getDate() - 7);
@@ -5264,6 +5296,14 @@ function filterDescOf(c: Ctx, folded: string): FilterHit | null {
   const otherNames = makeNamer(c.state.structure, c.lang === "es" ? "en" : "es");
   for (const cat of c.state.structure.categories) {
     consider(c.names.cat(cat.id), { fn: (l) => l.categoryId === cat.id, desc: { kind: "category", id: cat.id, label: c.names.cat(cat.id) } });
+    /* CORTE LECTURA (el puente de lenguas, fallo 20): el
+     * ciudadano de la estructura trae su nombre oficial en las
+     * dos lenguas (el nombrador los guarda), y la pregunta lo
+     * encuentra por cualquiera de los dos, hable en la lengua
+     * que hable — la casa solo lo registraba en la lengua de
+     * la pregunta, y «cuánto gasté en rent» con el libro en
+     * español caía en la falta con la Renta sentada. */
+    consider(otherNames.cat(cat.id), { fn: (l) => l.categoryId === cat.id, desc: { kind: "category", id: cat.id, label: c.names.cat(cat.id) } });
     /* POD 3 · OLEADAS DE UTILIDAD Y VOZ (2026-11-29): la categoría
      * de la comida se llama «Alimentos» en el catálogo, pero la
      * gente pregunta «¿cuánto gasté en comida?» — y el escaneo
@@ -5297,6 +5337,8 @@ function filterDescOf(c: Ctx, folded: string): FilterHit | null {
       const subHitD: FilterHit = { fn: (l) => l.subId === s.id
         || (!!l.concept && (foldQ(l.concept).trim() === fHere || foldQ(l.concept).trim() === fOther)), desc: { kind: "sub", id: s.id, label: c.names.sub(s.id) } };
       consider(c.names.sub(s.id), subHitD);
+      consider(otherNames.sub(s.id), subHitD);
+      if (fOther === "phone") consider("pone", subHitD);
       /* HISTORIA (Regla de 50, 2026-12-03): «gas» en inglés es la
        * gasolina — el mismo rótulo de la calle que en filterHitOf,
        * para que el filtro sea el mismo en las dos puertas. */
@@ -5494,6 +5536,10 @@ function filterHitOf(c: Ctx, folded: string): { fn: (l: Line) => boolean; desc: 
   const otherNames = makeNamer(c.state.structure, c.lang === "es" ? "en" : "es");
   for (const cat of c.state.structure.categories) {
     consider(c.names.cat(cat.id), { fn: (l) => l.categoryId === cat.id, desc: { kind: "category", id: cat.id, label: c.names.cat(cat.id) } });
+    /* CORTE LECTURA (el puente de lenguas, fallo 20): la misma
+     * costura que en filterDescOf — el ciudadano se registra
+     * también con su nombre oficial de la otra lengua. */
+    consider(otherNames.cat(cat.id), { fn: (l) => l.categoryId === cat.id, desc: { kind: "category", id: cat.id, label: c.names.cat(cat.id) } });
     /* POD 3 · OLEADAS DE UTILIDAD Y VOZ (2026-11-29): el sinónimo
      * de la calle para la categoría de la comida («comida»,
      * «groceries»), como rótulo extra del mismo ciudadano — la
@@ -5531,6 +5577,14 @@ function filterHitOf(c: Ctx, folded: string): { fn: (l: Line) => boolean; desc: 
       const subHit: { fn: (l: Line) => boolean; desc: AskFrameFilter | null } = { fn: (l) => l.subId === s.id
         || (!!l.concept && (foldQ(l.concept).trim() === fHere || foldQ(l.concept).trim() === fOther)), desc: { kind: "sub", id: s.id, label: c.names.sub(s.id) } };
       consider(c.names.sub(s.id), subHit);
+      consider(otherNames.sub(s.id), subHit);
+      /* CORTE LECTURA (el puente y la deformación medida): el
+       * plegado de la pregunta convierte «phone» en «pone»
+       * antes de que el filtro la vea, así que el nombre inglés
+       * del sub Teléfono se registra también en su forma
+       * deformada — sin esto, la pregunta por el teléfono cae
+       * en la falta nombrando «pone». */
+      if (fOther === "phone") consider("pone", subHit);
       /* HISTORIA (Regla de 50, 2026-12-03): «gas» en inglés ES la
        * gasolina — el mundo pregunta «how much did I spend on gas»
        * y el sub se llama «Gasolina»: sin este rótulo de la calle la
@@ -5552,6 +5606,38 @@ function filterHitOf(c: Ctx, folded: string): { fn: (l: Line) => boolean; desc: 
   // como todo el escaneo.
   for (const l of allLines(c)) {
     if (l.concept) consider(l.concept, { fn: (x) => x.concept === l.concept, desc: null });
+  }
+  /* CORTE LECTURA (el puente de lenguas en los conceptos,
+   * fallo 20): el concepto libre no trae nombrador bilingüe —
+   * vive en la lengua en que se anotó. La tabla trae los pares
+   * medidos del frente, en las dos direcciones y sin puerta de
+   * lengua: «rent» encuentra la línea «Renta» y «renta»
+   * encuentra la línea «Rent», porque el concepto vive en el
+   * libro en una de las dos. La guarda: el par solo se ofrece
+   * cuando el lado nombrado en la pregunta NO vive ya como
+   * concepto propio — si vive, su dueño ya lo registró arriba
+   * y el puente no pisa a nadie. */
+  /* LA CERCA DE LA FORMA (par de campo, 2026-12-24): el
+   * puente no se ofrece en las preguntas de TENER ni de
+   * REPARTO («car, how much do i have», C3468; «how much of
+   * that is for the car», C3146): no son preguntas de filtro,
+   * y un ciudadano cruzado ahí le roba el turno a la bolsa o
+   * deja una conversación que envenena a la hija. */
+  if (!/(how much do i have|cuanto tengo|que tengo|how much of that|cuanto de eso|how much is in|cuanto hay)/.test(folded)) {
+    const PUENTE_CONCEPTOS: [string, string][] = [
+      ["rent", "renta"], ["sales", "ventas"], ["loan", "prestamo"], ["car", "carro"],
+      ["insurance", "seguro"], ["school", "escuela"], ["market", "mercado"], ["water", "agua"],
+      ["phone", "telefono"], ["pone", "telefono"], ["salary", "salario"],
+    ];
+    const conceptosVivos = new Map<string, string>();
+    for (const l of allLines(c)) if (l.concept) conceptosVivos.set(foldQ(l.concept).trim(), l.concept);
+    for (const [a, b] of PUENTE_CONCEPTOS) {
+      for (const [de, a2] of [[a, b], [b, a]] as [string, string][]) {
+        if (conceptosVivos.has(de)) continue;
+        const destino = conceptosVivos.get(a2);
+        if (destino) consider(de, { fn: (x) => x.concept === destino, desc: null });
+      }
+    }
   }
   /* REGLA DE 50 DE CONTRAFACTUAL (2026-12-03): «fast food» ES
    * la comida rápida — el mismo rótulo de la calle que «gas»
@@ -6707,7 +6793,12 @@ function historiaAnswer(c: Ctx, folded: string, aporteLabel?: string): BankResul
   const useUnion = !!union74 && (!filter || !/(tarjeta|efectivo|compras|suscripciones|card|cash|purchases|subscriptions)/.test(foldedClean));
   const effFilter = useUnion && union74 ? union74.fn : filter;
   if (!effFilter && !income) {
-    const stray = strayFilterWord(c, foldedClean);
+    /* CORTE LECTURA (fallos 4 y 21): si el periodo ya se leyó
+     * como «los últimos N meses», la palabra del periodo no es
+     * un nombre perdido: la falta de concepto no se sirve. */
+    const stray = /(?:ultimos|ultimas|last)\s+(?:\d+|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+(?:meses|months)/.test(foldedClean)
+      ? null
+      : strayFilterWord(c, foldedClean);
     if (stray) {
       return {
         kind: "answer", family: "historia",
@@ -6733,6 +6824,32 @@ function historiaAnswer(c: Ctx, folded: string, aporteLabel?: string): BankResul
   const reSum = reFn && exclList.length ? poolAll.filter((l) => exclList[0].fn(l) && reFn(l)).reduce((a, l) => a + view(c, l), 0) : 0;
   const pool = poolAll.filter((l) => !(excAsExcl && excAsExcl.fn(l)) && !exclList.some((e, i) => e.fn(l) && !(i === 0 && reFn && reFn(l))));
   const total = pool.reduce((a, l) => a + view(c, l), 0);
+  /* CORTE LECTURA (fallos 9 y 3): en la suma llana del gasto —
+   * sin filtro, sin unión, sin exclusiones — la cuota de
+   * préstamo no es gasto: es pago de deuda, como el abono a la
+   * tarjeta, y sale de la cifra, nombrada aparte cuando el
+   * periodo trae alguna (las líneas atadas a un préstamo por su
+   * loanId). Y lo asentado sin categoría no entra en ninguna
+   * categoría: su monto se nombra aparte en el periodo. Las
+   * sumas con filtro o por categoría no son la familia del
+   * gasto y no se tocan (la convención 2 del frente). */
+  const cuotaPool = !income && !effFilter && !useUnion && exclList.length === 0 && !excAsExcl ? pool.filter((l) => !!l.loanId) : [];
+  const cuotaSum = cuotaPool.reduce((a, l) => a + view(c, l), 0);
+  /* CORTE LECTURA (fallo 14, la especie medida en la
+   * descomposición del año): en la suma llana del INGRESO, el
+   * cobro de un préstamo dado no es ingreso — es el capital
+   * que vuelve (las líneas atadas por su lentId), y entraba en
+   * el total como si se hubiera ganado. Sale de la cifra y se
+   * nombra aparte; el interés cobrado, si la línea lo trajera
+   * atado, es otra cuenta que esta suma no separa. */
+  const abonoPool = income && !effFilter && !useUnion && exclList.length === 0 && !excAsExcl ? pool.filter((l) => !!l.lentId) : [];
+  const abonoSum = abonoPool.reduce((a, l) => a + view(c, l), 0);
+  const totalIngreso = total - abonoSum;
+  const abonoTxt = abonoSum > 0 ? L(c.lang, ` Aparte, en el periodo te devolvieron ${c.money(abonoSum)} de préstamos dados: es capital que vuelve, no ingreso, y no entra en esa cifra.`, ` Apart from that, ${c.money(abonoSum)} was paid back to you on loans you gave in the period: it is capital coming back, not income, and it is not in that figure.`) : "";
+  const sinCatSum = !income && !effFilter && !useUnion && exclList.length === 0 && !excAsExcl ? pool.filter((l) => !l.categoryId).reduce((a, l) => a + view(c, l), 0) : 0;
+  const totalGasto = total - cuotaSum;
+  const cuotaTxt = cuotaSum > 0 ? L(c.lang, ` Aparte, las cuotas de préstamo del periodo suman ${c.money(cuotaSum)}: son pago de deuda, no gasto, y no entran en esa cifra.`, ` Apart from that, the period's loan payments add up to ${c.money(cuotaSum)}: they are debt payment, not spending, and they are not in that figure.`) : "";
+  const sinCatTxt = sinCatSum > 0 ? L(c.lang, ` De eso, ${c.money(sinCatSum)} quedó sin categoría: no entra en ninguna categoría.`, ` Of that, ${c.money(sinCatSum)} was recorded with no category: it belongs to no category.`) : "";
   const exclText = exclList.map((e, i) => L(c.lang, ` Sin contar «${e.display}» (${c.money(exclSums[i])}).`, ` Not counting "${e.display}" (${c.money(exclSums[i])}).`)).join("")
     + (excAsExcl ? L(c.lang, ` Sin contar «${excAsExcl.display}» (${c.money(excAsExclSum)}).`, ` Not counting "${excAsExcl.display}" (${c.money(excAsExclSum)}).`) : "")
     + (reFn && exc74 && reSum > 0 ? L(c.lang, ` Salvo «${exc74.display}» (${c.money(reSum)}), que sí entra.`, ` Except "${exc74.display}" (${c.money(reSum)}), which does count.`) : "");
@@ -6830,9 +6947,16 @@ function historiaAnswer(c: Ctx, folded: string, aporteLabel?: string): BankResul
       : aporteLabel && income
       ? L(c.lang, `En ${p.label} entraron ${c.money(total)} de ${aporteLabel} (${countTxt}).${exclText}${medioText}`, `${c.money(total)} came in ${p.label} from ${aporteLabel} (${countTxt}).${exclText}${medioText}`)
       : income
-      ? L(c.lang, `En ${p.label} entraron ${c.money(total)}${filterName ? ` en ${filterName}` : ""} (${countTxt}).${exclText}${medioText}`, `${c.money(total)} came in ${p.label}${filterName ? ` under ${filterName}` : ""} (${countTxt}).${exclText}${medioText}`)
-      : L(c.lang, `En ${p.label} gastaste ${c.money(total)}${filterName ? ` en ${filterName}` : ""} (${countTxt}).${exclText}${medioText}`, `In ${p.label} you spent ${c.money(total)}${filterName ? ` on ${filterName}` : ""} (${countTxt}).${exclText}${medioText}`),
-    pieces: [{ label: p.label, minor: total }, ...(partData ? partData.map((d) => ({ label: d.display, minor: d.sum })) : []), ...exclList.map((e, i) => ({ label: L(c.lang, `Fuera de la cuenta: ${e.display}`, `Left out: ${e.display}`), minor: -exclSums[i] })), ...(excAsExcl ? [{ label: L(c.lang, `Fuera de la cuenta: ${excAsExcl.display}`, `Left out: ${excAsExcl.display}`), minor: -excAsExclSum }] : [])],
+      ? L(c.lang, `En ${p.label} entraron ${c.money(abonoPool.length ? totalIngreso : total)}${filterName ? ` en ${filterName}` : ""} (${abonoPool.length ? `${pool.length - abonoPool.length} ingreso${pool.length - abonoPool.length === 1 ? "" : "s"}` : countTxt}).${exclText}${medioText}${abonoTxt}`, `${c.money(abonoPool.length ? totalIngreso : total)} came in ${p.label}${filterName ? ` under ${filterName}` : ""} (${abonoPool.length ? `${pool.length - abonoPool.length} income line${pool.length - abonoPool.length === 1 ? "" : "s"}` : countTxt}).${exclText}${medioText}${abonoTxt}`)
+      : L(c.lang, `En ${p.label} gastaste ${c.money(cuotaPool.length ? totalGasto : total)}${filterName ? ` en ${filterName}` : ""} (${cuotaPool.length ? `${pool.length - cuotaPool.length} gasto${pool.length - cuotaPool.length === 1 ? "" : "s"}` : countTxt}).${exclText}${medioText}${cuotaTxt}${sinCatTxt}`, `In ${p.label} you spent ${c.money(cuotaPool.length ? totalGasto : total)}${filterName ? ` on ${filterName}` : ""} (${cuotaPool.length ? `${pool.length - cuotaPool.length} expense${pool.length - cuotaPool.length === 1 ? "" : "s"}` : countTxt}).${exclText}${medioText}${cuotaTxt}${sinCatTxt}`),
+    /* Las piezas NO ganan la pieza del aparte: la hija desnuda
+     * («¿de cuánto era?») hereda la cifra de la madre solo si
+     * las piezas traen UNA sola cifra (lecCifraMadre), y una
+     * pieza «cuotas aparte» la dejaba sin herencia — cazado en
+     * el par de campo del corte (C3720, C3837). El aparte vive
+     * en el veredicto, que es lo que la persona lee; la primera
+     * pieza lleva la cifra ya limpia. */
+    pieces: [{ label: p.label, minor: abonoPool.length ? totalIngreso : cuotaPool.length ? totalGasto : total }, ...(partData ? partData.map((d) => ({ label: d.display, minor: d.sum })) : []), ...exclList.map((e, i) => ({ label: L(c.lang, `Fuera de la cuenta: ${e.display}`, `Left out: ${e.display}`), minor: -exclSums[i] })), ...(excAsExcl ? [{ label: L(c.lang, `Fuera de la cuenta: ${excAsExcl.display}`, `Left out: ${excAsExcl.display}`), minor: -excAsExclSum }] : [])],
     note: pool.length === 0
       ? (() => {
           // OLA P5: el cero con filtro NOMBRA su ciudadano — «on
@@ -6873,7 +6997,7 @@ function historiaAnswer(c: Ctx, folded: string, aporteLabel?: string): BankResul
     // aprendida y los filtros de clase siguen sin marco, como
     // quedaron asentados: su meta los marca estructurales o sin
     // nombre, y esta puerta solo abre para el concepto nombrado.
-    ...(!useUnion && !exc74 && (!hit || hit.desc || frameConceptOf(c, effFilter)) ? { frame: { kind: "period1", period: p, income, filter: hit?.desc ?? frameConceptOf(c, effFilter), total, exclusion: exclList[0] ? { folded: exclList[0].folded, display: exclList[0].display } : null } as AskFrame } : {}),
+    ...(!useUnion && !exc74 && (!hit || hit.desc || frameConceptOf(c, effFilter)) ? { frame: { kind: "period1", period: p, income, filter: hit?.desc ?? frameConceptOf(c, effFilter), total: abonoPool.length ? totalIngreso : cuotaPool.length ? totalGasto : total, exclusion: exclList[0] ? { folded: exclList[0].folded, display: exclList[0].display } : null } as AskFrame } : {}),
   };
 }
 
@@ -11725,6 +11849,50 @@ function monthlyAvgSpend(c: Ctx, filter: ((l: Line) => boolean) | null): { avg: 
   const pool = allLines(c).filter((l) => isOut(l) && roleOf(c.state, l.categoryId) !== "savings" && (!filter || filter(l)));
   const total = pool.reduce((a, l) => a + view(c, l), 0);
   return { avg: Math.round(total / months), months, lines: pool.length };
+}
+
+/* CORTE LECTURA (fallos 5, 8, 9, 11, 19 y 21): el promedio del
+ * gasto bajo su ley entera — sin cuotas de préstamo (fallo 9),
+ * con el divisor en los meses corridos dentro de la cobertura
+ * del libro, los de cero incluidos (fallo 5), y los extremos
+ * parciales nombrados por quien lo sirve: el mes en curso va a
+ * medias (fallo 8) y el mes en que el libro nace, si nació a
+ * medias, también (fallo 11). Lo anterior al libro es ausencia,
+ * no cero (fallo 22): la ventana que pide más atrás de lo que
+ * el libro alcanza se mide sobre la cobertura y lo dice. */
+function mesesEntre(fromKey: string, toKey: string): number {
+  return (Number(toKey.slice(0, 4)) - Number(fromKey.slice(0, 4))) * 12 + (Number(toKey.slice(5, 7)) - Number(fromKey.slice(5, 7))) + 1;
+}
+function primeraClaveLibro(c: Ctx): string {
+  const ks = Object.keys(c.state.months).filter((k) => k <= c.key).sort();
+  return ks[0] ?? c.key;
+}
+function libroNaceAMedias(c: Ctx): boolean {
+  const fk = primeraClaveLibro(c);
+  const dias = (c.state.months[fk]?.lines ?? []).filter((l) => l.active && !!l.bookedOn).map((l) => Number(String(l.bookedOn).slice(8, 10)));
+  return dias.length > 0 && Math.min(...dias) > 1;
+}
+function promedioGastoDesde(c: Ctx, fromKey: string): { avg: number; sum: number; months: number; lines: number } {
+  const effFrom = fromKey < primeraClaveLibro(c) ? primeraClaveLibro(c) : fromKey;
+  const months = Math.max(1, mesesEntre(effFrom, c.key));
+  const pool = allLines(c).filter((l) => l.monthKey >= effFrom && l.monthKey <= c.key && isOut(l) && roleOf(c.state, l.categoryId) !== "savings" && !l.loanId);
+  const sum = pool.reduce((a, l) => a + view(c, l), 0);
+  return { avg: Math.round(sum / months), sum, months, lines: pool.length };
+}
+function promedioSemanalGasto(c: Ctx, fromKey: string): { avg: number; sum: number; weeks: number; lines: number } {
+  const effFrom = fromKey < primeraClaveLibro(c) ? primeraClaveLibro(c) : fromKey;
+  const pool = allLines(c).filter((l) => l.monthKey >= effFrom && l.monthKey <= c.key && isOut(l) && roleOf(c.state, l.categoryId) !== "savings" && !l.loanId);
+  const sum = pool.reduce((a, l) => a + view(c, l), 0);
+  const primera = pool.reduce((a, l) => (l.bookedOn && l.bookedOn < a ? l.bookedOn : a), `${effFrom}-01`);
+  /* Las semanas del promedio son las de la casa (lunes a
+   * domingo), como las de periodRange: ver la nota del fallo
+   * 15 en periodOf — la convención no se mueve en este corte. */
+  const d0 = new Date(`${primera}T12:00:00Z`);
+  d0.setUTCDate(d0.getUTCDate() - ((d0.getUTCDay() + 6) % 7));
+  const d1 = new Date(`${c.today}T12:00:00Z`);
+  d1.setUTCDate(d1.getUTCDate() + ((7 - d1.getUTCDay()) % 7));
+  const weeks = Math.max(1, Math.round((d1.getTime() - d0.getTime()) / 604800000) + 1);
+  return { avg: Math.round(sum / weeks), sum, weeks, lines: pool.length };
 }
 
 // ── OLA 15 · EL SIMULADOR — el futuro se ensaya antes de vivirse ────
@@ -18520,6 +18688,40 @@ function totalTodoAnswer(c: Ctx, folded: string, raw: string): BankResult | null
     return { kind: "answer", family: "total", verdict: L(c.lang, "En total, tu libro no guarda dinero en ningún lado todavía: ni queda del mes, ni ahorros, ni préstamos dados por cobrar. Lo que se anote, se suma aquí.", "In total, your book doesn't hold money anywhere yet: no month's left, no savings, and no loans given to collect. Whatever gets recorded adds up here."), pieces: [], note: note5, source: ["libros.lineas", "ahorros.stock", "cobros.mideben"], lines: 0 };
   }
   const bagsTxt = L(c.lang, `${c.money(left)} de la resta del mes, ${c.money(stock.total)} en ahorros y ${c.money(nb.owed)} que te deben`, `${c.money(left)} of the month subtraction, ${c.money(stock.total)} in savings and ${c.money(nb.owed)} owed to you`);
+  /* CORTE LECTURA (fallos 2 y 32): la composición del total
+   * bajo su ley — lo que la persona TIENE: saldos de cuentas,
+   * ahorros y el efectivo en mano; lo que le deben queda
+   * fuera, y lo que debe se nombra sin restarse (fallo 2). El
+   * efectivo en mano es la resta del mes SOLO cuando es
+   * positiva y el libro no guarda cuentas: con cuentas, la
+   * resta ya vive dentro de los saldos y contarla duplicaría;
+   * sin cuentas, la resta positiva es el dinero en la mano
+   * (el mundo de los libros de la ola 46 y del hueco 5). La
+   * resta negativa nunca resta de lo que se tiene: ese fue el
+   * daño medido del fallo 32 (un total por debajo de los
+   * ahorros solos). La usan el total llano, el neto, el umbral
+   * y la moneda nombrada; la exclusión de una bolsa queda con
+   * su composición de siempre, que es su pregunta. */
+  const saldos32 = (() => {
+    try {
+      const { resultado } = saldosSombra(c.state, c.today, (id) => c.names.catalog(id));
+      return resultado.saldos.reduce((a, p) => a + convertMinor(Math.round(p.saldo * 100), (p.moneda as "USD" | "NIO") ?? c.display, c.display, c.rateE4), 0);
+    } catch { return 0; }
+  })();
+  const enMano32 = saldos32 === 0 && left > 0 ? left : 0;
+  const total32 = stock.total + saldos32 + enMano32;
+  const bags32: BankPiece[] = [];
+  if (saldos32 !== 0) bags32.push({ label: L(c.lang, "En cuentas", "In accounts"), minor: saldos32 });
+  if (stock.total !== 0) bags32.push({ label: L(c.lang, "En ahorros", "In savings"), minor: stock.total });
+  if (enMano32 !== 0) bags32.push({ label: L(c.lang, "En mano", "On hand"), minor: enMano32 });
+  const bagsTxt32 = L(c.lang, [saldos32 !== 0 ? `${c.money(saldos32)} en cuentas` : null, stock.total !== 0 ? `${c.money(stock.total)} en ahorros` : null, enMano32 !== 0 ? `${c.money(enMano32)} en mano` : null].filter(Boolean).join(" y "), [saldos32 !== 0 ? `${c.money(saldos32)} in accounts` : null, stock.total !== 0 ? `${c.money(stock.total)} in savings` : null, enMano32 !== 0 ? `${c.money(enMano32)} on hand` : null].filter(Boolean).join(" and "));
+  const debesTxt32 = nb.owe > 0 ? L(c.lang, ` Sin contar lo que debes (${c.money(nb.owe)}), que es otra cuenta.`, ` Not counting what you owe (${c.money(nb.owe)}), which is a different account.`) : "";
+  /* Sin ninguna bolsa del fallo 32 (un libro cuyo único
+   * dinero es un préstamo dado, que la ley deja fuera), la
+   * puerta sirve su composición de siempre antes que un cero
+   * con el desglose vacío. */
+  const totalT = bags32.length ? total32 : total;
+  const bagsTxtT = bags32.length ? bagsTxt32 : bagsTxt;
   /* OLA 621 · EL TOTAL SIN UNA BOLSA: la resta pedida sobre una
    * de las tres bolsas, con la bolsa excluida nombrada con su
    * cifra y el total completo a la vista — la misma forma que el
@@ -18547,13 +18749,13 @@ function totalTodoAnswer(c: Ctx, folded: string, raw: string): BankResult | null
    * las dos cifras a la vista: el total y lo que debes. */
   if (netAsked) {
     const owe = nb.owe;
-    const net = total - owe;
-    const netPieces = [...pieces];
+    const net = totalT - owe;
+    const netPieces = [...(bags32.length ? bags32 : pieces)];
     if (owe !== 0) netPieces.push({ label: L(c.lang, "Lo que debes", "What you owe"), minor: -owe });
     netPieces.push({ label: L(c.lang, "Tu saldo neto", "Your net balance"), minor: net });
     return {
       kind: "answer", family: "total",
-      verdict: L(c.lang, `Tu saldo neto es ${c.money(net)}: tienes ${c.money(total)} en total (${bagsTxt}) y debes ${c.money(owe)}; al restar lo que debes, quedan ${c.money(net)}. Es tu patrimonio sobre el dinero que el libro conoce: no cuenta efectivo fuera del libro ni el valor de tus bienes.`, `Your net balance is ${c.money(net)}: you have ${c.money(total)} in total (${bagsTxt}) and you owe ${c.money(owe)}; subtracting what you owe leaves ${c.money(net)}. That's your net worth over the money the book knows: it doesn't count cash outside the book or the value of your things.`),
+      verdict: L(c.lang, `Tu saldo neto es ${c.money(net)}: tienes ${c.money(totalT)} en total (${bagsTxtT}) y debes ${c.money(owe)}; al restar lo que debes, quedan ${c.money(net)}. Es tu patrimonio sobre el dinero que el libro conoce: no cuenta efectivo fuera del libro ni el valor de tus bienes.`, `Your net balance is ${c.money(net)}: you have ${c.money(totalT)} in total (${bagsTxtT}) and you owe ${c.money(owe)}; subtracting what you owe leaves ${c.money(net)}. That's your net worth over the money the book knows: it doesn't count cash outside the book or the value of your things.`),
       pieces: netPieces.slice(0, 5),
       note: note5, source: ["libros.lineas", "ahorros.stock", "cobros.mideben"], lines: 0,
       actions: reportDoor(c, "ahorros.stock", "Ver mis ahorros", "See my savings"),
@@ -18566,10 +18768,10 @@ function totalTodoAnswer(c: Ctx, folded: string, raw: string): BankResult | null
     const a = amts5[0];
     const aCur: Currency = hasNIO && !hasUSD ? "NIO" : hasUSD && !hasNIO ? "USD" : c.display;
     const aView = aCur === c.display ? a.minor : convertMinor(a.minor, aCur, c.display, c.rateE4);
-    const yes = total >= aView;
+    const yes = totalT >= aView;
     return {
       kind: "answer", family: "total",
-      verdict: (yes ? L(c.lang, "Sí. ", "Yes. ") : L(c.lang, "No. ", "No. ")) + L(c.lang, `En total tienes ${c.money(total)} (${bagsTxt}), y lo que nombras es ${formatMoney(a.minor, aCur, c.lang)}: ${yes ? "cabe en lo que tienes" : "no cabe en lo que tienes"}. La cifra es todo tu dinero junto, sin separar cuentas.`, `In total you have ${c.money(total)} (${bagsTxt}), and what you name is ${formatMoney(a.minor, aCur, c.lang)}: ${yes ? "it fits in what you have" : "it doesn't fit in what you have"}. The figure is all your money together, with no accounts separated.`),
+      verdict: (yes ? L(c.lang, "Sí. ", "Yes. ") : L(c.lang, "No. ", "No. ")) + L(c.lang, `En total tienes ${c.money(totalT)} (${bagsTxtT}), y lo que nombras es ${formatMoney(a.minor, aCur, c.lang)}: ${yes ? "cabe en lo que tienes" : "no cabe en lo que tienes"}. La cifra es todo tu dinero junto, sin separar cuentas.`, `In total you have ${c.money(totalT)} (${bagsTxtT}), and what you name is ${formatMoney(a.minor, aCur, c.lang)}: ${yes ? "it fits in what you have" : "it doesn't fit in what you have"}. The figure is all your money together, with no accounts separated.`),
       pieces,
       note: note5, source: ["libros.lineas", "ahorros.stock", "cobros.mideben"], lines: 0,
       actions: reportDoor(c, "ahorros.stock", "Ver mis ahorros", "See my savings"),
@@ -18580,28 +18782,28 @@ function totalTodoAnswer(c: Ctx, folded: string, raw: string): BankResult | null
    * dos cifras. Las piezas quedan en la moneda de vista. */
   if (bothCur || (namedCur && namedCur !== c.display)) {
     const other: Currency = bothCur ? (c.display === "USD" ? "NIO" : "USD") : (namedCur as Currency);
-    const conv = convertMinor(total, c.display, other, c.rateE4);
+    const conv = convertMinor(totalT, c.display, other, c.rateE4);
     const rateTxt = String(c.rateE4 / 10000);
     const otherName = other === "NIO" ? L(c.lang, "córdobas", "cordobas") : L(c.lang, "dólares", "dollars");
     return {
       kind: "answer", family: "total",
       verdict: bothCur
-        ? L(c.lang, `En total tienes ${c.money(total)}; dicho en ${otherName}, son ${formatMoney(conv, other, c.lang)}, con la tasa de tu libro (${rateTxt} córdobas por dólar). El desglose: ${bagsTxt}. Es todo el dinero que tu libro conoce, sin separar cuentas ni monedas en el libro mismo.`, `In total you have ${c.money(total)}; said in ${otherName}, that's ${formatMoney(conv, other, c.lang)}, at your book's rate (${rateTxt} cordobas per dollar). The breakdown: ${bagsTxt}. It's all the money your book knows, with no accounts or currencies separated in the book itself.`)
-        : L(c.lang, `En total tienes ${formatMoney(conv, other, c.lang)} (${c.money(total)} en tu moneda de vista, con la tasa de tu libro: ${rateTxt} córdobas por dólar). El desglose: ${bagsTxt}. Es todo el dinero que tu libro conoce: no cuenta efectivo fuera del libro ni el valor de tus bienes.`, `In total you have ${formatMoney(conv, other, c.lang)} (${c.money(total)} in your display currency, at your book's rate: ${rateTxt} cordobas per dollar). The breakdown: ${bagsTxt}. It's all the money your book knows: it doesn't count cash outside the book or the value of your things.`),
-      pieces: [...pieces, { label: L(c.lang, "En total", "In total"), minor: total }],
+        ? L(c.lang, `En total tienes ${c.money(totalT)}; dicho en ${otherName}, son ${formatMoney(conv, other, c.lang)}, con la tasa de tu libro (${rateTxt} córdobas por dólar). El desglose: ${bagsTxtT}. Es todo el dinero que tu libro conoce, sin separar cuentas ni monedas en el libro mismo.`, `In total you have ${c.money(totalT)}; said in ${otherName}, that's ${formatMoney(conv, other, c.lang)}, at your book's rate (${rateTxt} cordobas per dollar). The breakdown: ${bagsTxtT}. It's all the money your book knows, with no accounts or currencies separated in the book itself.`)
+        : L(c.lang, `En total tienes ${formatMoney(conv, other, c.lang)} (${c.money(totalT)} en tu moneda de vista, con la tasa de tu libro: ${rateTxt} córdobas por dólar). El desglose: ${bagsTxtT}. Es todo el dinero que tu libro conoce: no cuenta efectivo fuera del libro ni el valor de tus bienes.`, `In total you have ${formatMoney(conv, other, c.lang)} (${c.money(totalT)} in your display currency, at your book's rate: ${rateTxt} cordobas per dollar). The breakdown: ${bagsTxtT}. It's all the money your book knows: it doesn't count cash outside the book or the value of your things.`),
+      pieces: [...pieces, { label: L(c.lang, "En total", "In total"), minor: totalT }],
       note: note5, source: ["libros.lineas", "ahorros.stock", "cobros.mideben"], lines: 0,
       actions: reportDoor(c, "ahorros.stock", "Ver mis ahorros", "See my savings"),
     };
   }
   return {
     kind: "answer", family: "total",
-    verdict: (yesNoAsked ? (total > 0 ? L(c.lang, "Sí. ", "Yes. ") : L(c.lang, "No. ", "No. ")) : "") + L(c.lang, `En total tienes ${c.money(total)}: ${bagsTxt}. Es todo el dinero que tu libro conoce — no cuenta efectivo fuera del libro ni el valor de tus bienes, y no resta lo que debes: eso ya es tu patrimonio, otra pregunta.`, `In total you have ${c.money(total)}: ${bagsTxt}. It's all the money your book knows — it doesn't count cash outside the book or the value of your things, and it doesn't subtract what you owe: that's your net worth, a different question.`),
+    verdict: (yesNoAsked ? (totalT > 0 ? L(c.lang, "Sí. ", "Yes. ") : L(c.lang, "No. ", "No. ")) : "") + L(c.lang, `En total tienes ${c.money(totalT)}: ${bagsTxtT}. Es el dinero que tu libro conoce como tuyo — no cuenta efectivo fuera del libro ni el valor de tus bienes.${debesTxt32}`, `In total you have ${c.money(totalT)}: ${bagsTxtT}. It's the money your book knows as yours — it doesn't count cash outside the book or the value of your things.${debesTxt32}`),
     /* OLA 797 (clase 5): LA CIFRA TITULAR TAMBIÉN ES PIEZA —
      * el eco de moneda convierte la última pieza del marco y
      * esta respuesta cerraba con «Que te deben»: «¿y eso en
      * córdobas?» convertía los $300 en vez del total. La
      * titular cierra la lista, como su veredicto la abre. */
-    pieces: [...pieces, { label: L(c.lang, "En total", "In total"), minor: total }],
+    pieces: [...(bags32.length ? bags32 : pieces), { label: L(c.lang, "En total", "In total"), minor: totalT }],
     note: note5, source: ["libros.lineas", "ahorros.stock", "cobros.mideben"], lines: 0,
     actions: reportDoor(c, "ahorros.stock", "Ver mis ahorros", "See my savings"),
   };
@@ -19302,7 +19504,11 @@ function costoVidaAnswer(c: Ctx, folded: string): BankResult | null {
     if (mAll741.lines === 0) {
       return { kind: "answer", family: "promedio", verdict: L(c.lang, "No tienes gastos anotados: no hay promedio que medir — no es que gastes $0.00, es que el libro no guarda gastos todavía.", "You have no recorded spending: there's no average to measure — it's not that you spend $0.00, it's that the book holds no spending yet."), pieces: [], note: null, source: ["historial.stream", "estudio.flujo"], lines: 0, actions: reportDoor(c, "estudio.flujo", "Verlo en Estudio · Flujo", "See it in Study · Flow") };
     }
-    return { kind: "answer", family: "promedio", verdict: L(c.lang, `Normalmente se te va ${c.money(mAll741.avg)} al mes, medido sobre ${mAll741.months} mes${mAll741.months === 1 ? "" : "es"} anotados — no es el mes en curso disfrazado: es tu media real.`, `Normally ${c.money(mAll741.avg)} goes out a month, measured over ${mAll741.months} recorded month${mAll741.months === 1 ? "" : "s"} — not the current month in disguise: your real mean.`), pieces: [{ label: L(c.lang, "Promedio al mes", "Monthly average"), minor: mAll741.avg }], note: null, source: ["historial.stream", "estudio.flujo"], lines: mAll741.lines, actions: reportDoor(c, "estudio.flujo", "Verlo en Estudio · Flujo", "See it in Study · Flow") };
+    /* CORTE LECTURA: la misma ley del promedio llano (sin
+     * cuotas, extremos parciales nombrados) en esta voz. */
+    const mp741 = promedioGastoDesde(c, primeraClaveLibro(c));
+    const naceTxt741 = libroNaceAMedias(c) ? L(c.lang, " El libro nace a medias: su primer mes también va parcial.", " The book starts partway: its first month is partial too.") : "";
+    return { kind: "answer", family: "promedio", verdict: L(c.lang, `Normalmente se te va ${c.money(mp741.avg)} al mes, medido sobre ${mp741.months} mes${mp741.months === 1 ? "" : "es"} anotados, con este mes a medias — no es el mes en curso disfrazado: es tu media real.${naceTxt741}`, `Normally ${c.money(mp741.avg)} goes out a month, measured over ${mp741.months} recorded month${mp741.months === 1 ? "" : "s"}, with this month partial — not the current month in disguise: your real mean.${naceTxt741}`), pieces: [{ label: L(c.lang, "Promedio al mes", "Monthly average"), minor: mp741.avg }], note: null, source: ["historial.stream", "estudio.flujo"], lines: mp741.lines, actions: reportDoor(c, "estudio.flujo", "Verlo en Estudio · Flujo", "See it in Study · Flow") };
   }
 
   /* ¿CUÁNTO ME CUESTA X / CUÁNTO GASTAMOS EN X AL MES?: el promedio
@@ -19623,6 +19829,47 @@ function promedioAnswer(c: Ctx, folded: string): BankResult | null {
         actions: reportDoor(c, "estudio.flujo", "Verlo en Estudio · Flujo", "See it in Study · Flow"),
       };
     }
+    /* CORTE LECTURA (fallos 5, 8, 11, 19 y 21): el promedio con
+     * ventana («de los últimos N meses») se mide sobre SU
+     * ventana, no sobre toda la cobertura, y el promedio con
+     * grano de semana se mide por semana, no por mes. Los dos
+     * corren sin cuotas (fallo 9), con el divisor en los meses
+     * o semanas corridos dentro de la cobertura y los extremos
+     * parciales nombrados. */
+    {
+      const ultM = /(?:ultimos|ultimas|last)\s+(\d+|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+(?:meses|months)/.exec(folded);
+      const granoSemana = /(por semana|a la semana|por cada semana|per week|a week|weekly|each week)/.test(folded);
+      if (ultM || granoSemana) {
+        const n = ultM ? (Number(ultM[1]) || TIME_NUM[ultM[1]] || 0) : 0;
+        const fromKey = ultM && n >= 2 ? shiftKey(c.key, -(n - 1)) : primeraClaveLibro(c);
+        const noLlega = ultM && fromKey < primeraClaveLibro(c)
+          ? L(c.lang, " Tu libro no llega tan atrás: la ventana se mide sobre lo que el libro cubre.", " Your book doesn't reach that far back: the window is measured over what the book covers.")
+          : "";
+        const naceTxt = libroNaceAMedias(c) && fromKey <= primeraClaveLibro(c)
+          ? L(c.lang, " El libro nace a medias: su primer mes también va parcial.", " The book starts partway: its first month is partial too.")
+          : "";
+        if (granoSemana) {
+          const w = promedioSemanalGasto(c, fromKey);
+          if (w.lines === 0) return { kind: "answer", family: "promedio", verdict: L(c.lang, "No tienes gastos anotados: no hay promedio que medir — no es que gastes $0.00, es que el libro no guarda gastos todavía.", "You have no recorded spending: there's no average to measure — it's not that you spend $0.00, it's that the book holds no spending yet."), pieces: [], note: null, source: ["historial.stream", "estudio.flujo"], lines: 0, actions: reportDoor(c, "estudio.flujo", "Verlo en Estudio · Flujo", "See it in Study · Flow") };
+          return {
+            kind: "answer", family: "promedio",
+            verdict: L(c.lang, `Gastas en promedio ${c.money(w.avg)} por semana, medido sobre ${w.weeks} semanas${ultM ? ` de los últimos ${n} meses` : " de tu libro"} — la primera y la última van a medias, como los meses del promedio mensual.${noLlega}${naceTxt}`, `You spend ${c.money(w.avg)} a week on average, measured over ${w.weeks} weeks${ultM ? ` of the last ${n} months` : " of your book"} — the first and the last run partial, like the months of the monthly average.${noLlega}${naceTxt}`),
+            pieces: [{ label: L(c.lang, "Promedio por semana", "Weekly average"), minor: w.avg }],
+            note: null, source: ["historial.stream", "estudio.flujo"], lines: w.lines,
+            actions: reportDoor(c, "estudio.flujo", "Verlo en Estudio · Flujo", "See it in Study · Flow"),
+          };
+        }
+        const w = promedioGastoDesde(c, fromKey);
+        if (w.lines === 0) return { kind: "answer", family: "promedio", verdict: L(c.lang, "No tienes gastos anotados: no hay promedio que medir — no es que gastes $0.00, es que el libro no guarda gastos todavía.", "You have no recorded spending: there's no average to measure — it's not that you spend $0.00, it's that the book holds no spending yet."), pieces: [], note: null, source: ["historial.stream", "estudio.flujo"], lines: 0, actions: reportDoor(c, "estudio.flujo", "Verlo en Estudio · Flujo", "See it in Study · Flow") };
+        return {
+          kind: "answer", family: "promedio",
+          verdict: L(c.lang, `En los últimos ${n} meses gastas en promedio ${c.money(w.avg)} al mes, medido sobre ${w.months} mes${w.months === 1 ? "" : "es"} — con este mes a medias, hasta hoy.${noLlega}${naceTxt}`, `Over the last ${n} months you spend ${c.money(w.avg)} a month on average, measured over ${w.months} month${w.months === 1 ? "" : "s"} — with this month partial, up to today.${noLlega}${naceTxt}`),
+          pieces: [{ label: L(c.lang, "Promedio al mes", "Monthly average"), minor: w.avg }],
+          note: null, source: ["historial.stream", "estudio.flujo"], lines: w.lines,
+          actions: reportDoor(c, "estudio.flujo", "Verlo en Estudio · Flujo", "See it in Study · Flow"),
+        };
+      }
+    }
     const m = monthlyAvgSpend(c, null);
     /* OLA 622 · EL CERO SEGURO (clase 2 de la cacería): el
      * brazo filtrado de esta misma puerta ya declaraba el filtro
@@ -19637,11 +19884,17 @@ function promedioAnswer(c: Ctx, folded: string): BankResult | null {
         actions: reportDoor(c, "estudio.flujo", "Verlo en Estudio · Flujo", "See it in Study · Flow"),
       };
     }
+    /* CORTE LECTURA (fallos 5, 8, 9 y 11): el promedio llano se
+     * mide con la misma ley — sin cuotas, divisor en los meses
+     * corridos de la cobertura y los extremos parciales
+     * nombrados en la respuesta. */
+    const mp = promedioGastoDesde(c, primeraClaveLibro(c));
+    const naceTxtP = libroNaceAMedias(c) ? L(c.lang, " El libro nace a medias: su primer mes también va parcial.", " The book starts partway: its first month is partial too.") : "";
     return {
       kind: "answer", family: "promedio",
-      verdict: L(c.lang, `Gastas en promedio ${c.money(m.avg)} al mes, medido sobre ${m.months} mes${m.months === 1 ? "" : "es"} anotados — no es el mes en curso disfrazado: es tu media real.`, `You spend ${c.money(m.avg)} a month on average, measured over ${m.months} recorded month${m.months === 1 ? "" : "s"} — not the current month in disguise: your real mean.`),
-      pieces: [{ label: L(c.lang, "Promedio al mes", "Monthly average"), minor: m.avg }],
-      note: null, source: ["historial.stream", "estudio.flujo"], lines: m.lines,
+      verdict: L(c.lang, `Gastas en promedio ${c.money(mp.avg)} al mes, medido sobre ${mp.months} mes${mp.months === 1 ? "" : "es"} anotados, con este mes a medias — no es el mes en curso disfrazado: es tu media real.${naceTxtP}`, `You spend ${c.money(mp.avg)} a month on average, measured over ${mp.months} recorded month${mp.months === 1 ? "" : "s"}, with this month partial — not the current month in disguise: your real mean.${naceTxtP}`),
+      pieces: [{ label: L(c.lang, "Promedio al mes", "Monthly average"), minor: mp.avg }],
+      note: null, source: ["historial.stream", "estudio.flujo"], lines: mp.lines,
       actions: reportDoor(c, "estudio.flujo", "Verlo en Estudio · Flujo", "See it in Study · Flow"),
     };
   }
@@ -23582,7 +23835,16 @@ function remesasDireccionAnswer(c: Ctx, folded: string): BankResult | null {
     const lines = allLines(c).filter((l) => l.kind.startsWith("income") && (() => {
       const cf = foldQ(l.concept);
       if (kinEs) return new RegExp(`\\b${kinEs}\\b`).test(cf) || (kin ? new RegExp(`\\b${kin}\\b`).test(cf) : false);
-      return /\b(remesa|remesas|remittance|remittances)\b/.test(cf);
+      if (/\b(remesa|remesas|remittance|remittances)\b/.test(cf)) return true;
+      /* CORTE LECTURA (la falta falsa de la remesa recibida,
+       * medida en los libros 3 y 5): la remesa recibida se
+       * asienta muchas veces bajo la familia de remesas con el
+       * concepto en el nombre de quien manda («De Hermana») —
+       * el lector casaba solo por el concepto y declaraba la
+       * falta con la línea en el libro. La familia de la línea
+       * también la nombra: categoría o sub de remesas. */
+      const catN = l.categoryId ? foldQ(c.names.cat(l.categoryId)) : "";
+      return /\bremesa/.test(catN) || /^f[.-]remesas?\b/.test(l.subId ?? "") || /^f-remesas?\b/.test(l.categoryId ?? "");
     })());
     const quien = kin ? L(c.lang, `de tu ${kinEs}`, `from your ${kin}`) : L(c.lang, "en remesas", "in remittances");
     if (!lines.length) {
@@ -23595,7 +23857,7 @@ function remesasDireccionAnswer(c: Ctx, folded: string): BankResult | null {
     const verdict = esteMes
       ? L(c.lang, `Este mes recibiste ${c.money(tMes)} ${quien} (${mes.length} ingreso${mes.length === 1 ? "" : "s"}).`, `This month you received ${c.money(tMes)} ${quien} (${mes.length} income line${mes.length === 1 ? "" : "s"}).`)
       : L(c.lang, `Recibiste ${c.money(tAll)} ${quien} en total, en ${lines.length} ingreso${lines.length === 1 ? "" : "s"} de ${meses} mes${meses === 1 ? "" : "es"}; este mes, ${c.money(tMes)}.`, `You received ${c.money(tAll)} ${quien} in total, in ${lines.length} income line${lines.length === 1 ? "" : "s"} over ${meses} month${meses === 1 ? "" : "s"}; this month, ${c.money(tMes)}.`);
-    return { kind: "answer", family: "remesas", verdict, pieces: lines.slice(-4).map((l) => ({ label: l.concept, minor: view(c, l) })), note: L(c.lang, "Cuento como remesa recibida el ingreso cuyo concepto dice remesa o nombra a la persona.", "I count as a received remittance the income whose concept says remittance or names the person."), source: ["remesas.personas"], lines: lines.length };
+    return { kind: "answer", family: "remesas", verdict, pieces: lines.slice(-4).map((l) => ({ label: l.concept, minor: view(c, l) })), note: L(c.lang, "Cuento como remesa recibida el ingreso cuyo concepto dice remesa, el que nombra a la persona y el que el libro guarda bajo la familia de remesas.", "I count as a received remittance the income whose concept says remittance, the one that names the person, and the one the book keeps under the remittances family."), source: ["remesas.personas"], lines: lines.length };
   }
   if (envia && !recibe) {
     // «pa/para + país»: el destino es el país, no una persona.
@@ -33149,9 +33411,25 @@ function lecHijaRastro(c: Ctx, folded: string, convo?: ConvoFrame | null): BankR
 type EstadoPrestamo = { lender: string; recibido: number; pagado: number; npagos: number; cuota: number; quedan: number; faltan: number; pagadoAnio: number };
 function estadoPrestamo(c: Ctx, loan: Loan): EstadoPrestamo {
   const pagos: { f: string; v: number }[] = [];
+  /* CORTE LECTURA (los pagos que no bajan el saldo, la especie
+   * del libro 4): el pago dictado que no trae su loanId — la
+   * línea llana con el concepto en «Cuota de X» o «Pago a X» —
+   * no bajaba el saldo servido, porque la atadura era solo por
+   * loanId. La línea sin atadura se ata por su forma entera:
+   * el concepto ABRE con el nombre del pago (cuota, pago,
+   * abono) y nombra al prestamista. El verbo suelto («pagué la
+   * cena de Alvin») no abre así y no se ata. */
+  const lenderF = foldQ(loan.lender);
+  const esPagoSinAtadura = (l: Line): boolean => {
+    if (l.loanId || !l.active || l.rest) return false;
+    if (!isOut(l)) return false;
+    const cf = foldQ(l.concept);
+    if (!/^(cuota|pago|abono|payment|installment)\b/.test(cf)) return false;
+    return lenderF.length >= 3 && cf.includes(lenderF);
+  };
   for (const [k, m] of Object.entries(c.state.months)) {
     for (const l of m.lines) {
-      if (l.loanId !== loan.id || !l.active || l.rest) continue;
+      if ((l.loanId !== loan.id && !esPagoSinAtadura(l)) || !l.active || l.rest) continue;
       const v = inView(l, c.state.settings.display, c.state.settings.rateE4);
       if (!v) continue;
       pagos.push({ f: l.bookedOn && l.bookedOn.startsWith(l.monthKey) ? l.bookedOn : `${k}-01`, v: Math.abs(v) });
@@ -33303,16 +33581,29 @@ function lecTotalVendido(c: Ctx, folded: string): BankResult | null {
    * el total de ventas: la cerca es la misma que la
    * puerta del total recibido usa para esa forma. */
   if (/(cada dia|por dia|per day|each day|hoy|ayer|today|yesterday)/.test(folded)) return null;
+  /* CORTE LECTURA (la venta que pierde su periodo, medida en
+   * el libro 5 y en el de superficie): el periodo nombrado en
+   * la pregunta manda — la suma corre sobre ese periodo y el
+   * veredicto lo nombra; sin periodo nombrado, el total del
+   * libro se sirve con su alcance dicho, como hoy. */
+  const periodoNombrado = /(este mes|mes pasado|mes antepasado|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre|january|february|march|april|may|june|july|august|september|october|november|december|ultimos|ultimas|last|este ano|this year|this month|last month)/.test(folded);
+  const p = periodoNombrado ? periodOf(c, folded) : null;
   let total = 0; let n = 0;
   for (const m of Object.values(c.state.months)) for (const l of m.lines) {
     if (!l.active || l.rest || !String(l.kind).includes("income")) continue;
     if (!/\b(venta|ventas|sale|sales|sold)\b/.test(foldQ(l.concept))) continue;
+    if (p) {
+      if (p.kind === "month" && l.monthKey !== p.key) continue;
+      if (p.kind === "year" && !l.monthKey.startsWith(`${p.year}-`)) continue;
+      if (p.kind === "range" && (!l.bookedOn || l.bookedOn < p.from || l.bookedOn > p.to)) continue;
+    }
     total += l.amountMinor; n++;
   }
   if (!n) {
     const f = fuenteSinSuelo(c, folded) ?? { clave: "venta", es: "la venta", en: "the sale", de: "de la venta" } as FuenteRastro;
     return faltaTotalFuente(c, f);
   }
+  if (p) return { kind: "answer", family: "historia", verdict: L(c.lang, `En ${p.label} vendiste ${c.money(total)} (${n} venta${n === 1 ? "" : "s"} anotada${n === 1 ? "" : "s"}).`, `In ${p.label} you sold ${c.money(total)} (${n} recorded sale${n === 1 ? "" : "s"}).`), pieces: [], note: null, source: ["central.gastare"], lines: n };
   return { kind: "answer", family: "historia", verdict: L(c.lang, `Has vendido ${c.money(total)} en total (${n} venta${n === 1 ? "" : "s"} anotada${n === 1 ? "" : "s"}).`, `You have sold ${c.money(total)} in total (${n} recorded sale${n === 1 ? "" : "s"}).`), pieces: [], note: null, source: ["central.gastare"], lines: n };
 }
 function lecHijaTotalFuente(c: Ctx, folded: string, convo?: ConvoFrame | null): BankResult | null {
@@ -33441,6 +33732,229 @@ function servirSueldoDosPeriodos(c: Ctx): BankResult | null {
       `The previous payment was ${c.money(previo)} and the last one ${c.money(ultimo)}: the difference is ${c.money(Math.abs(ultimo - previo))} per payment.`);
   return { kind: "answer", family: "historia", verdict, pieces: [], note: null, source: ["central.gastare"], lines: 0 };
 }
+/* LA QUEDA Y EL SOBRÓ (CORTE LECTURA, fallos 12 y 43): ver la
+ * nota del asiento 0c-8g. Las cuotas vencidas y sin pagar de un
+ * mes: por cada préstamo vivo con saldo y cuota conocida, la
+ * cuota del mes es la que cae en su día de vencimiento; está
+ * pagada si el mes trae una línea atada al préstamo. */
+function cuotasVencidasSinPagar(c: Ctx, key: string, hastaDia: number): { lender: string; cuota: number; dia: number }[] {
+  const out: { lender: string; cuota: number; dia: number }[] = [];
+  for (const { loan, e } of prestamosDelLibro(c)) {
+    if (e.quedan <= 0 || e.cuota <= 0) continue;
+    const dia = loan.dueDay ?? 0;
+    if (!dia || dia > hastaDia) continue;
+    const pagada = (c.state.months[key]?.lines ?? []).some((l) => l.active && l.loanId === loan.id);
+    if (!pagada) out.push({ lender: loan.lender, cuota: e.cuota, dia });
+  }
+  return out;
+}
+function lecQuedaSobro(c: Ctx, folded: string): BankResult | null {
+  if (/(deuda|prestamo|tarjeta|cuota|loan|debt|card|limpio|despues de todo|no esta comprometido|numero de central)/.test(folded)) return null;
+  if (amountsIn(folded, c.display).length > 0) return null;
+  const esSobro = /(me sobro|me sobra|sobro del|sobro de|was left over|left over|have left over|sobraron)/.test(folded);
+  /* El \b tras «queda» es del par de campo (C4244): «cuánto
+   * me QUEDABA antes de eso» es el resto antes de un hecho
+   * pasado — territorio de la reparación sobre la madre, no
+   * de esta puerta — y la forma sin frontera lo robaba. */
+  const esQueda = /(cuanto me queda\b|cuanto queda\b|que me queda\b|cuanto tengo libre|how much do i have left|how much is left|what do i have left)/.test(folded);
+  /* LA CERCA DEL PROPÓSITO (cazada en el par de campo del
+   * corte, C0850 y C0913): «cuánto me queda PARA PAGAR la
+   * luz» y «how much is left TO SAVE» no preguntan la queda:
+   * nombran un propósito con su verbo, y esa forma es de las
+   * puertas del propósito (la falta del nombre, la bolsa de
+   * ahorros). La puerta cede entera ante el propósito. */
+  if (/(me queda|queda|have left|is left|do i have left)\s+(para|to)\s+(pagar|ahorrar|guardar|comprar|pay|save|buy|cover|cubrir)/.test(folded)) return null;
+  /* Y la frontera declarada del hueco 5 (su F2): el sobrante
+   * TRAS PAGAR una cuenta nombrada («me sobra después de
+   * pagar la luz») tampoco es esta casa — es el saldo tras un
+   * pago, otra puerta. */
+  if (/(despues de|after)\s+(pagar|paying|pay)\b/.test(folded)) return null;
+  /* TRES CERCAS DEL PAR DE CAMPO (segunda pasada, 2026-12-24):
+   * (i) lo que queda DE UNA DEUDA nombrada («how much is left
+   * of what i owe my sister», C2716) es de la puerta de
+   * deudas: la palabra de deber cede entera; (ii) lo que queda
+   * DE UN FONDO nombrado («how much is left of the travel
+   * allowance», C0985) es la falta o la bolsa de ese nombre,
+   * no la queda del mes — «queda de» + artículo + nombre que
+   * no es periodo cede; (iii) «cuánto me queda DE ESO» (C4282)
+   * trae un referente vivo y su madre es la Queda de Central
+   * con su marco: esta puerta sirve la forma fría y desnuda,
+   * y cede la del referente para no romper a sus hijas. */
+  if (/\b(owe|owed|owing|debo|debes|debemos|deuda|debt)\b/.test(folded)) return null;
+  if (/(me queda|queda|is left|sobra|sobro)\s+(de eso|of that)\b/.test(folded)) return null;
+  {
+    const fondoNom = folded.match(/(?:is left|me queda|queda|sobra|sobro)\s+(?:of|de)\s+(?:the|el|la|my|mi|ese|esa|este|esta)\s+([a-z]+)/);
+    if (fondoNom && !/^(mes|month|ano|year|semana|week|periodo|period|quincena)$/.test(fondoNom[1])) return null;
+  }
+  if (!esSobro && !esQueda) return null;
+  const srcQS = ["historial.stream"];
+  const diaHoy = Number(c.today.slice(8, 10));
+  /* El mes nombrado: el periodo de la casa; solo su forma de
+   * mes manda aquí (un rango o un año son de historia). */
+  const p = periodOf(c, folded);
+  const keyObj = p.kind === "month" ? p.key : c.key;
+  if (keyObj === c.key) {
+    const vencidas = cuotasVencidasSinPagar(c, c.key, diaHoy);
+    if (!esSobro && vencidas.length === 0) return null;
+    const qf = quedaFigure(c.state, c.key, c.lang, c.today);
+    const sumaV = vencidas.reduce((a, v) => a + v.cuota, 0);
+    const queda = qf.queda - sumaV;
+    const nombresV = vencidas.map((v) => L(c.lang, `la cuota de ${v.lender} (${c.money(v.cuota)}), vencida el ${v.dia}`, `${v.lender}'s payment (${c.money(v.cuota)}), due on the ${v.dia}`)).join(" y ");
+    const txtV = vencidas.length
+      ? L(c.lang, ` Y le resto además ${nombresV}: ${vencidas.length === 1 ? "es un compromiso" : "son compromisos"} de este mes que no trae su pago, y lo comprometido conocido no se deja fuera de lo que queda.`, ` And I also subtract ${nombresV}: ${vencidas.length === 1 ? "it is a commitment" : "they are commitments"} of this month with no payment recorded, and a known commitment is not left out of what's left.`)
+      : "";
+    return {
+      kind: "answer", family: "total",
+      verdict: esSobro
+        ? L(c.lang, `Este mes, por ahora, te ${queda < 0 ? "faltan" : "sobran"} ${c.money(Math.abs(queda))}: la Queda de Central va en ${c.money(qf.queda)} con lo que falta reservado.${txtV}`, `This month, so far, you ${queda < 0 ? "are short" : "have left"} ${c.money(Math.abs(queda))}: the Center's leftover stands at ${c.money(qf.queda)} with what's ahead reserved.${txtV}`)
+        : L(c.lang, `Te quedan ${c.money(queda)} para cerrar el mes: es la Queda de Central (${c.money(qf.queda)}), con ${c.money(qf.duesRest + qf.reserve)} reservados para los pagos que faltan y tus presupuestos.${txtV}`, `You have ${c.money(queda)} left to close the month: it's the Center's leftover (${c.money(qf.queda)}), with ${c.money(qf.duesRest + qf.reserve)} reserved for the payments ahead and your budgets.${txtV}`),
+      pieces: [{ label: L(c.lang, "Queda de Central", "Center's leftover"), minor: qf.queda }, ...(vencidas.length ? [{ label: L(c.lang, "Cuotas vencidas sin pagar", "Due payments not yet paid"), minor: -sumaV }] : []), { label: L(c.lang, "Queda", "Left"), minor: queda }],
+      note: null, source: srcQS, lines: 0,
+    };
+  }
+  /* Mes pasado nombrado: el sobró de ese mes, cerrado a su fin
+   * — entró menos lo que salió (sin el papel de ahorros, fallo
+   * 43), menos las cuotas de ese mes que quedaron sin pagar a
+   * su cierre, nombradas. */
+  if (!esSobro) return null;
+  const linesK = (c.state.months[keyObj]?.lines ?? []).filter((l) => l.active);
+  const entro = linesK.filter((l) => l.kind.startsWith("income")).reduce((a, l) => a + view(c, l), 0);
+  const salio = linesK.filter((l) => isOut(l) && roleOf(c.state, l.categoryId) !== "savings").reduce((a, l) => a + view(c, l), 0);
+  const vencidas = cuotasVencidasSinPagar(c, keyObj, 31);
+  const sumaV = vencidas.reduce((a, v) => a + v.cuota, 0);
+  const sobro = entro - salio - sumaV;
+  const nombresV = vencidas.map((v) => L(c.lang, `la cuota de ${v.lender} (${c.money(v.cuota)})`, `${v.lender}'s payment (${c.money(v.cuota)})`)).join(" y ");
+  const txtV = vencidas.length
+    ? L(c.lang, `, y quedó sin pagar ${nombresV}, que ya la resté`, `, and ${nombresV} was left unpaid, which I already subtracted`)
+    : "";
+  return {
+    kind: "answer", family: "total",
+    verdict: sobro >= 0
+      ? L(c.lang, `En ${p.kind === "month" ? p.label : "ese mes"} te sobraron ${c.money(sobro)}: entraron ${c.money(entro)} y salieron ${c.money(salio)}${txtV}.`, `In that month you had ${c.money(sobro)} left over: ${c.money(entro)} came in and ${c.money(salio)} went out${txtV}.`)
+      : L(c.lang, `En ${p.kind === "month" ? p.label : "ese mes"} no sobró: faltaron ${c.money(-sobro)} — entraron ${c.money(entro)} y salieron ${c.money(salio)}${txtV}.`, `In that month nothing was left over: you were ${c.money(-sobro)} short — ${c.money(entro)} came in and ${c.money(salio)} went out${txtV}.`),
+    pieces: [{ label: L(c.lang, "Entró", "Came in"), minor: entro }, { label: L(c.lang, "Salió", "Went out"), minor: -salio }, ...(vencidas.length ? [{ label: L(c.lang, "Cuotas sin pagar de ese mes", "That month's unpaid payments"), minor: -sumaV }] : []), { label: L(c.lang, "Sobró", "Left over"), minor: sobro }],
+    note: null, source: srcQS, lines: linesK.length,
+  };
+}
+
+/* LA GANANCIA (CORTE LECTURA, fallo 16): ver la nota del
+ * asiento 0c-8j. La atadura declarada: el gasto cuyo concepto
+ * contiene el nombre de la fuente, o que comparte su categoría
+ * o su sub con alguna línea de ingreso de la fuente. */
+function lecGanancia(c: Ctx, folded: string): BankResult | null {
+  if (!/(ganancia|ganancias|profit|profits|net gain|ganado neto)/.test(folded)) return null;
+  const nombre = Object.keys(PUENTE_FUENTES).find((k) => new RegExp(`\\b${k}\\b`).test(folded))
+    ?? (/\b(negocio|business)\b/.test(folded) ? "ventas" : null);
+  if (!nombre) return null;
+  const p = periodOf(c, folded);
+  const inc = lineasDeFuente(c, nombre, p);
+  if (!inc.length) return null;
+  const entro = inc.reduce((a, l) => a + view(c, l), 0);
+  const cats = new Set(inc.map((l) => l.categoryId).filter(Boolean));
+  const subs = new Set(inc.map((l) => l.subId).filter(Boolean));
+  const atados = allLines(c).filter((l) => {
+    if (!isOut(l) || l.rest || !l.active) return false;
+    if (p.kind === "month" && l.monthKey !== p.key) return false;
+    if (p.kind === "year" && !l.monthKey.startsWith(`${p.year}-`)) return false;
+    if (p.kind === "range" && (!l.bookedOn || l.bookedOn < p.from || l.bookedOn > p.to)) return false;
+    return foldQ(l.concept).includes(nombre) || (l.categoryId != null && cats.has(l.categoryId)) || (l.subId != null && subs.has(l.subId));
+  });
+  const gasto = atados.reduce((a, l) => a + view(c, l), 0);
+  const srcG = ["historial.stream"];
+  if (gasto > 0) {
+    const neto = entro - gasto;
+    return { kind: "answer", family: "historia", verdict: L(c.lang, `Tu ganancia de ${nombre} en ${p.label}: entraron ${c.money(entro)} y el libro ata ${c.money(gasto)} de gasto a ese nombre — la ganancia neta es ${c.money(neto)}. Las dos cifras van dichas: lo entrado y lo atado.`, `Your profit from ${nombre} in ${p.label}: ${c.money(entro)} came in and the book ties ${c.money(gasto)} of spending to that name — the net profit is ${c.money(neto)}. Both figures are stated: what came in and what is tied.`), pieces: [{ label: L(c.lang, "Entró", "Came in"), minor: entro }, { label: L(c.lang, "Gasto atado", "Tied spending"), minor: -gasto }, { label: L(c.lang, "Ganancia neta", "Net profit"), minor: neto }], note: null, source: srcG, lines: inc.length + atados.length };
+  }
+  return { kind: "answer", family: "historia", verdict: L(c.lang, `De ${nombre} entraron ${c.money(entro)} en ${p.label}, y tu libro no ata ningún gasto a ese nombre: sin la atadura no te doy una ganancia — eso es lo entrado, no la ganancia. Si los gastos de eso viven bajo otro nombre, dímelo y la cuenta se hace entera.`, `${c.money(entro)} came in from ${nombre} in ${p.label}, and your book ties no spending to that name: without the tie I won't hand you a profit — that is what came in, not the profit. If its costs live under another name, tell me and the account is made whole.`), pieces: [{ label: L(c.lang, "Entró", "Came in"), minor: entro }], note: null, source: srcG, lines: inc.length };
+}
+
+/* EL «ME DEBE» CON SU INTERÉS (CORTE LECTURA, fallo 42): ver
+ * la nota del asiento 0c-8i. */
+function lecMeDebeInteres(c: Ctx, folded: string): BankResult | null {
+  if (!/(cuanto me debe|cuanto me deben|how much does .* owe me|how much does .* owe|me debe$)/.test(folded)) return null;
+  for (const l of lentOf(c.state)) {
+    if (l.archived) continue;
+    const nombre = foldQ(l.person);
+    if (!nombre || !folded.includes(nombre)) continue;
+    const f = lentState(c.state, l, c.today);
+    if (f.interest <= 0 || f.left <= 0) return null;
+    const interesVivo = convertMinor(f.interest, l.currency, c.display, c.rateE4);
+    const total = convertMinor(f.left, l.currency, c.display, c.rateE4);
+    const capital = Math.max(0, total - interesVivo);
+    const srcMI = ["cobros.mideben"];
+    return {
+      kind: "answer", family: "deudas",
+      verdict: L(c.lang, `${l.person} te debe ${c.money(total)}: ${c.money(capital)} de capital que falta y ${c.money(interesVivo)} de interés devengado y aún no cobrado (el préstamo lleva su tasa guardada).`, `${l.person} owes you ${c.money(total)}: ${c.money(capital)} of principal still out and ${c.money(interesVivo)} of accrued interest not yet collected (the loan carries its recorded rate).`),
+      pieces: [{ label: L(c.lang, "Capital", "Principal"), minor: capital }, { label: L(c.lang, "Interés devengado", "Accrued interest"), minor: interesVivo }, { label: L(c.lang, "Te debe", "Owes you"), minor: total }],
+      note: null, source: srcMI, lines: 0,
+    };
+  }
+  return null;
+}
+
+/* LA FUENTE NOMBRADA (CORTE LECTURA, fallos 7, 23, 24 y 33):
+ * ver la nota del asiento 0c-8h. El puente de fuentes trae las
+ * palabras de ganancia de las dos lenguas a su forma del libro;
+ * la misma tabla sirve al puente de conceptos. */
+const PUENTE_FUENTES: Record<string, string[]> = {
+  ventas: ["ventas", "sales"], sales: ["ventas", "sales"],
+  sueldo: ["sueldo", "salario", "salary", "paycheck"], salario: ["salario", "sueldo", "salary", "paycheck"], salary: ["sueldo", "salario", "salary"], paycheck: ["sueldo", "salario", "paycheck"],
+  propinas: ["propinas", "tips"], tips: ["propinas", "tips"],
+  plataforma: ["plataforma", "platform"], platform: ["plataforma", "platform"],
+  pension: ["pension"], clases: ["clases", "classes"], classes: ["clases", "classes"],
+  freelance: ["freelance"], overtime: ["overtime", "horas extra"],
+};
+const FUENTE_CONOCIDA = new Set([...Object.keys(PUENTE_FUENTES), "negocio", "business", "alquiler"]);
+function lineasDeFuente(c: Ctx, nombre: string, p: Period): Line[] {
+  const formas = PUENTE_FUENTES[nombre] ?? [nombre];
+  return allLines(c).filter((l) => {
+    if (!l.kind.startsWith("income")) return false;
+    if (p.kind === "month" && l.monthKey !== p.key) return false;
+    if (p.kind === "year" && !l.monthKey.startsWith(`${p.year}-`)) return false;
+    if (p.kind === "range" && (!l.bookedOn || l.bookedOn < p.from || l.bookedOn > p.to)) return false;
+    const cf = foldQ(l.concept);
+    return formas.some((f) => new RegExp(`\\b${f}\\b`).test(cf));
+  });
+}
+function lecFuenteNombrada(c: Ctx, folded: string): BankResult | null {
+  const srcF = ["historial.stream"];
+  const p = periodOf(c, folded);
+  const servir = (nombre: string, display: string): BankResult => {
+    const ls = lineasDeFuente(c, nombre, p);
+    if (!ls.length) {
+      return { kind: "answer", family: "historia", verdict: L(c.lang, `De ${display} no tienes nada anotado en ${p.label}: ningún ingreso de tu libro lo nombra, así que no te doy el ingreso entero del periodo como si fuera eso.`, `You have nothing recorded from ${display} in ${p.label}: no income in your book names it, so I won't hand you the period's whole income as if it were that.`), pieces: [], note: null, source: srcF, lines: 0 };
+    }
+    const suma = ls.reduce((a, l) => a + view(c, l), 0);
+    return { kind: "answer", family: "historia", verdict: L(c.lang, `En ${p.label} entraron ${c.money(suma)} de ${display} (${ls.length} ingreso${ls.length === 1 ? "" : "s"}).`, `${c.money(suma)} came in from ${display} in ${p.label} (${ls.length} income line${ls.length === 1 ? "" : "s"}).`), pieces: [{ label: display, minor: suma }], note: null, source: srcF, lines: ls.length };
+  };
+  /* «me pagó X» y «X me pagó», en las dos lenguas. */
+  const pagoSujeto = /(?:me pago|me ha pagado|pago)\s+(?:la |el |the )?([a-z]{3,})/.exec(folded)
+    ?? /^(?:la |el |the )?([a-z]{3,})\s+(?:me )?pago\b/.exec(folded)
+    ?? /(?:how much did|what did)\s+(?:the )?([a-z]{3,})\s+pay me/.exec(folded);
+  if (pagoSujeto && FUENTE_CONOCIDA.has(pagoSujeto[1])) return servir(pagoSujeto[1], pagoSujeto[1]);
+  /* El verbo de ingreso con su fuente: «gané de X», «recibí
+   * de X», «entró de X», «earned from X». */
+  const conFuente = /(?:gane|ganado|recibi|recibido|ingrese|ingresado|cobre|cobrado|entro de|entraron de|earned|received|got)\s+(?:de |del |desde |con |from )(?:la |el |las |los |the )?([a-z]{3,})/.exec(folded);
+  if (conFuente && FUENTE_CONOCIDA.has(conFuente[1])) return servir(conFuente[1], conFuente[1]);
+  /* «saqué de X» en pregunta (fallo 7 en su lectura): de una
+   * fuente de ganancia se lee lo que la fuente dio; de un
+   * sitio de guarda no es esta puerta. */
+  const saque = /(?:saque|saco)\s+(?:de |del |from )(?:la |el |las |los |the |mi |my )?([a-z]{3,})/.exec(folded);
+  if (saque && FUENTE_CONOCIDA.has(saque[1])) return servir(saque[1], saque[1]);
+  /* El verbo de gasto sobre un nombre que en el libro solo es
+   * ingreso: el cero de gasto miente por omisión — se declara
+   * el lado verdadero. */
+  const gastoEn = /(?:gaste|gastado|gastar|spent|spend)\s+(?:en |on )(?:la |el |the )?([a-z]{3,})/.exec(folded);
+  if (gastoEn && FUENTE_CONOCIDA.has(gastoEn[1])) {
+    const ls = lineasDeFuente(c, gastoEn[1], p);
+    if (ls.length) {
+      const suma = ls.reduce((a, l) => a + view(c, l), 0);
+      return { kind: "answer", family: "historia", verdict: L(c.lang, `En ${gastoEn[1]} no tienes gasto anotado: ese nombre en tu libro es ingreso — en ${p.label} entraron ${c.money(suma)} de ahí. Si preguntas por lo que entró, eso es; gasto, nada.`, `You have no spending recorded under ${gastoEn[1]}: that name in your book is income — ${c.money(suma)} came in from there in ${p.label}. If you're asking what came in, that's it; spending, none.`), pieces: [{ label: gastoEn[1], minor: suma }], note: null, source: srcF, lines: ls.length };
+    }
+  }
+  return null;
+}
+
 function lecSueldoDosPeriodos(c: Ctx, folded: string): BankResult | null {
   if (!/\b(sueldo|salario|salary|paycheck)\b/.test(folded)) return null;
   /* Solo la forma de DOS periodos comparados: nombrar un
@@ -33517,7 +34031,31 @@ function lecEstadoPrestamo(c: Ctx, folded: string): BankResult | null {
   const formaPre = formaEstadoPrestamo(folded);
   if (formaPre === "total-prestado") return servirTotalPrestado(c);
   if (formaPre === "devuelto") return servirDevueltoSegun(c, folded);
-  if (!/\b(prestamo|prestamos|loan|loans)\b/.test(folded)) return null;
+  if (!/\b(prestamo|prestamos|loan|loans)\b/.test(folded)) {
+    /* CORTE LECTURA (lo pagado del carro por su préstamo, la
+     * cara del mezclado): «cuánto llevo pagado del carro» no
+     * trae la palabra préstamo y caía en la puerta de la
+     * categoría, que servía «$0 en Carro» con el préstamo del
+     * carro vivo en el libro. Si el referente se resuelve a un
+     * préstamo y la forma es de lo pagado, contesta el estado
+     * del préstamo. La forma de «gastado en el carro» solo
+     * entra cuando el libro no guarda gasto bajo ese nombre:
+     * con gasto de verdad, la pregunta es de la categoría. */
+    if (/(llevo pagado|he pagado|se ha pagado|cuanto.*pagado|gastado en (el|la)|how much have i paid)/.test(folded) && !/\b(interes|interest)\b/.test(folded)) {
+      const refG = prestamoReferente(c, folded);
+      if (refG && refG !== "falta") {
+        /* El gasto verdadero bajo ese nombre cede la forma a
+         * la categoría; las líneas del propio préstamo (su
+         * cuota atada o con su forma de pago) no son ese gasto,
+         * y el apartado a la meta del mismo nombre tampoco —
+         * en el libro de la casa «Carro» es la meta de ahorro, y
+         * su papel de ahorros no es gasto en ningún lector. */
+        if (/(gastado en)/.test(folded) && allLines(c).some((l) => l.active && isOut(l) && roleOf(c.state, l.categoryId) !== "savings" && !l.loanId && !/^(cuota|pago|abono)\b/.test(foldQ(l.concept)) && /\b(carro|auto|car)\b/.test(foldQ(l.concept)))) return null;
+        return servirEstadoPrestamo(c, refG, "pagado");
+      }
+    }
+    return null;
+  }
   /* ENMIENDA DE CANON (1.3.1028): el interés no es de esta
    * puerta. La pregunta por el interés la sirve la lectura
    * honesta de la casa (devengado y pagado entero, sin
@@ -38413,6 +38951,56 @@ function answerSingle(
   {
     const sdp = lecSueldoDosPeriodos(c, folded);
     if (sdp) return sdp;
+  }
+  // 0c-8g · LA QUEDA Y EL SOBRÓ (CORTE LECTURA del frente de
+  // los libros de Duet, fallos 12 y 43): «lo que me queda» y
+  // «lo que sobró» restan las cuotas del periodo que vencieron
+  // y no se pagaron, nombrándolas — lo que queda es lo libre y
+  // descuenta lo comprometido conocido; la cuota ya pagada no
+  // se resta dos veces (su línea ya salió). El sobró no tenía
+  // puerta y la suma servía el gasto del mes en su lugar. El
+  // movimiento a una cuenta propia guardada no sale de la
+  // cuenta (fallo 43): las salidas se miden sin el papel de
+  // ahorros. En el mes en curso la cifra camina SOBRE la Queda
+  // de Central (quedaFigure), que reserva lo que falta; esta
+  // puerta solo añade la cuota vencida que aquella no mira, y
+  // solo sirve la queda cuando esa cuota existe — sin ella, la
+  // forma es del delegado, como hoy.
+  {
+    const qs = lecQuedaSobro(c, folded);
+    if (qs) return qs;
+  }
+  // 0c-8h · LA FUENTE NOMBRADA (CORTE LECTURA, fallos 7, 23, 24
+  // y 33): la pregunta que nombra una fuente de ingreso se lee
+  // en su lado — «me pagó la plataforma» caía en la puerta del
+  // gasto y servía $0; «gané de propinas» sin líneas servía el
+  // ingreso entero del mes; «saqué de las ventas» se leía como
+  // retiro de ahorros. La fuente con líneas sirve su suma en el
+  // periodo; la fuente conocida sin líneas, su falta honesta.
+  {
+    const fn = lecFuenteNombrada(c, folded);
+    if (fn) return fn;
+  }
+  // 0c-8i · EL «ME DEBE» CON SU INTERÉS (CORTE LECTURA, fallo
+  // 42): el préstamo dado con tasa devenga interés, y el «me
+  // debe» de la casa servía el capital solo. La puerta sirve
+  // la deuda entera con sus dos partes nombradas: capital que
+  // falta e interés devengado aún no cobrado (la cuenta de la
+  // casa, lentState: interés simple por días sobre la tasa
+  // guardada). Sin interés vivo, la forma es de la casa.
+  {
+    const mi = lecMeDebeInteres(c, folded);
+    if (mi) return mi;
+  }
+  // 0c-8j · LA GANANCIA (CORTE LECTURA, fallo 16): la ganancia
+  // del negocio es NETA cuando el libro ata los gastos a la
+  // fuente, y las dos cifras se nombran; sin la atadura, se
+  // sirve lo entrado con su nombre («entrado»), nunca el bruto
+  // como ganancia. La forma «¿cuál fue mi ganancia…?» no tenía
+  // puerta y callaba.
+  {
+    const gn = lecGanancia(c, folded);
+    if (gn) return gn;
   }
   // 0c-9 · EL PORCENTAJE DE LA META (Paso 3, frente del cubo 2,
   // sexto corte, 2026-12-22): la meta nombrada con monto sirve

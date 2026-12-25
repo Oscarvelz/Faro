@@ -62,14 +62,21 @@ describe("porcentaje · la respuesta pedida es un porcentaje", () => {
       assert.ok(r.verdict.includes("$298.48"), r.verdict);
     }
   });
-  test("la diferencia desde el marco de mes: +31.6% contra octubre", () => {
+  // ENMIENDA DE CANON (1.3.1056): el corte de la
+  // lectura saca la cuota del gasto (ley 9): el mes
+  // en curso del libro de prueba pasa de $3,434.44
+  // (con la cuota de $285 dentro) a $3,149.44, y la
+  // diferencia contra octubre pasa de +31.6% a
+  // +20.7%. La expectativa se re-fija a la cifra
+  // lícita del corte, declarada en su acta.
+  test("la diferencia desde el marco de mes: +20.7% contra octubre", () => {
     const t = sesion(libroPrueba(), "en");
     t("how much did i spend this month");
     const r = t("the difference as a percent");
     assert.equal(r.kind, "answer");
     if (r.kind === "answer") {
-      assert.ok(r.verdict.includes("+31.6%"), r.verdict);
-      assert.ok(r.verdict.includes("$3,434.44"), r.verdict);
+      assert.ok(r.verdict.includes("+20.7%"), r.verdict);
+      assert.ok(r.verdict.includes("$3,149.44"), r.verdict);
       assert.ok(r.verdict.includes("$2,609.44"), r.verdict);
     }
   });

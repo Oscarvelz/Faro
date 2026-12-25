@@ -117,7 +117,18 @@ test("la cerca: sin sesión, la cascada queda como estaba", () => {
 test("la cerca: la pregunta del libro con ámbito no la roba el acto", () => {
   const r = cadena(["le preste 500 a mi hermano el martes", "cuanto gaste en total este mes"]);
   assert.equal(r.kind, "answer");
-  if (r.kind === "answer") assert.ok(!r.verdict.includes("préstamo"), r.verdict);
+  // ENMIENDA DE CANON (1.3.1056): el corte de la
+  // lectura nombra las cuotas de préstamo aparte en
+  // el total del gasto (ley 9), así que la palabra
+  // «préstamo» ya vive lícitamente en la respuesta
+  // del libro y dejó de servir de señal. La cerca
+  // guarda ahora su intención verdadera: el acto
+  // dictado (los $500 al hermano) no se cuela en la
+  // respuesta de la pregunta del libro.
+  if (r.kind === "answer") {
+    assert.ok(!r.verdict.includes("$500"), r.verdict);
+    assert.ok(!r.verdict.includes("hermano"), r.verdict);
+  }
 });
 
 test("la ley de edad: pasada la frontera, el acto ya no responde", () => {

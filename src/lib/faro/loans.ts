@@ -120,7 +120,34 @@ export function fuseLoanFields<T extends object>(live: T, candidate: T, touched:
 export function loanPays(state: LedgerState, id: string): Line[] {
   const out: Line[] = [];
   for (const bucket of Object.values(state.months)) for (const line of bucket.lines) if (line.loanId === id && line.active) out.push(line);
-  return out.sort((a, b) => (a.bookedOn || a.monthKey).localeCompare(b.bookedOn || b.monthKey));
+  /* CORTE LECTURA (los pagos que no bajan el saldo, la especie
+   * del libro 4 del frente de los libros de Duet): el pago
+   * dictado que no trae su loanId — la línea llana cuyo
+   * concepto abre con el nombre del pago (cuota, pago, abono)
+   * y nombra al prestamista — no bajaba el saldo en ningún
+   * lector, porque la atadura era solo por loanId. Se ata por
+   * su forma entera; el verbo suelto («pagué la cena de
+   * Alvin») no abre así y no se ata, y la línea atada a OTRO
+   * préstamo tampoco. El plegado es el de la casa en su forma
+   * mínima: minúsculas sin acentos. */
+  const loan = loansOf(state).find((l) => l.id === id);
+  const lenderF = loan ? foldMin(loan.lender) : "";
+  if (loan && lenderF.length >= 3) {
+    for (const bucket of Object.values(state.months)) for (const line of bucket.lines) {
+      if (!line.active || line.loanId || line.rest) continue;
+      if (!/^(expense|subscription)/.test(line.kind)) continue;
+      const cf = foldMin(line.concept);
+      if (!/^(cuota|pago|abono|payment|installment)\b/.test(cf)) continue;
+      if (!cf.includes(lenderF)) continue;
+      out.push(line);
+    }
+    out.sort((a, b) => (a.bookedOn || a.monthKey).localeCompare(b.bookedOn || b.monthKey));
+  }
+  return out;
+}
+
+function foldMin(s: string): string {
+  return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();
 }
 
 /** Figures of a received loan in its own currency. */
