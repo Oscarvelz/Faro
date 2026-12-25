@@ -154,6 +154,132 @@ class AsesorEmuTest {
         }
     }
 
+    /* ---------- Tiempo 2a: el asiento, la luciérnaga y la nota ---------- */
+
+    private fun fotoPantalla(nombre: String) {
+        val bmp = instr.uiAutomation.takeScreenshot() ?: run { fail("sin captura de pantalla"); return }
+        val dir = File(appCtx.getExternalFilesDir(null), "shots").apply { mkdirs() }
+        File(dir, "$nombre.png").outputStream().use { bmp.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
+        bmp.recycle()
+    }
+
+    private fun esperaNodos(clase: String, segundos: Int = 30): List<android.view.accessibility.AccessibilityNodeInfo> {
+        val limite = System.currentTimeMillis() + segundos * 1000L
+        while (System.currentTimeMillis() < limite) {
+            val raiz = instr.uiAutomation.rootInActiveWindow
+            if (raiz != null) {
+                val out = mutableListOf<android.view.accessibility.AccessibilityNodeInfo>()
+                fun camina(n: android.view.accessibility.AccessibilityNodeInfo) {
+                    if (n.className?.toString()?.contains(clase) == true) out.add(n)
+                    for (i in 0 until n.childCount) n.getChild(i)?.let { camina(it) }
+                }
+                camina(raiz)
+                if (out.isNotEmpty()) return out
+            }
+            Thread.sleep(600)
+        }
+        fail("no apareció ningún nodo $clase")
+        return emptyList()
+    }
+
+    private fun nodoConTexto(texto: String, segundos: Int = 30): android.view.accessibility.AccessibilityNodeInfo {
+        val limite = System.currentTimeMillis() + segundos * 1000L
+        while (System.currentTimeMillis() < limite) {
+            val hallados = instr.uiAutomation.rootInActiveWindow
+                ?.findAccessibilityNodeInfosByText(texto) ?: emptyList()
+            val n = hallados.firstOrNull { it.text?.toString() == texto }
+            if (n != null) return n
+            Thread.sleep(600)
+        }
+        fail("no apareció el texto «$texto»")
+        throw IllegalStateException("sin nodo")
+    }
+
+    private fun lanzaActividad(clase: String) {
+        val intent = Intent()
+            .setComponent(ComponentName(appCtx.packageName, clase))
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        appCtx.startActivity(intent)
+    }
+
+    @Test
+    fun asentarEnLaCola() {
+        prepara()
+        try {
+            lanzaActividad("com.oscarvelz.faro.AsentarActivity")
+            // El primer campo de texto es el monto (la fila de arriba).
+            val campos = esperaNodos("EditText")
+            val args = android.os.Bundle().apply {
+                putCharSequence(
+                    android.view.accessibility.AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE,
+                    "32.50")
+            }
+            org.junit.Assert.assertTrue(
+                campos[0].performAction(android.view.accessibility.AccessibilityNodeInfo.ACTION_SET_TEXT, args))
+            shell("input keyevent 4") // el teclado se pliega; la tarjeta queda
+            Thread.sleep(700)
+            fotoPantalla("asesor-forma-night")
+            nodoConTexto("Asentar").let { n ->
+                var nodo: android.view.accessibility.AccessibilityNodeInfo? = n
+                while (nodo != null && !nodo.isClickable) nodo = nodo.parent
+                org.junit.Assert.assertNotNull(nodo)
+                org.junit.Assert.assertTrue(nodo!!.performAction(android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK))
+            }
+            // La tarjeta se cierra y el asiento queda en la cola, entero.
+            val limite = System.currentTimeMillis() + 30_000
+            var entradas = AsesorCola.entradas(appCtx)
+            while (entradas.isEmpty() && System.currentTimeMillis() < limite) {
+                Thread.sleep(500)
+                entradas = AsesorCola.entradas(appCtx)
+            }
+            org.junit.Assert.assertEquals(1, entradas.size)
+            val e = entradas[0]
+            org.junit.Assert.assertEquals(3250L, e.optLong("minor"))
+            org.junit.Assert.assertEquals("USD", e.optString("cur"))
+            org.junit.Assert.assertEquals("out", e.optString("sign"))
+            org.junit.Assert.assertTrue(e.optString("id").isNotEmpty())
+            // Y la memoria del formulario guardó la moneda usada.
+            org.junit.Assert.assertEquals("USD", AsesorCola.formaRecordada(appCtx).optString("cur"))
+        } finally {
+            instr.uiAutomation.dropShellPermissionIdentity()
+        }
+    }
+
+    @Test
+    fun luciernagaYNota() {
+        prepara()
+        try {
+            // Un asiento de AYER en la cola: amaneció sin caer.
+            val ayer = LocalDate.now().minusDays(1)
+            val e = AsesorCola.nuevoAsiento(
+                AsesorCola.nuevoId(), 3250, "USD", "Comida fuera", true, "Comida", false, ayer)
+            org.junit.Assert.assertTrue(AsesorCola.enqueue(appCtx, e))
+            org.junit.Assert.assertTrue(AsesorCola.amanecidoSinCaer(appCtx))
+            ventana("asesor-torre-night", oscuro = true, conDia = true, alto = 437, corta = 0)
+            // La luciérnaga se busca por su píxel en la esquina de la puerta.
+            val dir = File(appCtx.getExternalFilesDir(null), "shots")
+            val bmp = android.graphics.BitmapFactory.decodeFile(File(dir, "asesor-torre-night.png").absolutePath)
+            var hallada = false
+            val x0 = (bmp.width * 0.82).toInt(); val x1 = (bmp.width * 0.96).toInt()
+            val y0 = (bmp.height * 0.12).toInt(); val y1 = (bmp.height * 0.26).toInt()
+            for (y in y0..y1) for (x in x0..x1) {
+                val px = bmp.getPixel(x, y)
+                if (android.graphics.Color.red(px) > 240 && android.graphics.Color.green(px) in 170..215 &&
+                    android.graphics.Color.blue(px) in 80..130) { hallada = true; break }
+            }
+            org.junit.Assert.assertTrue("la luciérnaga no se pintó en la puerta", hallada)
+            // La nota: su título, su fila y su puerta, y su foto.
+            lanzaActividad("com.oscarvelz.faro.PendientesActivity")
+            nodoConTexto("POR CAER EN TU LIBRO")
+            nodoConTexto("Comida fuera")
+            nodoConTexto("Abrir Faro")
+            fotoPantalla("asesor-nota-night")
+            shell("input keyevent 4")
+        } finally {
+            instr.uiAutomation.dropShellPermissionIdentity()
+        }
+    }
+
     /** La foto corta llega después de la alta: su parte se espera, no se exige al instante. */
     private fun esperaParte(nombre: String) {
         val dir = File(appCtx.getExternalFilesDir(null), "shots")
