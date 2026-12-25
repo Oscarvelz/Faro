@@ -3,12 +3,12 @@
     android:viewportWidth="24" android:viewportHeight="24">
     <path
         android:fillColor="@android:color/transparent"
-        android:strokeColor="#FF000000" android:strokeWidth="2"
+        android:strokeColor="#FF000000" android:strokeWidth="1.8"
         android:strokeLineCap="round" android:strokeLineJoin="round"
-        android:pathData="M1,12 C4,5 8,3 12,3 C16,3 20,5 23,12 C20,19 16,21 12,21 C8,21 4,19 1,12 Z" />
+        android:pathData="M2,12 s3.5,-6.5 10,-6.5 S22,12 22,12 s-3.5,6.5 -10,6.5 S2,12 2,12 Z" />
     <path
         android:fillColor="@android:color/transparent"
-        android:strokeColor="#FF000000" android:strokeWidth="2"
+        android:strokeColor="#FF000000" android:strokeWidth="1.8"
         android:strokeLineCap="round" android:strokeLineJoin="round"
         android:pathData="M12,15 A3,3 0 1,0 12,9 A3,3 0 1,0 12,15" />
 </vector>

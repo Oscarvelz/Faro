@@ -277,7 +277,7 @@ private fun Compas(p: Paleta) {
 private fun Barra(face: AsesorFace, p: Paleta) {
     val ctx = LocalContext.current
     Row(
-        modifier = GlanceModifier.fillMaxSize().background(p.card).cornerRadius(24.dp)
+        modifier = GlanceModifier.fillMaxSize().background(ImageProvider(p.cardBg))
             .padding(horizontal = 12.dp, vertical = 8.dp)
             .clickable(actionStartActivity(openGo(ctx, "asesor"))),
         verticalAlignment = Alignment.CenterVertically,
@@ -342,7 +342,7 @@ private fun Barra(face: AsesorFace, p: Paleta) {
 private fun Cifra(face: AsesorFace, p: Paleta) {
     val ctx = LocalContext.current
     Column(
-        modifier = GlanceModifier.fillMaxSize().background(p.card).cornerRadius(24.dp)
+        modifier = GlanceModifier.fillMaxSize().background(ImageProvider(p.cardBg))
             .padding(horizontal = 14.dp, vertical = 12.dp)
             .clickable(actionStartActivity(openGo(ctx, "asesor"))),
     ) {
@@ -411,6 +411,12 @@ private class Paleta(
     val dark: Boolean, val card: Color, val plate: Color, val line: Color, val line2: Color,
     val ink: Color, val ink2: Color, val muted: Color, val amber: Color,
     val askFill: Color, val askBorder: Color, val bolt: Color, val rose: Color,
+    // Las esquinas viven en dibujos de forma: el cornerRadius de Glance
+    // no redondeó nada en el emulador (medido en la corrida 51747981848,
+    // la carta y la píldora salieron cuadradas); la casa redondea con
+    // formas, como su widget de vencimientos en la misma foto.
+    val cardBg: Int, val plateBg: Int, val frameBg: Int,
+    val askInBg: Int, val askOutBg: Int, val pillInBg: Int, val pillOutBg: Int,
 )
 
 // Los tonos son los de la maqueta v46, medidos en su CSS: grises neutros
@@ -421,12 +427,18 @@ private fun paleta(dark: Boolean): Paleta = if (dark) Paleta(
     ink = Color(0xFFF5F5F7), ink2 = Color(0xFFC7C7CC), muted = Color(0xFF9A9AA0), amber = Color(0xFFE8A33D),
     askFill = Color(0xFF29241C), askBorder = Color(0xFF835829),
     bolt = Color(0xFFE0A35C), rose = Color(0xFFD98A76),
+    cardBg = R.drawable.bg_card_d, plateBg = R.drawable.bg_plate_d, frameBg = R.drawable.bg_frame_d,
+    askInBg = R.drawable.bg_askin_d, askOutBg = R.drawable.bg_askout_d,
+    pillInBg = R.drawable.bg_pillin_d, pillOutBg = R.drawable.bg_pillout_d,
 ) else Paleta(
     dark = false,
     card = Color(0xFFF5F3F0), plate = Color(0xFFECE9E4), line = Color(0xFFE0DCD6), line2 = Color(0xFFD2CEC9),
     ink = Color(0xFF1C1C1E), ink2 = Color(0xFF3A3A3C), muted = Color(0xFF6D6D72), amber = Color(0xFFA86E14),
     askFill = Color(0xFFF2ECE3), askBorder = Color(0xFFD2B78D),
     bolt = Color(0xFFB97A2E), rose = Color(0xFFBC6A52),
+    cardBg = R.drawable.bg_card_l, plateBg = R.drawable.bg_plate_l, frameBg = R.drawable.bg_frame_l,
+    askInBg = R.drawable.bg_askin_l, askOutBg = R.drawable.bg_askout_l,
+    pillInBg = R.drawable.bg_pillin_l, pillOutBg = R.drawable.bg_pillout_l,
 )
 
 private fun openGo(ctx: Context, go: String): Intent =
@@ -507,7 +519,7 @@ fun Torre(face: AsesorFace) {
     val size = LocalSize.current
     val conDia = size.height >= 300.dp
     Column(
-        modifier = GlanceModifier.fillMaxSize().background(p.card).cornerRadius(24.dp)
+        modifier = GlanceModifier.fillMaxSize().background(ImageProvider(p.cardBg))
             .padding(horizontal = 16.dp, vertical = 14.dp),
     ) {
         Cabecera(face, p)
@@ -639,12 +651,12 @@ private fun QuedaRow(face: AsesorFace, p: Paleta, conCifra: Boolean) {
         // corrida 51744070810: la caja corría de arriba abajo).
         Column(
             modifier = GlanceModifier.width(54.dp).height(if (conCifra) 91.dp else 60.dp)
-                .background(p.line).cornerRadius(12.dp)
+                .background(ImageProvider(p.frameBg))
                 .padding(1.dp)
                 .clickable(actionStartActivity(openGo(ctx, "asesor"))),
         ) {
             Column(
-                modifier = GlanceModifier.fillMaxSize().background(p.plate).cornerRadius(11.dp),
+                modifier = GlanceModifier.fillMaxSize().background(ImageProvider(p.plateBg)),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -669,12 +681,12 @@ private fun QuedaRow(face: AsesorFace, p: Paleta, conCifra: Boolean) {
 private fun AskPill(face: AsesorFace, p: Paleta) {
     val ctx = LocalContext.current
     Box(
-        modifier = GlanceModifier.fillMaxWidth().height(42.dp).background(p.askBorder).cornerRadius(21.dp)
+        modifier = GlanceModifier.fillMaxWidth().height(42.dp).background(ImageProvider(p.askOutBg))
             .padding(1.dp)
             .clickable(actionStartActivity(openGo(ctx, "asesor"))),
     ) {
         Box(
-            modifier = GlanceModifier.fillMaxSize().background(p.askFill).cornerRadius(20.dp),
+            modifier = GlanceModifier.fillMaxSize().background(ImageProvider(p.askInBg)),
             contentAlignment = Alignment.CenterStart,
         ) {
             Row(
@@ -711,12 +723,12 @@ private fun PuertasDia(face: AsesorFace, p: Paleta) {
 @Composable
 private fun Puerta(face: AsesorFace, p: Paleta, icon: Int, label: String, intent: Intent, modifier: GlanceModifier) {
     Box(
-        modifier = modifier.height(42.dp).background(p.line).cornerRadius(12.dp)
+        modifier = modifier.height(42.dp).background(ImageProvider(p.frameBg))
             .padding(1.dp)
             .clickable(actionStartActivity(intent)),
     ) {
         Box(
-            modifier = GlanceModifier.fillMaxSize().background(p.plate).cornerRadius(11.dp),
+            modifier = GlanceModifier.fillMaxSize().background(ImageProvider(p.plateBg)),
             contentAlignment = Alignment.Center,
         ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -764,10 +776,10 @@ private fun ResumenDia(face: AsesorFace, p: Paleta) {
             )
             if (face.hourText.isNotEmpty()) {
                 Box(
-                    modifier = GlanceModifier.background(p.line2).cornerRadius(99.dp).padding(1.dp),
+                    modifier = GlanceModifier.background(ImageProvider(p.pillOutBg)).padding(1.dp),
                 ) {
                     Box(
-                        modifier = GlanceModifier.background(p.card).cornerRadius(99.dp)
+                        modifier = GlanceModifier.background(ImageProvider(p.pillInBg))
                             .padding(horizontal = 8.dp, vertical = 2.dp),
                     ) {
                         Text(
