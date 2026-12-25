@@ -152,6 +152,19 @@ class AsesorEmuTest {
         )
     }
 
+    /** Las opciones de tamaño escritas al gestor, sin pasar por la vista. */
+    private fun ponTamano(manager: AppWidgetManager, id: Int, hDp: Int) {
+        // AppWidgetHostView.updateAppWidgetSize solo llega al gestor con
+        // la vista pegada a una ventana; esta vista vive fuera de ventana,
+        // así que las opciones se escriben al gestor directamente.
+        val b = Bundle()
+        b.putInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 340)
+        b.putInt(AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH, 340)
+        b.putInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, hDp)
+        b.putInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, hDp)
+        manager.updateAppWidgetOptions(id, b)
+    }
+
     /** Aloja la torre y la deja en el tamaño pedido, con su vista y su gestor. */
     private fun aloja(host: AppWidgetHost, hDp: Int): Triple<AppWidgetHostView, AppWidgetManager, Int> {
         val id = host.allocateAppWidgetId()
@@ -163,8 +176,8 @@ class AsesorEmuTest {
         lateinit var view: AppWidgetHostView
         instr.runOnMainSync {
             view = host.createView(appCtx, id, info) as AppWidgetHostView
-            view.updateAppWidgetSize(Bundle(), 340, 340, hDp, hDp)
         }
+        ponTamano(manager, id, hDp)
         // Una composición fresca ya con el tamaño en las opciones.
         runBlocking { AsesorWidget().updateAll(appCtx) }
         return Triple(view, manager, id)
@@ -203,7 +216,7 @@ class AsesorEmuTest {
             esperaCara(view, manager, id, 360, 292, oscuro = true, conDia = true)
             tiro(view, 360, 292, true, "asesor-torre-night")
             // La forma corta: mismo widget, otro tamaño en las opciones.
-            instr.runOnMainSync { view.updateAppWidgetSize(Bundle(), 340, 340, 196, 196) }
+            ponTamano(manager, id, 196)
             runBlocking { AsesorWidget().updateAll(appCtx) }
             esperaCara(view, manager, id, 360, 196, oscuro = true, conDia = false)
             tiro(view, 360, 196, true, "asesor-corta-night")
