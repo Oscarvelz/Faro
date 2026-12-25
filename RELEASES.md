@@ -9528,3 +9528,28 @@ chunk 02 recorrido limpio sobre la copia).
 Corrida: 7.938 pruebas, tipos en cero; el
 mismo conjunto de fallos que la 1058,
 sitio por sitio; ninguno de esta ola.
+
+## 1.3.1060 — QUEDA
+
+La corrección de texto de Oscar desde su
+teléfono: en la tabla de Estudio con las
+filas por mes y su Total, el encabezado de
+la tercera columna, «Lo que queda», pasa a
+ser solo «Queda». Una palabra, como las
+otras dos: Entra · Sale · Queda.
+
+La cura es de alcance estrecho: la
+cabecera de la rejilla del año toma una
+clave nueva, study.queda («Queda» /
+«Left»), y la clave study.net («Lo que
+queda») queda intacta para su otro
+consumidor, la leyenda del Flujo, que no
+es esta tabla y no fue nombrada.
+
+Verificado en el banco sobre la app real:
+la cabecera lee Entra | Sale | Queda
+sobre las filas por mes con su Total;
+foto en faro-shots/red1060-bench/queda.png.
+Corrida: 7.938 pruebas, tipos en cero; el
+mismo conjunto de fallos que la 1059,
+sitio por sitio; ninguno de esta ola.
