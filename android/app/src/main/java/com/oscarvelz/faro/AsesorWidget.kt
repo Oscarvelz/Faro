@@ -36,6 +36,8 @@ import androidx.glance.layout.height
 import androidx.glance.layout.padding
 import androidx.glance.layout.size
 import androidx.glance.layout.width
+import androidx.glance.semantics.semantics
+import androidx.glance.semantics.testTag
 import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
@@ -247,7 +249,7 @@ fun Torre(face: AsesorFace) {
             Text(
                 text = face.name,
                 style = TextStyle(color = ColorProvider(p.ink), fontSize = 19.sp, fontWeight = FontWeight.Bold),
-                modifier = GlanceModifier.defaultWeight(),
+                modifier = GlanceModifier.defaultWeight().semantics { testTag = "w-nombre" },
             )
             if (face.kind != AsesorFace.SIN_FOTO) {
                 val ojo = when (face.mode) {
@@ -298,6 +300,7 @@ fun Torre(face: AsesorFace) {
                     Text(
                         text = if (face.en) "Faro is locked" else "Faro está con llave",
                         style = TextStyle(color = ColorProvider(p.ink), fontSize = 17.sp, fontWeight = FontWeight.Bold),
+                        modifier = GlanceModifier.semantics { testTag = "w-llave" },
                     )
                     Spacer(GlanceModifier.height(4.dp))
                     Text(
@@ -310,6 +313,7 @@ fun Torre(face: AsesorFace) {
                 Text(
                     text = if (face.en) "No data yet" else "Sin dato",
                     style = TextStyle(color = ColorProvider(p.ink), fontSize = 24.sp, fontWeight = FontWeight.Bold),
+                    modifier = GlanceModifier.semantics { testTag = "w-sindato" },
                 )
                 Spacer(GlanceModifier.height(4.dp))
                 Text(
@@ -329,13 +333,14 @@ fun Torre(face: AsesorFace) {
                     Text(
                         text = face.figure,
                         style = TextStyle(color = ColorProvider(p.ink), fontSize = 32.sp, fontWeight = FontWeight.Bold),
+                        modifier = GlanceModifier.semantics { testTag = "w-figura" },
                     )
                     if (face.pace != null) {
                         Spacer(GlanceModifier.width(10.dp))
                         Text(
                             text = face.pace,
                             style = TextStyle(color = ColorProvider(p.amber), fontSize = 12.sp, fontWeight = FontWeight.Bold),
-                            modifier = GlanceModifier.padding(bottom = 5.dp),
+                            modifier = GlanceModifier.padding(bottom = 5.dp).semantics { testTag = "w-ritmo" },
                         )
                     }
                 }
@@ -361,11 +366,11 @@ fun Torre(face: AsesorFace) {
                     }
                     if (face.dueText != null) {
                         Spacer(GlanceModifier.height(10.dp))
-                        FilaDia(face, p, face.dueText, face.dueAmt, openGo(ctx, face.dueGo))
+                        FilaDia(face, p, face.dueText, face.dueAmt, openGo(ctx, face.dueGo), "w-vence")
                     }
                     if (face.topText != null) {
                         Spacer(GlanceModifier.height(8.dp))
-                        FilaDia(face, p, face.topText, face.topAmt, openGo(ctx, "asesor"))
+                        FilaDia(face, p, face.topText, face.topAmt, openGo(ctx, "asesor"), "w-ayer")
                     }
                 }
                 Spacer(GlanceModifier.height(10.dp))
@@ -449,7 +454,7 @@ private fun PuertaDia(face: AsesorFace, p: Paleta, icon: Int, label: String, int
 }
 
 @Composable
-private fun FilaDia(face: AsesorFace, p: Paleta, texto: String, amt: String?, intent: Intent) {
+private fun FilaDia(face: AsesorFace, p: Paleta, texto: String, amt: String?, intent: Intent, tag: String) {
     Row(
         modifier = GlanceModifier.fillMaxWidth().clickable(actionStartActivity(intent)),
         verticalAlignment = Alignment.CenterVertically,
@@ -469,7 +474,7 @@ private fun FilaDia(face: AsesorFace, p: Paleta, texto: String, amt: String?, in
         Text(
             text = texto,
             style = TextStyle(color = ColorProvider(p.muted), fontSize = 12.sp),
-            modifier = GlanceModifier.defaultWeight(),
+            modifier = GlanceModifier.defaultWeight().semantics { testTag = tag },
         )
         if (amt != null) {
             Spacer(GlanceModifier.width(8.dp))
