@@ -77,6 +77,7 @@ Y de fondo, recontrastar todo contra la última versión viva: ~~1.3.1070~~, en 
 | **`bocas2` con frenos** | `espanol-3/` | de 67 a 88 aciertos de 138 sobre todo junto; se mete en 2 de 60 | **no pasa** su puerta. Lo que ya está propuesto responde mal a «la mitad de» y «el doble de» |
 | **La cuenta antes de la pregunta** («la mitad de», «tres camisas de 250») | `monto/` | de 2 a 38 y de 2 a 40 aciertos, de 44; hoy hay 19 y 18 falsos | **no pasa** su puerta por poco (dobló una cama). La segunda es `monto-2/` |
 | **La cuenta, segunda y tercera** | `monto-2/`, `monto-3/` | la segunda dio 44 de 44 y escondía «la mitad de **$1**»; la tercera, 38 y 38 de 44, sin falsos en lo que toca | **no pasan**: la tercera se mete en 15 de 48 de fuera (ventas, gramos). Sigue `monto-4/` |
+| **La cuenta, cuarta** («cuatro cojines de 360», «20% de descuento») | `monto-4/` | **40 y 42 de 44** donde hoy hay 0 y 2, y 15 falsos por idioma; ninguno en lo que toca; 1 de 48 de fuera | **PROPUESTA**, delante de todo, tras remesas. Falta medirla con todo junto y en conversación |
 
 **Especímenes del motor:** dieciséis más en `especimenes-2/`, contra la 1.3.1070; el peor, la meta de ahorro tomada por cuota. diez defectos con su cuenta en `especimenes-motor/`, uno de ellos dudoso.
 
