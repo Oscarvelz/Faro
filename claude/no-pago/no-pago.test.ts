@@ -1,0 +1,3 @@
+import { test } from "node:test"; import assert from "node:assert/strict"; import { execFileSync } from "node:child_process"; import { fileURLToPath } from "node:url"; import { vigila } from "../taller/vigila.ts"; import { MATERIAL, prueba } from "./material.ts";
+vigila(import.meta.url, MATERIAL.map((m) => m[1])); test("todo el material sale como se pide", () => assert.equal(prueba(MATERIAL), 0));
+test("la corrida de la mano se repite igual", () => assert.match(execFileSync(process.execPath, ["--import", "../asesor-libro-nuevo/hook.mjs", "--experimental-strip-types", "--no-warnings", "corre.ts"], { cwd: fileURLToPath(new URL(".", import.meta.url)), env: { ...process.env, REPITE: "1", NODE_TEST_CONTEXT: "" }, encoding: "utf8" }), /corrida repetida: igual/));

@@ -1,0 +1,4 @@
+/* OTRAS · dónde hablaría la mano en los exámenes de las otras vetas. No corre el motor. */
+import { existsSync, readdirSync, readFileSync } from "node:fs"; import { lee } from "./mano.ts"; const A = new URL("../", import.meta.url); let n = 0; const s = new Map<string, number>();
+for (const d of readdirSync(A)) { if (d === "no-pago" || !existsSync(new URL(d + "/examen", A))) continue; for (const e of readdirSync(new URL(d + "/examen", A)).filter((f) => f.endsWith(".jsonl"))) for (const l of readFileSync(new URL(`${d}/examen/${e}`, A), "utf8").trim().split("\n")) { const f = JSON.parse(l); if (!f.q) continue; n++; if ("grupo" in lee(f.q)) { const k = `${d} · ${f.tipo ?? "?"} · ${f.q}`; s.set(k, (s.get(k) ?? 0) + 1); } } }
+console.log(n, "frases; habla en", [...s.values()].reduce((a, b) => a + b, 0)); for (const [k, v] of s) console.log(v, k);
