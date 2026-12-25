@@ -97,6 +97,7 @@ Y de fondo, recontrastar todo contra la última versión viva: ~~1.3.1070~~, en 
 | **Juntar `pague-2` y `vuelta-4`** | `conjunto5/` | charlas nuevas, 40 y 40 de 40 (`conjunto4`, 24 y 8); en las guardadas, 5 respuestas estropeadas | **no pasa.** `vuelta-4/` queda **retirada** por «en octubre del año pasado»; `pague-2/` sigue propuesta. Sigue `vuelta-5/` |
 | **Revisar lo gastado, y dónde empieza el libro** | `vuelta-5/` | 48 y 48 de 48 (`conjunto4`, 35 y 20: en inglés, peor que el motor solo, 23); charlas viejas, 19 cambios y ninguno a peor | **propuesta.** Con ella, lo propuesto junto es `vuelta-5/junto.ts`, en el sitio de `conjunto4/` |
 | **Cuatro huecos de `especimenes-3`** | `huecos/` | 56 y 56 de 56 (motor solo, 12 y 6); 0 de 64 de fuera; 14 filas viejas cambian, ninguna a peor | pasa el primero; pleno sospechoso, sigue `huecos-2/` con la pieza sin tocar |
+| **Los mismos huecos, otras frases** | `huecos-2/` | la misma pieza baja a 28 y 15 de 64 (motor solo, 9 y 7); en lo que toca, 32 de 32; 0 de 96 de fuera | **no se propone**: en inglés casi no entiende. Sigue `huecos-3/`, con más palabras |
 
 **Especímenes del motor:** otros dieciséis en `especimenes-3/`, contra la 1.3.1074, muchos de conversación; con mis piezas delante quedan seis (`huecos/`). Dieciséis más en `especimenes-2/`, contra la 1.3.1070; el peor, la meta de ahorro tomada por cuota. diez defectos con su cuenta en `especimenes-motor/`, uno de ellos dudoso.
 
