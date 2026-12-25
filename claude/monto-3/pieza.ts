@@ -1,0 +1,5 @@
+/* LA PIEZA · monto-3: lee como ../monto-2, sin tocarla, y escribe bien la cuenta que enseña. */
+import { cuenta, formal, mil } from "../monto-2/pieza.ts"; export { cuenta }; type A = "es" | "en"; const mayus = (t: string) => t[0].toUpperCase() + t.slice(1);
+/** Pone la moneda del libro a la cifra que la persona dijo sin moneda: nunca a la cantidad ni al porcentaje. */
+export function conMoneda(dicho: string, g: string): string { return dicho.replace(/(?<![\d.,$])(\d[\d,]*(?:\.\d+)?)(?![\d,]|\.\d|%| (?:por|times) )/, (_, x) => g + x); }
+export function monto3(q: string, a: A, hoy: string, dice: (q: string) => { kind: string; v?: string }): { de: string; pregunta: string; respuesta: string } | null { const c = cuenta(q, a, hoy); if (!c) return null; const p = formal(c, a), r = dice(p); if (r.kind !== "answer" || !r.v || !/programado|scheduled/.test(r.v)) return null; const g = c.s || (r.v.match(/C\$|\$/)?.[0] ?? ""), dicho = c.s ? c.dicho : conMoneda(c.dicho, g); return { de: "monto", pregunta: p, respuesta: `${mayus(dicho)} ${a === "en" ? "is" : / por /.test(dicho) || /^C?\$/.test(dicho) ? "son" : "es"} ${mil(c.n, g)}. ${r.v}` }; }
