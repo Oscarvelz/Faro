@@ -1,0 +1,12 @@
+/* VETA 5, parte D · una alumna sin codificador que imita a la grande en las 63 familias. Aprende los votos de la grande sobre MI material y las frases del banco (nunca sobre un examen ni un libro sellado),
+ * y se mide contra los votos ya guardados de la grande en los dos libros y en los exámenes. Deriva del modelo privado: sus pesos NO se suben. VEC=prefijos VOCES=nombre:ruta,… SALIDA= alumna.ts */
+import { readFileSync, writeFileSync } from "node:fs"; import { rasgos, softmax } from "../../tajadas-oido/cabeza.ts"; import { pliega } from "../../tajadas-oido/manos.ts"; import { dobla, entrena } from "./cabezas.ts";
+const { VEC, VOCES, SALIDA, DIMS = "14,12" } = process.env as any;
+if (VEC && VOCES && SALIDA) {
+  const x0 = (q: string) => rasgos(pliega(q).replace(/[¿?¡!.,;:«»"()]+/g, " ").replace(/\d[\d,.]*/g, " @num ").replace(/\s+/g, " ").trim()), D: [string, string][] = []; for (const p of VEC.split(",")) { const { T, votos } = JSON.parse(readFileSync(p + ".json", "utf8")); T.forEach((q: string, i: number) => D.push([q, votos[i][0][0]])); }
+  const libros = VOCES.split(",").map((v: string) => { const [n, p] = v.split(":"); return [n, Object.entries(JSON.parse(readFileSync(p, "utf8"))) as [string, any][]]; }), visto = new Set(D.map((d) => d[0])), cl = [...new Set(D.map((d) => d[1]))].sort(), K = cl.length, R: any[] = [];
+  for (const e of DIMS.split(",").map(Number)) { const DIM = 1 << e, { W, b } = entrena(D.map(([q, y]) => ({ x: dobla(x0(q), DIM), y: cl.indexOf(y) })), K, DIM);
+    for (const [n, V] of libros) { let ok = 0, seg = 0, segOk = 0, total = 0, noTiene = 0; const F: any = {}; for (const [q, v] of V) { if (visto.has(q)) continue; total++; const z = b.slice(); for (const [j, a] of dobla(x0(q), DIM)) for (let k = 0; k < K; k++) z[k] += a * W[j * K + k]; const p = softmax(z), i = p.indexOf(Math.max(...p)), g = v[0][0], bien = cl[i] === g; if (!cl.includes(g)) noTiene++; ok += +bien; if (p[i] >= 0.9) { seg++; segOk += +bien; } const f = (F[g] ??= [0, 0]); f[0]++; f[1] += +bien; }
+      R.push({ dim: DIM, "MB (8 bits)": +((DIM * K) / 1e6).toFixed(2), entrenan: D.length, familias: K, donde: n, textos: total, coincide: ok, "segura (≥0,9)": seg, "segura y coincide": segOk, "voto de familia que nunca vio": noTiene, porFamilia: F }); } }
+  writeFileSync(SALIDA, JSON.stringify(R, null, 1)); for (const r of R) console.log(r.dim, r.donde, r.coincide, "de", r.textos, "| segura", r["segura y coincide"], "de", r["segura (≥0,9)"]);
+}

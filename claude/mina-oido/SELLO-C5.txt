@@ -1,0 +1,7 @@
+# Sello C5 · 2026-12-25T07:37:42Z · plan, pronóstico y piezas de la veta 5, antes de correr
+924f532482dc33d4ed10ea5a605cef6e59ad369143ba221c6b9c8fb52e371024  ./PRONOSTICO-5.md
+88519eaeccf47a91dc923dc50569015f8d7527b18497f5d87fc222525c9e95cc  ./base/alumna.ts
+720ea3aa443827b82b7f43f8b259959c36729e63fc7bdd7edd5eadfc42e446c5  ./base/cabezas.ts
+f89fa16c321430e4a22b40e96ff0f868429e4892895a3033739e77f7ca2c238d  ./base/codificador.ts
+1834c0df7ced2f1ee3a0214beac6759004eab131cc8e583538f64c5657189505  ./base/textos.ts
+47215ae01af3f61025a10a638557d6571cf3d3c264bbe1f5c8489b9e3262a3d5  ./base/vectores.ts
