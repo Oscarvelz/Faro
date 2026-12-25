@@ -1,0 +1,404 @@
+[
+{
+"q": "¿Qué es este cargo de $75?",
+"lang": "es",
+"clave": {
+"t": "que",
+"nom": "Taxi",
+"f": "2026-09-18"
+},
+"r": {
+"kind": "answer",
+"v": "«Taxi» es un gasto de Transporte · Taxi: 1 vez anotada, del 18 de septiembre de 2026 al 18 de septiembre de 2026, con monto típico de $75."
+},
+"mano": "bien"
+},
+{
+"q": "¿Qué es este pago de 85?",
+"lang": "es",
+"clave": {
+"t": "que",
+"nom": "Taxi",
+"f": "2026-10-18"
+},
+"r": {
+"kind": "answer",
+"v": "«Taxi» es un gasto de Transporte · Taxi: 1 vez anotada, del 18 de octubre de 2026 al 18 de octubre de 2026, con monto típico de $85."
+},
+"mano": "bien"
+},
+{
+"q": "¿Qué es este ingreso de $383.00?",
+"lang": "es",
+"clave": {
+"t": "que",
+"nom": "Ventas",
+"f": "2026-09-17"
+},
+"r": {
+"kind": "answer",
+"v": "«Ventas» es un ingreso: 1 vez anotada, del 17 de septiembre de 2026 al 17 de septiembre de 2026, con monto típico de $383."
+},
+"mano": "bien"
+},
+{
+"q": "¿Qué es este cargo de $5111?",
+"lang": "es",
+"clave": {
+"t": "nada"
+},
+"r": {
+"kind": "answer",
+"v": "No encuentro ningún cargo así en tu libro: ni por el monto ni por el nombre que trajiste. Si me das el monto exacto o el nombre tal cual aparece, lo busco de nuevo — no adivino cuál podría ser."
+},
+"mano": "bien"
+},
+{
+"q": "¿Me cobraron dos veces luz?",
+"lang": "es",
+"clave": {
+"t": "doble",
+"nom": "Luz",
+"hay": false,
+"rep": "Pan"
+},
+"r": {
+"kind": "answer",
+"v": "Sí: «Pan» es un gasto de Alimentos · Despensa: $93, el 5 de noviembre de 2026. Y aparece 2 veces con el mismo monto (el 5 de noviembre de 2026 y el 5 de noviembre de 2026). Repetido no quiere decir cobrado mal por fuerza: una suscripción y su cobro de este mes se parecen; si solo esperabas un cobro, el que sobra es el que hay que mirar."
+},
+"mano": "falso"
+},
+{
+"q": "¿Me cobraron dos veces el pan?",
+"lang": "es",
+"clave": {
+"t": "doble",
+"nom": "Pan",
+"hay": true,
+"rep": "Pan"
+},
+"r": {
+"kind": "answer",
+"v": "Sí: «Pan» es un gasto de Alimentos · Despensa: $93, el 5 de noviembre de 2026. Y aparece 2 veces con el mismo monto (el 5 de noviembre de 2026 y el 5 de noviembre de 2026). Repetido no quiere decir cobrado mal por fuerza: una suscripción y su cobro de este mes se parecen; si solo esperabas un cobro, el que sobra es el que hay que mirar."
+},
+"mano": "bien"
+},
+{
+"q": "¿Tengo cargos duplicados?",
+"lang": "es",
+"clave": {
+"t": "dobles",
+"rep": "Pan"
+},
+"r": {
+"kind": "answer",
+"v": "Este mes hay 1 repetido con el mismo concepto y el mismo monto: «Pan» $93 × 2. Repetido no quiere decir duplicado por error — el súper de cada semana se parece; revísalos y tú juzgas."
+},
+"mano": "bien"
+},
+{
+"q": "¿85, de qué?",
+"lang": "es",
+"clave": {
+"t": "que",
+"nom": "Taxi",
+"f": "2026-10-18"
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "What is this charge of C$787?",
+"lang": "en",
+"clave": {
+"t": "que",
+"nom": "Gym",
+"f": "2026-09-02"
+},
+"r": {
+"kind": "answer",
+"v": "\"Gym\" is a charge under Personal · Other: recorded 1 time, from September 2, 2026 to September 2, 2026, with a typical amount of C$787."
+},
+"mano": "bien"
+},
+{
+"q": "What is this income of 2116?",
+"lang": "en",
+"clave": {
+"t": "que",
+"nom": "Sales",
+"f": "2026-11-13"
+},
+"r": {
+"kind": "answer",
+"v": "\"Sales\" is an income: recorded 1 time, from November 13, 2026 to November 13, 2026, with a typical amount of C$2,116."
+},
+"mano": "bien"
+},
+{
+"q": "What is this charge of C$5407.00?",
+"lang": "en",
+"clave": {
+"t": "nada"
+},
+"r": {
+"kind": "answer",
+"v": "I can't find any charge like that in your book: not by the amount, not by the name you brought. Give me the exact amount or the name as it appears and I'll look again — I don't guess which one it might be."
+},
+"mano": "bien"
+},
+{
+"q": "Was I charged twice for gasoline?",
+"lang": "en",
+"clave": {
+"t": "doble",
+"nom": "Fuel",
+"hay": false,
+"rep": null
+},
+"r": {
+"kind": "answer",
+"v": "I don't see any repeated charge with the same name and the same amount in your book. If the duplicate charge exists and isn't recorded twice, the book can't see it: record it and I'll compare it."
+},
+"mano": "bien"
+},
+{
+"q": "Was I charged twice for gym?",
+"lang": "en",
+"clave": {
+"t": "doble",
+"nom": "Gym",
+"hay": false,
+"rep": null
+},
+"r": {
+"kind": "answer",
+"v": "I don't see any repeated charge with the same name and the same amount in your book. If the duplicate charge exists and isn't recorded twice, the book can't see it: record it and I'll compare it."
+},
+"mano": "bien"
+},
+{
+"q": "Do I have duplicate charges?",
+"lang": "en",
+"clave": {
+"t": "dobles",
+"rep": null
+},
+"r": {
+"kind": "answer",
+"v": "This month there are no repeated spends with the same concept and the same amount."
+},
+"mano": "bien"
+},
+{
+"q": "C$787, for what?",
+"lang": "en",
+"clave": {
+"t": "que",
+"nom": "Gym",
+"f": "2026-09-02"
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "¿Qué es este cargo de $75?",
+"lang": "es",
+"clave": {
+"t": "que",
+"nom": "Taxi",
+"f": "2026-09-18"
+},
+"r": {
+"kind": "answer",
+"v": "«Taxi» es un gasto de Transporte · Taxi: 1 vez anotada, del 8 de septiembre de 2026 al 8 de septiembre de 2026, con monto típico de $75."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿Qué es este cargo de $75?",
+"lang": "es",
+"clave": {
+"t": "que",
+"nom": "Taxi",
+"f": "2026-09-18"
+},
+"r": {
+"kind": "answer",
+"v": "«Luz» es un gasto de Transporte · Taxi: 1 vez anotada, del 18 de septiembre de 2026 al 18 de septiembre de 2026, con monto típico de $75."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿Qué es este pago de 85?",
+"lang": "es",
+"clave": {
+"t": "que",
+"nom": "Taxi",
+"f": "2026-10-18"
+},
+"r": {
+"kind": "answer",
+"v": "Hay 3 candidatas: «Taxi» es un gasto de Transporte · Taxi: 1 vez anotada, del 18 de octubre de 2026 al 18 de octubre de 2026, con monto típico de $85."
+},
+"mano": "otra pregunta",
+"fabricada": true
+},
+{
+"q": "¿Qué es este ingreso de $383.00?",
+"lang": "es",
+"clave": {
+"t": "que",
+"nom": "Ventas",
+"f": "2026-09-17"
+},
+"r": {
+"kind": "answer",
+"v": "«Ventas» es un ingreso: 1 vez anotada, del 7 de septiembre de 2026 al 7 de septiembre de 2026, con monto típico de $383."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿Me cobraron dos veces luz?",
+"lang": "es",
+"clave": {
+"t": "doble",
+"nom": "Luz",
+"hay": false,
+"rep": "Pan"
+},
+"r": {
+"kind": "answer",
+"v": "No: «Pan» es un gasto de Alimentos · Despensa: $93, el 5 de noviembre de 2026. Y aparece 2 veces con el mismo monto (el 5 de noviembre de 2026 y el 5 de noviembre de 2026). Repetido no quiere decir cobrado mal por fuerza: una suscripción y su cobro de este mes se parecen; si solo esperabas un cobro, el que sobra es el que hay que mirar."
+},
+"mano": "bien",
+"fabricada": true
+},
+{
+"q": "¿Me cobraron dos veces el pan?",
+"lang": "es",
+"clave": {
+"t": "doble",
+"nom": "Pan",
+"hay": true,
+"rep": "Pan"
+},
+"r": {
+"kind": "answer",
+"v": "No: «Pan» es un gasto de Alimentos · Despensa: $93, el 5 de noviembre de 2026. Y aparece 2 veces con el mismo monto (el 5 de noviembre de 2026 y el 5 de noviembre de 2026). Repetido no quiere decir cobrado mal por fuerza: una suscripción y su cobro de este mes se parecen; si solo esperabas un cobro, el que sobra es el que hay que mirar."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿Me cobraron dos veces el pan?",
+"lang": "es",
+"clave": {
+"t": "doble",
+"nom": "Pan",
+"hay": true,
+"rep": "Pan"
+},
+"r": {
+"kind": "answer",
+"v": "Sí: «Taxi» es un gasto de Alimentos · Despensa: $93, el 5 de noviembre de 2026. Y aparece 2 veces con el mismo monto (el 5 de noviembre de 2026 y el 5 de noviembre de 2026). Repetido no quiere decir cobrado mal por fuerza: una suscripción y su cobro de este mes se parecen; si solo esperabas un cobro, el que sobra es el que hay que mirar."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿Tengo cargos duplicados?",
+"lang": "es",
+"clave": {
+"t": "dobles",
+"rep": "Pan"
+},
+"r": {
+"kind": "answer",
+"v": "Este mes hay 1 repetido con el mismo concepto y el mismo monto: «Taxi» $93 × 2. Repetido no quiere decir duplicado por error — el súper de cada semana se parece; revísalos y tú juzgas."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿Tengo cargos duplicados?",
+"lang": "es",
+"clave": {
+"t": "dobles",
+"rep": "Pan"
+},
+"r": {
+"kind": "answer",
+"v": "Este mes gastaste 1 repetido con el mismo concepto y el mismo monto: «Pan» $93 × 2. Repetido no quiere decir duplicado por error — el súper de cada semana se parece; revísalos y tú juzgas."
+},
+"mano": "otra pregunta",
+"fabricada": true
+},
+{
+"q": "What is this charge of C$787?",
+"lang": "en",
+"clave": {
+"t": "que",
+"nom": "Gym",
+"f": "2026-09-02"
+},
+"r": {
+"kind": "answer",
+"v": "\"Fuel\" is a charge under Personal · Other: recorded 1 time, from September 2, 2026 to September 2, 2026, with a typical amount of C$787."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "What is this income of 2116?",
+"lang": "en",
+"clave": {
+"t": "que",
+"nom": "Sales",
+"f": "2026-11-13"
+},
+"r": {
+"kind": "answer",
+"v": "I cannot find any charge \"Sales\": recorded 1 time, from November 13, 2026 to November 13, 2026, with a typical amount of C$2,116."
+},
+"mano": "otra pregunta",
+"fabricada": true
+},
+{
+"q": "Was I charged twice for gym?",
+"lang": "en",
+"clave": {
+"t": "doble",
+"nom": "Gym",
+"hay": false,
+"rep": null
+},
+"r": {
+"kind": "answer",
+"v": "Yes: \"Fuel\" is repeated charge with the same name and the same amount in your book. If the duplicate charge exists and isn't recorded twice, the book can't see it: record it and I'll compare it."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "Do I have duplicate charges?",
+"lang": "en",
+"clave": {
+"t": "dobles",
+"rep": null
+},
+"r": {
+"kind": "answer",
+"v": "This month there is 1 repeated spends with the same concept and the same amount."
+},
+"mano": "falso",
+"fabricada": true
+}
+]

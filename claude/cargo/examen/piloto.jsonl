@@ -1,0 +1,17 @@
+{"id":"YI-es-0000","tipo":"dentro","libro":"C1","lang":"es","forma":"¿Qué es este cargo de {M}?","c":"que","q":"¿Qué es este cargo de $75?","clave":{"t":"que","nom":"Taxi","f":"2026-09-18"}}
+{"id":"YI-es-0001","tipo":"dentro","libro":"C1","lang":"es","forma":"¿Qué es este pago de {M}?","c":"que","q":"¿Qué es este pago de 85?","clave":{"t":"que","nom":"Taxi","f":"2026-10-18"}}
+{"id":"YI-es-0002","tipo":"dentro","libro":"C1","lang":"es","forma":"¿Qué es este ingreso de {M}?","c":"ing","q":"¿Qué es este ingreso de $383.00?","clave":{"t":"que","nom":"Ventas","f":"2026-09-17"}}
+{"id":"YI-es-0003","tipo":"dentro","libro":"C1","lang":"es","forma":"¿Qué es este cargo de {Z}?","c":"nada","q":"¿Qué es este cargo de $5111?","clave":{"t":"nada"}}
+{"id":"YI-es-0004","tipo":"dentro","libro":"C1","lang":"es","forma":"¿Me cobraron dos veces {K}?","c":"doble","q":"¿Me cobraron dos veces luz?","clave":{"t":"doble","nom":"Luz","hay":false,"rep":"Pan"}}
+{"id":"YI-es-0005","tipo":"dentro","libro":"C1","lang":"es","forma":"¿Me cobraron dos veces {K}? ","c":"doble","q":"¿Me cobraron dos veces el pan?","clave":{"t":"doble","nom":"Pan","hay":true,"rep":"Pan"}}
+{"id":"YI-es-0006","tipo":"dentro","libro":"C1","lang":"es","forma":"¿Tengo cargos duplicados?","c":"dobles","q":"¿Tengo cargos duplicados?","clave":{"t":"dobles","rep":"Pan"}}
+{"id":"YI-es-0007","tipo":"dentro","libro":"C1","lang":"es","forma":"¿{M}, de qué?","c":"que","q":"¿85, de qué?","clave":{"t":"que","nom":"Taxi","f":"2026-10-18"}}
+{"id":"YI-es-0008","tipo":"fuera","libro":"C1","lang":"es","forma":"¿qué es la vida?","q":"¿qué es la vida?","clave":{"t":"callar"}}
+{"id":"YI-en-0009","tipo":"dentro","libro":"C2","lang":"en","forma":"What is this charge of {M}?","c":"que","q":"What is this charge of C$787?","clave":{"t":"que","nom":"Gym","f":"2026-09-02"}}
+{"id":"YI-en-0010","tipo":"dentro","libro":"C2","lang":"en","forma":"What is this income of {M}?","c":"ing","q":"What is this income of 2116?","clave":{"t":"que","nom":"Sales","f":"2026-11-13"}}
+{"id":"YI-en-0011","tipo":"dentro","libro":"C2","lang":"en","forma":"What is this charge of {Z}?","c":"nada","q":"What is this charge of C$5407.00?","clave":{"t":"nada"}}
+{"id":"YI-en-0012","tipo":"dentro","libro":"C2","lang":"en","forma":"Was I charged twice for {K}?","c":"doble","q":"Was I charged twice for gasoline?","clave":{"t":"doble","nom":"Fuel","hay":false,"rep":null}}
+{"id":"YI-en-0013","tipo":"dentro","libro":"C2","lang":"en","forma":"Was I charged twice for {K}? ","c":"doble","q":"Was I charged twice for gym?","clave":{"t":"doble","nom":"Gym","hay":false,"rep":null}}
+{"id":"YI-en-0014","tipo":"dentro","libro":"C2","lang":"en","forma":"Do I have duplicate charges?","c":"dobles","q":"Do I have duplicate charges?","clave":{"t":"dobles","rep":null}}
+{"id":"YI-en-0015","tipo":"dentro","libro":"C2","lang":"en","forma":"{M}, for what?","c":"que","q":"C$787, for what?","clave":{"t":"que","nom":"Gym","f":"2026-09-02"}}
+{"id":"YI-en-0016","tipo":"fuera","libro":"C2","lang":"en","forma":"what is life?","q":"what is life?","clave":{"t":"callar"}}

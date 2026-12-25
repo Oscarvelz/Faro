@@ -3,7 +3,7 @@
 Orden permanente de la casa (2026-12-25): especializar el territorio de la cabeza grande en piezas pequeñas. Se actualiza al cerrar cada pieza. Las piezas quedan **propuestas**: la casa reproduce, adjudica y aterriza. Aparcado = pregunta exacta para la casa, escrita en el LEEME de la veta.
 
 ## Dónde estoy
-Cerrada agenda. Siguen identidad y cargo, juntas.
+Abierta: **identidad y cargo** (`cargo/`), sello A puesto.
 
 ## Cerrado
 | Veta | Carpeta | Cuenta | Estado |

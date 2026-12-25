@@ -1,0 +1,184 @@
+{"id":"I-es-0000","tipo":"dentro","libro":"T1","lang":"es","forma":"¿de qué es este cobro de {M}?","c":"que","q":"¿de qué es este cobro de C$766?","clave":{"t":"que","nom":"Gasolina","f":"2026-09-17"}}
+{"id":"I-es-0001","tipo":"dentro","libro":"T2","lang":"es","forma":"¿de qué es este cobro de {M}?","c":"que","q":"¿de qué es este cobro de 139?","clave":{"t":"que","nom":"Cerveza","f":"2026-09-17"}}
+{"id":"I-es-0002","tipo":"dentro","libro":"T2","lang":"es","forma":"me aparece un cargo de {M}, ¿qué es?","c":"que","q":"me aparece un cargo de $145.00, ¿qué es?","clave":{"t":"que","nom":"Cine","f":"2026-10-14"}}
+{"id":"I-es-0003","tipo":"dentro","libro":"T3","lang":"es","forma":"me aparece un cargo de {M}, ¿qué es?","c":"que","q":"me aparece un cargo de $280, ¿qué es?","clave":{"t":"que","nom":"Muebles","f":"2026-09-12"}}
+{"id":"I-es-0004","tipo":"dentro","libro":"T3","lang":"es","forma":"¿qué fue ese pago de {M}?","c":"que","q":"¿qué fue ese pago de 162?","clave":{"t":"que","nom":"Muebles","f":"2026-10-12"}}
+{"id":"I-es-0005","tipo":"dentro","libro":"T1","lang":"es","forma":"¿qué fue ese pago de {M}?","c":"que","q":"¿qué fue ese pago de C$977.00?","clave":{"t":"que","nom":"Gasolina","f":"2026-10-13"}}
+{"id":"I-es-0006","tipo":"dentro","libro":"T1","lang":"es","forma":"no reconozco un cargo de {M}","c":"que","q":"no reconozco un cargo de C$1034","clave":{"t":"que","nom":"Luz","f":"2026-11-08"}}
+{"id":"I-es-0007","tipo":"dentro","libro":"T2","lang":"es","forma":"no reconozco un cargo de {M}","c":"que","q":"no reconozco un cargo de 148","clave":{"t":"que","nom":"Cerveza","f":"2026-10-12"}}
+{"id":"I-es-0008","tipo":"dentro","libro":"T2","lang":"es","forma":"¿a qué corresponde el gasto de {M}?","c":"que","q":"¿a qué corresponde el gasto de $154.00?","clave":{"t":"que","nom":"Cine","f":"2026-11-07"}}
+{"id":"I-es-0009","tipo":"dentro","libro":"T3","lang":"es","forma":"¿a qué corresponde el gasto de {M}?","c":"que","q":"¿a qué corresponde el gasto de $280?","clave":{"t":"que","nom":"Muebles","f":"2026-09-12"}}
+{"id":"I-es-0010","tipo":"dentro","libro":"T3","lang":"es","forma":"¿de dónde salió este cobro de {M}?","c":"que","q":"¿de dónde salió este cobro de 162?","clave":{"t":"que","nom":"Muebles","f":"2026-10-12"}}
+{"id":"I-es-0011","tipo":"dentro","libro":"T1","lang":"es","forma":"¿de dónde salió este cobro de {M}?","c":"que","q":"¿de dónde salió este cobro de C$534.00?","clave":{"t":"que","nom":"Medicinas","f":"2026-11-14"}}
+{"id":"I-es-0012","tipo":"dentro","libro":"T1","lang":"es","forma":"¿en qué se fueron esos {M}?","c":"que","q":"¿en qué se fueron esos C$150?","clave":{"t":"que","nom":"Taxi","f":"2026-09-18"}}
+{"id":"I-es-0013","tipo":"dentro","libro":"T2","lang":"es","forma":"¿en qué se fueron esos {M}?","c":"que","q":"¿en qué se fueron esos 158?","clave":{"t":"que","nom":"Cerveza","f":"2026-11-12"}}
+{"id":"I-es-0014","tipo":"dentro","libro":"T2","lang":"es","forma":"¿qué compré por {M}?","c":"que","q":"¿qué compré por $134.00?","clave":{"t":"que","nom":"Cine","f":"2026-09-07"}}
+{"id":"I-es-0015","tipo":"dentro","libro":"T3","lang":"es","forma":"¿qué compré por {M}?","c":"que","q":"¿qué compré por $280?","clave":{"t":"que","nom":"Muebles","f":"2026-09-12"}}
+{"id":"I-es-0016","tipo":"dentro","libro":"T3","lang":"es","forma":"hay un movimiento de {M} que no recuerdo","c":"que","q":"hay un movimiento de 162 que no recuerdo","clave":{"t":"que","nom":"Muebles","f":"2026-10-12"}}
+{"id":"I-es-0017","tipo":"dentro","libro":"T1","lang":"es","forma":"hay un movimiento de {M} que no recuerdo","c":"que","q":"hay un movimiento de C$134.00 que no recuerdo","clave":{"t":"que","nom":"Taxi","f":"2026-10-11"}}
+{"id":"I-es-0018","tipo":"dentro","libro":"T1","lang":"es","forma":"¿qué es lo de {M}?","c":"que","q":"¿qué es lo de C$933?","clave":{"t":"que","nom":"Gasolina","f":"2026-11-17"}}
+{"id":"I-es-0019","tipo":"dentro","libro":"T2","lang":"es","forma":"¿qué es lo de {M}?","c":"que","q":"¿qué es lo de 137?","clave":{"t":"que","nom":"Lavandería","f":"2026-09-25"}}
+{"id":"I-es-0020","tipo":"dentro","libro":"T2","lang":"es","forma":"¿este {M} qué es?","c":"que","q":"¿este $143.00 qué es?","clave":{"t":"que","nom":"Pan","f":"2026-10-18"}}
+{"id":"I-es-0021","tipo":"dentro","libro":"T3","lang":"es","forma":"¿este {M} qué es?","c":"que","q":"¿este $280 qué es?","clave":{"t":"que","nom":"Muebles","f":"2026-09-12"}}
+{"id":"I-es-0022","tipo":"dentro","libro":"T3","lang":"es","forma":"¿de qué es la entrada de {M}?","c":"ing","q":"¿de qué es la entrada de 186?","clave":{"t":"que","nom":"Ventas","f":"2026-09-06"}}
+{"id":"I-es-0023","tipo":"dentro","libro":"T1","lang":"es","forma":"¿de qué es la entrada de {M}?","c":"ing","q":"¿de qué es la entrada de C$1593.00?","clave":{"t":"que","nom":"Repostería","f":"2026-10-17"}}
+{"id":"I-es-0024","tipo":"dentro","libro":"T1","lang":"es","forma":"me entraron {M}, ¿de dónde vienen?","c":"ing","q":"me entraron C$3846, ¿de dónde vienen?","clave":{"t":"que","nom":"Ventas","f":"2026-09-13"}}
+{"id":"I-es-0025","tipo":"dentro","libro":"T2","lang":"es","forma":"me entraron {M}, ¿de dónde vienen?","c":"ing","q":"me entraron 1424, ¿de dónde vienen?","clave":{"t":"que","nom":"Sueldo","f":"2026-11-01"}}
+{"id":"I-es-0026","tipo":"dentro","libro":"T2","lang":"es","forma":"¿qué es este cobro de {Z}?","c":"nada","q":"¿qué es este cobro de $5962.00?","clave":{"t":"nada"}}
+{"id":"I-es-0027","tipo":"dentro","libro":"T3","lang":"es","forma":"¿qué es este cobro de {Z}?","c":"nada","q":"¿qué es este cobro de $5999?","clave":{"t":"nada"}}
+{"id":"I-es-0028","tipo":"dentro","libro":"T3","lang":"es","forma":"me cobraron {Z} y no sé de qué","c":"nada","q":"me cobraron 6036 y no sé de qué","clave":{"t":"nada"}}
+{"id":"I-es-0029","tipo":"dentro","libro":"T1","lang":"es","forma":"me cobraron {Z} y no sé de qué","c":"nada","q":"me cobraron C$6073.00 y no sé de qué","clave":{"t":"nada"}}
+{"id":"I-es-0030","tipo":"dentro","libro":"T1","lang":"es","forma":"¿me cobraron {K} dos veces?","c":"doble","q":"¿me cobraron taxis dos veces?","clave":{"t":"doble","nom":"Taxi","hay":true,"rep":"Taxi"}}
+{"id":"I-es-0031","tipo":"dentro","libro":"T2","lang":"es","forma":"¿me cobraron {K} dos veces?","c":"doble","q":"¿me cobraron el cine dos veces?","clave":{"t":"doble","nom":"Cine","hay":true,"rep":"Cine"}}
+{"id":"I-es-0032","tipo":"dentro","libro":"T2","lang":"es","forma":"¿pagué doble {K}?","c":"doble","q":"¿pagué doble cine?","clave":{"t":"doble","nom":"Cine","hay":true,"rep":"Cine"}}
+{"id":"I-es-0033","tipo":"dentro","libro":"T3","lang":"es","forma":"¿pagué doble {K}?","c":"doble","q":"¿pagué doble la luz?","clave":{"t":"doble","nom":"Luz","hay":false,"rep":null}}
+{"id":"I-es-0034","tipo":"dentro","libro":"T3","lang":"es","forma":"¿está repetido el cobro de {K}?","c":"doble","q":"¿está repetido el cobro de muebles?","clave":{"t":"doble","nom":"Muebles","hay":false,"rep":null}}
+{"id":"I-es-0035","tipo":"dentro","libro":"T1","lang":"es","forma":"¿está repetido el cobro de {K}?","c":"doble","q":"¿está repetido el cobro de taxi?","clave":{"t":"doble","nom":"Taxi","hay":true,"rep":"Taxi"}}
+{"id":"I-es-0036","tipo":"dentro","libro":"T1","lang":"es","forma":"creo que {K} me salió doble","c":"doble","q":"creo que luz me salió doble","clave":{"t":"doble","nom":"Luz","hay":false,"rep":"Taxi"}}
+{"id":"I-es-0037","tipo":"dentro","libro":"T2","lang":"es","forma":"creo que {K} me salió doble","c":"doble","q":"creo que el cine me salió doble","clave":{"t":"doble","nom":"Cine","hay":true,"rep":"Cine"}}
+{"id":"I-es-0038","tipo":"dentro","libro":"T2","lang":"es","forma":"¿hay dos cargos iguales de {K}?","c":"doble","q":"¿hay dos cargos iguales de lavandería?","clave":{"t":"doble","nom":"Lavandería","hay":false,"rep":"Cine"}}
+{"id":"I-es-0039","tipo":"dentro","libro":"T3","lang":"es","forma":"¿hay dos cargos iguales de {K}?","c":"doble","q":"¿hay dos cargos iguales de taxi?","clave":{"t":"doble","nom":"Taxi","hay":false,"rep":null}}
+{"id":"I-es-0040","tipo":"dentro","libro":"T3","lang":"es","forma":"¿hay cargos repetidos este mes?","c":"dobles","q":"¿hay cargos repetidos este mes?","clave":{"t":"dobles","rep":null}}
+{"id":"I-es-0041","tipo":"dentro","libro":"T1","lang":"es","forma":"¿hay cargos repetidos este mes?","c":"dobles","q":"¿hay cargos repetidos este mes?","clave":{"t":"dobles","rep":"Taxi"}}
+{"id":"I-es-0042","tipo":"dentro","libro":"T1","lang":"es","forma":"¿me cobraron algo dos veces?","c":"dobles","q":"¿me cobraron algo dos veces?","clave":{"t":"dobles","rep":"Taxi"}}
+{"id":"I-es-0043","tipo":"dentro","libro":"T2","lang":"es","forma":"¿me cobraron algo dos veces?","c":"dobles","q":"¿me cobraron algo dos veces?","clave":{"t":"dobles","rep":"Cine"}}
+{"id":"I-es-0044","tipo":"dentro","libro":"T2","lang":"es","forma":"revisa si tengo cobros dobles","c":"dobles","q":"revisa si tengo cobros dobles","clave":{"t":"dobles","rep":"Cine"}}
+{"id":"I-es-0045","tipo":"dentro","libro":"T3","lang":"es","forma":"revisa si tengo cobros dobles","c":"dobles","q":"revisa si tengo cobros dobles","clave":{"t":"dobles","rep":null}}
+{"id":"I-es-0046","tipo":"dentro","libro":"T3","lang":"es","forma":"¿algún pago se me duplicó?","c":"dobles","q":"¿algún pago se me duplicó?","clave":{"t":"dobles","rep":null}}
+{"id":"I-es-0047","tipo":"dentro","libro":"T1","lang":"es","forma":"¿algún pago se me duplicó?","c":"dobles","q":"¿algún pago se me duplicó?","clave":{"t":"dobles","rep":"Taxi"}}
+{"id":"I-es-0048","tipo":"fuera","libro":"T1","lang":"es","forma":"anota un cargo de {M} en {K}","q":"anota un cargo de C$75 en luz","clave":{"t":"callar"}}
+{"id":"I-es-0049","tipo":"fuera","libro":"T2","lang":"es","forma":"anota un cargo de {M} en {K}","q":"anota un cargo de 153 en cervezas","clave":{"t":"callar"}}
+{"id":"I-es-0050","tipo":"fuera","libro":"T2","lang":"es","forma":"borra el cargo de {M}","q":"borra el cargo de $130.00","clave":{"t":"callar"}}
+{"id":"I-es-0051","tipo":"fuera","libro":"T3","lang":"es","forma":"borra el cargo de {M}","q":"borra el cargo de $280","clave":{"t":"callar"}}
+{"id":"I-es-0052","tipo":"fuera","libro":"T3","lang":"es","forma":"me cobraron {M} de {K}","q":"me cobraron 162 de gimnasio","clave":{"t":"callar"}}
+{"id":"I-es-0053","tipo":"fuera","libro":"T1","lang":"es","forma":"me cobraron {M} de {K}","q":"me cobraron C$106.00 de la gasolina","clave":{"t":"callar"}}
+{"id":"I-es-0054","tipo":"fuera","libro":"T1","lang":"es","forma":"¿puedo pagar {M}?","q":"¿puedo pagar C$766?","clave":{"t":"callar"}}
+{"id":"I-es-0055","tipo":"fuera","libro":"T2","lang":"es","forma":"¿puedo pagar {M}?","q":"¿puedo pagar 133?","clave":{"t":"callar"}}
+{"id":"I-es-0056","tipo":"fuera","libro":"T2","lang":"es","forma":"¿cuánto gasté en {K} este mes?","q":"¿cuánto gasté en pan este mes?","clave":{"t":"callar"}}
+{"id":"I-es-0057","tipo":"fuera","libro":"T3","lang":"es","forma":"¿cuánto gasté en {K} este mes?","q":"¿cuánto gasté en la luz este mes?","clave":{"t":"callar"}}
+{"id":"I-es-0058","tipo":"fuera","libro":"T3","lang":"es","forma":"¿cuánto me cobran de {K} al mes?","q":"¿cuánto me cobran de muebles al mes?","clave":{"t":"callar"}}
+{"id":"I-es-0059","tipo":"fuera","libro":"T1","lang":"es","forma":"¿cuánto me cobran de {K} al mes?","q":"¿cuánto me cobran de las medicinas al mes?","clave":{"t":"callar"}}
+{"id":"I-es-0060","tipo":"fuera","libro":"T1","lang":"es","forma":"¿cuál fue mi cargo más grande?","q":"¿cuál fue mi cargo más grande?","clave":{"t":"callar"}}
+{"id":"I-es-0061","tipo":"fuera","libro":"T2","lang":"es","forma":"¿cuál fue mi cargo más grande?","q":"¿cuál fue mi cargo más grande?","clave":{"t":"callar"}}
+{"id":"I-es-0062","tipo":"fuera","libro":"T2","lang":"es","forma":"cambia el cobro de {M} a 20","q":"cambia el cobro de $149.00 a 20","clave":{"t":"callar"}}
+{"id":"I-es-0063","tipo":"fuera","libro":"T3","lang":"es","forma":"cambia el cobro de {M} a 20","q":"cambia el cobro de $280 a 20","clave":{"t":"callar"}}
+{"id":"I-es-0064","tipo":"fuera","libro":"T3","lang":"es","forma":"¿cómo reclamo un cargo de {M}?","q":"¿cómo reclamo un cargo de 162?","clave":{"t":"callar"}}
+{"id":"I-es-0065","tipo":"fuera","libro":"T1","lang":"es","forma":"¿cómo reclamo un cargo de {M}?","q":"¿cómo reclamo un cargo de C$534.00?","clave":{"t":"callar"}}
+{"id":"I-es-0066","tipo":"fuera","libro":"T1","lang":"es","forma":"¿cuánto es {M} más 30?","q":"¿cuánto es C$150 más 30?","clave":{"t":"callar"}}
+{"id":"I-es-0067","tipo":"fuera","libro":"T2","lang":"es","forma":"¿cuánto es {M} más 30?","q":"¿cuánto es 151 más 30?","clave":{"t":"callar"}}
+{"id":"I-es-0068","tipo":"fuera","libro":"T2","lang":"es","forma":"¿quién me debe {M}?","q":"¿quién me debe $159.00?","clave":{"t":"callar"}}
+{"id":"I-es-0069","tipo":"fuera","libro":"T3","lang":"es","forma":"¿quién me debe {M}?","q":"¿quién me debe $280?","clave":{"t":"callar"}}
+{"id":"I-es-0070","tipo":"fuera","libro":"T3","lang":"es","forma":"le presté {M} a Leo","q":"le presté 162 a Leo","clave":{"t":"callar"}}
+{"id":"I-es-0071","tipo":"fuera","libro":"T1","lang":"es","forma":"le presté {M} a Leo","q":"le presté C$134.00 a Leo","clave":{"t":"callar"}}
+{"id":"I-es-0072","tipo":"fuera","libro":"T1","lang":"es","forma":"¿cuándo pagué {K}?","q":"¿cuándo pagué luz?","clave":{"t":"callar"}}
+{"id":"I-es-0073","tipo":"fuera","libro":"T2","lang":"es","forma":"¿cuándo pagué {K}?","q":"¿cuándo pagué la lavandería?","clave":{"t":"callar"}}
+{"id":"I-es-0074","tipo":"fuera","libro":"T2","lang":"es","forma":"¿qué compré ayer?","q":"¿qué compré ayer?","clave":{"t":"callar"}}
+{"id":"I-es-0075","tipo":"fuera","libro":"T3","lang":"es","forma":"¿qué compré ayer?","q":"¿qué compré ayer?","clave":{"t":"callar"}}
+{"id":"I-es-0076","tipo":"fuera","libro":"T3","lang":"es","forma":"si pago el doble de {K}, ¿cuánto es?","q":"si pago el doble de gimnasio, ¿cuánto es?","clave":{"t":"callar"}}
+{"id":"I-es-0077","tipo":"fuera","libro":"T1","lang":"es","forma":"si pago el doble de {K}, ¿cuánto es?","q":"si pago el doble de la gasolina, ¿cuánto es?","clave":{"t":"callar"}}
+{"id":"I-es-0078","tipo":"fuera","libro":"T1","lang":"es","forma":"¿cuántas veces pagué {K}?","q":"¿cuántas veces pagué taxis?","clave":{"t":"callar"}}
+{"id":"I-es-0079","tipo":"fuera","libro":"T2","lang":"es","forma":"¿cuántas veces pagué {K}?","q":"¿cuántas veces pagué cervezas?","clave":{"t":"callar"}}
+{"id":"I-es-0080","tipo":"fuera","libro":"T2","lang":"es","forma":"gasté {M} dos veces en {K}","q":"gasté $147.00 dos veces en colegio","clave":{"t":"callar"}}
+{"id":"I-es-0081","tipo":"fuera","libro":"T3","lang":"es","forma":"gasté {M} dos veces en {K}","q":"gasté $280 dos veces en la luz","clave":{"t":"callar"}}
+{"id":"I-es-0082","tipo":"fuera","libro":"T3","lang":"es","forma":"¿qué es un cargo fijo?","q":"¿qué es un cargo fijo?","clave":{"t":"callar"}}
+{"id":"I-es-0083","tipo":"fuera","libro":"T1","lang":"es","forma":"¿qué es un cargo fijo?","q":"¿qué es un cargo fijo?","clave":{"t":"callar"}}
+{"id":"I-es-0084","tipo":"fuera","libro":"T1","lang":"es","forma":"¿qué es la tasa de ahorro?","q":"¿qué es la tasa de ahorro?","clave":{"t":"callar"}}
+{"id":"I-es-0085","tipo":"fuera","libro":"T2","lang":"es","forma":"¿qué es la tasa de ahorro?","q":"¿qué es la tasa de ahorro?","clave":{"t":"callar"}}
+{"id":"I-es-0086","tipo":"fuera","libro":"T2","lang":"es","forma":"¿cuánto sería {M} en dólares?","q":"¿cuánto sería $156.00 en dólares?","clave":{"t":"callar"}}
+{"id":"I-es-0087","tipo":"fuera","libro":"T3","lang":"es","forma":"¿cuánto sería {M} en dólares?","q":"¿cuánto sería $280 en dólares?","clave":{"t":"callar"}}
+{"id":"I-es-0088","tipo":"fuera","libro":"T3","lang":"es","forma":"¿por qué subió {K}?","q":"¿por qué subió gimnasio?","clave":{"t":"callar"}}
+{"id":"I-es-0089","tipo":"fuera","libro":"T1","lang":"es","forma":"¿por qué subió {K}?","q":"¿por qué subió la gasolina?","clave":{"t":"callar"}}
+{"id":"I-es-0090","tipo":"fuera","libro":"T1","lang":"es","forma":"¿me pagaron dos veces?","q":"¿me pagaron dos veces?","clave":{"t":"callar"}}
+{"id":"I-es-0091","tipo":"fuera","libro":"T2","lang":"es","forma":"¿me pagaron dos veces?","q":"¿me pagaron dos veces?","clave":{"t":"callar"}}
+{"id":"I-en-0092","tipo":"dentro","libro":"T4","lang":"en","forma":"what's this {M} charge for?","c":"que","q":"what's this $98.00 charge for?","clave":{"t":"que","nom":"Fuel","f":"2026-11-18"}}
+{"id":"I-en-0093","tipo":"dentro","libro":"T5","lang":"en","forma":"what's this {M} charge for?","c":"que","q":"what's this C$87 charge for?","clave":{"t":"que","nom":"Taxi","f":"2026-09-18"}}
+{"id":"I-en-0094","tipo":"dentro","libro":"T5","lang":"en","forma":"I see a {M} charge, what is it?","c":"que","q":"I see a 164 charge, what is it?","clave":{"t":"que","nom":"Taxi","f":"2026-10-05"}}
+{"id":"I-en-0095","tipo":"dentro","libro":"T6","lang":"en","forma":"I see a {M} charge, what is it?","c":"que","q":"I see a $134.00 charge, what is it?","clave":{"t":"que","nom":"Laundry","f":"2026-09-05"}}
+{"id":"I-en-0096","tipo":"dentro","libro":"T6","lang":"en","forma":"what was that {M} payment?","c":"que","q":"what was that $141 payment?","clave":{"t":"que","nom":"Bread","f":"2026-10-18"}}
+{"id":"I-en-0097","tipo":"dentro","libro":"T4","lang":"en","forma":"what was that {M} payment?","c":"que","q":"what was that 92 payment?","clave":{"t":"que","nom":"Fuel","f":"2026-10-18"}}
+{"id":"I-en-0098","tipo":"dentro","libro":"T4","lang":"en","forma":"I don't recognize a {M} charge","c":"que","q":"I don't recognize a $98.00 charge","clave":{"t":"que","nom":"Fuel","f":"2026-11-18"}}
+{"id":"I-en-0099","tipo":"dentro","libro":"T5","lang":"en","forma":"I don't recognize a {M} charge","c":"que","q":"I don't recognize a C$250 charge","clave":{"t":"que","nom":"Beer","f":"2026-11-17"}}
+{"id":"I-en-0100","tipo":"dentro","libro":"T5","lang":"en","forma":"what does the {M} expense correspond to?","c":"que","q":"what does the 155 expense correspond to?","clave":{"t":"que","nom":"Beer","f":"2026-09-07"}}
+{"id":"I-en-0101","tipo":"dentro","libro":"T6","lang":"en","forma":"what does the {M} expense correspond to?","c":"que","q":"what does the $146.00 expense correspond to?","clave":{"t":"que","nom":"Gym","f":"2026-11-02"}}
+{"id":"I-en-0102","tipo":"dentro","libro":"T6","lang":"en","forma":"where did this {M} charge come from?","c":"que","q":"where did this $153 charge come from?","clave":{"t":"que","nom":"Movies","f":"2026-11-17"}}
+{"id":"I-en-0103","tipo":"dentro","libro":"T4","lang":"en","forma":"where did this {M} charge come from?","c":"que","q":"where did this 92 charge come from?","clave":{"t":"que","nom":"Fuel","f":"2026-10-18"}}
+{"id":"I-en-0104","tipo":"dentro","libro":"T4","lang":"en","forma":"what did that {M} go to?","c":"que","q":"what did that $98.00 go to?","clave":{"t":"que","nom":"Fuel","f":"2026-11-18"}}
+{"id":"I-en-0105","tipo":"dentro","libro":"T5","lang":"en","forma":"what did that {M} go to?","c":"que","q":"what did that C$2008 go to?","clave":{"t":"que","nom":"School","f":"2026-10-03"}}
+{"id":"I-en-0106","tipo":"dentro","libro":"T5","lang":"en","forma":"what did I buy for {M}?","c":"que","q":"what did I buy for 169?","clave":{"t":"que","nom":"Soap","f":"2026-10-10"}}
+{"id":"I-en-0107","tipo":"dentro","libro":"T6","lang":"en","forma":"what did I buy for {M}?","c":"que","q":"what did I buy for $128.00?","clave":{"t":"que","nom":"Bread","f":"2026-09-03"}}
+{"id":"I-en-0108","tipo":"dentro","libro":"T6","lang":"en","forma":"there's a {M} transaction I don't remember","c":"que","q":"there's a $135 transaction I don't remember","clave":{"t":"que","nom":"Laundry","f":"2026-09-19"}}
+{"id":"I-en-0109","tipo":"dentro","libro":"T4","lang":"en","forma":"there's a {M} transaction I don't remember","c":"que","q":"there's a 92 transaction I don't remember","clave":{"t":"que","nom":"Fuel","f":"2026-10-18"}}
+{"id":"I-en-0110","tipo":"dentro","libro":"T4","lang":"en","forma":"what's the {M} thing?","c":"que","q":"what's the $98.00 thing?","clave":{"t":"que","nom":"Fuel","f":"2026-11-18"}}
+{"id":"I-en-0111","tipo":"dentro","libro":"T5","lang":"en","forma":"what's the {M} thing?","c":"que","q":"what's the C$98 thing?","clave":{"t":"que","nom":"Taxi","f":"2026-11-18"}}
+{"id":"I-en-0112","tipo":"dentro","libro":"T5","lang":"en","forma":"this {M}, what is it?","c":"que","q":"this 159, what is it?","clave":{"t":"que","nom":"Taxi","f":"2026-09-05"}}
+{"id":"I-en-0113","tipo":"dentro","libro":"T6","lang":"en","forma":"this {M}, what is it?","c":"que","q":"this $140.00, what is it?","clave":{"t":"que","nom":"Bread","f":"2026-10-16"}}
+{"id":"I-en-0114","tipo":"dentro","libro":"T6","lang":"en","forma":"what's the {M} deposit from?","c":"ing","q":"what's the $375 deposit from?","clave":{"t":"que","nom":"Consulting","f":"2026-09-23"}}
+{"id":"I-en-0115","tipo":"dentro","libro":"T4","lang":"en","forma":"what's the {M} deposit from?","c":"ing","q":"what's the 1343 deposit from?","clave":{"t":"que","nom":"Paycheck","f":"2026-11-01"}}
+{"id":"I-en-0116","tipo":"dentro","libro":"T4","lang":"en","forma":"I got {M}, where did it come from?","c":"ing","q":"I got $154.00, where did it come from?","clave":{"t":"que","nom":"Baking","f":"2026-09-17"}}
+{"id":"I-en-0117","tipo":"dentro","libro":"T5","lang":"en","forma":"I got {M}, where did it come from?","c":"ing","q":"I got C$4953, where did it come from?","clave":{"t":"que","nom":"Sales","f":"2026-11-04"}}
+{"id":"I-en-0118","tipo":"dentro","libro":"T5","lang":"en","forma":"what's this {Z} charge?","c":"nada","q":"what's this 9366 charge?","clave":{"t":"nada"}}
+{"id":"I-en-0119","tipo":"dentro","libro":"T6","lang":"en","forma":"what's this {Z} charge?","c":"nada","q":"what's this $9403.00 charge?","clave":{"t":"nada"}}
+{"id":"I-en-0120","tipo":"dentro","libro":"T6","lang":"en","forma":"I was charged {Z} and I don't know what for","c":"nada","q":"I was charged $9440 and I don't know what for","clave":{"t":"nada"}}
+{"id":"I-en-0121","tipo":"dentro","libro":"T4","lang":"en","forma":"I was charged {Z} and I don't know what for","c":"nada","q":"I was charged 9477 and I don't know what for","clave":{"t":"nada"}}
+{"id":"I-en-0122","tipo":"dentro","libro":"T4","lang":"en","forma":"did they charge me for {K} twice?","c":"doble","q":"did they charge me for medicine twice?","clave":{"t":"doble","nom":"Medicine","hay":true,"rep":"Medicine"}}
+{"id":"I-en-0123","tipo":"dentro","libro":"T5","lang":"en","forma":"did they charge me for {K} twice?","c":"doble","q":"did they charge me for beer twice?","clave":{"t":"doble","nom":"Beer","hay":true,"rep":"Beer"}}
+{"id":"I-en-0124","tipo":"dentro","libro":"T5","lang":"en","forma":"did I pay double for {K}?","c":"doble","q":"did I pay double for school?","clave":{"t":"doble","nom":"School","hay":false,"rep":"Beer"}}
+{"id":"I-en-0125","tipo":"dentro","libro":"T6","lang":"en","forma":"did I pay double for {K}?","c":"doble","q":"did I pay double for bread?","clave":{"t":"doble","nom":"Bread","hay":false,"rep":null}}
+{"id":"I-en-0126","tipo":"dentro","libro":"T6","lang":"en","forma":"is the {K} charge repeated?","c":"doble","q":"is the movies charge repeated?","clave":{"t":"doble","nom":"Movies","hay":false,"rep":null}}
+{"id":"I-en-0127","tipo":"dentro","libro":"T4","lang":"en","forma":"is the {K} charge repeated?","c":"doble","q":"is the meds charge repeated?","clave":{"t":"doble","nom":"Medicine","hay":true,"rep":"Medicine"}}
+{"id":"I-en-0128","tipo":"dentro","libro":"T4","lang":"en","forma":"I think {K} got billed double","c":"doble","q":"I think electricity got billed double","clave":{"t":"doble","nom":"Electricity","hay":false,"rep":"Medicine"}}
+{"id":"I-en-0129","tipo":"dentro","libro":"T5","lang":"en","forma":"I think {K} got billed double","c":"doble","q":"I think beer got billed double","clave":{"t":"doble","nom":"Beer","hay":true,"rep":"Beer"}}
+{"id":"I-en-0130","tipo":"dentro","libro":"T5","lang":"en","forma":"are there two identical {K} charges?","c":"doble","q":"are there two identical taxis charges?","clave":{"t":"doble","nom":"Taxi","hay":false,"rep":"Beer"}}
+{"id":"I-en-0131","tipo":"dentro","libro":"T6","lang":"en","forma":"are there two identical {K} charges?","c":"doble","q":"are there two identical laundry charges?","clave":{"t":"doble","nom":"Laundry","hay":false,"rep":null}}
+{"id":"I-en-0132","tipo":"dentro","libro":"T6","lang":"en","forma":"are there repeated charges this month?","c":"dobles","q":"are there repeated charges this month?","clave":{"t":"dobles","rep":null}}
+{"id":"I-en-0133","tipo":"dentro","libro":"T4","lang":"en","forma":"are there repeated charges this month?","c":"dobles","q":"are there repeated charges this month?","clave":{"t":"dobles","rep":"Medicine"}}
+{"id":"I-en-0134","tipo":"dentro","libro":"T4","lang":"en","forma":"was I charged twice for anything?","c":"dobles","q":"was I charged twice for anything?","clave":{"t":"dobles","rep":"Medicine"}}
+{"id":"I-en-0135","tipo":"dentro","libro":"T5","lang":"en","forma":"was I charged twice for anything?","c":"dobles","q":"was I charged twice for anything?","clave":{"t":"dobles","rep":"Beer"}}
+{"id":"I-en-0136","tipo":"dentro","libro":"T5","lang":"en","forma":"check if I have double charges","c":"dobles","q":"check if I have double charges","clave":{"t":"dobles","rep":"Beer"}}
+{"id":"I-en-0137","tipo":"dentro","libro":"T6","lang":"en","forma":"check if I have double charges","c":"dobles","q":"check if I have double charges","clave":{"t":"dobles","rep":null}}
+{"id":"I-en-0138","tipo":"dentro","libro":"T6","lang":"en","forma":"did any payment go through twice?","c":"dobles","q":"did any payment go through twice?","clave":{"t":"dobles","rep":null}}
+{"id":"I-en-0139","tipo":"dentro","libro":"T4","lang":"en","forma":"did any payment go through twice?","c":"dobles","q":"did any payment go through twice?","clave":{"t":"dobles","rep":"Medicine"}}
+{"id":"I-en-0140","tipo":"fuera","libro":"T4","lang":"en","forma":"add a {M} charge under {K}","q":"add a $98.00 charge under electricity","clave":{"t":"callar"}}
+{"id":"I-en-0141","tipo":"fuera","libro":"T5","lang":"en","forma":"add a {M} charge under {K}","q":"add a C$3587 charge under beer","clave":{"t":"callar"}}
+{"id":"I-en-0142","tipo":"fuera","libro":"T5","lang":"en","forma":"delete the {M} charge","q":"delete the 192 charge","clave":{"t":"callar"}}
+{"id":"I-en-0143","tipo":"fuera","libro":"T6","lang":"en","forma":"delete the {M} charge","q":"delete the $140.00 charge","clave":{"t":"callar"}}
+{"id":"I-en-0144","tipo":"fuera","libro":"T6","lang":"en","forma":"they charged me {M} for {K}","q":"they charged me $147 for the gym","clave":{"t":"callar"}}
+{"id":"I-en-0145","tipo":"fuera","libro":"T4","lang":"en","forma":"they charged me {M} for {K}","q":"they charged me 92 for fuel","clave":{"t":"callar"}}
+{"id":"I-en-0146","tipo":"fuera","libro":"T4","lang":"en","forma":"can I pay {M}?","q":"can I pay $98.00?","clave":{"t":"callar"}}
+{"id":"I-en-0147","tipo":"fuera","libro":"T5","lang":"en","forma":"can I pay {M}?","q":"can I pay C$87?","clave":{"t":"callar"}}
+{"id":"I-en-0148","tipo":"fuera","libro":"T5","lang":"en","forma":"how much did I spend on {K} this month?","q":"how much did I spend on school this month?","clave":{"t":"callar"}}
+{"id":"I-en-0149","tipo":"fuera","libro":"T6","lang":"en","forma":"how much did I spend on {K} this month?","q":"how much did I spend on bread this month?","clave":{"t":"callar"}}
+{"id":"I-en-0150","tipo":"fuera","libro":"T6","lang":"en","forma":"how much am I charged for {K} a month?","q":"how much am I charged for movies a month?","clave":{"t":"callar"}}
+{"id":"I-en-0151","tipo":"fuera","libro":"T4","lang":"en","forma":"how much am I charged for {K} a month?","q":"how much am I charged for furniture a month?","clave":{"t":"callar"}}
+{"id":"I-en-0152","tipo":"fuera","libro":"T4","lang":"en","forma":"what was my biggest charge?","q":"what was my biggest charge?","clave":{"t":"callar"}}
+{"id":"I-en-0153","tipo":"fuera","libro":"T5","lang":"en","forma":"what was my biggest charge?","q":"what was my biggest charge?","clave":{"t":"callar"}}
+{"id":"I-en-0154","tipo":"fuera","libro":"T5","lang":"en","forma":"change the {M} charge to 20","q":"change the 155 charge to 20","clave":{"t":"callar"}}
+{"id":"I-en-0155","tipo":"fuera","libro":"T6","lang":"en","forma":"change the {M} charge to 20","q":"change the $134.00 charge to 20","clave":{"t":"callar"}}
+{"id":"I-en-0156","tipo":"fuera","libro":"T6","lang":"en","forma":"how do I dispute a {M} charge?","q":"how do I dispute a $141 charge?","clave":{"t":"callar"}}
+{"id":"I-en-0157","tipo":"fuera","libro":"T4","lang":"en","forma":"how do I dispute a {M} charge?","q":"how do I dispute a 92 charge?","clave":{"t":"callar"}}
+{"id":"I-en-0158","tipo":"fuera","libro":"T4","lang":"en","forma":"how much is {M} plus 30?","q":"how much is $98.00 plus 30?","clave":{"t":"callar"}}
+{"id":"I-en-0159","tipo":"fuera","libro":"T5","lang":"en","forma":"how much is {M} plus 30?","q":"how much is C$2008 plus 30?","clave":{"t":"callar"}}
+{"id":"I-en-0160","tipo":"fuera","libro":"T5","lang":"en","forma":"who owes me {M}?","q":"who owes me 169?","clave":{"t":"callar"}}
+{"id":"I-en-0161","tipo":"fuera","libro":"T6","lang":"en","forma":"who owes me {M}?","q":"who owes me $146.00?","clave":{"t":"callar"}}
+{"id":"I-en-0162","tipo":"fuera","libro":"T6","lang":"en","forma":"I lent {M} to Leo","q":"I lent $153 to Leo","clave":{"t":"callar"}}
+{"id":"I-en-0163","tipo":"fuera","libro":"T4","lang":"en","forma":"I lent {M} to Leo","q":"I lent 92 to Leo","clave":{"t":"callar"}}
+{"id":"I-en-0164","tipo":"fuera","libro":"T4","lang":"en","forma":"when did I pay for {K}?","q":"when did I pay for electricity?","clave":{"t":"callar"}}
+{"id":"I-en-0165","tipo":"fuera","libro":"T5","lang":"en","forma":"when did I pay for {K}?","q":"when did I pay for beer?","clave":{"t":"callar"}}
+{"id":"I-en-0166","tipo":"fuera","libro":"T5","lang":"en","forma":"what did I buy yesterday?","q":"what did I buy yesterday?","clave":{"t":"callar"}}
+{"id":"I-en-0167","tipo":"fuera","libro":"T6","lang":"en","forma":"what did I buy yesterday?","q":"what did I buy yesterday?","clave":{"t":"callar"}}
+{"id":"I-en-0168","tipo":"fuera","libro":"T6","lang":"en","forma":"if I pay double for {K}, how much is it?","q":"if I pay double for the gym, how much is it?","clave":{"t":"callar"}}
+{"id":"I-en-0169","tipo":"fuera","libro":"T4","lang":"en","forma":"if I pay double for {K}, how much is it?","q":"if I pay double for fuel, how much is it?","clave":{"t":"callar"}}
+{"id":"I-en-0170","tipo":"fuera","libro":"T4","lang":"en","forma":"how many times did I pay for {K}?","q":"how many times did I pay for medicine?","clave":{"t":"callar"}}
+{"id":"I-en-0171","tipo":"fuera","libro":"T5","lang":"en","forma":"how many times did I pay for {K}?","q":"how many times did I pay for soap?","clave":{"t":"callar"}}
+{"id":"I-en-0172","tipo":"fuera","libro":"T5","lang":"en","forma":"I spent {M} twice on {K}","q":"I spent 165 twice on school","clave":{"t":"callar"}}
+{"id":"I-en-0173","tipo":"fuera","libro":"T6","lang":"en","forma":"I spent {M} twice on {K}","q":"I spent $140.00 twice on bread","clave":{"t":"callar"}}
+{"id":"I-en-0174","tipo":"fuera","libro":"T6","lang":"en","forma":"what is a fixed charge?","q":"what is a fixed charge?","clave":{"t":"callar"}}
+{"id":"I-en-0175","tipo":"fuera","libro":"T4","lang":"en","forma":"what is a fixed charge?","q":"what is a fixed charge?","clave":{"t":"callar"}}
+{"id":"I-en-0176","tipo":"fuera","libro":"T4","lang":"en","forma":"what is the savings rate?","q":"what is the savings rate?","clave":{"t":"callar"}}
+{"id":"I-en-0177","tipo":"fuera","libro":"T5","lang":"en","forma":"what is the savings rate?","q":"what is the savings rate?","clave":{"t":"callar"}}
+{"id":"I-en-0178","tipo":"fuera","libro":"T5","lang":"en","forma":"how much would {M} be in dollars?","q":"how much would 162 be in dollars?","clave":{"t":"callar"}}
+{"id":"I-en-0179","tipo":"fuera","libro":"T6","lang":"en","forma":"how much would {M} be in dollars?","q":"how much would $152.00 be in dollars?","clave":{"t":"callar"}}
+{"id":"I-en-0180","tipo":"fuera","libro":"T6","lang":"en","forma":"why did {K} go up?","q":"why did the gym go up?","clave":{"t":"callar"}}
+{"id":"I-en-0181","tipo":"fuera","libro":"T4","lang":"en","forma":"why did {K} go up?","q":"why did fuel go up?","clave":{"t":"callar"}}
+{"id":"I-en-0182","tipo":"fuera","libro":"T4","lang":"en","forma":"did I get paid twice?","q":"did I get paid twice?","clave":{"t":"callar"}}
+{"id":"I-en-0183","tipo":"fuera","libro":"T5","lang":"en","forma":"did I get paid twice?","q":"did I get paid twice?","clave":{"t":"callar"}}
