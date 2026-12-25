@@ -50,6 +50,17 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1070",
+    date: "2026-12-25",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "«¿En qué gasto más?», con la verdad", en: "\"What do I spend most on?\", truthfully" },
+    points: {
+      es: ["Cuando preguntas «¿en qué gasto más?» y lo que más suma es gasto sin categoría, el Asesor te lo dice como lo que es y te nombra después tu mayor categoría verdadera, en vez de llamarlo una categoría."],
+      en: ["When you ask \"What do I spend most on?\" and the biggest sum is uncategorized spending, the Advisor says so plainly and then names your biggest true category, instead of calling it a category."],
+    },
+  },
+  {
     version: "1.3.1069",
     date: "2026-12-25",
     level: "menor",

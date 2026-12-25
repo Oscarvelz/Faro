@@ -26668,9 +26668,27 @@ export function answerFollowUp(
     if (!rows.length) return null;
     const total = rows.reduce((a, x) => a + x.minor, 0);
     const period: Period = { kind: "month", key, label: L(lang, "este mes", "this month") };
+    /* H9 EN SU FORMA CORTA (cierre de huecos2 del Corredor,
+     * 2026-12-25): esta puerta servía la fila sin categoría como
+     * si fuera una categoría («tu mayor gasto es Sin categoría:
+     * C$9,240») y se detenía. La misma forma de H9 en el ranking
+     * y el desglose, con el alcance de esta puerta («este mes»):
+     * lo sin categoría se nombra como lo que es; si es lo mayor,
+     * va primero y DESPUÉS se nombra la mayor categoría
+     * verdadera; si no, la categoría mayor se sirve como hoy y lo
+     * sin categoría se nombra aparte. */
+    const sinCatH9c = rows.find((x) => !x.id);
+    const topRealH9c = rows.find((x) => !!x.id);
+    const veredictoH9c = sinCatH9c && (!topRealH9c || sinCatH9c.minor >= topRealH9c.minor)
+      ? L(lang,
+        `Este mes, lo que más se lleva no es una categoría: es lo sin categoría, ${c.money(sinCatH9c.minor)}.${topRealH9c ? ` La mayor categoría verdadera es ${catLabel(c, topRealH9c.id)}: ${c.money(topRealH9c.minor)}.` : ""}`,
+        `This month, what takes the most is not a category: it's the uncategorized, ${c.money(sinCatH9c.minor)}.${topRealH9c ? ` The biggest true category is ${catLabel(c, topRealH9c.id)}: ${c.money(topRealH9c.minor)}.` : ""}`)
+      : L(lang,
+        `Este mes, tu mayor gasto es ${catLabel(c, rows[0].id)}: ${c.money(rows[0].minor)}.${sinCatH9c ? ` Aparte, lo sin categoría suma ${c.money(sinCatH9c.minor)}: no entra en ninguna categoría.` : ""}`,
+        `This month, your biggest spend is ${catLabel(c, rows[0].id)}: ${c.money(rows[0].minor)}.${sinCatH9c ? ` Apart from that, the uncategorized adds up to ${c.money(sinCatH9c.minor)}: it belongs to no category.` : ""}`);
     return {
       kind: "answer", family: "historia",
-      verdict: L(lang, `Este mes, tu mayor gasto es ${catLabel(c, rows[0].id)}: ${c.money(rows[0].minor)}.`, `This month, your biggest spend is ${catLabel(c, rows[0].id)}: ${c.money(rows[0].minor)}.`),
+      verdict: veredictoH9c,
       pieces: rows.slice(0, 4).map((x) => ({ label: catLabel(c, x.id), minor: x.minor })),
       note: null, source: ["libros.lineas", "historial.stream"], lines,
       frame: { kind: "period1", period, income: false, filter: null, total },
