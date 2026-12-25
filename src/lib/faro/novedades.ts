@@ -50,6 +50,17 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1068",
+    date: "2026-12-25",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "«250 peso», en singular", en: "\"250 peso\", singular" },
+    points: {
+      es: ["Si dictas «gasté 250 peso en comida», con «peso» en singular, el Asesor lo anota en córdobas igual que con «pesos»."],
+      en: ["If you dictate \"I spent 250 peso on food\", with \"peso\" in the singular, the Advisor records it in córdobas just as with \"pesos\"."],
+    },
+  },
+  {
     version: "1.3.1067",
     date: "2026-12-25",
     level: "menor",

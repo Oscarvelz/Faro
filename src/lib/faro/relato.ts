@@ -192,7 +192,7 @@ const STOP = new Set(["de", "del", "la", "el", "los", "las", "un", "una", "unos"
    * «le pagué 50 a Juan» asentaba un gasto con concepto «Le», la
    * misma clase de basura que la caza del «añádelos» de Oscar. */
   "le", "les"]);
-const CUR_WORDS = new Set(["dolares", "dollars", "pesos", "cordobas", "usd", "nio", "dolar", "reales",
+const CUR_WORDS = new Set(["dolares", "dollars", "pesos", "peso", "cordobas", "usd", "nio", "dolar", "reales",
   /* EL TRASLADO (2026-12-12): «bucks» es palabra de moneda, jamás
    * concepto («18 bucks at the car wash» asentaba «Bucks…»). */
   "bucks",
@@ -200,12 +200,17 @@ const CUR_WORDS = new Set(["dolares", "dollars", "pesos", "cordobas", "usd", "ni
    * (fallo 35) y «cords»/«cprds» (fallo 36) también son
    * palabras de moneda, jamás concepto. */
   "verdes", "cords", "cprds"]);
+/* LA ESPECIE «250 PESOS» (dirimida el 2026-12-25): «pesos» — y su
+ * singular «peso» — se lee en córdobas al dictar, por la ley de
+ * captura de Oscar del 2026-11-20; la lectura del adversario no
+ * gobierna. El singular entra en CUR_NIO, en CUR_WORDS y en las
+ * familias de la conversión con la misma palabra. */
 /* CORTE 4: las palabras que NOMBRAN moneda junto a un monto —
  * el singular, los códigos y las palabras del resto que el
  * lector no oía («25 dólar», «USD 5», «300 NIO», «20 verdes»,
  * «500 cords» asentaban en la moneda corriente del libro). */
 const CUR_USD = new Set(["dolares", "dollars", "usd", "dolar", "verdes", "bucks"]);
-const CUR_NIO = new Set(["pesos", "cordobas", "nio", "cords", "cprds"]);
+const CUR_NIO = new Set(["pesos", "peso", "cordobas", "nio", "cords", "cprds"]);
 function monedaDePalabra(w: string): Currency | null {
   if (CUR_USD.has(w)) return "USD";
   if (CUR_NIO.has(w)) return "NIO";
@@ -2356,7 +2361,7 @@ function parseRelatoInterno(
      * una queja, no una orden: entra en esta cerca. */
     || (/\btotal\b/.test(folded) && /\b(mal|wrong|incorrecto|incorrect|cuadra)\b/.test(folded));
   const ladoA = /\b(dolares|dollars|usd)\b/.test(folded);
-  const ladoB = /\b(cordobas|pesos|nio)\b/.test(folded);
+  const ladoB = /\b(cordobas|pesos?|nio)\b/.test(folded);
   /* LA UNDÉCIMA PIEZA (2026-12-13): la conversión se reconoce
    * por su materia: la frase que nombra dos familias de moneda
    * distintas es conversión, traiga o no las frases hechas de
@@ -2365,7 +2370,7 @@ function parseRelatoInterno(
    * la región de la casa. */
   const MONEDA_FAMILIAS: [string, RegExp][] = [
     ["USD", /\b(dolares|dollars|dolar|usd|bucks)\b/],
-    ["NIO", /\b(cordobas|pesos|nio)\b/],
+    ["NIO", /\b(cordobas|pesos?|nio)\b/],
     ["EUR", /\b(euros|eur)\b/],
     ["HNL", /\b(lempiras|hnl)\b/],
     ["GTQ", /\b(quetzales|gtq)\b/],
