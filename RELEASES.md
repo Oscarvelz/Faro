@@ -9626,3 +9626,55 @@ usuario, en una o dos líneas cortas,
 con la frase concreta que puede probar.
 Las cercas de novedades quedan verdes
 con el texto nuevo (18 de 18).
+
+## 1.3.1062 — LA CONTINUACIÓN DE LA ESCRITURA
+
+La continuación del corte 2 del frente
+de los libros, construida por el
+Constructor sobre el árbol de la
+lectura y compuesta en Canon tal cual
+(relato e5bb58ca, verificado; orden.ts
+no se toca). Alcance: los fallos 25,
+27, 28, 29 y 30 y la cara de
+asentamiento del 31, la especie del
+depósito sin fuente, la superficie de
+préstamo sin persona del libro de
+superficie y los tres restos nombrados
+del corte 2.
+
+El verbo de tomar con nombre de
+préstamo ya no asienta del lado
+contrario: «tomé un préstamo de 300»
+sin prestamista abre la pregunta de la
+ley 6, y «en el banco» asienta debo con
+persona Banco. La persona anónima del
+trabajo ya no se asienta como nombre:
+abre la pregunta por el nombre. La
+familia del «di» cae a su pregunta
+propia (préstamo o pago) o asienta el
+gasto con su concepto, nunca con
+concepto «Di». El depósito sin fuente
+conocida pregunta ingreso o garantía
+antes de asentar. El gasto que nombra
+exacto a un prestamista con préstamo
+vivo se re-ata a su préstamo y se
+nombra «Pago a {prestamista}».
+«paycheck» entra como fuente gobernada
+y la deformación de «guarda» a
+distancia uno abre la misma pregunta
+que la forma limpia.
+
+Su verificación: batería conjunta
+46 de 46, tipos en cero, su corrida
+con solo los nueve de su base, par de
+campo 0 de 4.939. En Canon: el grupo
+del frente, 541 de 541, tipos en
+cero. La remedición con los libros
+corre en la silla del Corredor.
+Corrida red1062: 7.959 pruebas, tipos
+0, 10 fallos: los cuatro especímenes
+de la casa y las seis deudas de la ola
+1047, intactos; ninguno de esta ola.
+(La corrida madre murió en el chunk 02
+con un reinicio de la máquina y se
+reanudó sobre la misma copia.)
