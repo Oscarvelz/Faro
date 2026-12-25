@@ -441,8 +441,12 @@ private fun QuedaRow(face: AsesorFace, p: Paleta, conCifra: Boolean) {
         Spacer(GlanceModifier.width(12.dp))
         // El borde, como marco: Glance no trae modificador de borde; la
         // caja exterior pinta la línea y la interior, 1 dp menor, el fondo.
+        // Su alto es el del bloque, escrito: con alto entero la fila se
+        // bebe la carta entera y las puertas desaparecen (medido en la
+        // corrida 51744070810: la caja corría de arriba abajo).
         Column(
-            modifier = GlanceModifier.width(54.dp).fillMaxHeight().background(p.line).cornerRadius(12.dp)
+            modifier = GlanceModifier.width(54.dp).height(if (conCifra) 91.dp else 60.dp)
+                .background(p.line).cornerRadius(12.dp)
                 .padding(1.dp)
                 .clickable(actionStartActivity(openGo(ctx, "asesor"))),
         ) {

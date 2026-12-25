@@ -36,6 +36,17 @@ class HostActivity : Activity() {
         if (v is ViewGroup) for (i in 0 until v.childCount) textosDe(v.getChildAt(i), out)
     }
 
+    /** Los textos con su franja vertical dentro de la ventana: existir en
+     *  la jerarquía no basta, la pieza tiene que caer a la vista. */
+    private fun textosConFranja(v: View, raiz: View, out: MutableList<Triple<String, Int, Int>>) {
+        if (v is android.widget.TextView) {
+            val a = IntArray(2); val b = IntArray(2)
+            raiz.getLocationInWindow(a); v.getLocationInWindow(b)
+            out.add(Triple(v.text?.toString() ?: "", b[1] - a[1], b[1] - a[1] + v.height))
+        }
+        if (v is ViewGroup) for (i in 0 until v.childCount) textosConFranja(v.getChildAt(i), raiz, out)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val alto = intent.getIntExtra("alto", 292)
@@ -108,8 +119,10 @@ class HostActivity : Activity() {
         while (System.currentTimeMillis() < limite) {
             Thread.sleep(700)
             val textos = mutableListOf<String>()
+            val franjas = mutableListOf<Triple<String, Int, Int>>()
             val latch = CountDownLatch(1)
             var rojo = -1
+            var altoVista = 0
             runOnUiThread {
                 // Un lanzador reafirma el tamaño en cada trazado; la vista
                 // anfitrión elige la composición contra ese tamaño. Sin la
@@ -117,6 +130,8 @@ class HostActivity : Activity() {
                 // (medido: la corta, aun en ventana de verdad).
                 view.updateAppWidgetSize(Bundle(), listOf(android.util.SizeF(340f, altoDp.toFloat())))
                 textosDe(view, textos)
+                textosConFranja(view, view, franjas)
+                altoVista = view.height
                 val d = resources.displayMetrics.density
                 val w = view.width
                 val h = view.height
@@ -131,14 +146,22 @@ class HostActivity : Activity() {
             vistos = textos
             rojoFondo = rojo
             val paletaOk = if (oscuro) rojoFondo in 1..70 else rojoFondo > 180
+            // A la vista: cada pieza dentro del alto de la ventana y en
+            // su orden (la pregunta bajo los días; el resumen, bajo ella).
+            fun franjaDe(clave: String) = franjas.firstOrNull { it.first.contains(clave) }
+            val dias = franjaDe("cerrar el mes")
+            val pregunta = franjaDe("puedo ayudarte")
+            val resumen = franjaDe("DÍA EN BREVE")
+            val ordenOk = dias != null && pregunta != null &&
+                pregunta.second > dias.second &&
+                (resumen == null || resumen.second > pregunta.second) &&
+                franjas.all { it.third <= altoVista + 4 }
             val diaOk = if (conDia) {
-                textos.any { it.contains("DÍA EN BREVE") } &&
+                resumen != null &&
                     textos.any { it.contains("vence") } &&
-                    textos.any { it.contains("Ayer") } &&
-                    textos.any { it.contains("cerrar el mes") }
+                    textos.any { it.contains("Ayer") } && ordenOk
             } else {
-                textos.none { it.contains("DÍA EN BREVE") } &&
-                    textos.any { it.contains("cerrar el mes") }
+                resumen == null && ordenOk
             }
             if (textos.any { it.contains("Asesor de Faro") } && paletaOk && diaOk) {
                 parte(dir, nombre, "ok")
