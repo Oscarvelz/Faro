@@ -80,6 +80,7 @@ Y de fondo, recontrastar todo contra la última versión viva: ~~1.3.1070~~, en 
 | **La cuenta, cuarta** («cuatro cojines de 360», «20% de descuento») | `monto-4/` | **40 y 42 de 44** donde hoy hay 0 y 2, y 15 falsos por idioma; ninguno en lo que toca; 1 de 48 de fuera | **PROPUESTA**, delante de todo, tras remesas. Falta medirla con todo junto y en conversación |
 | **Todo junto, con la cuenta delante** | `conjunto4/` | español 3,426 → 3,432 bien y 85 → 82 falsos; inglés 2,794 → 2,795; ninguna estropeada | el orden que propongo: cuenta → veto de dictados → `conjunto3/` |
 | **Seguir la cuenta** («¿y si son dos?») | `monto-hilo/` | 50 de 50 turnos en cada idioma donde hoy hay 0; 0 de 28 de fuera | pasa el primero; **sin proponer** hasta el segundo, `monto-hilo-2/` |
+| **La misma, con frases sucias** | `monto-hilo-2/` | de 50 de 50 baja a **12 de 48**; ningún falso, 0 de 28 de fuera | **no pasa**: el pleno medía mi manera de escribir. Sigue `monto-hilo-3/` |
 
 **Especímenes del motor:** dieciséis más en `especimenes-2/`, contra la 1.3.1070; el peor, la meta de ahorro tomada por cuota. diez defectos con su cuenta en `especimenes-motor/`, uno de ellos dudoso.
 
