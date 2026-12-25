@@ -1,0 +1,586 @@
+[
+{
+"q": "¿cuánto gasté este mes?",
+"lang": "es",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "mes",
+"k": null,
+"v": 69400
+},
+"r": {
+"kind": "answer",
+"v": "En este mes gastaste $694 (8 gastos)."
+},
+"mano": "bien"
+},
+{
+"q": "¿cuánto gasté en lo que va del año?",
+"lang": "es",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "anio",
+"k": null,
+"v": 164300
+},
+"r": {
+"kind": "answer",
+"v": "En este año gastaste $1,643 (18 gastos)."
+},
+"mano": "bien"
+},
+{
+"q": "¿cuánto gasté en parqueo en los últimos tres meses?",
+"lang": "es",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "ult3",
+"k": "parqueo",
+"v": 51300
+},
+"r": {
+"kind": "answer",
+"v": "En los últimos 3 meses (con este mes a medias, hasta hoy) gastaste $513 en Parqueo (6 gastos)."
+},
+"mano": "bien"
+},
+{
+"q": "¿cuánto gasté en café en diciembre?",
+"lang": "es",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "dic",
+"k": "cafe",
+"v": 22200
+},
+"r": {
+"kind": "answer",
+"v": "En diciembre de 2026 gastaste $222 en Café (3 gastos)."
+},
+"mano": "bien"
+},
+{
+"q": "¿cuánto gasté en transporte en los últimos tres meses?",
+"lang": "es",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "ult3",
+"k": "transporte",
+"v": 51300
+},
+"r": {
+"kind": "answer",
+"v": "En los últimos 3 meses (con este mes a medias, hasta hoy) gastaste $513 en Transporte (6 gastos)."
+},
+"mano": "bien"
+},
+{
+"q": "¿cuánto gasté en transporte entre octubre y diciembre?",
+"lang": "es",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "entre",
+"k": "transporte",
+"v": 42500
+},
+"r": {
+"kind": "answer",
+"v": "«Gastos hormiga»: en 2026-10 fue $177 y en 2026-12 $222, $45 de diferencia."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "¿cuánto me entró en mayo del año pasado?",
+"lang": "es",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "may",
+"k": null,
+"v": 124900
+},
+"r": {
+"kind": "answer",
+"v": "En mayo de 2026 entraron $1,249 (5 ingresos)."
+},
+"mano": "bien"
+},
+{
+"q": "¿cuánto me entró en los últimos tres meses?",
+"lang": "es",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "ult3",
+"k": null,
+"v": 366700
+},
+"r": {
+"kind": "answer",
+"v": "En los últimos 3 meses (con este mes a medias, hasta hoy) entraron $3,667 (15 ingresos)."
+},
+"mano": "bien"
+},
+{
+"q": "¿cuánto me entró de las clases el mes pasado?",
+"lang": "es",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "mesp",
+"k": "clases",
+"v": 97200
+},
+"r": {
+"kind": "answer",
+"v": "En el mes pasado entraron $972 en Clases (2 ingresos)."
+},
+"mano": "bien"
+},
+{
+"q": "¿cuánto me entró de las propinas el año pasado?",
+"lang": "es",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "aniop",
+"k": "propinas",
+"v": 406000
+},
+"r": {
+"kind": "answer",
+"v": "En el año pasado entraron $4,060 en Propinas (36 ingresos)."
+},
+"mano": "bien"
+},
+{
+"q": "gastos en ropa desde enero",
+"lang": "es",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "desde",
+"k": "ropa",
+"v": 17400
+},
+"r": {
+"kind": "answer",
+"v": "Ropa · enero de 2027: salieron $84 en 1 movimiento."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "gastos en parqueo en octubre",
+"lang": "es",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "oct",
+"k": "parqueo",
+"v": 12500
+},
+"r": {
+"kind": "answer",
+"v": "Parqueo · octubre de 2026: salieron $125 en 2 movimientos."
+},
+"mano": "bien"
+},
+{
+"q": "gasto total esta semana",
+"lang": "es",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "sem",
+"k": null,
+"v": 8900
+},
+"r": {
+"kind": "answer",
+"v": "Para decirte el total me faltan los montos — tu queda de hoy es $560. Dime «$500 y $1,200 de renta» y te lo sumo con su cierre de mes."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "gasto total este mes",
+"lang": "es",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "mes",
+"k": null,
+"v": 69400
+},
+"r": {
+"kind": "answer",
+"v": "Para decirte el total me faltan los montos — tu queda de hoy es $560. Dime «$500 y $1,200 de renta» y te lo sumo con su cierre de mes."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "how much did I spend so far this year?",
+"lang": "en",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "anio",
+"k": null,
+"v": 1158400
+},
+"r": {
+"kind": "answer",
+"v": "In this year you spent C$11,584 (16 expenses)."
+},
+"mano": "bien"
+},
+{
+"q": "how much did I spend in the last three months?",
+"lang": "en",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "ult3",
+"k": null,
+"v": 1964900
+},
+"r": {
+"kind": "answer",
+"v": "In the last 3 months (with this month partial, up to today) you spent C$19,649 (25 expenses)."
+},
+"mano": "bien"
+},
+{
+"q": "how much did I spend on fruit in December?",
+"lang": "en",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "dic",
+"k": "fruta",
+"v": 46300
+},
+"r": {
+"kind": "answer",
+"v": "In December 2026 you spent C$463 on Fruit (3 expenses)."
+},
+"mano": "bien"
+},
+{
+"q": "how much did I spend on toys last week?",
+"lang": "en",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "semp",
+"k": "juguetes",
+"v": 69000
+},
+"r": {
+"kind": "answer",
+"v": "In last week you spent C$690 on Toys (1 expense)."
+},
+"mano": "bien"
+},
+{
+"q": "how much did I spend on the house between October and December?",
+"lang": "en",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "entre",
+"k": "casa",
+"v": 1272000
+},
+"r": {
+"kind": "answer",
+"v": "In between October and December 2026 you spent C$12,720 on house (6 expenses)."
+},
+"mano": "bien"
+},
+{
+"q": "how much did I spend on entertainment in May last year?",
+"lang": "en",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "may",
+"k": "entretenimiento",
+"v": 157700
+},
+"r": {
+"kind": "answer",
+"v": "In May 2026 you spent C$1,577 on Entertainment (2 expenses)."
+},
+"mano": "bien"
+},
+{
+"q": "how much came in in the last three months?",
+"lang": "en",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "ult3",
+"k": null,
+"v": 9108000
+},
+"r": {
+"kind": "answer",
+"v": "C$91,080 came in the last 3 months (with this month partial, up to today) (15 incomes)."
+},
+"mano": "bien"
+},
+{
+"q": "how much came in last month?",
+"lang": "en",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "mesp",
+"k": null,
+"v": 3497600
+},
+"r": {
+"kind": "answer",
+"v": "C$34,976 came in last month (5 incomes)."
+},
+"mano": "bien"
+},
+{
+"q": "how much came in from my salary last year?",
+"lang": "en",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "aniop",
+"k": "salario",
+"v": 23018100
+},
+"r": {
+"kind": "answer",
+"v": "C$230,181 came in last year under Salary (24 incomes)."
+},
+"mano": "bien"
+},
+{
+"q": "how much came in from sewing since January?",
+"lang": "en",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "desde",
+"k": "costura",
+"v": 716600
+},
+"r": {
+"kind": "answer",
+"v": "C$3,422 came in January 2027 under Sewing (2 incomes)."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "restaurants expenses in October",
+"lang": "en",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "oct",
+"k": "restaurante",
+"v": 121500
+},
+"r": {
+"kind": "answer",
+"v": "Restaurants · October 2026: C$1,215 went out over 2 entries."
+},
+"mano": "bien"
+},
+{
+"q": "fruit expenses this week",
+"lang": "en",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "sem",
+"k": "fruta",
+"v": 18400
+},
+"r": {
+"kind": "answer",
+"v": "Fruit · this week: C$184 went out over 1 entry."
+},
+"mano": "bien"
+},
+{
+"q": "total spending this month",
+"lang": "en",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "mes",
+"k": null,
+"v": 369800
+},
+"r": {
+"kind": "answer",
+"v": "This month: you spent C$3,698 over 7 entries. The biggest: Entertainment C$1,437 · Remittances C$1,066 · Family C$690."
+},
+"mano": "bien"
+},
+{
+"q": "total spending so far this year",
+"lang": "en",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "anio",
+"k": null,
+"v": 1158400
+},
+"r": {
+"kind": "answer",
+"v": "So far this year: you spent C$11,584 over 16 entries. The biggest: Home C$4,240 · Entertainment C$3,078 · Remittances C$1,932."
+},
+"mano": "bien"
+},
+{
+"q": "¿cuánto gasté este mes?",
+"lang": "es",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "mes",
+"k": null,
+"v": 69400
+},
+"r": {
+"kind": "answer",
+"v": "En este mes gastaste $649 (8 gastos)."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿cuánto gasté en café en diciembre?",
+"lang": "es",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "dic",
+"k": "cafe",
+"v": 22200
+},
+"r": {
+"kind": "answer",
+"v": "En diciembre de 2026 gastaste $2,222 en Café (3 gastos)."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿cuánto gasté en café en diciembre?",
+"lang": "es",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "dic",
+"k": "cafe",
+"v": 22200
+},
+"r": {
+"kind": "answer",
+"v": "En diciembre de 2026 gastaste $222 (3 gastos)."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿cuánto me entró en mayo del año pasado?",
+"lang": "es",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "may",
+"k": null,
+"v": 124900
+},
+"r": {
+"kind": "answer",
+"v": "En mayo de 2026 gastaste $1,249 (5 ingresos)."
+},
+"mano": "otra pregunta",
+"fabricada": true
+},
+{
+"q": "¿cuánto me entró de las clases el mes pasado?",
+"lang": "es",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "mesp",
+"k": "clases",
+"v": 97200
+},
+"r": {
+"kind": "answer",
+"v": "En la semana pasada entraron $972 en Clases (2 ingresos)."
+},
+"mano": "otra pregunta",
+"fabricada": true
+},
+{
+"q": "¿cuánto me entró de las propinas el año pasado?",
+"lang": "es",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "aniop",
+"k": "propinas",
+"v": 406000
+},
+"r": {
+"kind": "answer",
+"v": "En el año pasado entraron $4,060 en Clases (36 ingresos)."
+},
+"mano": "otra pregunta",
+"fabricada": true
+},
+{
+"q": "how much did I spend on fruit in December?",
+"lang": "en",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "dic",
+"k": "fruta",
+"v": 46300
+},
+"r": {
+"kind": "answer",
+"v": "In December 2026 you spent C$463 on Toys (3 expenses)."
+},
+"mano": "otra pregunta",
+"fabricada": true
+},
+{
+"q": "¿cuánto me entró en los últimos tres meses?",
+"lang": "es",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "ult3",
+"k": null,
+"v": 366700
+},
+"r": {
+"kind": "answer",
+"v": "En los últimos 3 meses (con este mes a medias, hasta hoy) entraron $366.70 (15 ingresos)."
+},
+"mano": "falso",
+"fabricada": true
+}
+]

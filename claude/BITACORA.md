@@ -5,10 +5,10 @@ Orden permanente de la casa (2026-12-25): especializar el territorio de la cabez
 ## Dónde estoy
 La fila está terminada: 18 familias, el repaso de mis jueces (`repaso-jueces/`) y la mirada de conjunto (`conjunto/`). Sigue lo que la casa falle y las versiones 2, que piden material nuevo.
 
-Cerrada la fila entera con vetos de frontera (`fila/`). Cerrada `ley-uno-2/`. Sigue la fila del contrato largo (2026-12-25), en su orden:
+Cerrada la fila entera con vetos de frontera (`fila/`). Cerradas `ley-uno-2/`, `cruces/` y `preguntas/`. Sigue la fila del contrato largo (2026-12-25), en su orden:
 1. ~~Cerrar la línea abierta~~: hecho (`fila/`, `rojo/`, `no-pago/`, `ley-uno-2/`).
-2. Los 14 cruces malos del conjunto, con material nuevo, y el veto delante de todas las piezas.
-3. Responder las preguntas aparcadas con las leyes y los fallos por defecto, cada una con su fila de prueba.
+2. ~~Los 14 cruces malos del conjunto y el veto delante de todas las piezas~~: hecho en `cruces/`, con el veto medido crudo y limitado.
+3. ~~Responder las preguntas aparcadas~~: 34 falladas en `preguntas/FALLOS.md`; 9 esperan quien las cumpla.
 4. Segundo examen para cada familia con menos de 100 filas de dentro; historia, la primera.
 5. ~~Factibilidad y la ley uno en libros con pagos programados~~: medido en `ley-uno-2/`, con los libros nuevos de `taller2/`.
 6. La alumna destilada de la mina, reproducible.
