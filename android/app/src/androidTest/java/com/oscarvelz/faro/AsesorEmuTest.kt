@@ -56,12 +56,13 @@ class AsesorEmuTest {
         FaroWidgets.save(appCtx, o.toString())
     }
 
-    private fun shell(cmd: String) {
+    private fun shell(cmd: String): String {
         val fd = instr.uiAutomation.executeShellCommand(cmd)
         // Drenar la salida: sin lectura el comando se cuelga.
-        java.io.FileInputStream(fd.fileDescriptor).use { it.readBytes() }
+        val out = java.io.FileInputStream(fd.fileDescriptor).use { String(it.readBytes()) }
         fd.close()
         Thread.sleep(400)
+        return out
     }
 
     /** Dibuja la vista alojada sobre un fondo de papel pintado, como las fotos de la casa. */
@@ -133,7 +134,10 @@ class AsesorEmuTest {
     @Test
     fun torreEnElEmulador() {
         semilla()
-        shell("cmd appwidget grantbind --package ${appCtx.packageName} --user 0")
+        val grant = shell("cmd appwidget grantbind --package ${appCtx.packageName} --user 0")
+        // Alojar un widget sin el selector del sistema pide BIND_APPWIDGET:
+        // la prueba toma la identidad de la shell, que en el emulador la tiene.
+        instr.uiAutomation.adoptShellPermissionIdentity("android.permission.BIND_APPWIDGET")
         val host = AppWidgetHost(appCtx, 77)
         host.startListening()
         try {
@@ -141,7 +145,7 @@ class AsesorEmuTest {
             val manager = AppWidgetManager.getInstance(appCtx)
             val comp = ComponentName(appCtx, AsesorWidgetReceiver::class.java)
             val bound = manager.bindAppWidgetIdIfAllowed(id, comp)
-            assertTrue("bindAppWidgetIdIfAllowed devolvió false: sin permiso de alojar", bound)
+            assertTrue("bindAppWidgetIdIfAllowed devolvió false (grantbind dijo: ${grant.trim()})", bound)
             val info = manager.getAppWidgetInfo(id)
             lateinit var view: AppWidgetHostView
             instr.runOnMainSync {
@@ -167,6 +171,7 @@ class AsesorEmuTest {
             host.deleteAppWidgetId(id)
         } finally {
             host.stopListening()
+            instr.uiAutomation.dropShellPermissionIdentity()
         }
     }
 }

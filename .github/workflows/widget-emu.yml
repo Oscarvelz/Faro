@@ -41,6 +41,7 @@ jobs:
             mkdir -p emu-shots
             adb pull /sdcard/Android/data/com.oscarvelz.faro/files/shots emu-shots || true
             find emu-shots -type f || true
+            grep -q "OK (1 test)" emu-out.txt
       - name: Upload emu shots
         if: always()
         uses: actions/upload-artifact@v4
