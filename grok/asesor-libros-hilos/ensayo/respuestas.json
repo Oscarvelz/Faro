@@ -1,0 +1,432 @@
+[
+ {
+  "id": "E-01",
+  "texto": "cuánto gasté hoy 18 de noviembre en Horno del muelle",
+  "via": "cascada",
+  "respuesta": "El 18 de noviembre de 2026 salieron C$320: Encargo de hoy Horno del muelle C$320.",
+  "borrador": null,
+  "confirmado": false,
+  "libro": {
+   "nuevas": [],
+   "borradas": [],
+   "cambiadas": [],
+   "saldosAntes": {
+    "cta-masa": [
+     {
+      "on": "2026-11-18",
+      "at": "2026-11-18T12:00:00.000Z",
+      "balanceMinor": 1845000,
+      "currency": "NIO",
+      "src": "manual"
+     }
+    ],
+    "cta-lena": [
+     {
+      "on": "2026-11-18",
+      "at": "2026-11-18T12:00:00.000Z",
+      "balanceMinor": 620000,
+      "currency": "NIO",
+      "src": "manual"
+     }
+    ]
+   },
+   "saldosDespues": {
+    "cta-masa": [
+     {
+      "on": "2026-11-18",
+      "at": "2026-11-18T12:00:00.000Z",
+      "balanceMinor": 1845000,
+      "currency": "NIO",
+      "src": "manual"
+     }
+    ],
+    "cta-lena": [
+     {
+      "on": "2026-11-18",
+      "at": "2026-11-18T12:00:00.000Z",
+      "balanceMinor": 620000,
+      "currency": "NIO",
+      "src": "manual"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "E-02",
+  "texto": "gasté 25 en jabón de Horno del muelle",
+  "via": "relato",
+  "respuesta": "Esto es lo que entendí:\n\n¿Lo asiento así?",
+  "borrador": {
+   "kind": "drafts",
+   "drafts": [
+    {
+     "op": "gasto",
+     "amountMinor": 2500,
+     "currency": "NIO",
+     "concept": "Jabon horno muelle",
+     "categoryId": "",
+     "subId": "",
+     "from": null,
+     "to": null,
+     "date": "2026-11-18",
+     "clause": "gaste 25 en jabon de horno del muelle",
+     "duplicate": null
+    }
+   ],
+   "echo": "Esto es lo que entendí:\n\n¿Lo asiento así?",
+   "figures": [],
+   "projected": null,
+   "bareOnly": false,
+   "sombraLectores": {
+    "cuota": false,
+    "transferencia": false,
+    "diaPago": false,
+    "hora": false,
+    "duracion": false,
+    "frecuencia": false,
+    "cambio": false,
+    "saldo": false,
+    "deuda": false,
+    "nombre": false,
+    "programa": false,
+    "interes": false,
+    "aproximacion": false
+   },
+   "sombraComposicion": {
+    "segmentos": 1,
+    "lectores": [
+     "cifras"
+    ]
+   }
+  },
+  "confirmado": true,
+  "libro": {
+   "nuevas": [
+    {
+     "id": "0cd01d77-825c-4cb9-892e-4e1e125d201b",
+     "seriesId": "efc03ff6-11a6-4f1a-b8c7-4c9bbc25449e",
+     "monthKey": "2026-11",
+     "kind": "expense-variable",
+     "concept": "Jabon horno muelle",
+     "amountMinor": 2500,
+     "currency": "NIO",
+     "active": true,
+     "note": "",
+     "categoryId": "",
+     "subId": "",
+     "recurring": false,
+     "storeId": "",
+     "providerId": "",
+     "productCode": "",
+     "productUrl": "",
+     "cadence": "",
+     "nextDue": "",
+     "aprBps": 0,
+     "balanceMinor": null,
+     "balanceCurrency": "NIO",
+     "icon": "",
+     "history": [],
+     "bookedOn": "2026-11-18",
+     "startedOn": ""
+    }
+   ],
+   "borradas": [],
+   "cambiadas": [],
+   "saldosAntes": {
+    "cta-masa": [
+     {
+      "on": "2026-11-18",
+      "at": "2026-11-18T12:00:00.000Z",
+      "balanceMinor": 1845000,
+      "currency": "NIO",
+      "src": "manual"
+     }
+    ],
+    "cta-lena": [
+     {
+      "on": "2026-11-18",
+      "at": "2026-11-18T12:00:00.000Z",
+      "balanceMinor": 620000,
+      "currency": "NIO",
+      "src": "manual"
+     }
+    ]
+   },
+   "saldosDespues": {
+    "cta-masa": [
+     {
+      "on": "2026-11-18",
+      "at": "2026-11-18T12:00:00.000Z",
+      "balanceMinor": 1845000,
+      "currency": "NIO",
+      "src": "manual"
+     }
+    ],
+    "cta-lena": [
+     {
+      "on": "2026-11-18",
+      "at": "2026-11-18T12:00:00.000Z",
+      "balanceMinor": 620000,
+      "currency": "NIO",
+      "src": "manual"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "E-03",
+  "texto": "cuánto gasté en noviembre de 2026 en Horno del muelle, sin contar la cuota ni lo apartado",
+  "via": "cascada",
+  "respuesta": "Apartado tienes C$1,200. En ahorros en total tienes C$1,200.",
+  "borrador": null,
+  "confirmado": false,
+  "libro": {
+   "nuevas": [],
+   "borradas": [],
+   "cambiadas": [],
+   "saldosAntes": {
+    "cta-masa": [
+     {
+      "on": "2026-11-18",
+      "at": "2026-11-18T12:00:00.000Z",
+      "balanceMinor": 1845000,
+      "currency": "NIO",
+      "src": "manual"
+     }
+    ],
+    "cta-lena": [
+     {
+      "on": "2026-11-18",
+      "at": "2026-11-18T12:00:00.000Z",
+      "balanceMinor": 620000,
+      "currency": "NIO",
+      "src": "manual"
+     }
+    ]
+   },
+   "saldosDespues": {
+    "cta-masa": [
+     {
+      "on": "2026-11-18",
+      "at": "2026-11-18T12:00:00.000Z",
+      "balanceMinor": 1845000,
+      "currency": "NIO",
+      "src": "manual"
+     }
+    ],
+    "cta-lena": [
+     {
+      "on": "2026-11-18",
+      "at": "2026-11-18T12:00:00.000Z",
+      "balanceMinor": 620000,
+      "currency": "NIO",
+      "src": "manual"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "E-04",
+  "texto": "y en octubre de 2026, cuánto fue el gasto llano en Horno del muelle",
+  "via": "cascada",
+  "respuesta": "En «Tarjeta Horno» debes C$4,800. En «Credito del Horno» debes C$8,800.",
+  "borrador": null,
+  "confirmado": false,
+  "libro": {
+   "nuevas": [],
+   "borradas": [],
+   "cambiadas": [],
+   "saldosAntes": {
+    "cta-masa": [
+     {
+      "on": "2026-11-18",
+      "at": "2026-11-18T12:00:00.000Z",
+      "balanceMinor": 1845000,
+      "currency": "NIO",
+      "src": "manual"
+     }
+    ],
+    "cta-lena": [
+     {
+      "on": "2026-11-18",
+      "at": "2026-11-18T12:00:00.000Z",
+      "balanceMinor": 620000,
+      "currency": "NIO",
+      "src": "manual"
+     }
+    ]
+   },
+   "saldosDespues": {
+    "cta-masa": [
+     {
+      "on": "2026-11-18",
+      "at": "2026-11-18T12:00:00.000Z",
+      "balanceMinor": 1845000,
+      "currency": "NIO",
+      "src": "manual"
+     }
+    ],
+    "cta-lena": [
+     {
+      "on": "2026-11-18",
+      "at": "2026-11-18T12:00:00.000Z",
+      "balanceMinor": 620000,
+      "currency": "NIO",
+      "src": "manual"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "E-05",
+  "texto": "gasté 15 en hielo de Horno del muelle",
+  "via": "relato",
+  "respuesta": "Esto es lo que entendí:\n\n¿Lo asiento así?",
+  "borrador": {
+   "kind": "drafts",
+   "drafts": [
+    {
+     "op": "gasto",
+     "amountMinor": 1500,
+     "currency": "NIO",
+     "concept": "Hielo horno muelle",
+     "categoryId": "",
+     "subId": "",
+     "from": null,
+     "to": null,
+     "date": "2026-11-18",
+     "clause": "gaste 15 en hielo de horno del muelle",
+     "duplicate": null
+    }
+   ],
+   "echo": "Esto es lo que entendí:\n\n¿Lo asiento así?",
+   "figures": [],
+   "projected": null,
+   "bareOnly": false,
+   "sombraLectores": {
+    "cuota": false,
+    "transferencia": false,
+    "diaPago": false,
+    "hora": false,
+    "duracion": false,
+    "frecuencia": false,
+    "cambio": false,
+    "saldo": false,
+    "deuda": false,
+    "nombre": false,
+    "programa": false,
+    "interes": false,
+    "aproximacion": false
+   },
+   "sombraComposicion": {
+    "segmentos": 1,
+    "lectores": [
+     "cifras"
+    ]
+   }
+  },
+  "confirmado": false,
+  "libro": {
+   "nuevas": [],
+   "borradas": [],
+   "cambiadas": [],
+   "saldosAntes": {
+    "cta-masa": [
+     {
+      "on": "2026-11-18",
+      "at": "2026-11-18T12:00:00.000Z",
+      "balanceMinor": 1845000,
+      "currency": "NIO",
+      "src": "manual"
+     }
+    ],
+    "cta-lena": [
+     {
+      "on": "2026-11-18",
+      "at": "2026-11-18T12:00:00.000Z",
+      "balanceMinor": 620000,
+      "currency": "NIO",
+      "src": "manual"
+     }
+    ]
+   },
+   "saldosDespues": {
+    "cta-masa": [
+     {
+      "on": "2026-11-18",
+      "at": "2026-11-18T12:00:00.000Z",
+      "balanceMinor": 1845000,
+      "currency": "NIO",
+      "src": "manual"
+     }
+    ],
+    "cta-lena": [
+     {
+      "on": "2026-11-18",
+      "at": "2026-11-18T12:00:00.000Z",
+      "balanceMinor": 620000,
+      "currency": "NIO",
+      "src": "manual"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "E-06",
+  "texto": "sí",
+  "via": "acuse",
+  "respuesta": "",
+  "borrador": null,
+  "confirmado": false,
+  "libro": {
+   "nuevas": [],
+   "borradas": [],
+   "cambiadas": [],
+   "saldosAntes": {
+    "cta-masa": [
+     {
+      "on": "2026-11-18",
+      "at": "2026-11-18T12:00:00.000Z",
+      "balanceMinor": 1845000,
+      "currency": "NIO",
+      "src": "manual"
+     }
+    ],
+    "cta-lena": [
+     {
+      "on": "2026-11-18",
+      "at": "2026-11-18T12:00:00.000Z",
+      "balanceMinor": 620000,
+      "currency": "NIO",
+      "src": "manual"
+     }
+    ]
+   },
+   "saldosDespues": {
+    "cta-masa": [
+     {
+      "on": "2026-11-18",
+      "at": "2026-11-18T12:00:00.000Z",
+      "balanceMinor": 1845000,
+      "currency": "NIO",
+      "src": "manual"
+     }
+    ],
+    "cta-lena": [
+     {
+      "on": "2026-11-18",
+      "at": "2026-11-18T12:00:00.000Z",
+      "balanceMinor": 620000,
+      "currency": "NIO",
+      "src": "manual"
+     }
+    ]
+   }
+  }
+ }
+]

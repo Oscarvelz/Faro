@@ -1,0 +1,87 @@
+{
+ "id": "M4",
+ "nombre": "Costura Nube",
+ "oficio": "costurera",
+ "hoy": "2026-11-18",
+ "display": "NIO",
+ "solo_vista": true,
+ "rateE4": 366243,
+ "cuentas": [
+  {
+   "id": "cta-hilo",
+   "nombre": "Caja Hilo",
+   "moneda": "NIO",
+   "saldo": 510000
+  },
+  {
+   "id": "cta-tela",
+   "nombre": "Ahorro Tela",
+   "moneda": "NIO",
+   "saldo": 340000
+  }
+ ],
+ "tarjetas": [
+  {
+   "id": "card-hilo",
+   "nombre": "Tarjeta Hilo",
+   "moneda": "NIO",
+   "saldo": 125000,
+   "minimo": 14000,
+   "vence": 7,
+   "aprBps": 2700
+  },
+  {
+   "id": "card-aguja",
+   "nombre": "Tarjeta Aguja",
+   "moneda": "NIO",
+   "saldo": 76000,
+   "minimo": 9000,
+   "vence": 16,
+   "aprBps": 3300
+  },
+  {
+   "id": "card-nube",
+   "nombre": "Tarjeta Nube",
+   "moneda": "NIO",
+   "saldo": 39000,
+   "minimo": 6000,
+   "vence": 27,
+   "aprBps": 1600
+  }
+ ],
+ "prestamo": {
+  "id": "loan-nube",
+  "lender": "Prestamo Nube",
+  "amount": 450000,
+  "moneda": "NIO",
+  "cuota": 35000,
+  "due": 13,
+  "taken": "2026-05-13"
+ },
+ "lent": {
+  "id": "lent-lia",
+  "person": "Lia Campos",
+  "amount": 60000,
+  "moneda": "NIO",
+  "due": "2026-12-05"
+ },
+ "tope": [
+  "v-entretenimiento",
+  40000,
+  "NIO"
+ ],
+ "meta": [
+  "Meta Maquina",
+  300000,
+  "NIO"
+ ],
+ "cifras": {
+  "venta": 190000,
+  "renta": 70000,
+  "comida": 28000,
+  "cuota": 35000,
+  "apartado": 15000,
+  "moneda": "NIO",
+  "cuenta": "cta-hilo"
+ }
+}

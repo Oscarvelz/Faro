@@ -1,0 +1,280 @@
+{
+ "base": "completa",
+ "categories": [
+  {
+   "id": "f-casa",
+   "nameKey": "",
+   "customName": "Casa",
+   "icon": "Home",
+   "hidden": false,
+   "order": 0,
+   "group": "fixed",
+   "role": "housing",
+   "subs": [
+    {
+     "id": "f-casa.renta",
+     "nameKey": "",
+     "customName": "renta",
+     "icon": "Dot",
+     "hidden": false,
+     "order": 0
+    },
+    {
+     "id": "f-casa.servicios",
+     "nameKey": "",
+     "customName": "servicios",
+     "icon": "Dot",
+     "hidden": false,
+     "order": 1
+    },
+    {
+     "id": "f-casa.agua",
+     "nameKey": "",
+     "customName": "agua",
+     "icon": "Dot",
+     "hidden": false,
+     "order": 2
+    },
+    {
+     "id": "f-casa.internet",
+     "nameKey": "",
+     "customName": "internet",
+     "icon": "Dot",
+     "hidden": false,
+     "order": 3
+    }
+   ]
+  },
+  {
+   "id": "f-transporte",
+   "nameKey": "",
+   "customName": "Transporte",
+   "icon": "Home",
+   "hidden": false,
+   "order": 1,
+   "group": "fixed",
+   "role": "transport",
+   "subs": [
+    {
+     "id": "f-transporte.gasolina",
+     "nameKey": "",
+     "customName": "gasolina",
+     "icon": "Dot",
+     "hidden": false,
+     "order": 0
+    },
+    {
+     "id": "f-transporte.publico",
+     "nameKey": "",
+     "customName": "publico",
+     "icon": "Dot",
+     "hidden": false,
+     "order": 1
+    }
+   ]
+  },
+  {
+   "id": "f-ahorro",
+   "nameKey": "",
+   "customName": "Ahorro",
+   "icon": "Home",
+   "hidden": false,
+   "order": 2,
+   "group": "fixed",
+   "role": "savings",
+   "subs": [
+    {
+     "id": "f-ahorro.meta",
+     "nameKey": "",
+     "customName": "meta",
+     "icon": "Dot",
+     "hidden": false,
+     "order": 0
+    },
+    {
+     "id": "f-ahorro.retiro",
+     "nameKey": "",
+     "customName": "retiro",
+     "icon": "Dot",
+     "hidden": false,
+     "order": 1
+    },
+    {
+     "id": "f-ahorro.emergencia",
+     "nameKey": "",
+     "customName": "emergencia",
+     "icon": "Dot",
+     "hidden": false,
+     "order": 2
+    }
+   ]
+  },
+  {
+   "id": "f-remesas",
+   "nameKey": "",
+   "customName": "Remesas",
+   "icon": "Home",
+   "hidden": false,
+   "order": 3,
+   "group": "fixed",
+   "role": "remittance",
+   "subs": [
+    {
+     "id": "f-remesas.envios",
+     "nameKey": "",
+     "customName": "envios",
+     "icon": "Dot",
+     "hidden": false,
+     "order": 0
+    }
+   ]
+  },
+  {
+   "id": "f-creditos",
+   "nameKey": "",
+   "customName": "Creditos",
+   "icon": "Home",
+   "hidden": false,
+   "order": 4,
+   "group": "fixed",
+   "role": "debt",
+   "subs": [
+    {
+     "id": "f-creditos.tarjetas",
+     "nameKey": "",
+     "customName": "tarjetas",
+     "icon": "Dot",
+     "hidden": false,
+     "order": 0
+    },
+    {
+     "id": "f-creditos.personal",
+     "nameKey": "",
+     "customName": "personal",
+     "icon": "Dot",
+     "hidden": false,
+     "order": 1
+    }
+   ]
+  },
+  {
+   "id": "f-alimentos",
+   "nameKey": "",
+   "customName": "Alimentos",
+   "icon": "Home",
+   "hidden": false,
+   "order": 5,
+   "group": "fixed",
+   "role": "food",
+   "subs": [
+    {
+     "id": "f-alimentos.despensa",
+     "nameKey": "",
+     "customName": "despensa",
+     "icon": "Dot",
+     "hidden": false,
+     "order": 0
+    }
+   ]
+  },
+  {
+   "id": "v-entretenimiento",
+   "nameKey": "",
+   "customName": "Ocio",
+   "icon": "Home",
+   "hidden": false,
+   "order": 6,
+   "group": "variable",
+   "role": "leisure",
+   "subs": [
+    {
+     "id": "v-entretenimiento.restaurantes",
+     "nameKey": "",
+     "customName": "restaurantes",
+     "icon": "Dot",
+     "hidden": false,
+     "order": 0
+    }
+   ]
+  },
+  {
+   "id": "v-hormiga",
+   "nameKey": "",
+   "customName": "Hormiga",
+   "icon": "Home",
+   "hidden": false,
+   "order": 7,
+   "group": "variable",
+   "role": "petty",
+   "subs": [
+    {
+     "id": "v-hormiga.cafe",
+     "nameKey": "",
+     "customName": "cafe",
+     "icon": "Dot",
+     "hidden": false,
+     "order": 0
+    }
+   ]
+  },
+  {
+   "id": "v-personales",
+   "nameKey": "",
+   "customName": "Personales",
+   "icon": "Home",
+   "hidden": false,
+   "order": 8,
+   "group": "variable",
+   "role": "personal",
+   "subs": [
+    {
+     "id": "v-personales.salud",
+     "nameKey": "",
+     "customName": "salud",
+     "icon": "Dot",
+     "hidden": false,
+     "order": 0
+    },
+    {
+     "id": "v-personales.ropa",
+     "nameKey": "",
+     "customName": "ropa",
+     "icon": "Dot",
+     "hidden": false,
+     "order": 1
+    }
+   ]
+  },
+  {
+   "id": "v-remesas",
+   "nameKey": "",
+   "customName": "Remesas sueltas",
+   "icon": "Home",
+   "hidden": false,
+   "order": 9,
+   "group": "variable",
+   "role": "remittance",
+   "subs": [
+    {
+     "id": "v-remesas.envios",
+     "nameKey": "",
+     "customName": "envios",
+     "icon": "Dot",
+     "hidden": false,
+     "order": 0
+    }
+   ]
+  }
+ ],
+ "purchases": [
+  {
+   "id": "p-otros",
+   "nameKey": "",
+   "customName": "Otros",
+   "icon": "Package",
+   "hidden": false,
+   "order": 0
+  }
+ ],
+ "catalog": []
+}

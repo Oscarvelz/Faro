@@ -1,0 +1,9 @@
+# El oído grande vive fuera del repo. Ningún peso entra aquí.
+oido-grande/
+**/manifest.json
+**/vocab.json
+**/cabeza.json
+**/parte-*
+**/*.onnx
+**/*.bin
+arnes/__pycache__/

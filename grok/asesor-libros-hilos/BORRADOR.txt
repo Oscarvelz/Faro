@@ -1,0 +1,3 @@
+Etapa A. Borrador sin sellar.
+No se corrió ningún turno de M1 a M6.
+La etapa B espera la lectura de las claves.

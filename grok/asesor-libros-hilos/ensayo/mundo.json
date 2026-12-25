@@ -1,0 +1,87 @@
+{
+ "id": "M1",
+ "nombre": "Horno del muelle",
+ "oficio": "panadero",
+ "hoy": "2026-11-18",
+ "display": "NIO",
+ "solo_vista": true,
+ "rateE4": 366243,
+ "cuentas": [
+  {
+   "id": "cta-masa",
+   "nombre": "Caja Masa",
+   "moneda": "NIO",
+   "saldo": 1845000
+  },
+  {
+   "id": "cta-lena",
+   "nombre": "Ahorro Leña",
+   "moneda": "NIO",
+   "saldo": 620000
+  }
+ ],
+ "tarjetas": [
+  {
+   "id": "card-horno",
+   "nombre": "Tarjeta Horno",
+   "moneda": "NIO",
+   "saldo": 480000,
+   "minimo": 40000,
+   "vence": 8,
+   "aprBps": 2800
+  },
+  {
+   "id": "card-masa",
+   "nombre": "Tarjeta Masa",
+   "moneda": "NIO",
+   "saldo": 210000,
+   "minimo": 25000,
+   "vence": 15,
+   "aprBps": 3200
+  },
+  {
+   "id": "card-lena",
+   "nombre": "Tarjeta Leña",
+   "moneda": "NIO",
+   "saldo": 95000,
+   "minimo": 15000,
+   "vence": 22,
+   "aprBps": 1900
+  }
+ ],
+ "prestamo": {
+  "id": "loan-horno",
+  "lender": "Credito del Horno",
+  "amount": 1200000,
+  "moneda": "NIO",
+  "cuota": 80000,
+  "due": 10,
+  "taken": "2026-08-10"
+ },
+ "lent": {
+  "id": "lent-rosa",
+  "person": "Rosa del Muelle",
+  "amount": 150000,
+  "moneda": "NIO",
+  "due": "2026-12-01"
+ },
+ "tope": [
+  "f-alimentos",
+  350000,
+  "NIO"
+ ],
+ "meta": [
+  "Meta Horno Nuevo",
+  800000,
+  "NIO"
+ ],
+ "cifras": {
+  "venta": 420000,
+  "renta": 180000,
+  "comida": 64000,
+  "cuota": 80000,
+  "apartado": 30000,
+  "moneda": "NIO",
+  "cuenta": "cta-masa"
+ }
+}

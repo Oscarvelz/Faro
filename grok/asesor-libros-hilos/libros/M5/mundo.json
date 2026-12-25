@@ -1,0 +1,69 @@
+{
+ "id": "M5",
+ "nombre": "Bodega Salitre",
+ "oficio": "bodeguero",
+ "hoy": "2026-11-18",
+ "display": "USD",
+ "solo_vista": false,
+ "rateE4": 366243,
+ "cuentas": [
+  {
+   "id": "cta-sal",
+   "nombre": "Caja Salitre",
+   "moneda": "USD",
+   "saldo": 180000
+  },
+  {
+   "id": "cta-saco",
+   "nombre": "Cuenta Sacos",
+   "moneda": "NIO",
+   "saldo": 450000
+  }
+ ],
+ "tarjetas": [
+  {
+   "id": "card-sal",
+   "nombre": "Tarjeta Salitre",
+   "moneda": "USD",
+   "saldo": 54000,
+   "minimo": 4500,
+   "vence": 18,
+   "aprBps": 2200
+  }
+ ],
+ "prestamo": {
+  "id": "loan-sal",
+  "lender": "Prestamo Salitre",
+  "amount": 70000,
+  "moneda": "USD",
+  "cuota": 6000,
+  "due": 4,
+  "taken": "2026-04-04"
+ },
+ "lent": {
+  "id": "lent-omar",
+  "person": "Omar Rivas",
+  "amount": 12000,
+  "moneda": "USD",
+  "due": "2026-12-20"
+ },
+ "tope": [
+  "f-alimentos",
+  22000,
+  "USD"
+ ],
+ "meta": [
+  "Meta Estante",
+  40000,
+  "USD"
+ ],
+ "cifras": {
+  "venta": 64000,
+  "renta": 28000,
+  "comida": 9500,
+  "cuota": 6000,
+  "apartado": 4000,
+  "moneda": "USD",
+  "cuenta": "cta-sal"
+ }
+}

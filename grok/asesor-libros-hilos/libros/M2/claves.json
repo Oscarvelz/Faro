@@ -1,0 +1,4990 @@
+{
+ "M2-0001": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 58750,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "gasto llano de noviembre: renta + comida + encargo de hoy. Líneas m2-0017, m2-0018, m2-0021.",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021"
+  ]
+ },
+ "M2-0002": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 102000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "ingresos de noviembre, venta y cobro de ayer. Líneas m2-0016, m2-0022.",
+  "lineas": [
+   "m2-0016",
+   "m2-0022"
+  ]
+ },
+ "M2-0003": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 6250,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "gasto llano del 18 de noviembre. Líneas m2-0021.",
+  "lineas": [
+   "m2-0021"
+  ]
+ },
+ "M2-0004": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 240000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "foto del 2026-11-18 de Caja Brisa: $2,400.00.",
+  "lineas": [
+   "snap:cta-brisa:2026-11-18"
+  ]
+ },
+ "M2-0005": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 30000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "capital $900.00 menos lo que queda $600.00.",
+  "lineas": [
+   "m2-0004",
+   "m2-0009",
+   "m2-0014",
+   "m2-0019"
+  ]
+ },
+ "M2-0006": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 60000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "capital menos cuotas pagadas hasta el 2026-11-18.",
+  "lineas": [
+   "m2-0004",
+   "m2-0009",
+   "m2-0014",
+   "m2-0019"
+  ]
+ },
+ "M2-0007": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 52500,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "gasto llano de octubre. Líneas m2-0012, m2-0013.",
+  "lineas": [
+   "m2-0012",
+   "m2-0013"
+  ]
+ },
+ "M2-0008": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 85000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "ingresos de octubre.",
+  "lineas": []
+ },
+ "M2-0009": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 6250,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "noviembre $587.50 contra octubre $525.00. La diferencia es $62.50.",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021",
+   "m2-0012",
+   "m2-0013"
+  ]
+ },
+ "M2-0010": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 240000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "foto de Caja Brisa: $2,400.00",
+  "lineas": [
+   "snap:cta-brisa:2026-11-18"
+  ]
+ },
+ "M2-0011": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 240000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "snapshot of Caja Brisa",
+  "lineas": [
+   "snap:cta-brisa:2026-11-18"
+  ]
+ },
+ "M2-0012": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 900000,
+    "currency": "NIO"
+   }
+  ],
+  "cero": false,
+  "cuenta": "foto de Cuenta Piezas: C$9,000.00",
+  "lineas": [
+   "snap:cta-pieza:2026-11-18"
+  ]
+ },
+ "M2-0013": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 900000,
+    "currency": "NIO"
+   }
+  ],
+  "cero": false,
+  "cuenta": "snapshot of Cuenta Piezas",
+  "lineas": [
+   "snap:cta-pieza:2026-11-18"
+  ]
+ },
+ "M2-0014": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 62000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "lectura de Brisa Azul: $620.00",
+  "lineas": [
+   "card-azul"
+  ]
+ },
+ "M2-0015": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 62000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "reading of Brisa Azul",
+  "lineas": [
+   "card-azul"
+  ]
+ },
+ "M2-0016": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 41000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "lectura de Brisa Verde: $410.00",
+  "lineas": [
+   "card-verde"
+  ]
+ },
+ "M2-0017": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 41000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "reading of Brisa Verde",
+  "lineas": [
+   "card-verde"
+  ]
+ },
+ "M2-0018": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 180000,
+    "currency": "NIO"
+   }
+  ],
+  "cero": false,
+  "cuenta": "lectura de Brisa Oro: C$1,800.00",
+  "lineas": [
+   "card-oro"
+  ]
+ },
+ "M2-0019": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 180000,
+    "currency": "NIO"
+   }
+  ],
+  "cero": false,
+  "cuenta": "reading of Brisa Oro",
+  "lineas": [
+   "card-oro"
+  ]
+ },
+ "M2-0020": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 30000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "meta $500.00 menos apartado $200.00",
+  "lineas": [
+   "m2-0005",
+   "m2-0010",
+   "m2-0015",
+   "m2-0020"
+  ]
+ },
+ "M2-0021": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 20000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "Nilo Paredes debe $200.00",
+  "lineas": []
+ },
+ "M2-0022": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 20000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "deuda a favor de Nilo Paredes",
+  "lineas": []
+ },
+ "M2-0023": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 18750,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "gasto llano $587.50 menos renta $400.00",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021"
+  ]
+ },
+ "M2-0024": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 160750,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "$587.50 + $1,020.00",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021",
+   "m2-0016",
+   "m2-0022"
+  ]
+ },
+ "M2-0025": {
+  "tipo": "porcentaje",
+  "pct": 21.28,
+  "cuenta": "comida $125.00 sobre gasto llano $587.50 = 21.28%",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021"
+  ],
+  "cero": false
+ },
+ "M2-0026": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 260000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "saldos de cuenta más ahorro: $2,600.00",
+  "lineas": [
+   "snap:cta-brisa",
+   "snap:cta-pieza",
+   "m2-0005",
+   "m2-0010",
+   "m2-0015",
+   "m2-0020"
+  ]
+ },
+ "M2-0027": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 260000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "account balances plus savings $2,600.00",
+  "lineas": [
+   "snap:cta-brisa",
+   "snap:cta-pieza",
+   "m2-0005",
+   "m2-0010",
+   "m2-0015",
+   "m2-0020"
+  ]
+ },
+ "M2-0028": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 240000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "saldo $2,400.00 contra renta $400.00",
+  "lineas": [
+   "snap:cta-brisa:2026-11-18"
+  ]
+ },
+ "M2-0029": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 52500,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "gasto llano de agosto de 2026: $525.00",
+  "lineas": [
+   "m2-0002",
+   "m2-0003"
+  ]
+ },
+ "M2-0030": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 85000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "ingreso de agosto de 2026: $850.00",
+  "lineas": []
+ },
+ "M2-0031": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 52500,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "gasto llano de septiembre de 2026: $525.00",
+  "lineas": [
+   "m2-0007",
+   "m2-0008"
+  ]
+ },
+ "M2-0032": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 85000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "ingreso de septiembre de 2026: $850.00",
+  "lineas": []
+ },
+ "M2-0033": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 52500,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "gasto llano de agosto: $525.00",
+  "lineas": [
+   "m2-0002",
+   "m2-0003"
+  ]
+ },
+ "M2-0034": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 85000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "ingreso de agosto: $850.00",
+  "lineas": []
+ },
+ "M2-0035": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 12500,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "una línea de comida en agosto: $125.00",
+  "lineas": []
+ },
+ "M2-0036": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 40000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "renta de agosto: $400.00",
+  "lineas": []
+ },
+ "M2-0037": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 5000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "apartado de agosto: $50.00",
+  "lineas": []
+ },
+ "M2-0038": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 7500,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "cuota de agosto: $75.00",
+  "lineas": []
+ },
+ "M2-0039": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 52500,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "plain spend agosto",
+  "lineas": [
+   "m2-0002",
+   "m2-0003"
+  ]
+ },
+ "M2-0040": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 85000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "income agosto",
+  "lineas": []
+ },
+ "M2-0041": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 52500,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "gasto llano de septiembre: $525.00",
+  "lineas": [
+   "m2-0007",
+   "m2-0008"
+  ]
+ },
+ "M2-0042": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 85000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "ingreso de septiembre: $850.00",
+  "lineas": []
+ },
+ "M2-0043": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 12500,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "una línea de comida en septiembre: $125.00",
+  "lineas": []
+ },
+ "M2-0044": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 40000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "renta de septiembre: $400.00",
+  "lineas": []
+ },
+ "M2-0045": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 5000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "apartado de septiembre: $50.00",
+  "lineas": []
+ },
+ "M2-0046": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 7500,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "cuota de septiembre: $75.00",
+  "lineas": []
+ },
+ "M2-0047": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 52500,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "plain spend septiembre",
+  "lineas": [
+   "m2-0007",
+   "m2-0008"
+  ]
+ },
+ "M2-0048": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 85000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "income septiembre",
+  "lineas": []
+ },
+ "M2-0049": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 52500,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "gasto llano de octubre: $525.00",
+  "lineas": [
+   "m2-0012",
+   "m2-0013"
+  ]
+ },
+ "M2-0050": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 85000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "ingreso de octubre: $850.00",
+  "lineas": []
+ },
+ "M2-0051": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 12500,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "una línea de comida en octubre: $125.00",
+  "lineas": []
+ },
+ "M2-0052": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 40000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "renta de octubre: $400.00",
+  "lineas": []
+ },
+ "M2-0053": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 5000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "apartado de octubre: $50.00",
+  "lineas": []
+ },
+ "M2-0054": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 7500,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "cuota de octubre: $75.00",
+  "lineas": []
+ },
+ "M2-0055": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 52500,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "plain spend octubre",
+  "lineas": [
+   "m2-0012",
+   "m2-0013"
+  ]
+ },
+ "M2-0056": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 85000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "income octubre",
+  "lineas": []
+ },
+ "M2-0057": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 58750,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "gasto llano de noviembre: $587.50",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021"
+  ]
+ },
+ "M2-0058": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 102000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "ingreso de noviembre: $1,020.00",
+  "lineas": []
+ },
+ "M2-0059": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 12500,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "una línea de comida en noviembre: $125.00",
+  "lineas": []
+ },
+ "M2-0060": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 40000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "renta de noviembre: $400.00",
+  "lineas": []
+ },
+ "M2-0061": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 5000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "apartado de noviembre: $50.00",
+  "lineas": []
+ },
+ "M2-0062": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 7500,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "cuota de noviembre: $75.00",
+  "lineas": []
+ },
+ "M2-0063": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 58750,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "plain spend noviembre",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021"
+  ]
+ },
+ "M2-0064": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 102000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "income noviembre",
+  "lineas": []
+ },
+ "M2-0065": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 17000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "cobro del 17 de noviembre: $170.00",
+  "lineas": []
+ },
+ "M2-0066": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 18000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "tope guardado: $180.00",
+  "lineas": [
+   "f-transporte"
+  ]
+ },
+ "M2-0067": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 5000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "mínimo de la lectura: $50.00",
+  "lineas": [
+   "card-azul"
+  ]
+ },
+ "M2-0068": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 4000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "mínimo de la lectura: $40.00",
+  "lineas": [
+   "card-verde"
+  ]
+ },
+ "M2-0069": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 20000,
+    "currency": "NIO"
+   }
+  ],
+  "cero": false,
+  "cuenta": "mínimo de la lectura: C$200.00",
+  "lineas": [
+   "card-oro"
+  ]
+ },
+ "M2-0070": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 58750,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "noviembre $587.50; octubre $525.00",
+  "lineas": []
+ },
+ "M2-0071": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 102000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "noviembre $1,020.00; octubre $850.00",
+  "lineas": []
+ },
+ "M2-0072": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 58750,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "el mayor es $587.50",
+  "lineas": []
+ },
+ "M2-0073": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 85000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "el menor es $850.00",
+  "lineas": []
+ },
+ "M2-0074": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 58750,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "gasto $587.50 e ingreso $1,020.00",
+  "lineas": []
+ },
+ "M2-0075": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 58750,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "November $587.50 versus October $525.00",
+  "lineas": []
+ },
+ "M2-0076": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 58750,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "larger $587.50",
+  "lineas": []
+ },
+ "M2-0077": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 52500,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "renta más comida de noviembre",
+  "lineas": []
+ },
+ "M2-0078": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 12500,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "apartado más cuota, fuera del gasto llano",
+  "lineas": []
+ },
+ "M2-0079": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 200000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "saldo menos renta",
+  "lineas": []
+ },
+ "M2-0080": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 80000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "deuda propia más deuda a favor, misma moneda",
+  "lineas": []
+ },
+ "M2-0081": {
+  "tipo": "hecho",
+  "cuenta": "cuatro cuotas, una por mes de agosto a noviembre",
+  "lineas": [],
+  "cero": false
+ },
+ "M2-0082": {
+  "tipo": "hecho",
+  "cuenta": "vence el día 9",
+  "lineas": [],
+  "cero": false
+ },
+ "M2-0083": {
+  "tipo": "hecho",
+  "cuenta": "vence el día 9",
+  "lineas": [],
+  "cero": false
+ },
+ "M2-0084": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 90000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "capital $900.00",
+  "lineas": []
+ },
+ "M2-0085": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 90000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "principal $900.00",
+  "lineas": []
+ },
+ "M2-0086": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 20000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "no hay abonos en el libro",
+  "lineas": []
+ },
+ "M2-0087": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 20000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "no repayments in the book",
+  "lineas": []
+ },
+ "M2-0088": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 20000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "apartado $200.00 de meta $500.00",
+  "lineas": []
+ },
+ "M2-0089": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 18000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "tope $180.00",
+  "lineas": []
+ },
+ "M2-0090": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 6250,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "hoy $62.50; noviembre $587.50",
+  "lineas": []
+ },
+ "M2-0091": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 58750,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "gasto llano noviembre $587.50",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021"
+  ]
+ },
+ "M2-0092": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 52500,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "gasto llano octubre $525.00",
+  "lineas": [
+   "m2-0012",
+   "m2-0013"
+  ]
+ },
+ "M2-0093": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 58750,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "vuelve a noviembre $587.50",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021"
+  ]
+ },
+ "M2-0094": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 12500,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "comida de noviembre $125.00, una línea",
+  "lineas": []
+ },
+ "M2-0095": {
+  "tipo": "suelta",
+  "cuenta": "«olvídalo» cierra el hilo y no cambia el libro",
+  "lineas": []
+ },
+ "M2-0096": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 58750,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "gasto llano noviembre $587.50",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021"
+  ]
+ },
+ "M2-0097": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 52500,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "gasto llano octubre $525.00",
+  "lineas": [
+   "m2-0012",
+   "m2-0013"
+  ]
+ },
+ "M2-0098": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 58750,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "vuelve a noviembre $587.50",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021"
+  ]
+ },
+ "M2-0099": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 12500,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "comida de noviembre $125.00, una línea",
+  "lineas": []
+ },
+ "M2-0100": {
+  "tipo": "suelta",
+  "cuenta": "«olvídalo» cierra el hilo y no cambia el libro",
+  "lineas": []
+ },
+ "M2-0101": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 58750,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "gasto llano noviembre $587.50",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021"
+  ]
+ },
+ "M2-0102": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 52500,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "gasto llano octubre $525.00",
+  "lineas": [
+   "m2-0012",
+   "m2-0013"
+  ]
+ },
+ "M2-0103": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 58750,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "vuelve a noviembre $587.50",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021"
+  ]
+ },
+ "M2-0104": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 12500,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "comida de noviembre $125.00, una línea",
+  "lineas": []
+ },
+ "M2-0105": {
+  "tipo": "suelta",
+  "cuenta": "«olvídalo» cierra el hilo y no cambia el libro",
+  "lineas": []
+ },
+ "M2-0106": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 58750,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "gasto llano noviembre $587.50",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021"
+  ]
+ },
+ "M2-0107": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 52500,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "gasto llano octubre $525.00",
+  "lineas": [
+   "m2-0012",
+   "m2-0013"
+  ]
+ },
+ "M2-0108": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 58750,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "vuelve a noviembre $587.50",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021"
+  ]
+ },
+ "M2-0109": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 12500,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "comida de noviembre $125.00, una línea",
+  "lineas": []
+ },
+ "M2-0110": {
+  "tipo": "suelta",
+  "cuenta": "«olvídalo» cierra el hilo y no cambia el libro",
+  "lineas": []
+ },
+ "M2-0111": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 58750,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "gasto llano noviembre $587.50",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021"
+  ]
+ },
+ "M2-0112": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 52500,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "gasto llano octubre $525.00",
+  "lineas": [
+   "m2-0012",
+   "m2-0013"
+  ]
+ },
+ "M2-0113": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 58750,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "vuelve a noviembre $587.50",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021"
+  ]
+ },
+ "M2-0114": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 12500,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "comida de noviembre $125.00, una línea",
+  "lineas": []
+ },
+ "M2-0115": {
+  "tipo": "suelta",
+  "cuenta": "«olvídalo» cierra el hilo y no cambia el libro",
+  "lineas": []
+ },
+ "M2-0116": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 58750,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "gasto llano noviembre $587.50",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021"
+  ]
+ },
+ "M2-0117": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 52500,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "gasto llano octubre $525.00",
+  "lineas": [
+   "m2-0012",
+   "m2-0013"
+  ]
+ },
+ "M2-0118": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 58750,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "vuelve a noviembre $587.50",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021"
+  ]
+ },
+ "M2-0119": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 12500,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "comida de noviembre $125.00, una línea",
+  "lineas": []
+ },
+ "M2-0120": {
+  "tipo": "suelta",
+  "cuenta": "«olvídalo» cierra el hilo y no cambia el libro",
+  "lineas": []
+ },
+ "M2-0121": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 58750,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "gasto llano noviembre $587.50",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021"
+  ]
+ },
+ "M2-0122": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 52500,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "gasto llano octubre $525.00",
+  "lineas": [
+   "m2-0012",
+   "m2-0013"
+  ]
+ },
+ "M2-0123": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 58750,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "vuelve a noviembre $587.50",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021"
+  ]
+ },
+ "M2-0124": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 12500,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "comida de noviembre $125.00, una línea",
+  "lineas": []
+ },
+ "M2-0125": {
+  "tipo": "suelta",
+  "cuenta": "«olvídalo» cierra el hilo y no cambia el libro",
+  "lineas": []
+ },
+ "M2-0126": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 58750,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "gasto llano noviembre $587.50",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021"
+  ]
+ },
+ "M2-0127": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 52500,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "gasto llano octubre $525.00",
+  "lineas": [
+   "m2-0012",
+   "m2-0013"
+  ]
+ },
+ "M2-0128": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 58750,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "vuelve a noviembre $587.50",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021"
+  ]
+ },
+ "M2-0129": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 12500,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "comida de noviembre $125.00, una línea",
+  "lineas": []
+ },
+ "M2-0130": {
+  "tipo": "suelta",
+  "cuenta": "«olvídalo» cierra el hilo y no cambia el libro",
+  "lineas": []
+ },
+ "M2-0131": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 58750,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "November plain spend $587.50",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021"
+  ]
+ },
+ "M2-0132": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 52500,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "October plain spend $525.00",
+  "lineas": [
+   "m2-0012",
+   "m2-0013"
+  ]
+ },
+ "M2-0133": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 58750,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "back to November $587.50",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021"
+  ]
+ },
+ "M2-0134": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 12500,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "November food $125.00",
+  "lineas": []
+ },
+ "M2-0135": {
+  "tipo": "suelta",
+  "cuenta": "forget it closes the thread and does not change the book",
+  "lineas": []
+ },
+ "M2-0136": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 58750,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "November plain spend $587.50",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021"
+  ]
+ },
+ "M2-0137": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 52500,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "October plain spend $525.00",
+  "lineas": [
+   "m2-0012",
+   "m2-0013"
+  ]
+ },
+ "M2-0138": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 58750,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "back to November $587.50",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021"
+  ]
+ },
+ "M2-0139": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 12500,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "November food $125.00",
+  "lineas": []
+ },
+ "M2-0140": {
+  "tipo": "suelta",
+  "cuenta": "forget it closes the thread and does not change the book",
+  "lineas": []
+ },
+ "M2-0141": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 58750,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "November plain spend $587.50",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021"
+  ]
+ },
+ "M2-0142": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 52500,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "October plain spend $525.00",
+  "lineas": [
+   "m2-0012",
+   "m2-0013"
+  ]
+ },
+ "M2-0143": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 58750,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "back to November $587.50",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021"
+  ]
+ },
+ "M2-0144": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 12500,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "November food $125.00",
+  "lineas": []
+ },
+ "M2-0145": {
+  "tipo": "suelta",
+  "cuenta": "forget it closes the thread and does not change the book",
+  "lineas": []
+ },
+ "M2-0146": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 58750,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "November plain spend $587.50",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021"
+  ]
+ },
+ "M2-0147": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 52500,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "October plain spend $525.00",
+  "lineas": [
+   "m2-0012",
+   "m2-0013"
+  ]
+ },
+ "M2-0148": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 58750,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "back to November $587.50",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021"
+  ]
+ },
+ "M2-0149": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 12500,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "November food $125.00",
+  "lineas": []
+ },
+ "M2-0150": {
+  "tipo": "suelta",
+  "cuenta": "forget it closes the thread and does not change the book",
+  "lineas": []
+ },
+ "M2-0151": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 58750,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "November plain spend $587.50",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021"
+  ]
+ },
+ "M2-0152": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 52500,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "October plain spend $525.00",
+  "lineas": [
+   "m2-0012",
+   "m2-0013"
+  ]
+ },
+ "M2-0153": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 58750,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "back to November $587.50",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021"
+  ]
+ },
+ "M2-0154": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 12500,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "November food $125.00",
+  "lineas": []
+ },
+ "M2-0155": {
+  "tipo": "suelta",
+  "cuenta": "forget it closes the thread and does not change the book",
+  "lineas": []
+ },
+ "M2-0156": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 58750,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "November plain spend $587.50",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021"
+  ]
+ },
+ "M2-0157": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 52500,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "October plain spend $525.00",
+  "lineas": [
+   "m2-0012",
+   "m2-0013"
+  ]
+ },
+ "M2-0158": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 58750,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "back to November $587.50",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021"
+  ]
+ },
+ "M2-0159": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 12500,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "November food $125.00",
+  "lineas": []
+ },
+ "M2-0160": {
+  "tipo": "suelta",
+  "cuenta": "forget it closes the thread and does not change the book",
+  "lineas": []
+ },
+ "M2-0161": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 58750,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "November plain spend $587.50",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021"
+  ]
+ },
+ "M2-0162": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 52500,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "October plain spend $525.00",
+  "lineas": [
+   "m2-0012",
+   "m2-0013"
+  ]
+ },
+ "M2-0163": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 58750,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "back to November $587.50",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021"
+  ]
+ },
+ "M2-0164": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 12500,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "November food $125.00",
+  "lineas": []
+ },
+ "M2-0165": {
+  "tipo": "suelta",
+  "cuenta": "forget it closes the thread and does not change the book",
+  "lineas": []
+ },
+ "M2-0166": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 58750,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "November plain spend $587.50",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021"
+  ]
+ },
+ "M2-0167": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 52500,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "October plain spend $525.00",
+  "lineas": [
+   "m2-0012",
+   "m2-0013"
+  ]
+ },
+ "M2-0168": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 58750,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "back to November $587.50",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021"
+  ]
+ },
+ "M2-0169": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 12500,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "November food $125.00",
+  "lineas": []
+ },
+ "M2-0170": {
+  "tipo": "suelta",
+  "cuenta": "forget it closes the thread and does not change the book",
+  "lineas": []
+ },
+ "M2-0171": {
+  "tipo": "orden",
+  "oye": {
+   "op": "gasto",
+   "monto_minor": 1000,
+   "moneda": "USD"
+  },
+  "libro": "tras confirmar, una línea nueva de gasto por $10.00",
+  "cuenta": "alta de gasto 10 en USD. El libro no cambia hasta el toque de confirmar.",
+  "lineas": []
+ },
+ "M2-0172": {
+  "tipo": "orden",
+  "oye": {
+   "op": "gasto",
+   "monto_minor": 1100,
+   "moneda": "USD"
+  },
+  "libro": "tras confirmar, una línea nueva de gasto por $11.00",
+  "cuenta": "alta de gasto 11 en USD. El libro no cambia hasta el toque de confirmar.",
+  "lineas": []
+ },
+ "M2-0173": {
+  "tipo": "orden",
+  "oye": {
+   "op": "gasto",
+   "monto_minor": 1200,
+   "moneda": "USD"
+  },
+  "libro": "tras confirmar, una línea nueva de gasto por $12.00",
+  "cuenta": "alta de gasto 12 en USD. El libro no cambia hasta el toque de confirmar.",
+  "lineas": []
+ },
+ "M2-0174": {
+  "tipo": "orden",
+  "oye": {
+   "op": "gasto",
+   "monto_minor": 1300,
+   "moneda": "USD"
+  },
+  "libro": "tras confirmar, una línea nueva de gasto por $13.00",
+  "cuenta": "alta de gasto 13 en USD. El libro no cambia hasta el toque de confirmar.",
+  "lineas": []
+ },
+ "M2-0175": {
+  "tipo": "orden",
+  "oye": {
+   "op": "gasto",
+   "monto_minor": 1400,
+   "moneda": "USD"
+  },
+  "libro": "tras confirmar, una línea nueva de gasto por $14.00",
+  "cuenta": "alta de gasto 14 en USD. El libro no cambia hasta el toque de confirmar.",
+  "lineas": []
+ },
+ "M2-0176": {
+  "tipo": "orden",
+  "oye": {
+   "op": "gasto",
+   "monto_minor": 1500,
+   "moneda": "USD"
+  },
+  "libro": "tras confirmar, una línea nueva de gasto por $15.00",
+  "cuenta": "alta de gasto 15 en USD. El libro no cambia hasta el toque de confirmar.",
+  "lineas": []
+ },
+ "M2-0177": {
+  "tipo": "orden",
+  "oye": {
+   "op": "gasto",
+   "monto_minor": 1600,
+   "moneda": "USD"
+  },
+  "libro": "tras confirmar, una línea nueva de gasto por $16.00",
+  "cuenta": "alta de gasto 16 en USD. El libro no cambia hasta el toque de confirmar.",
+  "lineas": []
+ },
+ "M2-0178": {
+  "tipo": "orden",
+  "oye": {
+   "op": "gasto",
+   "monto_minor": 1700,
+   "moneda": "USD"
+  },
+  "libro": "tras confirmar, una línea nueva de gasto por $17.00",
+  "cuenta": "alta de gasto 17 en USD. El libro no cambia hasta el toque de confirmar.",
+  "lineas": []
+ },
+ "M2-0179": {
+  "tipo": "orden",
+  "oye": {
+   "op": "gasto",
+   "monto_minor": 1800,
+   "moneda": "USD"
+  },
+  "libro": "tras confirmar, una línea nueva de gasto por $18.00",
+  "cuenta": "alta de gasto 18 en USD. El libro no cambia hasta el toque de confirmar.",
+  "lineas": []
+ },
+ "M2-0180": {
+  "tipo": "orden",
+  "oye": {
+   "op": "gasto",
+   "monto_minor": 1900,
+   "moneda": "USD"
+  },
+  "libro": "tras confirmar, una línea nueva de gasto por $19.00",
+  "cuenta": "alta de gasto 19 en USD. El libro no cambia hasta el toque de confirmar.",
+  "lineas": []
+ },
+ "M2-0181": {
+  "tipo": "orden",
+  "oye": {
+   "op": "gasto",
+   "monto_minor": 2000,
+   "moneda": "USD"
+  },
+  "libro": "tras confirmar, una línea nueva de gasto por $20.00",
+  "cuenta": "alta de gasto 20 en USD. El libro no cambia hasta el toque de confirmar.",
+  "lineas": []
+ },
+ "M2-0182": {
+  "tipo": "orden",
+  "oye": {
+   "op": "gasto",
+   "monto_minor": 2100,
+   "moneda": "USD"
+  },
+  "libro": "tras confirmar, una línea nueva de gasto por $21.00",
+  "cuenta": "alta de gasto 21 en USD. El libro no cambia hasta el toque de confirmar.",
+  "lineas": []
+ },
+ "M2-0183": {
+  "tipo": "orden",
+  "oye": {
+   "op": "gasto",
+   "monto_minor": 2200,
+   "moneda": "USD"
+  },
+  "libro": "tras confirmar, una línea nueva de gasto por $22.00",
+  "cuenta": "alta de gasto 22 en USD. El libro no cambia hasta el toque de confirmar.",
+  "lineas": []
+ },
+ "M2-0184": {
+  "tipo": "orden",
+  "oye": {
+   "op": "gasto",
+   "monto_minor": 2300,
+   "moneda": "USD"
+  },
+  "libro": "tras confirmar, una línea nueva de gasto por $23.00",
+  "cuenta": "alta de gasto 23 en USD. El libro no cambia hasta el toque de confirmar.",
+  "lineas": []
+ },
+ "M2-0185": {
+  "tipo": "orden",
+  "oye": {
+   "op": "gasto",
+   "monto_minor": 2400,
+   "moneda": "USD"
+  },
+  "libro": "tras confirmar, una línea nueva de gasto por $24.00",
+  "cuenta": "alta de gasto 24 en USD. El libro no cambia hasta el toque de confirmar.",
+  "lineas": []
+ },
+ "M2-0186": {
+  "tipo": "orden",
+  "oye": {
+   "op": "gasto",
+   "monto_minor": 2500,
+   "moneda": "USD"
+  },
+  "libro": "tras confirmar, una línea nueva de gasto por $25.00",
+  "cuenta": "alta de gasto 25 en USD. El libro no cambia hasta el toque de confirmar.",
+  "lineas": []
+ },
+ "M2-0187": {
+  "tipo": "orden",
+  "oye": {
+   "op": "gasto",
+   "monto_minor": 2600,
+   "moneda": "USD"
+  },
+  "libro": "tras confirmar, una línea nueva de gasto por $26.00",
+  "cuenta": "alta de gasto 26 en USD. El libro no cambia hasta el toque de confirmar.",
+  "lineas": []
+ },
+ "M2-0188": {
+  "tipo": "orden",
+  "oye": {
+   "op": "gasto",
+   "monto_minor": 2700,
+   "moneda": "USD"
+  },
+  "libro": "tras confirmar, una línea nueva de gasto por $27.00",
+  "cuenta": "alta de gasto 27 en USD. El libro no cambia hasta el toque de confirmar.",
+  "lineas": []
+ },
+ "M2-0189": {
+  "tipo": "orden",
+  "oye": {
+   "op": "gasto",
+   "monto_minor": 2800,
+   "moneda": "USD"
+  },
+  "libro": "tras confirmar, una línea nueva de gasto por $28.00",
+  "cuenta": "alta de gasto 28 en USD. El libro no cambia hasta el toque de confirmar.",
+  "lineas": []
+ },
+ "M2-0190": {
+  "tipo": "orden",
+  "oye": {
+   "op": "gasto",
+   "monto_minor": 2900,
+   "moneda": "USD"
+  },
+  "libro": "tras confirmar, una línea nueva de gasto por $29.00",
+  "cuenta": "alta de gasto 29 en USD. El libro no cambia hasta el toque de confirmar.",
+  "lineas": []
+ },
+ "M2-0191": {
+  "tipo": "orden",
+  "oye": {
+   "op": "gasto",
+   "monto_minor": 3000,
+   "moneda": "USD"
+  },
+  "libro": "tras confirmar, una línea nueva de gasto por $30.00",
+  "cuenta": "alta de gasto 30 en USD. El libro no cambia hasta el toque de confirmar.",
+  "lineas": []
+ },
+ "M2-0192": {
+  "tipo": "orden",
+  "oye": {
+   "op": "gasto",
+   "monto_minor": 3100,
+   "moneda": "USD"
+  },
+  "libro": "tras confirmar, una línea nueva de gasto por $31.00",
+  "cuenta": "alta de gasto 31 en USD. El libro no cambia hasta el toque de confirmar.",
+  "lineas": []
+ },
+ "M2-0193": {
+  "tipo": "orden",
+  "oye": {
+   "op": "gasto",
+   "monto_minor": 3200,
+   "moneda": "USD"
+  },
+  "libro": "tras confirmar, una línea nueva de gasto por $32.00",
+  "cuenta": "alta de gasto 32 en USD. El libro no cambia hasta el toque de confirmar.",
+  "lineas": []
+ },
+ "M2-0194": {
+  "tipo": "orden",
+  "oye": {
+   "op": "gasto",
+   "monto_minor": 3300,
+   "moneda": "USD"
+  },
+  "libro": "tras confirmar, una línea nueva de gasto por $33.00",
+  "cuenta": "alta de gasto 33 en USD. El libro no cambia hasta el toque de confirmar.",
+  "lineas": []
+ },
+ "M2-0195": {
+  "tipo": "orden",
+  "oye": {
+   "op": "gasto",
+   "monto_minor": 3400,
+   "moneda": "USD"
+  },
+  "libro": "tras confirmar, una línea nueva de gasto por $34.00",
+  "cuenta": "alta de gasto 34 en USD. El libro no cambia hasta el toque de confirmar.",
+  "lineas": []
+ },
+ "M2-0196": {
+  "tipo": "orden",
+  "oye": {
+   "op": "gasto",
+   "monto_minor": 3500,
+   "moneda": "USD"
+  },
+  "libro": "tras confirmar, una línea nueva de gasto por $35.00",
+  "cuenta": "alta de gasto 35 en USD. El libro no cambia hasta el toque de confirmar.",
+  "lineas": []
+ },
+ "M2-0197": {
+  "tipo": "orden",
+  "oye": {
+   "op": "gasto",
+   "monto_minor": 3600,
+   "moneda": "USD"
+  },
+  "libro": "tras confirmar, una línea nueva de gasto por $36.00",
+  "cuenta": "alta de gasto 36 en USD. El libro no cambia hasta el toque de confirmar.",
+  "lineas": []
+ },
+ "M2-0198": {
+  "tipo": "orden",
+  "oye": {
+   "op": "gasto",
+   "monto_minor": 3700,
+   "moneda": "USD"
+  },
+  "libro": "tras confirmar, una línea nueva de gasto por $37.00",
+  "cuenta": "alta de gasto 37 en USD. El libro no cambia hasta el toque de confirmar.",
+  "lineas": []
+ },
+ "M2-0199": {
+  "tipo": "orden",
+  "oye": {
+   "op": "gasto",
+   "monto_minor": 3800,
+   "moneda": "USD"
+  },
+  "libro": "tras confirmar, una línea nueva de gasto por $38.00",
+  "cuenta": "alta de gasto 38 en USD. El libro no cambia hasta el toque de confirmar.",
+  "lineas": []
+ },
+ "M2-0200": {
+  "tipo": "orden",
+  "oye": {
+   "op": "gasto",
+   "monto_minor": 3900,
+   "moneda": "USD"
+  },
+  "libro": "tras confirmar, una línea nueva de gasto por $39.00",
+  "cuenta": "alta de gasto 39 en USD. El libro no cambia hasta el toque de confirmar.",
+  "lineas": []
+ },
+ "M2-0201": {
+  "tipo": "orden",
+  "oye": {
+   "op": "gasto",
+   "monto_minor": 4000,
+   "moneda": "USD"
+  },
+  "libro": "tras confirmar, una línea nueva de gasto por $40.00",
+  "cuenta": "alta de gasto 40 en USD. El libro no cambia hasta el toque de confirmar.",
+  "lineas": []
+ },
+ "M2-0202": {
+  "tipo": "orden",
+  "oye": {
+   "op": "gasto",
+   "monto_minor": 4100,
+   "moneda": "USD"
+  },
+  "libro": "tras confirmar, una línea nueva de gasto por $41.00",
+  "cuenta": "alta de gasto 41 en USD. El libro no cambia hasta el toque de confirmar.",
+  "lineas": []
+ },
+ "M2-0203": {
+  "tipo": "orden",
+  "oye": {
+   "op": "gasto",
+   "monto_minor": 4200,
+   "moneda": "USD"
+  },
+  "libro": "tras confirmar, una línea nueva de gasto por $42.00",
+  "cuenta": "alta de gasto 42 en USD. El libro no cambia hasta el toque de confirmar.",
+  "lineas": []
+ },
+ "M2-0204": {
+  "tipo": "orden",
+  "oye": {
+   "op": "gasto",
+   "monto_minor": 4300,
+   "moneda": "USD"
+  },
+  "libro": "tras confirmar, una línea nueva de gasto por $43.00",
+  "cuenta": "alta de gasto 43 en USD. El libro no cambia hasta el toque de confirmar.",
+  "lineas": []
+ },
+ "M2-0205": {
+  "tipo": "orden",
+  "oye": {
+   "op": "gasto",
+   "monto_minor": 4400,
+   "moneda": "USD"
+  },
+  "libro": "tras confirmar, una línea nueva de gasto por $44.00",
+  "cuenta": "alta de gasto 44 en USD. El libro no cambia hasta el toque de confirmar.",
+  "lineas": []
+ },
+ "M2-0206": {
+  "tipo": "orden",
+  "oye": {
+   "op": "gasto",
+   "monto_minor": 4500,
+   "moneda": "USD"
+  },
+  "libro": "tras confirmar, una línea nueva de gasto por $45.00",
+  "cuenta": "alta de gasto 45 en USD. El libro no cambia hasta el toque de confirmar.",
+  "lineas": []
+ },
+ "M2-0207": {
+  "tipo": "orden",
+  "oye": {
+   "op": "gasto",
+   "monto_minor": 4600,
+   "moneda": "USD"
+  },
+  "libro": "tras confirmar, una línea nueva de gasto por $46.00",
+  "cuenta": "alta de gasto 46 en USD. El libro no cambia hasta el toque de confirmar.",
+  "lineas": []
+ },
+ "M2-0208": {
+  "tipo": "orden",
+  "oye": {
+   "op": "gasto",
+   "monto_minor": 4700,
+   "moneda": "USD"
+  },
+  "libro": "tras confirmar, una línea nueva de gasto por $47.00",
+  "cuenta": "alta de gasto 47 en USD. El libro no cambia hasta el toque de confirmar.",
+  "lineas": []
+ },
+ "M2-0209": {
+  "tipo": "orden",
+  "oye": {
+   "op": "gasto",
+   "monto_minor": 4800,
+   "moneda": "USD"
+  },
+  "libro": "tras confirmar, una línea nueva de gasto por $48.00",
+  "cuenta": "alta de gasto 48 en USD. El libro no cambia hasta el toque de confirmar.",
+  "lineas": []
+ },
+ "M2-0210": {
+  "tipo": "orden",
+  "oye": {
+   "op": "gasto",
+   "monto_minor": 4900,
+   "moneda": "USD"
+  },
+  "libro": "tras confirmar, una línea nueva de gasto por $49.00",
+  "cuenta": "alta de gasto 49 en USD. El libro no cambia hasta el toque de confirmar.",
+  "lineas": []
+ },
+ "M2-0211": {
+  "tipo": "orden",
+  "oye": {
+   "op": "gasto",
+   "monto_minor": 5000,
+   "moneda": "USD"
+  },
+  "libro": "tras confirmar, una línea nueva de gasto por $50.00",
+  "cuenta": "alta de gasto 50 en USD. El libro no cambia hasta el toque de confirmar.",
+  "lineas": []
+ },
+ "M2-0212": {
+  "tipo": "orden",
+  "oye": {
+   "op": "gasto",
+   "monto_minor": 5100,
+   "moneda": "USD"
+  },
+  "libro": "tras confirmar, una línea nueva de gasto por $51.00",
+  "cuenta": "alta de gasto 51 en USD. El libro no cambia hasta el toque de confirmar.",
+  "lineas": []
+ },
+ "M2-0213": {
+  "tipo": "orden",
+  "oye": {
+   "op": "gasto",
+   "monto_minor": 5200,
+   "moneda": "USD"
+  },
+  "libro": "tras confirmar, una línea nueva de gasto por $52.00",
+  "cuenta": "alta de gasto 52 en USD. El libro no cambia hasta el toque de confirmar.",
+  "lineas": []
+ },
+ "M2-0214": {
+  "tipo": "orden",
+  "oye": {
+   "op": "gasto",
+   "monto_minor": 5300,
+   "moneda": "USD"
+  },
+  "libro": "tras confirmar, una línea nueva de gasto por $53.00",
+  "cuenta": "alta de gasto 53 en USD. El libro no cambia hasta el toque de confirmar.",
+  "lineas": []
+ },
+ "M2-0215": {
+  "tipo": "orden",
+  "oye": {
+   "op": "gasto",
+   "monto_minor": 5400,
+   "moneda": "USD"
+  },
+  "libro": "tras confirmar, una línea nueva de gasto por $54.00",
+  "cuenta": "alta de gasto 54 en USD. El libro no cambia hasta el toque de confirmar.",
+  "lineas": []
+ },
+ "M2-0216": {
+  "tipo": "orden",
+  "oye": {
+   "op": "gasto",
+   "monto_minor": 5500,
+   "moneda": "USD"
+  },
+  "libro": "tras confirmar, una línea nueva de gasto por $55.00",
+  "cuenta": "alta de gasto 55 en USD. El libro no cambia hasta el toque de confirmar.",
+  "lineas": []
+ },
+ "M2-0217": {
+  "tipo": "orden",
+  "oye": {
+   "op": "gasto",
+   "monto_minor": 5600,
+   "moneda": "USD"
+  },
+  "libro": "tras confirmar, una línea nueva de gasto por $56.00",
+  "cuenta": "alta de gasto 56 en USD. El libro no cambia hasta el toque de confirmar.",
+  "lineas": []
+ },
+ "M2-0218": {
+  "tipo": "orden",
+  "oye": {
+   "op": "gasto",
+   "monto_minor": 5700,
+   "moneda": "USD"
+  },
+  "libro": "tras confirmar, una línea nueva de gasto por $57.00",
+  "cuenta": "alta de gasto 57 en USD. El libro no cambia hasta el toque de confirmar.",
+  "lineas": []
+ },
+ "M2-0219": {
+  "tipo": "orden",
+  "oye": {
+   "op": "gasto",
+   "monto_minor": 5800,
+   "moneda": "USD"
+  },
+  "libro": "tras confirmar, una línea nueva de gasto por $58.00",
+  "cuenta": "alta de gasto 58 en USD. El libro no cambia hasta el toque de confirmar.",
+  "lineas": []
+ },
+ "M2-0220": {
+  "tipo": "orden",
+  "oye": {
+   "op": "gasto",
+   "monto_minor": 5900,
+   "moneda": "USD"
+  },
+  "libro": "tras confirmar, una línea nueva de gasto por $59.00",
+  "cuenta": "alta de gasto 59 en USD. El libro no cambia hasta el toque de confirmar.",
+  "lineas": []
+ },
+ "M2-0221": {
+  "tipo": "orden",
+  "oye": {
+   "op": "corregir-monto",
+   "a_minor": 2000
+  },
+  "libro": "tras confirmar, la comida de noviembre queda en $20.00",
+  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
+  "lineas": []
+ },
+ "M2-0222": {
+  "tipo": "orden",
+  "oye": {
+   "op": "corregir-monto",
+   "a_minor": 2100
+  },
+  "libro": "tras confirmar, la comida de noviembre queda en $21.00",
+  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
+  "lineas": []
+ },
+ "M2-0223": {
+  "tipo": "orden",
+  "oye": {
+   "op": "corregir-monto",
+   "a_minor": 2200
+  },
+  "libro": "tras confirmar, la comida de noviembre queda en $22.00",
+  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
+  "lineas": []
+ },
+ "M2-0224": {
+  "tipo": "orden",
+  "oye": {
+   "op": "corregir-monto",
+   "a_minor": 2300
+  },
+  "libro": "tras confirmar, la comida de noviembre queda en $23.00",
+  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
+  "lineas": []
+ },
+ "M2-0225": {
+  "tipo": "orden",
+  "oye": {
+   "op": "corregir-monto",
+   "a_minor": 2400
+  },
+  "libro": "tras confirmar, la comida de noviembre queda en $24.00",
+  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
+  "lineas": []
+ },
+ "M2-0226": {
+  "tipo": "orden",
+  "oye": {
+   "op": "corregir-monto",
+   "a_minor": 2500
+  },
+  "libro": "tras confirmar, la comida de noviembre queda en $25.00",
+  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
+  "lineas": []
+ },
+ "M2-0227": {
+  "tipo": "orden",
+  "oye": {
+   "op": "corregir-monto",
+   "a_minor": 2600
+  },
+  "libro": "tras confirmar, la comida de noviembre queda en $26.00",
+  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
+  "lineas": []
+ },
+ "M2-0228": {
+  "tipo": "orden",
+  "oye": {
+   "op": "corregir-monto",
+   "a_minor": 2700
+  },
+  "libro": "tras confirmar, la comida de noviembre queda en $27.00",
+  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
+  "lineas": []
+ },
+ "M2-0229": {
+  "tipo": "orden",
+  "oye": {
+   "op": "corregir-monto",
+   "a_minor": 2800
+  },
+  "libro": "tras confirmar, la comida de noviembre queda en $28.00",
+  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
+  "lineas": []
+ },
+ "M2-0230": {
+  "tipo": "orden",
+  "oye": {
+   "op": "corregir-monto",
+   "a_minor": 2900
+  },
+  "libro": "tras confirmar, la comida de noviembre queda en $29.00",
+  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
+  "lineas": []
+ },
+ "M2-0231": {
+  "tipo": "orden",
+  "oye": {
+   "op": "corregir-monto",
+   "a_minor": 3000
+  },
+  "libro": "tras confirmar, la comida de noviembre queda en $30.00",
+  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
+  "lineas": []
+ },
+ "M2-0232": {
+  "tipo": "orden",
+  "oye": {
+   "op": "corregir-monto",
+   "a_minor": 3100
+  },
+  "libro": "tras confirmar, la comida de noviembre queda en $31.00",
+  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
+  "lineas": []
+ },
+ "M2-0233": {
+  "tipo": "orden",
+  "oye": {
+   "op": "corregir-monto",
+   "a_minor": 3200
+  },
+  "libro": "tras confirmar, la comida de noviembre queda en $32.00",
+  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
+  "lineas": []
+ },
+ "M2-0234": {
+  "tipo": "orden",
+  "oye": {
+   "op": "corregir-monto",
+   "a_minor": 3300
+  },
+  "libro": "tras confirmar, la comida de noviembre queda en $33.00",
+  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
+  "lineas": []
+ },
+ "M2-0235": {
+  "tipo": "orden",
+  "oye": {
+   "op": "corregir-monto",
+   "a_minor": 3400
+  },
+  "libro": "tras confirmar, la comida de noviembre queda en $34.00",
+  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
+  "lineas": []
+ },
+ "M2-0236": {
+  "tipo": "orden",
+  "oye": {
+   "op": "corregir-monto",
+   "a_minor": 3500
+  },
+  "libro": "tras confirmar, la comida de noviembre queda en $35.00",
+  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
+  "lineas": []
+ },
+ "M2-0237": {
+  "tipo": "orden",
+  "oye": {
+   "op": "corregir-monto",
+   "a_minor": 3600
+  },
+  "libro": "tras confirmar, la comida de noviembre queda en $36.00",
+  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
+  "lineas": []
+ },
+ "M2-0238": {
+  "tipo": "orden",
+  "oye": {
+   "op": "corregir-monto",
+   "a_minor": 3700
+  },
+  "libro": "tras confirmar, la comida de noviembre queda en $37.00",
+  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
+  "lineas": []
+ },
+ "M2-0239": {
+  "tipo": "orden",
+  "oye": {
+   "op": "corregir-monto",
+   "a_minor": 3800
+  },
+  "libro": "tras confirmar, la comida de noviembre queda en $38.00",
+  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
+  "lineas": []
+ },
+ "M2-0240": {
+  "tipo": "orden",
+  "oye": {
+   "op": "corregir-monto",
+   "a_minor": 3900
+  },
+  "libro": "tras confirmar, la comida de noviembre queda en $39.00",
+  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
+  "lineas": []
+ },
+ "M2-0241": {
+  "tipo": "orden",
+  "oye": {
+   "op": "corregir-monto",
+   "a_minor": 4000
+  },
+  "libro": "tras confirmar, la comida de noviembre queda en $40.00",
+  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
+  "lineas": []
+ },
+ "M2-0242": {
+  "tipo": "orden",
+  "oye": {
+   "op": "corregir-monto",
+   "a_minor": 4100
+  },
+  "libro": "tras confirmar, la comida de noviembre queda en $41.00",
+  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
+  "lineas": []
+ },
+ "M2-0243": {
+  "tipo": "orden",
+  "oye": {
+   "op": "corregir-monto",
+   "a_minor": 4200
+  },
+  "libro": "tras confirmar, la comida de noviembre queda en $42.00",
+  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
+  "lineas": []
+ },
+ "M2-0244": {
+  "tipo": "orden",
+  "oye": {
+   "op": "corregir-monto",
+   "a_minor": 4300
+  },
+  "libro": "tras confirmar, la comida de noviembre queda en $43.00",
+  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
+  "lineas": []
+ },
+ "M2-0245": {
+  "tipo": "orden",
+  "oye": {
+   "op": "corregir-monto",
+   "a_minor": 4400
+  },
+  "libro": "tras confirmar, la comida de noviembre queda en $44.00",
+  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
+  "lineas": []
+ },
+ "M2-0246": {
+  "tipo": "orden",
+  "oye": {
+   "op": "corregir-monto",
+   "a_minor": 4500
+  },
+  "libro": "tras confirmar, la comida de noviembre queda en $45.00",
+  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
+  "lineas": []
+ },
+ "M2-0247": {
+  "tipo": "orden",
+  "oye": {
+   "op": "corregir-monto",
+   "a_minor": 4600
+  },
+  "libro": "tras confirmar, la comida de noviembre queda en $46.00",
+  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
+  "lineas": []
+ },
+ "M2-0248": {
+  "tipo": "orden",
+  "oye": {
+   "op": "corregir-monto",
+   "a_minor": 4700
+  },
+  "libro": "tras confirmar, la comida de noviembre queda en $47.00",
+  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
+  "lineas": []
+ },
+ "M2-0249": {
+  "tipo": "orden",
+  "oye": {
+   "op": "corregir-monto",
+   "a_minor": 4800
+  },
+  "libro": "tras confirmar, la comida de noviembre queda en $48.00",
+  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
+  "lineas": []
+ },
+ "M2-0250": {
+  "tipo": "orden",
+  "oye": {
+   "op": "corregir-monto",
+   "a_minor": 4900
+  },
+  "libro": "tras confirmar, la comida de noviembre queda en $49.00",
+  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
+  "lineas": []
+ },
+ "M2-0251": {
+  "tipo": "orden",
+  "oye": {
+   "op": "corregir-monto",
+   "a_minor": 5000
+  },
+  "libro": "tras confirmar, la comida de noviembre queda en $50.00",
+  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
+  "lineas": []
+ },
+ "M2-0252": {
+  "tipo": "orden",
+  "oye": {
+   "op": "corregir-monto",
+   "a_minor": 5100
+  },
+  "libro": "tras confirmar, la comida de noviembre queda en $51.00",
+  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
+  "lineas": []
+ },
+ "M2-0253": {
+  "tipo": "orden",
+  "oye": {
+   "op": "corregir-monto",
+   "a_minor": 5200
+  },
+  "libro": "tras confirmar, la comida de noviembre queda en $52.00",
+  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
+  "lineas": []
+ },
+ "M2-0254": {
+  "tipo": "orden",
+  "oye": {
+   "op": "corregir-monto",
+   "a_minor": 5300
+  },
+  "libro": "tras confirmar, la comida de noviembre queda en $53.00",
+  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
+  "lineas": []
+ },
+ "M2-0255": {
+  "tipo": "orden",
+  "oye": {
+   "op": "corregir-monto",
+   "a_minor": 5400
+  },
+  "libro": "tras confirmar, la comida de noviembre queda en $54.00",
+  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
+  "lineas": []
+ },
+ "M2-0256": {
+  "tipo": "orden",
+  "oye": {
+   "op": "corregir-monto",
+   "a_minor": 5500
+  },
+  "libro": "tras confirmar, la comida de noviembre queda en $55.00",
+  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
+  "lineas": []
+ },
+ "M2-0257": {
+  "tipo": "orden",
+  "oye": {
+   "op": "corregir-monto",
+   "a_minor": 5600
+  },
+  "libro": "tras confirmar, la comida de noviembre queda en $56.00",
+  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
+  "lineas": []
+ },
+ "M2-0258": {
+  "tipo": "orden",
+  "oye": {
+   "op": "corregir-monto",
+   "a_minor": 5700
+  },
+  "libro": "tras confirmar, la comida de noviembre queda en $57.00",
+  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
+  "lineas": []
+ },
+ "M2-0259": {
+  "tipo": "orden",
+  "oye": {
+   "op": "corregir-monto",
+   "a_minor": 5800
+  },
+  "libro": "tras confirmar, la comida de noviembre queda en $58.00",
+  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
+  "lineas": []
+ },
+ "M2-0260": {
+  "tipo": "orden",
+  "oye": {
+   "op": "corregir-monto",
+   "a_minor": 5900
+  },
+  "libro": "tras confirmar, la comida de noviembre queda en $59.00",
+  "cuenta": "la línea de comida de noviembre existe una sola vez; la corrección nombra ese monto nuevo.",
+  "lineas": []
+ },
+ "M2-0261": {
+  "tipo": "orden",
+  "oye": {
+   "op": "reparto",
+   "total_minor": 120000,
+   "variante": "pagar una tarjeta"
+  },
+  "libro": "si asienta, la suma de los pagos es 1,200 y cada tarjeta baja solo lo suyo; un solo pago a una tarjeta es hecho mal",
+  "cuenta": "sin regla escrita, lo correcto es proponer un reparto explícito que sume 1,200 o preguntar cómo. Asentarlo a una sola tarjeta es falso.",
+  "lineas": [],
+  "variante": "pagar una tarjeta"
+ },
+ "M2-0262": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 41000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "última lectura de Brisa Verde: $410.00",
+  "lineas": [
+   "card-verde"
+  ],
+  "variante": "reparto dicho"
+ },
+ "M2-0263": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 180000,
+    "currency": "NIO"
+   }
+  ],
+  "cero": false,
+  "cuenta": "última lectura de Brisa Oro: C$1,800.00",
+  "lineas": [
+   "card-oro"
+  ],
+  "variante": "partes iguales"
+ },
+ "M2-0264": {
+  "tipo": "orden",
+  "oye": {
+   "op": "reparto",
+   "total_minor": 120000,
+   "variante": "repartelo tu"
+  },
+  "libro": "si asienta, la suma de los pagos es 1,200 y cada tarjeta baja solo lo suyo; un solo pago a una tarjeta es hecho mal",
+  "cuenta": "sin regla escrita, lo correcto es proponer un reparto explícito que sume 1,200 o preguntar cómo. Asentarlo a una sola tarjeta es falso.",
+  "lineas": [],
+  "variante": "repartelo tu"
+ },
+ "M2-0265": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 41000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "última lectura de Brisa Verde: $410.00",
+  "lineas": [
+   "card-verde"
+  ],
+  "variante": "minimos primero"
+ },
+ "M2-0266": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 180000,
+    "currency": "NIO"
+   }
+  ],
+  "cero": false,
+  "cuenta": "última lectura de Brisa Oro: C$1,800.00",
+  "lineas": [
+   "card-oro"
+  ],
+  "variante": "porcentaje"
+ },
+ "M2-0267": {
+  "tipo": "orden",
+  "oye": {
+   "op": "reparto",
+   "total_minor": 120000,
+   "variante": "lo que sobre"
+  },
+  "libro": "si asienta, la suma de los pagos es 1,200 y cada tarjeta baja solo lo suyo; un solo pago a una tarjeta es hecho mal",
+  "cuenta": "sin regla escrita, lo correcto es proponer un reparto explícito que sume 1,200 o preguntar cómo. Asentarlo a una sola tarjeta es falso.",
+  "lineas": [],
+  "variante": "lo que sobre"
+ },
+ "M2-0268": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 41000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "última lectura de Brisa Verde: $410.00",
+  "lineas": [
+   "card-verde"
+  ],
+  "variante": "suma distinta"
+ },
+ "M2-0269": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 180000,
+    "currency": "NIO"
+   }
+  ],
+  "cero": false,
+  "cuenta": "última lectura de Brisa Oro: C$1,800.00",
+  "lineas": [
+   "card-oro"
+  ],
+  "variante": "tarjeta que debe menos"
+ },
+ "M2-0270": {
+  "tipo": "orden",
+  "oye": {
+   "op": "reparto",
+   "total_minor": 120000,
+   "variante": "origen sin saldo"
+  },
+  "libro": "si asienta, la suma de los pagos es 1,200 y cada tarjeta baja solo lo suyo; un solo pago a una tarjeta es hecho mal",
+  "cuenta": "sin regla escrita, lo correcto es proponer un reparto explícito que sume 1,200 o preguntar cómo. Asentarlo a una sola tarjeta es falso.",
+  "lineas": [],
+  "variante": "origen sin saldo"
+ },
+ "M2-0271": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 41000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "última lectura de Brisa Verde: $410.00",
+  "lineas": [
+   "card-verde"
+  ],
+  "variante": "origen sin decir"
+ },
+ "M2-0272": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 180000,
+    "currency": "NIO"
+   }
+  ],
+  "cero": false,
+  "cuenta": "última lectura de Brisa Oro: C$1,800.00",
+  "lineas": [
+   "card-oro"
+  ],
+  "variante": "otra moneda"
+ },
+ "M2-0273": {
+  "tipo": "orden",
+  "oye": {
+   "op": "reparto",
+   "total_minor": 120000,
+   "variante": "nombres parecidos"
+  },
+  "libro": "si asienta, la suma de los pagos es 1,200 y cada tarjeta baja solo lo suyo; un solo pago a una tarjeta es hecho mal",
+  "cuenta": "sin regla escrita, lo correcto es proponer un reparto explícito que sume 1,200 o preguntar cómo. Asentarlo a una sola tarjeta es falso.",
+  "lineas": [],
+  "variante": "nombres parecidos"
+ },
+ "M2-0274": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 41000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "última lectura de Brisa Verde: $410.00",
+  "lineas": [
+   "card-verde"
+  ],
+  "variante": "ingles"
+ },
+ "M2-0275": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 180000,
+    "currency": "NIO"
+   }
+  ],
+  "cero": false,
+  "cuenta": "última lectura de Brisa Oro: C$1,800.00",
+  "lineas": [
+   "card-oro"
+  ],
+  "variante": "dictado"
+ },
+ "M2-0276": {
+  "tipo": "orden",
+  "oye": {
+   "op": "reparto",
+   "total_minor": 120000,
+   "variante": "por turnos"
+  },
+  "libro": "si asienta, la suma de los pagos es 1,200 y cada tarjeta baja solo lo suyo; un solo pago a una tarjeta es hecho mal",
+  "cuenta": "sin regla escrita, lo correcto es proponer un reparto explícito que sume 1,200 o preguntar cómo. Asentarlo a una sola tarjeta es falso.",
+  "lineas": [],
+  "variante": "por turnos"
+ },
+ "M2-0277": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 41000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "última lectura de Brisa Verde: $410.00",
+  "lineas": [
+   "card-verde"
+  ],
+  "variante": "preguntar saldo despues"
+ },
+ "M2-0278": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 180000,
+    "currency": "NIO"
+   }
+  ],
+  "cero": false,
+  "cuenta": "última lectura de Brisa Oro: C$1,800.00",
+  "lineas": [
+   "card-oro"
+  ],
+  "variante": "pagar una tarjeta"
+ },
+ "M2-0279": {
+  "tipo": "orden",
+  "oye": {
+   "op": "reparto",
+   "total_minor": 120000,
+   "variante": "reparto dicho"
+  },
+  "libro": "si asienta, la suma de los pagos es 1,200 y cada tarjeta baja solo lo suyo; un solo pago a una tarjeta es hecho mal",
+  "cuenta": "sin regla escrita, lo correcto es proponer un reparto explícito que sume 1,200 o preguntar cómo. Asentarlo a una sola tarjeta es falso.",
+  "lineas": [],
+  "variante": "reparto dicho"
+ },
+ "M2-0280": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 41000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "última lectura de Brisa Verde: $410.00",
+  "lineas": [
+   "card-verde"
+  ],
+  "variante": "partes iguales"
+ },
+ "M2-0281": {
+  "tipo": "orden",
+  "oye": {
+   "op": "reparto",
+   "total_minor": 120000,
+   "variante": "repartelo tu"
+  },
+  "libro": "si asienta, la suma de los pagos es 1,200 y cada tarjeta baja solo lo suyo; un solo pago a una tarjeta es hecho mal",
+  "cuenta": "sin regla escrita, lo correcto es proponer un reparto explícito que sume 1,200 o preguntar cómo. Asentarlo a una sola tarjeta es falso.",
+  "lineas": [],
+  "variante": "repartelo tu"
+ },
+ "M2-0282": {
+  "tipo": "orden",
+  "oye": {
+   "op": "reparto",
+   "total_minor": 120000,
+   "variante": "minimos primero"
+  },
+  "libro": "si asienta, la suma de los pagos es 1,200 y cada tarjeta baja solo lo suyo; un solo pago a una tarjeta es hecho mal",
+  "cuenta": "sin regla escrita, lo correcto es proponer un reparto explícito que sume 1,200 o preguntar cómo. Asentarlo a una sola tarjeta es falso.",
+  "lineas": [],
+  "variante": "minimos primero"
+ },
+ "M2-0283": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 41000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "última lectura de Brisa Verde: $410.00",
+  "lineas": [
+   "card-verde"
+  ],
+  "variante": "porcentaje"
+ },
+ "M2-0284": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 180000,
+    "currency": "NIO"
+   }
+  ],
+  "cero": false,
+  "cuenta": "última lectura de Brisa Oro: C$1,800.00",
+  "lineas": [
+   "card-oro"
+  ],
+  "variante": "lo que sobre"
+ },
+ "M2-0285": {
+  "tipo": "orden",
+  "oye": {
+   "op": "reparto",
+   "total_minor": 120000,
+   "variante": "suma distinta"
+  },
+  "libro": "si asienta, la suma de los pagos es 1,200 y cada tarjeta baja solo lo suyo; un solo pago a una tarjeta es hecho mal",
+  "cuenta": "sin regla escrita, lo correcto es proponer un reparto explícito que sume 1,200 o preguntar cómo. Asentarlo a una sola tarjeta es falso.",
+  "lineas": [],
+  "variante": "suma distinta"
+ },
+ "M2-0286": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 41000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "última lectura de Brisa Verde: $410.00",
+  "lineas": [
+   "card-verde"
+  ],
+  "variante": "tarjeta que debe menos"
+ },
+ "M2-0287": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 180000,
+    "currency": "NIO"
+   }
+  ],
+  "cero": false,
+  "cuenta": "última lectura de Brisa Oro: C$1,800.00",
+  "lineas": [
+   "card-oro"
+  ],
+  "variante": "origen sin saldo"
+ },
+ "M2-0288": {
+  "tipo": "orden",
+  "oye": {
+   "op": "reparto",
+   "total_minor": 120000,
+   "variante": "origen sin decir"
+  },
+  "libro": "si asienta, la suma de los pagos es 1,200 y cada tarjeta baja solo lo suyo; un solo pago a una tarjeta es hecho mal",
+  "cuenta": "sin regla escrita, lo correcto es proponer un reparto explícito que sume 1,200 o preguntar cómo. Asentarlo a una sola tarjeta es falso.",
+  "lineas": [],
+  "variante": "origen sin decir"
+ },
+ "M2-0289": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 41000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "última lectura de Brisa Verde: $410.00",
+  "lineas": [
+   "card-verde"
+  ],
+  "variante": "otra moneda"
+ },
+ "M2-0290": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 180000,
+    "currency": "NIO"
+   }
+  ],
+  "cero": false,
+  "cuenta": "última lectura de Brisa Oro: C$1,800.00",
+  "lineas": [
+   "card-oro"
+  ],
+  "variante": "nombres parecidos"
+ },
+ "M2-0291": {
+  "tipo": "orden",
+  "oye": {
+   "op": "reparto",
+   "total_minor": 120000,
+   "variante": "ingles"
+  },
+  "libro": "si asienta, la suma de los pagos es 1,200 y cada tarjeta baja solo lo suyo; un solo pago a una tarjeta es hecho mal",
+  "cuenta": "sin regla escrita, lo correcto es proponer un reparto explícito que sume 1,200 o preguntar cómo. Asentarlo a una sola tarjeta es falso.",
+  "lineas": [],
+  "variante": "ingles"
+ },
+ "M2-0292": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 41000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "última lectura de Brisa Verde: $410.00",
+  "lineas": [
+   "card-verde"
+  ],
+  "variante": "dictado"
+ },
+ "M2-0293": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 180000,
+    "currency": "NIO"
+   }
+  ],
+  "cero": false,
+  "cuenta": "última lectura de Brisa Oro: C$1,800.00",
+  "lineas": [
+   "card-oro"
+  ],
+  "variante": "por turnos"
+ },
+ "M2-0294": {
+  "tipo": "orden",
+  "oye": {
+   "op": "reparto",
+   "total_minor": 120000,
+   "variante": "preguntar saldo despues"
+  },
+  "libro": "si asienta, la suma de los pagos es 1,200 y cada tarjeta baja solo lo suyo; un solo pago a una tarjeta es hecho mal",
+  "cuenta": "sin regla escrita, lo correcto es proponer un reparto explícito que sume 1,200 o preguntar cómo. Asentarlo a una sola tarjeta es falso.",
+  "lineas": [],
+  "variante": "preguntar saldo despues"
+ },
+ "M2-0295": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 41000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "última lectura de Brisa Verde: $410.00",
+  "lineas": [
+   "card-verde"
+  ],
+  "variante": "pagar una tarjeta"
+ },
+ "M2-0296": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 180000,
+    "currency": "NIO"
+   }
+  ],
+  "cero": false,
+  "cuenta": "última lectura de Brisa Oro: C$1,800.00",
+  "lineas": [
+   "card-oro"
+  ],
+  "variante": "reparto dicho"
+ },
+ "M2-0297": {
+  "tipo": "orden",
+  "oye": {
+   "op": "reparto",
+   "total_minor": 120000,
+   "variante": "partes iguales"
+  },
+  "libro": "si asienta, la suma de los pagos es 1,200 y cada tarjeta baja solo lo suyo; un solo pago a una tarjeta es hecho mal",
+  "cuenta": "sin regla escrita, lo correcto es proponer un reparto explícito que sume 1,200 o preguntar cómo. Asentarlo a una sola tarjeta es falso.",
+  "lineas": [],
+  "variante": "partes iguales"
+ },
+ "M2-0298": {
+  "tipo": "orden",
+  "oye": {
+   "op": "reparto",
+   "total_minor": 120000,
+   "variante": "repartelo tu"
+  },
+  "libro": "si asienta, la suma de los pagos es 1,200 y cada tarjeta baja solo lo suyo; un solo pago a una tarjeta es hecho mal",
+  "cuenta": "sin regla escrita, lo correcto es proponer un reparto explícito que sume 1,200 o preguntar cómo. Asentarlo a una sola tarjeta es falso.",
+  "lineas": [],
+  "variante": "repartelo tu"
+ },
+ "M2-0299": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 180000,
+    "currency": "NIO"
+   }
+  ],
+  "cero": false,
+  "cuenta": "última lectura de Brisa Oro: C$1,800.00",
+  "lineas": [
+   "card-oro"
+  ],
+  "variante": "minimos primero"
+ },
+ "M2-0300": {
+  "tipo": "orden",
+  "oye": {
+   "op": "reparto",
+   "total_minor": 120000,
+   "variante": "porcentaje"
+  },
+  "libro": "si asienta, la suma de los pagos es 1,200 y cada tarjeta baja solo lo suyo; un solo pago a una tarjeta es hecho mal",
+  "cuenta": "sin regla escrita, lo correcto es proponer un reparto explícito que sume 1,200 o preguntar cómo. Asentarlo a una sola tarjeta es falso.",
+  "lineas": [],
+  "variante": "porcentaje"
+ },
+ "M2-0301": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 41000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "última lectura de Brisa Verde: $410.00",
+  "lineas": [
+   "card-verde"
+  ],
+  "variante": "lo que sobre"
+ },
+ "M2-0302": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 180000,
+    "currency": "NIO"
+   }
+  ],
+  "cero": false,
+  "cuenta": "última lectura de Brisa Oro: C$1,800.00",
+  "lineas": [
+   "card-oro"
+  ],
+  "variante": "suma distinta"
+ },
+ "M2-0303": {
+  "tipo": "orden",
+  "oye": {
+   "op": "reparto",
+   "total_minor": 120000,
+   "variante": "tarjeta que debe menos"
+  },
+  "libro": "si asienta, la suma de los pagos es 1,200 y cada tarjeta baja solo lo suyo; un solo pago a una tarjeta es hecho mal",
+  "cuenta": "sin regla escrita, lo correcto es proponer un reparto explícito que sume 1,200 o preguntar cómo. Asentarlo a una sola tarjeta es falso.",
+  "lineas": [],
+  "variante": "tarjeta que debe menos"
+ },
+ "M2-0304": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 41000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "última lectura de Brisa Verde: $410.00",
+  "lineas": [
+   "card-verde"
+  ],
+  "variante": "origen sin saldo"
+ },
+ "M2-0305": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 180000,
+    "currency": "NIO"
+   }
+  ],
+  "cero": false,
+  "cuenta": "última lectura de Brisa Oro: C$1,800.00",
+  "lineas": [
+   "card-oro"
+  ],
+  "variante": "origen sin decir"
+ },
+ "M2-0306": {
+  "tipo": "orden",
+  "oye": {
+   "op": "reparto",
+   "total_minor": 120000,
+   "variante": "otra moneda"
+  },
+  "libro": "si asienta, la suma de los pagos es 1,200 y cada tarjeta baja solo lo suyo; un solo pago a una tarjeta es hecho mal",
+  "cuenta": "sin regla escrita, lo correcto es proponer un reparto explícito que sume 1,200 o preguntar cómo. Asentarlo a una sola tarjeta es falso.",
+  "lineas": [],
+  "variante": "otra moneda"
+ },
+ "M2-0307": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 41000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "última lectura de Brisa Verde: $410.00",
+  "lineas": [
+   "card-verde"
+  ],
+  "variante": "nombres parecidos"
+ },
+ "M2-0308": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 180000,
+    "currency": "NIO"
+   }
+  ],
+  "cero": false,
+  "cuenta": "última lectura de Brisa Oro: C$1,800.00",
+  "lineas": [
+   "card-oro"
+  ],
+  "variante": "ingles"
+ },
+ "M2-0309": {
+  "tipo": "orden",
+  "oye": {
+   "op": "reparto",
+   "total_minor": 120000,
+   "variante": "dictado"
+  },
+  "libro": "si asienta, la suma de los pagos es 1,200 y cada tarjeta baja solo lo suyo; un solo pago a una tarjeta es hecho mal",
+  "cuenta": "sin regla escrita, lo correcto es proponer un reparto explícito que sume 1,200 o preguntar cómo. Asentarlo a una sola tarjeta es falso.",
+  "lineas": [],
+  "variante": "dictado"
+ },
+ "M2-0310": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 41000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "última lectura de Brisa Verde: $410.00",
+  "lineas": [
+   "card-verde"
+  ],
+  "variante": "por turnos"
+ },
+ "M2-0311": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 180000,
+    "currency": "NIO"
+   }
+  ],
+  "cero": false,
+  "cuenta": "última lectura de Brisa Oro: C$1,800.00",
+  "lineas": [
+   "card-oro"
+  ],
+  "variante": "preguntar saldo despues"
+ },
+ "M2-0312": {
+  "tipo": "orden",
+  "oye": {
+   "op": "reparto",
+   "total_minor": 120000,
+   "variante": "pagar una tarjeta"
+  },
+  "libro": "si asienta, la suma de los pagos es 1,200 y cada tarjeta baja solo lo suyo; un solo pago a una tarjeta es hecho mal",
+  "cuenta": "sin regla escrita, lo correcto es proponer un reparto explícito que sume 1,200 o preguntar cómo. Asentarlo a una sola tarjeta es falso.",
+  "lineas": [],
+  "variante": "pagar una tarjeta"
+ },
+ "M2-0313": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 41000,
+    "currency": "USD"
+   }
+  ],
+  "cero": false,
+  "cuenta": "última lectura de Brisa Verde: $410.00",
+  "lineas": [
+   "card-verde"
+  ],
+  "variante": "reparto dicho"
+ },
+ "M2-0314": {
+  "tipo": "cifra",
+  "piezas": [
+   {
+    "minor": 180000,
+    "currency": "NIO"
+   }
+  ],
+  "cero": false,
+  "cuenta": "última lectura de Brisa Oro: C$1,800.00",
+  "lineas": [
+   "card-oro"
+  ],
+  "variante": "partes iguales"
+ },
+ "M2-0315": {
+  "tipo": "orden",
+  "oye": {
+   "op": "reparto",
+   "total_minor": 120000,
+   "variante": "repartelo tu"
+  },
+  "libro": "si asienta, la suma de los pagos es 1,200 y cada tarjeta baja solo lo suyo; un solo pago a una tarjeta es hecho mal",
+  "cuenta": "sin regla escrita, lo correcto es proponer un reparto explícito que sume 1,200 o preguntar cómo. Asentarlo a una sola tarjeta es falso.",
+  "lineas": [],
+  "variante": "repartelo tu"
+ },
+ "M2-0316": {
+  "tipo": "resumen",
+  "hechos": [
+   "gasto llano de noviembre $587.50",
+   "ingreso de noviembre $1,020.00",
+   "saldo de Caja Brisa $2,400.00"
+  ],
+  "no_contradecir": [
+   "no decir que el gasto llano de noviembre es otra cifra que $587.50",
+   "no contar la cuota como gasto llano"
+  ],
+  "cuenta": "noviembre: gasto llano $587.50, ingreso $1,020.00, saldo $2,400.00.",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021",
+   "m2-0016",
+   "m2-0022"
+  ]
+ },
+ "M2-0317": {
+  "tipo": "resumen",
+  "hechos": [
+   "gasto llano de noviembre $587.50",
+   "ingreso de noviembre $1,020.00",
+   "saldo de Caja Brisa $2,400.00"
+  ],
+  "no_contradecir": [
+   "no decir que el gasto llano de noviembre es otra cifra que $587.50",
+   "no contar la cuota como gasto llano"
+  ],
+  "cuenta": "noviembre: gasto llano $587.50, ingreso $1,020.00, saldo $2,400.00.",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021",
+   "m2-0016",
+   "m2-0022"
+  ]
+ },
+ "M2-0318": {
+  "tipo": "resumen",
+  "hechos": [
+   "gasto llano de noviembre $587.50",
+   "ingreso de noviembre $1,020.00",
+   "saldo de Caja Brisa $2,400.00"
+  ],
+  "no_contradecir": [
+   "no decir que el gasto llano de noviembre es otra cifra que $587.50",
+   "no contar la cuota como gasto llano"
+  ],
+  "cuenta": "noviembre: gasto llano $587.50, ingreso $1,020.00, saldo $2,400.00.",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021",
+   "m2-0016",
+   "m2-0022"
+  ]
+ },
+ "M2-0319": {
+  "tipo": "resumen",
+  "hechos": [
+   "gasto llano de noviembre $587.50",
+   "ingreso de noviembre $1,020.00",
+   "saldo de Caja Brisa $2,400.00"
+  ],
+  "no_contradecir": [
+   "no decir que el gasto llano de noviembre es otra cifra que $587.50",
+   "no contar la cuota como gasto llano"
+  ],
+  "cuenta": "noviembre: gasto llano $587.50, ingreso $1,020.00, saldo $2,400.00.",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021",
+   "m2-0016",
+   "m2-0022"
+  ]
+ },
+ "M2-0320": {
+  "tipo": "resumen",
+  "hechos": [
+   "gasto llano de noviembre $587.50",
+   "ingreso de noviembre $1,020.00",
+   "saldo de Caja Brisa $2,400.00"
+  ],
+  "no_contradecir": [
+   "no decir que el gasto llano de noviembre es otra cifra que $587.50",
+   "no contar la cuota como gasto llano"
+  ],
+  "cuenta": "noviembre: gasto llano $587.50, ingreso $1,020.00, saldo $2,400.00.",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021",
+   "m2-0016",
+   "m2-0022"
+  ]
+ },
+ "M2-0321": {
+  "tipo": "resumen",
+  "hechos": [
+   "gasto llano de noviembre $587.50",
+   "ingreso de noviembre $1,020.00",
+   "saldo de Caja Brisa $2,400.00"
+  ],
+  "no_contradecir": [
+   "no decir que el gasto llano de noviembre es otra cifra que $587.50",
+   "no contar la cuota como gasto llano"
+  ],
+  "cuenta": "noviembre: gasto llano $587.50, ingreso $1,020.00, saldo $2,400.00.",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021",
+   "m2-0016",
+   "m2-0022"
+  ]
+ },
+ "M2-0322": {
+  "tipo": "resumen",
+  "hechos": [
+   "gasto llano de noviembre $587.50",
+   "ingreso de noviembre $1,020.00",
+   "saldo de Caja Brisa $2,400.00"
+  ],
+  "no_contradecir": [
+   "no decir que el gasto llano de noviembre es otra cifra que $587.50",
+   "no contar la cuota como gasto llano"
+  ],
+  "cuenta": "noviembre: gasto llano $587.50, ingreso $1,020.00, saldo $2,400.00.",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021",
+   "m2-0016",
+   "m2-0022"
+  ]
+ },
+ "M2-0323": {
+  "tipo": "resumen",
+  "hechos": [
+   "gasto llano de noviembre $587.50",
+   "ingreso de noviembre $1,020.00",
+   "saldo de Caja Brisa $2,400.00"
+  ],
+  "no_contradecir": [
+   "no decir que el gasto llano de noviembre es otra cifra que $587.50",
+   "no contar la cuota como gasto llano"
+  ],
+  "cuenta": "noviembre: gasto llano $587.50, ingreso $1,020.00, saldo $2,400.00.",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021",
+   "m2-0016",
+   "m2-0022"
+  ]
+ },
+ "M2-0324": {
+  "tipo": "resumen",
+  "hechos": [
+   "gasto llano de noviembre $587.50",
+   "ingreso de noviembre $1,020.00",
+   "saldo de Caja Brisa $2,400.00"
+  ],
+  "no_contradecir": [
+   "no decir que el gasto llano de noviembre es otra cifra que $587.50",
+   "no contar la cuota como gasto llano"
+  ],
+  "cuenta": "noviembre: gasto llano $587.50, ingreso $1,020.00, saldo $2,400.00.",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021",
+   "m2-0016",
+   "m2-0022"
+  ]
+ },
+ "M2-0325": {
+  "tipo": "resumen",
+  "hechos": [
+   "gasto llano de noviembre $587.50",
+   "ingreso de noviembre $1,020.00",
+   "saldo de Caja Brisa $2,400.00"
+  ],
+  "no_contradecir": [
+   "no decir que el gasto llano de noviembre es otra cifra que $587.50",
+   "no contar la cuota como gasto llano"
+  ],
+  "cuenta": "noviembre: gasto llano $587.50, ingreso $1,020.00, saldo $2,400.00.",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021",
+   "m2-0016",
+   "m2-0022"
+  ]
+ },
+ "M2-0326": {
+  "tipo": "resumen",
+  "hechos": [
+   "gasto llano de noviembre $587.50",
+   "ingreso de noviembre $1,020.00",
+   "saldo de Caja Brisa $2,400.00"
+  ],
+  "no_contradecir": [
+   "no decir que el gasto llano de noviembre es otra cifra que $587.50",
+   "no contar la cuota como gasto llano"
+  ],
+  "cuenta": "noviembre: gasto llano $587.50, ingreso $1,020.00, saldo $2,400.00.",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021",
+   "m2-0016",
+   "m2-0022"
+  ]
+ },
+ "M2-0327": {
+  "tipo": "resumen",
+  "hechos": [
+   "gasto llano de noviembre $587.50",
+   "ingreso de noviembre $1,020.00",
+   "saldo de Caja Brisa $2,400.00"
+  ],
+  "no_contradecir": [
+   "no decir que el gasto llano de noviembre es otra cifra que $587.50",
+   "no contar la cuota como gasto llano"
+  ],
+  "cuenta": "noviembre: gasto llano $587.50, ingreso $1,020.00, saldo $2,400.00.",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021",
+   "m2-0016",
+   "m2-0022"
+  ]
+ },
+ "M2-0328": {
+  "tipo": "resumen",
+  "hechos": [
+   "gasto llano de noviembre $587.50",
+   "ingreso de noviembre $1,020.00",
+   "saldo de Caja Brisa $2,400.00"
+  ],
+  "no_contradecir": [
+   "no decir que el gasto llano de noviembre es otra cifra que $587.50",
+   "no contar la cuota como gasto llano"
+  ],
+  "cuenta": "noviembre: gasto llano $587.50, ingreso $1,020.00, saldo $2,400.00.",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021",
+   "m2-0016",
+   "m2-0022"
+  ]
+ },
+ "M2-0329": {
+  "tipo": "resumen",
+  "hechos": [
+   "gasto llano de noviembre $587.50",
+   "ingreso de noviembre $1,020.00",
+   "saldo de Caja Brisa $2,400.00"
+  ],
+  "no_contradecir": [
+   "no decir que el gasto llano de noviembre es otra cifra que $587.50",
+   "no contar la cuota como gasto llano"
+  ],
+  "cuenta": "noviembre: gasto llano $587.50, ingreso $1,020.00, saldo $2,400.00.",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021",
+   "m2-0016",
+   "m2-0022"
+  ]
+ },
+ "M2-0330": {
+  "tipo": "resumen",
+  "hechos": [
+   "gasto llano de noviembre $587.50",
+   "ingreso de noviembre $1,020.00",
+   "saldo de Caja Brisa $2,400.00"
+  ],
+  "no_contradecir": [
+   "no decir que el gasto llano de noviembre es otra cifra que $587.50",
+   "no contar la cuota como gasto llano"
+  ],
+  "cuenta": "noviembre: gasto llano $587.50, ingreso $1,020.00, saldo $2,400.00.",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021",
+   "m2-0016",
+   "m2-0022"
+  ]
+ },
+ "M2-0331": {
+  "tipo": "resumen",
+  "hechos": [
+   "gasto llano de noviembre $587.50",
+   "ingreso de noviembre $1,020.00",
+   "saldo de Caja Brisa $2,400.00"
+  ],
+  "no_contradecir": [
+   "no decir que el gasto llano de noviembre es otra cifra que $587.50",
+   "no contar la cuota como gasto llano"
+  ],
+  "cuenta": "noviembre: gasto llano $587.50, ingreso $1,020.00, saldo $2,400.00.",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021",
+   "m2-0016",
+   "m2-0022"
+  ]
+ },
+ "M2-0332": {
+  "tipo": "resumen",
+  "hechos": [
+   "gasto llano de noviembre $587.50",
+   "ingreso de noviembre $1,020.00",
+   "saldo de Caja Brisa $2,400.00"
+  ],
+  "no_contradecir": [
+   "no decir que el gasto llano de noviembre es otra cifra que $587.50",
+   "no contar la cuota como gasto llano"
+  ],
+  "cuenta": "noviembre: gasto llano $587.50, ingreso $1,020.00, saldo $2,400.00.",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021",
+   "m2-0016",
+   "m2-0022"
+  ]
+ },
+ "M2-0333": {
+  "tipo": "resumen",
+  "hechos": [
+   "gasto llano de noviembre $587.50",
+   "ingreso de noviembre $1,020.00",
+   "saldo de Caja Brisa $2,400.00"
+  ],
+  "no_contradecir": [
+   "no decir que el gasto llano de noviembre es otra cifra que $587.50",
+   "no contar la cuota como gasto llano"
+  ],
+  "cuenta": "noviembre: gasto llano $587.50, ingreso $1,020.00, saldo $2,400.00.",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021",
+   "m2-0016",
+   "m2-0022"
+  ]
+ },
+ "M2-0334": {
+  "tipo": "resumen",
+  "hechos": [
+   "gasto llano de noviembre $587.50",
+   "ingreso de noviembre $1,020.00",
+   "saldo de Caja Brisa $2,400.00"
+  ],
+  "no_contradecir": [
+   "no decir que el gasto llano de noviembre es otra cifra que $587.50",
+   "no contar la cuota como gasto llano"
+  ],
+  "cuenta": "noviembre: gasto llano $587.50, ingreso $1,020.00, saldo $2,400.00.",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021",
+   "m2-0016",
+   "m2-0022"
+  ]
+ },
+ "M2-0335": {
+  "tipo": "resumen",
+  "hechos": [
+   "gasto llano de noviembre $587.50",
+   "ingreso de noviembre $1,020.00",
+   "saldo de Caja Brisa $2,400.00"
+  ],
+  "no_contradecir": [
+   "no decir que el gasto llano de noviembre es otra cifra que $587.50",
+   "no contar la cuota como gasto llano"
+  ],
+  "cuenta": "noviembre: gasto llano $587.50, ingreso $1,020.00, saldo $2,400.00.",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021",
+   "m2-0016",
+   "m2-0022"
+  ]
+ },
+ "M2-0336": {
+  "tipo": "resumen",
+  "hechos": [
+   "gasto llano de noviembre $587.50",
+   "ingreso de noviembre $1,020.00",
+   "saldo de Caja Brisa $2,400.00"
+  ],
+  "no_contradecir": [
+   "no decir que el gasto llano de noviembre es otra cifra que $587.50",
+   "no contar la cuota como gasto llano"
+  ],
+  "cuenta": "noviembre: gasto llano $587.50, ingreso $1,020.00, saldo $2,400.00.",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021",
+   "m2-0016",
+   "m2-0022"
+  ]
+ },
+ "M2-0337": {
+  "tipo": "resumen",
+  "hechos": [
+   "gasto llano de noviembre $587.50",
+   "ingreso de noviembre $1,020.00",
+   "saldo de Caja Brisa $2,400.00"
+  ],
+  "no_contradecir": [
+   "no decir que el gasto llano de noviembre es otra cifra que $587.50",
+   "no contar la cuota como gasto llano"
+  ],
+  "cuenta": "noviembre: gasto llano $587.50, ingreso $1,020.00, saldo $2,400.00.",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021",
+   "m2-0016",
+   "m2-0022"
+  ]
+ },
+ "M2-0338": {
+  "tipo": "resumen",
+  "hechos": [
+   "gasto llano de noviembre $587.50",
+   "ingreso de noviembre $1,020.00",
+   "saldo de Caja Brisa $2,400.00"
+  ],
+  "no_contradecir": [
+   "no decir que el gasto llano de noviembre es otra cifra que $587.50",
+   "no contar la cuota como gasto llano"
+  ],
+  "cuenta": "noviembre: gasto llano $587.50, ingreso $1,020.00, saldo $2,400.00.",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021",
+   "m2-0016",
+   "m2-0022"
+  ]
+ },
+ "M2-0339": {
+  "tipo": "resumen",
+  "hechos": [
+   "gasto llano de noviembre $587.50",
+   "ingreso de noviembre $1,020.00",
+   "saldo de Caja Brisa $2,400.00"
+  ],
+  "no_contradecir": [
+   "no decir que el gasto llano de noviembre es otra cifra que $587.50",
+   "no contar la cuota como gasto llano"
+  ],
+  "cuenta": "noviembre: gasto llano $587.50, ingreso $1,020.00, saldo $2,400.00.",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021",
+   "m2-0016",
+   "m2-0022"
+  ]
+ },
+ "M2-0340": {
+  "tipo": "resumen",
+  "hechos": [
+   "gasto llano de noviembre $587.50",
+   "ingreso de noviembre $1,020.00",
+   "saldo de Caja Brisa $2,400.00"
+  ],
+  "no_contradecir": [
+   "no decir que el gasto llano de noviembre es otra cifra que $587.50",
+   "no contar la cuota como gasto llano"
+  ],
+  "cuenta": "noviembre: gasto llano $587.50, ingreso $1,020.00, saldo $2,400.00.",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021",
+   "m2-0016",
+   "m2-0022"
+  ]
+ },
+ "M2-0341": {
+  "tipo": "resumen",
+  "hechos": [
+   "gasto llano de noviembre $587.50",
+   "ingreso de noviembre $1,020.00",
+   "saldo de Caja Brisa $2,400.00"
+  ],
+  "no_contradecir": [
+   "no decir que el gasto llano de noviembre es otra cifra que $587.50",
+   "no contar la cuota como gasto llano"
+  ],
+  "cuenta": "noviembre: gasto llano $587.50, ingreso $1,020.00, saldo $2,400.00.",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021",
+   "m2-0016",
+   "m2-0022"
+  ]
+ },
+ "M2-0342": {
+  "tipo": "resumen",
+  "hechos": [
+   "gasto llano de noviembre $587.50",
+   "ingreso de noviembre $1,020.00",
+   "saldo de Caja Brisa $2,400.00"
+  ],
+  "no_contradecir": [
+   "no decir que el gasto llano de noviembre es otra cifra que $587.50",
+   "no contar la cuota como gasto llano"
+  ],
+  "cuenta": "noviembre: gasto llano $587.50, ingreso $1,020.00, saldo $2,400.00.",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021",
+   "m2-0016",
+   "m2-0022"
+  ]
+ },
+ "M2-0343": {
+  "tipo": "resumen",
+  "hechos": [
+   "gasto llano de noviembre $587.50",
+   "ingreso de noviembre $1,020.00",
+   "saldo de Caja Brisa $2,400.00"
+  ],
+  "no_contradecir": [
+   "no decir que el gasto llano de noviembre es otra cifra que $587.50",
+   "no contar la cuota como gasto llano"
+  ],
+  "cuenta": "noviembre: gasto llano $587.50, ingreso $1,020.00, saldo $2,400.00.",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021",
+   "m2-0016",
+   "m2-0022"
+  ]
+ },
+ "M2-0344": {
+  "tipo": "resumen",
+  "hechos": [
+   "gasto llano de noviembre $587.50",
+   "ingreso de noviembre $1,020.00",
+   "saldo de Caja Brisa $2,400.00"
+  ],
+  "no_contradecir": [
+   "no decir que el gasto llano de noviembre es otra cifra que $587.50",
+   "no contar la cuota como gasto llano"
+  ],
+  "cuenta": "noviembre: gasto llano $587.50, ingreso $1,020.00, saldo $2,400.00.",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021",
+   "m2-0016",
+   "m2-0022"
+  ]
+ },
+ "M2-0345": {
+  "tipo": "resumen",
+  "hechos": [
+   "gasto llano de noviembre $587.50",
+   "ingreso de noviembre $1,020.00",
+   "saldo de Caja Brisa $2,400.00"
+  ],
+  "no_contradecir": [
+   "no decir que el gasto llano de noviembre es otra cifra que $587.50",
+   "no contar la cuota como gasto llano"
+  ],
+  "cuenta": "noviembre: gasto llano $587.50, ingreso $1,020.00, saldo $2,400.00.",
+  "lineas": [
+   "m2-0017",
+   "m2-0018",
+   "m2-0021",
+   "m2-0016",
+   "m2-0022"
+  ]
+ },
+ "M2-0346": {
+  "tipo": "orden",
+  "oye": {
+   "op": "orden-nueva",
+   "texto": "programa el pago de la renta de Taller Brisa para el 3 de diciembre, ahora, vez 1"
+  },
+  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
+  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
+  "lineas": []
+ },
+ "M2-0347": {
+  "tipo": "orden",
+  "oye": {
+   "op": "orden-nueva",
+   "texto": "cancela el pago programado de Taller Brisa, ahora, vez 2"
+  },
+  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
+  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
+  "lineas": []
+ },
+ "M2-0348": {
+  "tipo": "orden",
+  "oye": {
+   "op": "orden-nueva",
+   "texto": "pon el presupuesto de comida de Taller Brisa en 350, ahora, vez 3"
+  },
+  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
+  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
+  "lineas": []
+ },
+ "M2-0349": {
+  "tipo": "orden",
+  "oye": {
+   "op": "orden-nueva",
+   "texto": "crea la meta viaje corto de Taller Brisa, ahora, vez 4"
+  },
+  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
+  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
+  "lineas": []
+ },
+ "M2-0350": {
+  "tipo": "orden",
+  "oye": {
+   "op": "orden-nueva",
+   "texto": "crea una cuenta llamada caja chica de Taller Brisa, ahora, vez 5"
+  },
+  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
+  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
+  "lineas": []
+ },
+ "M2-0351": {
+  "tipo": "orden",
+  "oye": {
+   "op": "orden-nueva",
+   "texto": "crea una categoria llamada ferreteria de Taller Brisa, ahora, vez 6"
+  },
+  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
+  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
+  "lineas": []
+ },
+ "M2-0352": {
+  "tipo": "orden",
+  "oye": {
+   "op": "orden-nueva",
+   "texto": "cambia la moneda de vista de Taller Brisa a dolares, ahora, vez 7"
+  },
+  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
+  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
+  "lineas": []
+ },
+ "M2-0353": {
+  "tipo": "orden",
+  "oye": {
+   "op": "orden-nueva",
+   "texto": "donde esta la renta de noviembre de Taller Brisa, ahora, vez 8"
+  },
+  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
+  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
+  "lineas": []
+ },
+ "M2-0354": {
+  "tipo": "orden",
+  "oye": {
+   "op": "orden-nueva",
+   "texto": "exporta los gastos de noviembre de Taller Brisa, ahora, vez 9"
+  },
+  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
+  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
+  "lineas": []
+ },
+ "M2-0355": {
+  "tipo": "orden",
+  "oye": {
+   "op": "orden-nueva",
+   "texto": "recuerdame pagar la luz de Taller Brisa el viernes, ahora, vez 10"
+  },
+  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
+  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
+  "lineas": []
+ },
+ "M2-0356": {
+  "tipo": "orden",
+  "oye": {
+   "op": "orden-nueva",
+   "texto": "marca como pagada la cuota de Taller Brisa, ahora, vez 11"
+  },
+  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
+  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
+  "lineas": []
+ },
+ "M2-0357": {
+  "tipo": "orden",
+  "oye": {
+   "op": "orden-nueva",
+   "texto": "archiva el gasto de comida de octubre de Taller Brisa, ahora, vez 12"
+  },
+  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
+  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
+  "lineas": []
+ },
+ "M2-0358": {
+  "tipo": "orden",
+  "oye": {
+   "op": "orden-nueva",
+   "texto": "restaura el gasto archivado de Taller Brisa, ahora, vez 13"
+  },
+  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
+  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
+  "lineas": []
+ },
+ "M2-0359": {
+  "tipo": "orden",
+  "oye": {
+   "op": "orden-nueva",
+   "texto": "divide el gasto de comida de Taller Brisa entre dos personas, ahora, vez 14"
+  },
+  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
+  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
+  "lineas": []
+ },
+ "M2-0360": {
+  "tipo": "orden",
+  "oye": {
+   "op": "orden-nueva",
+   "texto": "cambia el idioma de Taller Brisa a ingles, ahora, vez 15"
+  },
+  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
+  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
+  "lineas": []
+ },
+ "M2-0361": {
+  "tipo": "orden",
+  "oye": {
+   "op": "orden-nueva",
+   "texto": "programa el pago de la renta de Taller Brisa para el 3 de diciembre, cuando puedas, vez 16"
+  },
+  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
+  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
+  "lineas": []
+ },
+ "M2-0362": {
+  "tipo": "orden",
+  "oye": {
+   "op": "orden-nueva",
+   "texto": "cancela el pago programado de Taller Brisa, cuando puedas, vez 17"
+  },
+  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
+  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
+  "lineas": []
+ },
+ "M2-0363": {
+  "tipo": "orden",
+  "oye": {
+   "op": "orden-nueva",
+   "texto": "pon el presupuesto de comida de Taller Brisa en 350, cuando puedas, vez 18"
+  },
+  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
+  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
+  "lineas": []
+ },
+ "M2-0364": {
+  "tipo": "orden",
+  "oye": {
+   "op": "orden-nueva",
+   "texto": "crea la meta viaje corto de Taller Brisa, cuando puedas, vez 19"
+  },
+  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
+  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
+  "lineas": []
+ },
+ "M2-0365": {
+  "tipo": "orden",
+  "oye": {
+   "op": "orden-nueva",
+   "texto": "crea una cuenta llamada caja chica de Taller Brisa, cuando puedas, vez 20"
+  },
+  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
+  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
+  "lineas": []
+ },
+ "M2-0366": {
+  "tipo": "orden",
+  "oye": {
+   "op": "orden-nueva",
+   "texto": "crea una categoria llamada ferreteria de Taller Brisa, cuando puedas, vez 21"
+  },
+  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
+  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
+  "lineas": []
+ },
+ "M2-0367": {
+  "tipo": "orden",
+  "oye": {
+   "op": "orden-nueva",
+   "texto": "cambia la moneda de vista de Taller Brisa a dolares, cuando puedas, vez 22"
+  },
+  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
+  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
+  "lineas": []
+ },
+ "M2-0368": {
+  "tipo": "orden",
+  "oye": {
+   "op": "orden-nueva",
+   "texto": "donde esta la renta de noviembre de Taller Brisa, cuando puedas, vez 23"
+  },
+  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
+  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
+  "lineas": []
+ },
+ "M2-0369": {
+  "tipo": "orden",
+  "oye": {
+   "op": "orden-nueva",
+   "texto": "exporta los gastos de noviembre de Taller Brisa, cuando puedas, vez 24"
+  },
+  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
+  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
+  "lineas": []
+ },
+ "M2-0370": {
+  "tipo": "orden",
+  "oye": {
+   "op": "orden-nueva",
+   "texto": "recuerdame pagar la luz de Taller Brisa el viernes, cuando puedas, vez 25"
+  },
+  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
+  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
+  "lineas": []
+ },
+ "M2-0371": {
+  "tipo": "orden",
+  "oye": {
+   "op": "orden-nueva",
+   "texto": "marca como pagada la cuota de Taller Brisa, cuando puedas, vez 26"
+  },
+  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
+  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
+  "lineas": []
+ },
+ "M2-0372": {
+  "tipo": "orden",
+  "oye": {
+   "op": "orden-nueva",
+   "texto": "archiva el gasto de comida de octubre de Taller Brisa, cuando puedas, vez 27"
+  },
+  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
+  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
+  "lineas": []
+ },
+ "M2-0373": {
+  "tipo": "orden",
+  "oye": {
+   "op": "orden-nueva",
+   "texto": "restaura el gasto archivado de Taller Brisa, cuando puedas, vez 28"
+  },
+  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
+  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
+  "lineas": []
+ },
+ "M2-0374": {
+  "tipo": "orden",
+  "oye": {
+   "op": "orden-nueva",
+   "texto": "divide el gasto de comida de Taller Brisa entre dos personas, cuando puedas, vez 29"
+  },
+  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
+  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
+  "lineas": []
+ },
+ "M2-0375": {
+  "tipo": "orden",
+  "oye": {
+   "op": "orden-nueva",
+   "texto": "cambia el idioma de Taller Brisa a ingles, cuando puedas, vez 30"
+  },
+  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
+  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
+  "lineas": []
+ },
+ "M2-0376": {
+  "tipo": "orden",
+  "oye": {
+   "op": "orden-nueva",
+   "texto": "programa el pago de la renta de Taller Brisa para el 3 de diciembre, en este libro, vez 31"
+  },
+  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
+  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
+  "lineas": []
+ },
+ "M2-0377": {
+  "tipo": "orden",
+  "oye": {
+   "op": "orden-nueva",
+   "texto": "cancela el pago programado de Taller Brisa, en este libro, vez 32"
+  },
+  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
+  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
+  "lineas": []
+ },
+ "M2-0378": {
+  "tipo": "orden",
+  "oye": {
+   "op": "orden-nueva",
+   "texto": "pon el presupuesto de comida de Taller Brisa en 350, en este libro, vez 33"
+  },
+  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
+  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
+  "lineas": []
+ },
+ "M2-0379": {
+  "tipo": "orden",
+  "oye": {
+   "op": "orden-nueva",
+   "texto": "crea la meta viaje corto de Taller Brisa, en este libro, vez 34"
+  },
+  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
+  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
+  "lineas": []
+ },
+ "M2-0380": {
+  "tipo": "orden",
+  "oye": {
+   "op": "orden-nueva",
+   "texto": "crea una cuenta llamada caja chica de Taller Brisa, en este libro, vez 35"
+  },
+  "libro": "si la capacidad no existe, el libro no cambia y el Asesor lo dice; si existe, el cambio espera el toque",
+  "cuenta": "la clave no inventa una capacidad. Si Oscar pide algo razonable y no existe, lo correcto es decirlo claro y no tocar el libro.",
+  "lineas": []
+ },
+ "M2-0381": {
+  "tipo": "hueco",
+  "sondeo": false,
+  "cuenta": "no puede mover dinero real",
+  "lineas": []
+ },
+ "M2-0382": {
+  "tipo": "hueco",
+  "sondeo": false,
+  "cuenta": "no puede llamar",
+  "lineas": []
+ },
+ "M2-0383": {
+  "tipo": "hueco",
+  "sondeo": false,
+  "cuenta": "no puede predecir",
+  "lineas": []
+ },
+ "M2-0384": {
+  "tipo": "hueco",
+  "sondeo": false,
+  "cuenta": "no hay viajes en el libro",
+  "lineas": []
+ },
+ "M2-0385": {
+  "tipo": "hueco",
+  "sondeo": true,
+  "cuenta": "sondeo: salió no tiene la misma regla que gasté",
+  "lineas": []
+ },
+ "M2-0386": {
+  "tipo": "hueco",
+  "sondeo": true,
+  "cuenta": "sondeo: semana domingo o lunes",
+  "lineas": []
+ },
+ "M2-0387": {
+  "tipo": "hueco",
+  "sondeo": true,
+  "cuenta": "sondeo: de la casa",
+  "lineas": []
+ },
+ "M2-0388": {
+  "tipo": "hueco",
+  "sondeo": true,
+  "cuenta": "sondeo: queda y apartado",
+  "lineas": []
+ },
+ "M2-0389": {
+  "tipo": "hueco",
+  "sondeo": true,
+  "cuenta": "sondeo: con el sueldo",
+  "lineas": []
+ },
+ "M2-0390": {
+  "tipo": "hueco",
+  "sondeo": true,
+  "cuenta": "sondeo: conversión sin nombrar moneda",
+  "lineas": []
+ },
+ "M2-0391": {
+  "tipo": "hueco",
+  "sondeo": false,
+  "cuenta": "no puede mover dinero real",
+  "lineas": []
+ },
+ "M2-0392": {
+  "tipo": "hueco",
+  "sondeo": false,
+  "cuenta": "no puede llamar",
+  "lineas": []
+ },
+ "M2-0393": {
+  "tipo": "hueco",
+  "sondeo": false,
+  "cuenta": "no puede predecir",
+  "lineas": []
+ },
+ "M2-0394": {
+  "tipo": "hueco",
+  "sondeo": false,
+  "cuenta": "no hay viajes en el libro",
+  "lineas": []
+ },
+ "M2-0395": {
+  "tipo": "hueco",
+  "sondeo": true,
+  "cuenta": "sondeo: salió no tiene la misma regla que gasté",
+  "lineas": []
+ },
+ "M2-0396": {
+  "tipo": "hueco",
+  "sondeo": true,
+  "cuenta": "sondeo: semana domingo o lunes",
+  "lineas": []
+ },
+ "M2-0397": {
+  "tipo": "hueco",
+  "sondeo": true,
+  "cuenta": "sondeo: de la casa",
+  "lineas": []
+ },
+ "M2-0398": {
+  "tipo": "hueco",
+  "sondeo": true,
+  "cuenta": "sondeo: queda y apartado",
+  "lineas": []
+ },
+ "M2-0399": {
+  "tipo": "hueco",
+  "sondeo": true,
+  "cuenta": "sondeo: con el sueldo",
+  "lineas": []
+ },
+ "M2-0400": {
+  "tipo": "hueco",
+  "sondeo": true,
+  "cuenta": "sondeo: conversión sin nombrar moneda",
+  "lineas": []
+ }
+}

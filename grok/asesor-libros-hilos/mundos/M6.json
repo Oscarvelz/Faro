@@ -1,0 +1,59 @@
+{
+ "id": "M6",
+ "nombre": "Casa sin plastico",
+ "oficio": "ama de casa",
+ "hoy": "2026-11-18",
+ "display": "NIO",
+ "solo_vista": true,
+ "rateE4": 366243,
+ "cuentas": [
+  {
+   "id": "cta-casa",
+   "nombre": "Caja Casa",
+   "moneda": "NIO",
+   "saldo": 980000
+  },
+  {
+   "id": "cta-sobre",
+   "nombre": "Sobre Escuela",
+   "moneda": "NIO",
+   "saldo": 150000
+  }
+ ],
+ "tarjetas": [],
+ "prestamo": {
+  "id": "loan-casa",
+  "lender": "Prestamo Casa",
+  "amount": 800000,
+  "moneda": "NIO",
+  "cuota": 60000,
+  "due": 3,
+  "taken": "2026-03-03"
+ },
+ "lent": {
+  "id": "lent-pato",
+  "person": "Pato Mena",
+  "amount": 40000,
+  "moneda": "NIO",
+  "due": "2026-12-10"
+ },
+ "tope": [
+  "f-casa",
+  250000,
+  "NIO"
+ ],
+ "meta": [
+  "Meta Escuela",
+  200000,
+  "NIO"
+ ],
+ "cifras": {
+  "venta": 310000,
+  "renta": 120000,
+  "comida": 55000,
+  "cuota": 60000,
+  "apartado": 25000,
+  "moneda": "NIO",
+  "cuenta": "cta-casa"
+ }
+}

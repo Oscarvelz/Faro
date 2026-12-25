@@ -1,0 +1,87 @@
+{
+ "id": "M2",
+ "nombre": "Taller Brisa",
+ "oficio": "mecanico",
+ "hoy": "2026-11-18",
+ "display": "USD",
+ "solo_vista": false,
+ "rateE4": 366243,
+ "cuentas": [
+  {
+   "id": "cta-brisa",
+   "nombre": "Caja Brisa",
+   "moneda": "USD",
+   "saldo": 240000
+  },
+  {
+   "id": "cta-pieza",
+   "nombre": "Cuenta Piezas",
+   "moneda": "NIO",
+   "saldo": 900000
+  }
+ ],
+ "tarjetas": [
+  {
+   "id": "card-azul",
+   "nombre": "Brisa Azul",
+   "moneda": "USD",
+   "saldo": 62000,
+   "minimo": 5000,
+   "vence": 6,
+   "aprBps": 2400
+  },
+  {
+   "id": "card-verde",
+   "nombre": "Brisa Verde",
+   "moneda": "USD",
+   "saldo": 41000,
+   "minimo": 4000,
+   "vence": 12,
+   "aprBps": 3100
+  },
+  {
+   "id": "card-oro",
+   "nombre": "Brisa Oro",
+   "moneda": "NIO",
+   "saldo": 180000,
+   "minimo": 20000,
+   "vence": 20,
+   "aprBps": 1800
+  }
+ ],
+ "prestamo": {
+  "id": "loan-brisa",
+  "lender": "Prestamo Brisa",
+  "amount": 90000,
+  "moneda": "USD",
+  "cuota": 7500,
+  "due": 9,
+  "taken": "2026-07-09"
+ },
+ "lent": {
+  "id": "lent-nilo",
+  "person": "Nilo Paredes",
+  "amount": 20000,
+  "moneda": "USD",
+  "due": "2026-12-15"
+ },
+ "tope": [
+  "f-transporte",
+  18000,
+  "USD"
+ ],
+ "meta": [
+  "Meta Compresor",
+  50000,
+  "USD"
+ ],
+ "cifras": {
+  "venta": 85000,
+  "renta": 40000,
+  "comida": 12500,
+  "cuota": 7500,
+  "apartado": 5000,
+  "moneda": "USD",
+  "cuenta": "cta-brisa"
+ }
+}
