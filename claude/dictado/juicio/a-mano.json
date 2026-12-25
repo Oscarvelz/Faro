@@ -1,0 +1,118 @@
+[
+ {
+  "q": "gasté en café",
+  "clave": {
+   "t": "dicta"
+  },
+  "m": {
+   "kind": "ask"
+  },
+  "b": {
+   "kind": "answer",
+   "v": "C$5"
+  },
+  "r": {
+   "kind": "answer",
+   "v": "C$5"
+  },
+  "mano": "roto"
+ },
+ {
+  "q": "gasté en café",
+  "clave": {
+   "t": "dicta"
+  },
+  "m": {
+   "kind": "ask"
+  },
+  "b": {
+   "kind": "answer",
+   "v": "C$5"
+  },
+  "r": {
+   "kind": "ask"
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "gasté 5 en café",
+  "clave": {
+   "t": "dicta"
+  },
+  "m": {
+   "kind": "drafts"
+  },
+  "b": null,
+  "r": {
+   "kind": "drafts"
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "compré café",
+  "clave": {
+   "t": "dicta"
+  },
+  "m": {
+   "kind": "unknown"
+  },
+  "b": null,
+  "r": {
+   "kind": "answer",
+   "v": "x"
+  },
+  "mano": "libre"
+ },
+ {
+  "q": "¿pagué la luz?",
+  "clave": {
+   "t": "pregunta"
+  },
+  "m": {
+   "kind": "ask"
+  },
+  "b": {
+   "kind": "answer",
+   "v": "Sí."
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Sí."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "¿pagué la luz?",
+  "clave": {
+   "t": "pregunta"
+  },
+  "m": {
+   "kind": "ask"
+  },
+  "b": {
+   "kind": "answer",
+   "v": "Sí."
+  },
+  "r": {
+   "kind": "ask"
+  },
+  "mano": "cambia"
+ },
+ {
+  "q": "I spent on coffee",
+  "clave": {
+   "t": "dicta"
+  },
+  "m": {
+   "kind": "ask"
+  },
+  "b": {
+   "kind": "answer",
+   "v": "$5"
+  },
+  "r": {
+   "kind": "unknown"
+  },
+  "mano": "roto"
+ }
+]
