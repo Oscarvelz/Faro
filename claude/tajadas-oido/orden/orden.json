@@ -1,0 +1,667 @@
+{
+ "filas": 10066,
+ "orden": [
+  {
+   "familia": "historia",
+   "votos": 3274,
+   "acierta": 3020,
+   "delMaterial": 3351,
+   "aciertaYLlega": 5,
+   "aciertaYFalso": 0,
+   "unicas": 0,
+   "giro": 1644
+  },
+  {
+   "familia": "deudas",
+   "votos": 1180,
+   "acierta": 1134,
+   "delMaterial": 1180,
+   "aciertaYLlega": 403,
+   "aciertaYFalso": 0,
+   "unicas": 0,
+   "giro": 487
+  },
+  {
+   "familia": "conversor",
+   "votos": 1069,
+   "acierta": 1068,
+   "delMaterial": 1068,
+   "aciertaYLlega": 0,
+   "aciertaYFalso": 1056,
+   "unicas": 1056,
+   "giro": 0
+  },
+  {
+   "familia": "factibilidad",
+   "votos": 500,
+   "acierta": 488,
+   "delMaterial": 511,
+   "aciertaYLlega": 0,
+   "aciertaYFalso": 0,
+   "unicas": 0,
+   "giro": 0
+  },
+  {
+   "familia": "remesas",
+   "votos": 396,
+   "acierta": 358,
+   "delMaterial": 377,
+   "aciertaYLlega": 351,
+   "aciertaYFalso": 0,
+   "unicas": 0,
+   "giro": 0
+  },
+  {
+   "familia": "promedio",
+   "votos": 170,
+   "acierta": 170,
+   "delMaterial": 170,
+   "aciertaYLlega": 0,
+   "aciertaYFalso": 0,
+   "unicas": 35,
+   "giro": 0
+  },
+  {
+   "familia": "ahorros",
+   "votos": 187,
+   "acierta": 102,
+   "delMaterial": 132,
+   "aciertaYLlega": 65,
+   "aciertaYFalso": 0,
+   "unicas": 0,
+   "giro": 0
+  },
+  {
+   "familia": "frecuencia",
+   "votos": 91,
+   "acierta": 91,
+   "delMaterial": 151,
+   "aciertaYLlega": 0,
+   "aciertaYFalso": 0,
+   "unicas": 0,
+   "giro": 0
+  },
+  {
+   "familia": "total",
+   "votos": 224,
+   "acierta": 72,
+   "delMaterial": 128,
+   "aciertaYLlega": 0,
+   "aciertaYFalso": 0,
+   "unicas": 0,
+   "giro": 0
+  },
+  {
+   "familia": "comparar",
+   "votos": 76,
+   "acierta": 72,
+   "delMaterial": 72,
+   "aciertaYLlega": 0,
+   "aciertaYFalso": 0,
+   "unicas": 0,
+   "giro": 0
+  },
+  {
+   "familia": "proyeccion",
+   "votos": 25,
+   "acierta": 12,
+   "delMaterial": 12,
+   "aciertaYLlega": 0,
+   "aciertaYFalso": 0,
+   "unicas": 0,
+   "giro": 0
+  },
+  {
+   "familia": "agenda",
+   "votos": 9,
+   "acierta": 7,
+   "delMaterial": 11,
+   "aciertaYLlega": 7,
+   "aciertaYFalso": 0,
+   "unicas": 0,
+   "giro": 0
+  },
+  {
+   "familia": "faro-mismo",
+   "votos": 58,
+   "acierta": 6,
+   "delMaterial": 6,
+   "aciertaYLlega": 0,
+   "aciertaYFalso": 0,
+   "unicas": 6,
+   "giro": 0
+  },
+  {
+   "familia": "archivo",
+   "votos": 5,
+   "acierta": 5,
+   "delMaterial": 9,
+   "aciertaYLlega": 0,
+   "aciertaYFalso": 0,
+   "unicas": 0,
+   "giro": 0
+  },
+  {
+   "familia": "calculadora",
+   "votos": 5,
+   "acierta": 1,
+   "delMaterial": 3,
+   "aciertaYLlega": 0,
+   "aciertaYFalso": 0,
+   "unicas": 0,
+   "giro": 0
+  },
+  {
+   "familia": "disponible",
+   "votos": 1,
+   "acierta": 1,
+   "delMaterial": 132,
+   "aciertaYLlega": 0,
+   "aciertaYFalso": 0,
+   "unicas": 0,
+   "giro": 0
+  },
+  {
+   "familia": "ninguna",
+   "votos": 2085,
+   "acierta": 0,
+   "delMaterial": 0,
+   "aciertaYLlega": 0,
+   "aciertaYFalso": 0,
+   "unicas": 0,
+   "giro": 0
+  },
+  {
+   "familia": "confirmacion",
+   "votos": 220,
+   "acierta": 0,
+   "delMaterial": 0,
+   "aciertaYLlega": 0,
+   "aciertaYFalso": 0,
+   "unicas": 0,
+   "giro": 0
+  },
+  {
+   "familia": "ingreso",
+   "votos": 116,
+   "acierta": 0,
+   "delMaterial": 0,
+   "aciertaYLlega": 0,
+   "aciertaYFalso": 0,
+   "unicas": 0,
+   "giro": 0
+  },
+  {
+   "familia": "sintesis",
+   "votos": 63,
+   "acierta": 0,
+   "delMaterial": 0,
+   "aciertaYLlega": 0,
+   "aciertaYFalso": 0,
+   "unicas": 0,
+   "giro": 0
+  },
+  {
+   "familia": "ranking",
+   "votos": 62,
+   "acierta": 0,
+   "delMaterial": 0,
+   "aciertaYLlega": 0,
+   "aciertaYFalso": 0,
+   "unicas": 0,
+   "giro": 0
+  },
+  {
+   "familia": "series",
+   "votos": 47,
+   "acierta": 0,
+   "delMaterial": 0,
+   "aciertaYLlega": 0,
+   "aciertaYFalso": 0,
+   "unicas": 0,
+   "giro": 0
+  },
+  {
+   "familia": "cuenta-origen",
+   "votos": 37,
+   "acierta": 0,
+   "delMaterial": 0,
+   "aciertaYLlega": 0,
+   "aciertaYFalso": 0,
+   "unicas": 0,
+   "giro": 0
+  },
+  {
+   "familia": "conteo",
+   "votos": 28,
+   "acierta": 0,
+   "delMaterial": 0,
+   "aciertaYLlega": 0,
+   "aciertaYFalso": 0,
+   "unicas": 0,
+   "giro": 0
+  },
+  {
+   "familia": "capacidades",
+   "votos": 22,
+   "acierta": 0,
+   "delMaterial": 0,
+   "aciertaYLlega": 0,
+   "aciertaYFalso": 0,
+   "unicas": 0,
+   "giro": 0
+  },
+  {
+   "familia": "precio-tiempo",
+   "votos": 16,
+   "acierta": 0,
+   "delMaterial": 0,
+   "aciertaYLlega": 0,
+   "aciertaYFalso": 0,
+   "unicas": 0,
+   "giro": 0
+  },
+  {
+   "familia": "recencia",
+   "votos": 16,
+   "acierta": 0,
+   "delMaterial": 0,
+   "aciertaYLlega": 0,
+   "aciertaYFalso": 0,
+   "unicas": 0,
+   "giro": 0
+  },
+  {
+   "familia": "identidad",
+   "votos": 15,
+   "acierta": 0,
+   "delMaterial": 0,
+   "aciertaYLlega": 0,
+   "aciertaYFalso": 0,
+   "unicas": 0,
+   "giro": 0
+  },
+  {
+   "familia": "seguro",
+   "votos": 13,
+   "acierta": 0,
+   "delMaterial": 0,
+   "aciertaYLlega": 0,
+   "aciertaYFalso": 0,
+   "unicas": 0,
+   "giro": 0
+  },
+  {
+   "familia": "extremos",
+   "votos": 10,
+   "acierta": 0,
+   "delMaterial": 0,
+   "aciertaYLlega": 0,
+   "aciertaYFalso": 0,
+   "unicas": 0,
+   "giro": 0
+  },
+  {
+   "familia": "gustos",
+   "votos": 7,
+   "acierta": 0,
+   "delMaterial": 0,
+   "aciertaYLlega": 0,
+   "aciertaYFalso": 0,
+   "unicas": 0,
+   "giro": 0
+  },
+  {
+   "familia": "meta",
+   "votos": 5,
+   "acierta": 0,
+   "delMaterial": 2,
+   "aciertaYLlega": 0,
+   "aciertaYFalso": 0,
+   "unicas": 0,
+   "giro": 0
+  },
+  {
+   "familia": "relator",
+   "votos": 5,
+   "acierta": 0,
+   "delMaterial": 178,
+   "aciertaYLlega": 0,
+   "aciertaYFalso": 0,
+   "unicas": 0,
+   "giro": 0
+  },
+  {
+   "familia": "acciones",
+   "votos": 4,
+   "acierta": 0,
+   "delMaterial": 0,
+   "aciertaYLlega": 0,
+   "aciertaYFalso": 0,
+   "unicas": 1,
+   "giro": 0
+  },
+  {
+   "familia": "hipotetico",
+   "votos": 4,
+   "acierta": 0,
+   "delMaterial": 0,
+   "aciertaYLlega": 0,
+   "aciertaYFalso": 0,
+   "unicas": 0,
+   "giro": 0
+  },
+  {
+   "familia": "simulador",
+   "votos": 4,
+   "acierta": 0,
+   "delMaterial": 0,
+   "aciertaYLlega": 0,
+   "aciertaYFalso": 0,
+   "unicas": 0,
+   "giro": 0
+  },
+  {
+   "familia": "futuro",
+   "votos": 3,
+   "acierta": 0,
+   "delMaterial": 6,
+   "aciertaYLlega": 0,
+   "aciertaYFalso": 0,
+   "unicas": 0,
+   "giro": 0
+  },
+  {
+   "familia": "cargo",
+   "votos": 2,
+   "acierta": 0,
+   "delMaterial": 0,
+   "aciertaYLlega": 0,
+   "aciertaYFalso": 0,
+   "unicas": 0,
+   "giro": 0
+  },
+  {
+   "familia": "frontera",
+   "votos": 2,
+   "acierta": 0,
+   "delMaterial": 0,
+   "aciertaYLlega": 0,
+   "aciertaYFalso": 0,
+   "unicas": 0,
+   "giro": 0
+  },
+  {
+   "familia": "porque",
+   "votos": 2,
+   "acierta": 0,
+   "delMaterial": 0,
+   "aciertaYLlega": 0,
+   "aciertaYFalso": 0,
+   "unicas": 0,
+   "giro": 0
+  },
+  {
+   "familia": "reparto",
+   "votos": 2,
+   "acierta": 0,
+   "delMaterial": 0,
+   "aciertaYLlega": 0,
+   "aciertaYFalso": 0,
+   "unicas": 0,
+   "giro": 0
+  },
+  {
+   "familia": "ausencia",
+   "votos": 1,
+   "acierta": 0,
+   "delMaterial": 0,
+   "aciertaYLlega": 0,
+   "aciertaYFalso": 0,
+   "unicas": 0,
+   "giro": 0
+  },
+  {
+   "familia": "calendario",
+   "votos": 1,
+   "acierta": 0,
+   "delMaterial": 0,
+   "aciertaYLlega": 0,
+   "aciertaYFalso": 0,
+   "unicas": 0,
+   "giro": 0
+  },
+  {
+   "familia": "contrafactual",
+   "votos": 1,
+   "acierta": 0,
+   "delMaterial": 0,
+   "aciertaYLlega": 0,
+   "aciertaYFalso": 0,
+   "unicas": 0,
+   "giro": 0
+  },
+  {
+   "familia": "falta",
+   "votos": 1,
+   "acierta": 0,
+   "delMaterial": 0,
+   "aciertaYLlega": 0,
+   "aciertaYFalso": 0,
+   "unicas": 0,
+   "giro": 0
+  },
+  {
+   "familia": "persona",
+   "votos": 1,
+   "acierta": 0,
+   "delMaterial": 0,
+   "aciertaYLlega": 0,
+   "aciertaYFalso": 0,
+   "unicas": 0,
+   "giro": 0
+  },
+  {
+   "familia": "tasa",
+   "votos": 1,
+   "acierta": 0,
+   "delMaterial": 0,
+   "aciertaYLlega": 0,
+   "aciertaYFalso": 0,
+   "unicas": 0,
+   "giro": 0
+  },
+  {
+   "familia": "anotar",
+   "votos": 0,
+   "acierta": 0,
+   "delMaterial": 0,
+   "aciertaYLlega": 0,
+   "aciertaYFalso": 0,
+   "unicas": 0,
+   "giro": 0
+  },
+  {
+   "familia": "aprendizaje",
+   "votos": 0,
+   "acierta": 0,
+   "delMaterial": 0,
+   "aciertaYLlega": 0,
+   "aciertaYFalso": 0,
+   "unicas": 0,
+   "giro": 0
+  },
+  {
+   "familia": "cambio-deuda",
+   "votos": 0,
+   "acierta": 0,
+   "delMaterial": 0,
+   "aciertaYLlega": 0,
+   "aciertaYFalso": 0,
+   "unicas": 0,
+   "giro": 0
+  },
+  {
+   "familia": "deriva",
+   "votos": 0,
+   "acierta": 0,
+   "delMaterial": 0,
+   "aciertaYLlega": 0,
+   "aciertaYFalso": 0,
+   "unicas": 0,
+   "giro": 0
+  },
+  {
+   "familia": "estacionalidad",
+   "votos": 0,
+   "acierta": 0,
+   "delMaterial": 0,
+   "aciertaYLlega": 0,
+   "aciertaYFalso": 0,
+   "unicas": 0,
+   "giro": 0
+  },
+  {
+   "familia": "fuera",
+   "votos": 0,
+   "acierta": 0,
+   "delMaterial": 0,
+   "aciertaYLlega": 0,
+   "aciertaYFalso": 0,
+   "unicas": 0,
+   "giro": 0
+  },
+  {
+   "familia": "hueco",
+   "votos": 0,
+   "acierta": 0,
+   "delMaterial": 0,
+   "aciertaYLlega": 0,
+   "aciertaYFalso": 0,
+   "unicas": 0,
+   "giro": 0
+  },
+  {
+   "familia": "limites",
+   "votos": 0,
+   "acierta": 0,
+   "delMaterial": 0,
+   "aciertaYLlega": 0,
+   "aciertaYFalso": 0,
+   "unicas": 0,
+   "giro": 0
+  },
+  {
+   "familia": "no-pregunta",
+   "votos": 0,
+   "acierta": 0,
+   "delMaterial": 0,
+   "aciertaYLlega": 0,
+   "aciertaYFalso": 0,
+   "unicas": 0,
+   "giro": 0
+  },
+  {
+   "familia": "presupuesto",
+   "votos": 0,
+   "acierta": 0,
+   "delMaterial": 0,
+   "aciertaYLlega": 0,
+   "aciertaYFalso": 0,
+   "unicas": 0,
+   "giro": 0
+  },
+  {
+   "familia": "recorte",
+   "votos": 0,
+   "acierta": 0,
+   "delMaterial": 0,
+   "aciertaYLlega": 0,
+   "aciertaYFalso": 0,
+   "unicas": 0,
+   "giro": 0
+  },
+  {
+   "familia": "regla",
+   "votos": 0,
+   "acierta": 0,
+   "delMaterial": 0,
+   "aciertaYLlega": 0,
+   "aciertaYFalso": 0,
+   "unicas": 0,
+   "giro": 0
+  },
+  {
+   "familia": "respaldo",
+   "votos": 0,
+   "acierta": 0,
+   "delMaterial": 0,
+   "aciertaYLlega": 0,
+   "aciertaYFalso": 0,
+   "unicas": 0,
+   "giro": 0
+  },
+  {
+   "familia": "verificacion",
+   "votos": 0,
+   "acierta": 0,
+   "delMaterial": 0,
+   "aciertaYLlega": 0,
+   "aciertaYFalso": 0,
+   "unicas": 0,
+   "giro": 0
+  },
+  {
+   "familia": "ya-pague",
+   "votos": 0,
+   "acierta": 0,
+   "delMaterial": 0,
+   "aciertaYLlega": 0,
+   "aciertaYFalso": 0,
+   "unicas": 0,
+   "giro": 0
+  },
+  {
+   "familia": "«»",
+   "votos": 0,
+   "acierta": 0,
+   "delMaterial": 0,
+   "aciertaYLlega": 0,
+   "aciertaYFalso": 0,
+   "unicas": 0,
+   "giro": 0
+  }
+ ],
+ "grupos": {
+  "me deben": {
+   "callados": 498,
+   "acierta": 487,
+   "llega": 0,
+   "falso": 0
+  },
+  "debo": {
+   "callados": 682,
+   "acierta": 647,
+   "llega": 403,
+   "falso": 0
+  },
+  "entradas": {
+   "callados": 1897,
+   "acierta": 1644,
+   "llega": 0,
+   "falso": 0
+  },
+  "gastos": {
+   "callados": 1451,
+   "acierta": 1373,
+   "llega": 5,
+   "falso": 0
+  },
+  "conversión": {
+   "callados": 1068,
+   "acierta": 1068,
+   "llega": 0,
+   "falso": 1056
+  }
+ }
+}

@@ -1,0 +1,10 @@
+b2ae63e4def60bcf1a4c410715a48d0e020203fbaef579d2b0407bcc2887aaea  DISENO.md
+e07feaaf972fb108e0777db2dd0d54d4822ad24e2384130d66101fd7f86341a9  examen/frases.ts
+ac308e30a4dd0546c4861061060cfc4a17c1b11b743267ec012f7915afcefab3  examen/libros.ts
+202e2e6f12559d66cf7dabee5f5e8dfcf978b1ad75cdb00c6ce9eba6928f505d  examen/armar.ts
+06b87034c48f3b99f9393a3b94c0d523486f9a6302e3b417b7043e2bbfea64b7  examen/examen.jsonl
+cef24903139cfb68da4ed5e322b332ce76c9443fc78feb01721be859278db459  orden/orden.json
+85ca0501f18ac8e007ea289711c26577ca048ec2ba31dca0c0f3234cd7dca324  orden/ordenar.ts
+add9dfe94075b42484794e9d311ff6b4aae8235dca87308882be9059caf10f6b  paquete/oido-paquete.test.ts
+d7b8956af821317ec9d441d0e0cc8cbca52895da5acb9e7bc22b06b60b55bc74  paquete/referencia.json
+# 2026-12-25T06:21:50Z · sello A: examen, reglas y criterio. No existen manos, material ni pesos.
