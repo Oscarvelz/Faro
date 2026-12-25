@@ -50,6 +50,17 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1069",
+    date: "2026-12-25",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "La cifra tal como la anotaste", en: "The figure as you recorded it" },
+    points: {
+      es: ["Cuando preguntas cuánto gastaste o cuánto te entró de algo que anotaste en la otra moneda, el Asesor te dice primero la cifra tal como la anotaste y después su equivalente en la moneda de tu pantalla, en vez de darte solo la convertida."],
+      en: ["When you ask how much you spent or took in on something you recorded in the other currency, the Advisor tells you the figure as you recorded it first, then its equivalent in your screen's currency, instead of only the converted one."],
+    },
+  },
+  {
     version: "1.3.1068",
     date: "2026-12-25",
     level: "menor",

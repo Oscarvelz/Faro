@@ -7054,6 +7054,33 @@ function historiaAnswer(c: Ctx, folded: string, aporteLabel?: string): BankResul
           : L(c.lang, `En ${p.label} gastaste ${convTxt}${filterName ? ` en ${filterName}` : ""} (${countTxt}). En ${bookName}, los de tu libro, son ${c.money(total)}.${medioText}`, `In ${p.label} you spent ${convTxt}${filterName ? ` on ${filterName}` : ""} (${countTxt}). In ${bookName}, your book's own, that's ${c.money(total)}.${medioText}`);
       })()
     : null;
+  /* LA DEVOLUCIÓN DEL CORTE 4 (2026-12-25): el fallo 41 manda
+   * que toda cifra asentada se sirva en la moneda en que se
+   * asentó, con la vista convertida ADEMÁS y nombrada. Esta
+   * puerta convertía la suma entera a la vista y servía solo
+   * la convertida: en un libro de moneda mezclada, lo asentado
+   * en una sola moneda distinta de la pantalla se servía
+   * multiplicado o dividido por la tasa, como si estuviera
+   * asentado en la otra (medido por el Corredor en el libro
+   * adversario: «¿cuánto gasté en tomates?» servía C$439.49
+   * por un gasto asentado en $12). Cuando la alberca efectiva
+   * — fuera ya las cuotas y los abonos, que se nombran aparte —
+   * es de UNA sola moneda y no es la de la pantalla, la cifra
+   * principal se sirve en esa moneda, cruda, y la de la
+   * pantalla se nombra al lado como la vista que es. Con la
+   * alberca mezclada no hay una sola moneda de asiento y la
+   * vista sigue como hoy; con exclusiones o unión, tampoco. */
+  const fueraAparte = new Set<Line>([...cuotaPool, ...abonoPool]);
+  const efectivas = pool.filter((l) => !fueraAparte.has(l));
+  const monedasEfectivas = new Set(efectivas.map((l) => l.currency));
+  const propiaCur: Currency | null = !namedVerdict && !partData && exclList.length === 0 && !excAsExcl
+    && efectivas.length > 0 && monedasEfectivas.size === 1 && !monedasEfectivas.has(c.display)
+    ? (efectivas[0].currency as Currency) : null;
+  const propiaCrudo = propiaCur ? efectivas.reduce((a, l) => a + l.amountMinor, 0) : 0;
+  const cifraPrincipal = (displayMinor: number) => propiaCur ? formatMoney(propiaCrudo, propiaCur, c.lang) : c.money(displayMinor);
+  const propiaTxt = (servedDisplay: number) => propiaCur && servedDisplay > 0
+    ? L(c.lang, ` En ${c.display === "NIO" ? "córdobas" : "dólares"} son ${c.money(servedDisplay)}.`, ` In ${c.display === "NIO" ? "cordobas" : "dollars"} that's ${c.money(servedDisplay)}.`)
+    : "";
   return {
     kind: "answer", family: "historia",
     // LA REDACCIÓN CLARA (2026-11-27): la cuenta va entre
@@ -7068,10 +7095,10 @@ function historiaAnswer(c: Ctx, folded: string, aporteLabel?: string): BankResul
         ? L(c.lang, `En ${p.label} entraron ${c.money(total)} (${countTxt}): ${partsText}.${exclText}${medioText}`, `${c.money(total)} came in ${p.label} (${countTxt}): ${partsText}.${exclText}${medioText}`)
         : L(c.lang, `En ${p.label} gastaste ${c.money(total)} (${countTxt}): ${partsText}.${exclText}${medioText}`, `In ${p.label} you spent ${c.money(total)} (${countTxt}): ${partsText}.${exclText}${medioText}`))
       : aporteLabel && income
-      ? L(c.lang, `En ${p.label} entraron ${c.money(total)} de ${aporteLabel} (${countTxt}).${exclText}${medioText}`, `${c.money(total)} came in ${p.label} from ${aporteLabel} (${countTxt}).${exclText}${medioText}`)
+      ? L(c.lang, `En ${p.label} entraron ${cifraPrincipal(total)} de ${aporteLabel} (${countTxt}).${exclText}${medioText}${propiaTxt(total)}`, `${cifraPrincipal(total)} came in ${p.label} from ${aporteLabel} (${countTxt}).${exclText}${medioText}${propiaTxt(total)}`)
       : income
-      ? L(c.lang, `En ${p.label} entraron ${c.money(abonoPool.length ? totalIngreso : total)}${filterName ? ` en ${filterName}` : ""} (${abonoPool.length ? `${pool.length - abonoPool.length} ingreso${pool.length - abonoPool.length === 1 ? "" : "s"}` : countTxt}).${exclText}${medioText}${abonoTxt}`, `${c.money(abonoPool.length ? totalIngreso : total)} came in ${p.label}${filterName ? ` under ${filterName}` : ""} (${abonoPool.length ? `${pool.length - abonoPool.length} income line${pool.length - abonoPool.length === 1 ? "" : "s"}` : countTxt}).${exclText}${medioText}${abonoTxt}`)
-      : L(c.lang, `En ${p.label} gastaste ${c.money(cuotaPool.length ? totalGasto : total)}${filterName ? ` en ${filterName}` : ""} (${cuotaPool.length ? `${pool.length - cuotaPool.length} gasto${pool.length - cuotaPool.length === 1 ? "" : "s"}` : countTxt}).${exclText}${medioText}${cuotaTxt}${sinCatTxt}${apartadoTxt}`, `In ${p.label} you spent ${c.money(cuotaPool.length ? totalGasto : total)}${filterName ? ` on ${filterName}` : ""} (${cuotaPool.length ? `${pool.length - cuotaPool.length} expense${pool.length - cuotaPool.length === 1 ? "" : "s"}` : countTxt}).${exclText}${medioText}${cuotaTxt}${sinCatTxt}${apartadoTxt}`),
+      ? L(c.lang, `En ${p.label} entraron ${cifraPrincipal(abonoPool.length ? totalIngreso : total)}${filterName ? ` en ${filterName}` : ""} (${abonoPool.length ? `${pool.length - abonoPool.length} ingreso${pool.length - abonoPool.length === 1 ? "" : "s"}` : countTxt}).${exclText}${medioText}${abonoTxt}${propiaTxt(abonoPool.length ? totalIngreso : total)}`, `${cifraPrincipal(abonoPool.length ? totalIngreso : total)} came in ${p.label}${filterName ? ` under ${filterName}` : ""} (${abonoPool.length ? `${pool.length - abonoPool.length} income line${pool.length - abonoPool.length === 1 ? "" : "s"}` : countTxt}).${exclText}${medioText}${abonoTxt}${propiaTxt(abonoPool.length ? totalIngreso : total)}`)
+      : L(c.lang, `En ${p.label} gastaste ${cifraPrincipal(cuotaPool.length ? totalGasto : total)}${filterName ? ` en ${filterName}` : ""} (${cuotaPool.length ? `${pool.length - cuotaPool.length} gasto${pool.length - cuotaPool.length === 1 ? "" : "s"}` : countTxt}).${exclText}${medioText}${cuotaTxt}${sinCatTxt}${apartadoTxt}${propiaTxt(cuotaPool.length ? totalGasto : total)}`, `In ${p.label} you spent ${cifraPrincipal(cuotaPool.length ? totalGasto : total)}${filterName ? ` on ${filterName}` : ""} (${cuotaPool.length ? `${pool.length - cuotaPool.length} expense${pool.length - cuotaPool.length === 1 ? "" : "s"}` : countTxt}).${exclText}${medioText}${cuotaTxt}${sinCatTxt}${apartadoTxt}${propiaTxt(cuotaPool.length ? totalGasto : total)}`),
     /* Las piezas NO ganan la pieza del aparte: la hija desnuda
      * («¿de cuánto era?») hereda la cifra de la madre solo si
      * las piezas traen UNA sola cifra (lecCifraMadre), y una
