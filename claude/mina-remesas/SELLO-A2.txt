@@ -1,0 +1,5 @@
+# Sello A2 · 2026-12-25T08:43:02Z · segundo examen, escrito después del sello B y antes de correrlo; las piezas no se tocan
+db096de092b4db4219a02cad8a7beeb0c8168ac231cbbed429866979d465bed9  examen/libros2.ts
+106eca3529ba8d78346f35b3e824b35676af91c2c2be52b91c7682993c44efc1  examen/segunda-frases.ts
+e4aa0a864643cbc318e3a3d5f3a4dcac4b021ec8abdbf84cd193c8dc8a1578a0  examen/armar2.ts
+07a9aad82d2205a07d8bff7631a733f059c839f7d5f63821581f9b5e80929f71  examen/segunda.jsonl

@@ -1,0 +1,11 @@
+/* LIBROS del segundo examen (T1–T6), escritos después del sello B. Misma mecánica que libros.ts; otra gente, otros días, otras monedas. */
+import { HOY, LIBROS as L1, MS, type Envio, type Libro } from "./libros.ts"; type Cur = "NIO" | "USD"; export const LIBROS2: Libro[] = []; const base = L1[0];
+function B(id: string, lang: "es" | "en", cur: Cur, tasa: number, env: [string | null, string, number, Cur][], gas: [string, number, number][], fte: [string, number, number][], recibe = false) { const R: Envio[] = env.flatMap(([a, ds, b, mon], c) => ds.split(" ").map((f, i) => ({ f: "2026-" + f, a, amt: b + i * (mon === "NIO" ? 60 : 4) + c, cur: mon }))).sort((p, q) => p.f.localeCompare(q.f)), H: any[] = [];
+  for (const [op, G] of [["gasto", gas], ["ingreso", fte]] as const) MS.forEach((m, i) => G.forEach(([k, d, b]) => H.push({ f: `${m}-${String(d).padStart(2, "0")}`, op, k, amt: b + i * 6 }))); LIBROS2.push({ ...base, id, lang, cur, tasa, H, gas: gas.map((g) => g[0]), fte: fte.map((g) => g[0]), debo: [], medeben: [], R, personas: [...new Set(env.map((e) => e[0]).filter(Boolean))] as string[], recibe, debe: undefined }); }
+B("T1", "es", "USD", 36.6, [["Suegra", "08-14 09-14 10-13 11-10 11-17", 85, "USD"], ["Octavio", "07-22 09-30 11-05", 140, "USD"]], [["luz", 7, 66], ["cine", 12, 21]], [["sueldo", 1, 1450]]);
+B("T2", "es", "NIO", 36.7, [["Papá", "07-04 08-04 10-04 11-04 11-16", 2100, "NIO"], ["Doña Meche", "08-19 10-26", 35, "USD"], [null, "09-11 11-13", 640, "NIO"]], [["pan", 5, 72], ["taxi", 15, 130]], [["ventas", 9, 15200]]);
+B("T3", "es", "USD", 36.5, [["Hermana", "08-02 09-06 10-10 11-18", 95, "USD"]], [["gimnasio", 3, 40]], [["consultoria", 11, 1190]], true);
+B("T4", "en", "USD", 36.8, [["Sister", "07-19 08-23 10-05 10-19 11-11", 105, "USD"], ["Rogelio", "09-08 11-03 11-17", 60, "USD"]], [["luz", 6, 83], ["cine", 14, 26]], [["sueldo", 1, 1720]]);
+B("T5", "en", "NIO", 36.65, [["Dad", "08-09 09-09 10-09 11-09", 2400, "NIO"], ["Aunt Celia", "07-28 10-30 11-14", 42, "USD"], [null, "08-31 11-06", 700, "NIO"]], [["pan", 4, 88], ["jabon", 16, 120]], [["ventas", 10, 16800]]);
+B("T6", "en", "USD", 36.55, [["Son", "07-15 09-15 10-15 11-15", 175, "USD"], ["Imelda", "08-27 10-22 11-18", 50, "USD"]], [["medicinas", 8, 34]], [["reposteria", 13, 1380]]);
+export { HOY };
