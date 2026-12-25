@@ -40,8 +40,18 @@ class CapturePhotoActivity : Activity() {
             photoUri = savedInstanceState.getString(KEY_URI)?.let { Uri.parse(it) }
             return // el resultado llega a onActivityResult como siempre
         }
+        // La puerta «Imágenes» del widget del Asesor entra por la misma isla
+        // con la data «pick»: el selector del teléfono elige la imagen y la
+        // entrega sigue el camino de la foto, sin permiso de cámara.
+        if (intent?.data?.toString() == "faro-widget://pick") { openPicker(); return }
         if (checkSelfPermission(android.Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) openCamera()
         else requestPermissions(arrayOf(android.Manifest.permission.CAMERA), REQ_PERM)
+    }
+
+    private fun openPicker() {
+        val intent = Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI)
+        if (intent.resolveActivity(packageManager) == null) { finish(); return }
+        @Suppress("DEPRECATION") startActivityForResult(intent, REQ_PICK)
     }
 
     override fun onRequestPermissionsResult(rq: Int, perms: Array<out String>, res: IntArray) {
@@ -73,6 +83,19 @@ class CapturePhotoActivity : Activity() {
     @Deprecated("La isla usa el resultado clásico: una sola petición, sin registro.")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == REQ_PICK) {
+            val picked = data?.data
+            if (resultCode != RESULT_OK || picked == null) { finish(); return }
+            val sendPick = Intent(this, MainActivity::class.java)
+                .setAction(Intent.ACTION_SEND)
+                .setType(contentResolver.getType(picked) ?: "image/*")
+                .putExtra(Intent.EXTRA_STREAM, picked)
+                .putExtra(EXTRA_HINT, "receipt")
+                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+            runCatching { startActivity(sendPick) }
+            finish()
+            return
+        }
         val uri = photoUri
         if (requestCode != REQ_CAMERA || resultCode != RESULT_OK || uri == null) { finish(); return }
         // La foto entra por la bandeja de compartir, con su pista: recibo.
@@ -89,6 +112,7 @@ class CapturePhotoActivity : Activity() {
     companion object {
         private const val REQ_CAMERA = 408
         private const val REQ_PERM = 409
+        private const val REQ_PICK = 410
         private const val KEY_URI = "photoUri"
         const val EXTRA_HINT = "faro.hint"
     }

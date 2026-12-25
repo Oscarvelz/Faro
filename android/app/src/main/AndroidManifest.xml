@@ -118,6 +118,18 @@
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/w_dues_info" />
         </receiver>
+        <!-- El widget del Asesor (Glance, Tiempo 1): su receptor y la hojita
+             de modos del ojo. La hojita no se exporta: solo el ojo del propio
+             widget la levanta. -->
+        <receiver android:name=".AsesorWidgetReceiver" android:exported="false" android:label="@string/w_asesor_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/w_asesor_info" />
+        </receiver>
+        <activity android:name=".AsesorModeActivity" android:exported="false"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:excludeFromRecents="true" android:taskAffinity="" />
         <!-- 1.3.150: a reboot (or an app update) wipes the widgets' midnight alarm; BootReceiver re-arms it and
              redraws the widgets. BOOT_COMPLETED / MY_PACKAGE_REPLACED are protected system broadcasts, so the
              receiver is exported for the system to reach it. See BootReceiver in FaroWidgets.kt. -->

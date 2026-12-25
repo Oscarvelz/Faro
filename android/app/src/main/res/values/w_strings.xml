@@ -28,4 +28,6 @@
     <string name="w_add_cam">Fotografiar un recibo</string>
     <string name="w_hidden">Montos ocultos · toca para abrir</string>
     <string name="w_rate_sub">BCN · 6 nov</string>
+    <string name="w_asesor_label">Faro · Asesor</string>
+    <string name="w_asesor_desc">Tu Asesor de Faro: lo que puedes gastar hoy, tu día y la pregunta a un toque.</string>
 </resources>

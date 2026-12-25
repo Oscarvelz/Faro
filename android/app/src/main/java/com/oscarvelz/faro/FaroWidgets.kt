@@ -55,6 +55,9 @@ object FaroWidgets {
         if (!ok) return false
         ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY, clean).apply()
         refreshAll(ctx)
+        // La torre del Asesor es Glance: se redibuja en la misma costura, para
+        // que ninguna foto nueva deje un widget viejo en pie.
+        runCatching { kotlinx.coroutines.runBlocking { AsesorWidget().updateAll(ctx) } }
         FaroNotify.onSnapshot(ctx)
         return true
     }
@@ -193,6 +196,10 @@ class Pocket(val name: String, val amt: Long, val go: String)
 class Snap(
     val at: String, val lang: String, val cur: String, val rateE4: Long, val rateSrc: String, val rateAsOf: String, val month: String, val monthLabel: String,
     val hide: Boolean, val have: Long, val spend: Long, val left: Long, val usedPct: Int?, val pay: Long, val tone: String,
+    /** La llave de huella de la app (widget.ts la trae desde el principio; la
+     *  carcasa no la leía hasta la torre del Asesor: su modo «con llave» la
+     *  necesita para saber si hay llave que pedir). */
+    val lock: Boolean = false,
     val saveMonth: Long, val saveGoal: Long, val saveTotal: Long, val pockets: List<Pocket>,
     val owed: Long, val owe: Long, val dues: List<Due>, val cats: List<Cat>, val flow: List<Flow>,
     /** 1.3.148: the user's Avisos switch (Ajustes); snapshots from older web builds don't carry it = on. */
@@ -236,6 +243,11 @@ class Snap(
      *  anterior no lo trae: parse cae a `spend` (la conducta de hoy, solo para
      *  esa foto). */
     val spent: Long = spend,
+    /** El bloque del widget del Asesor (Tiempo 1): el nombre de la cuenta y la
+     *  bandeja del Día, compuestos por la página en widget.ts (asesorName, day).
+     *  Una foto de una página anterior no lo trae = null, y la torre pinta su
+     *  cara «Sin dato» hasta que una foto nueva la alimenta. */
+    val asesor: AsesorSnap? = null,
 ) {
     val en get() = lang == "en"
 
@@ -245,12 +257,12 @@ class Snap(
     /** A copy with another amounts-hidden flag (the per-widget option; see WidgetCfg). All other fields as-is. */
     fun withHide(h: Boolean): Snap = Snap(
         at = at, lang = lang, cur = cur, rateE4 = rateE4, rateSrc = rateSrc, rateAsOf = rateAsOf, month = month, monthLabel = monthLabel,
-        hide = h, have = have, spend = spend, left = left, usedPct = usedPct, pay = pay, tone = tone,
+        hide = h, have = have, spend = spend, left = left, usedPct = usedPct, pay = pay, tone = tone, lock = lock,
         saveMonth = saveMonth, saveGoal = saveGoal, saveTotal = saveTotal, pockets = pockets,
         owed = owed, owe = owe, dues = dues, cats = cats, flow = flow, notify = notify,
         notifyDues = notifyDues, notifyPace = notifyPace, notifyClose = notifyClose,
         qhIn = qhIn, qhOut = qhOut, qpIn = qpIn, qpOut = qpOut, qsOut = qsOut, curs = curs, pace = pace,
-        spent = spent,
+        spent = spent, asesor = asesor,
     )
 
     companion object {
@@ -262,6 +274,7 @@ class Snap(
             at = o.optString("at"), lang = o.optString("lang", "es"), cur = o.optString("cur", "USD"), rateE4 = o.optLong("rateE4"),
             rateSrc = o.optString("rateSrc"), rateAsOf = o.optString("rateAsOf"),
             month = o.optString("month"), monthLabel = o.optString("monthLabel"), hide = o.optBoolean("hide"),
+            lock = o.optBoolean("lock"),
             notify = o.optBoolean("notify", true),
             notifyDues = o.optBoolean("notifyDues", o.optBoolean("notify", true)),
             notifyPace = o.optBoolean("notifyPace", o.optBoolean("notify", true)),
@@ -283,9 +296,25 @@ class Snap(
             curs = (o.optJSONArray("curs")?.let { a -> (0 until a.length()).mapNotNull { a.optString(it).takeIf { s -> s.isNotEmpty() } } } ?: emptyList()),
             pace = o.optJSONObject("pace")?.let { Pace(it.optString("status"), it.optString("verdict"), it.optLong("spent"), it.optLong("expected"), it.optLong("projected"), it.optLong("income")) },
             spent = if (o.has("spent")) o.optLong("spent") else o.optLong("spend"),
+            asesor = if (!o.has("day") && !o.has("asesorName")) null else AsesorSnap(
+                name = o.optString("asesorName").ifBlank { null },
+                dueName = o.optJSONObject("day")?.optJSONObject("due")?.optString("name")?.ifBlank { null },
+                dueOn = o.optJSONObject("day")?.optJSONObject("due")?.optString("on")?.ifBlank { null },
+                dueAmt = o.optJSONObject("day")?.optJSONObject("due")?.let { if (it.isNull("amt")) null else it.optLong("amt") },
+                topName = o.optJSONObject("day")?.optJSONObject("yTop")?.optString("name")?.ifBlank { null },
+                topAmt = o.optJSONObject("day")?.optJSONObject("yTop")?.let { if (it.isNull("amt")) null else it.optLong("amt") },
+            ),
         )
     }
 }
+
+/** Lo que la torre del Asesor lee de la foto: el nombre de la cuenta y la
+ *  bandeja del Día ya compuesta por la página (widget.ts). */
+class AsesorSnap(
+    val name: String?,
+    val dueName: String?, val dueOn: String?, val dueAmt: Long?,
+    val topName: String?, val topAmt: Long?,
+)
 
 /* ---------- words and numbers ---------- */
 
