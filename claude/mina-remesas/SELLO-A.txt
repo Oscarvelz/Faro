@@ -1,0 +1,8 @@
+# Sello A · 2026-12-25T08:37:35Z · examen, piloto y reglas, antes de construir pieza alguna
+b4f657f9432022e991fac99957a486a94f83c5278efc38dbaa9889d465e559ba  REGLAS.md
+9acc4e4b489ffa6f588e2fd8c49232c3319036d4175618686d03f95d28b235bb  examen/armar.ts
+328b62e17ae79c72c29e811b75e39e6a8b9fe94583bf04ce25ae74ee5fe428ab  examen/examen.jsonl
+4fee1e12ca347488fb5489bf9a7c6e9ab5d0ec8e4f63606dbe70b4ea9651f169  examen/frases.ts
+c120ffb3ac94d1d6ebae4e3e1c4f1ad4e61009d5b8c7b1373012d6628d1f12ea  examen/libros.ts
+9e28e8df0f521a7ccb18acecaf7f61324fe3d8019a6746281a2f52fa4651cfcd  examen/piloto-frases.ts
+0f5a0218db7759e09e8860e437ecabe4922648f86d19b052e2b7ac13a6eee4cc  examen/piloto.jsonl
