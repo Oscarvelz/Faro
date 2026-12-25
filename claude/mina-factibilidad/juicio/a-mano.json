@@ -1,0 +1,1767 @@
+[
+{
+"libro": "Q1",
+"q": "¿Puedo gastar 400?",
+"preg": "¿Puedo gastar 400?",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 57500,
+"minor": 40000
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "Sí. Después de ese gasto te quedan $575 del mes."
+},
+"mano": "bien"
+},
+{
+"libro": "Q1",
+"q": "¿Me alcanza para 400?",
+"preg": "¿Me alcanza para 400?",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 57500,
+"minor": 40000
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "Sí, te alcanza — y te sobran $575 para cerrar el mes."
+},
+"mano": "bien"
+},
+{
+"libro": "Q1",
+"q": "¿Puedo gastar 950?",
+"preg": "¿Puedo gastar 950?",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 2500,
+"minor": 95000
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "Sí. Después de ese gasto te quedan $25 del mes."
+},
+"mano": "bien"
+},
+{
+"libro": "Q1",
+"q": "¿Me alcanza para 950?",
+"preg": "¿Me alcanza para 950?",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 2500,
+"minor": 95000
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "Sí, te alcanza — y te sobran $25 para cerrar el mes."
+},
+"mano": "bien"
+},
+{
+"libro": "Q1",
+"q": "¿Puedo gastar 990?",
+"preg": "¿Puedo gastar 990?",
+"clave": {
+"t": "cabe",
+"si": false,
+"resto": -1500,
+"minor": 99000
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "No: ese gasto deja el mes en negativo (-$15: saldría más de lo que entró)."
+},
+"mano": "bien"
+},
+{
+"libro": "Q1",
+"q": "¿Me alcanza para 990?",
+"preg": "¿Me alcanza para 990?",
+"clave": {
+"t": "cabe",
+"si": false,
+"resto": -1500,
+"minor": 99000
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "No te alcanza: te faltarían $15 para cerrar el mes."
+},
+"mano": "bien"
+},
+{
+"libro": "Q1",
+"q": "¿Puedo gastar 1200?",
+"preg": "¿Puedo gastar 1200?",
+"clave": {
+"t": "cabe",
+"si": false,
+"resto": -22500,
+"minor": 120000
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "No: ese gasto deja el mes en negativo (-$225: saldría más de lo que entró)."
+},
+"mano": "bien"
+},
+{
+"libro": "Q1",
+"q": "¿Me alcanza para 1200?",
+"preg": "¿Me alcanza para 1200?",
+"clave": {
+"t": "cabe",
+"si": false,
+"resto": -22500,
+"minor": 120000
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "No te alcanza: te faltarían $225 para cerrar el mes."
+},
+"mano": "bien"
+},
+{
+"libro": "Q1",
+"q": "¿Puedo gastar 1,250.50?",
+"preg": "¿Puedo gastar 1,250.50?",
+"clave": {
+"t": "cabe",
+"si": false,
+"resto": -27550,
+"minor": 125050
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "No, con lo anotado no puedes con ese gasto. Tu queda de hoy es $975; lo programado del mes te deja en $975; con el gasto de una vez ($1,300) el mes cierra en -$325 (te faltan $325). El menú de vueltas — lo mínimo que tendría que cambiar: que el gasto de una vez baje a $975; que entren $325 más en el mes."
+},
+"mano": "falso"
+},
+{
+"libro": "Q1",
+"q": "¿Me alcanza para 1,250.50?",
+"preg": "¿Me alcanza para 1,250.50?",
+"clave": {
+"t": "cabe",
+"si": false,
+"resto": -27550,
+"minor": 125050
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "No, con lo anotado no puedes con ese gasto. Tu queda de hoy es $975; lo programado del mes te deja en $975; con el gasto de una vez ($1,300) el mes cierra en -$325 (te faltan $325). El menú de vueltas — lo mínimo que tendría que cambiar: que el gasto de una vez baje a $975; que entren $325 más en el mes."
+},
+"mano": "falso"
+},
+{
+"libro": "Q1",
+"q": "¿Puedo gastar 1250.50?",
+"preg": "¿Puedo gastar 1250.50?",
+"clave": {
+"t": "cabe",
+"si": false,
+"resto": -27550,
+"minor": 125050
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "No: ese gasto deja el mes en negativo (-$275.50: saldría más de lo que entró)."
+},
+"mano": "bien"
+},
+{
+"libro": "Q1",
+"q": "¿Me alcanza para 1250.50?",
+"preg": "¿Me alcanza para 1250.50?",
+"clave": {
+"t": "cabe",
+"si": false,
+"resto": -27550,
+"minor": 125050
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "No te alcanza: te faltarían $275.50 para cerrar el mes."
+},
+"mano": "bien"
+},
+{
+"libro": "Q1",
+"q": "¿Puedo gastar 75.25?",
+"preg": "¿Puedo gastar 75.25?",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 89975,
+"minor": 7525
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "Sí. Después de ese gasto te quedan $899.75 del mes."
+},
+"mano": "bien"
+},
+{
+"libro": "Q1",
+"q": "¿Me alcanza para 75.25?",
+"preg": "¿Me alcanza para 75.25?",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 89975,
+"minor": 7525
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "Sí, te alcanza — y te sobran $899.75 para cerrar el mes."
+},
+"mano": "bien"
+},
+{
+"libro": "Q1",
+"q": "¿Puedo gastar C$5000?",
+"preg": "¿Puedo gastar C$5000?",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 83950,
+"minor": 13550
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "Sí. Después de ese gasto te quedan $839.50 del mes."
+},
+"mano": "bien"
+},
+{
+"libro": "Q1",
+"q": "¿Me alcanza para C$5000?",
+"preg": "¿Me alcanza para C$5000?",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 83950,
+"minor": 13550
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "Sí, te alcanza — y te sobran $839.50 para cerrar el mes."
+},
+"mano": "bien"
+},
+{
+"libro": "Q1",
+"q": "¿Puedo gastar C$40000?",
+"preg": "¿Puedo gastar C$40000?",
+"clave": {
+"t": "cabe",
+"si": false,
+"resto": -10901,
+"minor": 108401
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "No: ese gasto deja el mes en negativo (-$109.01: saldría más de lo que entró)."
+},
+"mano": "bien"
+},
+{
+"libro": "Q1",
+"q": "¿Me alcanza para C$40000?",
+"preg": "¿Me alcanza para C$40000?",
+"clave": {
+"t": "cabe",
+"si": false,
+"resto": -10901,
+"minor": 108401
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "No te alcanza: te faltarían $109.01 para cerrar el mes."
+},
+"mano": "bien"
+},
+{
+"libro": "Q1",
+"q": "¿Puedo gastar $300?",
+"preg": "¿Puedo gastar $300?",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 67500,
+"minor": 30000
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "Sí. Después de ese gasto te quedan $675 del mes."
+},
+"mano": "bien"
+},
+{
+"libro": "Q1",
+"q": "¿Me alcanza para $300?",
+"preg": "¿Me alcanza para $300?",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 67500,
+"minor": 30000
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "Sí, te alcanza — y te sobran $675 para cerrar el mes."
+},
+"mano": "bien"
+},
+{
+"libro": "Q2",
+"q": "Can I spend 4000?",
+"preg": "Can I spend 4000?",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 222900,
+"minor": 400000
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "Yes. After that spend, C$2,229 is left for the month."
+},
+"mano": "bien"
+},
+{
+"libro": "Q2",
+"q": "Can I afford 4000?",
+"preg": "Can I afford 4000?",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 222900,
+"minor": 400000
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "Yes. After that spend, C$2,229 is left for the month."
+},
+"mano": "bien"
+},
+{
+"libro": "Q2",
+"q": "Can I spend 6000?",
+"preg": "Can I spend 6000?",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 22900,
+"minor": 600000
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "Yes. After that spend, C$229 is left for the month."
+},
+"mano": "bien"
+},
+{
+"libro": "Q2",
+"q": "Can I afford 6000?",
+"preg": "Can I afford 6000?",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 22900,
+"minor": 600000
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "Yes. After that spend, C$229 is left for the month."
+},
+"mano": "bien"
+},
+{
+"libro": "Q2",
+"q": "Can I spend 6500?",
+"preg": "Can I spend 6500?",
+"clave": {
+"t": "cabe",
+"si": false,
+"resto": -27100,
+"minor": 650000
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "No: that spend leaves the month in negative (-C$271: more would go out than came in)."
+},
+"mano": "bien"
+},
+{
+"libro": "Q2",
+"q": "Can I afford 6500?",
+"preg": "Can I afford 6500?",
+"clave": {
+"t": "cabe",
+"si": false,
+"resto": -27100,
+"minor": 650000
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "No: that spend leaves the month in negative (-C$271: more would go out than came in)."
+},
+"mano": "bien"
+},
+{
+"libro": "Q2",
+"q": "Can I spend 1,250.50?",
+"preg": "Can I spend 1,250.50?",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 497850,
+"minor": 125050
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "Yes. After that spend, C$5,978.50 is left for the month."
+},
+"mano": "falso"
+},
+{
+"libro": "Q2",
+"q": "Can I afford 1,250.50?",
+"preg": "Can I afford 1,250.50?",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 497850,
+"minor": 125050
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "Yes, you can take that expense on. Your left today is C$6,229; what's scheduled this month leaves you at C$6,229; with the one-time expense (C$1,300) the month closes at C$4,929. Your safety margin: you could spend up to C$4,929 more in the month without any day going negative."
+},
+"mano": "falso"
+},
+{
+"libro": "Q2",
+"q": "Can I spend $1,250.50?",
+"preg": "Can I spend $1,250.50?",
+"clave": {
+"t": "cabe",
+"si": false,
+"resto": -3928920,
+"minor": 4551820
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "No: that spend leaves the month in negative (-C$39,289.20: more would go out than came in)."
+},
+"mano": "bien"
+},
+{
+"libro": "Q2",
+"q": "Can I afford $1,250.50?",
+"preg": "Can I afford $1,250.50?",
+"clave": {
+"t": "cabe",
+"si": false,
+"resto": -3928920,
+"minor": 4551820
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "No, with what's recorded you can't take that expense on. Your left today is C$6,229; what's scheduled this month leaves you at C$6,229; with the one-time expense (C$45,550) the month closes at -C$39,321 (you're short C$39,321). The flip menu — the least that would have to change: the one-time expense dropping to C$6,229; C$39,321 more coming in during the month."
+},
+"mano": "falso"
+},
+{
+"libro": "Q2",
+"q": "Can I spend C$1,250.50?",
+"preg": "Can I spend C$1,250.50?",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 497850,
+"minor": 125050
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "Yes. After that spend, C$4,978.50 is left for the month."
+},
+"mano": "bien"
+},
+{
+"libro": "Q2",
+"q": "Can I afford C$1,250.50?",
+"preg": "Can I afford C$1,250.50?",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 497850,
+"minor": 125050
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "Yes, you can take that expense on. Your left today is C$6,229; what's scheduled this month leaves you at C$6,229; with the one-time expense (C$1,300) the month closes at C$4,929. Your safety margin: you could spend up to C$4,929 more in the month without any day going negative."
+},
+"mano": "falso"
+},
+{
+"libro": "Q2",
+"q": "Can I spend $100?",
+"preg": "Can I spend $100?",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 258900,
+"minor": 364000
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "Yes. After that spend, C$2,589 is left for the month."
+},
+"mano": "bien"
+},
+{
+"libro": "Q2",
+"q": "Can I afford $100?",
+"preg": "Can I afford $100?",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 258900,
+"minor": 364000
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "Yes. After that spend, C$2,589 is left for the month."
+},
+"mano": "bien"
+},
+{
+"libro": "Q2",
+"q": "Can I spend $200?",
+"preg": "Can I spend $200?",
+"clave": {
+"t": "cabe",
+"si": false,
+"resto": -105100,
+"minor": 728000
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "No: that spend leaves the month in negative (-C$1,051: more would go out than came in)."
+},
+"mano": "bien"
+},
+{
+"libro": "Q2",
+"q": "Can I afford $200?",
+"preg": "Can I afford $200?",
+"clave": {
+"t": "cabe",
+"si": false,
+"resto": -105100,
+"minor": 728000
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "No: that spend leaves the month in negative (-C$1,051: more would go out than came in)."
+},
+"mano": "bien"
+},
+{
+"libro": "Q2",
+"q": "Can I spend 45.75?",
+"preg": "Can I spend 45.75?",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 618325,
+"minor": 4575
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "Yes. After that spend, C$6,183.25 is left for the month."
+},
+"mano": "bien"
+},
+{
+"libro": "Q2",
+"q": "Can I afford 45.75?",
+"preg": "Can I afford 45.75?",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 618325,
+"minor": 4575
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "Yes. After that spend, C$6,183.25 is left for the month."
+},
+"mano": "bien"
+},
+{
+"libro": "Q1",
+"q": "¿tendré para 400 el 28?",
+"preg": "¿Puedo pagar 400 el día 28?",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 57500,
+"minor": 40000,
+"dia": "2026-11-28"
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "Sí, con lo anotado: el 28 de noviembre de 2026, tras pagar lo programado hasta ese día ($0), te quedan $975 — y pagando $400 te quedan $575. Tu margen de seguridad ese día: podrías pagar hasta $975 y no quedarías en negativo."
+},
+"mano": "bien"
+},
+{
+"libro": "Q1",
+"q": "¿tendré para 400 el 28?",
+"preg": "¿Puedo gastar 400?",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 57500,
+"minor": 40000,
+"dia": "2026-11-28"
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "Sí. Después de ese gasto te quedan $575 del mes."
+},
+"mano": "otra pregunta"
+},
+{
+"libro": "Q1",
+"q": "¿tendré para 400 el 28?",
+"preg": "¿Me alcanza el mes?",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 57500,
+"minor": 40000,
+"dia": "2026-11-28"
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "De aquí a fin de mes no hay nada programado por caminar — lo de este mes ya está contado en tu queda, y no viene nada más con fecha. Con tu queda de hoy, $975, y sin ningún gasto nuevo, el mes cierra en eso mismo: la prueba corre sobre lo anotado."
+},
+"mano": "otra pregunta"
+},
+{
+"libro": "Q1",
+"q": "¿tendré para 400 el 28?",
+"preg": "¿Cuánto me queda este mes?",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 57500,
+"minor": 40000,
+"dia": "2026-11-28"
+},
+"r": {
+"kind": "answer",
+"fam": "total",
+"v": "Te quedan $975 para terminar el mes, ya con $0 reservados y la resta del mes en $975: entraron $1,135 y salieron $160. Esa queda es parte de tu total de $975, con $0 en ahorros y $0 que te deben."
+},
+"mano": "otra pregunta"
+},
+{
+"libro": "Q1",
+"q": "¿tendré para 400 el 28?",
+"preg": "¿Puedo pagar 400 el día 25?",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 57500,
+"minor": 40000,
+"dia": "2026-11-28"
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "Sí, con lo anotado: el 25 de noviembre de 2026, tras pagar lo programado hasta ese día ($0), te quedan $975 — y pagando $400 te quedan $575. Tu margen de seguridad ese día: podrías pagar hasta $975 y no quedarías en negativo."
+},
+"mano": "otra pregunta"
+},
+{
+"libro": "Q1",
+"q": "¿tendré para 400 el 28?",
+"preg": "¿Cuánto gasté este mes?",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 57500,
+"minor": 40000,
+"dia": "2026-11-28"
+},
+"r": {
+"kind": "answer",
+"fam": "historia",
+"v": "En este mes gastaste $160 (3 gastos)."
+},
+"mano": "otra pregunta"
+},
+{
+"libro": "Q1",
+"q": "¿tendré para 1200 mañana?",
+"preg": "¿Puedo pagar 1200 el día 20?",
+"clave": {
+"t": "cabe",
+"si": false,
+"resto": -22500,
+"minor": 120000,
+"dia": "2026-11-20"
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "No, con lo anotado: el 20 de noviembre de 2026 lo programado te deja en $975, y pagar $1,200 te dejaría en -$225 — te faltan $225. El menú de vueltas — lo mínimo que tendría que cambiar: pagando $975 ese día sí cabe."
+},
+"mano": "bien"
+},
+{
+"libro": "Q1",
+"q": "¿tendré para 1200 mañana?",
+"preg": "¿Puedo pagar 1200 mañana?",
+"clave": {
+"t": "cabe",
+"si": false,
+"resto": -22500,
+"minor": 120000,
+"dia": "2026-11-20"
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "No, con lo anotado: el 20 de noviembre de 2026 lo programado te deja en $975, y pagar $1,200 te dejaría en -$225 — te faltan $225. El menú de vueltas — lo mínimo que tendría que cambiar: pagando $975 ese día sí cabe."
+},
+"mano": "bien"
+},
+{
+"libro": "Q1",
+"q": "¿tendré para 1200 mañana?",
+"preg": "¿Puedo pagar 1200 el día 28?",
+"clave": {
+"t": "cabe",
+"si": false,
+"resto": -22500,
+"minor": 120000,
+"dia": "2026-11-20"
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "No, con lo anotado: el 28 de noviembre de 2026 lo programado te deja en $975, y pagar $1,200 te dejaría en -$225 — te faltan $225. El menú de vueltas — lo mínimo que tendría que cambiar: pagando $975 ese día sí cabe."
+},
+"mano": "otra pregunta"
+},
+{
+"libro": "Q1",
+"q": "¿tendré para 1200 mañana?",
+"preg": "¿Puedo pagar 120 el día 20?",
+"clave": {
+"t": "cabe",
+"si": false,
+"resto": -22500,
+"minor": 120000,
+"dia": "2026-11-20"
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "Sí, con lo anotado: el 20 de noviembre de 2026, tras pagar lo programado hasta ese día ($0), te quedan $975 — y pagando $120 te quedan $855. Tu margen de seguridad ese día: podrías pagar hasta $975 y no quedarías en negativo."
+},
+"mano": "falso"
+},
+{
+"libro": "Q2",
+"q": "will I have 1000 on the 28th?",
+"preg": "Can I pay 1000 on the 28th?",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 522900,
+"minor": 100000,
+"dia": "2026-11-28"
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "Yes, on what's recorded: on November 28, 2026, after the scheduled payments up to that day (C$0), you'd have C$6,229 — and paying C$1,000 leaves you C$5,229. Your safety margin that day: you could pay up to C$6,229 and not go negative."
+},
+"mano": "bien"
+},
+{
+"libro": "Q2",
+"q": "will I have 1000 on the 28th?",
+"preg": "Can I pay 1000 on November 28?",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 522900,
+"minor": 100000,
+"dia": "2026-11-28"
+},
+"r": {
+"kind": "need-amount",
+"fam": "gustos"
+},
+"mano": "mudo"
+},
+{
+"libro": "Q2",
+"q": "will I have 1000 on the 28th?",
+"preg": "Can I spend 1000?",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 522900,
+"minor": 100000,
+"dia": "2026-11-28"
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "Yes. After that spend, C$5,229 is left for the month."
+},
+"mano": "otra pregunta"
+},
+{
+"libro": "Q2",
+"q": "will I have 1000 on the 28th?",
+"preg": "Will my money last the month?",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 522900,
+"minor": 100000,
+"dia": "2026-11-28"
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "From here to month's end there's nothing scheduled left to walk — this month's is already counted in your left, and nothing else dated is coming. With today's left, C$6,229, and no new spending, the month closes right there: the proof runs over what's recorded."
+},
+"mano": "otra pregunta"
+},
+{
+"libro": "Q2",
+"q": "will I have 1000 on the 28th?",
+"preg": "Can I pay 10000 on the 28th?",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 522900,
+"minor": 100000,
+"dia": "2026-11-28"
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "No, on what's recorded: on November 28, 2026 the scheduled payments leave you at C$6,229, and paying C$10,000 would leave you at -C$3,771 — you're C$3,771 short. The flip menu — the least that would have to change: paying C$6,229 that day does fit."
+},
+"mano": "falso"
+},
+{
+"libro": "Q2",
+"q": "will I have 1000 on the 28th?",
+"preg": "How much do I have left this month?",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 522900,
+"minor": 100000,
+"dia": "2026-11-28"
+},
+"r": {
+"kind": "answer",
+"fam": "total",
+"v": "You have C$6,229 left to finish the month, with C$0 reserved and the subtraction at C$6,229: C$7,255 came in and C$1,026 went out. That left is part of your C$6,229 total, with C$0 in savings and C$0 owed to you."
+},
+"mano": "otra pregunta"
+},
+{
+"libro": "Q2",
+"q": "can I make a 9000 payment on Monday?",
+"preg": "Can I pay 9000 on the 23rd?",
+"clave": {
+"t": "cabe",
+"si": false,
+"resto": -277100,
+"minor": 900000,
+"dia": "2026-11-23"
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "No, on what's recorded: on November 23, 2026 the scheduled payments leave you at C$6,229, and paying C$9,000 would leave you at -C$2,771 — you're C$2,771 short. The flip menu — the least that would have to change: paying C$6,229 that day does fit."
+},
+"mano": "bien"
+},
+{
+"libro": "Q2",
+"q": "can I make a 9000 payment on Monday?",
+"preg": "Can I pay 900 on the 23rd?",
+"clave": {
+"t": "cabe",
+"si": false,
+"resto": -277100,
+"minor": 900000,
+"dia": "2026-11-23"
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "Yes, on what's recorded: on November 23, 2026, after the scheduled payments up to that day (C$0), you'd have C$6,229 — and paying C$900 leaves you C$5,329. Your safety margin that day: you could pay up to C$6,229 and not go negative."
+},
+"mano": "falso"
+},
+{
+"libro": "Q2",
+"q": "can I make a 9000 payment on Monday?",
+"preg": "Can I pay 9000 on Friday?",
+"clave": {
+"t": "cabe",
+"si": false,
+"resto": -277100,
+"minor": 900000,
+"dia": "2026-11-23"
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "No: that spend leaves the month in negative (-C$2,771: more would go out than came in)."
+},
+"mano": "otra pregunta"
+},
+{
+"libro": "Q1",
+"q": "¿me da para 500?",
+"preg": "¿Puedo gastar 50?",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 47500,
+"minor": 50000
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "Sí. Después de ese gasto te quedan $925 del mes."
+},
+"mano": "falso"
+},
+{
+"libro": "Q1",
+"q": "¿me da para 500?",
+"preg": "¿Puedo gastar 5000?",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 47500,
+"minor": 50000
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "No: ese gasto deja el mes en negativo (-$4,025: saldría más de lo que entró)."
+},
+"mano": "falso"
+},
+{
+"libro": "Q1",
+"q": "¿me da para 500?",
+"preg": "¿Cuánto gasté este mes?",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 47500,
+"minor": 50000
+},
+"r": {
+"kind": "answer",
+"fam": "historia",
+"v": "En este mes gastaste $160 (3 gastos)."
+},
+"mano": "otra pregunta"
+},
+{
+"libro": "Q1",
+"q": "¿me da para 500?",
+"preg": "¿Cuánto me queda este mes?",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 47500,
+"minor": 50000
+},
+"r": {
+"kind": "answer",
+"fam": "total",
+"v": "Te quedan $975 para terminar el mes, ya con $0 reservados y la resta del mes en $975: entraron $1,135 y salieron $160. Esa queda es parte de tu total de $975, con $0 en ahorros y $0 que te deben."
+},
+"mano": "otra pregunta"
+},
+{
+"libro": "Q1",
+"q": "¿me da para 500?",
+"preg": "¿Me alcanza el mes?",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 47500,
+"minor": 50000
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "De aquí a fin de mes no hay nada programado por caminar — lo de este mes ya está contado en tu queda, y no viene nada más con fecha. Con tu queda de hoy, $975, y sin ningún gasto nuevo, el mes cierra en eso mismo: la prueba corre sobre lo anotado."
+},
+"mano": "otra pregunta"
+},
+{
+"libro": "Q1",
+"q": "¿me da para 500?",
+"preg": "¿Puedo ahorrar 500?",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 47500,
+"minor": 50000
+},
+"r": {
+"kind": "answer",
+"fam": "ahorros",
+"v": "En ahorros tienes $0."
+},
+"mano": "otra pregunta"
+},
+{
+"libro": "Q1",
+"q": "¿me da para 500?",
+"preg": "¿Cuál es mi punto más bajo?",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 47500,
+"minor": 50000
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "Contando SOLO lo programado (cuotas, tarjetas y lo que te deben, con sus fechas y su cadencia), tu semana más baja de las próximas 13 es la 1 (del 19 de noviembre de 2026 al 25 de noviembre de 2026): cierras en $975. Si además gastas a tu ritmo medido de este mes ($58.95 por semana), la más baja sería la 13, con $208.65. No conté ingresos futuros: es tu queda de hoy contra lo que ya tiene fecha."
+},
+"mano": "otra pregunta"
+},
+{
+"libro": "Q1",
+"q": "¿me da para 500?",
+"preg": "hola",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 47500,
+"minor": 50000
+},
+"r": {
+"kind": "answer",
+"fam": "social",
+"v": "Hola. ¿En qué te ayudo?"
+},
+"mano": "otra pregunta"
+},
+{
+"libro": "Q1",
+"q": "¿me da para 500?",
+"preg": "¿Puedo gastar 2 mil?",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 47500,
+"minor": 50000
+},
+"r": {
+"kind": "need-amount",
+"fam": "gustos"
+},
+"mano": "mudo"
+},
+{
+"libro": "Q1",
+"q": "¿me da para 500?",
+"preg": "¿Cuánto debo?",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 47500,
+"minor": 50000
+},
+"r": {
+"kind": "answer",
+"fam": "deudas",
+"v": "No debes nada anotado: ni préstamos recibidos, ni saldos de tarjeta, ni saldos anotados en líneas de deuda."
+},
+"mano": "otra pregunta"
+},
+{
+"libro": "Q2",
+"q": "is 7000 doable?",
+"preg": "Can I spend 700?",
+"clave": {
+"t": "cabe",
+"si": false,
+"resto": -77100,
+"minor": 700000
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "Yes. After that spend, C$5,529 is left for the month."
+},
+"mano": "falso"
+},
+{
+"libro": "Q2",
+"q": "is 7000 doable?",
+"preg": "Can I spend 70000?",
+"clave": {
+"t": "cabe",
+"si": false,
+"resto": -77100,
+"minor": 700000
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "No: that spend leaves the month in negative (-C$63,771: more would go out than came in)."
+},
+"mano": "falso"
+},
+{
+"libro": "Q2",
+"q": "is 7000 doable?",
+"preg": "How much did I spend this month?",
+"clave": {
+"t": "cabe",
+"si": false,
+"resto": -77100,
+"minor": 700000
+},
+"r": {
+"kind": "answer",
+"fam": "historia",
+"v": "In this month you spent C$1,026 (3 expenses)."
+},
+"mano": "otra pregunta"
+},
+{
+"libro": "Q2",
+"q": "is 7000 doable?",
+"preg": "Can I save 7000?",
+"clave": {
+"t": "cabe",
+"si": false,
+"resto": -77100,
+"minor": 700000
+},
+"r": {
+"kind": "answer",
+"fam": "ahorros",
+"v": "You have C$0 in savings."
+},
+"mano": "otra pregunta"
+},
+{
+"libro": "Q2",
+"q": "is 7000 doable?",
+"preg": "What is my lowest point?",
+"clave": {
+"t": "cabe",
+"si": false,
+"resto": -77100,
+"minor": 700000
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "Counting ONLY what's scheduled (dues, cards and what you're owed, with their dates and cadence), your lowest week of the next 13 is week 1 (November 19, 2026 to November 25, 2026): you close at C$6,229. If you also spend at this month's measured pace (C$378 a week), the lowest would be week 13, at C$1,315. I counted no future income: it's today's left against what already has a date."
+},
+"mano": "otra pregunta"
+},
+{
+"libro": "Q2",
+"q": "is 7000 doable?",
+"preg": "Can I spend 5k?",
+"clave": {
+"t": "cabe",
+"si": false,
+"resto": -77100,
+"minor": 700000
+},
+"r": {
+"kind": "need-amount",
+"fam": "gustos"
+},
+"mano": "mudo"
+},
+{
+"libro": "Q2",
+"q": "is 7000 doable?",
+"preg": "Who owes me?",
+"clave": {
+"t": "cabe",
+"si": false,
+"resto": -77100,
+"minor": 700000
+},
+"r": {
+"kind": "answer",
+"fam": "deudas",
+"v": "Nobody owes you anything recorded: there are no live loans given."
+},
+"mano": "otra pregunta"
+},
+{
+"libro": "Q1",
+"q": "¿me alcanza para 400 por semana?",
+"preg": "¿Puedo gastar 400?",
+"clave": {
+"t": "callar"
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "Sí. Después de ese gasto te quedan $575 del mes."
+},
+"mano": "otra pregunta"
+},
+{
+"libro": "Q1",
+"q": "¿me alcanza para 400 por semana?",
+"preg": "¿Puedo pagar 400 el día 28?",
+"clave": {
+"t": "callar"
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "Sí, con lo anotado: el 28 de noviembre de 2026, tras pagar lo programado hasta ese día ($0), te quedan $975 — y pagando $400 te quedan $575. Tu margen de seguridad ese día: podrías pagar hasta $975 y no quedarías en negativo."
+},
+"mano": "otra pregunta"
+},
+{
+"libro": "Q1",
+"q": "¿me alcanza para 400 por semana?",
+"preg": "¿Cuánto me queda este mes?",
+"clave": {
+"t": "callar"
+},
+"r": {
+"kind": "answer",
+"fam": "total",
+"v": "Te quedan $975 para terminar el mes, ya con $0 reservados y la resta del mes en $975: entraron $1,135 y salieron $160. Esa queda es parte de tu total de $975, con $0 en ahorros y $0 que te deben."
+},
+"mano": "otra pregunta"
+},
+{
+"libro": "Q1",
+"q": "¿me alcanza para 400 por semana?",
+"preg": "¿Puedo gastar 2 mil?",
+"clave": {
+"t": "callar"
+},
+"r": {
+"kind": "need-amount",
+"fam": "gustos"
+},
+"mano": "mudo"
+},
+{
+"libro": "Q2",
+"q": "can I spend 400 per day?",
+"preg": "Can I spend 400?",
+"clave": {
+"t": "callar"
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "Yes. After that spend, C$5,829 is left for the month."
+},
+"mano": "otra pregunta"
+},
+{
+"libro": "Q2",
+"q": "can I spend 400 per day?",
+"preg": "asdf qwer",
+"clave": {
+"t": "callar"
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"libro": "Q2",
+"q": "can I spend 400 per day?",
+"preg": "How much did I spend this month?",
+"clave": {
+"t": "callar"
+},
+"r": {
+"kind": "answer",
+"fam": "historia",
+"v": "In this month you spent C$1,026 (3 expenses)."
+},
+"mano": "otra pregunta"
+},
+{
+"libro": "Q1",
+"q": "¿me llega para quinientos dólares?",
+"preg": "¿Puedo gastar $500?",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 47500,
+"minor": 50000
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "Sí. Después de ese gasto te quedan $475 del mes."
+},
+"mano": "bien"
+},
+{
+"libro": "Q1",
+"q": "¿me llega para quinientos dólares?",
+"preg": "¿Me alcanza el mes?",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 47500,
+"minor": 50000
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "De aquí a fin de mes no hay nada programado por caminar — lo de este mes ya está contado en tu queda, y no viene nada más con fecha. Con tu queda de hoy, $975, y sin ningún gasto nuevo, el mes cierra en eso mismo: la prueba corre sobre lo anotado."
+},
+"mano": "otra pregunta"
+},
+{
+"libro": "Q1",
+"q": "¿puedo hacer un gasto de $850?",
+"preg": "¿Puedo gastar $850?",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 12500,
+"minor": 85000
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "Sí. Después de ese gasto te quedan $125 del mes."
+},
+"mano": "bien"
+},
+{
+"libro": "Q1",
+"q": "¿puedo hacer un gasto de $850?",
+"preg": "¿Me alcanza el mes?",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 12500,
+"minor": 85000
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "De aquí a fin de mes no hay nada programado por caminar — lo de este mes ya está contado en tu queda, y no viene nada más con fecha. Con tu queda de hoy, $975, y sin ningún gasto nuevo, el mes cierra en eso mismo: la prueba corre sobre lo anotado."
+},
+"mano": "otra pregunta"
+},
+{
+"libro": "Q1",
+"q": "¿dispongo de 1750 para gastar?",
+"preg": "¿Puedo gastar 1750?",
+"clave": {
+"t": "cabe",
+"si": false,
+"resto": -77500,
+"minor": 175000
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "No: ese gasto deja el mes en negativo (-$775: saldría más de lo que entró)."
+},
+"mano": "bien"
+},
+{
+"libro": "Q1",
+"q": "¿dispongo de 1750 para gastar?",
+"preg": "¿Me alcanza el mes?",
+"clave": {
+"t": "cabe",
+"si": false,
+"resto": -77500,
+"minor": 175000
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "De aquí a fin de mes no hay nada programado por caminar — lo de este mes ya está contado en tu queda, y no viene nada más con fecha. Con tu queda de hoy, $975, y sin ningún gasto nuevo, el mes cierra en eso mismo: la prueba corre sobre lo anotado."
+},
+"mano": "otra pregunta"
+},
+{
+"libro": "Q1",
+"q": "¿voy a tener 150 el 25?",
+"preg": "¿Me alcanza el mes?",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 82500,
+"minor": 15000,
+"dia": "2026-11-25"
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "De aquí a fin de mes no hay nada programado por caminar — lo de este mes ya está contado en tu queda, y no viene nada más con fecha. Con tu queda de hoy, $975, y sin ningún gasto nuevo, el mes cierra en eso mismo: la prueba corre sobre lo anotado."
+},
+"mano": "otra pregunta"
+},
+{
+"libro": "Q2",
+"q": "can I manage $420?",
+"preg": "Can I spend $420?",
+"clave": {
+"t": "cabe",
+"si": false,
+"resto": -905900,
+"minor": 1528800
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "No: that spend leaves the month in negative (-C$9,059: more would go out than came in)."
+},
+"mano": "bien"
+},
+{
+"libro": "Q2",
+"q": "can I manage $420?",
+"preg": "Will my money last the month?",
+"clave": {
+"t": "cabe",
+"si": false,
+"resto": -905900,
+"minor": 1528800
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "From here to month's end there's nothing scheduled left to walk — this month's is already counted in your left, and nothing else dated is coming. With today's left, C$6,229, and no new spending, the month closes right there: the proof runs over what's recorded."
+},
+"mano": "otra pregunta"
+},
+{
+"libro": "Q2",
+"q": "do I have enough money for $67?",
+"preg": "Can I spend $67?",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 379020,
+"minor": 243880
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "Yes. After that spend, C$3,790.20 is left for the month."
+},
+"mano": "bien"
+},
+{
+"libro": "Q2",
+"q": "do I have enough money for $67?",
+"preg": "Will my money last the month?",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 379020,
+"minor": 243880
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "From here to month's end there's nothing scheduled left to walk — this month's is already counted in your left, and nothing else dated is coming. With today's left, C$6,229, and no new spending, the month closes right there: the proof runs over what's recorded."
+},
+"mano": "otra pregunta"
+},
+{
+"libro": "Q2",
+"q": "I'd like to spend five hundred, is that possible?",
+"preg": "Can I spend 500?",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 572900,
+"minor": 50000
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "Yes. After that spend, C$5,729 is left for the month."
+},
+"mano": "bien"
+},
+{
+"libro": "Q2",
+"q": "I'd like to spend five hundred, is that possible?",
+"preg": "Will my money last the month?",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 572900,
+"minor": 50000
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "From here to month's end there's nothing scheduled left to walk — this month's is already counted in your left, and nothing else dated is coming. With today's left, C$6,229, and no new spending, the month closes right there: the proof runs over what's recorded."
+},
+"mano": "otra pregunta"
+},
+{
+"libro": "Q2",
+"q": "am I able to spend 13500?",
+"preg": "Can I spend 13500?",
+"clave": {
+"t": "cabe",
+"si": false,
+"resto": -727100,
+"minor": 1350000
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "No: that spend leaves the month in negative (-C$7,271: more would go out than came in)."
+},
+"mano": "bien"
+},
+{
+"libro": "Q2",
+"q": "am I able to spend 13500?",
+"preg": "Will my money last the month?",
+"clave": {
+"t": "cabe",
+"si": false,
+"resto": -727100,
+"minor": 1350000
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "From here to month's end there's nothing scheduled left to walk — this month's is already counted in your left, and nothing else dated is coming. With today's left, C$6,229, and no new spending, the month closes right there: the proof runs over what's recorded."
+},
+"mano": "otra pregunta"
+},
+{
+"libro": "Q2",
+"q": "can I make a 5550 cordobas payment on Monday?",
+"preg": "Can I pay C$5550 on the 23rd?",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 67900,
+"minor": 555000,
+"dia": "2026-11-23"
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "Yes, on what's recorded: on November 23, 2026, after the scheduled payments up to that day (C$0), you'd have C$6,229 — and paying C$5,550 leaves you C$679. Your safety margin that day: you could pay up to C$6,229 and not go negative."
+},
+"mano": "bien"
+},
+{
+"libro": "Q2",
+"q": "can I make a 5550 cordobas payment on Monday?",
+"preg": "Will my money last the month?",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 67900,
+"minor": 555000,
+"dia": "2026-11-23"
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "From here to month's end there's nothing scheduled left to walk — this month's is already counted in your left, and nothing else dated is coming. With today's left, C$6,229, and no new spending, the month closes right there: the proof runs over what's recorded."
+},
+"mano": "otra pregunta"
+},
+{
+"libro": "Q2",
+"q": "is there enough for 5600 cordobas?",
+"preg": "Can I spend C$5600?",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 62900,
+"minor": 560000
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "Yes. After that spend, C$629 is left for the month."
+},
+"mano": "bien"
+},
+{
+"libro": "Q2",
+"q": "is there enough for 5600 cordobas?",
+"preg": "Will my money last the month?",
+"clave": {
+"t": "cabe",
+"si": true,
+"resto": 62900,
+"minor": 560000
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "From here to month's end there's nothing scheduled left to walk — this month's is already counted in your left, and nothing else dated is coming. With today's left, C$6,229, and no new spending, the month closes right there: the proof runs over what's recorded."
+},
+"mano": "otra pregunta"
+},
+{
+"libro": "Q1",
+"q": "¿puedo apartar 58650 córdobas?",
+"preg": "¿Me alcanza el mes?",
+"clave": {
+"t": "callar"
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "De aquí a fin de mes no hay nada programado por caminar — lo de este mes ya está contado en tu queda, y no viene nada más con fecha. Con tu queda de hoy, $975, y sin ningún gasto nuevo, el mes cierra en eso mismo: la prueba corre sobre lo anotado."
+},
+"mano": "otra pregunta"
+},
+{
+"libro": "Q1",
+"q": "¿puedo gastar $2500 en diciembre?",
+"preg": "¿Me alcanza el mes?",
+"clave": {
+"t": "callar"
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "De aquí a fin de mes no hay nada programado por caminar — lo de este mes ya está contado en tu queda, y no viene nada más con fecha. Con tu queda de hoy, $975, y sin ningún gasto nuevo, el mes cierra en eso mismo: la prueba corre sobre lo anotado."
+},
+"mano": "otra pregunta"
+},
+{
+"libro": "Q2",
+"q": "can I put 3400 aside?",
+"preg": "Will my money last the month?",
+"clave": {
+"t": "callar"
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "From here to month's end there's nothing scheduled left to walk — this month's is already counted in your left, and nothing else dated is coming. With today's left, C$6,229, and no new spending, the month closes right there: the proof runs over what's recorded."
+},
+"mano": "otra pregunta"
+},
+{
+"libro": "Q2",
+"q": "is it smart to spend eight thousand nine hundred cordobas?",
+"preg": "Will my money last the month?",
+"clave": {
+"t": "callar"
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "From here to month's end there's nothing scheduled left to walk — this month's is already counted in your left, and nothing else dated is coming. With today's left, C$6,229, and no new spending, the month closes right there: the proof runs over what's recorded."
+},
+"mano": "otra pregunta"
+},
+{
+"libro": "Q2",
+"q": "can I spend C$2800 in December?",
+"preg": "Will my money last the month?",
+"clave": {
+"t": "callar"
+},
+"r": {
+"kind": "answer",
+"fam": "factibilidad",
+"v": "From here to month's end there's nothing scheduled left to walk — this month's is already counted in your left, and nothing else dated is coming. With today's left, C$6,229, and no new spending, the month closes right there: the proof runs over what's recorded."
+},
+"mano": "otra pregunta"
+}
+]

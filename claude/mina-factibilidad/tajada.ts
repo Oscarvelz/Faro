@@ -1,0 +1,9 @@
+/* LA TAJADA de factibilidad · cabeza pequeña sin codificador + las mismas manos, que aquí toleran UNA palabra nueva porque la cabeza ya dijo de qué se habla. */
+import { readFileSync } from "node:fs"; import { cabezaDe, vota, type Cabeza } from "../mina-oido/cabeza.ts"; import type { Lang } from "../tajadas-oido/manos.ts"; import { mira, PODER, type Mano } from "./manos.ts"; import { lee, limpio } from "./monto.ts";
+export const CLASES = ["cabe", "fuera"]; let C: Cabeza | null = null; export const cabeza = (): Cabeza => (C ??= cabezaDe(JSON.parse(readFileSync(new URL("./pesos/factibilidad.json", import.meta.url), "utf8"))));
+/** Se tapa lo propio de cada persona: monto y día. */
+export const mascara = (q: string, hoy: string): string => { const r = lee(q, hoy); return "resto" in r ? r.resto : limpio(q).replace(/\d[\d,.]*/g, " @num ").replace(/\s+/g, " ").trim(); };
+/** Las manos cuando ya se sabe el tema: vetos, y como mucho una palabra fuera del léxico (lo que nombra el gasto, aparte). */
+export function conTema(q: string, app: Lang, hoy: string, lexico: Set<string>): Mano { const v = mira(q, app, hoy); if ("por" in v) return { pregunta: null, por: v.por }; if (!PODER.test(v.resto)) return { pregunta: null, por: "sin tema claro" }; const raras = v.sinCosa.replace(/@\w+/g, " ").replace(/[^\p{L}' ]+/gu, " ").split(/\s+/).filter((w) => w && !lexico.has(w)); return raras.length > 1 ? { pregunta: null, por: "palabras que no conozco" } : { pregunta: v.pregunta }; }
+export type Voto = { clase: string; p: number } & Mano;
+export function tajada(q: string, app: Lang, hoy: string, c: Cabeza = cabeza()): Voto { const v = vota(c, mascara(q, hoy)); return v.clase === "fuera" ? { ...v, pregunta: null, por: "fuera" } : v.p < c.umbral ? { ...v, pregunta: null, por: "umbral" } : { ...v, ...conTema(q, app, hoy, c.lexico) }; }
