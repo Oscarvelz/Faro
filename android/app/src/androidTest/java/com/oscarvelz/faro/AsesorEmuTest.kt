@@ -156,12 +156,19 @@ class AsesorEmuTest {
     private fun ponTamano(manager: AppWidgetManager, id: Int, hDp: Int) {
         // AppWidgetHostView.updateAppWidgetSize solo llega al gestor con
         // la vista pegada a una ventana; esta vista vive fuera de ventana,
-        // así que las opciones se escriben al gestor directamente.
+        // así que las opciones se escriben al gestor directamente. Y la
+        // lista de tamaños (API 31+) manda sobre min/max: el gestor la
+        // siembra al alojar con el tamaño de sus celdas y Glance elige
+        // de ella; si no se reescribe, la torre compone siempre corta.
         val b = Bundle()
         b.putInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 340)
         b.putInt(AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH, 340)
         b.putInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, hDp)
         b.putInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, hDp)
+        b.putParcelableArrayList(
+            AppWidgetManager.OPTION_APPWIDGET_SIZES,
+            arrayListOf(android.util.SizeF(340f, hDp.toFloat())),
+        )
         manager.updateAppWidgetOptions(id, b)
     }
 
