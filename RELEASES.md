@@ -9723,3 +9723,14 @@ Fallo de Oscar desde su teléfono, en sus dos defectos sobre la misma tarjeta (l
 - La pieza: MonthTower (advisor2.tsx) recibe el desglose de quedaFigure (screens.tsx lo pasa entero; la cifra no cambia) y lo sirve en la insignia del estado corto y en la regla de su fila total.
 - Medida en banco sobre la app real con datos sucios (libro con tope de $1,200 y entrada de $100): el titular leyó «Este mes te faltan $1,100» con la referencia «Tus presupuestos apartan $1,200», la fila total midió BUTTON y al tocarla abrió «La cuenta: entró menos salió, quedan $100; y lo apartado en tus presupuestos, $1,200». La ayudita de la torre sigue abriendo su burbuja, verificado en el mismo banco.
 Corrida red1066: 7.959 pruebas, tipos en cero, y el conjunto de fallos idéntico al de la 1065, verificado nombre a nombre; ninguno de la pieza. La corrida madre murió en el chunk 03 con un reinicio de la máquina y se reanudó sobre la misma copia.
+
+## 1.3.1067 — LA OLA HUECOS2: H8, H9 Y H10 (2026-12-25)
+
+Del Constructor (acta en traslado/integracion/libros-duet/ACTA-HUECOS2.md, árbol arbol-huecos2), por las adjudicaciones del comandante del 2026-12-24:
+
+- H8: la palabra-tema desnuda pregunta, no sustituye. «plata» y «dinero» solas salen de la tabla de ultracortas (ultracortas.ts 0db89edb), donde reescribían el texto directo a la pregunta canónica del total; ahora la cerca de totalTodoAnswer sirve la pregunta guía nombrando la palabra que la persona dijo. (Esta parte de la pieza vive en ultracortas.ts: el resumen de la entrega nombraba solo ask2 y su cerca; el diff contra su base la mostró en Canon y entró declarada aquí.)
+- H9: lo sin categoría se nombra aparte en el ranking y en el desglose; si es lo mayor del periodo, la respuesta lo dice con su propio nombre y nombra después la mayor categoría verdadera.
+- H10: un nombre repetido nunca se resuelve en silencio: dos entradas con el mismo nombre y cifra en el periodo se sirven las dos, nombradas por su distinguidor; si los distinguidores chocan, se sirve la pregunta guía.
+- Composición: el ask2 entró por fusión de tres vías contra el ancestro (el ask2 de cierre más la línea del fantasma), para que la especie de la tarjeta del corte 4 no retroceda; adjudicado por multiconjunto de líneas: del vivo solo salen el comentario del fantasma (repuesto) y las líneas que H9 reemplaza; de la pieza solo quedan fuera las líneas viejas de la tarjeta, sustituidas por las del corte 4. Cerca nueva huecos2.test.ts (3dd6de0b).
+- Medida del Constructor: baterías 22 de 22, tipos en cero, campo 0 de 4.939. En Canon: la cerca de H8 cayó primero por la tabla de ultracortas aún viva, entró su archivo y el grupo del frente cerró 507 de 507.
+Corrida red1067: 7.965 pruebas, tipos en cero, y el conjunto de fallos idéntico al de la 1066, verificado nombre a nombre; ninguno de la ola.
