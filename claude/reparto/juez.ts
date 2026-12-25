@@ -1,0 +1,5 @@
+/* EL JUEZ de reparto: mira la clave y lo que se lee en pantalla. */
+import { pl, type Clase } from "../taller/leer.ts"; const c = (s: string) => Math.round(Number(s.replace(/,/g, "")) * 100);
+export function juzga(f: any, r: any): [Clase, string] { const k = f.clave; if (!r || r.kind !== "answer") return ["mudo", String(r?.kind ?? "")]; if (k.t === "callar") return ["otra pregunta", "había que callar"]; const t = pl(String(r.v ?? "")), N = "(?:c?\\$)?(\\d[\\d,]*(?:\\.\\d+)?)";
+  const m = t.match(new RegExp(`(?:repartido en \\d+ partes|split \\d+ ways): ${N} (?:cada una|each)`)) ?? t.match(new RegExp(`^(?:la mitad de|half of) \\S+ (?:es|is) ${N}\\.?$`)) ?? t.match(new RegExp(`^${N} (?:entre|divided by) \\d+ (?:es|is) ${N}\\.?$`)), g = t.match(/^(?:la cuenta de|the) \S+ (?:entre \d+|bill split \d+ ways): (.*)$/); if (!m && !g) return ["otra pregunta", "no es un reparto"];
+  const V = g ? [...g[1].matchAll(new RegExp(` ${N}`, "g"))].map((x) => c(x[1])) : [c(m![m!.length - 1].replace(/\.$/, ""))]; return V.length && V.every((v) => Math.abs(v - k.minor) <= 1) ? ["bien", ""] : ["falso", `dice ${V.join("/")}, es ${k.minor}`]; }

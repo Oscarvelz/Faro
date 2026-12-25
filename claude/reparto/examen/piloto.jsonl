@@ -1,0 +1,16 @@
+{"id":"YR-es-0000","tipo":"dentro","libro":"C1","lang":"es","forma":"Divide 120 entre 4","c":"cada-3000","per":"nada","q":"Divide 120 entre 4","clave":{"t":"cada","minor":3000}}
+{"id":"YR-es-0001","tipo":"dentro","libro":"C1","lang":"es","forma":"Divide 100 entre 3","c":"cada-3333","per":"nada","q":"Divide 100 entre 3","clave":{"t":"cada","minor":3333}}
+{"id":"YR-es-0002","tipo":"dentro","libro":"C1","lang":"es","forma":"Divide 210 entre Ana, Leo y yo ","c":"cada-7000","per":"nada","q":"Divide 210 entre Ana, Leo y yo","clave":{"t":"cada","minor":7000}}
+{"id":"YR-es-0003","tipo":"dentro","libro":"C1","lang":"es","forma":"Divide 96 más 10% de propina entre 4","c":"cada-2640","per":"nada","q":"Divide 96 más 10% de propina entre 4","clave":{"t":"cada","minor":2640}}
+{"id":"YR-es-0004","tipo":"dentro","libro":"C1","lang":"es","forma":"¿Cuánto es la mitad de 200?","c":"cada-10000","per":"nada","q":"¿Cuánto es la mitad de 200?","clave":{"t":"cada","minor":10000}}
+{"id":"YR-es-0005","tipo":"dentro","libro":"C1","lang":"es","forma":"Divide 60 entre 2 amigos y yo","c":"cada-2000","per":"nada","q":"Divide 60 entre 2 amigos y yo","clave":{"t":"cada","minor":2000}}
+{"id":"YR-es-0006","tipo":"dentro","libro":"C1","lang":"es","forma":"a escote 84 los cuatro","c":"cada-2100","per":"nada","q":"a escote 84 los cuatro","clave":{"t":"cada","minor":2100}}
+{"id":"YR-es-0007","tipo":"fuera","libro":"C1","lang":"es","forma":"divide y vencerás","per":"nada","q":"divide y vencerás","clave":{"t":"callar"}}
+{"id":"YR-en-0008","tipo":"dentro","libro":"C2","lang":"en","forma":"Split 120 between 4","c":"cada-3000","per":"nada","q":"Split 120 between 4","clave":{"t":"cada","minor":3000}}
+{"id":"YR-en-0009","tipo":"dentro","libro":"C2","lang":"en","forma":"Split 96.50 between 4","c":"cada-2412","per":"nada","q":"Split 96.50 between 4","clave":{"t":"cada","minor":2412}}
+{"id":"YR-en-0010","tipo":"dentro","libro":"C2","lang":"en","forma":"Split 210 between Ana, Leo and me ","c":"cada-7000","per":"nada","q":"Split 210 between Ana, Leo and me","clave":{"t":"cada","minor":7000}}
+{"id":"YR-en-0011","tipo":"dentro","libro":"C2","lang":"en","forma":"Split 96 plus 10% tip between 4","c":"cada-2640","per":"nada","q":"Split 96 plus 10% tip between 4","clave":{"t":"cada","minor":2640}}
+{"id":"YR-en-0012","tipo":"dentro","libro":"C2","lang":"en","forma":"What is half of 200?","c":"cada-10000","per":"nada","q":"What is half of 200?","clave":{"t":"cada","minor":10000}}
+{"id":"YR-en-0013","tipo":"dentro","libro":"C2","lang":"en","forma":"Split 60 between 2 friends and me","c":"cada-2000","per":"nada","q":"Split 60 between 2 friends and me","clave":{"t":"cada","minor":2000}}
+{"id":"YR-en-0014","tipo":"dentro","libro":"C2","lang":"en","forma":"go dutch on 84, four of us","c":"cada-2100","per":"nada","q":"go dutch on 84, four of us","clave":{"t":"cada","minor":2100}}
+{"id":"YR-en-0015","tipo":"fuera","libro":"C2","lang":"en","forma":"divide and conquer","per":"nada","q":"divide and conquer","clave":{"t":"callar"}}
