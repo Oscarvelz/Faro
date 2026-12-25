@@ -1,0 +1,9 @@
+# Sello A · 2026-12-25T09:05:58Z · reglas, examen y juez, antes de escribir el veto
+83cfa2d31983779a2fc081a913b22953f96437ab3515ced4b37e4cedd43ad33c  REGLAS.md
+941312df0f162e8eb93de41b228d8f725f4cb0e9c554bc6ffbc2ecb9ae70f2ce  veta.json
+09b8b8ca353823b213c90e0e1fd4a1bedf6e378324572c1272346b9504a3fb7a  juez.ts
+7e11a8f63eb29aa37c74d5265c072ee8c1f45e20c605a95e4bb18b30e9782ff2  juicio/a-mano.json
+412332deae46a8a92ade04142eb44c8bff956fae15c88615bc90ae92cfe437bc  examen/armar.ts
+c273badea4b690603cba61fd87ba882271d5fd431c1190c685f4bfc6e931a227  examen/examen.jsonl
+59627ea87c3a4ab72a021254e4e0ff76dcf4e18ce69f00cb3cb1bf5d4de8408a  examen/frases.ts
+dbf133c99e00fc05894ba67ccddd7cf60f11a8b74e0af7f9e9e4c8ba2afc49ce  examen/libros.ts

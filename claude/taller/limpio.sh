@@ -1,0 +1,5 @@
+#!/bin/bash
+# CLON LIMPIO · limpio.sh <veta> <carpeta temporal> [voces-<examen>.json…]: clona la rama, comprueba el sello C, el juez, las pruebas y el rejuicio, y repite las corridas con las voces dadas (VOCES_DE=<carpeta con voces-<examen>.json>).
+v="$1"; t="$2"; N="node --import ../asesor-libro-nuevo/hook.mjs --experimental-strip-types --no-warnings"; rm -rf "$t"; git clone -q --depth 1 --branch claude/asesor-libro-nuevo-v1 "$(git remote get-url origin)" "$t" || exit 1; cd "$t/claude/$v" || exit 1; git log -1 --format=%H | cat
+sha256sum -c --quiet SELLO-C.txt 2>/dev/null && echo "sello C intacto"; (VETA=. $N ../taller/juicio.ts) & for p in *.test.ts; do ($N --test --test-reporter=spec "$p" 2>&1 | grep -E "^ℹ (pass|fail)|✖") & done
+for f in examen/*.jsonl; do e=$(basename "$f" .jsonl); [ -f "corrida/$e.jsonl.gz" ] || continue; (VETA=. EX=$e REJUICIO=1 $N ../taller/medir.ts | tail -1; if [ -n "$VOCES_DE" ]; then VETA=. EX=$e VOCES="$VOCES_DE/voces-$e.json" $N ../taller/medir.ts > /dev/null; fi) & done; wait; git status --short | head; echo "sin cambios arriba = corridas iguales"

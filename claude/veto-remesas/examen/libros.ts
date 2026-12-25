@@ -1,0 +1,2 @@
+/* Los libros sintéticos de la mina de remesas: dos que solo envían y uno que además recibe, por idioma. */
+import { HOY, LIBROS as A, libroDe, PER, entre, total } from "../../mina-remesas/examen/libros.ts"; import { LIBROS2 as B } from "../../mina-remesas/examen/libros2.ts"; export { HOY, libroDe, PER, entre, total }; export const LIBROS = [...A, ...B].filter((l) => ["R1", "R2", "T3", "R4", "R5", "R6"].includes(l.id));
