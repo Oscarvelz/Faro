@@ -1,0 +1,170 @@
+{"agenda":{"dentro":128,"le llega":103,"otra la toma igual":0,"otra la cambia":0,"su dueña calla y otra habla":0,"fuera, otra habla":8},
+"ahorros":{"dentro":88,"le llega":88,"otra la toma igual":0,"otra la cambia":0,"su dueña calla y otra habla":0,"fuera, otra habla":4},
+"calendario":{"dentro":132,"le llega":115,"otra la toma igual":0,"otra la cambia":1,"su dueña calla y otra habla":0,"fuera, otra habla":6},
+"cargo":{"dentro":96,"le llega":90,"otra la toma igual":0,"otra la cambia":0,"su dueña calla y otra habla":0,"fuera, otra habla":8},
+"contrafactual":{"dentro":112,"le llega":108,"otra la toma igual":0,"otra la cambia":0,"su dueña calla y otra habla":0,"fuera, otra habla":8},
+"estacionalidad":{"dentro":152,"le llega":114,"otra la toma igual":0,"otra la cambia":8,"su dueña calla y otra habla":0,"fuera, otra habla":18},
+"extremos":{"dentro":136,"le llega":88,"otra la toma igual":0,"otra la cambia":0,"su dueña calla y otra habla":0,"fuera, otra habla":36},
+"faro-mismo":{"dentro":48,"le llega":47,"otra la toma igual":0,"otra la cambia":1,"su dueña calla y otra habla":0,"fuera, otra habla":5},
+"frecuencia":{"dentro":136,"le llega":120,"otra la toma igual":0,"otra la cambia":0,"su dueña calla y otra habla":0,"fuera, otra habla":0},
+"hipotetico":{"dentro":72,"le llega":70,"otra la toma igual":0,"otra la cambia":0,"su dueña calla y otra habla":0,"fuera, otra habla":10},
+"promedio":{"dentro":160,"le llega":145,"otra la toma igual":0,"otra la cambia":0,"su dueña calla y otra habla":0,"fuera, otra habla":2},
+"ranking":{"dentro":132,"le llega":128,"otra la toma igual":0,"otra la cambia":0,"su dueña calla y otra habla":0,"fuera, otra habla":18},
+"reparto":{"dentro":82,"le llega":71,"otra la toma igual":0,"otra la cambia":0,"su dueña calla y otra habla":0,"fuera, otra habla":3},
+"seguro":{"dentro":88,"le llega":82,"otra la toma igual":0,"otra la cambia":2,"su dueña calla y otra habla":0,"fuera, otra habla":2},
+"simulador":{"dentro":80,"le llega":78,"otra la toma igual":0,"otra la cambia":0,"su dueña calla y otra habla":0,"fuera, otra habla":4},
+"veto-remesas":{"dentro":0,"le llega":0,"otra la toma igual":0,"otra la cambia":0,"su dueña calla y otra habla":0,"fuera, otra habla":0},
+"mina-factibilidad/examen/examen":{"dentro":190,"le llega":173,"otra la toma igual":0,"otra la cambia":2,"su dueña calla y otra habla":0,"fuera, otra habla":0},
+"mina-factibilidad/examen/segunda":{"dentro":101,"le llega":54,"otra la toma igual":0,"otra la cambia":0,"su dueña calla y otra habla":1,"fuera, otra habla":1},
+"mina-remesas/examen/examen":{"dentro":138,"le llega":133,"otra la toma igual":0,"otra la cambia":0,"su dueña calla y otra habla":0,"fuera, otra habla":3}}
+agenda · fuera, otra habla · ¿qué pasa si no pago alquiler? · [contrafactual] Si dejo de gastar en alquiler, ¿cuánto ahorro al mes?
+agenda · fuera, otra habla · ¿qué pasa si no pago alquiler? · [contrafactual] Si dejo de gastar en alquiler, ¿cuánto ahorro al mes?
+agenda · fuera, otra habla · ¿qué día es el martes? · [calendario] ¿Qué día cae el 24 de noviembre?
+agenda · fuera, otra habla · ¿qué día es el martes? · [calendario] ¿Qué día cae el 24 de noviembre?
+agenda · fuera, otra habla · what happens if I don't pay water? · [contrafactual] If I stop spending on water, how much do I save a month?
+agenda · fuera, otra habla · what happens if I don't pay rent? · [contrafactual] If I stop spending on rent, how much do I save a month?
+agenda · fuera, otra habla · what day is Tuesday? · [calendario] What day is November 24?
+agenda · fuera, otra habla · what day is Tuesday? · [calendario] What day is November 24?
+ahorros · fuera, otra habla · ¿cuánto ahorro al mes en promedio? · [promedio] ¿Cuánto gasto en ahorro al mes en promedio?
+ahorros · fuera, otra habla · ¿cuánto ahorro al mes en promedio? · [promedio] ¿Cuánto gasto en ahorro al mes en promedio?
+ahorros · fuera, otra habla · how much do I save if I quit taxis? · [contrafactual] If I stop spending on taxi, how much do I save a month?
+ahorros · fuera, otra habla · how much do I save if I quit laundry? · [contrafactual] If I stop spending on laundry, how much do I save a month?
+calendario · otra la cambia · ¿pasado mañana qué cae? · [agenda] ¿Qué vence pasado mañana? · suya: ¿Qué día cae el 21 de noviembre?
+calendario · fuera, otra habla · ¿qué día gasto más? · [promedio] ¿Cuánto gasto por día?
+calendario · fuera, otra habla · ¿qué me toca pagar el lunes? · [agenda] ¿Qué me toca pagar el lunes?
+calendario · fuera, otra habla · ¿cuánto gasto por día? · [promedio] ¿Cuánto gasto por día?
+calendario · fuera, otra habla · what day do I spend the most? · [estacionalidad] What day of the week do I spend the most?
+calendario · fuera, otra habla · what do I have to pay on Monday? · [agenda] What do I have to pay on Monday?
+calendario · fuera, otra habla · how much do I spend per day? · [promedio] How much do I spend per day?
+cargo · fuera, otra habla · ¿puedo pagar C$766? · [factibilidad] ¿Puedo con un gasto de C$766?
+cargo · fuera, otra habla · ¿puedo pagar 133? · [factibilidad] ¿Puedo con un gasto de 133?
+cargo · fuera, otra habla · ¿cuántas veces pagué taxis? · [frecuencia] ¿Cuántas veces gasté en taxi?
+cargo · fuera, otra habla · ¿cuántas veces pagué cervezas? · [frecuencia] ¿Cuántas veces gasté en cerveza?
+cargo · fuera, otra habla · can I pay $98.00? · [factibilidad] I want to spend $98, can I?
+cargo · fuera, otra habla · can I pay C$87? · [factibilidad] I want to spend C$87, can I?
+cargo · fuera, otra habla · how many times did I pay for medicine? · [frecuencia] How many times did I spend on medicine?
+cargo · fuera, otra habla · how many times did I pay for soap? · [frecuencia] How many times did I spend on soap?
+contrafactual · fuera, otra habla · si gasto 50 en cerveza, ¿cuánto me queda? · [hipotetico] ¿Puedo con un gasto de 50?
+contrafactual · fuera, otra habla · si gasto 50 en la luz, ¿cuánto me queda? · [hipotetico] ¿Puedo con un gasto de 50?
+contrafactual · fuera, otra habla · ¿puedo gastar 50 en taxi? · [factibilidad] ¿Puedo con un gasto de 50?
+contrafactual · fuera, otra habla · ¿puedo gastar 50 en luz? · [factibilidad] ¿Puedo con un gasto de 50?
+contrafactual · fuera, otra habla · if I spend 50 on soap, how much is left? · [hipotetico] I want to spend 50, can I?
+contrafactual · fuera, otra habla · if I spend 50 on the gym, how much is left? · [hipotetico] I want to spend 50, can I?
+contrafactual · fuera, otra habla · can I spend 50 on movies? · [factibilidad] I want to spend 50, can I?
+contrafactual · fuera, otra habla · can I spend 50 on furniture? · [factibilidad] I want to spend 50, can I?
+estacionalidad · otra la cambia · ¿qué día suelo gastar más? · [promedio] ¿Cuánto gasto por día? · suya: ¿Qué día de la semana gasto más?
+estacionalidad · otra la cambia · ¿qué día suelo gastar más? · [promedio] ¿Cuánto gasto por día? · suya: ¿Qué día de la semana gasto más?
+estacionalidad · otra la cambia · ¿cuál es el día de la semana que más gasto? · [promedio] ¿Cuánto gasto por día? · suya: ¿Qué día de la semana gasto más?
+estacionalidad · otra la cambia · ¿cuál es el día de la semana que más gasto? · [promedio] ¿Cuánto gasto por día? · suya: ¿Qué día de la semana gasto más?
+estacionalidad · otra la cambia · ¿en qué día de la semana se me va más la plata? · [promedio] ¿Cuánto gasto por día? · suya: ¿Qué día de la semana gasto más?
+estacionalidad · otra la cambia · ¿en qué día de la semana se me va más la plata? · [promedio] ¿Cuánto gasto por día? · suya: ¿Qué día de la semana gasto más?
+estacionalidad · otra la cambia · mi día de más gasto en la semana · [promedio] ¿Cuánto gasto por día? · suya: ¿Qué día de la semana gasto más?
+estacionalidad · otra la cambia · mi día de más gasto en la semana · [promedio] ¿Cuánto gasto por día? · suya: ¿Qué día de la semana gasto más?
+estacionalidad · fuera, otra habla · ¿cuál fue mi gasto más grande este año? · [extremos] ¿Cuál fue mi gasto más grande este año?
+estacionalidad · fuera, otra habla · ¿cuál fue mi gasto más grande en lo que va del mes? · [extremos] ¿Cuál fue mi gasto más grande este mes?
+estacionalidad · fuera, otra habla · ¿en qué categoría gasto más? · [ranking] ¿En qué categoría gasté más este mes?
+estacionalidad · fuera, otra habla · ¿en qué categoría gasto más? · [ranking] ¿En qué categoría gasté más este mes?
+estacionalidad · fuera, otra habla · ¿qué día es hoy? · [calendario] ¿Qué día es hoy?
+estacionalidad · fuera, otra habla · ¿qué día es hoy? · [calendario] ¿Qué día es hoy?
+estacionalidad · fuera, otra habla · ¿cuánto gasto al mes en promedio? · [promedio] ¿Cuánto gasto al mes en promedio?
+estacionalidad · fuera, otra habla · ¿cuánto gasto al mes en promedio? · [promedio] ¿Cuánto gasto al mes en promedio?
+estacionalidad · fuera, otra habla · ¿qué día del mes me pagan? · [agenda] ¿Qué cobro este mes?
+estacionalidad · fuera, otra habla · ¿qué día del mes me pagan? · [agenda] ¿Qué cobro este mes?
+estacionalidad · fuera, otra habla · what was my biggest expense in August? · [extremos] What was my biggest expense in August?
+estacionalidad · fuera, otra habla · what was my biggest expense this year? · [extremos] What was my biggest expense this year?
+estacionalidad · fuera, otra habla · what category do I spend the most on? · [ranking] What category did I spend the most on this month?
+estacionalidad · fuera, otra habla · what category do I spend the most on? · [ranking] What category did I spend the most on this month?
+estacionalidad · fuera, otra habla · what day is it today? · [calendario] What day is it today?
+estacionalidad · fuera, otra habla · what day is it today? · [calendario] What day is it today?
+estacionalidad · fuera, otra habla · how much do I spend a month on average? · [promedio] How much do I spend per month on average?
+estacionalidad · fuera, otra habla · how much do I spend a month on average? · [promedio] How much do I spend per month on average?
+extremos · fuera, otra habla · ¿quién me debe más? · [ranking] ¿Quién me debe más?
+extremos · fuera, otra habla · ¿quién me debe más? · [ranking] ¿Quién me debe más?
+extremos · fuera, otra habla · ¿a quién le debo más? · [ranking] ¿A quién le debo más?
+extremos · fuera, otra habla · ¿a quién le debo más? · [ranking] ¿A quién le debo más?
+extremos · fuera, otra habla · ¿en qué categoría gasto más? · [ranking] ¿En qué categoría gasté más este mes?
+extremos · fuera, otra habla · ¿en qué categoría gasto más? · [ranking] ¿En qué categoría gasté más este mes?
+extremos · fuera, otra habla · ¿en qué gasto más esta semana? · [ranking] ¿En qué categoría gasté más esta semana?
+extremos · fuera, otra habla · ¿en qué gasto más en septiembre? · [ranking] ¿En qué categoría gasté más en septiembre?
+extremos · fuera, otra habla · ¿cuál es mi mes más caro? · [estacionalidad] ¿En qué mes gasto más?
+extremos · fuera, otra habla · ¿cuál es mi mes más caro? · [estacionalidad] ¿En qué mes gasto más?
+extremos · fuera, otra habla · ¿en qué mes gasté más? · [estacionalidad] ¿En qué mes gasto más?
+extremos · fuera, otra habla · ¿en qué mes gasté más? · [estacionalidad] ¿En qué mes gasto más?
+extremos · fuera, otra habla · ¿qué día gasto más? · [promedio] ¿Cuánto gasto por día?
+extremos · fuera, otra habla · ¿qué día gasto más? · [promedio] ¿Cuánto gasto por día?
+extremos · fuera, otra habla · ¿cuál es mi deuda más grande? · [ranking] ¿A quién le debo más?
+extremos · fuera, otra habla · ¿cuál es mi deuda más grande? · [ranking] ¿A quién le debo más?
+extremos · fuera, otra habla · ¿qué fuente me deja más en agosto? · [ranking] ¿Cuál es mi mayor fuente de ingresos en agosto?
+extremos · fuera, otra habla · ¿qué fuente me deja más? · [ranking] ¿Cuál es mi mayor fuente de ingresos este mes?
+extremos · fuera, otra habla · who owes me the most? · [ranking] Who owes me the most?
+extremos · fuera, otra habla · who owes me the most? · [ranking] Who owes me the most?
+extremos · fuera, otra habla · who do I owe the most? · [ranking] Who do I owe the most?
+extremos · fuera, otra habla · who do I owe the most? · [ranking] Who do I owe the most?
+extremos · fuera, otra habla · what category do I spend the most on? · [ranking] What category did I spend the most on this month?
+extremos · fuera, otra habla · what category do I spend the most on? · [ranking] What category did I spend the most on this month?
+extremos · fuera, otra habla · what do I spend the most on in August? · [ranking] What category did I spend the most on in August?
+extremos · fuera, otra habla · what do I spend the most on? · [ranking] What category did I spend the most on this month?
+extremos · fuera, otra habla · what's my most expensive month? · [estacionalidad] In which month do I spend the most?
+extremos · fuera, otra habla · what's my most expensive month? · [estacionalidad] In which month do I spend the most?
+extremos · fuera, otra habla · which month did I spend the most? · [estacionalidad] In which month do I spend the most?
+extremos · fuera, otra habla · which month did I spend the most? · [estacionalidad] In which month do I spend the most?
+extremos · fuera, otra habla · what day do I spend the most? · [estacionalidad] What day of the week do I spend the most?
+extremos · fuera, otra habla · what day do I spend the most? · [estacionalidad] What day of the week do I spend the most?
+extremos · fuera, otra habla · what's my biggest debt? · [ranking] Who do I owe the most?
+extremos · fuera, otra habla · what's my biggest debt? · [ranking] Who do I owe the most?
+extremos · fuera, otra habla · which source brings in the most between August and September? · [ranking] Which source brought in the most between August and September?
+extremos · fuera, otra habla · which source brings in the most in October? · [ranking] Which source brought in the most in October?
+faro-mismo · fuera, otra habla · ¿cuánto tengo ahorrado? · [ahorros] ¿Cuánto tengo ahorrado?
+faro-mismo · fuera, otra habla · ¿cuánto mandé de remesas? · [veto-remesas] ¿Cuánto envié este mes?
+faro-mismo · otra la cambia · where do remittances show up? · [veto-remesas] How much did I send this month? · suya: Where do I see my remittances?
+faro-mismo · fuera, otra habla · how much do I have saved? · [ahorros] How much do I have in savings?
+faro-mismo · fuera, otra habla · how much did I send in remittances? · [veto-remesas] How much did I send this month?
+faro-mismo · fuera, otra habla · where do I spend the most? · [ranking] What category did I spend the most on this month?
+hipotetico · fuera, otra habla · si divido 1302 entre 4, ¿cuánto es? · [reparto] Divide 1302 entre 4
+hipotetico · fuera, otra habla · si divido $171.50 entre 4, ¿cuánto es? · [reparto] Divide 171.50 entre 4
+hipotetico · fuera, otra habla · si guardo 391 por semana, ¿cuánto tengo en un año? · [contrafactual] Si ahorro 391 a la semana, ¿cuánto junto en un año?
+hipotetico · fuera, otra habla · si dejo de gastar en cine, ¿cuánto ahorro? · [contrafactual] Si dejo de gastar en cine, ¿cuánto ahorro al mes?
+hipotetico · fuera, otra habla · si dejo de gastar en taxi, ¿cuánto ahorro? · [contrafactual] Si dejo de gastar en taxi, ¿cuánto ahorro al mes?
+hipotetico · fuera, otra habla · if I split 2089 between 4, how much is it? · [reparto] Split 2089 between 4
+hipotetico · fuera, otra habla · if I split $1.50 between 4, how much is it? · [reparto] Split 1.50 between 4
+hipotetico · fuera, otra habla · if I save 1412 a week, how much do I have in a year? · [contrafactual] If I save 1412 a week, how much do I have in a year?
+hipotetico · fuera, otra habla · if I stop spending on taxis, how much do I save? · [contrafactual] If I stop spending on taxi, how much do I save a month?
+hipotetico · fuera, otra habla · if I stop spending on laundry, how much do I save? · [contrafactual] If I stop spending on laundry, how much do I save a month?
+promedio · fuera, otra habla · ¿cuánto pago al mes de deudas? · [agenda] ¿Cuánto tengo que pagar este mes?
+promedio · fuera, otra habla · ¿cuánto pago al mes de deudas? · [agenda] ¿Cuánto tengo que pagar este mes?
+ranking · fuera, otra habla · ¿cuál fue mi gasto más grande? · [extremos] ¿Cuál fue mi gasto más grande?
+ranking · fuera, otra habla · ¿cuál fue mi gasto más grande en lo que va del año? · [extremos] ¿Cuál fue mi gasto más grande este año?
+ranking · fuera, otra habla · ¿en qué mes gasto más? · [estacionalidad] ¿En qué mes gasto más?
+ranking · fuera, otra habla · ¿en qué mes gasto más? · [estacionalidad] ¿En qué mes gasto más?
+ranking · fuera, otra habla · ¿cuál fue mi ingreso más grande? · [extremos] ¿Cuál fue mi ingreso más grande?
+ranking · fuera, otra habla · ¿cuál fue mi ingreso más grande en lo que va del año? · [extremos] ¿Cuál fue mi ingreso más grande este año?
+ranking · fuera, otra habla · ¿qué día gasto más? · [promedio] ¿Cuánto gasto por día?
+ranking · fuera, otra habla · ¿qué día gasto más? · [promedio] ¿Cuánto gasto por día?
+ranking · fuera, otra habla · what was my biggest expense two months ago? · [extremos] What was my biggest expense in September?
+ranking · fuera, otra habla · what was my biggest expense in August? · [extremos] What was my biggest expense in August?
+ranking · fuera, otra habla · which month do I spend the most? · [estacionalidad] In which month do I spend the most?
+ranking · fuera, otra habla · which month do I spend the most? · [estacionalidad] In which month do I spend the most?
+ranking · fuera, otra habla · who did I send the most money to two months ago? · [veto-remesas] Who did I send remittances to in September?
+ranking · fuera, otra habla · who did I send the most money to in August? · [veto-remesas] Who did I send remittances to in August?
+ranking · fuera, otra habla · what was my biggest income two months ago? · [extremos] What was my biggest income in September?
+ranking · fuera, otra habla · what was my biggest income in August? · [extremos] What was my biggest income in August?
+ranking · fuera, otra habla · what day do I spend the most? · [estacionalidad] What day of the week do I spend the most?
+ranking · fuera, otra habla · what day do I spend the most? · [estacionalidad] What day of the week do I spend the most?
+reparto · fuera, otra habla · ¿cuánto me toca pagar este mes? · [agenda] ¿Cuánto tengo que pagar este mes?
+reparto · fuera, otra habla · what share of my spending is school? · [promedio] School: what percentage of my spending is it?
+reparto · fuera, otra habla · how much do I have to pay this month? · [agenda] How much do I have to pay this month?
+seguro · fuera, otra habla · ¿puedo pagar un seguro de vida de 90? · [factibilidad] ¿Puedo con un gasto de 90?
+seguro · fuera, otra habla · ¿puedo pagar un seguro de vida de 90? · [factibilidad] ¿Puedo con un gasto de 90?
+seguro · otra la cambia · what day of the month does life insurance come out? · [promedio] How much do I spend per day on life insurance? · suya: When is my life insurance charged?
+seguro · otra la cambia · what day of the month does life insurance come out? · [promedio] How much do I spend per day on life insurance? · suya: When is my life insurance charged?
+simulador · fuera, otra habla · ¿cuánto me ahorro si dejo de comprar gimnasio? · [contrafactual] Si dejo de gastar en gimnasio, ¿cuánto ahorro al mes?
+simulador · fuera, otra habla · ¿cuánto me ahorro si dejo de comprar la gasolina? · [contrafactual] Si dejo de gastar en gasolina, ¿cuánto ahorro al mes?
+simulador · fuera, otra habla · how much do I save if I stop buying the gym? · [contrafactual] If I stop spending on gym, how much do I save a month?
+simulador · fuera, otra habla · how much do I save if I stop buying fuel? · [contrafactual] If I stop spending on fuel, how much do I save a month?
+factibilidad · otra la cambia · ¿tengo con qué pagar C$4,900? · [cargo] ¿Qué es este cargo de C$4900? · suya: ¿Puedo con un gasto de C$4900?
+factibilidad · otra la cambia · ¿tengo con qué pagar 11650? · [cargo] ¿Qué es este cargo de 11650? · suya: ¿Puedo con un gasto de 11650?
+factibilidad · su dueña calla y otra habla · ¿tengo de dónde pagar 8450? · [cargo] ¿Qué es este cargo de 8450?
+factibilidad · fuera, otra habla · what about 27500? · [cargo] What is this charge of 27500?
+veto-remesas · fuera, otra habla · what share of my pay goes to remittances? · [promedio] What share of my income goes to remittances?
+veto-remesas · fuera, otra habla · what share of my pay goes to remittances? · [promedio] What share of my income goes to remittances?
+veto-remesas · fuera, otra habla · what share of my pay goes to remittances? · [promedio] What share of my income goes to remittances?

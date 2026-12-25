@@ -3,7 +3,7 @@
 Orden permanente de la casa (2026-12-25): especializar el territorio de la cabeza grande en piezas pequeñas. Se actualiza al cerrar cada pieza. Las piezas quedan **propuestas**: la casa reproduce, adjudica y aterriza. Aparcado = pregunta exacta para la casa, escrita en el LEEME de la veta.
 
 ## Dónde estoy
-Cerradas las 18 familias. Sigue el repaso de mis jueces y la mirada de conjunto.
+La fila está terminada: 18 familias, el repaso de mis jueces (`repaso-jueces/`) y la mirada de conjunto (`conjunto/`). Sigue lo que la casa falle y las versiones 2, que piden material nuevo.
 
 ## Cerrado
 | Veta | Carpeta | Cuenta | Estado |
@@ -28,6 +28,10 @@ Cerradas las 18 familias. Sigue el repaso de mis jueces y la mirada de conjunto.
 | Faro mismo | `faro-mismo/` | delante: 19 → 48 de 48 (es 24 de 24, en 24 de 24); la cuenta justa del motor es 20; 0 falsos de las manos, 0 de 48 se mete; pleno con un solo autor, sin confirmar fuera | propuesta, antes que remesas; 2 preguntas aparcadas |
 
 **Corrección (2026-12-25):** mis jueces fueron injustos con el motor en 42 filas. Las cuentas del motor solo de esta tabla son las publicadas; las justas están en `repaso-jueces/LEEME.md`. La que más cambia: ahorros, 58 → 88 en vez de 42 → 88.
+
+**Corrección de los sellos A:** 8 LEEME dicen «subido antes de escribir las manos» y no es verdad; salieron en el mismo envío. Cuáles y qué prueba el sello: `repaso-jueces/LEEME.md`.
+
+**Conjunto:** 17 piezas delante en un orden propuesto, 0 de 2,071 preguntas cambiadas al llegar a su dueña; 14 cruces malos y un agujero de remesas detrás del motor, declarados en `conjunto/LEEME.md`; 3 preguntas aparcadas.
 
 ## La fila
 Remesas, factibilidad y las 18 familias de solo manos están minadas. No queda ninguna familia en la fila.

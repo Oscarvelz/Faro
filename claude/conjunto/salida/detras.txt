@@ -1,0 +1,34 @@
+## A · las de delante sobre los exámenes de mina-oido
+A examen · vecina · how often do I pay for meds? · [frecuencia] ¿Cada cuánto gasto en medicinas?
+A examen · vecina · how often do I pay for school? · [frecuencia] ¿Cada cuánto gasto en colegio?
+A examen · vecina · how often do I pay for the power bill? · [frecuencia] How often do I spend on electricity?
+A examen · vecina · where did most of it go in August? · [ranking] What category did I spend the most on in August?
+A examen · vecina · how often do I pay for furniture? · [frecuencia] ¿Cada cuánto gasto en muebles?
+A examen · ajena · ¿qué día cae Navidad? · [calendario] ¿Qué día cae el 25 de diciembre?
+examen filas 744 sin libro 0 tomadas 6 {"vecina · frecuencia":4,"vecina · ranking":1,"ajena · calendario":1}
+tercera filas 115 sin libro 0 tomadas 0 {}
+## B · mina-oido sobre los exámenes de familia, en lo que calla todo lo demás
+faro-mismo calladas 25 toma mina-oido 0
+seguro calladas 34 toma mina-oido 0
+calendario calladas 24 toma mina-oido 0
+estacionalidad calladas 45 toma mina-oido 0
+extremos calladas 32 toma mina-oido 0
+ranking calladas 30 toma mina-oido 0
+frecuencia calladas 38 toma mina-oido 0
+simulador calladas 22 toma mina-oido 0
+hipotetico calladas 8 toma mina-oido 0
+reparto calladas 33 toma mina-oido 0
+contrafactual calladas 12 toma mina-oido 0
+ahorros calladas 18 toma mina-oido 0
+B promedio · dentro · ¿qué parte de mis gastos es luz? · [gastos] ¿Cuánto gasté en luz?
+promedio calladas 18 toma mina-oido 1
+cargo calladas 40 toma mina-oido 0
+B veto-remesas · recibido · remesas a mi favor este año · [historia] ¿Cuánto gasté en remesas este año?
+B veto-remesas · recibido · remesas a mi favor en septiembre · [historia] ¿Cuánto gasté en remesas en septiembre?
+B veto-remesas · recibido · remittances from my son last week · [historia] How much came in from remittance from my son last week?
+B veto-remesas · recibido · remittances from my son in October · [historia] How much did I spend on remittances in October?
+B veto-remesas · recibido · total remittances I got since August · [historia] How much did I spend on remittances between August and November?
+veto-remesas calladas 59 toma mina-oido 5
+B agenda · fuera · ya pagué alquiler · [historia] ¿Cuánto gasté en alquiler?
+B agenda · fuera · ya pagué alquiler · [historia] ¿Cuánto gasté en alquiler?
+agenda calladas 43 toma mina-oido 2

@@ -49,3 +49,12 @@ $R repaso.ts          # la tabla
 VER=1 $R repaso.ts    # cada fila con lo que contestó el motor
 ```
 `$R` es el de [`../taller/repro.md`](../taller/repro.md), desde esta carpeta.
+
+## Otra corrección: lo que dije de los sellos A
+En 8 vetas el LEEME dice «sello A subido antes de escribir las manos», y **no es verdad**: estacionalidad, reparto, cargo, hipotetico, simulador, ahorros, seguro y faro-mismo. Escribí las manos en el mismo envío que mandaba sellar el examen, sin esperar a ver el sello subido. En `frecuencia` pasó algo parecido y sí lo dije en su LEEME.
+
+- Lo que se puede comprobar en git: el commit de cada sello A no trae `manos.ts`, y ni el examen ni el juez cambian después de ese commit.
+- Lo que no: que las manos se escribieran sin conocer el examen. Lo conocía, porque lo escribí yo. Entre un sello y otro hay entre 11 y 23 segundos.
+- Ese sello prueba que el examen no se retocó después para favorecer a las manos. **No prueba que las manos no se escribieran pensando en él.** Por eso los plenos, como 48 de 48 o 88 de 88, pesan poco hasta que haya frases de otro autor.
+
+No corrijo los LEEME de esas carpetas porque están sellados.
