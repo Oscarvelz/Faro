@@ -1,0 +1,25 @@
+# Sello C · 2026-12-25T15:48:49Z · la carpeta entera al entregar
+c699ab9f5c8c30ce1d655ca1292b613e2945d63a4d80105863f55807549acb26  ./LEEME.md
+956d6431ab72e8e6591372d7cb8701a56e1a631f5680290ed7c96bd988d90fd2  ./PRONOSTICO.md
+866c60ed6bd033ec89c11eda9f4fbd214bb02c4dbd8fb8dade7f12ec4fe08598  ./REGLAS.md
+1a028323f9c2a49383bf4d6e7418ed120f3240ff58572c1c5e347ab21300c6f8  ./SELLO-A.txt
+b665afb84b8d0afb66e639b5f2fedf40630505ba853493be14fb2732eec99b92  ./SELLO-B.txt
+6c77e273d5bcd22f4f5d489c911a521b946ae45687a80317929694d1a5ad5a26  ./corre.ts
+cb4884d9faedcf4cc32a8582bf7372edd15ac84e7e037eeffc6fe2f55bbed53e  ./corrida/ajenas.jsonl
+a369f79b72f4815d2d31120f257e8b3f47b58a9bef0eb40cb5dc1557da757d95  ./corrida/examen.jsonl
+c37ecbad450f85a726c59356a94ff1b73436a948dc46c5b955ddb26cf97e1bf2  ./corrida/grande-examen.jsonl
+dbe2ea3ea317e5f647d0aa517517ef365f95c8536d4eeb60d81c13aab2f19ace  ./corrida/grande-primera.jsonl
+7c3c5b20acb97bdcaa8a2a7c1a87a3f843f83ddad5ae17d140a309c8ce118abb  ./corrida/primera.jsonl
+d7c283a3f6d3d9a866d75a741faceb36d68df4d88775f057dcbdea4a42a930db  ./espanol-2.test.ts
+5aedea2977d3431e89e89333d509c04a4dc7c54fe82dd535c6ad039de8cbf61f  ./examen/armar.ts
+dc73d152f9b76df8f372a4be67c736c61eb1e6b4094a15c1baa7c6d3ec19ab51  ./examen/elegidas.json
+663fec23fde55e86a0db197a82db20da181064eaaf08a8027ef8316bd73eb18c  ./examen/examen.jsonl
+533181588a806956014004a9035f4944347044f26d89c34108203041c059b893  ./examen/frases.ts
+32f6fbc9990406fd0c59a0d9c44766de4adeae956e1356b78f8e90a94674edd8  ./examen/libros.ts
+c7804e59f99699c36bc475bc4051b66d6ccbab3c5683d2b215041a9fe8a79eae  ./grande.ts
+d728b4764314bc9fa1979a496d249c0b893296b2cd7b3c4d23262290e20bf4eb  ./juez.ts
+82d06c9001833f7acba44219ddd0223929f1092c20a25c0a713eec164bb0a34f  ./juicio/a-mano.json
+3beacf5348ef3c8a8bfc0cc29c8fc44d9cac0115a2c2885bb8c006ca449b5272  ./manos.ts
+4d61b387296b0cbbb8efce7cc56a53ab6289e0b64bb2aae67f3586af99e3e8a7  ./material.ts
+3f5ef1b73d9a8a2a0b60dba6159c46046999c5a473bca031e05622bbc6ea6d52  ./pieza.ts
+3a1fd4fa9f8691c48c68602b7a2c3a28d8b8a6cdafca4346cea5eb5cdc7a7f84  ./veta.json

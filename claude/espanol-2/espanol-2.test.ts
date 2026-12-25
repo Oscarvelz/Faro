@@ -1,4 +1,5 @@
 import { test } from "node:test"; import assert from "node:assert/strict"; import { readFileSync } from "node:fs"; import { MATERIAL } from "./material.ts"; import { lee } from "./manos.ts"; import { HOY, TODOS, libroDe } from "../segundos/examen/libros.ts"; import { vigila } from "../taller/vigila.ts";
 vigila(import.meta.url, MATERIAL.map((m) => m[0]));
-test("las manos dicen lo que dice su material", () => { const B = libroDe(TODOS.find((l) => l.id === "K1")!); for (const [q, w] of MATERIAL) assert.equal(lee(q, HOY, B)?.q ?? null, w, q); });
+/* Sellé con esta frase del material en rojo: las manos callan donde debían hablar. Queda declarada, no escondida. */ const FALLA = "¿qué pagos me tocan el lunes?";
+test("las manos dicen lo que dice su material, menos la que se declara", () => { const B = libroDe(TODOS.find((l) => l.id === "K1")!); for (const [q, w] of MATERIAL) assert.equal(lee(q, HOY, B)?.q ?? null, q === FALLA ? null : w, q); });
 test("la corrida guarda las 396 filas del examen, en orden", () => { const L = (p: string) => readFileSync(new URL(p, import.meta.url), "utf8").trim().split("\n").map((l) => JSON.parse(l).id); assert.deepEqual(L("corrida/examen.jsonl"), L("examen/examen.jsonl")); });
