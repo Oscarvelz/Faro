@@ -75,6 +75,51 @@ class HostActivity : Activity() {
         try {
             host.startListening()
             val manager = AppWidgetManager.getInstance(this)
+            if (cara == "dues") {
+                // Solo el widget de vencimientos, en su ventana: su foto
+                // juzga el acabado premium (la línea y las tabletas).
+                idDues = host.allocateAppWidgetId()
+                val compD = ComponentName("com.oscarvelz.faro", "com.oscarvelz.faro.DuesWidget")
+                if (!manager.bindAppWidgetIdIfAllowed(idDues, compD)) {
+                    parte(dir, archivo, "FALLO bind devolvió false")
+                    return
+                }
+                lateinit var vistaD: AppWidgetHostView
+                val latchD = CountDownLatch(1)
+                runOnUiThread {
+                    vistaD = host.createView(this, idDues, manager.getAppWidgetInfo(idDues)) as AppWidgetHostView
+                    val d = resources.displayMetrics.density
+                    val col = android.widget.LinearLayout(this)
+                    col.orientation = android.widget.LinearLayout.VERTICAL
+                    col.addView(vistaD, android.widget.LinearLayout.LayoutParams(Math.round(ancho * d), Math.round(alto * d)))
+                    setContentView(col)
+                    vistaD.updateAppWidgetSize(Bundle(), listOf(android.util.SizeF((ancho - 18).toFloat(), alto.toFloat())))
+                    latchD.countDown()
+                }
+                latchD.await(10, TimeUnit.SECONDS)
+                val limiteD = System.currentTimeMillis() + 60_000
+                var listo = false
+                while (System.currentTimeMillis() < limiteD && !listo) {
+                    Thread.sleep(700)
+                    val textos = mutableListOf<String>()
+                    val latchT = CountDownLatch(1)
+                    runOnUiThread {
+                        vistaD.updateAppWidgetSize(Bundle(), listOf(android.util.SizeF((ancho - 18).toFloat(), alto.toFloat())))
+                        textosDe(vistaD, textos)
+                        latchT.countDown()
+                    }
+                    latchT.await(5, TimeUnit.SECONDS)
+                    listo = textos.any { it.contains("Vencimientos") } &&
+                        textos.any { it.contains("Gimnasio") } && textos.any { it.contains("Netflix") }
+                }
+                if (!listo) {
+                    parte(dir, archivo, "FALLO los vencimientos no se pintaron")
+                    return
+                }
+                tiro(vistaD.parent as View, ancho, alto, oscuro, archivo, dir)
+                parte(dir, archivo, "ok")
+                return
+            }
             id = host.allocateAppWidgetId()
             val comp = ComponentName("com.oscarvelz.faro", AsesorWidgetReceiver::class.java.name)
             if (!manager.bindAppWidgetIdIfAllowed(id, comp)) {

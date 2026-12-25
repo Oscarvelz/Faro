@@ -143,6 +143,18 @@ class AsesorEmuTest {
     }
 
     @Test
+    fun vencimientosPremium() {
+        prepara()
+        try {
+            // El widget de vencimientos solo, de noche como en el teléfono
+            // de Oscar: la línea premium y las tabletas con su icono.
+            ventana("asesor-vencimientos-night", oscuro = true, conDia = false, alto = 190, corta = 0, ancho = 358, cara = "dues")
+        } finally {
+            instr.uiAutomation.dropShellPermissionIdentity()
+        }
+    }
+
+    @Test
     fun conviven() {
         prepara()
         try {
