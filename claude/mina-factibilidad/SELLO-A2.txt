@@ -1,0 +1,4 @@
+# Sello A2 · 2026-12-25T08:14:28Z · segundo examen, después de ver la primera corrida y su contraste, y antes de corregir las manos
+4615d5ce27913b3dec402bcf8c12c1954e12dc697f9c5e874f1086e2663e9fe0  examen/segunda-frases.ts
+8f737ba91ec20d5633dd8688fd2ee1fbefbae12bf85bdbb0eb9e5c3e783339fe  examen/armar2.ts
+d80f8bd1b700379f488b1c0cafc3d7eacf333ddfbcbce7f28ff4e2b8b09806de  examen/segunda.jsonl

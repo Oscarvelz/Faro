@@ -1,0 +1,225 @@
+{"id":"S-den-0000","tipo":"dentro","libro":"F1","lang":"es","forma":"¿estará a mi alcance algo de {M}?","estilo":"simbolo","q":"¿estará a mi alcance algo de C$6550?","clave":{"t":"cabe","si":true,"resto":724100,"minor":655000}}
+{"id":"S-den-0001","tipo":"dentro","libro":"F1","lang":"es","forma":"¿me puedo dar el lujo de {M}?","estilo":"letras","q":"¿me puedo dar el lujo de cuarenta y ún mil córdobas?","clave":{"t":"cabe","si":false,"resto":-2720900,"minor":4100000}}
+{"id":"S-den-0002","tipo":"dentro","libro":"F1","lang":"es","forma":"¿habrá para {M}?","estilo":"otra","q":"¿habrá para 640 dólares?","clave":{"t":"cabe","si":false,"resto":-964580,"minor":2343680}}
+{"id":"S-den-0003","tipo":"dentro","libro":"F1","lang":"es","forma":"¿soy capaz de pagar {M}?","estilo":"palabra","q":"¿soy capaz de pagar 16750 córdobas?","clave":{"t":"cabe","si":false,"resto":-295900,"minor":1675000}}
+{"id":"S-den-0004","tipo":"dentro","libro":"F1","lang":"es","forma":"¿existe forma de gastar {M}?","estilo":"otra","q":"¿existe forma de gastar $1,100?","clave":{"t":"cabe","si":false,"resto":-2649100,"minor":4028200}}
+{"id":"S-den-0005","tipo":"dentro","libro":"F1","lang":"es","forma":"¿me lanzo con un gasto de {M} o no hay plata?","estilo":"simbolo","q":"¿me lanzo con un gasto de C$2550 o no hay plata?","clave":{"t":"cabe","si":true,"resto":1124100,"minor":255000}}
+{"id":"S-den-0006","tipo":"dentro","libro":"F1","lang":"es","forma":"¿puedo desprenderme de {M}?","estilo":"centavos","q":"¿puedo desprenderme de 33,950.50?","clave":{"t":"cabe","si":false,"resto":-2015950,"minor":3395050}}
+{"id":"S-den-0007","tipo":"dentro","libro":"F1","lang":"es","forma":"¿da mi plata para {M}?","estilo":"letras","q":"¿da mi plata para ocho mil seiscientos córdobas?","clave":{"t":"cabe","si":true,"resto":519100,"minor":860000}}
+{"id":"S-den-0008","tipo":"dentro","libro":"F1","lang":"es","forma":"¿tengo capacidad para pagar {M}?","estilo":"miles","q":"¿tengo capacidad para pagar C$39,000?","clave":{"t":"cabe","si":false,"resto":-2520900,"minor":3900000}}
+{"id":"S-den-0009","tipo":"dentro","libro":"F1","lang":"es","forma":"¿cubro {M} con lo del mes?","estilo":"pelado","q":"¿cubro 3850 con lo del mes?","clave":{"t":"cabe","si":true,"resto":994100,"minor":385000}}
+{"id":"S-den-0010","tipo":"dentro","libro":"F1","lang":"es","forma":"¿se puede gastar {M} todavía?","estilo":"pelado","q":"¿se puede gastar 10700 todavía?","clave":{"t":"cabe","si":true,"resto":309100,"minor":1070000}}
+{"id":"S-den-0011","tipo":"dentro","libro":"F1","lang":"es","forma":"¿llegaré a pagar {M} {D}?","estilo":"otra","q":"¿llegaré a pagar 770 dólares el viernes?","clave":{"t":"cabe","si":false,"resto":-1440640,"minor":2819740,"dia":"2026-11-20"}}
+{"id":"S-den-0012","tipo":"dentro","libro":"F1","lang":"es","forma":"¿podré con un pago de {M} {D}?","estilo":"centavos","q":"¿podré con un pago de C$6,050.50 el viernes?","clave":{"t":"cabe","si":true,"resto":774050,"minor":605050,"dia":"2026-11-20"}}
+{"id":"S-den-0013","tipo":"dentro","libro":"F1","lang":"es","forma":"¿puedo comprometerme a pagar {M} {D}?","estilo":"simbolo","q":"¿puedo comprometerme a pagar C$1800 el viernes?","clave":{"t":"cabe","si":true,"resto":1199100,"minor":180000,"dia":"2026-11-20"}}
+{"id":"S-den-0014","tipo":"dentro","libro":"F1","lang":"es","forma":"¿me va a dar para {M} {D}?","estilo":"pelado","q":"¿me va a dar para 18800 el 28 de noviembre?","clave":{"t":"cabe","si":false,"resto":-500900,"minor":1880000,"dia":"2026-11-28"}}
+{"id":"S-den-0015","tipo":"dentro","libro":"F1","lang":"es","forma":"¿tengo de dónde pagar {M}?","estilo":"letras","q":"¿tengo de dónde pagar once mil?","clave":{"t":"cabe","si":true,"resto":279100,"minor":1100000}}
+{"id":"S-den-0016","tipo":"dentro","libro":"F2","lang":"es","forma":"¿estará a mi alcance algo de {M}?","estilo":"simbolo","q":"¿estará a mi alcance algo de $400?","clave":{"t":"cabe","si":false,"resto":-5000,"minor":40000}}
+{"id":"S-den-0017","tipo":"dentro","libro":"F2","lang":"es","forma":"¿me puedo dar el lujo de {M}?","estilo":"k","q":"¿me puedo dar el lujo de ciento setenta?","clave":{"t":"cabe","si":true,"resto":18000,"minor":17000}}
+{"id":"S-den-0018","tipo":"dentro","libro":"F2","lang":"es","forma":"¿habrá para {M}?","estilo":"letras","q":"¿habrá para trescientos?","clave":{"t":"cabe","si":true,"resto":5000,"minor":30000}}
+{"id":"S-den-0019","tipo":"dentro","libro":"F2","lang":"es","forma":"¿soy capaz de pagar {M}?","estilo":"simbolo","q":"¿soy capaz de pagar $160?","clave":{"t":"cabe","si":true,"resto":19000,"minor":16000}}
+{"id":"S-den-0020","tipo":"dentro","libro":"F2","lang":"es","forma":"¿existe forma de gastar {M}?","estilo":"palabra","q":"¿existe forma de gastar 300 dólares?","clave":{"t":"cabe","si":true,"resto":5000,"minor":30000}}
+{"id":"S-den-0021","tipo":"dentro","libro":"F2","lang":"es","forma":"¿me lanzo con un gasto de {M} o no hay plata?","estilo":"simbolo","q":"¿me lanzo con un gasto de $970 o no hay plata?","clave":{"t":"cabe","si":false,"resto":-62000,"minor":97000}}
+{"id":"S-den-0022","tipo":"dentro","libro":"F2","lang":"es","forma":"¿puedo desprenderme de {M}?","estilo":"miles","q":"¿puedo desprenderme de $290?","clave":{"t":"cabe","si":true,"resto":6000,"minor":29000}}
+{"id":"S-den-0023","tipo":"dentro","libro":"F2","lang":"es","forma":"¿da mi plata para {M}?","estilo":"letras","q":"¿da mi plata para quinientos cincuenta?","clave":{"t":"cabe","si":false,"resto":-20000,"minor":55000}}
+{"id":"S-den-0024","tipo":"dentro","libro":"F2","lang":"es","forma":"¿tengo capacidad para pagar {M}?","estilo":"centavos","q":"¿tengo capacidad para pagar 120.25?","clave":{"t":"cabe","si":true,"resto":22975,"minor":12025}}
+{"id":"S-den-0025","tipo":"dentro","libro":"F2","lang":"es","forma":"¿cubro {M} con lo del mes?","estilo":"otra","q":"¿cubro C$32,250 con lo del mes?","clave":{"t":"cabe","si":false,"resto":-52755,"minor":87755}}
+{"id":"S-den-0026","tipo":"dentro","libro":"F2","lang":"es","forma":"¿se puede gastar {M} todavía?","estilo":"palabra","q":"¿se puede gastar 1050 dólares todavía?","clave":{"t":"cabe","si":false,"resto":-70000,"minor":105000}}
+{"id":"S-den-0027","tipo":"dentro","libro":"F2","lang":"es","forma":"¿llegaré a pagar {M} {D}?","estilo":"simbolo","q":"¿llegaré a pagar $240 el lunes?","clave":{"t":"cabe","si":true,"resto":11000,"minor":24000,"dia":"2026-11-23"}}
+{"id":"S-den-0028","tipo":"dentro","libro":"F2","lang":"es","forma":"¿podré con un pago de {M} {D}?","estilo":"centavos","q":"¿podré con un pago de 690.25 el viernes?","clave":{"t":"cabe","si":false,"resto":-34025,"minor":69025,"dia":"2026-11-20"}}
+{"id":"S-den-0029","tipo":"dentro","libro":"F2","lang":"es","forma":"¿puedo comprometerme a pagar {M} {D}?","estilo":"palabra","q":"¿puedo comprometerme a pagar 860 dólares el lunes?","clave":{"t":"cabe","si":false,"resto":-51000,"minor":86000,"dia":"2026-11-23"}}
+{"id":"S-den-0030","tipo":"dentro","libro":"F2","lang":"es","forma":"¿me va a dar para {M} {D}?","estilo":"centavos","q":"¿me va a dar para $36.75 el día 28?","clave":{"t":"cabe","si":true,"resto":31325,"minor":3675,"dia":"2026-11-28"}}
+{"id":"S-den-0031","tipo":"dentro","libro":"F2","lang":"es","forma":"¿tengo de dónde pagar {M}?","estilo":"k","q":"¿tengo de dónde pagar setecientos dólares?","clave":{"t":"cabe","si":false,"resto":-35000,"minor":70000}}
+{"id":"S-den-0032","tipo":"dentro","libro":"F3","lang":"es","forma":"¿estará a mi alcance algo de {M}?","estilo":"letras","q":"¿estará a mi alcance algo de nueve mil trescientos cincuenta?","clave":{"t":"cabe","si":false,"resto":-1086000,"minor":935000}}
+{"id":"S-den-0033","tipo":"dentro","libro":"F3","lang":"es","forma":"¿me puedo dar el lujo de {M}?","estilo":"miles","q":"¿me puedo dar el lujo de 9,150?","clave":{"t":"cabe","si":false,"resto":-1066000,"minor":915000}}
+{"id":"S-den-0034","tipo":"dentro","libro":"F3","lang":"es","forma":"¿habrá para {M}?","estilo":"centavos","q":"¿habrá para 8,150.50?","clave":{"t":"cabe","si":false,"resto":-966050,"minor":815050}}
+{"id":"S-den-0035","tipo":"dentro","libro":"F3","lang":"es","forma":"¿soy capaz de pagar {M}?","estilo":"pelado","q":"¿soy capaz de pagar 10800?","clave":{"t":"cabe","si":false,"resto":-1231000,"minor":1080000}}
+{"id":"S-den-0036","tipo":"dentro","libro":"F3","lang":"es","forma":"¿existe forma de gastar {M}?","estilo":"palabra","q":"¿existe forma de gastar 5150 córdobas?","clave":{"t":"cabe","si":false,"resto":-666000,"minor":515000}}
+{"id":"S-den-0037","tipo":"dentro","libro":"F3","lang":"es","forma":"¿me lanzo con un gasto de {M} o no hay plata?","estilo":"pelado","q":"¿me lanzo con un gasto de 9850 o no hay plata?","clave":{"t":"cabe","si":false,"resto":-1136000,"minor":985000}}
+{"id":"S-den-0038","tipo":"dentro","libro":"F3","lang":"es","forma":"¿puedo desprenderme de {M}?","estilo":"pelado","q":"¿puedo desprenderme de 10200?","clave":{"t":"cabe","si":false,"resto":-1171000,"minor":1020000}}
+{"id":"S-den-0039","tipo":"dentro","libro":"F3","lang":"es","forma":"¿da mi plata para {M}?","estilo":"palabra","q":"¿da mi plata para 4700 córdobas?","clave":{"t":"cabe","si":false,"resto":-621000,"minor":470000}}
+{"id":"S-den-0040","tipo":"dentro","libro":"F3","lang":"es","forma":"¿tengo capacidad para pagar {M}?","estilo":"pelado","q":"¿tengo capacidad para pagar 4750?","clave":{"t":"cabe","si":false,"resto":-626000,"minor":475000}}
+{"id":"S-den-0041","tipo":"dentro","libro":"F3","lang":"es","forma":"¿cubro {M} con lo del mes?","estilo":"miles","q":"¿cubro C$6,150 con lo del mes?","clave":{"t":"cabe","si":false,"resto":-766000,"minor":615000}}
+{"id":"S-den-0042","tipo":"dentro","libro":"F3","lang":"es","forma":"¿se puede gastar {M} todavía?","estilo":"otra","q":"¿se puede gastar 140 dólares todavía?","clave":{"t":"cabe","si":false,"resto":-662700,"minor":511700}}
+{"id":"S-den-0043","tipo":"dentro","libro":"F3","lang":"es","forma":"¿podré con un pago de {M} {D}?","estilo":"palabra","q":"¿podré con un pago de 11500 córdobas el día 28?","clave":{"t":"cabe","si":false,"resto":-1301000,"minor":1150000,"dia":"2026-11-28"}}
+{"id":"S-den-0044","tipo":"dentro","libro":"F3","lang":"es","forma":"¿puedo comprometerme a pagar {M} {D}?","estilo":"palabra","q":"¿puedo comprometerme a pagar 10200 córdobas el lunes?","clave":{"t":"cabe","si":false,"resto":-1171000,"minor":1020000,"dia":"2026-11-23"}}
+{"id":"S-den-0045","tipo":"dentro","libro":"F3","lang":"es","forma":"¿me va a dar para {M} {D}?","estilo":"k","q":"¿me va a dar para 11k el 25?","clave":{"t":"cabe","si":false,"resto":-1251000,"minor":1100000,"dia":"2026-11-25"}}
+{"id":"S-den-0046","tipo":"dentro","libro":"F3","lang":"es","forma":"¿tengo de dónde pagar {M}?","estilo":"pelado","q":"¿tengo de dónde pagar 8450?","clave":{"t":"cabe","si":false,"resto":-996000,"minor":845000}}
+{"id":"S-den-0047","tipo":"dentro","libro":"F4","lang":"en","forma":"is {M} something I can cover?","estilo":"miles","q":"is 4,550 something I can cover?","clave":{"t":"cabe","si":false,"resto":-268100,"minor":455000}}
+{"id":"S-den-0048","tipo":"dentro","libro":"F4","lang":"en","forma":"do I have the means for {M}?","estilo":"k","q":"do I have the means for three hundred and fifty?","clave":{"t":"cabe","si":true,"resto":151900,"minor":35000}}
+{"id":"S-den-0049","tipo":"dentro","libro":"F4","lang":"en","forma":"can I go for a {M} purchase?","estilo":"k","q":"can I go for a 5k purchase?","clave":{"t":"cabe","si":false,"resto":-313100,"minor":500000}}
+{"id":"S-den-0050","tipo":"dentro","libro":"F4","lang":"en","forma":"am I in shape to spend {M}?","estilo":"otra","q":"am I in shape to spend 27250 cordobas?","clave":{"t":"cabe","si":true,"resto":112851,"minor":74049}}
+{"id":"S-den-0051","tipo":"dentro","libro":"F4","lang":"en","forma":"does my wallet allow {M}?","estilo":"k","q":"does my wallet allow six hundred bucks?","clave":{"t":"cabe","si":true,"resto":126900,"minor":60000}}
+{"id":"S-den-0052","tipo":"dentro","libro":"F4","lang":"en","forma":"would {M} be manageable?","estilo":"otra","q":"would C$81,850 be manageable?","clave":{"t":"cabe","si":false,"resto":-35518,"minor":222418}}
+{"id":"S-den-0053","tipo":"dentro","libro":"F4","lang":"en","forma":"can I commit to paying {M} {D}?","estilo":"pelado","q":"can I commit to paying 1500 on Monday?","clave":{"t":"cabe","si":true,"resto":36900,"minor":150000,"dia":"2026-11-23"}}
+{"id":"S-den-0054","tipo":"dentro","libro":"F4","lang":"en","forma":"can I still spend {M}?","estilo":"pelado","q":"can I still spend 3650?","clave":{"t":"cabe","si":false,"resto":-178100,"minor":365000}}
+{"id":"S-den-0055","tipo":"dentro","libro":"F4","lang":"en","forma":"have I enough for {M}?","estilo":"otra","q":"have I enough for C$50,250?","clave":{"t":"cabe","si":true,"resto":50351,"minor":136549}}
+{"id":"S-den-0056","tipo":"dentro","libro":"F4","lang":"en","forma":"is there {M} I can spend?","estilo":"palabra","q":"is there 700 dollars I can spend?","clave":{"t":"cabe","si":true,"resto":116900,"minor":70000}}
+{"id":"S-den-0057","tipo":"dentro","libro":"F4","lang":"en","forma":"do I have what it takes to pay {M}?","estilo":"miles","q":"do I have what it takes to pay 3,800?","clave":{"t":"cabe","si":false,"resto":-193100,"minor":380000}}
+{"id":"S-den-0058","tipo":"dentro","libro":"F4","lang":"en","forma":"can I make it work if I spend {M}?","estilo":"letras","q":"can I make it work if I spend seven hundred bucks?","clave":{"t":"cabe","si":true,"resto":116900,"minor":70000}}
+{"id":"S-den-0059","tipo":"dentro","libro":"F4","lang":"en","forma":"am I able to take on a {M} bill?","estilo":"otra","q":"am I able to take on a C$125,150 bill?","clave":{"t":"cabe","si":false,"resto":-153182,"minor":340082}}
+{"id":"S-den-0060","tipo":"dentro","libro":"F4","lang":"en","forma":"can I part ways with {M}?","estilo":"letras","q":"can I part ways with one thousand three hundred and fifty bucks?","clave":{"t":"cabe","si":true,"resto":51900,"minor":135000}}
+{"id":"S-den-0061","tipo":"dentro","libro":"F4","lang":"en","forma":"will I have {M} to pay {D}?","estilo":"miles","q":"will I have 3,750 to pay on Monday?","clave":{"t":"cabe","si":false,"resto":-188100,"minor":375000,"dia":"2026-11-23"}}
+{"id":"S-den-0062","tipo":"dentro","libro":"F4","lang":"en","forma":"am I going to be able to pay {M} {D}?","estilo":"pelado","q":"am I going to be able to pay 1450 on November 28?","clave":{"t":"cabe","si":true,"resto":41900,"minor":145000,"dia":"2026-11-28"}}
+{"id":"S-den-0063","tipo":"dentro","libro":"F4","lang":"en","forma":"can I settle a {M} bill {D}?","estilo":"pelado","q":"can I settle a 3050 bill on Monday?","clave":{"t":"cabe","si":false,"resto":-118100,"minor":305000,"dia":"2026-11-23"}}
+{"id":"S-den-0064","tipo":"dentro","libro":"F4","lang":"en","forma":"is a {M} dinner possible?","estilo":"miles","q":"is a 430 dinner possible?","clave":{"t":"cabe","si":true,"resto":143900,"minor":43000}}
+{"id":"S-den-0065","tipo":"dentro","libro":"F5","lang":"en","forma":"is {M} something I can cover?","estilo":"otra","q":"is $66 something I can cover?","clave":{"t":"cabe","si":true,"resto":1220140,"minor":241560}}
+{"id":"S-den-0066","tipo":"dentro","libro":"F5","lang":"en","forma":"do I have the means for {M}?","estilo":"otra","q":"do I have the means for 1050 bucks?","clave":{"t":"cabe","si":false,"resto":-2381300,"minor":3843000}}
+{"id":"S-den-0067","tipo":"dentro","libro":"F5","lang":"en","forma":"can I go for a {M} purchase?","estilo":"miles","q":"can I go for a C$9,050 purchase?","clave":{"t":"cabe","si":true,"resto":556700,"minor":905000}}
+{"id":"S-den-0068","tipo":"dentro","libro":"F5","lang":"en","forma":"am I in shape to spend {M}?","estilo":"simbolo","q":"am I in shape to spend C$35000?","clave":{"t":"cabe","si":false,"resto":-2038300,"minor":3500000}}
+{"id":"S-den-0069","tipo":"dentro","libro":"F5","lang":"en","forma":"does my wallet allow {M}?","estilo":"centavos","q":"does my wallet allow 22,950.75?","clave":{"t":"cabe","si":false,"resto":-833375,"minor":2295075}}
+{"id":"S-den-0070","tipo":"dentro","libro":"F5","lang":"en","forma":"would {M} be manageable?","estilo":"centavos","q":"would 4,100.50 be manageable?","clave":{"t":"cabe","si":true,"resto":1051650,"minor":410050}}
+{"id":"S-den-0071","tipo":"dentro","libro":"F5","lang":"en","forma":"can I commit to paying {M} {D}?","estilo":"pelado","q":"can I commit to paying 43900 tomorrow?","clave":{"t":"cabe","si":false,"resto":-2928300,"minor":4390000,"dia":"2026-11-20"}}
+{"id":"S-den-0072","tipo":"dentro","libro":"F5","lang":"en","forma":"can I still spend {M}?","estilo":"k","q":"can I still spend C$11k?","clave":{"t":"cabe","si":true,"resto":361700,"minor":1100000}}
+{"id":"S-den-0073","tipo":"dentro","libro":"F5","lang":"en","forma":"have I enough for {M}?","estilo":"k","q":"have I enough for 39k?","clave":{"t":"cabe","si":false,"resto":-2438300,"minor":3900000}}
+{"id":"S-den-0074","tipo":"dentro","libro":"F5","lang":"en","forma":"is there {M} I can spend?","estilo":"pelado","q":"is there 40000 I can spend?","clave":{"t":"cabe","si":false,"resto":-2538300,"minor":4000000}}
+{"id":"S-den-0075","tipo":"dentro","libro":"F5","lang":"en","forma":"do I have what it takes to pay {M}?","estilo":"miles","q":"do I have what it takes to pay 4,800?","clave":{"t":"cabe","si":true,"resto":981700,"minor":480000}}
+{"id":"S-den-0076","tipo":"dentro","libro":"F5","lang":"en","forma":"can I make it work if I spend {M}?","estilo":"otra","q":"can I make it work if I spend 780 bucks?","clave":{"t":"cabe","si":false,"resto":-1393100,"minor":2854800}}
+{"id":"S-den-0077","tipo":"dentro","libro":"F5","lang":"en","forma":"am I able to take on a {M} bill?","estilo":"pelado","q":"am I able to take on a 1650 bill?","clave":{"t":"cabe","si":true,"resto":1296700,"minor":165000}}
+{"id":"S-den-0078","tipo":"dentro","libro":"F5","lang":"en","forma":"can I part ways with {M}?","estilo":"letras","q":"can I part ways with twenty-nine thousand?","clave":{"t":"cabe","si":false,"resto":-1438300,"minor":2900000}}
+{"id":"S-den-0079","tipo":"dentro","libro":"F5","lang":"en","forma":"will I have {M} to pay {D}?","estilo":"pelado","q":"will I have 6550 to pay on Friday?","clave":{"t":"cabe","si":true,"resto":806700,"minor":655000,"dia":"2026-11-20"}}
+{"id":"S-den-0080","tipo":"dentro","libro":"F5","lang":"en","forma":"am I going to be able to pay {M} {D}?","estilo":"otra","q":"am I going to be able to pay 570 dollars on November 25?","clave":{"t":"cabe","si":false,"resto":-624500,"minor":2086200,"dia":"2026-11-25"}}
+{"id":"S-den-0081","tipo":"dentro","libro":"F5","lang":"en","forma":"can I settle a {M} bill {D}?","estilo":"simbolo","q":"can I settle a C$2400 bill this Friday?","clave":{"t":"cabe","si":true,"resto":1221700,"minor":240000,"dia":"2026-11-20"}}
+{"id":"S-den-0082","tipo":"dentro","libro":"F5","lang":"en","forma":"is a {M} dinner possible?","estilo":"otra","q":"is a 1000 bucks dinner possible?","clave":{"t":"cabe","si":false,"resto":-2198300,"minor":3660000}}
+{"id":"S-den-0083","tipo":"dentro","libro":"F6","lang":"en","forma":"is {M} something I can cover?","estilo":"k","q":"is ninety something I can cover?","clave":{"t":"cabe","si":false,"resto":-700,"minor":9000}}
+{"id":"S-den-0084","tipo":"dentro","libro":"F6","lang":"en","forma":"do I have the means for {M}?","estilo":"pelado","q":"do I have the means for 68?","clave":{"t":"cabe","si":true,"resto":1500,"minor":6800}}
+{"id":"S-den-0085","tipo":"dentro","libro":"F6","lang":"en","forma":"can I go for a {M} purchase?","estilo":"centavos","q":"can I go for a 210.25 purchase?","clave":{"t":"cabe","si":false,"resto":-12725,"minor":21025}}
+{"id":"S-den-0086","tipo":"dentro","libro":"F6","lang":"en","forma":"am I in shape to spend {M}?","estilo":"centavos","q":"am I in shape to spend 16.50?","clave":{"t":"cabe","si":true,"resto":6650,"minor":1650}}
+{"id":"S-den-0087","tipo":"dentro","libro":"F6","lang":"en","forma":"does my wallet allow {M}?","estilo":"palabra","q":"does my wallet allow 29 dollars?","clave":{"t":"cabe","si":true,"resto":5400,"minor":2900}}
+{"id":"S-den-0088","tipo":"dentro","libro":"F6","lang":"en","forma":"would {M} be manageable?","estilo":"otra","q":"would 4050 cordobas be manageable?","clave":{"t":"cabe","si":false,"resto":-2735,"minor":11035}}
+{"id":"S-den-0089","tipo":"dentro","libro":"F6","lang":"en","forma":"can I commit to paying {M} {D}?","estilo":"k","q":"can I commit to paying sixty on Monday?","clave":{"t":"cabe","si":true,"resto":2300,"minor":6000,"dia":"2026-11-23"}}
+{"id":"S-den-0090","tipo":"dentro","libro":"F6","lang":"en","forma":"can I still spend {M}?","estilo":"centavos","q":"can I still spend $180.25?","clave":{"t":"cabe","si":false,"resto":-9725,"minor":18025}}
+{"id":"S-den-0091","tipo":"dentro","libro":"F6","lang":"en","forma":"have I enough for {M}?","estilo":"simbolo","q":"have I enough for $73?","clave":{"t":"cabe","si":true,"resto":1000,"minor":7300}}
+{"id":"S-den-0092","tipo":"dentro","libro":"F6","lang":"en","forma":"is there {M} I can spend?","estilo":"pelado","q":"is there 72 I can spend?","clave":{"t":"cabe","si":true,"resto":1100,"minor":7200}}
+{"id":"S-den-0093","tipo":"dentro","libro":"F6","lang":"en","forma":"do I have what it takes to pay {M}?","estilo":"palabra","q":"do I have what it takes to pay 120 dollars?","clave":{"t":"cabe","si":false,"resto":-3700,"minor":12000}}
+{"id":"S-den-0094","tipo":"dentro","libro":"F6","lang":"en","forma":"can I make it work if I spend {M}?","estilo":"simbolo","q":"can I make it work if I spend $71?","clave":{"t":"cabe","si":true,"resto":1200,"minor":7100}}
+{"id":"S-den-0095","tipo":"dentro","libro":"F6","lang":"en","forma":"am I able to take on a {M} bill?","estilo":"simbolo","q":"am I able to take on a $170 bill?","clave":{"t":"cabe","si":false,"resto":-8700,"minor":17000}}
+{"id":"S-den-0096","tipo":"dentro","libro":"F6","lang":"en","forma":"can I part ways with {M}?","estilo":"miles","q":"can I part ways with $33?","clave":{"t":"cabe","si":true,"resto":5000,"minor":3300}}
+{"id":"S-den-0097","tipo":"dentro","libro":"F6","lang":"en","forma":"will I have {M} to pay {D}?","estilo":"letras","q":"will I have twenty to pay on the 25th?","clave":{"t":"cabe","si":true,"resto":6300,"minor":2000,"dia":"2026-11-25"}}
+{"id":"S-den-0098","tipo":"dentro","libro":"F6","lang":"en","forma":"am I going to be able to pay {M} {D}?","estilo":"pelado","q":"am I going to be able to pay 22 on Monday?","clave":{"t":"cabe","si":true,"resto":6100,"minor":2200,"dia":"2026-11-23"}}
+{"id":"S-den-0099","tipo":"dentro","libro":"F6","lang":"en","forma":"can I settle a {M} bill {D}?","estilo":"simbolo","q":"can I settle a $140 bill on Monday?","clave":{"t":"cabe","si":false,"resto":-5700,"minor":14000,"dia":"2026-11-23"}}
+{"id":"S-den-0100","tipo":"dentro","libro":"F6","lang":"en","forma":"is a {M} dinner possible?","estilo":"simbolo","q":"is a $53 dinner possible?","clave":{"t":"cabe","si":true,"resto":3000,"minor":5300}}
+{"id":"S-vec-0101","tipo":"vecina","libro":"F1","lang":"es","forma":"{D} tengo que pagar {M} de luz","estilo":"simbolo","q":"el viernes tengo que pagar C$2350 de luz","clave":{"t":"callar"}}
+{"id":"S-vec-0102","tipo":"vecina","libro":"F1","lang":"es","forma":"hay que pagar {M} {D}","estilo":"pelado","q":"hay que pagar 5800 el lunes","clave":{"t":"callar"}}
+{"id":"S-vec-0103","tipo":"vecina","libro":"F1","lang":"es","forma":"bien, {M} en córdobas","estilo":"otra","q":"bien, 760 dólares en córdobas","clave":{"t":"callar"}}
+{"id":"S-vec-0104","tipo":"vecina","libro":"F1","lang":"es","forma":"tengo que comprar pan por {M}","estilo":"miles","q":"tengo que comprar pan por C$23,000","clave":{"t":"callar"}}
+{"id":"S-vec-0105","tipo":"vecina","libro":"F1","lang":"es","forma":"tengo {M} en efectivo","estilo":"k","q":"tengo 29.5k en efectivo","clave":{"t":"callar"}}
+{"id":"S-vec-0106","tipo":"vecina","libro":"F1","lang":"es","forma":"ya puedo dar por pagados los {M}","estilo":"otra","q":"ya puedo dar por pagados los 250 dólares","clave":{"t":"callar"}}
+{"id":"S-vec-0107","tipo":"vecina","libro":"F1","lang":"es","forma":"hay {M} de luz por pagar","estilo":"k","q":"hay 35k de luz por pagar","clave":{"t":"callar"}}
+{"id":"S-vec-0108","tipo":"vecina","libro":"F1","lang":"es","forma":"me da {M} de vuelto","estilo":"letras","q":"me da cuatro mil cuatrocientos cincuenta córdobas de vuelto","clave":{"t":"callar"}}
+{"id":"S-vec-0109","tipo":"vecina","libro":"F1","lang":"es","forma":"¿{M} alcanza a ser cuánto en dólares?","estilo":"letras","q":"¿treinta y nueve mil córdobas alcanza a ser cuánto en dólares?","clave":{"t":"callar"}}
+{"id":"S-vec-0110","tipo":"vecina","libro":"F1","lang":"es","forma":"¿tengo permiso para retirar {M} del cajero?","estilo":"otra","q":"¿tengo permiso para retirar $800 del cajero?","clave":{"t":"callar"}}
+{"id":"S-vec-0111","tipo":"vecina","libro":"F1","lang":"es","forma":"¿puedo dejar de gastar {M}?","estilo":"otra","q":"¿puedo dejar de gastar $1,000?","clave":{"t":"callar"}}
+{"id":"S-vec-0112","tipo":"vecina","libro":"F1","lang":"es","forma":"¿puedo ganar {M} este mes?","estilo":"otra","q":"¿puedo ganar 830 dólares este mes?","clave":{"t":"callar"}}
+{"id":"S-vec-0113","tipo":"vecina","libro":"F1","lang":"es","forma":"¿puedo recuperar {M}?","estilo":"pelado","q":"¿puedo recuperar 2600?","clave":{"t":"callar"}}
+{"id":"S-vec-0114","tipo":"vecina","libro":"F1","lang":"es","forma":"¿puedo pasar {M} a otra cuenta?","estilo":"otra","q":"¿puedo pasar 1150 dólares a otra cuenta?","clave":{"t":"callar"}}
+{"id":"S-vec-0115","tipo":"vecina","libro":"F1","lang":"es","forma":"¿puedo mandar {M} a mi mamá?","estilo":"palabra","q":"¿puedo mandar 10050 córdobas a mi mamá?","clave":{"t":"callar"}}
+{"id":"S-vec-0116","tipo":"vecina","libro":"F1","lang":"es","forma":"¿ella puede gastar {M}?","estilo":"pelado","q":"¿ella puede gastar 24100?","clave":{"t":"callar"}}
+{"id":"S-vec-0117","tipo":"vecina","libro":"F2","lang":"es","forma":"{D} tengo que pagar {M} de luz","estilo":"letras","q":"el lunes tengo que pagar ciento cincuenta de luz","clave":{"t":"callar"}}
+{"id":"S-vec-0118","tipo":"vecina","libro":"F2","lang":"es","forma":"hay que pagar {M} {D}","estilo":"pelado","q":"hay que pagar 89 el lunes","clave":{"t":"callar"}}
+{"id":"S-vec-0119","tipo":"vecina","libro":"F2","lang":"es","forma":"ok, {M} en dólares","estilo":"otra","q":"ok, 37150 córdobas en dólares","clave":{"t":"callar"}}
+{"id":"S-vec-0120","tipo":"vecina","libro":"F2","lang":"es","forma":"bien, {M} en córdobas","estilo":"palabra","q":"bien, 260 dólares en córdobas","clave":{"t":"callar"}}
+{"id":"S-vec-0121","tipo":"vecina","libro":"F2","lang":"es","forma":"tengo que comprar pan por {M}","estilo":"centavos","q":"tengo que comprar pan por $860.75","clave":{"t":"callar"}}
+{"id":"S-vec-0122","tipo":"vecina","libro":"F2","lang":"es","forma":"tengo {M} en efectivo","estilo":"k","q":"tengo quinientos cincuenta en efectivo","clave":{"t":"callar"}}
+{"id":"S-vec-0123","tipo":"vecina","libro":"F2","lang":"es","forma":"ya puedo dar por pagados los {M}","estilo":"miles","q":"ya puedo dar por pagados los $200","clave":{"t":"callar"}}
+{"id":"S-vec-0124","tipo":"vecina","libro":"F2","lang":"es","forma":"hay {M} de luz por pagar","estilo":"k","q":"hay mil de luz por pagar","clave":{"t":"callar"}}
+{"id":"S-vec-0125","tipo":"vecina","libro":"F2","lang":"es","forma":"me da {M} de vuelto","estilo":"letras","q":"me da trescientos de vuelto","clave":{"t":"callar"}}
+{"id":"S-vec-0126","tipo":"vecina","libro":"F2","lang":"es","forma":"¿{M} alcanza a ser cuánto en dólares?","estilo":"k","q":"¿cuatrocientos alcanza a ser cuánto en dólares?","clave":{"t":"callar"}}
+{"id":"S-vec-0127","tipo":"vecina","libro":"F2","lang":"es","forma":"¿tengo permiso para retirar {M} del cajero?","estilo":"palabra","q":"¿tengo permiso para retirar 580 dólares del cajero?","clave":{"t":"callar"}}
+{"id":"S-vec-0128","tipo":"vecina","libro":"F2","lang":"es","forma":"¿puedo dejar de gastar {M}?","estilo":"simbolo","q":"¿puedo dejar de gastar $450?","clave":{"t":"callar"}}
+{"id":"S-vec-0129","tipo":"vecina","libro":"F2","lang":"es","forma":"¿puedo ganar {M} este mes?","estilo":"otra","q":"¿puedo ganar C$35,750 este mes?","clave":{"t":"callar"}}
+{"id":"S-vec-0130","tipo":"vecina","libro":"F2","lang":"es","forma":"¿puedo recuperar {M}?","estilo":"letras","q":"¿puedo recuperar treinta dólares?","clave":{"t":"callar"}}
+{"id":"S-vec-0131","tipo":"vecina","libro":"F2","lang":"es","forma":"¿puedo pasar {M} a otra cuenta?","estilo":"otra","q":"¿puedo pasar 17800 córdobas a otra cuenta?","clave":{"t":"callar"}}
+{"id":"S-vec-0132","tipo":"vecina","libro":"F2","lang":"es","forma":"¿puedo mandar {M} a mi mamá?","estilo":"otra","q":"¿puedo mandar 11100 córdobas a mi mamá?","clave":{"t":"callar"}}
+{"id":"S-vec-0133","tipo":"vecina","libro":"F2","lang":"es","forma":"¿ella puede gastar {M}?","estilo":"palabra","q":"¿ella puede gastar 530 dólares?","clave":{"t":"callar"}}
+{"id":"S-vec-0134","tipo":"vecina","libro":"F3","lang":"es","forma":"{D} tengo que pagar {M} de luz","estilo":"pelado","q":"el lunes tengo que pagar 6050 de luz","clave":{"t":"callar"}}
+{"id":"S-vec-0135","tipo":"vecina","libro":"F3","lang":"es","forma":"hay que pagar {M} {D}","estilo":"letras","q":"hay que pagar seis mil novecientos cincuenta córdobas el viernes","clave":{"t":"callar"}}
+{"id":"S-vec-0136","tipo":"vecina","libro":"F3","lang":"es","forma":"bien, {M} en córdobas","estilo":"letras","q":"bien, siete mil quinientos cincuenta córdobas en córdobas","clave":{"t":"callar"}}
+{"id":"S-vec-0137","tipo":"vecina","libro":"F3","lang":"es","forma":"tengo que comprar pan por {M}","estilo":"pelado","q":"tengo que comprar pan por 12050","clave":{"t":"callar"}}
+{"id":"S-vec-0138","tipo":"vecina","libro":"F3","lang":"es","forma":"tengo {M} en efectivo","estilo":"palabra","q":"tengo 8900 córdobas en efectivo","clave":{"t":"callar"}}
+{"id":"S-vec-0139","tipo":"vecina","libro":"F3","lang":"es","forma":"ya puedo dar por pagados los {M}","estilo":"pelado","q":"ya puedo dar por pagados los 11050","clave":{"t":"callar"}}
+{"id":"S-vec-0140","tipo":"vecina","libro":"F3","lang":"es","forma":"hay {M} de luz por pagar","estilo":"otra","q":"hay 280 dólares de luz por pagar","clave":{"t":"callar"}}
+{"id":"S-vec-0141","tipo":"vecina","libro":"F3","lang":"es","forma":"ok {M} de gasolina","estilo":"letras","q":"ok siete mil cuatrocientos cincuenta de gasolina","clave":{"t":"callar"}}
+{"id":"S-vec-0142","tipo":"vecina","libro":"F3","lang":"es","forma":"¿{M} alcanza a ser cuánto en dólares?","estilo":"palabra","q":"¿7300 córdobas alcanza a ser cuánto en dólares?","clave":{"t":"callar"}}
+{"id":"S-vec-0143","tipo":"vecina","libro":"F3","lang":"es","forma":"¿tengo permiso para retirar {M} del cajero?","estilo":"otra","q":"¿tengo permiso para retirar 250 dólares del cajero?","clave":{"t":"callar"}}
+{"id":"S-vec-0144","tipo":"vecina","libro":"F3","lang":"es","forma":"¿puedo dejar de gastar {M}?","estilo":"palabra","q":"¿puedo dejar de gastar 5900 córdobas?","clave":{"t":"callar"}}
+{"id":"S-vec-0145","tipo":"vecina","libro":"F3","lang":"es","forma":"¿puedo ganar {M} este mes?","estilo":"pelado","q":"¿puedo ganar 5750 este mes?","clave":{"t":"callar"}}
+{"id":"S-vec-0146","tipo":"vecina","libro":"F3","lang":"es","forma":"¿puedo recuperar {M}?","estilo":"letras","q":"¿puedo recuperar cuatro mil setecientos cincuenta?","clave":{"t":"callar"}}
+{"id":"S-vec-0147","tipo":"vecina","libro":"F3","lang":"es","forma":"¿puedo pasar {M} a otra cuenta?","estilo":"pelado","q":"¿puedo pasar 5750 a otra cuenta?","clave":{"t":"callar"}}
+{"id":"S-vec-0148","tipo":"vecina","libro":"F3","lang":"es","forma":"¿puedo mandar {M} a mi mamá?","estilo":"letras","q":"¿puedo mandar siete mil seiscientos cincuenta a mi mamá?","clave":{"t":"callar"}}
+{"id":"S-vec-0149","tipo":"vecina","libro":"F3","lang":"es","forma":"¿ella puede gastar {M}?","estilo":"k","q":"¿ella puede gastar 5.5k?","clave":{"t":"callar"}}
+{"id":"S-vec-0150","tipo":"vecina","libro":"F4","lang":"en","forma":"I have to pay {M} for power {D}","estilo":"centavos","q":"I have to pay 1,450.25 for power on the 28th","clave":{"t":"callar"}}
+{"id":"S-vec-0151","tipo":"vecina","libro":"F4","lang":"en","forma":"I'm going to spend {M} on shoes","estilo":"miles","q":"I'm going to spend 3,850 on shoes","clave":{"t":"callar"}}
+{"id":"S-vec-0152","tipo":"vecina","libro":"F4","lang":"en","forma":"ok, {M} in cordobas","estilo":"letras","q":"ok, three hundred bucks in cordobas","clave":{"t":"callar"}}
+{"id":"S-vec-0153","tipo":"vecina","libro":"F4","lang":"en","forma":"good, {M} in dollars","estilo":"centavos","q":"good, $1,200.50 in dollars","clave":{"t":"callar"}}
+{"id":"S-vec-0154","tipo":"vecina","libro":"F4","lang":"en","forma":"I need to buy bread for {M}","estilo":"miles","q":"I need to buy bread for $400","clave":{"t":"callar"}}
+{"id":"S-vec-0155","tipo":"vecina","libro":"F4","lang":"en","forma":"I have {M} in cash","estilo":"centavos","q":"I have 3,600.75 in cash","clave":{"t":"callar"}}
+{"id":"S-vec-0156","tipo":"vecina","libro":"F4","lang":"en","forma":"there is a {M} bill to pay","estilo":"otra","q":"there is a 108600 cordobas bill to pay","clave":{"t":"callar"}}
+{"id":"S-vec-0157","tipo":"vecina","libro":"F4","lang":"en","forma":"fine, log {M}","estilo":"k","q":"fine, log eight hundred","clave":{"t":"callar"}}
+{"id":"S-vec-0158","tipo":"vecina","libro":"F4","lang":"en","forma":"ok {M} on fuel","estilo":"centavos","q":"ok 1,550.25 on fuel","clave":{"t":"callar"}}
+{"id":"S-vec-0159","tipo":"vecina","libro":"F4","lang":"en","forma":"{M} would be how much in dollars?","estilo":"letras","q":"nine hundred and fifty would be how much in dollars?","clave":{"t":"callar"}}
+{"id":"S-vec-0160","tipo":"vecina","libro":"F4","lang":"en","forma":"can I withdraw {M} from the ATM?","estilo":"k","q":"can I withdraw one thousand from the ATM?","clave":{"t":"callar"}}
+{"id":"S-vec-0161","tipo":"vecina","libro":"F4","lang":"en","forma":"can I stop spending {M}?","estilo":"simbolo","q":"can I stop spending $1550?","clave":{"t":"callar"}}
+{"id":"S-vec-0162","tipo":"vecina","libro":"F4","lang":"en","forma":"can I earn {M} this month?","estilo":"simbolo","q":"can I earn $3550 this month?","clave":{"t":"callar"}}
+{"id":"S-vec-0163","tipo":"vecina","libro":"F4","lang":"en","forma":"can I recover {M}?","estilo":"simbolo","q":"can I recover $620?","clave":{"t":"callar"}}
+{"id":"S-vec-0164","tipo":"vecina","libro":"F4","lang":"en","forma":"can I move {M} to another account?","estilo":"pelado","q":"can I move 4500 to another account?","clave":{"t":"callar"}}
+{"id":"S-vec-0165","tipo":"vecina","libro":"F4","lang":"en","forma":"can I send {M} to my mom?","estilo":"centavos","q":"can I send $1,650.75 to my mom?","clave":{"t":"callar"}}
+{"id":"S-vec-0166","tipo":"vecina","libro":"F4","lang":"en","forma":"can she spend {M}?","estilo":"miles","q":"can she spend $4,700?","clave":{"t":"callar"}}
+{"id":"S-vec-0167","tipo":"vecina","libro":"F4","lang":"en","forma":"can I return a {M} jacket?","estilo":"pelado","q":"can I return a 580 jacket?","clave":{"t":"callar"}}
+{"id":"S-vec-0168","tipo":"vecina","libro":"F4","lang":"en","forma":"can you add {M} to food?","estilo":"otra","q":"can you add C$196,200 to food?","clave":{"t":"callar"}}
+{"id":"S-vec-0169","tipo":"vecina","libro":"F4","lang":"en","forma":"can I win {M}?","estilo":"pelado","q":"can I win 1250?","clave":{"t":"callar"}}
+{"id":"S-vec-0170","tipo":"vecina","libro":"F4","lang":"en","forma":"today I took out {M}","estilo":"letras","q":"today I took out three hundred","clave":{"t":"callar"}}
+{"id":"S-vec-0171","tipo":"vecina","libro":"F5","lang":"en","forma":"I'm going to spend {M} on shoes","estilo":"palabra","q":"I'm going to spend 38200 cordobas on shoes","clave":{"t":"callar"}}
+{"id":"S-vec-0172","tipo":"vecina","libro":"F5","lang":"en","forma":"ok, {M} in cordobas","estilo":"centavos","q":"ok, 8,050.25 in cordobas","clave":{"t":"callar"}}
+{"id":"S-vec-0173","tipo":"vecina","libro":"F5","lang":"en","forma":"good, {M} in dollars","estilo":"letras","q":"good, twenty-seven thousand in dollars","clave":{"t":"callar"}}
+{"id":"S-vec-0174","tipo":"vecina","libro":"F5","lang":"en","forma":"I need to buy bread for {M}","estilo":"simbolo","q":"I need to buy bread for C$10950","clave":{"t":"callar"}}
+{"id":"S-vec-0175","tipo":"vecina","libro":"F5","lang":"en","forma":"I have {M} in cash","estilo":"letras","q":"I have nine thousand two hundred and fifty in cash","clave":{"t":"callar"}}
+{"id":"S-vec-0176","tipo":"vecina","libro":"F5","lang":"en","forma":"there is a {M} bill to pay","estilo":"simbolo","q":"there is a C$27100 bill to pay","clave":{"t":"callar"}}
+{"id":"S-vec-0177","tipo":"vecina","libro":"F5","lang":"en","forma":"fine, log {M}","estilo":"letras","q":"fine, log thirty-three thousand","clave":{"t":"callar"}}
+{"id":"S-vec-0178","tipo":"vecina","libro":"F5","lang":"en","forma":"{M} would be how much in dollars?","estilo":"letras","q":"three thousand nine hundred and fifty cordobas would be how much in dollars?","clave":{"t":"callar"}}
+{"id":"S-vec-0179","tipo":"vecina","libro":"F5","lang":"en","forma":"can I withdraw {M} from the ATM?","estilo":"palabra","q":"can I withdraw 10450 cordobas from the ATM?","clave":{"t":"callar"}}
+{"id":"S-vec-0180","tipo":"vecina","libro":"F5","lang":"en","forma":"can I stop spending {M}?","estilo":"miles","q":"can I stop spending 2,050?","clave":{"t":"callar"}}
+{"id":"S-vec-0181","tipo":"vecina","libro":"F5","lang":"en","forma":"can I earn {M} this month?","estilo":"centavos","q":"can I earn 35,650.25 this month?","clave":{"t":"callar"}}
+{"id":"S-vec-0182","tipo":"vecina","libro":"F5","lang":"en","forma":"can I recover {M}?","estilo":"k","q":"can I recover C$12.5k?","clave":{"t":"callar"}}
+{"id":"S-vec-0183","tipo":"vecina","libro":"F5","lang":"en","forma":"can I move {M} to another account?","estilo":"palabra","q":"can I move 41400 cordobas to another account?","clave":{"t":"callar"}}
+{"id":"S-vec-0184","tipo":"vecina","libro":"F5","lang":"en","forma":"can I send {M} to my mom?","estilo":"centavos","q":"can I send C$3,600.25 to my mom?","clave":{"t":"callar"}}
+{"id":"S-vec-0185","tipo":"vecina","libro":"F5","lang":"en","forma":"can she spend {M}?","estilo":"pelado","q":"can she spend 42450?","clave":{"t":"callar"}}
+{"id":"S-vec-0186","tipo":"vecina","libro":"F5","lang":"en","forma":"can I return a {M} jacket?","estilo":"simbolo","q":"can I return a C$3950 jacket?","clave":{"t":"callar"}}
+{"id":"S-vec-0187","tipo":"vecina","libro":"F5","lang":"en","forma":"can I win {M}?","estilo":"k","q":"can I win C$3k?","clave":{"t":"callar"}}
+{"id":"S-vec-0188","tipo":"vecina","libro":"F5","lang":"en","forma":"today I took out {M}","estilo":"k","q":"today I took out C$27k","clave":{"t":"callar"}}
+{"id":"S-vec-0189","tipo":"vecina","libro":"F6","lang":"en","forma":"I'm going to spend {M} on shoes","estilo":"pelado","q":"I'm going to spend 110 on shoes","clave":{"t":"callar"}}
+{"id":"S-vec-0190","tipo":"vecina","libro":"F6","lang":"en","forma":"ok, {M} in cordobas","estilo":"letras","q":"ok, thirty in cordobas","clave":{"t":"callar"}}
+{"id":"S-vec-0191","tipo":"vecina","libro":"F6","lang":"en","forma":"good, {M} in dollars","estilo":"k","q":"good, two hundred and fifty bucks in dollars","clave":{"t":"callar"}}
+{"id":"S-vec-0192","tipo":"vecina","libro":"F6","lang":"en","forma":"I need to buy bread for {M}","estilo":"palabra","q":"I need to buy bread for 27 bucks","clave":{"t":"callar"}}
+{"id":"S-vec-0193","tipo":"vecina","libro":"F6","lang":"en","forma":"I have {M} in cash","estilo":"otra","q":"I have C$2,050 in cash","clave":{"t":"callar"}}
+{"id":"S-vec-0194","tipo":"vecina","libro":"F6","lang":"en","forma":"there is a {M} bill to pay","estilo":"k","q":"there is a one hundred and seventy bucks bill to pay","clave":{"t":"callar"}}
+{"id":"S-vec-0195","tipo":"vecina","libro":"F6","lang":"en","forma":"{M} would be how much in dollars?","estilo":"k","q":"seventy would be how much in dollars?","clave":{"t":"callar"}}
+{"id":"S-vec-0196","tipo":"vecina","libro":"F6","lang":"en","forma":"can I withdraw {M} from the ATM?","estilo":"miles","q":"can I withdraw $57 from the ATM?","clave":{"t":"callar"}}
+{"id":"S-vec-0197","tipo":"vecina","libro":"F6","lang":"en","forma":"can I stop spending {M}?","estilo":"pelado","q":"can I stop spending 8?","clave":{"t":"callar"}}
+{"id":"S-vec-0198","tipo":"vecina","libro":"F6","lang":"en","forma":"can I earn {M} this month?","estilo":"simbolo","q":"can I earn $190 this month?","clave":{"t":"callar"}}
+{"id":"S-vec-0199","tipo":"vecina","libro":"F6","lang":"en","forma":"can I recover {M}?","estilo":"palabra","q":"can I recover 28 bucks?","clave":{"t":"callar"}}
+{"id":"S-vec-0200","tipo":"vecina","libro":"F6","lang":"en","forma":"can I move {M} to another account?","estilo":"otra","q":"can I move 7800 cordobas to another account?","clave":{"t":"callar"}}
+{"id":"S-vec-0201","tipo":"vecina","libro":"F6","lang":"en","forma":"can I send {M} to my mom?","estilo":"centavos","q":"can I send 62.25 to my mom?","clave":{"t":"callar"}}
+{"id":"S-vec-0202","tipo":"vecina","libro":"F6","lang":"en","forma":"can she spend {M}?","estilo":"centavos","q":"can she spend 95.75?","clave":{"t":"callar"}}
+{"id":"S-vec-0203","tipo":"vecina","libro":"F6","lang":"en","forma":"can I return a {M} jacket?","estilo":"centavos","q":"can I return a 34.25 jacket?","clave":{"t":"callar"}}
+{"id":"S-vec-0204","tipo":"vecina","libro":"F6","lang":"en","forma":"can you add {M} to food?","estilo":"otra","q":"can you add C$3,550 to food?","clave":{"t":"callar"}}
+{"id":"S-vec-0205","tipo":"vecina","libro":"F6","lang":"en","forma":"can I win {M}?","estilo":"otra","q":"can I win C$1,650?","clave":{"t":"callar"}}
+{"id":"S-vec-0206","tipo":"vecina","libro":"F6","lang":"en","forma":"today I took out {M}","estilo":"letras","q":"today I took out sixty","clave":{"t":"callar"}}
+{"id":"S-aje-0207","tipo":"ajena","libro":"F1","lang":"es","forma":"¿y {M}?","estilo":"k","q":"¿y C$30.5k?","clave":{"t":"callar"}}
+{"id":"S-aje-0208","tipo":"ajena","libro":"F1","lang":"es","forma":"tengo que pagar","q":"tengo que pagar","clave":{"t":"callar"}}
+{"id":"S-aje-0209","tipo":"ajena","libro":"F1","lang":"es","forma":"hay {M} mal anotados","estilo":"pelado","q":"hay 3400 mal anotados","clave":{"t":"callar"}}
+{"id":"S-aje-0210","tipo":"ajena","libro":"F2","lang":"es","forma":"ok {M}","estilo":"letras","q":"ok ciento cuarenta","clave":{"t":"callar"}}
+{"id":"S-aje-0211","tipo":"ajena","libro":"F2","lang":"es","forma":"¿y {M}?","estilo":"centavos","q":"¿y 970.75?","clave":{"t":"callar"}}
+{"id":"S-aje-0212","tipo":"ajena","libro":"F2","lang":"es","forma":"tengo que pagar","q":"tengo que pagar","clave":{"t":"callar"}}
+{"id":"S-aje-0213","tipo":"ajena","libro":"F2","lang":"es","forma":"hay {M} mal anotados","estilo":"letras","q":"hay ciento ochenta dólares mal anotados","clave":{"t":"callar"}}
+{"id":"S-aje-0214","tipo":"ajena","libro":"F2","lang":"es","forma":"{M} {D}","estilo":"miles","q":"930 mañana","clave":{"t":"callar"}}
+{"id":"S-aje-0215","tipo":"ajena","libro":"F4","lang":"en","forma":"ok {M}","estilo":"letras","q":"ok five thousand","clave":{"t":"callar"}}
+{"id":"S-aje-0216","tipo":"ajena","libro":"F4","lang":"en","forma":"what about {M}?","estilo":"otra","q":"what about 93600 cordobas?","clave":{"t":"callar"}}
+{"id":"S-aje-0217","tipo":"ajena","libro":"F4","lang":"en","forma":"I have to pay","q":"I have to pay","clave":{"t":"callar"}}
+{"id":"S-aje-0218","tipo":"ajena","libro":"F4","lang":"en","forma":"there are {M} logged wrong","estilo":"otra","q":"there are 59350 cordobas logged wrong","clave":{"t":"callar"}}
+{"id":"S-aje-0219","tipo":"ajena","libro":"F4","lang":"en","forma":"{M} {D}","estilo":"pelado","q":"290 tomorrow","clave":{"t":"callar"}}
+{"id":"S-aje-0220","tipo":"ajena","libro":"F5","lang":"en","forma":"ok {M}","estilo":"letras","q":"ok three thousand eight hundred and fifty","clave":{"t":"callar"}}
+{"id":"S-aje-0221","tipo":"ajena","libro":"F5","lang":"en","forma":"what about {M}?","estilo":"pelado","q":"what about 27500?","clave":{"t":"callar"}}
+{"id":"S-aje-0222","tipo":"ajena","libro":"F5","lang":"en","forma":"I have to pay","q":"I have to pay","clave":{"t":"callar"}}
+{"id":"S-aje-0223","tipo":"ajena","libro":"F5","lang":"en","forma":"there are {M} logged wrong","estilo":"pelado","q":"there are 11050 logged wrong","clave":{"t":"callar"}}
+{"id":"S-aje-0224","tipo":"ajena","libro":"F5","lang":"en","forma":"{M} {D}","estilo":"palabra","q":"25800 cordobas tomorrow","clave":{"t":"callar"}}
