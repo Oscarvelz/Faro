@@ -1,0 +1,19 @@
+{
+ "claras": {
+  "extremos": ["X-es-0024", "X-es-0028", "X-es-0052", "X-en-0189"],
+  "promedio": ["P-es-0004", "P-es-0005", "P-en-0134", "P-en-0135"],
+  "ranking": ["K-es-0035", "K-es-0036", "K-es-0037", "K-en-0137", "K-en-0142", "K-en-0154"],
+  "contrafactual": ["C-es-0055", "C-en-0144", "C-en-0151", "C-en-0152"],
+  "agenda": ["A-es-0034", "A-es-0035", "A-es-0049", "A-en-0146", "A-en-0147"],
+  "ahorros": ["A-es-0000", "A-es-0001", "A-es-0014", "A-es-0015", "A-es-0022", "A-es-0023", "A-es-0033", "A-es-0038", "A-es-0039", "A-en-0098", "A-en-0099", "A-en-0106", "A-en-0107", "A-en-0118", "A-en-0119", "A-en-0122"],
+  "seguro": ["G-es-0000", "G-es-0001"],
+  "faro-mismo": ["F-en-0067"]
+ },
+ "dudosas": {
+  "extremos": ["X-es-0026", "X-en-0138", "X-en-0150"],
+  "ranking": ["K-es-0000", "K-es-0001", "K-es-0006", "K-es-0007", "K-es-0012", "K-es-0013", "K-es-0061"],
+  "agenda": ["A-es-0012", "A-en-0172", "A-en-0173"],
+  "ahorros": ["A-es-0016", "A-es-0017", "A-en-0100", "A-en-0101"],
+  "seguro": ["G-en-0084", "G-en-0085"]
+ }
+}
