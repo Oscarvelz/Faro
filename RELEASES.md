@@ -9702,3 +9702,14 @@ Del Constructor, acta en traslado/integracion/libros-duet/ACTA-CORTE-4.md, árbo
 - LA ESPECIE QUE NO SE CONSTRUYÓ, declarada en el acta: «250 pesos». El adversario cuenta 33 de 33 en falso que asiente C$250; en esta casa «pesos» al asentar es córdobas por la ley de captura de Oscar del 2026-11-20, y el corte 1 dejó ese lado en pie a propósito. La divergencia espera la palabra de las sillas; la batería del corte fija la lectura vigente, nombrada como tal.
 - Medida del Constructor: conjunta del frente 61 de 61 (en Canon, 61 de 61), tipos en cero, par de campo 0 distintas de 4.939.
 Corrida red1064: 7.954 pruebas, tipos en cero, y el conjunto de fallos idéntico al de la 1063, verificado nombre a nombre; ninguno del corte.
+
+## 1.3.1065 — EL $3 FANTASMA (2026-12-25)
+
+Del Constructor, entrega urgente por orden del comandante (acta en traslado/integracion/libros-duet/ACTA-FANTASMA.md, árbol arbol-fantasma): un movimiento ya retirado seguía contando en los totales; Oscar lo veía a diario en la tarjeta del mes cerrado de noviembre («Entró $3» de un movimiento que ya no está en su app). La pieza son tres toques con la misma marca, contra el árbol de cierre de la devolución (bases probadas byte a byte contra el árbol vivo):
+
+- engine.ts (cd0e9b09): inView honra archived; una línea archivada sale de toda vista del motor.
+- advisor.ts (11bc3eda): su copia privada de la puerta lleva la misma marca.
+- ask2.ts: allLines filtra archived; contra el ask2 de cierre el diff del Constructor es UNA línea, trasplantada exacta sobre el ask2 vivo de la 1064 con su comentario fechado.
+- Cerca nueva fantasma.test.ts (cdf1372e). El libro de Oscar se cura al leerse, sin migración.
+- Medida del Constructor: batería fantasma 5 de 5 y conjunta 16 de 16, tipos en cero. En Canon: huellas exactas y el grupo del frente con la cerca nueva, 510 de 510, tipos en cero.
+Corrida red1065: 7.959 pruebas, tipos en cero, y el conjunto de fallos idéntico al de la 1064, verificado nombre a nombre; ninguno de la pieza.
