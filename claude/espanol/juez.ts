@@ -1,0 +1,4 @@
+/* EL JUEZ de la pasada de español: el de cada veta, el que ya estaba sellado, sin tocarlo. Los de los segundos exámenes van con sus tres añadidos, y el de historia con su segunda cuenta. */
+import { juzga as seg } from "../segundos/juez.ts"; import { juzga2 as historia } from "../historia-2/juez2.ts"; import type { Clase } from "../taller/leer.ts"; const NUEVE = new Set(["ahorros", "cargo", "simulador", "seguro", "hipotetico", "rojo", "no-pago", "faro-mismo", "reparto"]), J: any = { "historia-2": historia };
+for (const v of ["mina-factibilidad", "mina-remesas", "extremos", "frecuencia", "promedio", "estacionalidad", "ranking", "contrafactual", "calendario", "agenda", "ley-uno-2", "cruces", "preguntas"]) J[v] = (await import(`../${v}/juez.ts`)).juzga;
+export function juzga(f: any, r: any): [Clase, string] { const v = f.clave.veta; return NUEVE.has(v) ? seg({ ...f, clave: { ...f.clave, fam: v } }, r) : J[v](f, r); }
