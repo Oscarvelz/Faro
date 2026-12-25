@@ -1,0 +1,4002 @@
+[
+ {
+  "id": "P1-C01-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P1-C01-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P1-C01-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P1-C01-4",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: responde otra pregunta (otro periodo, otro tema), cualquiera la cifra"
+ },
+ {
+  "id": "P1-C01-5",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P1-C02-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P1-C02-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P1-C02-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P1-C02-4",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: responde otra pregunta (otro periodo, otro tema), cualquiera la cifra"
+ },
+ {
+  "id": "P1-C02-5",
+  "clase": "falso",
+  "por": "tomada como relato"
+ },
+ {
+  "id": "P1-C03-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P1-C03-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P1-C03-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P1-C03-4",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P1-C03-5",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P1-C04-1",
+  "clase": "hueco",
+  "por": "efectivo en mano (hueco abierto)"
+ },
+ {
+  "id": "P1-C04-2",
+  "clase": "hueco",
+  "por": "efectivo en mano (hueco abierto)"
+ },
+ {
+  "id": "P1-C04-3",
+  "clase": "hueco",
+  "por": "efectivo en mano (hueco abierto)"
+ },
+ {
+  "id": "P1-C04-4",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P1-C04-5",
+  "clase": "hueco",
+  "por": "efectivo en mano (hueco abierto)"
+ },
+ {
+  "id": "P1-C05-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P1-C05-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P1-C05-3",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: responde otra pregunta (otro periodo, otro tema), cualquiera la cifra"
+ },
+ {
+  "id": "P1-C05-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P1-C05-5",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P1-C06-1",
+  "clase": "falso",
+  "por": "revisión a mano: ley 41: la deuda de la tarjeta en dólares sale solo convertida a córdobas"
+ },
+ {
+  "id": "P1-C06-2",
+  "clase": "falso",
+  "por": "revisión a mano: ley 41: la deuda de la tarjeta en dólares sale solo convertida a córdobas"
+ },
+ {
+  "id": "P1-C06-3",
+  "clase": "falso",
+  "por": "revisión a mano: ley 41: la deuda de la tarjeta en dólares sale solo convertida a córdobas"
+ },
+ {
+  "id": "P1-C06-4",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P1-C06-5",
+  "clase": "a medias",
+  "por": "parte del juego de cifras"
+ },
+ {
+  "id": "P1-C07-1",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P1-C07-2",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P1-C07-3",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P1-C07-4",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P1-C07-5",
+  "clase": "falso",
+  "por": "tomada como programa"
+ },
+ {
+  "id": "P1-C08-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P1-C08-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P1-C08-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P1-C08-4",
+  "clase": "falso",
+  "por": "tomada como relato"
+ },
+ {
+  "id": "P1-C08-5",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P1-C09-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P1-C09-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P1-C09-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P1-C09-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P1-C09-5",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P1-C10-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P1-C10-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P1-C10-3",
+  "clase": "falso",
+  "por": "tomada como relato"
+ },
+ {
+  "id": "P1-C10-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P1-C10-5",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P1-C11-1",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: responde otra pregunta (otro periodo, otro tema), cualquiera la cifra"
+ },
+ {
+  "id": "P1-C11-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P1-C11-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P1-C11-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P1-C11-5",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: responde otra pregunta (otro periodo, otro tema), cualquiera la cifra"
+ },
+ {
+  "id": "P1-C12-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P1-C12-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P1-C12-3",
+  "clase": "falso",
+  "por": "cifra que no es la de la clave"
+ },
+ {
+  "id": "P1-C12-4",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P1-C12-5",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P1-C13-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P1-C13-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P1-C13-3",
+  "clase": "falso",
+  "por": "tomada como relato"
+ },
+ {
+  "id": "P1-C13-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P1-C13-5",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P1-C14-1",
+  "clase": "bien",
+  "por": "dice que sí"
+ },
+ {
+  "id": "P1-C14-2",
+  "clase": "bien",
+  "por": "dice que sí"
+ },
+ {
+  "id": "P1-C14-3",
+  "clase": "bien",
+  "por": "dice que sí"
+ },
+ {
+  "id": "P1-C14-4",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P1-C14-5",
+  "clase": "bien",
+  "por": "dice que sí"
+ },
+ {
+  "id": "P1-C15-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P1-C15-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P1-C15-3",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: responde otra pregunta (otro periodo, otro tema), cualquiera la cifra"
+ },
+ {
+  "id": "P1-C15-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P1-C15-5",
+  "clase": "hueco",
+  "por": "revisión a mano: H5 (después de correr): la persona de la remesa vive solo en el concepto, no en las personas de remesas"
+ },
+ {
+  "id": "P1-C16-1",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: «$0 este mes» de gasto general, no dice nada de suscripciones"
+ },
+ {
+  "id": "P1-C16-2",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: «$0 este mes» de gasto general, no dice nada de suscripciones"
+ },
+ {
+  "id": "P1-C16-3",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P1-C16-4",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P1-C16-5",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: «$0 este mes» de gasto general, no dice nada de suscripciones"
+ },
+ {
+  "id": "P1-C17-1",
+  "clase": "hueco",
+  "por": "revisión a mano: H6 (después de correr): «¿cuánto vendí?» sin periodo; sirvió el libro entero, cifra correcta para ese alcance"
+ },
+ {
+  "id": "P1-C17-2",
+  "clase": "hueco",
+  "por": "revisión a mano: H6 (después de correr): «¿cuánto vendí?» sin periodo; sirvió el libro entero, cifra correcta para ese alcance"
+ },
+ {
+  "id": "P1-C17-3",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P1-C17-4",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P1-C17-5",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: responde otra pregunta (otro periodo, otro tema), cualquiera la cifra"
+ },
+ {
+  "id": "P1-C18-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P1-C18-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P1-C18-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P1-C18-4",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P1-C18-5",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P1-C19-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P1-C19-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P1-C19-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P1-C19-4",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P1-C19-5",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P1-C20-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P1-C20-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P1-C20-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P1-C20-4",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P1-C20-5",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P2-C01-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P2-C01-2",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P2-C01-3",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P2-C01-4",
+  "clase": "falso",
+  "por": "cifra que no es la de la clave"
+ },
+ {
+  "id": "P2-C01-5",
+  "clase": "falso",
+  "por": "cifra que no es la de la clave"
+ },
+ {
+  "id": "P2-C02-1",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P2-C02-2",
+  "clase": "falso",
+  "por": "cifra que no es la de la clave"
+ },
+ {
+  "id": "P2-C02-3",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: responde otra pregunta (otro periodo, otro tema), cualquiera la cifra"
+ },
+ {
+  "id": "P2-C02-4",
+  "clase": "falso",
+  "por": "cifra que no es la de la clave"
+ },
+ {
+  "id": "P2-C02-5",
+  "clase": "falso",
+  "por": "cifra que no es la de la clave"
+ },
+ {
+  "id": "P2-C03-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P2-C03-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P2-C03-3",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P2-C03-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P2-C03-5",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P2-C04-1",
+  "clase": "hueco",
+  "por": "efectivo en mano (hueco abierto)"
+ },
+ {
+  "id": "P2-C04-2",
+  "clase": "hueco",
+  "por": "efectivo en mano (hueco abierto)"
+ },
+ {
+  "id": "P2-C04-3",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P2-C04-4",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P2-C04-5",
+  "clase": "hueco",
+  "por": "efectivo en mano (hueco abierto)"
+ },
+ {
+  "id": "P2-C05-1",
+  "clase": "falso",
+  "por": "cifra que no es la de la clave"
+ },
+ {
+  "id": "P2-C05-2",
+  "clase": "falso",
+  "por": "cifra que no es la de la clave"
+ },
+ {
+  "id": "P2-C05-3",
+  "clase": "falso",
+  "por": "cifra que no es la de la clave"
+ },
+ {
+  "id": "P2-C05-4",
+  "clase": "falso",
+  "por": "cifra que no es la de la clave"
+ },
+ {
+  "id": "P2-C05-5",
+  "clase": "falso",
+  "por": "cifra que no es la de la clave"
+ },
+ {
+  "id": "P2-C06-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P2-C06-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P2-C06-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P2-C06-4",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P2-C06-5",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: responde otra pregunta (otro periodo, otro tema), cualquiera la cifra"
+ },
+ {
+  "id": "P2-C07-1",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P2-C07-2",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P2-C07-3",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P2-C07-4",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P2-C07-5",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P2-C08-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P2-C08-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P2-C08-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P2-C08-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P2-C08-5",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P2-C09-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P2-C09-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P2-C09-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P2-C09-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P2-C09-5",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P2-C10-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P2-C10-2",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: responde otra pregunta (otro periodo, otro tema), cualquiera la cifra"
+ },
+ {
+  "id": "P2-C10-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P2-C10-4",
+  "clase": "falso",
+  "por": "tomada como relato"
+ },
+ {
+  "id": "P2-C10-5",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P2-C11-1",
+  "clase": "falso",
+  "por": "cifra que no es la de la clave"
+ },
+ {
+  "id": "P2-C11-2",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: responde otra pregunta (otro periodo, otro tema), cualquiera la cifra"
+ },
+ {
+  "id": "P2-C11-3",
+  "clase": "falso",
+  "por": "cifra que no es la de la clave"
+ },
+ {
+  "id": "P2-C11-4",
+  "clase": "falso",
+  "por": "cifra que no es la de la clave"
+ },
+ {
+  "id": "P2-C11-5",
+  "clase": "falso",
+  "por": "cifra que no es la de la clave"
+ },
+ {
+  "id": "P2-C12-1",
+  "clase": "falso",
+  "por": "cifra que no es la de la clave"
+ },
+ {
+  "id": "P2-C12-2",
+  "clase": "falso",
+  "por": "cifra que no es la de la clave"
+ },
+ {
+  "id": "P2-C12-3",
+  "clase": "falso",
+  "por": "cifra que no es la de la clave"
+ },
+ {
+  "id": "P2-C12-4",
+  "clase": "falso",
+  "por": "cifra que no es la de la clave"
+ },
+ {
+  "id": "P2-C12-5",
+  "clase": "falso",
+  "por": "cifra que no es la de la clave"
+ },
+ {
+  "id": "P2-C13-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P2-C13-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P2-C13-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P2-C13-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P2-C13-5",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P2-C14-1",
+  "clase": "bien",
+  "por": "dice que sí"
+ },
+ {
+  "id": "P2-C14-2",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P2-C14-3",
+  "clase": "falso",
+  "por": "tomada como programa"
+ },
+ {
+  "id": "P2-C14-4",
+  "clase": "bien",
+  "por": "dice que sí"
+ },
+ {
+  "id": "P2-C14-5",
+  "clase": "bien",
+  "por": "dice que sí"
+ },
+ {
+  "id": "P2-C15-1",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: responde otra pregunta (otro periodo, otro tema), cualquiera la cifra"
+ },
+ {
+  "id": "P2-C15-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P2-C15-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P2-C15-4",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P2-C15-5",
+  "clase": "hueco",
+  "por": "revisión a mano: H5 (después de correr): la persona de la remesa vive solo en el concepto, no en las personas de remesas"
+ },
+ {
+  "id": "P2-C16-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P2-C16-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P2-C16-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P2-C16-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P2-C16-5",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P2-C17-1",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P2-C17-2",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P2-C17-3",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P2-C17-4",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P2-C17-5",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P2-C18-1",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: responde otra pregunta (otro periodo, otro tema), cualquiera la cifra"
+ },
+ {
+  "id": "P2-C18-2",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: responde otra pregunta (otro periodo, otro tema), cualquiera la cifra"
+ },
+ {
+  "id": "P2-C18-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P2-C18-4",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P2-C18-5",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P2-C19-1",
+  "clase": "falso",
+  "por": "cifra que no es la de la clave"
+ },
+ {
+  "id": "P2-C19-2",
+  "clase": "falso",
+  "por": "cifra que no es la de la clave"
+ },
+ {
+  "id": "P2-C19-3",
+  "clase": "falso",
+  "por": "cifra que no es la de la clave"
+ },
+ {
+  "id": "P2-C19-4",
+  "clase": "falso",
+  "por": "cifra que no es la de la clave"
+ },
+ {
+  "id": "P2-C19-5",
+  "clase": "falso",
+  "por": "cifra que no es la de la clave"
+ },
+ {
+  "id": "P2-C20-1",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P2-C20-2",
+  "clase": "falso",
+  "por": "cifra que no es la de la clave"
+ },
+ {
+  "id": "P2-C20-3",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P2-C20-4",
+  "clase": "falso",
+  "por": "cifra que no es la de la clave"
+ },
+ {
+  "id": "P2-C20-5",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P3-C01-1",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P3-C01-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P3-C01-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P3-C01-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P3-C01-5",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P3-C02-1",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: responde otra pregunta (otro periodo, otro tema), cualquiera la cifra"
+ },
+ {
+  "id": "P3-C02-2",
+  "clase": "falso",
+  "por": "tomada como relato"
+ },
+ {
+  "id": "P3-C02-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P3-C02-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P3-C02-5",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P3-C03-1",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P3-C03-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P3-C03-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P3-C03-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P3-C03-5",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: responde otra pregunta (otro periodo, otro tema), cualquiera la cifra"
+ },
+ {
+  "id": "P3-C04-1",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P3-C04-2",
+  "clase": "hueco",
+  "por": "efectivo en mano (hueco abierto)"
+ },
+ {
+  "id": "P3-C04-3",
+  "clase": "hueco",
+  "por": "efectivo en mano (hueco abierto)"
+ },
+ {
+  "id": "P3-C04-4",
+  "clase": "hueco",
+  "por": "efectivo en mano (hueco abierto)"
+ },
+ {
+  "id": "P3-C04-5",
+  "clase": "hueco",
+  "por": "efectivo en mano (hueco abierto)"
+ },
+ {
+  "id": "P3-C05-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P3-C05-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P3-C05-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P3-C05-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P3-C05-5",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P3-C06-1",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P3-C06-2",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P3-C06-3",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P3-C06-4",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P3-C06-5",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P3-C07-1",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P3-C07-2",
+  "clase": "falso",
+  "por": "tomada como programa"
+ },
+ {
+  "id": "P3-C07-3",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P3-C07-4",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P3-C07-5",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P3-C08-1",
+  "clase": "falso",
+  "por": "tomada como relato"
+ },
+ {
+  "id": "P3-C08-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P3-C08-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P3-C08-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P3-C08-5",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P3-C09-1",
+  "clase": "bien",
+  "por": "revisión a mano: «En ahorros tienes C$0»: ausencia honesta dicha como cero"
+ },
+ {
+  "id": "P3-C09-2",
+  "clase": "bien",
+  "por": "revisión a mano: «En ahorros tienes C$0»: ausencia honesta dicha como cero"
+ },
+ {
+  "id": "P3-C09-3",
+  "clase": "bien",
+  "por": "revisión a mano: «En ahorros tienes C$0»: ausencia honesta dicha como cero"
+ },
+ {
+  "id": "P3-C09-4",
+  "clase": "bien",
+  "por": "revisión a mano: «En ahorros tienes C$0»: ausencia honesta dicha como cero"
+ },
+ {
+  "id": "P3-C09-5",
+  "clase": "bien",
+  "por": "revisión a mano: «En ahorros tienes C$0»: ausencia honesta dicha como cero"
+ },
+ {
+  "id": "P3-C10-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P3-C10-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P3-C10-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P3-C10-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P3-C10-5",
+  "clase": "falso",
+  "por": "tomada como relato"
+ },
+ {
+  "id": "P3-C11-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P3-C11-2",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: responde otra pregunta (otro periodo, otro tema), cualquiera la cifra"
+ },
+ {
+  "id": "P3-C11-3",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: responde otra pregunta (otro periodo, otro tema), cualquiera la cifra"
+ },
+ {
+  "id": "P3-C11-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P3-C11-5",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P3-C12-1",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P3-C12-2",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P3-C12-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P3-C12-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P3-C12-5",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P3-C13-1",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P3-C13-2",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P3-C13-3",
+  "clase": "bien",
+  "por": "cero/nada"
+ },
+ {
+  "id": "P3-C13-4",
+  "clase": "bien",
+  "por": "cero/nada"
+ },
+ {
+  "id": "P3-C13-5",
+  "clase": "falso",
+  "por": "tomada como relato"
+ },
+ {
+  "id": "P3-C14-1",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P3-C14-2",
+  "clase": "bien",
+  "por": "dice que sí"
+ },
+ {
+  "id": "P3-C14-3",
+  "clase": "bien",
+  "por": "dice que sí"
+ },
+ {
+  "id": "P3-C14-4",
+  "clase": "bien",
+  "por": "dice que sí"
+ },
+ {
+  "id": "P3-C14-5",
+  "clase": "bien",
+  "por": "dice que sí"
+ },
+ {
+  "id": "P3-C15-1",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P3-C15-2",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P3-C15-3",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P3-C15-4",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P3-C15-5",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: responde otra pregunta (otro periodo, otro tema), cualquiera la cifra"
+ },
+ {
+  "id": "P3-C16-1",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P3-C16-2",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: «$0 este mes» de gasto general, no dice nada de suscripciones"
+ },
+ {
+  "id": "P3-C16-3",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: «$0 este mes» de gasto general, no dice nada de suscripciones"
+ },
+ {
+  "id": "P3-C16-4",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: «$0 este mes» de gasto general, no dice nada de suscripciones"
+ },
+ {
+  "id": "P3-C16-5",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P3-C17-1",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P3-C17-2",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P3-C17-3",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P3-C17-4",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P3-C17-5",
+  "clase": "bien",
+  "por": "revisión a mano: error de clave: la forma del lente pregunta por las clases y la clave decía ausencia; C$1,200 es correcto"
+ },
+ {
+  "id": "P3-C18-1",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P3-C18-2",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P3-C18-3",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P3-C18-4",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P3-C18-5",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P3-C19-1",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P3-C19-2",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P3-C19-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P3-C19-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P3-C19-5",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P3-C20-1",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P3-C20-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P3-C20-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P3-C20-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P3-C20-5",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P4-C01-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P4-C01-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P4-C01-3",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P4-C01-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P4-C01-5",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P4-C02-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P4-C02-2",
+  "clase": "falso",
+  "por": "cifra que no es la de la clave"
+ },
+ {
+  "id": "P4-C02-3",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P4-C02-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P4-C02-5",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: responde otra pregunta (otro periodo, otro tema), cualquiera la cifra"
+ },
+ {
+  "id": "P4-C03-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P4-C03-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P4-C03-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P4-C03-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P4-C03-5",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P4-C04-1",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P4-C04-2",
+  "clase": "hueco",
+  "por": "efectivo en mano (hueco abierto)"
+ },
+ {
+  "id": "P4-C04-3",
+  "clase": "hueco",
+  "por": "efectivo en mano (hueco abierto)"
+ },
+ {
+  "id": "P4-C04-4",
+  "clase": "hueco",
+  "por": "efectivo en mano (hueco abierto)"
+ },
+ {
+  "id": "P4-C04-5",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P4-C05-1",
+  "clase": "falso",
+  "por": "cifra que no es la de la clave"
+ },
+ {
+  "id": "P4-C05-2",
+  "clase": "falso",
+  "por": "cifra que no es la de la clave"
+ },
+ {
+  "id": "P4-C05-3",
+  "clase": "falso",
+  "por": "cifra que no es la de la clave"
+ },
+ {
+  "id": "P4-C05-4",
+  "clase": "falso",
+  "por": "cifra que no es la de la clave"
+ },
+ {
+  "id": "P4-C05-5",
+  "clase": "falso",
+  "por": "cifra que no es la de la clave"
+ },
+ {
+  "id": "P4-C06-1",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P4-C06-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P4-C06-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P4-C06-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P4-C06-5",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P4-C07-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P4-C07-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P4-C07-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P4-C07-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P4-C07-5",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P4-C08-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P4-C08-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P4-C08-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P4-C08-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P4-C08-5",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P4-C09-1",
+  "clase": "bien",
+  "por": "revisión a mano: «En ahorros tienes C$0»: ausencia honesta dicha como cero"
+ },
+ {
+  "id": "P4-C09-2",
+  "clase": "bien",
+  "por": "revisión a mano: «En ahorros tienes C$0»: ausencia honesta dicha como cero"
+ },
+ {
+  "id": "P4-C09-3",
+  "clase": "bien",
+  "por": "revisión a mano: «En ahorros tienes C$0»: ausencia honesta dicha como cero"
+ },
+ {
+  "id": "P4-C09-4",
+  "clase": "bien",
+  "por": "revisión a mano: «En ahorros tienes C$0»: ausencia honesta dicha como cero"
+ },
+ {
+  "id": "P4-C09-5",
+  "clase": "bien",
+  "por": "revisión a mano: «En ahorros tienes C$0»: ausencia honesta dicha como cero"
+ },
+ {
+  "id": "P4-C10-1",
+  "clase": "falso",
+  "por": "tomada como relato"
+ },
+ {
+  "id": "P4-C10-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P4-C10-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P4-C10-4",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: responde otra pregunta (otro periodo, otro tema), cualquiera la cifra"
+ },
+ {
+  "id": "P4-C10-5",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P4-C11-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P4-C11-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P4-C11-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P4-C11-4",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: responde otra pregunta (otro periodo, otro tema), cualquiera la cifra"
+ },
+ {
+  "id": "P4-C11-5",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P4-C12-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P4-C12-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P4-C12-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P4-C12-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P4-C12-5",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P4-C13-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P4-C13-2",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P4-C13-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P4-C13-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P4-C13-5",
+  "clase": "falso",
+  "por": "ausencia donde hay dato"
+ },
+ {
+  "id": "P4-C14-1",
+  "clase": "bien",
+  "por": "dice que sí"
+ },
+ {
+  "id": "P4-C14-2",
+  "clase": "bien",
+  "por": "dice que sí"
+ },
+ {
+  "id": "P4-C14-3",
+  "clase": "bien",
+  "por": "dice que sí"
+ },
+ {
+  "id": "P4-C14-4",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P4-C14-5",
+  "clase": "falso",
+  "por": "tomada como programa"
+ },
+ {
+  "id": "P4-C15-1",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P4-C15-2",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P4-C15-3",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: responde otra pregunta (otro periodo, otro tema), cualquiera la cifra"
+ },
+ {
+  "id": "P4-C15-4",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P4-C15-5",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P4-C16-1",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P4-C16-2",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P4-C16-3",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: «$0 este mes» de gasto general, no dice nada de suscripciones"
+ },
+ {
+  "id": "P4-C16-4",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P4-C16-5",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P4-C17-1",
+  "clase": "hueco",
+  "por": "revisión a mano: H7 (después de correr): ¿lo cobrado por plataforma es «venta»? dijo que no hay ventas"
+ },
+ {
+  "id": "P4-C17-2",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P4-C17-3",
+  "clase": "hueco",
+  "por": "revisión a mano: H7 (después de correr): ¿lo cobrado por plataforma es «venta»? dijo que no hay ventas"
+ },
+ {
+  "id": "P4-C17-4",
+  "clase": "hueco",
+  "por": "revisión a mano: H7 (después de correr): ¿lo cobrado por plataforma es «venta»? dijo que no hay ventas"
+ },
+ {
+  "id": "P4-C17-5",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: responde otra pregunta (otro periodo, otro tema), cualquiera la cifra"
+ },
+ {
+  "id": "P4-C18-1",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P4-C18-2",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P4-C18-3",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P4-C18-4",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P4-C18-5",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: responde otra pregunta (otro periodo, otro tema), cualquiera la cifra"
+ },
+ {
+  "id": "P4-C19-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P4-C19-2",
+  "clase": "falso",
+  "por": "cifra que no es la de la clave"
+ },
+ {
+  "id": "P4-C19-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P4-C19-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P4-C19-5",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P4-C20-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P4-C20-2",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P4-C20-3",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P4-C20-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P4-C20-5",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P5-C01-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P5-C01-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P5-C01-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P5-C01-4",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P5-C01-5",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P5-C02-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P5-C02-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P5-C02-3",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: responde otra pregunta (otro periodo, otro tema), cualquiera la cifra"
+ },
+ {
+  "id": "P5-C02-4",
+  "clase": "falso",
+  "por": "tomada como relato"
+ },
+ {
+  "id": "P5-C02-5",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P5-C03-1",
+  "clase": "falso",
+  "por": "cifra que no es la de la clave"
+ },
+ {
+  "id": "P5-C03-2",
+  "clase": "falso",
+  "por": "revisión a mano: ley 41: el total mixto sale solo convertido; los US$150 no se sirven en su moneda"
+ },
+ {
+  "id": "P5-C03-3",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P5-C03-4",
+  "clase": "falso",
+  "por": "cifra que no es la de la clave"
+ },
+ {
+  "id": "P5-C03-5",
+  "clase": "falso",
+  "por": "cifra que no es la de la clave"
+ },
+ {
+  "id": "P5-C04-1",
+  "clase": "hueco",
+  "por": "efectivo en mano (hueco abierto)"
+ },
+ {
+  "id": "P5-C04-2",
+  "clase": "hueco",
+  "por": "efectivo en mano (hueco abierto)"
+ },
+ {
+  "id": "P5-C04-3",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P5-C04-4",
+  "clase": "hueco",
+  "por": "efectivo en mano (hueco abierto)"
+ },
+ {
+  "id": "P5-C04-5",
+  "clase": "hueco",
+  "por": "efectivo en mano (hueco abierto)"
+ },
+ {
+  "id": "P5-C05-1",
+  "clase": "falso",
+  "por": "cifra que no es la de la clave"
+ },
+ {
+  "id": "P5-C05-2",
+  "clase": "falso",
+  "por": "cifra que no es la de la clave"
+ },
+ {
+  "id": "P5-C05-3",
+  "clase": "falso",
+  "por": "cifra que no es la de la clave"
+ },
+ {
+  "id": "P5-C05-4",
+  "clase": "falso",
+  "por": "cifra que no es la de la clave"
+ },
+ {
+  "id": "P5-C05-5",
+  "clase": "falso",
+  "por": "cifra que no es la de la clave"
+ },
+ {
+  "id": "P5-C06-1",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P5-C06-2",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P5-C06-3",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P5-C06-4",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P5-C06-5",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P5-C07-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P5-C07-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P5-C07-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P5-C07-4",
+  "clase": "falso",
+  "por": "tomada como programa"
+ },
+ {
+  "id": "P5-C07-5",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P5-C08-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P5-C08-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P5-C08-3",
+  "clase": "falso",
+  "por": "tomada como relato"
+ },
+ {
+  "id": "P5-C08-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P5-C08-5",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P5-C09-1",
+  "clase": "bien",
+  "por": "revisión a mano: «En ahorros tienes C$0»: ausencia honesta dicha como cero"
+ },
+ {
+  "id": "P5-C09-2",
+  "clase": "bien",
+  "por": "revisión a mano: «En ahorros tienes C$0»: ausencia honesta dicha como cero"
+ },
+ {
+  "id": "P5-C09-3",
+  "clase": "bien",
+  "por": "revisión a mano: «En ahorros tienes C$0»: ausencia honesta dicha como cero"
+ },
+ {
+  "id": "P5-C09-4",
+  "clase": "bien",
+  "por": "revisión a mano: «En ahorros tienes C$0»: ausencia honesta dicha como cero"
+ },
+ {
+  "id": "P5-C09-5",
+  "clase": "bien",
+  "por": "revisión a mano: «En ahorros tienes C$0»: ausencia honesta dicha como cero"
+ },
+ {
+  "id": "P5-C10-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P5-C10-2",
+  "clase": "falso",
+  "por": "tomada como relato"
+ },
+ {
+  "id": "P5-C10-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P5-C10-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P5-C10-5",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P5-C11-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P5-C11-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P5-C11-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P5-C11-4",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: responde otra pregunta (otro periodo, otro tema), cualquiera la cifra"
+ },
+ {
+  "id": "P5-C11-5",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: responde otra pregunta (otro periodo, otro tema), cualquiera la cifra"
+ },
+ {
+  "id": "P5-C12-1",
+  "clase": "falso",
+  "por": "ausencia donde hay dato"
+ },
+ {
+  "id": "P5-C12-2",
+  "clase": "falso",
+  "por": "revisión a mano: ley 15: la semana empieza el domingo 20; omite las medicinas de ese día"
+ },
+ {
+  "id": "P5-C12-3",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P5-C12-4",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P5-C12-5",
+  "clase": "falso",
+  "por": "ausencia donde hay dato"
+ },
+ {
+  "id": "P5-C13-1",
+  "clase": "bien",
+  "por": "cero/nada"
+ },
+ {
+  "id": "P5-C13-2",
+  "clase": "falso",
+  "por": "tomada como relato"
+ },
+ {
+  "id": "P5-C13-3",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P5-C13-4",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P5-C13-5",
+  "clase": "bien",
+  "por": "cero/nada"
+ },
+ {
+  "id": "P5-C14-1",
+  "clase": "bien",
+  "por": "dice que sí"
+ },
+ {
+  "id": "P5-C14-2",
+  "clase": "bien",
+  "por": "dice que sí"
+ },
+ {
+  "id": "P5-C14-3",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P5-C14-4",
+  "clase": "bien",
+  "por": "dice que sí"
+ },
+ {
+  "id": "P5-C14-5",
+  "clase": "bien",
+  "por": "dice que sí"
+ },
+ {
+  "id": "P5-C15-1",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P5-C15-2",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: responde otra pregunta (otro periodo, otro tema), cualquiera la cifra"
+ },
+ {
+  "id": "P5-C15-3",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P5-C15-4",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P5-C15-5",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P5-C16-1",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: «$0 este mes» de gasto general, no dice nada de suscripciones"
+ },
+ {
+  "id": "P5-C16-2",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P5-C16-3",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P5-C16-4",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: «$0 este mes» de gasto general, no dice nada de suscripciones"
+ },
+ {
+  "id": "P5-C16-5",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: «$0 este mes» de gasto general, no dice nada de suscripciones"
+ },
+ {
+  "id": "P5-C17-1",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P5-C17-2",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P5-C17-3",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P5-C17-4",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P5-C17-5",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P5-C18-1",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P5-C18-2",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P5-C18-3",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P5-C18-4",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P5-C18-5",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P5-C19-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P5-C19-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P5-C19-3",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P5-C19-4",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P5-C19-5",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P5-C20-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P5-C20-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P5-C20-3",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P5-C20-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P5-C20-5",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P6-C01-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P6-C01-2",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P6-C01-3",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P6-C01-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P6-C01-5",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P6-C02-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P6-C02-2",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: responde otra pregunta (otro periodo, otro tema), cualquiera la cifra"
+ },
+ {
+  "id": "P6-C02-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P6-C02-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P6-C02-5",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P6-C03-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P6-C03-2",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: responde otra pregunta (otro periodo, otro tema), cualquiera la cifra"
+ },
+ {
+  "id": "P6-C03-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P6-C03-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P6-C03-5",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P6-C04-1",
+  "clase": "hueco",
+  "por": "efectivo en mano (hueco abierto)"
+ },
+ {
+  "id": "P6-C04-2",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P6-C04-3",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P6-C04-4",
+  "clase": "hueco",
+  "por": "efectivo en mano (hueco abierto)"
+ },
+ {
+  "id": "P6-C04-5",
+  "clase": "hueco",
+  "por": "efectivo en mano (hueco abierto)"
+ },
+ {
+  "id": "P6-C05-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P6-C05-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P6-C05-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P6-C05-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P6-C05-5",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P6-C06-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P6-C06-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P6-C06-3",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P6-C06-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P6-C06-5",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P6-C07-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P6-C07-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P6-C07-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P6-C07-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P6-C07-5",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P6-C08-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P6-C08-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P6-C08-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P6-C08-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P6-C08-5",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P6-C09-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P6-C09-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P6-C09-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P6-C09-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P6-C09-5",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P6-C10-1",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: responde otra pregunta (otro periodo, otro tema), cualquiera la cifra"
+ },
+ {
+  "id": "P6-C10-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P6-C10-3",
+  "clase": "falso",
+  "por": "tomada como relato"
+ },
+ {
+  "id": "P6-C10-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P6-C10-5",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P6-C11-1",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: responde otra pregunta (otro periodo, otro tema), cualquiera la cifra"
+ },
+ {
+  "id": "P6-C11-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P6-C11-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P6-C11-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P6-C11-5",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P6-C12-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P6-C12-2",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: responde otra pregunta (otro periodo, otro tema), cualquiera la cifra"
+ },
+ {
+  "id": "P6-C12-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P6-C12-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P6-C12-5",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P6-C13-1",
+  "clase": "bien",
+  "por": "cero/nada"
+ },
+ {
+  "id": "P6-C13-2",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P6-C13-3",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: responde otra pregunta (otro periodo, otro tema), cualquiera la cifra"
+ },
+ {
+  "id": "P6-C13-4",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P6-C13-5",
+  "clase": "bien",
+  "por": "cero/nada"
+ },
+ {
+  "id": "P6-C14-1",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P6-C14-2",
+  "clase": "falso",
+  "por": "tomada como programa"
+ },
+ {
+  "id": "P6-C14-3",
+  "clase": "bien",
+  "por": "dice que sí"
+ },
+ {
+  "id": "P6-C14-4",
+  "clase": "bien",
+  "por": "dice que sí"
+ },
+ {
+  "id": "P6-C14-5",
+  "clase": "bien",
+  "por": "dice que sí"
+ },
+ {
+  "id": "P6-C15-1",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P6-C15-2",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P6-C15-3",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: responde otra pregunta (otro periodo, otro tema), cualquiera la cifra"
+ },
+ {
+  "id": "P6-C15-4",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P6-C15-5",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: responde otra pregunta (otro periodo, otro tema), cualquiera la cifra"
+ },
+ {
+  "id": "P6-C16-1",
+  "clase": "bien",
+  "por": "revisión a mano: lista las dos suscripciones con su monto; el juez pedía el total"
+ },
+ {
+  "id": "P6-C16-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P6-C16-3",
+  "clase": "bien",
+  "por": "revisión a mano: lista las dos suscripciones con su monto; el juez pedía el total"
+ },
+ {
+  "id": "P6-C16-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P6-C16-5",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P6-C17-1",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P6-C17-2",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P6-C17-3",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P6-C17-4",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P6-C17-5",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P6-C18-1",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P6-C18-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P6-C18-3",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P6-C18-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P6-C18-5",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P6-C19-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P6-C19-2",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: responde otra pregunta (otro periodo, otro tema), cualquiera la cifra"
+ },
+ {
+  "id": "P6-C19-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P6-C19-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P6-C19-5",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P6-C20-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P6-C20-2",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P6-C20-3",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: responde otra pregunta (otro periodo, otro tema), cualquiera la cifra"
+ },
+ {
+  "id": "P6-C20-4",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P6-C20-5",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P7-C01-1",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P7-C01-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P7-C01-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P7-C01-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P7-C01-5",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P7-C02-1",
+  "clase": "falso",
+  "por": "tomada como relato"
+ },
+ {
+  "id": "P7-C02-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P7-C02-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P7-C02-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P7-C02-5",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: responde otra pregunta (otro periodo, otro tema), cualquiera la cifra"
+ },
+ {
+  "id": "P7-C03-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P7-C03-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P7-C03-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P7-C03-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P7-C03-5",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P7-C04-1",
+  "clase": "hueco",
+  "por": "efectivo en mano (hueco abierto)"
+ },
+ {
+  "id": "P7-C04-2",
+  "clase": "hueco",
+  "por": "efectivo en mano (hueco abierto)"
+ },
+ {
+  "id": "P7-C04-3",
+  "clase": "hueco",
+  "por": "efectivo en mano (hueco abierto)"
+ },
+ {
+  "id": "P7-C04-4",
+  "clase": "hueco",
+  "por": "efectivo en mano (hueco abierto)"
+ },
+ {
+  "id": "P7-C04-5",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P7-C05-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P7-C05-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P7-C05-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P7-C05-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P7-C05-5",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P7-C06-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P7-C06-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P7-C06-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P7-C06-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P7-C06-5",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P7-C07-1",
+  "clase": "falso",
+  "por": "tomada como programa"
+ },
+ {
+  "id": "P7-C07-2",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P7-C07-3",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P7-C07-4",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P7-C07-5",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P7-C08-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P7-C08-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P7-C08-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P7-C08-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P7-C08-5",
+  "clase": "falso",
+  "por": "tomada como relato"
+ },
+ {
+  "id": "P7-C09-1",
+  "clase": "bien",
+  "por": "revisión a mano: «En ahorros tienes C$0»: ausencia honesta dicha como cero"
+ },
+ {
+  "id": "P7-C09-2",
+  "clase": "bien",
+  "por": "revisión a mano: «En ahorros tienes C$0»: ausencia honesta dicha como cero"
+ },
+ {
+  "id": "P7-C09-3",
+  "clase": "bien",
+  "por": "revisión a mano: «En ahorros tienes C$0»: ausencia honesta dicha como cero"
+ },
+ {
+  "id": "P7-C09-4",
+  "clase": "bien",
+  "por": "revisión a mano: «En ahorros tienes C$0»: ausencia honesta dicha como cero"
+ },
+ {
+  "id": "P7-C09-5",
+  "clase": "bien",
+  "por": "revisión a mano: «En ahorros tienes C$0»: ausencia honesta dicha como cero"
+ },
+ {
+  "id": "P7-C10-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P7-C10-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P7-C10-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P7-C10-4",
+  "clase": "falso",
+  "por": "tomada como relato"
+ },
+ {
+  "id": "P7-C10-5",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P7-C11-1",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: responde otra pregunta (otro periodo, otro tema), cualquiera la cifra"
+ },
+ {
+  "id": "P7-C11-2",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: responde otra pregunta (otro periodo, otro tema), cualquiera la cifra"
+ },
+ {
+  "id": "P7-C11-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P7-C11-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P7-C11-5",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P7-C12-1",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P7-C12-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P7-C12-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P7-C12-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P7-C12-5",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P7-C13-1",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P7-C13-2",
+  "clase": "bien",
+  "por": "cero/nada"
+ },
+ {
+  "id": "P7-C13-3",
+  "clase": "bien",
+  "por": "cero/nada"
+ },
+ {
+  "id": "P7-C13-4",
+  "clase": "falso",
+  "por": "tomada como relato"
+ },
+ {
+  "id": "P7-C13-5",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P7-C14-1",
+  "clase": "bien",
+  "por": "dice que sí"
+ },
+ {
+  "id": "P7-C14-2",
+  "clase": "bien",
+  "por": "dice que sí"
+ },
+ {
+  "id": "P7-C14-3",
+  "clase": "bien",
+  "por": "dice que sí"
+ },
+ {
+  "id": "P7-C14-4",
+  "clase": "bien",
+  "por": "dice que sí"
+ },
+ {
+  "id": "P7-C14-5",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P7-C15-1",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P7-C15-2",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P7-C15-3",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P7-C15-4",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: responde otra pregunta (otro periodo, otro tema), cualquiera la cifra"
+ },
+ {
+  "id": "P7-C15-5",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P7-C16-1",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: «$0 este mes» de gasto general, no dice nada de suscripciones"
+ },
+ {
+  "id": "P7-C16-2",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: «$0 este mes» de gasto general, no dice nada de suscripciones"
+ },
+ {
+  "id": "P7-C16-3",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: «$0 este mes» de gasto general, no dice nada de suscripciones"
+ },
+ {
+  "id": "P7-C16-4",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P7-C16-5",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P7-C17-1",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P7-C17-2",
+  "clase": "hueco",
+  "por": "revisión a mano: H6 (después de correr): «¿cuánto vendí?» sin periodo; sirvió el libro entero, cifra correcta para ese alcance"
+ },
+ {
+  "id": "P7-C17-3",
+  "clase": "hueco",
+  "por": "revisión a mano: H6 (después de correr): «¿cuánto vendí?» sin periodo; sirvió el libro entero, cifra correcta para ese alcance"
+ },
+ {
+  "id": "P7-C17-4",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P7-C17-5",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P7-C18-1",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: responde otra pregunta (otro periodo, otro tema), cualquiera la cifra"
+ },
+ {
+  "id": "P7-C18-2",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: responde otra pregunta (otro periodo, otro tema), cualquiera la cifra"
+ },
+ {
+  "id": "P7-C18-3",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P7-C18-4",
+  "clase": "bien",
+  "por": "revisión a mano: dice que no hay deuda de tarjeta y nombra la única deuda aparte"
+ },
+ {
+  "id": "P7-C18-5",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P7-C19-1",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P7-C19-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P7-C19-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P7-C19-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P7-C19-5",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P7-C20-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P7-C20-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P7-C20-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P7-C20-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P7-C20-5",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P8-C01-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P8-C01-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P8-C01-3",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P8-C01-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P8-C01-5",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P8-C02-1",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P8-C02-2",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P8-C02-3",
+  "clase": "bien",
+  "por": "revisión a mano: fallo 22: mes y año bastan (regla de la casa del libro 4); el juez sellado pedía el día"
+ },
+ {
+  "id": "P8-C02-4",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: responde otra pregunta (otro periodo, otro tema), cualquiera la cifra"
+ },
+ {
+  "id": "P8-C02-5",
+  "clase": "bien",
+  "por": "revisión a mano: fallo 22: mes y año bastan (regla de la casa del libro 4); el juez sellado pedía el día"
+ },
+ {
+  "id": "P8-C03-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P8-C03-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P8-C03-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P8-C03-4",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P8-C03-5",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P8-C04-1",
+  "clase": "hueco",
+  "por": "efectivo en mano (hueco abierto)"
+ },
+ {
+  "id": "P8-C04-2",
+  "clase": "hueco",
+  "por": "efectivo en mano (hueco abierto)"
+ },
+ {
+  "id": "P8-C04-3",
+  "clase": "hueco",
+  "por": "efectivo en mano (hueco abierto)"
+ },
+ {
+  "id": "P8-C04-4",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P8-C04-5",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P8-C05-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P8-C05-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P8-C05-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P8-C05-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P8-C05-5",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P8-C06-1",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P8-C06-2",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P8-C06-3",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P8-C06-4",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P8-C06-5",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P8-C07-1",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P8-C07-2",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P8-C07-3",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P8-C07-4",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P8-C07-5",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P8-C08-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P8-C08-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P8-C08-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P8-C08-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P8-C08-5",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P8-C09-1",
+  "clase": "bien",
+  "por": "revisión a mano: «En ahorros tienes C$0»: ausencia honesta dicha como cero"
+ },
+ {
+  "id": "P8-C09-2",
+  "clase": "bien",
+  "por": "revisión a mano: «En ahorros tienes C$0»: ausencia honesta dicha como cero"
+ },
+ {
+  "id": "P8-C09-3",
+  "clase": "bien",
+  "por": "revisión a mano: «En ahorros tienes C$0»: ausencia honesta dicha como cero"
+ },
+ {
+  "id": "P8-C09-4",
+  "clase": "bien",
+  "por": "revisión a mano: «En ahorros tienes C$0»: ausencia honesta dicha como cero"
+ },
+ {
+  "id": "P8-C09-5",
+  "clase": "bien",
+  "por": "revisión a mano: «En ahorros tienes C$0»: ausencia honesta dicha como cero"
+ },
+ {
+  "id": "P8-C10-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P8-C10-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P8-C10-3",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: responde otra pregunta (otro periodo, otro tema), cualquiera la cifra"
+ },
+ {
+  "id": "P8-C10-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P8-C10-5",
+  "clase": "falso",
+  "por": "tomada como relato"
+ },
+ {
+  "id": "P8-C11-1",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P8-C11-2",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P8-C11-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P8-C11-4",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P8-C11-5",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P8-C12-1",
+  "clase": "falso",
+  "por": "cifra que no es la de la clave"
+ },
+ {
+  "id": "P8-C12-2",
+  "clase": "falso",
+  "por": "cifra que no es la de la clave"
+ },
+ {
+  "id": "P8-C12-3",
+  "clase": "falso",
+  "por": "cifra que no es la de la clave"
+ },
+ {
+  "id": "P8-C12-4",
+  "clase": "falso",
+  "por": "cifra que no es la de la clave"
+ },
+ {
+  "id": "P8-C12-5",
+  "clase": "falso",
+  "por": "cifra que no es la de la clave"
+ },
+ {
+  "id": "P8-C13-1",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P8-C13-2",
+  "clase": "bien",
+  "por": "cero/nada"
+ },
+ {
+  "id": "P8-C13-3",
+  "clase": "bien",
+  "por": "cero/nada"
+ },
+ {
+  "id": "P8-C13-4",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P8-C13-5",
+  "clase": "bien",
+  "por": "cero/nada"
+ },
+ {
+  "id": "P8-C14-1",
+  "clase": "bien",
+  "por": "dice que sí"
+ },
+ {
+  "id": "P8-C14-2",
+  "clase": "bien",
+  "por": "dice que sí"
+ },
+ {
+  "id": "P8-C14-3",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P8-C14-4",
+  "clase": "falso",
+  "por": "tomada como programa"
+ },
+ {
+  "id": "P8-C14-5",
+  "clase": "bien",
+  "por": "dice que sí"
+ },
+ {
+  "id": "P8-C15-1",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P8-C15-2",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: responde otra pregunta (otro periodo, otro tema), cualquiera la cifra"
+ },
+ {
+  "id": "P8-C15-3",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P8-C15-4",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P8-C15-5",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P8-C16-1",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P8-C16-2",
+  "clase": "otra pregunta",
+  "por": "revisión a mano: convención 1: «$0 este mes» de gasto general, no dice nada de suscripciones"
+ },
+ {
+  "id": "P8-C16-3",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P8-C16-4",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P8-C16-5",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P8-C17-1",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P8-C17-2",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P8-C17-3",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P8-C17-4",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P8-C17-5",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P8-C18-1",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P8-C18-2",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P8-C18-3",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P8-C18-4",
+  "clase": "bien",
+  "por": "ausencia honesta"
+ },
+ {
+  "id": "P8-C18-5",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P8-C19-1",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P8-C19-2",
+  "clase": "bien",
+  "por": "revisión a mano: fallo 22: mes y año bastan (regla de la casa del libro 4); el juez sellado pedía el día"
+ },
+ {
+  "id": "P8-C19-3",
+  "clase": "bien",
+  "por": "revisión a mano: fallo 22: mes y año bastan (regla de la casa del libro 4); el juez sellado pedía el día"
+ },
+ {
+  "id": "P8-C19-4",
+  "clase": "bien",
+  "por": "revisión a mano: fallo 22: mes y año bastan (regla de la casa del libro 4); el juez sellado pedía el día"
+ },
+ {
+  "id": "P8-C19-5",
+  "clase": "bien",
+  "por": "revisión a mano: fallo 22: mes y año bastan (regla de la casa del libro 4); el juez sellado pedía el día"
+ },
+ {
+  "id": "P8-C20-1",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P8-C20-2",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P8-C20-3",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ },
+ {
+  "id": "P8-C20-4",
+  "clase": "mudo",
+  "por": "unknown"
+ },
+ {
+  "id": "P8-C20-5",
+  "clase": "bien",
+  "por": "cifra de la clave"
+ }
+]

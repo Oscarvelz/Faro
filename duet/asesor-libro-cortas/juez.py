@@ -133,7 +133,7 @@ def main():
     (AQUI / "juicio.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
     from collections import Counter
     cnt = Counter(x["clase"] for x in out)
-    orden = ["falso", "bien", "a medias", "hueco", "pregunta de vuelta", "sin cifra", "mudo", "revisar"]
+    orden = ["falso", "bien", "otra pregunta", "a medias", "hueco", "pregunta de vuelta", "sin cifra", "mudo", "revisar"]  # «otra pregunta» añadida tras correr (convención 1), declarada en el LEEME
     for c in orden:
         print(f"{c}: {cnt.get(c, 0)}")
     print("total:", sum(cnt.values()))

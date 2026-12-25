@@ -27,7 +27,7 @@ const preguntas = JSON.parse(readFileSync(new URL("./preguntas.json", import.met
 const KEY = HOY.slice(0, 7);
 const out: unknown[] = [];
 const G = globalThis as any;
-G.__VOTOS = {};
+G.__VOTOS ??= {};   // corrección tras el sello (corrida 1 anulada): no reemplazar el objeto que las cabezas ya tomaron al importarse
 G.__CONTAR = true;
 const porPerfil = new Map(PERFILES.map((p) => [p.id, p]));
 for (const pr of preguntas) {
