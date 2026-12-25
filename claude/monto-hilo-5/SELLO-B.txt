@@ -1,0 +1,7 @@
+# Sello B · 2026-12-25T20:00:58Z · pieza, charla, material, corredor y pronóstico, antes de correr
+ef8f28913155b4c1cce788c49304dbb6b0c20254cf7fe1f0345374ca52c96e9b  pieza.ts
+79e0df2a4ed9bf6037e9d46147c3efb3be43d0270f88d42b6f4991246bdd1129  charla.ts
+9a47cb0be5c229155de0c286bee67005249b3ccfc75d8ff847925a716e6fc56a  material.ts
+82376e936b32daa1838b93fbe0ad9ae115f210cbe1cbcac576fd5eff098484c5  corre.ts
+7609f5c7999704fd5591269c8e65e94394ee55155f908ef568255c961de8f6d7  monto-hilo-5.test.ts
+42c658d86cbc6e00eccc6a9540815eefb386f12f29b71e2c9ae43097780c8d1a  PRONOSTICO.md
