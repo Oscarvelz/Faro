@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1053",
+    date: "2026-12-24",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "La cabecera del Asesor dice su nombre entero",
+      en: "The Advisor's header says its full name",
+    },
+    points: {
+      es: [
+        "Arriba, el Asesor se presenta entero: «Asesor de Faro». Y su título y su ayudita quedan centrados en la misma línea que el compás, medidos al centro de su tinta.",
+      ],
+      en: [
+        "At the top, the Advisor introduces itself in full: “Faro Advisor”. And its title and its little help now sit centered on the same line as the compass, measured to the center of their ink.",
+      ],
+    },
+  },
+  {
     version: "1.3.1052",
     date: "2026-12-24",
     level: "menor",

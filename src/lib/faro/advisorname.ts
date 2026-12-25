@@ -86,9 +86,13 @@ export function renameAskBack(lang: "es" | "en"): string {
 
 /** El título del panel de Preguntar: su nombre, solo (Oscar,
  * 2026-12-21: «solo escribe asesor en la cabecera, para que no se
- * divida en dos líneas»). Con nombre propio, el nombre solo. */
+ * divida en dos líneas»). Con nombre propio, el nombre solo.
+ * Enmienda de Oscar, 2026-12-24: sin nombre propio, la cabecera
+ * dice «Asesor de Faro» — el compás ya es universal y el nombre
+ * lleva la casa; medido en el banco: una sola línea al ancho del
+ * teléfono, con las tres puertas de la cabecera en su sitio. */
 export function askTitle(lang: "es" | "en", name: string | null): string {
-  if (!name) return lang === "en" ? "Advisor" : "Asesor";
+  if (!name) return lang === "en" ? "Faro Advisor" : "Asesor de Faro";
   return name;
 }
 

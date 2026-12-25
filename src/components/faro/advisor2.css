@@ -548,8 +548,20 @@ button.a2-sum-row:active, button.a2-sum-row.is-open { background: rgba(255,255,2
 /* La ayuda de la cabecera, a la distancia de la casa (Oscar,
    2026-12-21): 5px de la caja del título a la caja de la ayuda,
    como las demás cabeceras — el gap de la fila (9) más el margen
-   global de la ayuda (5) la dejaban a 14. */
-.ask-head .hint:not(.is-field):not(.is-corner):not(.is-lens) { margin-left: -4px; }
+   global de la ayuda (5) la dejaban a 14. Y centrada con el
+   nombre (Oscar, 2026-12-24: «Centra la ayudita»): la medida
+   buena es el centroide de la tinta, no el centro de su caja —
+   la ayuda quedaba 0.7px sobre la línea del compás y su toque
+   la baja a esa línea (la regla del título, su pareja, va tras
+   esta). */
+.ask-head .hint:not(.is-field):not(.is-corner):not(.is-lens) { margin-left: -4px; transform: translateY(-0.3px); }
+/* El título, centrado con la fila por su centro de masa (Oscar,
+   2026-12-24: «sube un poquito Asesor de Faro… de modo que todos
+   se centran en la línea roja»): medido por centroide de tinta en
+   la foto del banco, el título caía 1.3px bajo la línea del compás
+   y la ayuda quedaba 0.7px sobre ella; con estos dos toques los
+   tres centros caen en la misma línea (delta ≤ 0.3px). */
+.ask-head strong { transform: translateY(-1.3px); }
 /* El icono del resumen, encendido mientras la pieza está presente
    (Oscar, 2026-12-21): la misma ropa que su hover, sostenida. */
 .ask-gear.is-on { color: var(--ink); border-color: color-mix(in oklab, var(--accent) 45%, var(--line)); }
