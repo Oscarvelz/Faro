@@ -1,0 +1,272 @@
+{
+ "territorio": {
+  "filas": 225,
+  "manos": {
+   "bien": 45,
+   "falso": 0,
+   "otra pregunta": 32,
+   "mudo": 148,
+   "neto": 13
+  },
+  "manos2": {
+   "bien": 45,
+   "falso": 0,
+   "otra pregunta": 0,
+   "mudo": 180,
+   "neto": 45
+  },
+  "juntas": {
+   "bien": 54,
+   "falso": 0,
+   "otra pregunta": 0,
+   "mudo": 171,
+   "neto": 54
+  },
+  "tajada": {
+   "bien": 45,
+   "falso": 0,
+   "otra pregunta": 19,
+   "mudo": 161,
+   "neto": 26
+  },
+  "grande": {
+   "bien": 0,
+   "falso": 0,
+   "otra pregunta": 14,
+   "mudo": 211,
+   "neto": -14
+  },
+  "fija": {
+   "bien": 0,
+   "falso": 0,
+   "otra pregunta": 225,
+   "mudo": 0,
+   "neto": -225
+  }
+ },
+ "dentro": {
+  "filas": 101,
+  "manos": {
+   "bien": 45,
+   "falso": 0,
+   "otra pregunta": 0,
+   "mudo": 56,
+   "neto": 45
+  },
+  "manos2": {
+   "bien": 45,
+   "falso": 0,
+   "otra pregunta": 0,
+   "mudo": 56,
+   "neto": 45
+  },
+  "juntas": {
+   "bien": 54,
+   "falso": 0,
+   "otra pregunta": 0,
+   "mudo": 47,
+   "neto": 54
+  },
+  "tajada": {
+   "bien": 45,
+   "falso": 0,
+   "otra pregunta": 0,
+   "mudo": 56,
+   "neto": 45
+  },
+  "grande": {
+   "bien": 0,
+   "falso": 0,
+   "otra pregunta": 0,
+   "mudo": 101,
+   "neto": 0
+  },
+  "fija": {
+   "bien": 0,
+   "falso": 0,
+   "otra pregunta": 101,
+   "mudo": 0,
+   "neto": -101
+  }
+ },
+ "fuera": {
+  "filas": 124,
+  "manos": {
+   "bien": 0,
+   "falso": 0,
+   "otra pregunta": 32,
+   "mudo": 92,
+   "neto": -32
+  },
+  "manos2": {
+   "bien": 0,
+   "falso": 0,
+   "otra pregunta": 0,
+   "mudo": 124,
+   "neto": 0
+  },
+  "juntas": {
+   "bien": 0,
+   "falso": 0,
+   "otra pregunta": 0,
+   "mudo": 124,
+   "neto": 0
+  },
+  "tajada": {
+   "bien": 0,
+   "falso": 0,
+   "otra pregunta": 19,
+   "mudo": 105,
+   "neto": -19
+  },
+  "grande": {
+   "bien": 0,
+   "falso": 0,
+   "otra pregunta": 14,
+   "mudo": 110,
+   "neto": -14
+  },
+  "fija": {
+   "bien": 0,
+   "falso": 0,
+   "otra pregunta": 124,
+   "mudo": 0,
+   "neto": -124
+  }
+ },
+ "dentro, español": {
+  "filas": 47,
+  "manos": {
+   "bien": 15,
+   "falso": 0,
+   "otra pregunta": 0,
+   "mudo": 32,
+   "neto": 15
+  },
+  "manos2": {
+   "bien": 12,
+   "falso": 0,
+   "otra pregunta": 0,
+   "mudo": 35,
+   "neto": 12
+  },
+  "juntas": {
+   "bien": 15,
+   "falso": 0,
+   "otra pregunta": 0,
+   "mudo": 32,
+   "neto": 15
+  },
+  "tajada": {
+   "bien": 18,
+   "falso": 0,
+   "otra pregunta": 0,
+   "mudo": 29,
+   "neto": 18
+  },
+  "grande": {
+   "bien": 0,
+   "falso": 0,
+   "otra pregunta": 0,
+   "mudo": 47,
+   "neto": 0
+  },
+  "fija": {
+   "bien": 0,
+   "falso": 0,
+   "otra pregunta": 47,
+   "mudo": 0,
+   "neto": -47
+  }
+ },
+ "dentro, inglés": {
+  "filas": 54,
+  "manos": {
+   "bien": 30,
+   "falso": 0,
+   "otra pregunta": 0,
+   "mudo": 24,
+   "neto": 30
+  },
+  "manos2": {
+   "bien": 33,
+   "falso": 0,
+   "otra pregunta": 0,
+   "mudo": 21,
+   "neto": 33
+  },
+  "juntas": {
+   "bien": 39,
+   "falso": 0,
+   "otra pregunta": 0,
+   "mudo": 15,
+   "neto": 39
+  },
+  "tajada": {
+   "bien": 27,
+   "falso": 0,
+   "otra pregunta": 0,
+   "mudo": 27,
+   "neto": 27
+  },
+  "grande": {
+   "bien": 0,
+   "falso": 0,
+   "otra pregunta": 0,
+   "mudo": 54,
+   "neto": 0
+  },
+  "fija": {
+   "bien": 0,
+   "falso": 0,
+   "otra pregunta": 54,
+   "mudo": 0,
+   "neto": -54
+  }
+ },
+ "dentro, con día": {
+  "filas": 23,
+  "manos": {
+   "bien": 9,
+   "falso": 0,
+   "otra pregunta": 0,
+   "mudo": 14,
+   "neto": 9
+  },
+  "manos2": {
+   "bien": 9,
+   "falso": 0,
+   "otra pregunta": 0,
+   "mudo": 14,
+   "neto": 9
+  },
+  "juntas": {
+   "bien": 15,
+   "falso": 0,
+   "otra pregunta": 0,
+   "mudo": 8,
+   "neto": 15
+  },
+  "tajada": {
+   "bien": 15,
+   "falso": 0,
+   "otra pregunta": 0,
+   "mudo": 8,
+   "neto": 15
+  },
+  "grande": {
+   "bien": 0,
+   "falso": 0,
+   "otra pregunta": 0,
+   "mudo": 23,
+   "neto": 0
+  },
+  "fija": {
+   "bien": 0,
+   "falso": 0,
+   "otra pregunta": 23,
+   "mudo": 0,
+   "neto": -23
+  }
+ }
+}

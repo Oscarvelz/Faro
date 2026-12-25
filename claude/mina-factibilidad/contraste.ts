@@ -1,7 +1,7 @@
-/* EL CONTRASTE, que no decide y NO es ciego · manos y tajada de factibilidad en los turnos que el motor calló en el libro nuevo y en el ×12. Mismo recorrido que ../mina-oido/contraste.ts; juzga ../tajadas-oido/contraste.py.
+/* EL CONTRASTE, que no decide y NO es ciego · manos (versión 1) y juntas (la propuesta) en los turnos que el motor calló en el libro nuevo y en el ×12. Mismo recorrido que ../mina-oido/contraste.ts; juzga ../tajadas-oido/contraste.py.
  * QUE_C=libro|x12 X12=<carpeta del ×12> CALLADOS=lista.json SALIDA=x.jsonl PARTE PARTES contraste.ts */
 import { readFileSync, writeFileSync } from "node:fs";
-import { manos } from "./manos.ts"; import { tajada } from "./tajada.ts";
+import { manos } from "./manos.ts"; import { juntas } from "./manos2.ts";
 const { QUE_C: QUE, SALIDA, X12, PARTE = "0", PARTES = "1" } = process.env as any, x12 = QUE === "x12", dir = x12 ? new URL(`file://${X12}/`) : new URL("../asesor-libro-nuevo/", import.meta.url);
 const { Caja, plano } = await import(new URL("correr.ts", dir).href);
 const leer = (f: string) => readFileSync(new URL(f, dir), "utf8").trim().split("\n").map((l) => JSON.parse(l));
@@ -24,7 +24,7 @@ for (const t of T) {
   if (gs.get(grupo(t))! % +PARTES !== +PARTE) continue;
   let c = t.cadena ? cajas.get(grupo(t)) : null; if (!c) { c = nueva(t); if (t.cadena) cajas.set(grupo(t), c); }
   const r = di(c, t.q); if (!(r.kind === "unknown" && (r.via === "cascada" || r.via === "seguimiento"))) continue; callados++; const l = idioma(t) as any;
-  const hoy = x12 ? HOYX : t.hoy, piezas: [string, { pregunta: string | null }][] = [["manos", manos(t.q, l, hoy)], ["tajada", tajada(t.q, l, hoy)]];
+  const hoy = x12 ? HOYX : t.hoy, piezas: [string, { pregunta: string | null }][] = [["manos", manos(t.q, l, hoy)], ["juntas", juntas(t.q, l, hoy)]];
   for (const [x, a] of piezas) if (a.pregunta) out.push(JSON.stringify({ id: t.id, s: "tajada", t: x, q: t.q, pregunta: a.pregunta, r: di(copia(c), a.pregunta) }));
 }
 writeFileSync(SALIDA, out.map((x) => x + "\n").join("")); console.log(QUE, PARTE, "callados", callados, "respuestas", out.length);
