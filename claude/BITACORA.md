@@ -14,7 +14,7 @@ Cerrada la fila entera con vetos de frontera (`fila/`). Cerradas `ley-uno-2/`, `
 6. ~~La alumna destilada de la mina, reproducible~~: hecho en `alumna/`, sin el modelo privado.
 7. ~~Las 42 familias de «nada», una pasada de confirmación~~: hecho en `nada/`. 30 confirmadas; 12 pasan a candidatas y necesitan examen.
 8. Pasada de español: bocas corta, calle y dictado. **Hecho** (`espanol/`); la pieza `bocas` no pasó y `bocas2`, en `espanol-2/`, tampoco, por un falso.
-Y de fondo, recontrastar todo contra la última versión viva. Los defectos del motor van como especímenes a carpeta propia.
+Y de fondo, recontrastar todo contra la última versión viva: ~~1.3.1070~~, en `conjunto2/`. Los defectos del motor van como especímenes a carpeta propia.
 
 ## Cerrado
 | Veta | Carpeta | Cuenta | Estado |
@@ -52,8 +52,9 @@ Y de fondo, recontrastar todo contra la última versión viva. Los defectos del 
 | Español, segunda pasada | `espanol-2/` | examen nuevo, 276 filas: motor 58, la fila 146, con `bocas2` 222; se mete en 0 de 120 nuevas y 10 de 1,157 viejas; añade 1 falso | **no pasa mi puerta** (pedía 0 falsos); faltan dos arreglos con su examen |
 | Las 12 candidatas de `nada` | `candidatas/` | detrás de la fila: 28 → 93 de 96 (es) y 19 → 91 de 96 (en); con la grande, 34 y 30; 0 falsos; 0 de 96 de fuera y 33 de 2,343 viejas. Casi pleno de una sola mano: sospechoso | **retirada** por su segundo examen, en `candidatas-2/`; 1 pregunta aparcada |
 | Las 12 candidatas, segundo examen | `candidatas-2/` | 240 frases nuevas: la fila 28 y 21 de 120, con la pieza 37 y 29, con la grande 37 y 40. El primer examen decía 93 y 91 de 96 | **ninguna familia pasa**; los tres vetos quitan las 3 metidas |
+| Recontraste contra la 1.3.1070 | `conjunto2/` | 11,528 filas de 39 exámenes: 0 veredictos distintos, 34 textos distintos. El oído grande ya no está en la app desde la 1.3.1063 | hecho; se repite con cada versión; 2 preguntas aparcadas; corrige la ley 8 en `candidatas/` |
 
-**Especímenes del motor:** diez defectos con su cuenta en `especimenes-motor/`, uno de ellos dudoso.
+**Especímenes del motor:** dieciséis más en `especimenes-2/`, contra la 1.3.1070; el peor, la meta de ahorro tomada por cuota. diez defectos con su cuenta en `especimenes-motor/`, uno de ellos dudoso.
 
 **Corrección a `ley-uno`:** 36 de sus aciertos arrancaban diciendo lo contrario («No, no puedes» a «¿quedo en rojo?»). Su cuenta justa es 54 de 72 por idioma, no 72.
 
@@ -71,4 +72,4 @@ Y de fondo, recontrastar todo contra la última versión viva. Los defectos del 
 **Conjunto:** 17 piezas delante en un orden propuesto, 0 de 2,071 preguntas cambiadas al llegar a su dueña; 14 cruces malos y un agujero de remesas detrás del motor, declarados en `conjunto/LEEME.md`; 3 preguntas aparcadas.
 
 ## La fila
-Remesas, factibilidad y las 18 familias de solo manos están minadas. Las 12 que entraron desde `nada/` tienen examen y manos en `candidatas/`. Sigue `conjunto2/`: la fila completa sobre todos los exámenes.
+Remesas, factibilidad y las 18 familias de solo manos están minadas. Las 12 que entraron desde `nada/` tienen examen y manos en `candidatas/`. El segundo examen (`candidatas-2/`) las retiró. Hecho `conjunto2/`. Sigue una mano para la meta de ahorro y el veto delante de `historia`.

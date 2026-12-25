@@ -1,0 +1,2 @@
+import { test } from "node:test"; import assert from "node:assert/strict"; import { execFileSync } from "node:child_process";
+test("las cuentas de la versión de este árbol se repiten", () => assert.match(execFileSync(process.execPath, ["--import", "../asesor-libro-nuevo/hook.mjs", "--experimental-strip-types", "--no-warnings", "especimenes.ts"], { cwd: new URL(".", import.meta.url), env: { ...process.env, REPITE: "1", NODE_TEST_CONTEXT: "" }, encoding: "utf8" }), /igual a lo guardado/));

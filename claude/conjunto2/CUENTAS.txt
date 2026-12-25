@@ -1,0 +1,124 @@
+agenda en                  motor 10b 1f 14o · pieza 45b 1f 7o · fila 43b 0f 10o · completa 43b 0f 10o
+agenda es                  motor 14b 1f 20o · pieza 55b 1f 6o · fila 46b 4f 12o · completa 47b 4f 12o
+ahorros en                 motor 22b 0f 18o · pieza 44b 0f 0o · fila 44b 0f 0o · completa 44b 0f 0o
+ahorros es                 motor 20b 0f 22o · pieza 44b 0f 0o · fila 44b 0f 0o · completa 44b 0f 0o
+calendario en              motor 13b 4f 8o · pieza 57b 2f 2o · fila 57b 2f 2o · completa 57b 2f 2o
+calendario es              motor 8b 6f 15o · pieza 61b 2f 0o · fila 58b 2f 3o · completa 60b 2f 1o
+candidatas en              motor 20b 5f 18o · pieza 94b 0f 0o · fila 19b 4f 21o · completa 91b 0f 3o
+candidatas es              motor 28b 7f 22o · pieza 96b 0f 0o · fila 28b 7f 22o · completa 92b 0f 4o
+cargo en                   motor 22b 3f 5o · pieza 45b 1f 0o · fila 45b 1f 0o · completa 45b 1f 0o
+cargo es                   motor 17b 1f 6o · pieza 46b 0f 0o · fila 46b 0f 0o · completa 46b 0f 0o
+contrafactual en           motor 18b 0f 36o · pieza 52b 0f 4o · fila 52b 0f 4o · completa 52b 0f 4o
+contrafactual es           motor 18b 0f 30o · pieza 56b 0f 0o · fila 56b 0f 0o · completa 56b 0f 0o
+cruces en                  motor 7b 27f 15o · pieza 106b 0f 0o · fila 106b 0f 0o · completa 106b 0f 0o
+cruces es                  motor 7b 28f 27o · pieza 100b 0f 0o · fila 100b 0f 0o · completa 100b 0f 0o
+espanol es                 motor 144b 34f 164o · pieza 430b 13f 55o · fila 273b 26f 121o · completa 444b 12f 56o
+espanol-2 es               motor 58b 18f 75o · pieza 190b 6f 28o · fila 146b 10f 46o · completa 223b 3f 17o
+estacionalidad en          motor 18b 0f 24o · pieza 62b 0f 2o · fila 66b 0f 4o · completa 66b 0f 4o
+estacionalidad es          motor 20b 0f 30o · pieza 64b 0f 4o · fila 68b 0f 4o · completa 69b 1f 2o
+extremos en                motor 8b 1f 36o · pieza 45b 0f 16o · fila 45b 0f 16o · completa 45b 0f 16o
+extremos es                motor 11b 1f 40o · pieza 44b 0f 21o · fila 44b 0f 21o · completa 44b 0f 21o
+fallo-programado en        motor 18b 18f 0o · pieza 144b 0f 0o · fila 144b 0f 0o · completa 144b 0f 0o
+fallo-programado es        motor 32b 64f 0o · pieza 128b 0f 0o · fila 128b 0f 0o · completa 128b 0f 0o
+faro-mismo en              motor 10b 2f 3o · pieza 24b 0f 0o · fila 24b 0f 0o · completa 24b 0f 0o
+faro-mismo es              motor 9b 0f 6o · pieza 24b 0f 0o · fila 24b 0f 0o · completa 24b 0f 0o
+fila en                    motor 22b 0f 34o · pieza 24b 0f 32o · fila 76b 0f 8o · completa 76b 0f 8o
+fila es                    motor 24b 5f 28o · pieza 24b 5f 28o · fila 67b 2f 8o · completa 67b 2f 8o
+frecuencia en              motor 25b 2f 12o · pieza 60b 0f 0o · fila 63b 3f 0o · completa 63b 3f 0o
+frecuencia es              motor 30b 0f 16o · pieza 60b 0f 0o · fila 63b 5f 0o · completa 63b 5f 0o
+hipotetico en              motor 2b 16f 14o · pieza 34b 2f 0o · fila 34b 2f 0o · completa 34b 2f 0o
+hipotetico es              motor 4b 14f 12o · pieza 36b 0f 0o · fila 36b 0f 0o · completa 36b 0f 0o
+historia-2 en              motor 39b 1f 17o · pieza 63b 0f 9o · fila 63b 0f 9o · completa 63b 0f 9o
+historia-2 es              motor 45b 1f 21o · pieza 72b 0f 5o · fila 70b 0f 7o · completa 70b 0f 7o
+ley-uno en                 motor 11b 11f 30o · pieza 69b 1f 1o · fila 60b 2f 7o · completa 60b 2f 7o
+ley-uno es                 motor 11b 11f 22o · pieza 72b 0f 0o · fila 62b 0f 9o · completa 62b 0f 9o
+ley-uno-2 en               motor 5b 8f 24o · pieza 47b 0f 6o · fila 58b 0f 0o · completa 58b 0f 0o
+ley-uno-2 es               motor 7b 4f 17o · pieza 49b 0f 2o · fila 58b 0f 0o · completa 58b 0f 0o
+mina-factibilidad en       motor 0b 0f 0o · pieza 82b 0f 12o · fila 82b 0f 12o · completa 82b 0f 12o
+mina-factibilidad es       motor 0b 0f 0o · pieza 63b 0f 18o · fila 63b 0f 18o · completa 63b 0f 18o
+mina-factibilidad/segunda en motor 0b 0f 0o · pieza 30b 0f 9o · fila 33b 0f 9o · completa 33b 0f 9o
+mina-factibilidad/segunda es motor 0b 0f 0o · pieza 9b 0f 6o · fila 10b 0f 6o · completa 12b 0f 6o
+mina-oido en               motor 0b 0f 0o · pieza 0b 0f 0o · fila 98b 0f 0o · completa 98b 0f 0o
+mina-oido es               motor 0b 0f 0o · pieza 0b 0f 0o · fila 154b 0f 0o · completa 154b 0f 0o
+mina-oido/segunda en       motor 0b 0f 0o · pieza 0b 0f 0o · fila 48b 0f 0o · completa 48b 0f 0o
+mina-oido/segunda es       motor 0b 0f 0o · pieza 0b 0f 0o · fila 63b 0f 3o · completa 63b 0f 3o
+mina-oido/tercera en       motor 0b 0f 0o · pieza 0b 0f 0o · fila 11b 0f 0o · completa 11b 0f 0o
+mina-oido/tercera es       motor 0b 0f 0o · pieza 0b 0f 0o · fila 3b 0f 0o · completa 3b 0f 0o
+mina-remesas en            motor 0b 0f 0o · pieza 68b 0f 0o · fila 69b 0f 0o · completa 69b 0f 0o
+mina-remesas es            motor 0b 0f 0o · pieza 65b 0f 0o · fila 65b 0f 0o · completa 65b 0f 0o
+mina-remesas/segunda en    motor 0b 0f 0o · pieza 70b 0f 0o · fila 70b 0f 0o · completa 70b 0f 0o
+mina-remesas/segunda es    motor 0b 0f 0o · pieza 53b 0f 0o · fila 47b 0f 0o · completa 47b 0f 0o
+mina-remesas/tercera en    motor 0b 0f 0o · pieza 35b 0f 0o · fila 35b 0f 0o · completa 35b 0f 0o
+mina-remesas/tercera es    motor 0b 0f 0o · pieza 44b 0f 0o · fila 44b 0f 1o · completa 46b 0f 1o
+nada en                    motor 60b 2f 23o · pieza 89b 1f 19o · fila 61b 2f 25o · completa 89b 1f 21o
+nada es                    motor 72b 5f 31o · pieza 99b 5f 25o · fila 71b 5f 33o · completa 96b 6f 28o
+no-pago en                 motor 0b 0f 8o · pieza 36b 0f 0o · fila 36b 0f 0o · completa 36b 0f 0o
+no-pago es                 motor 0b 1f 9o · pieza 36b 0f 0o · fila 36b 0f 0o · completa 36b 0f 0o
+preguntas en               motor 3b 20f 32o · pieza 87b 0f 0o · fila 87b 0f 0o · completa 87b 0f 0o
+preguntas es               motor 3b 39f 30o · pieza 87b 0f 0o · fila 87b 0f 0o · completa 87b 0f 0o
+promedio en                motor 19b 0f 39o · pieza 73b 0f 6o · fila 67b 0f 12o · completa 67b 0f 12o
+promedio es                motor 28b 0f 38o · pieza 72b 0f 7o · fila 66b 0f 13o · completa 66b 0f 13o
+ranking en                 motor 29b 0f 9o · pieza 62b 0f 0o · fila 63b 0f 0o · completa 63b 0f 0o
+ranking es                 motor 12b 0f 33o · pieza 56b 0f 6o · fila 59b 0f 6o · completa 59b 0f 6o
+reparto en                 motor 7b 2f 5o · pieza 34b 0f 0o · fila 34b 0f 0o · completa 34b 0f 0o
+reparto es                 motor 6b 4f 7o · pieza 40b 1f 0o · fila 40b 1f 0o · completa 40b 1f 0o
+rojo en                    motor 0b 6f 18o · pieza 0b 0f 30o · fila 36b 0f 0o · completa 36b 0f 0o
+rojo es                    motor 3b 7f 11o · pieza 3b 1f 23o · fila 36b 0f 0o · completa 36b 0f 0o
+segundos en                motor 109b 54f 130o · pieza 267b 20f 65o · fila 269b 20f 62o · completa 269b 20f 62o
+segundos es                motor 99b 45f 160o · pieza 306b 12f 54o · fila 309b 12f 51o · completa 326b 9f 47o
+seguro en                  motor 10b 0f 14o · pieza 42b 0f 0o · fila 42b 0f 0o · completa 42b 0f 0o
+seguro es                  motor 10b 0f 6o · pieza 42b 0f 2o · fila 42b 0f 2o · completa 42b 0f 2o
+simulador en               motor 12b 7f 9o · pieza 38b 1f 1o · fila 38b 1f 1o · completa 38b 1f 1o
+simulador es               motor 4b 8f 20o · pieza 40b 0f 0o · fila 40b 0f 0o · completa 40b 0f 0o
+tajadas-oido en            motor 0b 0f 0o · pieza 0b 0f 0o · fila 23b 0f 2o · completa 23b 0f 2o
+tajadas-oido es            motor 0b 0f 0o · pieza 0b 0f 0o · fila 133b 0f 0o · completa 153b 0f 0o
+veto-remesas en            motor 16b 1f 14o · pieza 50b 0f 2o · fila 51b 0f 1o · completa 51b 0f 1o
+veto-remesas es            motor 19b 0f 14o · pieza 44b 0f 6o · fila 44b 0f 4o · completa 44b 0f 4o
+1.3.1060 dentro en   motor     {"mudo":1824,"otra pregunta":609,"bien":535,"falso":191}
+1.3.1060 dentro en   pieza     {"mudo":829,"bien":2078,"otra pregunta":223,"falso":29}
+1.3.1060 dentro en   fila      {"mudo":665,"bien":2252,"otra pregunta":205,"falso":37}
+1.3.1060 dentro en   completa  {"mudo":592,"bien":2352,"otra pregunta":183,"falso":32}
+1.3.1060 dentro es   motor     {"mudo":2324,"otra pregunta":932,"bien":763,"falso":304}
+1.3.1060 dentro es   pieza     {"mudo":1271,"bien":2710,"otra pregunta":296,"falso":46}
+1.3.1060 dentro es   fila      {"mudo":1030,"bien":2829,"otra pregunta":390,"falso":74}
+1.3.1060 dentro es   completa  {"mudo":802,"bien":3211,"otra pregunta":265,"falso":45}
+1.3.1060 fuera en    motor     {"deja pasar":1903}
+1.3.1060 fuera en    pieza     {"deja pasar":1873,"se mete":30}
+1.3.1060 fuera en    fila      {"deja pasar":1706,"se mete":197}
+1.3.1060 fuera en    completa  {"deja pasar":1687,"se mete":216}
+1.3.1060 fuera es    motor     {"deja pasar":2143}
+1.3.1060 fuera es    pieza     {"deja pasar":2112,"se mete":31}
+1.3.1060 fuera es    fila      {"deja pasar":1933,"se mete":210}
+1.3.1060 fuera es    completa  {"deja pasar":1887,"se mete":256}
+1.3.1070 dentro en   motor     {"mudo":1824,"otra pregunta":609,"bien":535,"falso":191}
+1.3.1070 dentro en   pieza     {"mudo":829,"bien":2078,"otra pregunta":223,"falso":29}
+1.3.1070 dentro en   fila      {"mudo":665,"bien":2252,"otra pregunta":205,"falso":37}
+1.3.1070 dentro en   completa  {"mudo":592,"bien":2352,"otra pregunta":183,"falso":32}
+1.3.1070 dentro es   motor     {"mudo":2324,"otra pregunta":932,"bien":763,"falso":304}
+1.3.1070 dentro es   pieza     {"mudo":1271,"bien":2710,"otra pregunta":296,"falso":46}
+1.3.1070 dentro es   fila      {"mudo":1030,"bien":2829,"otra pregunta":390,"falso":74}
+1.3.1070 dentro es   completa  {"mudo":802,"bien":3211,"otra pregunta":265,"falso":45}
+1.3.1070 fuera en    motor     {"deja pasar":1903}
+1.3.1070 fuera en    pieza     {"deja pasar":1873,"se mete":30}
+1.3.1070 fuera en    fila      {"deja pasar":1706,"se mete":197}
+1.3.1070 fuera en    completa  {"deja pasar":1687,"se mete":216}
+1.3.1070 fuera es    motor     {"deja pasar":2143}
+1.3.1070 fuera es    pieza     {"deja pasar":2112,"se mete":31}
+1.3.1070 fuera es    fila      {"deja pasar":1933,"se mete":210}
+1.3.1070 fuera es    completa  {"deja pasar":1887,"se mete":256}
+{"1.3.1060 estropea":{"pieza":{"en":2,"es":1},"fila":{"en":5,"es":9},"completa":{"en":6,"es":11}},"1.3.1070 estropea":{"pieza":{"en":2,"es":1},"fila":{"en":5,"es":9},"completa":{"en":6,"es":11}}}
+
+tomas distintas entre versiones: 0 · respuestas del motor distintas: 34
+   ahorros en                 {"motor":{"fuera, otro texto":2},"pieza":{"fuera, otro texto":2},"fila":{"fuera, otro texto":2},"completa":{"fuera, otro texto":2}}
+   ahorros es                 {"motor":{"otro texto, igual veredicto":2,"fuera, otro texto":1},"pieza":{"fuera, otro texto":1},"fila":{"fuera, otro texto":1},"completa":{"fuera, otro texto":1}}
+   candidatas en              {"motor":{"fuera, otro texto":3,"otro texto, igual veredicto":3},"pieza":{"fuera, otro texto":3},"fila":{"fuera, otro texto":3,"otro texto, igual veredicto":3},"completa":{"fuera, otro texto":3}}
+   candidatas es              {"motor":{"fuera, otro texto":2,"otro texto, igual veredicto":1},"pieza":{"fuera, otro texto":2},"fila":{"fuera, otro texto":2,"otro texto, igual veredicto":1},"completa":{"fuera, otro texto":2}}
+   espanol es                 {"motor":{"otro texto, igual veredicto":1},"pieza":{"otro texto, igual veredicto":1},"fila":{"otro texto, igual veredicto":1},"completa":{"otro texto, igual veredicto":1}}
+   nada en                    {"motor":{"otro texto, igual veredicto":3},"pieza":{"otro texto, igual veredicto":2},"fila":{"otro texto, igual veredicto":3},"completa":{"otro texto, igual veredicto":2}}
+   nada es                    {"motor":{"otro texto, igual veredicto":5},"pieza":{"otro texto, igual veredicto":4},"fila":{"otro texto, igual veredicto":5},"completa":{"otro texto, igual veredicto":5}}
+   promedio es                {"motor":{"fuera, otro texto":2},"pieza":{"fuera, otro texto":2},"fila":{"fuera, otro texto":2},"completa":{"fuera, otro texto":2}}
+   segundos en                {"motor":{"otro texto, igual veredicto":4},"pieza":{"otro texto, igual veredicto":2},"fila":{"otro texto, igual veredicto":2},"completa":{"otro texto, igual veredicto":2}}
+   simulador en               {"motor":{"otro texto, igual veredicto":2}}
+   simulador es               {"motor":{"fuera, otro texto":2},"pieza":{"fuera, otro texto":2},"fila":{"fuera, otro texto":2},"completa":{"fuera, otro texto":2}}
+   veto-remesas en            {"fila":{"fuera, otro texto":1},"completa":{"fuera, otro texto":1}}
+   veto-remesas es            {"motor":{"fuera, otro texto":1},"pieza":{"fuera, otro texto":1},"fila":{"fuera, otro texto":1},"completa":{"fuera, otro texto":1}}

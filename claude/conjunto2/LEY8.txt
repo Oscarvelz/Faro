@@ -1,0 +1,25 @@
+cuotas por libro: {"N1a":3,"N2a":3,"N3a":3,"N4a":6,"S1a":3,"S2a":3,"S3a":3,"S4a":6}
+primer examen altura en completa       {"bien → falso":4}
+primer examen altura en motor          {"bien → otra pregunta":2,"otra pregunta":1,"mudo":1}
+primer examen altura es completa       {"bien → falso":4}
+primer examen altura es motor          {"bien → otra pregunta":3,"otra pregunta":1}
+primer examen cierre en completa       {"bien → falso":4}
+primer examen cierre en motor          {"otra pregunta":3,"mudo":1}
+primer examen cierre es completa       {"bien → falso":4}
+primer examen cierre es motor          {"bien → falso":1,"mudo":1,"otra pregunta":2}
+primer examen tope en completa         {"bien":6,"bien → falso":2}
+primer examen tope en motor            {"otra pregunta":1,"mudo":7}
+primer examen tope es completa         {"bien → falso":4,"bien":4}
+primer examen tope es motor            {"otra pregunta":1,"mudo":7}
+segundo examen altura en completa      {"mudo":3,"bien → falso":1,"bien → otra pregunta":1}
+segundo examen altura en motor         {"mudo":3,"otra pregunta":1,"bien → otra pregunta":1}
+segundo examen altura es completa      {"bien → otra pregunta":2,"otra pregunta":2,"bien → falso":1}
+segundo examen altura es motor         {"bien → otra pregunta":2,"otra pregunta":2,"bien → falso":1}
+segundo examen cierre en completa      {"otra pregunta":3,"mudo":2}
+segundo examen cierre en motor         {"otra pregunta":3,"mudo":2}
+segundo examen cierre es completa      {"bien → falso":2,"mudo":2,"otra pregunta":1}
+segundo examen cierre es motor         {"bien → falso":2,"mudo":2,"otra pregunta":1}
+segundo examen tope en completa        {"mudo":10}
+segundo examen tope en motor           {"mudo":10}
+segundo examen tope es completa        {"mudo":9,"otra pregunta":1}
+segundo examen tope es motor           {"mudo":9,"otra pregunta":1}
