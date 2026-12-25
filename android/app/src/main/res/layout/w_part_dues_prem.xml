@@ -5,48 +5,48 @@
      filas compartidas de los paneles guardan su punto. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/w_dues" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
     <LinearLayout android:id="@+id/w_d0" android:layout_width="match_parent" android:layout_height="30dp" android:orientation="horizontal" android:gravity="center_vertical" android:background="@drawable/w_press">
-        <FrameLayout android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/w_plate">
-            <ImageView android:id="@+id/w_d0_icon" android:layout_width="13dp" android:layout_height="13dp" android:layout_gravity="center" android:src="@drawable/w_ic_bell" android:importantForAccessibility="no" />
+        <FrameLayout android:layout_width="24dp" android:layout_height="24dp">
+            <ImageView android:id="@+id/w_d0_icon" android:layout_width="15dp" android:layout_height="15dp" android:layout_gravity="center" android:src="@drawable/w_ic_bell" android:importantForAccessibility="no" />
         </FrameLayout>
         <TextView android:id="@+id/w_d0_name" style="@style/W.Fit" android:layout_width="0dp" android:layout_weight="1" android:layout_height="17dp" android:layout_marginStart="10dp" android:fontFamily="sans-serif" android:autoSizeMaxTextSize="13dp" android:textSize="13dp" android:text="" />
         <TextView android:id="@+id/w_d0_days" style="@style/W.Num" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:textSize="12dp" android:textColor="@color/w_amber" android:text="" />
         <TextView android:id="@+id/w_d0_amt" style="@style/W.Num" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="58dp" android:layout_marginStart="10dp" android:gravity="end" android:textSize="13dp" android:text="• • • •" />
     </LinearLayout>
     <LinearLayout android:id="@+id/w_d1" android:layout_width="match_parent" android:layout_height="30dp" android:orientation="horizontal" android:gravity="center_vertical" android:background="@drawable/w_press">
-        <FrameLayout android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/w_plate">
-            <ImageView android:id="@+id/w_d1_icon" android:layout_width="13dp" android:layout_height="13dp" android:layout_gravity="center" android:src="@drawable/w_ic_bell" android:importantForAccessibility="no" />
+        <FrameLayout android:layout_width="24dp" android:layout_height="24dp">
+            <ImageView android:id="@+id/w_d1_icon" android:layout_width="15dp" android:layout_height="15dp" android:layout_gravity="center" android:src="@drawable/w_ic_bell" android:importantForAccessibility="no" />
         </FrameLayout>
         <TextView android:id="@+id/w_d1_name" style="@style/W.Fit" android:layout_width="0dp" android:layout_weight="1" android:layout_height="17dp" android:layout_marginStart="10dp" android:fontFamily="sans-serif" android:autoSizeMaxTextSize="13dp" android:textSize="13dp" android:text="" />
         <TextView android:id="@+id/w_d1_days" style="@style/W.Num" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:textSize="12dp" android:textColor="@color/w_amber" android:text="" />
         <TextView android:id="@+id/w_d1_amt" style="@style/W.Num" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="58dp" android:layout_marginStart="10dp" android:gravity="end" android:textSize="13dp" android:text="• • • •" />
     </LinearLayout>
     <LinearLayout android:id="@+id/w_d2" android:layout_width="match_parent" android:layout_height="30dp" android:orientation="horizontal" android:gravity="center_vertical" android:background="@drawable/w_press">
-        <FrameLayout android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/w_plate">
-            <ImageView android:id="@+id/w_d2_icon" android:layout_width="13dp" android:layout_height="13dp" android:layout_gravity="center" android:src="@drawable/w_ic_bell" android:importantForAccessibility="no" />
+        <FrameLayout android:layout_width="24dp" android:layout_height="24dp">
+            <ImageView android:id="@+id/w_d2_icon" android:layout_width="15dp" android:layout_height="15dp" android:layout_gravity="center" android:src="@drawable/w_ic_bell" android:importantForAccessibility="no" />
         </FrameLayout>
         <TextView android:id="@+id/w_d2_name" style="@style/W.Fit" android:layout_width="0dp" android:layout_weight="1" android:layout_height="17dp" android:layout_marginStart="10dp" android:fontFamily="sans-serif" android:autoSizeMaxTextSize="13dp" android:textSize="13dp" android:text="" />
         <TextView android:id="@+id/w_d2_days" style="@style/W.Num" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:textSize="12dp" android:textColor="@color/w_amber" android:text="" />
         <TextView android:id="@+id/w_d2_amt" style="@style/W.Num" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="58dp" android:layout_marginStart="10dp" android:gravity="end" android:textSize="13dp" android:text="• • • •" />
     </LinearLayout>
     <LinearLayout android:id="@+id/w_d3" android:layout_width="match_parent" android:layout_height="30dp" android:orientation="horizontal" android:gravity="center_vertical" android:background="@drawable/w_press">
-        <FrameLayout android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/w_plate">
-            <ImageView android:id="@+id/w_d3_icon" android:layout_width="13dp" android:layout_height="13dp" android:layout_gravity="center" android:src="@drawable/w_ic_bell" android:importantForAccessibility="no" />
+        <FrameLayout android:layout_width="24dp" android:layout_height="24dp">
+            <ImageView android:id="@+id/w_d3_icon" android:layout_width="15dp" android:layout_height="15dp" android:layout_gravity="center" android:src="@drawable/w_ic_bell" android:importantForAccessibility="no" />
         </FrameLayout>
         <TextView android:id="@+id/w_d3_name" style="@style/W.Fit" android:layout_width="0dp" android:layout_weight="1" android:layout_height="17dp" android:layout_marginStart="10dp" android:fontFamily="sans-serif" android:autoSizeMaxTextSize="13dp" android:textSize="13dp" android:text="" />
         <TextView android:id="@+id/w_d3_days" style="@style/W.Num" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:textSize="12dp" android:textColor="@color/w_amber" android:text="" />
         <TextView android:id="@+id/w_d3_amt" style="@style/W.Num" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="58dp" android:layout_marginStart="10dp" android:gravity="end" android:textSize="13dp" android:text="• • • •" />
     </LinearLayout>
     <LinearLayout android:id="@+id/w_d4" android:layout_width="match_parent" android:layout_height="30dp" android:orientation="horizontal" android:gravity="center_vertical" android:background="@drawable/w_press">
-        <FrameLayout android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/w_plate">
-            <ImageView android:id="@+id/w_d4_icon" android:layout_width="13dp" android:layout_height="13dp" android:layout_gravity="center" android:src="@drawable/w_ic_bell" android:importantForAccessibility="no" />
+        <FrameLayout android:layout_width="24dp" android:layout_height="24dp">
+            <ImageView android:id="@+id/w_d4_icon" android:layout_width="15dp" android:layout_height="15dp" android:layout_gravity="center" android:src="@drawable/w_ic_bell" android:importantForAccessibility="no" />
         </FrameLayout>
         <TextView android:id="@+id/w_d4_name" style="@style/W.Fit" android:layout_width="0dp" android:layout_weight="1" android:layout_height="17dp" android:layout_marginStart="10dp" android:fontFamily="sans-serif" android:autoSizeMaxTextSize="13dp" android:textSize="13dp" android:text="" />
         <TextView android:id="@+id/w_d4_days" style="@style/W.Num" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:textSize="12dp" android:textColor="@color/w_amber" android:text="" />
         <TextView android:id="@+id/w_d4_amt" style="@style/W.Num" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="58dp" android:layout_marginStart="10dp" android:gravity="end" android:textSize="13dp" android:text="• • • •" />
     </LinearLayout>
     <LinearLayout android:id="@+id/w_d5" android:layout_width="match_parent" android:layout_height="30dp" android:orientation="horizontal" android:gravity="center_vertical" android:background="@drawable/w_press">
-        <FrameLayout android:layout_width="24dp" android:layout_height="24dp" android:background="@drawable/w_plate">
-            <ImageView android:id="@+id/w_d5_icon" android:layout_width="13dp" android:layout_height="13dp" android:layout_gravity="center" android:src="@drawable/w_ic_bell" android:importantForAccessibility="no" />
+        <FrameLayout android:layout_width="24dp" android:layout_height="24dp">
+            <ImageView android:id="@+id/w_d5_icon" android:layout_width="15dp" android:layout_height="15dp" android:layout_gravity="center" android:src="@drawable/w_ic_bell" android:importantForAccessibility="no" />
         </FrameLayout>
         <TextView android:id="@+id/w_d5_name" style="@style/W.Fit" android:layout_width="0dp" android:layout_weight="1" android:layout_height="17dp" android:layout_marginStart="10dp" android:fontFamily="sans-serif" android:autoSizeMaxTextSize="13dp" android:textSize="13dp" android:text="" />
         <TextView android:id="@+id/w_d5_days" style="@style/W.Num" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:textSize="12dp" android:textColor="@color/w_amber" android:text="" />
