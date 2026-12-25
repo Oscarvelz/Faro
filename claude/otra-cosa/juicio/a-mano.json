@@ -1,0 +1,392 @@
+[
+ {
+  "q": "entradas",
+  "lang": "es",
+  "clave": {
+   "t": "entradas",
+   "media": 303220
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Your income averages $3,032.20 a month, over 15 months."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "entradas",
+  "lang": "es",
+  "clave": {
+   "t": "entradas",
+   "media": 303220
+  },
+  "r": {
+   "kind": "answer",
+   "v": "You spend $901.93 a month on average."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "entro",
+  "lang": "es",
+  "clave": {
+   "t": "entro",
+   "m": 2974
+  },
+  "r": {
+   "kind": "answer",
+   "v": "In this month $2,974 came in (4 incomes)."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "entro",
+  "lang": "es",
+  "clave": {
+   "t": "entro",
+   "m": 2974
+  },
+  "r": {
+   "kind": "answer",
+   "v": "I have nothing recorded as \"this\": no category"
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "antes",
+  "lang": "es",
+  "clave": {
+   "t": "antes",
+   "m": 795,
+   "todo": 11626
+  },
+  "r": {
+   "kind": "answer",
+   "v": "In January 2027, from the 1st to the 14th, you spent $795."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "antes",
+  "lang": "es",
+  "clave": {
+   "t": "antes",
+   "m": 795,
+   "todo": 11626
+  },
+  "r": {
+   "kind": "answer",
+   "v": "On January 15, 2027 you spent $122: Transfer $122."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "haceun",
+  "lang": "es",
+  "clave": {
+   "t": "haceun",
+   "m": 0
+  },
+  "r": {
+   "kind": "answer",
+   "v": "El 17 de febrero de 2026 no salió nada: no hay gastos anotados ese día."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "haceun",
+  "lang": "es",
+  "clave": {
+   "t": "haceun",
+   "m": 530
+  },
+  "r": {
+   "kind": "answer",
+   "v": "El 17 de febrero de 2026 no salió nada: no hay gastos anotados ese día."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "haceun",
+  "lang": "es",
+  "clave": {
+   "t": "haceun",
+   "m": 0
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En hace un año tienes 139 movimientos de salida, que suman C$80,278."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "deldia",
+  "lang": "es",
+  "clave": {
+   "t": "deldia",
+   "m": 0
+  },
+  "r": {
+   "kind": "answer",
+   "v": "On today (17) you had no recorded spending."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "deldia",
+  "lang": "es",
+  "clave": {
+   "t": "deldia",
+   "m": 260
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En este mes gastaste C$4,166 (11 gastos)."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "personas",
+  "lang": "es",
+  "clave": {
+   "t": "personas",
+   "quien": [
+    "Eulalia",
+    "Crisanto"
+   ]
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Le has mandado dinero a 2 personas: Eulalia y Crisanto."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "personas",
+  "lang": "es",
+  "clave": {
+   "t": "personas",
+   "quien": [
+    "Eulalia",
+    "Crisanto"
+   ]
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Te deben 2 personas con préstamo vivo."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "categorias",
+  "lang": "es",
+  "clave": {
+   "t": "categorias",
+   "n": 6
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Tienes gastos en 6 categorías."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "categorias",
+  "lang": "es",
+  "clave": {
+   "t": "categorias",
+   "n": 6
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Este mes tienes 11 gastos anotados."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "abonado",
+  "lang": "es",
+  "clave": {
+   "t": "abonado",
+   "m": 160
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Has abonado $160 en 3 pagos."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "abonado",
+  "lang": "es",
+  "clave": {
+   "t": "abonado",
+   "m": 0
+  },
+  "r": {
+   "kind": "answer",
+   "v": "No hay ningún abono anotado a tus deudas: debes C$2,600."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "abonado",
+  "lang": "es",
+  "clave": {
+   "t": "abonado",
+   "m": 160
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En este mes gastaste $1,556 (11 gastos)."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "abonado",
+  "lang": "es",
+  "clave": {
+   "t": "abonado",
+   "m": 160
+  },
+  "r": {
+   "kind": "answer",
+   "v": "No hay ningún abono anotado."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "aquien",
+  "lang": "es",
+  "clave": {
+   "t": "aquien",
+   "con": "Alquiler"
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Tu libro no guarda a quién le pagas «Alquiler»."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "aquien",
+  "lang": "es",
+  "clave": {
+   "t": "aquien",
+   "con": "Alquiler"
+  },
+  "r": {
+   "kind": "answer",
+   "v": "De alquiler no tienes nada anotado en este mes."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "desde",
+  "lang": "es",
+  "clave": {
+   "t": "desde",
+   "f": "2026-08-19"
+  },
+  "r": {
+   "kind": "answer",
+   "v": "El primer pago de «Internet» en tu libro es del 19 de agosto de 2026."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "desde",
+  "lang": "es",
+  "clave": {
+   "t": "desde",
+   "f": "2026-08-19"
+  },
+  "r": {
+   "kind": "answer",
+   "v": "La de más tiempo: «Fermín», empezó el 12 de octubre de 2026."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "falta",
+  "lang": "es",
+  "clave": {
+   "t": "falta",
+   "meta": 9000,
+   "m": 6026,
+   "entro": 2974
+  },
+  "r": {
+   "kind": "answer",
+   "v": "$2,974 has come in this month: $6,026 to go to reach $9,000."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "falta",
+  "lang": "es",
+  "clave": {
+   "t": "falta",
+   "meta": 9000,
+   "m": 6026,
+   "entro": 2974
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Te faltan $9,000 para llegar a $9,000: llevas guardado $0."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "falta",
+  "lang": "es",
+  "clave": {
+   "t": "falta",
+   "meta": 9000,
+   "m": -8456,
+   "entro": 17456
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Ya llegaste: este mes han entrado C$17,456."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "cuenta",
+  "lang": "es",
+  "clave": {
+   "t": "cuenta",
+   "m": 3600
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Son C$3,600: C$200 al mes por 18 meses."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "cuenta",
+  "lang": "es",
+  "clave": {
+   "t": "cuenta",
+   "m": 3600
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Half of $200 is $100."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "mudo",
+  "lang": "es",
+  "clave": {
+   "t": "cuenta",
+   "m": 3600
+  },
+  "r": {
+   "kind": "unknown"
+  },
+  "mano": "mudo"
+ }
+]
