@@ -1,0 +1,196 @@
+# [a|b|] elige una. {C} pago fijo con artículo, {D} sin él, {P} persona, {N} cifra, {M} mes.
+= pagado
+[|oye |a ver, |dime si |fíjate si ][ya|] [pagué|cubrí|liquidé|cancelé|aboné|solté|deposité|transferí] {C}[ de este mes| este mes| de {M}|]
+[¿|]{C} [ya está|está|quedó|ya quedó|sigue] [pagado|pagada|cubierto|al día|listo|pendiente|cancelado|saldado]
+[¿|][me falta|me queda|sigue pendiente|queda pendiente|tengo pendiente|todavía debo|aún debo] {C}[ este mes| de {M}|]
+[¿|][ya salí de|ya salió|ya se fue|ya me quité de encima|ya cumplí con|ya hice el pago de|ya me puse al día con] {C}
+{C}, [¿ya|¿lo pagué|¿está hecho|¿ya quedó|¿pagado o no|¿sí o no lo pagué]
+[no me acuerdo|no recuerdo|no sé|dudo] si [ya |][pagué|hice|cubrí|mandé el pago de] {C}
+[¿|][se me pasó|se me olvidó|dejé sin pagar|olvidé] {C}
+[verifica|confirma|revisa|checa|mira] [si ya |que ][pagué|cubrí|está pagado] {C}
+! pagado
+[¿|][cuánto|qué día|cuándo|dónde|con qué|por qué|a quién] [pagué|pago|le pagué|aboné] [de |]{C}
+[¿|][cuánto cuesta|cuánto vale|cuánto sale|cuándo vence|cuándo toca|cuándo cae] {C}
+[¿|][pagué|aboné] [tarde|dos veces|de más|a tiempo|doble|completo] {C}
+[¿|][pagué|pagó] [más|menos] [por|de] {C} [este mes|que antes|que en {M}]
+[¿|][ya |]{P} [pagó|depositó|cubrió] {C}
+[¿|][puedo|debo|me conviene|me alcanza para|tengo que|cuándo tengo que] pagar {C}
+[quiero|voy a|recuérdame|necesito|hay que] [pagar|cancelar] {C}
+[¿|][subió|bajó|cambió] {C}[ este mes| este año|]
+[pagué|acabo de pagar|anota] {N} de {D}
+[¿|]qué pasa si [no pago|dejo de pagar|pago tarde] {C}
+= bolsillo-retiro
+[¿|][cuánto|qué|cuánta plata|cuánto dinero] [tengo|llevo|hay|va|he juntado|he guardado|llevo guardado|tengo ahorrado] [para|en|en lo de|en la cuenta de] [el retiro|mi retiro|la jubilación|mi jubilación|la vejez|mi vejez|la pensión]
+[saldo|total|monto|estado] [del|de mi] [retiro|fondo de retiro|fondo de jubilación|ahorro para la vejez]
+[enséñame|dime|muéstrame|ver] [mi retiro|lo del retiro|lo que tengo para jubilarme|el fondo de jubilación|cuánto hay para la vejez]
+[mi retiro|la jubilación|lo de la vejez], ¿[cuánto va|en cuánto está|cuánto suma|cómo va]
+! bolsillo-retiro
+[¿|]cuánto [debería|necesito|tengo que|me conviene] [guardar|juntar|apartar|poner] [para|en] [el retiro|la vejez|jubilarme]
+[¿|]cuánto [puse|metí|aporté|aparté|saqué] [al|en el|para el|del] retiro [en {M}|este mes|el año pasado]
+[¿|][cuándo|a qué edad|en qué año] [me jubilo|me puedo jubilar|me retiro]
+[¿|]cuánto [tendré|voy a tener|habrá] en [el retiro|la jubilación] [en {N} años|cuando me jubile]
+[quiero|voy a|puedo|debo] [guardar|sacar|meter|poner] {N} [en el|para el|del] retiro
+[¿|]cuánto [falta|me falta] para [mi retiro|la jubilación]
+= bolsillo-emergencia
+[¿|][cuánto|qué|cuánta plata|cuánto dinero] [tengo|llevo|hay|va|he juntado|he guardado|llevo guardado|tengo ahorrado] [para|en|en lo de|en el fondo de] [emergencias|una emergencia|imprevistos|un imprevisto|el colchón|un apuro|lo que se ofrezca]
+[saldo|total|monto|estado] [del|de mi] [fondo de emergencia|colchón|fondo de imprevistos|fondo para emergencias]
+[enséñame|dime|muéstrame|ver] [mi colchón|lo de emergencias|lo que tengo por si acaso|el fondo de emergencia]
+[mi colchón|el fondo de emergencia|lo de imprevistos], ¿[cuánto va|en cuánto está|cuánto suma|cómo va|de cuánto es]
+si [pierdo el trabajo|me enfermo|pasa algo|se daña algo], ¿[cuánto tengo guardado|con cuánto cuento|qué tengo ahorrado]
+! bolsillo-emergencia
+[¿|]cuánto [debería|necesito|tengo que|me conviene] [guardar|juntar|apartar|tener] [para|en] [emergencias|el colchón|el fondo de emergencia]
+[¿|]cuánto [puse|metí|aporté|aparté|saqué|gasté] [en|para|del] [el fondo de emergencia|emergencias|imprevistos] [en {M}|este mes|el año pasado]
+[tuve|hubo|es] una emergencia[ médica| en la casa|]
+[¿|][puedo|debo|conviene] [usar|tocar|gastar|sacar de] [el fondo de emergencia|el colchón]
+[¿|]cuántos meses [cubre|aguanta|dura] [el fondo de emergencia|mi colchón]
+[¿|]cuánto [falta|me falta] para [el fondo de emergencia|completar el colchón]
+[compré|quiero comprar] un colchón [nuevo|matrimonial]
+= bolsillo-meta
+[¿|][cuánto|qué|cuánta plata|cuánto dinero] [tengo|llevo|hay|va|he juntado|he puesto|llevo guardado|tengo ahorrado] [en|en lo de|para] [la meta|mi meta|mi meta de ahorro|la meta de ahorro]
+[saldo|total|monto|estado|avance] [de la|de mi] meta[ de ahorro|]
+[enséñame|dime|muéstrame|ver] [cómo va mi meta|lo que hay en la meta|cuánto va en la meta]
+[mi meta|la meta|la meta de ahorro], ¿[cuánto va|en cuánto está|cuánto suma|cuánto lleva]
+! bolsillo-meta
+[¿|]cuánto [me falta|falta|queda] para [la meta|mi meta|llegar a la meta|cumplir la meta]
+[¿|][cuándo|en cuánto tiempo] [llego a|cumplo|termino|alcanzo] [la meta|mi meta]
+[¿|]cuánto [puse|metí|aparté|aporté] [a|en|para] la meta [en {M}|este mes|la semana pasada]
+[quiero|voy a|ayúdame a] [cambiar|crear|poner|borrar|subir] [la meta|una meta|mi meta]
+[¿|][cumplí|alcancé|logré] [la meta|mi meta]
+[¿|]cuánto [tengo que|debo] [guardar|apartar] [al mes|cada mes] para la meta
+= mandar
+[quiero|necesito|tengo que|voy a|hay que|quisiera|me toca] [mandarle|enviarle|girarle|transferirle|depositarle|hacerle llegar|pasarle] [dinero|plata|{N}|algo|la mesada|su dinero] a {P}
+[mándale|envíale|gírale|transfiérele|pásale|deposítale] [{N}|dinero|plata|algo] a {P}
+[¿|][cómo|por dónde|dónde|desde dónde] [le mando|le envío|mando|envío|le giro|hago un envío de] [dinero|plata] [a|para] {P}
+[ayúdame a|quiero|prepara|haz|hazme|hagamos] [hacer |][un envío|una transferencia|una remesa|un giro] [a|para] {P}
+! mandar
+[¿|][cuánto|cuántas veces|cuándo] [le mandé|le he mandado|le envié|mandé] [dinero |]a {P}[ este año| en {M}|]
+{P} me [mandó|envió|depositó|pasó] {N}
+[mandé|envié|le mandé|ya le mandé] {N} a {P}
+[¿|][cuánto cobran por|cuánto cuesta|es seguro|cuánto tarda] [mandar dinero|un envío|una transferencia]
+[mándame|envíame|pásame] [el resumen|mis cuentas|un mensaje|el recibo]
+[mándale|dale] [saludos|un abrazo|un mensaje|un beso] a {P}
+[¿|][puedo|me alcanza para|debería] mandarle {N} a {P}
+[¿|]a quién le [mando|envío] [más|menos]
+= exportar
+[quiero|necesito|puedes|quisiera|¿puedo] [bajar|descargar|exportar|guardar|sacar|imprimir|llevarme] [mis cuentas|mi libro|mis datos|mis movimientos|todo|mis gastos|una copia]
+[pásame|mándame|dame|sácame|hazme] [mis cuentas|mi libro|mis datos|mis movimientos|todo|mis gastos] [en|a] [un archivo|un Excel|PDF|una hoja|una hoja de cálculo|papel|un documento]
+[¿|][cómo|dónde|se puede] [exporto|descargo|bajo|imprimo|exportar|descargar|imprimir] [mis datos|mis cuentas|mi libro|los movimientos]
+[necesito|quiero|haz|hazme] [un respaldo|una copia|una copia de seguridad|un archivo] [de mis datos|de mi libro|de todo|para el contador]
+! exportar
+[¿|][dónde|quién|cómo] [guardas|ve|usas|cuidas] mis datos
+[borra|elimina|importa|cambia|corrige] [mis datos|mis cuentas|todo|mi libro]
+[¿|][qué es|cómo se usa|cuánto cuesta] [Excel|un PDF|una impresora|un respaldo]
+[imprime|descarga|guarda|baja] [la foto|la canción|la película|el video|la receta]
+[dame|hazme|quiero|muéstrame] [un resumen|el resumen|el detalle] [de mis cuentas|del mes|de mis gastos]
+[¿|]cuánto [gasté en|pagué por] [copias|impresiones|la imprenta|el contador]
+= recorte
+[¿|][dónde|en qué|qué|por dónde|de dónde] [puedo |podría |me conviene ][recortar|bajarle|ahorrar|apretar|gastar menos|quitar|reducir|economizar]
+[¿|][qué|cuál] gasto [recorto|bajo|quito|reduzco|sobra|puedo eliminar|está de más]
+[ayúdame a|quiero|necesito|enséñame a|cómo puedo] [gastar menos|bajar mis gastos|recortar gastos|reducir mis gastos]
+[¿|][en qué|dónde|por dónde] [se me va|estoy tirando|se me escapa|estoy desperdiciando|malgasto] [el dinero|la plata]
+[¿|][qué|cuáles] [gastos|compras] [son innecesarios|podría evitar|puedo dejar|están de sobra]
+! recorte
+[¿|]cuánto [ahorro|me ahorro|gasto|gastaría] si [dejo|quito|cancelo] {C}
+[¿|][en qué|dónde|cuándo] [gasté|gasto|compré] [más|menos] [este mes|en {M}|este año|]
+[¿|]cuánto [gasto|gasté] en [comida|ropa|salidas|transporte]
+[¿|][gasté|gasto] menos [que antes|este mes|que en {M}]
+[quiero|cómo] [bajar de peso|recortar una foto|cortarme el pelo|ahorrar agua]
+[¿|]dónde [está|venden] más barato [el pollo|el arroz|la gasolina]
+[quiero|puedo] ahorrar {N} [al mes|este mes|]
+= cierre
+[¿|][cómo|en cuánto|con cuánto] [voy a |][cerrar|cierro|termino|acabo|terminar|acabar] [el mes|este mes|{M}][ si sigo así| a este paso| a este ritmo|]
+[a este ritmo|a este paso|si sigo así|como voy|siguiendo igual], ¿[cuánto gasto|cuánto gastaré|cuánto voy a gastar|en cuánto termino] [este mes|en el mes|al final del mes|]
+[¿|]cuánto [voy a gastar|gastaré|habré gastado|llevaré gastado|se me va a ir] [para fin de mes|a fin de mes|al terminar el mes|cuando acabe el mes|en todo el mes]
+[proyección|estimado|proyecta|calcula] [del gasto|de mis gastos|mis gastos|el gasto] [del mes|a fin de mes|de este mes]
+[¿|]voy a [gastar|terminar gastando|acabar gastando] [más|menos] que [el mes pasado|en {M}]
+! cierre
+[¿|][cómo|en cuánto] [cerré|terminé|acabé] [el mes pasado|{M}]
+[¿|]cuánto [me va a quedar|me queda|voy a tener|me sobra] [a fin de mes|para fin de mes|al terminar el mes]
+[¿|]cuánto [llevo gastado|he gastado|gasté] [este mes|hoy|el mes pasado]
+[¿|]cuánto [voy a ganar|voy a deber|voy a ahorrar] [este mes|a fin de mes|a fin de año]
+[¿|][cuándo|a qué hora] [termina|cierra|acaba] [el mes|el banco|la tienda]
+[¿|]cuánto [gastaré|voy a gastar] en [comida|transporte|ropa] [este mes|a fin de mes]
+[¿|]en cuánto [termino|cierro] si [gasto|compro] {N}[ más| hoy|]
+= raro
+[¿|][hay|ves|notas|encuentras|detectas] [algo|algún gasto|algún cobro|algún movimiento|cosas] [raro|extraño|anormal|sospechoso|inusual|fuera de lugar] [en mis cuentas|en mi libro|en mis gastos|este mes|]
+[¿|][todo|está todo|va todo] [bien|normal|en orden] [con mis cuentas|con mi dinero|en mi libro|con mis gastos]
+[revisa|mira|échale un ojo a|analiza] [mis cuentas|mis gastos|mi libro] [y dime si|a ver si] [hay algo malo|algo anda mal|ves algo raro|algo no cuadra]
+[¿|][hay algo|algo|tengo algo] [que me deba preocupar|de qué preocuparme|que deba vigilar|que deba saber]
+[¿|][qué|algún] gasto [se disparó|se salió de control|viene subiendo|está más alto de lo normal|creció mucho]
+! raro
+[mi carro|la nevera|el teléfono|la lavadora] [hace un ruido raro|está raro|anda mal]
+[¿|]es [normal|raro] [gastar {N} en comida|que llueva hoy|que me duela la cabeza]
+[¿|][me cobraron|me cobró|pagué] [doble|dos veces|de más] {C}
+[¿|][por qué|cuánto] [gasté más|subió] [este mes|la luz|el agua]
+[¿|]cuál [fue|es] [mi gasto más alto|mi mayor compra|mi peor mes]
+me siento [raro|mal|preocupado]
+[¿|][tengo|hay] [deudas vencidas|pagos atrasados|algo pendiente]
+= disponible
+[¿|][cuánto|cuánta plata|cuánto dinero|qué] [tengo|me queda|hay|me sobra] [libre|disponible|suelto|para gastar|sin comprometer|de verdad][ este mes| hoy|]
+[¿|]cuánto [me queda|tengo|me sobra|puedo usar] [después de|ya descontando|quitando|sacando] [los pagos|lo que debo pagar|las cuentas del mes|lo apartado|los fijos]
+[¿|]cuánto [puedo usar|puedo gastar] [sin problema|sin tocar los ahorros|sin pasarme|libremente][ este mes|]
+[descontando|quitando|sin contar] [los pagos|lo ahorrado|lo que falta pagar|los fijos], ¿[cuánto queda|cuánto tengo|qué me queda]
+[mi|el|dime el] [dinero libre|dinero disponible|saldo libre|margen][ del mes|]
+! disponible
+[¿|][puedo|me alcanza para] [gastar|comprar|pagar] {N}
+[¿|]cuánto [tengo ahorrado|tengo en total|tengo en el banco|tengo guardado]
+[¿|]cuánto [me queda|falta] [por pagar|de la deuda|del préstamo|por cobrar]
+[¿|]cuánto [me quedó|me sobró] [el mes pasado|en {M}]
+[¿|]cuánto puedo gastar en [comida|ropa|salidas]
+[¿|][hay|tienen|queda] [mesas libres|espacio libre|cuartos disponibles|tiempo libre]
+[¿|]qué día [tengo libre|estoy libre]
+[¿|]cuánto queda de [leche|gas|gasolina|papel]
+= estable
+[¿|][qué tan|cuán] [estable|parejo|variable|seguro|regular] [es mi ingreso|es lo que gano|son mis ingresos]
+[¿|]cuánto [gano|me entra|recibo] [en un mes malo|en un mes flojo|como mínimo|por lo menos|cuando me va mal]
+[¿|][mi ingreso|mis ingresos|lo que gano|mi sueldo] [varía|cambia|sube y baja|es fijo|es estable|es parejo][ mucho| de mes a mes|]
+[¿|][con cuánto|con qué ingreso] [puedo contar|cuento] [seguro|como mínimo|cada mes|todos los meses]
+[¿|]cuál es [mi ingreso mínimo|mi piso de ingreso|lo menos que gano|mi ingreso seguro]
+! estable
+[¿|]cuánto [gané|gano|me pagan|recibí] [este mes|al mes|en {M}|este año]
+[¿|]cuánto [gana|cobra] [un médico|una maestra|mi hermano|un chofer]
+[¿|][subió|bajó] [mi sueldo|mi ingreso] [este año|este mes]
+[¿|][cuál|cuándo] fue mi [mejor mes|ingreso más alto|último pago]
+[¿|][es estable|varía mucho] [el dólar|la economía|el clima|el internet]
+[¿|][mis gastos|mis pagos] [varían|son estables|cambian] [mucho|de mes a mes]
+= aprendido
+[¿|][qué|cuáles] [palabras|apodos|nombres|cosas] [sabes de mí|te sabes|has aprendido|te enseñé|recuerdas de mí|conoces de mi gente]
+[¿|][quién es|a quién llamo|a quién le digo|sabes quién es] [la gorda|el viejo|la negra|el compa|la jefa|el chino][ para ti|]
+[¿|][cómo le digo a|cómo llamo a|qué apodo le tengo a] {P}
+[¿|][qué has aprendido|qué recuerdas|qué te he enseñado|qué te he dicho] [de mí|de cómo hablo|hasta ahora|]
+[¿|]a qué le [digo|llamo] [la mesada|la quincena|el gustito]
+! aprendido
+[¿|]cuánto [le mandé|le debo|me debe] [a la gorda|el viejo|la negra|al compa]
+[¿|][qué puedes hacer|cómo te llamas|quién te creó|cómo funcionas]
+[¿|][qué significa|qué sabes de] [la inflación|la bolsa|el interés compuesto|historia]
+[¿|][quién es|quién fue] [el presidente|Bolívar|el dueño del banco]
+[enséñame a|ayúdame a] [ahorrar|invertir|cocinar]
+[olvida|borra] [lo que te dije|esa palabra|ese apodo]
+= ahorro-futuro
+[¿|]cuánto [voy a tener|tendré|habré] [ahorrado|guardado|juntado] [para diciembre|a fin de año|en diciembre|al terminar el año|para navidad]
+[si sigo ahorrando así|a este ritmo de ahorro|si guardo lo mismo|siguiendo igual], ¿[cuánto junto|cuánto tendré ahorrado|cuánto ahorro|a cuánto llego] [para diciembre|a fin de año|al final del año|]
+[proyecta|calcula|estima] [mis ahorros|mi ahorro|lo que voy a ahorrar] [a diciembre|a fin de año|para navidad]
+[¿|][a cuánto|en cuánto] [llegan|van a estar|estarán] mis ahorros [en diciembre|a fin de año|al terminar el año]
+! ahorro-futuro
+[¿|]cuánto [ahorré|tengo ahorrado|he ahorrado|ahorro] [el año pasado|hoy|este año|al mes|en {M}]
+[¿|]cuánto [tengo que|debo|necesito] ahorrar [para diciembre|este año|al mes]
+[¿|]cuánto [voy a gastar|habré gastado|voy a deber|voy a ganar] [en diciembre|a fin de año|para navidad]
+[¿|]cuánto [cuesta|va a costar] [un pasaje|la cena|el dólar] en [diciembre|navidad]
+si ahorro {N} al mes, ¿cuánto [tengo|junto] en [un año|{N} meses]
+[¿|]en qué mes ahorré [más|menos]
+= otra
+[¿|]cuánto [gasté|he gastado|se me fue] [en comida|en gasolina|en ropa|en {D}|ayer|la semana pasada|en {M}|este año]
+[gasté|pagué|compré comida por|me gasté] {N} [en el súper|en ropa|en gasolina|ayer|hoy]
+[me pagaron|recibí|cobré|entró] {N}[ de mi trabajo| hoy|]
+[¿|]cuánto [debo|me deben|le debo a {P}|me debe {P}]
+[¿|][cuál es|cuánto es|dime] [mi deuda más grande|la tasa de hoy|el total que tengo|mi promedio de gasto]
+[¿|]qué [pagos|cobros|cuentas] [vienen|tengo|caen] [esta semana|este mes|mañana]
+[le presté|le debo|me prestó|me debe] {N} a {P}
+[¿|][puedo|me alcanza para|podría] [comprar una tele|viajar|gastar {N}|cambiar de carro]
+[hola|gracias|buenos días|cuéntame un chiste|qué hora es|cómo estás|qué clima hace]
+[¿|]cuánto es {N} [por|entre|más|menos] {N}
+[¿|]cuántas veces [fui|compré|pagué] [al súper|café|a la farmacia] [este mes|en {M}|]
+[borra|cambia|corrige] [el último gasto|la categoría|ese monto|la fecha]
+[quiero|necesito] [juntar|ahorrar] {N} [en {N} meses|para diciembre], ¿cuánto al mes
+[¿|]cuándo [termino de pagar|acabo de pagar|salgo de] [mi deuda|el préstamo|la tarjeta]
+[¿|]en qué [gasto más|categoría gasto más|día gasto más|tienda compro más]
