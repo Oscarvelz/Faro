@@ -131,7 +131,15 @@ class HostActivity : Activity() {
             vistos = textos
             rojoFondo = rojo
             val paletaOk = if (oscuro) rojoFondo in 1..70 else rojoFondo > 180
-            val diaOk = if (conDia) textos.any { it == "Tu día" } else textos.none { it == "Tu día" }
+            val diaOk = if (conDia) {
+                textos.any { it.contains("DÍA EN BREVE") } &&
+                    textos.any { it.contains("vence") } &&
+                    textos.any { it.contains("Ayer") } &&
+                    textos.any { it.contains("cerrar el mes") }
+            } else {
+                textos.none { it.contains("DÍA EN BREVE") } &&
+                    textos.any { it.contains("cerrar el mes") }
+            }
             if (textos.any { it.contains("Asesor de Faro") } && paletaOk && diaOk) {
                 parte(dir, nombre, "ok")
                 return true

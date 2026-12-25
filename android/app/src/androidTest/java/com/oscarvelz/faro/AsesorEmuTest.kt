@@ -96,7 +96,10 @@ class AsesorEmuTest {
     fun torreDia() {
         prepara()
         try {
-            ventana("asesor-torre-day", oscuro = false, conDia = true, alto = 292, corta = 0)
+            // La del día a su alto natural (421 de la maqueta + el
+            // acolchado de la vista) y la corta al suyo (234 + 16).
+            ventana("asesor-torre-day", oscuro = false, conDia = true, alto = 437, corta = 250)
+            esperaParte("asesor-corta-day")
         } finally {
             instr.uiAutomation.dropShellPermissionIdentity()
         }
@@ -106,15 +109,26 @@ class AsesorEmuTest {
     fun torreNoche() {
         prepara()
         try {
-            ventana("asesor-torre-night", oscuro = true, conDia = true, alto = 292, corta = 196)
-            // La corta deja su propio parte.
-            val dir = File(appCtx.getExternalFilesDir(null), "shots")
-            val parte = File(dir, "asesor-corta-night.txt")
-            if (!parte.exists() || parte.readText() != "ok") {
-                fail("la corta reporta: ${if (parte.exists()) parte.readText() else "sin parte"}")
-            }
+            ventana("asesor-torre-night", oscuro = true, conDia = true, alto = 437, corta = 250)
+            esperaParte("asesor-corta-night")
         } finally {
             instr.uiAutomation.dropShellPermissionIdentity()
         }
+    }
+
+    /** La foto corta llega después de la alta: su parte se espera, no se exige al instante. */
+    private fun esperaParte(nombre: String) {
+        val dir = File(appCtx.getExternalFilesDir(null), "shots")
+        val parte = File(dir, "$nombre.txt")
+        val limite = System.currentTimeMillis() + 90_000
+        while (System.currentTimeMillis() < limite) {
+            if (parte.exists()) {
+                val texto = parte.readText()
+                if (texto != "ok") fail("la corta reporta: $texto")
+                return
+            }
+            Thread.sleep(800)
+        }
+        fail("la corta no dejó parte en 90 s")
     }
 }

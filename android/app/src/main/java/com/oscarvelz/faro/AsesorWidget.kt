@@ -96,6 +96,7 @@ data class AsesorFace(
     val topAmt: String?,
     val daysText: String,
     val appWidgetId: Int,
+    val hourText: String = "",
 ) {
     companion object {
         const val DATA = 0
@@ -145,9 +146,18 @@ data class AsesorFace(
             val topText = if (a?.topName != null) {
                 if (en) "Yesterday: the biggest was ${a.topName}" else "Ayer: lo mayor fue ${a.topName}"
             } else null
+            // La hora de la foto, en la forma de la casa: «7:42 a. m.».
+            val hourText = runCatching {
+                val z = java.time.Instant.parse(snap.at).atZone(ZoneId.systemDefault())
+                val h12 = (z.hour + 11) % 12 + 1
+                val mm = z.minute.toString().padStart(2, '0')
+                if (en) "$h12:$mm ${if (z.hour < 12) "AM" else "PM"}"
+                else "$h12:$mm ${if (z.hour < 12) "a. m." else "p. m."}"
+            }.getOrDefault("")
             return AsesorFace(
                 kind = DATA, en = en, name = name, mode = mode,
                 figure = if (hidden) "• • • •" else Fmt.money(snap.left, snap.cur),
+                hourText = hourText,
                 pace = paceWord?.let { if (en) "Pace: $it" else "Ritmo: $it" },
                 dueText = dueText,
                 dueAmt = a?.dueAmt?.let { Fmt.money(it, snap.cur) },
@@ -182,8 +192,10 @@ data class AsesorFace(
 // dimensión). Una celda de 340×292 ofrece 324×276 útil: un corte
 // declarado a 340×292 jamás casa y el sistema cae siempre al corte
 // corto (medido en las corridas del emulador 51722582474 a 51740039358).
-private val TORRE_CORTA = DpSize(300.dp, 180.dp)
-private val TORRE_DIA = DpSize(300.dp, 260.dp)
+// Los altos son los de la maqueta v46 medida en su DOM: la torre 4×2
+// mide 342×234 y la del día 342×421; aquí van menos el acolchado.
+private val TORRE_CORTA = DpSize(326.dp, 218.dp)
+private val TORRE_DIA = DpSize(326.dp, 405.dp)
 
 class AsesorWidget : GlanceAppWidget() {
     override val sizeMode: SizeMode = SizeMode.Responsive(setOf(TORRE_CORTA, TORRE_DIA))
@@ -201,16 +213,26 @@ class AsesorWidgetReceiver : GlanceAppWidgetReceiver() {
 
 /* ---------- la pintura ---------- */
 
-private class Paleta(val card: Color, val plate: Color, val line: Color, val ink: Color, val muted: Color, val amber: Color, val askFill: Color, val askBorder: Color)
+private class Paleta(
+    val dark: Boolean, val card: Color, val plate: Color, val line: Color, val line2: Color,
+    val ink: Color, val ink2: Color, val muted: Color, val amber: Color,
+    val askFill: Color, val askBorder: Color, val bolt: Color, val rose: Color,
+)
 
+// Los tonos son los de la maqueta v46, medidos en su CSS: grises neutros
+// sobre el carbón cálido; el ámbar solo en acentos.
 private fun paleta(dark: Boolean): Paleta = if (dark) Paleta(
-    card = Color(0xFF1B1A19), plate = Color(0xFF262422), line = Color(0xFF33302C),
-    ink = Color(0xFFF2EFE9), muted = Color(0xFFA79E93), amber = Color(0xFFE8A33D),
-    askFill = Color(0xFF262019), askBorder = Color(0xFF8A6220),
+    dark = true,
+    card = Color(0xFF1B1A19), plate = Color(0xFF262422), line = Color(0xFF33302C), line2 = Color(0xFF3F3D3B),
+    ink = Color(0xFFF5F5F7), ink2 = Color(0xFFC7C7CC), muted = Color(0xFF9A9AA0), amber = Color(0xFFE8A33D),
+    askFill = Color(0xFF29241C), askBorder = Color(0xFF835829),
+    bolt = Color(0xFFE0A35C), rose = Color(0xFFD98A76),
 ) else Paleta(
-    card = Color(0xFFF5F3F0), plate = Color(0xFFECE8E1), line = Color(0xFFDCD4C8),
-    ink = Color(0xFF221F1B), muted = Color(0xFF7A7268), amber = Color(0xFFA86E14),
-    askFill = Color(0xFFF8EFDD), askBorder = Color(0xFFC79A4B),
+    dark = false,
+    card = Color(0xFFF5F3F0), plate = Color(0xFFECE9E4), line = Color(0xFFE0DCD6), line2 = Color(0xFFD2CEC9),
+    ink = Color(0xFF1C1C1E), ink2 = Color(0xFF3A3A3C), muted = Color(0xFF6D6D72), amber = Color(0xFFA86E14),
+    askFill = Color(0xFFF2ECE3), askBorder = Color(0xFFD2B78D),
+    bolt = Color(0xFFB97A2E), rose = Color(0xFFBC6A52),
 )
 
 private fun openGo(ctx: Context, go: String): Intent =
@@ -236,46 +258,50 @@ private fun Cabecera(face: AsesorFace, p: Paleta) {
     // bloques anidados para que ningún bloque pase de diez.
     Column {
         Row(modifier = GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Box(
-                modifier = GlanceModifier.size(32.dp).background(p.plate).cornerRadius(9.dp),
-                contentAlignment = Alignment.Center,
-            ) {
-                Image(
-                    provider = ImageProvider(R.drawable.ic_w_compass),
-                    contentDescription = null,
-                    modifier = GlanceModifier.size(28.dp),
-                    colorFilter = ColorFilter.tint(ColorProvider(p.amber)),
-                )
-            }
+            // El compás sin tableta, como en la maqueta: el círculo en
+            // tinta quieta y la aguja en ámbar, horneados en el dibujo.
+            Image(
+                provider = ImageProvider(if (p.dark) R.drawable.ic_w_compass else R.drawable.ic_w_compass_claro),
+                contentDescription = null,
+                modifier = GlanceModifier.size(32.dp).padding(2.dp),
+            )
             Spacer(GlanceModifier.width(9.dp))
             Text(
                 text = face.name,
                 style = TextStyle(color = ColorProvider(p.ink), fontSize = 19.sp, fontWeight = FontWeight.Bold),
                 modifier = GlanceModifier.defaultWeight().semantics { testTag = "w-nombre" },
             )
-            if (face.kind != AsesorFace.SIN_FOTO) {
+            if (face.kind != AsesorFace.SIN_FOTO && face.kind != AsesorFace.CON_LLAVE) {
                 val ojo = when (face.mode) {
                     AsesorMode.HIDE -> R.drawable.ic_w_eye_off
                     AsesorMode.LOCK -> R.drawable.ic_w_lock
                     else -> R.drawable.ic_w_eye
                 }
-                Image(
-                    provider = ImageProvider(ojo),
-                    contentDescription = if (face.en) "Amounts" else "Montos",
-                    modifier = GlanceModifier.size(40.dp).padding(9.dp)
+                // La caja del ojo mide 23 de ancho: su glifo de 22 queda
+                // centrado a 11.5 del borde, el eje de la luciérnaga de
+                // la maqueta (el ojo de la maqueta se sale 8.5 del
+                // contenido; aquí el centro cae en el mismo sitio).
+                Box(
+                    modifier = GlanceModifier.width(23.dp).height(40.dp)
                         .clickable(actionStartActivity(
                             Intent(ctx, AsesorModeActivity::class.java)
                                 .setData(Uri.parse("faro-widget://mode/${face.appWidgetId}"))
                                 .putExtra(AsesorModeActivity.EXTRA_WIDGET, face.appWidgetId)
                                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                         )),
-                    colorFilter = ColorFilter.tint(ColorProvider(p.muted)),
-                )
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Image(
+                        provider = ImageProvider(ojo),
+                        contentDescription = if (face.en) "Amounts" else "Montos",
+                        modifier = GlanceModifier.size(22.dp),
+                        colorFilter = ColorFilter.tint(ColorProvider(p.muted)),
+                    )
+                }
             }
         }
-        Spacer(GlanceModifier.height(10.dp))
+        Spacer(GlanceModifier.height(9.dp))
         Box(modifier = GlanceModifier.fillMaxWidth().height(1.dp).background(p.line)) {}
-        Spacer(GlanceModifier.height(12.dp))
     }
 }
 
@@ -285,14 +311,16 @@ fun Torre(face: AsesorFace) {
     val dark = (ctx.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) != Configuration.UI_MODE_NIGHT_NO
     val p = paleta(dark)
     val size = LocalSize.current
-    val conDia = size.height >= 240.dp
+    val conDia = size.height >= 300.dp
     Column(
-        modifier = GlanceModifier.fillMaxSize().background(p.card).cornerRadius(24.dp).padding(16.dp),
+        modifier = GlanceModifier.fillMaxSize().background(p.card).cornerRadius(24.dp)
+            .padding(horizontal = 16.dp, vertical = 14.dp),
     ) {
         Cabecera(face, p)
         when (face.kind) {
             AsesorFace.SIN_FOTO -> {
                 Column {
+                    Spacer(GlanceModifier.height(10.dp))
                     Text(
                         text = if (face.en) "Open Faro once" else "Abre Faro una vez",
                         style = TextStyle(color = ColorProvider(p.ink), fontSize = 17.sp, fontWeight = FontWeight.Bold),
@@ -305,137 +333,114 @@ fun Torre(face: AsesorFace) {
                 }
             }
             AsesorFace.CON_LLAVE -> {
+                // La cara con llave de la maqueta: sin ojo, sin puertas;
+                // el candado centrado y la carta entera abre la app.
                 Column(
-                    modifier = GlanceModifier.fillMaxWidth().clickable(actionStartActivity(openGo(ctx, "asesor"))),
+                    modifier = GlanceModifier.fillMaxWidth()
+                        .clickable(actionStartActivity(openGo(ctx, "asesor"))),
+                    horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
+                    Spacer(GlanceModifier.height(20.dp))
                     Image(
                         provider = ImageProvider(R.drawable.ic_w_lock),
                         contentDescription = null,
-                        modifier = GlanceModifier.size(26.dp),
-                        colorFilter = ColorFilter.tint(ColorProvider(p.amber)),
+                        modifier = GlanceModifier.size(30.dp),
+                        colorFilter = ColorFilter.tint(ColorProvider(p.muted)),
                     )
-                    Spacer(GlanceModifier.height(8.dp))
+                    Spacer(GlanceModifier.height(9.dp))
                     Text(
                         text = if (face.en) "Faro is locked" else "Faro está con llave",
-                        style = TextStyle(color = ColorProvider(p.ink), fontSize = 17.sp, fontWeight = FontWeight.Bold),
+                        style = TextStyle(color = ColorProvider(p.ink), fontSize = 15.5.sp, fontWeight = FontWeight.Bold),
                         modifier = GlanceModifier.semantics { testTag = "w-llave" },
                     )
-                    Spacer(GlanceModifier.height(4.dp))
+                    Spacer(GlanceModifier.height(3.dp))
                     Text(
                         text = if (face.en) "Tap to open it with your key" else "Toca para abrirlo con tu llave",
                         style = TextStyle(color = ColorProvider(p.muted), fontSize = 12.5.sp),
                     )
+                    Spacer(GlanceModifier.height(10.dp))
                 }
             }
             AsesorFace.SIN_DATO -> {
-                Column {
-                    Text(
-                        text = if (face.en) "No data yet" else "Sin dato",
-                        style = TextStyle(color = ColorProvider(p.ink), fontSize = 24.sp, fontWeight = FontWeight.Bold),
-                        modifier = GlanceModifier.semantics { testTag = "w-sindato" },
-                    )
-                    Spacer(GlanceModifier.height(4.dp))
-                    Text(
-                        text = if (face.en) "Your book updates when you open Faro" else "Tu libro se actualiza al abrir Faro",
-                        style = TextStyle(color = ColorProvider(p.muted), fontSize = 12.5.sp),
-                    )
-                    Spacer(GlanceModifier.height(12.dp))
-                    Puertas(face, p)
-                }
+                QuedaRow(face, p, conCifra = false)
+                Spacer(GlanceModifier.height(12.dp))
+                AskPill(face, p)
             }
             else -> {
-                Column {
-                    Text(
-                        text = if (face.en) "YOU CAN SPEND TODAY" else "PUEDES GASTAR HOY",
-                        style = TextStyle(color = ColorProvider(p.muted), fontSize = 10.5.sp, fontWeight = FontWeight.Bold),
-                    )
-                    Spacer(GlanceModifier.height(2.dp))
-                    Row(verticalAlignment = Alignment.Bottom) {
-                        Text(
-                            text = face.figure,
-                            style = TextStyle(color = ColorProvider(p.ink), fontSize = 32.sp, fontWeight = FontWeight.Bold),
-                            modifier = GlanceModifier.semantics { testTag = "w-figura" },
-                        )
-                        if (face.pace != null) {
-                            Spacer(GlanceModifier.width(10.dp))
-                            Text(
-                                text = face.pace,
-                                style = TextStyle(color = ColorProvider(p.amber), fontSize = 12.sp, fontWeight = FontWeight.Bold),
-                                modifier = GlanceModifier.padding(bottom = 5.dp).semantics { testTag = "w-ritmo" },
-                            )
-                        }
-                    }
-                    Spacer(GlanceModifier.height(3.dp))
-                    Text(
-                        text = if (face.en) "Your payments are already set aside through the close" else "Ya apartados tus pagos hasta el cierre",
-                        style = TextStyle(color = ColorProvider(p.muted), fontSize = 12.5.sp),
-                    )
-                    Spacer(GlanceModifier.height(12.dp))
-                    Puertas(face, p)
-                }
+                QuedaRow(face, p, conCifra = true)
+                Spacer(GlanceModifier.height(12.dp))
+                AskPill(face, p)
                 if (conDia) {
-                    Column {
-                        Spacer(GlanceModifier.height(14.dp))
-                        Row(modifier = GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                            Text(
-                                text = if (face.en) "Your day" else "Tu día",
-                                style = TextStyle(color = ColorProvider(p.ink), fontSize = 13.sp, fontWeight = FontWeight.Bold),
-                                modifier = GlanceModifier.defaultWeight(),
-                            )
-                            PuertaDia(face, p, R.drawable.ic_w_camera, if (face.en) "Camera" else "Cámara", islaIntent(ctx, "camera"))
-                            Spacer(GlanceModifier.width(8.dp))
-                            PuertaDia(face, p, R.drawable.ic_w_image, if (face.en) "Images" else "Imágenes", islaIntent(ctx, "pick"))
-                        }
-                        if (face.dueText != null) {
-                            Spacer(GlanceModifier.height(10.dp))
-                            FilaDia(face, p, face.dueText, face.dueAmt, openGo(ctx, face.dueGo), "w-vence")
-                        }
-                        if (face.topText != null) {
-                            Spacer(GlanceModifier.height(8.dp))
-                            FilaDia(face, p, face.topText, face.topAmt, openGo(ctx, "asesor"), "w-ayer")
-                        }
+                    Spacer(GlanceModifier.height(10.dp))
+                    PuertasDia(face, p)
+                    ResumenDia(face, p)
+                }
+            }
+        }
+    }
+}
+
+/**
+ * El bloque de la Queda, como en la maqueta: a la izquierda la etiqueta,
+ * la cifra con su ritmo, el porqué y los días al pie; a la derecha la
+ * caja de Asentar, angosta y de la altura entera del bloque. Sin cifra,
+ * la palabra «Sin dato» ocupa el sitio de la cifra y el pie no va.
+ */
+@Composable
+private fun QuedaRow(face: AsesorFace, p: Paleta, conCifra: Boolean) {
+    val ctx = LocalContext.current
+    Spacer(GlanceModifier.height(10.dp))
+    Row(modifier = GlanceModifier.fillMaxWidth()) {
+        Column(modifier = GlanceModifier.defaultWeight()) {
+            Text(
+                text = if (face.en) "YOU CAN SPEND TODAY" else "PUEDES GASTAR HOY",
+                style = TextStyle(color = ColorProvider(p.muted), fontSize = 11.sp, fontWeight = FontWeight.Medium),
+            )
+            Spacer(GlanceModifier.height(1.dp))
+            if (conCifra) {
+                Row(verticalAlignment = Alignment.Bottom) {
+                    Text(
+                        text = face.figure,
+                        style = TextStyle(color = ColorProvider(p.ink), fontSize = 30.sp, fontWeight = FontWeight.Bold),
+                        modifier = GlanceModifier.semantics { testTag = "w-figura" },
+                    )
+                    if (face.pace != null) {
+                        Spacer(GlanceModifier.width(9.dp))
+                        Text(
+                            text = face.pace,
+                            style = TextStyle(color = ColorProvider(p.amber), fontSize = 12.sp, fontWeight = FontWeight.Bold),
+                            modifier = GlanceModifier.padding(bottom = 4.dp).semantics { testTag = "w-ritmo" },
+                        )
                     }
                 }
-                Spacer(GlanceModifier.height(10.dp))
+            } else {
+                Text(
+                    text = if (face.en) "No data" else "Sin dato",
+                    style = TextStyle(color = ColorProvider(p.muted), fontSize = 22.sp, fontWeight = FontWeight.Bold),
+                    modifier = GlanceModifier.semantics { testTag = "w-sindato" },
+                )
+            }
+            Spacer(GlanceModifier.height(2.dp))
+            Text(
+                text = if (conCifra) {
+                    if (face.en) "Your payments are already set aside through the close" else "Ya apartados tus pagos hasta el cierre"
+                } else {
+                    if (face.en) "Your book updates when you open Faro" else "Tu libro se actualiza al abrir Faro"
+                },
+                style = TextStyle(color = ColorProvider(p.ink2), fontSize = 12.5.sp),
+            )
+            if (conCifra) {
+                Spacer(GlanceModifier.height(7.dp))
                 Text(
                     text = face.daysText,
                     style = TextStyle(color = ColorProvider(p.muted), fontSize = 11.5.sp),
                 )
             }
         }
-    }
-}
-
-/** La barra de pregunta y la caja de Asentar, las dos puertas al Asesor. */
-@Composable
-private fun Puertas(face: AsesorFace, p: Paleta) {
-    val ctx = LocalContext.current
-    Row(modifier = GlanceModifier.fillMaxWidth()) {
-        Box(
-            modifier = GlanceModifier.defaultWeight().height(48.dp).background(p.askBorder).cornerRadius(14.dp).padding(1.dp),
-        ) {
-            Row(
-                modifier = GlanceModifier.fillMaxSize().background(p.askFill).cornerRadius(13.dp)
-                    .padding(horizontal = 12.dp)
-                    .clickable(actionStartActivity(openGo(ctx, "asesor"))),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = if (face.en) "How can I help you?" else "¿Cómo puedo ayudarte?",
-                    style = TextStyle(color = ColorProvider(p.muted), fontSize = 13.5.sp),
-                    modifier = GlanceModifier.defaultWeight(),
-                )
-                Image(
-                    provider = ImageProvider(R.drawable.ic_w_mic),
-                    contentDescription = null,
-                    modifier = GlanceModifier.size(19.dp),
-                    colorFilter = ColorFilter.tint(ColorProvider(p.amber)),
-                )
-            }
-        }
-        Spacer(GlanceModifier.width(10.dp))
+        Spacer(GlanceModifier.width(12.dp))
         Column(
-            modifier = GlanceModifier.width(84.dp).height(48.dp).background(p.plate).cornerRadius(14.dp)
+            modifier = GlanceModifier.width(54.dp).fillMaxHeight().background(p.plate).cornerRadius(12.dp)
+                .border(1.dp, ColorProvider(p.line), 12.dp)
                 .clickable(actionStartActivity(openGo(ctx, "asesor"))),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalAlignment = Alignment.CenterVertically,
@@ -443,68 +448,163 @@ private fun Puertas(face: AsesorFace, p: Paleta) {
             Image(
                 provider = ImageProvider(R.drawable.ic_w_plus),
                 contentDescription = null,
-                modifier = GlanceModifier.size(17.dp),
-                colorFilter = ColorFilter.tint(ColorProvider(p.ink)),
+                modifier = GlanceModifier.size(16.dp),
+                colorFilter = ColorFilter.tint(ColorProvider(p.ink2)),
             )
+            Spacer(GlanceModifier.height(2.dp))
             Text(
                 text = if (face.en) "Add" else "Asentar",
-                style = TextStyle(color = ColorProvider(p.ink), fontSize = 12.5.sp, fontWeight = FontWeight.Bold),
+                style = TextStyle(color = ColorProvider(p.ink), fontSize = 10.5.sp, fontWeight = FontWeight.Bold),
             )
         }
     }
 }
 
+/** La barra de pregunta: una píldora entera, con su micrófono dentro. */
 @Composable
-private fun PuertaDia(face: AsesorFace, p: Paleta, icon: Int, label: String, intent: Intent) {
+private fun AskPill(face: AsesorFace, p: Paleta) {
+    val ctx = LocalContext.current
+    Box(
+        modifier = GlanceModifier.fillMaxWidth().height(42.dp).background(p.askFill).cornerRadius(21.dp)
+            .border(1.dp, ColorProvider(p.askBorder), 21.dp)
+            .clickable(actionStartActivity(openGo(ctx, "asesor"))),
+        contentAlignment = Alignment.CenterStart,
+    ) {
+        Row(
+            modifier = GlanceModifier.fillMaxWidth().padding(horizontal = 14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = if (face.en) "How can I help you?" else "¿Cómo puedo ayudarte?",
+                style = TextStyle(color = ColorProvider(p.muted), fontSize = 13.5.sp),
+                modifier = GlanceModifier.defaultWeight(),
+            )
+            Image(
+                provider = ImageProvider(R.drawable.ic_w_mic),
+                contentDescription = null,
+                modifier = GlanceModifier.size(17.dp),
+                colorFilter = ColorFilter.tint(ColorProvider(p.amber)),
+            )
+        }
+    }
+}
+
+/** Las puertas del día: Cámara e Imágenes, dos puertas enteras. */
+@Composable
+private fun PuertasDia(face: AsesorFace, p: Paleta) {
+    val ctx = LocalContext.current
+    Row(modifier = GlanceModifier.fillMaxWidth()) {
+        Puerta(face, p, R.drawable.ic_w_camera, if (face.en) "Camera" else "Cámara", islaIntent(ctx, "camera"), GlanceModifier.defaultWeight())
+        Spacer(GlanceModifier.width(8.dp))
+        Puerta(face, p, R.drawable.ic_w_image, if (face.en) "Images" else "Imágenes", islaIntent(ctx, "pick"), GlanceModifier.defaultWeight())
+    }
+}
+
+@Composable
+private fun Puerta(face: AsesorFace, p: Paleta, icon: Int, label: String, intent: Intent, modifier: GlanceModifier) {
+    Box(
+        modifier = modifier.height(42.dp).background(p.plate).cornerRadius(12.dp)
+            .border(1.dp, ColorProvider(p.line), 12.dp)
+            .clickable(actionStartActivity(intent)),
+        contentAlignment = Alignment.Center,
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Image(
+                provider = ImageProvider(icon),
+                contentDescription = null,
+                modifier = GlanceModifier.size(15.dp),
+                colorFilter = ColorFilter.tint(ColorProvider(p.ink2)),
+            )
+            Spacer(GlanceModifier.width(7.dp))
+            Text(
+                text = label,
+                style = TextStyle(color = ColorProvider(p.ink), fontSize = 13.sp, fontWeight = FontWeight.Bold),
+            )
+        }
+    }
+}
+
+/**
+ * El resumen del día, sin tarjeta: una raya y filas. La hora de la
+ * pastilla es la hora de la foto, la misma que la página estampa.
+ */
+@Composable
+private fun ResumenDia(face: AsesorFace, p: Paleta) {
+    val ctx = LocalContext.current
+    Column {
+        Spacer(GlanceModifier.height(12.dp))
+        Box(modifier = GlanceModifier.fillMaxWidth().height(1.dp).background(p.line)) {}
+        Spacer(GlanceModifier.height(11.dp))
+        Row(modifier = GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Box(modifier = GlanceModifier.size(22.dp), contentAlignment = Alignment.Center) {
+                Image(
+                    provider = ImageProvider(R.drawable.ic_w_sun),
+                    contentDescription = null,
+                    modifier = GlanceModifier.size(15.dp),
+                    colorFilter = ColorFilter.tint(ColorProvider(p.amber)),
+                )
+            }
+            Spacer(GlanceModifier.width(7.dp))
+            Text(
+                text = if (face.en) "YOUR DAY IN BRIEF" else "TU DÍA EN BREVE",
+                style = TextStyle(color = ColorProvider(p.muted), fontSize = 10.5.sp, fontWeight = FontWeight.Bold),
+                modifier = GlanceModifier.defaultWeight(),
+            )
+            if (face.hourText.isNotEmpty()) {
+                Box(
+                    modifier = GlanceModifier.cornerRadius(99.dp)
+                        .border(1.dp, ColorProvider(p.line2), 99.dp)
+                        .padding(horizontal = 8.dp, vertical = 2.dp),
+                ) {
+                    Text(
+                        text = face.hourText,
+                        style = TextStyle(color = ColorProvider(p.ink2), fontSize = 10.sp, fontWeight = FontWeight.Bold),
+                    )
+                }
+            }
+        }
+        if (face.dueText != null) {
+            Spacer(GlanceModifier.height(2.dp))
+            FilaResumen(face, p, R.drawable.ic_w_bolt, p.bolt, face.dueText, face.dueAmt, openGo(ctx, face.dueGo), "w-vence")
+        }
+        if (face.topText != null) {
+            if (face.dueText != null) {
+                Box(modifier = GlanceModifier.fillMaxWidth().height(1.dp).background(p.line)) {}
+            }
+            FilaResumen(face, p, R.drawable.ic_w_chart, p.rose, face.topText, face.topAmt, openGo(ctx, "asesor"), "w-ayer")
+        }
+    }
+}
+
+@Composable
+private fun FilaResumen(face: AsesorFace, p: Paleta, icon: Int, tinte: Color, texto: String, amt: String?, intent: Intent, tag: String) {
     Row(
-        modifier = GlanceModifier.background(p.plate).cornerRadius(10.dp)
-            .padding(horizontal = 10.dp, vertical = 7.dp)
+        modifier = GlanceModifier.fillMaxWidth().padding(vertical = 7.dp)
             .clickable(actionStartActivity(intent)),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Image(
-            provider = ImageProvider(icon),
-            contentDescription = null,
-            modifier = GlanceModifier.size(15.dp),
-            colorFilter = ColorFilter.tint(ColorProvider(p.amber)),
-        )
-        Spacer(GlanceModifier.width(6.dp))
-        Text(
-            text = label,
-            style = TextStyle(color = ColorProvider(p.ink), fontSize = 12.sp, fontWeight = FontWeight.Medium),
-        )
-    }
-}
-
-@Composable
-private fun FilaDia(face: AsesorFace, p: Paleta, texto: String, amt: String?, intent: Intent, tag: String) {
-    Row(
-        modifier = GlanceModifier.fillMaxWidth().clickable(actionStartActivity(intent)),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Box(
-            modifier = GlanceModifier.size(26.dp).background(p.plate).cornerRadius(7.dp),
-            contentAlignment = Alignment.Center,
-        ) {
+        Box(modifier = GlanceModifier.size(22.dp), contentAlignment = Alignment.Center) {
             Image(
-                provider = ImageProvider(R.drawable.ic_w_receipt),
+                provider = ImageProvider(icon),
                 contentDescription = null,
-                modifier = GlanceModifier.size(14.dp),
-                colorFilter = ColorFilter.tint(ColorProvider(p.muted)),
+                modifier = GlanceModifier.size(15.dp),
+                colorFilter = ColorFilter.tint(ColorProvider(tinte)),
             )
         }
-        Spacer(GlanceModifier.width(8.dp))
+        Spacer(GlanceModifier.width(9.dp))
         Text(
             text = texto,
-            style = TextStyle(color = ColorProvider(p.muted), fontSize = 12.sp),
+            style = TextStyle(color = ColorProvider(p.ink2), fontSize = 13.sp),
             modifier = GlanceModifier.defaultWeight().semantics { testTag = tag },
         )
         if (amt != null) {
             Spacer(GlanceModifier.width(8.dp))
             Text(
                 text = amt,
-                style = TextStyle(color = ColorProvider(p.ink), fontSize = 12.sp, fontWeight = FontWeight.Bold),
+                style = TextStyle(color = ColorProvider(p.ink), fontSize = 14.5.sp, fontWeight = FontWeight.Bold),
             )
         }
     }
 }
+
+

@@ -57,7 +57,7 @@ class AsesorShotsTest {
 
     @Test fun torreConDia() = runGlanceAppWidgetUnitTest {
         setContext(ctx())
-        setAppWidgetSize(DpSize(360.dp, 292.dp))
+        setAppWidgetSize(DpSize(342.dp, 421.dp))
         provideComposable { Torre(cara(foto(), AsesorMode.SHOW)) }
         onNode(hasTestTag("w-nombre")).assert(hasText("Asesor de Faro"))
         onNode(hasTestTag("w-figura")).assert(hasText("$1,110.36"))
@@ -68,7 +68,7 @@ class AsesorShotsTest {
 
     @Test fun torreCortaSinDia() = runGlanceAppWidgetUnitTest {
         setContext(ctx())
-        setAppWidgetSize(DpSize(360.dp, 196.dp))
+        setAppWidgetSize(DpSize(342.dp, 234.dp))
         provideComposable { Torre(cara(foto(), AsesorMode.SHOW)) }
         onNode(hasTestTag("w-figura")).assert(hasText("$1,110.36"))
         onNode(hasTestTag("w-vence")).assertDoesNotExist()
