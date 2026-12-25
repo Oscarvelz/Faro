@@ -1,0 +1,4 @@
+/* La conversación de `../monto-hilo/charla.ts` con la séptima pieza. Si nadie entendió un turno, el gasto no se olvida, salvo que el turno trajera una cifra, una parte o un «sin»: entonces la cuenta anterior ya no es la que la persona tiene en la cabeza. */
+import { Charla as C } from "../monto-hilo/charla.ts"; import { MontoHilo7, trae } from "./pieza.ts"; type A = "es" | "en"; type Modo = "motor" | "hilo" | "piezas" | "todo";
+export class Charla extends C { constructor(l: any, a: A, h: string, modo: Modo, uso: any = "completo", sigue = true) { super(l, a, h, modo, uso, sigue); this.mh = new MontoHilo7(a, h); }
+  turno(q: string): { r: any; de: string; entera?: string } { const g = this.mh.g, z = super.turno(q); if (g && !trae(q, this.mh.a) && !this.mh.g && z.de === "motor" && (z.r.kind === "unknown" || /no logro aplicarlo|can't apply that change|couldn't apply/.test(String(z.r.v ?? "")))) this.mh.g = g; return z; } }
