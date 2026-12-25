@@ -1,0 +1,2 @@
+import { test } from "node:test"; import assert from "node:assert/strict"; import { total } from "../monto-hilo/pieza.ts"; import { M as M1 } from "../monto-hilo/material.ts"; import { MontoHilo3 } from "./pieza.ts"; import { M } from "./material.ts";
+for (const [a, q1, q2, n] of [...M1, ...M]) test(`${q1} → ${q2}`, () => { const h = new MontoHilo3(a, "2026-11-19"); h.anota(q1); const g = h.lee(q2); assert.equal(g ? total(g) : null, n); });
