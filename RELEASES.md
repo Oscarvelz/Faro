@@ -9177,3 +9177,37 @@ Sin enmiendas de Canon. La verificación de
 vuelta a Inspiration va con los números en
 vivo de esta versión.
 Corrida: 7.921 pruebas, tipos en cero; el mismo conjunto de fallos que la 1052, sitio por sitio (los cuatro parados y las seis deudas de la 1047); ninguno de esta ola.
+
+## 1.3.1054 — LA CAJA PREGUNTA UNA SOLA COSA
+
+El paquete de Inspiration
+(~/workspace/faro-curas-2026-12-24/pregunta-asesor/,
+con su PREGUNTA.md), publicación APARTE por
+orden expresa de Oscar del 2026-12-24 («que
+sea una publicación aparte» y «No más
+preguntas genéricas»), integrado en Canon
+detrás de la cabecera. El ask-box.tsx entero
+entra al por mayor; su diff contra el árbol
+de la 1053 son exactamente los tres toques,
+leídos por mi mano: fuera el import de
+samples, fuera el estado sampleIdx, y el
+placeholder nuevo.
+
+El campo de Preguntar trae una sola
+pregunta: «¿Cómo puedo ayudarte?» / "How can
+I help you?". La rueda de preguntas
+genéricas de la 1.3.538 se retira entera y
+con ella se borran los dos archivos que solo
+ella usaba, src/lib/faro/samples.ts y
+src/lib/faro/samples.test.ts; verificado
+por mi mano que en todo src/ solo el
+ask-box y esa cerca consumían el módulo
+(las demás apariciones de la palabra son
+los samples del gesto en shell.tsx, otra
+cosa). Las sugerencias bajo el campo no se
+tocan: salen del libro, no eran la rueda.
+
+Sin enmiendas de Canon. La verificación de
+vuelta a Inspiration va con los números en
+vivo de esta versión.
+Corrida: 7.917 pruebas (cuatro menos: las de la cerca borrada de samples), tipos en cero; el mismo conjunto de fallos que la 1053, sitio por sitio; ninguno de esta ola.
