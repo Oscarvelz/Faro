@@ -9142,3 +9142,38 @@ Sin enmiendas de Canon. La verificación de
 vuelta a Inspiration va con los números en
 vivo de esta versión, como quedó asentado.
 Corrida: 7.921 pruebas, tipos en cero; el mismo conjunto de fallos que la 1051, sitio por sitio (los cuatro parados y las seis deudas de la 1047); ninguno de esta ola.
+
+## 1.3.1053 — LA CABECERA DEL ASESOR DICE SU NOMBRE
+
+El paquete chico de Inspiration
+(~/workspace/faro-curas-2026-12-24/cabecera-asesor/,
+con su CABECERA.md), por orden de Oscar del
+2026-12-24 sobre su captura del Asesor en la
+app («Asesor de Faro, on top?» y «Centra la
+ayudita», y su línea roja sobre la foto para
+el alineamiento absoluto), integrado en
+Canon detrás de las cuatro curas. Los tres
+archivos enteros (advisorname.ts,
+advisorname.test.ts, advisor2.css, este
+último en su forma refrescada de las 18:35)
+entran al por mayor; el diff contra el árbol
+de la 1052 son solo las tres curas, leído
+por mi mano:
+
+1. Sin nombre propio, la cabecera dice
+«Asesor de Faro» (EN «Faro Advisor»); con
+nombre propio, el nombre solo, como
+siempre. Su cerca: 18 de 18 en Canon.
+2. La ayudita centrada con el nombre: la
+regla de la ayuda gana translateY(-0.3px).
+3. El alineamiento absoluto de la cabecera:
+.ask-head strong gana translateY(-1.3px);
+medidos por centroide de tinta en el banco
+de Inspiration, los tres centros (compás,
+título, ayuda) caen en la misma línea con
+delta de 0.3 px o menos.
+
+Sin enmiendas de Canon. La verificación de
+vuelta a Inspiration va con los números en
+vivo de esta versión.
+Corrida: 7.921 pruebas, tipos en cero; el mismo conjunto de fallos que la 1052, sitio por sitio (los cuatro parados y las seis deudas de la 1047); ninguno de esta ola.
