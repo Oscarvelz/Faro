@@ -223,16 +223,12 @@ private fun islaIntent(ctx: Context, cual: String): Intent =
         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
 
 @Composable
-fun Torre(face: AsesorFace) {
+private fun Cabecera(face: AsesorFace, p: Paleta) {
     val ctx = LocalContext.current
-    val dark = (ctx.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) != Configuration.UI_MODE_NIGHT_NO
-    val p = paleta(dark)
-    val size = LocalSize.current
-    val conDia = size.height >= 240.dp
-    Column(
-        modifier = GlanceModifier.fillMaxSize().background(p.card).cornerRadius(24.dp).padding(16.dp),
-    ) {
-        // Cabecera: el compás, el nombre y el ojo en su eje.
+    // La cabecera en su propia columna: Glance corta toda columna a 10
+    // hijos directos al pasar a RemoteViews; la torre se compone de
+    // bloques anidados para que ningún bloque pase de diez.
+    Column {
         Row(modifier = GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Box(
                 modifier = GlanceModifier.size(32.dp).background(p.plate).cornerRadius(9.dp),
@@ -274,17 +270,33 @@ fun Torre(face: AsesorFace) {
         Spacer(GlanceModifier.height(10.dp))
         Box(modifier = GlanceModifier.fillMaxWidth().height(1.dp).background(p.line)) {}
         Spacer(GlanceModifier.height(12.dp))
+    }
+}
+
+@Composable
+fun Torre(face: AsesorFace) {
+    val ctx = LocalContext.current
+    val dark = (ctx.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) != Configuration.UI_MODE_NIGHT_NO
+    val p = paleta(dark)
+    val size = LocalSize.current
+    val conDia = size.height >= 240.dp
+    Column(
+        modifier = GlanceModifier.fillMaxSize().background(p.card).cornerRadius(24.dp).padding(16.dp),
+    ) {
+        Cabecera(face, p)
         when (face.kind) {
             AsesorFace.SIN_FOTO -> {
-                Text(
-                    text = if (face.en) "Open Faro once" else "Abre Faro una vez",
-                    style = TextStyle(color = ColorProvider(p.ink), fontSize = 17.sp, fontWeight = FontWeight.Bold),
-                )
-                Spacer(GlanceModifier.height(4.dp))
-                Text(
-                    text = if (face.en) "Your Advisor is drawn from your book." else "Tu Asesor se dibuja desde tu libro.",
-                    style = TextStyle(color = ColorProvider(p.muted), fontSize = 12.5.sp),
-                )
+                Column {
+                    Text(
+                        text = if (face.en) "Open Faro once" else "Abre Faro una vez",
+                        style = TextStyle(color = ColorProvider(p.ink), fontSize = 17.sp, fontWeight = FontWeight.Bold),
+                    )
+                    Spacer(GlanceModifier.height(4.dp))
+                    Text(
+                        text = if (face.en) "Your Advisor is drawn from your book." else "Tu Asesor se dibuja desde tu libro.",
+                        style = TextStyle(color = ColorProvider(p.muted), fontSize = 12.5.sp),
+                    )
+                }
             }
             AsesorFace.CON_LLAVE -> {
                 Column(
@@ -310,67 +322,72 @@ fun Torre(face: AsesorFace) {
                 }
             }
             AsesorFace.SIN_DATO -> {
-                Text(
-                    text = if (face.en) "No data yet" else "Sin dato",
-                    style = TextStyle(color = ColorProvider(p.ink), fontSize = 24.sp, fontWeight = FontWeight.Bold),
-                    modifier = GlanceModifier.semantics { testTag = "w-sindato" },
-                )
-                Spacer(GlanceModifier.height(4.dp))
-                Text(
-                    text = if (face.en) "Your book updates when you open Faro" else "Tu libro se actualiza al abrir Faro",
-                    style = TextStyle(color = ColorProvider(p.muted), fontSize = 12.5.sp),
-                )
-                Spacer(GlanceModifier.height(12.dp))
-                Puertas(face, p)
+                Column {
+                    Text(
+                        text = if (face.en) "No data yet" else "Sin dato",
+                        style = TextStyle(color = ColorProvider(p.ink), fontSize = 24.sp, fontWeight = FontWeight.Bold),
+                        modifier = GlanceModifier.semantics { testTag = "w-sindato" },
+                    )
+                    Spacer(GlanceModifier.height(4.dp))
+                    Text(
+                        text = if (face.en) "Your book updates when you open Faro" else "Tu libro se actualiza al abrir Faro",
+                        style = TextStyle(color = ColorProvider(p.muted), fontSize = 12.5.sp),
+                    )
+                    Spacer(GlanceModifier.height(12.dp))
+                    Puertas(face, p)
+                }
             }
             else -> {
-                Text(
-                    text = if (face.en) "YOU CAN SPEND TODAY" else "PUEDES GASTAR HOY",
-                    style = TextStyle(color = ColorProvider(p.muted), fontSize = 10.5.sp, fontWeight = FontWeight.Bold),
-                )
-                Spacer(GlanceModifier.height(2.dp))
-                Row(verticalAlignment = Alignment.Bottom) {
+                Column {
                     Text(
-                        text = face.figure,
-                        style = TextStyle(color = ColorProvider(p.ink), fontSize = 32.sp, fontWeight = FontWeight.Bold),
-                        modifier = GlanceModifier.semantics { testTag = "w-figura" },
+                        text = if (face.en) "YOU CAN SPEND TODAY" else "PUEDES GASTAR HOY",
+                        style = TextStyle(color = ColorProvider(p.muted), fontSize = 10.5.sp, fontWeight = FontWeight.Bold),
                     )
-                    if (face.pace != null) {
-                        Spacer(GlanceModifier.width(10.dp))
+                    Spacer(GlanceModifier.height(2.dp))
+                    Row(verticalAlignment = Alignment.Bottom) {
                         Text(
-                            text = face.pace,
-                            style = TextStyle(color = ColorProvider(p.amber), fontSize = 12.sp, fontWeight = FontWeight.Bold),
-                            modifier = GlanceModifier.padding(bottom = 5.dp).semantics { testTag = "w-ritmo" },
+                            text = face.figure,
+                            style = TextStyle(color = ColorProvider(p.ink), fontSize = 32.sp, fontWeight = FontWeight.Bold),
+                            modifier = GlanceModifier.semantics { testTag = "w-figura" },
                         )
+                        if (face.pace != null) {
+                            Spacer(GlanceModifier.width(10.dp))
+                            Text(
+                                text = face.pace,
+                                style = TextStyle(color = ColorProvider(p.amber), fontSize = 12.sp, fontWeight = FontWeight.Bold),
+                                modifier = GlanceModifier.padding(bottom = 5.dp).semantics { testTag = "w-ritmo" },
+                            )
+                        }
                     }
+                    Spacer(GlanceModifier.height(3.dp))
+                    Text(
+                        text = if (face.en) "Your payments are already set aside through the close" else "Ya apartados tus pagos hasta el cierre",
+                        style = TextStyle(color = ColorProvider(p.muted), fontSize = 12.5.sp),
+                    )
+                    Spacer(GlanceModifier.height(12.dp))
+                    Puertas(face, p)
                 }
-                Spacer(GlanceModifier.height(3.dp))
-                Text(
-                    text = if (face.en) "Your payments are already set aside through the close" else "Ya apartados tus pagos hasta el cierre",
-                    style = TextStyle(color = ColorProvider(p.muted), fontSize = 12.5.sp),
-                )
-                Spacer(GlanceModifier.height(12.dp))
-                Puertas(face, p)
                 if (conDia) {
-                    Spacer(GlanceModifier.height(14.dp))
-                    // El Día: sus dos puertas y la bandeja compuesta por la página.
-                    Row(modifier = GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                        Text(
-                            text = if (face.en) "Your day" else "Tu día",
-                            style = TextStyle(color = ColorProvider(p.ink), fontSize = 13.sp, fontWeight = FontWeight.Bold),
-                            modifier = GlanceModifier.defaultWeight(),
-                        )
-                        PuertaDia(face, p, R.drawable.ic_w_camera, if (face.en) "Camera" else "Cámara", islaIntent(ctx, "camera"))
-                        Spacer(GlanceModifier.width(8.dp))
-                        PuertaDia(face, p, R.drawable.ic_w_image, if (face.en) "Images" else "Imágenes", islaIntent(ctx, "pick"))
-                    }
-                    if (face.dueText != null) {
-                        Spacer(GlanceModifier.height(10.dp))
-                        FilaDia(face, p, face.dueText, face.dueAmt, openGo(ctx, face.dueGo), "w-vence")
-                    }
-                    if (face.topText != null) {
-                        Spacer(GlanceModifier.height(8.dp))
-                        FilaDia(face, p, face.topText, face.topAmt, openGo(ctx, "asesor"), "w-ayer")
+                    Column {
+                        Spacer(GlanceModifier.height(14.dp))
+                        Row(modifier = GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                            Text(
+                                text = if (face.en) "Your day" else "Tu día",
+                                style = TextStyle(color = ColorProvider(p.ink), fontSize = 13.sp, fontWeight = FontWeight.Bold),
+                                modifier = GlanceModifier.defaultWeight(),
+                            )
+                            PuertaDia(face, p, R.drawable.ic_w_camera, if (face.en) "Camera" else "Cámara", islaIntent(ctx, "camera"))
+                            Spacer(GlanceModifier.width(8.dp))
+                            PuertaDia(face, p, R.drawable.ic_w_image, if (face.en) "Images" else "Imágenes", islaIntent(ctx, "pick"))
+                        }
+                        if (face.dueText != null) {
+                            Spacer(GlanceModifier.height(10.dp))
+                            FilaDia(face, p, face.dueText, face.dueAmt, openGo(ctx, face.dueGo), "w-vence")
+                        }
+                        if (face.topText != null) {
+                            Spacer(GlanceModifier.height(8.dp))
+                            FilaDia(face, p, face.topText, face.topAmt, openGo(ctx, "asesor"), "w-ayer")
+                        }
                     }
                 }
                 Spacer(GlanceModifier.height(10.dp))

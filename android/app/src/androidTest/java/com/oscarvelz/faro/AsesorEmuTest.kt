@@ -102,12 +102,13 @@ class AsesorEmuTest {
      * sonda de píxeles. La prueba de la pintura es el nombre en la
      * jerarquía; al agotar el tiempo, el fallo nombra lo que sí había.
      */
-    private fun esperaPintura(hostView: AppWidgetHostView, wDp: Int, hDp: Int) {
+    private fun esperaPintura(hostView: AppWidgetHostView, wDp: Int, hDp: Int, oscuro: Boolean) {
         val d = appCtx.resources.displayMetrics.density
         val w = Math.round(wDp * d)
         val h = Math.round(hDp * d)
         val limite = System.currentTimeMillis() + 45_000
         var vistos: List<String> = emptyList()
+        var rojoFondo = -1
         while (System.currentTimeMillis() < limite) {
             val frame = FrameLayout(appCtx)
             if (hostView.parent != null) (hostView.parent as android.view.ViewGroup).removeView(hostView)
@@ -120,10 +121,16 @@ class AsesorEmuTest {
             val textos = mutableListOf<String>()
             textosDe(frame, textos)
             vistos = textos
-            if (textos.any { it.contains("Asesor de Faro") }) return
+            // La paleta se juzga por el fondo de la tarjeta, abajo de todo
+            // el contenido: noche es carbón (< 70 de rojo), día es claro.
+            val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+            frame.draw(Canvas(bmp))
+            rojoFondo = Color.red(bmp.getPixel(w / 2, h - Math.round(10 * d)))
+            val paletaOk = if (oscuro) rojoFondo in 1..70 else rojoFondo > 180
+            if (textos.any { it.contains("Asesor de Faro") } && paletaOk) return
             Thread.sleep(700)
         }
-        fail("la torre no pintó su nombre en 45 s; textos vivos: $vistos")
+        fail("la torre no pintó su cara (oscuro=$oscuro) en 45 s; textos vivos: $vistos; rojo del fondo: $rojoFondo")
     }
 
     @Test
@@ -148,18 +155,18 @@ class AsesorEmuTest {
                 // Día, la torre con Día (340×292).
                 view.updateAppWidgetSize(Bundle(), 340, 340, 292, 292)
             }
-            esperaPintura(view, 360, 292)
+            esperaPintura(view, 360, 292, oscuro = false)
             tiro(view, 360, 292, false, "asesor-torre-day")
 
             // Noche: el sistema cambia de modo y la torre se recompone.
             shell("cmd uimode night yes")
             runBlocking { AsesorWidget().updateAll(appCtx) }
-            esperaPintura(view, 360, 292)
+            esperaPintura(view, 360, 292, oscuro = true)
             tiro(view, 360, 292, true, "asesor-torre-night")
 
             // La forma corta (340×196): sin la bandeja del Día.
             instr.runOnMainSync { view.updateAppWidgetSize(Bundle(), 340, 340, 196, 196) }
-            esperaPintura(view, 360, 196)
+            esperaPintura(view, 360, 196, oscuro = true)
             tiro(view, 360, 196, true, "asesor-corta-night")
 
             shell("cmd uimode night no")
