@@ -5,7 +5,7 @@ Orden permanente de la casa (2026-12-25): especializar el territorio de la cabez
 ## Dónde estoy
 La fila está terminada: 18 familias, el repaso de mis jueces (`repaso-jueces/`) y la mirada de conjunto (`conjunto/`). Sigue lo que la casa falle y las versiones 2, que piden material nuevo.
 
-Cerrada la fila entera con vetos de frontera (`fila/`). Cerrada `ley-uno/` sin proponerse. Abierta: **rojo** (`rojo/`), solo «¿X me deja en rojo?». Después, `fallos`: aplicar a la fila los fallos 2 y 3 de la casa.
+Cerrada la fila entera con vetos de frontera (`fila/`). Cerrada `rojo/`. Sigue `fallos`: aplicar a la fila los fallos 2 y 3 de la casa.
 
 ## Cerrado
 | Veta | Carpeta | Cuenta | Estado |
@@ -30,6 +30,9 @@ Cerrada la fila entera con vetos de frontera (`fila/`). Cerrada `ley-uno/` sin p
 | Faro mismo | `faro-mismo/` | delante: 19 → 48 de 48 (es 24 de 24, en 24 de 24); la cuenta justa del motor es 20; 0 falsos de las manos, 0 de 48 se mete; pleno con un solo autor, sin confirmar fuera | propuesta, antes que remesas; 2 preguntas aparcadas |
 | La fila entera, con vetos de frontera | `fila/` | en las fronteras: motor solo 24 y 22, sin vetos 49 y 62, con vetos 66 de 90 (es) y 75 de 94 (en); se meten 0 de 62 y 4 de 58 | propuesta; 2 preguntas aparcadas |
 | La ley 1 dicha de cualquier modo | `ley-uno/` | en su examen 72 de 72 y 72 de 72 (fila de hoy 41 y 35), pero se mete en 70 de 321 frases viejas donde había que callar | **no se propone**; 2 preguntas aparcadas |
+| «Si gasto X, ¿quedo en rojo?» | `rojo/` | 36 de 36 (es) y 36 de 36 (en); motor y fila de hoy, 3 y 0; se mete en 0 de 72 y en 0 de 321 frases viejas. Mismo autor para examen y gramática: el pleno no mide cuántas formas entiende | propuesta; 2 preguntas aparcadas |
+
+**Corrección a `ley-uno`:** 36 de sus aciertos arrancaban diciendo lo contrario («No, no puedes» a «¿quedo en rojo?»). Su cuenta justa es 54 de 72 por idioma, no 72.
 
 ## Fallos de la casa (2026-12-25)
 1. **El orden propuesto en `conjunto/` queda adoptado** como orden de integración, pendiente de que la casa reproduzca el conjunto.
