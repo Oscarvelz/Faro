@@ -1,0 +1,11 @@
+# Sello A · 2026-12-25T19:24:07Z · reglas, examen, piloto y juez, antes de la pieza
+2f67e7c4db73087b575a3d162c49dcd4b4fc50faedf6736a7ea65dd764cd55df  REGLAS.md
+d5976fba3b131cf63427f5f61b5d4fa22386ce8ca0c4210354f07c17b228530b  veta.json
+323b33961cb79422e04d092b8102b7a80b3a25ea3ba29a36487de84edb747750  juez.ts
+3f4c2fdde777bd39715d5e2ad3475e61f8a8359c3895ae459755a4b14ca5c71a  juicio/a-mano.json
+5d98c7b1cebaae83d390b81451bec0fa96f99fcabaf3bab6bc65b81a40e750cd  examen/armar.ts
+ed32419af1a60a81453879de9ac79f5eb43184339c6c790426bf22189d49a6c0  examen/examen.jsonl
+3fc637af881974483eb878c6613a65ad83ee0fc7bb4fa8eb9074b0d64df4e9fb  examen/frases.ts
+48c655d4b2e1a40c67d4945ceed8d5de1ae33895f034ee84e79ecc46d7624fbc  examen/libros.ts
+3fc637af881974483eb878c6613a65ad83ee0fc7bb4fa8eb9074b0d64df4e9fb  examen/frases.ts
+48c655d4b2e1a40c67d4945ceed8d5de1ae33895f034ee84e79ecc46d7624fbc  examen/libros.ts

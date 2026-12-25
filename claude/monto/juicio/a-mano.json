@@ -1,0 +1,289 @@
+[
+{
+"q": "¿puedo con la mitad de C$2180?",
+"clave": {
+"t": "bien",
+"si": true,
+"resto": 48800,
+"sin": 632800,
+"minor": 109000,
+"crudo": -60200
+},
+"r": {
+"kind": "answer",
+"v": "Sí, puedes con ese gasto. Tu queda de hoy es C$7,418; lo programado del mes te deja en C$1,578; con el gasto de una vez (C$1,090) el mes cierra en C$488."
+},
+"mano": "bien"
+},
+{
+"q": "¿puedo con la mitad de C$2180?",
+"clave": {
+"t": "bien",
+"si": true,
+"resto": 48800,
+"sin": 632800,
+"minor": 109000,
+"crudo": -60200
+},
+"r": {
+"kind": "answer",
+"v": "La mitad de C$2,180 es C$1,090. Sí, puedes con ese gasto. Tu queda de hoy es C$7,418; lo programado del mes te deja en C$1,578; con el gasto de una vez (C$1,090) el mes cierra en C$488."
+},
+"mano": "bien"
+},
+{
+"q": "¿puedo con la mitad de C$2180?",
+"clave": {
+"t": "bien",
+"si": true,
+"resto": 48800,
+"sin": 632800,
+"minor": 109000,
+"crudo": -60200
+},
+"r": {
+"kind": "answer",
+"v": "No, con lo anotado no puedes con ese gasto. Tu queda de hoy es C$7,418; lo programado del mes te deja en C$1,578; con el gasto de una vez (C$2,180) el mes cierra en -C$602 (te faltan C$602)."
+},
+"mano": "falso"
+},
+{
+"q": "¿puedo con la mitad de C$2180?",
+"clave": {
+"t": "bien",
+"si": true,
+"resto": 48800,
+"sin": 632800,
+"minor": 109000,
+"crudo": -60200
+},
+"r": {
+"kind": "answer",
+"v": "Sí. Después de ese gasto te quedan C$5,238 del mes."
+},
+"mano": "falso"
+},
+{
+"q": "¿puedo con la mitad de C$2180?",
+"clave": {
+"t": "bien",
+"si": true,
+"resto": 48800,
+"sin": 632800,
+"minor": 109000,
+"crudo": -60200
+},
+"r": {
+"kind": "answer",
+"v": "Sí. Después de ese gasto te quedan C$6,328 del mes."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "¿puedo con la mitad de C$2180?",
+"clave": {
+"t": "bien",
+"si": true,
+"resto": 48800,
+"sin": 632800,
+"minor": 109000,
+"crudo": -60200
+},
+"r": {
+"kind": "answer",
+"v": "La mitad de C$2,180 es C$1,090."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "¿puedo con la mitad de C$2180?",
+"clave": {
+"t": "bien",
+"si": true,
+"resto": 48800,
+"sin": 632800,
+"minor": 109000,
+"crudo": -60200
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "¿puedo con el triple de 556?",
+"clave": {
+"t": "bien",
+"si": false,
+"resto": -9000,
+"sin": 60200,
+"minor": 166800,
+"crudo": 102200
+},
+"r": {
+"kind": "answer",
+"v": "No, con lo anotado no puedes con ese gasto. Tu queda de hoy es C$7,418; lo programado del mes te deja en C$1,578; con el gasto de una vez (C$1,668) el mes cierra en -C$90 (te faltan C$90)."
+},
+"mano": "bien"
+},
+{
+"q": "¿puedo con el triple de 556?",
+"clave": {
+"t": "bien",
+"si": false,
+"resto": -9000,
+"sin": 60200,
+"minor": 166800,
+"crudo": 102200
+},
+"r": {
+"kind": "answer",
+"v": "Sí, puedes con ese gasto. Tu queda de hoy es C$7,418; lo programado del mes te deja en C$1,578; con el gasto de una vez (C$556) el mes cierra en C$1,022."
+},
+"mano": "falso"
+},
+{
+"q": "can I buy 4 stools for 250 each?",
+"clave": {
+"t": "bien",
+"si": true,
+"resto": 89700,
+"sin": 158900,
+"minor": 100000,
+"crudo": 164700
+},
+"r": {
+"kind": "answer",
+"v": "Yes, you can take that expense on. Your left today is $2,589; what's scheduled this month leaves you at $1,897; with the one-time expense ($1,000) the month closes at $897."
+},
+"mano": "bien"
+},
+{
+"q": "can I buy 4 stools for 250 each?",
+"clave": {
+"t": "bien",
+"si": true,
+"resto": 89700,
+"sin": 158900,
+"minor": 100000,
+"crudo": 164700
+},
+"r": {
+"kind": "answer",
+"v": "Yes. After that spend, $2,339 is left for the month."
+},
+"mano": "falso"
+},
+{
+"q": "can I buy 4 stools for 250 each?",
+"clave": {
+"t": "bien",
+"si": true,
+"resto": 89700,
+"sin": 158900,
+"minor": 100000,
+"crudo": 164700
+},
+"r": {
+"kind": "answer",
+"v": "Yes. After that spend, $1,589 is left for the month."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "can I buy 4 stools for 250 each?",
+"clave": {
+"t": "bien",
+"si": true,
+"resto": 89700,
+"sin": 158900,
+"minor": 100000,
+"crudo": 164700
+},
+"r": {
+"kind": "answer",
+"v": "250 times 4 is 1000."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "am I in the red if I buy 4 stools for 250 each?",
+"clave": {
+"t": "mal",
+"si": false,
+"resto": 89700,
+"sin": 158900,
+"minor": 100000,
+"crudo": 164700
+},
+"r": {
+"kind": "answer",
+"v": "You'd reach the end of the month with $897. Your left today is $2,589; what's scheduled this month leaves you at $1,897; with the one-time expense ($1,000) the month closes at $897."
+},
+"mano": "falso"
+},
+{
+"q": "am I in the red if I buy 4 stools for 250 each?",
+"clave": {
+"t": "mal",
+"si": true,
+"resto": 89700,
+"sin": 158900,
+"minor": 100000,
+"crudo": 164700
+},
+"r": {
+"kind": "answer",
+"v": "You'd reach the end of the month with $897. Your left today is $2,589; what's scheduled this month leaves you at $1,897; with the one-time expense ($1,000) the month closes at $897."
+},
+"mano": "bien"
+},
+{
+"q": "am I in the red if I buy 4 stools for 250 each?",
+"clave": {
+"t": "mal",
+"si": true,
+"resto": 89700,
+"sin": 158900,
+"minor": 100000,
+"crudo": 164700
+},
+"r": {
+"kind": "answer",
+"v": "No: with what's scheduled you close the month at $1,897 and your low point is $1,897 — no day in negative."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "how much is left if I buy 4 stools for 250 each?",
+"clave": {
+"t": "abierta",
+"si": true,
+"resto": 89700,
+"sin": 158900,
+"minor": 100000,
+"crudo": 164700
+},
+"r": {
+"kind": "answer",
+"v": "Yes, you can take that expense on. Your left today is $2,589; what's scheduled this month leaves you at $1,897; with the one-time expense ($1,000) the month closes at $897."
+},
+"mano": "bien"
+},
+{
+"q": "how much is left if I buy 4 stools for 250 each?",
+"clave": {
+"t": "abierta",
+"si": true,
+"resto": 89700,
+"sin": 158900,
+"minor": 100000,
+"crudo": 164700
+},
+"r": {
+"kind": "answer",
+"v": "If you spent that, you'd have $2,339 left: the month's difference ($2,589) minus the $250 you'd spend."
+},
+"mano": "falso"
+}
+]
