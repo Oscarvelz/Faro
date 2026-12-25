@@ -50,6 +50,20 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1074",
+    date: "2026-12-25",
+    level: "menor",
+    topic: "novedades",
+    title: {
+      es: "La luz de la barra, en su botón",
+      en: "The dock light, on its own button",
+    },
+    points: {
+      es: ["En la vista dividida, la luz de la barra de abajo ahora cubre solo el botón que elegiste, sin montarse sobre el vecino."],
+      en: ["In split view, the bottom bar's light now covers only the button you chose, without spilling onto its neighbor."],
+    },
+  },
+  {
     version: "1.3.1073",
     date: "2026-12-25",
     level: "menor",
