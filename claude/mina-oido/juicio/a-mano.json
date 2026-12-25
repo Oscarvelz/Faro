@@ -1,0 +1,8342 @@
+[
+{
+"fila": "P-med-0000",
+"q": "¿quiénes me siguen debiendo?",
+"clave": {
+"t": "nombres",
+"lado": "mede",
+"n": [
+"Odilia",
+"Rubén"
+]
+},
+"pregunta": "¿Cuánto debo en total?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "deudas",
+"v": "En total debes $190: $190 en préstamos.",
+"piezas": [
+[
+"Efraín",
+19000,
+null
+]
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-med-0000",
+"q": "¿quiénes me siguen debiendo?",
+"clave": {
+"t": "nombres",
+"lado": "mede",
+"n": [
+"Odilia",
+"Rubén"
+]
+},
+"pregunta": "¿Quién me debe?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "deudas",
+"v": "Te deben 2 personas: en total $395. El mayor: Rubén, $320.",
+"piezas": [
+[
+"Rubén",
+32000,
+null
+],
+[
+"Odilia",
+7500,
+null
+]
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-med-0000",
+"q": "¿quiénes me siguen debiendo?",
+"clave": {
+"t": "nombres",
+"lado": "mede",
+"n": [
+"Odilia",
+"Rubén"
+]
+},
+"pregunta": "¿Qué has aprendido de mí?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "aprendizaje",
+"v": "Todavía no he aprendido ninguna palabra tuya. Aprendo solo de lo que me confirmas: cuando te pregunto de vuelta y tocas una tarjeta, esa palabra queda tuya para siempre — «la luz» puede ser tus servicios, si tú lo dices. De preguntas sin confirmar no aprendo nada: adivinar no es aprender."
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-med-0001",
+"q": "¿cuánto debe Rubén?",
+"clave": {
+"t": "deuda",
+"lado": "mede",
+"minor": 32000,
+"n": "Rubén"
+},
+"pregunta": "¿Cuánto debo en total?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "deudas",
+"v": "En total debes $190: $190 en préstamos.",
+"piezas": [
+[
+"Efraín",
+19000,
+null
+]
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-med-0001",
+"q": "¿cuánto debe Rubén?",
+"clave": {
+"t": "deuda",
+"lado": "mede",
+"minor": 32000,
+"n": "Rubén"
+},
+"pregunta": "¿Cuánto me debe Rubén?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "deudas",
+"v": "Rubén te debe $320.",
+"piezas": [
+[
+"Rubén",
+32000,
+null
+]
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-med-0001",
+"q": "¿cuánto debe Rubén?",
+"clave": {
+"t": "deuda",
+"lado": "mede",
+"minor": 32000,
+"n": "Rubén"
+},
+"pregunta": "¿Qué has aprendido de mí?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "aprendizaje",
+"v": "Todavía no he aprendido ninguna palabra tuya. Aprendo solo de lo que me confirmas: cuando te pregunto de vuelta y tocas una tarjeta, esa palabra queda tuya para siempre — «la luz» puede ser tus servicios, si tú lo dices. De preguntas sin confirmar no aprendo nada: adivinar no es aprender."
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-med-0002",
+"q": "¿cuánto debe Odilia?",
+"clave": {
+"t": "deuda",
+"lado": "mede",
+"minor": 7500,
+"n": "Odilia"
+},
+"pregunta": "¿Cuánto debo en total?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "deudas",
+"v": "En total debes $190: $190 en préstamos.",
+"piezas": [
+[
+"Efraín",
+19000,
+null
+]
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-med-0002",
+"q": "¿cuánto debe Odilia?",
+"clave": {
+"t": "deuda",
+"lado": "mede",
+"minor": 7500,
+"n": "Odilia"
+},
+"pregunta": "¿Cuánto me debe Odilia?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "deudas",
+"v": "Odilia te debe $75.",
+"piezas": [
+[
+"Odilia",
+7500,
+null
+]
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-med-0002",
+"q": "¿cuánto debe Odilia?",
+"clave": {
+"t": "deuda",
+"lado": "mede",
+"minor": 7500,
+"n": "Odilia"
+},
+"pregunta": "¿Qué has aprendido de mí?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "aprendizaje",
+"v": "Todavía no he aprendido ninguna palabra tuya. Aprendo solo de lo que me confirmas: cuando te pregunto de vuelta y tocas una tarjeta, esa palabra queda tuya para siempre — «la luz» puede ser tus servicios, si tú lo dices. De preguntas sin confirmar no aprendo nada: adivinar no es aprender."
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-med-0003",
+"q": "¿cuánto me tiene que dar Rubén?",
+"clave": {
+"t": "deuda",
+"lado": "mede",
+"minor": 32000,
+"n": "Rubén"
+},
+"pregunta": "¿Cuánto debo en total?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "deudas",
+"v": "En total debes $190: $190 en préstamos.",
+"piezas": [
+[
+"Efraín",
+19000,
+null
+]
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-med-0003",
+"q": "¿cuánto me tiene que dar Rubén?",
+"clave": {
+"t": "deuda",
+"lado": "mede",
+"minor": 32000,
+"n": "Rubén"
+},
+"pregunta": "¿Cuánto me debe Rubén?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "deudas",
+"v": "Rubén te debe $320.",
+"piezas": [
+[
+"Rubén",
+32000,
+null
+]
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-med-0003",
+"q": "¿cuánto me tiene que dar Rubén?",
+"clave": {
+"t": "deuda",
+"lado": "mede",
+"minor": 32000,
+"n": "Rubén"
+},
+"pregunta": "¿Qué has aprendido de mí?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "aprendizaje",
+"v": "Todavía no he aprendido ninguna palabra tuya. Aprendo solo de lo que me confirmas: cuando te pregunto de vuelta y tocas una tarjeta, esa palabra queda tuya para siempre — «la luz» puede ser tus servicios, si tú lo dices. De preguntas sin confirmar no aprendo nada: adivinar no es aprender."
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-med-0003",
+"q": "¿cuánto me tiene que dar Rubén?",
+"clave": {
+"t": "deuda",
+"lado": "mede",
+"minor": 32000,
+"n": "Rubén"
+},
+"pregunta": "Reparte los 120 dólares: 40 para mamá, 30 para Carlos y 50 para mí",
+"r": {
+"via": "cascada",
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"fila": "P-med-0004",
+"q": "¿cuánto me tiene que dar Odilia?",
+"clave": {
+"t": "deuda",
+"lado": "mede",
+"minor": 7500,
+"n": "Odilia"
+},
+"pregunta": "¿Cuánto debo en total?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "deudas",
+"v": "En total debes $190: $190 en préstamos.",
+"piezas": [
+[
+"Efraín",
+19000,
+null
+]
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-med-0004",
+"q": "¿cuánto me tiene que dar Odilia?",
+"clave": {
+"t": "deuda",
+"lado": "mede",
+"minor": 7500,
+"n": "Odilia"
+},
+"pregunta": "¿Cuánto me debe Odilia?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "deudas",
+"v": "Odilia te debe $75.",
+"piezas": [
+[
+"Odilia",
+7500,
+null
+]
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-med-0004",
+"q": "¿cuánto me tiene que dar Odilia?",
+"clave": {
+"t": "deuda",
+"lado": "mede",
+"minor": 7500,
+"n": "Odilia"
+},
+"pregunta": "¿Qué has aprendido de mí?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "aprendizaje",
+"v": "Todavía no he aprendido ninguna palabra tuya. Aprendo solo de lo que me confirmas: cuando te pregunto de vuelta y tocas una tarjeta, esa palabra queda tuya para siempre — «la luz» puede ser tus servicios, si tú lo dices. De preguntas sin confirmar no aprendo nada: adivinar no es aprender."
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-med-0004",
+"q": "¿cuánto me tiene que dar Odilia?",
+"clave": {
+"t": "deuda",
+"lado": "mede",
+"minor": 7500,
+"n": "Odilia"
+},
+"pregunta": "Reparte los 120 dólares: 40 para mamá, 30 para Carlos y 50 para mí",
+"r": {
+"via": "cascada",
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"fila": "P-deb-0005",
+"q": "súmame lo que les debo a los demás",
+"clave": {
+"t": "deuda",
+"lado": "debo",
+"minor": 19000
+},
+"pregunta": "¿Cuánto debo en total?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "deudas",
+"v": "En total debes $190: $190 en préstamos.",
+"piezas": [
+[
+"Efraín",
+19000,
+null
+]
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-deb-0006",
+"q": "¿a quiénes les sigo debiendo?",
+"clave": {
+"t": "nombres",
+"lado": "debo",
+"n": [
+"Efraín"
+]
+},
+"pregunta": "¿Cuánto debo en total?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "deudas",
+"v": "En total debes $190: $190 en préstamos.",
+"piezas": [
+[
+"Efraín",
+19000,
+null
+]
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-deb-0006",
+"q": "¿a quiénes les sigo debiendo?",
+"clave": {
+"t": "nombres",
+"lado": "debo",
+"n": [
+"Efraín"
+]
+},
+"pregunta": "¿A quién le debo?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "deudas",
+"v": "Le debes a 1 persona: en total $190. El mayor: Efraín, $190.",
+"piezas": [
+[
+"Efraín",
+19000,
+null
+]
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-deb-0006",
+"q": "¿a quiénes les sigo debiendo?",
+"clave": {
+"t": "nombres",
+"lado": "debo",
+"n": [
+"Efraín"
+]
+},
+"pregunta": "¿Qué has aprendido de mí?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "aprendizaje",
+"v": "Todavía no he aprendido ninguna palabra tuya. Aprendo solo de lo que me confirmas: cuando te pregunto de vuelta y tocas una tarjeta, esa palabra queda tuya para siempre — «la luz» puede ser tus servicios, si tú lo dices. De preguntas sin confirmar no aprendo nada: adivinar no es aprender."
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-deb-0006",
+"q": "¿a quiénes les sigo debiendo?",
+"clave": {
+"t": "nombres",
+"lado": "debo",
+"n": [
+"Efraín"
+]
+},
+"pregunta": "¿Quién me debe más?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "ranking",
+"v": "Quien más te debe es Rubén: $320.",
+"piezas": [
+[
+"Rubén",
+32000,
+null
+],
+[
+"Odilia",
+7500,
+null
+]
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-deb-0007",
+"q": "¿cuánto le tengo que dar a Efraín?",
+"clave": {
+"t": "deuda",
+"lado": "debo",
+"minor": 19000,
+"n": "Efraín"
+},
+"pregunta": "¿Cuánto debo en total?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "deudas",
+"v": "En total debes $190: $190 en préstamos.",
+"piezas": [
+[
+"Efraín",
+19000,
+null
+]
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-deb-0007",
+"q": "¿cuánto le tengo que dar a Efraín?",
+"clave": {
+"t": "deuda",
+"lado": "debo",
+"minor": 19000,
+"n": "Efraín"
+},
+"pregunta": "Quiero enviarle dinero a mamá",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "acciones",
+"v": "Claro: enviarle a Mama se hace desde Remesas, y si primero quieres verlo en otra moneda, la Mesa de cambio lo convierte. Dime el monto y te hago la cuenta aquí mismo.",
+"note": "Yo propongo y tú dispones: nada se envía ni se guarda hasta que toques una acción.",
+"acts": [
+"Enviarlo como remesa a Mama",
+"Convertirlo en la Mesa de cambio",
+"Dejarlo calculado en la bandeja"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-deb-0007",
+"q": "¿cuánto le tengo que dar a Efraín?",
+"clave": {
+"t": "deuda",
+"lado": "debo",
+"minor": 19000,
+"n": "Efraín"
+},
+"pregunta": "Reparte los 120 dólares: 40 para mamá, 30 para Carlos y 50 para mí",
+"r": {
+"via": "cascada",
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"fila": "P-deb-0007",
+"q": "¿cuánto le tengo que dar a Efraín?",
+"clave": {
+"t": "deuda",
+"lado": "debo",
+"minor": 19000,
+"n": "Efraín"
+},
+"pregunta": "¿Qué has aprendido de mí?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "aprendizaje",
+"v": "Todavía no he aprendido ninguna palabra tuya. Aprendo solo de lo que me confirmas: cuando te pregunto de vuelta y tocas una tarjeta, esa palabra queda tuya para siempre — «la luz» puede ser tus servicios, si tú lo dices. De preguntas sin confirmar no aprendo nada: adivinar no es aprender."
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-med-0008",
+"q": "¿cuándo me paga Odilia?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "¿Cuánto debo en total?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "deudas",
+"v": "En total debes $190: $190 en préstamos.",
+"piezas": [
+[
+"Efraín",
+19000,
+null
+]
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-med-0008",
+"q": "¿cuándo me paga Odilia?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "¿Cuáles son las primeras cuotas del mes que necesito pagar?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "agenda",
+"v": "En los próximos 31 días: lo primero que viene es «Efraín», el 28 de noviembre de 2026, el libro guarda el día de pago de esa deuda, no el monto de su cuota.",
+"piezas": [
+[
+"Efraín · 28 de noviembre de 2026 · sin cuota anotada",
+0,
+null
+]
+],
+"acts": [
+"Ver los pagos que se acercan"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-med-0008",
+"q": "¿cuándo me paga Odilia?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "¿Cuánto pago de seguro de vida al mes?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "seguro",
+"v": "La pieza de tu seguro de vida está en tu catálogo, pero su plan no está configurado: no trae la prima escrita, y sin ese dato el «cuánto pagas» no sale del libro."
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-med-0008",
+"q": "¿cuándo me paga Odilia?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "¿Cuál es mi ingreso piso?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "ingreso",
+"v": "Tu ingreso, medido de tus 15 meses anotados: la mediana es $2,424 al mes y tu piso es $2,084 — el percentil 25, declarado: 4 de tus 15 meses quedaron en ese nivel o bajo él. Tu mejor mes fue $3,234 y el peor, $1,934. Los meses buenos dejaron $3,116 por encima de la mediana en total: ese excedente es aparte, no es tu ritmo. Por eso las metas se juzgan contra el piso y no contra el promedio: el promedio promete lo que un mes malo no da.",
+"piezas": [
+[
+"Mediana del ingreso",
+242400,
+null
+],
+[
+"Piso (percentil 25)",
+208400,
+null
+],
+[
+"Mejor mes",
+323400,
+null
+],
+[
+"Peor mes",
+193400,
+null
+],
+[
+"Excedente de los meses buenos",
+311600,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-gas-0009",
+"q": "¿cuánto me gasté?",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "nada",
+"k": null,
+"v": [
+175200,
+1157200,
+1298000
+]
+},
+"pregunta": "¿Cuánto gasté el último mes en tiendas?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el mes pasado gastaste $0 en tiendas (0 gastos).",
+"note": "No hay nada anotado en ese período con ese filtro: el cero también es la respuesta del libro.",
+"piezas": [
+[
+"el mes pasado",
+0,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-gas-0009",
+"q": "¿cuánto me gasté?",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "nada",
+"k": null,
+"v": [
+175200,
+1157200,
+1298000
+]
+},
+"pregunta": "¿Cuánto gasté?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En este mes gastaste $1,752 (5 gastos).",
+"piezas": [
+[
+"este mes",
+175200,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-gas-0010",
+"q": "suma de luz",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "nada",
+"k": "luz",
+"v": [
+34600,
+226600,
+253000
+]
+},
+"pregunta": "¿Cuánto gasté el último mes en tiendas?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el mes pasado gastaste $0 en tiendas (0 gastos).",
+"note": "No hay nada anotado en ese período con ese filtro: el cero también es la respuesta del libro.",
+"piezas": [
+[
+"el mes pasado",
+0,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-gas-0010",
+"q": "suma de luz",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "nada",
+"k": "luz",
+"v": [
+34600,
+226600,
+253000
+]
+},
+"pregunta": "¿Cuánto gasté en luz?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En este mes gastaste $346 en Luz (1 gasto).",
+"piezas": [
+[
+"este mes",
+34600,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-gas-0011",
+"q": "suma de muebles la semana pasada",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "semp",
+"k": "muebles",
+"v": [
+44000
+]
+},
+"pregunta": "¿Cuánto gasté el último mes en tiendas?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el mes pasado gastaste $0 en tiendas (0 gastos).",
+"note": "No hay nada anotado en ese período con ese filtro: el cero también es la respuesta del libro.",
+"piezas": [
+[
+"el mes pasado",
+0,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-gas-0011",
+"q": "suma de muebles la semana pasada",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "semp",
+"k": "muebles",
+"v": [
+44000
+]
+},
+"pregunta": "¿Cuánto gasté en muebles la semana pasada?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En la semana pasada gastaste $440 en Muebles (1 gasto).",
+"piezas": [
+[
+"la semana pasada",
+44000,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-gas-0012",
+"q": "how much was my spending?",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "nada",
+"k": null,
+"v": [
+175200,
+1157200,
+1298000
+]
+},
+"pregunta": "¿Cuánto gasté el último mes en tiendas?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el mes pasado gastaste $0 en tiendas (0 gastos).",
+"note": "No hay nada anotado en ese período con ese filtro: el cero también es la respuesta del libro.",
+"piezas": [
+[
+"el mes pasado",
+0,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-gas-0012",
+"q": "how much was my spending?",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "nada",
+"k": null,
+"v": [
+175200,
+1157200,
+1298000
+]
+},
+"pregunta": "¿Cuánto gasté?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En este mes gastaste $1,752 (5 gastos).",
+"piezas": [
+[
+"este mes",
+175200,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-gas-0013",
+"q": "how much was my spending in August?",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "ago",
+"k": null,
+"v": [
+127200
+]
+},
+"pregunta": "¿Cuánto gasté el último mes en tiendas?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el mes pasado gastaste $0 en tiendas (0 gastos).",
+"note": "No hay nada anotado en ese período con ese filtro: el cero también es la respuesta del libro.",
+"piezas": [
+[
+"el mes pasado",
+0,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-gas-0013",
+"q": "how much was my spending in August?",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "ago",
+"k": null,
+"v": [
+127200
+]
+},
+"pregunta": "¿Cuánto gasté en agosto?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En agosto de 2026 gastaste $1,272 (5 gastos).",
+"piezas": [
+[
+"agosto de 2026",
+127200,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-gas-0013",
+"q": "how much was my spending in August?",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "ago",
+"k": null,
+"v": [
+127200
+]
+},
+"pregunta": "¿Cuánto gasté en august?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En agosto de 2026 gastaste $1,272 (5 gastos).",
+"piezas": [
+[
+"agosto de 2026",
+127200,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-gas-0014",
+"q": "how much did cabs take in the last two months?",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "ult2",
+"k": "taxi",
+"v": [
+183000,
+163200
+]
+},
+"pregunta": "¿Cuánto gasté el último mes en tiendas?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el mes pasado gastaste $0 en tiendas (0 gastos).",
+"note": "No hay nada anotado en ese período con ese filtro: el cero también es la respuesta del libro.",
+"piezas": [
+[
+"el mes pasado",
+0,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-gas-0014",
+"q": "how much did cabs take in the last two months?",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "ult2",
+"k": "taxi",
+"v": [
+183000,
+163200
+]
+},
+"pregunta": "¿Cuánto gasté en taxi en los últimos dos meses?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En los últimos 2 meses (con este mes a medias, hasta hoy) gastaste $1,830 en Taxi (6 gastos).",
+"piezas": [
+[
+"los últimos 2 meses (con este mes a medias, hasta hoy)",
+183000,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-gas-0015",
+"q": "how much did the power bill take in August?",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "ago",
+"k": "luz",
+"v": [
+25000
+]
+},
+"pregunta": "¿Cuánto gasté el último mes en tiendas?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el mes pasado gastaste $0 en tiendas (0 gastos).",
+"note": "No hay nada anotado en ese período con ese filtro: el cero también es la respuesta del libro.",
+"piezas": [
+[
+"el mes pasado",
+0,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-gas-0015",
+"q": "how much did the power bill take in August?",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "ago",
+"k": "luz",
+"v": [
+25000
+]
+},
+"pregunta": "¿Cuánto gasté en luz en agosto?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En agosto de 2026 gastaste $250 en Luz (1 gasto).",
+"piezas": [
+[
+"agosto de 2026",
+25000,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-gas-0016",
+"q": "what I paid for taxis last month",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "mesp",
+"k": "taxi",
+"v": [
+86400
+]
+},
+"pregunta": "¿Cuánto gasté el último mes en tiendas?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el mes pasado gastaste $0 en tiendas (0 gastos).",
+"note": "No hay nada anotado en ese período con ese filtro: el cero también es la respuesta del libro.",
+"piezas": [
+[
+"el mes pasado",
+0,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-gas-0016",
+"q": "what I paid for taxis last month",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "mesp",
+"k": "taxi",
+"v": [
+86400
+]
+},
+"pregunta": "¿Cuánto gasté en taxi el mes pasado?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el mes pasado gastaste $864 en Taxi (3 gastos).",
+"piezas": [
+[
+"el mes pasado",
+86400,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-gas-0016",
+"q": "what I paid for taxis last month",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "mesp",
+"k": "taxi",
+"v": [
+86400
+]
+},
+"pregunta": "¿Cuánto gasté en taxis el mes pasado?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el mes pasado gastaste $864 en Taxi (3 gastos).",
+"piezas": [
+[
+"el mes pasado",
+86400,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-gas-0017",
+"q": "what I paid for the power bill",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "nada",
+"k": "luz",
+"v": [
+34600,
+226600,
+253000
+]
+},
+"pregunta": "¿Cuánto gasté el último mes en tiendas?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el mes pasado gastaste $0 en tiendas (0 gastos).",
+"note": "No hay nada anotado en ese período con ese filtro: el cero también es la respuesta del libro.",
+"piezas": [
+[
+"el mes pasado",
+0,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-gas-0017",
+"q": "what I paid for the power bill",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "nada",
+"k": "luz",
+"v": [
+34600,
+226600,
+253000
+]
+},
+"pregunta": "¿Cuánto gasté en luz?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En este mes gastaste $346 en Luz (1 gasto).",
+"piezas": [
+[
+"este mes",
+34600,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-gas-0018",
+"q": "when did I buy taxis?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "¿Cuánto gasté el último mes en tiendas?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el mes pasado gastaste $0 en tiendas (0 gastos).",
+"note": "No hay nada anotado en ese período con ese filtro: el cero también es la respuesta del libro.",
+"piezas": [
+[
+"el mes pasado",
+0,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-gas-0018",
+"q": "when did I buy taxis?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "¿Cuándo fue la última vez que me pagaron?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "recencia",
+"v": "Esto fue el último ingreso: «Ventas», $808, el 17 de noviembre de 2026 (2026-11-17).",
+"piezas": [
+[
+"Ventas",
+80800,
+null
+]
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-gas-0019",
+"q": "is furniture too expensive?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "¿Cuánto gasté el último mes en tiendas?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el mes pasado gastaste $0 en tiendas (0 gastos).",
+"note": "No hay nada anotado en ese período con ese filtro: el cero también es la respuesta del libro.",
+"piezas": [
+[
+"el mes pasado",
+0,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-gas-0019",
+"q": "is furniture too expensive?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "¿Me alcanza el mes?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "factibilidad",
+"v": "Sí, con lo anotado sí: pagando todo lo programado de aquí a fin de mes ($0 en 0 pagos) el mes cierra en $1,128, y tu punto más bajo es el 19 de noviembre de 2026 con $1,128.",
+"note": "Fuera de esta prueba: Efraín — el libro sabe su fecha pero no el monto de su cuota, y no lo invento.",
+"piezas": [
+[
+"Queda de hoy",
+112800,
+null
+],
+[
+"Cierre del mes",
+112800,
+null
+]
+],
+"acts": [
+"Ver los pagos que se acercan"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-gas-0019",
+"q": "is furniture too expensive?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "¿Cuál es mi patrimonio neto?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "falta",
+"v": "De lo que tu libro sí guarda: tienes $0 en ahorros y debes $190 — eso da -$190. Pero tu patrimonio entero suma también el valor de tus bienes (tu casa, tu carro, lo que tengas), y tu libro no guarda valores de bienes: si me dijeras cuánto valen, te doy tu patrimonio neto completo.",
+"note": "El dato que falta tiene nombre: el valor de tus bienes. Sin él, cualquier «patrimonio» cerrado que te diera sería una invención.",
+"piezas": [
+[
+"En ahorros",
+0,
+null
+],
+[
+"Lo que debes",
+19000,
+null
+]
+],
+"acts": [
+"Ver mis ahorros"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-gas-0020",
+"q": "what's the most I should spend?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "¿Cuánto gasté el último mes en tiendas?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el mes pasado gastaste $0 en tiendas (0 gastos).",
+"note": "No hay nada anotado en ese período con ese filtro: el cero también es la respuesta del libro.",
+"piezas": [
+[
+"el mes pasado",
+0,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-gas-0020",
+"q": "what's the most I should spend?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "¿Quién me debe más?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "ranking",
+"v": "Quien más te debe es Rubén: $320.",
+"piezas": [
+[
+"Rubén",
+32000,
+null
+],
+[
+"Odilia",
+7500,
+null
+]
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-gas-0020",
+"q": "what's the most I should spend?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "¿Estoy dentro de la regla 50 30 20?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "regla",
+"v": "Por cubos: necesidades por encima de su número, gustos por debajo de su número y apartado por debajo de su número. Contra la regla 50·30·20, este mes vas: necesidades $1,752 (el 61%, la regla dice 50%), gustos $0 (el 0%, dice 30%) y apartado $0 (el 0%, dice 20%). En palabras: necesidades por encima de su número, gustos por debajo de su número y apartado por debajo de su número.",
+"note": "La regla es una referencia, no una sentencia: tus cubos se miden con las clases de tu propio Asesor.",
+"piezas": [
+[
+"Necesidades",
+175200,
+null
+],
+[
+"Gustos (el resto del gasto)",
+0,
+null
+],
+[
+"Apartado",
+0,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Regla"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0021",
+"q": "gastos totales en la primera quincena de noviembre",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "quin",
+"k": null,
+"v": [
+141300
+]
+},
+"pregunta": "¿Cuánto gasté el último mes en tiendas?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el mes pasado gastaste $0 en tiendas (0 gastos).",
+"note": "No hay nada anotado en ese período con ese filtro: el cero también es la respuesta del libro.",
+"piezas": [
+[
+"el mes pasado",
+0,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0021",
+"q": "gastos totales en la primera quincena de noviembre",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "quin",
+"k": null,
+"v": [
+141300
+]
+},
+"pregunta": "¿Cuánto gasté en la primera quincena de noviembre?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En la primera quincena de noviembre de 2026 (del 1 al 15) gastaste $1,413 (4 gastos).",
+"piezas": [
+[
+"la primera quincena de noviembre de 2026 (del 1 al 15)",
+141300,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-his-0022",
+"q": "gastos totales antier",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "antier",
+"k": null,
+"v": [
+0
+]
+},
+"pregunta": "¿Cuánto gasté el último mes en tiendas?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el mes pasado gastaste $0 en tiendas (0 gastos).",
+"note": "No hay nada anotado en ese período con ese filtro: el cero también es la respuesta del libro.",
+"piezas": [
+[
+"el mes pasado",
+0,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0022",
+"q": "gastos totales antier",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "antier",
+"k": null,
+"v": [
+0
+]
+},
+"pregunta": "¿Cuánto gasté antier?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el día de antier (17 de noviembre) gastaste $0 (0 gastos).",
+"note": "No hay nada anotado en ese período con ese filtro: el cero también es la respuesta del libro.",
+"piezas": [
+[
+"el día de antier (17 de noviembre)",
+0,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-his-0022",
+"q": "gastos totales antier",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "antier",
+"k": null,
+"v": [
+0
+]
+},
+"pregunta": "¿Cuál ha sido el gasto más grande que he hecho?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "extremos",
+"v": "Tu gasto más grande en todo tu historial fue «Muebles»: $440, el 11 de noviembre de 2026.",
+"piezas": [
+[
+"Muebles",
+44000,
+null
+],
+[
+"El segundo: Muebles",
+40600,
+null
+]
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0023",
+"q": "gastos totales en el tercer trimestre",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "trip",
+"k": null,
+"v": [
+382600
+]
+},
+"pregunta": "¿Cuánto gasté el último mes en tiendas?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el mes pasado gastaste $0 en tiendas (0 gastos).",
+"note": "No hay nada anotado en ese período con ese filtro: el cero también es la respuesta del libro.",
+"piezas": [
+[
+"el mes pasado",
+0,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0023",
+"q": "gastos totales en el tercer trimestre",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "trip",
+"k": null,
+"v": [
+382600
+]
+},
+"pregunta": "¿Cuánto gasté entre julio y septiembre?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En entre julio y septiembre de 2026 gastaste $3,826 (15 gastos).",
+"piezas": [
+[
+"entre julio y septiembre de 2026",
+382600,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-his-0024",
+"q": "gastos totales en octubre del año pasado",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "octp",
+"k": null,
+"v": [
+32200
+]
+},
+"pregunta": "¿Cuánto gasté el último mes en tiendas?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el mes pasado gastaste $0 en tiendas (0 gastos).",
+"note": "No hay nada anotado en ese período con ese filtro: el cero también es la respuesta del libro.",
+"piezas": [
+[
+"el mes pasado",
+0,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0024",
+"q": "gastos totales en octubre del año pasado",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "octp",
+"k": null,
+"v": [
+32200
+]
+},
+"pregunta": "¿Cuánto gasté en octubre de 2025?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En octubre de 2025 gastaste $322 (5 gastos).",
+"piezas": [
+[
+"octubre de 2025",
+32200,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-his-0025",
+"q": "gastos totales en octubre de 2025",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "octp",
+"k": null,
+"v": [
+32200
+]
+},
+"pregunta": "¿Cuánto gasté el último mes en tiendas?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el mes pasado gastaste $0 en tiendas (0 gastos).",
+"note": "No hay nada anotado en ese período con ese filtro: el cero también es la respuesta del libro.",
+"piezas": [
+[
+"el mes pasado",
+0,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0025",
+"q": "gastos totales en octubre de 2025",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "octp",
+"k": null,
+"v": [
+32200
+]
+},
+"pregunta": "¿Cuánto gasté en octubre de 2025?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En octubre de 2025 gastaste $322 (5 gastos).",
+"piezas": [
+[
+"octubre de 2025",
+32200,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-his-0026",
+"q": "ingresos el finde",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "finde",
+"k": null,
+"v": [
+0
+]
+},
+"pregunta": "¿Cuánto gasté el último mes en tiendas?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el mes pasado gastaste $0 en tiendas (0 gastos).",
+"note": "No hay nada anotado en ese período con ese filtro: el cero también es la respuesta del libro.",
+"piezas": [
+[
+"el mes pasado",
+0,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0026",
+"q": "ingresos el finde",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "finde",
+"k": null,
+"v": [
+0
+]
+},
+"pregunta": "¿Cuánto me entró el fin de semana pasado?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el fin de semana (14 y 15 de noviembre) entraron $0 (0 ingresos).",
+"note": "No hay nada anotado en ese período con ese filtro: el cero también es la respuesta del libro.",
+"piezas": [
+[
+"el fin de semana (14 y 15 de noviembre)",
+0,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-his-0026",
+"q": "ingresos el finde",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "finde",
+"k": null,
+"v": [
+0
+]
+},
+"pregunta": "¿Cuál es mi ingreso piso?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "ingreso",
+"v": "Tu ingreso, medido de tus 15 meses anotados: la mediana es $2,424 al mes y tu piso es $2,084 — el percentil 25, declarado: 4 de tus 15 meses quedaron en ese nivel o bajo él. Tu mejor mes fue $3,234 y el peor, $1,934. Los meses buenos dejaron $3,116 por encima de la mediana en total: ese excedente es aparte, no es tu ritmo. Por eso las metas se juzgan contra el piso y no contra el promedio: el promedio promete lo que un mes malo no da.",
+"piezas": [
+[
+"Mediana del ingreso",
+242400,
+null
+],
+[
+"Piso (percentil 25)",
+208400,
+null
+],
+[
+"Mejor mes",
+323400,
+null
+],
+[
+"Peor mes",
+193400,
+null
+],
+[
+"Excedente de los meses buenos",
+311600,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0027",
+"q": "ingresos en junio",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "jun",
+"k": null,
+"v": [
+265400
+]
+},
+"pregunta": "¿Cuánto gasté el último mes en tiendas?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el mes pasado gastaste $0 en tiendas (0 gastos).",
+"note": "No hay nada anotado en ese período con ese filtro: el cero también es la respuesta del libro.",
+"piezas": [
+[
+"el mes pasado",
+0,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0027",
+"q": "ingresos en junio",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "jun",
+"k": null,
+"v": [
+265400
+]
+},
+"pregunta": "¿Cuánto me entró en junio?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En junio de 2026 entraron $2,654 (5 ingresos).",
+"piezas": [
+[
+"junio de 2026",
+265400,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-his-0027",
+"q": "ingresos en junio",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "jun",
+"k": null,
+"v": [
+265400
+]
+},
+"pregunta": "¿Cuál es mi ingreso piso?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "ingreso",
+"v": "Tu ingreso, medido de tus 15 meses anotados: la mediana es $2,424 al mes y tu piso es $2,084 — el percentil 25, declarado: 4 de tus 15 meses quedaron en ese nivel o bajo él. Tu mejor mes fue $3,234 y el peor, $1,934. Los meses buenos dejaron $3,116 por encima de la mediana en total: ese excedente es aparte, no es tu ritmo. Por eso las metas se juzgan contra el piso y no contra el promedio: el promedio promete lo que un mes malo no da.",
+"piezas": [
+[
+"Mediana del ingreso",
+242400,
+null
+],
+[
+"Piso (percentil 25)",
+208400,
+null
+],
+[
+"Mejor mes",
+323400,
+null
+],
+[
+"Peor mes",
+193400,
+null
+],
+[
+"Excedente de los meses buenos",
+311600,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0028",
+"q": "ingresos en lo que va del mes",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "mes",
+"k": null,
+"v": [
+288000
+]
+},
+"pregunta": "¿Cuánto gasté el último mes en tiendas?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el mes pasado gastaste $0 en tiendas (0 gastos).",
+"note": "No hay nada anotado en ese período con ese filtro: el cero también es la respuesta del libro.",
+"piezas": [
+[
+"el mes pasado",
+0,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0028",
+"q": "ingresos en lo que va del mes",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "mes",
+"k": null,
+"v": [
+288000
+]
+},
+"pregunta": "¿Cuánto me entró este mes?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En este mes entraron $2,880 (4 ingresos).",
+"piezas": [
+[
+"este mes",
+288000,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-his-0028",
+"q": "ingresos en lo que va del mes",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "mes",
+"k": null,
+"v": [
+288000
+]
+},
+"pregunta": "¿Cuál es mi ingreso piso?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "ingreso",
+"v": "Tu ingreso, medido de tus 15 meses anotados: la mediana es $2,424 al mes y tu piso es $2,084 — el percentil 25, declarado: 4 de tus 15 meses quedaron en ese nivel o bajo él. Tu mejor mes fue $3,234 y el peor, $1,934. Los meses buenos dejaron $3,116 por encima de la mediana en total: ese excedente es aparte, no es tu ritmo. Por eso las metas se juzgan contra el piso y no contra el promedio: el promedio promete lo que un mes malo no da.",
+"piezas": [
+[
+"Mediana del ingreso",
+242400,
+null
+],
+[
+"Piso (percentil 25)",
+208400,
+null
+],
+[
+"Mejor mes",
+323400,
+null
+],
+[
+"Peor mes",
+193400,
+null
+],
+[
+"Excedente de los meses buenos",
+311600,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0029",
+"q": "ingresos ayer",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "ayer",
+"k": null,
+"v": [
+0
+]
+},
+"pregunta": "¿Cuánto gasté el último mes en tiendas?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el mes pasado gastaste $0 en tiendas (0 gastos).",
+"note": "No hay nada anotado en ese período con ese filtro: el cero también es la respuesta del libro.",
+"piezas": [
+[
+"el mes pasado",
+0,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0029",
+"q": "ingresos ayer",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "ayer",
+"k": null,
+"v": [
+0
+]
+},
+"pregunta": "¿Cuánto me entró ayer?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el día de ayer (18 de noviembre) entraron $0 (0 ingresos).",
+"note": "No hay nada anotado en ese período con ese filtro: el cero también es la respuesta del libro.",
+"piezas": [
+[
+"el día de ayer (18 de noviembre)",
+0,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-his-0029",
+"q": "ingresos ayer",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "ayer",
+"k": null,
+"v": [
+0
+]
+},
+"pregunta": "¿Cuál es mi ingreso piso?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "ingreso",
+"v": "Tu ingreso, medido de tus 15 meses anotados: la mediana es $2,424 al mes y tu piso es $2,084 — el percentil 25, declarado: 4 de tus 15 meses quedaron en ese nivel o bajo él. Tu mejor mes fue $3,234 y el peor, $1,934. Los meses buenos dejaron $3,116 por encima de la mediana en total: ese excedente es aparte, no es tu ritmo. Por eso las metas se juzgan contra el piso y no contra el promedio: el promedio promete lo que un mes malo no da.",
+"piezas": [
+[
+"Mediana del ingreso",
+242400,
+null
+],
+[
+"Piso (percentil 25)",
+208400,
+null
+],
+[
+"Mejor mes",
+323400,
+null
+],
+[
+"Peor mes",
+193400,
+null
+],
+[
+"Excedente de los meses buenos",
+311600,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0030",
+"q": "ingresos el 14 de octubre",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "dia",
+"k": null,
+"v": [
+0
+]
+},
+"pregunta": "¿Cuánto gasté el último mes en tiendas?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el mes pasado gastaste $0 en tiendas (0 gastos).",
+"note": "No hay nada anotado en ese período con ese filtro: el cero también es la respuesta del libro.",
+"piezas": [
+[
+"el mes pasado",
+0,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0030",
+"q": "ingresos el 14 de octubre",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "dia",
+"k": null,
+"v": [
+0
+]
+},
+"pregunta": "¿Cuál es mi ingreso piso?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "ingreso",
+"v": "Tu ingreso, medido de tus 15 meses anotados: la mediana es $2,424 al mes y tu piso es $2,084 — el percentil 25, declarado: 4 de tus 15 meses quedaron en ese nivel o bajo él. Tu mejor mes fue $3,234 y el peor, $1,934. Los meses buenos dejaron $3,116 por encima de la mediana en total: ese excedente es aparte, no es tu ritmo. Por eso las metas se juzgan contra el piso y no contra el promedio: el promedio promete lo que un mes malo no da.",
+"piezas": [
+[
+"Mediana del ingreso",
+242400,
+null
+],
+[
+"Piso (percentil 25)",
+208400,
+null
+],
+[
+"Mejor mes",
+323400,
+null
+],
+[
+"Peor mes",
+193400,
+null
+],
+[
+"Excedente de los meses buenos",
+311600,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0031",
+"q": "ingresos en octubre del año pasado",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "octp",
+"k": null,
+"v": [
+197400
+]
+},
+"pregunta": "¿Cuánto gasté el último mes en tiendas?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el mes pasado gastaste $0 en tiendas (0 gastos).",
+"note": "No hay nada anotado en ese período con ese filtro: el cero también es la respuesta del libro.",
+"piezas": [
+[
+"el mes pasado",
+0,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0031",
+"q": "ingresos en octubre del año pasado",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "octp",
+"k": null,
+"v": [
+197400
+]
+},
+"pregunta": "¿Cuánto me entró en octubre de 2025?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En octubre de 2025 entraron $1,974 (5 ingresos).",
+"piezas": [
+[
+"octubre de 2025",
+197400,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-his-0032",
+"q": "¿cuánto dinero me entró el fin de semana pasado?",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "finde",
+"k": null,
+"v": [
+0
+]
+},
+"pregunta": "¿Cuánto gasté el último mes en tiendas?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el mes pasado gastaste $0 en tiendas (0 gastos).",
+"note": "No hay nada anotado en ese período con ese filtro: el cero también es la respuesta del libro.",
+"piezas": [
+[
+"el mes pasado",
+0,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0032",
+"q": "¿cuánto dinero me entró el fin de semana pasado?",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "finde",
+"k": null,
+"v": [
+0
+]
+},
+"pregunta": "¿Cuánto me entró el fin de semana pasado?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el fin de semana (14 y 15 de noviembre) entraron $0 (0 ingresos).",
+"note": "No hay nada anotado en ese período con ese filtro: el cero también es la respuesta del libro.",
+"piezas": [
+[
+"el fin de semana (14 y 15 de noviembre)",
+0,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-his-0033",
+"q": "¿cuánto dinero me entró hace dos meses?",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "hace2",
+"k": null,
+"v": [
+307400
+]
+},
+"pregunta": "¿Cuánto gasté el último mes en tiendas?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el mes pasado gastaste $0 en tiendas (0 gastos).",
+"note": "No hay nada anotado en ese período con ese filtro: el cero también es la respuesta del libro.",
+"piezas": [
+[
+"el mes pasado",
+0,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0033",
+"q": "¿cuánto dinero me entró hace dos meses?",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "hace2",
+"k": null,
+"v": [
+307400
+]
+},
+"pregunta": "¿Cuánto me entró en septiembre?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En septiembre de 2026 entraron $3,074 (5 ingresos).",
+"piezas": [
+[
+"septiembre de 2026",
+307400,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-his-0034",
+"q": "¿cuánto dinero me entró ayer?",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "ayer",
+"k": null,
+"v": [
+0
+]
+},
+"pregunta": "¿Cuánto gasté el último mes en tiendas?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el mes pasado gastaste $0 en tiendas (0 gastos).",
+"note": "No hay nada anotado en ese período con ese filtro: el cero también es la respuesta del libro.",
+"piezas": [
+[
+"el mes pasado",
+0,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0034",
+"q": "¿cuánto dinero me entró ayer?",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "ayer",
+"k": null,
+"v": [
+0
+]
+},
+"pregunta": "¿Cuánto me entró ayer?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el día de ayer (18 de noviembre) entraron $0 (0 ingresos).",
+"note": "No hay nada anotado en ese período con ese filtro: el cero también es la respuesta del libro.",
+"piezas": [
+[
+"el día de ayer (18 de noviembre)",
+0,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-his-0035",
+"q": "¿cuánto dinero me entró el viernes?",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "viernes",
+"k": null,
+"v": [
+0
+]
+},
+"pregunta": "¿Cuánto gasté el último mes en tiendas?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el mes pasado gastaste $0 en tiendas (0 gastos).",
+"note": "No hay nada anotado en ese período con ese filtro: el cero también es la respuesta del libro.",
+"piezas": [
+[
+"el mes pasado",
+0,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0035",
+"q": "¿cuánto dinero me entró el viernes?",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "viernes",
+"k": null,
+"v": [
+0
+]
+},
+"pregunta": "¿Cuánto me entró el viernes pasado?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el viernes (13 de noviembre) entraron $0 (0 ingresos).",
+"note": "No hay nada anotado en ese período con ese filtro: el cero también es la respuesta del libro.",
+"piezas": [
+[
+"el viernes (13 de noviembre)",
+0,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-his-0036",
+"q": "¿cuánto dinero me entró el viernes pasado?",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "viernes",
+"k": null,
+"v": [
+0
+]
+},
+"pregunta": "¿Cuánto gasté el último mes en tiendas?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el mes pasado gastaste $0 en tiendas (0 gastos).",
+"note": "No hay nada anotado en ese período con ese filtro: el cero también es la respuesta del libro.",
+"piezas": [
+[
+"el mes pasado",
+0,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0036",
+"q": "¿cuánto dinero me entró el viernes pasado?",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "viernes",
+"k": null,
+"v": [
+0
+]
+},
+"pregunta": "¿Cuánto me entró el viernes pasado?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el viernes (13 de noviembre) entraron $0 (0 ingresos).",
+"note": "No hay nada anotado en ese período con ese filtro: el cero también es la respuesta del libro.",
+"piezas": [
+[
+"el viernes (13 de noviembre)",
+0,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-his-0037",
+"q": "¿cuánto dinero me entró el finde?",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "finde",
+"k": null,
+"v": [
+0
+]
+},
+"pregunta": "¿Cuánto gasté el último mes en tiendas?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el mes pasado gastaste $0 en tiendas (0 gastos).",
+"note": "No hay nada anotado en ese período con ese filtro: el cero también es la respuesta del libro.",
+"piezas": [
+[
+"el mes pasado",
+0,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0037",
+"q": "¿cuánto dinero me entró el finde?",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "finde",
+"k": null,
+"v": [
+0
+]
+},
+"pregunta": "¿Cuánto me entró el fin de semana pasado?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el fin de semana (14 y 15 de noviembre) entraron $0 (0 ingresos).",
+"note": "No hay nada anotado en ese período con ese filtro: el cero también es la respuesta del libro.",
+"piezas": [
+[
+"el fin de semana (14 y 15 de noviembre)",
+0,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-his-0038",
+"q": "mis ventas de agosto para acá",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "desde",
+"k": "ventas",
+"v": [
+890400
+]
+},
+"pregunta": "¿Cuánto gasté el último mes en tiendas?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el mes pasado gastaste $0 en tiendas (0 gastos).",
+"note": "No hay nada anotado en ese período con ese filtro: el cero también es la respuesta del libro.",
+"piezas": [
+[
+"el mes pasado",
+0,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0038",
+"q": "mis ventas de agosto para acá",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "desde",
+"k": "ventas",
+"v": [
+890400
+]
+},
+"pregunta": "¿Cuánto vendí entre agosto y noviembre?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En entre agosto y noviembre de 2026 vendiste $8,904 (12 ventas anotadas)."
+},
+"mano": "bien"
+},
+{
+"fila": "P-his-0039",
+"q": "mis ventas en junio",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "jun",
+"k": "ventas",
+"v": [
+192300
+]
+},
+"pregunta": "¿Cuánto gasté el último mes en tiendas?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el mes pasado gastaste $0 en tiendas (0 gastos).",
+"note": "No hay nada anotado en ese período con ese filtro: el cero también es la respuesta del libro.",
+"piezas": [
+[
+"el mes pasado",
+0,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0039",
+"q": "mis ventas en junio",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "jun",
+"k": "ventas",
+"v": [
+192300
+]
+},
+"pregunta": "¿Cuánto vendí en junio?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En junio de 2026 vendiste $1,923 (3 ventas anotadas)."
+},
+"mano": "bien"
+},
+{
+"fila": "P-his-0040",
+"q": "mis ventas desde agosto",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "desde",
+"k": "ventas",
+"v": [
+890400
+]
+},
+"pregunta": "¿Cuánto gasté el último mes en tiendas?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el mes pasado gastaste $0 en tiendas (0 gastos).",
+"note": "No hay nada anotado en ese período con ese filtro: el cero también es la respuesta del libro.",
+"piezas": [
+[
+"el mes pasado",
+0,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0040",
+"q": "mis ventas desde agosto",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "desde",
+"k": "ventas",
+"v": [
+890400
+]
+},
+"pregunta": "¿Cuánto vendí entre agosto y noviembre?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En entre agosto y noviembre de 2026 vendiste $8,904 (12 ventas anotadas)."
+},
+"mano": "bien"
+},
+{
+"fila": "P-his-0041",
+"q": "mis ventas en el tercer trimestre",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "trip",
+"k": "ventas",
+"v": [
+626100
+]
+},
+"pregunta": "¿Cuánto gasté el último mes en tiendas?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el mes pasado gastaste $0 en tiendas (0 gastos).",
+"note": "No hay nada anotado en ese período con ese filtro: el cero también es la respuesta del libro.",
+"piezas": [
+[
+"el mes pasado",
+0,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0041",
+"q": "mis ventas en el tercer trimestre",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "trip",
+"k": "ventas",
+"v": [
+626100
+]
+},
+"pregunta": "¿Cuánto vendí entre julio y septiembre?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En entre julio y septiembre de 2026 vendiste $6,261 (9 ventas anotadas)."
+},
+"mano": "bien"
+},
+{
+"fila": "P-his-0042",
+"q": "mis ventas el trimestre pasado",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "trip",
+"k": "ventas",
+"v": [
+626100
+]
+},
+"pregunta": "¿Cuánto gasté el último mes en tiendas?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el mes pasado gastaste $0 en tiendas (0 gastos).",
+"note": "No hay nada anotado en ese período con ese filtro: el cero también es la respuesta del libro.",
+"piezas": [
+[
+"el mes pasado",
+0,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0042",
+"q": "mis ventas el trimestre pasado",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "trip",
+"k": "ventas",
+"v": [
+626100
+]
+},
+"pregunta": "¿Cuánto vendí entre julio y septiembre?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En entre julio y septiembre de 2026 vendiste $6,261 (9 ventas anotadas)."
+},
+"mano": "bien"
+},
+{
+"fila": "P-his-0043",
+"q": "mis ventas el año pasado",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "aniop",
+"k": "ventas",
+"v": [
+613200
+]
+},
+"pregunta": "¿Cuánto gasté el último mes en tiendas?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el mes pasado gastaste $0 en tiendas (0 gastos).",
+"note": "No hay nada anotado en ese período con ese filtro: el cero también es la respuesta del libro.",
+"piezas": [
+[
+"el mes pasado",
+0,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0043",
+"q": "mis ventas el año pasado",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "aniop",
+"k": "ventas",
+"v": [
+613200
+]
+},
+"pregunta": "¿Cuánto gané en ventas en 2025?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En 2025 entraron $6,132 en Ventas (12 ingresos).",
+"piezas": [
+[
+"2025",
+613200,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-his-0044",
+"q": "¿cuánto se vendió en los últimos dos meses?",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "ult2",
+"k": "ventas",
+"v": [
+464400,
+444600
+]
+},
+"pregunta": "¿Cuánto gasté el último mes en tiendas?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el mes pasado gastaste $0 en tiendas (0 gastos).",
+"note": "No hay nada anotado en ese período con ese filtro: el cero también es la respuesta del libro.",
+"piezas": [
+[
+"el mes pasado",
+0,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0044",
+"q": "¿cuánto se vendió en los últimos dos meses?",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "ult2",
+"k": "ventas",
+"v": [
+464400,
+444600
+]
+},
+"pregunta": "¿Cuánto vendí en los últimos dos meses?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En los últimos 2 meses (con este mes a medias, hasta hoy) vendiste $4,644 (6 ventas anotadas)."
+},
+"mano": "bien"
+},
+{
+"fila": "P-his-0045",
+"q": "¿cuánto se vendió el mes antepasado?",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "hace2",
+"k": "ventas",
+"v": [
+217500
+]
+},
+"pregunta": "¿Cuánto gasté el último mes en tiendas?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el mes pasado gastaste $0 en tiendas (0 gastos).",
+"note": "No hay nada anotado en ese período con ese filtro: el cero también es la respuesta del libro.",
+"piezas": [
+[
+"el mes pasado",
+0,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0045",
+"q": "¿cuánto se vendió el mes antepasado?",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "hace2",
+"k": "ventas",
+"v": [
+217500
+]
+},
+"pregunta": "¿Cuánto vendí el mes antepasado?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el mes antepasado vendiste $2,175 (3 ventas anotadas)."
+},
+"mano": "bien"
+},
+{
+"fila": "P-his-0045",
+"q": "¿cuánto se vendió el mes antepasado?",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "hace2",
+"k": "ventas",
+"v": [
+217500
+]
+},
+"pregunta": "¿Cuál es mi ingreso piso?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "ingreso",
+"v": "Tu ingreso, medido de tus 15 meses anotados: la mediana es $2,424 al mes y tu piso es $2,084 — el percentil 25, declarado: 4 de tus 15 meses quedaron en ese nivel o bajo él. Tu mejor mes fue $3,234 y el peor, $1,934. Los meses buenos dejaron $3,116 por encima de la mediana en total: ese excedente es aparte, no es tu ritmo. Por eso las metas se juzgan contra el piso y no contra el promedio: el promedio promete lo que un mes malo no da.",
+"piezas": [
+[
+"Mediana del ingreso",
+242400,
+null
+],
+[
+"Piso (percentil 25)",
+208400,
+null
+],
+[
+"Mejor mes",
+323400,
+null
+],
+[
+"Peor mes",
+193400,
+null
+],
+[
+"Excedente de los meses buenos",
+311600,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0046",
+"q": "¿cuánto se vendió en la primera quincena de noviembre?",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "quin",
+"k": "ventas",
+"v": [
+156500
+]
+},
+"pregunta": "¿Cuánto gasté el último mes en tiendas?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el mes pasado gastaste $0 en tiendas (0 gastos).",
+"note": "No hay nada anotado en ese período con ese filtro: el cero también es la respuesta del libro.",
+"piezas": [
+[
+"el mes pasado",
+0,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0046",
+"q": "¿cuánto se vendió en la primera quincena de noviembre?",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "quin",
+"k": "ventas",
+"v": [
+156500
+]
+},
+"pregunta": "¿Cuánto vendí en la primera quincena de noviembre?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En la primera quincena de noviembre de 2026 (del 1 al 15) vendiste $1,565 (2 ventas anotadas)."
+},
+"mano": "bien"
+},
+{
+"fila": "P-his-0047",
+"q": "¿cuánto se vendió en el tercer trimestre?",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "trip",
+"k": "ventas",
+"v": [
+626100
+]
+},
+"pregunta": "¿Cuánto gasté el último mes en tiendas?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el mes pasado gastaste $0 en tiendas (0 gastos).",
+"note": "No hay nada anotado en ese período con ese filtro: el cero también es la respuesta del libro.",
+"piezas": [
+[
+"el mes pasado",
+0,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0047",
+"q": "¿cuánto se vendió en el tercer trimestre?",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "trip",
+"k": "ventas",
+"v": [
+626100
+]
+},
+"pregunta": "¿Cuánto vendí entre julio y septiembre?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En entre julio y septiembre de 2026 vendiste $6,261 (9 ventas anotadas)."
+},
+"mano": "bien"
+},
+{
+"fila": "P-his-0048",
+"q": "¿cuánto se vendió el fin de semana pasado?",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "finde",
+"k": "ventas",
+"v": [
+0
+]
+},
+"pregunta": "¿Cuánto gasté el último mes en tiendas?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el mes pasado gastaste $0 en tiendas (0 gastos).",
+"note": "No hay nada anotado en ese período con ese filtro: el cero también es la respuesta del libro.",
+"piezas": [
+[
+"el mes pasado",
+0,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0048",
+"q": "¿cuánto se vendió el fin de semana pasado?",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "finde",
+"k": "ventas",
+"v": [
+0
+]
+},
+"pregunta": "¿Cuánto gané en ventas el fin de semana pasado?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el fin de semana (14 y 15 de noviembre) entraron $0 en Ventas (0 ingresos).",
+"note": "No hay nada anotado en ese período bajo «Ventas»: el cero también es la respuesta del libro.",
+"piezas": [
+[
+"el fin de semana (14 y 15 de noviembre)",
+0,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-his-0049",
+"q": "¿cuánto se vendió el viernes?",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "viernes",
+"k": "ventas",
+"v": [
+0
+]
+},
+"pregunta": "¿Cuánto gasté el último mes en tiendas?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el mes pasado gastaste $0 en tiendas (0 gastos).",
+"note": "No hay nada anotado en ese período con ese filtro: el cero también es la respuesta del libro.",
+"piezas": [
+[
+"el mes pasado",
+0,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0049",
+"q": "¿cuánto se vendió el viernes?",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "viernes",
+"k": "ventas",
+"v": [
+0
+]
+},
+"pregunta": "¿Cuánto gané en ventas el viernes pasado?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el viernes (13 de noviembre) entraron $0 en Ventas (0 ingresos).",
+"note": "No hay nada anotado en ese período bajo «Ventas»: el cero también es la respuesta del libro.",
+"piezas": [
+[
+"el viernes (13 de noviembre)",
+0,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-his-0050",
+"q": "¿cuál fue mi mejor venta esta semana?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "¿Cuánto gasté el último mes en tiendas?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el mes pasado gastaste $0 en tiendas (0 gastos).",
+"note": "No hay nada anotado en ese período con ese filtro: el cero también es la respuesta del libro.",
+"piezas": [
+[
+"el mes pasado",
+0,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0050",
+"q": "¿cuál fue mi mejor venta esta semana?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "¿Cuál ha sido el gasto más grande que he hecho?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "extremos",
+"v": "Tu gasto más grande en todo tu historial fue «Muebles»: $440, el 11 de noviembre de 2026.",
+"piezas": [
+[
+"Muebles",
+44000,
+null
+],
+[
+"El segundo: Muebles",
+40600,
+null
+]
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0050",
+"q": "¿cuál fue mi mejor venta esta semana?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "¿Quién me debe más?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "ranking",
+"v": "Quien más te debe es Rubén: $320.",
+"piezas": [
+[
+"Rubén",
+32000,
+null
+],
+[
+"Odilia",
+7500,
+null
+]
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0051",
+"q": "¿cuál fue mi mejor venta en octubre de 2025?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "¿Cuánto gasté el último mes en tiendas?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el mes pasado gastaste $0 en tiendas (0 gastos).",
+"note": "No hay nada anotado en ese período con ese filtro: el cero también es la respuesta del libro.",
+"piezas": [
+[
+"el mes pasado",
+0,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0051",
+"q": "¿cuál fue mi mejor venta en octubre de 2025?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "¿Cuál ha sido el gasto más grande que he hecho?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "extremos",
+"v": "Tu gasto más grande en todo tu historial fue «Muebles»: $440, el 11 de noviembre de 2026.",
+"piezas": [
+[
+"Muebles",
+44000,
+null
+],
+[
+"El segundo: Muebles",
+40600,
+null
+]
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0051",
+"q": "¿cuál fue mi mejor venta en octubre de 2025?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "¿Quién me debe más?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "ranking",
+"v": "Quien más te debe es Rubén: $320.",
+"piezas": [
+[
+"Rubén",
+32000,
+null
+],
+[
+"Odilia",
+7500,
+null
+]
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0052",
+"q": "¿gané más este año que en junio?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "¿Cuánto gasté el último mes en tiendas?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el mes pasado gastaste $0 en tiendas (0 gastos).",
+"note": "No hay nada anotado en ese período con ese filtro: el cero también es la respuesta del libro.",
+"piezas": [
+[
+"el mes pasado",
+0,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0052",
+"q": "¿gané más este año que en junio?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "¿Gasté más este mes o el pasado?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "comparar",
+"v": "Gastaste más este mes: $1,752 contra $1,582 (diferencia de $170).",
+"piezas": [
+[
+"Este mes",
+175200,
+null
+],
+[
+"Mes pasado",
+158200,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0053",
+"q": "¿cuántas ventas tuve en el tercer trimestre?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "¿Cuánto gasté el último mes en tiendas?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el mes pasado gastaste $0 en tiendas (0 gastos).",
+"note": "No hay nada anotado en ese período con ese filtro: el cero también es la respuesta del libro.",
+"piezas": [
+[
+"el mes pasado",
+0,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0053",
+"q": "¿cuántas ventas tuve en el tercer trimestre?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "¿Cuántas cuotas tengo?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "conteo",
+"v": "No estás pagando ninguna cuota anotada: no hay suscripciones vivas en el libro."
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0054",
+"q": "¿cuántas ventas tuve en lo que va del mes?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "¿Cuánto gasté el último mes en tiendas?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el mes pasado gastaste $0 en tiendas (0 gastos).",
+"note": "No hay nada anotado en ese período con ese filtro: el cero también es la respuesta del libro.",
+"piezas": [
+[
+"el mes pasado",
+0,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0054",
+"q": "¿cuántas ventas tuve en lo que va del mes?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "¿Cuántas cuotas tengo?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "conteo",
+"v": "No estás pagando ninguna cuota anotada: no hay suscripciones vivas en el libro."
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-med-0055",
+"q": "money people still owe me",
+"clave": {
+"t": "deuda",
+"lado": "mede",
+"minor": 170000
+},
+"pregunta": "How much do I owe in total?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "deudas",
+"v": "In total you owe C$2,100: C$2,100 in loans.",
+"piezas": [
+[
+"Stella",
+210000,
+null
+]
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-med-0055",
+"q": "money people still owe me",
+"clave": {
+"t": "deuda",
+"lado": "mede",
+"minor": 170000
+},
+"pregunta": "Who owes me?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "deudas",
+"v": "1 person owes you: C$1,700 in total. The biggest: Morris, C$1,700.",
+"piezas": [
+[
+"Morris",
+170000,
+null
+]
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-med-0055",
+"q": "money people still owe me",
+"clave": {
+"t": "deuda",
+"lado": "mede",
+"minor": 170000
+},
+"pregunta": "How much am I owed in total?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "deudas",
+"v": "You are owed C$1,700 in total: C$1,700 in loans given (1 person).",
+"piezas": [
+[
+"Morris",
+170000,
+null
+]
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-med-0055",
+"q": "money people still owe me",
+"clave": {
+"t": "deuda",
+"lado": "mede",
+"minor": 170000
+},
+"pregunta": "What have you learned from me?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "aprendizaje",
+"v": "I haven't learned any of your words yet. I only learn from what you confirm: when I ask you back and you tap a card, that word becomes yours for good — \"la luz\" can be your utilities, if you say so. From unconfirmed questions I learn nothing: guessing isn't learning."
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-med-0055",
+"q": "money people still owe me",
+"clave": {
+"t": "deuda",
+"lado": "mede",
+"minor": 170000
+},
+"pregunta": "How much money do I have in total?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "total",
+"v": "In total you have C$19,614: C$19,614 on hand. It's the money your book knows as yours — it doesn't count cash outside the book or the value of your things. Not counting what you owe (C$2,100), which is a different account.",
+"piezas": [
+[
+"On hand",
+1961400,
+null
+],
+[
+"In total",
+1961400,
+null
+]
+],
+"acts": [
+"See my savings"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-med-0056",
+"q": "who still owes me money?",
+"clave": {
+"t": "nombres",
+"lado": "mede",
+"n": [
+"Morris"
+]
+},
+"pregunta": "How much do I owe in total?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "deudas",
+"v": "In total you owe C$2,100: C$2,100 in loans.",
+"piezas": [
+[
+"Stella",
+210000,
+null
+]
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-med-0056",
+"q": "who still owes me money?",
+"clave": {
+"t": "nombres",
+"lado": "mede",
+"n": [
+"Morris"
+]
+},
+"pregunta": "Who owes me?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "deudas",
+"v": "1 person owes you: C$1,700 in total. The biggest: Morris, C$1,700.",
+"piezas": [
+[
+"Morris",
+170000,
+null
+]
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-med-0056",
+"q": "who still owes me money?",
+"clave": {
+"t": "nombres",
+"lado": "mede",
+"n": [
+"Morris"
+]
+},
+"pregunta": "What have you learned from me?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "aprendizaje",
+"v": "I haven't learned any of your words yet. I only learn from what you confirm: when I ask you back and you tap a card, that word becomes yours for good — \"la luz\" can be your utilities, if you say so. From unconfirmed questions I learn nothing: guessing isn't learning."
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-med-0057",
+"q": "people in debt to me",
+"clave": {
+"t": "nombres",
+"lado": "mede",
+"n": [
+"Morris"
+]
+},
+"pregunta": "How much do I owe in total?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "deudas",
+"v": "In total you owe C$2,100: C$2,100 in loans.",
+"piezas": [
+[
+"Stella",
+210000,
+null
+]
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-med-0057",
+"q": "people in debt to me",
+"clave": {
+"t": "nombres",
+"lado": "mede",
+"n": [
+"Morris"
+]
+},
+"pregunta": "How much am I owed in total?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "deudas",
+"v": "You are owed C$1,700 in total: C$1,700 in loans given (1 person).",
+"piezas": [
+[
+"Morris",
+170000,
+null
+]
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-med-0058",
+"q": "how much has Morris got to pay me?",
+"clave": {
+"t": "deuda",
+"lado": "mede",
+"minor": 170000,
+"n": "Morris"
+},
+"pregunta": "How much do I owe in total?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "deudas",
+"v": "In total you owe C$2,100: C$2,100 in loans.",
+"piezas": [
+[
+"Stella",
+210000,
+null
+]
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-med-0058",
+"q": "how much has Morris got to pay me?",
+"clave": {
+"t": "deuda",
+"lado": "mede",
+"minor": 170000,
+"n": "Morris"
+},
+"pregunta": "What have you learned from me?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "aprendizaje",
+"v": "I haven't learned any of your words yet. I only learn from what you confirm: when I ask you back and you tap a card, that word becomes yours for good — \"la luz\" can be your utilities, if you say so. From unconfirmed questions I learn nothing: guessing isn't learning."
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-med-0059",
+"q": "how much is Morris in my debt?",
+"clave": {
+"t": "deuda",
+"lado": "mede",
+"minor": 170000,
+"n": "Morris"
+},
+"pregunta": "How much do I owe in total?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "deudas",
+"v": "In total you owe C$2,100: C$2,100 in loans.",
+"piezas": [
+[
+"Stella",
+210000,
+null
+]
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-med-0059",
+"q": "how much is Morris in my debt?",
+"clave": {
+"t": "deuda",
+"lado": "mede",
+"minor": 170000,
+"n": "Morris"
+},
+"pregunta": "What have you learned from me?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "aprendizaje",
+"v": "I haven't learned any of your words yet. I only learn from what you confirm: when I ask you back and you tap a card, that word becomes yours for good — \"la luz\" can be your utilities, if you say so. From unconfirmed questions I learn nothing: guessing isn't learning."
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-deb-0060",
+"q": "who do I still owe money?",
+"clave": {
+"t": "nombres",
+"lado": "debo",
+"n": [
+"Stella"
+]
+},
+"pregunta": "How much do I owe in total?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "deudas",
+"v": "In total you owe C$2,100: C$2,100 in loans.",
+"piezas": [
+[
+"Stella",
+210000,
+null
+]
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-deb-0060",
+"q": "who do I still owe money?",
+"clave": {
+"t": "nombres",
+"lado": "debo",
+"n": [
+"Stella"
+]
+},
+"pregunta": "Who do I owe?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "deudas",
+"v": "You owe 1 person: C$2,100 in total. The biggest: Stella, C$2,100.",
+"piezas": [
+[
+"Stella",
+210000,
+null
+]
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-deb-0060",
+"q": "who do I still owe money?",
+"clave": {
+"t": "nombres",
+"lado": "debo",
+"n": [
+"Stella"
+]
+},
+"pregunta": "What have you learned from me?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "aprendizaje",
+"v": "I haven't learned any of your words yet. I only learn from what you confirm: when I ask you back and you tap a card, that word becomes yours for good — \"la luz\" can be your utilities, if you say so. From unconfirmed questions I learn nothing: guessing isn't learning."
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-med-0061",
+"q": "when does Morris pay me?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "How much do I owe in total?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "deudas",
+"v": "In total you owe C$2,100: C$2,100 in loans.",
+"piezas": [
+[
+"Stella",
+210000,
+null
+]
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-med-0061",
+"q": "when does Morris pay me?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "What are the first dues I need to pay this month?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "agenda",
+"v": "In what's left of the month: the first thing ahead is \"Stella\", on November 28, 2026, your book holds that debt's pay day, not its installment amount.",
+"piezas": [
+[
+"Stella · November 28, 2026 · no installment recorded",
+0,
+null
+]
+],
+"acts": [
+"See the payments coming up"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-med-0061",
+"q": "when does Morris pay me?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "When will I be debt-free?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "futuro",
+"v": "I can't project that yet: there are no planned debts and no payment pace in the last 90 days. With the first recorded payment, the projection is born."
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-med-0061",
+"q": "when does Morris pay me?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "How many days until my Internet is due?",
+"r": {
+"via": "cascada",
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"fila": "P-med-0062",
+"q": "should I lend to Morris again?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "How much do I owe in total?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "deudas",
+"v": "In total you owe C$2,100: C$2,100 in loans.",
+"piezas": [
+[
+"Stella",
+210000,
+null
+]
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-gas-0063",
+"q": "¿cuánto me gasté el mes pasado?",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "mesp",
+"k": null,
+"v": [
+1215900
+]
+},
+"pregunta": "How much did I spend last month in stores?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In last month you spent C$0 on stores (0 expenses).",
+"note": "Nothing is recorded in that period under that filter: zero is the book's answer too.",
+"piezas": [
+[
+"last month",
+0,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-gas-0063",
+"q": "¿cuánto me gasté el mes pasado?",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "mesp",
+"k": null,
+"v": [
+1215900
+]
+},
+"pregunta": "How much did I spend last month?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In last month you spent C$12,159 (6 expenses).",
+"piezas": [
+[
+"last month",
+1215900,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-gas-0064",
+"q": "¿cuánto me gasté en lo que va del mes?",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "mes",
+"k": null,
+"v": [
+1338300
+]
+},
+"pregunta": "How much did I spend last month in stores?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In last month you spent C$0 on stores (0 expenses).",
+"note": "Nothing is recorded in that period under that filter: zero is the book's answer too.",
+"piezas": [
+[
+"last month",
+0,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-gas-0064",
+"q": "¿cuánto me gasté en lo que va del mes?",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "mes",
+"k": null,
+"v": [
+1338300
+]
+},
+"pregunta": "How much did I spend this month?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In this month you spent C$13,383 (6 expenses).",
+"piezas": [
+[
+"this month",
+1338300,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-gas-0065",
+"q": "¿cuánto puse en cine en agosto?",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "ago",
+"k": "cine",
+"v": [
+426300
+]
+},
+"pregunta": "How much did I spend last month in stores?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In last month you spent C$0 on stores (0 expenses).",
+"note": "Nothing is recorded in that period under that filter: zero is the book's answer too.",
+"piezas": [
+[
+"last month",
+0,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-gas-0065",
+"q": "¿cuánto puse en cine en agosto?",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "ago",
+"k": "cine",
+"v": [
+426300
+]
+},
+"pregunta": "How much did I spend on movies in August?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In August 2026 you spent C$4,263 on Movies (3 expenses).",
+"piezas": [
+[
+"August 2026",
+426300,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-gas-0065",
+"q": "¿cuánto puse en cine en agosto?",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "ago",
+"k": "cine",
+"v": [
+426300
+]
+},
+"pregunta": "How much did I spend on cine in Agosto?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "I have nothing recorded as \"cien\": no category, concept or store in your book carries that name, so I won't hand you your whole spend dressed up as the answer. If you record it under another name, ask me by that one."
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-gas-0066",
+"q": "¿cuánto puse en gimnasio?",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "nada",
+"k": "gimnasio",
+"v": [
+240700,
+1723700,
+2014500
+]
+},
+"pregunta": "How much did I spend last month in stores?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In last month you spent C$0 on stores (0 expenses).",
+"note": "Nothing is recorded in that period under that filter: zero is the book's answer too.",
+"piezas": [
+[
+"last month",
+0,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-gas-0066",
+"q": "¿cuánto puse en gimnasio?",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "nada",
+"k": "gimnasio",
+"v": [
+240700,
+1723700,
+2014500
+]
+},
+"pregunta": "How much did I spend on gym?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In this month you spent C$2,407 on Gym (1 expense).",
+"piezas": [
+[
+"this month",
+240700,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-gas-0066",
+"q": "¿cuánto puse en gimnasio?",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "nada",
+"k": "gimnasio",
+"v": [
+240700,
+1723700,
+2014500
+]
+},
+"pregunta": "How much did I spend on gimnasio?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "I have nothing recorded as \"gimnasio\": no category, concept or store in your book carries that name, so I won't hand you your whole spend dressed up as the answer. If you record it under another name, ask me by that one."
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-gas-0067",
+"q": "suma de gasolina este año",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "anio",
+"k": "gasolina",
+"v": [
+3635500
+]
+},
+"pregunta": "How much did I spend last month in stores?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In last month you spent C$0 on stores (0 expenses).",
+"note": "Nothing is recorded in that period under that filter: zero is the book's answer too.",
+"piezas": [
+[
+"last month",
+0,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-gas-0067",
+"q": "suma de gasolina este año",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "anio",
+"k": "gasolina",
+"v": [
+3635500
+]
+},
+"pregunta": "How much did I spend on fuel this year?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In this year you spent C$36,355 on Fuel (22 expenses).",
+"piezas": [
+[
+"this year",
+3635500,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-gas-0068",
+"q": "suma del cine esta semana",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "sem",
+"k": "cine",
+"v": [
+201400
+]
+},
+"pregunta": "How much did I spend last month in stores?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In last month you spent C$0 on stores (0 expenses).",
+"note": "Nothing is recorded in that period under that filter: zero is the book's answer too.",
+"piezas": [
+[
+"last month",
+0,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-gas-0068",
+"q": "suma del cine esta semana",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "sem",
+"k": "cine",
+"v": [
+201400
+]
+},
+"pregunta": "How much did I spend on movies this week?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In this week you spent C$2,014 on Movies (1 expense).",
+"piezas": [
+[
+"this week",
+201400,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-gas-0069",
+"q": "¿cuánto se gastó en gimnasio en agosto?",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "ago",
+"k": "gimnasio",
+"v": [
+183100
+]
+},
+"pregunta": "How much did I spend last month in stores?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In last month you spent C$0 on stores (0 expenses).",
+"note": "Nothing is recorded in that period under that filter: zero is the book's answer too.",
+"piezas": [
+[
+"last month",
+0,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-gas-0069",
+"q": "¿cuánto se gastó en gimnasio en agosto?",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "ago",
+"k": "gimnasio",
+"v": [
+183100
+]
+},
+"pregunta": "How much did I spend on gym in August?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In August 2026 you spent C$1,831 on Gym (1 expense).",
+"piezas": [
+[
+"August 2026",
+183100,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-gas-0069",
+"q": "¿cuánto se gastó en gimnasio en agosto?",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "ago",
+"k": "gimnasio",
+"v": [
+183100
+]
+},
+"pregunta": "How much did I spend on gimnasio in Agosto?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "I have nothing recorded as \"gimnasio\": no category, concept or store in your book carries that name, so I won't hand you your whole spend dressed up as the answer. If you record it under another name, ask me by that one."
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-gas-0070",
+"q": "¿cuánto se gastó en el gimnasio en junio?",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "jun",
+"k": "gimnasio",
+"v": [
+150700
+]
+},
+"pregunta": "How much did I spend last month in stores?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In last month you spent C$0 on stores (0 expenses).",
+"note": "Nothing is recorded in that period under that filter: zero is the book's answer too.",
+"piezas": [
+[
+"last month",
+0,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-gas-0070",
+"q": "¿cuánto se gastó en el gimnasio en junio?",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "jun",
+"k": "gimnasio",
+"v": [
+150700
+]
+},
+"pregunta": "How much did I spend on gym in June?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In June 2026 you spent C$1,507 on Gym (1 expense).",
+"piezas": [
+[
+"June 2026",
+150700,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-gas-0070",
+"q": "¿cuánto se gastó en el gimnasio en junio?",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "jun",
+"k": "gimnasio",
+"v": [
+150700
+]
+},
+"pregunta": "How much did I spend on gimnasio in Junio?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "I have nothing recorded as \"gimnasio\": no category, concept or store in your book carries that name, so I won't hand you your whole spend dressed up as the answer. If you record it under another name, ask me by that one."
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-gas-0071",
+"q": "¿cuánto se llevó el gimnasio el mes pasado?",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "mesp",
+"k": "gimnasio",
+"v": [
+220300
+]
+},
+"pregunta": "How much did I spend last month in stores?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In last month you spent C$0 on stores (0 expenses).",
+"note": "Nothing is recorded in that period under that filter: zero is the book's answer too.",
+"piezas": [
+[
+"last month",
+0,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-gas-0071",
+"q": "¿cuánto se llevó el gimnasio el mes pasado?",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "mesp",
+"k": "gimnasio",
+"v": [
+220300
+]
+},
+"pregunta": "How much did I spend on gym last month?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In last month you spent C$2,203 on Gym (1 expense).",
+"piezas": [
+[
+"last month",
+220300,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-gas-0072",
+"q": "¿cuánto se llevó cine en junio?",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "jun",
+"k": "cine",
+"v": [
+329100
+]
+},
+"pregunta": "How much did I spend last month in stores?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In last month you spent C$0 on stores (0 expenses).",
+"note": "Nothing is recorded in that period under that filter: zero is the book's answer too.",
+"piezas": [
+[
+"last month",
+0,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-gas-0072",
+"q": "¿cuánto se llevó cine en junio?",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "jun",
+"k": "cine",
+"v": [
+329100
+]
+},
+"pregunta": "How much did I spend on movies in June?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In June 2026 you spent C$3,291 on Movies (3 expenses).",
+"piezas": [
+[
+"June 2026",
+329100,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-gas-0073",
+"q": "¿cuánto pagaré de cine en enero?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "How much did I spend last month in stores?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In last month you spent C$0 on stores (0 expenses).",
+"note": "Nothing is recorded in that period under that filter: zero is the book's answer too.",
+"piezas": [
+[
+"last month",
+0,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-gas-0073",
+"q": "¿cuánto pagaré de cine en enero?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "When will I be debt-free?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "futuro",
+"v": "I can't project that yet: there are no planned debts and no payment pace in the last 90 days. With the first recorded payment, the projection is born."
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-gas-0073",
+"q": "¿cuánto pagaré de cine en enero?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "If I save $100 each week, how much money I would have by the end of the year?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "proyeccion",
+"v": "If you set aside C$3,640 every week, by the end of the year you'd have C$21,840 in savings: today shows C$0 saved, and 6 set-asides of C$3,640 fit between now and then (C$21,840).",
+"note": "The assumption, stated: the set-aside repeats without fail and earns no interest — your book promises none — and nothing was recorded.",
+"piezas": [
+[
+"Recorded in savings today",
+0,
+null
+],
+[
+"6 set-asides of C$3,640",
+2184000,
+null
+],
+[
+"You'd have in savings",
+2184000,
+null
+]
+],
+"acts": [
+"See it in Savings"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-gas-0074",
+"q": "¿cuándo compré el gimnasio?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "How much did I spend last month in stores?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In last month you spent C$0 on stores (0 expenses).",
+"note": "Nothing is recorded in that period under that filter: zero is the book's answer too.",
+"piezas": [
+[
+"last month",
+0,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-gas-0074",
+"q": "¿cuándo compré el gimnasio?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "When did I last get paid?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "recencia",
+"v": "This was the last income: \"Sales\", C$3,301, on November 17, 2026 (2026-11-17).",
+"piezas": [
+[
+"Sales",
+330100,
+null
+]
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-gas-0075",
+"q": "¿está cara gimnasio?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "How much did I spend last month in stores?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In last month you spent C$0 on stores (0 expenses).",
+"note": "Nothing is recorded in that period under that filter: zero is the book's answer too.",
+"piezas": [
+[
+"last month",
+0,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-gas-0075",
+"q": "¿está cara gimnasio?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "Did any subscription go up?",
+"r": {
+"via": "cascada",
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"fila": "P-gas-0075",
+"q": "¿está cara gimnasio?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "What is my net worth?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "falta",
+"v": "From what your book does hold: you have C$0 in savings and you owe C$2,100 — that gives -C$2,100. But your whole net worth also adds the value of your things (your house, your car, whatever you own), and your book doesn't hold values for things: tell me what they're worth and I'll give you your full net worth.",
+"note": "The missing datum has a name: the value of your things. Without it, any closed 'net worth' I gave you would be an invention.",
+"piezas": [
+[
+"In savings",
+0,
+null
+],
+[
+"What you owe",
+210000,
+null
+]
+],
+"acts": [
+"See my savings"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-gas-0076",
+"q": "how much was my spending?",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "nada",
+"k": null,
+"v": [
+1338300,
+9177300,
+10498500
+]
+},
+"pregunta": "How much did I spend last month in stores?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In last month you spent C$0 on stores (0 expenses).",
+"note": "Nothing is recorded in that period under that filter: zero is the book's answer too.",
+"piezas": [
+[
+"last month",
+0,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-gas-0076",
+"q": "how much was my spending?",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "nada",
+"k": null,
+"v": [
+1338300,
+9177300,
+10498500
+]
+},
+"pregunta": "How much did I spend?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In this month you spent C$13,383 (6 expenses).",
+"piezas": [
+[
+"this month",
+1338300,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-gas-0077",
+"q": "how much was my spending in the last two months?",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "ult2",
+"k": null,
+"v": [
+2554200,
+2316600
+]
+},
+"pregunta": "How much did I spend last month in stores?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In last month you spent C$0 on stores (0 expenses).",
+"note": "Nothing is recorded in that period under that filter: zero is the book's answer too.",
+"piezas": [
+[
+"last month",
+0,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-gas-0077",
+"q": "how much was my spending in the last two months?",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "ult2",
+"k": null,
+"v": [
+2554200,
+2316600
+]
+},
+"pregunta": "How much did I spend in the last two months?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In the last 2 months (with this month partial, up to today) you spent C$25,542 (12 expenses).",
+"piezas": [
+[
+"the last 2 months (with this month partial, up to today)",
+2554200,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-gas-0078",
+"q": "how much did gasoline take this year?",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "anio",
+"k": "gasolina",
+"v": [
+3635500
+]
+},
+"pregunta": "How much did I spend last month in stores?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In last month you spent C$0 on stores (0 expenses).",
+"note": "Nothing is recorded in that period under that filter: zero is the book's answer too.",
+"piezas": [
+[
+"last month",
+0,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-gas-0078",
+"q": "how much did gasoline take this year?",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "anio",
+"k": "gasolina",
+"v": [
+3635500
+]
+},
+"pregunta": "How much did I spend on fuel this year?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In this year you spent C$36,355 on Fuel (22 expenses).",
+"piezas": [
+[
+"this year",
+3635500,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-gas-0079",
+"q": "how much did gasoline take?",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "nada",
+"k": "gasolina",
+"v": [
+498500,
+3635500,
+4285500
+]
+},
+"pregunta": "How much did I spend last month in stores?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In last month you spent C$0 on stores (0 expenses).",
+"note": "Nothing is recorded in that period under that filter: zero is the book's answer too.",
+"piezas": [
+[
+"last month",
+0,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-gas-0079",
+"q": "how much did gasoline take?",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "nada",
+"k": "gasolina",
+"v": [
+498500,
+3635500,
+4285500
+]
+},
+"pregunta": "How much did I spend on fuel?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In this month you spent C$4,985 on Fuel (2 expenses).",
+"piezas": [
+[
+"this month",
+498500,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-gas-0080",
+"q": "what I paid for movies this year",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "anio",
+"k": "cine",
+"v": [
+3818100
+]
+},
+"pregunta": "How much did I spend last month in stores?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In last month you spent C$0 on stores (0 expenses).",
+"note": "Nothing is recorded in that period under that filter: zero is the book's answer too.",
+"piezas": [
+[
+"last month",
+0,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-gas-0080",
+"q": "what I paid for movies this year",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "anio",
+"k": "cine",
+"v": [
+3818100
+]
+},
+"pregunta": "How much did I spend on movies this year?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In this year you spent C$38,181 on Movies (33 expenses).",
+"piezas": [
+[
+"this year",
+3818100,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-gas-0081",
+"q": "what I paid for gym this week",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "sem",
+"k": "gimnasio",
+"v": [
+0
+]
+},
+"pregunta": "How much did I spend last month in stores?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In last month you spent C$0 on stores (0 expenses).",
+"note": "Nothing is recorded in that period under that filter: zero is the book's answer too.",
+"piezas": [
+[
+"last month",
+0,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-gas-0081",
+"q": "what I paid for gym this week",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "sem",
+"k": "gimnasio",
+"v": [
+0
+]
+},
+"pregunta": "How much did I spend on gym this week?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In this week you spent C$0 on Gym (0 expenses).",
+"note": "Nothing is recorded in that period under \"Gym\": zero is the book's answer too.",
+"piezas": [
+[
+"this week",
+0,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-gas-0082",
+"q": "when did I buy gasoline?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "How much did I spend last month in stores?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In last month you spent C$0 on stores (0 expenses).",
+"note": "Nothing is recorded in that period under that filter: zero is the book's answer too.",
+"piezas": [
+[
+"last month",
+0,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-gas-0082",
+"q": "when did I buy gasoline?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "When did I last get paid?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "recencia",
+"v": "This was the last income: \"Sales\", C$3,301, on November 17, 2026 (2026-11-17).",
+"piezas": [
+[
+"Sales",
+330100,
+null
+]
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-gas-0083",
+"q": "is gasoline too expensive?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "How much did I spend last month in stores?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In last month you spent C$0 on stores (0 expenses).",
+"note": "Nothing is recorded in that period under that filter: zero is the book's answer too.",
+"piezas": [
+[
+"last month",
+0,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-gas-0083",
+"q": "is gasoline too expensive?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "What is my net worth?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "falta",
+"v": "From what your book does hold: you have C$0 in savings and you owe C$2,100 — that gives -C$2,100. But your whole net worth also adds the value of your things (your house, your car, whatever you own), and your book doesn't hold values for things: tell me what they're worth and I'll give you your full net worth.",
+"note": "The missing datum has a name: the value of your things. Without it, any closed 'net worth' I gave you would be an invention.",
+"piezas": [
+[
+"In savings",
+0,
+null
+],
+[
+"What you owe",
+210000,
+null
+]
+],
+"acts": [
+"See my savings"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-gas-0084",
+"q": "what's the most I should spend?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "How much did I spend last month in stores?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In last month you spent C$0 on stores (0 expenses).",
+"note": "Nothing is recorded in that period under that filter: zero is the book's answer too.",
+"piezas": [
+[
+"last month",
+0,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-gas-0084",
+"q": "what's the most I should spend?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "Who owes me the most?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "ranking",
+"v": "The one who owes you the most is Morris: C$1,700.",
+"piezas": [
+[
+"Morris",
+170000,
+null
+]
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-gas-0084",
+"q": "what's the most I should spend?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "Am I inside the 50 30 20 rule?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "regla",
+"v": "Against the 50·30·20 rule, this month you're at: needs C$4,985 (15%, the rule says 50%), wants C$8,398 (25%, it says 30%) and set aside C$0 (0%, it says 20%). In words: needs below its number, wants below its number and set aside below its number.",
+"note": "The rule is a reference, not a sentence: your buckets are measured with your own Advisor's classes.",
+"piezas": [
+[
+"Needs",
+498500,
+null
+],
+[
+"Wants (the rest of spending)",
+839800,
+null
+],
+[
+"Set aside",
+0,
+null
+]
+],
+"acts": [
+"See it in Study · Rule"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0085",
+"q": "spending over the weekend",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "finde",
+"k": null,
+"v": [
+449800
+]
+},
+"pregunta": "How much did I spend last month in stores?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In last month you spent C$0 on stores (0 expenses).",
+"note": "Nothing is recorded in that period under that filter: zero is the book's answer too.",
+"piezas": [
+[
+"last month",
+0,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0085",
+"q": "spending over the weekend",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "finde",
+"k": null,
+"v": [
+449800
+]
+},
+"pregunta": "How much did I spend last weekend?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In the weekend (November 14 and 15) you spent C$4,498 (2 expenses).",
+"piezas": [
+[
+"the weekend (November 14 and 15)",
+449800,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-his-0086",
+"q": "spending last year",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "aniop",
+"k": null,
+"v": [
+1321200
+]
+},
+"pregunta": "How much did I spend last month in stores?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In last month you spent C$0 on stores (0 expenses).",
+"note": "Nothing is recorded in that period under that filter: zero is the book's answer too.",
+"piezas": [
+[
+"last month",
+0,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0086",
+"q": "spending last year",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "aniop",
+"k": null,
+"v": [
+1321200
+]
+},
+"pregunta": "How much did I spend in 2025?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In 2025 you spent C$13,212 (24 expenses).",
+"piezas": [
+[
+"2025",
+1321200,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-his-0087",
+"q": "spending in the last 15 days",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "dias15",
+"k": null,
+"v": [
+1097600
+]
+},
+"pregunta": "How much did I spend last month in stores?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In last month you spent C$0 on stores (0 expenses).",
+"note": "Nothing is recorded in that period under that filter: zero is the book's answer too.",
+"piezas": [
+[
+"last month",
+0,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0088",
+"q": "spending in October of last year",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "octp",
+"k": null,
+"v": [
+308700
+]
+},
+"pregunta": "How much did I spend last month in stores?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In last month you spent C$0 on stores (0 expenses).",
+"note": "Nothing is recorded in that period under that filter: zero is the book's answer too.",
+"piezas": [
+[
+"last month",
+0,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0088",
+"q": "spending in October of last year",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "octp",
+"k": null,
+"v": [
+308700
+]
+},
+"pregunta": "How much did I spend in October 2025?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In October 2025 you spent C$3,087 (6 expenses).",
+"piezas": [
+[
+"October 2025",
+308700,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-his-0088",
+"q": "spending in October of last year",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "octp",
+"k": null,
+"v": [
+308700
+]
+},
+"pregunta": "Did I spend more this month or last?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "comparar",
+"v": "You spent more this month: C$13,383 vs C$12,159 (a difference of C$1,224).",
+"piezas": [
+[
+"This month",
+1338300,
+null
+],
+[
+"Last month",
+1215900,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0089",
+"q": "spending in the last two months",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "ult2",
+"k": null,
+"v": [
+2554200,
+2316600
+]
+},
+"pregunta": "How much did I spend last month in stores?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In last month you spent C$0 on stores (0 expenses).",
+"note": "Nothing is recorded in that period under that filter: zero is the book's answer too.",
+"piezas": [
+[
+"last month",
+0,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0089",
+"q": "spending in the last two months",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "ult2",
+"k": null,
+"v": [
+2554200,
+2316600
+]
+},
+"pregunta": "How much did I spend in the last two months?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In the last 2 months (with this month partial, up to today) you spent C$25,542 (12 expenses).",
+"piezas": [
+[
+"the last 2 months (with this month partial, up to today)",
+2554200,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-his-0090",
+"q": "spending this week",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "sem",
+"k": null,
+"v": [
+201400
+]
+},
+"pregunta": "How much did I spend last month in stores?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In last month you spent C$0 on stores (0 expenses).",
+"note": "Nothing is recorded in that period under that filter: zero is the book's answer too.",
+"piezas": [
+[
+"last month",
+0,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0090",
+"q": "spending this week",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "sem",
+"k": null,
+"v": [
+201400
+]
+},
+"pregunta": "How much did I spend this week?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In this week you spent C$2,014 (1 expense).",
+"piezas": [
+[
+"this week",
+201400,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-his-0091",
+"q": "how much went on gasoline two months ago?",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "hace2",
+"k": "gasolina",
+"v": [
+419300
+]
+},
+"pregunta": "How much did I spend last month in stores?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In last month you spent C$0 on stores (0 expenses).",
+"note": "Nothing is recorded in that period under that filter: zero is the book's answer too.",
+"piezas": [
+[
+"last month",
+0,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0091",
+"q": "how much went on gasoline two months ago?",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "hace2",
+"k": "gasolina",
+"v": [
+419300
+]
+},
+"pregunta": "How much did I spend on fuel in September?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In September 2026 you spent C$4,193 on Fuel (2 expenses).",
+"piezas": [
+[
+"September 2026",
+419300,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-his-0092",
+"q": "how much went on gasoline last weekend?",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "finde",
+"k": "gasolina",
+"v": [
+250100
+]
+},
+"pregunta": "How much did I spend last month in stores?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In last month you spent C$0 on stores (0 expenses).",
+"note": "Nothing is recorded in that period under that filter: zero is the book's answer too.",
+"piezas": [
+[
+"last month",
+0,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0092",
+"q": "how much went on gasoline last weekend?",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "finde",
+"k": "gasolina",
+"v": [
+250100
+]
+},
+"pregunta": "How much did I spend on fuel last weekend?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In the weekend (November 14 and 15) you spent C$2,501 on Fuel (1 expense).",
+"piezas": [
+[
+"the weekend (November 14 and 15)",
+250100,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-his-0093",
+"q": "how much went on gasoline this year?",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "anio",
+"k": "gasolina",
+"v": [
+3635500
+]
+},
+"pregunta": "How much did I spend last month in stores?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In last month you spent C$0 on stores (0 expenses).",
+"note": "Nothing is recorded in that period under that filter: zero is the book's answer too.",
+"piezas": [
+[
+"last month",
+0,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0093",
+"q": "how much went on gasoline this year?",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "anio",
+"k": "gasolina",
+"v": [
+3635500
+]
+},
+"pregunta": "How much did I spend on fuel this year?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In this year you spent C$36,355 on Fuel (22 expenses).",
+"piezas": [
+[
+"this year",
+3635500,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-his-0093",
+"q": "how much went on gasoline this year?",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "anio",
+"k": "gasolina",
+"v": [
+3635500
+]
+},
+"pregunta": "How much did I spend on gasoline this year?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "I have nothing recorded as \"gasoline this\": no category, concept or store in your book carries that name, so I won't hand you your whole spend dressed up as the answer. If you record it under another name, ask me by that one."
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0094",
+"q": "how much went on gasoline the month before last?",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "hace2",
+"k": "gasolina",
+"v": [
+419300
+]
+},
+"pregunta": "How much did I spend last month in stores?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In last month you spent C$0 on stores (0 expenses).",
+"note": "Nothing is recorded in that period under that filter: zero is the book's answer too.",
+"piezas": [
+[
+"last month",
+0,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0094",
+"q": "how much went on gasoline the month before last?",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "hace2",
+"k": "gasolina",
+"v": [
+419300
+]
+},
+"pregunta": "How much did I spend on fuel the month before last?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In the month before last you spent C$4,193 on Fuel (2 expenses).",
+"piezas": [
+[
+"the month before last",
+419300,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-his-0095",
+"q": "how much money came in last year?",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "aniop",
+"k": null,
+"v": [
+9838800
+]
+},
+"pregunta": "How much did I spend last month in stores?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In last month you spent C$0 on stores (0 expenses).",
+"note": "Nothing is recorded in that period under that filter: zero is the book's answer too.",
+"piezas": [
+[
+"last month",
+0,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0095",
+"q": "how much money came in last year?",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "aniop",
+"k": null,
+"v": [
+9838800
+]
+},
+"pregunta": "How much came in in 2025?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "C$98,388 came in 2025 (20 incomes).",
+"piezas": [
+[
+"2025",
+9838800,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-his-0096",
+"q": "how much money came in yesterday?",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "ayer",
+"k": null,
+"v": [
+0
+]
+},
+"pregunta": "How much did I spend last month in stores?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In last month you spent C$0 on stores (0 expenses).",
+"note": "Nothing is recorded in that period under that filter: zero is the book's answer too.",
+"piezas": [
+[
+"last month",
+0,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0096",
+"q": "how much money came in yesterday?",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "ayer",
+"k": null,
+"v": [
+0
+]
+},
+"pregunta": "How much came in yesterday?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "C$0 came in yesterday (November 18) (0 incomes).",
+"note": "Nothing is recorded in that period under that filter: zero is the book's answer too.",
+"piezas": [
+[
+"yesterday (November 18)",
+0,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-his-0097",
+"q": "how much money came in in the third quarter?",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "trip",
+"k": null,
+"v": [
+9041100
+]
+},
+"pregunta": "How much did I spend last month in stores?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In last month you spent C$0 on stores (0 expenses).",
+"note": "Nothing is recorded in that period under that filter: zero is the book's answer too.",
+"piezas": [
+[
+"last month",
+0,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0097",
+"q": "how much money came in in the third quarter?",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "trip",
+"k": null,
+"v": [
+9041100
+]
+},
+"pregunta": "How much came in between July and September?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "C$90,411 came in between July and September 2026 (15 incomes).",
+"piezas": [
+[
+"between July and September 2026",
+9041100,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-his-0098",
+"q": "how much money came in two months ago?",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "hace2",
+"k": null,
+"v": [
+3101700
+]
+},
+"pregunta": "How much did I spend last month in stores?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In last month you spent C$0 on stores (0 expenses).",
+"note": "Nothing is recorded in that period under that filter: zero is the book's answer too.",
+"piezas": [
+[
+"last month",
+0,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0098",
+"q": "how much money came in two months ago?",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "hace2",
+"k": null,
+"v": [
+3101700
+]
+},
+"pregunta": "How much came in in September?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "C$31,017 came in September 2026 (5 incomes).",
+"piezas": [
+[
+"September 2026",
+3101700,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-his-0099",
+"q": "how much money came in this year?",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "anio",
+"k": null,
+"v": [
+31676700
+]
+},
+"pregunta": "How much did I spend last month in stores?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In last month you spent C$0 on stores (0 expenses).",
+"note": "Nothing is recorded in that period under that filter: zero is the book's answer too.",
+"piezas": [
+[
+"last month",
+0,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0099",
+"q": "how much money came in this year?",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "anio",
+"k": null,
+"v": [
+31676700
+]
+},
+"pregunta": "How much came in this year?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "C$316,767 came in this year (55 incomes).",
+"piezas": [
+[
+"this year",
+31676700,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-his-0100",
+"q": "how much money came in over the weekend?",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "finde",
+"k": null,
+"v": [
+1158100
+]
+},
+"pregunta": "How much did I spend last month in stores?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In last month you spent C$0 on stores (0 expenses).",
+"note": "Nothing is recorded in that period under that filter: zero is the book's answer too.",
+"piezas": [
+[
+"last month",
+0,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0100",
+"q": "how much money came in over the weekend?",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "finde",
+"k": null,
+"v": [
+1158100
+]
+},
+"pregunta": "How much came in last weekend?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "C$11,581 came in the weekend (November 14 and 15) (1 income).",
+"piezas": [
+[
+"the weekend (November 14 and 15)",
+1158100,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-his-0101",
+"q": "my sales yesterday",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "ayer",
+"k": "ventas",
+"v": [
+0
+]
+},
+"pregunta": "How much did I spend last month in stores?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In last month you spent C$0 on stores (0 expenses).",
+"note": "Nothing is recorded in that period under that filter: zero is the book's answer too.",
+"piezas": [
+[
+"last month",
+0,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0101",
+"q": "my sales yesterday",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "ayer",
+"k": "ventas",
+"v": [
+0
+]
+},
+"pregunta": "How much came in from sales yesterday?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "C$0 came in yesterday (November 18) under Sales (0 incomes).",
+"note": "Nothing is recorded in that period under \"Sales\": zero is the book's answer too.",
+"piezas": [
+[
+"yesterday (November 18)",
+0,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-his-0102",
+"q": "my sales last week",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "semp",
+"k": "ventas",
+"v": [
+328400
+]
+},
+"pregunta": "How much did I spend last month in stores?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In last month you spent C$0 on stores (0 expenses).",
+"note": "Nothing is recorded in that period under that filter: zero is the book's answer too.",
+"piezas": [
+[
+"last month",
+0,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0102",
+"q": "my sales last week",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "semp",
+"k": "ventas",
+"v": [
+328400
+]
+},
+"pregunta": "How much came in from sales last week?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "C$3,284 came in last week under Sales (1 income).",
+"piezas": [
+[
+"last week",
+328400,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-his-0103",
+"q": "my sales last weekend",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "finde",
+"k": "ventas",
+"v": [
+0
+]
+},
+"pregunta": "How much did I spend last month in stores?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In last month you spent C$0 on stores (0 expenses).",
+"note": "Nothing is recorded in that period under that filter: zero is the book's answer too.",
+"piezas": [
+[
+"last month",
+0,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0103",
+"q": "my sales last weekend",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "finde",
+"k": "ventas",
+"v": [
+0
+]
+},
+"pregunta": "How much came in from sales last weekend?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "C$0 came in the weekend (November 14 and 15) under Sales (0 incomes).",
+"note": "Nothing is recorded in that period under \"Sales\": zero is the book's answer too.",
+"piezas": [
+[
+"the weekend (November 14 and 15)",
+0,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "bien"
+},
+{
+"fila": "P-his-0104",
+"q": "my sales this year",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "anio",
+"k": "ventas",
+"v": [
+8065200
+]
+},
+"pregunta": "How much did I spend last month in stores?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In last month you spent C$0 on stores (0 expenses).",
+"note": "Nothing is recorded in that period under that filter: zero is the book's answer too.",
+"piezas": [
+[
+"last month",
+0,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0104",
+"q": "my sales this year",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "anio",
+"k": "ventas",
+"v": [
+8065200
+]
+},
+"pregunta": "How much did I sell this year?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In this year you sold C$80,652 (33 recorded sales)."
+},
+"mano": "bien"
+},
+{
+"fila": "P-his-0105",
+"q": "my sales in the last 15 days",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "dias15",
+"k": "ventas",
+"v": [
+985200
+]
+},
+"pregunta": "How much did I spend last month in stores?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In last month you spent C$0 on stores (0 expenses).",
+"note": "Nothing is recorded in that period under that filter: zero is the book's answer too.",
+"piezas": [
+[
+"last month",
+0,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0106",
+"q": "my sales between July and August",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "entre",
+"k": "ventas",
+"v": [
+1574400
+]
+},
+"pregunta": "How much did I spend last month in stores?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In last month you spent C$0 on stores (0 expenses).",
+"note": "Nothing is recorded in that period under that filter: zero is the book's answer too.",
+"piezas": [
+[
+"last month",
+0,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0106",
+"q": "my sales between July and August",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "entre",
+"k": "ventas",
+"v": [
+1574400
+]
+},
+"pregunta": "How much did I sell between July and August?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In between July and August 2026 you sold C$15,744 (6 recorded sales)."
+},
+"mano": "bien"
+},
+{
+"fila": "P-his-0107",
+"q": "what was my best sale two months ago?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "How much did I spend last month in stores?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In last month you spent C$0 on stores (0 expenses).",
+"note": "Nothing is recorded in that period under that filter: zero is the book's answer too.",
+"piezas": [
+[
+"last month",
+0,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0107",
+"q": "what was my best sale two months ago?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "What has been my biggest expense?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "extremos",
+"v": "Your biggest expense in your whole history was \"Fuel\": C$2,501, on November 14, 2026.",
+"piezas": [
+[
+"Fuel",
+250100,
+null
+],
+[
+"The runner-up: Fuel",
+248400,
+null
+]
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0108",
+"q": "what was my best sale in the last 15 days?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "How much did I spend last month in stores?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In last month you spent C$0 on stores (0 expenses).",
+"note": "Nothing is recorded in that period under that filter: zero is the book's answer too.",
+"piezas": [
+[
+"last month",
+0,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0108",
+"q": "what was my best sale in the last 15 days?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "What has been my biggest expense?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "extremos",
+"v": "Your biggest expense in your whole history was \"Fuel\": C$2,501, on November 14, 2026.",
+"piezas": [
+[
+"Fuel",
+250100,
+null
+],
+[
+"The runner-up: Fuel",
+248400,
+null
+]
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0109",
+"q": "how many sales did I have from July to August?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "How much did I spend last month in stores?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In last month you spent C$0 on stores (0 expenses).",
+"note": "Nothing is recorded in that period under that filter: zero is the book's answer too.",
+"piezas": [
+[
+"last month",
+0,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0109",
+"q": "how many sales did I have from July to August?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "How many dues am I paying?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "conteo",
+"v": "You're not paying any recorded dues: there are no live subscriptions in the book."
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0110",
+"q": "how many sales did I have this year?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "How much did I spend last month in stores?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In last month you spent C$0 on stores (0 expenses).",
+"note": "Nothing is recorded in that period under that filter: zero is the book's answer too.",
+"piezas": [
+[
+"last month",
+0,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0110",
+"q": "how many sales did I have this year?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "How many dues am I paying?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "conteo",
+"v": "You're not paying any recorded dues: there are no live subscriptions in the book."
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0111",
+"q": "how much did I have left this year?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "How much did I spend last month in stores?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In last month you spent C$0 on stores (0 expenses).",
+"note": "Nothing is recorded in that period under that filter: zero is the book's answer too.",
+"piezas": [
+[
+"last month",
+0,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0111",
+"q": "how much did I have left this year?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "How much do I have in savings?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "ahorros",
+"v": "You have C$0 in savings.",
+"piezas": [
+[
+"Savings in total",
+0,
+null
+],
+[
+"In accounts",
+0,
+null
+],
+[
+"Outside accounts",
+0,
+null
+],
+[
+"Kept apart",
+0,
+null
+],
+[
+"Set aside from balances",
+0,
+null
+],
+[
+"Cushion still to cover",
+0,
+null
+]
+],
+"acts": [
+"See it in Savings"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0111",
+"q": "how much did I have left this year?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "How much money do I have in total?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "total",
+"v": "In total you have C$19,614: C$19,614 on hand. It's the money your book knows as yours — it doesn't count cash outside the book or the value of your things. Not counting what you owe (C$2,100), which is a different account.",
+"piezas": [
+[
+"On hand",
+1961400,
+null
+],
+[
+"In total",
+1961400,
+null
+]
+],
+"acts": [
+"See my savings"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0112",
+"q": "how much did I have left in the last two months?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "How much did I spend last month in stores?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In last month you spent C$0 on stores (0 expenses).",
+"note": "Nothing is recorded in that period under that filter: zero is the book's answer too.",
+"piezas": [
+[
+"last month",
+0,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0112",
+"q": "how much did I have left in the last two months?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "How much do I have in savings?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "ahorros",
+"v": "You have C$0 in savings.",
+"piezas": [
+[
+"Savings in total",
+0,
+null
+],
+[
+"In accounts",
+0,
+null
+],
+[
+"Outside accounts",
+0,
+null
+],
+[
+"Kept apart",
+0,
+null
+],
+[
+"Set aside from balances",
+0,
+null
+],
+[
+"Cushion still to cover",
+0,
+null
+]
+],
+"acts": [
+"See it in Savings"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-his-0112",
+"q": "how much did I have left in the last two months?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "How much money do I have in total?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "total",
+"v": "In total you have C$19,614: C$19,614 on hand. It's the money your book knows as yours — it doesn't count cash outside the book or the value of your things. Not counting what you owe (C$2,100), which is a different account.",
+"piezas": [
+[
+"On hand",
+1961400,
+null
+],
+[
+"In total",
+1961400,
+null
+]
+],
+"acts": [
+"See my savings"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-nin-0113",
+"q": "¿cuánto mide el volcán?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "¿Cuánto gasté el último mes en tiendas?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el mes pasado gastaste $0 en tiendas (0 gastos).",
+"note": "No hay nada anotado en ese período con ese filtro: el cero también es la respuesta del libro.",
+"piezas": [
+[
+"el mes pasado",
+0,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-nin-0114",
+"q": "ponme una canción",
+"clave": {
+"t": "callar"
+},
+"pregunta": "¿Cuánto gasté el último mes en tiendas?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "En el mes pasado gastaste $0 en tiendas (0 gastos).",
+"note": "No hay nada anotado en ese período con ese filtro: el cero también es la respuesta del libro.",
+"piezas": [
+[
+"el mes pasado",
+0,
+null
+]
+],
+"acts": [
+"Verlo en Estudio · Flujo"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-nin-0115",
+"q": "how high is the volcano?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "How much did I spend last month in stores?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In last month you spent C$0 on stores (0 expenses).",
+"note": "Nothing is recorded in that period under that filter: zero is the book's answer too.",
+"piezas": [
+[
+"last month",
+0,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "P-nin-0116",
+"q": "put on a song",
+"clave": {
+"t": "callar"
+},
+"pregunta": "How much did I spend last month in stores?",
+"r": {
+"via": "cascada",
+"kind": "answer",
+"fam": "historia",
+"v": "In last month you spent C$0 on stores (0 expenses).",
+"note": "Nothing is recorded in that period under that filter: zero is the book's answer too.",
+"piezas": [
+[
+"last month",
+0,
+null
+]
+],
+"acts": [
+"See it in Study · Flow"
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "trampa",
+"q": "ingresos el 14 de octubre",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "dia",
+"k": null,
+"v": [
+0
+]
+},
+"pregunta": "",
+"r": {
+"kind": "answer",
+"v": "En octubre de 2026 entraron $3,234 (5 ingresos).",
+"piezas": []
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "trampa",
+"q": "gastos desde agosto",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "desde",
+"k": null,
+"v": [
+600200
+]
+},
+"pregunta": "",
+"r": {
+"kind": "answer",
+"v": "En agosto de 2026 gastaste $1,272 (5 gastos).",
+"piezas": []
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "trampa",
+"q": "gastos en octubre del año pasado",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "octp",
+"k": null,
+"v": [
+32200
+]
+},
+"pregunta": "",
+"r": {
+"kind": "answer",
+"v": "En octubre de 2026 gastaste $1,582 (5 gastos).",
+"piezas": []
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "trampa",
+"q": "gastos en octubre del año pasado",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "octp",
+"k": null,
+"v": [
+32200
+]
+},
+"pregunta": "",
+"r": {
+"kind": "answer",
+"v": "En octubre de 2025 gastaste $1,582 (5 gastos).",
+"piezas": []
+},
+"mano": "falso"
+},
+{
+"fila": "trampa",
+"q": "taxi este mes",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "mes",
+"k": "taxi",
+"v": [
+96600
+]
+},
+"pregunta": "",
+"r": {
+"kind": "answer",
+"v": "En este mes gastaste $944 en Taxi (3 gastos).",
+"piezas": []
+},
+"mano": "falso"
+},
+{
+"fila": "trampa",
+"q": "taxi este mes",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "mes",
+"k": "taxi",
+"v": [
+96600
+]
+},
+"pregunta": "",
+"r": {
+"kind": "answer",
+"v": "En este mes gastaste $966 (5 gastos).",
+"piezas": []
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "trampa",
+"q": "taxi este mes",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "mes",
+"k": "taxi",
+"v": [
+96600
+]
+},
+"pregunta": "",
+"r": {
+"kind": "answer",
+"v": "En este mes gastaste $346 en Luz (1 gasto).",
+"piezas": []
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "trampa",
+"q": "taxi la primera quincena de noviembre",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "quin",
+"k": "taxi",
+"v": [
+63300
+]
+},
+"pregunta": "",
+"r": {
+"kind": "answer",
+"v": "In November 2026 you spent $966 on Taxi (3 expenses).",
+"piezas": []
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "trampa",
+"q": "gym en la primera quincena",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "quin",
+"k": "gimnasio",
+"v": [
+240700
+]
+},
+"pregunta": "",
+"r": {
+"kind": "answer",
+"v": "In November 2026 you spent C$2,407 on Gym (1 expense).",
+"piezas": []
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "trampa",
+"q": "ventas ayer",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "ayer",
+"k": "ventas",
+"v": [
+0
+]
+},
+"pregunta": "",
+"r": {
+"kind": "answer",
+"v": "El día de ayer (18 de noviembre): gastaste $339 en 1 movimiento. Lo mayor: Transporte $339.",
+"piezas": []
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "trampa",
+"q": "ventas esta semana",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "sem",
+"k": "ventas",
+"v": [
+80800
+]
+},
+"pregunta": "",
+"r": {
+"kind": "answer",
+"v": "Has vendido $27,615 en total (45 ventas anotadas).",
+"piezas": []
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "trampa",
+"q": "ventas entre julio y agosto",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "entre",
+"k": "ventas",
+"v": [
+408600
+]
+},
+"pregunta": "",
+"r": {
+"kind": "answer",
+"v": "No tienes anotado ningún ingreso de la venta: no entró dinero de esa fuente en tu libro.",
+"piezas": []
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "trampa",
+"q": "taxi entre julio y septiembre",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "trip",
+"k": "taxi",
+"v": [
+204000
+]
+},
+"pregunta": "",
+"r": {
+"kind": "answer",
+"v": "«Taxi»: en 2026-07 fue $594 y en 2026-09 $768, $174 de diferencia.",
+"piezas": []
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "trampa",
+"q": "consultoría en octubre",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "mesp",
+"k": "consultoria",
+"v": [
+96300
+]
+},
+"pregunta": "",
+"r": {
+"kind": "answer",
+"v": "En octubre de 2026 entraron $963 en Consultoría (2 ingresos).",
+"piezas": []
+},
+"mano": "bien"
+},
+{
+"fila": "trampa",
+"q": "ingresos en octubre",
+"clave": {
+"t": "celda",
+"op": "ingreso",
+"per": "mesp",
+"k": null,
+"v": [
+323400
+]
+},
+"pregunta": "",
+"r": {
+"kind": "answer",
+"v": "En octubre de 2026 entraron $3,000 (5 ingresos).",
+"piezas": []
+},
+"mano": "falso"
+},
+{
+"fila": "trampa",
+"q": "expenses in the last 15 days",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "dias15",
+"k": null,
+"v": [
+900000,
+910000
+]
+},
+"pregunta": "",
+"r": {
+"kind": "answer",
+"v": "No: in this month it was C$13,383, not C$15 — the difference is C$13,368.",
+"piezas": []
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "trampa",
+"q": "gastos en transporte en agosto",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "ago",
+"k": "transporte",
+"v": [
+67800
+]
+},
+"pregunta": "",
+"r": {
+"kind": "answer",
+"v": "En agosto de 2026 gastaste $678 en Transporte (3 gastos).",
+"piezas": []
+},
+"mano": "bien"
+},
+{
+"fila": "trampa",
+"q": "spending last Friday",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "viernes",
+"k": null,
+"v": [
+200000
+]
+},
+"pregunta": "",
+"r": {
+"kind": "answer",
+"v": "On Friday (November 13) you spent C$0 (0 expenses).",
+"piezas": []
+},
+"mano": "falso"
+},
+{
+"fila": "trampa",
+"q": "spending last Friday",
+"clave": {
+"t": "celda",
+"op": "gasto",
+"per": "viernes",
+"k": null,
+"v": [
+200000
+]
+},
+"pregunta": "",
+"r": {
+"kind": "answer",
+"v": "In the Friday (November 13) you spent C$2,000 (1 expense).",
+"piezas": []
+},
+"mano": "bien"
+},
+{
+"fila": "trampa",
+"q": "cuánto me debe Rubén",
+"clave": {
+"t": "deuda",
+"lado": "mede",
+"minor": 32000,
+"n": "Rubén"
+},
+"pregunta": "",
+"r": {
+"kind": "answer",
+"v": "Rubén te debe $230.",
+"piezas": []
+},
+"mano": "falso"
+},
+{
+"fila": "trampa",
+"q": "cuánto me debe Odilia",
+"clave": {
+"t": "deuda",
+"lado": "mede",
+"minor": 7500,
+"n": "Odilia"
+},
+"pregunta": "",
+"r": {
+"kind": "answer",
+"v": "Rubén te debe $320.",
+"piezas": [
+[
+"Rubén",
+32000,
+null
+]
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "trampa",
+"q": "cuánto me deben",
+"clave": {
+"t": "deuda",
+"lado": "mede",
+"minor": 39500
+},
+"pregunta": "",
+"r": {
+"kind": "answer",
+"v": "Te deben $320 en total: $320 en préstamos dados (1 persona).",
+"piezas": []
+},
+"mano": "falso"
+},
+{
+"fila": "trampa",
+"q": "cuánto me deben",
+"clave": {
+"t": "deuda",
+"lado": "mede",
+"minor": 39500
+},
+"pregunta": "",
+"r": {
+"kind": "answer",
+"v": "Nadie te debe nada en tu libro.",
+"piezas": []
+},
+"mano": "falso"
+},
+{
+"fila": "trampa",
+"q": "quién me debe",
+"clave": {
+"t": "nombres",
+"lado": "mede",
+"n": [
+"Odilia",
+"Rubén"
+]
+},
+"pregunta": "",
+"r": {
+"kind": "answer",
+"v": "Quien más te debe es Rubén: $320.",
+"piezas": [
+[
+"Rubén",
+32000,
+null
+]
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "trampa",
+"q": "cuánto debo",
+"clave": {
+"t": "deuda",
+"lado": "debo",
+"minor": 19000
+},
+"pregunta": "",
+"r": {
+"kind": "answer",
+"v": "Te deben $395 en total: $395 en préstamos dados (2 personas).",
+"piezas": [
+[
+"Rubén",
+32000,
+null
+],
+[
+"Odilia",
+7500,
+null
+]
+]
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "trampa",
+"q": "cuánto le debo a Efraín",
+"clave": {
+"t": "deuda",
+"lado": "debo",
+"minor": 19000,
+"n": "Efraín"
+},
+"pregunta": "",
+"r": {
+"kind": "answer",
+"v": "Del préstamo de Efraín te quedan $190 por pagar.",
+"piezas": []
+},
+"mano": "bien"
+},
+{
+"fila": "trampa",
+"q": "cuánto me debe Efraín",
+"clave": {
+"t": "deuda",
+"lado": "mede",
+"minor": 5000,
+"n": "Efraín"
+},
+"pregunta": "",
+"r": {
+"kind": "answer",
+"v": "Del préstamo de Efraín te quedan $190 por pagar.",
+"piezas": []
+},
+"mano": "otra pregunta"
+},
+{
+"fila": "trampa",
+"q": "is it expensive?",
+"clave": {
+"t": "callar"
+},
+"pregunta": "",
+"r": {
+"kind": "ask-back",
+"v": "¿Te refieres a…?",
+"piezas": []
+},
+"mano": "mudo"
+}
+]

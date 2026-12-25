@@ -1,0 +1,24 @@
+/* ARMA EL MATERIAL de las dos cabezas y levanta la cerca. X12=<carpeta del ×12> armar.ts → material/{mede,gastos}.jsonl.gz [q, idioma, clase, ajuste].
+ * Entra el material de las tajadas (leído, no tocado) y el nuevo. La cerca echa: formas casi iguales (Jaccard ≥ 0,75) a una del examen nuevo o del piloto nuevo, y frases iguales a un turno
+ * de cualquier examen sellado (×12, libro nuevo, tajadas, mina). Una de cada cinco gramáticas nuevas se aparta para el umbral; del material viejo se respeta lo ya apartado. */
+import { readFileSync, writeFileSync } from "node:fs"; import { gunzipSync, gzipSync } from "node:zlib";
+import { esqueleto, jaccard, llano, sellados } from "../../tajadas-oido/material/armar-material.ts"; import { HUECOS } from "../../tajadas-oido/material/gramatica.ts";
+import * as E from "../examen/frases.ts"; import * as P from "../examen/piloto-frases.ts"; import { periodo } from "../../tajadas-oido/manos.ts"; import { tiempo } from "../tiempo.ts"; import { DEBO, GASTOS, MEDE } from "./gramatica.ts";
+let s = 90210; const azar = () => ((s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 2 ** 32), uno = <T>(a: T[]) => a[Math.floor(azar() * a.length)];
+const formas = (M: any) => ["MEDE", "DEBO", "GASTOS", "HISTORIA", "VECINA_MEDE", "VECINA_GASTOS", "VECINA_HISTORIA", "AJENA"].flatMap((k) => [...M[k].es, ...M[k].en].map((x: any) => (typeof x === "string" ? x : x[1])));
+export const CERCA = [...formas(E), ...formas(P)].map((f) => esqueleto(f)).filter((x) => x.size);
+const L = (u: string) => readFileSync(new URL(u, import.meta.url), "utf8").trim().split("\n").map((x) => llano(JSON.parse(x).q)); const SEL = new Set([...sellados(), ...L("../examen/examen.jsonl"), ...L("../examen/piloto.jsonl"), ...L("../examen/mapa.jsonl")]);
+const PES = ["antier", "el viernes pasado", "el fin de semana", "hace tres meses", "el mes antepasado", "el trimestre pasado", "entre marzo y mayo", "desde julio", "en marzo de 2025", "el año pasado", "el 9 de mayo"], PEN = ["last Monday", "last weekend", "three months ago", "last quarter", "between March and May", "since July", "in March 2025", "last year", "on May 9"];
+const echadas = { forma: 0, frase: 0, reloj: 0, taxi: 0 }, vistas = new Map<string, boolean>(); const cerca = (f: string) => { let c = vistas.get(f); if (c === undefined) { const e = esqueleto(f); c = e.size > 0 && CERCA.some((x) => jaccard(e, x) >= 0.75); vistas.set(f, c); } return c; };
+function saca(g: string, l: "es" | "en", n: number): string[] {
+  const out = new Set<string>(), H = HUECOS as any; for (let i = 0; i < n * 4 && out.size < n; i++) { const f = g.replace(/\(([^()]*\|[^()]*)\)/g, (_, x) => uno(x.split("|"))).replace(/\s+/g, " ").trim(); if (cerca(f)) { echadas.forma++; continue; }
+    let q = f.replace(/\{P\}/g, () => (azar() < 0.3 ? uno(l === "es" ? PES : PEN) : uno(H.P[l]))).replace(/\{C\}/g, () => uno(H.C[l])).replace(/\{F\}/g, () => uno(H.F[l].filter((x: string) => x !== "taxi"))).replace(/\{X\}/g, () => uno(l === "es" ? H.X : H.Xen)).replace(/\{A\}/g, () => uno(["20", "45", "80", "150", "600", "1,200"])).replace(/\s+/g, " ").replace(/ ,/g, ",").replace(/^, |,$/g, "").trim();
+    q = uno((H.relleno as any)[l]) + q; if (azar() < 0.35) q = q.normalize("NFD").replace(/\p{Mn}/gu, ""); if (azar() < 0.4) q = (l === "es" ? "¿" : "") + q + "?"; if (SEL.has(llano(q))) { echadas.frase++; continue; } out.add(q); }
+  return [...out];
+}
+if (import.meta.url === `file://${process.argv[1]}`) for (const [t, viejo, nuevo] of [["mede", "deudas", [MEDE, DEBO]], ["gastos", "gastos", [GASTOS]]] as const) {
+  const F: any[] = []; for (const x of gunzipSync(readFileSync(new URL(`../../tajadas-oido/material/${viejo}.jsonl.gz`, import.meta.url))).toString().trim().split("\n")) { const [q, l, c, f, a] = JSON.parse(x); if (cerca(f)) { echadas.forma++; continue; } if (SEL.has(llano(q))) { echadas.frase++; continue; }
+    /* «fuera» solo por un periodo que las manos viejas no sabían y las nuevas sí: ya no es de fuera */ if (c === "fuera" && !periodo(q, l) && tiempo(q, "2026-10-21")) { echadas.reloj++; continue; } if (t === "gastos" && c === "fuera" && /\btaxi\b/i.test(q)) { echadas.taxi++; continue; } /* taxi era gasto y fuente a la vez */ F.push([q, l, t === "mede" ? (c.startsWith("mede.") ? c.slice(5) : "fuera") : c, a]); }
+  const v = F.length; for (const G of nuevo) for (const l of ["es", "en"] as const) G[l].forEach(([c, g], i) => { for (const q of saca(g, l, c === "fuera" ? 40 : 50)) F.push([q, l, c, i % 5 === 4 ? 1 : 0]); });
+  writeFileSync(new URL(`${t}.jsonl.gz`, import.meta.url), gzipSync(F.map((f) => JSON.stringify(f)).join("\n") + "\n")); const c: any = {}; for (const f of F) c[f[2]] = (c[f[2]] ?? 0) + 1; console.log(t, F.length, "frases,", v, "del material anterior,", F.filter((f) => f[3]).length, "de ajuste", JSON.stringify(c), "echadas", JSON.stringify(echadas));
+}
