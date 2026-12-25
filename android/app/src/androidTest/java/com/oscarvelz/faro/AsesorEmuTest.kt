@@ -3,6 +3,7 @@ package com.oscarvelz.faro
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import org.json.JSONObject
@@ -67,18 +68,25 @@ class AsesorEmuTest {
             .putExtra("archivo", archivo)
             .putExtra("corta", corta)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        instr.startActivitySync(intent)
-        val limite = System.currentTimeMillis() + 120_000
-        while (System.currentTimeMillis() < limite) {
-            val parte = File(dir, "$archivo.txt")
-            if (parte.exists()) {
-                val texto = parte.readText()
-                if (texto != "ok") fail("la ventana reporta: $texto")
-                return
+        // ActivityScenario, no startActivitySync: la ventana vive en el
+        // proceso de pruebas y startActivitySync solo lanza actividades
+        // del proceso bajo prueba.
+        val scenario = ActivityScenario.launch<HostActivity>(intent)
+        try {
+            val limite = System.currentTimeMillis() + 120_000
+            while (System.currentTimeMillis() < limite) {
+                val parte = File(dir, "$archivo.txt")
+                if (parte.exists()) {
+                    val texto = parte.readText()
+                    if (texto != "ok") fail("la ventana reporta: $texto")
+                    return
+                }
+                Thread.sleep(800)
             }
-            Thread.sleep(800)
+            fail("la ventana no dejó parte en 120 s")
+        } finally {
+            runCatching { scenario.close() }
         }
-        fail("la ventana no dejó parte en 120 s")
     }
 
     private fun prepara() {
