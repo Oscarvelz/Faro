@@ -3,7 +3,7 @@
 Orden permanente de la casa (2026-12-25): especializar el territorio de la cabeza grande en piezas pequeñas. Se actualiza al cerrar cada pieza. Las piezas quedan **propuestas**: la casa reproduce, adjudica y aterriza. Aparcado = pregunta exacta para la casa, escrita en el LEEME de la veta.
 
 ## Dónde estoy
-Cerrado el veto de remesas. Sigue la primera de las 16: mido el terreno de todas para elegir el orden.
+Abierta: **extremos** (`extremos/`), sello A puesto.
 
 ## Cerrado
 | Veta | Carpeta | Cuenta | Estado |

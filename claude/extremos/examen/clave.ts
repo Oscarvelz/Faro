@@ -1,0 +1,3 @@
+/* LA CLAVE, sin motor: el movimiento mayor o menor de cada ventana admitida. */
+import { CON, FTE, hechos, ventanas, type Libro } from "../../taller/libros.ts"; import type { Hueco } from "../../taller/arma.ts";
+export const clave = (c: string, L: Libro, h: Hueco) => { const [dir, o] = c.split("-"), op = o === "g" ? "gasto" : "ingreso", k = o === "g" ? h.k : h.f, nom = (x: string) => (op === "gasto" ? CON : FTE)[x][L.lang]; return { t: "ext", dir, op, k: k ? nom(k) : null, vent: ventanas(h.per).map(([v, a, b]) => { const H = hechos(L, op, a, b, k).sort((p, q) => (dir === "max" ? q.amt - p.amt : p.amt - q.amt)), x = H[0]; return { k: v, n: H.length, ...(x ? { minor: x.amt * 100, f: x.f, nom: nom(x.k) } : {}) }; }) }; };

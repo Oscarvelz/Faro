@@ -1,0 +1,6 @@
+/* LO QUE TODO JUEZ LEE · cifras en céntimos y la ventana que la respuesta dice haber mirado, con el nombre de la clave. */
+import { ventana as v0 } from "../mina-remesas/juez.ts"; export const pl = (s: string) => s.normalize("NFD").replace(/\p{Mn}/gu, "").toLowerCase(); export type Clase = "bien" | "falso" | "otra pregunta" | "mudo"; export const cerca = (a: number, b: number, t = 5) => Math.abs(a - b) <= t;
+export const cifras = (t: string) => [...t.matchAll(/(-?)(?:C\$|\$)\s?(\d[\d,]*(?:\.\d+)?)/g)].map((m) => (m[1] ? -1 : 1) * Math.round(Number(m[2].replace(/,/g, "")) * 100));
+const X = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split(" "), Y = "january february march april may june july august september october november december".split(" ");
+/** Igual que la de remesas, y además «en todo tu historial» y el mes sin año (el último que pasó). */
+export function ventana(v: string): string | null { const t = pl(v); if (/todo tu historial|whole history|all time|de siempre/.test(t)) return "total"; const w = v0(v); if (w) return w; const m = t.match(new RegExp(`\\b(?:en|in|de|of) (${[...X, ...Y].join("|")})\\b`)); if (!m) return null; const i = (X.indexOf(m[1]) + 1 || Y.indexOf(m[1]) + 1); return `${i === 12 ? 2025 : 2026}-${String(i).padStart(2, "0")}`; }
