@@ -1,0 +1,133 @@
+# Material added to ../../oido-chico's. Same format as its grammar. Written and pushed before this folder's exams.
+= mandar
+[|today |now |][it's time to|it's my turn to|it's the day to] [send|wire|pass|get] [{P} their money|money to {P}|something to {P}|{P} the monthly money]
+{P} [needs|is waiting for|asked me for|could use|wants] [money|cash|{N}|some help with money], [how do I send it|let's send it|help me send it|how do I get it over|where do I send it from]
+I [want|need|would like] {P} to [get|receive|have] [money|cash|{N}|something]
+[open|take me to|show me|pull up] [the send money part|remittances|the transfers section|where I send money|a new transfer]
+[can I|is it possible to|could I] [send|wire|transfer] [money|cash|remittances] [from here|with Faro|in this app|with this][ to {P}| abroad|]
+[give me a hand|help me out|help me] [with|sending] [the transfer|the remittance|money] [to|for] {P}
+[put|drop|add] {N} [in|into] {P}'s account
+[could you help me|can you help me|would you mind helping me] [send|get|pass] [money|cash|{N}] to {P}
+[new transfer|send money|send remittance|new remittance|wire money][ to {P}|]
+[I want to support|I want to help out|I'd like to help] {P} [with {N}|with some cash|with money this month]
+! mandar
+{P} [already got|picked up|already has|never got|lost] [the money|the cash|what I sent]
+{P} [wants|needs|asked] me to [call|send pictures|do a favor|come over|buy clothes|give advice]
+how much [do they take|is lost|does the bank charge] [on the exchange|per transfer|when sending {N}]
+[which month|what day|since when] [did I send|do I send|have I been sending] [the most |]money[ to {P}|]
+[help me|give me a hand] [with homework|understand my expenses|cook dinner|with the move]
+what [do I call|did I nickname|do they call] {P}
+[show me|open|pull up] [my debts|my expenses|the calculator|the calendar]
+= recorte
+I'm [overspending|spending too much|over budget|spending a lot|stretched thin], [what do I do|what do I cut|where do I start|what do I drop|what goes first]
+[which|what] [expense|purchase|treat|habit] [can I do without|can I get rid of|should I give up|can I say bye to|can I live without]
+[which|what] [expense|purchase|treat|habit] is [killing me|eating my money|hurting me|costing me the most|sinking me]
+what am I [going overboard on|overdoing|splurging on|spending too much on]
+I [need|want|have] to [tighten my belt|make cuts|ease off spending|economize|scale back], [where|with what] do I [start|begin|go]
+[which|what] expense [is worth lowering|should I touch|can I shrink|would you take out|isn't worth it]
+my [money|pay|cash] [doesn't stretch|isn't enough|runs out|vanishes], [what do I drop|what do I lower|where do I cut|where does it go]
+[tell me|suggest|recommend] [what to cut|what to stop buying|where to save|where to spend less|an expense to drop]
+where am I [throwing away|losing|leaking|wasting] [money|cash|the most money]
+if I [had to|wanted to|must] [cut|lower|drop|sacrifice] [one expense|something|one thing], [which one would it be|which one|what makes sense]
+! recorte
+[which|what] expense [is fixed|is due today|did I have yesterday|did I log wrong|repeats|is still unpaid]
+[which|what] [card|account|money] [do I pay|did I pay|did I buy] [that|the food|{C}] with
+how much [less have I spent|did my spending drop|did I cut|less did I spend] [this month|this year|on food]
+[which is better|what suits me better], [buying or renting|bus or taxi|cash or card]
+what do I do with [my savings|{N} I have left over|this bonus]
+[I can't find|I lost|I ran out of] [the scissors|my phone|gas|the receipt]
+I'm [tired|happy|sick|traveling], what do I do
+= disponible
+[how much|what] do I [have to work with|end up with|have to move with|have left] [after paying|for the rest of the month|from here to month's end|once the bills are gone]
+how much can I [afford to spend|comfortably spend|spend without fear|allow myself to spend|safely spend] [this month|through month's end|until the 30th|]
+[once|after|when] [the bills are paid|the fixed stuff is covered|everything is paid|the bills are set aside], [what's left|how much is left|how much is mine|what do I have over]
+how much of [my money|what I have|my balance] is [really mine|free|not spoken for|not set aside|safe to touch]
+[is there|do I have|is] [anything|any money|some money|any room] [left|free|after the bills|for treats|for me][ this month|]
+how [comfortable|tight|squeezed|loose] am I [this month|for the month|right now]
+[free to spend|money without commitments|what's left over for the month|available this month|available balance]
+! disponible
+how much [is left|do I have left|is there] [on my limit|on the card|of my data plan|of the day|of phone credit|in the savings account]
+[can I afford|do I have enough for|can I treat myself to|can I pay for] [a trip|a {N} TV|{N}|a car|dinner out]
+whose [is that money|is the balance|is the account|is this payment]
+how much does {P} have [left|left over|free]
+how much [will I have left|am I going to have] [after buying a TV|if I spend {N}|at the end of the year]
+how [far|expensive|late] is [the bank|the store|it]
+= aprendido
+do you have [written down|saved|noted|on file] [what I call|the nickname of|how I call] {P}
+what did I [nickname|name|dub|call] {P}
+do you know [who I'm talking about|who I mean|who it is] when I say [chubby|the old man|the boss lady|baldy|slim|the missus]
+do you [understand|get|recognize] [my words|my nicknames|me when I say the old man|how I talk|my way of talking]
+[list|show me|tell me|repeat|go over] [the nicknames|the words|the names|the things] [I taught you|you know|you've learned|I've told you|you picked up]
+what have you [picked up|kept|memorized|noted|figured out] [about me|from me|about my people|about how I talk]
+do you [remember|recall] [what I taught you|my nicknames|my words|who chubby is|what I call {P}]
+[who|what] do I [call|mean by|refer to as|nickname] [the boss lady|the old man|baldy|the missus|payday]
+! aprendido
+how much [did I spend on|did I lend|did I buy|does it cost] [the boss lady|the old man|slim|the missus]
+what did {P} [learn|know|say|want]
+what do you [know|think] about [crypto|the stock market|this bank|taxes]
+[who is|where is|when is] [the doctor|the manager|the technician|my neighbor][ coming|]
+[learn|teach me] [to add|English|to save|to use the app]
+do you remember [how much I paid|what I bought yesterday|the appointment|the movie]
+I [want|need] to [change my name|learn English|remember an appointment]
+= ahorro-futuro
+with how much [saved|put away|in savings] do I [end|close|finish|reach|welcome] [the year|December|the end of the year|January]
+how [are my savings going to end up|will my savings be|will my savings look|are my savings shaping up] [in December|by the end of the year|by Christmas|when the year is over]
+how much will I [accumulate|gather|have set aside|have saved up|have in the piggy bank] [by the end of the year|in December|by Christmas|when the year is over|in what's left of the year]
+[forecast|estimate|projection|calculation] of [my savings|savings] [for the end of the year|for December|for the year]
+[if I keep putting money away|the way I save|at the pace I save|if I don't stop saving|keeping my savings up], [where will I be in December|how much do I gather this year|how much will I have by the end of the year|how far do I get by December]
+how [far|high] [do|will|can] [my savings|what I put away|the piggy bank] [get|go] [in December|this year|by the end of the year]
+! ahorro-futuro
+[what do I do with|what do I spend|where do I put|can I touch] my savings [in December|at the end of the year|]
+how much did I [put away|set aside|gather|save] [in December|before Christmas|at the end of the year|last year]
+how much [will I have to pay|will it cost|will it go up|will they give me] [in December|at the end of the year|as a bonus|at Christmas]
+how much [do I need|should I] [to put away|save] [for Christmas dinner|for the December trip|by age 40]
+how did [my savings|the year|December] end [last year|]
+how much will I spend [on gifts|at Christmas|in December]
+= cierre
+how much will [my spending|what I spend|total spending] [add up to|be|come to|total] [at the end of the month|by month's end|when the month closes|this month]
+[if I don't slow down|if I don't rein it in|if I keep spending the same|at this speed|at this rate], [how much goes out this month|how much do I spend this month|how does the month end|where do I end up]
+what is [the month|this month|{M}] going to [come out to|cost me|run me]
+[what|how much] spending [awaits me|will I have|do you figure] [at month's end|at the close|for the month's close]
+[give me|I want|run me] [an estimate|an idea|the forecast|the projection] of [what I'll spend this month|the month's close|the month's spending]
+! cierre
+how much [will they pay me|will come in|will I collect|will I receive] [this month|at month's end|on payday]
+with how much [spending |]did I close [{M}|last month|the year]
+how long [until|till] [the close|the month is over|month's end|payday]
+how much [did I spend in total|did my spending add up to|went out] [up to today|last week|in {M}]
+= altura
+am I [above|below|over|under|ahead of|behind] [where I was last month|last month|what I'd spent in {M}][ by now| at this point|]
+[halfway through|at this point in|around this date] last month, [had I already spent this much|how much had I spent|was I the same|had I spent more]
+[am I spending|am I burning money|is money going out] [faster|slower|quicker] than [last month|in {M}|the month before][ by this date|]
+have I spent [more|less|the same] than last month [by this date|by this day|so far|at this point]
+! altura
+did I [spend|earn|save] [more|less] in {M} than in {M}
+how much did I have [saved|in the account] [last month|in {M}]
+am I [ahead|behind] [on the debt|on the loan|in the course]
+= estable
+how much [comes in|do I earn|lands|do I collect] [no matter what|at the low end|in the worst month|in a lean month|in the bad months|even when it's bad]
+is [my income|what I earn|my money coming in|my pay] [reliable|dependable|constant|predictable|fixed|irregular]
+can I [rely on|take for granted|bank on|plan on] [my income|a certain income|a fixed income|what I earn][ each month|]
+do I [always earn|earn|make|get] [the same|an even amount|different amounts|by season][ each month| every month|]
+[does my income|do my earnings|does what I earn] [jump around|bounce around|stay even|come in uneven|change a lot|stay fixed]
+what's the [baseline|minimum|least|floor] of [what I earn|my income|my earnings]
+! estable
+what was my worst month [for spending|of the year|for saving]
+how much [did|does|will] {P} earn[ in a month|]
+[will I get|when do I get|how much was] [a raise|my raise]
+is [this bank|the app|my neighbor|the car] [reliable|safe|dependable]
+can I [rely on|take for granted] [the bank|that it rains|that they lend me]
+= bolsillo-retiro
+how much [have I gathered|have I got|have I put away|is there] for [when I'm old|when I stop working|my last years|quitting work|my senior years|my pension]
+how is [my retirement|my pension fund|what I save for old age|the retirement money] [doing|going|looking]
+= bolsillo-emergencia
+how much [do I have|is there|have I put away] for [a scare|something urgent|hard times|anything that comes up|an illness|the unexpected]
+how big is my [reserve|cushion|backup|fund] for [scares|emergencies|safety|urgent things]
+how is [my emergency fund|my cushion|the emergency money|the reserve] [doing|going|looking]
+= bolsillo-meta
+how much [has been gathered|has built up|has piled up|is there already] in [the goal|my goal|my savings goal]
+how is [the goal|my goal|my savings goal] [doing|going|looking]
+= otra
+the [fridge|kitchen|bathroom|dog] [stinks|is dirty|broke|makes noise]
+how much did I [spend on|put toward|take out of] [an emergency|the goal|retirement] [yesterday|in {M}|this year]
+[is it better|what makes more sense,] [to save or pay debt|a fund or an investment|to buy or rent]
+how much should I [have|hold|put away] [at my age|by 40|to retire|for emergencies]
