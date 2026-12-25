@@ -9774,3 +9774,12 @@ La pieza que Oscar reportó de su teléfono y que esperó su visto: en pantalla 
 - Medida en banco sobre la app real con datos sucios: a 390×420 el muelle mide 50 de alto contra 66 a 390×844, con la luz alineada sobre Central (foto en faro-shots/red1067-bench-dividida).
 - La condición de Oscar («No lo envíes sin mostrarme cómo quedan») quedó cumplida: la foto fue a sus manos por el comandante y su visto llegó con un corazón sobre la foto; la pieza viajó aparcada fuera de las publicaciones 1068, 1069 y 1070 (su regla en cero en el CSS vivo de las tres) hasta este visto.
 Corrida red1071: 7.976 pruebas, tipos en cero, y el conjunto de fallos idéntico al de la 1070, verificado nombre a nombre; ninguno de la pieza (la corrida madre murió en el chunk 03 con un reinicio y se reanudó sobre la misma copia). El CSS publicado lleva la regla de la ventana encogida, que el compilador escribe como height<=540px, comprobada en el dist y en el vivo.
+
+## 1.3.1072 — LA MEDIDA DE LA VENTANA (2026-12-25)
+
+Oscar probó la 1071 en su teléfono y la barra siguió a tamaño entero en su pantalla dividida, con la versión 1.3.1071 confirmada en su captura. La llegada de la 1071 estaba verificada por mi mano (CSS vivo con la regla presente, md5 igual al dist) y el banco la encendía a 390×420; en su aparato la regla de medios no encendió. Un síntoma que sobrevive a la cura se mide antes de seguir curando:
+
+- DockNav ahora enciende la forma compacta también por medida directa: la menor entre la altura interna y la altura visible (visualViewport), con oyentes de cambio de tamaño en ambas; la clase is-compact lleva en styles.css las mismas reglas que el bloque @media.
+- Ajustes muestra bajo la versión una línea de medida con lo que el teléfono reporta: ancho×alto interno, altura visible, escala y si la regla de los 540 encendió. Con ese número del aparato de Oscar se nombra la señal exacta y se ajusta el umbral si hace falta.
+- En banco, la clase se verifica a 390×420 (barra en 50) y su ausencia a 390×844 (barra en 66); la divergencia entre la altura interna y la visible solo la puede probar su teléfono, y la línea de medida es el instrumento para eso.
+Corrida red1072: 7.976 pruebas, tipos en cero, y el conjunto de fallos idéntico al de la 1071, verificado nombre a nombre; ninguno de la pieza. En banco, a 390×420 la clase is-compact enciende y el muelle mide 50; a 390×844 no enciende y mide 66.
