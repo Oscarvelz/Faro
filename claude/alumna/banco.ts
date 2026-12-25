@@ -1,0 +1,2 @@
+/* Las frases canónicas del banco público de la app, por familia del oído. */
+import { familiaDelBanco } from "@/lib/faro/oido/mapa.ts"; import { readFileSync } from "node:fs"; const F = [...new Set(readFileSync(new URL("../mina-oido/examen/mapa.jsonl", import.meta.url), "utf8").trim().split("\n").map((l) => JSON.parse(l).fam as string))].sort(); export const BANK: [string, string[]][] = F.flatMap((f) => { const b: any = familiaDelBanco(f); return b ? [[f, [...b.canonical.es, ...b.canonical.en]] as [string, string[]]] : []; });

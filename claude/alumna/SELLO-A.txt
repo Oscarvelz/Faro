@@ -1,0 +1,5 @@
+# Sello A · 2026-12-25T15:21:13Z · reglas, y la lista de jueces ya sellados
+2dce1f64a5e9b2d3a3c8b60d15f2b631e2b663ba4b3c26d8eb6b7001f3c06a75  REGLAS.md
+9636413e0e6f21f7ec880126bfc100888ed24c51d1cf0c2bad6590bfde656ff3  ../mina-oido/examen/mapa.jsonl
+0193d1a70347979a13025a28bd0bf2ff536285e454f5aa62c96b2dea2c586ad9  ../segundos/examen/examen.jsonl
+7cdd8f71fd7b8543a3b27cd5414f23bef145d9b8b891cc5568d332056a899e73  ../historia-2/examen/examen.jsonl
