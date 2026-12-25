@@ -1,0 +1,4 @@
+ T5-0058 | how will I end the year? | oido · ahorro-futuro: If your set-aside pace stays at your measured average ($120 a month), in 12 months you'd have about $2,280 sav → motor: unknown
+ T5-0066 | on what date am I done with the car? | oido · disponible · libre: You have $2,066 left to finish the month, with $0 reserved and the subtraction at $2,066: $3,950 came in and $ → motor: On your current plan, you're debt-free in 2028-08 (20 months): $6,000 still to pay at your pace of $300 a month, paying $0 of interest along the way.
+ T5-0118 | how will I end the year? | oido · ahorro-futuro: If your set-aside pace stays at your measured average ($0 a month), in 12 months you'd have about $0 saved: to → motor: unknown
+6224 turnos; cambian 3
