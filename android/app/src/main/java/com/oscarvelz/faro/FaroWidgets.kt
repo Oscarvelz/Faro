@@ -458,11 +458,11 @@ object Render {
     }
 
     // La geometría del acabado premium: cabecera 24 + la línea y su aire
-    // 10 + filas de 30 + el aire de la placa 23. Cada talla declara la suya.
-    private val DUES_1 = SizeF(250f, 87f)
-    private val DUES_2 = SizeF(250f, 117f)
-    private val DUES_3 = SizeF(250f, 147f)
-    private val DUES_4 = SizeF(250f, 177f)
+    // 16 + filas de 30 + el aire de la placa 23. Cada talla declara la suya.
+    private val DUES_1 = SizeF(250f, 92f)
+    private val DUES_2 = SizeF(250f, 122f)
+    private val DUES_3 = SizeF(250f, 152f)
+    private val DUES_4 = SizeF(250f, 182f)
 
     /** "Faro · Vencimientos": the dues alone. One layout (w_dues); how many rows show follows the widget's height. */
     fun duesWidget(ctx: Context, m: AppWidgetManager, id: Int): RemoteViews {
@@ -474,7 +474,7 @@ object Render {
             ))
         }
         val (_, h) = size(ctx, m.getAppWidgetOptions(id))
-        return duesV(ctx, s, if (h < 117) 1 else if (h < 147) 2 else if (h < 177) 3 else 4)
+        return duesV(ctx, s, if (h < 122) 1 else if (h < 152) 2 else if (h < 182) 3 else 4)
     }
 
     internal fun duesV(ctx: Context, s: Snap, rows: Int): RemoteViews {
