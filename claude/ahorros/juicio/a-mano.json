@@ -1,0 +1,367 @@
+[
+{
+"q": "¿Cuánto tengo ahorrado?",
+"lang": "es",
+"clave": {
+"t": "total",
+"x": 141500,
+"total": 141500
+},
+"r": {
+"kind": "answer",
+"v": "En ahorros tienes $1,415: $394 de emergencia, $528 de retiro y $493 de meta."
+},
+"mano": "bien"
+},
+{
+"q": "¿Cuánto tengo en el fondo de emergencia?",
+"lang": "es",
+"clave": {
+"t": "bolsillo",
+"bolsillo": "emergencia",
+"x": 39400,
+"total": 141500
+},
+"r": {
+"kind": "answer",
+"v": "En el bolsillo de emergencia tienes $394. Y medido como colchón — tu red para lo esencial — tu fondo debería cubrir 3 meses de lo esencial: $2,200. Hoy tu colchón suma $887 — te faltan $1,313."
+},
+"mano": "bien"
+},
+{
+"q": "¿Cuánto tengo en mi retiro?",
+"lang": "es",
+"clave": {
+"t": "bolsillo",
+"bolsillo": "retiro",
+"x": 52800,
+"total": 141500
+},
+"r": {
+"kind": "answer",
+"v": "En tu retiro tienes $528. En ahorros en total tienes $1,415."
+},
+"mano": "bien"
+},
+{
+"q": "¿Cuánto ahorré en septiembre?",
+"lang": "es",
+"clave": {
+"t": "mes",
+"mes": "2026-09",
+"x": 24800,
+"total": 141500
+},
+"r": {
+"kind": "answer",
+"v": "En Septiembre apartaste $248. En ahorros en total tienes $1,415."
+},
+"mano": "bien"
+},
+{
+"q": "¿Cuánto ahorré en octubre?",
+"lang": "es",
+"clave": {
+"t": "mes",
+"mes": "2026-10",
+"x": 0,
+"total": 141500
+},
+"r": {
+"kind": "answer",
+"v": "En Octubre apartaste $0. En ahorros en total tienes $1,415."
+},
+"mano": "bien"
+},
+{
+"q": "¿Cuánto ahorré este mes?",
+"lang": "es",
+"clave": {
+"t": "mes",
+"mes": "2026-11",
+"x": 50100,
+"total": 141500
+},
+"r": {
+"kind": "answer",
+"v": "Apartas en promedio $94.33 al mes (este mes: $501), medido sobre 15 meses anotados."
+},
+"mano": "bien"
+},
+{
+"q": "¿Cuánto ahorré el mes pasado?",
+"lang": "es",
+"clave": {
+"t": "mes",
+"mes": "2026-10",
+"x": 0,
+"total": 141500
+},
+"r": {
+"kind": "answer",
+"v": "En ahorros tienes $1,415: $394 de emergencia, $528 de retiro y $493 de meta."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "How much do I have saved?",
+"lang": "en",
+"clave": {
+"t": "total",
+"x": 3060100,
+"total": 3060100
+},
+"r": {
+"kind": "answer",
+"v": "You have C$30,601 in savings: C$6,207 in your emergency fund, C$11,296 in your retirement, C$13,098 in your goal."
+},
+"mano": "bien"
+},
+{
+"q": "How much do I have in my goal?",
+"lang": "en",
+"clave": {
+"t": "bolsillo",
+"bolsillo": "meta",
+"x": 1309800,
+"total": 3060100
+},
+"r": {
+"kind": "answer",
+"v": "In your goal you have C$13,098. In savings in total you have C$30,601."
+},
+"mano": "bien"
+},
+{
+"q": "How much did I save in June?",
+"lang": "en",
+"clave": {
+"t": "mes",
+"mes": "2026-06",
+"x": 408200,
+"total": 3060100
+},
+"r": {
+"kind": "answer",
+"v": "In June you set aside C$4,082. In savings in total you have C$30,601."
+},
+"mano": "bien"
+},
+{
+"q": "How much did I save last month?",
+"lang": "en",
+"clave": {
+"t": "mes",
+"mes": "2026-10",
+"x": 675100,
+"total": 3060100
+},
+"r": {
+"kind": "answer",
+"v": "You have C$30,601 in savings: C$6,207 in your emergency fund, C$11,296 in your retirement, C$13,098 in your goal."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "How long does my emergency fund last?",
+"lang": "en",
+"clave": {
+"t": "bolsillo",
+"bolsillo": "emergencia",
+"x": 620700,
+"total": 3060100
+},
+"r": {
+"kind": "answer",
+"v": "What you have set aside and saved (C$30,601) lasts about 7 months at your spending pace (C$4,289.27 a month on average)."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "my nest egg, how big?",
+"lang": "en",
+"clave": {
+"t": "total",
+"x": 3060100,
+"total": 3060100
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "¿Cuánto tengo ahorrado?",
+"lang": "es",
+"clave": {
+"t": "total",
+"x": 141500,
+"total": 141500
+},
+"r": {
+"kind": "answer",
+"v": "En ahorros tienes $1,235: $394 de emergencia, $528 de retiro y $493 de meta."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿Cuánto tengo en el fondo de emergencia?",
+"lang": "es",
+"clave": {
+"t": "bolsillo",
+"bolsillo": "emergencia",
+"x": 39400,
+"total": 141500
+},
+"r": {
+"kind": "answer",
+"v": "En el bolsillo de emergencia tienes $493. Y medido como colchón — tu red para lo esencial — tu fondo debería cubrir 3 meses de lo esencial: $2,200. Hoy tu colchón suma $887 — te faltan $1,313."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿Cuánto tengo en mi retiro?",
+"lang": "es",
+"clave": {
+"t": "bolsillo",
+"bolsillo": "retiro",
+"x": 52800,
+"total": 141500
+},
+"r": {
+"kind": "answer",
+"v": "En tu meta tienes $528. En ahorros en total tienes $1,415."
+},
+"mano": "otra pregunta",
+"fabricada": true
+},
+{
+"q": "¿Cuánto ahorré en septiembre?",
+"lang": "es",
+"clave": {
+"t": "mes",
+"mes": "2026-09",
+"x": 24800,
+"total": 141500
+},
+"r": {
+"kind": "answer",
+"v": "En Agosto apartaste $248. En ahorros en total tienes $1,415."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿Cuánto ahorré en octubre?",
+"lang": "es",
+"clave": {
+"t": "mes",
+"mes": "2026-10",
+"x": 0,
+"total": 141500
+},
+"r": {
+"kind": "answer",
+"v": "En Octubre apartaste $280. En ahorros en total tienes $1,415."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿Cuánto ahorré este mes?",
+"lang": "es",
+"clave": {
+"t": "mes",
+"mes": "2026-11",
+"x": 50100,
+"total": 141500
+},
+"r": {
+"kind": "answer",
+"v": "Apartas en promedio $94.33 al mes (este mes: $280), medido sobre 15 meses anotados."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿Cuánto ahorré el mes pasado?",
+"lang": "es",
+"clave": {
+"t": "mes",
+"mes": "2026-10",
+"x": 0,
+"total": 141500
+},
+"r": {
+"kind": "answer",
+"v": "En Octubre apartaste $0: $394 de emergencia, $528 de retiro y $493 de meta."
+},
+"mano": "bien",
+"fabricada": true
+},
+{
+"q": "How much do I have saved?",
+"lang": "en",
+"clave": {
+"t": "total",
+"x": 3060100,
+"total": 3060100
+},
+"r": {
+"kind": "answer",
+"v": "You have C$6,207 in savings: C$6,207 in your emergency fund, C$11,296 in your retirement, C$13,098 in your goal."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "How much do I have in my goal?",
+"lang": "en",
+"clave": {
+"t": "bolsillo",
+"bolsillo": "meta",
+"x": 1309800,
+"total": 3060100
+},
+"r": {
+"kind": "answer",
+"v": "In your goal you have C$11,296. In savings in total you have C$30,601."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "How much did I save in June?",
+"lang": "en",
+"clave": {
+"t": "mes",
+"mes": "2026-06",
+"x": 408200,
+"total": 3060100
+},
+"r": {
+"kind": "answer",
+"v": "In July you set aside C$4,082. In savings in total you have C$30,601."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "How much did I save last month?",
+"lang": "en",
+"clave": {
+"t": "mes",
+"mes": "2026-10",
+"x": 675100,
+"total": 3060100
+},
+"r": {
+"kind": "answer",
+"v": "In October you set aside C$6,751: C$6,207 in your emergency fund, C$11,296 in your retirement, C$13,098 in your goal."
+},
+"mano": "bien",
+"fabricada": true
+}
+]

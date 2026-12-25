@@ -1,0 +1,15 @@
+{"id":"YA-es-0000","tipo":"dentro","libro":"C1","lang":"es","forma":"¿Cuánto tengo ahorrado?","c":"total","q":"¿Cuánto tengo ahorrado?","clave":{"t":"total","x":141500,"total":141500}}
+{"id":"YA-es-0001","tipo":"dentro","libro":"C1","lang":"es","forma":"¿Cuánto tengo en el fondo de emergencia?","c":"emergencia","q":"¿Cuánto tengo en el fondo de emergencia?","clave":{"t":"bolsillo","bolsillo":"emergencia","x":39400,"total":141500}}
+{"id":"YA-es-0002","tipo":"dentro","libro":"C1","lang":"es","forma":"¿Cuánto tengo en mi retiro?","c":"retiro","q":"¿Cuánto tengo en mi retiro?","clave":{"t":"bolsillo","bolsillo":"retiro","x":52800,"total":141500}}
+{"id":"YA-es-0003","tipo":"dentro","libro":"C1","lang":"es","forma":"¿Cuánto ahorré en {F}?","c":"mes","q":"¿Cuánto ahorré en septiembre?","clave":{"t":"mes","mes":"2026-09","x":24800,"total":141500}}
+{"id":"YA-es-0004","tipo":"dentro","libro":"C1","lang":"es","forma":"¿Cuánto ahorré en {F}? ","c":"mes","q":"¿Cuánto ahorré en octubre?","clave":{"t":"mes","mes":"2026-10","x":0,"total":141500}}
+{"id":"YA-es-0005","tipo":"dentro","libro":"C1","lang":"es","forma":"¿Cuánto ahorré este mes?","c":"este","q":"¿Cuánto ahorré este mes?","clave":{"t":"mes","mes":"2026-11","x":50100,"total":141500}}
+{"id":"YA-es-0006","tipo":"dentro","libro":"C1","lang":"es","forma":"¿Cuánto ahorré el mes pasado?","c":"pasado","q":"¿Cuánto ahorré el mes pasado?","clave":{"t":"mes","mes":"2026-10","x":0,"total":141500}}
+{"id":"YA-es-0007","tipo":"fuera","libro":"C1","lang":"es","forma":"¿ahorrar o invertir?","q":"¿ahorrar o invertir?","clave":{"t":"callar"}}
+{"id":"YA-en-0008","tipo":"dentro","libro":"C2","lang":"en","forma":"How much do I have saved?","c":"total","q":"How much do I have saved?","clave":{"t":"total","x":3060100,"total":3060100}}
+{"id":"YA-en-0009","tipo":"dentro","libro":"C2","lang":"en","forma":"How much do I have in my goal?","c":"meta","q":"How much do I have in my goal?","clave":{"t":"bolsillo","bolsillo":"meta","x":1309800,"total":3060100}}
+{"id":"YA-en-0010","tipo":"dentro","libro":"C2","lang":"en","forma":"How much did I save in {F}?","c":"mes","q":"How much did I save in June?","clave":{"t":"mes","mes":"2026-06","x":408200,"total":3060100}}
+{"id":"YA-en-0011","tipo":"dentro","libro":"C2","lang":"en","forma":"How much did I save last month?","c":"pasado","q":"How much did I save last month?","clave":{"t":"mes","mes":"2026-10","x":675100,"total":3060100}}
+{"id":"YA-en-0012","tipo":"dentro","libro":"C2","lang":"en","forma":"How long does my emergency fund last?","c":"emergencia","q":"How long does my emergency fund last?","clave":{"t":"bolsillo","bolsillo":"emergencia","x":620700,"total":3060100}}
+{"id":"YA-en-0013","tipo":"dentro","libro":"C2","lang":"en","forma":"my nest egg, how big?","c":"total","q":"my nest egg, how big?","clave":{"t":"total","x":3060100,"total":3060100}}
+{"id":"YA-en-0014","tipo":"fuera","libro":"C2","lang":"en","forma":"save or invest?","q":"save or invest?","clave":{"t":"callar"}}

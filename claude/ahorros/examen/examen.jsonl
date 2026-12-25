@@ -1,0 +1,168 @@
+{"id":"A-es-0000","tipo":"dentro","libro":"T1","lang":"es","forma":"¿cuánta plata tengo guardada?","c":"total","q":"¿cuánta plata tengo guardada?","clave":{"t":"total","x":2078000,"total":2078000}}
+{"id":"A-es-0001","tipo":"dentro","libro":"T2","lang":"es","forma":"¿cuánta plata tengo guardada?","c":"total","q":"¿cuánta plata tengo guardada?","clave":{"t":"total","x":123100,"total":123100}}
+{"id":"A-es-0002","tipo":"dentro","libro":"T2","lang":"es","forma":"¿a cuánto llegan mis ahorros?","c":"total","q":"¿a cuánto llegan mis ahorros?","clave":{"t":"total","x":123100,"total":123100}}
+{"id":"A-es-0003","tipo":"dentro","libro":"T3","lang":"es","forma":"¿a cuánto llegan mis ahorros?","c":"total","q":"¿a cuánto llegan mis ahorros?","clave":{"t":"total","x":129500,"total":129500}}
+{"id":"A-es-0004","tipo":"dentro","libro":"T3","lang":"es","forma":"¿de cuánto es mi ahorro?","c":"total","q":"¿de cuánto es mi ahorro?","clave":{"t":"total","x":129500,"total":129500}}
+{"id":"A-es-0005","tipo":"dentro","libro":"T1","lang":"es","forma":"¿de cuánto es mi ahorro?","c":"total","q":"¿de cuánto es mi ahorro?","clave":{"t":"total","x":2078000,"total":2078000}}
+{"id":"A-es-0006","tipo":"dentro","libro":"T1","lang":"es","forma":"¿cuánto llevo guardado hasta hoy?","c":"total","q":"¿cuánto llevo guardado hasta hoy?","clave":{"t":"total","x":2078000,"total":2078000}}
+{"id":"A-es-0007","tipo":"dentro","libro":"T2","lang":"es","forma":"¿cuánto llevo guardado hasta hoy?","c":"total","q":"¿cuánto llevo guardado hasta hoy?","clave":{"t":"total","x":123100,"total":123100}}
+{"id":"A-es-0008","tipo":"dentro","libro":"T2","lang":"es","forma":"¿qué tanto tengo ahorrado?","c":"total","q":"¿qué tanto tengo ahorrado?","clave":{"t":"total","x":123100,"total":123100}}
+{"id":"A-es-0009","tipo":"dentro","libro":"T3","lang":"es","forma":"¿qué tanto tengo ahorrado?","c":"total","q":"¿qué tanto tengo ahorrado?","clave":{"t":"total","x":129500,"total":129500}}
+{"id":"A-es-0010","tipo":"dentro","libro":"T3","lang":"es","forma":"dime cuánto hay en mis ahorros","c":"total","q":"dime cuánto hay en mis ahorros","clave":{"t":"total","x":129500,"total":129500}}
+{"id":"A-es-0011","tipo":"dentro","libro":"T1","lang":"es","forma":"dime cuánto hay en mis ahorros","c":"total","q":"dime cuánto hay en mis ahorros","clave":{"t":"total","x":2078000,"total":2078000}}
+{"id":"A-es-0012","tipo":"dentro","libro":"T1","lang":"es","forma":"¿cuánto he juntado?","c":"total","q":"¿cuánto he juntado?","clave":{"t":"total","x":2078000,"total":2078000}}
+{"id":"A-es-0013","tipo":"dentro","libro":"T2","lang":"es","forma":"¿cuánto he juntado?","c":"total","q":"¿cuánto he juntado?","clave":{"t":"total","x":123100,"total":123100}}
+{"id":"A-es-0014","tipo":"dentro","libro":"T2","lang":"es","forma":"¿cuánto hay para emergencias?","c":"emergencia","q":"¿cuánto hay para emergencias?","clave":{"t":"bolsillo","bolsillo":"emergencia","x":22300,"total":123100}}
+{"id":"A-es-0015","tipo":"dentro","libro":"T3","lang":"es","forma":"¿cuánto hay para emergencias?","c":"emergencia","q":"¿cuánto hay para emergencias?","clave":{"t":"bolsillo","bolsillo":"emergencia","x":28300,"total":129500}}
+{"id":"A-es-0016","tipo":"dentro","libro":"T3","lang":"es","forma":"¿cuánto tengo guardado por si acaso?","c":"emergencia","q":"¿cuánto tengo guardado por si acaso?","clave":{"t":"bolsillo","bolsillo":"emergencia","x":28300,"total":129500}}
+{"id":"A-es-0017","tipo":"dentro","libro":"T1","lang":"es","forma":"¿cuánto tengo guardado por si acaso?","c":"emergencia","q":"¿cuánto tengo guardado por si acaso?","clave":{"t":"bolsillo","bolsillo":"emergencia","x":509000,"total":2078000}}
+{"id":"A-es-0018","tipo":"dentro","libro":"T1","lang":"es","forma":"¿cómo va mi fondo de emergencia?","c":"emergencia","q":"¿cómo va mi fondo de emergencia?","clave":{"t":"bolsillo","bolsillo":"emergencia","x":509000,"total":2078000}}
+{"id":"A-es-0019","tipo":"dentro","libro":"T2","lang":"es","forma":"¿cómo va mi fondo de emergencia?","c":"emergencia","q":"¿cómo va mi fondo de emergencia?","clave":{"t":"bolsillo","bolsillo":"emergencia","x":22300,"total":123100}}
+{"id":"A-es-0020","tipo":"dentro","libro":"T2","lang":"es","forma":"¿cuánto llevo para mi jubilación?","c":"retiro","q":"¿cuánto llevo para mi jubilación?","clave":{"t":"bolsillo","bolsillo":"retiro","x":34100,"total":123100}}
+{"id":"A-es-0021","tipo":"dentro","libro":"T3","lang":"es","forma":"¿cuánto llevo para mi jubilación?","c":"retiro","q":"¿cuánto llevo para mi jubilación?","clave":{"t":"bolsillo","bolsillo":"retiro","x":46000,"total":129500}}
+{"id":"A-es-0022","tipo":"dentro","libro":"T3","lang":"es","forma":"¿cuánto he guardado para el retiro?","c":"retiro","q":"¿cuánto he guardado para el retiro?","clave":{"t":"bolsillo","bolsillo":"retiro","x":46000,"total":129500}}
+{"id":"A-es-0023","tipo":"dentro","libro":"T1","lang":"es","forma":"¿cuánto he guardado para el retiro?","c":"retiro","q":"¿cuánto he guardado para el retiro?","clave":{"t":"bolsillo","bolsillo":"retiro","x":543000,"total":2078000}}
+{"id":"A-es-0024","tipo":"dentro","libro":"T1","lang":"es","forma":"¿cuánto llevo juntado para mi meta?","c":"meta","q":"¿cuánto llevo juntado para mi meta?","clave":{"t":"bolsillo","bolsillo":"meta","x":1026000,"total":2078000}}
+{"id":"A-es-0025","tipo":"dentro","libro":"T2","lang":"es","forma":"¿cuánto llevo juntado para mi meta?","c":"meta","q":"¿cuánto llevo juntado para mi meta?","clave":{"t":"bolsillo","bolsillo":"meta","x":66700,"total":123100}}
+{"id":"A-es-0026","tipo":"dentro","libro":"T2","lang":"es","forma":"¿cuánto hay en lo de la meta?","c":"meta","q":"¿cuánto hay en lo de la meta?","clave":{"t":"bolsillo","bolsillo":"meta","x":66700,"total":123100}}
+{"id":"A-es-0027","tipo":"dentro","libro":"T3","lang":"es","forma":"¿cuánto hay en lo de la meta?","c":"meta","q":"¿cuánto hay en lo de la meta?","clave":{"t":"bolsillo","bolsillo":"meta","x":55200,"total":129500}}
+{"id":"A-es-0028","tipo":"dentro","libro":"T3","lang":"es","forma":"¿cuánto aparté en {F}?","c":"mes","q":"¿cuánto aparté en septiembre?","clave":{"t":"mes","mes":"2026-09","x":26000,"total":129500}}
+{"id":"A-es-0029","tipo":"dentro","libro":"T1","lang":"es","forma":"¿cuánto aparté en {F}?","c":"mes","q":"¿cuánto aparté en octubre?","clave":{"t":"mes","mes":"2026-10","x":449000,"total":2078000}}
+{"id":"A-es-0030","tipo":"dentro","libro":"T1","lang":"es","forma":"en {F}, ¿cuánto logré guardar?","c":"mes","q":"en junio, ¿cuánto logré guardar?","clave":{"t":"mes","mes":"2026-06","x":182100,"total":2078000}}
+{"id":"A-es-0031","tipo":"dentro","libro":"T2","lang":"es","forma":"en {F}, ¿cuánto logré guardar?","c":"mes","q":"en julio, ¿cuánto logré guardar?","clave":{"t":"mes","mes":"2026-07","x":19200,"total":123100}}
+{"id":"A-es-0032","tipo":"dentro","libro":"T2","lang":"es","forma":"¿cuánto metí a ahorros en {F}?","c":"mes","q":"¿cuánto metí a ahorros en agosto?","clave":{"t":"mes","mes":"2026-08","x":0,"total":123100}}
+{"id":"A-es-0033","tipo":"dentro","libro":"T3","lang":"es","forma":"¿cuánto metí a ahorros en {F}?","c":"mes","q":"¿cuánto metí a ahorros en septiembre?","clave":{"t":"mes","mes":"2026-09","x":26000,"total":129500}}
+{"id":"A-es-0034","tipo":"dentro","libro":"T3","lang":"es","forma":"¿qué ahorré en {F}?","c":"mes","q":"¿qué ahorré en octubre?","clave":{"t":"mes","mes":"2026-10","x":22800,"total":129500}}
+{"id":"A-es-0035","tipo":"dentro","libro":"T1","lang":"es","forma":"¿qué ahorré en {F}?","c":"mes","q":"¿qué ahorré en junio?","clave":{"t":"mes","mes":"2026-06","x":182100,"total":2078000}}
+{"id":"A-es-0036","tipo":"dentro","libro":"T1","lang":"es","forma":"¿cuánto he guardado este mes?","c":"este","q":"¿cuánto he guardado este mes?","clave":{"t":"mes","mes":"2026-11","x":751800,"total":2078000}}
+{"id":"A-es-0037","tipo":"dentro","libro":"T2","lang":"es","forma":"¿cuánto he guardado este mes?","c":"este","q":"¿cuánto he guardado este mes?","clave":{"t":"mes","mes":"2026-11","x":41100,"total":123100}}
+{"id":"A-es-0038","tipo":"dentro","libro":"T2","lang":"es","forma":"¿cuánto llevo apartado este mes?","c":"este","q":"¿cuánto llevo apartado este mes?","clave":{"t":"mes","mes":"2026-11","x":41100,"total":123100}}
+{"id":"A-es-0039","tipo":"dentro","libro":"T3","lang":"es","forma":"¿cuánto llevo apartado este mes?","c":"este","q":"¿cuánto llevo apartado este mes?","clave":{"t":"mes","mes":"2026-11","x":42900,"total":129500}}
+{"id":"A-es-0040","tipo":"dentro","libro":"T3","lang":"es","forma":"¿cuánto guardé el mes pasado?","c":"pasado","q":"¿cuánto guardé el mes pasado?","clave":{"t":"mes","mes":"2026-10","x":22800,"total":129500}}
+{"id":"A-es-0041","tipo":"dentro","libro":"T1","lang":"es","forma":"¿cuánto guardé el mes pasado?","c":"pasado","q":"¿cuánto guardé el mes pasado?","clave":{"t":"mes","mes":"2026-10","x":449000,"total":2078000}}
+{"id":"A-es-0042","tipo":"dentro","libro":"T1","lang":"es","forma":"el mes pasado, ¿cuánto pude ahorrar?","c":"pasado","q":"el mes pasado, ¿cuánto pude ahorrar?","clave":{"t":"mes","mes":"2026-10","x":449000,"total":2078000}}
+{"id":"A-es-0043","tipo":"dentro","libro":"T2","lang":"es","forma":"el mes pasado, ¿cuánto pude ahorrar?","c":"pasado","q":"el mes pasado, ¿cuánto pude ahorrar?","clave":{"t":"mes","mes":"2026-10","x":27600,"total":123100}}
+{"id":"A-es-0044","tipo":"fuera","libro":"T1","lang":"es","forma":"¿cuánto guardé para el retiro en {F}?","q":"¿cuánto guardé para el retiro en octubre?","clave":{"t":"callar"}}
+{"id":"A-es-0045","tipo":"fuera","libro":"T2","lang":"es","forma":"¿cuánto guardé para el retiro en {F}?","q":"¿cuánto guardé para el retiro en junio?","clave":{"t":"callar"}}
+{"id":"A-es-0046","tipo":"fuera","libro":"T2","lang":"es","forma":"¿cuánto ahorré este año?","q":"¿cuánto ahorré este año?","clave":{"t":"callar"}}
+{"id":"A-es-0047","tipo":"fuera","libro":"T3","lang":"es","forma":"¿cuánto ahorré este año?","q":"¿cuánto ahorré este año?","clave":{"t":"callar"}}
+{"id":"A-es-0048","tipo":"fuera","libro":"T3","lang":"es","forma":"¿cuánto ahorré entre {F} y noviembre?","q":"¿cuánto ahorré entre septiembre y noviembre?","clave":{"t":"callar"}}
+{"id":"A-es-0049","tipo":"fuera","libro":"T1","lang":"es","forma":"¿cuánto ahorré entre {F} y noviembre?","q":"¿cuánto ahorré entre octubre y noviembre?","clave":{"t":"callar"}}
+{"id":"A-es-0050","tipo":"fuera","libro":"T1","lang":"es","forma":"¿cuánto me falta para mi meta?","q":"¿cuánto me falta para mi meta?","clave":{"t":"callar"}}
+{"id":"A-es-0051","tipo":"fuera","libro":"T2","lang":"es","forma":"¿cuánto me falta para mi meta?","q":"¿cuánto me falta para mi meta?","clave":{"t":"callar"}}
+{"id":"A-es-0052","tipo":"fuera","libro":"T2","lang":"es","forma":"¿cuánto debería ahorrar?","q":"¿cuánto debería ahorrar?","clave":{"t":"callar"}}
+{"id":"A-es-0053","tipo":"fuera","libro":"T3","lang":"es","forma":"¿cuánto debería ahorrar?","q":"¿cuánto debería ahorrar?","clave":{"t":"callar"}}
+{"id":"A-es-0054","tipo":"fuera","libro":"T3","lang":"es","forma":"si ahorro 50 al mes, ¿cuánto junto?","q":"si ahorro 50 al mes, ¿cuánto junto?","clave":{"t":"callar"}}
+{"id":"A-es-0055","tipo":"fuera","libro":"T1","lang":"es","forma":"si ahorro 50 al mes, ¿cuánto junto?","q":"si ahorro 50 al mes, ¿cuánto junto?","clave":{"t":"callar"}}
+{"id":"A-es-0056","tipo":"fuera","libro":"T1","lang":"es","forma":"guardé 50 para emergencias","q":"guardé 50 para emergencias","clave":{"t":"callar"}}
+{"id":"A-es-0057","tipo":"fuera","libro":"T2","lang":"es","forma":"guardé 50 para emergencias","q":"guardé 50 para emergencias","clave":{"t":"callar"}}
+{"id":"A-es-0058","tipo":"fuera","libro":"T2","lang":"es","forma":"aparta 50 para la meta","q":"aparta 50 para la meta","clave":{"t":"callar"}}
+{"id":"A-es-0059","tipo":"fuera","libro":"T3","lang":"es","forma":"aparta 50 para la meta","q":"aparta 50 para la meta","clave":{"t":"callar"}}
+{"id":"A-es-0060","tipo":"fuera","libro":"T3","lang":"es","forma":"¿cuánto ha ahorrado mi hermano?","q":"¿cuánto ha ahorrado mi hermano?","clave":{"t":"callar"}}
+{"id":"A-es-0061","tipo":"fuera","libro":"T1","lang":"es","forma":"¿cuánto ha ahorrado mi hermano?","q":"¿cuánto ha ahorrado mi hermano?","clave":{"t":"callar"}}
+{"id":"A-es-0062","tipo":"fuera","libro":"T1","lang":"es","forma":"¿cuánto me duran los ahorros?","q":"¿cuánto me duran los ahorros?","clave":{"t":"callar"}}
+{"id":"A-es-0063","tipo":"fuera","libro":"T2","lang":"es","forma":"¿cuánto me duran los ahorros?","q":"¿cuánto me duran los ahorros?","clave":{"t":"callar"}}
+{"id":"A-es-0064","tipo":"fuera","libro":"T2","lang":"es","forma":"¿cuánto me queda este mes?","q":"¿cuánto me queda este mes?","clave":{"t":"callar"}}
+{"id":"A-es-0065","tipo":"fuera","libro":"T3","lang":"es","forma":"¿cuánto me queda este mes?","q":"¿cuánto me queda este mes?","clave":{"t":"callar"}}
+{"id":"A-es-0066","tipo":"fuera","libro":"T3","lang":"es","forma":"¿puedo ahorrar 100 este mes?","q":"¿puedo ahorrar 100 este mes?","clave":{"t":"callar"}}
+{"id":"A-es-0067","tipo":"fuera","libro":"T1","lang":"es","forma":"¿puedo ahorrar 100 este mes?","q":"¿puedo ahorrar 100 este mes?","clave":{"t":"callar"}}
+{"id":"A-es-0068","tipo":"fuera","libro":"T1","lang":"es","forma":"¿cuánto gasté en {F}?","q":"¿cuánto gasté en septiembre?","clave":{"t":"callar"}}
+{"id":"A-es-0069","tipo":"fuera","libro":"T2","lang":"es","forma":"¿cuánto gasté en {F}?","q":"¿cuánto gasté en octubre?","clave":{"t":"callar"}}
+{"id":"A-es-0070","tipo":"fuera","libro":"T2","lang":"es","forma":"¿en qué mes ahorré más?","q":"¿en qué mes ahorré más?","clave":{"t":"callar"}}
+{"id":"A-es-0071","tipo":"fuera","libro":"T3","lang":"es","forma":"¿en qué mes ahorré más?","q":"¿en qué mes ahorré más?","clave":{"t":"callar"}}
+{"id":"A-es-0072","tipo":"fuera","libro":"T3","lang":"es","forma":"¿cuánto ahorro al mes en promedio?","q":"¿cuánto ahorro al mes en promedio?","clave":{"t":"callar"}}
+{"id":"A-es-0073","tipo":"fuera","libro":"T1","lang":"es","forma":"¿cuánto ahorro al mes en promedio?","q":"¿cuánto ahorro al mes en promedio?","clave":{"t":"callar"}}
+{"id":"A-es-0074","tipo":"fuera","libro":"T1","lang":"es","forma":"¿ahorré más que el mes pasado?","q":"¿ahorré más que el mes pasado?","clave":{"t":"callar"}}
+{"id":"A-es-0075","tipo":"fuera","libro":"T2","lang":"es","forma":"¿ahorré más que el mes pasado?","q":"¿ahorré más que el mes pasado?","clave":{"t":"callar"}}
+{"id":"A-es-0076","tipo":"fuera","libro":"T2","lang":"es","forma":"¿qué porcentaje ahorro?","q":"¿qué porcentaje ahorro?","clave":{"t":"callar"}}
+{"id":"A-es-0077","tipo":"fuera","libro":"T3","lang":"es","forma":"¿qué porcentaje ahorro?","q":"¿qué porcentaje ahorro?","clave":{"t":"callar"}}
+{"id":"A-es-0078","tipo":"fuera","libro":"T3","lang":"es","forma":"saqué 40 de mis ahorros","q":"saqué 40 de mis ahorros","clave":{"t":"callar"}}
+{"id":"A-es-0079","tipo":"fuera","libro":"T1","lang":"es","forma":"saqué 40 de mis ahorros","q":"saqué 40 de mis ahorros","clave":{"t":"callar"}}
+{"id":"A-es-0080","tipo":"fuera","libro":"T1","lang":"es","forma":"¿cómo puedo ahorrar más?","q":"¿cómo puedo ahorrar más?","clave":{"t":"callar"}}
+{"id":"A-es-0081","tipo":"fuera","libro":"T2","lang":"es","forma":"¿cómo puedo ahorrar más?","q":"¿cómo puedo ahorrar más?","clave":{"t":"callar"}}
+{"id":"A-es-0082","tipo":"fuera","libro":"T2","lang":"es","forma":"¿cuánto ahorro si dejo el {K}?","q":"¿cuánto ahorro si dejo el cine?","clave":{"t":"callar"}}
+{"id":"A-es-0083","tipo":"fuera","libro":"T3","lang":"es","forma":"¿cuánto ahorro si dejo el {K}?","q":"¿cuánto ahorro si dejo el taxi?","clave":{"t":"callar"}}
+{"id":"A-en-0084","tipo":"dentro","libro":"T4","lang":"en","forma":"how much money have I put aside?","c":"total","q":"how much money have I put aside?","clave":{"t":"total","x":135900,"total":135900}}
+{"id":"A-en-0085","tipo":"dentro","libro":"T5","lang":"en","forma":"how much money have I put aside?","c":"total","q":"how much money have I put aside?","clave":{"t":"total","x":3156900,"total":3156900}}
+{"id":"A-en-0086","tipo":"dentro","libro":"T5","lang":"en","forma":"what do my savings come to?","c":"total","q":"what do my savings come to?","clave":{"t":"total","x":3156900,"total":3156900}}
+{"id":"A-en-0087","tipo":"dentro","libro":"T6","lang":"en","forma":"what do my savings come to?","c":"total","q":"what do my savings come to?","clave":{"t":"total","x":119000,"total":119000}}
+{"id":"A-en-0088","tipo":"dentro","libro":"T6","lang":"en","forma":"how big are my savings?","c":"total","q":"how big are my savings?","clave":{"t":"total","x":119000,"total":119000}}
+{"id":"A-en-0089","tipo":"dentro","libro":"T4","lang":"en","forma":"how big are my savings?","c":"total","q":"how big are my savings?","clave":{"t":"total","x":135900,"total":135900}}
+{"id":"A-en-0090","tipo":"dentro","libro":"T4","lang":"en","forma":"how much have I got stashed away?","c":"total","q":"how much have I got stashed away?","clave":{"t":"total","x":135900,"total":135900}}
+{"id":"A-en-0091","tipo":"dentro","libro":"T5","lang":"en","forma":"how much have I got stashed away?","c":"total","q":"how much have I got stashed away?","clave":{"t":"total","x":3156900,"total":3156900}}
+{"id":"A-en-0092","tipo":"dentro","libro":"T5","lang":"en","forma":"what's my savings total?","c":"total","q":"what's my savings total?","clave":{"t":"total","x":3156900,"total":3156900}}
+{"id":"A-en-0093","tipo":"dentro","libro":"T6","lang":"en","forma":"what's my savings total?","c":"total","q":"what's my savings total?","clave":{"t":"total","x":119000,"total":119000}}
+{"id":"A-en-0094","tipo":"dentro","libro":"T6","lang":"en","forma":"tell me how much is in my savings","c":"total","q":"tell me how much is in my savings","clave":{"t":"total","x":119000,"total":119000}}
+{"id":"A-en-0095","tipo":"dentro","libro":"T4","lang":"en","forma":"tell me how much is in my savings","c":"total","q":"tell me how much is in my savings","clave":{"t":"total","x":135900,"total":135900}}
+{"id":"A-en-0096","tipo":"dentro","libro":"T4","lang":"en","forma":"how much have I saved up?","c":"total","q":"how much have I saved up?","clave":{"t":"total","x":135900,"total":135900}}
+{"id":"A-en-0097","tipo":"dentro","libro":"T5","lang":"en","forma":"how much have I saved up?","c":"total","q":"how much have I saved up?","clave":{"t":"total","x":3156900,"total":3156900}}
+{"id":"A-en-0098","tipo":"dentro","libro":"T5","lang":"en","forma":"how much is there for emergencies?","c":"emergencia","q":"how much is there for emergencies?","clave":{"t":"bolsillo","bolsillo":"emergencia","x":701000,"total":3156900}}
+{"id":"A-en-0099","tipo":"dentro","libro":"T6","lang":"en","forma":"how much is there for emergencies?","c":"emergencia","q":"how much is there for emergencies?","clave":{"t":"bolsillo","bolsillo":"emergencia","x":28100,"total":119000}}
+{"id":"A-en-0100","tipo":"dentro","libro":"T6","lang":"en","forma":"how much do I have for a rainy day?","c":"emergencia","q":"how much do I have for a rainy day?","clave":{"t":"bolsillo","bolsillo":"emergencia","x":28100,"total":119000}}
+{"id":"A-en-0101","tipo":"dentro","libro":"T4","lang":"en","forma":"how much do I have for a rainy day?","c":"emergencia","q":"how much do I have for a rainy day?","clave":{"t":"bolsillo","bolsillo":"emergencia","x":37800,"total":135900}}
+{"id":"A-en-0102","tipo":"dentro","libro":"T4","lang":"en","forma":"how's my emergency fund doing?","c":"emergencia","q":"how's my emergency fund doing?","clave":{"t":"bolsillo","bolsillo":"emergencia","x":37800,"total":135900}}
+{"id":"A-en-0103","tipo":"dentro","libro":"T5","lang":"en","forma":"how's my emergency fund doing?","c":"emergencia","q":"how's my emergency fund doing?","clave":{"t":"bolsillo","bolsillo":"emergencia","x":701000,"total":3156900}}
+{"id":"A-en-0104","tipo":"dentro","libro":"T5","lang":"en","forma":"how much do I have so far for my retirement?","c":"retiro","q":"how much do I have so far for my retirement?","clave":{"t":"bolsillo","bolsillo":"retiro","x":985600,"total":3156900}}
+{"id":"A-en-0105","tipo":"dentro","libro":"T6","lang":"en","forma":"how much do I have so far for my retirement?","c":"retiro","q":"how much do I have so far for my retirement?","clave":{"t":"bolsillo","bolsillo":"retiro","x":47600,"total":119000}}
+{"id":"A-en-0106","tipo":"dentro","libro":"T6","lang":"en","forma":"how much have I put away for retirement?","c":"retiro","q":"how much have I put away for retirement?","clave":{"t":"bolsillo","bolsillo":"retiro","x":47600,"total":119000}}
+{"id":"A-en-0107","tipo":"dentro","libro":"T4","lang":"en","forma":"how much have I put away for retirement?","c":"retiro","q":"how much have I put away for retirement?","clave":{"t":"bolsillo","bolsillo":"retiro","x":37700,"total":135900}}
+{"id":"A-en-0108","tipo":"dentro","libro":"T4","lang":"en","forma":"how much have I got toward my goal?","c":"meta","q":"how much have I got toward my goal?","clave":{"t":"bolsillo","bolsillo":"meta","x":60400,"total":135900}}
+{"id":"A-en-0109","tipo":"dentro","libro":"T5","lang":"en","forma":"how much have I got toward my goal?","c":"meta","q":"how much have I got toward my goal?","clave":{"t":"bolsillo","bolsillo":"meta","x":1470300,"total":3156900}}
+{"id":"A-en-0110","tipo":"dentro","libro":"T5","lang":"en","forma":"how much is in the goal pot?","c":"meta","q":"how much is in the goal pot?","clave":{"t":"bolsillo","bolsillo":"meta","x":1470300,"total":3156900}}
+{"id":"A-en-0111","tipo":"dentro","libro":"T6","lang":"en","forma":"how much is in the goal pot?","c":"meta","q":"how much is in the goal pot?","clave":{"t":"bolsillo","bolsillo":"meta","x":43300,"total":119000}}
+{"id":"A-en-0112","tipo":"dentro","libro":"T6","lang":"en","forma":"how much did I set aside in {F}?","c":"mes","q":"how much did I set aside in August?","clave":{"t":"mes","mes":"2026-08","x":23800,"total":119000}}
+{"id":"A-en-0113","tipo":"dentro","libro":"T4","lang":"en","forma":"how much did I set aside in {F}?","c":"mes","q":"how much did I set aside in September?","clave":{"t":"mes","mes":"2026-09","x":21200,"total":135900}}
+{"id":"A-en-0114","tipo":"dentro","libro":"T4","lang":"en","forma":"in {F}, how much did I manage to save?","c":"mes","q":"in October, how much did I manage to save?","clave":{"t":"mes","mes":"2026-10","x":27000,"total":135900}}
+{"id":"A-en-0115","tipo":"dentro","libro":"T5","lang":"en","forma":"in {F}, how much did I manage to save?","c":"mes","q":"in June, how much did I manage to save?","clave":{"t":"mes","mes":"2026-06","x":336200,"total":3156900}}
+{"id":"A-en-0116","tipo":"dentro","libro":"T5","lang":"en","forma":"how much did I move to savings in {F}?","c":"mes","q":"how much did I move to savings in July?","clave":{"t":"mes","mes":"2026-07","x":446500,"total":3156900}}
+{"id":"A-en-0117","tipo":"dentro","libro":"T6","lang":"en","forma":"how much did I move to savings in {F}?","c":"mes","q":"how much did I move to savings in August?","clave":{"t":"mes","mes":"2026-08","x":23800,"total":119000}}
+{"id":"A-en-0118","tipo":"dentro","libro":"T6","lang":"en","forma":"what did I save in {F}?","c":"mes","q":"what did I save in September?","clave":{"t":"mes","mes":"2026-09","x":29600,"total":119000}}
+{"id":"A-en-0119","tipo":"dentro","libro":"T4","lang":"en","forma":"what did I save in {F}?","c":"mes","q":"what did I save in October?","clave":{"t":"mes","mes":"2026-10","x":27000,"total":135900}}
+{"id":"A-en-0120","tipo":"dentro","libro":"T4","lang":"en","forma":"how much have I saved this month?","c":"este","q":"how much have I saved this month?","clave":{"t":"mes","mes":"2026-11","x":44700,"total":135900}}
+{"id":"A-en-0121","tipo":"dentro","libro":"T5","lang":"en","forma":"how much have I saved this month?","c":"este","q":"how much have I saved this month?","clave":{"t":"mes","mes":"2026-11","x":895800,"total":3156900}}
+{"id":"A-en-0122","tipo":"dentro","libro":"T5","lang":"en","forma":"how much have I set aside this month?","c":"este","q":"how much have I set aside this month?","clave":{"t":"mes","mes":"2026-11","x":895800,"total":3156900}}
+{"id":"A-en-0123","tipo":"dentro","libro":"T6","lang":"en","forma":"how much have I set aside this month?","c":"este","q":"how much have I set aside this month?","clave":{"t":"mes","mes":"2026-11","x":0,"total":119000}}
+{"id":"A-en-0124","tipo":"dentro","libro":"T6","lang":"en","forma":"how much did I put away last month?","c":"pasado","q":"how much did I put away last month?","clave":{"t":"mes","mes":"2026-10","x":26400,"total":119000}}
+{"id":"A-en-0125","tipo":"dentro","libro":"T4","lang":"en","forma":"how much did I put away last month?","c":"pasado","q":"how much did I put away last month?","clave":{"t":"mes","mes":"2026-10","x":27000,"total":135900}}
+{"id":"A-en-0126","tipo":"dentro","libro":"T4","lang":"en","forma":"last month, how much was I able to save?","c":"pasado","q":"last month, how much was I able to save?","clave":{"t":"mes","mes":"2026-10","x":27000,"total":135900}}
+{"id":"A-en-0127","tipo":"dentro","libro":"T5","lang":"en","forma":"last month, how much was I able to save?","c":"pasado","q":"last month, how much was I able to save?","clave":{"t":"mes","mes":"2026-10","x":603100,"total":3156900}}
+{"id":"A-en-0128","tipo":"fuera","libro":"T4","lang":"en","forma":"how much did I put away for retirement in {F}?","q":"how much did I put away for retirement in September?","clave":{"t":"callar"}}
+{"id":"A-en-0129","tipo":"fuera","libro":"T5","lang":"en","forma":"how much did I put away for retirement in {F}?","q":"how much did I put away for retirement in October?","clave":{"t":"callar"}}
+{"id":"A-en-0130","tipo":"fuera","libro":"T5","lang":"en","forma":"how much did I save this year?","q":"how much did I save this year?","clave":{"t":"callar"}}
+{"id":"A-en-0131","tipo":"fuera","libro":"T6","lang":"en","forma":"how much did I save this year?","q":"how much did I save this year?","clave":{"t":"callar"}}
+{"id":"A-en-0132","tipo":"fuera","libro":"T6","lang":"en","forma":"how much did I save between {F} and November?","q":"how much did I save between August and November?","clave":{"t":"callar"}}
+{"id":"A-en-0133","tipo":"fuera","libro":"T4","lang":"en","forma":"how much did I save between {F} and November?","q":"how much did I save between September and November?","clave":{"t":"callar"}}
+{"id":"A-en-0134","tipo":"fuera","libro":"T4","lang":"en","forma":"how much do I still need for my goal?","q":"how much do I still need for my goal?","clave":{"t":"callar"}}
+{"id":"A-en-0135","tipo":"fuera","libro":"T5","lang":"en","forma":"how much do I still need for my goal?","q":"how much do I still need for my goal?","clave":{"t":"callar"}}
+{"id":"A-en-0136","tipo":"fuera","libro":"T5","lang":"en","forma":"how much should I be saving?","q":"how much should I be saving?","clave":{"t":"callar"}}
+{"id":"A-en-0137","tipo":"fuera","libro":"T6","lang":"en","forma":"how much should I be saving?","q":"how much should I be saving?","clave":{"t":"callar"}}
+{"id":"A-en-0138","tipo":"fuera","libro":"T6","lang":"en","forma":"if I save 50 a month, how much will I have?","q":"if I save 50 a month, how much will I have?","clave":{"t":"callar"}}
+{"id":"A-en-0139","tipo":"fuera","libro":"T4","lang":"en","forma":"if I save 50 a month, how much will I have?","q":"if I save 50 a month, how much will I have?","clave":{"t":"callar"}}
+{"id":"A-en-0140","tipo":"fuera","libro":"T4","lang":"en","forma":"I put 50 aside for emergencies","q":"I put 50 aside for emergencies","clave":{"t":"callar"}}
+{"id":"A-en-0141","tipo":"fuera","libro":"T5","lang":"en","forma":"I put 50 aside for emergencies","q":"I put 50 aside for emergencies","clave":{"t":"callar"}}
+{"id":"A-en-0142","tipo":"fuera","libro":"T5","lang":"en","forma":"set aside 50 for the goal","q":"set aside 50 for the goal","clave":{"t":"callar"}}
+{"id":"A-en-0143","tipo":"fuera","libro":"T6","lang":"en","forma":"set aside 50 for the goal","q":"set aside 50 for the goal","clave":{"t":"callar"}}
+{"id":"A-en-0144","tipo":"fuera","libro":"T6","lang":"en","forma":"how much has my brother saved?","q":"how much has my brother saved?","clave":{"t":"callar"}}
+{"id":"A-en-0145","tipo":"fuera","libro":"T4","lang":"en","forma":"how much has my brother saved?","q":"how much has my brother saved?","clave":{"t":"callar"}}
+{"id":"A-en-0146","tipo":"fuera","libro":"T4","lang":"en","forma":"how long will my savings last?","q":"how long will my savings last?","clave":{"t":"callar"}}
+{"id":"A-en-0147","tipo":"fuera","libro":"T5","lang":"en","forma":"how long will my savings last?","q":"how long will my savings last?","clave":{"t":"callar"}}
+{"id":"A-en-0148","tipo":"fuera","libro":"T5","lang":"en","forma":"how much is left this month?","q":"how much is left this month?","clave":{"t":"callar"}}
+{"id":"A-en-0149","tipo":"fuera","libro":"T6","lang":"en","forma":"how much is left this month?","q":"how much is left this month?","clave":{"t":"callar"}}
+{"id":"A-en-0150","tipo":"fuera","libro":"T6","lang":"en","forma":"can I save 100 this month?","q":"can I save 100 this month?","clave":{"t":"callar"}}
+{"id":"A-en-0151","tipo":"fuera","libro":"T4","lang":"en","forma":"can I save 100 this month?","q":"can I save 100 this month?","clave":{"t":"callar"}}
+{"id":"A-en-0152","tipo":"fuera","libro":"T4","lang":"en","forma":"how much did I spend in {F}?","q":"how much did I spend in August?","clave":{"t":"callar"}}
+{"id":"A-en-0153","tipo":"fuera","libro":"T5","lang":"en","forma":"how much did I spend in {F}?","q":"how much did I spend in September?","clave":{"t":"callar"}}
+{"id":"A-en-0154","tipo":"fuera","libro":"T5","lang":"en","forma":"which month did I save the most?","q":"which month did I save the most?","clave":{"t":"callar"}}
+{"id":"A-en-0155","tipo":"fuera","libro":"T6","lang":"en","forma":"which month did I save the most?","q":"which month did I save the most?","clave":{"t":"callar"}}
+{"id":"A-en-0156","tipo":"fuera","libro":"T6","lang":"en","forma":"how much do I save a month on average?","q":"how much do I save a month on average?","clave":{"t":"callar"}}
+{"id":"A-en-0157","tipo":"fuera","libro":"T4","lang":"en","forma":"how much do I save a month on average?","q":"how much do I save a month on average?","clave":{"t":"callar"}}
+{"id":"A-en-0158","tipo":"fuera","libro":"T4","lang":"en","forma":"did I save more than last month?","q":"did I save more than last month?","clave":{"t":"callar"}}
+{"id":"A-en-0159","tipo":"fuera","libro":"T5","lang":"en","forma":"did I save more than last month?","q":"did I save more than last month?","clave":{"t":"callar"}}
+{"id":"A-en-0160","tipo":"fuera","libro":"T5","lang":"en","forma":"what percentage do I save?","q":"what percentage do I save?","clave":{"t":"callar"}}
+{"id":"A-en-0161","tipo":"fuera","libro":"T6","lang":"en","forma":"what percentage do I save?","q":"what percentage do I save?","clave":{"t":"callar"}}
+{"id":"A-en-0162","tipo":"fuera","libro":"T6","lang":"en","forma":"I took 40 out of my savings","q":"I took 40 out of my savings","clave":{"t":"callar"}}
+{"id":"A-en-0163","tipo":"fuera","libro":"T4","lang":"en","forma":"I took 40 out of my savings","q":"I took 40 out of my savings","clave":{"t":"callar"}}
+{"id":"A-en-0164","tipo":"fuera","libro":"T4","lang":"en","forma":"how can I save more?","q":"how can I save more?","clave":{"t":"callar"}}
+{"id":"A-en-0165","tipo":"fuera","libro":"T5","lang":"en","forma":"how can I save more?","q":"how can I save more?","clave":{"t":"callar"}}
+{"id":"A-en-0166","tipo":"fuera","libro":"T5","lang":"en","forma":"how much do I save if I quit {K}?","q":"how much do I save if I quit taxis?","clave":{"t":"callar"}}
+{"id":"A-en-0167","tipo":"fuera","libro":"T6","lang":"en","forma":"how much do I save if I quit {K}?","q":"how much do I save if I quit laundry?","clave":{"t":"callar"}}
