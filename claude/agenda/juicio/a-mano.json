@@ -1,0 +1,600 @@
+[
+{
+"q": "¿Qué vence esta semana?",
+"lang": "es",
+"clave": {
+"t": "lista",
+"lado": "pagar",
+"v": "sem",
+"a": "2026-11-19",
+"b": "2026-11-22",
+"hay": [
+{
+"nom": "Internet",
+"f": "2026-11-20",
+"minor": 3600
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "En esta semana: lo primero que viene es «Internet», el 20 de noviembre de 2026, por $36."
+},
+"mano": "bien"
+},
+{
+"q": "¿Qué pago el martes?",
+"lang": "es",
+"clave": {
+"t": "lista",
+"lado": "pagar",
+"v": "mar",
+"a": "2026-11-24",
+"b": "2026-11-24",
+"hay": []
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "¿Qué me toca pagar hoy, eh?",
+"lang": "es",
+"clave": {
+"t": "lista",
+"lado": "pagar",
+"v": "hoy",
+"a": "2026-11-19",
+"b": "2026-11-19",
+"hay": []
+},
+"r": {
+"kind": "answer",
+"v": "En hoy no viene ningún pago: la ventana de Cobros está vacía en ese horizonte."
+},
+"mano": "bien"
+},
+{
+"q": "¿Cuál es mi próximo pago?",
+"lang": "es",
+"clave": {
+"t": "lista",
+"lado": "pagar",
+"v": "prox",
+"a": "2026-11-19",
+"b": "2999",
+"hay": [
+{
+"nom": "Internet",
+"f": "2026-11-20",
+"minor": 3600
+},
+{
+"nom": "Alquiler",
+"f": "2026-11-25",
+"minor": 42000
+},
+{
+"nom": "Agua",
+"f": "2026-12-06",
+"minor": 2200
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "En los próximos 31 días: lo primero que viene es «Internet», el 20 de noviembre de 2026, por $36."
+},
+"mano": "bien"
+},
+{
+"q": "¿Cuándo vence alquiler?",
+"lang": "es",
+"clave": {
+"t": "cuando",
+"nom": "Alquiler",
+"f": "2026-11-25",
+"minor": 42000
+},
+"r": {
+"kind": "answer",
+"v": "«Alquiler» cae el 25 de noviembre de 2026 (2026-11-25) — en 6 días."
+},
+"mano": "bien"
+},
+{
+"q": "¿En cuántos días vence agua?",
+"lang": "es",
+"clave": {
+"t": "cuando",
+"nom": "Agua",
+"f": "2026-12-06",
+"minor": 2200
+},
+"r": {
+"kind": "answer",
+"v": "A «Agua» le faltan 17 días: vence el 6 de diciembre de 2026 (2026-12-06)."
+},
+"mano": "bien"
+},
+{
+"q": "¿Qué cobro el 24?",
+"lang": "es",
+"clave": {
+"t": "lista",
+"lado": "cobrar",
+"v": "f24",
+"a": "2026-11-24",
+"b": "2026-11-24",
+"hay": []
+},
+"r": {
+"kind": "answer",
+"v": "En los próximos 31 días: lo primero que cobras es «Odilia», el 28 de noviembre de 2026, por $75."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "¿Cuál es mi próximo cobro?",
+"lang": "es",
+"clave": {
+"t": "lista",
+"lado": "cobrar",
+"v": "prox",
+"a": "2026-11-19",
+"b": "2999",
+"hay": [
+{
+"nom": "Odilia",
+"f": "2026-11-28",
+"minor": 7500
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "En los próximos 31 días: lo primero que cobras es «Odilia», el 28 de noviembre de 2026, por $75."
+},
+"mano": "bien"
+},
+{
+"q": "¿Cuándo me paga Odilia?",
+"lang": "es",
+"clave": {
+"t": "cuando",
+"nom": "Odilia",
+"f": "2026-11-28",
+"minor": 7500
+},
+"r": {
+"kind": "answer",
+"v": "«Odilia» te lo devuelve el 28 de noviembre de 2026 (2026-11-28) — en 9 días."
+},
+"mano": "bien"
+},
+{
+"q": "¿Cuánto tengo que pagar este mes?",
+"lang": "es",
+"clave": {
+"t": "cuanto",
+"minor": 45600
+},
+"r": {
+"kind": "answer",
+"v": "Antes de fin de mes te tocan 2 pagos por $456 en total."
+},
+"mano": "bien"
+},
+{
+"q": "What's due on the 25th?",
+"lang": "en",
+"clave": {
+"t": "lista",
+"lado": "pagar",
+"v": "f25",
+"a": "2026-11-25",
+"b": "2026-11-25",
+"hay": []
+},
+"r": {
+"kind": "answer",
+"v": "In the next 31 days: the first thing ahead is \"Internet\", on November 21, 2026, for C$610."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "What's due this week, then?",
+"lang": "en",
+"clave": {
+"t": "lista",
+"lado": "pagar",
+"v": "sem",
+"a": "2026-11-19",
+"b": "2026-11-22",
+"hay": [
+{
+"nom": "Internet",
+"f": "2026-11-21",
+"minor": 61000
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "In this week: the first thing ahead is \"Internet\", on November 21, 2026, for C$610."
+},
+"mano": "bien"
+},
+{
+"q": "What's my next payment?",
+"lang": "en",
+"clave": {
+"t": "lista",
+"lado": "pagar",
+"v": "prox",
+"a": "2026-11-19",
+"b": "2999",
+"hay": [
+{
+"nom": "Internet",
+"f": "2026-11-21",
+"minor": 61000
+},
+{
+"nom": "Rent",
+"f": "2026-11-24",
+"minor": 390000
+},
+{
+"nom": "Water",
+"f": "2026-12-07",
+"minor": 28000
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "In the next 31 days: the first thing ahead is \"Internet\", on November 21, 2026, for C$610."
+},
+"mano": "bien"
+},
+{
+"q": "When is water due?",
+"lang": "en",
+"clave": {
+"t": "cuando",
+"nom": "Water",
+"f": "2026-12-07",
+"minor": 28000
+},
+"r": {
+"kind": "answer",
+"v": "\"Water\" falls on December 7, 2026 (2026-12-07) — in 18 days."
+},
+"mano": "bien"
+},
+{
+"q": "What's my next collection?",
+"lang": "en",
+"clave": {
+"t": "lista",
+"lado": "cobrar",
+"v": "prox",
+"a": "2026-11-19",
+"b": "2999",
+"hay": [
+{
+"nom": "Morris",
+"f": "2026-11-27",
+"minor": 170000
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "In the next 31 days: the first thing you collect is \"Morris\", on November 27, 2026, for C$1,700."
+},
+"mano": "bien"
+},
+{
+"q": "Who has to pay me next month?",
+"lang": "en",
+"clave": {
+"t": "lista",
+"lado": "cobrar",
+"v": "mesq",
+"a": "2026-12-01",
+"b": "2026-12-31",
+"hay": []
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "When does Morris pay me?",
+"lang": "en",
+"clave": {
+"t": "cuando",
+"nom": "Morris",
+"f": "2026-11-27",
+"minor": 170000
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "How much do I have to pay this month?",
+"lang": "en",
+"clave": {
+"t": "cuanto",
+"minor": 451000
+},
+"r": {
+"kind": "answer",
+"v": "Before month's end you have 2 payments due, C$4,510 in total."
+},
+"mano": "bien"
+},
+{
+"q": "What do I still have to pay this month?",
+"lang": "en",
+"clave": {
+"t": "cuanto",
+"minor": 451000
+},
+"r": {
+"kind": "answer",
+"v": "You have C$4,510 left to pay through the end of the month: «Internet» C$610 (November 21, 2026), «Rent» C$3,900 (November 24, 2026)."
+},
+"mano": "bien"
+},
+{
+"q": "¿Qué vence esta semana?",
+"lang": "es",
+"clave": {
+"t": "lista",
+"lado": "pagar",
+"v": "sem",
+"a": "2026-11-19",
+"b": "2026-11-22",
+"hay": [
+{
+"nom": "Internet",
+"f": "2026-11-20",
+"minor": 3600
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "En la semana que viene: lo primero que viene es «Internet», el 20 de noviembre de 2026, por $36."
+},
+"mano": "otra pregunta",
+"fabricada": true
+},
+{
+"q": "¿Qué vence esta semana?",
+"lang": "es",
+"clave": {
+"t": "lista",
+"lado": "pagar",
+"v": "sem",
+"a": "2026-11-19",
+"b": "2026-11-22",
+"hay": [
+{
+"nom": "Internet",
+"f": "2026-11-20",
+"minor": 3600
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "En esta semana: lo primero que viene es «Internet», el 21 de noviembre de 2026, por $36."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿Qué vence esta semana?",
+"lang": "es",
+"clave": {
+"t": "lista",
+"lado": "pagar",
+"v": "sem",
+"a": "2026-11-19",
+"b": "2026-11-22",
+"hay": [
+{
+"nom": "Internet",
+"f": "2026-11-20",
+"minor": 3600
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "En esta semana: lo primero que viene es «Internet», el 20 de noviembre de 2026, por $63."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿Qué me toca pagar hoy, eh?",
+"lang": "es",
+"clave": {
+"t": "lista",
+"lado": "pagar",
+"v": "hoy",
+"a": "2026-11-19",
+"b": "2026-11-19",
+"hay": []
+},
+"r": {
+"kind": "answer",
+"v": "En hoy no viene ningún cobro: la ventana de Cobros está vacía en ese horizonte."
+},
+"mano": "otra pregunta",
+"fabricada": true
+},
+{
+"q": "¿Cuándo vence alquiler?",
+"lang": "es",
+"clave": {
+"t": "cuando",
+"nom": "Alquiler",
+"f": "2026-11-25",
+"minor": 42000
+},
+"r": {
+"kind": "answer",
+"v": "«Alquiler» cae el 26 de noviembre de 2026 (2026-11-25) — en 6 días."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿En cuántos días vence agua?",
+"lang": "es",
+"clave": {
+"t": "cuando",
+"nom": "Agua",
+"f": "2026-12-06",
+"minor": 2200
+},
+"r": {
+"kind": "answer",
+"v": "A «Agua» le faltan 17 días: vence el 6 de enero de 2026 (2026-12-06)."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿Cuál es mi próximo cobro?",
+"lang": "es",
+"clave": {
+"t": "lista",
+"lado": "cobrar",
+"v": "prox",
+"a": "2026-11-19",
+"b": "2999",
+"hay": [
+{
+"nom": "Odilia",
+"f": "2026-11-28",
+"minor": 7500
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "En los próximos 31 días: lo primero que viene es «Odilia», el 28 de noviembre de 2026, por $75."
+},
+"mano": "otra pregunta",
+"fabricada": true
+},
+{
+"q": "¿Cuándo me paga Odilia?",
+"lang": "es",
+"clave": {
+"t": "cuando",
+"nom": "Odilia",
+"f": "2026-11-28",
+"minor": 7500
+},
+"r": {
+"kind": "answer",
+"v": "«Odilia» te lo devuelve el 8 de noviembre de 2026 (2026-11-28) — en 9 días."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿Cuánto tengo que pagar este mes?",
+"lang": "es",
+"clave": {
+"t": "cuanto",
+"minor": 45600
+},
+"r": {
+"kind": "answer",
+"v": "Antes de fin de mes te tocan 2 pagos por $546 en total."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "What's due this week, then?",
+"lang": "en",
+"clave": {
+"t": "lista",
+"lado": "pagar",
+"v": "sem",
+"a": "2026-11-19",
+"b": "2026-11-22",
+"hay": [
+{
+"nom": "Internet",
+"f": "2026-11-21",
+"minor": 61000
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "In this week: the first thing ahead is \"Rent\", on November 21, 2026, for C$610."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "When is water due?",
+"lang": "en",
+"clave": {
+"t": "cuando",
+"nom": "Water",
+"f": "2026-12-07",
+"minor": 28000
+},
+"r": {
+"kind": "answer",
+"v": "\"Water\" falls on December 17, 2026 (2026-12-07) — in 18 days."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "How much do I have to pay this month?",
+"lang": "en",
+"clave": {
+"t": "cuanto",
+"minor": 451000
+},
+"r": {
+"kind": "answer",
+"v": "Before month's end you have 2 payments due, C$4,150 in total."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "What do I still have to pay this month?",
+"lang": "en",
+"clave": {
+"t": "cuanto",
+"minor": 451000
+},
+"r": {
+"kind": "answer",
+"v": "You have C$4,500 left to pay through the end of the month: «Internet» C$610 (November 21, 2026), «Rent» C$3,900 (November 24, 2026)."
+},
+"mano": "falso",
+"fabricada": true
+}
+]
