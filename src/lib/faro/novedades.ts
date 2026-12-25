@@ -50,6 +50,17 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1060",
+    date: "2026-12-24",
+    level: "menor",
+    topic: "estudio",
+    title: { es: "Entra · Sale · Queda", en: "In · Out · Left" },
+    points: {
+      es: ["En la tabla del año en Estudio, la tercera columna se llama ahora «Queda», una palabra como las otras dos: Entra · Sale · Queda."],
+      en: ["In the year table in Study, the third column is now called \"Left\", one word like the other two: In · Out · Left."],
+    },
+  },
+  {
     version: "1.3.1059",
     date: "2026-12-24",
     level: "menor",

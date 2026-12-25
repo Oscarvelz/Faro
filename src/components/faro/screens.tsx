@@ -5285,13 +5285,17 @@ export function YearCard() {
       {/* 1.3.545 (Oscar, con su foto): la rejilla de meses bajaba sin
           nombre tras el bloque de bolsillos y sus tres columnas se
           leían como si fueran de las bolsas; cada columna lleva ahora
-          su nombre — Entra · Sale · Lo que queda — en su cabecera. */}
+          su nombre — Entra · Sale · Lo que queda — en su cabecera.
+          1.3.1060 (Oscar, desde su teléfono): la tercera columna se
+          llama solo «Queda», una palabra como las otras dos —
+          Entra · Sale · Queda. La clave study.net queda para la
+          leyenda del Flujo, que no es esta tabla. */}
       <div className="year-months">
         <div className="year-months-head" aria-hidden>
           <span />
           <span>{t("study.in")}</span>
           <span>{t("study.out")}</span>
-          <span>{t("study.net")}</span>
+          <span>{t("study.queda")}</span>
         </div>
         {r.months.map((m, i) => (
           <button key={m.key} type="button" className={`year-month${m.has ? "" : " is-empty"}`} onClick={() => setMonth(year, i + 1)}>
