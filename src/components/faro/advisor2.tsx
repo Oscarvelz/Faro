@@ -333,8 +333,13 @@ export function PlanRoute({ steps, sum }: { steps: { chip: string; text: string 
 }
 
 /* ── Este mes, hecho: a calm lighthouse, then a plain subtraction ── */
-export function MonthTower({ reading, income, left, openPart, onPart, more, onMore, children }: {
-  reading: Reading; income: number; left: number; openPart: string | null; onPart: (id: "base" | "unique" | "transfer") => void;
+export function MonthTower({ reading, income, left, queda, openPart, onPart, more, onMore, children }: {
+  reading: Reading; income: number; left: number;
+  /** 1.3.1066: el desglose de la Queda (queda.ts), para que la cifra
+   * nombre contra qué falta y su fila total abra la cuenta. Sin
+   * sesión no hay desglose y la fila queda como estaba: sin puerta. */
+  queda?: { base: number; duesRest: number; reserve: number } | null;
+  openPart: string | null; onPart: (id: "base" | "unique" | "transfer" | "total") => void;
   more: boolean; onMore: () => void; children?: React.ReactNode;
 }) {
   const { fmt, lang, has } = useFaro();
@@ -413,6 +418,15 @@ export function MonthTower({ reading, income, left, openPart, onPart, more, onMo
               proporción — el «de cada 100» deletreado salía igual que el
               glifo %. La proporción vive tras el asiento pano.hundred. */}
           {!short && income > 0 ? <span className="a2-badge">{has("pano.hundred") ? L(lang, `${pctLeft} de cada ${hundred}`, `${pctLeft} of every ${hundred}`) : L(lang, `Entraron ${fmt(income)}`, `${fmt(income)} came in`)}</span> : null}
+          {/* 1.3.1066 (fallo de Oscar): cuando falta, la cifra nombra
+              contra qué falta — la reserva de sus presupuestos y los
+              pagos que faltan, cada uno con su cifra; si ninguno pesa,
+              la referencia es lo que entró. Sin desglose no se nombra
+              nada que no se pueda mostrar. */}
+          {short && queda ? <span className="a2-badge">{[
+            queda.reserve > 0 ? L(lang, `Tus presupuestos apartan ${fmt(queda.reserve)}`, `Your budgets set aside ${fmt(queda.reserve)}`) : null,
+            queda.duesRest > 0 ? L(lang, `Pagos que faltan: ${fmt(queda.duesRest)}`, `Payments still due: ${fmt(queda.duesRest)}`) : null,
+          ].filter(Boolean).join(" · ") || L(lang, `Entraron ${fmt(income)}`, `${fmt(income)} came in`)}</span> : null}
         </div>
       </div>
       <div className="a2-sum" role="list">
@@ -430,11 +444,27 @@ export function MonthTower({ reading, income, left, openPart, onPart, more, onMo
             {openPart === r.id ? <p className="a2-sum-rule">{reading.parts[r.id].rule}</p> : null}
           </button>
         ))}
-        <div className={`a2-sum-row is-total${short ? " is-short" : ""}`} role="listitem">
-          <span className="a2-op a2-lampdot" aria-hidden />
-          <span className="a2-sum-name">{short ? L(lang, "Te faltan", "Short") : L(lang, "Te quedan", "Left")}</span>
-          <strong className="num">{fmt(Math.abs(left))}</strong>
-        </div>
+        {/* 1.3.1066 (fallo de Oscar): la fila total ya no es adorno.
+            Su punto ámbar era la única «luciérnaga» de la tarjeta sin
+            puerta; ahora la fila entera es botón, como sus hermanas, y
+            abre la cuenta de la Queda con sus cifras. Sin desglose
+            (sin sesión) la fila queda en su forma de siempre. */}
+        {queda ? (
+          <button type="button" role="listitem" className={`a2-sum-row is-total${short ? " is-short" : ""}`} aria-expanded={openPart === "total"} onClick={() => onPart("total")}>
+            <span className="a2-op a2-lampdot" aria-hidden />
+            <span className="a2-sum-name">{short ? L(lang, "Te faltan", "Short") : L(lang, "Te quedan", "Left")}</span>
+            <strong className="num">{fmt(Math.abs(left))}</strong>
+            {openPart === "total" ? <p className="a2-sum-rule">{L(lang,
+              `La cuenta: entró menos salió, quedan ${fmt(queda.base)}${queda.duesRest > 0 ? `; de ahí salen los pagos que faltan, ${fmt(queda.duesRest)}` : ""}${queda.reserve > 0 ? `; y lo apartado en tus presupuestos, ${fmt(queda.reserve)}` : ""}.`,
+              `The account: what came in less what went out leaves ${fmt(queda.base)}${queda.duesRest > 0 ? `; from there come the payments still due, ${fmt(queda.duesRest)}` : ""}${queda.reserve > 0 ? `; and what your budgets set aside, ${fmt(queda.reserve)}` : ""}.`)}</p> : null}
+          </button>
+        ) : (
+          <div className={`a2-sum-row is-total${short ? " is-short" : ""}`} role="listitem">
+            <span className="a2-op a2-lampdot" aria-hidden />
+            <span className="a2-sum-name">{short ? L(lang, "Te faltan", "Short") : L(lang, "Te quedan", "Left")}</span>
+            <strong className="num">{fmt(Math.abs(left))}</strong>
+          </div>
+        )}
       </div>
       {reading.actionFork ? (
         /* La acción-bifurcación en filas (maqueta A de Oscar, 2026-12-19;

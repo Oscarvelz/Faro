@@ -50,6 +50,17 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1066",
+    date: "2026-12-25",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "«Te faltan» dice contra qué", en: "\"Short\" says what against" },
+    points: {
+      es: ["Cuando el mes te falta, la tarjeta ya lo dice contra qué: «Tus presupuestos apartan $…», con su cifra. Y su fila total ya se toca: abre la cuenta entera, lo que entró menos lo que salió, los pagos que faltan y lo apartado en tus presupuestos."],
+      en: ["When the month comes up short, the card now says what against: \"Your budgets set aside $…\", with its figure. And its total row is now tappable: it opens the whole account, what came in less what went out, the payments still due and what your budgets set aside."],
+    },
+  },
+  {
     version: "1.3.1065",
     date: "2026-12-25",
     level: "menor",

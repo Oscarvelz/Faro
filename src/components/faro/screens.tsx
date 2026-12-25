@@ -5879,7 +5879,7 @@ export function Advisor() {
       </label>
       <p className="advice-basis" data-anchor="advice-basis">{basisText}</p>
       <section className="advice-hero-2" aria-label={reading.monthTag} data-anchor="advice-tower">
-        <MonthTower reading={reading} income={summary.income} left={(session ? quedaFigure(session.ledger, key, lang).queda : summary.opportunity)} openPart={openPart} onPart={(id) => setOpenPart((cur) => (cur === id ? null : id))} more={more} onMore={() => setMore((on) => !on)}>
+        <MonthTower reading={reading} income={summary.income} left={(session ? quedaFigure(session.ledger, key, lang).queda : summary.opportunity)} queda={session ? quedaFigure(session.ledger, key, lang) : null} openPart={openPart} onPart={(id) => setOpenPart((cur) => (cur === id ? null : id))} more={more} onMore={() => setMore((on) => !on)}>
           <div className="a2-notes">
             {[
               { id: "month", tone: "calm", Icon: CalendarDays, text: addressHeadline(reading.headline, personName) },
