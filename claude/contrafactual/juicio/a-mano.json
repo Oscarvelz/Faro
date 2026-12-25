@@ -1,0 +1,512 @@
+[
+{
+"q": "Si dejo de gastar en luz, ¿cuánto junto en un año?",
+"lang": "es",
+"clave": {
+"t": "dejo",
+"plazo": 12,
+"media": 7020,
+"total": 84240,
+"con": 15,
+"meses": 15
+},
+"r": {
+"kind": "answer",
+"v": "Si dejaras de gastar en eso, juntarías $70.20 al mes — $842.40 en un año."
+},
+"mano": "bien"
+},
+{
+"q": "Si dejo de gastar en taxi, ¿cuánto ahorro en 6 meses?",
+"lang": "es",
+"clave": {
+"t": "dejo",
+"plazo": 6,
+"media": 13380,
+"total": 80280,
+"con": 15,
+"meses": 15
+},
+"r": {
+"kind": "answer",
+"v": "Si dejaras de gastar en eso, juntarías $133.80 al mes — $802.80 en 6 meses."
+},
+"mano": "bien"
+},
+{
+"q": "Si dejo de gastar en muebles, ¿cuánto ahorro al mes?",
+"lang": "es",
+"clave": {
+"t": "dejo",
+"plazo": null,
+"media": 17453,
+"total": null,
+"con": 15,
+"meses": 15
+},
+"r": {
+"kind": "answer",
+"v": "Si dejaras de gastar en eso, juntarías $174.53 al mes — $2,094.36 en un año."
+},
+"mano": "bien"
+},
+{
+"q": "Si dejo de gastar en el pan, ¿cuánto junto en 1 mes?",
+"lang": "es",
+"clave": {
+"t": "dejo",
+"plazo": 1,
+"media": 9300,
+"total": 9300,
+"con": 15,
+"meses": 15
+},
+"r": {
+"kind": "answer",
+"v": "Si dejaras de gastar en eso, juntarías $93 al mes — $1,116 en un año."
+},
+"mano": "bien"
+},
+{
+"q": "Si no hubiera gastado en luz el mes pasado, ¿cuánto tendría?",
+"lang": "es",
+"clave": {
+"t": "pasado",
+"k": "2026-10",
+"desde": "2026-10-01",
+"minor": 7800,
+"n": 1
+},
+"r": {
+"kind": "answer",
+"v": "Sin ese gasto habrías ahorrado 78.00 USD; en el libro aparecen 0.00 USD ahorrados desde 2026-10-01."
+},
+"mano": "bien"
+},
+{
+"q": "¿Cuánto tendría hoy sin los gastos de taxi, en agosto?",
+"lang": "es",
+"clave": {
+"t": "pasado",
+"k": "2026-08",
+"desde": "2026-08-01",
+"minor": 20100,
+"n": 3
+},
+"r": {
+"kind": "answer",
+"v": "Sin ese gasto, lo guardado sería $2,007: hoy es $0 y ese gasto suma $2,007 en tu libro."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "Si ahorro 50 al mes, ¿cuánto junto en 6 meses?",
+"lang": "es",
+"clave": {
+"t": "cuota",
+"cuota": 5000,
+"cad": "mes",
+"total": 30000
+},
+"r": {
+"kind": "answer",
+"v": "Si apartaras $50 cada mes, en 6 meses tendrías $300 en ahorros: hoy constan $0 guardados, y de aquí a entonces caben 6 aportes de $50 ($300)."
+},
+"mano": "bien"
+},
+{
+"q": "Si gasto 50 menos en el pan al mes, ¿cuánto junto en un año?",
+"lang": "es",
+"clave": {
+"t": "cuota",
+"cuota": 5000,
+"cad": "mes",
+"total": 60000
+},
+"r": {
+"kind": "answer",
+"v": "Sí, puedes con ese gasto. Tu queda de hoy es $901; lo programado del mes te deja en $901; con el gasto que se repite, contado este mes ($50) el mes cierra en $851. Y mes a mes también cabe: tu mes típico deja $1,735 libres (la mediana de tus 15 meses) y el gasto que se repite pide $50. Tu margen de seguridad: podrías gastar hasta $851 más en el mes sin que ningún día quede en negativo."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "Si ahorro 20 a la semana, ¿cuánto junto en un año?",
+"lang": "es",
+"clave": {
+"t": "cuota",
+"cuota": 2000,
+"cad": "sem",
+"total": 104000
+},
+"r": {
+"kind": "answer",
+"v": "Si apartaras $20 cada semana, en 1 año tendrías $1,040 en ahorros: hoy constan $0 guardados, y de aquí a entonces caben 52 aportes de $20 ($1,040)."
+},
+"mano": "bien"
+},
+{
+"q": "If I stop spending on the gym, how much do I save in a year?",
+"lang": "en",
+"clave": {
+"t": "dejo",
+"plazo": 12,
+"media": 76620,
+"total": 919440,
+"con": 15,
+"meses": 15
+},
+"r": {
+"kind": "answer",
+"v": "If you stopped spending on that, you'd keep C$766.20 a month — C$9,194.40 in a year."
+},
+"mano": "bien"
+},
+{
+"q": "If I stop spending on the movies, how much do I save in 2 years?",
+"lang": "en",
+"clave": {
+"t": "dejo",
+"plazo": 24,
+"media": 80773,
+"total": 1938560,
+"con": 15,
+"meses": 15
+},
+"r": {
+"kind": "answer",
+"v": "If you stopped spending on that, you'd keep C$807.73 a month — C$19,385.52 in 2 years."
+},
+"mano": "bien"
+},
+{
+"q": "If I stop spending on gasoline, how much do I save a month?",
+"lang": "en",
+"clave": {
+"t": "dejo",
+"plazo": null,
+"media": 271533,
+"total": null,
+"con": 15,
+"meses": 15
+},
+"r": {
+"kind": "answer",
+"v": "You have no recorded spending as \"gasoline\": stopping it would keep $0 — there's nothing to stop. If you record it under another name, ask me by that one."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "If I hadn't spent on gym in August, how much would I have?",
+"lang": "en",
+"clave": {
+"t": "pasado",
+"k": "2026-08",
+"desde": "2026-08-01",
+"minor": 103800,
+"n": 1
+},
+"r": {
+"kind": "answer",
+"v": "Without that spending you would have saved 1,038.00 NIO; the book shows 0.00 NIO saved since 2026-08-01."
+},
+"mano": "bien"
+},
+{
+"q": "How much would I have saved without movies in November?",
+"lang": "en",
+"clave": {
+"t": "pasado",
+"k": "2026-11",
+"desde": "2026-11-01",
+"minor": 83900,
+"n": 3
+},
+"r": {
+"kind": "answer",
+"v": "In November you set aside C$0. In savings in total you have C$0."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "If I save 50 a month, how much do I have in 2 years?",
+"lang": "en",
+"clave": {
+"t": "cuota",
+"cuota": 5000,
+"cad": "mes",
+"total": 120000
+},
+"r": {
+"kind": "answer",
+"v": "If you set aside C$50 every month, in 2 years you'd have C$1,200 in savings: today shows C$0 saved, and 24 set-asides of C$50 fit between now and then (C$1,200)."
+},
+"mano": "bien"
+},
+{
+"q": "If I spend 50 less a month, how much do I save in a year?",
+"lang": "en",
+"clave": {
+"t": "cuota",
+"cuota": 5000,
+"cad": "mes",
+"total": 60000
+},
+"r": {
+"kind": "answer",
+"v": "To reach C$50 in 12 months, save C$4.17 a month: you already have C$0 and C$50 is missing. That set-aside is 0% of your income floor (C$25,107, the 25th percentile of your 15 months) and 0% of your median (C$26,024)."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "If I save 20 a week, how much do I have in a year?",
+"lang": "en",
+"clave": {
+"t": "cuota",
+"cuota": 2000,
+"cad": "sem",
+"total": 104000
+},
+"r": {
+"kind": "answer",
+"v": "If you set aside C$20 every week, in 1 year you'd have C$1,040 in savings: today shows C$0 saved, and 52 set-asides of C$20 fit between now and then (C$1,040)."
+},
+"mano": "bien"
+},
+{
+"q": "no more gasoline for a year, what then?",
+"lang": "en",
+"clave": {
+"t": "dejo",
+"plazo": 12,
+"media": 271533,
+"total": 3258400,
+"con": 15,
+"meses": 15
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "Si dejo de gastar en luz, ¿cuánto junto en un año?",
+"lang": "es",
+"clave": {
+"t": "dejo",
+"plazo": 12,
+"media": 7020,
+"total": 84240,
+"con": 15,
+"meses": 15
+},
+"r": {
+"kind": "answer",
+"v": "Si dejaras de gastar en eso, juntarías $72.20 al mes — $842.40 en un año."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "Si dejo de gastar en luz, ¿cuánto junto en un año?",
+"lang": "es",
+"clave": {
+"t": "dejo",
+"plazo": 12,
+"media": 7020,
+"total": 84240,
+"con": 15,
+"meses": 15
+},
+"r": {
+"kind": "answer",
+"v": "Si dejaras de gastar en eso, juntarías $70.20 al mes — $482.40 en un año."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "Si dejo de gastar en taxi, ¿cuánto ahorro en 6 meses?",
+"lang": "es",
+"clave": {
+"t": "dejo",
+"plazo": 6,
+"media": 13380,
+"total": 80280,
+"con": 15,
+"meses": 15
+},
+"r": {
+"kind": "answer",
+"v": "Si dejaras de gastar en eso, juntarías $133.80 al mes — $802.80 en 3 meses."
+},
+"mano": "otra pregunta",
+"fabricada": true
+},
+{
+"q": "Si dejo de gastar en taxi, ¿cuánto ahorro en 6 meses?",
+"lang": "es",
+"clave": {
+"t": "dejo",
+"plazo": 6,
+"media": 13380,
+"total": 80280,
+"con": 15,
+"meses": 15
+},
+"r": {
+"kind": "answer",
+"v": "Si dejaras de gastar en eso, juntarías $133.80 al mes — $820.80 en 6 meses."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "Si no hubiera gastado en luz el mes pasado, ¿cuánto tendría?",
+"lang": "es",
+"clave": {
+"t": "pasado",
+"k": "2026-10",
+"desde": "2026-10-01",
+"minor": 7800,
+"n": 1
+},
+"r": {
+"kind": "answer",
+"v": "Sin ese gasto habrías ahorrado 87.00 USD; en el libro aparecen 0.00 USD ahorrados desde 2026-10-01."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "Si no hubiera gastado en luz el mes pasado, ¿cuánto tendría?",
+"lang": "es",
+"clave": {
+"t": "pasado",
+"k": "2026-10",
+"desde": "2026-10-01",
+"minor": 7800,
+"n": 1
+},
+"r": {
+"kind": "answer",
+"v": "Sin ese gasto habrías ahorrado 78.00 USD; en el libro aparecen 0.00 USD ahorrados desde 2026-09-01."
+},
+"mano": "otra pregunta",
+"fabricada": true
+},
+{
+"q": "Si ahorro 50 al mes, ¿cuánto junto en 6 meses?",
+"lang": "es",
+"clave": {
+"t": "cuota",
+"cuota": 5000,
+"cad": "mes",
+"total": 30000
+},
+"r": {
+"kind": "answer",
+"v": "Si apartaras $50 cada mes, en 6 meses tendrías $350 en ahorros: hoy constan $0 guardados, y de aquí a entonces caben 6 aportes de $50 ($300)."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "Si ahorro 50 al mes, ¿cuánto junto en 6 meses?",
+"lang": "es",
+"clave": {
+"t": "cuota",
+"cuota": 5000,
+"cad": "mes",
+"total": 30000
+},
+"r": {
+"kind": "answer",
+"v": "Si apartaras $50 cada semana, en 6 meses tendrías $300 en ahorros: hoy constan $0 guardados, y de aquí a entonces caben 6 aportes de $50 ($300)."
+},
+"mano": "otra pregunta",
+"fabricada": true
+},
+{
+"q": "Si ahorro 20 a la semana, ¿cuánto junto en un año?",
+"lang": "es",
+"clave": {
+"t": "cuota",
+"cuota": 2000,
+"cad": "sem",
+"total": 104000
+},
+"r": {
+"kind": "answer",
+"v": "Si apartaras $20 cada semana, en 1 año tendrías $1,400 en ahorros: hoy constan $0 guardados, y de aquí a entonces caben 52 aportes de $20 ($1,400)."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "If I stop spending on the movies, how much do I save in 2 years?",
+"lang": "en",
+"clave": {
+"t": "dejo",
+"plazo": 24,
+"media": 80773,
+"total": 1938560,
+"con": 15,
+"meses": 15
+},
+"r": {
+"kind": "answer",
+"v": "If you stopped spending on that, you'd keep C$807.73 a month — C$9,692.76 in 2 years."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "If I hadn't spent on gym in August, how much would I have?",
+"lang": "en",
+"clave": {
+"t": "pasado",
+"k": "2026-08",
+"desde": "2026-08-01",
+"minor": 103800,
+"n": 1
+},
+"r": {
+"kind": "answer",
+"v": "Without that spending you would have saved 1,083.00 NIO; the book shows 0.00 NIO saved since 2026-08-01."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "If I save 50 a month, how much do I have in 2 years?",
+"lang": "en",
+"clave": {
+"t": "cuota",
+"cuota": 5000,
+"cad": "mes",
+"total": 120000
+},
+"r": {
+"kind": "answer",
+"v": "If you set aside C$50 every month, in 2 years you'd have C$600 in savings: today shows C$0 saved, and 24 set-asides of C$50 fit between now and then (C$600)."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "If I save 50 a month, how much do I have in 2 years?",
+"lang": "en",
+"clave": {
+"t": "cuota",
+"cuota": 5000,
+"cad": "mes",
+"total": 120000
+},
+"r": {
+"kind": "answer",
+"v": "If you set aside C$60 every month, in 2 years you'd have C$1,200 in savings: today shows C$0 saved, and 24 set-asides of C$50 fit between now and then (C$1,200)."
+},
+"mano": "otra pregunta",
+"fabricada": true
+}
+]
