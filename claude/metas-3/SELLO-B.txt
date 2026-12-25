@@ -1,0 +1,6 @@
+# Sello B · 2026-12-25T16:30:18Z · la tercera mano, la pieza, el material y el pronóstico, antes de correr
+e26b67b8d5c7882170775eb578592a4b3d947f8d31282e68ef2cea90a3e04a26  mano.ts
+98fc52a8b69db0da8f374b77e82f3152ca5d3f2bea8f8edb1a7f835538bca038  pieza.ts
+7686bdc232ed12c58626534c5a36dbc3bbbe04904251f6d5f031d96059a12d23  material.ts
+f34ca1c6d451f7c73b7de6322040971ed65c9a620cd96ad6185d2898a61d69be  corre.ts
+502e722cf870d8ef8f95c57797c6cc1fdc19b0b6162c5bc96e8bb999a215024e  PRONOSTICO.md
