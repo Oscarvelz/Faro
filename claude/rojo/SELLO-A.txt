@@ -1,0 +1,12 @@
+# Sello A · 2026-12-25T14:36:37Z · reglas, examen, piloto y juez, antes de la pieza
+9bfad91fcc07b881b30adc466fd7147c6e204c974dd6c224c05cd75349463833  REGLAS.md
+1491cf2e1f465b05c6d0203ac716489ee828f7bf1dc347573245725db09590e2  veta.json
+d66f5cebeca9d356d69d16fdfa269752e02e3735d8b4e1180ed81c970e1e0415  juez.ts
+b1be386a747b598248d0f9cbcd24eedf30f6fde3ed2afbf8d90d2c68e99245cd  juicio/a-mano.json
+5782245f301b359d3d5bfad8c4f0453969a4204bf2209dd61e3c2fb1cacdf99d  examen/armar.ts
+2af12a18f2b6e2c3c33675f7388554eedc9d58d7af9ffb9af0cdbe5aae0a29d1  examen/examen.jsonl
+ea5f7df9ccdc27036532e49b313803b8f6c323e5f90d83c4ae51e7a94757b2ed  examen/frases.ts
+d25bf8e4f73c9e3ac683e066f12a3c5fcff03e96ae35e0ad0791847716566c15  examen/libros.ts
+0f54a22968adb0431ebef4245ad5118044fb6ada96f796e9a6bb4a39d854c473  examen/piloto-frases.ts
+e16a0694c88d6c938d7f6742eb6b9e5212b8d42912a329686cdf40a5229c7ec6  examen/piloto.jsonl
+907b2681d98c4d30ae59cff48543bd1e3ac6af3eb7e64094ac3d55edbb3911ea  ../ley-uno/examen/libros.ts

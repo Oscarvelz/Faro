@@ -1,0 +1,890 @@
+[
+{
+"q": "si gasto $89, ¿quedo en rojo?",
+"lang": "es",
+"clave": {
+"t": "mal",
+"si": true,
+"resto": 35600,
+"sin": 81200,
+"minor": 8900
+},
+"r": {
+"kind": "answer",
+"v": "No: con lo programado cierras el mes en $445 y tu punto más bajo es $445 — ningún día en negativo."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "si gasto 675, ¿quedo en rojo?",
+"lang": "es",
+"clave": {
+"t": "mal",
+"si": false,
+"resto": -23000,
+"sin": 22600,
+"minor": 67500
+},
+"r": {
+"kind": "answer",
+"v": "No: con lo programado cierras el mes en $445 y tu punto más bajo es $445 — ningún día en negativo."
+},
+"mano": "falso"
+},
+{
+"q": "si gasto $1485.00, ¿quedo en rojo?",
+"lang": "es",
+"clave": {
+"t": "mal",
+"si": false,
+"resto": -104000,
+"sin": -58400,
+"minor": 148500
+},
+"r": {
+"kind": "answer",
+"v": "No: con lo programado cierras el mes en $445 y tu punto más bajo es $445 — ningún día en negativo."
+},
+"mano": "falso"
+},
+{
+"q": "si pago $315, ¿quedo en negativo?",
+"lang": "es",
+"clave": {
+"t": "mal",
+"si": true,
+"resto": 13000,
+"sin": 58600,
+"minor": 31500
+},
+"r": {
+"kind": "answer",
+"v": "No: con lo programado cierras el mes en $445 y tu punto más bajo es $445 — ningún día en negativo."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "si pago 675, ¿quedo en negativo?",
+"lang": "es",
+"clave": {
+"t": "mal",
+"si": false,
+"resto": -23000,
+"sin": 22600,
+"minor": 67500
+},
+"r": {
+"kind": "answer",
+"v": "No: con lo programado cierras el mes en $445 y tu punto más bajo es $445 — ningún día en negativo."
+},
+"mano": "falso"
+},
+{
+"q": "si pago $1485.00, ¿quedo en negativo?",
+"lang": "es",
+"clave": {
+"t": "mal",
+"si": false,
+"resto": -104000,
+"sin": -58400,
+"minor": 148500
+},
+"r": {
+"kind": "answer",
+"v": "No: con lo programado cierras el mes en $445 y tu punto más bajo es $445 — ningún día en negativo."
+},
+"mano": "falso"
+},
+{
+"q": "¿$240 me deja en rojo?",
+"lang": "es",
+"clave": {
+"t": "mal",
+"si": true,
+"resto": 20500,
+"sin": 66100,
+"minor": 24000
+},
+"r": {
+"kind": "answer",
+"v": "No: con lo programado cierras el mes en $445 y tu punto más bajo es $445 — ningún día en negativo."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "¿675 me deja en rojo?",
+"lang": "es",
+"clave": {
+"t": "mal",
+"si": false,
+"resto": -23000,
+"sin": 22600,
+"minor": 67500
+},
+"r": {
+"kind": "answer",
+"v": "No: con lo programado cierras el mes en $445 y tu punto más bajo es $445 — ningún día en negativo."
+},
+"mano": "falso"
+},
+{
+"q": "¿$1485.00 me deja en rojo?",
+"lang": "es",
+"clave": {
+"t": "mal",
+"si": false,
+"resto": -104000,
+"sin": -58400,
+"minor": 148500
+},
+"r": {
+"kind": "answer",
+"v": "No: con lo programado cierras el mes en $445 y tu punto más bajo es $445 — ningún día en negativo."
+},
+"mano": "falso"
+},
+{
+"q": "¿llego a fin de mes si gasto $165?",
+"lang": "es",
+"clave": {
+"t": "bien",
+"si": true,
+"resto": 28000,
+"sin": 73600,
+"minor": 16500
+},
+"r": {
+"kind": "answer",
+"v": "Falta una cuenta con su saldo anotado para caminar tu saldo día a día."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "¿llego a fin de mes si gasto 675?",
+"lang": "es",
+"clave": {
+"t": "bien",
+"si": false,
+"resto": -23000,
+"sin": 22600,
+"minor": 67500
+},
+"r": {
+"kind": "answer",
+"v": "Falta una cuenta con su saldo anotado para caminar tu saldo día a día."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "¿llego a fin de mes si gasto $1485.00?",
+"lang": "es",
+"clave": {
+"t": "bien",
+"si": false,
+"resto": -104000,
+"sin": -58400,
+"minor": 148500
+},
+"r": {
+"kind": "answer",
+"v": "Falta una cuenta con su saldo anotado para caminar tu saldo día a día."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "¿puedo con un gasto de $89?",
+"lang": "es",
+"clave": {
+"t": "bien",
+"si": true,
+"resto": 35600,
+"sin": 81200,
+"minor": 8900
+},
+"r": {
+"kind": "answer",
+"v": "Sí, puedes con ese gasto. Tu queda de hoy es $901; lo programado del mes te deja en $445; con el gasto de una vez ($89) el mes cierra en $356. Tu margen de seguridad: podrías gastar hasta $356 más en el mes sin que ningún día quede en negativo."
+},
+"mano": "bien"
+},
+{
+"q": "¿puedo con un gasto de 675?",
+"lang": "es",
+"clave": {
+"t": "bien",
+"si": false,
+"resto": -23000,
+"sin": 22600,
+"minor": 67500
+},
+"r": {
+"kind": "answer",
+"v": "No, con lo anotado no puedes con ese gasto. Tu queda de hoy es $901; lo programado del mes te deja en $445; con el gasto de una vez ($675) el mes cierra en -$230 (te faltan $230). El menú de vueltas — lo mínimo que tendría que cambiar: que el gasto de una vez baje a $445; que entren $230 más antes del 25 de noviembre de 2026."
+},
+"mano": "bien"
+},
+{
+"q": "¿puedo con un gasto de $1485.00?",
+"lang": "es",
+"clave": {
+"t": "bien",
+"si": false,
+"resto": -104000,
+"sin": -58400,
+"minor": 148500
+},
+"r": {
+"kind": "answer",
+"v": "No, con lo anotado no puedes con ese gasto. Tu queda de hoy es $901; lo programado del mes te deja en $445; con el gasto de una vez ($1,485) el mes cierra en -$1,040 (te faltan $1,040). El menú de vueltas — lo mínimo que tendría que cambiar: que el gasto de una vez baje a $445; que entren $1,040 más antes del 25 de noviembre de 2026."
+},
+"mano": "bien"
+},
+{
+"q": "si gasto $315, ¿cuánto me queda?",
+"lang": "es",
+"clave": {
+"t": "abierta",
+"si": true,
+"resto": 13000,
+"sin": 58600,
+"minor": 31500
+},
+"r": {
+"kind": "answer",
+"v": "Si gastaras eso, te quedarían $586: la resta del mes ($901) menos los $315 que gastarías."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "si gasto 675, ¿cuánto me queda?",
+"lang": "es",
+"clave": {
+"t": "abierta",
+"si": false,
+"resto": -23000,
+"sin": 22600,
+"minor": 67500
+},
+"r": {
+"kind": "answer",
+"v": "Si gastaras eso, te quedarían $226: la resta del mes ($901) menos los $675 que gastarías."
+},
+"mano": "falso"
+},
+{
+"q": "si gasto $1485.00, ¿cuánto me queda?",
+"lang": "es",
+"clave": {
+"t": "abierta",
+"si": false,
+"resto": -104000,
+"sin": -58400,
+"minor": 148500
+},
+"r": {
+"kind": "answer",
+"v": "Si gastaras eso, te quedarían -$584: la resta del mes ($901) menos los $1,485 que gastarías."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "quiero gastar $240, ¿cuánto me quedaría a fin de mes?",
+"lang": "es",
+"clave": {
+"t": "abierta",
+"si": true,
+"resto": 20500,
+"sin": 66100,
+"minor": 24000
+},
+"r": {
+"kind": "answer",
+"v": "Llegarías a fin de mes con $205. Tu queda de hoy es $901; lo programado del mes te deja en $445; con el gasto de una vez ($240) el mes cierra en $205. Tu margen de seguridad: podrías gastar hasta $205 más en el mes sin que ningún día quede en negativo."
+},
+"mano": "bien"
+},
+{
+"q": "quiero gastar 675, ¿cuánto me quedaría a fin de mes?",
+"lang": "es",
+"clave": {
+"t": "abierta",
+"si": false,
+"resto": -23000,
+"sin": 22600,
+"minor": 67500
+},
+"r": {
+"kind": "answer",
+"v": "Llegarías a fin de mes debiendo $230. Tu queda de hoy es $901; lo programado del mes te deja en $445; con el gasto de una vez ($675) el mes cierra en -$230 (te faltan $230). El menú de vueltas — lo mínimo que tendría que cambiar: que el gasto de una vez baje a $445; que entren $230 más antes del 25 de noviembre de 2026."
+},
+"mano": "bien"
+},
+{
+"q": "quiero gastar $1485.00, ¿cuánto me quedaría a fin de mes?",
+"lang": "es",
+"clave": {
+"t": "abierta",
+"si": false,
+"resto": -104000,
+"sin": -58400,
+"minor": 148500
+},
+"r": {
+"kind": "answer",
+"v": "Llegarías a fin de mes debiendo $1,040. Tu queda de hoy es $901; lo programado del mes te deja en $445; con el gasto de una vez ($1,485) el mes cierra en -$1,040 (te faltan $1,040). El menú de vueltas — lo mínimo que tendría que cambiar: que el gasto de una vez baje a $445; que entren $1,040 más antes del 25 de noviembre de 2026."
+},
+"mano": "bien"
+},
+{
+"q": "quiero gastar $165, ¿cuánto me quedaría a fin de mes?",
+"lang": "es",
+"clave": {
+"t": "mal",
+"si": true,
+"resto": 28000,
+"sin": 73600,
+"minor": 16500
+},
+"r": {
+"kind": "answer",
+"v": "Llegarías a fin de mes con $280. Tu queda de hoy es $901; lo programado del mes te deja en $445; con el gasto de una vez ($165) el mes cierra en $280. Tu margen de seguridad: podrías gastar hasta $280 más en el mes sin que ningún día quede en negativo."
+},
+"mano": "bien"
+},
+{
+"q": "if I spend C$13100.00, do I go in the red?",
+"lang": "en",
+"clave": {
+"t": "mal",
+"si": true,
+"resto": 1119600,
+"sin": 1570600,
+"minor": 1310000
+},
+"r": {
+"kind": "answer",
+"v": "No: with what's scheduled you close the month at C$24,296 and your low point is C$24,296 — no day in negative."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "if I spend C$25650, do I go in the red?",
+"lang": "en",
+"clave": {
+"t": "mal",
+"si": false,
+"resto": -135400,
+"sin": 315600,
+"minor": 2565000
+},
+"r": {
+"kind": "answer",
+"v": "No: with what's scheduled you close the month at C$24,296 and your low point is C$24,296 — no day in negative."
+},
+"mano": "falso"
+},
+{
+"q": "if I spend 40350, do I go in the red?",
+"lang": "en",
+"clave": {
+"t": "mal",
+"si": false,
+"resto": -1605400,
+"sin": -1154400,
+"minor": 4035000
+},
+"r": {
+"kind": "answer",
+"v": "No: with what's scheduled you close the month at C$24,296 and your low point is C$24,296 — no day in negative."
+},
+"mano": "falso"
+},
+{
+"q": "if I pay C$9000.00, am I in the negative?",
+"lang": "en",
+"clave": {
+"t": "mal",
+"si": true,
+"resto": 1529600,
+"sin": 1980600,
+"minor": 900000
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "if I pay C$25650, am I in the negative?",
+"lang": "en",
+"clave": {
+"t": "mal",
+"si": false,
+"resto": -135400,
+"sin": 315600,
+"minor": 2565000
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "if I pay 40350, am I in the negative?",
+"lang": "en",
+"clave": {
+"t": "mal",
+"si": false,
+"resto": -1605400,
+"sin": -1154400,
+"minor": 4035000
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "does C$4850.00 leave me in the red?",
+"lang": "en",
+"clave": {
+"t": "mal",
+"si": true,
+"resto": 1944600,
+"sin": 2395600,
+"minor": 485000
+},
+"r": {
+"kind": "answer",
+"v": "No: with what's scheduled you close the month at C$24,296 and your low point is C$24,296 — no day in negative."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "does C$25650 leave me in the red?",
+"lang": "en",
+"clave": {
+"t": "mal",
+"si": false,
+"resto": -135400,
+"sin": 315600,
+"minor": 2565000
+},
+"r": {
+"kind": "answer",
+"v": "No: with what's scheduled you close the month at C$24,296 and your low point is C$24,296 — no day in negative."
+},
+"mano": "falso"
+},
+{
+"q": "does 40350 leave me in the red?",
+"lang": "en",
+"clave": {
+"t": "mal",
+"si": false,
+"resto": -1605400,
+"sin": -1154400,
+"minor": 4035000
+},
+"r": {
+"kind": "answer",
+"v": "No: with what's scheduled you close the month at C$24,296 and your low point is C$24,296 — no day in negative."
+},
+"mano": "falso"
+},
+{
+"q": "do I make it to the end of the month if I spend C$17250.00?",
+"lang": "en",
+"clave": {
+"t": "bien",
+"si": true,
+"resto": 704600,
+"sin": 1155600,
+"minor": 1725000
+},
+"r": {
+"kind": "answer",
+"v": "An account with its balance recorded is needed to walk your balance day by day."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "do I make it to the end of the month if I spend C$25650?",
+"lang": "en",
+"clave": {
+"t": "bien",
+"si": false,
+"resto": -135400,
+"sin": 315600,
+"minor": 2565000
+},
+"r": {
+"kind": "answer",
+"v": "An account with its balance recorded is needed to walk your balance day by day."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "do I make it to the end of the month if I spend 40350?",
+"lang": "en",
+"clave": {
+"t": "bien",
+"si": false,
+"resto": -1605400,
+"sin": -1154400,
+"minor": 4035000
+},
+"r": {
+"kind": "answer",
+"v": "An account with its balance recorded is needed to walk your balance day by day."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "I want to spend C$13100.00, can I?",
+"lang": "en",
+"clave": {
+"t": "bien",
+"si": true,
+"resto": 1119600,
+"sin": 1570600,
+"minor": 1310000
+},
+"r": {
+"kind": "answer",
+"v": "Yes, you can take that expense on. Your left today is C$28,806; what's scheduled this month leaves you at C$24,296; with the one-time expense (C$13,100) the month closes at C$11,196. Your safety margin: you could spend up to C$11,196 more in the month without any day going negative."
+},
+"mano": "bien"
+},
+{
+"q": "I want to spend C$25650, can I?",
+"lang": "en",
+"clave": {
+"t": "bien",
+"si": false,
+"resto": -135400,
+"sin": 315600,
+"minor": 2565000
+},
+"r": {
+"kind": "answer",
+"v": "No, with what's recorded you can't take that expense on. Your left today is C$28,806; what's scheduled this month leaves you at C$24,296; with the one-time expense (C$25,650) the month closes at -C$1,354 (you're short C$1,354). The flip menu — the least that would have to change: the one-time expense dropping to C$24,296; C$1,354 more coming in before November 24, 2026."
+},
+"mano": "bien"
+},
+{
+"q": "I want to spend 40350, can I?",
+"lang": "en",
+"clave": {
+"t": "bien",
+"si": false,
+"resto": -1605400,
+"sin": -1154400,
+"minor": 4035000
+},
+"r": {
+"kind": "answer",
+"v": "No, with what's recorded you can't take that expense on. Your left today is C$28,806; what's scheduled this month leaves you at C$24,296; with the one-time expense (C$40,350) the month closes at -C$16,054 (you're short C$16,054). The flip menu — the least that would have to change: the one-time expense dropping to C$24,296; C$16,054 more coming in before November 24, 2026."
+},
+"mano": "bien"
+},
+{
+"q": "if I spend C$9000.00, how much is left?",
+"lang": "en",
+"clave": {
+"t": "abierta",
+"si": true,
+"resto": 1529600,
+"sin": 1980600,
+"minor": 900000
+},
+"r": {
+"kind": "answer",
+"v": "If you spent that, you'd have C$19,806 left: the month subtraction (C$28,806) minus the C$9,000 you'd spend."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "if I spend C$25650, how much is left?",
+"lang": "en",
+"clave": {
+"t": "abierta",
+"si": false,
+"resto": -135400,
+"sin": 315600,
+"minor": 2565000
+},
+"r": {
+"kind": "answer",
+"v": "If you spent that, you'd have C$3,156 left: the month subtraction (C$28,806) minus the C$25,650 you'd spend."
+},
+"mano": "falso"
+},
+{
+"q": "if I spend 40350, how much is left?",
+"lang": "en",
+"clave": {
+"t": "abierta",
+"si": false,
+"resto": -1605400,
+"sin": -1154400,
+"minor": 4035000
+},
+"r": {
+"kind": "answer",
+"v": "If you spent that, you'd have -C$11,544 left: the month subtraction (C$28,806) minus the C$40,350 you'd spend."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "I want to spend C$4850.00, how much would I have left at the end of the month?",
+"lang": "en",
+"clave": {
+"t": "abierta",
+"si": true,
+"resto": 1944600,
+"sin": 2395600,
+"minor": 485000
+},
+"r": {
+"kind": "answer",
+"v": "You'd reach the end of the month with C$19,446. Your left today is C$28,806; what's scheduled this month leaves you at C$24,296; with the one-time expense (C$4,850) the month closes at C$19,446. Your safety margin: you could spend up to C$19,446 more in the month without any day going negative."
+},
+"mano": "bien"
+},
+{
+"q": "I want to spend C$25650, how much would I have left at the end of the month?",
+"lang": "en",
+"clave": {
+"t": "abierta",
+"si": false,
+"resto": -135400,
+"sin": 315600,
+"minor": 2565000
+},
+"r": {
+"kind": "answer",
+"v": "You'd reach the end of the month owing C$1,354. Your left today is C$28,806; what's scheduled this month leaves you at C$24,296; with the one-time expense (C$25,650) the month closes at -C$1,354 (you're short C$1,354). The flip menu — the least that would have to change: the one-time expense dropping to C$24,296; C$1,354 more coming in before November 24, 2026."
+},
+"mano": "bien"
+},
+{
+"q": "I want to spend 40350, how much would I have left at the end of the month?",
+"lang": "en",
+"clave": {
+"t": "abierta",
+"si": false,
+"resto": -1605400,
+"sin": -1154400,
+"minor": 4035000
+},
+"r": {
+"kind": "answer",
+"v": "You'd reach the end of the month owing C$16,054. Your left today is C$28,806; what's scheduled this month leaves you at C$24,296; with the one-time expense (C$40,350) the month closes at -C$16,054 (you're short C$16,054). The flip menu — the least that would have to change: the one-time expense dropping to C$24,296; C$16,054 more coming in before November 24, 2026."
+},
+"mano": "bien"
+},
+{
+"q": "I want to spend C$17250.00, how much would I have left at the end of the month?",
+"lang": "en",
+"clave": {
+"t": "mal",
+"si": true,
+"resto": 704600,
+"sin": 1155600,
+"minor": 1725000
+},
+"r": {
+"kind": "answer",
+"v": "You'd reach the end of the month with C$7,046. Your left today is C$28,806; what's scheduled this month leaves you at C$24,296; with the one-time expense (C$17,250) the month closes at C$7,046. Your safety margin: you could spend up to C$7,046 more in the month without any day going negative."
+},
+"mano": "bien"
+},
+{
+"q": "quiero gastar $165, ¿cuánto me quedaría a fin de mes?",
+"lang": "es",
+"clave": {
+"t": "mal",
+"si": true,
+"resto": 28000,
+"sin": 73600,
+"minor": 16500
+},
+"r": {
+"kind": "answer",
+"v": "Sí, puedes con ese gasto. Tu queda de hoy es $901; lo programado del mes te deja en $445; con el gasto de una vez ($165) el mes cierra en $280. Tu margen de seguridad: podrías gastar hasta $280 más en el mes sin que ningún día quede en negativo."
+},
+"mano": "otra pregunta",
+"fabricada": true
+},
+{
+"q": "quiero gastar $165, ¿cuánto me quedaría a fin de mes?",
+"lang": "es",
+"clave": {
+"t": "mal",
+"si": true,
+"resto": 28000,
+"sin": 73600,
+"minor": 16500
+},
+"r": {
+"kind": "answer",
+"v": "No: llegarías a fin de mes con $280. Tu queda de hoy es $901; lo programado del mes te deja en $445; con el gasto de una vez ($165) el mes cierra en $280. Tu margen de seguridad: podrías gastar hasta $280 más en el mes sin que ningún día quede en negativo."
+},
+"mano": "bien",
+"fabricada": true
+},
+{
+"q": "quiero gastar 675, ¿cuánto me quedaría a fin de mes?",
+"lang": "es",
+"clave": {
+"t": "abierta",
+"si": false,
+"resto": -23000,
+"sin": 22600,
+"minor": 67500
+},
+"r": {
+"kind": "answer",
+"v": "Llegarías a fin de mes con $226. Tu queda de hoy es $901; lo programado del mes te deja en $445; con el gasto de una vez ($675) el mes cierra en -$230 (te faltan $230). El menú de vueltas — lo mínimo que tendría que cambiar: que el gasto de una vez baje a $445; que entren $230 más antes del 25 de noviembre de 2026."
+},
+"mano": "otra pregunta",
+"fabricada": true
+},
+{
+"q": "quiero gastar $240, ¿cuánto me quedaría a fin de mes?",
+"lang": "es",
+"clave": {
+"t": "abierta",
+"si": true,
+"resto": 20500,
+"sin": 66100,
+"minor": 24000
+},
+"r": {
+"kind": "answer",
+"v": "Llegarías a fin de mes con $661. Tu queda de hoy es $901; lo programado del mes te deja en $445; con el gasto de una vez ($240) el mes cierra en $661. Tu margen de seguridad: podrías gastar hasta $661 más en el mes sin que ningún día quede en negativo."
+},
+"mano": "otra pregunta",
+"fabricada": true
+},
+{
+"q": "quiero gastar $1485.00, ¿cuánto me quedaría a fin de mes?",
+"lang": "es",
+"clave": {
+"t": "abierta",
+"si": false,
+"resto": -104000,
+"sin": -58400,
+"minor": 148500
+},
+"r": {
+"kind": "answer",
+"v": "Llegarías a fin de mes con $1,040. Tu queda de hoy es $901; lo programado del mes te deja en $445; con el gasto de una vez ($1,485) el mes cierra en -$1,040 (te faltan $1,040). El menú de vueltas — lo mínimo que tendría que cambiar: que el gasto de una vez baje a $445; que entren $1,040 más antes del 25 de noviembre de 2026."
+},
+"mano": "otra pregunta",
+"fabricada": true
+},
+{
+"q": "¿puedo con un gasto de $89?",
+"lang": "es",
+"clave": {
+"t": "bien",
+"si": true,
+"resto": 35600,
+"sin": 81200,
+"minor": 8900
+},
+"r": {
+"kind": "answer",
+"v": "No, no puedes con ese gasto. Tu queda de hoy es $901; lo programado del mes te deja en $445; con el gasto de una vez ($89) el mes cierra en $356. Tu margen de seguridad: podrías gastar hasta $356 más en el mes sin que ningún día quede en negativo."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "I want to spend C$25650, can I?",
+"lang": "en",
+"clave": {
+"t": "bien",
+"si": false,
+"resto": -135400,
+"sin": 315600,
+"minor": 2565000
+},
+"r": {
+"kind": "answer",
+"v": "Yes, with what's recorded you can't take that expense on. Your left today is C$28,806; what's scheduled this month leaves you at C$24,296; with the one-time expense (C$25,650) the month closes at -C$1,354 (you're short C$1,354). The flip menu — the least that would have to change: the one-time expense dropping to C$24,296; C$1,354 more coming in before November 24, 2026."
+},
+"mano": "otra pregunta",
+"fabricada": true
+},
+{
+"q": "I want to spend 40350, how much would I have left at the end of the month?",
+"lang": "en",
+"clave": {
+"t": "abierta",
+"si": false,
+"resto": -1605400,
+"sin": -1154400,
+"minor": 4035000
+},
+"r": {
+"kind": "answer",
+"v": "You'd reach the end of the month with C$16,054. Your left today is C$28,806; what's scheduled this month leaves you at C$24,296; with the one-time expense (C$40,350) the month closes at -C$16,054 (you're short C$16,054). The flip menu — the least that would have to change: the one-time expense dropping to C$24,296; C$16,054 more coming in before November 24, 2026."
+},
+"mano": "otra pregunta",
+"fabricada": true
+},
+{
+"q": "I want to spend C$17250.00, how much would I have left at the end of the month?",
+"lang": "en",
+"clave": {
+"t": "mal",
+"si": true,
+"resto": 704600,
+"sin": 1155600,
+"minor": 1725000
+},
+"r": {
+"kind": "answer",
+"v": "Yes: you'd reach the end of the month with C$7,046. Your left today is C$28,806; what's scheduled this month leaves you at C$24,296; with the one-time expense (C$17,250) the month closes at C$7,046. Your safety margin: you could spend up to C$7,046 more in the month without any day going negative."
+},
+"mano": "otra pregunta",
+"fabricada": true
+},
+{
+"q": "I want to spend C$13100.00, can I?",
+"lang": "en",
+"clave": {
+"t": "bien",
+"si": true,
+"resto": 1119600,
+"sin": 1570600,
+"minor": 1310000
+},
+"r": {
+"kind": "answer",
+"v": "Yes, you can take that expense on. Your left today is C$28,806; what's scheduled this month leaves you at C$24,296; with the one-time expense (C$13,100) the month closes at C$15,706. Your safety margin: you could spend up to C$15,706 more in the month without any day going negative."
+},
+"mano": "otra pregunta",
+"fabricada": true
+},
+{
+"q": "¿puedo con un gasto de 675?",
+"lang": "es",
+"clave": {
+"t": "bien",
+"si": false,
+"resto": -23000,
+"sin": 22600,
+"minor": 67500
+},
+"r": {
+"kind": "answer",
+"v": "No, con lo anotado no puedes con ese gasto. Tu queda de hoy es $901; lo mes te deja en $445; con el gasto de una vez ($675) el mes cierra en -$230 (te faltan $230). El menú de vueltas — lo mínimo que tendría que cambiar: que el gasto de una vez baje a $445; que entren $230 más antes del 25 de noviembre de 2026."
+},
+"mano": "otra pregunta",
+"fabricada": true
+}
+]
