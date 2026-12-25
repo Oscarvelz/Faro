@@ -19,7 +19,7 @@ Motor de main **1.3.1060**, sin ninguna pieza mía delante. Ocho libros sintéti
 
 **Las preguntas las elegí yo sabiendo que fallaban.** Las cuentas dicen que el defecto se repite en todos los libros, no con qué frecuencia le pasa a una persona.
 
-**La limpieza que parte los decimales no es del motor:** es mía, está en `../taller/comun.ts`, y convierte «$300.00» en «$300 00». `ley-uno` y `rojo` la esquivan. Las piezas anteriores que usan esa limpieza no se han revisado por eso todavía.
+**La limpieza que parte los decimales no es del motor:** es mía, está en `../taller/comun.ts`, y convierte «$300.00» en «$300 00». `ley-uno` y `rojo` la esquivan. Revisé las piezas entregadas con `../repaso-jueces/decimales.ts`: ninguna pierde los centavos. Donde la cifra cambia es porque suma dos, y suma bien.
 
 ```
 REPITE=1 $R especimenes.ts   # repite y compara con salida.txt
