@@ -1,0 +1,7 @@
+# Sello B · 2026-12-25T19:29:02Z · pieza, material, corredor y pronóstico, antes de correr el examen nuevo
+e9901740a97e34b05be260d63d520b06b4cba33466e644f9be5eecee93ea86b2  pieza.ts
+10ff9fa8c77bf15c357c4bebb3f0ef129060f1b95dd42e58d1de2c95ee35df2b  material.ts
+9d3343c0fbfc050fa8c0f3cc9fd3cf38dc214bb47ed168ad69a04b843ac9acb9  corre.ts
+4848f4bf00a52b886198c0b393b31999ade0b6960060531a96730faaf80c96f2  monto-2.test.ts
+8c27ab8bc43f8f09a887a0c7801f9b131298eac7a53f5a38a43cbf20b7c59371  PRONOSTICO.md
+8202b837914ecb20fb7082966b4bddb52a7133ed098b24a1d18135cc16776d5f  corrida/primera-1.3.1074.jsonl
