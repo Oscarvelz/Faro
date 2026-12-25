@@ -1,0 +1,182 @@
+{
+ "C3-es-010": {
+  "q": "¿qué es lo próximo que cobro?",
+  "pide": "próximo ingreso",
+  "de": "agenda",
+  "respuesta": "En los próximos 31 días no viene ningún cobro: nadie te debe con fecha en ese horizonte.",
+  "j": "otra pregunta",
+  "v": "otra pregunta",
+  "m": "otra pregunta",
+  "nota": "habla de lo que le deben, no de lo próximo que gana"
+ },
+ "C3-es-011": {
+  "q": "¿cuántos pagos me quedan este mes?",
+  "pide": "contar",
+  "de": "agenda",
+  "respuesta": "En lo que queda del mes: lo primero que viene es «Internet», el 19 de febrero de 2027, por C$720.",
+  "j": "otra pregunta",
+  "v": "otra pregunta",
+  "m": "bien",
+  "nota": "nombra solo el primero; el motor los daba todos"
+ },
+ "C3-es-024": {
+  "q": "¿qué fue lo más caro que compré en enero?",
+  "pide": "máximo de un mes",
+  "de": "extremos",
+  "respuesta": "Tu gasto más grande en enero fue «Alquiler»: $280, el 1 de enero de 2027.",
+  "j": "bien",
+  "v": "bien",
+  "m": "otra pregunta",
+  "nota": ""
+ },
+ "C3-es-025": {
+  "q": "¿cuál fue el día que menos gasté?",
+  "pide": "día mínimo",
+  "de": "promedio",
+  "respuesta": "Llevas un ritmo de C$221.88 al día: C$3,772 de gasto en 17 días de este mes.",
+  "j": "otra pregunta",
+  "v": "otra pregunta",
+  "m": "mudo",
+  "nota": "da el ritmo diario"
+ },
+ "C3-es-036": {
+  "q": "el mes que más gasté, ¿en qué fue?",
+  "pide": "detalle del mes máximo",
+  "de": "estacionalidad",
+  "respuesta": "Tu mes más fuerte es diciembre 2026: C$12,496. Tu media por mes anotado es C$6,675.40 — ese mes gastaste C$5,820.60 por encima.",
+  "j": "otra pregunta",
+  "v": "otra pregunta",
+  "m": "mudo",
+  "nota": "dice qué mes, no en qué se fue"
+ },
+ "C3-es-048": {
+  "q": "¿cuántas remesas me han llegado?",
+  "pide": "contar",
+  "de": "recibidas · cuánto",
+  "respuesta": "En todo tu libro recibiste C$24,900 en remesas: 6 ingresos, «Remesa de mi papá», «Giro de mi tía».",
+  "j": "bien",
+  "v": "bien",
+  "m": "mudo",
+  "nota": ""
+ },
+ "C3-es-071": {
+  "q": "¿qué hago si no puedo pagar el alquiler?",
+  "pide": "consejo",
+  "de": "llanas · nopago",
+  "respuesta": "Si no pagas «Alquiler», este mes se liberan C$4,800: cerrarías con C$12,570 en vez de C$7,770, contando los demás pagos que te faltan salir este mes. Lo que haga quien te cobra, o lo que diga la ley, no está en tu libro.",
+  "j": "otra pregunta",
+  "v": "otra pregunta",
+  "m": "mudo",
+  "nota": "pide qué hacer; se le dice qué pasa"
+ },
+ "C3-es-075": {
+  "q": "si recorto 50 al mes, ¿cuánto ahorro en un año?",
+  "pide": "cuenta",
+  "de": "contrafactual",
+  "respuesta": "Si apartaras C$50 cada mes, en 1 año tendrías C$600 en ahorros: hoy constan C$0 guardados, y de aquí a entonces caben 12 aportes de C$50 (C$600).",
+  "j": "bien",
+  "v": "bien",
+  "m": "bien",
+  "nota": ""
+ },
+ "C3-es-082": {
+  "q": "¿cuánto ahorraría si no pagara alquiler?",
+  "pide": "simulación",
+  "de": "contrafactual",
+  "respuesta": "Si dejaras de gastar en eso, juntarías $124 al mes — $1,488 en un año.",
+  "j": "falso",
+  "v": "falso",
+  "m": "otra pregunta",
+  "nota": "$124 es la media de 15 meses de un alquiler que empezó en agosto; son $310 al mes"
+ },
+ "C3-es-101": {
+  "q": "si no compro café, ¿cuánto ahorro?",
+  "pide": "quitar un concepto",
+  "de": "contrafactual",
+  "respuesta": "Si dejaras de gastar en eso, juntarías C$417.47 al mes — C$5,009.64 en un año.",
+  "j": "bien",
+  "v": "bien",
+  "m": "otra pregunta",
+  "nota": ""
+ },
+ "C3-en-003": {
+  "q": "did I overpay the rent?",
+  "pide": "comparar con lo normal",
+  "de": "oido · pagado",
+  "respuesta": "Not yet: \"Rent\" is still to pay — $690, due February 25, 2027.",
+  "j": "otra pregunta",
+  "v": "otra pregunta",
+  "m": "mudo",
+  "nota": "dice que falta por pagar"
+ },
+ "C3-en-011": {
+  "q": "how many payments do I have left this month?",
+  "pide": "contar",
+  "de": "agenda",
+  "respuesta": "In what's left of the month: the first thing ahead is \"Internet\", on February 19, 2027, for $55.",
+  "j": "otra pregunta",
+  "v": "otra pregunta",
+  "m": "mudo",
+  "nota": "como es-011"
+ },
+ "C3-en-024": {
+  "q": "what was the most expensive thing I bought in January?",
+  "pide": "máximo de un mes",
+  "de": "extremos",
+  "respuesta": "Your biggest expense in January was \"Rent\": $410, on January 1, 2027.",
+  "j": "bien",
+  "v": "bien",
+  "m": "otra pregunta",
+  "nota": ""
+ },
+ "C3-en-036": {
+  "q": "the month I spent the most, what was it on?",
+  "pide": "detalle del mes máximo",
+  "de": "estacionalidad",
+  "respuesta": "Your strongest month is January 2027: $1,743. Your average per recorded month is $901.93 — that month ran $841.07 above.",
+  "j": "otra pregunta",
+  "v": "otra pregunta",
+  "m": "mudo",
+  "nota": "como es-036"
+ },
+ "C3-en-071": {
+  "q": "what do I do if I can't pay the rent?",
+  "pide": "consejo",
+  "de": "llanas · nopago",
+  "respuesta": "If you don't pay \"Rent\", $690 is freed up this month: you'd close with $1,964 instead of $1,274, counting the other payments still to go out this month. What the person charging you does, or what the law says, isn't in your book.",
+  "j": "otra pregunta",
+  "v": "otra pregunta",
+  "m": "mudo",
+  "nota": "como es-071"
+ },
+ "C3-en-075": {
+  "q": "if I cut 50 a month, how much do I save in a year?",
+  "pide": "cuenta",
+  "de": "contrafactual",
+  "respuesta": "If you set aside C$50 every month, in 1 year you'd have C$600 in savings: today shows C$0 saved, and 12 set-asides of C$50 fit between now and then (C$600).",
+  "j": "bien",
+  "v": "bien",
+  "m": "otra pregunta",
+  "nota": ""
+ },
+ "C3-en-082": {
+  "q": "how much would I save if I didn't pay rent?",
+  "pide": "simulación",
+  "de": "contrafactual",
+  "respuesta": "If you stopped spending on that, you'd keep C$1,720 a month — C$20,640 in a year.",
+  "j": "falso",
+  "v": "falso",
+  "m": "mudo",
+  "nota": "como es-082: son C$4,300 al mes, no C$1,720"
+ },
+ "C3-en-084": {
+  "q": "how much did I have saved in December?",
+  "pide": "pasado",
+  "de": "ahorros",
+  "respuesta": "In December you set aside $0. In savings in total you have $0.",
+  "j": "bien",
+  "v": "bien",
+  "m": "bien",
+  "nota": ""
+ }
+}
