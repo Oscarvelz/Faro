@@ -1,0 +1,667 @@
+[
+{
+"q": "¿qué vence esta semana?",
+"lang": "es",
+"clave": {
+"t": "vence",
+"L": [
+{
+"k": "internet",
+"f": "2027-02-20",
+"minor": 3200
+}
+],
+"fuera": [
+26000,
+1400
+],
+"a": "2027-02-17",
+"b": "2027-02-21"
+},
+"r": {
+"kind": "answer",
+"v": "En esta semana: lo primero que viene es «Internet», el 20 de febrero de 2027, por $32."
+},
+"mano": "bien"
+},
+{
+"q": "¿qué vence la semana que viene?",
+"lang": "es",
+"clave": {
+"t": "vence",
+"L": [
+{
+"k": "alquiler",
+"f": "2027-02-23",
+"minor": 26000
+}
+],
+"fuera": [
+3200,
+1400
+],
+"a": "2027-02-22",
+"b": "2027-02-28"
+},
+"r": {
+"kind": "answer",
+"v": "En la semana que viene: lo primero que viene es «Internet», el 20 de febrero de 2027, por $32."
+},
+"mano": "falso"
+},
+{
+"q": "¿cuánto tengo que pagar la semana que viene?",
+"lang": "es",
+"clave": {
+"t": "vence",
+"L": [
+{
+"k": "alquiler",
+"f": "2027-02-23",
+"minor": 26000
+}
+],
+"fuera": [
+3200,
+1400
+],
+"a": "2027-02-22",
+"b": "2027-02-28"
+},
+"r": {
+"kind": "answer",
+"v": "Antes de fin de mes te tocan 3 pagos por $292 en total."
+},
+"mano": "falso"
+},
+{
+"q": "¿cuánto tengo que pagar este mes?",
+"lang": "es",
+"clave": {
+"t": "vence",
+"L": [
+{
+"k": "internet",
+"f": "2027-02-20",
+"minor": 3200
+},
+{
+"k": "alquiler",
+"f": "2027-02-23",
+"minor": 26000
+}
+],
+"fuera": [
+1400
+],
+"a": "2027-02-17",
+"b": "2027-02-28"
+},
+"r": {
+"kind": "answer",
+"v": "Antes de fin de mes te tocan 3 pagos por $292 en total."
+},
+"mano": "bien"
+},
+{
+"q": "¿cuánto gano al mes en promedio?",
+"lang": "es",
+"clave": {
+"t": "medio",
+"minor": 123433,
+"gasto": 46453
+},
+"r": {
+"kind": "answer",
+"v": "Gastas en promedio $464.53 al mes, medido sobre 15 meses anotados, con este mes a medias — no es el mes en curso disfrazado: es tu media real. El libro nace a medias: su primer mes también va parcial."
+},
+"mano": "falso"
+},
+{
+"q": "¿cuánto gano por hora en promedio?",
+"lang": "es",
+"clave": {
+"t": "medio",
+"minor": 123433,
+"gasto": 46453
+},
+"r": {
+"kind": "answer",
+"v": "Ganas unos $41.14 por día y $5.14 por hora, medido de tu ingreso promedio ($1,234.33 al mes)."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "¿en qué mes gané más?",
+"lang": "es",
+"clave": {
+"t": "mes",
+"mes": "2026-07",
+"minor": 151600
+},
+"r": {
+"kind": "answer",
+"v": "El mes en que mejor te fue fue julio 2026: entraron $1,239 más de lo que salió (la diferencia entre lo que entró y lo que gastaste)."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "¿cuál fue mi peor mes?",
+"lang": "es",
+"clave": {
+"t": "mes",
+"mes": "2026-01",
+"minor": 89700
+},
+"r": {
+"kind": "answer",
+"v": "El mes en que peor te fue fue diciembre 2026: entraron $138 más de lo que salió (la diferencia entre lo que entró y lo que gastaste)."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "¿cada cuánto entra las clases?",
+"lang": "es",
+"clave": {
+"t": "cada",
+"med": 7,
+"min": 7,
+"max": 24,
+"ult": "2027-02-12"
+},
+"r": {
+"kind": "answer",
+"v": "Solo hay 0 anotado con ese nombre: con menos de dos fechas no hay cadencia que medir, y no la invento."
+},
+"mano": "falso"
+},
+{
+"q": "¿cada cuánto me pagan?",
+"lang": "es",
+"clave": {
+"t": "cada",
+"med": 7,
+"min": 6,
+"max": 18,
+"ult": "2027-02-16"
+},
+"r": {
+"kind": "answer",
+"v": "Tu ingreso «Propinas» no trae un ritmo fijo: entre pago y pago han pasado de 6 a 18 días (la mediana es 7). El último entró el 16 de febrero de 2027; si la mediana mandara, el siguiente caería cerca del 23 de febrero de 2027 — pero con huecos así de desiguales, tómalo como una sombra, no como una fecha."
+},
+"mano": "bien"
+},
+{
+"q": "si me entran $75 más, ¿cuánto tendría?",
+"lang": "es",
+"clave": {
+"t": "entra",
+"minor": 34300,
+"sin": 63500
+},
+"r": {
+"kind": "answer",
+"v": "Si eso pasara, te quedarían $635: la resta del mes ($560) más los $75 que entrarían."
+},
+"mano": "falso"
+},
+{
+"q": "¿cuál es mi mayor gasto entre marzo y junio?",
+"lang": "es",
+"clave": {
+"t": "mayor",
+"k": "ropa",
+"minor": 7100,
+"w": "entre marzo y junio"
+},
+"r": {
+"kind": "answer",
+"v": "Tu gasto más grande en marzo fue «Ropa»: $34, el 8 de marzo de 2026."
+},
+"mano": "falso"
+},
+{
+"q": "¿cuál es mi mayor gasto de mayo a julio?",
+"lang": "es",
+"clave": {
+"t": "mayor",
+"k": "ropa",
+"minor": 7100,
+"w": "de mayo a julio"
+},
+"r": {
+"kind": "answer",
+"v": "Tu gasto más grande en mayo fue «Ropa»: $71, el 8 de mayo de 2026."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "mi mayor gasto",
+"lang": "es",
+"clave": {
+"t": "mayor",
+"k": "alquiler",
+"minor": 26000,
+"w": "desde agosto"
+},
+"r": {
+"kind": "answer",
+"v": "Tu gasto más grande en todo tu historial fue «Alquiler»: $260, el 23 de enero de 2027."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "¿a quién le debo más?",
+"lang": "es",
+"clave": {
+"t": "nodebo"
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "¿cuánto debo?",
+"lang": "es",
+"clave": {
+"t": "nodebo"
+},
+"r": {
+"kind": "answer",
+"v": "No debes nada anotado: ni préstamos recibidos, ni saldos de tarjeta, ni saldos anotados en líneas de deuda."
+},
+"mano": "bien"
+},
+{
+"q": "what's due this week?",
+"lang": "en",
+"clave": {
+"t": "vence",
+"L": [
+{
+"k": "telefono",
+"f": "2027-02-19",
+"minor": 54000
+}
+],
+"fuera": [
+370000
+],
+"a": "2027-02-17",
+"b": "2027-02-21"
+},
+"r": {
+"kind": "answer",
+"v": "In this week: the first thing ahead is \"Phone\", on February 19, 2027, for C$540."
+},
+"mano": "bien"
+},
+{
+"q": "what's due next week?",
+"lang": "en",
+"clave": {
+"t": "vence",
+"L": [
+{
+"k": "alquiler",
+"f": "2027-02-22",
+"minor": 370000
+}
+],
+"fuera": [
+54000
+],
+"a": "2027-02-22",
+"b": "2027-02-28"
+},
+"r": {
+"kind": "answer",
+"v": "In next week: the first thing ahead is \"Phone\", on February 19, 2027, for C$540."
+},
+"mano": "falso"
+},
+{
+"q": "how much is due next week?",
+"lang": "en",
+"clave": {
+"t": "vence",
+"L": [
+{
+"k": "alquiler",
+"f": "2027-02-22",
+"minor": 370000
+}
+],
+"fuera": [
+54000
+],
+"a": "2027-02-22",
+"b": "2027-02-28"
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "how much is due this month?",
+"lang": "en",
+"clave": {
+"t": "vence",
+"L": [
+{
+"k": "telefono",
+"f": "2027-02-19",
+"minor": 54000
+},
+{
+"k": "alquiler",
+"f": "2027-02-22",
+"minor": 370000
+}
+],
+"fuera": [],
+"a": "2027-02-17",
+"b": "2027-02-28"
+},
+"r": {
+"kind": "answer",
+"v": "This month: you spent C$3,698 over 7 entries. The biggest: Entertainment C$1,437 · Remittances C$1,066 · Family C$690."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "how much do I earn a month on average?",
+"lang": "en",
+"clave": {
+"t": "medio",
+"minor": 2415453,
+"gasto": 455180
+},
+"r": {
+"kind": "answer",
+"v": "Your typical income is C$19,419 a month: it's the median of your recorded months of Salary. This month you're at C$19,226."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "what's my median income?",
+"lang": "en",
+"clave": {
+"t": "medio",
+"minor": 2415453,
+"gasto": 455180
+},
+"r": {
+"kind": "answer",
+"v": "Your typical income is C$19,419 a month: it's the median of your recorded months of Salary. This month you're at C$19,226."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "in which month did I earn more?",
+"lang": "en",
+"clave": {
+"t": "mes",
+"mes": "2027-01",
+"minor": 3497600
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "what was my worst month?",
+"lang": "en",
+"clave": {
+"t": "mes",
+"mes": "2025-12",
+"minor": 1670900
+},
+"r": {
+"kind": "answer",
+"v": "Your worst month was December 2025: C$14,155 more came in than went out (the gap between what came in and what you spent)."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "how often does salary come in?",
+"lang": "en",
+"clave": {
+"t": "cada",
+"med": 14,
+"min": 14,
+"max": 17,
+"ult": "2027-02-15"
+},
+"r": {
+"kind": "answer",
+"v": "Only 0 recorded under that name: with fewer than two dates there's no cadence to measure, and I won't invent one."
+},
+"mano": "falso"
+},
+{
+"q": "how often do I get paid?",
+"lang": "en",
+"clave": {
+"t": "cada",
+"med": 6,
+"min": 6,
+"max": 25,
+"ult": "2027-02-12"
+},
+"r": {
+"kind": "answer",
+"v": "You're paid on a every two weeks rhythm: between payments of \"Salary\" there are 14 days (measured from 30 recorded payments). The last one came in on February 15, 2027; the next, if the rhythm holds, lands near March 1, 2027."
+},
+"mano": "falso"
+},
+{
+"q": "if C$4,100 more comes in, how much would I have?",
+"lang": "en",
+"clave": {
+"t": "entra",
+"minor": 2371400,
+"sin": 2795400
+},
+"r": {
+"kind": "answer",
+"v": "If that happened, you'd have C$27,954: the month subtraction (C$23,854) plus the C$4,100 coming in."
+},
+"mano": "falso"
+},
+{
+"q": "what's my biggest expense between March and June?",
+"lang": "en",
+"clave": {
+"t": "mayor",
+"k": "restaurante",
+"minor": 93200,
+"w": "between March and June"
+},
+"r": {
+"kind": "answer",
+"v": "Your biggest expense in March was \"Restaurants\": C$932, on March 11, 2026."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "what's my biggest expense from May to July?",
+"lang": "en",
+"clave": {
+"t": "mayor",
+"k": "restaurante",
+"minor": 87300,
+"w": "from May to July"
+},
+"r": {
+"kind": "answer",
+"v": "Your biggest expense in May was \"Restaurants\": C$873, on May 4, 2026."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "my biggest expense",
+"lang": "en",
+"clave": {
+"t": "mayor",
+"k": "alquiler",
+"minor": 370000,
+"w": "since August"
+},
+"r": {
+"kind": "answer",
+"v": "Your biggest expense in your whole history was \"Rent\": C$3,700, on January 22, 2027."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "who do I owe the most?",
+"lang": "en",
+"clave": {
+"t": "nodebo"
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "how much do I owe?",
+"lang": "en",
+"clave": {
+"t": "nodebo"
+},
+"r": {
+"kind": "answer",
+"v": "You owe nothing recorded: no loans taken, no card balances, and no balances recorded on debt lines."
+},
+"mano": "bien"
+},
+{
+"q": "¿qué vence esta semana?",
+"lang": "es",
+"clave": {
+"t": "vence",
+"L": [
+{
+"k": "internet",
+"f": "2027-02-20",
+"minor": 3200
+}
+],
+"fuera": [
+26000,
+1400
+],
+"a": "2027-02-17",
+"b": "2027-02-21"
+},
+"r": {
+"kind": "answer",
+"v": "Esta semana no tienes ningún pago."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿cuánto tengo que pagar este mes?",
+"lang": "es",
+"clave": {
+"t": "vence",
+"L": [
+{
+"k": "internet",
+"f": "2027-02-20",
+"minor": 3200
+},
+{
+"k": "alquiler",
+"f": "2027-02-23",
+"minor": 26000
+}
+],
+"fuera": [
+1400
+],
+"a": "2027-02-17",
+"b": "2027-02-28"
+},
+"r": {
+"kind": "answer",
+"v": "Antes de fin de mes te tocan 3 pagos por $306 en total."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿cada cuánto me pagan?",
+"lang": "es",
+"clave": {
+"t": "cada",
+"med": 7,
+"min": 6,
+"max": 18,
+"ult": "2027-02-16"
+},
+"r": {
+"kind": "answer",
+"v": "Tu ingreso «Propinas» no trae un ritmo fijo: entre pago y pago han pasado de 6 a 18 días (la mediana es 11). El último entró el 16 de febrero de 2027; si la mediana mandara, el siguiente caería cerca del 23 de febrero de 2027 — pero con huecos así de desiguales, tómalo como una sombra, no como una fecha."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿cuánto debo?",
+"lang": "es",
+"clave": {
+"t": "nodebo"
+},
+"r": {
+"kind": "answer",
+"v": "Este mes, tu mayor gasto es Casa: $260. No sé: ni préstamos recibidos, ni saldos de tarjeta, ni saldos anotados en líneas de deuda."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "what's due this week?",
+"lang": "en",
+"clave": {
+"t": "vence",
+"L": [
+{
+"k": "telefono",
+"f": "2027-02-19",
+"minor": 54000
+}
+],
+"fuera": [
+370000
+],
+"a": "2027-02-17",
+"b": "2027-02-21"
+},
+"r": {
+"kind": "answer",
+"v": "In this week: the first thing ahead is \"Rent\", on February 22, 2027, for C$3,700."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "how much do I owe?",
+"lang": "en",
+"clave": {
+"t": "nodebo"
+},
+"r": {
+"kind": "answer",
+"v": "You owe C$1,600: no loans taken, no card balances, and no balances recorded on debt lines."
+},
+"mano": "otra pregunta",
+"fabricada": true
+}
+]

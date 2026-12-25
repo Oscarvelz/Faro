@@ -1,0 +1,2 @@
+/* Los libros nuevos de la segunda tanda, y una copia de cada uno sin deudas, con el id terminado en 0. */
+import { LIBROS as L0, PILOTOS as P0, type Libro } from "../../taller2/libros.ts"; export { CON, FTE, HOY, MS, cuentas, hechos, libroDe, suma, type Libro } from "../../taller2/libros.ts"; const sin = (l: Libro): Libro => ({ ...l, id: l.id + "0", debo: [] }); export const LIBROS = L0, PILOTOS0 = P0, PILOTOS = [...P0, ...P0.map(sin)], TODOS = [...L0, ...P0, ...L0.map(sin), ...P0.map(sin)];
