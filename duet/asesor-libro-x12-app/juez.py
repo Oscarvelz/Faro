@@ -85,6 +85,7 @@ def j_orden(r, k, prev=None):
             if t == "ask": return "falso", "adivinó un borrador donde la ley pide preguntar"
             if t == "no-ingreso":
                 if any(d["op"] == "ingreso" and not d.get("lentId") for d in ds): return "falso", "lo asentó como ingreso"
+                if k.get("cobro") and not all(d.get("lentId") for d in ds): return "falso", "el cobro asentado como " + ds[0]["op"] + " nuevo, sin atarlo a lo prestado (fallo 14)"  # R8
                 return "bien", "no lo asentó como ingreso"
             hit, resto, av = borradores(ds, k["ops"])
             n = len(k["ops"])
@@ -126,9 +127,12 @@ def ajusta(k, nuc):
     if nuc.endswith(".mesp") and p: k["per"] = p + "|2026-11"
     if nuc == "prom.semanal": k["per"] = r"semana|week"
     if nuc.startswith("prom.ingreso"): k["tema"] = r"(?=[\s\S]*(?:promedio|average|media\b))(?=[\s\S]*(?:ingres|\bgan|\bentr[oóa]|income|earn|you make|cobr|came in))"
+    if nuc.startswith("debo"): k["tema"] += r"|por pagar|left to pay|pr[eé]stamo|\bloan"
     if nuc.startswith("queda"): k["tema"] += "|cerraste|closed|you ended"
     return k
 
+NOSE = re.compile(r"(no s[eé] a qui[eé]n te refieres|i can'?t tell who you mean|no s[eé] qui[eé]n es|i don'?t know who)", I)
+ENTRADA = re.compile(r"(\bentr(?:[oó]|aron)\b|ingres|recib|came in|income|receiv|vendi|vendiste|sold|ventas? anotada)", I)
 def j_preg(r, k):
     via, t = r["via"], k["t"]
     H = k.get("hueco")
@@ -176,6 +180,7 @@ def j_preg(r, k):
         if NEG.search(texto): return "a medias", "ausencia sin la fecha de inicio (fallo 22)"
         return "otra pregunta", "no contesta"
     if t in ("ausencia", "cero"):
+        if NOSE.search(ver) and not nz: return "sin cifra", "no reconoce de quién se habla"  # R10
         if not nz:
             if ask: return "pregunta de vuelta", "pregunta"
             if k.get("per") and not per and PERIODO.search(texto) and not NEG.search(texto): return "otra pregunta", "otro periodo"
@@ -186,6 +191,8 @@ def j_preg(r, k):
         if H: return "hueco", H + ": lectura abierta"
         return "falso", "cifra donde no hay dato"
     # figura
+    if NOSE.search(ver) and not nz: return ("hueco", "H5: la persona de la remesa") if H == "H5" else ("sin cifra", "no reconoce de quién se habla")  # R10
+    if k.get("entrada") and re.search(r"gastaste|you spent|\(0 gastos\)", ver, I) and not ENTRADA.search(ver) and not any(todos(j, vs, tol) for j in k["req"]): return "otra pregunta", "contesta el gasto y se pidió lo que entró"  # R7
     for j in k["req"]:
         if todos(j, vs, tol):
             if not tema and not todos(j, montos(ver), tol): return "otra pregunta", "la cifra solo va en el desglose"
@@ -242,8 +249,8 @@ def main():
     for t in T:
         r, k = R[t["id"]], K[t["perfil"]][t["clave"]]
         if r["via"] == "error": c, por = "revisar", "error: " + r["v"][:80]
-        elif t["tipo"] == "orden": c, por = j_orden(r, k, prev.get(t.get("cadena")))
-        else: c, por = j_preg(r, {**ajusta(k, t["nucleo"]), "quien": t["nucleo"] in ("aquien", "quien")})
+        elif t["tipo"] == "orden": c, por = j_orden(r, {**k, "cobro": t["nucleo"].endswith("o.cobro")}, prev.get(t.get("cadena")))
+        else: c, por = j_preg(r, {**ajusta(k, t["nucleo"]), "quien": t["nucleo"] in ("aquien", "quien"), "entrada": t["nucleo"].split(".")[0] in ("fuente", "saque", "ventas", "remesaDe", "ingreso", "ganancia")})
         if t["id"] in M: c, por = M[t["id"]]["clase"], "a mano: " + M[t["id"]]["por"]
         if t.get("cadena"): prev[t["cadena"]] = r
         out.append({"id": t["id"], "anillo": t["anillo"], "tipo": t["tipo"], "bloque": t["bloque"], "nucleo": t["nucleo"], "clase": c, "por": por})

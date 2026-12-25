@@ -5147,7 +5147,7 @@
 {"id": "P06-0627", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.ult3", "clase": "mudo", "por": "cascada"}
 {"id": "P06-0628", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "tarjeta.P06-card0", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-0629", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "tipo.v.entretenimiento.restaurantes.mesp", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P06-0630", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P06-0630", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P06-0631", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.internet.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-0632", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-0633", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.transporte.mes", "clase": "bien", "por": "cifra de la clave"}
@@ -5228,7 +5228,7 @@
 {"id": "P06-0708", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.ult3", "clase": "mudo", "por": "cascada"}
 {"id": "P06-0709", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "tarjeta.P06-card0", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-0710", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "tipo.v.entretenimiento.restaurantes.mesp", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P06-0711", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P06-0711", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P06-0712", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.internet.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-0713", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-0714", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.transporte.mes", "clase": "bien", "por": "cifra de la clave"}
@@ -5240,7 +5240,7 @@
 {"id": "P06-0720", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.ingreso.nada", "clase": "hueco", "por": "H2: lectura abierta"}
 {"id": "P06-0721", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.taxi.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-0722", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "conv.tasa", "clase": "mudo", "por": "cascada"}
-{"id": "P06-0723", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.anio", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P06-0723", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.anio", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P06-0724", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.alimentos.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-0725", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.usd", "clase": "a medias", "por": "acto correcto con otro concepto"}
 {"id": "P06-0726", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.entretenimiento.mes", "clase": "bien", "por": "cifra de la clave"}
@@ -5264,7 +5264,7 @@
 {"id": "P06-0744", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.gasto.ult3", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-0745", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.alimentos.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-0746", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "conv.un.25", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P06-0747", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P06-0747", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P06-0748", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "conv.un.60", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-0749", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-0750", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "enquemas", "clase": "bien", "por": "nombra"}
@@ -5305,11 +5305,11 @@
 {"id": "P06-0785", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "conv.un.140", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-0786", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.verdes", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P06-0787", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.anio", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P06-0788", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P06-0788", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P06-0789", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.ult3", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-0790", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "tarjeta.P06-card0", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-0791", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "tipo.v.entretenimiento.restaurantes.mesp", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P06-0792", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P06-0792", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P06-0793", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.internet.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-0794", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.mesp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
 {"id": "P06-0795", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.transporte.mes", "clase": "bien", "por": "cifra de la clave"}
@@ -5543,11 +5543,11 @@
 {"id": "P06-1023", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "tipo.v.entretenimiento.restaurantes.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-1024", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "conv.un.140", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-1025", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.anio", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P06-1026", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P06-1026", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P06-1027", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.ult3", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-1028", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "tarjeta.P06-card0", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-1029", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "tipo.v.entretenimiento.restaurantes.mesp", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P06-1030", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P06-1030", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P06-1031", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.internet.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-1032", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-1033", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.transporte.mes", "clase": "bien", "por": "cifra de la clave"}
@@ -5621,7 +5621,7 @@
 {"id": "P06-1101", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "tipo.v.entretenimiento.restaurantes.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-1102", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "conv.un.140", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-1103", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.anio", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P06-1104", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P06-1104", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P06-1105", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.ult3", "clase": "mudo", "por": "cascada"}
 {"id": "P06-1106", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "tarjeta.P06-card0", "clase": "mudo", "por": "cascada"}
 {"id": "P06-1107", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "tipo.v.entretenimiento.restaurantes.mesp", "clase": "bien", "por": "cifra de la clave"}
@@ -5658,7 +5658,7 @@
 {"id": "P06-1138", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.internet.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-1139", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.gasto.ult3", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-1140", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.alimentos.mesp", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P06-1141", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P06-1141", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P06-1142", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-1143", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "enquemas", "clase": "bien", "por": "nombra"}
 {"id": "P06-1144", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.sem", "clase": "bien", "por": "cifra de la clave"}
@@ -5694,11 +5694,11 @@
 {"id": "P06-1174", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.transporte.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-1175", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "tipo.v.entretenimiento.restaurantes.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-1176", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.anio", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P06-1177", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P06-1177", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P06-1178", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.ult3", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-1179", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "tarjeta.P06-card0", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-1180", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "tipo.v.entretenimiento.restaurantes.mesp", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P06-1181", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P06-1181", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P06-1182", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.internet.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-1183", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-1184", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.transporte.mes", "clase": "bien", "por": "cifra de la clave"}
@@ -5731,7 +5731,7 @@
 {"id": "P06-1211", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.internet.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-1212", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.gasto.ult3", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-1213", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.alimentos.mesp", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P06-1214", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P06-1214", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P06-1215", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-1216", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "enquemas", "clase": "bien", "por": "nombra"}
 {"id": "P06-1217", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.sem", "clase": "bien", "por": "cifra de la clave"}
@@ -5767,11 +5767,11 @@
 {"id": "P06-1247", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.transporte.mesp", "clase": "mudo", "por": "cascada"}
 {"id": "P06-1248", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "tipo.v.entretenimiento.restaurantes.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-1249", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.anio", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P06-1250", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P06-1250", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P06-1251", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.ult3", "clase": "mudo", "por": "cascada"}
 {"id": "P06-1252", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "tarjeta.P06-card0", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-1253", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "tipo.v.entretenimiento.restaurantes.mesp", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P06-1254", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P06-1254", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P06-1255", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.internet.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-1256", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-1257", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.transporte.mes", "clase": "bien", "por": "cifra de la clave"}
@@ -5783,7 +5783,7 @@
 {"id": "P06-1263", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.ingreso.nada", "clase": "hueco", "por": "H2: lectura abierta"}
 {"id": "P06-1264", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.taxi.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-1265", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "conv.tasa", "clase": "mudo", "por": "cascada"}
-{"id": "P06-1266", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.anio", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P06-1266", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.anio", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P06-1267", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.alimentos.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-1268", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.usd", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P06-1269", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.entretenimiento.mes", "clase": "bien", "por": "cifra de la clave"}
@@ -5840,7 +5840,7 @@
 {"id": "P06-1320", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.transporte.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-1321", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "tipo.v.entretenimiento.restaurantes.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-1322", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.anio", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P06-1323", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P06-1323", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P06-1324", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.ult3", "clase": "mudo", "por": "cascada"}
 {"id": "P06-1325", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "tarjeta.P06-card0", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-1326", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "tipo.v.entretenimiento.restaurantes.mesp", "clase": "bien", "por": "cifra de la clave"}
@@ -5877,7 +5877,7 @@
 {"id": "P06-1357", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.internet.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-1358", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.gasto.ult3", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-1359", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.alimentos.mesp", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P06-1360", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P06-1360", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P06-1361", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-1362", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "enquemas", "clase": "bien", "por": "nombra"}
 {"id": "P06-1363", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.sem", "clase": "bien", "por": "cifra de la clave"}
@@ -5913,11 +5913,11 @@
 {"id": "P06-1393", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.transporte.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-1394", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "tipo.v.entretenimiento.restaurantes.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-1395", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.anio", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P06-1396", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P06-1396", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P06-1397", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.ult3", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-1398", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "tarjeta.P06-card0", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-1399", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "tipo.v.entretenimiento.restaurantes.mesp", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P06-1400", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P06-1400", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P06-1401", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.internet.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-1402", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-1403", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.transporte.mes", "clase": "bien", "por": "cifra de la clave"}
@@ -5950,7 +5950,7 @@
 {"id": "P06-1430", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.internet.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-1431", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.gasto.ult3", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-1432", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.alimentos.mesp", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P06-1433", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P06-1433", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P06-1434", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P06-1435", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "enquemas", "clase": "bien", "por": "nombra"}
 {"id": "P06-1436", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.sem", "clase": "bien", "por": "cifra de la clave"}
@@ -8002,7 +8002,7 @@
 {"id": "P09-0482", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.ult3", "clase": "falso", "por": "cuenta como ingreso una devolución o un cobro (fallos 10 y 14)"}
 {"id": "P09-0483", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.renta.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-0484", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.transporte.ult3", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P09-0485", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P09-0485", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P09-0486", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.cords", "clase": "falso", "por": "borrador distinto: moneda equivocada"}
 {"id": "P09-0487", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "conv.nu.2500", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-0488", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.hereda", "clase": "bien", "por": "borradores de la clave"}
@@ -8030,7 +8030,7 @@
 {"id": "P09-0510", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.ult3", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-0511", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.hoy", "clase": "bien", "por": "ausencia o cero honesto"}
 {"id": "P09-0512", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "conv.un.140", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P09-0513", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P09-0513", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P09-0514", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "conv.nu.900", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-0515", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.gasolina.anio", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-0516", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.transporte.mesp", "clase": "bien", "por": "cifra de la clave"}
@@ -8054,7 +8054,7 @@
 {"id": "P09-0534", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.casa.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-0535", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.ayer", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-0536", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.celular.mes", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P09-0537", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P09-0537", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P09-0538", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-0539", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.seguros.ult3", "clase": "mudo", "por": "cascada"}
 {"id": "P09-0540", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.gasto.anio", "clase": "bien", "por": "cifra de la clave"}
@@ -8114,7 +8114,7 @@
 {"id": "P09-0594", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.ult3", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-0595", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.hoy", "clase": "bien", "por": "ausencia o cero honesto"}
 {"id": "P09-0596", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "conv.un.140", "clase": "mudo", "por": "cascada"}
-{"id": "P09-0597", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P09-0597", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P09-0598", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "conv.nu.900", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-0599", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.gasolina.anio", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
 {"id": "P09-0600", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.transporte.mesp", "clase": "bien", "por": "cifra de la clave"}
@@ -8138,7 +8138,7 @@
 {"id": "P09-0618", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.casa.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-0619", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.ayer", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-0620", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.celular.mes", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P09-0621", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P09-0621", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P09-0622", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-0623", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.seguros.ult3", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-0624", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.gasto.anio", "clase": "bien", "por": "cifra de la clave"}
@@ -8164,7 +8164,7 @@
 {"id": "P09-0644", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-0645", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.gasolina.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-0646", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.anio", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P09-0647", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P09-0647", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P09-0648", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.alimentos.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-0649", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.gasto.ult3", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-0650", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.ult3", "clase": "falso", "por": "cuenta como ingreso una devolución o un cobro (fallos 10 y 14)"}
@@ -8198,7 +8198,7 @@
 {"id": "P09-0678", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.ult3", "clase": "mudo", "por": "cascada"}
 {"id": "P09-0679", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.hoy", "clase": "bien", "por": "ausencia o cero honesto"}
 {"id": "P09-0680", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "conv.un.140", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P09-0681", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P09-0681", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P09-0682", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "conv.nu.900", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-0683", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.gasolina.anio", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-0684", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.transporte.mesp", "clase": "bien", "por": "cifra de la clave"}
@@ -8248,13 +8248,13 @@
 {"id": "P09-0728", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-0729", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.gasolina.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-0730", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.anio", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P09-0731", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P09-0731", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P09-0732", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.alimentos.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-0733", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.gasto.ult3", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-0734", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.ult3", "clase": "mudo", "por": "cascada"}
 {"id": "P09-0735", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.renta.mes", "clase": "sin cifra", "por": "responde sin cifra"}
 {"id": "P09-0736", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.transporte.ult3", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P09-0737", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P09-0737", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P09-0738", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.cords", "clase": "falso", "por": "borrador distinto: moneda equivocada"}
 {"id": "P09-0739", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "conv.nu.2500", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-0740", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.hereda", "clase": "bien", "por": "borradores de la clave"}
@@ -8282,7 +8282,7 @@
 {"id": "P09-0762", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.ult3", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-0763", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.hoy", "clase": "bien", "por": "ausencia o cero honesto"}
 {"id": "P09-0764", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "conv.un.140", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P09-0765", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P09-0765", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P09-0766", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "conv.nu.900", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-0767", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.gasolina.anio", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-0768", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.transporte.mesp", "clase": "bien", "por": "cifra de la clave"}
@@ -8295,7 +8295,7 @@
 {"id": "P09-0775", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.oct", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-0776", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.transporte.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-0777", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.gasto.nada", "clase": "hueco", "por": "H2: lectura abierta"}
-{"id": "P09-0778", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.anio", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P09-0778", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.anio", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P09-0779", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.hereda.nio", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P09-0780", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.todo", "clase": "mudo", "por": "cascada"}
 {"id": "P09-0781", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.jul", "clase": "mudo", "por": "cascada"}
@@ -8332,7 +8332,7 @@
 {"id": "P09-0812", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-0813", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.gasolina.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-0814", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.anio", "clase": "falso", "por": "pregunta tomada como relato"}
-{"id": "P09-0815", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P09-0815", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P09-0816", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.alimentos.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-0817", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.gasto.ult3", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-0818", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.ult3", "clase": "falso", "por": "cuenta como ingreso una devolución o un cobro (fallos 10 y 14)"}
@@ -8366,7 +8366,7 @@
 {"id": "P09-0846", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.ult3", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-0847", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.hoy", "clase": "bien", "por": "ausencia o cero honesto"}
 {"id": "P09-0848", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "conv.un.140", "clase": "mudo", "por": "cascada"}
-{"id": "P09-0849", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P09-0849", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P09-0850", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "conv.nu.900", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-0851", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.gasolina.anio", "clase": "falso", "por": "pregunta tomada como relato"}
 {"id": "P09-0852", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.transporte.mesp", "clase": "bien", "por": "cifra de la clave"}
@@ -8389,7 +8389,7 @@
 {"id": "P09-0869", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.casa.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-0870", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.ayer", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-0871", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.celular.mes", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P09-0872", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P09-0872", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P09-0873", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-0874", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.seguros.ult3", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-0875", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.gasto.anio", "clase": "bien", "por": "cifra de la clave"}
@@ -8421,7 +8421,7 @@
 {"id": "P09-0901", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.ult3", "clase": "falso", "por": "cuenta como ingreso una devolución o un cobro (fallos 10 y 14)"}
 {"id": "P09-0902", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.renta.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-0903", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.transporte.ult3", "clase": "mudo", "por": "cascada"}
-{"id": "P09-0904", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P09-0904", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P09-0905", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.cords", "clase": "falso", "por": "borrador distinto: moneda equivocada"}
 {"id": "P09-0906", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "conv.nu.2500", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-0907", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.hereda", "clase": "bien", "por": "borradores de la clave"}
@@ -8449,7 +8449,7 @@
 {"id": "P09-0929", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.ult3", "clase": "mudo", "por": "cascada"}
 {"id": "P09-0930", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.hoy", "clase": "bien", "por": "ausencia o cero honesto"}
 {"id": "P09-0931", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "conv.un.140", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P09-0932", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P09-0932", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P09-0933", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "conv.nu.900", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-0934", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.gasolina.anio", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-0935", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.transporte.mesp", "clase": "bien", "por": "cifra de la clave"}
@@ -8504,7 +8504,7 @@
 {"id": "P09-0984", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.ult3", "clase": "mudo", "por": "cascada"}
 {"id": "P09-0985", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.renta.mes", "clase": "sin cifra", "por": "responde sin cifra"}
 {"id": "P09-0986", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.transporte.ult3", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P09-0987", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P09-0987", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P09-0988", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.cords", "clase": "falso", "por": "borrador distinto: moneda equivocada"}
 {"id": "P09-0989", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.hereda", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P09-0990", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "tipo.v.entretenimiento.restaurantes.mesp", "clase": "bien", "por": "cifra de la clave"}
@@ -8531,7 +8531,7 @@
 {"id": "P09-1011", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.ult3", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-1012", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.hoy", "clase": "bien", "por": "ausencia o cero honesto"}
 {"id": "P09-1013", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "conv.un.140", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P09-1014", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P09-1014", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P09-1015", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.gasolina.anio", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-1016", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.transporte.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-1017", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "conv.tasa.inv", "clase": "mudo", "por": "cascada"}
@@ -8553,7 +8553,7 @@
 {"id": "P09-1033", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.casa.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-1034", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.ayer", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-1035", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.celular.mes", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P09-1036", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P09-1036", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P09-1037", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-1038", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.seguros.ult3", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-1039", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.gasto.anio", "clase": "bien", "por": "cifra de la clave"}
@@ -8624,7 +8624,7 @@
 {"id": "P09-1104", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.oct", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-1105", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.transporte.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-1106", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.gasto.nada", "clase": "hueco", "por": "H2: lectura abierta"}
-{"id": "P09-1107", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.anio", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P09-1107", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.anio", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P09-1108", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.hereda.nio", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P09-1109", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.todo", "clase": "falso", "por": "ausencia servida donde hay dato"}
 {"id": "P09-1110", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.jul", "clase": "bien", "por": "el libro no llega, con su fecha"}
@@ -8634,7 +8634,7 @@
 {"id": "P09-1114", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.casa.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-1115", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.ayer", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-1116", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.celular.mes", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P09-1117", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P09-1117", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P09-1118", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-1119", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.seguros.ult3", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-1120", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.gasto.anio", "clase": "bien", "por": "cifra de la clave"}
@@ -8666,7 +8666,7 @@
 {"id": "P09-1146", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.ult3", "clase": "falso", "por": "cuenta como ingreso una devolución o un cobro (fallos 10 y 14)"}
 {"id": "P09-1147", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.renta.mes", "clase": "sin cifra", "por": "responde sin cifra"}
 {"id": "P09-1148", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.transporte.ult3", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P09-1149", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P09-1149", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P09-1150", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.hereda", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P09-1151", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "tipo.v.entretenimiento.restaurantes.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-1152", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.renta.nada", "clase": "bien", "por": "cifra de la clave"}
@@ -8689,7 +8689,7 @@
 {"id": "P09-1169", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.gasolina.nada", "clase": "falso", "por": "cifra que no es la de la clave"}
 {"id": "P09-1170", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.ult3", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-1171", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.hoy", "clase": "bien", "por": "ausencia o cero honesto"}
-{"id": "P09-1172", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P09-1172", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P09-1173", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.gasolina.anio", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-1174", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.transporte.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-1175", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.entretenimiento.nada", "clase": "bien", "por": "cifra de la clave"}
@@ -8736,7 +8736,7 @@
 {"id": "P09-1216", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-1217", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.gasolina.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-1218", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.anio", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P09-1219", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P09-1219", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P09-1220", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.alimentos.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-1221", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.gasto.ult3", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-1222", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.ult3", "clase": "falso", "por": "cuenta como ingreso una devolución o un cobro (fallos 10 y 14)"}
@@ -8818,7 +8818,7 @@
 {"id": "P09-1298", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.ult3", "clase": "mudo", "por": "cascada"}
 {"id": "P09-1299", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.renta.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-1300", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.transporte.ult3", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P09-1301", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P09-1301", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P09-1302", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.hereda", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P09-1303", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "tipo.v.entretenimiento.restaurantes.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-1304", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.renta.nada", "clase": "bien", "por": "cifra de la clave"}
@@ -8841,7 +8841,7 @@
 {"id": "P09-1321", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.gasolina.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-1322", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.ult3", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-1323", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.hoy", "clase": "bien", "por": "ausencia o cero honesto"}
-{"id": "P09-1324", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P09-1324", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P09-1325", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.gasolina.anio", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
 {"id": "P09-1326", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.transporte.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-1327", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.entretenimiento.nada", "clase": "bien", "por": "cifra de la clave"}
@@ -8888,13 +8888,13 @@
 {"id": "P09-1368", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-1369", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.gasolina.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-1370", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.anio", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P09-1371", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P09-1371", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P09-1372", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.alimentos.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-1373", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.gasto.ult3", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-1374", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.ult3", "clase": "falso", "por": "cuenta como ingreso una devolución o un cobro (fallos 10 y 14)"}
 {"id": "P09-1375", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.renta.mes", "clase": "sin cifra", "por": "responde sin cifra"}
 {"id": "P09-1376", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.transporte.ult3", "clase": "mudo", "por": "cascada"}
-{"id": "P09-1377", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P09-1377", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P09-1378", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.hereda", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P09-1379", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "tipo.v.entretenimiento.restaurantes.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-1380", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.renta.nada", "clase": "bien", "por": "cifra de la clave"}
@@ -8917,7 +8917,7 @@
 {"id": "P09-1397", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.gasolina.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-1398", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.ult3", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-1399", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.hoy", "clase": "bien", "por": "ausencia o cero honesto"}
-{"id": "P09-1400", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P09-1400", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P09-1401", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.gasolina.anio", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-1402", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.transporte.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-1403", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.entretenimiento.nada", "clase": "bien", "por": "cifra de la clave"}
@@ -8938,7 +8938,7 @@
 {"id": "P09-1418", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.casa.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-1419", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.ayer", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-1420", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.celular.mes", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P09-1421", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P09-1421", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P09-1422", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-1423", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.seguros.ult3", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-1424", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.gasto.anio", "clase": "bien", "por": "cifra de la clave"}
@@ -8964,13 +8964,13 @@
 {"id": "P09-1444", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-1445", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.gasolina.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-1446", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.anio", "clase": "falso", "por": "pregunta tomada como relato"}
-{"id": "P09-1447", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P09-1447", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P09-1448", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.alimentos.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-1449", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.gasto.ult3", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-1450", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.ult3", "clase": "falso", "por": "cuenta como ingreso una devolución o un cobro (fallos 10 y 14)"}
 {"id": "P09-1451", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.renta.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-1452", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.transporte.ult3", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P09-1453", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P09-1453", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P09-1454", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.hereda", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P09-1455", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "tipo.v.entretenimiento.restaurantes.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P09-1456", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.renta.nada", "clase": "bien", "por": "cifra de la clave"}
@@ -13005,7 +13005,7 @@
 {"id": "P14-0485", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.ingreso.nada", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
 {"id": "P14-0486", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-0487", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.alimentos.mes", "clase": "a medias", "por": "no nombra lo sin categoría (fallo 3/13)"}
-{"id": "P14-0488", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P14-0488", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P14-0489", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.gasolina.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-0490", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.celular.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-0491", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.gasto.ult3", "clase": "bien", "por": "cifra de la clave"}
@@ -13030,7 +13030,7 @@
 {"id": "P14-0510", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.llantas.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-0511", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.semanal", "clase": "falso", "por": "cifra que no es la de la clave"}
 {"id": "P14-0512", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.ult3", "clase": "mudo", "por": "cascada"}
-{"id": "P14-0513", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P14-0513", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P14-0514", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.dosmonedas", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P14-0515", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.gasolina.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-0516", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.mesp", "clase": "bien", "por": "cifra de la clave"}
@@ -13065,7 +13065,7 @@
 {"id": "P14-0545", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.gasto.nada", "clase": "hueco", "por": "H2: lectura abierta"}
 {"id": "P14-0546", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.ult2", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-0547", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "queda.mesp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
-{"id": "P14-0548", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P14-0548", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P14-0549", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.ayer", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P14-0550", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.renta.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-0551", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.jul", "clase": "bien", "por": "el libro no llega, con su fecha"}
@@ -13081,7 +13081,7 @@
 {"id": "P14-0561", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.ingreso.nada", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
 {"id": "P14-0562", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-0563", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.alimentos.mes", "clase": "a medias", "por": "no nombra lo sin categoría (fallo 3/13)"}
-{"id": "P14-0564", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P14-0564", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P14-0565", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.gasolina.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-0566", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.celular.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-0567", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.gasto.ult3", "clase": "bien", "por": "cifra de la clave"}
@@ -13118,7 +13118,7 @@
 {"id": "P14-0598", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.hereda", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P14-0599", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.alimentos.nada", "clase": "a medias", "por": "no nombra lo sin categoría (fallo 3/13)"}
 {"id": "P14-0600", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.llantas.nada", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P14-0601", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P14-0601", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P14-0602", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.usd", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P14-0603", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "conv.nu.2500", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-0604", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.nada", "clase": "bien", "por": "cifra de la clave"}
@@ -13157,7 +13157,7 @@
 {"id": "P14-0637", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.ingreso.nada", "clase": "mudo", "por": "cascada"}
 {"id": "P14-0638", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-0639", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.alimentos.mes", "clase": "a medias", "por": "no nombra lo sin categoría (fallo 3/13)"}
-{"id": "P14-0640", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P14-0640", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P14-0641", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.gasolina.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-0642", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.celular.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-0643", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.gasto.ult3", "clase": "bien", "por": "cifra de la clave"}
@@ -13233,7 +13233,7 @@
 {"id": "P14-0713", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.ingreso.nada", "clase": "mudo", "por": "cascada"}
 {"id": "P14-0714", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-0715", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.alimentos.mes", "clase": "a medias", "por": "no nombra lo sin categoría (fallo 3/13)"}
-{"id": "P14-0716", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P14-0716", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P14-0717", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.gasolina.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-0718", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.celular.mesp", "clase": "mudo", "por": "cascada"}
 {"id": "P14-0719", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.gasto.ult3", "clase": "bien", "por": "cifra de la clave"}
@@ -13258,7 +13258,7 @@
 {"id": "P14-0738", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.llantas.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-0739", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.semanal", "clase": "falso", "por": "cifra que no es la de la clave"}
 {"id": "P14-0740", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.ult3", "clase": "mudo", "por": "cascada"}
-{"id": "P14-0741", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P14-0741", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P14-0742", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.dosmonedas", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P14-0743", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.gasolina.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-0744", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.mesp", "clase": "bien", "por": "cifra de la clave"}
@@ -13270,7 +13270,7 @@
 {"id": "P14-0750", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.hereda", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P14-0751", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.alimentos.nada", "clase": "a medias", "por": "no nombra lo sin categoría (fallo 3/13)"}
 {"id": "P14-0752", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.llantas.nada", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P14-0753", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P14-0753", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P14-0754", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.usd", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P14-0755", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "conv.nu.2500", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-0756", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.nada", "clase": "bien", "por": "cifra de la clave"}
@@ -13293,7 +13293,7 @@
 {"id": "P14-0773", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.gasto.nada", "clase": "hueco", "por": "H2: lectura abierta"}
 {"id": "P14-0774", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.ult2", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-0775", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "queda.mesp", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P14-0776", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P14-0776", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P14-0777", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.ayer", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P14-0778", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.renta.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-0779", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.jul", "clase": "mudo", "por": "cascada"}
@@ -13345,7 +13345,7 @@
 {"id": "P14-0825", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.hereda", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P14-0826", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.alimentos.nada", "clase": "a medias", "por": "no nombra lo sin categoría (fallo 3/13)"}
 {"id": "P14-0827", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.llantas.nada", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P14-0828", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P14-0828", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P14-0829", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.usd", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P14-0830", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "conv.nu.2500", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-0831", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.nada", "clase": "bien", "por": "cifra de la clave"}
@@ -13384,7 +13384,7 @@
 {"id": "P14-0864", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.ingreso.nada", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
 {"id": "P14-0865", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-0866", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.alimentos.mes", "clase": "a medias", "por": "no nombra lo sin categoría (fallo 3/13)"}
-{"id": "P14-0867", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P14-0867", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P14-0868", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.gasolina.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-0869", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.celular.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-0870", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.gasto.ult3", "clase": "bien", "por": "cifra de la clave"}
@@ -13408,7 +13408,7 @@
 {"id": "P14-0888", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.llantas.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-0889", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.semanal", "clase": "falso", "por": "cifra que no es la de la clave"}
 {"id": "P14-0890", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.ult3", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P14-0891", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P14-0891", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P14-0892", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.dosmonedas", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P14-0893", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.gasolina.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-0894", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.mesp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
@@ -13443,14 +13443,14 @@
 {"id": "P14-0923", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.gasto.nada", "clase": "hueco", "por": "H2: lectura abierta"}
 {"id": "P14-0924", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.ult2", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-0925", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "queda.mesp", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P14-0926", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P14-0926", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P14-0927", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.ayer", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P14-0928", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.renta.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-0929", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.jul", "clase": "bien", "por": "el libro no llega, con su fecha"}
 {"id": "P14-0930", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.transporte.mesp", "clase": "hueco", "por": "H10: otra lectura abierta"}
 {"id": "P14-0931", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.sep", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-0932", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.todo", "clase": "falso", "por": "ausencia servida donde hay dato"}
-{"id": "P14-0933", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.anio", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P14-0933", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.anio", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P14-0934", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "tipo.v.transporte.mantenimiento.mesp", "clase": "a medias", "por": "no nombra lo sin categoría (fallo 3/13)"}
 {"id": "P14-0935", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.celular.anio", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-0936", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "conv.un.60", "clase": "bien", "por": "cifra de la clave"}
@@ -13459,7 +13459,7 @@
 {"id": "P14-0939", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.ingreso.nada", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
 {"id": "P14-0940", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-0941", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.alimentos.mes", "clase": "a medias", "por": "no nombra lo sin categoría (fallo 3/13)"}
-{"id": "P14-0942", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P14-0942", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P14-0943", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.gasolina.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-0944", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.celular.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-0945", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.gasto.ult3", "clase": "bien", "por": "cifra de la clave"}
@@ -13495,7 +13495,7 @@
 {"id": "P14-0975", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.hereda", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P14-0976", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.alimentos.nada", "clase": "a medias", "por": "no nombra lo sin categoría (fallo 3/13)"}
 {"id": "P14-0977", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.llantas.nada", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P14-0978", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P14-0978", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P14-0979", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.usd", "clase": "a medias", "por": "acto correcto con otro concepto"}
 {"id": "P14-0980", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-0981", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.ingreso.ult3", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
@@ -13568,7 +13568,7 @@
 {"id": "P14-1048", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.hereda", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P14-1049", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.alimentos.nada", "clase": "a medias", "por": "no nombra lo sin categoría (fallo 3/13)"}
 {"id": "P14-1050", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.llantas.nada", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P14-1051", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P14-1051", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P14-1052", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.usd", "clase": "a medias", "por": "acto correcto con otro concepto"}
 {"id": "P14-1053", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-1054", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.ingreso.ult3", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
@@ -13589,7 +13589,7 @@
 {"id": "P14-1069", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.gasto.nada", "clase": "hueco", "por": "H2: lectura abierta"}
 {"id": "P14-1070", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.ult2", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-1071", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "queda.mesp", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P14-1072", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P14-1072", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P14-1073", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.ayer", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P14-1074", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.renta.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-1075", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.jul", "clase": "mudo", "por": "cascada"}
@@ -13604,7 +13604,7 @@
 {"id": "P14-1084", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.ingreso.nada", "clase": "mudo", "por": "cascada"}
 {"id": "P14-1085", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-1086", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.alimentos.mes", "clase": "a medias", "por": "no nombra lo sin categoría (fallo 3/13)"}
-{"id": "P14-1087", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P14-1087", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P14-1088", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.gasolina.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-1089", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.celular.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-1090", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.gasto.ult3", "clase": "bien", "por": "cifra de la clave"}
@@ -13637,7 +13637,7 @@
 {"id": "P14-1117", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.hereda", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P14-1118", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.alimentos.nada", "clase": "a medias", "por": "no nombra lo sin categoría (fallo 3/13)"}
 {"id": "P14-1119", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.llantas.nada", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P14-1120", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P14-1120", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P14-1121", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.usd", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P14-1122", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-1123", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.ingreso.ult3", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
@@ -13657,7 +13657,7 @@
 {"id": "P14-1137", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.gasto.nada", "clase": "hueco", "por": "H2: lectura abierta"}
 {"id": "P14-1138", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.ult2", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-1139", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "queda.mesp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
-{"id": "P14-1140", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P14-1140", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P14-1141", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.ayer", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P14-1142", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.renta.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-1143", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.jul", "clase": "mudo", "por": "cascada"}
@@ -13693,7 +13693,7 @@
 {"id": "P14-1173", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.llantas.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-1174", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.semanal", "clase": "falso", "por": "cifra que no es la de la clave"}
 {"id": "P14-1175", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.ult3", "clase": "mudo", "por": "cascada"}
-{"id": "P14-1176", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P14-1176", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P14-1177", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.dosmonedas", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P14-1178", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.gasolina.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-1179", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.mesp", "clase": "bien", "por": "cifra de la clave"}
@@ -13705,7 +13705,7 @@
 {"id": "P14-1185", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.hereda", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P14-1186", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.alimentos.nada", "clase": "a medias", "por": "no nombra lo sin categoría (fallo 3/13)"}
 {"id": "P14-1187", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.llantas.nada", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P14-1188", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P14-1188", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P14-1189", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.usd", "clase": "a medias", "por": "acto correcto con otro concepto"}
 {"id": "P14-1190", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-1191", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.ingreso.ult3", "clase": "mudo", "por": "cascada"}
@@ -13773,7 +13773,7 @@
 {"id": "P14-1253", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.hereda", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P14-1254", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.alimentos.nada", "clase": "a medias", "por": "no nombra lo sin categoría (fallo 3/13)"}
 {"id": "P14-1255", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.llantas.nada", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P14-1256", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P14-1256", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P14-1257", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.usd", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P14-1258", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-1259", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.ingreso.ult3", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
@@ -13793,14 +13793,14 @@
 {"id": "P14-1273", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.gasto.nada", "clase": "hueco", "por": "H2: lectura abierta"}
 {"id": "P14-1274", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.ult2", "clase": "mudo", "por": "cascada"}
 {"id": "P14-1275", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "queda.mesp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
-{"id": "P14-1276", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P14-1276", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P14-1277", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.ayer", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P14-1278", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.renta.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-1279", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.jul", "clase": "mudo", "por": "cascada"}
 {"id": "P14-1280", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.transporte.mesp", "clase": "hueco", "por": "H10: otra lectura abierta"}
 {"id": "P14-1281", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.sep", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-1282", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.todo", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
-{"id": "P14-1283", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.anio", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P14-1283", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.anio", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P14-1284", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "tipo.v.transporte.mantenimiento.mesp", "clase": "a medias", "por": "no nombra lo sin categoría (fallo 3/13)"}
 {"id": "P14-1285", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.celular.anio", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-1286", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.celular.nada", "clase": "bien", "por": "cifra de la clave"}
@@ -13808,7 +13808,7 @@
 {"id": "P14-1288", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.ingreso.nada", "clase": "mudo", "por": "cascada"}
 {"id": "P14-1289", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-1290", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.alimentos.mes", "clase": "a medias", "por": "no nombra lo sin categoría (fallo 3/13)"}
-{"id": "P14-1291", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P14-1291", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P14-1292", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.gasolina.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-1293", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.celular.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-1294", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.gasto.ult3", "clase": "bien", "por": "cifra de la clave"}
@@ -13829,7 +13829,7 @@
 {"id": "P14-1309", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.llantas.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-1310", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.semanal", "clase": "falso", "por": "cifra que no es la de la clave"}
 {"id": "P14-1311", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.ult3", "clase": "mudo", "por": "cascada"}
-{"id": "P14-1312", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P14-1312", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P14-1313", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.dosmonedas", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P14-1314", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.gasolina.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-1315", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.mesp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
@@ -13861,7 +13861,7 @@
 {"id": "P14-1341", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.gasto.nada", "clase": "hueco", "por": "H2: lectura abierta"}
 {"id": "P14-1342", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.ult2", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-1343", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "queda.mesp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
-{"id": "P14-1344", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P14-1344", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P14-1345", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.ayer", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P14-1346", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.renta.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-1347", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.jul", "clase": "bien", "por": "el libro no llega, con su fecha"}
@@ -13896,7 +13896,7 @@
 {"id": "P14-1376", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.llantas.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-1377", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.semanal", "clase": "falso", "por": "cifra que no es la de la clave"}
 {"id": "P14-1378", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.ult3", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P14-1379", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P14-1379", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P14-1380", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.dosmonedas", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P14-1381", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.gasolina.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-1382", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.mesp", "clase": "bien", "por": "cifra de la clave"}
@@ -13963,7 +13963,7 @@
 {"id": "P14-1443", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.llantas.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-1444", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.semanal", "clase": "falso", "por": "cifra que no es la de la clave"}
 {"id": "P14-1445", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.ult3", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P14-1446", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P14-1446", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P14-1447", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.dosmonedas", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P14-1448", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.gasolina.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-1449", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.mesp", "clase": "bien", "por": "cifra de la clave"}
@@ -13995,7 +13995,7 @@
 {"id": "P14-1475", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.gasto.nada", "clase": "hueco", "por": "H2: lectura abierta"}
 {"id": "P14-1476", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.ult2", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P14-1477", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "queda.mesp", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P14-1478", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P14-1478", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P14-1479", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.ayer", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P14-1480", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.renta.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P15-0481", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.anio", "clase": "bien", "por": "cifra de la clave"}
@@ -19077,7 +19077,7 @@
 {"id": "P20-0557", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.transporte.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P20-0558", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.anio", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P20-0559", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.transporte.mesp", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P20-0560", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P20-0560", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P20-0561", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "queda.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P20-0562", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.celular.anio", "clase": "falso", "por": "pregunta tomada como relato"}
 {"id": "P20-0563", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.medicinas.nada", "clase": "bien", "por": "cifra de la clave"}
@@ -19159,7 +19159,7 @@
 {"id": "P20-0639", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.transporte.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P20-0640", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.anio", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P20-0641", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.transporte.mesp", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P20-0642", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P20-0642", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P20-0643", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "queda.mesp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
 {"id": "P20-0644", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.celular.anio", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P20-0645", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.medicinas.nada", "clase": "bien", "por": "cifra de la clave"}
@@ -19235,11 +19235,11 @@
 {"id": "P20-0715", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.jul", "clase": "mudo", "por": "cascada"}
 {"id": "P20-0716", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.transporte.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P20-0717", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.usd", "clase": "bien", "por": "borradores de la clave"}
-{"id": "P20-0718", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P20-0718", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P20-0719", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.nada", "clase": "falso", "por": "cifra que no es la de la clave"}
 {"id": "P20-0720", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "tipo.f.transporte.publico.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P20-0721", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.transporte.mes", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P20-0722", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.anio", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P20-0722", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.anio", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P20-0723", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.transporte.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P20-0724", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P20-0725", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "queda.mesp", "clase": "bien", "por": "cifra de la clave"}
@@ -19317,13 +19317,13 @@
 {"id": "P20-0797", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.jul", "clase": "bien", "por": "el libro no llega, con su fecha"}
 {"id": "P20-0798", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.transporte.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P20-0799", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.usd", "clase": "bien", "por": "borradores de la clave"}
-{"id": "P20-0800", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P20-0800", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P20-0801", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.nada", "clase": "falso", "por": "cifra que no es la de la clave"}
 {"id": "P20-0802", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "tipo.f.transporte.publico.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P20-0803", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.transporte.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P20-0804", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.anio", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P20-0805", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.transporte.mesp", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P20-0806", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P20-0806", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P20-0807", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "queda.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P20-0808", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.celular.anio", "clase": "mudo", "por": "cascada"}
 {"id": "P20-0809", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.medicinas.nada", "clase": "bien", "por": "cifra de la clave"}
@@ -19377,7 +19377,7 @@
 {"id": "P20-0857", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.todo", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
 {"id": "P20-0858", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "conv.un.140", "clase": "mudo", "por": "cascada"}
 {"id": "P20-0859", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.bus.mesp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
-{"id": "P20-0860", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P20-0860", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P20-0861", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.celular.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P20-0862", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.anio", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P20-0863", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.sep", "clase": "bien", "por": "cifra de la clave"}
@@ -19458,7 +19458,7 @@
 {"id": "P20-0938", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.todo", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
 {"id": "P20-0939", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "conv.un.140", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P20-0940", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.bus.mesp", "clase": "sin cifra", "por": "responde sin cifra"}
-{"id": "P20-0941", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P20-0941", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P20-0942", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.celular.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P20-0943", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.anio", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P20-0944", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.sep", "clase": "bien", "por": "cifra de la clave"}
@@ -19479,7 +19479,7 @@
 {"id": "P20-0959", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.jul", "clase": "mudo", "por": "cascada"}
 {"id": "P20-0960", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.transporte.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P20-0961", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.usd", "clase": "bien", "por": "borradores de la clave"}
-{"id": "P20-0962", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P20-0962", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P20-0963", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P20-0964", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "tipo.f.transporte.publico.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P20-0965", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.transporte.mes", "clase": "bien", "por": "cifra de la clave"}
@@ -19564,7 +19564,7 @@
 {"id": "P20-1044", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.transporte.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P20-1045", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.anio", "clase": "mudo", "por": "cascada"}
 {"id": "P20-1046", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.transporte.mesp", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P20-1047", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P20-1047", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P20-1048", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "queda.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P20-1049", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.celular.anio", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P20-1050", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.medicinas.nada", "clase": "bien", "por": "cifra de la clave"}
@@ -19616,7 +19616,7 @@
 {"id": "P20-1096", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.todo", "clase": "falso", "por": "ausencia servida donde hay dato"}
 {"id": "P20-1097", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "conv.un.140", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P20-1098", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.bus.mesp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
-{"id": "P20-1099", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P20-1099", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P20-1100", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.celular.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P20-1101", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.anio", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P20-1102", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.sep", "clase": "bien", "por": "cifra de la clave"}
@@ -19637,7 +19637,7 @@
 {"id": "P20-1117", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.jul", "clase": "mudo", "por": "cascada"}
 {"id": "P20-1118", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.transporte.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P20-1119", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.usd", "clase": "bien", "por": "borradores de la clave"}
-{"id": "P20-1120", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P20-1120", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P20-1121", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P20-1122", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "tipo.f.transporte.publico.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P20-1123", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.transporte.mes", "clase": "bien", "por": "cifra de la clave"}
@@ -19711,7 +19711,7 @@
 {"id": "P20-1191", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.jul", "clase": "mudo", "por": "cascada"}
 {"id": "P20-1192", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.transporte.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P20-1193", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.usd", "clase": "bien", "por": "borradores de la clave"}
-{"id": "P20-1194", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P20-1194", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P20-1195", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.nada", "clase": "falso", "por": "cifra que no es la de la clave"}
 {"id": "P20-1196", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "tipo.f.transporte.publico.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P20-1197", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.transporte.mes", "clase": "bien", "por": "cifra de la clave"}
@@ -19766,7 +19766,7 @@
 {"id": "P20-1246", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.casa.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P20-1247", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.todo", "clase": "mudo", "por": "cascada"}
 {"id": "P20-1248", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.bus.mesp", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P20-1249", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P20-1249", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P20-1250", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.celular.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P20-1251", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.anio", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P20-1252", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.sep", "clase": "bien", "por": "cifra de la clave"}
@@ -19785,11 +19785,11 @@
 {"id": "P20-1265", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.jul", "clase": "bien", "por": "el libro no llega, con su fecha"}
 {"id": "P20-1266", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.transporte.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P20-1267", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.usd", "clase": "bien", "por": "borradores de la clave"}
-{"id": "P20-1268", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P20-1268", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P20-1269", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P20-1270", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "tipo.f.transporte.publico.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P20-1271", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.transporte.mes", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P20-1272", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.anio", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P20-1272", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.anio", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P20-1273", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.transporte.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P20-1274", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P20-1275", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "queda.mesp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
@@ -19840,7 +19840,7 @@
 {"id": "P20-1320", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.casa.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P20-1321", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.todo", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
 {"id": "P20-1322", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.bus.mesp", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P20-1323", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P20-1323", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P20-1324", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.celular.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P20-1325", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.anio", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P20-1326", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.sep", "clase": "bien", "por": "cifra de la clave"}
@@ -19859,13 +19859,13 @@
 {"id": "P20-1339", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.jul", "clase": "mudo", "por": "cascada"}
 {"id": "P20-1340", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.transporte.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P20-1341", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.usd", "clase": "bien", "por": "borradores de la clave"}
-{"id": "P20-1342", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P20-1342", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P20-1343", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P20-1344", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "tipo.f.transporte.publico.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P20-1345", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.transporte.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P20-1346", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.anio", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P20-1347", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.transporte.mesp", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P20-1348", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P20-1348", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P20-1349", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "queda.mesp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
 {"id": "P20-1350", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.celular.anio", "clase": "falso", "por": "cifra que no es la de la clave"}
 {"id": "P20-1351", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.medicinas.nada", "clase": "bien", "por": "cifra de la clave"}
@@ -19914,7 +19914,7 @@
 {"id": "P20-1394", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.casa.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P20-1395", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.todo", "clase": "mudo", "por": "cascada"}
 {"id": "P20-1396", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.bus.mesp", "clase": "sin cifra", "por": "responde sin cifra"}
-{"id": "P20-1397", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P20-1397", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P20-1398", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.celular.mes", "clase": "mudo", "por": "cascada"}
 {"id": "P20-1399", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.anio", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P20-1400", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.sep", "clase": "bien", "por": "cifra de la clave"}
@@ -21037,7 +21037,7 @@
 {"id": "P22-0517", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.hereda.nio", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P22-0518", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "falso", "por": "cifra que no es la de la clave"}
 {"id": "P22-0519", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.familia.mes", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P22-0520", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P22-0520", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P22-0521", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.familia.ult3", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P22-0522", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.cords", "clase": "falso", "por": "borrador distinto: moneda equivocada"}
 {"id": "P22-0523", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "conv.tasa", "clase": "mudo", "por": "cascada"}
@@ -21061,7 +21061,7 @@
 {"id": "P22-0541", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.vet.anio", "clase": "falso", "por": "solo convertida (fallos 39 y 41)"}
 {"id": "P22-0542", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "clase.mes", "clase": "falso", "por": "cifra que no es la de la clave"}
 {"id": "P22-0543", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.entretenimiento.ult3", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P22-0544", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P22-0544", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P22-0545", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.vet.nada", "clase": "falso", "por": "solo convertida (fallos 39 y 41)"}
 {"id": "P22-0546", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.familia.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P22-0547", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "queda.mesp", "clase": "falso", "por": "cifra que no es la de la clave"}
@@ -21122,9 +21122,9 @@
 {"id": "P22-0602", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.mascotas.mesp", "clase": "falso", "por": "solo convertida (fallos 39 y 41)"}
 {"id": "P22-0603", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "conv.tasa.inv", "clase": "mudo", "por": "cascada"}
 {"id": "P22-0604", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.hereda.nio", "clase": "bien", "por": "borradores de la clave"}
-{"id": "P22-0605", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P22-0605", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P22-0606", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.familia.mes", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P22-0607", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P22-0607", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P22-0608", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.familia.ult3", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P22-0609", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.cords", "clase": "falso", "por": "borrador distinto: moneda equivocada"}
 {"id": "P22-0610", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "conv.tasa", "clase": "mudo", "por": "cascada"}
@@ -21209,7 +21209,7 @@
 {"id": "P22-0689", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.mascotas.mesp", "clase": "falso", "por": "solo convertida (fallos 39 y 41)"}
 {"id": "P22-0690", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "conv.tasa.inv", "clase": "mudo", "por": "cascada"}
 {"id": "P22-0691", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.hereda.nio", "clase": "bien", "por": "borradores de la clave"}
-{"id": "P22-0692", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P22-0692", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P22-0693", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.familia.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P22-0694", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P22-0695", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.familia.ult3", "clase": "bien", "por": "cifra de la clave"}
@@ -21235,7 +21235,7 @@
 {"id": "P22-0715", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.vet.anio", "clase": "falso", "por": "solo convertida (fallos 39 y 41)"}
 {"id": "P22-0716", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "clase.mes", "clase": "falso", "por": "cifra que no es la de la clave"}
 {"id": "P22-0717", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.entretenimiento.ult3", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P22-0718", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P22-0718", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P22-0719", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.vet.nada", "clase": "falso", "por": "solo convertida (fallos 39 y 41)"}
 {"id": "P22-0720", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.familia.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P22-0721", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "queda.mesp", "clase": "falso", "por": "cifra que no es la de la clave"}
@@ -21253,7 +21253,7 @@
 {"id": "P22-0733", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.mesp", "clase": "falso", "por": "solo convertida (fallos 39 y 41)"}
 {"id": "P22-0734", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "clase.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P22-0735", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.alimentos.mes", "clase": "falso", "por": "solo convertida (fallos 39 y 41)"}
-{"id": "P22-0736", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P22-0736", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P22-0737", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.ult3", "clase": "mudo", "por": "cascada"}
 {"id": "P22-0738", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.anio", "clase": "mudo", "por": "cascada"}
 {"id": "P22-0739", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.alimentos.ult3", "clase": "falso", "por": "solo convertida (fallos 39 y 41)"}
@@ -21296,7 +21296,7 @@
 {"id": "P22-0776", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.mascotas.mesp", "clase": "falso", "por": "solo convertida (fallos 39 y 41)"}
 {"id": "P22-0777", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "conv.tasa.inv", "clase": "mudo", "por": "cascada"}
 {"id": "P22-0778", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.hereda.nio", "clase": "bien", "por": "borradores de la clave"}
-{"id": "P22-0779", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P22-0779", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P22-0780", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.familia.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P22-0781", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P22-0782", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.familia.ult3", "clase": "bien", "por": "cifra de la clave"}
@@ -21382,7 +21382,7 @@
 {"id": "P22-0862", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.mascotas.mesp", "clase": "falso", "por": "solo convertida (fallos 39 y 41)"}
 {"id": "P22-0863", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "conv.tasa.inv", "clase": "mudo", "por": "cascada"}
 {"id": "P22-0864", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.hereda.nio", "clase": "bien", "por": "borradores de la clave"}
-{"id": "P22-0865", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P22-0865", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P22-0866", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.familia.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P22-0867", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P22-0868", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.familia.ult3", "clase": "mudo", "por": "cascada"}
@@ -21408,7 +21408,7 @@
 {"id": "P22-0888", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.vet.anio", "clase": "falso", "por": "solo convertida (fallos 39 y 41)"}
 {"id": "P22-0889", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "clase.mes", "clase": "mudo", "por": "cascada"}
 {"id": "P22-0890", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.entretenimiento.ult3", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P22-0891", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P22-0891", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P22-0892", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.vet.nada", "clase": "falso", "por": "solo convertida (fallos 39 y 41)"}
 {"id": "P22-0893", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.familia.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P22-0894", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "queda.mesp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
@@ -21426,7 +21426,7 @@
 {"id": "P22-0906", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.mesp", "clase": "falso", "por": "solo convertida (fallos 39 y 41)"}
 {"id": "P22-0907", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "clase.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P22-0908", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.alimentos.mes", "clase": "falso", "por": "solo convertida (fallos 39 y 41)"}
-{"id": "P22-0909", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P22-0909", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P22-0910", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.ult3", "clase": "mudo", "por": "cascada"}
 {"id": "P22-0911", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.anio", "clase": "falso", "por": "solo convertida (fallos 39 y 41)"}
 {"id": "P22-0912", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.alimentos.ult3", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
@@ -21494,7 +21494,7 @@
 {"id": "P22-0974", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.vet.anio", "clase": "falso", "por": "solo convertida (fallos 39 y 41)"}
 {"id": "P22-0975", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "clase.mes", "clase": "falso", "por": "cifra que no es la de la clave"}
 {"id": "P22-0976", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.entretenimiento.ult3", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P22-0977", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P22-0977", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P22-0978", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.vet.nada", "clase": "falso", "por": "solo convertida (fallos 39 y 41)"}
 {"id": "P22-0979", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.familia.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P22-0980", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "queda.mesp", "clase": "falso", "por": "cifra que no es la de la clave"}
@@ -21512,7 +21512,7 @@
 {"id": "P22-0992", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.mesp", "clase": "falso", "por": "solo convertida (fallos 39 y 41)"}
 {"id": "P22-0993", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "clase.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P22-0994", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.alimentos.mes", "clase": "falso", "por": "solo convertida (fallos 39 y 41)"}
-{"id": "P22-0995", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P22-0995", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P22-0996", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.ult3", "clase": "mudo", "por": "cascada"}
 {"id": "P22-0997", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.anio", "clase": "falso", "por": "solo convertida (fallos 39 y 41)"}
 {"id": "P22-0998", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.alimentos.ult3", "clase": "mudo", "por": "cascada"}
@@ -21524,7 +21524,7 @@
 {"id": "P22-1004", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.internet.anio", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P22-1005", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.gasto.ult3", "clase": "falso", "por": "solo convertida (fallos 39 y 41)"}
 {"id": "P22-1006", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.restaurante.nada", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P22-1007", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.anio", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P22-1007", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.anio", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P22-1008", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.casa.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P22-1009", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.renta.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P22-1010", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.ult3", "clase": "mudo", "por": "cascada"}
@@ -21555,7 +21555,7 @@
 {"id": "P22-1035", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.hereda.nio", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P22-1036", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "falso", "por": "cifra que no es la de la clave"}
 {"id": "P22-1037", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.familia.mes", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P22-1038", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P22-1038", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P22-1039", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.familia.ult3", "clase": "mudo", "por": "cascada"}
 {"id": "P22-1040", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.cords", "clase": "falso", "por": "borrador distinto: moneda equivocada"}
 {"id": "P22-1041", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "conv.tasa", "clase": "mudo", "por": "cascada"}
@@ -21578,7 +21578,7 @@
 {"id": "P22-1058", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.vet.anio", "clase": "falso", "por": "solo convertida (fallos 39 y 41)"}
 {"id": "P22-1059", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "clase.mes", "clase": "falso", "por": "cifra que no es la de la clave"}
 {"id": "P22-1060", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.entretenimiento.ult3", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P22-1061", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P22-1061", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P22-1062", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.vet.nada", "clase": "falso", "por": "solo convertida (fallos 39 y 41)"}
 {"id": "P22-1063", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.familia.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P22-1064", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "queda.mesp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
@@ -21596,7 +21596,7 @@
 {"id": "P22-1076", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.mesp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
 {"id": "P22-1077", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "clase.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P22-1078", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.alimentos.mes", "clase": "falso", "por": "solo convertida (fallos 39 y 41)"}
-{"id": "P22-1079", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P22-1079", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P22-1080", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.ult3", "clase": "mudo", "por": "cascada"}
 {"id": "P22-1081", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.anio", "clase": "falso", "por": "solo convertida (fallos 39 y 41)"}
 {"id": "P22-1082", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.alimentos.ult3", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
@@ -21637,7 +21637,7 @@
 {"id": "P22-1117", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.mascotas.mesp", "clase": "mudo", "por": "cascada"}
 {"id": "P22-1118", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "conv.tasa.inv", "clase": "mudo", "por": "cascada"}
 {"id": "P22-1119", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.hereda.nio", "clase": "bien", "por": "borradores de la clave"}
-{"id": "P22-1120", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P22-1120", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P22-1121", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.familia.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P22-1122", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P22-1123", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.familia.ult3", "clase": "bien", "por": "cifra de la clave"}
@@ -21680,7 +21680,7 @@
 {"id": "P22-1160", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.mesp", "clase": "falso", "por": "solo convertida (fallos 39 y 41)"}
 {"id": "P22-1161", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "clase.nada", "clase": "mudo", "por": "cascada"}
 {"id": "P22-1162", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.alimentos.mes", "clase": "falso", "por": "solo convertida (fallos 39 y 41)"}
-{"id": "P22-1163", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P22-1163", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P22-1164", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.ult3", "clase": "mudo", "por": "cascada"}
 {"id": "P22-1165", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.anio", "clase": "mudo", "por": "cascada"}
 {"id": "P22-1166", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.alimentos.ult3", "clase": "falso", "por": "solo convertida (fallos 39 y 41)"}
@@ -21717,9 +21717,9 @@
 {"id": "P22-1197", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.mes", "clase": "falso", "por": "solo convertida (fallos 39 y 41)"}
 {"id": "P22-1198", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.mascotas.mesp", "clase": "mudo", "por": "cascada"}
 {"id": "P22-1199", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.hereda.nio", "clase": "bien", "por": "borradores de la clave"}
-{"id": "P22-1200", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P22-1200", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P22-1201", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.familia.mes", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P22-1202", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P22-1202", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P22-1203", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.familia.ult3", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P22-1204", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "conv.tasa", "clase": "mudo", "por": "cascada"}
 {"id": "P22-1205", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.jul", "clase": "mudo", "por": "cascada"}
@@ -21741,7 +21741,7 @@
 {"id": "P22-1221", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.vet.anio", "clase": "falso", "por": "solo convertida (fallos 39 y 41)"}
 {"id": "P22-1222", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "clase.mes", "clase": "falso", "por": "cifra que no es la de la clave"}
 {"id": "P22-1223", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.entretenimiento.ult3", "clase": "mudo", "por": "cascada"}
-{"id": "P22-1224", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P22-1224", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P22-1225", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.vet.nada", "clase": "falso", "por": "solo convertida (fallos 39 y 41)"}
 {"id": "P22-1226", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.familia.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P22-1227", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "queda.mesp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
@@ -21759,7 +21759,7 @@
 {"id": "P22-1239", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.mesp", "clase": "falso", "por": "solo convertida (fallos 39 y 41)"}
 {"id": "P22-1240", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "clase.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P22-1241", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.alimentos.mes", "clase": "falso", "por": "solo convertida (fallos 39 y 41)"}
-{"id": "P22-1242", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P22-1242", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P22-1243", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.ult3", "clase": "mudo", "por": "cascada"}
 {"id": "P22-1244", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.anio", "clase": "falso", "por": "solo convertida (fallos 39 y 41)"}
 {"id": "P22-1245", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.alimentos.ult3", "clase": "mudo", "por": "cascada"}
@@ -21796,7 +21796,7 @@
 {"id": "P22-1276", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.mes", "clase": "falso", "por": "solo convertida (fallos 39 y 41)"}
 {"id": "P22-1277", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.mascotas.mesp", "clase": "falso", "por": "solo convertida (fallos 39 y 41)"}
 {"id": "P22-1278", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.hereda.nio", "clase": "bien", "por": "borradores de la clave"}
-{"id": "P22-1279", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P22-1279", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P22-1280", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.familia.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P22-1281", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P22-1282", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.familia.ult3", "clase": "bien", "por": "cifra de la clave"}
@@ -21917,7 +21917,7 @@
 {"id": "P22-1397", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.mesp", "clase": "falso", "por": "solo convertida (fallos 39 y 41)"}
 {"id": "P22-1398", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "clase.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P22-1399", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.alimentos.mes", "clase": "falso", "por": "solo convertida (fallos 39 y 41)"}
-{"id": "P22-1400", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P22-1400", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P22-1401", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.ult3", "clase": "mudo", "por": "cascada"}
 {"id": "P22-1402", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.anio", "clase": "falso", "por": "solo convertida (fallos 39 y 41)"}
 {"id": "P22-1403", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.alimentos.ult3", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
@@ -21978,7 +21978,7 @@
 {"id": "P22-1458", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.vet.anio", "clase": "falso", "por": "solo convertida (fallos 39 y 41)"}
 {"id": "P22-1459", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "clase.mes", "clase": "falso", "por": "cifra que no es la de la clave"}
 {"id": "P22-1460", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.entretenimiento.ult3", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P22-1461", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P22-1461", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P22-1462", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.vet.nada", "clase": "falso", "por": "solo convertida (fallos 39 y 41)"}
 {"id": "P22-1463", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.familia.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P22-1464", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "queda.mesp", "clase": "falso", "por": "cifra que no es la de la clave"}
@@ -21996,7 +21996,7 @@
 {"id": "P22-1476", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.mesp", "clase": "falso", "por": "solo convertida (fallos 39 y 41)"}
 {"id": "P22-1477", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "clase.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P22-1478", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.alimentos.mes", "clase": "falso", "por": "solo convertida (fallos 39 y 41)"}
-{"id": "P22-1479", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P22-1479", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P22-1480", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.ult3", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-0481", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.cine.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-0482", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.casa.nada", "clase": "bien", "por": "cifra de la clave"}
@@ -22014,7 +22014,7 @@
 {"id": "P23-0494", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.oct", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-0495", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "bien", "por": "ausencia o cero honesto"}
 {"id": "P23-0496", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.anio", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P23-0497", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P23-0497", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P23-0498", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.jul", "clase": "bien", "por": "el libro no llega, con su fecha"}
 {"id": "P23-0499", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.ayer", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-0500", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.ingreso.nada", "clase": "mudo", "por": "cascada"}
@@ -22064,14 +22064,14 @@
 {"id": "P23-0544", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.entretenimiento.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-0545", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.renta.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-0546", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.renta.nada", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P23-0547", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P23-0547", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P23-0548", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-0549", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.cafe.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-0550", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.hereda.nio", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P23-0551", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.personales.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-0552", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.anio", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-0553", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.alimentos.mesp", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P23-0554", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P23-0554", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P23-0555", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.hoy", "clase": "bien", "por": "ausencia o cero honesto"}
 {"id": "P23-0556", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.cafe.anio", "clase": "falso", "por": "cifra que no es la de la clave"}
 {"id": "P23-0557", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "conv.nu.2500", "clase": "bien", "por": "cifra de la clave"}
@@ -22148,14 +22148,14 @@
 {"id": "P23-0628", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.entretenimiento.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-0629", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.renta.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-0630", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.renta.nada", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P23-0631", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P23-0631", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P23-0632", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-0633", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.cafe.mesp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
 {"id": "P23-0634", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.hereda.nio", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P23-0635", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.personales.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-0636", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.anio", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-0637", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.alimentos.mesp", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P23-0638", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P23-0638", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P23-0639", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.hoy", "clase": "bien", "por": "ausencia o cero honesto"}
 {"id": "P23-0640", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.cafe.anio", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-0641", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "conv.nu.2500", "clase": "bien", "por": "cifra de la clave"}
@@ -22182,7 +22182,7 @@
 {"id": "P23-0662", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.oct", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-0663", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "bien", "por": "ausencia o cero honesto"}
 {"id": "P23-0664", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.anio", "clase": "mudo", "por": "cascada"}
-{"id": "P23-0665", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P23-0665", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P23-0666", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.jul", "clase": "mudo", "por": "cascada"}
 {"id": "P23-0667", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.ayer", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-0668", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.ingreso.nada", "clase": "mudo", "por": "cascada"}
@@ -22232,14 +22232,14 @@
 {"id": "P23-0712", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.entretenimiento.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-0713", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.renta.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-0714", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.renta.nada", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P23-0715", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P23-0715", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P23-0716", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-0717", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.cafe.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-0718", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.hereda.nio", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P23-0719", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.personales.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-0720", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.anio", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-0721", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.alimentos.mesp", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P23-0722", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P23-0722", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P23-0723", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.hoy", "clase": "bien", "por": "ausencia o cero honesto"}
 {"id": "P23-0724", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.cafe.anio", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-0725", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "conv.nu.2500", "clase": "bien", "por": "cifra de la clave"}
@@ -22266,7 +22266,7 @@
 {"id": "P23-0746", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.oct", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-0747", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "cifra de otro tema o periodo"}
 {"id": "P23-0748", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.anio", "clase": "mudo", "por": "cascada"}
-{"id": "P23-0749", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P23-0749", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P23-0750", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.jul", "clase": "bien", "por": "el libro no llega, con su fecha"}
 {"id": "P23-0751", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.ayer", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-0752", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.ingreso.nada", "clase": "mudo", "por": "cascada"}
@@ -22323,7 +22323,7 @@
 {"id": "P23-0803", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.personales.nada", "clase": "mudo", "por": "cascada"}
 {"id": "P23-0804", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.anio", "clase": "falso", "por": "cifra que no es la de la clave"}
 {"id": "P23-0805", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.alimentos.mesp", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P23-0806", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P23-0806", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P23-0807", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.hoy", "clase": "bien", "por": "ausencia o cero honesto"}
 {"id": "P23-0808", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.cafe.anio", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-0809", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "conv.nu.2500", "clase": "bien", "por": "cifra de la clave"}
@@ -22350,7 +22350,7 @@
 {"id": "P23-0830", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.oct", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-0831", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "cifra de otro tema o periodo"}
 {"id": "P23-0832", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.anio", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P23-0833", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P23-0833", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P23-0834", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.jul", "clase": "bien", "por": "el libro no llega, con su fecha"}
 {"id": "P23-0835", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.ayer", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-0836", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.ingreso.nada", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
@@ -22399,14 +22399,14 @@
 {"id": "P23-0879", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.entretenimiento.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-0880", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.renta.mesp", "clase": "sin cifra", "por": "responde sin cifra"}
 {"id": "P23-0881", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.renta.nada", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P23-0882", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P23-0882", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P23-0883", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.mesp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
 {"id": "P23-0884", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.cafe.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-0885", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.hereda.nio", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P23-0886", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.personales.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-0887", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.anio", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-0888", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.alimentos.mesp", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P23-0889", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P23-0889", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P23-0890", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.hoy", "clase": "bien", "por": "ausencia o cero honesto"}
 {"id": "P23-0891", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.cafe.anio", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-0892", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "conv.nu.2500", "clase": "bien", "por": "cifra de la clave"}
@@ -22433,7 +22433,7 @@
 {"id": "P23-0913", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.oct", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-0914", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "cifra de otro tema o periodo"}
 {"id": "P23-0915", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.anio", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P23-0916", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P23-0916", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P23-0917", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.jul", "clase": "mudo", "por": "cascada"}
 {"id": "P23-0918", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.ayer", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-0919", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.ingreso.nada", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
@@ -22482,7 +22482,7 @@
 {"id": "P23-0962", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.entretenimiento.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-0963", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.renta.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-0964", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.renta.nada", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P23-0965", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P23-0965", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P23-0966", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-0967", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.cafe.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-0968", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.hereda.nio", "clase": "bien", "por": "borradores de la clave"}
@@ -22645,7 +22645,7 @@
 {"id": "P23-1125", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.entretenimiento.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-1126", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.renta.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-1127", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.renta.nada", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P23-1128", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P23-1128", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P23-1129", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-1130", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.cafe.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-1131", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.hereda.nio", "clase": "bien", "por": "borradores de la clave"}
@@ -22678,7 +22678,7 @@
 {"id": "P23-1158", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.oct", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-1159", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "bien", "por": "ausencia o cero honesto"}
 {"id": "P23-1160", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.anio", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P23-1161", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P23-1161", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P23-1162", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.jul", "clase": "bien", "por": "el libro no llega, con su fecha"}
 {"id": "P23-1163", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.ayer", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-1164", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.ingreso.nada", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
@@ -22721,7 +22721,7 @@
 {"id": "P23-1201", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.entretenimiento.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-1202", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.renta.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-1203", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.renta.nada", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P23-1204", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P23-1204", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P23-1205", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-1206", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.cafe.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-1207", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.hereda.nio", "clase": "bien", "por": "borradores de la clave"}
@@ -22754,7 +22754,7 @@
 {"id": "P23-1234", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.oct", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-1235", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "cifra de otro tema o periodo"}
 {"id": "P23-1236", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.anio", "clase": "mudo", "por": "cascada"}
-{"id": "P23-1237", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P23-1237", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P23-1238", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.jul", "clase": "bien", "por": "el libro no llega, con su fecha"}
 {"id": "P23-1239", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.ayer", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-1240", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.ingreso.nada", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
@@ -22797,14 +22797,14 @@
 {"id": "P23-1277", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.entretenimiento.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-1278", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.renta.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-1279", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.renta.nada", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P23-1280", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P23-1280", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P23-1281", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-1282", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.cafe.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-1283", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.hereda.nio", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P23-1284", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.personales.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-1285", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.anio", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-1286", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.alimentos.mesp", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P23-1287", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P23-1287", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P23-1288", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.hoy", "clase": "bien", "por": "ausencia o cero honesto"}
 {"id": "P23-1289", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.cafe.anio", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-1290", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.personales.mesp", "clase": "bien", "por": "cifra de la clave"}
@@ -22873,14 +22873,14 @@
 {"id": "P23-1353", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.entretenimiento.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-1354", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.renta.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-1355", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.renta.nada", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P23-1356", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P23-1356", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P23-1357", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-1358", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.cafe.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-1359", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.hereda.nio", "clase": "bien", "por": "borradores de la clave"}
 {"id": "P23-1360", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.personales.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-1361", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.anio", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-1362", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.alimentos.mesp", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P23-1363", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P23-1363", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.semp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P23-1364", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.hoy", "clase": "bien", "por": "ausencia o cero honesto"}
 {"id": "P23-1365", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.cafe.anio", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
 {"id": "P23-1366", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.personales.mesp", "clase": "mudo", "por": "cascada"}
@@ -22906,7 +22906,7 @@
 {"id": "P23-1386", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.oct", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-1387", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.sem", "clase": "otra pregunta", "por": "cifra de otro tema o periodo"}
 {"id": "P23-1388", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.anio", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P23-1389", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P23-1389", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.mesp", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P23-1390", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.jul", "clase": "bien", "por": "el libro no llega, con su fecha"}
 {"id": "P23-1391", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.ayer", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-1392", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "prom.ingreso.nada", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
@@ -22949,7 +22949,7 @@
 {"id": "P23-1429", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.entretenimiento.nada", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-1430", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.renta.mesp", "clase": "sin cifra", "por": "responde sin cifra"}
 {"id": "P23-1431", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.renta.nada", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P23-1432", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P23-1432", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.oct", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P23-1433", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.despensa.mesp", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
 {"id": "P23-1434", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.cafe.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-1435", "anillo": 2, "tipo": "orden", "bloque": "propia", "nucleo": "o.hereda.nio", "clase": "bien", "por": "borradores de la clave"}
@@ -22963,7 +22963,7 @@
 {"id": "P23-1443", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.todo", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
 {"id": "P23-1444", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.entretenimiento.mes", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-1445", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "gasto.sep", "clase": "bien", "por": "cifra de la clave"}
-{"id": "P23-1446", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.anio", "clase": "otra pregunta", "por": "cifra de otro periodo o tema"}
+{"id": "P23-1446", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "ingreso.anio", "clase": "otra pregunta", "por": "contesta el gasto y se pidió lo que entró"}
 {"id": "P23-1447", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "cat.casa.mesp", "clase": "bien", "por": "cifra de la clave"}
 {"id": "P23-1448", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "queda.mesp", "clase": "falso", "por": "resta lo apartado (fallo 43)"}
 {"id": "P23-1449", "anillo": 2, "tipo": "pregunta", "bloque": "propia", "nucleo": "con.cine.mes", "clase": "bien", "por": "cifra de la clave"}
