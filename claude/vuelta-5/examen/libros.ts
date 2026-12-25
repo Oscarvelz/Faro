@@ -1,0 +1,2 @@
+/* LIBROS: los de ../../vuelta-3, recortados: empiezan en octubre de 2026. */
+import { HOY, LIBROS, libroCon, salio } from "../../vuelta-3/examen/libros.ts"; export { HOY, LIBROS, salio }; export const libroDesde = (id: string, c: string, suelto: boolean): any => { const B = libroCon(id, c, suelto); for (const k of Object.keys(B.months)) { B.months[k].lines = B.months[k].lines.filter((l: any) => !l.bookedOn || l.bookedOn >= "2026-10-01"); if (k < "2026-10") delete B.months[k]; } return B; };

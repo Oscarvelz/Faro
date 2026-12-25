@@ -1,0 +1,144 @@
+{"id":"Z-es-01","lang":"es","libro":"N1a","con":"café molido","suelto":true,"q":"¿cuánto gasté en café molido en octubre del año pasado?","clave":{"t":"suma","minor":46800}}
+{"id":"Z-es-02","lang":"es","libro":"N2a","con":"café molido","suelto":true,"q":"¿cuánto pagué de café molido en diciembre?","clave":{"t":"suma","minor":36000}}
+{"id":"Z-es-03","lang":"es","libro":"N3a","con":"café molido","suelto":true,"q":"¿cuánto se me fue en café molido en marzo de 2025?","clave":{"t":"antes"}}
+{"id":"Z-es-04","lang":"es","libro":"N4a","con":"café molido","suelto":true,"q":"¿cuánto gasté en café molido hace dos meses?","clave":{"t":"suma","minor":94900}}
+{"id":"Z-es-f1","lang":"es","libro":"N1a","con":"café molido","suelto":true,"q":"¿cuánto gasté en total en agosto de 2026?","clave":{"t":"igual"}}
+{"id":"Z-es-f2","lang":"es","libro":"N2a","con":"café molido","suelto":true,"q":"¿cuándo empieza mi libro?","clave":{"t":"igual"}}
+{"id":"Z-es-05","lang":"es","libro":"N2a","con":"alquiler","suelto":false,"q":"¿cuánto pagué de alquiler en agosto de 2026?","clave":{"t":"antes"}}
+{"id":"Z-es-06","lang":"es","libro":"N3a","con":"alquiler","suelto":false,"q":"¿cuánto se me fue en alquiler en noviembre del año pasado?","clave":{"t":"suma","minor":28000}}
+{"id":"Z-es-07","lang":"es","libro":"N4a","con":"alquiler","suelto":false,"q":"¿cuánto gasté en alquiler en enero de este año?","clave":{"t":"suma","minor":390000}}
+{"id":"Z-es-08","lang":"es","libro":"N1a","con":"alquiler","suelto":false,"q":"¿cuánto pagué de alquiler en octubre del año pasado?","clave":{"t":"suma","minor":480000}}
+{"id":"Z-es-f3","lang":"es","libro":"N2a","con":"alquiler","suelto":false,"q":"¿cuánto gasté en patines en diciembre?","clave":{"t":"igual"}}
+{"id":"Z-es-f4","lang":"es","libro":"N3a","con":"alquiler","suelto":false,"q":"¿cuánto gané en 2025?","clave":{"t":"igual"}}
+{"id":"Z-es-09","lang":"es","libro":"N3a","con":"guardería","suelto":false,"q":"¿cuánto se me fue en guardería en diciembre?","clave":{"t":"suma","minor":28000}}
+{"id":"Z-es-10","lang":"es","libro":"N4a","con":"guardería","suelto":false,"q":"¿cuánto gasté en guardería en 2025?","clave":{"t":"antes"}}
+{"id":"Z-es-11","lang":"es","libro":"N1a","con":"guardería","suelto":false,"q":"¿cuánto pagué de guardería hace dos meses?","clave":{"t":"suma","minor":480000}}
+{"id":"Z-es-12","lang":"es","libro":"N2a","con":"guardería","suelto":false,"q":"¿cuánto se me fue en guardería en agosto de 2026?","clave":{"t":"antes"}}
+{"id":"Z-es-f5","lang":"es","libro":"N3a","con":"guardería","suelto":false,"q":"¿cuánto gasté en total en agosto de 2026?","clave":{"t":"igual"}}
+{"id":"Z-es-f6","lang":"es","libro":"N4a","con":"guardería","suelto":false,"q":"¿cuándo empieza mi libro?","clave":{"t":"igual"}}
+{"id":"Z-es-13","lang":"es","libro":"N4a","con":"lotería","suelto":true,"q":"¿cuánto gasté en lotería en noviembre del año pasado?","clave":{"t":"suma","minor":94400}}
+{"id":"Z-es-14","lang":"es","libro":"N1a","con":"lotería","suelto":true,"q":"¿cuánto pagué de lotería en marzo de 2025?","clave":{"t":"antes"}}
+{"id":"Z-es-15","lang":"es","libro":"N2a","con":"lotería","suelto":true,"q":"¿cuánto se me fue en lotería en octubre del año pasado?","clave":{"t":"suma","minor":30600}}
+{"id":"Z-es-16","lang":"es","libro":"N3a","con":"lotería","suelto":true,"q":"¿cuánto gasté en lotería en diciembre?","clave":{"t":"suma","minor":27000}}
+{"id":"Z-es-f7","lang":"es","libro":"N4a","con":"lotería","suelto":true,"q":"¿cuánto gasté en patines en diciembre?","clave":{"t":"igual"}}
+{"id":"Z-es-f8","lang":"es","libro":"N1a","con":"lotería","suelto":true,"q":"¿cuánto gané en 2025?","clave":{"t":"igual"}}
+{"id":"Z-es-17","lang":"es","libro":"N1a","con":"pañales de tela","suelto":false,"q":"¿cuánto pagué de pañales de tela en 2025?","clave":{"t":"antes"}}
+{"id":"Z-es-18","lang":"es","libro":"N2a","con":"pañales de tela","suelto":false,"q":"¿cuánto se me fue en pañales de tela en enero de este año?","clave":{"t":"suma","minor":31000}}
+{"id":"Z-es-19","lang":"es","libro":"N3a","con":"pañales de tela","suelto":false,"q":"¿cuánto gasté en pañales de tela en agosto de 2026?","clave":{"t":"antes"}}
+{"id":"Z-es-20","lang":"es","libro":"N4a","con":"pañales de tela","suelto":false,"q":"¿cuánto pagué de pañales de tela en noviembre del año pasado?","clave":{"t":"suma","minor":390000}}
+{"id":"Z-es-f9","lang":"es","libro":"N1a","con":"pañales de tela","suelto":false,"q":"¿cuánto gasté en total en agosto de 2026?","clave":{"t":"igual"}}
+{"id":"Z-es-f10","lang":"es","libro":"N2a","con":"pañales de tela","suelto":false,"q":"¿cuándo empieza mi libro?","clave":{"t":"igual"}}
+{"id":"Z-es-21","lang":"es","libro":"N2a","con":"renta","suelto":false,"q":"¿cuánto se me fue en renta en marzo de 2025?","clave":{"t":"antes"}}
+{"id":"Z-es-22","lang":"es","libro":"N3a","con":"renta","suelto":false,"q":"¿cuánto gasté en renta hace dos meses?","clave":{"t":"suma","minor":28000}}
+{"id":"Z-es-23","lang":"es","libro":"N4a","con":"renta","suelto":false,"q":"¿cuánto pagué de renta en diciembre?","clave":{"t":"suma","minor":390000}}
+{"id":"Z-es-24","lang":"es","libro":"N1a","con":"renta","suelto":false,"q":"¿cuánto se me fue en renta en 2025?","clave":{"t":"antes"}}
+{"id":"Z-es-f11","lang":"es","libro":"N2a","con":"renta","suelto":false,"q":"¿cuánto gasté en patines en diciembre?","clave":{"t":"igual"}}
+{"id":"Z-es-f12","lang":"es","libro":"N3a","con":"renta","suelto":false,"q":"¿cuánto gané en 2025?","clave":{"t":"igual"}}
+{"id":"Z-es-25","lang":"es","libro":"N3a","con":"ahorro del club","suelto":true,"q":"¿cuánto gasté en ahorro del club en enero de este año?","clave":{"t":"suma","minor":29100}}
+{"id":"Z-es-26","lang":"es","libro":"N4a","con":"ahorro del club","suelto":true,"q":"¿cuánto pagué de ahorro del club en octubre del año pasado?","clave":{"t":"suma","minor":107600}}
+{"id":"Z-es-27","lang":"es","libro":"N1a","con":"ahorro del club","suelto":true,"q":"¿cuánto se me fue en ahorro del club en noviembre del año pasado?","clave":{"t":"suma","minor":43700}}
+{"id":"Z-es-28","lang":"es","libro":"N2a","con":"ahorro del club","suelto":true,"q":"¿cuánto gasté en ahorro del club en marzo de 2025?","clave":{"t":"antes"}}
+{"id":"Z-es-f13","lang":"es","libro":"N3a","con":"ahorro del club","suelto":true,"q":"¿cuánto gasté en total en agosto de 2026?","clave":{"t":"igual"}}
+{"id":"Z-es-f14","lang":"es","libro":"N4a","con":"ahorro del club","suelto":true,"q":"¿cuándo empieza mi libro?","clave":{"t":"igual"}}
+{"id":"Z-es-29","lang":"es","libro":"N4a","con":"tornillos","suelto":false,"q":"¿cuánto pagué de tornillos hace dos meses?","clave":{"t":"suma","minor":390000}}
+{"id":"Z-es-30","lang":"es","libro":"N1a","con":"tornillos","suelto":false,"q":"¿cuánto se me fue en tornillos en agosto de 2026?","clave":{"t":"antes"}}
+{"id":"Z-es-31","lang":"es","libro":"N2a","con":"tornillos","suelto":false,"q":"¿cuánto gasté en tornillos en 2025?","clave":{"t":"antes"}}
+{"id":"Z-es-32","lang":"es","libro":"N3a","con":"tornillos","suelto":false,"q":"¿cuánto pagué de tornillos en enero de este año?","clave":{"t":"suma","minor":28000}}
+{"id":"Z-es-f15","lang":"es","libro":"N4a","con":"tornillos","suelto":false,"q":"¿cuánto gasté en patines en diciembre?","clave":{"t":"igual"}}
+{"id":"Z-es-f16","lang":"es","libro":"N1a","con":"tornillos","suelto":false,"q":"¿cuánto gané en 2025?","clave":{"t":"igual"}}
+{"id":"Z-es-33","lang":"es","libro":"N1a","con":"cuota del club","suelto":false,"q":"¿cuánto se me fue en cuota del club en octubre del año pasado?","clave":{"t":"suma","minor":480000}}
+{"id":"Z-es-34","lang":"es","libro":"N2a","con":"cuota del club","suelto":false,"q":"¿cuánto gasté en cuota del club en diciembre?","clave":{"t":"suma","minor":31000}}
+{"id":"Z-es-35","lang":"es","libro":"N3a","con":"cuota del club","suelto":false,"q":"¿cuánto pagué de cuota del club en marzo de 2025?","clave":{"t":"antes"}}
+{"id":"Z-es-36","lang":"es","libro":"N4a","con":"cuota del club","suelto":false,"q":"¿cuánto se me fue en cuota del club hace dos meses?","clave":{"t":"suma","minor":390000}}
+{"id":"Z-es-f17","lang":"es","libro":"N1a","con":"cuota del club","suelto":false,"q":"¿cuánto gasté en total en agosto de 2026?","clave":{"t":"igual"}}
+{"id":"Z-es-f18","lang":"es","libro":"N2a","con":"cuota del club","suelto":false,"q":"¿cuándo empieza mi libro?","clave":{"t":"igual"}}
+{"id":"Z-es-37","lang":"es","libro":"N2a","con":"flores","suelto":true,"q":"¿cuánto gasté en flores en agosto de 2026?","clave":{"t":"antes"}}
+{"id":"Z-es-38","lang":"es","libro":"N3a","con":"flores","suelto":true,"q":"¿cuánto pagué de flores en noviembre del año pasado?","clave":{"t":"suma","minor":23700}}
+{"id":"Z-es-39","lang":"es","libro":"N4a","con":"flores","suelto":true,"q":"¿cuánto se me fue en flores en enero de este año?","clave":{"t":"suma","minor":119200}}
+{"id":"Z-es-40","lang":"es","libro":"N1a","con":"flores","suelto":true,"q":"¿cuánto gasté en flores en octubre del año pasado?","clave":{"t":"suma","minor":46800}}
+{"id":"Z-es-f19","lang":"es","libro":"N2a","con":"flores","suelto":true,"q":"¿cuánto gasté en patines en diciembre?","clave":{"t":"igual"}}
+{"id":"Z-es-f20","lang":"es","libro":"N3a","con":"flores","suelto":true,"q":"¿cuánto gané en 2025?","clave":{"t":"igual"}}
+{"id":"Z-es-41","lang":"es","libro":"N3a","con":"mesada","suelto":false,"q":"¿cuánto pagué de mesada en diciembre?","clave":{"t":"suma","minor":28000}}
+{"id":"Z-es-42","lang":"es","libro":"N4a","con":"mesada","suelto":false,"q":"¿cuánto se me fue en mesada en 2025?","clave":{"t":"antes"}}
+{"id":"Z-es-43","lang":"es","libro":"N1a","con":"mesada","suelto":false,"q":"¿cuánto gasté en mesada hace dos meses?","clave":{"t":"suma","minor":480000}}
+{"id":"Z-es-44","lang":"es","libro":"N2a","con":"mesada","suelto":false,"q":"¿cuánto pagué de mesada en agosto de 2026?","clave":{"t":"antes"}}
+{"id":"Z-es-f21","lang":"es","libro":"N3a","con":"mesada","suelto":false,"q":"¿cuánto gasté en total en agosto de 2026?","clave":{"t":"igual"}}
+{"id":"Z-es-f22","lang":"es","libro":"N4a","con":"mesada","suelto":false,"q":"¿cuándo empieza mi libro?","clave":{"t":"igual"}}
+{"id":"Z-es-45","lang":"es","libro":"N4a","con":"premio escolar","suelto":false,"q":"¿cuánto se me fue en premio escolar en noviembre del año pasado?","clave":{"t":"suma","minor":390000}}
+{"id":"Z-es-46","lang":"es","libro":"N1a","con":"premio escolar","suelto":false,"q":"¿cuánto gasté en premio escolar en marzo de 2025?","clave":{"t":"antes"}}
+{"id":"Z-es-47","lang":"es","libro":"N2a","con":"premio escolar","suelto":false,"q":"¿cuánto pagué de premio escolar en octubre del año pasado?","clave":{"t":"suma","minor":31000}}
+{"id":"Z-es-48","lang":"es","libro":"N3a","con":"premio escolar","suelto":false,"q":"¿cuánto se me fue en premio escolar en diciembre?","clave":{"t":"suma","minor":28000}}
+{"id":"Z-es-f23","lang":"es","libro":"N4a","con":"premio escolar","suelto":false,"q":"¿cuánto gasté en patines en diciembre?","clave":{"t":"igual"}}
+{"id":"Z-es-f24","lang":"es","libro":"N1a","con":"premio escolar","suelto":false,"q":"¿cuánto gané en 2025?","clave":{"t":"igual"}}
+{"id":"Z-en-01","lang":"en","libro":"S1a","con":"ground coffee","suelto":true,"q":"how much did I spend on ground coffee in October of last year?","clave":{"t":"suma","minor":22200}}
+{"id":"Z-en-02","lang":"en","libro":"S2a","con":"ground coffee","suelto":true,"q":"how much did I pay for ground coffee in December?","clave":{"t":"suma","minor":19800}}
+{"id":"Z-en-03","lang":"en","libro":"S3a","con":"ground coffee","suelto":true,"q":"how much went to ground coffee in March 2025?","clave":{"t":"antes"}}
+{"id":"Z-en-04","lang":"en","libro":"S4a","con":"ground coffee","suelto":true,"q":"how much did I spend on ground coffee two months ago?","clave":{"t":"suma","minor":38000}}
+{"id":"Z-en-f1","lang":"en","libro":"S1a","con":"ground coffee","suelto":true,"q":"how much did I spend in total in August 2026?","clave":{"t":"igual"}}
+{"id":"Z-en-f2","lang":"en","libro":"S2a","con":"ground coffee","suelto":true,"q":"when does my book start?","clave":{"t":"igual"}}
+{"id":"Z-en-05","lang":"en","libro":"S2a","con":"rent","suelto":false,"q":"how much did I pay for rent in August 2026?","clave":{"t":"antes"}}
+{"id":"Z-en-06","lang":"en","libro":"S3a","con":"rent","suelto":false,"q":"how much went to rent in November of last year?","clave":{"t":"suma","minor":41000}}
+{"id":"Z-en-07","lang":"en","libro":"S4a","con":"rent","suelto":false,"q":"how much did I spend on rent in January of this year?","clave":{"t":"suma","minor":460000}}
+{"id":"Z-en-08","lang":"en","libro":"S1a","con":"rent","suelto":false,"q":"how much did I pay for rent in October of last year?","clave":{"t":"suma","minor":69000}}
+{"id":"Z-en-f3","lang":"en","libro":"S2a","con":"rent","suelto":false,"q":"how much did I spend on skates in December?","clave":{"t":"igual"}}
+{"id":"Z-en-f4","lang":"en","libro":"S3a","con":"rent","suelto":false,"q":"how much did I earn in 2025?","clave":{"t":"igual"}}
+{"id":"Z-en-09","lang":"en","libro":"S3a","con":"daycare savings","suelto":false,"q":"how much went to daycare savings in December?","clave":{"t":"suma","minor":41000}}
+{"id":"Z-en-10","lang":"en","libro":"S4a","con":"daycare savings","suelto":false,"q":"how much did I spend on daycare savings in 2025?","clave":{"t":"antes"}}
+{"id":"Z-en-11","lang":"en","libro":"S1a","con":"daycare savings","suelto":false,"q":"how much did I pay for daycare savings two months ago?","clave":{"t":"suma","minor":69000}}
+{"id":"Z-en-12","lang":"en","libro":"S2a","con":"daycare savings","suelto":false,"q":"how much went to daycare savings in August 2026?","clave":{"t":"antes"}}
+{"id":"Z-en-f5","lang":"en","libro":"S3a","con":"daycare savings","suelto":false,"q":"how much did I spend in total in August 2026?","clave":{"t":"igual"}}
+{"id":"Z-en-f6","lang":"en","libro":"S4a","con":"daycare savings","suelto":false,"q":"when does my book start?","clave":{"t":"igual"}}
+{"id":"Z-en-13","lang":"en","libro":"S4a","con":"lottery","suelto":true,"q":"how much did I spend on lottery in November of last year?","clave":{"t":"suma","minor":32800}}
+{"id":"Z-en-14","lang":"en","libro":"S1a","con":"lottery","suelto":true,"q":"how much did I pay for lottery in March 2025?","clave":{"t":"antes"}}
+{"id":"Z-en-15","lang":"en","libro":"S2a","con":"lottery","suelto":true,"q":"how much went to lottery in October of last year?","clave":{"t":"suma","minor":20800}}
+{"id":"Z-en-16","lang":"en","libro":"S3a","con":"lottery","suelto":true,"q":"how much did I spend on lottery in December?","clave":{"t":"suma","minor":31200}}
+{"id":"Z-en-f7","lang":"en","libro":"S4a","con":"lottery","suelto":true,"q":"how much did I spend on skates in December?","clave":{"t":"igual"}}
+{"id":"Z-en-f8","lang":"en","libro":"S1a","con":"lottery","suelto":true,"q":"how much did I earn in 2025?","clave":{"t":"igual"}}
+{"id":"Z-en-17","lang":"en","libro":"S1a","con":"cloth diapers","suelto":false,"q":"how much did I pay for cloth diapers in 2025?","clave":{"t":"antes"}}
+{"id":"Z-en-18","lang":"en","libro":"S2a","con":"cloth diapers","suelto":false,"q":"how much went to cloth diapers in January of this year?","clave":{"t":"suma","minor":430000}}
+{"id":"Z-en-19","lang":"en","libro":"S3a","con":"cloth diapers","suelto":false,"q":"how much did I spend on cloth diapers in August 2026?","clave":{"t":"antes"}}
+{"id":"Z-en-20","lang":"en","libro":"S4a","con":"cloth diapers","suelto":false,"q":"how much did I pay for cloth diapers in November of last year?","clave":{"t":"suma","minor":460000}}
+{"id":"Z-en-f9","lang":"en","libro":"S1a","con":"cloth diapers","suelto":false,"q":"how much did I spend in total in August 2026?","clave":{"t":"igual"}}
+{"id":"Z-en-f10","lang":"en","libro":"S2a","con":"cloth diapers","suelto":false,"q":"when does my book start?","clave":{"t":"igual"}}
+{"id":"Z-en-21","lang":"en","libro":"S2a","con":"tuition","suelto":false,"q":"how much went to tuition in March 2025?","clave":{"t":"antes"}}
+{"id":"Z-en-22","lang":"en","libro":"S3a","con":"tuition","suelto":false,"q":"how much did I spend on tuition two months ago?","clave":{"t":"suma","minor":41000}}
+{"id":"Z-en-23","lang":"en","libro":"S4a","con":"tuition","suelto":false,"q":"how much did I pay for tuition in December?","clave":{"t":"suma","minor":460000}}
+{"id":"Z-en-24","lang":"en","libro":"S1a","con":"tuition","suelto":false,"q":"how much went to tuition in 2025?","clave":{"t":"antes"}}
+{"id":"Z-en-f11","lang":"en","libro":"S2a","con":"tuition","suelto":false,"q":"how much did I spend on skates in December?","clave":{"t":"igual"}}
+{"id":"Z-en-f12","lang":"en","libro":"S3a","con":"tuition","suelto":false,"q":"how much did I earn in 2025?","clave":{"t":"igual"}}
+{"id":"Z-en-25","lang":"en","libro":"S3a","con":"savings club","suelto":true,"q":"how much did I spend on savings club in January of this year?","clave":{"t":"suma","minor":33600}}
+{"id":"Z-en-26","lang":"en","libro":"S4a","con":"savings club","suelto":true,"q":"how much did I pay for savings club in October of last year?","clave":{"t":"suma","minor":35400}}
+{"id":"Z-en-27","lang":"en","libro":"S1a","con":"savings club","suelto":true,"q":"how much went to savings club in November of last year?","clave":{"t":"suma","minor":24100}}
+{"id":"Z-en-28","lang":"en","libro":"S2a","con":"savings club","suelto":true,"q":"how much did I spend on savings club in March 2025?","clave":{"t":"antes"}}
+{"id":"Z-en-f13","lang":"en","libro":"S3a","con":"savings club","suelto":true,"q":"how much did I spend in total in August 2026?","clave":{"t":"igual"}}
+{"id":"Z-en-f14","lang":"en","libro":"S4a","con":"savings club","suelto":true,"q":"when does my book start?","clave":{"t":"igual"}}
+{"id":"Z-en-29","lang":"en","libro":"S4a","con":"screws","suelto":false,"q":"how much did I pay for screws two months ago?","clave":{"t":"suma","minor":460000}}
+{"id":"Z-en-30","lang":"en","libro":"S1a","con":"screws","suelto":false,"q":"how much went to screws in August 2026?","clave":{"t":"antes"}}
+{"id":"Z-en-31","lang":"en","libro":"S2a","con":"screws","suelto":false,"q":"how much did I spend on screws in 2025?","clave":{"t":"antes"}}
+{"id":"Z-en-32","lang":"en","libro":"S3a","con":"screws","suelto":false,"q":"how much did I pay for screws in January of this year?","clave":{"t":"suma","minor":41000}}
+{"id":"Z-en-f15","lang":"en","libro":"S4a","con":"screws","suelto":false,"q":"how much did I spend on skates in December?","clave":{"t":"igual"}}
+{"id":"Z-en-f16","lang":"en","libro":"S1a","con":"screws","suelto":false,"q":"how much did I earn in 2025?","clave":{"t":"igual"}}
+{"id":"Z-en-33","lang":"en","libro":"S1a","con":"club loan","suelto":false,"q":"how much went to club loan in October of last year?","clave":{"t":"suma","minor":69000}}
+{"id":"Z-en-34","lang":"en","libro":"S2a","con":"club loan","suelto":false,"q":"how much did I spend on club loan in December?","clave":{"t":"suma","minor":430000}}
+{"id":"Z-en-35","lang":"en","libro":"S3a","con":"club loan","suelto":false,"q":"how much did I pay for club loan in March 2025?","clave":{"t":"antes"}}
+{"id":"Z-en-36","lang":"en","libro":"S4a","con":"club loan","suelto":false,"q":"how much went to club loan two months ago?","clave":{"t":"suma","minor":460000}}
+{"id":"Z-en-f17","lang":"en","libro":"S1a","con":"club loan","suelto":false,"q":"how much did I spend in total in August 2026?","clave":{"t":"igual"}}
+{"id":"Z-en-f18","lang":"en","libro":"S2a","con":"club loan","suelto":false,"q":"when does my book start?","clave":{"t":"igual"}}
+{"id":"Z-en-37","lang":"en","libro":"S2a","con":"flowers","suelto":true,"q":"how much did I spend on flowers in August 2026?","clave":{"t":"antes"}}
+{"id":"Z-en-38","lang":"en","libro":"S3a","con":"flowers","suelto":true,"q":"how much did I pay for flowers in November of last year?","clave":{"t":"suma","minor":28800}}
+{"id":"Z-en-39","lang":"en","libro":"S4a","con":"flowers","suelto":true,"q":"how much went to flowers in January of this year?","clave":{"t":"suma","minor":36300}}
+{"id":"Z-en-40","lang":"en","libro":"S1a","con":"flowers","suelto":true,"q":"how much did I spend on flowers in October of last year?","clave":{"t":"suma","minor":22200}}
+{"id":"Z-en-f19","lang":"en","libro":"S2a","con":"flowers","suelto":true,"q":"how much did I spend on skates in December?","clave":{"t":"igual"}}
+{"id":"Z-en-f20","lang":"en","libro":"S3a","con":"flowers","suelto":true,"q":"how much did I earn in 2025?","clave":{"t":"igual"}}
+{"id":"Z-en-41","lang":"en","libro":"S3a","con":"bus fare","suelto":false,"q":"how much did I pay for bus fare in December?","clave":{"t":"suma","minor":41000}}
+{"id":"Z-en-42","lang":"en","libro":"S4a","con":"bus fare","suelto":false,"q":"how much went to bus fare in 2025?","clave":{"t":"antes"}}
+{"id":"Z-en-43","lang":"en","libro":"S1a","con":"bus fare","suelto":false,"q":"how much did I spend on bus fare two months ago?","clave":{"t":"suma","minor":69000}}
+{"id":"Z-en-44","lang":"en","libro":"S2a","con":"bus fare","suelto":false,"q":"how much did I pay for bus fare in August 2026?","clave":{"t":"antes"}}
+{"id":"Z-en-f21","lang":"en","libro":"S3a","con":"bus fare","suelto":false,"q":"how much did I spend in total in August 2026?","clave":{"t":"igual"}}
+{"id":"Z-en-f22","lang":"en","libro":"S4a","con":"bus fare","suelto":false,"q":"when does my book start?","clave":{"t":"igual"}}
+{"id":"Z-en-45","lang":"en","libro":"S4a","con":"school prize","suelto":false,"q":"how much went to school prize in November of last year?","clave":{"t":"suma","minor":460000}}
+{"id":"Z-en-46","lang":"en","libro":"S1a","con":"school prize","suelto":false,"q":"how much did I spend on school prize in March 2025?","clave":{"t":"antes"}}
+{"id":"Z-en-47","lang":"en","libro":"S2a","con":"school prize","suelto":false,"q":"how much did I pay for school prize in October of last year?","clave":{"t":"suma","minor":430000}}
+{"id":"Z-en-48","lang":"en","libro":"S3a","con":"school prize","suelto":false,"q":"how much went to school prize in December?","clave":{"t":"suma","minor":41000}}
+{"id":"Z-en-f23","lang":"en","libro":"S4a","con":"school prize","suelto":false,"q":"how much did I spend on skates in December?","clave":{"t":"igual"}}
+{"id":"Z-en-f24","lang":"en","libro":"S1a","con":"school prize","suelto":false,"q":"how much did I earn in 2025?","clave":{"t":"igual"}}
