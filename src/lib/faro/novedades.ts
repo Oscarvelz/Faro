@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1054",
+    date: "2026-12-24",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "La caja pregunta una sola cosa",
+      en: "The box asks one single thing",
+    },
+    points: {
+      es: [
+        "El campo de preguntar ahora saluda con «¿Cómo puedo ayudarte?» y ya no rota preguntas de ejemplo. Las sugerencias bajo el campo no cambian: salen de tu libro.",
+      ],
+      en: [
+        "The ask field now greets you with “How can I help you?” and no longer rotates example questions. The suggestions under the field don't change: they come from your book.",
+      ],
+    },
+  },
+  {
     version: "1.3.1053",
     date: "2026-12-24",
     level: "menor",
