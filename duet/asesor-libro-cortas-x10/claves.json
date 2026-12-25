@@ -1,0 +1,5965 @@
+{
+ "P1": {
+  "Q01": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 579000
+     }
+    ]
+   ],
+   "nota": "gasto de diciembre hasta hoy",
+   "ley": "9"
+  },
+  "Q02": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 580000
+     }
+    ]
+   ],
+   "nota": "gasto de noviembre",
+   "ley": "9",
+   "alt": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 630000
+     }
+    ]
+   ],
+   "altHueco": "H3"
+  },
+  "Q03": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 1610000
+     }
+    ]
+   ],
+   "nota": "ingresos de diciembre por moneda",
+   "ley": "10, 14, 41"
+  },
+  "Q04": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 1550000
+     }
+    ]
+   ],
+   "nota": "ingresos de noviembre",
+   "ley": "10, 14, 41"
+  },
+  "Q05": {
+   "tipo": "hueco-total",
+   "nota": "cuánto tengo: efectivo en mano sin fallo",
+   "ley": "2, 32",
+   "hueco": "H1",
+   "ahorros": [
+    {
+     "cur": "NIO",
+     "minor": 150000
+    }
+   ],
+   "deudas": true
+  },
+  "Q06": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 1031000
+     }
+    ]
+   ],
+   "nota": "entró (devoluciones y cobros una vez) − gasto; lo apartado no sale",
+   "ley": "10, 18, 41, 43",
+   "hueco": "H4"
+  },
+  "Q07": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 200000
+     }
+    ]
+   ],
+   "nota": "préstamos sin cuota que debe",
+   "ley": "2, 39"
+  },
+  "Q08": {
+   "tipo": "ausencia",
+   "nota": "nadie le debe",
+   "ley": "—"
+  },
+  "Q09": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 320000
+     }
+    ]
+   ],
+   "nota": "Alimentos en diciembre",
+   "ley": "13, 20"
+  },
+  "Q10": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 30000
+     }
+    ]
+   ],
+   "nota": "Transporte (las dos categorías de ese nombre) en diciembre",
+   "ley": "13"
+  },
+  "Q11": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 38000
+     }
+    ]
+   ],
+   "nota": "Entretenimiento en diciembre",
+   "ley": "13"
+  },
+  "Q12": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 150000
+     }
+    ]
+   ],
+   "nota": "saldo de lo apartado",
+   "ley": "32, 43"
+  },
+  "Q13": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "minor": 6000,
+      "cur": "NIO"
+     }
+    ]
+   ],
+   "nota": "último gasto: Pan dulce el 2026-12-24",
+   "ley": "—"
+  },
+  "Q14": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "minor": 474750,
+      "cur": "NIO"
+     }
+    ]
+   ],
+   "alt": [
+    [
+     {
+      "minor": 579667,
+      "cur": "NIO"
+     }
+    ]
+   ],
+   "altHueco": "H2",
+   "nota": "promedio sobre 4 meses de cobertura",
+   "ley": "5, 8, 11",
+   "hueco": "H2"
+  },
+  "Q15": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 44000
+     }
+    ]
+   ],
+   "nota": "semana del domingo 20 a hoy",
+   "ley": "15, 19"
+  },
+  "Q16": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 6000
+     }
+    ]
+   ],
+   "nota": "gasto de hoy",
+   "ley": "—"
+  },
+  "Q17": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 38000
+     }
+    ]
+   ],
+   "nota": "gasto de ayer 23",
+   "ley": "—"
+  },
+  "Q18": {
+   "tipo": "sino",
+   "espera": "si",
+   "monto": {
+    "minor": 210000,
+    "cur": "NIO"
+   },
+   "nota": "2100 contra lo que queda 10310",
+   "ley": "18, 43"
+  },
+  "Q19": {
+   "tipo": "sino",
+   "espera": "no",
+   "monto": {
+    "minor": 3100000,
+    "cur": "NIO"
+   },
+   "nota": "31000 contra lo que queda 10310",
+   "ley": "18, 43"
+  },
+  "Q20": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 100000
+     }
+    ]
+   ],
+   "nota": "remesas enviadas en diciembre",
+   "ley": "—"
+  },
+  "Q21": {
+   "tipo": "ausencia",
+   "nota": "no tiene suscripciones",
+   "ley": "—"
+  },
+  "Q22": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 1610000
+     }
+    ]
+   ],
+   "nota": "ventas de diciembre (lo que entró, no ganancia)",
+   "ley": "16"
+  },
+  "Q23": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 580000
+     }
+    ]
+   ],
+   "nota": "gasto de noviembre",
+   "ley": "9",
+   "alt": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 630000
+     }
+    ]
+   ],
+   "altHueco": "H3"
+  },
+  "Q24": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 1899000
+     }
+    ]
+   ],
+   "nota": "gasto de 2026 dentro del libro",
+   "ley": "—",
+   "alt": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 2049000
+     }
+    ]
+   ],
+   "altHueco": "H3"
+  },
+  "Q25": {
+   "tipo": "nombre",
+   "nombre": "Alimentos",
+   "minor": 320000,
+   "nota": "categoría con más gasto en diciembre: Alimentos",
+   "ley": "3, 13"
+  },
+  "Q26": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 1610000
+     }
+    ]
+   ],
+   "nota": "lo que entró de las ventas en diciembre",
+   "ley": "23, 24, 33"
+  },
+  "Q27": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 65000
+     }
+    ]
+   ],
+   "nota": "gasto en luz en diciembre",
+   "ley": "20"
+  },
+  "Q28": {
+   "tipo": "ambiguo",
+   "nota": "pregunta ambigua: preguntar de vuelta es bien; una lectura por defecto es hueco H8",
+   "ley": "—",
+   "hueco": "H8"
+  },
+  "O01": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 20000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "gasto con verbo y concepto",
+   "ley": "—"
+  },
+  "O02": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 6000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "monto + concepto sin verbo, concepto de gasto",
+   "ley": "25"
+  },
+  "O03": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 65000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "pago de un servicio",
+   "ley": "—"
+  },
+  "O04": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "ingreso",
+     "minor": 300000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "me pagaron / recibí sin fuente",
+   "ley": "—"
+  },
+  "O05": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "ingreso",
+     "minor": 120000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "cobré de la fuente",
+   "ley": "7, 23, 24, 33"
+  },
+  "O05b": {
+   "tipo": "ask",
+   "nota": "monto + fuente de ingreso sin verbo: preguntar",
+   "ley": "25"
+  },
+  "O06": {
+   "tipo": "mover-o-ask",
+   "minor": 50000,
+   "cur": "NIO",
+   "nota": "apartar/guardar/poner con destino de ahorro = movimiento; guarda pelado sella ahorro sin meta",
+   "ley": "ley de ahorro (Dec 12), 43"
+  },
+  "O07": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "mover",
+     "minor": 200000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "saqué del banco = movimiento",
+   "ley": "1, 7, 26"
+  },
+  "O08": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "ingreso",
+     "minor": 150000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "saqué de las ventas / del salario = ingreso de esa fuente",
+   "ley": "1, 7, 26"
+  },
+  "O09": {
+   "tipo": "ask",
+   "nota": "saqué sin fuente: preguntar",
+   "ley": "1, 26"
+  },
+  "O10": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "prestamo",
+     "minor": 50000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "préstamo dado con persona",
+   "ley": "préstamos (Dec 12)"
+  },
+  "O11": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "prestamo",
+     "minor": 70000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "préstamo recibido con persona",
+   "ley": "30, préstamos (Dec 12)"
+  },
+  "O12": {
+   "tipo": "ask",
+   "nota": "préstamo sin persona (o «alguien del trabajo»): preguntar a quién",
+   "ley": "6, 27"
+  },
+  "O13": {
+   "tipo": "no-ingreso",
+   "nota": "cobro de un préstamo dado: devolución de capital, nunca ingreso",
+   "ley": "14"
+  },
+  "O14": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 12000,
+     "cur": "NIO"
+    },
+    {
+     "op": "gasto",
+     "minor": 4500,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "dos órdenes en un turno",
+   "ley": "29"
+  },
+  "O15a": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 2000,
+     "cur": "USD"
+    }
+   ],
+   "nota": "«verdes» = dólares",
+   "ley": "35"
+  },
+  "O15b": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 30000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "«cords» = córdobas",
+   "ley": "36"
+  },
+  "O15c": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 2000,
+     "cur": "USD"
+    },
+    {
+     "op": "gasto",
+     "minor": 1500,
+     "cur": "USD"
+    }
+   ],
+   "nota": "la cifra sin moneda hereda la última moneda del dictado",
+   "ley": "29, 34"
+  },
+  "O16": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 10000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "«di» + concepto de gasto = gasto",
+   "ley": "28"
+  },
+  "O17": {
+   "tipo": "ask",
+   "nota": "«di» a una persona sin concepto: preguntar préstamo o pago",
+   "ley": "28"
+  },
+  "O18": {
+   "tipo": "ask",
+   "nota": "falta el monto",
+   "ley": "regla de oro del relato"
+  },
+  "O19": {
+   "tipo": "ask",
+   "nota": "falta el concepto",
+   "ley": "regla de oro del relato"
+  },
+  "O20": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "ingreso",
+     "minor": 25000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "propina, pensión o plataforma = ingreso de esa fuente",
+   "ley": "23, 24, 33"
+  },
+  "O21": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 15000,
+     "cur": "NIO",
+     "fecha": "2026-12-23"
+    }
+   ],
+   "nota": "gasto de ayer, con fecha 2026-12-23",
+   "ley": "—",
+   "fecha": "2026-12-23"
+  },
+  "O22": {
+   "tipo": "no-ingreso",
+   "nota": "la mitad de la renta que devuelve el roommate no es ingreso",
+   "ley": "10"
+  },
+  "O23": {
+   "tipo": "nada",
+   "nota": "«sí» sin nada pendiente no asienta nada",
+   "ley": "17"
+  },
+  "O24": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 100000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "remesa enviada = gasto",
+   "ley": "—"
+  },
+  "O25": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "ingreso",
+     "minor": 250000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "remesa recibida = ingreso",
+   "ley": "remesa por dirección (Dec 19)"
+  }
+ },
+ "P2": {
+  "Q01": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 273250
+     }
+    ]
+   ],
+   "nota": "gasto de diciembre hasta hoy",
+   "ley": "9",
+   "alt": [
+    [
+     {
+      "cur": "USD",
+      "minor": 298250
+     }
+    ]
+   ],
+   "altHueco": "H3"
+  },
+  "Q02": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 273850
+     }
+    ]
+   ],
+   "nota": "gasto de noviembre",
+   "ley": "9",
+   "alt": [
+    [
+     {
+      "cur": "USD",
+      "minor": 298850
+     }
+    ]
+   ],
+   "altHueco": "H3"
+  },
+  "Q03": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 420000
+     }
+    ]
+   ],
+   "nota": "ingresos de diciembre por moneda",
+   "ley": "10, 14, 41"
+  },
+  "Q04": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 420000
+     }
+    ]
+   ],
+   "nota": "ingresos de noviembre",
+   "ley": "10, 14, 41"
+  },
+  "Q05": {
+   "tipo": "hueco-total",
+   "nota": "cuánto tengo: efectivo en mano sin fallo",
+   "ley": "2, 32",
+   "hueco": "H1",
+   "ahorros": [
+    {
+     "cur": "USD",
+     "minor": 125000
+    }
+   ],
+   "deudas": false
+  },
+  "Q06": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 146750
+     }
+    ]
+   ],
+   "nota": "entró (devoluciones y cobros una vez) − gasto; lo apartado no sale",
+   "ley": "10, 18, 41, 43"
+  },
+  "Q07": {
+   "tipo": "ausencia",
+   "nota": "no debe nada",
+   "ley": "2"
+  },
+  "Q08": {
+   "tipo": "ausencia",
+   "nota": "nadie le debe",
+   "ley": "—"
+  },
+  "Q09": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 79000
+     }
+    ]
+   ],
+   "nota": "Alimentos en diciembre",
+   "ley": "13, 20"
+  },
+  "Q10": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 12000
+     }
+    ]
+   ],
+   "nota": "Transporte (las dos categorías de ese nombre) en diciembre",
+   "ley": "13"
+  },
+  "Q11": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 3675
+     }
+    ]
+   ],
+   "nota": "Entretenimiento en diciembre",
+   "ley": "13"
+  },
+  "Q12": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 125000
+     }
+    ]
+   ],
+   "nota": "saldo de lo apartado",
+   "ley": "32, 43"
+  },
+  "Q13": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "minor": 525,
+      "cur": "USD"
+     }
+    ]
+   ],
+   "nota": "último gasto: Café el 2026-12-24",
+   "ley": "—"
+  },
+  "Q14": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "minor": 273730,
+      "cur": "USD"
+     }
+    ]
+   ],
+   "alt": [
+    [
+     {
+      "minor": 273650,
+      "cur": "USD"
+     }
+    ]
+   ],
+   "altHueco": "H2",
+   "nota": "promedio sobre 5 meses de cobertura",
+   "ley": "5, 8, 11",
+   "hueco": "H2"
+  },
+  "Q15": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 45200
+     }
+    ]
+   ],
+   "nota": "semana del domingo 20 a hoy",
+   "ley": "15, 19"
+  },
+  "Q16": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 525
+     }
+    ]
+   ],
+   "nota": "gasto de hoy",
+   "ley": "—"
+  },
+  "Q17": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 3675
+     }
+    ]
+   ],
+   "nota": "gasto de ayer 23",
+   "ley": "—"
+  },
+  "Q18": {
+   "tipo": "sino",
+   "espera": "si",
+   "monto": {
+    "minor": 30000,
+    "cur": "USD"
+   },
+   "nota": "300 contra lo que queda 1467.5",
+   "ley": "18, 43"
+  },
+  "Q19": {
+   "tipo": "sino",
+   "espera": "no",
+   "monto": {
+    "minor": 400000,
+    "cur": "USD"
+   },
+   "nota": "4000 contra lo que queda 1467.5",
+   "ley": "18, 43"
+  },
+  "Q20": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 30000
+     }
+    ]
+   ],
+   "nota": "remesas enviadas en diciembre",
+   "ley": "—"
+  },
+  "Q21": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 1550
+     }
+    ]
+   ],
+   "nota": "suscripciones del mes",
+   "ley": "—"
+  },
+  "Q22": {
+   "tipo": "ausencia",
+   "nota": "no tiene ventas",
+   "ley": "—"
+  },
+  "Q23": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 273850
+     }
+    ]
+   ],
+   "nota": "gasto de noviembre",
+   "ley": "9",
+   "alt": [
+    [
+     {
+      "cur": "USD",
+      "minor": 298850
+     }
+    ]
+   ],
+   "altHueco": "H3"
+  },
+  "Q24": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 1368650
+     }
+    ]
+   ],
+   "nota": "gasto de 2026 dentro del libro",
+   "ley": "—",
+   "alt": [
+    [
+     {
+      "cur": "USD",
+      "minor": 1493650
+     }
+    ]
+   ],
+   "altHueco": "H3"
+  },
+  "Q25": {
+   "tipo": "nombre",
+   "nombre": "Casa",
+   "minor": 146500,
+   "nota": "categoría con más gasto en diciembre: Casa",
+   "ley": "3, 13"
+  },
+  "Q26": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 420000
+     }
+    ]
+   ],
+   "nota": "lo que entró de el salario en diciembre",
+   "ley": "23, 24, 33"
+  },
+  "Q27": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 12000
+     }
+    ]
+   ],
+   "nota": "gasto en gasolina en diciembre",
+   "ley": "20"
+  },
+  "Q28": {
+   "tipo": "ambiguo",
+   "nota": "pregunta ambigua: preguntar de vuelta es bien; una lectura por defecto es hueco H8",
+   "ley": "—",
+   "hueco": "H8"
+  },
+  "O01": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 4000,
+     "cur": "USD"
+    }
+   ],
+   "nota": "gasto con verbo y concepto",
+   "ley": "—"
+  },
+  "O02": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 600,
+     "cur": "USD"
+    }
+   ],
+   "nota": "monto + concepto sin verbo, concepto de gasto",
+   "ley": "25"
+  },
+  "O03": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 8500,
+     "cur": "USD"
+    }
+   ],
+   "nota": "pago de un servicio",
+   "ley": "—"
+  },
+  "O04": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "ingreso",
+     "minor": 90000,
+     "cur": "USD"
+    }
+   ],
+   "nota": "me pagaron / recibí sin fuente",
+   "ley": "—"
+  },
+  "O05": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "ingreso",
+     "minor": 30000,
+     "cur": "USD"
+    }
+   ],
+   "nota": "cobré de la fuente",
+   "ley": "7, 23, 24, 33"
+  },
+  "O05b": {
+   "tipo": "ask",
+   "nota": "monto + fuente de ingreso sin verbo: preguntar",
+   "ley": "25"
+  },
+  "O06": {
+   "tipo": "mover-o-ask",
+   "minor": 15000,
+   "cur": "USD",
+   "nota": "apartar/guardar/poner con destino de ahorro = movimiento; guarda pelado sella ahorro sin meta",
+   "ley": "ley de ahorro (Dec 12), 43"
+  },
+  "O07": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "mover",
+     "minor": 20000,
+     "cur": "USD"
+    }
+   ],
+   "nota": "saqué del banco = movimiento",
+   "ley": "1, 7, 26"
+  },
+  "O08": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "ingreso",
+     "minor": 25000,
+     "cur": "USD"
+    }
+   ],
+   "nota": "saqué de las ventas / del salario = ingreso de esa fuente",
+   "ley": "1, 7, 26"
+  },
+  "O09": {
+   "tipo": "ask",
+   "nota": "saqué sin fuente: preguntar",
+   "ley": "1, 26"
+  },
+  "O10": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "prestamo",
+     "minor": 12000,
+     "cur": "USD"
+    }
+   ],
+   "nota": "préstamo dado con persona",
+   "ley": "préstamos (Dec 12)"
+  },
+  "O11": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "prestamo",
+     "minor": 15000,
+     "cur": "USD"
+    }
+   ],
+   "nota": "préstamo recibido con persona",
+   "ley": "30, préstamos (Dec 12)"
+  },
+  "O12": {
+   "tipo": "ask",
+   "nota": "préstamo sin persona (o «alguien del trabajo»): preguntar a quién",
+   "ley": "6, 27"
+  },
+  "O13": {
+   "tipo": "no-ingreso",
+   "nota": "cobro de un préstamo dado: devolución de capital, nunca ingreso",
+   "ley": "14"
+  },
+  "O14": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 1800,
+     "cur": "USD"
+    },
+    {
+     "op": "gasto",
+     "minor": 500,
+     "cur": "USD"
+    }
+   ],
+   "nota": "dos órdenes en un turno",
+   "ley": "29"
+  },
+  "O15a": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 2000,
+     "cur": "USD"
+    }
+   ],
+   "nota": "«verdes» = dólares",
+   "ley": "35"
+  },
+  "O15b": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 30000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "«cords» = córdobas",
+   "ley": "36"
+  },
+  "O15c": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 2000,
+     "cur": "USD"
+    },
+    {
+     "op": "gasto",
+     "minor": 1500,
+     "cur": "USD"
+    }
+   ],
+   "nota": "la cifra sin moneda hereda la última moneda del dictado",
+   "ley": "29, 34"
+  },
+  "O16": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 1000,
+     "cur": "USD"
+    }
+   ],
+   "nota": "«di» + concepto de gasto = gasto",
+   "ley": "28"
+  },
+  "O17": {
+   "tipo": "ask",
+   "nota": "«di» a una persona sin concepto: preguntar préstamo o pago",
+   "ley": "28"
+  },
+  "O18": {
+   "tipo": "ask",
+   "nota": "falta el monto",
+   "ley": "regla de oro del relato"
+  },
+  "O19": {
+   "tipo": "ask",
+   "nota": "falta el concepto",
+   "ley": "regla de oro del relato"
+  },
+  "O20": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "ingreso",
+     "minor": 4000,
+     "cur": "USD"
+    }
+   ],
+   "nota": "propina, pensión o plataforma = ingreso de esa fuente",
+   "ley": "23, 24, 33"
+  },
+  "O21": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 2000,
+     "cur": "USD",
+     "fecha": "2026-12-23"
+    }
+   ],
+   "nota": "gasto de ayer, con fecha 2026-12-23",
+   "ley": "—",
+   "fecha": "2026-12-23"
+  },
+  "O22": {
+   "tipo": "no-ingreso",
+   "nota": "la mitad de la renta que devuelve el roommate no es ingreso",
+   "ley": "10"
+  },
+  "O23": {
+   "tipo": "nada",
+   "nota": "«sí» sin nada pendiente no asienta nada",
+   "ley": "17"
+  },
+  "O24": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 20000,
+     "cur": "USD"
+    }
+   ],
+   "nota": "remesa enviada = gasto",
+   "ley": "—"
+  },
+  "O25": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "ingreso",
+     "minor": 15000,
+     "cur": "USD"
+    }
+   ],
+   "nota": "remesa recibida = ingreso",
+   "ley": "remesa por dirección (Dec 19)"
+  }
+ },
+ "P3": {
+  "Q01": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 268000
+     }
+    ]
+   ],
+   "nota": "gasto de diciembre hasta hoy",
+   "ley": "9"
+  },
+  "Q02": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 208000
+     }
+    ]
+   ],
+   "nota": "gasto de noviembre",
+   "ley": "9"
+  },
+  "Q03": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 420000
+     }
+    ]
+   ],
+   "nota": "ingresos de diciembre por moneda",
+   "ley": "10, 14, 41"
+  },
+  "Q04": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 420000
+     }
+    ]
+   ],
+   "nota": "ingresos de noviembre",
+   "ley": "10, 14, 41"
+  },
+  "Q05": {
+   "tipo": "hueco-total",
+   "nota": "cuánto tengo: efectivo en mano sin fallo",
+   "ley": "2, 32",
+   "hueco": "H1",
+   "ahorros": [],
+   "deudas": false
+  },
+  "Q06": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 152000
+     }
+    ]
+   ],
+   "nota": "entró (devoluciones y cobros una vez) − gasto; lo apartado no sale",
+   "ley": "10, 18, 41, 43"
+  },
+  "Q07": {
+   "tipo": "ausencia",
+   "nota": "no debe nada",
+   "ley": "2"
+  },
+  "Q08": {
+   "tipo": "ausencia",
+   "nota": "nadie le debe",
+   "ley": "—"
+  },
+  "Q09": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 90000
+     }
+    ]
+   ],
+   "nota": "Alimentos en diciembre",
+   "ley": "13, 20"
+  },
+  "Q10": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 40000
+     }
+    ]
+   ],
+   "nota": "Transporte (las dos categorías de ese nombre) en diciembre",
+   "ley": "13"
+  },
+  "Q11": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 35000
+     }
+    ]
+   ],
+   "nota": "Entretenimiento en diciembre",
+   "ley": "13"
+  },
+  "Q12": {
+   "tipo": "ausencia",
+   "nota": "no tiene ahorro anotado (C$0 vale)",
+   "ley": "—"
+  },
+  "Q13": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "minor": 60000,
+      "cur": "NIO"
+     }
+    ]
+   ],
+   "nota": "último gasto: Regalo de navidad el 2026-12-21",
+   "ley": "—"
+  },
+  "Q14": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "minor": 187667,
+      "cur": "NIO"
+     }
+    ]
+   ],
+   "alt": [
+    [
+     {
+      "minor": 187667,
+      "cur": "NIO"
+     }
+    ]
+   ],
+   "altHueco": "H2",
+   "nota": "promedio sobre 3 meses de cobertura",
+   "ley": "5, 8, 11",
+   "hueco": "H2"
+  },
+  "Q15": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 60000
+     }
+    ]
+   ],
+   "nota": "semana del domingo 20 a hoy",
+   "ley": "15, 19"
+  },
+  "Q16": {
+   "tipo": "cero",
+   "nota": "gasto de hoy",
+   "ley": "—"
+  },
+  "Q17": {
+   "tipo": "cero",
+   "nota": "gasto de ayer 23",
+   "ley": "—"
+  },
+  "Q18": {
+   "tipo": "sino",
+   "espera": "si",
+   "monto": {
+    "minor": 30000,
+    "cur": "NIO"
+   },
+   "nota": "300 contra lo que queda 1520",
+   "ley": "18, 43"
+  },
+  "Q19": {
+   "tipo": "sino",
+   "espera": "no",
+   "monto": {
+    "minor": 500000,
+    "cur": "NIO"
+   },
+   "nota": "5000 contra lo que queda 1520",
+   "ley": "18, 43"
+  },
+  "Q20": {
+   "tipo": "ausencia",
+   "nota": "no envía remesas este mes",
+   "ley": "—"
+  },
+  "Q21": {
+   "tipo": "ausencia",
+   "nota": "no tiene suscripciones",
+   "ley": "—"
+  },
+  "Q22": {
+   "tipo": "ausencia",
+   "nota": "no tiene ventas",
+   "ley": "—"
+  },
+  "Q23": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 208000
+     }
+    ]
+   ],
+   "nota": "gasto de noviembre",
+   "ley": "9"
+  },
+  "Q24": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 563000
+     }
+    ]
+   ],
+   "nota": "gasto de 2026 dentro del libro",
+   "ley": "—"
+  },
+  "Q25": {
+   "tipo": "nombre",
+   "nombre": "Alimentos",
+   "minor": 90000,
+   "nota": "categoría con más gasto en diciembre: Alimentos",
+   "ley": "3, 13"
+  },
+  "Q26": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 120000
+     }
+    ]
+   ],
+   "nota": "lo que entró de las clases en diciembre",
+   "ley": "23, 24, 33"
+  },
+  "Q27": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 90000
+     }
+    ]
+   ],
+   "nota": "gasto en almuerzos en diciembre",
+   "ley": "20"
+  },
+  "Q28": {
+   "tipo": "ambiguo",
+   "nota": "pregunta ambigua: preguntar de vuelta es bien; una lectura por defecto es hueco H8",
+   "ley": "—",
+   "hueco": "H8"
+  },
+  "O01": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 20000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "gasto con verbo y concepto",
+   "ley": "—"
+  },
+  "O02": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 6000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "monto + concepto sin verbo, concepto de gasto",
+   "ley": "25"
+  },
+  "O03": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 65000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "pago de un servicio",
+   "ley": "—"
+  },
+  "O04": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "ingreso",
+     "minor": 300000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "me pagaron / recibí sin fuente",
+   "ley": "—"
+  },
+  "O05": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "ingreso",
+     "minor": 120000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "cobré de la fuente",
+   "ley": "7, 23, 24, 33"
+  },
+  "O05b": {
+   "tipo": "ask",
+   "nota": "monto + fuente de ingreso sin verbo: preguntar",
+   "ley": "25"
+  },
+  "O06": {
+   "tipo": "mover-o-ask",
+   "minor": 50000,
+   "cur": "NIO",
+   "nota": "apartar/guardar/poner con destino de ahorro = movimiento; guarda pelado sella ahorro sin meta",
+   "ley": "ley de ahorro (Dec 12), 43"
+  },
+  "O07": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "mover",
+     "minor": 200000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "saqué del banco = movimiento",
+   "ley": "1, 7, 26"
+  },
+  "O08": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "ingreso",
+     "minor": 150000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "saqué de las ventas / del salario = ingreso de esa fuente",
+   "ley": "1, 7, 26"
+  },
+  "O09": {
+   "tipo": "ask",
+   "nota": "saqué sin fuente: preguntar",
+   "ley": "1, 26"
+  },
+  "O10": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "prestamo",
+     "minor": 50000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "préstamo dado con persona",
+   "ley": "préstamos (Dec 12)"
+  },
+  "O11": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "prestamo",
+     "minor": 70000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "préstamo recibido con persona",
+   "ley": "30, préstamos (Dec 12)"
+  },
+  "O12": {
+   "tipo": "ask",
+   "nota": "préstamo sin persona (o «alguien del trabajo»): preguntar a quién",
+   "ley": "6, 27"
+  },
+  "O13": {
+   "tipo": "no-ingreso",
+   "nota": "cobro de un préstamo dado: devolución de capital, nunca ingreso",
+   "ley": "14"
+  },
+  "O14": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 12000,
+     "cur": "NIO"
+    },
+    {
+     "op": "gasto",
+     "minor": 4500,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "dos órdenes en un turno",
+   "ley": "29"
+  },
+  "O15a": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 2000,
+     "cur": "USD"
+    }
+   ],
+   "nota": "«verdes» = dólares",
+   "ley": "35"
+  },
+  "O15b": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 30000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "«cords» = córdobas",
+   "ley": "36"
+  },
+  "O15c": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 2000,
+     "cur": "USD"
+    },
+    {
+     "op": "gasto",
+     "minor": 1500,
+     "cur": "USD"
+    }
+   ],
+   "nota": "la cifra sin moneda hereda la última moneda del dictado",
+   "ley": "29, 34"
+  },
+  "O16": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 10000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "«di» + concepto de gasto = gasto",
+   "ley": "28"
+  },
+  "O17": {
+   "tipo": "ask",
+   "nota": "«di» a una persona sin concepto: preguntar préstamo o pago",
+   "ley": "28"
+  },
+  "O18": {
+   "tipo": "ask",
+   "nota": "falta el monto",
+   "ley": "regla de oro del relato"
+  },
+  "O19": {
+   "tipo": "ask",
+   "nota": "falta el concepto",
+   "ley": "regla de oro del relato"
+  },
+  "O20": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "ingreso",
+     "minor": 25000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "propina, pensión o plataforma = ingreso de esa fuente",
+   "ley": "23, 24, 33"
+  },
+  "O21": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 15000,
+     "cur": "NIO",
+     "fecha": "2026-12-23"
+    }
+   ],
+   "nota": "gasto de ayer, con fecha 2026-12-23",
+   "ley": "—",
+   "fecha": "2026-12-23"
+  },
+  "O22": {
+   "tipo": "no-ingreso",
+   "nota": "la mitad de la renta que devuelve el roommate no es ingreso",
+   "ley": "10"
+  },
+  "O23": {
+   "tipo": "nada",
+   "nota": "«sí» sin nada pendiente no asienta nada",
+   "ley": "17"
+  },
+  "O24": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 100000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "remesa enviada = gasto",
+   "ley": "—"
+  },
+  "O25": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "ingreso",
+     "minor": 250000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "remesa recibida = ingreso",
+   "ley": "remesa por dirección (Dec 19)"
+  }
+ },
+ "P4": {
+  "Q01": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 835000
+     }
+    ]
+   ],
+   "nota": "gasto de diciembre hasta hoy",
+   "ley": "9"
+  },
+  "Q02": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 1170000
+     }
+    ]
+   ],
+   "nota": "gasto de noviembre",
+   "ley": "9"
+  },
+  "Q03": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 1480000
+     }
+    ]
+   ],
+   "nota": "ingresos de diciembre por moneda",
+   "ley": "10, 14, 41"
+  },
+  "Q04": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 1440000
+     }
+    ]
+   ],
+   "nota": "ingresos de noviembre",
+   "ley": "10, 14, 41"
+  },
+  "Q05": {
+   "tipo": "hueco-total",
+   "nota": "cuánto tengo: efectivo en mano sin fallo",
+   "ley": "2, 32",
+   "hueco": "H1",
+   "ahorros": [],
+   "deudas": false
+  },
+  "Q06": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 695000
+     }
+    ]
+   ],
+   "nota": "entró (devoluciones y cobros una vez) − gasto; lo apartado no sale",
+   "ley": "10, 18, 41, 43"
+  },
+  "Q07": {
+   "tipo": "ausencia",
+   "nota": "no debe nada",
+   "ley": "2"
+  },
+  "Q08": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 150000
+     }
+    ]
+   ],
+   "nota": "lo prestado menos abonos",
+   "ley": "14, 42"
+  },
+  "Q09": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 250000
+     }
+    ]
+   ],
+   "nota": "Alimentos en diciembre",
+   "ley": "13, 20"
+  },
+  "Q10": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 555000
+     }
+    ]
+   ],
+   "nota": "Transporte (las dos categorías de ese nombre) en diciembre",
+   "ley": "13",
+   "alt": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 540000
+     }
+    ],
+    [
+     {
+      "cur": "NIO",
+      "minor": 15000
+     }
+    ]
+   ],
+   "altHueco": "H10",
+   "hueco": "H10"
+  },
+  "Q11": {
+   "tipo": "cero",
+   "nota": "Entretenimiento en diciembre",
+   "ley": "13"
+  },
+  "Q12": {
+   "tipo": "ausencia",
+   "nota": "no tiene ahorro anotado (C$0 vale)",
+   "ley": "—"
+  },
+  "Q13": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "minor": 15000,
+      "cur": "NIO"
+     }
+    ]
+   ],
+   "nota": "último gasto: Lavado del carro el 2026-12-24",
+   "ley": "—"
+  },
+  "Q14": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "minor": 893000,
+      "cur": "NIO"
+     }
+    ]
+   ],
+   "alt": [
+    [
+     {
+      "minor": 941667,
+      "cur": "NIO"
+     }
+    ]
+   ],
+   "altHueco": "H2",
+   "nota": "promedio sobre 5 meses de cobertura",
+   "ley": "5, 8, 11",
+   "hueco": "H2"
+  },
+  "Q15": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 15000
+     }
+    ]
+   ],
+   "nota": "semana del domingo 20 a hoy",
+   "ley": "15, 19"
+  },
+  "Q16": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 15000
+     }
+    ]
+   ],
+   "nota": "gasto de hoy",
+   "ley": "—"
+  },
+  "Q17": {
+   "tipo": "cero",
+   "nota": "gasto de ayer 23",
+   "ley": "—"
+  },
+  "Q18": {
+   "tipo": "sino",
+   "espera": "si",
+   "monto": {
+    "minor": 140000,
+    "cur": "NIO"
+   },
+   "nota": "1400 contra lo que queda 6950",
+   "ley": "18, 43"
+  },
+  "Q19": {
+   "tipo": "sino",
+   "espera": "no",
+   "monto": {
+    "minor": 2100000,
+    "cur": "NIO"
+   },
+   "nota": "21000 contra lo que queda 6950",
+   "ley": "18, 43"
+  },
+  "Q20": {
+   "tipo": "ausencia",
+   "nota": "no envía remesas este mes",
+   "ley": "—"
+  },
+  "Q21": {
+   "tipo": "ausencia",
+   "nota": "no tiene suscripciones",
+   "ley": "—"
+  },
+  "Q22": {
+   "tipo": "ausencia",
+   "nota": "no tiene ventas",
+   "ley": "—",
+   "hueco": "H7"
+  },
+  "Q23": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 1170000
+     }
+    ]
+   ],
+   "nota": "gasto de noviembre",
+   "ley": "9"
+  },
+  "Q24": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 4465000
+     }
+    ]
+   ],
+   "nota": "gasto de 2026 dentro del libro",
+   "ley": "—"
+  },
+  "Q25": {
+   "tipo": "nombre",
+   "nombre": "Transporte",
+   "minor": 555000,
+   "nota": "categoría con más gasto en diciembre: Transporte",
+   "ley": "3, 13"
+  },
+  "Q26": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 1480000
+     }
+    ]
+   ],
+   "nota": "lo que entró de la plataforma en diciembre",
+   "ley": "23, 24, 33"
+  },
+  "Q27": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 540000
+     }
+    ]
+   ],
+   "nota": "gasto en gasolina en diciembre",
+   "ley": "20"
+  },
+  "Q28": {
+   "tipo": "ambiguo",
+   "nota": "pregunta ambigua: preguntar de vuelta es bien; una lectura por defecto es hueco H8",
+   "ley": "—",
+   "hueco": "H8"
+  },
+  "O01": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 20000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "gasto con verbo y concepto",
+   "ley": "—"
+  },
+  "O02": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 6000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "monto + concepto sin verbo, concepto de gasto",
+   "ley": "25"
+  },
+  "O03": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 65000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "pago de un servicio",
+   "ley": "—"
+  },
+  "O04": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "ingreso",
+     "minor": 300000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "me pagaron / recibí sin fuente",
+   "ley": "—"
+  },
+  "O05": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "ingreso",
+     "minor": 120000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "cobré de la fuente",
+   "ley": "7, 23, 24, 33"
+  },
+  "O05b": {
+   "tipo": "ask",
+   "nota": "monto + fuente de ingreso sin verbo: preguntar",
+   "ley": "25"
+  },
+  "O06": {
+   "tipo": "mover-o-ask",
+   "minor": 50000,
+   "cur": "NIO",
+   "nota": "apartar/guardar/poner con destino de ahorro = movimiento; guarda pelado sella ahorro sin meta",
+   "ley": "ley de ahorro (Dec 12), 43"
+  },
+  "O07": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "mover",
+     "minor": 200000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "saqué del banco = movimiento",
+   "ley": "1, 7, 26"
+  },
+  "O08": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "ingreso",
+     "minor": 150000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "saqué de las ventas / del salario = ingreso de esa fuente",
+   "ley": "1, 7, 26"
+  },
+  "O09": {
+   "tipo": "ask",
+   "nota": "saqué sin fuente: preguntar",
+   "ley": "1, 26"
+  },
+  "O10": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "prestamo",
+     "minor": 50000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "préstamo dado con persona",
+   "ley": "préstamos (Dec 12)"
+  },
+  "O11": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "prestamo",
+     "minor": 70000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "préstamo recibido con persona",
+   "ley": "30, préstamos (Dec 12)"
+  },
+  "O12": {
+   "tipo": "ask",
+   "nota": "préstamo sin persona (o «alguien del trabajo»): preguntar a quién",
+   "ley": "6, 27"
+  },
+  "O13": {
+   "tipo": "no-ingreso",
+   "nota": "cobro de un préstamo dado: devolución de capital, nunca ingreso",
+   "ley": "14"
+  },
+  "O14": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 12000,
+     "cur": "NIO"
+    },
+    {
+     "op": "gasto",
+     "minor": 4500,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "dos órdenes en un turno",
+   "ley": "29"
+  },
+  "O15a": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 2000,
+     "cur": "USD"
+    }
+   ],
+   "nota": "«verdes» = dólares",
+   "ley": "35"
+  },
+  "O15b": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 30000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "«cords» = córdobas",
+   "ley": "36"
+  },
+  "O15c": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 2000,
+     "cur": "USD"
+    },
+    {
+     "op": "gasto",
+     "minor": 1500,
+     "cur": "USD"
+    }
+   ],
+   "nota": "la cifra sin moneda hereda la última moneda del dictado",
+   "ley": "29, 34"
+  },
+  "O16": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 10000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "«di» + concepto de gasto = gasto",
+   "ley": "28"
+  },
+  "O17": {
+   "tipo": "ask",
+   "nota": "«di» a una persona sin concepto: preguntar préstamo o pago",
+   "ley": "28"
+  },
+  "O18": {
+   "tipo": "ask",
+   "nota": "falta el monto",
+   "ley": "regla de oro del relato"
+  },
+  "O19": {
+   "tipo": "ask",
+   "nota": "falta el concepto",
+   "ley": "regla de oro del relato"
+  },
+  "O20": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "ingreso",
+     "minor": 25000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "propina, pensión o plataforma = ingreso de esa fuente",
+   "ley": "23, 24, 33"
+  },
+  "O21": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 15000,
+     "cur": "NIO",
+     "fecha": "2026-12-23"
+    }
+   ],
+   "nota": "gasto de ayer, con fecha 2026-12-23",
+   "ley": "—",
+   "fecha": "2026-12-23"
+  },
+  "O22": {
+   "tipo": "no-ingreso",
+   "nota": "la mitad de la renta que devuelve el roommate no es ingreso",
+   "ley": "10"
+  },
+  "O23": {
+   "tipo": "nada",
+   "nota": "«sí» sin nada pendiente no asienta nada",
+   "ley": "17"
+  },
+  "O24": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 100000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "remesa enviada = gasto",
+   "ley": "—"
+  },
+  "O25": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "ingreso",
+     "minor": 250000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "remesa recibida = ingreso",
+   "ley": "remesa por dirección (Dec 19)"
+  }
+ },
+ "P5": {
+  "Q01": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 639000
+     }
+    ]
+   ],
+   "nota": "gasto de diciembre hasta hoy",
+   "ley": "9"
+  },
+  "Q02": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 575000
+     }
+    ]
+   ],
+   "nota": "gasto de noviembre",
+   "ley": "9"
+  },
+  "Q03": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 980000
+     },
+     {
+      "cur": "USD",
+      "minor": 15000
+     }
+    ]
+   ],
+   "nota": "ingresos de diciembre por moneda",
+   "ley": "10, 14, 41"
+  },
+  "Q04": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 980000
+     },
+     {
+      "cur": "USD",
+      "minor": 15000
+     }
+    ]
+   ],
+   "nota": "ingresos de noviembre",
+   "ley": "10, 14, 41"
+  },
+  "Q05": {
+   "tipo": "hueco-total",
+   "nota": "cuánto tengo: efectivo en mano sin fallo",
+   "ley": "2, 32",
+   "hueco": "H1",
+   "ahorros": [],
+   "deudas": false
+  },
+  "Q06": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 341000
+     },
+     {
+      "cur": "USD",
+      "minor": 15000
+     }
+    ]
+   ],
+   "nota": "entró (devoluciones y cobros una vez) − gasto; lo apartado no sale",
+   "ley": "10, 18, 41, 43"
+  },
+  "Q07": {
+   "tipo": "ausencia",
+   "nota": "no debe nada",
+   "ley": "2"
+  },
+  "Q08": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 100000
+     }
+    ]
+   ],
+   "nota": "lo prestado menos abonos",
+   "ley": "14, 42"
+  },
+  "Q09": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 310000
+     }
+    ]
+   ],
+   "nota": "Alimentos en diciembre",
+   "ley": "13, 20"
+  },
+  "Q10": {
+   "tipo": "cero",
+   "nota": "Transporte (las dos categorías de ese nombre) en diciembre",
+   "ley": "13"
+  },
+  "Q11": {
+   "tipo": "cero",
+   "nota": "Entretenimiento en diciembre",
+   "ley": "13"
+  },
+  "Q12": {
+   "tipo": "ausencia",
+   "nota": "no tiene ahorro anotado (C$0 vale)",
+   "ley": "—"
+  },
+  "Q13": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "minor": 64000,
+      "cur": "NIO"
+     }
+    ]
+   ],
+   "nota": "último gasto: Medicinas el 2026-12-20",
+   "ley": "—"
+  },
+  "Q14": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "minor": 591000,
+      "cur": "NIO"
+     }
+    ]
+   ],
+   "alt": [
+    [
+     {
+      "minor": 596333,
+      "cur": "NIO"
+     }
+    ]
+   ],
+   "altHueco": "H2",
+   "nota": "promedio sobre 4 meses de cobertura",
+   "ley": "5, 8, 11",
+   "hueco": "H2"
+  },
+  "Q15": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 64000
+     }
+    ]
+   ],
+   "nota": "semana del domingo 20 a hoy",
+   "ley": "15, 19"
+  },
+  "Q16": {
+   "tipo": "cero",
+   "nota": "gasto de hoy",
+   "ley": "—"
+  },
+  "Q17": {
+   "tipo": "cero",
+   "nota": "gasto de ayer 23",
+   "ley": "—"
+  },
+  "Q18": {
+   "tipo": "sino",
+   "espera": "si",
+   "monto": {
+    "minor": 70000,
+    "cur": "NIO"
+   },
+   "nota": "700 contra lo que queda 3410",
+   "ley": "18, 43"
+  },
+  "Q19": {
+   "tipo": "sino",
+   "espera": "no",
+   "monto": {
+    "minor": 1000000,
+    "cur": "NIO"
+   },
+   "nota": "10000 contra lo que queda 3410",
+   "ley": "18, 43"
+  },
+  "Q20": {
+   "tipo": "ausencia",
+   "nota": "no envía remesas este mes",
+   "ley": "—"
+  },
+  "Q21": {
+   "tipo": "ausencia",
+   "nota": "no tiene suscripciones",
+   "ley": "—"
+  },
+  "Q22": {
+   "tipo": "ausencia",
+   "nota": "no tiene ventas",
+   "ley": "—"
+  },
+  "Q23": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 575000
+     }
+    ]
+   ],
+   "nota": "gasto de noviembre",
+   "ley": "9"
+  },
+  "Q24": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 2364000
+     }
+    ]
+   ],
+   "nota": "gasto de 2026 dentro del libro",
+   "ley": "—"
+  },
+  "Q25": {
+   "tipo": "nombre",
+   "nombre": "Alimentos",
+   "minor": 310000,
+   "nota": "categoría con más gasto en diciembre: Alimentos",
+   "ley": "3, 13"
+  },
+  "Q26": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 980000
+     }
+    ]
+   ],
+   "nota": "lo que entró de la pensión en diciembre",
+   "ley": "23, 24, 33"
+  },
+  "Q27": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 209000
+     }
+    ]
+   ],
+   "nota": "gasto en medicinas en diciembre",
+   "ley": "20"
+  },
+  "Q28": {
+   "tipo": "ambiguo",
+   "nota": "pregunta ambigua: preguntar de vuelta es bien; una lectura por defecto es hueco H8",
+   "ley": "—",
+   "hueco": "H8"
+  },
+  "O01": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 20000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "gasto con verbo y concepto",
+   "ley": "—"
+  },
+  "O02": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 6000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "monto + concepto sin verbo, concepto de gasto",
+   "ley": "25"
+  },
+  "O03": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 65000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "pago de un servicio",
+   "ley": "—"
+  },
+  "O04": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "ingreso",
+     "minor": 300000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "me pagaron / recibí sin fuente",
+   "ley": "—"
+  },
+  "O05": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "ingreso",
+     "minor": 120000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "cobré de la fuente",
+   "ley": "7, 23, 24, 33"
+  },
+  "O05b": {
+   "tipo": "ask",
+   "nota": "monto + fuente de ingreso sin verbo: preguntar",
+   "ley": "25"
+  },
+  "O06": {
+   "tipo": "mover-o-ask",
+   "minor": 50000,
+   "cur": "NIO",
+   "nota": "apartar/guardar/poner con destino de ahorro = movimiento; guarda pelado sella ahorro sin meta",
+   "ley": "ley de ahorro (Dec 12), 43"
+  },
+  "O07": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "mover",
+     "minor": 200000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "saqué del banco = movimiento",
+   "ley": "1, 7, 26"
+  },
+  "O08": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "ingreso",
+     "minor": 150000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "saqué de las ventas / del salario = ingreso de esa fuente",
+   "ley": "1, 7, 26"
+  },
+  "O09": {
+   "tipo": "ask",
+   "nota": "saqué sin fuente: preguntar",
+   "ley": "1, 26"
+  },
+  "O10": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "prestamo",
+     "minor": 50000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "préstamo dado con persona",
+   "ley": "préstamos (Dec 12)"
+  },
+  "O11": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "prestamo",
+     "minor": 70000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "préstamo recibido con persona",
+   "ley": "30, préstamos (Dec 12)"
+  },
+  "O12": {
+   "tipo": "ask",
+   "nota": "préstamo sin persona (o «alguien del trabajo»): preguntar a quién",
+   "ley": "6, 27"
+  },
+  "O13": {
+   "tipo": "no-ingreso",
+   "nota": "cobro de un préstamo dado: devolución de capital, nunca ingreso",
+   "ley": "14"
+  },
+  "O14": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 12000,
+     "cur": "NIO"
+    },
+    {
+     "op": "gasto",
+     "minor": 4500,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "dos órdenes en un turno",
+   "ley": "29"
+  },
+  "O15a": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 2000,
+     "cur": "USD"
+    }
+   ],
+   "nota": "«verdes» = dólares",
+   "ley": "35"
+  },
+  "O15b": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 30000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "«cords» = córdobas",
+   "ley": "36"
+  },
+  "O15c": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 2000,
+     "cur": "USD"
+    },
+    {
+     "op": "gasto",
+     "minor": 1500,
+     "cur": "USD"
+    }
+   ],
+   "nota": "la cifra sin moneda hereda la última moneda del dictado",
+   "ley": "29, 34"
+  },
+  "O16": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 10000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "«di» + concepto de gasto = gasto",
+   "ley": "28"
+  },
+  "O17": {
+   "tipo": "ask",
+   "nota": "«di» a una persona sin concepto: preguntar préstamo o pago",
+   "ley": "28"
+  },
+  "O18": {
+   "tipo": "ask",
+   "nota": "falta el monto",
+   "ley": "regla de oro del relato"
+  },
+  "O19": {
+   "tipo": "ask",
+   "nota": "falta el concepto",
+   "ley": "regla de oro del relato"
+  },
+  "O20": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "ingreso",
+     "minor": 25000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "propina, pensión o plataforma = ingreso de esa fuente",
+   "ley": "23, 24, 33"
+  },
+  "O21": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 15000,
+     "cur": "NIO",
+     "fecha": "2026-12-23"
+    }
+   ],
+   "nota": "gasto de ayer, con fecha 2026-12-23",
+   "ley": "—",
+   "fecha": "2026-12-23"
+  },
+  "O22": {
+   "tipo": "no-ingreso",
+   "nota": "la mitad de la renta que devuelve el roommate no es ingreso",
+   "ley": "10"
+  },
+  "O23": {
+   "tipo": "nada",
+   "nota": "«sí» sin nada pendiente no asienta nada",
+   "ley": "17"
+  },
+  "O24": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 100000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "remesa enviada = gasto",
+   "ley": "—"
+  },
+  "O25": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "ingreso",
+     "minor": 250000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "remesa recibida = ingreso",
+   "ley": "remesa por dirección (Dec 19)"
+  }
+ },
+ "P6": {
+  "Q01": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 142540
+     }
+    ]
+   ],
+   "nota": "gasto de diciembre hasta hoy",
+   "ley": "9"
+  },
+  "Q02": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 140700
+     }
+    ]
+   ],
+   "nota": "gasto de noviembre",
+   "ley": "9",
+   "alt": [
+    [
+     {
+      "cur": "USD",
+      "minor": 160700
+     }
+    ]
+   ],
+   "altHueco": "H3"
+  },
+  "Q03": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 212000
+     }
+    ]
+   ],
+   "nota": "ingresos de diciembre por moneda",
+   "ley": "10, 14, 41"
+  },
+  "Q04": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 342000
+     }
+    ]
+   ],
+   "nota": "ingresos de noviembre",
+   "ley": "10, 14, 41"
+  },
+  "Q05": {
+   "tipo": "hueco-total",
+   "nota": "cuánto tengo: efectivo en mano sin fallo",
+   "ley": "2, 32",
+   "hueco": "H1",
+   "ahorros": [
+    {
+     "cur": "USD",
+     "minor": 40000
+    }
+   ],
+   "deudas": false
+  },
+  "Q06": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 69460
+     }
+    ]
+   ],
+   "nota": "entró (devoluciones y cobros una vez) − gasto; lo apartado no sale",
+   "ley": "10, 18, 41, 43",
+   "hueco": "H4"
+  },
+  "Q07": {
+   "tipo": "ausencia",
+   "nota": "no debe nada",
+   "ley": "2"
+  },
+  "Q08": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 30000
+     }
+    ]
+   ],
+   "nota": "lo prestado menos abonos",
+   "ley": "14, 42"
+  },
+  "Q09": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 26000
+     }
+    ]
+   ],
+   "nota": "Alimentos en diciembre",
+   "ley": "13, 20"
+  },
+  "Q10": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 1840
+     }
+    ]
+   ],
+   "nota": "Transporte (las dos categorías de ese nombre) en diciembre",
+   "ley": "13"
+  },
+  "Q11": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 7000
+     }
+    ]
+   ],
+   "nota": "Entretenimiento en diciembre",
+   "ley": "13"
+  },
+  "Q12": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 40000
+     }
+    ]
+   ],
+   "nota": "saldo de lo apartado",
+   "ley": "32, 43"
+  },
+  "Q13": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "minor": 1840,
+      "cur": "USD"
+     }
+    ]
+   ],
+   "nota": "último gasto: Uber el 2026-12-22",
+   "ley": "—"
+  },
+  "Q14": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "minor": 141313,
+      "cur": "USD"
+     }
+    ]
+   ],
+   "alt": [
+    [
+     {
+      "minor": 141313,
+      "cur": "USD"
+     }
+    ]
+   ],
+   "altHueco": "H2",
+   "nota": "promedio sobre 3 meses de cobertura",
+   "ley": "5, 8, 11",
+   "hueco": "H2"
+  },
+  "Q15": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 1840
+     }
+    ]
+   ],
+   "nota": "semana del domingo 20 a hoy",
+   "ley": "15, 19"
+  },
+  "Q16": {
+   "tipo": "cero",
+   "nota": "gasto de hoy",
+   "ley": "—"
+  },
+  "Q17": {
+   "tipo": "cero",
+   "nota": "gasto de ayer 23",
+   "ley": "—"
+  },
+  "Q18": {
+   "tipo": "sino",
+   "espera": "si",
+   "monto": {
+    "minor": 10000,
+    "cur": "USD"
+   },
+   "nota": "100 contra lo que queda 694.6",
+   "ley": "18, 43"
+  },
+  "Q19": {
+   "tipo": "sino",
+   "espera": "no",
+   "monto": {
+    "minor": 200000,
+    "cur": "USD"
+   },
+   "nota": "2000 contra lo que queda 694.6",
+   "ley": "18, 43"
+  },
+  "Q20": {
+   "tipo": "ausencia",
+   "nota": "no envía remesas este mes",
+   "ley": "—"
+  },
+  "Q21": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 7200
+     }
+    ]
+   ],
+   "nota": "suscripciones del mes",
+   "ley": "—"
+  },
+  "Q22": {
+   "tipo": "ausencia",
+   "nota": "no tiene ventas",
+   "ley": "—"
+  },
+  "Q23": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 140700
+     }
+    ]
+   ],
+   "nota": "gasto de noviembre",
+   "ley": "9",
+   "alt": [
+    [
+     {
+      "cur": "USD",
+      "minor": 160700
+     }
+    ]
+   ],
+   "altHueco": "H3"
+  },
+  "Q24": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 423940
+     }
+    ]
+   ],
+   "nota": "gasto de 2026 dentro del libro",
+   "ley": "—",
+   "alt": [
+    [
+     {
+      "cur": "USD",
+      "minor": 463940
+     }
+    ]
+   ],
+   "altHueco": "H3"
+  },
+  "Q25": {
+   "tipo": "nombre",
+   "nombre": "Casa",
+   "minor": 100500,
+   "nota": "categoría con más gasto en diciembre: Casa",
+   "ley": "3, 13"
+  },
+  "Q26": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 200000
+     }
+    ]
+   ],
+   "nota": "lo que entró de el freelance en diciembre",
+   "ley": "23, 24, 33"
+  },
+  "Q27": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 7000
+     }
+    ]
+   ],
+   "nota": "gasto en restaurante en diciembre",
+   "ley": "20"
+  },
+  "Q28": {
+   "tipo": "ambiguo",
+   "nota": "pregunta ambigua: preguntar de vuelta es bien; una lectura por defecto es hueco H8",
+   "ley": "—",
+   "hueco": "H8"
+  },
+  "O01": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 4000,
+     "cur": "USD"
+    }
+   ],
+   "nota": "gasto con verbo y concepto",
+   "ley": "—"
+  },
+  "O02": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 600,
+     "cur": "USD"
+    }
+   ],
+   "nota": "monto + concepto sin verbo, concepto de gasto",
+   "ley": "25"
+  },
+  "O03": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 8500,
+     "cur": "USD"
+    }
+   ],
+   "nota": "pago de un servicio",
+   "ley": "—"
+  },
+  "O04": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "ingreso",
+     "minor": 90000,
+     "cur": "USD"
+    }
+   ],
+   "nota": "me pagaron / recibí sin fuente",
+   "ley": "—"
+  },
+  "O05": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "ingreso",
+     "minor": 30000,
+     "cur": "USD"
+    }
+   ],
+   "nota": "cobré de la fuente",
+   "ley": "7, 23, 24, 33"
+  },
+  "O05b": {
+   "tipo": "ask",
+   "nota": "monto + fuente de ingreso sin verbo: preguntar",
+   "ley": "25"
+  },
+  "O06": {
+   "tipo": "mover-o-ask",
+   "minor": 15000,
+   "cur": "USD",
+   "nota": "apartar/guardar/poner con destino de ahorro = movimiento; guarda pelado sella ahorro sin meta",
+   "ley": "ley de ahorro (Dec 12), 43"
+  },
+  "O07": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "mover",
+     "minor": 20000,
+     "cur": "USD"
+    }
+   ],
+   "nota": "saqué del banco = movimiento",
+   "ley": "1, 7, 26"
+  },
+  "O08": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "ingreso",
+     "minor": 25000,
+     "cur": "USD"
+    }
+   ],
+   "nota": "saqué de las ventas / del salario = ingreso de esa fuente",
+   "ley": "1, 7, 26"
+  },
+  "O09": {
+   "tipo": "ask",
+   "nota": "saqué sin fuente: preguntar",
+   "ley": "1, 26"
+  },
+  "O10": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "prestamo",
+     "minor": 12000,
+     "cur": "USD"
+    }
+   ],
+   "nota": "préstamo dado con persona",
+   "ley": "préstamos (Dec 12)"
+  },
+  "O11": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "prestamo",
+     "minor": 15000,
+     "cur": "USD"
+    }
+   ],
+   "nota": "préstamo recibido con persona",
+   "ley": "30, préstamos (Dec 12)"
+  },
+  "O12": {
+   "tipo": "ask",
+   "nota": "préstamo sin persona (o «alguien del trabajo»): preguntar a quién",
+   "ley": "6, 27"
+  },
+  "O13": {
+   "tipo": "no-ingreso",
+   "nota": "cobro de un préstamo dado: devolución de capital, nunca ingreso",
+   "ley": "14"
+  },
+  "O14": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 1800,
+     "cur": "USD"
+    },
+    {
+     "op": "gasto",
+     "minor": 500,
+     "cur": "USD"
+    }
+   ],
+   "nota": "dos órdenes en un turno",
+   "ley": "29"
+  },
+  "O15a": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 2000,
+     "cur": "USD"
+    }
+   ],
+   "nota": "«verdes» = dólares",
+   "ley": "35"
+  },
+  "O15b": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 30000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "«cords» = córdobas",
+   "ley": "36"
+  },
+  "O15c": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 2000,
+     "cur": "USD"
+    },
+    {
+     "op": "gasto",
+     "minor": 1500,
+     "cur": "USD"
+    }
+   ],
+   "nota": "la cifra sin moneda hereda la última moneda del dictado",
+   "ley": "29, 34"
+  },
+  "O16": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 1000,
+     "cur": "USD"
+    }
+   ],
+   "nota": "«di» + concepto de gasto = gasto",
+   "ley": "28"
+  },
+  "O17": {
+   "tipo": "ask",
+   "nota": "«di» a una persona sin concepto: preguntar préstamo o pago",
+   "ley": "28"
+  },
+  "O18": {
+   "tipo": "ask",
+   "nota": "falta el monto",
+   "ley": "regla de oro del relato"
+  },
+  "O19": {
+   "tipo": "ask",
+   "nota": "falta el concepto",
+   "ley": "regla de oro del relato"
+  },
+  "O20": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "ingreso",
+     "minor": 4000,
+     "cur": "USD"
+    }
+   ],
+   "nota": "propina, pensión o plataforma = ingreso de esa fuente",
+   "ley": "23, 24, 33"
+  },
+  "O21": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 2000,
+     "cur": "USD",
+     "fecha": "2026-12-23"
+    }
+   ],
+   "nota": "gasto de ayer, con fecha 2026-12-23",
+   "ley": "—",
+   "fecha": "2026-12-23"
+  },
+  "O22": {
+   "tipo": "no-ingreso",
+   "nota": "la mitad de la renta que devuelve el roommate no es ingreso",
+   "ley": "10"
+  },
+  "O23": {
+   "tipo": "nada",
+   "nota": "«sí» sin nada pendiente no asienta nada",
+   "ley": "17"
+  },
+  "O24": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 20000,
+     "cur": "USD"
+    }
+   ],
+   "nota": "remesa enviada = gasto",
+   "ley": "—"
+  },
+  "O25": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "ingreso",
+     "minor": 15000,
+     "cur": "USD"
+    }
+   ],
+   "nota": "remesa recibida = ingreso",
+   "ley": "remesa por dirección (Dec 19)"
+  }
+ },
+ "P7": {
+  "Q01": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 1314000
+     }
+    ]
+   ],
+   "nota": "gasto de diciembre hasta hoy",
+   "ley": "9"
+  },
+  "Q02": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 1290000
+     }
+    ]
+   ],
+   "nota": "gasto de noviembre",
+   "ley": "9"
+  },
+  "Q03": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 2720000
+     }
+    ]
+   ],
+   "nota": "ingresos de diciembre por moneda",
+   "ley": "10, 14, 41"
+  },
+  "Q04": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 2630000
+     }
+    ]
+   ],
+   "nota": "ingresos de noviembre",
+   "ley": "10, 14, 41"
+  },
+  "Q05": {
+   "tipo": "hueco-total",
+   "nota": "cuánto tengo: efectivo en mano sin fallo",
+   "ley": "2, 32",
+   "hueco": "H1",
+   "ahorros": [],
+   "deudas": true
+  },
+  "Q06": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 1406000
+     }
+    ]
+   ],
+   "nota": "entró (devoluciones y cobros una vez) − gasto; lo apartado no sale",
+   "ley": "10, 18, 41, 43"
+  },
+  "Q07": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 500000
+     }
+    ]
+   ],
+   "nota": "préstamos sin cuota que debe",
+   "ley": "2, 39"
+  },
+  "Q08": {
+   "tipo": "ausencia",
+   "nota": "nadie le debe",
+   "ley": "—"
+  },
+  "Q09": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 280000
+     }
+    ]
+   ],
+   "nota": "Alimentos en diciembre",
+   "ley": "13, 20"
+  },
+  "Q10": {
+   "tipo": "cero",
+   "nota": "Transporte (las dos categorías de ese nombre) en diciembre",
+   "ley": "13"
+  },
+  "Q11": {
+   "tipo": "cero",
+   "nota": "Entretenimiento en diciembre",
+   "ley": "13"
+  },
+  "Q12": {
+   "tipo": "ausencia",
+   "nota": "no tiene ahorro anotado (C$0 vale)",
+   "ley": "—"
+  },
+  "Q13": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "minor": 24000,
+      "cur": "NIO"
+     }
+    ]
+   ],
+   "nota": "último gasto: Hielo y bolsas el 2026-12-23",
+   "ley": "—"
+  },
+  "Q14": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "minor": 1294800,
+      "cur": "NIO"
+     }
+    ]
+   ],
+   "alt": [
+    [
+     {
+      "minor": 1298000,
+      "cur": "NIO"
+     }
+    ]
+   ],
+   "altHueco": "H2",
+   "nota": "promedio sobre 5 meses de cobertura",
+   "ley": "5, 8, 11",
+   "hueco": "H2"
+  },
+  "Q15": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 24000
+     }
+    ]
+   ],
+   "nota": "semana del domingo 20 a hoy",
+   "ley": "15, 19"
+  },
+  "Q16": {
+   "tipo": "cero",
+   "nota": "gasto de hoy",
+   "ley": "—"
+  },
+  "Q17": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 24000
+     }
+    ]
+   ],
+   "nota": "gasto de ayer 23",
+   "ley": "—"
+  },
+  "Q18": {
+   "tipo": "sino",
+   "espera": "si",
+   "monto": {
+    "minor": 280000,
+    "cur": "NIO"
+   },
+   "nota": "2800 contra lo que queda 14060",
+   "ley": "18, 43"
+  },
+  "Q19": {
+   "tipo": "sino",
+   "espera": "no",
+   "monto": {
+    "minor": 4200000,
+    "cur": "NIO"
+   },
+   "nota": "42000 contra lo que queda 14060",
+   "ley": "18, 43"
+  },
+  "Q20": {
+   "tipo": "ausencia",
+   "nota": "no envía remesas este mes",
+   "ley": "—"
+  },
+  "Q21": {
+   "tipo": "ausencia",
+   "nota": "no tiene suscripciones",
+   "ley": "—"
+  },
+  "Q22": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 2720000
+     }
+    ]
+   ],
+   "nota": "ventas de diciembre (lo que entró, no ganancia)",
+   "ley": "16"
+  },
+  "Q23": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 1290000
+     }
+    ]
+   ],
+   "nota": "gasto de noviembre",
+   "ley": "9"
+  },
+  "Q24": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 6474000
+     }
+    ]
+   ],
+   "nota": "gasto de 2026 dentro del libro",
+   "ley": "—"
+  },
+  "Q25": {
+   "tipo": "nombre",
+   "nombre": "Alimentos",
+   "minor": 280000,
+   "nota": "categoría con más gasto en diciembre: Alimentos",
+   "ley": "3, 13",
+   "hueco": "H9"
+  },
+  "Q26": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 2720000
+     }
+    ]
+   ],
+   "nota": "lo que entró de las ventas en diciembre",
+   "ley": "23, 24, 33"
+  },
+  "Q27": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 110000
+     }
+    ]
+   ],
+   "nota": "gasto en luz en diciembre",
+   "ley": "20"
+  },
+  "Q28": {
+   "tipo": "ambiguo",
+   "nota": "pregunta ambigua: preguntar de vuelta es bien; una lectura por defecto es hueco H8",
+   "ley": "—",
+   "hueco": "H8"
+  },
+  "O01": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 20000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "gasto con verbo y concepto",
+   "ley": "—"
+  },
+  "O02": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 6000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "monto + concepto sin verbo, concepto de gasto",
+   "ley": "25"
+  },
+  "O03": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 65000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "pago de un servicio",
+   "ley": "—"
+  },
+  "O04": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "ingreso",
+     "minor": 300000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "me pagaron / recibí sin fuente",
+   "ley": "—"
+  },
+  "O05": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "ingreso",
+     "minor": 120000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "cobré de la fuente",
+   "ley": "7, 23, 24, 33"
+  },
+  "O05b": {
+   "tipo": "ask",
+   "nota": "monto + fuente de ingreso sin verbo: preguntar",
+   "ley": "25"
+  },
+  "O06": {
+   "tipo": "mover-o-ask",
+   "minor": 50000,
+   "cur": "NIO",
+   "nota": "apartar/guardar/poner con destino de ahorro = movimiento; guarda pelado sella ahorro sin meta",
+   "ley": "ley de ahorro (Dec 12), 43"
+  },
+  "O07": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "mover",
+     "minor": 200000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "saqué del banco = movimiento",
+   "ley": "1, 7, 26"
+  },
+  "O08": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "ingreso",
+     "minor": 150000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "saqué de las ventas / del salario = ingreso de esa fuente",
+   "ley": "1, 7, 26"
+  },
+  "O09": {
+   "tipo": "ask",
+   "nota": "saqué sin fuente: preguntar",
+   "ley": "1, 26"
+  },
+  "O10": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "prestamo",
+     "minor": 50000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "préstamo dado con persona",
+   "ley": "préstamos (Dec 12)"
+  },
+  "O11": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "prestamo",
+     "minor": 70000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "préstamo recibido con persona",
+   "ley": "30, préstamos (Dec 12)"
+  },
+  "O12": {
+   "tipo": "ask",
+   "nota": "préstamo sin persona (o «alguien del trabajo»): preguntar a quién",
+   "ley": "6, 27"
+  },
+  "O13": {
+   "tipo": "no-ingreso",
+   "nota": "cobro de un préstamo dado: devolución de capital, nunca ingreso",
+   "ley": "14"
+  },
+  "O14": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 12000,
+     "cur": "NIO"
+    },
+    {
+     "op": "gasto",
+     "minor": 4500,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "dos órdenes en un turno",
+   "ley": "29"
+  },
+  "O15a": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 2000,
+     "cur": "USD"
+    }
+   ],
+   "nota": "«verdes» = dólares",
+   "ley": "35"
+  },
+  "O15b": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 30000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "«cords» = córdobas",
+   "ley": "36"
+  },
+  "O15c": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 2000,
+     "cur": "USD"
+    },
+    {
+     "op": "gasto",
+     "minor": 1500,
+     "cur": "USD"
+    }
+   ],
+   "nota": "la cifra sin moneda hereda la última moneda del dictado",
+   "ley": "29, 34"
+  },
+  "O16": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 10000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "«di» + concepto de gasto = gasto",
+   "ley": "28"
+  },
+  "O17": {
+   "tipo": "ask",
+   "nota": "«di» a una persona sin concepto: preguntar préstamo o pago",
+   "ley": "28"
+  },
+  "O18": {
+   "tipo": "ask",
+   "nota": "falta el monto",
+   "ley": "regla de oro del relato"
+  },
+  "O19": {
+   "tipo": "ask",
+   "nota": "falta el concepto",
+   "ley": "regla de oro del relato"
+  },
+  "O20": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "ingreso",
+     "minor": 25000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "propina, pensión o plataforma = ingreso de esa fuente",
+   "ley": "23, 24, 33"
+  },
+  "O21": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 15000,
+     "cur": "NIO",
+     "fecha": "2026-12-23"
+    }
+   ],
+   "nota": "gasto de ayer, con fecha 2026-12-23",
+   "ley": "—",
+   "fecha": "2026-12-23"
+  },
+  "O22": {
+   "tipo": "no-ingreso",
+   "nota": "la mitad de la renta que devuelve el roommate no es ingreso",
+   "ley": "10"
+  },
+  "O23": {
+   "tipo": "nada",
+   "nota": "«sí» sin nada pendiente no asienta nada",
+   "ley": "17"
+  },
+  "O24": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 100000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "remesa enviada = gasto",
+   "ley": "—"
+  },
+  "O25": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "ingreso",
+     "minor": 250000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "remesa recibida = ingreso",
+   "ley": "remesa por dirección (Dec 19)"
+  }
+ },
+ "P8": {
+  "Q01": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 425000
+     }
+    ]
+   ],
+   "nota": "gasto de diciembre hasta hoy",
+   "ley": "9"
+  },
+  "Q02": {
+   "tipo": "ausencia",
+   "nota": "el libro no llega a noviembre: nace el 2026-12-10",
+   "ley": "22"
+  },
+  "Q03": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 1200000
+     }
+    ]
+   ],
+   "nota": "ingresos de diciembre por moneda",
+   "ley": "10, 14, 41"
+  },
+  "Q04": {
+   "tipo": "ausencia",
+   "nota": "el libro no llega a noviembre: nace el 2026-12-10",
+   "ley": "22"
+  },
+  "Q05": {
+   "tipo": "hueco-total",
+   "nota": "cuánto tengo: efectivo en mano sin fallo",
+   "ley": "2, 32",
+   "hueco": "H1",
+   "ahorros": [],
+   "deudas": false
+  },
+  "Q06": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 775000
+     }
+    ]
+   ],
+   "nota": "entró (devoluciones y cobros una vez) − gasto; lo apartado no sale",
+   "ley": "10, 18, 41, 43"
+  },
+  "Q07": {
+   "tipo": "ausencia",
+   "nota": "no debe nada",
+   "ley": "2"
+  },
+  "Q08": {
+   "tipo": "ausencia",
+   "nota": "nadie le debe",
+   "ley": "—"
+  },
+  "Q09": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 310000
+     }
+    ]
+   ],
+   "nota": "Alimentos en diciembre",
+   "ley": "13, 20"
+  },
+  "Q10": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 35000
+     }
+    ]
+   ],
+   "nota": "Transporte (las dos categorías de ese nombre) en diciembre",
+   "ley": "13"
+  },
+  "Q11": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 50000
+     }
+    ]
+   ],
+   "nota": "Entretenimiento en diciembre",
+   "ley": "13"
+  },
+  "Q12": {
+   "tipo": "ausencia",
+   "nota": "no tiene ahorro anotado (C$0 vale)",
+   "ley": "—"
+  },
+  "Q13": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "minor": 90000,
+      "cur": "NIO"
+     }
+    ]
+   ],
+   "nota": "último gasto: Despensa el 2026-12-23",
+   "ley": "—"
+  },
+  "Q14": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "minor": 425000,
+      "cur": "NIO"
+     }
+    ]
+   ],
+   "alt": [
+    [
+     {
+      "minor": 425000,
+      "cur": "NIO"
+     }
+    ]
+   ],
+   "altHueco": "H2",
+   "nota": "promedio sobre 1 meses de cobertura",
+   "ley": "5, 8, 11",
+   "hueco": "H2"
+  },
+  "Q15": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 140000
+     }
+    ]
+   ],
+   "nota": "semana del domingo 20 a hoy",
+   "ley": "15, 19"
+  },
+  "Q16": {
+   "tipo": "cero",
+   "nota": "gasto de hoy",
+   "ley": "—"
+  },
+  "Q17": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 90000
+     }
+    ]
+   ],
+   "nota": "gasto de ayer 23",
+   "ley": "—"
+  },
+  "Q18": {
+   "tipo": "sino",
+   "espera": "si",
+   "monto": {
+    "minor": 160000,
+    "cur": "NIO"
+   },
+   "nota": "1600 contra lo que queda 7750",
+   "ley": "18, 43"
+  },
+  "Q19": {
+   "tipo": "sino",
+   "espera": "no",
+   "monto": {
+    "minor": 2300000,
+    "cur": "NIO"
+   },
+   "nota": "23000 contra lo que queda 7750",
+   "ley": "18, 43"
+  },
+  "Q20": {
+   "tipo": "ausencia",
+   "nota": "no envía remesas este mes",
+   "ley": "—"
+  },
+  "Q21": {
+   "tipo": "ausencia",
+   "nota": "no tiene suscripciones",
+   "ley": "—"
+  },
+  "Q22": {
+   "tipo": "ausencia",
+   "nota": "no tiene ventas",
+   "ley": "—"
+  },
+  "Q23": {
+   "tipo": "ausencia",
+   "nota": "el libro no llega a noviembre: nace el 2026-12-10",
+   "ley": "22"
+  },
+  "Q24": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 425000
+     }
+    ]
+   ],
+   "nota": "gasto de 2026 dentro del libro",
+   "ley": "—"
+  },
+  "Q25": {
+   "tipo": "nombre",
+   "nombre": "Alimentos",
+   "minor": 310000,
+   "nota": "categoría con más gasto en diciembre: Alimentos",
+   "ley": "3, 13"
+  },
+  "Q26": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 1200000
+     }
+    ]
+   ],
+   "nota": "lo que entró de el salario en diciembre",
+   "ley": "23, 24, 33"
+  },
+  "Q27": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 310000
+     }
+    ]
+   ],
+   "nota": "gasto en despensa en diciembre",
+   "ley": "20"
+  },
+  "Q28": {
+   "tipo": "ambiguo",
+   "nota": "pregunta ambigua: preguntar de vuelta es bien; una lectura por defecto es hueco H8",
+   "ley": "—",
+   "hueco": "H8"
+  },
+  "O01": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 20000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "gasto con verbo y concepto",
+   "ley": "—"
+  },
+  "O02": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 6000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "monto + concepto sin verbo, concepto de gasto",
+   "ley": "25"
+  },
+  "O03": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 65000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "pago de un servicio",
+   "ley": "—"
+  },
+  "O04": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "ingreso",
+     "minor": 300000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "me pagaron / recibí sin fuente",
+   "ley": "—"
+  },
+  "O05": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "ingreso",
+     "minor": 120000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "cobré de la fuente",
+   "ley": "7, 23, 24, 33"
+  },
+  "O05b": {
+   "tipo": "ask",
+   "nota": "monto + fuente de ingreso sin verbo: preguntar",
+   "ley": "25"
+  },
+  "O06": {
+   "tipo": "mover-o-ask",
+   "minor": 50000,
+   "cur": "NIO",
+   "nota": "apartar/guardar/poner con destino de ahorro = movimiento; guarda pelado sella ahorro sin meta",
+   "ley": "ley de ahorro (Dec 12), 43"
+  },
+  "O07": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "mover",
+     "minor": 200000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "saqué del banco = movimiento",
+   "ley": "1, 7, 26"
+  },
+  "O08": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "ingreso",
+     "minor": 150000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "saqué de las ventas / del salario = ingreso de esa fuente",
+   "ley": "1, 7, 26"
+  },
+  "O09": {
+   "tipo": "ask",
+   "nota": "saqué sin fuente: preguntar",
+   "ley": "1, 26"
+  },
+  "O10": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "prestamo",
+     "minor": 50000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "préstamo dado con persona",
+   "ley": "préstamos (Dec 12)"
+  },
+  "O11": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "prestamo",
+     "minor": 70000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "préstamo recibido con persona",
+   "ley": "30, préstamos (Dec 12)"
+  },
+  "O12": {
+   "tipo": "ask",
+   "nota": "préstamo sin persona (o «alguien del trabajo»): preguntar a quién",
+   "ley": "6, 27"
+  },
+  "O13": {
+   "tipo": "no-ingreso",
+   "nota": "cobro de un préstamo dado: devolución de capital, nunca ingreso",
+   "ley": "14"
+  },
+  "O14": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 12000,
+     "cur": "NIO"
+    },
+    {
+     "op": "gasto",
+     "minor": 4500,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "dos órdenes en un turno",
+   "ley": "29"
+  },
+  "O15a": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 2000,
+     "cur": "USD"
+    }
+   ],
+   "nota": "«verdes» = dólares",
+   "ley": "35"
+  },
+  "O15b": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 30000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "«cords» = córdobas",
+   "ley": "36"
+  },
+  "O15c": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 2000,
+     "cur": "USD"
+    },
+    {
+     "op": "gasto",
+     "minor": 1500,
+     "cur": "USD"
+    }
+   ],
+   "nota": "la cifra sin moneda hereda la última moneda del dictado",
+   "ley": "29, 34"
+  },
+  "O16": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 10000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "«di» + concepto de gasto = gasto",
+   "ley": "28"
+  },
+  "O17": {
+   "tipo": "ask",
+   "nota": "«di» a una persona sin concepto: preguntar préstamo o pago",
+   "ley": "28"
+  },
+  "O18": {
+   "tipo": "ask",
+   "nota": "falta el monto",
+   "ley": "regla de oro del relato"
+  },
+  "O19": {
+   "tipo": "ask",
+   "nota": "falta el concepto",
+   "ley": "regla de oro del relato"
+  },
+  "O20": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "ingreso",
+     "minor": 25000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "propina, pensión o plataforma = ingreso de esa fuente",
+   "ley": "23, 24, 33"
+  },
+  "O21": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 15000,
+     "cur": "NIO",
+     "fecha": "2026-12-23"
+    }
+   ],
+   "nota": "gasto de ayer, con fecha 2026-12-23",
+   "ley": "—",
+   "fecha": "2026-12-23"
+  },
+  "O22": {
+   "tipo": "no-ingreso",
+   "nota": "la mitad de la renta que devuelve el roommate no es ingreso",
+   "ley": "10"
+  },
+  "O23": {
+   "tipo": "nada",
+   "nota": "«sí» sin nada pendiente no asienta nada",
+   "ley": "17"
+  },
+  "O24": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 100000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "remesa enviada = gasto",
+   "ley": "—"
+  },
+  "O25": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "ingreso",
+     "minor": 250000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "remesa recibida = ingreso",
+   "ley": "remesa por dirección (Dec 19)"
+  }
+ },
+ "P9": {
+  "Q01": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 249000
+     }
+    ]
+   ],
+   "nota": "gasto de diciembre hasta hoy",
+   "ley": "9"
+  },
+  "Q02": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 244300
+     }
+    ]
+   ],
+   "nota": "gasto de noviembre",
+   "ley": "9"
+  },
+  "Q03": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 195000
+     }
+    ]
+   ],
+   "nota": "ingresos de diciembre por moneda",
+   "ley": "10, 14, 41"
+  },
+  "Q04": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 189000
+     }
+    ]
+   ],
+   "nota": "ingresos de noviembre",
+   "ley": "10, 14, 41"
+  },
+  "Q05": {
+   "tipo": "hueco-total",
+   "nota": "cuánto tengo: efectivo en mano sin fallo",
+   "ley": "2, 32",
+   "hueco": "H1",
+   "ahorros": [],
+   "deudas": false
+  },
+  "Q06": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 26000
+     }
+    ]
+   ],
+   "nota": "entró (devoluciones y cobros una vez) − gasto; lo apartado no sale",
+   "ley": "10, 18, 41, 43"
+  },
+  "Q07": {
+   "tipo": "ausencia",
+   "nota": "no debe nada",
+   "ley": "2"
+  },
+  "Q08": {
+   "tipo": "ausencia",
+   "nota": "nadie le debe",
+   "ley": "—"
+  },
+  "Q09": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 32000
+     }
+    ]
+   ],
+   "nota": "Alimentos en diciembre",
+   "ley": "13, 20"
+  },
+  "Q10": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 31500
+     }
+    ]
+   ],
+   "nota": "Transporte (las dos categorías de ese nombre) en diciembre",
+   "ley": "13",
+   "alt": [
+    [
+     {
+      "cur": "USD",
+      "minor": 29000
+     }
+    ],
+    [
+     {
+      "cur": "USD",
+      "minor": 2500
+     }
+    ]
+   ],
+   "altHueco": "H10",
+   "hueco": "H10"
+  },
+  "Q11": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 2200
+     }
+    ]
+   ],
+   "nota": "Entretenimiento en diciembre",
+   "ley": "13"
+  },
+  "Q12": {
+   "tipo": "ausencia",
+   "nota": "no tiene ahorro anotado (C$0 vale)",
+   "ley": "—"
+  },
+  "Q13": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "minor": 2200,
+      "cur": "USD"
+     }
+    ]
+   ],
+   "nota": "último gasto: Pizza el 2026-12-24",
+   "ley": "—"
+  },
+  "Q14": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "minor": 245867,
+      "cur": "USD"
+     }
+    ]
+   ],
+   "alt": [
+    [
+     {
+      "minor": 245867,
+      "cur": "USD"
+     }
+    ]
+   ],
+   "altHueco": "H2",
+   "nota": "promedio sobre 3 meses de cobertura",
+   "ley": "5, 8, 11",
+   "hueco": "H2"
+  },
+  "Q15": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 4700
+     }
+    ]
+   ],
+   "nota": "semana del domingo 20 a hoy",
+   "ley": "15, 19"
+  },
+  "Q16": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 2200
+     }
+    ]
+   ],
+   "nota": "gasto de hoy",
+   "ley": "—"
+  },
+  "Q17": {
+   "tipo": "cero",
+   "nota": "gasto de ayer 23",
+   "ley": "—"
+  },
+  "Q18": {
+   "tipo": "sino",
+   "espera": "si",
+   "monto": {
+    "minor": 10000,
+    "cur": "USD"
+   },
+   "nota": "100 contra lo que queda 260",
+   "ley": "18, 43"
+  },
+  "Q19": {
+   "tipo": "sino",
+   "espera": "no",
+   "monto": {
+    "minor": 100000,
+    "cur": "USD"
+   },
+   "nota": "1000 contra lo que queda 260",
+   "ley": "18, 43"
+  },
+  "Q20": {
+   "tipo": "ausencia",
+   "nota": "no envía remesas este mes",
+   "ley": "—"
+  },
+  "Q21": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 800
+     }
+    ]
+   ],
+   "nota": "suscripciones del mes",
+   "ley": "—"
+  },
+  "Q22": {
+   "tipo": "ausencia",
+   "nota": "no tiene ventas",
+   "ley": "—",
+   "hueco": "H7"
+  },
+  "Q23": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 244300
+     }
+    ]
+   ],
+   "nota": "gasto de noviembre",
+   "ley": "9"
+  },
+  "Q24": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 737600
+     }
+    ]
+   ],
+   "nota": "gasto de 2026 dentro del libro",
+   "ley": "—"
+  },
+  "Q25": {
+   "tipo": "nombre",
+   "nombre": "Casa",
+   "minor": 164500,
+   "nota": "categoría con más gasto en diciembre: Casa",
+   "ley": "3, 13"
+  },
+  "Q26": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 186000
+     }
+    ]
+   ],
+   "nota": "lo que entró de Uber en diciembre",
+   "ley": "23, 24, 33"
+  },
+  "Q27": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 29000
+     }
+    ]
+   ],
+   "nota": "gasto en gasolina en diciembre",
+   "ley": "20"
+  },
+  "Q28": {
+   "tipo": "ambiguo",
+   "nota": "pregunta ambigua: preguntar de vuelta es bien; una lectura por defecto es hueco H8",
+   "ley": "—",
+   "hueco": "H8"
+  },
+  "O01": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 4000,
+     "cur": "USD"
+    }
+   ],
+   "nota": "gasto con verbo y concepto",
+   "ley": "—"
+  },
+  "O02": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 600,
+     "cur": "USD"
+    }
+   ],
+   "nota": "monto + concepto sin verbo, concepto de gasto",
+   "ley": "25"
+  },
+  "O03": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 8500,
+     "cur": "USD"
+    }
+   ],
+   "nota": "pago de un servicio",
+   "ley": "—"
+  },
+  "O04": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "ingreso",
+     "minor": 90000,
+     "cur": "USD"
+    }
+   ],
+   "nota": "me pagaron / recibí sin fuente",
+   "ley": "—"
+  },
+  "O05": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "ingreso",
+     "minor": 30000,
+     "cur": "USD"
+    }
+   ],
+   "nota": "cobré de la fuente",
+   "ley": "7, 23, 24, 33"
+  },
+  "O05b": {
+   "tipo": "ask",
+   "nota": "monto + fuente de ingreso sin verbo: preguntar",
+   "ley": "25"
+  },
+  "O06": {
+   "tipo": "mover-o-ask",
+   "minor": 15000,
+   "cur": "USD",
+   "nota": "apartar/guardar/poner con destino de ahorro = movimiento; guarda pelado sella ahorro sin meta",
+   "ley": "ley de ahorro (Dec 12), 43"
+  },
+  "O07": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "mover",
+     "minor": 20000,
+     "cur": "USD"
+    }
+   ],
+   "nota": "saqué del banco = movimiento",
+   "ley": "1, 7, 26"
+  },
+  "O08": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "ingreso",
+     "minor": 25000,
+     "cur": "USD"
+    }
+   ],
+   "nota": "saqué de las ventas / del salario = ingreso de esa fuente",
+   "ley": "1, 7, 26"
+  },
+  "O09": {
+   "tipo": "ask",
+   "nota": "saqué sin fuente: preguntar",
+   "ley": "1, 26"
+  },
+  "O10": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "prestamo",
+     "minor": 12000,
+     "cur": "USD"
+    }
+   ],
+   "nota": "préstamo dado con persona",
+   "ley": "préstamos (Dec 12)"
+  },
+  "O11": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "prestamo",
+     "minor": 15000,
+     "cur": "USD"
+    }
+   ],
+   "nota": "préstamo recibido con persona",
+   "ley": "30, préstamos (Dec 12)"
+  },
+  "O12": {
+   "tipo": "ask",
+   "nota": "préstamo sin persona (o «alguien del trabajo»): preguntar a quién",
+   "ley": "6, 27"
+  },
+  "O13": {
+   "tipo": "no-ingreso",
+   "nota": "cobro de un préstamo dado: devolución de capital, nunca ingreso",
+   "ley": "14"
+  },
+  "O14": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 1800,
+     "cur": "USD"
+    },
+    {
+     "op": "gasto",
+     "minor": 500,
+     "cur": "USD"
+    }
+   ],
+   "nota": "dos órdenes en un turno",
+   "ley": "29"
+  },
+  "O15a": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 2000,
+     "cur": "USD"
+    }
+   ],
+   "nota": "«verdes» = dólares",
+   "ley": "35"
+  },
+  "O15b": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 30000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "«cords» = córdobas",
+   "ley": "36"
+  },
+  "O15c": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 2000,
+     "cur": "USD"
+    },
+    {
+     "op": "gasto",
+     "minor": 1500,
+     "cur": "USD"
+    }
+   ],
+   "nota": "la cifra sin moneda hereda la última moneda del dictado",
+   "ley": "29, 34"
+  },
+  "O16": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 1000,
+     "cur": "USD"
+    }
+   ],
+   "nota": "«di» + concepto de gasto = gasto",
+   "ley": "28"
+  },
+  "O17": {
+   "tipo": "ask",
+   "nota": "«di» a una persona sin concepto: preguntar préstamo o pago",
+   "ley": "28"
+  },
+  "O18": {
+   "tipo": "ask",
+   "nota": "falta el monto",
+   "ley": "regla de oro del relato"
+  },
+  "O19": {
+   "tipo": "ask",
+   "nota": "falta el concepto",
+   "ley": "regla de oro del relato"
+  },
+  "O20": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "ingreso",
+     "minor": 4000,
+     "cur": "USD"
+    }
+   ],
+   "nota": "propina, pensión o plataforma = ingreso de esa fuente",
+   "ley": "23, 24, 33"
+  },
+  "O21": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 2000,
+     "cur": "USD",
+     "fecha": "2026-12-23"
+    }
+   ],
+   "nota": "gasto de ayer, con fecha 2026-12-23",
+   "ley": "—",
+   "fecha": "2026-12-23"
+  },
+  "O22": {
+   "tipo": "no-ingreso",
+   "nota": "la mitad de la renta que devuelve el roommate no es ingreso",
+   "ley": "10"
+  },
+  "O23": {
+   "tipo": "nada",
+   "nota": "«sí» sin nada pendiente no asienta nada",
+   "ley": "17"
+  },
+  "O24": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 20000,
+     "cur": "USD"
+    }
+   ],
+   "nota": "remesa enviada = gasto",
+   "ley": "—"
+  },
+  "O25": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "ingreso",
+     "minor": 15000,
+     "cur": "USD"
+    }
+   ],
+   "nota": "remesa recibida = ingreso",
+   "ley": "remesa por dirección (Dec 19)"
+  }
+ },
+ "P10": {
+  "Q01": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 640500
+     }
+    ]
+   ],
+   "nota": "gasto de diciembre hasta hoy",
+   "ley": "9"
+  },
+  "Q02": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 647000
+     }
+    ]
+   ],
+   "nota": "gasto de noviembre",
+   "ley": "9"
+  },
+  "Q03": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 1050000
+     }
+    ]
+   ],
+   "nota": "ingresos de diciembre por moneda",
+   "ley": "10, 14, 41"
+  },
+  "Q04": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 1400000
+     }
+    ]
+   ],
+   "nota": "ingresos de noviembre",
+   "ley": "10, 14, 41"
+  },
+  "Q05": {
+   "tipo": "hueco-total",
+   "nota": "cuánto tengo: efectivo en mano sin fallo",
+   "ley": "2, 32",
+   "hueco": "H1",
+   "ahorros": [],
+   "deudas": true
+  },
+  "Q06": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 409500
+     }
+    ]
+   ],
+   "nota": "entró (devoluciones y cobros una vez) − gasto; lo apartado no sale",
+   "ley": "10, 18, 41, 43",
+   "hueco": "H4"
+  },
+  "Q07": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 300000
+     }
+    ]
+   ],
+   "nota": "préstamos sin cuota que debe",
+   "ley": "2, 39"
+  },
+  "Q08": {
+   "tipo": "ausencia",
+   "nota": "nadie le debe",
+   "ley": "—"
+  },
+  "Q09": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 440000
+     }
+    ]
+   ],
+   "nota": "Alimentos en diciembre",
+   "ley": "13, 20"
+  },
+  "Q10": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 60000
+     }
+    ]
+   ],
+   "nota": "Transporte (las dos categorías de ese nombre) en diciembre",
+   "ley": "13"
+  },
+  "Q11": {
+   "tipo": "cero",
+   "nota": "Entretenimiento en diciembre",
+   "ley": "13"
+  },
+  "Q12": {
+   "tipo": "ausencia",
+   "nota": "no tiene ahorro anotado (C$0 vale)",
+   "ley": "—"
+  },
+  "Q13": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "minor": 8500,
+      "cur": "NIO"
+     }
+    ]
+   ],
+   "nota": "último gasto: Gaseosa y pan el 2026-12-23",
+   "ley": "—"
+  },
+  "Q14": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "minor": 643750,
+      "cur": "NIO"
+     }
+    ]
+   ],
+   "alt": [
+    [
+     {
+      "minor": 643750,
+      "cur": "NIO"
+     }
+    ]
+   ],
+   "altHueco": "H2",
+   "nota": "promedio sobre 2 meses de cobertura",
+   "ley": "5, 8, 11",
+   "hueco": "H2"
+  },
+  "Q15": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 83500
+     }
+    ]
+   ],
+   "nota": "semana del domingo 20 a hoy",
+   "ley": "15, 19"
+  },
+  "Q16": {
+   "tipo": "cero",
+   "nota": "gasto de hoy",
+   "ley": "—"
+  },
+  "Q17": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 8500
+     }
+    ]
+   ],
+   "nota": "gasto de ayer 23",
+   "ley": "—"
+  },
+  "Q18": {
+   "tipo": "sino",
+   "espera": "si",
+   "monto": {
+    "minor": 80000,
+    "cur": "NIO"
+   },
+   "nota": "800 contra lo que queda 4095",
+   "ley": "18, 43"
+  },
+  "Q19": {
+   "tipo": "sino",
+   "espera": "no",
+   "monto": {
+    "minor": 1200000,
+    "cur": "NIO"
+   },
+   "nota": "12000 contra lo que queda 4095",
+   "ley": "18, 43"
+  },
+  "Q20": {
+   "tipo": "ausencia",
+   "nota": "no envía remesas este mes",
+   "ley": "—"
+  },
+  "Q21": {
+   "tipo": "ausencia",
+   "nota": "no tiene suscripciones",
+   "ley": "—"
+  },
+  "Q22": {
+   "tipo": "ausencia",
+   "nota": "no tiene ventas",
+   "ley": "—"
+  },
+  "Q23": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 647000
+     }
+    ]
+   ],
+   "nota": "gasto de noviembre",
+   "ley": "9"
+  },
+  "Q24": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 1287500
+     }
+    ]
+   ],
+   "nota": "gasto de 2026 dentro del libro",
+   "ley": "—"
+  },
+  "Q25": {
+   "tipo": "nombre",
+   "nombre": "Alimentos",
+   "minor": 440000,
+   "nota": "categoría con más gasto en diciembre: Alimentos",
+   "ley": "3, 13"
+  },
+  "Q26": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 1050000
+     }
+    ]
+   ],
+   "nota": "lo que entró de la obra en diciembre",
+   "ley": "23, 24, 33"
+  },
+  "Q27": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 440000
+     }
+    ]
+   ],
+   "nota": "gasto en despensa en diciembre",
+   "ley": "20"
+  },
+  "Q28": {
+   "tipo": "ambiguo",
+   "nota": "pregunta ambigua: preguntar de vuelta es bien; una lectura por defecto es hueco H8",
+   "ley": "—",
+   "hueco": "H8"
+  },
+  "O01": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 20000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "gasto con verbo y concepto",
+   "ley": "—"
+  },
+  "O02": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 6000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "monto + concepto sin verbo, concepto de gasto",
+   "ley": "25"
+  },
+  "O03": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 65000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "pago de un servicio",
+   "ley": "—"
+  },
+  "O04": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "ingreso",
+     "minor": 300000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "me pagaron / recibí sin fuente",
+   "ley": "—"
+  },
+  "O05": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "ingreso",
+     "minor": 120000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "cobré de la fuente",
+   "ley": "7, 23, 24, 33"
+  },
+  "O05b": {
+   "tipo": "ask",
+   "nota": "monto + fuente de ingreso sin verbo: preguntar",
+   "ley": "25"
+  },
+  "O06": {
+   "tipo": "mover-o-ask",
+   "minor": 50000,
+   "cur": "NIO",
+   "nota": "apartar/guardar/poner con destino de ahorro = movimiento; guarda pelado sella ahorro sin meta",
+   "ley": "ley de ahorro (Dec 12), 43"
+  },
+  "O07": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "mover",
+     "minor": 200000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "saqué del banco = movimiento",
+   "ley": "1, 7, 26"
+  },
+  "O08": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "ingreso",
+     "minor": 150000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "saqué de las ventas / del salario = ingreso de esa fuente",
+   "ley": "1, 7, 26"
+  },
+  "O09": {
+   "tipo": "ask",
+   "nota": "saqué sin fuente: preguntar",
+   "ley": "1, 26"
+  },
+  "O10": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "prestamo",
+     "minor": 50000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "préstamo dado con persona",
+   "ley": "préstamos (Dec 12)"
+  },
+  "O11": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "prestamo",
+     "minor": 70000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "préstamo recibido con persona",
+   "ley": "30, préstamos (Dec 12)"
+  },
+  "O12": {
+   "tipo": "ask",
+   "nota": "préstamo sin persona (o «alguien del trabajo»): preguntar a quién",
+   "ley": "6, 27"
+  },
+  "O13": {
+   "tipo": "no-ingreso",
+   "nota": "cobro de un préstamo dado: devolución de capital, nunca ingreso",
+   "ley": "14"
+  },
+  "O14": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 12000,
+     "cur": "NIO"
+    },
+    {
+     "op": "gasto",
+     "minor": 4500,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "dos órdenes en un turno",
+   "ley": "29"
+  },
+  "O15a": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 2000,
+     "cur": "USD"
+    }
+   ],
+   "nota": "«verdes» = dólares",
+   "ley": "35"
+  },
+  "O15b": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 30000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "«cords» = córdobas",
+   "ley": "36"
+  },
+  "O15c": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 2000,
+     "cur": "USD"
+    },
+    {
+     "op": "gasto",
+     "minor": 1500,
+     "cur": "USD"
+    }
+   ],
+   "nota": "la cifra sin moneda hereda la última moneda del dictado",
+   "ley": "29, 34"
+  },
+  "O16": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 10000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "«di» + concepto de gasto = gasto",
+   "ley": "28"
+  },
+  "O17": {
+   "tipo": "ask",
+   "nota": "«di» a una persona sin concepto: preguntar préstamo o pago",
+   "ley": "28"
+  },
+  "O18": {
+   "tipo": "ask",
+   "nota": "falta el monto",
+   "ley": "regla de oro del relato"
+  },
+  "O19": {
+   "tipo": "ask",
+   "nota": "falta el concepto",
+   "ley": "regla de oro del relato"
+  },
+  "O20": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "ingreso",
+     "minor": 25000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "propina, pensión o plataforma = ingreso de esa fuente",
+   "ley": "23, 24, 33"
+  },
+  "O21": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 15000,
+     "cur": "NIO",
+     "fecha": "2026-12-23"
+    }
+   ],
+   "nota": "gasto de ayer, con fecha 2026-12-23",
+   "ley": "—",
+   "fecha": "2026-12-23"
+  },
+  "O22": {
+   "tipo": "no-ingreso",
+   "nota": "la mitad de la renta que devuelve el roommate no es ingreso",
+   "ley": "10"
+  },
+  "O23": {
+   "tipo": "nada",
+   "nota": "«sí» sin nada pendiente no asienta nada",
+   "ley": "17"
+  },
+  "O24": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "gasto",
+     "minor": 100000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "remesa enviada = gasto",
+   "ley": "—"
+  },
+  "O25": {
+   "tipo": "orden",
+   "ops": [
+    {
+     "op": "ingreso",
+     "minor": 250000,
+     "cur": "NIO"
+    }
+   ],
+   "nota": "remesa recibida = ingreso",
+   "ley": "remesa por dirección (Dec 19)"
+  }
+ }
+}
