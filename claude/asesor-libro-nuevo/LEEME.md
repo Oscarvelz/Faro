@@ -172,7 +172,7 @@ Las 110 que dejan de ser «bien» en el ×12 son un «sí» suelto, donde callar
 | 29 | **La tienda que nadie nombró** | 151 aquí; 3,457 en el ×12 | «mis ventas», «¿y en octubre?» → tarjeta «¿Cuánto gasté el último mes en **tiendas**?». Le sale a 1,782 de las 1,897 preguntas calladas por ingresos, ventas y fuentes. En 2,435 filas es la única tarjeta |
 | 30 | **La tarjeta muda** | 14 aquí; 81 en el ×12 | tocas la tarjeta y el motor tampoco entiende su propia pregunta: «¿Me subió alguna suscripción?», «Reparte los 120 dólares…» y, en inglés, «Who owes me the most?» |
 
-- **27:** la pantalla sí avisa «Entendí: ¿Cuánto es 100 dólares en córdobas?», pero la cifra es de otra pregunta. El motor ya sabe la buena: «¿cuánto **es** 25 dólares en córdobas?» → C$915.61. Solo le falta la palabra «equivalen».
+- **27:** la pantalla sí avisa «Entendí: ¿Cuánto es 100 dólares en córdobas?», pero la cifra es de otra pregunta. El motor ya sabe la buena: «¿cuánto **es** 25 dólares en córdobas?» → C$915.61. Lo que no conoce es la forma de preguntarlo.
 - **El hilo no le llega.** Oye «¿y este mes?» o «súmalos» como frase suelta: de las 236 filas de T1 con tarjetas, ninguna sirve.
 - **Donde sí ayuda:** «mis ahorros», «remesas», «¿cuánto debo?» y «¿qué viene el próximo mes?». Ahí la pregunta fija es justo la de la persona.
 - **Otras ÚNICAS malas:** «¿dónde anoto un préstamo?» → dónde ver tus recompensas (6, aquí); «promedio» → el gasto al día (35); «di C$480 a mi primo» → enviar una remesa a mamá (1).
