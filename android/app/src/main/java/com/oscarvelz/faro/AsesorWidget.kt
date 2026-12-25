@@ -6,6 +6,7 @@ import android.content.res.Configuration
 import android.net.Uri
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -195,16 +196,203 @@ data class AsesorFace(
 // corto (medido en las corridas del emulador 51722582474 a 51740039358).
 // Los altos son los de la maqueta v46 medida en su DOM: la torre 4×2
 // mide 342×234 y la del día 342×421; aquí van menos el acolchado.
+// La barra 4×1 mide 342×58 y la cifra 2×2, 160×110, en la misma medida.
+private val BARRA = DpSize(326.dp, 42.dp)
+private val CIFRA = DpSize(144.dp, 94.dp)
 private val TORRE_CORTA = DpSize(326.dp, 218.dp)
 private val TORRE_DIA = DpSize(326.dp, 405.dp)
 
 class AsesorWidget : GlanceAppWidget() {
-    override val sizeMode: SizeMode = SizeMode.Responsive(setOf(TORRE_CORTA, TORRE_DIA))
+    override val sizeMode: SizeMode = SizeMode.Responsive(setOf(BARRA, CIFRA, TORRE_CORTA, TORRE_DIA))
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         val appWidgetId = GlanceAppWidgetManager(context).getAppWidgetId(id)
         val face = AsesorFace.of(context, FaroWidgets.load(context), AsesorMode.get(context, appWidgetId), appWidgetId)
-        provideContent { Torre(face) }
+        provideContent { Cara(face) }
+    }
+}
+
+/** La anatomía la manda el tamaño útil: la barra por su alto, la cifra
+ *  por su ancho, y la torre en sus dos formas por el suyo. */
+@Composable
+private fun Cara(face: AsesorFace) {
+    val size = LocalSize.current
+    val dark = (LocalContext.current.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) != Configuration.UI_MODE_NIGHT_NO
+    val p = paleta(dark)
+    when {
+        size.height <= 60.dp -> Barra(face, p)
+        size.width <= 200.dp -> Cifra(face, p)
+        else -> Torre(face)
+    }
+}
+
+/** El ojo, el mismo en las tres anatomías: abre la hoja de los tres modos. */
+@Composable
+private fun Ojo(face: AsesorFace, p: Paleta, caja: Dp, glifo: Dp) {
+    val ctx = LocalContext.current
+    val ojo = when (face.mode) {
+        AsesorMode.HIDE -> R.drawable.ic_w_eye_off
+        AsesorMode.LOCK -> R.drawable.ic_w_lock
+        else -> R.drawable.ic_w_eye
+    }
+    Box(
+        modifier = GlanceModifier.size(caja)
+            .clickable(actionStartActivity(
+                Intent(ctx, AsesorModeActivity::class.java)
+                    .setData(Uri.parse("faro-widget://mode/${face.appWidgetId}"))
+                    .putExtra(AsesorModeActivity.EXTRA_WIDGET, face.appWidgetId)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            )),
+        contentAlignment = Alignment.Center,
+    ) {
+        Image(
+            provider = ImageProvider(ojo),
+            contentDescription = if (face.en) "Amounts" else "Montos",
+            modifier = GlanceModifier.size(glifo),
+            colorFilter = ColorFilter.tint(ColorProvider(p.muted)),
+        )
+    }
+}
+
+@Composable
+private fun Compas(p: Paleta) {
+    Image(
+        provider = ImageProvider(if (p.dark) R.drawable.ic_w_compass else R.drawable.ic_w_compass_claro),
+        contentDescription = null,
+        modifier = GlanceModifier.size(32.dp).padding(2.dp),
+    )
+}
+
+/**
+ * La barra 4×1: una sola fila. El compás, la etiqueta con su cifra y el
+ * ojo; el toque cae en el Asesor. Con llave enseña el candado y su
+ * nombre corto; sin dato, su palabra en el sitio de la cifra.
+ */
+@Composable
+private fun Barra(face: AsesorFace, p: Paleta) {
+    val ctx = LocalContext.current
+    Row(
+        modifier = GlanceModifier.fillMaxSize().background(p.card).cornerRadius(24.dp)
+            .padding(horizontal = 12.dp, vertical = 8.dp)
+            .clickable(actionStartActivity(openGo(ctx, "asesor"))),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Compas(p)
+        Spacer(GlanceModifier.width(10.dp))
+        when (face.kind) {
+            AsesorFace.CON_LLAVE -> {
+                Image(
+                    provider = ImageProvider(R.drawable.ic_w_lock),
+                    contentDescription = null,
+                    modifier = GlanceModifier.size(16.dp),
+                    colorFilter = ColorFilter.tint(ColorProvider(p.muted)),
+                )
+                Spacer(GlanceModifier.width(7.dp))
+                Text(
+                    text = if (face.en) "Faro is locked" else "Faro está con llave",
+                    style = TextStyle(color = ColorProvider(p.ink), fontSize = 13.sp, fontWeight = FontWeight.Bold),
+                    modifier = GlanceModifier.defaultWeight().semantics { testTag = "w-llave" },
+                )
+            }
+            AsesorFace.SIN_FOTO -> {
+                Text(
+                    text = if (face.en) "Open Faro once" else "Abre Faro una vez",
+                    style = TextStyle(color = ColorProvider(p.ink), fontSize = 13.sp, fontWeight = FontWeight.Bold),
+                    modifier = GlanceModifier.defaultWeight(),
+                )
+            }
+            else -> {
+                Column(modifier = GlanceModifier.defaultWeight()) {
+                    Text(
+                        text = if (face.en) "YOU CAN SPEND TODAY" else "HOY PUEDES GASTAR",
+                        style = TextStyle(color = ColorProvider(p.muted), fontSize = 10.sp, fontWeight = FontWeight.Medium),
+                    )
+                    if (face.kind == AsesorFace.SIN_DATO) {
+                        Text(
+                            text = if (face.en) "No data" else "Sin dato",
+                            style = TextStyle(color = ColorProvider(p.muted), fontSize = 15.sp, fontWeight = FontWeight.Bold),
+                            modifier = GlanceModifier.semantics { testTag = "w-sindato" },
+                        )
+                    } else {
+                        Text(
+                            text = face.figure,
+                            style = TextStyle(color = ColorProvider(p.ink), fontSize = 19.sp, fontWeight = FontWeight.Bold),
+                            modifier = GlanceModifier.semantics { testTag = "w-figura" },
+                        )
+                    }
+                }
+            }
+        }
+        if (face.kind != AsesorFace.CON_LLAVE && face.kind != AsesorFace.SIN_FOTO) {
+            Ojo(face, p, 40.dp, 22.dp)
+        }
+    }
+}
+
+/**
+ * La cifra 2×2: el rincón. El compás y el ojo arriba, la etiqueta y la
+ * cifra debajo; el toque cae en el Asesor.
+ */
+@Composable
+private fun Cifra(face: AsesorFace, p: Paleta) {
+    val ctx = LocalContext.current
+    Column(
+        modifier = GlanceModifier.fillMaxSize().background(p.card).cornerRadius(24.dp)
+            .padding(horizontal = 14.dp, vertical = 12.dp)
+            .clickable(actionStartActivity(openGo(ctx, "asesor"))),
+    ) {
+        Row(modifier = GlanceModifier.fillMaxWidth()) {
+            Compas(p)
+            Spacer(GlanceModifier.defaultWeight())
+            if (face.kind != AsesorFace.CON_LLAVE && face.kind != AsesorFace.SIN_FOTO) {
+                Ojo(face, p, 32.dp, 22.dp)
+            }
+        }
+        Spacer(GlanceModifier.height(8.dp))
+        when (face.kind) {
+            AsesorFace.CON_LLAVE -> {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Image(
+                        provider = ImageProvider(R.drawable.ic_w_lock),
+                        contentDescription = null,
+                        modifier = GlanceModifier.size(16.dp),
+                        colorFilter = ColorFilter.tint(ColorProvider(p.muted)),
+                    )
+                    Spacer(GlanceModifier.width(6.dp))
+                    Text(
+                        text = if (face.en) "Locked" else "Con llave",
+                        style = TextStyle(color = ColorProvider(p.ink), fontSize = 13.sp, fontWeight = FontWeight.Bold),
+                        modifier = GlanceModifier.semantics { testTag = "w-llave" },
+                    )
+                }
+            }
+            AsesorFace.SIN_FOTO -> {
+                Text(
+                    text = if (face.en) "Open Faro" else "Abre Faro",
+                    style = TextStyle(color = ColorProvider(p.ink), fontSize = 14.sp, fontWeight = FontWeight.Bold),
+                )
+            }
+            else -> {
+                Text(
+                    text = if (face.en) "YOU CAN SPEND TODAY" else "PUEDES GASTAR HOY",
+                    style = TextStyle(color = ColorProvider(p.muted), fontSize = 10.5.sp, fontWeight = FontWeight.Medium),
+                )
+                Spacer(GlanceModifier.height(1.dp))
+                if (face.kind == AsesorFace.SIN_DATO) {
+                    Text(
+                        text = if (face.en) "No data" else "Sin dato",
+                        style = TextStyle(color = ColorProvider(p.muted), fontSize = 17.sp, fontWeight = FontWeight.Bold),
+                        modifier = GlanceModifier.semantics { testTag = "w-sindato" },
+                    )
+                } else {
+                    Text(
+                        text = face.figure,
+                        style = TextStyle(color = ColorProvider(p.ink), fontSize = 26.sp, fontWeight = FontWeight.Bold),
+                        modifier = GlanceModifier.semantics { testTag = "w-figura" },
+                    )
+                }
+            }
+        }
     }
 }
 

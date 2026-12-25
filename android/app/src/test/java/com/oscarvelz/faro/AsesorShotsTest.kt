@@ -112,4 +112,105 @@ class AsesorShotsTest {
         onNode(hasTestTag("w-sindato")).assert(hasText("Sin dato"))
         onNode(hasTestTag("w-figura")).assertDoesNotExist()
     }
+
+    /* ---------- la barra y la cifra ---------- */
+
+    @Test fun barraConDato() = runGlanceAppWidgetUnitTest {
+        setContext(ctx())
+        setAppWidgetSize(DpSize(342.dp, 58.dp))
+        provideComposable { Cara(cara(foto(), AsesorMode.SHOW)) }
+        onNode(hasTestTag("w-figura")).assert(hasText("$1,110.36"))
+        onNode(hasTestTag("w-vence")).assertDoesNotExist()
+    }
+
+    @Test fun cifraConDato() = runGlanceAppWidgetUnitTest {
+        setContext(ctx())
+        setAppWidgetSize(DpSize(160.dp, 110.dp))
+        provideComposable { Cara(cara(foto(), AsesorMode.SHOW)) }
+        onNode(hasTestTag("w-figura")).assert(hasText("$1,110.36"))
+        onNode(hasTestTag("w-vence")).assertDoesNotExist()
+    }
+
+    @Test fun barraConLlave() = runGlanceAppWidgetUnitTest {
+        setContext(ctx())
+        setAppWidgetSize(DpSize(342.dp, 58.dp))
+        provideComposable { Cara(cara(foto(lock = true), AsesorMode.LOCK)) }
+        onNode(hasTestTag("w-llave")).assert(hasText("Faro está con llave"))
+        onNode(hasTestTag("w-figura")).assertDoesNotExist()
+    }
+
+    /* ---------- la frescura: medianoche y cruce de mes ---------- */
+
+    /** La foto fresca de hoy, pero con el mes pasado escrito en ella. */
+    private fun fotoMesAjeno(): Snap {
+        val raw = javaClass.classLoader!!.getResource("widget-sample-es.json")!!.readText()
+        val o = JSONObject(raw)
+        o.put("at", Instant.now().toString())
+        o.put("month", YearMonth.now().minusMonths(1).toString())
+        o.put("hide", false)
+        o.put("lock", false)
+        o.put("day", JSONObject()
+            .put("due", JSONObject().put("name", "Luz").put("on", LocalDate.now().plusDays(1).toString()).put("amt", 8640))
+            .put("yTop", JSONObject().put("name", "Comida fuera").put("amt", 21430)))
+        return Snap.parse(o)
+    }
+
+    @Test fun elMesAjenoEsSinDato() {
+        org.junit.Assert.assertEquals(AsesorFace.SIN_DATO, cara(fotoMesAjeno(), AsesorMode.SHOW).kind)
+    }
+
+    @Test fun laMedianocheApagaLaFoto() {
+        try {
+            val snap = foto()
+            org.junit.Assert.assertEquals(AsesorFace.DATA, cara(snap, AsesorMode.SHOW).kind)
+            // El día forzado: el reloj cruza la medianoche y la foto de
+            // ayer ya no se enseña como cifra de hoy.
+            org.robolectric.shadows.ShadowSystemClock.advanceBy(java.time.Duration.ofHours(25))
+            org.junit.Assert.assertEquals(AsesorFace.SIN_DATO, cara(snap, AsesorMode.SHOW).kind)
+        } finally {
+            org.robolectric.shadows.ShadowSystemClock.reset()
+        }
+    }
+
+    /* ---------- la lectura de la foto: formas que no deben romperla ---------- */
+
+    private fun jsonFoto(): JSONObject {
+        val raw = javaClass.classLoader!!.getResource("widget-sample-es.json")!!.readText()
+        val o = JSONObject(raw)
+        val hoy = LocalDate.now()
+        o.put("at", Instant.now().toString())
+        o.put("month", YearMonth.from(hoy).toString())
+        o.put("hide", false)
+        o.put("lock", false)
+        o.put("day", JSONObject()
+            .put("due", JSONObject().put("name", "Luz").put("on", hoy.plusDays(1).toString()).put("amt", 8640))
+            .put("yTop", JSONObject().put("name", "Comida fuera").put("amt", 21430)))
+        return o
+    }
+
+    @Test fun fotoSinDiaNiNombreNoTieneAsesor() {
+        val o = jsonFoto()
+        o.remove("day")
+        org.junit.Assert.assertNull(Snap.parse(o).asesor)
+    }
+
+    @Test fun fotoSoloConNombre() {
+        val o = jsonFoto()
+        o.remove("day")
+        o.put("asesorName", "Don Óscar")
+        val a = Snap.parse(o).asesor
+        org.junit.Assert.assertNotNull(a)
+        org.junit.Assert.assertEquals("Don Óscar", a!!.name)
+        org.junit.Assert.assertNull(a.dueName)
+        org.junit.Assert.assertNull(a.topName)
+    }
+
+    @Test fun vencimientoSinCifraNoRompe() {
+        val o = jsonFoto()
+        o.getJSONObject("day").getJSONObject("due").remove("amt")
+        val a = Snap.parse(o).asesor
+        org.junit.Assert.assertNotNull(a)
+        org.junit.Assert.assertEquals("Luz", a!!.dueName)
+        org.junit.Assert.assertNull(a.dueAmt)
+    }
 }
