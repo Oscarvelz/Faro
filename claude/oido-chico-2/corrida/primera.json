@@ -1,0 +1,211 @@
+{
+ "grupos": {
+  "A pagado es": {
+   "anade": 6,
+   "falso": 0
+  },
+  "A bolsillo es": {
+   "anade": 2,
+   "falso": 0
+  },
+  "A mandar es": {
+   "anade": 2,
+   "falso": 0
+  },
+  "A exportar es": {
+   "anade": 2,
+   "falso": 0
+  },
+  "A recorte es": {
+   "anade": 0,
+   "falso": 0
+  },
+  "A cierre es": {
+   "anade": 4,
+   "falso": 0
+  },
+  "A altura es": {
+   "anade": 2,
+   "falso": 0
+  },
+  "A raro es": {
+   "anade": 1,
+   "falso": 0
+  },
+  "A disponible es": {
+   "anade": 1,
+   "falso": 0
+  },
+  "A estable es": {
+   "anade": 2,
+   "falso": 0
+  },
+  "A aprendido es": {
+   "anade": 2,
+   "falso": 0
+  },
+  "A ahorro-futuro es": {
+   "anade": 2,
+   "falso": 0
+  },
+  "A pagado en": {
+   "anade": 3,
+   "falso": 0
+  },
+  "A bolsillo en": {
+   "anade": 2,
+   "falso": 0
+  },
+  "A mandar en": {
+   "anade": 3,
+   "falso": 0
+  },
+  "A exportar en": {
+   "anade": 3,
+   "falso": 0
+  },
+  "A recorte en": {
+   "anade": 3,
+   "falso": 0
+  },
+  "A cierre en": {
+   "anade": 3,
+   "falso": 0
+  },
+  "A altura en": {
+   "anade": 0,
+   "falso": 0
+  },
+  "A raro en": {
+   "anade": 2,
+   "falso": 0
+  },
+  "A disponible en": {
+   "anade": 3,
+   "falso": 0
+  },
+  "A estable en": {
+   "anade": 0,
+   "falso": 0
+  },
+  "A aprendido en": {
+   "anade": 2,
+   "falso": 0
+  },
+  "A ahorro-futuro en": {
+   "anade": 4,
+   "falso": 0
+  },
+  "B pagado es": {
+   "anade": 4,
+   "falso": 0
+  },
+  "B bolsillo es": {
+   "anade": 1,
+   "falso": 0
+  },
+  "B mandar es": {
+   "anade": 2,
+   "falso": 0
+  },
+  "B exportar es": {
+   "anade": 3,
+   "falso": 0
+  },
+  "B recorte es": {
+   "anade": 1,
+   "falso": 0
+  },
+  "B cierre es": {
+   "anade": 2,
+   "falso": 0
+  },
+  "B altura es": {
+   "anade": 0,
+   "falso": 0
+  },
+  "B raro es": {
+   "anade": 3,
+   "falso": 0
+  },
+  "B disponible es": {
+   "anade": 1,
+   "falso": 0
+  },
+  "B estable es": {
+   "anade": 3,
+   "falso": 0
+  },
+  "B aprendido es": {
+   "anade": 0,
+   "falso": 0
+  },
+  "B ahorro-futuro es": {
+   "anade": 1,
+   "falso": 0
+  },
+  "B pagado en": {
+   "anade": 4,
+   "falso": 0
+  },
+  "B bolsillo en": {
+   "anade": 0,
+   "falso": 0
+  },
+  "B mandar en": {
+   "anade": 2,
+   "falso": 0
+  },
+  "B exportar en": {
+   "anade": 3,
+   "falso": 0
+  },
+  "B recorte en": {
+   "anade": 0,
+   "falso": 0
+  },
+  "B cierre en": {
+   "anade": 1,
+   "falso": 0
+  },
+  "B altura en": {
+   "anade": 3,
+   "falso": 0
+  },
+  "B raro en": {
+   "anade": 1,
+   "falso": 0
+  },
+  "B disponible en": {
+   "anade": 1,
+   "falso": 0
+  },
+  "B estable en": {
+   "anade": 0,
+   "falso": 0
+  },
+  "B aprendido en": {
+   "anade": 2,
+   "falso": 0
+  },
+  "B ahorro-futuro en": {
+   "anade": 1,
+   "falso": 0
+  }
+ },
+ "fuera": [
+  "A es besos a mi tia | oido · mandar",
+  "A en the water got pricier? | oido · pagado",
+  "A en weight goal | oido · bolsillo-meta · ahorros",
+  "A en kisses to my aunt | oido · mandar",
+  "A en excel is hard | oido · exportar · faro-mismo",
+  "A en what expense is that | oido · recorte · ranking",
+  "A en learn to drive | oido · aprendido",
+  "B es ¿Con cuánto dinero en la mano voy a acabar el mes? | oido · cierre",
+  "B es ¿Qué trabajo tiene un sueldo seguro? | oido · estable",
+  "B en My goal is to learn to cook | oido · bolsillo-meta · ahorros",
+  "B en I want to send my mom flowers | oido · mandar",
+  "B en Have I managed to lower my expenses yet? | oido · recorte · ranking",
+  "B en How much money in hand will I end the month with? | oido · cierre"
+ ]
+}
