@@ -1,0 +1,2 @@
+import { arma } from "../../taller/arma.ts"; import { PILOTOS } from "../../taller/libros.ts"; import { clave } from "./clave.ts"; import { F } from "./frases.ts"; import { F as P } from "./piloto-frases.ts"; const pers = ["mes", "ago", "mesp", "sem", "nada", "anio", "hace2", "semp", "ayer", "desde", "entre", "ult2"];
+if (process.env.PILOTO) arma(P, clave, { pers, pref: "YF", sale: process.env.PILOTO, libros: PILOTOS, veces: 1 }); else arma(F, clave, { pers, pref: "F", sale: process.env.SALE! });

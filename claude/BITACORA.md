@@ -1,6 +1,6 @@
 # Libro de a bordo
 
-Orden permanente de la casa (2026-12-25): especializar el territorio de la cabeza grande en piezas pequeñas. Se actualiza al cerrar cada pieza. Las piezas quedan 27: la casa reproduce, adjudica y aterriza. Aparcado = pregunta exacta para la casa, escrita en el LEEME de la veta.
+Orden permanente de la casa (2026-12-25): especializar el territorio de la cabeza grande en piezas pequeñas. Se actualiza al cerrar cada pieza. Las piezas quedan **propuestas**: la casa reproduce, adjudica y aterriza. Aparcado = pregunta exacta para la casa, escrita en el LEEME de la veta.
 
 ## Dónde estoy
 Cerrada extremos. Sigue frecuencia.
@@ -14,4 +14,4 @@ Cerrada extremos. Sigue frecuencia.
 | Extremos | `extremos/` | delante: 19 → 89 de 136 (es 44 de 68, en 45 de 68), 0 falsos, 0 de 112 se mete | propuesta; 1 pregunta aparcada |
 
 ## La fila
-Remesas y factibilidad ya se minaron. De las 18 quedan 16: ahorros, promedio, frecuencia, ranking, identidad y cargo, calendario, agenda, estacionalidad, contrafactual, hipotetico, simulador, reparto, seguro, faro-mismo.
+Remesas y factibilidad ya se minaron. De las 18 faltan 15: ahorros, promedio, frecuencia, ranking, identidad y cargo, calendario, agenda, estacionalidad, contrafactual, hipotetico, simulador, reparto, seguro, faro-mismo.

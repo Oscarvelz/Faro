@@ -1,0 +1,3 @@
+/* LA CLAVE, sin motor: cuántos movimientos hay y cuántos días pasan de media entre uno y otro. */
+import { CON, FTE, hechos, ventanas, type Libro } from "../../taller/libros.ts"; import type { Hueco } from "../../taller/arma.ts";
+export const clave = (c: string, L: Libro, h: Hueco) => { const op = h.k ? "gasto" : "ingreso", k = (h.k ?? h.f)!, nom = (op === "gasto" ? CON : FTE)[k][L.lang]; if (c === "cada") { const H = hechos(L, op, "2000", "2999", k), D = [...new Set(H.map((x) => x.f))].sort(), dias = (Date.parse(D.at(-1)!) - Date.parse(D[0])) / 864e5 / (D.length - 1); return { t: "cada", k: nom, dias: +dias.toFixed(2), n: H.length }; } return { t: "veces", k: nom, vent: ventanas(h.per).map(([v, a, b]) => ({ k: v, n: hechos(L, op, a, b, k).length })) }; };

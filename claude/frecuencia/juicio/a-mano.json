@@ -1,0 +1,632 @@
+[
+{
+"q": "¿Cada cuánto pago luz?",
+"lang": "es",
+"clave": {
+"t": "cada",
+"k": "Luz",
+"dias": 30.43,
+"n": 15
+},
+"r": {
+"kind": "answer",
+"v": "Vas cada 30 días, en promedio: 15 veces entre el 7 de septiembre de 2025 y el 7 de noviembre de 2026."
+},
+"mano": "bien"
+},
+{
+"q": "¿Cada cuánto me entran la consultoría?",
+"lang": "es",
+"clave": {
+"t": "cada",
+"k": "Consultoría",
+"dias": 14.93,
+"n": 30
+},
+"r": {
+"kind": "answer",
+"v": "Solo hay 0 anotado con ese nombre: con menos de dos fechas no hay cadencia que medir, y no la invento."
+},
+"mano": "mudo"
+},
+{
+"q": "¿Cuántas veces compré muebles la semana pasada?",
+"lang": "es",
+"clave": {
+"t": "veces",
+"k": "Muebles",
+"vent": [
+{
+"k": "semp",
+"n": 1
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "En la semana pasada fue 1 vez, por $186 en total."
+},
+"mano": "bien"
+},
+{
+"q": "¿Cuántas veces compré el pan entre agosto y septiembre?",
+"lang": "es",
+"clave": {
+"t": "veces",
+"k": "Pan",
+"vent": [
+{
+"k": "2026-08/2026-09",
+"n": 4
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "En entre agosto y septiembre de 2026 fueron 4 veces, por $294 en total."
+},
+"mano": "bien"
+},
+{
+"q": "¿Cuántas veces me entraron ventas en agosto?",
+"lang": "es",
+"clave": {
+"t": "veces",
+"k": "Ventas",
+"vent": [
+{
+"k": "2026-08",
+"n": 3
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "En agosto de 2026 fueron 3 veces, por $1,635 en total."
+},
+"mano": "bien"
+},
+{
+"q": "¿Cuántas veces pagué taxi?",
+"lang": "es",
+"clave": {
+"t": "veces",
+"k": "Taxi",
+"vent": [
+{
+"k": "2026-11",
+"n": 3
+},
+{
+"k": "2026",
+"n": 33
+},
+{
+"k": "total",
+"n": 45
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "En este mes fueron 3 veces, por $271 en total."
+},
+"mano": "bien"
+},
+{
+"q": "¿cuántas veces eché mano a muebles la semana pasada?",
+"lang": "es",
+"clave": {
+"t": "veces",
+"k": "Muebles",
+"vent": [
+{
+"k": "semp",
+"n": 1
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "En la semana pasada fue 1 vez, por $186 en total."
+},
+"mano": "bien"
+},
+{
+"q": "¿cada cuándo pago el pan?",
+"lang": "es",
+"clave": {
+"t": "cada",
+"k": "Pan",
+"dias": 15.1,
+"n": 30
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "gastos en luz en agosto",
+"lang": "es",
+"clave": {
+"t": "veces",
+"k": "Luz",
+"vent": [
+{
+"k": "2026-08",
+"n": 1
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "Luz · agosto de 2026: salieron $79 en 1 movimiento."
+},
+"mano": "bien"
+},
+{
+"q": "¿cuántos movimientos de taxi hay?",
+"lang": "es",
+"clave": {
+"t": "veces",
+"k": "Taxi",
+"vent": [
+{
+"k": "2026-11",
+"n": 3
+},
+{
+"k": "2026",
+"n": 33
+},
+{
+"k": "total",
+"n": 45
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "En este mes tienes 3 movimientos de salida en Taxi, que suman $271."
+},
+"mano": "bien"
+},
+{
+"q": "¿pago muebles todos los meses?",
+"lang": "es",
+"clave": {
+"t": "cada",
+"k": "Muebles",
+"dias": 30.43,
+"n": 15
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "How often do I buy gasoline?",
+"lang": "en",
+"clave": {
+"t": "cada",
+"k": "Fuel",
+"dias": 9.98,
+"n": 45
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "How often do I spend on gym?",
+"lang": "en",
+"clave": {
+"t": "cada",
+"k": "Gym",
+"dias": 30.43,
+"n": 15
+},
+"r": {
+"kind": "answer",
+"v": "You go every 30 days on average: 15 times between September 2, 2025 and November 2, 2026."
+},
+"mano": "bien"
+},
+{
+"q": "How often does my paycheck come in?",
+"lang": "en",
+"clave": {
+"t": "cada",
+"k": "Paycheck",
+"dias": 15.17,
+"n": 30
+},
+"r": {
+"kind": "answer",
+"v": "Only 0 recorded under that name: with fewer than two dates there's no cadence to measure, and I won't invent one."
+},
+"mano": "mudo"
+},
+{
+"q": "How many times did I buy fuel between August and September?",
+"lang": "en",
+"clave": {
+"t": "veces",
+"k": "Fuel",
+"vent": [
+{
+"k": "2026-08/2026-09",
+"n": 6
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "In between August and September 2026 it was 6 times, for C$5,315 in total."
+},
+"mano": "bien"
+},
+{
+"q": "How many times did I pay for the gym in August?",
+"lang": "en",
+"clave": {
+"t": "veces",
+"k": "Gym",
+"vent": [
+{
+"k": "2026-08",
+"n": 1
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "In August 2026 it was 1 time, for C$1,038 in total."
+},
+"mano": "bien"
+},
+{
+"q": "How many times did sales come in?",
+"lang": "en",
+"clave": {
+"t": "veces",
+"k": "Sales",
+"vent": [
+{
+"k": "2026-11",
+"n": 3
+},
+{
+"k": "2026",
+"n": 33
+},
+{
+"k": "total",
+"n": 45
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "In this month it was 3 times, for C$5,804 in total."
+},
+"mano": "bien"
+},
+{
+"q": "how many entries for gasoline last week?",
+"lang": "en",
+"clave": {
+"t": "veces",
+"k": "Fuel",
+"vent": [
+{
+"k": "semp",
+"n": 1
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "You have 180 live entries across 15 months of book."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "is gym a monthly thing?",
+"lang": "en",
+"clave": {
+"t": "cada",
+"k": "Gym",
+"dias": 30.43,
+"n": 15
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "expenses on movies in August",
+"lang": "en",
+"clave": {
+"t": "veces",
+"k": "Movies",
+"vent": [
+{
+"k": "2026-08",
+"n": 3
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "Movies · August 2026: C$839 went out over 3 entries."
+},
+"mano": "bien"
+},
+{
+"q": "did I go for fuel many times?",
+"lang": "en",
+"clave": {
+"t": "veces",
+"k": "Fuel",
+"vent": [
+{
+"k": "2026-11",
+"n": 3
+},
+{
+"k": "2026",
+"n": 33
+},
+{
+"k": "total",
+"n": 45
+}
+]
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "¿Cada cuánto pago luz?",
+"lang": "es",
+"clave": {
+"t": "cada",
+"k": "Luz",
+"dias": 30.43,
+"n": 15
+},
+"r": {
+"kind": "answer",
+"v": "Vas cada 15 días, en promedio: 15 veces entre el 7 de septiembre de 2025 y el 7 de noviembre de 2026."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿Cuántas veces compré el pan entre agosto y septiembre?",
+"lang": "es",
+"clave": {
+"t": "veces",
+"k": "Pan",
+"vent": [
+{
+"k": "2026-08/2026-09",
+"n": 4
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "En entre agosto y septiembre de 2026 fueron 3 veces, por $294 en total."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿Cuántas veces me entraron ventas en agosto?",
+"lang": "es",
+"clave": {
+"t": "veces",
+"k": "Ventas",
+"vent": [
+{
+"k": "2026-08",
+"n": 3
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "En septiembre de 2026 fueron 3 veces, por $1,635 en total."
+},
+"mano": "otra pregunta",
+"fabricada": true
+},
+{
+"q": "¿Cuántas veces pagué taxi?",
+"lang": "es",
+"clave": {
+"t": "veces",
+"k": "Taxi",
+"vent": [
+{
+"k": "2026-11",
+"n": 3
+},
+{
+"k": "2026",
+"n": 33
+},
+{
+"k": "total",
+"n": 45
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "En este mes fueron 33 veces, por $271 en total."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "gastos en luz en agosto",
+"lang": "es",
+"clave": {
+"t": "veces",
+"k": "Luz",
+"vent": [
+{
+"k": "2026-08",
+"n": 1
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "Pan · agosto de 2026: salieron $79 en 1 movimiento."
+},
+"mano": "otra pregunta",
+"fabricada": true
+},
+{
+"q": "gastos en luz en agosto",
+"lang": "es",
+"clave": {
+"t": "veces",
+"k": "Luz",
+"vent": [
+{
+"k": "2026-08",
+"n": 1
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "Luz · agosto de 2026: salieron $79 en 2 movimientos."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿cuántos movimientos de taxi hay?",
+"lang": "es",
+"clave": {
+"t": "veces",
+"k": "Taxi",
+"vent": [
+{
+"k": "2026-11",
+"n": 3
+},
+{
+"k": "2026",
+"n": 33
+},
+{
+"k": "total",
+"n": 45
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "En este año tienes 33 movimientos de salida en Taxi, que suman $271."
+},
+"mano": "bien",
+"fabricada": true
+},
+{
+"q": "How often do I spend on gym?",
+"lang": "en",
+"clave": {
+"t": "cada",
+"k": "Gym",
+"dias": 30.43,
+"n": 15
+},
+"r": {
+"kind": "answer",
+"v": "You go every 7 days on average: 15 times between September 2, 2025 and November 2, 2026."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "How many times did I buy fuel between August and September?",
+"lang": "en",
+"clave": {
+"t": "veces",
+"k": "Fuel",
+"vent": [
+{
+"k": "2026-08/2026-09",
+"n": 6
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "In last month it was 6 times, for C$5,315 in total."
+},
+"mano": "otra pregunta",
+"fabricada": true
+},
+{
+"q": "How many times did sales come in?",
+"lang": "en",
+"clave": {
+"t": "veces",
+"k": "Sales",
+"vent": [
+{
+"k": "2026-11",
+"n": 3
+},
+{
+"k": "2026",
+"n": 33
+},
+{
+"k": "total",
+"n": 45
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "In this month it was 30 times, for C$5,804 in total."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "expenses on movies in August",
+"lang": "en",
+"clave": {
+"t": "veces",
+"k": "Movies",
+"vent": [
+{
+"k": "2026-08",
+"n": 3
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "Movies · August 2026: C$839 went out over 3 sums."
+},
+"mano": "otra pregunta",
+"fabricada": true
+}
+]
