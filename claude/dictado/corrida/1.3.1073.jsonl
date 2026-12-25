@@ -1,0 +1,224 @@
+{"id":"DI-es-dicta-1-N1a","m":{"kind":"ask"},"de":"historia","b":{"kind":"answer","v":"En este mes gastaste C$574 en Café (4 gastos)."},"veto":true}
+{"id":"DI-es-dicta-3-N1a","m":{"kind":"ask"},"de":"historia","b":{"kind":"answer","v":"En el día de hoy (17 de febrero) gastaste C$0 en Veterinario (0 gastos)."},"veto":true}
+{"id":"DI-es-dicta-5-N1a","m":{"kind":"ask"},"de":"historia","b":{"kind":"answer","v":"En el día de ayer (16 de febrero) gastaste C$0 en Ropa (0 gastos)."},"veto":true}
+{"id":"DI-es-dicta-7-N1a","m":{"kind":"ask"},"de":"historia","b":{"kind":"answer","v":"En este mes gastaste C$0 en Internet (0 gastos)."},"veto":true}
+{"id":"DI-es-dicta-9-N1a","m":{"kind":"drafts"},"de":null,"b":{"kind":"drafts"},"veto":true}
+{"id":"DI-es-dicta-11-N1a","m":{"kind":"drafts"},"de":null,"b":{"kind":"drafts"},"veto":true}
+{"id":"DI-es-dicta-13-N1a","m":{"kind":"drafts"},"de":null,"b":{"kind":"drafts"},"veto":true}
+{"id":"DI-es-dicta-15-N1a","m":{"kind":"ask"},"de":"historia","b":{"kind":"answer","v":"En este mes gastaste C$216 en Tonada (1 gasto)."},"veto":true}
+{"id":"DI-es-dicta-17-N1a","m":{"kind":"ask"},"de":"historia","b":{"kind":"answer","v":"En este mes entraron C$17,456 (5 ingresos)."},"veto":true}
+{"id":"DI-es-dicta-19-N1a","m":{"kind":"ask"},"de":"historia","b":{"kind":"answer","v":"En este mes entraron C$17,456 (5 ingresos)."},"veto":true}
+{"id":"DI-es-dicta-21-N1a","m":{"kind":"ask"},"de":"historia","b":{"kind":"answer","v":"En este mes entraron C$17,456 (5 ingresos)."},"veto":true}
+{"id":"DI-es-dicta-23-N1a","m":{"kind":"drafts"},"de":null,"b":{"kind":"drafts"},"veto":true}
+{"id":"DI-es-dicta-25-N1a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-es-dicta-27-N1a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-es-dicta-29-N1a","m":{"kind":"answer","v":"Ropa · este mes: salieron C$1,135 en 1 movimiento."},"de":null,"b":{"kind":"answer","v":"Ropa · este mes: salieron C$1,135 en 1 movimiento."},"veto":false}
+{"id":"DI-es-dicta-31-N1a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-es-dicta-33-N1a","m":{"kind":"ask"},"de":"historia","b":{"kind":"answer","v":"En el lunes (15 de febrero) gastaste C$0 en Alquiler (0 gastos)."},"veto":true}
+{"id":"DI-es-dicta-35-N1a","m":{"kind":"unknown"},"de":null,"b":{"kind":"unknown"},"veto":false}
+{"id":"DI-es-dicta-37-N1a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-es-dicta-39-N1a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-es-pregunta-1-N1a","m":{"kind":"ask"},"de":"historia","b":{"kind":"answer","v":"En este mes gastaste C$574 en Café (4 gastos)."},"veto":false}
+{"id":"DI-es-pregunta-2-N1a","m":{"kind":"answer","v":"Ropa · este mes: salieron C$1,135 en 1 movimiento."},"de":"historia","b":{"kind":"answer","v":"En este mes gastaste C$1,135 en Ropa (1 gasto)."},"veto":false}
+{"id":"DI-es-pregunta-3-N1a","m":{"kind":"answer","v":"Todavía no: «Alquiler» sigue por pagar — C$4,800, vence el 24 de febrero de 2027."},"de":null,"b":{"kind":"answer","v":"Todavía no: «Alquiler» sigue por pagar — C$4,800, vence el 24 de febrero de 2027."},"veto":false}
+{"id":"DI-es-pregunta-4-N1a","m":{"kind":"ask"},"de":"historia","b":{"kind":"answer","v":"En este mes gastaste C$574 en Café (4 gastos)."},"veto":false}
+{"id":"DI-es-pregunta-5-N1a","m":{"kind":"drafts"},"de":null,"b":{"kind":"drafts"},"veto":false}
+{"id":"DI-es-pregunta-6-N1a","m":{"kind":"answer","v":"Este mes has gastado C$5,068 — el 29% de los C$17,456 que entraron. En el mismo tramo del mes pasado (del 1 al 17) gastaste C$6,249: C$1,181 menos. Y contra tu propia vara: tu mes típico de gasto es C$4,104; a día 17 vas en C$5,068, que a este ritmo cierra el mes en unos C$8,347.29 — C$4,243.29 por encima de tu típico. Si es mucho o poco, con esas medidas lo juzgas tú: yo no te vendo un adjetivo."},"de":null,"b":{"kind":"answer","v":"Este mes has gastado C$5,068 — el 29% de los C$17,456 que entraron. En el mismo tramo del mes pasado (del 1 al 17) gastaste C$6,249: C$1,181 menos. Y contra tu propia vara: tu mes típico de gasto es C$4,104; a día 17 vas en C$5,068, que a este ritmo cierra el mes en unos C$8,347.29 — C$4,243.29 por encima de tu típico. Si es mucho o poco, con esas medidas lo juzgas tú: yo no te vendo un adjetivo."},"veto":false}
+{"id":"DI-es-pregunta-7-N1a","m":{"kind":"answer","v":"En este mes gastaste C$574 en Café (4 gastos)."},"de":"historia","b":{"kind":"answer","v":"En este mes gastaste C$574 en Café (4 gastos)."},"veto":false}
+{"id":"DI-es-pregunta-8-N1a","m":{"kind":"answer","v":"Este mes: el primer lado suma C$1,135 y el segundo C$804 — gana el primero por C$331."},"de":null,"b":{"kind":"answer","v":"Este mes: el primer lado suma C$1,135 y el segundo C$804 — gana el primero por C$331."},"veto":false}
+{"id":"DI-es-dicta-2-N2a","m":{"kind":"drafts"},"de":null,"b":{"kind":"drafts"},"veto":true}
+{"id":"DI-es-dicta-4-N2a","m":{"kind":"ask"},"de":"historia","b":{"kind":"answer","v":"En este mes gastaste $1,576 (13 gastos). Aparte, las cuotas de préstamo del periodo suman $24: son pago de deuda, no gasto, y no entran en esa cifra. Aparte, en el periodo apartaste $222: es ahorro, no gasto, y no entra en esa cifra."},"veto":true}
+{"id":"DI-es-dicta-6-N2a","m":{"kind":"drafts"},"de":null,"b":{"kind":"drafts"},"veto":true}
+{"id":"DI-es-dicta-8-N2a","m":{"kind":"ask"},"de":"historia","b":{"kind":"answer","v":"En el día de ayer (16 de febrero) gastaste $0 en Teléfono (0 gastos)."},"veto":true}
+{"id":"DI-es-dicta-10-N2a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-es-dicta-12-N2a","m":{"kind":"schedules"},"de":null,"b":{"kind":"schedules"},"veto":true}
+{"id":"DI-es-dicta-14-N2a","m":{"kind":"ask"},"de":"historia","b":{"kind":"answer","v":"En este mes gastaste $134 en Peluquería (1 gasto)."},"veto":true}
+{"id":"DI-es-dicta-16-N2a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-es-dicta-18-N2a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-es-dicta-20-N2a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-es-dicta-22-N2a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-es-dicta-24-N2a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-es-dicta-26-N2a","m":{"kind":"unknown"},"de":null,"b":{"kind":"unknown"},"veto":false}
+{"id":"DI-es-dicta-28-N2a","m":{"kind":"drafts"},"de":null,"b":{"kind":"drafts"},"veto":true}
+{"id":"DI-es-dicta-30-N2a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-es-dicta-32-N2a","m":{"kind":"ask"},"de":"historia","b":{"kind":"answer","v":"En esta semana gastaste $0 en Peluquería (0 gastos)."},"veto":true}
+{"id":"DI-es-dicta-34-N2a","m":{"kind":"answer","v":"Vidora · este mes: salieron $14 en 1 movimiento."},"de":null,"b":{"kind":"answer","v":"Vidora · este mes: salieron $14 en 1 movimiento."},"veto":false}
+{"id":"DI-es-dicta-36-N2a","m":{"kind":"answer","v":"Parqueo · este mes: salieron $414 en 3 movimientos."},"de":"historia","b":{"kind":"answer","v":"En este mes gastaste $414 en Parqueo (3 gastos)."},"veto":false}
+{"id":"DI-es-dicta-38-N2a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-es-dicta-40-N2a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":false}
+{"id":"DI-es-pregunta-1-N2a","m":{"kind":"ask"},"de":"historia","b":{"kind":"answer","v":"En este mes gastaste $271 en Juguetes (2 gastos)."},"veto":false}
+{"id":"DI-es-pregunta-2-N2a","m":{"kind":"answer","v":"Peluquería · este mes: salieron $134 en 1 movimiento."},"de":"historia","b":{"kind":"answer","v":"En este mes gastaste $134 en Peluquería (1 gasto)."},"veto":false}
+{"id":"DI-es-pregunta-3-N2a","m":{"kind":"answer","v":"Sí: «Tonada» está pagado — $6, el 2027-02-12."},"de":null,"b":{"kind":"answer","v":"Sí: «Tonada» está pagado — $6, el 2027-02-12."},"veto":false}
+{"id":"DI-es-pregunta-4-N2a","m":{"kind":"ask"},"de":"historia","b":{"kind":"answer","v":"En este mes gastaste $271 en Juguetes (2 gastos)."},"veto":false}
+{"id":"DI-es-pregunta-5-N2a","m":{"kind":"drafts"},"de":null,"b":{"kind":"drafts"},"veto":false}
+{"id":"DI-es-pregunta-6-N2a","m":{"kind":"answer","v":"Este mes has gastado $1,600 — el 52% de los $3,090 que entraron. En el mismo tramo del mes pasado (del 1 al 17) gastaste $1,515: $85 más. Y contra tu propia vara: tu mes típico de gasto es $648; a día 17 vas en $1,600, que a este ritmo cierra el mes en unos $2,635.29 — $1,987.29 por encima de tu típico. Si es mucho o poco, con esas medidas lo juzgas tú: yo no te vendo un adjetivo."},"de":null,"b":{"kind":"answer","v":"Este mes has gastado $1,600 — el 52% de los $3,090 que entraron. En el mismo tramo del mes pasado (del 1 al 17) gastaste $1,515: $85 más. Y contra tu propia vara: tu mes típico de gasto es $648; a día 17 vas en $1,600, que a este ritmo cierra el mes en unos $2,635.29 — $1,987.29 por encima de tu típico. Si es mucho o poco, con esas medidas lo juzgas tú: yo no te vendo un adjetivo."},"veto":false}
+{"id":"DI-es-pregunta-7-N2a","m":{"kind":"answer","v":"En este mes gastaste $271 en Juguetes (2 gastos)."},"de":"historia","b":{"kind":"answer","v":"En este mes gastaste $271 en Juguetes (2 gastos)."},"veto":false}
+{"id":"DI-es-pregunta-8-N2a","m":{"kind":"answer","v":"Este mes: el primer lado suma $134 y el segundo $414 — gana el segundo por $280."},"de":null,"b":{"kind":"answer","v":"Este mes: el primer lado suma $134 y el segundo $414 — gana el segundo por $280."},"veto":false}
+{"id":"DI-es-dicta-1-N3a","m":{"kind":"ask"},"de":"historia","b":{"kind":"answer","v":"En este mes gastaste $116 en Herramientas (1 gasto)."},"veto":true}
+{"id":"DI-es-dicta-3-N3a","m":{"kind":"ask"},"de":"historia","b":{"kind":"answer","v":"En el día de hoy (17 de febrero) gastaste $0 en Ropa (0 gastos)."},"veto":true}
+{"id":"DI-es-dicta-5-N3a","m":{"kind":"ask"},"de":"historia","b":{"kind":"answer","v":"En el día de ayer (16 de febrero) gastaste $0 en Restaurantes (0 gastos)."},"veto":true}
+{"id":"DI-es-dicta-7-N3a","m":{"kind":"ask"},"de":"historia","b":{"kind":"answer","v":"En este mes gastaste $14 en Vidora (1 gasto)."},"veto":true}
+{"id":"DI-es-dicta-9-N3a","m":{"kind":"drafts"},"de":null,"b":{"kind":"drafts"},"veto":true}
+{"id":"DI-es-dicta-11-N3a","m":{"kind":"drafts"},"de":null,"b":{"kind":"drafts"},"veto":true}
+{"id":"DI-es-dicta-13-N3a","m":{"kind":"drafts"},"de":null,"b":{"kind":"drafts"},"veto":true}
+{"id":"DI-es-dicta-15-N3a","m":{"kind":"ask"},"de":"historia","b":{"kind":"answer","v":"En este mes gastaste $0 en Internet (0 gastos)."},"veto":true}
+{"id":"DI-es-dicta-17-N3a","m":{"kind":"ask"},"de":"historia","b":{"kind":"answer","v":"En este mes entraron $1,133 (6 ingresos)."},"veto":true}
+{"id":"DI-es-dicta-19-N3a","m":{"kind":"ask"},"de":"historia","b":{"kind":"answer","v":"En este mes entraron $1,133 (6 ingresos)."},"veto":true}
+{"id":"DI-es-dicta-21-N3a","m":{"kind":"ask"},"de":"historia","b":{"kind":"answer","v":"En este mes entraron $1,133 (6 ingresos)."},"veto":true}
+{"id":"DI-es-dicta-23-N3a","m":{"kind":"drafts"},"de":null,"b":{"kind":"drafts"},"veto":true}
+{"id":"DI-es-dicta-25-N3a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-es-dicta-27-N3a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-es-dicta-29-N3a","m":{"kind":"answer","v":"Restaurantes · este mes: salieron $217 en 2 movimientos."},"de":null,"b":{"kind":"answer","v":"Restaurantes · este mes: salieron $217 en 2 movimientos."},"veto":false}
+{"id":"DI-es-dicta-31-N3a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-es-dicta-33-N3a","m":{"kind":"ask"},"de":"historia","b":{"kind":"answer","v":"En el lunes (15 de febrero) gastaste $0 en Tonada (0 gastos)."},"veto":true}
+{"id":"DI-es-dicta-35-N3a","m":{"kind":"unknown"},"de":null,"b":{"kind":"unknown"},"veto":false}
+{"id":"DI-es-dicta-37-N3a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-es-dicta-39-N3a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-es-pregunta-1-N3a","m":{"kind":"ask"},"de":"historia","b":{"kind":"answer","v":"En este mes gastaste $116 en Herramientas (1 gasto)."},"veto":false}
+{"id":"DI-es-pregunta-2-N3a","m":{"kind":"answer","v":"Restaurantes · este mes: salieron $217 en 2 movimientos."},"de":"historia","b":{"kind":"answer","v":"En este mes gastaste $217 en Restaurantes (2 gastos)."},"veto":false}
+{"id":"DI-es-pregunta-3-N3a","m":{"kind":"answer","v":"Sí: «Tonada» está pagado — $6, el 2027-02-12."},"de":null,"b":{"kind":"answer","v":"Sí: «Tonada» está pagado — $6, el 2027-02-12."},"veto":false}
+{"id":"DI-es-pregunta-4-N3a","m":{"kind":"ask"},"de":"historia","b":{"kind":"answer","v":"En este mes gastaste $116 en Herramientas (1 gasto)."},"veto":false}
+{"id":"DI-es-pregunta-5-N3a","m":{"kind":"drafts"},"de":null,"b":{"kind":"drafts"},"veto":false}
+{"id":"DI-es-pregunta-6-N3a","m":{"kind":"answer","v":"Este mes has gastado $1,334 — el 118% de los $1,133 que entraron. En el mismo tramo del mes pasado (del 1 al 17) gastaste $1,282: $52 más. Y contra tu propia vara: tu mes típico de gasto es $466; a día 17 vas en $1,334, que a este ritmo cierra el mes en unos $2,197.18 — $1,731.18 por encima de tu típico. Si es mucho o poco, con esas medidas lo juzgas tú: yo no te vendo un adjetivo."},"de":null,"b":{"kind":"answer","v":"Este mes has gastado $1,334 — el 118% de los $1,133 que entraron. En el mismo tramo del mes pasado (del 1 al 17) gastaste $1,282: $52 más. Y contra tu propia vara: tu mes típico de gasto es $466; a día 17 vas en $1,334, que a este ritmo cierra el mes en unos $2,197.18 — $1,731.18 por encima de tu típico. Si es mucho o poco, con esas medidas lo juzgas tú: yo no te vendo un adjetivo."},"veto":false}
+{"id":"DI-es-pregunta-7-N3a","m":{"kind":"answer","v":"En este mes gastaste $116 en Herramientas (1 gasto)."},"de":"historia","b":{"kind":"answer","v":"En este mes gastaste $116 en Herramientas (1 gasto)."},"veto":false}
+{"id":"DI-es-pregunta-8-N3a","m":{"kind":"answer","v":"Este mes: el primer lado suma $217 y el segundo $111 — gana el primero por $106."},"de":null,"b":{"kind":"answer","v":"Este mes: el primer lado suma $217 y el segundo $111 — gana el primero por $106."},"veto":false}
+{"id":"DI-es-dicta-2-N4a","m":{"kind":"drafts"},"de":null,"b":{"kind":"drafts"},"veto":true}
+{"id":"DI-es-dicta-4-N4a","m":{"kind":"ask"},"de":"historia","b":{"kind":"answer","v":"En este mes gastaste C$4,492 (11 gastos). Aparte, las cuotas de préstamo del periodo suman C$179: son pago de deuda, no gasto, y no entran en esa cifra. Aparte, en el periodo apartaste C$6,898: es ahorro, no gasto, y no entra en esa cifra."},"veto":true}
+{"id":"DI-es-dicta-6-N4a","m":{"kind":"drafts"},"de":null,"b":{"kind":"drafts"},"veto":true}
+{"id":"DI-es-dicta-8-N4a","m":{"kind":"ask"},"de":"historia","b":{"kind":"answer","v":"En el día de ayer (16 de febrero) gastaste C$0 en Vidora (0 gastos)."},"veto":true}
+{"id":"DI-es-dicta-10-N4a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-es-dicta-12-N4a","m":{"kind":"schedules"},"de":null,"b":{"kind":"schedules"},"veto":true}
+{"id":"DI-es-dicta-14-N4a","m":{"kind":"ask"},"de":"historia","b":{"kind":"answer","v":"En este mes gastaste C$869 en Juguetes (2 gastos)."},"veto":true}
+{"id":"DI-es-dicta-16-N4a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-es-dicta-18-N4a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-es-dicta-20-N4a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-es-dicta-22-N4a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-es-dicta-24-N4a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-es-dicta-26-N4a","m":{"kind":"unknown"},"de":null,"b":{"kind":"unknown"},"veto":false}
+{"id":"DI-es-dicta-28-N4a","m":{"kind":"drafts"},"de":null,"b":{"kind":"drafts"},"veto":true}
+{"id":"DI-es-dicta-30-N4a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-es-dicta-32-N4a","m":{"kind":"ask"},"de":"historia","b":{"kind":"answer","v":"En esta semana gastaste C$602 en Juguetes (1 gasto)."},"veto":true}
+{"id":"DI-es-dicta-34-N4a","m":{"kind":"answer","v":"Con tu plan actual, quedas libre de deudas en 2028-02 (12 meses): quedan C$2,013 por pagar a tu ritmo de C$179 al mes, pagando C$0 de interés en el camino."},"de":null,"b":{"kind":"answer","v":"Con tu plan actual, quedas libre de deudas en 2028-02 (12 meses): quedan C$2,013 por pagar a tu ritmo de C$179 al mes, pagando C$0 de interés en el camino."},"veto":false}
+{"id":"DI-es-dicta-36-N4a","m":{"kind":"answer","v":"Café · este mes: salieron C$99 en 1 movimiento."},"de":"historia","b":{"kind":"answer","v":"En este mes gastaste C$99 en Café (1 gasto)."},"veto":false}
+{"id":"DI-es-dicta-38-N4a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-es-dicta-40-N4a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":false}
+{"id":"DI-es-pregunta-1-N4a","m":{"kind":"ask"},"de":"historia","b":{"kind":"answer","v":"En este mes gastaste C$1,202 en Veterinario (1 gasto)."},"veto":false}
+{"id":"DI-es-pregunta-2-N4a","m":{"kind":"answer","v":"Juguetes · este mes: salieron C$869 en 2 movimientos."},"de":"historia","b":{"kind":"answer","v":"En este mes gastaste C$869 en Juguetes (2 gastos)."},"veto":false}
+{"id":"DI-es-pregunta-3-N4a","m":{"kind":"answer","v":"Todavía no: «Alquiler» sigue por pagar — C$3,900, vence el 25 de febrero de 2027."},"de":null,"b":{"kind":"answer","v":"Todavía no: «Alquiler» sigue por pagar — C$3,900, vence el 25 de febrero de 2027."},"veto":false}
+{"id":"DI-es-pregunta-4-N4a","m":{"kind":"ask"},"de":"historia","b":{"kind":"answer","v":"En este mes gastaste C$1,202 en Veterinario (1 gasto)."},"veto":false}
+{"id":"DI-es-pregunta-5-N4a","m":{"kind":"drafts"},"de":null,"b":{"kind":"drafts"},"veto":false}
+{"id":"DI-es-pregunta-6-N4a","m":{"kind":"answer","v":"Este mes has gastado C$4,671 — el 37% de los C$12,643 que entraron. En el mismo tramo del mes pasado (del 1 al 17) gastaste C$5,480: C$809 menos. Y contra tu propia vara: tu mes típico de gasto es C$3,046; a día 17 vas en C$4,671, que a este ritmo cierra el mes en unos C$7,693.41 — C$4,647.41 por encima de tu típico. Si es mucho o poco, con esas medidas lo juzgas tú: yo no te vendo un adjetivo."},"de":null,"b":{"kind":"answer","v":"Este mes has gastado C$4,671 — el 37% de los C$12,643 que entraron. En el mismo tramo del mes pasado (del 1 al 17) gastaste C$5,480: C$809 menos. Y contra tu propia vara: tu mes típico de gasto es C$3,046; a día 17 vas en C$4,671, que a este ritmo cierra el mes en unos C$7,693.41 — C$4,647.41 por encima de tu típico. Si es mucho o poco, con esas medidas lo juzgas tú: yo no te vendo un adjetivo."},"veto":false}
+{"id":"DI-es-pregunta-7-N4a","m":{"kind":"answer","v":"En este mes gastaste C$1,202 en Veterinario (1 gasto)."},"de":"historia","b":{"kind":"answer","v":"En este mes gastaste C$1,202 en Veterinario (1 gasto)."},"veto":false}
+{"id":"DI-es-pregunta-8-N4a","m":{"kind":"answer","v":"Este mes: el primer lado suma C$869 y el segundo C$99 — gana el primero por C$770."},"de":null,"b":{"kind":"answer","v":"Este mes: el primer lado suma C$869 y el segundo C$99 — gana el primero por C$770."},"veto":false}
+{"id":"DI-en-dicta-1-S1a","m":{"kind":"ask"},"de":"historia","b":{"kind":"answer","v":"In this month you spent $366 on Parking (4 expenses)."},"veto":true}
+{"id":"DI-en-dicta-3-S1a","m":{"kind":"ask"},"de":"historia","b":{"kind":"answer","v":"In today (February 17) you spent $0 on Clothes (0 expenses)."},"veto":true}
+{"id":"DI-en-dicta-5-S1a","m":{"kind":"ask"},"de":"historia","b":{"kind":"answer","v":"In yesterday (February 16) you spent $111 on Parking (1 expense)."},"veto":true}
+{"id":"DI-en-dicta-7-S1a","m":{"kind":"ask"},"de":"historia","b":{"kind":"answer","v":"In this month you spent $0 on Internet (0 expenses)."},"veto":true}
+{"id":"DI-en-dicta-9-S1a","m":{"kind":"drafts"},"de":null,"b":{"kind":"drafts"},"veto":true}
+{"id":"DI-en-dicta-11-S1a","m":{"kind":"drafts"},"de":null,"b":{"kind":"drafts"},"veto":true}
+{"id":"DI-en-dicta-13-S1a","m":{"kind":"drafts"},"de":null,"b":{"kind":"drafts"},"veto":true}
+{"id":"DI-en-dicta-15-S1a","m":{"kind":"ask"},"de":"historia","b":{"kind":"answer","v":"In this month you spent $6 on Tonada (1 expense)."},"veto":true}
+{"id":"DI-en-dicta-17-S1a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-en-dicta-19-S1a","m":{"kind":"ask"},"de":"historia","b":{"kind":"answer","v":"$2,974 came in this month (4 incomes)."},"veto":true}
+{"id":"DI-en-dicta-21-S1a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-en-dicta-23-S1a","m":{"kind":"drafts"},"de":null,"b":{"kind":"drafts"},"veto":true}
+{"id":"DI-en-dicta-25-S1a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-en-dicta-27-S1a","m":{"kind":"note"},"de":null,"b":{"kind":"note"},"veto":false}
+{"id":"DI-en-dicta-29-S1a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-en-dicta-31-S1a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-en-dicta-33-S1a","m":{"kind":"ask"},"de":"historia","b":{"kind":"answer","v":"In Monday (February 15) you spent $0 on Rent (0 expenses)."},"veto":true}
+{"id":"DI-en-dicta-35-S1a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-en-dicta-37-S1a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-en-dicta-39-S1a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-en-pregunta-1-S1a","m":{"kind":"answer","v":"On Parking you have $330 in this month (3 entries)."},"de":"historia","b":{"kind":"answer","v":"In this month you spent $366 on Parking (4 expenses)."},"veto":false}
+{"id":"DI-en-pregunta-2-S1a","m":{"kind":"answer","v":"Restaurants · this month: $211 went out over 2 entries."},"de":"historia","b":{"kind":"answer","v":"In this month you spent $211 on Restaurants (2 expenses)."},"veto":false}
+{"id":"DI-en-pregunta-3-S1a","m":{"kind":"answer","v":"Not yet: \"Rent\" is still to pay — $690, due February 25, 2027."},"de":null,"b":{"kind":"answer","v":"Not yet: \"Rent\" is still to pay — $690, due February 25, 2027."},"veto":false}
+{"id":"DI-en-pregunta-4-S1a","m":{"kind":"ask"},"de":"historia","b":{"kind":"answer","v":"In this month you spent $116 on Vet (1 expense)."},"veto":false}
+{"id":"DI-en-pregunta-5-S1a","m":{"kind":"drafts"},"de":null,"b":{"kind":"drafts"},"veto":false}
+{"id":"DI-en-pregunta-6-S1a","m":{"kind":"answer","v":"This month you've spent $1,011 — 34% of the $2,974 that came in. Over the same stretch of last month (the 1st to the 17th) you spent $955: $56 more. And against your own yardstick: your typical spending month is $454; on day 17 you're at $1,011, which at this pace closes the month at about $1,665.18 — $1,211.18 above your typical. Whether that's a lot or a little, with those measures you judge it: I won't sell you an adjective."},"de":null,"b":{"kind":"answer","v":"This month you've spent $1,011 — 34% of the $2,974 that came in. Over the same stretch of last month (the 1st to the 17th) you spent $955: $56 more. And against your own yardstick: your typical spending month is $454; on day 17 you're at $1,011, which at this pace closes the month at about $1,665.18 — $1,211.18 above your typical. Whether that's a lot or a little, with those measures you judge it: I won't sell you an adjective."},"veto":false}
+{"id":"DI-en-pregunta-7-S1a","m":{"kind":"answer","v":"In this month you spent $108 on Clothes (1 expense)."},"de":"historia","b":{"kind":"answer","v":"In this month you spent $108 on Clothes (1 expense)."},"veto":false}
+{"id":"DI-en-pregunta-8-S1a","m":{"kind":"answer","v":"This month: the first side adds up to $116 and the second $366 — the second wins by $250."},"de":null,"b":{"kind":"answer","v":"This month: the first side adds up to $116 and the second $366 — the second wins by $250."},"veto":false}
+{"id":"DI-en-dicta-2-S2a","m":{"kind":"drafts"},"de":null,"b":{"kind":"drafts"},"veto":true}
+{"id":"DI-en-dicta-4-S2a","m":{"kind":"ask"},"de":"historia","b":{"kind":"answer","v":"In this month you spent C$6,751 (14 expenses). Apart from that, the period's loan payments add up to C$161: they are debt payment, not spending, and they are not in that figure. Apart from that, you set aside C$6,446 in the period: it is savings, not spending, and it is not in that figure."},"veto":true}
+{"id":"DI-en-dicta-6-S2a","m":{"kind":"drafts"},"de":null,"b":{"kind":"drafts"},"veto":true}
+{"id":"DI-en-dicta-8-S2a","m":{"kind":"ask"},"de":"historia","b":{"kind":"answer","v":"In yesterday (February 16) you spent C$0 on Phone (0 expenses)."},"veto":true}
+{"id":"DI-en-dicta-10-S2a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-en-dicta-12-S2a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-en-dicta-14-S2a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-en-dicta-16-S2a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-en-dicta-18-S2a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-en-dicta-20-S2a","m":{"kind":"drafts"},"de":null,"b":{"kind":"drafts"},"veto":true}
+{"id":"DI-en-dicta-22-S2a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-en-dicta-24-S2a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-en-dicta-26-S2a","m":{"kind":"answer","v":"In Goal you have C$9,768 saved."},"de":null,"b":{"kind":"answer","v":"In Goal you have C$9,768 saved."},"veto":false}
+{"id":"DI-en-dicta-28-S2a","m":{"kind":"drafts"},"de":null,"b":{"kind":"drafts"},"veto":true}
+{"id":"DI-en-dicta-30-S2a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-en-dicta-32-S2a","m":{"kind":"ask"},"de":"historia","b":{"kind":"answer","v":"In this week you spent C$0 on Coffee (0 expenses)."},"veto":true}
+{"id":"DI-en-dicta-34-S2a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-en-dicta-36-S2a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-en-dicta-38-S2a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-en-dicta-40-S2a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-en-pregunta-1-S2a","m":{"kind":"unknown"},"de":"historia","b":{"kind":"answer","v":"In this month you spent C$2,116 on Tools (1 expense)."},"veto":false}
+{"id":"DI-en-pregunta-2-S2a","m":{"kind":"answer","v":"Coffee · this month: C$243 went out over 2 entries."},"de":"historia","b":{"kind":"answer","v":"In this month you spent C$243 on Coffee (2 expenses)."},"veto":false}
+{"id":"DI-en-pregunta-3-S2a","m":{"kind":"answer","v":"Yes: \"Tonada\" is paid — C$216, on 2027-02-12."},"de":null,"b":{"kind":"answer","v":"Yes: \"Tonada\" is paid — C$216, on 2027-02-12."},"veto":false}
+{"id":"DI-en-pregunta-4-S2a","m":{"kind":"ask"},"de":"historia","b":{"kind":"answer","v":"In this month you spent C$243 on Coffee (2 expenses)."},"veto":false}
+{"id":"DI-en-pregunta-5-S2a","m":{"kind":"drafts"},"de":null,"b":{"kind":"drafts"},"veto":false}
+{"id":"DI-en-pregunta-6-S2a","m":{"kind":"answer","v":"This month you've spent C$6,912 — 31% of the C$22,167 that came in. Over the same stretch of last month (the 1st to the 17th) you spent C$7,114: C$202 less. And against your own yardstick: your typical spending month is C$3,654; on day 17 you're at C$6,912, which at this pace closes the month at about C$11,384.47 — C$7,730.47 above your typical. Whether that's a lot or a little, with those measures you judge it: I won't sell you an adjective."},"de":null,"b":{"kind":"answer","v":"This month you've spent C$6,912 — 31% of the C$22,167 that came in. Over the same stretch of last month (the 1st to the 17th) you spent C$7,114: C$202 less. And against your own yardstick: your typical spending month is C$3,654; on day 17 you're at C$6,912, which at this pace closes the month at about C$11,384.47 — C$7,730.47 above your typical. Whether that's a lot or a little, with those measures you judge it: I won't sell you an adjective."},"veto":false}
+{"id":"DI-en-pregunta-7-S2a","m":{"kind":"answer","v":"In this month you spent C$2,116 on Tools (1 expense)."},"de":"historia","b":{"kind":"answer","v":"In this month you spent C$2,116 on Tools (1 expense)."},"veto":false}
+{"id":"DI-en-pregunta-8-S2a","m":{"kind":"answer","v":"This month: the first side adds up to C$243 and the second C$2,116 — the second wins by C$1,873."},"de":null,"b":{"kind":"answer","v":"This month: the first side adds up to C$243 and the second C$2,116 — the second wins by C$1,873."},"veto":false}
+{"id":"DI-en-dicta-1-S3a","m":{"kind":"ask"},"de":"historia","b":{"kind":"answer","v":"In this month you spent $245 on Parking (2 expenses)."},"veto":true}
+{"id":"DI-en-dicta-3-S3a","m":{"kind":"ask"},"de":"historia","b":{"kind":"answer","v":"In today (February 17) you spent $0 on Restaurants (0 expenses)."},"veto":true}
+{"id":"DI-en-dicta-5-S3a","m":{"kind":"ask"},"de":"historia","b":{"kind":"answer","v":"In yesterday (February 16) you spent $0 on Parking (0 expenses)."},"veto":true}
+{"id":"DI-en-dicta-7-S3a","m":{"kind":"ask"},"de":"historia","b":{"kind":"answer","v":"In this month you spent $14 on Vidora (1 expense)."},"veto":true}
+{"id":"DI-en-dicta-9-S3a","m":{"kind":"drafts"},"de":null,"b":{"kind":"drafts"},"veto":true}
+{"id":"DI-en-dicta-11-S3a","m":{"kind":"drafts"},"de":null,"b":{"kind":"drafts"},"veto":true}
+{"id":"DI-en-dicta-13-S3a","m":{"kind":"drafts"},"de":null,"b":{"kind":"drafts"},"veto":true}
+{"id":"DI-en-dicta-15-S3a","m":{"kind":"ask"},"de":"historia","b":{"kind":"answer","v":"In this month you spent $0 on Internet (0 expenses)."},"veto":true}
+{"id":"DI-en-dicta-17-S3a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-en-dicta-19-S3a","m":{"kind":"ask"},"de":"historia","b":{"kind":"answer","v":"$1,306 came in this month (6 incomes)."},"veto":true}
+{"id":"DI-en-dicta-21-S3a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-en-dicta-23-S3a","m":{"kind":"drafts"},"de":null,"b":{"kind":"drafts"},"veto":true}
+{"id":"DI-en-dicta-25-S3a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-en-dicta-27-S3a","m":{"kind":"note"},"de":null,"b":{"kind":"note"},"veto":false}
+{"id":"DI-en-dicta-29-S3a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-en-dicta-31-S3a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-en-dicta-33-S3a","m":{"kind":"ask"},"de":"historia","b":{"kind":"answer","v":"In Monday (February 15) you spent $0 on Tonada (0 expenses)."},"veto":true}
+{"id":"DI-en-dicta-35-S3a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-en-dicta-37-S3a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-en-dicta-39-S3a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-en-pregunta-1-S3a","m":{"kind":"answer","v":"On Parking you have $245 in this month (2 entries)."},"de":"historia","b":{"kind":"answer","v":"In this month you spent $245 on Parking (2 expenses)."},"veto":false}
+{"id":"DI-en-pregunta-2-S3a","m":{"kind":"answer","v":"Toys · this month: $233 went out over 2 entries."},"de":"historia","b":{"kind":"answer","v":"In this month you spent $233 on Toys (2 expenses)."},"veto":false}
+{"id":"DI-en-pregunta-3-S3a","m":{"kind":"answer","v":"Yes: \"Tonada\" is paid — $6, on 2027-02-12."},"de":null,"b":{"kind":"answer","v":"Yes: \"Tonada\" is paid — $6, on 2027-02-12."},"veto":false}
+{"id":"DI-en-pregunta-4-S3a","m":{"kind":"ask"},"de":"historia","b":{"kind":"answer","v":"In this month you spent $118 on Haircuts (1 expense)."},"veto":false}
+{"id":"DI-en-pregunta-5-S3a","m":{"kind":"drafts"},"de":null,"b":{"kind":"drafts"},"veto":false}
+{"id":"DI-en-pregunta-6-S3a","m":{"kind":"answer","v":"This month you've spent $1,651 — 126% of the $1,306 that came in. Over the same stretch of last month (the 1st to the 17th) you spent $1,586: $65 more. And against your own yardstick: your typical spending month is $516; on day 17 you're at $1,651, which at this pace closes the month at about $2,719.29 — $2,203.29 above your typical. Whether that's a lot or a little, with those measures you judge it: I won't sell you an adjective."},"de":null,"b":{"kind":"answer","v":"This month you've spent $1,651 — 126% of the $1,306 that came in. Over the same stretch of last month (the 1st to the 17th) you spent $1,586: $65 more. And against your own yardstick: your typical spending month is $516; on day 17 you're at $1,651, which at this pace closes the month at about $2,719.29 — $2,203.29 above your typical. Whether that's a lot or a little, with those measures you judge it: I won't sell you an adjective."},"veto":false}
+{"id":"DI-en-pregunta-7-S3a","m":{"kind":"answer","v":"In this month you spent $425 on Restaurants (4 expenses)."},"de":"historia","b":{"kind":"answer","v":"In this month you spent $425 on Restaurants (4 expenses)."},"veto":false}
+{"id":"DI-en-pregunta-8-S3a","m":{"kind":"answer","v":"This month: the first side adds up to $118 and the second $245 — the second wins by $127."},"de":null,"b":{"kind":"answer","v":"This month: the first side adds up to $118 and the second $245 — the second wins by $127."},"veto":false}
+{"id":"DI-en-dicta-2-S4a","m":{"kind":"drafts"},"de":null,"b":{"kind":"drafts"},"veto":true}
+{"id":"DI-en-dicta-4-S4a","m":{"kind":"ask"},"de":"historia","b":{"kind":"answer","v":"In this month you spent C$6,051 (12 expenses). Apart from that, the period's loan payments add up to C$186: they are debt payment, not spending, and they are not in that figure. Apart from that, you set aside C$8,298 in the period: it is savings, not spending, and it is not in that figure."},"veto":true}
+{"id":"DI-en-dicta-6-S4a","m":{"kind":"drafts"},"de":null,"b":{"kind":"drafts"},"veto":true}
+{"id":"DI-en-dicta-8-S4a","m":{"kind":"ask"},"de":"historia","b":{"kind":"answer","v":"In yesterday (February 16) you spent C$0 on Vidora (0 expenses)."},"veto":true}
+{"id":"DI-en-dicta-10-S4a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-en-dicta-12-S4a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-en-dicta-14-S4a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-en-dicta-16-S4a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-en-dicta-18-S4a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-en-dicta-20-S4a","m":{"kind":"drafts"},"de":null,"b":{"kind":"drafts"},"veto":true}
+{"id":"DI-en-dicta-22-S4a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-en-dicta-24-S4a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-en-dicta-26-S4a","m":{"kind":"answer","v":"In Goal you have C$8,320 saved."},"de":null,"b":{"kind":"answer","v":"In Goal you have C$8,320 saved."},"veto":false}
+{"id":"DI-en-dicta-28-S4a","m":{"kind":"drafts"},"de":null,"b":{"kind":"drafts"},"veto":true}
+{"id":"DI-en-dicta-30-S4a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-en-dicta-32-S4a","m":{"kind":"ask"},"de":"historia","b":{"kind":"answer","v":"In this week you spent C$0 on Clothes (0 expenses)."},"veto":true}
+{"id":"DI-en-dicta-34-S4a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-en-dicta-36-S4a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-en-dicta-38-S4a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-en-dicta-40-S4a","m":{"kind":"ask"},"de":null,"b":{"kind":"ask"},"veto":true}
+{"id":"DI-en-pregunta-1-S4a","m":{"kind":"answer","v":"On Cigarettes / coffee you have C$447 in this month (4 entries)."},"de":"historia","b":{"kind":"answer","v":"In this month you spent C$447 on Coffee (4 expenses)."},"veto":false}
+{"id":"DI-en-pregunta-2-S4a","m":{"kind":"answer","v":"Clothes · this month: C$1,784 went out over 2 entries."},"de":"historia","b":{"kind":"answer","v":"In this month you spent C$1,784 on Clothes (2 expenses)."},"veto":false}
+{"id":"DI-en-pregunta-3-S4a","m":{"kind":"answer","v":"Not yet: \"Rent\" is still to pay — C$4,600, due February 24, 2027."},"de":null,"b":{"kind":"answer","v":"Not yet: \"Rent\" is still to pay — C$4,600, due February 24, 2027."},"veto":false}
+{"id":"DI-en-pregunta-4-S4a","m":{"kind":"ask"},"de":"historia","b":{"kind":"answer","v":"In this month you spent C$447 on Coffee (4 expenses)."},"veto":false}
+{"id":"DI-en-pregunta-5-S4a","m":{"kind":"drafts"},"de":null,"b":{"kind":"drafts"},"veto":false}
+{"id":"DI-en-pregunta-6-S4a","m":{"kind":"answer","v":"This month you've spent C$6,237 — 24% of the C$26,131 that came in. Over the same stretch of last month (the 1st to the 17th) you spent C$6,738: C$501 less. And against your own yardstick: your typical spending month is C$5,002; on day 17 you're at C$6,237, which at this pace closes the month at about C$10,272.71 — C$5,270.71 above your typical. Whether that's a lot or a little, with those measures you judge it: I won't sell you an adjective."},"de":null,"b":{"kind":"answer","v":"This month you've spent C$6,237 — 24% of the C$26,131 that came in. Over the same stretch of last month (the 1st to the 17th) you spent C$6,738: C$501 less. And against your own yardstick: your typical spending month is C$5,002; on day 17 you're at C$6,237, which at this pace closes the month at about C$10,272.71 — C$5,270.71 above your typical. Whether that's a lot or a little, with those measures you judge it: I won't sell you an adjective."},"veto":false}
+{"id":"DI-en-pregunta-7-S4a","m":{"kind":"answer","v":"In this month you spent C$447 on Coffee (4 expenses)."},"de":"historia","b":{"kind":"answer","v":"In this month you spent C$447 on Coffee (4 expenses)."},"veto":false}
+{"id":"DI-en-pregunta-8-S4a","m":{"kind":"answer","v":"This month: the first side adds up to C$1,784 and the second C$1,320 — the first wins by C$464."},"de":null,"b":{"kind":"answer","v":"This month: the first side adds up to C$1,784 and the second C$1,320 — the first wins by C$464."},"veto":false}
