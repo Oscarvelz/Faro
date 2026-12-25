@@ -129,6 +129,23 @@ class AsentarActivity : Activity() {
         }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply {
             leftMargin = dp(10)
         })
+        // El ojo de la cabecera, como en la forma de la maqueta: abre la
+        // hoja de los tres modos de este widget.
+        head.addView(ImageView(this).apply {
+            val modo = AsesorMode.get(this@AsentarActivity, intent.getIntExtra(EXTRA_WIDGET, -1))
+            setImageResource(when (modo) {
+                AsesorMode.HIDE -> R.drawable.ic_w_eye_off
+                AsesorMode.LOCK -> R.drawable.ic_w_lock
+                else -> R.drawable.ic_w_eye
+            })
+            setColorFilter(muted)
+            isClickable = true
+            setOnClickListener {
+                startActivity(Intent(this@AsentarActivity, AsesorModeActivity::class.java)
+                    .setData(android.net.Uri.parse("faro-widget://mode/${intent.getIntExtra(EXTRA_WIDGET, -1)}"))
+                    .putExtra(AsesorModeActivity.EXTRA_WIDGET, intent.getIntExtra(EXTRA_WIDGET, -1)))
+            }
+        }, LinearLayout.LayoutParams(dp(23), dp(40)))
         card.addView(head)
         card.addView(View(this).apply { setBackgroundColor(line) },
             LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(1)).apply { topMargin = dp(9) })
@@ -381,8 +398,9 @@ class AsentarActivity : Activity() {
             setPadding(0, 0, 0, 0)
             setOnClickListener { finish() }
         }
-        doors.addView(btnNo, LinearLayout.LayoutParams(0, dp(44), 1f))
-        doors.addView(btnOk, LinearLayout.LayoutParams(0, dp(44), 1f).apply { leftMargin = dp(8) })
+        // El orden de la maqueta: Asentar a la izquierda, Cancelar a la derecha.
+        doors.addView(btnOk, LinearLayout.LayoutParams(0, dp(44), 1f))
+        doors.addView(btnNo, LinearLayout.LayoutParams(0, dp(44), 1f).apply { leftMargin = dp(8) })
         card.addView(doors, LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
         ).apply { topMargin = dp(14) })
