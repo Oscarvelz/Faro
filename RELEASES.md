@@ -9393,3 +9393,39 @@ Corrida: 7.938 pruebas, tipos en cero; el
 mismo conjunto de fallos que la 1055,
 sitio por sitio; ninguno de esta ola tras
 las dos enmiendas declaradas.
+
+## 1.3.1057 — LA NOTA TÉCNICA DE LA DERIVA SALE DE LA SUPERFICIE
+
+Pieza por orden de Oscar, construida por
+el Constructor de la cura sobre el árbol
+de la lectura (arbol-deriva) y compuesta
+en Canon al por mayor, sin enmiendas: su
+base probada byte a byte contra el árbol
+vivo de la 1056; ask2.ts (4fd4366d) y
+banco.test.ts (0c7469fe) con sus huellas.
+El grupo de banco corre en Canon 464 de
+464; tipos en cero.
+
+Lo que cambia es solo lo que la respuesta
+de la deriva sirve de nota. Sin avisos, su
+nota era entera el párrafo técnico («La
+vara, dicha: … (CUSUM, k = ½σ) pasa 4σ …
+la cerca de Tukey …»): la nota queda en
+null y el veredicto llano no se toca. Con
+avisos, la nota conserva solo su primera
+frase llana («Son candidatas medidas de
+tu libro, no predicciones.») y pierde todo
+lo que seguía desde «La vara, dicha:».
+
+La vara no se pierde: queda donde Oscar
+manda, en la declaración de la pieza (los
+comentarios de driftCandidates y
+questionbank.ts, intactos, internos y no
+servidos). Los detalles de cada aviso ya
+eran llanos: cifras y fechas, sin
+maquinaria. Los dos re-pines de banco
+llevan la orden citada en el nombre de
+cada prueba (la de la ola 33 exige ahora
+note null; la de la ola 70, la frase llana
+exacta).
+Corrida: 7.938 pruebas, tipos en cero; el mismo conjunto de fallos que la 1056, sitio por sitio; ninguno de esta ola.
