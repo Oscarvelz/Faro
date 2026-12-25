@@ -1,0 +1,9 @@
+# Sello B · 2026-12-25T22:17:09Z · pieza (b), junto, corredor y pronóstico, antes de correr
+9b0f8296050cea85a8dd5a7995a0f286d0949428d912e4fc715de0e89c0f39b9  pieza.ts
+86bfc9fa11b725fc07f69fe6a2bdc01a06bcef0f0ac719508dbd1dd48d670c7a  junto.ts
+f9de7d2a1141b2b20c57fbd4fdb09cce996dcf00a254ea5ead8227024d0eefcb  corre.ts
+5d98c3e6f2424f1bd59a3d37d1aee2f05025e15bee07689b6abdba0d6715664a  llanas.test.ts
+c6d94e3637db70d980323b0b935a910f7101fff25af23e50b4c1ae4c01f49744  PRONOSTICO.md
+a1d0ce9dcb44e0443527e6f25e742850d035c0dffb97826559cc303694c3e3dc  ../llanas/pieza.ts
+338003c47b300589a78a475bc4383c0cbd8fe365e1d73544778abe5a4a88a923  ../llanas/junto.ts
+2688c971a23870038e2cae16c89fd2844cc7059ad939df323c46f813405fa20b  ../vuelta-5/junto.ts
