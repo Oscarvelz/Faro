@@ -1,0 +1,400 @@
+[
+ {
+  "q": "¿ya pagué el internet?",
+  "lang": "es",
+  "clave": {
+   "t": "pago",
+   "nom": "Internet",
+   "esta": "no",
+   "minor": 3300
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Todavía no: «Internet» sigue por pagar — $33, vence el 25 de febrero de 2027."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "¿ya pagué Tonada?",
+  "lang": "es",
+  "clave": {
+   "t": "pago",
+   "nom": "Tonada",
+   "esta": "si",
+   "minor": 21600
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Sí: «Tonada» está pagado — C$216, el 2027-02-12."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "¿ya pagué Tonada?",
+  "lang": "es",
+  "clave": {
+   "t": "pago",
+   "nom": "Tonada",
+   "esta": "si",
+   "minor": 21600
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En este mes gastaste C$216 en Tonada (1 gasto)."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "did I pay internet?",
+  "lang": "en",
+  "clave": {
+   "t": "pago",
+   "nom": "Internet",
+   "esta": "no",
+   "minor": 3300
+  },
+  "r": {
+   "kind": "answer",
+   "v": "I don't find it paid this month or recorded as a live due: if you paid it outside Faro, record it and the answer changes."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "did I pay internet?",
+  "lang": "en",
+  "clave": {
+   "t": "pago",
+   "nom": "Internet",
+   "esta": "no",
+   "minor": 3300
+  },
+  "r": {
+   "kind": "unknown"
+  },
+  "mano": "mudo"
+ },
+ {
+  "q": "¿cuánto hay en el retiro?",
+  "lang": "es",
+  "clave": {
+   "t": "hay",
+   "b": "retiro",
+   "minor": 47200
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En tu retiro tienes $472. En ahorros en total tienes $968."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "¿cuánto hay en el retiro?",
+  "lang": "es",
+  "clave": {
+   "t": "hay",
+   "b": "retiro",
+   "minor": 47200
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En este mes gastaste $0 en Retiro (0 gastos)."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "how much in retirement?",
+  "lang": "en",
+  "clave": {
+   "t": "hay",
+   "b": "retiro",
+   "minor": 47200
+  },
+  "r": {
+   "kind": "answer",
+   "v": "In your emergency fund you have $172. In savings in total you have $968."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "¿cuánto he metido al retiro este año?",
+  "lang": "es",
+  "clave": {
+   "t": "puse",
+   "b": "retiro",
+   "minor": 23300,
+   "total": 47200
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Este año apartaste $233 para tu retiro. En total, tu retiro suma $472."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "¿cuánto he metido al retiro este año?",
+  "lang": "es",
+  "clave": {
+   "t": "puse",
+   "b": "retiro",
+   "minor": 23300,
+   "total": 47200
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En este año gastaste $0 en Retiro (0 gastos)."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "¿cuánto he metido al retiro este año?",
+  "lang": "es",
+  "clave": {
+   "t": "puse",
+   "b": "retiro",
+   "minor": 23300,
+   "total": 47200
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En tu retiro tienes $472. En ahorros en total tienes $968."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "¿cuánto he metido al retiro este año?",
+  "lang": "es",
+  "clave": {
+   "t": "puse",
+   "b": "retiro",
+   "minor": 23300,
+   "total": 47200
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Este año apartaste $134 para tu meta. En total, tu meta suma $324."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "how much into retirement this year?",
+  "lang": "en",
+  "clave": {
+   "t": "puse",
+   "b": "retiro",
+   "minor": 23300,
+   "total": 47200
+  },
+  "r": {
+   "kind": "unknown"
+  },
+  "mano": "mudo"
+ },
+ {
+  "q": "¿con qué cuenta pago 200?",
+  "lang": "es",
+  "clave": {
+   "t": "cuenta"
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Ninguna cuenta cubre $200 sin tocar lo apartado: es lo primero que hay que saber antes de elegir cuenta."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "¿con qué cuenta pago 200?",
+  "lang": "es",
+  "clave": {
+   "t": "cuenta"
+  },
+  "r": {
+   "kind": "answer",
+   "v": "No encuentro ningún cargo así en tu libro: ni por el monto ni por el nombre que trajiste."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "¿con qué cuenta pago 45?",
+  "lang": "es",
+  "clave": {
+   "t": "cuenta"
+  },
+  "r": {
+   "kind": "answer",
+   "v": "«Restaurantes» es un gasto de Entretenimiento · Restaurantes: 1 vez anotada, con monto típico de $45."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "which account do I pay 200 from?",
+  "lang": "en",
+  "clave": {
+   "t": "cuenta"
+  },
+  "r": {
+   "kind": "answer",
+   "v": "No account covers C$200 without touching what's set aside: that's the first thing to know before choosing one."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "which account do I pay 200 from?",
+  "lang": "en",
+  "clave": {
+   "t": "cuenta"
+  },
+  "r": {
+   "kind": "ask"
+  },
+  "mano": "mudo"
+ },
+ {
+  "q": "tengo 900 guardados, ¿verdad?",
+  "lang": "es",
+  "clave": {
+   "t": "dizque",
+   "minor": 96800,
+   "dicho": 90000
+  },
+  "r": {
+   "kind": "answer",
+   "v": "No: tienes $968 guardado, no $900 — la diferencia es $68."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "creo que tengo 900 ahorrados",
+  "lang": "es",
+  "clave": {
+   "t": "dizque",
+   "minor": 96800,
+   "dicho": 90000
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En ahorros tienes $968: $172 de emergencia, $472 de retiro y $324 de meta."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "tengo 1200 guardados, ¿no?",
+  "lang": "es",
+  "clave": {
+   "t": "dizque",
+   "minor": 96800,
+   "dicho": 120000
+  },
+  "r": {
+   "kind": "answer",
+   "v": "No, con lo anotado no puedes con ese gasto. Tu queda de hoy es $1,268; con el gasto de una vez ($1,200) el mes te quedaría en -$276."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "tengo 900 guardados, ¿no?",
+  "lang": "es",
+  "clave": {
+   "t": "dizque",
+   "minor": 96800,
+   "dicho": 90000
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Sí, puedes con ese gasto. Tu queda de hoy es $1,268."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "I have 900 saved, right?",
+  "lang": "en",
+  "clave": {
+   "t": "dizque",
+   "minor": 96800,
+   "dicho": 90000
+  },
+  "r": {
+   "kind": "answer",
+   "v": "You have $1,268 left of the month."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "¿cuándo fue la última vez que me pagaron?",
+  "lang": "es",
+  "clave": {
+   "t": "entro",
+   "dia": "2027-02-15",
+   "montos": [
+    124400
+   ]
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Esto fue el último ingreso: «Salario», $1,244, el 15 de febrero de 2027 (2027-02-15)."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "¿cuándo me entró plata?",
+  "lang": "es",
+  "clave": {
+   "t": "entro",
+   "dia": "2027-02-15",
+   "montos": [
+    124400
+   ]
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En tu libro no hay ninguna remesa recibida anotada."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "when did I last get paid?",
+  "lang": "en",
+  "clave": {
+   "t": "entro",
+   "dia": "2027-02-15",
+   "montos": [
+    124400
+   ]
+  },
+  "r": {
+   "kind": "answer",
+   "v": "This was the last income: \"Sewing\", $204, on February 14, 2027 (2027-02-14)."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "when did I last get paid?",
+  "lang": "en",
+  "clave": {
+   "t": "entro",
+   "dia": "2027-02-15",
+   "montos": [
+    124400
+   ]
+  },
+  "r": {
+   "kind": "answer",
+   "v": "In this month $1,448 came in."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "when did I last get paid?",
+  "lang": "en",
+  "clave": {
+   "t": "entro",
+   "dia": "2027-02-15",
+   "montos": [
+    124400
+   ]
+  },
+  "r": {
+   "kind": "unknown"
+  },
+  "mano": "mudo"
+ }
+]

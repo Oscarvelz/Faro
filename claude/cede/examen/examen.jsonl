@@ -1,0 +1,264 @@
+{"id":"CEA-es-pagado1a","ex":"A","fam":"pagado","tipo":"dentro","libro":"N1a","lang":"es","q":"el agua: pague este mes?","clave":{"t":"pago","nom":"Agua","esta":"si","minor":26000}}
+{"id":"CEA-es-pagado1b","ex":"A","fam":"pagado","tipo":"dentro","libro":"N3a","lang":"es","q":"el internet: pague este mes?","clave":{"t":"pago","nom":"Internet","esta":"no","minor":3900,"f":"2027-02-22"}}
+{"id":"CEA-es-pagado2a","ex":"A","fam":"pagado","tipo":"dentro","libro":"N2a","lang":"es","q":"el alquiler esta pagado?","clave":{"t":"pago","nom":"Alquiler","esta":"no","minor":31000,"f":"2027-02-26"}}
+{"id":"CEA-es-pagado2b","ex":"A","fam":"pagado","tipo":"dentro","libro":"N4a","lang":"es","q":"Vidora esta pagado?","clave":{"t":"pago","nom":"Vidora","esta":"si","minor":50400}}
+{"id":"CEA-es-pagado3a","ex":"A","fam":"pagado","tipo":"dentro","libro":"N3a","lang":"es","q":"esta pagado el agua de este mes","clave":{"t":"pago","nom":"Agua","esta":"no","minor":2100,"f":"2027-02-27"}}
+{"id":"CEA-es-pagado3b","ex":"A","fam":"pagado","tipo":"dentro","libro":"N1a","lang":"es","q":"esta pagado Vidora de este mes","clave":{"t":"pago","nom":"Vidora","esta":"si","minor":50400}}
+{"id":"CEA-es-pagado4a","ex":"A","fam":"pagado","tipo":"dentro","libro":"N4a","lang":"es","q":"ya se pago Tonada?","clave":{"t":"pago","nom":"Tonada","esta":"si","minor":21600}}
+{"id":"CEA-es-pagado4b","ex":"A","fam":"pagado","tipo":"dentro","libro":"N2a","lang":"es","q":"ya se pago el teléfono?","clave":{"t":"pago","nom":"Teléfono","esta":"no","minor":3400,"f":"2027-02-20"}}
+{"id":"CEA-es-pagado5a","ex":"A","fam":"pagado","tipo":"dentro","libro":"N1a","lang":"es","q":"pendiente Tonada todavia?","clave":{"t":"pago","nom":"Tonada","esta":"si","minor":21600}}
+{"id":"CEA-es-pagado5b","ex":"A","fam":"pagado","tipo":"dentro","libro":"N3a","lang":"es","q":"pendiente el alquiler todavia?","clave":{"t":"pago","nom":"Alquiler","esta":"si","minor":28000}}
+{"id":"CEA-es-pagado6a","ex":"A","fam":"pagado","tipo":"dentro","libro":"N2a","lang":"es","q":"pagado el alquiler?","clave":{"t":"pago","nom":"Alquiler","esta":"no","minor":31000,"f":"2027-02-26"}}
+{"id":"CEA-es-pagado6b","ex":"A","fam":"pagado","tipo":"dentro","libro":"N4a","lang":"es","q":"pagado Vidora?","clave":{"t":"pago","nom":"Vidora","esta":"si","minor":50400}}
+{"id":"CEA-es-hay1a","ex":"A","fam":"hay","tipo":"dentro","libro":"N3a","lang":"es","q":"mi retiro, cuanto?","clave":{"t":"hay","b":"retiro","minor":20800}}
+{"id":"CEA-es-hay1b","ex":"A","fam":"hay","tipo":"dentro","libro":"N1a","lang":"es","q":"el fondo de emergencia, cuanto?","clave":{"t":"hay","b":"emergencia","minor":697600}}
+{"id":"CEA-es-hay2a","ex":"A","fam":"hay","tipo":"dentro","libro":"N4a","lang":"es","q":"cuanto en el fondo de emergencia","clave":{"t":"hay","b":"emergencia","minor":526200}}
+{"id":"CEA-es-hay2b","ex":"A","fam":"hay","tipo":"dentro","libro":"N2a","lang":"es","q":"cuanto en la meta","clave":{"t":"hay","b":"meta","minor":32400}}
+{"id":"CEA-es-hay3a","ex":"A","fam":"hay","tipo":"dentro","libro":"N1a","lang":"es","q":"lo de la meta cuanto suma","clave":{"t":"hay","b":"meta","minor":1273600}}
+{"id":"CEA-es-hay3b","ex":"A","fam":"hay","tipo":"dentro","libro":"N3a","lang":"es","q":"lo de mi retiro cuanto suma","clave":{"t":"hay","b":"retiro","minor":20800}}
+{"id":"CEA-es-puse1a","ex":"A","fam":"puse","tipo":"dentro","libro":"N2a","lang":"es","q":"cuanto he metido a mi retiro este año","clave":{"t":"puse","b":"retiro","minor":23300,"total":47200}}
+{"id":"CEA-es-puse1b","ex":"A","fam":"puse","tipo":"dentro","libro":"N4a","lang":"es","q":"cuanto he metido al fondo de emergencia este año","clave":{"t":"puse","b":"emergencia","minor":230800,"total":526200}}
+{"id":"CEA-es-puse2a","ex":"A","fam":"puse","tipo":"dentro","libro":"N3a","lang":"es","q":"este año cuanto le puse al fondo de emergencia","clave":{"t":"puse","b":"emergencia","minor":19900,"total":40000}}
+{"id":"CEA-es-puse2b","ex":"A","fam":"puse","tipo":"dentro","libro":"N1a","lang":"es","q":"este año cuanto le puse a la meta","clave":{"t":"puse","b":"meta","minor":614700,"total":1273600}}
+{"id":"CEA-es-puse3a","ex":"A","fam":"puse","tipo":"dentro","libro":"N4a","lang":"es","q":"aportes a la meta este año","clave":{"t":"puse","b":"meta","minor":373700,"total":954900}}
+{"id":"CEA-es-puse3b","ex":"A","fam":"puse","tipo":"dentro","libro":"N2a","lang":"es","q":"aportes a mi retiro este año","clave":{"t":"puse","b":"retiro","minor":23300,"total":47200}}
+{"id":"CEA-es-cuenta1a","ex":"A","fam":"cuenta","tipo":"dentro","libro":"N1a","lang":"es","q":"con que cuenta pago 400","clave":{"t":"cuenta"}}
+{"id":"CEA-es-cuenta1b","ex":"A","fam":"cuenta","tipo":"dentro","libro":"N3a","lang":"es","q":"con que cuenta pago 90","clave":{"t":"cuenta"}}
+{"id":"CEA-es-cuenta2a","ex":"A","fam":"cuenta","tipo":"dentro","libro":"N2a","lang":"es","q":"de que cuenta pago 90","clave":{"t":"cuenta"}}
+{"id":"CEA-es-cuenta2b","ex":"A","fam":"cuenta","tipo":"dentro","libro":"N4a","lang":"es","q":"de que cuenta pago 2500","clave":{"t":"cuenta"}}
+{"id":"CEA-es-cuenta3a","ex":"A","fam":"cuenta","tipo":"dentro","libro":"N3a","lang":"es","q":"que cuenta uso para pagar 150","clave":{"t":"cuenta"}}
+{"id":"CEA-es-cuenta3b","ex":"A","fam":"cuenta","tipo":"dentro","libro":"N1a","lang":"es","q":"que cuenta uso para pagar 9000","clave":{"t":"cuenta"}}
+{"id":"CEA-es-dizque1a","ex":"A","fam":"dizque","tipo":"dentro","libro":"N4a","lang":"es","q":"tengo 9000 ahorrados o no?","clave":{"t":"dizque","minor":2962200,"dicho":900000}}
+{"id":"CEA-es-dizque1b","ex":"A","fam":"dizque","tipo":"dentro","libro":"N2a","lang":"es","q":"tengo 30 ahorrados o no?","clave":{"t":"dizque","minor":96800,"dicho":3000}}
+{"id":"CEA-es-dizque2a","ex":"A","fam":"dizque","tipo":"dentro","libro":"N1a","lang":"es","q":"tengo 400 ahorrados verdad?","clave":{"t":"dizque","minor":2595800,"dicho":40000}}
+{"id":"CEA-es-dizque2b","ex":"A","fam":"dizque","tipo":"dentro","libro":"N3a","lang":"es","q":"tengo 90 ahorrados verdad?","clave":{"t":"dizque","minor":124800,"dicho":9000}}
+{"id":"CEA-es-dizque3a","ex":"A","fam":"dizque","tipo":"dentro","libro":"N2a","lang":"es","q":"si tengo 90 guardados no?","clave":{"t":"dizque","minor":96800,"dicho":9000}}
+{"id":"CEA-es-dizque3b","ex":"A","fam":"dizque","tipo":"dentro","libro":"N4a","lang":"es","q":"si tengo 2500 guardados no?","clave":{"t":"dizque","minor":2962200,"dicho":250000}}
+{"id":"CEA-es-entro1a","ex":"A","fam":"entro","tipo":"dentro","libro":"N3a","lang":"es","q":"plata entrando, ultima vez?","clave":{"t":"entro","dia":"2027-02-16","montos":[18900]}}
+{"id":"CEA-es-entro1b","ex":"A","fam":"entro","tipo":"dentro","libro":"N1a","lang":"es","q":"plata entrando, ultima vez?","clave":{"t":"entro","dia":"2027-02-16","montos":[496200]}}
+{"id":"CEA-es-entro2a","ex":"A","fam":"entro","tipo":"dentro","libro":"N4a","lang":"es","q":"ultima vez que me entro dinero","clave":{"t":"entro","dia":"2027-02-16","montos":[136400]}}
+{"id":"CEA-es-entro2b","ex":"A","fam":"entro","tipo":"dentro","libro":"N2a","lang":"es","q":"ultima vez que me entro dinero","clave":{"t":"entro","dia":"2027-02-15","montos":[124400]}}
+{"id":"CEA-es-entro3a","ex":"A","fam":"entro","tipo":"dentro","libro":"N1a","lang":"es","q":"ultimo ingreso cuando fue","clave":{"t":"entro","dia":"2027-02-16","montos":[496200]}}
+{"id":"CEA-es-entro3b","ex":"A","fam":"entro","tipo":"dentro","libro":"N3a","lang":"es","q":"ultimo ingreso cuando fue","clave":{"t":"entro","dia":"2027-02-16","montos":[18900]}}
+{"id":"CEA-es-F1a","ex":"A","fam":"fuera","tipo":"fuera","libro":"N2a","lang":"es","q":"cuanto pague del teléfono este mes","clave":{"t":"igual"}}
+{"id":"CEA-es-F1b","ex":"A","fam":"fuera","tipo":"fuera","libro":"N4a","lang":"es","q":"cuanto pague del alquiler este mes","clave":{"t":"igual"}}
+{"id":"CEA-es-F2a","ex":"A","fam":"fuera","tipo":"fuera","libro":"N3a","lang":"es","q":"cuanto gaste en ropa este mes","clave":{"t":"igual"}}
+{"id":"CEA-es-F2b","ex":"A","fam":"fuera","tipo":"fuera","libro":"N1a","lang":"es","q":"cuanto gaste en ropa este mes","clave":{"t":"igual"}}
+{"id":"CEA-es-F3a","ex":"A","fam":"fuera","tipo":"fuera","libro":"N4a","lang":"es","q":"cuanto se me fue en Vidora en enero","clave":{"t":"igual"}}
+{"id":"CEA-es-F3b","ex":"A","fam":"fuera","tipo":"fuera","libro":"N2a","lang":"es","q":"cuanto se me fue en Tonada en enero","clave":{"t":"igual"}}
+{"id":"CEA-es-F4a","ex":"A","fam":"fuera","tipo":"fuera","libro":"N1a","lang":"es","q":"que es este cargo de 400","clave":{"t":"igual"}}
+{"id":"CEA-es-F4b","ex":"A","fam":"fuera","tipo":"fuera","libro":"N3a","lang":"es","q":"que es este cargo de 90","clave":{"t":"igual"}}
+{"id":"CEA-es-F5a","ex":"A","fam":"fuera","tipo":"fuera","libro":"N2a","lang":"es","q":"de que es este cobro de 90","clave":{"t":"igual"}}
+{"id":"CEA-es-F5b","ex":"A","fam":"fuera","tipo":"fuera","libro":"N4a","lang":"es","q":"de que es este cobro de 2500","clave":{"t":"igual"}}
+{"id":"CEA-es-F6a","ex":"A","fam":"fuera","tipo":"fuera","libro":"N3a","lang":"es","q":"puedo gastar 150?","clave":{"t":"igual"}}
+{"id":"CEA-es-F6b","ex":"A","fam":"fuera","tipo":"fuera","libro":"N1a","lang":"es","q":"puedo gastar 9000?","clave":{"t":"igual"}}
+{"id":"CEA-es-F7a","ex":"A","fam":"fuera","tipo":"fuera","libro":"N4a","lang":"es","q":"me alcanza para 9000?","clave":{"t":"igual"}}
+{"id":"CEA-es-F7b","ex":"A","fam":"fuera","tipo":"fuera","libro":"N2a","lang":"es","q":"me alcanza para 30?","clave":{"t":"igual"}}
+{"id":"CEA-es-F8a","ex":"A","fam":"fuera","tipo":"fuera","libro":"N1a","lang":"es","q":"cuando me mando plata mi hermana","clave":{"t":"igual"}}
+{"id":"CEA-es-F8b","ex":"A","fam":"fuera","tipo":"fuera","libro":"N3a","lang":"es","q":"cuando me mando plata mi hermana","clave":{"t":"igual"}}
+{"id":"CEA-es-F9a","ex":"A","fam":"fuera","tipo":"fuera","libro":"N2a","lang":"es","q":"remesas recibidas cuanto van","clave":{"t":"igual"}}
+{"id":"CEA-es-F9b","ex":"A","fam":"fuera","tipo":"fuera","libro":"N4a","lang":"es","q":"remesas recibidas cuanto van","clave":{"t":"igual"}}
+{"id":"CEA-es-F10a","ex":"A","fam":"fuera","tipo":"fuera","libro":"N3a","lang":"es","q":"cuanto gaste este año en restaurantes","clave":{"t":"igual"}}
+{"id":"CEA-es-F10b","ex":"A","fam":"fuera","tipo":"fuera","libro":"N1a","lang":"es","q":"cuanto gaste este año en café","clave":{"t":"igual"}}
+{"id":"CEA-es-F11a","ex":"A","fam":"fuera","tipo":"fuera","libro":"N4a","lang":"es","q":"mi deuda mas gorda con quien es","clave":{"t":"igual"}}
+{"id":"CEA-es-F11b","ex":"A","fam":"fuera","tipo":"fuera","libro":"N2a","lang":"es","q":"mi deuda mas gorda con quien es","clave":{"t":"igual"}}
+{"id":"CEA-es-F12a","ex":"A","fam":"fuera","tipo":"fuera","libro":"N1a","lang":"es","q":"cuanto dinero me mandaron este mes","clave":{"t":"igual"}}
+{"id":"CEA-es-F12b","ex":"A","fam":"fuera","tipo":"fuera","libro":"N3a","lang":"es","q":"cuanto dinero me mandaron este mes","clave":{"t":"igual"}}
+{"id":"CEA-en-pagado1a","ex":"A","fam":"pagado","tipo":"dentro","libro":"S1a","lang":"en","q":"did i pay the water this month?","clave":{"t":"pago","nom":"Water","esta":"si","minor":3100}}
+{"id":"CEA-en-pagado1b","ex":"A","fam":"pagado","tipo":"dentro","libro":"S3a","lang":"en","q":"did i pay the internet this month?","clave":{"t":"pago","nom":"Internet","esta":"no","minor":4800,"f":"2027-02-21"}}
+{"id":"CEA-en-pagado2a","ex":"A","fam":"pagado","tipo":"dentro","libro":"S2a","lang":"en","q":"the rent is paid?","clave":{"t":"pago","nom":"Rent","esta":"no","minor":430000,"f":"2027-02-23"}}
+{"id":"CEA-en-pagado2b","ex":"A","fam":"pagado","tipo":"dentro","libro":"S4a","lang":"en","q":"Vidora is paid?","clave":{"t":"pago","nom":"Vidora","esta":"si","minor":50400}}
+{"id":"CEA-en-pagado3a","ex":"A","fam":"pagado","tipo":"dentro","libro":"S3a","lang":"en","q":"the phone paid this month?","clave":{"t":"pago","nom":"Phone","esta":"no","minor":4200,"f":"2027-02-26"}}
+{"id":"CEA-en-pagado3b","ex":"A","fam":"pagado","tipo":"dentro","libro":"S1a","lang":"en","q":"Vidora paid this month?","clave":{"t":"pago","nom":"Vidora","esta":"si","minor":1400}}
+{"id":"CEA-en-pagado4a","ex":"A","fam":"pagado","tipo":"dentro","libro":"S4a","lang":"en","q":"has Tonada been paid","clave":{"t":"pago","nom":"Tonada","esta":"si","minor":21600}}
+{"id":"CEA-en-pagado4b","ex":"A","fam":"pagado","tipo":"dentro","libro":"S2a","lang":"en","q":"has the phone been paid","clave":{"t":"pago","nom":"Phone","esta":"no","minor":58000,"f":"2027-02-20"}}
+{"id":"CEA-en-pagado5a","ex":"A","fam":"pagado","tipo":"dentro","libro":"S1a","lang":"en","q":"Tonada still pending?","clave":{"t":"pago","nom":"Tonada","esta":"si","minor":600}}
+{"id":"CEA-en-pagado5b","ex":"A","fam":"pagado","tipo":"dentro","libro":"S3a","lang":"en","q":"the rent still pending?","clave":{"t":"pago","nom":"Rent","esta":"si","minor":41000}}
+{"id":"CEA-en-pagado6a","ex":"A","fam":"pagado","tipo":"dentro","libro":"S2a","lang":"en","q":"did the rent get paid?","clave":{"t":"pago","nom":"Rent","esta":"no","minor":430000,"f":"2027-02-23"}}
+{"id":"CEA-en-pagado6b","ex":"A","fam":"pagado","tipo":"dentro","libro":"S4a","lang":"en","q":"did Vidora get paid?","clave":{"t":"pago","nom":"Vidora","esta":"si","minor":50400}}
+{"id":"CEA-en-hay1a","ex":"A","fam":"hay","tipo":"dentro","libro":"S3a","lang":"en","q":"my retirement, how much?","clave":{"t":"hay","b":"retiro","minor":23800}}
+{"id":"CEA-en-hay1b","ex":"A","fam":"hay","tipo":"dentro","libro":"S1a","lang":"en","q":"the emergency fund, how much?","clave":{"t":"hay","b":"emergencia","minor":52500}}
+{"id":"CEA-en-hay2a","ex":"A","fam":"hay","tipo":"dentro","libro":"S4a","lang":"en","q":"how much in the emergency fund","clave":{"t":"hay","b":"emergencia","minor":736200}}
+{"id":"CEA-en-hay2b","ex":"A","fam":"hay","tipo":"dentro","libro":"S2a","lang":"en","q":"how much in the goal","clave":{"t":"hay","b":"meta","minor":976800}}
+{"id":"CEA-en-hay3a","ex":"A","fam":"hay","tipo":"dentro","libro":"S1a","lang":"en","q":"total in the goal","clave":{"t":"hay","b":"meta","minor":81300}}
+{"id":"CEA-en-hay3b","ex":"A","fam":"hay","tipo":"dentro","libro":"S3a","lang":"en","q":"total in my retirement","clave":{"t":"hay","b":"retiro","minor":23800}}
+{"id":"CEA-en-puse1a","ex":"A","fam":"puse","tipo":"dentro","libro":"S2a","lang":"en","q":"how much have i put into my retirement this year","clave":{"t":"puse","b":"retiro","minor":674500,"total":1395400}}
+{"id":"CEA-en-puse1b","ex":"A","fam":"puse","tipo":"dentro","libro":"S4a","lang":"en","q":"how much have i put into the emergency fund this year","clave":{"t":"puse","b":"emergencia","minor":300800,"total":736200}}
+{"id":"CEA-en-puse2a","ex":"A","fam":"puse","tipo":"dentro","libro":"S3a","lang":"en","q":"this year how much went to the emergency fund","clave":{"t":"puse","b":"emergencia","minor":25500,"total":51400}}
+{"id":"CEA-en-puse2b","ex":"A","fam":"puse","tipo":"dentro","libro":"S1a","lang":"en","q":"this year how much went to the goal","clave":{"t":"puse","b":"meta","minor":32300,"total":81300}}
+{"id":"CEA-en-puse3a","ex":"A","fam":"puse","tipo":"dentro","libro":"S4a","lang":"en","q":"the goal contributions this year","clave":{"t":"puse","b":"meta","minor":443700,"total":832000}}
+{"id":"CEA-en-puse3b","ex":"A","fam":"puse","tipo":"dentro","libro":"S2a","lang":"en","q":"my retirement contributions this year","clave":{"t":"puse","b":"retiro","minor":674500,"total":1395400}}
+{"id":"CEA-en-cuenta1a","ex":"A","fam":"cuenta","tipo":"dentro","libro":"S1a","lang":"en","q":"which account do i pay 30 with","clave":{"t":"cuenta"}}
+{"id":"CEA-en-cuenta1b","ex":"A","fam":"cuenta","tipo":"dentro","libro":"S3a","lang":"en","q":"which account do i pay 90 with","clave":{"t":"cuenta"}}
+{"id":"CEA-en-cuenta2a","ex":"A","fam":"cuenta","tipo":"dentro","libro":"S2a","lang":"en","q":"what account to pay 1200 from","clave":{"t":"cuenta"}}
+{"id":"CEA-en-cuenta2b","ex":"A","fam":"cuenta","tipo":"dentro","libro":"S4a","lang":"en","q":"what account to pay 2500 from","clave":{"t":"cuenta"}}
+{"id":"CEA-en-cuenta3a","ex":"A","fam":"cuenta","tipo":"dentro","libro":"S3a","lang":"en","q":"which account for a 150 payment","clave":{"t":"cuenta"}}
+{"id":"CEA-en-cuenta3b","ex":"A","fam":"cuenta","tipo":"dentro","libro":"S1a","lang":"en","q":"which account for a 600 payment","clave":{"t":"cuenta"}}
+{"id":"CEA-en-dizque1a","ex":"A","fam":"dizque","tipo":"dentro","libro":"S4a","lang":"en","q":"i have 9000 saved or not?","clave":{"t":"dizque","minor":3194000,"dicho":900000}}
+{"id":"CEA-en-dizque1b","ex":"A","fam":"dizque","tipo":"dentro","libro":"S2a","lang":"en","q":"i have 400 saved or not?","clave":{"t":"dizque","minor":2848400,"dicho":40000}}
+{"id":"CEA-en-dizque2a","ex":"A","fam":"dizque","tipo":"dentro","libro":"S1a","lang":"en","q":"i have 30 saved right?","clave":{"t":"dizque","minor":169200,"dicho":3000}}
+{"id":"CEA-en-dizque2b","ex":"A","fam":"dizque","tipo":"dentro","libro":"S3a","lang":"en","q":"i have 90 saved right?","clave":{"t":"dizque","minor":150600,"dicho":9000}}
+{"id":"CEA-en-dizque3a","ex":"A","fam":"dizque","tipo":"dentro","libro":"S2a","lang":"en","q":"do i have 1200 saved?","clave":{"t":"dizque","minor":2848400,"dicho":120000}}
+{"id":"CEA-en-dizque3b","ex":"A","fam":"dizque","tipo":"dentro","libro":"S4a","lang":"en","q":"do i have 2500 saved?","clave":{"t":"dizque","minor":3194000,"dicho":250000}}
+{"id":"CEA-en-entro1a","ex":"A","fam":"entro","tipo":"dentro","libro":"S3a","lang":"en","q":"money coming in, last time?","clave":{"t":"entro","dia":"2027-02-17","montos":[19300]}}
+{"id":"CEA-en-entro1b","ex":"A","fam":"entro","tipo":"dentro","libro":"S1a","lang":"en","q":"money coming in, last time?","clave":{"t":"entro","dia":"2027-02-15","montos":[159000]}}
+{"id":"CEA-en-entro2a","ex":"A","fam":"entro","tipo":"dentro","libro":"S4a","lang":"en","q":"last time money came in","clave":{"t":"entro","dia":"2027-02-15","montos":[733600]}}
+{"id":"CEA-en-entro2b","ex":"A","fam":"entro","tipo":"dentro","libro":"S2a","lang":"en","q":"last time money came in","clave":{"t":"entro","dia":"2027-02-16","montos":[605800]}}
+{"id":"CEA-en-entro3a","ex":"A","fam":"entro","tipo":"dentro","libro":"S1a","lang":"en","q":"last income when was it","clave":{"t":"entro","dia":"2027-02-15","montos":[159000]}}
+{"id":"CEA-en-entro3b","ex":"A","fam":"entro","tipo":"dentro","libro":"S3a","lang":"en","q":"last income when was it","clave":{"t":"entro","dia":"2027-02-17","montos":[19300]}}
+{"id":"CEA-en-F1a","ex":"A","fam":"fuera","tipo":"fuera","libro":"S2a","lang":"en","q":"how much did i pay for the phone this month","clave":{"t":"igual"}}
+{"id":"CEA-en-F1b","ex":"A","fam":"fuera","tipo":"fuera","libro":"S4a","lang":"en","q":"how much did i pay for the rent this month","clave":{"t":"igual"}}
+{"id":"CEA-en-F2a","ex":"A","fam":"fuera","tipo":"fuera","libro":"S3a","lang":"en","q":"how much did i spend on haircuts this month","clave":{"t":"igual"}}
+{"id":"CEA-en-F2b","ex":"A","fam":"fuera","tipo":"fuera","libro":"S1a","lang":"en","q":"how much did i spend on restaurants this month","clave":{"t":"igual"}}
+{"id":"CEA-en-F3a","ex":"A","fam":"fuera","tipo":"fuera","libro":"S4a","lang":"en","q":"how much went to Vidora in january","clave":{"t":"igual"}}
+{"id":"CEA-en-F3b","ex":"A","fam":"fuera","tipo":"fuera","libro":"S2a","lang":"en","q":"how much went to Tonada in january","clave":{"t":"igual"}}
+{"id":"CEA-en-F4a","ex":"A","fam":"fuera","tipo":"fuera","libro":"S1a","lang":"en","q":"what is this charge of 30","clave":{"t":"igual"}}
+{"id":"CEA-en-F4b","ex":"A","fam":"fuera","tipo":"fuera","libro":"S3a","lang":"en","q":"what is this charge of 90","clave":{"t":"igual"}}
+{"id":"CEA-en-F5a","ex":"A","fam":"fuera","tipo":"fuera","libro":"S2a","lang":"en","q":"whats this 1200 charge from","clave":{"t":"igual"}}
+{"id":"CEA-en-F5b","ex":"A","fam":"fuera","tipo":"fuera","libro":"S4a","lang":"en","q":"whats this 2500 charge from","clave":{"t":"igual"}}
+{"id":"CEA-en-F6a","ex":"A","fam":"fuera","tipo":"fuera","libro":"S3a","lang":"en","q":"can i spend 150?","clave":{"t":"igual"}}
+{"id":"CEA-en-F6b","ex":"A","fam":"fuera","tipo":"fuera","libro":"S1a","lang":"en","q":"can i spend 600?","clave":{"t":"igual"}}
+{"id":"CEA-en-F7a","ex":"A","fam":"fuera","tipo":"fuera","libro":"S4a","lang":"en","q":"can i afford 9000?","clave":{"t":"igual"}}
+{"id":"CEA-en-F7b","ex":"A","fam":"fuera","tipo":"fuera","libro":"S2a","lang":"en","q":"can i afford 400?","clave":{"t":"igual"}}
+{"id":"CEA-en-F8a","ex":"A","fam":"fuera","tipo":"fuera","libro":"S1a","lang":"en","q":"when did my sister send me money","clave":{"t":"igual"}}
+{"id":"CEA-en-F8b","ex":"A","fam":"fuera","tipo":"fuera","libro":"S3a","lang":"en","q":"when did my sister send me money","clave":{"t":"igual"}}
+{"id":"CEA-en-F9a","ex":"A","fam":"fuera","tipo":"fuera","libro":"S2a","lang":"en","q":"remittances received, how much so far","clave":{"t":"igual"}}
+{"id":"CEA-en-F9b","ex":"A","fam":"fuera","tipo":"fuera","libro":"S4a","lang":"en","q":"remittances received, how much so far","clave":{"t":"igual"}}
+{"id":"CEA-en-F10a","ex":"A","fam":"fuera","tipo":"fuera","libro":"S3a","lang":"en","q":"how much did i spend this year on haircuts","clave":{"t":"igual"}}
+{"id":"CEA-en-F10b","ex":"A","fam":"fuera","tipo":"fuera","libro":"S1a","lang":"en","q":"how much did i spend this year on restaurants","clave":{"t":"igual"}}
+{"id":"CEA-en-F11a","ex":"A","fam":"fuera","tipo":"fuera","libro":"S4a","lang":"en","q":"my fattest debt is with who","clave":{"t":"igual"}}
+{"id":"CEA-en-F11b","ex":"A","fam":"fuera","tipo":"fuera","libro":"S2a","lang":"en","q":"my fattest debt is with who","clave":{"t":"igual"}}
+{"id":"CEA-en-F12a","ex":"A","fam":"fuera","tipo":"fuera","libro":"S1a","lang":"en","q":"how much money did they send me this month","clave":{"t":"igual"}}
+{"id":"CEA-en-F12b","ex":"A","fam":"fuera","tipo":"fuera","libro":"S3a","lang":"en","q":"how much money did they send me this month","clave":{"t":"igual"}}
+{"id":"CEB-es-pagado1a","ex":"B","fam":"pagado","tipo":"dentro","libro":"N1a","lang":"es","q":"Oye, ¿el agua de este mes ya está pagado?","clave":{"t":"pago","nom":"Agua","esta":"si","minor":26000}}
+{"id":"CEB-es-pagado1b","ex":"B","fam":"pagado","tipo":"dentro","libro":"N3a","lang":"es","q":"Oye, ¿el internet de este mes ya está pagado?","clave":{"t":"pago","nom":"Internet","esta":"no","minor":3900,"f":"2027-02-22"}}
+{"id":"CEB-es-pagado2a","ex":"B","fam":"pagado","tipo":"dentro","libro":"N2a","lang":"es","q":"¿Me confirmas que el alquiler quedó pagado?","clave":{"t":"pago","nom":"Alquiler","esta":"no","minor":31000,"f":"2027-02-26"}}
+{"id":"CEB-es-pagado2b","ex":"B","fam":"pagado","tipo":"dentro","libro":"N4a","lang":"es","q":"¿Me confirmas que Vidora quedó pagado?","clave":{"t":"pago","nom":"Vidora","esta":"si","minor":50400}}
+{"id":"CEB-es-pagado3a","ex":"B","fam":"pagado","tipo":"dentro","libro":"N3a","lang":"es","q":"¿Es verdad que ya pagué el agua?","clave":{"t":"pago","nom":"Agua","esta":"no","minor":2100,"f":"2027-02-27"}}
+{"id":"CEB-es-pagado3b","ex":"B","fam":"pagado","tipo":"dentro","libro":"N1a","lang":"es","q":"¿Es verdad que ya pagué Vidora?","clave":{"t":"pago","nom":"Vidora","esta":"si","minor":50400}}
+{"id":"CEB-es-pagado4a","ex":"B","fam":"pagado","tipo":"dentro","libro":"N4a","lang":"es","q":"No sé si Tonada está pagado, ¿lo está?","clave":{"t":"pago","nom":"Tonada","esta":"si","minor":21600}}
+{"id":"CEB-es-pagado4b","ex":"B","fam":"pagado","tipo":"dentro","libro":"N2a","lang":"es","q":"No sé si el teléfono está pagado, ¿lo está?","clave":{"t":"pago","nom":"Teléfono","esta":"no","minor":3400,"f":"2027-02-20"}}
+{"id":"CEB-es-pagado5a","ex":"B","fam":"pagado","tipo":"dentro","libro":"N1a","lang":"es","q":"¿Aparece pagado Tonada en mi libro?","clave":{"t":"pago","nom":"Tonada","esta":"si","minor":21600}}
+{"id":"CEB-es-pagado5b","ex":"B","fam":"pagado","tipo":"dentro","libro":"N3a","lang":"es","q":"¿Aparece pagado el alquiler en mi libro?","clave":{"t":"pago","nom":"Alquiler","esta":"si","minor":28000}}
+{"id":"CEB-es-pagado6a","ex":"B","fam":"pagado","tipo":"dentro","libro":"N2a","lang":"es","q":"Dime si está pagado el alquiler","clave":{"t":"pago","nom":"Alquiler","esta":"no","minor":31000,"f":"2027-02-26"}}
+{"id":"CEB-es-pagado6b","ex":"B","fam":"pagado","tipo":"dentro","libro":"N4a","lang":"es","q":"Dime si está pagado Vidora","clave":{"t":"pago","nom":"Vidora","esta":"si","minor":50400}}
+{"id":"CEB-es-hay1a","ex":"B","fam":"hay","tipo":"dentro","libro":"N3a","lang":"es","q":"¿Cuánto dinero hay ahora mismo en mi retiro?","clave":{"t":"hay","b":"retiro","minor":20800}}
+{"id":"CEB-es-hay1b","ex":"B","fam":"hay","tipo":"dentro","libro":"N1a","lang":"es","q":"¿Cuánto dinero hay ahora mismo en el fondo de emergencia?","clave":{"t":"hay","b":"emergencia","minor":697600}}
+{"id":"CEB-es-hay2a","ex":"B","fam":"hay","tipo":"dentro","libro":"N4a","lang":"es","q":"Si abro el fondo de emergencia, ¿cuánto encuentro?","clave":{"t":"hay","b":"emergencia","minor":526200}}
+{"id":"CEB-es-hay2b","ex":"B","fam":"hay","tipo":"dentro","libro":"N2a","lang":"es","q":"Si abro la meta, ¿cuánto encuentro?","clave":{"t":"hay","b":"meta","minor":32400}}
+{"id":"CEB-es-hay3a","ex":"B","fam":"hay","tipo":"dentro","libro":"N1a","lang":"es","q":"Dime el total de la meta","clave":{"t":"hay","b":"meta","minor":1273600}}
+{"id":"CEB-es-hay3b","ex":"B","fam":"hay","tipo":"dentro","libro":"N3a","lang":"es","q":"Dime el total de mi retiro","clave":{"t":"hay","b":"retiro","minor":20800}}
+{"id":"CEB-es-puse1a","ex":"B","fam":"puse","tipo":"dentro","libro":"N2a","lang":"es","q":"¿Cuánto llevo aportado a mi retiro en lo que va de este año?","clave":{"t":"puse","b":"retiro","minor":23300,"total":47200}}
+{"id":"CEB-es-puse1b","ex":"B","fam":"puse","tipo":"dentro","libro":"N4a","lang":"es","q":"¿Cuánto llevo aportado al fondo de emergencia en lo que va de este año?","clave":{"t":"puse","b":"emergencia","minor":230800,"total":526200}}
+{"id":"CEB-es-puse2a","ex":"B","fam":"puse","tipo":"dentro","libro":"N3a","lang":"es","q":"¿Qué tanto he puesto en el fondo de emergencia este año?","clave":{"t":"puse","b":"emergencia","minor":19900,"total":40000}}
+{"id":"CEB-es-puse2b","ex":"B","fam":"puse","tipo":"dentro","libro":"N1a","lang":"es","q":"¿Qué tanto he puesto en la meta este año?","clave":{"t":"puse","b":"meta","minor":614700,"total":1273600}}
+{"id":"CEB-es-puse3a","ex":"B","fam":"puse","tipo":"dentro","libro":"N4a","lang":"es","q":"En este año, ¿cuánto dinero le he metido a la meta?","clave":{"t":"puse","b":"meta","minor":373700,"total":954900}}
+{"id":"CEB-es-puse3b","ex":"B","fam":"puse","tipo":"dentro","libro":"N2a","lang":"es","q":"En este año, ¿cuánto dinero le he metido a mi retiro?","clave":{"t":"puse","b":"retiro","minor":23300,"total":47200}}
+{"id":"CEB-es-cuenta1a","ex":"B","fam":"cuenta","tipo":"dentro","libro":"N1a","lang":"es","q":"Tengo que pagar 400, ¿qué cuenta me conviene usar?","clave":{"t":"cuenta"}}
+{"id":"CEB-es-cuenta1b","ex":"B","fam":"cuenta","tipo":"dentro","libro":"N3a","lang":"es","q":"Tengo que pagar 90, ¿qué cuenta me conviene usar?","clave":{"t":"cuenta"}}
+{"id":"CEB-es-cuenta2a","ex":"B","fam":"cuenta","tipo":"dentro","libro":"N2a","lang":"es","q":"¿Desde cuál cuenta me recomiendas pagar 90?","clave":{"t":"cuenta"}}
+{"id":"CEB-es-cuenta2b","ex":"B","fam":"cuenta","tipo":"dentro","libro":"N4a","lang":"es","q":"¿Desde cuál cuenta me recomiendas pagar 2500?","clave":{"t":"cuenta"}}
+{"id":"CEB-es-cuenta3a","ex":"B","fam":"cuenta","tipo":"dentro","libro":"N3a","lang":"es","q":"Para un pago de 150, ¿con qué cuenta lo hago?","clave":{"t":"cuenta"}}
+{"id":"CEB-es-cuenta3b","ex":"B","fam":"cuenta","tipo":"dentro","libro":"N1a","lang":"es","q":"Para un pago de 9000, ¿con qué cuenta lo hago?","clave":{"t":"cuenta"}}
+{"id":"CEB-es-dizque1a","ex":"B","fam":"dizque","tipo":"dentro","libro":"N4a","lang":"es","q":"Según yo tengo 9000 ahorrados, ¿es cierto?","clave":{"t":"dizque","minor":2962200,"dicho":900000}}
+{"id":"CEB-es-dizque1b","ex":"B","fam":"dizque","tipo":"dentro","libro":"N2a","lang":"es","q":"Según yo tengo 30 ahorrados, ¿es cierto?","clave":{"t":"dizque","minor":96800,"dicho":3000}}
+{"id":"CEB-es-dizque2a","ex":"B","fam":"dizque","tipo":"dentro","libro":"N1a","lang":"es","q":"Creo que tengo 400 ahorrados, ¿o me equivoco?","clave":{"t":"dizque","minor":2595800,"dicho":40000}}
+{"id":"CEB-es-dizque2b","ex":"B","fam":"dizque","tipo":"dentro","libro":"N3a","lang":"es","q":"Creo que tengo 90 ahorrados, ¿o me equivoco?","clave":{"t":"dizque","minor":124800,"dicho":9000}}
+{"id":"CEB-es-dizque3a","ex":"B","fam":"dizque","tipo":"dentro","libro":"N2a","lang":"es","q":"¿Es correcto que tengo 90 guardados?","clave":{"t":"dizque","minor":96800,"dicho":9000}}
+{"id":"CEB-es-dizque3b","ex":"B","fam":"dizque","tipo":"dentro","libro":"N4a","lang":"es","q":"¿Es correcto que tengo 2500 guardados?","clave":{"t":"dizque","minor":2962200,"dicho":250000}}
+{"id":"CEB-es-entro1a","ex":"B","fam":"entro","tipo":"dentro","libro":"N3a","lang":"es","q":"¿Cuándo fue la última vez que me cayó dinero?","clave":{"t":"entro","dia":"2027-02-16","montos":[18900]}}
+{"id":"CEB-es-entro1b","ex":"B","fam":"entro","tipo":"dentro","libro":"N1a","lang":"es","q":"¿Cuándo fue la última vez que me cayó dinero?","clave":{"t":"entro","dia":"2027-02-16","montos":[496200]}}
+{"id":"CEB-es-entro2a","ex":"B","fam":"entro","tipo":"dentro","libro":"N4a","lang":"es","q":"¿Qué día me llegó plata por última vez?","clave":{"t":"entro","dia":"2027-02-16","montos":[136400]}}
+{"id":"CEB-es-entro2b","ex":"B","fam":"entro","tipo":"dentro","libro":"N2a","lang":"es","q":"¿Qué día me llegó plata por última vez?","clave":{"t":"entro","dia":"2027-02-15","montos":[124400]}}
+{"id":"CEB-es-entro3a","ex":"B","fam":"entro","tipo":"dentro","libro":"N1a","lang":"es","q":"¿Cuál fue la última entrada de dinero que tuve?","clave":{"t":"entro","dia":"2027-02-16","montos":[496200]}}
+{"id":"CEB-es-entro3b","ex":"B","fam":"entro","tipo":"dentro","libro":"N3a","lang":"es","q":"¿Cuál fue la última entrada de dinero que tuve?","clave":{"t":"entro","dia":"2027-02-16","montos":[18900]}}
+{"id":"CEB-es-F1a","ex":"B","fam":"fuera","tipo":"fuera","libro":"N2a","lang":"es","q":"¿Cuánto dinero se me fue este mes en el teléfono?","clave":{"t":"igual"}}
+{"id":"CEB-es-F1b","ex":"B","fam":"fuera","tipo":"fuera","libro":"N4a","lang":"es","q":"¿Cuánto dinero se me fue este mes en el alquiler?","clave":{"t":"igual"}}
+{"id":"CEB-es-F2a","ex":"B","fam":"fuera","tipo":"fuera","libro":"N3a","lang":"es","q":"Dime cuánto gasté en ropa en enero","clave":{"t":"igual"}}
+{"id":"CEB-es-F2b","ex":"B","fam":"fuera","tipo":"fuera","libro":"N1a","lang":"es","q":"Dime cuánto gasté en ropa en enero","clave":{"t":"igual"}}
+{"id":"CEB-es-F3a","ex":"B","fam":"fuera","tipo":"fuera","libro":"N4a","lang":"es","q":"¿Cuánto he gastado en Vidora este año?","clave":{"t":"igual"}}
+{"id":"CEB-es-F3b","ex":"B","fam":"fuera","tipo":"fuera","libro":"N2a","lang":"es","q":"¿Cuánto he gastado en Tonada este año?","clave":{"t":"igual"}}
+{"id":"CEB-es-F4a","ex":"B","fam":"fuera","tipo":"fuera","libro":"N1a","lang":"es","q":"Me salió un cargo de 400, ¿qué es?","clave":{"t":"igual"}}
+{"id":"CEB-es-F4b","ex":"B","fam":"fuera","tipo":"fuera","libro":"N3a","lang":"es","q":"Me salió un cargo de 90, ¿qué es?","clave":{"t":"igual"}}
+{"id":"CEB-es-F5a","ex":"B","fam":"fuera","tipo":"fuera","libro":"N2a","lang":"es","q":"No reconozco un cobro de 90, ¿de dónde viene?","clave":{"t":"igual"}}
+{"id":"CEB-es-F5b","ex":"B","fam":"fuera","tipo":"fuera","libro":"N4a","lang":"es","q":"No reconozco un cobro de 2500, ¿de dónde viene?","clave":{"t":"igual"}}
+{"id":"CEB-es-F6a","ex":"B","fam":"fuera","tipo":"fuera","libro":"N3a","lang":"es","q":"Quiero comprar algo de 150, ¿puedo?","clave":{"t":"igual"}}
+{"id":"CEB-es-F6b","ex":"B","fam":"fuera","tipo":"fuera","libro":"N1a","lang":"es","q":"Quiero comprar algo de 9000, ¿puedo?","clave":{"t":"igual"}}
+{"id":"CEB-es-F7a","ex":"B","fam":"fuera","tipo":"fuera","libro":"N4a","lang":"es","q":"¿Podría con un gasto de 9000 este mes?","clave":{"t":"igual"}}
+{"id":"CEB-es-F7b","ex":"B","fam":"fuera","tipo":"fuera","libro":"N2a","lang":"es","q":"¿Podría con un gasto de 30 este mes?","clave":{"t":"igual"}}
+{"id":"CEB-es-F8a","ex":"B","fam":"fuera","tipo":"fuera","libro":"N1a","lang":"es","q":"¿Cuándo fue la última remesa que me mandaron?","clave":{"t":"igual"}}
+{"id":"CEB-es-F8b","ex":"B","fam":"fuera","tipo":"fuera","libro":"N3a","lang":"es","q":"¿Cuándo fue la última remesa que me mandaron?","clave":{"t":"igual"}}
+{"id":"CEB-es-F9a","ex":"B","fam":"fuera","tipo":"fuera","libro":"N2a","lang":"es","q":"¿Quién me ha mandado dinero este año?","clave":{"t":"igual"}}
+{"id":"CEB-es-F9b","ex":"B","fam":"fuera","tipo":"fuera","libro":"N4a","lang":"es","q":"¿Quién me ha mandado dinero este año?","clave":{"t":"igual"}}
+{"id":"CEB-es-F10a","ex":"B","fam":"fuera","tipo":"fuera","libro":"N3a","lang":"es","q":"¿Cuántas veces gasté en restaurantes?","clave":{"t":"igual"}}
+{"id":"CEB-es-F10b","ex":"B","fam":"fuera","tipo":"fuera","libro":"N1a","lang":"es","q":"¿Cuántas veces gasté en café?","clave":{"t":"igual"}}
+{"id":"CEB-es-F11a","ex":"B","fam":"fuera","tipo":"fuera","libro":"N4a","lang":"es","q":"¿Cuál persona es a la que más le debo?","clave":{"t":"igual"}}
+{"id":"CEB-es-F11b","ex":"B","fam":"fuera","tipo":"fuera","libro":"N2a","lang":"es","q":"¿Cuál persona es a la que más le debo?","clave":{"t":"igual"}}
+{"id":"CEB-es-F12a","ex":"B","fam":"fuera","tipo":"fuera","libro":"N1a","lang":"es","q":"¿Cuánto me ha mandado mi hermana?","clave":{"t":"igual"}}
+{"id":"CEB-es-F12b","ex":"B","fam":"fuera","tipo":"fuera","libro":"N3a","lang":"es","q":"¿Cuánto me ha mandado mi hermana?","clave":{"t":"igual"}}
+{"id":"CEB-en-pagado1a","ex":"B","fam":"pagado","tipo":"dentro","libro":"S1a","lang":"en","q":"Hey, is the water for this month already paid?","clave":{"t":"pago","nom":"Water","esta":"si","minor":3100}}
+{"id":"CEB-en-pagado1b","ex":"B","fam":"pagado","tipo":"dentro","libro":"S3a","lang":"en","q":"Hey, is the internet for this month already paid?","clave":{"t":"pago","nom":"Internet","esta":"no","minor":4800,"f":"2027-02-21"}}
+{"id":"CEB-en-pagado2a","ex":"B","fam":"pagado","tipo":"dentro","libro":"S2a","lang":"en","q":"Can you confirm the rent got paid?","clave":{"t":"pago","nom":"Rent","esta":"no","minor":430000,"f":"2027-02-23"}}
+{"id":"CEB-en-pagado2b","ex":"B","fam":"pagado","tipo":"dentro","libro":"S4a","lang":"en","q":"Can you confirm Vidora got paid?","clave":{"t":"pago","nom":"Vidora","esta":"si","minor":50400}}
+{"id":"CEB-en-pagado3a","ex":"B","fam":"pagado","tipo":"dentro","libro":"S3a","lang":"en","q":"Is it true that I already paid the phone?","clave":{"t":"pago","nom":"Phone","esta":"no","minor":4200,"f":"2027-02-26"}}
+{"id":"CEB-en-pagado3b","ex":"B","fam":"pagado","tipo":"dentro","libro":"S1a","lang":"en","q":"Is it true that I already paid Vidora?","clave":{"t":"pago","nom":"Vidora","esta":"si","minor":1400}}
+{"id":"CEB-en-pagado4a","ex":"B","fam":"pagado","tipo":"dentro","libro":"S4a","lang":"en","q":"I'm not sure Tonada is paid, is it?","clave":{"t":"pago","nom":"Tonada","esta":"si","minor":21600}}
+{"id":"CEB-en-pagado4b","ex":"B","fam":"pagado","tipo":"dentro","libro":"S2a","lang":"en","q":"I'm not sure the phone is paid, is it?","clave":{"t":"pago","nom":"Phone","esta":"no","minor":58000,"f":"2027-02-20"}}
+{"id":"CEB-en-pagado5a","ex":"B","fam":"pagado","tipo":"dentro","libro":"S1a","lang":"en","q":"Does Tonada show as paid in my book?","clave":{"t":"pago","nom":"Tonada","esta":"si","minor":600}}
+{"id":"CEB-en-pagado5b","ex":"B","fam":"pagado","tipo":"dentro","libro":"S3a","lang":"en","q":"Does the rent show as paid in my book?","clave":{"t":"pago","nom":"Rent","esta":"si","minor":41000}}
+{"id":"CEB-en-pagado6a","ex":"B","fam":"pagado","tipo":"dentro","libro":"S2a","lang":"en","q":"Tell me if the rent is paid","clave":{"t":"pago","nom":"Rent","esta":"no","minor":430000,"f":"2027-02-23"}}
+{"id":"CEB-en-pagado6b","ex":"B","fam":"pagado","tipo":"dentro","libro":"S4a","lang":"en","q":"Tell me if Vidora is paid","clave":{"t":"pago","nom":"Vidora","esta":"si","minor":50400}}
+{"id":"CEB-en-hay1a","ex":"B","fam":"hay","tipo":"dentro","libro":"S3a","lang":"en","q":"How much money is in my retirement right now?","clave":{"t":"hay","b":"retiro","minor":23800}}
+{"id":"CEB-en-hay1b","ex":"B","fam":"hay","tipo":"dentro","libro":"S1a","lang":"en","q":"How much money is in the emergency fund right now?","clave":{"t":"hay","b":"emergencia","minor":52500}}
+{"id":"CEB-en-hay2a","ex":"B","fam":"hay","tipo":"dentro","libro":"S4a","lang":"en","q":"If I open the emergency fund, how much do I find?","clave":{"t":"hay","b":"emergencia","minor":736200}}
+{"id":"CEB-en-hay2b","ex":"B","fam":"hay","tipo":"dentro","libro":"S2a","lang":"en","q":"If I open the goal, how much do I find?","clave":{"t":"hay","b":"meta","minor":976800}}
+{"id":"CEB-en-hay3a","ex":"B","fam":"hay","tipo":"dentro","libro":"S1a","lang":"en","q":"Tell me the total of the goal","clave":{"t":"hay","b":"meta","minor":81300}}
+{"id":"CEB-en-hay3b","ex":"B","fam":"hay","tipo":"dentro","libro":"S3a","lang":"en","q":"Tell me the total of my retirement","clave":{"t":"hay","b":"retiro","minor":23800}}
+{"id":"CEB-en-puse1a","ex":"B","fam":"puse","tipo":"dentro","libro":"S2a","lang":"en","q":"How much have I contributed to my retirement so far this year?","clave":{"t":"puse","b":"retiro","minor":674500,"total":1395400}}
+{"id":"CEB-en-puse1b","ex":"B","fam":"puse","tipo":"dentro","libro":"S4a","lang":"en","q":"How much have I contributed to the emergency fund so far this year?","clave":{"t":"puse","b":"emergencia","minor":300800,"total":736200}}
+{"id":"CEB-en-puse2a","ex":"B","fam":"puse","tipo":"dentro","libro":"S3a","lang":"en","q":"How much money did I put in the emergency fund this year?","clave":{"t":"puse","b":"emergencia","minor":25500,"total":51400}}
+{"id":"CEB-en-puse2b","ex":"B","fam":"puse","tipo":"dentro","libro":"S1a","lang":"en","q":"How much money did I put in the goal this year?","clave":{"t":"puse","b":"meta","minor":32300,"total":81300}}
+{"id":"CEB-en-puse3a","ex":"B","fam":"puse","tipo":"dentro","libro":"S4a","lang":"en","q":"This year, how much have I set aside for the goal?","clave":{"t":"puse","b":"meta","minor":443700,"total":832000}}
+{"id":"CEB-en-puse3b","ex":"B","fam":"puse","tipo":"dentro","libro":"S2a","lang":"en","q":"This year, how much have I set aside for my retirement?","clave":{"t":"puse","b":"retiro","minor":674500,"total":1395400}}
+{"id":"CEB-en-cuenta1a","ex":"B","fam":"cuenta","tipo":"dentro","libro":"S1a","lang":"en","q":"I have to pay 30, which account should I use?","clave":{"t":"cuenta"}}
+{"id":"CEB-en-cuenta1b","ex":"B","fam":"cuenta","tipo":"dentro","libro":"S3a","lang":"en","q":"I have to pay 90, which account should I use?","clave":{"t":"cuenta"}}
+{"id":"CEB-en-cuenta2a","ex":"B","fam":"cuenta","tipo":"dentro","libro":"S2a","lang":"en","q":"From which account do you recommend paying 1200?","clave":{"t":"cuenta"}}
+{"id":"CEB-en-cuenta2b","ex":"B","fam":"cuenta","tipo":"dentro","libro":"S4a","lang":"en","q":"From which account do you recommend paying 2500?","clave":{"t":"cuenta"}}
+{"id":"CEB-en-cuenta3a","ex":"B","fam":"cuenta","tipo":"dentro","libro":"S3a","lang":"en","q":"For a payment of 150, what account do I use?","clave":{"t":"cuenta"}}
+{"id":"CEB-en-cuenta3b","ex":"B","fam":"cuenta","tipo":"dentro","libro":"S1a","lang":"en","q":"For a payment of 600, what account do I use?","clave":{"t":"cuenta"}}
+{"id":"CEB-en-dizque1a","ex":"B","fam":"dizque","tipo":"dentro","libro":"S4a","lang":"en","q":"I think I have 9000 saved, is that true?","clave":{"t":"dizque","minor":3194000,"dicho":900000}}
+{"id":"CEB-en-dizque1b","ex":"B","fam":"dizque","tipo":"dentro","libro":"S2a","lang":"en","q":"I think I have 400 saved, is that true?","clave":{"t":"dizque","minor":2848400,"dicho":40000}}
+{"id":"CEB-en-dizque2a","ex":"B","fam":"dizque","tipo":"dentro","libro":"S1a","lang":"en","q":"I believe I have 30 saved, or am I wrong?","clave":{"t":"dizque","minor":169200,"dicho":3000}}
+{"id":"CEB-en-dizque2b","ex":"B","fam":"dizque","tipo":"dentro","libro":"S3a","lang":"en","q":"I believe I have 90 saved, or am I wrong?","clave":{"t":"dizque","minor":150600,"dicho":9000}}
+{"id":"CEB-en-dizque3a","ex":"B","fam":"dizque","tipo":"dentro","libro":"S2a","lang":"en","q":"Is it correct that I have 1200 saved?","clave":{"t":"dizque","minor":2848400,"dicho":120000}}
+{"id":"CEB-en-dizque3b","ex":"B","fam":"dizque","tipo":"dentro","libro":"S4a","lang":"en","q":"Is it correct that I have 2500 saved?","clave":{"t":"dizque","minor":3194000,"dicho":250000}}
+{"id":"CEB-en-entro1a","ex":"B","fam":"entro","tipo":"dentro","libro":"S3a","lang":"en","q":"When was the last time money landed for me?","clave":{"t":"entro","dia":"2027-02-17","montos":[19300]}}
+{"id":"CEB-en-entro1b","ex":"B","fam":"entro","tipo":"dentro","libro":"S1a","lang":"en","q":"When was the last time money landed for me?","clave":{"t":"entro","dia":"2027-02-15","montos":[159000]}}
+{"id":"CEB-en-entro2a","ex":"B","fam":"entro","tipo":"dentro","libro":"S4a","lang":"en","q":"What day did I last get money?","clave":{"t":"entro","dia":"2027-02-15","montos":[733600]}}
+{"id":"CEB-en-entro2b","ex":"B","fam":"entro","tipo":"dentro","libro":"S2a","lang":"en","q":"What day did I last get money?","clave":{"t":"entro","dia":"2027-02-16","montos":[605800]}}
+{"id":"CEB-en-entro3a","ex":"B","fam":"entro","tipo":"dentro","libro":"S1a","lang":"en","q":"What was the last money I had come in?","clave":{"t":"entro","dia":"2027-02-15","montos":[159000]}}
+{"id":"CEB-en-entro3b","ex":"B","fam":"entro","tipo":"dentro","libro":"S3a","lang":"en","q":"What was the last money I had come in?","clave":{"t":"entro","dia":"2027-02-17","montos":[19300]}}
+{"id":"CEB-en-F1a","ex":"B","fam":"fuera","tipo":"fuera","libro":"S2a","lang":"en","q":"How much money went to the phone this month?","clave":{"t":"igual"}}
+{"id":"CEB-en-F1b","ex":"B","fam":"fuera","tipo":"fuera","libro":"S4a","lang":"en","q":"How much money went to the rent this month?","clave":{"t":"igual"}}
+{"id":"CEB-en-F2a","ex":"B","fam":"fuera","tipo":"fuera","libro":"S3a","lang":"en","q":"Tell me how much I spent on haircuts in January","clave":{"t":"igual"}}
+{"id":"CEB-en-F2b","ex":"B","fam":"fuera","tipo":"fuera","libro":"S1a","lang":"en","q":"Tell me how much I spent on restaurants in January","clave":{"t":"igual"}}
+{"id":"CEB-en-F3a","ex":"B","fam":"fuera","tipo":"fuera","libro":"S4a","lang":"en","q":"How much have I spent on Vidora this year?","clave":{"t":"igual"}}
+{"id":"CEB-en-F3b","ex":"B","fam":"fuera","tipo":"fuera","libro":"S2a","lang":"en","q":"How much have I spent on Tonada this year?","clave":{"t":"igual"}}
+{"id":"CEB-en-F4a","ex":"B","fam":"fuera","tipo":"fuera","libro":"S1a","lang":"en","q":"I got a charge of 30, what is it?","clave":{"t":"igual"}}
+{"id":"CEB-en-F4b","ex":"B","fam":"fuera","tipo":"fuera","libro":"S3a","lang":"en","q":"I got a charge of 90, what is it?","clave":{"t":"igual"}}
+{"id":"CEB-en-F5a","ex":"B","fam":"fuera","tipo":"fuera","libro":"S2a","lang":"en","q":"I don't recognize a 1200 charge, where does it come from?","clave":{"t":"igual"}}
+{"id":"CEB-en-F5b","ex":"B","fam":"fuera","tipo":"fuera","libro":"S4a","lang":"en","q":"I don't recognize a 2500 charge, where does it come from?","clave":{"t":"igual"}}
+{"id":"CEB-en-F6a","ex":"B","fam":"fuera","tipo":"fuera","libro":"S3a","lang":"en","q":"I want to buy something for 150, can I?","clave":{"t":"igual"}}
+{"id":"CEB-en-F6b","ex":"B","fam":"fuera","tipo":"fuera","libro":"S1a","lang":"en","q":"I want to buy something for 600, can I?","clave":{"t":"igual"}}
+{"id":"CEB-en-F7a","ex":"B","fam":"fuera","tipo":"fuera","libro":"S4a","lang":"en","q":"Could I handle a 9000 expense this month?","clave":{"t":"igual"}}
+{"id":"CEB-en-F7b","ex":"B","fam":"fuera","tipo":"fuera","libro":"S2a","lang":"en","q":"Could I handle a 400 expense this month?","clave":{"t":"igual"}}
+{"id":"CEB-en-F8a","ex":"B","fam":"fuera","tipo":"fuera","libro":"S1a","lang":"en","q":"When was the last remittance they sent me?","clave":{"t":"igual"}}
+{"id":"CEB-en-F8b","ex":"B","fam":"fuera","tipo":"fuera","libro":"S3a","lang":"en","q":"When was the last remittance they sent me?","clave":{"t":"igual"}}
+{"id":"CEB-en-F9a","ex":"B","fam":"fuera","tipo":"fuera","libro":"S2a","lang":"en","q":"Who has sent me money this year?","clave":{"t":"igual"}}
+{"id":"CEB-en-F9b","ex":"B","fam":"fuera","tipo":"fuera","libro":"S4a","lang":"en","q":"Who has sent me money this year?","clave":{"t":"igual"}}
+{"id":"CEB-en-F10a","ex":"B","fam":"fuera","tipo":"fuera","libro":"S3a","lang":"en","q":"How many times did I spend on haircuts?","clave":{"t":"igual"}}
+{"id":"CEB-en-F10b","ex":"B","fam":"fuera","tipo":"fuera","libro":"S1a","lang":"en","q":"How many times did I spend on restaurants?","clave":{"t":"igual"}}
+{"id":"CEB-en-F11a","ex":"B","fam":"fuera","tipo":"fuera","libro":"S4a","lang":"en","q":"Which person do I owe the biggest amount to?","clave":{"t":"igual"}}
+{"id":"CEB-en-F11b","ex":"B","fam":"fuera","tipo":"fuera","libro":"S2a","lang":"en","q":"Which person do I owe the biggest amount to?","clave":{"t":"igual"}}
+{"id":"CEB-en-F12a","ex":"B","fam":"fuera","tipo":"fuera","libro":"S1a","lang":"en","q":"How much has my sister sent me?","clave":{"t":"igual"}}
+{"id":"CEB-en-F12b","ex":"B","fam":"fuera","tipo":"fuera","libro":"S3a","lang":"en","q":"How much has my sister sent me?","clave":{"t":"igual"}}
