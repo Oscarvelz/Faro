@@ -176,8 +176,14 @@ data class AsesorFace(
     }
 }
 
-private val TORRE_CORTA = DpSize(340.dp, 196.dp)
-private val TORRE_DIA = DpSize(340.dp, 292.dp)
+// Los cortes se declaran en dp ÚTIL, no en dp de celda: la plataforma
+// casa el mapa de tamaños contra el tamaño útil, que es el de la celda
+// menos el acolchado de la vista anfitrión (8 dp por lado, 16 en cada
+// dimensión). Una celda de 340×292 ofrece 324×276 útil: un corte
+// declarado a 340×292 jamás casa y el sistema cae siempre al corte
+// corto (medido en las corridas del emulador 51722582474 a 51740039358).
+private val TORRE_CORTA = DpSize(300.dp, 180.dp)
+private val TORRE_DIA = DpSize(300.dp, 260.dp)
 
 class AsesorWidget : GlanceAppWidget() {
     override val sizeMode: SizeMode = SizeMode.Responsive(setOf(TORRE_CORTA, TORRE_DIA))
