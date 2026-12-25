@@ -1,0 +1,41 @@
+{
+ "OIDO": {
+  "llamadas": {
+   "cabezaOidoCerca": 988,
+   "cabezaOidoProbabilidades": 925,
+   "cabezaOidoVota": 988
+  },
+  "votos": {
+   "cabezaOidoProbabilidades": 925,
+   "cabezaOidoVota": 988,
+   "cabezaOidoCerca": 63
+  },
+  "abstenciones": {
+   "cabezaOidoCerca": 925
+  }
+ },
+ "FORMA": {
+  "llamadas": {
+   "cabezaFormaProbabilidades": 242,
+   "cabezaFormaVota": 242
+  },
+  "votos": {
+   "cabezaFormaProbabilidades": 242,
+   "cabezaFormaVota": 140
+  },
+  "abstenciones": {
+   "cabezaFormaVota": 102
+  }
+ },
+ "FAMILIA": {
+  "llamadas": {
+   "cabezaFamiliaSegundaProbabilidades": 986,
+   "cabezaFamiliaSegundaVota": 986
+  },
+  "votos": {
+   "cabezaFamiliaSegundaProbabilidades": 986,
+   "cabezaFamiliaSegundaVota": 986
+  },
+  "abstenciones": {}
+ }
+}
