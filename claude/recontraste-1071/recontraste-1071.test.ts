@@ -1,0 +1,3 @@
+import { test } from "node:test"; import assert from "node:assert/strict"; import { readFileSync } from "node:fs"; const L = (p: string) => readFileSync(new URL(p, import.meta.url), "utf8").split("\n").slice(1).join("\n");
+test("los especímenes salen iguales en la 1.3.1070 y en la 1.3.1071", () => assert.equal(L("especimenes.txt"), L("../especimenes-2/salida-1.3.1070.txt")));
+test("el examen de metas, igual en las dos", () => { for (const q of ["examen", "ajenas"]) assert.equal(readFileSync(new URL(`../metas/corrida/1.3.1071-${q}.jsonl`, import.meta.url), "utf8"), readFileSync(new URL(`../metas/corrida/1.3.1070-${q}.jsonl`, import.meta.url), "utf8")); });
