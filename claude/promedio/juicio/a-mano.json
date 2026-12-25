@@ -1,0 +1,824 @@
+[
+{
+"q": "¿Cuánto gasto al mes en promedio?",
+"lang": "es",
+"clave": {
+"t": "media",
+"u": "mes",
+"lado": "g",
+"k": null,
+"vale": [
+47153,
+45293
+]
+},
+"r": {
+"kind": "answer",
+"v": "Gastas en promedio $471.53 al mes, medido sobre 15 meses anotados, con este mes a medias — no es el mes en curso disfrazado: es tu media real. El libro nace a medias: su primer mes también va parcial."
+},
+"mano": "bien"
+},
+{
+"q": "¿Cuánto gasto en taxi al mes en promedio?",
+"lang": "es",
+"clave": {
+"t": "media",
+"u": "mes",
+"lado": "g",
+"k": "Taxi",
+"vale": [
+13380,
+12400
+]
+},
+"r": {
+"kind": "answer",
+"v": "Taxi te cuesta $133.80 al mes en promedio — medido sobre 15 meses anotados, no solo este. Este mes van $271."
+},
+"mano": "bien"
+},
+{
+"q": "¿Cuánto gasto por semana en promedio?",
+"lang": "es",
+"clave": {
+"t": "media",
+"u": "sem",
+"lado": "g",
+"k": null,
+"vale": [
+11227
+],
+"holgura": 0.04
+},
+"r": {
+"kind": "answer",
+"v": "Gastas en promedio $108.82 por semana, medido sobre 65 semanas de tu libro — la primera y la última van a medias, como los meses del promedio mensual. El libro nace a medias: su primer mes también va parcial."
+},
+"mano": "bien"
+},
+{
+"q": "¿Cuánto gasté por día la semana pasada?",
+"lang": "es",
+"clave": {
+"t": "media",
+"u": "dia",
+"lado": "g",
+"k": null,
+"vent": [
+{
+"k": "semp",
+"minor": 3943
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "Llevas un ritmo de $38.53 al día: $732 de gasto en 19 días de este mes."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "¿Cuánto gasté por día en luz el mes pasado?",
+"lang": "es",
+"clave": {
+"t": "media",
+"u": "dia",
+"lado": "g",
+"k": "Luz",
+"vent": [
+{
+"k": "2026-10",
+"minor": 252
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "En el mes pasado gastabas $2.52 al día en Luz: $78 de gasto en 31 días."
+},
+"mano": "bien"
+},
+{
+"q": "¿Cuánto me entra al mes en promedio?",
+"lang": "es",
+"clave": {
+"t": "media",
+"u": "mes",
+"lado": "i",
+"k": null,
+"vale": [
+219193,
+223186,
+224300,
+226000
+]
+},
+"r": {
+"kind": "answer",
+"v": "Gastas en promedio $471.53 al mes, medido sobre 15 meses anotados, con este mes a medias — no es el mes en curso disfrazado: es tu media real. El libro nace a medias: su primer mes también va parcial."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "¿Cuánto gano por día?",
+"lang": "es",
+"clave": {
+"t": "media",
+"u": "mes",
+"lado": "i",
+"k": null,
+"vale": [
+219193,
+223186,
+224300,
+226000
+]
+},
+"r": {
+"kind": "answer",
+"v": "Ganas unos $73.06 por día y $9.13 por hora, medido de tu ingreso promedio ($2,191.93 al mes)."
+},
+"mano": "bien"
+},
+{
+"q": "¿Cuánto me entra de la consultoría al mes en promedio?",
+"lang": "es",
+"clave": {
+"t": "media",
+"u": "mes",
+"lado": "i",
+"k": "Consultoría",
+"vale": [
+52220,
+53321,
+53900,
+54000
+]
+},
+"r": {
+"kind": "answer",
+"v": "Tu ingreso típico es $539 al mes: es la mediana de tus meses anotados de Consultoría. Este mes llevas $368."
+},
+"mano": "bien"
+},
+{
+"q": "¿Qué parte de lo que gano se va en taxi?",
+"lang": "es",
+"clave": {
+"t": "parte",
+"base": "gano",
+"k": "Taxi",
+"vent": [
+{
+"k": null,
+"vale": [
+6.1,
+6,
+5.97,
+5.92,
+5.66,
+5.56,
+5.53,
+5.49
+]
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "En Taxi se va el 6% de lo que ganas: de cada $100 que entran, $6 van a Taxi. Son $133.80 al mes en promedio, contra un ingreso típico de $2,243 — medido sobre tus 15 meses anotados."
+},
+"mano": "bien"
+},
+{
+"q": "¿Qué porcentaje de mi gasto es muebles?",
+"lang": "es",
+"clave": {
+"t": "parte",
+"base": "gasto",
+"k": "Muebles",
+"vent": [
+{
+"k": "2026-11",
+"vale": [
+25.41
+]
+},
+{
+"k": "2026",
+"vale": [
+34.49
+]
+},
+{
+"k": "total",
+"vale": [
+37.01
+]
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "«Muebles» es el 25,4% de tu gasto de este mes: $186 de $732."
+},
+"mano": "bien"
+},
+{
+"q": "¿Qué parte de lo que gano se va en el pan?",
+"lang": "es",
+"clave": {
+"t": "parte",
+"base": "gasto",
+"k": "Pan",
+"vent": [
+{
+"k": "2026-11",
+"vale": [
+25.55
+]
+},
+{
+"k": "2026",
+"vale": [
+21.55
+]
+},
+{
+"k": "total",
+"vale": [
+19.72
+]
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "En Pan se va el 4.1% de lo que ganas: de cada $100 que entran, $4 van a Pan. Son $93 al mes en promedio, contra un ingreso típico de $2,243 — medido sobre tus 15 meses anotados."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "¿Cuánto gasto por día?",
+"lang": "es",
+"clave": {
+"t": "media",
+"u": "dia",
+"lado": "g",
+"k": null,
+"vent": [
+{
+"k": "2026-11",
+"minor": 3853
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "Llevas un ritmo de $38.53 al día: $732 de gasto en 19 días de este mes."
+},
+"mano": "bien"
+},
+{
+"q": "How much do I spend per month on average?",
+"lang": "en",
+"clave": {
+"t": "media",
+"u": "mes",
+"lado": "g",
+"k": null,
+"vale": [
+428927,
+431336
+]
+},
+"r": {
+"kind": "answer",
+"v": "You spend C$4,289.27 a month on average, measured over 15 recorded months, with this month partial — not the current month in disguise: your real mean."
+},
+"mano": "bien"
+},
+{
+"q": "How much do I spend on fuel per month on average?",
+"lang": "en",
+"clave": {
+"t": "media",
+"u": "mes",
+"lado": "g",
+"k": "Fuel",
+"vale": [
+271533,
+273557
+]
+},
+"r": {
+"kind": "answer",
+"v": "Fuel costs you C$2,715.33 a month on average — measured over 15 recorded months, not just this one. This month it's at C$2,432."
+},
+"mano": "bien"
+},
+{
+"q": "How much do I spend per week on average?",
+"lang": "en",
+"clave": {
+"t": "media",
+"u": "sem",
+"lado": "g",
+"k": null,
+"vale": [
+101664
+],
+"holgura": 0.04
+},
+"r": {
+"kind": "answer",
+"v": "You spend C$989.83 a week on average, measured over 65 weeks of your book — the first and the last run partial, like the months of the monthly average."
+},
+"mano": "bien"
+},
+{
+"q": "How much did I spend per day last week?",
+"lang": "en",
+"clave": {
+"t": "media",
+"u": "dia",
+"lado": "g",
+"k": null,
+"vent": [
+{
+"k": "semp",
+"minor": 16600
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "You're running at C$208 a day: C$3,952 of spending over 19 days this month."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "How much do I earn per month on average?",
+"lang": "en",
+"clave": {
+"t": "media",
+"u": "mes",
+"lado": "i",
+"k": null,
+"vale": [
+2803580,
+2769850,
+2602400,
+2594300
+]
+},
+"r": {
+"kind": "answer",
+"v": "Your typical income is C$20,650 a month: it's the median of your recorded months of Paycheck. This month you're at C$26,954."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "How much do I earn from sales per month on average?",
+"lang": "en",
+"clave": {
+"t": "media",
+"u": "mes",
+"lado": "i",
+"k": "Sales",
+"vale": [
+550047,
+547879,
+540200,
+538800
+]
+},
+"r": {
+"kind": "answer",
+"v": "Your typical income is C$5,402 a month: it's the median of your recorded months of Sales. This month you're at C$5,804."
+},
+"mano": "bien"
+},
+{
+"q": "How much do I earn per day?",
+"lang": "en",
+"clave": {
+"t": "media",
+"u": "dia",
+"lado": "i",
+"k": null,
+"vale": [
+93453,
+92102,
+92328,
+90994
+]
+},
+"r": {
+"kind": "answer",
+"v": "You make about C$934.53 a day and C$116.82 an hour, measured from your average income (C$28,035.80 a month)."
+},
+"mano": "bien"
+},
+{
+"q": "What share of my income goes to fuel?",
+"lang": "en",
+"clave": {
+"t": "parte",
+"base": "gano",
+"k": "Fuel",
+"vent": [
+{
+"k": null,
+"vale": [
+9.69,
+9.8,
+10.43,
+10.47,
+9.76,
+9.88,
+10.51,
+10.54
+]
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "Fuel takes 10.4% of what you earn: of every $100 that comes in, $10 go to Fuel. That's C$2,715.33 a month on average, against a typical income of C$26,024 — measured over your 15 recorded months."
+},
+"mano": "bien"
+},
+{
+"q": "What percentage of my spending is the gym?",
+"lang": "en",
+"clave": {
+"t": "parte",
+"base": "gasto",
+"k": "Gym",
+"vent": [
+{
+"k": "2026-11",
+"vale": [
+17.23
+]
+},
+{
+"k": "2026",
+"vale": [
+17.97
+]
+},
+{
+"k": "total",
+"vale": [
+17.86
+]
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "I don't see that spending recorded this month, so its share is zero."
+},
+"mano": "falso"
+},
+{
+"q": "What percentage of my spending is the movies last week?",
+"lang": "en",
+"clave": {
+"t": "parte",
+"base": "gasto",
+"k": "Movies",
+"vent": [
+{
+"k": "semp",
+"vale": [
+17.99
+]
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "\"Movies\" is 21.2% of your spending this month: C$839 of C$3,952."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "what do I bring in per month?",
+"lang": "en",
+"clave": {
+"t": "media",
+"u": "mes",
+"lado": "i",
+"k": null,
+"vale": [
+2803580,
+2769850,
+2602400,
+2594300
+]
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "¿Cuánto gasto al mes en promedio?",
+"lang": "es",
+"clave": {
+"t": "media",
+"u": "mes",
+"lado": "g",
+"k": null,
+"vale": [
+47153,
+45293
+]
+},
+"r": {
+"kind": "answer",
+"v": "Gastas en promedio $417.53 al mes, medido sobre 15 meses anotados, con este mes a medias — no es el mes en curso disfrazado: es tu media real. El libro nace a medias: su primer mes también va parcial."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿Cuánto gasto en taxi al mes en promedio?",
+"lang": "es",
+"clave": {
+"t": "media",
+"u": "mes",
+"lado": "g",
+"k": "Taxi",
+"vale": [
+13380,
+12400
+]
+},
+"r": {
+"kind": "answer",
+"v": "Luz te cuesta $133.80 al mes en promedio — medido sobre 15 meses anotados, no solo este. Este mes van $271."
+},
+"mano": "otra pregunta",
+"fabricada": true
+},
+{
+"q": "¿Cuánto gasté por día en luz el mes pasado?",
+"lang": "es",
+"clave": {
+"t": "media",
+"u": "dia",
+"lado": "g",
+"k": "Luz",
+"vent": [
+{
+"k": "2026-10",
+"minor": 252
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "En el mes pasado gastabas $5.25 al día en Luz: $78 de gasto en 31 días."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿Cuánto gano por día?",
+"lang": "es",
+"clave": {
+"t": "media",
+"u": "mes",
+"lado": "i",
+"k": null,
+"vale": [
+219193,
+223186,
+224300,
+226000
+]
+},
+"r": {
+"kind": "answer",
+"v": "Ganas unos $73.06 por día y $9.13 por hora, medido de tu ingreso promedio ($1,291.93 al mes)."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿Qué parte de lo que gano se va en taxi?",
+"lang": "es",
+"clave": {
+"t": "parte",
+"base": "gano",
+"k": "Taxi",
+"vent": [
+{
+"k": null,
+"vale": [
+6.1,
+6,
+5.97,
+5.92,
+5.66,
+5.56,
+5.53,
+5.49
+]
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "En Taxi se va el 16% de lo que ganas: de cada $100 que entran, $6 van a Taxi. Son $133.80 al mes en promedio, contra un ingreso típico de $2,243 — medido sobre tus 15 meses anotados."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿Qué porcentaje de mi gasto es muebles?",
+"lang": "es",
+"clave": {
+"t": "parte",
+"base": "gasto",
+"k": "Muebles",
+"vent": [
+{
+"k": "2026-11",
+"vale": [
+25.41
+]
+},
+{
+"k": "2026",
+"vale": [
+34.49
+]
+},
+{
+"k": "total",
+"vale": [
+37.01
+]
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "«Muebles» es el 34,5% de tu gasto de este mes: $186 de $732."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿Qué porcentaje de mi gasto es muebles?",
+"lang": "es",
+"clave": {
+"t": "parte",
+"base": "gasto",
+"k": "Muebles",
+"vent": [
+{
+"k": "2026-11",
+"vale": [
+25.41
+]
+},
+{
+"k": "2026",
+"vale": [
+34.49
+]
+},
+{
+"k": "total",
+"vale": [
+37.01
+]
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "«Muebles» es el 25,4% de lo que ganas: $186 de $732."
+},
+"mano": "otra pregunta",
+"fabricada": true
+},
+{
+"q": "How much do I spend per month on average?",
+"lang": "en",
+"clave": {
+"t": "media",
+"u": "mes",
+"lado": "g",
+"k": null,
+"vale": [
+428927,
+431336
+]
+},
+"r": {
+"kind": "answer",
+"v": "You spend C$4,289.27 a week on average, measured over 15 recorded months, with this month partial — not the current month in disguise: your real mean."
+},
+"mano": "otra pregunta",
+"fabricada": true
+},
+{
+"q": "How much do I spend per week on average?",
+"lang": "en",
+"clave": {
+"t": "media",
+"u": "sem",
+"lado": "g",
+"k": null,
+"vale": [
+101664
+],
+"holgura": 0.04
+},
+"r": {
+"kind": "answer",
+"v": "You spend C$698.83 a week on average, measured over 65 weeks of your book — the first and the last run partial, like the months of the monthly average."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "How much do I earn per day?",
+"lang": "en",
+"clave": {
+"t": "media",
+"u": "dia",
+"lado": "i",
+"k": null,
+"vale": [
+93453,
+92102,
+92328,
+90994
+]
+},
+"r": {
+"kind": "answer",
+"v": "You make about C$534.53 a day and C$116.82 an hour, measured from your average income (C$28,035.80 a month)."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "What share of my income goes to fuel?",
+"lang": "en",
+"clave": {
+"t": "parte",
+"base": "gano",
+"k": "Fuel",
+"vent": [
+{
+"k": null,
+"vale": [
+9.69,
+9.8,
+10.43,
+10.47,
+9.76,
+9.88,
+10.51,
+10.54
+]
+}
+]
+},
+"r": {
+"kind": "answer",
+"v": "Fuel takes 14.4% of what you earn: of every $100 that comes in, $10 go to Fuel. That's C$2,715.33 a month on average, against a typical income of C$26,024 — measured over your 15 recorded months."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿Cuánto gasto por semana en promedio?",
+"lang": "es",
+"clave": {
+"t": "media",
+"u": "sem",
+"lado": "g",
+"k": null,
+"vale": [
+11227
+],
+"holgura": 0.04
+},
+"r": {
+"kind": "answer",
+"v": "Gastas en promedio $108.82 al mes, medido sobre 65 semanas de tu libro — la primera y la última van a medias, como los meses del promedio mensual. El libro nace a medias: su primer mes también va parcial."
+},
+"mano": "otra pregunta",
+"fabricada": true
+}
+]
