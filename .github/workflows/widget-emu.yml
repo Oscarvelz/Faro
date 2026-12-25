@@ -24,12 +24,7 @@ jobs:
           sudo udevadm trigger --name-match=kvm
       - name: Build debug + test APKs
         working-directory: android
-        run: |
-          gradle assembleDebug assembleDebugAndroidTest --no-daemon --stacktrace
-          echo "== androidTest runtime classpath (kotlin) =="
-          gradle :app:dependencies --configuration debugAndroidTestRuntimeClasspath --no-daemon | grep -i kotlin || true
-          echo "== test apk contents =="
-          unzip -l app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk | head -30
+        run: gradle assembleDebug assembleDebugAndroidTest --no-daemon --stacktrace
       - name: Emulator shots
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -44,11 +39,11 @@ jobs:
             adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
             mkdir -p emu-shots
             adb shell am instrument -w -e class com.oscarvelz.faro.AsesorEmuTest#torreDia com.oscarvelz.faro.test/androidx.test.runner.AndroidJUnitRunner | tee emu-out.txt
-            adb pull /sdcard/Android/data/com.oscarvelz.faro.test/files/shots emu-shots || true
+            adb pull /sdcard/Android/data/com.oscarvelz.faro/files/shots emu-shots || true
             adb shell cmd uimode night yes
             adb shell am force-stop com.oscarvelz.faro
             adb shell am instrument -w -e class com.oscarvelz.faro.AsesorEmuTest#torreNoche com.oscarvelz.faro.test/androidx.test.runner.AndroidJUnitRunner | tee -a emu-out.txt
-            adb pull /sdcard/Android/data/com.oscarvelz.faro.test/files/shots emu-shots || true
+            adb pull /sdcard/Android/data/com.oscarvelz.faro/files/shots emu-shots || true
             adb shell cmd uimode night no
             find emu-shots -type f || true
             adb logcat -d > logcat.txt || true

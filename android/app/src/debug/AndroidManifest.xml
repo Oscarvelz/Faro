@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- La ventana anfitrión del paso del emulador: un lanzador en miniatura
      para que el selector de tamaños de la vista de widget corra como en
-     una pantalla de inicio de verdad, con la vista pegada a una ventana. -->
+     una pantalla de inicio de verdad, con la vista pegada a una ventana.
+     Vive en el juego debug de la app misma: así corre en el proceso de
+     la app, con su cargador de clases entero. Nunca entra en release. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application>
         <activity android:name="com.oscarvelz.faro.HostActivity"
-            android:exported="true"
+            android:exported="false"
             android:theme="@android:style/Theme.Material.NoActionBar"
             android:excludeFromRecents="true" />
     </application>

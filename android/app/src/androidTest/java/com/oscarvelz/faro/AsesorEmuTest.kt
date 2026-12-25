@@ -28,7 +28,6 @@ class AsesorEmuTest {
 
     private val instr get() = InstrumentationRegistry.getInstrumentation()
     private val appCtx: Context get() = InstrumentationRegistry.getInstrumentation().targetContext
-    private val testCtx: Context get() = InstrumentationRegistry.getInstrumentation().context
 
     /** La foto fresca del libro de la maqueta, la misma de la lupa. */
     private fun semilla() {
@@ -57,21 +56,21 @@ class AsesorEmuTest {
 
     /** Lanza la ventana anfitrión y espera el parte que deja al cerrar. */
     private fun ventana(archivo: String, oscuro: Boolean, conDia: Boolean, alto: Int, corta: Int) {
-        val dir = File(testCtx.getExternalFilesDir(null), "shots").apply { mkdirs() }
+        val dir = File(appCtx.getExternalFilesDir(null), "shots").apply { mkdirs() }
         File(dir, "$archivo.txt").delete()
         val intent = Intent()
-            .setComponent(ComponentName(testCtx.packageName, HostActivity::class.java.name))
+            .setComponent(ComponentName(appCtx.packageName, "com.oscarvelz.faro.HostActivity"))
             .putExtra("alto", alto)
             .putExtra("oscuro", oscuro)
             .putExtra("conDia", conDia)
             .putExtra("archivo", archivo)
             .putExtra("corta", corta)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        // La ventana vive en el proceso de pruebas: se lanza como una
-        // actividad propia, sin sincronía de instrumentación (esa solo
-        // cruza al proceso bajo prueba). La ventana se cierra sola y el
-        // parte en disco es la señal.
-        testCtx.startActivity(intent)
+        // La ventana vive en el juego debug de la app: corre en el
+        // proceso de la app, con su cargador de clases entero (en el
+        // apk de pruebas corría sola, sin el Kotlin de la app, y moría).
+        // Se cierra sola y el parte en disco es la señal.
+        appCtx.startActivity(intent)
         val limite = System.currentTimeMillis() + 120_000
         while (System.currentTimeMillis() < limite) {
             val parte = File(dir, "$archivo.txt")
@@ -109,7 +108,7 @@ class AsesorEmuTest {
         try {
             ventana("asesor-torre-night", oscuro = true, conDia = true, alto = 292, corta = 196)
             // La corta deja su propio parte.
-            val dir = File(testCtx.getExternalFilesDir(null), "shots")
+            val dir = File(appCtx.getExternalFilesDir(null), "shots")
             val parte = File(dir, "asesor-corta-night.txt")
             if (!parte.exists() || parte.readText() != "ok") {
                 fail("la corta reporta: ${if (parte.exists()) parte.readText() else "sin parte"}")
