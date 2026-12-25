@@ -1,0 +1,3 @@
+# Pronóstico · `frenos`
+Sellado antes de correr el examen. **Lo guardado ya lo miré:** en las 14,104 filas, casi todo lo que cambia es «cuántas veces» que pasa de este mes a todo el libro; ninguna a peor. En la primera vuelta callaba cuatro de «alcancía», «piggy bank» y «built up»: añadí esas palabras antes de sellar. En las charlas cambian 3 turnos: dos «how will I end the year?» y una fecha de fin de deuda, que mejora.
+1. «Cuántas veces», de 20 por idioma: antes 7; ahora **18**. 2. Fechas que no existen, de 10: antes 0; ahora **9**. 3. Trampas en que habla una pieza mía, de 22: antes 4; ahora **1**. 4. De las 28 que no deben cambiar: 0 en inglés y 0 en español. 5. Falsos en lo que toca: 0.

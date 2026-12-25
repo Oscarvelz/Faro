@@ -1,0 +1,7 @@
+# Sello B · 2026-12-25T23:06:58Z · pieza, junto, corredor y pronóstico, antes de correr
+fe5c80ee32ba18641d36f9eb6e4986a2d035c2a7fe93b1a98bf509156eb265eb  pieza.ts
+e3afb6e0b135bf9c18ac10a46e19f58856866633b9d6d8dce8d16a423267df14  junto.ts
+d188a97e5eaa79b7c039ff18cc91369350833fc537b1529a70cd3f3561fef4fc  corre.ts
+9d1961000018007173d2cf661fc58d57ac408dd096147de95fdab77a4ed28b47  frenos.test.ts
+97addcab68b040da3d5154acaab1de00c70417b29a824b73bd781e70d359d29c  PRONOSTICO.md
+b37b3cc3f03119e6ce6663fc1e880b8de2d0cba0db7e99454e3f87f5a63508ba  ../me-mandan/junto.ts
