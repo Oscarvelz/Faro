@@ -1,0 +1,3 @@
+# Sello A2 · 2026-12-25T07:27:26Z · segundo examen de las manos (veta 3), después de ver la primera corrida y antes de corregirlas
+0ba27a51730299f7f481c1a3a3ef620c5632d1676434ed5d578ae06ead228f5f  ./examen/segunda.ts
+4252598467de2f4d6dd4f196aa807cbaa549dd73d5205e0f1b6a80f0cbf60135  ./examen/segunda.jsonl
