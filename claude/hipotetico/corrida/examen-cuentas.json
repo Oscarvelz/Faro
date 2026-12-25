@@ -1,0 +1,142 @@
+{
+ "las dos": {
+  "dentro": 72,
+  "fuera": 80,
+  "dentro, callado": 10,
+  "fuera, callado": 0,
+  "terreno": {
+   "bien": 6,
+   "mudo": 10,
+   "otra pregunta": 26,
+   "falso": 30
+  },
+  "detras": {
+   "manos": {
+    "dentro": {
+     "bien": 10
+    },
+    "fuera": {},
+    "neto": 10
+   },
+   "grande": {
+    "dentro": {
+     "mudo": 10
+    },
+    "fuera": {},
+    "neto": 0
+   },
+   "fija": {
+    "dentro": {
+     "falso": 10
+    },
+    "fuera": {},
+    "neto": -30
+   }
+  },
+  "delante": {
+   "manos": {
+    "dentro": {
+     "bien": 70,
+     "falso": 2
+    },
+    "fuera": {
+     "deja pasar": 80
+    },
+    "estropea lo que estaba bien": 0
+   }
+  }
+ },
+ "español": {
+  "dentro": 36,
+  "fuera": 40,
+  "dentro, callado": 6,
+  "fuera, callado": 0,
+  "terreno": {
+   "bien": 4,
+   "mudo": 6,
+   "otra pregunta": 12,
+   "falso": 14
+  },
+  "detras": {
+   "manos": {
+    "dentro": {
+     "bien": 6
+    },
+    "fuera": {},
+    "neto": 6
+   },
+   "grande": {
+    "dentro": {
+     "mudo": 6
+    },
+    "fuera": {},
+    "neto": 0
+   },
+   "fija": {
+    "dentro": {
+     "falso": 6
+    },
+    "fuera": {},
+    "neto": -18
+   }
+  },
+  "delante": {
+   "manos": {
+    "dentro": {
+     "bien": 36
+    },
+    "fuera": {
+     "deja pasar": 40
+    },
+    "estropea lo que estaba bien": 0
+   }
+  }
+ },
+ "inglés": {
+  "dentro": 36,
+  "fuera": 40,
+  "dentro, callado": 4,
+  "fuera, callado": 0,
+  "terreno": {
+   "otra pregunta": 14,
+   "falso": 16,
+   "bien": 2,
+   "mudo": 4
+  },
+  "detras": {
+   "manos": {
+    "dentro": {
+     "bien": 4
+    },
+    "fuera": {},
+    "neto": 4
+   },
+   "grande": {
+    "dentro": {
+     "mudo": 4
+    },
+    "fuera": {},
+    "neto": 0
+   },
+   "fija": {
+    "dentro": {
+     "falso": 4
+    },
+    "fuera": {},
+    "neto": -12
+   }
+  },
+  "delante": {
+   "manos": {
+    "dentro": {
+     "bien": 34,
+     "falso": 2
+    },
+    "fuera": {
+     "deja pasar": 40
+    },
+    "estropea lo que estaba bien": 0
+   }
+  }
+ }
+}

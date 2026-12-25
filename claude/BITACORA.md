@@ -3,7 +3,7 @@
 Orden permanente de la casa (2026-12-25): especializar el territorio de la cabeza grande en piezas pequeñas. Se actualiza al cerrar cada pieza. Las piezas quedan **propuestas**: la casa reproduce, adjudica y aterriza. Aparcado = pregunta exacta para la casa, escrita en el LEEME de la veta.
 
 ## Dónde estoy
-Abierta: **hipotético** (`hipotetico/`), sello A puesto.
+Cerrada hipotético. Sigue simulador.
 
 ## Cerrado
 | Veta | Carpeta | Cuenta | Estado |
@@ -21,6 +21,7 @@ Abierta: **hipotético** (`hipotetico/`), sello A puesto.
 | Reparto | `reparto/` | delante: 13 → 74 de 82 (es 40 de 41, en 34 de 41), falsos del motor 6 → 1 y 0 de las manos, 0 de 48 se mete | propuesta; 2 preguntas aparcadas |
 | Agenda | `agenda/` | delante: 24 → 100 de 128 (es 55 de 64, en 45 de 64), 2 falsos que son del motor, 0 de 96 se mete | propuesta; 2 preguntas aparcadas |
 | Identidad y cargo | `cargo/` | delante: 39 → 91 de 96 (es 46 de 48, en 45 de 48), 1 falso que es del motor, 0 de 88 se mete | propuesta, detrás de factibilidad; 1 pregunta aparcada |
+| Hipotético | `hipotetico/` | delante: 6 → 70 de 72 (es 36 de 36, en 34 de 36), falsos del motor 30 → 2, 0 de 80 se mete | propuesta, cumple la ley 1; 3 preguntas aparcadas |
 
 ## La fila
-Remesas y factibilidad ya se minaron. De las 18 faltan 5: ahorros, hipotetico, simulador, seguro, faro-mismo.
+Remesas y factibilidad ya se minaron. De las 18 faltan 4: ahorros, simulador, seguro, faro-mismo.
