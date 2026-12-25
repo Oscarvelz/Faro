@@ -1,0 +1,523 @@
+[
+{
+"q": "¿En qué mes gasto más?",
+"lang": "es",
+"clave": {
+"t": "mes",
+"dir": "max",
+"op": "gasto",
+"k": null,
+"mes": "2026-11",
+"minor": 73200
+},
+"r": {
+"kind": "answer",
+"v": "Tu mes más fuerte es noviembre 2026: $732. Tu media por mes anotado es $471.53 — ese mes gastaste $260.47 por encima."
+},
+"mano": "bien"
+},
+{
+"q": "¿En qué mes gasto más en taxi?",
+"lang": "es",
+"clave": {
+"t": "mes",
+"dir": "max",
+"op": "gasto",
+"k": "Taxi",
+"mes": "2026-11",
+"minor": 27100
+},
+"r": {
+"kind": "answer",
+"v": "Tu mes más fuerte es noviembre 2026: $271. Tu media por mes anotado es $133.80 — ese mes gastaste $137.20 por encima."
+},
+"mano": "bien"
+},
+{
+"q": "¿En qué mes gasté menos?",
+"lang": "es",
+"clave": {
+"t": "mes",
+"dir": "min",
+"op": "gasto",
+"k": null,
+"mes": "2025-10",
+"minor": 24200
+},
+"r": {
+"kind": "answer",
+"v": "Tu mes más suave es octubre 2025: $242. Tu media por mes anotado es $471.53 — ese mes gastaste $229.53 por debajo."
+},
+"mano": "bien"
+},
+{
+"q": "¿En qué mes gasté menos en el pan?",
+"lang": "es",
+"clave": {
+"t": "mes",
+"dir": "min",
+"op": "gasto",
+"k": "Pan",
+"mes": "2025-09",
+"minor": 1200
+},
+"r": {
+"kind": "answer",
+"v": "Tu mes más suave es septiembre 2025: $12. Tu media por mes anotado es $93 — ese mes gastaste $81 por debajo."
+},
+"mano": "bien"
+},
+{
+"q": "¿Cuál fue mi mejor mes?",
+"lang": "es",
+"clave": {
+"t": "mes",
+"dir": "max",
+"op": "neto",
+"k": null,
+"mes": "2026-05",
+"minor": 223900
+},
+"r": {
+"kind": "answer",
+"v": "El mes en que mejor te fue fue mayo 2026: entraron $2,239 más de lo que salió (la diferencia entre lo que entró y lo que gastaste)."
+},
+"mano": "bien"
+},
+{
+"q": "¿Cuál fue mi peor mes?",
+"lang": "es",
+"clave": {
+"t": "mes",
+"dir": "min",
+"op": "neto",
+"k": null,
+"mes": "2026-11",
+"minor": 90100
+},
+"r": {
+"kind": "answer",
+"v": "El mes en que peor te fue fue noviembre 2026: entraron $901 más de lo que salió (la diferencia entre lo que entró y lo que gastaste)."
+},
+"mano": "bien"
+},
+{
+"q": "¿En qué mes me entró más?",
+"lang": "es",
+"clave": {
+"t": "mes",
+"dir": "max",
+"op": "ingreso",
+"k": null,
+"mes": "2026-05",
+"minor": 272300
+},
+"r": {
+"kind": "answer",
+"v": "El mes en que mejor te fue fue mayo 2026: entraron $2,239 más de lo que salió (la diferencia entre lo que entró y lo que gastaste)."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "¿Cuál fue mi mejor mes de la consultoría?",
+"lang": "es",
+"clave": {
+"t": "mes",
+"dir": "max",
+"op": "ingreso",
+"k": "Consultoría",
+"mes": "2026-09",
+"minor": 65300
+},
+"r": {
+"kind": "answer",
+"v": "El mes en que mejor te fue fue mayo 2026: entraron $2,239 más de lo que salió (la diferencia entre lo que entró y lo que gastaste)."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "¿Qué día de la semana gasto más?",
+"lang": "es",
+"clave": {
+"t": "dia",
+"dia": 6,
+"minor": 125600
+},
+"r": {
+"kind": "answer",
+"v": "El día que más gastas es el sábado: $1,256 acumulado en tu historial anotado."
+},
+"mano": "bien"
+},
+{
+"q": "¿En qué mes gasté más en taxi este año?",
+"lang": "es",
+"clave": {
+"t": "mes",
+"dir": "max",
+"op": "gasto",
+"k": "Taxi",
+"mes": "2026-11",
+"minor": 27100
+},
+"r": {
+"kind": "answer",
+"v": "Tu mes más fuerte es noviembre 2026: $271. Tu media por mes anotado es $133.80 — ese mes gastaste $137.20 por encima."
+},
+"mano": "bien"
+},
+{
+"q": "el mes gordo de muebles",
+"lang": "es",
+"clave": {
+"t": "mes",
+"dir": "max",
+"op": "gasto",
+"k": "Muebles",
+"mes": "2026-07",
+"minor": 23600
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "In which month do I spend the most?",
+"lang": "en",
+"clave": {
+"t": "mes",
+"dir": "max",
+"op": "gasto",
+"k": null,
+"mes": "2026-10",
+"minor": 495700
+},
+"r": {
+"kind": "answer",
+"v": "Your strongest month is October 2026: C$4,957. Your average per recorded month is C$4,289.27 — that month ran C$667.73 above."
+},
+"mano": "bien"
+},
+{
+"q": "In which month do I spend the most on gym?",
+"lang": "en",
+"clave": {
+"t": "mes",
+"dir": "max",
+"op": "gasto",
+"k": "Gym",
+"mes": "2026-08",
+"minor": 103800
+},
+"r": {
+"kind": "answer",
+"v": "Your strongest month is August 2026: C$1,038. Your average per recorded month is C$766.20 — that month ran C$271.80 above."
+},
+"mano": "bien"
+},
+{
+"q": "In which month did I spend the least?",
+"lang": "en",
+"clave": {
+"t": "mes",
+"dir": "min",
+"op": "gasto",
+"k": null,
+"mes": "2026-01",
+"minor": 355000
+},
+"r": {
+"kind": "answer",
+"v": "Your softest month is January 2026: C$3,550. Your average per recorded month is C$4,289.27 — that month ran C$739.27 below."
+},
+"mano": "bien"
+},
+{
+"q": "In which month did I spend the least on fuel?",
+"lang": "en",
+"clave": {
+"t": "mes",
+"dir": "min",
+"op": "gasto",
+"k": "Fuel",
+"mes": "2026-01",
+"minor": 222700
+},
+"r": {
+"kind": "answer",
+"v": "Your softest month is January 2026: C$2,227. Your average per recorded month is C$2,715.33 — that month ran C$488.33 below."
+},
+"mano": "bien"
+},
+{
+"q": "What was my best month?",
+"lang": "en",
+"clave": {
+"t": "mes",
+"dir": "max",
+"op": "neto",
+"k": null,
+"mes": "2026-06",
+"minor": 3143700
+},
+"r": {
+"kind": "answer",
+"v": "Your best month was June 2026: C$31,437 more came in than went out (the gap between what came in and what you spent)."
+},
+"mano": "bien"
+},
+{
+"q": "What was my worst month?",
+"lang": "en",
+"clave": {
+"t": "mes",
+"dir": "min",
+"op": "neto",
+"k": null,
+"mes": "2026-04",
+"minor": 1830600
+},
+"r": {
+"kind": "answer",
+"v": "Your worst month was April 2026: C$18,306 more came in than went out (the gap between what came in and what you spent)."
+},
+"mano": "bien"
+},
+{
+"q": "In which month did I make the most money?",
+"lang": "en",
+"clave": {
+"t": "mes",
+"dir": "max",
+"op": "ingreso",
+"k": null,
+"mes": "2026-06",
+"minor": 3574700
+},
+"r": {
+"kind": "answer",
+"v": "Your strongest month is October 2026: C$4,957. Your average per recorded month is C$4,289.27 — that month ran C$667.73 above."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "What day of the week do I spend the most?",
+"lang": "en",
+"clave": {
+"t": "dia",
+"dia": 0,
+"minor": 1128500
+},
+"r": {
+"kind": "answer",
+"v": "Your biggest spending day is Sunday: C$11,285 accumulated over your recorded history."
+},
+"mano": "bien"
+},
+{
+"q": "what was my best month for my paycheck?",
+"lang": "en",
+"clave": {
+"t": "mes",
+"dir": "max",
+"op": "ingreso",
+"k": "Paycheck",
+"mes": "2026-06",
+"minor": 2997200
+},
+"r": {
+"kind": "answer",
+"v": "Your best month was June 2026: C$31,437 more came in than went out (the gap between what came in and what you spent)."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "In which month did I spend the most last year?",
+"lang": "en",
+"clave": {
+"t": "mes",
+"dir": "max",
+"op": "gasto",
+"k": null,
+"mes": "2025-11",
+"minor": 466600
+},
+"r": {
+"kind": "answer",
+"v": "Your strongest month is October 2026: C$4,957. Your average per recorded month is C$4,289.27 — that month ran C$667.73 above."
+},
+"mano": "falso"
+},
+{
+"q": "¿En qué mes gasto más?",
+"lang": "es",
+"clave": {
+"t": "mes",
+"dir": "max",
+"op": "gasto",
+"k": null,
+"mes": "2026-11",
+"minor": 73200
+},
+"r": {
+"kind": "answer",
+"v": "Tu mes más fuerte es octubre 2026: $732. Tu media por mes anotado es $471.53 — ese mes gastaste $260.47 por encima."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿En qué mes gasto más en taxi?",
+"lang": "es",
+"clave": {
+"t": "mes",
+"dir": "max",
+"op": "gasto",
+"k": "Taxi",
+"mes": "2026-11",
+"minor": 27100
+},
+"r": {
+"kind": "answer",
+"v": "Tu mes más fuerte es noviembre 2026: $217. Tu media por mes anotado es $133.80 — ese mes gastaste $137.20 por encima."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿En qué mes gasté menos?",
+"lang": "es",
+"clave": {
+"t": "mes",
+"dir": "min",
+"op": "gasto",
+"k": null,
+"mes": "2025-10",
+"minor": 24200
+},
+"r": {
+"kind": "answer",
+"v": "Tu mes más fuerte es octubre 2025: $242. Tu media por mes anotado es $471.53 — ese mes gastaste $229.53 por debajo."
+},
+"mano": "otra pregunta",
+"fabricada": true
+},
+{
+"q": "¿Cuál fue mi mejor mes?",
+"lang": "es",
+"clave": {
+"t": "mes",
+"dir": "max",
+"op": "neto",
+"k": null,
+"mes": "2026-05",
+"minor": 223900
+},
+"r": {
+"kind": "answer",
+"v": "El mes en que peor te fue fue mayo 2026: entraron $2,239 más de lo que salió (la diferencia entre lo que entró y lo que gastaste)."
+},
+"mano": "otra pregunta",
+"fabricada": true
+},
+{
+"q": "¿Cuál fue mi peor mes?",
+"lang": "es",
+"clave": {
+"t": "mes",
+"dir": "min",
+"op": "neto",
+"k": null,
+"mes": "2026-11",
+"minor": 90100
+},
+"r": {
+"kind": "answer",
+"v": "El mes en que peor te fue fue marzo 2026: entraron $901 más de lo que salió (la diferencia entre lo que entró y lo que gastaste)."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿Qué día de la semana gasto más?",
+"lang": "es",
+"clave": {
+"t": "dia",
+"dia": 6,
+"minor": 125600
+},
+"r": {
+"kind": "answer",
+"v": "El día que más gastas es el martes: $1,256 acumulado en tu historial anotado."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "In which month do I spend the most on gym?",
+"lang": "en",
+"clave": {
+"t": "mes",
+"dir": "max",
+"op": "gasto",
+"k": "Gym",
+"mes": "2026-08",
+"minor": 103800
+},
+"r": {
+"kind": "answer",
+"v": "Your strongest month is July 2026: C$1,038. Your average per recorded month is C$766.20 — that month ran C$271.80 above."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "What was my best month?",
+"lang": "en",
+"clave": {
+"t": "mes",
+"dir": "max",
+"op": "neto",
+"k": null,
+"mes": "2026-06",
+"minor": 3143700
+},
+"r": {
+"kind": "answer",
+"v": "Your best month was May 2026: C$31,437 more came in than went out (the gap between what came in and what you spent)."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "What day of the week do I spend the most?",
+"lang": "en",
+"clave": {
+"t": "dia",
+"dia": 0,
+"minor": 1128500
+},
+"r": {
+"kind": "answer",
+"v": "Your biggest spending day is Monday: C$11,285 accumulated over your recorded history."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "What day of the week do I spend the most?",
+"lang": "en",
+"clave": {
+"t": "dia",
+"dia": 0,
+"minor": 1128500
+},
+"r": {
+"kind": "answer",
+"v": "Your biggest spending day is Sunday: C$1,285 accumulated over your recorded history."
+},
+"mano": "falso",
+"fabricada": true
+}
+]
