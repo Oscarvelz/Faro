@@ -31,7 +31,7 @@ MES_ES = MESES.split("|")[:7] + ["agosto", "septiembre", "octubre", "noviembre",
 MES_EN = MESES.split("|")[13:]
 PERIODO = re.compile(r"(\bhoy\b|today|\bayer\b|yesterday|semana|\bweek|este mes|del mes|this month|last month|mes pasado|mes anterior|[uú]ltimos|past \w+ months|last \w+ months|este a[nñ]o|this year|\b2026\b|\b(?:" + MESES + r")\b)", I)
 ENTOTAL = re.compile(r"(en total|desde (?:siempre|que empez)|todo tu libro|en todo|all[- ]time|in total|overall|since you started|hist[oó]ric)", I)
-PRELUDIO = re.compile(r"^(?:mira|oye|ya|que|hey|fyi|ojo|note|log|porfa|anota|anotame|apunta|registra|pon|di|dime|bueno|ok|please|record|add|hola|avisame|cuentame|tell me)\b", I)
+PRELUDIO = re.compile(r"^(?:te cuento|fijate|that|just|heads up|una pregunta|a ver|mira|oye|ya|que|hey|fyi|ojo|note|log|porfa|anota|anotame|apunta|registra|pon|di|dime|bueno|ok|please|record|add|hola|avisame|cuentame|tell me)\b", I)
 PEND = re.compile(r"(¿lo asiento|shall i record|¿lo hago|should i record|¿la asiento|¿los asiento|record it\?)", I)
 HECHO = re.compile(r"(asentad|anotad[oa]|registrad[oa]|listo, |recorded|logged|\bdone\b|saved)", I)
 
@@ -61,7 +61,8 @@ def borradores(ds, ops):
             if e.get("loan") and not d.get("loanId"): av.append("SINLOAN")
             if e["op"] == "ingreso" and d.get("lentId"): av.append("LENT")
             con = pl(d.get("con"))
-            if e["op"] == "gasto" and PRELUDIO.search(con): av.append("PRELUDIO")
+            if PRELUDIO.search(con): av.append("PRELUDIO")  # R11
+            elif e["op"] == "gasto" and con in ("c", "us"): av.append("CONCEPTO:" + con)  # R12
             elif e.get("con") and not re.search(pl(e["con"]), con): av.append("CONCEPTO:" + con[:30])
             hit += 1; resto.remove(d); break
     return hit, resto, av
@@ -141,7 +142,7 @@ def j_preg(r, k):
         return "falso", "pregunta tomada como " + via.split("-")[0]
     if via == "acuse" or r["kind"] == "unknown": return "mudo", via
     if r["kind"] == "need-amount": return ("bien", "pregunta") if t == "ambiguo" else ("pregunta de vuelta", "need-amount")
-    ver = r.get("v") or r.get("q2") or ""
+    ver = re.sub(r"^(?:hello|hi|hey|hola|buen[oa]s(?: \w+)?)[.!,]\s*", "", r.get("v") or r.get("q2") or "", flags=I)  # R14
     texto = (ver + " ‖ " + (r.get("note") or "")).strip(" ‖")
     vs, tol = montos(texto), max(2, k.get("tol") or 0)
     nz = [v for v in vs if v[0]]
@@ -158,7 +159,7 @@ def j_preg(r, k):
     if t == "nombre":
         if any(sinart(n) in pl(texto) for n in k["nombres"]): return ("hueco", H + ": lectura abierta") if H else ("bien", "nombra")
         if ask: return "pregunta de vuelta", "pregunta"
-        if H and re.search(AV["SINCAT"], texto, I): return "hueco", H + ": sirve lo sin categoría"
+        if H and re.search(AV["SINCAT"] + r"|cosas varias|partida fue\s+con|sundries|odds and ends", texto, I): return "hueco", H + ": sirve lo sin categoría"
         if k.get("quien") and vs and not NEG.search(texto): return "otra pregunta", "da la suma y no dice a quién"  # R6
         return ("falso", "otro nombre o ninguno") if tema else ("otra pregunta", "sin la marca del tema")
     if t == "saldo":
@@ -180,6 +181,7 @@ def j_preg(r, k):
         if NEG.search(texto): return "a medias", "ausencia sin la fecha de inicio (fallo 22)"
         return "otra pregunta", "no contesta"
     if t in ("ausencia", "cero"):
+        if H == "H7" and tema and not ask and (nz or NEG.search(texto) or vs) and not re.search(r"gastaste|you spent", ver, I): return "hueco", "H7: lectura abierta"  # R15
         if NOSE.search(ver) and not nz: return "sin cifra", "no reconoce de quién se habla"  # R10
         if not nz:
             if ask: return "pregunta de vuelta", "pregunta"

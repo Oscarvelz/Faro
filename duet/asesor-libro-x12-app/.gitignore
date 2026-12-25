@@ -1,1 +1,3 @@
 corridas/*.jsonl
+juicio*.jsonl
+__pycache__/

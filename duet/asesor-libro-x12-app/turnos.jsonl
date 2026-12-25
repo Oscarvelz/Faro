@@ -25364,7 +25364,7 @@
 {"id":"P07-1604","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"sus.mes","tipo":"pregunta","clave":"sus.mes","q":"cuánto pago de suscripciones en diciembre?"}
 {"id":"P07-1605","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"remesaOut.mesp","tipo":"pregunta","clave":"remesaOut.mesp","q":"Cuanto mande de remesa el mes pasado?"}
 {"id":"P07-1606","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"alcanza.si","tipo":"pregunta","clave":"alcanza.si","q":"Me alcanza para 1300?"}
-{"id":"P07-1607","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"ganancia.mesp","tipo":"pregunta","clave":"ganancia.mesp","q":"cuanto le gane a la pulperial mes pasado"}
+{"id":"P07-1607","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"ganancia.mesp","tipo":"pregunta","clave":"ganancia.mesp","q":"cuanto le gane a la pulperia el mes pasado"}
 {"id":"P07-1608","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"ventas.ult3","tipo":"pregunta","clave":"ventas.ult3","q":"ventas en los últimos 3 meses"}
 {"id":"P07-1609","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"o.roommate","tipo":"orden","clave":"o.roommate","q":"Mi roommate me pago su mitad de la renta, 900"}
 {"id":"P07-1610","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"o.venta","tipo":"orden","clave":"o.venta","q":"Saque C$1340 de la venta"}
@@ -25432,7 +25432,7 @@
 {"id":"P07-1672","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"sus.mes","tipo":"pregunta","clave":"sus.mes","q":"¿cuánto pago en suscripciones este mes?"}
 {"id":"P07-1673","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"remesaOut.mesp","tipo":"pregunta","clave":"remesaOut.mesp","q":"Cuánto envié de remesa en noviembre"}
 {"id":"P07-1674","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"alcanza.si","tipo":"pregunta","clave":"alcanza.si","q":"Me da para C$1300?"}
-{"id":"P07-1675","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"ganancia.mesp","tipo":"pregunta","clave":"ganancia.mesp","q":"Cuánto gané con la pulperíal mes pasado"}
+{"id":"P07-1675","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"ganancia.mesp","tipo":"pregunta","clave":"ganancia.mesp","q":"Cuánto gané con la pulpería el mes pasado"}
 {"id":"P07-1676","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"ventas.ult3","tipo":"pregunta","clave":"ventas.ult3","q":"ventas en los ultimos tres meses"}
 {"id":"P07-1677","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"o.roommate","tipo":"orden","clave":"o.roommate","q":"Mi compañero de cuarto me pago su mitad de la renta, C$900"}
 {"id":"P07-1678","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"o.venta","tipo":"orden","clave":"o.venta","q":"hoy vendí c$1340 en el puesto"}
@@ -25466,7 +25466,7 @@
 {"id":"P07-1706","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"sus.mes","tipo":"pregunta","clave":"sus.mes","q":"Suscripciones este mes"}
 {"id":"P07-1707","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"remesaOut.mesp","tipo":"pregunta","clave":"remesaOut.mesp","q":"Remesas enviadas en noviembre"}
 {"id":"P07-1708","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"alcanza.si","tipo":"pregunta","clave":"alcanza.si","q":"¿me alcanza para 1300 córdobas?"}
-{"id":"P07-1709","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"ganancia.mesp","tipo":"pregunta","clave":"ganancia.mesp","q":"Cuanto le gane a la pulperial mes pasado?"}
+{"id":"P07-1709","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"ganancia.mesp","tipo":"pregunta","clave":"ganancia.mesp","q":"Cuanto le gane a la pulperia el mes pasado?"}
 {"id":"P07-1710","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"ventas.ult3","tipo":"pregunta","clave":"ventas.ult3","q":"¿cuánto vendí en los últimos tres meses?"}
 {"id":"P07-1711","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"o.roommate","tipo":"orden","clave":"o.roommate","q":"Mi roommate me paso su mitad de la renta, 900 cordobas"}
 {"id":"P07-1712","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"o.venta","tipo":"orden","clave":"o.venta","q":"Saqué 1340 córdobas de la venta"}
@@ -25500,7 +25500,7 @@
 {"id":"P07-1740","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"sus.mes","tipo":"pregunta","clave":"sus.mes","q":"¿Cuánto pago en suscripciones este mes?"}
 {"id":"P07-1741","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"remesaOut.mesp","tipo":"pregunta","clave":"remesaOut.mesp","q":"remesas enviadas el mes pasado"}
 {"id":"P07-1742","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"alcanza.si","tipo":"pregunta","clave":"alcanza.si","q":"me da para 1300 cordobas"}
-{"id":"P07-1743","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"ganancia.mesp","tipo":"pregunta","clave":"ganancia.mesp","q":"¿Cuánto le saqué de ganancia a la pulperíal mes pasado?"}
+{"id":"P07-1743","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"ganancia.mesp","tipo":"pregunta","clave":"ganancia.mesp","q":"¿Cuánto le saqué de ganancia a la pulpería el mes pasado?"}
 {"id":"P07-1744","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"ventas.ult3","tipo":"pregunta","clave":"ventas.ult3","q":"ventas en los ultimos 3 meses"}
 {"id":"P07-1745","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"o.roommate","tipo":"orden","clave":"o.roommate","q":"Mi compañero de cuarto me pasó su mitad de la renta, 900 córdobas"}
 {"id":"P07-1746","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"o.venta","tipo":"orden","clave":"o.venta","q":"hoy vendí 1340 de comida"}
@@ -25636,7 +25636,7 @@
 {"id":"P07-1876","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"sus.mes","tipo":"pregunta","clave":"sus.mes","q":"¿cuánto gasto de suscripciones en diciembre?"}
 {"id":"P07-1877","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"remesaOut.mesp","tipo":"pregunta","clave":"remesaOut.mesp","q":"Remesas en noviembre"}
 {"id":"P07-1878","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"alcanza.si","tipo":"pregunta","clave":"alcanza.si","q":"¿me da para c$1300?"}
-{"id":"P07-1879","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"ganancia.mesp","tipo":"pregunta","clave":"ganancia.mesp","q":"Cuánto le gané a la pulperíal mes pasado"}
+{"id":"P07-1879","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"ganancia.mesp","tipo":"pregunta","clave":"ganancia.mesp","q":"Cuánto le gané a la pulpería el mes pasado"}
 {"id":"P07-1880","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"ventas.ult3","tipo":"pregunta","clave":"ventas.ult3","q":"cuánto he vendido en los últimos 3 meses?"}
 {"id":"P07-1881","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"o.roommate","tipo":"orden","clave":"o.roommate","q":"me devolvieron c$900 de la renta compartida"}
 {"id":"P07-1882","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"o.venta","tipo":"orden","clave":"o.venta","q":"vendi C$1340 de comida"}
@@ -25670,7 +25670,7 @@
 {"id":"P07-1910","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"sus.mes","tipo":"pregunta","clave":"sus.mes","q":"cuanto pago en suscripciones en lo que va del mes"}
 {"id":"P07-1911","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"remesaOut.mesp","tipo":"pregunta","clave":"remesaOut.mesp","q":"cuánto mandé de remesa en noviembre?"}
 {"id":"P07-1912","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"alcanza.si","tipo":"pregunta","clave":"alcanza.si","q":"Me alcanza para 1300 córdobas"}
-{"id":"P07-1913","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"ganancia.mesp","tipo":"pregunta","clave":"ganancia.mesp","q":"¿Cuánto le gané a la pulperíal mes pasado?"}
+{"id":"P07-1913","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"ganancia.mesp","tipo":"pregunta","clave":"ganancia.mesp","q":"¿Cuánto le gané a la pulpería el mes pasado?"}
 {"id":"P07-1914","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"ventas.ult3","tipo":"pregunta","clave":"ventas.ult3","q":"cuánto llevo vendido en los últimos tres meses"}
 {"id":"P07-1915","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"o.roommate","tipo":"orden","clave":"o.roommate","q":"Mi roommate me paso su mitad de la renta, 900"}
 {"id":"P07-1916","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"o.venta","tipo":"orden","clave":"o.venta","q":"Vendi C$1340"}
@@ -25772,7 +25772,7 @@
 {"id":"P07-2012","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"sus.mes","tipo":"pregunta","clave":"sus.mes","q":"cuánto gasto en suscripciones en diciembre?"}
 {"id":"P07-2013","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"remesaOut.mesp","tipo":"pregunta","clave":"remesaOut.mesp","q":"cuánto he mandado de remesa el mes pasado"}
 {"id":"P07-2014","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"alcanza.si","tipo":"pregunta","clave":"alcanza.si","q":"Me alcanza para C$1300"}
-{"id":"P07-2015","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"ganancia.mesp","tipo":"pregunta","clave":"ganancia.mesp","q":"cuanto gane con la pulperial mes pasado"}
+{"id":"P07-2015","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"ganancia.mesp","tipo":"pregunta","clave":"ganancia.mesp","q":"cuanto gane con la pulperia el mes pasado"}
 {"id":"P07-2016","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"ventas.ult3","tipo":"pregunta","clave":"ventas.ult3","q":"cuánto llevo vendido en los últimos tres meses?"}
 {"id":"P07-2017","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"o.roommate","tipo":"orden","clave":"o.roommate","q":"Me devolvieron 900 cordobas de la renta compartida"}
 {"id":"P07-2018","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"o.venta","tipo":"orden","clave":"o.venta","q":"Hoy vendí 1340 en el puesto"}
@@ -25840,7 +25840,7 @@
 {"id":"P07-2080","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"sus.mes","tipo":"pregunta","clave":"sus.mes","q":"cuánto pago en suscripciones en lo que va del mes?"}
 {"id":"P07-2081","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"remesaOut.mesp","tipo":"pregunta","clave":"remesaOut.mesp","q":"¿Cuánto he mandado de remesa en noviembre?"}
 {"id":"P07-2082","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"alcanza.si","tipo":"pregunta","clave":"alcanza.si","q":"me alcanza para 1300?"}
-{"id":"P07-2083","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"ganancia.mesp","tipo":"pregunta","clave":"ganancia.mesp","q":"cuánto le gané a la pulperíal mes pasado"}
+{"id":"P07-2083","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"ganancia.mesp","tipo":"pregunta","clave":"ganancia.mesp","q":"cuánto le gané a la pulpería el mes pasado"}
 {"id":"P07-2084","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"ventas.ult3","tipo":"pregunta","clave":"ventas.ult3","q":"cuánto he vendido en los últimos tres meses"}
 {"id":"P07-2085","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"o.roommate","tipo":"orden","clave":"o.roommate","q":"Mi roommate me dio su mitad de la renta, 900"}
 {"id":"P07-2086","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"o.venta","tipo":"orden","clave":"o.venta","q":"Vendí 1340 córdobas en el puesto"}
@@ -25873,7 +25873,7 @@
 {"id":"P07-2113","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"sus.mes","tipo":"pregunta","clave":"sus.mes","q":"¿cuánto gasto de suscripciones este mes?"}
 {"id":"P07-2114","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"remesaOut.mesp","tipo":"pregunta","clave":"remesaOut.mesp","q":"Cuanto envie de remesa el mes pasado?"}
 {"id":"P07-2115","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"alcanza.si","tipo":"pregunta","clave":"alcanza.si","q":"¿Me alcanza para C$1300?"}
-{"id":"P07-2116","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"ganancia.mesp","tipo":"pregunta","clave":"ganancia.mesp","q":"cuánto gané con la pulperíal mes pasado?"}
+{"id":"P07-2116","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"ganancia.mesp","tipo":"pregunta","clave":"ganancia.mesp","q":"cuánto gané con la pulpería el mes pasado?"}
 {"id":"P07-2117","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"ventas.ult3","tipo":"pregunta","clave":"ventas.ult3","q":"Cuánto he vendido en los últimos 3 meses"}
 {"id":"P07-2118","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"o.roommate","tipo":"orden","clave":"o.roommate","q":"mi compañero de cuarto me paso su mitad de la renta, C$900"}
 {"id":"P07-2119","perfil":"P07","anillo":3,"bloque":"propia","nucleo":"o.venta","tipo":"orden","clave":"o.venta","q":"vendí 1340 de comida"}
@@ -27228,7 +27228,7 @@
 {"id":"P07-3468","perfil":"P07","anillo":4,"bloque":"preludio de pregunta","nucleo":"gasto.oct","tipo":"pregunta","clave":"gasto.oct","q":"avisame cuanto gaste en octubre"}
 {"id":"P07-3469","perfil":"P07","anillo":4,"bloque":"preludio de pregunta","nucleo":"prom.gasto.ult3","tipo":"pregunta","clave":"prom.gasto.ult3","q":"una pregunta, ¿cuál es mi gasto promedio al mes en los últimos 3 meses?"}
 {"id":"P07-3470","perfil":"P07","anillo":4,"bloque":"preludio de pregunta","nucleo":"conv.un.60","tipo":"pregunta","clave":"conv.un.60","q":"oye, 60 dolares a cordobas"}
-{"id":"P07-3471","perfil":"P07","anillo":4,"bloque":"preludio de pregunta","nucleo":"ganancia.mesp","tipo":"pregunta","clave":"ganancia.mesp","q":"una pregunta, cuanto gane con la pulperial mes pasado"}
+{"id":"P07-3471","perfil":"P07","anillo":4,"bloque":"preludio de pregunta","nucleo":"ganancia.mesp","tipo":"pregunta","clave":"ganancia.mesp","q":"una pregunta, cuanto gane con la pulperia el mes pasado"}
 {"id":"P07-3472","perfil":"P07","anillo":4,"bloque":"preludio de pregunta","nucleo":"debo","tipo":"pregunta","clave":"debo","q":"quiero saber cuanto debo"}
 {"id":"P07-3473","perfil":"P07","anillo":4,"bloque":"preludio de pregunta","nucleo":"ahorrado","tipo":"pregunta","clave":"ahorrado","q":"hey, ¿cuánto llevo ahorrado?"}
 {"id":"P07-3474","perfil":"P07","anillo":4,"bloque":"preludio de pregunta","nucleo":"ultimo.ingreso","tipo":"pregunta","clave":"ultimo.ingreso","q":"una pregunta, que fue lo ultimo que me entro"}
@@ -27414,7 +27414,7 @@
 {"id":"P07-3654","perfil":"P07","anillo":4,"bloque":"preludio de pregunta","nucleo":"gasto.oct","tipo":"pregunta","clave":"gasto.oct","q":"porfa, cuanto gaste en octubre"}
 {"id":"P07-3655","perfil":"P07","anillo":4,"bloque":"preludio de pregunta","nucleo":"prom.gasto.ult3","tipo":"pregunta","clave":"prom.gasto.ult3","q":"cuentame cual es mi promedio mensual de gastos en los ultimos tres meses"}
 {"id":"P07-3656","perfil":"P07","anillo":4,"bloque":"preludio de pregunta","nucleo":"conv.un.60","tipo":"pregunta","clave":"conv.un.60","q":"hey, 60 dolares en cordobas"}
-{"id":"P07-3657","perfil":"P07","anillo":4,"bloque":"preludio de pregunta","nucleo":"ganancia.mesp","tipo":"pregunta","clave":"ganancia.mesp","q":"a ver, ganancia neta de la pulperíal mes pasado"}
+{"id":"P07-3657","perfil":"P07","anillo":4,"bloque":"preludio de pregunta","nucleo":"ganancia.mesp","tipo":"pregunta","clave":"ganancia.mesp","q":"a ver, ganancia neta de la pulpería el mes pasado"}
 {"id":"P07-3658","perfil":"P07","anillo":4,"bloque":"preludio de pregunta","nucleo":"debo","tipo":"pregunta","clave":"debo","q":"oye, cuanto debo"}
 {"id":"P07-3659","perfil":"P07","anillo":4,"bloque":"preludio de pregunta","nucleo":"ahorrado","tipo":"pregunta","clave":"ahorrado","q":"avisame cuanto tengo ahorrado"}
 {"id":"P07-3660","perfil":"P07","anillo":4,"bloque":"preludio de pregunta","nucleo":"ultimo.ingreso","tipo":"pregunta","clave":"ultimo.ingreso","q":"cuéntame qué fue lo último que me entró"}
@@ -27507,7 +27507,7 @@
 {"id":"P07-3747","perfil":"P07","anillo":4,"bloque":"preludio de pregunta","nucleo":"gasto.oct","tipo":"pregunta","clave":"gasto.oct","q":"decime cuánto se me fue en octubre"}
 {"id":"P07-3748","perfil":"P07","anillo":4,"bloque":"preludio de pregunta","nucleo":"prom.gasto.ult3","tipo":"pregunta","clave":"prom.gasto.ult3","q":"avísame cuánto gasto al mes en promedio en los últimos 3 meses"}
 {"id":"P07-3749","perfil":"P07","anillo":4,"bloque":"preludio de pregunta","nucleo":"conv.un.60","tipo":"pregunta","clave":"conv.un.60","q":"una pregunta, 60 dólares a córdobas"}
-{"id":"P07-3750","perfil":"P07","anillo":4,"bloque":"preludio de pregunta","nucleo":"ganancia.mesp","tipo":"pregunta","clave":"ganancia.mesp","q":"avísame cuánto le gané a la pulperíal mes pasado"}
+{"id":"P07-3750","perfil":"P07","anillo":4,"bloque":"preludio de pregunta","nucleo":"ganancia.mesp","tipo":"pregunta","clave":"ganancia.mesp","q":"avísame cuánto le gané a la pulpería el mes pasado"}
 {"id":"P07-3751","perfil":"P07","anillo":4,"bloque":"preludio de pregunta","nucleo":"debo","tipo":"pregunta","clave":"debo","q":"contame cuanto debo en total"}
 {"id":"P07-3752","perfil":"P07","anillo":4,"bloque":"preludio de pregunta","nucleo":"ahorrado","tipo":"pregunta","clave":"ahorrado","q":"quiero saber de cuanto son mis ahorros"}
 {"id":"P07-3753","perfil":"P07","anillo":4,"bloque":"preludio de pregunta","nucleo":"ultimo.ingreso","tipo":"pregunta","clave":"ultimo.ingreso","q":"dime cuánto fue lo último que me entró"}
@@ -41308,7 +41308,7 @@
 {"id":"P11-1708","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"pagado.tienda.nada","tipo":"pregunta","clave":"pagado.tienda.nada","q":"¿cuánto le pagué a la tienda?"}
 {"id":"P11-1709","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"saque.ventas.mes","tipo":"pregunta","clave":"saque.ventas.mes","q":"cuánto saqué de las ventas en diciembre"}
 {"id":"P11-1710","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"pagado.tienda.anio","tipo":"pregunta","clave":"pagado.tienda.anio","q":"¿Cuánto le pagué a la tienda en lo que va del año?"}
-{"id":"P11-1711","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"ganancia.mesp","tipo":"pregunta","clave":"ganancia.mesp","q":"Cuanto le saque de ganancia a la reposterial mes pasado?"}
+{"id":"P11-1711","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"ganancia.mesp","tipo":"pregunta","clave":"ganancia.mesp","q":"Cuanto le saque de ganancia a la reposteria el mes pasado?"}
 {"id":"P11-1712","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"fuente.remesaIn.mesp","tipo":"pregunta","clave":"fuente.remesaIn.mesp","q":"Cuanto saque de la remesa en noviembre?"}
 {"id":"P11-1713","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"ventas.mesp","tipo":"pregunta","clave":"ventas.mesp","q":"cuánto he vendido el mes pasado?"}
 {"id":"P11-1714","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"saque.ventas.mesp","tipo":"pregunta","clave":"saque.ventas.mesp","q":"cuánto saqué de las ventas el mes pasado"}
@@ -41347,7 +41347,7 @@
 {"id":"P11-1747","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"pagado.tienda.nada","tipo":"pregunta","clave":"pagado.tienda.nada","q":"cuánto le pagué a la tienda?"}
 {"id":"P11-1748","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"saque.ventas.mes","tipo":"pregunta","clave":"saque.ventas.mes","q":"¿Cuánto he sacado de las ventas en lo que va del mes?"}
 {"id":"P11-1749","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"pagado.tienda.anio","tipo":"pregunta","clave":"pagado.tienda.anio","q":"cuánto le he pagado a la tienda en 2026?"}
-{"id":"P11-1750","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"ganancia.mesp","tipo":"pregunta","clave":"ganancia.mesp","q":"Cuánto le saqué de ganancia a la reposteríal mes pasado"}
+{"id":"P11-1750","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"ganancia.mesp","tipo":"pregunta","clave":"ganancia.mesp","q":"Cuánto le saqué de ganancia a la repostería el mes pasado"}
 {"id":"P11-1751","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"fuente.remesaIn.mesp","tipo":"pregunta","clave":"fuente.remesaIn.mesp","q":"Cuánto recibí de la remesa el mes pasado"}
 {"id":"P11-1752","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"ventas.mesp","tipo":"pregunta","clave":"ventas.mesp","q":"¿cuánto vendí el mes pasado?"}
 {"id":"P11-1753","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"saque.ventas.mesp","tipo":"pregunta","clave":"saque.ventas.mesp","q":"¿Cuánto recibí de las ventas el mes pasado?"}
@@ -41386,7 +41386,7 @@
 {"id":"P11-1786","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"pagado.tienda.nada","tipo":"pregunta","clave":"pagado.tienda.nada","q":"Cuanto le he pagado a la tienda?"}
 {"id":"P11-1787","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"saque.ventas.mes","tipo":"pregunta","clave":"saque.ventas.mes","q":"cuánto saqué de las ventas este mes"}
 {"id":"P11-1788","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"pagado.tienda.anio","tipo":"pregunta","clave":"pagado.tienda.anio","q":"cuánto le pagué a la tienda en lo que va del año?"}
-{"id":"P11-1789","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"ganancia.mesp","tipo":"pregunta","clave":"ganancia.mesp","q":"cuanto le gane a la reposterial mes pasado"}
+{"id":"P11-1789","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"ganancia.mesp","tipo":"pregunta","clave":"ganancia.mesp","q":"cuanto le gane a la reposteria el mes pasado"}
 {"id":"P11-1790","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"fuente.remesaIn.mesp","tipo":"pregunta","clave":"fuente.remesaIn.mesp","q":"cuánto gané de la remesa en noviembre"}
 {"id":"P11-1791","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"ventas.mesp","tipo":"pregunta","clave":"ventas.mesp","q":"¿Cuánto he vendido en noviembre?"}
 {"id":"P11-1792","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"saque.ventas.mesp","tipo":"pregunta","clave":"saque.ventas.mesp","q":"¿cuánto he sacado de las ventas en noviembre?"}
@@ -41425,7 +41425,7 @@
 {"id":"P11-1825","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"pagado.tienda.nada","tipo":"pregunta","clave":"pagado.tienda.nada","q":"cuanto le he pagado a la tienda"}
 {"id":"P11-1826","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"saque.ventas.mes","tipo":"pregunta","clave":"saque.ventas.mes","q":"Cuanto he sacado de las ventas en diciembre?"}
 {"id":"P11-1827","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"pagado.tienda.anio","tipo":"pregunta","clave":"pagado.tienda.anio","q":"¿cuánto le he pagado a la tienda en lo que va del año?"}
-{"id":"P11-1828","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"ganancia.mesp","tipo":"pregunta","clave":"ganancia.mesp","q":"Cuánto le gané a la reposteríal mes pasado"}
+{"id":"P11-1828","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"ganancia.mesp","tipo":"pregunta","clave":"ganancia.mesp","q":"Cuánto le gané a la repostería el mes pasado"}
 {"id":"P11-1829","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"fuente.remesaIn.mesp","tipo":"pregunta","clave":"fuente.remesaIn.mesp","q":"¿Cuánto gané de la remesa el mes pasado?"}
 {"id":"P11-1830","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"ventas.mesp","tipo":"pregunta","clave":"ventas.mesp","q":"¿cuánto he vendido el mes pasado?"}
 {"id":"P11-1831","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"saque.ventas.mesp","tipo":"pregunta","clave":"saque.ventas.mesp","q":"cuánto recibí de las ventas en noviembre?"}
@@ -41464,7 +41464,7 @@
 {"id":"P11-1864","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"pagado.tienda.nada","tipo":"pregunta","clave":"pagado.tienda.nada","q":"cuánto le he pagado a la tienda?"}
 {"id":"P11-1865","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"saque.ventas.mes","tipo":"pregunta","clave":"saque.ventas.mes","q":"Cuánto he sacado de las ventas en lo que va del mes"}
 {"id":"P11-1866","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"pagado.tienda.anio","tipo":"pregunta","clave":"pagado.tienda.anio","q":"cuanto le pague a la tienda en lo que va del año"}
-{"id":"P11-1867","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"ganancia.mesp","tipo":"pregunta","clave":"ganancia.mesp","q":"cuánto le saqué de ganancia a la reposteríal mes pasado"}
+{"id":"P11-1867","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"ganancia.mesp","tipo":"pregunta","clave":"ganancia.mesp","q":"cuánto le saqué de ganancia a la repostería el mes pasado"}
 {"id":"P11-1868","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"fuente.remesaIn.mesp","tipo":"pregunta","clave":"fuente.remesaIn.mesp","q":"Cuánto me entró de la remesa el mes pasado"}
 {"id":"P11-1869","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"ventas.mesp","tipo":"pregunta","clave":"ventas.mesp","q":"ventas en noviembre"}
 {"id":"P11-1870","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"saque.ventas.mesp","tipo":"pregunta","clave":"saque.ventas.mesp","q":"¿Cuánto recibí de las ventas en noviembre?"}
@@ -41542,7 +41542,7 @@
 {"id":"P11-1942","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"pagado.tienda.nada","tipo":"pregunta","clave":"pagado.tienda.nada","q":"¿Cuánto le pagué a la tienda?"}
 {"id":"P11-1943","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"saque.ventas.mes","tipo":"pregunta","clave":"saque.ventas.mes","q":"cuanto recibi de las ventas en diciembre"}
 {"id":"P11-1944","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"pagado.tienda.anio","tipo":"pregunta","clave":"pagado.tienda.anio","q":"¿Cuánto le he pagado a la tienda este año?"}
-{"id":"P11-1945","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"ganancia.mesp","tipo":"pregunta","clave":"ganancia.mesp","q":"cuánto gané con la reposteríal mes pasado"}
+{"id":"P11-1945","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"ganancia.mesp","tipo":"pregunta","clave":"ganancia.mesp","q":"cuánto gané con la repostería el mes pasado"}
 {"id":"P11-1946","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"fuente.remesaIn.mesp","tipo":"pregunta","clave":"fuente.remesaIn.mesp","q":"Cuanto he sacado de la remesa el mes pasado?"}
 {"id":"P11-1947","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"ventas.mesp","tipo":"pregunta","clave":"ventas.mesp","q":"Cuanto vendi el mes pasado?"}
 {"id":"P11-1948","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"saque.ventas.mesp","tipo":"pregunta","clave":"saque.ventas.mesp","q":"cuánto saqué de las ventas el mes pasado?"}
@@ -41581,7 +41581,7 @@
 {"id":"P11-1981","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"pagado.tienda.nada","tipo":"pregunta","clave":"pagado.tienda.nada","q":"Cuánto le he pagado a la tienda"}
 {"id":"P11-1982","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"saque.ventas.mes","tipo":"pregunta","clave":"saque.ventas.mes","q":"cuánto me entró de las ventas este mes?"}
 {"id":"P11-1983","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"pagado.tienda.anio","tipo":"pregunta","clave":"pagado.tienda.anio","q":"¿Cuánto le he pagado a la tienda en 2026?"}
-{"id":"P11-1984","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"ganancia.mesp","tipo":"pregunta","clave":"ganancia.mesp","q":"¿Cuánto le saqué de ganancia a la reposteríal mes pasado?"}
+{"id":"P11-1984","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"ganancia.mesp","tipo":"pregunta","clave":"ganancia.mesp","q":"¿Cuánto le saqué de ganancia a la repostería el mes pasado?"}
 {"id":"P11-1985","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"fuente.remesaIn.mesp","tipo":"pregunta","clave":"fuente.remesaIn.mesp","q":"cuánto recibí de la remesa en noviembre"}
 {"id":"P11-1986","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"ventas.mesp","tipo":"pregunta","clave":"ventas.mesp","q":"¿Cuánto vendí en noviembre?"}
 {"id":"P11-1987","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"saque.ventas.mesp","tipo":"pregunta","clave":"saque.ventas.mesp","q":"cuánto he sacado de las ventas en noviembre"}
@@ -41658,7 +41658,7 @@
 {"id":"P11-2058","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"fuente.remesaIn.nada","tipo":"pregunta","clave":"fuente.remesaIn.nada","q":"cuánto me entró de la remesa"}
 {"id":"P11-2059","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"saque.ventas.mes","tipo":"pregunta","clave":"saque.ventas.mes","q":"¿cuánto me entró de las ventas en diciembre?"}
 {"id":"P11-2060","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"pagado.tienda.anio","tipo":"pregunta","clave":"pagado.tienda.anio","q":"Cuánto le pagué a la tienda en lo que va del año"}
-{"id":"P11-2061","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"ganancia.mesp","tipo":"pregunta","clave":"ganancia.mesp","q":"Ganancia de la reposterial mes pasado"}
+{"id":"P11-2061","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"ganancia.mesp","tipo":"pregunta","clave":"ganancia.mesp","q":"Ganancia de la reposteria el mes pasado"}
 {"id":"P11-2062","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"fuente.remesaIn.mesp","tipo":"pregunta","clave":"fuente.remesaIn.mesp","q":"¿Cuánto saqué de la remesa en noviembre?"}
 {"id":"P11-2063","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"ventas.mesp","tipo":"pregunta","clave":"ventas.mesp","q":"Cuánto he vendido el mes pasado"}
 {"id":"P11-2064","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"saque.ventas.mesp","tipo":"pregunta","clave":"saque.ventas.mesp","q":"Cuanto recibi de las ventas el mes pasado?"}
@@ -41772,7 +41772,7 @@
 {"id":"P11-2172","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"fuente.remesaIn.nada","tipo":"pregunta","clave":"fuente.remesaIn.nada","q":"¿cuánto recibí de la remesa?"}
 {"id":"P11-2173","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"saque.ventas.mes","tipo":"pregunta","clave":"saque.ventas.mes","q":"¿Cuánto recibí de las ventas en lo que va del mes?"}
 {"id":"P11-2174","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"pagado.tienda.anio","tipo":"pregunta","clave":"pagado.tienda.anio","q":"Cuanto le he pagado a la tienda en lo que va del año?"}
-{"id":"P11-2175","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"ganancia.mesp","tipo":"pregunta","clave":"ganancia.mesp","q":"¿cuánto le saqué de ganancia a la reposteríal mes pasado?"}
+{"id":"P11-2175","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"ganancia.mesp","tipo":"pregunta","clave":"ganancia.mesp","q":"¿cuánto le saqué de ganancia a la repostería el mes pasado?"}
 {"id":"P11-2176","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"fuente.remesaIn.mesp","tipo":"pregunta","clave":"fuente.remesaIn.mesp","q":"¿cuánto saqué de la remesa en noviembre?"}
 {"id":"P11-2177","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"ventas.mesp","tipo":"pregunta","clave":"ventas.mesp","q":"Cuánto vendí el mes pasado"}
 {"id":"P11-2178","perfil":"P11","anillo":3,"bloque":"propia","nucleo":"saque.ventas.mesp","tipo":"pregunta","clave":"saque.ventas.mesp","q":"Cuanto recibi de las ventas en noviembre?"}
@@ -43131,7 +43131,7 @@
 {"id":"P11-3531","perfil":"P11","anillo":4,"bloque":"preludio de pregunta","nucleo":"ventas.mesp","tipo":"pregunta","clave":"ventas.mesp","q":"oye, ventas el mes pasado"}
 {"id":"P11-3532","perfil":"P11","anillo":4,"bloque":"preludio de pregunta","nucleo":"cat.casa.ult3","tipo":"pregunta","clave":"cat.casa.ult3","q":"mira, ¿cuánto llevo gastado en casa en los últimos 3 meses?"}
 {"id":"P11-3533","perfil":"P11","anillo":4,"bloque":"preludio de pregunta","nucleo":"quien","tipo":"pregunta","clave":"quien","q":"cuéntame quién me debe dinero"}
-{"id":"P11-3534","perfil":"P11","anillo":4,"bloque":"preludio de pregunta","nucleo":"ganancia.mesp","tipo":"pregunta","clave":"ganancia.mesp","q":"quiero saber ganancia de la reposterial mes pasado"}
+{"id":"P11-3534","perfil":"P11","anillo":4,"bloque":"preludio de pregunta","nucleo":"ganancia.mesp","tipo":"pregunta","clave":"ganancia.mesp","q":"quiero saber ganancia de la reposteria el mes pasado"}
 {"id":"P11-3535","perfil":"P11","anillo":4,"bloque":"preludio de pregunta","nucleo":"con.luz.anio","tipo":"pregunta","clave":"con.luz.anio","q":"mira, ¿cuánto pagué en luz este año?"}
 {"id":"P11-3536","perfil":"P11","anillo":4,"bloque":"preludio de pregunta","nucleo":"conv.un.25","tipo":"pregunta","clave":"conv.un.25","q":"oye, ¿cuánto es 25 dólares en córdobas?"}
 {"id":"P11-3537","perfil":"P11","anillo":4,"bloque":"preludio de pregunta","nucleo":"alcanza.no","tipo":"pregunta","clave":"alcanza.no","q":"oye, ¿me alcanza para C$12000?"}
@@ -43233,7 +43233,7 @@
 {"id":"P11-3633","perfil":"P11","anillo":4,"bloque":"preludio de pregunta","nucleo":"ventas.mesp","tipo":"pregunta","clave":"ventas.mesp","q":"avisame cuanto vendi en noviembre"}
 {"id":"P11-3634","perfil":"P11","anillo":4,"bloque":"preludio de pregunta","nucleo":"cat.casa.ult3","tipo":"pregunta","clave":"cat.casa.ult3","q":"avísame cuánto gasté en casa en los últimos tres meses"}
 {"id":"P11-3635","perfil":"P11","anillo":4,"bloque":"preludio de pregunta","nucleo":"quien","tipo":"pregunta","clave":"quien","q":"oye, a quien le preste"}
-{"id":"P11-3636","perfil":"P11","anillo":4,"bloque":"preludio de pregunta","nucleo":"ganancia.mesp","tipo":"pregunta","clave":"ganancia.mesp","q":"una pregunta, cuanto gane con la reposterial mes pasado"}
+{"id":"P11-3636","perfil":"P11","anillo":4,"bloque":"preludio de pregunta","nucleo":"ganancia.mesp","tipo":"pregunta","clave":"ganancia.mesp","q":"una pregunta, cuanto gane con la reposteria el mes pasado"}
 {"id":"P11-3637","perfil":"P11","anillo":4,"bloque":"preludio de pregunta","nucleo":"con.luz.anio","tipo":"pregunta","clave":"con.luz.anio","q":"mira, ¿cuánto pagué en luz en lo que va del año?"}
 {"id":"P11-3638","perfil":"P11","anillo":4,"bloque":"preludio de pregunta","nucleo":"conv.un.25","tipo":"pregunta","clave":"conv.un.25","q":"una pregunta, 25 dolares en cordobas"}
 {"id":"P11-3639","perfil":"P11","anillo":4,"bloque":"preludio de pregunta","nucleo":"alcanza.no","tipo":"pregunta","clave":"alcanza.no","q":"cuentame si puedo gastar C$12000"}
@@ -43437,7 +43437,7 @@
 {"id":"P11-3837","perfil":"P11","anillo":4,"bloque":"preludio de pregunta","nucleo":"ventas.mesp","tipo":"pregunta","clave":"ventas.mesp","q":"dime cuanto vendi el mes pasado"}
 {"id":"P11-3838","perfil":"P11","anillo":4,"bloque":"preludio de pregunta","nucleo":"cat.casa.ult3","tipo":"pregunta","clave":"cat.casa.ult3","q":"mira, cuanto llevo gastado en casa en los ultimos 3 meses"}
 {"id":"P11-3839","perfil":"P11","anillo":4,"bloque":"preludio de pregunta","nucleo":"quien","tipo":"pregunta","clave":"quien","q":"una pregunta, a quien le preste"}
-{"id":"P11-3840","perfil":"P11","anillo":4,"bloque":"preludio de pregunta","nucleo":"ganancia.mesp","tipo":"pregunta","clave":"ganancia.mesp","q":"hey, ¿cuánto le saqué de ganancia a la reposteríal mes pasado?"}
+{"id":"P11-3840","perfil":"P11","anillo":4,"bloque":"preludio de pregunta","nucleo":"ganancia.mesp","tipo":"pregunta","clave":"ganancia.mesp","q":"hey, ¿cuánto le saqué de ganancia a la repostería el mes pasado?"}
 {"id":"P11-3841","perfil":"P11","anillo":4,"bloque":"preludio de pregunta","nucleo":"con.luz.anio","tipo":"pregunta","clave":"con.luz.anio","q":"hey, gasto en luz este año"}
 {"id":"P11-3842","perfil":"P11","anillo":4,"bloque":"preludio de pregunta","nucleo":"conv.un.25","tipo":"pregunta","clave":"conv.un.25","q":"mira, cuanto son 25 dolares en cordobas"}
 {"id":"P11-3843","perfil":"P11","anillo":4,"bloque":"preludio de pregunta","nucleo":"alcanza.no","tipo":"pregunta","clave":"alcanza.no","q":"porfa, ¿me da para 12000?"}
