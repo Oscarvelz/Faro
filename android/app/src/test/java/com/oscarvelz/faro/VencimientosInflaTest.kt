@@ -63,6 +63,11 @@ class VencimientosInflaTest {
         } catch (t: Throwable) {
             fallos.append("la vista de vencimientos\n").append(cadena(t))
         }
-        if (fallos.isNotEmpty()) fail(fallos.toString())
+        // El diagnóstico viaja en el artefacto de fotos, que es lo que
+        // baja de la corrida; el mensaje del fallo se pierde en el log.
+        val out = java.io.File("build/shots/infla-diag.txt")
+        out.parentFile!!.mkdirs()
+        out.writeText(if (fallos.isEmpty()) "TODO INFLA\n" else fallos.toString())
+        if (fallos.isNotEmpty()) fail("hay fallos de inflado; ver infla-diag.txt en el artefacto")
     }
 }
