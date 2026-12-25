@@ -75,6 +75,7 @@ Y de fondo, recontrastar todo contra la última versión viva: ~~1.3.1070~~, en 
 | **Rehacer la pregunta entera, segunda** | `hilo-3/` | Frases sucias, B: motor 18 y 14, primera 24 y 14, segunda 58 de 58 y 52 de 52. Repaso igual que la primera; ninguna perdida ni falsa | **propuesta**, con `charla.ts`. Pleno sospechoso: en 37 turnos de charla de verdad suelta habló 0 veces |
 | **La ley 8, con las cuotas como las guarda la app** | `ley-ocho-2/` | La app las pone en «Créditos» o, con el préstamo en Variables, en «Casa». Fallan el mes más caro, entre dos fechas y, en Variables, «casa» | **corrige a `ley-ocho/`**: «la peor es la categoría» era un artefacto de mis libros. Las 382 filas que decía afectadas casi no lo están |
 | **`bocas2` con frenos** | `espanol-3/` | de 67 a 88 aciertos de 138 sobre todo junto; se mete en 2 de 60 | **no pasa** su puerta. Lo que ya está propuesto responde mal a «la mitad de» y «el doble de» |
+| **La cuenta antes de la pregunta** («la mitad de», «tres camisas de 250») | `monto/` | de 2 a 38 y de 2 a 40 aciertos, de 44; hoy hay 19 y 18 falsos | **no pasa** su puerta por poco (dobló una cama). La segunda es `monto-2/` |
 
 **Especímenes del motor:** dieciséis más en `especimenes-2/`, contra la 1.3.1070; el peor, la meta de ahorro tomada por cuota. diez defectos con su cuenta en `especimenes-motor/`, uno de ellos dudoso.
 

@@ -1,2 +1,4 @@
 import { test } from "node:test"; import assert from "node:assert/strict"; import { cuenta } from "./pieza.ts"; import { M } from "./material.ts";
 for (const [a, q, n] of M) test(q, () => assert.equal(cuenta(q, a)?.n ?? null, n));
+import { readFileSync } from "node:fs"; import { juzga } from "./juez.ts"; const L = (p: string) => readFileSync(new URL(p, import.meta.url), "utf8").trim().split("\n").map((l) => JSON.parse(l));
+test("las cuentas del LEEME salen de la corrida", () => { const X = L("examen/examen.jsonl"), c: any = {}; L("corrida/examen-1.3.1074.jsonl").forEach((o, i) => { const f = X[i]; if (f.tipo === "fuera") { if (o.monto) c.fuera = (c.fuera ?? 0) + 1; return; } const k = f.lang + " " + juzga(f, o.monto ? { kind: "answer", v: o.monto.respuesta } : o.junto)[0]; c[k] = (c[k] ?? 0) + 1; }); assert.deepEqual([c["es bien"], c["es falso"], c["en bien"], c["en falso"], c.fuera], [38, 1, 40, 2, 1]); });
