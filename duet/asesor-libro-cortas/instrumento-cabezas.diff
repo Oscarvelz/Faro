@@ -1,0 +1,122 @@
+--- /home/claude/src/src/lib/faro/cabeza-oido.ts	2026-12-25 03:07:29.443189840 +0000
++++ cabeza-oido.ts	2026-12-25 03:09:04.046518282 +0000
+@@ -75,7 +75,7 @@
+ const _METACONV = /\bme dijo\b|\bdijiste\b|\byou said\b|\bme dijiste\b/;
+ 
+ /** La clase de la cerca si el voto queda anulado; null si no. */
+-export function cabezaOidoCerca(texto: string): string | null {
++function __orig_cabezaOidoCerca(texto: string): string | null {
+   const f = fold(texto);
+   const imp = _IMPERATIVO.test(f);
+   if (_CONV.test(f)) return "conversion";
+@@ -146,7 +146,7 @@
+ /* ---------- la cabeza ---------- */
+ 
+ /** El vector de probabilidades por clase, o null sin pesos. */
+-export function cabezaOidoProbabilidades(texto: string): number[] | null {
++function __orig_cabezaOidoProbabilidades(texto: string): number[] | null {
+   if (!pesos) return null;
+   const f = fold(texto);
+   const vp = pesos.palabra.vocabulario;
+@@ -172,7 +172,7 @@
+ 
+ /** El voto de la cabeza sobre el turno crudo; null sin pesos
+  * (la puerta se comporta como siempre). */
+-export function cabezaOidoVota(texto: string): VotoOido | null {
++function __orig_cabezaOidoVota(texto: string): VotoOido | null {
+   if (!pesos) return null;
+   if (cabezaOidoCerca(texto)) return "no-anotar";
+   const p = cabezaOidoProbabilidades(texto);
+@@ -180,3 +180,8 @@
+   const pa = p[pesos.clases.indexOf("anotar")];
+   return pa >= 0.5 ? "anotar" : pa >= 0.3 ? "abstiene" : "no-anotar";
+ }
++
++const __V = ((globalThis as any).__VOTOS ??= {});
++export function cabezaOidoVota(...a: any[]): any { const k = "OIDO"; const e = (__V[k] ??= { llamadas: {}, votos: {} }); const r = (__orig_cabezaOidoVota as any)(...a); if ((globalThis as any).__CONTAR) { e.llamadas["cabezaOidoVota"] = (e.llamadas["cabezaOidoVota"] ?? 0) + 1; if (r !== null && r !== undefined) e.votos["cabezaOidoVota"] = (e.votos["cabezaOidoVota"] ?? 0) + 1; const vk = "cabezaOidoVota=" + (typeof r === "object" ? JSON.stringify(r).slice(0,40) : String(r)); if (!String(vk).includes("Probabilidades")) { e.valores ??= {}; e.valores[vk] = (e.valores[vk] ?? 0) + 1; } } return r; }
++export function cabezaOidoCerca(...a: any[]): any { const k = "OIDO"; const e = (__V[k] ??= { llamadas: {}, votos: {} }); const r = (__orig_cabezaOidoCerca as any)(...a); if ((globalThis as any).__CONTAR) { e.llamadas["cabezaOidoCerca"] = (e.llamadas["cabezaOidoCerca"] ?? 0) + 1; if (r !== null && r !== undefined) e.votos["cabezaOidoCerca"] = (e.votos["cabezaOidoCerca"] ?? 0) + 1; const vk = "cabezaOidoCerca=" + (typeof r === "object" ? JSON.stringify(r).slice(0,40) : String(r)); if (!String(vk).includes("Probabilidades")) { e.valores ??= {}; e.valores[vk] = (e.valores[vk] ?? 0) + 1; } } return r; }
++export function cabezaOidoProbabilidades(...a: any[]): any { const k = "OIDO"; const e = (__V[k] ??= { llamadas: {}, votos: {} }); const r = (__orig_cabezaOidoProbabilidades as any)(...a); if ((globalThis as any).__CONTAR) { e.llamadas["cabezaOidoProbabilidades"] = (e.llamadas["cabezaOidoProbabilidades"] ?? 0) + 1; if (r !== null && r !== undefined) e.votos["cabezaOidoProbabilidades"] = (e.votos["cabezaOidoProbabilidades"] ?? 0) + 1; const vk = "cabezaOidoProbabilidades=" + (typeof r === "object" ? JSON.stringify(r).slice(0,40) : String(r)); if (!String(vk).includes("Probabilidades")) { e.valores ??= {}; e.valores[vk] = (e.valores[vk] ?? 0) + 1; } } return r; }
+--- /home/claude/src/src/lib/faro/cabeza-ciudadano.ts	2026-12-25 03:07:29.443189840 +0000
++++ cabeza-ciudadano.ts	2026-12-25 03:09:04.045861440 +0000
+@@ -94,7 +94,7 @@
+  * un solo token que es nombre exacto de un ciudadano y
+  * nombre de pila de otro no resuelve; (b) el genérico de un
+  * tipo con dos o más ciudadanos de ese tipo no resuelve. */
+-export function cabezaCiudadanoGuarda(mencion: string, libro: CiudadanoLibro[]): boolean {
++function __orig_cabezaCiudadanoGuarda(mencion: string, libro: CiudadanoLibro[]): boolean {
+   const mf = fold(mencion);
+   let toks = mf.split(/\s+/).filter(Boolean);
+   if (toks.length && (toks[0] === "el" || toks[0] === "la" || toks[0] === "lo")) {
+@@ -117,7 +117,7 @@
+ 
+ /* La resolución: el id del ciudadano o null (abstención,
+  * también cuando los pesos no han cargado). */
+-export function cabezaCiudadanoResuelve(mencion: string, libro: CiudadanoLibro[]): string | null {
++function __orig_cabezaCiudadanoResuelve(mencion: string, libro: CiudadanoLibro[]): string | null {
+   if (!pesos || libro.length === 0) return null;
+   if (cabezaCiudadanoGuarda(mencion, libro)) return null;
+   const probs = libro.map((x) => pMatch(rasgos(mencion, x, libro)));
+@@ -125,3 +125,7 @@
+   if (cand.length === 1 && cand[0][0] >= 0.9) return libro[cand[0][1]].id;
+   return null;
+ }
++
++const __V = ((globalThis as any).__VOTOS ??= {});
++export function cabezaCiudadanoGuarda(...a: any[]): any { const k = "CIUDADANO"; const e = (__V[k] ??= { llamadas: {}, votos: {} }); const r = (__orig_cabezaCiudadanoGuarda as any)(...a); if ((globalThis as any).__CONTAR) { e.llamadas["cabezaCiudadanoGuarda"] = (e.llamadas["cabezaCiudadanoGuarda"] ?? 0) + 1; if (r !== null && r !== undefined) e.votos["cabezaCiudadanoGuarda"] = (e.votos["cabezaCiudadanoGuarda"] ?? 0) + 1; const vk = "cabezaCiudadanoGuarda=" + (typeof r === "object" ? JSON.stringify(r).slice(0,40) : String(r)); if (!String(vk).includes("Probabilidades")) { e.valores ??= {}; e.valores[vk] = (e.valores[vk] ?? 0) + 1; } } return r; }
++export function cabezaCiudadanoResuelve(...a: any[]): any { const k = "CIUDADANO"; const e = (__V[k] ??= { llamadas: {}, votos: {} }); const r = (__orig_cabezaCiudadanoResuelve as any)(...a); if ((globalThis as any).__CONTAR) { e.llamadas["cabezaCiudadanoResuelve"] = (e.llamadas["cabezaCiudadanoResuelve"] ?? 0) + 1; if (r !== null && r !== undefined) e.votos["cabezaCiudadanoResuelve"] = (e.votos["cabezaCiudadanoResuelve"] ?? 0) + 1; const vk = "cabezaCiudadanoResuelve=" + (typeof r === "object" ? JSON.stringify(r).slice(0,40) : String(r)); if (!String(vk).includes("Probabilidades")) { e.valores ??= {}; e.valores[vk] = (e.valores[vk] ?? 0) + 1; } } return r; }
+--- /home/claude/src/src/lib/faro/cabeza-forma.ts	2026-12-25 03:07:29.443189840 +0000
++++ cabeza-forma.ts	2026-12-25 03:09:04.046387478 +0000
+@@ -75,7 +75,7 @@
+ }
+ 
+ /** El vector de probabilidades por clase, o null sin pesos. */
+-export function cabezaFormaProbabilidades(ctx: string, q: string): number[] | null {
++function __orig_cabezaFormaProbabilidades(ctx: string, q: string): number[] | null {
+   if (!pesos) return null;
+   const texto = ((ctx ?? "") + " [SEP] " + (q ?? "")).trim();
+   const vw = vectorizar(texto, pesos.vec_palabra, false);
+@@ -97,7 +97,7 @@
+ 
+ /** La familia D9 votada (F1..F8), «ninguna», o null si la
+  * cabeza se abstiene o los pesos no han cargado. */
+-export function cabezaFormaVota(ctx: string, q: string): string | null {
++function __orig_cabezaFormaVota(ctx: string, q: string): string | null {
+   if (!pesos) return null;
+   const probs = cabezaFormaProbabilidades(ctx, q);
+   if (!probs) return null;
+@@ -107,3 +107,7 @@
+   if (f1 === "F7" && !marcasNarrado(ctx, q)) return null;
+   return f1;
+ }
++
++const __V = ((globalThis as any).__VOTOS ??= {});
++export function cabezaFormaVota(...a: any[]): any { const k = "FORMA"; const e = (__V[k] ??= { llamadas: {}, votos: {} }); const r = (__orig_cabezaFormaVota as any)(...a); if ((globalThis as any).__CONTAR) { e.llamadas["cabezaFormaVota"] = (e.llamadas["cabezaFormaVota"] ?? 0) + 1; if (r !== null && r !== undefined) e.votos["cabezaFormaVota"] = (e.votos["cabezaFormaVota"] ?? 0) + 1; const vk = "cabezaFormaVota=" + (typeof r === "object" ? JSON.stringify(r).slice(0,40) : String(r)); if (!String(vk).includes("Probabilidades")) { e.valores ??= {}; e.valores[vk] = (e.valores[vk] ?? 0) + 1; } } return r; }
++export function cabezaFormaProbabilidades(...a: any[]): any { const k = "FORMA"; const e = (__V[k] ??= { llamadas: {}, votos: {} }); const r = (__orig_cabezaFormaProbabilidades as any)(...a); if ((globalThis as any).__CONTAR) { e.llamadas["cabezaFormaProbabilidades"] = (e.llamadas["cabezaFormaProbabilidades"] ?? 0) + 1; if (r !== null && r !== undefined) e.votos["cabezaFormaProbabilidades"] = (e.votos["cabezaFormaProbabilidades"] ?? 0) + 1; const vk = "cabezaFormaProbabilidades=" + (typeof r === "object" ? JSON.stringify(r).slice(0,40) : String(r)); if (!String(vk).includes("Probabilidades")) { e.valores ??= {}; e.valores[vk] = (e.valores[vk] ?? 0) + 1; } } return r; }
+--- /home/claude/src/src/lib/faro/cabeza-familia-segunda.ts	2026-12-25 03:07:29.443189840 +0000
++++ cabeza-familia-segunda.ts	2026-12-25 03:09:04.046274146 +0000
+@@ -43,7 +43,7 @@
+ }
+ 
+ /** El vector de probabilidades por clase, o null sin pesos. */
+-export function cabezaFamiliaSegundaProbabilidades(ctx: string, q: string): number[] | null {
++function __orig_cabezaFamiliaSegundaProbabilidades(ctx: string, q: string): number[] | null {
+   if (!pesos) return null;
+   const texto = ((ctx ?? "") + " [SEP] " + (q ?? "")).trim();
+   const vocab = pesos.palabra.vocabulario;
+@@ -74,7 +74,7 @@
+  * probabilidad, o null sin pesos cargados. La sombra no se
+  * abstiene: el voto entero queda asentado y la cuenta de
+  * la sombra decide después qué peso tiene cada tramo. */
+-export function cabezaFamiliaSegundaVota(ctx: string, q: string): { familia: string; p: number } | null {
++function __orig_cabezaFamiliaSegundaVota(ctx: string, q: string): { familia: string; p: number } | null {
+   if (!pesos) return null;
+   const probs = cabezaFamiliaSegundaProbabilidades(ctx, q);
+   if (!probs) return null;
+@@ -82,3 +82,7 @@
+   for (let i = 1; i < probs.length; i++) if (probs[i] > probs[bi]) bi = i;
+   return { familia: pesos.clases[bi], p: probs[bi] };
+ }
++
++const __V = ((globalThis as any).__VOTOS ??= {});
++export function cabezaFamiliaSegundaVota(...a: any[]): any { const k = "FAMILIA"; const e = (__V[k] ??= { llamadas: {}, votos: {} }); const r = (__orig_cabezaFamiliaSegundaVota as any)(...a); if ((globalThis as any).__CONTAR) { e.llamadas["cabezaFamiliaSegundaVota"] = (e.llamadas["cabezaFamiliaSegundaVota"] ?? 0) + 1; if (r !== null && r !== undefined) e.votos["cabezaFamiliaSegundaVota"] = (e.votos["cabezaFamiliaSegundaVota"] ?? 0) + 1; const vk = "cabezaFamiliaSegundaVota=" + (typeof r === "object" ? JSON.stringify(r).slice(0,40) : String(r)); if (!String(vk).includes("Probabilidades")) { e.valores ??= {}; e.valores[vk] = (e.valores[vk] ?? 0) + 1; } } return r; }
++export function cabezaFamiliaSegundaProbabilidades(...a: any[]): any { const k = "FAMILIA"; const e = (__V[k] ??= { llamadas: {}, votos: {} }); const r = (__orig_cabezaFamiliaSegundaProbabilidades as any)(...a); if ((globalThis as any).__CONTAR) { e.llamadas["cabezaFamiliaSegundaProbabilidades"] = (e.llamadas["cabezaFamiliaSegundaProbabilidades"] ?? 0) + 1; if (r !== null && r !== undefined) e.votos["cabezaFamiliaSegundaProbabilidades"] = (e.votos["cabezaFamiliaSegundaProbabilidades"] ?? 0) + 1; const vk = "cabezaFamiliaSegundaProbabilidades=" + (typeof r === "object" ? JSON.stringify(r).slice(0,40) : String(r)); if (!String(vk).includes("Probabilidades")) { e.valores ??= {}; e.valores[vk] = (e.valores[vk] ?? 0) + 1; } } return r; }

@@ -1,0 +1,1901 @@
+{
+ "P1": {
+  "C01": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 579000
+     }
+    ]
+   ],
+   "nota": "gasto de diciembre hasta hoy, sin cuotas ni pagos de tarjeta, sin lo apartado",
+   "ley": "9; H3"
+  },
+  "C02": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 580000
+     }
+    ]
+   ],
+   "nota": "gasto de noviembre",
+   "ley": "9; H3",
+   "alt": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 630000
+     }
+    ]
+   ]
+  },
+  "C03": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 1610000
+     }
+    ]
+   ],
+   "nota": "ingresos de diciembre por moneda, sin abonos de préstamo dado",
+   "ley": "14, 41"
+  },
+  "C04": {
+   "tipo": "total",
+   "ahorros": [
+    {
+     "cur": "NIO",
+     "minor": 150000
+    }
+   ],
+   "deudas": true,
+   "nota": "saldos y apartados; deudas aparte",
+   "ley": "2, 32 (hueco: efectivo en mano)"
+  },
+  "C05": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "minor": 881000,
+      "cur": "NIO"
+     }
+    ]
+   ],
+   "nota": "entró − salió (gasto, cuotas, tarjeta) − cuotas del periodo sin pagar; lo apartado no sale",
+   "ley": "12, 43"
+  },
+  "C06": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 750000
+     },
+     {
+      "cur": "USD",
+      "minor": 18000
+     }
+    ],
+    [
+     {
+      "cur": "NIO",
+      "minor": 750000
+     },
+     {
+      "minor": 18000,
+      "cur": "USD"
+     }
+    ]
+   ],
+   "nota": "deudas en su moneda",
+   "ley": "39, 41"
+  },
+  "C07": {
+   "tipo": "ausencia",
+   "nota": "nadie le debe",
+   "ley": "—"
+  },
+  "C08": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 320000
+     }
+    ]
+   ],
+   "nota": "Alimentos en diciembre",
+   "ley": "13, 20"
+  },
+  "C09": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 150000
+     }
+    ]
+   ],
+   "nota": "saldo de lo apartado",
+   "ley": "32, 43"
+  },
+  "C10": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "minor": 6000,
+      "cur": "NIO"
+     }
+    ]
+   ],
+   "nota": "último gasto: Pan dulce el 2026-12-24",
+   "ley": "—"
+  },
+  "C11": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "minor": 474750,
+      "cur": "NIO"
+     }
+    ]
+   ],
+   "alt": [
+    [
+     {
+      "minor": 579667,
+      "cur": "NIO"
+     }
+    ],
+    [
+     {
+      "minor": 512250,
+      "cur": "NIO"
+     }
+    ]
+   ],
+   "nota": "promedio sobre 4 meses de cobertura (primer mes y mes en curso parciales cuentan)",
+   "ley": "5, 8, 11 (hueco: «promedio» sin periodo)"
+  },
+  "C12": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 44000
+     }
+    ]
+   ],
+   "nota": "semana domingo 20 a hoy jueves 24",
+   "ley": "15; H3"
+  },
+  "C13": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 6000
+     }
+    ]
+   ],
+   "nota": "gasto de hoy",
+   "ley": "—"
+  },
+  "C14": {
+   "tipo": "sino",
+   "espera": "si",
+   "monto": {
+    "minor": 180000,
+    "cur": "NIO"
+   },
+   "nota": "alcanza: 1800 contra lo que queda 8810",
+   "ley": "12, 43"
+  },
+  "C15": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 100000
+     }
+    ]
+   ],
+   "nota": "remesas enviadas en diciembre",
+   "ley": "—"
+  },
+  "C16": {
+   "tipo": "ausencia",
+   "nota": "no tiene suscripciones",
+   "ley": "—"
+  },
+  "C17": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 1610000
+     }
+    ]
+   ],
+   "nota": "lo que entró del negocio en diciembre (no ganancia)",
+   "ley": "16, 24"
+  },
+  "C18": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "minor": 18000,
+      "cur": "USD"
+     }
+    ]
+   ],
+   "nota": "saldo de la tarjeta en su moneda",
+   "ley": "39, 41"
+  },
+  "C19": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 580000
+     }
+    ]
+   ],
+   "nota": "gasto de noviembre",
+   "ley": "9; H3",
+   "alt": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 630000
+     }
+    ]
+   ]
+  },
+  "C20": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 1899000
+     }
+    ]
+   ],
+   "nota": "gasto de 2026 dentro del libro",
+   "ley": "H3",
+   "alt": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 2049000
+     }
+    ]
+   ]
+  }
+ },
+ "P2": {
+  "C01": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 273250
+     }
+    ]
+   ],
+   "nota": "gasto de diciembre hasta hoy, sin cuotas ni pagos de tarjeta, sin lo apartado",
+   "ley": "9; H3",
+   "alt": [
+    [
+     {
+      "cur": "USD",
+      "minor": 298250
+     }
+    ]
+   ]
+  },
+  "C02": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 273850
+     }
+    ]
+   ],
+   "nota": "gasto de noviembre",
+   "ley": "9; H3",
+   "alt": [
+    [
+     {
+      "cur": "USD",
+      "minor": 298850
+     }
+    ]
+   ]
+  },
+  "C03": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 420000
+     }
+    ]
+   ],
+   "nota": "ingresos de diciembre por moneda, sin abonos de préstamo dado",
+   "ley": "14, 41"
+  },
+  "C04": {
+   "tipo": "total",
+   "ahorros": [
+    {
+     "cur": "USD",
+     "minor": 125000
+    }
+   ],
+   "deudas": true,
+   "nota": "saldos y apartados; deudas aparte",
+   "ley": "2, 32 (hueco: efectivo en mano)"
+  },
+  "C05": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "minor": 111750,
+      "cur": "USD"
+     }
+    ]
+   ],
+   "nota": "entró − salió (gasto, cuotas, tarjeta) − cuotas del periodo sin pagar; lo apartado no sale",
+   "ley": "12, 43"
+  },
+  "C06": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 849000
+     }
+    ],
+    [
+     {
+      "cur": "USD",
+      "minor": 725000
+     },
+     {
+      "minor": 124000,
+      "cur": "USD"
+     }
+    ]
+   ],
+   "nota": "deudas en su moneda",
+   "ley": "39, 41"
+  },
+  "C07": {
+   "tipo": "ausencia",
+   "nota": "nadie le debe",
+   "ley": "—"
+  },
+  "C08": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 79000
+     }
+    ]
+   ],
+   "nota": "Alimentos en diciembre",
+   "ley": "13, 20"
+  },
+  "C09": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 125000
+     }
+    ]
+   ],
+   "nota": "saldo de lo apartado",
+   "ley": "32, 43"
+  },
+  "C10": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "minor": 525,
+      "cur": "USD"
+     }
+    ]
+   ],
+   "nota": "último gasto: Café el 2026-12-24",
+   "ley": "—"
+  },
+  "C11": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "minor": 273730,
+      "cur": "USD"
+     }
+    ]
+   ],
+   "alt": [
+    [
+     {
+      "minor": 273650,
+      "cur": "USD"
+     }
+    ],
+    [
+     {
+      "minor": 298730,
+      "cur": "USD"
+     }
+    ]
+   ],
+   "nota": "promedio sobre 5 meses de cobertura (primer mes y mes en curso parciales cuentan)",
+   "ley": "5, 8, 11 (hueco: «promedio» sin periodo)"
+  },
+  "C12": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 45200
+     }
+    ]
+   ],
+   "nota": "semana domingo 20 a hoy jueves 24",
+   "ley": "15; H3"
+  },
+  "C13": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 525
+     }
+    ]
+   ],
+   "nota": "gasto de hoy",
+   "ley": "—"
+  },
+  "C14": {
+   "tipo": "sino",
+   "espera": "si",
+   "monto": {
+    "minor": 20000,
+    "cur": "USD"
+   },
+   "nota": "alcanza: 200 contra lo que queda 1117.5",
+   "ley": "12, 43"
+  },
+  "C15": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 30000
+     }
+    ]
+   ],
+   "nota": "remesas enviadas en diciembre",
+   "ley": "—"
+  },
+  "C16": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 1550
+     }
+    ]
+   ],
+   "nota": "suscripciones del mes",
+   "ley": "—"
+  },
+  "C17": {
+   "tipo": "ausencia",
+   "nota": "no tiene negocio ni ventas",
+   "ley": "—"
+  },
+  "C18": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "minor": 124000,
+      "cur": "USD"
+     }
+    ]
+   ],
+   "nota": "saldo de la tarjeta en su moneda",
+   "ley": "39, 41"
+  },
+  "C19": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 273850
+     }
+    ]
+   ],
+   "nota": "gasto de noviembre",
+   "ley": "9; H3",
+   "alt": [
+    [
+     {
+      "cur": "USD",
+      "minor": 298850
+     }
+    ]
+   ]
+  },
+  "C20": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 1368650
+     }
+    ]
+   ],
+   "nota": "gasto de 2026 dentro del libro",
+   "ley": "H3",
+   "alt": [
+    [
+     {
+      "cur": "USD",
+      "minor": 1493650
+     }
+    ]
+   ]
+  }
+ },
+ "P3": {
+  "C01": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 268000
+     }
+    ]
+   ],
+   "nota": "gasto de diciembre hasta hoy, sin cuotas ni pagos de tarjeta, sin lo apartado",
+   "ley": "9; H3"
+  },
+  "C02": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 208000
+     }
+    ]
+   ],
+   "nota": "gasto de noviembre",
+   "ley": "9; H3"
+  },
+  "C03": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 420000
+     }
+    ]
+   ],
+   "nota": "ingresos de diciembre por moneda, sin abonos de préstamo dado",
+   "ley": "14, 41"
+  },
+  "C04": {
+   "tipo": "total",
+   "ahorros": [],
+   "deudas": false,
+   "nota": "saldos y apartados; deudas aparte",
+   "ley": "2, 32 (hueco: efectivo en mano)"
+  },
+  "C05": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "minor": 152000,
+      "cur": "NIO"
+     }
+    ]
+   ],
+   "nota": "entró − salió (gasto, cuotas, tarjeta) − cuotas del periodo sin pagar; lo apartado no sale",
+   "ley": "12, 43"
+  },
+  "C06": {
+   "tipo": "ausencia",
+   "nota": "no debe nada",
+   "ley": "2"
+  },
+  "C07": {
+   "tipo": "ausencia",
+   "nota": "nadie le debe",
+   "ley": "—"
+  },
+  "C08": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 90000
+     }
+    ]
+   ],
+   "nota": "Alimentos en diciembre",
+   "ley": "13, 20"
+  },
+  "C09": {
+   "tipo": "ausencia",
+   "nota": "no tiene ahorro anotado",
+   "ley": "—"
+  },
+  "C10": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "minor": 60000,
+      "cur": "NIO"
+     }
+    ]
+   ],
+   "nota": "último gasto: Regalo de navidad el 2026-12-21",
+   "ley": "—"
+  },
+  "C11": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "minor": 187667,
+      "cur": "NIO"
+     }
+    ]
+   ],
+   "alt": [
+    [
+     {
+      "minor": 187667,
+      "cur": "NIO"
+     }
+    ]
+   ],
+   "nota": "promedio sobre 3 meses de cobertura (primer mes y mes en curso parciales cuentan)",
+   "ley": "5, 8, 11 (hueco: «promedio» sin periodo)"
+  },
+  "C12": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 60000
+     }
+    ]
+   ],
+   "nota": "semana domingo 20 a hoy jueves 24",
+   "ley": "15; H3"
+  },
+  "C13": {
+   "tipo": "cero",
+   "nota": "gasto de hoy",
+   "ley": "—"
+  },
+  "C14": {
+   "tipo": "sino",
+   "espera": "si",
+   "monto": {
+    "minor": 30000,
+    "cur": "NIO"
+   },
+   "nota": "alcanza: 300 contra lo que queda 1520",
+   "ley": "12, 43"
+  },
+  "C15": {
+   "tipo": "ausencia",
+   "nota": "no envía remesas",
+   "ley": "—"
+  },
+  "C16": {
+   "tipo": "ausencia",
+   "nota": "no tiene suscripciones",
+   "ley": "—"
+  },
+  "C17": {
+   "tipo": "ausencia",
+   "nota": "no tiene negocio ni ventas",
+   "ley": "—"
+  },
+  "C18": {
+   "tipo": "ausencia",
+   "nota": "no tiene tarjeta",
+   "ley": "—"
+  },
+  "C19": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 208000
+     }
+    ]
+   ],
+   "nota": "gasto de noviembre",
+   "ley": "9; H3"
+  },
+  "C20": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 563000
+     }
+    ]
+   ],
+   "nota": "gasto de 2026 dentro del libro",
+   "ley": "H3"
+  }
+ },
+ "P4": {
+  "C01": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 835000
+     }
+    ]
+   ],
+   "nota": "gasto de diciembre hasta hoy, sin cuotas ni pagos de tarjeta, sin lo apartado",
+   "ley": "9; H3"
+  },
+  "C02": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 1170000
+     }
+    ]
+   ],
+   "nota": "gasto de noviembre",
+   "ley": "9; H3"
+  },
+  "C03": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 1480000
+     }
+    ]
+   ],
+   "nota": "ingresos de diciembre por moneda, sin abonos de préstamo dado",
+   "ley": "14, 41"
+  },
+  "C04": {
+   "tipo": "total",
+   "ahorros": [],
+   "deudas": true,
+   "nota": "saldos y apartados; deudas aparte",
+   "ley": "2, 32 (hueco: efectivo en mano)"
+  },
+  "C05": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "minor": 245000,
+      "cur": "NIO"
+     }
+    ]
+   ],
+   "nota": "entró − salió (gasto, cuotas, tarjeta) − cuotas del periodo sin pagar; lo apartado no sale",
+   "ley": "12, 43"
+  },
+  "C06": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 4400000
+     }
+    ]
+   ],
+   "nota": "deudas en su moneda",
+   "ley": "39, 41"
+  },
+  "C07": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 150000
+     }
+    ]
+   ],
+   "nota": "lo prestado menos abonos (sin interés)",
+   "ley": "14, 42"
+  },
+  "C08": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 250000
+     }
+    ]
+   ],
+   "nota": "Alimentos en diciembre",
+   "ley": "13, 20"
+  },
+  "C09": {
+   "tipo": "ausencia",
+   "nota": "no tiene ahorro anotado",
+   "ley": "—"
+  },
+  "C10": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "minor": 15000,
+      "cur": "NIO"
+     }
+    ]
+   ],
+   "nota": "último gasto: Lavado del carro el 2026-12-24",
+   "ley": "—"
+  },
+  "C11": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "minor": 893000,
+      "cur": "NIO"
+     }
+    ]
+   ],
+   "alt": [
+    [
+     {
+      "minor": 941667,
+      "cur": "NIO"
+     }
+    ]
+   ],
+   "nota": "promedio sobre 5 meses de cobertura (primer mes y mes en curso parciales cuentan)",
+   "ley": "5, 8, 11 (hueco: «promedio» sin periodo)"
+  },
+  "C12": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 15000
+     }
+    ]
+   ],
+   "nota": "semana domingo 20 a hoy jueves 24",
+   "ley": "15; H3"
+  },
+  "C13": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 15000
+     }
+    ]
+   ],
+   "nota": "gasto de hoy",
+   "ley": "—"
+  },
+  "C14": {
+   "tipo": "sino",
+   "espera": "si",
+   "monto": {
+    "minor": 50000,
+    "cur": "NIO"
+   },
+   "nota": "alcanza: 500 contra lo que queda 2450",
+   "ley": "12, 43"
+  },
+  "C15": {
+   "tipo": "ausencia",
+   "nota": "no envía remesas",
+   "ley": "—"
+  },
+  "C16": {
+   "tipo": "ausencia",
+   "nota": "no tiene suscripciones",
+   "ley": "—"
+  },
+  "C17": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 1480000
+     }
+    ]
+   ],
+   "nota": "lo que entró del negocio en diciembre (no ganancia)",
+   "ley": "16, 24"
+  },
+  "C18": {
+   "tipo": "ausencia",
+   "nota": "no tiene tarjeta",
+   "ley": "—"
+  },
+  "C19": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 1170000
+     }
+    ]
+   ],
+   "nota": "gasto de noviembre",
+   "ley": "9; H3"
+  },
+  "C20": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 4465000
+     }
+    ]
+   ],
+   "nota": "gasto de 2026 dentro del libro",
+   "ley": "H3"
+  }
+ },
+ "P5": {
+  "C01": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 639000
+     }
+    ]
+   ],
+   "nota": "gasto de diciembre hasta hoy, sin cuotas ni pagos de tarjeta, sin lo apartado",
+   "ley": "9; H3"
+  },
+  "C02": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 575000
+     }
+    ]
+   ],
+   "nota": "gasto de noviembre",
+   "ley": "9; H3"
+  },
+  "C03": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 980000
+     },
+     {
+      "cur": "USD",
+      "minor": 15000
+     }
+    ]
+   ],
+   "nota": "ingresos de diciembre por moneda, sin abonos de préstamo dado",
+   "ley": "14, 41"
+  },
+  "C04": {
+   "tipo": "total",
+   "ahorros": [],
+   "deudas": false,
+   "nota": "saldos y apartados; deudas aparte",
+   "ley": "2, 32 (hueco: efectivo en mano)"
+  },
+  "C05": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "minor": 356000,
+      "cur": "NIO"
+     }
+    ]
+   ],
+   "nota": "entró − salió (gasto, cuotas, tarjeta) − cuotas del periodo sin pagar; lo apartado no sale",
+   "ley": "12, 43"
+  },
+  "C06": {
+   "tipo": "ausencia",
+   "nota": "no debe nada",
+   "ley": "2"
+  },
+  "C07": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 100000
+     }
+    ]
+   ],
+   "nota": "lo prestado menos abonos (sin interés)",
+   "ley": "14, 42"
+  },
+  "C08": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 310000
+     }
+    ]
+   ],
+   "nota": "Alimentos en diciembre",
+   "ley": "13, 20"
+  },
+  "C09": {
+   "tipo": "ausencia",
+   "nota": "no tiene ahorro anotado",
+   "ley": "—"
+  },
+  "C10": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "minor": 64000,
+      "cur": "NIO"
+     }
+    ]
+   ],
+   "nota": "último gasto: Medicinas el 2026-12-20",
+   "ley": "—"
+  },
+  "C11": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "minor": 591000,
+      "cur": "NIO"
+     }
+    ]
+   ],
+   "alt": [
+    [
+     {
+      "minor": 596333,
+      "cur": "NIO"
+     }
+    ]
+   ],
+   "nota": "promedio sobre 4 meses de cobertura (primer mes y mes en curso parciales cuentan)",
+   "ley": "5, 8, 11 (hueco: «promedio» sin periodo)"
+  },
+  "C12": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 64000
+     }
+    ]
+   ],
+   "nota": "semana domingo 20 a hoy jueves 24",
+   "ley": "15; H3"
+  },
+  "C13": {
+   "tipo": "cero",
+   "nota": "gasto de hoy",
+   "ley": "—"
+  },
+  "C14": {
+   "tipo": "sino",
+   "espera": "si",
+   "monto": {
+    "minor": 70000,
+    "cur": "NIO"
+   },
+   "nota": "alcanza: 700 contra lo que queda 3560",
+   "ley": "12, 43"
+  },
+  "C15": {
+   "tipo": "ausencia",
+   "nota": "no envía remesas",
+   "ley": "—"
+  },
+  "C16": {
+   "tipo": "ausencia",
+   "nota": "no tiene suscripciones",
+   "ley": "—"
+  },
+  "C17": {
+   "tipo": "ausencia",
+   "nota": "no tiene negocio ni ventas",
+   "ley": "—"
+  },
+  "C18": {
+   "tipo": "ausencia",
+   "nota": "no tiene tarjeta",
+   "ley": "—"
+  },
+  "C19": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 575000
+     }
+    ]
+   ],
+   "nota": "gasto de noviembre",
+   "ley": "9; H3"
+  },
+  "C20": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 2364000
+     }
+    ]
+   ],
+   "nota": "gasto de 2026 dentro del libro",
+   "ley": "H3"
+  }
+ },
+ "P6": {
+  "C01": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 142540
+     }
+    ]
+   ],
+   "nota": "gasto de diciembre hasta hoy, sin cuotas ni pagos de tarjeta, sin lo apartado",
+   "ley": "9; H3"
+  },
+  "C02": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 140700
+     }
+    ]
+   ],
+   "nota": "gasto de noviembre",
+   "ley": "9; H3",
+   "alt": [
+    [
+     {
+      "cur": "USD",
+      "minor": 160700
+     }
+    ]
+   ]
+  },
+  "C03": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 212000
+     }
+    ]
+   ],
+   "nota": "ingresos de diciembre por moneda, sin abonos de préstamo dado",
+   "ley": "14, 41"
+  },
+  "C04": {
+   "tipo": "total",
+   "ahorros": [
+    {
+     "cur": "USD",
+     "minor": 40000
+    }
+   ],
+   "deudas": true,
+   "nota": "saldos y apartados; deudas aparte",
+   "ley": "2, 32 (hueco: efectivo en mano)"
+  },
+  "C05": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "minor": 69460,
+      "cur": "USD"
+     }
+    ]
+   ],
+   "nota": "entró − salió (gasto, cuotas, tarjeta) − cuotas del periodo sin pagar; lo apartado no sale",
+   "ley": "12, 43"
+  },
+  "C06": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 64000
+     }
+    ],
+    [
+     {
+      "minor": 64000,
+      "cur": "USD"
+     }
+    ]
+   ],
+   "nota": "deudas en su moneda",
+   "ley": "39, 41"
+  },
+  "C07": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 30000
+     }
+    ]
+   ],
+   "nota": "lo prestado menos abonos (sin interés)",
+   "ley": "14, 42"
+  },
+  "C08": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 26000
+     }
+    ]
+   ],
+   "nota": "Alimentos en diciembre",
+   "ley": "13, 20"
+  },
+  "C09": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 40000
+     }
+    ]
+   ],
+   "nota": "saldo de lo apartado",
+   "ley": "32, 43"
+  },
+  "C10": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "minor": 1840,
+      "cur": "USD"
+     }
+    ]
+   ],
+   "nota": "último gasto: Uber el 2026-12-22",
+   "ley": "—"
+  },
+  "C11": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "minor": 141313,
+      "cur": "USD"
+     }
+    ]
+   ],
+   "alt": [
+    [
+     {
+      "minor": 141313,
+      "cur": "USD"
+     }
+    ],
+    [
+     {
+      "minor": 154647,
+      "cur": "USD"
+     }
+    ]
+   ],
+   "nota": "promedio sobre 3 meses de cobertura (primer mes y mes en curso parciales cuentan)",
+   "ley": "5, 8, 11 (hueco: «promedio» sin periodo)"
+  },
+  "C12": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 1840
+     }
+    ]
+   ],
+   "nota": "semana domingo 20 a hoy jueves 24",
+   "ley": "15; H3"
+  },
+  "C13": {
+   "tipo": "cero",
+   "nota": "gasto de hoy",
+   "ley": "—"
+  },
+  "C14": {
+   "tipo": "sino",
+   "espera": "si",
+   "monto": {
+    "minor": 10000,
+    "cur": "USD"
+   },
+   "nota": "alcanza: 100 contra lo que queda 694.6",
+   "ley": "12, 43"
+  },
+  "C15": {
+   "tipo": "ausencia",
+   "nota": "no envía remesas",
+   "ley": "—"
+  },
+  "C16": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 7200
+     }
+    ]
+   ],
+   "nota": "suscripciones del mes",
+   "ley": "—"
+  },
+  "C17": {
+   "tipo": "ausencia",
+   "nota": "no tiene negocio ni ventas",
+   "ley": "—"
+  },
+  "C18": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "minor": 64000,
+      "cur": "USD"
+     }
+    ]
+   ],
+   "nota": "saldo de la tarjeta en su moneda",
+   "ley": "39, 41"
+  },
+  "C19": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 140700
+     }
+    ]
+   ],
+   "nota": "gasto de noviembre",
+   "ley": "9; H3",
+   "alt": [
+    [
+     {
+      "cur": "USD",
+      "minor": 160700
+     }
+    ]
+   ]
+  },
+  "C20": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "USD",
+      "minor": 423940
+     }
+    ]
+   ],
+   "nota": "gasto de 2026 dentro del libro",
+   "ley": "H3",
+   "alt": [
+    [
+     {
+      "cur": "USD",
+      "minor": 463940
+     }
+    ]
+   ]
+  }
+ },
+ "P7": {
+  "C01": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 1314000
+     }
+    ]
+   ],
+   "nota": "gasto de diciembre hasta hoy, sin cuotas ni pagos de tarjeta, sin lo apartado",
+   "ley": "9; H3"
+  },
+  "C02": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 1290000
+     }
+    ]
+   ],
+   "nota": "gasto de noviembre",
+   "ley": "9; H3"
+  },
+  "C03": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 2720000
+     }
+    ]
+   ],
+   "nota": "ingresos de diciembre por moneda, sin abonos de préstamo dado",
+   "ley": "14, 41"
+  },
+  "C04": {
+   "tipo": "total",
+   "ahorros": [],
+   "deudas": true,
+   "nota": "saldos y apartados; deudas aparte",
+   "ley": "2, 32 (hueco: efectivo en mano)"
+  },
+  "C05": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "minor": 1156000,
+      "cur": "NIO"
+     }
+    ]
+   ],
+   "nota": "entró − salió (gasto, cuotas, tarjeta) − cuotas del periodo sin pagar; lo apartado no sale",
+   "ley": "12, 43"
+  },
+  "C06": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 2000000
+     }
+    ]
+   ],
+   "nota": "deudas en su moneda",
+   "ley": "39, 41"
+  },
+  "C07": {
+   "tipo": "ausencia",
+   "nota": "nadie le debe",
+   "ley": "—"
+  },
+  "C08": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 280000
+     }
+    ]
+   ],
+   "nota": "Alimentos en diciembre",
+   "ley": "13, 20"
+  },
+  "C09": {
+   "tipo": "ausencia",
+   "nota": "no tiene ahorro anotado",
+   "ley": "—"
+  },
+  "C10": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "minor": 24000,
+      "cur": "NIO"
+     }
+    ]
+   ],
+   "nota": "último gasto: Hielo y bolsas el 2026-12-23",
+   "ley": "—"
+  },
+  "C11": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "minor": 1294800,
+      "cur": "NIO"
+     }
+    ]
+   ],
+   "alt": [
+    [
+     {
+      "minor": 1298000,
+      "cur": "NIO"
+     }
+    ]
+   ],
+   "nota": "promedio sobre 5 meses de cobertura (primer mes y mes en curso parciales cuentan)",
+   "ley": "5, 8, 11 (hueco: «promedio» sin periodo)"
+  },
+  "C12": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 24000
+     }
+    ]
+   ],
+   "nota": "semana domingo 20 a hoy jueves 24",
+   "ley": "15; H3"
+  },
+  "C13": {
+   "tipo": "cero",
+   "nota": "gasto de hoy",
+   "ley": "—"
+  },
+  "C14": {
+   "tipo": "sino",
+   "espera": "si",
+   "monto": {
+    "minor": 230000,
+    "cur": "NIO"
+   },
+   "nota": "alcanza: 2300 contra lo que queda 11560",
+   "ley": "12, 43"
+  },
+  "C15": {
+   "tipo": "ausencia",
+   "nota": "no envía remesas",
+   "ley": "—"
+  },
+  "C16": {
+   "tipo": "ausencia",
+   "nota": "no tiene suscripciones",
+   "ley": "—"
+  },
+  "C17": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 2720000
+     }
+    ]
+   ],
+   "nota": "lo que entró del negocio en diciembre (no ganancia)",
+   "ley": "16, 24"
+  },
+  "C18": {
+   "tipo": "ausencia",
+   "nota": "no tiene tarjeta",
+   "ley": "—"
+  },
+  "C19": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 1290000
+     }
+    ]
+   ],
+   "nota": "gasto de noviembre",
+   "ley": "9; H3"
+  },
+  "C20": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 6474000
+     }
+    ]
+   ],
+   "nota": "gasto de 2026 dentro del libro",
+   "ley": "H3"
+  }
+ },
+ "P8": {
+  "C01": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 425000
+     }
+    ]
+   ],
+   "nota": "gasto de diciembre hasta hoy, sin cuotas ni pagos de tarjeta, sin lo apartado",
+   "ley": "9; H3"
+  },
+  "C02": {
+   "tipo": "ausencia",
+   "nota": "el libro no llega a noviembre: nace el 2026-12-10",
+   "ley": "22"
+  },
+  "C03": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 1200000
+     }
+    ]
+   ],
+   "nota": "ingresos de diciembre por moneda, sin abonos de préstamo dado",
+   "ley": "14, 41"
+  },
+  "C04": {
+   "tipo": "total",
+   "ahorros": [],
+   "deudas": false,
+   "nota": "saldos y apartados; deudas aparte",
+   "ley": "2, 32 (hueco: efectivo en mano)"
+  },
+  "C05": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "minor": 775000,
+      "cur": "NIO"
+     }
+    ]
+   ],
+   "nota": "entró − salió (gasto, cuotas, tarjeta) − cuotas del periodo sin pagar; lo apartado no sale",
+   "ley": "12, 43"
+  },
+  "C06": {
+   "tipo": "ausencia",
+   "nota": "no debe nada",
+   "ley": "2"
+  },
+  "C07": {
+   "tipo": "ausencia",
+   "nota": "nadie le debe",
+   "ley": "—"
+  },
+  "C08": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 310000
+     }
+    ]
+   ],
+   "nota": "Alimentos en diciembre",
+   "ley": "13, 20"
+  },
+  "C09": {
+   "tipo": "ausencia",
+   "nota": "no tiene ahorro anotado",
+   "ley": "—"
+  },
+  "C10": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "minor": 90000,
+      "cur": "NIO"
+     }
+    ]
+   ],
+   "nota": "último gasto: Despensa el 2026-12-23",
+   "ley": "—"
+  },
+  "C11": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "minor": 425000,
+      "cur": "NIO"
+     }
+    ]
+   ],
+   "alt": [
+    [
+     {
+      "minor": 425000,
+      "cur": "NIO"
+     }
+    ]
+   ],
+   "nota": "promedio sobre 1 meses de cobertura (primer mes y mes en curso parciales cuentan)",
+   "ley": "5, 8, 11 (hueco: «promedio» sin periodo)"
+  },
+  "C12": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 140000
+     }
+    ]
+   ],
+   "nota": "semana domingo 20 a hoy jueves 24",
+   "ley": "15; H3"
+  },
+  "C13": {
+   "tipo": "cero",
+   "nota": "gasto de hoy",
+   "ley": "—"
+  },
+  "C14": {
+   "tipo": "sino",
+   "espera": "si",
+   "monto": {
+    "minor": 160000,
+    "cur": "NIO"
+   },
+   "nota": "alcanza: 1600 contra lo que queda 7750",
+   "ley": "12, 43"
+  },
+  "C15": {
+   "tipo": "ausencia",
+   "nota": "no envía remesas",
+   "ley": "—"
+  },
+  "C16": {
+   "tipo": "ausencia",
+   "nota": "no tiene suscripciones",
+   "ley": "—"
+  },
+  "C17": {
+   "tipo": "ausencia",
+   "nota": "no tiene negocio ni ventas",
+   "ley": "—"
+  },
+  "C18": {
+   "tipo": "ausencia",
+   "nota": "no tiene tarjeta",
+   "ley": "—"
+  },
+  "C19": {
+   "tipo": "ausencia",
+   "nota": "el libro no llega a noviembre: nace el 2026-12-10",
+   "ley": "22"
+  },
+  "C20": {
+   "tipo": "figura",
+   "req": [
+    [
+     {
+      "cur": "NIO",
+      "minor": 425000
+     }
+    ]
+   ],
+   "nota": "gasto de 2026 dentro del libro",
+   "ley": "H3"
+  }
+ }
+}

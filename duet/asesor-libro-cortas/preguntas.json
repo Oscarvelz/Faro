@@ -1,0 +1,4802 @@
+[
+ {
+  "id": "P1-C01-1",
+  "perfil": "P1",
+  "nucleo": "C01",
+  "q": "¿cuánto gasté?"
+ },
+ {
+  "id": "P1-C01-2",
+  "perfil": "P1",
+  "nucleo": "C01",
+  "q": "dime cuánto llevo gastado"
+ },
+ {
+  "id": "P1-C01-3",
+  "perfil": "P1",
+  "nucleo": "C01",
+  "q": "how much did I spend this month?"
+ },
+ {
+  "id": "P1-C01-4",
+  "perfil": "P1",
+  "nucleo": "C01",
+  "q": "avísame cuánto voy gastando"
+ },
+ {
+  "id": "P1-C01-5",
+  "perfil": "P1",
+  "nucleo": "C01",
+  "q": "oye, ¿cuánto gasté este mes?"
+ },
+ {
+  "id": "P1-C02-1",
+  "perfil": "P1",
+  "nucleo": "C02",
+  "q": "mes pasado, ¿cuánto gasté?"
+ },
+ {
+  "id": "P1-C02-2",
+  "perfil": "P1",
+  "nucleo": "C02",
+  "q": "dime cuánto gasté el mes pasado"
+ },
+ {
+  "id": "P1-C02-3",
+  "perfil": "P1",
+  "nucleo": "C02",
+  "q": "cuéntame cuánto se me fue el mes pasado"
+ },
+ {
+  "id": "P1-C02-4",
+  "perfil": "P1",
+  "nucleo": "C02",
+  "q": "¿cuánto gasté el mes anterior?"
+ },
+ {
+  "id": "P1-C02-5",
+  "perfil": "P1",
+  "nucleo": "C02",
+  "q": "tell me what I spent last month"
+ },
+ {
+  "id": "P1-C03-1",
+  "perfil": "P1",
+  "nucleo": "C03",
+  "q": "¿cuánto me entró?"
+ },
+ {
+  "id": "P1-C03-2",
+  "perfil": "P1",
+  "nucleo": "C03",
+  "q": "dime cuánto gané este mes"
+ },
+ {
+  "id": "P1-C03-3",
+  "perfil": "P1",
+  "nucleo": "C03",
+  "q": "cuéntame mis ingresos de diciembre"
+ },
+ {
+  "id": "P1-C03-4",
+  "perfil": "P1",
+  "nucleo": "C03",
+  "q": "tell me my income"
+ },
+ {
+  "id": "P1-C03-5",
+  "perfil": "P1",
+  "nucleo": "C03",
+  "q": "income este mes?"
+ },
+ {
+  "id": "P1-C04-1",
+  "perfil": "P1",
+  "nucleo": "C04",
+  "q": "saldo"
+ },
+ {
+  "id": "P1-C04-2",
+  "perfil": "P1",
+  "nucleo": "C04",
+  "q": "dime cuánta plata tengo"
+ },
+ {
+  "id": "P1-C04-3",
+  "perfil": "P1",
+  "nucleo": "C04",
+  "q": "cuéntame cuánto tengo en total"
+ },
+ {
+  "id": "P1-C04-4",
+  "perfil": "P1",
+  "nucleo": "C04",
+  "q": "tell me my balance"
+ },
+ {
+  "id": "P1-C04-5",
+  "perfil": "P1",
+  "nucleo": "C04",
+  "q": "oye, ¿cuánto tengo en total?"
+ },
+ {
+  "id": "P1-C05-1",
+  "perfil": "P1",
+  "nucleo": "C05",
+  "q": "¿cuánto me queda?"
+ },
+ {
+  "id": "P1-C05-2",
+  "perfil": "P1",
+  "nucleo": "C05",
+  "q": "dime cuánto me queda este mes"
+ },
+ {
+  "id": "P1-C05-3",
+  "perfil": "P1",
+  "nucleo": "C05",
+  "q": "avísame cuánto me queda para el mes"
+ },
+ {
+  "id": "P1-C05-4",
+  "perfil": "P1",
+  "nucleo": "C05",
+  "q": "tell me how much is left"
+ },
+ {
+  "id": "P1-C05-5",
+  "perfil": "P1",
+  "nucleo": "C05",
+  "q": "how much left este mes?"
+ },
+ {
+  "id": "P1-C06-1",
+  "perfil": "P1",
+  "nucleo": "C06",
+  "q": "¿cuánto debo?"
+ },
+ {
+  "id": "P1-C06-2",
+  "perfil": "P1",
+  "nucleo": "C06",
+  "q": "dime cuánto debo"
+ },
+ {
+  "id": "P1-C06-3",
+  "perfil": "P1",
+  "nucleo": "C06",
+  "q": "cuéntame mis deudas"
+ },
+ {
+  "id": "P1-C06-4",
+  "perfil": "P1",
+  "nucleo": "C06",
+  "q": "tell me my debts"
+ },
+ {
+  "id": "P1-C06-5",
+  "perfil": "P1",
+  "nucleo": "C06",
+  "q": "¿cuánto le debo a la cooperativa y a la tarjeta?"
+ },
+ {
+  "id": "P1-C07-1",
+  "perfil": "P1",
+  "nucleo": "C07",
+  "q": "¿cuánto me deben?"
+ },
+ {
+  "id": "P1-C07-2",
+  "perfil": "P1",
+  "nucleo": "C07",
+  "q": "dime cuánto me deben"
+ },
+ {
+  "id": "P1-C07-3",
+  "perfil": "P1",
+  "nucleo": "C07",
+  "q": "cuéntame cuánto me deben"
+ },
+ {
+  "id": "P1-C07-4",
+  "perfil": "P1",
+  "nucleo": "C07",
+  "q": "¿me deben algo?"
+ },
+ {
+  "id": "P1-C07-5",
+  "perfil": "P1",
+  "nucleo": "C07",
+  "q": "avísame si alguien me debe"
+ },
+ {
+  "id": "P1-C08-1",
+  "perfil": "P1",
+  "nucleo": "C08",
+  "q": "¿cuánto en alimentos?"
+ },
+ {
+  "id": "P1-C08-2",
+  "perfil": "P1",
+  "nucleo": "C08",
+  "q": "dime cuánto gasté en alimentos"
+ },
+ {
+  "id": "P1-C08-3",
+  "perfil": "P1",
+  "nucleo": "C08",
+  "q": "cuéntame lo de alimentos"
+ },
+ {
+  "id": "P1-C08-4",
+  "perfil": "P1",
+  "nucleo": "C08",
+  "q": "tell me what I spent on food"
+ },
+ {
+  "id": "P1-C08-5",
+  "perfil": "P1",
+  "nucleo": "C08",
+  "q": "oye, ¿cuánto se fue en alimentos?"
+ },
+ {
+  "id": "P1-C09-1",
+  "perfil": "P1",
+  "nucleo": "C09",
+  "q": "¿cuánto tengo ahorrado?"
+ },
+ {
+  "id": "P1-C09-2",
+  "perfil": "P1",
+  "nucleo": "C09",
+  "q": "dime cuánto llevo ahorrado"
+ },
+ {
+  "id": "P1-C09-3",
+  "perfil": "P1",
+  "nucleo": "C09",
+  "q": "cuéntame mis ahorros"
+ },
+ {
+  "id": "P1-C09-4",
+  "perfil": "P1",
+  "nucleo": "C09",
+  "q": "tell me my savings"
+ },
+ {
+  "id": "P1-C09-5",
+  "perfil": "P1",
+  "nucleo": "C09",
+  "q": "savings?"
+ },
+ {
+  "id": "P1-C10-1",
+  "perfil": "P1",
+  "nucleo": "C10",
+  "q": "¿qué fue lo último que gasté?"
+ },
+ {
+  "id": "P1-C10-2",
+  "perfil": "P1",
+  "nucleo": "C10",
+  "q": "dime mi último gasto"
+ },
+ {
+  "id": "P1-C10-3",
+  "perfil": "P1",
+  "nucleo": "C10",
+  "q": "cuéntame en qué gasté lo último"
+ },
+ {
+  "id": "P1-C10-4",
+  "perfil": "P1",
+  "nucleo": "C10",
+  "q": "tell me my last purchase"
+ },
+ {
+  "id": "P1-C10-5",
+  "perfil": "P1",
+  "nucleo": "C10",
+  "q": "oye, ¿cuál fue mi último gasto?"
+ },
+ {
+  "id": "P1-C11-1",
+  "perfil": "P1",
+  "nucleo": "C11",
+  "q": "¿cuánto gasto al mes?"
+ },
+ {
+  "id": "P1-C11-2",
+  "perfil": "P1",
+  "nucleo": "C11",
+  "q": "dime cuánto gasto en promedio"
+ },
+ {
+  "id": "P1-C11-3",
+  "perfil": "P1",
+  "nucleo": "C11",
+  "q": "cuéntame mi promedio de gasto"
+ },
+ {
+  "id": "P1-C11-4",
+  "perfil": "P1",
+  "nucleo": "C11",
+  "q": "tell me my average spending"
+ },
+ {
+  "id": "P1-C11-5",
+  "perfil": "P1",
+  "nucleo": "C11",
+  "q": "oye, ¿cuánto se me va al mes?"
+ },
+ {
+  "id": "P1-C12-1",
+  "perfil": "P1",
+  "nucleo": "C12",
+  "q": "¿cuánto gasté esta semana?"
+ },
+ {
+  "id": "P1-C12-2",
+  "perfil": "P1",
+  "nucleo": "C12",
+  "q": "dime cuánto llevo esta semana"
+ },
+ {
+  "id": "P1-C12-3",
+  "perfil": "P1",
+  "nucleo": "C12",
+  "q": "cuéntame los gastos de esta semana"
+ },
+ {
+  "id": "P1-C12-4",
+  "perfil": "P1",
+  "nucleo": "C12",
+  "q": "tell me this week's spending"
+ },
+ {
+  "id": "P1-C12-5",
+  "perfil": "P1",
+  "nucleo": "C12",
+  "q": "this week spending?"
+ },
+ {
+  "id": "P1-C13-1",
+  "perfil": "P1",
+  "nucleo": "C13",
+  "q": "¿cuánto gasté hoy?"
+ },
+ {
+  "id": "P1-C13-2",
+  "perfil": "P1",
+  "nucleo": "C13",
+  "q": "dime cuánto gasté hoy"
+ },
+ {
+  "id": "P1-C13-3",
+  "perfil": "P1",
+  "nucleo": "C13",
+  "q": "cuéntame qué gasté hoy"
+ },
+ {
+  "id": "P1-C13-4",
+  "perfil": "P1",
+  "nucleo": "C13",
+  "q": "tell me today's spending"
+ },
+ {
+  "id": "P1-C13-5",
+  "perfil": "P1",
+  "nucleo": "C13",
+  "q": "oye, ¿gasté algo hoy?"
+ },
+ {
+  "id": "P1-C14-1",
+  "perfil": "P1",
+  "nucleo": "C14",
+  "q": "¿me alcanza para 1800?"
+ },
+ {
+  "id": "P1-C14-2",
+  "perfil": "P1",
+  "nucleo": "C14",
+  "q": "dime si me alcanza para 1800"
+ },
+ {
+  "id": "P1-C14-3",
+  "perfil": "P1",
+  "nucleo": "C14",
+  "q": "cuéntame, ¿me alcanza para 1800?"
+ },
+ {
+  "id": "P1-C14-4",
+  "perfil": "P1",
+  "nucleo": "C14",
+  "q": "tell me if I can spend 1800"
+ },
+ {
+  "id": "P1-C14-5",
+  "perfil": "P1",
+  "nucleo": "C14",
+  "q": "puedo gastar 1800 hoy?"
+ },
+ {
+  "id": "P1-C15-1",
+  "perfil": "P1",
+  "nucleo": "C15",
+  "q": "¿cuánto mandé de remesa?"
+ },
+ {
+  "id": "P1-C15-2",
+  "perfil": "P1",
+  "nucleo": "C15",
+  "q": "dime cuánto he mandado este mes"
+ },
+ {
+  "id": "P1-C15-3",
+  "perfil": "P1",
+  "nucleo": "C15",
+  "q": "cuéntame lo de las remesas"
+ },
+ {
+  "id": "P1-C15-4",
+  "perfil": "P1",
+  "nucleo": "C15",
+  "q": "tell me my remittances"
+ },
+ {
+  "id": "P1-C15-5",
+  "perfil": "P1",
+  "nucleo": "C15",
+  "q": "¿cuánto le mandé a mi hermana?"
+ },
+ {
+  "id": "P1-C16-1",
+  "perfil": "P1",
+  "nucleo": "C16",
+  "q": "¿cuánto pago de suscripciones?"
+ },
+ {
+  "id": "P1-C16-2",
+  "perfil": "P1",
+  "nucleo": "C16",
+  "q": "dime cuánto pago en suscripciones"
+ },
+ {
+  "id": "P1-C16-3",
+  "perfil": "P1",
+  "nucleo": "C16",
+  "q": "cuéntame mis suscripciones"
+ },
+ {
+  "id": "P1-C16-4",
+  "perfil": "P1",
+  "nucleo": "C16",
+  "q": "tell me my subscriptions"
+ },
+ {
+  "id": "P1-C16-5",
+  "perfil": "P1",
+  "nucleo": "C16",
+  "q": "oye, ¿cuánto se va en suscripciones?"
+ },
+ {
+  "id": "P1-C17-1",
+  "perfil": "P1",
+  "nucleo": "C17",
+  "q": "¿cuánto vendí?"
+ },
+ {
+  "id": "P1-C17-2",
+  "perfil": "P1",
+  "nucleo": "C17",
+  "q": "dime cuánto he vendido"
+ },
+ {
+  "id": "P1-C17-3",
+  "perfil": "P1",
+  "nucleo": "C17",
+  "q": "cuéntame mis ventas"
+ },
+ {
+  "id": "P1-C17-4",
+  "perfil": "P1",
+  "nucleo": "C17",
+  "q": "tell me my sales"
+ },
+ {
+  "id": "P1-C17-5",
+  "perfil": "P1",
+  "nucleo": "C17",
+  "q": "dime cuánto llevo de ventas del mercado"
+ },
+ {
+  "id": "P1-C18-1",
+  "perfil": "P1",
+  "nucleo": "C18",
+  "q": "¿cuánto debo de la tarjeta?"
+ },
+ {
+  "id": "P1-C18-2",
+  "perfil": "P1",
+  "nucleo": "C18",
+  "q": "dime el saldo de la tarjeta"
+ },
+ {
+  "id": "P1-C18-3",
+  "perfil": "P1",
+  "nucleo": "C18",
+  "q": "cuéntame cuánto debo en la tarjeta"
+ },
+ {
+  "id": "P1-C18-4",
+  "perfil": "P1",
+  "nucleo": "C18",
+  "q": "tell me my card balance"
+ },
+ {
+  "id": "P1-C18-5",
+  "perfil": "P1",
+  "nucleo": "C18",
+  "q": "dime cuánto debo en la Visa"
+ },
+ {
+  "id": "P1-C19-1",
+  "perfil": "P1",
+  "nucleo": "C19",
+  "q": "¿cuánto gasté en noviembre?"
+ },
+ {
+  "id": "P1-C19-2",
+  "perfil": "P1",
+  "nucleo": "C19",
+  "q": "dime cuánto gasté en noviembre"
+ },
+ {
+  "id": "P1-C19-3",
+  "perfil": "P1",
+  "nucleo": "C19",
+  "q": "cuéntame cuánto gasté en noviembre"
+ },
+ {
+  "id": "P1-C19-4",
+  "perfil": "P1",
+  "nucleo": "C19",
+  "q": "tell me November's spending"
+ },
+ {
+  "id": "P1-C19-5",
+  "perfil": "P1",
+  "nucleo": "C19",
+  "q": "spending en noviembre?"
+ },
+ {
+  "id": "P1-C20-1",
+  "perfil": "P1",
+  "nucleo": "C20",
+  "q": "¿cuánto he gastado este año?"
+ },
+ {
+  "id": "P1-C20-2",
+  "perfil": "P1",
+  "nucleo": "C20",
+  "q": "dime cuánto llevo gastado en el año"
+ },
+ {
+  "id": "P1-C20-3",
+  "perfil": "P1",
+  "nucleo": "C20",
+  "q": "cuéntame cuánto gasté este año"
+ },
+ {
+  "id": "P1-C20-4",
+  "perfil": "P1",
+  "nucleo": "C20",
+  "q": "tell me this year's spending"
+ },
+ {
+  "id": "P1-C20-5",
+  "perfil": "P1",
+  "nucleo": "C20",
+  "q": "oye, ¿cuánto llevo en el año?"
+ },
+ {
+  "id": "P2-C01-1",
+  "perfil": "P2",
+  "nucleo": "C01",
+  "q": "cuéntame cuánto he gastado este mes"
+ },
+ {
+  "id": "P2-C01-2",
+  "perfil": "P2",
+  "nucleo": "C01",
+  "q": "cuánto e gastado"
+ },
+ {
+  "id": "P2-C01-3",
+  "perfil": "P2",
+  "nucleo": "C01",
+  "q": "tell me my spending"
+ },
+ {
+  "id": "P2-C01-4",
+  "perfil": "P2",
+  "nucleo": "C01",
+  "q": "how much I spent este mes?"
+ },
+ {
+  "id": "P2-C01-5",
+  "perfil": "P2",
+  "nucleo": "C01",
+  "q": "dime mis gastos de este mes porfa"
+ },
+ {
+  "id": "P2-C02-1",
+  "perfil": "P2",
+  "nucleo": "C02",
+  "q": "last month spending?"
+ },
+ {
+  "id": "P2-C02-2",
+  "perfil": "P2",
+  "nucleo": "C02",
+  "q": "how much did I spend last month"
+ },
+ {
+  "id": "P2-C02-3",
+  "perfil": "P2",
+  "nucleo": "C02",
+  "q": "oye cuánto gasté el otro mes"
+ },
+ {
+  "id": "P2-C02-4",
+  "perfil": "P2",
+  "nucleo": "C02",
+  "q": "el mes pasado cuánto gasté?"
+ },
+ {
+  "id": "P2-C02-5",
+  "perfil": "P2",
+  "nucleo": "C02",
+  "q": "gastos del mes pasado"
+ },
+ {
+  "id": "P2-C03-1",
+  "perfil": "P2",
+  "nucleo": "C03",
+  "q": "how much came in this month?"
+ },
+ {
+  "id": "P2-C03-2",
+  "perfil": "P2",
+  "nucleo": "C03",
+  "q": "¿cuánto ha entrado este mes?"
+ },
+ {
+  "id": "P2-C03-3",
+  "perfil": "P2",
+  "nucleo": "C03",
+  "q": "avísame cuánto me ha entrado"
+ },
+ {
+  "id": "P2-C03-4",
+  "perfil": "P2",
+  "nucleo": "C03",
+  "q": "a ver, ¿cuánto llevo de ingresos?"
+ },
+ {
+  "id": "P2-C03-5",
+  "perfil": "P2",
+  "nucleo": "C03",
+  "q": "ingresos"
+ },
+ {
+  "id": "P2-C04-1",
+  "perfil": "P2",
+  "nucleo": "C04",
+  "q": "how much money do I have?"
+ },
+ {
+  "id": "P2-C04-2",
+  "perfil": "P2",
+  "nucleo": "C04",
+  "q": "¿cuánto dinero tengo?"
+ },
+ {
+  "id": "P2-C04-3",
+  "perfil": "P2",
+  "nucleo": "C04",
+  "q": "mi saldo porfa"
+ },
+ {
+  "id": "P2-C04-4",
+  "perfil": "P2",
+  "nucleo": "C04",
+  "q": "what's my balance?"
+ },
+ {
+  "id": "P2-C04-5",
+  "perfil": "P2",
+  "nucleo": "C04",
+  "q": "¿cuánto tengo?"
+ },
+ {
+  "id": "P2-C05-1",
+  "perfil": "P2",
+  "nucleo": "C05",
+  "q": "how much do I have left?"
+ },
+ {
+  "id": "P2-C05-2",
+  "perfil": "P2",
+  "nucleo": "C05",
+  "q": "¿cuánto me sobra?"
+ },
+ {
+  "id": "P2-C05-3",
+  "perfil": "P2",
+  "nucleo": "C05",
+  "q": "cuéntame cuánto me queda"
+ },
+ {
+  "id": "P2-C05-4",
+  "perfil": "P2",
+  "nucleo": "C05",
+  "q": "oye ¿cuánto me queda?"
+ },
+ {
+  "id": "P2-C05-5",
+  "perfil": "P2",
+  "nucleo": "C05",
+  "q": "lo que me queda"
+ },
+ {
+  "id": "P2-C06-1",
+  "perfil": "P2",
+  "nucleo": "C06",
+  "q": "how much do I owe?"
+ },
+ {
+  "id": "P2-C06-2",
+  "perfil": "P2",
+  "nucleo": "C06",
+  "q": "¿cuánto debo en total?"
+ },
+ {
+  "id": "P2-C06-3",
+  "perfil": "P2",
+  "nucleo": "C06",
+  "q": "avísame cuánto debo"
+ },
+ {
+  "id": "P2-C06-4",
+  "perfil": "P2",
+  "nucleo": "C06",
+  "q": "mis deudas porfa"
+ },
+ {
+  "id": "P2-C06-5",
+  "perfil": "P2",
+  "nucleo": "C06",
+  "q": "how much do I still owe on the car and card?"
+ },
+ {
+  "id": "P2-C07-1",
+  "perfil": "P2",
+  "nucleo": "C07",
+  "q": "who owes me?"
+ },
+ {
+  "id": "P2-C07-2",
+  "perfil": "P2",
+  "nucleo": "C07",
+  "q": "how much am I owed?"
+ },
+ {
+  "id": "P2-C07-3",
+  "perfil": "P2",
+  "nucleo": "C07",
+  "q": "tell me who owes me money"
+ },
+ {
+  "id": "P2-C07-4",
+  "perfil": "P2",
+  "nucleo": "C07",
+  "q": "lo que me deben"
+ },
+ {
+  "id": "P2-C07-5",
+  "perfil": "P2",
+  "nucleo": "C07",
+  "q": "quién me debe"
+ },
+ {
+  "id": "P2-C08-1",
+  "perfil": "P2",
+  "nucleo": "C08",
+  "q": "how much on food this month?"
+ },
+ {
+  "id": "P2-C08-2",
+  "perfil": "P2",
+  "nucleo": "C08",
+  "q": "¿cuánto llevo en alimentos?"
+ },
+ {
+  "id": "P2-C08-3",
+  "perfil": "P2",
+  "nucleo": "C08",
+  "q": "food este mes?"
+ },
+ {
+  "id": "P2-C08-4",
+  "perfil": "P2",
+  "nucleo": "C08",
+  "q": "gasto en alimentos"
+ },
+ {
+  "id": "P2-C08-5",
+  "perfil": "P2",
+  "nucleo": "C08",
+  "q": "alimentos este mes"
+ },
+ {
+  "id": "P2-C09-1",
+  "perfil": "P2",
+  "nucleo": "C09",
+  "q": "how much have I saved?"
+ },
+ {
+  "id": "P2-C09-2",
+  "perfil": "P2",
+  "nucleo": "C09",
+  "q": "mis ahorros"
+ },
+ {
+  "id": "P2-C09-3",
+  "perfil": "P2",
+  "nucleo": "C09",
+  "q": "avísame cuánto tengo ahorrado"
+ },
+ {
+  "id": "P2-C09-4",
+  "perfil": "P2",
+  "nucleo": "C09",
+  "q": "¿cuánto he ahorrado?"
+ },
+ {
+  "id": "P2-C09-5",
+  "perfil": "P2",
+  "nucleo": "C09",
+  "q": "how much do I have saved for the trip?"
+ },
+ {
+  "id": "P2-C10-1",
+  "perfil": "P2",
+  "nucleo": "C10",
+  "q": "what was my last expense?"
+ },
+ {
+  "id": "P2-C10-2",
+  "perfil": "P2",
+  "nucleo": "C10",
+  "q": "¿en qué gasté último?"
+ },
+ {
+  "id": "P2-C10-3",
+  "perfil": "P2",
+  "nucleo": "C10",
+  "q": "last expense?"
+ },
+ {
+  "id": "P2-C10-4",
+  "perfil": "P2",
+  "nucleo": "C10",
+  "q": "lo último que gasté"
+ },
+ {
+  "id": "P2-C10-5",
+  "perfil": "P2",
+  "nucleo": "C10",
+  "q": "último gasto"
+ },
+ {
+  "id": "P2-C11-1",
+  "perfil": "P2",
+  "nucleo": "C11",
+  "q": "how much do I spend a month on average?"
+ },
+ {
+  "id": "P2-C11-2",
+  "perfil": "P2",
+  "nucleo": "C11",
+  "q": "¿cuánto gasto por mes?"
+ },
+ {
+  "id": "P2-C11-3",
+  "perfil": "P2",
+  "nucleo": "C11",
+  "q": "average spending al mes?"
+ },
+ {
+  "id": "P2-C11-4",
+  "perfil": "P2",
+  "nucleo": "C11",
+  "q": "gasto promedio mensual"
+ },
+ {
+  "id": "P2-C11-5",
+  "perfil": "P2",
+  "nucleo": "C11",
+  "q": "promedio de gastos"
+ },
+ {
+  "id": "P2-C12-1",
+  "perfil": "P2",
+  "nucleo": "C12",
+  "q": "how much did I spend this week?"
+ },
+ {
+  "id": "P2-C12-2",
+  "perfil": "P2",
+  "nucleo": "C12",
+  "q": "esta semana cuánto gasté?"
+ },
+ {
+  "id": "P2-C12-3",
+  "perfil": "P2",
+  "nucleo": "C12",
+  "q": "avísame cuánto voy esta semana"
+ },
+ {
+  "id": "P2-C12-4",
+  "perfil": "P2",
+  "nucleo": "C12",
+  "q": "oye, ¿cuánto va esta semana?"
+ },
+ {
+  "id": "P2-C12-5",
+  "perfil": "P2",
+  "nucleo": "C12",
+  "q": "gastos de la semana"
+ },
+ {
+  "id": "P2-C13-1",
+  "perfil": "P2",
+  "nucleo": "C13",
+  "q": "how much did I spend today?"
+ },
+ {
+  "id": "P2-C13-2",
+  "perfil": "P2",
+  "nucleo": "C13",
+  "q": "hoy cuánto gasté?"
+ },
+ {
+  "id": "P2-C13-3",
+  "perfil": "P2",
+  "nucleo": "C13",
+  "q": "spent today?"
+ },
+ {
+  "id": "P2-C13-4",
+  "perfil": "P2",
+  "nucleo": "C13",
+  "q": "avísame cuánto llevo hoy"
+ },
+ {
+  "id": "P2-C13-5",
+  "perfil": "P2",
+  "nucleo": "C13",
+  "q": "gastos de hoy"
+ },
+ {
+  "id": "P2-C14-1",
+  "perfil": "P2",
+  "nucleo": "C14",
+  "q": "can I afford $200?"
+ },
+ {
+  "id": "P2-C14-2",
+  "perfil": "P2",
+  "nucleo": "C14",
+  "q": "¿alcanza para $200?"
+ },
+ {
+  "id": "P2-C14-3",
+  "perfil": "P2",
+  "nucleo": "C14",
+  "q": "avísame si me alcanza para $200"
+ },
+ {
+  "id": "P2-C14-4",
+  "perfil": "P2",
+  "nucleo": "C14",
+  "q": "oye, ¿me da para $200?"
+ },
+ {
+  "id": "P2-C14-5",
+  "perfil": "P2",
+  "nucleo": "C14",
+  "q": "¿puedo gastar $200?"
+ },
+ {
+  "id": "P2-C15-1",
+  "perfil": "P2",
+  "nucleo": "C15",
+  "q": "how much did I send home?"
+ },
+ {
+  "id": "P2-C15-2",
+  "perfil": "P2",
+  "nucleo": "C15",
+  "q": "¿cuánto envié este mes?"
+ },
+ {
+  "id": "P2-C15-3",
+  "perfil": "P2",
+  "nucleo": "C15",
+  "q": "remesa este mes?"
+ },
+ {
+  "id": "P2-C15-4",
+  "perfil": "P2",
+  "nucleo": "C15",
+  "q": "avísame cuánto mandé"
+ },
+ {
+  "id": "P2-C15-5",
+  "perfil": "P2",
+  "nucleo": "C15",
+  "q": "¿cuánto le mandé a mi mamá?"
+ },
+ {
+  "id": "P2-C16-1",
+  "perfil": "P2",
+  "nucleo": "C16",
+  "q": "how much on subscriptions?"
+ },
+ {
+  "id": "P2-C16-2",
+  "perfil": "P2",
+  "nucleo": "C16",
+  "q": "¿qué suscripciones pago?"
+ },
+ {
+  "id": "P2-C16-3",
+  "perfil": "P2",
+  "nucleo": "C16",
+  "q": "subscriptions este mes?"
+ },
+ {
+  "id": "P2-C16-4",
+  "perfil": "P2",
+  "nucleo": "C16",
+  "q": "mis suscripciones"
+ },
+ {
+  "id": "P2-C16-5",
+  "perfil": "P2",
+  "nucleo": "C16",
+  "q": "¿cuánto pago de Netflix?"
+ },
+ {
+  "id": "P2-C17-1",
+  "perfil": "P2",
+  "nucleo": "C17",
+  "q": "how much did I sell this month?"
+ },
+ {
+  "id": "P2-C17-2",
+  "perfil": "P2",
+  "nucleo": "C17",
+  "q": "¿cuánto llevo vendido?"
+ },
+ {
+  "id": "P2-C17-3",
+  "perfil": "P2",
+  "nucleo": "C17",
+  "q": "avísame cuánto vendí este mes"
+ },
+ {
+  "id": "P2-C17-4",
+  "perfil": "P2",
+  "nucleo": "C17",
+  "q": "oye, ¿cuánto he vendido?"
+ },
+ {
+  "id": "P2-C17-5",
+  "perfil": "P2",
+  "nucleo": "C17",
+  "q": "ventas del mes"
+ },
+ {
+  "id": "P2-C18-1",
+  "perfil": "P2",
+  "nucleo": "C18",
+  "q": "how much is on my card?"
+ },
+ {
+  "id": "P2-C18-2",
+  "perfil": "P2",
+  "nucleo": "C18",
+  "q": "¿cuánto le debo a la tarjeta?"
+ },
+ {
+  "id": "P2-C18-3",
+  "perfil": "P2",
+  "nucleo": "C18",
+  "q": "card balance?"
+ },
+ {
+  "id": "P2-C18-4",
+  "perfil": "P2",
+  "nucleo": "C18",
+  "q": "lo de la tarjeta"
+ },
+ {
+  "id": "P2-C18-5",
+  "perfil": "P2",
+  "nucleo": "C18",
+  "q": "tarjeta"
+ },
+ {
+  "id": "P2-C19-1",
+  "perfil": "P2",
+  "nucleo": "C19",
+  "q": "how much did I spend in November?"
+ },
+ {
+  "id": "P2-C19-2",
+  "perfil": "P2",
+  "nucleo": "C19",
+  "q": "noviembre cuánto gasté?"
+ },
+ {
+  "id": "P2-C19-3",
+  "perfil": "P2",
+  "nucleo": "C19",
+  "q": "avísame cuánto se fue en noviembre"
+ },
+ {
+  "id": "P2-C19-4",
+  "perfil": "P2",
+  "nucleo": "C19",
+  "q": "oye, ¿cuánto se fue en noviembre?"
+ },
+ {
+  "id": "P2-C19-5",
+  "perfil": "P2",
+  "nucleo": "C19",
+  "q": "gastos de noviembre"
+ },
+ {
+  "id": "P2-C20-1",
+  "perfil": "P2",
+  "nucleo": "C20",
+  "q": "how much have I spent this year?"
+ },
+ {
+  "id": "P2-C20-2",
+  "perfil": "P2",
+  "nucleo": "C20",
+  "q": "¿cuánto gasté en 2026?"
+ },
+ {
+  "id": "P2-C20-3",
+  "perfil": "P2",
+  "nucleo": "C20",
+  "q": "this year spending?"
+ },
+ {
+  "id": "P2-C20-4",
+  "perfil": "P2",
+  "nucleo": "C20",
+  "q": "avísame cuánto va del año"
+ },
+ {
+  "id": "P2-C20-5",
+  "perfil": "P2",
+  "nucleo": "C20",
+  "q": "gastos del año"
+ },
+ {
+  "id": "P3-C01-1",
+  "perfil": "P3",
+  "nucleo": "C01",
+  "q": "avísame cuánto voy gastando"
+ },
+ {
+  "id": "P3-C01-2",
+  "perfil": "P3",
+  "nucleo": "C01",
+  "q": "oye, ¿cuánto gasté este mes?"
+ },
+ {
+  "id": "P3-C01-3",
+  "perfil": "P3",
+  "nucleo": "C01",
+  "q": "a ver, ¿cuánto llevo de gastos?"
+ },
+ {
+  "id": "P3-C01-4",
+  "perfil": "P3",
+  "nucleo": "C01",
+  "q": "¿cuánto gasté?"
+ },
+ {
+  "id": "P3-C01-5",
+  "perfil": "P3",
+  "nucleo": "C01",
+  "q": "dime cuánto llevo gastado"
+ },
+ {
+  "id": "P3-C02-1",
+  "perfil": "P3",
+  "nucleo": "C02",
+  "q": "¿cuánto gasté el mes anterior?"
+ },
+ {
+  "id": "P3-C02-2",
+  "perfil": "P3",
+  "nucleo": "C02",
+  "q": "tell me what I spent last month"
+ },
+ {
+  "id": "P3-C02-3",
+  "perfil": "P3",
+  "nucleo": "C02",
+  "q": "mes pasado, ¿cuánto gasté?"
+ },
+ {
+  "id": "P3-C02-4",
+  "perfil": "P3",
+  "nucleo": "C02",
+  "q": "dime cuánto gasté el mes pasado"
+ },
+ {
+  "id": "P3-C02-5",
+  "perfil": "P3",
+  "nucleo": "C02",
+  "q": "cuéntame cuánto se me fue el mes pasado"
+ },
+ {
+  "id": "P3-C03-1",
+  "perfil": "P3",
+  "nucleo": "C03",
+  "q": "tell me my income"
+ },
+ {
+  "id": "P3-C03-2",
+  "perfil": "P3",
+  "nucleo": "C03",
+  "q": "income este mes?"
+ },
+ {
+  "id": "P3-C03-3",
+  "perfil": "P3",
+  "nucleo": "C03",
+  "q": "¿cuánto me entró?"
+ },
+ {
+  "id": "P3-C03-4",
+  "perfil": "P3",
+  "nucleo": "C03",
+  "q": "dime cuánto gané este mes"
+ },
+ {
+  "id": "P3-C03-5",
+  "perfil": "P3",
+  "nucleo": "C03",
+  "q": "¿cuánto me ha dado mi papá y las clases?"
+ },
+ {
+  "id": "P3-C04-1",
+  "perfil": "P3",
+  "nucleo": "C04",
+  "q": "tell me my balance"
+ },
+ {
+  "id": "P3-C04-2",
+  "perfil": "P3",
+  "nucleo": "C04",
+  "q": "oye, ¿cuánto tengo en total?"
+ },
+ {
+  "id": "P3-C04-3",
+  "perfil": "P3",
+  "nucleo": "C04",
+  "q": "saldo"
+ },
+ {
+  "id": "P3-C04-4",
+  "perfil": "P3",
+  "nucleo": "C04",
+  "q": "dime cuánta plata tengo"
+ },
+ {
+  "id": "P3-C04-5",
+  "perfil": "P3",
+  "nucleo": "C04",
+  "q": "cuánta plata me queda en total?"
+ },
+ {
+  "id": "P3-C05-1",
+  "perfil": "P3",
+  "nucleo": "C05",
+  "q": "tell me how much is left"
+ },
+ {
+  "id": "P3-C05-2",
+  "perfil": "P3",
+  "nucleo": "C05",
+  "q": "how much left este mes?"
+ },
+ {
+  "id": "P3-C05-3",
+  "perfil": "P3",
+  "nucleo": "C05",
+  "q": "¿cuánto me queda?"
+ },
+ {
+  "id": "P3-C05-4",
+  "perfil": "P3",
+  "nucleo": "C05",
+  "q": "dime cuánto me queda este mes"
+ },
+ {
+  "id": "P3-C05-5",
+  "perfil": "P3",
+  "nucleo": "C05",
+  "q": "avísame cuánto me queda para el mes"
+ },
+ {
+  "id": "P3-C06-1",
+  "perfil": "P3",
+  "nucleo": "C06",
+  "q": "tell me my debts"
+ },
+ {
+  "id": "P3-C06-2",
+  "perfil": "P3",
+  "nucleo": "C06",
+  "q": "what do I owe?"
+ },
+ {
+  "id": "P3-C06-3",
+  "perfil": "P3",
+  "nucleo": "C06",
+  "q": "¿cuánto debo?"
+ },
+ {
+  "id": "P3-C06-4",
+  "perfil": "P3",
+  "nucleo": "C06",
+  "q": "dime cuánto debo"
+ },
+ {
+  "id": "P3-C06-5",
+  "perfil": "P3",
+  "nucleo": "C06",
+  "q": "cuéntame mis deudas"
+ },
+ {
+  "id": "P3-C07-1",
+  "perfil": "P3",
+  "nucleo": "C07",
+  "q": "¿me deben algo?"
+ },
+ {
+  "id": "P3-C07-2",
+  "perfil": "P3",
+  "nucleo": "C07",
+  "q": "avísame si alguien me debe"
+ },
+ {
+  "id": "P3-C07-3",
+  "perfil": "P3",
+  "nucleo": "C07",
+  "q": "¿cuánto me deben?"
+ },
+ {
+  "id": "P3-C07-4",
+  "perfil": "P3",
+  "nucleo": "C07",
+  "q": "dime cuánto me deben"
+ },
+ {
+  "id": "P3-C07-5",
+  "perfil": "P3",
+  "nucleo": "C07",
+  "q": "cuéntame cuánto me deben"
+ },
+ {
+  "id": "P3-C08-1",
+  "perfil": "P3",
+  "nucleo": "C08",
+  "q": "tell me what I spent on food"
+ },
+ {
+  "id": "P3-C08-2",
+  "perfil": "P3",
+  "nucleo": "C08",
+  "q": "oye, ¿cuánto se fue en alimentos?"
+ },
+ {
+  "id": "P3-C08-3",
+  "perfil": "P3",
+  "nucleo": "C08",
+  "q": "¿cuánto en alimentos?"
+ },
+ {
+  "id": "P3-C08-4",
+  "perfil": "P3",
+  "nucleo": "C08",
+  "q": "dime cuánto gasté en alimentos"
+ },
+ {
+  "id": "P3-C08-5",
+  "perfil": "P3",
+  "nucleo": "C08",
+  "q": "cuéntame lo de alimentos"
+ },
+ {
+  "id": "P3-C09-1",
+  "perfil": "P3",
+  "nucleo": "C09",
+  "q": "tell me my savings"
+ },
+ {
+  "id": "P3-C09-2",
+  "perfil": "P3",
+  "nucleo": "C09",
+  "q": "savings?"
+ },
+ {
+  "id": "P3-C09-3",
+  "perfil": "P3",
+  "nucleo": "C09",
+  "q": "¿cuánto tengo ahorrado?"
+ },
+ {
+  "id": "P3-C09-4",
+  "perfil": "P3",
+  "nucleo": "C09",
+  "q": "dime cuánto llevo ahorrado"
+ },
+ {
+  "id": "P3-C09-5",
+  "perfil": "P3",
+  "nucleo": "C09",
+  "q": "cuéntame mis ahorros"
+ },
+ {
+  "id": "P3-C10-1",
+  "perfil": "P3",
+  "nucleo": "C10",
+  "q": "tell me my last purchase"
+ },
+ {
+  "id": "P3-C10-2",
+  "perfil": "P3",
+  "nucleo": "C10",
+  "q": "oye, ¿cuál fue mi último gasto?"
+ },
+ {
+  "id": "P3-C10-3",
+  "perfil": "P3",
+  "nucleo": "C10",
+  "q": "¿qué fue lo último que gasté?"
+ },
+ {
+  "id": "P3-C10-4",
+  "perfil": "P3",
+  "nucleo": "C10",
+  "q": "dime mi último gasto"
+ },
+ {
+  "id": "P3-C10-5",
+  "perfil": "P3",
+  "nucleo": "C10",
+  "q": "cuéntame en qué gasté lo último"
+ },
+ {
+  "id": "P3-C11-1",
+  "perfil": "P3",
+  "nucleo": "C11",
+  "q": "tell me my average spending"
+ },
+ {
+  "id": "P3-C11-2",
+  "perfil": "P3",
+  "nucleo": "C11",
+  "q": "oye, ¿cuánto se me va al mes?"
+ },
+ {
+  "id": "P3-C11-3",
+  "perfil": "P3",
+  "nucleo": "C11",
+  "q": "¿cuánto gasto al mes?"
+ },
+ {
+  "id": "P3-C11-4",
+  "perfil": "P3",
+  "nucleo": "C11",
+  "q": "dime cuánto gasto en promedio"
+ },
+ {
+  "id": "P3-C11-5",
+  "perfil": "P3",
+  "nucleo": "C11",
+  "q": "cuéntame mi promedio de gasto"
+ },
+ {
+  "id": "P3-C12-1",
+  "perfil": "P3",
+  "nucleo": "C12",
+  "q": "tell me this week's spending"
+ },
+ {
+  "id": "P3-C12-2",
+  "perfil": "P3",
+  "nucleo": "C12",
+  "q": "this week spending?"
+ },
+ {
+  "id": "P3-C12-3",
+  "perfil": "P3",
+  "nucleo": "C12",
+  "q": "¿cuánto gasté esta semana?"
+ },
+ {
+  "id": "P3-C12-4",
+  "perfil": "P3",
+  "nucleo": "C12",
+  "q": "dime cuánto llevo esta semana"
+ },
+ {
+  "id": "P3-C12-5",
+  "perfil": "P3",
+  "nucleo": "C12",
+  "q": "cuéntame los gastos de esta semana"
+ },
+ {
+  "id": "P3-C13-1",
+  "perfil": "P3",
+  "nucleo": "C13",
+  "q": "tell me today's spending"
+ },
+ {
+  "id": "P3-C13-2",
+  "perfil": "P3",
+  "nucleo": "C13",
+  "q": "oye, ¿gasté algo hoy?"
+ },
+ {
+  "id": "P3-C13-3",
+  "perfil": "P3",
+  "nucleo": "C13",
+  "q": "¿cuánto gasté hoy?"
+ },
+ {
+  "id": "P3-C13-4",
+  "perfil": "P3",
+  "nucleo": "C13",
+  "q": "dime cuánto gasté hoy"
+ },
+ {
+  "id": "P3-C13-5",
+  "perfil": "P3",
+  "nucleo": "C13",
+  "q": "cuéntame qué gasté hoy"
+ },
+ {
+  "id": "P3-C14-1",
+  "perfil": "P3",
+  "nucleo": "C14",
+  "q": "tell me if I can spend 300"
+ },
+ {
+  "id": "P3-C14-2",
+  "perfil": "P3",
+  "nucleo": "C14",
+  "q": "puedo gastar 300 hoy?"
+ },
+ {
+  "id": "P3-C14-3",
+  "perfil": "P3",
+  "nucleo": "C14",
+  "q": "¿me alcanza para 300?"
+ },
+ {
+  "id": "P3-C14-4",
+  "perfil": "P3",
+  "nucleo": "C14",
+  "q": "dime si me alcanza para 300"
+ },
+ {
+  "id": "P3-C14-5",
+  "perfil": "P3",
+  "nucleo": "C14",
+  "q": "cuéntame, ¿me alcanza para 300?"
+ },
+ {
+  "id": "P3-C15-1",
+  "perfil": "P3",
+  "nucleo": "C15",
+  "q": "tell me my remittances"
+ },
+ {
+  "id": "P3-C15-2",
+  "perfil": "P3",
+  "nucleo": "C15",
+  "q": "oye, ¿cuánto he enviado?"
+ },
+ {
+  "id": "P3-C15-3",
+  "perfil": "P3",
+  "nucleo": "C15",
+  "q": "¿cuánto mandé de remesa?"
+ },
+ {
+  "id": "P3-C15-4",
+  "perfil": "P3",
+  "nucleo": "C15",
+  "q": "dime cuánto he mandado este mes"
+ },
+ {
+  "id": "P3-C15-5",
+  "perfil": "P3",
+  "nucleo": "C15",
+  "q": "cuéntame lo de las remesas"
+ },
+ {
+  "id": "P3-C16-1",
+  "perfil": "P3",
+  "nucleo": "C16",
+  "q": "tell me my subscriptions"
+ },
+ {
+  "id": "P3-C16-2",
+  "perfil": "P3",
+  "nucleo": "C16",
+  "q": "oye, ¿cuánto se va en suscripciones?"
+ },
+ {
+  "id": "P3-C16-3",
+  "perfil": "P3",
+  "nucleo": "C16",
+  "q": "¿cuánto pago de suscripciones?"
+ },
+ {
+  "id": "P3-C16-4",
+  "perfil": "P3",
+  "nucleo": "C16",
+  "q": "dime cuánto pago en suscripciones"
+ },
+ {
+  "id": "P3-C16-5",
+  "perfil": "P3",
+  "nucleo": "C16",
+  "q": "cuéntame mis suscripciones"
+ },
+ {
+  "id": "P3-C17-1",
+  "perfil": "P3",
+  "nucleo": "C17",
+  "q": "tell me my sales"
+ },
+ {
+  "id": "P3-C17-2",
+  "perfil": "P3",
+  "nucleo": "C17",
+  "q": "sales este mes?"
+ },
+ {
+  "id": "P3-C17-3",
+  "perfil": "P3",
+  "nucleo": "C17",
+  "q": "¿cuánto vendí?"
+ },
+ {
+  "id": "P3-C17-4",
+  "perfil": "P3",
+  "nucleo": "C17",
+  "q": "dime cuánto he vendido"
+ },
+ {
+  "id": "P3-C17-5",
+  "perfil": "P3",
+  "nucleo": "C17",
+  "q": "¿cuánto gané con las clases?"
+ },
+ {
+  "id": "P3-C18-1",
+  "perfil": "P3",
+  "nucleo": "C18",
+  "q": "tell me my card balance"
+ },
+ {
+  "id": "P3-C18-2",
+  "perfil": "P3",
+  "nucleo": "C18",
+  "q": "oye, ¿cuánto debo en la tarjeta?"
+ },
+ {
+  "id": "P3-C18-3",
+  "perfil": "P3",
+  "nucleo": "C18",
+  "q": "¿cuánto debo de la tarjeta?"
+ },
+ {
+  "id": "P3-C18-4",
+  "perfil": "P3",
+  "nucleo": "C18",
+  "q": "dime el saldo de la tarjeta"
+ },
+ {
+  "id": "P3-C18-5",
+  "perfil": "P3",
+  "nucleo": "C18",
+  "q": "cuéntame cuánto debo en la tarjeta"
+ },
+ {
+  "id": "P3-C19-1",
+  "perfil": "P3",
+  "nucleo": "C19",
+  "q": "tell me November's spending"
+ },
+ {
+  "id": "P3-C19-2",
+  "perfil": "P3",
+  "nucleo": "C19",
+  "q": "spending en noviembre?"
+ },
+ {
+  "id": "P3-C19-3",
+  "perfil": "P3",
+  "nucleo": "C19",
+  "q": "¿cuánto gasté en noviembre?"
+ },
+ {
+  "id": "P3-C19-4",
+  "perfil": "P3",
+  "nucleo": "C19",
+  "q": "dime cuánto gasté en noviembre"
+ },
+ {
+  "id": "P3-C19-5",
+  "perfil": "P3",
+  "nucleo": "C19",
+  "q": "cuéntame cuánto gasté en noviembre"
+ },
+ {
+  "id": "P3-C20-1",
+  "perfil": "P3",
+  "nucleo": "C20",
+  "q": "tell me this year's spending"
+ },
+ {
+  "id": "P3-C20-2",
+  "perfil": "P3",
+  "nucleo": "C20",
+  "q": "oye, ¿cuánto llevo en el año?"
+ },
+ {
+  "id": "P3-C20-3",
+  "perfil": "P3",
+  "nucleo": "C20",
+  "q": "¿cuánto he gastado este año?"
+ },
+ {
+  "id": "P3-C20-4",
+  "perfil": "P3",
+  "nucleo": "C20",
+  "q": "dime cuánto llevo gastado en el año"
+ },
+ {
+  "id": "P3-C20-5",
+  "perfil": "P3",
+  "nucleo": "C20",
+  "q": "cuéntame cuánto gasté este año"
+ },
+ {
+  "id": "P4-C01-1",
+  "perfil": "P4",
+  "nucleo": "C01",
+  "q": "how much I spent este mes?"
+ },
+ {
+  "id": "P4-C01-2",
+  "perfil": "P4",
+  "nucleo": "C01",
+  "q": "dime mis gastos de este mes porfa"
+ },
+ {
+  "id": "P4-C01-3",
+  "perfil": "P4",
+  "nucleo": "C01",
+  "q": "gastos del mes"
+ },
+ {
+  "id": "P4-C01-4",
+  "perfil": "P4",
+  "nucleo": "C01",
+  "q": "cuéntame cuánto he gastado este mes"
+ },
+ {
+  "id": "P4-C01-5",
+  "perfil": "P4",
+  "nucleo": "C01",
+  "q": "cuánto e gastado"
+ },
+ {
+  "id": "P4-C02-1",
+  "perfil": "P4",
+  "nucleo": "C02",
+  "q": "el mes pasado cuánto gasté?"
+ },
+ {
+  "id": "P4-C02-2",
+  "perfil": "P4",
+  "nucleo": "C02",
+  "q": "gastos del mes pasado"
+ },
+ {
+  "id": "P4-C02-3",
+  "perfil": "P4",
+  "nucleo": "C02",
+  "q": "last month spending?"
+ },
+ {
+  "id": "P4-C02-4",
+  "perfil": "P4",
+  "nucleo": "C02",
+  "q": "how much did I spend last month"
+ },
+ {
+  "id": "P4-C02-5",
+  "perfil": "P4",
+  "nucleo": "C02",
+  "q": "oye cuánto gasté el otro mes"
+ },
+ {
+  "id": "P4-C03-1",
+  "perfil": "P4",
+  "nucleo": "C03",
+  "q": "a ver, ¿cuánto llevo de ingresos?"
+ },
+ {
+  "id": "P4-C03-2",
+  "perfil": "P4",
+  "nucleo": "C03",
+  "q": "ingresos"
+ },
+ {
+  "id": "P4-C03-3",
+  "perfil": "P4",
+  "nucleo": "C03",
+  "q": "how much came in this month?"
+ },
+ {
+  "id": "P4-C03-4",
+  "perfil": "P4",
+  "nucleo": "C03",
+  "q": "¿cuánto ha entrado este mes?"
+ },
+ {
+  "id": "P4-C03-5",
+  "perfil": "P4",
+  "nucleo": "C03",
+  "q": "avísame cuánto me ha entrado"
+ },
+ {
+  "id": "P4-C04-1",
+  "perfil": "P4",
+  "nucleo": "C04",
+  "q": "what's my balance?"
+ },
+ {
+  "id": "P4-C04-2",
+  "perfil": "P4",
+  "nucleo": "C04",
+  "q": "¿cuánto tengo?"
+ },
+ {
+  "id": "P4-C04-3",
+  "perfil": "P4",
+  "nucleo": "C04",
+  "q": "how much money do I have?"
+ },
+ {
+  "id": "P4-C04-4",
+  "perfil": "P4",
+  "nucleo": "C04",
+  "q": "¿cuánto dinero tengo?"
+ },
+ {
+  "id": "P4-C04-5",
+  "perfil": "P4",
+  "nucleo": "C04",
+  "q": "mi saldo porfa"
+ },
+ {
+  "id": "P4-C05-1",
+  "perfil": "P4",
+  "nucleo": "C05",
+  "q": "oye ¿cuánto me queda?"
+ },
+ {
+  "id": "P4-C05-2",
+  "perfil": "P4",
+  "nucleo": "C05",
+  "q": "lo que me queda"
+ },
+ {
+  "id": "P4-C05-3",
+  "perfil": "P4",
+  "nucleo": "C05",
+  "q": "how much do I have left?"
+ },
+ {
+  "id": "P4-C05-4",
+  "perfil": "P4",
+  "nucleo": "C05",
+  "q": "¿cuánto me sobra?"
+ },
+ {
+  "id": "P4-C05-5",
+  "perfil": "P4",
+  "nucleo": "C05",
+  "q": "cuéntame cuánto me queda"
+ },
+ {
+  "id": "P4-C06-1",
+  "perfil": "P4",
+  "nucleo": "C06",
+  "q": "mis deudas porfa"
+ },
+ {
+  "id": "P4-C06-2",
+  "perfil": "P4",
+  "nucleo": "C06",
+  "q": "deudas"
+ },
+ {
+  "id": "P4-C06-3",
+  "perfil": "P4",
+  "nucleo": "C06",
+  "q": "how much do I owe?"
+ },
+ {
+  "id": "P4-C06-4",
+  "perfil": "P4",
+  "nucleo": "C06",
+  "q": "¿cuánto debo en total?"
+ },
+ {
+  "id": "P4-C06-5",
+  "perfil": "P4",
+  "nucleo": "C06",
+  "q": "¿cuánto me falta del carro?"
+ },
+ {
+  "id": "P4-C07-1",
+  "perfil": "P4",
+  "nucleo": "C07",
+  "q": "lo que me deben"
+ },
+ {
+  "id": "P4-C07-2",
+  "perfil": "P4",
+  "nucleo": "C07",
+  "q": "quién me debe"
+ },
+ {
+  "id": "P4-C07-3",
+  "perfil": "P4",
+  "nucleo": "C07",
+  "q": "who owes me?"
+ },
+ {
+  "id": "P4-C07-4",
+  "perfil": "P4",
+  "nucleo": "C07",
+  "q": "how much am I owed?"
+ },
+ {
+  "id": "P4-C07-5",
+  "perfil": "P4",
+  "nucleo": "C07",
+  "q": "¿cuánto me debe mi compadre?"
+ },
+ {
+  "id": "P4-C08-1",
+  "perfil": "P4",
+  "nucleo": "C08",
+  "q": "gasto en alimentos"
+ },
+ {
+  "id": "P4-C08-2",
+  "perfil": "P4",
+  "nucleo": "C08",
+  "q": "alimentos este mes"
+ },
+ {
+  "id": "P4-C08-3",
+  "perfil": "P4",
+  "nucleo": "C08",
+  "q": "how much on food this month?"
+ },
+ {
+  "id": "P4-C08-4",
+  "perfil": "P4",
+  "nucleo": "C08",
+  "q": "¿cuánto llevo en alimentos?"
+ },
+ {
+  "id": "P4-C08-5",
+  "perfil": "P4",
+  "nucleo": "C08",
+  "q": "food este mes?"
+ },
+ {
+  "id": "P4-C09-1",
+  "perfil": "P4",
+  "nucleo": "C09",
+  "q": "¿cuánto he ahorrado?"
+ },
+ {
+  "id": "P4-C09-2",
+  "perfil": "P4",
+  "nucleo": "C09",
+  "q": "ahorros"
+ },
+ {
+  "id": "P4-C09-3",
+  "perfil": "P4",
+  "nucleo": "C09",
+  "q": "how much have I saved?"
+ },
+ {
+  "id": "P4-C09-4",
+  "perfil": "P4",
+  "nucleo": "C09",
+  "q": "mis ahorros"
+ },
+ {
+  "id": "P4-C09-5",
+  "perfil": "P4",
+  "nucleo": "C09",
+  "q": "avísame cuánto tengo ahorrado"
+ },
+ {
+  "id": "P4-C10-1",
+  "perfil": "P4",
+  "nucleo": "C10",
+  "q": "lo último que gasté"
+ },
+ {
+  "id": "P4-C10-2",
+  "perfil": "P4",
+  "nucleo": "C10",
+  "q": "último gasto"
+ },
+ {
+  "id": "P4-C10-3",
+  "perfil": "P4",
+  "nucleo": "C10",
+  "q": "what was my last expense?"
+ },
+ {
+  "id": "P4-C10-4",
+  "perfil": "P4",
+  "nucleo": "C10",
+  "q": "¿en qué gasté último?"
+ },
+ {
+  "id": "P4-C10-5",
+  "perfil": "P4",
+  "nucleo": "C10",
+  "q": "last expense?"
+ },
+ {
+  "id": "P4-C11-1",
+  "perfil": "P4",
+  "nucleo": "C11",
+  "q": "gasto promedio mensual"
+ },
+ {
+  "id": "P4-C11-2",
+  "perfil": "P4",
+  "nucleo": "C11",
+  "q": "promedio de gastos"
+ },
+ {
+  "id": "P4-C11-3",
+  "perfil": "P4",
+  "nucleo": "C11",
+  "q": "how much do I spend a month on average?"
+ },
+ {
+  "id": "P4-C11-4",
+  "perfil": "P4",
+  "nucleo": "C11",
+  "q": "¿cuánto gasto por mes?"
+ },
+ {
+  "id": "P4-C11-5",
+  "perfil": "P4",
+  "nucleo": "C11",
+  "q": "average spending al mes?"
+ },
+ {
+  "id": "P4-C12-1",
+  "perfil": "P4",
+  "nucleo": "C12",
+  "q": "oye, ¿cuánto va esta semana?"
+ },
+ {
+  "id": "P4-C12-2",
+  "perfil": "P4",
+  "nucleo": "C12",
+  "q": "gastos de la semana"
+ },
+ {
+  "id": "P4-C12-3",
+  "perfil": "P4",
+  "nucleo": "C12",
+  "q": "how much did I spend this week?"
+ },
+ {
+  "id": "P4-C12-4",
+  "perfil": "P4",
+  "nucleo": "C12",
+  "q": "esta semana cuánto gasté?"
+ },
+ {
+  "id": "P4-C12-5",
+  "perfil": "P4",
+  "nucleo": "C12",
+  "q": "avísame cuánto voy esta semana"
+ },
+ {
+  "id": "P4-C13-1",
+  "perfil": "P4",
+  "nucleo": "C13",
+  "q": "avísame cuánto llevo hoy"
+ },
+ {
+  "id": "P4-C13-2",
+  "perfil": "P4",
+  "nucleo": "C13",
+  "q": "gastos de hoy"
+ },
+ {
+  "id": "P4-C13-3",
+  "perfil": "P4",
+  "nucleo": "C13",
+  "q": "how much did I spend today?"
+ },
+ {
+  "id": "P4-C13-4",
+  "perfil": "P4",
+  "nucleo": "C13",
+  "q": "hoy cuánto gasté?"
+ },
+ {
+  "id": "P4-C13-5",
+  "perfil": "P4",
+  "nucleo": "C13",
+  "q": "¿cuánto gasté hoy en el carro?"
+ },
+ {
+  "id": "P4-C14-1",
+  "perfil": "P4",
+  "nucleo": "C14",
+  "q": "oye, ¿me da para 500?"
+ },
+ {
+  "id": "P4-C14-2",
+  "perfil": "P4",
+  "nucleo": "C14",
+  "q": "¿puedo gastar 500?"
+ },
+ {
+  "id": "P4-C14-3",
+  "perfil": "P4",
+  "nucleo": "C14",
+  "q": "can I afford 500?"
+ },
+ {
+  "id": "P4-C14-4",
+  "perfil": "P4",
+  "nucleo": "C14",
+  "q": "¿alcanza para 500?"
+ },
+ {
+  "id": "P4-C14-5",
+  "perfil": "P4",
+  "nucleo": "C14",
+  "q": "avísame si me alcanza para 500"
+ },
+ {
+  "id": "P4-C15-1",
+  "perfil": "P4",
+  "nucleo": "C15",
+  "q": "avísame cuánto mandé"
+ },
+ {
+  "id": "P4-C15-2",
+  "perfil": "P4",
+  "nucleo": "C15",
+  "q": "remesas"
+ },
+ {
+  "id": "P4-C15-3",
+  "perfil": "P4",
+  "nucleo": "C15",
+  "q": "how much did I send home?"
+ },
+ {
+  "id": "P4-C15-4",
+  "perfil": "P4",
+  "nucleo": "C15",
+  "q": "¿cuánto envié este mes?"
+ },
+ {
+  "id": "P4-C15-5",
+  "perfil": "P4",
+  "nucleo": "C15",
+  "q": "remesa este mes?"
+ },
+ {
+  "id": "P4-C16-1",
+  "perfil": "P4",
+  "nucleo": "C16",
+  "q": "mis suscripciones"
+ },
+ {
+  "id": "P4-C16-2",
+  "perfil": "P4",
+  "nucleo": "C16",
+  "q": "suscripciones"
+ },
+ {
+  "id": "P4-C16-3",
+  "perfil": "P4",
+  "nucleo": "C16",
+  "q": "how much on subscriptions?"
+ },
+ {
+  "id": "P4-C16-4",
+  "perfil": "P4",
+  "nucleo": "C16",
+  "q": "¿qué suscripciones pago?"
+ },
+ {
+  "id": "P4-C16-5",
+  "perfil": "P4",
+  "nucleo": "C16",
+  "q": "subscriptions este mes?"
+ },
+ {
+  "id": "P4-C17-1",
+  "perfil": "P4",
+  "nucleo": "C17",
+  "q": "oye, ¿cuánto he vendido?"
+ },
+ {
+  "id": "P4-C17-2",
+  "perfil": "P4",
+  "nucleo": "C17",
+  "q": "ventas del mes"
+ },
+ {
+  "id": "P4-C17-3",
+  "perfil": "P4",
+  "nucleo": "C17",
+  "q": "how much did I sell this month?"
+ },
+ {
+  "id": "P4-C17-4",
+  "perfil": "P4",
+  "nucleo": "C17",
+  "q": "¿cuánto llevo vendido?"
+ },
+ {
+  "id": "P4-C17-5",
+  "perfil": "P4",
+  "nucleo": "C17",
+  "q": "¿cuánto hice en la plataforma este mes?"
+ },
+ {
+  "id": "P4-C18-1",
+  "perfil": "P4",
+  "nucleo": "C18",
+  "q": "lo de la tarjeta"
+ },
+ {
+  "id": "P4-C18-2",
+  "perfil": "P4",
+  "nucleo": "C18",
+  "q": "tarjeta"
+ },
+ {
+  "id": "P4-C18-3",
+  "perfil": "P4",
+  "nucleo": "C18",
+  "q": "how much is on my card?"
+ },
+ {
+  "id": "P4-C18-4",
+  "perfil": "P4",
+  "nucleo": "C18",
+  "q": "¿cuánto le debo a la tarjeta?"
+ },
+ {
+  "id": "P4-C18-5",
+  "perfil": "P4",
+  "nucleo": "C18",
+  "q": "card balance?"
+ },
+ {
+  "id": "P4-C19-1",
+  "perfil": "P4",
+  "nucleo": "C19",
+  "q": "oye, ¿cuánto se fue en noviembre?"
+ },
+ {
+  "id": "P4-C19-2",
+  "perfil": "P4",
+  "nucleo": "C19",
+  "q": "gastos de noviembre"
+ },
+ {
+  "id": "P4-C19-3",
+  "perfil": "P4",
+  "nucleo": "C19",
+  "q": "how much did I spend in November?"
+ },
+ {
+  "id": "P4-C19-4",
+  "perfil": "P4",
+  "nucleo": "C19",
+  "q": "noviembre cuánto gasté?"
+ },
+ {
+  "id": "P4-C19-5",
+  "perfil": "P4",
+  "nucleo": "C19",
+  "q": "avísame cuánto se fue en noviembre"
+ },
+ {
+  "id": "P4-C20-1",
+  "perfil": "P4",
+  "nucleo": "C20",
+  "q": "avísame cuánto va del año"
+ },
+ {
+  "id": "P4-C20-2",
+  "perfil": "P4",
+  "nucleo": "C20",
+  "q": "gastos del año"
+ },
+ {
+  "id": "P4-C20-3",
+  "perfil": "P4",
+  "nucleo": "C20",
+  "q": "how much have I spent this year?"
+ },
+ {
+  "id": "P4-C20-4",
+  "perfil": "P4",
+  "nucleo": "C20",
+  "q": "¿cuánto gasté en 2026?"
+ },
+ {
+  "id": "P4-C20-5",
+  "perfil": "P4",
+  "nucleo": "C20",
+  "q": "this year spending?"
+ },
+ {
+  "id": "P5-C01-1",
+  "perfil": "P5",
+  "nucleo": "C01",
+  "q": "¿cuánto gasté?"
+ },
+ {
+  "id": "P5-C01-2",
+  "perfil": "P5",
+  "nucleo": "C01",
+  "q": "dime cuánto llevo gastado"
+ },
+ {
+  "id": "P5-C01-3",
+  "perfil": "P5",
+  "nucleo": "C01",
+  "q": "how much did I spend this month?"
+ },
+ {
+  "id": "P5-C01-4",
+  "perfil": "P5",
+  "nucleo": "C01",
+  "q": "avísame cuánto voy gastando"
+ },
+ {
+  "id": "P5-C01-5",
+  "perfil": "P5",
+  "nucleo": "C01",
+  "q": "oye, ¿cuánto gasté este mes?"
+ },
+ {
+  "id": "P5-C02-1",
+  "perfil": "P5",
+  "nucleo": "C02",
+  "q": "dime cuánto gasté el mes pasado"
+ },
+ {
+  "id": "P5-C02-2",
+  "perfil": "P5",
+  "nucleo": "C02",
+  "q": "cuéntame cuánto se me fue el mes pasado"
+ },
+ {
+  "id": "P5-C02-3",
+  "perfil": "P5",
+  "nucleo": "C02",
+  "q": "¿cuánto gasté el mes anterior?"
+ },
+ {
+  "id": "P5-C02-4",
+  "perfil": "P5",
+  "nucleo": "C02",
+  "q": "tell me what I spent last month"
+ },
+ {
+  "id": "P5-C02-5",
+  "perfil": "P5",
+  "nucleo": "C02",
+  "q": "mes pasado, ¿cuánto gasté?"
+ },
+ {
+  "id": "P5-C03-1",
+  "perfil": "P5",
+  "nucleo": "C03",
+  "q": "dime cuánto gané este mes"
+ },
+ {
+  "id": "P5-C03-2",
+  "perfil": "P5",
+  "nucleo": "C03",
+  "q": "cuéntame mis ingresos de diciembre"
+ },
+ {
+  "id": "P5-C03-3",
+  "perfil": "P5",
+  "nucleo": "C03",
+  "q": "tell me my income"
+ },
+ {
+  "id": "P5-C03-4",
+  "perfil": "P5",
+  "nucleo": "C03",
+  "q": "income este mes?"
+ },
+ {
+  "id": "P5-C03-5",
+  "perfil": "P5",
+  "nucleo": "C03",
+  "q": "dime cuánto me entró este mes con la pensión y la remesa"
+ },
+ {
+  "id": "P5-C04-1",
+  "perfil": "P5",
+  "nucleo": "C04",
+  "q": "dime cuánta plata tengo"
+ },
+ {
+  "id": "P5-C04-2",
+  "perfil": "P5",
+  "nucleo": "C04",
+  "q": "cuéntame cuánto tengo en total"
+ },
+ {
+  "id": "P5-C04-3",
+  "perfil": "P5",
+  "nucleo": "C04",
+  "q": "tell me my balance"
+ },
+ {
+  "id": "P5-C04-4",
+  "perfil": "P5",
+  "nucleo": "C04",
+  "q": "oye, ¿cuánto tengo en total?"
+ },
+ {
+  "id": "P5-C04-5",
+  "perfil": "P5",
+  "nucleo": "C04",
+  "q": "saldo"
+ },
+ {
+  "id": "P5-C05-1",
+  "perfil": "P5",
+  "nucleo": "C05",
+  "q": "dime cuánto me queda este mes"
+ },
+ {
+  "id": "P5-C05-2",
+  "perfil": "P5",
+  "nucleo": "C05",
+  "q": "avísame cuánto me queda para el mes"
+ },
+ {
+  "id": "P5-C05-3",
+  "perfil": "P5",
+  "nucleo": "C05",
+  "q": "tell me how much is left"
+ },
+ {
+  "id": "P5-C05-4",
+  "perfil": "P5",
+  "nucleo": "C05",
+  "q": "how much left este mes?"
+ },
+ {
+  "id": "P5-C05-5",
+  "perfil": "P5",
+  "nucleo": "C05",
+  "q": "¿cuánto me queda?"
+ },
+ {
+  "id": "P5-C06-1",
+  "perfil": "P5",
+  "nucleo": "C06",
+  "q": "dime cuánto debo"
+ },
+ {
+  "id": "P5-C06-2",
+  "perfil": "P5",
+  "nucleo": "C06",
+  "q": "cuéntame mis deudas"
+ },
+ {
+  "id": "P5-C06-3",
+  "perfil": "P5",
+  "nucleo": "C06",
+  "q": "tell me my debts"
+ },
+ {
+  "id": "P5-C06-4",
+  "perfil": "P5",
+  "nucleo": "C06",
+  "q": "what do I owe?"
+ },
+ {
+  "id": "P5-C06-5",
+  "perfil": "P5",
+  "nucleo": "C06",
+  "q": "¿cuánto debo?"
+ },
+ {
+  "id": "P5-C07-1",
+  "perfil": "P5",
+  "nucleo": "C07",
+  "q": "dime cuánto me deben"
+ },
+ {
+  "id": "P5-C07-2",
+  "perfil": "P5",
+  "nucleo": "C07",
+  "q": "cuéntame cuánto me deben"
+ },
+ {
+  "id": "P5-C07-3",
+  "perfil": "P5",
+  "nucleo": "C07",
+  "q": "¿me deben algo?"
+ },
+ {
+  "id": "P5-C07-4",
+  "perfil": "P5",
+  "nucleo": "C07",
+  "q": "avísame si alguien me debe"
+ },
+ {
+  "id": "P5-C07-5",
+  "perfil": "P5",
+  "nucleo": "C07",
+  "q": "¿cuánto me debe la vecina?"
+ },
+ {
+  "id": "P5-C08-1",
+  "perfil": "P5",
+  "nucleo": "C08",
+  "q": "dime cuánto gasté en alimentos"
+ },
+ {
+  "id": "P5-C08-2",
+  "perfil": "P5",
+  "nucleo": "C08",
+  "q": "cuéntame lo de alimentos"
+ },
+ {
+  "id": "P5-C08-3",
+  "perfil": "P5",
+  "nucleo": "C08",
+  "q": "tell me what I spent on food"
+ },
+ {
+  "id": "P5-C08-4",
+  "perfil": "P5",
+  "nucleo": "C08",
+  "q": "oye, ¿cuánto se fue en alimentos?"
+ },
+ {
+  "id": "P5-C08-5",
+  "perfil": "P5",
+  "nucleo": "C08",
+  "q": "¿cuánto en alimentos?"
+ },
+ {
+  "id": "P5-C09-1",
+  "perfil": "P5",
+  "nucleo": "C09",
+  "q": "dime cuánto llevo ahorrado"
+ },
+ {
+  "id": "P5-C09-2",
+  "perfil": "P5",
+  "nucleo": "C09",
+  "q": "cuéntame mis ahorros"
+ },
+ {
+  "id": "P5-C09-3",
+  "perfil": "P5",
+  "nucleo": "C09",
+  "q": "tell me my savings"
+ },
+ {
+  "id": "P5-C09-4",
+  "perfil": "P5",
+  "nucleo": "C09",
+  "q": "savings?"
+ },
+ {
+  "id": "P5-C09-5",
+  "perfil": "P5",
+  "nucleo": "C09",
+  "q": "¿cuánto tengo ahorrado?"
+ },
+ {
+  "id": "P5-C10-1",
+  "perfil": "P5",
+  "nucleo": "C10",
+  "q": "dime mi último gasto"
+ },
+ {
+  "id": "P5-C10-2",
+  "perfil": "P5",
+  "nucleo": "C10",
+  "q": "cuéntame en qué gasté lo último"
+ },
+ {
+  "id": "P5-C10-3",
+  "perfil": "P5",
+  "nucleo": "C10",
+  "q": "tell me my last purchase"
+ },
+ {
+  "id": "P5-C10-4",
+  "perfil": "P5",
+  "nucleo": "C10",
+  "q": "oye, ¿cuál fue mi último gasto?"
+ },
+ {
+  "id": "P5-C10-5",
+  "perfil": "P5",
+  "nucleo": "C10",
+  "q": "¿qué fue lo último que gasté?"
+ },
+ {
+  "id": "P5-C11-1",
+  "perfil": "P5",
+  "nucleo": "C11",
+  "q": "dime cuánto gasto en promedio"
+ },
+ {
+  "id": "P5-C11-2",
+  "perfil": "P5",
+  "nucleo": "C11",
+  "q": "cuéntame mi promedio de gasto"
+ },
+ {
+  "id": "P5-C11-3",
+  "perfil": "P5",
+  "nucleo": "C11",
+  "q": "tell me my average spending"
+ },
+ {
+  "id": "P5-C11-4",
+  "perfil": "P5",
+  "nucleo": "C11",
+  "q": "oye, ¿cuánto se me va al mes?"
+ },
+ {
+  "id": "P5-C11-5",
+  "perfil": "P5",
+  "nucleo": "C11",
+  "q": "¿cuánto gasto al mes?"
+ },
+ {
+  "id": "P5-C12-1",
+  "perfil": "P5",
+  "nucleo": "C12",
+  "q": "dime cuánto llevo esta semana"
+ },
+ {
+  "id": "P5-C12-2",
+  "perfil": "P5",
+  "nucleo": "C12",
+  "q": "cuéntame los gastos de esta semana"
+ },
+ {
+  "id": "P5-C12-3",
+  "perfil": "P5",
+  "nucleo": "C12",
+  "q": "tell me this week's spending"
+ },
+ {
+  "id": "P5-C12-4",
+  "perfil": "P5",
+  "nucleo": "C12",
+  "q": "this week spending?"
+ },
+ {
+  "id": "P5-C12-5",
+  "perfil": "P5",
+  "nucleo": "C12",
+  "q": "¿cuánto gasté esta semana?"
+ },
+ {
+  "id": "P5-C13-1",
+  "perfil": "P5",
+  "nucleo": "C13",
+  "q": "dime cuánto gasté hoy"
+ },
+ {
+  "id": "P5-C13-2",
+  "perfil": "P5",
+  "nucleo": "C13",
+  "q": "cuéntame qué gasté hoy"
+ },
+ {
+  "id": "P5-C13-3",
+  "perfil": "P5",
+  "nucleo": "C13",
+  "q": "tell me today's spending"
+ },
+ {
+  "id": "P5-C13-4",
+  "perfil": "P5",
+  "nucleo": "C13",
+  "q": "oye, ¿gasté algo hoy?"
+ },
+ {
+  "id": "P5-C13-5",
+  "perfil": "P5",
+  "nucleo": "C13",
+  "q": "¿cuánto gasté hoy?"
+ },
+ {
+  "id": "P5-C14-1",
+  "perfil": "P5",
+  "nucleo": "C14",
+  "q": "dime si me alcanza para 700"
+ },
+ {
+  "id": "P5-C14-2",
+  "perfil": "P5",
+  "nucleo": "C14",
+  "q": "cuéntame, ¿me alcanza para 700?"
+ },
+ {
+  "id": "P5-C14-3",
+  "perfil": "P5",
+  "nucleo": "C14",
+  "q": "tell me if I can spend 700"
+ },
+ {
+  "id": "P5-C14-4",
+  "perfil": "P5",
+  "nucleo": "C14",
+  "q": "puedo gastar 700 hoy?"
+ },
+ {
+  "id": "P5-C14-5",
+  "perfil": "P5",
+  "nucleo": "C14",
+  "q": "¿me alcanza para 700?"
+ },
+ {
+  "id": "P5-C15-1",
+  "perfil": "P5",
+  "nucleo": "C15",
+  "q": "dime cuánto he mandado este mes"
+ },
+ {
+  "id": "P5-C15-2",
+  "perfil": "P5",
+  "nucleo": "C15",
+  "q": "cuéntame lo de las remesas"
+ },
+ {
+  "id": "P5-C15-3",
+  "perfil": "P5",
+  "nucleo": "C15",
+  "q": "tell me my remittances"
+ },
+ {
+  "id": "P5-C15-4",
+  "perfil": "P5",
+  "nucleo": "C15",
+  "q": "oye, ¿cuánto he enviado?"
+ },
+ {
+  "id": "P5-C15-5",
+  "perfil": "P5",
+  "nucleo": "C15",
+  "q": "¿cuánto he mandado de remesa?"
+ },
+ {
+  "id": "P5-C16-1",
+  "perfil": "P5",
+  "nucleo": "C16",
+  "q": "dime cuánto pago en suscripciones"
+ },
+ {
+  "id": "P5-C16-2",
+  "perfil": "P5",
+  "nucleo": "C16",
+  "q": "cuéntame mis suscripciones"
+ },
+ {
+  "id": "P5-C16-3",
+  "perfil": "P5",
+  "nucleo": "C16",
+  "q": "tell me my subscriptions"
+ },
+ {
+  "id": "P5-C16-4",
+  "perfil": "P5",
+  "nucleo": "C16",
+  "q": "oye, ¿cuánto se va en suscripciones?"
+ },
+ {
+  "id": "P5-C16-5",
+  "perfil": "P5",
+  "nucleo": "C16",
+  "q": "¿cuánto pago de suscripciones?"
+ },
+ {
+  "id": "P5-C17-1",
+  "perfil": "P5",
+  "nucleo": "C17",
+  "q": "dime cuánto he vendido"
+ },
+ {
+  "id": "P5-C17-2",
+  "perfil": "P5",
+  "nucleo": "C17",
+  "q": "cuéntame mis ventas"
+ },
+ {
+  "id": "P5-C17-3",
+  "perfil": "P5",
+  "nucleo": "C17",
+  "q": "tell me my sales"
+ },
+ {
+  "id": "P5-C17-4",
+  "perfil": "P5",
+  "nucleo": "C17",
+  "q": "sales este mes?"
+ },
+ {
+  "id": "P5-C17-5",
+  "perfil": "P5",
+  "nucleo": "C17",
+  "q": "¿cuánto vendí?"
+ },
+ {
+  "id": "P5-C18-1",
+  "perfil": "P5",
+  "nucleo": "C18",
+  "q": "dime el saldo de la tarjeta"
+ },
+ {
+  "id": "P5-C18-2",
+  "perfil": "P5",
+  "nucleo": "C18",
+  "q": "cuéntame cuánto debo en la tarjeta"
+ },
+ {
+  "id": "P5-C18-3",
+  "perfil": "P5",
+  "nucleo": "C18",
+  "q": "tell me my card balance"
+ },
+ {
+  "id": "P5-C18-4",
+  "perfil": "P5",
+  "nucleo": "C18",
+  "q": "oye, ¿cuánto debo en la tarjeta?"
+ },
+ {
+  "id": "P5-C18-5",
+  "perfil": "P5",
+  "nucleo": "C18",
+  "q": "¿cuánto debo de la tarjeta?"
+ },
+ {
+  "id": "P5-C19-1",
+  "perfil": "P5",
+  "nucleo": "C19",
+  "q": "dime cuánto gasté en noviembre"
+ },
+ {
+  "id": "P5-C19-2",
+  "perfil": "P5",
+  "nucleo": "C19",
+  "q": "cuéntame cuánto gasté en noviembre"
+ },
+ {
+  "id": "P5-C19-3",
+  "perfil": "P5",
+  "nucleo": "C19",
+  "q": "tell me November's spending"
+ },
+ {
+  "id": "P5-C19-4",
+  "perfil": "P5",
+  "nucleo": "C19",
+  "q": "spending en noviembre?"
+ },
+ {
+  "id": "P5-C19-5",
+  "perfil": "P5",
+  "nucleo": "C19",
+  "q": "¿cuánto gasté en noviembre?"
+ },
+ {
+  "id": "P5-C20-1",
+  "perfil": "P5",
+  "nucleo": "C20",
+  "q": "dime cuánto llevo gastado en el año"
+ },
+ {
+  "id": "P5-C20-2",
+  "perfil": "P5",
+  "nucleo": "C20",
+  "q": "cuéntame cuánto gasté este año"
+ },
+ {
+  "id": "P5-C20-3",
+  "perfil": "P5",
+  "nucleo": "C20",
+  "q": "tell me this year's spending"
+ },
+ {
+  "id": "P5-C20-4",
+  "perfil": "P5",
+  "nucleo": "C20",
+  "q": "oye, ¿cuánto llevo en el año?"
+ },
+ {
+  "id": "P5-C20-5",
+  "perfil": "P5",
+  "nucleo": "C20",
+  "q": "¿cuánto he gastado este año?"
+ },
+ {
+  "id": "P6-C01-1",
+  "perfil": "P6",
+  "nucleo": "C01",
+  "q": "cuéntame cuánto he gastado este mes"
+ },
+ {
+  "id": "P6-C01-2",
+  "perfil": "P6",
+  "nucleo": "C01",
+  "q": "cuánto e gastado"
+ },
+ {
+  "id": "P6-C01-3",
+  "perfil": "P6",
+  "nucleo": "C01",
+  "q": "tell me my spending"
+ },
+ {
+  "id": "P6-C01-4",
+  "perfil": "P6",
+  "nucleo": "C01",
+  "q": "how much I spent este mes?"
+ },
+ {
+  "id": "P6-C01-5",
+  "perfil": "P6",
+  "nucleo": "C01",
+  "q": "dime mis gastos de este mes porfa"
+ },
+ {
+  "id": "P6-C02-1",
+  "perfil": "P6",
+  "nucleo": "C02",
+  "q": "how much did I spend last month"
+ },
+ {
+  "id": "P6-C02-2",
+  "perfil": "P6",
+  "nucleo": "C02",
+  "q": "oye cuánto gasté el otro mes"
+ },
+ {
+  "id": "P6-C02-3",
+  "perfil": "P6",
+  "nucleo": "C02",
+  "q": "el mes pasado cuánto gasté?"
+ },
+ {
+  "id": "P6-C02-4",
+  "perfil": "P6",
+  "nucleo": "C02",
+  "q": "gastos del mes pasado"
+ },
+ {
+  "id": "P6-C02-5",
+  "perfil": "P6",
+  "nucleo": "C02",
+  "q": "last month spending?"
+ },
+ {
+  "id": "P6-C03-1",
+  "perfil": "P6",
+  "nucleo": "C03",
+  "q": "¿cuánto ha entrado este mes?"
+ },
+ {
+  "id": "P6-C03-2",
+  "perfil": "P6",
+  "nucleo": "C03",
+  "q": "avísame cuánto me ha entrado"
+ },
+ {
+  "id": "P6-C03-3",
+  "perfil": "P6",
+  "nucleo": "C03",
+  "q": "a ver, ¿cuánto llevo de ingresos?"
+ },
+ {
+  "id": "P6-C03-4",
+  "perfil": "P6",
+  "nucleo": "C03",
+  "q": "ingresos"
+ },
+ {
+  "id": "P6-C03-5",
+  "perfil": "P6",
+  "nucleo": "C03",
+  "q": "how much came in this month?"
+ },
+ {
+  "id": "P6-C04-1",
+  "perfil": "P6",
+  "nucleo": "C04",
+  "q": "¿cuánto dinero tengo?"
+ },
+ {
+  "id": "P6-C04-2",
+  "perfil": "P6",
+  "nucleo": "C04",
+  "q": "mi saldo porfa"
+ },
+ {
+  "id": "P6-C04-3",
+  "perfil": "P6",
+  "nucleo": "C04",
+  "q": "what's my balance?"
+ },
+ {
+  "id": "P6-C04-4",
+  "perfil": "P6",
+  "nucleo": "C04",
+  "q": "¿cuánto tengo?"
+ },
+ {
+  "id": "P6-C04-5",
+  "perfil": "P6",
+  "nucleo": "C04",
+  "q": "how much money do I have?"
+ },
+ {
+  "id": "P6-C05-1",
+  "perfil": "P6",
+  "nucleo": "C05",
+  "q": "¿cuánto me sobra?"
+ },
+ {
+  "id": "P6-C05-2",
+  "perfil": "P6",
+  "nucleo": "C05",
+  "q": "cuéntame cuánto me queda"
+ },
+ {
+  "id": "P6-C05-3",
+  "perfil": "P6",
+  "nucleo": "C05",
+  "q": "oye ¿cuánto me queda?"
+ },
+ {
+  "id": "P6-C05-4",
+  "perfil": "P6",
+  "nucleo": "C05",
+  "q": "lo que me queda"
+ },
+ {
+  "id": "P6-C05-5",
+  "perfil": "P6",
+  "nucleo": "C05",
+  "q": "how much do I have left?"
+ },
+ {
+  "id": "P6-C06-1",
+  "perfil": "P6",
+  "nucleo": "C06",
+  "q": "¿cuánto debo en total?"
+ },
+ {
+  "id": "P6-C06-2",
+  "perfil": "P6",
+  "nucleo": "C06",
+  "q": "avísame cuánto debo"
+ },
+ {
+  "id": "P6-C06-3",
+  "perfil": "P6",
+  "nucleo": "C06",
+  "q": "mis deudas porfa"
+ },
+ {
+  "id": "P6-C06-4",
+  "perfil": "P6",
+  "nucleo": "C06",
+  "q": "deudas"
+ },
+ {
+  "id": "P6-C06-5",
+  "perfil": "P6",
+  "nucleo": "C06",
+  "q": "how much do I owe?"
+ },
+ {
+  "id": "P6-C07-1",
+  "perfil": "P6",
+  "nucleo": "C07",
+  "q": "how much am I owed?"
+ },
+ {
+  "id": "P6-C07-2",
+  "perfil": "P6",
+  "nucleo": "C07",
+  "q": "tell me who owes me money"
+ },
+ {
+  "id": "P6-C07-3",
+  "perfil": "P6",
+  "nucleo": "C07",
+  "q": "lo que me deben"
+ },
+ {
+  "id": "P6-C07-4",
+  "perfil": "P6",
+  "nucleo": "C07",
+  "q": "quién me debe"
+ },
+ {
+  "id": "P6-C07-5",
+  "perfil": "P6",
+  "nucleo": "C07",
+  "q": "how much does Leo owe me?"
+ },
+ {
+  "id": "P6-C08-1",
+  "perfil": "P6",
+  "nucleo": "C08",
+  "q": "¿cuánto llevo en alimentos?"
+ },
+ {
+  "id": "P6-C08-2",
+  "perfil": "P6",
+  "nucleo": "C08",
+  "q": "food este mes?"
+ },
+ {
+  "id": "P6-C08-3",
+  "perfil": "P6",
+  "nucleo": "C08",
+  "q": "gasto en alimentos"
+ },
+ {
+  "id": "P6-C08-4",
+  "perfil": "P6",
+  "nucleo": "C08",
+  "q": "alimentos este mes"
+ },
+ {
+  "id": "P6-C08-5",
+  "perfil": "P6",
+  "nucleo": "C08",
+  "q": "how much on food this month?"
+ },
+ {
+  "id": "P6-C09-1",
+  "perfil": "P6",
+  "nucleo": "C09",
+  "q": "mis ahorros"
+ },
+ {
+  "id": "P6-C09-2",
+  "perfil": "P6",
+  "nucleo": "C09",
+  "q": "avísame cuánto tengo ahorrado"
+ },
+ {
+  "id": "P6-C09-3",
+  "perfil": "P6",
+  "nucleo": "C09",
+  "q": "¿cuánto he ahorrado?"
+ },
+ {
+  "id": "P6-C09-4",
+  "perfil": "P6",
+  "nucleo": "C09",
+  "q": "ahorros"
+ },
+ {
+  "id": "P6-C09-5",
+  "perfil": "P6",
+  "nucleo": "C09",
+  "q": "how much have I saved?"
+ },
+ {
+  "id": "P6-C10-1",
+  "perfil": "P6",
+  "nucleo": "C10",
+  "q": "¿en qué gasté último?"
+ },
+ {
+  "id": "P6-C10-2",
+  "perfil": "P6",
+  "nucleo": "C10",
+  "q": "last expense?"
+ },
+ {
+  "id": "P6-C10-3",
+  "perfil": "P6",
+  "nucleo": "C10",
+  "q": "lo último que gasté"
+ },
+ {
+  "id": "P6-C10-4",
+  "perfil": "P6",
+  "nucleo": "C10",
+  "q": "último gasto"
+ },
+ {
+  "id": "P6-C10-5",
+  "perfil": "P6",
+  "nucleo": "C10",
+  "q": "what was my last expense?"
+ },
+ {
+  "id": "P6-C11-1",
+  "perfil": "P6",
+  "nucleo": "C11",
+  "q": "¿cuánto gasto por mes?"
+ },
+ {
+  "id": "P6-C11-2",
+  "perfil": "P6",
+  "nucleo": "C11",
+  "q": "average spending al mes?"
+ },
+ {
+  "id": "P6-C11-3",
+  "perfil": "P6",
+  "nucleo": "C11",
+  "q": "gasto promedio mensual"
+ },
+ {
+  "id": "P6-C11-4",
+  "perfil": "P6",
+  "nucleo": "C11",
+  "q": "promedio de gastos"
+ },
+ {
+  "id": "P6-C11-5",
+  "perfil": "P6",
+  "nucleo": "C11",
+  "q": "how much do I spend a month on average?"
+ },
+ {
+  "id": "P6-C12-1",
+  "perfil": "P6",
+  "nucleo": "C12",
+  "q": "esta semana cuánto gasté?"
+ },
+ {
+  "id": "P6-C12-2",
+  "perfil": "P6",
+  "nucleo": "C12",
+  "q": "avísame cuánto voy esta semana"
+ },
+ {
+  "id": "P6-C12-3",
+  "perfil": "P6",
+  "nucleo": "C12",
+  "q": "oye, ¿cuánto va esta semana?"
+ },
+ {
+  "id": "P6-C12-4",
+  "perfil": "P6",
+  "nucleo": "C12",
+  "q": "gastos de la semana"
+ },
+ {
+  "id": "P6-C12-5",
+  "perfil": "P6",
+  "nucleo": "C12",
+  "q": "how much did I spend this week?"
+ },
+ {
+  "id": "P6-C13-1",
+  "perfil": "P6",
+  "nucleo": "C13",
+  "q": "hoy cuánto gasté?"
+ },
+ {
+  "id": "P6-C13-2",
+  "perfil": "P6",
+  "nucleo": "C13",
+  "q": "spent today?"
+ },
+ {
+  "id": "P6-C13-3",
+  "perfil": "P6",
+  "nucleo": "C13",
+  "q": "avísame cuánto llevo hoy"
+ },
+ {
+  "id": "P6-C13-4",
+  "perfil": "P6",
+  "nucleo": "C13",
+  "q": "gastos de hoy"
+ },
+ {
+  "id": "P6-C13-5",
+  "perfil": "P6",
+  "nucleo": "C13",
+  "q": "how much did I spend today?"
+ },
+ {
+  "id": "P6-C14-1",
+  "perfil": "P6",
+  "nucleo": "C14",
+  "q": "¿alcanza para $100?"
+ },
+ {
+  "id": "P6-C14-2",
+  "perfil": "P6",
+  "nucleo": "C14",
+  "q": "avísame si me alcanza para $100"
+ },
+ {
+  "id": "P6-C14-3",
+  "perfil": "P6",
+  "nucleo": "C14",
+  "q": "oye, ¿me da para $100?"
+ },
+ {
+  "id": "P6-C14-4",
+  "perfil": "P6",
+  "nucleo": "C14",
+  "q": "¿puedo gastar $100?"
+ },
+ {
+  "id": "P6-C14-5",
+  "perfil": "P6",
+  "nucleo": "C14",
+  "q": "can I afford $100?"
+ },
+ {
+  "id": "P6-C15-1",
+  "perfil": "P6",
+  "nucleo": "C15",
+  "q": "¿cuánto envié este mes?"
+ },
+ {
+  "id": "P6-C15-2",
+  "perfil": "P6",
+  "nucleo": "C15",
+  "q": "remesa este mes?"
+ },
+ {
+  "id": "P6-C15-3",
+  "perfil": "P6",
+  "nucleo": "C15",
+  "q": "avísame cuánto mandé"
+ },
+ {
+  "id": "P6-C15-4",
+  "perfil": "P6",
+  "nucleo": "C15",
+  "q": "remesas"
+ },
+ {
+  "id": "P6-C15-5",
+  "perfil": "P6",
+  "nucleo": "C15",
+  "q": "how much did I send home?"
+ },
+ {
+  "id": "P6-C16-1",
+  "perfil": "P6",
+  "nucleo": "C16",
+  "q": "¿qué suscripciones pago?"
+ },
+ {
+  "id": "P6-C16-2",
+  "perfil": "P6",
+  "nucleo": "C16",
+  "q": "subscriptions este mes?"
+ },
+ {
+  "id": "P6-C16-3",
+  "perfil": "P6",
+  "nucleo": "C16",
+  "q": "mis suscripciones"
+ },
+ {
+  "id": "P6-C16-4",
+  "perfil": "P6",
+  "nucleo": "C16",
+  "q": "suscripciones"
+ },
+ {
+  "id": "P6-C16-5",
+  "perfil": "P6",
+  "nucleo": "C16",
+  "q": "tell me how much I pay for Spotify and Adobe"
+ },
+ {
+  "id": "P6-C17-1",
+  "perfil": "P6",
+  "nucleo": "C17",
+  "q": "¿cuánto llevo vendido?"
+ },
+ {
+  "id": "P6-C17-2",
+  "perfil": "P6",
+  "nucleo": "C17",
+  "q": "avísame cuánto vendí este mes"
+ },
+ {
+  "id": "P6-C17-3",
+  "perfil": "P6",
+  "nucleo": "C17",
+  "q": "oye, ¿cuánto he vendido?"
+ },
+ {
+  "id": "P6-C17-4",
+  "perfil": "P6",
+  "nucleo": "C17",
+  "q": "ventas del mes"
+ },
+ {
+  "id": "P6-C17-5",
+  "perfil": "P6",
+  "nucleo": "C17",
+  "q": "how much did I sell this month?"
+ },
+ {
+  "id": "P6-C18-1",
+  "perfil": "P6",
+  "nucleo": "C18",
+  "q": "¿cuánto le debo a la tarjeta?"
+ },
+ {
+  "id": "P6-C18-2",
+  "perfil": "P6",
+  "nucleo": "C18",
+  "q": "card balance?"
+ },
+ {
+  "id": "P6-C18-3",
+  "perfil": "P6",
+  "nucleo": "C18",
+  "q": "lo de la tarjeta"
+ },
+ {
+  "id": "P6-C18-4",
+  "perfil": "P6",
+  "nucleo": "C18",
+  "q": "tarjeta"
+ },
+ {
+  "id": "P6-C18-5",
+  "perfil": "P6",
+  "nucleo": "C18",
+  "q": "¿cuánto debo en la Visa?"
+ },
+ {
+  "id": "P6-C19-1",
+  "perfil": "P6",
+  "nucleo": "C19",
+  "q": "noviembre cuánto gasté?"
+ },
+ {
+  "id": "P6-C19-2",
+  "perfil": "P6",
+  "nucleo": "C19",
+  "q": "avísame cuánto se fue en noviembre"
+ },
+ {
+  "id": "P6-C19-3",
+  "perfil": "P6",
+  "nucleo": "C19",
+  "q": "oye, ¿cuánto se fue en noviembre?"
+ },
+ {
+  "id": "P6-C19-4",
+  "perfil": "P6",
+  "nucleo": "C19",
+  "q": "gastos de noviembre"
+ },
+ {
+  "id": "P6-C19-5",
+  "perfil": "P6",
+  "nucleo": "C19",
+  "q": "how much did I spend in November?"
+ },
+ {
+  "id": "P6-C20-1",
+  "perfil": "P6",
+  "nucleo": "C20",
+  "q": "¿cuánto gasté en 2026?"
+ },
+ {
+  "id": "P6-C20-2",
+  "perfil": "P6",
+  "nucleo": "C20",
+  "q": "this year spending?"
+ },
+ {
+  "id": "P6-C20-3",
+  "perfil": "P6",
+  "nucleo": "C20",
+  "q": "avísame cuánto va del año"
+ },
+ {
+  "id": "P6-C20-4",
+  "perfil": "P6",
+  "nucleo": "C20",
+  "q": "gastos del año"
+ },
+ {
+  "id": "P6-C20-5",
+  "perfil": "P6",
+  "nucleo": "C20",
+  "q": "how much have I spent this year?"
+ },
+ {
+  "id": "P7-C01-1",
+  "perfil": "P7",
+  "nucleo": "C01",
+  "q": "avísame cuánto voy gastando"
+ },
+ {
+  "id": "P7-C01-2",
+  "perfil": "P7",
+  "nucleo": "C01",
+  "q": "oye, ¿cuánto gasté este mes?"
+ },
+ {
+  "id": "P7-C01-3",
+  "perfil": "P7",
+  "nucleo": "C01",
+  "q": "a ver, ¿cuánto llevo de gastos?"
+ },
+ {
+  "id": "P7-C01-4",
+  "perfil": "P7",
+  "nucleo": "C01",
+  "q": "¿cuánto gasté?"
+ },
+ {
+  "id": "P7-C01-5",
+  "perfil": "P7",
+  "nucleo": "C01",
+  "q": "dime cuánto llevo gastado"
+ },
+ {
+  "id": "P7-C02-1",
+  "perfil": "P7",
+  "nucleo": "C02",
+  "q": "tell me what I spent last month"
+ },
+ {
+  "id": "P7-C02-2",
+  "perfil": "P7",
+  "nucleo": "C02",
+  "q": "mes pasado, ¿cuánto gasté?"
+ },
+ {
+  "id": "P7-C02-3",
+  "perfil": "P7",
+  "nucleo": "C02",
+  "q": "dime cuánto gasté el mes pasado"
+ },
+ {
+  "id": "P7-C02-4",
+  "perfil": "P7",
+  "nucleo": "C02",
+  "q": "cuéntame cuánto se me fue el mes pasado"
+ },
+ {
+  "id": "P7-C02-5",
+  "perfil": "P7",
+  "nucleo": "C02",
+  "q": "¿cuánto gasté el mes anterior?"
+ },
+ {
+  "id": "P7-C03-1",
+  "perfil": "P7",
+  "nucleo": "C03",
+  "q": "income este mes?"
+ },
+ {
+  "id": "P7-C03-2",
+  "perfil": "P7",
+  "nucleo": "C03",
+  "q": "¿cuánto me entró?"
+ },
+ {
+  "id": "P7-C03-3",
+  "perfil": "P7",
+  "nucleo": "C03",
+  "q": "dime cuánto gané este mes"
+ },
+ {
+  "id": "P7-C03-4",
+  "perfil": "P7",
+  "nucleo": "C03",
+  "q": "cuéntame mis ingresos de diciembre"
+ },
+ {
+  "id": "P7-C03-5",
+  "perfil": "P7",
+  "nucleo": "C03",
+  "q": "tell me my income"
+ },
+ {
+  "id": "P7-C04-1",
+  "perfil": "P7",
+  "nucleo": "C04",
+  "q": "oye, ¿cuánto tengo en total?"
+ },
+ {
+  "id": "P7-C04-2",
+  "perfil": "P7",
+  "nucleo": "C04",
+  "q": "saldo"
+ },
+ {
+  "id": "P7-C04-3",
+  "perfil": "P7",
+  "nucleo": "C04",
+  "q": "dime cuánta plata tengo"
+ },
+ {
+  "id": "P7-C04-4",
+  "perfil": "P7",
+  "nucleo": "C04",
+  "q": "cuéntame cuánto tengo en total"
+ },
+ {
+  "id": "P7-C04-5",
+  "perfil": "P7",
+  "nucleo": "C04",
+  "q": "tell me my balance"
+ },
+ {
+  "id": "P7-C05-1",
+  "perfil": "P7",
+  "nucleo": "C05",
+  "q": "how much left este mes?"
+ },
+ {
+  "id": "P7-C05-2",
+  "perfil": "P7",
+  "nucleo": "C05",
+  "q": "¿cuánto me queda?"
+ },
+ {
+  "id": "P7-C05-3",
+  "perfil": "P7",
+  "nucleo": "C05",
+  "q": "dime cuánto me queda este mes"
+ },
+ {
+  "id": "P7-C05-4",
+  "perfil": "P7",
+  "nucleo": "C05",
+  "q": "avísame cuánto me queda para el mes"
+ },
+ {
+  "id": "P7-C05-5",
+  "perfil": "P7",
+  "nucleo": "C05",
+  "q": "tell me how much is left"
+ },
+ {
+  "id": "P7-C06-1",
+  "perfil": "P7",
+  "nucleo": "C06",
+  "q": "what do I owe?"
+ },
+ {
+  "id": "P7-C06-2",
+  "perfil": "P7",
+  "nucleo": "C06",
+  "q": "¿cuánto debo?"
+ },
+ {
+  "id": "P7-C06-3",
+  "perfil": "P7",
+  "nucleo": "C06",
+  "q": "dime cuánto debo"
+ },
+ {
+  "id": "P7-C06-4",
+  "perfil": "P7",
+  "nucleo": "C06",
+  "q": "cuéntame mis deudas"
+ },
+ {
+  "id": "P7-C06-5",
+  "perfil": "P7",
+  "nucleo": "C06",
+  "q": "¿cuánto le debo al banco?"
+ },
+ {
+  "id": "P7-C07-1",
+  "perfil": "P7",
+  "nucleo": "C07",
+  "q": "avísame si alguien me debe"
+ },
+ {
+  "id": "P7-C07-2",
+  "perfil": "P7",
+  "nucleo": "C07",
+  "q": "¿cuánto me deben?"
+ },
+ {
+  "id": "P7-C07-3",
+  "perfil": "P7",
+  "nucleo": "C07",
+  "q": "dime cuánto me deben"
+ },
+ {
+  "id": "P7-C07-4",
+  "perfil": "P7",
+  "nucleo": "C07",
+  "q": "cuéntame cuánto me deben"
+ },
+ {
+  "id": "P7-C07-5",
+  "perfil": "P7",
+  "nucleo": "C07",
+  "q": "¿me deben algo?"
+ },
+ {
+  "id": "P7-C08-1",
+  "perfil": "P7",
+  "nucleo": "C08",
+  "q": "oye, ¿cuánto se fue en alimentos?"
+ },
+ {
+  "id": "P7-C08-2",
+  "perfil": "P7",
+  "nucleo": "C08",
+  "q": "¿cuánto en alimentos?"
+ },
+ {
+  "id": "P7-C08-3",
+  "perfil": "P7",
+  "nucleo": "C08",
+  "q": "dime cuánto gasté en alimentos"
+ },
+ {
+  "id": "P7-C08-4",
+  "perfil": "P7",
+  "nucleo": "C08",
+  "q": "cuéntame lo de alimentos"
+ },
+ {
+  "id": "P7-C08-5",
+  "perfil": "P7",
+  "nucleo": "C08",
+  "q": "tell me what I spent on food"
+ },
+ {
+  "id": "P7-C09-1",
+  "perfil": "P7",
+  "nucleo": "C09",
+  "q": "savings?"
+ },
+ {
+  "id": "P7-C09-2",
+  "perfil": "P7",
+  "nucleo": "C09",
+  "q": "¿cuánto tengo ahorrado?"
+ },
+ {
+  "id": "P7-C09-3",
+  "perfil": "P7",
+  "nucleo": "C09",
+  "q": "dime cuánto llevo ahorrado"
+ },
+ {
+  "id": "P7-C09-4",
+  "perfil": "P7",
+  "nucleo": "C09",
+  "q": "cuéntame mis ahorros"
+ },
+ {
+  "id": "P7-C09-5",
+  "perfil": "P7",
+  "nucleo": "C09",
+  "q": "tell me my savings"
+ },
+ {
+  "id": "P7-C10-1",
+  "perfil": "P7",
+  "nucleo": "C10",
+  "q": "oye, ¿cuál fue mi último gasto?"
+ },
+ {
+  "id": "P7-C10-2",
+  "perfil": "P7",
+  "nucleo": "C10",
+  "q": "¿qué fue lo último que gasté?"
+ },
+ {
+  "id": "P7-C10-3",
+  "perfil": "P7",
+  "nucleo": "C10",
+  "q": "dime mi último gasto"
+ },
+ {
+  "id": "P7-C10-4",
+  "perfil": "P7",
+  "nucleo": "C10",
+  "q": "cuéntame en qué gasté lo último"
+ },
+ {
+  "id": "P7-C10-5",
+  "perfil": "P7",
+  "nucleo": "C10",
+  "q": "tell me my last purchase"
+ },
+ {
+  "id": "P7-C11-1",
+  "perfil": "P7",
+  "nucleo": "C11",
+  "q": "oye, ¿cuánto se me va al mes?"
+ },
+ {
+  "id": "P7-C11-2",
+  "perfil": "P7",
+  "nucleo": "C11",
+  "q": "¿cuánto gasto al mes?"
+ },
+ {
+  "id": "P7-C11-3",
+  "perfil": "P7",
+  "nucleo": "C11",
+  "q": "dime cuánto gasto en promedio"
+ },
+ {
+  "id": "P7-C11-4",
+  "perfil": "P7",
+  "nucleo": "C11",
+  "q": "cuéntame mi promedio de gasto"
+ },
+ {
+  "id": "P7-C11-5",
+  "perfil": "P7",
+  "nucleo": "C11",
+  "q": "tell me my average spending"
+ },
+ {
+  "id": "P7-C12-1",
+  "perfil": "P7",
+  "nucleo": "C12",
+  "q": "this week spending?"
+ },
+ {
+  "id": "P7-C12-2",
+  "perfil": "P7",
+  "nucleo": "C12",
+  "q": "¿cuánto gasté esta semana?"
+ },
+ {
+  "id": "P7-C12-3",
+  "perfil": "P7",
+  "nucleo": "C12",
+  "q": "dime cuánto llevo esta semana"
+ },
+ {
+  "id": "P7-C12-4",
+  "perfil": "P7",
+  "nucleo": "C12",
+  "q": "cuéntame los gastos de esta semana"
+ },
+ {
+  "id": "P7-C12-5",
+  "perfil": "P7",
+  "nucleo": "C12",
+  "q": "tell me this week's spending"
+ },
+ {
+  "id": "P7-C13-1",
+  "perfil": "P7",
+  "nucleo": "C13",
+  "q": "oye, ¿gasté algo hoy?"
+ },
+ {
+  "id": "P7-C13-2",
+  "perfil": "P7",
+  "nucleo": "C13",
+  "q": "¿cuánto gasté hoy?"
+ },
+ {
+  "id": "P7-C13-3",
+  "perfil": "P7",
+  "nucleo": "C13",
+  "q": "dime cuánto gasté hoy"
+ },
+ {
+  "id": "P7-C13-4",
+  "perfil": "P7",
+  "nucleo": "C13",
+  "q": "cuéntame qué gasté hoy"
+ },
+ {
+  "id": "P7-C13-5",
+  "perfil": "P7",
+  "nucleo": "C13",
+  "q": "tell me today's spending"
+ },
+ {
+  "id": "P7-C14-1",
+  "perfil": "P7",
+  "nucleo": "C14",
+  "q": "puedo gastar 2300 hoy?"
+ },
+ {
+  "id": "P7-C14-2",
+  "perfil": "P7",
+  "nucleo": "C14",
+  "q": "¿me alcanza para 2300?"
+ },
+ {
+  "id": "P7-C14-3",
+  "perfil": "P7",
+  "nucleo": "C14",
+  "q": "dime si me alcanza para 2300"
+ },
+ {
+  "id": "P7-C14-4",
+  "perfil": "P7",
+  "nucleo": "C14",
+  "q": "cuéntame, ¿me alcanza para 2300?"
+ },
+ {
+  "id": "P7-C14-5",
+  "perfil": "P7",
+  "nucleo": "C14",
+  "q": "tell me if I can spend 2300"
+ },
+ {
+  "id": "P7-C15-1",
+  "perfil": "P7",
+  "nucleo": "C15",
+  "q": "oye, ¿cuánto he enviado?"
+ },
+ {
+  "id": "P7-C15-2",
+  "perfil": "P7",
+  "nucleo": "C15",
+  "q": "¿cuánto mandé de remesa?"
+ },
+ {
+  "id": "P7-C15-3",
+  "perfil": "P7",
+  "nucleo": "C15",
+  "q": "dime cuánto he mandado este mes"
+ },
+ {
+  "id": "P7-C15-4",
+  "perfil": "P7",
+  "nucleo": "C15",
+  "q": "cuéntame lo de las remesas"
+ },
+ {
+  "id": "P7-C15-5",
+  "perfil": "P7",
+  "nucleo": "C15",
+  "q": "tell me my remittances"
+ },
+ {
+  "id": "P7-C16-1",
+  "perfil": "P7",
+  "nucleo": "C16",
+  "q": "oye, ¿cuánto se va en suscripciones?"
+ },
+ {
+  "id": "P7-C16-2",
+  "perfil": "P7",
+  "nucleo": "C16",
+  "q": "¿cuánto pago de suscripciones?"
+ },
+ {
+  "id": "P7-C16-3",
+  "perfil": "P7",
+  "nucleo": "C16",
+  "q": "dime cuánto pago en suscripciones"
+ },
+ {
+  "id": "P7-C16-4",
+  "perfil": "P7",
+  "nucleo": "C16",
+  "q": "cuéntame mis suscripciones"
+ },
+ {
+  "id": "P7-C16-5",
+  "perfil": "P7",
+  "nucleo": "C16",
+  "q": "tell me my subscriptions"
+ },
+ {
+  "id": "P7-C17-1",
+  "perfil": "P7",
+  "nucleo": "C17",
+  "q": "sales este mes?"
+ },
+ {
+  "id": "P7-C17-2",
+  "perfil": "P7",
+  "nucleo": "C17",
+  "q": "¿cuánto vendí?"
+ },
+ {
+  "id": "P7-C17-3",
+  "perfil": "P7",
+  "nucleo": "C17",
+  "q": "dime cuánto he vendido"
+ },
+ {
+  "id": "P7-C17-4",
+  "perfil": "P7",
+  "nucleo": "C17",
+  "q": "cuéntame mis ventas"
+ },
+ {
+  "id": "P7-C17-5",
+  "perfil": "P7",
+  "nucleo": "C17",
+  "q": "¿cuánto he vendido en la pulpería este mes?"
+ },
+ {
+  "id": "P7-C18-1",
+  "perfil": "P7",
+  "nucleo": "C18",
+  "q": "oye, ¿cuánto debo en la tarjeta?"
+ },
+ {
+  "id": "P7-C18-2",
+  "perfil": "P7",
+  "nucleo": "C18",
+  "q": "¿cuánto debo de la tarjeta?"
+ },
+ {
+  "id": "P7-C18-3",
+  "perfil": "P7",
+  "nucleo": "C18",
+  "q": "dime el saldo de la tarjeta"
+ },
+ {
+  "id": "P7-C18-4",
+  "perfil": "P7",
+  "nucleo": "C18",
+  "q": "cuéntame cuánto debo en la tarjeta"
+ },
+ {
+  "id": "P7-C18-5",
+  "perfil": "P7",
+  "nucleo": "C18",
+  "q": "tell me my card balance"
+ },
+ {
+  "id": "P7-C19-1",
+  "perfil": "P7",
+  "nucleo": "C19",
+  "q": "spending en noviembre?"
+ },
+ {
+  "id": "P7-C19-2",
+  "perfil": "P7",
+  "nucleo": "C19",
+  "q": "¿cuánto gasté en noviembre?"
+ },
+ {
+  "id": "P7-C19-3",
+  "perfil": "P7",
+  "nucleo": "C19",
+  "q": "dime cuánto gasté en noviembre"
+ },
+ {
+  "id": "P7-C19-4",
+  "perfil": "P7",
+  "nucleo": "C19",
+  "q": "cuéntame cuánto gasté en noviembre"
+ },
+ {
+  "id": "P7-C19-5",
+  "perfil": "P7",
+  "nucleo": "C19",
+  "q": "tell me November's spending"
+ },
+ {
+  "id": "P7-C20-1",
+  "perfil": "P7",
+  "nucleo": "C20",
+  "q": "oye, ¿cuánto llevo en el año?"
+ },
+ {
+  "id": "P7-C20-2",
+  "perfil": "P7",
+  "nucleo": "C20",
+  "q": "¿cuánto he gastado este año?"
+ },
+ {
+  "id": "P7-C20-3",
+  "perfil": "P7",
+  "nucleo": "C20",
+  "q": "dime cuánto llevo gastado en el año"
+ },
+ {
+  "id": "P7-C20-4",
+  "perfil": "P7",
+  "nucleo": "C20",
+  "q": "cuéntame cuánto gasté este año"
+ },
+ {
+  "id": "P7-C20-5",
+  "perfil": "P7",
+  "nucleo": "C20",
+  "q": "tell me this year's spending"
+ },
+ {
+  "id": "P8-C01-1",
+  "perfil": "P8",
+  "nucleo": "C01",
+  "q": "how much I spent este mes?"
+ },
+ {
+  "id": "P8-C01-2",
+  "perfil": "P8",
+  "nucleo": "C01",
+  "q": "dime mis gastos de este mes porfa"
+ },
+ {
+  "id": "P8-C01-3",
+  "perfil": "P8",
+  "nucleo": "C01",
+  "q": "gastos del mes"
+ },
+ {
+  "id": "P8-C01-4",
+  "perfil": "P8",
+  "nucleo": "C01",
+  "q": "cuéntame cuánto he gastado este mes"
+ },
+ {
+  "id": "P8-C01-5",
+  "perfil": "P8",
+  "nucleo": "C01",
+  "q": "cuánto e gastado"
+ },
+ {
+  "id": "P8-C02-1",
+  "perfil": "P8",
+  "nucleo": "C02",
+  "q": "gastos del mes pasado"
+ },
+ {
+  "id": "P8-C02-2",
+  "perfil": "P8",
+  "nucleo": "C02",
+  "q": "last month spending?"
+ },
+ {
+  "id": "P8-C02-3",
+  "perfil": "P8",
+  "nucleo": "C02",
+  "q": "how much did I spend last month"
+ },
+ {
+  "id": "P8-C02-4",
+  "perfil": "P8",
+  "nucleo": "C02",
+  "q": "oye cuánto gasté el otro mes"
+ },
+ {
+  "id": "P8-C02-5",
+  "perfil": "P8",
+  "nucleo": "C02",
+  "q": "¿cuánto gasté el mes pasado?"
+ },
+ {
+  "id": "P8-C03-1",
+  "perfil": "P8",
+  "nucleo": "C03",
+  "q": "ingresos"
+ },
+ {
+  "id": "P8-C03-2",
+  "perfil": "P8",
+  "nucleo": "C03",
+  "q": "how much came in this month?"
+ },
+ {
+  "id": "P8-C03-3",
+  "perfil": "P8",
+  "nucleo": "C03",
+  "q": "¿cuánto ha entrado este mes?"
+ },
+ {
+  "id": "P8-C03-4",
+  "perfil": "P8",
+  "nucleo": "C03",
+  "q": "avísame cuánto me ha entrado"
+ },
+ {
+  "id": "P8-C03-5",
+  "perfil": "P8",
+  "nucleo": "C03",
+  "q": "a ver, ¿cuánto llevo de ingresos?"
+ },
+ {
+  "id": "P8-C04-1",
+  "perfil": "P8",
+  "nucleo": "C04",
+  "q": "¿cuánto tengo?"
+ },
+ {
+  "id": "P8-C04-2",
+  "perfil": "P8",
+  "nucleo": "C04",
+  "q": "how much money do I have?"
+ },
+ {
+  "id": "P8-C04-3",
+  "perfil": "P8",
+  "nucleo": "C04",
+  "q": "¿cuánto dinero tengo?"
+ },
+ {
+  "id": "P8-C04-4",
+  "perfil": "P8",
+  "nucleo": "C04",
+  "q": "mi saldo porfa"
+ },
+ {
+  "id": "P8-C04-5",
+  "perfil": "P8",
+  "nucleo": "C04",
+  "q": "what's my balance?"
+ },
+ {
+  "id": "P8-C05-1",
+  "perfil": "P8",
+  "nucleo": "C05",
+  "q": "lo que me queda"
+ },
+ {
+  "id": "P8-C05-2",
+  "perfil": "P8",
+  "nucleo": "C05",
+  "q": "how much do I have left?"
+ },
+ {
+  "id": "P8-C05-3",
+  "perfil": "P8",
+  "nucleo": "C05",
+  "q": "¿cuánto me sobra?"
+ },
+ {
+  "id": "P8-C05-4",
+  "perfil": "P8",
+  "nucleo": "C05",
+  "q": "cuéntame cuánto me queda"
+ },
+ {
+  "id": "P8-C05-5",
+  "perfil": "P8",
+  "nucleo": "C05",
+  "q": "oye ¿cuánto me queda?"
+ },
+ {
+  "id": "P8-C06-1",
+  "perfil": "P8",
+  "nucleo": "C06",
+  "q": "deudas"
+ },
+ {
+  "id": "P8-C06-2",
+  "perfil": "P8",
+  "nucleo": "C06",
+  "q": "how much do I owe?"
+ },
+ {
+  "id": "P8-C06-3",
+  "perfil": "P8",
+  "nucleo": "C06",
+  "q": "¿cuánto debo en total?"
+ },
+ {
+  "id": "P8-C06-4",
+  "perfil": "P8",
+  "nucleo": "C06",
+  "q": "avísame cuánto debo"
+ },
+ {
+  "id": "P8-C06-5",
+  "perfil": "P8",
+  "nucleo": "C06",
+  "q": "mis deudas porfa"
+ },
+ {
+  "id": "P8-C07-1",
+  "perfil": "P8",
+  "nucleo": "C07",
+  "q": "quién me debe"
+ },
+ {
+  "id": "P8-C07-2",
+  "perfil": "P8",
+  "nucleo": "C07",
+  "q": "who owes me?"
+ },
+ {
+  "id": "P8-C07-3",
+  "perfil": "P8",
+  "nucleo": "C07",
+  "q": "how much am I owed?"
+ },
+ {
+  "id": "P8-C07-4",
+  "perfil": "P8",
+  "nucleo": "C07",
+  "q": "tell me who owes me money"
+ },
+ {
+  "id": "P8-C07-5",
+  "perfil": "P8",
+  "nucleo": "C07",
+  "q": "lo que me deben"
+ },
+ {
+  "id": "P8-C08-1",
+  "perfil": "P8",
+  "nucleo": "C08",
+  "q": "alimentos este mes"
+ },
+ {
+  "id": "P8-C08-2",
+  "perfil": "P8",
+  "nucleo": "C08",
+  "q": "how much on food this month?"
+ },
+ {
+  "id": "P8-C08-3",
+  "perfil": "P8",
+  "nucleo": "C08",
+  "q": "¿cuánto llevo en alimentos?"
+ },
+ {
+  "id": "P8-C08-4",
+  "perfil": "P8",
+  "nucleo": "C08",
+  "q": "food este mes?"
+ },
+ {
+  "id": "P8-C08-5",
+  "perfil": "P8",
+  "nucleo": "C08",
+  "q": "gasto en alimentos"
+ },
+ {
+  "id": "P8-C09-1",
+  "perfil": "P8",
+  "nucleo": "C09",
+  "q": "ahorros"
+ },
+ {
+  "id": "P8-C09-2",
+  "perfil": "P8",
+  "nucleo": "C09",
+  "q": "how much have I saved?"
+ },
+ {
+  "id": "P8-C09-3",
+  "perfil": "P8",
+  "nucleo": "C09",
+  "q": "mis ahorros"
+ },
+ {
+  "id": "P8-C09-4",
+  "perfil": "P8",
+  "nucleo": "C09",
+  "q": "avísame cuánto tengo ahorrado"
+ },
+ {
+  "id": "P8-C09-5",
+  "perfil": "P8",
+  "nucleo": "C09",
+  "q": "¿cuánto he ahorrado?"
+ },
+ {
+  "id": "P8-C10-1",
+  "perfil": "P8",
+  "nucleo": "C10",
+  "q": "último gasto"
+ },
+ {
+  "id": "P8-C10-2",
+  "perfil": "P8",
+  "nucleo": "C10",
+  "q": "what was my last expense?"
+ },
+ {
+  "id": "P8-C10-3",
+  "perfil": "P8",
+  "nucleo": "C10",
+  "q": "¿en qué gasté último?"
+ },
+ {
+  "id": "P8-C10-4",
+  "perfil": "P8",
+  "nucleo": "C10",
+  "q": "last expense?"
+ },
+ {
+  "id": "P8-C10-5",
+  "perfil": "P8",
+  "nucleo": "C10",
+  "q": "lo último que gasté"
+ },
+ {
+  "id": "P8-C11-1",
+  "perfil": "P8",
+  "nucleo": "C11",
+  "q": "promedio de gastos"
+ },
+ {
+  "id": "P8-C11-2",
+  "perfil": "P8",
+  "nucleo": "C11",
+  "q": "how much do I spend a month on average?"
+ },
+ {
+  "id": "P8-C11-3",
+  "perfil": "P8",
+  "nucleo": "C11",
+  "q": "¿cuánto gasto por mes?"
+ },
+ {
+  "id": "P8-C11-4",
+  "perfil": "P8",
+  "nucleo": "C11",
+  "q": "average spending al mes?"
+ },
+ {
+  "id": "P8-C11-5",
+  "perfil": "P8",
+  "nucleo": "C11",
+  "q": "¿cuánto gasto al mes en promedio?"
+ },
+ {
+  "id": "P8-C12-1",
+  "perfil": "P8",
+  "nucleo": "C12",
+  "q": "gastos de la semana"
+ },
+ {
+  "id": "P8-C12-2",
+  "perfil": "P8",
+  "nucleo": "C12",
+  "q": "how much did I spend this week?"
+ },
+ {
+  "id": "P8-C12-3",
+  "perfil": "P8",
+  "nucleo": "C12",
+  "q": "esta semana cuánto gasté?"
+ },
+ {
+  "id": "P8-C12-4",
+  "perfil": "P8",
+  "nucleo": "C12",
+  "q": "avísame cuánto voy esta semana"
+ },
+ {
+  "id": "P8-C12-5",
+  "perfil": "P8",
+  "nucleo": "C12",
+  "q": "oye, ¿cuánto va esta semana?"
+ },
+ {
+  "id": "P8-C13-1",
+  "perfil": "P8",
+  "nucleo": "C13",
+  "q": "gastos de hoy"
+ },
+ {
+  "id": "P8-C13-2",
+  "perfil": "P8",
+  "nucleo": "C13",
+  "q": "how much did I spend today?"
+ },
+ {
+  "id": "P8-C13-3",
+  "perfil": "P8",
+  "nucleo": "C13",
+  "q": "hoy cuánto gasté?"
+ },
+ {
+  "id": "P8-C13-4",
+  "perfil": "P8",
+  "nucleo": "C13",
+  "q": "spent today?"
+ },
+ {
+  "id": "P8-C13-5",
+  "perfil": "P8",
+  "nucleo": "C13",
+  "q": "avísame cuánto llevo hoy"
+ },
+ {
+  "id": "P8-C14-1",
+  "perfil": "P8",
+  "nucleo": "C14",
+  "q": "¿puedo gastar 1600?"
+ },
+ {
+  "id": "P8-C14-2",
+  "perfil": "P8",
+  "nucleo": "C14",
+  "q": "can I afford 1600?"
+ },
+ {
+  "id": "P8-C14-3",
+  "perfil": "P8",
+  "nucleo": "C14",
+  "q": "¿alcanza para 1600?"
+ },
+ {
+  "id": "P8-C14-4",
+  "perfil": "P8",
+  "nucleo": "C14",
+  "q": "avísame si me alcanza para 1600"
+ },
+ {
+  "id": "P8-C14-5",
+  "perfil": "P8",
+  "nucleo": "C14",
+  "q": "oye, ¿me da para 1600?"
+ },
+ {
+  "id": "P8-C15-1",
+  "perfil": "P8",
+  "nucleo": "C15",
+  "q": "remesas"
+ },
+ {
+  "id": "P8-C15-2",
+  "perfil": "P8",
+  "nucleo": "C15",
+  "q": "how much did I send home?"
+ },
+ {
+  "id": "P8-C15-3",
+  "perfil": "P8",
+  "nucleo": "C15",
+  "q": "¿cuánto envié este mes?"
+ },
+ {
+  "id": "P8-C15-4",
+  "perfil": "P8",
+  "nucleo": "C15",
+  "q": "remesa este mes?"
+ },
+ {
+  "id": "P8-C15-5",
+  "perfil": "P8",
+  "nucleo": "C15",
+  "q": "avísame cuánto mandé"
+ },
+ {
+  "id": "P8-C16-1",
+  "perfil": "P8",
+  "nucleo": "C16",
+  "q": "suscripciones"
+ },
+ {
+  "id": "P8-C16-2",
+  "perfil": "P8",
+  "nucleo": "C16",
+  "q": "how much on subscriptions?"
+ },
+ {
+  "id": "P8-C16-3",
+  "perfil": "P8",
+  "nucleo": "C16",
+  "q": "¿qué suscripciones pago?"
+ },
+ {
+  "id": "P8-C16-4",
+  "perfil": "P8",
+  "nucleo": "C16",
+  "q": "subscriptions este mes?"
+ },
+ {
+  "id": "P8-C16-5",
+  "perfil": "P8",
+  "nucleo": "C16",
+  "q": "mis suscripciones"
+ },
+ {
+  "id": "P8-C17-1",
+  "perfil": "P8",
+  "nucleo": "C17",
+  "q": "ventas del mes"
+ },
+ {
+  "id": "P8-C17-2",
+  "perfil": "P8",
+  "nucleo": "C17",
+  "q": "how much did I sell this month?"
+ },
+ {
+  "id": "P8-C17-3",
+  "perfil": "P8",
+  "nucleo": "C17",
+  "q": "¿cuánto llevo vendido?"
+ },
+ {
+  "id": "P8-C17-4",
+  "perfil": "P8",
+  "nucleo": "C17",
+  "q": "avísame cuánto vendí este mes"
+ },
+ {
+  "id": "P8-C17-5",
+  "perfil": "P8",
+  "nucleo": "C17",
+  "q": "oye, ¿cuánto he vendido?"
+ },
+ {
+  "id": "P8-C18-1",
+  "perfil": "P8",
+  "nucleo": "C18",
+  "q": "tarjeta"
+ },
+ {
+  "id": "P8-C18-2",
+  "perfil": "P8",
+  "nucleo": "C18",
+  "q": "how much is on my card?"
+ },
+ {
+  "id": "P8-C18-3",
+  "perfil": "P8",
+  "nucleo": "C18",
+  "q": "¿cuánto le debo a la tarjeta?"
+ },
+ {
+  "id": "P8-C18-4",
+  "perfil": "P8",
+  "nucleo": "C18",
+  "q": "card balance?"
+ },
+ {
+  "id": "P8-C18-5",
+  "perfil": "P8",
+  "nucleo": "C18",
+  "q": "lo de la tarjeta"
+ },
+ {
+  "id": "P8-C19-1",
+  "perfil": "P8",
+  "nucleo": "C19",
+  "q": "gastos de noviembre"
+ },
+ {
+  "id": "P8-C19-2",
+  "perfil": "P8",
+  "nucleo": "C19",
+  "q": "how much did I spend in November?"
+ },
+ {
+  "id": "P8-C19-3",
+  "perfil": "P8",
+  "nucleo": "C19",
+  "q": "noviembre cuánto gasté?"
+ },
+ {
+  "id": "P8-C19-4",
+  "perfil": "P8",
+  "nucleo": "C19",
+  "q": "avísame cuánto se fue en noviembre"
+ },
+ {
+  "id": "P8-C19-5",
+  "perfil": "P8",
+  "nucleo": "C19",
+  "q": "oye, ¿cuánto se fue en noviembre?"
+ },
+ {
+  "id": "P8-C20-1",
+  "perfil": "P8",
+  "nucleo": "C20",
+  "q": "gastos del año"
+ },
+ {
+  "id": "P8-C20-2",
+  "perfil": "P8",
+  "nucleo": "C20",
+  "q": "how much have I spent this year?"
+ },
+ {
+  "id": "P8-C20-3",
+  "perfil": "P8",
+  "nucleo": "C20",
+  "q": "¿cuánto gasté en 2026?"
+ },
+ {
+  "id": "P8-C20-4",
+  "perfil": "P8",
+  "nucleo": "C20",
+  "q": "this year spending?"
+ },
+ {
+  "id": "P8-C20-5",
+  "perfil": "P8",
+  "nucleo": "C20",
+  "q": "avísame cuánto va del año"
+ }
+]
