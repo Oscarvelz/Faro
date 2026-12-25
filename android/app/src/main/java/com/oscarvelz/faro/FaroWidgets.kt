@@ -624,11 +624,10 @@ object Render {
             else v.setImageViewResource(DUE_DOT[i], if (days < 0) R.drawable.w_dot_bad else if (days <= 3) R.drawable.w_dot_amber else R.drawable.w_dot_muted)
             v.setTextViewText(DUE_NAME[i], d.name)
             v.setTextViewText(DUE_DAYS[i], if (long && days > 3) Fmt.shortDay(d.on, s.en) + " · " + Fmt.daysWord(days, s.en) else Fmt.daysWord(days, s.en))
-            // En el acabado premium el rojo vive solo en la cabecera: el
-            // día de cada fila va quieto, para que no compita con el de
-            // arriba (orden de Oscar, 2026-12-25). Los paneles guardan
-            // su color por fila.
-            v.setTextColor(DUE_DAYS[i], ctx.getColor(if (premium) R.color.w_muted else if (days < 0) R.color.w_bad else if (days <= 3) R.color.w_amber else R.color.w_muted))
+            // El rojo vive en las filas: la cabecera ya no lo duplica,
+            // así que cada día lleva su color de urgencia sin competir
+            // con nada de arriba (orden de Oscar, 2026-12-25).
+            v.setTextColor(DUE_DAYS[i], ctx.getColor(if (days < 0) R.color.w_bad else if (days <= 3) R.color.w_amber else R.color.w_muted))
             v.setTextViewText(DUE_AMT[i], d.amt?.let { money(s, it) } ?: "")
             v.setOnClickPendingIntent(DUE_ROWS[i], FaroWidgets.openIntent(ctx, d.go))
         }
