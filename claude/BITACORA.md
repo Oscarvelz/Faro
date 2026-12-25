@@ -5,7 +5,7 @@ Orden permanente de la casa (2026-12-25): especializar el territorio de la cabez
 ## Dónde estoy
 La fila está terminada: 18 familias, el repaso de mis jueces (`repaso-jueces/`) y la mirada de conjunto (`conjunto/`). Sigue lo que la casa falle y las versiones 2, que piden material nuevo.
 
-Cerrada la fila entera con vetos de frontera (`fila/`). Cerrada `rojo/`. Abierta: **no-pago** (`no-pago/`), la ley 24 del contrato. Después, la fila del contrato largo (2026-12-25), en su orden:
+Cerrada la fila entera con vetos de frontera (`fila/`). Cerrada `no-pago/`, la ley 24. Sigue la fila del contrato largo (2026-12-25), en su orden:
 1. Cerrar la línea abierta: `fila/` y `rojo/` están; falta la versión 2 de `ley-uno`, con vocabulario cerrado.
 2. Los 14 cruces malos del conjunto, con material nuevo, y el veto delante de todas las piezas.
 3. Responder las preguntas aparcadas con las leyes y los fallos por defecto, cada una con su fila de prueba.
@@ -40,6 +40,7 @@ Y de fondo, recontrastar todo contra la última versión viva. Los defectos del 
 | La fila entera, con vetos de frontera | `fila/` | en las fronteras: motor solo 24 y 22, sin vetos 49 y 62, con vetos 66 de 90 (es) y 75 de 94 (en); se meten 0 de 62 y 4 de 58 | propuesta; 2 preguntas aparcadas |
 | La ley 1 dicha de cualquier modo | `ley-uno/` | en su examen 72 de 72 y 72 de 72 (fila de hoy 41 y 35), pero se mete en 70 de 321 frases viejas donde había que callar | **no se propone**; 2 preguntas aparcadas |
 | «Si gasto X, ¿quedo en rojo?» | `rojo/` | 36 de 36 (es) y 36 de 36 (en); motor y fila de hoy, 3 y 0; se mete en 0 de 72 y en 0 de 321 frases viejas. Mismo autor para examen y gramática: el pleno no mide cuántas formas entiende | propuesta; 2 preguntas aparcadas |
+| «¿Qué pasa si no pago X?» (ley 24) | `no-pago/` | 36 de 36 (es) y 36 de 36 (en); motor y fila de hoy, 0 y 0; se mete en 0 de 48. Pleno sospechoso: misma mano | propuesta; escribe la respuesta |
 
 **Corrección a `ley-uno`:** 36 de sus aciertos arrancaban diciendo lo contrario («No, no puedes» a «¿quedo en rojo?»). Su cuenta justa es 54 de 72 por idioma, no 72.
 
@@ -48,7 +49,7 @@ Y de fondo, recontrastar todo contra la última versión viva. Los defectos del 
 2. **El veto de remesas va delante de todas las piezas,** no solo de historia y gastos: lo recibido no lo vuelve gasto ningún lector posterior.
 3. **A «¿qué pasa si no pago el alquiler?» Faro no calla ni predice.** Contesta con la aritmética del libro, lo que se libera y cómo queda el mes, y declara que lo que hagan el casero o la ley no está en el libro.
 
-**Lo que esto cambia de lo entregado:** en `fila/`, contrafactual calla ante «¿qué pasa si no pago X?», y eso ya no vale. El veto de lo recibido, ahí, solo cubre las piezas de detrás. Se arregla en la pieza siguiente, con examen nuevo.
+**Lo que esto cambia de lo entregado:** en `fila/`, contrafactual calla ante «¿qué pasa si no pago X?», y eso ya no vale. El veto de lo recibido, ahí, solo cubre las piezas de detrás. Lo primero se arregla en `no-pago/`; lo segundo, en el punto 2 de la fila.
 
 **Corrección (2026-12-25):** mis jueces fueron injustos con el motor en 42 filas. Las cuentas del motor solo de esta tabla son las publicadas; las justas están en `repaso-jueces/LEEME.md`. La que más cambia: ahorros, 58 → 88 en vez de 42 → 88.
 
