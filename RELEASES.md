@@ -9734,3 +9734,13 @@ Del Constructor (acta en traslado/integracion/libros-duet/ACTA-HUECOS2.md, árbo
 - Composición: el ask2 entró por fusión de tres vías contra el ancestro (el ask2 de cierre más la línea del fantasma), para que la especie de la tarjeta del corte 4 no retroceda; adjudicado por multiconjunto de líneas: del vivo solo salen el comentario del fantasma (repuesto) y las líneas que H9 reemplaza; de la pieza solo quedan fuera las líneas viejas de la tarjeta, sustituidas por las del corte 4. Cerca nueva huecos2.test.ts (3dd6de0b).
 - Medida del Constructor: baterías 22 de 22, tipos en cero, campo 0 de 4.939. En Canon: la cerca de H8 cayó primero por la tabla de ultracortas aún viva, entró su archivo y el grupo del frente cerró 507 de 507.
 Corrida red1067: 7.965 pruebas, tipos en cero, y el conjunto de fallos idéntico al de la 1066, verificado nombre a nombre; ninguno de la ola.
+
+## 1.3.1068 — LA ESPECIE «250 PESOS»: EL SINGULAR (2026-12-25)
+
+Del Constructor (acta en traslado/integracion/libros-duet/ACTA-PESOS.md, árbol arbol-pesos sobre la base del corte 4):
+
+- La dirimida del 2026-12-25 (los «pesos» a secas se leen en córdobas, por la ley de captura de Oscar del 2026-11-20) gana su forma singular: «peso» entra en CUR_WORDS, en CUR_NIO y en las familias de la conversión (pesos?) de relato.ts, con la misma palabra. Dictar «gasté 250 peso en comida» anota en córdobas igual que con «pesos».
+- Archivos, todos nombrados en la entrega: relato.ts (411456e3) y la cerca nueva pesos.test.ts (7e6650d4); ask2 queda en la del corte 4. Verificado por diff contra el vivo: la especie entera y nada más.
+- Medida del Constructor: frente 87 de 87, tipos en cero, campo 0 de 4.939. En Canon: el grupo del frente (pesos, continuación de la escritura, corte 4, relato, huecos2) cerró 73 de 73 y tipos en cero.
+- La pieza de la pantalla dividida NO viaja en esta versión: su cambio de estilos quedó aparcado fuera del árbol durante esta publicación y vuelve al árbol después, a la espera del visto de Oscar sobre su foto.
+Corrida red1068: 7.968 pruebas, tipos en cero, y el conjunto de fallos idéntico al de la 1067, verificado nombre a nombre; ninguno de la pieza. El CSS publicado se verificó sin la regla de la ventana encogida (0 apariciones), como manda el aparcado.
