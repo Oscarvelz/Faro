@@ -40,7 +40,10 @@ import { packKeyOf, packLedgerOk } from "@/lib/faro/packguard";
 import type { LedgerState, WidgetPin } from "@/lib/faro/types";
 import { todayIso } from "@/lib/faro/loans";
 import { buildWidgetSnapshot, parseWidgetPushRecord, widgetHide, WIDGET_HIDE_KEY, WIDGET_LASTPUSH_KEY, type WidgetGo, type WidgetPushRecord } from "@/lib/faro/widget";
+import { advisorNameOf } from "@/lib/faro/advisorname";
+import { useFaroUser } from "@/spa/gates";
 import { hasStorePin, hasWidgetPin, ingestQuick, parseQuickEntries, pinGroups, searchPinCandidates, toggleStorePin, toggleWidgetPin, type PinCandidate, type QuickEntry } from "@/lib/faro/quickadd";
+import { ingestAsesor, parseAsesorEntries } from "@/lib/faro/asesorcola";
 import { NOTICE_SENDERS, interpretNotices, parseNotices } from "@/lib/faro/notices";
 import { addDrafts } from "@/lib/faro/drafts";
 import { uid } from "@/lib/faro/money";
@@ -90,6 +93,7 @@ export const WIDGET_PLACES: Record<WidgetGo, GoLike> = {
   "add-out": { screen: "desk" },
   tools: { screen: "tools" },
   stats: { screen: "stats" },
+  asesor: { screen: "advice" },
   income: { screen: "income" },
   fixed: { screen: "fixed" },
   variable: { screen: "variable" },
@@ -118,6 +122,7 @@ export const WIDGET_TOPICS: Record<WidgetGo, string> = {
   "add-out": "widget-android",
   tools: "mesa-cambio",
   stats: "estudio",
+  asesor: "asesor",
   income: "ingresos",
   fixed: "fijos",
   variable: "variables",
@@ -131,6 +136,18 @@ export const WIDGET_TOPICS: Record<WidgetGo, string> = {
   "vault-owe": "debo",
   "vault-loans": "prestamos",
 };
+
+/** El campo de pregunta del Asesor, enfocado cuando la pantalla llega (el
+ *  mismo patrón de pressCorner: reintenta mientras la pantalla monta). */
+function focusAsk() {
+  const t0 = Date.now();
+  const step = () => {
+    const el = document.querySelector<HTMLTextAreaElement>('[data-anchor="ask-input"]');
+    if (el && el.offsetParent !== null) { el.focus(); return; }
+    if (Date.now() - t0 < 4000) window.setTimeout(step, 90);
+  };
+  window.setTimeout(step, 160);
+}
 
 /** Press Central's + or − once it is on screen (the same tap a finger makes: its list opens). */
 function pressCorner(anchor: "desk-plus" | "desk-minus") {
@@ -149,13 +166,17 @@ function pressCorner(anchor: "desk-plus" | "desk-minus") {
 export default function WidgetHost() {
   const { session, lang, goTopic, commit, userId } = useFaroRoot();
   const { has } = useFaro();
+  // El nombre del Asesor vive en la cuenta: la foto del widget del Asesor
+  // lo lleva para su cabecera (widget.ts, asesorName).
+  const faroUser = useFaroUser();
+  const asesorName = advisorNameOf(faroUser);
   // Ola 8: el drenaje de avisos interpreta contra el libro VIVO en el
   // momento de recoger, no contra la foto del montaje del efecto.
   const sessionLive = useRef(session);
   sessionLive.current = session;
   const ledger = session?.ledger ?? null;
-  const live = useRef({ ledger, lang });
-  live.current = { ledger, lang };
+  const live = useRef({ ledger, lang, asesorName });
+  live.current = { ledger, lang, asesorName };
   const had = useRef(false);
 
   // Feed the widgets.
@@ -181,6 +202,7 @@ export default function WidgetHost() {
           const lock = lockOn();
           const snap = buildWidgetSnapshot(real, real.settings.lang === "en" ? "en" : "es", {
             today: todayIso(), hide: widgetHide(personalGet(WIDGET_HIDE_KEY), lock), lock,
+            asesorName: live.current.asesorName,
           });
           const verdict = n.setWidgetData?.(JSON.stringify(snap));
           recordPush({ branch: "sample", ...verdictFields(verdict) });
@@ -201,7 +223,7 @@ export default function WidgetHost() {
       }
       try {
         const lock = lockOn();
-        const snap = buildWidgetSnapshot(l, lg, { today: todayIso(), hide: widgetHide(hidePref(), lock), lock });
+        const snap = buildWidgetSnapshot(l, lg, { today: todayIso(), hide: widgetHide(hidePref(), lock), lock, asesorName: live.current.asesorName });
         const verdict = n.setWidgetData?.(JSON.stringify(snap));
         recordPush({ branch: "real", ...verdictFields(verdict) });
         had.current = true;
@@ -259,6 +281,9 @@ export default function WidgetHost() {
       goTopic((WIDGET_TOPICS as Record<string, string>)[go] ?? "widget-android", place);
       if (go === "add-in") pressCorner("desk-plus");
       if (go === "add-out") pressCorner("desk-minus");
+      // El widget del Asesor cae en su caja con el campo enfocado: abrir el
+      // Asesor es caer en la pregunta, no en la página que la contiene.
+      if (go === "asesor") focusAsk();
     };
     take();
     window.addEventListener("faronative-open", take);
@@ -300,6 +325,42 @@ export default function WidgetHost() {
     window.addEventListener("faronative-open", drain);
     // 1.3.234: el shell avisa al volver a la app (onResume) — la recogida ya no depende solo
     // de que el WebView surfacee foco/visibilidad al resumir una página que nunca se recargó.
+    window.addEventListener("faronative-resume", drain);
+    window.addEventListener("focus", drain);
+    document.addEventListener("visibilitychange", onVis);
+    return () => {
+      window.removeEventListener("faronative-open", drain);
+      window.removeEventListener("faronative-resume", drain);
+      window.removeEventListener("focus", drain);
+      document.removeEventListener("visibilitychange", onVis);
+    };
+  }, [hasSession, commit, lang]);
+
+  // La cola del Asesor (ESCRITURA): el widget asienta sin abrir la app y los asientos
+  // esperan en la cola del shell. Recoger es lo primero que la app hace al abrir, en
+  // silencio y sin avisar de pendientes: se mira la cola sin vaciarla, se archiva cada
+  // asiento en el libro y solo entonces el shell retira los ids archivados. Lo dañado
+  // no se confirma ni se archiva: vuelve al shell con su razón para que la nota de la
+  // luciérnaga lo enseñe. Con la app sellada o en modo de ejemplo NO se recoge: la cola
+  // espera al libro real, como la foto del widget. Recoger dos veces no duplica: el id
+  // del asiento es el de su línea.
+  useEffect(() => {
+    const n = native();
+    if (!n?.peekAsesorEntries || !hasSession) return;
+    const drain = () => {
+      if (sealedOn() || sampleOn()) return;
+      try {
+        const { ok, bad } = parseAsesorEntries(n.peekAsesorEntries() ?? "", lang);
+        if (ok.length) {
+          commit((s) => ingestAsesor(s, ok, lang), lang === "en" ? "Widget entry" : "Asiento del widget");
+          n.ackAsesorEntries?.(JSON.stringify(ok.map((e) => e.id)));
+        }
+        if (n.rechazarAsesorEntry) for (const b of bad) n.rechazarAsesorEntry(b.id, b.why);
+      } catch { /* la cola espera a la próxima recogida */ }
+    };
+    drain();
+    const onVis = () => { if (document.visibilityState === "visible") drain(); };
+    window.addEventListener("faronative-open", drain);
     window.addEventListener("faronative-resume", drain);
     window.addEventListener("focus", drain);
     document.addEventListener("visibilitychange", onVis);

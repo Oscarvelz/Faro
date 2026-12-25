@@ -55,6 +55,13 @@ export type FaroNativeBridge = {
    *  a takeQuickEntries, como en 1.3.233. */
   peekQuickEntries?(): string;
   ackQuickEntries?(idsJson: string): void;
+  /** La cola del Asesor (ESCRITURA): la misma entrega en dos fases — peek mira la cola
+   *  de asientos del widget sin vaciarla, ack retira solo los ids ya archivados en el
+   *  libro y rechazarAsesorEntry marca uno dañado con su razón, sin retirarlo, para que
+   *  la nota de la luciérnaga lo enseñe. Ausentes en shells sin el widget del Asesor. */
+  peekAsesorEntries?(): string;
+  ackAsesorEntries?(idsJson: string): void;
+  rechazarAsesorEntry?(id: string, razon: string): void;
   /** Ola 8 (1.3.388): la billetera por notificaciones — el estado real del permiso de escucha
    *  (del sistema: "granted" | "denied"), la puerta a la pantalla del sistema que lo concede,
    *  la elección de la página (interruptor + apps, JSON {on, apps}) que la cáscara obedece, y

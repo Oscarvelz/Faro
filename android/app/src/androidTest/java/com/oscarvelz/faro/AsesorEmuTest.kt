@@ -143,6 +143,40 @@ class AsesorEmuTest {
     }
 
     @Test
+    fun hojaDeIcono() {
+        prepara()
+        try {
+            val intent = Intent()
+                .setComponent(ComponentName(appCtx.packageName, "com.oscarvelz.faro.IconoActivity"))
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                .putExtra(IconoActivity.EXTRA_NOMBRE, "Netflix")
+            appCtx.startActivity(intent)
+            val act = actividadViva("IconoActivity")
+            fotoPantalla("asesor-icono-night")
+            // La celda de la Música: la vista cuyo texto es «Música» vive
+            // dentro de la celda que se toca.
+            var celda: android.view.View? = null
+            enLaActividad(act) {
+                val todas = vistas(act.window.decorView)
+                val etiqueta = todas.filterIsInstance<android.widget.TextView>().firstOrNull { it.text?.toString() == "Música" }
+                var v: android.view.View? = etiqueta
+                while (v != null && !v.hasOnClickListeners()) v = v.parent as? android.view.View
+                celda = v
+            }
+            if (celda == null) fail("la celda de la Música no apareció en la hoja")
+            enLaActividad(act) { celda!!.performClick() }
+            // La elección quedó guardada y manda sobre el nombre.
+            val limite = System.currentTimeMillis() + 10_000
+            while (System.currentTimeMillis() < limite && DueIcon.eleccion(appCtx, "Netflix") != "music") Thread.sleep(300)
+            if (DueIcon.eleccion(appCtx, "Netflix") != "music") fail("la elección de la hoja no se guardó")
+            val resuelto = DueIcon.of(appCtx, Due("Netflix", "cuota", "2026-11-09", 1599, "pagos", ""))
+            if (resuelto != R.drawable.w_ic_music) fail("el icono elegido no manda: $resuelto")
+        } finally {
+            instr.uiAutomation.dropShellPermissionIdentity()
+        }
+    }
+
+    @Test
     fun vencimientosPremium() {
         prepara()
         try {

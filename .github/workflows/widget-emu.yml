@@ -60,10 +60,12 @@ jobs:
             adb pull /sdcard/Android/data/com.oscarvelz.faro/files/shots emu-shots || true
             adb shell am instrument -w -e class com.oscarvelz.faro.AsesorEmuTest#vencimientosPremium com.oscarvelz.faro.test/androidx.test.runner.AndroidJUnitRunner | tee -a emu-out.txt
             adb pull /sdcard/Android/data/com.oscarvelz.faro/files/shots emu-shots || true
+            adb shell am instrument -w -e class com.oscarvelz.faro.AsesorEmuTest#hojaDeIcono com.oscarvelz.faro.test/androidx.test.runner.AndroidJUnitRunner | tee -a emu-out.txt
+            adb pull /sdcard/Android/data/com.oscarvelz.faro/files/shots emu-shots || true
             adb shell cmd uimode night no
             find emu-shots -type f || true
             adb logcat -d > logcat.txt || true
-            test "$(grep -c 'OK (1 test)' emu-out.txt)" = "8"
+            test "$(grep -c 'OK (1 test)' emu-out.txt)" = "9"
       - name: Upload emu shots
         if: always()
         uses: actions/upload-artifact@v4

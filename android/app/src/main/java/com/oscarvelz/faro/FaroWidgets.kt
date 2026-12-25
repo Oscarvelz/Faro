@@ -191,16 +191,40 @@ class Due(val name: String, val kind: String, val on: String, val amt: Long?, va
  * se conoce lleva la campana, sin inventar.
  */
 object DueIcon {
-    private val porClave: Map<String, Int> = mapOf(
-        "gym" to R.drawable.w_ic_gym, "tv" to R.drawable.w_ic_tv,
-        "music" to R.drawable.w_ic_music, "bolt" to R.drawable.w_ic_bolt,
-        "drop" to R.drawable.w_ic_drop, "wifi" to R.drawable.w_ic_wifi,
-        "phone" to R.drawable.w_ic_phone, "home" to R.drawable.w_ic_home,
-        "car" to R.drawable.w_ic_car, "card" to R.drawable.w_ic_card,
-        "shield" to R.drawable.w_ic_shield, "bell" to R.drawable.w_ic_bell,
-        "heart" to R.drawable.w_ic_heart, "cart" to R.drawable.w_ic_cart,
-        "brief" to R.drawable.w_ic_brief, "book" to R.drawable.w_ic_book,
+    /** El juego entero, en su orden de hoja: clave, dibujo y nombre corto. */
+    val TODOS: List<Triple<String, Int, String>> = listOf(
+        Triple("gym", R.drawable.w_ic_gym, "Gimnasio"),
+        Triple("tv", R.drawable.w_ic_tv, "Pantalla"),
+        Triple("music", R.drawable.w_ic_music, "Música"),
+        Triple("bolt", R.drawable.w_ic_bolt, "Luz"),
+        Triple("drop", R.drawable.w_ic_drop, "Agua"),
+        Triple("wifi", R.drawable.w_ic_wifi, "Internet"),
+        Triple("phone", R.drawable.w_ic_phone, "Teléfono"),
+        Triple("home", R.drawable.w_ic_home, "Casa"),
+        Triple("car", R.drawable.w_ic_car, "Carro"),
+        Triple("card", R.drawable.w_ic_card, "Tarjeta"),
+        Triple("shield", R.drawable.w_ic_shield, "Seguro"),
+        Triple("heart", R.drawable.w_ic_heart, "Corazón"),
+        Triple("cart", R.drawable.w_ic_cart, "Mercado"),
+        Triple("brief", R.drawable.w_ic_brief, "Trabajo"),
+        Triple("book", R.drawable.w_ic_book, "Libro"),
+        Triple("bell", R.drawable.w_ic_bell, "Campana"),
     )
+
+    private val porClave: Map<String, Int> = TODOS.associate { it.first to it.second }
+
+    /** La elección hecha en la hoja del widget, por nombre del vencimiento. */
+    fun eleccion(ctx: Context, nombre: String): String =
+        ctx.getSharedPreferences("faro-widget", Context.MODE_PRIVATE)
+            .getString("dueicon_" + nombre.trim().lowercase(), "") ?: ""
+
+    /** Guarda la elección (clave vacía = volver al automático del nombre). */
+    fun elegir(ctx: Context, nombre: String, clave: String) {
+        val ed = ctx.getSharedPreferences("faro-widget", Context.MODE_PRIVATE).edit()
+        val k = "dueicon_" + nombre.trim().lowercase()
+        if (clave.isEmpty()) ed.remove(k) else ed.putString(k, clave)
+        ed.commit()
+    }
 
     private val porNombre: List<Pair<List<String>, Int>> = listOf(
         listOf("netflix", "hbo", "disney", "hulu", "prime video", "apple tv", "youtube premium", "crunchyroll") to R.drawable.w_ic_tv,
@@ -220,8 +244,11 @@ object DueIcon {
         listOf("trabajo", "oficina", "office") to R.drawable.w_ic_brief,
     )
 
-    fun of(d: Due): Int {
+    fun of(ctx: Context, d: Due): Int {
+        // Manda, en orden: el campo de la foto (la elección de la app),
+        // la elección de la hoja del widget y el nombre.
         porClave[d.icon.trim().lowercase()]?.let { return it }
+        porClave[eleccion(ctx, d.name)]?.let { return it }
         val n = d.name.lowercase()
         for ((claves, res) in porNombre) if (claves.any { n.contains(it) }) return res
         return R.drawable.w_ic_bell
@@ -620,7 +647,19 @@ object Render {
             v.setViewVisibility(DUE_ROWS[i], View.VISIBLE)
             // El acabado premium cambia el punto por la tableta con el icono
             // del vencimiento; las demás superficies guardan su punto.
-            if (premium) v.setImageViewResource(DUE_ICON[i], DueIcon.of(d))
+            if (premium) {
+                v.setImageViewResource(DUE_ICON[i], DueIcon.of(ctx, d))
+                // El icono mismo es la puerta de su hoja: tocarlo abre el
+                // selector en el widget; el resto de la fila sigue yendo
+                // al vencimiento en la app.
+                val hoja = Intent(ctx, IconoActivity::class.java)
+                    .setData(Uri.parse("faro-widget://icono/$i"))
+                    .putExtra(IconoActivity.EXTRA_NOMBRE, d.name)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                v.setOnClickPendingIntent(DUE_ICON[i],
+                    PendingIntent.getActivity(ctx, 700 + i, hoja,
+                        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE))
+            }
             else v.setImageViewResource(DUE_DOT[i], if (days < 0) R.drawable.w_dot_bad else if (days <= 3) R.drawable.w_dot_amber else R.drawable.w_dot_muted)
             v.setTextViewText(DUE_NAME[i], d.name)
             v.setTextViewText(DUE_DAYS[i], if (long && days > 3) Fmt.shortDay(d.on, s.en) + " · " + Fmt.daysWord(days, s.en) else Fmt.daysWord(days, s.en))

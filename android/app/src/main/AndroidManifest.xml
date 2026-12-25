@@ -139,6 +139,11 @@
         <activity android:name=".PendientesActivity" android:exported="false"
             android:theme="@android:style/Theme.Translucent.NoTitleBar"
             android:excludeFromRecents="true" android:taskAffinity="" />
+        <!-- La hoja del icono de un vencimiento: la levanta el toque en el
+             icono de una fila del widget premium. -->
+        <activity android:name=".IconoActivity" android:exported="false"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:excludeFromRecents="true" android:taskAffinity="" />
         <!-- 1.3.150: a reboot (or an app update) wipes the widgets' midnight alarm; BootReceiver re-arms it and
              redraws the widgets. BOOT_COMPLETED / MY_PACKAGE_REPLACED are protected system broadcasts, so the
              receiver is exported for the system to reach it. See BootReceiver in FaroWidgets.kt. -->
