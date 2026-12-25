@@ -50,6 +50,17 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1067",
+    date: "2026-12-25",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "Si escribes solo «plata»", en: "If you write just \"money\"" },
+    points: {
+      es: ["Si escribes solo «plata» o «dinero», el Asesor ya no te contesta otra pregunta: te pregunta qué quieres saber de tu plata. Lo que quedó sin categoría se nombra aparte en tus resúmenes, y cuando dos categorías se llaman igual, te da las dos cifras con lo que las distingue, en vez de elegir una en silencio."],
+      en: ["If you write just \"money\" or \"cash\", the Advisor no longer answers a different question: it asks what you want to know about your money. What was left uncategorized is named apart in your summaries, and when two categories share a name, it gives you both figures with what sets them apart, instead of silently picking one."],
+    },
+  },
+  {
     version: "1.3.1066",
     date: "2026-12-25",
     level: "menor",

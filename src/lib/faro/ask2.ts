@@ -327,6 +327,9 @@ function allLines(c: Ctx): Line[] {
   for (const k of Object.keys(c.state.months).sort()) {
     if (k > c.key) continue;
     for (const l of c.state.months[k]?.lines ?? []) {
+      /* EL $3 FANTASMA (2026-12-24): la archivada tampoco
+       * entra en la alberca de la cascada — la misma marca
+       * que inView honra en el motor. */
       // 1.3.1065, la pieza del $3 fantasma del Constructor: una línea
       // archivada ya no entra en ninguna lectura del libro; la misma
       // marca entró en engine.ts (inView) y en advisor.ts, en su mano.
@@ -4875,25 +4878,43 @@ function rankingFuentesAnswer(c: Ctx, folded: string): BankResult | null {
     && /(se (me )?va|se (me )?fue|se lleva|gasto|gast|salida|spend|spent|swallow|goes|go |outflow|expense)/.test(folded)) {
     const byCat = new Map<string, number>();
     let n = 0;
+    /* HUECO H9 (libro ×10 de Duet, fallado por el
+     * comandante, 2026-12-24): lo sin categoría no compite
+     * como categoría. Se aparta de la alberca y se nombra
+     * con su nombre propio; si es lo mayor del periodo, se
+     * dice primero como lo que es y DESPUÉS se nombra la
+     * mayor categoría verdadera. */
+    let sinCatH9 = 0;
     for (const l of allLines(c)) {
       if (!inPeriod(c, l, p)) continue;
       const v = view(c, l);
       if (v <= 0) continue;
       if (l.kind.startsWith("income")) continue;
       if (roleOf(c.state, l.categoryId) === "savings") continue;
+      if (!l.categoryId) { sinCatH9 += v; n++; continue; }
       const name = catLabel(c, l.categoryId);
       byCat.set(name, (byCat.get(name) ?? 0) + v);
       n++;
     }
-    if (!byCat.size) return null;
+    if (!byCat.size && !sinCatH9) return null;
     const ranked = [...byCat.entries()].map(([name, sum]) => ({ name, sum })).sort((a, b) => b.sum - a.sum);
     const top = ranked[0];
     const second = ranked[1];
+    if (sinCatH9 > 0 && (!top || sinCatH9 >= top.sum)) {
+      return {
+        kind: "answer", family: "ranking",
+        verdict: L(c.lang,
+          `En ${per}, lo que más se lleva no es una categoría: es lo sin categoría, ${c.money(sinCatH9)}.${top ? ` La mayor categoría verdadera es ${top.name}: ${c.money(top.sum)}.` : ""}`,
+          `In ${per}, what takes the most is not a category: it's the uncategorized, ${c.money(sinCatH9)}.${top ? ` The biggest true category is ${top.name}: ${c.money(top.sum)}.` : ""}`),
+        pieces: [{ label: L(c.lang, "Sin categoría", "Uncategorized"), minor: sinCatH9 }, ...ranked.slice(0, 2).map((r) => ({ label: r.name, minor: r.sum }))],
+        note: null, source: ["libros.lineas", "estudio.flujo"], lines: n,
+      };
+    }
     return {
       kind: "answer", family: "ranking",
       verdict: L(c.lang,
-        `En ${per}, la categoría que más se lleva es ${top.name}: ${c.money(top.sum)}.${second ? ` Le sigue ${second.name} con ${c.money(second.sum)}.` : ""}`,
-        `In ${per}, the category that takes the most is ${top.name}: ${c.money(top.sum)}.${second ? ` Next is ${second.name} with ${c.money(second.sum)}.` : ""}`),
+        `En ${per}, la categoría que más se lleva es ${top.name}: ${c.money(top.sum)}.${second ? ` Le sigue ${second.name} con ${c.money(second.sum)}.` : ""}${sinCatH9 > 0 ? ` Aparte, lo sin categoría suma ${c.money(sinCatH9)}: no entra en ninguna categoría.` : ""}`,
+        `In ${per}, the category that takes the most is ${top.name}: ${c.money(top.sum)}.${second ? ` Next is ${second.name} with ${c.money(second.sum)}.` : ""}${sinCatH9 > 0 ? ` Apart from that, the uncategorized adds up to ${c.money(sinCatH9)}: it belongs to no category.` : ""}`),
       pieces: ranked.slice(0, 3).map((r) => ({ label: r.name, minor: r.sum })),
       note: null, source: ["libros.lineas", "estudio.flujo"], lines: n,
     };
@@ -6826,6 +6847,64 @@ function historiaAnswer(c: Ctx, folded: string, aporteLabel?: string): BankResul
   const union74 = citizensUnion74(c, foldedClean);
   const useUnion = !!union74 && (!filter || !/(tarjeta|efectivo|compras|suscripciones|card|cash|purchases|subscriptions)/.test(foldedClean));
   const effFilter = useUnion && union74 ? union74.fn : filter;
+  /* HUECO H10 (libro ×10 de Duet, fallado por el comandante,
+   * 2026-12-24): el nombre repetido no se resuelve en
+   * silencio. Si el ciudadano resuelto tiene un homónimo en
+   * la estructura (otra categoría u otra subcategoría con el
+   * mismo nombre en cualquiera de las dos lenguas) y AMBOS
+   * tienen líneas en el periodo, se sirven las dos cifras,
+   * cada una nombrada por lo que la distingue en el libro —
+   * su libro (fijos o variables) o su categoría madre. Si
+   * nada las distingue, se pregunta. La casa misma trae el
+   * choque: «Transporte» es categoría de fijos y de
+   * variables, y la pregunta servía la primera que el
+   * resolvedor alcanzaba. */
+  if (hit?.desc && (hit.desc.kind === "category" || hit.desc.kind === "sub") && !excl && !exc74 && exclList.length === 0 && !useUnion) {
+    const descH10 = hit.desc;
+    const nombreH10 = foldQ(descH10.label).trim();
+    if (nombreH10.length >= 3) {
+      const otros = otherNamer(c.state, c.lang);
+      type EntradaH10 = { llave: string; rotulo: string; fn: (l: Line) => boolean };
+      const entradas: EntradaH10[] = [];
+      const libroDe = (id: string) => id.startsWith("f-") ? L(c.lang, "de los gastos fijos", "of your fixed expenses") : id.startsWith("v-") ? L(c.lang, "de los gastos variables", "of your variable expenses") : null;
+      for (const cat of c.state.structure.categories) {
+        if (foldQ(c.names.cat(cat.id)).trim() === nombreH10 || foldQ(otros.cat(cat.id)).trim() === nombreH10) {
+          const lb = libroDe(cat.id);
+          entradas.push({ llave: `cat:${cat.id}`, rotulo: lb ?? L(c.lang, "la categoría", "the category"), fn: (l) => l.categoryId === cat.id });
+        }
+        for (const s of cat.subs) {
+          if (foldQ(c.names.sub(s.id)).trim() === nombreH10 || foldQ(otros.sub(s.id)).trim() === nombreH10) {
+            entradas.push({ llave: `sub:${s.id}`, rotulo: L(c.lang, `la subcategoría de ${c.names.cat(cat.id)}`, `the subcategory under ${c.names.cat(cat.id)}`), fn: (l) => l.subId === s.id });
+          }
+        }
+      }
+      const unicas = entradas.filter((e, i) => entradas.findIndex((x) => x.llave === e.llave) === i);
+      if (unicas.length >= 2) {
+        const conCifra = unicas.map((e) => {
+          const ls = allLines(c).filter((l) => inPeriod(c, l, p) && (income ? l.kind.startsWith("income") : isOut(l) && roleOf(c.state, l.categoryId) !== "savings") && e.fn(l));
+          return { ...e, suma: ls.reduce((a, l) => a + view(c, l), 0), n: ls.length };
+        }).filter((e) => e.suma > 0);
+        if (conCifra.length >= 2) {
+          const rotulos = conCifra.map((e) => e.rotulo);
+          if (new Set(rotulos).size !== rotulos.length) {
+            return {
+              kind: "answer", family: "historia",
+              verdict: L(c.lang, `Tu libro tiene ${conCifra.length} entradas llamadas «${descH10.label}» y nada que yo lea las distingue: dime cuál de ellas, o renombra una, y te doy su cifra.`, `Your book has ${conCifra.length} entries named "${descH10.label}" and nothing I can read tells them apart: tell me which one, or rename one, and I'll give you its figure.`),
+              pieces: [], note: null, source: ["libros.lineas"], lines: 0,
+            };
+          }
+          const partes = conCifra.map((e) => `${c.money(e.suma)} en «${descH10.label}» (${e.rotulo})`);
+          const sumaTotal = conCifra.reduce((a, e) => a + e.suma, 0);
+          return {
+            kind: "answer", family: "historia",
+            verdict: L(c.lang, `En ${p.label} hay ${conCifra.length} «${descH10.label}» en tu libro, y no son lo mismo: ${partes.join(" y ")}. Bajo ese nombre, en total ${c.money(sumaTotal)}.`, `In ${p.label} your book holds ${conCifra.length} entries named "${descH10.label}", and they are not the same: ${partes.join(" and ")}. Under that name, ${c.money(sumaTotal)} in total.`),
+            pieces: conCifra.map((e) => ({ label: `${descH10.label} (${e.rotulo})`, minor: e.suma })),
+            note: null, source: ["libros.lineas"], lines: conCifra.reduce((a, e) => a + e.n, 0),
+          };
+        }
+      }
+    }
+  }
   if (!effFilter && !income) {
     /* CORTE LECTURA (fallos 4 y 21): si el periodo ya se leyó
      * como «los últimos N meses», la palabra del periodo no es
@@ -18363,6 +18442,23 @@ function creditoDisponibleAnswer(c: Ctx, folded: string): BankResult | null {
 }
 
 function totalTodoAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
+  /* HUECO H8 (libro ×10 de Duet, fallado por el comandante,
+   * 2026-12-24): la palabra-tema SOLA no es una pregunta por
+   * el total. «plata» a secas recibía la síntesis del total
+   * como si la hubiera pedido; la palabra-tema pregunta de
+   * vuelta qué se quiere saber de ella. Solo el turno entero
+   * de una palabra-tema del dinero, sin esqueleto de
+   * pregunta ni verbo: todo lo demás sigue su curso. */
+  const temaH8 = /^¿?(plata|dinero|money|cash|efectivo|lana|billete)\??$/.exec(folded.trim());
+  if (temaH8) {
+    return {
+      kind: "answer", family: "total",
+      verdict: L(c.lang,
+        `«${raw.trim()}» sola no me dice qué quieres saber. ¿Cuánto tienes, cuánto entró, cuánto salió, o qué de tu ${temaH8[1]}?`,
+        `"${raw.trim()}" alone doesn't tell me what you want to know. How much you have, how much came in, how much went out — or what about your ${temaH8[1]}?`),
+      pieces: [], note: null, source: ["central.tengo"], lines: 0,
+    };
+  }
   // OLA 66 · EL DINERO CON SU NOMBRE DE TODOS LOS DÍAS (palabra
   // traída por Oscar, 2026-11-24: «preguntarle tengo billete — para
   // que me dé así: tienes tanto»): «¿cuánto dinero tengo?» sin el
@@ -31970,19 +32066,33 @@ function lecDesglose(c: Ctx, folded: string): BankResult | null {
     verdict: L(c.lang, `En ${etiq} no tienes gasto anotado: no hay desglose que dar.`, `You have no spending recorded ${etiq === "this month" ? "this month" : etiq}: there's no breakdown to give.`),
     pieces: [], note: null, source: ["central.gastare"], lines: 0,
   };
+  /* HUECO H9 (2026-12-24): lo sin categoría sale de la
+   * lista de categorías — entraba con el nombre en blanco y
+   * contaba como una categoría más. Se nombra aparte, con
+   * su nombre propio; si es lo mayor, se dice primero. */
+  const sinCatD = por.find(([id]) => id === "")?.[1] ?? 0;
+  const porCat = por.filter(([id]) => id !== "");
   const mTop = folded.match(/\b(?:las|top)\s*(\d+|tres|three)\b/) || folded.match(/\b(\d+)\s*(categoria|categorias|categories)\b/);
   const nTop = mTop ? (mTop[1] === "tres" || mTop[1] === "three" ? 3 : Number(mTop[1])) : 0;
   const tope = nTop > 0 ? nTop : 5;
-  const visibles = por.slice(0, tope);
-  const resto = por.slice(tope);
+  const visibles = porCat.slice(0, tope);
+  const resto = porCat.slice(tope);
   const restoMinor = resto.reduce((a, [, v]) => a + v, 0);
   const lista = visibles.map(([id, v]) => `${nombre(id)} ${c.money(v)}`).join(", ")
     + (resto.length ? L(c.lang, `, y el resto (${c.money(restoMinor)}) en ${resto.length} categorías más`, `, and the rest (${c.money(restoMinor)}) across ${resto.length} more categories`) : "");
+  const sinCatTxt = sinCatD > 0 && porCat.length
+    ? (sinCatD >= porCat[0][1]
+      ? L(c.lang, ` Lo mayor del periodo es lo sin categoría: ${c.money(sinCatD)}, que no es una categoría.`, ` The period's biggest is the uncategorized: ${c.money(sinCatD)}, which is not a category.`)
+      : L(c.lang, ` Aparte, ${c.money(sinCatD)} quedó sin categoría: no entra en ninguna categoría.`, ` Apart from that, ${c.money(sinCatD)} was left uncategorized: it belongs to no category.`))
+    : "";
   return {
     kind: "answer", family: "historia",
-    verdict: L(c.lang, `En ${etiq} gastaste ${c.money(total)} en ${por.length} categorías: ${lista}.`, `${etiq === "this month" ? "This month" : etiq} you spent ${c.money(total)} across ${por.length} categories: ${lista}.`)
+    verdict: (porCat.length
+      ? L(c.lang, `En ${etiq} gastaste ${c.money(total)} en ${porCat.length} categorías: ${lista}.`, `${etiq === "this month" ? "This month" : etiq} you spent ${c.money(total)} across ${porCat.length} categories: ${lista}.`)
+      : L(c.lang, `En ${etiq} gastaste ${c.money(total)}, todo sin categoría.`, `${etiq === "this month" ? "This month" : etiq} you spent ${c.money(total)}, all of it uncategorized.`))
+      + sinCatTxt
       + (excl ? L(c.lang, ` Sin contar «${excl.display}» (${c.money(sumaExcl)}).`, ` Not counting "${excl.display}" (${c.money(sumaExcl)}).`) : ""),
-    pieces: [{ label: L(c.lang, "El total", "The total"), minor: total }, ...visibles.map(([id, v]) => ({ label: nombre(id), minor: v }))],
+    pieces: [{ label: L(c.lang, "El total", "The total"), minor: total }, ...visibles.map(([id, v]) => ({ label: nombre(id), minor: v })), ...(sinCatD > 0 ? [{ label: L(c.lang, "Sin categoría", "Uncategorized"), minor: sinCatD }] : [])],
     note: null, source: ["central.gastare"], lines: 0,
   };
 }
