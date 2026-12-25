@@ -1,0 +1,9 @@
+# Sello B · 2026-12-25T19:04:01Z · segunda pieza, charla, corredores y pronóstico, antes de correr B
+e7b762938bdf73ba9921af603f16e23b3c7f01de4e7e663b92c08dfec85791ae  pieza.ts
+0ec07fd3563a0bacd6573c829c1c4c8b3698345bcdfe27dddc14b9a68e803cab  charla.ts
+d9ad9eb0752c82e8427d7e109b2cc7727bbe1e25899f62830a8d3dae556200e3  corre.ts
+23aa40c67a3fcee9b216bffbeb3f683903fb898f2042759cbc6ce188759bf634  viejos.ts
+af50ea1803fdd22b911ce2c63dd2ffb61b0ece00287f0539c88e4d2b4d9b52db  juicio.py
+455d9c167e9de5fde80ee3e39a0d684e764b44955989776991ddb80d2a31b4ed  PRONOSTICO.md
+2ba8f64c299e03b37571c72121e1b0927ea3c2fb19efe579befb6ebbf483b291  ../dictado/pieza.ts
+652a81251379c5424a7b62d8cac4360ddeb5d08045a5a98febc77607d0517d9e  ../conjunto3/junto.ts
