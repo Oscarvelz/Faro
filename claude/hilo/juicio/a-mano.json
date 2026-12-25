@@ -1,0 +1,93 @@
+[
+ {
+  "q": "¿y 480?",
+  "ctl": {
+   "kind": "answer",
+   "v": "Sí, puedes."
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Sí, puedes."
+  },
+  "mano": "igual"
+ },
+ {
+  "q": "¿y 480?",
+  "ctl": {
+   "kind": "answer",
+   "v": "Sí, puedes."
+  },
+  "r": {
+   "kind": "answer",
+   "v": "No, no puedes."
+  },
+  "mano": "distinta"
+ },
+ {
+  "q": "¿y 480?",
+  "ctl": {
+   "kind": "answer",
+   "v": "Sí, puedes."
+  },
+  "r": {
+   "kind": "unknown"
+  },
+  "mano": "mudo"
+ },
+ {
+  "q": "¿y 480?",
+  "ctl": {
+   "kind": "ask"
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Sí, puedes."
+  },
+  "mano": "sin control"
+ },
+ {
+  "q": "and last month?",
+  "ctl": {
+   "kind": "answer",
+   "v": "You spent $4."
+  },
+  "r": {
+   "kind": "ask"
+  },
+  "mano": "mudo"
+ },
+ {
+  "q": "and last month?",
+  "ctl": {
+   "kind": "answer",
+   "v": "You spent $4."
+  },
+  "r": {
+   "kind": "answer",
+   "v": "You spent $4."
+  },
+  "mano": "igual"
+ },
+ {
+  "q": "and last month?",
+  "ctl": {
+   "kind": "answer",
+   "v": "You spent $4."
+  },
+  "r": {
+   "kind": "answer",
+   "v": "You spent $5."
+  },
+  "mano": "distinta"
+ },
+ {
+  "q": "and last month?",
+  "ctl": {
+   "kind": "unknown"
+  },
+  "r": {
+   "kind": "unknown"
+  },
+  "mano": "sin control"
+ }
+]
