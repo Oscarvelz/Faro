@@ -151,7 +151,20 @@ function readSavingsStock(state: LedgerState, asOfKey: string): SavingsStock {
       // A deposit counts on top of the snapshot only when it was booked after it (same month needs
       // both days known and the deposit's later); anything earlier is already inside the snapshot.
       if (snap && !(d.month > snap.month || (d.month === snap.month && d.day !== "" && snap.day !== "" && d.day > snap.day))) continue;
-      minor += convertMinor(d.line.amountMinor, d.line.currency, display, rateE4);
+      /* DEVOLUCIÓN DEL CORTE 3 · EL SIGNO DE LA SALIDA DEL
+       * BOLSILLO (2026-12-24): el movimiento que SALE de un
+       * bolsillo se asienta como una línea de INGRESO con el
+       * concepto «Traslado» bajo el sub del bolsillo (así lo
+       * escribe relatoLines: el bolsillo es el ORIGEN del
+       * movimiento, no el destino). Sumada en positivo como
+       * un depósito más, la salida INFLABA el stock: el
+       * bolsillo de Navidad del libro ciego 3 guarda
+       * C$1.200 − C$1.000 = C$200 y esta suma servía C$2.200.
+       * La letra asentada manda: esa línea resta. El concepto
+       * exacto de traslado protege cualquier otro ingreso
+       * archivado bajo un bolsillo, que sigue sumando. */
+      const saleDelBolsillo = d.line.kind.startsWith("income") && /^(traslado|transfer)$/.test(d.line.concept.trim().toLowerCase());
+      minor += (saleDelBolsillo ? -1 : 1) * convertMinor(d.line.amountMinor, d.line.currency, display, rateE4);
     }
     const determining = snap ?? deps.reduce((a, b) => (orderOf(b) > orderOf(a) ? b : a));
     // The declared nature is read from the determining line — the same line that attributes

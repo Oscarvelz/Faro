@@ -2912,7 +2912,38 @@ function remitLineBornPeople(state: Ctx["state"]): { id: string; name: string }[
       out.push({ id: l.to, name });
     }
   }
+  /* LOS SIETE HUECOS (hueco 5, 2026-12-24): la persona que
+   * vive SOLO en el concepto, sin etiqueta «to» alguna —
+   * «Remesa a Ernesto» asentada sin persona registrada. El
+   * concepto es dato del libro y resuelve a la persona: nace
+   * una persona virtual con la clave de su nombre plegado, y
+   * sus líneas son las de ese concepto exacto. Declarar «no
+   * sé quién es» con el dato asentado era una negativa falsa. */
+  const registeredNames = new Set(remitPeopleOf(state).map((p) => foldQ(p.name).trim()));
+  for (const b of Object.values(state.months)) {
+    for (const l of b.lines) {
+      if (l.to || !isRemitLine(state, l)) continue;
+      const m = /^\s*(?:remesa|remittance)\s+(?:a|para|to|for)\s+(.+?)\s*$/i.exec(l.concept ?? "");
+      const name = m?.[1]?.trim();
+      if (!name) continue;
+      const f = foldQ(name).trim();
+      if (f.length < 3 || REMIT_PERSON_STOP.has(f) || registeredNames.has(f)) continue;
+      const id = `concepto:${f}`;
+      if (seen.has(id)) continue;
+      seen.add(id);
+      out.push({ id, name });
+    }
+  }
   return out;
+}
+
+/** Las líneas de la persona nacida de un concepto (su id
+ * «concepto:<nombre plegado>»): las de remesa sin etiqueta
+ * cuyo concepto la nombra con la forma de la 723. */
+function esLineaDePersonaConcepto(state: Ctx["state"], l: Line, id: string): boolean {
+  if (!id.startsWith("concepto:") || l.to || !isRemitLine(state, l)) return false;
+  const m = /^\s*(?:remesa|remittance)\s+(?:a|para|to|for)\s+(.+?)\s*$/i.exec(l.concept ?? "");
+  return !!m?.[1] && foldQ(m[1]).trim() === id.slice("concepto:".length);
 }
 
 const REMIT_PERSON_STOP = new Set(["la", "el", "los", "las", "una", "uno", "mi", "su", "tu", "the", "my", "his", "her", "nombre", "name", "tiempo", "time", "casa", "cuenta", "account", "vez", "persona", "person", "alguien", "someone", "nadie", "anyone", "mes", "month", "semana", "week", "ano", "year", "dia", "day", "hoy", "today", "ayer", "yesterday", "manana", "tomorrow", "meses", "months", "semanas", "weeks", "dias", "days", "total", "todo", "toda", "todos", "todas", "cada", "each", "every", "vez", "veces", "times", "remesa", "remittance", "remittances", "remesas", "dinero", "money"]);
@@ -6847,6 +6878,16 @@ function historiaAnswer(c: Ctx, folded: string, aporteLabel?: string): BankResul
   const totalIngreso = total - abonoSum;
   const abonoTxt = abonoSum > 0 ? L(c.lang, ` Aparte, en el periodo te devolvieron ${c.money(abonoSum)} de préstamos dados: es capital que vuelve, no ingreso, y no entra en esa cifra.`, ` Apart from that, ${c.money(abonoSum)} was paid back to you on loans you gave in the period: it is capital coming back, not income, and it is not in that figure.`) : "";
   const sinCatSum = !income && !effFilter && !useUnion && exclList.length === 0 && !excAsExcl ? pool.filter((l) => !l.categoryId).reduce((a, l) => a + view(c, l), 0) : 0;
+  /* LOS SIETE HUECOS DEL LIBRO DE PREGUNTAS CORTAS (hueco 3,
+   * 2026-12-24): lo apartado del periodo ya salía de la cifra
+   * (la alberca filtra el rol de ahorro), pero salía EN
+   * SILENCIO; la figura de la ley 9 manda nombrarlo aparte,
+   * como la cuota: apartado no es gasto, y la respuesta lo
+   * dice. La alberca de esta puerta excluye el rol entero,
+   * así que el apartado se mide sobre las líneas del periodo
+   * con ese rol. */
+  const apartadoSum = !income && !effFilter && !useUnion && exclList.length === 0 && !excAsExcl ? allLines(c).filter((l) => inPeriod(c, l, p) && isOut(l) && roleOf(c.state, l.categoryId) === "savings").reduce((a, l) => a + view(c, l), 0) : 0;
+  const apartadoTxt = apartadoSum > 0 ? L(c.lang, ` Aparte, en el periodo apartaste ${c.money(apartadoSum)}: es ahorro, no gasto, y no entra en esa cifra.`, ` Apart from that, you set aside ${c.money(apartadoSum)} in the period: it is savings, not spending, and it is not in that figure.`) : "";
   const totalGasto = total - cuotaSum;
   const cuotaTxt = cuotaSum > 0 ? L(c.lang, ` Aparte, las cuotas de préstamo del periodo suman ${c.money(cuotaSum)}: son pago de deuda, no gasto, y no entran en esa cifra.`, ` Apart from that, the period's loan payments add up to ${c.money(cuotaSum)}: they are debt payment, not spending, and they are not in that figure.`) : "";
   const sinCatTxt = sinCatSum > 0 ? L(c.lang, ` De eso, ${c.money(sinCatSum)} quedó sin categoría: no entra en ninguna categoría.`, ` Of that, ${c.money(sinCatSum)} was recorded with no category: it belongs to no category.`) : "";
@@ -6948,7 +6989,7 @@ function historiaAnswer(c: Ctx, folded: string, aporteLabel?: string): BankResul
       ? L(c.lang, `En ${p.label} entraron ${c.money(total)} de ${aporteLabel} (${countTxt}).${exclText}${medioText}`, `${c.money(total)} came in ${p.label} from ${aporteLabel} (${countTxt}).${exclText}${medioText}`)
       : income
       ? L(c.lang, `En ${p.label} entraron ${c.money(abonoPool.length ? totalIngreso : total)}${filterName ? ` en ${filterName}` : ""} (${abonoPool.length ? `${pool.length - abonoPool.length} ingreso${pool.length - abonoPool.length === 1 ? "" : "s"}` : countTxt}).${exclText}${medioText}${abonoTxt}`, `${c.money(abonoPool.length ? totalIngreso : total)} came in ${p.label}${filterName ? ` under ${filterName}` : ""} (${abonoPool.length ? `${pool.length - abonoPool.length} income line${pool.length - abonoPool.length === 1 ? "" : "s"}` : countTxt}).${exclText}${medioText}${abonoTxt}`)
-      : L(c.lang, `En ${p.label} gastaste ${c.money(cuotaPool.length ? totalGasto : total)}${filterName ? ` en ${filterName}` : ""} (${cuotaPool.length ? `${pool.length - cuotaPool.length} gasto${pool.length - cuotaPool.length === 1 ? "" : "s"}` : countTxt}).${exclText}${medioText}${cuotaTxt}${sinCatTxt}`, `In ${p.label} you spent ${c.money(cuotaPool.length ? totalGasto : total)}${filterName ? ` on ${filterName}` : ""} (${cuotaPool.length ? `${pool.length - cuotaPool.length} expense${pool.length - cuotaPool.length === 1 ? "" : "s"}` : countTxt}).${exclText}${medioText}${cuotaTxt}${sinCatTxt}`),
+      : L(c.lang, `En ${p.label} gastaste ${c.money(cuotaPool.length ? totalGasto : total)}${filterName ? ` en ${filterName}` : ""} (${cuotaPool.length ? `${pool.length - cuotaPool.length} gasto${pool.length - cuotaPool.length === 1 ? "" : "s"}` : countTxt}).${exclText}${medioText}${cuotaTxt}${sinCatTxt}${apartadoTxt}`, `In ${p.label} you spent ${c.money(cuotaPool.length ? totalGasto : total)}${filterName ? ` on ${filterName}` : ""} (${cuotaPool.length ? `${pool.length - cuotaPool.length} expense${pool.length - cuotaPool.length === 1 ? "" : "s"}` : countTxt}).${exclText}${medioText}${cuotaTxt}${sinCatTxt}${apartadoTxt}`),
     /* Las piezas NO ganan la pieza del aparte: la hija desnuda
      * («¿de cuánto era?») hereda la cifra de la madre solo si
      * las piezas traen UNA sola cifra (lecCifraMadre), y una
@@ -7040,7 +7081,7 @@ function remitVirtualRow723(c: Ctx, id: string): { month: { usd: number; nio: nu
   let count = 0; let last = "";
   for (const [mk, b] of Object.entries(c.state.months)) {
     for (const l of b.lines) {
-      if (!isRemitLine(c.state, l) || l.to !== id) continue;
+      if (!isRemitLine(c.state, l) || (id.startsWith("concepto:") ? !esLineaDePersonaConcepto(c.state, l, id) : l.to !== id)) continue;
       const usd = convertMinor(l.amountMinor, l.currency, "USD", rate);
       const nio = convertMinor(l.amountMinor, l.currency, "NIO", rate);
       all.usd += usd; all.nio += nio;
@@ -7058,7 +7099,7 @@ function remitVirtualHist723(c: Ctx, id: string): { monthKey: string; usd: numbe
   const out: { monthKey: string; usd: number; nio: number }[] = [];
   for (const [mk, b] of Object.entries(c.state.months)) {
     for (const l of b.lines) {
-      if (l.rest || !isRemitLine(c.state, l) || l.to !== id) continue;
+      if (l.rest || !isRemitLine(c.state, l) || (id.startsWith("concepto:") ? !esLineaDePersonaConcepto(c.state, l, id) : l.to !== id)) continue;
       out.push({ monthKey: mk, usd: convertMinor(l.amountMinor, l.currency, "USD", rate), nio: convertMinor(l.amountMinor, l.currency, "NIO", rate) });
     }
   }
@@ -18691,24 +18732,34 @@ function totalTodoAnswer(c: Ctx, folded: string, raw: string): BankResult | null
   /* CORTE LECTURA (fallos 2 y 32): la composición del total
    * bajo su ley — lo que la persona TIENE: saldos de cuentas,
    * ahorros y el efectivo en mano; lo que le deben queda
-   * fuera, y lo que debe se nombra sin restarse (fallo 2). El
-   * efectivo en mano es la resta del mes SOLO cuando es
-   * positiva y el libro no guarda cuentas: con cuentas, la
-   * resta ya vive dentro de los saldos y contarla duplicaría;
-   * sin cuentas, la resta positiva es el dinero en la mano
-   * (el mundo de los libros de la ola 46 y del hueco 5). La
-   * resta negativa nunca resta de lo que se tiene: ese fue el
-   * daño medido del fallo 32 (un total por debajo de los
-   * ahorros solos). La usan el total llano, el neto, el umbral
-   * y la moneda nombrada; la exclusión de una bolsa queda con
-   * su composición de siempre, que es su pregunta. */
+   * fuera, y lo que debe se nombra sin restarse (fallo 2).
+   * DEVOLUCIÓN DEL CORREDOR, DIRIMIDA (cierre del corte 3,
+   * 2026-12-24): lo devuelto no fue la resta como mano, fue
+   * LA CONDICIÓN bajo la que entró. La firmada es
+   * ESTRUCTURAL, no de sombra: la resta positiva entra como
+   * efectivo en mano SOLO cuando el libro no declara ninguna
+   * cuenta — sin cuentas no hay otro sitio donde el dinero
+   * esté, y la queda es el efectivo por agotamiento (la
+   * doctrina escrita del libro del saldo y de la ola 46).
+   * Un libro CON cuentas declaradas, aunque no plante saldos
+   * (su sombra también da cero: Banpro y Lafise, Chase y
+   * Ally en los libros ciegos), guarda una resta que es
+   * residuo de flujos por cuentas cuyo saldo no se declara:
+   * contarla inventa una existencia, y sus claves la
+   * excluyen por su nombre. La resta negativa nunca resta de
+   * lo que se tiene: ese fue el daño medido del fallo 32 (un
+   * total por debajo de los ahorros solos). La usan el total
+   * llano, el neto, el umbral y la moneda nombrada; la
+   * exclusión de una bolsa queda con su composición de
+   * siempre, que es su pregunta. */
   const saldos32 = (() => {
     try {
       const { resultado } = saldosSombra(c.state, c.today, (id) => c.names.catalog(id));
       return resultado.saldos.reduce((a, p) => a + convertMinor(Math.round(p.saldo * 100), (p.moneda as "USD" | "NIO") ?? c.display, c.display, c.rateE4), 0);
     } catch { return 0; }
   })();
-  const enMano32 = saldos32 === 0 && left > 0 ? left : 0;
+  const hayCuentas32 = (c.state.structure.catalog ?? []).some((x) => x.kind === "acct");
+  const enMano32 = !hayCuentas32 && left > 0 ? left : 0;
   const total32 = stock.total + saldos32 + enMano32;
   const bags32: BankPiece[] = [];
   if (saldos32 !== 0) bags32.push({ label: L(c.lang, "En cuentas", "In accounts"), minor: saldos32 });
@@ -19764,17 +19815,33 @@ function promedioAnswer(c: Ctx, folded: string): BankResult | null {
      * dichos «de gasto» cuando el mes lleva $710.00. La
      * alberca es la misma de la síntesis: todo lo que sale
      * y no es apartado. */
-    const spendNow = (c.state.months[c.key]?.lines ?? []).filter((l) => l.active && isOut(l) && roleOf(c.state, l.categoryId) !== "savings").reduce((a, l) => a + view(c, l), 0);
+    /* DEVOLUCIÓN DEL CORREDOR AL CORTE 3 (2026-12-24): el
+     * ritmo nombraba «de gasto» la cifra con la cuota dentro
+     * ($3,434.44 dichos de gasto en el libro de la casa); el
+     * fallo 9, posterior a la doctrina de esta alberca, manda
+     * que la cuota no es gasto: sale de la cifra y se nombra
+     * aparte. */
+    const mesLines = (c.state.months[c.key]?.lines ?? []).filter((l) => l.active && isOut(l) && roleOf(c.state, l.categoryId) !== "savings");
+    const cuotaMes = mesLines.filter((l) => !!l.loanId).reduce((a, l) => a + view(c, l), 0);
+    const spendNow = mesLines.filter((l) => !l.loanId).reduce((a, l) => a + view(c, l), 0);
     const per = day > 0 ? Math.round(spendNow / day) : 0;
+    const cuotaRitmoTxt = cuotaMes > 0 ? L(c.lang, ` Aparte, las cuotas de préstamo del mes suman ${c.money(cuotaMes)}: son pago de deuda, no gasto, y no entran en esa cifra.`, ` Apart from that, this month's loan payments add up to ${c.money(cuotaMes)}: they are debt payment, not spending, and they are not in that figure.`) : "";
     return {
       kind: "answer", family: "promedio",
-      verdict: L(c.lang, `Llevas un ritmo de ${c.money(per)} al día: ${c.money(spendNow)} de gasto en ${day} días de este mes.`, `You're running at ${c.money(per)} a day: ${c.money(spendNow)} of spending over ${day} days this month.`),
+      verdict: L(c.lang, `Llevas un ritmo de ${c.money(per)} al día: ${c.money(spendNow)} de gasto en ${day} días de este mes.${cuotaRitmoTxt}`, `You're running at ${c.money(per)} a day: ${c.money(spendNow)} of spending over ${day} days this month.${cuotaRitmoTxt}`),
       pieces: [{ label: L(c.lang, "Gasto del mes", "This month's spend"), minor: spendNow }, { label: L(c.lang, "Por día", "Per day"), minor: per }],
       note: null, source: ["libros.lineas", "estudio.flujo"], lines: 0,
       actions: reportDoor(c, "estudio.flujo", "Verlo en Estudio · Flujo", "See it in Study · Flow"),
     };
   }
-  if (/(en promedio|promedio|average|\bmedia\b)/.test(folded) && /(gast|spend|mensual|monthly|por mes|al mes)/.test(folded)) {
+  /* LOS SIETE HUECOS (hueco 2, 2026-12-24): la forma desnuda
+   * con posesivo («¿cuál es mi promedio?», «¿cuánto es mi
+   * promedio?») no trae palabra de gasto ni de mes y la puerta
+   * no abría: caía a unknown. El promedio a secas, en esta
+   * casa, es el del gasto sobre la cobertura (leyes 5 y 8);
+   * el de ingresos se pide con su nombre y no entra por esta
+   * rama. */
+  if (/(en promedio|promedio|average|\bmedia\b)/.test(folded) && (/(gast|spend|mensual|monthly|por mes|al mes)/.test(folded) || (/\b(mi|my)\s+(promedio|average)\b/.test(folded) && !/(ingres|income|gano|earn)/.test(folded)))) {
     /* REGLA DE 50 DE PROMEDIO (2026-12-03): el promedio
      * medido no lleva mes nombrado ni futuro: «mi gasto
      * promedio en el súper en diciembre» recibía la media
@@ -25788,21 +25855,38 @@ function spendByCategory(c: Ctx, monthKey: string, filter?: ((l: Line) => boolea
  * al lado (exclTotal/exclLines) para que el veredicto los nombre,
  * como historiaAnswer nombra su resta. Sin predicado, la forma es
  * la de siempre, campo por campo. */
-function historiaPool(c: Ctx, p: Period, income: boolean, filter: ((l: Line) => boolean) | null, exclFn?: ((l: Line) => boolean) | null): { total: number; lines: number; byCat: Map<string, number>; exclTotal: number; exclLines: number } {
+function historiaPool(c: Ctx, p: Period, income: boolean, filter: ((l: Line) => boolean) | null, exclFn?: ((l: Line) => boolean) | null): { total: number; lines: number; byCat: Map<string, number>; exclTotal: number; exclLines: number; cuotaTotal: number; cuotaLines: number; abonoTotal: number; abonoLines: number } {
   const poolAll = allLines(c).filter((l) => inPeriod(c, l, p) && (income ? l.kind.startsWith("income") : isOut(l) && roleOf(c.state, l.categoryId) !== "savings") && (!filter || filter(l)));
   const byCat = new Map<string, number>();
   let total = 0;
   let exclTotal = 0;
   let exclLines = 0;
   let lines = 0;
+  /* DEVOLUCIÓN DEL CORREDOR AL CORTE 3 (2026-12-24): la
+   * exclusión de los fallos 9 y 14 vivía solo en la puerta
+   * fría de historiaAnswer; las formas de rango y las hijas
+   * que leen de esta alberca servían la cuota dentro del
+   * gasto y el abono dentro del ingreso (medido: «¿y el mes
+   * pasado?» daba el mes entero con la cuota, y el
+   * desplazamiento al mes del abono lo sumaba como ingreso).
+   * En la suma LLANA (sin filtro de ciudadano, que es otra
+   * pregunta y no se toca, como en la puerta fría) la cuota
+   * y el abono salen de la cifra aquí, en la alberca común,
+   * y viajan aparte para que quien sirve los nombre. */
+  let cuotaTotal = 0;
+  let cuotaLines = 0;
+  let abonoTotal = 0;
+  let abonoLines = 0;
   for (const l of poolAll) {
     const v = view(c, l);
     if (exclFn && exclFn(l)) { exclTotal += v; exclLines++; continue; }
+    if (!filter && !income && l.loanId) { cuotaTotal += v; cuotaLines++; continue; }
+    if (!filter && income && l.lentId) { abonoTotal += v; abonoLines++; continue; }
     total += v;
     lines++;
     if (v !== 0) byCat.set(l.categoryId, (byCat.get(l.categoryId) ?? 0) + v);
   }
-  return { total, lines, byCat, exclTotal, exclLines };
+  return { total, lines, byCat, exclTotal, exclLines, cuotaTotal, cuotaLines, abonoTotal, abonoLines };
 }
 
 /** El predicado de la exclusión que el marco guarda, reconstruido
@@ -25962,9 +26046,17 @@ function desplazarCompare(c: Ctx, f: Extract<AskFrame, { kind: "compare2" }>): B
   const monthA = f.monthB;
   const monthB = prevKey(f.monthB);
   const fn = f.filter ? filterFromDesc(c, f.filter) : null;
+  /* DEVOLUCIÓN DEL CORREDOR AL CORTE 3 (2026-12-24): la
+   * comparación desplazada leía el gasto del motor entero,
+   * con la cuota dentro (fallo 9): la cuota del mes sale de
+   * la cifra aquí, con la misma visibilidad con que el motor
+   * la cuenta (activa, no en descanso, salida). La cura de
+   * fondo de la puerta del motor es el frente ya nombrado
+   * del espécimen de los $3; esta resta es la de esta hija. */
+  const cuotaDelMes = (k: string) => (c.state.months[k]?.lines ?? []).filter((l) => l.active && !l.rest && !!l.loanId && isOut(l) && roleOf(c.state, l.categoryId) !== "savings").reduce((a, l) => a + view(c, l), 0);
   const totalOf = (k: string) => fn
     ? [...spendByCategory(c, k, fn).map.values()].reduce((a, v) => a + v, 0)
-    : summarize(c.state, k, c.lang).spend;
+    : summarize(c.state, k, c.lang).spend - cuotaDelMes(k);
   const totalA = totalOf(monthA);
   const totalB = totalOf(monthB);
   const labelA = monthNameF(c, monthA);
@@ -25992,11 +26084,19 @@ function desplazarPeriod(c: Ctx, f: Extract<AskFrame, { kind: "period1" }>, excl
   // neto y la resta se nombra: el marco, su horquilla y la cifra
   // cuentan la misma historia.
   const ex: AskFrameExclusion | null = exclF ? { folded: exclF.folded, display: exclF.display } : f.exclusion ?? null;
-  const { total, lines, exclTotal } = historiaPool(c, period, f.income, fn, exclF ? exclF.fn : frameExclusionFn(c, f.exclusion, frameTiePool(c, { ...f, period })));
+  const { total, lines, exclTotal, cuotaTotal, abonoTotal } = historiaPool(c, period, f.income, fn, exclF ? exclF.fn : frameExclusionFn(c, f.exclusion, frameTiePool(c, { ...f, period })));
   const nf: AskFrame = { kind: "period1", period, income: f.income, filter: f.filter, total, exclusion: ex };
+  /* La cuota y el abono del mes desplazado se nombran aparte,
+   * como en la puerta fría (fallos 9 y 14): la alberca ya los
+   * dejó fuera de la cifra. */
+  const aparteDespl = !f.filter && cuotaTotal > 0
+    ? L(c.lang, ` Aparte, las cuotas de préstamo del periodo suman ${c.money(cuotaTotal)}: son pago de deuda, no gasto, y no entran en esa cifra.`, ` Apart from that, the period's loan payments add up to ${c.money(cuotaTotal)}: they are debt payment, not spending, and they are not in that figure.`)
+    : !f.filter && abonoTotal > 0
+      ? L(c.lang, ` Aparte, en el periodo te devolvieron ${c.money(abonoTotal)} de préstamos dados: es capital que vuelve, no ingreso, y no entra en esa cifra.`, ` Apart from that, ${c.money(abonoTotal)} was paid back to you on loans you gave in the period: it is capital coming back, not income, and it is not in that figure.`)
+      : "";
   return {
     kind: "answer", family: "historia",
-    verdict: L(c.lang, `Siguiendo tu pregunta — en ${label} ${f.income ? "entraron" : "gastaste"} ${c.money(total)}${f.filter ? ` en ${f.filter.label}` : ""} — de ${lines} líneas.${frameExclText(c, ex, exclTotal)}`, `Following your question — in ${label} ${f.income ? `${c.money(total)} came in` : `you spent ${c.money(total)}`}${f.filter ? ` on ${f.filter.label}` : ""} — from ${lines} lines.${frameExclText(c, ex, exclTotal)}`),
+    verdict: L(c.lang, `Siguiendo tu pregunta — en ${label} ${f.income ? "entraron" : "gastaste"} ${c.money(total)}${f.filter ? ` en ${f.filter.label}` : ""} — de ${lines} líneas.${frameExclText(c, ex, exclTotal)}${aparteDespl}`, `Following your question — in ${label} ${f.income ? `${c.money(total)} came in` : `you spent ${c.money(total)}`}${f.filter ? ` on ${f.filter.label}` : ""} — from ${lines} lines.${frameExclText(c, ex, exclTotal)}${aparteDespl}`),
     pieces: [{ label, minor: total }, ...(ex ? [{ label: L(c.lang, `Fuera de la cuenta: ${ex.display}`, `Left out: ${ex.display}`), minor: -exclTotal }] : [])],
     note: null, source: ["libros.lineas", "historial.stream"], lines, frame: nf,
   };
@@ -33588,10 +33688,19 @@ function lecTotalVendido(c: Ctx, folded: string): BankResult | null {
    * libro se sirve con su alcance dicho, como hoy. */
   const periodoNombrado = /(este mes|mes pasado|mes antepasado|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre|january|february|march|april|may|june|july|august|september|october|november|december|ultimos|ultimas|last|este ano|this year|this month|last month)/.test(folded);
   const p = periodoNombrado ? periodOf(c, folded) : null;
+  /* LOS SIETE HUECOS (hueco 7, 2026-12-24): lo cobrado por
+   * una plataforma CUENTA como venta — la plataforma es el
+   * canal de cobro, la fuente es el servicio. La línea de
+   * ingreso cuyo concepto nombra la plataforma entra en el
+   * total de ventas; y la forma que nombra el canal («vendí
+   * por la plataforma») sirve solo lo cobrado por él. */
+  const porPlataforma = /\b(plataforma|platform)\b/.test(folded);
   let total = 0; let n = 0;
   for (const m of Object.values(c.state.months)) for (const l of m.lines) {
     if (!l.active || l.rest || !String(l.kind).includes("income")) continue;
-    if (!/\b(venta|ventas|sale|sales|sold)\b/.test(foldQ(l.concept))) continue;
+    const cfV = foldQ(l.concept);
+    const esPlataforma = /\b(plataforma|platform)\b/.test(cfV);
+    if (porPlataforma ? !esPlataforma : !(/\b(venta|ventas|sale|sales|sold)\b/.test(cfV) || esPlataforma)) continue;
     if (p) {
       if (p.kind === "month" && l.monthKey !== p.key) continue;
       if (p.kind === "year" && !l.monthKey.startsWith(`${p.year}-`)) continue;
@@ -33603,8 +33712,8 @@ function lecTotalVendido(c: Ctx, folded: string): BankResult | null {
     const f = fuenteSinSuelo(c, folded) ?? { clave: "venta", es: "la venta", en: "the sale", de: "de la venta" } as FuenteRastro;
     return faltaTotalFuente(c, f);
   }
-  if (p) return { kind: "answer", family: "historia", verdict: L(c.lang, `En ${p.label} vendiste ${c.money(total)} (${n} venta${n === 1 ? "" : "s"} anotada${n === 1 ? "" : "s"}).`, `In ${p.label} you sold ${c.money(total)} (${n} recorded sale${n === 1 ? "" : "s"}).`), pieces: [], note: null, source: ["central.gastare"], lines: n };
-  return { kind: "answer", family: "historia", verdict: L(c.lang, `Has vendido ${c.money(total)} en total (${n} venta${n === 1 ? "" : "s"} anotada${n === 1 ? "" : "s"}).`, `You have sold ${c.money(total)} in total (${n} recorded sale${n === 1 ? "" : "s"}).`), pieces: [], note: null, source: ["central.gastare"], lines: n };
+  if (p) return { kind: "answer", family: "historia", verdict: L(c.lang, `En ${p.label} vendiste ${c.money(total)}${porPlataforma ? " por la plataforma" : ""} (${n} venta${n === 1 ? "" : "s"} anotada${n === 1 ? "" : "s"}).`, `In ${p.label} you sold ${c.money(total)}${porPlataforma ? " through the platform" : ""} (${n} recorded sale${n === 1 ? "" : "s"}).`), pieces: [], note: null, source: ["central.gastare"], lines: n };
+  return { kind: "answer", family: "historia", verdict: L(c.lang, `Has vendido ${c.money(total)}${porPlataforma ? " por la plataforma" : ""} en total (${n} venta${n === 1 ? "" : "s"} anotada${n === 1 ? "" : "s"}).`, `You have sold ${c.money(total)}${porPlataforma ? " through the platform" : ""} in total (${n} recorded sale${n === 1 ? "" : "s"}).`), pieces: [], note: null, source: ["central.gastare"], lines: n };
 }
 function lecHijaTotalFuente(c: Ctx, folded: string, convo?: ConvoFrame | null): BankResult | null {
   if (!convo?.question) return null;
@@ -33919,6 +34028,14 @@ function lineasDeFuente(c: Ctx, nombre: string, p: Period): Line[] {
 function lecFuenteNombrada(c: Ctx, folded: string): BankResult | null {
   const srcF = ["historial.stream"];
   const p = periodOf(c, folded);
+  /* NOTA DE ALCANCE (huecos 6 y 7, dirimida al construir,
+   * 2026-12-24): esta puerta conserva el alcance del periodo
+   * que el corte 3 midió y el Corredor cerró («gané del
+   * sueldo» sirve el mes, $2,300 en el libro de la casa); la
+   * lectura de libro entero sin periodo es la de la puerta
+   * de la VENTA (lecTotalVendido), que es donde el hueco 6
+   * vive y donde el 7 se cura (la plataforma como venta). No
+   * se re-alcanza esta puerta sobre lo cerrado. */
   const servir = (nombre: string, display: string): BankResult => {
     const ls = lineasDeFuente(c, nombre, p);
     if (!ls.length) {

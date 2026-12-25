@@ -50,6 +50,17 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1061",
+    date: "2026-12-24",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "Tu total, sin contar dos veces", en: "Your total, without counting twice" },
+    points: {
+      es: ["Pregunta «¿cuánto tengo en total?» y, si tu libro tiene cuentas, lo que sobró en el mes ya no se cuenta como dinero en mano. Y tu bolsillo de Navidad lee su cifra verdadera."],
+      en: ["Ask \"what do I have in total?\" and, if your book holds accounts, the month's remainder no longer counts as cash in hand. And your Christmas pocket reads its true figure."],
+    },
+  },
+  {
     version: "1.3.1060",
     date: "2026-12-24",
     level: "menor",
@@ -67,8 +78,8 @@ export const NEWS: NewsEntry[] = [
     topic: "asesor",
     title: { es: "El Asesor, sin preguntas a la mano", en: "The Advisor, with no questions at hand" },
     points: {
-      es: ["Si todavía no tienes preguntas guardadas a la mano, ese rótulo ya no aparece: «Sugerencias» ocupa su sitio y la primera es «Qué puede hacer el asesor», sin signos de pregunta. Cuando guardes tu primera pregunta, «A la mano» vuelve como estaba."],
-      en: ["If you have no saved questions at hand yet, that heading no longer appears: \"Suggestions\" takes its place and the first one is \"What can the Advisor do\", with no question marks. When you save your first question, \"At hand\" returns as it was."],
+      es: ["Sin preguntas guardadas, «A la mano» ya no aparece: «Sugerencias» abre con «Qué puede hacer el asesor». Guarda tu primera pregunta y «A la mano» vuelve."],
+      en: ["With no saved questions, \"At hand\" no longer appears: \"Suggestions\" opens with \"What can the Advisor do\". Save your first question and \"At hand\" returns."],
     },
   },
   {
@@ -78,8 +89,8 @@ export const NEWS: NewsEntry[] = [
     topic: "asesor",
     title: { es: "La pregunta repetida, en su tarjeta", en: "The repeated question, in its card" },
     points: {
-      es: ["Cuando preguntas algo que ya habías preguntado, la tarjeta que te lo recuerda lleva su icono en su propia tableta y la respuesta de aquel día citada en pasado: «Preguntaste esto el… La respuesta fue: …»."],
-      en: ["When you ask something you had already asked, the card that reminds you carries its icon in its own tablet and that day's answer quoted in the past: \"You asked this on… The answer was: …\"."],
+      es: ["Si repites una pregunta, la tarjeta que aparece dice «Preguntaste esto el…» y cita la respuesta de aquel día, tal como fue."],
+      en: ["If you repeat a question, the card that appears says \"You asked this on…\" and quotes that day's answer, exactly as it was."],
     },
   },
   {
@@ -89,8 +100,8 @@ export const NEWS: NewsEntry[] = [
     topic: "asesor",
     title: { es: "Lo nuevo de tu libro, en llano", en: "What is new in your book, in plain words" },
     points: {
-      es: ["La respuesta de «qué hay de nuevo» ya no trae el párrafo técnico de cómo se mide la deriva: dice lo que encontró en tu libro, en llano, con sus cifras y sus fechas."],
-      en: ["The \"what is new\" answer no longer carries the technical paragraph about how drift is measured: it says what it found in your book, in plain words, with its figures and its dates."],
+      es: ["Pregunta «¿qué hay de nuevo?» y la respuesta dice lo que encontró en tu libro, en llano: sin el párrafo técnico de antes."],
+      en: ["Ask \"what is new?\" and the answer says what it found in your book, in plain words, without the technical paragraph it carried before."],
     },
   },
   {
@@ -100,8 +111,8 @@ export const NEWS: NewsEntry[] = [
     topic: "asesor",
     title: { es: "El Asesor lee tu libro con las cuentas claras", en: "The Advisor reads your book with clear accounts" },
     points: {
-      es: ["Las cuotas de préstamo ya no se cuentan como gasto: se nombran aparte, como pago de deuda. Y lo que te devuelven de un préstamo que diste ya no se cuenta como ingreso: es tu capital que vuelve.", "Tus promedios y tus totales respetan lo que de verdad tienes y lo que de verdad debes, y el Asesor entiende preguntas en el otro idioma y por la fuente: «cuánto gané de propinas» ya no se contesta con el total equivocado."],
-      en: ["Loan installments no longer count as spending: they are named apart, as debt payment. And what you are paid back on a loan you gave no longer counts as income: it is your capital coming back.", "Your averages and totals respect what you truly have and what you truly owe, and the Advisor understands questions in the other language and by source: \"how much did I make in tips\" is no longer answered with the wrong total."],
+      es: ["Pregunta «¿cuánto gasté?» y las cuotas de tu préstamo ya no se cuentan como gasto: se nombran aparte. Y lo que te devuelven de un préstamo que diste ya no cuenta como ingreso.", "Pregunta «¿cuánto gané de propinas?» y el Asesor contesta con esa fuente, no con el total equivocado. También entiende la pregunta en el otro idioma."],
+      en: ["Ask \"how much did I spend?\" and your loan installments no longer count as spending: they are named apart. And what you are paid back on a loan you gave no longer counts as income.", "Ask \"how much did I make in tips?\" and the Advisor answers with that source, not the wrong total. It also understands the question in the other language."],
     },
   },
   {
@@ -115,13 +126,13 @@ export const NEWS: NewsEntry[] = [
     },
     points: {
       es: [
-        "Dentro de la barra de preguntar vive un micrófono. Tócalo y dicta tu pregunta: cae escrita en la caja, la revisas y la envías como siempre.",
-        "Mientras escucha, la barra entera se ilumina. Si algo no puede, una línea bajo la barra dice la causa: sin permiso, sin conexión o sin micrófono.",
+        "Toca el micrófono dentro de la barra y dicta tu pregunta: cae escrita en la caja, la revisas y la envías como siempre.",
+        "Mientras escucha, la barra entera se ilumina. Si algo no puede, una línea bajo la barra dice la causa.",
         "En la app de Android, el dictado llega con la actualización de la app: Faro pide el permiso de micrófono la primera vez que tocas la puerta, nunca antes.",
       ],
       en: [
-        "A microphone now lives inside the ask bar. Tap it and dictate your question: it lands written in the box, you check it, and you send it as always.",
-        "While it listens, the whole bar lights up. If something can't, one line under the bar names the cause: no permission, no connection, or no microphone.",
+        "Tap the microphone inside the bar and dictate your question: it lands written in the box, you check it, and you send it as always.",
+        "While it listens, the whole bar lights up. If something can't, one line under the bar names the cause.",
         "In the Android app, dictation arrives with the app update: Faro asks for the microphone permission the first time you tap the door, never before.",
       ],
     },

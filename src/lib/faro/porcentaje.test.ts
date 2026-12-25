@@ -40,25 +40,35 @@ function pregunta(state: LedgerState, q: string) {
 }
 
 describe("porcentaje · la respuesta pedida es un porcentaje", () => {
-  test("la parte sobre el todo: Alimentos es el 15.8% del mes", () => {
+  // ENMIENDA DE CANON (1.3.1061): la devolución del
+  // fallo 32 extiende la exclusión de la ley 9 a las
+  // formas de rango y a las hijas (vivía solo en la
+  // puerta fría de la historia): el denominador del
+  // mes pasa a $3,149.44 también en la parte sobre
+  // el todo, la semana en curso pierde su cuota
+  // ($691.50 → $406.50) y octubre pierde la suya
+  // ($2,609.44 → $2,324.44). Las tres expectativas
+  // se re-fijan a las cifras lícitas de la
+  // devolución, las mismas de su batería.
+  test("la parte sobre el todo: Alimentos es el 17.2% del mes", () => {
     const t = sesion(libroPrueba(), "en");
     t("how much went to food this month");
     const r = t("and what percent is that");
     assert.equal(r.kind, "answer");
     if (r.kind === "answer") {
-      assert.ok(r.verdict.includes("15.8%"), r.verdict);
+      assert.ok(r.verdict.includes("17.2%"), r.verdict);
       assert.ok(r.verdict.includes("$542.50"), r.verdict);
-      assert.ok(r.verdict.includes("$3,434.44"), r.verdict);
+      assert.ok(r.verdict.includes("$3,149.44"), r.verdict);
     }
   });
-  test("la diferencia sobre el período anterior: la semana, +131.7%", () => {
+  test("la diferencia sobre el período anterior: la semana, +36.2%", () => {
     const t = sesion(libroPrueba(), "en");
     t("and this week how much");
     const r = t("the difference as a percent");
     assert.equal(r.kind, "answer");
     if (r.kind === "answer") {
-      assert.ok(r.verdict.includes("+131.7%"), r.verdict);
-      assert.ok(r.verdict.includes("$691.50"), r.verdict);
+      assert.ok(r.verdict.includes("+36.2%"), r.verdict);
+      assert.ok(r.verdict.includes("$406.50"), r.verdict);
       assert.ok(r.verdict.includes("$298.48"), r.verdict);
     }
   });
@@ -69,15 +79,20 @@ describe("porcentaje · la respuesta pedida es un porcentaje", () => {
   // diferencia contra octubre pasa de +31.6% a
   // +20.7%. La expectativa se re-fija a la cifra
   // lícita del corte, declarada en su acta.
-  test("la diferencia desde el marco de mes: +20.7% contra octubre", () => {
+  // ENMIENDA DE CANON (1.3.1061): la devolución
+  // saca también la cuota de octubre: la diferencia
+  // pasa de +20.7% a +35.5% ($3,149.44 contra
+  // $2,324.44), la cifra de la batería de la
+  // devolución.
+  test("la diferencia desde el marco de mes: +35.5% contra octubre", () => {
     const t = sesion(libroPrueba(), "en");
     t("how much did i spend this month");
     const r = t("the difference as a percent");
     assert.equal(r.kind, "answer");
     if (r.kind === "answer") {
-      assert.ok(r.verdict.includes("+20.7%"), r.verdict);
+      assert.ok(r.verdict.includes("+35.5%"), r.verdict);
       assert.ok(r.verdict.includes("$3,149.44"), r.verdict);
-      assert.ok(r.verdict.includes("$2,609.44"), r.verdict);
+      assert.ok(r.verdict.includes("$2,324.44"), r.verdict);
     }
   });
   test("la diferencia del ahorro comparado: 0%", () => {
