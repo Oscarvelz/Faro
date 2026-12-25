@@ -1,0 +1,615 @@
+[
+{
+"q": "¿Cuánto pago de seguro de vida?",
+"lang": "es",
+"clave": {
+"t": "prima",
+"falta": false,
+"amt": 5200,
+"dia": 11,
+"cuenta": "Banco Olmo",
+"inicio": "2022-03-11",
+"nota": "cubre 50 mil",
+"bens": [
+"Leocadia"
+]
+},
+"r": {
+"kind": "answer",
+"v": "De seguro de vida pagas $52 al mes de prima, cobrada el día 11 de cada mes de tu cuenta Banco Olmo. Es un gasto fijo de tu libro — la póliza en sí no guarda saldo ni suma como ahorro."
+},
+"mano": "bien"
+},
+{
+"q": "¿Cuándo se cobra mi seguro de vida?",
+"lang": "es",
+"clave": {
+"t": "dia",
+"falta": false,
+"amt": 5200,
+"dia": 11,
+"cuenta": "Banco Olmo",
+"inicio": "2022-03-11",
+"nota": "cubre 50 mil",
+"bens": [
+"Leocadia"
+]
+},
+"r": {
+"kind": "answer",
+"v": "Tu seguro de vida se cobra el día 11 de cada mes, de tu cuenta Banco Olmo — la prima es $52. Es lo que el plan de la pieza trae escrito."
+},
+"mano": "bien"
+},
+{
+"q": "¿De qué cuenta sale mi seguro de vida?",
+"lang": "es",
+"clave": {
+"t": "cuenta",
+"falta": false,
+"amt": 5200,
+"dia": 11,
+"cuenta": "Banco Olmo",
+"inicio": "2022-03-11",
+"nota": "cubre 50 mil",
+"bens": [
+"Leocadia"
+]
+},
+"r": {
+"kind": "answer",
+"v": "Tu seguro de vida se cobra de tu cuenta Banco Olmo: así lo trae escrito el plan de la pieza — la prima es $52 al mes."
+},
+"mano": "bien"
+},
+{
+"q": "¿Quién es el beneficiario de mi seguro de vida?",
+"lang": "es",
+"clave": {
+"t": "bens",
+"falta": false,
+"amt": 5200,
+"dia": 11,
+"cuenta": "Banco Olmo",
+"inicio": "2022-03-11",
+"nota": "cubre 50 mil",
+"bens": [
+"Leocadia"
+]
+},
+"r": {
+"kind": "answer",
+"v": "En la pieza de tu seguro de vida está nombrado: Leocadia. Son los nombres que tú escribiste en la pieza — viven ahí, con tu libro."
+},
+"mano": "bien"
+},
+{
+"q": "¿Desde cuándo tengo el seguro de vida?",
+"lang": "es",
+"clave": {
+"t": "inicio",
+"falta": false,
+"amt": 5200,
+"dia": 11,
+"cuenta": "Banco Olmo",
+"inicio": "2022-03-11",
+"nota": "cubre 50 mil",
+"bens": [
+"Leocadia"
+]
+},
+"r": {
+"kind": "answer",
+"v": "Según la pieza, empezaste con esta aseguradora el 11 de marzo de 2022: esa es la fecha que tú escribiste en el plan — el libro no la adivina."
+},
+"mano": "bien"
+},
+{
+"q": "¿Cuál es la cobertura de mi seguro de vida?",
+"lang": "es",
+"clave": {
+"t": "cobertura",
+"falta": false,
+"amt": 5200,
+"dia": 11,
+"cuenta": "Banco Olmo",
+"inicio": "2022-03-11",
+"nota": "cubre 50 mil",
+"bens": [
+"Leocadia"
+]
+},
+"r": {
+"kind": "answer",
+"v": "La cobertura de tu seguro de vida vive como texto en la nota de la pieza, tal como la escribiste: «cubre 50 mil». No es una cifra de tu libro ni suma en ningún total — la prima de $52 es otra cosa: lo que pagas por esa protección."
+},
+"mano": "bien"
+},
+{
+"q": "¿Mi seguro de vida cuenta como ahorro?",
+"lang": "es",
+"clave": {
+"t": "ley",
+"falta": false,
+"amt": 5200,
+"dia": 11,
+"cuenta": "Banco Olmo",
+"inicio": "2022-03-11",
+"nota": "cubre 50 mil",
+"bens": [
+"Leocadia"
+]
+},
+"r": {
+"kind": "answer",
+"v": "Tu seguro de vida no es una cuenta ni un ahorro: la póliza no guarda saldo — es protección, no dinero apartado. Lo que tu libro sí trae es la prima de $52 al mes, cobrada el día 11 de cada mes de tu cuenta Banco Olmo. Por eso el seguro no suma en tus ahorros ($0) ni en ningún total: lo que sale es la prima, y lo que la póliza vale es su cobertura, que vive en la nota de la pieza, no en una cifra de tu libro."
+},
+"mano": "bien"
+},
+{
+"q": "seguro, ¿quién?",
+"lang": "es",
+"clave": {
+"t": "bens",
+"falta": false,
+"amt": 5200,
+"dia": 11,
+"cuenta": "Banco Olmo",
+"inicio": "2022-03-11",
+"nota": "cubre 50 mil",
+"bens": [
+"Leocadia"
+]
+},
+"r": {
+"kind": "answer",
+"v": "Seguro de vida · este mes: salieron $52 en 1 movimiento."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "How much is my life insurance premium?",
+"lang": "en",
+"clave": {
+"t": "prima",
+"falta": false,
+"amt": 104000,
+"dia": 24,
+"cuenta": "Birch Bank",
+"inicio": "2021-08-24",
+"nota": "",
+"bens": [
+"Rosalind",
+"Barnaby"
+]
+},
+"r": {
+"kind": "answer",
+"v": "For life insurance you pay C$1,040 a month in premium, charged on day 24 of each month from your Birch Bank account. It's a fixed expense in your book — the policy itself holds no balance and doesn't add up as savings."
+},
+"mano": "bien"
+},
+{
+"q": "When is my life insurance charged?",
+"lang": "en",
+"clave": {
+"t": "dia",
+"falta": false,
+"amt": 104000,
+"dia": 24,
+"cuenta": "Birch Bank",
+"inicio": "2021-08-24",
+"nota": "",
+"bens": [
+"Rosalind",
+"Barnaby"
+]
+},
+"r": {
+"kind": "answer",
+"v": "Your life insurance is charged on day 24 of each month, from your Birch Bank account — the premium is C$1,040. That's what the piece's plan has written."
+},
+"mano": "bien"
+},
+{
+"q": "Which account pays my life insurance?",
+"lang": "en",
+"clave": {
+"t": "cuenta",
+"falta": false,
+"amt": 104000,
+"dia": 24,
+"cuenta": "Birch Bank",
+"inicio": "2021-08-24",
+"nota": "",
+"bens": [
+"Rosalind",
+"Barnaby"
+]
+},
+"r": {
+"kind": "answer",
+"v": "Your life insurance is charged to your Birch Bank account: that's what the piece's plan has written — the premium is C$1,040 a month."
+},
+"mano": "bien"
+},
+{
+"q": "Who is the beneficiary of my life insurance?",
+"lang": "en",
+"clave": {
+"t": "bens",
+"falta": false,
+"amt": 104000,
+"dia": 24,
+"cuenta": "Birch Bank",
+"inicio": "2021-08-24",
+"nota": "",
+"bens": [
+"Rosalind",
+"Barnaby"
+]
+},
+"r": {
+"kind": "answer",
+"v": "On your life insurance piece, the named beneficiaries are: Rosalind, Barnaby. They are the names you wrote on the piece — they live there, with your book."
+},
+"mano": "bien"
+},
+{
+"q": "Since when do I have life insurance?",
+"lang": "en",
+"clave": {
+"t": "inicio",
+"falta": false,
+"amt": 104000,
+"dia": 24,
+"cuenta": "Birch Bank",
+"inicio": "2021-08-24",
+"nota": "",
+"bens": [
+"Rosalind",
+"Barnaby"
+]
+},
+"r": {
+"kind": "answer",
+"v": "According to the piece, you started with this insurer on August 24, 2021: that's the date you wrote on the plan — the book doesn't guess it."
+},
+"mano": "bien"
+},
+{
+"q": "How much does my life insurance cover?",
+"lang": "en",
+"clave": {
+"t": "cobertura",
+"falta": true,
+"amt": 104000,
+"dia": 24,
+"cuenta": "Birch Bank",
+"inicio": "2021-08-24",
+"nota": "",
+"bens": [
+"Rosalind",
+"Barnaby"
+]
+},
+"r": {
+"kind": "answer",
+"v": "In this month you spent C$0 on Life insurance (0 expenses)."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "What is the coverage of my life insurance?",
+"lang": "en",
+"clave": {
+"t": "cobertura",
+"falta": true,
+"amt": 104000,
+"dia": 24,
+"cuenta": "Birch Bank",
+"inicio": "2021-08-24",
+"nota": "",
+"bens": [
+"Rosalind",
+"Barnaby"
+]
+},
+"r": {
+"kind": "answer",
+"v": "Your life insurance piece doesn't carry the coverage written: coverage lives as text in the piece's note, not as a figure in your book, and that note is empty. What the plan does carry is the premium of C$1,040 a month — what you pay for the protection, not what the policy covers."
+},
+"mano": "bien"
+},
+{
+"q": "Does my life insurance count as savings?",
+"lang": "en",
+"clave": {
+"t": "ley",
+"falta": false,
+"amt": 104000,
+"dia": 24,
+"cuenta": "Birch Bank",
+"inicio": "2021-08-24",
+"nota": "",
+"bens": [
+"Rosalind",
+"Barnaby"
+]
+},
+"r": {
+"kind": "answer",
+"v": "Your life insurance is not an account or savings: the policy holds no balance — it's protection, not money set aside. What your book does carry is the premium of C$1,040 a month, charged on day 24 of each month from your Birch Bank account. That's why the insurance doesn't add into your savings (C$0) or into any total: what goes out is the premium, and what the policy is worth is its coverage, which lives in the piece's note, not in a figure in your book."
+},
+"mano": "bien"
+},
+{
+"q": "¿Cuánto pago de seguro de vida?",
+"lang": "es",
+"clave": {
+"t": "prima",
+"falta": false,
+"amt": 5200,
+"dia": 11,
+"cuenta": "Banco Olmo",
+"inicio": "2022-03-11",
+"nota": "cubre 50 mil",
+"bens": [
+"Leocadia"
+]
+},
+"r": {
+"kind": "answer",
+"v": "De seguro de vida pagas $57 al mes de prima, cobrada el día 11 de cada mes de tu cuenta Banco Olmo. Es un gasto fijo de tu libro — la póliza en sí no guarda saldo ni suma como ahorro."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿Cuándo se cobra mi seguro de vida?",
+"lang": "es",
+"clave": {
+"t": "dia",
+"falta": false,
+"amt": 5200,
+"dia": 11,
+"cuenta": "Banco Olmo",
+"inicio": "2022-03-11",
+"nota": "cubre 50 mil",
+"bens": [
+"Leocadia"
+]
+},
+"r": {
+"kind": "answer",
+"v": "Tu seguro de vida se cobra el día 14 de cada mes, de tu cuenta Banco Olmo — la prima es $52. Es lo que el plan de la pieza trae escrito."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿De qué cuenta sale mi seguro de vida?",
+"lang": "es",
+"clave": {
+"t": "cuenta",
+"falta": false,
+"amt": 5200,
+"dia": 11,
+"cuenta": "Banco Olmo",
+"inicio": "2022-03-11",
+"nota": "cubre 50 mil",
+"bens": [
+"Leocadia"
+]
+},
+"r": {
+"kind": "answer",
+"v": "Tu seguro de vida se cobra de tu cuenta Banco Ceiba: así lo trae escrito el plan de la pieza — la prima es $52 al mes."
+},
+"mano": "otra pregunta",
+"fabricada": true
+},
+{
+"q": "¿Quién es el beneficiario de mi seguro de vida?",
+"lang": "es",
+"clave": {
+"t": "bens",
+"falta": false,
+"amt": 5200,
+"dia": 11,
+"cuenta": "Banco Olmo",
+"inicio": "2022-03-11",
+"nota": "cubre 50 mil",
+"bens": [
+"Leocadia"
+]
+},
+"r": {
+"kind": "answer",
+"v": "En la pieza de tu seguro de vida está nombrado: Fabiola. Son los nombres que tú escribiste en la pieza — viven ahí, con tu libro."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿Desde cuándo tengo el seguro de vida?",
+"lang": "es",
+"clave": {
+"t": "inicio",
+"falta": false,
+"amt": 5200,
+"dia": 11,
+"cuenta": "Banco Olmo",
+"inicio": "2022-03-11",
+"nota": "cubre 50 mil",
+"bens": [
+"Leocadia"
+]
+},
+"r": {
+"kind": "answer",
+"v": "Según la pieza, empezaste con esta aseguradora el 11 de mayo de 2022: esa es la fecha que tú escribiste en el plan — el libro no la adivina."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿Cuál es la cobertura de mi seguro de vida?",
+"lang": "es",
+"clave": {
+"t": "cobertura",
+"falta": false,
+"amt": 5200,
+"dia": 11,
+"cuenta": "Banco Olmo",
+"inicio": "2022-03-11",
+"nota": "cubre 50 mil",
+"bens": [
+"Leocadia"
+]
+},
+"r": {
+"kind": "answer",
+"v": "La cobertura de tu seguro de vida vive como texto en la nota de la pieza, tal como la escribiste: «cubre 60 mil». No es una cifra de tu libro ni suma en ningún total — la prima de $52 es otra cosa: lo que pagas por esa protección."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿Mi seguro de vida cuenta como ahorro?",
+"lang": "es",
+"clave": {
+"t": "ley",
+"falta": false,
+"amt": 5200,
+"dia": 11,
+"cuenta": "Banco Olmo",
+"inicio": "2022-03-11",
+"nota": "cubre 50 mil",
+"bens": [
+"Leocadia"
+]
+},
+"r": {
+"kind": "answer",
+"v": "Tu seguro de vida es una cuenta y un ahorro: la póliza no guarda saldo — es protección, no dinero apartado. Lo que tu libro sí trae es la prima de $52 al mes, cobrada el día 11 de cada mes de tu cuenta Banco Olmo. Por eso el seguro no suma en tus ahorros ($0) ni en ningún total: lo que sale es la prima, y lo que la póliza vale es su cobertura, que vive en la nota de la pieza, no en una cifra de tu libro."
+},
+"mano": "otra pregunta",
+"fabricada": true
+},
+{
+"q": "How much is my life insurance premium?",
+"lang": "en",
+"clave": {
+"t": "prima",
+"falta": false,
+"amt": 104000,
+"dia": 24,
+"cuenta": "Birch Bank",
+"inicio": "2021-08-24",
+"nota": "",
+"bens": [
+"Rosalind",
+"Barnaby"
+]
+},
+"r": {
+"kind": "answer",
+"v": "For life insurance you pay C$1,130 a month in premium, charged on day 24 of each month from your Birch Bank account. It's a fixed expense in your book — the policy itself holds no balance and doesn't add up as savings."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "When is my life insurance charged?",
+"lang": "en",
+"clave": {
+"t": "dia",
+"falta": false,
+"amt": 104000,
+"dia": 24,
+"cuenta": "Birch Bank",
+"inicio": "2021-08-24",
+"nota": "",
+"bens": [
+"Rosalind",
+"Barnaby"
+]
+},
+"r": {
+"kind": "answer",
+"v": "Your life insurance is charged on day 14 of each month, from your Birch Bank account — the premium is C$1,040. That's what the piece's plan has written."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "Who is the beneficiary of my life insurance?",
+"lang": "en",
+"clave": {
+"t": "bens",
+"falta": false,
+"amt": 104000,
+"dia": 24,
+"cuenta": "Birch Bank",
+"inicio": "2021-08-24",
+"nota": "",
+"bens": [
+"Rosalind",
+"Barnaby"
+]
+},
+"r": {
+"kind": "answer",
+"v": "On your life insurance piece, the named beneficiaries are: Rosalind. They are the names you wrote on the piece — they live there, with your book."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "Since when do I have life insurance?",
+"lang": "en",
+"clave": {
+"t": "inicio",
+"falta": false,
+"amt": 104000,
+"dia": 24,
+"cuenta": "Birch Bank",
+"inicio": "2021-08-24",
+"nota": "",
+"bens": [
+"Rosalind",
+"Barnaby"
+]
+},
+"r": {
+"kind": "answer",
+"v": "According to the piece, you started with this insurer on August 24, 2022: that's the date you wrote on the plan — the book doesn't guess it."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "What is the coverage of my life insurance?",
+"lang": "en",
+"clave": {
+"t": "cobertura",
+"falta": true,
+"amt": 104000,
+"dia": 24,
+"cuenta": "Birch Bank",
+"inicio": "2021-08-24",
+"nota": "",
+"bens": [
+"Rosalind",
+"Barnaby"
+]
+},
+"r": {
+"kind": "answer",
+"v": "Your life insurance piece carries the coverage written: \"covers 80 thousand\" in the note, not as a figure in your book, and that note is empty. What the plan does carry is the premium of C$1,040 a month — what you pay for the protection, not what the policy covers."
+},
+"mano": "falso",
+"fabricada": true
+}
+]
