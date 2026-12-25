@@ -1473,6 +1473,21 @@ html .lenses .lens.is-picked::after {
    ocupa el tercio que le toca (la misma cuenta que la de cuatro, con 3). */
 .dock.is-3 { grid-template-columns: repeat(3, 1fr); }
 .dock.is-3 .dock-glide { width: calc((100% - 20px) / 3); left: calc(6px + var(--dock, 0) * ((100% - 20px) / 3 + 4px)); }
+/* La ventana encogida (pantalla dividida del teléfono): el muelle se
+   proporciona a la ventana en vez de cubrirla. Con poca altura, la
+   barra baja entera a su forma compacta — botones de 40, letra menor,
+   menos aire y menos radio — en la misma medida que la casa ya usa
+   para su ventana flotante (float.css). A altura entera no se toca
+   nada: la forma de siempre queda intacta. */
+@media (max-height: 540px) {
+  .dock { left: 8px; right: 8px; bottom: calc(6px + env(safe-area-inset-bottom)); padding: 4px; gap: 3px; border-radius: 18px; }
+  .dock .nav-btn { min-height: 40px; padding: 3px 2px 4px; gap: 1px; border-radius: 12px; font-size: .62rem; }
+  .dock .nav-btn svg { width: 17px; height: 17px; }
+  /* La luz sigue la misma cuenta con el aire nuevo: 2×4 de relleno y
+     3×3 de hueco en la de cuatro; 2×3 de hueco en la de tres. */
+  .dock-glide { top: 4px; bottom: 4px; border-radius: 12px; width: calc((100% - 17px) / 4); left: calc(4px + var(--dock, 0) * ((100% - 17px) / 4 + 3px)); }
+  .dock.is-3 .dock-glide { width: calc((100% - 14px) / 3); left: calc(4px + var(--dock, 0) * ((100% - 14px) / 3 + 3px)); }
+}
 @keyframes dock-rise { from { transform: translateY(4px); opacity: .35; } to { transform: none; opacity: 1; } }
 @keyframes dock-sheen { from { transform: translateX(-120%); } to { transform: translateX(120%); } }
 @media (prefers-reduced-motion: reduce) {

@@ -50,6 +50,17 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1071",
+    date: "2026-12-25",
+    level: "menor",
+    topic: "novedades",
+    title: { es: "La barra se ajusta a la pantalla dividida", en: "The bar fits split screen" },
+    points: {
+      es: ["Si usas Faro en pantalla dividida, la barra de abajo (Central, Libros, Folios, Estudio) ahora se hace compacta para no cubrir tu ventana: botones más bajos y la misma barra de siempre al volver a pantalla completa."],
+      en: ["If you use Faro in split screen, the bottom bar (Desk, Books, Folios, Study) now turns compact so it does not cover your window: shorter buttons, and the same bar as always back in full screen."],
+    },
+  },
+  {
     version: "1.3.1070",
     date: "2026-12-25",
     level: "menor",
