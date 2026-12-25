@@ -76,7 +76,7 @@ class HostActivity : Activity() {
                 latchVista.countDown()
             }
             latchVista.await(10, TimeUnit.SECONDS)
-            if (esperaCara(view, oscuro, conDia, dir, archivo)) {
+            if (esperaCara(view, oscuro, conDia, dir, archivo, alto)) {
                 tiro(view, 360, alto, oscuro, archivo, dir)
                 if (corta > 0) {
                     runOnUiThread {
@@ -86,7 +86,7 @@ class HostActivity : Activity() {
                         view.layoutParams = lp
                     }
                     val nombreCorta = archivo.replace("torre", "corta")
-                    if (esperaCara(view, oscuro, false, dir, nombreCorta)) {
+                    if (esperaCara(view, oscuro, false, dir, nombreCorta, corta)) {
                         tiro(view, 360, corta, oscuro, nombreCorta, dir)
                     }
                 }
@@ -101,7 +101,7 @@ class HostActivity : Activity() {
     }
 
     /** Espera la cara entera en la jerarquía de la ventana; si no llega, deja el parte. */
-    private fun esperaCara(view: AppWidgetHostView, oscuro: Boolean, conDia: Boolean, dir: File, nombre: String): Boolean {
+    private fun esperaCara(view: AppWidgetHostView, oscuro: Boolean, conDia: Boolean, dir: File, nombre: String, altoDp: Int): Boolean {
         val limite = System.currentTimeMillis() + 60_000
         var vistos: List<String> = emptyList()
         var rojoFondo = -1
@@ -111,6 +111,11 @@ class HostActivity : Activity() {
             val latch = CountDownLatch(1)
             var rojo = -1
             runOnUiThread {
+                // Un lanzador reafirma el tamaño en cada trazado; la vista
+                // anfitrión elige la composición contra ese tamaño. Sin la
+                // reafirmación se queda con la composición de su nacimiento
+                // (medido: la corta, aun en ventana de verdad).
+                view.updateAppWidgetSize(Bundle(), listOf(android.util.SizeF(340f, altoDp.toFloat())))
                 textosDe(view, textos)
                 val d = resources.displayMetrics.density
                 val w = view.width
