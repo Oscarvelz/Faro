@@ -1,0 +1,256 @@
+{"id":"H5-es-01","lang":"es","clase":"rojo","libro":"N1a","q":"me antojé de una licuadora de 700, ¿eso me tira al rojo?","clave":{"t":"rojo","cierre":-174000,"sin":-104000}}
+{"id":"H5-es-02","lang":"es","clase":"rojo","libro":"N2a","q":"si me animo por un colchón de 260, ¿el mes acaba en rojo?","clave":{"t":"rojo","cierre":66400,"sin":92400}}
+{"id":"H5-es-03","lang":"es","clase":"rojo","libro":"N3a","q":"vi una carpa en 900, ¿la libro o quedo en rojo?","clave":{"t":"rojo","cierre":-142100,"sin":-52100}}
+{"id":"H5-es-04","lang":"es","clase":"rojo","libro":"N4a","q":"¿quedaría en rojo este mes por culpa de una tablet de 18000?","clave":{"t":"rojo","cierre":-2143600,"sin":-343600}}
+{"id":"H5-es-05","lang":"es","clase":"rojo","libro":"N1a","q":"supón que gasto 350 en un abrigo, ¿cierro en rojo?","clave":{"t":"rojo","cierre":-139000,"sin":-104000}}
+{"id":"H5-es-06","lang":"es","clase":"rojo","libro":"N2a","q":"necesito unos zapatos urgente y son 40, ¿caigo en rojo?","clave":{"t":"rojo","cierre":88400,"sin":92400}}
+{"id":"H5-es-07","lang":"es","clase":"rojo","libro":"N3a","q":"¿aguanta mi mes una lámpara de 260 sin irme a rojo?","clave":{"t":"rojo","cierre":-78100,"sin":-52100}}
+{"id":"H5-es-08","lang":"es","clase":"rojo","libro":"N4a","q":"con una licuadora de 9500 encima, ¿sigo sin caer en rojo?","clave":{"t":"rojo","cierre":-1293600,"sin":-343600}}
+{"id":"H5-es-09","lang":"es","clase":"rojo","libro":"N1a","q":"me quieren vender un colchón por 18000, ¿termino en números rojos?","clave":{"t":"rojo","cierre":-1904000,"sin":-104000}}
+{"id":"H5-es-10","lang":"es","clase":"rojo","libro":"N2a","q":"¿rojo o no si pago 75 hoy por una carpa?","clave":{"t":"rojo","cierre":84900,"sin":92400}}
+{"id":"H5-es-11","lang":"es","clase":"rojo","libro":"N3a","q":"me antojé de una tablet de 40, ¿eso me tira al rojo?","clave":{"t":"rojo","cierre":-56100,"sin":-52100}}
+{"id":"H5-es-12","lang":"es","clase":"rojo","libro":"N4a","q":"si me animo por un abrigo de 2400, ¿el mes acaba en rojo?","clave":{"t":"rojo","cierre":-583600,"sin":-343600}}
+{"id":"H5-es-13","lang":"es","clase":"rojo","libro":"N1a","q":"vi unos zapatos en 9500, ¿la libro o quedo en rojo?","clave":{"t":"rojo","cierre":-1054000,"sin":-104000}}
+{"id":"H5-es-14","lang":"es","clase":"rojo","libro":"N2a","q":"¿quedaría en rojo este mes por culpa de una lámpara de 1700?","clave":{"t":"rojo","cierre":-77600,"sin":92400}}
+{"id":"H5-es-15","lang":"es","clase":"rojo","libro":"N3a","q":"supón que gasto 75 en una licuadora, ¿cierro en rojo?","clave":{"t":"rojo","cierre":-59600,"sin":-52100}}
+{"id":"H5-es-16","lang":"es","clase":"rojo","libro":"N4a","q":"necesito un colchón urgente y son 700, ¿caigo en rojo?","clave":{"t":"rojo","cierre":-413600,"sin":-343600}}
+{"id":"H5-es-17","lang":"es","clase":"rojo","libro":"N1a","q":"¿aguanta mi mes una carpa de 2400 sin irme a rojo?","clave":{"t":"rojo","cierre":-344000,"sin":-104000}}
+{"id":"H5-es-18","lang":"es","clase":"rojo","libro":"N2a","q":"con una tablet de 900 encima, ¿sigo sin caer en rojo?","clave":{"t":"rojo","cierre":2400,"sin":92400}}
+{"id":"H5-es-19","lang":"es","clase":"rojo","libro":"N3a","q":"me quieren vender un abrigo por 1700, ¿termino en números rojos?","clave":{"t":"rojo","cierre":-222100,"sin":-52100}}
+{"id":"H5-es-20","lang":"es","clase":"rojo","libro":"N4a","q":"¿rojo o no si pago 350 hoy por unos zapatos?","clave":{"t":"rojo","cierre":-378600,"sin":-343600}}
+{"id":"H5-es-21","lang":"es","clase":"plazo","libro":"N2a","q":"pienso ahorrar 80 al mes sin parar dos años y medio, ¿con cuánto termino?","clave":{"t":"plazo","minor":240000,"meses":30}}
+{"id":"H5-es-22","lang":"es","clase":"plazo","libro":"N3a","q":"¿cuánto sería ahorrar 150 mensuales durante año y medio?","clave":{"t":"plazo","minor":270000,"meses":18}}
+{"id":"H5-es-23","lang":"es","clase":"plazo","libro":"N4a","q":"si ahorrara 350 al mes, ¿en siete años y medio ya tendría cuánto?","clave":{"t":"plazo","minor":3150000,"meses":90}}
+{"id":"H5-es-24","lang":"es","clase":"plazo","libro":"N1a","q":"voy a poner 500 al mes en el cochinito, ¿cuánto habrá en un año y medio?","clave":{"t":"plazo","minor":900000,"meses":18}}
+{"id":"H5-es-25","lang":"es","clase":"plazo","libro":"N2a","q":"simula que ahorro 150 cada mes por año y medio","clave":{"t":"plazo","minor":270000,"meses":18}}
+{"id":"H5-es-26","lang":"es","clase":"plazo","libro":"N3a","q":"ahorrando 45 al mes, siete años y medio después, ¿qué tengo?","clave":{"t":"plazo","minor":405000,"meses":90}}
+{"id":"H5-es-27","lang":"es","clase":"plazo","libro":"N4a","q":"¿llego a algo bueno ahorrando 500 al mes por un año y medio? dime cuánto","clave":{"t":"plazo","minor":900000,"meses":18}}
+{"id":"H5-es-28","lang":"es","clase":"plazo","libro":"N1a","q":"me comprometo a guardar 1200 al mes dos años y medio, ¿de cuánto hablamos?","clave":{"t":"plazo","minor":3600000,"meses":30}}
+{"id":"H5-es-29","lang":"es","clase":"plazo","libro":"N2a","q":"¿cuánto se me junta en siete años y medio con 45 al mes?","clave":{"t":"plazo","minor":405000,"meses":90}}
+{"id":"H5-es-30","lang":"es","clase":"plazo","libro":"N3a","q":"80 por mes a la alcancía por un año y medio, ¿total?","clave":{"t":"plazo","minor":144000,"meses":18}}
+{"id":"H5-es-31","lang":"es","clase":"plazo","libro":"N4a","q":"pienso ahorrar 1200 al mes sin parar dos años y medio, ¿con cuánto termino?","clave":{"t":"plazo","minor":3600000,"meses":30}}
+{"id":"H5-es-32","lang":"es","clase":"plazo","libro":"N1a","q":"¿cuánto sería ahorrar 350 mensuales durante año y medio?","clave":{"t":"plazo","minor":630000,"meses":18}}
+{"id":"H5-es-33","lang":"es","clase":"plazo","libro":"N2a","q":"si ahorrara 80 al mes, ¿en un año y medio ya tendría cuánto?","clave":{"t":"plazo","minor":144000,"meses":18}}
+{"id":"H5-es-34","lang":"es","clase":"plazo","libro":"N3a","q":"voy a poner 150 al mes en el cochinito, ¿cuánto habrá en dos años y medio?","clave":{"t":"plazo","minor":450000,"meses":30}}
+{"id":"H5-es-35","lang":"es","clase":"plazo","libro":"N4a","q":"simula que ahorro 350 cada mes por año y medio","clave":{"t":"plazo","minor":630000,"meses":18}}
+{"id":"H5-es-36","lang":"es","clase":"plazo","libro":"N1a","q":"ahorrando 500 al mes, siete años y medio después, ¿qué tengo?","clave":{"t":"plazo","minor":4500000,"meses":90}}
+{"id":"H5-es-37","lang":"es","clase":"plazo","libro":"N2a","q":"¿llego a algo bueno ahorrando 150 al mes por dos años y medio? dime cuánto","clave":{"t":"plazo","minor":450000,"meses":30}}
+{"id":"H5-es-38","lang":"es","clase":"plazo","libro":"N3a","q":"me comprometo a guardar 45 al mes año y medio, ¿de cuánto hablamos?","clave":{"t":"plazo","minor":81000,"meses":18}}
+{"id":"H5-es-39","lang":"es","clase":"plazo","libro":"N4a","q":"¿cuánto se me junta en siete años y medio con 500 al mes?","clave":{"t":"plazo","minor":4500000,"meses":90}}
+{"id":"H5-es-40","lang":"es","clase":"plazo","libro":"N1a","q":"1200 por mes a la alcancía por un año y medio, ¿total?","clave":{"t":"plazo","minor":2160000,"meses":18}}
+{"id":"H5-es-41","lang":"es","clase":"ingreso","libro":"N3a","q":"¿cuándo vi plata por última vez en mi cuenta?","clave":{"t":"ingreso","con":"Propinas","minor":18900}}
+{"id":"H5-es-42","lang":"es","clase":"ingreso","libro":"N4a","q":"busca mi ingreso más reciente","clave":{"t":"ingreso","con":"Costura","minor":136400}}
+{"id":"H5-es-43","lang":"es","clase":"ingreso","libro":"N1a","q":"¿cuál es la entrada de dinero más reciente?","clave":{"t":"ingreso","con":"Clases","minor":496200}}
+{"id":"H5-es-44","lang":"es","clase":"ingreso","libro":"N2a","q":"la última vez que me cayó algo de dinero, ¿cuándo fue?","clave":{"t":"ingreso","con":"Salario","minor":124400}}
+{"id":"H5-es-45","lang":"es","clase":"ingreso","libro":"N4a","q":"¿qué tan reciente es mi último ingreso?","clave":{"t":"ingreso","con":"Costura","minor":136400}}
+{"id":"H5-es-46","lang":"es","clase":"ingreso","libro":"N1a","q":"último sueldo o lo que sea que me entró","clave":{"t":"ingreso","con":"Clases","minor":496200}}
+{"id":"H5-es-47","lang":"es","clase":"ingreso","libro":"N2a","q":"¿de cuánto fue mi última entrada de plata?","clave":{"t":"ingreso","con":"Salario","minor":124400}}
+{"id":"H5-es-48","lang":"es","clase":"ingreso","libro":"N3a","q":"¿qué me entró de último?","clave":{"t":"ingreso","con":"Propinas","minor":18900}}
+{"id":"H5-es-49","lang":"es","clase":"ingreso","libro":"N1a","q":"¿cuántos días hace que no recibo dinero?","clave":{"t":"ingreso","con":"Clases","minor":496200}}
+{"id":"H5-es-50","lang":"es","clase":"ingreso","libro":"N2a","q":"¿cuál fue mi último pago recibido?","clave":{"t":"ingreso","con":"Salario","minor":124400}}
+{"id":"H5-es-51","lang":"es","clase":"ingreso","libro":"N3a","q":"¿cuándo vi plata por última vez en mi cuenta?","clave":{"t":"ingreso","con":"Propinas","minor":18900}}
+{"id":"H5-es-52","lang":"es","clase":"ingreso","libro":"N4a","q":"busca mi ingreso más reciente","clave":{"t":"ingreso","con":"Costura","minor":136400}}
+{"id":"H5-es-53","lang":"es","clase":"ingreso","libro":"N2a","q":"¿cuál es la entrada de dinero más reciente?","clave":{"t":"ingreso","con":"Salario","minor":124400}}
+{"id":"H5-es-54","lang":"es","clase":"ingreso","libro":"N3a","q":"la última vez que me cayó algo de dinero, ¿cuándo fue?","clave":{"t":"ingreso","con":"Propinas","minor":18900}}
+{"id":"H5-es-55","lang":"es","clase":"ingreso","libro":"N4a","q":"¿qué tan reciente es mi último ingreso?","clave":{"t":"ingreso","con":"Costura","minor":136400}}
+{"id":"H5-es-56","lang":"es","clase":"ingreso","libro":"N1a","q":"último sueldo o lo que sea que me entró","clave":{"t":"ingreso","con":"Clases","minor":496200}}
+{"id":"H5-es-57","lang":"es","clase":"ingreso","libro":"N3a","q":"¿de cuánto fue mi última entrada de plata?","clave":{"t":"ingreso","con":"Propinas","minor":18900}}
+{"id":"H5-es-58","lang":"es","clase":"ingreso","libro":"N4a","q":"¿qué me entró de último?","clave":{"t":"ingreso","con":"Costura","minor":136400}}
+{"id":"H5-es-59","lang":"es","clase":"ingreso","libro":"N1a","q":"¿cuántos días hace que no recibo dinero?","clave":{"t":"ingreso","con":"Clases","minor":496200}}
+{"id":"H5-es-60","lang":"es","clase":"ingreso","libro":"N2a","q":"¿cuál fue mi último pago recibido?","clave":{"t":"ingreso","con":"Salario","minor":124400}}
+{"id":"H5-es-61","lang":"es","clase":"antes","libro":"N4a","q":"¿a cómo tenía mis ahorros en octubre?","clave":{"t":"antes","minor":765800,"hoy":2962200}}
+{"id":"H5-es-62","lang":"es","clase":"antes","libro":"N1a","q":"¿cuánto llevaba yo ahorrado cuando terminó diciembre?","clave":{"t":"antes","minor":1333200,"hoy":2595800}}
+{"id":"H5-es-63","lang":"es","clase":"antes","libro":"N2a","q":"¿mis ahorros en septiembre eran más o menos cuánto?","clave":{"t":"antes","minor":14000,"hoy":96800}}
+{"id":"H5-es-64","lang":"es","clase":"antes","libro":"N3a","q":"por noviembre, ¿cuánto tenía ahorrado?","clave":{"t":"antes","minor":42900,"hoy":124800}}
+{"id":"H5-es-65","lang":"es","clase":"antes","libro":"N1a","q":"¿cuánto tenía apartado en total en enero?","clave":{"t":"antes","minor":1805000,"hoy":2595800}}
+{"id":"H5-es-66","lang":"es","clase":"antes","libro":"N2a","q":"regrésame a octubre: ¿cuánto tenía ahorrado?","clave":{"t":"antes","minor":14000,"hoy":96800}}
+{"id":"H5-es-67","lang":"es","clase":"antes","libro":"N3a","q":"¿qué cantidad había en mis ahorros en diciembre?","clave":{"t":"antes","minor":63700,"hoy":124800}}
+{"id":"H5-es-68","lang":"es","clase":"antes","libro":"N4a","q":"¿con cuánto cerraron mis ahorros septiembre?","clave":{"t":"antes","minor":297600,"hoy":2962200}}
+{"id":"H5-es-69","lang":"es","clase":"antes","libro":"N2a","q":"¿cuánto había logrado ahorrar para noviembre?","clave":{"t":"antes","minor":33200,"hoy":96800}}
+{"id":"H5-es-70","lang":"es","clase":"antes","libro":"N3a","q":"según mi libro, ¿cuánto tenía ahorrado en enero?","clave":{"t":"antes","minor":98800,"hoy":124800}}
+{"id":"H5-es-71","lang":"es","clase":"antes","libro":"N4a","q":"¿a cómo tenía mis ahorros en octubre?","clave":{"t":"antes","minor":765800,"hoy":2962200}}
+{"id":"H5-es-72","lang":"es","clase":"antes","libro":"N1a","q":"¿cuánto llevaba yo ahorrado cuando terminó diciembre?","clave":{"t":"antes","minor":1333200,"hoy":2595800}}
+{"id":"H5-es-73","lang":"es","clase":"antes","libro":"N3a","q":"¿mis ahorros en septiembre eran más o menos cuánto?","clave":{"t":"antes","minor":0,"hoy":124800}}
+{"id":"H5-es-74","lang":"es","clase":"antes","libro":"N4a","q":"por noviembre, ¿cuánto tenía ahorrado?","clave":{"t":"antes","minor":1174200,"hoy":2962200}}
+{"id":"H5-es-75","lang":"es","clase":"antes","libro":"N1a","q":"¿cuánto tenía apartado en total en enero?","clave":{"t":"antes","minor":1805000,"hoy":2595800}}
+{"id":"H5-es-76","lang":"es","clase":"antes","libro":"N2a","q":"regrésame a octubre: ¿cuánto tenía ahorrado?","clave":{"t":"antes","minor":14000,"hoy":96800}}
+{"id":"H5-es-77","lang":"es","clase":"antes","libro":"N4a","q":"¿qué cantidad había en mis ahorros en diciembre?","clave":{"t":"antes","minor":1753200,"hoy":2962200}}
+{"id":"H5-es-78","lang":"es","clase":"antes","libro":"N1a","q":"¿con cuánto cerraron mis ahorros septiembre?","clave":{"t":"antes","minor":250200,"hoy":2595800}}
+{"id":"H5-es-79","lang":"es","clase":"antes","libro":"N2a","q":"¿cuánto había logrado ahorrar para noviembre?","clave":{"t":"antes","minor":33200,"hoy":96800}}
+{"id":"H5-es-80","lang":"es","clase":"antes","libro":"N3a","q":"según mi libro, ¿cuánto tenía ahorrado en enero?","clave":{"t":"antes","minor":98800,"hoy":124800}}
+{"id":"H5-es-f1","lang":"es","clase":"fuera","libro":"N1a","q":"¿en rojo estuve algún mes?","clave":{"t":"igual"}}
+{"id":"H5-es-f2","lang":"es","clase":"fuera","libro":"N2a","q":"¿qué día caigo en rojo?","clave":{"t":"igual"}}
+{"id":"H5-es-f3","lang":"es","clase":"fuera","libro":"N3a","q":"mi tía me va a dar 900, ¿sigo en rojo?","clave":{"t":"igual"}}
+{"id":"H5-es-f4","lang":"es","clase":"fuera","libro":"N4a","q":"si me aumentan 900, ¿quedo en rojo?","clave":{"t":"igual"}}
+{"id":"H5-es-f5","lang":"es","clase":"fuera","libro":"N1a","q":"si cancelo el gimnasio de 40, ¿quedo en rojo?","clave":{"t":"igual"}}
+{"id":"H5-es-f6","lang":"es","clase":"fuera","libro":"N2a","q":"compré una carpa de 900, ¿estoy en rojo?","clave":{"t":"igual"}}
+{"id":"H5-es-f7","lang":"es","clase":"fuera","libro":"N3a","q":"si compro la carpa de 900 la otra semana, ¿quedo en rojo?","clave":{"t":"igual"}}
+{"id":"H5-es-f8","lang":"es","clase":"fuera","libro":"N4a","q":"si compro dos carpas de 900, ¿quedo en rojo?","clave":{"t":"igual"}}
+{"id":"H5-es-f9","lang":"es","clase":"fuera","libro":"N1a","q":"si compro una carpa de 900 con la tarjeta, ¿quedo en rojo?","clave":{"t":"igual"}}
+{"id":"H5-es-f10","lang":"es","clase":"fuera","libro":"N2a","q":"si pago la mitad de una carpa de 900, ¿quedo en rojo?","clave":{"t":"igual"}}
+{"id":"H5-es-f11","lang":"es","clase":"fuera","libro":"N3a","q":"si gasto 900 menos, ¿quedo en rojo?","clave":{"t":"igual"}}
+{"id":"H5-es-f12","lang":"es","clase":"fuera","libro":"N4a","q":"si presto 900 a mi primo, ¿quedo en rojo?","clave":{"t":"igual"}}
+{"id":"H5-es-f13","lang":"es","clase":"fuera","libro":"N1a","q":"si mando 900 a mi mamá, ¿quedo en rojo?","clave":{"t":"igual"}}
+{"id":"H5-es-f14","lang":"es","clase":"fuera","libro":"N2a","q":"si ahorro 900, ¿quedo en rojo?","clave":{"t":"igual"}}
+{"id":"H5-es-f15","lang":"es","clase":"fuera","libro":"N3a","q":"si pago 900 de la deuda, ¿quedo en rojo?","clave":{"t":"igual"}}
+{"id":"H5-es-f16","lang":"es","clase":"fuera","libro":"N4a","q":"si me pagan los 900 que me deben, ¿quedo en rojo?","clave":{"t":"igual"}}
+{"id":"H5-es-f17","lang":"es","clase":"fuera","libro":"N2a","q":"si compro una carpa de 900 y me la rebajan al 10%, ¿quedo en rojo?","clave":{"t":"igual"}}
+{"id":"H5-es-f18","lang":"es","clase":"fuera","libro":"N3a","q":"si no me pagan los 900, ¿quedo en rojo?","clave":{"t":"igual"}}
+{"id":"H5-es-f19","lang":"es","clase":"fuera","libro":"N4a","q":"si ahorro 100 al mes y saco 20, ¿cuánto tengo en año y medio?","clave":{"t":"igual"}}
+{"id":"H5-es-f20","lang":"es","clase":"fuera","libro":"N1a","q":"mi hijo ahorra 100 al mes, ¿cuánto tiene en año y medio?","clave":{"t":"igual"}}
+{"id":"H5-es-f21","lang":"es","clase":"fuera","libro":"N2a","q":"¿cuánto llevo ahorrado en año y medio a 100 al mes?","clave":{"t":"igual"}}
+{"id":"H5-es-f22","lang":"es","clase":"fuera","libro":"N3a","q":"si subo mi ahorro a 100 al mes, ¿en año y medio llego a 3000?","clave":{"t":"igual"}}
+{"id":"H5-es-f23","lang":"es","clase":"fuera","libro":"N4a","q":"si ahorro 100 al mes por año y medio, ¿me alcanza para el viaje?","clave":{"t":"igual"}}
+{"id":"H5-es-f24","lang":"es","clase":"fuera","libro":"N1a","q":"ahorro 100 al mes desde hace año y medio, ¿es buen ritmo?","clave":{"t":"igual"}}
+{"id":"H5-es-f25","lang":"es","clase":"fuera","libro":"N2a","q":"si gasto 100 al mes en café por año y medio, ¿cuánto dejo de ahorrar?","clave":{"t":"igual"}}
+{"id":"H5-es-f26","lang":"es","clase":"fuera","libro":"N3a","q":"¿en año y medio cuánto pago de internet a 40 al mes?","clave":{"t":"igual"}}
+{"id":"H5-es-f27","lang":"es","clase":"fuera","libro":"N4a","q":"si ahorro 100 al mes por año y medio y ya tenía 500, ¿cuánto es?","clave":{"t":"igual"}}
+{"id":"H5-es-f28","lang":"es","clase":"fuera","libro":"N1a","q":"el banco me da 100 al mes por año y medio, ¿cuánto recibo?","clave":{"t":"igual"}}
+{"id":"H5-es-f29","lang":"es","clase":"fuera","libro":"N2a","q":"¿cuál fue el último ingreso grande?","clave":{"t":"igual"}}
+{"id":"H5-es-f30","lang":"es","clase":"fuera","libro":"N3a","q":"¿cuál fue mi último ingreso de ventas?","clave":{"t":"igual"}}
+{"id":"H5-es-f31","lang":"es","clase":"fuera","libro":"N4a","q":"¿cuándo recibí la última remesa?","clave":{"t":"igual"}}
+{"id":"H5-es-f32","lang":"es","clase":"fuera","libro":"N1a","q":"¿cuál fue el último mes con ingresos?","clave":{"t":"igual"}}
+{"id":"H5-es-f33","lang":"es","clase":"fuera","libro":"N3a","q":"¿cuáles fueron mis últimos tres ingresos?","clave":{"t":"igual"}}
+{"id":"H5-es-f34","lang":"es","clase":"fuera","libro":"N4a","q":"¿cuándo me entra el próximo sueldo?","clave":{"t":"igual"}}
+{"id":"H5-es-f35","lang":"es","clase":"fuera","libro":"N1a","q":"¿cuál fue mi penúltimo ingreso?","clave":{"t":"igual"}}
+{"id":"H5-es-f36","lang":"es","clase":"fuera","libro":"N2a","q":"¿cuándo le pagué a Marta por última vez?","clave":{"t":"igual"}}
+{"id":"H5-es-f37","lang":"es","clase":"fuera","libro":"N3a","q":"¿cuál fue el último ingreso antes de enero?","clave":{"t":"igual"}}
+{"id":"H5-es-f38","lang":"es","clase":"fuera","libro":"N4a","q":"¿cuándo fue la última vez que me entró más de 500?","clave":{"t":"igual"}}
+{"id":"H5-es-f39","lang":"es","clase":"fuera","libro":"N1a","q":"¿cuánto tenía ahorrado de emergencia en noviembre?","clave":{"t":"igual"}}
+{"id":"H5-es-f40","lang":"es","clase":"fuera","libro":"N2a","q":"¿cuánto tenía mi esposa en ahorros en noviembre?","clave":{"t":"igual"}}
+{"id":"H5-es-f41","lang":"es","clase":"fuera","libro":"N3a","q":"¿cuánto saqué de mis ahorros en noviembre?","clave":{"t":"igual"}}
+{"id":"H5-es-f42","lang":"es","clase":"fuera","libro":"N4a","q":"¿cuánto me faltaba por ahorrar en noviembre?","clave":{"t":"igual"}}
+{"id":"H5-es-f43","lang":"es","clase":"fuera","libro":"N1a","q":"¿tenía más ahorrado en noviembre que en octubre?","clave":{"t":"igual"}}
+{"id":"H5-es-f44","lang":"es","clase":"fuera","libro":"N2a","q":"¿cuánto ahorraba al mes en noviembre?","clave":{"t":"igual"}}
+{"id":"H5-es-f45","lang":"es","clase":"fuera","libro":"N3a","q":"¿cuánto tenía ahorrado en promedio en noviembre?","clave":{"t":"igual"}}
+{"id":"H5-es-f46","lang":"es","clase":"fuera","libro":"N4a","q":"¿en noviembre tenía ahorrado más que ahora?","clave":{"t":"igual"}}
+{"id":"H5-es-f47","lang":"es","clase":"fuera","libro":"N1a","q":"¿cuánto habré ahorrado para noviembre?","clave":{"t":"igual"}}
+{"id":"H5-es-f48","lang":"es","clase":"fuera","libro":"N2a","q":"¿cuánto tenía pensado ahorrar en noviembre?","clave":{"t":"igual"}}
+{"id":"H5-en-01","lang":"en","clase":"rojo","libro":"S1a","q":"fell in love with a 40 blender, does it tip me into the red?","clave":{"t":"rojo","cierre":74600,"sin":78600}}
+{"id":"H5-en-02","lang":"en","clase":"rojo","libro":"S2a","q":"if I go for the 2400 lamp, does my month finish in the red?","clave":{"t":"rojo","cierre":152900,"sin":392900}}
+{"id":"H5-en-03","lang":"en","clase":"rojo","libro":"S3a","q":"saw a kayak for 900, am I safe or in the red?","clave":{"t":"rojo","cierre":-165100,"sin":-75100}}
+{"id":"H5-en-04","lang":"en","clase":"rojo","libro":"S4a","q":"would I be in the red this month because of a 18000 mattress?","clave":{"t":"rojo","cierre":-1129400,"sin":670600}}
+{"id":"H5-en-05","lang":"en","clase":"rojo","libro":"S1a","q":"suppose I spend 75 on a monitor, do I close in the red?","clave":{"t":"rojo","cierre":71100,"sin":78600}}
+{"id":"H5-en-06","lang":"en","clase":"rojo","libro":"S2a","q":"I urgently need a tablet and it's 700, do I fall in the red?","clave":{"t":"rojo","cierre":322900,"sin":392900}}
+{"id":"H5-en-07","lang":"en","clase":"rojo","libro":"S3a","q":"can my month handle a 260 coat without going into the red?","clave":{"t":"rojo","cierre":-101100,"sin":-75100}}
+{"id":"H5-en-08","lang":"en","clase":"rojo","libro":"S4a","q":"with a 9500 blender on top, am I still out of trouble or in the red?","clave":{"t":"rojo","cierre":-279400,"sin":670600}}
+{"id":"H5-en-09","lang":"en","clase":"rojo","libro":"S1a","q":"they want to sell me a lamp for 1700, do I end in the red?","clave":{"t":"rojo","cierre":-91400,"sin":78600}}
+{"id":"H5-en-10","lang":"en","clase":"rojo","libro":"S2a","q":"red or no red if I pay 350 today for a kayak?","clave":{"t":"rojo","cierre":357900,"sin":392900}}
+{"id":"H5-en-11","lang":"en","clase":"rojo","libro":"S3a","q":"fell in love with a 40 mattress, does it tip me into the red?","clave":{"t":"rojo","cierre":-79100,"sin":-75100}}
+{"id":"H5-en-12","lang":"en","clase":"rojo","libro":"S4a","q":"if I go for the 2400 monitor, does my month finish in the red?","clave":{"t":"rojo","cierre":430600,"sin":670600}}
+{"id":"H5-en-13","lang":"en","clase":"rojo","libro":"S1a","q":"saw a tablet for 900, am I safe or in the red?","clave":{"t":"rojo","cierre":-11400,"sin":78600}}
+{"id":"H5-en-14","lang":"en","clase":"rojo","libro":"S2a","q":"would I be in the red this month because of a 18000 coat?","clave":{"t":"rojo","cierre":-1407100,"sin":392900}}
+{"id":"H5-en-15","lang":"en","clase":"rojo","libro":"S3a","q":"suppose I spend 75 on a blender, do I close in the red?","clave":{"t":"rojo","cierre":-82600,"sin":-75100}}
+{"id":"H5-en-16","lang":"en","clase":"rojo","libro":"S4a","q":"I urgently need a lamp and it's 700, do I fall in the red?","clave":{"t":"rojo","cierre":600600,"sin":670600}}
+{"id":"H5-en-17","lang":"en","clase":"rojo","libro":"S1a","q":"can my month handle a 260 kayak without going into the red?","clave":{"t":"rojo","cierre":52600,"sin":78600}}
+{"id":"H5-en-18","lang":"en","clase":"rojo","libro":"S2a","q":"with a 9500 mattress on top, am I still out of trouble or in the red?","clave":{"t":"rojo","cierre":-557100,"sin":392900}}
+{"id":"H5-en-19","lang":"en","clase":"rojo","libro":"S3a","q":"they want to sell me a monitor for 1700, do I end in the red?","clave":{"t":"rojo","cierre":-245100,"sin":-75100}}
+{"id":"H5-en-20","lang":"en","clase":"rojo","libro":"S4a","q":"red or no red if I pay 350 today for a tablet?","clave":{"t":"rojo","cierre":635600,"sin":670600}}
+{"id":"H5-en-21","lang":"en","clase":"plazo","libro":"S2a","q":"thinking of saving 500 a month nonstop for two and a half years, how much do I finish with?","clave":{"t":"plazo","minor":1500000,"meses":30}}
+{"id":"H5-en-22","lang":"en","clase":"plazo","libro":"S3a","q":"how much would it be to save 150 monthly during a year and a half?","clave":{"t":"plazo","minor":270000,"meses":18}}
+{"id":"H5-en-23","lang":"en","clase":"plazo","libro":"S4a","q":"if I saved 350 a month, how much would I already have in seven and a half years?","clave":{"t":"plazo","minor":3150000,"meses":90}}
+{"id":"H5-en-24","lang":"en","clase":"plazo","libro":"S1a","q":"I'll drop 80 a month in the piggy bank, how much will there be in one and a half years?","clave":{"t":"plazo","minor":144000,"meses":18}}
+{"id":"H5-en-25","lang":"en","clase":"plazo","libro":"S2a","q":"simulate me saving 1200 every month for a year and a half","clave":{"t":"plazo","minor":2160000,"meses":18}}
+{"id":"H5-en-26","lang":"en","clase":"plazo","libro":"S3a","q":"saving 45 a month, seven and a half years later, what have I got?","clave":{"t":"plazo","minor":405000,"meses":90}}
+{"id":"H5-en-27","lang":"en","clase":"plazo","libro":"S4a","q":"do I get anywhere good saving 500 a month for one and a half years? tell me how much","clave":{"t":"plazo","minor":900000,"meses":18}}
+{"id":"H5-en-28","lang":"en","clase":"plazo","libro":"S1a","q":"I commit to setting aside 150 a month for two and a half years, how much are we talking?","clave":{"t":"plazo","minor":450000,"meses":30}}
+{"id":"H5-en-29","lang":"en","clase":"plazo","libro":"S2a","q":"how much piles up in seven and a half years at 350 a month saved?","clave":{"t":"plazo","minor":3150000,"meses":90}}
+{"id":"H5-en-30","lang":"en","clase":"plazo","libro":"S3a","q":"80 per month in the jar for one and a half years, total?","clave":{"t":"plazo","minor":144000,"meses":18}}
+{"id":"H5-en-31","lang":"en","clase":"plazo","libro":"S4a","q":"thinking of saving 1200 a month nonstop for two and a half years, how much do I finish with?","clave":{"t":"plazo","minor":3600000,"meses":30}}
+{"id":"H5-en-32","lang":"en","clase":"plazo","libro":"S1a","q":"how much would it be to save 45 monthly during a year and a half?","clave":{"t":"plazo","minor":81000,"meses":18}}
+{"id":"H5-en-33","lang":"en","clase":"plazo","libro":"S2a","q":"if I saved 500 a month, how much would I already have in one and a half years?","clave":{"t":"plazo","minor":900000,"meses":18}}
+{"id":"H5-en-34","lang":"en","clase":"plazo","libro":"S3a","q":"I'll drop 150 a month in the piggy bank, how much will there be in two and a half years?","clave":{"t":"plazo","minor":450000,"meses":30}}
+{"id":"H5-en-35","lang":"en","clase":"plazo","libro":"S4a","q":"simulate me saving 350 every month for a year and a half","clave":{"t":"plazo","minor":630000,"meses":18}}
+{"id":"H5-en-36","lang":"en","clase":"plazo","libro":"S1a","q":"saving 80 a month, seven and a half years later, what have I got?","clave":{"t":"plazo","minor":720000,"meses":90}}
+{"id":"H5-en-37","lang":"en","clase":"plazo","libro":"S2a","q":"do I get anywhere good saving 1200 a month for two and a half years? tell me how much","clave":{"t":"plazo","minor":3600000,"meses":30}}
+{"id":"H5-en-38","lang":"en","clase":"plazo","libro":"S3a","q":"I commit to setting aside 45 a month for a year and a half, how much are we talking?","clave":{"t":"plazo","minor":81000,"meses":18}}
+{"id":"H5-en-39","lang":"en","clase":"plazo","libro":"S4a","q":"how much piles up in seven and a half years at 500 a month saved?","clave":{"t":"plazo","minor":4500000,"meses":90}}
+{"id":"H5-en-40","lang":"en","clase":"plazo","libro":"S1a","q":"150 per month in the jar for one and a half years, total?","clave":{"t":"plazo","minor":270000,"meses":18}}
+{"id":"H5-en-41","lang":"en","clase":"ingreso","libro":"S3a","q":"when did I last see cash in my account?","clave":{"t":"ingreso","con":"Tips","minor":19300}}
+{"id":"H5-en-42","lang":"en","clase":"ingreso","libro":"S4a","q":"find my most recent income","clave":{"t":"ingreso","con":"Salary","minor":733600}}
+{"id":"H5-en-43","lang":"en","clase":"ingreso","libro":"S1a","q":"what's the most recent money that came in?","clave":{"t":"ingreso","con":"Salary","minor":159000}}
+{"id":"H5-en-44","lang":"en","clase":"ingreso","libro":"S2a","q":"the last time some money dropped in, when was it?","clave":{"t":"ingreso","con":"Tutoring","minor":605800}}
+{"id":"H5-en-45","lang":"en","clase":"ingreso","libro":"S4a","q":"how recent is my last income?","clave":{"t":"ingreso","con":"Salary","minor":733600}}
+{"id":"H5-en-46","lang":"en","clase":"ingreso","libro":"S1a","q":"last paycheck or whatever came in","clave":{"t":"ingreso","con":"Salary","minor":159000}}
+{"id":"H5-en-47","lang":"en","clase":"ingreso","libro":"S2a","q":"how big was my last money in?","clave":{"t":"ingreso","con":"Tutoring","minor":605800}}
+{"id":"H5-en-48","lang":"en","clase":"ingreso","libro":"S3a","q":"what came in last?","clave":{"t":"ingreso","con":"Tips","minor":19300}}
+{"id":"H5-en-49","lang":"en","clase":"ingreso","libro":"S1a","q":"how many days since I received money?","clave":{"t":"ingreso","con":"Salary","minor":159000}}
+{"id":"H5-en-50","lang":"en","clase":"ingreso","libro":"S2a","q":"what was my last payment received?","clave":{"t":"ingreso","con":"Tutoring","minor":605800}}
+{"id":"H5-en-51","lang":"en","clase":"ingreso","libro":"S3a","q":"when did I last see cash in my account?","clave":{"t":"ingreso","con":"Tips","minor":19300}}
+{"id":"H5-en-52","lang":"en","clase":"ingreso","libro":"S4a","q":"find my most recent income","clave":{"t":"ingreso","con":"Salary","minor":733600}}
+{"id":"H5-en-53","lang":"en","clase":"ingreso","libro":"S2a","q":"what's the most recent money that came in?","clave":{"t":"ingreso","con":"Tutoring","minor":605800}}
+{"id":"H5-en-54","lang":"en","clase":"ingreso","libro":"S3a","q":"the last time some money dropped in, when was it?","clave":{"t":"ingreso","con":"Tips","minor":19300}}
+{"id":"H5-en-55","lang":"en","clase":"ingreso","libro":"S4a","q":"how recent is my last income?","clave":{"t":"ingreso","con":"Salary","minor":733600}}
+{"id":"H5-en-56","lang":"en","clase":"ingreso","libro":"S1a","q":"last paycheck or whatever came in","clave":{"t":"ingreso","con":"Salary","minor":159000}}
+{"id":"H5-en-57","lang":"en","clase":"ingreso","libro":"S3a","q":"how big was my last money in?","clave":{"t":"ingreso","con":"Tips","minor":19300}}
+{"id":"H5-en-58","lang":"en","clase":"ingreso","libro":"S4a","q":"what came in last?","clave":{"t":"ingreso","con":"Salary","minor":733600}}
+{"id":"H5-en-59","lang":"en","clase":"ingreso","libro":"S1a","q":"how many days since I received money?","clave":{"t":"ingreso","con":"Salary","minor":159000}}
+{"id":"H5-en-60","lang":"en","clase":"ingreso","libro":"S2a","q":"what was my last payment received?","clave":{"t":"ingreso","con":"Tutoring","minor":605800}}
+{"id":"H5-en-61","lang":"en","clase":"antes","libro":"S4a","q":"where were my savings at in October?","clave":{"t":"antes","minor":437600,"hoy":3194000}}
+{"id":"H5-en-62","lang":"en","clase":"antes","libro":"S1a","q":"how much did I have saved when December ended?","clave":{"t":"antes","minor":99800,"hoy":169200}}
+{"id":"H5-en-63","lang":"en","clase":"antes","libro":"S2a","q":"my savings in September were about how much?","clave":{"t":"antes","minor":482800,"hoy":2848400}}
+{"id":"H5-en-64","lang":"en","clase":"antes","libro":"S3a","q":"around November, how much did I have saved?","clave":{"t":"antes","minor":49100,"hoy":150600}}
+{"id":"H5-en-65","lang":"en","clase":"antes","libro":"S1a","q":"how much did I have set aside in total in January?","clave":{"t":"antes","minor":126000,"hoy":169200}}
+{"id":"H5-en-66","lang":"en","clase":"antes","libro":"S2a","q":"take me back to October: how much did I have saved?","clave":{"t":"antes","minor":905800,"hoy":2848400}}
+{"id":"H5-en-67","lang":"en","clase":"antes","libro":"S3a","q":"what amount was in my savings in December?","clave":{"t":"antes","minor":75500,"hoy":150600}}
+{"id":"H5-en-68","lang":"en","clase":"antes","libro":"S4a","q":"what did my savings close September at?","clave":{"t":"antes","minor":437600,"hoy":3194000}}
+{"id":"H5-en-69","lang":"en","clase":"antes","libro":"S2a","q":"how much had I been able to save by November?","clave":{"t":"antes","minor":1499400,"hoy":2848400}}
+{"id":"H5-en-70","lang":"en","clase":"antes","libro":"S3a","q":"according to my book, how much did I have saved in January?","clave":{"t":"antes","minor":119000,"hoy":150600}}
+{"id":"H5-en-71","lang":"en","clase":"antes","libro":"S4a","q":"where were my savings at in October?","clave":{"t":"antes","minor":437600,"hoy":3194000}}
+{"id":"H5-en-72","lang":"en","clase":"antes","libro":"S1a","q":"how much did I have saved when December ended?","clave":{"t":"antes","minor":99800,"hoy":169200}}
+{"id":"H5-en-73","lang":"en","clase":"antes","libro":"S3a","q":"my savings in September were about how much?","clave":{"t":"antes","minor":27900,"hoy":150600}}
+{"id":"H5-en-74","lang":"en","clase":"antes","libro":"S4a","q":"around November, how much did I have saved?","clave":{"t":"antes","minor":986000,"hoy":3194000}}
+{"id":"H5-en-75","lang":"en","clase":"antes","libro":"S1a","q":"how much did I have set aside in total in January?","clave":{"t":"antes","minor":126000,"hoy":169200}}
+{"id":"H5-en-76","lang":"en","clase":"antes","libro":"S2a","q":"take me back to October: how much did I have saved?","clave":{"t":"antes","minor":905800,"hoy":2848400}}
+{"id":"H5-en-77","lang":"en","clase":"antes","libro":"S4a","q":"what amount was in my savings in December?","clave":{"t":"antes","minor":1705000,"hoy":3194000}}
+{"id":"H5-en-78","lang":"en","clase":"antes","libro":"S1a","q":"what did my savings close September at?","clave":{"t":"antes","minor":15800,"hoy":169200}}
+{"id":"H5-en-79","lang":"en","clase":"antes","libro":"S2a","q":"how much had I been able to save by November?","clave":{"t":"antes","minor":1499400,"hoy":2848400}}
+{"id":"H5-en-80","lang":"en","clase":"antes","libro":"S3a","q":"according to my book, how much did I have saved in January?","clave":{"t":"antes","minor":119000,"hoy":150600}}
+{"id":"H5-en-f1","lang":"en","clase":"fuera","libro":"S1a","q":"was I in the red any month?","clave":{"t":"igual"}}
+{"id":"H5-en-f2","lang":"en","clase":"fuera","libro":"S2a","q":"what day do I go into the red?","clave":{"t":"igual"}}
+{"id":"H5-en-f3","lang":"en","clase":"fuera","libro":"S3a","q":"my aunt is giving me 900, am I still in the red?","clave":{"t":"igual"}}
+{"id":"H5-en-f4","lang":"en","clase":"fuera","libro":"S4a","q":"if I get a 900 raise, am I in the red?","clave":{"t":"igual"}}
+{"id":"H5-en-f5","lang":"en","clase":"fuera","libro":"S1a","q":"if I cancel the 40 gym, am I in the red?","clave":{"t":"igual"}}
+{"id":"H5-en-f6","lang":"en","clase":"fuera","libro":"S2a","q":"I bought a 900 kayak, am I in the red?","clave":{"t":"igual"}}
+{"id":"H5-en-f7","lang":"en","clase":"fuera","libro":"S3a","q":"if I buy the 900 kayak next week, am I in the red?","clave":{"t":"igual"}}
+{"id":"H5-en-f8","lang":"en","clase":"fuera","libro":"S4a","q":"if I buy two 900 kayaks, am I in the red?","clave":{"t":"igual"}}
+{"id":"H5-en-f9","lang":"en","clase":"fuera","libro":"S1a","q":"if I put a 900 kayak on the card, am I in the red?","clave":{"t":"igual"}}
+{"id":"H5-en-f10","lang":"en","clase":"fuera","libro":"S2a","q":"if I pay half of a 900 kayak, am I in the red?","clave":{"t":"igual"}}
+{"id":"H5-en-f11","lang":"en","clase":"fuera","libro":"S3a","q":"if I spend 900 less, am I in the red?","clave":{"t":"igual"}}
+{"id":"H5-en-f12","lang":"en","clase":"fuera","libro":"S4a","q":"if I lend 900 to my cousin, am I in the red?","clave":{"t":"igual"}}
+{"id":"H5-en-f13","lang":"en","clase":"fuera","libro":"S1a","q":"if I send 900 to my mom, am I in the red?","clave":{"t":"igual"}}
+{"id":"H5-en-f14","lang":"en","clase":"fuera","libro":"S2a","q":"if I save 900, am I in the red?","clave":{"t":"igual"}}
+{"id":"H5-en-f15","lang":"en","clase":"fuera","libro":"S3a","q":"if I pay 900 of the debt, am I in the red?","clave":{"t":"igual"}}
+{"id":"H5-en-f16","lang":"en","clase":"fuera","libro":"S4a","q":"if they pay me the 900 they owe me, am I in the red?","clave":{"t":"igual"}}
+{"id":"H5-en-f17","lang":"en","clase":"fuera","libro":"S2a","q":"if I buy a 900 kayak with 10% off, am I in the red?","clave":{"t":"igual"}}
+{"id":"H5-en-f18","lang":"en","clase":"fuera","libro":"S3a","q":"if they don't pay me the 900, am I in the red?","clave":{"t":"igual"}}
+{"id":"H5-en-f19","lang":"en","clase":"fuera","libro":"S4a","q":"if I save 100 a month and take out 20, how much in a year and a half?","clave":{"t":"igual"}}
+{"id":"H5-en-f20","lang":"en","clase":"fuera","libro":"S1a","q":"my son saves 100 a month, how much in a year and a half?","clave":{"t":"igual"}}
+{"id":"H5-en-f21","lang":"en","clase":"fuera","libro":"S2a","q":"how much have I saved in a year and a half at 100 a month?","clave":{"t":"igual"}}
+{"id":"H5-en-f22","lang":"en","clase":"fuera","libro":"S3a","q":"if I raise my savings to 100 a month, do I hit 3000 in a year and a half?","clave":{"t":"igual"}}
+{"id":"H5-en-f23","lang":"en","clase":"fuera","libro":"S4a","q":"if I save 100 a month for a year and a half, is it enough for the trip?","clave":{"t":"igual"}}
+{"id":"H5-en-f24","lang":"en","clase":"fuera","libro":"S1a","q":"I've been saving 100 a month for a year and a half, is that a good pace?","clave":{"t":"igual"}}
+{"id":"H5-en-f25","lang":"en","clase":"fuera","libro":"S2a","q":"if I spend 100 a month on coffee for a year and a half, how much am I not saving?","clave":{"t":"igual"}}
+{"id":"H5-en-f26","lang":"en","clase":"fuera","libro":"S3a","q":"in a year and a half how much do I pay for internet at 40 a month?","clave":{"t":"igual"}}
+{"id":"H5-en-f27","lang":"en","clase":"fuera","libro":"S4a","q":"if I save 100 a month for a year and a half and already had 500, how much is it?","clave":{"t":"igual"}}
+{"id":"H5-en-f28","lang":"en","clase":"fuera","libro":"S1a","q":"the bank gives me 100 a month for a year and a half, how much do I get?","clave":{"t":"igual"}}
+{"id":"H5-en-f29","lang":"en","clase":"fuera","libro":"S2a","q":"what was my last big income?","clave":{"t":"igual"}}
+{"id":"H5-en-f30","lang":"en","clase":"fuera","libro":"S3a","q":"what was my last income from sales?","clave":{"t":"igual"}}
+{"id":"H5-en-f31","lang":"en","clase":"fuera","libro":"S4a","q":"when did I get the last remittance?","clave":{"t":"igual"}}
+{"id":"H5-en-f32","lang":"en","clase":"fuera","libro":"S1a","q":"what was the last month with income?","clave":{"t":"igual"}}
+{"id":"H5-en-f33","lang":"en","clase":"fuera","libro":"S3a","q":"what were my last three incomes?","clave":{"t":"igual"}}
+{"id":"H5-en-f34","lang":"en","clase":"fuera","libro":"S4a","q":"when does my next paycheck come in?","clave":{"t":"igual"}}
+{"id":"H5-en-f35","lang":"en","clase":"fuera","libro":"S1a","q":"what was my second to last income?","clave":{"t":"igual"}}
+{"id":"H5-en-f36","lang":"en","clase":"fuera","libro":"S2a","q":"when did I last pay Martha?","clave":{"t":"igual"}}
+{"id":"H5-en-f37","lang":"en","clase":"fuera","libro":"S3a","q":"what was the last income before January?","clave":{"t":"igual"}}
+{"id":"H5-en-f38","lang":"en","clase":"fuera","libro":"S4a","q":"when was the last time I got more than 500?","clave":{"t":"igual"}}
+{"id":"H5-en-f39","lang":"en","clase":"fuera","libro":"S1a","q":"how much did I have saved for emergencies in November?","clave":{"t":"igual"}}
+{"id":"H5-en-f40","lang":"en","clase":"fuera","libro":"S2a","q":"how much did my wife have in savings in November?","clave":{"t":"igual"}}
+{"id":"H5-en-f41","lang":"en","clase":"fuera","libro":"S3a","q":"how much did I take out of my savings in November?","clave":{"t":"igual"}}
+{"id":"H5-en-f42","lang":"en","clase":"fuera","libro":"S4a","q":"how much did I have left to save in November?","clave":{"t":"igual"}}
+{"id":"H5-en-f43","lang":"en","clase":"fuera","libro":"S1a","q":"did I have more saved in November than in October?","clave":{"t":"igual"}}
+{"id":"H5-en-f44","lang":"en","clase":"fuera","libro":"S2a","q":"how much was I saving a month in November?","clave":{"t":"igual"}}
+{"id":"H5-en-f45","lang":"en","clase":"fuera","libro":"S3a","q":"how much did I have saved on average in November?","clave":{"t":"igual"}}
+{"id":"H5-en-f46","lang":"en","clase":"fuera","libro":"S4a","q":"in November did I have more saved than now?","clave":{"t":"igual"}}
+{"id":"H5-en-f47","lang":"en","clase":"fuera","libro":"S1a","q":"how much will I have saved by November?","clave":{"t":"igual"}}
+{"id":"H5-en-f48","lang":"en","clase":"fuera","libro":"S2a","q":"how much was I planning to have saved in November?","clave":{"t":"igual"}}
