@@ -1,5 +1,6 @@
 package com.oscarvelz.faro
 
+import androidx.glance.appwidget.updateAll
 import android.app.AlarmManager
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager

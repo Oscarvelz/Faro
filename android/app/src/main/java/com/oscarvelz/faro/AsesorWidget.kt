@@ -16,8 +16,8 @@ import androidx.glance.Image
 import androidx.glance.ImageProvider
 import androidx.glance.LocalContext
 import androidx.glance.LocalSize
-import androidx.glance.action.actionStartActivity
 import androidx.glance.action.clickable
+import androidx.glance.appwidget.action.actionStartActivity
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetManager
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
@@ -171,14 +171,6 @@ data class AsesorFace(
             }
         }
 
-        /** La cara de la vista previa del sistema: el libro de la maqueta. */
-        fun preview(appWidgetId: Int): AsesorFace = AsesorFace(
-            kind = DATA, en = false, name = "Asesor de Faro", mode = AsesorMode.SHOW,
-            figure = "$128.45", pace = "Ritmo: vas bien",
-            dueText = "Luz vence mañana, ya apartados de tu QUEDA", dueAmt = "$86.40", dueGo = "pagos",
-            topText = "Ayer: lo mayor fue Comida fuera", topAmt = "$214.30",
-            daysText = "A 10 días de cerrar el mes", appWidgetId = appWidgetId,
-        )
     }
 }
 
@@ -192,10 +184,6 @@ class AsesorWidget : GlanceAppWidget() {
         val appWidgetId = GlanceAppWidgetManager(context).getAppWidgetId(id)
         val face = AsesorFace.of(context, FaroWidgets.load(context), AsesorMode.get(context, appWidgetId), appWidgetId)
         provideContent { Torre(face) }
-    }
-
-    override suspend fun providePreview(context: Context, widgetCategory: Int) {
-        provideContent { Torre(AsesorFace.preview(0)) }
     }
 }
 
@@ -220,6 +208,10 @@ private fun paleta(dark: Boolean): Paleta = if (dark) Paleta(
 private fun openGo(ctx: Context, go: String): Intent =
     Intent(ctx, MainActivity::class.java)
         .setAction(FaroWidgets.ACTION_OPEN)
+        // La data distingue la intención: Glance envuelve cada acción en un
+        // PendingIntent y dos intenciones que solo difieren en extras se
+        // confunden en una (filterEquals no mira los extras).
+        .setData(Uri.parse("faro-widget://go/$go"))
         .putExtra(FaroWidgets.EXTRA_GO, go)
         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
 
@@ -269,6 +261,7 @@ fun Torre(face: AsesorFace) {
                     modifier = GlanceModifier.size(40.dp).padding(9.dp)
                         .clickable(actionStartActivity(
                             Intent(ctx, AsesorModeActivity::class.java)
+                                .setData(Uri.parse("faro-widget://mode/${face.appWidgetId}"))
                                 .putExtra(AsesorModeActivity.EXTRA_WIDGET, face.appWidgetId)
                                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                         )),
