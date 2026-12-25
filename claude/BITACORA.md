@@ -3,7 +3,7 @@
 Orden permanente de la casa (2026-12-25): especializar el territorio de la cabeza grande en piezas pequeñas. Se actualiza al cerrar cada pieza. Las piezas quedan **propuestas**: la casa reproduce, adjudica y aterriza. Aparcado = pregunta exacta para la casa, escrita en el LEEME de la veta.
 
 ## Dónde estoy
-Abierta: **agenda** (`agenda/`), sello A puesto.
+Cerrada agenda. Siguen identidad y cargo, juntas.
 
 ## Cerrado
 | Veta | Carpeta | Cuenta | Estado |
@@ -19,6 +19,7 @@ Abierta: **agenda** (`agenda/`), sello A puesto.
 | Contrafactual | `contrafactual/` | delante: 36 → 108 de 112 (es 56 de 56, en 52 de 56), 0 falsos, 0 de 86 se mete | propuesta con reserva: antes de integrarla, falta el veto a las metas; 1 pregunta aparcada |
 | Calendario | `calendario/` | delante: 21 → 118 de 132 (es 61 de 66, en 57 de 66), falsos del motor 10 → 4 y 0 de las manos, 0 de 56 se mete | propuesta; 3 preguntas aparcadas |
 | Reparto | `reparto/` | delante: 13 → 74 de 82 (es 40 de 41, en 34 de 41), falsos del motor 6 → 1 y 0 de las manos, 0 de 48 se mete | propuesta; 2 preguntas aparcadas |
+| Agenda | `agenda/` | delante: 24 → 100 de 128 (es 55 de 64, en 45 de 64), 2 falsos que son del motor, 0 de 96 se mete | propuesta; 2 preguntas aparcadas |
 
 ## La fila
-Remesas y factibilidad ya se minaron. De las 18 faltan 8: ahorros, identidad y cargo, agenda, hipotetico, simulador, seguro, faro-mismo.
+Remesas y factibilidad ya se minaron. De las 18 faltan 7: ahorros, identidad y cargo, hipotetico, simulador, seguro, faro-mismo.
