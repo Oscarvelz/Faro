@@ -1,0 +1,11 @@
+# Sello B · 2026-12-25T08:40:58Z · piezas, material, juez, juicio a mano y pronóstico, antes de correr
+4cdae4354385b489a84eb90e059cff0db87b9631e0d08742ca6922df3156b58f  PRONOSTICO.md
+ff159d527beca33d407157141ed3dba2488427707e09dcd8ae3c724658e0bf06  manos.ts
+9d45ed7f2f3f639165c8357eaf77275ac8a2fac255d258cdba44bb971548b939  tajada.ts
+2b052422217e32b16145aa19ed96abb361a90ff0cb93fad7b8ccb64b0631032c  entrenar.ts
+ee803ae831c17ccdd48ad74a5b08a65638a0694b7c1ccdd6f4497c1d840bdd62  juez.ts
+809fc0227ebd751349e5e4721f259d73c871d2443b57a3fdcfe359fa16ef8e19  medir.ts
+de65c0a17888e5a81d04c2ac3dfbcd796270668f768deac4e5881217cceac1e9  material/armar.ts
+a62be5bb4dd7c8ac9ee8e6968ee05734a0450ed5b15c34028e8f0640060c50ca  material/remesas.jsonl.gz
+a93f0ed05b5c867bdb7faacdef606a0062d812afb9c7f53f6f69b4f4c1b172e8  pesos/remesas.json
+7e11a8f63eb29aa37c74d5265c072ee8c1f45e20c605a95e4bb18b30e9782ff2  juicio/a-mano.json

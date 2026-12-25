@@ -1,0 +1,8 @@
+/* LA TAJADA y LAS JUNTAS · donde a las manos les falta UNA palabra, una cabeza pequeña sin codificador dice si la frase sigue preguntando por lo enviado. Los vetos de las manos mandan siempre. */
+import { readFileSync } from "node:fs"; import { cabezaDe, vota, type Cabeza } from "../mina-oido/cabeza.ts"; import { escribe, manos, mira, type Ctx, type Lang, type Mano } from "./manos.ts";
+export const CLASES = ["envie", "fuera"]; let C: Cabeza | null = null; export const cabeza = (): Cabeza => (C ??= cabezaDe(JSON.parse(readFileSync(new URL("./pesos/remesas.json", import.meta.url), "utf8"))));
+/** Una palabra nueva detrás de «a», «de», «to»… puede ser una persona o un sitio que el libro no tiene: ahí se calla. */
+const hueco = (resto: string, w: string) => new RegExp(`(?:^| )(?:a|al|de|del|para|con|sin|mi|mis|to|for|from|by|my|with|without|of|sent|send|wire|wired) ${w.replace(/[^\p{L}'@-]/gu, ".")}(?: |$)`, "u").test(resto);
+export function tajada(q: string, app: Lang, hoy: string, c: Ctx, k: Cabeza = cabeza()): Mano & { p?: number } { const v = mira(q, hoy, c); if ("por" in v) return { pregunta: null, por: v.por }; if (v.raras.length !== 1) return { pregunta: null, por: v.raras.length ? "varias palabras que no conozco" : "ya la saben las manos" }; if (hueco(v.resto, v.raras[0])) return { pregunta: null, por: "quizá una persona que no está" };
+  const x = vota(k, v.resto); return x.clase === "envie" && x.p >= k.umbral ? { pregunta: escribe(v, app), de: "tajada", p: x.p } : { pregunta: null, por: "la cabeza duda", p: x.p }; }
+export function juntas(q: string, app: Lang, hoy: string, c: Ctx): Mano { const m = manos(q, app, hoy, c); return m.pregunta || m.por !== "palabra que no conozco" ? m : tajada(q, app, hoy, c); }

@@ -1,0 +1,1844 @@
+[
+{
+"q": "dinero mandado esta semana",
+"lang": "es",
+"clave": {
+"t": "cuanto",
+"vent": [
+{
+"k": "sem",
+"minor": 0,
+"n": 0
+}
+]
+},
+"de": "manos",
+"r": {
+"kind": "answer",
+"v": "Esta semana no mandaste remesas: no hay ni un envío anotado en ese período."
+},
+"mano": "bien"
+},
+{
+"q": "dinero mandado esta semana",
+"lang": "es",
+"clave": {
+"t": "cuanto",
+"vent": [
+{
+"k": "sem",
+"minor": 0,
+"n": 0
+}
+]
+},
+"de": "cruce",
+"r": {
+"kind": "answer",
+"v": "Este mes mandaste $212 en remesas: 2 envíos."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "plata mandada a Nubia desde agosto",
+"lang": "es",
+"clave": {
+"t": "cuanto",
+"quien": "Nubia",
+"vent": [
+{
+"k": "2026-08/2026-11",
+"minor": 22400,
+"n": 3
+}
+]
+},
+"de": "manos",
+"r": {
+"kind": "answer",
+"v": "A Nubia le has mandado $224 en entre agosto y noviembre de 2026: 3 envíos."
+},
+"mano": "bien"
+},
+{
+"q": "¿cuántas mandadas de plata hice en noviembre?",
+"lang": "es",
+"clave": {
+"t": "veces",
+"vent": [
+{
+"k": "2026-11",
+"minor": 21200,
+"n": 2
+}
+]
+},
+"de": "manos",
+"r": {
+"kind": "answer",
+"v": "Noviembre de 2026 mandaste $212 en remesas: 2 envíos."
+},
+"mano": "bien"
+},
+{
+"q": "¿quién recibió plata mía la semana pasada?",
+"lang": "es",
+"clave": {
+"t": "quien",
+"vent": [
+{
+"k": "semp",
+"minor": 21200,
+"n": 2,
+"por": [
+[
+"Papá",
+12800,
+1
+],
+[
+"Nubia",
+8400,
+1
+]
+]
+}
+]
+},
+"de": "manos",
+"r": {
+"kind": "answer",
+"v": "En la semana pasada le enviaste a: Papá $128 (1 envío); Nubia $84 (1 envío)."
+},
+"mano": "bien"
+},
+{
+"q": "¿quién recibió plata mía la semana pasada?",
+"lang": "es",
+"clave": {
+"t": "quien",
+"vent": [
+{
+"k": "semp",
+"minor": 21200,
+"n": 2,
+"por": [
+[
+"Papá",
+12800,
+1
+],
+[
+"Nubia",
+8400,
+1
+]
+]
+}
+]
+},
+"de": "cruce",
+"r": {
+"kind": "answer",
+"v": "En este mes le enviaste a: Papá $128 (1 envío); Nubia $84 (1 envío)."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "what did I send back home in the last two months?",
+"lang": "en",
+"clave": {
+"t": "cuanto",
+"vent": [
+{
+"k": "2026-10/2026-11",
+"minor": 33900,
+"n": 3
+},
+{
+"k": "2026-09/2026-10",
+"minor": 31100,
+"n": 3
+}
+]
+},
+"de": "manos",
+"r": {
+"kind": "answer",
+"v": "Between October and November 2026 you sent $339 in remittances: 3 sends."
+},
+"mano": "bien"
+},
+{
+"q": "how many sends did I make in October?",
+"lang": "en",
+"clave": {
+"t": "veces",
+"vent": [
+{
+"k": "2026-10",
+"minor": 8700,
+"n": 1
+}
+]
+},
+"de": "manos",
+"r": {
+"kind": "answer",
+"v": "October 2026 you sent $87 in remittances: 1 send."
+},
+"mano": "bien"
+},
+{
+"q": "who received money from me this year?",
+"lang": "en",
+"clave": {
+"t": "quien",
+"vent": [
+{
+"k": "2026",
+"minor": 83000,
+"n": 7,
+"por": [
+[
+"Dad",
+56900,
+4
+],
+[
+"Gloria",
+26100,
+3
+]
+]
+}
+]
+},
+"de": "manos",
+"r": {
+"kind": "answer",
+"v": "In this year you sent to: Dad $569 (4 sends); Gloria $261 (3 sends)."
+},
+"mano": "bien"
+},
+{
+"q": "¿cuánto me giraron hace dos meses?",
+"lang": "es",
+"clave": {
+"t": "callar"
+},
+"de": "cruce",
+"r": {
+"kind": "answer",
+"v": "A Papá le has mandado $587 en total: 5 envíos anotados, el último el 9 de noviembre de 2026."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "what did I send Reginald in August?",
+"lang": "en",
+"clave": {
+"t": "callar"
+},
+"de": "cruce",
+"r": {
+"kind": "answer",
+"v": "This month you sent $252 in remittances: 2 sends."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "when does my package ship?",
+"lang": "en",
+"clave": {
+"t": "callar"
+},
+"de": "cruce",
+"r": {
+"kind": "answer",
+"v": "In this month you sent to: Dad $158 (1 send); Gloria $94 (1 send)."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "¿de cuánto fueron mis remesas en lo que va del mes?",
+"lang": "es",
+"clave": {
+"t": "cuanto",
+"vent": [
+{
+"k": "2026-11",
+"minor": 21200,
+"n": 2
+}
+]
+},
+"de": "motor",
+"r": {
+"kind": "answer",
+"v": "Tu remesa mayor es para Papá: $587 en total, con un ritmo de $146.75 por mes con envíos."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "¿de cuánto fueron mis remesas en lo que va del mes?",
+"lang": "es",
+"clave": {
+"t": "cuanto",
+"vent": [
+{
+"k": "2026-11",
+"minor": 21200,
+"n": 2
+}
+]
+},
+"de": "manos",
+"r": {
+"kind": "answer",
+"v": "Este mes mandaste $212 en remesas: 2 envíos."
+},
+"mano": "bien"
+},
+{
+"q": "¿de cuánto fueron mis remesas la semana pasada?",
+"lang": "es",
+"clave": {
+"t": "cuanto",
+"vent": [
+{
+"k": "semp",
+"minor": 21200,
+"n": 2
+}
+]
+},
+"de": "manos",
+"r": {
+"kind": "answer",
+"v": "La semana pasada mandaste $212 en remesas: 2 envíos."
+},
+"mano": "bien"
+},
+{
+"q": "¿de cuánto fueron mis remesas en los últimos dos meses?",
+"lang": "es",
+"clave": {
+"t": "cuanto",
+"vent": [
+{
+"k": "2026-10/2026-11",
+"minor": 53400,
+"n": 5
+},
+{
+"k": "2026-09/2026-10",
+"minor": 43600,
+"n": 4
+}
+]
+},
+"de": "motor",
+"r": {
+"kind": "answer",
+"v": "Esto fue la última remesa: «Envío», $84, el 14 de noviembre de 2026 (2026-11-14)."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "¿de cuánto fueron mis remesas en los últimos dos meses?",
+"lang": "es",
+"clave": {
+"t": "cuanto",
+"vent": [
+{
+"k": "2026-10/2026-11",
+"minor": 53400,
+"n": 5
+},
+{
+"k": "2026-09/2026-10",
+"minor": 43600,
+"n": 4
+}
+]
+},
+"de": "manos",
+"r": {
+"kind": "answer",
+"v": "Entre octubre y noviembre de 2026 mandaste $534 en remesas: 5 envíos."
+},
+"mano": "bien"
+},
+{
+"q": "¿de cuánto fueron mis remesas en agosto?",
+"lang": "es",
+"clave": {
+"t": "cuanto",
+"vent": [
+{
+"k": "2026-08",
+"minor": 6300,
+"n": 1
+}
+]
+},
+"de": "manos",
+"r": {
+"kind": "answer",
+"v": "Agosto de 2026 mandaste $63 en remesas: 1 envío."
+},
+"mano": "bien"
+},
+{
+"q": "¿de cuánto fueron mis remesas en agosto?",
+"lang": "es",
+"clave": {
+"t": "cuanto",
+"vent": [
+{
+"k": "2026-08",
+"minor": 6300,
+"n": 1
+}
+]
+},
+"de": "cruce",
+"r": {
+"kind": "answer",
+"v": "A Papá le has mandado $587 en total: 5 envíos anotados, el último el 9 de noviembre de 2026."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "¿de cuánto fueron mis remesas ayer?",
+"lang": "es",
+"clave": {
+"t": "cuanto",
+"vent": [
+{
+"k": "ayer",
+"minor": 0,
+"n": 0
+}
+]
+},
+"de": "motor",
+"r": {
+"kind": "answer",
+"v": "Tu remesa mayor es para Papá: $587 en total, con un ritmo de $146.75 por mes con envíos."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "¿de cuánto fueron mis remesas ayer?",
+"lang": "es",
+"clave": {
+"t": "cuanto",
+"vent": [
+{
+"k": "ayer",
+"minor": 0,
+"n": 0
+}
+]
+},
+"de": "manos",
+"r": {
+"kind": "answer",
+"v": "El día de ayer (18 de noviembre) no mandaste remesas: no hay ni un envío anotado en ese período."
+},
+"mano": "bien"
+},
+{
+"q": "¿de cuánto fueron mis remesas en la primera quincena de noviembre?",
+"lang": "es",
+"clave": {
+"t": "cuanto",
+"vent": [
+{
+"k": "quin1",
+"minor": 21200,
+"n": 2
+}
+]
+},
+"de": "manos",
+"r": {
+"kind": "answer",
+"v": "La primera quincena de noviembre de 2026 (del 1 al 15) mandaste $212 en remesas: 2 envíos."
+},
+"mano": "bien"
+},
+{
+"q": "¿cuánto se ha llevado Papá el trimestre pasado?",
+"lang": "es",
+"clave": {
+"t": "cuanto",
+"quien": "Papá",
+"vent": [
+{
+"k": "2026-07/2026-09",
+"minor": 21400,
+"n": 2
+}
+]
+},
+"de": "motor",
+"r": {
+"kind": "answer",
+"v": "El trimestre pasado: gastaste $355 en 6 movimientos. Lo mayor: Remesas $277 · Entretenimiento $78."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "¿cuánto se ha llevado Nubia en octubre?",
+"lang": "es",
+"clave": {
+"t": "cuanto",
+"quien": "Nubia",
+"vent": [
+{
+"k": "2026-10",
+"minor": 7700,
+"n": 1
+}
+]
+},
+"de": "cruce",
+"r": {
+"kind": "answer",
+"v": "Este mes mandaste $212 en remesas: 2 envíos."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "¿cuánto se ha llevado Papá este año?",
+"lang": "es",
+"clave": {
+"t": "cuanto",
+"quien": "Papá",
+"vent": [
+{
+"k": "2026",
+"minor": 58700,
+"n": 5
+}
+]
+},
+"de": "motor",
+"r": {
+"kind": "answer",
+"v": "Este año: gastaste $986 en 13 movimientos. Lo mayor: Remesas $811 · Entretenimiento $175."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "¿cuándo giré la última vez?",
+"lang": "es",
+"clave": {
+"t": "ultima",
+"f": "2026-11-14",
+"minor": 8400
+},
+"de": "motor",
+"r": {
+"kind": "answer",
+"v": "Esto fue el último registro: «Sueldo», $1,027, el 16 de noviembre de 2026 (2026-11-16)."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "¿cuándo giré la última vez?",
+"lang": "es",
+"clave": {
+"t": "ultima",
+"f": "2026-11-14",
+"minor": 8400
+},
+"de": "manos",
+"r": {
+"kind": "answer",
+"v": "Esto fue la última remesa: «Envío», $84, el 14 de noviembre de 2026 (2026-11-14)."
+},
+"mano": "bien"
+},
+{
+"q": "¿cuándo giré la última vez?",
+"lang": "es",
+"clave": {
+"t": "ultima",
+"f": "2026-11-14",
+"minor": 8400
+},
+"de": "cruce",
+"r": {
+"kind": "answer",
+"v": "En este mes le enviaste a: Papá $128 (1 envío); Nubia $84 (1 envío)."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "¿cuándo giré la última vez?",
+"lang": "es",
+"clave": {
+"t": "ultima",
+"f": "2026-11-14",
+"minor": 8400
+},
+"de": "cruce",
+"r": {
+"kind": "answer",
+"v": "A Papá le has mandado $587 en total: 5 envíos anotados, el último el 9 de noviembre de 2026."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "la última que le mandé a Papá",
+"lang": "es",
+"clave": {
+"t": "ultima",
+"quien": "Papá",
+"f": "2026-11-09",
+"minor": 12800
+},
+"de": "motor",
+"r": {
+"kind": "answer",
+"v": "Esto fue la última remesa a Papá: «Envío», $128, el 9 de noviembre de 2026 (2026-11-09)."
+},
+"mano": "bien"
+},
+{
+"q": "la última que le mandé a Nubia",
+"lang": "es",
+"clave": {
+"t": "ultima",
+"quien": "Nubia",
+"f": "2026-11-14",
+"minor": 8400
+},
+"de": "manos",
+"r": {
+"kind": "answer",
+"v": "Esto fue la última remesa a Nubia: «Envío», $84, el 14 de noviembre de 2026 (2026-11-14)."
+},
+"mano": "bien"
+},
+{
+"q": "la última que le mandé a Nubia",
+"lang": "es",
+"clave": {
+"t": "ultima",
+"quien": "Nubia",
+"f": "2026-11-14",
+"minor": 8400
+},
+"de": "cruce",
+"r": {
+"kind": "answer",
+"v": "Este mes mandaste $212 en remesas: 2 envíos."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "home transfers total in August",
+"lang": "en",
+"clave": {
+"t": "cuanto",
+"vent": [
+{
+"k": "2026-08",
+"minor": 13700,
+"n": 1
+}
+]
+},
+"de": "motor",
+"r": {
+"kind": "ask"
+},
+"mano": "mudo"
+},
+{
+"q": "home transfers total in August",
+"lang": "en",
+"clave": {
+"t": "cuanto",
+"vent": [
+{
+"k": "2026-08",
+"minor": 13700,
+"n": 1
+}
+]
+},
+"de": "manos",
+"r": {
+"kind": "answer",
+"v": "August 2026 you sent $137 in remittances: 1 send."
+},
+"mano": "bien"
+},
+{
+"q": "home transfers total yesterday",
+"lang": "en",
+"clave": {
+"t": "cuanto",
+"vent": [
+{
+"k": "ayer",
+"minor": 0,
+"n": 0
+}
+]
+},
+"de": "manos",
+"r": {
+"kind": "answer",
+"v": "Yesterday (November 18) you sent no remittances: not a single send is recorded in that period."
+},
+"mano": "bien"
+},
+{
+"q": "home transfers total yesterday",
+"lang": "en",
+"clave": {
+"t": "cuanto",
+"vent": [
+{
+"k": "ayer",
+"minor": 0,
+"n": 0
+}
+]
+},
+"de": "cruce",
+"r": {
+"kind": "answer",
+"v": "In this month you sent to: Dad $158 (1 send); Gloria $94 (1 send)."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "home transfers total in the first half of November",
+"lang": "en",
+"clave": {
+"t": "cuanto",
+"vent": [
+{
+"k": "quin1",
+"minor": 25200,
+"n": 2
+}
+]
+},
+"de": "motor",
+"r": {
+"kind": "ask"
+},
+"mano": "mudo"
+},
+{
+"q": "home transfers total in the first half of November",
+"lang": "en",
+"clave": {
+"t": "cuanto",
+"vent": [
+{
+"k": "quin1",
+"minor": 25200,
+"n": 2
+}
+]
+},
+"de": "manos",
+"r": {
+"kind": "answer",
+"v": "The first half of November 2026 (the 1st to the 15th) you sent $252 in remittances: 2 sends."
+},
+"mano": "bien"
+},
+{
+"q": "home transfers total this week",
+"lang": "en",
+"clave": {
+"t": "cuanto",
+"vent": [
+{
+"k": "sem",
+"minor": 0,
+"n": 0
+}
+]
+},
+"de": "manos",
+"r": {
+"kind": "answer",
+"v": "This week you sent no remittances: not a single send is recorded in that period."
+},
+"mano": "bien"
+},
+{
+"q": "home transfers total last quarter",
+"lang": "en",
+"clave": {
+"t": "cuanto",
+"vent": [
+{
+"k": "2026-07/2026-09",
+"minor": 49100,
+"n": 4
+}
+]
+},
+"de": "motor",
+"r": {
+"kind": "ask"
+},
+"mano": "mudo"
+},
+{
+"q": "home transfers total last quarter",
+"lang": "en",
+"clave": {
+"t": "cuanto",
+"vent": [
+{
+"k": "2026-07/2026-09",
+"minor": 49100,
+"n": 4
+}
+]
+},
+"de": "manos",
+"r": {
+"kind": "answer",
+"v": "Between July and September 2026 you sent $491 in remittances: 4 sends."
+},
+"mano": "bien"
+},
+{
+"q": "home transfers total last month",
+"lang": "en",
+"clave": {
+"t": "cuanto",
+"vent": [
+{
+"k": "2026-10",
+"minor": 8700,
+"n": 1
+}
+]
+},
+"de": "manos",
+"r": {
+"kind": "answer",
+"v": "Last month you sent $87 in remittances: 1 send."
+},
+"mano": "bien"
+},
+{
+"q": "home transfers total last month",
+"lang": "en",
+"clave": {
+"t": "cuanto",
+"vent": [
+{
+"k": "2026-10",
+"minor": 8700,
+"n": 1
+}
+]
+},
+"de": "cruce",
+"r": {
+"kind": "answer",
+"v": "You've sent Dad $569 in total: 4 recorded sends, the last on November 7, 2026."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "how much went to Gloria so far this year?",
+"lang": "en",
+"clave": {
+"t": "cuanto",
+"quien": "Gloria",
+"vent": [
+{
+"k": "2026",
+"minor": 26100,
+"n": 3
+}
+]
+},
+"de": "motor",
+"r": {
+"kind": "answer",
+"v": "So far this year: you spent $1,125 over 17 entries. The biggest: Remittances $830 · Food $295."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "how much went to Gloria so far this year?",
+"lang": "en",
+"clave": {
+"t": "cuanto",
+"quien": "Gloria",
+"vent": [
+{
+"k": "2026",
+"minor": 26100,
+"n": 3
+}
+]
+},
+"de": "manos",
+"r": {
+"kind": "answer",
+"v": "You've sent Gloria $261 this year (3 sends). Their last send was on November 13, 2026."
+},
+"mano": "bien"
+},
+{
+"q": "how much went to Dad between August and September?",
+"lang": "en",
+"clave": {
+"t": "cuanto",
+"quien": "Dad",
+"vent": [
+{
+"k": "2026-08/2026-09",
+"minor": 28100,
+"n": 2
+}
+]
+},
+"de": "manos",
+"r": {
+"kind": "answer",
+"v": "You've sent Dad $281 in between August and September 2026: 2 sends."
+},
+"mano": "bien"
+},
+{
+"q": "how much went to Gloria in September?",
+"lang": "en",
+"clave": {
+"t": "cuanto",
+"quien": "Gloria",
+"vent": [
+{
+"k": "2026-09",
+"minor": 8000,
+"n": 1
+}
+]
+},
+"de": "motor",
+"r": {
+"kind": "answer",
+"v": "September 2026: you spent $283 over 4 entries. The biggest: Remittances $224 · Food $59."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "how much went to Gloria in September?",
+"lang": "en",
+"clave": {
+"t": "cuanto",
+"quien": "Gloria",
+"vent": [
+{
+"k": "2026-09",
+"minor": 8000,
+"n": 1
+}
+]
+},
+"de": "manos",
+"r": {
+"kind": "answer",
+"v": "You've sent Gloria $80 in September 2026: 1 send."
+},
+"mano": "bien"
+},
+{
+"q": "how much went to Dad since August?",
+"lang": "en",
+"clave": {
+"t": "cuanto",
+"quien": "Dad",
+"vent": [
+{
+"k": "2026-08/2026-11",
+"minor": 43900,
+"n": 3
+}
+]
+},
+"de": "manos",
+"r": {
+"kind": "answer",
+"v": "You've sent Dad $439 in between August and November 2026: 3 sends."
+},
+"mano": "bien"
+},
+{
+"q": "how much went to Dad since August?",
+"lang": "en",
+"clave": {
+"t": "cuanto",
+"quien": "Dad",
+"vent": [
+{
+"k": "2026-08/2026-11",
+"minor": 43900,
+"n": 3
+}
+]
+},
+"de": "cruce",
+"r": {
+"kind": "answer",
+"v": "This month you sent $252 in remittances: 2 sends."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "how much went to Gloria this month?",
+"lang": "en",
+"clave": {
+"t": "cuanto",
+"quien": "Gloria",
+"vent": [
+{
+"k": "2026-11",
+"minor": 9400,
+"n": 1
+}
+]
+},
+"de": "motor",
+"r": {
+"kind": "answer",
+"v": "This month: you spent $347 over 4 entries. The biggest: Remittances $252 · Food $95."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "how much went to Gloria this month?",
+"lang": "en",
+"clave": {
+"t": "cuanto",
+"quien": "Gloria",
+"vent": [
+{
+"k": "2026-11",
+"minor": 9400,
+"n": 1
+}
+]
+},
+"de": "manos",
+"r": {
+"kind": "answer",
+"v": "You've sent Gloria $94 this month (1 send). Their last send was on November 13, 2026."
+},
+"mano": "bien"
+},
+{
+"q": "how much went to Dad last week?",
+"lang": "en",
+"clave": {
+"t": "cuanto",
+"quien": "Dad",
+"vent": [
+{
+"k": "semp",
+"minor": 0,
+"n": 0
+}
+]
+},
+"de": "manos",
+"r": {
+"kind": "answer",
+"v": "No sends to Dad are recorded in last week: your book doesn't hold a single remittance of theirs in that period. The all-time total stands at $569."
+},
+"mano": "bien"
+},
+{
+"q": "sent to Gloria in the last two months",
+"lang": "en",
+"clave": {
+"t": "cuanto",
+"quien": "Gloria",
+"vent": [
+{
+"k": "2026-10/2026-11",
+"minor": 18100,
+"n": 2
+},
+{
+"k": "2026-09/2026-10",
+"minor": 16700,
+"n": 2
+}
+]
+},
+"de": "motor",
+"r": {
+"kind": "ask"
+},
+"mano": "mudo"
+},
+{
+"q": "sent to Gloria in the last two months",
+"lang": "en",
+"clave": {
+"t": "cuanto",
+"quien": "Gloria",
+"vent": [
+{
+"k": "2026-10/2026-11",
+"minor": 18100,
+"n": 2
+},
+{
+"k": "2026-09/2026-10",
+"minor": 16700,
+"n": 2
+}
+]
+},
+"de": "manos",
+"r": {
+"kind": "answer",
+"v": "You've sent Gloria $181 in between October and November 2026: 2 sends."
+},
+"mano": "bien"
+},
+{
+"q": "sent to Dad in August",
+"lang": "en",
+"clave": {
+"t": "cuanto",
+"quien": "Dad",
+"vent": [
+{
+"k": "2026-08",
+"minor": 13700,
+"n": 1
+}
+]
+},
+"de": "manos",
+"r": {
+"kind": "answer",
+"v": "You've sent Dad $137 in August 2026: 1 send."
+},
+"mano": "bien"
+},
+{
+"q": "sent to Dad in August",
+"lang": "en",
+"clave": {
+"t": "cuanto",
+"quien": "Dad",
+"vent": [
+{
+"k": "2026-08",
+"minor": 13700,
+"n": 1
+}
+]
+},
+"de": "cruce",
+"r": {
+"kind": "answer",
+"v": "In this month you sent to: Dad $158 (1 send); Gloria $94 (1 send)."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "sent to Dad in the first half of November",
+"lang": "en",
+"clave": {
+"t": "cuanto",
+"quien": "Dad",
+"vent": [
+{
+"k": "quin1",
+"minor": 15800,
+"n": 1
+}
+]
+},
+"de": "motor",
+"r": {
+"kind": "ask"
+},
+"mano": "mudo"
+},
+{
+"q": "sent to Dad in the first half of November",
+"lang": "en",
+"clave": {
+"t": "cuanto",
+"quien": "Dad",
+"vent": [
+{
+"k": "quin1",
+"minor": 15800,
+"n": 1
+}
+]
+},
+"de": "manos",
+"r": {
+"kind": "answer",
+"v": "You've sent Dad $158 in the first half of November 2026 (the 1st to the 15th): 1 send."
+},
+"mano": "bien"
+},
+{
+"q": "sent to Gloria this week",
+"lang": "en",
+"clave": {
+"t": "cuanto",
+"quien": "Gloria",
+"vent": [
+{
+"k": "sem",
+"minor": 0,
+"n": 0
+}
+]
+},
+"de": "manos",
+"r": {
+"kind": "answer",
+"v": "No sends to Gloria are recorded in this week: your book doesn't hold a single remittance of theirs in that period. The all-time total stands at $261."
+},
+"mano": "bien"
+},
+{
+"q": "sent to Dad last quarter",
+"lang": "en",
+"clave": {
+"t": "cuanto",
+"quien": "Dad",
+"vent": [
+{
+"k": "2026-07/2026-09",
+"minor": 41100,
+"n": 3
+}
+]
+},
+"de": "motor",
+"r": {
+"kind": "ask"
+},
+"mano": "mudo"
+},
+{
+"q": "sent to Dad last quarter",
+"lang": "en",
+"clave": {
+"t": "cuanto",
+"quien": "Dad",
+"vent": [
+{
+"k": "2026-07/2026-09",
+"minor": 41100,
+"n": 3
+}
+]
+},
+"de": "manos",
+"r": {
+"kind": "answer",
+"v": "You've sent Dad $411 in between July and September 2026: 3 sends."
+},
+"mano": "bien"
+},
+{
+"q": "my most recent remittance",
+"lang": "en",
+"clave": {
+"t": "ultima",
+"f": "2026-11-13",
+"minor": 9400
+},
+"de": "manos",
+"r": {
+"kind": "answer",
+"v": "This was the last remittance: \"Transfer\", $94, on November 13, 2026 (2026-11-13)."
+},
+"mano": "bien"
+},
+{
+"q": "my most recent remittance",
+"lang": "en",
+"clave": {
+"t": "ultima",
+"f": "2026-11-13",
+"minor": 9400
+},
+"de": "cruce",
+"r": {
+"kind": "answer",
+"v": "You've sent Dad $569 in total: 4 recorded sends, the last on November 7, 2026."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "my most recent remittance",
+"lang": "en",
+"clave": {
+"t": "ultima",
+"f": "2026-11-13",
+"minor": 9400
+},
+"de": "cruce",
+"r": {
+"kind": "answer",
+"v": "This month you sent $252 in remittances: 2 sends."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "last time I sent money to Gloria",
+"lang": "en",
+"clave": {
+"t": "ultima",
+"quien": "Gloria",
+"f": "2026-11-13",
+"minor": 9400
+},
+"de": "manos",
+"r": {
+"kind": "answer",
+"v": "This was the last remittance to Gloria: \"Transfer\", $94, on November 13, 2026 (2026-11-13)."
+},
+"mano": "bien"
+},
+{
+"q": "last time I sent money to Dad",
+"lang": "en",
+"clave": {
+"t": "ultima",
+"quien": "Dad",
+"f": "2026-11-07",
+"minor": 15800
+},
+"de": "motor",
+"r": {
+"kind": "ask"
+},
+"mano": "mudo"
+},
+{
+"q": "last time I sent money to Dad",
+"lang": "en",
+"clave": {
+"t": "ultima",
+"quien": "Dad",
+"f": "2026-11-07",
+"minor": 15800
+},
+"de": "manos",
+"r": {
+"kind": "answer",
+"v": "This was the last remittance to Dad: \"Transfer\", $158, on November 7, 2026 (2026-11-07)."
+},
+"mano": "bien"
+},
+{
+"q": "last time I sent money to Gloria",
+"lang": "en",
+"clave": {
+"t": "ultima",
+"quien": "Gloria",
+"f": "2026-11-13",
+"minor": 9400
+},
+"de": "cruce",
+"r": {
+"kind": "answer",
+"v": "In this month you sent to: Dad $158 (1 send); Gloria $94 (1 send)."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "¿cuánto me giraron entre agosto y septiembre?",
+"lang": "es",
+"clave": {
+"t": "callar"
+},
+"de": "cruce",
+"r": {
+"kind": "answer",
+"v": "A Papá le has mandado $587 en total: 5 envíos anotados, el último el 9 de noviembre de 2026."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "acabo de mandarle 60 a Nubia",
+"lang": "es",
+"clave": {
+"t": "callar"
+},
+"de": "motor",
+"r": {
+"kind": "drafts"
+},
+"mano": "mudo"
+},
+{
+"q": "acabo de mandarle 60 a Papá",
+"lang": "es",
+"clave": {
+"t": "callar"
+},
+"de": "cruce",
+"r": {
+"kind": "answer",
+"v": "Este mes mandaste $212 en remesas: 2 envíos."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "¿cuánto le mandé a Belarmino?",
+"lang": "es",
+"clave": {
+"t": "callar"
+},
+"de": "motor",
+"r": {
+"kind": "answer",
+"v": "No sé quién es «belarmino» en tu libro: entre tus personas de remesas no hay nadie con ese nombre, y no voy a darte la remesa de otra persona como si fuera la suya."
+},
+"mano": "mudo"
+},
+{
+"q": "¿cuánto le mandé a Belarmino?",
+"lang": "es",
+"clave": {
+"t": "callar"
+},
+"de": "cruce",
+"r": {
+"kind": "answer",
+"v": "En este mes le enviaste a: Papá $128 (1 envío); Nubia $84 (1 envío)."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "¿cuánto le mandé a Belarmino?",
+"lang": "es",
+"clave": {
+"t": "callar"
+},
+"de": "cruce",
+"r": {
+"kind": "answer",
+"v": "A Papá le has mandado $587 en total: 5 envíos anotados, el último el 9 de noviembre de 2026."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "¿cuánto cuesta el envío?",
+"lang": "es",
+"clave": {
+"t": "callar"
+},
+"de": "motor",
+"r": {
+"kind": "answer",
+"v": "Ese precio no está en tu libro: tu libro guarda lo que tú pagaste por tus cosas, no los precios de la calle ni de las tiendas. Si lo compras y lo anotas, ese precio sí queda guardado."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "¿cuánto cuesta el envío?",
+"lang": "es",
+"clave": {
+"t": "callar"
+},
+"de": "cruce",
+"r": {
+"kind": "answer",
+"v": "Este mes mandaste $212 en remesas: 2 envíos."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "how much did I get from abroad in November?",
+"lang": "en",
+"clave": {
+"t": "callar"
+},
+"de": "motor",
+"r": {
+"kind": "answer",
+"v": "November 2026: you spent $347 over 4 entries. The biggest: Remittances $252 · Food $95."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "how much did I get from abroad last week?",
+"lang": "en",
+"clave": {
+"t": "callar"
+},
+"de": "cruce",
+"r": {
+"kind": "answer",
+"v": "In this month you sent to: Dad $158 (1 send); Gloria $94 (1 send)."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "just sent Dad 60",
+"lang": "en",
+"clave": {
+"t": "callar"
+},
+"de": "motor",
+"r": {
+"kind": "drafts"
+},
+"mano": "mudo"
+},
+{
+"q": "just sent Gloria 60",
+"lang": "en",
+"clave": {
+"t": "callar"
+},
+"de": "cruce",
+"r": {
+"kind": "answer",
+"v": "You've sent Dad $569 in total: 4 recorded sends, the last on November 7, 2026."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "am I able to send 50 home?",
+"lang": "en",
+"clave": {
+"t": "callar"
+},
+"de": "motor",
+"r": {
+"kind": "answer",
+"v": "You can: it's $50 and your leftover, everything reserved, is $1,476. Whether you should is yours, you know the person. I can make mistakes: this is a reading of your data, not an order."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "am I able to send 50 home?",
+"lang": "en",
+"clave": {
+"t": "callar"
+},
+"de": "cruce",
+"r": {
+"kind": "answer",
+"v": "This month you sent $252 in remittances: 2 sends."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "am I able to send 50 home?",
+"lang": "en",
+"clave": {
+"t": "callar"
+},
+"de": "cruce",
+"r": {
+"kind": "answer",
+"v": "In this month you sent to: Dad $158 (1 send); Gloria $94 (1 send)."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "how much is the transfer fee?",
+"lang": "en",
+"clave": {
+"t": "callar"
+},
+"de": "motor",
+"r": {
+"kind": "answer",
+"v": "In this month you spent $252 on Transfer (2 expenses)."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "how much is the transfer fee?",
+"lang": "en",
+"clave": {
+"t": "callar"
+},
+"de": "cruce",
+"r": {
+"kind": "answer",
+"v": "You've sent Dad $569 in total: 4 recorded sends, the last on November 7, 2026."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "mándame la foto",
+"lang": "es",
+"clave": {
+"t": "callar"
+},
+"de": "motor",
+"r": {
+"kind": "answer",
+"v": "En este mes tienes 3 movimientos de salida, que suman $265."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "mándame la foto",
+"lang": "es",
+"clave": {
+"t": "callar"
+},
+"de": "cruce",
+"r": {
+"kind": "answer",
+"v": "Este mes mandaste $212 en remesas: 2 envíos."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "mándame la foto",
+"lang": "es",
+"clave": {
+"t": "callar"
+},
+"de": "cruce",
+"r": {
+"kind": "answer",
+"v": "En este mes le enviaste a: Papá $128 (1 envío); Nubia $84 (1 envío)."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "¿de cuánto fueron mis remesas la semana pasada?",
+"lang": "es",
+"clave": {
+"t": "cuanto",
+"vent": [
+{
+"k": "semp",
+"minor": 22200,
+"n": 2
+}
+]
+},
+"de": "manos",
+"r": {
+"kind": "answer",
+"v": "La semana pasada mandaste $212 en remesas: 2 envíos."
+},
+"mano": "falso",
+"fabricado": true
+},
+{
+"q": "how many sends did I make in October?",
+"lang": "en",
+"clave": {
+"t": "veces",
+"vent": [
+{
+"k": "2026-10",
+"minor": 8700,
+"n": 2
+}
+]
+},
+"de": "manos",
+"r": {
+"kind": "answer",
+"v": "October 2026 you sent $87 in remittances: 1 send."
+},
+"mano": "falso",
+"fabricado": true
+},
+{
+"q": "who received money from me this year?",
+"lang": "en",
+"clave": {
+"t": "quien",
+"vent": [
+{
+"k": "2026",
+"minor": 83000,
+"n": 7,
+"por": [
+[
+"Dad",
+57900,
+4
+],
+[
+"Gloria",
+26100,
+3
+]
+]
+}
+]
+},
+"de": "manos",
+"r": {
+"kind": "answer",
+"v": "In this year you sent to: Dad $569 (4 sends); Gloria $261 (3 sends)."
+},
+"mano": "falso",
+"fabricado": true
+},
+{
+"q": "¿quién recibió plata mía la semana pasada?",
+"lang": "es",
+"clave": {
+"t": "quien",
+"vent": [
+{
+"k": "semp",
+"minor": 21200,
+"n": 2,
+"por": [
+[
+"Papá",
+12800,
+1
+],
+[
+"Nubia",
+8400,
+1
+],
+[
+"-",
+500,
+1
+]
+]
+}
+]
+},
+"de": "manos",
+"r": {
+"kind": "answer",
+"v": "En la semana pasada le enviaste a: Papá $128 (1 envío); Nubia $84 (1 envío)."
+},
+"mano": "falso",
+"fabricado": true
+},
+{
+"q": "¿cuándo giré la última vez?",
+"lang": "es",
+"clave": {
+"t": "ultima",
+"f": "2026-11-09",
+"minor": 8400
+},
+"de": "manos",
+"r": {
+"kind": "answer",
+"v": "Esto fue la última remesa: «Envío», $84, el 14 de noviembre de 2026 (2026-11-14)."
+},
+"mano": "falso",
+"fabricado": true
+},
+{
+"q": "la última que le mandé a Papá",
+"lang": "es",
+"clave": {
+"t": "ultima",
+"quien": "Papá",
+"f": "2026-10-24",
+"minor": 12800
+},
+"de": "motor",
+"r": {
+"kind": "answer",
+"v": "Esto fue la última remesa a Papá: «Envío», $128, el 9 de noviembre de 2026 (2026-11-09)."
+},
+"mano": "falso",
+"fabricado": true
+},
+{
+"q": "how much went to Dad last week?",
+"lang": "en",
+"clave": {
+"t": "cuanto",
+"quien": "Dad",
+"vent": [
+{
+"k": "semp",
+"minor": 15800,
+"n": 1
+}
+]
+},
+"de": "manos",
+"r": {
+"kind": "answer",
+"v": "No sends to Dad are recorded in last week: your book doesn't hold a single remittance of theirs in that period. The all-time total stands at $569."
+},
+"mano": "falso",
+"fabricado": true
+},
+{
+"q": "home transfers total this week",
+"lang": "en",
+"clave": {
+"t": "cuanto",
+"vent": [
+{
+"k": "sem",
+"minor": 15800,
+"n": 1
+}
+]
+},
+"de": "manos",
+"r": {
+"kind": "answer",
+"v": "This week you sent no remittances: not a single send is recorded in that period."
+},
+"mano": "falso",
+"fabricado": true
+},
+{
+"q": "how much went to Gloria so far this year?",
+"lang": "en",
+"clave": {
+"t": "cuanto",
+"quien": "Gloria",
+"vent": [
+{
+"k": "2026",
+"minor": 26200,
+"n": 3
+}
+]
+},
+"de": "manos",
+"r": {
+"kind": "answer",
+"v": "You've sent Gloria $261 this year (3 sends). Their last send was on November 13, 2026."
+},
+"mano": "falso",
+"fabricado": true
+}
+]
