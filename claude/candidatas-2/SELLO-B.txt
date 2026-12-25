@@ -1,0 +1,8 @@
+# Sello B · 2026-12-25T16:07:02Z · los tres vetos, su material y el pronóstico antes de correr
+416fa878663bd7d73097faf763326dbd25ef840a5e5e92b5fc614c8fd881b954  PRONOSTICO.md
+42049c3f8eb4238436f770c287ce4932a67bcad3e55a95b948bea4b9dfa10616  pieza.ts
+85d4dbfcea926f691aaf13d8b6519a86c5221a1a7414ed81bb02bcf6d5277b5f  material.ts
+11e269a1f9c0875826a0788e8b1f1df1e645aaf1387d4376700a6f3d71eef1d8  corre.ts
+88d16bcfaee12fc7a5e78ef782a6cb8f0e1c85a82e7d21d5aec1efbbb0d77217  ../candidatas/manos.ts
+a9e4714a0a291a60a7d09f3392f4fe8dd4bff44b52c44f61004b7b50f0d28a80  ../candidatas/pieza.ts
+293098a3507f0637ec6c170c402fd80d756aba127bb8f9017151fdf867370f77  ../segundos/fila.ts
