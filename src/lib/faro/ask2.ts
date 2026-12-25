@@ -15661,7 +15661,7 @@ function derivaAnswer(c: Ctx, folded: string): BankResult | null {
       kind: "answer", family: "deriva",
       verdict: L(c.lang, "Nada que avisar: corrí la deriva sobre tu libro y ningún gasto viene subiendo de a poco, ningún salto pasa la cerca de lo típico, tu ingreso no viene bajando y no falta ninguna cuota esperada. Un mes raro solo no dispara un aviso en esta casa.", "Nothing to flag: I ran the drift check over your book and no spending is creeping up, no jump clears the fence of the typical, your income isn't drifting down and no expected payment is missing. A single odd month doesn't raise a flag in this house."),
       pieces: [],
-      note: L(c.lang, "La vara, dicha: la deriva se nombra cuando la suma paciente de los excesos (CUSUM, k = ½σ) pasa 4σ con el nivel reciente 15% sobre la base; el salto, cuando un mes pasa la cerca de Tukey y el anterior no pasaba. Cuando hay avisos, enseño hasta tres, ordenados por monto y evidencia.", "The bar, stated: drift is named when the patient sum of excesses (CUSUM, k = ½σ) passes 4σ with the recent level 15% above base; a jump, when one month clears the Tukey fence and the previous one didn't. When there are flags, I show at most three, ranked by amount and evidence."),
+      note: null,
       source: src, lines: 0,
     };
   }
@@ -15669,7 +15669,7 @@ function derivaAnswer(c: Ctx, folded: string): BankResult | null {
     kind: "answer", family: "deriva",
     verdict: L(c.lang, `Hay ${alerts.length === 1 ? "una cosa" : `${alerts.length} cosas`} que avisar de tu libro, en orden de peso: ${alerts.map((a) => a.detail.replace(/\n/g, " ")).join(" ")}`, `There ${alerts.length === 1 ? "is one thing" : `are ${alerts.length} things`} to flag in your book, in order of weight: ${alerts.map((a) => a.detail.replace(/\n/g, " ")).join(" ")}`),
     pieces: alerts.map((a) => ({ label: a.concept, minor: a.amountMinor })),
-    note: L(c.lang, "Son candidatas medidas de tu libro, no predicciones. La vara, dicha: la deriva se nombra cuando la suma paciente de los excesos (CUSUM, k = ½σ) pasa 4σ con el nivel reciente 15% sobre la base; el salto, cuando un mes pasa la cerca de Tukey y el anterior no pasaba; la ausencia, cuando una serie regular lleva más de paso y medio sin volver; el duplicado, cuando una serie cobra el mismo monto dos veces en el mes a 10 días o menos contra su ritmo de 20 días o más; el primero, cuando un compromiso cobra por primera vez en el libro; el descubierto, cuando lo que vence en 14 días supera lo que hoy queda del mes. El presupuesto: hasta tres avisos, por monto × evidencia.", "These are measured candidates from your book, not predictions. The bar, stated: drift is named when the patient sum of excesses (CUSUM, k = ½σ) passes 4σ with the recent level 15% above base; a jump, when one month clears the Tukey fence and the previous one didn't; an absence, when a regular series is more than a step and a half overdue; a duplicate, when a series charges the same amount twice in the month within 10 days against its rhythm of 20 days or more; a first, when a commitment charges for the first time in the book; an uncovered due, when what comes due in 14 days exceeds what's left of the month today. The budget: at most three flags, by amount × evidence."),
+    note: L(c.lang, "Son candidatas medidas de tu libro, no predicciones.", "These are measured candidates from your book, not predictions."),
     source: src, lines: 0,
   };
 }

@@ -50,6 +50,17 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1057",
+    date: "2026-12-24",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "Lo nuevo de tu libro, en llano", en: "What is new in your book, in plain words" },
+    points: {
+      es: ["La respuesta de «qué hay de nuevo» ya no trae el párrafo técnico de cómo se mide la deriva: dice lo que encontró en tu libro, en llano, con sus cifras y sus fechas."],
+      en: ["The \"what is new\" answer no longer carries the technical paragraph about how drift is measured: it says what it found in your book, in plain words, with its figures and its dates."],
+    },
+  },
+  {
     version: "1.3.1056",
     date: "2026-12-24",
     level: "menor",

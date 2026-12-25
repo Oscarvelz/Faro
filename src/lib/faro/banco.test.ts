@@ -2318,13 +2318,13 @@ describe("banco · ola 33: la deriva que avisa (CUSUM, la cerca de Tukey, la aus
     assert.ok(r.verdict.includes("55 días"), r.verdict);
   });
 
-  it("sin nada que pase la vara, la respuesta lo dice y declara el instrumento", () => {
+  it("sin nada que pase la vara, la respuesta lo dice y NO declara el instrumento (orden de Oscar, 2026-12-24: la vara vive en la declaración de la pieza, no en la superficie del usuario)", () => {
     const r = ask(fixture(), "¿Hay algo raro en mi libro?");
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
     assert.equal(r.family, "deriva");
     assert.ok(r.verdict.includes("Nada que avisar"), r.verdict);
-    assert.ok((r.note ?? "").includes("CUSUM"), r.note ?? "");
+    assert.equal(r.note, null);
   });
 });
 
@@ -5361,15 +5361,14 @@ describe("banco · ola 70: la vigilancia, segunda vuelta (el duplicado, el prime
     assert.ok(des && des.amountMinor === 443998 && des.detail.includes("faltan $4,439.98"), des?.detail);
   });
 
-  it("la respuesta de la deriva los dice y su nota trae las varas nuevas", () => {
+  it("la respuesta de la deriva los dice y su nota es solo la frase llana (orden de Oscar, 2026-12-24: las varas viven en la declaración de la pieza, no en la superficie del usuario)", () => {
     const r = ask(libroVig70(), "¿Algo cambió en mi libro?");
     assert.equal(r.kind, "answer");
     if (r.kind !== "answer") return;
     assert.equal(r.family, "deriva");
     assert.ok(r.verdict.includes("dos veces este mes"), r.verdict);
     assert.ok(r.verdict.includes("Primer cobro de «Gimnasio»"), r.verdict);
-    assert.ok((r.note ?? "").includes("el duplicado, cuando"), r.note ?? "");
-    assert.ok((r.note ?? "").includes("el descubierto, cuando"), r.note ?? "");
+    assert.equal(r.note, "Son candidatas medidas de tu libro, no predicciones.");
   });
 
   it("el guardián: la serie semanal no es duplicado, y el libro base no dispara ninguno de los tres", () => {
