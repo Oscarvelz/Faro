@@ -14,6 +14,7 @@ Ocho libros de 1,000 preguntas. Total contado: 8,000. El arnés reproduce el tur
 - Aunque `source` avance, esta corrida no cambia de versión.
 - Commit del sello: `2523e4c3bb66be6b7881f3508c0893761f060668`.
 - Commit de las respuestas crudas: `fb7028ec382758c02442314202b72d743f9720e4`.
+- Commit del juicio y de este LEEME: `e4eb69444778ffd562e8025d2ceef40a08d27014`. El hash de cierre, si este renglón se vuelve a empujar, es el de ese empuje.
 
 ## Contaminación declarada
 
