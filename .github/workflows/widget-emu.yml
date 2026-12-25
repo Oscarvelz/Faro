@@ -1,0 +1,52 @@
+# Faro widget emu shots: the Asesor torre hosted for real in an emulator
+# (AppWidgetHost) and photographed — day, night and its short form.
+# Runs on the widget-dev branch or by hand; releases nothing.
+name: Faro widget emu shots
+on:
+  push:
+    branches: [widget-dev]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  emu:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.9' }
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Build debug + test APKs
+        working-directory: android
+        run: gradle assembleDebug assembleDebugAndroidTest --no-daemon --stacktrace
+      - name: Emulator shots
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          working-directory: android
+          script: |
+            adb install -r app/build/outputs/apk/debug/app-debug.apk
+            adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+            adb shell am instrument -w -e class com.oscarvelz.faro.AsesorEmuTest com.oscarvelz.faro.test/androidx.test.runner.AndroidJUnitRunner | tee emu-out.txt
+            mkdir -p emu-shots
+            adb pull /sdcard/Android/data/com.oscarvelz.faro/files/shots emu-shots || true
+            find emu-shots -type f || true
+      - name: Upload emu shots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: faro-widget-emu-${{ github.run_number }}
+          path: |
+            android/emu-shots/
+            android/emu-out.txt
+          retention-days: 7

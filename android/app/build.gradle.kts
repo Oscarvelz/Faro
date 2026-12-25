@@ -17,6 +17,7 @@ android {
         targetSdk = 34
         versionCode = code
         versionName = "1.$code"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     if (!ksFile.isNullOrBlank() && !ksPass.isNullOrBlank()) {
         signingConfigs {
@@ -55,4 +56,8 @@ dependencies {
     testImplementation("androidx.glance:glance-appwidget-testing:1.1.1")
     testImplementation("androidx.glance:glance-testing:1.1.1")
     testImplementation("androidx.compose.ui:ui-test-junit4:1.7.2")
+    // El paso del emulador (AsesorEmuTest): aloja el widget de verdad y lo fotografía.
+    androidTestImplementation("androidx.test.ext:junit:1.2.1")
+    androidTestImplementation("androidx.test:runner:1.6.2")
+    androidTestImplementation("androidx.test:core:1.6.1")
 }
