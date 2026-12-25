@@ -1,0 +1,10 @@
+# Sello B2 · 2026-12-25T08:45:12Z · versión 2 y su pronóstico, antes de escribir el tercer examen
+5020d2406c79afc587b175f7646c960ba18812cf75531c1d980478272f3c3c41  manos2.ts
+8f41feb8c79092f1aea6fb2349ca28798e43b3242c9a63624c268753032e4ff6  PRONOSTICO-2.md
+eac1c6450219f8d8b8a998136ed2d84d3fd6bdc41e6ad9b1aa6507ad9c197369  medir2.ts
+2e0cf2c3f335b788f2105edba5c7a618ce5cfa9a335c18c19f19d0ea0e602520  corrida/examen-cuentas.json
+718b79952c1b62046aa943a8bfd9ba194bfa37bae1b97f1a2747d8b03fab16c8  corrida/examen-juicio.jsonl
+5a84030b8a28a045f0ace96e77f8f04bbed34acf91f4903460180f30499becf0  corrida/examen.jsonl.gz
+f1f98f644682f04fc701cca8c6e07fc104a17853db71a2640f1e9bfa03a49073  corrida/segunda-cuentas.json
+7297979d9f411e05e43fdfd23e7b0a93c25b93f59b1b77a08da3f23b547d9f28  corrida/segunda-juicio.jsonl
+1d58e0d8f3ec74104a2322370c2e25755bf97d9c95b708ce355009fc1cdd6c9c  corrida/segunda.jsonl.gz
