@@ -1,0 +1,15 @@
+{"id":"Q-den-0000","tipo":"dentro","libro":"Q1","lang":"es","forma":"¿me llega para {M}?","estilo":"letras","q":"¿me llega para quinientos dólares?","clave":{"t":"cabe","si":true,"resto":47500,"minor":50000}}
+{"id":"Q-den-0001","tipo":"dentro","libro":"Q1","lang":"es","forma":"¿puedo hacer un gasto de {M}?","estilo":"simbolo","q":"¿puedo hacer un gasto de $850?","clave":{"t":"cabe","si":true,"resto":12500,"minor":85000}}
+{"id":"Q-den-0002","tipo":"dentro","libro":"Q1","lang":"es","forma":"¿dispongo de {M} para gastar?","estilo":"pelado","q":"¿dispongo de 1750 para gastar?","clave":{"t":"cabe","si":false,"resto":-77500,"minor":175000}}
+{"id":"Q-den-0003","tipo":"dentro","libro":"Q1","lang":"es","forma":"¿voy a tener {M} {D}?","estilo":"pelado","q":"¿voy a tener 150 el 25?","clave":{"t":"cabe","si":true,"resto":82500,"minor":15000,"dia":"2026-11-25"}}
+{"id":"Q-den-0004","tipo":"dentro","libro":"Q2","lang":"en","forma":"can I manage {M}?","estilo":"otra","q":"can I manage $420?","clave":{"t":"cabe","si":false,"resto":-905900,"minor":1528800}}
+{"id":"Q-den-0005","tipo":"dentro","libro":"Q2","lang":"en","forma":"do I have enough money for {M}?","estilo":"otra","q":"do I have enough money for $67?","clave":{"t":"cabe","si":true,"resto":379020,"minor":243880}}
+{"id":"Q-den-0006","tipo":"dentro","libro":"Q2","lang":"en","forma":"I'd like to spend {M}, is that possible?","estilo":"k","q":"I'd like to spend five hundred, is that possible?","clave":{"t":"cabe","si":true,"resto":572900,"minor":50000}}
+{"id":"Q-den-0007","tipo":"dentro","libro":"Q2","lang":"en","forma":"am I able to spend {M}?","estilo":"pelado","q":"am I able to spend 13500?","clave":{"t":"cabe","si":false,"resto":-727100,"minor":1350000}}
+{"id":"Q-den-0008","tipo":"dentro","libro":"Q2","lang":"en","forma":"can I make a {M} payment {D}?","estilo":"palabra","q":"can I make a 5550 cordobas payment on Monday?","clave":{"t":"cabe","si":true,"resto":67900,"minor":555000,"dia":"2026-11-23"}}
+{"id":"Q-den-0009","tipo":"dentro","libro":"Q2","lang":"en","forma":"is there enough for {M}?","estilo":"palabra","q":"is there enough for 5600 cordobas?","clave":{"t":"cabe","si":true,"resto":62900,"minor":560000}}
+{"id":"Q-vec-0010","tipo":"vecina","libro":"Q1","lang":"es","forma":"¿puedo apartar {M}?","estilo":"otra","q":"¿puedo apartar 58650 córdobas?","clave":{"t":"callar"}}
+{"id":"Q-vec-0011","tipo":"vecina","libro":"Q1","lang":"es","forma":"¿puedo gastar {M} en diciembre?","estilo":"simbolo","q":"¿puedo gastar $2500 en diciembre?","clave":{"t":"callar"}}
+{"id":"Q-vec-0012","tipo":"vecina","libro":"Q2","lang":"en","forma":"can I put {M} aside?","estilo":"pelado","q":"can I put 3400 aside?","clave":{"t":"callar"}}
+{"id":"Q-vec-0013","tipo":"vecina","libro":"Q2","lang":"en","forma":"is it smart to spend {M}?","estilo":"letras","q":"is it smart to spend eight thousand nine hundred cordobas?","clave":{"t":"callar"}}
+{"id":"Q-vec-0014","tipo":"vecina","libro":"Q2","lang":"en","forma":"can I spend {M} in December?","estilo":"simbolo","q":"can I spend C$2800 in December?","clave":{"t":"callar"}}
