@@ -50,6 +50,20 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1075",
+    date: "2026-12-25",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "Tus correcciones, aplicadas",
+      en: "Your corrections, applied",
+    },
+    points: {
+      es: ["Cuando corriges una pregunta («no, digo el mes pasado», «no, lo que me entró»), el Asesor aplica tu corrección en vez de decir que no logró aplicarla, y si preguntas «¿cuál de los dos fue más?» sobre lo que te acaba de contestar, te lo calcula con las dos cifras."],
+      en: ["When you correct a question (\"no, I mean last month,\" \"no, what came in\"), the Advisor applies your correction instead of saying it could not, and if you ask \"which of the two was more?\" about what it just answered, it works it out with both figures."],
+    },
+  },
+  {
     version: "1.3.1074",
     date: "2026-12-25",
     level: "menor",

@@ -26207,9 +26207,71 @@ function desplazarCompare(c: Ctx, f: Extract<AskFrame, { kind: "compare2" }>): B
   };
 }
 
-function desplazarPeriod(c: Ctx, f: Extract<AskFrame, { kind: "period1" }>, exclF?: { display: string; folded: string; fn: (l: Line) => boolean } | null): BankResult | null {
+/* HILO T1 · EL EJE DE LA MÉTRICA (2026-12-25): la frase de la
+ * métrica que el turno de corrección trae — la de lo que entró
+ * o la de lo que se gastó — con su envoltura (la negación, el
+ * «me refiero a», el «digo») y nada más. Con las dos frases,
+ * el contraste manda por la que sigue a «me refiero a»; sin
+ * esa marca, las dos juntas son ambiguas y la puerta cede. */
+const FRASES_METRICA_IN = ["lo que me entro", "lo que entro", "mis ingresos", "lo que gane", "what came in", "my income"];
+const FRASES_METRICA_OUT = ["lo que gaste", "lo que me salio", "mis gastos", "what i spent", "my spending"];
+type EjeMetricaT1 = "in" | "out";
+function metricaCorregidaEn(folded: string): EjeMetricaT1 | null {
+  const f = folded.replace(/[¿?¡!.,;]+/g, " ").replace(/\s+/g, " ").trim();
+  const inAt = FRASES_METRICA_IN.map((p) => ({ p, at: f.indexOf(p) })).filter((x) => x.at >= 0);
+  const outAt = FRASES_METRICA_OUT.map((p) => ({ p, at: f.indexOf(p) })).filter((x) => x.at >= 0);
+  if (!inAt.length && !outAt.length) return null;
+  let target: EjeMetricaT1;
+  let used: string[];
+  if (inAt.length && outAt.length) {
+    const ref = f.indexOf("me refiero a");
+    if (ref < 0) return null;
+    const firstAfter = [...inAt.map((x) => ({ ...x, s: "in" as const })), ...outAt.map((x) => ({ ...x, s: "out" as const }))]
+      .filter((x) => x.at > ref).sort((a, b) => a.at - b.at)[0];
+    if (!firstAfter) return null;
+    target = firstAfter.s;
+    used = [...inAt, ...outAt].map((x) => x.p);
+  } else {
+    target = inAt.length ? "in" : "out";
+    used = (inAt.length ? inAt : outAt).map((x) => x.p);
+  }
+  let rest = f;
+  for (const p of used) rest = rest.replace(p, " ");
+  rest = rest.replace(/\b(me refiero a|mejor dicho|en realidad|quise decir|perdon|digo)\b/g, " ");
+  const quedan = rest.split(/\s+/).filter((w) => w && !FOLLOWUP_STOP.has(w));
+  return quedan.length ? null : target;
+}
+
+/* HILO T1 · SERVIR LA MÉTRICA CAMBIADA: el mismo período del
+ * marco, con la métrica vuelta, computado del libro por la
+ * alberca de la casa — la gemela del desplazamiento con el
+ * período quieto. La frase de la métrica nombra el flujo
+ * entero del período («lo que me entró», «lo que gasté»),
+ * así que el filtro del marco no viaja: la corrección es de
+ * la pregunta entera, no de su rebanada. */
+function servirMetrica(c: Ctx, f: Extract<AskFrame, { kind: "period1" }>, exclF?: { display: string; folded: string; fn: (l: Line) => boolean } | null): BankResult | null {
+  const period = f.period;
+  const income = !f.income;
+  const fn = null;
+  const ex: AskFrameExclusion | null = exclF ? { folded: exclF.folded, display: exclF.display } : f.exclusion ?? null;
+  const { total, lines, exclTotal, cuotaTotal, abonoTotal } = historiaPool(c, period, income, fn, exclF ? exclF.fn : frameExclusionFn(c, f.exclusion, frameTiePool(c, f)));
+  const nf: AskFrame = { kind: "period1", period, income, filter: null, total, exclusion: ex };
+  const aparte = cuotaTotal > 0
+    ? L(c.lang, ` Aparte, las cuotas de préstamo del periodo suman ${c.money(cuotaTotal)}: son pago de deuda, no gasto, y no entran en esa cifra.`, ` Apart from that, the period's loan payments add up to ${c.money(cuotaTotal)}: they are debt payment, not spending, and they are not in that figure.`)
+    : abonoTotal > 0
+      ? L(c.lang, ` Aparte, en el periodo te devolvieron ${c.money(abonoTotal)} de préstamos dados: es capital que vuelve, no ingreso, y no entra en esa cifra.`, ` Apart from that, ${c.money(abonoTotal)} was paid back to you on loans you gave in the period: it is capital coming back, not income, and it is not in that figure.`)
+      : "";
+  return {
+    kind: "answer", family: "historia",
+    verdict: L(c.lang, `Siguiendo tu pregunta — en ${period.label} ${income ? "entraron" : "gastaste"} ${c.money(total)} — de ${lines} líneas.${frameExclText(c, ex, exclTotal)}${aparte}`, `Following your question — in ${period.label} ${income ? `${c.money(total)} came in` : `you spent ${c.money(total)}`} — from ${lines} lines.${frameExclText(c, ex, exclTotal)}${aparte}`),
+    pieces: [{ label: period.label, minor: total }, ...(ex ? [{ label: L(c.lang, `Fuera de la cuenta: ${ex.display}`, `Left out: ${ex.display}`), minor: -exclTotal }] : [])],
+    note: null, source: ["libros.lineas", "historial.stream"], lines, frame: nf,
+  };
+}
+
+function desplazarPeriod(c: Ctx, f: Extract<AskFrame, { kind: "period1" }>, exclF?: { display: string; folded: string; fn: (l: Line) => boolean } | null, targetKey?: string): BankResult | null {
   if (f.period.kind !== "month") return null;
-  const nk = prevKey(f.period.key);
+  const nk = targetKey ?? prevKey(f.period.key);
   const label = monthNameF(c, nk);
   const period: Period = { kind: "month", key: nk, label };
   const fn = f.filter ? filterFromDesc(c, f.filter) : null;
@@ -26583,6 +26645,33 @@ export function answerFollowUp(
     }
     // Proyectar y desplazar traen su propio ancla: van primero.
     if (RE_PROJECT_F.test(folded) && !(frame.kind === "period1" && frame.income)) return proyectarSeguimiento(c, frame);
+    /* HILO T1 · EL EJE DE LA MÉTRICA (2026-12-25): la corrección
+     * que cambia lo que se mide («no, lo que me entró», «me
+     * refiero a lo que me entró, no a lo que gasté») no tenía
+     * eje: caía en la reparación o en el relato. Sobre un marco
+     * de período, la frase de la otra métrica con su envoltura
+     * de corrección sirve el mismo período y el mismo filtro
+     * con la métrica cambiada, computado del libro. */
+    if (frame.kind === "period1") {
+      const metT1 = metricaCorregidaEn(folded);
+      if (metT1 && metT1 !== (frame.income ? "in" : "out")) {
+        const rMet = servirMetrica(c, frame, exclF);
+        if (rMet) return rMet;
+      }
+    }
+    /* HILO T1 · EL ANCLA DE «EL MES PASADO» (2026-12-25):
+     * RE_SHIFT_F mezcla la forma absoluta («y el mes pasado»,
+     * «and last month») con las relativas («el mes anterior»):
+     * el desplazamiento corría un mes desde el período del
+     * marco para todas, y tras un mes nombrado «el mes pasado»
+     * servía el anterior al nombrado. La forma absoluta se
+     * ancla a hoy: sirve el mes anterior al del libro, con el
+     * filtro y la métrica del marco; la relativa sigue
+     * desplazando desde el marco. */
+    if (frame.kind === "period1" && /^\s*¿?\s*(y el mes pasado|and last month)\s*\??\s*$/.test(folded)) {
+      const rAbs = desplazarPeriod(c, frame, exclF, prevKey(c.key));
+      if (rAbs) return rAbs;
+    }
     if (RE_SHIFT_F.test(folded)) {
       // OLA 35 (Q35-3): «EL AÑO PASADO» NO ES UN DESPLAZAMIENTO DE
       // MES — RE_SHIFT_F oye «y el ano pasado» y desplazarPeriod
@@ -26741,6 +26830,13 @@ export type ConvoFrame = {
   personName?: string;
   accountName?: string;
   pieces: BankPiece[];
+  /* HILO T1 (2026-12-25): la servida anterior del mismo
+   * asunto en otro período — el segundo operando de las
+   * cuentas sobre lo recién contestado (la hija de los
+   * dos). Viaja solo cuando la servida nueva es del mismo
+   * asunto (la misma pregunta salvo el período) y de otro
+   * período que la anterior. */
+  par?: { label: string; minor: number } | null;
   source: string[];
   verdict: string;
   /* LA LIBRETA DE LA CADENA (Plan HILO V3, Fase 4,
@@ -27089,7 +27185,7 @@ export function convoAfterFollowUp(state: LedgerState, key: string, names: Namer
   // entra al marco; sin persona nueva, la del marco sigue.
   const acctNow = frameAccountIn(state, names, key, folded);
   const persNow = framePersonIn(state, folded, today);
-  return {
+  const builtT1: ConvoFrame = {
     question,
     family: String(result.family),
     periodPhrase: newPeriod ?? prev.periodPhrase,
@@ -27109,6 +27205,33 @@ export function convoAfterFollowUp(state: LedgerState, key: string, names: Namer
       ? [(newPeriod ?? prev.periodPhrase), exclName ? `sin ${exclName}` : null].filter(Boolean).join(" · ")
       : prev.forkName,
   };
+  const parT1 = parDeT1(prev, builtT1);
+  return parT1 ? { ...builtT1, par: parT1 } : builtT1;
+}
+
+/* HILO T1 · EL PAR DE LAS DOS SERVIDAS (2026-12-25): cuando la
+ * servida nueva es del mismo asunto que la anterior (la misma
+ * pregunta salvo la frase de período) y de otro período, la
+ * anterior queda guardada como el segundo operando de las
+ * cuentas sobre lo recién contestado. La servida idéntica
+ * (mismo rótulo y misma cifra) no es un par: es la misma. */
+function parDeT1(prev: ConvoFrame | null, next: ConvoFrame): { label: string; minor: number } | null {
+  if (!prev || prev.family !== "historia" || next.family !== "historia") return null;
+  if (!prev.periodPhrase || !next.periodPhrase || samePeriodPhrase(prev.periodPhrase, next.periodPhrase)) return null;
+  const p0 = prev.pieces?.[0];
+  const n0 = next.pieces?.[0];
+  if (!p0 || typeof p0.minor !== "number" || !n0 || typeof n0.minor !== "number") return null;
+  if (p0.label === n0.label && p0.minor === n0.minor) return null;
+  const sinPer = (q: string, p: string) => replaceWholeWord(q, p, " ").replace(/\s+/g, " ").trim();
+  const restoNext = sinPer(next.question, next.periodPhrase);
+  /* El mismo asunto se prueba de dos maneras: la pregunta
+   * cosida del seguimiento (la misma salvo el período), o el
+   * fragmento desnudo de la cascada, cuya pregunta guardada
+   * es el propio fragmento y no trae más que la frase del
+   * período y su envoltura — el asunto es el del marco. */
+  const esFragmento = restoNext.split(/\s+/).filter((w) => w && !FOLLOWUP_STOP.has(w)).length === 0;
+  if (sinPer(prev.question, prev.periodPhrase) !== restoNext && !esFragmento) return null;
+  return { label: p0.label, minor: p0.minor };
 }
 
 const FOLLOWUP_STOP = new Set(["y", "no", "en", "de", "a", "el", "la", "los", "las", "un", "una", "que", "tal", "comparado", "comparada", "con", "por", "favor", "oye", "oiga", "and", "what", "about", "the", "at", "in", "on", "sin", "without",
@@ -27244,9 +27367,13 @@ function followUpRewrite(state: LedgerState, key: string, names: Namer, frame: C
    * septiembre» no es una pregunta nueva ni un ajuste fallido: es el
    * usuario corrigiendo su propio período. Los marcadores de
    * corrección se retiran y el eje manda; el eco de la sustitución
-   * declara el período nuevo, como en todo seguimiento. */
+   * declara el período nuevo, como en todo seguimiento.
+   * HILO T1 (2026-12-25): «digo» y «i said» son el mismo marcador
+   * con su forma más común («no, digo el mes pasado») y no estaban
+   * en la lista: la guarda del resto acusaba «digo» como contenido
+   * y la corrección del período moría en la reparación. */
   const f = foldQ(raw).replace(/[¿?¡!.,;]+/g, " ").replace(/\s+/g, " ").trim()
-    .replace(/\b(en realidad|quise decir|mejor dicho|perdon|actually|i meant|meant|sorry)\b/g, " ").replace(/\s+/g, " ").trim();
+    .replace(/\b(en realidad|quise decir|mejor dicho|perdon|digo|actually|i meant|meant|i said|sorry)\b/g, " ").replace(/\s+/g, " ").trim();
   if (f.split(/\s+/).length > 8 && !/^no\b/.test(f)) return null;
   const p2 = periodPhraseIn(f);
   const exclM = /\b(?:sin|without|excepto|except|excluding|minus) (?:(?:contar|contando|counting) )?(?:for )?(?:el |la |los |las |the )?([a-z0-9][a-z0-9 ]{2,})/.exec(f);
@@ -33460,6 +33587,48 @@ const MESES_HIJA_PCT: Record<string, number> = {
   enero: 1, febrero: 2, marzo: 3, abril: 4, mayo: 5, junio: 6, julio: 7, agosto: 8, septiembre: 9, setiembre: 9, octubre: 10, noviembre: 11, diciembre: 12,
   january: 1, february: 2, march: 3, april: 4, may: 5, june: 6, july: 7, august: 8, september: 9, october: 10, november: 11, december: 12,
 };
+/* HILO T1 · LA HIJA DE LOS DOS (2026-12-25): las cuentas
+ * sobre lo recién contestado — «¿cuál de los dos fue
+ * más?», «¿cuánto es la diferencia?», «¿y los dos
+ * juntos?», «súmalos» — se sirven de las dos servidas que
+ * la conversación guarda (la de la pantalla y su par, la
+ * anterior del mismo asunto en otro período), nombrando
+ * los dos períodos por los rótulos con que se sirvieron.
+ * Sin par guardado, la hija cede entera: no fabrica el
+ * segundo operando. */
+function lecHijaDos(c: Ctx, folded: string, convo?: ConvoFrame | null): BankResult | null {
+  if (!convo || convo.family !== "historia" || !convo.par) return null;
+  const actual = convo.pieces?.[0];
+  if (!actual || typeof actual.minor !== "number") return null;
+  const a = convo.par.minor, b = actual.minor;
+  const la = convo.par.label, lb = actual.label;
+  const srcDos: string[] = Array.isArray(convo.source) && convo.source.length ? [...convo.source] : ["central.gastare"];
+  const esMayor = /\b(cual|que) de (los|las) dos (fue )?(mas|mayor)\b/.test(folded) || /\bwhich (of the two|one) was (more|bigger|higher|greater)\b/.test(folded);
+  const esDiferencia = /\b(cuanto|que|cual) es la diferencia\b/.test(folded) || /\by la diferencia\b/.test(folded) || /\bwhats the difference\b/.test(folded) || /\bhow much is the difference\b/.test(folded);
+  const esSuma = /\by (los|las) dos juntos\b/.test(folded) || /\bsumalos\b|\bsumalas\b/.test(folded) || /\badd them\b/.test(folded) || /\bthe two together\b/.test(folded) || /\bboth together\b/.test(folded);
+  if (!esMayor && !esDiferencia && !esSuma) return null;
+  let verdict: string;
+  if (esMayor) {
+    verdict = a === b
+      ? L(c.lang, `Quedaron iguales: ${c.money(a)} en «${la}» y ${c.money(b)} en «${lb}».`, `They came out even: ${c.money(a)} in "${la}" and ${c.money(b)} in "${lb}".`)
+      : a > b
+        ? L(c.lang, `Fue más «${la}»: ${c.money(a)}, contra ${c.money(b)} de «${lb}».`, `"${la}" was more: ${c.money(a)}, against ${c.money(b)} in "${lb}".`)
+        : L(c.lang, `Fue más «${lb}»: ${c.money(b)}, contra ${c.money(a)} de «${la}».`, `"${lb}" was more: ${c.money(b)}, against ${c.money(a)} in "${la}".`);
+  } else if (esDiferencia) {
+    verdict = L(c.lang, `La diferencia es ${c.money(Math.abs(a - b))}: «${la}» sumó ${c.money(a)} y «${lb}» ${c.money(b)}.`, `The difference is ${c.money(Math.abs(a - b))}: "${la}" totaled ${c.money(a)} and "${lb}" ${c.money(b)}.`);
+  } else {
+    verdict = L(c.lang, `Entre los dos suman ${c.money(a + b)}: «${la}» ${c.money(a)} y «${lb}» ${c.money(b)}.`, `Together they total ${c.money(a + b)}: "${la}" ${c.money(a)} and "${lb}" ${c.money(b)}.`);
+  }
+  return {
+    kind: "answer", family: "historia", verdict,
+    pieces: [{ label: la, minor: a }, { label: lb, minor: b }],
+    note: null, source: srcDos, lines: 0,
+    /* La conversación queda como estaba: las dos servidas
+     * siguen siendo el referente de la próxima cuenta. */
+    convo,
+  };
+}
+
 function lecHijaPorcentaje(c: Ctx, folded: string, convo?: ConvoFrame | null): BankResult | null {
   if (!convo || convo.family !== "comparar") return null;
   if (!/(diferencia|difference)/.test(folded) || !/(porcentaje|por ciento|porciento|percent|percentage)/.test(folded)) return null;
@@ -36346,8 +36515,12 @@ function answerBankQuestionInner(
   self?: AskSelf,
   hilo?: SesionHilo | null,
 ): BankResult {
-  const withConvo = (r: BankResult, sourceRaw: string): BankResult =>
-    r.kind === "answer" && !("convo" in r) ? { ...r, convo: buildConvoFrame(state, key, names, sourceRaw, today, r) } : r;
+  const withConvo = (r: BankResult, sourceRaw: string): BankResult => {
+    if (r.kind !== "answer" || "convo" in r) return r;
+    const built = buildConvoFrame(state, key, names, sourceRaw, today, r);
+    const par = parDeT1(convo ?? null, built);
+    return { ...r, convo: par ? { ...built, par } : built };
+  };
   /* LA LIBRETA DEL HILO (Fase 4 de la ruta del estado
    * dictado, contrato de la Fase 3): con sesión presente,
    * tres reglas corren antes que la cascada; sin sesión,
@@ -36670,7 +36843,7 @@ function answerBankQuestionInner(
    * contra lo pedido. La lectura solo sirve sus formas
    * declaradas sobre una madre de desglose; lo demás sigue. */
   if (!pin && convo) {
-    const hijaD = lecHijaDesglose(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaPorcentaje(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijasDeudas(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaRastro(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaPrestamo(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaBruto(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaTotalFuente(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaCambioFuente(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaAumento(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo);
+    const hijaD = lecHijaDesglose(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaPorcentaje(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijasDeudas(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaRastro(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaPrestamo(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaBruto(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaTotalFuente(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaCambioFuente(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaAumento(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaDos(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo);
     if (hijaD) return withConvo(hijaD, raw);
   }
   // LA MONEDA SE OYE · EL ECO CONVERSOR (puerto de la Rama Agente,
@@ -37345,7 +37518,8 @@ function answerBankQuestionInner(
         // nombre (el nombre que buildConvoFrame deriva de la
         // pregunta queda como respaldo).
         const nf = buildConvoFrame(state, key, names, rw.question, today, r);
-        const convoN: ConvoFrame = rw.fork ? { ...nf, forkName: rw.fork } : nf;
+        const parRw = parDeT1(convo ?? null, nf);
+        const convoN: ConvoFrame = { ...(rw.fork ? { ...nf, forkName: rw.fork } : nf), ...(parRw ? { par: parRw } : {}) };
         // OLA 32 (Familia 3, Q32-3): sin cambio de eje no hay nota de
         // cambio — la respuesta se sirve tal cual, sin el eco.
         if (rw.echo === null) return { ...r, convo: convoN };
@@ -37474,7 +37648,7 @@ function answerBankQuestionInner(
    * sirve sus formas declaradas: la sustitución de período, la
    * vuelta de lo excluido y el desglose de la diferencia. */
   if (single.kind === "unknown" && convo && !pin && followUpShaped(raw)) {
-    const hijaD = lecHijaDesglose(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaPorcentaje(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijasDeudas(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaRastro(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaPrestamo(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaBruto(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaTotalFuente(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaCambioFuente(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaAumento(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo);
+    const hijaD = lecHijaDesglose(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaPorcentaje(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijasDeudas(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaRastro(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaPrestamo(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaBruto(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaTotalFuente(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaCambioFuente(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaAumento(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaDos(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo);
     if (hijaD) return withConvo(hijaD, raw);
   }
   if (single.kind === "unknown" && convo && !sinReparacion && !pin && followUpShaped(raw) && !esPregunta678) {
