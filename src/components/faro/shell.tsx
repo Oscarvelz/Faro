@@ -2119,6 +2119,29 @@ function ToolSheet({ contained = false }: { contained?: boolean }) {
 function DockNav({ section, onSection }: { section: SectionId; onSection: (id: SectionId) => void }) {
   const { t, has } = useFaro();
   const hub = hubOf(section);
+  // 1.3.1072: la forma compacta de la ventana encogida también se enciende
+  // por medida directa (la menor entre la altura interna y la visible),
+  // no solo por la regla de medios: en el teléfono de Oscar la 1071 llegó
+  // entera (versión y CSS verificados) y la regla no encendió en su
+  // pantalla dividida, con la barra a tamaño entero sobre la ventana
+  // corta. La clase is-compact lleva las mismas reglas que el bloque
+  // @media de styles.css; la línea de medida vive en Ajustes, bajo la
+  // versión, para nombrar la señal que su teléfono sí reporta.
+  const [compact, setCompact] = useState(false);
+  useEffect(() => {
+    const read = () => {
+      const vv = window.visualViewport;
+      const h = Math.min(window.innerHeight || 9999, vv ? vv.height : 9999);
+      setCompact(h <= 540);
+    };
+    read();
+    window.addEventListener("resize", read);
+    window.visualViewport?.addEventListener("resize", read);
+    return () => {
+      window.removeEventListener("resize", read);
+      window.visualViewport?.removeEventListener("resize", read);
+    };
+  }, []);
   // N-1 (etapa 3.1): sin Estudio el muelle se recompone a tres ciudadanos y la
   // posición de la luz se deriva de la lista visible, no de un mapa fijo.
   const hubs = ["desk", "books", "folios", ...(has("study.flow") ? ["study"] : [])] as const;
@@ -2130,7 +2153,7 @@ function DockNav({ section, onSection }: { section: SectionId; onSection: (id: S
   const lastPastilla = useRef<SectionId>("historial");
   if (section === "historial" || section === "archivo" || section === "bitacora") lastPastilla.current = section;
   return (
-    <nav className={`dock${hubs.length === 3 ? " is-3" : ""}`} data-anchor="nav-dock" style={{ ["--dock" as string]: Math.max(0, hubs.indexOf(hub as (typeof hubs)[number])) }} aria-label={t("nav.desk")}>
+    <nav className={`dock${hubs.length === 3 ? " is-3" : ""}${compact ? " is-compact" : ""}`} data-anchor="nav-dock" style={{ ["--dock" as string]: Math.max(0, hubs.indexOf(hub as (typeof hubs)[number])) }} aria-label={t("nav.desk")}>
       <i className="dock-glide" aria-hidden><i key={hub} className="dock-sheen" /></i>
       <button type="button" className="nav-btn" data-anchor="nav-desk" aria-current={hub === "desk" ? "page" : undefined} onClick={() => { if (hub !== "desk") onSection("desk"); }}>
         <SectionIcon id="desk" />

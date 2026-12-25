@@ -6371,6 +6371,33 @@ function clipWords(text: string, max: number): string {
   return `${text.slice(0, cut > 0 ? cut : max).replace(/[\s,;:–—-]+$/, "")}…`;
 }
 
+// 1.3.1072: la línea de medida de la ventana, bajo la versión en Ajustes.
+// Nombra lo que el teléfono reporta (altura interna, altura visible,
+// escala y si la regla de los 540 encendió), para diagnosticar la forma
+// compacta de la barra en pantalla dividida con el número real del
+// aparato, no con el del banco.
+function VentanaDiag() {
+  const [txt, setTxt] = useState("");
+  useEffect(() => {
+    const read = () => {
+      const vv = window.visualViewport;
+      const mq = window.matchMedia("(max-height: 540px)").matches;
+      setTxt(
+        `${window.innerWidth}×${window.innerHeight} · visible ${vv ? Math.round(vv.height) : "—"} · escala ${window.devicePixelRatio} · regla540 ${mq ? "sí" : "no"}`,
+      );
+    };
+    read();
+    window.addEventListener("resize", read);
+    window.visualViewport?.addEventListener("resize", read);
+    return () => {
+      window.removeEventListener("resize", read);
+      window.visualViewport?.removeEventListener("resize", read);
+    };
+  }, []);
+  if (!txt) return null;
+  return <p className="app-diag" data-anchor="aj-ventana">{txt}</p>;
+}
+
 export function Settings() {
   const { t, lang, session, commit, commitGuarded, commitAnnounced, ui, setUi, exportJson, importFile, pickFolder, restoreConflict, hasConflict, saveRate, confirm, backups, backupNow, restoreBackup, openManual, quarantined, restoreQuarantine, has, refreshGuestRate, goTopic } = useFaro();
   // Caza de envoltorio en Ajustes (2026-12-16, palabra de Oscar): si no
@@ -7199,6 +7226,7 @@ export function Settings() {
       </Cluster>
     </div>
     <p className="app-version" data-anchor="aj-version">{t("app.version").replace("{v}", FARO_VERSION)}</p>
+    <VentanaDiag />
     {modeImpactState ? (
       <ModeImpactDialog
         lang={lang}

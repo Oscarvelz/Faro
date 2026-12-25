@@ -50,6 +50,17 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1072",
+    date: "2026-12-25",
+    level: "menor",
+    topic: "novedades",
+    title: { es: "La medida de tu ventana, en Ajustes", en: "Your window's measure, in Settings" },
+    points: {
+      es: ["En Ajustes, bajo la versión, Faro ahora muestra el tamaño de ventana que tu teléfono le reporta. Sirve para afinar la barra en pantalla dividida en cada aparato."],
+      en: ["In Settings, under the version, Faro now shows the window size your phone reports to it. It helps tune the split-screen bar on each device."],
+    },
+  },
+  {
     version: "1.3.1071",
     date: "2026-12-25",
     level: "menor",

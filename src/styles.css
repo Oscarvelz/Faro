@@ -1488,6 +1488,15 @@ html .lenses .lens.is-picked::after {
   .dock-glide { top: 4px; bottom: 4px; border-radius: 12px; width: calc((100% - 17px) / 4); left: calc(4px + var(--dock, 0) * ((100% - 17px) / 4 + 3px)); }
   .dock.is-3 .dock-glide { width: calc((100% - 14px) / 3); left: calc(4px + var(--dock, 0) * ((100% - 14px) / 3 + 3px)); }
 }
+/* 1.3.1072: las mismas reglas bajo la clase que DockNav enciende por
+   medida directa (is-compact), para los teléfonos donde la regla de
+   medios no enciende en pantalla dividida. */
+.dock.is-compact { left: 8px; right: 8px; bottom: calc(6px + env(safe-area-inset-bottom)); padding: 4px; gap: 3px; border-radius: 18px; }
+.dock.is-compact .nav-btn { min-height: 40px; padding: 3px 2px 4px; gap: 1px; border-radius: 12px; font-size: .62rem; }
+.dock.is-compact .nav-btn svg { width: 17px; height: 17px; }
+.dock.is-compact .dock-glide { top: 4px; bottom: 4px; border-radius: 12px; width: calc((100% - 17px) / 4); left: calc(4px + var(--dock, 0) * ((100% - 17px) / 4 + 3px)); }
+.dock.is-compact.is-3 .dock-glide { width: calc((100% - 14px) / 3); left: calc(4px + var(--dock, 0) * ((100% - 14px) / 3 + 3px)); }
+.app-diag { margin: 0 0 4px; text-align: center; color: var(--muted); font-size: 0.68rem; line-height: 1.4; }
 @keyframes dock-rise { from { transform: translateY(4px); opacity: .35; } to { transform: none; opacity: 1; } }
 @keyframes dock-sheen { from { transform: translateX(-120%); } to { transform: translateX(120%); } }
 @media (prefers-reduced-motion: reduce) {
