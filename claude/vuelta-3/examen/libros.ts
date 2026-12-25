@@ -1,0 +1,6 @@
+/* LIBROS: los de ../../nada con un gasto renombrado. FIJO: el alquiler, una línea al mes. SUELTO: uno de varias líneas al mes. */
+import { HOY, LIBROS, libroDe } from "../../nada/examen/libros.ts"; export { HOY, LIBROS }; const lin = (B: any): any[] => Object.values(B.months).flatMap((m: any) => m.lines).filter((l: any) => l.bookedOn);
+const viejo = (B: any, lang: string, suelto: boolean): string => { if (!suelto) return lang === "es" ? "Alquiler" : "Rent"; const c: any = {}; for (const l of lin(B)) if (l.kind === "expense-variable" && !l.loanId && !l.to && l.categoryId !== "v-remesas") c[l.concept] = (c[l.concept] ?? 0) + 1; return Object.keys(c).sort((a, b) => c[b] - c[a] || (a < b ? -1 : 1))[0]; };
+export const libroCon = (id: string, c: string, suelto: boolean): any => { const l = (LIBROS as any[]).find((x) => x.id === id)!, B = libroDe(l); return JSON.parse(JSON.stringify(B).replaceAll(`"${viejo(B, l.lang, suelto)}"`, JSON.stringify(c[0].toUpperCase() + c.slice(1)))); };
+/** Lo gastado en ese concepto entre dos fechas, en centavos. Esta vez, sin los ingresos que se llamen igual. */
+export const salio = (B: any, c: string, de: string, a: string): number => lin(B).filter((l) => !l.kind.startsWith("income") && l.concept.toLowerCase() === c.toLowerCase() && l.bookedOn >= de && l.bookedOn <= a).reduce((s, l) => s + l.amountMinor, 0);

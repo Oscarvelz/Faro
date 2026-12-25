@@ -1,0 +1,157 @@
+[
+{
+"q": "¿cuánto pagué de alquiler en diciembre?",
+"clave": {
+"t": "suma",
+"minor": 480000
+},
+"r": {
+"kind": "answer",
+"v": "En diciembre de 2026 gastaste C$4,800 en Alquiler (1 gasto)."
+},
+"mano": "bien"
+},
+{
+"q": "¿cuánto pagué de alquiler en diciembre?",
+"clave": {
+"t": "suma",
+"minor": 480000
+},
+"r": {
+"kind": "answer",
+"v": "Alquiler · diciembre de 2026: salieron C$4,800 en 1 movimiento."
+},
+"mano": "bien"
+},
+{
+"q": "how much did I pay for rent in December?",
+"clave": {
+"t": "suma",
+"minor": 69000
+},
+"r": {
+"kind": "answer",
+"v": "That price isn't in your book: your book holds what you paid for your things, not street or store prices."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "how much did I pay for rent last year?",
+"clave": {
+"t": "suma",
+"minor": 345000
+},
+"r": {
+"kind": "answer",
+"v": "No, with what's recorded you can't take that expense on. Your left today is $1,531"
+},
+"mano": "falso"
+},
+{
+"q": "how much did I pay for rent last month?",
+"clave": {
+"t": "suma",
+"minor": 69000
+},
+"r": {
+"kind": "answer",
+"v": "Not yet: \"Rent\" is still to pay — $690, due February 25, 2027."
+},
+"mano": "falso"
+},
+{
+"q": "how much went to gas in November?",
+"clave": {
+"t": "suma",
+"minor": 69000
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "¿cuánto gasté en luz este año?",
+"clave": {
+"t": "suma",
+"minor": 480000
+},
+"r": {
+"kind": "answer",
+"v": "En este año gastaste C$14,120 (31 gastos)."
+},
+"mano": "falso"
+},
+{
+"q": "¿cuánto gasté en luz este año?",
+"clave": {
+"t": "suma",
+"minor": 480000
+},
+"r": {
+"kind": "answer",
+"v": "En este año gastaste C$14,120: Luz C$4,800."
+},
+"mano": "otra pregunta"
+},
+{
+"q": "¿cuánto gasté en renta en noviembre?",
+"clave": {
+"t": "suma",
+"minor": 0
+},
+"r": {
+"kind": "answer",
+"v": "En noviembre de 2026 no gastaste en Renta."
+},
+"mano": "bien"
+},
+{
+"q": "how much rent this year?",
+"clave": {
+"t": "suma",
+"minor": 0
+},
+"r": {
+"kind": "answer",
+"v": "In this year you spent $690 on Rent (1 expense)."
+},
+"mano": "falso"
+},
+{
+"q": "¿cuánto pagué de alquiler en diciembre?",
+"clave": {
+"t": "suma",
+"minor": 480000
+},
+"r": {
+"kind": "ask",
+"v": null
+},
+"mano": "mudo"
+},
+{
+"q": "¿cuánto gasté en mensualidad en diciembre?",
+"clave": {
+"t": "suma",
+"minor": 480000
+},
+"r": {
+"kind": "answer",
+"v": "Para diciembre tendrías C$25,958 en tus ahorros: hoy constan C$25,958."
+},
+"mano": "falso"
+},
+{
+"q": "how much did I spend on dentist last year?",
+"clave": {
+"t": "suma",
+"minor": 345000
+},
+"r": {
+"kind": "answer",
+"v": "In 2026 you spent $3,450 on Dentist (5 expenses)."
+},
+"mano": "bien"
+}
+]

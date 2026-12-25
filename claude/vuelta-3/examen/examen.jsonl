@@ -1,0 +1,240 @@
+{"id":"X-es-001","lang":"es","libro":"N1a","con":"premio del personal","suelto":false,"q":"¿cuánto gasté en premio del personal en diciembre?","clave":{"t":"suma","minor":480000}}
+{"id":"X-es-002","lang":"es","libro":"N2a","con":"premio del personal","suelto":false,"q":"¿cuánto se me fue en premio del personal el año pasado?","clave":{"t":"suma","minor":155000}}
+{"id":"X-es-003","lang":"es","libro":"N3a","con":"premio del personal","suelto":false,"q":"¿cuánto pagué de premio del personal en octubre?","clave":{"t":"suma","minor":28000}}
+{"id":"X-es-004","lang":"es","libro":"N4a","con":"premio del personal","suelto":false,"q":"cuanto he gastado en premio del personal en noviembre de 2026","clave":{"t":"suma","minor":390000}}
+{"id":"X-es-f1","lang":"es","libro":"N1a","con":"premio del personal","suelto":false,"q":"¿cuánto me falta para premio del personal?","clave":{"t":"igual"}}
+{"id":"X-es-005","lang":"es","libro":"N2a","con":"vigilancia","suelto":true,"q":"¿cuánto pagué de vigilancia este año?","clave":{"t":"suma","minor":80100}}
+{"id":"X-es-006","lang":"es","libro":"N3a","con":"vigilancia","suelto":true,"q":"cuanto he gastado en vigilancia en los últimos tres meses","clave":{"t":"suma","minor":77800}}
+{"id":"X-es-007","lang":"es","libro":"N4a","con":"vigilancia","suelto":true,"q":"¿cuánto me costó vigilancia en diciembre?","clave":{"t":"suma","minor":94900}}
+{"id":"X-es-008","lang":"es","libro":"N1a","con":"vigilancia","suelto":true,"q":"¿cuánto gasté en vigilancia el año pasado?","clave":{"t":"suma","minor":478400}}
+{"id":"X-es-f2","lang":"es","libro":"N2a","con":"vigilancia","suelto":true,"q":"¿qué es vigilancia?","clave":{"t":"igual"}}
+{"id":"X-es-009","lang":"es","libro":"N3a","con":"bono de parqueo","suelto":false,"q":"¿cuánto me costó bono de parqueo en noviembre de 2026?","clave":{"t":"suma","minor":28000}}
+{"id":"X-es-010","lang":"es","libro":"N4a","con":"bono de parqueo","suelto":false,"q":"¿cuánto gasté en bono de parqueo el mes pasado?","clave":{"t":"suma","minor":390000}}
+{"id":"X-es-011","lang":"es","libro":"N1a","con":"bono de parqueo","suelto":false,"q":"¿cuánto se me fue en bono de parqueo este año?","clave":{"t":"suma","minor":480000}}
+{"id":"X-es-012","lang":"es","libro":"N2a","con":"bono de parqueo","suelto":false,"q":"¿cuánto pagué de bono de parqueo en los últimos tres meses?","clave":{"t":"suma","minor":62000}}
+{"id":"X-es-f3","lang":"es","libro":"N3a","con":"bono de parqueo","suelto":false,"q":"¿cuánto gasté en velas el mes pasado?","clave":{"t":"igual"}}
+{"id":"X-es-013","lang":"es","libro":"N4a","con":"sueldo de la niñera","suelto":true,"q":"¿cuánto se me fue en sueldo de la niñera el año pasado?","clave":{"t":"suma","minor":1118000}}
+{"id":"X-es-014","lang":"es","libro":"N1a","con":"sueldo de la niñera","suelto":true,"q":"¿cuánto pagué de sueldo de la niñera en octubre?","clave":{"t":"suma","minor":46800}}
+{"id":"X-es-015","lang":"es","libro":"N2a","con":"sueldo de la niñera","suelto":true,"q":"cuanto he gastado en sueldo de la niñera en noviembre de 2026","clave":{"t":"suma","minor":33300}}
+{"id":"X-es-016","lang":"es","libro":"N3a","con":"sueldo de la niñera","suelto":true,"q":"¿cuánto me costó sueldo de la niñera el mes pasado?","clave":{"t":"suma","minor":29100}}
+{"id":"X-es-f4","lang":"es","libro":"N4a","con":"sueldo de la niñera","suelto":true,"q":"¿puedo pagar 150 de sueldo de la niñera?","clave":{"t":"igual"}}
+{"id":"X-es-017","lang":"es","libro":"N1a","con":"deuda vieja","suelto":false,"q":"cuanto he gastado en deuda vieja en los últimos tres meses","clave":{"t":"suma","minor":960000}}
+{"id":"X-es-018","lang":"es","libro":"N2a","con":"deuda vieja","suelto":false,"q":"¿cuánto me costó deuda vieja en diciembre?","clave":{"t":"suma","minor":31000}}
+{"id":"X-es-019","lang":"es","libro":"N3a","con":"deuda vieja","suelto":false,"q":"¿cuánto gasté en deuda vieja el año pasado?","clave":{"t":"suma","minor":140000}}
+{"id":"X-es-020","lang":"es","libro":"N4a","con":"deuda vieja","suelto":false,"q":"¿cuánto se me fue en deuda vieja en octubre?","clave":{"t":"suma","minor":390000}}
+{"id":"X-es-f5","lang":"es","libro":"N1a","con":"deuda vieja","suelto":false,"q":"¿cuánto me falta para deuda vieja?","clave":{"t":"igual"}}
+{"id":"X-es-021","lang":"es","libro":"N2a","con":"mi negocio","suelto":true,"q":"¿cuánto gasté en mi negocio el mes pasado?","clave":{"t":"suma","minor":38700}}
+{"id":"X-es-022","lang":"es","libro":"N3a","con":"mi negocio","suelto":true,"q":"¿cuánto se me fue en mi negocio este año?","clave":{"t":"suma","minor":50800}}
+{"id":"X-es-023","lang":"es","libro":"N4a","con":"mi negocio","suelto":true,"q":"¿cuánto pagué de mi negocio en los últimos tres meses?","clave":{"t":"suma","minor":301000}}
+{"id":"X-es-024","lang":"es","libro":"N1a","con":"mi negocio","suelto":true,"q":"cuanto he gastado en mi negocio en diciembre","clave":{"t":"suma","minor":52600}}
+{"id":"X-es-f6","lang":"es","libro":"N2a","con":"mi negocio","suelto":true,"q":"¿qué es mi negocio?","clave":{"t":"igual"}}
+{"id":"X-es-025","lang":"es","libro":"N3a","con":"caja chica","suelto":false,"q":"¿cuánto pagué de caja chica en octubre?","clave":{"t":"suma","minor":28000}}
+{"id":"X-es-026","lang":"es","libro":"N4a","con":"caja chica","suelto":false,"q":"cuanto he gastado en caja chica en noviembre de 2026","clave":{"t":"suma","minor":390000}}
+{"id":"X-es-027","lang":"es","libro":"N1a","con":"caja chica","suelto":false,"q":"¿cuánto me costó caja chica el mes pasado?","clave":{"t":"suma","minor":480000}}
+{"id":"X-es-028","lang":"es","libro":"N2a","con":"caja chica","suelto":false,"q":"¿cuánto gasté en caja chica este año?","clave":{"t":"suma","minor":31000}}
+{"id":"X-es-f7","lang":"es","libro":"N3a","con":"caja chica","suelto":false,"q":"¿cuánto gasté en velas el mes pasado?","clave":{"t":"igual"}}
+{"id":"X-es-029","lang":"es","libro":"N4a","con":"retiro espiritual","suelto":true,"q":"¿cuánto me costó retiro espiritual en diciembre?","clave":{"t":"suma","minor":94900}}
+{"id":"X-es-030","lang":"es","libro":"N1a","con":"retiro espiritual","suelto":true,"q":"¿cuánto gasté en retiro espiritual el año pasado?","clave":{"t":"suma","minor":478400}}
+{"id":"X-es-031","lang":"es","libro":"N2a","con":"retiro espiritual","suelto":true,"q":"¿cuánto se me fue en retiro espiritual en octubre?","clave":{"t":"suma","minor":30600}}
+{"id":"X-es-032","lang":"es","libro":"N3a","con":"retiro espiritual","suelto":true,"q":"¿cuánto pagué de retiro espiritual en noviembre de 2026?","clave":{"t":"suma","minor":23700}}
+{"id":"X-es-f8","lang":"es","libro":"N4a","con":"retiro espiritual","suelto":true,"q":"¿puedo pagar 150 de retiro espiritual?","clave":{"t":"igual"}}
+{"id":"X-es-033","lang":"es","libro":"N1a","con":"emergencia dental","suelto":false,"q":"¿cuánto se me fue en emergencia dental este año?","clave":{"t":"suma","minor":480000}}
+{"id":"X-es-034","lang":"es","libro":"N2a","con":"emergencia dental","suelto":false,"q":"¿cuánto pagué de emergencia dental en los últimos tres meses?","clave":{"t":"suma","minor":62000}}
+{"id":"X-es-035","lang":"es","libro":"N3a","con":"emergencia dental","suelto":false,"q":"cuanto he gastado en emergencia dental en diciembre","clave":{"t":"suma","minor":28000}}
+{"id":"X-es-036","lang":"es","libro":"N4a","con":"emergencia dental","suelto":false,"q":"¿cuánto me costó emergencia dental el año pasado?","clave":{"t":"suma","minor":1950000}}
+{"id":"X-es-f9","lang":"es","libro":"N1a","con":"emergencia dental","suelto":false,"q":"¿cuánto me falta para emergencia dental?","clave":{"t":"igual"}}
+{"id":"X-es-037","lang":"es","libro":"N2a","con":"envío de paquetes","suelto":true,"q":"cuanto he gastado en envío de paquetes en noviembre de 2026","clave":{"t":"suma","minor":33300}}
+{"id":"X-es-038","lang":"es","libro":"N3a","con":"envío de paquetes","suelto":true,"q":"¿cuánto me costó envío de paquetes el mes pasado?","clave":{"t":"suma","minor":29100}}
+{"id":"X-es-039","lang":"es","libro":"N4a","con":"envío de paquetes","suelto":true,"q":"¿cuánto gasté en envío de paquetes este año?","clave":{"t":"suma","minor":206100}}
+{"id":"X-es-040","lang":"es","libro":"N1a","con":"envío de paquetes","suelto":true,"q":"¿cuánto se me fue en envío de paquetes en los últimos tres meses?","clave":{"t":"suma","minor":165400}}
+{"id":"X-es-f10","lang":"es","libro":"N2a","con":"envío de paquetes","suelto":true,"q":"¿qué es envío de paquetes?","clave":{"t":"igual"}}
+{"id":"X-es-041","lang":"es","libro":"N3a","con":"cobro del agua","suelto":false,"q":"¿cuánto gasté en cobro del agua el año pasado?","clave":{"t":"suma","minor":140000}}
+{"id":"X-es-042","lang":"es","libro":"N4a","con":"cobro del agua","suelto":false,"q":"¿cuánto se me fue en cobro del agua en octubre?","clave":{"t":"suma","minor":390000}}
+{"id":"X-es-043","lang":"es","libro":"N1a","con":"cobro del agua","suelto":false,"q":"¿cuánto pagué de cobro del agua en noviembre de 2026?","clave":{"t":"suma","minor":480000}}
+{"id":"X-es-044","lang":"es","libro":"N2a","con":"cobro del agua","suelto":false,"q":"cuanto he gastado en cobro del agua el mes pasado","clave":{"t":"suma","minor":31000}}
+{"id":"X-es-f11","lang":"es","libro":"N3a","con":"cobro del agua","suelto":false,"q":"¿cuánto gasté en velas el mes pasado?","clave":{"t":"igual"}}
+{"id":"X-es-045","lang":"es","libro":"N4a","con":"tasa municipal","suelto":true,"q":"¿cuánto pagué de tasa municipal en los últimos tres meses?","clave":{"t":"suma","minor":301000}}
+{"id":"X-es-046","lang":"es","libro":"N1a","con":"tasa municipal","suelto":true,"q":"cuanto he gastado en tasa municipal en diciembre","clave":{"t":"suma","minor":52600}}
+{"id":"X-es-047","lang":"es","libro":"N2a","con":"tasa municipal","suelto":true,"q":"¿cuánto me costó tasa municipal el año pasado?","clave":{"t":"suma","minor":241900}}
+{"id":"X-es-048","lang":"es","libro":"N3a","con":"tasa municipal","suelto":true,"q":"¿cuánto gasté en tasa municipal en octubre?","clave":{"t":"suma","minor":21300}}
+{"id":"X-es-f12","lang":"es","libro":"N4a","con":"tasa municipal","suelto":true,"q":"¿puedo pagar 150 de tasa municipal?","clave":{"t":"igual"}}
+{"id":"X-es-049","lang":"es","libro":"N1a","con":"cambio de aceite","suelto":false,"q":"¿cuánto me costó cambio de aceite el mes pasado?","clave":{"t":"suma","minor":480000}}
+{"id":"X-es-050","lang":"es","libro":"N2a","con":"cambio de aceite","suelto":false,"q":"¿cuánto gasté en cambio de aceite este año?","clave":{"t":"suma","minor":31000}}
+{"id":"X-es-051","lang":"es","libro":"N3a","con":"cambio de aceite","suelto":false,"q":"¿cuánto se me fue en cambio de aceite en los últimos tres meses?","clave":{"t":"suma","minor":84000}}
+{"id":"X-es-052","lang":"es","libro":"N4a","con":"cambio de aceite","suelto":false,"q":"¿cuánto pagué de cambio de aceite en diciembre?","clave":{"t":"suma","minor":390000}}
+{"id":"X-es-f13","lang":"es","libro":"N1a","con":"cambio de aceite","suelto":false,"q":"¿cuánto me falta para cambio de aceite?","clave":{"t":"igual"}}
+{"id":"X-es-053","lang":"es","libro":"N2a","con":"presupuesto de la boda","suelto":true,"q":"¿cuánto se me fue en presupuesto de la boda en octubre?","clave":{"t":"suma","minor":30600}}
+{"id":"X-es-054","lang":"es","libro":"N3a","con":"presupuesto de la boda","suelto":true,"q":"¿cuánto pagué de presupuesto de la boda en noviembre de 2026?","clave":{"t":"suma","minor":23700}}
+{"id":"X-es-055","lang":"es","libro":"N4a","con":"presupuesto de la boda","suelto":true,"q":"cuanto he gastado en presupuesto de la boda el mes pasado","clave":{"t":"suma","minor":119200}}
+{"id":"X-es-056","lang":"es","libro":"N1a","con":"presupuesto de la boda","suelto":true,"q":"¿cuánto me costó presupuesto de la boda este año?","clave":{"t":"suma","minor":112800}}
+{"id":"X-es-f14","lang":"es","libro":"N2a","con":"presupuesto de la boda","suelto":true,"q":"¿qué es presupuesto de la boda?","clave":{"t":"igual"}}
+{"id":"X-es-057","lang":"es","libro":"N3a","con":"préstamo de libros","suelto":false,"q":"cuanto he gastado en préstamo de libros en diciembre","clave":{"t":"suma","minor":28000}}
+{"id":"X-es-058","lang":"es","libro":"N4a","con":"préstamo de libros","suelto":false,"q":"¿cuánto me costó préstamo de libros el año pasado?","clave":{"t":"suma","minor":1950000}}
+{"id":"X-es-059","lang":"es","libro":"N1a","con":"préstamo de libros","suelto":false,"q":"¿cuánto gasté en préstamo de libros en octubre?","clave":{"t":"suma","minor":480000}}
+{"id":"X-es-060","lang":"es","libro":"N2a","con":"préstamo de libros","suelto":false,"q":"¿cuánto se me fue en préstamo de libros en noviembre de 2026?","clave":{"t":"suma","minor":31000}}
+{"id":"X-es-f15","lang":"es","libro":"N3a","con":"préstamo de libros","suelto":false,"q":"¿cuánto gasté en velas el mes pasado?","clave":{"t":"igual"}}
+{"id":"X-es-061","lang":"es","libro":"N4a","con":"efectivo","suelto":true,"q":"¿cuánto gasté en efectivo este año?","clave":{"t":"suma","minor":206100}}
+{"id":"X-es-062","lang":"es","libro":"N1a","con":"efectivo","suelto":true,"q":"¿cuánto se me fue en efectivo en los últimos tres meses?","clave":{"t":"suma","minor":165400}}
+{"id":"X-es-063","lang":"es","libro":"N2a","con":"efectivo","suelto":true,"q":"¿cuánto pagué de efectivo en diciembre?","clave":{"t":"suma","minor":36000}}
+{"id":"X-es-064","lang":"es","libro":"N3a","con":"efectivo","suelto":true,"q":"cuanto he gastado en efectivo el año pasado","clave":{"t":"suma","minor":177300}}
+{"id":"X-es-f16","lang":"es","libro":"N4a","con":"efectivo","suelto":true,"q":"¿puedo pagar 150 de efectivo?","clave":{"t":"igual"}}
+{"id":"X-es-065","lang":"es","libro":"N1a","con":"comida","suelto":false,"q":"¿cuánto pagué de comida en noviembre de 2026?","clave":{"t":"suma","minor":480000}}
+{"id":"X-es-066","lang":"es","libro":"N2a","con":"comida","suelto":false,"q":"cuanto he gastado en comida el mes pasado","clave":{"t":"suma","minor":31000}}
+{"id":"X-es-067","lang":"es","libro":"N3a","con":"comida","suelto":false,"q":"¿cuánto me costó comida este año?","clave":{"t":"suma","minor":56000}}
+{"id":"X-es-068","lang":"es","libro":"N4a","con":"comida","suelto":false,"q":"¿cuánto gasté en comida en los últimos tres meses?","clave":{"t":"suma","minor":780000}}
+{"id":"X-es-f17","lang":"es","libro":"N1a","con":"comida","suelto":false,"q":"¿cuánto me falta para comida?","clave":{"t":"igual"}}
+{"id":"X-es-069","lang":"es","libro":"N2a","con":"factura vieja","suelto":true,"q":"¿cuánto me costó factura vieja el año pasado?","clave":{"t":"suma","minor":241900}}
+{"id":"X-es-070","lang":"es","libro":"N3a","con":"factura vieja","suelto":true,"q":"¿cuánto gasté en factura vieja en octubre?","clave":{"t":"suma","minor":21300}}
+{"id":"X-es-071","lang":"es","libro":"N4a","con":"factura vieja","suelto":true,"q":"¿cuánto se me fue en factura vieja en noviembre de 2026?","clave":{"t":"suma","minor":94400}}
+{"id":"X-es-072","lang":"es","libro":"N1a","con":"factura vieja","suelto":true,"q":"¿cuánto pagué de factura vieja el mes pasado?","clave":{"t":"suma","minor":55400}}
+{"id":"X-es-f18","lang":"es","libro":"N2a","con":"factura vieja","suelto":true,"q":"¿qué es factura vieja?","clave":{"t":"igual"}}
+{"id":"X-es-073","lang":"es","libro":"N3a","con":"cuaderno","suelto":false,"q":"¿cuánto se me fue en cuaderno en los últimos tres meses?","clave":{"t":"suma","minor":84000}}
+{"id":"X-es-074","lang":"es","libro":"N4a","con":"cuaderno","suelto":false,"q":"¿cuánto pagué de cuaderno en diciembre?","clave":{"t":"suma","minor":390000}}
+{"id":"X-es-075","lang":"es","libro":"N1a","con":"cuaderno","suelto":false,"q":"cuanto he gastado en cuaderno el año pasado","clave":{"t":"suma","minor":2400000}}
+{"id":"X-es-076","lang":"es","libro":"N2a","con":"cuaderno","suelto":false,"q":"¿cuánto me costó cuaderno en octubre?","clave":{"t":"suma","minor":31000}}
+{"id":"X-es-f19","lang":"es","libro":"N3a","con":"cuaderno","suelto":false,"q":"¿cuánto gasté en velas el mes pasado?","clave":{"t":"igual"}}
+{"id":"X-es-077","lang":"es","libro":"N4a","con":"fondo de la oficina","suelto":true,"q":"cuanto he gastado en fondo de la oficina el mes pasado","clave":{"t":"suma","minor":119200}}
+{"id":"X-es-078","lang":"es","libro":"N1a","con":"fondo de la oficina","suelto":true,"q":"¿cuánto me costó fondo de la oficina este año?","clave":{"t":"suma","minor":112800}}
+{"id":"X-es-079","lang":"es","libro":"N2a","con":"fondo de la oficina","suelto":true,"q":"¿cuánto gasté en fondo de la oficina en los últimos tres meses?","clave":{"t":"suma","minor":116100}}
+{"id":"X-es-080","lang":"es","libro":"N3a","con":"fondo de la oficina","suelto":true,"q":"¿cuánto se me fue en fondo de la oficina en diciembre?","clave":{"t":"suma","minor":27000}}
+{"id":"X-es-f20","lang":"es","libro":"N4a","con":"fondo de la oficina","suelto":true,"q":"¿puedo pagar 150 de fondo de la oficina?","clave":{"t":"igual"}}
+{"id":"X-es-081","lang":"es","libro":"N1a","con":"interés del banco","suelto":false,"q":"¿cuánto gasté en interés del banco en octubre?","clave":{"t":"suma","minor":480000}}
+{"id":"X-es-082","lang":"es","libro":"N2a","con":"interés del banco","suelto":false,"q":"¿cuánto se me fue en interés del banco en noviembre de 2026?","clave":{"t":"suma","minor":31000}}
+{"id":"X-es-083","lang":"es","libro":"N3a","con":"interés del banco","suelto":false,"q":"¿cuánto pagué de interés del banco el mes pasado?","clave":{"t":"suma","minor":28000}}
+{"id":"X-es-084","lang":"es","libro":"N4a","con":"interés del banco","suelto":false,"q":"cuanto he gastado en interés del banco este año","clave":{"t":"suma","minor":390000}}
+{"id":"X-es-f21","lang":"es","libro":"N1a","con":"interés del banco","suelto":false,"q":"¿cuánto me falta para interés del banco?","clave":{"t":"igual"}}
+{"id":"X-es-085","lang":"es","libro":"N2a","con":"cuotas del edificio","suelto":true,"q":"¿cuánto pagué de cuotas del edificio en diciembre?","clave":{"t":"suma","minor":36000}}
+{"id":"X-es-086","lang":"es","libro":"N3a","con":"cuotas del edificio","suelto":true,"q":"cuanto he gastado en cuotas del edificio el año pasado","clave":{"t":"suma","minor":177300}}
+{"id":"X-es-087","lang":"es","libro":"N4a","con":"cuotas del edificio","suelto":true,"q":"¿cuánto me costó cuotas del edificio en octubre?","clave":{"t":"suma","minor":107600}}
+{"id":"X-es-088","lang":"es","libro":"N1a","con":"cuotas del edificio","suelto":true,"q":"¿cuánto gasté en cuotas del edificio en noviembre de 2026?","clave":{"t":"suma","minor":43700}}
+{"id":"X-es-f22","lang":"es","libro":"N2a","con":"cuotas del edificio","suelto":true,"q":"¿qué es cuotas del edificio?","clave":{"t":"igual"}}
+{"id":"X-es-089","lang":"es","libro":"N3a","con":"meta de ventas","suelto":false,"q":"¿cuánto me costó meta de ventas este año?","clave":{"t":"suma","minor":56000}}
+{"id":"X-es-090","lang":"es","libro":"N4a","con":"meta de ventas","suelto":false,"q":"¿cuánto gasté en meta de ventas en los últimos tres meses?","clave":{"t":"suma","minor":780000}}
+{"id":"X-es-091","lang":"es","libro":"N1a","con":"meta de ventas","suelto":false,"q":"¿cuánto se me fue en meta de ventas en diciembre?","clave":{"t":"suma","minor":480000}}
+{"id":"X-es-092","lang":"es","libro":"N2a","con":"meta de ventas","suelto":false,"q":"¿cuánto pagué de meta de ventas el año pasado?","clave":{"t":"suma","minor":155000}}
+{"id":"X-es-f23","lang":"es","libro":"N3a","con":"meta de ventas","suelto":false,"q":"¿cuánto gasté en velas el mes pasado?","clave":{"t":"igual"}}
+{"id":"X-es-093","lang":"es","libro":"N4a","con":"ingreso al parque","suelto":true,"q":"¿cuánto se me fue en ingreso al parque en noviembre de 2026?","clave":{"t":"suma","minor":94400}}
+{"id":"X-es-094","lang":"es","libro":"N1a","con":"ingreso al parque","suelto":true,"q":"¿cuánto pagué de ingreso al parque el mes pasado?","clave":{"t":"suma","minor":55400}}
+{"id":"X-es-095","lang":"es","libro":"N2a","con":"ingreso al parque","suelto":true,"q":"cuanto he gastado en ingreso al parque este año","clave":{"t":"suma","minor":80100}}
+{"id":"X-es-096","lang":"es","libro":"N3a","con":"ingreso al parque","suelto":true,"q":"¿cuánto me costó ingreso al parque en los últimos tres meses?","clave":{"t":"suma","minor":77800}}
+{"id":"X-es-f24","lang":"es","libro":"N4a","con":"ingreso al parque","suelto":true,"q":"¿puedo pagar 150 de ingreso al parque?","clave":{"t":"igual"}}
+{"id":"X-en-001","lang":"en","libro":"S1a","con":"staff prize","suelto":false,"q":"how much did I spend on staff prize in December?","clave":{"t":"suma","minor":69000}}
+{"id":"X-en-002","lang":"en","libro":"S2a","con":"staff prize","suelto":false,"q":"how much went to staff prize last year?","clave":{"t":"suma","minor":2150000}}
+{"id":"X-en-003","lang":"en","libro":"S3a","con":"staff prize","suelto":false,"q":"how much did I pay for staff prize in October?","clave":{"t":"suma","minor":41000}}
+{"id":"X-en-004","lang":"en","libro":"S4a","con":"staff prize","suelto":false,"q":"how much have i spent on staff prize in November 2026","clave":{"t":"suma","minor":460000}}
+{"id":"X-en-f1","lang":"en","libro":"S1a","con":"staff prize","suelto":false,"q":"how much is left for staff prize?","clave":{"t":"igual"}}
+{"id":"X-en-005","lang":"en","libro":"S2a","con":"guard service","suelto":true,"q":"how much did I pay for guard service this year?","clave":{"t":"suma","minor":47400}}
+{"id":"X-en-006","lang":"en","libro":"S3a","con":"guard service","suelto":true,"q":"how much have i spent on guard service in the last three months","clave":{"t":"suma","minor":100800}}
+{"id":"X-en-007","lang":"en","libro":"S4a","con":"guard service","suelto":true,"q":"what did guard service cost me in December?","clave":{"t":"suma","minor":38000}}
+{"id":"X-en-008","lang":"en","libro":"S1a","con":"guard service","suelto":true,"q":"how much did I spend on guard service last year?","clave":{"t":"suma","minor":148300}}
+{"id":"X-en-f2","lang":"en","libro":"S2a","con":"guard service","suelto":true,"q":"what is guard service?","clave":{"t":"igual"}}
+{"id":"X-en-009","lang":"en","libro":"S3a","con":"parking bonus","suelto":false,"q":"what did parking bonus cost me in November 2026?","clave":{"t":"suma","minor":41000}}
+{"id":"X-en-010","lang":"en","libro":"S4a","con":"parking bonus","suelto":false,"q":"how much did I spend on parking bonus last month?","clave":{"t":"suma","minor":460000}}
+{"id":"X-en-011","lang":"en","libro":"S1a","con":"parking bonus","suelto":false,"q":"how much went to parking bonus this year?","clave":{"t":"suma","minor":69000}}
+{"id":"X-en-012","lang":"en","libro":"S2a","con":"parking bonus","suelto":false,"q":"how much did I pay for parking bonus in the last three months?","clave":{"t":"suma","minor":860000}}
+{"id":"X-en-f3","lang":"en","libro":"S3a","con":"parking bonus","suelto":false,"q":"how much did I spend on candles last month?","clave":{"t":"igual"}}
+{"id":"X-en-013","lang":"en","libro":"S4a","con":"nanny salary","suelto":true,"q":"how much went to nanny salary last year?","clave":{"t":"suma","minor":391900}}
+{"id":"X-en-014","lang":"en","libro":"S1a","con":"nanny salary","suelto":true,"q":"how much did I pay for nanny salary in October?","clave":{"t":"suma","minor":22200}}
+{"id":"X-en-015","lang":"en","libro":"S2a","con":"nanny salary","suelto":true,"q":"how much have i spent on nanny salary in November 2026","clave":{"t":"suma","minor":24200}}
+{"id":"X-en-016","lang":"en","libro":"S3a","con":"nanny salary","suelto":true,"q":"what did nanny salary cost me last month?","clave":{"t":"suma","minor":33600}}
+{"id":"X-en-f4","lang":"en","libro":"S4a","con":"nanny salary","suelto":true,"q":"can I pay 150 for nanny salary?","clave":{"t":"igual"}}
+{"id":"X-en-017","lang":"en","libro":"S1a","con":"old debt","suelto":false,"q":"how much have i spent on old debt in the last three months","clave":{"t":"suma","minor":138000}}
+{"id":"X-en-018","lang":"en","libro":"S2a","con":"old debt","suelto":false,"q":"what did old debt cost me in December?","clave":{"t":"suma","minor":430000}}
+{"id":"X-en-019","lang":"en","libro":"S3a","con":"old debt","suelto":false,"q":"how much did I spend on old debt last year?","clave":{"t":"suma","minor":205000}}
+{"id":"X-en-020","lang":"en","libro":"S4a","con":"old debt","suelto":false,"q":"how much went to old debt in October?","clave":{"t":"suma","minor":460000}}
+{"id":"X-en-f5","lang":"en","libro":"S1a","con":"old debt","suelto":false,"q":"how much is left for old debt?","clave":{"t":"igual"}}
+{"id":"X-en-021","lang":"en","libro":"S2a","con":"my business","suelto":true,"q":"how much did I spend on my business last month?","clave":{"t":"suma","minor":23100}}
+{"id":"X-en-022","lang":"en","libro":"S3a","con":"my business","suelto":true,"q":"how much went to my business this year?","clave":{"t":"suma","minor":69600}}
+{"id":"X-en-023","lang":"en","libro":"S4a","con":"my business","suelto":true,"q":"how much did I pay for my business in the last three months?","clave":{"t":"suma","minor":119000}}
+{"id":"X-en-024","lang":"en","libro":"S1a","con":"my business","suelto":true,"q":"how much have i spent on my business in December","clave":{"t":"suma","minor":27700}}
+{"id":"X-en-f6","lang":"en","libro":"S2a","con":"my business","suelto":true,"q":"what is my business?","clave":{"t":"igual"}}
+{"id":"X-en-025","lang":"en","libro":"S3a","con":"petty cash","suelto":false,"q":"how much did I pay for petty cash in October?","clave":{"t":"suma","minor":41000}}
+{"id":"X-en-026","lang":"en","libro":"S4a","con":"petty cash","suelto":false,"q":"how much have i spent on petty cash in November 2026","clave":{"t":"suma","minor":460000}}
+{"id":"X-en-027","lang":"en","libro":"S1a","con":"petty cash","suelto":false,"q":"what did petty cash cost me last month?","clave":{"t":"suma","minor":69000}}
+{"id":"X-en-028","lang":"en","libro":"S2a","con":"petty cash","suelto":false,"q":"how much did I spend on petty cash this year?","clave":{"t":"suma","minor":430000}}
+{"id":"X-en-f7","lang":"en","libro":"S3a","con":"petty cash","suelto":false,"q":"how much did I spend on candles last month?","clave":{"t":"igual"}}
+{"id":"X-en-029","lang":"en","libro":"S4a","con":"spiritual retreat","suelto":true,"q":"what did spiritual retreat cost me in December?","clave":{"t":"suma","minor":38000}}
+{"id":"X-en-030","lang":"en","libro":"S1a","con":"spiritual retreat","suelto":true,"q":"how much did I spend on spiritual retreat last year?","clave":{"t":"suma","minor":148300}}
+{"id":"X-en-031","lang":"en","libro":"S2a","con":"spiritual retreat","suelto":true,"q":"how much went to spiritual retreat in October?","clave":{"t":"suma","minor":20800}}
+{"id":"X-en-032","lang":"en","libro":"S3a","con":"spiritual retreat","suelto":true,"q":"how much did I pay for spiritual retreat in November 2026?","clave":{"t":"suma","minor":28800}}
+{"id":"X-en-f8","lang":"en","libro":"S4a","con":"spiritual retreat","suelto":true,"q":"can I pay 150 for spiritual retreat?","clave":{"t":"igual"}}
+{"id":"X-en-033","lang":"en","libro":"S1a","con":"dental emergency","suelto":false,"q":"how much went to dental emergency this year?","clave":{"t":"suma","minor":69000}}
+{"id":"X-en-034","lang":"en","libro":"S2a","con":"dental emergency","suelto":false,"q":"how much did I pay for dental emergency in the last three months?","clave":{"t":"suma","minor":860000}}
+{"id":"X-en-035","lang":"en","libro":"S3a","con":"dental emergency","suelto":false,"q":"how much have i spent on dental emergency in December","clave":{"t":"suma","minor":41000}}
+{"id":"X-en-036","lang":"en","libro":"S4a","con":"dental emergency","suelto":false,"q":"what did dental emergency cost me last year?","clave":{"t":"suma","minor":2300000}}
+{"id":"X-en-f9","lang":"en","libro":"S1a","con":"dental emergency","suelto":false,"q":"how much is left for dental emergency?","clave":{"t":"igual"}}
+{"id":"X-en-037","lang":"en","libro":"S2a","con":"package shipping","suelto":true,"q":"how much have i spent on package shipping in November 2026","clave":{"t":"suma","minor":24200}}
+{"id":"X-en-038","lang":"en","libro":"S3a","con":"package shipping","suelto":true,"q":"what did package shipping cost me last month?","clave":{"t":"suma","minor":33600}}
+{"id":"X-en-039","lang":"en","libro":"S4a","con":"package shipping","suelto":true,"q":"how much did I spend on package shipping this year?","clave":{"t":"suma","minor":81000}}
+{"id":"X-en-040","lang":"en","libro":"S1a","con":"package shipping","suelto":true,"q":"how much went to package shipping in the last three months?","clave":{"t":"suma","minor":91400}}
+{"id":"X-en-f10","lang":"en","libro":"S2a","con":"package shipping","suelto":true,"q":"what is package shipping?","clave":{"t":"igual"}}
+{"id":"X-en-041","lang":"en","libro":"S3a","con":"water charge","suelto":false,"q":"how much did I spend on water charge last year?","clave":{"t":"suma","minor":205000}}
+{"id":"X-en-042","lang":"en","libro":"S4a","con":"water charge","suelto":false,"q":"how much went to water charge in October?","clave":{"t":"suma","minor":460000}}
+{"id":"X-en-043","lang":"en","libro":"S1a","con":"water charge","suelto":false,"q":"how much did I pay for water charge in November 2026?","clave":{"t":"suma","minor":69000}}
+{"id":"X-en-044","lang":"en","libro":"S2a","con":"water charge","suelto":false,"q":"how much have i spent on water charge last month","clave":{"t":"suma","minor":430000}}
+{"id":"X-en-f11","lang":"en","libro":"S3a","con":"water charge","suelto":false,"q":"how much did I spend on candles last month?","clave":{"t":"igual"}}
+{"id":"X-en-045","lang":"en","libro":"S4a","con":"city rate","suelto":true,"q":"how much did I pay for city rate in the last three months?","clave":{"t":"suma","minor":119000}}
+{"id":"X-en-046","lang":"en","libro":"S1a","con":"city rate","suelto":true,"q":"how much have i spent on city rate in December","clave":{"t":"suma","minor":27700}}
+{"id":"X-en-047","lang":"en","libro":"S2a","con":"city rate","suelto":true,"q":"what did city rate cost me last year?","clave":{"t":"suma","minor":241800}}
+{"id":"X-en-048","lang":"en","libro":"S3a","con":"city rate","suelto":true,"q":"how much did I spend on city rate in October?","clave":{"t":"suma","minor":26400}}
+{"id":"X-en-f12","lang":"en","libro":"S4a","con":"city rate","suelto":true,"q":"can I pay 150 for city rate?","clave":{"t":"igual"}}
+{"id":"X-en-049","lang":"en","libro":"S1a","con":"oil change","suelto":false,"q":"what did oil change cost me last month?","clave":{"t":"suma","minor":69000}}
+{"id":"X-en-050","lang":"en","libro":"S2a","con":"oil change","suelto":false,"q":"how much did I spend on oil change this year?","clave":{"t":"suma","minor":430000}}
+{"id":"X-en-051","lang":"en","libro":"S3a","con":"oil change","suelto":false,"q":"how much went to oil change in the last three months?","clave":{"t":"suma","minor":123000}}
+{"id":"X-en-052","lang":"en","libro":"S4a","con":"oil change","suelto":false,"q":"how much did I pay for oil change in December?","clave":{"t":"suma","minor":460000}}
+{"id":"X-en-f13","lang":"en","libro":"S1a","con":"oil change","suelto":false,"q":"how much is left for oil change?","clave":{"t":"igual"}}
+{"id":"X-en-053","lang":"en","libro":"S2a","con":"wedding budget","suelto":true,"q":"how much went to wedding budget in October?","clave":{"t":"suma","minor":20800}}
+{"id":"X-en-054","lang":"en","libro":"S3a","con":"wedding budget","suelto":true,"q":"how much did I pay for wedding budget in November 2026?","clave":{"t":"suma","minor":28800}}
+{"id":"X-en-055","lang":"en","libro":"S4a","con":"wedding budget","suelto":true,"q":"how much have i spent on wedding budget last month","clave":{"t":"suma","minor":36300}}
+{"id":"X-en-056","lang":"en","libro":"S1a","con":"wedding budget","suelto":true,"q":"what did wedding budget cost me this year?","clave":{"t":"suma","minor":63700}}
+{"id":"X-en-f14","lang":"en","libro":"S2a","con":"wedding budget","suelto":true,"q":"what is wedding budget?","clave":{"t":"igual"}}
+{"id":"X-en-057","lang":"en","libro":"S3a","con":"library loan","suelto":false,"q":"how much have i spent on library loan in December","clave":{"t":"suma","minor":41000}}
+{"id":"X-en-058","lang":"en","libro":"S4a","con":"library loan","suelto":false,"q":"what did library loan cost me last year?","clave":{"t":"suma","minor":2300000}}
+{"id":"X-en-059","lang":"en","libro":"S1a","con":"library loan","suelto":false,"q":"how much did I spend on library loan in October?","clave":{"t":"suma","minor":69000}}
+{"id":"X-en-060","lang":"en","libro":"S2a","con":"library loan","suelto":false,"q":"how much went to library loan in November 2026?","clave":{"t":"suma","minor":430000}}
+{"id":"X-en-f15","lang":"en","libro":"S3a","con":"library loan","suelto":false,"q":"how much did I spend on candles last month?","clave":{"t":"igual"}}
+{"id":"X-en-061","lang":"en","libro":"S4a","con":"cash","suelto":true,"q":"how much did I spend on cash this year?","clave":{"t":"suma","minor":81000}}
+{"id":"X-en-062","lang":"en","libro":"S1a","con":"cash","suelto":true,"q":"how much went to cash in the last three months?","clave":{"t":"suma","minor":91400}}
+{"id":"X-en-063","lang":"en","libro":"S2a","con":"cash","suelto":true,"q":"how much did I pay for cash in December?","clave":{"t":"suma","minor":19800}}
+{"id":"X-en-064","lang":"en","libro":"S3a","con":"cash","suelto":true,"q":"how much have i spent on cash last year","clave":{"t":"suma","minor":221100}}
+{"id":"X-en-f16","lang":"en","libro":"S4a","con":"cash","suelto":true,"q":"can I pay 150 for cash?","clave":{"t":"igual"}}
+{"id":"X-en-065","lang":"en","libro":"S1a","con":"meals","suelto":false,"q":"how much did I pay for meals in November 2026?","clave":{"t":"suma","minor":69000}}
+{"id":"X-en-066","lang":"en","libro":"S2a","con":"meals","suelto":false,"q":"how much have i spent on meals last month","clave":{"t":"suma","minor":430000}}
+{"id":"X-en-067","lang":"en","libro":"S3a","con":"meals","suelto":false,"q":"what did meals cost me this year?","clave":{"t":"suma","minor":82000}}
+{"id":"X-en-068","lang":"en","libro":"S4a","con":"meals","suelto":false,"q":"how much did I spend on meals in the last three months?","clave":{"t":"suma","minor":920000}}
+{"id":"X-en-f17","lang":"en","libro":"S1a","con":"meals","suelto":false,"q":"how much is left for meals?","clave":{"t":"igual"}}
+{"id":"X-en-069","lang":"en","libro":"S2a","con":"old bill","suelto":true,"q":"what did old bill cost me last year?","clave":{"t":"suma","minor":241800}}
+{"id":"X-en-070","lang":"en","libro":"S3a","con":"old bill","suelto":true,"q":"how much did I spend on old bill in October?","clave":{"t":"suma","minor":26400}}
+{"id":"X-en-071","lang":"en","libro":"S4a","con":"old bill","suelto":true,"q":"how much went to old bill in November 2026?","clave":{"t":"suma","minor":32800}}
+{"id":"X-en-072","lang":"en","libro":"S1a","con":"old bill","suelto":true,"q":"how much did I pay for old bill last month?","clave":{"t":"suma","minor":30700}}
+{"id":"X-en-f18","lang":"en","libro":"S2a","con":"old bill","suelto":true,"q":"what is old bill?","clave":{"t":"igual"}}
+{"id":"X-en-073","lang":"en","libro":"S3a","con":"notebook","suelto":false,"q":"how much went to notebook in the last three months?","clave":{"t":"suma","minor":123000}}
+{"id":"X-en-074","lang":"en","libro":"S4a","con":"notebook","suelto":false,"q":"how much did I pay for notebook in December?","clave":{"t":"suma","minor":460000}}
+{"id":"X-en-075","lang":"en","libro":"S1a","con":"notebook","suelto":false,"q":"how much have i spent on notebook last year","clave":{"t":"suma","minor":345000}}
+{"id":"X-en-076","lang":"en","libro":"S2a","con":"notebook","suelto":false,"q":"what did notebook cost me in October?","clave":{"t":"suma","minor":430000}}
+{"id":"X-en-f19","lang":"en","libro":"S3a","con":"notebook","suelto":false,"q":"how much did I spend on candles last month?","clave":{"t":"igual"}}
+{"id":"X-en-077","lang":"en","libro":"S4a","con":"office fund","suelto":true,"q":"how much have i spent on office fund last month","clave":{"t":"suma","minor":36300}}
+{"id":"X-en-078","lang":"en","libro":"S1a","con":"office fund","suelto":true,"q":"what did office fund cost me this year?","clave":{"t":"suma","minor":63700}}
+{"id":"X-en-079","lang":"en","libro":"S2a","con":"office fund","suelto":true,"q":"how much did I spend on office fund in the last three months?","clave":{"t":"suma","minor":67200}}
+{"id":"X-en-080","lang":"en","libro":"S3a","con":"office fund","suelto":true,"q":"how much went to office fund in December?","clave":{"t":"suma","minor":31200}}
+{"id":"X-en-f20","lang":"en","libro":"S4a","con":"office fund","suelto":true,"q":"can I pay 150 for office fund?","clave":{"t":"igual"}}
+{"id":"X-en-081","lang":"en","libro":"S1a","con":"bank interest","suelto":false,"q":"how much did I spend on bank interest in October?","clave":{"t":"suma","minor":69000}}
+{"id":"X-en-082","lang":"en","libro":"S2a","con":"bank interest","suelto":false,"q":"how much went to bank interest in November 2026?","clave":{"t":"suma","minor":430000}}
+{"id":"X-en-083","lang":"en","libro":"S3a","con":"bank interest","suelto":false,"q":"how much did I pay for bank interest last month?","clave":{"t":"suma","minor":41000}}
+{"id":"X-en-084","lang":"en","libro":"S4a","con":"bank interest","suelto":false,"q":"how much have i spent on bank interest this year","clave":{"t":"suma","minor":460000}}
+{"id":"X-en-f21","lang":"en","libro":"S1a","con":"bank interest","suelto":false,"q":"how much is left for bank interest?","clave":{"t":"igual"}}
+{"id":"X-en-085","lang":"en","libro":"S2a","con":"building dues","suelto":true,"q":"how much did I pay for building dues in December?","clave":{"t":"suma","minor":19800}}
+{"id":"X-en-086","lang":"en","libro":"S3a","con":"building dues","suelto":true,"q":"how much have i spent on building dues last year","clave":{"t":"suma","minor":221100}}
+{"id":"X-en-087","lang":"en","libro":"S4a","con":"building dues","suelto":true,"q":"what did building dues cost me in October?","clave":{"t":"suma","minor":35400}}
+{"id":"X-en-088","lang":"en","libro":"S1a","con":"building dues","suelto":true,"q":"how much did I spend on building dues in November 2026?","clave":{"t":"suma","minor":24100}}
+{"id":"X-en-f22","lang":"en","libro":"S2a","con":"building dues","suelto":true,"q":"what is building dues?","clave":{"t":"igual"}}
+{"id":"X-en-089","lang":"en","libro":"S3a","con":"sales goal","suelto":false,"q":"what did sales goal cost me this year?","clave":{"t":"suma","minor":82000}}
+{"id":"X-en-090","lang":"en","libro":"S4a","con":"sales goal","suelto":false,"q":"how much did I spend on sales goal in the last three months?","clave":{"t":"suma","minor":920000}}
+{"id":"X-en-091","lang":"en","libro":"S1a","con":"sales goal","suelto":false,"q":"how much went to sales goal in December?","clave":{"t":"suma","minor":69000}}
+{"id":"X-en-092","lang":"en","libro":"S2a","con":"sales goal","suelto":false,"q":"how much did I pay for sales goal last year?","clave":{"t":"suma","minor":2150000}}
+{"id":"X-en-f23","lang":"en","libro":"S3a","con":"sales goal","suelto":false,"q":"how much did I spend on candles last month?","clave":{"t":"igual"}}
+{"id":"X-en-093","lang":"en","libro":"S4a","con":"park entry","suelto":true,"q":"how much went to park entry in November 2026?","clave":{"t":"suma","minor":32800}}
+{"id":"X-en-094","lang":"en","libro":"S1a","con":"park entry","suelto":true,"q":"how much did I pay for park entry last month?","clave":{"t":"suma","minor":30700}}
+{"id":"X-en-095","lang":"en","libro":"S2a","con":"park entry","suelto":true,"q":"how much have i spent on park entry this year","clave":{"t":"suma","minor":47400}}
+{"id":"X-en-096","lang":"en","libro":"S3a","con":"park entry","suelto":true,"q":"what did park entry cost me in the last three months?","clave":{"t":"suma","minor":100800}}
+{"id":"X-en-f24","lang":"en","libro":"S4a","con":"park entry","suelto":true,"q":"can I pay 150 for park entry?","clave":{"t":"igual"}}
