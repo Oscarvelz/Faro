@@ -163,19 +163,22 @@ class AsesorEmuTest {
         bmp.recycle()
     }
 
+    /** Todas las raíces visibles: la ventana «activa» de accesibilidad se
+     *  queda a veces con la tarea anterior; las tarjetas del shell viven
+     *  en su propia tarea y hay que buscarlas entre todas las ventanas. */
+    private fun raices(): List<android.view.accessibility.AccessibilityNodeInfo> =
+        instr.uiAutomation.windows.mapNotNull { it.root }
+
     private fun esperaNodos(clase: String, segundos: Int = 30): List<android.view.accessibility.AccessibilityNodeInfo> {
         val limite = System.currentTimeMillis() + segundos * 1000L
         while (System.currentTimeMillis() < limite) {
-            val raiz = instr.uiAutomation.rootInActiveWindow
-            if (raiz != null) {
-                val out = mutableListOf<android.view.accessibility.AccessibilityNodeInfo>()
-                fun camina(n: android.view.accessibility.AccessibilityNodeInfo) {
-                    if (n.className?.toString()?.contains(clase) == true) out.add(n)
-                    for (i in 0 until n.childCount) n.getChild(i)?.let { camina(it) }
-                }
-                camina(raiz)
-                if (out.isNotEmpty()) return out
+            val out = mutableListOf<android.view.accessibility.AccessibilityNodeInfo>()
+            fun camina(n: android.view.accessibility.AccessibilityNodeInfo) {
+                if (n.className?.toString()?.contains(clase) == true) out.add(n)
+                for (i in 0 until n.childCount) n.getChild(i)?.let { camina(it) }
             }
+            raices().forEach { camina(it) }
+            if (out.isNotEmpty()) return out
             Thread.sleep(600)
         }
         fail("no apareció ningún nodo $clase")
@@ -185,10 +188,11 @@ class AsesorEmuTest {
     private fun nodoConTexto(texto: String, segundos: Int = 30): android.view.accessibility.AccessibilityNodeInfo {
         val limite = System.currentTimeMillis() + segundos * 1000L
         while (System.currentTimeMillis() < limite) {
-            val hallados = instr.uiAutomation.rootInActiveWindow
-                ?.findAccessibilityNodeInfosByText(texto) ?: emptyList()
-            val n = hallados.firstOrNull { it.text?.toString() == texto }
-            if (n != null) return n
+            for (raiz in raices()) {
+                val n = raiz.findAccessibilityNodeInfosByText(texto)
+                    .firstOrNull { it.text?.toString() == texto }
+                if (n != null) return n
+            }
             Thread.sleep(600)
         }
         fail("no apareció el texto «$texto»")
