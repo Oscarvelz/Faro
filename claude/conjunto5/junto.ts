@@ -1,0 +1,5 @@
+/* TODO LO PROPUESTO, JUNTO, tercera: la cuenta (../monto-4) → el veto de los dictados (../dictado) → ../pague-2 → ../conjunto3 → y detrás ../vuelta-4, que revisa lo que rehicieron las demás. Devuelve quién habla; null es el motor solo. */
+import { junto } from "../conjunto3/junto.ts"; import { veta } from "../dictado/pieza.ts"; import { monto4 } from "../monto-4/pieza.ts"; import { pague2 } from "../pague-2/pieza.ts"; import type { Toma } from "../segundos/fila.ts"; import { vuelta4 } from "../vuelta-4/pieza.ts"; type A = "es" | "en";
+/** Sin la cuenta ni el veto: lo que habla en cada turno de una charla. */
+export function detras(q: string, a: A, h: string, l: any, dice: (q: string) => any): Toma { return (pague2(q, a, h, l) as Toma) ?? (vuelta4(q, a, h, junto(q, a, h, l, dice).toma as any, dice, l) as Toma); }
+export function junto5(q: string, a: A, h: string, l: any, dice: (q: string) => any): Toma { const m = monto4(q, a, h, dice); if (m) return { de: m.de, respuesta: m.respuesta }; if (veta(q, a, dice)) return null; return detras(q, a, h, l, dice); }

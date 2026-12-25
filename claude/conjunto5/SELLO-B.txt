@@ -1,0 +1,8 @@
+# Sello B · 2026-12-25T21:01:04Z · junto, charla, corredor y pronóstico, antes de correr
+ad3c7bca06ce06d13ce690cca75aac385222e2be2e250bf601392743e7cf95a9  junto.ts
+b606f0571e3ea9d03b926fb3883094e5b64198337e4f4a41c11ae71637578456  charla.ts
+d6961e858d49eabcf5fcf22d6537e6f8398ab6f0f4b7d28f1e8b6403aeb1629b  corre.ts
+1deea8ebd2b2af3b16605f32380df016c75a59dae7f4b81fcaa4e829709f5f29  conjunto5.test.ts
+eafb3d14b774f15d0bd8165f2b4c297e0a337a94de0628b6137ec912d8a558c3  PRONOSTICO.md
+6fe3c212041f264ae8a55c61712b832950560bb7080267a7962efecb51e5c355  ../pague-2/pieza.ts
+2fccc6dbc565d2ba00472e1c41f82dd472b1745f553a46ebb79dacabff8646da  ../vuelta-4/pieza.ts
