@@ -1,0 +1,3 @@
+import { test } from "node:test"; import assert from "node:assert/strict"; import { readFileSync } from "node:fs"; import { vigila } from "../taller/vigila.ts"; import { oye } from "./oido.ts";
+const T = (p: string) => readFileSync(new URL(p, import.meta.url), "utf8").trim().split("\n"); const F = T("pesos/frases.jsonl").map((l) => JSON.parse(l)); vigila(import.meta.url, F.map((f) => f[1]));
+test("el oído se sabe las frases con las que aprendió: al menos 95 de cada 100", () => { for (const a of ["es", "en"] as const) { const L = F.filter((f, i) => f[0] === a && i % 7 === 0), b = L.filter((f) => oye(f[1], a).fam === f[2]).length; assert.ok(b / L.length >= 0.95, `${a} ${b}/${L.length}`); } });

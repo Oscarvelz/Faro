@@ -194,3 +194,14 @@ si ahorro {N} al mes, ¿cuánto [tengo|junto] en [un año|{N} meses]
 [quiero|necesito] [juntar|ahorrar] {N} [en {N} meses|para diciembre], ¿cuánto al mes
 [¿|]cuándo [termino de pagar|acabo de pagar|salgo de] [mi deuda|el préstamo|la tarjeta]
 [¿|]en qué [gasto más|categoría gasto más|día gasto más|tienda compro más]
+= altura
+[¿|][voy|estoy|llevo] [gastando |gastado |][más|menos|igual|parecido] que [el mes pasado|el mes anterior|en {M}] [a estas alturas|a esta fecha|a este día|hasta hoy|por estas fechas|]
+[¿|]cómo voy [comparado con|contra|frente a|respecto a] [el mes pasado|el mes anterior|{M}]
+[¿|][a estas alturas|a esta fecha|para este día] del mes [pasado|anterior], [cuánto llevaba gastado|llevaba más gastado|había gastado más|iba peor]
+[¿|]voy [mejor|peor|más rápido|más lento] que [el mes pasado|el mes anterior|en {M}]
+[compara|compárame] [este mes|lo que llevo] con [el mes pasado|el anterior] a [la misma fecha|estas alturas]
+! altura
+[¿|]cuánto gasté [el mes pasado|el mes anterior|en {M}]
+[¿|]gané [más|menos] que [el mes pasado|en {M}]
+[¿|]cómo [voy|va todo|me va][ hoy| este mes|]
+[¿|]en qué gasté más que [el mes pasado|en {M}]

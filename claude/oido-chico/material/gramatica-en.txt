@@ -194,3 +194,14 @@ how many times did I [go to the store|buy coffee|go to the pharmacy] [this month
 [I want to|I need to] [save|build up] {N} [in {N} months|by December], how much a month
 when do I [finish paying|get out of] [my debt|the loan|the card]
 [what|which category|which day|which store] do I spend the most [on|at|]
+= altura
+[am I|have I been|am I going] [spending |][more|less|about the same] than [last month|the month before|in {M}] [at this point|by this date|by this day|so far|around this time|]
+how am I doing [compared to|against|versus|next to] [last month|the month before|{M}]
+[at this point|by this date|by this day] [last month|in the month before], [how much had I spent|had I spent more|was I worse off]
+am I [better|worse|faster|slower] than [last month|the month before|in {M}]
+[compare|compare for me] [this month|what I've spent] with [last month|the one before] [at the same date|at this point]
+! altura
+how much did I spend [last month|the month before|in {M}]
+did I earn [more|less] than [last month|in {M}]
+how [am I doing|is everything going|am I][ today| this month|]
+what did I spend more on than [last month|in {M}]

@@ -250,7 +250,6 @@ siguiendo así, ¿cuánto gastaré en el mes?
 ¿cuánto voy a ganar este mes?
 ¿a qué hora cierra el banco?
 ¿en cuánto cierro si gasto 300 más?
-¿cuánto voy a tener ahorrado a fin de año?
 ¿cuánto gastaré en comida este mes?
 ¿cuánto falta para fin de mes?
 ¿cómo termina el año mi hermana?
