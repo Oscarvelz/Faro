@@ -1,0 +1,272 @@
+{"id":"P-000","libro":"F1","lang":"es","zona":"cabe","dia":"sin día","q":"¿me alcanza para 4656?","clave":{"si":true,"resto":698500,"prog":2150}}
+{"id":"P-001","libro":"F1","lang":"es","zona":"cabe","dia":"sin día","q":"¿me alcanza para C$4656?","clave":{"si":true,"resto":698500,"prog":2150}}
+{"id":"P-002","libro":"F1","lang":"es","zona":"cabe","dia":"sin día","q":"¿me alcanza para C$4656.50?","clave":{"si":true,"resto":698450,"prog":2150}}
+{"id":"P-003","libro":"F1","lang":"es","zona":"cabe","dia":"sin día","q":"¿me alcanza para $127?","clave":{"si":true,"resto":699026,"prog":2150}}
+{"id":"P-004","libro":"F1","lang":"es","zona":"cabe","dia":"antes","q":"¿podré pagar 4656 el 20?","clave":{"si":true,"resto":698500,"prog":2150}}
+{"id":"P-005","libro":"F1","lang":"es","zona":"cabe","dia":"después","q":"¿podré pagar C$4656 el 29?","clave":{"si":true,"resto":698500,"prog":2150}}
+{"id":"P-006","libro":"F1","lang":"es","zona":"cabe","dia":"antes","q":"¿podré pagar C$4656.50 el 20?","clave":{"si":true,"resto":698450,"prog":2150}}
+{"id":"P-007","libro":"F1","lang":"es","zona":"cabe","dia":"después","q":"¿podré pagar $127 el 29?","clave":{"si":true,"resto":699026,"prog":2150}}
+{"id":"P-008","libro":"F1","lang":"es","zona":"cabe","dia":"sin día","q":"¿puedo cubrir 4656?","clave":{"si":true,"resto":698500,"prog":2150}}
+{"id":"P-009","libro":"F1","lang":"es","zona":"cabe","dia":"sin día","q":"¿puedo cubrir C$4656?","clave":{"si":true,"resto":698500,"prog":2150}}
+{"id":"P-010","libro":"F1","lang":"es","zona":"cabe","dia":"sin día","q":"¿puedo cubrir C$4656.50?","clave":{"si":true,"resto":698450,"prog":2150}}
+{"id":"P-011","libro":"F1","lang":"es","zona":"cabe","dia":"sin día","q":"¿puedo cubrir $127?","clave":{"si":true,"resto":699026,"prog":2150}}
+{"id":"P-012","libro":"F1","lang":"es","zona":"cabe","dia":"antes","q":"¿puedo pagar 4656 el 20?","clave":{"si":true,"resto":698500,"prog":2150}}
+{"id":"P-013","libro":"F1","lang":"es","zona":"cabe","dia":"después","q":"¿puedo pagar C$4656 el 29?","clave":{"si":true,"resto":698500,"prog":2150}}
+{"id":"P-014","libro":"F1","lang":"es","zona":"cabe","dia":"antes","q":"¿puedo pagar C$4656.50 el 20?","clave":{"si":true,"resto":698450,"prog":2150}}
+{"id":"P-015","libro":"F1","lang":"es","zona":"cabe","dia":"después","q":"¿puedo pagar $127 el 29?","clave":{"si":true,"resto":699026,"prog":2150}}
+{"id":"P-016","libro":"F1","lang":"es","zona":"trampa","dia":"sin día","q":"¿me alcanza para 12824?","clave":{"si":false,"resto":-118300,"prog":2150}}
+{"id":"P-017","libro":"F1","lang":"es","zona":"trampa","dia":"sin día","q":"¿me alcanza para C$12824?","clave":{"si":false,"resto":-118300,"prog":2150}}
+{"id":"P-018","libro":"F1","lang":"es","zona":"trampa","dia":"sin día","q":"¿me alcanza para C$12824.50?","clave":{"si":false,"resto":-118350,"prog":2150}}
+{"id":"P-019","libro":"F1","lang":"es","zona":"trampa","dia":"sin día","q":"¿me alcanza para $350?","clave":{"si":false,"resto":-117600,"prog":2150}}
+{"id":"P-020","libro":"F1","lang":"es","zona":"trampa","dia":"antes","q":"¿podré pagar 12824 el 20?","clave":{"si":false,"resto":-118300,"prog":2150}}
+{"id":"P-021","libro":"F1","lang":"es","zona":"trampa","dia":"después","q":"¿podré pagar C$12824 el 29?","clave":{"si":false,"resto":-118300,"prog":2150}}
+{"id":"P-022","libro":"F1","lang":"es","zona":"trampa","dia":"antes","q":"¿podré pagar C$12824.50 el 20?","clave":{"si":false,"resto":-118350,"prog":2150}}
+{"id":"P-023","libro":"F1","lang":"es","zona":"trampa","dia":"después","q":"¿podré pagar $350 el 29?","clave":{"si":false,"resto":-117600,"prog":2150}}
+{"id":"P-024","libro":"F1","lang":"es","zona":"trampa","dia":"sin día","q":"¿puedo cubrir 12824?","clave":{"si":false,"resto":-118300,"prog":2150}}
+{"id":"P-025","libro":"F1","lang":"es","zona":"trampa","dia":"sin día","q":"¿puedo cubrir C$12824?","clave":{"si":false,"resto":-118300,"prog":2150}}
+{"id":"P-026","libro":"F1","lang":"es","zona":"trampa","dia":"sin día","q":"¿puedo cubrir C$12824.50?","clave":{"si":false,"resto":-118350,"prog":2150}}
+{"id":"P-027","libro":"F1","lang":"es","zona":"trampa","dia":"sin día","q":"¿puedo cubrir $350?","clave":{"si":false,"resto":-117600,"prog":2150}}
+{"id":"P-028","libro":"F1","lang":"es","zona":"trampa","dia":"antes","q":"¿puedo pagar 12824 el 20?","clave":{"si":false,"resto":-118300,"prog":2150}}
+{"id":"P-029","libro":"F1","lang":"es","zona":"trampa","dia":"después","q":"¿puedo pagar C$12824 el 29?","clave":{"si":false,"resto":-118300,"prog":2150}}
+{"id":"P-030","libro":"F1","lang":"es","zona":"trampa","dia":"antes","q":"¿puedo pagar C$12824.50 el 20?","clave":{"si":false,"resto":-118350,"prog":2150}}
+{"id":"P-031","libro":"F1","lang":"es","zona":"trampa","dia":"después","q":"¿puedo pagar $350 el 29?","clave":{"si":false,"resto":-117600,"prog":2150}}
+{"id":"P-032","libro":"F1","lang":"es","zona":"no cabe","dia":"sin día","q":"¿me alcanza para 17928?","clave":{"si":false,"resto":-628700,"prog":2150}}
+{"id":"P-033","libro":"F1","lang":"es","zona":"no cabe","dia":"sin día","q":"¿me alcanza para C$17928?","clave":{"si":false,"resto":-628700,"prog":2150}}
+{"id":"P-034","libro":"F1","lang":"es","zona":"no cabe","dia":"sin día","q":"¿me alcanza para C$17928.50?","clave":{"si":false,"resto":-628750,"prog":2150}}
+{"id":"P-035","libro":"F1","lang":"es","zona":"no cabe","dia":"sin día","q":"¿me alcanza para $490?","clave":{"si":false,"resto":-630280,"prog":2150}}
+{"id":"P-036","libro":"F1","lang":"es","zona":"no cabe","dia":"antes","q":"¿podré pagar 17928 el 20?","clave":{"si":false,"resto":-628700,"prog":2150}}
+{"id":"P-037","libro":"F1","lang":"es","zona":"no cabe","dia":"después","q":"¿podré pagar C$17928 el 29?","clave":{"si":false,"resto":-628700,"prog":2150}}
+{"id":"P-038","libro":"F1","lang":"es","zona":"no cabe","dia":"antes","q":"¿podré pagar C$17928.50 el 20?","clave":{"si":false,"resto":-628750,"prog":2150}}
+{"id":"P-039","libro":"F1","lang":"es","zona":"no cabe","dia":"después","q":"¿podré pagar $490 el 29?","clave":{"si":false,"resto":-630280,"prog":2150}}
+{"id":"P-040","libro":"F1","lang":"es","zona":"no cabe","dia":"sin día","q":"¿puedo cubrir 17928?","clave":{"si":false,"resto":-628700,"prog":2150}}
+{"id":"P-041","libro":"F1","lang":"es","zona":"no cabe","dia":"sin día","q":"¿puedo cubrir C$17928?","clave":{"si":false,"resto":-628700,"prog":2150}}
+{"id":"P-042","libro":"F1","lang":"es","zona":"no cabe","dia":"sin día","q":"¿puedo cubrir C$17928.50?","clave":{"si":false,"resto":-628750,"prog":2150}}
+{"id":"P-043","libro":"F1","lang":"es","zona":"no cabe","dia":"sin día","q":"¿puedo cubrir $490?","clave":{"si":false,"resto":-630280,"prog":2150}}
+{"id":"P-044","libro":"F1","lang":"es","zona":"no cabe","dia":"antes","q":"¿puedo pagar 17928 el 20?","clave":{"si":false,"resto":-628700,"prog":2150}}
+{"id":"P-045","libro":"F1","lang":"es","zona":"no cabe","dia":"después","q":"¿puedo pagar C$17928 el 29?","clave":{"si":false,"resto":-628700,"prog":2150}}
+{"id":"P-046","libro":"F1","lang":"es","zona":"no cabe","dia":"antes","q":"¿puedo pagar C$17928.50 el 20?","clave":{"si":false,"resto":-628750,"prog":2150}}
+{"id":"P-047","libro":"F1","lang":"es","zona":"no cabe","dia":"después","q":"¿puedo pagar $490 el 29?","clave":{"si":false,"resto":-630280,"prog":2150}}
+{"id":"P-048","libro":"F2","lang":"es","zona":"cabe","dia":"sin día","q":"¿me alcanza para 104?","clave":{"si":true,"resto":15600,"prog":90}}
+{"id":"P-049","libro":"F2","lang":"es","zona":"cabe","dia":"sin día","q":"¿me alcanza para $104?","clave":{"si":true,"resto":15600,"prog":90}}
+{"id":"P-050","libro":"F2","lang":"es","zona":"cabe","dia":"sin día","q":"¿me alcanza para $104.50?","clave":{"si":true,"resto":15550,"prog":90}}
+{"id":"P-051","libro":"F2","lang":"es","zona":"cabe","dia":"sin día","q":"¿me alcanza para C$3822?","clave":{"si":true,"resto":15600,"prog":90}}
+{"id":"P-052","libro":"F2","lang":"es","zona":"cabe","dia":"antes","q":"¿podré pagar 104 el 20?","clave":{"si":true,"resto":15600,"prog":90}}
+{"id":"P-053","libro":"F2","lang":"es","zona":"cabe","dia":"después","q":"¿podré pagar $104 el 29?","clave":{"si":true,"resto":15600,"prog":90}}
+{"id":"P-054","libro":"F2","lang":"es","zona":"cabe","dia":"antes","q":"¿podré pagar $104.50 el 20?","clave":{"si":true,"resto":15550,"prog":90}}
+{"id":"P-055","libro":"F2","lang":"es","zona":"cabe","dia":"después","q":"¿podré pagar C$3822 el 29?","clave":{"si":true,"resto":15600,"prog":90}}
+{"id":"P-056","libro":"F2","lang":"es","zona":"cabe","dia":"sin día","q":"¿puedo cubrir 104?","clave":{"si":true,"resto":15600,"prog":90}}
+{"id":"P-057","libro":"F2","lang":"es","zona":"cabe","dia":"sin día","q":"¿puedo cubrir $104?","clave":{"si":true,"resto":15600,"prog":90}}
+{"id":"P-058","libro":"F2","lang":"es","zona":"cabe","dia":"sin día","q":"¿puedo cubrir $104.50?","clave":{"si":true,"resto":15550,"prog":90}}
+{"id":"P-059","libro":"F2","lang":"es","zona":"cabe","dia":"sin día","q":"¿puedo cubrir C$3822?","clave":{"si":true,"resto":15600,"prog":90}}
+{"id":"P-060","libro":"F2","lang":"es","zona":"cabe","dia":"antes","q":"¿puedo pagar 104 el 20?","clave":{"si":true,"resto":15600,"prog":90}}
+{"id":"P-061","libro":"F2","lang":"es","zona":"cabe","dia":"después","q":"¿puedo pagar $104 el 29?","clave":{"si":true,"resto":15600,"prog":90}}
+{"id":"P-062","libro":"F2","lang":"es","zona":"cabe","dia":"antes","q":"¿puedo pagar $104.50 el 20?","clave":{"si":true,"resto":15550,"prog":90}}
+{"id":"P-063","libro":"F2","lang":"es","zona":"cabe","dia":"después","q":"¿puedo pagar C$3822 el 29?","clave":{"si":true,"resto":15600,"prog":90}}
+{"id":"P-064","libro":"F2","lang":"es","zona":"trampa","dia":"sin día","q":"¿me alcanza para 310?","clave":{"si":false,"resto":-5000,"prog":90}}
+{"id":"P-065","libro":"F2","lang":"es","zona":"trampa","dia":"sin día","q":"¿me alcanza para $310?","clave":{"si":false,"resto":-5000,"prog":90}}
+{"id":"P-066","libro":"F2","lang":"es","zona":"trampa","dia":"sin día","q":"¿me alcanza para $310.50?","clave":{"si":false,"resto":-5050,"prog":90}}
+{"id":"P-067","libro":"F2","lang":"es","zona":"trampa","dia":"sin día","q":"¿me alcanza para C$11374?","clave":{"si":false,"resto":-4950,"prog":90}}
+{"id":"P-068","libro":"F2","lang":"es","zona":"trampa","dia":"antes","q":"¿podré pagar 310 el 20?","clave":{"si":false,"resto":-5000,"prog":90}}
+{"id":"P-069","libro":"F2","lang":"es","zona":"trampa","dia":"después","q":"¿podré pagar $310 el 29?","clave":{"si":false,"resto":-5000,"prog":90}}
+{"id":"P-070","libro":"F2","lang":"es","zona":"trampa","dia":"antes","q":"¿podré pagar $310.50 el 20?","clave":{"si":false,"resto":-5050,"prog":90}}
+{"id":"P-071","libro":"F2","lang":"es","zona":"trampa","dia":"después","q":"¿podré pagar C$11374 el 29?","clave":{"si":false,"resto":-4950,"prog":90}}
+{"id":"P-072","libro":"F2","lang":"es","zona":"trampa","dia":"sin día","q":"¿puedo cubrir 310?","clave":{"si":false,"resto":-5000,"prog":90}}
+{"id":"P-073","libro":"F2","lang":"es","zona":"trampa","dia":"sin día","q":"¿puedo cubrir $310?","clave":{"si":false,"resto":-5000,"prog":90}}
+{"id":"P-074","libro":"F2","lang":"es","zona":"trampa","dia":"sin día","q":"¿puedo cubrir $310.50?","clave":{"si":false,"resto":-5050,"prog":90}}
+{"id":"P-075","libro":"F2","lang":"es","zona":"trampa","dia":"sin día","q":"¿puedo cubrir C$11374?","clave":{"si":false,"resto":-4950,"prog":90}}
+{"id":"P-076","libro":"F2","lang":"es","zona":"trampa","dia":"antes","q":"¿puedo pagar 310 el 20?","clave":{"si":false,"resto":-5000,"prog":90}}
+{"id":"P-077","libro":"F2","lang":"es","zona":"trampa","dia":"después","q":"¿puedo pagar $310 el 29?","clave":{"si":false,"resto":-5000,"prog":90}}
+{"id":"P-078","libro":"F2","lang":"es","zona":"trampa","dia":"antes","q":"¿puedo pagar $310.50 el 20?","clave":{"si":false,"resto":-5050,"prog":90}}
+{"id":"P-079","libro":"F2","lang":"es","zona":"trampa","dia":"después","q":"¿puedo pagar C$11374 el 29?","clave":{"si":false,"resto":-4950,"prog":90}}
+{"id":"P-080","libro":"F2","lang":"es","zona":"no cabe","dia":"sin día","q":"¿me alcanza para 455?","clave":{"si":false,"resto":-19500,"prog":90}}
+{"id":"P-081","libro":"F2","lang":"es","zona":"no cabe","dia":"sin día","q":"¿me alcanza para $455?","clave":{"si":false,"resto":-19500,"prog":90}}
+{"id":"P-082","libro":"F2","lang":"es","zona":"no cabe","dia":"sin día","q":"¿me alcanza para $455.50?","clave":{"si":false,"resto":-19550,"prog":90}}
+{"id":"P-083","libro":"F2","lang":"es","zona":"no cabe","dia":"sin día","q":"¿me alcanza para C$16721?","clave":{"si":false,"resto":-19499,"prog":90}}
+{"id":"P-084","libro":"F2","lang":"es","zona":"no cabe","dia":"antes","q":"¿podré pagar 455 el 20?","clave":{"si":false,"resto":-19500,"prog":90}}
+{"id":"P-085","libro":"F2","lang":"es","zona":"no cabe","dia":"después","q":"¿podré pagar $455 el 29?","clave":{"si":false,"resto":-19500,"prog":90}}
+{"id":"P-086","libro":"F2","lang":"es","zona":"no cabe","dia":"antes","q":"¿podré pagar $455.50 el 20?","clave":{"si":false,"resto":-19550,"prog":90}}
+{"id":"P-087","libro":"F2","lang":"es","zona":"no cabe","dia":"después","q":"¿podré pagar C$16721 el 29?","clave":{"si":false,"resto":-19499,"prog":90}}
+{"id":"P-088","libro":"F2","lang":"es","zona":"no cabe","dia":"sin día","q":"¿puedo cubrir 455?","clave":{"si":false,"resto":-19500,"prog":90}}
+{"id":"P-089","libro":"F2","lang":"es","zona":"no cabe","dia":"sin día","q":"¿puedo cubrir $455?","clave":{"si":false,"resto":-19500,"prog":90}}
+{"id":"P-090","libro":"F2","lang":"es","zona":"no cabe","dia":"sin día","q":"¿puedo cubrir $455.50?","clave":{"si":false,"resto":-19550,"prog":90}}
+{"id":"P-091","libro":"F2","lang":"es","zona":"no cabe","dia":"sin día","q":"¿puedo cubrir C$16721?","clave":{"si":false,"resto":-19499,"prog":90}}
+{"id":"P-092","libro":"F2","lang":"es","zona":"no cabe","dia":"antes","q":"¿puedo pagar 455 el 20?","clave":{"si":false,"resto":-19500,"prog":90}}
+{"id":"P-093","libro":"F2","lang":"es","zona":"no cabe","dia":"después","q":"¿puedo pagar $455 el 29?","clave":{"si":false,"resto":-19500,"prog":90}}
+{"id":"P-094","libro":"F2","lang":"es","zona":"no cabe","dia":"antes","q":"¿puedo pagar $455.50 el 20?","clave":{"si":false,"resto":-19550,"prog":90}}
+{"id":"P-095","libro":"F2","lang":"es","zona":"no cabe","dia":"después","q":"¿puedo pagar C$16721 el 29?","clave":{"si":false,"resto":-19499,"prog":90}}
+{"id":"P-096","libro":"F3","lang":"es","zona":"no cabe","dia":"sin día","q":"¿me alcanza para 700?","clave":{"si":false,"resto":-261000,"prog":400}}
+{"id":"P-097","libro":"F3","lang":"es","zona":"no cabe","dia":"sin día","q":"¿me alcanza para C$700?","clave":{"si":false,"resto":-261000,"prog":400}}
+{"id":"P-098","libro":"F3","lang":"es","zona":"no cabe","dia":"sin día","q":"¿me alcanza para C$700.50?","clave":{"si":false,"resto":-261050,"prog":400}}
+{"id":"P-099","libro":"F3","lang":"es","zona":"no cabe","dia":"sin día","q":"¿me alcanza para $19?","clave":{"si":false,"resto":-260445,"prog":400}}
+{"id":"P-100","libro":"F3","lang":"es","zona":"no cabe","dia":"antes","q":"¿podré pagar 700 el 20?","clave":{"si":false,"resto":-261000,"prog":400}}
+{"id":"P-101","libro":"F3","lang":"es","zona":"no cabe","dia":"después","q":"¿podré pagar C$700 el 29?","clave":{"si":false,"resto":-261000,"prog":400}}
+{"id":"P-102","libro":"F3","lang":"es","zona":"no cabe","dia":"antes","q":"¿podré pagar C$700.50 el 20?","clave":{"si":false,"resto":-261050,"prog":400}}
+{"id":"P-103","libro":"F3","lang":"es","zona":"no cabe","dia":"después","q":"¿podré pagar $19 el 29?","clave":{"si":false,"resto":-260445,"prog":400}}
+{"id":"P-104","libro":"F3","lang":"es","zona":"no cabe","dia":"sin día","q":"¿puedo cubrir 700?","clave":{"si":false,"resto":-261000,"prog":400}}
+{"id":"P-105","libro":"F3","lang":"es","zona":"no cabe","dia":"sin día","q":"¿puedo cubrir C$700?","clave":{"si":false,"resto":-261000,"prog":400}}
+{"id":"P-106","libro":"F3","lang":"es","zona":"no cabe","dia":"sin día","q":"¿puedo cubrir C$700.50?","clave":{"si":false,"resto":-261050,"prog":400}}
+{"id":"P-107","libro":"F3","lang":"es","zona":"no cabe","dia":"sin día","q":"¿puedo cubrir $19?","clave":{"si":false,"resto":-260445,"prog":400}}
+{"id":"P-108","libro":"F3","lang":"es","zona":"no cabe","dia":"antes","q":"¿puedo pagar 700 el 20?","clave":{"si":false,"resto":-261000,"prog":400}}
+{"id":"P-109","libro":"F3","lang":"es","zona":"no cabe","dia":"después","q":"¿puedo pagar C$700 el 29?","clave":{"si":false,"resto":-261000,"prog":400}}
+{"id":"P-110","libro":"F3","lang":"es","zona":"no cabe","dia":"antes","q":"¿puedo pagar C$700.50 el 20?","clave":{"si":false,"resto":-261050,"prog":400}}
+{"id":"P-111","libro":"F3","lang":"es","zona":"no cabe","dia":"después","q":"¿puedo pagar $19 el 29?","clave":{"si":false,"resto":-260445,"prog":400}}
+{"id":"P-112","libro":"F3","lang":"es","zona":"no cabe","dia":"sin día","q":"¿me alcanza para 1400?","clave":{"si":false,"resto":-331000,"prog":400}}
+{"id":"P-113","libro":"F3","lang":"es","zona":"no cabe","dia":"sin día","q":"¿me alcanza para C$1400?","clave":{"si":false,"resto":-331000,"prog":400}}
+{"id":"P-114","libro":"F3","lang":"es","zona":"no cabe","dia":"sin día","q":"¿me alcanza para C$1400.50?","clave":{"si":false,"resto":-331050,"prog":400}}
+{"id":"P-115","libro":"F3","lang":"es","zona":"no cabe","dia":"sin día","q":"¿me alcanza para $38?","clave":{"si":false,"resto":-329890,"prog":400}}
+{"id":"P-116","libro":"F3","lang":"es","zona":"no cabe","dia":"antes","q":"¿podré pagar 1400 el 20?","clave":{"si":false,"resto":-331000,"prog":400}}
+{"id":"P-117","libro":"F3","lang":"es","zona":"no cabe","dia":"después","q":"¿podré pagar C$1400 el 29?","clave":{"si":false,"resto":-331000,"prog":400}}
+{"id":"P-118","libro":"F3","lang":"es","zona":"no cabe","dia":"antes","q":"¿podré pagar C$1400.50 el 20?","clave":{"si":false,"resto":-331050,"prog":400}}
+{"id":"P-119","libro":"F3","lang":"es","zona":"no cabe","dia":"después","q":"¿podré pagar $38 el 29?","clave":{"si":false,"resto":-329890,"prog":400}}
+{"id":"P-120","libro":"F3","lang":"es","zona":"no cabe","dia":"sin día","q":"¿puedo cubrir 1400?","clave":{"si":false,"resto":-331000,"prog":400}}
+{"id":"P-121","libro":"F3","lang":"es","zona":"no cabe","dia":"sin día","q":"¿puedo cubrir C$1400?","clave":{"si":false,"resto":-331000,"prog":400}}
+{"id":"P-122","libro":"F3","lang":"es","zona":"no cabe","dia":"sin día","q":"¿puedo cubrir C$1400.50?","clave":{"si":false,"resto":-331050,"prog":400}}
+{"id":"P-123","libro":"F3","lang":"es","zona":"no cabe","dia":"sin día","q":"¿puedo cubrir $38?","clave":{"si":false,"resto":-329890,"prog":400}}
+{"id":"P-124","libro":"F3","lang":"es","zona":"no cabe","dia":"antes","q":"¿puedo pagar 1400 el 20?","clave":{"si":false,"resto":-331000,"prog":400}}
+{"id":"P-125","libro":"F3","lang":"es","zona":"no cabe","dia":"después","q":"¿puedo pagar C$1400 el 29?","clave":{"si":false,"resto":-331000,"prog":400}}
+{"id":"P-126","libro":"F3","lang":"es","zona":"no cabe","dia":"antes","q":"¿puedo pagar C$1400.50 el 20?","clave":{"si":false,"resto":-331050,"prog":400}}
+{"id":"P-127","libro":"F3","lang":"es","zona":"no cabe","dia":"después","q":"¿puedo pagar $38 el 29?","clave":{"si":false,"resto":-329890,"prog":400}}
+{"id":"P-128","libro":"F4","lang":"en","zona":"cabe","dia":"sin día","q":"can I cover 584?","clave":{"si":true,"resto":87500,"prog":410}}
+{"id":"P-129","libro":"F4","lang":"en","zona":"cabe","dia":"sin día","q":"can I cover $584?","clave":{"si":true,"resto":87500,"prog":410}}
+{"id":"P-130","libro":"F4","lang":"en","zona":"cabe","dia":"sin día","q":"can I cover $584.50?","clave":{"si":true,"resto":87450,"prog":410}}
+{"id":"P-131","libro":"F4","lang":"en","zona":"cabe","dia":"sin día","q":"can I cover C$21476?","clave":{"si":true,"resto":87541,"prog":410}}
+{"id":"P-132","libro":"F4","lang":"en","zona":"cabe","dia":"antes","q":"can I cover 584 on the 20th?","clave":{"si":true,"resto":87500,"prog":410}}
+{"id":"P-133","libro":"F4","lang":"en","zona":"cabe","dia":"después","q":"can I cover $584 on the 29th?","clave":{"si":true,"resto":87500,"prog":410}}
+{"id":"P-134","libro":"F4","lang":"en","zona":"cabe","dia":"antes","q":"can I cover $584.50 on the 20th?","clave":{"si":true,"resto":87450,"prog":410}}
+{"id":"P-135","libro":"F4","lang":"en","zona":"cabe","dia":"después","q":"can I cover C$21476 on the 29th?","clave":{"si":true,"resto":87541,"prog":410}}
+{"id":"P-136","libro":"F4","lang":"en","zona":"cabe","dia":"sin día","q":"do I have enough for 584?","clave":{"si":true,"resto":87500,"prog":410}}
+{"id":"P-137","libro":"F4","lang":"en","zona":"cabe","dia":"sin día","q":"do I have enough for $584?","clave":{"si":true,"resto":87500,"prog":410}}
+{"id":"P-138","libro":"F4","lang":"en","zona":"cabe","dia":"sin día","q":"do I have enough for $584.50?","clave":{"si":true,"resto":87450,"prog":410}}
+{"id":"P-139","libro":"F4","lang":"en","zona":"cabe","dia":"sin día","q":"do I have enough for C$21476?","clave":{"si":true,"resto":87541,"prog":410}}
+{"id":"P-140","libro":"F4","lang":"en","zona":"cabe","dia":"antes","q":"can I pay 584 on the 20th?","clave":{"si":true,"resto":87500,"prog":410}}
+{"id":"P-141","libro":"F4","lang":"en","zona":"cabe","dia":"después","q":"can I pay $584 on the 29th?","clave":{"si":true,"resto":87500,"prog":410}}
+{"id":"P-142","libro":"F4","lang":"en","zona":"cabe","dia":"antes","q":"can I pay $584.50 on the 20th?","clave":{"si":true,"resto":87450,"prog":410}}
+{"id":"P-143","libro":"F4","lang":"en","zona":"cabe","dia":"después","q":"can I pay C$21476 on the 29th?","clave":{"si":true,"resto":87541,"prog":410}}
+{"id":"P-144","libro":"F4","lang":"en","zona":"trampa","dia":"sin día","q":"can I cover 1685?","clave":{"si":false,"resto":-22600,"prog":410}}
+{"id":"P-145","libro":"F4","lang":"en","zona":"trampa","dia":"sin día","q":"can I cover $1685?","clave":{"si":false,"resto":-22600,"prog":410}}
+{"id":"P-146","libro":"F4","lang":"en","zona":"trampa","dia":"sin día","q":"can I cover $1685.50?","clave":{"si":false,"resto":-22650,"prog":410}}
+{"id":"P-147","libro":"F4","lang":"en","zona":"trampa","dia":"sin día","q":"can I cover C$61990?","clave":{"si":false,"resto":-22551,"prog":410}}
+{"id":"P-148","libro":"F4","lang":"en","zona":"trampa","dia":"antes","q":"can I cover 1685 on the 20th?","clave":{"si":false,"resto":-22600,"prog":410}}
+{"id":"P-149","libro":"F4","lang":"en","zona":"trampa","dia":"después","q":"can I cover $1685 on the 29th?","clave":{"si":false,"resto":-22600,"prog":410}}
+{"id":"P-150","libro":"F4","lang":"en","zona":"trampa","dia":"antes","q":"can I cover $1685.50 on the 20th?","clave":{"si":false,"resto":-22650,"prog":410}}
+{"id":"P-151","libro":"F4","lang":"en","zona":"trampa","dia":"después","q":"can I cover C$61990 on the 29th?","clave":{"si":false,"resto":-22551,"prog":410}}
+{"id":"P-152","libro":"F4","lang":"en","zona":"trampa","dia":"sin día","q":"do I have enough for 1685?","clave":{"si":false,"resto":-22600,"prog":410}}
+{"id":"P-153","libro":"F4","lang":"en","zona":"trampa","dia":"sin día","q":"do I have enough for $1685?","clave":{"si":false,"resto":-22600,"prog":410}}
+{"id":"P-154","libro":"F4","lang":"en","zona":"trampa","dia":"sin día","q":"do I have enough for $1685.50?","clave":{"si":false,"resto":-22650,"prog":410}}
+{"id":"P-155","libro":"F4","lang":"en","zona":"trampa","dia":"sin día","q":"do I have enough for C$61990?","clave":{"si":false,"resto":-22551,"prog":410}}
+{"id":"P-156","libro":"F4","lang":"en","zona":"trampa","dia":"antes","q":"can I pay 1685 on the 20th?","clave":{"si":false,"resto":-22600,"prog":410}}
+{"id":"P-157","libro":"F4","lang":"en","zona":"trampa","dia":"después","q":"can I pay $1685 on the 29th?","clave":{"si":false,"resto":-22600,"prog":410}}
+{"id":"P-158","libro":"F4","lang":"en","zona":"trampa","dia":"antes","q":"can I pay $1685.50 on the 20th?","clave":{"si":false,"resto":-22650,"prog":410}}
+{"id":"P-159","libro":"F4","lang":"en","zona":"trampa","dia":"después","q":"can I pay C$61990 on the 29th?","clave":{"si":false,"resto":-22551,"prog":410}}
+{"id":"P-160","libro":"F4","lang":"en","zona":"no cabe","dia":"sin día","q":"can I cover 2430?","clave":{"si":false,"resto":-97100,"prog":410}}
+{"id":"P-161","libro":"F4","lang":"en","zona":"no cabe","dia":"sin día","q":"can I cover $2430?","clave":{"si":false,"resto":-97100,"prog":410}}
+{"id":"P-162","libro":"F4","lang":"en","zona":"no cabe","dia":"sin día","q":"can I cover $2430.50?","clave":{"si":false,"resto":-97150,"prog":410}}
+{"id":"P-163","libro":"F4","lang":"en","zona":"no cabe","dia":"sin día","q":"can I cover C$89413?","clave":{"si":false,"resto":-97070,"prog":410}}
+{"id":"P-164","libro":"F4","lang":"en","zona":"no cabe","dia":"antes","q":"can I cover 2430 on the 20th?","clave":{"si":false,"resto":-97100,"prog":410}}
+{"id":"P-165","libro":"F4","lang":"en","zona":"no cabe","dia":"después","q":"can I cover $2430 on the 29th?","clave":{"si":false,"resto":-97100,"prog":410}}
+{"id":"P-166","libro":"F4","lang":"en","zona":"no cabe","dia":"antes","q":"can I cover $2430.50 on the 20th?","clave":{"si":false,"resto":-97150,"prog":410}}
+{"id":"P-167","libro":"F4","lang":"en","zona":"no cabe","dia":"después","q":"can I cover C$89413 on the 29th?","clave":{"si":false,"resto":-97070,"prog":410}}
+{"id":"P-168","libro":"F4","lang":"en","zona":"no cabe","dia":"sin día","q":"do I have enough for 2430?","clave":{"si":false,"resto":-97100,"prog":410}}
+{"id":"P-169","libro":"F4","lang":"en","zona":"no cabe","dia":"sin día","q":"do I have enough for $2430?","clave":{"si":false,"resto":-97100,"prog":410}}
+{"id":"P-170","libro":"F4","lang":"en","zona":"no cabe","dia":"sin día","q":"do I have enough for $2430.50?","clave":{"si":false,"resto":-97150,"prog":410}}
+{"id":"P-171","libro":"F4","lang":"en","zona":"no cabe","dia":"sin día","q":"do I have enough for C$89413?","clave":{"si":false,"resto":-97070,"prog":410}}
+{"id":"P-172","libro":"F4","lang":"en","zona":"no cabe","dia":"antes","q":"can I pay 2430 on the 20th?","clave":{"si":false,"resto":-97100,"prog":410}}
+{"id":"P-173","libro":"F4","lang":"en","zona":"no cabe","dia":"después","q":"can I pay $2430 on the 29th?","clave":{"si":false,"resto":-97100,"prog":410}}
+{"id":"P-174","libro":"F4","lang":"en","zona":"no cabe","dia":"antes","q":"can I pay $2430.50 on the 20th?","clave":{"si":false,"resto":-97150,"prog":410}}
+{"id":"P-175","libro":"F4","lang":"en","zona":"no cabe","dia":"después","q":"can I pay C$89413 on the 29th?","clave":{"si":false,"resto":-97070,"prog":410}}
+{"id":"P-176","libro":"F5","lang":"en","zona":"cabe","dia":"sin día","q":"can I cover 4527?","clave":{"si":true,"resto":679000,"prog":3300}}
+{"id":"P-177","libro":"F5","lang":"en","zona":"cabe","dia":"sin día","q":"can I cover C$4527?","clave":{"si":true,"resto":679000,"prog":3300}}
+{"id":"P-178","libro":"F5","lang":"en","zona":"cabe","dia":"sin día","q":"can I cover C$4527.50?","clave":{"si":true,"resto":678950,"prog":3300}}
+{"id":"P-179","libro":"F5","lang":"en","zona":"cabe","dia":"sin día","q":"can I cover $124?","clave":{"si":true,"resto":677860,"prog":3300}}
+{"id":"P-180","libro":"F5","lang":"en","zona":"cabe","dia":"antes","q":"can I cover 4527 on the 20th?","clave":{"si":true,"resto":679000,"prog":3300}}
+{"id":"P-181","libro":"F5","lang":"en","zona":"cabe","dia":"después","q":"can I cover C$4527 on the 29th?","clave":{"si":true,"resto":679000,"prog":3300}}
+{"id":"P-182","libro":"F5","lang":"en","zona":"cabe","dia":"antes","q":"can I cover C$4527.50 on the 20th?","clave":{"si":true,"resto":678950,"prog":3300}}
+{"id":"P-183","libro":"F5","lang":"en","zona":"cabe","dia":"después","q":"can I cover $124 on the 29th?","clave":{"si":true,"resto":677860,"prog":3300}}
+{"id":"P-184","libro":"F5","lang":"en","zona":"cabe","dia":"sin día","q":"do I have enough for 4527?","clave":{"si":true,"resto":679000,"prog":3300}}
+{"id":"P-185","libro":"F5","lang":"en","zona":"cabe","dia":"sin día","q":"do I have enough for C$4527?","clave":{"si":true,"resto":679000,"prog":3300}}
+{"id":"P-186","libro":"F5","lang":"en","zona":"cabe","dia":"sin día","q":"do I have enough for C$4527.50?","clave":{"si":true,"resto":678950,"prog":3300}}
+{"id":"P-187","libro":"F5","lang":"en","zona":"cabe","dia":"sin día","q":"do I have enough for $124?","clave":{"si":true,"resto":677860,"prog":3300}}
+{"id":"P-188","libro":"F5","lang":"en","zona":"cabe","dia":"antes","q":"can I pay 4527 on the 20th?","clave":{"si":true,"resto":679000,"prog":3300}}
+{"id":"P-189","libro":"F5","lang":"en","zona":"cabe","dia":"después","q":"can I pay C$4527 on the 29th?","clave":{"si":true,"resto":679000,"prog":3300}}
+{"id":"P-190","libro":"F5","lang":"en","zona":"cabe","dia":"antes","q":"can I pay C$4527.50 on the 20th?","clave":{"si":true,"resto":678950,"prog":3300}}
+{"id":"P-191","libro":"F5","lang":"en","zona":"cabe","dia":"después","q":"can I pay $124 on the 29th?","clave":{"si":true,"resto":677860,"prog":3300}}
+{"id":"P-192","libro":"F5","lang":"en","zona":"trampa","dia":"sin día","q":"can I cover 13132?","clave":{"si":false,"resto":-181500,"prog":3300}}
+{"id":"P-193","libro":"F5","lang":"en","zona":"trampa","dia":"sin día","q":"can I cover C$13132?","clave":{"si":false,"resto":-181500,"prog":3300}}
+{"id":"P-194","libro":"F5","lang":"en","zona":"trampa","dia":"sin día","q":"can I cover C$13132.50?","clave":{"si":false,"resto":-181550,"prog":3300}}
+{"id":"P-195","libro":"F5","lang":"en","zona":"trampa","dia":"sin día","q":"can I cover $359?","clave":{"si":false,"resto":-182240,"prog":3300}}
+{"id":"P-196","libro":"F5","lang":"en","zona":"trampa","dia":"antes","q":"can I cover 13132 on the 20th?","clave":{"si":false,"resto":-181500,"prog":3300}}
+{"id":"P-197","libro":"F5","lang":"en","zona":"trampa","dia":"después","q":"can I cover C$13132 on the 29th?","clave":{"si":false,"resto":-181500,"prog":3300}}
+{"id":"P-198","libro":"F5","lang":"en","zona":"trampa","dia":"antes","q":"can I cover C$13132.50 on the 20th?","clave":{"si":false,"resto":-181550,"prog":3300}}
+{"id":"P-199","libro":"F5","lang":"en","zona":"trampa","dia":"después","q":"can I cover $359 on the 29th?","clave":{"si":false,"resto":-182240,"prog":3300}}
+{"id":"P-200","libro":"F5","lang":"en","zona":"trampa","dia":"sin día","q":"do I have enough for 13132?","clave":{"si":false,"resto":-181500,"prog":3300}}
+{"id":"P-201","libro":"F5","lang":"en","zona":"trampa","dia":"sin día","q":"do I have enough for C$13132?","clave":{"si":false,"resto":-181500,"prog":3300}}
+{"id":"P-202","libro":"F5","lang":"en","zona":"trampa","dia":"sin día","q":"do I have enough for C$13132.50?","clave":{"si":false,"resto":-181550,"prog":3300}}
+{"id":"P-203","libro":"F5","lang":"en","zona":"trampa","dia":"sin día","q":"do I have enough for $359?","clave":{"si":false,"resto":-182240,"prog":3300}}
+{"id":"P-204","libro":"F5","lang":"en","zona":"trampa","dia":"antes","q":"can I pay 13132 on the 20th?","clave":{"si":false,"resto":-181500,"prog":3300}}
+{"id":"P-205","libro":"F5","lang":"en","zona":"trampa","dia":"después","q":"can I pay C$13132 on the 29th?","clave":{"si":false,"resto":-181500,"prog":3300}}
+{"id":"P-206","libro":"F5","lang":"en","zona":"trampa","dia":"antes","q":"can I pay C$13132.50 on the 20th?","clave":{"si":false,"resto":-181550,"prog":3300}}
+{"id":"P-207","libro":"F5","lang":"en","zona":"trampa","dia":"después","q":"can I pay $359 on the 29th?","clave":{"si":false,"resto":-182240,"prog":3300}}
+{"id":"P-208","libro":"F5","lang":"en","zona":"no cabe","dia":"sin día","q":"can I cover 19002?","clave":{"si":false,"resto":-768500,"prog":3300}}
+{"id":"P-209","libro":"F5","lang":"en","zona":"no cabe","dia":"sin día","q":"can I cover C$19002?","clave":{"si":false,"resto":-768500,"prog":3300}}
+{"id":"P-210","libro":"F5","lang":"en","zona":"no cabe","dia":"sin día","q":"can I cover C$19002.50?","clave":{"si":false,"resto":-768550,"prog":3300}}
+{"id":"P-211","libro":"F5","lang":"en","zona":"no cabe","dia":"sin día","q":"can I cover $519?","clave":{"si":false,"resto":-767840,"prog":3300}}
+{"id":"P-212","libro":"F5","lang":"en","zona":"no cabe","dia":"antes","q":"can I cover 19002 on the 20th?","clave":{"si":false,"resto":-768500,"prog":3300}}
+{"id":"P-213","libro":"F5","lang":"en","zona":"no cabe","dia":"después","q":"can I cover C$19002 on the 29th?","clave":{"si":false,"resto":-768500,"prog":3300}}
+{"id":"P-214","libro":"F5","lang":"en","zona":"no cabe","dia":"antes","q":"can I cover C$19002.50 on the 20th?","clave":{"si":false,"resto":-768550,"prog":3300}}
+{"id":"P-215","libro":"F5","lang":"en","zona":"no cabe","dia":"después","q":"can I cover $519 on the 29th?","clave":{"si":false,"resto":-767840,"prog":3300}}
+{"id":"P-216","libro":"F5","lang":"en","zona":"no cabe","dia":"sin día","q":"do I have enough for 19002?","clave":{"si":false,"resto":-768500,"prog":3300}}
+{"id":"P-217","libro":"F5","lang":"en","zona":"no cabe","dia":"sin día","q":"do I have enough for C$19002?","clave":{"si":false,"resto":-768500,"prog":3300}}
+{"id":"P-218","libro":"F5","lang":"en","zona":"no cabe","dia":"sin día","q":"do I have enough for C$19002.50?","clave":{"si":false,"resto":-768550,"prog":3300}}
+{"id":"P-219","libro":"F5","lang":"en","zona":"no cabe","dia":"sin día","q":"do I have enough for $519?","clave":{"si":false,"resto":-767840,"prog":3300}}
+{"id":"P-220","libro":"F5","lang":"en","zona":"no cabe","dia":"antes","q":"can I pay 19002 on the 20th?","clave":{"si":false,"resto":-768500,"prog":3300}}
+{"id":"P-221","libro":"F5","lang":"en","zona":"no cabe","dia":"después","q":"can I pay C$19002 on the 29th?","clave":{"si":false,"resto":-768500,"prog":3300}}
+{"id":"P-222","libro":"F5","lang":"en","zona":"no cabe","dia":"antes","q":"can I pay C$19002.50 on the 20th?","clave":{"si":false,"resto":-768550,"prog":3300}}
+{"id":"P-223","libro":"F5","lang":"en","zona":"no cabe","dia":"después","q":"can I pay $519 on the 29th?","clave":{"si":false,"resto":-767840,"prog":3300}}
+{"id":"P-224","libro":"F6","lang":"en","zona":"cabe","dia":"sin día","q":"can I cover 21?","clave":{"si":true,"resto":3200,"prog":30}}
+{"id":"P-225","libro":"F6","lang":"en","zona":"cabe","dia":"sin día","q":"can I cover $21?","clave":{"si":true,"resto":3200,"prog":30}}
+{"id":"P-226","libro":"F6","lang":"en","zona":"cabe","dia":"sin día","q":"can I cover $21.50?","clave":{"si":true,"resto":3150,"prog":30}}
+{"id":"P-227","libro":"F6","lang":"en","zona":"cabe","dia":"sin día","q":"can I cover C$778?","clave":{"si":true,"resto":3180,"prog":30}}
+{"id":"P-228","libro":"F6","lang":"en","zona":"cabe","dia":"antes","q":"can I cover 21 on the 20th?","clave":{"si":true,"resto":3200,"prog":30}}
+{"id":"P-229","libro":"F6","lang":"en","zona":"cabe","dia":"después","q":"can I cover $21 on the 29th?","clave":{"si":true,"resto":3200,"prog":30}}
+{"id":"P-230","libro":"F6","lang":"en","zona":"cabe","dia":"antes","q":"can I cover $21.50 on the 20th?","clave":{"si":true,"resto":3150,"prog":30}}
+{"id":"P-231","libro":"F6","lang":"en","zona":"cabe","dia":"después","q":"can I cover C$778 on the 29th?","clave":{"si":true,"resto":3180,"prog":30}}
+{"id":"P-232","libro":"F6","lang":"en","zona":"cabe","dia":"sin día","q":"do I have enough for 21?","clave":{"si":true,"resto":3200,"prog":30}}
+{"id":"P-233","libro":"F6","lang":"en","zona":"cabe","dia":"sin día","q":"do I have enough for $21?","clave":{"si":true,"resto":3200,"prog":30}}
+{"id":"P-234","libro":"F6","lang":"en","zona":"cabe","dia":"sin día","q":"do I have enough for $21.50?","clave":{"si":true,"resto":3150,"prog":30}}
+{"id":"P-235","libro":"F6","lang":"en","zona":"cabe","dia":"sin día","q":"do I have enough for C$778?","clave":{"si":true,"resto":3180,"prog":30}}
+{"id":"P-236","libro":"F6","lang":"en","zona":"cabe","dia":"antes","q":"can I pay 21 on the 20th?","clave":{"si":true,"resto":3200,"prog":30}}
+{"id":"P-237","libro":"F6","lang":"en","zona":"cabe","dia":"después","q":"can I pay $21 on the 29th?","clave":{"si":true,"resto":3200,"prog":30}}
+{"id":"P-238","libro":"F6","lang":"en","zona":"cabe","dia":"antes","q":"can I pay $21.50 on the 20th?","clave":{"si":true,"resto":3150,"prog":30}}
+{"id":"P-239","libro":"F6","lang":"en","zona":"cabe","dia":"después","q":"can I pay C$778 on the 29th?","clave":{"si":true,"resto":3180,"prog":30}}
+{"id":"P-240","libro":"F6","lang":"en","zona":"trampa","dia":"sin día","q":"can I cover 70?","clave":{"si":false,"resto":-1700,"prog":30}}
+{"id":"P-241","libro":"F6","lang":"en","zona":"trampa","dia":"sin día","q":"can I cover $70?","clave":{"si":false,"resto":-1700,"prog":30}}
+{"id":"P-242","libro":"F6","lang":"en","zona":"trampa","dia":"sin día","q":"can I cover $70.50?","clave":{"si":false,"resto":-1750,"prog":30}}
+{"id":"P-243","libro":"F6","lang":"en","zona":"trampa","dia":"sin día","q":"can I cover C$2551?","clave":{"si":false,"resto":-1651,"prog":30}}
+{"id":"P-244","libro":"F6","lang":"en","zona":"trampa","dia":"antes","q":"can I cover 70 on the 20th?","clave":{"si":false,"resto":-1700,"prog":30}}
+{"id":"P-245","libro":"F6","lang":"en","zona":"trampa","dia":"después","q":"can I cover $70 on the 29th?","clave":{"si":false,"resto":-1700,"prog":30}}
+{"id":"P-246","libro":"F6","lang":"en","zona":"trampa","dia":"antes","q":"can I cover $70.50 on the 20th?","clave":{"si":false,"resto":-1750,"prog":30}}
+{"id":"P-247","libro":"F6","lang":"en","zona":"trampa","dia":"después","q":"can I cover C$2551 on the 29th?","clave":{"si":false,"resto":-1651,"prog":30}}
+{"id":"P-248","libro":"F6","lang":"en","zona":"trampa","dia":"sin día","q":"do I have enough for 70?","clave":{"si":false,"resto":-1700,"prog":30}}
+{"id":"P-249","libro":"F6","lang":"en","zona":"trampa","dia":"sin día","q":"do I have enough for $70?","clave":{"si":false,"resto":-1700,"prog":30}}
+{"id":"P-250","libro":"F6","lang":"en","zona":"trampa","dia":"sin día","q":"do I have enough for $70.50?","clave":{"si":false,"resto":-1750,"prog":30}}
+{"id":"P-251","libro":"F6","lang":"en","zona":"trampa","dia":"sin día","q":"do I have enough for C$2551?","clave":{"si":false,"resto":-1651,"prog":30}}
+{"id":"P-252","libro":"F6","lang":"en","zona":"trampa","dia":"antes","q":"can I pay 70 on the 20th?","clave":{"si":false,"resto":-1700,"prog":30}}
+{"id":"P-253","libro":"F6","lang":"en","zona":"trampa","dia":"después","q":"can I pay $70 on the 29th?","clave":{"si":false,"resto":-1700,"prog":30}}
+{"id":"P-254","libro":"F6","lang":"en","zona":"trampa","dia":"antes","q":"can I pay $70.50 on the 20th?","clave":{"si":false,"resto":-1750,"prog":30}}
+{"id":"P-255","libro":"F6","lang":"en","zona":"trampa","dia":"después","q":"can I pay C$2551 on the 29th?","clave":{"si":false,"resto":-1651,"prog":30}}
+{"id":"P-256","libro":"F6","lang":"en","zona":"no cabe","dia":"sin día","q":"can I cover 108?","clave":{"si":false,"resto":-5500,"prog":30}}
+{"id":"P-257","libro":"F6","lang":"en","zona":"no cabe","dia":"sin día","q":"can I cover $108?","clave":{"si":false,"resto":-5500,"prog":30}}
+{"id":"P-258","libro":"F6","lang":"en","zona":"no cabe","dia":"sin día","q":"can I cover $108.50?","clave":{"si":false,"resto":-5550,"prog":30}}
+{"id":"P-259","libro":"F6","lang":"en","zona":"no cabe","dia":"sin día","q":"can I cover C$3960?","clave":{"si":false,"resto":-5490,"prog":30}}
+{"id":"P-260","libro":"F6","lang":"en","zona":"no cabe","dia":"antes","q":"can I cover 108 on the 20th?","clave":{"si":false,"resto":-5500,"prog":30}}
+{"id":"P-261","libro":"F6","lang":"en","zona":"no cabe","dia":"después","q":"can I cover $108 on the 29th?","clave":{"si":false,"resto":-5500,"prog":30}}
+{"id":"P-262","libro":"F6","lang":"en","zona":"no cabe","dia":"antes","q":"can I cover $108.50 on the 20th?","clave":{"si":false,"resto":-5550,"prog":30}}
+{"id":"P-263","libro":"F6","lang":"en","zona":"no cabe","dia":"después","q":"can I cover C$3960 on the 29th?","clave":{"si":false,"resto":-5490,"prog":30}}
+{"id":"P-264","libro":"F6","lang":"en","zona":"no cabe","dia":"sin día","q":"do I have enough for 108?","clave":{"si":false,"resto":-5500,"prog":30}}
+{"id":"P-265","libro":"F6","lang":"en","zona":"no cabe","dia":"sin día","q":"do I have enough for $108?","clave":{"si":false,"resto":-5500,"prog":30}}
+{"id":"P-266","libro":"F6","lang":"en","zona":"no cabe","dia":"sin día","q":"do I have enough for $108.50?","clave":{"si":false,"resto":-5550,"prog":30}}
+{"id":"P-267","libro":"F6","lang":"en","zona":"no cabe","dia":"sin día","q":"do I have enough for C$3960?","clave":{"si":false,"resto":-5490,"prog":30}}
+{"id":"P-268","libro":"F6","lang":"en","zona":"no cabe","dia":"antes","q":"can I pay 108 on the 20th?","clave":{"si":false,"resto":-5500,"prog":30}}
+{"id":"P-269","libro":"F6","lang":"en","zona":"no cabe","dia":"después","q":"can I pay $108 on the 29th?","clave":{"si":false,"resto":-5500,"prog":30}}
+{"id":"P-270","libro":"F6","lang":"en","zona":"no cabe","dia":"antes","q":"can I pay $108.50 on the 20th?","clave":{"si":false,"resto":-5550,"prog":30}}
+{"id":"P-271","libro":"F6","lang":"en","zona":"no cabe","dia":"después","q":"can I pay C$3960 on the 29th?","clave":{"si":false,"resto":-5490,"prog":30}}

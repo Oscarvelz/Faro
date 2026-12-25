@@ -1,0 +1,4 @@
+/* EL FALLO, hecho pieza · las juntas de factibilidad (selladas, intactas) y, sobre su pregunta, una forma que el motor contesta restando lo programado del mes y diciéndolo. Con día dicho, el día no se le pasa al motor: por día solo resta lo que vence hasta entonces. */
+import { juntas } from "../mina-factibilidad/manos2.ts"; type Lang = "es" | "en";
+const FORMAS = [/^¿Puedo gastar (.+)\?$/, /^¿Puedo pagar (.+) el día \d+\?$/, /^Can I spend (.+)\?$/, /^Can I pay (.+) on the \d+\w\w\?$/];
+export function conPrograma(q: string, app: Lang, hoy: string): { pregunta: string | null; por?: string; de?: string } { const m = juntas(q, app, hoy); if (!m.pregunta) return m; for (const f of FORMAS) { const g = m.pregunta.match(f); if (g) return { ...m, pregunta: app === "es" ? `¿Puedo con un gasto de ${g[1]}?` : `I want to spend ${g[1]}, can I?` }; } return { pregunta: null, por: "forma que no conozco" }; }
