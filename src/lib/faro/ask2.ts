@@ -47,7 +47,7 @@
  *    seguía contando entre las no nacidas.)
  */
 import { bookMode, readAdvisor, type BookMode } from "./advisor.ts";
-import { actoAEnmendar, actoDelDictado, alPreguntar, completarPregunta, enmiendaDe, esAfirmacion, esNegacion, esPreguntaCompleta, responderDelActo, veredictoAsentado, veredictoConfirmacion, veredictoEnmienda, veredictoFaltaEdad, veredictoSoltado, type SesionHilo } from "./libreta.ts";
+import { actoAEnmendar, actoDelDictado, alPreguntar, completarPregunta, enmiendaDe, esAfirmacion, esNegacion, esPreguntaCompleta, responderDelActo, veredictoAsentado, veredictoConfirmacion, veredictoEnmienda, veredictoFaltaEdad, veredictoFaltaSoltado, veredictoSoltado, type SesionHilo } from "./libreta.ts";
 import { cabezaOidoVota } from "./cabeza-oido.ts";
 import { cabezaCiudadanoLista, cabezaCiudadanoResuelve, type CiudadanoLibro } from "./cabeza-ciudadano.ts";
 import { cabezaFormaVota } from "./cabeza-forma.ts";
@@ -34314,7 +34314,20 @@ function lecEstadoPrestamo(c: Ctx, folded: string): BankResult | null {
    * llevan la palabra «préstamo» y viven en otra
    * estructura; la puerta los sirve antes de su cerca. */
   const formaPre = formaEstadoPrestamo(folded);
-  if (formaPre === "total-prestado") return servirTotalPrestado(c);
+  if (formaPre === "total-prestado") {
+    /* TERCER CORTE SUCESOR, CLASE 2 (la subespecie del
+     * agregado): la pregunta que nombra a una persona que
+     * el libro guarda como préstamo dado suyo no recibe
+     * el total de todos: el agregado se abstiene y la
+     * cascada sigue su curso, para que la persona se
+     * sirva de su puerta o la falta responda. Servir el
+     * total era la referencia equivocada del examen
+     * («¿Cuánto le presté a Ciro?» con el total $1,950 en
+     * vez de sus $680). */
+    const nombraDado = lentOf(c.state).filter((l) => !l.archived)
+      .some((l) => new RegExp(`\\b${foldQ(l.person)}\\b`).test(folded));
+    if (!nombraDado) return servirTotalPrestado(c);
+  }
   if (formaPre === "devuelto") return servirDevueltoSegun(c, folded);
   if (!/\b(prestamo|prestamos|loan|loans)\b/.test(folded)) {
     /* CORTE LECTURA (lo pagado del carro por su préstamo, la
@@ -36411,6 +36424,20 @@ function answerBankQuestionInner(
      * se declara en el acta del corte. */
     const actoNuevo = actoDelDictado(raw);
     if (actoNuevo) return servirLibreta(veredictoConfirmacion(actoNuevo, lang));
+    /* LA FALTA TRAS SOLTAR EL BORRADOR (tercer corte
+     * sucesor, clase 1): si la sesión trae la marca de un
+     * acto soltado y la pregunta es por ese acto — lo
+     * juzga responderDelActo sobre el acto solo, con sus
+     * cercas de persona, operación y contenido — la
+     * respuesta es la falta con su marca, nunca la cifra
+     * del libro que la cascada daría. La cerca de ámbito
+     * es la misma de la servida del acto (ojo 1 de la
+     * declaración: la falta marcada no se traga las
+     * preguntas que el libro sí responde). */
+    if (hilo.soltado && !/\b(mes|month|semana|week|ano|year|total|history|historial)\b/.test(foldQ(raw))) {
+      const previaS = responderDelActo({ version: 1, actos: [hilo.soltado.acto], borrador: null, preguntaPendiente: null, esperaConfirmacion: false, ultimoTurnoEn: null }, raw, lang);
+      if (previaS) return servirLibreta(veredictoFaltaSoltado(hilo.soltado, lang));
+    }
     /* (a) Llenar la pregunta pendiente: solo cuando la
      * cola NO se basta a sí misma (preguntada sola no
      * responde) y la pregunta juntada sí responde. Si la

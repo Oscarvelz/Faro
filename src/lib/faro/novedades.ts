@@ -50,6 +50,17 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1073",
+    date: "2026-12-25",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "La verdad de tu último dictado", en: "The truth about your last dictation" },
+    points: {
+      es: ["Cuando sueltas un dictado o preguntas por un préstamo que nombraste, el Asesor te dice la verdad de ese acto (si no se asentó, si caducó, cuánto fue el anterior) en vez de contestar con el total del libro o con otra cifra."],
+      en: ["When you let go of a dictation or ask about a loan you named, the Advisor tells you the truth of that act (whether it never settled, whether it expired, how much the previous one was) instead of answering with the book's total or another figure."],
+    },
+  },
+  {
     version: "1.3.1072",
     date: "2026-12-25",
     level: "menor",

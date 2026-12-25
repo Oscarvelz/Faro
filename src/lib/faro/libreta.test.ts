@@ -39,7 +39,17 @@ test("el flujo del borrador: el dictado pide confirmación, el sí asienta, el n
   assert.equal(r2.kind, "answer");
   if (r2.kind === "answer") assert.ok(r2.verdict.includes("$500"), "tras el sí, la pregunta sirve el acto asentado");
   const r3 = cadena(["le preste 500 a mi hermano el martes", "no", "cuanto fue"]);
-  assert.ok(!(r3.kind === "answer" && r3.verdict.includes("Del préstamo a tu hermano")), "tras el no, el acto soltado no se sirve");
+  /* ENMIENDA DEL TERCER CORTE SUCESOR (clase 1, declaración
+   * del 2026-12-24): tras el «no», la pregunta por el acto
+   * recibe la falta honesta CON SU MARCA — se sirve la
+   * falta, nunca la cifra del acto soltado. La forma
+   * anterior de esta aserción (ninguna respuesta del
+   * asiento) quedó sustituida por la declaración. */
+  assert.equal(r3.kind, "answer");
+  if (r3.kind === "answer") {
+    assert.match(r3.verdict, /no se asentó; lo soltaste con el «no»/, "tras el no, la falta marcada");
+    assert.ok(!r3.verdict.includes("$500"), "la cifra del acto soltado no se sirve");
+  }
   const r4 = cadena(["le preste 500 a mi hermano el martes", "cuanto fue"]);
   assert.equal(r4.kind, "answer");
   if (r4.kind === "answer") assert.ok(r4.verdict.includes("$500"), "la pregunta sobre el borrador sirve sin asentarlo");

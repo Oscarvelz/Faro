@@ -48,6 +48,15 @@ export interface SesionHilo {
    * asienta, el «no» lo suelta, y nada lo asienta en
    * silencio. */
   esperaConfirmacion?: boolean;
+  /* LA MARCA DEL ACTO SOLTADO (tercer corte sucesor,
+   * clase 1): el acto que la sesión soltó sin asentar —
+   * por el «no», por la muerte sin asentar al llegar otro
+   * dictado, o por el cierre de la sesión al expirar —
+   * queda marcado en la sesión. La pregunta por ese acto
+   * recibe la falta honesta con su marca, nunca la cifra
+   * del libro. La marca se suelta cuando nace un hilo
+   * nuevo (un dictado que no reemplaza a nadie). */
+  soltado?: { acto: ActoV1; via: "no" | "muerte" | "cierre" | "caducada" } | null;
   ultimoTurnoEn: string | null;
   /* La lápida de la muerte por edad (segundo corte
    * sucesor, clase 3): cuando alPreguntar expira una
@@ -60,13 +69,23 @@ export interface SesionHilo {
 }
 
 export function sesionVacia(): SesionHilo {
-  return { version: 1, actos: [], borrador: null, preguntaPendiente: null, esperaConfirmacion: false, ultimoTurnoEn: null, expirada: null };
+  return { version: 1, actos: [], borrador: null, preguntaPendiente: null, esperaConfirmacion: false, ultimoTurnoEn: null, expirada: null, soltado: null };
 }
 
 const FRONTERA_MIN = 30;
 
 function plegar(t: string): string {
-  return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[¿?¡!.,;:]/g, " ").replace(/\s+/g, " ").trim();
+  /* El punto decimal entre dígitos SOBREVIVE al plegado
+   * (tercer corte sucesor, clase 6): «fueron 14.5» se
+   * plegaba a «14 5» y la enmienda leía 14 — corregir lo
+   * recién asentado no corregía en su forma nombrada. Se
+   * protege el decimal antes de retirar la puntuación y
+   * se repone después. */
+  return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/(\d)\.(\d)/g, "$1§$2")
+    .replace(/[¿?¡!.,;:]/g, " ")
+    .replace(/§/g, ".")
+    .replace(/\s+/g, " ").trim();
 }
 
 const DIAS_SEMANA = ["lunes", "martes", "miercoles", "jueves", "viernes", "sabado", "domingo", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday", "hoy", "today", "ayer", "yesterday"];
@@ -165,6 +184,23 @@ export function actoDelDictado(raw: string): ActoV1 | null {
     }
   }
 
+  /* LOS GEMELOS CALIENTES (tercer corte sucesor, clase
+   * 4a): las tres paráfrasis que el estudio nombró, forma
+   * por forma. «{nombre} me quedó debiendo N»: el nombre
+   * que abre es la entidad del préstamo. «Se fue en N» y
+   * «fueron N del X»: el enunciado del gasto sin el verbo
+   * gastar. Ninguna otra forma entra por estas ramas. */
+  const mDeb = f.match(/^([a-z]{3,}) me quedo debiendo\b/);
+  if (mDeb && monto) {
+    const crudo = raw.trim().split(/\s+/)[0];
+    return { ...base, operacion: "prestar", familia: "deudas", persona: mDeb[1], personaNombre: crudo, monto: { valor: monto, rol: "principal" } };
+  }
+  if (/\bse fue en\b/.test(f) && monto) {
+    return { ...base, operacion: "gastar", familia: "historia", monto: { valor: monto, rol: "pago" } };
+  }
+  if (/^fueron\s+\d/.test(f) && /\b(del|de la|de)\b/.test(f) && monto) {
+    return { ...base, operacion: "gastar", familia: "historia", monto: { valor: monto, rol: "pago" } };
+  }
   if (/\b(le preste|preste|le di|le preste|i lent|lent)\b/.test(f) && monto) {
     return { ...base, operacion: "prestar", familia: "deudas", monto: { valor: monto, rol: "principal" } };
   }
@@ -237,7 +273,14 @@ export function alPreguntar(s: SesionHilo, ahoraIso: string): SesionHilo {
   if (Number.isFinite(gap) && gap >= FRONTERA_MIN) {
     const ultimo = s.borrador ?? (s.actos.length ? s.actos[s.actos.length - 1] : null);
     const vacia = sesionVacia();
-    if (ultimo) vacia.expirada = { acto: ultimo };
+    if (ultimo) {
+      vacia.expirada = { acto: ultimo };
+      /* La marca del cierre (tercer corte sucesor, clase
+       * 1): la lápida sirve el turno de la muerte; la marca
+       * queda en la sesión nueva para las preguntas que
+       * lleguen después por ese acto. */
+      vacia.soltado = { acto: ultimo, via: "cierre" };
+    }
     return vacia;
   }
   return s;
@@ -255,7 +298,7 @@ export function esNegacion(raw: string): boolean {
 }
 
 export function aplicarTurno(s: SesionHilo, raw: string, ahoraIso: string, opts?: { respondido?: boolean }): SesionHilo {
-  const out: SesionHilo = { version: 1, actos: [...s.actos], borrador: s.borrador, preguntaPendiente: s.preguntaPendiente, esperaConfirmacion: s.esperaConfirmacion ?? false, ultimoTurnoEn: ahoraIso, expirada: null };
+  const out: SesionHilo = { version: 1, actos: [...s.actos], borrador: s.borrador, preguntaPendiente: s.preguntaPendiente, esperaConfirmacion: s.esperaConfirmacion ?? false, ultimoTurnoEn: ahoraIso, expirada: null, soltado: s.soltado ?? null };
   if (s.ultimoTurnoEn) {
     const gap = (Date.parse(ahoraIso) - Date.parse(s.ultimoTurnoEn)) / 60000;
     if (Number.isFinite(gap) && gap >= FRONTERA_MIN) return aplicarTurno(sesionVacia(), raw, ahoraIso, opts);
@@ -280,6 +323,12 @@ export function aplicarTurno(s: SesionHilo, raw: string, ahoraIso: string, opts?
      * puerta del flujo (retiradas por orden del
      * comandante, con el costo de campo declarado en el
      * acta del corte). */
+    /* LA MARCA (tercer corte sucesor, clase 1): el
+     * borrador que este dictado reemplaza muere sin
+     * asentar y queda marcado; si no reemplaza a nadie,
+     * nace un hilo nuevo y la marca vieja se suelta. */
+    if (out.borrador) out.soltado = { acto: out.borrador, via: "muerte" };
+    else out.soltado = null;
     out.borrador = acto;
     out.esperaConfirmacion = true;
     out.preguntaPendiente = null;
@@ -291,7 +340,28 @@ export function aplicarTurno(s: SesionHilo, raw: string, ahoraIso: string, opts?
    * en silencio. */
   if (out.esperaConfirmacion && out.borrador) {
     if (esAfirmacion(raw)) { out.actos.push(out.borrador); out.borrador = null; out.esperaConfirmacion = false; return out; }
-    if (esNegacion(raw)) { out.borrador = null; out.esperaConfirmacion = false; return out; }
+    if (esNegacion(raw)) { out.soltado = { acto: out.borrador, via: "no" }; out.borrador = null; out.esperaConfirmacion = false; return out; }
+    /* EL «SÍ» SOLO CONTESTA EL ACTO QUE LO ESPERA
+     * (tercer corte sucesor, clase 6; el fallo 17 en su
+     * precisión): si entre el dictado y el «sí» se
+     * interpuso una pregunta completa AJENA al borrador
+     * que la cascada respondió, la confirmación caducó:
+     * el borrador muere sin asentar y queda marcado, y
+     * el «sí» que llegue después no asienta este acto.
+     * La pregunta SOBRE el borrador no caduca nada: se
+     * juzga como la juzga el asiento — sin ámbito del
+     * libro (mes, total) y servible del acto solo por
+     * responderDelActo (su veredicto se descarta; manda
+     * su nulo). */
+    const conAmbitoLibro = /\b(mes|month|semana|week|ano|year|total|history|historial)\b/.test(plegar(raw));
+    const sobreElBorrador = !conAmbitoLibro
+      && !!responderDelActo({ version: 1, actos: [out.borrador], borrador: null, preguntaPendiente: null, esperaConfirmacion: false, ultimoTurnoEn: null }, raw, "es");
+    if (opts?.respondido === true && esPreguntaCompleta(raw) && !sobreElBorrador) {
+      out.soltado = { acto: out.borrador, via: "caducada" };
+      out.borrador = null;
+      out.esperaConfirmacion = false;
+      return out;
+    }
     if (out.preguntaPendiente) { out.preguntaPendiente = null; return out; }
     if (esFragmento(raw) && opts?.respondido === false) out.preguntaPendiente = raw.trim();
     return out;
@@ -309,7 +379,64 @@ export function aplicarTurno(s: SesionHilo, raw: string, ahoraIso: string, opts?
    * respuesta: un fragmento que la cascada respondió era
    * una pregunta servida, no una pregunta partida. */
   if (esFragmento(raw) && opts?.respondido === false) out.preguntaPendiente = raw.trim();
+  /* LA PREGUNTA PARTIDA Y SU MES (tercer corte sucesor,
+   * clase 6): el turno que cierra con la apertura de un
+   * periodo («…el mes», «…la semana», «…the month», «…en
+   * el mes de») es la primera mitad de una pregunta
+   * partida aunque la cascada la haya servido por su
+   * cuenta: queda guardada como pendiente para que la
+   * cola («pasado») la complete con su mes dado por la
+   * puerta (a) del asiento, en vez de perderse. */
+  if (!out.preguntaPendiente && esAperturaDePeriodo(raw)) out.preguntaPendiente = raw.trim();
   return out;
+}
+
+/* La apertura de periodo colgante: la pregunta que
+ * termina nombrando el periodo sin cerrarlo. «Este mes»
+ * está cerrado y no entra; «el mes» a secas, sí. */
+function esAperturaDePeriodo(raw: string): boolean {
+  if (actoDelDictado(raw)) return false;
+  const f = plegar(raw);
+  if (!/^(cuanto|cuanta|cuantos|cuando|cual|como|que|how|what|when|which)\b/.test(f) && !/\?/.test(raw)) return false;
+  return /\b(el|la|the)\s+(mes|semana|ano|month|week|year)$/.test(f) || /\b(mes|month)\s+de$/.test(f);
+}
+
+/* EL DICTADO QUE LA TARJETA TOMÓ (tercer corte sucesor,
+ * clase 6): la caja presenta el borrador del relato y
+ * sale antes de registrar el turno, y sin registro el
+ * acto no entra en la sesión — el seguimiento («¿cuánto
+ * fue eso?») quedaba sin respuesta en 40 de 40. Este
+ * registro deja el acto EN LA PILA y sin espera de
+ * confirmación: la confirmación es de la tarjeta, no de
+ * la libreta, y un «sí» escrito no sirve un asentado de
+ * un acto que esta pieza no asienta. */
+export function registrarActoDeTarjeta(s: SesionHilo, raw: string, ahoraIso: string): SesionHilo {
+  const cruzada = alPreguntar(s, ahoraIso);
+  const out = aplicarTurno(cruzada, raw, ahoraIso, { respondido: true });
+  if (out.borrador) {
+    return { ...out, actos: [...out.actos, out.borrador], borrador: null, esperaConfirmacion: false };
+  }
+  return out;
+}
+
+/* La operación que la pregunta nombra, por su verbo
+ * (tercer corte sucesor, clase 2): mandar, enviar o girar
+ * no es prestar; prestar no es devolver; gastar no es
+ * ninguno. Sin verbo de operación, la operación es
+ * ambigua y la cerca no juzga por ella (ojo 2 de la
+ * declaración: la servida legítima con operación ambigua
+ * y acto único candidato no se mata). */
+const OPS_PREGUNTA: [RegExp, ActoV1["operacion"]][] = [
+  [/\b(mande|mandaste|mandado|envie|enviaste|enviado|gire|giraste|girado|sent|send|sending)\b/, "remesar"],
+  [/\b(preste|prestaste|prestado|prestar|lend|lent|lending)\b/, "prestar"],
+  [/\b(gaste|gastaste|gastado|spent|spend|spending)\b/, "gastar"],
+  [/\b(pague|pagaste|pagado|paid|pay|paying)\b/, "pagar"],
+  [/\b(vendi|vendiste|vendido|sold|sell|selling)\b/, "vender"],
+  [/\b(recibi|recibiste|recibido|received|receive)\b/, "recibir"],
+];
+function operacionPregunta(f: string): ActoV1["operacion"] | null {
+  for (const [re, op] of OPS_PREGUNTA) if (re.test(f)) return op;
+  return null;
 }
 
 /* El referente por defecto: el acto más reciente cuya
@@ -322,9 +449,15 @@ export function actoReferente(s: SesionHilo, preguntaRaw: string): ActoV1 | null
    * pregunta llega antes de que el turno siguiente lo
    * promueva a la pila. */
   const pila = [...s.actos, ...(s.borrador ? [s.borrador] : [])].reverse();
+  /* LA CERCA EXIGE OPERACIÓN Y ENTIDAD (tercer corte
+   * sucesor, clase 2): con la operación nombrada, el
+   * referente casa las dos; el acto de la persona con
+   * OTRA operación no es el referente y la pieza se
+   * abstiene, para que la cascada responda de su libro. */
+  const opP = operacionPregunta(f);
   const persona = personaEn(f);
   if (persona) {
-    const de = pila.find((a) => a.persona === persona.clave);
+    const de = pila.find((a) => a.persona === persona.clave && (!opP || a.operacion === opP));
     if (de) return de;
     /* SEGUNDO CORTE SUCESOR, CLASE 4: la pregunta nombra
      * una persona y ningún acto es de esa persona: el
@@ -340,9 +473,10 @@ export function actoReferente(s: SesionHilo, preguntaRaw: string): ActoV1 | null
    * pregunta nombra a otro, tampoco hay referente. */
   const mNom = f.match(/\b(?:a|para|de|to)\s+(?:mi\s+|my\s+)?([a-z]{3,})\b/);
   if (mNom) {
-    const de = pila.find((a) => a.persona === mNom[1]);
+    const de = pila.find((a) => a.persona === mNom[1] && (!opP || a.operacion === opP));
     if (de) return de;
     if (pila.some((a) => a.personaNombre)) return null;
+    if (opP && pila.some((a) => a.persona === mNom[1])) return null;
   }
   if (/\b(devolvio|devolvieron|devuelto|regreso|paid back|falta|faltan|queda|quedan)\b/.test(f)) {
     return pila.find((a) => a.operacion === "prestar") ?? null;
@@ -384,13 +518,39 @@ export function responderDelActo(s: SesionHilo, preguntaRaw: string, lang: "es" 
    * venta de bicicleta) tampoco: la servida del acto
    * solo responde de lo que el acto trae. */
   if (/\b(apartado|cuenta|cuentas|banco|tarjeta|tarjetas|saldo|saldos|balance|account|accounts|card|cards)\b/.test(f)) return null;
-  const acto = actoReferente(s, preguntaRaw);
+  let acto = actoReferente(s, preguntaRaw);
+  /* LOS GEMELOS CALIENTES, LA PREGUNTA POR EL ACTO
+   * ANTERIOR (tercer corte sucesor, clase 4b): la forma
+   * que pide el acto anterior («el anterior», «el otro»,
+   * «el de antes», «the previous one», «the other one»)
+   * no puede recibir el más reciente: su referente es el
+   * acto anterior al último de la pila; la que pide el
+   * primero («el primer…», «the first…»), el más viejo.
+   * Sin ese acto en la pila, la pieza se abstiene. */
+  const pideAnterior = /\b(anterior|previo|el otro|la otra|de antes|previous|other one)\b/.test(f);
+  const pidePrimero = /\b(primer|primero|primera|first)\b/.test(f);
+  if (pideAnterior || pidePrimero) {
+    const pilaT = [...s.actos, ...(s.borrador ? [s.borrador] : [])].reverse();
+    const objetivo = pidePrimero ? pilaT[pilaT.length - 1] : pilaT[1];
+    if (!objetivo) return null;
+    acto = objetivo;
+  }
   if (!acto) return null;
   {
     const STOP = new Set(["cuanto", "cuanta", "cuantos", "how", "much", "many", "fue", "fueron", "era", "fueron", "gaste", "gastaste", "preste", "prestaste", "vendi", "vendiste", "pague", "pagaste", "debo", "debe", "tiene", "tienen", "quedo", "queda", "quedan", "falta", "faltan", "cuando", "when", "hice", "hizo", "di", "dio", "mande", "envie", "recibi", "llevo", "llevas", "total", "este", "esta", "esto", "mes", "month", "semana", "week", "ano", "year", "ayer", "yesterday", "hoy", "today", "para", "with", "from", "that", "this", "sobre", "acerca", "devolvio", "devolvieron", "devuelto", "regreso", "returned", "prestamo", "prestamos", "loan", "loans", "venta", "ventas", "sale", "sales", "gasto", "gastos", "expense", "pago", "pagos", "payment", "payments", "envio", "envios", "remesa", "remesas", "remittance", "dinero", "money", "dolares", "dollars", "pesos", "paid", "back", "still", "already", "todavia", "aun", "mas", "more", "less", "hace", "vez", "veces", "time", "times", "cosa", "cosas", "thing", "things", "algo", "something", "anything", "nada", "nothing", "eso", "ese", "esa", "aquel", "mismo", "misma", "otro", "otra", "otros", "otras", "other", "another", "cada", "each", "todo", "toda", "todos", "todas", "every", "cual", "cuales", "which", "what", "quien", "quienes", "whom", "whose", "donde", "where", "como", "aqui", "here", "there", "entonces", "then", "ahora", "despues", "after", "antes", "sido", "estado", "being", "been", "have", "has", "had", "does", "did", "done", "going", "goes", "went", "cabe", "toca"]);
-    const SINONIMOS_OP: Record<string, string> = { prestar: "prestamo loan lent preste", remesar: "envio remesa remittance sent mande", gastar: "gasto expense spent gaste", recibir: "recibido received llego", vender: "venta sale sold vendi", pagar: "pago payment paid pague", otro: "" };
+    /* TERCER CORTE SUCESOR, CLASE 3: los sinónimos traen
+     * también las formas inglesas del presente (lend,
+     * send, spend, sell, pay) y las del español que la
+     * pregunta usa: sin ellas, la cerca de contenido leía
+     * «lend» como palabra ajena al acto dictado «lent» y
+     * la lápida en inglés no disparaba — la pregunta tras
+     * la muerte recibía el total del libro. */
+    const SINONIMOS_OP: Record<string, string> = { prestar: "prestamo loan lent lend lending preste prestado", remesar: "envio remesa remittance sent send mande mandado", gastar: "gasto expense spent spend spending gaste gastado", recibir: "recibido received receive llego recibi got", vender: "venta sale sold sell selling vendi vendido", pagar: "pago payment paid pay paying pague pagado", otro: "" };
     const textoActo = plegar(acto.texto + " " + (SINONIMOS_OP[acto.operacion] ?? ""));
-    const contenido = f.split(" ").filter((w) => w.length >= 4 && !STOP.has(w) && !/^\d+$/.test(w));
+    /* Las palabras del referente ordinal (clase 4b) son
+     * el mecanismo de la pregunta, no contenido ajeno. */
+    const ORDINALES = new Set(["anterior", "previo", "previous", "primer", "primero", "primera", "first"]);
+    const contenido = f.split(" ").filter((w) => w.length >= 4 && !STOP.has(w) && !ORDINALES.has(w) && !/^\d+$/.test(w));
     const personaPregunta = personaEn(f);
     const contenidoAjeno = contenido.filter((w) => !textoActo.includes(w) && !(personaPregunta && w === personaPregunta.texto) && !(acto.personaNombre && w === acto.persona));
     if (contenidoAjeno.length > 0 && !/^(y|and)\b/.test(f)) return null;
@@ -518,6 +678,31 @@ export function veredictoFaltaEdad(acto: ActoV1, lang: "es" | "en"): { verdict: 
   return { familia: acto.familia, verdict: lang === "es"
     ? `${eco}: eso quedó fuera de la sesión, pasó la media hora y el hilo se soltó. Si me lo dictas otra vez, te respondo de ahí.`
     : `${eco}: that fell out of the session; over half an hour passed and the thread lapsed. Dictate it again and I will answer from there.` };
+}
+
+/* LA FALTA DEL ACTO SOLTADO (tercer corte sucesor, clase
+ * 1): la pregunta por el acto que la sesión soltó sin
+ * asentar recibe esta falta CON SU MARCA — qué se soltó y
+ * por qué no se sirve — nunca la cifra del libro. Por el
+ * cierre, la forma es la de la falta por edad; por el «no»
+ * y por la muerte sin asentar, la suya. */
+export function veredictoFaltaSoltado(soltado: { acto: ActoV1; via: "no" | "muerte" | "cierre" | "caducada" }, lang: "es" | "en"): { verdict: string; familia: string } {
+  if (soltado.via === "cierre") return veredictoFaltaEdad(soltado.acto, lang);
+  const eco = ecoDe(soltado.acto, lang);
+  const es = lang === "es";
+  if (soltado.via === "caducada") {
+    return { familia: soltado.acto.familia, verdict: es
+      ? `${eco}: eso quedó sin asentar; la confirmación caducó cuando el hilo siguió con otra pregunta y el acto se soltó, así que no está en el libro.`
+      : `${eco}: that was never recorded; the confirmation lapsed when the thread moved on to another question and the act was let go, so it is not in the book.` };
+  }
+  if (soltado.via === "no") {
+    return { familia: soltado.acto.familia, verdict: es
+      ? `${eco}: eso no se asentó; lo soltaste con el «no» y no está en el libro. Si me lo dictas otra vez y lo asientas, te respondo de ahí.`
+      : `${eco}: that was not recorded; you let it go with your "no" and it is not in the book. Dictate it again and record it, and I will answer from there.` };
+  }
+  return { familia: soltado.acto.familia, verdict: es
+    ? `${eco}: eso quedó sin asentar; el hilo siguió con otro dictado y el acto se soltó, así que no está en el libro.`
+    : `${eco}: that was never recorded; the thread moved on to another dictation and the act was let go, so it is not in the book.` };
 }
 
 export function veredictoConfirmacion(acto: ActoV1, lang: "es" | "en"): { verdict: string; familia: string } {

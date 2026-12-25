@@ -72,7 +72,7 @@ import { takeTurn } from "@/lib/faro/turns";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronDown, Compass, CreditCard, Flag, History, Hourglass, LogIn, LogOut, Mic, PiggyBank, Scale, Send, Settings, Shield, Sunrise, ThumbsDown, ThumbsUp, Wallet, X } from "lucide-react";
 import { answerBankQuestion, preparaRespuesta, answerFollowUp, bankChips, classifyBankQuestion, convoAfterFollowUp, convoTurnoMuerto, type AskFrame, type BankResult, type ConvoFrame } from "@/lib/faro/ask2";
-import { alPreguntar, aplicarTurno, sesionVacia, type SesionHilo } from "@/lib/faro/libreta";
+import { alPreguntar, aplicarTurno, registrarActoDeTarjeta, sesionVacia, type SesionHilo } from "@/lib/faro/libreta";
 import { pedirCabezas } from "@/lib/faro/cabezas-carga";
 import { appendEntry, askRecordOf, entryDateLabel, entryFromResult, latestOfKey } from "@/lib/faro/askrecord";
 import type { AskEntry } from "@/lib/faro/types";
@@ -596,6 +596,17 @@ export function AskBox() {
             } else if (rr.kind === "ask" && rr.bareAsk) {
               relatoAccion = rr;
             } else {
+              /* TERCER CORTE SUCESOR, CLASE 6: el dictado
+               * que la tarjeta toma entra TAMBIÉN en la
+               * sesión de la libreta antes de salir — sin
+               * este registro el seguimiento («¿cuánto
+               * fue eso?») quedaba sin respuesta, porque
+               * la salida temprana saltaba el registro del
+               * turno. La confirmación queda de la
+               * tarjeta: el registro no arma espera. */
+              if (rr.kind === "drafts") {
+                hiloRef.current = registrarActoDeTarjeta(hiloRef.current, clean, new Date().toISOString());
+              }
               setRelato(rr);
               setRelatoRaw(clean);
               setResult(null);
