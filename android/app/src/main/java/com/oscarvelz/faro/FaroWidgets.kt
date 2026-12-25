@@ -482,9 +482,9 @@ object Render {
         val list = s.dues.mapNotNull { d -> Fmt.daysLeft(d.on)?.let { d to it } }.filter { it.second <= 31 }.sortedBy { it.second }
         v.setTextViewText(R.id.w_dues_title, L(s, "Vencimientos", "Due dates"))
         v.setTextViewText(R.id.w_stamp, Fmt.clock(s.at, s.en))
-        val first = list.firstOrNull()
-        v.setTextViewText(R.id.w_dues_sum, first?.let { Fmt.daysWord(it.second, s.en) } ?: "")
-        v.setTextColor(R.id.w_dues_sum, ctx.getColor(if (first == null) R.color.w_muted else if (first.second < 0) R.color.w_bad else if (first.second <= 3) R.color.w_amber else R.color.w_muted))
+        // Sin suma en la cabecera: el día del primer vencimiento ya va en
+        // su fila; arriba duplicaba y en rojo (orden de Oscar, 2026-12-25).
+        v.setViewVisibility(R.id.w_dues_sum, View.GONE)
         v.setOnClickPendingIntent(R.id.w_dues_head, FaroWidgets.openIntent(ctx, "desk"))
         v.setOnClickPendingIntent(R.id.w_root, FaroWidgets.openIntent(ctx, "desk"))
         dues(ctx, v, s, rows, 31, long = true, premium = true)
