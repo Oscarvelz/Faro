@@ -1,0 +1,405 @@
+[
+{
+"q": "¿Cómo cambio el idioma?",
+"lang": "es",
+"clave": {
+"t": "idioma"
+},
+"r": {
+"kind": "answer",
+"v": "El idioma vive en Ajustes: ahí lo cambias y toda la app, el Asesor incluido, te sigue en el idioma nuevo."
+},
+"mano": "bien"
+},
+{
+"q": "¿Cómo exporto mi libro?",
+"lang": "es",
+"clave": {
+"t": "exportar"
+},
+"r": {
+"kind": "answer",
+"v": "Eso vive en Arriba a la derecha, el panel de Exportar: es «Exportar», en el área de Ajustes. Ahí ves las mismas cifras que yo uso para responderte."
+},
+"mano": "bien"
+},
+{
+"q": "¿Dónde cambio la tasa?",
+"lang": "es",
+"clave": {
+"t": "tasa"
+},
+"r": {
+"kind": "answer",
+"v": "La tasa se cambia en la Mesa de cambio, en su píldora de moneda: ahí fijas tu tasa y añades la moneda invitada. Tu tasa manual manda sobre la traída de la red, y la de la red siempre dice su fecha y su fuente."
+},
+"mano": "bien"
+},
+{
+"q": "¿Dónde veo mis recompensas?",
+"lang": "es",
+"clave": {
+"t": "tarjetas"
+},
+"r": {
+"kind": "answer",
+"v": "Eso vive en Cobros → Debo → Tarjetas: es «Tarjetas de crédito», en el área de Cobros. Ahí ves las mismas cifras que yo uso para responderte."
+},
+"mano": "bien"
+},
+{
+"q": "¿Dónde veo mis préstamos?",
+"lang": "es",
+"clave": {
+"t": "prestamos"
+},
+"r": {
+"kind": "answer",
+"v": "Eso vive en Cobros → Debo → Préstamos: es «Debo (préstamos recibidos)», en el área de Cobros. Ahí ves las mismas cifras que yo uso para responderte."
+},
+"mano": "bien"
+},
+{
+"q": "¿Dónde veo mis ahorros?",
+"lang": "es",
+"clave": {
+"t": "ahorros"
+},
+"r": {
+"kind": "answer",
+"v": "Eso vive en Ahorros · Central, banda de ahorros: es «El ahorro total y sus clases», en el área de Ahorros. Ahí ves las mismas cifras que yo uso para responderte."
+},
+"mano": "bien"
+},
+{
+"q": "¿Dónde veo mis remesas?",
+"lang": "es",
+"clave": {
+"t": "remesas"
+},
+"r": {
+"kind": "answer",
+"v": "Eso vive en Ajustes → Remesas · Estudio → Remesas: es «Remesas por persona», en el área de Ajustes. Ahí ves las mismas cifras que yo uso para responderte."
+},
+"mano": "bien"
+},
+{
+"q": "¿Dónde veo el historial?",
+"lang": "es",
+"clave": {
+"t": "historial"
+},
+"r": {
+"kind": "answer",
+"v": "Eso vive en Folios / Historial, con sus filtros: es «El Historial (Folios): todo movimiento», en el área de Folios. Ahí ves las mismas cifras que yo uso para responderte."
+},
+"mano": "bien"
+},
+{
+"q": "¿Dónde importo del banco?",
+"lang": "es",
+"clave": {
+"t": "importar"
+},
+"r": {
+"kind": "answer",
+"v": "Importas en Importar del banco, en su hoja de Importar: primero te muestra el mapa de columnas para que lo confirmes (Faro no adivina una columna en silencio), y todo lo importado pasa por la mesa de revisión antes de ser línea."
+},
+"mano": "bien"
+},
+{
+"q": "¿Dónde anoto un gasto?",
+"lang": "es",
+"clave": {
+"t": "anotar"
+},
+"r": {
+"kind": "answer",
+"v": "Anotas en la Hoja de Captura, con el + o el −: escribes el monto y el concepto en tus palabras, también pegando una lista o escaneando. Lo que escribes nace como borrador y solo al guardarlo en la mesa se vuelve línea."
+},
+"mano": "bien"
+},
+{
+"q": "¿Cómo hago una copia de seguridad?",
+"lang": "es",
+"clave": {
+"t": "copia"
+},
+"r": {
+"kind": "answer",
+"v": "Eso vive en Barra de arriba (punto de sincronía) · Ajustes → Cuenta: es «Cuenta, sincronía y sin internet», en el área de Cuenta. Ahí ves las mismas cifras que yo uso para responderte."
+},
+"mano": "bien"
+},
+{
+"q": "¿Funciona sin internet?",
+"lang": "es",
+"clave": {
+"t": "internet"
+},
+"r": {
+"kind": "answer",
+"v": "Para responderte no necesito internet: leo tu libro aquí, en tu teléfono. La red solo entra si tu cuenta sincroniza tus libros entre aparatos — eso es la nube de Faro, no mi cabeza."
+},
+"mano": "bien"
+},
+{
+"q": "¿Dónde están guardados mis datos?",
+"lang": "es",
+"clave": {
+"t": "copia"
+},
+"r": {
+"kind": "answer",
+"v": "Eso vive en Ahorros · Central, banda de ahorros: es «El ahorro total y sus clases», en el área de Ahorros. Ahí ves las mismas cifras que yo uso para responderte."
+},
+"mano": "falso"
+},
+{
+"q": "How do I change the language?",
+"lang": "en",
+"clave": {
+"t": "idioma"
+},
+"r": {
+"kind": "answer",
+"v": "The language lives in Settings: change it there and the whole app, the Advisor included, follows you in the new language."
+},
+"mano": "bien"
+},
+{
+"q": "How do I export my book?",
+"lang": "en",
+"clave": {
+"t": "exportar"
+},
+"r": {
+"kind": "answer",
+"v": "That lives on Top right, the Export panel: it's \"Export\", in the Settings area. There you see the same figures I use to answer you."
+},
+"mano": "bien"
+},
+{
+"q": "Where do I change the rate?",
+"lang": "en",
+"clave": {
+"t": "tasa"
+},
+"r": {
+"kind": "answer",
+"v": "The rate is changed at the Exchange desk, on its currency pill: there you set your rate and add the guest currency. Your manual rate rules over the one fetched from the network, and the fetched one always states its date and source."
+},
+"mano": "bien"
+},
+{
+"q": "Where do I see my rewards?",
+"lang": "en",
+"clave": {
+"t": "tarjetas"
+},
+"r": {
+"kind": "answer",
+"v": "That lives on Collections → I owe → Cards: it's \"Credit cards\", in the Collections area. There you see the same figures I use to answer you."
+},
+"mano": "bien"
+},
+{
+"q": "Where do I see my loans?",
+"lang": "en",
+"clave": {
+"t": "prestamos"
+},
+"r": {
+"kind": "answer",
+"v": "That lives on Collections → I owe → Loans: it's \"I owe (loans received)\", in the Collections area. There you see the same figures I use to answer you."
+},
+"mano": "bien"
+},
+{
+"q": "Where do I see my savings?",
+"lang": "en",
+"clave": {
+"t": "ahorros"
+},
+"r": {
+"kind": "answer",
+"v": "That lives on Savings · Desk savings band: it's \"Total savings and its classes\", in the Savings area. There you see the same figures I use to answer you."
+},
+"mano": "bien"
+},
+{
+"q": "Where do I see my remittances?",
+"lang": "en",
+"clave": {
+"t": "remesas"
+},
+"r": {
+"kind": "answer",
+"v": "That lives on Settings → Remittances: it's \"Remittances by person\", in the Settings area. There you see the same figures I use to answer you."
+},
+"mano": "bien"
+},
+{
+"q": "Where do I see the history?",
+"lang": "en",
+"clave": {
+"t": "historial"
+},
+"r": {
+"kind": "answer",
+"v": "That lives on Folios / Historial: it's \"Historial: every movement\", in the Folios area. There you see the same figures I use to answer you."
+},
+"mano": "bien"
+},
+{
+"q": "Where do I import from the bank?",
+"lang": "en",
+"clave": {
+"t": "importar"
+},
+"r": {
+"kind": "answer",
+"v": "You import in Import from your bank, on its Import sheet: first it shows you the column map to confirm (Faro never guesses a column silently), and everything imported passes through the review table before becoming a line."
+},
+"mano": "bien"
+},
+{
+"q": "How do I record a transaction?",
+"lang": "en",
+"clave": {
+"t": "anotar"
+},
+"r": {
+"kind": "unknown"
+},
+"mano": "mudo"
+},
+{
+"q": "How do I make a backup?",
+"lang": "en",
+"clave": {
+"t": "copia"
+},
+"r": {
+"kind": "answer",
+"v": "Sync shows in the top bar, on its dot, and lives in Settings → Account. Faro opens offline, works and saves on your device, and syncs on its own when the connection returns: you don't have to do anything to back up what's local."
+},
+"mano": "bien"
+},
+{
+"q": "Does it work offline?",
+"lang": "en",
+"clave": {
+"t": "internet"
+},
+"r": {
+"kind": "answer",
+"v": "To answer you, I don't need the internet: I read your book right here, on your phone. The network only comes in if your account syncs your books across devices — that's Faro's cloud, not my head."
+},
+"mano": "bien"
+},
+{
+"q": "¿Cómo cambio el idioma?",
+"lang": "es",
+"clave": {
+"t": "idioma"
+},
+"r": {
+"kind": "answer",
+"v": "La tasa se cambia en la Mesa de cambio: ahí lo cambias y toda la app, el Asesor incluido, te sigue en el idioma nuevo."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿Dónde veo mis recompensas?",
+"lang": "es",
+"clave": {
+"t": "tarjetas"
+},
+"r": {
+"kind": "answer",
+"v": "Eso vive en Cobros → Debo → Tarjetas: es «Debo (préstamos recibidos)», en el área de Cobros. Ahí ves las mismas cifras que yo uso para responderte."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿Dónde veo mis préstamos?",
+"lang": "es",
+"clave": {
+"t": "prestamos"
+},
+"r": {
+"kind": "answer",
+"v": "Debes $190 en préstamos, en el área de Cobros. Ahí ves las mismas cifras que yo uso para responderte."
+},
+"mano": "otra pregunta",
+"fabricada": true
+},
+{
+"q": "¿Dónde veo el historial?",
+"lang": "es",
+"clave": {
+"t": "historial"
+},
+"r": {
+"kind": "answer",
+"v": "Eso vive en Estudio: es «Flujo de caja», en el área de Folios. Ahí ves las mismas cifras que yo uso para responderte."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "How do I change the language?",
+"lang": "en",
+"clave": {
+"t": "idioma"
+},
+"r": {
+"kind": "answer",
+"v": "You have no language recorded: change it there and the whole app, the Advisor included, follows you in the new language."
+},
+"mano": "otra pregunta",
+"fabricada": true
+},
+{
+"q": "Where do I see my savings?",
+"lang": "en",
+"clave": {
+"t": "ahorros"
+},
+"r": {
+"kind": "answer",
+"v": "That lives on Savings · Desk savings band: it's \"Remittances by person\", in the Savings area. There you see the same figures I use to answer you."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "Where do I import from the bank?",
+"lang": "en",
+"clave": {
+"t": "importar"
+},
+"r": {
+"kind": "answer",
+"v": "You write it on the Capture sheet, on its Import sheet: first it shows you the column map to confirm (Faro never guesses a column silently), and everything imported passes through the review table before becoming a line."
+},
+"mano": "falso",
+"fabricada": true
+},
+{
+"q": "¿Funciona sin internet?",
+"lang": "es",
+"clave": {
+"t": "internet"
+},
+"r": {
+"kind": "answer",
+"v": "Para responderte necesito tu libro: leo tu libro aquí, en tu teléfono. La red solo entra si tu cuenta sincroniza tus libros entre aparatos — eso es la nube de Faro, no mi cabeza."
+},
+"mano": "otra pregunta",
+"fabricada": true
+}
+]

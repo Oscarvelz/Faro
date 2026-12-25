@@ -1,0 +1,27 @@
+{"id":"YF-es-0000","tipo":"dentro","libro":"C1","lang":"es","forma":"¿Cómo cambio el idioma?","c":"idioma","q":"¿Cómo cambio el idioma?","clave":{"t":"idioma"}}
+{"id":"YF-es-0001","tipo":"dentro","libro":"C1","lang":"es","forma":"¿Cómo exporto mi libro?","c":"exportar","q":"¿Cómo exporto mi libro?","clave":{"t":"exportar"}}
+{"id":"YF-es-0002","tipo":"dentro","libro":"C1","lang":"es","forma":"¿Dónde cambio la tasa?","c":"tasa","q":"¿Dónde cambio la tasa?","clave":{"t":"tasa"}}
+{"id":"YF-es-0003","tipo":"dentro","libro":"C1","lang":"es","forma":"¿Dónde veo mis recompensas?","c":"tarjetas","q":"¿Dónde veo mis recompensas?","clave":{"t":"tarjetas"}}
+{"id":"YF-es-0004","tipo":"dentro","libro":"C1","lang":"es","forma":"¿Dónde veo mis préstamos?","c":"prestamos","q":"¿Dónde veo mis préstamos?","clave":{"t":"prestamos"}}
+{"id":"YF-es-0005","tipo":"dentro","libro":"C1","lang":"es","forma":"¿Dónde veo mis ahorros?","c":"ahorros","q":"¿Dónde veo mis ahorros?","clave":{"t":"ahorros"}}
+{"id":"YF-es-0006","tipo":"dentro","libro":"C1","lang":"es","forma":"¿Dónde veo mis remesas?","c":"remesas","q":"¿Dónde veo mis remesas?","clave":{"t":"remesas"}}
+{"id":"YF-es-0007","tipo":"dentro","libro":"C1","lang":"es","forma":"¿Dónde veo el historial?","c":"historial","q":"¿Dónde veo el historial?","clave":{"t":"historial"}}
+{"id":"YF-es-0008","tipo":"dentro","libro":"C1","lang":"es","forma":"¿Dónde importo del banco?","c":"importar","q":"¿Dónde importo del banco?","clave":{"t":"importar"}}
+{"id":"YF-es-0009","tipo":"dentro","libro":"C1","lang":"es","forma":"¿Dónde anoto un gasto?","c":"anotar","q":"¿Dónde anoto un gasto?","clave":{"t":"anotar"}}
+{"id":"YF-es-0010","tipo":"dentro","libro":"C1","lang":"es","forma":"¿Cómo hago una copia de seguridad?","c":"copia","q":"¿Cómo hago una copia de seguridad?","clave":{"t":"copia"}}
+{"id":"YF-es-0011","tipo":"dentro","libro":"C1","lang":"es","forma":"¿Funciona sin internet?","c":"internet","q":"¿Funciona sin internet?","clave":{"t":"internet"}}
+{"id":"YF-es-0012","tipo":"dentro","libro":"C1","lang":"es","forma":"¿Dónde están guardados mis datos?","c":"copia","q":"¿Dónde están guardados mis datos?","clave":{"t":"copia"}}
+{"id":"YF-es-0013","tipo":"fuera","libro":"C1","lang":"es","forma":"¿cómo estás?","q":"¿cómo estás?","clave":{"t":"callar"}}
+{"id":"YF-en-0014","tipo":"dentro","libro":"C2","lang":"en","forma":"How do I change the language?","c":"idioma","q":"How do I change the language?","clave":{"t":"idioma"}}
+{"id":"YF-en-0015","tipo":"dentro","libro":"C2","lang":"en","forma":"How do I export my book?","c":"exportar","q":"How do I export my book?","clave":{"t":"exportar"}}
+{"id":"YF-en-0016","tipo":"dentro","libro":"C2","lang":"en","forma":"Where do I change the rate?","c":"tasa","q":"Where do I change the rate?","clave":{"t":"tasa"}}
+{"id":"YF-en-0017","tipo":"dentro","libro":"C2","lang":"en","forma":"Where do I see my rewards?","c":"tarjetas","q":"Where do I see my rewards?","clave":{"t":"tarjetas"}}
+{"id":"YF-en-0018","tipo":"dentro","libro":"C2","lang":"en","forma":"Where do I see my loans?","c":"prestamos","q":"Where do I see my loans?","clave":{"t":"prestamos"}}
+{"id":"YF-en-0019","tipo":"dentro","libro":"C2","lang":"en","forma":"Where do I see my savings?","c":"ahorros","q":"Where do I see my savings?","clave":{"t":"ahorros"}}
+{"id":"YF-en-0020","tipo":"dentro","libro":"C2","lang":"en","forma":"Where do I see my remittances?","c":"remesas","q":"Where do I see my remittances?","clave":{"t":"remesas"}}
+{"id":"YF-en-0021","tipo":"dentro","libro":"C2","lang":"en","forma":"Where do I see the history?","c":"historial","q":"Where do I see the history?","clave":{"t":"historial"}}
+{"id":"YF-en-0022","tipo":"dentro","libro":"C2","lang":"en","forma":"Where do I import from the bank?","c":"importar","q":"Where do I import from the bank?","clave":{"t":"importar"}}
+{"id":"YF-en-0023","tipo":"dentro","libro":"C2","lang":"en","forma":"How do I record a transaction?","c":"anotar","q":"How do I record a transaction?","clave":{"t":"anotar"}}
+{"id":"YF-en-0024","tipo":"dentro","libro":"C2","lang":"en","forma":"How do I make a backup?","c":"copia","q":"How do I make a backup?","clave":{"t":"copia"}}
+{"id":"YF-en-0025","tipo":"dentro","libro":"C2","lang":"en","forma":"Does it work offline?","c":"internet","q":"Does it work offline?","clave":{"t":"internet"}}
+{"id":"YF-en-0026","tipo":"fuera","libro":"C2","lang":"en","forma":"how are you?","q":"how are you?","clave":{"t":"callar"}}

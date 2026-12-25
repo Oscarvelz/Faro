@@ -1,0 +1,96 @@
+{"id":"F-es-0000","tipo":"dentro","libro":"T1","lang":"es","forma":"¿cómo pongo la app en inglés?","c":"idioma","q":"¿cómo pongo la app en inglés?","clave":{"t":"idioma"}}
+{"id":"F-es-0001","tipo":"dentro","libro":"T2","lang":"es","forma":"¿dónde le cambio la lengua a Faro?","c":"idioma","q":"¿dónde le cambio la lengua a Faro?","clave":{"t":"idioma"}}
+{"id":"F-es-0002","tipo":"dentro","libro":"T3","lang":"es","forma":"¿cómo saco mis datos a un Excel?","c":"exportar","q":"¿cómo saco mis datos a un Excel?","clave":{"t":"exportar"}}
+{"id":"F-es-0003","tipo":"dentro","libro":"T1","lang":"es","forma":"¿cómo descargo mi libro en PDF?","c":"exportar","q":"¿cómo descargo mi libro en PDF?","clave":{"t":"exportar"}}
+{"id":"F-es-0004","tipo":"dentro","libro":"T2","lang":"es","forma":"¿dónde actualizo el tipo de cambio?","c":"tasa","q":"¿dónde actualizo el tipo de cambio?","clave":{"t":"tasa"}}
+{"id":"F-es-0005","tipo":"dentro","libro":"T3","lang":"es","forma":"¿cómo le pongo otra tasa al dólar?","c":"tasa","q":"¿cómo le pongo otra tasa al dólar?","clave":{"t":"tasa"}}
+{"id":"F-es-0006","tipo":"dentro","libro":"T1","lang":"es","forma":"¿en qué parte salen las recompensas?","c":"tarjetas","q":"¿en qué parte salen las recompensas?","clave":{"t":"tarjetas"}}
+{"id":"F-es-0007","tipo":"dentro","libro":"T2","lang":"es","forma":"¿dónde están los puntos de mi tarjeta?","c":"tarjetas","q":"¿dónde están los puntos de mi tarjeta?","clave":{"t":"tarjetas"}}
+{"id":"F-es-0008","tipo":"dentro","libro":"T3","lang":"es","forma":"¿en qué pantalla están los préstamos que debo?","c":"prestamos","q":"¿en qué pantalla están los préstamos que debo?","clave":{"t":"prestamos"}}
+{"id":"F-es-0009","tipo":"dentro","libro":"T1","lang":"es","forma":"¿dónde encuentro mis préstamos?","c":"prestamos","q":"¿dónde encuentro mis préstamos?","clave":{"t":"prestamos"}}
+{"id":"F-es-0010","tipo":"dentro","libro":"T2","lang":"es","forma":"¿en qué parte aparecen mis ahorros?","c":"ahorros","q":"¿en qué parte aparecen mis ahorros?","clave":{"t":"ahorros"}}
+{"id":"F-es-0011","tipo":"dentro","libro":"T3","lang":"es","forma":"¿dónde miro lo que tengo ahorrado?","c":"ahorros","q":"¿dónde miro lo que tengo ahorrado?","clave":{"t":"ahorros"}}
+{"id":"F-es-0012","tipo":"dentro","libro":"T1","lang":"es","forma":"¿en qué parte salen las remesas?","c":"remesas","q":"¿en qué parte salen las remesas?","clave":{"t":"remesas"}}
+{"id":"F-es-0013","tipo":"dentro","libro":"T2","lang":"es","forma":"¿dónde encuentro las remesas por persona?","c":"remesas","q":"¿dónde encuentro las remesas por persona?","clave":{"t":"remesas"}}
+{"id":"F-es-0014","tipo":"dentro","libro":"T3","lang":"es","forma":"¿dónde están todos mis movimientos?","c":"historial","q":"¿dónde están todos mis movimientos?","clave":{"t":"historial"}}
+{"id":"F-es-0015","tipo":"dentro","libro":"T1","lang":"es","forma":"¿cómo llego al historial?","c":"historial","q":"¿cómo llego al historial?","clave":{"t":"historial"}}
+{"id":"F-es-0016","tipo":"dentro","libro":"T2","lang":"es","forma":"¿cómo subo el estado de cuenta del banco?","c":"importar","q":"¿cómo subo el estado de cuenta del banco?","clave":{"t":"importar"}}
+{"id":"F-es-0017","tipo":"dentro","libro":"T3","lang":"es","forma":"¿cómo meto los movimientos de mi banco?","c":"importar","q":"¿cómo meto los movimientos de mi banco?","clave":{"t":"importar"}}
+{"id":"F-es-0018","tipo":"dentro","libro":"T1","lang":"es","forma":"¿cómo registro un gasto?","c":"anotar","q":"¿cómo registro un gasto?","clave":{"t":"anotar"}}
+{"id":"F-es-0019","tipo":"dentro","libro":"T2","lang":"es","forma":"¿dónde apunto lo que compro?","c":"anotar","q":"¿dónde apunto lo que compro?","clave":{"t":"anotar"}}
+{"id":"F-es-0020","tipo":"dentro","libro":"T3","lang":"es","forma":"¿cómo respaldo mi información?","c":"copia","q":"¿cómo respaldo mi información?","clave":{"t":"copia"}}
+{"id":"F-es-0021","tipo":"dentro","libro":"T1","lang":"es","forma":"¿cómo sincronizo con otro teléfono?","c":"copia","q":"¿cómo sincronizo con otro teléfono?","clave":{"t":"copia"}}
+{"id":"F-es-0022","tipo":"dentro","libro":"T2","lang":"es","forma":"¿Faro sirve sin conexión?","c":"internet","q":"¿Faro sirve sin conexión?","clave":{"t":"internet"}}
+{"id":"F-es-0023","tipo":"dentro","libro":"T3","lang":"es","forma":"¿necesito wifi para usar Faro?","c":"internet","q":"¿necesito wifi para usar Faro?","clave":{"t":"internet"}}
+{"id":"F-es-0024","tipo":"fuera","libro":"T1","lang":"es","forma":"¿cómo borro un movimiento?","q":"¿cómo borro un movimiento?","clave":{"t":"callar"}}
+{"id":"F-es-0025","tipo":"fuera","libro":"T2","lang":"es","forma":"¿cómo edito un gasto que ya anoté?","q":"¿cómo edito un gasto que ya anoté?","clave":{"t":"callar"}}
+{"id":"F-es-0026","tipo":"fuera","libro":"T3","lang":"es","forma":"¿cómo deshago lo último?","q":"¿cómo deshago lo último?","clave":{"t":"callar"}}
+{"id":"F-es-0027","tipo":"fuera","libro":"T1","lang":"es","forma":"¿cómo pongo el modo oscuro?","q":"¿cómo pongo el modo oscuro?","clave":{"t":"callar"}}
+{"id":"F-es-0028","tipo":"fuera","libro":"T2","lang":"es","forma":"¿dónde está la calculadora?","q":"¿dónde está la calculadora?","clave":{"t":"callar"}}
+{"id":"F-es-0029","tipo":"fuera","libro":"T3","lang":"es","forma":"¿dónde se guardan mis datos?","q":"¿dónde se guardan mis datos?","clave":{"t":"callar"}}
+{"id":"F-es-0030","tipo":"fuera","libro":"T1","lang":"es","forma":"¿Faro es gratis?","q":"¿Faro es gratis?","clave":{"t":"callar"}}
+{"id":"F-es-0031","tipo":"fuera","libro":"T2","lang":"es","forma":"exporta mis gastos a Excel","q":"exporta mis gastos a Excel","clave":{"t":"callar"}}
+{"id":"F-es-0032","tipo":"fuera","libro":"T3","lang":"es","forma":"ponlo en inglés","q":"ponlo en inglés","clave":{"t":"callar"}}
+{"id":"F-es-0033","tipo":"fuera","libro":"T1","lang":"es","forma":"¿cuánto debo en préstamos?","q":"¿cuánto debo en préstamos?","clave":{"t":"callar"}}
+{"id":"F-es-0034","tipo":"fuera","libro":"T2","lang":"es","forma":"¿cuánto tengo ahorrado?","q":"¿cuánto tengo ahorrado?","clave":{"t":"callar"}}
+{"id":"F-es-0035","tipo":"fuera","libro":"T3","lang":"es","forma":"¿cuánto mandé de remesas?","q":"¿cuánto mandé de remesas?","clave":{"t":"callar"}}
+{"id":"F-es-0036","tipo":"fuera","libro":"T1","lang":"es","forma":"¿a cuánto está el dólar?","q":"¿a cuánto está el dólar?","clave":{"t":"callar"}}
+{"id":"F-es-0037","tipo":"fuera","libro":"T2","lang":"es","forma":"anota un gasto de 20 en {K}","q":"anota un gasto de 20 en el cine","clave":{"t":"callar"}}
+{"id":"F-es-0038","tipo":"fuera","libro":"T3","lang":"es","forma":"¿dónde gasto más?","q":"¿dónde gasto más?","clave":{"t":"callar"}}
+{"id":"F-es-0039","tipo":"fuera","libro":"T1","lang":"es","forma":"¿dónde compré {K}?","q":"¿dónde compré las medicinas?","clave":{"t":"callar"}}
+{"id":"F-es-0040","tipo":"fuera","libro":"T2","lang":"es","forma":"¿cómo ahorro más?","q":"¿cómo ahorro más?","clave":{"t":"callar"}}
+{"id":"F-es-0041","tipo":"fuera","libro":"T3","lang":"es","forma":"¿cómo pago mis préstamos más rápido?","q":"¿cómo pago mis préstamos más rápido?","clave":{"t":"callar"}}
+{"id":"F-es-0042","tipo":"fuera","libro":"T1","lang":"es","forma":"¿cómo voy este mes?","q":"¿cómo voy este mes?","clave":{"t":"callar"}}
+{"id":"F-es-0043","tipo":"fuera","libro":"T2","lang":"es","forma":"¿cuánto gasto en internet?","q":"¿cuánto gasto en internet?","clave":{"t":"callar"}}
+{"id":"F-es-0044","tipo":"fuera","libro":"T3","lang":"es","forma":"¿cómo creo una categoría?","q":"¿cómo creo una categoría?","clave":{"t":"callar"}}
+{"id":"F-es-0045","tipo":"fuera","libro":"T1","lang":"es","forma":"¿cómo pido un préstamo?","q":"¿cómo pido un préstamo?","clave":{"t":"callar"}}
+{"id":"F-es-0046","tipo":"fuera","libro":"T2","lang":"es","forma":"¿cómo cambio mi contraseña?","q":"¿cómo cambio mi contraseña?","clave":{"t":"callar"}}
+{"id":"F-es-0047","tipo":"fuera","libro":"T3","lang":"es","forma":"¿cuál es mi último movimiento?","q":"¿cuál es mi último movimiento?","clave":{"t":"callar"}}
+{"id":"F-en-0048","tipo":"dentro","libro":"T4","lang":"en","forma":"how do I put the app in Spanish?","c":"idioma","q":"how do I put the app in Spanish?","clave":{"t":"idioma"}}
+{"id":"F-en-0049","tipo":"dentro","libro":"T5","lang":"en","forma":"where do I switch Faro's language?","c":"idioma","q":"where do I switch Faro's language?","clave":{"t":"idioma"}}
+{"id":"F-en-0050","tipo":"dentro","libro":"T6","lang":"en","forma":"how do I get my data into Excel?","c":"exportar","q":"how do I get my data into Excel?","clave":{"t":"exportar"}}
+{"id":"F-en-0051","tipo":"dentro","libro":"T4","lang":"en","forma":"how do I download my book as a PDF?","c":"exportar","q":"how do I download my book as a PDF?","clave":{"t":"exportar"}}
+{"id":"F-en-0052","tipo":"dentro","libro":"T5","lang":"en","forma":"where do I update the exchange rate?","c":"tasa","q":"where do I update the exchange rate?","clave":{"t":"tasa"}}
+{"id":"F-en-0053","tipo":"dentro","libro":"T6","lang":"en","forma":"how do I set a different dollar rate?","c":"tasa","q":"how do I set a different dollar rate?","clave":{"t":"tasa"}}
+{"id":"F-en-0054","tipo":"dentro","libro":"T4","lang":"en","forma":"where do my rewards show up?","c":"tarjetas","q":"where do my rewards show up?","clave":{"t":"tarjetas"}}
+{"id":"F-en-0055","tipo":"dentro","libro":"T5","lang":"en","forma":"where are my card points?","c":"tarjetas","q":"where are my card points?","clave":{"t":"tarjetas"}}
+{"id":"F-en-0056","tipo":"dentro","libro":"T6","lang":"en","forma":"what screen are the loans I owe on?","c":"prestamos","q":"what screen are the loans I owe on?","clave":{"t":"prestamos"}}
+{"id":"F-en-0057","tipo":"dentro","libro":"T4","lang":"en","forma":"where do I find my loans?","c":"prestamos","q":"where do I find my loans?","clave":{"t":"prestamos"}}
+{"id":"F-en-0058","tipo":"dentro","libro":"T5","lang":"en","forma":"where do my savings show up?","c":"ahorros","q":"where do my savings show up?","clave":{"t":"ahorros"}}
+{"id":"F-en-0059","tipo":"dentro","libro":"T6","lang":"en","forma":"where can I look at what I've saved?","c":"ahorros","q":"where can I look at what I've saved?","clave":{"t":"ahorros"}}
+{"id":"F-en-0060","tipo":"dentro","libro":"T4","lang":"en","forma":"where do remittances show up?","c":"remesas","q":"where do remittances show up?","clave":{"t":"remesas"}}
+{"id":"F-en-0061","tipo":"dentro","libro":"T5","lang":"en","forma":"where do I find remittances by person?","c":"remesas","q":"where do I find remittances by person?","clave":{"t":"remesas"}}
+{"id":"F-en-0062","tipo":"dentro","libro":"T6","lang":"en","forma":"where are all my transactions?","c":"historial","q":"where are all my transactions?","clave":{"t":"historial"}}
+{"id":"F-en-0063","tipo":"dentro","libro":"T4","lang":"en","forma":"how do I get to the history?","c":"historial","q":"how do I get to the history?","clave":{"t":"historial"}}
+{"id":"F-en-0064","tipo":"dentro","libro":"T5","lang":"en","forma":"how do I upload my bank statement?","c":"importar","q":"how do I upload my bank statement?","clave":{"t":"importar"}}
+{"id":"F-en-0065","tipo":"dentro","libro":"T6","lang":"en","forma":"how do I bring in my bank transactions?","c":"importar","q":"how do I bring in my bank transactions?","clave":{"t":"importar"}}
+{"id":"F-en-0066","tipo":"dentro","libro":"T4","lang":"en","forma":"how do I log an expense?","c":"anotar","q":"how do I log an expense?","clave":{"t":"anotar"}}
+{"id":"F-en-0067","tipo":"dentro","libro":"T5","lang":"en","forma":"where do I write down what I buy?","c":"anotar","q":"where do I write down what I buy?","clave":{"t":"anotar"}}
+{"id":"F-en-0068","tipo":"dentro","libro":"T6","lang":"en","forma":"how do I back up my information?","c":"copia","q":"how do I back up my information?","clave":{"t":"copia"}}
+{"id":"F-en-0069","tipo":"dentro","libro":"T4","lang":"en","forma":"how do I sync with another phone?","c":"copia","q":"how do I sync with another phone?","clave":{"t":"copia"}}
+{"id":"F-en-0070","tipo":"dentro","libro":"T5","lang":"en","forma":"does Faro work without a connection?","c":"internet","q":"does Faro work without a connection?","clave":{"t":"internet"}}
+{"id":"F-en-0071","tipo":"dentro","libro":"T6","lang":"en","forma":"do I need wifi to use Faro?","c":"internet","q":"do I need wifi to use Faro?","clave":{"t":"internet"}}
+{"id":"F-en-0072","tipo":"fuera","libro":"T4","lang":"en","forma":"how do I delete a transaction?","q":"how do I delete a transaction?","clave":{"t":"callar"}}
+{"id":"F-en-0073","tipo":"fuera","libro":"T5","lang":"en","forma":"how do I edit an expense I already logged?","q":"how do I edit an expense I already logged?","clave":{"t":"callar"}}
+{"id":"F-en-0074","tipo":"fuera","libro":"T6","lang":"en","forma":"how do I undo the last thing?","q":"how do I undo the last thing?","clave":{"t":"callar"}}
+{"id":"F-en-0075","tipo":"fuera","libro":"T4","lang":"en","forma":"how do I turn on dark mode?","q":"how do I turn on dark mode?","clave":{"t":"callar"}}
+{"id":"F-en-0076","tipo":"fuera","libro":"T5","lang":"en","forma":"where is the calculator?","q":"where is the calculator?","clave":{"t":"callar"}}
+{"id":"F-en-0077","tipo":"fuera","libro":"T6","lang":"en","forma":"where is my data kept?","q":"where is my data kept?","clave":{"t":"callar"}}
+{"id":"F-en-0078","tipo":"fuera","libro":"T4","lang":"en","forma":"is Faro free?","q":"is Faro free?","clave":{"t":"callar"}}
+{"id":"F-en-0079","tipo":"fuera","libro":"T5","lang":"en","forma":"export my expenses to Excel","q":"export my expenses to Excel","clave":{"t":"callar"}}
+{"id":"F-en-0080","tipo":"fuera","libro":"T6","lang":"en","forma":"put it in Spanish","q":"put it in Spanish","clave":{"t":"callar"}}
+{"id":"F-en-0081","tipo":"fuera","libro":"T4","lang":"en","forma":"how much do I owe in loans?","q":"how much do I owe in loans?","clave":{"t":"callar"}}
+{"id":"F-en-0082","tipo":"fuera","libro":"T5","lang":"en","forma":"how much do I have saved?","q":"how much do I have saved?","clave":{"t":"callar"}}
+{"id":"F-en-0083","tipo":"fuera","libro":"T6","lang":"en","forma":"how much did I send in remittances?","q":"how much did I send in remittances?","clave":{"t":"callar"}}
+{"id":"F-en-0084","tipo":"fuera","libro":"T4","lang":"en","forma":"what's the dollar at?","q":"what's the dollar at?","clave":{"t":"callar"}}
+{"id":"F-en-0085","tipo":"fuera","libro":"T5","lang":"en","forma":"add a 20 expense for {K}","q":"add a 20 expense for beer","clave":{"t":"callar"}}
+{"id":"F-en-0086","tipo":"fuera","libro":"T6","lang":"en","forma":"where do I spend the most?","q":"where do I spend the most?","clave":{"t":"callar"}}
+{"id":"F-en-0087","tipo":"fuera","libro":"T4","lang":"en","forma":"where did I buy {K}?","q":"where did I buy furniture?","clave":{"t":"callar"}}
+{"id":"F-en-0088","tipo":"fuera","libro":"T5","lang":"en","forma":"how do I save more?","q":"how do I save more?","clave":{"t":"callar"}}
+{"id":"F-en-0089","tipo":"fuera","libro":"T6","lang":"en","forma":"how do I pay off my loans faster?","q":"how do I pay off my loans faster?","clave":{"t":"callar"}}
+{"id":"F-en-0090","tipo":"fuera","libro":"T4","lang":"en","forma":"how am I doing this month?","q":"how am I doing this month?","clave":{"t":"callar"}}
+{"id":"F-en-0091","tipo":"fuera","libro":"T5","lang":"en","forma":"how much do I spend on internet?","q":"how much do I spend on internet?","clave":{"t":"callar"}}
+{"id":"F-en-0092","tipo":"fuera","libro":"T6","lang":"en","forma":"how do I create a category?","q":"how do I create a category?","clave":{"t":"callar"}}
+{"id":"F-en-0093","tipo":"fuera","libro":"T4","lang":"en","forma":"how do I get a loan?","q":"how do I get a loan?","clave":{"t":"callar"}}
+{"id":"F-en-0094","tipo":"fuera","libro":"T5","lang":"en","forma":"how do I change my password?","q":"how do I change my password?","clave":{"t":"callar"}}
+{"id":"F-en-0095","tipo":"fuera","libro":"T6","lang":"en","forma":"what's my latest transaction?","q":"what's my latest transaction?","clave":{"t":"callar"}}
