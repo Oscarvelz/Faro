@@ -1,0 +1,4 @@
+ tajadas-oido:E-gas-0622 | total for bus fare this year | otra pregunta → bien | That price isn't in your book: your book holds what you paid → How much did I pay for bus fare this year?: In this year you spent C$11,166 on Bus fare (20 expenses).
+ tajadas-oido:E-gas-0623 | total for bus fare this week | otra pregunta → otra pregunta | That price isn't in your book: your book holds what you paid → How much did I spend on bus fare this week?: That price isn't in your book: your book holds what you paid for your things, not street or store prices. If y
+ cruces:X-es-0116 | ¿qué día pago el alquiler? | otra pregunta → otra pregunta | Ese precio no está en tu libro: tu libro guarda lo que tú pa → ¿Cuánto gasto por día en alquiler?: Ese precio no está en tu libro: tu libro guarda lo que tú pagaste por tus cosas, no los precios de la calle ni
+14104 filas; 550 rehechas como «cuánto gasté en»; la revisión mira 3

@@ -88,6 +88,7 @@ Y de fondo, recontrastar todo contra la última versión viva: ~~1.3.1070~~, en 
 | **Seguir la cuenta, sexta**: verbos por familias | `monto-hilo-6/` | bien escrito 38 y 42 de 50; con prisa 42 y 46 de 52; 0 falsos | **no pasa** por una de fuera por idioma en el de prisa. Sigue `monto-hilo-7/`, con 50 de fuera por idioma |
 | **Seguir la cuenta, séptima**: ante 50 de fuera por idioma | `monto-hilo-7/` | 26 de 30, 0 falsos; se mete en 4 y 5 de 50 | **no pasa** el 2 %. Sigue `monto-hilo-8/`, la última por ahora |
 | **Seguir la cuenta, octava**: tres frenos | `monto-hilo-8/` | español 26 de 30 y 1 de 50 de fuera: **pasa**; inglés 24 de 30 y 2 de 50: **no** | **no propuesta**: gobierna la peor. La veta entera, en su LEEME; la dejo aquí |
+| **Revisar lo que rehicieron mis piezas** | `vuelta/` | conceptos que suenan a precio («rent», «alquiler»): español 43 → 46 de 48, inglés 32 → 44; 0 de fuera | **propuesta**, detrás de todas. `historia` estropeaba «how much did I pay for rent last year?», que el motor contesta bien |
 
 **Especímenes del motor:** otros dieciséis en `especimenes-3/`, contra la 1.3.1074, muchos de conversación; con mis piezas delante quedan seis (`huecos/`). Dieciséis más en `especimenes-2/`, contra la 1.3.1070; el peor, la meta de ahorro tomada por cuota. diez defectos con su cuenta en `especimenes-motor/`, uno de ellos dudoso.
 
