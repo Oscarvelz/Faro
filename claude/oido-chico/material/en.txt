@@ -1,0 +1,442 @@
+# One family per block. "=" opens a family; "!" opens the neighbors that are NOT it. {C}: a fixed bill with its article. {D}: without it.
+= pagado
+did I pay the landlord {C} yet?
+is {C} sorted for this month?
+am I missing {C} or not anymore?
+did I take care of {C}?
+not sure if I paid {C} already
+did I hand over the money for {C}?
+do I still owe {C}?
+did I catch up on {C}?
+confirm that {C} is paid off this month
+did I transfer {C} yet?
+did I deposit {C}?
+is {C} over with?
+am I up to date with {C} or behind?
+was {C} settled for February?
+did the {D} payment happen?
+is {C} left to pay?
+did I follow through on {C}?
+did I knock out {C}?
+check whether {C} went out
+is {C} squared away?
+am I free of {C} this month?
+is the {D} bill settled?
+does {C} come up as paid?
+did I miss {C}?
+did I get around to paying {C}?
+did I turn in the {D} money?
+! pagado
+how much did I pay for {D}?
+when did I pay {C}?
+who paid {C}?
+how much is {C}?
+can I pay {C} tomorrow?
+what happens if I don't pay {C}?
+did I pay {C} after the due date?
+did I pay {C} double?
+which account do I pay {C} from?
+why did {C} go up?
+did {C} get more expensive?
+did I pay {C} in October?
+remind me to pay {C}
+did they overcharge me on {C}?
+did my sister pay {C}?
+how often do I pay {C}?
+when is {C} due?
+is it worth paying {C} ahead?
+note that I paid {C}
+how much am I short for {C}?
+whose name is {C} under?
+can I switch {C} for a cheaper one?
+= bolsillo-retiro
+how much do I have for my old age?
+how much is put away to retire?
+what I've got for retirement
+what's in the retirement account?
+show me my retirement
+how much does my retirement add up to so far?
+how is what I save for old age doing?
+how big is my retirement fund?
+how much have I built up to retire?
+retirement money, how much?
+retirement balance
+how much have I saved for retirement?
+how much is there in the retirement thing?
+tell me my retirement total
+how much am I holding for retirement?
+! bolsillo-retiro
+at what age can I retire?
+how much should I save for old age?
+how much did I put in retirement in November?
+how much do I need to retire?
+can I take money out of retirement?
+how much do I set aside a month to retire?
+how much did I withdraw from the ATM?
+is it worth saving for retirement?
+how much will I have for retirement in 10 years?
+what is a pension?
+= bolsillo-emergencia
+how much do I have for the unexpected?
+how much is there for an emergency?
+my cushion, how big is it?
+what do I have put away just in case?
+show me the emergency fund
+how much can I count on if something happens to me?
+how much does the emergency money add up to?
+if I lose my job, how much do I have put away?
+how is my emergency fund?
+emergency money, how much do I have?
+emergency balance
+tell me how much is in the rainy day fund
+how much have I got in the cushion?
+how much is there for a tight spot?
+how much have I saved for emergencies?
+! bolsillo-emergencia
+how big should an emergency fund be?
+how many months does the fund cover?
+how much did I spend on the emergency?
+how much am I missing for the emergency fund?
+what's the emergency number?
+can I use the emergency fund?
+how much did I set aside for emergencies in January?
+there was an emergency at home
+how much is an emergency room visit?
+what is an emergency fund for?
+= bolsillo-meta
+how much have I got in my goal?
+how much is already in the goal?
+the goal, how much has it built up?
+show me how the goal stands
+how much have I put into the goal?
+goal balance
+how much do I have saved in the goal?
+how much money is in the savings goal?
+tell me what I have in the goal
+where does my goal stand?
+the savings goal, how much does it add up to?
+how much can I count on in the goal?
+! bolsillo-meta
+how much am I missing for the goal?
+when do I get to the goal?
+what is my goal?
+how much do I set aside a month for the goal?
+did I meet my goal?
+what goal should I set?
+how much did I put in the goal in December?
+I want to change the goal
+did I hit my step goal?
+I want to create a new goal
+= mandar
+I need to send money to my mom
+I want to send something to my brother
+how do I send cash to my dad?
+I have to wire my grandma
+help me send a remittance
+let's send 150 to my mom
+I want to make a transfer to my sister
+send 60 to my dad
+I have to deposit for my grandma
+I need money to reach my son
+can you do a transfer for my mom?
+I want to send money home
+transfer 200 to my sister
+where do I send money to my family?
+I'm going to pass 90 to my brother
+set up a transfer to my mom
+I want to wire my aunt
+send my mom her monthly money
+! mandar
+how much have I sent my mom?
+when was the last transfer?
+what do they charge to send money?
+my brother sent me 70
+how much did I send last month?
+send me the report
+who do I send the most to?
+say hi to my dad
+did the transfer reach my mom?
+can I send 200 without running short?
+how much did my mom get in January?
+send a message to my boss
+is it safe to send money online?
+I sent 80 to my mom yesterday
+= exportar
+I want to download my accounts
+give me my transactions in a spreadsheet
+how do I get a copy of my book?
+I need a backup of everything
+export my data
+can I have my expenses as a PDF?
+send my accounts to a file
+is there a way to print my month?
+I want to save my accounts on the computer
+how do I move all this to Excel?
+I need a sheet for the accountant
+get me a report in a file
+download my book
+I want to take my data with me
+can you give me a document with my expenses?
+can the transactions be exported?
+make a backup copy
+! exportar
+what is Excel?
+how much did I spend at the print shop?
+how much is a printer?
+how do I open a PDF?
+delete my data
+print my daughter's picture
+download the music
+where do you keep my data?
+who sees my data?
+how much do I pay the accountant?
+give me a summary of the month
+how many transactions do I have?
+import my data from the bank
+= recorte
+what can I save on?
+which expense do I lower?
+where can I tighten up?
+what should I stop buying?
+where am I overspending?
+help me spend less
+what can I take out of my expenses?
+where is my money leaking?
+where is there room to trim?
+which expense is unnecessary?
+I want to lower my spending, which one do I start with?
+where does my money go without me noticing?
+give me ideas to spend less with my numbers
+what's the heaviest expense I could lower?
+where do I find money to save more?
+what do I take off the budget?
+what am I wasting money on?
+! recorte
+how much do I save if I quit coffee?
+how much did I trim in January?
+what did I spend the most on last year?
+did my expenses go down?
+how much do I spend on restaurants?
+I want to lose weight
+trim this video
+where is rice cheaper?
+can I spend less than 100 on food?
+what happens if I drop the internet?
+did I spend less than in December?
+where did I shop the most?
+how much do I want to save?
+= cierre
+how am I going to finish the month?
+where will this month close?
+at this rate, how much do I spend in the end?
+how much will I have spent by the end of the month?
+what does the month's close look like?
+am I going to end up spending more than last month?
+project my spending for this month
+how much will I have spent when February is over?
+if I go on the same, how do I close?
+how high will my expenses get this month?
+with how much spending do I end the month?
+estimated spending at month's end
+how much will go out in total this month?
+going on like this, how much will I spend in the month?
+how does the end of the month look?
+! cierre
+how did I close last month?
+how much will I have left at month's end?
+how much have I spent so far?
+how much did I spend last month?
+when does the month end?
+how much will I earn this month?
+what time does the bank close?
+where do I close if I spend 300 more?
+how much will I have saved by the end of the year?
+how much will I spend on food this month?
+how long until the end of the month?
+how does my sister end the year?
+= raro
+do you see anything strange in my accounts?
+is there a charge that doesn't add up?
+was anything out of the ordinary this month?
+are there suspicious transactions?
+is everything in order with my money?
+go over my expenses and see if something is off
+did any expense shoot up?
+do I have anything to worry about?
+is there something that isn't like always?
+is any expense higher than usual?
+let me know if you see something bad in my accounts
+is something creeping up without me noticing?
+is there anything abnormal in my book?
+what should I keep an eye on?
+does anything stand out in my spending?
+! raro
+was I charged twice for the internet?
+how much did the power go up?
+the washer makes a strange noise
+is it weird to spend 300 on food?
+why did I spend more this month?
+is there anything cheap for dinner?
+is it normal for it to rain this much?
+what was my highest expense?
+I saw a suspicious man
+do I have any overdue debt?
+what's new in the app?
+are you doing all right?
+= disponible
+how much money do I really have to use?
+taking out what's left to pay, what do I have?
+how much can I use without getting into trouble?
+what's left over after the bills?
+how much do I have loose?
+with everything set aside, how much is free?
+how much do I have at hand today?
+how much money isn't committed?
+after paying everything, how much do I keep?
+what's my free money?
+how much do I have to spend this month?
+what do I have left free?
+how much real cash is left for the month?
+not counting what's put away, how much can I use?
+how much room do I have this month?
+! disponible
+can I spend 200?
+how much do I have saved?
+how much is left to pay?
+how much was left last month?
+how much money do I have in total?
+which day do I have off?
+are there free seats?
+how much space is left on the disk?
+how much can I spend on food?
+do I have enough for the rent?
+how much is left on the debt?
+how much milk is left?
+is the doctor available?
+= estable
+how even is what I earn?
+how much comes in for certain a month?
+does my income go up and down?
+what's my lowest income?
+how much do I earn in a slow month?
+can I rely on my income?
+what minimum income can I count on?
+is my money coming in regular?
+what's the minimum that comes in?
+does my income vary from month to month?
+how much do I earn when it goes badly?
+is what I earn fixed?
+how much does my pay change month to month?
+which income is safe?
+what's my income floor?
+! estable
+how much did I earn this month?
+how much do I earn a month?
+did my pay go up?
+what was my best month of income?
+is the economy stable?
+how much does a nurse earn?
+when do I get paid?
+who pays me the most?
+are my expenses stable?
+how much does the dollar vary?
+did I earn more than in January?
+how much do I get from the rental?
+= aprendido
+what have you learned about me?
+which nicknames do you know?
+what do I call my mom?
+which names did I teach you?
+do you remember who shorty is?
+what do you recall of what I told you?
+do you get who I call the old man?
+which of my words do you keep?
+do you know what I call the rent?
+what things have I explained to you?
+show me what you know about how I talk
+what do I mean by payday money?
+what's my brother's nickname?
+do you remember my words?
+who is my buddy to you?
+! aprendido
+how much did I send slim?
+how much does big guy owe me?
+what can you do?
+what's your name?
+who made you?
+what do you know about investing?
+do you remember how much I spent?
+what does compound interest mean?
+teach me to save
+what's my bank called?
+who won the game?
+forget what I told you
+= ahorro-futuro
+how much am I going to have saved at the end of the year?
+if I keep saving the same, how much do I build up?
+how much will I have put away in December?
+at this rate, how high do my savings get?
+with how much saved do I end the year?
+project my savings to December
+how much will I have put away for Christmas?
+how will my savings be at the end of the year?
+how much will my savings add up to in December?
+going on as I am, what savings will I have?
+how much will my savings grow this year?
+how high does what I've put away go by December?
+how much will I build up between now and December?
+! ahorro-futuro
+how much did I save last year?
+how much do I have saved today?
+how much should I save for December?
+how much will I have spent in December?
+how much will I owe in December?
+how much is a ticket at Christmas?
+how much do I save a month?
+if I save 50 a month, how much do I have in a year?
+how old will I be in December?
+did I save more than last year?
+which month did I save the most?
+= otra
+how much did I spend yesterday?
+how much do I owe?
+how much am I owed?
+what's my biggest expense?
+how much did I spend on food this month?
+how much did I send my family this year?
+what did I buy last week?
+how much did I earn in January?
+I spent 40 on gas
+I got paid 500
+how many times did I go to the supermarket?
+what's the rate today?
+hello
+thanks
+how am I doing?
+what's 20 times 15?
+how much do I spend on average?
+which category do I spend the most on?
+how much do I pay in interest?
+when do I finish paying my debt?
+can I afford a trip?
+split 90 three ways
+which payments are coming this week?
+how much is a phone?
+tell me a joke
+what's the weather like?
+how much should I set aside to have 3000 in 6 months?
+how much did I spend between the 3rd and the 9th?
+loan of 200 to my cousin
+how much did I spend at the pharmacy in total?
+delete the last expense
+did I spend more this month or last?
+how much have I spent on the car?
+how much did the insurance cost me last year?
+I want a 300 budget for food
+how many dollars are 1000 cordobas?
+where is the bank?
+who owes me the most?
+how much do I owe my uncle?
+which day do I spend the most?
+change yesterday's category
+how much do I save if I cancel cable?

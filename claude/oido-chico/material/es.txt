@@ -1,0 +1,442 @@
+# Una familia por bloque. «=» abre familia; «!» abre las vecinas que NO lo son. {C}: un pago fijo con artículo. {D}: sin artículo.
+= pagado
+¿ya le pagué al dueño {C}?
+¿{C} quedó resuelto este mes?
+¿me falta {C} o ya no?
+¿ya hice lo de {C}?
+no sé si ya pagué {C}
+¿ya solté la plata de {C}?
+¿sigo debiendo {C}?
+¿me puse al corriente con {C}?
+confírmame que {C} está cancelado
+¿ya transferí {C}?
+¿ya deposité {C}?
+¿{C} ya fue?
+¿tengo {C} al día o voy atrasado?
+¿quedó liquidado {C} de febrero?
+¿se hizo el pago de {D}?
+¿falta {C} por pagar?
+¿ya cumplí con {C}?
+¿ya despaché {C}?
+chécame si {C} ya salió
+¿{D} ya está listo?
+¿ya me libré de {C} este mes?
+¿está saldada la cuenta de {D}?
+¿{C} aparece como pagado?
+¿se me olvidó {C}?
+¿alcancé a cubrir {C}?
+¿ya entregué lo de {D}?
+! pagado
+¿cuánto pagué de {D}?
+¿cuándo pagué {C}?
+¿quién pagó {C}?
+¿cuánto cuesta {C}?
+¿puedo pagar {C} mañana?
+¿qué pasa si no pago {C}?
+¿pagué {C} con retraso?
+¿pagué {C} doble?
+¿con qué cuenta pago {C}?
+¿por qué subió {C}?
+¿{C} subió de precio?
+¿pagué {C} en octubre?
+recuérdame pagar {C}
+¿me cobraron de más en {C}?
+¿mi hermana pagó {C}?
+¿cada cuánto pago {C}?
+¿cuándo vence {C}?
+¿conviene adelantar {C}?
+anota que pagué {C}
+¿cuánto me falta para pagar {C}?
+¿a nombre de quién está {C}?
+¿puedo cambiar {C} por uno más barato?
+= bolsillo-retiro
+¿cuánto tengo para mi vejez?
+¿cuánto hay guardado para jubilarme?
+lo que llevo del retiro
+¿qué hay en la cuenta de jubilación?
+enséñame mi retiro
+¿cuánto suma mi jubilación hasta hoy?
+¿cómo va lo que guardo para la vejez?
+¿de cuánto es mi fondo de retiro?
+¿cuánto he juntado para retirarme?
+plata del retiro, ¿cuánta?
+saldo de jubilación
+¿cuánto llevo ahorrado para el retiro?
+¿qué tanto tengo en lo del retiro?
+dime el total de mi jubilación
+¿cuánto traigo en el retiro?
+! bolsillo-retiro
+¿a qué edad me puedo jubilar?
+¿cuánto debería guardar para la vejez?
+¿cuánto metí al retiro en noviembre?
+¿cuánto necesito para retirarme?
+¿puedo sacar del retiro?
+¿cuánto aparto al mes para jubilarme?
+¿cuánto retiré del cajero?
+¿conviene ahorrar para el retiro?
+¿cuánto tendré en el retiro en 10 años?
+¿qué es una pensión?
+= bolsillo-emergencia
+¿cuánto tengo para imprevistos?
+¿cuánto hay para una emergencia?
+mi colchón, ¿de cuánto es?
+¿qué tengo guardado por si acaso?
+enséñame el fondo de emergencias
+¿con cuánto cuento si me pasa algo?
+¿cuánto suma lo de emergencias?
+si me quedo sin trabajo, ¿cuánto tengo guardado?
+¿cómo está mi fondo de emergencia?
+plata para emergencias, ¿cuánta tengo?
+saldo de emergencia
+dime cuánto hay en el fondo de imprevistos
+¿cuánto llevo en el colchón?
+¿qué tanto hay para un apuro?
+¿cuánto he guardado para emergencias?
+! bolsillo-emergencia
+¿de cuánto debe ser un fondo de emergencia?
+¿cuántos meses aguanto con el fondo?
+¿cuánto gasté en la emergencia?
+¿cuánto me falta para el fondo de emergencia?
+¿cuál es el número de emergencias?
+¿puedo usar el fondo de emergencia?
+¿cuánto aparté para emergencias en enero?
+hubo una emergencia en la casa
+¿cuánto cuesta una consulta de emergencia?
+¿para qué sirve un fondo de emergencia?
+= bolsillo-meta
+¿cuánto llevo en mi meta?
+¿cuánto hay ya en la meta?
+la meta, ¿cuánto tiene juntado?
+enséñame cómo está la meta
+¿qué tanto he puesto en la meta?
+saldo de la meta
+¿cuánto tengo guardado en la meta?
+¿cuánta plata hay en la meta de ahorro?
+dime lo que tengo en la meta
+¿en cuánto está mi meta?
+la meta de ahorro, ¿cuánto suma?
+¿con cuánto cuento en la meta?
+! bolsillo-meta
+¿cuánto me falta para la meta?
+¿cuándo llego a la meta?
+¿cuál es mi meta?
+¿cuánto aparto al mes para la meta?
+¿cumplí mi meta?
+¿qué meta me pongo?
+¿cuánto puse en la meta en diciembre?
+quiero cambiar la meta
+¿llegué a la meta de pasos?
+quiero crear una meta nueva
+= mandar
+necesito mandarle dinero a mi mamá
+quiero enviarle algo a mi hermano
+¿cómo le envío plata a mi papá?
+le tengo que girar a mi abuela
+ayúdame a mandar una remesa
+vamos a mandarle 150 a mi mamá
+quiero hacer una transferencia a mi hermana
+mándale 60 a mi papá
+hay que depositarle a mi abuela
+necesito que le llegue dinero a mi hijo
+¿me haces un giro para mi mamá?
+quiero mandar para la casa
+envía 200 a mi hermana
+¿dónde mando dinero a mi familia?
+le voy a pasar 90 a mi hermano
+prepara un envío a mi mamá
+quiero transferirle a mi tía
+mandarle su mensualidad a mi mamá
+! mandar
+¿cuánto le he mandado a mi mamá?
+¿cuándo fue el último envío?
+¿cuánto cobran por mandar dinero?
+mi hermano me envió 70
+¿cuánto mandé el mes pasado?
+mándame el reporte
+¿a quién le mando más?
+mándale saludos a mi papá
+¿llegó el envío a mi mamá?
+¿puedo mandar 200 sin quedarme corto?
+¿cuánto recibió mi mamá en enero?
+manda un mensaje a mi jefe
+¿es seguro enviar dinero por internet?
+envié 80 a mi mamá ayer
+= exportar
+quiero bajar mis cuentas
+dame mis movimientos en una hoja de cálculo
+¿cómo saco una copia de mi libro?
+necesito un respaldo de todo
+exporta mis datos
+¿puedo tener mis gastos en PDF?
+mándame mis cuentas a un archivo
+¿hay forma de imprimir mi mes?
+quiero guardar mis cuentas en la computadora
+¿cómo paso todo esto a Excel?
+necesito una hoja para el contador
+sácame un reporte en archivo
+descarga mi libro
+quiero llevarme mis datos
+¿me das un documento con mis gastos?
+¿se pueden exportar los movimientos?
+haz una copia de seguridad
+! exportar
+¿qué es Excel?
+¿cuánto gasté en la imprenta?
+¿cuánto cuesta una impresora?
+¿cómo abro un PDF?
+borra mis datos
+imprime la foto de mi hija
+descarga la música
+¿dónde guardas mis datos?
+¿quién ve mis datos?
+¿cuánto le pago al contador?
+hazme un resumen del mes
+¿cuántos movimientos tengo?
+importa mis datos del banco
+= recorte
+¿en qué puedo ahorrar?
+¿qué gasto bajo?
+¿dónde puedo apretar?
+¿qué me conviene dejar de comprar?
+¿en qué estoy gastando de más?
+ayúdame a gastar menos
+¿qué puedo quitar de mis gastos?
+¿por dónde se me escapa el dinero?
+¿dónde hay margen para recortar?
+¿qué gasto sobra?
+quiero bajar mis gastos, ¿por cuál empiezo?
+¿en qué se me va la plata sin darme cuenta?
+dame ideas para gastar menos con mis números
+¿cuál es el gasto que más pesa y puedo bajar?
+¿de dónde saco para ahorrar más?
+¿qué le quito al presupuesto?
+¿en qué tiro el dinero?
+! recorte
+¿cuánto ahorro si dejo el café?
+¿cuánto recorté en enero?
+¿en qué gasté más el año pasado?
+¿bajaron mis gastos?
+¿cuánto gasto en restaurantes?
+quiero bajar de peso
+recorta este video
+¿dónde está más barato el arroz?
+¿puedo gastar menos de 100 en comida?
+¿qué pasa si quito el internet?
+¿gasté menos que en diciembre?
+¿dónde compré más?
+¿cuánto quiero ahorrar?
+= cierre
+¿cómo voy a acabar el mes?
+¿en cuánto cierro este mes?
+a este ritmo, ¿cuánto gasto al final?
+¿cuánto llevaré gastado para fin de mes?
+¿cómo pinta el cierre del mes?
+¿voy a terminar gastando más que el mes pasado?
+proyecta mi gasto de este mes
+¿cuánto habré gastado cuando termine febrero?
+si sigo igual, ¿cómo cierro?
+¿a cuánto van a llegar mis gastos este mes?
+¿con cuánto gasto acabo el mes?
+estimado de gasto a fin de mes
+¿cuánto se me irá en total este mes?
+siguiendo así, ¿cuánto gastaré en el mes?
+¿cómo se ve el final del mes?
+! cierre
+¿cómo cerré el mes pasado?
+¿cuánto me va a quedar a fin de mes?
+¿cuánto llevo gastado?
+¿cuánto gasté el mes pasado?
+¿cuándo termina el mes?
+¿cuánto voy a ganar este mes?
+¿a qué hora cierra el banco?
+¿en cuánto cierro si gasto 300 más?
+¿cuánto voy a tener ahorrado a fin de año?
+¿cuánto gastaré en comida este mes?
+¿cuánto falta para fin de mes?
+¿cómo termina el año mi hermana?
+= raro
+¿ves algo extraño en mis cuentas?
+¿hay algún cobro que no cuadre?
+¿algo se salió de lo normal este mes?
+¿hay movimientos sospechosos?
+¿todo en orden con mi dinero?
+revisa mis gastos a ver si algo no va
+¿se me disparó algún gasto?
+¿tengo algo de qué preocuparme?
+¿hay algo que no sea como siempre?
+¿algún gasto está más alto que de costumbre?
+avísame si ves algo malo en mis cuentas
+¿me está subiendo algo sin que lo note?
+¿hay algo anormal en mi libro?
+¿qué debería vigilar?
+¿algo me llamaría la atención en mis gastos?
+! raro
+¿me cobraron dos veces el internet?
+¿cuánto subió la luz?
+la lavadora hace un ruido extraño
+¿es raro gastar 300 en comida?
+¿por qué gasté más este mes?
+¿hay algo barato para cenar?
+¿es normal que llueva tanto?
+¿cuál fue mi gasto más alto?
+vi a un hombre sospechoso
+¿tengo alguna deuda vencida?
+¿qué hay de nuevo en la app?
+¿todo bien contigo?
+= disponible
+¿cuánto dinero tengo de verdad para usar?
+quitando lo que falta por pagar, ¿qué me queda?
+¿cuánto puedo usar sin meterme en problemas?
+¿qué me sobra después de los pagos?
+¿cuánto tengo suelto?
+ya apartado todo, ¿cuánto queda libre?
+¿de cuánto dispongo hoy?
+¿cuánta plata no está comprometida?
+después de pagar todo, ¿con cuánto me quedo?
+¿cuál es mi dinero libre?
+¿cuánto tengo para gastar este mes?
+¿qué me queda libre?
+¿cuánto efectivo real me queda para el mes?
+sin contar lo guardado, ¿cuánto puedo usar?
+¿cuánto margen tengo este mes?
+! disponible
+¿puedo gastar 200?
+¿cuánto tengo ahorrado?
+¿cuánto me queda por pagar?
+¿cuánto me quedó el mes pasado?
+¿cuánto dinero tengo en total?
+¿qué día tengo libre?
+¿hay asientos libres?
+¿cuánto espacio queda en el disco?
+¿cuánto puedo gastar en comida?
+¿me alcanza para el alquiler?
+¿cuánto me queda de la deuda?
+¿cuánto queda de leche?
+¿el doctor está disponible?
+= estable
+¿qué tan parejo es lo que gano?
+¿cuánto entra seguro al mes?
+¿mis ingresos suben y bajan?
+¿cuál es mi ingreso más bajo?
+¿cuánto gano en un mes flojo?
+¿puedo confiar en mi ingreso?
+¿con qué ingreso mínimo cuento?
+¿es regular mi entrada de dinero?
+¿cuánto es lo mínimo que me entra?
+¿varían mis entradas de un mes a otro?
+¿cuánto gano cuando me va mal?
+¿es fijo lo que gano?
+¿cuánto cambia mi sueldo de mes a mes?
+¿qué ingreso es seguro?
+¿cuál es mi piso de ingreso?
+! estable
+¿cuánto gané este mes?
+¿cuánto gano al mes?
+¿subió mi sueldo?
+¿cuál fue mi mejor mes de ingresos?
+¿es estable la economía?
+¿cuánto gana una enfermera?
+¿cuándo me pagan?
+¿quién me paga más?
+¿mis gastos son estables?
+¿cuánto varía el dólar?
+¿gané más que en enero?
+¿cuánto me entra por el alquiler?
+= aprendido
+¿qué has aprendido de mí?
+¿qué apodos sabes?
+¿cómo llamo a mi mamá?
+¿qué nombres te enseñé?
+¿te acuerdas de quién es la negra?
+¿qué recuerdas de lo que te dije?
+¿entiendes a quién le digo el viejo?
+¿qué palabras mías guardas?
+¿sabes cómo le digo al alquiler?
+¿qué cosas te he explicado?
+enséñame lo que sabes de mi forma de hablar
+¿a qué le digo la quincena?
+¿qué apodo tiene mi hermano?
+¿recuerdas mis palabras?
+¿quién es mi compa para ti?
+! aprendido
+¿cuánto le mandé a la flaca?
+¿cuánto me debe el gordo?
+¿qué puedes hacer?
+¿cómo te llamas?
+¿quién te hizo?
+¿qué sabes de inversiones?
+¿te acuerdas de cuánto gasté?
+¿qué significa interés compuesto?
+enséñame a ahorrar
+¿cómo se llama mi banco?
+¿quién ganó el partido?
+olvida lo que te dije
+= ahorro-futuro
+¿cuánto voy a tener ahorrado al final del año?
+si sigo ahorrando igual, ¿cuánto junto?
+¿cuánto tendré guardado en diciembre?
+a este paso, ¿a cuánto llegan mis ahorros?
+¿con cuánto ahorrado acabo el año?
+proyecta mis ahorros a diciembre
+¿cuánto habré guardado para navidad?
+¿cómo estarán mis ahorros a fin de año?
+¿cuánto sumarán mis ahorros en diciembre?
+siguiendo como voy, ¿qué ahorro tendré?
+¿cuánto crecerá mi ahorro este año?
+¿a cuánto sube lo guardado para diciembre?
+¿qué tanto juntaré de aquí a diciembre?
+! ahorro-futuro
+¿cuánto ahorré el año pasado?
+¿cuánto tengo ahorrado hoy?
+¿cuánto debo ahorrar para diciembre?
+¿cuánto habré gastado en diciembre?
+¿cuánto voy a deber en diciembre?
+¿cuánto cuesta un pasaje en navidad?
+¿cuánto ahorro al mes?
+si ahorro 50 al mes, ¿cuánto tengo en un año?
+¿cuántos años tendré en diciembre?
+¿ahorré más que el año pasado?
+¿en qué mes ahorré más?
+= otra
+¿cuánto gasté ayer?
+¿cuánto debo?
+¿cuánto me deben?
+¿cuál es mi gasto más grande?
+¿cuánto gasté en comida este mes?
+¿cuánto le mandé a mi familia este año?
+¿qué compré la semana pasada?
+¿cuánto gané en enero?
+gasté 40 en gasolina
+me pagaron 500
+¿cuántas veces fui al supermercado?
+¿cuál es la tasa de hoy?
+hola
+gracias
+¿cómo voy?
+¿cuánto es 20 por 15?
+¿cuánto gasto en promedio?
+¿en qué categoría gasto más?
+¿cuánto pago de intereses?
+¿cuándo termino de pagar mi deuda?
+¿me alcanza para un viaje?
+divide 90 entre tres
+¿qué pagos vienen esta semana?
+¿cuánto cuesta un celular?
+cuéntame un chiste
+¿qué tiempo hace?
+¿cuánto debo apartar para tener 3000 en 6 meses?
+¿cuánto gasté entre el 3 y el 9?
+préstamo de 200 a mi primo
+¿cuánto gasté en la farmacia en total?
+borra el último gasto
+¿gasté más este mes o el pasado?
+¿cuánto llevo gastado en el carro?
+¿cuánto me costó el seguro el año pasado?
+quiero un presupuesto de 300 para comida
+¿cuántos dólares son 1000 córdobas?
+¿dónde queda el banco?
+¿quién me debe más?
+¿cuánto le debo a mi tío?
+¿qué día gasto más?
+cambia la categoría de ayer
+¿cuánto me ahorro si cancelo el cable?
