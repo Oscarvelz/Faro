@@ -689,20 +689,27 @@ private fun QuedaRow(face: AsesorFace, p: Paleta, conCifra: Boolean) {
                 // La luciérnaga: el punto de 7 con su halo, centrado a
                 // 10.5 del rincón de la puerta, como en la maqueta. Su
                 // toque abre la nota; el resto de la puerta, el formulario.
-                Box(
-                    modifier = GlanceModifier.size(26.dp).align(Alignment.TopEnd)
-                        .clickable(actionStartActivity(
-                            Intent(ctx, PendientesActivity::class.java)
-                                .setData(Uri.parse("faro-widget://pendientes/${face.appWidgetId}"))
-                                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                        ))
-                        .semantics { testTag = "w-luciernaga" },
-                    contentAlignment = Alignment.TopEnd,
-                ) {
-                    Box(
-                        modifier = GlanceModifier.size(21.dp)
-                            .background(ImageProvider(R.drawable.bg_fly)),
-                    ) {}
+                // Va sentada con aire (una fila que la empuja al rincón),
+                // porque el align de caja no vive en esta Glance.
+                Column(modifier = GlanceModifier.fillMaxSize()) {
+                    Row(modifier = GlanceModifier.fillMaxWidth()) {
+                        Spacer(GlanceModifier.defaultWeight())
+                        Box(
+                            modifier = GlanceModifier.size(26.dp)
+                                .clickable(actionStartActivity(
+                                    Intent(ctx, PendientesActivity::class.java)
+                                        .setData(Uri.parse("faro-widget://pendientes/${face.appWidgetId}"))
+                                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                ))
+                                .semantics { testTag = "w-luciernaga" },
+                            contentAlignment = Alignment.TopEnd,
+                        ) {
+                            Box(
+                                modifier = GlanceModifier.size(21.dp)
+                                    .background(ImageProvider(R.drawable.bg_fly)),
+                            ) {}
+                        }
+                    }
                 }
             }
         }
