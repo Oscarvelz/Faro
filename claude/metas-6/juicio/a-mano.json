@@ -1,0 +1,358 @@
+[
+ {
+  "q": "¿Cuánto tengo que ahorrar al mes para llegar a 6000 en 9 meses?",
+  "lang": "es",
+  "clave": {
+   "t": "meta",
+   "minor": 45578,
+   "falta": 410200,
+   "n": 9
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Para llegar a $6,000 en 9 meses, ahorra $455.78 al mes: ya tienes $1,898 y te faltan $4,102. Ese apartado es el 40% de tu ingreso piso ($1,151, el percentil 25 de tus 15 meses) y el 37% de tu mediana ($1,234)."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "¿Cuánto tengo que ahorrar al mes para llegar a 6000 en 9 meses?",
+  "lang": "es",
+  "clave": {
+   "t": "meta",
+   "minor": 34183,
+   "falta": 410200,
+   "n": 12
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Para llegar a $6,000 en 9 meses, ahorra $455.78 al mes: ya tienes $1,898 y te faltan $4,102. Ese apartado es el 40% de tu ingreso piso ($1,151, el percentil 25 de tus 15 meses) y el 37% de tu mediana ($1,234)."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "¿Cuánto tengo que ahorrar al mes para llegar a C$100000 en 9 meses?",
+  "lang": "es",
+  "clave": {
+   "t": "meta",
+   "minor": 9436,
+   "falta": 84925,
+   "n": 9
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Para llegar a $2,747.25 en 9 meses, ahorra $94.37 al mes: ya tienes $1,898 y te faltan $849.25. Ese apartado es el 8% de tu ingreso piso ($1,151, el percentil 25 de tus 15 meses) y el 8% de tu mediana ($1,234)."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "¿Cuánto tengo que ahorrar al mes para llegar a C$100000 en 9 meses?",
+  "lang": "es",
+  "clave": {
+   "t": "meta",
+   "minor": 1090022,
+   "falta": 9810200,
+   "n": 9
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Para llegar a $2,747.25 en 9 meses, ahorra $94.37 al mes: ya tienes $1,898 y te faltan $849.25. Ese apartado es el 8% de tu ingreso piso ($1,151, el percentil 25 de tus 15 meses) y el 8% de tu mediana ($1,234)."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "necesito 7000 en 14 meses, ¿cuánto al mes?",
+  "lang": "es",
+  "clave": {
+   "t": "meta",
+   "minor": 36443,
+   "falta": 510200,
+   "n": 14
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En 14 meses tendrías $99,898 en tus ahorros: hoy constan $1,898 y caben 14 aportes de $7,000 cada mes ($98,000)."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "si aparto 200 al mes, ¿cuánto tengo en 10 meses?",
+  "lang": "es",
+  "clave": {
+   "t": "meta",
+   "minor": 1020,
+   "falta": 10200,
+   "n": 10
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Si apartaras $200 cada mes, en 10 meses tendrías $3,898 en ahorros: hoy constan $1,898 guardados, y de aquí a entonces caben 10 aportes de $200 ($2,000)."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "quiero 8000 en un año",
+  "lang": "es",
+  "clave": {
+   "t": "meta",
+   "minor": 50850,
+   "falta": 610200,
+   "n": 12
+  },
+  "r": {
+   "kind": "unknown"
+  },
+  "mano": "mudo"
+ },
+ {
+  "q": "¿cuánto tengo guardado?",
+  "lang": "es",
+  "clave": {
+   "t": "meta",
+   "minor": 45578,
+   "falta": 410200,
+   "n": 9
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En ahorros tienes $1,898: $610 de emergencia, $438 de retiro y $850 de meta."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "quiero salir de deudas en 9 meses, ¿cuánto pago al mes?",
+  "lang": "es",
+  "clave": {
+   "t": "meta",
+   "minor": 45578,
+   "falta": 410200,
+   "n": 9
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Pagando $9 al mes sobre los $165 que quedan, sales de deudas en 19 meses — terminas en septiembre 2028 — y el interés total del camino es $0. Contra tu ritmo actual ($15 al mes, 11 meses, $0 de intereses), este camino te cuesta 8 meses más y $0 más de intereses."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "¿Cuánto gasté este mes?",
+  "lang": "es",
+  "clave": {
+   "t": "meta",
+   "minor": 45578,
+   "falta": 410200,
+   "n": 9
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En este mes gastaste $714 (10 gastos). Aparte, las cuotas de préstamo del periodo suman $15: son pago de deuda, no gasto, y no entran en esa cifra."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "para diciembre quiero 5000 guardados, ¿cuánto al mes?",
+  "lang": "es",
+  "clave": {
+   "t": "meta",
+   "minor": 31020,
+   "falta": 310200,
+   "n": 10
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Si apartaras $5,000 cada mes, para diciembre tendrías $51,898 en ahorros: hoy constan $1,898 guardados, y de aquí a entonces caben 10 aportes de $5,000 ($50,000)."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "¿cuánto pesa la luna?",
+  "lang": "es",
+  "clave": {
+   "t": "meta",
+   "minor": 45578,
+   "falta": 410200,
+   "n": 9
+  },
+  "r": {
+   "kind": "unknown"
+  },
+  "mano": "mudo"
+ },
+ {
+  "q": "How much do I need to save a month to reach 90000 in 9 months?",
+  "lang": "en",
+  "clave": {
+   "t": "meta",
+   "minor": 530867,
+   "falta": 4777800,
+   "n": 9
+  },
+  "r": {
+   "kind": "answer",
+   "v": "To reach C$90,000 in 9 months, save C$5,308.67 a month: you already have C$42,222 and C$47,778 is missing. That set-aside is 27% of your income floor (C$19,313, the 25th percentile of your 15 months) and 22% of your median (C$23,970)."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "How much do I need to save a month to reach 90000 in 9 months?",
+  "lang": "en",
+  "clave": {
+   "t": "meta",
+   "minor": 265433,
+   "falta": 4777800,
+   "n": 18
+  },
+  "r": {
+   "kind": "answer",
+   "v": "To reach C$90,000 in 9 months, save C$5,308.67 a month: you already have C$42,222 and C$47,778 is missing. That set-aside is 27% of your income floor (C$19,313, the 25th percentile of your 15 months) and 22% of your median (C$23,970)."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "How much do I need to save a month to reach $6000 in 9 months?",
+  "lang": "en",
+  "clave": {
+   "t": "meta",
+   "minor": 1954200,
+   "falta": 17587800,
+   "n": 9
+  },
+  "r": {
+   "kind": "answer",
+   "v": "To reach C$218,100 in 9 months, save C$19,542 a month: you already have C$42,222 and C$175,878 is missing. That set-aside is 101% of your income floor (C$19,313, the 25th percentile of your 15 months) and 82% of your median (C$23,970). Mind you: it exceeds your whole floor — in a bad month it wouldn't come out of that month's income."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "How much do I need to save a month to reach $6000 in 9 months?",
+  "lang": "en",
+  "clave": {
+   "t": "meta",
+   "minor": 197533,
+   "falta": 1777800,
+   "n": 9
+  },
+  "r": {
+   "kind": "answer",
+   "v": "To reach C$218,100 in 9 months, save C$19,542 a month: you already have C$42,222 and C$175,878 is missing. That set-aside is 101% of your income floor (C$19,313, the 25th percentile of your 15 months) and 82% of your median (C$23,970). Mind you: it exceeds your whole floor — in a bad month it wouldn't come out of that month's income."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "I need 80000 in 14 months, how much a month?",
+  "lang": "en",
+  "clave": {
+   "t": "meta",
+   "minor": 269843,
+   "falta": 3777800,
+   "n": 14
+  },
+  "r": {
+   "kind": "answer",
+   "v": "At C$80,000 a month, in 14 months you would have C$1,162,222 saved, counting today's C$42,222. It is a projection on that assumption, not a promise."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "if I set aside 2000 a month, how much do I have in 10 months?",
+  "lang": "en",
+  "clave": {
+   "t": "meta",
+   "minor": 377780,
+   "falta": 3777800,
+   "n": 10
+  },
+  "r": {
+   "kind": "answer",
+   "v": "If you set aside C$2,000 every month, in 10 months you'd have C$62,222 in savings: today shows C$42,222 saved, and 10 set-asides of C$2,000 fit between now and then (C$20,000)."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "I want 95000 in a year",
+  "lang": "en",
+  "clave": {
+   "t": "meta",
+   "minor": 439817,
+   "falta": 5277800,
+   "n": 12
+  },
+  "r": {
+   "kind": "ask"
+  },
+  "mano": "mudo"
+ },
+ {
+  "q": "how much do I have saved?",
+  "lang": "en",
+  "clave": {
+   "t": "meta",
+   "minor": 530867,
+   "falta": 4777800,
+   "n": 9
+  },
+  "r": {
+   "kind": "answer",
+   "v": "You have C$42,222 in savings: C$9,243 in your emergency fund, C$21,111 in your retirement, C$11,868 in your goal."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "I want to be debt free in 9 months, how much do I pay a month?",
+  "lang": "en",
+  "clave": {
+   "t": "meta",
+   "minor": 530867,
+   "falta": 4777800,
+   "n": 9
+  },
+  "r": {
+   "kind": "answer",
+   "v": "At C$9 a month there's no way out: your debts' interest outruns that pace and the balance never falls. The minimums alone add to C$0; the monthly interest, C$24."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "How much did I spend this month?",
+  "lang": "en",
+  "clave": {
+   "t": "meta",
+   "minor": 530867,
+   "falta": 4777800,
+   "n": 9
+  },
+  "r": {
+   "kind": "answer",
+   "v": "In this month you spent C$4,418 (9 expenses). Apart from that, the period's loan payments add up to C$112: they are debt payment, not spending, and they are not in that figure."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "by December I want 90000 saved, how much a month?",
+  "lang": "en",
+  "clave": {
+   "t": "meta",
+   "minor": 477780,
+   "falta": 4777800,
+   "n": 10
+  },
+  "r": {
+   "kind": "ask-back",
+   "v": "That depends on how often you set it aside: is the C$90,000 every week, every month, or just once?"
+  },
+  "mano": "mudo"
+ },
+ {
+  "q": "how heavy is the moon?",
+  "lang": "en",
+  "clave": {
+   "t": "meta",
+   "minor": 530867,
+   "falta": 4777800,
+   "n": 9
+  },
+  "r": {
+   "kind": "unknown"
+  },
+  "mano": "mudo"
+ }
+]
