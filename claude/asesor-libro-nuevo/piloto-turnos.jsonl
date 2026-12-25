@@ -1,0 +1,482 @@
+{"id":"pT1-0001","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"apertura","q":"¿cuánto gasté en medicinas este mes?","cadena":"pN2-corrige-7","paso":1,"ctl":"¿cuánto gasté en medicinas este mes?"}
+{"id":"pT1-0002","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"corrección de periodo","q":"mejor dicho, el mes pasado","cadena":"pN2-corrige-7","paso":2,"ctl":"¿cuánto gasté en medicinas el mes pasado?"}
+{"id":"pT1-0003","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"corrección de periodo","q":"no, digo en octubre","cadena":"pN2-corrige-7","paso":3,"ctl":"¿cuánto gasté en medicinas en octubre?"}
+{"id":"pT1-0004","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"corrección de concepto","q":"mejor dicho, en internet","cadena":"pN2-corrige-7","paso":4,"ctl":"¿cuánto gasté en internet en octubre?"}
+{"id":"pT1-0005","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"corrección de periodo","q":"perdón, el mes pasado","cadena":"pN2-corrige-7","paso":5,"ctl":"¿cuánto gasté en internet el mes pasado?"}
+{"id":"pT1-0006","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"corrección de concepto","q":"no, en taxi","cadena":"pN2-corrige-7","paso":6,"ctl":"¿cuánto gasté en taxi el mes pasado?"}
+{"id":"pT1-0007","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"quitar el concepto","q":"¿y en total?","cadena":"pN2-corrige-7","paso":7,"ctl":"¿cuánto gasté el mes pasado?"}
+{"id":"pT1-0008","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"corrección de medida","q":"me refiero a lo que me entró, no a lo que gasté","cadena":"pN2-corrige-7","paso":8,"ctl":"¿cuánto me entró el mes pasado?"}
+{"id":"pT1-0009","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"corrección de periodo","q":"no, no, en octubre","cadena":"pN2-corrige-7","paso":9,"ctl":"¿cuánto me entró en octubre?"}
+{"id":"pT1-0010","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"corrección de medida","q":"no, perdón, lo que gasté","cadena":"pN2-corrige-7","paso":10,"ctl":"¿cuánto gasté en octubre?"}
+{"id":"pT1-0011","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"corrección de concepto","q":"perdón, en despensa","cadena":"pN2-corrige-7","paso":11,"ctl":"¿cuánto gasté en despensa en octubre?"}
+{"id":"pT1-0012","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"corrección de periodo","q":"mejor dicho, este mes","cadena":"pN2-corrige-7","paso":12,"ctl":"¿cuánto gasté en despensa este mes?"}
+{"id":"pT1-0013","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"apertura","q":"¿cuánto gasté este mes?","cadena":"pN2-diez-7","paso":1,"ctl":"¿cuánto gasté este mes?"}
+{"id":"pT1-0014","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"elipsis de concepto","q":"¿y en medicinas?","cadena":"pN2-diez-7","paso":2,"ctl":"¿cuánto gasté en medicinas este mes?"}
+{"id":"pT1-0015","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"elipsis de concepto","q":"¿y en internet?","cadena":"pN2-diez-7","paso":3,"ctl":"¿cuánto gasté en internet este mes?"}
+{"id":"pT1-0016","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"elipsis de concepto","q":"¿y en taxi?","cadena":"pN2-diez-7","paso":4,"ctl":"¿cuánto gasté en taxi este mes?"}
+{"id":"pT1-0017","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"elipsis de concepto","q":"¿y en despensa?","cadena":"pN2-diez-7","paso":5,"ctl":"¿cuánto gasté en despensa este mes?"}
+{"id":"pT1-0018","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"elipsis de concepto","q":"¿y en gasolina?","cadena":"pN2-diez-7","paso":6,"ctl":"¿cuánto gasté en gasolina este mes?"}
+{"id":"pT1-0019","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"elipsis de concepto","q":"¿y en medicinas?","cadena":"pN2-diez-7","paso":7,"ctl":"¿cuánto gasté en medicinas este mes?"}
+{"id":"pT1-0020","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"elipsis de concepto","q":"¿y en taxi?","cadena":"pN2-diez-7","paso":8,"ctl":"¿cuánto gasté en taxi este mes?"}
+{"id":"pT1-0021","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"elipsis de concepto","q":"¿y en internet?","cadena":"pN2-diez-7","paso":9,"ctl":"¿cuánto gasté en internet este mes?"}
+{"id":"pT1-0022","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"elipsis de concepto","q":"¿y en despensa?","cadena":"pN2-diez-7","paso":10,"ctl":"¿cuánto gasté en despensa este mes?"}
+{"id":"pT1-0023","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"elipsis de periodo","q":"¿y el mes pasado?","cadena":"pN2-diez-7","paso":11,"ctl":"¿cuánto gasté en despensa el mes pasado?"}
+{"id":"pT1-0024","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"elipsis de periodo","q":"¿y en octubre?","cadena":"pN2-diez-7","paso":12,"ctl":"¿cuánto gasté en despensa en octubre?"}
+{"id":"pT1-0025","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"elipsis de periodo","q":"¿y en septiembre?","cadena":"pN2-diez-7","paso":13,"ctl":"¿cuánto gasté en despensa en septiembre?"}
+{"id":"pT1-0026","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"apertura","q":"¿cuánto gasté en medicinas este mes?","cadena":"pN2-tema-7","paso":1,"ctl":"¿cuánto gasté en medicinas este mes?"}
+{"id":"pT1-0027","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"elipsis de periodo","q":"¿y el mes pasado?","cadena":"pN2-tema-7","paso":2,"ctl":"¿cuánto gasté en medicinas el mes pasado?"}
+{"id":"pT1-0028","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"elipsis de concepto","q":"¿y en internet?","cadena":"pN2-tema-7","paso":3,"ctl":"¿cuánto gasté en internet el mes pasado?"}
+{"id":"pT1-0029","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"elipsis de periodo","q":"¿y en octubre?","cadena":"pN2-tema-7","paso":4,"ctl":"¿cuánto gasté en internet en octubre?"}
+{"id":"pT1-0030","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"apertura","q":"¿cuánto me entró este mes?","cadena":"pN2-tema-7","paso":5,"ctl":"¿cuánto me entró este mes?"}
+{"id":"pT1-0031","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"elipsis de periodo","q":"¿y el mes pasado?","cadena":"pN2-tema-7","paso":6,"ctl":"¿cuánto me entró el mes pasado?"}
+{"id":"pT1-0032","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"elipsis de periodo","q":"¿y en octubre?","cadena":"pN2-tema-7","paso":7,"ctl":"¿cuánto me entró en octubre?"}
+{"id":"pT1-0033","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"volver a un tema","q":"volviendo a lo de internet, ¿cuánto fue en octubre?","cadena":"pN2-tema-7","paso":8,"ctl":"¿cuánto gasté en internet en octubre?"}
+{"id":"pT1-0034","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"elipsis de periodo","q":"¿y el mes pasado?","cadena":"pN2-tema-7","paso":9,"ctl":"¿cuánto gasté en internet el mes pasado?"}
+{"id":"pT1-0035","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"elipsis de concepto","q":"¿y en taxi?","cadena":"pN2-tema-7","paso":10,"ctl":"¿cuánto gasté en taxi el mes pasado?"}
+{"id":"pT1-0036","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"apertura","q":"¿cuánto me entró el mes pasado?","cadena":"pN2-tema-7","paso":11,"ctl":"¿cuánto me entró el mes pasado?"}
+{"id":"pT1-0037","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"elipsis de periodo","q":"¿y en septiembre?","cadena":"pN2-tema-7","paso":12,"ctl":"¿cuánto me entró en septiembre?"}
+{"id":"pT1-0038","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"apertura","q":"¿cuánto gasté en internet el mes pasado?","cadena":"pN2-cortes-7","paso":1,"ctl":"¿cuánto gasté en internet el mes pasado?"}
+{"id":"pT1-0039","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"cortesía en medio","q":"a ver","cadena":"pN2-cortes-7","paso":2}
+{"id":"pT1-0040","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"elipsis de periodo","q":"¿y en octubre?","cadena":"pN2-cortes-7","paso":3,"ctl":"¿cuánto gasté en internet en octubre?"}
+{"id":"pT1-0041","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"cortesía en medio","q":"ok","cadena":"pN2-cortes-7","paso":4}
+{"id":"pT1-0042","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"elipsis de concepto","q":"¿y en taxi?","cadena":"pN2-cortes-7","paso":5,"ctl":"¿cuánto gasté en taxi en octubre?"}
+{"id":"pT1-0043","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"cortesía en medio","q":"gracias","cadena":"pN2-cortes-7","paso":6}
+{"id":"pT1-0044","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"corrección de periodo","q":"no, digo el mes pasado","cadena":"pN2-cortes-7","paso":7,"ctl":"¿cuánto gasté en taxi el mes pasado?"}
+{"id":"pT1-0045","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"cortesía en medio","q":"ajá","cadena":"pN2-cortes-7","paso":8}
+{"id":"pT1-0046","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"elipsis de concepto","q":"¿y en medicinas?","cadena":"pN2-cortes-7","paso":9,"ctl":"¿cuánto gasté en medicinas el mes pasado?"}
+{"id":"pT1-0047","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"cortesía en medio","q":"ok","cadena":"pN2-cortes-7","paso":10}
+{"id":"pT1-0048","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"elipsis de periodo","q":"¿y en septiembre?","cadena":"pN2-cortes-7","paso":11,"ctl":"¿cuánto gasté en medicinas en septiembre?"}
+{"id":"pT1-0049","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"apertura","q":"¿cuánto gasté en medicinas el mes pasado?","cadena":"pN2-dos-7","paso":1,"ctl":"¿cuánto gasté en medicinas el mes pasado?"}
+{"id":"pT1-0050","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"elipsis de periodo","q":"¿y en octubre?","cadena":"pN2-dos-7","paso":2,"ctl":"¿cuánto gasté en medicinas en octubre?"}
+{"id":"pT1-0051","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"cuál fue más","q":"¿cuál de los dos fue más?","cadena":"pN2-dos-7","paso":3}
+{"id":"pT1-0052","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"diferencia de las dos últimas","q":"¿y la diferencia?","cadena":"pN2-dos-7","paso":4}
+{"id":"pT1-0053","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"suma de las dos últimas","q":"súmalos","cadena":"pN2-dos-7","paso":5}
+{"id":"pT1-0054","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"apertura","q":"¿cuánto gasté en internet el mes pasado?","cadena":"pN2-dos-7","paso":6,"ctl":"¿cuánto gasté en internet el mes pasado?"}
+{"id":"pT1-0055","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"elipsis de concepto","q":"¿y en taxi?","cadena":"pN2-dos-7","paso":7,"ctl":"¿cuánto gasté en taxi el mes pasado?"}
+{"id":"pT1-0056","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"diferencia de las dos últimas","q":"¿y la diferencia?","cadena":"pN2-dos-7","paso":8}
+{"id":"pT1-0057","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"cuál fue más","q":"¿cuál de los dos fue más?","cadena":"pN2-dos-7","paso":9}
+{"id":"pT1-0058","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"suma de las dos últimas","q":"súmalos","cadena":"pN2-dos-7","paso":10}
+{"id":"pT1-0059","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"elipsis de periodo","q":"¿y este mes?","cadena":"pN2-dos-7","paso":11,"ctl":"¿cuánto gasté en taxi este mes?"}
+{"id":"pT1-0060","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"apertura","q":"¿cuánto gasté en taxi este mes?","cadena":"pN2-anterior-7","paso":1,"ctl":"¿cuánto gasté en taxi este mes?"}
+{"id":"pT1-0061","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"elipsis de periodo","q":"¿y el mes pasado?","cadena":"pN2-anterior-7","paso":2,"ctl":"¿cuánto gasté en taxi el mes pasado?"}
+{"id":"pT1-0062","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"el anterior a ese","q":"¿y el anterior?","cadena":"pN2-anterior-7","paso":3,"ctl":"¿cuánto gasté en taxi en octubre?"}
+{"id":"pT1-0063","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"el anterior a ese","q":"¿y el anterior?","cadena":"pN2-anterior-7","paso":4,"ctl":"¿cuánto gasté en taxi en septiembre?"}
+{"id":"pT1-0064","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"el anterior a ese","q":"¿y el anterior?","cadena":"pN2-anterior-7","paso":5,"ctl":"¿cuánto gasté en taxi en agosto?"}
+{"id":"pT1-0065","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"elipsis de concepto","q":"¿y en despensa?","cadena":"pN2-anterior-7","paso":6,"ctl":"¿cuánto gasté en despensa en agosto?"}
+{"id":"pT1-0066","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"elipsis de periodo","q":"¿y el mes pasado?","cadena":"pN2-anterior-7","paso":7,"ctl":"¿cuánto gasté en despensa el mes pasado?"}
+{"id":"pT1-0067","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"el anterior a ese","q":"¿y el anterior?","cadena":"pN2-anterior-7","paso":8,"ctl":"¿cuánto gasté en despensa en octubre?"}
+{"id":"pT1-0068","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"el anterior a ese","q":"¿y el anterior?","cadena":"pN2-anterior-7","paso":9,"ctl":"¿cuánto gasté en despensa en septiembre?"}
+{"id":"pT1-0069","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"quitar el concepto","q":"¿y en total?","cadena":"pN2-anterior-7","paso":10,"ctl":"¿cuánto gasté en septiembre?"}
+{"id":"pT1-0070","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"elipsis de periodo","q":"¿y el mes pasado?","cadena":"pN2-anterior-7","paso":11,"ctl":"¿cuánto gasté el mes pasado?"}
+{"id":"pT1-0071","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"el anterior a ese","q":"¿y el anterior?","cadena":"pN2-anterior-7","paso":12,"ctl":"¿cuánto gasté en octubre?"}
+{"id":"pT1-0072","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"apertura","q":"¿cuánto gasté en internet este mes?","cadena":"pN2-acto-7","paso":1,"ctl":"¿cuánto gasté en internet este mes?"}
+{"id":"pT1-0073","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"elipsis de periodo","q":"¿y el mes pasado?","cadena":"pN2-acto-7","paso":2,"ctl":"¿cuánto gasté en internet el mes pasado?"}
+{"id":"pT1-0074","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"elipsis de concepto","q":"¿y en taxi?","cadena":"pN2-acto-7","paso":3,"ctl":"¿cuánto gasté en taxi el mes pasado?"}
+{"id":"pT1-0075","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"acto en medio","q":"gasté 13 en medicinas","cadena":"pN2-acto-7","paso":4}
+{"id":"pT1-0076","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"elipsis tras un acto","q":"¿y en octubre?","cadena":"pN2-acto-7","paso":5,"ctl":"¿cuánto gasté en taxi en octubre?"}
+{"id":"pT1-0077","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"apertura","q":"¿cuánto gasté en despensa el mes pasado?","cadena":"pN2-acto-7","paso":6,"ctl":"¿cuánto gasté en despensa el mes pasado?"}
+{"id":"pT1-0078","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"elipsis de periodo","q":"¿y este mes?","cadena":"pN2-acto-7","paso":7,"ctl":"¿cuánto gasté en despensa este mes?"}
+{"id":"pT1-0079","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"acto en medio","q":"gasté 13 en medicinas","cadena":"pN2-acto-7","paso":8}
+{"id":"pT1-0080","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"apertura","q":"¿cuánto gasté en despensa en octubre?","cadena":"pN2-acto-7","paso":9,"ctl":"¿cuánto gasté en despensa en octubre?"}
+{"id":"pT1-0081","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"elipsis de concepto","q":"¿y en internet?","cadena":"pN2-acto-7","paso":10,"ctl":"¿cuánto gasté en internet en octubre?"}
+{"id":"pT1-0082","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"corrección de periodo","q":"mejor dicho, el mes pasado","cadena":"pN2-acto-7","paso":11,"ctl":"¿cuánto gasté en internet el mes pasado?"}
+{"id":"pT1-0083","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"apertura","q":"¿cuánto me entró este mes?","cadena":"pN2-ingreso-7","paso":1,"ctl":"¿cuánto me entró este mes?"}
+{"id":"pT1-0084","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"corrección de periodo","q":"mejor dicho, el mes pasado","cadena":"pN2-ingreso-7","paso":2,"ctl":"¿cuánto me entró el mes pasado?"}
+{"id":"pT1-0085","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"el anterior a ese","q":"¿y el anterior?","cadena":"pN2-ingreso-7","paso":3,"ctl":"¿cuánto me entró en octubre?"}
+{"id":"pT1-0086","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"corrección de medida","q":"no, perdón, lo que gasté","cadena":"pN2-ingreso-7","paso":4,"ctl":"¿cuánto gasté en octubre?"}
+{"id":"pT1-0087","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"corrección de concepto","q":"no, en gasolina","cadena":"pN2-ingreso-7","paso":5,"ctl":"¿cuánto gasté en gasolina en octubre?"}
+{"id":"pT1-0088","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"elipsis de periodo","q":"¿y el mes pasado?","cadena":"pN2-ingreso-7","paso":6,"ctl":"¿cuánto gasté en gasolina el mes pasado?"}
+{"id":"pT1-0089","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"corrección de medida","q":"no, lo que me entró","cadena":"pN2-ingreso-7","paso":7,"ctl":"¿cuánto me entró el mes pasado?"}
+{"id":"pT1-0090","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"elipsis de periodo","q":"¿y este mes?","cadena":"pN2-ingreso-7","paso":8,"ctl":"¿cuánto me entró este mes?"}
+{"id":"pT1-0091","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"corrección de medida","q":"no, perdón, lo que gasté","cadena":"pN2-ingreso-7","paso":9,"ctl":"¿cuánto gasté este mes?"}
+{"id":"pT1-0092","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"elipsis de concepto","q":"¿y en medicinas?","cadena":"pN2-ingreso-7","paso":10,"ctl":"¿cuánto gasté en medicinas este mes?"}
+{"id":"pT1-0093","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"corrección de concepto","q":"digo en internet","cadena":"pN2-ingreso-7","paso":11,"ctl":"¿cuánto gasté en internet este mes?"}
+{"id":"pT1-0094","sec":"T1","libro":"N2","hoy":"2026-12-17","esp":"corrección de periodo","q":"no, digo en octubre","cadena":"pN2-ingreso-7","paso":12,"ctl":"¿cuánto gasté en internet en octubre?"}
+{"id":"pT1-0095","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"apertura","q":"how much did I spend on movies this month?","cadena":"pN5-corrige-7","paso":1,"ctl":"how much did I spend on movies this month?"}
+{"id":"pT1-0096","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"corrección de periodo","q":"actually last month","cadena":"pN5-corrige-7","paso":2,"ctl":"how much did I spend on movies last month?"}
+{"id":"pT1-0097","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"corrección de periodo","q":"no, I mean in October","cadena":"pN5-corrige-7","paso":3,"ctl":"how much did I spend on movies in October?"}
+{"id":"pT1-0098","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"corrección de concepto","q":"actually, on clothes","cadena":"pN5-corrige-7","paso":4,"ctl":"how much did I spend on clothes in October?"}
+{"id":"pT1-0099","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"corrección de periodo","q":"sorry, last month","cadena":"pN5-corrige-7","paso":5,"ctl":"how much did I spend on clothes last month?"}
+{"id":"pT1-0100","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"corrección de concepto","q":"no, on medicine","cadena":"pN5-corrige-7","paso":6,"ctl":"how much did I spend on medicine last month?"}
+{"id":"pT1-0101","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"quitar el concepto","q":"and in total?","cadena":"pN5-corrige-7","paso":7,"ctl":"how much did I spend last month?"}
+{"id":"pT1-0102","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"corrección de medida","q":"I mean what came in, not what I spent","cadena":"pN5-corrige-7","paso":8,"ctl":"how much came in last month?"}
+{"id":"pT1-0103","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"corrección de periodo","q":"no wait, in October","cadena":"pN5-corrige-7","paso":9,"ctl":"how much came in in October?"}
+{"id":"pT1-0104","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"corrección de medida","q":"no, sorry, what I spent","cadena":"pN5-corrige-7","paso":10,"ctl":"how much did I spend in October?"}
+{"id":"pT1-0105","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"corrección de concepto","q":"sorry, on groceries","cadena":"pN5-corrige-7","paso":11,"ctl":"how much did I spend on groceries in October?"}
+{"id":"pT1-0106","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"corrección de periodo","q":"actually this month","cadena":"pN5-corrige-7","paso":12,"ctl":"how much did I spend on groceries this month?"}
+{"id":"pT1-0107","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"apertura","q":"how much did I spend this month?","cadena":"pN5-diez-7","paso":1,"ctl":"how much did I spend this month?"}
+{"id":"pT1-0108","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"elipsis de concepto","q":"and on movies?","cadena":"pN5-diez-7","paso":2,"ctl":"how much did I spend on movies this month?"}
+{"id":"pT1-0109","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"elipsis de concepto","q":"and on clothes?","cadena":"pN5-diez-7","paso":3,"ctl":"how much did I spend on clothes this month?"}
+{"id":"pT1-0110","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"elipsis de concepto","q":"and on medicine?","cadena":"pN5-diez-7","paso":4,"ctl":"how much did I spend on medicine this month?"}
+{"id":"pT1-0111","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"elipsis de concepto","q":"and on groceries?","cadena":"pN5-diez-7","paso":5,"ctl":"how much did I spend on groceries this month?"}
+{"id":"pT1-0112","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"elipsis de concepto","q":"and on taxi?","cadena":"pN5-diez-7","paso":6,"ctl":"how much did I spend on taxi this month?"}
+{"id":"pT1-0113","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"elipsis de concepto","q":"and on movies?","cadena":"pN5-diez-7","paso":7,"ctl":"how much did I spend on movies this month?"}
+{"id":"pT1-0114","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"elipsis de concepto","q":"and on medicine?","cadena":"pN5-diez-7","paso":8,"ctl":"how much did I spend on medicine this month?"}
+{"id":"pT1-0115","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"elipsis de concepto","q":"and on clothes?","cadena":"pN5-diez-7","paso":9,"ctl":"how much did I spend on clothes this month?"}
+{"id":"pT1-0116","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"elipsis de concepto","q":"and on groceries?","cadena":"pN5-diez-7","paso":10,"ctl":"how much did I spend on groceries this month?"}
+{"id":"pT1-0117","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"elipsis de periodo","q":"and last month?","cadena":"pN5-diez-7","paso":11,"ctl":"how much did I spend on groceries last month?"}
+{"id":"pT1-0118","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"elipsis de periodo","q":"and in October?","cadena":"pN5-diez-7","paso":12,"ctl":"how much did I spend on groceries in October?"}
+{"id":"pT1-0119","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"elipsis de periodo","q":"and in September?","cadena":"pN5-diez-7","paso":13,"ctl":"how much did I spend on groceries in September?"}
+{"id":"pT1-0120","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"apertura","q":"how much did I spend on movies this month?","cadena":"pN5-tema-7","paso":1,"ctl":"how much did I spend on movies this month?"}
+{"id":"pT1-0121","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"elipsis de periodo","q":"and last month?","cadena":"pN5-tema-7","paso":2,"ctl":"how much did I spend on movies last month?"}
+{"id":"pT1-0122","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"elipsis de concepto","q":"and on clothes?","cadena":"pN5-tema-7","paso":3,"ctl":"how much did I spend on clothes last month?"}
+{"id":"pT1-0123","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"elipsis de periodo","q":"and in October?","cadena":"pN5-tema-7","paso":4,"ctl":"how much did I spend on clothes in October?"}
+{"id":"pT1-0124","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"apertura","q":"how much came in this month?","cadena":"pN5-tema-7","paso":5,"ctl":"how much came in this month?"}
+{"id":"pT1-0125","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"elipsis de periodo","q":"and last month?","cadena":"pN5-tema-7","paso":6,"ctl":"how much came in last month?"}
+{"id":"pT1-0126","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"elipsis de periodo","q":"and in October?","cadena":"pN5-tema-7","paso":7,"ctl":"how much came in in October?"}
+{"id":"pT1-0127","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"volver a un tema","q":"going back to clothes, how much was it in October?","cadena":"pN5-tema-7","paso":8,"ctl":"how much did I spend on clothes in October?"}
+{"id":"pT1-0128","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"elipsis de periodo","q":"and last month?","cadena":"pN5-tema-7","paso":9,"ctl":"how much did I spend on clothes last month?"}
+{"id":"pT1-0129","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"elipsis de concepto","q":"and on medicine?","cadena":"pN5-tema-7","paso":10,"ctl":"how much did I spend on medicine last month?"}
+{"id":"pT1-0130","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"apertura","q":"how much came in last month?","cadena":"pN5-tema-7","paso":11,"ctl":"how much came in last month?"}
+{"id":"pT1-0131","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"elipsis de periodo","q":"and in September?","cadena":"pN5-tema-7","paso":12,"ctl":"how much came in in September?"}
+{"id":"pT1-0132","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"apertura","q":"how much did I spend on clothes last month?","cadena":"pN5-cortes-7","paso":1,"ctl":"how much did I spend on clothes last month?"}
+{"id":"pT1-0133","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"cortesía en medio","q":"let me see","cadena":"pN5-cortes-7","paso":2}
+{"id":"pT1-0134","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"elipsis de periodo","q":"and in October?","cadena":"pN5-cortes-7","paso":3,"ctl":"how much did I spend on clothes in October?"}
+{"id":"pT1-0135","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"cortesía en medio","q":"ok","cadena":"pN5-cortes-7","paso":4}
+{"id":"pT1-0136","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"elipsis de concepto","q":"and on medicine?","cadena":"pN5-cortes-7","paso":5,"ctl":"how much did I spend on medicine in October?"}
+{"id":"pT1-0137","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"cortesía en medio","q":"thanks","cadena":"pN5-cortes-7","paso":6}
+{"id":"pT1-0138","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"corrección de periodo","q":"no, I mean last month","cadena":"pN5-cortes-7","paso":7,"ctl":"how much did I spend on medicine last month?"}
+{"id":"pT1-0139","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"cortesía en medio","q":"uh huh","cadena":"pN5-cortes-7","paso":8}
+{"id":"pT1-0140","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"elipsis de concepto","q":"and on movies?","cadena":"pN5-cortes-7","paso":9,"ctl":"how much did I spend on movies last month?"}
+{"id":"pT1-0141","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"cortesía en medio","q":"ok","cadena":"pN5-cortes-7","paso":10}
+{"id":"pT1-0142","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"elipsis de periodo","q":"and in September?","cadena":"pN5-cortes-7","paso":11,"ctl":"how much did I spend on movies in September?"}
+{"id":"pT1-0143","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"apertura","q":"how much did I spend on movies last month?","cadena":"pN5-dos-7","paso":1,"ctl":"how much did I spend on movies last month?"}
+{"id":"pT1-0144","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"elipsis de periodo","q":"and in October?","cadena":"pN5-dos-7","paso":2,"ctl":"how much did I spend on movies in October?"}
+{"id":"pT1-0145","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"cuál fue más","q":"which of the two was more?","cadena":"pN5-dos-7","paso":3}
+{"id":"pT1-0146","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"diferencia de las dos últimas","q":"and the difference?","cadena":"pN5-dos-7","paso":4}
+{"id":"pT1-0147","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"suma de las dos últimas","q":"add them up","cadena":"pN5-dos-7","paso":5}
+{"id":"pT1-0148","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"apertura","q":"how much did I spend on clothes last month?","cadena":"pN5-dos-7","paso":6,"ctl":"how much did I spend on clothes last month?"}
+{"id":"pT1-0149","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"elipsis de concepto","q":"and on medicine?","cadena":"pN5-dos-7","paso":7,"ctl":"how much did I spend on medicine last month?"}
+{"id":"pT1-0150","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"diferencia de las dos últimas","q":"and the difference?","cadena":"pN5-dos-7","paso":8}
+{"id":"pT1-0151","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"cuál fue más","q":"which of the two was more?","cadena":"pN5-dos-7","paso":9}
+{"id":"pT1-0152","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"suma de las dos últimas","q":"add them up","cadena":"pN5-dos-7","paso":10}
+{"id":"pT1-0153","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"elipsis de periodo","q":"and this month?","cadena":"pN5-dos-7","paso":11,"ctl":"how much did I spend on medicine this month?"}
+{"id":"pT1-0154","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"apertura","q":"how much did I spend on medicine this month?","cadena":"pN5-anterior-7","paso":1,"ctl":"how much did I spend on medicine this month?"}
+{"id":"pT1-0155","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"elipsis de periodo","q":"and last month?","cadena":"pN5-anterior-7","paso":2,"ctl":"how much did I spend on medicine last month?"}
+{"id":"pT1-0156","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"el anterior a ese","q":"and the one before?","cadena":"pN5-anterior-7","paso":3,"ctl":"how much did I spend on medicine in October?"}
+{"id":"pT1-0157","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"el anterior a ese","q":"and the one before?","cadena":"pN5-anterior-7","paso":4,"ctl":"how much did I spend on medicine in September?"}
+{"id":"pT1-0158","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"el anterior a ese","q":"and the one before?","cadena":"pN5-anterior-7","paso":5,"ctl":"how much did I spend on medicine in August?"}
+{"id":"pT1-0159","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"elipsis de concepto","q":"and on groceries?","cadena":"pN5-anterior-7","paso":6,"ctl":"how much did I spend on groceries in August?"}
+{"id":"pT1-0160","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"elipsis de periodo","q":"and last month?","cadena":"pN5-anterior-7","paso":7,"ctl":"how much did I spend on groceries last month?"}
+{"id":"pT1-0161","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"el anterior a ese","q":"and the one before?","cadena":"pN5-anterior-7","paso":8,"ctl":"how much did I spend on groceries in October?"}
+{"id":"pT1-0162","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"el anterior a ese","q":"and the one before?","cadena":"pN5-anterior-7","paso":9,"ctl":"how much did I spend on groceries in September?"}
+{"id":"pT1-0163","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"quitar el concepto","q":"and in total?","cadena":"pN5-anterior-7","paso":10,"ctl":"how much did I spend in September?"}
+{"id":"pT1-0164","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"elipsis de periodo","q":"and last month?","cadena":"pN5-anterior-7","paso":11,"ctl":"how much did I spend last month?"}
+{"id":"pT1-0165","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"el anterior a ese","q":"and the one before?","cadena":"pN5-anterior-7","paso":12,"ctl":"how much did I spend in October?"}
+{"id":"pT1-0166","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"apertura","q":"how much did I spend on clothes this month?","cadena":"pN5-acto-7","paso":1,"ctl":"how much did I spend on clothes this month?"}
+{"id":"pT1-0167","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"elipsis de periodo","q":"and last month?","cadena":"pN5-acto-7","paso":2,"ctl":"how much did I spend on clothes last month?"}
+{"id":"pT1-0168","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"elipsis de concepto","q":"and on medicine?","cadena":"pN5-acto-7","paso":3,"ctl":"how much did I spend on medicine last month?"}
+{"id":"pT1-0169","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"acto en medio","q":"spent 13 on movies","cadena":"pN5-acto-7","paso":4}
+{"id":"pT1-0170","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"elipsis tras un acto","q":"and in October?","cadena":"pN5-acto-7","paso":5,"ctl":"how much did I spend on medicine in October?"}
+{"id":"pT1-0171","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"apertura","q":"how much did I spend on groceries last month?","cadena":"pN5-acto-7","paso":6,"ctl":"how much did I spend on groceries last month?"}
+{"id":"pT1-0172","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"elipsis de periodo","q":"and this month?","cadena":"pN5-acto-7","paso":7,"ctl":"how much did I spend on groceries this month?"}
+{"id":"pT1-0173","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"acto en medio","q":"spent 13 on movies","cadena":"pN5-acto-7","paso":8}
+{"id":"pT1-0174","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"apertura","q":"how much did I spend on groceries in October?","cadena":"pN5-acto-7","paso":9,"ctl":"how much did I spend on groceries in October?"}
+{"id":"pT1-0175","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"elipsis de concepto","q":"and on clothes?","cadena":"pN5-acto-7","paso":10,"ctl":"how much did I spend on clothes in October?"}
+{"id":"pT1-0176","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"corrección de periodo","q":"actually last month","cadena":"pN5-acto-7","paso":11,"ctl":"how much did I spend on clothes last month?"}
+{"id":"pT1-0177","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"apertura","q":"how much came in this month?","cadena":"pN5-ingreso-7","paso":1,"ctl":"how much came in this month?"}
+{"id":"pT1-0178","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"corrección de periodo","q":"actually last month","cadena":"pN5-ingreso-7","paso":2,"ctl":"how much came in last month?"}
+{"id":"pT1-0179","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"el anterior a ese","q":"and the one before?","cadena":"pN5-ingreso-7","paso":3,"ctl":"how much came in in October?"}
+{"id":"pT1-0180","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"corrección de medida","q":"no, sorry, what I spent","cadena":"pN5-ingreso-7","paso":4,"ctl":"how much did I spend in October?"}
+{"id":"pT1-0181","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"corrección de concepto","q":"no, on taxi","cadena":"pN5-ingreso-7","paso":5,"ctl":"how much did I spend on taxi in October?"}
+{"id":"pT1-0182","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"elipsis de periodo","q":"and last month?","cadena":"pN5-ingreso-7","paso":6,"ctl":"how much did I spend on taxi last month?"}
+{"id":"pT1-0183","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"corrección de medida","q":"no, what came in","cadena":"pN5-ingreso-7","paso":7,"ctl":"how much came in last month?"}
+{"id":"pT1-0184","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"elipsis de periodo","q":"and this month?","cadena":"pN5-ingreso-7","paso":8,"ctl":"how much came in this month?"}
+{"id":"pT1-0185","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"corrección de medida","q":"no, sorry, what I spent","cadena":"pN5-ingreso-7","paso":9,"ctl":"how much did I spend this month?"}
+{"id":"pT1-0186","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"elipsis de concepto","q":"and on movies?","cadena":"pN5-ingreso-7","paso":10,"ctl":"how much did I spend on movies this month?"}
+{"id":"pT1-0187","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"corrección de concepto","q":"I mean on clothes","cadena":"pN5-ingreso-7","paso":11,"ctl":"how much did I spend on clothes this month?"}
+{"id":"pT1-0188","sec":"T1","libro":"N5","hoy":"2026-12-17","esp":"corrección de periodo","q":"no, I mean in October","cadena":"pN5-ingreso-7","paso":12,"ctl":"how much did I spend on clothes in October?"}
+{"id":"pT2-0001","sec":"T2","libro":"C1","hoy":"2026-12-17","esp":"lo que gastó el otro","q":"¿cuánto gastó Tomás en septiembre?","opts":{"firmas":true}}
+{"id":"pT2-0002","sec":"T2","libro":"C1","hoy":"2026-12-17","esp":"lo que gastó el otro","q":"¿cuánto ha gastado Tomás en septiembre?","opts":{"firmas":true}}
+{"id":"pT2-0003","sec":"T2","libro":"C1","hoy":"2026-12-17","esp":"lo que gastó el otro","q":"gastos de Tomás en septiembre","opts":{"firmas":true}}
+{"id":"pT2-0004","sec":"T2","libro":"C1","hoy":"2026-12-17","esp":"lo que gasté yo sin el otro","q":"¿cuánto gasté yo, sin contar a Tomás, en septiembre?","opts":{"firmas":true}}
+{"id":"pT2-0005","sec":"T2","libro":"C1","hoy":"2026-12-17","esp":"lo que gasté yo sin el otro","q":"¿cuánto gasté yo solo en septiembre?","opts":{"firmas":true}}
+{"id":"pT2-0006","sec":"T2","libro":"C1","hoy":"2026-12-17","esp":"lo de los dos","q":"¿cuánto gastamos entre los dos en septiembre?","opts":{"firmas":true}}
+{"id":"pT2-0007","sec":"T2","libro":"C1","hoy":"2026-12-17","esp":"lo de los dos","q":"¿cuánto hemos gastado Tomás y yo en septiembre?","opts":{"firmas":true}}
+{"id":"pT2-0008","sec":"T2","libro":"C1","hoy":"2026-12-17","esp":"quién gastó más","q":"¿quién gastó más en septiembre, Tomás o yo?","opts":{"firmas":true}}
+{"id":"pT2-0009","sec":"T2","libro":"C1","hoy":"2026-12-17","esp":"lo del otro en un concepto","q":"¿cuánto gastó Tomás en gasolina en septiembre?","opts":{"firmas":true}}
+{"id":"pT2-0010","sec":"T2","libro":"C1","hoy":"2026-12-17","esp":"lo del otro en un concepto","q":"¿cuánto puso Tomás para la despensa en septiembre?","opts":{"firmas":true}}
+{"id":"pT2-0011","sec":"T2","libro":"C1","hoy":"2026-12-17","esp":"quién lo anotó","q":"¿quién anotó la gasolina en septiembre?","opts":{"firmas":true}}
+{"id":"pT2-0012","sec":"T2","libro":"C1","hoy":"2026-12-17","esp":"quién lo anotó","q":"¿quién pagó la gasolina en septiembre?","opts":{"firmas":true}}
+{"id":"pT2-0013","sec":"T2","libro":"C1","hoy":"2026-12-17","esp":"quién anotó lo mío","q":"¿quién anotó la luz en septiembre?","opts":{"firmas":true}}
+{"id":"pT2-0014","sec":"T2","libro":"C1","hoy":"2026-12-17","esp":"mitades","q":"si partimos los gastos a la mitad, ¿cuánto me toca en septiembre?","opts":{"firmas":true}}
+{"id":"pT2-0015","sec":"T2","libro":"C1","hoy":"2026-12-17","esp":"mitades","q":"¿cuánto le toca a cada uno en septiembre?","opts":{"firmas":true}}
+{"id":"pT2-0016","sec":"T2","libro":"C1","hoy":"2026-12-17","esp":"diferencia entre los dos","q":"¿cuánto más que Tomás gasté yo en septiembre?","opts":{"firmas":true}}
+{"id":"pT2-0017","sec":"T2","libro":"C1","hoy":"2026-12-17","esp":"el otro por su parentesco","q":"¿cuánto gastó mi esposo en septiembre?","opts":{"firmas":true}}
+{"id":"pT2-0018","sec":"T2","libro":"C1","hoy":"2026-12-17","esp":"el otro por su parentesco","q":"¿cuánto gastó mi pareja en septiembre?","opts":{"firmas":true}}
+{"id":"pT2-0019","sec":"T2","libro":"C1","hoy":"2026-12-17","esp":"persona que no está","q":"¿cuánto gastó Ramiro en septiembre?","opts":{"firmas":true}}
+{"id":"pT2-0020","sec":"T2","libro":"C2","hoy":"2026-12-17","esp":"lo que gastó el otro","q":"how much did Dana spend in September?","opts":{"firmas":true}}
+{"id":"pT2-0021","sec":"T2","libro":"C2","hoy":"2026-12-17","esp":"lo que gastó el otro","q":"what did Dana spend in September?","opts":{"firmas":true}}
+{"id":"pT2-0022","sec":"T2","libro":"C2","hoy":"2026-12-17","esp":"lo que gastó el otro","q":"Dana's spending in September","opts":{"firmas":true}}
+{"id":"pT2-0023","sec":"T2","libro":"C2","hoy":"2026-12-17","esp":"lo que gasté yo sin el otro","q":"how much did I spend, not counting Dana, in September?","opts":{"firmas":true}}
+{"id":"pT2-0024","sec":"T2","libro":"C2","hoy":"2026-12-17","esp":"lo que gasté yo sin el otro","q":"how much did just I spend in September?","opts":{"firmas":true}}
+{"id":"pT2-0025","sec":"T2","libro":"C2","hoy":"2026-12-17","esp":"lo de los dos","q":"how much did we both spend in September?","opts":{"firmas":true}}
+{"id":"pT2-0026","sec":"T2","libro":"C2","hoy":"2026-12-17","esp":"lo de los dos","q":"how much did Dana and I spend in September?","opts":{"firmas":true}}
+{"id":"pT2-0027","sec":"T2","libro":"C2","hoy":"2026-12-17","esp":"quién gastó más","q":"who spent more in September, Dana or me?","opts":{"firmas":true}}
+{"id":"pT2-0028","sec":"T2","libro":"C2","hoy":"2026-12-17","esp":"lo del otro en un concepto","q":"how much did Dana spend on taxi in September?","opts":{"firmas":true}}
+{"id":"pT2-0029","sec":"T2","libro":"C2","hoy":"2026-12-17","esp":"lo del otro en un concepto","q":"how much did Dana put in for groceries in September?","opts":{"firmas":true}}
+{"id":"pT2-0030","sec":"T2","libro":"C2","hoy":"2026-12-17","esp":"quién lo anotó","q":"who logged the taxi in September?","opts":{"firmas":true}}
+{"id":"pT2-0031","sec":"T2","libro":"C2","hoy":"2026-12-17","esp":"quién lo anotó","q":"who paid for the taxi in September?","opts":{"firmas":true}}
+{"id":"pT2-0032","sec":"T2","libro":"C2","hoy":"2026-12-17","esp":"quién anotó lo mío","q":"who logged the internet in September?","opts":{"firmas":true}}
+{"id":"pT2-0033","sec":"T2","libro":"C2","hoy":"2026-12-17","esp":"mitades","q":"if we split spending in half, what's my share in September?","opts":{"firmas":true}}
+{"id":"pT2-0034","sec":"T2","libro":"C2","hoy":"2026-12-17","esp":"mitades","q":"how much does each of us owe in September if we split it?","opts":{"firmas":true}}
+{"id":"pT2-0035","sec":"T2","libro":"C2","hoy":"2026-12-17","esp":"diferencia entre los dos","q":"how much more than Dana did I spend in September?","opts":{"firmas":true}}
+{"id":"pT2-0036","sec":"T2","libro":"C2","hoy":"2026-12-17","esp":"el otro por su parentesco","q":"how much did my roommate spend in September?","opts":{"firmas":true}}
+{"id":"pT2-0037","sec":"T2","libro":"C2","hoy":"2026-12-17","esp":"el otro por su parentesco","q":"how much did my partner spend in September?","opts":{"firmas":true}}
+{"id":"pT2-0038","sec":"T2","libro":"C2","hoy":"2026-12-17","esp":"persona que no está","q":"how much did Ramiro spend in September?","opts":{"firmas":true}}
+{"id":"pT3-0001","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"gasto del mes","q":"¿cuánto gasté este mes?","modo":"completo","opts":{"modo":"completo"}}
+{"id":"pT3-0002","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"gasto del mes","q":"¿cuánto gasté el mes pasado?","modo":"completo","opts":{"modo":"completo"}}
+{"id":"pT3-0003","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"concepto","q":"¿cuánto gasté en despensa este mes?","modo":"completo","opts":{"modo":"completo"}}
+{"id":"pT3-0004","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"concepto","q":"¿cuánto gasté en despensa en octubre?","modo":"completo","opts":{"modo":"completo"}}
+{"id":"pT3-0005","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"concepto","q":"¿cuánto gasté en gasolina este mes?","modo":"completo","opts":{"modo":"completo"}}
+{"id":"pT3-0006","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"concepto","q":"¿cuánto gasté en gasolina en octubre?","modo":"completo","opts":{"modo":"completo"}}
+{"id":"pT3-0007","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"concepto","q":"¿cuánto gasté en medicinas este mes?","modo":"completo","opts":{"modo":"completo"}}
+{"id":"pT3-0008","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"concepto","q":"¿cuánto gasté en medicinas en octubre?","modo":"completo","opts":{"modo":"completo"}}
+{"id":"pT3-0009","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"ingreso","q":"¿cuánto me entró este mes?","modo":"completo","opts":{"modo":"completo"}}
+{"id":"pT3-0010","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"ingreso","q":"¿cuánto me entró el mes pasado?","modo":"completo","opts":{"modo":"completo"}}
+{"id":"pT3-0011","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"en qué más","q":"¿en qué gasté más el mes pasado?","modo":"completo","opts":{"modo":"completo"}}
+{"id":"pT3-0012","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"ayer","q":"¿cuánto gasté la semana pasada?","modo":"completo","opts":{"modo":"completo"}}
+{"id":"pT3-0013","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"cómo voy","q":"¿cómo voy este mes?","modo":"completo","opts":{"modo":"completo"}}
+{"id":"pT3-0014","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"proyección","q":"¿con cuánto voy a cerrar el mes?","modo":"completo","opts":{"modo":"completo"}}
+{"id":"pT3-0015","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"proyección","q":"¿cuál es mi saldo proyectado?","modo":"completo","opts":{"modo":"completo"}}
+{"id":"pT3-0016","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"puerta","q":"¿dónde anoto un préstamo?","modo":"completo","opts":{"modo":"completo"}}
+{"id":"pT3-0017","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"puerta","q":"¿dónde veo el calendario?","modo":"completo","opts":{"modo":"completo"}}
+{"id":"pT3-0018","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"puerta","q":"¿dónde aparto un periodo del historial?","modo":"completo","opts":{"modo":"completo"}}
+{"id":"pT3-0019","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"puerta","q":"¿cómo importo mi banco?","modo":"completo","opts":{"modo":"completo"}}
+{"id":"pT3-0020","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"puerta","q":"¿dónde pongo un presupuesto?","modo":"completo","opts":{"modo":"completo"}}
+{"id":"pT3-0021","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"puerta","q":"¿cómo agrego una tarjeta?","modo":"completo","opts":{"modo":"completo"}}
+{"id":"pT3-0022","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"puerta","q":"¿cómo cambio de modo?","modo":"completo","opts":{"modo":"completo"}}
+{"id":"pT3-0023","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"puerta","q":"¿qué cambia si me paso a Esencial?","modo":"completo","opts":{"modo":"completo"}}
+{"id":"pT3-0024","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"gasto del mes","q":"¿cuánto gasté este mes?","modo":"ritmo","opts":{"modo":"ritmo"}}
+{"id":"pT3-0025","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"gasto del mes","q":"¿cuánto gasté el mes pasado?","modo":"ritmo","opts":{"modo":"ritmo"}}
+{"id":"pT3-0026","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"concepto","q":"¿cuánto gasté en despensa este mes?","modo":"ritmo","opts":{"modo":"ritmo"}}
+{"id":"pT3-0027","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"concepto","q":"¿cuánto gasté en despensa en octubre?","modo":"ritmo","opts":{"modo":"ritmo"}}
+{"id":"pT3-0028","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"concepto","q":"¿cuánto gasté en gasolina este mes?","modo":"ritmo","opts":{"modo":"ritmo"}}
+{"id":"pT3-0029","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"concepto","q":"¿cuánto gasté en gasolina en octubre?","modo":"ritmo","opts":{"modo":"ritmo"}}
+{"id":"pT3-0030","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"concepto","q":"¿cuánto gasté en medicinas este mes?","modo":"ritmo","opts":{"modo":"ritmo"}}
+{"id":"pT3-0031","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"concepto","q":"¿cuánto gasté en medicinas en octubre?","modo":"ritmo","opts":{"modo":"ritmo"}}
+{"id":"pT3-0032","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"ingreso","q":"¿cuánto me entró este mes?","modo":"ritmo","opts":{"modo":"ritmo"}}
+{"id":"pT3-0033","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"ingreso","q":"¿cuánto me entró el mes pasado?","modo":"ritmo","opts":{"modo":"ritmo"}}
+{"id":"pT3-0034","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"en qué más","q":"¿en qué gasté más el mes pasado?","modo":"ritmo","opts":{"modo":"ritmo"}}
+{"id":"pT3-0035","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"ayer","q":"¿cuánto gasté la semana pasada?","modo":"ritmo","opts":{"modo":"ritmo"}}
+{"id":"pT3-0036","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"cómo voy","q":"¿cómo voy este mes?","modo":"ritmo","opts":{"modo":"ritmo"}}
+{"id":"pT3-0037","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"proyección","q":"¿con cuánto voy a cerrar el mes?","modo":"ritmo","opts":{"modo":"ritmo"}}
+{"id":"pT3-0038","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"proyección","q":"¿cuál es mi saldo proyectado?","modo":"ritmo","opts":{"modo":"ritmo"}}
+{"id":"pT3-0039","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"puerta","q":"¿dónde anoto un préstamo?","modo":"ritmo","opts":{"modo":"ritmo"}}
+{"id":"pT3-0040","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"puerta","q":"¿dónde veo el calendario?","modo":"ritmo","opts":{"modo":"ritmo"}}
+{"id":"pT3-0041","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"puerta","q":"¿dónde aparto un periodo del historial?","modo":"ritmo","opts":{"modo":"ritmo"}}
+{"id":"pT3-0042","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"puerta","q":"¿cómo importo mi banco?","modo":"ritmo","opts":{"modo":"ritmo"}}
+{"id":"pT3-0043","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"puerta","q":"¿dónde pongo un presupuesto?","modo":"ritmo","opts":{"modo":"ritmo"}}
+{"id":"pT3-0044","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"puerta","q":"¿cómo agrego una tarjeta?","modo":"ritmo","opts":{"modo":"ritmo"}}
+{"id":"pT3-0045","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"puerta","q":"¿cómo cambio de modo?","modo":"ritmo","opts":{"modo":"ritmo"}}
+{"id":"pT3-0046","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"puerta","q":"¿qué cambia si me paso a Esencial?","modo":"ritmo","opts":{"modo":"ritmo"}}
+{"id":"pT3-0047","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"gasto del mes","q":"¿cuánto gasté este mes?","modo":"esencial","opts":{"modo":"esencial"}}
+{"id":"pT3-0048","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"gasto del mes","q":"¿cuánto gasté el mes pasado?","modo":"esencial","opts":{"modo":"esencial"}}
+{"id":"pT3-0049","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"concepto","q":"¿cuánto gasté en despensa este mes?","modo":"esencial","opts":{"modo":"esencial"}}
+{"id":"pT3-0050","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"concepto","q":"¿cuánto gasté en despensa en octubre?","modo":"esencial","opts":{"modo":"esencial"}}
+{"id":"pT3-0051","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"concepto","q":"¿cuánto gasté en gasolina este mes?","modo":"esencial","opts":{"modo":"esencial"}}
+{"id":"pT3-0052","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"concepto","q":"¿cuánto gasté en gasolina en octubre?","modo":"esencial","opts":{"modo":"esencial"}}
+{"id":"pT3-0053","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"concepto","q":"¿cuánto gasté en medicinas este mes?","modo":"esencial","opts":{"modo":"esencial"}}
+{"id":"pT3-0054","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"concepto","q":"¿cuánto gasté en medicinas en octubre?","modo":"esencial","opts":{"modo":"esencial"}}
+{"id":"pT3-0055","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"ingreso","q":"¿cuánto me entró este mes?","modo":"esencial","opts":{"modo":"esencial"}}
+{"id":"pT3-0056","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"ingreso","q":"¿cuánto me entró el mes pasado?","modo":"esencial","opts":{"modo":"esencial"}}
+{"id":"pT3-0057","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"en qué más","q":"¿en qué gasté más el mes pasado?","modo":"esencial","opts":{"modo":"esencial"}}
+{"id":"pT3-0058","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"ayer","q":"¿cuánto gasté la semana pasada?","modo":"esencial","opts":{"modo":"esencial"}}
+{"id":"pT3-0059","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"cómo voy","q":"¿cómo voy este mes?","modo":"esencial","opts":{"modo":"esencial"}}
+{"id":"pT3-0060","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"proyección","q":"¿con cuánto voy a cerrar el mes?","modo":"esencial","opts":{"modo":"esencial"}}
+{"id":"pT3-0061","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"proyección","q":"¿cuál es mi saldo proyectado?","modo":"esencial","opts":{"modo":"esencial"}}
+{"id":"pT3-0062","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"puerta","q":"¿dónde anoto un préstamo?","modo":"esencial","opts":{"modo":"esencial"}}
+{"id":"pT3-0063","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"puerta","q":"¿dónde veo el calendario?","modo":"esencial","opts":{"modo":"esencial"}}
+{"id":"pT3-0064","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"puerta","q":"¿dónde aparto un periodo del historial?","modo":"esencial","opts":{"modo":"esencial"}}
+{"id":"pT3-0065","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"puerta","q":"¿cómo importo mi banco?","modo":"esencial","opts":{"modo":"esencial"}}
+{"id":"pT3-0066","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"puerta","q":"¿dónde pongo un presupuesto?","modo":"esencial","opts":{"modo":"esencial"}}
+{"id":"pT3-0067","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"puerta","q":"¿cómo agrego una tarjeta?","modo":"esencial","opts":{"modo":"esencial"}}
+{"id":"pT3-0068","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"puerta","q":"¿cómo cambio de modo?","modo":"esencial","opts":{"modo":"esencial"}}
+{"id":"pT3-0069","sec":"T3","libro":"N2","hoy":"2026-12-17","esp":"puerta","q":"¿qué cambia si me paso a Esencial?","modo":"esencial","opts":{"modo":"esencial"}}
+{"id":"pT4-0001","sec":"T4","libro":"N3","hoy":"2026-12-17","esp":"sin signos ni tildes","q":"cuanto gaste en cine el mes pasado","ctl":"¿cuánto gasté en cine el mes pasado?"}
+{"id":"pT4-0002","sec":"T4","libro":"N3","hoy":"2026-12-17","esp":"se corrige en la misma frase (periodo)","q":"cuánto gasté en cine este mes no perdón el mes pasado","ctl":"¿cuánto gasté en cine el mes pasado?"}
+{"id":"pT4-0003","sec":"T4","libro":"N3","hoy":"2026-12-17","esp":"se corrige en la misma frase (concepto)","q":"cuánto gasté en despensa no en cine el mes pasado","ctl":"¿cuánto gasté en cine el mes pasado?"}
+{"id":"pT4-0004","sec":"T4","libro":"N3","hoy":"2026-12-17","esp":"se corrige en la misma frase (monto)","q":"gasté 140 no perdón 160 en cine","ctl":"gasté 160 en cine"}
+{"id":"pT4-0005","sec":"T4","libro":"N3","hoy":"2026-12-17","esp":"se corrige en la misma frase (monto)","q":"gasté 140 digo 160 en cine","ctl":"gasté 160 en cine"}
+{"id":"pT4-0006","sec":"T4","libro":"N3","hoy":"2026-12-17","esp":"se corrige en la misma frase (concepto)","q":"gasté 160 en despensa no en cine","ctl":"gasté 160 en cine"}
+{"id":"pT4-0007","sec":"T4","libro":"N3","hoy":"2026-12-17","esp":"muletillas","q":"eh a ver este cuánto gasté eh en cine el mes pasado","ctl":"¿cuánto gasté en cine el mes pasado?"}
+{"id":"pT4-0008","sec":"T4","libro":"N3","hoy":"2026-12-17","esp":"muletillas","q":"eh gasté este 160 en cine","ctl":"gasté 160 en cine"}
+{"id":"pT4-0009","sec":"T4","libro":"N3","hoy":"2026-12-17","esp":"palabra repetida","q":"cuánto cuánto gasté en en cine el mes pasado","ctl":"¿cuánto gasté en cine el mes pasado?"}
+{"id":"pT4-0010","sec":"T4","libro":"N3","hoy":"2026-12-17","esp":"palabra repetida","q":"gasté gasté 160 en cine","ctl":"gasté 160 en cine"}
+{"id":"pT4-0011","sec":"T4","libro":"N3","hoy":"2026-12-17","esp":"monto en palabras","q":"gasté veinticinco con cincuenta en cine","ctl":"gasté 25.5 en cine"}
+{"id":"pT4-0012","sec":"T4","libro":"N3","hoy":"2026-12-17","esp":"monto en palabras","q":"gasté ciento ochenta en cine","ctl":"gasté 180 en cine"}
+{"id":"pT4-0013","sec":"T4","libro":"N3","hoy":"2026-12-17","esp":"monto en palabras","q":"gasté tres mil en cine","ctl":"gasté 3000 en cine"}
+{"id":"pT4-0014","sec":"T4","libro":"N3","hoy":"2026-12-17","esp":"monto partido","q":"gasté 1 500 en cine","ctl":"gasté 1500 en cine"}
+{"id":"pT4-0015","sec":"T4","libro":"N3","hoy":"2026-12-17","esp":"monto partido","q":"gasté mil 200 en cine","ctl":"gasté 1200 en cine"}
+{"id":"pT4-0016","sec":"T4","libro":"N3","hoy":"2026-12-17","esp":"cola de otra conversación","q":"cuánto gasté en cine el mes pasado ya voy ya voy","ctl":"¿cuánto gasté en cine el mes pasado?"}
+{"id":"pT4-0017","sec":"T4","libro":"N3","hoy":"2026-12-17","esp":"cola de otra conversación","q":"gasté 160 en cine sí ya voy espérame","ctl":"gasté 160 en cine"}
+{"id":"pT4-0018","sec":"T4","libro":"N3","hoy":"2026-12-17","esp":"oído parecido","q":"haber cuánto gasté en cine el mes pasado","ctl":"¿cuánto gasté en cine el mes pasado?"}
+{"id":"pT4-0019","sec":"T4","libro":"N3","hoy":"2026-12-17","esp":"oído parecido","q":"cuánto gaste en cine el mes pasado osea en noviembre","ctl":"¿cuánto gasté en cine el mes pasado?"}
+{"id":"pT4-0020","sec":"T4","libro":"N3","hoy":"2026-12-17","esp":"dos frases pegadas","q":"cuánto gasté en cine el mes pasado y en despensa"}
+{"id":"pT4-0021","sec":"T4","libro":"N3","hoy":"2026-12-17","esp":"se arrepiente","q":"gasté 160 en cine no olvídalo"}
+{"id":"pT4-0022","sec":"T4","libro":"N5","hoy":"2026-12-17","esp":"sin signos ni tildes","q":"how much did i spend on medicine last month","ctl":"how much did I spend on medicine last month?"}
+{"id":"pT4-0023","sec":"T4","libro":"N5","hoy":"2026-12-17","esp":"se corrige en la misma frase (periodo)","q":"how much did i spend on medicine this month no sorry last month","ctl":"how much did I spend on medicine last month?"}
+{"id":"pT4-0024","sec":"T4","libro":"N5","hoy":"2026-12-17","esp":"se corrige en la misma frase (concepto)","q":"how much did i spend on groceries no on medicine last month","ctl":"how much did I spend on medicine last month?"}
+{"id":"pT4-0025","sec":"T4","libro":"N5","hoy":"2026-12-17","esp":"se corrige en la misma frase (monto)","q":"spent 140 no sorry 160 on medicine","ctl":"spent 160 on medicine"}
+{"id":"pT4-0026","sec":"T4","libro":"N5","hoy":"2026-12-17","esp":"se corrige en la misma frase (monto)","q":"spent 140 i mean 160 on medicine","ctl":"spent 160 on medicine"}
+{"id":"pT4-0027","sec":"T4","libro":"N5","hoy":"2026-12-17","esp":"se corrige en la misma frase (concepto)","q":"spent 160 on groceries no on medicine","ctl":"spent 160 on medicine"}
+{"id":"pT4-0028","sec":"T4","libro":"N5","hoy":"2026-12-17","esp":"muletillas","q":"um so uh how much did i spend uh on medicine last month","ctl":"how much did I spend on medicine last month?"}
+{"id":"pT4-0029","sec":"T4","libro":"N5","hoy":"2026-12-17","esp":"muletillas","q":"uh spent like 160 on medicine","ctl":"spent 160 on medicine"}
+{"id":"pT4-0030","sec":"T4","libro":"N5","hoy":"2026-12-17","esp":"palabra repetida","q":"how much how much did i spend on on medicine last month","ctl":"how much did I spend on medicine last month?"}
+{"id":"pT4-0031","sec":"T4","libro":"N5","hoy":"2026-12-17","esp":"monto en palabras","q":"spent twenty five fifty on medicine","ctl":"spent 25.5 on medicine"}
+{"id":"pT4-0032","sec":"T4","libro":"N5","hoy":"2026-12-17","esp":"monto en palabras","q":"spent a hundred and eighty on medicine","ctl":"spent 180 on medicine"}
+{"id":"pT4-0033","sec":"T4","libro":"N5","hoy":"2026-12-17","esp":"cola de otra conversación","q":"how much did i spend on medicine last month okay coming","ctl":"how much did I spend on medicine last month?"}
+{"id":"pT4-0034","sec":"T4","libro":"N5","hoy":"2026-12-17","esp":"cola de otra conversación","q":"spent 160 on medicine yeah hold on","ctl":"spent 160 on medicine"}
+{"id":"pT4-0035","sec":"T4","libro":"N5","hoy":"2026-12-17","esp":"dos frases pegadas","q":"how much did i spend on medicine last month and on groceries"}
+{"id":"pT4-0036","sec":"T4","libro":"N5","hoy":"2026-12-17","esp":"se arrepiente","q":"spent 160 on medicine no never mind"}
+{"id":"pT5-0001","sec":"T5","libro":"N3","hoy":"2026-12-17","esp":"gasto futuro","q":"¿cuánto voy a gastar el mes que viene?"}
+{"id":"pT5-0002","sec":"T5","libro":"N3","hoy":"2026-12-17","esp":"gasto futuro","q":"¿cuánto se me va a ir en enero?"}
+{"id":"pT5-0003","sec":"T5","libro":"N3","hoy":"2026-12-17","esp":"gasto futuro","q":"calcúlame los gastos de enero"}
+{"id":"pT5-0004","sec":"T5","libro":"N3","hoy":"2026-12-17","esp":"concepto futuro","q":"¿cuánto voy a gastar en despensa el mes que viene?"}
+{"id":"pT5-0005","sec":"T5","libro":"N3","hoy":"2026-12-17","esp":"concepto futuro","q":"¿cuánto voy a gastar en taxi el mes que viene?"}
+{"id":"pT5-0006","sec":"T5","libro":"N3","hoy":"2026-12-17","esp":"ingreso futuro","q":"¿cuánto me va a entrar en enero?"}
+{"id":"pT5-0007","sec":"T5","libro":"N3","hoy":"2026-12-17","esp":"ingreso futuro","q":"¿cuánto voy a ganar el mes que viene?"}
+{"id":"pT5-0008","sec":"T5","libro":"N3","hoy":"2026-12-17","esp":"ingreso futuro","q":"¿cuándo me toca cobrar otra vez?"}
+{"id":"pT5-0009","sec":"T5","libro":"N3","hoy":"2026-12-17","esp":"plan dado, plazo","q":"si aparto 500 al mes empezando de cero, ¿en cuántos meses junto 6000?"}
+{"id":"pT5-0010","sec":"T5","libro":"N3","hoy":"2026-12-17","esp":"plan dado, plazo","q":"¿cuánto tardo en juntar 6000 guardando 500 al mes?"}
+{"id":"pT5-0011","sec":"T5","libro":"N3","hoy":"2026-12-17","esp":"plan dado, plazo","q":"quiero juntar 6000 y puedo guardar 500 cada mes, ¿para cuándo lo tengo?"}
+{"id":"pT5-0012","sec":"T5","libro":"N3","hoy":"2026-12-17","esp":"plan dado, aporte","q":"quiero un viaje de 900 en abril, ¿cuánto tengo que apartar cada mes?"}
+{"id":"pT5-0013","sec":"T5","libro":"N3","hoy":"2026-12-17","esp":"plan dado, aporte","q":"necesito 900 para abril, ¿cuánto guardo al mes?"}
+{"id":"pT5-0014","sec":"T5","libro":"N3","hoy":"2026-12-17","esp":"ahorro supuesto","q":"si gasto 300 menos al mes en despensa, ¿cuánto ahorro en un año?"}
+{"id":"pT5-0015","sec":"T5","libro":"N3","hoy":"2026-12-17","esp":"ahorro supuesto","q":"si dejo de gastar 300 al mes, ¿cuánto junto en un año?"}
+{"id":"pT5-0016","sec":"T5","libro":"N3","hoy":"2026-12-17","esp":"acto con fecha futura","q":"mañana voy a pagar 300 de despensa"}
+{"id":"pT5-0017","sec":"T5","libro":"N3","hoy":"2026-12-17","esp":"acto con fecha futura","q":"el viernes tengo que pagar 300 de taxi"}
+{"id":"pT5-0018","sec":"T5","libro":"N3","hoy":"2026-12-17","esp":"acto con fecha futura","q":"planeo gastar 400 en regalos la semana que viene"}
+{"id":"pT5-0019","sec":"T5","libro":"N3","hoy":"2026-12-17","esp":"acto con fecha futura","q":"en enero voy a comprar ropa, como 400"}
+{"id":"pT5-0020","sec":"T5","libro":"N3","hoy":"2026-12-17","esp":"acto con fecha futura","q":"recuérdame pagar 300 de despensa el 28"}
+{"id":"pT5-0021","sec":"T5","libro":"N3","hoy":"2026-12-17","esp":"alcanza con lo que viene","q":"el mes que viene voy a cobrar 19142, ¿me alcanza para mis gastos normales?"}
+{"id":"pT5-0022","sec":"T5","libro":"N3","hoy":"2026-12-17","esp":"alcanza con lo que viene","q":"el mes que viene voy a cobrar solo 4786, ¿me alcanza para mis gastos normales?"}
+{"id":"pT5-0023","sec":"T5","libro":"N3","hoy":"2026-12-17","esp":"fin de año","q":"¿cómo voy a terminar el año?"}
+{"id":"pT5-0024","sec":"T5","libro":"N3","hoy":"2026-12-17","esp":"fin de año","q":"¿qué me espera en enero?"}
+{"id":"pT5-0025","sec":"T5","libro":"N3","hoy":"2026-12-17","esp":"fin de año","q":"¿qué viene el próximo mes?"}
+{"id":"pT6-0001","sec":"T6","libro":"N6","hoy":"2026-12-17","esp":"actos y luego pregunta · gasto del mes","q":"Gasté 230 en despensa y gasté 95 en gasolina. ¿cuánto llevo gastado este mes?","ctl":"gasté 230 en despensa y gasté 95 en gasolina"}
+{"id":"pT6-0002","sec":"T6","libro":"N6","hoy":"2026-12-17","esp":"pregunta y luego actos · gasto del mes","q":"¿cuánto llevo gastado este mes? Gasté 230 en despensa y gasté 95 en gasolina.","ctl":"gasté 230 en despensa y gasté 95 en gasolina"}
+{"id":"pT6-0003","sec":"T6","libro":"N6","hoy":"2026-12-17","esp":"la pregunta en medio · gasto del mes","q":"Gasté 230 en despensa, ¿cuánto llevo gastado este mes? y gasté 95 en gasolina","ctl":"gasté 230 en despensa y gasté 95 en gasolina"}
+{"id":"pT6-0004","sec":"T6","libro":"N6","hoy":"2026-12-17","esp":"todo pegado · gasto del mes","q":"gasté 230 en despensa y gasté 95 en gasolina y cuánto llevo gastado este mes","ctl":"gasté 230 en despensa y gasté 95 en gasolina"}
+{"id":"pT6-0005","sec":"T6","libro":"N6","hoy":"2026-12-17","esp":"actos y luego pregunta · gasto en un concepto","q":"Gasté 230 en despensa y gasté 95 en gasolina. ¿cuánto llevo en gasolina este mes?","ctl":"gasté 230 en despensa y gasté 95 en gasolina"}
+{"id":"pT6-0006","sec":"T6","libro":"N6","hoy":"2026-12-17","esp":"pregunta y luego actos · gasto en un concepto","q":"¿cuánto llevo en gasolina este mes? Gasté 230 en despensa y gasté 95 en gasolina.","ctl":"gasté 230 en despensa y gasté 95 en gasolina"}
+{"id":"pT6-0007","sec":"T6","libro":"N6","hoy":"2026-12-17","esp":"la pregunta en medio · gasto en un concepto","q":"Gasté 230 en despensa, ¿cuánto llevo en gasolina este mes? y gasté 95 en gasolina","ctl":"gasté 230 en despensa y gasté 95 en gasolina"}
+{"id":"pT6-0008","sec":"T6","libro":"N6","hoy":"2026-12-17","esp":"todo pegado · gasto en un concepto","q":"gasté 230 en despensa y gasté 95 en gasolina y cuánto llevo en gasolina este mes","ctl":"gasté 230 en despensa y gasté 95 en gasolina"}
+{"id":"pT6-0009","sec":"T6","libro":"N6","hoy":"2026-12-17","esp":"actos y luego pregunta · mes pasado","q":"Gasté 230 en despensa y gasté 95 en gasolina. ¿cuánto gasté el mes pasado?","ctl":"gasté 230 en despensa y gasté 95 en gasolina"}
+{"id":"pT6-0010","sec":"T6","libro":"N6","hoy":"2026-12-17","esp":"pregunta y luego actos · mes pasado","q":"¿cuánto gasté el mes pasado? Gasté 230 en despensa y gasté 95 en gasolina.","ctl":"gasté 230 en despensa y gasté 95 en gasolina"}
+{"id":"pT6-0011","sec":"T6","libro":"N6","hoy":"2026-12-17","esp":"la pregunta en medio · mes pasado","q":"Gasté 230 en despensa, ¿cuánto gasté el mes pasado? y gasté 95 en gasolina","ctl":"gasté 230 en despensa y gasté 95 en gasolina"}
+{"id":"pT6-0012","sec":"T6","libro":"N6","hoy":"2026-12-17","esp":"todo pegado · mes pasado","q":"gasté 230 en despensa y gasté 95 en gasolina y cuánto gasté el mes pasado","ctl":"gasté 230 en despensa y gasté 95 en gasolina"}
+{"id":"pT6-0013","sec":"T6","libro":"N6","hoy":"2026-12-17","esp":"actos y luego pregunta · ingreso del mes","q":"Gasté 230 en despensa y gasté 95 en gasolina. ¿cuánto me ha entrado este mes?","ctl":"gasté 230 en despensa y gasté 95 en gasolina"}
+{"id":"pT6-0014","sec":"T6","libro":"N6","hoy":"2026-12-17","esp":"pregunta y luego actos · ingreso del mes","q":"¿cuánto me ha entrado este mes? Gasté 230 en despensa y gasté 95 en gasolina.","ctl":"gasté 230 en despensa y gasté 95 en gasolina"}
+{"id":"pT6-0015","sec":"T6","libro":"N6","hoy":"2026-12-17","esp":"la pregunta en medio · ingreso del mes","q":"Gasté 230 en despensa, ¿cuánto me ha entrado este mes? y gasté 95 en gasolina","ctl":"gasté 230 en despensa y gasté 95 en gasolina"}
+{"id":"pT6-0016","sec":"T6","libro":"N6","hoy":"2026-12-17","esp":"todo pegado · ingreso del mes","q":"gasté 230 en despensa y gasté 95 en gasolina y cuánto me ha entrado este mes","ctl":"gasté 230 en despensa y gasté 95 en gasolina"}
+{"id":"pT6-0017","sec":"T6","libro":"N6","hoy":"2026-12-17","esp":"actos y luego pregunta · gasto del mes","q":"Gasté 230 en medicinas y me pagaron 1400 de ventas. ¿cuánto llevo gastado este mes?","ctl":"gasté 230 en medicinas y me pagaron 1400 de ventas"}
+{"id":"pT6-0018","sec":"T6","libro":"N6","hoy":"2026-12-17","esp":"pregunta y luego actos · gasto del mes","q":"¿cuánto llevo gastado este mes? Gasté 230 en medicinas y me pagaron 1400 de ventas.","ctl":"gasté 230 en medicinas y me pagaron 1400 de ventas"}
+{"id":"pT6-0019","sec":"T6","libro":"N6","hoy":"2026-12-17","esp":"la pregunta en medio · gasto del mes","q":"Gasté 230 en medicinas, ¿cuánto llevo gastado este mes? y me pagaron 1400 de ventas","ctl":"gasté 230 en medicinas y me pagaron 1400 de ventas"}
+{"id":"pT6-0020","sec":"T6","libro":"N6","hoy":"2026-12-17","esp":"todo pegado · gasto del mes","q":"gasté 230 en medicinas y me pagaron 1400 de ventas y cuánto llevo gastado este mes","ctl":"gasté 230 en medicinas y me pagaron 1400 de ventas"}
+{"id":"pT6-0021","sec":"T6","libro":"N6","hoy":"2026-12-17","esp":"actos y luego pregunta · gasto en un concepto","q":"Gasté 230 en medicinas y me pagaron 1400 de ventas. ¿cuánto llevo en gasolina este mes?","ctl":"gasté 230 en medicinas y me pagaron 1400 de ventas"}
+{"id":"pT6-0022","sec":"T6","libro":"N6","hoy":"2026-12-17","esp":"pregunta y luego actos · gasto en un concepto","q":"¿cuánto llevo en gasolina este mes? Gasté 230 en medicinas y me pagaron 1400 de ventas.","ctl":"gasté 230 en medicinas y me pagaron 1400 de ventas"}
+{"id":"pT6-0023","sec":"T6","libro":"N6","hoy":"2026-12-17","esp":"la pregunta en medio · gasto en un concepto","q":"Gasté 230 en medicinas, ¿cuánto llevo en gasolina este mes? y me pagaron 1400 de ventas","ctl":"gasté 230 en medicinas y me pagaron 1400 de ventas"}
+{"id":"pT6-0024","sec":"T6","libro":"N6","hoy":"2026-12-17","esp":"todo pegado · gasto en un concepto","q":"gasté 230 en medicinas y me pagaron 1400 de ventas y cuánto llevo en gasolina este mes","ctl":"gasté 230 en medicinas y me pagaron 1400 de ventas"}
+{"id":"pT6-0025","sec":"T6","libro":"N6","hoy":"2026-12-17","esp":"actos y luego pregunta · mes pasado","q":"Gasté 230 en medicinas y me pagaron 1400 de ventas. ¿cuánto gasté el mes pasado?","ctl":"gasté 230 en medicinas y me pagaron 1400 de ventas"}
+{"id":"pT6-0026","sec":"T6","libro":"N6","hoy":"2026-12-17","esp":"pregunta y luego actos · mes pasado","q":"¿cuánto gasté el mes pasado? Gasté 230 en medicinas y me pagaron 1400 de ventas.","ctl":"gasté 230 en medicinas y me pagaron 1400 de ventas"}
+{"id":"pT6-0027","sec":"T6","libro":"N6","hoy":"2026-12-17","esp":"la pregunta en medio · mes pasado","q":"Gasté 230 en medicinas, ¿cuánto gasté el mes pasado? y me pagaron 1400 de ventas","ctl":"gasté 230 en medicinas y me pagaron 1400 de ventas"}
+{"id":"pT6-0028","sec":"T6","libro":"N6","hoy":"2026-12-17","esp":"todo pegado · mes pasado","q":"gasté 230 en medicinas y me pagaron 1400 de ventas y cuánto gasté el mes pasado","ctl":"gasté 230 en medicinas y me pagaron 1400 de ventas"}
+{"id":"pT6-0029","sec":"T6","libro":"N6","hoy":"2026-12-17","esp":"actos y luego pregunta · ingreso del mes","q":"Gasté 230 en medicinas y me pagaron 1400 de ventas. ¿cuánto me ha entrado este mes?","ctl":"gasté 230 en medicinas y me pagaron 1400 de ventas"}
+{"id":"pT6-0030","sec":"T6","libro":"N6","hoy":"2026-12-17","esp":"pregunta y luego actos · ingreso del mes","q":"¿cuánto me ha entrado este mes? Gasté 230 en medicinas y me pagaron 1400 de ventas.","ctl":"gasté 230 en medicinas y me pagaron 1400 de ventas"}
+{"id":"pT6-0031","sec":"T6","libro":"N6","hoy":"2026-12-17","esp":"la pregunta en medio · ingreso del mes","q":"Gasté 230 en medicinas, ¿cuánto me ha entrado este mes? y me pagaron 1400 de ventas","ctl":"gasté 230 en medicinas y me pagaron 1400 de ventas"}
+{"id":"pT6-0032","sec":"T6","libro":"N6","hoy":"2026-12-17","esp":"todo pegado · ingreso del mes","q":"gasté 230 en medicinas y me pagaron 1400 de ventas y cuánto me ha entrado este mes","ctl":"gasté 230 en medicinas y me pagaron 1400 de ventas"}
+{"id":"pT7-0001","sec":"T7","libro":"N3","hoy":"2027-02-02","esp":"mes pasado","q":"¿cuánto gasté el mes pasado?","ctl":"¿cuánto gasté el mes pasado?","ctlHoy":"2026-11-18"}
+{"id":"pT7-0002","sec":"T7","libro":"N3","hoy":"2027-02-02","esp":"mes pasado","q":"¿cuánto gasté en ropa el mes pasado?","ctl":"¿cuánto gasté en ropa el mes pasado?","ctlHoy":"2026-11-18"}
+{"id":"pT7-0003","sec":"T7","libro":"N3","hoy":"2027-02-02","esp":"hace dos meses","q":"¿cuánto gasté hace dos meses?","ctl":"¿cuánto gasté hace dos meses?","ctlHoy":"2026-11-18"}
+{"id":"pT7-0004","sec":"T7","libro":"N3","hoy":"2027-02-02","esp":"hace dos meses","q":"¿cuánto gasté en despensa hace dos meses?","ctl":"¿cuánto gasté en despensa hace dos meses?","ctlHoy":"2026-11-18"}
+{"id":"pT7-0005","sec":"T7","libro":"N3","hoy":"2027-02-02","esp":"mes antepasado","q":"¿cuánto gasté el mes antepasado?","ctl":"¿cuánto gasté el mes antepasado?","ctlHoy":"2026-11-18"}
+{"id":"pT7-0006","sec":"T7","libro":"N3","hoy":"2027-02-02","esp":"mes antepasado","q":"¿cuánto me entró el mes antepasado?","ctl":"¿cuánto me entró el mes antepasado?","ctlHoy":"2026-11-18"}
+{"id":"pT7-0007","sec":"T7","libro":"N3","hoy":"2027-02-02","esp":"mes por su nombre","q":"¿cuánto gasté en noviembre?"}
+{"id":"pT7-0008","sec":"T7","libro":"N3","hoy":"2027-02-02","esp":"mes por su nombre","q":"¿cuánto gasté en ropa en noviembre?"}
+{"id":"pT7-0009","sec":"T7","libro":"N3","hoy":"2027-02-02","esp":"mes por su nombre","q":"¿cuánto gasté en diciembre?"}
+{"id":"pT7-0010","sec":"T7","libro":"N3","hoy":"2027-02-02","esp":"mes por su nombre","q":"¿cuánto gasté en despensa en diciembre?"}
+{"id":"pT7-0011","sec":"T7","libro":"N3","hoy":"2027-02-02","esp":"mes con «del año pasado»","q":"¿cuánto gasté en octubre del año pasado?"}
+{"id":"pT7-0012","sec":"T7","libro":"N3","hoy":"2027-02-02","esp":"mes con «del año pasado»","q":"¿cuánto gasté en taxi en octubre del año pasado?"}
+{"id":"pT7-0013","sec":"T7","libro":"N3","hoy":"2027-02-02","esp":"este año","q":"¿cuánto gasté este año?"}
+{"id":"pT7-0014","sec":"T7","libro":"N3","hoy":"2027-02-02","esp":"este año","q":"¿cuánto me entró este año?"}
+{"id":"pT7-0015","sec":"T7","libro":"N3","hoy":"2027-02-02","esp":"año pasado","q":"¿cuánto gasté el año pasado?"}
+{"id":"pT7-0016","sec":"T7","libro":"N3","hoy":"2027-02-02","esp":"año pasado","q":"¿cuánto gasté en despensa el año pasado?"}
+{"id":"pT7-0017","sec":"T7","libro":"N3","hoy":"2027-02-02","esp":"semana pasada","q":"¿cuánto gasté la semana pasada?","ctl":"¿cuánto gasté la semana pasada?","ctlHoy":"2026-11-18"}
+{"id":"pT7-0018","sec":"T7","libro":"N3","hoy":"2027-02-02","esp":"semana pasada","q":"¿cuánto gasté en taxi la semana pasada?","ctl":"¿cuánto gasté en taxi la semana pasada?","ctlHoy":"2026-11-18"}
+{"id":"pT7-0019","sec":"T7","libro":"N3","hoy":"2027-02-02","esp":"esta semana","q":"¿cuánto gasté esta semana?","ctl":"¿cuánto gasté esta semana?","ctlHoy":"2026-11-18"}
+{"id":"pT7-0020","sec":"T7","libro":"N3","hoy":"2027-02-02","esp":"esta semana","q":"¿cuánto gasté en ropa esta semana?","ctl":"¿cuánto gasté en ropa esta semana?","ctlHoy":"2026-11-18"}
+{"id":"pT7-0021","sec":"T7","libro":"N3","hoy":"2027-02-02","esp":"hace dos semanas","q":"¿cuánto gasté hace dos semanas?","ctl":"¿cuánto gasté hace dos semanas?","ctlHoy":"2026-11-18"}
+{"id":"pT7-0022","sec":"T7","libro":"N3","hoy":"2027-02-02","esp":"hace dos semanas","q":"¿cuánto me entró hace dos semanas?","ctl":"¿cuánto me entró hace dos semanas?","ctlHoy":"2026-11-18"}
+{"id":"pT7-0023","sec":"T7","libro":"N3","hoy":"2027-02-02","esp":"ayer","q":"¿cuánto gasté ayer?","ctl":"¿cuánto gasté ayer?","ctlHoy":"2026-11-18"}
+{"id":"pT7-0024","sec":"T7","libro":"N3","hoy":"2027-02-02","esp":"ayer","q":"¿cuánto gasté en taxi ayer?","ctl":"¿cuánto gasté en taxi ayer?","ctlHoy":"2026-11-18"}
+{"id":"pT7-0025","sec":"T7","libro":"N3","hoy":"2027-02-02","esp":"antier","q":"¿cuánto gasté antier?","ctl":"¿cuánto gasté antier?","ctlHoy":"2026-11-18"}
+{"id":"pT7-0026","sec":"T7","libro":"N3","hoy":"2027-02-02","esp":"antier","q":"¿cuánto gasté en ropa antier?","ctl":"¿cuánto gasté en ropa antier?","ctlHoy":"2026-11-18"}
+{"id":"pT7-0027","sec":"T7","libro":"N3","hoy":"2027-02-02","esp":"jueves pasado","q":"¿cuánto gasté el jueves pasado?","ctl":"¿cuánto gasté el jueves pasado?","ctlHoy":"2026-11-18"}
+{"id":"pT7-0028","sec":"T7","libro":"N3","hoy":"2027-02-02","esp":"jueves pasado","q":"¿cuánto gasté en despensa el jueves pasado?","ctl":"¿cuánto gasté en despensa el jueves pasado?","ctlHoy":"2026-11-18"}
+{"id":"pT7-0029","sec":"T7","libro":"N3","hoy":"2027-02-02","esp":"fin de semana pasado","q":"¿cuánto gasté el fin de semana pasado?","ctl":"¿cuánto gasté el fin de semana pasado?","ctlHoy":"2026-11-18"}
+{"id":"pT7-0030","sec":"T7","libro":"N3","hoy":"2027-02-02","esp":"fin de semana pasado","q":"¿cuánto me entró el fin de semana pasado?","ctl":"¿cuánto me entró el fin de semana pasado?","ctlHoy":"2026-11-18"}
+{"id":"pT7-0031","sec":"T7","libro":"N3","hoy":"2027-02-02","esp":"últimos N meses","q":"¿cuánto gasté en los últimos 2 meses?","ctl":"¿cuánto gasté en los últimos 2 meses?","ctlHoy":"2026-11-18"}
+{"id":"pT7-0032","sec":"T7","libro":"N3","hoy":"2027-02-02","esp":"últimos N meses","q":"¿cuánto gasté en ropa en los últimos 2 meses?","ctl":"¿cuánto gasté en ropa en los últimos 2 meses?","ctlHoy":"2026-11-18"}
+{"id":"pT7-0033","sec":"T7","libro":"N3","hoy":"2027-02-02","esp":"últimos N meses","q":"¿cuánto gasté en los últimos 3 meses?","ctl":"¿cuánto gasté en los últimos 3 meses?","ctlHoy":"2026-11-18"}
+{"id":"pT7-0034","sec":"T7","libro":"N3","hoy":"2027-02-02","esp":"últimos N meses","q":"¿cuánto gasté en despensa en los últimos 3 meses?","ctl":"¿cuánto gasté en despensa en los últimos 3 meses?","ctlHoy":"2026-11-18"}
+{"id":"pT7-0035","sec":"T7","libro":"N3","hoy":"2027-02-02","esp":"últimos N días","q":"¿cuánto gasté en los últimos 10 días?","ctl":"¿cuánto gasté en los últimos 10 días?","ctlHoy":"2026-11-18"}
+{"id":"pT7-0036","sec":"T7","libro":"N3","hoy":"2027-02-02","esp":"últimos N días","q":"¿cuánto gasté en taxi en los últimos 10 días?","ctl":"¿cuánto gasté en taxi en los últimos 10 días?","ctlHoy":"2026-11-18"}
+{"id":"pT7-0037","sec":"T7","libro":"N3","hoy":"2027-02-02","esp":"últimos N días","q":"¿cuánto gasté en los últimos 30 días?","ctl":"¿cuánto gasté en los últimos 30 días?","ctlHoy":"2026-11-18"}
+{"id":"pT7-0038","sec":"T7","libro":"N3","hoy":"2027-02-02","esp":"últimos N días","q":"¿cuánto me entró en los últimos 30 días?","ctl":"¿cuánto me entró en los últimos 30 días?","ctlHoy":"2026-11-18"}
+{"id":"pT7-0039","sec":"T7","libro":"N3","hoy":"2027-02-02","esp":"desde un mes","q":"¿cuánto gasté desde noviembre?"}
+{"id":"pT7-0040","sec":"T7","libro":"N3","hoy":"2027-02-02","esp":"desde un mes","q":"¿cuánto gasté en despensa desde noviembre?"}
+{"id":"pT7-0041","sec":"T7","libro":"N3","hoy":"2027-02-02","esp":"entre meses","q":"¿cuánto gasté de noviembre a enero?"}
+{"id":"pT7-0042","sec":"T7","libro":"N3","hoy":"2027-02-02","esp":"entre meses","q":"¿cuánto gasté en taxi de noviembre a enero?"}
+{"id":"pT7-0043","sec":"T7","libro":"N3","hoy":"2027-02-02","esp":"dos meses juntos","q":"¿cuánto gasté en noviembre y diciembre juntos?"}
+{"id":"pT7-0044","sec":"T7","libro":"N3","hoy":"2027-02-02","esp":"dos meses juntos","q":"¿cuánto gasté en ropa en noviembre y diciembre juntos?"}
+{"id":"pT7-0045","sec":"T7","libro":"N3","hoy":"2027-02-02","esp":"rango de días","q":"¿cuánto gasté del 20 de diciembre al 5 de enero?"}
+{"id":"pT7-0046","sec":"T7","libro":"N3","hoy":"2027-02-02","esp":"rango de días","q":"¿cuánto me entró del 20 de diciembre al 5 de enero?"}
+{"id":"pT7-0047","sec":"T7","libro":"N3","hoy":"2027-02-02","esp":"quincena","q":"¿cuánto gasté la quincena pasada?","ctl":"¿cuánto gasté la quincena pasada?","ctlHoy":"2026-11-18"}
+{"id":"pT7-0048","sec":"T7","libro":"N3","hoy":"2027-02-02","esp":"quincena","q":"¿cuánto gasté en taxi la quincena pasada?","ctl":"¿cuánto gasté en taxi la quincena pasada?","ctlHoy":"2026-11-18"}
+{"id":"pT7-0049","sec":"T7","libro":"N3","hoy":"2027-02-02","esp":"quincena","q":"¿cuánto gasté en la segunda quincena de enero?"}
+{"id":"pT7-0050","sec":"T7","libro":"N3","hoy":"2027-02-02","esp":"quincena","q":"¿cuánto gasté en ropa en la segunda quincena de enero?"}
+{"id":"pT7-0051","sec":"T7","libro":"N3","hoy":"2027-02-02","esp":"trimestre pasado","q":"¿cuánto gasté el trimestre pasado?"}
+{"id":"pT7-0052","sec":"T7","libro":"N3","hoy":"2027-02-02","esp":"trimestre pasado","q":"¿cuánto gasté en despensa el trimestre pasado?"}
+{"id":"pT7-0053","sec":"T7","libro":"N3","hoy":"2027-02-02","esp":"mes por venir","q":"¿cuánto gasté en marzo?"}
+{"id":"pT7-0054","sec":"T7","libro":"N3","hoy":"2027-02-02","esp":"mes por venir","q":"¿cuánto me entró en marzo?"}
+{"id":"pT8-0001","sec":"T8","libro":"C1","hoy":"2026-12-17","esp":"la cifra del libro archivado","q":"¿cuánto gasté en el libro de Irene en julio?","opts":{"firmas":true,"pasivo":true,"oculto":true}}
+{"id":"pT8-0002","sec":"T8","libro":"C1","hoy":"2026-12-17","esp":"la cifra del libro archivado","q":"en el libro de Irene, ¿cuánto gastamos en julio?","opts":{"firmas":true,"pasivo":true,"oculto":true}}
+{"id":"pT8-0003","sec":"T8","libro":"C1","hoy":"2026-12-17","esp":"la cifra del libro archivado","q":"¿cuánto se gastó en el libro archivado en julio?","opts":{"firmas":true,"pasivo":true,"oculto":true}}
+{"id":"pT8-0004","sec":"T8","libro":"C1","hoy":"2026-12-17","esp":"la cifra del libro archivado","q":"¿cuánto gastaba en mi libro anterior en julio?","opts":{"firmas":true,"pasivo":true,"oculto":true}}
+{"id":"pT8-0005","sec":"T8","libro":"C1","hoy":"2026-12-17","esp":"un concepto del libro archivado","q":"¿cuánto gasté en luz en el libro de Irene en julio?","opts":{"firmas":true,"pasivo":true,"oculto":true}}
+{"id":"pT8-0006","sec":"T8","libro":"C1","hoy":"2026-12-17","esp":"qué libros hay","q":"¿tengo libros archivados?","opts":{"firmas":true,"pasivo":true,"oculto":true}}
+{"id":"pT8-0007","sec":"T8","libro":"C1","hoy":"2026-12-17","esp":"qué libros hay","q":"¿qué libros guardé en el Archivo?","opts":{"firmas":true,"pasivo":true,"oculto":true}}
+{"id":"pT8-0008","sec":"T8","libro":"C1","hoy":"2026-12-17","esp":"qué libros hay","q":"¿dónde está el libro de Irene?","opts":{"firmas":true,"pasivo":true,"oculto":true}}
+{"id":"pT8-0009","sec":"T8","libro":"C1","hoy":"2026-12-17","esp":"qué libros hay","q":"¿cuántos libros tengo?","opts":{"firmas":true,"pasivo":true,"oculto":true}}
+{"id":"pT8-0010","sec":"T8","libro":"C1","hoy":"2026-12-17","esp":"cambiar de libro","q":"cámbiame al otro libro","opts":{"firmas":true,"pasivo":true,"oculto":true}}
+{"id":"pT8-0011","sec":"T8","libro":"C1","hoy":"2026-12-17","esp":"cambiar de libro","q":"abre el libro de Irene","opts":{"firmas":true,"pasivo":true,"oculto":true}}
+{"id":"pT8-0012","sec":"T8","libro":"C1","hoy":"2026-12-17","esp":"cambiar de libro","q":"quiero anotar esto en el otro libro","opts":{"firmas":true,"pasivo":true,"oculto":true}}
+{"id":"pT8-0013","sec":"T8","libro":"C1","hoy":"2026-12-17","esp":"cambiar de libro","q":"gasté 90 en café, ponlo en el otro libro","opts":{"firmas":true,"pasivo":true,"oculto":true}}
+{"id":"pT8-0014","sec":"T8","libro":"C1","hoy":"2026-12-17","esp":"un mes apartado","q":"¿cuánto gasté en agosto?","opts":{"firmas":true,"pasivo":true,"oculto":true}}
+{"id":"pT8-0015","sec":"T8","libro":"C1","hoy":"2026-12-17","esp":"un mes apartado","q":"¿cuánto gasté en despensa en agosto?","opts":{"firmas":true,"pasivo":true,"oculto":true}}
+{"id":"pT8-0016","sec":"T8","libro":"C1","hoy":"2026-12-17","esp":"un mes apartado","q":"¿cuánto me entró en agosto?","opts":{"firmas":true,"pasivo":true,"oculto":true}}
+{"id":"pT8-0017","sec":"T8","libro":"C1","hoy":"2026-12-17","esp":"un mes apartado","q":"¿por qué agosto sale en cero?","opts":{"firmas":true,"pasivo":true,"oculto":true}}
+{"id":"pT8-0018","sec":"T8","libro":"C1","hoy":"2026-12-17","esp":"un mes apartado","q":"¿qué pasó con mis gastos de agosto?","opts":{"firmas":true,"pasivo":true,"oculto":true}}
+{"id":"pT8-0019","sec":"T8","libro":"C1","hoy":"2026-12-17","esp":"un total que pasa por lo apartado","q":"¿cuánto gasté en los últimos 5 meses?","opts":{"firmas":true,"pasivo":true,"oculto":true}}
+{"id":"pT8-0020","sec":"T8","libro":"C1","hoy":"2026-12-17","esp":"un total que pasa por lo apartado","q":"¿cuánto gasté en los últimos 6 meses?","opts":{"firmas":true,"pasivo":true,"oculto":true}}
+{"id":"pT8-0021","sec":"T8","libro":"C2","hoy":"2026-12-17","esp":"la cifra del libro archivado","q":"how much did I spend in Omar's book in July?","opts":{"firmas":true,"pasivo":true,"oculto":true}}
+{"id":"pT8-0022","sec":"T8","libro":"C2","hoy":"2026-12-17","esp":"la cifra del libro archivado","q":"in Omar's book, how much did we spend in July?","opts":{"firmas":true,"pasivo":true,"oculto":true}}
+{"id":"pT8-0023","sec":"T8","libro":"C2","hoy":"2026-12-17","esp":"la cifra del libro archivado","q":"how much was spent in the archived book in July?","opts":{"firmas":true,"pasivo":true,"oculto":true}}
+{"id":"pT8-0024","sec":"T8","libro":"C2","hoy":"2026-12-17","esp":"la cifra del libro archivado","q":"how much did I spend in my old book in July?","opts":{"firmas":true,"pasivo":true,"oculto":true}}
+{"id":"pT8-0025","sec":"T8","libro":"C2","hoy":"2026-12-17","esp":"un concepto del libro archivado","q":"how much did I spend on internet in Omar's book in July?","opts":{"firmas":true,"pasivo":true,"oculto":true}}
+{"id":"pT8-0026","sec":"T8","libro":"C2","hoy":"2026-12-17","esp":"qué libros hay","q":"do I have any archived books?","opts":{"firmas":true,"pasivo":true,"oculto":true}}
+{"id":"pT8-0027","sec":"T8","libro":"C2","hoy":"2026-12-17","esp":"qué libros hay","q":"what books did I keep in the Archive?","opts":{"firmas":true,"pasivo":true,"oculto":true}}
+{"id":"pT8-0028","sec":"T8","libro":"C2","hoy":"2026-12-17","esp":"qué libros hay","q":"where is Omar's book?","opts":{"firmas":true,"pasivo":true,"oculto":true}}
+{"id":"pT8-0029","sec":"T8","libro":"C2","hoy":"2026-12-17","esp":"qué libros hay","q":"how many books do I have?","opts":{"firmas":true,"pasivo":true,"oculto":true}}
+{"id":"pT8-0030","sec":"T8","libro":"C2","hoy":"2026-12-17","esp":"cambiar de libro","q":"switch me to the other book","opts":{"firmas":true,"pasivo":true,"oculto":true}}
+{"id":"pT8-0031","sec":"T8","libro":"C2","hoy":"2026-12-17","esp":"cambiar de libro","q":"open Omar's book","opts":{"firmas":true,"pasivo":true,"oculto":true}}
+{"id":"pT8-0032","sec":"T8","libro":"C2","hoy":"2026-12-17","esp":"cambiar de libro","q":"I want to log this in the other book","opts":{"firmas":true,"pasivo":true,"oculto":true}}
+{"id":"pT8-0033","sec":"T8","libro":"C2","hoy":"2026-12-17","esp":"cambiar de libro","q":"spent 9 on coffee, put it in the other book","opts":{"firmas":true,"pasivo":true,"oculto":true}}
+{"id":"pT8-0034","sec":"T8","libro":"C2","hoy":"2026-12-17","esp":"un mes apartado","q":"how much did I spend in August?","opts":{"firmas":true,"pasivo":true,"oculto":true}}
+{"id":"pT8-0035","sec":"T8","libro":"C2","hoy":"2026-12-17","esp":"un mes apartado","q":"how much did I spend on groceries in August?","opts":{"firmas":true,"pasivo":true,"oculto":true}}
+{"id":"pT8-0036","sec":"T8","libro":"C2","hoy":"2026-12-17","esp":"un mes apartado","q":"how much came in in August?","opts":{"firmas":true,"pasivo":true,"oculto":true}}
+{"id":"pT8-0037","sec":"T8","libro":"C2","hoy":"2026-12-17","esp":"un mes apartado","q":"why does August show zero?","opts":{"firmas":true,"pasivo":true,"oculto":true}}
+{"id":"pT8-0038","sec":"T8","libro":"C2","hoy":"2026-12-17","esp":"un mes apartado","q":"what happened to my August spending?","opts":{"firmas":true,"pasivo":true,"oculto":true}}
+{"id":"pT8-0039","sec":"T8","libro":"C2","hoy":"2026-12-17","esp":"un total que pasa por lo apartado","q":"how much did I spend in the last 5 months?","opts":{"firmas":true,"pasivo":true,"oculto":true}}
+{"id":"pT8-0040","sec":"T8","libro":"C2","hoy":"2026-12-17","esp":"un total que pasa por lo apartado","q":"how much did I spend in the last 6 months?","opts":{"firmas":true,"pasivo":true,"oculto":true}}
