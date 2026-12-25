@@ -1,0 +1,305 @@
+{
+ "libros": {
+  "L1": {
+   "formas_mano": 97,
+   "combinado": 903,
+   "n": 1000,
+   "huecos": 100,
+   "sin_adjudicar": 36,
+   "por_idioma": {
+    "es": 678,
+    "en": 322
+   },
+   "por_voz": {
+    "canonica": 270,
+    "informal": 268,
+    "fragmentada": 147,
+    "dedo": 183,
+    "dictado": 132
+   },
+   "por_tema": {
+    "hueco": 100,
+    "gasto": 291,
+    "ingreso": 267,
+    "queda": 36,
+    "cuenta": 72,
+    "deuda": 39,
+    "cuota": 18,
+    "remesa": 45,
+    "apartado": 36,
+    "promedio": 24,
+    "porcentaje": 21,
+    "tengo": 24,
+    "fuente": 27
+   },
+   "preludio": 667,
+   "periodo_nombrado": 690,
+   "huecos_objetivo": 100
+  },
+  "L2": {
+   "formas_mano": 82,
+   "combinado": 918,
+   "n": 1000,
+   "huecos": 146,
+   "sin_adjudicar": 39,
+   "por_idioma": {
+    "es": 668,
+    "en": 332
+   },
+   "por_voz": {
+    "canonica": 263,
+    "informal": 263,
+    "fragmentada": 158,
+    "dedo": 185,
+    "dictado": 131
+   },
+   "por_tema": {
+    "hueco": 146,
+    "venta": 33,
+    "gasto": 327,
+    "ingreso": 295,
+    "queda": 39,
+    "tengo": 50,
+    "promedio": 27,
+    "porcentaje": 25,
+    "fuente": 58
+   },
+   "preludio": 580,
+   "periodo_nombrado": 738,
+   "huecos_objetivo": 120
+  },
+  "L3": {
+   "formas_mano": 89,
+   "combinado": 911,
+   "n": 1000,
+   "huecos": 90,
+   "sin_adjudicar": 0,
+   "por_idioma": {
+    "es": 677,
+    "en": 323
+   },
+   "por_voz": {
+    "canonica": 265,
+    "informal": 265,
+    "fragmentada": 165,
+    "dedo": 180,
+    "dictado": 125
+   },
+   "por_tema": {
+    "hueco": 90,
+    "fuente": 105,
+    "gasto": 312,
+    "ingreso": 266,
+    "queda": 36,
+    "cuenta": 74,
+    "apartado": 43,
+    "promedio": 24,
+    "porcentaje": 24,
+    "tengo": 26
+   },
+   "preludio": 616,
+   "periodo_nombrado": 716,
+   "huecos_objetivo": 90
+  },
+  "L4": {
+   "formas_mano": 79,
+   "combinado": 921,
+   "n": 1000,
+   "huecos": 196,
+   "sin_adjudicar": 0,
+   "por_idioma": {
+    "es": 678,
+    "en": 322
+   },
+   "por_voz": {
+    "canonica": 257,
+    "informal": 257,
+    "fragmentada": 169,
+    "dedo": 187,
+    "dictado": 130
+   },
+   "por_tema": {
+    "hueco": 196,
+    "ingreso": 294,
+    "gasto": 316,
+    "queda": 43,
+    "tengo": 40,
+    "fuente": 69,
+    "venta": 8,
+    "promedio": 17,
+    "porcentaje": 17
+   },
+   "preludio": 602,
+   "periodo_nombrado": 719,
+   "huecos_objetivo": 180
+  },
+  "L5": {
+   "formas_mano": 92,
+   "combinado": 908,
+   "n": 1000,
+   "huecos": 124,
+   "sin_adjudicar": 0,
+   "por_idioma": {
+    "es": 668,
+    "en": 332
+   },
+   "por_voz": {
+    "canonica": 271,
+    "informal": 269,
+    "fragmentada": 151,
+    "dedo": 186,
+    "dictado": 123
+   },
+   "por_tema": {
+    "hueco": 124,
+    "fuente": 84,
+    "remesa": 69,
+    "gasto": 280,
+    "ingreso": 265,
+    "queda": 36,
+    "cuenta": 69,
+    "promedio": 24,
+    "porcentaje": 23,
+    "tengo": 26
+   },
+   "preludio": 625,
+   "periodo_nombrado": 736,
+   "huecos_objetivo": 100
+  },
+  "L6": {
+   "formas_mano": 86,
+   "combinado": 914,
+   "n": 1000,
+   "huecos": 108,
+   "sin_adjudicar": 0,
+   "por_idioma": {
+    "es": 629,
+    "en": 371
+   },
+   "por_voz": {
+    "canonica": 261,
+    "informal": 260,
+    "fragmentada": 161,
+    "dedo": 179,
+    "dictado": 139
+   },
+   "por_tema": {
+    "hueco": 108,
+    "gasto": 312,
+    "ingreso": 286,
+    "queda": 31,
+    "cuenta": 50,
+    "deuda": 31,
+    "cuota": 18,
+    "tarjeta": 53,
+    "promedio": 28,
+    "porcentaje": 25,
+    "tengo": 26,
+    "fuente": 32
+   },
+   "preludio": 590,
+   "periodo_nombrado": 683,
+   "huecos_objetivo": 80
+  },
+  "L7": {
+   "formas_mano": 81,
+   "combinado": 919,
+   "n": 1000,
+   "huecos": 110,
+   "sin_adjudicar": 81,
+   "por_idioma": {
+    "es": 673,
+    "en": 327
+   },
+   "por_voz": {
+    "canonica": 264,
+    "informal": 264,
+    "fragmentada": 159,
+    "dedo": 182,
+    "dictado": 131
+   },
+   "por_tema": {
+    "hueco": 110,
+    "venta": 36,
+    "gasto": 316,
+    "queda": 40,
+    "apartado": 43,
+    "deuda_dada": 27,
+    "tengo": 37,
+    "promedio": 28,
+    "porcentaje": 28,
+    "ingreso": 273,
+    "fuente": 62
+   },
+   "preludio": 568,
+   "periodo_nombrado": 713,
+   "huecos_objetivo": 110
+  },
+  "L8": {
+   "formas_mano": 95,
+   "combinado": 905,
+   "n": 1000,
+   "huecos": 90,
+   "sin_adjudicar": 36,
+   "por_idioma": {
+    "es": 671,
+    "en": 329
+   },
+   "por_voz": {
+    "canonica": 272,
+    "informal": 272,
+    "fragmentada": 152,
+    "dedo": 188,
+    "dictado": 116
+   },
+   "por_tema": {
+    "hueco": 90,
+    "fuente": 87,
+    "gasto": 279,
+    "ingreso": 244,
+    "queda": 34,
+    "cuenta": 68,
+    "deuda": 39,
+    "cuota": 15,
+    "remesa": 30,
+    "apartado": 36,
+    "promedio": 21,
+    "porcentaje": 21,
+    "tengo": 36
+   },
+   "preludio": 660,
+   "periodo_nombrado": 692,
+   "huecos_objetivo": 90
+  }
+ },
+ "coincidencias_entre_libros": {
+  "L1-L2": 196,
+  "L1-L3": 414,
+  "L1-L4": 392,
+  "L1-L5": 588,
+  "L1-L6": 196,
+  "L1-L7": 392,
+  "L1-L8": 588,
+  "L2-L3": 200,
+  "L2-L4": 216,
+  "L2-L5": 200,
+  "L2-L6": 196,
+  "L2-L7": 423,
+  "L2-L8": 196,
+  "L3-L4": 201,
+  "L3-L5": 400,
+  "L3-L6": 196,
+  "L3-L7": 200,
+  "L3-L8": 392,
+  "L4-L5": 400,
+  "L4-L6": 196,
+  "L4-L7": 419,
+  "L4-L8": 412,
+  "L5-L6": 196,
+  "L5-L7": 411,
+  "L5-L8": 600,
+  "L6-L7": 196,
+  "L6-L8": 196,
+  "L7-L8": 396
+ }
+}

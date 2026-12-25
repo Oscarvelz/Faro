@@ -1,0 +1,808 @@
+===== L1 =====
+L1-0913 [informal/deuda/sin_nombrar] decime cuánto debo de Cooperativa El Yunque
+   CLAVE {"tipo": "dinero", "hueco": false, "piezas": [{"minor": 1680000, "currency": "NIO"}]}
+L1-0404 [informal/gasto/hoy] oye, decime cuánto gasté hoy
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 0, "currency": "NIO"}], "hueco": false}
+L1-0955 [canonica/remesa/este_mes] how much did I send Tia Nubia this month?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 150000, "currency": "NIO"}], "hueco": false}
+L1-0912 [informal/deuda/sin_nombrar] mira, decime cuánto debo de Cooperativa El Yunque
+   CLAVE {"tipo": "dinero", "hueco": false, "piezas": [{"minor": 1680000, "currency": "NIO"}]}
+L1-0768 [canonica/queda/este_mes] mira, cuánto me queda?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": -552500, "currency": "NIO"}, {"minor": 2000, "currency": "USD"}], "hueco": false}
+L1-0092 [fragmentada/hueco/sin_nombrar] mira, la deuda de Prestamo del cometa
+   CLAVE {"tipo": "hueco", "piezas": [], "hueco": true, "razon": "ese préstamo no está en este libro"}
+L1-0265 [fragmentada/apartado/sin_nombrar] lo que tengo apartado para emergencia
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 160000, "currency": "NIO"}], "hueco": false}
+L1-0782 [informal/queda/este_mes] oye, tell me how much do I have left
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": -552500, "currency": "NIO"}, {"minor": 2000, "currency": "USD"}], "hueco": false}
+L1-0175 [dedo/ingreso/este_mes] how mch came into the shop this month
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 905000, "currency": "NIO"}, {"minor": 2000, "currency": "USD"}], "hueco": false}
+L1-0315 [dedo/ingreso/este_mes] mira, cuato entró este mes
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 905000, "currency": "NIO"}, {"minor": 2000, "currency": "USD"}], "hueco": false}
+L1-0174 [dedo/ingreso/este_mes] mira, how mch came into the shop this month
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 905000, "currency": "NIO"}, {"minor": 2000, "currency": "USD"}], "hueco": false}
+L1-0654 [fragmentada/gasto/hoy] mira, spend today
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 0, "currency": "NIO"}], "hueco": false}
+L1-0082 [dedo/hueco/este_mes] oye, how mch did I spend on jardineria lunar
+   CLAVE {"tipo": "hueco", "piezas": [], "hueco": true, "razon": "esa categoría no está en este libro"}
+L1-0358 [canonica/ingreso/mes_pasado] ¿lo que cobré el mes pasado?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 1090000, "currency": "NIO"}], "hueco": false}
+L1-0600 [dedo/gasto/mes_pasado] mira, how mch did I spend last month
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 1286000, "currency": "NIO"}], "hueco": false}
+L1-0261 [informal/apartado/sin_nombrar] mira, decime cuánto tengo apartado para emergencia
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 160000, "currency": "NIO"}], "hueco": false}
+L1-0644 [dedo/ingreso/esta_semana] oye, how mch came in this week
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 185000, "currency": "NIO"}], "hueco": false}
+L1-0001 [canonica/hueco/sin_nombrar] oye, cuánto hay en Banco del Farallon?
+   CLAVE {"tipo": "hueco", "piezas": [], "hueco": true, "razon": "esa cuenta no está en este libro"}
+L1-0432 [dedo/ingreso/hoy] mira, cuato entró hoy
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 0, "currency": "NIO"}], "hueco": false}
+L1-0462 [canonica/ingreso/ayer] mira, cuánto entró ayer?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 185000, "currency": "NIO"}], "hueco": false}
+L1-0809 [informal/tengo/sin_nombrar] oye, tell me how much do I have
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 2944500, "currency": "NIO"}], "hueco": false}
+L1-0418 [canonica/gasto/hoy] ¿lo que salió hoy?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 0, "currency": "NIO"}], "hueco": false}
+L1-0093 [fragmentada/hueco/sin_nombrar] la deuda de Prestamo del cometa
+   CLAVE {"tipo": "hueco", "piezas": [], "hueco": true, "razon": "ese préstamo no está en este libro"}
+L1-0249 [dedo/remesa/este_mes] mira, cuato le mandé a Tia Nubia este mes
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 150000, "currency": "NIO"}], "hueco": false}
+L1-0604 [canonica/ingreso/mes_pasado] how much came in last month?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 1090000, "currency": "NIO"}], "hueco": false}
+L1-0779 [canonica/queda/este_mes] oye, how much do I have left?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": -552500, "currency": "NIO"}, {"minor": 2000, "currency": "USD"}], "hueco": false}
+L1-0783 [informal/queda/este_mes] mira, tell me how much do I have left
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": -552500, "currency": "NIO"}, {"minor": 2000, "currency": "USD"}], "hueco": false}
+L1-0986 [canonica/fuente/este_mes] oye, how much came in from Alquiler del local anexo this month?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 350000, "currency": "NIO"}], "hueco": false}
+L1-0722 [canonica/ingreso/este_ano] oye, how much came in this year?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 5325000, "currency": "NIO"}, {"minor": 2000, "currency": "USD"}], "hueco": false}
+L1-0202 [canonica/cuenta/sin_nombrar] ¿saldo de Ahorro Repuestos?
+   CLAVE {"tipo": "dinero", "hueco": false, "piezas": [{"minor": 920000, "currency": "NIO"}]}
+L1-0623 [fragmentada/gasto/esta_semana] oye, spend this week
+   CLAVE {"tipo": "sin_adjudicar", "hueco": false, "piezas": [], "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas", "lecturas": {"lunes": {"tipo": "dinero", "piezas": [{"minor": 0, "currency": "NIO"}], "hueco": false}, "domingo": {"tipo": "dinero", "piezas": [{"minor": 32000, "currency": "NIO"}], "hueco": false}}}
+L1-0208 [canonica/cuenta/sin_nombrar] how much is in Caja Taller Norte?
+   CLAVE {"tipo": "dinero", "hueco": false, "piezas": [{"minor": 1864500, "currency": "NIO"}]}
+L1-0282 [informal/porcentaje/este_mes] mira, decime qué parte de lo que entró se fue este mes
+   CLAVE {"tipo": "porcentaje", "piezas": [{"pct": 161.0, "currency": "NIO"}, {"pct": 0.0, "currency": "USD"}], "hueco": false}
+L1-0405 [informal/gasto/hoy] mira, decime cuánto gasté hoy
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 0, "currency": "NIO"}], "hueco": false}
+L1-0720 [dedo/gasto/este_ano] mira, how mch did I spend this year
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 5943500, "currency": "NIO"}], "hueco": false}
+L1-0354 [dedo/ingreso/mes_pasado] mira, cuato entró el mes pasado
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 1090000, "currency": "NIO"}], "hueco": false}
+L1-0449 [dictado/gasto/ayer] oye, cuanto gastee ayer
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 0, "currency": "NIO"}], "hueco": false}
+L1-0199 [dedo/cuenta/sin_nombrar] cuato hay en Caja Taller Norte
+   CLAVE {"tipo": "dinero", "hueco": false, "piezas": [{"minor": 1864500, "currency": "NIO"}]}
+L1-0466 [informal/ingreso/ayer] decime cuánto entró ayer
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 185000, "currency": "NIO"}], "hueco": false}
+L1-0785 [fragmentada/queda/este_mes] oye, left
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": -552500, "currency": "NIO"}, {"minor": 2000, "currency": "USD"}], "hueco": false}
+L1-0979 [informal/fuente/este_mes] decime cuánto entró de Alquiler del local anexo este mes
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 350000, "currency": "NIO"}], "hueco": false}
+L1-0013 [canonica/hueco/sin_nombrar] oye, saldo de Banco del Farallon?
+   CLAVE {"tipo": "hueco", "piezas": [], "hueco": true, "razon": "esa cuenta no está en este libro"}
+L1-0606 [informal/ingreso/mes_pasado] mira, tell me how much came in last month
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 1090000, "currency": "NIO"}], "hueco": false}
+L1-0189 [informal/cuenta/sin_nombrar] mira, decime cuánto hay en Caja Taller Norte
+   CLAVE {"tipo": "dinero", "hueco": false, "piezas": [{"minor": 1864500, "currency": "NIO"}]}
+L1-0806 [canonica/tengo/sin_nombrar] oye, how much do I have?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 2944500, "currency": "NIO"}], "hueco": false}
+L1-0464 [informal/ingreso/ayer] oye, decime cuánto entró ayer
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 185000, "currency": "NIO"}], "hueco": false}
+L1-0966 [canonica/remesa/mes_pasado] mira, cuánto le envié a Tia Nubia el mes pasado?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 150000, "currency": "NIO"}], "hueco": false}
+L1-0591 [informal/gasto/mes_pasado] mira, tell me how much did I spend last month
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 1286000, "currency": "NIO"}], "hueco": false}
+L1-0976 [canonica/fuente/este_mes] ¿Cuánto entró de Alquiler del local anexo este mes?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 350000, "currency": "NIO"}], "hueco": false}
+L1-0926 [fragmentada/deuda/sin_nombrar] oye, owe Cooperativa El Yunque
+   CLAVE {"tipo": "dinero", "hueco": false, "piezas": [{"minor": 1680000, "currency": "NIO"}]}
+===== L2 =====
+L2-0935 [dedo/hueco/sin_nombrar] how mch have I set aside del horno
+   CLAVE {"tipo": "hueco", "piezas": [], "hueco": true, "razon": "este libro no tiene apartados"}
+L2-0294 [informal/ingreso/mes_pasado] decime cuánto entró el mes pasado
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 143205, "currency": "USD"}], "hueco": false}
+L2-0713 [canonica/queda/este_mes] rápido, cuánto me queda?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": -1500, "currency": "NIO"}, {"minor": 8785, "currency": "USD"}], "hueco": false}
+L2-0890 [dedo/ingreso/mes_pasado] Cuato entró el mes pasado de la caja
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 143205, "currency": "USD"}], "hueco": false}
+L2-0866 [dictado/fuente/este_mes] rápido, how mach came in from venta de quequis this month
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 3500, "currency": "USD"}], "hueco": false}
+L2-0954 [dictado/gasto/este_mes] lo que salió este mes si se puede
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 1500, "currency": "NIO"}, {"minor": 38750, "currency": "USD"}], "hueco": false}
+L2-0505 [informal/gasto/este_mes] a ver, tell me how much did I spend this month
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 1500, "currency": "NIO"}, {"minor": 38750, "currency": "USD"}], "hueco": false}
+L2-0558 [dictado/ingreso/mes_pasado] how mach came in last month
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 143205, "currency": "USD"}], "hueco": false}
+L2-0528 [dictado/ingreso/este_mes] how mach came in this month
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 47535, "currency": "USD"}], "hueco": false}
+L2-0303 [canonica/ingreso/mes_pasado] ¿lo que cobré el mes pasado?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 143205, "currency": "USD"}], "hueco": false}
+L2-0183 [fragmentada/ingreso/hoy] lo entrado a la caja hoy
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 4570, "currency": "USD"}], "hueco": false}
+L2-0004 [informal/hueco/sin_nombrar] a ver, decime cuánto hay en mi cuenta de banco
+   CLAVE {"tipo": "hueco", "piezas": [], "hueco": true, "razon": "esa cuenta no está en este libro"}
+L2-0491 [fragmentada/ingreso/sin_nombrar] rápido, lo entrado
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 47535, "currency": "USD"}], "hueco": false}
+L2-0072 [canonica/hueco/sin_nombrar] how much is in Cuenta Bahia Inventada?
+   CLAVE {"tipo": "hueco", "piezas": [], "hueco": true, "razon": "esa cuenta no está en este libro"}
+L2-0995 [dedo/queda/este_mes] Cuato me queda del horno
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": -1500, "currency": "NIO"}, {"minor": 8785, "currency": "USD"}], "hueco": false}
+L2-0055 [informal/hueco/sin_nombrar] a ver, decime cuánto hay en Cuenta Bahia Inventada
+   CLAVE {"tipo": "hueco", "piezas": [], "hueco": true, "razon": "esa cuenta no está en este libro"}
+L2-0729 [informal/queda/este_mes] tell me how much do I have left
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": -1500, "currency": "NIO"}, {"minor": 8785, "currency": "USD"}], "hueco": false}
+L2-0339 [dedo/ingreso/esta_semana] Cuato entró esta semana
+   CLAVE {"tipo": "sin_adjudicar", "hueco": false, "piezas": [], "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas", "lecturas": {"lunes": {"tipo": "dinero", "piezas": [{"minor": 18058, "currency": "USD"}], "hueco": false}, "domingo": {"tipo": "dinero", "piezas": [{"minor": 22480, "currency": "USD"}], "hueco": false}}}
+L2-0586 [dictado/ingreso/esta_semana] a ver, how mach came in this week
+   CLAVE {"tipo": "sin_adjudicar", "hueco": false, "piezas": [], "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas", "lecturas": {"lunes": {"tipo": "dinero", "piezas": [{"minor": 18058, "currency": "USD"}], "hueco": false}, "domingo": {"tipo": "dinero", "piezas": [{"minor": 22480, "currency": "USD"}], "hueco": false}}}
+L2-0318 [dictado/gasto/esta_semana] cuanto gastee esta semana
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 6850, "currency": "USD"}], "hueco": false}
+L2-0239 [dictado/gasto/este_mes] rápido, cuanto gastee este mes
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 1500, "currency": "NIO"}, {"minor": 38750, "currency": "USD"}], "hueco": false}
+L2-0540 [fragmentada/gasto/mes_pasado] spend last month
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 60500, "currency": "USD"}], "hueco": false}
+L2-0829 [canonica/fuente/este_mes] a ver, how much came in from Venta de pan this month?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 44035, "currency": "USD"}], "hueco": false}
+L2-0120 [dedo/hueco/este_mes] Cuato gsate en repuestos de tractor este mes
+   CLAVE {"tipo": "hueco", "piezas": [], "hueco": true, "razon": "esa categoría no está en este libro"}
+L2-0351 [informal/gasto/hoy] decime cuánto gasté hoy
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 1600, "currency": "USD"}], "hueco": false}
+L2-0767 [informal/promedio/este_ano] rápido, decime cuál es mi promedio de gasto al mes
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 500, "currency": "NIO"}, {"minor": 54367, "currency": "USD"}], "hueco": false}
+L2-0730 [fragmentada/queda/este_mes] a ver, left
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": -1500, "currency": "NIO"}, {"minor": 8785, "currency": "USD"}], "hueco": false}
+L2-0306 [informal/ingreso/mes_pasado] decime lo que cobré el mes pasado
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 143205, "currency": "USD"}], "hueco": false}
+L2-0134 [informal/venta/mes_pasado] rápido, decime las ventas de pan del mes pasado
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 143205, "currency": "USD"}], "hueco": false}
+L2-0354 [fragmentada/gasto/hoy] el gasto hoy
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 1600, "currency": "USD"}], "hueco": false}
+L2-0825 [fragmentada/fuente/este_mes] lo entrado de Venta de pan este mes
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 44035, "currency": "USD"}], "hueco": false}
+L2-0948 [fragmentada/queda/este_mes] qué queda de este mes en la panadería si se puede
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": -1500, "currency": "NIO"}, {"minor": 8785, "currency": "USD"}], "hueco": false}
+L2-0860 [informal/fuente/este_mes] rápido, tell me how much came in from Venta de quequis this month
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 3500, "currency": "USD"}], "hueco": false}
+L2-0305 [informal/ingreso/mes_pasado] rápido, decime lo que cobré el mes pasado
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 143205, "currency": "USD"}], "hueco": false}
+L2-0824 [fragmentada/fuente/este_mes] rápido, lo entrado de Venta de pan este mes
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 44035, "currency": "USD"}], "hueco": false}
+L2-0783 [informal/porcentaje/este_mes] decime qué porcentaje de lo que entró se fue este mes
+   CLAVE {"tipo": "porcentaje", "piezas": [{"pct": 81.5, "currency": "USD"}], "hueco": false}
+L2-0819 [canonica/fuente/este_mes] ¿Cuánto entró de Venta de pan este mes?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 44035, "currency": "USD"}], "hueco": false}
+L2-0270 [canonica/gasto/mes_pasado] ¿Cuánto gasté el mes pasado?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 60500, "currency": "USD"}], "hueco": false}
+L2-0173 [dedo/gasto/este_mes] rápido, how mch did the bakery spend this month
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 1500, "currency": "NIO"}, {"minor": 38750, "currency": "USD"}], "hueco": false}
+L2-0156 [dedo/gasto/este_mes] cuato se fue en harina este mes
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 1500, "currency": "NIO"}, {"minor": 38750, "currency": "USD"}], "hueco": false}
+L2-0937 [informal/fuente/este_mes] tell me how much came in from Venta de pan this month de la panadería
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 44035, "currency": "USD"}], "hueco": false}
+L2-0065 [canonica/hueco/sin_nombrar] rápido, saldo de Cuenta Bahia Inventada?
+   CLAVE {"tipo": "hueco", "piezas": [], "hueco": true, "razon": "esa cuenta no está en este libro"}
+L2-0848 [informal/fuente/este_mes] rápido, decime cuánto entró de Venta de quequis este mes
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 3500, "currency": "USD"}], "hueco": false}
+L2-0938 [fragmentada/fuente/este_mes] lo entrado de Venta de quequis este mes de la caja
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 3500, "currency": "USD"}], "hueco": false}
+L2-0736 [dedo/queda/este_mes] a ver, how mch do I have left
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": -1500, "currency": "NIO"}, {"minor": 8785, "currency": "USD"}], "hueco": false}
+L2-0608 [canonica/ingreso/hoy] rápido, how much came in today?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 4570, "currency": "USD"}], "hueco": false}
+L2-0315 [fragmentada/gasto/esta_semana] el gasto esta semana
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 6850, "currency": "USD"}], "hueco": false}
+L2-0515 [dedo/gasto/este_mes] rápido, how mch did I spend this month
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 1500, "currency": "NIO"}, {"minor": 38750, "currency": "USD"}], "hueco": false}
+L2-0897 [informal/gasto/hoy] decime lo que salió hoy ahora
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 1600, "currency": "USD"}], "hueco": false}
+L2-0923 [fragmentada/ingreso/este_ano] came in this year del horno
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 339292, "currency": "USD"}], "hueco": false}
+===== L3 =====
+L3-0041 [dictado/hueco/sin_nombrar] una pregunta, how mach is in banco del farallon
+   CLAVE {"tipo": "hueco", "piezas": [], "hueco": true, "razon": "esa cuenta no está en este libro"}
+L3-0280 [fragmentada/gasto/mes_pasado] mira, el gasto el mes pasado
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 772500, "currency": "NIO"}], "hueco": false}
+L3-0460 [dedo/ingreso/este_ano] mira, cuato entró este año
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 9080000, "currency": "NIO"}, {"minor": 4000, "currency": "USD"}], "hueco": false}
+L3-0573 [informal/ingreso/esta_semana] tell me how much came in this week
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 420000, "currency": "NIO"}], "hueco": false}
+L3-0561 [fragmentada/gasto/esta_semana] spend this week
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 3500, "currency": "NIO"}], "hueco": false}
+L3-0768 [dictado/promedio/este_ano] what is my average monthly spentt
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 792000, "currency": "NIO"}], "hueco": false}
+L3-0755 [canonica/promedio/este_ano] una pregunta, cuál es mi promedio de gasto al mes?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 792000, "currency": "NIO"}], "hueco": false}
+L3-0897 [dedo/fuente/este_mes] how mch came in from Sueldo de clinica this month
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 1850000, "currency": "NIO"}], "hueco": false}
+L3-0564 [dictado/gasto/esta_semana] how mach did i spentt this week
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 3500, "currency": "NIO"}], "hueco": false}
+L3-0691 [informal/ingreso/sin_nombrar] mira, tell me how much came in
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 2270000, "currency": "NIO"}, {"minor": 4000, "currency": "USD"}], "hueco": false}
+L3-0871 [informal/fuente/este_mes] mira, decime cuánto entró de Sueldo de clinica este mes
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 1850000, "currency": "NIO"}], "hueco": false}
+L3-0798 [canonica/apartado/sin_nombrar] how much have I set aside?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 800000, "currency": "NIO"}], "hueco": false}
+L3-0371 [informal/gasto/hoy] una pregunta, decime lo que salió hoy
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 0, "currency": "NIO"}], "hueco": false}
+L3-0967 [fragmentada/ingreso/sin_nombrar] lo que cobré después del turno
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 2270000, "currency": "NIO"}, {"minor": 4000, "currency": "USD"}], "hueco": false}
+L3-0221 [informal/apartado/sin_nombrar] una pregunta, decime lo apartado este año
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 800000, "currency": "NIO"}], "hueco": false}
+L3-0431 [canonica/gasto/este_ano] una pregunta, cuánto gasté este año?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 3168000, "currency": "NIO"}], "hueco": false}
+L3-0257 [canonica/ingreso/este_mes] una pregunta, cuánto entró este mes?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 2270000, "currency": "NIO"}, {"minor": 4000, "currency": "USD"}], "hueco": false}
+L3-0740 [dedo/tengo/sin_nombrar] una pregunta, cuato tengo
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 2048000, "currency": "NIO"}, {"minor": 64000, "currency": "USD"}], "hueco": false}
+L3-0850 [dedo/fuente/este_mes] mira, cuato entró de Pago en dolares de un paciente este mes
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 4000, "currency": "USD"}], "hueco": false}
+L3-0776 [canonica/porcentaje/este_mes] una pregunta, what percent of income did I spend this month?
+   CLAVE {"tipo": "porcentaje", "piezas": [{"pct": 37.8, "currency": "NIO"}, {"pct": 0.0, "currency": "USD"}], "hueco": false}
+L3-0531 [fragmentada/gasto/mes_pasado] spend last month
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 772500, "currency": "NIO"}], "hueco": false}
+L3-0178 [informal/cuenta/sin_nombrar] mira, decime saldo de Nomina Rio
+   CLAVE {"tipo": "dinero", "hueco": false, "piezas": [{"minor": 1248000, "currency": "NIO"}]}
+L3-0718 [informal/queda/este_mes] mira, tell me how much do I have left
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 1412500, "currency": "NIO"}, {"minor": 4000, "currency": "USD"}], "hueco": false}
+L3-0577 [dictado/ingreso/esta_semana] mira, how mach came in this week
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 420000, "currency": "NIO"}], "hueco": false}
+L3-0885 [canonica/fuente/este_mes] how much came in from Sueldo de clinica this month?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 1850000, "currency": "NIO"}], "hueco": false}
+L3-0592 [dictado/gasto/hoy] mira, how mach did i spentt today
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 0, "currency": "NIO"}], "hueco": false}
+L3-0729 [dedo/queda/este_mes] how mch do I have left
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 1412500, "currency": "NIO"}, {"minor": 4000, "currency": "USD"}], "hueco": false}
+L3-0025 [canonica/hueco/sin_nombrar] mira, saldo de Banco del Farallon?
+   CLAVE {"tipo": "hueco", "piezas": [], "hueco": true, "razon": "esa cuenta no está en este libro"}
+L3-0440 [dictado/gasto/este_ano] una pregunta, cuanto gastee este año
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 3168000, "currency": "NIO"}], "hueco": false}
+L3-0266 [dedo/ingreso/este_mes] una pregunta, cuato entró este mes
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 2270000, "currency": "NIO"}, {"minor": 4000, "currency": "USD"}], "hueco": false}
+L3-0642 [dedo/ingreso/ayer] how mch came in yesterday
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 0, "currency": "NIO"}], "hueco": false}
+L3-0118 [dedo/gasto/este_mes] mira, cuato gsate de la casa este mes
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 857500, "currency": "NIO"}], "hueco": false}
+L3-0899 [canonica/fuente/este_mes] una pregunta, cuánto entró de Turno extra de noche este mes?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 420000, "currency": "NIO"}], "hueco": false}
+L3-0664 [fragmentada/ingreso/este_ano] mira, came in this year
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 9080000, "currency": "NIO"}, {"minor": 4000, "currency": "USD"}], "hueco": false}
+L3-0171 [canonica/queda/este_mes] ¿qué me queda después del turno?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 1412500, "currency": "NIO"}, {"minor": 4000, "currency": "USD"}], "hueco": false}
+L3-0539 [canonica/ingreso/mes_pasado] una pregunta, how much came in last month?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 2270000, "currency": "NIO"}], "hueco": false}
+L3-0756 [canonica/promedio/este_ano] ¿Cuál es mi promedio de gasto al mes?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 792000, "currency": "NIO"}], "hueco": false}
+L3-0389 [informal/ingreso/hoy] una pregunta, decime lo que cobré hoy
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 0, "currency": "NIO"}], "hueco": false}
+L3-0862 [dictado/fuente/este_mes] mira, how mach came in from pago en dolares de un paciente this month
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 4000, "currency": "USD"}], "hueco": false}
+L3-0320 [fragmentada/gasto/esta_semana] una pregunta, el gasto esta semana
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 3500, "currency": "NIO"}], "hueco": false}
+L3-0310 [informal/ingreso/mes_pasado] mira, decime lo que cobré el mes pasado
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 2270000, "currency": "NIO"}], "hueco": false}
+L3-0634 [fragmentada/ingreso/ayer] mira, came in yesterday
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 0, "currency": "NIO"}], "hueco": false}
+L3-0505 [informal/ingreso/sin_nombrar] mira, decime lo que cobré
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 2270000, "currency": "NIO"}, {"minor": 4000, "currency": "USD"}], "hueco": false}
+L3-0764 [informal/promedio/este_ano] una pregunta, tell me what is my average monthly spend
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 792000, "currency": "NIO"}], "hueco": false}
+L3-0104 [informal/fuente/este_mes] una pregunta, decime los turnos extra de este mes
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 420000, "currency": "NIO"}], "hueco": false}
+L3-0412 [canonica/ingreso/ayer] mira, cuánto entró ayer?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 0, "currency": "NIO"}], "hueco": false}
+L3-0172 [informal/queda/este_mes] mira, decime qué me queda después del turno
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 1412500, "currency": "NIO"}, {"minor": 4000, "currency": "USD"}], "hueco": false}
+L3-0155 [canonica/ingreso/este_mes] una pregunta, how much came in this month?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 2270000, "currency": "NIO"}, {"minor": 4000, "currency": "USD"}], "hueco": false}
+L3-0797 [canonica/apartado/sin_nombrar] una pregunta, how much have I set aside?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 800000, "currency": "NIO"}], "hueco": false}
+L3-0096 [informal/fuente/este_mes] decime cuánto me pagó la clínica este mes
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 1850000, "currency": "NIO"}], "hueco": false}
+===== L4 =====
+L4-0732 [canonica/ingreso/sin_nombrar] how much came in?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 250000, "currency": "NIO"}, {"minor": 1200, "currency": "USD"}], "hueco": false}
+L4-0117 [dictado/hueco/este_mes] cuanto gastee en colegiatura este mes
+   CLAVE {"tipo": "hueco", "piezas": [], "hueco": true, "razon": "esa categoría no está en este libro"}
+L4-0711 [dictado/ingreso/este_ano] how mach came in this year
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 250000, "currency": "NIO"}, {"minor": 1200, "currency": "USD"}], "hueco": false}
+L4-0134 [dedo/hueco/este_mes] oye, how mch did I spend on colegiatura
+   CLAVE {"tipo": "hueco", "piezas": [], "hueco": true, "razon": "esa categoría no está en este libro"}
+L4-0305 [informal/gasto/mes_pasado] oye, decime cuánto gasté el mes pasado
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 0, "currency": "NIO"}], "hueco": false}
+L4-0801 [informal/promedio/este_ano] decime cuál es mi promedio de gasto al mes
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 9500, "currency": "NIO"}], "hueco": false}
+L4-0518 [canonica/ingreso/sin_nombrar] oye, cuánto entró?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 250000, "currency": "NIO"}, {"minor": 1200, "currency": "USD"}], "hueco": false}
+L4-0070 [canonica/hueco/sin_nombrar] perdón, how much is in Cuenta que no abri?
+   CLAVE {"tipo": "hueco", "piezas": [], "hueco": true, "razon": "esa cuenta no está en este libro"}
+L4-0576 [dictado/gasto/mes_pasado] how mach did i spentt last month
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 0, "currency": "NIO"}], "hueco": false}
+L4-0242 [canonica/fuente/este_mes] oye, el primer cobro, cuánto fue este mes?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 250000, "currency": "NIO"}], "hueco": false}
+L4-0762 [informal/queda/este_mes] tell me how much do I have left
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 240500, "currency": "NIO"}, {"minor": 1200, "currency": "USD"}], "hueco": false}
+L4-0786 [canonica/tengo/sin_nombrar] how much do I have?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 240500, "currency": "NIO"}, {"minor": 1200, "currency": "USD"}], "hueco": false}
+L4-0465 [fragmentada/gasto/este_ano] el gasto este año
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 9500, "currency": "NIO"}], "hueco": false}
+L4-0123 [canonica/hueco/este_mes] how much did I spend on colegiatura?
+   CLAVE {"tipo": "hueco", "piezas": [], "hueco": true, "razon": "esa categoría no está en este libro"}
+L4-0897 [fragmentada/fuente/este_mes] came in from Venta de un termo this month
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 1200, "currency": "USD"}], "hueco": false}
+L4-0586 [fragmentada/ingreso/mes_pasado] perdón, came in last month
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 0, "currency": "NIO"}], "hueco": false}
+L4-0059 [fragmentada/hueco/sin_nombrar] oye, saldo Cuenta que no abri
+   CLAVE {"tipo": "hueco", "piezas": [], "hueco": true, "razon": "esa cuenta no está en este libro"}
+L4-0660 [informal/gasto/ayer] tell me how much did I spend yesterday
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 1500, "currency": "NIO"}], "hueco": false}
+L4-0339 [informal/ingreso/mes_pasado] decime lo que cobré el mes pasado
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 0, "currency": "NIO"}], "hueco": false}
+L4-0342 [canonica/gasto/esta_semana] ¿Cuánto gasté esta semana?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 9500, "currency": "NIO"}], "hueco": false}
+L4-0337 [informal/ingreso/mes_pasado] perdón, decime lo que cobré el mes pasado
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 0, "currency": "NIO"}], "hueco": false}
+L4-0812 [canonica/porcentaje/este_mes] oye, qué porcentaje de lo que entró se fue este mes?
+   CLAVE {"tipo": "porcentaje", "piezas": [{"pct": 3.8, "currency": "NIO"}, {"pct": 0.0, "currency": "USD"}], "hueco": false}
+L4-0329 [fragmentada/ingreso/mes_pasado] oye, lo entrado el mes pasado
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 0, "currency": "NIO"}], "hueco": false}
+L4-0780 [fragmentada/tengo/sin_nombrar] lo que tengo
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 240500, "currency": "NIO"}, {"minor": 1200, "currency": "USD"}], "hueco": false}
+L4-0416 [informal/ingreso/hoy] oye, decime lo que cobré hoy
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 0, "currency": "NIO"}], "hueco": false}
+L4-0616 [fragmentada/ingreso/esta_semana] perdón, came in this week
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 250000, "currency": "NIO"}, {"minor": 1200, "currency": "USD"}], "hueco": false}
+L4-0199 [dedo/ingreso/este_mes] perdón, how mch came in since I started
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 250000, "currency": "NIO"}, {"minor": 1200, "currency": "USD"}], "hueco": false}
+L4-0845 [dictado/hueco/sin_nombrar] oye, how mach have i set aside
+   CLAVE {"tipo": "hueco", "piezas": [], "hueco": true, "razon": "este libro no tiene apartados"}
+L4-0545 [dictado/gasto/este_mes] oye, how mach did i spentt this month
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 9500, "currency": "NIO"}], "hueco": false}
+L4-0805 [informal/promedio/este_ano] perdón, tell me what is my average monthly spend
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 9500, "currency": "NIO"}], "hueco": false}
+L4-0592 [dedo/ingreso/mes_pasado] perdón, how mch came in last month
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 0, "currency": "NIO"}], "hueco": false}
+L4-0906 [fragmentada/ingreso/este_mes] came in since I started porfa
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 250000, "currency": "NIO"}, {"minor": 1200, "currency": "USD"}], "hueco": false}
+L4-0028 [informal/hueco/sin_nombrar] perdón, tell me how much is in my bank account
+   CLAVE {"tipo": "hueco", "piezas": [], "hueco": true, "razon": "esa cuenta no está en este libro"}
+L4-0255 [informal/venta/este_mes] decime la venta del termo este mes
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 1200, "currency": "USD"}], "hueco": false}
+L4-0639 [dedo/gasto/hoy] how mch did I spend today
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 8000, "currency": "NIO"}], "hueco": false}
+L4-0474 [canonica/gasto/este_ano] ¿lo que salió este año?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 9500, "currency": "NIO"}], "hueco": false}
+L4-0387 [fragmentada/gasto/hoy] el gasto hoy
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 8000, "currency": "NIO"}], "hueco": false}
+L4-0335 [canonica/ingreso/mes_pasado] oye, lo que cobré el mes pasado?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 0, "currency": "NIO"}], "hueco": false}
+L4-0535 [canonica/gasto/este_mes] perdón, how much did I spend this month?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 9500, "currency": "NIO"}], "hueco": false}
+L4-0353 [dedo/gasto/esta_semana] oye, cuato gsate esta semana
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 9500, "currency": "NIO"}], "hueco": false}
+L4-0735 [informal/ingreso/sin_nombrar] tell me how much came in
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 250000, "currency": "NIO"}, {"minor": 1200, "currency": "USD"}], "hueco": false}
+L4-0430 [dedo/gasto/ayer] perdón, cuato gsate ayer
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 1500, "currency": "NIO"}], "hueco": false}
+L4-0882 [informal/fuente/este_mes] decime cuánto entró de Venta de un termo este mes
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 1200, "currency": "USD"}], "hueco": false}
+L4-0227 [dedo/queda/este_mes] oye, cuato me queda de lo poquito que hay
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 240500, "currency": "NIO"}, {"minor": 1200, "currency": "USD"}], "hueco": false}
+L4-0391 [dedo/gasto/hoy] perdón, cuato gsate hoy
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 8000, "currency": "NIO"}], "hueco": false}
+L4-0792 [dictado/tengo/sin_nombrar] how mach do i have
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 240500, "currency": "NIO"}, {"minor": 1200, "currency": "USD"}], "hueco": false}
+L4-0863 [canonica/fuente/este_mes] oye, how much came in from Primer cobro this month?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 250000, "currency": "NIO"}], "hueco": false}
+L4-0420 [canonica/gasto/ayer] ¿Cuánto gasté ayer?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 1500, "currency": "NIO"}], "hueco": false}
+L4-0221 [informal/queda/este_mes] oye, decime cuánto me queda de lo poquito que hay
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 240500, "currency": "NIO"}, {"minor": 1200, "currency": "USD"}], "hueco": false}
+L4-0636 [dictado/gasto/hoy] how mach did i spentt today
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 8000, "currency": "NIO"}], "hueco": false}
+===== L5 =====
+L5-0578 [fragmentada/ingreso/esta_semana] mira, came in this week
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 0, "currency": "NIO"}], "hueco": false}
+L5-0643 [dictado/ingreso/ayer] how mach came in yesterday
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 0, "currency": "NIO"}], "hueco": false}
+L5-0888 [informal/fuente/este_mes] oye, decime cuánto entró de Costura por encargo este mes
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 180000, "currency": "NIO"}], "hueco": false}
+L5-0480 [canonica/ingreso/sin_nombrar] oye, cuánto entró?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 180000, "currency": "NIO"}, {"minor": 22000, "currency": "USD"}], "hueco": false}
+L5-0838 [dedo/cuenta/sin_nombrar] how mch is in Cuenta de la casa
+   CLAVE {"tipo": "dinero", "hueco": false, "piezas": [{"minor": 540000, "currency": "NIO"}]}
+L5-0544 [canonica/ingreso/mes_pasado] how much came in last month?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 180000, "currency": "NIO"}, {"minor": 22000, "currency": "USD"}], "hueco": false}
+L5-0356 [canonica/gasto/hoy] mira, lo que salió hoy?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 0, "currency": "NIO"}], "hueco": false}
+L5-0686 [dictado/gasto/sin_nombrar] mira, how mach did i spentt
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 534500, "currency": "NIO"}, {"minor": 8000, "currency": "USD"}], "hueco": false}
+L5-0103 [canonica/fuente/este_mes] ¿Cuánto me mandó Hermano Quino este mes?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 22000, "currency": "USD"}], "hueco": false}
+L5-0182 [informal/cuenta/sin_nombrar] mira, decime saldo de Cuenta de la casa
+   CLAVE {"tipo": "dinero", "hueco": false, "piezas": [{"minor": 540000, "currency": "NIO"}]}
+L5-0385 [informal/gasto/ayer] decime cuánto gasté ayer
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 2500, "currency": "NIO"}], "hueco": false}
+L5-0143 [canonica/remesa/este_mes] mira, how much did I send Abuela Sira this month?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 8000, "currency": "USD"}], "hueco": false}
+L5-0303 [canonica/gasto/esta_semana] oye, cuánto gasté esta semana?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 2500, "currency": "NIO"}], "hueco": false}
+L5-0892 [fragmentada/fuente/este_mes] lo entrado de Costura por encargo este mes
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 180000, "currency": "NIO"}], "hueco": false}
+L5-0203 [fragmentada/cuenta/sin_nombrar] mira, balance Giros en dolares
+   CLAVE {"tipo": "dinero", "hueco": false, "piezas": [{"minor": 28500, "currency": "USD"}]}
+L5-0089 [fragmentada/hueco/este_mes] oye, spend on colegio privado
+   CLAVE {"tipo": "hueco", "piezas": [], "hueco": true, "razon": "esa categoría no está en este libro"}
+L5-0086 [informal/hueco/este_mes] oye, tell me how much did I spend on colegio privado
+   CLAVE {"tipo": "hueco", "piezas": [], "hueco": true, "razon": "esa categoría no está en este libro"}
+L5-0999 [informal/promedio/este_ano] tell me what is my average monthly spend del giro
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 482375, "currency": "NIO"}, {"minor": 8000, "currency": "USD"}], "hueco": false}
+L5-0756 [dedo/tengo/sin_nombrar] oye, how mch do I have
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 540000, "currency": "NIO"}, {"minor": 28500, "currency": "USD"}], "hueco": false}
+L5-0751 [informal/tengo/sin_nombrar] tell me how much do I have
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 540000, "currency": "NIO"}, {"minor": 28500, "currency": "USD"}], "hueco": false}
+L5-0750 [informal/tengo/sin_nombrar] oye, tell me how much do I have
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 540000, "currency": "NIO"}, {"minor": 28500, "currency": "USD"}], "hueco": false}
+L5-0035 [informal/hueco/sin_nombrar] oye, tell me how much is in Cuenta del muelle
+   CLAVE {"tipo": "hueco", "piezas": [], "hueco": true, "razon": "esa cuenta no está en este libro"}
+L5-0401 [canonica/ingreso/ayer] mira, cuánto entró ayer?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 0, "currency": "NIO"}], "hueco": false}
+L5-0375 [canonica/ingreso/hoy] oye, lo que cobré hoy?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 0, "currency": "NIO"}], "hueco": false}
+L5-0885 [canonica/fuente/este_mes] oye, cuánto entró de Costura por encargo este mes?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 180000, "currency": "NIO"}], "hueco": false}
+L5-0693 [canonica/ingreso/sin_nombrar] oye, how much came in?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 180000, "currency": "NIO"}, {"minor": 22000, "currency": "USD"}], "hueco": false}
+L5-0768 [informal/promedio/este_ano] oye, tell me what is my average monthly spend
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 482375, "currency": "NIO"}, {"minor": 8000, "currency": "USD"}], "hueco": false}
+L5-0455 [informal/ingreso/este_ano] mira, decime lo que cobré este año
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 720000, "currency": "NIO"}, {"minor": 88000, "currency": "USD"}], "hueco": false}
+L5-0007 [fragmentada/hueco/sin_nombrar] mira, la deuda del préstamo
+   CLAVE {"tipo": "hueco", "piezas": [], "hueco": true, "razon": "ese préstamo no está en este libro"}
+L5-0557 [canonica/gasto/esta_semana] mira, how much did I spend this week?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 2500, "currency": "NIO"}], "hueco": false}
+L5-0977 [dedo/gasto/sin_nombrar] lo que salió porfa
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 534500, "currency": "NIO"}, {"minor": 8000, "currency": "USD"}], "hueco": false}
+L5-0414 [canonica/ingreso/ayer] oye, lo que cobré ayer?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 0, "currency": "NIO"}], "hueco": false}
+L5-0893 [dedo/fuente/este_mes] mira, cuato entró de Costura por encargo este mes
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 180000, "currency": "NIO"}], "hueco": false}
+L5-0003 [canonica/hueco/sin_nombrar] ¿Cuánto debo del préstamo?
+   CLAVE {"tipo": "hueco", "piezas": [], "hueco": true, "razon": "ese préstamo no está en este libro"}
+L5-0131 [informal/remesa/este_mes] mira, decime cuánto le envié a Abuela Sira este mes
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 8000, "currency": "USD"}], "hueco": false}
+L5-0253 [fragmentada/ingreso/este_mes] lo entrado este mes
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 180000, "currency": "NIO"}, {"minor": 22000, "currency": "USD"}], "hueco": false}
+L5-0216 [informal/promedio/este_ano] oye, decime promedio de gasto de la casa
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 482375, "currency": "NIO"}, {"minor": 8000, "currency": "USD"}], "hueco": false}
+L5-0532 [informal/gasto/mes_pasado] tell me how much did I spend last month
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 465000, "currency": "NIO"}, {"minor": 8000, "currency": "USD"}], "hueco": false}
+L5-0712 [informal/queda/este_mes] decime cuánto me queda
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": -354500, "currency": "NIO"}, {"minor": 14000, "currency": "USD"}], "hueco": false}
+L5-0779 [canonica/porcentaje/este_mes] mira, what percent of income did I spend this month?
+   CLAVE {"tipo": "porcentaje", "piezas": [{"pct": 296.9, "currency": "NIO"}, {"pct": 36.4, "currency": "USD"}], "hueco": false}
+L5-0842 [informal/cuenta/sin_nombrar] mira, decime saldo de Giros en dolares
+   CLAVE {"tipo": "dinero", "hueco": false, "piezas": [{"minor": 28500, "currency": "USD"}]}
+L5-0899 [informal/fuente/este_mes] mira, tell me how much came in from Costura por encargo this month
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 180000, "currency": "NIO"}], "hueco": false}
+L5-0121 [informal/fuente/este_mes] tell me how much did Quino send this month
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 22000, "currency": "USD"}], "hueco": false}
+L5-0964 [informal/gasto/hoy] decime cuánto gasté hoy ahora
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 0, "currency": "NIO"}], "hueco": false}
+L5-0617 [canonica/gasto/ayer] mira, how much did I spend yesterday?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 2500, "currency": "NIO"}], "hueco": false}
+L5-0546 [informal/ingreso/mes_pasado] oye, tell me how much came in last month
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 180000, "currency": "NIO"}, {"minor": 22000, "currency": "USD"}], "hueco": false}
+L5-0829 [informal/cuenta/sin_nombrar] tell me how much is in Cuenta de la casa
+   CLAVE {"tipo": "dinero", "hueco": false, "piezas": [{"minor": 540000, "currency": "NIO"}]}
+L5-0502 [informal/gasto/este_mes] tell me how much did I spend this month
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 534500, "currency": "NIO"}, {"minor": 8000, "currency": "USD"}], "hueco": false}
+L5-0854 [canonica/remesa/este_mes] mira, cuánto le envié a Primo Dario este mes?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 45000, "currency": "NIO"}], "hueco": false}
+L5-0795 [fragmentada/hueco/sin_nombrar] oye, lo que tengo apartado
+   CLAVE {"tipo": "hueco", "piezas": [], "hueco": true, "razon": "este libro no tiene apartados"}
+===== L6 =====
+L6-0936 [informal/gasto/ayer] tell me how much did I spend yesterday de la bodega
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 0, "currency": "NIO"}], "hueco": false}
+L6-0449 [dictado/gasto/este_ano] cuanto gastee este año
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 36000, "currency": "NIO"}, {"minor": 214900, "currency": "USD"}], "hueco": false}
+L6-0912 [fragmentada/gasto/hoy] el gasto hoy de la bodega
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 0, "currency": "NIO"}], "hueco": false}
+L6-1000 [canonica/ingreso/este_ano] ¿lo que cobré este año right now
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 312000, "currency": "USD"}], "hueco": false}
+L6-0924 [dedo/gasto/sin_nombrar] Cuato gsate de la bodega
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 36000, "currency": "NIO"}, {"minor": 54400, "currency": "USD"}], "hueco": false}
+L6-0236 [informal/hueco/sin_nombrar] tell me how much have I set aside
+   CLAVE {"tipo": "hueco", "piezas": [], "hueco": true, "razon": "este libro no tiene apartados"}
+L6-0981 [informal/gasto/mes_pasado] decime cuánto gasté el mes pasado from the warehouse
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 53500, "currency": "USD"}], "hueco": false}
+L6-0948 [dictado/porcentaje/este_mes] qué porcentaje de lo que entró se fue este mes de la bodega
+   CLAVE {"tipo": "porcentaje", "piezas": [{"pct": 69.7, "currency": "USD"}], "hueco": false}
+L6-0745 [dedo/tengo/sin_nombrar] quick one, how mch do I have
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 91000, "currency": "USD"}], "hueco": false}
+L6-0612 [fragmentada/ingreso/hoy] hey, came in today
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 0, "currency": "NIO"}], "hueco": false}
+L6-0324 [informal/gasto/esta_semana] hey, decime cuánto gasté esta semana
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 36000, "currency": "NIO"}], "hueco": false}
+L6-0495 [informal/gasto/sin_nombrar] hey, decime lo que salió
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 36000, "currency": "NIO"}, {"minor": 54400, "currency": "USD"}], "hueco": false}
+L6-0273 [dedo/ingreso/este_mes] hey, cuato entró este mes
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 78000, "currency": "USD"}], "hueco": false}
+L6-0328 [fragmentada/gasto/esta_semana] quick one, el gasto esta semana
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 36000, "currency": "NIO"}], "hueco": false}
+L6-0807 [canonica/cuenta/sin_nombrar] hey, how much is in Cuenta de pagos?
+   CLAVE {"tipo": "dinero", "hueco": false, "piezas": [{"minor": 91000, "currency": "USD"}]}
+L6-0545 [dedo/gasto/mes_pasado] how mch did I spend last month
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 53500, "currency": "USD"}], "hueco": false}
+L6-0514 [informal/ingreso/sin_nombrar] quick one, decime lo que cobré
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 78000, "currency": "USD"}], "hueco": false}
+L6-0687 [fragmentada/gasto/sin_nombrar] hey, spend
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 36000, "currency": "NIO"}, {"minor": 54400, "currency": "USD"}], "hueco": false}
+L6-0527 [dictado/ingreso/este_mes] how mach came in this month
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 78000, "currency": "USD"}], "hueco": false}
+L6-0098 [canonica/gasto/mes_pasado] what went out last month?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 53500, "currency": "USD"}], "hueco": false}
+L6-0121 [informal/ingreso/este_mes] quick one, tell me how much did I get paid this month
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 78000, "currency": "USD"}], "hueco": false}
+L6-0011 [dedo/hueco/sin_nombrar] quick one, cuato hay en Cuenta Polar
+   CLAVE {"tipo": "hueco", "piezas": [], "hueco": true, "razon": "esa cuenta no está en este libro"}
+L6-0453 [canonica/gasto/este_ano] hey, lo que salió este año?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 36000, "currency": "NIO"}, {"minor": 214900, "currency": "USD"}], "hueco": false}
+L6-0650 [dedo/ingreso/ayer] how mch came in yesterday
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 0, "currency": "NIO"}], "hueco": false}
+L6-0701 [informal/ingreso/sin_nombrar] tell me how much came in
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 78000, "currency": "USD"}], "hueco": false}
+L6-0691 [dictado/gasto/sin_nombrar] quick one, how mach did i spentt
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 36000, "currency": "NIO"}, {"minor": 54400, "currency": "USD"}], "hueco": false}
+L6-0482 [informal/gasto/sin_nombrar] decime cuánto gasté
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 36000, "currency": "NIO"}, {"minor": 54400, "currency": "USD"}], "hueco": false}
+L6-0018 [informal/hueco/sin_nombrar] decime saldo de Cuenta Polar
+   CLAVE {"tipo": "hueco", "piezas": [], "hueco": true, "razon": "esa cuenta no está en este libro"}
+L6-0864 [dictado/fuente/este_mes] hey, cuanto entró de sueldo de bodegaa este mes
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 78000, "currency": "USD"}], "hueco": false}
+L6-0284 [canonica/gasto/mes_pasado] ¿Cuánto gasté el mes pasado?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 53500, "currency": "USD"}], "hueco": false}
+L6-0732 [dedo/tengo/sin_nombrar] hey, cuato tengo
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 91000, "currency": "USD"}], "hueco": false}
+L6-0821 [dedo/cuenta/sin_nombrar] how mch is in Cuenta de pagos
+   CLAVE {"tipo": "dinero", "hueco": false, "piezas": [{"minor": 91000, "currency": "USD"}]}
+L6-0394 [canonica/ingreso/hoy] quick one, lo que cobré hoy?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 0, "currency": "NIO"}], "hueco": false}
+L6-0916 [informal/gasto/ayer] decime cuánto gasté ayer right now
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 0, "currency": "NIO"}], "hueco": false}
+L6-0226 [canonica/porcentaje/este_mes] quick one, what percent of income went out this month?
+   CLAVE {"tipo": "porcentaje", "piezas": [{"pct": 69.7, "currency": "USD"}], "hueco": false}
+L6-0562 [canonica/gasto/esta_semana] quick one, how much did I spend this week?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 36000, "currency": "NIO"}], "hueco": false}
+L6-0651 [canonica/gasto/este_ano] hey, how much did I spend this year?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 36000, "currency": "NIO"}, {"minor": 214900, "currency": "USD"}], "hueco": false}
+L6-0694 [dedo/gasto/sin_nombrar] quick one, how mch did I spend
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 36000, "currency": "NIO"}, {"minor": 54400, "currency": "USD"}], "hueco": false}
+L6-0117 [canonica/ingreso/este_mes] hey, how much did I get paid this month?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 78000, "currency": "USD"}], "hueco": false}
+L6-0064 [dictado/hueco/este_mes] hey, cuanto gastee en veterinario este mes
+   CLAVE {"tipo": "hueco", "piezas": [], "hueco": true, "razon": "esa categoría no está en este libro"}
+L6-0876 [fragmentada/fuente/este_mes] hey, came in from Sueldo de bodega this month
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 78000, "currency": "USD"}], "hueco": false}
+L6-0343 [canonica/ingreso/esta_semana] quick one, cuánto entró esta semana?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 0, "currency": "NIO"}], "hueco": false}
+L6-0786 [dedo/hueco/sin_nombrar] hey, cuato tengo apartado
+   CLAVE {"tipo": "hueco", "piezas": [], "hueco": true, "razon": "este libro no tiene apartados"}
+L6-0885 [canonica/gasto/este_mes] how much did I spend this month from the warehouse
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 36000, "currency": "NIO"}, {"minor": 54400, "currency": "USD"}], "hueco": false}
+L6-0405 [fragmentada/gasto/ayer] hey, el gasto ayer
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 0, "currency": "NIO"}], "hueco": false}
+L6-0439 [canonica/gasto/este_ano] quick one, cuánto gasté este año?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 36000, "currency": "NIO"}, {"minor": 214900, "currency": "USD"}], "hueco": false}
+L6-0099 [informal/gasto/mes_pasado] hey, tell me what went out last month
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 53500, "currency": "USD"}], "hueco": false}
+L6-0749 [canonica/promedio/este_ano] ¿Cuál es mi promedio de gasto al mes?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 9000, "currency": "NIO"}, {"minor": 53725, "currency": "USD"}], "hueco": false}
+L6-0106 [informal/gasto/este_mes] quick one, decime cuánto gasté este mes en la bodega
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 36000, "currency": "NIO"}, {"minor": 54400, "currency": "USD"}], "hueco": false}
+L6-0794 [informal/cuenta/sin_nombrar] decime cuánto hay en Cuenta de pagos
+   CLAVE {"tipo": "dinero", "hueco": false, "piezas": [{"minor": 91000, "currency": "USD"}]}
+===== L7 =====
+L7-0742 [dedo/tengo/sin_nombrar] a ver, how mch do I have
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 163000, "currency": "NIO"}, {"minor": 1500, "currency": "USD"}], "hueco": false}
+L7-0138 [canonica/gasto/este_mes] oye, cuánto se fue en tela este mes?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 320000, "currency": "NIO"}], "hueco": false}
+L7-0656 [fragmentada/ingreso/este_ano] came in this year
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 1453000, "currency": "NIO"}, {"minor": 1500, "currency": "USD"}], "hueco": false}
+L7-0204 [canonica/porcentaje/este_mes] oye, porcentaje de lo que entró que se fue?
+   CLAVE {"tipo": "porcentaje", "piezas": [{"pct": 88.2, "currency": "NIO"}, {"pct": 0.0, "currency": "USD"}], "hueco": false}
+L7-0987 [canonica/fuente/este_mes] how much came in from Venta de costura this month porfa
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 363000, "currency": "NIO"}], "hueco": false}
+L7-0111 [canonica/venta/este_mes] oye, cuánto cobré de costura este mes?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 363000, "currency": "NIO"}, {"minor": 1500, "currency": "USD"}], "hueco": false}
+L7-0775 [canonica/apartado/sin_nombrar] a ver, cuánto tengo apartado?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 120000, "currency": "NIO"}], "hueco": false}
+L7-0703 [dedo/queda/este_mes] a ver, cuato me queda
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 43000, "currency": "NIO"}, {"minor": 1500, "currency": "USD"}], "hueco": false}
+L7-0379 [dedo/gasto/ayer] a ver, cuato gsate ayer
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 0, "currency": "NIO"}], "hueco": false}
+L7-0763 [informal/porcentaje/este_mes] a ver, decime qué porcentaje de lo que entró se fue este mes
+   CLAVE {"tipo": "porcentaje", "piezas": [{"pct": 88.2, "currency": "NIO"}, {"pct": 0.0, "currency": "USD"}], "hueco": false}
+L7-0430 [informal/ingreso/este_ano] a ver, decime cuánto entró este año
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 1453000, "currency": "NIO"}, {"minor": 1500, "currency": "USD"}], "hueco": false}
+L7-0679 [canonica/ingreso/sin_nombrar] a ver, how much came in?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 363000, "currency": "NIO"}, {"minor": 1500, "currency": "USD"}], "hueco": false}
+L7-0668 [informal/gasto/sin_nombrar] tell me how much did I spend
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 320000, "currency": "NIO"}], "hueco": false}
+L7-0640 [fragmentada/gasto/este_ano] a ver, spend this year
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 1023000, "currency": "NIO"}], "hueco": false}
+L7-0753 [informal/promedio/este_ano] oye, tell me what is my average monthly spend
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 341000, "currency": "NIO"}], "hueco": false}
+L7-0411 [fragmentada/gasto/este_ano] oye, el gasto este año
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 1023000, "currency": "NIO"}], "hueco": false}
+L7-0512 [dedo/ingreso/este_mes] how mch came in this month
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 363000, "currency": "NIO"}, {"minor": 1500, "currency": "USD"}], "hueco": false}
+L7-0807 [dedo/fuente/este_mes] oye, cuato entró de Arreglo en dolares este mes
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 1500, "currency": "USD"}], "hueco": false}
+L7-0747 [informal/promedio/este_ano] oye, decime cuál es mi promedio de gasto al mes
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 341000, "currency": "NIO"}], "hueco": false}
+L7-0991 [dedo/gasto/este_mes] cuato se fue en tela este mes del encargo
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 320000, "currency": "NIO"}], "hueco": false}
+L7-0133 [dictado/venta/este_mes] a ver, how mach sewing did i sell this month
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 363000, "currency": "NIO"}, {"minor": 1500, "currency": "USD"}], "hueco": false}
+L7-0699 [fragmentada/queda/este_mes] oye, lo que queda
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 43000, "currency": "NIO"}, {"minor": 1500, "currency": "USD"}], "hueco": false}
+L7-0305 [canonica/gasto/esta_semana] ¿lo que salió esta semana?
+   CLAVE {"tipo": "sin_adjudicar", "hueco": false, "piezas": [], "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas", "lecturas": {"lunes": {"tipo": "dinero", "piezas": [{"minor": 40000, "currency": "NIO"}], "hueco": false}, "domingo": {"tipo": "dinero", "piezas": [{"minor": 0, "currency": "NIO"}], "hueco": false}}}
+L7-0218 [fragmentada/gasto/este_mes] el gasto este mes
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 320000, "currency": "NIO"}], "hueco": false}
+L7-0577 [informal/gasto/hoy] a ver, tell me how much did I spend today
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 0, "currency": "NIO"}], "hueco": false}
+L7-0986 [dedo/fuente/este_mes] Cuato entró de Venta de costura este mes ahora
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 363000, "currency": "NIO"}], "hueco": false}
+L7-0059 [canonica/hueco/sin_nombrar] a ver, saldo de Cuenta de la feria?
+   CLAVE {"tipo": "hueco", "piezas": [], "hueco": true, "razon": "esa cuenta no está en este libro"}
+L7-0418 [dedo/gasto/este_ano] a ver, cuato gsate este año
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 1023000, "currency": "NIO"}], "hueco": false}
+L7-0761 [canonica/porcentaje/este_mes] ¿Qué porcentaje de lo que entró se fue este mes?
+   CLAVE {"tipo": "porcentaje", "piezas": [{"pct": 88.2, "currency": "NIO"}, {"pct": 0.0, "currency": "USD"}], "hueco": false}
+L7-0238 [fragmentada/ingreso/este_mes] a ver, lo entrado este mes
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 363000, "currency": "NIO"}, {"minor": 1500, "currency": "USD"}], "hueco": false}
+L7-0405 [canonica/gasto/este_ano] oye, cuánto gasté este año?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 1023000, "currency": "NIO"}], "hueco": false}
+L7-0113 [canonica/venta/este_mes] ¿Cuánto cobré de costura este mes?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 363000, "currency": "NIO"}, {"minor": 1500, "currency": "USD"}], "hueco": false}
+L7-0165 [fragmentada/apartado/sin_nombrar] oye, lo que tengo apartado para Tela Nueva
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 120000, "currency": "NIO"}], "hueco": false}
+L7-0657 [dictado/ingreso/este_ano] oye, how mach came in this year
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 1453000, "currency": "NIO"}, {"minor": 1500, "currency": "USD"}], "hueco": false}
+L7-0930 [dictado/promedio/este_ano] promedio de lo que gasto al mes de la costura
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 341000, "currency": "NIO"}], "hueco": false}
+L7-0620 [canonica/ingreso/ayer] how much came in yesterday?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 120000, "currency": "NIO"}], "hueco": false}
+L7-0702 [dedo/queda/este_mes] oye, cuato me queda
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 43000, "currency": "NIO"}, {"minor": 1500, "currency": "USD"}], "hueco": false}
+L7-0166 [fragmentada/apartado/sin_nombrar] a ver, lo que tengo apartado para Tela Nueva
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 120000, "currency": "NIO"}], "hueco": false}
+L7-0633 [canonica/gasto/este_ano] oye, how much did I spend this year?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 1023000, "currency": "NIO"}], "hueco": false}
+L7-0075 [dictado/hueco/sin_nombrar] how mach is in cuenta de la feria
+   CLAVE {"tipo": "hueco", "piezas": [], "hueco": true, "razon": "esa cuenta no está en este libro"}
+L7-0610 [fragmentada/gasto/ayer] a ver, spend yesterday
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 0, "currency": "NIO"}], "hueco": false}
+L7-0417 [dedo/gasto/este_ano] oye, cuato gsate este año
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 1023000, "currency": "NIO"}], "hueco": false}
+L7-0873 [informal/gasto/esta_semana] decime lo que salió esta semana porfa
+   CLAVE {"tipo": "sin_adjudicar", "hueco": false, "piezas": [], "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas", "lecturas": {"lunes": {"tipo": "dinero", "piezas": [{"minor": 40000, "currency": "NIO"}], "hueco": false}, "domingo": {"tipo": "dinero", "piezas": [{"minor": 0, "currency": "NIO"}], "hueco": false}}}
+L7-0406 [canonica/gasto/este_ano] a ver, cuánto gasté este año?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 1023000, "currency": "NIO"}], "hueco": false}
+L7-0136 [dedo/venta/este_mes] a ver, how mch sewing did I sell this month
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 363000, "currency": "NIO"}, {"minor": 1500, "currency": "USD"}], "hueco": false}
+L7-0967 [canonica/ingreso/hoy] how much came in today del encargo
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 0, "currency": "NIO"}], "hueco": false}
+L7-0301 [dedo/gasto/esta_semana] a ver, cuato gsate esta semana
+   CLAVE {"tipo": "sin_adjudicar", "hueco": false, "piezas": [], "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas", "lecturas": {"lunes": {"tipo": "dinero", "piezas": [{"minor": 40000, "currency": "NIO"}], "hueco": false}, "domingo": {"tipo": "dinero", "piezas": [{"minor": 0, "currency": "NIO"}], "hueco": false}}}
+L7-0151 [informal/gasto/mes_pasado] a ver, decime gasto de la costura el mes pasado
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 381000, "currency": "NIO"}], "hueco": false}
+L7-0823 [dedo/fuente/este_mes] a ver, how mch came in from Arreglo en dolares this month
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 1500, "currency": "USD"}], "hueco": false}
+L7-0815 [informal/fuente/este_mes] tell me how much came in from Arreglo en dolares this month
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 1500, "currency": "USD"}], "hueco": false}
+===== L8 =====
+L8-0933 [informal/remesa/mes_pasado] decime cuánto le envié a Prima Olma el mes pasado
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 3000, "currency": "USD"}], "hueco": false}
+L8-0935 [dedo/remesa/mes_pasado] mira, cuato le envié a Prima Olma el mes pasado
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 3000, "currency": "USD"}], "hueco": false}
+L8-0497 [informal/gasto/sin_nombrar] mira, decime cuánto gasté
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 222000, "currency": "NIO"}, {"minor": 5200, "currency": "USD"}], "hueco": false}
+L8-0721 [dictado/gasto/sin_nombrar] oye, how mach did i spentt
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 222000, "currency": "NIO"}, {"minor": 5200, "currency": "USD"}], "hueco": false}
+L8-0617 [dictado/ingreso/esta_semana] mira, how mach came in this week
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 0, "currency": "NIO"}], "hueco": false}
+L8-0844 [dedo/apartado/sin_nombrar] oye, how mch have I set aside
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 5000, "currency": "USD"}], "hueco": false}
+L8-0495 [canonica/gasto/sin_nombrar] ¿Cuánto gasté?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 222000, "currency": "NIO"}, {"minor": 5200, "currency": "USD"}], "hueco": false}
+L8-0103 [informal/fuente/este_mes] oye, decime cuánto vendí en dólares este mes
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 9460, "currency": "USD"}], "hueco": false}
+L8-0912 [informal/cuota/este_mes] decime de cuánto es la cuota de Prestamo del Puesto
+   CLAVE {"tipo": "dinero", "hueco": false, "piezas": [{"minor": 15000, "currency": "USD"}]}
+L8-0643 [fragmentada/ingreso/hoy] oye, came in today
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 0, "currency": "NIO"}], "hueco": false}
+L8-0564 [canonica/gasto/mes_pasado] how much did I spend last month?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 222000, "currency": "NIO"}, {"minor": 5200, "currency": "USD"}], "hueco": false}
+L8-0505 [dedo/gasto/sin_nombrar] oye, cuato gsate
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 222000, "currency": "NIO"}, {"minor": 5200, "currency": "USD"}], "hueco": false}
+L8-1000 [dedo/cuenta/sin_nombrar] cuato hay en Caja Dolares porfa
+   CLAVE {"tipo": "dinero", "hueco": false, "piezas": [{"minor": 41800, "currency": "USD"}]}
+L8-0572 [dictado/gasto/mes_pasado] mira, how mach did i spentt last month
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 222000, "currency": "NIO"}, {"minor": 5200, "currency": "USD"}], "hueco": false}
+L8-0641 [informal/ingreso/hoy] mira, tell me how much came in today
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 0, "currency": "NIO"}], "hueco": false}
+L8-0693 [dictado/gasto/este_ano] how mach did i spentt this year
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 2664000, "currency": "NIO"}, {"minor": 62400, "currency": "USD"}], "hueco": false}
+L8-0435 [informal/gasto/ayer] decime lo que salió ayer
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 0, "currency": "NIO"}], "hueco": false}
+L8-0335 [informal/ingreso/mes_pasado] mira, decime lo que cobré el mes pasado
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 108200, "currency": "NIO"}, {"minor": 9380, "currency": "USD"}], "hueco": false}
+L8-0695 [dedo/gasto/este_ano] mira, how mch did I spend this year
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 2664000, "currency": "NIO"}, {"minor": 62400, "currency": "USD"}], "hueco": false}
+L8-0251 [informal/tengo/sin_nombrar] mira, decime cuánto tengo en las dos cajas
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 732000, "currency": "NIO"}, {"minor": 46800, "currency": "USD"}], "hueco": false}
+L8-0236 [canonica/promedio/este_ano] mira, promedio de gasto del puesto?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 222000, "currency": "NIO"}, {"minor": 5200, "currency": "USD"}], "hueco": false}
+L8-0518 [informal/ingreso/sin_nombrar] mira, decime cuánto entró
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 109400, "currency": "NIO"}, {"minor": 9460, "currency": "USD"}], "hueco": false}
+L8-0416 [canonica/gasto/ayer] mira, cuánto gasté ayer?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 0, "currency": "NIO"}], "hueco": false}
+L8-0879 [informal/cuenta/sin_nombrar] decime saldo de Caja Dolares
+   CLAVE {"tipo": "dinero", "hueco": false, "piezas": [{"minor": 41800, "currency": "USD"}]}
+L8-0297 [informal/ingreso/este_mes] decime lo que cobré este mes
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 109400, "currency": "NIO"}, {"minor": 9460, "currency": "USD"}], "hueco": false}
+L8-0065 [dictado/hueco/este_mes] mira, cuanto gastee en colegiatura este mes
+   CLAVE {"tipo": "hueco", "piezas": [], "hueco": true, "razon": "esa categoría no está en este libro"}
+L8-0212 [informal/cuota/este_mes] mira, decime la cuota del Prestamo del Puesto
+   CLAVE {"tipo": "dinero", "hueco": false, "piezas": [{"minor": 15000, "currency": "USD"}]}
+L8-0377 [canonica/gasto/hoy] mira, cuánto gasté hoy?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 0, "currency": "NIO"}], "hueco": false}
+L8-0906 [dedo/deuda/sin_nombrar] how mch do I owe Prestamo del Puesto
+   CLAVE {"tipo": "dinero", "hueco": false, "piezas": [{"minor": 150000, "currency": "USD"}]}
+L8-0399 [canonica/ingreso/hoy] ¿Cuánto entró hoy?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 0, "currency": "NIO"}], "hueco": false}
+L8-0647 [dictado/ingreso/hoy] mira, how mach came in today
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 0, "currency": "NIO"}], "hueco": false}
+L8-0245 [informal/porcentaje/este_mes] mira, decime porcentaje que se fue este mes
+   CLAVE {"tipo": "porcentaje", "piezas": [{"pct": 202.9, "currency": "NIO"}, {"pct": 55.0, "currency": "USD"}], "hueco": false}
+L8-0556 [dictado/ingreso/este_mes] oye, how mach came in this month
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 109400, "currency": "NIO"}, {"minor": 9460, "currency": "USD"}], "hueco": false}
+L8-0340 [informal/gasto/esta_semana] oye, decime cuánto gasté esta semana
+   CLAVE {"tipo": "sin_adjudicar", "hueco": false, "piezas": [], "razon": "fallo 15 (semana desde el domingo) choca con la regla de tiempo de la casa (lunes a domingo); las dos lecturas quedan guardadas", "lecturas": {"lunes": {"tipo": "dinero", "piezas": [{"minor": 5200, "currency": "USD"}], "hueco": false}, "domingo": {"tipo": "dinero", "piezas": [{"minor": 0, "currency": "NIO"}], "hueco": false}}}
+L8-0936 [dedo/remesa/mes_pasado] Cuato le envié a Prima Olma el mes pasado
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 3000, "currency": "USD"}], "hueco": false}
+L8-0081 [dictado/hueco/este_mes] how mach did i spentt on colegiatura
+   CLAVE {"tipo": "hueco", "piezas": [], "hueco": true, "razon": "esa categoría no está en este libro"}
+L8-0985 [dictado/fuente/este_mes] oye, how mach came in from venta en dolares this month
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 9460, "currency": "USD"}], "hueco": false}
+L8-0805 [dictado/promedio/este_ano] oye, what is my average monthly spentt
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 222000, "currency": "NIO"}, {"minor": 5200, "currency": "USD"}], "hueco": false}
+L8-0515 [canonica/ingreso/sin_nombrar] mira, cuánto entró?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 109400, "currency": "NIO"}, {"minor": 9460, "currency": "USD"}], "hueco": false}
+L8-0439 [informal/ingreso/ayer] oye, decime cuánto entró ayer
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 0, "currency": "NIO"}], "hueco": false}
+L8-0981 [informal/fuente/este_mes] tell me how much came in from Venta en dolares this month
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 9460, "currency": "USD"}], "hueco": false}
+L8-0520 [fragmentada/ingreso/sin_nombrar] oye, lo entrado
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 109400, "currency": "NIO"}, {"minor": 9460, "currency": "USD"}], "hueco": false}
+L8-0723 [dictado/gasto/sin_nombrar] how mach did i spentt
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 222000, "currency": "NIO"}, {"minor": 5200, "currency": "USD"}], "hueco": false}
+L8-0085 [canonica/hueco/sin_nombrar] oye, cuánto debo de Hipoteca lunar?
+   CLAVE {"tipo": "hueco", "piezas": [], "hueco": true, "razon": "ese préstamo no está en este libro"}
+L8-0990 [dedo/fuente/este_mes] how mch came in from Venta en dolares this month
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 9460, "currency": "USD"}], "hueco": false}
+L8-0387 [dictado/gasto/hoy] cuanto gastee hoy
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 0, "currency": "NIO"}], "hueco": false}
+L8-0646 [dictado/ingreso/hoy] oye, how mach came in today
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 0, "currency": "NIO"}], "hueco": false}
+L8-0514 [canonica/ingreso/sin_nombrar] oye, cuánto entró?
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 109400, "currency": "NIO"}, {"minor": 9460, "currency": "USD"}], "hueco": false}
+L8-0757 [informal/queda/este_mes] oye, tell me how much do I have left
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": -112600, "currency": "NIO"}, {"minor": 4260, "currency": "USD"}], "hueco": false}
+L8-0265 [fragmentada/gasto/este_mes] oye, el gasto este mes
+   CLAVE {"tipo": "dinero", "piezas": [{"minor": 222000, "currency": "NIO"}, {"minor": 5200, "currency": "USD"}], "hueco": false}

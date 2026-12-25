@@ -1,0 +1,54 @@
+{
+ "id": "ENSAYO",
+ "nombre": "Mundo de juguete",
+ "oficio": "ensayo",
+ "hoy": "2026-03-15",
+ "lang": "es",
+ "display": "NIO",
+ "voz": "ensayo",
+ "cuentas": [],
+ "sin_cuentas": true,
+ "prestamos": [],
+ "tarjetas": [],
+ "prestados": [],
+ "remitPeople": [],
+ "people": [],
+ "lineas": [
+  {
+   "id": "e-1",
+   "fecha": "2026-03-02",
+   "kind": "income-fixed",
+   "concept": "Sueldo de ensayo",
+   "monto": 100000,
+   "moneda": "NIO",
+   "categoryId": ""
+  },
+  {
+   "id": "e-2",
+   "fecha": "2026-03-05",
+   "kind": "expense-variable",
+   "concept": "Pan de ensayo",
+   "monto": 2500,
+   "moneda": "NIO",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa"
+  },
+  {
+   "id": "e-3",
+   "fecha": "2026-03-10",
+   "kind": "income-variable",
+   "concept": "Venta de ensayo",
+   "monto": 800,
+   "moneda": "USD",
+   "categoryId": ""
+  }
+ ],
+ "huecos_nombres": {
+  "cuenta": "Cuenta de juguete",
+  "persona": "Nadie de juguete",
+  "categoria": "categoria de juguete",
+  "prestamo": "deuda de juguete"
+ },
+ "proporcion_huecos": 0.2,
+ "contado": false
+}

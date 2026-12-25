@@ -1,0 +1,347 @@
+{
+ "id": "L3",
+ "nombre": "Turnos de clinica",
+ "oficio": "enfermera",
+ "hoy": "2026-10-22",
+ "lang": "es",
+ "display": "NIO",
+ "voz": "enfermera, frases de turno y de casa",
+ "cuentas": [
+  {
+   "id": "cta-nom",
+   "nombre": "Nomina Rio",
+   "kind": "checking",
+   "moneda": "NIO",
+   "saldo": 1248000
+  },
+  {
+   "id": "cta-usd",
+   "nombre": "Dolares Guardados",
+   "kind": "savings",
+   "moneda": "USD",
+   "saldo": 64000
+  }
+ ],
+ "sin_cuentas": false,
+ "prestamos": [],
+ "tarjetas": [],
+ "prestados": [],
+ "remitPeople": [],
+ "people": [],
+ "lineas": [
+  {
+   "fecha": "2026-07-15",
+   "kind": "income-fixed",
+   "concept": "Sueldo de clinica",
+   "monto": 1850000,
+   "moneda": "NIO",
+   "categoryId": "",
+   "sourceId": "cta-nom",
+   "id": "l3-0001"
+  },
+  {
+   "fecha": "2026-07-28",
+   "kind": "income-variable",
+   "concept": "Turno extra de noche",
+   "monto": 420000,
+   "moneda": "NIO",
+   "categoryId": "",
+   "sourceId": "cta-nom",
+   "id": "l3-0002"
+  },
+  {
+   "fecha": "2026-07-02",
+   "kind": "expense-fixed",
+   "concept": "Renta del cuarto",
+   "monto": 650000,
+   "moneda": "NIO",
+   "categoryId": "f-casa",
+   "subId": "f-casa.renta",
+   "sourceId": "cta-nom",
+   "id": "l3-0003"
+  },
+  {
+   "fecha": "2026-07-06",
+   "kind": "expense-fixed",
+   "concept": "Internet",
+   "monto": 95000,
+   "moneda": "NIO",
+   "categoryId": "f-casa",
+   "subId": "f-casa.internet",
+   "sourceId": "cta-nom",
+   "id": "l3-0004"
+  },
+  {
+   "fecha": "2026-07-08",
+   "kind": "expense-variable",
+   "concept": "Pasaje de bus",
+   "monto": 24000,
+   "moneda": "NIO",
+   "categoryId": "f-transporte",
+   "subId": "f-transporte.publico",
+   "sourceId": "cta-nom",
+   "id": "l3-0005"
+  },
+  {
+   "fecha": "2026-07-18",
+   "kind": "expense-fixed",
+   "concept": "Apartado Fondo Techo",
+   "monto": 200000,
+   "moneda": "NIO",
+   "categoryId": "f-ahorro",
+   "subId": "f-ahorro.meta",
+   "sourceId": "cta-nom",
+   "seriesId": "ser-techo",
+   "fund": "aparte",
+   "id": "l3-0006"
+  },
+  {
+   "fecha": "2026-08-15",
+   "kind": "income-fixed",
+   "concept": "Sueldo de clinica",
+   "monto": 1850000,
+   "moneda": "NIO",
+   "categoryId": "",
+   "sourceId": "cta-nom",
+   "id": "l3-0007"
+  },
+  {
+   "fecha": "2026-08-28",
+   "kind": "income-variable",
+   "concept": "Turno extra de noche",
+   "monto": 420000,
+   "moneda": "NIO",
+   "categoryId": "",
+   "sourceId": "cta-nom",
+   "id": "l3-0008"
+  },
+  {
+   "fecha": "2026-08-02",
+   "kind": "expense-fixed",
+   "concept": "Renta del cuarto",
+   "monto": 650000,
+   "moneda": "NIO",
+   "categoryId": "f-casa",
+   "subId": "f-casa.renta",
+   "sourceId": "cta-nom",
+   "id": "l3-0009"
+  },
+  {
+   "fecha": "2026-08-06",
+   "kind": "expense-fixed",
+   "concept": "Internet",
+   "monto": 95000,
+   "moneda": "NIO",
+   "categoryId": "f-casa",
+   "subId": "f-casa.internet",
+   "sourceId": "cta-nom",
+   "id": "l3-0010"
+  },
+  {
+   "fecha": "2026-08-08",
+   "kind": "expense-variable",
+   "concept": "Pasaje de bus",
+   "monto": 24000,
+   "moneda": "NIO",
+   "categoryId": "f-transporte",
+   "subId": "f-transporte.publico",
+   "sourceId": "cta-nom",
+   "id": "l3-0011"
+  },
+  {
+   "fecha": "2026-08-18",
+   "kind": "expense-fixed",
+   "concept": "Apartado Fondo Techo",
+   "monto": 200000,
+   "moneda": "NIO",
+   "categoryId": "f-ahorro",
+   "subId": "f-ahorro.meta",
+   "sourceId": "cta-nom",
+   "seriesId": "ser-techo",
+   "fund": "aparte",
+   "id": "l3-0012"
+  },
+  {
+   "fecha": "2026-09-15",
+   "kind": "income-fixed",
+   "concept": "Sueldo de clinica",
+   "monto": 1850000,
+   "moneda": "NIO",
+   "categoryId": "",
+   "sourceId": "cta-nom",
+   "id": "l3-0013"
+  },
+  {
+   "fecha": "2026-09-28",
+   "kind": "income-variable",
+   "concept": "Turno extra de noche",
+   "monto": 420000,
+   "moneda": "NIO",
+   "categoryId": "",
+   "sourceId": "cta-nom",
+   "id": "l3-0014"
+  },
+  {
+   "fecha": "2026-09-02",
+   "kind": "expense-fixed",
+   "concept": "Renta del cuarto",
+   "monto": 650000,
+   "moneda": "NIO",
+   "categoryId": "f-casa",
+   "subId": "f-casa.renta",
+   "sourceId": "cta-nom",
+   "id": "l3-0015"
+  },
+  {
+   "fecha": "2026-09-06",
+   "kind": "expense-fixed",
+   "concept": "Internet",
+   "monto": 95000,
+   "moneda": "NIO",
+   "categoryId": "f-casa",
+   "subId": "f-casa.internet",
+   "sourceId": "cta-nom",
+   "id": "l3-0016"
+  },
+  {
+   "fecha": "2026-09-08",
+   "kind": "expense-variable",
+   "concept": "Pasaje de bus",
+   "monto": 24000,
+   "moneda": "NIO",
+   "categoryId": "f-transporte",
+   "subId": "f-transporte.publico",
+   "sourceId": "cta-nom",
+   "id": "l3-0017"
+  },
+  {
+   "fecha": "2026-09-18",
+   "kind": "expense-fixed",
+   "concept": "Apartado Fondo Techo",
+   "monto": 200000,
+   "moneda": "NIO",
+   "categoryId": "f-ahorro",
+   "subId": "f-ahorro.meta",
+   "sourceId": "cta-nom",
+   "seriesId": "ser-techo",
+   "fund": "aparte",
+   "id": "l3-0018"
+  },
+  {
+   "fecha": "2026-10-15",
+   "kind": "income-fixed",
+   "concept": "Sueldo de clinica",
+   "monto": 1850000,
+   "moneda": "NIO",
+   "categoryId": "",
+   "sourceId": "cta-nom",
+   "id": "l3-0019"
+  },
+  {
+   "fecha": "2026-10-20",
+   "kind": "income-variable",
+   "concept": "Turno extra de noche",
+   "monto": 420000,
+   "moneda": "NIO",
+   "categoryId": "",
+   "sourceId": "cta-nom",
+   "id": "l3-0020"
+  },
+  {
+   "fecha": "2026-10-02",
+   "kind": "expense-fixed",
+   "concept": "Renta del cuarto",
+   "monto": 650000,
+   "moneda": "NIO",
+   "categoryId": "f-casa",
+   "subId": "f-casa.renta",
+   "sourceId": "cta-nom",
+   "id": "l3-0021"
+  },
+  {
+   "fecha": "2026-10-06",
+   "kind": "expense-fixed",
+   "concept": "Internet",
+   "monto": 95000,
+   "moneda": "NIO",
+   "categoryId": "f-casa",
+   "subId": "f-casa.internet",
+   "sourceId": "cta-nom",
+   "id": "l3-0022"
+  },
+  {
+   "fecha": "2026-10-08",
+   "kind": "expense-variable",
+   "concept": "Pasaje de bus",
+   "monto": 24000,
+   "moneda": "NIO",
+   "categoryId": "f-transporte",
+   "subId": "f-transporte.publico",
+   "sourceId": "cta-nom",
+   "id": "l3-0023"
+  },
+  {
+   "fecha": "2026-10-18",
+   "kind": "expense-fixed",
+   "concept": "Apartado Fondo Techo",
+   "monto": 200000,
+   "moneda": "NIO",
+   "categoryId": "f-ahorro",
+   "subId": "f-ahorro.meta",
+   "sourceId": "cta-nom",
+   "seriesId": "ser-techo",
+   "fund": "aparte",
+   "id": "l3-0024"
+  },
+  {
+   "fecha": "2026-10-09",
+   "kind": "expense-variable",
+   "concept": "Uniforme",
+   "monto": 85000,
+   "moneda": "NIO",
+   "categoryId": "v-personales",
+   "subId": "v-personales.ropa",
+   "sourceId": "cta-nom",
+   "id": "l3-0025"
+  },
+  {
+   "fecha": "2026-10-12",
+   "kind": "income-variable",
+   "concept": "Pago en dolares de un paciente",
+   "monto": 4000,
+   "moneda": "USD",
+   "categoryId": "",
+   "sourceId": "cta-usd",
+   "id": "l3-0026"
+  },
+  {
+   "fecha": "2026-09-21",
+   "kind": "expense-variable",
+   "concept": "Cafe del hospital",
+   "monto": 3500,
+   "moneda": "NIO",
+   "categoryId": "v-hormiga",
+   "subId": "v-hormiga.cafe",
+   "sourceId": "cta-nom",
+   "id": "l3-0027"
+  },
+  {
+   "fecha": "2026-10-21",
+   "kind": "expense-variable",
+   "concept": "Cafe del hospital",
+   "monto": 3500,
+   "moneda": "NIO",
+   "categoryId": "v-hormiga",
+   "subId": "v-hormiga.cafe",
+   "sourceId": "cta-nom",
+   "id": "l3-0028"
+  }
+ ],
+ "huecos_nombres": {
+  "cuenta": "Banco del Farallon",
+  "persona": "Doctor Inexistente",
+  "categoria": "gasolina de avion",
+  "prestamo": "Credito del turno"
+ },
+ "proporcion_huecos": 0.09
+}

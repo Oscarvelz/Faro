@@ -1,0 +1,63 @@
+{
+ "id": "L4",
+ "nombre": "Libro recien nacido",
+ "oficio": "oficio que empieza",
+ "hoy": "2026-12-03",
+ "lang": "es",
+ "display": "NIO",
+ "voz": "persona que acaba de abrir el libro, duda y pregunta corto",
+ "cuentas": [],
+ "sin_cuentas": true,
+ "prestamos": [],
+ "tarjetas": [],
+ "prestados": [],
+ "remitPeople": [],
+ "people": [],
+ "lineas": [
+  {
+   "id": "l4-0001",
+   "fecha": "2026-12-01",
+   "kind": "income-variable",
+   "concept": "Primer cobro",
+   "monto": 250000,
+   "moneda": "NIO",
+   "categoryId": ""
+  },
+  {
+   "id": "l4-0002",
+   "fecha": "2026-12-02",
+   "kind": "expense-variable",
+   "concept": "Pasaje",
+   "monto": 1500,
+   "moneda": "NIO",
+   "categoryId": "f-transporte",
+   "subId": "f-transporte.publico"
+  },
+  {
+   "id": "l4-0003",
+   "fecha": "2026-12-03",
+   "kind": "expense-variable",
+   "concept": "Desayuno",
+   "monto": 8000,
+   "moneda": "NIO",
+   "categoryId": "v-hormiga",
+   "subId": "v-hormiga.cafe"
+  },
+  {
+   "id": "l4-0004",
+   "fecha": "2026-12-02",
+   "kind": "income-variable",
+   "concept": "Venta de un termo",
+   "monto": 1200,
+   "moneda": "USD",
+   "categoryId": ""
+  }
+ ],
+ "huecos_nombres": {
+  "cuenta": "Cuenta que no abri",
+  "persona": "Alguien que no anote",
+  "categoria": "colegiatura",
+  "prestamo": "Prestamo que no pedi"
+ },
+ "proporcion_huecos": 0.18
+}

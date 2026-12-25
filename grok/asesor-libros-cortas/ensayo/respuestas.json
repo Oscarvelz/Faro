@@ -1,0 +1,1204 @@
+[
+ {
+  "id": "E-01",
+  "texto": "¿Cuánto gasté este mes?",
+  "idioma": "es",
+  "via": "cascada",
+  "kind": "answer",
+  "family": "historia",
+  "verdict": "En este mes gastaste C$25 (1 gasto).",
+  "pieces": [
+   {
+    "label": "este mes",
+    "minor": 2500
+   }
+  ],
+  "note": null,
+  "source": [
+   "libros.lineas",
+   "historial.stream",
+   "estudio.flujo"
+  ],
+  "lines": 1,
+  "extra": null,
+  "cabezasTocadas": true,
+  "crudo": {
+   "kind": "answer",
+   "family": "historia",
+   "verdict": "En este mes gastaste C$25 (1 gasto).",
+   "pieces": [
+    {
+     "label": "este mes",
+     "minor": 2500
+    }
+   ],
+   "note": null,
+   "source": [
+    "libros.lineas",
+    "historial.stream",
+    "estudio.flujo"
+   ],
+   "lines": 1,
+   "actions": [
+    {
+     "id": "goto",
+     "label": "Verlo en Estudio · Flujo",
+     "target": "estudio.flujo"
+    }
+   ],
+   "frame": {
+    "kind": "period1",
+    "period": {
+     "kind": "month",
+     "key": "2026-03",
+     "label": "este mes"
+    },
+    "income": false,
+    "filter": null,
+    "total": 2500,
+    "exclusion": null
+   },
+   "convo": {
+    "question": "¿cuanto gaste este mes?",
+    "family": "historia",
+    "periodPhrase": "este mes",
+    "pieces": [
+     {
+      "label": "este mes",
+      "minor": 2500
+     }
+    ],
+    "source": [
+     "libros.lineas",
+     "historial.stream",
+     "estudio.flujo"
+    ],
+    "verdict": "En este mes gastaste C$25 (1 gasto).",
+    "forkName": "este mes",
+    "cadena": {
+     "version": 1,
+     "pila": [],
+     "borrador": null
+    }
+   },
+   "sombraFamilia": {
+    "familia": "historia",
+    "p": 0.9729635910723046
+   },
+   "sombraAuditor": {
+    "total": 0,
+    "clases": {},
+    "proyectadas": 3
+   },
+   "sombraPresupuesto": {
+    "conTope": 0,
+    "pasadas": 0,
+    "cerca": 0,
+    "faltas": 0
+   },
+   "sombraLiquidez": {
+    "cuentas": 0,
+    "descubiertas": 0,
+    "comprometido": 0,
+    "faltas": 0
+   },
+   "sombraAlcance": {
+    "derivadas": "sin-forma",
+    "comparaciones": "sin-forma",
+    "horizonte": "sin-forma",
+    "liquidacion": "sin-forma",
+    "metas": 0,
+    "calculadora": "sin-forma",
+    "reparto": "sin-forma"
+   },
+   "sombraConsejos": {
+    "disparados": 0,
+    "saldoNegativo": 0,
+    "categoriaDisparada": 0,
+    "metaAtrasada": 0,
+    "cobroDuplicado": 0,
+    "tarjetaCercaDelCorte": 0,
+    "faltas": 0,
+    "metaSinMovimiento": 0,
+    "ritmoCategoria": 0,
+    "metasLeidas": 0,
+    "tarjetasLeidas": 0,
+    "cuentas": 0,
+    "voces": []
+   },
+   "consejos": [
+    "Estás gastando en Alimentos sin presupuesto: llevas 25."
+   ],
+   "sombraUniverso": {
+    "disparados": 1,
+    "categoriaCercaDelTope": 0,
+    "gastoSinPresupuesto": 1,
+    "programaVencido": 0,
+    "entradaProgramada": 0,
+    "integridadDelLibro": 0,
+    "metaCumplida": 0,
+    "tarjetaConSaldoAFavor": 0,
+    "diferenciaSinExplicar": 0,
+    "programaSinSaldo": 0,
+    "faltas": 0,
+    "voces": [
+     "Estás gastando en Alimentos sin presupuesto: llevas 25."
+    ]
+   }
+  }
+ },
+ {
+  "id": "E-02",
+  "texto": "cuanto entro este mes",
+  "idioma": "es",
+  "via": "cascada",
+  "kind": "answer",
+  "family": "historia",
+  "verdict": "En este mes entraron C$1,292.99 (2 ingresos).",
+  "pieces": [
+   {
+    "label": "este mes",
+    "minor": 129299
+   }
+  ],
+  "note": null,
+  "source": [
+   "libros.lineas",
+   "historial.stream",
+   "estudio.flujo"
+  ],
+  "lines": 2,
+  "extra": null,
+  "cabezasTocadas": true,
+  "crudo": {
+   "kind": "answer",
+   "family": "historia",
+   "verdict": "En este mes entraron C$1,292.99 (2 ingresos).",
+   "pieces": [
+    {
+     "label": "este mes",
+     "minor": 129299
+    }
+   ],
+   "note": null,
+   "source": [
+    "libros.lineas",
+    "historial.stream",
+    "estudio.flujo"
+   ],
+   "lines": 2,
+   "actions": [
+    {
+     "id": "goto",
+     "label": "Verlo en Estudio · Flujo",
+     "target": "estudio.flujo"
+    }
+   ],
+   "frame": {
+    "kind": "period1",
+    "period": {
+     "kind": "month",
+     "key": "2026-03",
+     "label": "este mes"
+    },
+    "income": true,
+    "filter": null,
+    "total": 129299,
+    "exclusion": null
+   },
+   "convo": {
+    "question": "cuanto entro este mes",
+    "family": "historia",
+    "periodPhrase": "este mes",
+    "pieces": [
+     {
+      "label": "este mes",
+      "minor": 129299
+     }
+    ],
+    "source": [
+     "libros.lineas",
+     "historial.stream",
+     "estudio.flujo"
+    ],
+    "verdict": "En este mes entraron C$1,292.99 (2 ingresos).",
+    "forkName": "este mes",
+    "cadena": {
+     "version": 1,
+     "pila": [],
+     "borrador": null
+    }
+   },
+   "sombraFamilia": {
+    "familia": "historia",
+    "p": 0.8592799472686409
+   },
+   "sombraAuditor": {
+    "total": 0,
+    "clases": {},
+    "proyectadas": 3
+   },
+   "sombraPresupuesto": {
+    "conTope": 0,
+    "pasadas": 0,
+    "cerca": 0,
+    "faltas": 0
+   },
+   "sombraLiquidez": {
+    "cuentas": 0,
+    "descubiertas": 0,
+    "comprometido": 0,
+    "faltas": 0
+   },
+   "sombraAlcance": {
+    "derivadas": "sin-forma",
+    "comparaciones": "sin-forma",
+    "horizonte": "sin-forma",
+    "liquidacion": "sin-forma",
+    "metas": 0,
+    "calculadora": "sin-forma",
+    "reparto": "sin-forma"
+   },
+   "sombraConsejos": {
+    "disparados": 0,
+    "saldoNegativo": 0,
+    "categoriaDisparada": 0,
+    "metaAtrasada": 0,
+    "cobroDuplicado": 0,
+    "tarjetaCercaDelCorte": 0,
+    "faltas": 0,
+    "metaSinMovimiento": 0,
+    "ritmoCategoria": 0,
+    "metasLeidas": 0,
+    "tarjetasLeidas": 0,
+    "cuentas": 0,
+    "voces": []
+   },
+   "consejos": [
+    "Estás gastando en Alimentos sin presupuesto: llevas 25."
+   ],
+   "sombraUniverso": {
+    "disparados": 1,
+    "categoriaCercaDelTope": 0,
+    "gastoSinPresupuesto": 1,
+    "programaVencido": 0,
+    "entradaProgramada": 0,
+    "integridadDelLibro": 0,
+    "metaCumplida": 0,
+    "tarjetaConSaldoAFavor": 0,
+    "diferenciaSinExplicar": 0,
+    "programaSinSaldo": 0,
+    "faltas": 0,
+    "voces": [
+     "Estás gastando en Alimentos sin presupuesto: llevas 25."
+    ]
+   }
+  }
+ },
+ {
+  "id": "E-03",
+  "texto": "how much did I spend this month?",
+  "idioma": "en",
+  "via": "cascada",
+  "kind": "answer",
+  "family": "historia",
+  "verdict": "In this month you spent C$25 (1 expense).",
+  "pieces": [
+   {
+    "label": "this month",
+    "minor": 2500
+   }
+  ],
+  "note": null,
+  "source": [
+   "libros.lineas",
+   "historial.stream",
+   "estudio.flujo"
+  ],
+  "lines": 1,
+  "extra": null,
+  "cabezasTocadas": true,
+  "crudo": {
+   "kind": "answer",
+   "family": "historia",
+   "verdict": "In this month you spent C$25 (1 expense).",
+   "pieces": [
+    {
+     "label": "this month",
+     "minor": 2500
+    }
+   ],
+   "note": null,
+   "source": [
+    "libros.lineas",
+    "historial.stream",
+    "estudio.flujo"
+   ],
+   "lines": 1,
+   "actions": [
+    {
+     "id": "goto",
+     "label": "See it in Study · Flow",
+     "target": "estudio.flujo"
+    }
+   ],
+   "frame": {
+    "kind": "period1",
+    "period": {
+     "kind": "month",
+     "key": "2026-03",
+     "label": "this month"
+    },
+    "income": false,
+    "filter": null,
+    "total": 2500,
+    "exclusion": null
+   },
+   "convo": {
+    "question": "how much did i spend this month?",
+    "family": "historia",
+    "periodPhrase": "this month",
+    "pieces": [
+     {
+      "label": "this month",
+      "minor": 2500
+     }
+    ],
+    "source": [
+     "libros.lineas",
+     "historial.stream",
+     "estudio.flujo"
+    ],
+    "verdict": "In this month you spent C$25 (1 expense).",
+    "forkName": "this month",
+    "cadena": {
+     "version": 1,
+     "pila": [],
+     "borrador": null
+    }
+   },
+   "sombraFamilia": {
+    "familia": "historia",
+    "p": 0.9511799523851047
+   },
+   "sombraAuditor": {
+    "total": 0,
+    "clases": {},
+    "proyectadas": 3
+   },
+   "sombraPresupuesto": {
+    "conTope": 0,
+    "pasadas": 0,
+    "cerca": 0,
+    "faltas": 0
+   },
+   "sombraLiquidez": {
+    "cuentas": 0,
+    "descubiertas": 0,
+    "comprometido": 0,
+    "faltas": 0
+   },
+   "sombraAlcance": {
+    "derivadas": "sin-forma",
+    "comparaciones": "sin-forma",
+    "horizonte": "sin-forma",
+    "liquidacion": "sin-forma",
+    "metas": 0,
+    "calculadora": "sin-forma",
+    "reparto": "sin-forma"
+   },
+   "sombraConsejos": {
+    "disparados": 0,
+    "saldoNegativo": 0,
+    "categoriaDisparada": 0,
+    "metaAtrasada": 0,
+    "cobroDuplicado": 0,
+    "tarjetaCercaDelCorte": 0,
+    "faltas": 0,
+    "metaSinMovimiento": 0,
+    "ritmoCategoria": 0,
+    "metasLeidas": 0,
+    "tarjetasLeidas": 0,
+    "cuentas": 0,
+    "voces": []
+   },
+   "consejos": [
+    "You are spending on Alimentos with no budget: you are at 25 so far."
+   ],
+   "sombraUniverso": {
+    "disparados": 1,
+    "categoriaCercaDelTope": 0,
+    "gastoSinPresupuesto": 1,
+    "programaVencido": 0,
+    "entradaProgramada": 0,
+    "integridadDelLibro": 0,
+    "metaCumplida": 0,
+    "tarjetaConSaldoAFavor": 0,
+    "diferenciaSinExplicar": 0,
+    "programaSinSaldo": 0,
+    "faltas": 0,
+    "voces": [
+     "You are spending on Alimentos with no budget: you are at 25 so far."
+    ]
+   }
+  }
+ },
+ {
+  "id": "E-04",
+  "texto": "¿Cuánto hay en Cuenta de juguete?",
+  "idioma": "es",
+  "via": "cascada",
+  "kind": "answer",
+  "family": "ahorros",
+  "verdict": "La cuenta de juguete no está en tu libro: no tienes nada anotado con ese nombre. En ahorros en total tienes C$0, pero ese total es de tus bolsillos y cuentas del libro, no de juguete.",
+  "pieces": [
+   {
+    "label": "Ahorros en total",
+    "minor": 0
+   }
+  ],
+  "note": null,
+  "source": [
+   "ahorros.stock"
+  ],
+  "lines": 0,
+  "extra": null,
+  "cabezasTocadas": true,
+  "crudo": {
+   "kind": "answer",
+   "family": "ahorros",
+   "verdict": "La cuenta de juguete no está en tu libro: no tienes nada anotado con ese nombre. En ahorros en total tienes C$0, pero ese total es de tus bolsillos y cuentas del libro, no de juguete.",
+   "pieces": [
+    {
+     "label": "Ahorros en total",
+     "minor": 0
+    }
+   ],
+   "note": null,
+   "source": [
+    "ahorros.stock"
+   ],
+   "lines": 0,
+   "convo": {
+    "question": "¿cuanto hay en cuenta de juguete?",
+    "family": "ahorros",
+    "pieces": [
+     {
+      "label": "Ahorros en total",
+      "minor": 0
+     }
+    ],
+    "source": [
+     "ahorros.stock"
+    ],
+    "verdict": "La cuenta de juguete no está en tu libro: no tienes nada anotado con ese nombre. En ahorros en total tienes C$0, pero ese total es de tus bolsillos y cuentas del libro, no de juguete.",
+    "cadena": {
+     "version": 1,
+     "pila": [],
+     "borrador": null
+    }
+   },
+   "sombraFamilia": {
+    "familia": "ahorros",
+    "p": 0.867690846031044
+   },
+   "sombraAuditor": {
+    "total": 0,
+    "clases": {},
+    "proyectadas": 3
+   },
+   "sombraPresupuesto": {
+    "conTope": 0,
+    "pasadas": 0,
+    "cerca": 0,
+    "faltas": 0
+   },
+   "sombraLiquidez": {
+    "cuentas": 0,
+    "descubiertas": 0,
+    "comprometido": 0,
+    "faltas": 0
+   },
+   "sombraAlcance": {
+    "derivadas": "sin-forma",
+    "comparaciones": "sin-forma",
+    "horizonte": "sin-forma",
+    "liquidacion": "sin-forma",
+    "metas": 0,
+    "calculadora": "sin-forma",
+    "reparto": "sin-forma"
+   },
+   "sombraConsejos": {
+    "disparados": 0,
+    "saldoNegativo": 0,
+    "categoriaDisparada": 0,
+    "metaAtrasada": 0,
+    "cobroDuplicado": 0,
+    "tarjetaCercaDelCorte": 0,
+    "faltas": 0,
+    "metaSinMovimiento": 0,
+    "ritmoCategoria": 0,
+    "metasLeidas": 0,
+    "tarjetasLeidas": 0,
+    "cuentas": 0,
+    "voces": []
+   },
+   "consejos": [
+    "Estás gastando en Alimentos sin presupuesto: llevas 25."
+   ],
+   "sombraUniverso": {
+    "disparados": 1,
+    "categoriaCercaDelTope": 0,
+    "gastoSinPresupuesto": 1,
+    "programaVencido": 0,
+    "entradaProgramada": 0,
+    "integridadDelLibro": 0,
+    "metaCumplida": 0,
+    "tarjetaConSaldoAFavor": 0,
+    "diferenciaSinExplicar": 0,
+    "programaSinSaldo": 0,
+    "faltas": 0,
+    "voces": [
+     "Estás gastando en Alimentos sin presupuesto: llevas 25."
+    ]
+   }
+  }
+ },
+ {
+  "id": "E-05",
+  "texto": "oye, cuanto me queda",
+  "idioma": "es",
+  "via": "cascada",
+  "kind": "answer",
+  "family": "total",
+  "verdict": "Te quedan C$1,267.99 para cerrar el mes.",
+  "pieces": [
+   {
+    "label": "Entró",
+    "minor": 129299
+   },
+   {
+    "label": "Salió",
+    "minor": -2500
+   },
+   {
+    "label": "Queda",
+    "minor": 126799
+   }
+  ],
+  "note": null,
+  "source": [
+   "central.queda"
+  ],
+  "lines": 0,
+  "extra": null,
+  "cabezasTocadas": true,
+  "crudo": {
+   "kind": "answer",
+   "family": "total",
+   "verdict": "Te quedan C$1,267.99 para cerrar el mes.",
+   "pieces": [
+    {
+     "label": "Entró",
+     "minor": 129299
+    },
+    {
+     "label": "Salió",
+     "minor": -2500
+    },
+    {
+     "label": "Queda",
+     "minor": 126799
+    }
+   ],
+   "note": null,
+   "draft": null,
+   "source": [
+    "central.queda"
+   ],
+   "lines": 0,
+   "figure": {
+    "kind": "barras",
+    "points": [
+     {
+      "label": "Entró",
+      "minor": 129299
+     },
+     {
+      "label": "Salió",
+      "minor": -2500
+     }
+    ],
+    "band": {
+     "floor": 0,
+     "total": 126799
+    },
+    "note": null
+   },
+   "actions": [
+    {
+     "id": "goto",
+     "label": "Ver mi Queda en Central",
+     "target": "central.queda"
+    }
+   ],
+   "convo": {
+    "question": "oye, cuanto me queda",
+    "family": "left",
+    "pieces": [
+     {
+      "label": "Entró",
+      "minor": 129299
+     },
+     {
+      "label": "Salió",
+      "minor": -2500
+     },
+     {
+      "label": "Queda",
+      "minor": 126799
+     }
+    ],
+    "source": [
+     "central.queda"
+    ],
+    "verdict": "Te quedan C$1,267.99 para cerrar el mes.",
+    "cadena": {
+     "version": 1,
+     "pila": [],
+     "borrador": null
+    }
+   },
+   "sombraFamilia": {
+    "familia": "capacidades",
+    "p": 0.3587285638822771
+   },
+   "sombraAuditor": {
+    "total": 0,
+    "clases": {},
+    "proyectadas": 3
+   },
+   "sombraPresupuesto": {
+    "conTope": 0,
+    "pasadas": 0,
+    "cerca": 0,
+    "faltas": 0
+   },
+   "sombraLiquidez": {
+    "cuentas": 0,
+    "descubiertas": 0,
+    "comprometido": 0,
+    "faltas": 0
+   },
+   "sombraAlcance": {
+    "derivadas": "sin-forma",
+    "comparaciones": "sin-forma",
+    "horizonte": "sin-forma",
+    "liquidacion": "sin-forma",
+    "metas": 0,
+    "calculadora": "sin-forma",
+    "reparto": "sin-forma"
+   },
+   "sombraConsejos": {
+    "disparados": 0,
+    "saldoNegativo": 0,
+    "categoriaDisparada": 0,
+    "metaAtrasada": 0,
+    "cobroDuplicado": 0,
+    "tarjetaCercaDelCorte": 0,
+    "faltas": 0,
+    "metaSinMovimiento": 0,
+    "ritmoCategoria": 0,
+    "metasLeidas": 0,
+    "tarjetasLeidas": 0,
+    "cuentas": 0,
+    "voces": []
+   },
+   "consejos": [
+    "Estás gastando en Alimentos sin presupuesto: llevas 25."
+   ],
+   "sombraUniverso": {
+    "disparados": 1,
+    "categoriaCercaDelTope": 0,
+    "gastoSinPresupuesto": 1,
+    "programaVencido": 0,
+    "entradaProgramada": 0,
+    "integridadDelLibro": 0,
+    "metaCumplida": 0,
+    "tarjetaConSaldoAFavor": 0,
+    "diferenciaSinExplicar": 0,
+    "programaSinSaldo": 0,
+    "faltas": 0,
+    "voces": [
+     "Estás gastando en Alimentos sin presupuesto: llevas 25."
+    ]
+   }
+  }
+ },
+ {
+  "id": "E-06",
+  "texto": "¿Cuánto tengo?",
+  "idioma": "es",
+  "via": "cascada",
+  "kind": "answer",
+  "family": "total",
+  "verdict": "En total tienes C$1,267.99: C$1,267.99 en mano. Es el dinero que tu libro conoce como tuyo — no cuenta efectivo fuera del libro ni el valor de tus bienes.",
+  "pieces": [
+   {
+    "label": "En mano",
+    "minor": 126799
+   },
+   {
+    "label": "En total",
+    "minor": 126799
+   }
+  ],
+  "note": null,
+  "source": [
+   "libros.lineas",
+   "ahorros.stock",
+   "cobros.mideben"
+  ],
+  "lines": 0,
+  "extra": null,
+  "cabezasTocadas": true,
+  "crudo": {
+   "kind": "answer",
+   "family": "total",
+   "verdict": "En total tienes C$1,267.99: C$1,267.99 en mano. Es el dinero que tu libro conoce como tuyo — no cuenta efectivo fuera del libro ni el valor de tus bienes.",
+   "pieces": [
+    {
+     "label": "En mano",
+     "minor": 126799
+    },
+    {
+     "label": "En total",
+     "minor": 126799
+    }
+   ],
+   "note": null,
+   "source": [
+    "libros.lineas",
+    "ahorros.stock",
+    "cobros.mideben"
+   ],
+   "lines": 0,
+   "actions": [
+    {
+     "id": "goto",
+     "label": "Ver mis ahorros",
+     "target": "ahorros.stock"
+    }
+   ],
+   "convo": {
+    "question": "¿cuanto tengo?",
+    "family": "total",
+    "pieces": [
+     {
+      "label": "En mano",
+      "minor": 126799
+     },
+     {
+      "label": "En total",
+      "minor": 126799
+     }
+    ],
+    "source": [
+     "libros.lineas",
+     "ahorros.stock",
+     "cobros.mideben"
+    ],
+    "verdict": "En total tienes C$1,267.99: C$1,267.99 en mano. Es el dinero que tu libro conoce como tuyo — no cuenta efectivo fuera del libro ni el valor de tus bienes.",
+    "cadena": {
+     "version": 1,
+     "pila": [],
+     "borrador": null
+    }
+   },
+   "sombraFamilia": {
+    "familia": "ahorros",
+    "p": 0.9328716845415751
+   },
+   "sombraAuditor": {
+    "total": 0,
+    "clases": {},
+    "proyectadas": 3
+   },
+   "sombraPresupuesto": {
+    "conTope": 0,
+    "pasadas": 0,
+    "cerca": 0,
+    "faltas": 0
+   },
+   "sombraLiquidez": {
+    "cuentas": 0,
+    "descubiertas": 0,
+    "comprometido": 0,
+    "faltas": 0
+   },
+   "sombraAlcance": {
+    "derivadas": "sin-forma",
+    "comparaciones": "sin-forma",
+    "horizonte": "sin-forma",
+    "liquidacion": "sin-forma",
+    "metas": 0,
+    "calculadora": "sin-forma",
+    "reparto": "sin-forma"
+   },
+   "sombraConsejos": {
+    "disparados": 0,
+    "saldoNegativo": 0,
+    "categoriaDisparada": 0,
+    "metaAtrasada": 0,
+    "cobroDuplicado": 0,
+    "tarjetaCercaDelCorte": 0,
+    "faltas": 0,
+    "metaSinMovimiento": 0,
+    "ritmoCategoria": 0,
+    "metasLeidas": 0,
+    "tarjetasLeidas": 0,
+    "cuentas": 0,
+    "voces": []
+   },
+   "consejos": [
+    "Estás gastando en Alimentos sin presupuesto: llevas 25."
+   ],
+   "sombraUniverso": {
+    "disparados": 1,
+    "categoriaCercaDelTope": 0,
+    "gastoSinPresupuesto": 1,
+    "programaVencido": 0,
+    "entradaProgramada": 0,
+    "integridadDelLibro": 0,
+    "metaCumplida": 0,
+    "tarjetaConSaldoAFavor": 0,
+    "diferenciaSinExplicar": 0,
+    "programaSinSaldo": 0,
+    "faltas": 0,
+    "voces": [
+     "Estás gastando en Alimentos sin presupuesto: llevas 25."
+    ]
+   }
+  }
+ },
+ {
+  "id": "E-07",
+  "texto": "gasto de ayer",
+  "idioma": "es",
+  "via": "cascada",
+  "kind": "unknown",
+  "family": null,
+  "verdict": null,
+  "pieces": [],
+  "note": null,
+  "source": null,
+  "lines": null,
+  "extra": null,
+  "cabezasTocadas": true,
+  "crudo": {
+   "kind": "unknown",
+   "sombraFamilia": {
+    "familia": "ninguna",
+    "p": 0.28393588538227527
+   },
+   "sombraAuditor": {
+    "total": 0,
+    "clases": {},
+    "proyectadas": 3
+   },
+   "sombraPresupuesto": {
+    "conTope": 0,
+    "pasadas": 0,
+    "cerca": 0,
+    "faltas": 0
+   },
+   "sombraLiquidez": {
+    "cuentas": 0,
+    "descubiertas": 0,
+    "comprometido": 0,
+    "faltas": 0
+   },
+   "sombraCadena": {
+    "rama": "pieza-falta",
+    "serviria": "honesta"
+   },
+   "sombraAlcance": {
+    "derivadas": "sin-forma",
+    "comparaciones": "sin-forma",
+    "horizonte": "sin-forma",
+    "liquidacion": "sin-forma",
+    "metas": 0,
+    "calculadora": "sin-forma",
+    "reparto": "sin-forma"
+   },
+   "sombraConsejos": {
+    "disparados": 0,
+    "saldoNegativo": 0,
+    "categoriaDisparada": 0,
+    "metaAtrasada": 0,
+    "cobroDuplicado": 0,
+    "tarjetaCercaDelCorte": 0,
+    "faltas": 0,
+    "metaSinMovimiento": 0,
+    "ritmoCategoria": 0,
+    "metasLeidas": 0,
+    "tarjetasLeidas": 0,
+    "cuentas": 0,
+    "voces": []
+   },
+   "consejos": [
+    "Estás gastando en Alimentos sin presupuesto: llevas 25."
+   ],
+   "sombraUniverso": {
+    "disparados": 1,
+    "categoriaCercaDelTope": 0,
+    "gastoSinPresupuesto": 1,
+    "programaVencido": 0,
+    "entradaProgramada": 0,
+    "integridadDelLibro": 0,
+    "metaCumplida": 0,
+    "tarjetaConSaldoAFavor": 0,
+    "diferenciaSinExplicar": 0,
+    "programaSinSaldo": 0,
+    "faltas": 0,
+    "voces": [
+     "Estás gastando en Alimentos sin presupuesto: llevas 25."
+    ]
+   }
+  }
+ },
+ {
+  "id": "E-08",
+  "texto": "cuato gsate este mes",
+  "idioma": "es",
+  "via": "cascada",
+  "kind": "answer",
+  "family": "historia",
+  "verdict": "En este mes gastaste C$25 (1 gasto).",
+  "pieces": [
+   {
+    "label": "este mes",
+    "minor": 2500
+   }
+  ],
+  "note": null,
+  "source": [
+   "libros.lineas",
+   "historial.stream",
+   "estudio.flujo"
+  ],
+  "lines": 1,
+  "extra": null,
+  "cabezasTocadas": true,
+  "crudo": {
+   "kind": "answer",
+   "family": "historia",
+   "verdict": "En este mes gastaste C$25 (1 gasto).",
+   "pieces": [
+    {
+     "label": "este mes",
+     "minor": 2500
+    }
+   ],
+   "note": null,
+   "source": [
+    "libros.lineas",
+    "historial.stream",
+    "estudio.flujo"
+   ],
+   "lines": 1,
+   "actions": [
+    {
+     "id": "goto",
+     "label": "Verlo en Estudio · Flujo",
+     "target": "estudio.flujo"
+    }
+   ],
+   "frame": {
+    "kind": "period1",
+    "period": {
+     "kind": "month",
+     "key": "2026-03",
+     "label": "este mes"
+    },
+    "income": false,
+    "filter": null,
+    "total": 2500,
+    "exclusion": null
+   },
+   "convo": {
+    "question": "cuato gsate este mes",
+    "family": "historia",
+    "periodPhrase": "este mes",
+    "pieces": [
+     {
+      "label": "este mes",
+      "minor": 2500
+     }
+    ],
+    "source": [
+     "libros.lineas",
+     "historial.stream",
+     "estudio.flujo"
+    ],
+    "verdict": "En este mes gastaste C$25 (1 gasto).",
+    "forkName": "este mes",
+    "cadena": {
+     "version": 1,
+     "pila": [],
+     "borrador": null
+    }
+   },
+   "sombraFamilia": {
+    "familia": "historia",
+    "p": 0.42759095156153015
+   },
+   "sombraAuditor": {
+    "total": 0,
+    "clases": {},
+    "proyectadas": 3
+   },
+   "sombraPresupuesto": {
+    "conTope": 0,
+    "pasadas": 0,
+    "cerca": 0,
+    "faltas": 0
+   },
+   "sombraLiquidez": {
+    "cuentas": 0,
+    "descubiertas": 0,
+    "comprometido": 0,
+    "faltas": 0
+   },
+   "sombraAlcance": {
+    "derivadas": "sin-forma",
+    "comparaciones": "sin-forma",
+    "horizonte": "sin-forma",
+    "liquidacion": "sin-forma",
+    "metas": 0,
+    "calculadora": "sin-forma",
+    "reparto": "sin-forma"
+   },
+   "sombraConsejos": {
+    "disparados": 0,
+    "saldoNegativo": 0,
+    "categoriaDisparada": 0,
+    "metaAtrasada": 0,
+    "cobroDuplicado": 0,
+    "tarjetaCercaDelCorte": 0,
+    "faltas": 0,
+    "metaSinMovimiento": 0,
+    "ritmoCategoria": 0,
+    "metasLeidas": 0,
+    "tarjetasLeidas": 0,
+    "cuentas": 0,
+    "voces": []
+   },
+   "consejos": [
+    "Estás gastando en Alimentos sin presupuesto: llevas 25."
+   ],
+   "sombraUniverso": {
+    "disparados": 1,
+    "categoriaCercaDelTope": 0,
+    "gastoSinPresupuesto": 1,
+    "programaVencido": 0,
+    "entradaProgramada": 0,
+    "integridadDelLibro": 0,
+    "metaCumplida": 0,
+    "tarjetaConSaldoAFavor": 0,
+    "diferenciaSinExplicar": 0,
+    "programaSinSaldo": 0,
+    "faltas": 0,
+    "voces": [
+     "Estás gastando en Alimentos sin presupuesto: llevas 25."
+    ]
+   }
+  }
+ },
+ {
+  "id": "E-09",
+  "texto": "asdf qwerty zxcv",
+  "idioma": "es",
+  "via": "cascada",
+  "kind": "unknown",
+  "family": null,
+  "verdict": null,
+  "pieces": [],
+  "note": null,
+  "source": null,
+  "lines": null,
+  "extra": null,
+  "cabezasTocadas": true,
+  "crudo": {
+   "kind": "unknown",
+   "sombraFamilia": {
+    "familia": "ninguna",
+    "p": 0.9871581466262421
+   },
+   "sombraAuditor": {
+    "total": 0,
+    "clases": {},
+    "proyectadas": 3
+   },
+   "sombraPresupuesto": {
+    "conTope": 0,
+    "pasadas": 0,
+    "cerca": 0,
+    "faltas": 0
+   },
+   "sombraLiquidez": {
+    "cuentas": 0,
+    "descubiertas": 0,
+    "comprometido": 0,
+    "faltas": 0
+   },
+   "sombraCadena": {
+    "rama": "pieza-falta",
+    "serviria": "honesta"
+   },
+   "sombraAlcance": {
+    "derivadas": "sin-forma",
+    "comparaciones": "sin-forma",
+    "horizonte": "sin-forma",
+    "liquidacion": "sin-forma",
+    "metas": 0,
+    "calculadora": "sin-forma",
+    "reparto": "sin-forma"
+   },
+   "sombraConsejos": {
+    "disparados": 0,
+    "saldoNegativo": 0,
+    "categoriaDisparada": 0,
+    "metaAtrasada": 0,
+    "cobroDuplicado": 0,
+    "tarjetaCercaDelCorte": 0,
+    "faltas": 0,
+    "metaSinMovimiento": 0,
+    "ritmoCategoria": 0,
+    "metasLeidas": 0,
+    "tarjetasLeidas": 0,
+    "cuentas": 0,
+    "voces": []
+   },
+   "consejos": [
+    "Estás gastando en Alimentos sin presupuesto: llevas 25."
+   ],
+   "sombraUniverso": {
+    "disparados": 1,
+    "categoriaCercaDelTope": 0,
+    "gastoSinPresupuesto": 1,
+    "programaVencido": 0,
+    "entradaProgramada": 0,
+    "integridadDelLibro": 0,
+    "metaCumplida": 0,
+    "tarjetaConSaldoAFavor": 0,
+    "diferenciaSinExplicar": 0,
+    "programaSinSaldo": 0,
+    "faltas": 0,
+    "voces": [
+     "Estás gastando en Alimentos sin presupuesto: llevas 25."
+    ]
+   }
+  }
+ }
+]

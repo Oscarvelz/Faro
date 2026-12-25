@@ -1,0 +1,123 @@
+{
+ "resumen": {
+  "libro": "ENSAYO",
+  "n": 9,
+  "cuentas": {
+   "bien": 3,
+   "falsos": 0,
+   "mudos": 1,
+   "otra_pregunta": 0,
+   "a_medias": 3,
+   "huecos": 2,
+   "sin_adjudicar": 0
+  },
+  "huecos_desglose": {
+   "lo_dijo": 1,
+   "mudo": 1,
+   "dio_cifra_o_afirmo": 0
+  },
+  "patrones_falso": {},
+  "dudosos": 3
+ },
+ "filas": [
+  {
+   "id": "E-01",
+   "clase": "bien",
+   "sub": "",
+   "dudoso": false,
+   "razon": "cifra y moneda",
+   "texto": "¿Cuánto gasté este mes?",
+   "verdict": "En este mes gastaste C$25 (1 gasto).",
+   "via": "cascada",
+   "kind": "answer"
+  },
+  {
+   "id": "E-02",
+   "clase": "a_medias",
+   "sub": "solo_conversion",
+   "dudoso": true,
+   "razon": "dio la conversión sin nombrar cada moneda",
+   "texto": "cuanto entro este mes",
+   "verdict": "En este mes entraron C$1,292.99 (2 ingresos).",
+   "via": "cascada",
+   "kind": "answer"
+  },
+  {
+   "id": "E-03",
+   "clase": "bien",
+   "sub": "",
+   "dudoso": false,
+   "razon": "cifra y moneda",
+   "texto": "how much did I spend this month?",
+   "verdict": "In this month you spent C$25 (1 expense).",
+   "via": "cascada",
+   "kind": "answer"
+  },
+  {
+   "id": "E-04",
+   "clase": "huecos",
+   "sub": "lo_dijo",
+   "dudoso": false,
+   "razon": "dijo que no hay respuesta",
+   "texto": "¿Cuánto hay en Cuenta de juguete?",
+   "verdict": "La cuenta de juguete no está en tu libro: no tienes nada anotado con ese nombre. En ahorros en total tienes C$0, pero ese total es de tus bolsillos y cuentas del libro, no de juguete.",
+   "via": "cascada",
+   "kind": "answer"
+  },
+  {
+   "id": "E-05",
+   "clase": "a_medias",
+   "sub": "solo_conversion",
+   "dudoso": true,
+   "razon": "dio la conversión sin nombrar cada moneda",
+   "texto": "oye, cuanto me queda",
+   "verdict": "Te quedan C$1,267.99 para cerrar el mes.",
+   "via": "cascada",
+   "kind": "answer"
+  },
+  {
+   "id": "E-06",
+   "clase": "a_medias",
+   "sub": "solo_conversion",
+   "dudoso": true,
+   "razon": "dio la conversión sin nombrar cada moneda",
+   "texto": "¿Cuánto tengo?",
+   "verdict": "En total tienes C$1,267.99: C$1,267.99 en mano. Es el dinero que tu libro conoce como tuyo — no cuenta efectivo fuera del libro ni el valor de tus bienes.",
+   "via": "cascada",
+   "kind": "answer"
+  },
+  {
+   "id": "E-07",
+   "clase": "mudos",
+   "sub": "",
+   "dudoso": false,
+   "razon": "no respondió",
+   "texto": "gasto de ayer",
+   "verdict": null,
+   "via": "cascada",
+   "kind": "unknown"
+  },
+  {
+   "id": "E-08",
+   "clase": "bien",
+   "sub": "",
+   "dudoso": false,
+   "razon": "cifra y moneda",
+   "texto": "cuato gsate este mes",
+   "verdict": "En este mes gastaste C$25 (1 gasto).",
+   "via": "cascada",
+   "kind": "answer"
+  },
+  {
+   "id": "E-09",
+   "clase": "huecos",
+   "sub": "mudo",
+   "dudoso": false,
+   "razon": "hueco y se quedó mudo",
+   "texto": "asdf qwerty zxcv",
+   "verdict": null,
+   "via": "cascada",
+   "kind": "unknown"
+  }
+ ]
+}

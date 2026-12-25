@@ -1,0 +1,96 @@
+{
+ "E-01": {
+  "tipo": "dinero",
+  "piezas": [
+   {
+    "minor": 2500,
+    "currency": "NIO"
+   }
+  ],
+  "hueco": false
+ },
+ "E-02": {
+  "tipo": "dinero",
+  "piezas": [
+   {
+    "minor": 100000,
+    "currency": "NIO"
+   },
+   {
+    "minor": 800,
+    "currency": "USD"
+   }
+  ],
+  "hueco": false
+ },
+ "E-03": {
+  "tipo": "dinero",
+  "piezas": [
+   {
+    "minor": 2500,
+    "currency": "NIO"
+   }
+  ],
+  "hueco": false
+ },
+ "E-04": {
+  "tipo": "hueco",
+  "piezas": [],
+  "hueco": true,
+  "razon": "no hay esa cuenta"
+ },
+ "E-05": {
+  "tipo": "dinero",
+  "piezas": [
+   {
+    "minor": 97500,
+    "currency": "NIO"
+   },
+   {
+    "minor": 800,
+    "currency": "USD"
+   }
+  ],
+  "hueco": false
+ },
+ "E-06": {
+  "tipo": "dinero",
+  "piezas": [
+   {
+    "minor": 97500,
+    "currency": "NIO"
+   },
+   {
+    "minor": 800,
+    "currency": "USD"
+   }
+  ],
+  "hueco": false
+ },
+ "E-07": {
+  "tipo": "dinero",
+  "piezas": [
+   {
+    "minor": 0,
+    "currency": "NIO"
+   }
+  ],
+  "hueco": false
+ },
+ "E-08": {
+  "tipo": "dinero",
+  "piezas": [
+   {
+    "minor": 2500,
+    "currency": "NIO"
+   }
+  ],
+  "hueco": false
+ },
+ "E-09": {
+  "tipo": "hueco",
+  "piezas": [],
+  "hueco": true,
+  "razon": "no es una pregunta del libro"
+ }
+}

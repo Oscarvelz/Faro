@@ -1,0 +1,83 @@
+[
+ {
+  "id": "E-01",
+  "texto": "¿Cuánto gasté este mes?",
+  "idioma": "es",
+  "voz": "canonica",
+  "preludio": false,
+  "tema": "gasto",
+  "periodo": "este_mes"
+ },
+ {
+  "id": "E-02",
+  "texto": "cuanto entro este mes",
+  "idioma": "es",
+  "voz": "dictado",
+  "preludio": false,
+  "tema": "ingreso",
+  "periodo": "este_mes"
+ },
+ {
+  "id": "E-03",
+  "texto": "how much did I spend this month?",
+  "idioma": "en",
+  "voz": "canonica",
+  "preludio": false,
+  "tema": "gasto",
+  "periodo": "este_mes"
+ },
+ {
+  "id": "E-04",
+  "texto": "¿Cuánto hay en Cuenta de juguete?",
+  "idioma": "es",
+  "voz": "canonica",
+  "preludio": false,
+  "tema": "hueco",
+  "periodo": "sin_nombrar"
+ },
+ {
+  "id": "E-05",
+  "texto": "oye, cuanto me queda",
+  "idioma": "es",
+  "voz": "informal",
+  "preludio": true,
+  "tema": "queda",
+  "periodo": "sin_nombrar"
+ },
+ {
+  "id": "E-06",
+  "texto": "¿Cuánto tengo?",
+  "idioma": "es",
+  "voz": "canonica",
+  "preludio": false,
+  "tema": "tengo",
+  "periodo": "sin_nombrar"
+ },
+ {
+  "id": "E-07",
+  "texto": "gasto de ayer",
+  "idioma": "es",
+  "voz": "fragmentada",
+  "preludio": false,
+  "tema": "gasto",
+  "periodo": "ayer"
+ },
+ {
+  "id": "E-08",
+  "texto": "cuato gsate este mes",
+  "idioma": "es",
+  "voz": "dedo",
+  "preludio": false,
+  "tema": "gasto",
+  "periodo": "este_mes"
+ },
+ {
+  "id": "E-09",
+  "texto": "asdf qwerty zxcv",
+  "idioma": "es",
+  "voz": "informal",
+  "preludio": false,
+  "tema": "hueco",
+  "periodo": "sin_nombrar"
+ }
+]

@@ -1,0 +1,624 @@
+{
+ "id": "L1",
+ "nombre": "Taller Rueda Norte",
+ "oficio": "mecanico de motos",
+ "hoy": "2026-11-18",
+ "lang": "es",
+ "display": "NIO",
+ "voz": "taller nicaraguense, frases de mostrador",
+ "cuentas": [
+  {
+   "id": "cta-caja",
+   "nombre": "Caja Taller Norte",
+   "kind": "checking",
+   "moneda": "NIO",
+   "saldo": 1864500
+  },
+  {
+   "id": "cta-rep",
+   "nombre": "Ahorro Repuestos",
+   "kind": "savings",
+   "moneda": "NIO",
+   "saldo": 920000
+  }
+ ],
+ "sin_cuentas": false,
+ "prestamos": [
+  {
+   "id": "loan-yunque",
+   "lender": "Cooperativa El Yunque",
+   "who": "entity",
+   "kind": "plain",
+   "amountMinor": 4200000,
+   "currency": "NIO",
+   "aprBps": 0,
+   "takenOn": "2026-05-10",
+   "dueDay": 10,
+   "book": "fixed",
+   "note": "prestamo de herramienta",
+   "cuotaMinor": 420000
+  }
+ ],
+ "tarjetas": [],
+ "prestados": [],
+ "remitPeople": [
+  {
+   "id": "rp-nubia",
+   "name": "Tia Nubia"
+  }
+ ],
+ "people": [
+  {
+   "id": "pe-nubia",
+   "name": "Tia Nubia",
+   "birthday": "1968-03-12",
+   "dates": [],
+   "note": ""
+  }
+ ],
+ "lineas": [
+  {
+   "fecha": "2026-06-03",
+   "kind": "income-variable",
+   "concept": "Trabajo de taller",
+   "monto": 185000,
+   "moneda": "NIO",
+   "categoryId": "",
+   "sourceId": "cta-caja",
+   "id": "l1-0001"
+  },
+  {
+   "fecha": "2026-06-10",
+   "kind": "income-variable",
+   "concept": "Trabajo de taller",
+   "monto": 185000,
+   "moneda": "NIO",
+   "categoryId": "",
+   "sourceId": "cta-caja",
+   "id": "l1-0002"
+  },
+  {
+   "fecha": "2026-06-17",
+   "kind": "income-variable",
+   "concept": "Trabajo de taller",
+   "monto": 185000,
+   "moneda": "NIO",
+   "categoryId": "",
+   "sourceId": "cta-caja",
+   "id": "l1-0003"
+  },
+  {
+   "fecha": "2026-06-24",
+   "kind": "income-variable",
+   "concept": "Trabajo de taller",
+   "monto": 185000,
+   "moneda": "NIO",
+   "categoryId": "",
+   "sourceId": "cta-caja",
+   "id": "l1-0004"
+  },
+  {
+   "fecha": "2026-07-02",
+   "kind": "income-variable",
+   "concept": "Trabajo de taller",
+   "monto": 185000,
+   "moneda": "NIO",
+   "categoryId": "",
+   "sourceId": "cta-caja",
+   "id": "l1-0005"
+  },
+  {
+   "fecha": "2026-07-09",
+   "kind": "income-variable",
+   "concept": "Trabajo de taller",
+   "monto": 185000,
+   "moneda": "NIO",
+   "categoryId": "",
+   "sourceId": "cta-caja",
+   "id": "l1-0006"
+  },
+  {
+   "fecha": "2026-07-16",
+   "kind": "income-variable",
+   "concept": "Trabajo de taller",
+   "monto": 185000,
+   "moneda": "NIO",
+   "categoryId": "",
+   "sourceId": "cta-caja",
+   "id": "l1-0007"
+  },
+  {
+   "fecha": "2026-07-23",
+   "kind": "income-variable",
+   "concept": "Trabajo de taller",
+   "monto": 185000,
+   "moneda": "NIO",
+   "categoryId": "",
+   "sourceId": "cta-caja",
+   "id": "l1-0008"
+  },
+  {
+   "fecha": "2026-07-30",
+   "kind": "income-variable",
+   "concept": "Trabajo de taller",
+   "monto": 185000,
+   "moneda": "NIO",
+   "categoryId": "",
+   "sourceId": "cta-caja",
+   "id": "l1-0009"
+  },
+  {
+   "fecha": "2026-08-04",
+   "kind": "income-variable",
+   "concept": "Trabajo de taller",
+   "monto": 185000,
+   "moneda": "NIO",
+   "categoryId": "",
+   "sourceId": "cta-caja",
+   "id": "l1-0010"
+  },
+  {
+   "fecha": "2026-08-11",
+   "kind": "income-variable",
+   "concept": "Trabajo de taller",
+   "monto": 185000,
+   "moneda": "NIO",
+   "categoryId": "",
+   "sourceId": "cta-caja",
+   "id": "l1-0011"
+  },
+  {
+   "fecha": "2026-08-18",
+   "kind": "income-variable",
+   "concept": "Trabajo de taller",
+   "monto": 185000,
+   "moneda": "NIO",
+   "categoryId": "",
+   "sourceId": "cta-caja",
+   "id": "l1-0012"
+  },
+  {
+   "fecha": "2026-08-25",
+   "kind": "income-variable",
+   "concept": "Trabajo de taller",
+   "monto": 185000,
+   "moneda": "NIO",
+   "categoryId": "",
+   "sourceId": "cta-caja",
+   "id": "l1-0013"
+  },
+  {
+   "fecha": "2026-09-01",
+   "kind": "income-variable",
+   "concept": "Trabajo de taller",
+   "monto": 185000,
+   "moneda": "NIO",
+   "categoryId": "",
+   "sourceId": "cta-caja",
+   "id": "l1-0014"
+  },
+  {
+   "fecha": "2026-09-08",
+   "kind": "income-variable",
+   "concept": "Trabajo de taller",
+   "monto": 185000,
+   "moneda": "NIO",
+   "categoryId": "",
+   "sourceId": "cta-caja",
+   "id": "l1-0015"
+  },
+  {
+   "fecha": "2026-09-15",
+   "kind": "income-variable",
+   "concept": "Trabajo de taller",
+   "monto": 185000,
+   "moneda": "NIO",
+   "categoryId": "",
+   "sourceId": "cta-caja",
+   "id": "l1-0016"
+  },
+  {
+   "fecha": "2026-09-22",
+   "kind": "income-variable",
+   "concept": "Trabajo de taller",
+   "monto": 185000,
+   "moneda": "NIO",
+   "categoryId": "",
+   "sourceId": "cta-caja",
+   "id": "l1-0017"
+  },
+  {
+   "fecha": "2026-09-29",
+   "kind": "income-variable",
+   "concept": "Trabajo de taller",
+   "monto": 185000,
+   "moneda": "NIO",
+   "categoryId": "",
+   "sourceId": "cta-caja",
+   "id": "l1-0018"
+  },
+  {
+   "fecha": "2026-10-06",
+   "kind": "income-variable",
+   "concept": "Trabajo de taller",
+   "monto": 185000,
+   "moneda": "NIO",
+   "categoryId": "",
+   "sourceId": "cta-caja",
+   "id": "l1-0019"
+  },
+  {
+   "fecha": "2026-10-13",
+   "kind": "income-variable",
+   "concept": "Trabajo de taller",
+   "monto": 185000,
+   "moneda": "NIO",
+   "categoryId": "",
+   "sourceId": "cta-caja",
+   "id": "l1-0020"
+  },
+  {
+   "fecha": "2026-10-20",
+   "kind": "income-variable",
+   "concept": "Trabajo de taller",
+   "monto": 185000,
+   "moneda": "NIO",
+   "categoryId": "",
+   "sourceId": "cta-caja",
+   "id": "l1-0021"
+  },
+  {
+   "fecha": "2026-10-27",
+   "kind": "income-variable",
+   "concept": "Trabajo de taller",
+   "monto": 185000,
+   "moneda": "NIO",
+   "categoryId": "",
+   "sourceId": "cta-caja",
+   "id": "l1-0022"
+  },
+  {
+   "fecha": "2026-11-03",
+   "kind": "income-variable",
+   "concept": "Trabajo de taller",
+   "monto": 185000,
+   "moneda": "NIO",
+   "categoryId": "",
+   "sourceId": "cta-caja",
+   "id": "l1-0023"
+  },
+  {
+   "fecha": "2026-11-10",
+   "kind": "income-variable",
+   "concept": "Trabajo de taller",
+   "monto": 185000,
+   "moneda": "NIO",
+   "categoryId": "",
+   "sourceId": "cta-caja",
+   "id": "l1-0024"
+  },
+  {
+   "fecha": "2026-11-17",
+   "kind": "income-variable",
+   "concept": "Trabajo de taller",
+   "monto": 185000,
+   "moneda": "NIO",
+   "categoryId": "",
+   "sourceId": "cta-caja",
+   "id": "l1-0025"
+  },
+  {
+   "fecha": "2026-11-01",
+   "kind": "income-fixed",
+   "concept": "Alquiler del local anexo",
+   "monto": 350000,
+   "moneda": "NIO",
+   "categoryId": "",
+   "sourceId": "cta-caja",
+   "id": "l1-0026"
+  },
+  {
+   "fecha": "2026-10-01",
+   "kind": "income-fixed",
+   "concept": "Alquiler del local anexo",
+   "monto": 350000,
+   "moneda": "NIO",
+   "categoryId": "",
+   "sourceId": "cta-caja",
+   "id": "l1-0027"
+  },
+  {
+   "fecha": "2026-11-02",
+   "kind": "expense-fixed",
+   "concept": "Renta del taller",
+   "monto": 800000,
+   "moneda": "NIO",
+   "categoryId": "f-casa",
+   "subId": "f-casa.renta",
+   "sourceId": "cta-caja",
+   "id": "l1-0028"
+  },
+  {
+   "fecha": "2026-11-04",
+   "kind": "expense-fixed",
+   "concept": "Luz del taller",
+   "monto": 145000,
+   "moneda": "NIO",
+   "categoryId": "f-casa",
+   "subId": "f-casa.servicios",
+   "sourceId": "cta-caja",
+   "id": "l1-0029"
+  },
+  {
+   "fecha": "2026-11-05",
+   "kind": "expense-fixed",
+   "concept": "Despensa de la casa",
+   "monto": 210000,
+   "moneda": "NIO",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "sourceId": "cta-caja",
+   "id": "l1-0030"
+  },
+  {
+   "fecha": "2026-11-06",
+   "kind": "expense-fixed",
+   "concept": "Gasolina de la moto de carga",
+   "monto": 98000,
+   "moneda": "NIO",
+   "categoryId": "f-transporte",
+   "subId": "f-transporte.gasolina",
+   "sourceId": "cta-caja",
+   "id": "l1-0031"
+  },
+  {
+   "fecha": "2026-11-08",
+   "kind": "expense-variable",
+   "concept": "Cafe de la manana",
+   "monto": 4500,
+   "moneda": "NIO",
+   "categoryId": "v-hormiga",
+   "subId": "v-hormiga.cafe",
+   "sourceId": "cta-caja",
+   "id": "l1-0032"
+  },
+  {
+   "fecha": "2026-11-12",
+   "kind": "expense-variable",
+   "concept": "Almuerzo en fritanga",
+   "monto": 18000,
+   "moneda": "NIO",
+   "categoryId": "v-entretenimiento",
+   "subId": "v-entretenimiento.restaurantes",
+   "sourceId": "cta-caja",
+   "id": "l1-0033"
+  },
+  {
+   "fecha": "2026-11-15",
+   "kind": "expense-variable",
+   "concept": "Pastillas",
+   "monto": 32000,
+   "moneda": "NIO",
+   "categoryId": "v-personales",
+   "subId": "v-personales.salud",
+   "sourceId": "cta-caja",
+   "id": "l1-0034"
+  },
+  {
+   "fecha": "2026-10-02",
+   "kind": "expense-fixed",
+   "concept": "Renta del taller",
+   "monto": 800000,
+   "moneda": "NIO",
+   "categoryId": "f-casa",
+   "subId": "f-casa.renta",
+   "sourceId": "cta-caja",
+   "id": "l1-0035"
+  },
+  {
+   "fecha": "2026-10-04",
+   "kind": "expense-fixed",
+   "concept": "Luz del taller",
+   "monto": 138000,
+   "moneda": "NIO",
+   "categoryId": "f-casa",
+   "subId": "f-casa.servicios",
+   "sourceId": "cta-caja",
+   "id": "l1-0036"
+  },
+  {
+   "fecha": "2026-10-07",
+   "kind": "expense-fixed",
+   "concept": "Despensa de la casa",
+   "monto": 198000,
+   "moneda": "NIO",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "sourceId": "cta-caja",
+   "id": "l1-0037"
+  },
+  {
+   "fecha": "2026-09-02",
+   "kind": "expense-fixed",
+   "concept": "Renta del taller",
+   "monto": 800000,
+   "moneda": "NIO",
+   "categoryId": "f-casa",
+   "subId": "f-casa.renta",
+   "sourceId": "cta-caja",
+   "id": "l1-0038"
+  },
+  {
+   "fecha": "2026-08-02",
+   "kind": "expense-fixed",
+   "concept": "Renta del taller",
+   "monto": 800000,
+   "moneda": "NIO",
+   "categoryId": "f-casa",
+   "subId": "f-casa.renta",
+   "sourceId": "cta-caja",
+   "id": "l1-0039"
+  },
+  {
+   "fecha": "2026-07-02",
+   "kind": "expense-fixed",
+   "concept": "Renta del taller",
+   "monto": 800000,
+   "moneda": "NIO",
+   "categoryId": "f-casa",
+   "subId": "f-casa.renta",
+   "sourceId": "cta-caja",
+   "id": "l1-0040"
+  },
+  {
+   "fecha": "2026-06-02",
+   "kind": "expense-fixed",
+   "concept": "Renta del taller",
+   "monto": 800000,
+   "moneda": "NIO",
+   "categoryId": "f-casa",
+   "subId": "f-casa.renta",
+   "sourceId": "cta-caja",
+   "id": "l1-0041"
+  },
+  {
+   "fecha": "2026-06-10",
+   "kind": "expense-fixed",
+   "concept": "Cuota Cooperativa El Yunque",
+   "monto": 420000,
+   "moneda": "NIO",
+   "categoryId": "f-creditos",
+   "subId": "f-creditos.personal",
+   "sourceId": "cta-caja",
+   "loanId": "loan-yunque",
+   "id": "l1-0042"
+  },
+  {
+   "fecha": "2026-07-10",
+   "kind": "expense-fixed",
+   "concept": "Cuota Cooperativa El Yunque",
+   "monto": 420000,
+   "moneda": "NIO",
+   "categoryId": "f-creditos",
+   "subId": "f-creditos.personal",
+   "sourceId": "cta-caja",
+   "loanId": "loan-yunque",
+   "id": "l1-0043"
+  },
+  {
+   "fecha": "2026-08-10",
+   "kind": "expense-fixed",
+   "concept": "Cuota Cooperativa El Yunque",
+   "monto": 420000,
+   "moneda": "NIO",
+   "categoryId": "f-creditos",
+   "subId": "f-creditos.personal",
+   "sourceId": "cta-caja",
+   "loanId": "loan-yunque",
+   "id": "l1-0044"
+  },
+  {
+   "fecha": "2026-09-10",
+   "kind": "expense-fixed",
+   "concept": "Cuota Cooperativa El Yunque",
+   "monto": 420000,
+   "moneda": "NIO",
+   "categoryId": "f-creditos",
+   "subId": "f-creditos.personal",
+   "sourceId": "cta-caja",
+   "loanId": "loan-yunque",
+   "id": "l1-0045"
+  },
+  {
+   "fecha": "2026-10-10",
+   "kind": "expense-fixed",
+   "concept": "Cuota Cooperativa El Yunque",
+   "monto": 420000,
+   "moneda": "NIO",
+   "categoryId": "f-creditos",
+   "subId": "f-creditos.personal",
+   "sourceId": "cta-caja",
+   "loanId": "loan-yunque",
+   "id": "l1-0046"
+  },
+  {
+   "fecha": "2026-11-10",
+   "kind": "expense-fixed",
+   "concept": "Cuota Cooperativa El Yunque",
+   "monto": 420000,
+   "moneda": "NIO",
+   "categoryId": "f-creditos",
+   "subId": "f-creditos.personal",
+   "sourceId": "cta-caja",
+   "loanId": "loan-yunque",
+   "id": "l1-0047"
+  },
+  {
+   "fecha": "2026-11-14",
+   "kind": "expense-variable",
+   "concept": "Envio a Tia Nubia",
+   "monto": 150000,
+   "moneda": "NIO",
+   "categoryId": "v-remesas",
+   "subId": "v-remesas.envios",
+   "sourceId": "cta-caja",
+   "to": "rp-nubia",
+   "id": "l1-0048"
+  },
+  {
+   "fecha": "2026-10-14",
+   "kind": "expense-variable",
+   "concept": "Envio a Tia Nubia",
+   "monto": 150000,
+   "moneda": "NIO",
+   "categoryId": "v-remesas",
+   "subId": "v-remesas.envios",
+   "sourceId": "cta-caja",
+   "to": "rp-nubia",
+   "id": "l1-0049"
+  },
+  {
+   "fecha": "2026-11-11",
+   "kind": "expense-fixed",
+   "concept": "Apartado emergencia",
+   "monto": 80000,
+   "moneda": "NIO",
+   "categoryId": "f-ahorro",
+   "subId": "f-ahorro.emergencia",
+   "sourceId": "cta-rep",
+   "seriesId": "ser-emerg",
+   "fund": "aparte",
+   "id": "l1-0050"
+  },
+  {
+   "fecha": "2026-10-11",
+   "kind": "expense-fixed",
+   "concept": "Apartado emergencia",
+   "monto": 80000,
+   "moneda": "NIO",
+   "categoryId": "f-ahorro",
+   "subId": "f-ahorro.emergencia",
+   "sourceId": "cta-rep",
+   "seriesId": "ser-emerg",
+   "fund": "aparte",
+   "id": "l1-0051"
+  },
+  {
+   "fecha": "2026-11-09",
+   "kind": "income-variable",
+   "concept": "Propina en dolares",
+   "monto": 2000,
+   "moneda": "USD",
+   "categoryId": "",
+   "sourceId": "cta-caja",
+   "id": "l1-0052"
+  }
+ ],
+ "huecos_nombres": {
+  "cuenta": "Banco del Farallon",
+  "persona": "Primo Zacarías",
+  "categoria": "jardineria lunar",
+  "prestamo": "Prestamo del cometa"
+ },
+ "proporcion_huecos": 0.1
+}

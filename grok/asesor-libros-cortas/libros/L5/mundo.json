@@ -1,0 +1,313 @@
+{
+ "id": "L5",
+ "nombre": "Casa de remesas",
+ "oficio": "costura y remesas",
+ "hoy": "2026-09-15",
+ "lang": "es",
+ "display": "NIO",
+ "voz": "casa que vive de giros, nombra personas",
+ "cuentas": [
+  {
+   "id": "cta-casa",
+   "nombre": "Cuenta de la casa",
+   "kind": "checking",
+   "moneda": "NIO",
+   "saldo": 540000
+  },
+  {
+   "id": "cta-giro",
+   "nombre": "Giros en dolares",
+   "kind": "checking",
+   "moneda": "USD",
+   "saldo": 28500
+  }
+ ],
+ "sin_cuentas": false,
+ "prestamos": [],
+ "tarjetas": [],
+ "prestados": [],
+ "remitPeople": [
+  {
+   "id": "rp-sira",
+   "name": "Abuela Sira"
+  },
+  {
+   "id": "rp-dario",
+   "name": "Primo Dario"
+  }
+ ],
+ "people": [
+  {
+   "id": "pe-sira",
+   "name": "Abuela Sira",
+   "birthday": "1949-11-02",
+   "dates": [],
+   "note": ""
+  },
+  {
+   "id": "pe-dario",
+   "name": "Primo Dario",
+   "birthday": "1994-04-18",
+   "dates": [],
+   "note": ""
+  },
+  {
+   "id": "pe-quino",
+   "name": "Hermano Quino",
+   "birthday": "1988-01-09",
+   "dates": [],
+   "note": ""
+  }
+ ],
+ "lineas": [
+  {
+   "fecha": "2026-06-05",
+   "kind": "income-variable",
+   "concept": "Remesa de Hermano Quino",
+   "monto": 22000,
+   "moneda": "USD",
+   "categoryId": "",
+   "sourceId": "cta-giro",
+   "id": "l5-0001"
+  },
+  {
+   "fecha": "2026-06-07",
+   "kind": "expense-variable",
+   "concept": "Envio a Abuela Sira",
+   "monto": 8000,
+   "moneda": "USD",
+   "categoryId": "v-remesas",
+   "subId": "v-remesas.envios",
+   "sourceId": "cta-giro",
+   "to": "rp-sira",
+   "id": "l5-0002"
+  },
+  {
+   "fecha": "2026-06-12",
+   "kind": "expense-variable",
+   "concept": "Envio a Primo Dario",
+   "monto": 45000,
+   "moneda": "NIO",
+   "categoryId": "v-remesas",
+   "subId": "v-remesas.envios",
+   "sourceId": "cta-casa",
+   "to": "rp-dario",
+   "id": "l5-0003"
+  },
+  {
+   "fecha": "2026-06-01",
+   "kind": "expense-fixed",
+   "concept": "Renta",
+   "monto": 420000,
+   "moneda": "NIO",
+   "categoryId": "f-casa",
+   "subId": "f-casa.renta",
+   "sourceId": "cta-casa",
+   "id": "l5-0004"
+  },
+  {
+   "fecha": "2026-06-03",
+   "kind": "income-fixed",
+   "concept": "Costura por encargo",
+   "monto": 180000,
+   "moneda": "NIO",
+   "categoryId": "",
+   "sourceId": "cta-casa",
+   "id": "l5-0005"
+  },
+  {
+   "fecha": "2026-07-05",
+   "kind": "income-variable",
+   "concept": "Remesa de Hermano Quino",
+   "monto": 22000,
+   "moneda": "USD",
+   "categoryId": "",
+   "sourceId": "cta-giro",
+   "id": "l5-0006"
+  },
+  {
+   "fecha": "2026-07-07",
+   "kind": "expense-variable",
+   "concept": "Envio a Abuela Sira",
+   "monto": 8000,
+   "moneda": "USD",
+   "categoryId": "v-remesas",
+   "subId": "v-remesas.envios",
+   "sourceId": "cta-giro",
+   "to": "rp-sira",
+   "id": "l5-0007"
+  },
+  {
+   "fecha": "2026-07-12",
+   "kind": "expense-variable",
+   "concept": "Envio a Primo Dario",
+   "monto": 45000,
+   "moneda": "NIO",
+   "categoryId": "v-remesas",
+   "subId": "v-remesas.envios",
+   "sourceId": "cta-casa",
+   "to": "rp-dario",
+   "id": "l5-0008"
+  },
+  {
+   "fecha": "2026-07-01",
+   "kind": "expense-fixed",
+   "concept": "Renta",
+   "monto": 420000,
+   "moneda": "NIO",
+   "categoryId": "f-casa",
+   "subId": "f-casa.renta",
+   "sourceId": "cta-casa",
+   "id": "l5-0009"
+  },
+  {
+   "fecha": "2026-07-03",
+   "kind": "income-fixed",
+   "concept": "Costura por encargo",
+   "monto": 180000,
+   "moneda": "NIO",
+   "categoryId": "",
+   "sourceId": "cta-casa",
+   "id": "l5-0010"
+  },
+  {
+   "fecha": "2026-08-05",
+   "kind": "income-variable",
+   "concept": "Remesa de Hermano Quino",
+   "monto": 22000,
+   "moneda": "USD",
+   "categoryId": "",
+   "sourceId": "cta-giro",
+   "id": "l5-0011"
+  },
+  {
+   "fecha": "2026-08-07",
+   "kind": "expense-variable",
+   "concept": "Envio a Abuela Sira",
+   "monto": 8000,
+   "moneda": "USD",
+   "categoryId": "v-remesas",
+   "subId": "v-remesas.envios",
+   "sourceId": "cta-giro",
+   "to": "rp-sira",
+   "id": "l5-0012"
+  },
+  {
+   "fecha": "2026-08-12",
+   "kind": "expense-variable",
+   "concept": "Envio a Primo Dario",
+   "monto": 45000,
+   "moneda": "NIO",
+   "categoryId": "v-remesas",
+   "subId": "v-remesas.envios",
+   "sourceId": "cta-casa",
+   "to": "rp-dario",
+   "id": "l5-0013"
+  },
+  {
+   "fecha": "2026-08-01",
+   "kind": "expense-fixed",
+   "concept": "Renta",
+   "monto": 420000,
+   "moneda": "NIO",
+   "categoryId": "f-casa",
+   "subId": "f-casa.renta",
+   "sourceId": "cta-casa",
+   "id": "l5-0014"
+  },
+  {
+   "fecha": "2026-08-03",
+   "kind": "income-fixed",
+   "concept": "Costura por encargo",
+   "monto": 180000,
+   "moneda": "NIO",
+   "categoryId": "",
+   "sourceId": "cta-casa",
+   "id": "l5-0015"
+  },
+  {
+   "fecha": "2026-09-05",
+   "kind": "income-variable",
+   "concept": "Remesa de Hermano Quino",
+   "monto": 22000,
+   "moneda": "USD",
+   "categoryId": "",
+   "sourceId": "cta-giro",
+   "id": "l5-0016"
+  },
+  {
+   "fecha": "2026-09-07",
+   "kind": "expense-variable",
+   "concept": "Envio a Abuela Sira",
+   "monto": 8000,
+   "moneda": "USD",
+   "categoryId": "v-remesas",
+   "subId": "v-remesas.envios",
+   "sourceId": "cta-giro",
+   "to": "rp-sira",
+   "id": "l5-0017"
+  },
+  {
+   "fecha": "2026-09-12",
+   "kind": "expense-variable",
+   "concept": "Envio a Primo Dario",
+   "monto": 45000,
+   "moneda": "NIO",
+   "categoryId": "v-remesas",
+   "subId": "v-remesas.envios",
+   "sourceId": "cta-casa",
+   "to": "rp-dario",
+   "id": "l5-0018"
+  },
+  {
+   "fecha": "2026-09-01",
+   "kind": "expense-fixed",
+   "concept": "Renta",
+   "monto": 420000,
+   "moneda": "NIO",
+   "categoryId": "f-casa",
+   "subId": "f-casa.renta",
+   "sourceId": "cta-casa",
+   "id": "l5-0019"
+  },
+  {
+   "fecha": "2026-09-03",
+   "kind": "income-fixed",
+   "concept": "Costura por encargo",
+   "monto": 180000,
+   "moneda": "NIO",
+   "categoryId": "",
+   "sourceId": "cta-casa",
+   "id": "l5-0020"
+  },
+  {
+   "fecha": "2026-09-10",
+   "kind": "expense-variable",
+   "concept": "Mercado",
+   "monto": 67000,
+   "moneda": "NIO",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "sourceId": "cta-casa",
+   "id": "l5-0021"
+  },
+  {
+   "fecha": "2026-09-14",
+   "kind": "expense-variable",
+   "concept": "Cafe",
+   "monto": 2500,
+   "moneda": "NIO",
+   "categoryId": "v-hormiga",
+   "subId": "v-hormiga.cafe",
+   "sourceId": "cta-casa",
+   "id": "l5-0022"
+  }
+ ],
+ "huecos_nombres": {
+  "cuenta": "Cuenta del muelle",
+  "persona": "Tio Que No Existe",
+  "categoria": "colegio privado",
+  "prestamo": "Prestamo del coyote"
+ },
+ "proporcion_huecos": 0.1
+}

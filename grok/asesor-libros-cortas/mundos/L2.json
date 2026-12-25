@@ -1,0 +1,1333 @@
+{
+ "id": "L2",
+ "nombre": "Panaderia Masa Clara",
+ "oficio": "panadera",
+ "hoy": "2026-12-10",
+ "lang": "es",
+ "display": "USD",
+ "voz": "panadera, frases cortas de caja",
+ "cuentas": [],
+ "sin_cuentas": true,
+ "prestamos": [],
+ "tarjetas": [],
+ "prestados": [],
+ "remitPeople": [],
+ "people": [],
+ "lineas": [
+  {
+   "fecha": "2026-10-01",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 4237,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0001"
+  },
+  {
+   "fecha": "2026-10-01",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1650,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0002"
+  },
+  {
+   "fecha": "2026-10-02",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 4274,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0003"
+  },
+  {
+   "fecha": "2026-10-02",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1700,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0004"
+  },
+  {
+   "fecha": "2026-10-03",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 4311,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0005"
+  },
+  {
+   "fecha": "2026-10-03",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1750,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0006"
+  },
+  {
+   "fecha": "2026-10-04",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 4348,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0007"
+  },
+  {
+   "fecha": "2026-10-05",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 4385,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0008"
+  },
+  {
+   "fecha": "2026-10-05",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1600,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0009"
+  },
+  {
+   "fecha": "2026-10-06",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 4422,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0010"
+  },
+  {
+   "fecha": "2026-10-06",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1650,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0011"
+  },
+  {
+   "fecha": "2026-10-07",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 4459,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0012"
+  },
+  {
+   "fecha": "2026-10-07",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1700,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0013"
+  },
+  {
+   "fecha": "2026-10-08",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 4496,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0014"
+  },
+  {
+   "fecha": "2026-10-08",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1750,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0015"
+  },
+  {
+   "fecha": "2026-10-09",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 4533,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0016"
+  },
+  {
+   "fecha": "2026-10-09",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1800,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0017"
+  },
+  {
+   "fecha": "2026-10-10",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 4570,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0018"
+  },
+  {
+   "fecha": "2026-10-10",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1600,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0019"
+  },
+  {
+   "fecha": "2026-10-11",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 4607,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0020"
+  },
+  {
+   "fecha": "2026-10-12",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 4644,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0021"
+  },
+  {
+   "fecha": "2026-10-12",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1700,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0022"
+  },
+  {
+   "fecha": "2026-10-13",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 4681,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0023"
+  },
+  {
+   "fecha": "2026-10-13",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1750,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0024"
+  },
+  {
+   "fecha": "2026-10-14",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 4718,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0025"
+  },
+  {
+   "fecha": "2026-10-14",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1800,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0026"
+  },
+  {
+   "fecha": "2026-10-15",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 4755,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0027"
+  },
+  {
+   "fecha": "2026-10-15",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1600,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0028"
+  },
+  {
+   "fecha": "2026-10-16",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 4792,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0029"
+  },
+  {
+   "fecha": "2026-10-16",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1650,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0030"
+  },
+  {
+   "fecha": "2026-10-17",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 4829,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0031"
+  },
+  {
+   "fecha": "2026-10-17",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1700,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0032"
+  },
+  {
+   "fecha": "2026-10-18",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 4866,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0033"
+  },
+  {
+   "fecha": "2026-10-19",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 4903,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0034"
+  },
+  {
+   "fecha": "2026-10-19",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1800,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0035"
+  },
+  {
+   "fecha": "2026-10-20",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 4940,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0036"
+  },
+  {
+   "fecha": "2026-10-20",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1600,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0037"
+  },
+  {
+   "fecha": "2026-10-21",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 4977,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0038"
+  },
+  {
+   "fecha": "2026-10-21",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1650,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0039"
+  },
+  {
+   "fecha": "2026-10-22",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 5014,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0040"
+  },
+  {
+   "fecha": "2026-10-22",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1700,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0041"
+  },
+  {
+   "fecha": "2026-10-23",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 5051,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0042"
+  },
+  {
+   "fecha": "2026-10-23",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1750,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0043"
+  },
+  {
+   "fecha": "2026-10-24",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 5088,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0044"
+  },
+  {
+   "fecha": "2026-10-24",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1800,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0045"
+  },
+  {
+   "fecha": "2026-10-25",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 5125,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0046"
+  },
+  {
+   "fecha": "2026-10-26",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 5162,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0047"
+  },
+  {
+   "fecha": "2026-10-26",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1650,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0048"
+  },
+  {
+   "fecha": "2026-10-27",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 5199,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0049"
+  },
+  {
+   "fecha": "2026-10-27",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1700,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0050"
+  },
+  {
+   "fecha": "2026-10-28",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 5236,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0051"
+  },
+  {
+   "fecha": "2026-10-28",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1750,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0052"
+  },
+  {
+   "fecha": "2026-10-29",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 5273,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0053"
+  },
+  {
+   "fecha": "2026-10-29",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1800,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0054"
+  },
+  {
+   "fecha": "2026-10-30",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 5310,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0055"
+  },
+  {
+   "fecha": "2026-10-30",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1600,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0056"
+  },
+  {
+   "fecha": "2026-10-31",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 5347,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0057"
+  },
+  {
+   "fecha": "2026-10-31",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1650,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0058"
+  },
+  {
+   "fecha": "2026-11-01",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 4237,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0059"
+  },
+  {
+   "fecha": "2026-11-02",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 4274,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0060"
+  },
+  {
+   "fecha": "2026-11-02",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1700,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0061"
+  },
+  {
+   "fecha": "2026-11-03",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 4311,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0062"
+  },
+  {
+   "fecha": "2026-11-03",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1750,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0063"
+  },
+  {
+   "fecha": "2026-11-04",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 4348,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0064"
+  },
+  {
+   "fecha": "2026-11-04",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1800,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0065"
+  },
+  {
+   "fecha": "2026-11-05",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 4385,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0066"
+  },
+  {
+   "fecha": "2026-11-05",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1600,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0067"
+  },
+  {
+   "fecha": "2026-11-06",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 4422,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0068"
+  },
+  {
+   "fecha": "2026-11-06",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1650,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0069"
+  },
+  {
+   "fecha": "2026-11-07",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 4459,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0070"
+  },
+  {
+   "fecha": "2026-11-07",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1700,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0071"
+  },
+  {
+   "fecha": "2026-11-08",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 4496,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0072"
+  },
+  {
+   "fecha": "2026-11-09",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 4533,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0073"
+  },
+  {
+   "fecha": "2026-11-09",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1800,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0074"
+  },
+  {
+   "fecha": "2026-11-10",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 4570,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0075"
+  },
+  {
+   "fecha": "2026-11-10",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1600,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0076"
+  },
+  {
+   "fecha": "2026-11-11",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 4607,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0077"
+  },
+  {
+   "fecha": "2026-11-11",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1650,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0078"
+  },
+  {
+   "fecha": "2026-11-12",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 4644,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0079"
+  },
+  {
+   "fecha": "2026-11-12",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1700,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0080"
+  },
+  {
+   "fecha": "2026-11-13",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 4681,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0081"
+  },
+  {
+   "fecha": "2026-11-13",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1750,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0082"
+  },
+  {
+   "fecha": "2026-11-14",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 4718,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0083"
+  },
+  {
+   "fecha": "2026-11-14",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1800,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0084"
+  },
+  {
+   "fecha": "2026-11-15",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 4755,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0085"
+  },
+  {
+   "fecha": "2026-11-16",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 4792,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0086"
+  },
+  {
+   "fecha": "2026-11-16",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1650,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0087"
+  },
+  {
+   "fecha": "2026-11-17",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 4829,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0088"
+  },
+  {
+   "fecha": "2026-11-17",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1700,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0089"
+  },
+  {
+   "fecha": "2026-11-18",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 4866,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0090"
+  },
+  {
+   "fecha": "2026-11-18",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1750,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0091"
+  },
+  {
+   "fecha": "2026-11-19",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 4903,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0092"
+  },
+  {
+   "fecha": "2026-11-19",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1800,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0093"
+  },
+  {
+   "fecha": "2026-11-20",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 4940,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0094"
+  },
+  {
+   "fecha": "2026-11-20",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1600,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0095"
+  },
+  {
+   "fecha": "2026-11-21",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 4977,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0096"
+  },
+  {
+   "fecha": "2026-11-21",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1650,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0097"
+  },
+  {
+   "fecha": "2026-11-22",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 5014,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0098"
+  },
+  {
+   "fecha": "2026-11-23",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 5051,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0099"
+  },
+  {
+   "fecha": "2026-11-23",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1750,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0100"
+  },
+  {
+   "fecha": "2026-11-24",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 5088,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0101"
+  },
+  {
+   "fecha": "2026-11-24",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1800,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0102"
+  },
+  {
+   "fecha": "2026-11-25",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 5125,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0103"
+  },
+  {
+   "fecha": "2026-11-25",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1600,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0104"
+  },
+  {
+   "fecha": "2026-11-26",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 5162,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0105"
+  },
+  {
+   "fecha": "2026-11-26",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1650,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0106"
+  },
+  {
+   "fecha": "2026-11-27",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 5199,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0107"
+  },
+  {
+   "fecha": "2026-11-27",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1700,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0108"
+  },
+  {
+   "fecha": "2026-11-28",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 5236,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0109"
+  },
+  {
+   "fecha": "2026-11-28",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1750,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0110"
+  },
+  {
+   "fecha": "2026-11-29",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 5273,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0111"
+  },
+  {
+   "fecha": "2026-11-30",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 5310,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0112"
+  },
+  {
+   "fecha": "2026-11-30",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1600,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0113"
+  },
+  {
+   "fecha": "2026-12-01",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 4237,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0114"
+  },
+  {
+   "fecha": "2026-12-01",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1650,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0115"
+  },
+  {
+   "fecha": "2026-12-02",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 4274,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0116"
+  },
+  {
+   "fecha": "2026-12-02",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1700,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0117"
+  },
+  {
+   "fecha": "2026-12-03",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 4311,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0118"
+  },
+  {
+   "fecha": "2026-12-03",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1750,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0119"
+  },
+  {
+   "fecha": "2026-12-04",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 4348,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0120"
+  },
+  {
+   "fecha": "2026-12-04",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1800,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0121"
+  },
+  {
+   "fecha": "2026-12-05",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 4385,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0122"
+  },
+  {
+   "fecha": "2026-12-05",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1600,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0123"
+  },
+  {
+   "fecha": "2026-12-06",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 4422,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0124"
+  },
+  {
+   "fecha": "2026-12-07",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 4459,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0125"
+  },
+  {
+   "fecha": "2026-12-07",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1700,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0126"
+  },
+  {
+   "fecha": "2026-12-08",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 4496,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0127"
+  },
+  {
+   "fecha": "2026-12-08",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1750,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0128"
+  },
+  {
+   "fecha": "2026-12-09",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 4533,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0129"
+  },
+  {
+   "fecha": "2026-12-09",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1800,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0130"
+  },
+  {
+   "fecha": "2026-12-10",
+   "kind": "income-variable",
+   "concept": "Venta de pan",
+   "monto": 4570,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0131"
+  },
+  {
+   "fecha": "2026-12-10",
+   "kind": "expense-variable",
+   "concept": "Harina y levadura",
+   "monto": 1600,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l2-0132"
+  },
+  {
+   "fecha": "2026-12-01",
+   "kind": "expense-fixed",
+   "concept": "Renta del local",
+   "monto": 18000,
+   "moneda": "USD",
+   "categoryId": "f-casa",
+   "subId": "f-casa.renta",
+   "id": "l2-0133"
+  },
+  {
+   "fecha": "2026-11-01",
+   "kind": "expense-fixed",
+   "concept": "Renta del local",
+   "monto": 18000,
+   "moneda": "USD",
+   "categoryId": "f-casa",
+   "subId": "f-casa.renta",
+   "id": "l2-0134"
+  },
+  {
+   "fecha": "2026-10-01",
+   "kind": "expense-fixed",
+   "concept": "Renta del local",
+   "monto": 18000,
+   "moneda": "USD",
+   "categoryId": "f-casa",
+   "subId": "f-casa.renta",
+   "id": "l2-0135"
+  },
+  {
+   "fecha": "2026-12-03",
+   "kind": "expense-fixed",
+   "concept": "Luz del horno",
+   "monto": 5400,
+   "moneda": "USD",
+   "categoryId": "f-casa",
+   "subId": "f-casa.servicios",
+   "id": "l2-0136"
+  },
+  {
+   "fecha": "2026-12-05",
+   "kind": "income-variable",
+   "concept": "Venta de quequis",
+   "monto": 3500,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l2-0137"
+  },
+  {
+   "fecha": "2026-12-04",
+   "kind": "expense-variable",
+   "concept": "Pasaje en bus",
+   "monto": 1500,
+   "moneda": "NIO",
+   "categoryId": "f-transporte",
+   "subId": "f-transporte.publico",
+   "id": "l2-0138"
+  }
+ ],
+ "huecos_nombres": {
+  "cuenta": "Cuenta Bahia Inventada",
+  "persona": "Cliente Fantasma",
+  "categoria": "repuestos de tractor",
+  "prestamo": "Deuda del molino"
+ },
+ "proporcion_huecos": 0.12
+}

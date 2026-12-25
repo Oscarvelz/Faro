@@ -1,0 +1,32 @@
+{
+ "formas_mano": 79,
+ "combinado": 921,
+ "n": 1000,
+ "huecos": 196,
+ "sin_adjudicar": 0,
+ "por_idioma": {
+  "es": 678,
+  "en": 322
+ },
+ "por_voz": {
+  "canonica": 257,
+  "informal": 257,
+  "fragmentada": 169,
+  "dedo": 187,
+  "dictado": 130
+ },
+ "por_tema": {
+  "hueco": 196,
+  "ingreso": 294,
+  "gasto": 316,
+  "queda": 43,
+  "tengo": 40,
+  "fuente": 69,
+  "venta": 8,
+  "promedio": 17,
+  "porcentaje": 17
+ },
+ "preludio": 602,
+ "periodo_nombrado": 719,
+ "huecos_objetivo": 180
+}

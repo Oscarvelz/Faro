@@ -1,0 +1,248 @@
+{
+ "id": "L7",
+ "nombre": "Costura a domicilio",
+ "oficio": "costurera",
+ "hoy": "2026-07-12",
+ "lang": "es",
+ "display": "NIO",
+ "voz": "costurera, habla de encargos y de lo que le deben",
+ "cuentas": [],
+ "sin_cuentas": true,
+ "prestamos": [],
+ "tarjetas": [],
+ "prestados": [
+  {
+   "id": "lent-lila",
+   "person": "Vecina Lila",
+   "kind": "plain",
+   "amountMinor": 50000,
+   "currency": "NIO",
+   "aprBps": 0,
+   "startedOn": "2026-06-20",
+   "dueOn": "2026-08-20",
+   "note": "para tela"
+  }
+ ],
+ "remitPeople": [],
+ "people": [
+  {
+   "id": "pe-lila",
+   "name": "Vecina Lila",
+   "birthday": "1979-09-09",
+   "dates": [],
+   "note": ""
+  }
+ ],
+ "lineas": [
+  {
+   "fecha": "2026-05-04",
+   "kind": "income-variable",
+   "concept": "Venta de costura",
+   "monto": 180000,
+   "moneda": "NIO",
+   "categoryId": "",
+   "id": "l7-0001"
+  },
+  {
+   "fecha": "2026-05-11",
+   "kind": "income-variable",
+   "concept": "Venta de costura",
+   "monto": 95000,
+   "moneda": "NIO",
+   "categoryId": "",
+   "id": "l7-0002"
+  },
+  {
+   "fecha": "2026-05-19",
+   "kind": "income-variable",
+   "concept": "Venta de costura",
+   "monto": 240000,
+   "moneda": "NIO",
+   "categoryId": "",
+   "id": "l7-0003"
+  },
+  {
+   "fecha": "2026-05-27",
+   "kind": "income-variable",
+   "concept": "Venta de costura",
+   "monto": 70000,
+   "moneda": "NIO",
+   "categoryId": "",
+   "id": "l7-0004"
+  },
+  {
+   "fecha": "2026-06-03",
+   "kind": "income-variable",
+   "concept": "Venta de costura",
+   "monto": 210000,
+   "moneda": "NIO",
+   "categoryId": "",
+   "id": "l7-0005"
+  },
+  {
+   "fecha": "2026-06-14",
+   "kind": "income-variable",
+   "concept": "Venta de costura",
+   "monto": 130000,
+   "moneda": "NIO",
+   "categoryId": "",
+   "id": "l7-0006"
+  },
+  {
+   "fecha": "2026-06-22",
+   "kind": "income-variable",
+   "concept": "Venta de costura",
+   "monto": 165000,
+   "moneda": "NIO",
+   "categoryId": "",
+   "id": "l7-0007"
+  },
+  {
+   "fecha": "2026-07-02",
+   "kind": "income-variable",
+   "concept": "Venta de costura",
+   "monto": 88000,
+   "moneda": "NIO",
+   "categoryId": "",
+   "id": "l7-0008"
+  },
+  {
+   "fecha": "2026-07-08",
+   "kind": "income-variable",
+   "concept": "Venta de costura",
+   "monto": 155000,
+   "moneda": "NIO",
+   "categoryId": "",
+   "id": "l7-0009"
+  },
+  {
+   "fecha": "2026-07-11",
+   "kind": "income-variable",
+   "concept": "Venta de costura",
+   "monto": 120000,
+   "moneda": "NIO",
+   "categoryId": "",
+   "id": "l7-0010"
+  },
+  {
+   "fecha": "2026-05-06",
+   "kind": "expense-variable",
+   "concept": "Tela y hilo",
+   "monto": 42000,
+   "moneda": "NIO",
+   "categoryId": "v-personales",
+   "subId": "v-personales.ropa",
+   "id": "l7-0011"
+  },
+  {
+   "fecha": "2026-06-06",
+   "kind": "expense-variable",
+   "concept": "Tela y hilo",
+   "monto": 51000,
+   "moneda": "NIO",
+   "categoryId": "v-personales",
+   "subId": "v-personales.ropa",
+   "id": "l7-0012"
+  },
+  {
+   "fecha": "2026-07-06",
+   "kind": "expense-variable",
+   "concept": "Tela y hilo",
+   "monto": 38000,
+   "moneda": "NIO",
+   "categoryId": "v-personales",
+   "subId": "v-personales.ropa",
+   "id": "l7-0013"
+  },
+  {
+   "fecha": "2026-07-01",
+   "kind": "expense-fixed",
+   "concept": "Renta del cuarto",
+   "monto": 280000,
+   "moneda": "NIO",
+   "categoryId": "f-casa",
+   "subId": "f-casa.renta",
+   "id": "l7-0014"
+  },
+  {
+   "fecha": "2026-06-01",
+   "kind": "expense-fixed",
+   "concept": "Renta del cuarto",
+   "monto": 280000,
+   "moneda": "NIO",
+   "categoryId": "f-casa",
+   "subId": "f-casa.renta",
+   "id": "l7-0015"
+  },
+  {
+   "fecha": "2026-05-01",
+   "kind": "expense-fixed",
+   "concept": "Renta del cuarto",
+   "monto": 280000,
+   "moneda": "NIO",
+   "categoryId": "f-casa",
+   "subId": "f-casa.renta",
+   "id": "l7-0016"
+  },
+  {
+   "fecha": "2026-07-09",
+   "kind": "expense-fixed",
+   "concept": "Apartado Tela Nueva",
+   "monto": 60000,
+   "moneda": "NIO",
+   "categoryId": "f-ahorro",
+   "subId": "f-ahorro.meta",
+   "seriesId": "ser-tela",
+   "fund": "aparte",
+   "id": "l7-0017"
+  },
+  {
+   "fecha": "2026-06-09",
+   "kind": "expense-fixed",
+   "concept": "Apartado Tela Nueva",
+   "monto": 60000,
+   "moneda": "NIO",
+   "categoryId": "f-ahorro",
+   "subId": "f-ahorro.meta",
+   "seriesId": "ser-tela",
+   "fund": "aparte",
+   "id": "l7-0018"
+  },
+  {
+   "fecha": "2026-07-10",
+   "kind": "expense-variable",
+   "concept": "Pasaje",
+   "monto": 2000,
+   "moneda": "NIO",
+   "categoryId": "f-transporte",
+   "subId": "f-transporte.publico",
+   "id": "l7-0019"
+  },
+  {
+   "fecha": "2026-07-04",
+   "kind": "income-variable",
+   "concept": "Arreglo en dolares",
+   "monto": 1500,
+   "moneda": "USD",
+   "categoryId": "",
+   "id": "l7-0020"
+  },
+  {
+   "fecha": "2026-06-20",
+   "kind": "expense-variable",
+   "concept": "Prestamo a Vecina Lila",
+   "monto": 50000,
+   "moneda": "NIO",
+   "categoryId": "v-personales",
+   "subId": "v-personales.salud",
+   "id": "l7-0021"
+  }
+ ],
+ "huecos_nombres": {
+  "cuenta": "Cuenta de la feria",
+  "persona": "Cliente Sin Nombre",
+  "categoria": "gasolina",
+  "prestamo": "Deuda del banco"
+ },
+ "proporcion_huecos": 0.11
+}

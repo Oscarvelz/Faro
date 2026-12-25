@@ -1,0 +1,411 @@
+{
+ "id": "L6",
+ "nombre": "Deudas y tarjeta",
+ "oficio": "bodeguero",
+ "hoy": "2026-08-28",
+ "lang": "en",
+ "display": "USD",
+ "voz": "bodeguero bilingue, mezcla ingles de trabajo",
+ "cuentas": [
+  {
+   "id": "cta-pago",
+   "nombre": "Cuenta de pagos",
+   "kind": "checking",
+   "moneda": "USD",
+   "saldo": 91000
+  }
+ ],
+ "sin_cuentas": false,
+ "prestamos": [
+  {
+   "id": "loan-bruma",
+   "lender": "Financiera Bruma",
+   "who": "entity",
+   "kind": "plain",
+   "amountMinor": 114000,
+   "currency": "USD",
+   "aprBps": 0,
+   "takenOn": "2026-04-12",
+   "dueDay": 12,
+   "book": "fixed",
+   "note": "prestamo de moto de carga",
+   "cuotaMinor": 9500
+  }
+ ],
+ "tarjetas": [
+  {
+   "id": "card-nexo",
+   "name": "Nexo Azul",
+   "issuer": "Nexo",
+   "mark": "",
+   "color": "#224466",
+   "last4": "4412",
+   "currency": "USD",
+   "limitMinor": 80000,
+   "dueDay": 20,
+   "aprBps": 0,
+   "autopay": false,
+   "rewards": "",
+   "snaps": [
+    {
+     "on": "2026-08-28",
+     "at": "2026-08-28T12:00:00.000Z",
+     "balanceMinor": 12600,
+     "limitMinor": 80000,
+     "minMinor": 2500,
+     "dueOn": "2026-09-20",
+     "src": "manual"
+    }
+   ]
+  }
+ ],
+ "prestados": [],
+ "remitPeople": [],
+ "people": [],
+ "lineas": [
+  {
+   "fecha": "2026-05-01",
+   "kind": "income-fixed",
+   "concept": "Sueldo de bodega",
+   "monto": 78000,
+   "moneda": "USD",
+   "categoryId": "",
+   "sourceId": "cta-pago",
+   "id": "l6-0001"
+  },
+  {
+   "fecha": "2026-05-03",
+   "kind": "expense-fixed",
+   "concept": "Renta",
+   "monto": 32000,
+   "moneda": "USD",
+   "categoryId": "f-casa",
+   "subId": "f-casa.renta",
+   "sourceId": "cta-pago",
+   "id": "l6-0002"
+  },
+  {
+   "fecha": "2026-05-08",
+   "kind": "expense-variable",
+   "concept": "Super",
+   "monto": 14500,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "sourceId": "cta-pago",
+   "id": "l6-0003"
+  },
+  {
+   "fecha": "2026-05-12",
+   "kind": "expense-fixed",
+   "concept": "Cuota Financiera Bruma",
+   "monto": 9500,
+   "moneda": "USD",
+   "categoryId": "f-creditos",
+   "subId": "f-creditos.personal",
+   "sourceId": "cta-pago",
+   "loanId": "loan-bruma",
+   "id": "l6-0004"
+  },
+  {
+   "fecha": "2026-05-16",
+   "kind": "subscription",
+   "concept": "Cuota de telefono",
+   "monto": 2800,
+   "moneda": "USD",
+   "categoryId": "f-casa",
+   "subId": "f-casa.internet",
+   "sourceId": "cta-pago",
+   "id": "l6-0005"
+  },
+  {
+   "fecha": "2026-05-18",
+   "kind": "purchase",
+   "concept": "Compra en pulperia con Nexo Azul",
+   "monto": 4200,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l6-0006"
+  },
+  {
+   "fecha": "2026-05-20",
+   "kind": "expense-fixed",
+   "concept": "Pago tarjeta Nexo Azul",
+   "monto": 4200,
+   "moneda": "USD",
+   "categoryId": "f-creditos",
+   "subId": "f-creditos.tarjetas",
+   "sourceId": "cta-pago",
+   "cardId": "card-nexo",
+   "xfer": true,
+   "active": false,
+   "id": "l6-0007"
+  },
+  {
+   "fecha": "2026-06-01",
+   "kind": "income-fixed",
+   "concept": "Sueldo de bodega",
+   "monto": 78000,
+   "moneda": "USD",
+   "categoryId": "",
+   "sourceId": "cta-pago",
+   "id": "l6-0008"
+  },
+  {
+   "fecha": "2026-06-03",
+   "kind": "expense-fixed",
+   "concept": "Renta",
+   "monto": 32000,
+   "moneda": "USD",
+   "categoryId": "f-casa",
+   "subId": "f-casa.renta",
+   "sourceId": "cta-pago",
+   "id": "l6-0009"
+  },
+  {
+   "fecha": "2026-06-08",
+   "kind": "expense-variable",
+   "concept": "Super",
+   "monto": 14500,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "sourceId": "cta-pago",
+   "id": "l6-0010"
+  },
+  {
+   "fecha": "2026-06-12",
+   "kind": "expense-fixed",
+   "concept": "Cuota Financiera Bruma",
+   "monto": 9500,
+   "moneda": "USD",
+   "categoryId": "f-creditos",
+   "subId": "f-creditos.personal",
+   "sourceId": "cta-pago",
+   "loanId": "loan-bruma",
+   "id": "l6-0011"
+  },
+  {
+   "fecha": "2026-06-16",
+   "kind": "subscription",
+   "concept": "Cuota de telefono",
+   "monto": 2800,
+   "moneda": "USD",
+   "categoryId": "f-casa",
+   "subId": "f-casa.internet",
+   "sourceId": "cta-pago",
+   "id": "l6-0012"
+  },
+  {
+   "fecha": "2026-06-18",
+   "kind": "purchase",
+   "concept": "Compra en pulperia con Nexo Azul",
+   "monto": 4200,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l6-0013"
+  },
+  {
+   "fecha": "2026-06-20",
+   "kind": "expense-fixed",
+   "concept": "Pago tarjeta Nexo Azul",
+   "monto": 4200,
+   "moneda": "USD",
+   "categoryId": "f-creditos",
+   "subId": "f-creditos.tarjetas",
+   "sourceId": "cta-pago",
+   "cardId": "card-nexo",
+   "xfer": true,
+   "active": false,
+   "id": "l6-0014"
+  },
+  {
+   "fecha": "2026-07-01",
+   "kind": "income-fixed",
+   "concept": "Sueldo de bodega",
+   "monto": 78000,
+   "moneda": "USD",
+   "categoryId": "",
+   "sourceId": "cta-pago",
+   "id": "l6-0015"
+  },
+  {
+   "fecha": "2026-07-03",
+   "kind": "expense-fixed",
+   "concept": "Renta",
+   "monto": 32000,
+   "moneda": "USD",
+   "categoryId": "f-casa",
+   "subId": "f-casa.renta",
+   "sourceId": "cta-pago",
+   "id": "l6-0016"
+  },
+  {
+   "fecha": "2026-07-08",
+   "kind": "expense-variable",
+   "concept": "Super",
+   "monto": 14500,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "sourceId": "cta-pago",
+   "id": "l6-0017"
+  },
+  {
+   "fecha": "2026-07-12",
+   "kind": "expense-fixed",
+   "concept": "Cuota Financiera Bruma",
+   "monto": 9500,
+   "moneda": "USD",
+   "categoryId": "f-creditos",
+   "subId": "f-creditos.personal",
+   "sourceId": "cta-pago",
+   "loanId": "loan-bruma",
+   "id": "l6-0018"
+  },
+  {
+   "fecha": "2026-07-16",
+   "kind": "subscription",
+   "concept": "Cuota de telefono",
+   "monto": 2800,
+   "moneda": "USD",
+   "categoryId": "f-casa",
+   "subId": "f-casa.internet",
+   "sourceId": "cta-pago",
+   "id": "l6-0019"
+  },
+  {
+   "fecha": "2026-07-18",
+   "kind": "purchase",
+   "concept": "Compra en pulperia con Nexo Azul",
+   "monto": 4200,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l6-0020"
+  },
+  {
+   "fecha": "2026-07-20",
+   "kind": "expense-fixed",
+   "concept": "Pago tarjeta Nexo Azul",
+   "monto": 4200,
+   "moneda": "USD",
+   "categoryId": "f-creditos",
+   "subId": "f-creditos.tarjetas",
+   "sourceId": "cta-pago",
+   "cardId": "card-nexo",
+   "xfer": true,
+   "active": false,
+   "id": "l6-0021"
+  },
+  {
+   "fecha": "2026-08-01",
+   "kind": "income-fixed",
+   "concept": "Sueldo de bodega",
+   "monto": 78000,
+   "moneda": "USD",
+   "categoryId": "",
+   "sourceId": "cta-pago",
+   "id": "l6-0022"
+  },
+  {
+   "fecha": "2026-08-03",
+   "kind": "expense-fixed",
+   "concept": "Renta",
+   "monto": 32000,
+   "moneda": "USD",
+   "categoryId": "f-casa",
+   "subId": "f-casa.renta",
+   "sourceId": "cta-pago",
+   "id": "l6-0023"
+  },
+  {
+   "fecha": "2026-08-08",
+   "kind": "expense-variable",
+   "concept": "Super",
+   "monto": 14500,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "sourceId": "cta-pago",
+   "id": "l6-0024"
+  },
+  {
+   "fecha": "2026-08-12",
+   "kind": "expense-fixed",
+   "concept": "Cuota Financiera Bruma",
+   "monto": 9500,
+   "moneda": "USD",
+   "categoryId": "f-creditos",
+   "subId": "f-creditos.personal",
+   "sourceId": "cta-pago",
+   "loanId": "loan-bruma",
+   "id": "l6-0025"
+  },
+  {
+   "fecha": "2026-08-16",
+   "kind": "subscription",
+   "concept": "Cuota de telefono",
+   "monto": 2800,
+   "moneda": "USD",
+   "categoryId": "f-casa",
+   "subId": "f-casa.internet",
+   "sourceId": "cta-pago",
+   "id": "l6-0026"
+  },
+  {
+   "fecha": "2026-08-18",
+   "kind": "purchase",
+   "concept": "Compra en pulperia con Nexo Azul",
+   "monto": 4200,
+   "moneda": "USD",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l6-0027"
+  },
+  {
+   "fecha": "2026-08-20",
+   "kind": "expense-fixed",
+   "concept": "Pago tarjeta Nexo Azul",
+   "monto": 4200,
+   "moneda": "USD",
+   "categoryId": "f-creditos",
+   "subId": "f-creditos.tarjetas",
+   "sourceId": "cta-pago",
+   "cardId": "card-nexo",
+   "xfer": true,
+   "active": false,
+   "id": "l6-0028"
+  },
+  {
+   "fecha": "2026-08-22",
+   "kind": "expense-variable",
+   "concept": "Taxi",
+   "monto": 900,
+   "moneda": "USD",
+   "categoryId": "f-transporte",
+   "subId": "f-transporte.publico",
+   "sourceId": "cta-pago",
+   "id": "l6-0029"
+  },
+  {
+   "fecha": "2026-08-25",
+   "kind": "expense-variable",
+   "concept": "Cordobas de mercado",
+   "monto": 36000,
+   "moneda": "NIO",
+   "categoryId": "f-alimentos",
+   "subId": "f-alimentos.despensa",
+   "id": "l6-0030"
+  }
+ ],
+ "huecos_nombres": {
+  "cuenta": "Cuenta Polar",
+  "persona": "Cobrador Inventado",
+  "categoria": "veterinario",
+  "prestamo": "Prestamo del astillero"
+ },
+ "proporcion_huecos": 0.08
+}
