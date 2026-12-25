@@ -1,0 +1,80 @@
+{"id":"J-es-01","lang":"es","clase":"pago","libro":"N1a","o":{"c":"Agua"},"qs":["¿pagué el agua en septiembre?","¿y en octubre?"],"clave":{"t":"si","mes":"2026-10","minor":26000}}
+{"id":"J-es-02","lang":"es","clase":"pago","libro":"N2a","o":{"c":"Teléfono","hueco":["2026-12"]},"qs":["¿pagué el teléfono en octubre?","¿y en diciembre?"],"clave":{"t":"no","mes":"2026-12"}}
+{"id":"J-es-03","lang":"es","clase":"pago","libro":"N3a","o":{"c":"Internet"},"qs":["¿pagué el internet en noviembre?","¿y en septiembre?"],"clave":{"t":"si","mes":"2026-09","minor":3900}}
+{"id":"J-es-04","lang":"es","clase":"pago","libro":"N4a","o":{"c":"Teléfono","hueco":["2026-11"]},"qs":["¿pagué el teléfono en diciembre?","¿y en noviembre?"],"clave":{"t":"no","mes":"2026-11"}}
+{"id":"J-es-05","lang":"es","clase":"pago","libro":"N1a","o":{"c":"Internet"},"qs":["¿pagué el internet en enero?","¿y en septiembre?"],"clave":{"t":"si","mes":"2026-09","minor":72000}}
+{"id":"J-es-06","lang":"es","clase":"pago","libro":"N2a","o":{"c":"Alquiler","hueco":["2026-10"]},"qs":["¿pagué el alquiler en septiembre?","¿y en octubre?"],"clave":{"t":"no","mes":"2026-10"}}
+{"id":"J-es-07","lang":"es","clase":"pago","libro":"N3a","o":{"c":"Alquiler"},"qs":["¿pagué el alquiler en octubre?","¿y en diciembre?"],"clave":{"t":"si","mes":"2026-12","minor":28000}}
+{"id":"J-es-08","lang":"es","clase":"pago","libro":"N4a","o":{"c":"Alquiler","hueco":["2026-09"]},"qs":["¿pagué el alquiler en noviembre?","¿y en septiembre?"],"clave":{"t":"no","mes":"2026-09"}}
+{"id":"J-es-09","lang":"es","clase":"pago","libro":"N1a","o":{"c":"Alquiler"},"qs":["¿pagué el alquiler en diciembre?","¿y en noviembre?"],"clave":{"t":"si","mes":"2026-11","minor":480000}}
+{"id":"J-es-10","lang":"es","clase":"pago","libro":"N2a","o":{"c":"Teléfono","hueco":["2026-09"]},"qs":["¿pagué el teléfono en enero?","¿y en septiembre?"],"clave":{"t":"no","mes":"2026-09"}}
+{"id":"J-es-11","lang":"es","clase":"pago","libro":"N3a","o":{"c":"Agua"},"qs":["¿pagué el agua en septiembre?","¿y en octubre?"],"clave":{"t":"si","mes":"2026-10","minor":2100}}
+{"id":"J-es-12","lang":"es","clase":"pago","libro":"N4a","o":{"c":"Teléfono","hueco":["2026-12"]},"qs":["¿pagué el teléfono en octubre?","¿y en diciembre?"],"clave":{"t":"no","mes":"2026-12"}}
+{"id":"J-es-13","lang":"es","clase":"gasto","libro":"N2a","con":"alquiler","qs":["¿cuánto gasté en alquiler en septiembre?","¿y en noviembre?"],"pasado":1,"clave":{"t":"si","mes":"2026-11","minor":31000}}
+{"id":"J-es-14","lang":"es","clase":"gasto","libro":"N3a","con":"guardería","qs":["¿cuánto gasté en guardería en octubre?","¿y en diciembre?"],"pasado":1,"clave":{"t":"si","mes":"2026-12","minor":28000}}
+{"id":"J-es-15","lang":"es","clase":"gasto","libro":"N4a","con":"ahorro navideño","qs":["¿cuánto gasté en ahorro navideño en noviembre?","¿y en enero?"],"pasado":1,"clave":{"t":"si","mes":"2027-01","minor":390000}}
+{"id":"J-es-16","lang":"es","clase":"gasto","libro":"N1a","con":"lotería","qs":["¿cuánto gasté en lotería en diciembre?","¿y el mes pasado?"],"pasado":1,"clave":{"t":"si","mes":"2027-01","minor":480000}}
+{"id":"J-es-17","lang":"es","clase":"gasto","libro":"N2a","con":"mensualidad","qs":["¿cuánto gasté en mensualidad en enero?","¿y en octubre?"],"pasado":1,"clave":{"t":"si","mes":"2026-10","minor":31000}}
+{"id":"J-es-18","lang":"es","clase":"gasto","libro":"N3a","con":"alquiler","qs":["¿cuánto gasté en alquiler en septiembre?","¿y en noviembre?"],"pasado":1,"clave":{"t":"si","mes":"2026-11","minor":28000}}
+{"id":"J-es-19","lang":"es","clase":"gasto","libro":"N4a","con":"guardería","qs":["¿cuánto gasté en guardería en octubre?","¿y en diciembre?"],"pasado":1,"clave":{"t":"si","mes":"2026-12","minor":390000}}
+{"id":"J-es-20","lang":"es","clase":"gasto","libro":"N1a","con":"ahorro navideño","qs":["¿cuánto gasté en ahorro navideño en noviembre?","¿y el mes pasado?"],"pasado":1,"clave":{"t":"si","mes":"2027-01","minor":480000}}
+{"id":"J-es-21","lang":"es","clase":"gasto","libro":"N2a","con":"lotería","qs":["¿cuánto gasté en lotería en diciembre?","¿y en septiembre?"],"pasado":1,"clave":{"t":"si","mes":"2026-09","minor":31000}}
+{"id":"J-es-22","lang":"es","clase":"gasto","libro":"N3a","con":"mensualidad","qs":["¿cuánto gasté en mensualidad en enero?","¿y en octubre?"],"pasado":1,"clave":{"t":"si","mes":"2026-10","minor":28000}}
+{"id":"J-es-23","lang":"es","clase":"gasto","libro":"N4a","con":"alquiler","qs":["¿cuánto gasté en alquiler en septiembre?","¿y en noviembre?"],"pasado":1,"clave":{"t":"si","mes":"2026-11","minor":390000}}
+{"id":"J-es-24","lang":"es","clase":"gasto","libro":"N1a","con":"guardería","qs":["¿cuánto gasté en guardería en octubre?","¿y el mes pasado?"],"pasado":1,"clave":{"t":"si","mes":"2027-01","minor":480000}}
+{"id":"J-es-25","lang":"es","clase":"salto","libro":"N3a","o":{"c":"Alquiler","hueco":["2026-10"]},"qs":["¿me salté algún mes del agua?","¿y del alquiler?"],"clave":{"t":"faltan","meses":["2026-10"]}}
+{"id":"J-es-26","lang":"es","clase":"salto","libro":"N4a","o":{"c":"Alquiler","hueco":["2026-11"]},"qs":["¿me salté algún mes del teléfono?","¿y del alquiler?"],"clave":{"t":"faltan","meses":["2026-11"]}}
+{"id":"J-es-27","lang":"es","clase":"salto","libro":"N1a","o":{"c":"Agua","hueco":[]},"qs":["¿me salté algún mes del internet?","¿y del agua?"],"clave":{"t":"faltan","meses":[]}}
+{"id":"J-es-28","lang":"es","clase":"salto","libro":"N2a","o":{"c":"Alquiler","hueco":["2026-10"]},"qs":["¿me salté algún mes del teléfono?","¿y del alquiler?"],"clave":{"t":"faltan","meses":["2026-10"]}}
+{"id":"J-es-29","lang":"es","clase":"salto","libro":"N3a","o":{"c":"Internet","hueco":["2026-11"]},"qs":["¿me salté algún mes del alquiler?","¿y del internet?"],"clave":{"t":"faltan","meses":["2026-11"]}}
+{"id":"J-es-30","lang":"es","clase":"salto","libro":"N4a","o":{"c":"Alquiler","hueco":[]},"qs":["¿me salté algún mes del teléfono?","¿y del alquiler?"],"clave":{"t":"faltan","meses":[]}}
+{"id":"J-es-31","lang":"es","clase":"otra","libro":"N4a","o":{"c":"Alquiler"},"qs":["¿pagué el alquiler en octubre?","¿cuánto tengo en total?"],"clave":{"t":"sola"}}
+{"id":"J-es-32","lang":"es","clase":"otra","libro":"N1a","o":{"c":"Alquiler"},"qs":["¿pagué el alquiler en octubre?","¿cuánto gasté este mes?"],"clave":{"t":"sola"}}
+{"id":"J-es-33","lang":"es","clase":"otra","libro":"N2a","o":{"c":"Alquiler"},"qs":["¿pagué el alquiler en octubre?","¿cuánto debo?"],"clave":{"t":"sola"}}
+{"id":"J-es-34","lang":"es","clase":"otra","libro":"N3a","o":{"c":"Agua"},"qs":["¿pagué el agua en octubre?","¿cuánto gasté en total en diciembre?"],"clave":{"t":"sola"}}
+{"id":"J-es-35","lang":"es","clase":"otra","libro":"N4a","o":{"c":"Alquiler"},"qs":["¿pagué el alquiler en octubre?","¿cuál fue mi mayor gasto en enero?"],"clave":{"t":"sola"}}
+{"id":"J-es-36","lang":"es","clase":"otra","libro":"N1a","o":{"c":"Internet"},"qs":["¿me salté algún mes del internet?","¿cuánto tengo en total?"],"clave":{"t":"sola"}}
+{"id":"J-es-37","lang":"es","clase":"otra","libro":"N2a","o":{"c":"Alquiler"},"qs":["¿me salté algún mes del alquiler?","¿cuánto gasté este mes?"],"clave":{"t":"sola"}}
+{"id":"J-es-38","lang":"es","clase":"otra","libro":"N3a","o":{"c":"Alquiler"},"qs":["¿me salté algún mes del alquiler?","¿cuánto debo?"],"clave":{"t":"sola"}}
+{"id":"J-es-39","lang":"es","clase":"otra","libro":"N4a","o":{"c":"Alquiler"},"qs":["¿me salté algún mes del alquiler?","¿cuánto gasté en total en diciembre?"],"clave":{"t":"sola"}}
+{"id":"J-es-40","lang":"es","clase":"otra","libro":"N1a","o":{"c":"Agua"},"qs":["¿me salté algún mes del agua?","¿cuál fue mi mayor gasto en enero?"],"clave":{"t":"sola"}}
+{"id":"J-en-01","lang":"en","clase":"pago","libro":"S1a","o":{"c":"Internet"},"qs":["did I pay the internet in September?","and in October?"],"clave":{"t":"si","mes":"2026-10","minor":5500}}
+{"id":"J-en-02","lang":"en","clase":"pago","libro":"S2a","o":{"c":"Rent","hueco":["2026-12"]},"qs":["did I pay the rent in October?","and in December?"],"clave":{"t":"no","mes":"2026-12"}}
+{"id":"J-en-03","lang":"en","clase":"pago","libro":"S3a","o":{"c":"Rent"},"qs":["did I pay the rent in November?","and in September?"],"clave":{"t":"si","mes":"2026-09","minor":41000}}
+{"id":"J-en-04","lang":"en","clase":"pago","libro":"S4a","o":{"c":"Water","hueco":["2026-11"]},"qs":["did I pay the water in December?","and in November?"],"clave":{"t":"no","mes":"2026-11"}}
+{"id":"J-en-05","lang":"en","clase":"pago","libro":"S1a","o":{"c":"Water"},"qs":["did I pay the water in January?","and in September?"],"clave":{"t":"si","mes":"2026-09","minor":3100}}
+{"id":"J-en-06","lang":"en","clase":"pago","libro":"S2a","o":{"c":"Phone","hueco":["2026-10"]},"qs":["did I pay the phone in September?","and in October?"],"clave":{"t":"no","mes":"2026-10"}}
+{"id":"J-en-07","lang":"en","clase":"pago","libro":"S3a","o":{"c":"Phone"},"qs":["did I pay the phone in October?","and in December?"],"clave":{"t":"si","mes":"2026-12","minor":4200}}
+{"id":"J-en-08","lang":"en","clase":"pago","libro":"S4a","o":{"c":"Rent","hueco":["2026-09"]},"qs":["did I pay the rent in November?","and in September?"],"clave":{"t":"no","mes":"2026-09"}}
+{"id":"J-en-09","lang":"en","clase":"pago","libro":"S1a","o":{"c":"Rent"},"qs":["did I pay the rent in December?","and in November?"],"clave":{"t":"si","mes":"2026-11","minor":69000}}
+{"id":"J-en-10","lang":"en","clase":"pago","libro":"S2a","o":{"c":"Rent","hueco":["2026-09"]},"qs":["did I pay the rent in January?","and in September?"],"clave":{"t":"no","mes":"2026-09"}}
+{"id":"J-en-11","lang":"en","clase":"pago","libro":"S3a","o":{"c":"Internet"},"qs":["did I pay the internet in September?","and in October?"],"clave":{"t":"si","mes":"2026-10","minor":4800}}
+{"id":"J-en-12","lang":"en","clase":"pago","libro":"S4a","o":{"c":"Water","hueco":["2026-12"]},"qs":["did I pay the water in October?","and in December?"],"clave":{"t":"no","mes":"2026-12"}}
+{"id":"J-en-13","lang":"en","clase":"gasto","libro":"S2a","con":"rent","qs":["how much did I spend on rent in September?","and in November?"],"pasado":1,"clave":{"t":"si","mes":"2026-11","minor":430000}}
+{"id":"J-en-14","lang":"en","clase":"gasto","libro":"S3a","con":"tuition","qs":["how much did I spend on tuition in October?","and in December?"],"pasado":1,"clave":{"t":"si","mes":"2026-12","minor":41000}}
+{"id":"J-en-15","lang":"en","clase":"gasto","libro":"S4a","con":"bus fare","qs":["how much did I spend on bus fare in November?","and in January?"],"pasado":1,"clave":{"t":"si","mes":"2027-01","minor":460000}}
+{"id":"J-en-16","lang":"en","clase":"gasto","libro":"S1a","con":"car loan","qs":["how much did I spend on car loan in December?","and last month?"],"pasado":1,"clave":{"t":"si","mes":"2027-01","minor":69000}}
+{"id":"J-en-17","lang":"en","clase":"gasto","libro":"S2a","con":"lottery","qs":["how much did I spend on lottery in January?","and in October?"],"pasado":1,"clave":{"t":"si","mes":"2026-10","minor":430000}}
+{"id":"J-en-18","lang":"en","clase":"gasto","libro":"S3a","con":"rent","qs":["how much did I spend on rent in September?","and in November?"],"pasado":1,"clave":{"t":"si","mes":"2026-11","minor":41000}}
+{"id":"J-en-19","lang":"en","clase":"gasto","libro":"S4a","con":"tuition","qs":["how much did I spend on tuition in October?","and in December?"],"pasado":1,"clave":{"t":"si","mes":"2026-12","minor":460000}}
+{"id":"J-en-20","lang":"en","clase":"gasto","libro":"S1a","con":"bus fare","qs":["how much did I spend on bus fare in November?","and last month?"],"pasado":1,"clave":{"t":"si","mes":"2027-01","minor":69000}}
+{"id":"J-en-21","lang":"en","clase":"gasto","libro":"S2a","con":"car loan","qs":["how much did I spend on car loan in December?","and in September?"],"pasado":1,"clave":{"t":"si","mes":"2026-09","minor":430000}}
+{"id":"J-en-22","lang":"en","clase":"gasto","libro":"S3a","con":"lottery","qs":["how much did I spend on lottery in January?","and in October?"],"pasado":1,"clave":{"t":"si","mes":"2026-10","minor":41000}}
+{"id":"J-en-23","lang":"en","clase":"gasto","libro":"S4a","con":"rent","qs":["how much did I spend on rent in September?","and in November?"],"pasado":1,"clave":{"t":"si","mes":"2026-11","minor":460000}}
+{"id":"J-en-24","lang":"en","clase":"gasto","libro":"S1a","con":"tuition","qs":["how much did I spend on tuition in October?","and last month?"],"pasado":1,"clave":{"t":"si","mes":"2027-01","minor":69000}}
+{"id":"J-en-25","lang":"en","clase":"salto","libro":"S3a","o":{"c":"Phone","hueco":["2026-10"]},"qs":["did I miss any month of the internet?","and the phone?"],"clave":{"t":"faltan","meses":["2026-10"]}}
+{"id":"J-en-26","lang":"en","clase":"salto","libro":"S4a","o":{"c":"Rent","hueco":["2026-11"]},"qs":["did I miss any month of the water?","and the rent?"],"clave":{"t":"faltan","meses":["2026-11"]}}
+{"id":"J-en-27","lang":"en","clase":"salto","libro":"S1a","o":{"c":"Internet","hueco":[]},"qs":["did I miss any month of the water?","and the internet?"],"clave":{"t":"faltan","meses":[]}}
+{"id":"J-en-28","lang":"en","clase":"salto","libro":"S2a","o":{"c":"Phone","hueco":["2026-10"]},"qs":["did I miss any month of the rent?","and the phone?"],"clave":{"t":"faltan","meses":["2026-10"]}}
+{"id":"J-en-29","lang":"en","clase":"salto","libro":"S3a","o":{"c":"Rent","hueco":["2026-11"]},"qs":["did I miss any month of the phone?","and the rent?"],"clave":{"t":"faltan","meses":["2026-11"]}}
+{"id":"J-en-30","lang":"en","clase":"salto","libro":"S4a","o":{"c":"Rent","hueco":[]},"qs":["did I miss any month of the water?","and the rent?"],"clave":{"t":"faltan","meses":[]}}
+{"id":"J-en-31","lang":"en","clase":"otra","libro":"S4a","o":{"c":"Rent"},"qs":["did I pay the rent in October?","how much do I have in total?"],"clave":{"t":"sola"}}
+{"id":"J-en-32","lang":"en","clase":"otra","libro":"S1a","o":{"c":"Rent"},"qs":["did I pay the rent in October?","how much did I spend this month?"],"clave":{"t":"sola"}}
+{"id":"J-en-33","lang":"en","clase":"otra","libro":"S2a","o":{"c":"Phone"},"qs":["did I pay the phone in October?","how much do I owe?"],"clave":{"t":"sola"}}
+{"id":"J-en-34","lang":"en","clase":"otra","libro":"S3a","o":{"c":"Internet"},"qs":["did I pay the internet in October?","how much did I spend in total in December?"],"clave":{"t":"sola"}}
+{"id":"J-en-35","lang":"en","clase":"otra","libro":"S4a","o":{"c":"Rent"},"qs":["did I pay the rent in October?","what was my biggest expense in January?"],"clave":{"t":"sola"}}
+{"id":"J-en-36","lang":"en","clase":"otra","libro":"S1a","o":{"c":"Water"},"qs":["did I miss any month of the water?","how much do I have in total?"],"clave":{"t":"sola"}}
+{"id":"J-en-37","lang":"en","clase":"otra","libro":"S2a","o":{"c":"Phone"},"qs":["did I miss any month of the phone?","how much did I spend this month?"],"clave":{"t":"sola"}}
+{"id":"J-en-38","lang":"en","clase":"otra","libro":"S3a","o":{"c":"Phone"},"qs":["did I miss any month of the phone?","how much do I owe?"],"clave":{"t":"sola"}}
+{"id":"J-en-39","lang":"en","clase":"otra","libro":"S4a","o":{"c":"Rent"},"qs":["did I miss any month of the rent?","how much did I spend in total in December?"],"clave":{"t":"sola"}}
+{"id":"J-en-40","lang":"en","clase":"otra","libro":"S1a","o":{"c":"Internet"},"qs":["did I miss any month of the internet?","what was my biggest expense in January?"],"clave":{"t":"sola"}}

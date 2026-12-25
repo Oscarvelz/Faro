@@ -1,0 +1,2 @@
+/* EL JUEZ de las charlas: el último turno, con el juez de ../pague; «sola» tiene que ser, letra por letra, lo que Faro contesta a esa pregunta en una charla nueva (r.sola). */
+import { juzga as j } from "../pague/juez.ts"; export function juzga(f: any, r: any): [string, string?] { if (f.clave.t !== "sola") return j(f, r); return r.kind === "answer" && r.v === r.sola ? ["bien"] : r.kind === "answer" ? ["otra pregunta", "no es lo que dice sin charla"] : ["mudo", r.kind]; }
