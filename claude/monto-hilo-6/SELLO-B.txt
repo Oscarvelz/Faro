@@ -1,0 +1,8 @@
+# Sello B · 2026-12-25T20:07:36Z · pieza, verbos, charla, material, corredor y pronóstico, antes de correr
+218460fd8cbdb9a06ab172e19996235f3fdbad440b2499fc2483dc23d1d7ac80  pieza.ts
+7044e23bb47b68c10d7e235dff5a835e104e3445e0bb02fffcd408871941c4af  verbos.ts
+3bfb7b38865bba7779a972c91f14a4ad6727992103d691f5bf5444b01c0e73ef  charla.ts
+90a1bc3c4ac4d21d2fdc3c2f3eb75253ddddf6853326c4f086b3d09eedf23bd4  material.ts
+bb4c4e76843dd903eba017c85d7ba2245d038ed157d1e194e0b276bc904d6b1c  corre.ts
+53b4d10763a3680049bbd5283f6773c3a7084575f73aeed3de1d661a1aacbc61  monto-hilo-6.test.ts
+7f0145122fbb2343eb20add0be4b91df94032a520c6325188ecaf19e22309d2f  PRONOSTICO.md
