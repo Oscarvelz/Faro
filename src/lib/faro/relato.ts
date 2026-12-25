@@ -195,7 +195,22 @@ const STOP = new Set(["de", "del", "la", "el", "los", "las", "un", "una", "unos"
 const CUR_WORDS = new Set(["dolares", "dollars", "pesos", "cordobas", "usd", "nio", "dolar", "reales",
   /* EL TRASLADO (2026-12-12): «bucks» es palabra de moneda, jamás
    * concepto («18 bucks at the car wash» asentaba «Bucks…»). */
-  "bucks"]);
+  "bucks",
+  /* CORTE 4 DEL FRENTE DE LOS LIBROS (2026-12-24): «verdes»
+   * (fallo 35) y «cords»/«cprds» (fallo 36) también son
+   * palabras de moneda, jamás concepto. */
+  "verdes", "cords", "cprds"]);
+/* CORTE 4: las palabras que NOMBRAN moneda junto a un monto —
+ * el singular, los códigos y las palabras del resto que el
+ * lector no oía («25 dólar», «USD 5», «300 NIO», «20 verdes»,
+ * «500 cords» asentaban en la moneda corriente del libro). */
+const CUR_USD = new Set(["dolares", "dollars", "usd", "dolar", "verdes", "bucks"]);
+const CUR_NIO = new Set(["pesos", "cordobas", "nio", "cords", "cprds"]);
+function monedaDePalabra(w: string): Currency | null {
+  if (CUR_USD.has(w)) return "USD";
+  if (CUR_NIO.has(w)) return "NIO";
+  return null;
+}
 /* POD 3 · OLEADA DE ENTRADA (2026-11-29): el aproximador («gasté
  * COMO 25 en el uber», «roughly ninety») nombra la vaguedad del
  * monto, jamás la cosa: sin esta cerca se asentaba un gasto con
@@ -374,8 +389,18 @@ function amountSpans(toks: string[], dayTok: number | ReadonlySet<number>, def: 
        * de moneda como la palabra: manda y corre. */
       const signed: Currency | null = toks[i].startsWith("$")
         ? (toks[i - 1] === "c" ? "NIO" : "USD")
-        : null;
-      const named: Currency | null = signed ?? ((wEnd === "pesos" || wEnd === "cordobas") ? "NIO" : (wEnd === "dolares" || wEnd === "dollars" || wEnd === "usd") ? "USD" : null);
+        : toks[i].endsWith("$") && toks[i].length > 1
+          ? "USD"
+          : null;
+      /* CORTE 4: la moneda se nombra también DESPUÉS con el
+       * singular, el código o las palabras del resto, y ANTES
+       * con el código o el signo suelto («USD 5», «NIO 300»,
+       * «$ 75»): la palabra vecina manda como la pegada. */
+      const wPrev = toks[i - 1] ?? "";
+      const named: Currency | null = signed
+        ?? monedaDePalabra(wEnd)
+        ?? monedaDePalabra(wPrev)
+        ?? (wPrev === "$" ? "USD" : wPrev === "c$" ? "NIO" : null);
       const cur: Currency = named ?? running;
       if (named) running = named;
       spans.push({ minor: Math.round(v * 100), currency: cur, start: i, end, explicit: named !== null });
@@ -421,7 +446,7 @@ function amountSpans(toks: string[], dayTok: number | ReadonlySet<number>, def: 
       const esNumeroConCifra = hasDigit && !pegadaACifra && !near.some((x) => CUR_WORDS.has(x));
       const certified = !esCantidad && !esNumeroConCifra && (near.some((x) => CUR_WORDS.has(x)) || hasVerb || hasDigit);
       if (certified) {
-        const named: Currency | null = near.some((x) => x === "pesos" || x === "cordobas") ? "NIO" : near.some((x) => x === "dolares" || x === "dollars" || x === "usd") ? "USD" : null;
+        const named: Currency | null = monedaDePalabra(near[0]) ?? monedaDePalabra(near[1]);
         const cur: Currency = named ?? running;
         if (named) running = named;
         spans.push({ minor: Math.round(p.value * 100), currency: cur, start: i, end: p.end, explicit: named !== null });
@@ -2137,7 +2162,29 @@ function parseRelatoInterno(
   // entre el rótulo y su monto se lee como la coma que la
   // persona habría dictado. El dos puntos tras una cifra (la
   // hora) no se toca, y parsePrograma no entra en este cambio.
-  const folded = reescribirPeticion(agentFold(state, lang, names, raw).replace(/(?<!\d):[ \t]*(?=\$?\d)/g, ", "));
+  /* CORTE 4 DEL FRENTE DE LOS LIBROS (2026-12-24): el signo
+   * suelto o pospuesto («$ 75», «60 $») se pega a su cifra
+   * antes de tokenizar — el tokenizador no guarda el signo
+   * solo y la moneda del signo se perdía, asentando en la
+   * moneda corriente lo que el dictado firmó en dólares. */
+  const foldedCrudo = reescribirPeticion(agentFold(state, lang, names, raw).replace(/(?<!\d):[ \t]*(?=\$?\d)/g, ", ").replace(/\$\s+(?=\d)/g, "$").replace(/(\d[\d.,]*)\s*\$(?!\d)/g, "$$$1"));
+  /* CORTE 4 · LA TASA DADA NO ES UN MONTO: la cláusula de la
+   * tasa («tasa 36.70», «el cambio está a 36.70», «a 36.70 el
+   * cambio») es un dato de conversión, no un movimiento — su
+   * cifra se asentaba como un gasto más con «Tasa» o «Cambio»
+   * por concepto (medido: «anotá tasa 36.70 y gasté 100 en
+   * comida» paría dos gastos). La cláusula sale del dictado
+   * antes de leerlo; la tasa no se guarda ni se asienta
+   * (fallos 37 y 38: la dada se usa como tasa, jamás como
+   * monto). La forma con dos montos y verbo de cambio
+   * («cambié 100 a dólares») no trae esta cláusula: su «a»
+   * va contra la moneda, no contra la cifra de una tasa. */
+  const folded = foldedCrudo
+    .replace(/\b(tasa|tipo de cambio|exchange rate)\s*(es|esta|a|:)?\s*\d[\d.,]*/g, " ")
+    .replace(/\b(el cambio|el dolar|the rate)\s*(esta|es|is)?\s*a\s*\d[\d.,]*/g, " ")
+    .replace(/\bcambio\s+a\s+\d[\d.,]*/g, " ")
+    .replace(/\ba\s+\d[\d.,]*\s+(el cambio|el dolar|el tipo de cambio)\b/g, " ")
+    .replace(/\s+/g, " ").trim();
   if (!folded.trim()) return { kind: "unknown", figures: [] };
   const places = placesOf(state, names);
   const idx = filingIndex(state, key, names);

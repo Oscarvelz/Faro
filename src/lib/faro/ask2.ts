@@ -23176,14 +23176,24 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
     }
     if (pick735) {
       const f = cardFigures(c.state, pick735, c.today);
+      /* CORTE 4 DEL FRENTE DE LOS LIBROS (2026-12-24): las
+       * cifras de cardFigures vienen en la moneda DE LA
+       * TARJETA y este bloque las imprimía con c.money, la
+       * vista — el mínimo de $25 salía «C$25» con los mismos
+       * dígitos bajo una vista en córdobas, y el límite igual.
+       * La rama del saldo, vecina, ya formatea con la moneda
+       * de la tarjeta (su propio comentario lo dice): estas
+       * dos ramas hacen lo mismo, y sus piezas viajan
+       * convertidas a la vista, como las de la puerta del
+       * conteo (fallos 39 y 41). */
       if (/(limite|limit)/.test(folded) && !/(minimo|minimum)/.test(folded)) {
         if (!f.known || f.limit == null) return { kind: "answer", family: "deudas", verdict: L(c.lang, `De «${pick735.name}» no consta un límite anotado todavía.`, `No limit is recorded yet for "${pick735.name}".`), pieces: [], note: null, source: ["cobros.tarjetas"], lines: 0 };
         return {
           kind: "answer", family: "deudas",
-          verdict: L(c.lang, `El límite de «${pick735.name}» es ${c.money(f.limit)}: debes ${c.money(f.balance)} y te quedan ${c.money(f.avail ?? Math.max(0, f.limit - f.balance))} disponibles.`, `Your "${pick735.name}" limit is ${c.money(f.limit)}: you owe ${c.money(f.balance)} and ${c.money(f.avail ?? Math.max(0, f.limit - f.balance))} is available.`),
+          verdict: L(c.lang, `El límite de «${pick735.name}» es ${formatMoney(f.limit, pick735.currency, c.lang)}: debes ${formatMoney(f.balance, pick735.currency, c.lang)} y te quedan ${formatMoney(f.avail ?? Math.max(0, f.limit - f.balance), pick735.currency, c.lang)} disponibles.`, `Your "${pick735.name}" limit is ${formatMoney(f.limit, pick735.currency, c.lang)}: you owe ${formatMoney(f.balance, pick735.currency, c.lang)} and ${formatMoney(f.avail ?? Math.max(0, f.limit - f.balance), pick735.currency, c.lang)} is available.`),
           pieces: [
-            { label: L(c.lang, "Límite", "Limit"), minor: f.limit },
-            { label: L(c.lang, "Debes", "You owe"), minor: f.balance },
+            { label: L(c.lang, "Límite", "Limit"), minor: convertMinor(f.limit, pick735.currency, c.display, c.rateE4) },
+            { label: L(c.lang, "Debes", "You owe"), minor: convertMinor(f.balance, pick735.currency, c.display, c.rateE4) },
           ],
           note: null, source: ["cobros.tarjetas"], lines: 0,
         };
@@ -23195,11 +23205,11 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
         return {
           kind: "answer", family: "deudas",
           verdict: f.dueOn == null
-            ? L(c.lang, `El pago mínimo de «${pick735.name}» es ${c.money(min735)}.`, `Your "${pick735.name}" minimum payment is ${c.money(min735)}.`)
+            ? L(c.lang, `El pago mínimo de «${pick735.name}» es ${formatMoney(min735, pick735.currency, c.lang)}.`, `Your "${pick735.name}" minimum payment is ${formatMoney(min735, pick735.currency, c.lang)}.`)
             : past735
-              ? L(c.lang, `El pago mínimo de «${pick735.name}» es ${c.money(min735)} — venció el ${fmtFecha(c, f.dueOn)} y ese ciclo sigue sin pagarse.`, `Your "${pick735.name}" minimum payment is ${c.money(min735)} — it fell due on ${fmtFecha(c, f.dueOn)} and that cycle is still unpaid.`)
-              : L(c.lang, `El pago mínimo de «${pick735.name}» es ${c.money(min735)} y vence el ${fmtFecha(c, f.dueOn)}.`, `Your "${pick735.name}" minimum payment is ${c.money(min735)} and it's due on ${fmtFecha(c, f.dueOn)}.`),
-          pieces: [{ label: `${pick735.name} · ${f.dueOn ?? ""}`, minor: min735 }],
+              ? L(c.lang, `El pago mínimo de «${pick735.name}» es ${formatMoney(min735, pick735.currency, c.lang)} — venció el ${fmtFecha(c, f.dueOn)} y ese ciclo sigue sin pagarse.`, `Your "${pick735.name}" minimum payment is ${formatMoney(min735, pick735.currency, c.lang)} — it fell due on ${fmtFecha(c, f.dueOn)} and that cycle is still unpaid.`)
+              : L(c.lang, `El pago mínimo de «${pick735.name}» es ${formatMoney(min735, pick735.currency, c.lang)} y vence el ${fmtFecha(c, f.dueOn)}.`, `Your "${pick735.name}" minimum payment is ${formatMoney(min735, pick735.currency, c.lang)} and it's due on ${fmtFecha(c, f.dueOn)}.`),
+          pieces: [{ label: `${pick735.name} · ${f.dueOn ?? ""}`, minor: convertMinor(min735, pick735.currency, c.display, c.rateE4) }],
           note: null, source: ["cobros.tarjetas"], lines: 0,
           actions: reportDoor(c, "central.pagos", "Verlo en Central · Pagos", "See it in Central · Payments"),
         };

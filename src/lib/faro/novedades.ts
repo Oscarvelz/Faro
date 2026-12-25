@@ -50,6 +50,17 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1064",
+    date: "2026-12-25",
+    level: "menor",
+    topic: "asesor",
+    title: { es: "La moneda que nombras manda", en: "The currency you name rules" },
+    points: {
+      es: ["Si dictas un gasto y nombras su moneda («gasté 20 verdes», «pagué 500 cords», «USD 5»), ahora se anota en esa moneda y no en la de siempre. La tasa que dictes junto a un gasto ya no se anota como un gasto más. Y el pago mínimo y el límite de tus tarjetas se dicen en la moneda de la tarjeta."],
+      en: ["If you dictate a spend and name its currency (\"I spent 20 bucks\", \"I paid 500 cords\", \"USD 5\"), it is now posted in that currency, not the usual one. A rate you dictate next to a spend is no longer posted as one more spend. And your cards' minimum payment and limit are told in the card's currency."],
+    },
+  },
+  {
     version: "1.3.1063",
     date: "2026-12-25",
     level: "menor",
