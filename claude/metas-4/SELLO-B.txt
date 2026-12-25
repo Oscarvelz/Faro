@@ -1,0 +1,6 @@
+# Sello B · 2026-12-25T16:33:22Z · los dos frenos, la pieza, el material y el pronóstico, antes de correr
+30fb5bac4ac6b51cc3c1696d884a5a03985d162027030a587f24a9915b330b6f  mano.ts
+54159a89b6febfa2db85591a1ae874f9bc6e6662575ca6a1826eb4f0a4956f59  pieza.ts
+dfc569e718c179312bae7df74727b47e7d9a2b637b27c1a02b4dd75cf75c763d  material.ts
+2f9a5c0f1778e4e45c255b78dd6b3fcf7b176016ddac414075eb7254166a1eca  corre.ts
+4dbf2fcc0c6bc887a9378083310720b319ee11c54aba78f477d6968f1b0b9b14  PRONOSTICO.md
