@@ -9869,3 +9869,42 @@ abierto, la tarjeta centrada y el anillo puesto (fotos en
 faro-center-study/planes-banco). En Canon: tipos en cero tras el porte.
 
 Corrida: 7.997 pruebas, 10 fallos, el conjunto idéntico al de la 1075; tipos en cero.
+
+## 1.3.1077 — La parte de cada gasto (2026-12-25)
+
+La familia del porcentaje gana su puerta propia en el Asesor (entrega del
+Constructor sobre la 1073, compuesta en Canon a tres bandas contra esa base
+para no pisar la 1075):
+
+- El lector nuevo lecPartePorcentaje, en la puerta 0c-5b: con la marca de la
+  parte y el ámbito de los gastos sirve la parte nombrada («En este mes,
+  Renta es el 30,2% de tus gastos: $950 de $3,149.44») y, en la forma desnuda
+  («¿cómo se reparten mis gastos?»), la composición del período: las cuatro
+  categorías mayores con su porcentaje y su cifra, el resto junto y el total,
+  con lo sin categoría nombrado aparte.
+- La cuota del préstamo nunca entra en la alberca de los gastos y se nombra
+  aparte cuando el período la tiene.
+- La cerca cede ante la diferencia, la meta, el ahorro, el préstamo, el
+  ingreso, la tarjeta y el sueldo (el robo del campo, la fila C1010, curado
+  en la propia entrega).
+- La primera composición cayó en la corrida de Canon en captura847 y volvió
+  al Constructor: su puerta robaba la frase canónica de la ola 847, la
+  partida de la alberca de la categoría quedaba sin nombre y el decimal
+  salía con punto. La cura, verificada en la composición: la puerta cede la
+  frase exacta de la 847 en su mes y sirve su veredicto entero, la partida
+  se nombra entre comillas desde la alberca y el porcentaje sale con la
+  coma decimal en español. Resto nombrado por el Constructor: las dos
+  puertas difieren en la base (la 847 cuenta la cuota en su gasto del mes;
+  esta la deja fuera por el fallo 9); no se armoniza por ninguna mano y va
+  al fallo que le toque.
+
+Medida del Constructor: batería de la familia 11 de 11 con captura847 al
+lado, tipos en cero, par de campo 0 distintas de 4.939 (el suelo de la
+familia es el libro ×10; su remedición es del Corredor). En Canon: fusión
+sin conflictos con el multiconjunto de líneas exacto, captura847 y la
+familia en verde en la composición, tipos en cero. Resto de la entrega: la
+falta de «qué porcentaje de mis gastos es el cine» cae en la reparación
+fonética de la casa («cine» se vuelve «cien») antes de que la puerta lea la
+pregunta; es del frente de la reparación, no de esta puerta.
+
+Corrida: 8.006 pruebas, 10 fallos, el conjunto idéntico al de la 1076; tipos en cero.
