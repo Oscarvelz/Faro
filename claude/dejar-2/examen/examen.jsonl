@@ -1,0 +1,52 @@
+{"id":"D2-es-001","lang":"es","clase":"ahorro","libro":"N1","q":"si ya no pagara el internet, ¿cuánto dinero me ahorraría en medio año?","clave":{"t":"ahorro","n":"Internet","mes":720,"meses":6,"total":4320,"media":288,"pagos":6}}
+{"id":"D2-es-002","lang":"es","clase":"ahorro","libro":"N2","q":"estoy pensando en dar de baja el teléfono, ¿cuánto me ahorro?","clave":{"t":"ahorro","n":"Teléfono","mes":34,"meses":1,"total":34,"media":13.6,"pagos":6}}
+{"id":"D2-es-003","lang":"es","clase":"ahorro","libro":"N3","q":"si no tuviera que pagar el agua, ¿cuánto ahorraría en un año entero?","clave":{"t":"ahorro","n":"Agua","mes":21,"meses":12,"total":252,"media":8.4,"pagos":6}}
+{"id":"D2-es-004","lang":"es","clase":"ahorro","libro":"N4","q":"digamos que dejo el alquiler: ¿cuánto junto de aquí a finales de septiembre?","clave":{"t":"ahorro","n":"Alquiler","mes":3900,"meses":8,"total":31200,"media":1560,"pagos":6}}
+{"id":"D2-es-005","lang":"es","clase":"ahorro","libro":"N1","q":"oye, ¿cuánta plata me ahorraría cada mes si no pagara la renta?","clave":{"t":"ahorro","n":"Alquiler","mes":4800,"meses":1,"total":4800,"media":1920,"pagos":6}}
+{"id":"D2-es-006","lang":"es","clase":"ahorro","libro":"N2","q":"calcúlame cuánto ahorro en 5 meses sin el celular","clave":{"t":"ahorro","n":"Teléfono","mes":34,"meses":5,"total":170,"media":13.6,"pagos":6}}
+{"id":"D2-es-007","lang":"es","clase":"ahorro","libro":"N3","q":"si doy de baja el internet de la casa, ¿cuánto me ahorro en 18 meses?","clave":{"t":"ahorro","n":"Internet","mes":39,"meses":18,"total":702,"media":15.6,"pagos":6}}
+{"id":"D2-es-008","lang":"es","clase":"ahorro","libro":"N4","q":"ando con la idea de quitar el teléfono, ¿cuánto dinero ahorraría al año?","clave":{"t":"ahorro","n":"Teléfono","mes":610,"meses":12,"total":7320,"media":244,"pagos":6}}
+{"id":"D2-es-009","lang":"es","clase":"ahorro","libro":"N3","q":"si no pago más alquiler, ¿cuánto me ahorro en tres años?","clave":{"t":"ahorro","n":"Alquiler","mes":280,"meses":36,"total":10080,"media":130.67,"pagos":7}}
+{"id":"D2-es-010","lang":"es","clase":"ahorro","libro":"N1","q":"dime cuánto guardaría en 10 meses si me quito el internet","clave":{"t":"ahorro","n":"Internet","mes":720,"meses":10,"total":7200,"media":288,"pagos":6}}
+{"id":"D2-es-011","lang":"es","clase":"costo","libro":"N1","q":"¿cuánto me sale el alquiler por año?","clave":{"t":"costo","n":"Alquiler","mes":4800,"meses":12,"total":57600,"media":1920,"pagos":6}}
+{"id":"D2-es-012","lang":"es","clase":"costo","libro":"N2","q":"¿cuánto me cobran de teléfono al año?","clave":{"t":"costo","n":"Teléfono","mes":34,"meses":12,"total":408,"media":13.6,"pagos":6}}
+{"id":"D2-es-013","lang":"es","clase":"costo","libro":"N3","q":"¿cuánto es eso del internet en un año completo?","clave":{"t":"costo","n":"Internet","mes":39,"meses":12,"total":468,"media":15.6,"pagos":6}}
+{"id":"D2-es-014","lang":"es","clase":"costo","libro":"N4","q":"¿cuánto pago de renta en dos años?","clave":{"t":"costo","n":"Alquiler","mes":3900,"meses":24,"total":93600,"media":1560,"pagos":6}}
+{"id":"D2-es-015","lang":"es","clase":"costo","libro":"N3","q":"dime cuánto me cuesta el agua anualmente","clave":{"t":"costo","n":"Agua","mes":21,"meses":12,"total":252,"media":8.4,"pagos":6}}
+{"id":"D2-es-016","lang":"es","clase":"costo","libro":"N2","q":"¿cuánto dinero se va en la renta cada año?","clave":{"t":"costo","n":"Alquiler","mes":310,"meses":12,"total":3720,"media":124,"pagos":6}}
+{"id":"D2-es-017","lang":"es","clase":"que no cambie","libro":"N1","q":"si este mes no pago el internet, ¿cuánto me ahorro?","clave":{"t":"igual"}}
+{"id":"D2-es-018","lang":"es","clase":"que no cambie","libro":"N3","q":"¿cuánto llevo pagado de alquiler?","clave":{"t":"igual"}}
+{"id":"D2-es-019","lang":"es","clase":"que no cambie","libro":"N1","q":"si dejo de comprar ropa, ¿cuánto me ahorro en medio año?","clave":{"t":"igual"}}
+{"id":"D2-es-020","lang":"es","clase":"que no cambie","libro":"N3","q":"¿puedo dejar de pagar el internet?","clave":{"t":"igual"}}
+{"id":"D2-es-021","lang":"es","clase":"que no cambie","libro":"N1","q":"¿cuánto me ahorro si pago el alquiler por adelantado?","clave":{"t":"igual"}}
+{"id":"D2-es-022","lang":"es","clase":"que no cambie","libro":"N3","q":"¿cuánto pagaba de alquiler hace un año?","clave":{"t":"igual"}}
+{"id":"D2-es-023","lang":"es","clase":"que no cambie","libro":"N1","q":"si el alquiler sube 100, ¿cuánto pago al año?","clave":{"t":"igual"}}
+{"id":"D2-es-024","lang":"es","clase":"que no cambie","libro":"N3","q":"¿cuánto gasto al año?","clave":{"t":"igual"}}
+{"id":"D2-es-025","lang":"es","clase":"que no cambie","libro":"N1","q":"no quiero pagar internet","clave":{"t":"igual"}}
+{"id":"D2-es-026","lang":"es","clase":"que no cambie","libro":"N3","q":"¿cuánto me ahorro si comparto el alquiler?","clave":{"t":"igual"}}
+{"id":"D2-en-001","lang":"en","clase":"ahorro","libro":"S1","q":"if I no longer paid for the internet, how much money would I save in half a year?","clave":{"t":"ahorro","n":"Internet","mes":55,"meses":6,"total":330,"media":22,"pagos":6}}
+{"id":"D2-en-002","lang":"en","clase":"ahorro","libro":"S2","q":"I'm thinking about getting rid of the phone, how much would I save?","clave":{"t":"ahorro","n":"Phone","mes":580,"meses":1,"total":580,"media":232,"pagos":6}}
+{"id":"D2-en-003","lang":"en","clase":"ahorro","libro":"S4","q":"if I didn't have to pay for water, how much would I save in a whole year?","clave":{"t":"ahorro","n":"Water","mes":290,"meses":12,"total":3480,"media":116,"pagos":6}}
+{"id":"D2-en-004","lang":"en","clase":"ahorro","libro":"S3","q":"let's say I stop paying rent: how much do I save by the end of September?","clave":{"t":"ahorro","n":"Rent","mes":410,"meses":7,"total":2870,"media":191.33,"pagos":7}}
+{"id":"D2-en-005","lang":"en","clase":"ahorro","libro":"S1","q":"hey, how much money would I save each month if I didn't pay rent?","clave":{"t":"ahorro","n":"Rent","mes":690,"meses":1,"total":690,"media":276,"pagos":6}}
+{"id":"D2-en-006","lang":"en","clase":"ahorro","libro":"S2","q":"tell me how much I save in 5 months without the phone","clave":{"t":"ahorro","n":"Phone","mes":580,"meses":5,"total":2900,"media":232,"pagos":6}}
+{"id":"D2-en-007","lang":"en","clase":"ahorro","libro":"S3","q":"if I scrap the house internet, how much do I save over 18 months?","clave":{"t":"ahorro","n":"Internet","mes":48,"meses":18,"total":864,"media":19.2,"pagos":6}}
+{"id":"D2-en-008","lang":"en","clase":"ahorro","libro":"S4","q":"I'm considering cutting the water, how much money would that save me a year?","clave":{"t":"ahorro","n":"Water","mes":290,"meses":12,"total":3480,"media":116,"pagos":6}}
+{"id":"D2-en-009","lang":"en","clase":"ahorro","libro":"S1","q":"if we never paid rent again, how much would I save in three years?","clave":{"t":"ahorro","n":"Rent","mes":690,"meses":36,"total":24840,"media":276,"pagos":6}}
+{"id":"D2-en-010","lang":"en","clase":"ahorro","libro":"S3","q":"so how much would I keep in my pocket in 10 months if the phone goes?","clave":{"t":"ahorro","n":"Phone","mes":42,"meses":10,"total":420,"media":16.8,"pagos":6}}
+{"id":"D2-en-011","lang":"en","clase":"costo","libro":"S1","q":"what does the rent run me per year?","clave":{"t":"costo","n":"Rent","mes":690,"meses":12,"total":8280,"media":276,"pagos":6}}
+{"id":"D2-en-012","lang":"en","clase":"costo","libro":"S2","q":"how much am I charged for the phone every year?","clave":{"t":"costo","n":"Phone","mes":580,"meses":12,"total":6960,"media":232,"pagos":6}}
+{"id":"D2-en-013","lang":"en","clase":"costo","libro":"S3","q":"how much is the internet bill for a whole year?","clave":{"t":"costo","n":"Internet","mes":48,"meses":12,"total":576,"media":19.2,"pagos":6}}
+{"id":"D2-en-014","lang":"en","clase":"costo","libro":"S4","q":"how much do I pay in rent over two years?","clave":{"t":"costo","n":"Rent","mes":4600,"meses":24,"total":110400,"media":1840,"pagos":6}}
+{"id":"D2-en-015","lang":"en","clase":"costo","libro":"S4","q":"tell me what the water costs me annually","clave":{"t":"costo","n":"Water","mes":290,"meses":12,"total":3480,"media":116,"pagos":6}}
+{"id":"D2-en-016","lang":"en","clase":"costo","libro":"S2","q":"how much money goes to rent each year?","clave":{"t":"costo","n":"Rent","mes":4300,"meses":12,"total":51600,"media":1720,"pagos":6}}
+{"id":"D2-en-017","lang":"en","clase":"que no cambie","libro":"S1","q":"if I don't pay the internet this month, how much do I save?","clave":{"t":"igual"}}
+{"id":"D2-en-018","lang":"en","clase":"que no cambie","libro":"S3","q":"how much rent have I paid so far?","clave":{"t":"igual"}}
+{"id":"D2-en-019","lang":"en","clase":"que no cambie","libro":"S1","q":"if I stop buying clothes, how much do I save in half a year?","clave":{"t":"igual"}}
+{"id":"D2-en-020","lang":"en","clase":"que no cambie","libro":"S3","q":"can I stop paying for the internet?","clave":{"t":"igual"}}
+{"id":"D2-en-021","lang":"en","clase":"que no cambie","libro":"S1","q":"how much do I save if I pay the rent in advance?","clave":{"t":"igual"}}
+{"id":"D2-en-022","lang":"en","clase":"que no cambie","libro":"S3","q":"how much was I paying in rent a year ago?","clave":{"t":"igual"}}
+{"id":"D2-en-023","lang":"en","clase":"que no cambie","libro":"S1","q":"if the rent goes up 100, how much do I pay a year?","clave":{"t":"igual"}}
+{"id":"D2-en-024","lang":"en","clase":"que no cambie","libro":"S3","q":"how much do I spend a year?","clave":{"t":"igual"}}
+{"id":"D2-en-025","lang":"en","clase":"que no cambie","libro":"S1","q":"I don't want to pay for internet","clave":{"t":"igual"}}
+{"id":"D2-en-026","lang":"en","clase":"que no cambie","libro":"S3","q":"how much do I save if I share the rent?","clave":{"t":"igual"}}

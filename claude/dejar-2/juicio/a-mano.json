@@ -1,0 +1,189 @@
+[
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "ahorro",
+   "n": "Teléfono",
+   "mes": 34,
+   "meses": 12,
+   "total": 408,
+   "media": 13.6
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Si dejas «Teléfono», te ahorras $34 al mes: $408 en un año."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "ahorro",
+   "n": "Teléfono",
+   "mes": 34,
+   "meses": 12,
+   "total": 408,
+   "media": 13.6
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Si dejas «Teléfono», $408 en un año. La media de los 15 meses del libro es otra, $13.60 al mes."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "ahorro",
+   "n": "Teléfono",
+   "mes": 34,
+   "meses": 12,
+   "total": 408,
+   "media": 13.6
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Si dejas «Teléfono», $408 en un año. La media de los 15 meses del libro es otra, $13.65 al mes."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "ahorro",
+   "n": "Teléfono",
+   "mes": 34,
+   "meses": 12,
+   "total": 408,
+   "media": 13.6
+  },
+  "r": {
+   "kind": "answer",
+   "v": "«Teléfono»: $163.20 en un año, la media, $13.60."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "ahorro",
+   "n": "Teléfono",
+   "mes": 34,
+   "meses": 12,
+   "total": 408,
+   "media": 13.6
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Si dejaras de gastar en eso, juntarías $13.60 al mes — $163.20 en un año."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "ahorro",
+   "n": "Teléfono",
+   "mes": 34,
+   "meses": 12,
+   "total": 408,
+   "media": 13.6
+  },
+  "r": {
+   "kind": "unknown",
+   "v": ""
+  },
+  "mano": "mudo"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "ahorro",
+   "n": "Rent",
+   "mes": 690,
+   "meses": 6,
+   "total": 4140,
+   "media": 276
+  },
+  "r": {
+   "kind": "answer",
+   "v": "\"Rent\": $4,140 over 6 months; the average over the book's 15 months is different, $276 a month."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "ahorro",
+   "n": "Rent",
+   "mes": 690,
+   "meses": 6,
+   "total": 4140,
+   "media": 276
+  },
+  "r": {
+   "kind": "answer",
+   "v": "\"Rent\": $4,140 over 6 months; the average over the book's 15 months is $27.60 a month."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "ahorro",
+   "n": "Rent",
+   "mes": 690,
+   "meses": 6,
+   "total": 4140,
+   "media": 276
+  },
+  "r": {
+   "kind": "answer",
+   "v": "\"Rent\" isn't in your book."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "costo",
+   "n": "Agua",
+   "mes": 21,
+   "meses": 12,
+   "total": 252,
+   "media": 21
+  },
+  "r": {
+   "kind": "answer",
+   "v": "«Agua» son $21 al mes: en un año, $252."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "costo",
+   "n": "Agua",
+   "mes": 21,
+   "meses": 12,
+   "total": 252,
+   "media": 21
+  },
+  "r": {
+   "kind": "answer",
+   "v": "No tienes ninguna suscripción anotada como «Agua»."
+  },
+  "mano": "falso"
+ }
+]

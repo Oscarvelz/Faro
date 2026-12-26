@@ -1,0 +1,3 @@
+/* LA VERDAD: lo que se paga hoy por los meses que se piden (../dejar/verdad.ts) y la media del libro: lo pagado entre los 15 meses, diciembre de 2025 a febrero de 2027. De los hechos, sin el motor. */
+import { LIBROS, hechos, suma } from "../taller2/libros.ts"; import { verdad as v1 } from "../dejar/verdad.ts"; export { hasta } from "../dejar/verdad.ts";
+export function verdad(id: string, k: string, meses: number) { const v = v1(id, k, meses), L = (LIBROS as any[]).find((l) => l.id === id), H = hechos(L, "gasto", "2025-12-01", "2027-02-17", k), T = suma(H); if (!H.length || !(T > 0)) throw new Error("hechos de " + k); return { ...v, media: Math.round((T / 15) * 100) / 100, pagos: H.length }; }
