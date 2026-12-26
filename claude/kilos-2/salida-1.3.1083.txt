@@ -1,0 +1,16 @@
+en 1 motor             {"mudo":18,"falso":5,"bien":1,"otra pregunta":4}
+en 2 junto             {"mudo":16,"falso":4,"bien":4,"otra pregunta":4}
+en 3 con esto          {"bien":27,"otra pregunta":1}
+en 4 con esto, con     {"bien":7,"otra pregunta":1}
+en 4 con esto, dos     {"bien":6}
+en 4 con esto, por     {"bien":6}
+en 4 con esto, sin     {"bien":8}
+en 5 trampas           {"igual":30}
+es 1 motor             {"falso":16,"mudo":6,"otra pregunta":5,"bien":1}
+es 2 junto             {"falso":14,"bien":8,"otra pregunta":2,"mudo":4}
+es 3 con esto          {"bien":28}
+es 4 con esto, con     {"bien":8}
+es 4 con esto, dos     {"bien":6}
+es 4 con esto, por     {"bien":6}
+es 4 con esto, sin     {"bien":8}
+es 5 trampas           {"igual":30}

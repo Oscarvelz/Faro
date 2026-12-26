@@ -1,0 +1,3 @@
+motor 1.3.1083
+es ../kilos {"bien":18,"falso":8,"otra pregunta":1,"mudo":1,"trampa cambia":6,"trampa igual":24}
+en ../kilos {"bien":22,"otra pregunta":1,"mudo":4,"falso":1,"trampa cambia":8,"trampa igual":22}
