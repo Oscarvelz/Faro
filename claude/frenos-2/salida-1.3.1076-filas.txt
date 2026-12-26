@@ -1,0 +1,4 @@
+ cruces:X-es-0116 | ¿qué día pago el alquiler? | fuera → fuera | promedio: Ese precio no está en tu libro: tu libro guarda lo que tú pagaste por tus cosas, no los precios de la calle ni de las ti → motor: Alquiler cae el día 25 del mes: la última vez fue el 25 de enero de 2027 (2027-01-25).
+ cruces:X-es-0122 | ¿qué día del mes gasto más? | fuera → fuera | promedio: Llevas un ritmo de $102.18 al día: $1,737 de gasto en 17 días de este mes. → motor: unknown
+ cruces:X-en-0252 | what day do I pay the rent? | fuera → fuera | promedio: On Rent you're running at C$0 a day: C$0 of spending over 17 days this month. → motor: Rent falls on day 24 of the month: last time was January 24, 2027 (2027-01-24).
+14104 filas; cambian 3
