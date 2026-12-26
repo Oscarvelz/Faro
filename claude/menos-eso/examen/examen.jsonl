@@ -1,0 +1,88 @@
+{"id":"ME-es-001","lang":"es","libro":"T1","clase":"dos","q":"¿cuánto gasté en octubre sin contar el alquiler ni la luz?","clave":{"v":524600,"q":[520000,87500],"nom":["Alquiler","Luz"]}}
+{"id":"ME-es-002","lang":"es","libro":"T2","clase":"dos","q":"¿cuánto gasté en septiembre sin pan y sin cerveza?","clave":{"v":70800,"q":[52600,27700],"nom":["Pan","Cerveza"]}}
+{"id":"ME-es-003","lang":"es","libro":"T3","clase":"dos","q":"quitando el gimnasio y el taxi, ¿cuánto gasté en octubre?","clave":{"v":36500,"q":[15400,25000],"nom":["Gimnasio","Taxi"]}}
+{"id":"ME-es-004","lang":"es","libro":"T1","clase":"dos","q":"¿cuánto llevo gastado este mes sin la gasolina ni las medicinas?","clave":{"v":138200,"q":[230600,89500],"nom":["Gasolina","Medicinas"]}}
+{"id":"ME-es-005","lang":"es","libro":"T2","clase":"dos","q":"¿cuánto gasté en octubre aparte del alquiler, el teléfono y el internet?","clave":{"v":183500,"q":[38000,4500,2800],"nom":["Alquiler","Teléfono","Internet"]}}
+{"id":"ME-es-006","lang":"es","libro":"T1","clase":"una","q":"¿cuánto gasté en octubre descontando el alquiler?","clave":{"v":612100,"q":[520000],"nom":["Alquiler"]}}
+{"id":"ME-es-007","lang":"es","libro":"T2","clase":"una","q":"si le quito el colegio, ¿cuánto gasté en octubre?","clave":{"v":196000,"q":[32800],"nom":["Colegio"]}}
+{"id":"ME-es-008","lang":"es","libro":"T3","clase":"una","q":"¿cuánto gasté en septiembre además del taxi?","clave":{"v":54400,"q":[22200],"nom":["Taxi"]}}
+{"id":"ME-es-009","lang":"es","libro":"T1","clase":"una","q":"¿cuánto gasté este mes en todo menos taxi?","clave":{"v":423500,"q":[34800],"nom":["Taxi"]}}
+{"id":"ME-es-010","lang":"es","libro":"T2","clase":"una","q":"sacando el pan, ¿cuánto llevo gastado este mes?","clave":{"v":94400,"q":[60600],"nom":["Pan"]}}
+{"id":"ME-es-011","lang":"es","libro":"T3","clase":"una","q":"¿cuánto gasté este año fuera del gimnasio?","clave":{"v":531500,"q":[126000],"nom":["Gimnasio"]}}
+{"id":"ME-es-012","lang":"es","libro":"T1","clase":"una","q":"¿cuánto gasté en octubre en cosas que no sean gasolina?","clave":{"v":876600,"q":[255500],"nom":["Gasolina"]}}
+{"id":"ME-es-013","lang":"es","libro":"T2","clase":"una","q":"¿cuánto se me fue en septiembre dejando fuera el cine?","clave":{"v":124200,"q":[26900],"nom":["Cine"]}}
+{"id":"ME-es-014","lang":"es","libro":"T3","clase":"una","q":"¿cuánto gasté en octubre a excepción de los muebles?","clave":{"v":60700,"q":[16200],"nom":["Muebles"]}}
+{"id":"ME-es-015","lang":"es","libro":"T1","clase":"al mes","q":"¿cuánto gasto al mes sin el alquiler?","clave":{"v":494620,"q":[34667],"nom":["Alquiler"]}}
+{"id":"ME-es-016","lang":"es","libro":"T2","clase":"al mes","q":"aparte del colegio, ¿cuánto gasto cada mes?","clave":{"v":86887,"q":[21473],"nom":["Colegio"]}}
+{"id":"ME-es-017","lang":"es","libro":"T3","clase":"al mes","q":"¿cuánto gasto por mes sin contar taxi ni luz?","clave":{"v":32940,"q":[12960,9080],"nom":["Taxi","Luz"]}}
+{"id":"ME-es-018","lang":"es","libro":"T1","clase":"dentro","q":"¿cuánto gasté en casa en octubre sin el alquiler ni el internet?","clave":{"v":118500,"q":[520000,64000],"nom":["Alquiler","Internet"]}}
+{"id":"ME-es-019","lang":"es","libro":"T2","clase":"dentro","q":"¿cuánto gasté en casa en octubre fuera del seguro?","clave":{"v":45300,"q":[6200],"nom":["Seguro"]}}
+{"id":"ME-es-020","lang":"es","libro":"T1","clase":"no está","q":"¿cuánto gasté en octubre quitando el helado?","clave":{"v":1132100,"q":[0],"nom":["helado"],"no":true}}
+{"id":"ME-es-021","lang":"es","libro":"T3","clase":"no está","q":"¿cuánto gasté en septiembre aparte de los juguetes?","clave":{"v":76600,"q":[0],"nom":["juguetes"],"no":true}}
+{"id":"ME-es-022","lang":"es","libro":"T2","clase":"una","q":"¿cuánto gasté el mes pasado restando la lavandería?","clave":{"v":199500,"q":[29300],"nom":["Lavandería"]}}
+{"id":"ME-es-023","lang":"es","libro":"T1","clase":"trampa","q":"¿cuánto gasté en octubre sin contar el alquiler?"}
+{"id":"ME-es-024","lang":"es","libro":"T2","clase":"trampa","q":"¿cuánto gasté en octubre excepto internet?"}
+{"id":"ME-es-025","lang":"es","libro":"T3","clase":"trampa","q":"¿cuánto gasté en taxi y luz en octubre?"}
+{"id":"ME-es-026","lang":"es","libro":"T1","clase":"trampa","q":"¿gasté menos en taxi que en luz?"}
+{"id":"ME-es-027","lang":"es","libro":"T2","clase":"trampa","q":"¿cuánto gasto a la semana sin el alquiler?"}
+{"id":"ME-es-028","lang":"es","libro":"T3","clase":"trampa","q":"si dejo de comprar cerveza, ¿cuánto ahorro?"}
+{"id":"ME-es-029","lang":"es","libro":"T1","clase":"trampa","q":"¿cuánto me queda sin contar el alquiler?"}
+{"id":"ME-es-030","lang":"es","libro":"T2","clase":"trampa","q":"¿cuánto gasté en octubre?"}
+{"id":"ME-es-031","lang":"es","libro":"T3","clase":"trampa","q":"¿cuánto debo sin contar la tarjeta?"}
+{"id":"ME-es-032","lang":"es","libro":"T1","clase":"trampa","q":"¿cuánto puedo gastar aparte del alquiler?"}
+{"id":"ME-es-033","lang":"es","libro":"T2","clase":"trampa","q":"¿en qué gasto menos?"}
+{"id":"ME-es-034","lang":"es","libro":"T3","clase":"trampa","q":"¿cuánto gasté al menos en taxi en octubre?"}
+{"id":"ME-es-035","lang":"es","libro":"T1","clase":"trampa","q":"¿cuánto he apartado?"}
+{"id":"ME-es-036","lang":"es","libro":"T2","clase":"trampa","q":"¿cuánto mandé aparte del alquiler?"}
+{"id":"ME-es-037","lang":"es","libro":"T3","clase":"trampa","q":"me quedé sin gasolina"}
+{"id":"ME-es-038","lang":"es","libro":"T1","clase":"trampa","q":"¿cuántos días llevo sin gastar en cine?"}
+{"id":"ME-es-039","lang":"es","libro":"T2","clase":"trampa","q":"¿en qué mes gasté menos?"}
+{"id":"ME-es-040","lang":"es","libro":"T3","clase":"trampa","q":"sin contar hoy, ¿cuánto gasté?"}
+{"id":"ME-es-041","lang":"es","libro":"T1","clase":"trampa","q":"¿cuánto gasté sin querer?"}
+{"id":"ME-es-042","lang":"es","libro":"T2","clase":"trampa","q":"gasté 40 en taxi aparte del pan"}
+{"id":"ME-es-043","lang":"es","libro":"T3","clase":"trampa","q":"¿cuánto gasté en luz en octubre?"}
+{"id":"ME-es-044","lang":"es","libro":"T1","clase":"trampa","q":"¿qué gasto puedo quitar?"}
+{"id":"ME-en-001","lang":"en","libro":"T4","clase":"dos","q":"how much did I spend in October not counting rent or electricity?","clave":{"v":69000,"q":[64000,11400],"nom":["Rent","Electricity"]}}
+{"id":"ME-en-002","lang":"en","libro":"T5","clase":"dos","q":"how much did I spend in September without beer and without soap?","clave":{"v":465100,"q":[46800,34400],"nom":["Beer","Soap"]}}
+{"id":"ME-en-003","lang":"en","libro":"T6","clase":"dos","q":"leaving out gym and bread, how much did I spend in October?","clave":{"v":72800,"q":[27300,55800],"nom":["Gym","Bread"]}}
+{"id":"ME-en-004","lang":"en","libro":"T4","clase":"dos","q":"how much have I spent this month without fuel or medicine?","clave":{"v":39900,"q":[29000,19900],"nom":["Fuel","Medicine"]}}
+{"id":"ME-en-005","lang":"en","libro":"T5","clase":"dos","q":"how much did I spend in October apart from rent, phone and internet?","clave":{"v":444100,"q":[410000,83000,56000],"nom":["Rent","Phone","Internet"]}}
+{"id":"ME-en-006","lang":"en","libro":"T4","clase":"una","q":"how much did I spend in October besides rent?","clave":{"v":80400,"q":[64000],"nom":["Rent"]}}
+{"id":"ME-en-007","lang":"en","libro":"T5","clase":"una","q":"if I take out school, how much did I spend in October?","clave":{"v":792300,"q":[200800],"nom":["School"]}}
+{"id":"ME-en-008","lang":"en","libro":"T6","clase":"una","q":"how much did I spend in September other than laundry?","clave":{"v":103600,"q":[26900],"nom":["Laundry"]}}
+{"id":"ME-en-009","lang":"en","libro":"T4","clase":"una","q":"how much did I spend this month on everything but fuel?","clave":{"v":59800,"q":[29000],"nom":["Fuel"]}}
+{"id":"ME-en-010","lang":"en","libro":"T5","clase":"una","q":"aside from taxi, how much have I spent this month?","clave":{"v":457600,"q":[28300],"nom":["Taxi"]}}
+{"id":"ME-en-011","lang":"en","libro":"T6","clase":"una","q":"how much did I spend this year outside of the gym?","clave":{"v":901700,"q":[213700],"nom":["Gym"]}}
+{"id":"ME-en-012","lang":"en","libro":"T4","clase":"una","q":"how much did I spend in October on things that aren't medicine?","clave":{"v":125700,"q":[18700],"nom":["Medicine"]}}
+{"id":"ME-en-013","lang":"en","libro":"T5","clase":"una","q":"taking out beer, how much went out in September?","clave":{"v":499500,"q":[46800],"nom":["Beer"]}}
+{"id":"ME-en-014","lang":"en","libro":"T6","clase":"una","q":"how much did I spend in October apart from movies?","clave":{"v":127400,"q":[28500],"nom":["Movies"]}}
+{"id":"ME-en-015","lang":"en","libro":"T4","clase":"al mes","q":"how much do I spend a month without rent?","clave":{"v":61567,"q":[4267],"nom":["Rent"]}}
+{"id":"ME-en-016","lang":"en","libro":"T5","clase":"al mes","q":"apart from school, how much do I spend each month?","clave":{"v":165693,"q":[314193],"nom":["School"]}}
+{"id":"ME-en-017","lang":"en","libro":"T6","clase":"al mes","q":"how much do I spend per month not counting bread or gym?","clave":{"v":34360,"q":[30647,16520],"nom":["Bread","Gym"]}}
+{"id":"ME-en-018","lang":"en","libro":"T5","clase":"dentro","q":"how much did I spend on home in October without rent or internet?","clave":{"v":208000,"q":[410000,56000],"nom":["Rent","Internet"]}}
+{"id":"ME-en-019","lang":"en","libro":"T6","clase":"dentro","q":"how much did I spend on home in October other than insurance?","clave":{"v":7000,"q":[8400],"nom":["Insurance"]}}
+{"id":"ME-en-020","lang":"en","libro":"T4","clase":"no está","q":"how much did I spend in October besides ice cream?","clave":{"v":144400,"q":[0],"nom":["ice cream"],"no":true}}
+{"id":"ME-en-021","lang":"en","libro":"T6","clase":"no está","q":"how much did I spend in September apart from toys?","clave":{"v":130500,"q":[0],"nom":["toys"],"no":true}}
+{"id":"ME-en-022","lang":"en","libro":"T5","clase":"una","q":"how much did I spend last month leaving out taxi?","clave":{"v":961400,"q":[31700],"nom":["Taxi"]}}
+{"id":"ME-en-023","lang":"en","libro":"T4","clase":"trampa","q":"how much did I spend in October except rent?"}
+{"id":"ME-en-024","lang":"en","libro":"T5","clase":"trampa","q":"how much did I spend in October excluding internet?"}
+{"id":"ME-en-025","lang":"en","libro":"T6","clase":"trampa","q":"how much did I spend on fuel and rent in October?"}
+{"id":"ME-en-026","lang":"en","libro":"T4","clase":"trampa","q":"did I spend less on taxi than on beer?"}
+{"id":"ME-en-027","lang":"en","libro":"T5","clase":"trampa","q":"how much do I spend a week without rent?"}
+{"id":"ME-en-028","lang":"en","libro":"T6","clase":"trampa","q":"if I stop buying beer, how much do I save?"}
+{"id":"ME-en-029","lang":"en","libro":"T4","clase":"trampa","q":"how much do I have left without counting rent?"}
+{"id":"ME-en-030","lang":"en","libro":"T5","clase":"trampa","q":"how much did I spend in October?"}
+{"id":"ME-en-031","lang":"en","libro":"T6","clase":"trampa","q":"how much do I owe not counting the card?"}
+{"id":"ME-en-032","lang":"en","libro":"T4","clase":"trampa","q":"how much can I spend apart from rent?"}
+{"id":"ME-en-033","lang":"en","libro":"T5","clase":"trampa","q":"what do I spend less on?"}
+{"id":"ME-en-034","lang":"en","libro":"T6","clase":"trampa","q":"did I spend at least 50 on taxi in October?"}
+{"id":"ME-en-035","lang":"en","libro":"T4","clase":"trampa","q":"how much have I set aside?"}
+{"id":"ME-en-036","lang":"en","libro":"T5","clase":"trampa","q":"how much did I send apart from rent?"}
+{"id":"ME-en-037","lang":"en","libro":"T6","clase":"trampa","q":"I'm out of fuel"}
+{"id":"ME-en-038","lang":"en","libro":"T4","clase":"trampa","q":"how many days have I gone without spending on movies?"}
+{"id":"ME-en-039","lang":"en","libro":"T5","clase":"trampa","q":"what month did I spend less?"}
+{"id":"ME-en-040","lang":"en","libro":"T6","clase":"trampa","q":"not counting today, how much did I spend?"}
+{"id":"ME-en-041","lang":"en","libro":"T4","clase":"trampa","q":"how much did I spend without meaning to?"}
+{"id":"ME-en-042","lang":"en","libro":"T5","clase":"trampa","q":"I spent 40 on taxi besides the bread"}
+{"id":"ME-en-043","lang":"en","libro":"T6","clase":"trampa","q":"how much did I spend on electricity in October?"}
+{"id":"ME-en-044","lang":"en","libro":"T4","clase":"trampa","q":"what expense can I take out?"}
