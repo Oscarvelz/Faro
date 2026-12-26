@@ -1,0 +1,8 @@
+# Sello A · 2026-12-26T09:48:03Z · palabras, reglas y examen; sin nada escrito de la pieza
+30e05f4c4950054d1d52503ff0651b13ca4d12772ed3efa1f3740d0e7da38e97  REGLAS.md
+e9dfa3da1a95c4b9c98dfd40d5bd9968f6fc97febd3b39d5a07de0729b266e9e  palabras.ts
+321dcc4872449e81c12e16e798486c66e144e1a3c75569153c7e4f8e42f9b816  examen/armar.ts
+9f9b9cc7c5ffdc115074c7ab06e808f255739defd397a6643baa82289ebfe3a4  examen/examen.jsonl
+74d2f1da9b14bcad892bb8d512ee8a0f5cf6a7056ba38efbfd376451e220fe6f  veta.json
+20a3e9c88384d39908a8ac94a56c7bd743873c520d3c403490f48a19e1c0a64c  ../en-que-2/verdad.ts
+007dcb2b474caa8bbad569f37b584e1bdb0d3ecc831e0dd71fab0f6960343e9d  ../en-que-2/juez.ts
