@@ -1,0 +1,17 @@
+ ! T4 how much comes in a week? | mudo: unknown | motor: unknown
+en 1 motor               {"otra pregunta":12,"falso":5,"mudo":3}
+en 2 kilos-5             {"otra pregunta":12,"falso":5,"mudo":3}
+en 3 con esto            {"bien":19,"mudo":1}
+en 5 entra               {"mudo":1,"bien":1}
+en 5 período             {"bien":5}
+en 5 quincena            {"bien":4}
+en 5 semana              {"bien":9}
+en 6 trampas             {"igual":22}
+es 1 motor               {"otra pregunta":15,"falso":5}
+es 2 kilos-5             {"otra pregunta":15,"falso":5}
+es 3 con esto            {"bien":20}
+es 5 entra               {"bien":2}
+es 5 período             {"bien":5}
+es 5 quincena            {"bien":4}
+es 5 semana              {"bien":9}
+es 6 trampas             {"igual":22}
