@@ -163,9 +163,16 @@ function moneyIn(seg: string, folded: string): MoneyHit[] {
     if (hits.length) return hits.sort((a, b) => a.from - b.from);
   }
   // 5 · desnudo con decimales (22.04 suelto) y 6 · entero en ranura de dinero
-  for (const m of seg.matchAll(/\d+[.,]\d{2}\b/g)) {
-    const v = toMinor(m[0]); if (v == null) continue;
-    push({ minor: v, currency: "", from: m.index ?? 0, to: (m.index ?? 0) + m[0].length, signed: false });
+  /* LA CIFRA COMPUESTA Y LA «k» (lector de montos, 2026-12-26):
+   * la forma desnuda leía la cola de la cifra compuesta
+   * («1,250.50» → 250.50, el monto del delegado salía otro) y
+   * la «k» pegada no se oía («16.5k» no daba monto). La
+   * compuesta se lee entera primero; la «k» multiplica por
+   * mil en las dos ranuras desnudas. */
+  for (const m of seg.matchAll(/(?:\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{2})|\d+[.,]\d{1,2})k?\b/g)) {
+    const conK = /k$/i.test(m[0]);
+    const v = toMinor(conK ? m[0].slice(0, -1) : m[0]); if (v == null) continue;
+    push({ minor: conK ? v * 1_000 : v, currency: "", from: m.index ?? 0, to: (m.index ?? 0) + m[0].length, signed: false });
   }
   if (!hits.length) {
     // La ranura de dinero del entero desnudo: NO es fecha («5 de mayo»), NO
@@ -173,7 +180,7 @@ function moneyIn(seg: string, folded: string): MoneyHit[] {
     // contable, sin verbo de dinero ni preposición que lo sostenga). Es
     // monto si una preposición de dinero lo enmarca («200 de luz», «por
     // 300») o si es el único número y no está en posición de conteo.
-    const ints = [...seg.matchAll(/\b\d[\d.,]*\b/g)].filter((m) => {
+    const ints = [...seg.matchAll(/\b\d[\d.,]*k?\b/g)].filter((m) => {
       const at = m.index ?? 0;
       const after = folded.slice(at + m[0].length, at + m[0].length + 16);
       return !/^\s*(de\s+)?(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|january|february|march|april|may|june|july|august|september|october|november|december)\b/.test(after)
@@ -199,8 +206,9 @@ function moneyIn(seg: string, folded: string): MoneyHit[] {
       : strong.length === 0 && ints.length === 1 && slot(ints[0]) !== "count" ? ints[0]
       : null;
     if (pick) {
-      const v = toMinor(pick[0]);
-      if (v != null) push({ minor: v, currency: "", from: pick.index ?? 0, to: (pick.index ?? 0) + pick[0].length, signed: false });
+      const conK = /k$/i.test(pick[0]);
+      const v = toMinor(conK ? pick[0].slice(0, -1) : pick[0]);
+      if (v != null) push({ minor: conK ? v * 1_000 : v, currency: "", from: pick.index ?? 0, to: (pick.index ?? 0) + pick[0].length, signed: false });
     }
   }
   return hits.sort((a, b) => a.from - b.from);
@@ -487,13 +495,17 @@ function moneyInText(folded: string): MoneyHit[] {
     push({ minor: v, currency: cur, from: m.index ?? 0, to: (m.index ?? 0) + m[0].length, signed: true });
   }
   // desnudo con decimales
-  for (const m of folded.matchAll(/\d+[.,]\d{2}\b/g)) {
-    const v = toMinor(m[0]); if (v == null) continue;
-    push({ minor: v, currency: "", from: m.index ?? 0, to: (m.index ?? 0) + m[0].length, signed: false });
+  /* La compuesta entera y la «k», como en moneyIn (lector de
+   * montos, 2026-12-26): este lector del texto entero partía
+   * «1,250.50» por la cola igual que su gemelo de segmento. */
+  for (const m of folded.matchAll(/(?:\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{2})|\d+[.,]\d{1,2})k?\b/g)) {
+    const conK = /k$/i.test(m[0]);
+    const v = toMinor(conK ? m[0].slice(0, -1) : m[0]); if (v == null) continue;
+    push({ minor: conK ? v * 1_000 : v, currency: "", from: m.index ?? 0, to: (m.index ?? 0) + m[0].length, signed: false });
   }
   // enteros desnudos con marco fuerte
   const strong: MoneyHit[] = [];
-  for (const m of folded.matchAll(/\b\d[\d.,]*\b/g)) {
+  for (const m of folded.matchAll(/\b\d[\d.,]*k?\b/g)) {
     const at = m.index ?? 0;
     if (!free(at, at + m[0].length)) continue;
     const after = folded.slice(at + m[0].length, at + m[0].length + 16);
@@ -502,8 +514,9 @@ function moneyInText(folded: string): MoneyHit[] {
     const before = folded.slice(Math.max(0, at - 6), at);
     const isStrong = /\b(de|por)\s*$/.test(before) || /^\s+de\b/.test(after);
     if (!isStrong) continue;
-    const v = toMinor(m[0]); if (v == null) continue;
-    strong.push({ minor: v, currency: "", from: at, to: at + m[0].length, signed: false });
+    const conK = /k$/i.test(m[0]);
+    const v = toMinor(conK ? m[0].slice(0, -1) : m[0]); if (v == null) continue;
+    strong.push({ minor: conK ? v * 1_000 : v, currency: "", from: at, to: at + m[0].length, signed: false });
   }
   for (const h of strong) push(h);
   // palabras-número

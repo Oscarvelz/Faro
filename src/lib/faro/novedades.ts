@@ -50,6 +50,20 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1082",
+    date: "2026-12-26",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "Las cifras, como las escribes",
+      en: "Figures, as you write them",
+    },
+    points: {
+      es: ["Ahora el Asesor entiende las cifras como las escribes: «¿puedo gastar 1,250.50?» calcula con esa cifra, «16.5k» son dieciséis mil quinientos, y «can I spend 100 on the 20th?» te contesta si puedes, no cuánto salió ese día."],
+      en: ["Now the Advisor understands figures as you write them: \"can I spend 1,250.50?\" computes with that figure, \"16.5k\" is sixteen thousand five hundred, and \"can I spend 100 on the 20th?\" tells you whether you can, not what went out that day."],
+    },
+  },
+  {
     version: "1.3.1081",
     date: "2026-12-26",
     level: "menor",

@@ -8759,6 +8759,13 @@ const TIME_NUM: Record<string, number> = {
 
 function parseNumberToken(tok: string): number {
   const t = tok.replace(/\s/g, "");
+  /* LA CIFRA COMPUESTA (lector de montos, 2026-12-26): la
+   * coma de miles CON decimales es una sola cifra («1,250.50»,
+   * «1.250,50»): se quitan los separadores de miles y el
+   * último separador queda como decimal. Sin esta forma el
+   * lector partía la cifra en dos montos (1,250 y 50). */
+  const comp = t.match(/^(\d{1,3}(?:[.,]\d{3})+)([.,])(\d{1,2})$/);
+  if (comp) return Number(comp[1].replace(/[.,]/g, "") + "." + comp[3]);
   // 1,500 / 1.500 = mil quinientos; 1500.50 / 1500,50 = con decimales.
   if (/^\d{1,3}([.,]\d{3})+$/.test(t)) return Number(t.replace(/[.,]/g, ""));
   return Number(t.replace(",", "."));
@@ -8883,9 +8890,19 @@ export function amountsIn(raw: string, def: Currency = "USD"): FoundAmount[] {
   // billion ×1e9); «billón» ES es ambiguo (10¹² contra el billion EN)
   // y ese monto NO se lee: la familia cae en su silencio honesto antes
   // que responder con una cifra a medias.
-  const re = /(-|−|menos\s+)?(\$|c\$|us\$)?\s*(\d{1,3}(?:[.,]\d{3})+|\d+(?:[.,]\d{1,2})?)\s*(dolares|dólares|dollars?|pesos|cordobas|córdoba|córdobas|usd|nio|bucks)?\s*(millones|millon|millón|million|millions|billion|billions|billones|billon|billón|mil|thousand)?\s*(dolares|dólares|dollars?|pesos|cordobas|córdoba|córdobas|usd|nio|bucks)?/gi;
+  const re = /(-|−|menos\s+)?(\$|c\$|us\$)?\s*(\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)\s*(dolares|dólares|dollars?|pesos|cordobas|córdoba|córdobas|usd|nio|bucks)?\s*(millones|millon|millón|million|millions|billion|billions|billones|billon|billón|mil|thousand|k)?\s*(dolares|dólares|dollars?|pesos|cordobas|córdoba|córdobas|usd|nio|bucks)?/gi;
+  /* LA FRASE DEL DÍA EN INGLÉS (lector de montos, 2026-12-26):
+   * el número de «on the 20th» es un día, no un monto: sin esta
+   * cerca el lector lo nacía como segundo monto y la puerta
+   * calculaba con $770 lo que la persona pidió con $750. Los
+   * tramos de la frase se marcan y todo monto cuyo número caiga
+   * dentro se descarta. */
+  const tramosDia: [number, number][] = [];
+  for (const dm of raw.matchAll(/\bon the \d{1,2}(?:st|nd|rd|th)\b/gi)) tramosDia.push([dm.index, dm.index + dm[0].length]);
   let m: RegExpExecArray | null;
   while ((m = re.exec(raw)) !== null) {
+    const iniNum = m.index + m[0].indexOf(m[3]);
+    if (tramosDia.some(([a, b]) => iniNum >= a && iniNum < b)) continue;
     // La escritura real trae acentos o no los trae, según el teléfono y
     // el apuro: la palabra de moneda y la de escala se pliegan antes de
     // juzgarlas. Sin el pliegue, «200 Córdobas» — con acento y plural —
@@ -8895,7 +8912,7 @@ export function amountsIn(raw: string, def: Currency = "USD"): FoundAmount[] {
     if (scaleWord === "billon" || scaleWord === "billones") continue;
     let value = parseNumberToken(m[3]);
     if (!Number.isFinite(value) || value === 0) continue;
-    if (scaleWord === "mil" || scaleWord === "thousand") value *= 1_000;
+    if (scaleWord === "mil" || scaleWord === "thousand" || scaleWord === "k") value *= 1_000;
     else if (scaleWord) value *= scaleWord.startsWith("b") ? 1_000_000_000 : 1_000_000;
     if (m[1]) value = -Math.abs(value);
     /* OLA 708 (examen sellado, cifras de conversor): la moneda
@@ -9085,14 +9102,21 @@ function verbAmounts(raw: string, def?: Currency): { list: VerbAmount[]; toks: s
     // El token EN o DESPUÉS de la posición: el match crudo puede
     // empezar en el «$» o en un espacio, que no son token.
     const tokAt = (pos: number) => tokSpans.find((x) => x.e > pos)?.idx ?? -1;
-    const re = /(-|−|menos\s+)?(\$|c\$|us\$)?\s*(\d{1,3}(?:[.,]\d{3})+|\d+(?:[.,]\d{1,2})?)\s*(dolares|dólares|dollars?|pesos|cordobas|córdoba|usd|nio|bucks)?\s*(millones|millon|millón|million|millions|billion|billions|billones|billon|billón|mil)?/gi;
+    const re = /(-|−|menos\s+)?(\$|c\$|us\$)?\s*(\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)\s*(dolares|dólares|dollars?|pesos|cordobas|córdoba|usd|nio|bucks)?\s*(millones|millon|millón|million|millions|billion|billions|billones|billon|billón|mil|thousand|k)?/gi;
+    /* El gemelo oye lo mismo que amountsIn (lector de montos,
+     * 2026-12-26): la frase del día en inglés no nace como
+     * monto en ninguno de los dos lectores. */
+    const tramosDiaV: [number, number][] = [];
+    for (const dm of raw.matchAll(/\bon the \d{1,2}(?:st|nd|rd|th)\b/gi)) tramosDiaV.push([dm.index, dm.index + dm[0].length]);
     let m: RegExpExecArray | null;
     while ((m = re.exec(raw)) !== null) {
+      const iniNumV = m.index + m[0].indexOf(m[3]);
+      if (tramosDiaV.some(([a, b]) => iniNumV >= a && iniNumV < b)) continue;
       const scaleWord = (m[5] ?? "").toLowerCase();
       if (scaleWord === "billon" || scaleWord === "billón" || scaleWord === "billones") continue;
       let value = parseNumberToken(m[3]);
       if (!Number.isFinite(value) || value === 0) continue;
-      if (scaleWord === "mil") value *= 1_000;
+      if (scaleWord === "mil" || scaleWord === "thousand" || scaleWord === "k") value *= 1_000;
       else if (scaleWord) value *= scaleWord.startsWith("b") ? 1_000_000_000 : 1_000_000;
       const word = foldQ((m[4] ?? "").toLowerCase());
       /* EL GEMELO OYE LO MISMO (frente de los libros de Duet,
@@ -32859,6 +32883,15 @@ function lecDiaNombrado(c: Ctx, folded: string): BankResult | null {
    * pasa y este corte rompía; la cerca devuelve esas formas
    * intactas y no toca ninguna forma de la batería del corte. */
   if (/\b(desde|since|entre|between|hasta|until)\b/.test(folded)) return null;
+  /* LA FACTIBILIDAD CON DÍA NO ES EL DÍA (lector de montos,
+   * 2026-12-26): «can i spend 100 on the 20th» trae la palabra
+   * de gasto y la frase del día, y esta puerta servía el día
+   * («ese día no salió nada») robándole el turno al chequeo.
+   * La forma de factibilidad — el marco de pedir (can i, puedo,
+   * quiero…) con un monto que no es el día — cede entera; la
+   * pregunta por el día («what did i spend on the 20th») no
+   * trae ese marco y sigue suya. */
+  if (/\b(can i|can we|could i|could we|puedo|podria|i want to|quiero|quisiera)\b/.test(folded) && amountsIn(folded, c.display).length >= 1) return null;
   /* Día con mes nombrado: «el 24 de diciembre», «on december 24». */
   for (const [nombre, mm] of MESES_GRANO) {
     const mEs = folded.match(new RegExp(`\\b(\\d{1,2}) de ${nombre}\\b`));

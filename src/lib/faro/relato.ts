@@ -379,7 +379,11 @@ function amountSpans(toks: string[], dayTok: number | ReadonlySet<number>, def: 
       let v = dv;
       let end = i + 1;
       const scale = toks[end] ?? "";
-      if (scale === "mil" || scale === "thousand") { v *= 1_000; end++; }
+      /* LA «k» DE LA CALLE (lector de montos, 2026-12-26): el
+       * tokenizador la separa de su cifra («16.5k» → «16.5» +
+       * «k») y cae en este puesto de escala, con «mil»: sin
+       * ella el dictado asentaba $16.50 por $16,500. */
+      if (scale === "mil" || scale === "thousand" || scale === "k") { v *= 1_000; end++; }
       else if (scale === "millon" || scale === "millones" || scale === "million" || scale === "millions") { v *= 1_000_000; end++; }
       // LA MONEDA SE OYE: el monto sin palabra de moneda es de la
       // moneda del libro (def), no del dólar por defecto — salvo
