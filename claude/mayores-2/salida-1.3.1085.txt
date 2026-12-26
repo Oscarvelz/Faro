@@ -1,0 +1,14 @@
+en 1 motor               {"uno solo":4,"falso":7,"mudo":8,"otra pregunta":1}
+en 2 desde-fiesta        {"uno solo":3,"bien":6,"mudo":5,"otra pregunta":2,"falso":4}
+en 3 con esto            {"bien":19,"uno solo":1}
+en 5 lista               {"bien":8,"uno solo":1}
+en 5 orden               {"bien":5}
+en 5 sobre               {"bien":6}
+en 6 trampas             {"igual":20}
+es 1 motor               {"uno solo":4,"mudo":4,"falso":11,"otra pregunta":1}
+es 2 desde-fiesta        {"uno solo":4,"bien":3,"mudo":3,"falso":8,"otra pregunta":2}
+es 3 con esto            {"bien":20}
+es 5 lista               {"bien":9}
+es 5 orden               {"bien":5}
+es 5 sobre               {"bien":6}
+es 6 trampas             {"igual":20}
