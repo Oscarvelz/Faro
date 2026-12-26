@@ -1,0 +1,48 @@
+ T2-0062 | how much did just I spend this month? | motor → suelto · cuanto: In December 2026, through today, you spent $2,170.
+ T2-0081 | how much did just I spend last month? | motor → suelto · cuanto: In November 2026 you spent $2,071.
+ T2-0100 | how much did just I spend in October? | motor → suelto · cuanto: In October 2026 you spent $1,691.
+ T7-0043 | ¿cuánto gasté en la segunda quincena de noviembre? | motor → suelto · cuanto: En la segunda quincena de noviembre de 2026 gastaste C$6,049.
+ T7-0085 | ¿cuánto gasté desde noviembre? | motor → suelto · cuanto: Desde noviembre de 2026, hasta hoy, gastaste C$29,260.
+ T7-0093 | ¿cuánto gasté en la segunda quincena de diciembre? | motor → suelto · cuanto: En la segunda quincena de diciembre de 2026 gastaste C$6,841.
+ T7-0137 | ¿cuánto gasté desde noviembre? | motor → suelto · cuanto: Desde noviembre de 2026, hasta hoy, gastaste C$33,603.
+ T7-0147 | ¿cuánto gasté en la segunda quincena de diciembre? | motor → suelto · cuanto: En la segunda quincena de diciembre de 2026 gastaste C$6,841.
+ T7-0191 | ¿cuánto gasté desde noviembre? | motor → suelto · cuanto: Desde noviembre de 2026, hasta hoy, gastaste C$41,361.
+ T7-0201 | ¿cuánto gasté en la segunda quincena de diciembre? | motor → suelto · cuanto: En la segunda quincena de diciembre de 2026 gastaste C$6,841.
+ T7-0245 | ¿cuánto gasté desde noviembre? | motor → suelto · cuanto: Desde noviembre de 2026, hasta hoy, gastaste C$67,421.
+ T7-0255 | ¿cuánto gasté en la segunda quincena de febrero? | motor → suelto · cuanto: En la segunda quincena de febrero de 2027 gastaste C$8,749.
+ T7-0303 | ¿cuánto gasté en la segunda quincena de noviembre? | motor → suelto · cuanto: En la segunda quincena de noviembre de 2026 gastaste $876.
+ T7-0345 | ¿cuánto gasté desde noviembre? | motor → suelto · cuanto: Desde noviembre de 2026, hasta hoy, gastaste $5,100.
+ T7-0353 | ¿cuánto gasté en la segunda quincena de diciembre? | motor → suelto · cuanto: En la segunda quincena de diciembre de 2026 gastaste $1,052.
+ T7-0397 | ¿cuánto gasté desde noviembre? | motor → suelto · cuanto: Desde noviembre de 2026, hasta hoy, gastaste $5,715.
+ T7-0407 | ¿cuánto gasté en la segunda quincena de diciembre? | motor → suelto · cuanto: En la segunda quincena de diciembre de 2026 gastaste $1,052.
+ T7-0451 | ¿cuánto gasté desde noviembre? | motor → suelto · cuanto: Desde noviembre de 2026, hasta hoy, gastaste $7,190.
+ T7-0461 | ¿cuánto gasté en la segunda quincena de diciembre? | motor → suelto · cuanto: En la segunda quincena de diciembre de 2026 gastaste $1,052.
+ T7-0505 | ¿cuánto gasté desde noviembre? | motor → suelto · cuanto: Desde noviembre de 2026, hasta hoy, gastaste $12,766.
+ T7-0515 | ¿cuánto gasté en la segunda quincena de febrero? | motor → suelto · cuanto: En la segunda quincena de febrero de 2027 gastaste $1,476.
+ T7-0563 | ¿cuánto gasté en la segunda quincena de noviembre? | motor → suelto · cuanto: En la segunda quincena de noviembre de 2026 gastaste C$5,353.
+ T7-0605 | ¿cuánto gasté desde noviembre? | motor → suelto · cuanto: Desde noviembre de 2026, hasta hoy, gastaste C$27,130.
+ T7-0613 | ¿cuánto gasté en la segunda quincena de diciembre? | motor → suelto · cuanto: En la segunda quincena de diciembre de 2026 gastaste C$6,145.
+ T7-0657 | ¿cuánto gasté desde noviembre? | motor → suelto · cuanto: Desde noviembre de 2026, hasta hoy, gastaste C$30,705.
+ T7-0667 | ¿cuánto gasté en la segunda quincena de diciembre? | motor → suelto · cuanto: En la segunda quincena de diciembre de 2026 gastaste C$6,145.
+ T7-0711 | ¿cuánto gasté desde noviembre? | motor → suelto · cuanto: Desde noviembre de 2026, hasta hoy, gastaste C$37,330.
+ T7-0721 | ¿cuánto gasté en la segunda quincena de diciembre? | motor → suelto · cuanto: En la segunda quincena de diciembre de 2026 gastaste C$6,145.
+ T7-0765 | ¿cuánto gasté desde noviembre? | motor → suelto · cuanto: Desde noviembre de 2026, hasta hoy, gastaste C$64,296.
+ T7-0775 | ¿cuánto gasté en la segunda quincena de febrero? | motor → suelto · cuanto: En la segunda quincena de febrero de 2027 gastaste C$8,053.
+ T7-0861 | how much did I spend since November? | motor → suelto · cuanto: Since November 2026, through today, you spent $6,110.
+ T7-0909 | how much did I spend since November? | motor → suelto · cuanto: Since November 2026, through today, you spent $7,005.
+ T7-0959 | how much did I spend since November? | motor → suelto · cuanto: Since November 2026, through today, you spent $8,797.
+ T7-1009 | how much did I spend since November? | motor → suelto · cuanto: Since November 2026, through today, you spent $15,173.
+ T7-1101 | how much did I spend since November? | motor → suelto · cuanto: Since November 2026, through today, you spent $5,110.
+ T7-1149 | how much did I spend since November? | motor → suelto · cuanto: Since November 2026, through today, you spent $5,676.
+ T7-1199 | how much did I spend since November? | motor → suelto · cuanto: Since November 2026, through today, you spent $7,060.
+ T7-1249 | how much did I spend since November? | motor → suelto · cuanto: Since November 2026, through today, you spent $13,059.
+ T7-1303 | ¿cuánto gasté en la segunda quincena de noviembre? | motor → suelto · cuanto: En la segunda quincena de noviembre de 2026 gastaste C$4,481.
+ T7-1345 | ¿cuánto gasté desde noviembre? | motor → suelto · cuanto: Desde noviembre de 2026, hasta hoy, gastaste C$23,794.
+ T7-1353 | ¿cuánto gasté en la segunda quincena de diciembre? | motor → suelto · cuanto: En la segunda quincena de diciembre de 2026 gastaste C$5,009.
+ T7-1397 | ¿cuánto gasté desde noviembre? | motor → suelto · cuanto: Desde noviembre de 2026, hasta hoy, gastaste C$26,559.
+ T7-1407 | ¿cuánto gasté en la segunda quincena de diciembre? | motor → suelto · cuanto: En la segunda quincena de diciembre de 2026 gastaste C$5,009.
+ T7-1451 | ¿cuánto gasté desde noviembre? | motor → suelto · cuanto: Desde noviembre de 2026, hasta hoy, gastaste C$33,281.
+ T7-1461 | ¿cuánto gasté en la segunda quincena de diciembre? | motor → suelto · cuanto: En la segunda quincena de diciembre de 2026 gastaste C$5,009.
+ T7-1505 | ¿cuánto gasté desde noviembre? | motor → suelto · cuanto: Desde noviembre de 2026, hasta hoy, gastaste C$53,588.
+ T7-1515 | ¿cuánto gasté en la segunda quincena de febrero? | motor → suelto · cuanto: En la segunda quincena de febrero de 2027 gastaste C$6,281.
+6224 turnos; cambian 47

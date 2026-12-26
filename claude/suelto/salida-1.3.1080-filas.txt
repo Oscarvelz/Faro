@@ -1,0 +1,26 @@
+ tajadas-oido:E-gas-0459 | ¿cuánta plata solté esta semana? | mudo → bien | motor: unknown → suelto · cuanto: Esta semana, del 14 al 16 de diciembre de 2026, hasta hoy, gastaste C$1,188.
+ tajadas-oido:E-gas-0460 | ¿cuánta plata solté ayer? | mudo → bien | motor: unknown → suelto · cuanto: Ayer, 15 de diciembre de 2026, gastaste C$1,188.
+ tajadas-oido:E-gas-0461 | ¿cuánta plata solté la semana pasada? | mudo → bien | motor: unknown → suelto · cuanto: La semana pasada, del 7 al 13 de diciembre de 2026, gastaste C$4,898.
+ tajadas-oido:E-gas-0499 | ¿cuánta plata solté en noviembre? | mudo → bien | motor: unknown → suelto · cuanto: En noviembre de 2026 gastaste $1,140.
+ tajadas-oido:E-gas-0500 | ¿cuánta plata solté este año? | mudo → bien | motor: unknown → suelto · cuanto: En 2026, hasta hoy, gastaste $5,090. Tu libro empieza el 1 de junio de 2026.
+ tajadas-oido:E-gas-0501 | ¿cuánta plata solté este mes? | mudo → bien | motor: unknown → suelto · cuanto: En diciembre de 2026, hasta hoy, gastaste $945.
+ tajadas-oido:E-gas-0502 | ¿cuánta plata solté en octubre? | mudo → bien | motor: unknown → suelto · cuanto: En octubre de 2026 gastaste $923.
+ tajadas-oido:E-gas-0536 | ¿cuánta plata solté ayer? | mudo → otra pregunta | motor: unknown → suelto · cuanto: Ayer, 15 de diciembre de 2026, no hay gastos anotados.
+ tajadas-oido:E-gas-0537 | ¿cuánta plata solté en noviembre? | mudo → bien | motor: unknown → suelto · cuanto: En noviembre de 2026 gastaste C$9,439.
+ tajadas-oido:E-gas-0538 | ¿cuánta plata solté esta semana? | mudo → bien | motor: unknown → suelto · cuanto: Esta semana, del 14 al 16 de diciembre de 2026, hasta hoy, gastaste C$1,579.
+ tajadas-oido:E-gas-0585 | add up my spending in October | mudo → bien | motor: unknown → suelto · cuanto: In October 2026 you spent $1,659.
+ tajadas-oido:E-gas-0587 | add up my spending this month | mudo → bien | motor: unknown → suelto · cuanto: In December 2026, through today, you spent $1,909.
+ tajadas-oido:E-gas-0588 | add up my spending last week | mudo → bien | motor: unknown → suelto · cuanto: Last week, December 7 to 13, 2026, you spent $605.
+ tajadas-oido:E-gas-0611 | how much have I blown this year? | mudo → bien | motor: unknown → suelto · cuanto: In 2026, through today, you spent C$42,607. Your book starts on June 3, 2026.
+ tajadas-oido:E-gas-0614 | add up my spending this month | mudo → bien | motor: unknown → suelto · cuanto: In December 2026, through today, you spent C$8,493.
+ tajadas-oido:E-gas-0616 | add up my spending this week | mudo → bien | motor: unknown → suelto · cuanto: This week, December 14 to 16, 2026, through today, you spent C$3,229.
+ mina-oido:E-gas-0370 | how much have I gone through in the last two months? | mudo → bien | motor: unknown → suelto · cuanto: In the last 2 months, counting this one, you spent $4,888.
+ mina-oido:E-gas-0519 | how much have I gone through this year? | mudo → otra pregunta | motor: unknown → suelto · cuanto: In 2026, through today, you spent C$119,735.
+ mina-oido/tercera:T-0065 | what were my expenses on since August? | fuera → fuera | motor: unknown → suelto · que: Since August 2026, through today, you spent $6,892. By category: Personal, $2,128 (30.9%); Transport (variable), $1,884 (27.3%); Transport (fixed), $1,484 (21.5
+ mina-oido/tercera:T-0070 | what did my expenses add up to between July and September? | mudo → bien | motor: unknown → suelto · cuanto: Between July and September 2026 you spent $4,829.
+ mina-oido/tercera:T-0071 | what did my expenses add up to last week? | mudo → bien | motor: unknown → suelto · cuanto: Last week, November 9 to 15, 2026, you spent $773.
+ mina-oido/tercera:T-0072 | what did my expenses add up to in August? | mudo → bien | motor: unknown → suelto · cuanto: In August 2026 you spent $1,783.
+ mina-oido/tercera:T-0073 | what did my expenses add up to last month? | mudo → bien | motor: unknown → suelto · cuanto: In October 2026 you spent $1,703.
+ mina-oido/tercera:T-0074 | what did my expenses add up to this month? | mudo → bien | motor: unknown → suelto · cuanto: In November 2026, through today, you spent $1,923.
+ historia-2:H2-es-0018 | ¿cuánto desembolsé entre octubre y diciembre? | bien → bien | motor: Entre octubre y diciembre de 2026: gastaste $4,935 en 39 movimientos. Lo mayor: Casa $1,032 · Transporte $999 · Remesas  → suelto · cuanto: Entre octubre y diciembre de 2026 gastaste $4,935.
+14104 filas; cambian 25
