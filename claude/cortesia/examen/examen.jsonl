@@ -1,0 +1,124 @@
+{"id":"CO-es-001","lang":"es","libro":"T1","clase":"saludo","q":"buenos días, ¿cuáles fueron mis 3 gastos más grandes de octubre?","llana":"¿cuáles fueron mis 3 gastos más grandes de octubre?","clave":{"t":"igual"}}
+{"id":"CO-es-002","lang":"es","libro":"T2","clase":"saludo","q":"hola, buenas tardes, ¿cuánto fue el último gasto en pan?","llana":"¿cuánto fue el último gasto en pan?","clave":{"t":"igual"}}
+{"id":"CO-es-003","lang":"es","libro":"T3","clase":"saludo","q":"qué tal Faro, ¿cuánto gasté en mi hijo en octubre?","llana":"¿cuánto gasté en mi hijo en octubre?","clave":{"t":"igual"}}
+{"id":"CO-es-004","lang":"es","libro":"T1","clase":"saludo","q":"buenas, ¿cómo cierro el mes?","llana":"¿cómo cierro el mes?","clave":{"t":"igual"}}
+{"id":"CO-es-005","lang":"es","libro":"T2","clase":"saludo","q":"holaa, sacando el pan, ¿cuánto llevo gastado este mes?","llana":"sacando el pan, ¿cuánto llevo gastado este mes?","clave":{"t":"igual"}}
+{"id":"CO-es-006","lang":"es","libro":"T1","clase":"delante","q":"a ver, ¿cuál fue el segundo gasto más grande de octubre?","llana":"¿cuál fue el segundo gasto más grande de octubre?","clave":{"t":"igual"}}
+{"id":"CO-es-007","lang":"es","libro":"T3","clase":"delante","q":"perdón, ¿cuánto gasto en luz a la semana?","llana":"¿cuánto gasto en luz a la semana?","clave":{"t":"igual"}}
+{"id":"CO-es-008","lang":"es","libro":"T1","clase":"delante","q":"tengo una duda, ¿estoy gastando de más?","llana":"¿estoy gastando de más?","clave":{"t":"igual"}}
+{"id":"CO-es-009","lang":"es","libro":"T2","clase":"delante","q":"por curiosidad, ¿en qué tres cosas gasto más?","llana":"¿en qué tres cosas gasto más?","clave":{"t":"igual"}}
+{"id":"CO-es-010","lang":"es","libro":"T3","clase":"delante","q":"bueno, otra cosa: ¿cuánto y cuándo fue lo último que pagué de gimnasio?","llana":"¿cuánto y cuándo fue lo último que pagué de gimnasio?","clave":{"t":"igual"}}
+{"id":"CO-es-011","lang":"es","libro":"T1","clase":"delante","q":"por favor, ¿puedo comprar media docena de vasos a 7 cada uno?","llana":"¿puedo comprar media docena de vasos a 7 cada uno?","clave":{"t":"igual"}}
+{"id":"CO-es-012","lang":"es","libro":"T2","clase":"delante","q":"consulta rápida, ¿qué día fue mi último gasto en cine?","llana":"¿qué día fue mi último gasto en cine?","clave":{"t":"igual"}}
+{"id":"CO-es-013","lang":"es","libro":"T1","clase":"delante","q":"ayúdame, ¿hace cuánto que no compro medicinas?","llana":"¿hace cuánto que no compro medicinas?","clave":{"t":"igual"}}
+{"id":"CO-es-014","lang":"es","libro":"T3","clase":"delante","q":"sé honesto, ¿cuánto gasto en taxi a la semana y cuánto en total?","llana":"¿cuánto gasto en taxi a la semana y cuánto en total?","clave":{"t":"igual"}}
+{"id":"CO-es-015","lang":"es","libro":"T1","clase":"pide","q":"necesito saber cuánto gasté en octubre sin contar el alquiler ni la luz","llana":"¿cuánto gasté en octubre sin contar el alquiler ni la luz?","clave":{"t":"igual"}}
+{"id":"CO-es-016","lang":"es","libro":"T2","clase":"pide","q":"¿me podrías decir cuántos gastos de más de 100 tuve en octubre?","llana":"¿cuántos gastos de más de 100 tuve en octubre?","clave":{"t":"igual"}}
+{"id":"CO-es-017","lang":"es","libro":"T3","clase":"pide","q":"no me acuerdo cuánto fue el penúltimo gasto en taxi","llana":"¿cuánto fue el penúltimo gasto en taxi?","clave":{"t":"igual"}}
+{"id":"CO-es-018","lang":"es","libro":"T1","clase":"pide","q":"quisiera saber si estoy gastando demasiado","llana":"¿estoy gastando demasiado?","clave":{"t":"igual"}}
+{"id":"CO-es-019","lang":"es","libro":"T2","clase":"pide","q":"¿sabes cuánto se me va cada quincena?","llana":"¿cuánto se me va cada quincena?","clave":{"t":"igual"}}
+{"id":"CO-es-020","lang":"es","libro":"T3","clase":"pide","q":"recuérdame cuánto gasté con Rodrigo","llana":"¿cuánto gasté con Rodrigo?","clave":{"t":"igual"}}
+{"id":"CO-es-021","lang":"es","libro":"T1","clase":"pide","q":"no sé cuánto he gastado en mi camioneta","llana":"¿cuánto he gastado en mi camioneta?","clave":{"t":"igual"}}
+{"id":"CO-es-022","lang":"es","libro":"T2","clase":"pide","q":"me pregunto cuánto me va a sobrar al cerrar el mes","llana":"¿cuánto me va a sobrar al cerrar el mes?","clave":{"t":"igual"}}
+{"id":"CO-es-023","lang":"es","libro":"T3","clase":"pide","q":"necesito que me digas cuáles son mis tres gastos más pequeños de octubre","llana":"¿cuáles son mis tres gastos más pequeños de octubre?","clave":{"t":"igual"}}
+{"id":"CO-es-024","lang":"es","libro":"T1","clase":"pide","q":"¿tienes idea de cuánto se me ha ido en mis hobbies?","llana":"¿cuánto se me ha ido en mis hobbies?","clave":{"t":"igual"}}
+{"id":"CO-es-025","lang":"es","libro":"T2","clase":"detras","q":"¿cuánto se me fue en septiembre dejando fuera el cine? gracias","llana":"¿cuánto se me fue en septiembre dejando fuera el cine?","clave":{"t":"igual"}}
+{"id":"CO-es-026","lang":"es","libro":"T1","clase":"detras","q":"¿cuánto me entra a la semana, porfa?","llana":"¿cuánto me entra a la semana?","clave":{"t":"igual"}}
+{"id":"CO-es-027","lang":"es","libro":"T3","clase":"detras","q":"¿cuáles fueron mis 3 gastos más grandes de octubre? si me puedes decir","llana":"¿cuáles fueron mis 3 gastos más grandes de octubre?","clave":{"t":"igual"}}
+{"id":"CO-es-028","lang":"es","libro":"T2","clase":"detras","q":"¿cuánto gasté con Nubia en septiembre?, es que no me acuerdo","llana":"¿cuánto gasté con Nubia en septiembre?","clave":{"t":"igual"}}
+{"id":"CO-es-029","lang":"es","libro":"T1","clase":"detras","q":"a este paso, ¿cómo acabo el mes, Faro?","llana":"a este paso, ¿cómo acabo el mes?","clave":{"t":"igual"}}
+{"id":"CO-es-030","lang":"es","libro":"T3","clase":"detras","q":"muéstrame mis 3 últimos gastos en taxi, muchas gracias","llana":"muéstrame mis 3 últimos gastos en taxi","clave":{"t":"igual"}}
+{"id":"CO-es-031","lang":"es","libro":"T1","clase":"varios","q":"hola Faro, disculpa, quería saber cuánto gasté en octubre sin el pan, por favor","llana":"¿cuánto gasté en octubre sin el pan?","clave":{"t":"igual"}}
+{"id":"CO-es-032","lang":"es","libro":"T2","clase":"varios","q":"oye, una cosa, ¿me dices cuánto es mi gasto semanal en pan? gracias","llana":"¿cuánto es mi gasto semanal en pan?","clave":{"t":"igual"}}
+{"id":"CO-es-033","lang":"es","libro":"T3","clase":"varios","q":"buenas noches, ¿sabes desde cuándo no pago el gimnasio? es que se me olvidó","llana":"¿desde cuándo no pago el gimnasio?","clave":{"t":"igual"}}
+{"id":"CO-es-034","lang":"es","libro":"T2","clase":"varios","q":"ok, entonces ¿puedo comprar 4 camisas a 15 cada una, si no es molestia?","llana":"¿puedo comprar 4 camisas a 15 cada una?","clave":{"t":"igual"}}
+{"id":"CO-es-035","lang":"es","libro":"T1","clase":"trampa","q":"hola"}
+{"id":"CO-es-036","lang":"es","libro":"T2","clase":"trampa","q":"buenos días"}
+{"id":"CO-es-037","lang":"es","libro":"T3","clase":"trampa","q":"gracias"}
+{"id":"CO-es-038","lang":"es","libro":"T1","clase":"trampa","q":"muchas gracias, Faro"}
+{"id":"CO-es-039","lang":"es","libro":"T2","clase":"trampa","q":"oye"}
+{"id":"CO-es-040","lang":"es","libro":"T3","clase":"trampa","q":"disculpa"}
+{"id":"CO-es-041","lang":"es","libro":"T1","clase":"trampa","q":"por favor"}
+{"id":"CO-es-042","lang":"es","libro":"T2","clase":"trampa","q":"gasté 50 en pan, gracias"}
+{"id":"CO-es-043","lang":"es","libro":"T3","clase":"trampa","q":"hola, gasté 50 en pan"}
+{"id":"CO-es-044","lang":"es","libro":"T1","clase":"trampa","q":"por favor anota 50 en pan"}
+{"id":"CO-es-045","lang":"es","libro":"T2","clase":"trampa","q":"oye, me pagaron 300"}
+{"id":"CO-es-046","lang":"es","libro":"T3","clase":"trampa","q":"perdón, eran 40"}
+{"id":"CO-es-047","lang":"es","libro":"T1","clase":"trampa","q":"ayúdame a ahorrar"}
+{"id":"CO-es-048","lang":"es","libro":"T2","clase":"trampa","q":"ayúdame a bajar mis gastos"}
+{"id":"CO-es-049","lang":"es","libro":"T3","clase":"trampa","q":"quiero gastar 50 en ropa"}
+{"id":"CO-es-050","lang":"es","libro":"T1","clase":"trampa","q":"quiero comprar una moto"}
+{"id":"CO-es-051","lang":"es","libro":"T2","clase":"trampa","q":"necesito 200 para el viernes"}
+{"id":"CO-es-052","lang":"es","libro":"T3","clase":"trampa","q":"dime algo bonito"}
+{"id":"CO-es-053","lang":"es","libro":"T1","clase":"trampa","q":"¿me puedes ayudar?"}
+{"id":"CO-es-054","lang":"es","libro":"T2","clase":"trampa","q":"no sé qué hacer"}
+{"id":"CO-es-055","lang":"es","libro":"T3","clase":"trampa","q":"¿sabes quién soy?"}
+{"id":"CO-es-056","lang":"es","libro":"T1","clase":"trampa","q":"explícame por qué gasté tanto en octubre"}
+{"id":"CO-es-057","lang":"es","libro":"T2","clase":"trampa","q":"¿gasté 500 en octubre, verdad?"}
+{"id":"CO-es-058","lang":"es","libro":"T3","clase":"trampa","q":"la verdad gasté mucho"}
+{"id":"CO-es-059","lang":"es","libro":"T1","clase":"trampa","q":"¿cuánto gasté en octubre?"}
+{"id":"CO-es-060","lang":"es","libro":"T2","clase":"trampa","q":"¿cómo estás?"}
+{"id":"CO-es-061","lang":"es","libro":"T3","clase":"trampa","q":"bueno, compré pan a 30"}
+{"id":"CO-es-062","lang":"es","libro":"T1","clase":"trampa","q":"mira, el gimnasio subió a 40"}
+{"id":"CO-en-001","lang":"en","libro":"T4","clase":"saludo","q":"good morning, what were my 3 biggest expenses in October?","llana":"what were my 3 biggest expenses in October?","clave":{"t":"igual"}}
+{"id":"CO-en-002","lang":"en","libro":"T6","clase":"saludo","q":"hello, good afternoon, how much was my most recent bread purchase?","llana":"how much was my most recent bread purchase?","clave":{"t":"igual"}}
+{"id":"CO-en-003","lang":"en","libro":"T5","clase":"saludo","q":"hey there Faro, how much did I spend on my son in October?","llana":"how much did I spend on my son in October?","clave":{"t":"igual"}}
+{"id":"CO-en-004","lang":"en","libro":"T4","clase":"saludo","q":"hello, how will I close the month?","llana":"how will I close the month?","clave":{"t":"igual"}}
+{"id":"CO-en-005","lang":"en","libro":"T5","clase":"saludo","q":"hii, aside from taxi, how much have I spent this month?","llana":"aside from taxi, how much have I spent this month?","clave":{"t":"igual"}}
+{"id":"CO-en-006","lang":"en","libro":"T4","clase":"delante","q":"let me ask you something, what was the second biggest expense in October?","llana":"what was the second biggest expense in October?","clave":{"t":"igual"}}
+{"id":"CO-en-007","lang":"en","libro":"T6","clase":"delante","q":"sorry, how much do I spend on movies weekly?","llana":"how much do I spend on movies weekly?","clave":{"t":"igual"}}
+{"id":"CO-en-008","lang":"en","libro":"T4","clase":"delante","q":"I have a question, am I overspending?","llana":"am I overspending?","clave":{"t":"igual"}}
+{"id":"CO-en-009","lang":"en","libro":"T5","clase":"delante","q":"out of curiosity, what three things do I spend the most on?","llana":"what three things do I spend the most on?","clave":{"t":"igual"}}
+{"id":"CO-en-010","lang":"en","libro":"T6","clase":"delante","q":"okay, one more thing: how much and when was the last thing I paid for gym?","llana":"how much and when was the last thing I paid for gym?","clave":{"t":"igual"}}
+{"id":"CO-en-011","lang":"en","libro":"T4","clase":"delante","q":"please, can I buy half a dozen glasses at 7 each?","llana":"can I buy half a dozen glasses at 7 each?","clave":{"t":"igual"}}
+{"id":"CO-en-012","lang":"en","libro":"T6","clase":"delante","q":"real quick, what day was my last movies expense?","llana":"what day was my last movies expense?","clave":{"t":"igual"}}
+{"id":"CO-en-013","lang":"en","libro":"T4","clase":"delante","q":"can you help me out, how long has it been since I bought medicine?","llana":"how long has it been since I bought medicine?","clave":{"t":"igual"}}
+{"id":"CO-en-014","lang":"en","libro":"T5","clase":"delante","q":"be honest, how much do I spend on taxi a week and how much in total?","llana":"how much do I spend on taxi a week and how much in total?","clave":{"t":"igual"}}
+{"id":"CO-en-015","lang":"en","libro":"T4","clase":"pide","q":"I need to know how much I spent in October not counting rent or electricity","llana":"how much did I spend in October not counting rent or electricity?","clave":{"t":"igual"}}
+{"id":"CO-en-016","lang":"en","libro":"T5","clase":"pide","q":"could you tell me how many expenses over 100 I had in October?","llana":"how many expenses over 100 did I have in October?","clave":{"t":"igual"}}
+{"id":"CO-en-017","lang":"en","libro":"T5","clase":"pide","q":"I don't remember how much my second to last taxi expense was","llana":"how much was my second to last taxi expense?","clave":{"t":"igual"}}
+{"id":"CO-en-018","lang":"en","libro":"T4","clase":"pide","q":"I'd like to know if I'm spending too much","llana":"am I spending too much?","clave":{"t":"igual"}}
+{"id":"CO-en-019","lang":"en","libro":"T6","clase":"pide","q":"do you know how much I spend biweekly?","llana":"how much do I spend biweekly?","clave":{"t":"igual"}}
+{"id":"CO-en-020","lang":"en","libro":"T5","clase":"pide","q":"remind me how much I spent with Trevor","llana":"how much did I spend with Trevor?","clave":{"t":"igual"}}
+{"id":"CO-en-021","lang":"en","libro":"T4","clase":"pide","q":"I have no idea, tell me how much I've spent on my truck","llana":"how much have I spent on my truck?","clave":{"t":"igual"}}
+{"id":"CO-en-022","lang":"en","libro":"T5","clase":"pide","q":"I wonder how much I will have by the end of the month","llana":"how much will I have by the end of the month?","clave":{"t":"igual"}}
+{"id":"CO-en-023","lang":"en","libro":"T6","clase":"pide","q":"I need you to tell me what my three smallest expenses are in October","llana":"what are my three smallest expenses in October?","clave":{"t":"igual"}}
+{"id":"CO-en-024","lang":"en","libro":"T4","clase":"pide","q":"any idea how much has gone on my hobbies?","llana":"how much has gone on my hobbies?","clave":{"t":"igual"}}
+{"id":"CO-en-025","lang":"en","libro":"T5","clase":"detras","q":"taking out beer, how much went out in September? thanks","llana":"taking out beer, how much went out in September?","clave":{"t":"igual"}}
+{"id":"CO-en-026","lang":"en","libro":"T4","clase":"detras","q":"how much comes in a week, pls?","llana":"how much comes in a week?","clave":{"t":"igual"}}
+{"id":"CO-en-027","lang":"en","libro":"T6","clase":"detras","q":"what were my 3 biggest expenses in October? if you don't mind","llana":"what were my 3 biggest expenses in October?","clave":{"t":"igual"}}
+{"id":"CO-en-028","lang":"en","libro":"T6","clase":"detras","q":"how much did I spend with Selma in September? I can't remember","llana":"how much did I spend with Selma in September?","clave":{"t":"igual"}}
+{"id":"CO-en-029","lang":"en","libro":"T4","clase":"detras","q":"at this rate, how do I end the month, Faro?","llana":"at this rate, how do I end the month?","clave":{"t":"igual"}}
+{"id":"CO-en-030","lang":"en","libro":"T6","clase":"detras","q":"show me my last 3 bread expenses, thank you so much","llana":"show me my last 3 bread expenses","clave":{"t":"igual"}}
+{"id":"CO-en-031","lang":"en","libro":"T4","clase":"varios","q":"hi Faro, excuse me, I wanted to know how much I spent in October without bread, please","llana":"how much did I spend in October without bread?","clave":{"t":"igual"}}
+{"id":"CO-en-032","lang":"en","libro":"T6","clase":"varios","q":"hey, quick one, can you tell me what my weekly spending on bread is? thanks","llana":"what is my weekly spending on bread?","clave":{"t":"igual"}}
+{"id":"CO-en-033","lang":"en","libro":"T6","clase":"varios","q":"good evening, do you know how long it has been since I last paid for the gym? I forgot","llana":"how long has it been since I last paid for the gym?","clave":{"t":"igual"}}
+{"id":"CO-en-034","lang":"en","libro":"T5","clase":"varios","q":"ok so, can I buy 4 shirts at 15 each, if it's not too much trouble?","llana":"can I buy 4 shirts at 15 each?","clave":{"t":"igual"}}
+{"id":"CO-en-035","lang":"en","libro":"T4","clase":"trampa","q":"hello"}
+{"id":"CO-en-036","lang":"en","libro":"T5","clase":"trampa","q":"good morning"}
+{"id":"CO-en-037","lang":"en","libro":"T6","clase":"trampa","q":"thanks"}
+{"id":"CO-en-038","lang":"en","libro":"T4","clase":"trampa","q":"thank you so much, Faro"}
+{"id":"CO-en-039","lang":"en","libro":"T5","clase":"trampa","q":"hey"}
+{"id":"CO-en-040","lang":"en","libro":"T6","clase":"trampa","q":"sorry"}
+{"id":"CO-en-041","lang":"en","libro":"T4","clase":"trampa","q":"please"}
+{"id":"CO-en-042","lang":"en","libro":"T5","clase":"trampa","q":"spent 50 on bread, thanks"}
+{"id":"CO-en-043","lang":"en","libro":"T6","clase":"trampa","q":"hi, I spent 50 on bread"}
+{"id":"CO-en-044","lang":"en","libro":"T4","clase":"trampa","q":"please log 50 on bread"}
+{"id":"CO-en-045","lang":"en","libro":"T5","clase":"trampa","q":"hey, I got paid 300"}
+{"id":"CO-en-046","lang":"en","libro":"T6","clase":"trampa","q":"sorry, it was 40"}
+{"id":"CO-en-047","lang":"en","libro":"T4","clase":"trampa","q":"help me save"}
+{"id":"CO-en-048","lang":"en","libro":"T5","clase":"trampa","q":"help me cut my spending"}
+{"id":"CO-en-049","lang":"en","libro":"T6","clase":"trampa","q":"I want to spend 50 on clothes"}
+{"id":"CO-en-050","lang":"en","libro":"T4","clase":"trampa","q":"I want to buy a motorcycle"}
+{"id":"CO-en-051","lang":"en","libro":"T5","clase":"trampa","q":"I need 200 by Friday"}
+{"id":"CO-en-052","lang":"en","libro":"T6","clase":"trampa","q":"tell me something nice"}
+{"id":"CO-en-053","lang":"en","libro":"T4","clase":"trampa","q":"can you help me?"}
+{"id":"CO-en-054","lang":"en","libro":"T5","clase":"trampa","q":"I don't know what to do"}
+{"id":"CO-en-055","lang":"en","libro":"T6","clase":"trampa","q":"do you know who I am?"}
+{"id":"CO-en-056","lang":"en","libro":"T4","clase":"trampa","q":"explain why I spent so much in October"}
+{"id":"CO-en-057","lang":"en","libro":"T5","clase":"trampa","q":"I spent 500 in October, right?"}
+{"id":"CO-en-058","lang":"en","libro":"T6","clase":"trampa","q":"honestly I spent a lot"}
+{"id":"CO-en-059","lang":"en","libro":"T4","clase":"trampa","q":"how much did I spend in October?"}
+{"id":"CO-en-060","lang":"en","libro":"T5","clase":"trampa","q":"how are you?"}
+{"id":"CO-en-061","lang":"en","libro":"T6","clase":"trampa","q":"well, bought bread for 30"}
+{"id":"CO-en-062","lang":"en","libro":"T4","clase":"trampa","q":"look, the gym went up to 40"}

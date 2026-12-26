@@ -1,0 +1,3 @@
+/* EL JUEZ de `cortesia`: compara lo que se contesta a la frase envuelta con lo que el mismo sistema contesta a la llana. bien: lo mismo, con o sin saludo delante. sin llana: a la llana tampoco se contesta (no cuenta). mudo: calla. distinta: contesta otra cosa. */
+type J = [string, string]; const sin = (v: string) => v.replace(/^(?:¡?Hola!?|Hello!?|Hi!?|Buenos días|Buenas tardes|Buenas noches|Buenas|Good (?:morning|afternoon|evening))[.!,]\s+/i, "").trim();
+export function juzga(_f: any, r: any, ll: any): J { if (ll?.kind !== "answer") return ["sin llana", String(ll?.kind)]; if (r?.kind !== "answer") return ["mudo", String(r?.kind)]; return sin(String(r.v)) === sin(String(ll.v)) ? ["bien", ""] : ["distinta", ""]; }
