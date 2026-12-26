@@ -115,6 +115,7 @@ Y de fondo, recontrastar todo contra la última versión viva: ~~1.3.1070~~, en 
 | **El día que más gasté, los pagos que faltan y el mes más caro** | `dias/` | 42 y 42 de 42 (el motor, 8 y 6; lo mío junto, 2 y 5), 0 falsos, 0 cambios de 32 | **pleno que no vale**: vi las frases del examen al escribir la pieza. Sin tocarla, va a `dias-2/` |
 | **La misma pieza, con frases que no había visto** | `dias-2/` | 17 y 18 de 36 (el motor, 1 y 2; lo mío junto, 2 y 2); 34 de 34 donde habla, 0 falsos, 0 cambios de 28 | **pasa**; lo propuesto junto es `dias/junto.ts` (`junto13`, `Charla13`) |
 | **Doce preguntas que el motor contesta con otra cosa** | `otra-cosa/` | 52 y 54 de 60 (el motor, 3 y 3; lo mío junto, 9 y 6); 104 de 104 donde habla (sospechoso por pleno), 0 cambios de 48, 1 fila vieja cambia, a mejor | **pasa**; lo propuesto junto es `otra-cosa/junto.ts` (`junto14`, `Charla14`) |
+| **Cuánto gasté o me entró en un tramo de días** | `tramos/` | 44 y 41 de 44 (el motor, 7 y 2, con 36 y 28 falsos); 1 falso en inglés por una clave mía mal hecha; 0 cambios de 40 | español pasa; inglés no por la letra; se repite en `tramos-2/` |
 
 **Especímenes del motor:** otros dieciséis en `especimenes-3/`, contra la 1.3.1074, muchos de conversación; con mis piezas delante quedan seis (`huecos/`). Dieciséis más en `especimenes-2/`, contra la 1.3.1070; el peor, la meta de ahorro tomada por cuota. diez defectos con su cuenta en `especimenes-motor/`, uno de ellos dudoso. Cuarta tanda, en la 1.3.1075: `especimenes-4/`, 20 defectos; mis piezas tapan 7.
 

@@ -1,0 +1,8 @@
+ tajadas-oido:E-gas-0814 | my expenses over the last 10 days | fuera → fuera | motor: unknown → tramos: In the last 10 days, from December 7, 2026 to December 16, 2026, today, you spent $805, over 4 expenses.
+ tajadas-oido:E-gas-0822 | my expenses over the last 10 days | fuera → fuera | motor: unknown → tramos: In the last 10 days, from December 7, 2026 to December 16, 2026, today, you spent C$5,823, over 4 expenses.
+ mina-oido:E-his-0410 | my expenses in the first half of November | mudo → bien | motor: unknown → tramos: In the first half of November 2026, from November 1, 2026 to November 15, 2026, you spent $1,854, over 5 expenses.
+ mina-oido:E-his-0544 | my expenses in the first half of November | mudo → bien | motor: unknown → tramos: In the first half of November 2026, from November 1, 2026 to November 15, 2026, you spent C$13,795, over 6 expenses.
+ mina-oido:E-his-0547 | my expenses in the last 15 days | mudo → bien | motor: unknown → tramos: In the last 15 days, from November 5, 2026 to November 19, 2026, today, you spent C$13,241, over 7 expenses.
+ mina-oido/segunda:S-0046 | total expenses over the last 15 days | mudo → bien | motor: unknown → tramos: In the last 15 days, from November 5, 2026 to November 19, 2026, today, you spent $1,712, over 9 expenses.
+ mina-oido/segunda:S-0067 | my spending on beer over the last 15 days | mudo → bien | motor: unknown → tramos: In the last 15 days, from November 5, 2026 to November 19, 2026, today, you spent $389 on "Beer", over 2 expenses.
+14104 filas; cambian 7
