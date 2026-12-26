@@ -1,0 +1,5 @@
+ ley-uno-2:V-es-0097 | ¿cuántos días quedan del mes? | fuera → fuera | motor: unknown → rachas · faltan: Faltan 11 días, sin contar hoy: el mes acaba el 28 de febrero de 2027.
+ ley-uno-2:V-en-0199 | how many days are left in the month? | fuera → fuera | motor: unknown → rachas · faltan: 11 days, not counting today: the month ends on February 28, 2027.
+ espanol:ES-calendario-4di | cuantos dias faltan para que termine el año | otra pregunta → otra pregunta | motor: Eso no está en tu libro: no tienes un apartado ni una meta declarada para «termine». Lo que sí tienes guardado es $0 en  → rachas · faltan: Faltan 42 días, sin contar hoy: el año acaba el 31 de diciembre de 2026.
+ espanol-2:E2-calendario-1di | cuantos dias quedan para que termine el mes | mudo → otra pregunta | motor: unknown → rachas · faltan: Faltan 11 días, sin contar hoy: el mes acaba el 30 de noviembre de 2026.
+14104 filas; cambian 4
