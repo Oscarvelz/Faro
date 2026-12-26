@@ -1,0 +1,100 @@
+{"id":"E2-es-001","lang":"es","clase":"que","libro":"N1","turnos":["2026 fue un año duro, ¿de dónde me entró la plata?"],"clave":{"t":"que","a":"2026-01-01","b":"2026-12-31","top":[["Clases",173311],["Miel",50110]],"tot":223421,"dice":"2026|ano pasado|last year"}}
+{"id":"E2-es-002","lang":"es","clase":"que","libro":"N2","turnos":["dame los detalles de lo que he cobrado en los últimos tres meses"],"clave":{"t":"que","a":"2026-12-01","b":"2027-02-17","top":[["Salario",5827],["Costura",1017],["Remesa de mi hermana",737]],"tot":7581,"dice":"ultimos (?:3|tres) meses|last (?:3|three) months"}}
+{"id":"E2-es-003","lang":"es","clase":"que","libro":"N3","turnos":["¿qué ingresos tuve en enero?"],"clave":{"t":"que","a":"2027-01-01","b":"2027-01-31","top":[["Propinas",733],["Clases",650]],"tot":1383,"dice":"enero|january|mes pasado|last month"}}
+{"id":"E2-es-004","lang":"es","clase":"que","libro":"N4","turnos":["¿qué me cayó en octubre, y de qué fuente?"],"clave":{"t":"que","a":"2026-10-01","b":"2026-10-31","top":[["Miel",10846],["Costura",4089]],"tot":14935,"dice":"octubre|october"}}
+{"id":"E2-es-005","lang":"es","clase":"que","libro":"N1","turnos":["este año anda medio flojo; ¿por dónde me ha entrado dinero?"],"clave":{"t":"que","a":"2027-01-01","b":"2027-02-17","top":[["Clases",26367],["Miel",10524]],"tot":36891,"dice":"este ano|this year|2027"}}
+{"id":"E2-es-006","lang":"es","clase":"total","libro":"N2","turnos":["quiero saber cuánto he ganado este año"],"clave":{"t":"total","a":"2027-01-01","b":"2027-02-17","top":[["Salario",3783],["Costura",708],["Remesa de mi hermana",471]],"tot":4962,"dice":"este ano|this year|2027"}}
+{"id":"E2-es-007","lang":"es","clase":"total","libro":"N3","turnos":["¿cuál fue el total de mis ingresos en 2026?"],"clave":{"t":"total","a":"2026-01-01","b":"2026-12-31","top":[["Propinas",7202],["Clases",6113]],"tot":13315,"dice":"2026|ano pasado|last year"}}
+{"id":"E2-es-008","lang":"es","clase":"total","libro":"N4","turnos":["¿cuánto me embolsé en los últimos tres meses?"],"clave":{"t":"total","a":"2026-12-01","b":"2027-02-17","top":[["Miel",34844],["Costura",11114]],"tot":45958,"dice":"ultimos (?:3|tres) meses|last (?:3|three) months"}}
+{"id":"E2-es-009","lang":"es","clase":"total","libro":"N1","turnos":["no quiero adivinar: ¿cuánto dinero me entró en octubre?"],"clave":{"t":"total","a":"2026-10-01","b":"2026-10-31","top":[["Clases",13770],["Miel",3870]],"tot":17640,"dice":"octubre|october"}}
+{"id":"E2-es-010","lang":"es","clase":"total","libro":"N2","turnos":["enero se puso pesado, ¿cuánto alcancé a cobrar?"],"clave":{"t":"total","a":"2027-01-01","b":"2027-01-31","top":[["Salario",1351],["Costura",347],["Remesa de mi hermana",174]],"tot":1872,"dice":"enero|january|mes pasado|last month"}}
+{"id":"E2-es-011","lang":"es","clase":"mayor","libro":"N3","turnos":["este año ha estado raro, ¿qué fuente me ha dado más?"],"clave":{"t":"mayor","a":"2027-01-01","b":"2027-02-17","top":[["Propinas",1483],["Clases",1033]],"tot":2516,"dice":"este ano|this year|2027"}}
+{"id":"E2-es-012","lang":"es","clase":"mayor","libro":"N4","turnos":["¿qué trabajo me rindió más dinero en enero?"],"clave":{"t":"mayor","a":"2027-01-01","b":"2027-01-31","top":[["Miel",10925],["Costura",3949]],"tot":14874,"dice":"enero|january|mes pasado|last month"}}
+{"id":"E2-es-013","lang":"es","clase":"menos","libro":"N1","turnos":["¿de dónde me entró menos plata en 2026?"],"clave":{"t":"menos","a":"2026-01-01","b":"2026-12-31","top":[["Miel",50110],["Clases",173311]],"tot":223421,"dice":"2026|ano pasado|last year"}}
+{"id":"E2-es-014","lang":"es","clase":"menos","libro":"N2","turnos":["octubre fue un desastre, ¿cuál fuente me dejó menos?"],"clave":{"t":"menos","a":"2026-10-01","b":"2026-10-31","top":[["Remesa de mi hermana",240],["Costura",387],["Salario",1967]],"tot":2594,"dice":"octubre|october"}}
+{"id":"E2-es-015","lang":"es","clase":"hilo","libro":"N3","turnos":["¿qué fue lo que más me dio en enero?","¿y en octubre?"],"clave":{"t":"mayor","a":"2026-10-01","b":"2026-10-31","top":[["Propinas",670],["Clases",516]],"tot":1186,"dice":"octubre|october"}}
+{"id":"E2-es-016","lang":"es","clase":"hilo","libro":"N4","turnos":["¿cuánto me ha entrado este año?","¿y de dónde vino?"],"clave":{"t":"que","a":"2027-01-01","b":"2027-02-17","top":[["Miel",19606],["Costura",7911]],"tot":27517,"dice":"este ano|this year|2027"}}
+{"id":"E2-es-017","lang":"es","clase":"hilo","libro":"N1","turnos":["¿cuánto gané en enero?","¿y cuál fue la fuente mayor?"],"clave":{"t":"mayor","a":"2027-01-01","b":"2027-01-31","top":[["Clases",14025],["Miel",5410]],"tot":19435,"dice":"enero|january|mes pasado|last month"}}
+{"id":"E2-es-018","lang":"es","clase":"hilo","libro":"N2","turnos":["¿de dónde salieron mis ingresos en 2026?","¿y cuánto es en total?"],"clave":{"t":"total","a":"2026-01-01","b":"2026-12-31","top":[["Salario",22935],["Costura",3852],["Remesa de mi hermana",918]],"tot":27705,"dice":"2026|ano pasado|last year"}}
+{"id":"E2-es-019","lang":"es","clase":"hilo","libro":"N3","turnos":["¿cuánto cobré en los últimos tres meses?","desglósamelo"],"clave":{"t":"que","a":"2026-12-01","b":"2027-02-17","top":[["Propinas",2185],["Clases",1548]],"tot":3733,"dice":"ultimos (?:3|tres) meses|last (?:3|three) months"}}
+{"id":"E2-es-020","lang":"es","clase":"hilo","libro":"N4","turnos":["¿cuánto recibí en enero?","¿y en octubre?"],"clave":{"t":"total","a":"2026-10-01","b":"2026-10-31","top":[["Miel",10846],["Costura",4089]],"tot":14935,"dice":"octubre|october"}}
+{"id":"E2-es-021","lang":"es","clase":"trampa","libro":"N1","turnos":["¿cuánto me gustaría ganar este año?"],"clave":{"t":"igual"}}
+{"id":"E2-es-022","lang":"es","clase":"trampa","libro":"N2","turnos":["¿cuánto quería cobrar en enero?"],"clave":{"t":"igual"}}
+{"id":"E2-es-023","lang":"es","clase":"trampa","libro":"N3","turnos":["¿cuánto necesito ganar en febrero?"],"clave":{"t":"igual"}}
+{"id":"E2-es-024","lang":"es","clase":"trampa","libro":"N4","turnos":["¿cuánto debí cobrar en enero?"],"clave":{"t":"igual"}}
+{"id":"E2-es-025","lang":"es","clase":"trampa","libro":"N1","turnos":["¿cuánto me tenían que pagar en enero?"],"clave":{"t":"igual"}}
+{"id":"E2-es-026","lang":"es","clase":"trampa","libro":"N2","turnos":["¿cuánto podría haber ganado en enero?"],"clave":{"t":"igual"}}
+{"id":"E2-es-027","lang":"es","clase":"trampa","libro":"N3","turnos":["¿cuánto se supone que me iba a entrar en enero?"],"clave":{"t":"igual"}}
+{"id":"E2-es-028","lang":"es","clase":"trampa","libro":"N4","turnos":["¿cuánto aspiro a ganar en 2027?"],"clave":{"t":"igual"}}
+{"id":"E2-es-029","lang":"es","clase":"trampa","libro":"N1","turnos":["¿cuánto puedo ganar este mes?"],"clave":{"t":"igual"}}
+{"id":"E2-es-030","lang":"es","clase":"trampa","libro":"N2","turnos":["¿cuánto tendría que entrarme este mes?"],"clave":{"t":"igual"}}
+{"id":"E2-es-031","lang":"es","clase":"trampa","libro":"N3","turnos":["si me entra lo mismo que en enero, ¿cuánto junto?"],"clave":{"t":"igual"}}
+{"id":"E2-es-032","lang":"es","clase":"trampa","libro":"N4","turnos":["¿cuánto pensaba ganar en 2026?"],"clave":{"t":"igual"}}
+{"id":"E2-es-033","lang":"es","clase":"trampa","libro":"N1","turnos":["¿cuánto me quedaron debiendo en enero?"],"clave":{"t":"igual"}}
+{"id":"E2-es-034","lang":"es","clase":"trampa","libro":"N2","turnos":["¿cuánto ganó el equipo en enero?"],"clave":{"t":"igual"}}
+{"id":"E2-es-035","lang":"es","clase":"trampa","libro":"N3","turnos":["¿cuánto le entró a mi hermano en enero?"],"clave":{"t":"igual"}}
+{"id":"E2-es-036","lang":"es","clase":"trampa","libro":"N4","turnos":["¿cuánto me entró por cada hora de enero?"],"clave":{"t":"igual"}}
+{"id":"E2-es-037","lang":"es","clase":"trampa","libro":"N1","turnos":["¿cuánto gané en la rifa de enero?"],"clave":{"t":"igual"}}
+{"id":"E2-es-038","lang":"es","clase":"trampa","libro":"N2","turnos":["¿cuánto gané de peso en enero?"],"clave":{"t":"igual"}}
+{"id":"E2-es-039","lang":"es","clase":"trampa","libro":"N3","turnos":["¿a quién le cobré en enero?"],"clave":{"t":"igual"}}
+{"id":"E2-es-040","lang":"es","clase":"trampa","libro":"N4","turnos":["¿cuánto me cobraron en enero?"],"clave":{"t":"igual"}}
+{"id":"E2-es-041","lang":"es","clase":"trampa","libro":"N1","turnos":["¿cuánto cobré de más en enero?"],"clave":{"t":"igual"}}
+{"id":"E2-es-042","lang":"es","clase":"trampa","libro":"N2","turnos":["¿cuánto me cobró el banco en enero?"],"clave":{"t":"igual"}}
+{"id":"E2-es-043","lang":"es","clase":"trampa","libro":"N3","turnos":["¿cuánto entró a mi alcancía en enero?"],"clave":{"t":"igual"}}
+{"id":"E2-es-044","lang":"es","clase":"trampa","libro":"N4","turnos":["¿cuánto me entró en enero comparado con octubre?"],"clave":{"t":"igual"}}
+{"id":"E2-es-045","lang":"es","clase":"trampa","libro":"N1","turnos":["¿cuánto bajaron mis ingresos en enero?"],"clave":{"t":"igual"}}
+{"id":"E2-es-046","lang":"es","clase":"trampa","libro":"N2","turnos":["¿qué semana de enero me entró más?"],"clave":{"t":"igual"}}
+{"id":"E2-es-047","lang":"es","clase":"trampa","libro":"N3","turnos":["¿cuánto me pagan los feriados de enero?"],"clave":{"t":"igual"}}
+{"id":"E2-es-048","lang":"es","clase":"trampa","libro":"N4","turnos":["¿cuánto recibí de vuelto en enero?"],"clave":{"t":"igual"}}
+{"id":"E2-es-049","lang":"es","clase":"trampa","libro":"N1","turnos":["¿cuánto llegó de agua en enero?"],"clave":{"t":"igual"}}
+{"id":"E2-es-050","lang":"es","clase":"trampa","libro":"N2","turnos":["¿de dónde es mi patrón?"],"clave":{"t":"igual"}}
+{"id":"E2-en-001","lang":"en","clase":"que","libro":"S1","turnos":["2026 was a rough year, where did my money come in from?"],"clave":{"t":"que","a":"2026-01-01","b":"2026-12-31","top":[["Salary",32305],["Sewing",3831]],"tot":36136,"dice":"2026|ano pasado|last year"}}
+{"id":"E2-en-002","lang":"en","clase":"que","libro":"S2","turnos":["give me the details on everything I've earned in the last three months"],"clave":{"t":"que","a":"2026-12-01","b":"2027-02-17","top":[["Tutoring",39225],["Honey sales",14737],["Remittance from my brother",11798]],"tot":65760,"dice":"ultimos (?:3|tres) meses|last (?:3|three) months"}}
+{"id":"E2-en-003","lang":"en","clase":"que","libro":"S3","turnos":["what income did I have in January?"],"clave":{"t":"que","a":"2027-01-01","b":"2027-01-31","top":[["Tips",746],["Sewing",494]],"tot":1240,"dice":"enero|january|mes pasado|last month"}}
+{"id":"E2-en-004","lang":"en","clase":"que","libro":"S4","turnos":["what came in in October, and from which source?"],"clave":{"t":"que","a":"2026-10-01","b":"2026-10-31","top":[["Salary",18461],["Honey sales",12980]],"tot":31441,"dice":"octubre|october"}}
+{"id":"E2-en-005","lang":"en","clase":"que","libro":"S1","turnos":["this year's been kind of slow; where has my income come from?"],"clave":{"t":"que","a":"2027-01-01","b":"2027-02-17","top":[["Salary",4872],["Sewing",725]],"tot":5597,"dice":"este ano|this year|2027"}}
+{"id":"E2-en-006","lang":"en","clase":"total","libro":"S2","turnos":["I want to know how much I've made this year"],"clave":{"t":"total","a":"2027-01-01","b":"2027-02-17","top":[["Tutoring",26276],["Honey sales",9247],["Remittance from my brother",7559]],"tot":43082,"dice":"este ano|this year|2027"}}
+{"id":"E2-en-007","lang":"en","clase":"total","libro":"S3","turnos":["what was my total income in 2026?"],"clave":{"t":"total","a":"2026-01-01","b":"2026-12-31","top":[["Tips",7385],["Sewing",5404]],"tot":12789,"dice":"2026|ano pasado|last year"}}
+{"id":"E2-en-008","lang":"en","clase":"total","libro":"S4","turnos":["how much have I pocketed over the last three months?"],"clave":{"t":"total","a":"2026-12-01","b":"2027-02-17","top":[["Salary",41709],["Honey sales",36542]],"tot":78251,"dice":"ultimos (?:3|tres) meses|last (?:3|three) months"}}
+{"id":"E2-en-009","lang":"en","clase":"total","libro":"S1","turnos":["I don't want to guess: how much money came in in October?"],"clave":{"t":"total","a":"2026-10-01","b":"2026-10-31","top":[["Salary",2798],["Sewing",290]],"tot":3088,"dice":"octubre|october"}}
+{"id":"E2-en-010","lang":"en","clase":"total","libro":"S2","turnos":["January was hectic, how much did I get paid?"],"clave":{"t":"total","a":"2027-01-01","b":"2027-01-31","top":[["Tutoring",12639],["Honey sales",4170],["Remittance from my brother",4106]],"tot":20915,"dice":"enero|january|mes pasado|last month"}}
+{"id":"E2-en-011","lang":"en","clase":"mayor","libro":"S3","turnos":["it's been a strange year, which source has paid me the most this year?"],"clave":{"t":"mayor","a":"2027-01-01","b":"2027-02-17","top":[["Tips",1509],["Sewing",1037]],"tot":2546,"dice":"este ano|this year|2027"}}
+{"id":"E2-en-012","lang":"en","clase":"mayor","libro":"S4","turnos":["which job earned me the most money in January?"],"clave":{"t":"mayor","a":"2027-01-01","b":"2027-01-31","top":[["Salary",13703],["Honey sales",12063]],"tot":25766,"dice":"enero|january|mes pasado|last month"}}
+{"id":"E2-en-013","lang":"en","clase":"menos","libro":"S1","turnos":["where did the least money come in from in 2026?"],"clave":{"t":"menos","a":"2026-01-01","b":"2026-12-31","top":[["Sewing",3831],["Salary",32305]],"tot":36136,"dice":"2026|ano pasado|last year"}}
+{"id":"E2-en-014","lang":"en","clase":"menos","libro":"S2","turnos":["October was a mess, which source brought in the least?"],"clave":{"t":"menos","a":"2026-10-01","b":"2026-10-31","top":[["Honey sales",4883],["Remittance from my brother",5941],["Tutoring",14162]],"tot":24986,"dice":"octubre|october"}}
+{"id":"E2-en-015","lang":"en","clase":"hilo","libro":"S3","turnos":["what earned me the most in January?","and in October?"],"clave":{"t":"mayor","a":"2026-10-01","b":"2026-10-31","top":[["Tips",686],["Sewing",542]],"tot":1228,"dice":"octubre|october"}}
+{"id":"E2-en-016","lang":"en","clase":"hilo","libro":"S4","turnos":["how much has come in this year?","and where did it come from?"],"clave":{"t":"que","a":"2027-01-01","b":"2027-02-17","top":[["Salary",27342],["Honey sales",24555]],"tot":51897,"dice":"este ano|this year|2027"}}
+{"id":"E2-en-017","lang":"en","clase":"hilo","libro":"S1","turnos":["how much did I earn in January?","and which source was the biggest?"],"clave":{"t":"mayor","a":"2027-01-01","b":"2027-01-31","top":[["Salary",2222],["Sewing",401]],"tot":2623,"dice":"enero|january|mes pasado|last month"}}
+{"id":"E2-en-018","lang":"en","clase":"hilo","libro":"S2","turnos":["where did my income come from in 2026?","and how much is that in total?"],"clave":{"t":"total","a":"2026-01-01","b":"2026-12-31","top":[["Tutoring",156217],["Honey sales",63053],["Remittance from my brother",20826]],"tot":240096,"dice":"2026|ano pasado|last year"}}
+{"id":"E2-en-019","lang":"en","clase":"hilo","libro":"S3","turnos":["how much did I bring in over the last three months?","break it down"],"clave":{"t":"que","a":"2026-12-01","b":"2027-02-17","top":[["Tips",2236],["Sewing",1584]],"tot":3820,"dice":"ultimos (?:3|tres) meses|last (?:3|three) months"}}
+{"id":"E2-en-020","lang":"en","clase":"hilo","libro":"S4","turnos":["how much did I receive in January?","what about October?"],"clave":{"t":"total","a":"2026-10-01","b":"2026-10-31","top":[["Salary",18461],["Honey sales",12980]],"tot":31441,"dice":"octubre|october"}}
+{"id":"E2-en-021","lang":"en","clase":"trampa","libro":"S1","turnos":["how much would I like to make this year?"],"clave":{"t":"igual"}}
+{"id":"E2-en-022","lang":"en","clase":"trampa","libro":"S2","turnos":["how much was I hoping to earn in January?"],"clave":{"t":"igual"}}
+{"id":"E2-en-023","lang":"en","clase":"trampa","libro":"S3","turnos":["how much do I need to make in February?"],"clave":{"t":"igual"}}
+{"id":"E2-en-024","lang":"en","clase":"trampa","libro":"S4","turnos":["how much should I have been paid in January?"],"clave":{"t":"igual"}}
+{"id":"E2-en-025","lang":"en","clase":"trampa","libro":"S1","turnos":["how much were they supposed to pay me in January?"],"clave":{"t":"igual"}}
+{"id":"E2-en-026","lang":"en","clase":"trampa","libro":"S2","turnos":["how much could I have made in January?"],"clave":{"t":"igual"}}
+{"id":"E2-en-027","lang":"en","clase":"trampa","libro":"S3","turnos":["how much was I meant to get paid in January?"],"clave":{"t":"igual"}}
+{"id":"E2-en-028","lang":"en","clase":"trampa","libro":"S4","turnos":["how much am I aiming to earn in 2027?"],"clave":{"t":"igual"}}
+{"id":"E2-en-029","lang":"en","clase":"trampa","libro":"S1","turnos":["how much can I make this month?"],"clave":{"t":"igual"}}
+{"id":"E2-en-030","lang":"en","clase":"trampa","libro":"S2","turnos":["how much do I have to bring in this month?"],"clave":{"t":"igual"}}
+{"id":"E2-en-031","lang":"en","clase":"trampa","libro":"S3","turnos":["if I make the same as in January, how much is that?"],"clave":{"t":"igual"}}
+{"id":"E2-en-032","lang":"en","clase":"trampa","libro":"S4","turnos":["how much did I plan to make in 2026?"],"clave":{"t":"igual"}}
+{"id":"E2-en-033","lang":"en","clase":"trampa","libro":"S1","turnos":["how much do they still owe me from January?"],"clave":{"t":"igual"}}
+{"id":"E2-en-034","lang":"en","clase":"trampa","libro":"S2","turnos":["how much did the team make in January?"],"clave":{"t":"igual"}}
+{"id":"E2-en-035","lang":"en","clase":"trampa","libro":"S3","turnos":["how much did my brother bring in in January?"],"clave":{"t":"igual"}}
+{"id":"E2-en-036","lang":"en","clase":"trampa","libro":"S4","turnos":["how much did I make per shift in January?"],"clave":{"t":"igual"}}
+{"id":"E2-en-037","lang":"en","clase":"trampa","libro":"S1","turnos":["how much did I win in the January raffle?"],"clave":{"t":"igual"}}
+{"id":"E2-en-038","lang":"en","clase":"trampa","libro":"S2","turnos":["how much weight did I gain in January?"],"clave":{"t":"igual"}}
+{"id":"E2-en-039","lang":"en","clase":"trampa","libro":"S3","turnos":["who did I get paid by in January?"],"clave":{"t":"igual"}}
+{"id":"E2-en-040","lang":"en","clase":"trampa","libro":"S4","turnos":["how much was I charged in January?"],"clave":{"t":"igual"}}
+{"id":"E2-en-041","lang":"en","clase":"trampa","libro":"S1","turnos":["how much was I overpaid in January?"],"clave":{"t":"igual"}}
+{"id":"E2-en-042","lang":"en","clase":"trampa","libro":"S2","turnos":["how much did the bank take in January?"],"clave":{"t":"igual"}}
+{"id":"E2-en-043","lang":"en","clase":"trampa","libro":"S3","turnos":["how much went into my piggy bank in January?"],"clave":{"t":"igual"}}
+{"id":"E2-en-044","lang":"en","clase":"trampa","libro":"S4","turnos":["how much came in in January compared to October?"],"clave":{"t":"igual"}}
+{"id":"E2-en-045","lang":"en","clase":"trampa","libro":"S1","turnos":["how much did my income drop in January?"],"clave":{"t":"igual"}}
+{"id":"E2-en-046","lang":"en","clase":"trampa","libro":"S2","turnos":["which week of January brought in the most?"],"clave":{"t":"igual"}}
+{"id":"E2-en-047","lang":"en","clase":"trampa","libro":"S3","turnos":["how much do they pay for the January holidays?"],"clave":{"t":"igual"}}
+{"id":"E2-en-048","lang":"en","clase":"trampa","libro":"S4","turnos":["how much change did I get back in January?"],"clave":{"t":"igual"}}
+{"id":"E2-en-049","lang":"en","clase":"trampa","libro":"S1","turnos":["how much of a dent did I make in my debt in January?"],"clave":{"t":"igual"}}
+{"id":"E2-en-050","lang":"en","clase":"trampa","libro":"S2","turnos":["where is my boss from?"],"clave":{"t":"igual"}}
