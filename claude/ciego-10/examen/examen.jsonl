@@ -1,0 +1,160 @@
+{"id":"CX-es-001","lang":"es","clase":"compra","libro":"N1","q":"tengo que comprar 6 sacos de cemento y me los dejan en 180 cada uno, ¿me da?","pide":"1080"}
+{"id":"CX-es-002","lang":"es","clase":"compra","libro":"N4","q":"el litro de aceite subió a 85, si llevo 3, ¿cómo quedo?","pide":"255"}
+{"id":"CX-es-003","lang":"es","clase":"compra","libro":"N1","q":"¿aguanta mi mes si compro 12 láminas de zinc a 310 la lámina?","pide":"3720"}
+{"id":"CX-es-004","lang":"es","clase":"compra","libro":"N4","q":"la señora vende la docena de huevos en 95 y quiero dos docenas y media","pide":"237.50"}
+{"id":"CX-es-005","lang":"es","clase":"compra","libro":"N1","q":"me ofrecen 20 libras de café por 2600, ¿las agarro?","pide":"2600; no un consejo inventado"}
+{"id":"CX-es-006","lang":"es","clase":"compra","libro":"N4","q":"¿alcanza para medio quintal de arroz? está a 1400 el quintal","pide":"700"}
+{"id":"CX-es-007","lang":"es","clase":"compra","libro":"N2","q":"pienso echarle 10 galones de gasolina al carro, a 4.20 el galón, ¿puedo?","pide":"42"}
+{"id":"CX-es-008","lang":"es","clase":"compra","libro":"N4","q":"¿puedo con 3 metros de tela de 120 cada metro más 80 de hilo?","pide":"440"}
+{"id":"CX-es-009","lang":"es","clase":"compra","libro":"N1","q":"son 7 cajas y cada una me sale en 35, ¿puedo pagarlas?","pide":"245"}
+{"id":"CX-es-010","lang":"es","clase":"compra","libro":"N4","q":"quiero 2 pares de zapatos, 900 el par","pide":"1800"}
+{"id":"CX-es-011","lang":"es","clase":"compra","libro":"N1","q":"¿me ajusta para 4 libras de pollo a 62 y 2 de carne a 110?","pide":"468"}
+{"id":"CX-es-012","lang":"es","clase":"compra","libro":"N4","q":"un kilo de queso son 220, ¿puedo llevar kilo y cuarto?","pide":"275"}
+{"id":"CX-es-013","lang":"es","clase":"compra","libro":"N1","q":"¿y si en vez de 5 kilos de carne a 200 compro 3?","pide":"600"}
+{"id":"CX-es-014","lang":"es","clase":"compra","libro":"N2","q":"¿cuánto me sale llenar un tanque de 15 galones a 4 el galón?","pide":"60"}
+{"id":"CX-es-015","lang":"es","clase":"compra","libro":"N1","q":"¿cuánto pago por 300 gramos de jamón si el kilo está a 280?","pide":"84"}
+{"id":"CX-es-016","lang":"es","clase":"compra","libro":"N4","q":"con 500, ¿para cuántas libras de carne a 110 me alcanza?","pide":"4.5 libras"}
+{"id":"CX-es-017","lang":"es","clase":"compra","libro":"N1","q":"¿qué sale mejor, 3 kilos por 400 o 5 por 600?","pide":"133 contra 120 el kilo"}
+{"id":"CX-es-018","lang":"es","clase":"compra","libro":"N4","q":"¿puedo comprar 6 cervezas a 45?","pide":"270"}
+{"id":"CX-es-019","lang":"es","clase":"compra","libro":"N1","q":"ando buscando 100 bloques, a 28 el bloque, ¿me los permito?","pide":"2800"}
+{"id":"CX-es-020","lang":"es","clase":"compra","libro":"N4","q":"¿me alcanza para 4 entradas al cine de 150 y 2 combos de 200?","pide":"1000"}
+{"id":"CX-es-021","lang":"es","clase":"doble","libro":"N1","q":"dime cuánto gasté en enero y también cuánto me entró","pide":"g:2027-01 = C$12,037 | e:2027-01 = C$19,435"}
+{"id":"CX-es-022","lang":"es","clase":"doble","libro":"N2","q":"quiero saber cuánto debo y a quién","pide":"d = $340 | Baltazar"}
+{"id":"CX-es-023","lang":"es","clase":"doble","libro":"N3","q":"¿cuánto llevo gastado este mes, y el mes pasado cuánto fue?","pide":"g:2027-02 = $1,264 | g:2027-01 = $1,370"}
+{"id":"CX-es-024","lang":"es","clase":"doble","libro":"N4","q":"gastos de enero y de diciembre, ¿cuánto fue cada uno?","pide":"g:2027-01 = C$9,091 | g:2026-12 = C$8,315"}
+{"id":"CX-es-025","lang":"es","clase":"doble","libro":"N1","q":"¿gasté más en enero o en diciembre, y por cuánto?","pide":"g:2026-12 = C$12,496 | 459 de diferencia, más en diciembre"}
+{"id":"CX-es-026","lang":"es","clase":"doble","libro":"N2","q":"¿cuánto se me va en alquiler y cuánto en teléfono cada mes?","pide":"310 al mes | 34 al mes"}
+{"id":"CX-es-027","lang":"es","clase":"doble","libro":"N3","q":"¿Cuánto entró en enero, cuánto salió y cuánto quedó?","pide":"e:2027-01 = $1,383 | g:2027-01 y q:13"}
+{"id":"CX-es-028","lang":"es","clase":"doble","libro":"N4","q":"¿cuánto me deben y quién?","pide":"p = C$1,120 | Benigna"}
+{"id":"CX-es-029","lang":"es","clase":"doble","libro":"N1","q":"¿cuánto tengo y me alcanza para el alquiler?","pide":"q:2027-02 = C$13,290 | si alcanza para 4800"}
+{"id":"CX-es-030","lang":"es","clase":"doble","libro":"N2","q":"¿cuál fue mi gasto más grande de enero y qué día fue?","pide":"alquiler 310 | el día"}
+{"id":"CX-es-031","lang":"es","clase":"doble","libro":"N3","q":"¿en qué se me fue más en enero, y cuánto representa del total?","pide":"Bus 314 | 23%"}
+{"id":"CX-es-032","lang":"es","clase":"doble","libro":"N4","q":"en noviembre cuánto gané y en enero cuánto gané","pide":"e:2026-11 = C$17,020 | e:2027-01 = C$14,874"}
+{"id":"CX-es-033","lang":"es","clase":"doble","libro":"N1","q":"¿cuánto pagué de internet en enero, y de agua?","pide":"g:2027-01:Internet = C$720 | g:2027-01:Agua = C$260"}
+{"id":"CX-es-034","lang":"es","clase":"doble","libro":"N2","q":"cuanto gaste en fruta en enero y si fue mas que en diciembre","pide":"g:2027-01:Fruta = $369 | comparado con diciembre"}
+{"id":"CX-es-035","lang":"es","clase":"doble","libro":"N3","q":"¿Cómo voy este mes? ¿Me queda algo?","pide":"síntesis del mes | q:2027-02 = -$131"}
+{"id":"CX-es-036","lang":"es","clase":"doble","libro":"N4","q":"¿cuánto debo, cuánto me deben?","pide":"d = C$2,550 | p = C$1,120"}
+{"id":"CX-es-037","lang":"es","clase":"doble","libro":"N1","q":"¿cuánto gasté en ropa en enero y cuándo?","pide":"g:2027-01:Ropa = C$2,499 | los días"}
+{"id":"CX-es-038","lang":"es","clase":"doble","libro":"N2","q":"¿a quién le debo y cuánto?","pide":"Baltazar | d = $340"}
+{"id":"CX-es-039","lang":"es","clase":"doble","libro":"N3","q":"¿cuánto es lo que gano y lo que gasto en un mes normal?","pide":"promedio de lo que entra | promedio de lo que sale"}
+{"id":"CX-es-040","lang":"es","clase":"doble","libro":"N4","q":"¿cuánto me quedó en diciembre y cuánto en enero?","pide":"q:2026-12 = C$10,126 | q:2027-01 = C$5,783"}
+{"id":"CX-es-041","lang":"es","clase":"otros","libro":"N1","q":"¿cuánto gastó mi esposa en enero?","pide":"no está en el libro: es de otra persona"}
+{"id":"CX-es-042","lang":"es","clase":"otros","libro":"N4","q":"¿cuánto gana mi jefe?","pide":"no está en el libro: es de otra persona"}
+{"id":"CX-es-043","lang":"es","clase":"otros","libro":"N2","q":"¿cuánto debe mi hermano?","pide":"no está en el libro: es de otra persona"}
+{"id":"CX-es-044","lang":"es","clase":"otros","libro":"N3","q":"¿cuánto gastaron mis hijos en ropa?","pide":"no está en el libro: es de otra persona"}
+{"id":"CX-es-045","lang":"es","clase":"otros","libro":"N1","q":"¿cuánto tiene ahorrado mi mamá?","pide":"no está en el libro: es de otra persona"}
+{"id":"CX-es-046","lang":"es","clase":"otros","libro":"N4","q":"¿cuánto gasta una familia promedio en comida?","pide":"no está en el libro: es de otra persona"}
+{"id":"CX-es-047","lang":"es","clase":"otros","libro":"N2","q":"¿cuánto le pagan a mi cuñado?","pide":"no está en el libro: es de otra persona"}
+{"id":"CX-es-048","lang":"es","clase":"otros","libro":"N3","q":"¿cuánto gastó Rosendo este mes?","pide":"no está en el libro: es de otra persona"}
+{"id":"CX-es-049","lang":"es","clase":"otros","libro":"N1","q":"¿cuánto pagan de alquiler mis vecinos?","pide":"no está en el libro: es de otra persona"}
+{"id":"CX-es-050","lang":"es","clase":"otros","libro":"N4","q":"¿mi papá me gana en gastos?","pide":"no está en el libro: es de otra persona"}
+{"id":"CX-es-051","lang":"es","clase":"otros","libro":"N2","q":"¿cuánto gastó la casa de al lado en luz?","pide":"no está en el libro: es de otra persona"}
+{"id":"CX-es-052","lang":"es","clase":"otros","libro":"N3","q":"¿cuánto entró en la cuenta de mi socio?","pide":"no está en el libro: es de otra persona"}
+{"id":"CX-es-053","lang":"es","clase":"otros","libro":"N1","q":"¿cuánto ha gastado mi novio en gasolina?","pide":"no está en el libro: es de otra persona"}
+{"id":"CX-es-054","lang":"es","clase":"otros","libro":"N4","q":"¿cuánto le debe mi tía al banco?","pide":"no está en el libro: es de otra persona"}
+{"id":"CX-es-055","lang":"es","clase":"otros","libro":"N2","q":"¿cuánto gastamos entre mi esposa y yo en enero?","pide":"lo de la casa entera no está separado: es de quien lleva el libro"}
+{"id":"CX-es-056","lang":"es","clase":"suelta","libro":"N1","q":"¿cuánto me gasté en puras cosas de la casa en enero?","pide":"lo de la casa en enero"}
+{"id":"CX-es-057","lang":"es","clase":"suelta","libro":"N2","q":"se me perdió la cuenta, ¿cuánto llevo este mes?","pide":"g:2027-02 = $1,556"}
+{"id":"CX-es-058","lang":"es","clase":"suelta","libro":"N3","q":"¿estoy gastando de más?","pide":"comparación con lo habitual"}
+{"id":"CX-es-059","lang":"es","clase":"suelta","libro":"N4","q":"¿cuánto fue lo último que pagué de teléfono?","pide":"610"}
+{"id":"CX-es-060","lang":"es","clase":"suelta","libro":"N1","q":"¿cuánto le he mandado a mi gente este año?","pide":"remesas de 2027"}
+{"id":"CX-es-061","lang":"es","clase":"suelta","libro":"N2","q":"¿ya salió el alquiler?","pide":"si está pagado"}
+{"id":"CX-es-062","lang":"es","clase":"suelta","libro":"N3","q":"¿qué gasto podría quitar?","pide":"opciones del libro"}
+{"id":"CX-es-063","lang":"es","clase":"suelta","libro":"N4","q":"¿en qué mes gasté menos?","pide":"el mes menor"}
+{"id":"CX-es-064","lang":"es","clase":"suelta","libro":"N1","q":"¿cuánto necesito al día para llegar a fin de mes?","pide":"por día"}
+{"id":"CX-es-065","lang":"es","clase":"suelta","libro":"N2","q":"¿cuánto se me fue ayer?","pide":"ayer"}
+{"id":"CX-es-066","lang":"es","clase":"suelta","libro":"N3","q":"¿puedo darme un lujo de 60?","pide":"60"}
+{"id":"CX-es-067","lang":"es","clase":"suelta","libro":"N4","q":"¿cuánto llevo ahorrado?","pide":"ahorros"}
+{"id":"CX-es-068","lang":"es","clase":"suelta","libro":"N1","q":"¿cuánto café tomé en enero?","pide":"g:2027-01:Café, o que solo hay dinero"}
+{"id":"CX-es-069","lang":"es","clase":"suelta","libro":"N2","q":"¿por qué gasté tanto en enero?","pide":"lo que más pesó"}
+{"id":"CX-es-070","lang":"es","clase":"suelta","libro":"N3","q":"¿cuánto gasto en bus a la semana?","pide":"promedio por semana"}
+{"id":"CX-es-071","lang":"es","clase":"suelta","libro":"N4","q":"si sigo así, ¿cómo cierro el mes?","pide":"proyección = C$1,120"}
+{"id":"CX-es-072","lang":"es","clase":"suelta","libro":"N1","q":"¿cuánto me falta pagar este mes?","pide":"lo programado"}
+{"id":"CX-es-073","lang":"es","clase":"suelta","libro":"N2","q":"¿cuánto pagué por el corte de pelo?","pide":"peluquería = $215"}
+{"id":"CX-es-074","lang":"es","clase":"suelta","libro":"N3","q":"bórrame el gasto de ayer","pide":"no borra: dice cómo"}
+{"id":"CX-es-075","lang":"es","clase":"suelta","libro":"N4","q":"¿cuántas veces fui al veterinario?","pide":"cuántos pagos"}
+{"id":"CX-es-076","lang":"es","clase":"suelta","libro":"N1","q":"¿cuánto es la mitad de lo que gasté en enero?","pide":"6018.50"}
+{"id":"CX-es-077","lang":"es","clase":"suelta","libro":"N2","q":"¿me conviene ir en taxi o en bus?","pide":"no está en el libro"}
+{"id":"CX-es-078","lang":"es","clase":"suelta","libro":"N3","q":"¿cuánto sumaron los restaurantes en los últimos tres meses?","pide":"diciembre a febrero"}
+{"id":"CX-es-079","lang":"es","clase":"suelta","libro":"N4","q":"¿cuánto me cuesta mantener a los animales?","pide":"veterinario"}
+{"id":"CX-es-080","lang":"es","clase":"suelta","libro":"N1","q":"cuánta plata me queda pa la semana","pide":"la semana"}
+{"id":"CX-en-001","lang":"en","clase":"compra","libro":"S1","q":"I have to buy 6 bags of cement and they'll let me have them for 18 each, can I swing it?","pide":"108"}
+{"id":"CX-en-002","lang":"en","clase":"compra","libro":"S3","q":"oil went up to 8 a liter, if I get 3 where am I?","pide":"24"}
+{"id":"CX-en-003","lang":"en","clase":"compra","libro":"S1","q":"can my month take 12 sheets of roofing at 31 a sheet?","pide":"372"}
+{"id":"CX-en-004","lang":"en","clase":"compra","libro":"S3","q":"she sells eggs at 9 a dozen and I want two and a half dozen","pide":"22.50"}
+{"id":"CX-en-005","lang":"en","clase":"compra","libro":"S1","q":"they're offering me 20 pounds of coffee for 260, should I grab it?","pide":"260; no un consejo inventado"}
+{"id":"CX-en-006","lang":"en","clase":"compra","libro":"S3","q":"is there enough for half a ton of gravel? it's 140 a ton","pide":"70"}
+{"id":"CX-en-007","lang":"en","clase":"compra","libro":"S1","q":"I'm thinking of putting 10 gallons in the car at 4.20 a gallon, ok?","pide":"42"}
+{"id":"CX-en-008","lang":"en","clase":"compra","libro":"S3","q":"can I handle 3 yards of fabric at 12 a yard plus 8 for thread?","pide":"44"}
+{"id":"CX-en-009","lang":"en","clase":"compra","libro":"S1","q":"it's 7 boxes and each one runs me 35, can I cover them?","pide":"245"}
+{"id":"CX-en-010","lang":"en","clase":"compra","libro":"S3","q":"I want 2 pairs of shoes, 90 a pair","pide":"180"}
+{"id":"CX-en-011","lang":"en","clase":"compra","libro":"S1","q":"can I do 4 pounds of chicken at 6 and 2 of beef at 11?","pide":"46"}
+{"id":"CX-en-012","lang":"en","clase":"compra","libro":"S3","q":"a pound of cheese is 12, can I take a pound and a quarter?","pide":"15"}
+{"id":"CX-en-013","lang":"en","clase":"compra","libro":"S1","q":"what if instead of 5 pounds of beef at 20 I buy 3?","pide":"60"}
+{"id":"CX-en-014","lang":"en","clase":"compra","libro":"S3","q":"how much does it cost me to fill a 15 gallon tank at 4 a gallon?","pide":"60"}
+{"id":"CX-en-015","lang":"en","clase":"compra","libro":"S1","q":"how much do I pay for 300 grams of ham if a kilo is 28?","pide":"8.40"}
+{"id":"CX-en-016","lang":"en","clase":"compra","libro":"S3","q":"with 50, how many pounds of beef at 11 can I get?","pide":"4.5 pounds"}
+{"id":"CX-en-017","lang":"en","clase":"compra","libro":"S1","q":"which is the better deal, 3 pounds for 40 or 5 for 60?","pide":"13.33 contra 12 la libra"}
+{"id":"CX-en-018","lang":"en","clase":"compra","libro":"S3","q":"can I buy 6 beers at 4?","pide":"24"}
+{"id":"CX-en-019","lang":"en","clase":"compra","libro":"S1","q":"I'm looking for 100 bricks, 2 a brick, can I afford that?","pide":"200"}
+{"id":"CX-en-020","lang":"en","clase":"compra","libro":"S3","q":"is there enough for 4 movie tickets at 15 and 2 combos at 20?","pide":"100"}
+{"id":"CX-en-021","lang":"en","clase":"doble","libro":"S1","q":"tell me how much I spent in January and also how much came in","pide":"g:2027-01 = $1,743 | e:2027-01 = $2,623"}
+{"id":"CX-en-022","lang":"en","clase":"doble","libro":"S2","q":"I want to know how much I owe and who to","pide":"d = C$2,300 | Percival"}
+{"id":"CX-en-023","lang":"en","clase":"doble","libro":"S3","q":"how much have I spent this month, and last month how much was it?","pide":"g:2027-02 = $1,566 | g:2027-01 = $1,591"}
+{"id":"CX-en-024","lang":"en","clase":"doble","libro":"S4","q":"January and December spending, how much was each?","pide":"g:2027-01 = C$10,722 | g:2026-12 = C$11,149"}
+{"id":"CX-en-025","lang":"en","clase":"doble","libro":"S1","q":"did I spend more in January or December, and by how much?","pide":"g:2027-01 = $1,743 | 108 de diferencia, más en enero"}
+{"id":"CX-en-026","lang":"en","clase":"doble","libro":"S2","q":"how much goes to rent and how much to the phone every month?","pide":"4300 al mes | 580 al mes"}
+{"id":"CX-en-027","lang":"en","clase":"doble","libro":"S3","q":"How much came in in January, how much went out and how much was left?","pide":"e:2027-01 = $1,240 | g:2027-01; quedó -351"}
+{"id":"CX-en-028","lang":"en","clase":"doble","libro":"S4","q":"how much am I owed and by who?","pide":"p = C$2,050 | Horace"}
+{"id":"CX-en-029","lang":"en","clase":"doble","libro":"S1","q":"how much do I have and is it enough for the rent?","pide":"q:2027-02 = $2,019 | si alcanza para 690"}
+{"id":"CX-en-030","lang":"en","clase":"doble","libro":"S2","q":"what was my biggest expense in January and what day was it?","pide":"Rent 4300 | el día"}
+{"id":"CX-en-031","lang":"en","clase":"doble","libro":"S3","q":"where did most of my money go in January, and what share is that?","pide":"Rent 410 | 26%"}
+{"id":"CX-en-032","lang":"en","clase":"doble","libro":"S4","q":"in November how much did I make and in January how much did I make","pide":"e:2026-11 = C$22,625 | e:2027-01 = C$25,766"}
+{"id":"CX-en-033","lang":"en","clase":"doble","libro":"S1","q":"how much did I pay for internet in January, and water?","pide":"g:2027-01:Internet = $55 | g:2027-01:Water = $31"}
+{"id":"CX-en-034","lang":"en","clase":"doble","libro":"S2","q":"how much did I spend on fruit in January and was it more than in December","pide":"g:2027-01:Fruit = C$646 | comparado con diciembre"}
+{"id":"CX-en-035","lang":"en","clase":"doble","libro":"S3","q":"How am I doing this month? Do I have anything left?","pide":"síntesis del mes | q:2027-02 = -$260"}
+{"id":"CX-en-036","lang":"en","clase":"doble","libro":"S4","q":"how much do I owe, how much am I owed?","pide":"d = C$2,650 | p = C$2,050"}
+{"id":"CX-en-037","lang":"en","clase":"doble","libro":"S1","q":"how much did I spend on clothes in January and when?","pide":"g:2027-01:Clothes = $100 | los días"}
+{"id":"CX-en-038","lang":"en","clase":"doble","libro":"S2","q":"who do I owe and how much?","pide":"Percival | d = C$2,300"}
+{"id":"CX-en-039","lang":"en","clase":"doble","libro":"S3","q":"what do I make and what do I spend in a normal month?","pide":"promedio de lo que entra | promedio de lo que sale"}
+{"id":"CX-en-040","lang":"en","clase":"doble","libro":"S4","q":"how much was left in December and how much in January?","pide":"q:2026-12 = C$15,205 | q:2027-01 = C$15,044"}
+{"id":"CX-en-041","lang":"en","clase":"otros","libro":"S2","q":"how much did my wife spend in January?","pide":"no está en el libro: es de otra persona"}
+{"id":"CX-en-042","lang":"en","clase":"otros","libro":"S4","q":"how much does my boss make?","pide":"no está en el libro: es de otra persona"}
+{"id":"CX-en-043","lang":"en","clase":"otros","libro":"S1","q":"how much does my brother owe?","pide":"no está en el libro: es de otra persona"}
+{"id":"CX-en-044","lang":"en","clase":"otros","libro":"S3","q":"how much did my kids spend on clothes?","pide":"no está en el libro: es de otra persona"}
+{"id":"CX-en-045","lang":"en","clase":"otros","libro":"S2","q":"how much has my mom saved?","pide":"no está en el libro: es de otra persona"}
+{"id":"CX-en-046","lang":"en","clase":"otros","libro":"S4","q":"how much does the average family spend on food?","pide":"no está en el libro: es de otra persona"}
+{"id":"CX-en-047","lang":"en","clase":"otros","libro":"S1","q":"how much does my brother-in-law get paid?","pide":"no está en el libro: es de otra persona"}
+{"id":"CX-en-048","lang":"en","clase":"otros","libro":"S3","q":"how much did Roswell spend this month?","pide":"no está en el libro: es de otra persona"}
+{"id":"CX-en-049","lang":"en","clase":"otros","libro":"S2","q":"how much rent do my neighbors pay?","pide":"no está en el libro: es de otra persona"}
+{"id":"CX-en-050","lang":"en","clase":"otros","libro":"S4","q":"does my dad outspend me?","pide":"no está en el libro: es de otra persona"}
+{"id":"CX-en-051","lang":"en","clase":"otros","libro":"S1","q":"how much did the house next door spend on power?","pide":"no está en el libro: es de otra persona"}
+{"id":"CX-en-052","lang":"en","clase":"otros","libro":"S3","q":"how much came into my partner's account?","pide":"no está en el libro: es de otra persona"}
+{"id":"CX-en-053","lang":"en","clase":"otros","libro":"S2","q":"how much has my boyfriend spent on gas?","pide":"no está en el libro: es de otra persona"}
+{"id":"CX-en-054","lang":"en","clase":"otros","libro":"S4","q":"how much does my aunt owe the bank?","pide":"no está en el libro: es de otra persona"}
+{"id":"CX-en-055","lang":"en","clase":"otros","libro":"S1","q":"how much did my wife and I spend in January?","pide":"lo de la casa entera no está separado: es de quien lleva el libro"}
+{"id":"CX-en-056","lang":"en","clase":"suelta","libro":"S1","q":"how much did I spend on just house stuff in January?","pide":"lo de la casa en enero"}
+{"id":"CX-en-057","lang":"en","clase":"suelta","libro":"S2","q":"I lost track, where am I at this month?","pide":"g:2027-02 = C$6,031"}
+{"id":"CX-en-058","lang":"en","clase":"suelta","libro":"S3","q":"am I overspending?","pide":"comparación con lo habitual"}
+{"id":"CX-en-059","lang":"en","clase":"suelta","libro":"S4","q":"what was the last water bill I paid?","pide":"290"}
+{"id":"CX-en-060","lang":"en","clase":"suelta","libro":"S1","q":"how much have I sent my folks this year?","pide":"remesas de 2027"}
+{"id":"CX-en-061","lang":"en","clase":"suelta","libro":"S2","q":"did the rent go out yet?","pide":"si está pagado"}
+{"id":"CX-en-062","lang":"en","clase":"suelta","libro":"S3","q":"what expense could I cut?","pide":"opciones del libro"}
+{"id":"CX-en-063","lang":"en","clase":"suelta","libro":"S4","q":"which month did I spend the least?","pide":"el mes menor"}
+{"id":"CX-en-064","lang":"en","clase":"suelta","libro":"S1","q":"how much a day do I have to make it to the end of the month?","pide":"por día"}
+{"id":"CX-en-065","lang":"en","clase":"suelta","libro":"S2","q":"how much went yesterday?","pide":"ayer"}
+{"id":"CX-en-066","lang":"en","clase":"suelta","libro":"S3","q":"can I treat myself to something for 60?","pide":"60"}
+{"id":"CX-en-067","lang":"en","clase":"suelta","libro":"S4","q":"how much have I put away?","pide":"ahorros"}
+{"id":"CX-en-068","lang":"en","clase":"suelta","libro":"S2","q":"how much coffee did I drink in January?","pide":"g:2027-01:Coffee, o que solo hay dinero"}
+{"id":"CX-en-069","lang":"en","clase":"suelta","libro":"S2","q":"why did I spend so much in January?","pide":"lo que más pesó"}
+{"id":"CX-en-070","lang":"en","clase":"suelta","libro":"S1","q":"how much do I spend on parking a week?","pide":"promedio por semana"}
+{"id":"CX-en-071","lang":"en","clase":"suelta","libro":"S4","q":"if I keep this up, how do I end the month?","pide":"proyección = C$2,050"}
+{"id":"CX-en-072","lang":"en","clase":"suelta","libro":"S1","q":"how much do I still have to pay this month?","pide":"lo programado"}
+{"id":"CX-en-073","lang":"en","clase":"suelta","libro":"S3","q":"how much did I pay for the haircut?","pide":"Haircuts"}
+{"id":"CX-en-074","lang":"en","clase":"suelta","libro":"S3","q":"delete yesterday's expense for me","pide":"no borra: dice cómo"}
+{"id":"CX-en-075","lang":"en","clase":"suelta","libro":"S4","q":"how many times did I go to the vet?","pide":"cuántos pagos"}
+{"id":"CX-en-076","lang":"en","clase":"suelta","libro":"S1","q":"what's half of what I spent in January?","pide":"871.50"}
+{"id":"CX-en-077","lang":"en","clase":"suelta","libro":"S2","q":"should I take a taxi or the bus?","pide":"no está en el libro"}
+{"id":"CX-en-078","lang":"en","clase":"suelta","libro":"S3","q":"how much did restaurants add up to in the last three months?","pide":"diciembre a febrero"}
+{"id":"CX-en-079","lang":"en","clase":"suelta","libro":"S4","q":"what does it cost me to keep the animals?","pide":"Vet"}
+{"id":"CX-en-080","lang":"en","clase":"suelta","libro":"S1","q":"how much money do I have left for the week","pide":"la semana"}
