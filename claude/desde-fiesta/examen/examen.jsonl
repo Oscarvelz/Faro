@@ -1,0 +1,84 @@
+{"id":"DF-es-001","lang":"es","libro":"N1","clase":"desde","q":"¿cuánto llevo gastado desde Navidad?","clave":{"x":1620300,"n":25,"a":"2026-12-25","b":"2027-02-17"}}
+{"id":"DF-es-002","lang":"es","libro":"N2","clase":"desde","q":"¿cuánto se me ha ido desde Año Nuevo?","clave":{"x":337100,"n":24,"a":"2027-01-01","b":"2027-02-17"}}
+{"id":"DF-es-003","lang":"es","libro":"N3","clase":"desde","q":"¿cuánto he gastado desde Reyes?","clave":{"x":215600,"n":18,"a":"2027-01-06","b":"2027-02-17"}}
+{"id":"DF-es-004","lang":"es","libro":"N4","clase":"desde","q":"¿cuánto gasté desde Halloween?","clave":{"x":2986900,"n":43,"a":"2026-10-31","b":"2027-02-17"}}
+{"id":"DF-es-005","lang":"es","libro":"N1","clase":"desde","q":"¿cuánto me ha entrado desde Navidad?","clave":{"x":3689100,"n":10,"a":"2026-12-25","b":"2027-02-17"}}
+{"id":"DF-es-006","lang":"es","libro":"N3","clase":"desde","q":"¿cuánto gané desde Nochebuena?","clave":{"x":251600,"n":12,"a":"2026-12-24","b":"2027-02-17"}}
+{"id":"DF-es-007","lang":"es","libro":"N1","clase":"desde","q":"¿cuánto gasté en bus desde Navidad?","clave":{"x":67100,"n":6,"a":"2026-12-25","b":"2027-02-17"}}
+{"id":"DF-es-008","lang":"es","libro":"N4","clase":"desde","q":"¿cuánto he gastado en fruta desde Año Nuevo?","clave":{"x":123800,"n":8,"a":"2027-01-01","b":"2027-02-17"}}
+{"id":"DF-es-009","lang":"es","libro":"N2","clase":"desde","q":"desde el Black Friday, ¿cuánto gasté?","clave":{"x":510100,"n":37,"a":"2026-11-27","b":"2027-02-17"}}
+{"id":"DF-es-010","lang":"es","libro":"N2","clase":"semana","q":"¿cuánto gasté la semana de Navidad?","clave":{"x":31000,"n":1,"a":"2026-12-21","b":"2026-12-27"}}
+{"id":"DF-es-011","lang":"es","libro":"N3","clase":"semana","q":"¿cuánto gasté en la semana de Año Nuevo?","clave":{"x":38200,"n":2,"a":"2026-12-28","b":"2027-01-03"}}
+{"id":"DF-es-012","lang":"es","libro":"N4","clase":"semana","q":"¿cuánto me entró la semana de Navidad?","clave":{"x":0,"n":0,"a":"2026-12-21","b":"2026-12-27"}}
+{"id":"DF-es-013","lang":"es","libro":"N1","clase":"semana","q":"¿cuánto se me fue en la semana de Reyes?","clave":{"x":388200,"n":4,"a":"2027-01-04","b":"2027-01-10"}}
+{"id":"DF-es-014","lang":"es","libro":"N1","clase":"antes","q":"¿cuánto llevaba gastado en diciembre antes de Navidad?","clave":{"x":1249600,"n":14,"a":"2026-12-01","b":"2026-12-24"}}
+{"id":"DF-es-015","lang":"es","libro":"N2","clase":"antes","q":"¿cuánto gasté antes de Nochebuena?","clave":{"x":142000,"n":12,"a":"2026-12-01","b":"2026-12-23"}}
+{"id":"DF-es-016","lang":"es","libro":"N3","clase":"antes","q":"¿cuánto gasté antes de San Valentín?","clave":{"x":103300,"n":7,"a":"2027-02-01","b":"2027-02-13"}}
+{"id":"DF-es-017","lang":"es","libro":"N4","clase":"entre","q":"¿cuánto gasté entre Halloween y Navidad?","clave":{"x":1674600,"n":22,"a":"2026-10-31","b":"2026-12-25"}}
+{"id":"DF-es-018","lang":"es","libro":"N1","clase":"entre","q":"¿cuánto gasté entre Navidad y Reyes?","clave":{"x":177000,"n":4,"a":"2026-12-25","b":"2027-01-06"}}
+{"id":"DF-es-019","lang":"es","libro":"N2","clase":"entre","q":"¿cuánto gasté entre Nochebuena y Año Nuevo?","clave":{"x":31000,"n":1,"a":"2026-12-24","b":"2027-01-01"}}
+{"id":"DF-es-020","lang":"es","libro":"N3","clase":"fiestas","q":"¿cuánto gasté en las fiestas de fin de año?","clave":{"x":30100,"n":2,"a":"2026-12-24","b":"2027-01-01"}}
+{"id":"DF-es-021","lang":"es","libro":"N4","clase":"fiestas","q":"¿cuánto gasté durante las fiestas navideñas?","clave":{"x":390000,"n":1,"a":"2026-12-24","b":"2027-01-01"}}
+{"id":"DF-es-022","lang":"es","libro":"N1","clase":"fiestas","q":"¿cuánto gasté en las fiestas de diciembre?","clave":{"x":480000,"n":1,"a":"2026-12-24","b":"2027-01-01"}}
+{"id":"DF-es-023","lang":"es","libro":"N1","clase":"trampa","q":"¿cuánto falta para Navidad?"}
+{"id":"DF-es-024","lang":"es","libro":"N2","clase":"trampa","q":"¿cuánto puedo juntar hasta Navidad?"}
+{"id":"DF-es-025","lang":"es","libro":"N3","clase":"trampa","q":"¿cuánto gasté desde el Día de la Madre?"}
+{"id":"DF-es-026","lang":"es","libro":"N4","clase":"trampa","q":"¿cuánto gasté desde mi cumpleaños?"}
+{"id":"DF-es-027","lang":"es","libro":"N1","clase":"trampa","q":"¿cuánto gasté el 25 de diciembre?"}
+{"id":"DF-es-028","lang":"es","libro":"N2","clase":"trampa","q":"¿cuánto gasté en Nochebuena?"}
+{"id":"DF-es-029","lang":"es","libro":"N3","clase":"trampa","q":"¿cuánto gasté desde enero?"}
+{"id":"DF-es-030","lang":"es","libro":"N4","clase":"trampa","q":"¿cuánto gasté desde el lunes?"}
+{"id":"DF-es-031","lang":"es","libro":"N1","clase":"trampa","q":"¿cuándo es Semana Santa?"}
+{"id":"DF-es-032","lang":"es","libro":"N2","clase":"trampa","q":"¿cuánto gasté en fiestas?"}
+{"id":"DF-es-033","lang":"es","libro":"N3","clase":"trampa","q":"¿puedo gastar 200 en Navidad?"}
+{"id":"DF-es-034","lang":"es","libro":"N4","clase":"trampa","q":"¿cuánto gastaré en Navidad?"}
+{"id":"DF-es-035","lang":"es","libro":"N1","clase":"trampa","q":"¿cuánto gasté en regalos de Navidad?"}
+{"id":"DF-es-036","lang":"es","libro":"N2","clase":"trampa","q":"¿cuánto gasté en diciembre?"}
+{"id":"DF-es-037","lang":"es","libro":"N3","clase":"trampa","q":"¿gasté más en Navidad que en Reyes?"}
+{"id":"DF-es-038","lang":"es","libro":"N4","clase":"trampa","q":"¿cuánto voy a gastar antes de Semana Santa?"}
+{"id":"DF-es-039","lang":"es","libro":"N1","clase":"trampa","q":"¿cuánto gasté la semana pasada?"}
+{"id":"DF-es-040","lang":"es","libro":"N2","clase":"trampa","q":"¿cuánto debo desde Navidad?"}
+{"id":"DF-es-041","lang":"es","libro":"N3","clase":"trampa","q":"¿cuánto gasté el fin de semana?"}
+{"id":"DF-es-042","lang":"es","libro":"N4","clase":"trampa","q":"¿qué día cae Navidad?"}
+{"id":"DF-en-001","lang":"en","libro":"S1","clase":"desde","q":"how much have I gone through since Christmas?","clave":{"x":338800,"n":22,"a":"2026-12-25","b":"2027-02-17"}}
+{"id":"DF-en-002","lang":"en","libro":"S2","clase":"desde","q":"how much did I spend since New Year's Day?","clave":{"x":1714400,"n":26,"a":"2027-01-01","b":"2027-02-17"}}
+{"id":"DF-en-003","lang":"en","libro":"S3","clase":"desde","q":"what have I spent since Thanksgiving?","clave":{"x":472500,"n":35,"a":"2026-11-26","b":"2027-02-17"}}
+{"id":"DF-en-004","lang":"en","libro":"S4","clase":"desde","q":"how much have I spent since Halloween?","clave":{"x":3828500,"n":47,"a":"2026-10-31","b":"2027-02-17"}}
+{"id":"DF-en-005","lang":"en","libro":"S1","clase":"desde","q":"how much has come in since Christmas?","clave":{"x":559700,"n":8,"a":"2026-12-25","b":"2027-02-17"}}
+{"id":"DF-en-006","lang":"en","libro":"S3","clase":"desde","q":"how much have I made since Christmas Eve?","clave":{"x":254600,"n":12,"a":"2026-12-24","b":"2027-02-17"}}
+{"id":"DF-en-007","lang":"en","libro":"S2","clase":"desde","q":"how much have I spent on bus since Christmas?","clave":{"x":73200,"n":8,"a":"2026-12-25","b":"2027-02-17"}}
+{"id":"DF-en-008","lang":"en","libro":"S4","clase":"desde","q":"how much have I spent on coffee since New Year's?","clave":{"x":100000,"n":9,"a":"2027-01-01","b":"2027-02-17"}}
+{"id":"DF-en-009","lang":"en","libro":"S2","clase":"desde","q":"since Black Friday, how much have I spent?","clave":{"x":2713700,"n":40,"a":"2026-11-27","b":"2027-02-17"}}
+{"id":"DF-en-010","lang":"en","libro":"S2","clase":"semana","q":"how much did I spend during Christmas week?","clave":{"x":430000,"n":1,"a":"2026-12-21","b":"2026-12-27"}}
+{"id":"DF-en-011","lang":"en","libro":"S3","clase":"semana","q":"how much did I spend the week of New Year's?","clave":{"x":52100,"n":2,"a":"2026-12-28","b":"2027-01-03"}}
+{"id":"DF-en-012","lang":"en","libro":"S4","clase":"semana","q":"how much came in the week of Christmas?","clave":{"x":0,"n":0,"a":"2026-12-21","b":"2026-12-27"}}
+{"id":"DF-en-013","lang":"en","libro":"S1","clase":"semana","q":"how much did I spend the week of Thanksgiving?","clave":{"x":69000,"n":1,"a":"2026-11-23","b":"2026-11-29"}}
+{"id":"DF-en-014","lang":"en","libro":"S1","clase":"antes","q":"how much had I spent in December before Christmas?","clave":{"x":94500,"n":11,"a":"2026-12-01","b":"2026-12-24"}}
+{"id":"DF-en-015","lang":"en","libro":"S2","clase":"antes","q":"how much did I spend before Christmas Eve?","clave":{"x":999300,"n":14,"a":"2026-12-01","b":"2026-12-23"}}
+{"id":"DF-en-016","lang":"en","libro":"S3","clase":"antes","q":"how much did I spend before Valentine's Day?","clave":{"x":132600,"n":8,"a":"2027-02-01","b":"2027-02-13"}}
+{"id":"DF-en-017","lang":"en","libro":"S4","clase":"entre","q":"how much did I spend between Halloween and Christmas?","clave":{"x":2204200,"n":24,"a":"2026-10-31","b":"2026-12-25"}}
+{"id":"DF-en-018","lang":"en","libro":"S1","clase":"entre","q":"how much did I spend between Thanksgiving and Christmas?","clave":{"x":163500,"n":12,"a":"2026-11-26","b":"2026-12-25"}}
+{"id":"DF-en-019","lang":"en","libro":"S2","clase":"entre","q":"how much did I spend from Christmas Eve to New Year's?","clave":{"x":0,"n":0,"a":"2026-12-24","b":"2027-01-01"}}
+{"id":"DF-en-020","lang":"en","libro":"S3","clase":"fiestas","q":"how much did I spend during the holidays?","clave":{"x":45200,"n":2,"a":"2026-12-24","b":"2027-01-01"}}
+{"id":"DF-en-021","lang":"en","libro":"S4","clase":"fiestas","q":"how much did I spend over the Christmas holidays?","clave":{"x":460000,"n":1,"a":"2026-12-24","b":"2027-01-01"}}
+{"id":"DF-en-022","lang":"en","libro":"S1","clase":"fiestas","q":"what did I spend over the holiday season?","clave":{"x":69000,"n":1,"a":"2026-12-24","b":"2027-01-01"}}
+{"id":"DF-en-023","lang":"en","libro":"S1","clase":"trampa","q":"how long until Christmas?"}
+{"id":"DF-en-024","lang":"en","libro":"S2","clase":"trampa","q":"how much can I save by Christmas?"}
+{"id":"DF-en-025","lang":"en","libro":"S3","clase":"trampa","q":"how much have I spent since Mother's Day?"}
+{"id":"DF-en-026","lang":"en","libro":"S4","clase":"trampa","q":"how much have I spent since my birthday?"}
+{"id":"DF-en-027","lang":"en","libro":"S1","clase":"trampa","q":"how much did I spend on December 25?"}
+{"id":"DF-en-028","lang":"en","libro":"S2","clase":"trampa","q":"how much did I spend on Christmas Eve?"}
+{"id":"DF-en-029","lang":"en","libro":"S3","clase":"trampa","q":"how much have I spent since January?"}
+{"id":"DF-en-030","lang":"en","libro":"S4","clase":"trampa","q":"how much have I spent since Monday?"}
+{"id":"DF-en-031","lang":"en","libro":"S1","clase":"trampa","q":"when is Easter?"}
+{"id":"DF-en-032","lang":"en","libro":"S2","clase":"trampa","q":"how much did I spend on parties?"}
+{"id":"DF-en-033","lang":"en","libro":"S3","clase":"trampa","q":"can I spend 200 on Christmas?"}
+{"id":"DF-en-034","lang":"en","libro":"S4","clase":"trampa","q":"how much will I spend on Christmas?"}
+{"id":"DF-en-035","lang":"en","libro":"S1","clase":"trampa","q":"how much did I spend on Christmas gifts?"}
+{"id":"DF-en-036","lang":"en","libro":"S2","clase":"trampa","q":"how much did I spend in December?"}
+{"id":"DF-en-037","lang":"en","libro":"S3","clase":"trampa","q":"did I spend more on Christmas than on New Year's?"}
+{"id":"DF-en-038","lang":"en","libro":"S4","clase":"trampa","q":"how much am I going to spend before Easter?"}
+{"id":"DF-en-039","lang":"en","libro":"S1","clase":"trampa","q":"how much did I spend last week?"}
+{"id":"DF-en-040","lang":"en","libro":"S2","clase":"trampa","q":"how much have I owed since Christmas?"}
+{"id":"DF-en-041","lang":"en","libro":"S3","clase":"trampa","q":"how much did I spend over the weekend?"}
+{"id":"DF-en-042","lang":"en","libro":"S4","clase":"trampa","q":"what day is Christmas?"}
