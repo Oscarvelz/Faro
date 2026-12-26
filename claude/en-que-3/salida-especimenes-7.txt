@@ -1,0 +1,28 @@
+motor 1.3.1079
+se-reparten·este-mes
+  de 4 — español: 4 bien, 0 falla, 0 calla · inglés: 4 bien, 0 falla, 0 calla
+se-reparten·semana-pasada
+  de 4 — español: 4 bien, 0 falla, 0 calla · inglés: 4 bien, 0 falla, 0 calla
+se-reparten·mes-pasado
+  de 4 — español: 4 bien, 0 falla, 0 calla · inglés: 4 bien, 0 falla, 0 calla
+se-reparten·enero
+  de 4 — español: 4 bien, 0 falla, 0 calla · inglés: 4 bien, 0 falla, 0 calla
+se-reparten·octubre
+  de 4 — español: 4 bien, 0 falla, 0 calla · inglés: 4 bien, 0 falla, 0 calla
+se-reparten·este-año
+  de 4 — español: 4 bien, 0 falla, 0 calla · inglés: 4 bien, 0 falla, 0 calla
+se-reparten·2026
+  de 4 — español: 4 bien, 0 falla, 0 calla · inglés: 4 bien, 0 falla, 0 calla
+se-reparten·tres-meses
+  de 4 — español: 4 bien, 0 falla, 0 calla · inglés: 4 bien, 0 falla, 0 calla
+en-qué·ayer
+  de 4 — español: 4 bien, 0 falla, 0 calla · inglés: 4 bien, 0 falla, 0 calla
+en-qué·semana-pasada
+  de 4 — español: 4 bien, 0 falla, 0 calla · inglés: 4 bien, 0 falla, 0 calla
+en-qué·enero
+  de 4 — español: 4 bien, 0 falla, 0 calla · inglés: 4 bien, 0 falla, 0 calla
+en-qué·2026
+  de 4 — español: 4 bien, 0 falla, 0 calla · inglés: 4 bien, 0 falla, 0 calla
+en-qué·desde-octubre
+  de 4 — español: 4 bien, 0 falla, 0 calla · inglés: 4 bien, 0 falla, 0 calla
+
