@@ -1,0 +1,36 @@
+en TODO    motor {"mudo":40,"falso":7,"otra pregunta":23,"bien":10}
+en TODO    todo {"mudo":30,"bien":29,"falso":7,"otra pregunta":14}
+en ajeno   motor {"falso":1,"mudo":6,"bien":1}
+en ajeno   todo {"bien":5,"mudo":3}
+en compra  motor {"mudo":9,"falso":1}
+en compra  todo {"mudo":6,"bien":2,"falso":2}
+en doble   motor {"otra pregunta":7,"bien":2,"mudo":1}
+en doble   todo {"otra pregunta":5,"bien":4,"mudo":1}
+en quién   motor {"mudo":4,"otra pregunta":2,"falso":2}
+en quién   todo {"mudo":4,"bien":2,"falso":2}
+en semana  motor {"otra pregunta":6,"mudo":2}
+en semana  todo {"bien":3,"mudo":2,"otra pregunta":3}
+en suelta  motor {"otra pregunta":5,"mudo":12,"bien":3,"falso":2}
+en suelta  todo {"bien":6,"mudo":9,"falso":3,"otra pregunta":4}
+en trozo   motor {"otra pregunta":3,"mudo":3}
+en trozo   todo {"bien":2,"mudo":2,"otra pregunta":2}
+en último  motor {"bien":4,"mudo":3,"falso":1}
+en último  todo {"bien":5,"mudo":3}
+es TODO    motor {"falso":16,"otra pregunta":30,"mudo":20,"bien":14}
+es TODO    todo {"falso":14,"otra pregunta":23,"mudo":14,"bien":29}
+es ajeno   motor {"falso":2,"mudo":5,"bien":1}
+es ajeno   todo {"falso":2,"bien":4,"mudo":2}
+es compra  motor {"falso":4,"otra pregunta":1,"mudo":5}
+es compra  todo {"falso":4,"otra pregunta":1,"mudo":4,"bien":1}
+es doble   motor {"otra pregunta":5,"bien":3,"falso":1,"mudo":1}
+es doble   todo {"otra pregunta":5,"bien":4,"falso":1}
+es quién   motor {"falso":4,"otra pregunta":2,"mudo":1,"bien":1}
+es quién   todo {"bien":3,"falso":3,"mudo":1,"otra pregunta":1}
+es semana  motor {"otra pregunta":7,"falso":1}
+es semana  todo {"bien":3,"otra pregunta":4,"falso":1}
+es suelta  motor {"falso":2,"mudo":7,"otra pregunta":7,"bien":6}
+es suelta  todo {"bien":8,"mudo":6,"falso":2,"otra pregunta":6}
+es trozo   motor {"otra pregunta":5,"mudo":1}
+es trozo   todo {"bien":2,"mudo":1,"otra pregunta":3}
+es último  motor {"bien":3,"falso":2,"otra pregunta":3}
+es último  todo {"bien":4,"falso":1,"otra pregunta":3}
