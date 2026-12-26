@@ -1,0 +1,2 @@
+ no-pago:N-en-0116 | if I don't pay the water bill, how much do I save in a year? | fuera → fuera | contrafactual: If you stopped spending on that, you'd keep $1.93 a month — $23.16 in a year. → dejar · ahorro: If you drop "Water", you save $29 a month: $348 in a year.
+14104 filas; cambian 1
