@@ -1,0 +1,14 @@
+en 1 motor               {"mudo":20,"sin comparar":2}
+en 2 uno-a-uno           {"sin comparar":4,"mudo":17,"otra pregunta":1}
+en 3 con esto            {"bien":22}
+en 5 antes               {"bien":15}
+en 5 cada                {"bien":4}
+en 5 hace                {"bien":3}
+en 6 trampas             {"igual":22}
+es 1 motor               {"otra pregunta":3,"sin comparar":5,"mudo":14}
+es 2 uno-a-uno           {"otra pregunta":4,"sin comparar":5,"mudo":13}
+es 3 con esto            {"bien":22}
+es 5 antes               {"bien":15}
+es 5 cada                {"bien":4}
+es 5 hace                {"bien":3}
+es 6 trampas             {"igual":22}
