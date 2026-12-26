@@ -1,0 +1,6 @@
+kilos es {"bien":24,"trampa igual":30}
+ kilos if I spend 700 on half a kilo of saffron, where does that leave me? | otra pregunta | kilos · sin la cantidad · motor: If you spent that, you'd have C$13,214 left: the month subtraction (C$13,914) minus the C$700 you'd spend.
+kilos en {"bien":23,"otra pregunta":1,"trampa igual":30}
+kilos-2 es {"bien":28,"trampa igual":30}
+ kilos-2 can I spend 950 on half a dozen cakes? | otra pregunta | motor: Yes. After that spend, C$7,474 is left for the month.
+kilos-2 en {"bien":27,"otra pregunta":1,"trampa igual":30}
