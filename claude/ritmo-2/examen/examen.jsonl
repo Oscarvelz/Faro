@@ -1,0 +1,92 @@
+{"id":"R2-es-001","lang":"es","libro":"T1","clase":"siempre","q":"¿estoy gastando igual que siempre?","clave":{"t":"siempre","g":458300,"med":495754,"pa":548100,"n":13}}
+{"id":"R2-es-002","lang":"es","libro":"T2","clase":"siempre","q":"¿gasto más rápido que de costumbre?","clave":{"t":"siempre","g":155000,"med":97331,"pa":168800,"n":13}}
+{"id":"R2-es-003","lang":"es","libro":"T3","clase":"siempre","q":"¿voy gastando más que otros meses?","clave":{"t":"siempre","g":70900,"med":54146,"pa":66500,"n":13}}
+{"id":"R2-es-004","lang":"es","libro":"T1","clase":"siempre","q":"este mes, ¿estoy gastando lo normal?","clave":{"t":"siempre","g":458300,"med":495754,"pa":548100,"n":13}}
+{"id":"R2-es-005","lang":"es","libro":"T2","clase":"siempre","q":"¿se me va la plata más rápido que otros meses?","clave":{"t":"siempre","g":155000,"med":97331,"pa":168800,"n":13}}
+{"id":"R2-es-006","lang":"es","libro":"T3","clase":"siempre","q":"¿llevo gastado lo de siempre?","clave":{"t":"siempre","g":70900,"med":54146,"pa":66500,"n":13}}
+{"id":"R2-es-007","lang":"es","libro":"T1","clase":"siempre","q":"¿voy por encima de lo habitual en gastos?","clave":{"t":"siempre","g":458300,"med":495754,"pa":548100,"n":13}}
+{"id":"R2-es-008","lang":"es","libro":"T2","clase":"siempre","q":"¿he gastado más de lo normal hasta ahora?","clave":{"t":"siempre","g":155000,"med":97331,"pa":168800,"n":13}}
+{"id":"R2-es-009","lang":"es","libro":"T3","clase":"fecha","q":"¿cuánto llevaba gastado a estas alturas el mes pasado?","clave":{"t":"fecha","x":66500,"g":70900}}
+{"id":"R2-es-010","lang":"es","libro":"T1","clase":"fecha","q":"¿cuánto había gastado por estas fechas en septiembre?","clave":{"t":"fecha","x":457800,"g":458300}}
+{"id":"R2-es-011","lang":"es","libro":"T2","clase":"fecha","q":"el mes pasado a esta fecha, ¿cuánto llevaba?","clave":{"t":"fecha","x":168800,"g":155000}}
+{"id":"R2-es-012","lang":"es","libro":"T3","clase":"fecha","q":"en agosto, ¿cuánto llevaba gastado a esta altura?","clave":{"t":"fecha","x":59100,"g":70900}}
+{"id":"R2-es-013","lang":"es","libro":"T1","clase":"fecha","q":"¿cuánto llevaba gastado al día 19 del mes pasado?","clave":{"t":"fecha","x":548100,"g":458300}}
+{"id":"R2-es-014","lang":"es","libro":"T2","clase":"fecha","q":"¿cuánto gasté en julio hasta este mismo día?","clave":{"t":"fecha","x":121100,"g":155000}}
+{"id":"R2-es-015","lang":"es","libro":"T3","clase":"queda","q":"si ya no gasto más este mes, ¿con cuánto termino?","clave":{"t":"queda","li":68800}}
+{"id":"R2-es-016","lang":"es","libro":"T1","clase":"queda","q":"si no compro nada más, ¿cuánto me queda?","clave":{"t":"queda","li":157800}}
+{"id":"R2-es-017","lang":"es","libro":"T2","clase":"queda","q":"¿cómo acabo el mes si dejo de gastar ahora mismo?","clave":{"t":"queda","li":116200}}
+{"id":"R2-es-018","lang":"es","libro":"T3","clase":"queda","q":"sin gastar más, ¿con cuánto quedo?","clave":{"t":"queda","li":68800}}
+{"id":"R2-es-019","lang":"es","libro":"T1","clase":"queda","q":"si no suelto ni un peso más, ¿cómo termino noviembre?","clave":{"t":"queda","li":157800}}
+{"id":"R2-es-020","lang":"es","libro":"T2","clase":"queda","q":"¿con cuánto voy a empezar diciembre?","clave":{"t":"queda","li":116200}}
+{"id":"R2-es-021","lang":"es","libro":"T3","clase":"queda","q":"¿cuánto voy a tener el último día del mes?","clave":{"t":"queda","li":68800}}
+{"id":"R2-es-022","lang":"es","libro":"T1","clase":"queda","q":"cuando acabe noviembre, ¿cuánto me va a quedar?","clave":{"t":"queda","li":157800}}
+{"id":"R2-es-023","lang":"es","libro":"T2","clase":"queda","q":"¿me va a quedar algo a fin de mes?","clave":{"t":"queda","li":116200}}
+{"id":"R2-es-024","lang":"es","libro":"T3","clase":"queda","q":"¿sobrará algo este mes?","clave":{"t":"queda","li":68800}}
+{"id":"R2-es-025","lang":"es","libro":"T1","clase":"trampa","q":"¿estoy gastando igual que siempre en pan?"}
+{"id":"R2-es-026","lang":"es","libro":"T2","clase":"trampa","q":"¿cuánto gasté el mes pasado?"}
+{"id":"R2-es-027","lang":"es","libro":"T3","clase":"trampa","q":"¿cuánto gasté en septiembre?"}
+{"id":"R2-es-028","lang":"es","libro":"T1","clase":"trampa","q":"¿gano lo de siempre?"}
+{"id":"R2-es-029","lang":"es","libro":"T2","clase":"trampa","q":"si sigo así, ¿con cuánto cierro?"}
+{"id":"R2-es-030","lang":"es","libro":"T3","clase":"trampa","q":"¿llego a fin de mes?"}
+{"id":"R2-es-031","lang":"es","libro":"T1","clase":"trampa","q":"¿puedo gastar 90?"}
+{"id":"R2-es-032","lang":"es","libro":"T2","clase":"trampa","q":"si no gasto en cerveza, ¿cuánto ahorro?"}
+{"id":"R2-es-033","lang":"es","libro":"T3","clase":"trampa","q":"¿cuánto llevo gastado?"}
+{"id":"R2-es-034","lang":"es","libro":"T1","clase":"trampa","q":"¿cuánto me queda?"}
+{"id":"R2-es-035","lang":"es","libro":"T2","clase":"trampa","q":"si gasto 200 más, ¿cómo quedo?"}
+{"id":"R2-es-036","lang":"es","libro":"T3","clase":"trampa","q":"¿mi mamá gasta como siempre?"}
+{"id":"R2-es-037","lang":"es","libro":"T1","clase":"trampa","q":"¿cuánto llevaba ahorrado el mes pasado?"}
+{"id":"R2-es-038","lang":"es","libro":"T2","clase":"trampa","q":"¿cuánto debía a estas alturas el mes pasado?"}
+{"id":"R2-es-039","lang":"es","libro":"T3","clase":"trampa","q":"¿es normal gastar 300 en luz?"}
+{"id":"R2-es-040","lang":"es","libro":"T1","clase":"trampa","q":"¿me va a alcanzar para el alquiler?"}
+{"id":"R2-es-041","lang":"es","libro":"T2","clase":"trampa","q":"¿qué día empieza diciembre?"}
+{"id":"R2-es-042","lang":"es","libro":"T3","clase":"trampa","q":"¿cuánto gasté el último día de octubre?"}
+{"id":"R2-es-043","lang":"es","libro":"T1","clase":"trampa","q":"¿cuánto gasté el 19 de octubre?"}
+{"id":"R2-es-044","lang":"es","libro":"T2","clase":"trampa","q":"¿cuánto entró por estas fechas en octubre?"}
+{"id":"R2-es-045","lang":"es","libro":"T3","clase":"trampa","q":"¿cómo cerré octubre?"}
+{"id":"R2-es-046","lang":"es","libro":"T1","clase":"trampa","q":"¿por qué gasto más que otros meses?"}
+{"id":"R2-en-001","lang":"en","libro":"T4","clase":"siempre","q":"am I spending the same as always?","clave":{"t":"siempre","g":88800,"med":60177,"pa":75200,"n":13}}
+{"id":"R2-en-002","lang":"en","libro":"T5","clase":"siempre","q":"do I spend faster than usual?","clave":{"t":"siempre","g":485900,"med":446123,"pa":444100,"n":13}}
+{"id":"R2-en-003","lang":"en","libro":"T6","clase":"siempre","q":"am I spending more than in other months?","clave":{"t":"siempre","g":150500,"med":80123,"pa":144600,"n":13}}
+{"id":"R2-en-004","lang":"en","libro":"T4","clase":"siempre","q":"this month, is my spending normal?","clave":{"t":"siempre","g":88800,"med":60177,"pa":75200,"n":13}}
+{"id":"R2-en-005","lang":"en","libro":"T5","clase":"siempre","q":"am I going through money faster than most months?","clave":{"t":"siempre","g":485900,"med":446123,"pa":444100,"n":13}}
+{"id":"R2-en-006","lang":"en","libro":"T6","clase":"siempre","q":"have I spent about the usual?","clave":{"t":"siempre","g":150500,"med":80123,"pa":144600,"n":13}}
+{"id":"R2-en-007","lang":"en","libro":"T4","clase":"siempre","q":"is my spending above my usual?","clave":{"t":"siempre","g":88800,"med":60177,"pa":75200,"n":13}}
+{"id":"R2-en-008","lang":"en","libro":"T5","clase":"siempre","q":"have I spent more than normal so far?","clave":{"t":"siempre","g":485900,"med":446123,"pa":444100,"n":13}}
+{"id":"R2-en-009","lang":"en","libro":"T6","clase":"fecha","q":"how much had I spent by this point last month?","clave":{"t":"fecha","x":144600,"g":150500}}
+{"id":"R2-en-010","lang":"en","libro":"T4","clase":"fecha","q":"how much had I spent by now in September?","clave":{"t":"fecha","x":74500,"g":88800}}
+{"id":"R2-en-011","lang":"en","libro":"T5","clase":"fecha","q":"last month by this date, how much had I spent?","clave":{"t":"fecha","x":444100,"g":485900}}
+{"id":"R2-en-012","lang":"en","libro":"T6","clase":"fecha","q":"in August, how much had I spent at this stage?","clave":{"t":"fecha","x":120500,"g":150500}}
+{"id":"R2-en-013","lang":"en","libro":"T4","clase":"fecha","q":"how much had I spent as of the 19th last month?","clave":{"t":"fecha","x":75200,"g":88800}}
+{"id":"R2-en-014","lang":"en","libro":"T5","clase":"fecha","q":"how much did I spend in July up to this same day?","clave":{"t":"fecha","x":366800,"g":485900}}
+{"id":"R2-en-015","lang":"en","libro":"T6","clase":"queda","q":"if I don't spend any more this month, what do I finish with?","clave":{"t":"queda","li":-20200}}
+{"id":"R2-en-016","lang":"en","libro":"T4","clase":"queda","q":"if I buy nothing more, how much do I have left?","clave":{"t":"queda","li":189700}}
+{"id":"R2-en-017","lang":"en","libro":"T5","clase":"queda","q":"how do I end the month if I stop spending right now?","clave":{"t":"queda","li":842400}}
+{"id":"R2-en-018","lang":"en","libro":"T6","clase":"queda","q":"without spending any more, where do I land?","clave":{"t":"queda","li":-20200}}
+{"id":"R2-en-019","lang":"en","libro":"T4","clase":"queda","q":"if I don't spend another dime, how do I finish November?","clave":{"t":"queda","li":189700}}
+{"id":"R2-en-020","lang":"en","libro":"T5","clase":"queda","q":"what will I start December with?","clave":{"t":"queda","li":842400}}
+{"id":"R2-en-021","lang":"en","libro":"T6","clase":"queda","q":"how much will I have on the last day of the month?","clave":{"t":"queda","li":-20200}}
+{"id":"R2-en-022","lang":"en","libro":"T4","clase":"queda","q":"when November ends, how much will I have left?","clave":{"t":"queda","li":189700}}
+{"id":"R2-en-023","lang":"en","libro":"T5","clase":"queda","q":"will I have anything left at the end of the month?","clave":{"t":"queda","li":842400}}
+{"id":"R2-en-024","lang":"en","libro":"T6","clase":"queda","q":"will there be something left this month?","clave":{"t":"queda","li":-20200}}
+{"id":"R2-en-025","lang":"en","libro":"T4","clase":"trampa","q":"am I spending the same as always on bread?"}
+{"id":"R2-en-026","lang":"en","libro":"T5","clase":"trampa","q":"how much did I spend last month?"}
+{"id":"R2-en-027","lang":"en","libro":"T6","clase":"trampa","q":"how much did I spend in September?"}
+{"id":"R2-en-028","lang":"en","libro":"T4","clase":"trampa","q":"am I making the usual?"}
+{"id":"R2-en-029","lang":"en","libro":"T5","clase":"trampa","q":"if I keep this up, how do I close?"}
+{"id":"R2-en-030","lang":"en","libro":"T6","clase":"trampa","q":"will I make it to the end of the month?"}
+{"id":"R2-en-031","lang":"en","libro":"T4","clase":"trampa","q":"can I spend 90?"}
+{"id":"R2-en-032","lang":"en","libro":"T5","clase":"trampa","q":"if I don't spend on beer, how much do I save?"}
+{"id":"R2-en-033","lang":"en","libro":"T6","clase":"trampa","q":"how much have I spent?"}
+{"id":"R2-en-034","lang":"en","libro":"T4","clase":"trampa","q":"how much do I have left?"}
+{"id":"R2-en-035","lang":"en","libro":"T5","clase":"trampa","q":"if I spend 200 more, where am I?"}
+{"id":"R2-en-036","lang":"en","libro":"T6","clase":"trampa","q":"does my mom spend like always?"}
+{"id":"R2-en-037","lang":"en","libro":"T4","clase":"trampa","q":"how much had I saved last month?"}
+{"id":"R2-en-038","lang":"en","libro":"T5","clase":"trampa","q":"how much did I owe by this point last month?"}
+{"id":"R2-en-039","lang":"en","libro":"T6","clase":"trampa","q":"is it normal to spend 300 on electricity?"}
+{"id":"R2-en-040","lang":"en","libro":"T4","clase":"trampa","q":"will I have enough for the rent?"}
+{"id":"R2-en-041","lang":"en","libro":"T5","clase":"trampa","q":"what day does December start?"}
+{"id":"R2-en-042","lang":"en","libro":"T6","clase":"trampa","q":"how much did I spend on the last day of October?"}
+{"id":"R2-en-043","lang":"en","libro":"T4","clase":"trampa","q":"how much did I spend on October 19?"}
+{"id":"R2-en-044","lang":"en","libro":"T5","clase":"trampa","q":"how much had come in by this date in October?"}
+{"id":"R2-en-045","lang":"en","libro":"T6","clase":"trampa","q":"how did I close October?"}
+{"id":"R2-en-046","lang":"en","libro":"T4","clase":"trampa","q":"why do I spend more than in other months?"}
