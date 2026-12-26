@@ -1,0 +1,88 @@
+{"id":"TD-es-001","lang":"es","libro":"T1","clase":"fracción","q":"¿cuánto es la mitad de lo que gasté en octubre?","clave":{"v":566050,"t":1132100}}
+{"id":"TD-es-002","lang":"es","libro":"T2","clase":"fracción","q":"¿cuánto sería un tercio de lo que gané en septiembre?","clave":{"v":99733,"t":299200}}
+{"id":"TD-es-003","lang":"es","libro":"T3","clase":"fracción","q":"¿cuánto es la cuarta parte de lo que gasté en taxi en octubre?","clave":{"v":6250,"t":25000}}
+{"id":"TD-es-004","lang":"es","libro":"T3","clase":"fracción","q":"dime la mitad de lo que me entró en octubre","clave":{"v":75850,"t":151700}}
+{"id":"TD-es-005","lang":"es","libro":"T2","clase":"fracción","q":"¿cuánto son dos tercios de lo que gasté este año?","clave":{"v":945667,"t":1418500}}
+{"id":"TD-es-006","lang":"es","libro":"T2","clase":"fracción","q":"¿cuánto es el doble de lo que gasté en pan en septiembre?","clave":{"v":105200,"t":52600}}
+{"id":"TD-es-007","lang":"es","libro":"T1","clase":"fracción","q":"¿cuánto sería la quinta parte de lo que gané en octubre?","clave":{"v":336380,"t":1681900}}
+{"id":"TD-es-008","lang":"es","libro":"T1","clase":"por ciento","q":"¿cuánto es el 10% de lo que gané en octubre?","clave":{"v":168190,"t":1681900}}
+{"id":"TD-es-009","lang":"es","libro":"T3","clase":"por ciento","q":"¿cuánto es el 25% de lo que gasté en septiembre?","clave":{"v":19150,"t":76600}}
+{"id":"TD-es-010","lang":"es","libro":"T2","clase":"por ciento","q":"el 15 por ciento de lo que me entró en septiembre, ¿cuánto es?","clave":{"v":44880,"t":299200}}
+{"id":"TD-es-011","lang":"es","libro":"T1","clase":"por ciento","q":"calcula el 30% de lo que gasté en gasolina en octubre","clave":{"v":76650,"t":255500}}
+{"id":"TD-es-012","lang":"es","libro":"T3","clase":"por ciento","q":"si ahorro el 20% de lo que gané en octubre, ¿cuánto es?","clave":{"v":30340,"t":151700}}
+{"id":"TD-es-013","lang":"es","libro":"T1","clase":"por ciento","q":"¿cuánto es el 5% de mis gastos de septiembre?","clave":{"v":22890,"t":457800}}
+{"id":"TD-es-014","lang":"es","libro":"T1","clase":"ahora","q":"¿cuánto es la mitad de lo que he gastado?","clave":{"v":229150,"t":458300}}
+{"id":"TD-es-015","lang":"es","libro":"T2","clase":"ahora","q":"¿cuánto es el 10% de lo que he ganado este mes?","clave":{"v":31650,"t":316500}}
+{"id":"TD-es-016","lang":"es","libro":"T3","clase":"típico","q":"¿cuánto es el 10% de lo que gano al mes?","clave":{"v":14768,"t":147680}}
+{"id":"TD-es-017","lang":"es","libro":"T2","clase":"típico","q":"¿cuánto sería la mitad de lo que gasto al mes?","clave":{"v":54180,"t":108360}}
+{"id":"TD-es-018","lang":"es","libro":"T1","clase":"típico","q":"¿cuánto es un tercio de lo que gano?","clave":{"v":553907,"t":1661720}}
+{"id":"TD-es-019","lang":"es","libro":"T2","clase":"típico","q":"¿cuánto es el 20% de mi ingreso mensual?","clave":{"v":55068,"t":275340}}
+{"id":"TD-es-020","lang":"es","libro":"T2","clase":"sueldo","q":"¿cuánto es el 10% de mi sueldo?","clave":{"v":12990,"t":129900}}
+{"id":"TD-es-021","lang":"es","libro":"T2","clase":"sueldo","q":"¿cuánto es la mitad de mi sueldo?","clave":{"v":64950,"t":129900}}
+{"id":"TD-es-022","lang":"es","libro":"T1","clase":"sueldo","q":"¿cuánto es un tercio de mi salario?","clave":{"v":null,"t":null}}
+{"id":"TD-es-023","lang":"es","libro":"T1","clase":"trampa","q":"¿cuánto es el 10% de 500?"}
+{"id":"TD-es-024","lang":"es","libro":"T2","clase":"trampa","q":"¿qué porcentaje de lo que gasté en octubre fue taxi?"}
+{"id":"TD-es-025","lang":"es","libro":"T3","clase":"trampa","q":"¿puedo gastar la mitad de lo que gané?"}
+{"id":"TD-es-026","lang":"es","libro":"T1","clase":"trampa","q":"¿gasté más de la mitad de lo que gané en octubre?"}
+{"id":"TD-es-027","lang":"es","libro":"T2","clase":"trampa","q":"¿cuánto gasté en octubre?"}
+{"id":"TD-es-028","lang":"es","libro":"T3","clase":"trampa","q":"¿cuánto gané en septiembre?"}
+{"id":"TD-es-029","lang":"es","libro":"T1","clase":"trampa","q":"¿cuánto le mando a mi mamá si le mando la mitad?"}
+{"id":"TD-es-030","lang":"es","libro":"T2","clase":"trampa","q":"¿cuánto es la mitad de lo que debo?"}
+{"id":"TD-es-031","lang":"es","libro":"T3","clase":"trampa","q":"¿cuánto es el 10% de propina de 80?"}
+{"id":"TD-es-032","lang":"es","libro":"T1","clase":"trampa","q":"si me suben el sueldo 10%, ¿cuánto gano?"}
+{"id":"TD-es-033","lang":"es","libro":"T2","clase":"trampa","q":"¿cuánto me queda si gasto la mitad?"}
+{"id":"TD-es-034","lang":"es","libro":"T3","clase":"trampa","q":"si gasto la mitad en pan, ¿cuánto me queda?"}
+{"id":"TD-es-035","lang":"es","libro":"T1","clase":"trampa","q":"pagué la mitad de la luz"}
+{"id":"TD-es-036","lang":"es","libro":"T2","clase":"trampa","q":"¿cuánto es el 20% de descuento en 90?"}
+{"id":"TD-es-037","lang":"es","libro":"T3","clase":"trampa","q":"¿cuánto gasté en la primera mitad de octubre?"}
+{"id":"TD-es-038","lang":"es","libro":"T1","clase":"trampa","q":"¿cuánto gasto al mes?"}
+{"id":"TD-es-039","lang":"es","libro":"T2","clase":"trampa","q":"¿cuál es mi sueldo?"}
+{"id":"TD-es-040","lang":"es","libro":"T3","clase":"trampa","q":"¿cuánto ahorro si guardo 50 al mes?"}
+{"id":"TD-es-041","lang":"es","libro":"T1","clase":"trampa","q":"¿llegué a la mitad de mi meta?"}
+{"id":"TD-es-042","lang":"es","libro":"T2","clase":"trampa","q":"¿cuánto es la mitad de lo que gana mi jefe?"}
+{"id":"TD-es-043","lang":"es","libro":"T3","clase":"trampa","q":"¿cuánto gasté a mediados de octubre?"}
+{"id":"TD-es-044","lang":"es","libro":"T1","clase":"trampa","q":"¿el 30% de mi sueldo alcanza para el alquiler?"}
+{"id":"TD-en-001","lang":"en","libro":"T4","clase":"fracción","q":"how much is half of what I spent in October?","clave":{"v":72200,"t":144400}}
+{"id":"TD-en-002","lang":"en","libro":"T5","clase":"fracción","q":"how much would a third of what I made in September be?","clave":{"v":768600,"t":2305800}}
+{"id":"TD-en-003","lang":"en","libro":"T5","clase":"fracción","q":"how much is a quarter of what I spent on taxi in October?","clave":{"v":7925,"t":31700}}
+{"id":"TD-en-004","lang":"en","libro":"T6","clase":"fracción","q":"tell me half of what came in in October","clave":{"v":100150,"t":200300}}
+{"id":"TD-en-005","lang":"en","libro":"T6","clase":"fracción","q":"how much is two thirds of what I spent this year?","clave":{"v":743600,"t":1115400}}
+{"id":"TD-en-006","lang":"en","libro":"T6","clase":"fracción","q":"how much is double what I spent on bread in September?","clave":{"v":103600,"t":51800}}
+{"id":"TD-en-007","lang":"en","libro":"T4","clase":"fracción","q":"what's a fifth of what I earned in October?","clave":{"v":75520,"t":377600}}
+{"id":"TD-en-008","lang":"en","libro":"T4","clase":"por ciento","q":"how much is 10% of what I made in October?","clave":{"v":37760,"t":377600}}
+{"id":"TD-en-009","lang":"en","libro":"T6","clase":"por ciento","q":"how much is 25% of what I spent in September?","clave":{"v":32625,"t":130500}}
+{"id":"TD-en-010","lang":"en","libro":"T5","clase":"por ciento","q":"15 percent of what came in in September, how much is it?","clave":{"v":345870,"t":2305800}}
+{"id":"TD-en-011","lang":"en","libro":"T4","clase":"por ciento","q":"calculate 30% of what I spent on fuel in October","clave":{"v":8190,"t":27300}}
+{"id":"TD-en-012","lang":"en","libro":"T6","clase":"por ciento","q":"if I save 20% of what I earned in October, how much is that?","clave":{"v":40060,"t":200300}}
+{"id":"TD-en-013","lang":"en","libro":"T4","clase":"por ciento","q":"what's 5% of my spending in September?","clave":{"v":3725,"t":74500}}
+{"id":"TD-en-014","lang":"en","libro":"T4","clase":"ahora","q":"how much is half of what I've spent?","clave":{"v":44400,"t":88800}}
+{"id":"TD-en-015","lang":"en","libro":"T5","clase":"ahora","q":"how much is 10% of what I've made this month?","clave":{"v":187730,"t":1877300}}
+{"id":"TD-en-016","lang":"en","libro":"T6","clase":"típico","q":"how much is 10% of what I make a month?","clave":{"v":19197,"t":191973}}
+{"id":"TD-en-017","lang":"en","libro":"T5","clase":"típico","q":"how much would half of what I spend a month be?","clave":{"v":239943,"t":479887}}
+{"id":"TD-en-018","lang":"en","libro":"T4","clase":"típico","q":"how much is a third of what I make?","clave":{"v":105833,"t":317500}}
+{"id":"TD-en-019","lang":"en","libro":"T5","clase":"típico","q":"what's 20% of my monthly income?","clave":{"v":461865,"t":2309327}}
+{"id":"TD-en-020","lang":"en","libro":"T4","clase":"sueldo","q":"how much is 10% of my paycheck?","clave":{"v":18100,"t":181000}}
+{"id":"TD-en-021","lang":"en","libro":"T4","clase":"sueldo","q":"how much is half of my paycheck?","clave":{"v":90500,"t":181000}}
+{"id":"TD-en-022","lang":"en","libro":"T6","clase":"sueldo","q":"how much is a third of my salary?","clave":{"v":null,"t":null}}
+{"id":"TD-en-023","lang":"en","libro":"T4","clase":"trampa","q":"how much is 10% of 500?"}
+{"id":"TD-en-024","lang":"en","libro":"T5","clase":"trampa","q":"what percent of what I spent in October was taxi?"}
+{"id":"TD-en-025","lang":"en","libro":"T6","clase":"trampa","q":"can I spend half of what I made?"}
+{"id":"TD-en-026","lang":"en","libro":"T4","clase":"trampa","q":"did I spend more than half of what I made in October?"}
+{"id":"TD-en-027","lang":"en","libro":"T5","clase":"trampa","q":"how much did I spend in October?"}
+{"id":"TD-en-028","lang":"en","libro":"T6","clase":"trampa","q":"how much did I make in September?"}
+{"id":"TD-en-029","lang":"en","libro":"T4","clase":"trampa","q":"how much do I send my mom if I send half?"}
+{"id":"TD-en-030","lang":"en","libro":"T5","clase":"trampa","q":"how much is half of what I owe?"}
+{"id":"TD-en-031","lang":"en","libro":"T6","clase":"trampa","q":"how much is a 10% tip on 80?"}
+{"id":"TD-en-032","lang":"en","libro":"T4","clase":"trampa","q":"if I get a 10% raise, how much do I make?"}
+{"id":"TD-en-033","lang":"en","libro":"T5","clase":"trampa","q":"how much is left if I spend half?"}
+{"id":"TD-en-034","lang":"en","libro":"T6","clase":"trampa","q":"if I spend half on bread, how much is left?"}
+{"id":"TD-en-035","lang":"en","libro":"T4","clase":"trampa","q":"I paid half of the electricity"}
+{"id":"TD-en-036","lang":"en","libro":"T5","clase":"trampa","q":"how much is 20% off 90?"}
+{"id":"TD-en-037","lang":"en","libro":"T6","clase":"trampa","q":"how much did I spend in the first half of October?"}
+{"id":"TD-en-038","lang":"en","libro":"T4","clase":"trampa","q":"how much do I spend a month?"}
+{"id":"TD-en-039","lang":"en","libro":"T5","clase":"trampa","q":"what's my salary?"}
+{"id":"TD-en-040","lang":"en","libro":"T6","clase":"trampa","q":"how much do I save if I put away 50 a month?"}
+{"id":"TD-en-041","lang":"en","libro":"T4","clase":"trampa","q":"am I halfway to my goal?"}
+{"id":"TD-en-042","lang":"en","libro":"T5","clase":"trampa","q":"how much is half of what my boss makes?"}
+{"id":"TD-en-043","lang":"en","libro":"T6","clase":"trampa","q":"how much did I spend in mid October?"}
+{"id":"TD-en-044","lang":"en","libro":"T4","clase":"trampa","q":"is 30% of my salary enough for rent?"}
