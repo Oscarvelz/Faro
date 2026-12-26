@@ -1,0 +1,6 @@
+# Sello A · 2026-12-26T22:22:25Z · reglas y examen de la ronda ciega, antes de correr
+074de4a27478021b1bf02d7fea42f39966fa1610bb6f5ea2dcfac1911b322534  REGLAS.md
+d37fc8ca0b33619b21d2ea0937747c5644b3a0b1497bd0328fbc2886a6d4bff9  examen/armar.ts
+854f0944e0f4193f4bc8c7d3a1f39a4ca3dbaa74794b4cfea59824827cb60bd9  examen/examen.jsonl
+b9d2a8ea3afd93f40ac359f004a7363cff335b965010642bcfc0e213f9b00822  veta.json
+0a68f6251a23c937df58e66a9093feef54c63f5ebfdb3b68c9c246f2ed32f86f  corre.ts

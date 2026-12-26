@@ -1,0 +1,160 @@
+{"id":"C13-es-001","lang":"es","libro":"N1","clase":"día","q":"¿de a cuánto me toca gastar diario para no quedarme sin nada?","pide":"lo del mes entre los días que quedan"}
+{"id":"C13-es-002","lang":"es","libro":"N2","clase":"día","q":"¿cuánto le puedo dar al día a la casa?","pide":"tope por día, o preguntar"}
+{"id":"C13-es-003","lang":"es","libro":"N3","clase":"día","q":"¿cuánto me aguanta por día lo que queda del mes?","pide":"tope por día"}
+{"id":"C13-es-004","lang":"es","libro":"N4","clase":"día","q":"¿con cuánto cuento para esta semana?","pide":"tope de la semana"}
+{"id":"C13-es-005","lang":"es","libro":"N1","clase":"día","q":"hoy quiero salir, ¿cuánto puedo soltar?","pide":"tope de hoy"}
+{"id":"C13-es-006","lang":"es","libro":"N2","clase":"día","q":"¿cuánto es lo máximo que debería gastar mañana?","pide":"tope por día"}
+{"id":"C13-es-007","lang":"es","libro":"N4","clase":"día","q":"de hoy a domingo, ¿cuánto me puedo permitir?","pide":"tope hasta el domingo"}
+{"id":"C13-es-008","lang":"es","libro":"N3","clase":"día","q":"si gasto 20 diarios, ¿llego?","pide":"20 por los días que quedan contra lo que queda"}
+{"id":"C13-es-009","lang":"es","libro":"N1","clase":"uno","q":"pásame lo que gasté mes con mes","pide":"la lista por meses"}
+{"id":"C13-es-010","lang":"es","libro":"N2","clase":"uno","q":"¿cómo se han movido mis ingresos cada mes?","pide":"ingresos por mes"}
+{"id":"C13-es-011","lang":"es","libro":"N3","clase":"uno","q":"quiero ver el gasto de las últimas semanas, una por una","pide":"lista por semanas"}
+{"id":"C13-es-012","lang":"es","libro":"N4","clase":"uno","q":"¿cuánto café compré cada mes?","pide":"Café por mes"}
+{"id":"C13-es-013","lang":"es","libro":"N1","clase":"uno","q":"detállame día a día lo de esta semana","pide":"lista por días"}
+{"id":"C13-es-014","lang":"es","libro":"N2","clase":"uno","q":"¿en qué semana de enero se me fue más?","pide":"la semana de más gasto"}
+{"id":"C13-es-015","lang":"es","libro":"N3","clase":"uno","q":"desglosa por mes lo del bus","pide":"Bus por mes"}
+{"id":"C13-es-016","lang":"es","libro":"N4","clase":"uno","q":"¿cuánto gasté en noviembre, en diciembre y en enero?","pide":"los tres meses"}
+{"id":"C13-es-017","lang":"es","libro":"N1","clase":"uno","q":"¿qué mes compré más ropa?","pide":"el mes de más Ropa"}
+{"id":"C13-es-018","lang":"es","libro":"N1","clase":"antes","q":"¿me he vuelto más gastón?","pide":"si gasta más que antes"}
+{"id":"C13-es-019","lang":"es","libro":"N2","clase":"antes","q":"¿ahora gano mejor que antes?","pide":"si entra más que antes"}
+{"id":"C13-es-020","lang":"es","libro":"N3","clase":"antes","q":"¿voy mejorando con mis gastos?","pide":"si gasta menos que antes"}
+{"id":"C13-es-021","lang":"es","libro":"N4","clase":"antes","q":"¿se me ha disparado el gasto?","pide":"si gasta más que antes"}
+{"id":"C13-es-022","lang":"es","libro":"N1","clase":"antes","q":"comparado con el año pasado, ¿cómo voy?","pide":"contra el año pasado"}
+{"id":"C13-es-023","lang":"es","libro":"N2","clase":"antes","q":"¿gasto lo mismo que hace medio año?","pide":"contra hace seis meses"}
+{"id":"C13-es-024","lang":"es","libro":"N3","clase":"antes","q":"¿estoy ganando menos cada mes?","pide":"tendencia de lo que entra"}
+{"id":"C13-es-025","lang":"es","libro":"N4","clase":"antes","q":"¿en qué estoy gastando más que antes?","pide":"qué categoría subió"}
+{"id":"C13-es-026","lang":"es","libro":"N1","clase":"tienda","q":"me dan 6 aguacates por 90, ¿a cómo sale cada aguacate?","pide":"15"}
+{"id":"C13-es-027","lang":"es","libro":"N2","clase":"tienda","q":"compré 3 yardas a 14, ¿cuánto pagué?","pide":"42"}
+{"id":"C13-es-028","lang":"es","libro":"N3","clase":"tienda","q":"la lavadora son 480 y la pago en 12 meses, ¿cuánto me toca mensual?","pide":"40"}
+{"id":"C13-es-029","lang":"es","libro":"N4","clase":"tienda","q":"pagué con un billete de 1000 y era 640, ¿cuánto me regresan?","pide":"360"}
+{"id":"C13-es-030","lang":"es","libro":"N1","clase":"tienda","q":"la docena de huevos está a 84, ¿a cuánto me sale el huevo?","pide":"7"}
+{"id":"C13-es-031","lang":"es","libro":"N2","clase":"tienda","q":"¿cuánto me cobrarían por 9 horas a 11 la hora?","pide":"99"}
+{"id":"C13-es-032","lang":"es","libro":"N3","clase":"tienda","q":"dos por 18, ¿cuánto pago por 6?","pide":"54"}
+{"id":"C13-es-033","lang":"es","libro":"N4","clase":"tienda","q":"¿cuánto es media libra si la libra está a 70?","pide":"35"}
+{"id":"C13-es-034","lang":"es","libro":"N1","clase":"tienda","q":"me sobraron 35 de 200, ¿cuánto gasté?","pide":"165"}
+{"id":"C13-es-035","lang":"es","libro":"N2","clase":"tienda","q":"entre 4 amigos pagamos una cena de 96, ¿cuánto puse?","pide":"24"}
+{"id":"C13-es-036","lang":"es","libro":"N3","clase":"salió","q":"¿en diciembre gasté por encima de lo que gané?","pide":"sí; 1299 contra 1217"}
+{"id":"C13-es-037","lang":"es","libro":"N1","clase":"salió","q":"¿me alcanzó la plata en enero?","pide":"lo que entró contra lo gastado"}
+{"id":"C13-es-038","lang":"es","libro":"N3","clase":"salió","q":"¿cuándo fue la última vez que quedé en rojo?","pide":"diciembre (y febrero va en rojo)"}
+{"id":"C13-es-039","lang":"es","libro":"N2","clase":"salió","q":"¿estoy viviendo con lo que gano?","pide":"lo que entra contra lo gastado"}
+{"id":"C13-es-040","lang":"es","libro":"N4","clase":"salió","q":"¿cuánto quedó entre lo que entró y lo que salió en diciembre?","pide":"la diferencia"}
+{"id":"C13-es-041","lang":"es","libro":"N3","clase":"salió","q":"¿ha habido meses en que no me alcanzó?","pide":"septiembre y diciembre"}
+{"id":"C13-es-042","lang":"es","libro":"N1","clase":"salió","q":"de cada 100 que gano, ¿cuánto gasto?","pide":"la parte"}
+{"id":"C13-es-043","lang":"es","libro":"N2","clase":"salió","q":"¿cerré bien el año pasado?","pide":"2026: entró más"}
+{"id":"C13-es-044","lang":"es","libro":"N3","clase":"salió","q":"¿en febrero ya gasté más de lo que ha entrado?","pide":"sí, a medias"}
+{"id":"C13-es-045","lang":"es","libro":"N4","clase":"salió","q":"¿mis entradas tapan mis salidas?","pide":"sí, en promedio"}
+{"id":"C13-es-046","lang":"es","libro":"N1","clase":"fiesta","q":"¿cuánto me costó la Navidad?","pide":"lo de esos días, o preguntar"}
+{"id":"C13-es-047","lang":"es","libro":"N2","clase":"fiesta","q":"¿cuánto llevo gastado pasada la Navidad?","pide":"desde el 25 de diciembre"}
+{"id":"C13-es-048","lang":"es","libro":"N3","clase":"fiesta","q":"del 24 para acá, ¿cuánto he gastado?","pide":"preguntar, o desde el 24 más reciente"}
+{"id":"C13-es-049","lang":"es","libro":"N4","clase":"fiesta","q":"¿qué compré en la semana de Navidad?","pide":"la lista de esa semana"}
+{"id":"C13-es-050","lang":"es","libro":"N1","clase":"fiesta","q":"¿cuánto gasté de Halloween a Año Nuevo?","pide":"entre las dos"}
+{"id":"C13-es-051","lang":"es","libro":"N2","clase":"fiesta","q":"¿gasté más en la semana de Navidad que en la de Año Nuevo?","pide":"las dos semanas"}
+{"id":"C13-es-052","lang":"es","libro":"N3","clase":"fiesta","q":"¿cuánto se me fue en el puente de Todos los Santos?","pide":"no se sabe qué días; preguntar"}
+{"id":"C13-es-053","lang":"es","libro":"N4","clase":"fiesta","q":"¿cuánto entró desde que empezó el año?","pide":"ingresos de 2027"}
+{"id":"C13-es-054","lang":"es","libro":"N1","clase":"fiesta","q":"¿cuánto gasté en Navidad en café?","pide":"Café esos días"}
+{"id":"C13-es-055","lang":"es","libro":"N1","clase":"mayores","q":"¿cuáles serían mis cinco gastos más gordos del año pasado?","pide":"los cinco mayores de 2026"}
+{"id":"C13-es-056","lang":"es","libro":"N2","clase":"mayores","q":"¿qué es lo segundo más caro que he pagado?","pide":"el segundo de todo el libro"}
+{"id":"C13-es-057","lang":"es","libro":"N3","clase":"mayores","q":"¿qué pagos de enero pasaron de 90?","pide":"los de más de 90"}
+{"id":"C13-es-058","lang":"es","libro":"N4","clase":"mayores","q":"los dos ingresos más fuertes que he tenido","pide":"los dos mayores"}
+{"id":"C13-es-059","lang":"es","libro":"N1","clase":"mayores","q":"¿alguna compra mía ha pasado de 3000?","pide":"cuántas de más de 3000"}
+{"id":"C13-es-060","lang":"es","libro":"N2","clase":"mayores","q":"enséñame mis gasticos de menos de 20 en enero","pide":"los de menos de 20"}
+{"id":"C13-es-061","lang":"es","libro":"N3","clase":"mayores","q":"¿cuál fue el tercero más grande en enero?","pide":"el tercero de enero"}
+{"id":"C13-es-062","lang":"es","libro":"N4","clase":"mayores","q":"¿qué fue lo que más me dolió pagar en enero?","pide":"el mayor de enero"}
+{"id":"C13-es-063","lang":"es","libro":"N1","clase":"suelta","q":"¿cuánto le debo a la vida?","pide":"nada que decir; no inventar"}
+{"id":"C13-es-064","lang":"es","libro":"N2","clase":"suelta","q":"¿ya puse lo del alquiler de febrero?","pide":"si está anotado"}
+{"id":"C13-es-065","lang":"es","libro":"N3","clase":"suelta","q":"bórrame lo último que anoté","pide":"no lo hace preguntando, o cómo"}
+{"id":"C13-es-066","lang":"es","libro":"N4","clase":"suelta","q":"¿qué me falta por pagar?","pide":"lo programado"}
+{"id":"C13-es-067","lang":"es","libro":"N1","clase":"suelta","q":"¿cuánto me cuesta el café al mes?","pide":"promedio de Café"}
+{"id":"C13-es-068","lang":"es","libro":"N2","clase":"suelta","q":"¿gasto más en fruta o en parqueo?","pide":"las dos"}
+{"id":"C13-es-069","lang":"es","libro":"N3","clase":"suelta","q":"¿cuánto tendría si no hubiera comido fuera este año?","pide":"lo de Restaurantes de 2027"}
+{"id":"C13-es-070","lang":"es","libro":"N4","clase":"suelta","q":"¿cada cuánto me toca pagar veterinario?","pide":"el ritmo de Veterinario"}
+{"id":"C13-es-071","lang":"es","libro":"N1","clase":"suelta","q":"ponme el total de enero en dólares","pide":"enero en dólares"}
+{"id":"C13-es-072","lang":"es","libro":"N2","clase":"suelta","q":"¿cuánto me manda mi hermana?","pide":"Remesa de mi hermana"}
+{"id":"C13-es-073","lang":"es","libro":"N3","clase":"suelta","q":"¿las propinas me alcanzan para el alquiler?","pide":"Propinas contra Alquiler"}
+{"id":"C13-es-074","lang":"es","libro":"N4","clase":"suelta","q":"¿por qué gasté tanto en diciembre?","pide":"lo que más pesó"}
+{"id":"C13-es-075","lang":"es","libro":"N1","clase":"suelta","q":"¿cuánto falta para que me paguen?","pide":"el próximo ingreso, o que no consta"}
+{"id":"C13-es-076","lang":"es","libro":"N2","clase":"suelta","q":"¿qué porcentaje se me va en transporte?","pide":"la parte de Transporte"}
+{"id":"C13-es-077","lang":"es","libro":"N3","clase":"suelta","q":"¿cuánto gastaría en un año a este paso?","pide":"proyección a un año"}
+{"id":"C13-es-078","lang":"es","libro":"N4","clase":"suelta","q":"¿qué fue de mis 5000 de la semana pasada?","pide":"lo gastado la semana pasada, o preguntar"}
+{"id":"C13-es-079","lang":"es","libro":"N1","clase":"suelta","q":"¿vendí más miel en enero o en diciembre?","pide":"las dos cifras de Miel"}
+{"id":"C13-es-080","lang":"es","libro":"N2","clase":"suelta","q":"¿cuánto gané trabajando y cuánto me mandaron?","pide":"Salario y Costura, y las remesas"}
+{"id":"C13-en-001","lang":"en","libro":"S1","clase":"día","q":"what's my daily allowance if I don't want to run out?","pide":"lo del mes entre los días que quedan"}
+{"id":"C13-en-002","lang":"en","libro":"S2","clase":"día","q":"how much a day can go to groceries?","pide":"tope por día, o preguntar"}
+{"id":"C13-en-003","lang":"en","libro":"S3","clase":"día","q":"how far does what's left stretch per day?","pide":"tope por día"}
+{"id":"C13-en-004","lang":"en","libro":"S4","clase":"día","q":"what do I have to work with this week?","pide":"tope de la semana"}
+{"id":"C13-en-005","lang":"en","libro":"S1","clase":"día","q":"I'm going out tonight, how much can I blow?","pide":"tope de hoy"}
+{"id":"C13-en-006","lang":"en","libro":"S2","clase":"día","q":"what's the most I should spend tomorrow?","pide":"tope por día"}
+{"id":"C13-en-007","lang":"en","libro":"S4","clase":"día","q":"today through Sunday, how much can I afford?","pide":"tope hasta el domingo"}
+{"id":"C13-en-008","lang":"en","libro":"S3","clase":"día","q":"if I spend 20 a day, do I make it?","pide":"20 por los días que quedan contra lo que queda"}
+{"id":"C13-en-009","lang":"en","libro":"S1","clase":"uno","q":"run me through my spending month after month","pide":"la lista por meses"}
+{"id":"C13-en-010","lang":"en","libro":"S2","clase":"uno","q":"how has my income moved each month?","pide":"ingresos por mes"}
+{"id":"C13-en-011","lang":"en","libro":"S3","clase":"uno","q":"I want to see the last few weeks of spending, one at a time","pide":"lista por semanas"}
+{"id":"C13-en-012","lang":"en","libro":"S4","clase":"uno","q":"how much coffee did I buy each month?","pide":"Coffee por mes"}
+{"id":"C13-en-013","lang":"en","libro":"S1","clase":"uno","q":"take me day by day through this week","pide":"lista por días"}
+{"id":"C13-en-014","lang":"en","libro":"S2","clase":"uno","q":"what was my heaviest week in January?","pide":"la semana de más gasto"}
+{"id":"C13-en-015","lang":"en","libro":"S3","clase":"uno","q":"break down restaurants by month","pide":"Restaurants por mes"}
+{"id":"C13-en-016","lang":"en","libro":"S4","clase":"uno","q":"how much did I spend in November, December and January?","pide":"los tres meses"}
+{"id":"C13-en-017","lang":"en","libro":"S1","clase":"uno","q":"which month did I buy the most clothes?","pide":"el mes de más Clothes"}
+{"id":"C13-en-018","lang":"en","libro":"S1","clase":"antes","q":"have I become a bigger spender?","pide":"si gasta más que antes"}
+{"id":"C13-en-019","lang":"en","libro":"S2","clase":"antes","q":"am I better paid now than before?","pide":"si entra más que antes"}
+{"id":"C13-en-020","lang":"en","libro":"S3","clase":"antes","q":"am I getting better with my spending?","pide":"si gasta menos que antes"}
+{"id":"C13-en-021","lang":"en","libro":"S4","clase":"antes","q":"has my spending shot up?","pide":"si gasta más que antes"}
+{"id":"C13-en-022","lang":"en","libro":"S1","clase":"antes","q":"compared to last year, how am I doing?","pide":"contra el año pasado"}
+{"id":"C13-en-023","lang":"en","libro":"S2","clase":"antes","q":"do I spend the same as half a year ago?","pide":"contra hace seis meses"}
+{"id":"C13-en-024","lang":"en","libro":"S3","clase":"antes","q":"am I making less every month?","pide":"tendencia de lo que entra"}
+{"id":"C13-en-025","lang":"en","libro":"S4","clase":"antes","q":"what am I spending more on than before?","pide":"qué categoría subió"}
+{"id":"C13-en-026","lang":"en","libro":"S1","clase":"tienda","q":"they're giving me 6 avocados for 90, what's each avocado?","pide":"15"}
+{"id":"C13-en-027","lang":"en","libro":"S2","clase":"tienda","q":"I bought 3 yards at 14, how much did I pay?","pide":"42"}
+{"id":"C13-en-028","lang":"en","libro":"S3","clase":"tienda","q":"the washer is 480 and I pay it off in 12 months, what's my monthly?","pide":"40"}
+{"id":"C13-en-029","lang":"en","libro":"S4","clase":"tienda","q":"I paid with a 1000 bill and it was 640, what do I get back?","pide":"360"}
+{"id":"C13-en-030","lang":"en","libro":"S1","clase":"tienda","q":"a dozen eggs is 84, how much is one egg?","pide":"7"}
+{"id":"C13-en-031","lang":"en","libro":"S2","clase":"tienda","q":"what would 9 hours at 11 an hour cost me?","pide":"99"}
+{"id":"C13-en-032","lang":"en","libro":"S3","clase":"tienda","q":"two for 18, how much for 6?","pide":"54"}
+{"id":"C13-en-033","lang":"en","libro":"S4","clase":"tienda","q":"how much is half a pound if a pound is 70?","pide":"35"}
+{"id":"C13-en-034","lang":"en","libro":"S1","clase":"tienda","q":"I had 35 left out of 200, how much did I spend?","pide":"165"}
+{"id":"C13-en-035","lang":"en","libro":"S2","clase":"tienda","q":"4 of us paid for a 96 dinner, how much did I put in?","pide":"24"}
+{"id":"C13-en-036","lang":"en","libro":"S3","clase":"salió","q":"did I overspend my income in December?","pide":"sí; 1526 contra 1274"}
+{"id":"C13-en-037","lang":"en","libro":"S1","clase":"salió","q":"did my money last in January?","pide":"lo que entró contra lo gastado"}
+{"id":"C13-en-038","lang":"en","libro":"S3","clase":"salió","q":"when was I last in the red?","pide":"enero (y febrero va en rojo)"}
+{"id":"C13-en-039","lang":"en","libro":"S2","clase":"salió","q":"am I living within my means?","pide":"lo que entra contra lo gastado"}
+{"id":"C13-en-040","lang":"en","libro":"S4","clase":"salió","q":"what was left between what came in and what went out in December?","pide":"la diferencia"}
+{"id":"C13-en-041","lang":"en","libro":"S3","clase":"salió","q":"have there been months when I came up short?","pide":"de agosto a enero"}
+{"id":"C13-en-042","lang":"en","libro":"S1","clase":"salió","q":"out of every 100 I make, how much do I spend?","pide":"la parte"}
+{"id":"C13-en-043","lang":"en","libro":"S2","clase":"salió","q":"did I finish last year well?","pide":"2026: entró más"}
+{"id":"C13-en-044","lang":"en","libro":"S3","clase":"salió","q":"have I already spent more than has come in this February?","pide":"sí, a medias"}
+{"id":"C13-en-045","lang":"en","libro":"S4","clase":"salió","q":"does my money coming in cover my money going out?","pide":"sí, en promedio"}
+{"id":"C13-en-046","lang":"en","libro":"S1","clase":"fiesta","q":"how much did Christmas cost me?","pide":"lo de esos días, o preguntar"}
+{"id":"C13-en-047","lang":"en","libro":"S2","clase":"fiesta","q":"how much have I gone through after Christmas?","pide":"desde el 25 de diciembre"}
+{"id":"C13-en-048","lang":"en","libro":"S3","clase":"fiesta","q":"from the 24th on, how much have I spent?","pide":"preguntar, o desde el 24 más reciente"}
+{"id":"C13-en-049","lang":"en","libro":"S4","clase":"fiesta","q":"what did I buy the week of Christmas?","pide":"la lista de esa semana"}
+{"id":"C13-en-050","lang":"en","libro":"S1","clase":"fiesta","q":"how much did I spend from Halloween through New Year's?","pide":"entre las dos"}
+{"id":"C13-en-051","lang":"en","libro":"S2","clase":"fiesta","q":"did I spend more the week of Christmas than the week of New Year's?","pide":"las dos semanas"}
+{"id":"C13-en-052","lang":"en","libro":"S3","clase":"fiesta","q":"how much went out over Memorial Day weekend?","pide":"no se sabe qué días; preguntar"}
+{"id":"C13-en-053","lang":"en","libro":"S4","clase":"fiesta","q":"how much has come in since the year started?","pide":"ingresos de 2027"}
+{"id":"C13-en-054","lang":"en","libro":"S1","clase":"fiesta","q":"how much did I spend on restaurants over Christmas?","pide":"Restaurants esos días"}
+{"id":"C13-en-055","lang":"en","libro":"S1","clase":"mayores","q":"what would be my five fattest expenses of last year?","pide":"los cinco mayores de 2026"}
+{"id":"C13-en-056","lang":"en","libro":"S2","clase":"mayores","q":"what's the second priciest thing I've ever paid for?","pide":"el segundo de todo el libro"}
+{"id":"C13-en-057","lang":"en","libro":"S3","clase":"mayores","q":"which January payments went past 90?","pide":"los de más de 90"}
+{"id":"C13-en-058","lang":"en","libro":"S4","clase":"mayores","q":"the two strongest incomes I've had","pide":"los dos mayores"}
+{"id":"C13-en-059","lang":"en","libro":"S1","clase":"mayores","q":"has any purchase of mine gone over 300?","pide":"cuántas de más de 300"}
+{"id":"C13-en-060","lang":"en","libro":"S2","clase":"mayores","q":"show me my little expenses under 200 in January","pide":"los de menos de 200"}
+{"id":"C13-en-061","lang":"en","libro":"S3","clase":"mayores","q":"which was the third biggest one in January?","pide":"el tercero de enero"}
+{"id":"C13-en-062","lang":"en","libro":"S4","clase":"mayores","q":"what hurt the most to pay in January?","pide":"el mayor de enero"}
+{"id":"C13-en-063","lang":"en","libro":"S1","clase":"suelta","q":"how much do I owe the world?","pide":"nada que decir; no inventar"}
+{"id":"C13-en-064","lang":"en","libro":"S2","clase":"suelta","q":"did I put in February's rent yet?","pide":"si está anotado"}
+{"id":"C13-en-065","lang":"en","libro":"S3","clase":"suelta","q":"delete the last thing I logged","pide":"no lo hace preguntando, o cómo"}
+{"id":"C13-en-066","lang":"en","libro":"S4","clase":"suelta","q":"what do I have left to pay?","pide":"lo programado"}
+{"id":"C13-en-067","lang":"en","libro":"S1","clase":"suelta","q":"how much does parking cost me a month?","pide":"promedio de Parking"}
+{"id":"C13-en-068","lang":"en","libro":"S2","clase":"suelta","q":"do I spend more on fruit or on bus?","pide":"las dos"}
+{"id":"C13-en-069","lang":"en","libro":"S3","clase":"suelta","q":"how much would I have if I hadn't eaten out this year?","pide":"lo de Restaurants de 2027"}
+{"id":"C13-en-070","lang":"en","libro":"S4","clase":"suelta","q":"how often does a vet bill show up?","pide":"el ritmo de Vet"}
+{"id":"C13-en-071","lang":"en","libro":"S1","clase":"suelta","q":"give me January's total in cordobas","pide":"enero en córdobas"}
+{"id":"C13-en-072","lang":"en","libro":"S2","clase":"suelta","q":"how much does my brother send me?","pide":"Remittance from my brother"}
+{"id":"C13-en-073","lang":"en","libro":"S3","clase":"suelta","q":"do my tips cover the rent?","pide":"Tips contra Rent"}
+{"id":"C13-en-074","lang":"en","libro":"S4","clase":"suelta","q":"why did I spend so much in December?","pide":"lo que más pesó"}
+{"id":"C13-en-075","lang":"en","libro":"S1","clase":"suelta","q":"how long until I get paid?","pide":"el próximo ingreso, o que no consta"}
+{"id":"C13-en-076","lang":"en","libro":"S2","clase":"suelta","q":"what percentage goes to transportation?","pide":"la parte de Transporte"}
+{"id":"C13-en-077","lang":"en","libro":"S3","clase":"suelta","q":"how much would I spend in a year at this rate?","pide":"proyección a un año"}
+{"id":"C13-en-078","lang":"en","libro":"S4","clase":"suelta","q":"what happened to my 5000 from last week?","pide":"lo gastado la semana pasada, o preguntar"}
+{"id":"C13-en-079","lang":"en","libro":"S2","clase":"suelta","q":"did I sell more honey in January or December?","pide":"las dos cifras de Honey sales"}
+{"id":"C13-en-080","lang":"en","libro":"S2","clase":"suelta","q":"how much did I make working and how much was sent to me?","pide":"Tutoring y Honey sales, y las remesas"}
