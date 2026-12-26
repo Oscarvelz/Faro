@@ -1,0 +1,4 @@
+/* TODO LO PROPUESTO, JUNTO, con `cada-semana` por fuera de ../kilos-5/junto.ts. Hace falta ../lineas-2/hook.mjs. */
+import type { Toma } from "../segundos/fila.ts"; import { trozos } from "../dobles-2/pieza.ts"; import { Charla53, junto53 } from "../kilos-5/junto.ts"; import { cadaSemana } from "./pieza.ts"; type A = "es" | "en"; type Z = { r: any; de: string; entera?: string };
+export function junto54(q: string, a: A, h: string, l: any, dice: (q: string) => any): Toma { return (trozos(q, a) ? null : cadaSemana(q, a, h, l)) ?? junto53(q, a, h, l, dice); }
+export class Charla54 extends Charla53 { turno(q: string): Z { const s = this as any, k = s.modo === "todo" && !trozos(q, s.a) ? (cadaSemana(q, s.a, s.h, s.l) as any) : null; if (!k) return super.turno(q); s.ult = null; s.compra = null; s.duda = null; s.espera = false; const r = { via: "pieza", kind: "answer", v: k.respuesta }; s.hilo.anota(q, r); return { r, de: k.de }; } }
