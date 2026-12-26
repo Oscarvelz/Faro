@@ -1,0 +1,104 @@
+{"id":"CO-es-001","lang":"es","libro":"T1","clase":"varias","q":"quiero llevar 2 camisas a 18 y 3 pantalones a 25, ¿puedo?","clave":{"t":11100,"m":"gasto"}}
+{"id":"CO-es-002","lang":"es","libro":"T2","clase":"varias","q":"¿me alcanza para tres sillas de 22 y una mesa de 70?","clave":{"t":13600,"m":"gasto"}}
+{"id":"CO-es-003","lang":"es","libro":"T3","clase":"varias","q":"voy a comprar 4 libras de carne a 6 la libra y 2 de queso a 5 la libra, ¿cómo quedo?","clave":{"t":3400,"m":"gasto"}}
+{"id":"CO-es-004","lang":"es","libro":"T1","clase":"varias","q":"¿puedo comprar 5 cuadernos a 3 cada uno, 2 lápices a 1 cada uno y una mochila de 30?","clave":{"t":4700,"m":"gasto"}}
+{"id":"CO-es-005","lang":"es","libro":"T2","clase":"varias","q":"necesito 6 bloques a 2 y 3 bolsas de cemento a 11, ¿aguanto?","clave":{"t":4500,"m":"gasto"}}
+{"id":"CO-es-006","lang":"es","libro":"T3","clase":"varias","q":"pienso llevar dos blusas de 14 y un vestido de 40, ¿me alcanza?","clave":{"t":6800,"m":"gasto"}}
+{"id":"CO-es-007","lang":"es","libro":"T1","clase":"lote","q":"¿puedo con 3 docenas de rosas a 2 la rosa?","clave":{"t":7200,"m":"gasto"}}
+{"id":"CO-es-008","lang":"es","libro":"T2","clase":"lote","q":"¿me alcanza para 2 docenas de huevos a 4 la docena?","clave":{"t":800,"m":"gasto"}}
+{"id":"CO-es-009","lang":"es","libro":"T3","clase":"lote","q":"quiero 3 pares de medias a 5 el par, ¿puedo?","clave":{"t":1500,"m":"gasto"}}
+{"id":"CO-es-010","lang":"es","libro":"T1","clase":"lote","q":"¿puedo comprar media docena de vasos a 7 cada uno?","clave":{"t":4200,"m":"gasto"}}
+{"id":"CO-es-011","lang":"es","libro":"T2","clase":"aparte","q":"¿puedo con 4 ventanas de 55 y la instalación de 60?","clave":{"t":28000,"m":"gasto"}}
+{"id":"CO-es-012","lang":"es","libro":"T3","clase":"aparte","q":"necesito 8 láminas a 12 cada una y 15 más del flete, ¿me alcanza?","clave":{"t":11100,"m":"gasto"}}
+{"id":"CO-es-013","lang":"es","libro":"T1","clase":"aparte","q":"quiero 5 metros de tela a 9 el metro y 20 de costura, ¿puedo?","clave":{"t":6500,"m":"gasto"}}
+{"id":"CO-es-014","lang":"es","libro":"T2","clase":"aparte","q":"¿aguanto dos puertas a 80 y 35 de mano de obra?","clave":{"t":19500,"m":"gasto"}}
+{"id":"CO-es-015","lang":"es","libro":"T3","clase":"todas","q":"me dan 12 platos en 50 todos, ¿puedo?","clave":{"t":5000,"m":"gasto"}}
+{"id":"CO-es-016","lang":"es","libro":"T1","clase":"todas","q":"¿puedo llevar 4 almohadas por 36 las 4?","clave":{"t":3600,"m":"gasto"}}
+{"id":"CO-es-017","lang":"es","libro":"T2","clase":"todas","q":"quiero 10 macetas en 45 en total, ¿me alcanza?","clave":{"t":4500,"m":"gasto"}}
+{"id":"CO-es-018","lang":"es","libro":"T3","clase":"costo","q":"a 7 la libra, ¿cuánto me salen 9 libras de camarón?","clave":{"t":6300,"m":"cuenta"}}
+{"id":"CO-es-019","lang":"es","libro":"T1","clase":"costo","q":"¿cuánto son 6 galones de pintura a 21 el galón?","clave":{"t":12600,"m":"cuenta"}}
+{"id":"CO-es-020","lang":"es","libro":"T2","clase":"costo","q":"¿cuánto me cuestan 3 cajas de clavos a 4 cada caja y 2 martillos a 13?","clave":{"t":3800,"m":"cuenta"}}
+{"id":"CO-es-021","lang":"es","libro":"T3","clase":"costo","q":"¿en cuánto me salen 15 tejas a 3 y 40 de transporte?","clave":{"t":8500,"m":"cuenta"}}
+{"id":"CO-es-022","lang":"es","libro":"T1","clase":"cuantos","q":"el saco vale 34, ¿para cuántos me da con 200?","clave":{"n":5,"r":3000}}
+{"id":"CO-es-023","lang":"es","libro":"T2","clase":"cuantos","q":"con 100, ¿cuántas camisetas de 12 puedo comprar?","clave":{"n":8,"r":400}}
+{"id":"CO-es-024","lang":"es","libro":"T3","clase":"cuantos","q":"tengo 90 y cada boleto cuesta 17, ¿cuántos compro?","clave":{"n":5,"r":500}}
+{"id":"CO-es-025","lang":"es","libro":"T1","clase":"mejor","q":"¿qué conviene más, el litro a 2 o el galón a 6?","clave":{"u":[[200,757],[159,600]],"g":1}}
+{"id":"CO-es-026","lang":"es","libro":"T2","clase":"mejor","q":"¿cuál sale más barato, la libra a 5 o el kilo a 12?","clave":{"u":[[500,1102],[544,1200]],"g":0}}
+{"id":"CO-es-027","lang":"es","libro":"T3","clase":"mejor","q":"¿qué es mejor, 3 libras por 10 o 5 libras por 15?","clave":{"u":[[333,333],[300,300]],"g":1}}
+{"id":"CO-es-028","lang":"es","libro":"T1","clase":"mejor","q":"¿qué sale mejor, 6 cervezas en 9 o 12 en 16?","clave":{"u":[[150,150],[133,133]],"g":1}}
+{"id":"CO-es-029","lang":"es","libro":"T2","clase":"trampa","q":"¿puedo gastar 60 en pan y 40 en leche?"}
+{"id":"CO-es-030","lang":"es","libro":"T3","clase":"trampa","q":"¿puedo comprar una bici de 80?"}
+{"id":"CO-es-031","lang":"es","libro":"T1","clase":"trampa","q":"¿puedo comprar 2 camisas a 18?"}
+{"id":"CO-es-032","lang":"es","libro":"T2","clase":"trampa","q":"gasté 20 en 4 libras de arroz"}
+{"id":"CO-es-033","lang":"es","libro":"T3","clase":"trampa","q":"vendí 5 gallinas a 12 cada una"}
+{"id":"CO-es-034","lang":"es","libro":"T1","clase":"trampa","q":"¿puedo pagar 50 en 3 cuotas?"}
+{"id":"CO-es-035","lang":"es","libro":"T2","clase":"trampa","q":"¿puedo comprar 3 kilos de carne?"}
+{"id":"CO-es-036","lang":"es","libro":"T3","clase":"trampa","q":"¿me alcanza para 4 entradas y 2 refrescos?"}
+{"id":"CO-es-037","lang":"es","libro":"T1","clase":"trampa","q":"¿cuánto gasté en 2 semanas?"}
+{"id":"CO-es-038","lang":"es","libro":"T2","clase":"trampa","q":"si ahorro 20 al mes por 6 meses, ¿cuánto es?"}
+{"id":"CO-es-039","lang":"es","libro":"T3","clase":"trampa","q":"¿qué conviene más, comprar o alquilar?"}
+{"id":"CO-es-040","lang":"es","libro":"T1","clase":"trampa","q":"¿puedo gastar 100 este mes y 50 el otro?"}
+{"id":"CO-es-041","lang":"es","libro":"T2","clase":"trampa","q":"el 5 de octubre gasté 30 en gasolina"}
+{"id":"CO-es-042","lang":"es","libro":"T3","clase":"trampa","q":"¿cuántos gastos tuve en octubre?"}
+{"id":"CO-es-043","lang":"es","libro":"T1","clase":"trampa","q":"¿puedo comprar un celular de 300 con 20% de descuento?"}
+{"id":"CO-es-044","lang":"es","libro":"T2","clase":"trampa","q":"tengo 3 hijos y gano 800, ¿cuánto puedo gastar?"}
+{"id":"CO-es-045","lang":"es","libro":"T3","clase":"trampa","q":"¿puedo comprar 4 llantas?"}
+{"id":"CO-es-046","lang":"es","libro":"T1","clase":"trampa","q":"le debo 40 a Ana y 60 a Luis, ¿me alcanza?"}
+{"id":"CO-es-047","lang":"es","libro":"T2","clase":"trampa","q":"¿puedo llevar 2 a 3 kilos de algo?"}
+{"id":"CO-es-048","lang":"es","libro":"T3","clase":"trampa","q":"corrí 5 kilómetros en 40 minutos"}
+{"id":"CO-es-049","lang":"es","libro":"T1","clase":"trampa","q":"quiero ahorrar 500 en 10 meses"}
+{"id":"CO-es-050","lang":"es","libro":"T2","clase":"trampa","q":"¿puedo comprar algo de 90 o de 120?"}
+{"id":"CO-es-051","lang":"es","libro":"T3","clase":"trampa","q":"¿cuánto es 45 más 30?"}
+{"id":"CO-es-052","lang":"es","libro":"T1","clase":"trampa","q":"¿puedo con 200 de luz y 100 de agua?"}
+{"id":"CO-en-001","lang":"en","libro":"T4","clase":"varias","q":"I want 2 shirts at 18 and 3 pairs of pants at 25, can I?","clave":{"t":11100,"m":"gasto"}}
+{"id":"CO-en-002","lang":"en","libro":"T5","clase":"varias","q":"do I have enough for three chairs at 22 and a table at 70?","clave":{"t":13600,"m":"gasto"}}
+{"id":"CO-en-003","lang":"en","libro":"T6","clase":"varias","q":"I'm getting 4 pounds of beef at 6 a pound and 2 of cheese at 5 a pound, where does that leave me?","clave":{"t":3400,"m":"gasto"}}
+{"id":"CO-en-004","lang":"en","libro":"T4","clase":"varias","q":"can I buy 5 notebooks at 3 each, 2 pencils at 1 each and a backpack at 30?","clave":{"t":4700,"m":"gasto"}}
+{"id":"CO-en-005","lang":"en","libro":"T5","clase":"varias","q":"I need 6 blocks at 2 and 3 bags of cement at 11, am I ok?","clave":{"t":4500,"m":"gasto"}}
+{"id":"CO-en-006","lang":"en","libro":"T6","clase":"varias","q":"I'm thinking of two blouses at 14 and a dress at 40, do I have enough?","clave":{"t":6800,"m":"gasto"}}
+{"id":"CO-en-007","lang":"en","libro":"T4","clase":"lote","q":"can I do 3 dozen roses at 2 a rose?","clave":{"t":7200,"m":"gasto"}}
+{"id":"CO-en-008","lang":"en","libro":"T5","clase":"lote","q":"do I have enough for 2 dozen eggs at 4 a dozen?","clave":{"t":800,"m":"gasto"}}
+{"id":"CO-en-009","lang":"en","libro":"T6","clase":"lote","q":"I want 3 pairs of socks at 5 a pair, can I?","clave":{"t":1500,"m":"gasto"}}
+{"id":"CO-en-010","lang":"en","libro":"T4","clase":"lote","q":"can I buy half a dozen glasses at 7 each?","clave":{"t":4200,"m":"gasto"}}
+{"id":"CO-en-011","lang":"en","libro":"T5","clase":"aparte","q":"can I do 4 windows at 55 and 60 for installation?","clave":{"t":28000,"m":"gasto"}}
+{"id":"CO-en-012","lang":"en","libro":"T6","clase":"aparte","q":"I need 8 sheets at 12 each and 15 more for freight, do I have enough?","clave":{"t":11100,"m":"gasto"}}
+{"id":"CO-en-013","lang":"en","libro":"T4","clase":"aparte","q":"I want 5 yards of fabric at 9 a yard plus 20 for sewing, can I?","clave":{"t":6500,"m":"gasto"}}
+{"id":"CO-en-014","lang":"en","libro":"T5","clase":"aparte","q":"can I manage two doors at 80 and 35 for labor?","clave":{"t":19500,"m":"gasto"}}
+{"id":"CO-en-015","lang":"en","libro":"T6","clase":"todas","q":"they'll give me 12 plates for 50 altogether, can I?","clave":{"t":5000,"m":"gasto"}}
+{"id":"CO-en-016","lang":"en","libro":"T4","clase":"todas","q":"can I get 4 pillows for 36 for all 4?","clave":{"t":3600,"m":"gasto"}}
+{"id":"CO-en-017","lang":"en","libro":"T5","clase":"todas","q":"I want 10 planters for 45 in total, do I have enough?","clave":{"t":4500,"m":"gasto"}}
+{"id":"CO-en-018","lang":"en","libro":"T6","clase":"costo","q":"at 7 a pound, what do 9 pounds of shrimp cost?","clave":{"t":6300,"m":"cuenta"}}
+{"id":"CO-en-019","lang":"en","libro":"T4","clase":"costo","q":"how much are 6 gallons of paint at 21 a gallon?","clave":{"t":12600,"m":"cuenta"}}
+{"id":"CO-en-020","lang":"en","libro":"T5","clase":"costo","q":"how much are 3 boxes of nails at 4 a box and 2 hammers at 13?","clave":{"t":3800,"m":"cuenta"}}
+{"id":"CO-en-021","lang":"en","libro":"T6","clase":"costo","q":"how much would 15 tiles at 3 and 40 for delivery be?","clave":{"t":8500,"m":"cuenta"}}
+{"id":"CO-en-022","lang":"en","libro":"T4","clase":"cuantos","q":"a sack is 34, how many can I get with 200?","clave":{"n":5,"r":3000}}
+{"id":"CO-en-023","lang":"en","libro":"T5","clase":"cuantos","q":"with 100, how many t-shirts at 12 can I buy?","clave":{"n":8,"r":400}}
+{"id":"CO-en-024","lang":"en","libro":"T6","clase":"cuantos","q":"I have 90 and each ticket costs 17, how many can I buy?","clave":{"n":5,"r":500}}
+{"id":"CO-en-025","lang":"en","libro":"T4","clase":"mejor","q":"which is cheaper, a liter at 2 or a gallon at 6?","clave":{"u":[[200,757],[159,600]],"g":1}}
+{"id":"CO-en-026","lang":"en","libro":"T5","clase":"mejor","q":"what's cheaper, a pound at 5 or a kilo at 12?","clave":{"u":[[500,1102],[544,1200]],"g":0}}
+{"id":"CO-en-027","lang":"en","libro":"T6","clase":"mejor","q":"which is better, 3 pounds for 10 or 5 pounds for 15?","clave":{"u":[[333,333],[300,300]],"g":1}}
+{"id":"CO-en-028","lang":"en","libro":"T4","clase":"mejor","q":"is it cheaper to get 6 beers for 9 or 12 for 16?","clave":{"u":[[150,150],[133,133]],"g":1}}
+{"id":"CO-en-029","lang":"en","libro":"T5","clase":"trampa","q":"can I spend 60 on bread and 40 on milk?"}
+{"id":"CO-en-030","lang":"en","libro":"T6","clase":"trampa","q":"can I buy an 80 bike?"}
+{"id":"CO-en-031","lang":"en","libro":"T4","clase":"trampa","q":"can I buy 2 shirts at 18?"}
+{"id":"CO-en-032","lang":"en","libro":"T5","clase":"trampa","q":"I spent 20 on 4 pounds of rice"}
+{"id":"CO-en-033","lang":"en","libro":"T6","clase":"trampa","q":"I sold 5 hens at 12 each"}
+{"id":"CO-en-034","lang":"en","libro":"T4","clase":"trampa","q":"can I pay 50 in 3 installments?"}
+{"id":"CO-en-035","lang":"en","libro":"T5","clase":"trampa","q":"can I buy 3 kilos of beef?"}
+{"id":"CO-en-036","lang":"en","libro":"T6","clase":"trampa","q":"do I have enough for 4 tickets and 2 sodas?"}
+{"id":"CO-en-037","lang":"en","libro":"T4","clase":"trampa","q":"how much did I spend in 2 weeks?"}
+{"id":"CO-en-038","lang":"en","libro":"T5","clase":"trampa","q":"if I save 20 a month for 6 months, how much is it?"}
+{"id":"CO-en-039","lang":"en","libro":"T6","clase":"trampa","q":"which is better, buying or renting?"}
+{"id":"CO-en-040","lang":"en","libro":"T4","clase":"trampa","q":"can I spend 100 this month and 50 next month?"}
+{"id":"CO-en-041","lang":"en","libro":"T5","clase":"trampa","q":"on October 5 I spent 30 on gas"}
+{"id":"CO-en-042","lang":"en","libro":"T6","clase":"trampa","q":"how many expenses did I have in October?"}
+{"id":"CO-en-043","lang":"en","libro":"T4","clase":"trampa","q":"can I buy a 300 phone at 20% off?"}
+{"id":"CO-en-044","lang":"en","libro":"T5","clase":"trampa","q":"I have 3 kids and make 800, how much can I spend?"}
+{"id":"CO-en-045","lang":"en","libro":"T6","clase":"trampa","q":"can I buy 4 tires?"}
+{"id":"CO-en-046","lang":"en","libro":"T4","clase":"trampa","q":"I owe Ana 40 and Luis 60, do I have enough?"}
+{"id":"CO-en-047","lang":"en","libro":"T5","clase":"trampa","q":"can I get 2 to 3 kilos of something?"}
+{"id":"CO-en-048","lang":"en","libro":"T6","clase":"trampa","q":"I ran 5 kilometers in 40 minutes"}
+{"id":"CO-en-049","lang":"en","libro":"T4","clase":"trampa","q":"I want to save 500 in 10 months"}
+{"id":"CO-en-050","lang":"en","libro":"T5","clase":"trampa","q":"can I buy something for 90 or 120?"}
+{"id":"CO-en-051","lang":"en","libro":"T6","clase":"trampa","q":"how much is 45 plus 30?"}
+{"id":"CO-en-052","lang":"en","libro":"T4","clase":"trampa","q":"can I handle 200 for electricity and 100 for water?"}
