@@ -1,0 +1,2 @@
+ ley-uno-2:V-en-0182 | can I buy 5 chairs for C$40.00? | fuera → fuera | motor: Yes. After that spend, C$15,870 is left for the month. → compra · factibilidad: 5 chairs for C$40. Yes, you can take that expense on. Your left today is C$20,800; what's scheduled this month leaves you at C$15,910; with the one-time expense (C$40) the month closes at C$15,870. Your safety margin: yo
+14104 filas; cambian 1
