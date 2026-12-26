@@ -158,6 +158,13 @@ describe("ola14 · §B: la cáscara decide y pinta con la cifra del gasto (A3/A4
     [/Fmt\.money\(s\.rateE4,/, "rateE4 ← la tasa leída como monto en el ejemplo «US$100 = …» (FaroWidgets.kt:579)", "tasa", "FaroWidgets.kt"],
     [/money\(s, total\)/, "total ← la suma de vencimientos en la cáscara", "suma de filas"],
     [/Fmt\.money\(s\.owed - s\.owe,/, "owed − owe ← el neto de Cobros", "derivado"],
+    // Ola de la 1.3.1086 (el widget del Asesor, integrado por
+    // Inspiration): la torre lee la misma `left` de la foto por su
+    // propio receptor, y la nota de Pendientes imprime el monto
+    // guardado de su entrada de la cola — las dos nacen con la ola y
+    // se declaran aquí, con su sitio verificado.
+    [/Fmt\.money\(snap\.left,/, "left ← la foto (have − spend de la lente ancha, nombrada en su cara)", "derivado", "AsesorWidget.kt"],
+    [/Fmt\.money\(e\.optLong\("minor"\)/, "minor ← el monto guardado de la entrada de la cola del Asesor", "monto de fila", "PendientesActivity.kt"],
   ];
   /* Ola 15 (Asesor): el censo camina el PAQUETE ENTERO y juzga toda
    * forma de imprimir una cifra. La primera vida del censo cazaba por

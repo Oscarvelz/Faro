@@ -51,8 +51,6 @@ import androidx.glance.unit.ColorProvider
 import java.time.LocalDate
 import java.time.YearMonth
 import java.time.ZoneId
-import java.time.format.DateTimeFormatter
-import java.util.Locale
 
 /**
  * El widget del Asesor (Tiempo 1): la torre en Glance sobre la foto de
@@ -161,10 +159,13 @@ data class AsesorFace(
                 else -> if (en) "$daysLeft days to the month's close" else "A $daysLeft días de cerrar el mes"
             }
             val a = snap.asesor
-            val dueText = if (a?.dueName != null && a.dueOn != null) {
-                val rel = relDay(a.dueOn, today, en)
-                if (en) "${a.dueName} $rel, already set aside from your QUEDA"
-                else "${a.dueName} $rel, ya apartados de tu QUEDA"
+            // La frase del vencimiento llega compuesta en la foto
+            // (widget.ts): la bandeja del Día se compone en la página
+            // y la carcasa solo la pinta — componer la fecha aquí
+            // acusó en el censo de la cáscara (modos-ola14, 1.3.1086).
+            val dueText = if (a?.dueName != null && a.dueRel != null) {
+                if (en) "${a.dueName} ${a.dueRel}, already set aside from your QUEDA"
+                else "${a.dueName} ${a.dueRel}, ya apartados de tu QUEDA"
             } else null
             val topText = if (a?.topName != null) {
                 if (en) "Yesterday: the biggest was ${a.topName}" else "Ayer: lo mayor fue ${a.topName}"
@@ -203,20 +204,6 @@ data class AsesorFace(
                 )
             }
             return base
-        }
-
-        private fun relDay(iso: String, today: LocalDate, en: Boolean): String {
-            val d = runCatching { LocalDate.parse(iso) }.getOrNull() ?: return ""
-            val diff = d.toEpochDay() - today.toEpochDay()
-            return when {
-                diff <= 0L -> if (en) "is due today" else "vence hoy"
-                diff == 1L -> if (en) "is due tomorrow" else "vence mañana"
-                else -> {
-                    val loc = if (en) Locale.US else Locale("es")
-                    val f = DateTimeFormatter.ofPattern(if (en) "MMM d" else "d 'de' MMMM", loc)
-                    if (en) "is due ${d.format(f)}" else "vence el ${d.format(f)}"
-                }
-            }
         }
 
     }

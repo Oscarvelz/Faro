@@ -54,7 +54,12 @@ export type WidgetFlow = { key: string; label: string; inn: number; out: number 
  *  de mayor gasto de AYER (Σ isSpendLine de ese día, en moneda de vista):
  *  un dato de cara, y fuera de Ritmo viaja null, como las categorías. */
 export type WidgetDay = {
-  due: { name: string; on: string; amt: number | null } | null;
+  /** `rel` es la frase del vencimiento ya compuesta («vence mañana»,
+   *  «vence el 12 de enero»): la bandeja se compone entera aquí y la
+   *  carcasa solo la pinta, también la fecha — componerla en Kotlin
+   *  con un formateador de fechas acusó en el censo de la cáscara
+   *  (modos-ola14, ola de la 1.3.1086) y la costura se restauró. */
+  due: { name: string; on: string; amt: number | null; rel: string } | null;
   yTop: { name: string; amt: number } | null;
 };
 /** La respuesta del Asesor dentro del widget (Tiempo 2b): el último
@@ -395,8 +400,17 @@ export function buildWidgetSnapshot(state: LedgerState, lang: Lang, opts: Widget
     for (const [id, amt] of byCat) if (amt > bestAmt) { bestId = id; bestAmt = amt; }
     if (bestId) yTop = { name: names.cat(bestId) || "—", amt: bestAmt };
   }
+  const dueRel = (on: string): string => {
+    const d = new Date(`${on}T12:00:00Z`);
+    const t = new Date(`${today}T12:00:00Z`);
+    const diff = Math.round((d.getTime() - t.getTime()) / 86_400_000);
+    if (diff <= 0) return lang === "en" ? "is due today" : "vence hoy";
+    if (diff === 1) return lang === "en" ? "is due tomorrow" : "vence mañana";
+    const fecha = new Intl.DateTimeFormat(lang === "en" ? "en-US" : "es", lang === "en" ? { month: "short", day: "numeric" } : { day: "numeric", month: "long" }).format(d);
+    return lang === "en" ? `is due ${fecha}` : `vence el ${fecha}`;
+  };
   const day: WidgetDay = {
-    due: dues.length ? { name: dues[0].name, on: dues[0].on, amt: dues[0].amt } : null,
+    due: dues.length ? { name: dues[0].name, on: dues[0].on, amt: dues[0].amt, rel: dueRel(dues[0].on) } : null,
     yTop,
   };
 

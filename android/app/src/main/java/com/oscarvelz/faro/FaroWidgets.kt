@@ -389,6 +389,7 @@ class Snap(
                 name = o.optString("asesorName").ifBlank { null },
                 dueName = o.optJSONObject("day")?.optJSONObject("due")?.optString("name")?.ifBlank { null },
                 dueOn = o.optJSONObject("day")?.optJSONObject("due")?.optString("on")?.ifBlank { null },
+                dueRel = o.optJSONObject("day")?.optJSONObject("due")?.optString("rel")?.ifBlank { null },
                 dueAmt = o.optJSONObject("day")?.optJSONObject("due")?.let { if (it.isNull("amt")) null else it.optLong("amt") },
                 topName = o.optJSONObject("day")?.optJSONObject("yTop")?.optString("name")?.ifBlank { null },
                 topAmt = o.optJSONObject("day")?.optJSONObject("yTop")?.let { if (it.isNull("amt")) null else it.optLong("amt") },
@@ -405,7 +406,7 @@ class Snap(
  *  bandeja del Día ya compuesta por la página (widget.ts). */
 class AsesorSnap(
     val name: String?,
-    val dueName: String?, val dueOn: String?, val dueAmt: Long?,
+    val dueName: String?, val dueOn: String?, val dueRel: String?, val dueAmt: Long?,
     val topName: String?, val topAmt: Long?,
     /** La respuesta del Asesor (Tiempo 2b): el último intercambio de hoy
      *  del registro, compuesto por la página. Vacía en fotos viejas. */
