@@ -1,0 +1,7 @@
+/* TODO LO PROPUESTO, JUNTO, con `parte` delante, detrás de las fechas que no existen: el orden de ../entera/junto.ts. */
+import { Caja, plano } from "../asesor-libro-nuevo/correr.ts"; import { fecha } from "../frenos/pieza.ts"; import { Charla28, detras28, junto28 } from "../entera/junto.ts"; import type { Toma } from "../segundos/fila.ts"; import { parte } from "./pieza.ts"; type A = "es" | "en";
+const orden = (q: string, a: A, h: string, l: any, antes: () => Toma): Toma => (fecha(q, a, h, l) ? null : parte(q, a, h, l)) ?? antes();
+export function detras29(q: string, a: A, h: string, l: any, dice: (q: string) => any): Toma { return orden(q, a, h, l, () => detras28(q, a, h, l, dice)); }
+export function junto29(q: string, a: A, h: string, l: any, dice: (q: string) => any): Toma { return orden(q, a, h, l, () => junto28(q, a, h, l, dice)); }
+const di = (c: Caja, q: string): any => { try { return plano(c.turno(q)); } catch (e: any) { return { via: "error", kind: "error", v: String(e?.message ?? e).slice(0, 200) }; } };
+export class Charla29 extends Charla28 { piezas(q: string): { r: any; de: string; c: Caja } | null { const s = this as any, t = detras29(q, s.a, s.h, s.l, (x) => di(new Caja(s.l, s.a, s.h, s.uso), x)) as any; if (!t || (!t.respuesta && !t.pregunta)) return null; const c = s.limpia(); if (t.pregunta) return { r: di(c, t.pregunta), de: t.de ?? "pieza", c }; di(c, q); c.frame = null; c.convo = null; return { r: { via: "pieza", kind: "answer", v: t.respuesta }, de: t.de ?? "pieza", c }; } }
