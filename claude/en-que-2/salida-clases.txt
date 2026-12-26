@@ -1,0 +1,18 @@
+en hilo j          {"mudo":4,"bien":1,"falso":1}
+en hilo m          {"mudo":4,"otra pregunta":2}
+en hilo v          {"bien":6}
+en prevista j      {"bien":3,"otra pregunta":1,"mudo":3,"falso":3}
+en prevista m      {"bien":3,"otra pregunta":1,"mudo":3,"falso":3}
+en prevista v      {"bien":8,"otra pregunta":1,"falso":1}
+en suelta j        {"falso":1,"mudo":4,"bien":1}
+en suelta m        {"falso":1,"mudo":4,"bien":1}
+en suelta v        {"falso":1,"mudo":4,"bien":1}
+es hilo j          {"falso":2,"otra pregunta":3,"mudo":1}
+es hilo m          {"falso":2,"otra pregunta":4}
+es hilo v          {"bien":6}
+es prevista j      {"falso":7,"otra pregunta":3}
+es prevista m      {"falso":7,"otra pregunta":3}
+es prevista v      {"bien":10}
+es suelta j        {"otra pregunta":3,"falso":1,"bien":1,"mudo":1}
+es suelta m        {"otra pregunta":3,"falso":1,"bien":1,"mudo":1}
+es suelta v        {"bien":2,"otra pregunta":2,"falso":1,"mudo":1}

@@ -1,0 +1,5 @@
+ mina-oido:E-his-0276 | ¿en qué se me fue más el viernes? | fuera → fuera | motor: unknown → en-que-2 · mayor: El viernes, 13 de noviembre de 2026, no hay gastos anotados.
+ mina-oido/segunda:S-0101 | what did I spend on during last year? | fuera → fuera | motor: unknown → en-que-2 · que: In 2025 you spent $2,932. By category: Personal, $940; Transport (variable), $696; Transport (fixed), $692; Leak spending, $604. Your book starts on September 1
+ mina-oido/tercera:T-0025 | what have I been spending on in August? | fuera → fuera | motor: unknown → en-que-2 · que: In August 2026 you spent $1,783. By category: Personal, $550; Transport (variable), $489; Transport (fixed), $383; Leak spending, $361.
+ mina-oido/tercera:T-0026 | what have I been spending on this month? | fuera → fuera | motor: unknown → en-que-2 · que: In November 2026, through today, you spent $1,923. By category: Personal, $592; Transport (variable), $531; Transport (fixed), $411; Leak spending, $389.
+14104 filas; cambian 4
