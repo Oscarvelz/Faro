@@ -1,0 +1,158 @@
+{
+ "C8-es-001": {
+  "v": "otra pregunta",
+  "m": "falso"
+ },
+ "C8-es-002": {
+  "v": "bien",
+  "m": "falso"
+ },
+ "C8-es-007": {
+  "v": "otra pregunta",
+  "m": "falso"
+ },
+ "C8-es-009": {
+  "v": "falso",
+  "m": "falso"
+ },
+ "C8-es-010": {
+  "v": "bien",
+  "m": "falso"
+ },
+ "C8-es-015": {
+  "v": "bien",
+  "m": "falso"
+ },
+ "C8-es-022": {
+  "v": "bien",
+  "m": "otra pregunta"
+ },
+ "C8-es-024": {
+  "v": "bien",
+  "m": "otra pregunta"
+ },
+ "C8-es-029": {
+  "v": "otra pregunta",
+  "m": "otra pregunta"
+ },
+ "C8-es-047": {
+  "v": "otra pregunta",
+  "m": "otra pregunta"
+ },
+ "C8-es-049": {
+  "v": "otra pregunta",
+  "m": "otra pregunta"
+ },
+ "C8-es-056": {
+  "v": "bien",
+  "m": "mudo"
+ },
+ "C8-es-072": {
+  "v": "bien",
+  "m": "otra pregunta"
+ },
+ "C8-es-078": {
+  "v": "falso",
+  "m": "otra pregunta"
+ },
+ "C8-es-082": {
+  "v": "bien",
+  "m": "mudo"
+ },
+ "C8-es-083": {
+  "v": "bien",
+  "m": "mudo"
+ },
+ "C8-es-084": {
+  "v": "bien",
+  "m": "otra pregunta"
+ },
+ "C8-es-086": {
+  "v": "falso",
+  "m": "mudo"
+ },
+ "C8-es-087": {
+  "v": "bien",
+  "m": "mudo"
+ },
+ "C8-es-091": {
+  "v": "bien",
+  "m": "otra pregunta"
+ },
+ "C8-es-092": {
+  "v": "otra pregunta",
+  "m": "otra pregunta"
+ },
+ "C8-es-093": {
+  "v": "bien",
+  "m": "mudo"
+ },
+ "C8-en-001": {
+  "v": "otra pregunta",
+  "m": "mudo"
+ },
+ "C8-en-002": {
+  "v": "otra pregunta",
+  "m": "mudo"
+ },
+ "C8-en-007": {
+  "v": "otra pregunta",
+  "m": "otra pregunta"
+ },
+ "C8-en-009": {
+  "v": "falso",
+  "m": "mudo"
+ },
+ "C8-en-010": {
+  "v": "bien",
+  "m": "falso"
+ },
+ "C8-en-015": {
+  "v": "bien",
+  "m": "mudo"
+ },
+ "C8-en-022": {
+  "v": "bien",
+  "m": "otra pregunta"
+ },
+ "C8-en-047": {
+  "v": "otra pregunta",
+  "m": "otra pregunta"
+ },
+ "C8-en-056": {
+  "v": "bien",
+  "m": "bien"
+ },
+ "C8-en-072": {
+  "v": "bien",
+  "m": "otra pregunta"
+ },
+ "C8-en-082": {
+  "v": "bien",
+  "m": "otra pregunta"
+ },
+ "C8-en-083": {
+  "v": "otra pregunta",
+  "m": "mudo"
+ },
+ "C8-en-086": {
+  "v": "falso",
+  "m": "mudo"
+ },
+ "C8-en-087": {
+  "v": "bien",
+  "m": "mudo"
+ },
+ "C8-en-091": {
+  "v": "bien",
+  "m": "mudo"
+ },
+ "C8-en-092": {
+  "v": "bien",
+  "m": "bien"
+ },
+ "C8-en-093": {
+  "v": "bien",
+  "m": "mudo"
+ }
+}
