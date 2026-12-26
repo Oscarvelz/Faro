@@ -1,0 +1,4 @@
+ segundos:S2-es-0138 | no me acuerdo de qué fueron $121 | mudo → bien | motor: unknown → cargo: «Parqueo» es un gasto de Transporte · Estacionamiento: 1 vez anotada, del 16 de diciembre de 2026 al 16 de diciembre de 2026, con monto típico de $121.
+ segundos:S2-es-0139 | no me acuerdo de qué fueron 93 | mudo → bien | motor: unknown → cargo: «Bus» es un gasto de Transporte · Público: 1 vez anotada, del 3 de diciembre de 2026 al 3 de diciembre de 2026, con monto típico de $93.
+ nada:NA-ya-pague-en5 | tell me if I paid the rent | mudo → bien | motor: ask → cortesia · motor: Not yet: "Rent" is still to pay — C$4,300, due February 23, 2027.
+14104 filas; cambian 3
