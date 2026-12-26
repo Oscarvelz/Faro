@@ -1,0 +1,7 @@
+# Sello A · 2026-12-26T06:59:02Z · reglas y examen, antes del arreglo
+64f29f93579b1dfafe1445ddb627f82cca32bd02ecf0bd1c9e51ca967a98e6da  REGLAS.md
+882bf3ee7d5eabddc5a70ffd2bae1aea6ae80a6e3eed1ea8ded4d58b5a74985d  examen/armar.ts
+864642d59ad2bba631183a3166654c9b0c6a8ff2939d4367b63e4cb2657bdb27  examen/examen.jsonl
+6cac1a74bdbd87b192db1e2349723a413d856cf42e9db4772a234418dc11f76b  veta.json
+6cdc73ebac3882afd629d31cc86079a5f4a7308dd16e468c1d3e7b7ac62e8c16  ../frenos-4/juez.ts
+f554f9e336efb5c19605c9b2f47ec3738097f792269cbe75a605dd8072f2db10  ../frenos-4/verdad.ts

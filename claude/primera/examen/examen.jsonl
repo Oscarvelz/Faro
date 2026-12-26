@@ -1,0 +1,44 @@
+{"id":"PR-es-001","lang":"es","clase":"ypago","libro":"N1","turnos":["¿cuánto gasté en enero?","si gasto 260 el 22 y pago el alquiler el 24, ¿cuánto me queda?"],"clave":{"t":"ypago","libre":7770,"queda":13290,"x":260,"n":"Alquiler","precio":4800,"porSalir":true}}
+{"id":"PR-es-002","lang":"es","clase":"ypago","libro":"N2","turnos":["¿cuánto me queda este mes?","¿me alcanza para el teléfono si gasto 75 mañana?"],"clave":{"t":"ypago","libre":1190,"queda":1534,"x":75,"n":"Teléfono","precio":34,"porSalir":true}}
+{"id":"PR-es-003","lang":"es","clase":"ypago","libro":"N3","turnos":["¿cuánto gasté en ropa en diciembre?","si pago el internet y gasto 35 el 25, ¿cuánto me queda?"],"clave":{"t":"ypago","libre":-191,"queda":-131,"x":35,"n":"Internet","precio":39,"porSalir":true}}
+{"id":"PR-es-004","lang":"es","clase":"ypago","libro":"N4","turnos":["¿cuánto debo?","si gasto 820, ¿puedo pagar el alquiler?"],"clave":{"t":"ypago","libre":4361,"queda":8871,"x":820,"n":"Alquiler","precio":3900,"porSalir":true}}
+{"id":"PR-es-005","lang":"es","clase":"ypago","libro":"N1","turnos":["¿cuánto me entró este mes?","¿puedo pagar el internet si gasto 190 el 18?"],"clave":{"t":"ypago","libre":7770,"queda":13290,"x":190,"n":"Internet","precio":720,"porSalir":true}}
+{"id":"PR-es-006","lang":"es","clase":"ypago","libro":"N2","turnos":["¿cuál fue mi gasto más grande de enero?","si compro algo de 130 el 21 y pago el alquiler, ¿con cuánto cierro el mes?"],"clave":{"t":"ypago","libre":1190,"queda":1534,"x":130,"n":"Alquiler","precio":310,"porSalir":true}}
+{"id":"PR-es-007","lang":"es","clase":"cerca","libro":"N3","turnos":["¿cuánto gasté en enero?","si compro 4 camisas por 72 en total, ¿cuánto me queda?"],"clave":{"t":"cerca","libre":-191,"queda":-131,"x":72}}
+{"id":"PR-es-008","lang":"es","clase":"cerca","libro":"N4","turnos":["¿cuánto me queda este mes?","¿puedo comprar dos boletos por 540 en total?"],"clave":{"t":"cerca","libre":4361,"queda":8871,"x":540}}
+{"id":"PR-es-009","lang":"es","clase":"cerca","libro":"N1","turnos":["¿cuánto debo?","si compro 6 libros por 330 por todos, ¿cómo quedo?"],"clave":{"t":"cerca","libre":7770,"queda":13290,"x":330}}
+{"id":"PR-es-010","lang":"es","clase":"mes","libro":"N2","turnos":["¿cuánto gasté en enero?","¿puedo pagar dos suscripciones de 18?"],"clave":{"t":"mes","libre":1190,"queda":1534,"med":1485,"x":36}}
+{"id":"PR-es-011","lang":"es","clase":"mes","libro":"N4","turnos":["¿cuánto me entró este mes?","¿me alcanza para tres suscripciones de 210?"],"clave":{"t":"mes","libre":4361,"queda":8871,"med":11040,"x":630}}
+{"id":"PR-es-012","lang":"es","clase":"mes","libro":"N1","turnos":["¿cuánto me queda este mes?","¿puedo pagar dos membresías de 275?"],"clave":{"t":"mes","libre":7770,"queda":13290,"med":13290,"x":550}}
+{"id":"PR-es-013","lang":"es","clase":"que no cambie","libro":"N1","turnos":["¿cuánto gasté en enero?","¿y en diciembre?"],"clave":{"t":"igual"}}
+{"id":"PR-es-014","lang":"es","clase":"que no cambie","libro":"N2","turnos":["¿cuánto gasté en enero?","¿y en ropa?"],"clave":{"t":"igual"}}
+{"id":"PR-es-015","lang":"es","clase":"que no cambie","libro":"N3","turnos":["¿puedo gastar 300?","¿y 500?"],"clave":{"t":"igual"}}
+{"id":"PR-es-016","lang":"es","clase":"que no cambie","libro":"N4","turnos":["¿puedo gastar 300?","¿y si son dos?"],"clave":{"t":"igual"}}
+{"id":"PR-es-017","lang":"es","clase":"que no cambie","libro":"N1","turnos":["si compro 3 boletos a 50, ¿cuánto me queda?","¿y si son 4?"],"clave":{"t":"igual"}}
+{"id":"PR-es-018","lang":"es","clase":"que no cambie","libro":"N2","turnos":["¿puedo comprar 2 camisas a 45?","¿y 5?"],"clave":{"t":"igual"}}
+{"id":"PR-es-019","lang":"es","clase":"que no cambie","libro":"N3","turnos":["si gasto 80, ¿cuánto me queda?","¿y si pago el internet?"],"clave":{"t":"igual"}}
+{"id":"PR-es-020","lang":"es","clase":"que no cambie","libro":"N4","turnos":["¿cuánto me queda este mes?","¿y si gasto 90?"],"clave":{"t":"igual"}}
+{"id":"PR-es-021","lang":"es","clase":"que no cambie","libro":"N1","turnos":["¿pagué el alquiler en enero?","¿y el internet?"],"clave":{"t":"igual"}}
+{"id":"PR-es-022","lang":"es","clase":"que no cambie","libro":"N2","turnos":["¿puedo gastar 3 veces 40?","¿y 4 veces?"],"clave":{"t":"igual"}}
+{"id":"PR-en-001","lang":"en","clase":"ypago","libro":"S1","turnos":["how much did I spend in January?","if I spend 260 on the 22nd and pay the rent on the 25th, how much do I have left?"],"clave":{"t":"ypago","libre":1274,"queda":2019,"x":260,"n":"Rent","precio":690,"porSalir":true}}
+{"id":"PR-en-002","lang":"en","clase":"ypago","libro":"S2","turnos":["how much do I have left this month?","do I have enough for the phone if I spend 750 tomorrow?"],"clave":{"t":"ypago","libre":11256,"queda":16136,"x":750,"n":"Phone","precio":580,"porSalir":true}}
+{"id":"PR-en-003","lang":"en","clase":"ypago","libro":"S3","turnos":["how much did I spend on clothes in December?","if I pay the internet and spend 35 on the 25th, how much do I have left?"],"clave":{"t":"ypago","libre":-350,"queda":-260,"x":35,"n":"Internet","precio":48,"porSalir":true}}
+{"id":"PR-en-004","lang":"en","clase":"ypago","libro":"S4","turnos":["how much do I owe?","if I spend 820, can I pay the rent?"],"clave":{"t":"ypago","libre":15910,"queda":20800,"x":820,"n":"Rent","precio":4600,"porSalir":true}}
+{"id":"PR-en-005","lang":"en","clase":"ypago","libro":"S1","turnos":["how much came in this month?","can I pay the internet if I spend 190 on the 18th?"],"clave":{"t":"ypago","libre":1274,"queda":2019,"x":190,"n":"Internet","precio":55,"porSalir":true}}
+{"id":"PR-en-006","lang":"en","clase":"ypago","libro":"S2","turnos":["what was my biggest expense in January?","if I buy something for 1,300 on the 21st and pay the rent, how do I end the month?"],"clave":{"t":"ypago","libre":11256,"queda":16136,"x":1300,"n":"Rent","precio":4300,"porSalir":true}}
+{"id":"PR-en-007","lang":"en","clase":"cerca","libro":"S3","turnos":["how much did I spend in January?","if I buy 4 shirts for 72 in total, how much do I have left?"],"clave":{"t":"cerca","libre":-350,"queda":-260,"x":72}}
+{"id":"PR-en-008","lang":"en","clase":"cerca","libro":"S4","turnos":["how much do I have left this month?","can I buy two tickets for 540 altogether?"],"clave":{"t":"cerca","libre":15910,"queda":20800,"x":540}}
+{"id":"PR-en-009","lang":"en","clase":"cerca","libro":"S1","turnos":["how much do I owe?","if I buy 6 books for 330 in all, how do I end up?"],"clave":{"t":"cerca","libre":1274,"queda":2019,"x":330}}
+{"id":"PR-en-010","lang":"en","clase":"mes","libro":"S2","turnos":["how much did I spend in January?","can I pay for two subscriptions of 180?"],"clave":{"t":"mes","libre":11256,"queda":16136,"med":13076,"x":360}}
+{"id":"PR-en-011","lang":"en","clase":"mes","libro":"S4","turnos":["how much came in this month?","do I have enough for three subscriptions at 210?"],"clave":{"t":"mes","libre":15910,"queda":20800,"med":19233,"x":630}}
+{"id":"PR-en-012","lang":"en","clase":"mes","libro":"S1","turnos":["how much do I have left this month?","can I pay two memberships of 27?"],"clave":{"t":"mes","libre":1274,"queda":2019,"med":2001,"x":54}}
+{"id":"PR-en-013","lang":"en","clase":"que no cambie","libro":"S1","turnos":["how much did I spend in January?","and in December?"],"clave":{"t":"igual"}}
+{"id":"PR-en-014","lang":"en","clase":"que no cambie","libro":"S2","turnos":["how much did I spend in January?","and on clothes?"],"clave":{"t":"igual"}}
+{"id":"PR-en-015","lang":"en","clase":"que no cambie","libro":"S3","turnos":["can I spend 300?","and 500?"],"clave":{"t":"igual"}}
+{"id":"PR-en-016","lang":"en","clase":"que no cambie","libro":"S4","turnos":["can I spend 300?","what if it's two?"],"clave":{"t":"igual"}}
+{"id":"PR-en-017","lang":"en","clase":"que no cambie","libro":"S1","turnos":["if I buy 3 tickets at 50, how much do I have left?","what if it's 4?"],"clave":{"t":"igual"}}
+{"id":"PR-en-018","lang":"en","clase":"que no cambie","libro":"S2","turnos":["can I buy 2 shirts at 45?","and 5?"],"clave":{"t":"igual"}}
+{"id":"PR-en-019","lang":"en","clase":"que no cambie","libro":"S3","turnos":["if I spend 80, how much do I have left?","and if I pay the internet?"],"clave":{"t":"igual"}}
+{"id":"PR-en-020","lang":"en","clase":"que no cambie","libro":"S4","turnos":["how much do I have left this month?","and if I spend 90?"],"clave":{"t":"igual"}}
+{"id":"PR-en-021","lang":"en","clase":"que no cambie","libro":"S1","turnos":["did I pay the rent in January?","and the internet?"],"clave":{"t":"igual"}}
+{"id":"PR-en-022","lang":"en","clase":"que no cambie","libro":"S2","turnos":["can I spend 3 times 40?","and 4 times?"],"clave":{"t":"igual"}}
