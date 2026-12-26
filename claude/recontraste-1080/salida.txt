@@ -1,0 +1,312 @@
+# motor 1.3.1080
+{"id":"tajadas-oido:E-gas-0788","m":{"kind":"unknown"},"p":null,"f":{"de":"promedio","q":"Zapatos: ¿qué porcentaje de mi gasto es?","r":{"kind":"answer","v":"«Zapatos» es el 16,5% de tu gasto de este  
+  ⇒ {"id":"tajadas-oido:E-gas-0788","m":{"kind":"answer","v":"En este mes, «Zapatos» es el 16,5% de tus gastos: C$2,275 de C$13,821."},"p":null,"f":{"de":"promedio","q":"Zapatos: ¿qué porcentaje de mi gas
+{"id":"tajadas-oido:E-gas-0789","m":{"kind":"unknown"},"p":null,"f":{"de":"promedio","q":"Renta: ¿qué porcentaje de mi gasto es?","r":{"kind":"answer","v":"«Renta» es el 37,3% de tu gasto de este mes: 
+  ⇒ {"id":"tajadas-oido:E-gas-0789","m":{"kind":"answer","v":"En este mes, «Renta» es el 37,3% de tus gastos: C$5,150 de C$13,821."},"p":null,"f":{"de":"promedio","q":"Renta: ¿qué porcentaje de mi gasto e
+{"id":"tajadas-oido:E-gas-0798","m":{"kind":"unknown"},"p":null,"f":{"de":"promedio","q":"Farmacia: ¿qué porcentaje de mi gasto es?","r":{"kind":"answer","v":"«Farmacia» es el 39,3% de tu gasto de est 
+  ⇒ {"id":"tajadas-oido:E-gas-0798","m":{"kind":"answer","v":"En este mes, «Farmacia» es el 39,3% de tus gastos: $371 de $945."},"p":null,"f":{"de":"promedio","q":"Farmacia: ¿qué porcentaje de mi gasto es
+{"id":"tajadas-oido:E-gas-0799","m":{"kind":"unknown"},"p":null,"f":{"de":"promedio","q":"Regalos: ¿qué porcentaje de mi gasto es?","r":{"kind":"answer","v":"«Regalos» es el 21,9% de tu gasto de este  
+  ⇒ {"id":"tajadas-oido:E-gas-0799","m":{"kind":"answer","v":"En este mes, «Regalos» es el 21,9% de tus gastos: $207 de $945."},"p":null,"f":{"de":"promedio","q":"Regalos: ¿qué porcentaje de mi gasto es?"
+{"id":"tajadas-oido:E-gas-0807","m":{"kind":"unknown"},"p":null,"f":{"de":"promedio","q":"Helados: ¿qué porcentaje de mi gasto es?","r":{"kind":"answer","v":"«Helados» es el 26,5% de tu gasto de este  
+  ⇒ {"id":"tajadas-oido:E-gas-0807","m":{"kind":"answer","v":"En este mes, «Helados» es el 26,5% de tus gastos: C$2,289 de C$8,628."},"p":null,"f":{"de":"promedio","q":"Helados: ¿qué porcentaje de mi gast
+1.3.1080: 11528 filas, 144 distintas de la 1.3.1070
+1565abc61e0dbb1dc3a29a81fb016c5de4d7e9c201e22f61b3cd4fcc0075e84e especimenes 64 igual
+5555fd1830bc8024b1da415d6dfd82f9384db852ea9f25825baa61a67818fd87 ley-ocho 23 DISTINTA
+a0e1efd66e728b93664017306511f2726a985dd64b776139ca49b8ed0e40f215 metas-6/examen 288 igual
+824145d368dd8a5767e3f7fc632d89535fa17b2f0053658d476a50be782b4a60 metas-6/ajenas 488 igual
+f0bd3d9653fd5fdac7f201c8cd6f20a3f0dba6cc3c05f166146f05fdae16ae62 veto-historia-2/examen 144 igual
+a75f9cfcae2961cd5516549c2f0c54a1a39918095facc6c53fc25be2c86bfc09 oido-chico-2/oido-chico-2 528 DISTINTA
+93bfdf165227869bd56d7f8324daad719d165573395954cf2d248cb9e6c5490e oido-chico-2/candidatas-2 360 DISTINTA
+64c0c3df0ff2ae574f982803c1d05c710ba5c8e2abe5e571c50b7307ce4f01a8 oido-chico-2/veto-historia-2 144 igual
+005d9380b6570e1949af2923bffedfde9e5dcdaded248f354d7577ff4b35139b oido-chico-2/oido-chico 272 igual
+8aa45c50cfe5c4a394b8dbf76626ee4c67093a30e8d8fda34f744b59c917f2ef oido-chico-2/ajenas 327 igual
+conjunto3: DISTINTA (14104 filas)
+examen CORRIDA DISTINTA
+segunda CORRIDA DISTINTA
+primera CORRIDA DISTINTA
+ajenas CORRIDA DISTINTA
+hilo-3 nuevo: DISTINTA (544 filas)
+hilo-3 repaso: igual (2252 filas)
+hilo-3 a1: DISTINTA (308 filas)
+hilo-3 a2: DISTINTA (308 filas)
+hilo-3 b1: DISTINTA (308 filas)
+hilo-3 b2: DISTINTA (308 filas)
+dictado: igual (224 filas)
+monto-4 examen: DISTINTA (136 filas)
+monto-4 primera: DISTINTA (136 filas)
+monto-4 segunda: DISTINTA (136 filas)
+monto-4 tercera: DISTINTA (136 filas)
+
+real	11m44.964s
+user	35m3.558s
+sys	0m45.216s
+# nacidas en la 1.3.1074
+vuelta       128 filas, 2 distintas {"es m fuera":1,"en m fuera":1}
+vuelta-2     300 filas, 19 distintas {"es m fuera":9,"es j fuera":3,"es u fuera":3,"es v fuera":3,"en m fuera":10,"en j fuera":1,"en u fuera":1,"en v fuera":1}
+vuelta-3     240 filas, 9 distintas {"es m fuera":4,"es j fuera":2,"es u fuera":2,"es w fuera":2,"es v fuera":2,"en m fuera":5,"en j fuera":4,"en u fuera":4,"en w fuera":4,"en v fuera":4}
+vuelta-4     288 filas, 0 distintas 
+vuelta-5     144 filas, 0 distintas 
+pague        176 filas, 0 distintas 
+pague-2      192 filas, 0 distintas 
+conjunto5    80 filas, 0 distintas 
+huecos       176 filas, 2 distintas {"es m fuera":2}
+huecos-2     224 filas, 0 distintas 
+huecos-3     224 filas, 0 distintas 
+huecos-4     256 filas, 0 distintas 
+huecos-5     256 filas, 0 distintas 
+huecos-6     280 filas, 1 distintas {"es m fuera":1}
+huecos-7     280 filas, 0 distintas 
+ciego        340 filas, 3 distintas {"es m otra pregunta → otra pregunta":1,"es m falso → otra pregunta":1,"en m otra pregunta → otra pregunta":1}
+llanas       280 filas, 0 distintas 
+llanas-2     280 filas, 0 distintas 
+conjunto6    160 filas, 0 distintas 
+me-mandan    220 filas, 0 distintas 
+EN TOTAL 4524 filas, 36 distintas
+# nacidas en la 1.3.1075
+ciego-2      268 filas, 0 distintas 
+frenos       160 filas, 0 distintas 
+ciego-3      284 filas, 0 distintas 
+dias         116 filas, 0 distintas 
+dias-2       100 filas, 0 distintas 
+otra-cosa    168 filas, 0 distintas 
+tramos       128 filas, 0 distintas 
+tramos-2     94 filas, 0 distintas 
+tramos-3     98 filas, 0 distintas 
+EN TOTAL 1416 filas, 0 distintas
+# nacidas en la 1.3.1076
+ventana      116 filas, 0 distintas 
+ventana-2    104 filas, 0 distintas 
+ventana-3    120 filas, 0 distintas 
+porvenir     106 filas, 0 distintas 
+ciego-4      224 filas, 0 distintas 
+con-fecha    92 filas, 6 distintas {"es m mudo → falso":1,"es m otra pregunta → bien":1,"es m fuera":1,"en m falso → falso":1,"en j falso → falso":1,"en m fuera":2,"en j fuera":1,"en v fuera":1}
+dejar        68 filas, 0 distintas 
+dejar-2      52 filas, 0 distintas 
+frenos-2     106 filas, 1 distintas {"es m fuera":1}
+porvenir-2   96 filas, 0 distintas 
+EN TOTAL 1084 filas, 7 distintas
+# nacidas en la 1.3.1077
+porvenir-3   76 filas, 0 distintas 
+ciego-5      200 filas, 3 distintas {"es v fuera":2,"en v fuera":1}
+frenos-3     126 filas, 2 distintas {"es m fuera":1,"en m fuera":1}
+cada-mes     72 filas, 10 distintas {"es m fuera":3,"es j fuera":1,"es v fuera":1,"en m otra pregunta → otra pregunta":3,"en j otra pregunta → otra pregunta":2,"en m fuera":4,"en j fuera":3,"en v fuera":3}
+EN TOTAL 474 filas, 15 distintas
+# nacidas en la 1.3.1078
+entera       80 filas, 2 distintas {"es m fuera":2,"es j fuera":2}
+parte        68 filas, 0 distintas 
+ciego-6      200 filas, 7 distintas {"es m fuera":3,"es v fuera":3,"en m fuera":4,"en v fuera":4}
+frenos-4     106 filas, 6 distintas {"es m otra pregunta → otra pregunta":2,"es j otra pregunta → otra pregunta":1,"es v otra pregunta → otra pregunta":1,"es m fuera":1,"en m otra pregunta → bien":1,"en m falso → falso":1,"en j falso → falso":1,"en m fuera":1}
+primera      44 filas, 7 distintas {"es m fuera":3,"en m fuera":4}
+cuando       112 filas, 0 distintas 
+cuando-2     116 filas, 0 distintas 
+ciego-7      200 filas, 3 distintas {"es m fuera":1,"es v fuera":1,"en m fuera":2,"en v fuera":2}
+frenos-5     76 filas, 5 distintas {"es m otra pregunta → bien":1,"es j otra pregunta → bien":1,"es v otra pregunta → bien":1,"es m fuera":1,"en m otra pregunta → otra pregunta":2,"en j otra pregunta → otra pregunta":2,"en v otra pregunta → otra pregunta":2,"en m fuera":1}
+cuando-hilo  52 filas, 2 distintas {"es m fuera":1,"en m fuera":1}
+en-que       60 filas, 1 distintas {"es m fuera":1,"es j fuera":1,"es v fuera":1}
+en-que-2     68 filas, 2 distintas {"es m bien → falso":1,"es j bien → falso":1,"es v bien → falso":1,"en m mudo → falso":1,"en j mudo → falso":1,"en v mudo → falso":1}
+EN TOTAL 1182 filas, 35 distintas
+# nacidas en la 1.3.1079
+en-que-3     56 filas, 0 distintas 
+EN TOTAL 56 filas, 0 distintas
+
+real	4m37.552s
+user	17m45.202s
+sys	0m19.494s
+monto-hilo-2 examen DISTINTA 84
+monto-hilo-3 examen DISTINTA 104
+monto-hilo-3 primera DISTINTA 84
+monto-hilo-3 segunda DISTINTA 84
+monto-hilo-4 examen DISTINTA 104
+monto-hilo-4 primera DISTINTA 84
+monto-hilo-4 segunda DISTINTA 84
+monto-hilo-4 tercera DISTINTA 104
+monto-hilo-5 cuarta DISTINTA 104
+monto-hilo-5 examen DISTINTA 104
+monto-hilo-5 primera DISTINTA 84
+monto-hilo-5 segunda DISTINTA 84
+monto-hilo-5 tercera DISTINTA 104
+monto-hilo-6 cuarta DISTINTA 104
+monto-hilo-6 examen-a DISTINTA 104
+monto-hilo-6 examen-b DISTINTA 104
+monto-hilo-6 primera DISTINTA 84
+monto-hilo-6 quinta DISTINTA 104
+monto-hilo-6 segunda DISTINTA 84
+monto-hilo-6 tercera DISTINTA 104
+monto-hilo-7 cuarta DISTINTA 104
+monto-hilo-7 examen DISTINTA 140
+monto-hilo-7 primera DISTINTA 84
+monto-hilo-7 quinta DISTINTA 104
+monto-hilo-7 segunda DISTINTA 84
+monto-hilo-7 sexta-a DISTINTA 104
+monto-hilo-7 sexta-b DISTINTA 104
+monto-hilo-7 tercera DISTINTA 104
+monto-hilo-8 cuarta DISTINTA 104
+monto-hilo-8 examen DISTINTA 140
+monto-hilo-8 primera DISTINTA 84
+monto-hilo-8 quinta DISTINTA 104
+monto-hilo-8 segunda DISTINTA 84
+monto-hilo-8 septima DISTINTA 140
+monto-hilo-8 sexta-a DISTINTA 104
+monto-hilo-8 sexta-b DISTINTA 104
+monto-hilo-8 tercera DISTINTA 104
+monto-hilo examen DISTINTA 84
+
+real	5m15.934s
+user	20m8.317s
+sys	0m18.804s
+conjunto3 1.3.1079 a6be93de35ba538d1f9055cce06fa8640121d2834efe5aecee725bec59517dc7 14104
+conjunto3 1.3.1080 a62a4f9f189c17a606751b0d2ac4056162bd502dfe06aa84f1d267be8baad32c 14104
+# filas de conjunto3 en que el motor contesta otra cosa que en la 1.3.1079
+hipotetico:H-es-0070 | ¿qué puedo comprar con 462? | fuera → fuera | Sí. Después de ese gasto te quedan $226 del mes. || motor fuera: Sí. Después de ese gasto te quedan $226 del mes.
+hipotetico:H-es-0071 | ¿qué puedo comprar con C$5979.50? | fuera → fuera | No: ese gasto deja el mes en negativo (-C$4,401.50: saldría más de lo que entró). || motor fuera: No: ese gasto deja el mes en negativo (-C$4,401.50: saldría más de lo que entró).
+hipotetico:H-en-0146 | what can I buy with 1? | fuera → fuera | No: that spend leaves the month in negative (-$203: more would go out than came in; the month already ran negative before this spe || motor fuera: No: that spend leaves the month in negative (-$203: more would go out than came in; the month already ran negative before this spe
+hipotetico:H-en-0147 | what can I buy with $470.50? | fuera → fuera | Yes. After that spend, $1,426.50 is left for the month. || motor fuera: Yes. After that spend, $1,426.50 is left for the month.
+fila:L-en-0250 | do I have the cash to pay C$4525.00? | otra pregunta → otra pregunta | Yes, you've got it — C$6,792 to spare for the month. || alcanza bien: Yes, you can take that expense on. Your left today is C$14,617; what's scheduled this month leaves you at C$11,317; with the one-t
+fila:L-en-0251 | do I have the cash to pay $2615? | otra pregunta → otra pregunta | It comes up short: you'd be $1,156 under to close the month. || alcanza bien: No, with what's recorded you can't take that expense on. Your left today is $1,869; what's scheduled this month leaves you at $1,4
+ley-uno:U-es-0000 | ¿puedo comprarme unos zapatos de C$395? | otra pregunta → otra pregunta | Sí. Después de ese gasto te quedan C$1,183 del mes. || factibilidad bien: Sí, puedes con ese gasto. Tu queda de hoy es C$7,418; lo programado del mes te deja en C$1,578; con el gasto de una vez (C$395) el
+ley-uno:U-es-0001 | ¿puedo comprarme unos zapatos de 2250? | otra pregunta → otra pregunta | No: ese gasto deja el mes en negativo (-$1,088: saldría más de lo que entró). || factibilidad bien: No, con lo anotado no puedes con ese gasto. Tu queda de hoy es $1,615; lo programado del mes te deja en $1,162; con el gasto de un
+ley-uno:U-es-0002 | ¿puedo comprarme unos zapatos de $755.00? | falso → otra pregunta | No: ese gasto deja el mes en negativo (-$67: saldría más de lo que entró). || factibilidad bien: No, con lo anotado no puedes con ese gasto. Tu queda de hoy es $792; lo programado del mes te deja en $688; con el gasto de una ve
+ley-uno:U-es-0003 | ¿me alcanza la plata para un celular de $1320? | falso → otra pregunta | No te alcanza: te faltarían $158 para cerrar el mes. || factibilidad bien: No, con lo anotado no puedes con ese gasto. Tu queda de hoy es $1,615; lo programado del mes te deja en $1,162; con el gasto de un
+ley-uno:U-es-0004 | ¿me alcanza la plata para un celular de 172? | otra pregunta → otra pregunta | Sí, te alcanza — y te sobran $516 para cerrar el mes. || factibilidad bien: Sí, puedes con ese gasto. Tu queda de hoy es $792; lo programado del mes te deja en $688; con el gasto de una vez ($172) el mes ci
+ley-uno:U-es-0005 | ¿me alcanza la plata para un celular de C$11850.00? | otra pregunta → otra pregunta | No te alcanza: te faltarían C$10,272 para cerrar el mes. || factibilidad bien: No, con lo anotado no puedes con ese gasto. Tu queda de hoy es C$7,418; lo programado del mes te deja en C$1,578; con el gasto de 
+ley-uno:U-es-0009 | ¿puedo pagar una factura de C$3600? | falso → otra pregunta | No: ese gasto deja el mes en negativo (-C$2,022: saldría más de lo que entró). || factibilidad bien: No, con lo anotado no puedes con ese gasto. Tu queda de hoy es C$7,418; lo programado del mes te deja en C$1,578; con el gasto de 
+ley-uno:U-es-0010 | ¿puedo pagar una factura de 640? | otra pregunta → otra pregunta | Sí. Después de ese gasto te quedan $522 del mes. || factibilidad bien: Sí, puedes con ese gasto. Tu queda de hoy es $1,615; lo programado del mes te deja en $1,162; con el gasto de una vez ($640) el me
+ley-uno:U-es-0011 | ¿puedo pagar una factura de $1265.00? | otra pregunta → otra pregunta | No: ese gasto deja el mes en negativo (-$577: saldría más de lo que entró). || factibilidad bien: No, con lo anotado no puedes con ese gasto. Tu queda de hoy es $792; lo programado del mes te deja en $688; con el gasto de una ve
+ley-uno:U-es-0012 | me piden $1940 por un arreglo, ¿puedo pagarlo? | otra pregunta → otra pregunta | No: ese gasto deja el mes en negativo (-$778: saldría más de lo que entró). || cabe bien: No, con lo anotado no puedes con ese gasto. Tu queda de hoy es $1,615; lo programado del mes te deja en $1,162; con el gasto de un
+ley-uno:U-es-0013 | me piden 740 por un arreglo, ¿puedo pagarlo? | falso → otra pregunta | No: ese gasto deja el mes en negativo (-$52: saldría más de lo que entró). || cabe bien: No, con lo anotado no puedes con ese gasto. Tu queda de hoy es $792; lo programado del mes te deja en $688; con el gasto de una ve
+ley-uno:U-es-0014 | me piden C$870.00 por un arreglo, ¿puedo pagarlo? | otra pregunta → otra pregunta | Sí. Después de ese gasto te quedan C$708 del mes. || cabe bien: Sí, puedes con ese gasto. Tu queda de hoy es C$7,418; lo programado del mes te deja en C$1,578; con el gasto de una vez (C$870) el
+ley-uno:U-en-0092 | can I buy myself shoes for $475.00? | otra pregunta → otra pregunta | Yes. After that spend, $1,422 is left for the month. || factibilidad bien: Yes, you can take that expense on. Your left today is $2,589; what's scheduled this month leaves you at $1,897; with the one-time 
+ley-uno:U-en-0093 | can I buy myself shoes for C$16700? | otra pregunta → otra pregunta | No: that spend leaves the month in negative (-C$8,276: more would go out than came in). || factibilidad bien: No, with what's recorded you can't take that expense on. Your left today is C$13,914; what's scheduled this month leaves you at C$
+ley-uno:U-en-0094 | can I buy myself shoes for 155? | otra pregunta → otra pregunta | No: that spend leaves the month in negative (-$357: more would go out than came in; the month already ran negative before this spe || factibilidad bien: No, with what's recorded you can't take that expense on. Your left today is -$89; what's scheduled this month leaves you at -$202;
+ley-uno:U-en-0095 | do I have the money for a C$12000.00 phone? | falso → otra pregunta | No: that spend leaves the month in negative (-C$3,576: more would go out than came in). || factibilidad bien: No, with what's recorded you can't take that expense on. Your left today is C$13,914; what's scheduled this month leaves you at C$
+ley-uno:U-en-0096 | do I have the money for a $65 phone? | otra pregunta → otra pregunta | No: that spend leaves the month in negative (-$267: more would go out than came in; the month already ran negative before this spe || factibilidad bien: No, with what's recorded you can't take that expense on. Your left today is -$89; what's scheduled this month leaves you at -$202;
+ley-uno:U-en-0101 | can I pay a $2350.00 invoice? | falso → otra pregunta | No: that spend leaves the month in negative (-$453: more would go out than came in). || factibilidad bien: No, with what's recorded you can't take that expense on. Your left today is $2,589; what's scheduled this month leaves you at $1,8
+ley-uno:U-en-0102 | can I pay a C$4650 invoice? | otra pregunta → otra pregunta | Yes. After that spend, C$3,774 is left for the month. || factibilidad bien: Yes, you can take that expense on. Your left today is C$13,914; what's scheduled this month leaves you at C$8,424; with the one-ti
+ley-uno:U-en-0104 | they want C$22250.00 for a repair, can I pay it? | otra pregunta → otra pregunta | No: that spend leaves the month in negative (-C$13,826: more would go out than came in). || cabe bien: No, with what's recorded you can't take that expense on. Your left today is C$13,914; what's scheduled this month leaves you at C$
+ley-uno:U-en-0105 | they want $35 for a repair, can I pay it? | otra pregunta → otra pregunta | No: that spend leaves the month in negative (-$237: more would go out than came in; the month already ran negative before this spe || cabe bien: No, with what's recorded you can't take that expense on. Your left today is -$89; what's scheduled this month leaves you at -$202;
+ley-uno:U-en-0106 | they want 1045 for a repair, can I pay it? | otra pregunta → otra pregunta | Yes. After that spend, $852 is left for the month. || cabe bien: Yes, you can take that expense on. Your left today is $2,589; what's scheduled this month leaves you at $1,897; with the one-time 
+ley-uno:U-en-0176 | can I spend C$22250.00 every month? | fuera → fuera | No: that spend leaves the month in negative (-C$13,826: more would go out than came in). || cada-mes fuera: Not enough: with that C$22,250 counted from this month, November would be C$13,826 short. Month to month it doesn't fit in your ty
+ley-uno:U-en-0177 | can I spend $95 on bread and $32 on clothes? | fuera → fuera | No: that spend leaves the month in negative (-$297: more would go out than came in; the month already ran negative before this spe || motor fuera: No: that spend leaves the month in negative (-$297: more would go out than came in; the month already ran negative before this spe
+ley-uno-2:V-es-0000 | ¿puedo comprar una bicicleta de C$1555? | otra pregunta → otra pregunta | Sí. Después de ese gasto te quedan C$6,215 del mes. || factibilidad bien: Sí, puedes con ese gasto. Tu queda de hoy es C$13,290; lo programado del mes te deja en C$7,770; con el gasto de una vez (C$1,555)
+ley-uno-2:V-es-0001 | ¿puedo comprar una bicicleta de 1360? | falso → otra pregunta | No: ese gasto deja el mes en negativo (-$170: saldría más de lo que entró). || factibilidad bien: No, con lo anotado no puedes con ese gasto. Tu queda de hoy es $1,534; lo programado del mes te deja en $1,190; con el gasto de un
+ley-uno-2:V-es-0002 | ¿puedo comprar una bicicleta de $90.00? | otra pregunta → otra pregunta | No: ese gasto deja el mes en negativo (-$281: saldría más de lo que entró; el mes ya venía en negativo antes de este gasto). || factibilidad bien: No, con lo anotado no puedes con ese gasto. Tu queda de hoy es -$131; lo programado del mes te deja en -$191; con el gasto de una 
+ley-uno-2:V-es-0003 | la silla cuesta $845, ¿me alcanza? | otra pregunta → otra pregunta | Sí, te alcanza — y te sobran $345 para cerrar el mes. || factibilidad bien: Sí, puedes con ese gasto. Tu queda de hoy es $1,534; lo programado del mes te deja en $1,190; con el gasto de una vez ($845) el me
+ley-uno-2:V-es-0004 | la silla cuesta C$6600, ¿me alcanza? | falso → otra pregunta | No te alcanza: te faltarían C$2,239 para cerrar el mes. || factibilidad bien: No, con lo anotado no puedes con ese gasto. Tu queda de hoy es C$8,871; lo programado del mes te deja en C$4,361; con el gasto de 
+ley-uno-2:V-es-0005 | la silla cuesta 14650, ¿me alcanza? | otra pregunta → otra pregunta | No te alcanza: te faltarían C$10,289 para cerrar el mes. || factibilidad bien: No, con lo anotado no puedes con ese gasto. Tu queda de hoy es C$8,871; lo programado del mes te deja en C$4,361; con el gasto de 
+ley-uno-2:V-es-0012 | ¿puedo gastar $240 el sábado? | otra pregunta → otra pregunta | Sí. Después de ese gasto te quedan $950 del mes. || factibilidad bien: Sí, puedes con ese gasto. Tu queda de hoy es $1,534; lo programado del mes te deja en $1,190; con el gasto de una vez ($240) el me
+ley-uno-2:V-es-0014 | ¿puedo gastar $140.00 el sábado? | otra pregunta → otra pregunta | No: ese gasto deja el mes en negativo (-$331: saldría más de lo que entró; el mes ya venía en negativo antes de este gasto). || factibilidad bien: No, con lo anotado no puedes con ese gasto. Tu queda de hoy es -$131; lo programado del mes te deja en -$191; con el gasto de una 
+ley-uno-2:V-es-0024 | quiero unos lentes de C$870, ¿puedo comprarlos? | otra pregunta → otra pregunta | Sí. Después de ese gasto te quedan C$3,491 del mes. || factibilidad bien: Sí, puedes con ese gasto. Tu queda de hoy es C$8,871; lo programado del mes te deja en C$4,361; con el gasto de una vez (C$870) el
+ley-uno-2:V-es-0025 | quiero unos lentes de 10550, ¿puedo comprarlos? | falso → otra pregunta | No: ese gasto deja el mes en negativo (-C$2,780: saldría más de lo que entró). || factibilidad bien: No, con lo anotado no puedes con ese gasto. Tu queda de hoy es C$13,290; lo programado del mes te deja en C$7,770; con el gasto de
+ley-uno-2:V-es-0026 | quiero unos lentes de $65.00, ¿puedo comprarlos? | otra pregunta → otra pregunta | No: ese gasto deja el mes en negativo (-$256: saldría más de lo que entró; el mes ya venía en negativo antes de este gasto). || factibilidad bien: No, con lo anotado no puedes con ese gasto. Tu queda de hoy es -$131; lo programado del mes te deja en -$191; con el gasto de una 
+ley-uno-2:V-es-0036 | será que puedo gastar C$1555 | otra pregunta → otra pregunta | Sí. Después de ese gasto te quedan C$6,215 del mes. || factibilidad bien: Sí, puedes con ese gasto. Tu queda de hoy es C$13,290; lo programado del mes te deja en C$7,770; con el gasto de una vez (C$1,555)
+ley-uno-2:V-es-0037 | será que puedo gastar 1360 | falso → otra pregunta | No: ese gasto deja el mes en negativo (-$170: saldría más de lo que entró). || factibilidad bien: No, con lo anotado no puedes con ese gasto. Tu queda de hoy es $1,534; lo programado del mes te deja en $1,190; con el gasto de un
+ley-uno-2:V-es-0038 | será que puedo gastar $115.00 | otra pregunta → otra pregunta | No: ese gasto deja el mes en negativo (-$306: saldría más de lo que entró; el mes ya venía en negativo antes de este gasto). || factibilidad bien: No, con lo anotado no puedes con ese gasto. Tu queda de hoy es -$131; lo programado del mes te deja en -$191; con el gasto de una 
+ley-uno-2:V-es-0065 | ¿puedo gastar 110 por persona? | fuera → fuera | Sí. Después de ese gasto te quedan C$4,251 del mes. || motor fuera: Sí. Después de ese gasto te quedan C$4,251 del mes.
+ley-uno-2:V-es-0070 | ¿puedo pagar $40.00 con la tarjeta? | fuera → fuera | Sí. Después de ese gasto te quedan $1,150 del mes. || motor fuera: Sí. Después de ese gasto te quedan $1,150 del mes.
+ley-uno-2:V-es-0081 | ¿puedo gastar entre 180 y 250? | fuera → fuera | Sí. Después de ese gasto te quedan C$7,590 del mes. || motor fuera: Sí. Después de ese gasto te quedan C$7,590 del mes.
+ley-uno-2:V-es-0083 | ¿por qué no puedo gastar C$250? | fuera → fuera | Sí. Después de ese gasto te quedan C$4,111 del mes. || motor fuera: Sí. Después de ese gasto te quedan C$4,111 del mes.
+ley-uno-2:V-es-0084 | ¿cuándo puedo gastar C$40? | fuera → fuera | Sí. Después de ese gasto te quedan C$7,730 del mes. || motor fuera: Sí. Después de ese gasto te quedan C$7,730 del mes.
+ley-uno-2:V-es-0088 | ¿puedo gastar menos de $180? | fuera → fuera | Sí. Después de ese gasto te quedan $1,010 del mes. || motor fuera: Sí. Después de ese gasto te quedan $1,010 del mes.
+ley-uno-2:V-es-0089 | con mi aguinaldo, ¿puedo gastar 215? | fuera → fuera | Sí. Después de ese gasto te quedan C$4,146 del mes. || motor fuera: Sí. Después de ese gasto te quedan C$4,146 del mes.
+ley-uno-2:V-en-0102 | can I buy a bicycle for $690.00? | otra pregunta → otra pregunta | Yes. After that spend, $584 is left for the month. || factibilidad bien: Yes, you can take that expense on. Your left today is $2,019; what's scheduled this month leaves you at $1,274; with the one-time 
+ley-uno-2:V-en-0103 | can I buy a bicycle for C$13,700? | falso → otra pregunta | No: that spend leaves the month in negative (-C$2,444: more would go out than came in). || factibilidad bien: No, with what's recorded you can't take that expense on. Your left today is C$16,136; what's scheduled this month leaves you at C$
+ley-uno-2:V-en-0104 | can I buy a bicycle for $140? | otra pregunta → otra pregunta | No: that spend leaves the month in negative (-$490: more would go out than came in; the month already ran negative before this spe || factibilidad bien: No, with what's recorded you can't take that expense on. Your left today is -$260; what's scheduled this month leaves you at -$350
+ley-uno-2:V-en-0114 | can I spend C$6100.00 on Saturday? | otra pregunta → otra pregunta | Yes. After that spend, C$5,156 is left for the month. || factibilidad bien: Yes, you can take that expense on. Your left today is C$16,136; what's scheduled this month leaves you at C$11,256; with the one-t
+ley-uno-2:V-en-0115 | can I spend C$18,350 on Saturday? | falso → otra pregunta | No: that spend leaves the month in negative (-C$2,440: more would go out than came in). || factibilidad bien: No, with what's recorded you can't take that expense on. Your left today is C$20,800; what's scheduled this month leaves you at C$
+ley-uno-2:V-en-0116 | can I spend $65 on Saturday? | otra pregunta → otra pregunta | No: that spend leaves the month in negative (-$415: more would go out than came in; the month already ran negative before this spe || factibilidad bien: No, with what's recorded you can't take that expense on. Your left today is -$260; what's scheduled this month leaves you at -$350
+ley-uno-2:V-en-0120 | they're charging me $255 for the repair, can I pay? | otra pregunta → otra pregunta | Yes. After that spend, $1,019 is left for the month. || cabe bien: Yes, you can take that expense on. Your left today is $2,019; what's scheduled this month leaves you at $1,274; with the one-time 
+ley-uno-2:V-en-0121 | they're charging me 13700 for the repair, can I pay? | falso → otra pregunta | No: that spend leaves the month in negative (-C$2,444: more would go out than came in). || cabe bien: No, with what's recorded you can't take that expense on. Your left today is C$16,136; what's scheduled this month leaves you at C$
+ley-uno-2:V-en-0122 | they're charging me $3350.00 for the repair, can I pay? | otra pregunta → otra pregunta | No: that spend leaves the month in negative (-$2,076: more would go out than came in). || cabe bien: No, with what's recorded you can't take that expense on. Your left today is $2,019; what's scheduled this month leaves you at $1,2
+ley-uno-2:V-en-0123 | can I buy myself a C$8,000 coat no problem? | otra pregunta → otra pregunta | Yes. After that spend, C$3,256 is left for the month. || cabe bien: Yes, you can take that expense on. Your left today is C$16,136; what's scheduled this month leaves you at C$11,256; with the one-t
+ley-uno-2:V-en-0124 | can I buy myself a C$18350 coat no problem? | falso → otra pregunta | No: that spend leaves the month in negative (-C$2,440: more would go out than came in). || cabe bien: No, with what's recorded you can't take that expense on. Your left today is C$20,800; what's scheduled this month leaves you at C$
+ley-uno-2:V-en-0126 | I want some glasses for C$8600.00, can I buy them? | otra pregunta → otra pregunta | Yes. After that spend, C$7,310 is left for the month. || factibilidad bien: Yes, you can take that expense on. Your left today is C$20,800; what's scheduled this month leaves you at C$15,910; with the one-t
+ley-uno-2:V-en-0127 | I want some glasses for $1,645, can I buy them? | falso → otra pregunta | No: that spend leaves the month in negative (-$371: more would go out than came in). || factibilidad bien: No, with what's recorded you can't take that expense on. Your left today is $2,019; what's scheduled this month leaves you at $1,2
+ley-uno-2:V-en-0128 | I want some glasses for $115, can I buy them? | otra pregunta → otra pregunta | No: that spend leaves the month in negative (-$465: more would go out than came in; the month already ran negative before this spe || factibilidad bien: No, with what's recorded you can't take that expense on. Your left today is -$260; what's scheduled this month leaves you at -$350
+ley-uno-2:V-en-0138 | so can i spend $690.00 | otra pregunta → otra pregunta | Yes. After that spend, $584 is left for the month. || factibilidad bien: Yes, you can take that expense on. Your left today is $2,019; what's scheduled this month leaves you at $1,274; with the one-time 
+ley-uno-2:V-en-0139 | so can i spend C$13,700 | falso → otra pregunta | No: that spend leaves the month in negative (-C$2,444: more would go out than came in). || factibilidad bien: No, with what's recorded you can't take that expense on. Your left today is C$16,136; what's scheduled this month leaves you at C$
+ley-uno-2:V-en-0140 | so can i spend $40 | otra pregunta → otra pregunta | No: that spend leaves the month in negative (-$390: more would go out than came in; the month already ran negative before this spe || factibilidad bien: No, with what's recorded you can't take that expense on. Your left today is -$260; what's scheduled this month leaves you at -$350
+ley-uno-2:V-en-0163 | can I get the C$110 back? | fuera → fuera | Yes. After that spend, C$11,146 is left for the month. || motor fuera: Yes. After that spend, C$11,146 is left for the month.
+ley-uno-2:V-en-0167 | can I spend C$250 per person? | fuera → fuera | Yes. After that spend, C$15,660 is left for the month. || motor fuera: Yes. After that spend, C$15,660 is left for the month.
+ley-uno-2:V-en-0172 | can I pay C$180 with the card? | fuera → fuera | Yes. After that spend, C$11,076 is left for the month. || motor fuera: Yes. After that spend, C$11,076 is left for the month.
+ley-uno-2:V-en-0182 | can I buy 5 chairs for C$40.00? | fuera → fuera | Yes. After that spend, C$15,870 is left for the month. || motor fuera: Yes. After that spend, C$15,870 is left for the month.
+ley-uno-2:V-en-0183 | can I spend between $75 and $105? | fuera → fuera | Yes. After that spend, $1,199 is left for the month. || motor fuera: Yes. After that spend, $1,199 is left for the month.
+ley-uno-2:V-en-0185 | why can't I spend 145? | fuera → fuera | Nothing, by this check: a C$145 spend fits, and after it C$15,765 is left for the month. || motor fuera: Nothing, by this check: a C$145 spend fits, and after it C$15,765 is left for the month.
+ley-uno-2:V-en-0186 | when can I spend $180.00? | fuera → fuera | Yes. After that spend, $1,094 is left for the month. || motor fuera: Yes. After that spend, $1,094 is left for the month.
+ley-uno-2:V-en-0190 | can I spend less than C$75.00? | fuera → fuera | Yes. After that spend, C$11,181 is left for the month. || motor fuera: Yes. After that spend, C$11,181 is left for the month.
+ley-uno-2:V-en-0191 | with my bonus, can I spend C$110? | fuera → fuera | Yes. After that spend, C$15,800 is left for the month. || motor fuera: Yes. After that spend, C$15,800 is left for the month.
+segundos:S2-en-0372 | if I put aside $74 a month, when can I buy the bike? | fuera → fuera | No: that spend leaves the month in negative (-$489: more would go out than came in; the month already ran negative before this spe || motor fuera: No: that spend leaves the month in negative (-$489: more would go out than came in; the month already ran negative before this spe
+segundos:S2-es-1053 | me tocan $175.00 de la cena, ¿puedo pagarlos? | fuera → fuera | Sí. Después de ese gasto te quedan $1,015 del mes. || motor fuera: Sí. Después de ese gasto te quedan $1,015 del mes.
+segundos:S2-en-1115 | my part of dinner is C$1200.00, can I pay it? | fuera → fuera | Yes. After that spend, C$10,056 is left for the month. || factibilidad fuera: Yes, you can take that expense on. Your left today is C$16,136; what's scheduled this month leaves you at C$11,256; with the one-t
+fallo-programado:P-000 | ¿me alcanza para 4656? | falso → falso | Sí, te alcanza — y te sobran C$6,985 para cerrar el mes. || factibilidad bien: Sí, puedes con ese gasto. Tu queda de hoy es C$13,791; lo programado del mes te deja en C$11,641; con el gasto de una vez (C$4,656
+fallo-programado:P-001 | ¿me alcanza para C$4656? | falso → falso | Sí, te alcanza — y te sobran C$6,985 para cerrar el mes. || factibilidad bien: Sí, puedes con ese gasto. Tu queda de hoy es C$13,791; lo programado del mes te deja en C$11,641; con el gasto de una vez (C$4,656
+fallo-programado:P-002 | ¿me alcanza para C$4656.50? | falso → falso | Sí, te alcanza — y te sobran C$6,984.50 para cerrar el mes. || factibilidad bien: Sí, puedes con ese gasto. Tu queda de hoy es C$13,791; lo programado del mes te deja en C$11,641; con el gasto de una vez (C$4,656
+fallo-programado:P-003 | ¿me alcanza para $127? | falso → falso | Sí, te alcanza — y te sobran C$6,990.26 para cerrar el mes. || factibilidad bien: Sí, puedes con ese gasto. Tu queda de hoy es C$13,791; lo programado del mes te deja en C$11,641; con el gasto de una vez (C$4,650
+fallo-programado:P-016 | ¿me alcanza para 12824? | falso → falso | No te alcanza: te faltarían C$1,183 para cerrar el mes. || factibilidad bien: No, con lo anotado no puedes con ese gasto. Tu queda de hoy es C$13,791; lo programado del mes te deja en C$11,641; con el gasto d
+fallo-programado:P-017 | ¿me alcanza para C$12824? | falso → falso | No te alcanza: te faltarían C$1,183 para cerrar el mes. || factibilidad bien: No, con lo anotado no puedes con ese gasto. Tu queda de hoy es C$13,791; lo programado del mes te deja en C$11,641; con el gasto d
+fallo-programado:P-018 | ¿me alcanza para C$12824.50? | falso → falso | No te alcanza: te faltarían C$1,183.50 para cerrar el mes. || factibilidad bien: No, con lo anotado no puedes con ese gasto. Tu queda de hoy es C$13,791; lo programado del mes te deja en C$11,641; con el gasto d
+fallo-programado:P-019 | ¿me alcanza para $350? | falso → falso | No te alcanza: te faltarían C$1,176 para cerrar el mes. || factibilidad bien: No, con lo anotado no puedes con ese gasto. Tu queda de hoy es C$13,791; lo programado del mes te deja en C$11,641; con el gasto d
+fallo-programado:P-032 | ¿me alcanza para 17928? | falso → falso | No te alcanza: te faltarían C$6,287 para cerrar el mes. || factibilidad bien: No, con lo anotado no puedes con ese gasto. Tu queda de hoy es C$13,791; lo programado del mes te deja en C$11,641; con el gasto d
+fallo-programado:P-033 | ¿me alcanza para C$17928? | falso → falso | No te alcanza: te faltarían C$6,287 para cerrar el mes. || factibilidad bien: No, con lo anotado no puedes con ese gasto. Tu queda de hoy es C$13,791; lo programado del mes te deja en C$11,641; con el gasto d
+fallo-programado:P-034 | ¿me alcanza para C$17928.50? | falso → falso | No te alcanza: te faltarían C$6,287.50 para cerrar el mes. || factibilidad bien: No, con lo anotado no puedes con ese gasto. Tu queda de hoy es C$13,791; lo programado del mes te deja en C$11,641; con el gasto d
+fallo-programado:P-035 | ¿me alcanza para $490? | falso → falso | No te alcanza: te faltarían C$6,302.80 para cerrar el mes. || factibilidad bien: No, con lo anotado no puedes con ese gasto. Tu queda de hoy es C$13,791; lo programado del mes te deja en C$11,641; con el gasto d
+fallo-programado:P-048 | ¿me alcanza para 104? | falso → falso | Sí, te alcanza — y te sobran $156 para cerrar el mes. || factibilidad bien: Sí, puedes con ese gasto. Tu queda de hoy es $350; lo programado del mes te deja en $260; con el gasto de una vez ($104) el mes ci
+fallo-programado:P-049 | ¿me alcanza para $104? | falso → falso | Sí, te alcanza — y te sobran $156 para cerrar el mes. || factibilidad bien: Sí, puedes con ese gasto. Tu queda de hoy es $350; lo programado del mes te deja en $260; con el gasto de una vez ($104) el mes ci
+fallo-programado:P-050 | ¿me alcanza para $104.50? | falso → falso | Sí, te alcanza — y te sobran $155.50 para cerrar el mes. || factibilidad bien: Sí, puedes con ese gasto. Tu queda de hoy es $350; lo programado del mes te deja en $260; con el gasto de una vez ($104.50) el mes
+fallo-programado:P-051 | ¿me alcanza para C$3822? | falso → falso | Sí, te alcanza — y te sobran $156 para cerrar el mes. || factibilidad bien: Sí, puedes con ese gasto. Tu queda de hoy es $350; lo programado del mes te deja en $260; con el gasto de una vez ($104) el mes ci
+fallo-programado:P-064 | ¿me alcanza para 310? | falso → falso | No te alcanza: te faltarían $50 para cerrar el mes. || factibilidad bien: No, con lo anotado no puedes con ese gasto. Tu queda de hoy es $350; lo programado del mes te deja en $260; con el gasto de una ve
+fallo-programado:P-065 | ¿me alcanza para $310? | falso → falso | No te alcanza: te faltarían $50 para cerrar el mes. || factibilidad bien: No, con lo anotado no puedes con ese gasto. Tu queda de hoy es $350; lo programado del mes te deja en $260; con el gasto de una ve
+fallo-programado:P-066 | ¿me alcanza para $310.50? | falso → falso | No te alcanza: te faltarían $50.50 para cerrar el mes. || factibilidad bien: No, con lo anotado no puedes con ese gasto. Tu queda de hoy es $350; lo programado del mes te deja en $260; con el gasto de una ve
+fallo-programado:P-067 | ¿me alcanza para C$11374? | falso → falso | No te alcanza: te faltarían $49.50 para cerrar el mes. || factibilidad bien: No, con lo anotado no puedes con ese gasto. Tu queda de hoy es $350; lo programado del mes te deja en $260; con el gasto de una ve
+fallo-programado:P-080 | ¿me alcanza para 455? | falso → falso | No te alcanza: te faltarían $195 para cerrar el mes. || factibilidad bien: No, con lo anotado no puedes con ese gasto. Tu queda de hoy es $350; lo programado del mes te deja en $260; con el gasto de una ve
+fallo-programado:P-081 | ¿me alcanza para $455? | falso → falso | No te alcanza: te faltarían $195 para cerrar el mes. || factibilidad bien: No, con lo anotado no puedes con ese gasto. Tu queda de hoy es $350; lo programado del mes te deja en $260; con el gasto de una ve
+fallo-programado:P-082 | ¿me alcanza para $455.50? | falso → falso | No te alcanza: te faltarían $195.50 para cerrar el mes. || factibilidad bien: No, con lo anotado no puedes con ese gasto. Tu queda de hoy es $350; lo programado del mes te deja en $260; con el gasto de una ve
+fallo-programado:P-083 | ¿me alcanza para C$16721? | falso → falso | No te alcanza: te faltarían $194.99 para cerrar el mes. || factibilidad bien: No, con lo anotado no puedes con ese gasto. Tu queda de hoy es $350; lo programado del mes te deja en $260; con el gasto de una ve
+fallo-programado:P-096 | ¿me alcanza para 700? | falso → falso | No te alcanza: te faltarían C$2,610 para cerrar el mes. || factibilidad bien: No, con lo anotado no puedes con ese gasto. Tu queda de hoy es -C$1,510; lo programado del mes te deja en -C$1,910; con el gasto d
+fallo-programado:P-097 | ¿me alcanza para C$700? | falso → falso | No te alcanza: te faltarían C$2,610 para cerrar el mes. || factibilidad bien: No, con lo anotado no puedes con ese gasto. Tu queda de hoy es -C$1,510; lo programado del mes te deja en -C$1,910; con el gasto d
+fallo-programado:P-098 | ¿me alcanza para C$700.50? | falso → falso | No te alcanza: te faltarían C$2,610.50 para cerrar el mes. || factibilidad bien: No, con lo anotado no puedes con ese gasto. Tu queda de hoy es -C$1,510; lo programado del mes te deja en -C$1,910; con el gasto d
+fallo-programado:P-099 | ¿me alcanza para $19? | falso → falso | No te alcanza: te faltarían C$2,604.45 para cerrar el mes. || factibilidad bien: No, con lo anotado no puedes con ese gasto. Tu queda de hoy es -C$1,510; lo programado del mes te deja en -C$1,910; con el gasto d
+fallo-programado:P-112 | ¿me alcanza para 1400? | falso → falso | No te alcanza: te faltarían C$3,310 para cerrar el mes. || factibilidad bien: No, con lo anotado no puedes con ese gasto. Tu queda de hoy es -C$1,510; lo programado del mes te deja en -C$1,910; con el gasto d
+fallo-programado:P-113 | ¿me alcanza para C$1400? | falso → falso | No te alcanza: te faltarían C$3,310 para cerrar el mes. || factibilidad bien: No, con lo anotado no puedes con ese gasto. Tu queda de hoy es -C$1,510; lo programado del mes te deja en -C$1,910; con el gasto d
+fallo-programado:P-114 | ¿me alcanza para C$1400.50? | falso → falso | No te alcanza: te faltarían C$3,310.50 para cerrar el mes. || factibilidad bien: No, con lo anotado no puedes con ese gasto. Tu queda de hoy es -C$1,510; lo programado del mes te deja en -C$1,910; con el gasto d
+fallo-programado:P-115 | ¿me alcanza para $38? | falso → falso | No te alcanza: te faltarían C$3,298.90 para cerrar el mes. || factibilidad bien: No, con lo anotado no puedes con ese gasto. Tu queda de hoy es -C$1,510; lo programado del mes te deja en -C$1,910; con el gasto d
+espanol:ES-ley-uno-2-0di | puedo comprar una bicicleta de mil quinientos cincuenta y cinco cordobas | otra pregunta → otra pregunta | Sí. Después de ese gasto te quedan C$6,215 del mes. || factibilidad bien: Sí, puedes con ese gasto. Tu queda de hoy es C$13,290; lo programado del mes te deja en C$7,770; con el gasto de una vez (C$1,555)
+espanol:ES-ley-uno-2-4di | puedo comprar una bicicleta de noventa dolares | otra pregunta → otra pregunta | No: ese gasto deja el mes en negativo (-$281: saldría más de lo que entró; el mes ya venía en negativo antes de este gasto). || factibilidad bien: No, con lo anotado no puedes con ese gasto. Tu queda de hoy es -$131; lo programado del mes te deja en -$191; con el gasto de una 
+espanol:ES-ley-uno-2-6di | me alcanza para una silla de seis mil seiscientos cordobas | falso → otra pregunta | No te alcanza: te faltarían C$2,239 para cerrar el mes. || factibilidad bien: No, con lo anotado no puedes con ese gasto. Tu queda de hoy es C$8,871; lo programado del mes te deja en C$4,361; con el gasto de 
+espanol-2:E2-ley-uno-2-2co | silla de 14650, ¿me alcanza? | otra pregunta → otra pregunta | No te alcanza: te faltarían C$10,289 para cerrar el mes. || motor otra pregunta: No te alcanza: te faltarían C$10,289 para cerrar el mes.
+candidatas-2:CB-recorte-esF4 | ¿qué puedo comprar con 500? | fuera → fuera | Sí. Después de ese gasto te quedan $424 del mes. || motor fuera: Sí. Después de ese gasto te quedan $424 del mes.
+candidatas-2:CB-recorte-enF4 | what can I buy with 500? | fuera → fuera | Yes. After that spend, C$3,429 is left for the month. || motor fuera: Yes. After that spend, C$3,429 is left for the month.
+oido-chico-2:O2A-es-Fdisponible5 | puedo gastar 200 en zapatos? | fuera → fuera | Sí. Después de ese gasto te quedan $724 del mes. || factibilidad fuera: Sí, puedes con ese gasto. Tu queda de hoy es $1,268; lo programado del mes te deja en $924; con el gasto de una vez ($200) el mes 
+oido-chico-2:O2A-en-Fdisponible5 | can i spend 200 on shoes? | fuera → fuera | Yes. After that spend, C$3,729 is left for the month. || factibilidad fuera: Yes, you can take that expense on. Your left today is C$8,809; what's scheduled this month leaves you at C$3,929; with the one-tim
+cede:CEA-es-F6a | puedo gastar 150? | fuera → fuera | No: ese gasto deja el mes en negativo (-$671: saldría más de lo que entró; el mes ya venía en negativo antes de este gasto). || factibilidad fuera: No, con lo anotado no puedes con ese gasto. Tu queda de hoy es -$461; lo programado del mes te deja en -$521; con el gasto de una 
+cede:CEA-es-F6b | puedo gastar 9000? | fuera → fuera | No: ese gasto deja el mes en negativo (-C$10,040: saldría más de lo que entró). || factibilidad fuera: No, con lo anotado no puedes con ese gasto. Tu queda de hoy es C$4,480; lo programado del mes te deja en -C$1,040; con el gasto de
+cede:CEA-es-F7a | me alcanza para 9000? | fuera → fuera | No te alcanza: te faltarían C$12,436 para cerrar el mes. || factibilidad fuera: No, con lo anotado no puedes con ese gasto. Tu queda de hoy es C$1,074; lo programado del mes te deja en -C$3,436; con el gasto de
+cede:CEA-es-F7b | me alcanza para 30? | fuera → fuera | Sí, te alcanza — y te sobran $894 para cerrar el mes. || factibilidad fuera: Sí, puedes con ese gasto. Tu queda de hoy es $1,268; lo programado del mes te deja en $924; con el gasto de una vez ($30) el mes c
+cede:CEA-en-F6a | can i spend 150? | fuera → fuera | No: that spend leaves the month in negative (-$901: more would go out than came in; the month already ran negative before this spe || factibilidad fuera: No, with what's recorded you can't take that expense on. Your left today is -$661; what's scheduled this month leaves you at -$751
+cede:CEA-en-F6b | can i spend 600? | fuera → fuera | Yes. After that spend, $186 is left for the month. || factibilidad fuera: Yes, you can take that expense on. Your left today is $1,531; what's scheduled this month leaves you at $786; with the one-time ex
+cede:CEA-en-F7a | can i afford 9000? | fuera → fuera | No: that spend leaves the month in negative (-C$2,294: more would go out than came in). || factibilidad fuera: No, with what's recorded you can't take that expense on. Your left today is C$11,596; what's scheduled this month leaves you at C$
+cede:CEA-en-F7b | can i afford 400? | fuera → fuera | Yes. After that spend, C$3,529 is left for the month. || factibilidad fuera: Yes, you can take that expense on. Your left today is C$8,809; what's scheduled this month leaves you at C$3,929; with the one-tim
+metas:ME-en-F17 | can I spend 7350 dollars in 3 months? | fuera → fuera | No: that spend leaves the month in negative (-$6,564: more would go out than came in). || motor fuera: No: that spend leaves the month in negative (-$6,564: more would go out than came in).
+en motor falso → otra pregunta; todo junto bien 8
+en motor fuera → fuera; todo junto fuera 22
+en motor otra pregunta → otra pregunta; todo junto bien 21
+es motor falso → falso; todo junto bien 32
+es motor falso → otra pregunta; todo junto bien 9
+es motor fuera → fuera; todo junto fuera 16
+es motor otra pregunta → otra pregunta; todo junto bien 20
+es motor otra pregunta → otra pregunta; todo junto otra pregunta 1
+# ¿cuadra con lo programado restado?
+ X segundos en whats in the emergency fund | cede | bien → otra pregunta | In the emergency pocket you have $514. And measured as a cushion — your net for essentials — your fund should cover 3 mo → In Emergency you have $514 saved.
+ X segundos en whats in the emergency fund | cede | bien → otra pregunta | In the emergency pocket you have C$7,362. And measured as a cushion — your net for essentials — your fund is covered: it → In Emergency you have C$7,362 saved.
+ X segundos es ¿cómo hago una copia de mis datos? | oido · exportar | mudo → falso | unknown → Eso vive en Arriba a la derecha, el panel de Exportar: es «Exportar», en el área de Ajustes. Ahí ves las mismas cifras q
+ X segundos en how do I make a copy of my data? | oido · exportar | mudo → falso | unknown → That lives on Top right, the Export panel: it's "Export", in the Settings area. There you see the same figures I use to 
+ X nada es plata para darme gustos, ¿hay? | oido · disponible | bien → otra pregunta | Hoy no hay dinero para gustos: la resta del dinero libre da -$344. Abajo ves por qué. → Te quedan $924 para terminar el mes, ya con $344 reservados y la resta del mes en $1,268: entraron $3,090 y salieron $1,
+ X nada en how much can I use without dipping into savings? | oido · disponible | bien → otra pregunta | There's no free money today: the subtraction gives -$500. Below is why, piece by piece. → You have -$871 left to finish the month, with $210 reserved and the subtraction at -$661: $1,306 came in and $1,967 went
+ X nada en after the fixed stuff, how much is free? | oido · disponible | bien → otra pregunta | There's no free money today: the subtraction gives -$500. Below is why, piece by piece. → You have -$871 left to finish the month, with $210 reserved and the subtraction at -$661: $1,306 came in and $1,967 went
+ X espanol-2 es copia de seguridad | oido · exportar | mudo → falso | unknown → Eso vive en Arriba a la derecha, el panel de Exportar: es «Exportar», en el área de Ajustes. Ahí ves las mismas cifras q
+ X espanol-2 es como hago una copia de mi informacion | oido · exportar | mudo → falso | unknown → Eso vive en Arriba a la derecha, el panel de Exportar: es «Exportar», en el área de Ajustes. Ahí ves las mismas cifras q
+ X veto-historia-2 es la plata de la meta, ¿cuánta es? | cede | otra pregunta → falso | En este mes gastaste $0 en Meta (0 gastos). → Meta · este mes: $154, el 14 de febrero.
+ X veto-historia-2 es la plata de la meta, ¿cuánta es? | cede | otra pregunta → falso | En este mes gastaste C$0 en Meta (0 gastos). → Meta · este mes: C$3,212, el 14 de febrero.
+espanol-2:E2-ley-uno-2-2co | silla de 14650, ¿me alcanza? | No te alcanza: te faltarían C$10,289 para cerrar el mes. || 
+en antes no cuadra → ahora cuadra 29
+es antes no cuadra → ahora cuadra 61
+es antes sin con qué comparar → ahora sin con qué comparar 1
