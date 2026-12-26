@@ -1,0 +1,7 @@
+# Sello B · 2026-12-26T05:54:05Z · pieza, junto, corredor y pronóstico (con las seis frases ya vistas, declaradas), antes de correr
+a6bffceccbbe9297a85bd1aee797870134981d1a2e41cc12792f5b7372e4a5c2  pieza.ts
+30a547666e32e21815f257b7e40f1fe76fa7f5dffb3a0ce1fb7f80a436277b27  junto.ts
+7eb3476c341b9096bd26cee09454be7ade9e17598ae055ac82f86abf61e88be2  corre.ts
+d251c8b9d94603914face57465a49107c58f5cdd6635b3b244a4d9b578a164e8  entera.test.ts
+9640c870f4aa62e3f58195c9cfb957fd134a7812b6112d03f2ef5f56eef2ba45  PRONOSTICO.md
+bb25fd1872e668ab51751a3f29691d4f8bb7ae7a99d6ad3b31d42c0ddda46e55  ../cada-mes/junto.ts
