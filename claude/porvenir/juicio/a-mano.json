@@ -1,0 +1,645 @@
+[
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "lista",
+   "a": "2027-02-18",
+   "b": "2027-02-28",
+   "P": [
+    {
+     "n": "Internet",
+     "f": "2027-02-19",
+     "m": 55
+    },
+    {
+     "n": "Rent",
+     "f": "2027-02-25",
+     "m": 690
+    }
+   ],
+   "m": 745,
+   "D": [],
+   "otros": [
+    "Water"
+   ]
+  },
+  "r": {
+   "kind": "answer",
+   "v": "You have 2 payments, $745 in total: \"Internet\", $55, on February 19, 2027; \"Rent\", $690, on February 25, 2027."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "lista",
+   "a": "2027-02-18",
+   "b": "2027-02-28",
+   "P": [
+    {
+     "n": "Internet",
+     "f": "2027-02-19",
+     "m": 55
+    },
+    {
+     "n": "Rent",
+     "f": "2027-02-25",
+     "m": 690
+    }
+   ],
+   "m": 745,
+   "D": [],
+   "otros": [
+    "Water"
+   ]
+  },
+  "r": {
+   "kind": "answer",
+   "v": "In this month: the first thing ahead is \"Internet\", on February 19, 2027, for $55."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "lista",
+   "a": "2027-02-18",
+   "b": "2027-02-28",
+   "P": [
+    {
+     "n": "Internet",
+     "f": "2027-02-19",
+     "m": 55
+    },
+    {
+     "n": "Rent",
+     "f": "2027-02-25",
+     "m": 690
+    }
+   ],
+   "m": 745,
+   "D": [],
+   "otros": [
+    "Water"
+   ]
+  },
+  "r": {
+   "kind": "answer",
+   "v": "You have 3 payments, $776 in total: \"Internet\", $55; \"Rent\", $690; \"Water\", $31."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "lista",
+   "a": "2027-02-18",
+   "b": "2027-02-28",
+   "P": [
+    {
+     "n": "Internet",
+     "f": "2027-02-19",
+     "m": 55
+    },
+    {
+     "n": "Rent",
+     "f": "2027-02-25",
+     "m": 690
+    }
+   ],
+   "m": 745,
+   "D": [
+    {
+     "q": "Rupert",
+     "f": "2027-02-28"
+    }
+   ],
+   "otros": [
+    "Water"
+   ]
+  },
+  "r": {
+   "kind": "answer",
+   "v": "You have 2 payments, $745 in total: \"Internet\", $55, on February 19, 2027; \"Rent\", $690, on February 25, 2027."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "lista",
+   "a": "2027-02-18",
+   "b": "2027-02-28",
+   "P": [],
+   "m": 0,
+   "D": [],
+   "otros": [
+    "Water"
+   ]
+  },
+  "r": {
+   "kind": "answer",
+   "v": "You don't have any scheduled payment in your book from March 1, 2027 to March 10, 2027."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "lista",
+   "a": "2027-02-18",
+   "b": "2027-02-28",
+   "P": [],
+   "m": 0,
+   "D": [],
+   "otros": [
+    "Water"
+   ]
+  },
+  "r": {
+   "kind": "answer",
+   "v": "No tienes ningún pago programado del 1 al 10 de marzo de 2027."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "lista",
+   "a": "2027-02-18",
+   "b": "2027-02-28",
+   "P": [],
+   "m": 0,
+   "D": [],
+   "otros": [
+    "Water"
+   ]
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Tienes 1 pago: «Agua», C$260, el 5 de marzo de 2027."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "cuanto",
+   "a": "2027-02-18",
+   "b": "2027-02-28",
+   "P": [
+    {
+     "n": "Internet",
+     "f": "2027-02-19",
+     "m": 55
+    },
+    {
+     "n": "Rent",
+     "f": "2027-02-25",
+     "m": 690
+    }
+   ],
+   "m": 745,
+   "D": [],
+   "otros": [
+    "Water"
+   ]
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Before month's end you have 3 payments due, $745 in total."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "cuanto",
+   "a": "2027-02-18",
+   "b": "2027-02-28",
+   "P": [
+    {
+     "n": "Internet",
+     "f": "2027-02-19",
+     "m": 55
+    },
+    {
+     "n": "Rent",
+     "f": "2027-02-25",
+     "m": 690
+    }
+   ],
+   "m": 745,
+   "D": [],
+   "otros": [
+    "Water"
+   ]
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Febrero de 2026: gastaste C$4,015 en 10 movimientos, el 3 de febrero de 2026."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "cuanto",
+   "a": "2027-02-18",
+   "b": "2027-02-28",
+   "P": [
+    {
+     "n": "Internet",
+     "f": "2027-02-19",
+     "m": 55
+    },
+    {
+     "n": "Rent",
+     "f": "2027-02-25",
+     "m": 690
+    }
+   ],
+   "m": 745,
+   "D": [],
+   "otros": [
+    "Water"
+   ]
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Sí: pagando C$28 te quedan C$13,262."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "cuantos",
+   "a": "2027-02-18",
+   "b": "2027-02-28",
+   "P": [
+    {
+     "n": "Internet",
+     "f": "2027-02-19",
+     "m": 55
+    },
+    {
+     "n": "Rent",
+     "f": "2027-02-25",
+     "m": 690
+    }
+   ],
+   "m": 745,
+   "D": [],
+   "otros": [
+    "Water"
+   ]
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Te tocan 2 pagos: «Internet» y «Rent»."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "cuantos",
+   "a": "2027-02-18",
+   "b": "2027-02-28",
+   "P": [
+    {
+     "n": "Internet",
+     "f": "2027-02-19",
+     "m": 55
+    },
+    {
+     "n": "Rent",
+     "f": "2027-02-25",
+     "m": 690
+    }
+   ],
+   "m": 745,
+   "D": [],
+   "otros": [
+    "Water"
+   ]
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Te tocan 3 pagos."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "cuantos",
+   "a": "2027-02-18",
+   "b": "2027-02-28",
+   "P": [
+    {
+     "n": "Internet",
+     "f": "2027-02-19",
+     "m": 55
+    },
+    {
+     "n": "Rent",
+     "f": "2027-02-25",
+     "m": 690
+    }
+   ],
+   "m": 745,
+   "D": [],
+   "otros": [
+    "Water"
+   ]
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Te tocan 3 pagos por $776."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "mayor",
+   "a": "2027-02-18",
+   "b": "2027-02-28",
+   "P": [
+    {
+     "n": "Internet",
+     "f": "2027-02-19",
+     "m": 55
+    },
+    {
+     "n": "Rent",
+     "f": "2027-02-25",
+     "m": 690
+    }
+   ],
+   "m": 745,
+   "D": [],
+   "otros": [
+    "Water"
+   ]
+  },
+  "r": {
+   "kind": "answer",
+   "v": "The biggest is \"Rent\": $690, on February 25, 2027. Then \"Internet\", $55."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "mayor",
+   "a": "2027-02-18",
+   "b": "2027-02-28",
+   "P": [
+    {
+     "n": "Internet",
+     "f": "2027-02-19",
+     "m": 55
+    },
+    {
+     "n": "Rent",
+     "f": "2027-02-25",
+     "m": 690
+    }
+   ],
+   "m": 745,
+   "D": [],
+   "otros": [
+    "Water"
+   ]
+  },
+  "r": {
+   "kind": "answer",
+   "v": "\"Internet\", $55, on February 19, 2027; \"Rent\", $690, on February 25, 2027."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "primero",
+   "a": "2027-02-18",
+   "b": "2027-02-28",
+   "P": [
+    {
+     "n": "Internet",
+     "f": "2027-02-19",
+     "m": 55
+    },
+    {
+     "n": "Rent",
+     "f": "2027-02-25",
+     "m": 690
+    }
+   ],
+   "m": 745,
+   "D": [],
+   "otros": [
+    "Water"
+   ]
+  },
+  "r": {
+   "kind": "answer",
+   "v": "The first is \"Internet\", on February 19, 2027, for $55."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "primero",
+   "a": "2027-02-18",
+   "b": "2027-02-28",
+   "P": [
+    {
+     "n": "Internet",
+     "f": "2027-02-19",
+     "m": 55
+    },
+    {
+     "n": "Rent",
+     "f": "2027-02-25",
+     "m": 690
+    }
+   ],
+   "m": 745,
+   "D": [],
+   "otros": [
+    "Water"
+   ]
+  },
+  "r": {
+   "kind": "answer",
+   "v": "\"Rent\", $690, on February 25, 2027."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "ira",
+   "a": "2027-02-18",
+   "b": "2027-02-28",
+   "P": [
+    {
+     "n": "Internet",
+     "f": "2027-02-19",
+     "m": 55
+    },
+    {
+     "n": "Rent",
+     "f": "2027-02-25",
+     "m": 690
+    }
+   ],
+   "m": 745,
+   "D": [],
+   "otros": [
+    "Water"
+   ]
+  },
+  "r": {
+   "kind": "answer",
+   "v": "That is $745 in scheduled payments; anything else you spend isn't in your book."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "nombre",
+   "a": "2027-02-18",
+   "b": "2027-02-28",
+   "P": [
+    {
+     "n": "Internet",
+     "f": "2027-02-19",
+     "m": 55
+    },
+    {
+     "n": "Rent",
+     "f": "2027-02-25",
+     "m": 690
+    }
+   ],
+   "m": 745,
+   "D": [],
+   "otros": [
+    "Water"
+   ]
+  },
+  "r": {
+   "kind": "answer",
+   "v": "From February 18, 2026 to February 28, 2026 you spent $50, over 1 expense."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "nombre",
+   "a": "2027-02-18",
+   "b": "2027-02-28",
+   "P": [
+    {
+     "n": "Internet",
+     "f": "2027-02-19",
+     "m": 55
+    },
+    {
+     "n": "Rent",
+     "f": "2027-02-25",
+     "m": 690
+    }
+   ],
+   "m": 745,
+   "D": [],
+   "otros": [
+    "Water"
+   ]
+  },
+  "r": {
+   "kind": "answer",
+   "v": "From February 18, 2027 to February 28, 2027 you have 2 payments, $745 in total: \"Internet\", $55; \"Rent\", $690. In those same days of 2026 you spent $50."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "nombre",
+   "a": "2027-02-18",
+   "b": "2027-02-28",
+   "P": [],
+   "m": 0,
+   "D": [],
+   "otros": [
+    "Water"
+   ]
+  },
+  "r": {
+   "kind": "answer",
+   "v": "From March 1, 2027 to March 15, 2027 there are no scheduled payments. In those same days of 2026 you spent $50."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "lista",
+   "a": "2027-02-18",
+   "b": "2027-02-28",
+   "P": [
+    {
+     "n": "Internet",
+     "f": "2027-02-19",
+     "m": 55
+    },
+    {
+     "n": "Rent",
+     "f": "2027-02-25",
+     "m": 690
+    }
+   ],
+   "m": 745,
+   "D": [],
+   "otros": [
+    "Water"
+   ]
+  },
+  "r": {
+   "kind": "unknown",
+   "v": ""
+  },
+  "mano": "mudo"
+ }
+]
