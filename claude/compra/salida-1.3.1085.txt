@@ -1,0 +1,22 @@
+en 1 motor               {"mudo":24,"falso":3,"otra pregunta":1}
+en 2 el-todo             {"bien":17,"mudo":8,"falso":2,"otra pregunta":1}
+en 3 con esto            {"bien":28}
+en 5 aparte              {"bien":4}
+en 5 costo               {"bien":4}
+en 5 cuantos             {"bien":3}
+en 5 lote                {"bien":4}
+en 5 mejor               {"bien":4}
+en 5 todas               {"bien":3}
+en 5 varias              {"bien":6}
+en 6 trampas             {"igual":24}
+es 1 motor               {"falso":13,"mudo":13,"otra pregunta":2}
+es 2 el-todo             {"bien":16,"falso":6,"mudo":5,"otra pregunta":1}
+es 3 con esto            {"bien":28}
+es 5 aparte              {"bien":4}
+es 5 costo               {"bien":4}
+es 5 cuantos             {"bien":3}
+es 5 lote                {"bien":4}
+es 5 mejor               {"bien":4}
+es 5 todas               {"bien":3}
+es 5 varias              {"bien":6}
+es 6 trampas             {"igual":24}
