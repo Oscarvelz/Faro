@@ -1,0 +1,4 @@
+# Sello F · 2026-12-26T19:25:44Z · corrección de las reglas y examen bueno (examen-b), antes de cambiar la pieza; el del sello E no vale
+ff3b1a0d9d14b7016c0341df51cc8f44d50fc559d5db7fc1c4605a5966143cce  REGLAS-b.md
+031873e7f22af16899c979a5ae747c97ee2a210e9061e94d4a7ab6be42551fd5  examen-b/armar.ts
+e341b0b64cab87211b9c10ed5e356b34c6a8b1ad471dd21ac0eb6f421d88d8d1  examen-b/examen.jsonl
