@@ -1,0 +1,7 @@
+ reparto:R-es-0061 | ¿cuánto es el 10% de lo que gano? | fuera → fuera | motor: unknown → trozo-de: Te entran $1,476.80 al mes en promedio, contando los 15 meses de tu libro con el de ahora a medias; el 10% son $147.68.
+ reparto:R-en-0126 | how much is 10% of what I earn? | fuera → fuera | motor: unknown → trozo-de: You bring in $1,919.73 a month on average, over your book's 15 months with this one still under way; 10% is $191.97.
+ historia-2:H2-es-0118 | ¿cuánto es la mitad de lo que gasté en lo que va del año? | fuera → fuera | motor: En este año tienes 20 movimientos de salida, que suman C$12,863. → trozo-de: En 2027, hasta hoy, gastaste C$12,863; la mitad son C$6,431.50.
+ historia-2:H2-es-0119 | ¿cuánto es la mitad de lo que gasté en los últimos tres meses? | fuera → fuera | motor: En los últimos 3 meses (con este mes a medias, hasta hoy) tienes 39 movimientos de salida, que suman C$28,699. → trozo-de: En los últimos 3 meses, contando este, gastaste C$28,699; la mitad son C$14,349.50.
+ historia-2:H2-en-0248 | how much is half of what I spent so far this year? | fuera → fuera | motor: So far this year: you spent C$16,053 over 22 entries. The biggest: Home C$4,890 · Personal C$3,622 · Pets C$2,975. → trozo-de: In 2027, through today, you spent C$16,053; half is C$8,026.50.
+ historia-2:H2-en-0249 | how much is half of what I spent in the last three months? | fuera → fuera | motor: unknown → trozo-de: In the last 3 months, counting this one, you spent $4,333; half is $2,166.50.
+14104 filas; cambian 6
