@@ -1,0 +1,10 @@
+# Sello A · 2026-12-26T02:07:39Z · reglas, examen, corredor y pronóstico; la pieza es la de ../ventana
+11826d8d617722b5ea5bd3d69cb1b888f7bd877bd9dabbde9aadfadaa9d168da  REGLAS.md
+f11dbd5af4b1882cb29444e04d91395c3f4a5264c34dcbf575e0f7cadaac14e8  PRONOSTICO.md
+65058c2a8ce808733e4568ed42711fe2c7de848dc2ae02d0843aa6c1ec031e24  examen/armar.ts
+8b91cb26f52e81d79a0a1582074be10bec93ab2e93c3eedffb6fbb868684e4cc  examen/examen.jsonl
+c1d292ff2e638f8574997f69a8f5ad11cc3ee59eaf99cb51d08e5abcd2d3418e  corre.ts
+50443d10cb168cc79d396ac0cab086290f1b747395df0493431d62fa4ff8b266  ../ventana/pieza.ts
+822c82feb9b9d046a3dbb6733b2c15242e957d5e16e01c151f931e39328fd38e  ../ventana/junto.ts
+03d3d2ef754f80b005d8488e83a55181994ad22183c4f34bf11e1c6bcd7f41c3  ../ventana/juez.ts
+8a9a4918fab0e7416c38a7b5fd0b3e4d3a99cb65107a5d5a6e4f1462e72bb9a4  ../ventana/verdad.ts
