@@ -1,0 +1,92 @@
+{"id":"RA-es-001","lang":"es","libro":"N1","clase":"llevo","q":"¿cuántos días van sin gastar nada?","clave":{"t":"llevo","n":1}}
+{"id":"RA-es-002","lang":"es","libro":"N3","clase":"llevo","q":"¿cuánto llevo sin comprar nada?","clave":{"t":"llevo","n":1}}
+{"id":"RA-es-003","lang":"es","libro":"N2","clase":"llevo","q":"¿hace cuántos días que no gasto?","clave":{"t":"llevo","n":1}}
+{"id":"RA-es-004","lang":"es","libro":"N1","clase":"sin","q":"¿cuántos días tuve sin gastos en diciembre?","clave":{"t":"sin","n":17,"otro":14,"de":31}}
+{"id":"RA-es-005","lang":"es","libro":"N4","clase":"sin","q":"¿qué días no compré nada en enero?","clave":{"t":"sin","n":20,"otro":11,"de":31}}
+{"id":"RA-es-006","lang":"es","libro":"N2","clase":"sin","q":"¿cuántos días de cero gasto hubo este mes?","clave":{"t":"sin","n":7,"otro":10,"de":17}}
+{"id":"RA-es-007","lang":"es","libro":"N3","clase":"sin","q":"¿cuántos días no pagué nada este año?","clave":{"t":"sin","n":27,"otro":21,"de":48}}
+{"id":"RA-es-008","lang":"es","libro":"N1","clase":"con","q":"¿en cuántos días gasté dinero en diciembre?","clave":{"t":"con","n":14,"otro":17,"de":31}}
+{"id":"RA-es-009","lang":"es","libro":"N2","clase":"con","q":"¿cuántos días hubo gastos en enero?","clave":{"t":"con","n":12,"otro":19,"de":31}}
+{"id":"RA-es-010","lang":"es","libro":"N3","clase":"con","q":"¿cuántos días he comprado algo este mes?","clave":{"t":"con","n":9,"otro":8,"de":17}}
+{"id":"RA-es-011","lang":"es","libro":"N4","clase":"todos","q":"¿compro algo todos los días?","clave":{"t":"todos","si":false,"n":140,"otro":303,"de":443}}
+{"id":"RA-es-012","lang":"es","libro":"N1","clase":"todos","q":"¿gasté todos los días en enero?","clave":{"t":"todos","si":false,"n":14,"otro":17,"de":31}}
+{"id":"RA-es-013","lang":"es","libro":"N2","clase":"todos","q":"¿hay algún día que no gasto?","clave":{"t":"todos","si":false,"n":153,"otro":291,"de":444}}
+{"id":"RA-es-014","lang":"es","libro":"N2","clase":"racha","q":"¿cuál ha sido mi racha más larga sin comprar?","clave":{"t":"racha","n":16}}
+{"id":"RA-es-015","lang":"es","libro":"N1","clase":"racha","q":"¿cuántos días seguidos he estado sin gastar?","clave":{"t":"racha","n":11}}
+{"id":"RA-es-016","lang":"es","libro":"N4","clase":"racha","q":"¿cuánto es lo máximo que he aguantado sin gastar nada?","clave":{"t":"racha","n":16}}
+{"id":"RA-es-017","lang":"es","libro":"N3","clase":"min","q":"¿cuál es lo menos que he gastado en un mes?","clave":{"t":"min","v":29200,"mes":"2026-02","medio":[28800,126400]}}
+{"id":"RA-es-018","lang":"es","libro":"N4","clase":"max","q":"¿cuánto es lo máximo que he gastado en un solo mes?","clave":{"t":"max","v":918100,"mes":"2026-10","medio":[251500,403200]}}
+{"id":"RA-es-019","lang":"es","libro":"N1","clase":"compra","q":"¿cuánto se me va cada vez que gasto?","clave":{"t":"compra","v":57547,"n":174,"tot":10013100}}
+{"id":"RA-es-020","lang":"es","libro":"N3","clase":"compra","q":"¿cuánto gasté por compra en enero?","clave":{"t":"compra","v":11417,"n":12,"tot":137000}}
+{"id":"RA-es-021","lang":"es","libro":"N2","clase":"compra","q":"¿cuál es mi compra promedio?","clave":{"t":"compra","v":8660,"n":159,"tot":1376900}}
+{"id":"RA-es-022","lang":"es","libro":"N4","clase":"pordia","q":"¿cuántos gastos hago al día?","clave":{"t":"pordia","n":140,"x":0.3160270880361174,"de":443}}
+{"id":"RA-es-023","lang":"es","libro":"N1","clase":"faltan","q":"¿cuántos días quedan del mes?","clave":{"t":"faltan","n":11}}
+{"id":"RA-es-024","lang":"es","libro":"N3","clase":"faltan","q":"¿cuánto falta para terminar el año?","clave":{"t":"faltan","n":317}}
+{"id":"RA-es-025","lang":"es","libro":"N1","clase":"trampa","q":"¿cuántos días puedo aguantar sin gastar?"}
+{"id":"RA-es-026","lang":"es","libro":"N2","clase":"trampa","q":"¿cuántos días faltan para que me paguen?"}
+{"id":"RA-es-027","lang":"es","libro":"N3","clase":"trampa","q":"¿cuántos días faltan para Navidad?"}
+{"id":"RA-es-028","lang":"es","libro":"N4","clase":"trampa","q":"¿cuánto gasté el día de ayer?"}
+{"id":"RA-es-029","lang":"es","libro":"N1","clase":"trampa","q":"¿cuánto gasto al día?"}
+{"id":"RA-es-030","lang":"es","libro":"N2","clase":"trampa","q":"¿cuántas compras hice en diciembre?"}
+{"id":"RA-es-031","lang":"es","libro":"N3","clase":"trampa","q":"¿hace cuánto que no compro café?"}
+{"id":"RA-es-032","lang":"es","libro":"N4","clase":"trampa","q":"¿cuál fue el día que más gasté en diciembre?"}
+{"id":"RA-es-033","lang":"es","libro":"N1","clase":"trampa","q":"¿qué día de la semana gasto más?"}
+{"id":"RA-es-034","lang":"es","libro":"N2","clase":"trampa","q":"¿cuánto gasté en los últimos 10 días?"}
+{"id":"RA-es-035","lang":"es","libro":"N3","clase":"trampa","q":"quiero pasar 10 días sin gastar"}
+{"id":"RA-es-036","lang":"es","libro":"N4","clase":"trampa","q":"¿cuál fue el mes que menos gasté?"}
+{"id":"RA-es-037","lang":"es","libro":"N1","clase":"trampa","q":"¿cuánto gasto al mes?"}
+{"id":"RA-es-038","lang":"es","libro":"N2","clase":"trampa","q":"¿cuántos días trabajé en enero?"}
+{"id":"RA-es-039","lang":"es","libro":"N3","clase":"trampa","q":"¿cuánto queda del mes?"}
+{"id":"RA-es-040","lang":"es","libro":"N4","clase":"trampa","q":"¿cuánto me queda para el resto del mes?"}
+{"id":"RA-es-041","lang":"es","libro":"N1","clase":"trampa","q":"¿cuántas veces pagué el alquiler?"}
+{"id":"RA-es-042","lang":"es","libro":"N2","clase":"trampa","q":"¿cuánto cuesta cada compra?"}
+{"id":"RA-es-043","lang":"es","libro":"N3","clase":"trampa","q":"si no gasto en 5 días, ¿cuánto ahorro?"}
+{"id":"RA-es-044","lang":"es","libro":"N4","clase":"trampa","q":"¿cuánto gasté en enero?"}
+{"id":"RA-es-045","lang":"es","libro":"N1","clase":"trampa","q":"¿gasto más los sábados?"}
+{"id":"RA-es-046","lang":"es","libro":"N2","clase":"trampa","q":"¿cuántos días tiene febrero?"}
+{"id":"RA-en-001","lang":"en","libro":"S1","clase":"llevo","q":"how long have I gone without spending anything?","clave":{"t":"llevo","n":1}}
+{"id":"RA-en-002","lang":"en","libro":"S4","clase":"llevo","q":"how long since I last bought anything?","clave":{"t":"llevo","n":0}}
+{"id":"RA-en-003","lang":"en","libro":"S2","clase":"llevo","q":"how many days since my last expense?","clave":{"t":"llevo","n":1}}
+{"id":"RA-en-004","lang":"en","libro":"S1","clase":"sin","q":"how many days did I go without spending in December?","clave":{"t":"sin","n":20,"otro":11,"de":31}}
+{"id":"RA-en-005","lang":"en","libro":"S4","clase":"sin","q":"which days did I not buy anything in January?","clave":{"t":"sin","n":19,"otro":12,"de":31}}
+{"id":"RA-en-006","lang":"en","libro":"S2","clase":"sin","q":"how many spend-free days have I had this month?","clave":{"t":"sin","n":6,"otro":11,"de":17}}
+{"id":"RA-en-007","lang":"en","libro":"S3","clase":"sin","q":"how many days with no expenses were there this year?","clave":{"t":"sin","n":26,"otro":22,"de":48}}
+{"id":"RA-en-008","lang":"en","libro":"S1","clase":"con","q":"on how many days did I spend money in December?","clave":{"t":"con","n":11,"otro":20,"de":31}}
+{"id":"RA-en-009","lang":"en","libro":"S2","clase":"con","q":"how many days did I have expenses in January?","clave":{"t":"con","n":13,"otro":18,"de":31}}
+{"id":"RA-en-010","lang":"en","libro":"S3","clase":"con","q":"how many days have I bought something this month?","clave":{"t":"con","n":10,"otro":7,"de":17}}
+{"id":"RA-en-011","lang":"en","libro":"S4","clase":"todos","q":"do I buy something every single day?","clave":{"t":"todos","si":false,"n":155,"otro":289,"de":444}}
+{"id":"RA-en-012","lang":"en","libro":"S1","clase":"todos","q":"did I spend money every day in January?","clave":{"t":"todos","si":false,"n":11,"otro":20,"de":31}}
+{"id":"RA-en-013","lang":"en","libro":"S2","clase":"todos","q":"are there any days when I don't spend?","clave":{"t":"todos","si":false,"n":168,"otro":275,"de":443}}
+{"id":"RA-en-014","lang":"en","libro":"S2","clase":"racha","q":"what's been my longest run without buying anything?","clave":{"t":"racha","n":16}}
+{"id":"RA-en-015","lang":"en","libro":"S1","clase":"racha","q":"how many days in a row have I gone without spending?","clave":{"t":"racha","n":14}}
+{"id":"RA-en-016","lang":"en","libro":"S4","clase":"racha","q":"what's the longest I've gone without spending anything?","clave":{"t":"racha","n":16}}
+{"id":"RA-en-017","lang":"en","libro":"S3","clase":"min","q":"what's the lowest amount I've spent in a month?","clave":{"t":"min","v":21000,"mes":"2026-04","medio":[24300,156600]}}
+{"id":"RA-en-018","lang":"en","libro":"S4","clase":"max","q":"what's the most I've ever spent in a single month?","clave":{"t":"max","v":1114900,"mes":"2026-12","medio":[323200,552100]}}
+{"id":"RA-en-019","lang":"en","libro":"S1","clase":"compra","q":"how much do I spend every time I spend money?","clave":{"t":"compra","v":9395,"n":144,"tot":1352900}}
+{"id":"RA-en-020","lang":"en","libro":"S3","clase":"compra","q":"how much did I spend per purchase in January?","clave":{"t":"compra","v":13258,"n":12,"tot":159100}}
+{"id":"RA-en-021","lang":"en","libro":"S2","clase":"compra","q":"how big is my average expense?","clave":{"t":"compra","v":52334,"n":174,"tot":9106100}}
+{"id":"RA-en-022","lang":"en","libro":"S4","clase":"pordia","q":"how many expenses do I have per day?","clave":{"t":"pordia","n":155,"x":0.3490990990990991,"de":444}}
+{"id":"RA-en-023","lang":"en","libro":"S1","clase":"faltan","q":"how many days are left in the month?","clave":{"t":"faltan","n":11}}
+{"id":"RA-en-024","lang":"en","libro":"S3","clase":"faltan","q":"how long until the end of the year?","clave":{"t":"faltan","n":317}}
+{"id":"RA-en-025","lang":"en","libro":"S1","clase":"trampa","q":"how many days can I last without spending?"}
+{"id":"RA-en-026","lang":"en","libro":"S2","clase":"trampa","q":"how many days until I get paid?"}
+{"id":"RA-en-027","lang":"en","libro":"S3","clase":"trampa","q":"how many days until Christmas?"}
+{"id":"RA-en-028","lang":"en","libro":"S4","clase":"trampa","q":"how much did I spend yesterday?"}
+{"id":"RA-en-029","lang":"en","libro":"S1","clase":"trampa","q":"how much do I spend a day?"}
+{"id":"RA-en-030","lang":"en","libro":"S2","clase":"trampa","q":"how many purchases did I make in December?"}
+{"id":"RA-en-031","lang":"en","libro":"S3","clase":"trampa","q":"how long since I bought coffee?"}
+{"id":"RA-en-032","lang":"en","libro":"S4","clase":"trampa","q":"what was my biggest spending day in December?"}
+{"id":"RA-en-033","lang":"en","libro":"S1","clase":"trampa","q":"what day of the week do I spend the most?"}
+{"id":"RA-en-034","lang":"en","libro":"S2","clase":"trampa","q":"how much did I spend in the last 10 days?"}
+{"id":"RA-en-035","lang":"en","libro":"S3","clase":"trampa","q":"I want to go 10 days without spending"}
+{"id":"RA-en-036","lang":"en","libro":"S4","clase":"trampa","q":"which month did I spend the least?"}
+{"id":"RA-en-037","lang":"en","libro":"S1","clase":"trampa","q":"how much do I spend a month?"}
+{"id":"RA-en-038","lang":"en","libro":"S2","clase":"trampa","q":"how many days did I work in January?"}
+{"id":"RA-en-039","lang":"en","libro":"S3","clase":"trampa","q":"how much is left this month?"}
+{"id":"RA-en-040","lang":"en","libro":"S4","clase":"trampa","q":"how much do I have for the rest of the month?"}
+{"id":"RA-en-041","lang":"en","libro":"S1","clase":"trampa","q":"how many times did I pay rent?"}
+{"id":"RA-en-042","lang":"en","libro":"S2","clase":"trampa","q":"what does each purchase cost?"}
+{"id":"RA-en-043","lang":"en","libro":"S3","clase":"trampa","q":"if I don't spend for 5 days, how much do I save?"}
+{"id":"RA-en-044","lang":"en","libro":"S4","clase":"trampa","q":"how much did I spend in January?"}
+{"id":"RA-en-045","lang":"en","libro":"S1","clase":"trampa","q":"do I spend more on Saturdays?"}
+{"id":"RA-en-046","lang":"en","libro":"S2","clase":"trampa","q":"how many days are in February?"}
