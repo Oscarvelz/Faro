@@ -73,6 +73,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronDown, Compass, CreditCard, Flag, History, Hourglass, LogIn, LogOut, Mic, PiggyBank, Scale, Send, Settings, Shield, Sunrise, ThumbsDown, ThumbsUp, Wallet, X } from "lucide-react";
 import { answerBankQuestion, preparaRespuesta, answerFollowUp, bankChips, classifyBankQuestion, convoAfterFollowUp, convoTurnoMuerto, type AskFrame, type BankResult, type ConvoFrame } from "@/lib/faro/ask2";
 import { alPreguntar, aplicarTurno, registrarActoDeTarjeta, sesionVacia, type SesionHilo } from "@/lib/faro/libreta";
+import { confirmacionCedeATarjeta, siEscritoAsientaTarjeta } from "@/lib/faro/si-escrito";
 import { pedirCabezas } from "@/lib/faro/cabezas-carga";
 import { appendEntry, askRecordOf, entryDateLabel, entryFromResult, latestOfKey } from "@/lib/faro/askrecord";
 import type { AskEntry } from "@/lib/faro/types";
@@ -420,6 +421,18 @@ export function AskBox() {
       setText("");
       return;
     }
+    /* EL «SÍ» ESCRITO ASIENTA COMO EL TOQUE (ley 17 de la casa;
+     * rama duet/si-asienta-v1, 2026-12-26): con la tarjeta del
+     * relato viva, un «sí» escrito asienta sus borradores por la
+     * misma costura del toque «Asentarlo» (confirmRelato). Antes,
+     * el «sí» apagaba la tarjeta y caía en el acuse: nada quedaba
+     * escrito. Sin tarjeta viva, este turno no existe. */
+    if (!pin && siEscritoAsientaTarjeta(relato?.kind === "drafts", clean)) {
+      setAsked(clean);
+      confirmRelato();
+      setText("");
+      return;
+    }
     // OLA 702 · EL TURNO DE LA RESPUESTA DEL RELATO: si el Asesor
     // acaba de preguntar «¿De qué fue?» o «¿De cuánto fue?», lo
     // escrito ES esa respuesta y vuelve a la orden que la pidió
@@ -689,6 +702,7 @@ export function AskBox() {
     // existe para matar. La puerta es de la libreta misma
     // (alPreguntar); la comprobación a mano de la 1036 quedó
     // sustituida por ella.
+    const hiloAntes = hiloRef.current;
     hiloRef.current = alPreguntar(hiloRef.current, new Date().toISOString());
     const fu = pin ? null : answerFollowUp(session.ledger, key, lang, names, clean, ctx(), todayLocal(), frame, mode, patterns);
     // OLA 32 (Familia 4, Q32-4): la caja enhebra también su marco §20
@@ -700,6 +714,25 @@ export function AskBox() {
     // pila aunque el turno siga por la puerta del relato o de la orden.
     hiloRef.current = aplicarTurno(hiloRef.current, clean, new Date().toISOString(), { respondido: r.kind === "answer" });
     if (!fu && r.kind === "answer" && r.family === "social") tratoCount.current += 1;
+    /* LA CONFIRMACIÓN QUE NO ESCRIBE CEDE A LA TARJETA (rama
+     * duet/si-asienta-v1, 2026-12-26): si la cascada solo trae el
+     * «¿Lo asiento?» de la libreta para este mismo dictado y la
+     * puerta desnuda guardó un borrador, se presenta la tarjeta:
+     * la libreta no escribe el libro, así que su «sí» decía
+     * «asentado» sin escribir nada (y con «$» en libros de
+     * córdobas). La tarjeta lleva el borrador con su moneda, su
+     * toque y, por la ley 17, el «sí» escrito. El acto entra en
+     * la sesión como entra el de toda tarjeta, sin espera. */
+    if (relatoDesnudo && confirmacionCedeATarjeta(r, hiloRef.current, true, lang)) {
+      hiloRef.current = registrarActoDeTarjeta(hiloAntes, clean, new Date().toISOString());
+      setRelato(relatoDesnudo);
+      setRelatoRaw(clean);
+      setResult(null);
+      setFrame(null);
+      setConvo(null);
+      setText("");
+      return;
+    }
     /* LA CURA V2: la cascada no tuvo respuesta; el borrador de la
      * puerta desnuda, guardado arriba, se presenta ahora. */
     if (relatoDesnudo && r.kind === "unknown") {

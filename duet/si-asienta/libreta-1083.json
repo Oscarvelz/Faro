@@ -1,0 +1,3914 @@
+[
+ {
+  "id": "P1-O03-1",
+  "q": "pagué la luz, 650",
+  "libro": "NIO",
+  "eco": "Del pago: $650. ¿Lo asiento?",
+  "si": "Del pago: asentado, $650.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Luz",
+    "monto": 650,
+    "moneda": "NIO",
+    "sub": "f.casa.servicios",
+    "op": "gasto"
+   }
+  ]
+ },
+ {
+  "id": "P1-O03-3",
+  "q": "pagué el internet, 650",
+  "libro": "NIO",
+  "eco": "Del pago: $650. ¿Lo asiento?",
+  "si": "Del pago: asentado, $650.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Internet",
+    "monto": 650,
+    "moneda": "NIO",
+    "sub": "f.casa.internet",
+    "op": "gasto"
+   }
+  ]
+ },
+ {
+  "id": "P1-O03-6",
+  "q": "mira, pagué la luz, 650",
+  "libro": "NIO",
+  "eco": "Del pago: $650. ¿Lo asiento?",
+  "si": "Del pago: asentado, $650.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Luz",
+    "monto": 650,
+    "moneda": "NIO",
+    "sub": "f.casa.servicios",
+    "op": "gasto"
+   }
+  ]
+ },
+ {
+  "id": "P1-O03-7",
+  "q": "anota que pagué el internet, 650",
+  "libro": "NIO",
+  "eco": "Del pago: $650. ¿Lo asiento?",
+  "si": "Del pago: asentado, $650.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Internet",
+    "monto": 650,
+    "moneda": "NIO",
+    "sub": "f.casa.internet",
+    "op": "gasto"
+   }
+  ]
+ },
+ {
+  "id": "P1-O03-12",
+  "q": "apunta que pagué el internet, 650",
+  "libro": "NIO",
+  "eco": "Del pago: $650. ¿Lo asiento?",
+  "si": "Del pago: asentado, $650.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Internet",
+    "monto": 650,
+    "moneda": "NIO",
+    "sub": "f.casa.internet",
+    "op": "gasto"
+   }
+  ]
+ },
+ {
+  "id": "P1-O04-2",
+  "q": "me depositaron 3000",
+  "libro": "NIO",
+  "eco": "De lo recibido: $3,000. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $3,000.",
+  "guardado": "pregunta",
+  "borradores": null
+ },
+ {
+  "id": "P1-O04-10",
+  "q": "ya me depositaron 3000",
+  "libro": "NIO",
+  "eco": "De lo recibido: $3,000. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $3,000.",
+  "guardado": "pregunta",
+  "borradores": null
+ },
+ {
+  "id": "P1-O13-3",
+  "q": "mi vecina paid me back 300",
+  "libro": "NIO",
+  "eco": "De lo recibido a tu vecina: $300. ¿Lo asiento?",
+  "si": "De lo recibido a tu vecina: asentado, $300.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P1-O13-7",
+  "q": "hey, mi vecina paid me back 300",
+  "libro": "NIO",
+  "eco": "Hello. De lo recibido a tu vecina: $300. ¿Lo asiento?",
+  "si": "De lo recibido a tu vecina: asentado, $300.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P1-O17-7",
+  "q": "ya le di 500 a mi hermano",
+  "libro": "NIO",
+  "eco": "Del préstamo a tu hermano: $500. ¿Lo asiento?",
+  "si": "Del préstamo a tu hermano: asentado, $500.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P1-O17-9",
+  "q": "ojo, le di 500 a mi mamá",
+  "libro": "NIO",
+  "eco": "Del préstamo a tu mama: $500. ¿Lo asiento?",
+  "si": "Del préstamo a tu mama: asentado, $500.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P1-O17-10",
+  "q": "oye, le di 500 a mi mamá",
+  "libro": "NIO",
+  "eco": "Del préstamo a tu mama: $500. ¿Lo asiento?",
+  "si": "Del préstamo a tu mama: asentado, $500.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P1-O17-13",
+  "q": "mira, le di 500 a mi mamá",
+  "libro": "NIO",
+  "eco": "Del préstamo a tu mama: $500. ¿Lo asiento?",
+  "si": "Del préstamo a tu mama: asentado, $500.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P1-O22-1",
+  "q": "mi roommate me pagó su mitad de la renta, 800",
+  "libro": "NIO",
+  "eco": "De lo recibido: $800. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $800.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Renta",
+    "monto": 800,
+    "moneda": "NIO",
+    "sub": "f.casa.renta",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P1-O22-5",
+  "q": "ojo, mi roommate me pagó su mitad de la renta, 800",
+  "libro": "NIO",
+  "eco": "De lo recibido: $800. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $800.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Renta",
+    "monto": 800,
+    "moneda": "NIO",
+    "sub": "f.casa.renta",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P1-O22-7",
+  "q": "mira, mi roommate me pagó su mitad de la renta, 800",
+  "libro": "NIO",
+  "eco": "De lo recibido: $800. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $800.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Renta",
+    "monto": 800,
+    "moneda": "NIO",
+    "sub": "f.casa.renta",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P1-O22-9",
+  "q": "oye, mi roommate me pagó su mitad de la renta, 800",
+  "libro": "NIO",
+  "eco": "De lo recibido: $800. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $800.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Renta",
+    "monto": 800,
+    "moneda": "NIO",
+    "sub": "f.casa.renta",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P1-O22-10",
+  "q": "ya mi roommate me pagó su mitad de la renta, 800",
+  "libro": "NIO",
+  "eco": "De lo recibido: $800. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $800.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Renta",
+    "monto": 800,
+    "moneda": "NIO",
+    "sub": "f.casa.renta",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P1-O22-12",
+  "q": "anota que mi roommate me pagó su mitad de la renta, 800",
+  "libro": "NIO",
+  "eco": "De lo recibido: $800. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $800.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Renta",
+    "monto": 800,
+    "moneda": "NIO",
+    "sub": "f.casa.renta",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P1-O24-2",
+  "q": "envié 1000 de remesa",
+  "libro": "NIO",
+  "eco": "Del envío: $1,000. ¿Lo asiento?",
+  "si": "Del envío: asentado, $1,000.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P1-O24-3",
+  "q": "sent 1000 home",
+  "libro": "NIO",
+  "eco": "Del envío: $1,000. ¿Lo asiento?",
+  "si": "Del envío: asentado, $1,000.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P1-O24-6",
+  "q": "fyi sent 1000 home",
+  "libro": "NIO",
+  "eco": "Del envío: $1,000. ¿Lo asiento?",
+  "si": "Del envío: asentado, $1,000.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P1-O24-9",
+  "q": "note: sent 1000 home",
+  "libro": "NIO",
+  "eco": "Del envío: $1,000. ¿Lo asiento?",
+  "si": "Del envío: asentado, $1,000.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P1-O24-11",
+  "q": "mira, envié 1000 de remesa",
+  "libro": "NIO",
+  "eco": "Del envío: $1,000. ¿Lo asiento?",
+  "si": "Del envío: asentado, $1,000.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P1-O25-2",
+  "q": "recibí la remesa, 2500",
+  "libro": "NIO",
+  "eco": "De lo recibido: $2,500. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $2,500.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Remesa a mi hermana",
+    "monto": 2500,
+    "moneda": "NIO",
+    "sub": "f.remesas.envios",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P1-O25-3",
+  "q": "my brother sent me 2500",
+  "libro": "NIO",
+  "eco": "Del envío a tu brother: $2,500. ¿Lo asiento?",
+  "si": "Del envío a tu brother: asentado, $2,500.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P1-O25-6",
+  "q": "mira, recibí la remesa, 2500",
+  "libro": "NIO",
+  "eco": "De lo recibido: $2,500. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $2,500.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Remesa a mi hermana",
+    "monto": 2500,
+    "moneda": "NIO",
+    "sub": "f.remesas.envios",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P1-O25-10",
+  "q": "log: my brother sent me 2500",
+  "libro": "NIO",
+  "eco": "Del envío a tu brother: $2,500. ¿Lo asiento?",
+  "si": "Del envío a tu brother: asentado, $2,500.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P2-O03-1",
+  "q": "pagué la luz, $85",
+  "libro": "USD",
+  "eco": "Del pago: $85. ¿Lo asiento?",
+  "si": "Del pago: asentado, $85.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Luz",
+    "monto": 85,
+    "moneda": "USD",
+    "sub": "",
+    "op": "gasto"
+   }
+  ]
+ },
+ {
+  "id": "P2-O03-3",
+  "q": "pagué el internet, $85",
+  "libro": "USD",
+  "eco": "Del pago: $85. ¿Lo asiento?",
+  "si": "Del pago: asentado, $85.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Internet",
+    "monto": 85,
+    "moneda": "USD",
+    "sub": "f.casa.internet",
+    "op": "gasto"
+   }
+  ]
+ },
+ {
+  "id": "P2-O03-6",
+  "q": "ya pagué el internet, $85",
+  "libro": "USD",
+  "eco": "Del pago: $85. ¿Lo asiento?",
+  "si": "Del pago: asentado, $85.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Internet",
+    "monto": 85,
+    "moneda": "USD",
+    "sub": "f.casa.internet",
+    "op": "gasto"
+   }
+  ]
+ },
+ {
+  "id": "P2-O03-7",
+  "q": "mira, pagué la luz, $85",
+  "libro": "USD",
+  "eco": "Del pago: $85. ¿Lo asiento?",
+  "si": "Del pago: asentado, $85.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Luz",
+    "monto": 85,
+    "moneda": "USD",
+    "sub": "",
+    "op": "gasto"
+   }
+  ]
+ },
+ {
+  "id": "P2-O03-11",
+  "q": "fíjate que pagué el internet, $85",
+  "libro": "USD",
+  "eco": "Del pago: $85. ¿Lo asiento?",
+  "si": "Del pago: asentado, $85.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Internet",
+    "monto": 85,
+    "moneda": "USD",
+    "sub": "f.casa.internet",
+    "op": "gasto"
+   }
+  ]
+ },
+ {
+  "id": "P2-O03-12",
+  "q": "ojo, pagué el internet, $85",
+  "libro": "USD",
+  "eco": "Del pago: $85. ¿Lo asiento?",
+  "si": "Del pago: asentado, $85.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Internet",
+    "monto": 85,
+    "moneda": "USD",
+    "sub": "f.casa.internet",
+    "op": "gasto"
+   }
+  ]
+ },
+ {
+  "id": "P2-O04-2",
+  "q": "me depositaron $900",
+  "libro": "USD",
+  "eco": "De lo recibido: $900. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $900.",
+  "guardado": "pregunta",
+  "borradores": null
+ },
+ {
+  "id": "P2-O17-6",
+  "q": "oye, le di $50 a mi mamá",
+  "libro": "USD",
+  "eco": "Del préstamo a tu mama: $50. ¿Lo asiento?",
+  "si": "Del préstamo a tu mama: asentado, $50.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P2-O17-8",
+  "q": "mira, le di $50 a mi mamá",
+  "libro": "USD",
+  "eco": "Del préstamo a tu mama: $50. ¿Lo asiento?",
+  "si": "Del préstamo a tu mama: asentado, $50.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P2-O17-10",
+  "q": "ya le di $50 a mi hermano",
+  "libro": "USD",
+  "eco": "Del préstamo a tu hermano: $50. ¿Lo asiento?",
+  "si": "Del préstamo a tu hermano: asentado, $50.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P2-O17-11",
+  "q": "mira, le di $50 a mi hermano",
+  "libro": "USD",
+  "eco": "Del préstamo a tu hermano: $50. ¿Lo asiento?",
+  "si": "Del préstamo a tu hermano: asentado, $50.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P2-O17-12",
+  "q": "ya le di $50 a mi mamá",
+  "libro": "USD",
+  "eco": "Del préstamo a tu mama: $50. ¿Lo asiento?",
+  "si": "Del préstamo a tu mama: asentado, $50.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P2-O22-1",
+  "q": "mi roommate me pagó su mitad de la renta, $800",
+  "libro": "USD",
+  "eco": "De lo recibido: $800. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $800.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Renta",
+    "monto": 800,
+    "moneda": "USD",
+    "sub": "f.casa.renta",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P2-O22-5",
+  "q": "fíjate que mi roommate me pagó su mitad de la renta, $800",
+  "libro": "USD",
+  "eco": "De lo recibido: $800. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $800.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Renta",
+    "monto": 800,
+    "moneda": "USD",
+    "sub": "f.casa.renta",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P2-O22-7",
+  "q": "ojo, mi roommate me pagó su mitad de la renta, $800",
+  "libro": "USD",
+  "eco": "De lo recibido: $800. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $800.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Renta",
+    "monto": 800,
+    "moneda": "USD",
+    "sub": "f.casa.renta",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P2-O22-10",
+  "q": "ya mi roommate me pagó su mitad de la renta, $800",
+  "libro": "USD",
+  "eco": "De lo recibido: $800. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $800.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Renta",
+    "monto": 800,
+    "moneda": "USD",
+    "sub": "f.casa.renta",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P2-O22-11",
+  "q": "anota que mi roommate me pagó su mitad de la renta, $800",
+  "libro": "USD",
+  "eco": "De lo recibido: $800. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $800.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Renta",
+    "monto": 800,
+    "moneda": "USD",
+    "sub": "f.casa.renta",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P2-O24-2",
+  "q": "envié $200 de remesa",
+  "libro": "USD",
+  "eco": "Del envío: $200. ¿Lo asiento?",
+  "si": "Del envío: asentado, $200.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P2-O24-3",
+  "q": "sent $200 home",
+  "libro": "USD",
+  "eco": "Del envío: $200. ¿Lo asiento?",
+  "si": "Del envío: asentado, $200.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P2-O24-9",
+  "q": "hey, sent $200 home",
+  "libro": "USD",
+  "eco": "Hello. Del envío: $200. ¿Lo asiento?",
+  "si": "Del envío: asentado, $200.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P2-O24-10",
+  "q": "ojo, envié $200 de remesa",
+  "libro": "USD",
+  "eco": "Del envío: $200. ¿Lo asiento?",
+  "si": "Del envío: asentado, $200.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P2-O25-2",
+  "q": "recibí la remesa, $150",
+  "libro": "USD",
+  "eco": "De lo recibido: $150. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $150.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Remesa a mamá",
+    "monto": 150,
+    "moneda": "USD",
+    "sub": "f.remesas.envios",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P2-O25-3",
+  "q": "my brother sent me $150",
+  "libro": "USD",
+  "eco": "Del envío a tu brother: $150. ¿Lo asiento?",
+  "si": "Del envío a tu brother: asentado, $150.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P2-O25-5",
+  "q": "log: my brother sent me $150",
+  "libro": "USD",
+  "eco": "Del envío a tu brother: $150. ¿Lo asiento?",
+  "si": "Del envío a tu brother: asentado, $150.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P2-O25-10",
+  "q": "apunta que recibí la remesa, $150",
+  "libro": "USD",
+  "eco": "De lo recibido: $150. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $150.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Que remesa",
+    "monto": 150,
+    "moneda": "USD",
+    "sub": "",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P2-O25-12",
+  "q": "oye, recibí la remesa, $150",
+  "libro": "USD",
+  "eco": "De lo recibido: $150. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $150.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Remesa a mamá",
+    "monto": 150,
+    "moneda": "USD",
+    "sub": "f.remesas.envios",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P3-O03-1",
+  "q": "pagué la luz, 650",
+  "libro": "NIO",
+  "eco": "Del pago: $650. ¿Lo asiento?",
+  "si": "Del pago: asentado, $650.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Luz",
+    "monto": 650,
+    "moneda": "NIO",
+    "sub": "",
+    "op": "gasto"
+   }
+  ]
+ },
+ {
+  "id": "P3-O03-3",
+  "q": "pagué el internet, 650",
+  "libro": "NIO",
+  "eco": "Del pago: $650. ¿Lo asiento?",
+  "si": "Del pago: asentado, $650.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Internet",
+    "monto": 650,
+    "moneda": "NIO",
+    "sub": "f.casa.internet",
+    "op": "gasto"
+   }
+  ]
+ },
+ {
+  "id": "P3-O03-10",
+  "q": "hey, pagué el internet, 650",
+  "libro": "NIO",
+  "eco": "Hello. Del pago: $650. ¿Lo asiento?",
+  "si": "Del pago: asentado, $650.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Internet",
+    "monto": 650,
+    "moneda": "NIO",
+    "sub": "f.casa.internet",
+    "op": "gasto"
+   }
+  ]
+ },
+ {
+  "id": "P3-O03-12",
+  "q": "apunta que pagué el internet, 650",
+  "libro": "NIO",
+  "eco": "Del pago: $650. ¿Lo asiento?",
+  "si": "Del pago: asentado, $650.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Internet",
+    "monto": 650,
+    "moneda": "NIO",
+    "sub": "f.casa.internet",
+    "op": "gasto"
+   }
+  ]
+ },
+ {
+  "id": "P3-O04-2",
+  "q": "me depositaron 3000",
+  "libro": "NIO",
+  "eco": "De lo recibido: $3,000. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $3,000.",
+  "guardado": "pregunta",
+  "borradores": null
+ },
+ {
+  "id": "P3-O04-11",
+  "q": "oye, me depositaron 3000",
+  "libro": "NIO",
+  "eco": "De lo recibido: $3,000. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $3,000.",
+  "guardado": "pregunta",
+  "borradores": null
+ },
+ {
+  "id": "P3-O04-13",
+  "q": "ojo, me depositaron 3000",
+  "libro": "NIO",
+  "eco": "De lo recibido: $3,000. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $3,000.",
+  "guardado": "pregunta",
+  "borradores": null
+ },
+ {
+  "id": "P3-O13-3",
+  "q": "mi prima paid me back 300",
+  "libro": "NIO",
+  "eco": "De lo recibido a tu prima: $300. ¿Lo asiento?",
+  "si": "De lo recibido a tu prima: asentado, $300.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P3-O17-6",
+  "q": "mira, le di 500 a mi mamá",
+  "libro": "NIO",
+  "eco": "Del préstamo a tu mama: $500. ¿Lo asiento?",
+  "si": "Del préstamo a tu mama: asentado, $500.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P3-O17-8",
+  "q": "ojo, le di 500 a mi hermano",
+  "libro": "NIO",
+  "eco": "Del préstamo a tu hermano: $500. ¿Lo asiento?",
+  "si": "Del préstamo a tu hermano: asentado, $500.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P3-O17-11",
+  "q": "ya le di 500 a mi hermano",
+  "libro": "NIO",
+  "eco": "Del préstamo a tu hermano: $500. ¿Lo asiento?",
+  "si": "Del préstamo a tu hermano: asentado, $500.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P3-O17-13",
+  "q": "oye, le di 500 a mi hermano",
+  "libro": "NIO",
+  "eco": "Del préstamo a tu hermano: $500. ¿Lo asiento?",
+  "si": "Del préstamo a tu hermano: asentado, $500.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P3-O22-1",
+  "q": "mi roommate me pagó su mitad de la renta, 800",
+  "libro": "NIO",
+  "eco": "De lo recibido: $800. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $800.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Renta",
+    "monto": 800,
+    "moneda": "NIO",
+    "sub": "f.casa.renta",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P3-O22-4",
+  "q": "mira, mi roommate me pagó su mitad de la renta, 800",
+  "libro": "NIO",
+  "eco": "De lo recibido: $800. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $800.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Renta",
+    "monto": 800,
+    "moneda": "NIO",
+    "sub": "f.casa.renta",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P3-O22-5",
+  "q": "anota que mi roommate me pagó su mitad de la renta, 800",
+  "libro": "NIO",
+  "eco": "De lo recibido: $800. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $800.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Renta",
+    "monto": 800,
+    "moneda": "NIO",
+    "sub": "f.casa.renta",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P3-O22-6",
+  "q": "ojo, mi roommate me pagó su mitad de la renta, 800",
+  "libro": "NIO",
+  "eco": "De lo recibido: $800. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $800.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Renta",
+    "monto": 800,
+    "moneda": "NIO",
+    "sub": "f.casa.renta",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P3-O22-11",
+  "q": "oye, mi roommate me pagó su mitad de la renta, 800",
+  "libro": "NIO",
+  "eco": "De lo recibido: $800. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $800.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Renta",
+    "monto": 800,
+    "moneda": "NIO",
+    "sub": "f.casa.renta",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P3-O24-2",
+  "q": "envié 1000 de remesa",
+  "libro": "NIO",
+  "eco": "Del envío: $1,000. ¿Lo asiento?",
+  "si": "Del envío: asentado, $1,000.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P3-O24-3",
+  "q": "sent 1000 home",
+  "libro": "NIO",
+  "eco": "Del envío: $1,000. ¿Lo asiento?",
+  "si": "Del envío: asentado, $1,000.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P3-O24-5",
+  "q": "fyi sent 1000 home",
+  "libro": "NIO",
+  "eco": "Del envío: $1,000. ¿Lo asiento?",
+  "si": "Del envío: asentado, $1,000.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P3-O24-9",
+  "q": "note: sent 1000 home",
+  "libro": "NIO",
+  "eco": "Del envío: $1,000. ¿Lo asiento?",
+  "si": "Del envío: asentado, $1,000.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P3-O24-12",
+  "q": "ya envié 1000 de remesa",
+  "libro": "NIO",
+  "eco": "Del envío: $1,000. ¿Lo asiento?",
+  "si": "Del envío: asentado, $1,000.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P3-O24-13",
+  "q": "log: sent 1000 home",
+  "libro": "NIO",
+  "eco": "Del envío: $1,000. ¿Lo asiento?",
+  "si": "Del envío: asentado, $1,000.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P3-O25-2",
+  "q": "recibí la remesa, 2500",
+  "libro": "NIO",
+  "eco": "De lo recibido: $2,500. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $2,500.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Remesa",
+    "monto": 2500,
+    "moneda": "NIO",
+    "sub": "",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P3-O25-3",
+  "q": "my brother sent me 2500",
+  "libro": "NIO",
+  "eco": "Del envío a tu brother: $2,500. ¿Lo asiento?",
+  "si": "Del envío a tu brother: asentado, $2,500.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P3-O25-5",
+  "q": "mira, recibí la remesa, 2500",
+  "libro": "NIO",
+  "eco": "De lo recibido: $2,500. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $2,500.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Remesa",
+    "monto": 2500,
+    "moneda": "NIO",
+    "sub": "",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P3-O25-6",
+  "q": "log: my brother sent me 2500",
+  "libro": "NIO",
+  "eco": "Del envío a tu brother: $2,500. ¿Lo asiento?",
+  "si": "Del envío a tu brother: asentado, $2,500.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P3-O25-8",
+  "q": "ya recibí la remesa, 2500",
+  "libro": "NIO",
+  "eco": "De lo recibido: $2,500. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $2,500.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Ya remesa",
+    "monto": 2500,
+    "moneda": "NIO",
+    "sub": "",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P3-O25-9",
+  "q": "fíjate que recibí la remesa, 2500",
+  "libro": "NIO",
+  "eco": "De lo recibido: $2,500. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $2,500.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Fijate que remesa",
+    "monto": 2500,
+    "moneda": "NIO",
+    "sub": "",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P3-O25-11",
+  "q": "hey, my brother sent me 2500",
+  "libro": "NIO",
+  "eco": "Hello. Del envío a tu brother: $2,500. ¿Lo asiento?",
+  "si": "Del envío a tu brother: asentado, $2,500.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P4-O03-1",
+  "q": "pagué la luz, 650",
+  "libro": "NIO",
+  "eco": "Del pago: $650. ¿Lo asiento?",
+  "si": "Del pago: asentado, $650.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Luz",
+    "monto": 650,
+    "moneda": "NIO",
+    "sub": "",
+    "op": "gasto"
+   }
+  ]
+ },
+ {
+  "id": "P4-O03-3",
+  "q": "pagué el internet, 650",
+  "libro": "NIO",
+  "eco": "Del pago: $650. ¿Lo asiento?",
+  "si": "Del pago: asentado, $650.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Internet",
+    "monto": 650,
+    "moneda": "NIO",
+    "sub": "f.casa.internet",
+    "op": "gasto"
+   }
+  ]
+ },
+ {
+  "id": "P4-O03-6",
+  "q": "fíjate que pagué el internet, 650",
+  "libro": "NIO",
+  "eco": "Del pago: $650. ¿Lo asiento?",
+  "si": "Del pago: asentado, $650.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Internet",
+    "monto": 650,
+    "moneda": "NIO",
+    "sub": "f.casa.internet",
+    "op": "gasto"
+   }
+  ]
+ },
+ {
+  "id": "P4-O03-7",
+  "q": "oye, pagué el internet, 650",
+  "libro": "NIO",
+  "eco": "Del pago: $650. ¿Lo asiento?",
+  "si": "Del pago: asentado, $650.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Internet",
+    "monto": 650,
+    "moneda": "NIO",
+    "sub": "f.casa.internet",
+    "op": "gasto"
+   }
+  ]
+ },
+ {
+  "id": "P4-O03-8",
+  "q": "fíjate que pagué la luz, 650",
+  "libro": "NIO",
+  "eco": "Del pago: $650. ¿Lo asiento?",
+  "si": "Del pago: asentado, $650.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Fijate que luz",
+    "monto": 650,
+    "moneda": "NIO",
+    "sub": "",
+    "op": "gasto"
+   }
+  ]
+ },
+ {
+  "id": "P4-O03-10",
+  "q": "apunta que pagué la luz, 650",
+  "libro": "NIO",
+  "eco": "Del pago: $650. ¿Lo asiento?",
+  "si": "Del pago: asentado, $650.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Que luz",
+    "monto": 650,
+    "moneda": "NIO",
+    "sub": "",
+    "op": "gasto"
+   }
+  ]
+ },
+ {
+  "id": "P4-O03-12",
+  "q": "mira, pagué el internet, 650",
+  "libro": "NIO",
+  "eco": "Del pago: $650. ¿Lo asiento?",
+  "si": "Del pago: asentado, $650.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Internet",
+    "monto": 650,
+    "moneda": "NIO",
+    "sub": "f.casa.internet",
+    "op": "gasto"
+   }
+  ]
+ },
+ {
+  "id": "P4-O03-13",
+  "q": "ojo, pagué la luz, 650",
+  "libro": "NIO",
+  "eco": "Del pago: $650. ¿Lo asiento?",
+  "si": "Del pago: asentado, $650.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Luz",
+    "monto": 650,
+    "moneda": "NIO",
+    "sub": "",
+    "op": "gasto"
+   }
+  ]
+ },
+ {
+  "id": "P4-O04-2",
+  "q": "me depositaron 3000",
+  "libro": "NIO",
+  "eco": "De lo recibido: $3,000. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $3,000.",
+  "guardado": "pregunta",
+  "borradores": null
+ },
+ {
+  "id": "P4-O04-7",
+  "q": "mira, me depositaron 3000",
+  "libro": "NIO",
+  "eco": "De lo recibido: $3,000. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $3,000.",
+  "guardado": "pregunta",
+  "borradores": null
+ },
+ {
+  "id": "P4-O04-11",
+  "q": "ya me depositaron 3000",
+  "libro": "NIO",
+  "eco": "De lo recibido: $3,000. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $3,000.",
+  "guardado": "pregunta",
+  "borradores": null
+ },
+ {
+  "id": "P4-O17-5",
+  "q": "hey, le di 500 a mi hermano",
+  "libro": "NIO",
+  "eco": "Hello. Del préstamo a tu hermano: $500. ¿Lo asiento?",
+  "si": "Del préstamo a tu hermano: asentado, $500.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P4-O17-9",
+  "q": "fíjate que le di 500 a mi hermano",
+  "libro": "NIO",
+  "eco": "Del préstamo a tu hermano: $500. ¿Lo asiento?",
+  "si": "Del préstamo a tu hermano: asentado, $500.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P4-O22-1",
+  "q": "mi roommate me pagó su mitad de la renta, 800",
+  "libro": "NIO",
+  "eco": "De lo recibido: $800. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $800.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Renta",
+    "monto": 800,
+    "moneda": "NIO",
+    "sub": "f.casa.renta",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P4-O22-9",
+  "q": "fíjate que mi roommate me pagó su mitad de la renta, 800",
+  "libro": "NIO",
+  "eco": "De lo recibido: $800. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $800.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Renta",
+    "monto": 800,
+    "moneda": "NIO",
+    "sub": "f.casa.renta",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P4-O22-11",
+  "q": "apunta que mi roommate me pagó su mitad de la renta, 800",
+  "libro": "NIO",
+  "eco": "De lo recibido: $800. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $800.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Renta",
+    "monto": 800,
+    "moneda": "NIO",
+    "sub": "f.casa.renta",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P4-O22-12",
+  "q": "mira, mi roommate me pagó su mitad de la renta, 800",
+  "libro": "NIO",
+  "eco": "De lo recibido: $800. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $800.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Renta",
+    "monto": 800,
+    "moneda": "NIO",
+    "sub": "f.casa.renta",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P4-O22-13",
+  "q": "ya mi roommate me pagó su mitad de la renta, 800",
+  "libro": "NIO",
+  "eco": "De lo recibido: $800. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $800.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Renta",
+    "monto": 800,
+    "moneda": "NIO",
+    "sub": "f.casa.renta",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P4-O24-2",
+  "q": "envié 1000 de remesa",
+  "libro": "NIO",
+  "eco": "Del envío: $1,000. ¿Lo asiento?",
+  "si": "Del envío: asentado, $1,000.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P4-O24-3",
+  "q": "sent 1000 home",
+  "libro": "NIO",
+  "eco": "Del envío: $1,000. ¿Lo asiento?",
+  "si": "Del envío: asentado, $1,000.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P4-O24-6",
+  "q": "mira, envié 1000 de remesa",
+  "libro": "NIO",
+  "eco": "Del envío: $1,000. ¿Lo asiento?",
+  "si": "Del envío: asentado, $1,000.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P4-O24-9",
+  "q": "fíjate que envié 1000 de remesa",
+  "libro": "NIO",
+  "eco": "Del envío: $1,000. ¿Lo asiento?",
+  "si": "Del envío: asentado, $1,000.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P4-O24-13",
+  "q": "fyi sent 1000 home",
+  "libro": "NIO",
+  "eco": "Del envío: $1,000. ¿Lo asiento?",
+  "si": "Del envío: asentado, $1,000.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P4-O25-2",
+  "q": "recibí la remesa, 2500",
+  "libro": "NIO",
+  "eco": "De lo recibido: $2,500. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $2,500.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Remesa",
+    "monto": 2500,
+    "moneda": "NIO",
+    "sub": "",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P4-O25-3",
+  "q": "my brother sent me 2500",
+  "libro": "NIO",
+  "eco": "Del envío a tu brother: $2,500. ¿Lo asiento?",
+  "si": "Del envío a tu brother: asentado, $2,500.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P4-O25-5",
+  "q": "ya recibí la remesa, 2500",
+  "libro": "NIO",
+  "eco": "De lo recibido: $2,500. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $2,500.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Ya remesa",
+    "monto": 2500,
+    "moneda": "NIO",
+    "sub": "",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P4-O25-6",
+  "q": "ojo, recibí la remesa, 2500",
+  "libro": "NIO",
+  "eco": "De lo recibido: $2,500. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $2,500.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Remesa",
+    "monto": 2500,
+    "moneda": "NIO",
+    "sub": "",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P4-O25-13",
+  "q": "oye, recibí la remesa, 2500",
+  "libro": "NIO",
+  "eco": "De lo recibido: $2,500. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $2,500.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Remesa",
+    "monto": 2500,
+    "moneda": "NIO",
+    "sub": "",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P5-O03-1",
+  "q": "pagué la luz, 650",
+  "libro": "NIO",
+  "eco": "Del pago: $650. ¿Lo asiento?",
+  "si": "Del pago: asentado, $650.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Luz",
+    "monto": 650,
+    "moneda": "NIO",
+    "sub": "f.casa.servicios",
+    "op": "gasto"
+   }
+  ]
+ },
+ {
+  "id": "P5-O03-3",
+  "q": "pagué el internet, 650",
+  "libro": "NIO",
+  "eco": "Del pago: $650. ¿Lo asiento?",
+  "si": "Del pago: asentado, $650.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Internet",
+    "monto": 650,
+    "moneda": "NIO",
+    "sub": "f.casa.internet",
+    "op": "gasto"
+   }
+  ]
+ },
+ {
+  "id": "P5-O03-9",
+  "q": "ojo, pagué el internet, 650",
+  "libro": "NIO",
+  "eco": "Del pago: $650. ¿Lo asiento?",
+  "si": "Del pago: asentado, $650.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Internet",
+    "monto": 650,
+    "moneda": "NIO",
+    "sub": "f.casa.internet",
+    "op": "gasto"
+   }
+  ]
+ },
+ {
+  "id": "P5-O03-10",
+  "q": "ojo, pagué la luz, 650",
+  "libro": "NIO",
+  "eco": "Del pago: $650. ¿Lo asiento?",
+  "si": "Del pago: asentado, $650.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Luz",
+    "monto": 650,
+    "moneda": "NIO",
+    "sub": "f.casa.servicios",
+    "op": "gasto"
+   }
+  ]
+ },
+ {
+  "id": "P5-O03-11",
+  "q": "fíjate que pagué la luz, 650",
+  "libro": "NIO",
+  "eco": "Del pago: $650. ¿Lo asiento?",
+  "si": "Del pago: asentado, $650.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Luz",
+    "monto": 650,
+    "moneda": "NIO",
+    "sub": "f.casa.servicios",
+    "op": "gasto"
+   }
+  ]
+ },
+ {
+  "id": "P5-O03-12",
+  "q": "apunta que pagué el internet, 650",
+  "libro": "NIO",
+  "eco": "Del pago: $650. ¿Lo asiento?",
+  "si": "Del pago: asentado, $650.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Internet",
+    "monto": 650,
+    "moneda": "NIO",
+    "sub": "f.casa.internet",
+    "op": "gasto"
+   }
+  ]
+ },
+ {
+  "id": "P5-O04-2",
+  "q": "me depositaron 3000",
+  "libro": "NIO",
+  "eco": "De lo recibido: $3,000. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $3,000.",
+  "guardado": "pregunta",
+  "borradores": null
+ },
+ {
+  "id": "P5-O13-3",
+  "q": "mi vecina paid me back 300",
+  "libro": "NIO",
+  "eco": "De lo recibido a tu vecina: $300. ¿Lo asiento?",
+  "si": "De lo recibido a tu vecina: asentado, $300.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P5-O13-13",
+  "q": "fyi mi vecina paid me back 300",
+  "libro": "NIO",
+  "eco": "De lo recibido a tu vecina: $300. ¿Lo asiento?",
+  "si": "De lo recibido a tu vecina: asentado, $300.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P5-O17-6",
+  "q": "hey, le di 500 a mi mamá",
+  "libro": "NIO",
+  "eco": "Hello. Del préstamo a tu mama: $500. ¿Lo asiento?",
+  "si": "Del préstamo a tu mama: asentado, $500.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P5-O17-7",
+  "q": "hey, le di 500 a mi hermano",
+  "libro": "NIO",
+  "eco": "Hello. Del préstamo a tu hermano: $500. ¿Lo asiento?",
+  "si": "Del préstamo a tu hermano: asentado, $500.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P5-O17-8",
+  "q": "ya le di 500 a mi mamá",
+  "libro": "NIO",
+  "eco": "Del préstamo a tu mama: $500. ¿Lo asiento?",
+  "si": "Del préstamo a tu mama: asentado, $500.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P5-O17-9",
+  "q": "oye, le di 500 a mi hermano",
+  "libro": "NIO",
+  "eco": "Del préstamo a tu hermano: $500. ¿Lo asiento?",
+  "si": "Del préstamo a tu hermano: asentado, $500.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P5-O17-11",
+  "q": "ojo, le di 500 a mi hermano",
+  "libro": "NIO",
+  "eco": "Del préstamo a tu hermano: $500. ¿Lo asiento?",
+  "si": "Del préstamo a tu hermano: asentado, $500.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P5-O22-1",
+  "q": "mi roommate me pagó su mitad de la renta, 800",
+  "libro": "NIO",
+  "eco": "De lo recibido: $800. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $800.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Renta",
+    "monto": 800,
+    "moneda": "NIO",
+    "sub": "f.casa.renta",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P5-O22-6",
+  "q": "mira, mi roommate me pagó su mitad de la renta, 800",
+  "libro": "NIO",
+  "eco": "De lo recibido: $800. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $800.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Renta",
+    "monto": 800,
+    "moneda": "NIO",
+    "sub": "f.casa.renta",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P5-O22-7",
+  "q": "ojo, mi roommate me pagó su mitad de la renta, 800",
+  "libro": "NIO",
+  "eco": "De lo recibido: $800. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $800.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Renta",
+    "monto": 800,
+    "moneda": "NIO",
+    "sub": "f.casa.renta",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P5-O22-10",
+  "q": "anota que mi roommate me pagó su mitad de la renta, 800",
+  "libro": "NIO",
+  "eco": "De lo recibido: $800. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $800.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Renta",
+    "monto": 800,
+    "moneda": "NIO",
+    "sub": "f.casa.renta",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P5-O22-12",
+  "q": "fíjate que mi roommate me pagó su mitad de la renta, 800",
+  "libro": "NIO",
+  "eco": "De lo recibido: $800. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $800.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Renta",
+    "monto": 800,
+    "moneda": "NIO",
+    "sub": "f.casa.renta",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P5-O24-2",
+  "q": "envié 1000 de remesa",
+  "libro": "NIO",
+  "eco": "Del envío: $1,000. ¿Lo asiento?",
+  "si": "Del envío: asentado, $1,000.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P5-O24-3",
+  "q": "sent 1000 home",
+  "libro": "NIO",
+  "eco": "Del envío: $1,000. ¿Lo asiento?",
+  "si": "Del envío: asentado, $1,000.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P5-O24-5",
+  "q": "hey, sent 1000 home",
+  "libro": "NIO",
+  "eco": "Hello. Del envío: $1,000. ¿Lo asiento?",
+  "si": "Del envío: asentado, $1,000.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P5-O24-7",
+  "q": "ya envié 1000 de remesa",
+  "libro": "NIO",
+  "eco": "Del envío: $1,000. ¿Lo asiento?",
+  "si": "Del envío: asentado, $1,000.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P5-O24-8",
+  "q": "fyi sent 1000 home",
+  "libro": "NIO",
+  "eco": "Del envío: $1,000. ¿Lo asiento?",
+  "si": "Del envío: asentado, $1,000.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P5-O24-9",
+  "q": "note: sent 1000 home",
+  "libro": "NIO",
+  "eco": "Del envío: $1,000. ¿Lo asiento?",
+  "si": "Del envío: asentado, $1,000.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P5-O24-12",
+  "q": "log: sent 1000 home",
+  "libro": "NIO",
+  "eco": "Del envío: $1,000. ¿Lo asiento?",
+  "si": "Del envío: asentado, $1,000.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P5-O25-2",
+  "q": "recibí la remesa, 2500",
+  "libro": "NIO",
+  "eco": "De lo recibido: $2,500. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $2,500.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Remesa de mi hijo",
+    "monto": 2500,
+    "moneda": "NIO",
+    "sub": "",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P5-O25-3",
+  "q": "my brother sent me 2500",
+  "libro": "NIO",
+  "eco": "Del envío a tu brother: $2,500. ¿Lo asiento?",
+  "si": "Del envío a tu brother: asentado, $2,500.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P5-O25-5",
+  "q": "ojo, recibí la remesa, 2500",
+  "libro": "NIO",
+  "eco": "De lo recibido: $2,500. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $2,500.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Remesa de mi hijo",
+    "monto": 2500,
+    "moneda": "NIO",
+    "sub": "",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P5-O25-6",
+  "q": "fíjate que recibí la remesa, 2500",
+  "libro": "NIO",
+  "eco": "De lo recibido: $2,500. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $2,500.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Fijate que remesa",
+    "monto": 2500,
+    "moneda": "NIO",
+    "sub": "",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P5-O25-7",
+  "q": "hey, my brother sent me 2500",
+  "libro": "NIO",
+  "eco": "Hello. Del envío a tu brother: $2,500. ¿Lo asiento?",
+  "si": "Del envío a tu brother: asentado, $2,500.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P5-O25-10",
+  "q": "hey, recibí la remesa, 2500",
+  "libro": "NIO",
+  "eco": "Hello. De lo recibido: $2,500. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $2,500.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Remesa de mi hijo",
+    "monto": 2500,
+    "moneda": "NIO",
+    "sub": "",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P5-O25-12",
+  "q": "anota que recibí la remesa, 2500",
+  "libro": "NIO",
+  "eco": "De lo recibido: $2,500. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $2,500.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Que remesa",
+    "monto": 2500,
+    "moneda": "NIO",
+    "sub": "",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P6-O03-1",
+  "q": "pagué la luz, $85",
+  "libro": "USD",
+  "eco": "Del pago: $85. ¿Lo asiento?",
+  "si": "Del pago: asentado, $85.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Luz",
+    "monto": 85,
+    "moneda": "USD",
+    "sub": "",
+    "op": "gasto"
+   }
+  ]
+ },
+ {
+  "id": "P6-O03-3",
+  "q": "pagué el internet, $85",
+  "libro": "USD",
+  "eco": "Del pago: $85. ¿Lo asiento?",
+  "si": "Del pago: asentado, $85.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Internet",
+    "monto": 85,
+    "moneda": "USD",
+    "sub": "f.casa.internet",
+    "op": "gasto"
+   }
+  ]
+ },
+ {
+  "id": "P6-O03-6",
+  "q": "apunta que pagué la luz, $85",
+  "libro": "USD",
+  "eco": "Del pago: $85. ¿Lo asiento?",
+  "si": "Del pago: asentado, $85.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Que luz",
+    "monto": 85,
+    "moneda": "USD",
+    "sub": "",
+    "op": "gasto"
+   }
+  ]
+ },
+ {
+  "id": "P6-O03-8",
+  "q": "fíjate que pagué el internet, $85",
+  "libro": "USD",
+  "eco": "Del pago: $85. ¿Lo asiento?",
+  "si": "Del pago: asentado, $85.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Internet",
+    "monto": 85,
+    "moneda": "USD",
+    "sub": "f.casa.internet",
+    "op": "gasto"
+   }
+  ]
+ },
+ {
+  "id": "P6-O03-9",
+  "q": "anota que pagué el internet, $85",
+  "libro": "USD",
+  "eco": "Del pago: $85. ¿Lo asiento?",
+  "si": "Del pago: asentado, $85.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Internet",
+    "monto": 85,
+    "moneda": "USD",
+    "sub": "f.casa.internet",
+    "op": "gasto"
+   }
+  ]
+ },
+ {
+  "id": "P6-O03-10",
+  "q": "anota que pagué la luz, $85",
+  "libro": "USD",
+  "eco": "Del pago: $85. ¿Lo asiento?",
+  "si": "Del pago: asentado, $85.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Que luz",
+    "monto": 85,
+    "moneda": "USD",
+    "sub": "",
+    "op": "gasto"
+   }
+  ]
+ },
+ {
+  "id": "P6-O03-11",
+  "q": "mira, pagué la luz, $85",
+  "libro": "USD",
+  "eco": "Del pago: $85. ¿Lo asiento?",
+  "si": "Del pago: asentado, $85.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Luz",
+    "monto": 85,
+    "moneda": "USD",
+    "sub": "",
+    "op": "gasto"
+   }
+  ]
+ },
+ {
+  "id": "P6-O04-2",
+  "q": "me depositaron $900",
+  "libro": "USD",
+  "eco": "De lo recibido: $900. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $900.",
+  "guardado": "pregunta",
+  "borradores": null
+ },
+ {
+  "id": "P6-O04-7",
+  "q": "hey, me depositaron $900",
+  "libro": "USD",
+  "eco": "Hello. De lo recibido: $900. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $900.",
+  "guardado": "pregunta",
+  "borradores": null
+ },
+ {
+  "id": "P6-O17-9",
+  "q": "fíjate que le di $50 a mi hermano",
+  "libro": "USD",
+  "eco": "Del préstamo a tu hermano: $50. ¿Lo asiento?",
+  "si": "Del préstamo a tu hermano: asentado, $50.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P6-O17-13",
+  "q": "mira, le di $50 a mi mamá",
+  "libro": "USD",
+  "eco": "Del préstamo a tu mama: $50. ¿Lo asiento?",
+  "si": "Del préstamo a tu mama: asentado, $50.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P6-O22-1",
+  "q": "mi roommate me pagó su mitad de la renta, $800",
+  "libro": "USD",
+  "eco": "De lo recibido: $800. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $800.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Renta",
+    "monto": 800,
+    "moneda": "USD",
+    "sub": "f.casa.renta",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P6-O22-5",
+  "q": "ojo, mi roommate me pagó su mitad de la renta, $800",
+  "libro": "USD",
+  "eco": "De lo recibido: $800. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $800.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Renta",
+    "monto": 800,
+    "moneda": "USD",
+    "sub": "f.casa.renta",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P6-O22-6",
+  "q": "hey, mi roommate me pagó su mitad de la renta, $800",
+  "libro": "USD",
+  "eco": "Hello. De lo recibido: $800. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $800.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Renta",
+    "monto": 800,
+    "moneda": "USD",
+    "sub": "f.casa.renta",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P6-O22-7",
+  "q": "mira, mi roommate me pagó su mitad de la renta, $800",
+  "libro": "USD",
+  "eco": "De lo recibido: $800. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $800.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Renta",
+    "monto": 800,
+    "moneda": "USD",
+    "sub": "f.casa.renta",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P6-O22-11",
+  "q": "ya mi roommate me pagó su mitad de la renta, $800",
+  "libro": "USD",
+  "eco": "De lo recibido: $800. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $800.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Renta",
+    "monto": 800,
+    "moneda": "USD",
+    "sub": "f.casa.renta",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P6-O22-13",
+  "q": "anota que mi roommate me pagó su mitad de la renta, $800",
+  "libro": "USD",
+  "eco": "De lo recibido: $800. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $800.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Renta",
+    "monto": 800,
+    "moneda": "USD",
+    "sub": "f.casa.renta",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P6-O24-2",
+  "q": "envié $200 de remesa",
+  "libro": "USD",
+  "eco": "Del envío: $200. ¿Lo asiento?",
+  "si": "Del envío: asentado, $200.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P6-O24-3",
+  "q": "sent $200 home",
+  "libro": "USD",
+  "eco": "Del envío: $200. ¿Lo asiento?",
+  "si": "Del envío: asentado, $200.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P6-O24-7",
+  "q": "ojo, envié $200 de remesa",
+  "libro": "USD",
+  "eco": "Del envío: $200. ¿Lo asiento?",
+  "si": "Del envío: asentado, $200.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P6-O24-13",
+  "q": "mira, envié $200 de remesa",
+  "libro": "USD",
+  "eco": "Del envío: $200. ¿Lo asiento?",
+  "si": "Del envío: asentado, $200.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P6-O25-2",
+  "q": "recibí la remesa, $150",
+  "libro": "USD",
+  "eco": "De lo recibido: $150. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $150.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Remesa",
+    "monto": 150,
+    "moneda": "USD",
+    "sub": "",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P6-O25-3",
+  "q": "my brother sent me $150",
+  "libro": "USD",
+  "eco": "Del envío a tu brother: $150. ¿Lo asiento?",
+  "si": "Del envío a tu brother: asentado, $150.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P6-O25-6",
+  "q": "hey, my brother sent me $150",
+  "libro": "USD",
+  "eco": "Hello. Del envío a tu brother: $150. ¿Lo asiento?",
+  "si": "Del envío a tu brother: asentado, $150.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P6-O25-8",
+  "q": "fyi my brother sent me $150",
+  "libro": "USD",
+  "eco": "Del envío a tu brother: $150. ¿Lo asiento?",
+  "si": "Del envío a tu brother: asentado, $150.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P6-O25-10",
+  "q": "log: my brother sent me $150",
+  "libro": "USD",
+  "eco": "Del envío a tu brother: $150. ¿Lo asiento?",
+  "si": "Del envío a tu brother: asentado, $150.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P6-O25-11",
+  "q": "ojo, recibí la remesa, $150",
+  "libro": "USD",
+  "eco": "De lo recibido: $150. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $150.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Remesa",
+    "monto": 150,
+    "moneda": "USD",
+    "sub": "",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P6-O25-12",
+  "q": "fíjate que recibí la remesa, $150",
+  "libro": "USD",
+  "eco": "De lo recibido: $150. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $150.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Fijate que remesa",
+    "monto": 150,
+    "moneda": "USD",
+    "sub": "",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P6-O25-13",
+  "q": "anota que recibí la remesa, $150",
+  "libro": "USD",
+  "eco": "De lo recibido: $150. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $150.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Que remesa",
+    "monto": 150,
+    "moneda": "USD",
+    "sub": "",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P7-O03-1",
+  "q": "pagué la luz, 650",
+  "libro": "NIO",
+  "eco": "Del pago: $650. ¿Lo asiento?",
+  "si": "Del pago: asentado, $650.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Luz",
+    "monto": 650,
+    "moneda": "NIO",
+    "sub": "f.casa.servicios",
+    "op": "gasto"
+   }
+  ]
+ },
+ {
+  "id": "P7-O03-3",
+  "q": "pagué el internet, 650",
+  "libro": "NIO",
+  "eco": "Del pago: $650. ¿Lo asiento?",
+  "si": "Del pago: asentado, $650.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Internet",
+    "monto": 650,
+    "moneda": "NIO",
+    "sub": "f.casa.internet",
+    "op": "gasto"
+   }
+  ]
+ },
+ {
+  "id": "P7-O03-6",
+  "q": "anota que pagué la luz, 650",
+  "libro": "NIO",
+  "eco": "Del pago: $650. ¿Lo asiento?",
+  "si": "Del pago: asentado, $650.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Luz",
+    "monto": 650,
+    "moneda": "NIO",
+    "sub": "f.casa.servicios",
+    "op": "gasto"
+   }
+  ]
+ },
+ {
+  "id": "P7-O03-7",
+  "q": "fíjate que pagué el internet, 650",
+  "libro": "NIO",
+  "eco": "Del pago: $650. ¿Lo asiento?",
+  "si": "Del pago: asentado, $650.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Internet",
+    "monto": 650,
+    "moneda": "NIO",
+    "sub": "f.casa.internet",
+    "op": "gasto"
+   }
+  ]
+ },
+ {
+  "id": "P7-O03-10",
+  "q": "ojo, pagué la luz, 650",
+  "libro": "NIO",
+  "eco": "Del pago: $650. ¿Lo asiento?",
+  "si": "Del pago: asentado, $650.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Luz",
+    "monto": 650,
+    "moneda": "NIO",
+    "sub": "f.casa.servicios",
+    "op": "gasto"
+   }
+  ]
+ },
+ {
+  "id": "P7-O03-12",
+  "q": "oye, pagué el internet, 650",
+  "libro": "NIO",
+  "eco": "Del pago: $650. ¿Lo asiento?",
+  "si": "Del pago: asentado, $650.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Internet",
+    "monto": 650,
+    "moneda": "NIO",
+    "sub": "f.casa.internet",
+    "op": "gasto"
+   }
+  ]
+ },
+ {
+  "id": "P7-O04-2",
+  "q": "me depositaron 3000",
+  "libro": "NIO",
+  "eco": "De lo recibido: $3,000. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $3,000.",
+  "guardado": "pregunta",
+  "borradores": null
+ },
+ {
+  "id": "P7-O04-6",
+  "q": "mira, me depositaron 3000",
+  "libro": "NIO",
+  "eco": "De lo recibido: $3,000. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $3,000.",
+  "guardado": "pregunta",
+  "borradores": null
+ },
+ {
+  "id": "P7-O04-11",
+  "q": "ojo, me depositaron 3000",
+  "libro": "NIO",
+  "eco": "De lo recibido: $3,000. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $3,000.",
+  "guardado": "pregunta",
+  "borradores": null
+ },
+ {
+  "id": "P7-O17-5",
+  "q": "oye, le di 500 a mi hermano",
+  "libro": "NIO",
+  "eco": "Del préstamo a tu hermano: $500. ¿Lo asiento?",
+  "si": "Del préstamo a tu hermano: asentado, $500.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P7-O17-8",
+  "q": "ojo, le di 500 a mi mamá",
+  "libro": "NIO",
+  "eco": "Del préstamo a tu mama: $500. ¿Lo asiento?",
+  "si": "Del préstamo a tu mama: asentado, $500.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P7-O17-10",
+  "q": "mira, le di 500 a mi hermano",
+  "libro": "NIO",
+  "eco": "Del préstamo a tu hermano: $500. ¿Lo asiento?",
+  "si": "Del préstamo a tu hermano: asentado, $500.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P7-O17-13",
+  "q": "mira, le di 500 a mi mamá",
+  "libro": "NIO",
+  "eco": "Del préstamo a tu mama: $500. ¿Lo asiento?",
+  "si": "Del préstamo a tu mama: asentado, $500.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P7-O22-1",
+  "q": "mi roommate me pagó su mitad de la renta, 800",
+  "libro": "NIO",
+  "eco": "De lo recibido: $800. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $800.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Renta",
+    "monto": 800,
+    "moneda": "NIO",
+    "sub": "f.casa.renta",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P7-O22-8",
+  "q": "anota que mi roommate me pagó su mitad de la renta, 800",
+  "libro": "NIO",
+  "eco": "De lo recibido: $800. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $800.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Renta",
+    "monto": 800,
+    "moneda": "NIO",
+    "sub": "f.casa.renta",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P7-O22-9",
+  "q": "ya mi roommate me pagó su mitad de la renta, 800",
+  "libro": "NIO",
+  "eco": "De lo recibido: $800. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $800.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Renta",
+    "monto": 800,
+    "moneda": "NIO",
+    "sub": "f.casa.renta",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P7-O22-10",
+  "q": "ojo, mi roommate me pagó su mitad de la renta, 800",
+  "libro": "NIO",
+  "eco": "De lo recibido: $800. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $800.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Renta",
+    "monto": 800,
+    "moneda": "NIO",
+    "sub": "f.casa.renta",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P7-O22-11",
+  "q": "oye, mi roommate me pagó su mitad de la renta, 800",
+  "libro": "NIO",
+  "eco": "De lo recibido: $800. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $800.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Renta",
+    "monto": 800,
+    "moneda": "NIO",
+    "sub": "f.casa.renta",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P7-O22-13",
+  "q": "hey, mi roommate me pagó su mitad de la renta, 800",
+  "libro": "NIO",
+  "eco": "Hello. De lo recibido: $800. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $800.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Renta",
+    "monto": 800,
+    "moneda": "NIO",
+    "sub": "f.casa.renta",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P7-O24-2",
+  "q": "envié 1000 de remesa",
+  "libro": "NIO",
+  "eco": "Del envío: $1,000. ¿Lo asiento?",
+  "si": "Del envío: asentado, $1,000.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P7-O24-3",
+  "q": "sent 1000 home",
+  "libro": "NIO",
+  "eco": "Del envío: $1,000. ¿Lo asiento?",
+  "si": "Del envío: asentado, $1,000.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P7-O24-7",
+  "q": "ya envié 1000 de remesa",
+  "libro": "NIO",
+  "eco": "Del envío: $1,000. ¿Lo asiento?",
+  "si": "Del envío: asentado, $1,000.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P7-O24-10",
+  "q": "hey, envié 1000 de remesa",
+  "libro": "NIO",
+  "eco": "Hello. Del envío: $1,000. ¿Lo asiento?",
+  "si": "Del envío: asentado, $1,000.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P7-O24-11",
+  "q": "fíjate que envié 1000 de remesa",
+  "libro": "NIO",
+  "eco": "Del envío: $1,000. ¿Lo asiento?",
+  "si": "Del envío: asentado, $1,000.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P7-O24-13",
+  "q": "hey, sent 1000 home",
+  "libro": "NIO",
+  "eco": "Hello. Del envío: $1,000. ¿Lo asiento?",
+  "si": "Del envío: asentado, $1,000.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P7-O25-2",
+  "q": "recibí la remesa, 2500",
+  "libro": "NIO",
+  "eco": "De lo recibido: $2,500. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $2,500.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Remesa",
+    "monto": 2500,
+    "moneda": "NIO",
+    "sub": "",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P7-O25-3",
+  "q": "my brother sent me 2500",
+  "libro": "NIO",
+  "eco": "Del envío a tu brother: $2,500. ¿Lo asiento?",
+  "si": "Del envío a tu brother: asentado, $2,500.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P7-O25-6",
+  "q": "anota que recibí la remesa, 2500",
+  "libro": "NIO",
+  "eco": "De lo recibido: $2,500. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $2,500.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Que remesa",
+    "monto": 2500,
+    "moneda": "NIO",
+    "sub": "",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P7-O25-7",
+  "q": "fyi my brother sent me 2500",
+  "libro": "NIO",
+  "eco": "Del envío a tu brother: $2,500. ¿Lo asiento?",
+  "si": "Del envío a tu brother: asentado, $2,500.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P7-O25-10",
+  "q": "hey, recibí la remesa, 2500",
+  "libro": "NIO",
+  "eco": "Hello. De lo recibido: $2,500. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $2,500.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Remesa",
+    "monto": 2500,
+    "moneda": "NIO",
+    "sub": "",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P7-O25-13",
+  "q": "oye, recibí la remesa, 2500",
+  "libro": "NIO",
+  "eco": "De lo recibido: $2,500. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $2,500.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Remesa",
+    "monto": 2500,
+    "moneda": "NIO",
+    "sub": "",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P8-O03-1",
+  "q": "pagué la luz, 650",
+  "libro": "NIO",
+  "eco": "Del pago: $650. ¿Lo asiento?",
+  "si": "Del pago: asentado, $650.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Luz",
+    "monto": 650,
+    "moneda": "NIO",
+    "sub": "",
+    "op": "gasto"
+   }
+  ]
+ },
+ {
+  "id": "P8-O03-3",
+  "q": "pagué el internet, 650",
+  "libro": "NIO",
+  "eco": "Del pago: $650. ¿Lo asiento?",
+  "si": "Del pago: asentado, $650.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Internet",
+    "monto": 650,
+    "moneda": "NIO",
+    "sub": "f.casa.internet",
+    "op": "gasto"
+   }
+  ]
+ },
+ {
+  "id": "P8-O03-6",
+  "q": "hey, pagué la luz, 650",
+  "libro": "NIO",
+  "eco": "Hello. Del pago: $650. ¿Lo asiento?",
+  "si": "Del pago: asentado, $650.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Luz",
+    "monto": 650,
+    "moneda": "NIO",
+    "sub": "",
+    "op": "gasto"
+   }
+  ]
+ },
+ {
+  "id": "P8-O03-9",
+  "q": "apunta que pagué el internet, 650",
+  "libro": "NIO",
+  "eco": "Del pago: $650. ¿Lo asiento?",
+  "si": "Del pago: asentado, $650.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Internet",
+    "monto": 650,
+    "moneda": "NIO",
+    "sub": "f.casa.internet",
+    "op": "gasto"
+   }
+  ]
+ },
+ {
+  "id": "P8-O04-2",
+  "q": "me depositaron 3000",
+  "libro": "NIO",
+  "eco": "De lo recibido: $3,000. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $3,000.",
+  "guardado": "pregunta",
+  "borradores": null
+ },
+ {
+  "id": "P8-O04-6",
+  "q": "mira, me depositaron 3000",
+  "libro": "NIO",
+  "eco": "De lo recibido: $3,000. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $3,000.",
+  "guardado": "pregunta",
+  "borradores": null
+ },
+ {
+  "id": "P8-O13-3",
+  "q": "mi primo paid me back 300",
+  "libro": "NIO",
+  "eco": "De lo recibido a tu primo: $300. ¿Lo asiento?",
+  "si": "De lo recibido a tu primo: asentado, $300.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P8-O13-6",
+  "q": "fyi mi primo paid me back 300",
+  "libro": "NIO",
+  "eco": "De lo recibido a tu primo: $300. ¿Lo asiento?",
+  "si": "De lo recibido a tu primo: asentado, $300.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P8-O13-8",
+  "q": "log: mi primo paid me back 300",
+  "libro": "NIO",
+  "eco": "De lo recibido a tu primo: $300. ¿Lo asiento?",
+  "si": "De lo recibido a tu primo: asentado, $300.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P8-O17-5",
+  "q": "fíjate que le di 500 a mi hermano",
+  "libro": "NIO",
+  "eco": "Del préstamo a tu hermano: $500. ¿Lo asiento?",
+  "si": "Del préstamo a tu hermano: asentado, $500.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P8-O17-7",
+  "q": "fíjate que le di 500 a mi mamá",
+  "libro": "NIO",
+  "eco": "Del préstamo a tu mama: $500. ¿Lo asiento?",
+  "si": "Del préstamo a tu mama: asentado, $500.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P8-O17-8",
+  "q": "hey, le di 500 a mi mamá",
+  "libro": "NIO",
+  "eco": "Hello. Del préstamo a tu mama: $500. ¿Lo asiento?",
+  "si": "Del préstamo a tu mama: asentado, $500.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P8-O17-10",
+  "q": "ojo, le di 500 a mi hermano",
+  "libro": "NIO",
+  "eco": "Del préstamo a tu hermano: $500. ¿Lo asiento?",
+  "si": "Del préstamo a tu hermano: asentado, $500.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P8-O17-11",
+  "q": "ya le di 500 a mi hermano",
+  "libro": "NIO",
+  "eco": "Del préstamo a tu hermano: $500. ¿Lo asiento?",
+  "si": "Del préstamo a tu hermano: asentado, $500.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P8-O17-13",
+  "q": "mira, le di 500 a mi hermano",
+  "libro": "NIO",
+  "eco": "Del préstamo a tu hermano: $500. ¿Lo asiento?",
+  "si": "Del préstamo a tu hermano: asentado, $500.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P8-O22-1",
+  "q": "mi roommate me pagó su mitad de la renta, 800",
+  "libro": "NIO",
+  "eco": "De lo recibido: $800. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $800.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Renta",
+    "monto": 800,
+    "moneda": "NIO",
+    "sub": "f.casa.renta",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P8-O22-6",
+  "q": "ojo, mi roommate me pagó su mitad de la renta, 800",
+  "libro": "NIO",
+  "eco": "De lo recibido: $800. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $800.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Renta",
+    "monto": 800,
+    "moneda": "NIO",
+    "sub": "f.casa.renta",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P8-O22-7",
+  "q": "mira, mi roommate me pagó su mitad de la renta, 800",
+  "libro": "NIO",
+  "eco": "De lo recibido: $800. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $800.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Renta",
+    "monto": 800,
+    "moneda": "NIO",
+    "sub": "f.casa.renta",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P8-O22-10",
+  "q": "apunta que mi roommate me pagó su mitad de la renta, 800",
+  "libro": "NIO",
+  "eco": "De lo recibido: $800. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $800.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Renta",
+    "monto": 800,
+    "moneda": "NIO",
+    "sub": "f.casa.renta",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P8-O22-13",
+  "q": "oye, mi roommate me pagó su mitad de la renta, 800",
+  "libro": "NIO",
+  "eco": "De lo recibido: $800. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $800.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Renta",
+    "monto": 800,
+    "moneda": "NIO",
+    "sub": "f.casa.renta",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P8-O24-2",
+  "q": "envié 1000 de remesa",
+  "libro": "NIO",
+  "eco": "Del envío: $1,000. ¿Lo asiento?",
+  "si": "Del envío: asentado, $1,000.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P8-O24-3",
+  "q": "sent 1000 home",
+  "libro": "NIO",
+  "eco": "Del envío: $1,000. ¿Lo asiento?",
+  "si": "Del envío: asentado, $1,000.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P8-O24-5",
+  "q": "fíjate que envié 1000 de remesa",
+  "libro": "NIO",
+  "eco": "Del envío: $1,000. ¿Lo asiento?",
+  "si": "Del envío: asentado, $1,000.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P8-O24-8",
+  "q": "hey, sent 1000 home",
+  "libro": "NIO",
+  "eco": "Hello. Del envío: $1,000. ¿Lo asiento?",
+  "si": "Del envío: asentado, $1,000.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P8-O24-13",
+  "q": "hey, envié 1000 de remesa",
+  "libro": "NIO",
+  "eco": "Hello. Del envío: $1,000. ¿Lo asiento?",
+  "si": "Del envío: asentado, $1,000.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P8-O25-2",
+  "q": "recibí la remesa, 2500",
+  "libro": "NIO",
+  "eco": "De lo recibido: $2,500. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $2,500.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Remesa",
+    "monto": 2500,
+    "moneda": "NIO",
+    "sub": "",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P8-O25-3",
+  "q": "my brother sent me 2500",
+  "libro": "NIO",
+  "eco": "Del envío a tu brother: $2,500. ¿Lo asiento?",
+  "si": "Del envío a tu brother: asentado, $2,500.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P8-O25-7",
+  "q": "anota que recibí la remesa, 2500",
+  "libro": "NIO",
+  "eco": "De lo recibido: $2,500. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $2,500.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Que remesa",
+    "monto": 2500,
+    "moneda": "NIO",
+    "sub": "",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P8-O25-8",
+  "q": "fíjate que recibí la remesa, 2500",
+  "libro": "NIO",
+  "eco": "De lo recibido: $2,500. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $2,500.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Fijate que remesa",
+    "monto": 2500,
+    "moneda": "NIO",
+    "sub": "",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P8-O25-9",
+  "q": "mira, recibí la remesa, 2500",
+  "libro": "NIO",
+  "eco": "De lo recibido: $2,500. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $2,500.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Remesa",
+    "monto": 2500,
+    "moneda": "NIO",
+    "sub": "",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P8-O25-11",
+  "q": "ya recibí la remesa, 2500",
+  "libro": "NIO",
+  "eco": "De lo recibido: $2,500. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $2,500.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Ya remesa",
+    "monto": 2500,
+    "moneda": "NIO",
+    "sub": "",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P8-O25-12",
+  "q": "apunta que recibí la remesa, 2500",
+  "libro": "NIO",
+  "eco": "De lo recibido: $2,500. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $2,500.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Que remesa",
+    "monto": 2500,
+    "moneda": "NIO",
+    "sub": "",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P9-O03-1",
+  "q": "pagué la luz, $85",
+  "libro": "USD",
+  "eco": "Del pago: $85. ¿Lo asiento?",
+  "si": "Del pago: asentado, $85.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Luz",
+    "monto": 85,
+    "moneda": "USD",
+    "sub": "",
+    "op": "gasto"
+   }
+  ]
+ },
+ {
+  "id": "P9-O03-3",
+  "q": "pagué el internet, $85",
+  "libro": "USD",
+  "eco": "Del pago: $85. ¿Lo asiento?",
+  "si": "Del pago: asentado, $85.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Internet",
+    "monto": 85,
+    "moneda": "USD",
+    "sub": "f.casa.internet",
+    "op": "gasto"
+   }
+  ]
+ },
+ {
+  "id": "P9-O03-11",
+  "q": "ya pagué la luz, $85",
+  "libro": "USD",
+  "eco": "Del pago: $85. ¿Lo asiento?",
+  "si": "Del pago: asentado, $85.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Ya luz",
+    "monto": 85,
+    "moneda": "USD",
+    "sub": "",
+    "op": "gasto"
+   }
+  ]
+ },
+ {
+  "id": "P9-O03-12",
+  "q": "apunta que pagué el internet, $85",
+  "libro": "USD",
+  "eco": "Del pago: $85. ¿Lo asiento?",
+  "si": "Del pago: asentado, $85.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Internet",
+    "monto": 85,
+    "moneda": "USD",
+    "sub": "f.casa.internet",
+    "op": "gasto"
+   }
+  ]
+ },
+ {
+  "id": "P9-O04-2",
+  "q": "me depositaron $900",
+  "libro": "USD",
+  "eco": "De lo recibido: $900. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $900.",
+  "guardado": "pregunta",
+  "borradores": null
+ },
+ {
+  "id": "P9-O04-6",
+  "q": "ya me depositaron $900",
+  "libro": "USD",
+  "eco": "De lo recibido: $900. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $900.",
+  "guardado": "pregunta",
+  "borradores": null
+ },
+ {
+  "id": "P9-O17-6",
+  "q": "hey, le di $50 a mi hermano",
+  "libro": "USD",
+  "eco": "Hello. Del préstamo a tu hermano: $50. ¿Lo asiento?",
+  "si": "Del préstamo a tu hermano: asentado, $50.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P9-O17-7",
+  "q": "fíjate que le di $50 a mi hermano",
+  "libro": "USD",
+  "eco": "Del préstamo a tu hermano: $50. ¿Lo asiento?",
+  "si": "Del préstamo a tu hermano: asentado, $50.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P9-O17-8",
+  "q": "ya le di $50 a mi hermano",
+  "libro": "USD",
+  "eco": "Del préstamo a tu hermano: $50. ¿Lo asiento?",
+  "si": "Del préstamo a tu hermano: asentado, $50.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P9-O17-9",
+  "q": "fíjate que le di $50 a mi mamá",
+  "libro": "USD",
+  "eco": "Del préstamo a tu mama: $50. ¿Lo asiento?",
+  "si": "Del préstamo a tu mama: asentado, $50.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P9-O17-11",
+  "q": "hey, le di $50 a mi mamá",
+  "libro": "USD",
+  "eco": "Hello. Del préstamo a tu mama: $50. ¿Lo asiento?",
+  "si": "Del préstamo a tu mama: asentado, $50.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P9-O22-1",
+  "q": "mi roommate me pagó su mitad de la renta, $800",
+  "libro": "USD",
+  "eco": "De lo recibido: $800. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $800.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Renta",
+    "monto": 800,
+    "moneda": "USD",
+    "sub": "f.casa.renta",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P9-O22-5",
+  "q": "fíjate que mi roommate me pagó su mitad de la renta, $800",
+  "libro": "USD",
+  "eco": "De lo recibido: $800. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $800.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Renta",
+    "monto": 800,
+    "moneda": "USD",
+    "sub": "f.casa.renta",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P9-O22-10",
+  "q": "ojo, mi roommate me pagó su mitad de la renta, $800",
+  "libro": "USD",
+  "eco": "De lo recibido: $800. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $800.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Renta",
+    "monto": 800,
+    "moneda": "USD",
+    "sub": "f.casa.renta",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P9-O22-12",
+  "q": "apunta que mi roommate me pagó su mitad de la renta, $800",
+  "libro": "USD",
+  "eco": "De lo recibido: $800. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $800.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Renta",
+    "monto": 800,
+    "moneda": "USD",
+    "sub": "f.casa.renta",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P9-O24-2",
+  "q": "envié $200 de remesa",
+  "libro": "USD",
+  "eco": "Del envío: $200. ¿Lo asiento?",
+  "si": "Del envío: asentado, $200.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P9-O24-3",
+  "q": "sent $200 home",
+  "libro": "USD",
+  "eco": "Del envío: $200. ¿Lo asiento?",
+  "si": "Del envío: asentado, $200.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P9-O24-5",
+  "q": "mira, envié $200 de remesa",
+  "libro": "USD",
+  "eco": "Del envío: $200. ¿Lo asiento?",
+  "si": "Del envío: asentado, $200.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P9-O24-6",
+  "q": "fíjate que envié $200 de remesa",
+  "libro": "USD",
+  "eco": "Del envío: $200. ¿Lo asiento?",
+  "si": "Del envío: asentado, $200.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P9-O24-7",
+  "q": "oye, envié $200 de remesa",
+  "libro": "USD",
+  "eco": "Del envío: $200. ¿Lo asiento?",
+  "si": "Del envío: asentado, $200.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P9-O24-8",
+  "q": "log: sent $200 home",
+  "libro": "USD",
+  "eco": "Del envío: $200. ¿Lo asiento?",
+  "si": "Del envío: asentado, $200.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P9-O24-9",
+  "q": "note: sent $200 home",
+  "libro": "USD",
+  "eco": "Del envío: $200. ¿Lo asiento?",
+  "si": "Del envío: asentado, $200.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P9-O24-13",
+  "q": "hey, envié $200 de remesa",
+  "libro": "USD",
+  "eco": "Hello. Del envío: $200. ¿Lo asiento?",
+  "si": "Del envío: asentado, $200.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P9-O25-2",
+  "q": "recibí la remesa, $150",
+  "libro": "USD",
+  "eco": "De lo recibido: $150. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $150.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Remesa",
+    "monto": 150,
+    "moneda": "USD",
+    "sub": "",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P9-O25-3",
+  "q": "my brother sent me $150",
+  "libro": "USD",
+  "eco": "Del envío a tu brother: $150. ¿Lo asiento?",
+  "si": "Del envío a tu brother: asentado, $150.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P9-O25-5",
+  "q": "log: my brother sent me $150",
+  "libro": "USD",
+  "eco": "Del envío a tu brother: $150. ¿Lo asiento?",
+  "si": "Del envío a tu brother: asentado, $150.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P9-O25-9",
+  "q": "apunta que recibí la remesa, $150",
+  "libro": "USD",
+  "eco": "De lo recibido: $150. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $150.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Que remesa",
+    "monto": 150,
+    "moneda": "USD",
+    "sub": "",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P9-O25-10",
+  "q": "mira, recibí la remesa, $150",
+  "libro": "USD",
+  "eco": "De lo recibido: $150. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $150.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Remesa",
+    "monto": 150,
+    "moneda": "USD",
+    "sub": "",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P9-O25-11",
+  "q": "oye, recibí la remesa, $150",
+  "libro": "USD",
+  "eco": "De lo recibido: $150. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $150.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Remesa",
+    "monto": 150,
+    "moneda": "USD",
+    "sub": "",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P10-O03-1",
+  "q": "pagué la luz, 650",
+  "libro": "NIO",
+  "eco": "Del pago: $650. ¿Lo asiento?",
+  "si": "Del pago: asentado, $650.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Luz",
+    "monto": 650,
+    "moneda": "NIO",
+    "sub": "f.casa.servicios",
+    "op": "gasto"
+   }
+  ]
+ },
+ {
+  "id": "P10-O03-3",
+  "q": "pagué el internet, 650",
+  "libro": "NIO",
+  "eco": "Del pago: $650. ¿Lo asiento?",
+  "si": "Del pago: asentado, $650.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Internet",
+    "monto": 650,
+    "moneda": "NIO",
+    "sub": "f.casa.internet",
+    "op": "gasto"
+   }
+  ]
+ },
+ {
+  "id": "P10-O03-7",
+  "q": "anota que pagué la luz, 650",
+  "libro": "NIO",
+  "eco": "Del pago: $650. ¿Lo asiento?",
+  "si": "Del pago: asentado, $650.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Luz",
+    "monto": 650,
+    "moneda": "NIO",
+    "sub": "f.casa.servicios",
+    "op": "gasto"
+   }
+  ]
+ },
+ {
+  "id": "P10-O03-10",
+  "q": "ya pagué el internet, 650",
+  "libro": "NIO",
+  "eco": "Del pago: $650. ¿Lo asiento?",
+  "si": "Del pago: asentado, $650.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Internet",
+    "monto": 650,
+    "moneda": "NIO",
+    "sub": "f.casa.internet",
+    "op": "gasto"
+   }
+  ]
+ },
+ {
+  "id": "P10-O03-11",
+  "q": "hey, pagué el internet, 650",
+  "libro": "NIO",
+  "eco": "Hello. Del pago: $650. ¿Lo asiento?",
+  "si": "Del pago: asentado, $650.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Internet",
+    "monto": 650,
+    "moneda": "NIO",
+    "sub": "f.casa.internet",
+    "op": "gasto"
+   }
+  ]
+ },
+ {
+  "id": "P10-O03-12",
+  "q": "ya pagué la luz, 650",
+  "libro": "NIO",
+  "eco": "Del pago: $650. ¿Lo asiento?",
+  "si": "Del pago: asentado, $650.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Luz",
+    "monto": 650,
+    "moneda": "NIO",
+    "sub": "f.casa.servicios",
+    "op": "gasto"
+   }
+  ]
+ },
+ {
+  "id": "P10-O04-2",
+  "q": "me depositaron 3000",
+  "libro": "NIO",
+  "eco": "De lo recibido: $3,000. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $3,000.",
+  "guardado": "pregunta",
+  "borradores": null
+ },
+ {
+  "id": "P10-O10-1",
+  "q": "le presté 500 a mi cuñado",
+  "libro": "NIO",
+  "eco": "Del préstamo a tu cunado: $500. ¿Lo asiento?",
+  "si": "Del préstamo a tu cunado: asentado, $500.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P10-O10-3",
+  "q": "lent 500 to mi cuñado",
+  "libro": "NIO",
+  "eco": "Del préstamo a tu cunado: $500. ¿Lo asiento?",
+  "si": "Del préstamo a tu cunado: asentado, $500.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P10-O10-8",
+  "q": "fíjate que le presté 500 a mi cuñado",
+  "libro": "NIO",
+  "eco": "Del préstamo a tu cunado: $500. ¿Lo asiento?",
+  "si": "Del préstamo a tu cunado: asentado, $500.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P10-O10-11",
+  "q": "log: lent 500 to mi cuñado",
+  "libro": "NIO",
+  "eco": "Del préstamo a tu cunado: $500. ¿Lo asiento?",
+  "si": "Del préstamo a tu cunado: asentado, $500.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P10-O10-13",
+  "q": "mira, le presté 500 a mi cuñado",
+  "libro": "NIO",
+  "eco": "Del préstamo a tu cunado: $500. ¿Lo asiento?",
+  "si": "Del préstamo a tu cunado: asentado, $500.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P10-O13-1",
+  "q": "mi cuñado me pagó 300 de lo que le presté",
+  "libro": "NIO",
+  "eco": "Del préstamo a tu cunado: $300. ¿Lo asiento?",
+  "si": "Del préstamo a tu cunado: asentado, $300.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P10-O13-3",
+  "q": "mi cuñado paid me back 300",
+  "libro": "NIO",
+  "eco": "De lo recibido a tu cunado: $300. ¿Lo asiento?",
+  "si": "De lo recibido a tu cunado: asentado, $300.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P10-O13-8",
+  "q": "anota que mi cuñado me pagó 300 de lo que le presté",
+  "libro": "NIO",
+  "eco": "Del préstamo a tu cunado: $300. ¿Lo asiento?",
+  "si": "Del préstamo a tu cunado: asentado, $300.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P10-O13-11",
+  "q": "hey, mi cuñado me pagó 300 de lo que le presté",
+  "libro": "NIO",
+  "eco": "Hello. Del préstamo a tu cunado: $300. ¿Lo asiento?",
+  "si": "Del préstamo a tu cunado: asentado, $300.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P10-O13-12",
+  "q": "ojo, mi cuñado me pagó 300 de lo que le presté",
+  "libro": "NIO",
+  "eco": "Del préstamo a tu cunado: $300. ¿Lo asiento?",
+  "si": "Del préstamo a tu cunado: asentado, $300.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P10-O13-13",
+  "q": "apunta que mi cuñado me pagó 300 de lo que le presté",
+  "libro": "NIO",
+  "eco": "Del préstamo a tu cunado: $300. ¿Lo asiento?",
+  "si": "Del préstamo a tu cunado: asentado, $300.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P10-O17-5",
+  "q": "fíjate que le di 500 a mi hermano",
+  "libro": "NIO",
+  "eco": "Del préstamo a tu hermano: $500. ¿Lo asiento?",
+  "si": "Del préstamo a tu hermano: asentado, $500.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P10-O17-7",
+  "q": "ya le di 500 a mi mamá",
+  "libro": "NIO",
+  "eco": "Del préstamo a tu mama: $500. ¿Lo asiento?",
+  "si": "Del préstamo a tu mama: asentado, $500.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P10-O17-9",
+  "q": "fíjate que le di 500 a mi mamá",
+  "libro": "NIO",
+  "eco": "Del préstamo a tu mama: $500. ¿Lo asiento?",
+  "si": "Del préstamo a tu mama: asentado, $500.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P10-O17-10",
+  "q": "oye, le di 500 a mi mamá",
+  "libro": "NIO",
+  "eco": "Del préstamo a tu mama: $500. ¿Lo asiento?",
+  "si": "Del préstamo a tu mama: asentado, $500.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P10-O17-11",
+  "q": "mira, le di 500 a mi mamá",
+  "libro": "NIO",
+  "eco": "Del préstamo a tu mama: $500. ¿Lo asiento?",
+  "si": "Del préstamo a tu mama: asentado, $500.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P10-O22-1",
+  "q": "mi roommate me pagó su mitad de la renta, 800",
+  "libro": "NIO",
+  "eco": "De lo recibido: $800. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $800.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Renta",
+    "monto": 800,
+    "moneda": "NIO",
+    "sub": "f.casa.renta",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P10-O22-6",
+  "q": "anota que mi roommate me pagó su mitad de la renta, 800",
+  "libro": "NIO",
+  "eco": "De lo recibido: $800. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $800.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Renta",
+    "monto": 800,
+    "moneda": "NIO",
+    "sub": "f.casa.renta",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P10-O22-8",
+  "q": "hey, mi roommate me pagó su mitad de la renta, 800",
+  "libro": "NIO",
+  "eco": "Hello. De lo recibido: $800. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $800.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Renta",
+    "monto": 800,
+    "moneda": "NIO",
+    "sub": "f.casa.renta",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P10-O22-9",
+  "q": "apunta que mi roommate me pagó su mitad de la renta, 800",
+  "libro": "NIO",
+  "eco": "De lo recibido: $800. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $800.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Renta",
+    "monto": 800,
+    "moneda": "NIO",
+    "sub": "f.casa.renta",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P10-O22-10",
+  "q": "fíjate que mi roommate me pagó su mitad de la renta, 800",
+  "libro": "NIO",
+  "eco": "De lo recibido: $800. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $800.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Renta",
+    "monto": 800,
+    "moneda": "NIO",
+    "sub": "f.casa.renta",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P10-O22-11",
+  "q": "oye, mi roommate me pagó su mitad de la renta, 800",
+  "libro": "NIO",
+  "eco": "De lo recibido: $800. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $800.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Renta",
+    "monto": 800,
+    "moneda": "NIO",
+    "sub": "f.casa.renta",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P10-O24-2",
+  "q": "envié 1000 de remesa",
+  "libro": "NIO",
+  "eco": "Del envío: $1,000. ¿Lo asiento?",
+  "si": "Del envío: asentado, $1,000.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P10-O24-3",
+  "q": "sent 1000 home",
+  "libro": "NIO",
+  "eco": "Del envío: $1,000. ¿Lo asiento?",
+  "si": "Del envío: asentado, $1,000.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P10-O24-9",
+  "q": "ojo, envié 1000 de remesa",
+  "libro": "NIO",
+  "eco": "Del envío: $1,000. ¿Lo asiento?",
+  "si": "Del envío: asentado, $1,000.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P10-O24-10",
+  "q": "hey, sent 1000 home",
+  "libro": "NIO",
+  "eco": "Hello. Del envío: $1,000. ¿Lo asiento?",
+  "si": "Del envío: asentado, $1,000.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P10-O24-12",
+  "q": "oye, envié 1000 de remesa",
+  "libro": "NIO",
+  "eco": "Del envío: $1,000. ¿Lo asiento?",
+  "si": "Del envío: asentado, $1,000.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P10-O25-2",
+  "q": "recibí la remesa, 2500",
+  "libro": "NIO",
+  "eco": "De lo recibido: $2,500. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $2,500.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Remesa",
+    "monto": 2500,
+    "moneda": "NIO",
+    "sub": "",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P10-O25-3",
+  "q": "my brother sent me 2500",
+  "libro": "NIO",
+  "eco": "Del envío a tu brother: $2,500. ¿Lo asiento?",
+  "si": "Del envío a tu brother: asentado, $2,500.",
+  "guardado": "nada",
+  "borradores": null
+ },
+ {
+  "id": "P10-O25-5",
+  "q": "mira, recibí la remesa, 2500",
+  "libro": "NIO",
+  "eco": "De lo recibido: $2,500. ¿Lo asiento?",
+  "si": "De lo recibido: asentado, $2,500.",
+  "guardado": "borrador",
+  "borradores": [
+   {
+    "concepto": "Remesa",
+    "monto": 2500,
+    "moneda": "NIO",
+    "sub": "",
+    "op": "ingreso"
+   }
+  ]
+ },
+ {
+  "id": "P10-O25-12",
+  "q": "note: my brother sent me 2500",
+  "libro": "NIO",
+  "eco": "Del envío a tu brother: $2,500. ¿Lo asiento?",
+  "si": "Del envío a tu brother: asentado, $2,500.",
+  "guardado": "nada",
+  "borradores": null
+ }
+]
