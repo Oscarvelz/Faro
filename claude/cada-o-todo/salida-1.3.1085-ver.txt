@@ -1,0 +1,21 @@
+ ! T4 can I buy 4 gallons of paint at 30? · for each gallon | mudo: unknown | motor: unknown
+ ! T5 do I have enough for 3 kilos of nails at 12? · it's by the kilo, per kilo | mudo: unknown | motor: unknown
+ ! T6 can I buy 4 gallons of paint at 90? · for everything | mudo: unknown | motor: unknown
+ ! T4 do I have enough for 2 dozen roses at 40? · for the two dozen together | mudo: unknown | motor: unknown
+ ! T5 can I buy 4 gallons of paint at 30? · sorry, it's 25 per gallon | mudo: unknown | motor: unknown
+en 1 motor               {"mudo":22,"otra pregunta":2}
+en 2 compra              {"mudo":18,"bien":4,"otra pregunta":2}
+en 3 con esto            {"mudo":5,"bien":19}
+en 5 cada                {"mudo":2,"bien":6}
+en 5 deja                {"bien":4}
+en 5 otra                {"mudo":1,"bien":3}
+en 5 todo                {"mudo":2,"bien":6}
+en 6 trampas             {"igual":14}
+es 1 motor               {"mudo":19,"otra pregunta":5}
+es 2 compra              {"mudo":16,"bien":8}
+es 3 con esto            {"bien":24}
+es 5 cada                {"bien":8}
+es 5 deja                {"bien":4}
+es 5 otra                {"bien":4}
+es 5 todo                {"bien":8}
+es 6 trampas             {"igual":14}
