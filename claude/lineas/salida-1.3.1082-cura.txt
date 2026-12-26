@@ -1,0 +1,6 @@
+motor 1.3.1082; 5897 preguntas distintas; en cada copia del libro, cuántas cambian de respuesta
+archivo: motor solo 28; con lo mío 30, de ellas contestadas por mis piezas 20  quién 20
+quitada: motor solo 165; con lo mío 134, de ellas contestadas por mis piezas 58  quién 36, estacionalidad 12, promedio 8, veto-remesas 1, suelto 1
+cuentas: motor solo 853; con lo mío 1112, de ellas contestadas por mis piezas 761  factibilidad 106, con-fecha 85, hipotetico 75, frenos-4 63, frenos-3 58, no-pago 54, rojo 52, libre 39, cada-mes 37, quién 36, frenos-5 30, preguntas 26, cabe 25, monto 18, frenos-2 16, llanas 14, oido 13, alcanza 12, veto-remesas 1, tengo con qué 1
+ahorro: motor solo 1150; con lo mío 1303, de ellas contestadas por mis piezas 822  factibilidad 106, historia 87, con-fecha 85, hipotetico 75, frenos-4 63, frenos-3 58, no-pago 54, rojo 52, cada-mes 39, libre 39, frenos-5 30, preguntas 26, cabe 25, monto 18, oido 17, frenos-2 16, llanas 14, alcanza 12, contrafactual 4, ahorros 1, tengo con qué 1
+clase: motor solo 66; con lo mío 45, de ellas contestadas por mis piezas 7  agenda 5, cargo 2
