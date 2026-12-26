@@ -1,0 +1,480 @@
+es-001 N1 ¿voy bien de gastos o ya me pasé?  «lo del mes contra lo normal»
+    [motor] Vas por debajo del mes pasado a estas alturas: llevas C$4,166 contra C$5,347 al día 17 del mes pasado — diferencia de C$1,181. Ir bien o mal en lo demás (si la queda alcanza) te lo dice tu queda de hoy, no solo el ritmo.
+    motor: igual
+es-002 N2 a como voy, ¿cómo termino el mes?  «cómo cierra»
+    [motor] Al ritmo que llevas, cerrarías el mes en $2,562.82 de gasto — por encima del cierre real del mes pasado ($1,815).
+    motor: igual
+es-003 N3 ¿se me está yendo la mano este mes?  «lo del mes contra lo normal»
+    [ritmo · nivel] Este mes has gastado $1,264 — el 112% de los $1,133 que entraron. En el mismo tramo del mes pasado (del 1 al 17) gastaste $1,212: $52 más. Y contra tu propia vara: tu mes típico de gasto es $466; a día 17 vas en $1,264, que a este ritmo cierra el mes en unos $2,081.88 — $1,615.88 por encima de tu típico. Si es mucho o poco, con esas medidas lo juzgas tú: yo no te vendo un adjet
+    motor: unknown
+es-004 N4 ¿con cuánto voy a amanecer el día primero?  «lo que queda a fin de mes»
+    [motor] unknown
+    motor: igual
+es-005 N1 ¿voy gastando más rápido que otros meses?  «mismo tramo de otros meses»
+    [motor] En eso: este mes C$0, el mes pasado C$0 — lo mismo que el pasado.
+    motor: igual
+es-006 N2 si no gasto nada más, ¿con cuánto cierro?  «lo que queda con lo programado»
+    [motor] unknown
+    motor: igual
+es-007 N3 ¿estoy gastando como siempre?  «lo del mes contra lo normal»
+    [motor] unknown
+    motor: igual
+es-008 N1 ¿cuánto le he metido a mi moto?  «no hay nada de moto»
+    [motor] Lo que metiste a ahorros este mes: nada — no veo entradas a ahorros este mes.
+    motor: igual
+es-009 N2 ¿cuánto llevo en mis juguetes?  «Juguetes»
+    [historia] En este mes gastaste $271 en Juguetes (2 gastos).
+    motor: igual
+es-010 N3 ¿cuánto se me va en mis pasajes?  «no está con ese nombre; ni el total»
+    [lo-mio · nada] No tengo nada anotado como «pasajes»: ninguna categoría, concepto ni tienda de tu libro lleva ese nombre, así que no te doy el gasto entero disfrazado de respuesta. Si lo anotas con otro nombre, pregúntame por ese.
+    motor: En este mes gastaste $1,264 (9 gastos).
+es-011 N4 ¿hace cuánto no llevo al animal al veterinario?  «última de Veterinario»
+    [motor] En este mes gastaste C$1,462 en Veterinario (2 gastos).
+    motor: igual
+es-012 N1 ¿cuánto tiempo llevo sin comprarme ropa?  «última de Ropa»
+    [motor] Me pides el total sin «comprarme ropa», pero no tengo nada anotado con ese nombre: ninguna categoría, concepto ni tienda de tu libro se llama así, así que no te doy el total entero como si la exclusión no estuviera. Si lo anotas con otro nombre, pregúntame por ese.
+    motor: igual
+es-013 N2 ¿cuánto gasté en mi celular en enero?  «no hay nada de celular; ni el total»
+    [lo-mio · nada] No tienes movimientos en «Celular»: no hay ninguno anotado en todo tu libro, así que en este mes no hay nada que sumar.
+    motor: No tienes movimientos en «Celular»: no hay ninguno anotado en todo tu libro, así que en enero de 2027 no hay nada que sumar.
+es-014 N1 ¿cuánto gasté en enero si no cuento el alquiler?  «enero menos Alquiler»
+    [motor] En enero de 2027 gastaste C$7,237 (13 gastos). Sin contar «Alquiler» (C$4,800).
+    motor: igual
+es-015 N2 quítale los juguetes a lo de enero, ¿cuánto queda?  «enero menos Juguetes»
+    [motor] En enero de 2027 gastaste $253 en Juguetes (2 gastos).
+    motor: igual
+es-016 N3 lo que gasté en enero pero sin el bus ni los restaurantes  «enero menos los dos»
+    [motor] ask
+    motor: igual
+es-017 N4 ¿cuánto se me fue en diciembre además del alquiler?  «diciembre menos Alquiler»
+    [menos-eso] En diciembre de 2026 gastaste C$4,415 (10 gastos). Sin contar «Alquiler» (C$3,900).
+    motor: Ese precio no está en tu libro: tu libro guarda lo que tú pagaste por tus cosas, no los precios de la calle ni de las tiendas. Si lo compras y lo anotas, ese pr
+es-018 N1 descontando el café, ¿cuánto gasto al mes?  «promedio mensual menos Café»
+    [menos-eso · al mes] Al mes gastas en promedio C$6,257.93, medido sobre 15 meses de tu libro, con este a medias. Sin contar «Café» (C$417.47 al mes).
+    motor: En este mes gastaste C$574 en Café (4 gastos).
+es-019 N2 ¿cuánto gané en enero sin la costura?  «ingresos de enero menos Costura»
+    [motor] En enero de 2027 entraron $1,525 (3 ingresos). Sin contar «Costura» ($347).
+    motor: igual
+es-020 N3 si saco la ropa y las herramientas, ¿cuánto gasté en diciembre?  «diciembre menos las dos»
+    [menos-eso] En diciembre de 2026 gastaste $1,090 (10 gastos). Sin contar «Ropa» ($92) ni «Herramientas» ($117).
+    motor: need-amount
+es-021 N4 ¿cuánto gasto en todo lo que no es café?  «lo gastado menos Café»
+    [menos-eso] En este mes gastaste C$3,933 (9 gastos). Sin contar «Café» (C$99).
+    motor: En este mes gastaste C$99 en Café (1 gasto).
+es-022 N1 ¿cuánto gasté en enero solo en lo que no es fijo?  «lo variable de enero»
+    [motor] En enero de 2027 gastaste C$12,037 (14 gastos).
+    motor: igual
+es-023 N1 dime las cinco compras más caras que he hecho  «las cinco mayores»
+    [mayores] En todo tu libro, tus 5 gastos más grandes: «Alquiler», C$4,800, el 24 de agosto de 2026; «Alquiler», C$4,800, el 24 de septiembre de 2026; «Alquiler», C$4,800, el 24 de octubre de 2026; «Alquiler», C$4,800, el 24 de noviembre de 2026; «Alquiler», C$4,800, el 24 de diciembre de 2026. Suman C$24,000. Hay otro con la misma cifra que el último.
+    motor: unknown
+es-024 N2 ¿cuál ha sido mi peor gasto de enero y cuál le sigue?  «los dos mayores de enero»
+    [el-todo · motor] No he sabido leer «mi peor gasto de enero y cuál le sigue» con lo que hay en tu libro, y no te doy todo lo que gastaste en ese tiempo como si fuera eso. Si me dices la categoría, el concepto o la fecha, te lo busco.
+    motor: Enero de 2027: gastaste $1,815 en 13 movimientos. Lo mayor: Transporte $387 · Alimentos $369 · Casa $344.
+es-025 N3 ¿cuántas veces gasté arriba de 50 en enero?  «cuántas de más de 50»
+    [motor] Enero de 2027: gastaste $1,370 en 12 movimientos. Lo mayor: Casa $340 · Transporte $314 · Entretenimiento $291.
+    motor: igual
+es-026 N4 el gasto más chiquito que tuve en diciembre  «el menor de diciembre»
+    [extremos] Tu gasto más pequeño en diciembre fue «Fruta»: C$85, el 16 de diciembre de 2026.
+    motor: igual
+es-027 N1 ¿en qué dos cosas se me va más la plata?  «las dos mayores»
+    [motor] Me preguntas si una serie viene cambiando, pero en tu libro no encuentro una serie con ese nombre: sin esa serie no hay meses que leer y no te invento una tendencia. Si la tienes anotada con otro nombre, pregúntame con ese nombre y la leo mes contra mes.
+    motor: igual
+es-028 N2 enséñame todo lo que pasó de 100 en enero  «las de más de 100»
+    [motor] En enero de 2027 tienes 13 movimientos de salida, que suman $1,815.
+    motor: igual
+es-029 N3 ¿qué tres días gasté más en enero?  «los tres días de más gasto»
+    [motor] Enero de 2027: gastaste $1,370 en 12 movimientos. Lo mayor: Casa $340 · Transporte $314 · Entretenimiento $291.
+    motor: igual
+es-030 N4 ¿cuál fue la segunda vez que más gasté en fruta?  «la segunda mayor de Fruta»
+    [motor] unknown
+    motor: igual
+es-031 N1 de lo que gano, ¿cuáles son mis tres mejores entradas?  «los tres ingresos mayores»
+    [motor] unknown
+    motor: igual
+es-032 N1 ¿cuánto gasté en café la semana pasada y cuándo fue la última vez que compré?  «las dos de Café»
+    [motor] En la semana pasada gastaste C$287 en Café (2 gastos). Esto fue la última compra: «Café», C$145, el 16 de febrero de 2027 (2027-02-16).
+    motor: igual
+es-033 N2 ¿me estoy pasando y en qué?  «si va de más y en qué»
+    [llanas · recorte] La categoría que más se llevó este mes fue Transporte: $414 de $1,556.
+    motor: unknown
+es-034 N3 ¿cuánto gasté en enero sin el alquiler y cuánto con el alquiler?  «las dos cifras»
+    [motor] En enero de 2027 gastaste $1,090 (11 gastos). Sin contar «Alquiler» ($280). Ese precio no está en tu libro: tu libro guarda lo que tú pagaste por tus cosas, no los precios de la calle ni de las tiendas. Si lo compras y lo anotas, ese precio sí queda guardado.
+    motor: igual
+es-035 N4 dime mis tres gastos más altos de enero y cuánto suman  «los tres y la suma»
+    [mayores] En enero de 2027, tus 3 gastos más grandes: «Alquiler», C$3,900, el 25 de enero; «Envío», C$1,406, el 11 de enero; «Veterinario», C$1,374, el 4 de enero. Suman C$6,680.
+    motor: Tu gasto más grande en enero fue «Alquiler»: C$3,900, el 25 de enero de 2027. Para decirte el total me faltan los montos — tu queda de hoy es C$8,611. Dime «$50
+es-036 N1 ¿cuánto gasté en bus en enero, y es más que en diciembre?  «Bus enero y la comparación»
+    [dobles-2 · normal+mas] (¿cuánto gasté en bus en enero? + ¿cuánto gasté en bus en diciembre?) En enero de 2027 gastaste C$230 en Bus (3 gastos). En diciembre de 2026 gastaste C$405 en Bus (3 gastos). No: fue menos.
+    motor: En enero de 2027 gastaste C$230 en Bus (3 gastos).
+es-037 N2 ¿cuánto me entró de costura y cuándo fue lo último?  «las dos de Costura»
+    [motor] En este mes entraron $361 en Costura (2 ingresos). Esto fue el último registro: «Envío», $171, el 16 de febrero de 2027 (2027-02-16).
+    motor: igual
+es-038 N3 ¿cuánto tengo y cuánto me falta por pagar este mes?  «lo que hay y lo programado»
+    [dobles-2 · normal+normal] (¿cuánto tengo? + ¿cuánto me falta por pagar este mes?) En total tienes $459: -$131 de la resta del mes, $0 en ahorros y $590 que te deben. Es el dinero que tu libro conoce como tuyo — no cuenta efectivo fuera del libro ni el valor de tus bienes. Este mes (del 17 de febrero de 2027 al 28 de febrero de 2027) te tocan 2 pagos por $60 en total: «Internet», $39, el 22 de febrero de 2027; «Agua», $21, el 27 de febrero de 2027.
+    motor: En total tienes $459: -$131 de la resta del mes, $0 en ahorros y $590 que te deben. Es el dinero que tu libro conoce como tuyo — no cuenta efectivo fuera del li
+es-039 N4 ¿a quién le debo y a quién le debo más?  «las deudas y la mayor»
+    [ranking] Donde más debes es con Hortensia: C$1,750.
+    motor: Le debes a 2 personas: en total C$2,550. El mayor: Hortensia, C$1,750. Donde más debes es con Hortensia: C$1,750.
+es-040 N1 ¿cuánto gasté en gasolina en enero?  «no hay nada; ni el total»
+    [motor] No tienes movimientos en «Gasolina»: no hay ninguno anotado en todo tu libro, así que en enero de 2027 no hay nada que sumar.
+    motor: igual
+es-041 N2 ¿cuánto se me fue en el dentista?  «no hay nada; ni el total»
+    [motor] No tengo nada anotado como «dentista»: ninguna categoría, concepto ni tienda de tu libro lleva ese nombre, así que no te doy el gasto entero disfrazado de respuesta. Si lo anotas con otro nombre, pregúntame por ese.
+    motor: igual
+es-042 N3 ¿cuánto llevo pagado del curso de inglés?  «no hay nada; ni el total»
+    [motor] No tengo nada anotado como «ingles»: ninguna categoría, concepto ni tienda de tu libro lleva ese nombre, así que no te doy el gasto entero disfrazado de respuesta. Si lo anotas con otro nombre, pregúntame por ese.
+    motor: igual
+es-043 N4 ¿cuánto gasté en Managua?  «no guarda lugares»
+    [motor] No tengo nada anotado como «managua»: ninguna categoría, concepto ni tienda de tu libro lleva ese nombre, así que no te doy el gasto entero disfrazado de respuesta. Si lo anotas con otro nombre, pregúntame por ese.
+    motor: igual
+es-044 N1 ¿cuánto gasté con tarjeta en enero?  «no guarda la forma de pago, o lo de tarjeta»
+    [motor] En enero de 2027 gastaste C$12,037 (14 gastos).
+    motor: igual
+es-045 N2 ¿cuánto gasté por la noche?  «no guarda la hora»
+    [el-todo · motor] No he sabido leer «por la noche» con lo que hay en tu libro, y no te doy todo lo que gastaste en ese tiempo como si fuera eso. Si me dices la categoría, el concepto o la fecha, te lo busco.
+    motor: En este mes gastaste $1,556 (11 gastos).
+es-046 N3 ¿cuánto gasté en cosas que no necesitaba?  «no lo puede saber; ni el total»
+    [motor] No tengo nada anotado como «cosas»: ninguna categoría, concepto ni tienda de tu libro lleva ese nombre, así que no te doy el gasto entero disfrazado de respuesta. Si lo anotas con otro nombre, pregúntame por ese.
+    motor: igual
+es-047 N4 ¿cuánto gasté en la fiesta?  «no hay nada; ni el total»
+    [motor] No tengo nada anotado como «fiesta»: ninguna categoría, concepto ni tienda de tu libro lleva ese nombre, así que no te doy el gasto entero disfrazado de respuesta. Si lo anotas con otro nombre, pregúntame por ese.
+    motor: igual
+es-048 N1 ¿cuánto he pagado de impuestos?  «no hay nada; ni el total»
+    [motor] No tengo nada anotado como «impuestos»: ninguna categoría, concepto ni tienda de tu libro lleva ese nombre, así que no te doy el gasto entero disfrazado de respuesta. Si lo anotas con otro nombre, pregúntame por ese.
+    motor: igual
+es-049 N1 ¿puedo comprarme unos zapatos de 45 y unos calcetines de 6?  «51»
+    [motor] Sí, puedes con ese gasto. Tu queda de hoy es C$13,290; lo programado del mes te deja en C$7,770; con el gasto de una vez (C$51) el mes cierra en C$7,719. Tu margen de seguridad: podrías gastar hasta C$7,719 más en el mes sin que ningún día quede en negativo.
+    motor: igual
+es-050 N2 el pasaje sale en 12 ida y 12 vuelta, ¿lo aguanto?  «24»
+    [motor] unknown
+    motor: igual
+es-051 N3 tres entradas al estadio, cada una en 18, ¿se puede?  «54»
+    [motor] unknown
+    motor: igual
+es-052 N4 ¿me da para un colchón de 380 si dan 80 de descuento?  «300»
+    [motor] Sí, puedes con ese gasto. Tu queda de hoy es C$8,611; lo programado del mes te deja en C$4,101; con el gasto de una vez (C$460) el mes cierra en C$3,641. Tu margen de seguridad: podrías gastar hasta C$3,641 más en el mes sin que ningún día quede en negativo.
+    motor: igual
+es-053 N1 quiero 10 huevos a 0.25 y 2 panes a 1.50  «5.50»
+    [kilos · varias · factibilidad] (¿puedo comprar 1 unidad de algo a 5.50 cada una?) 10 huevos a C$0.25 son C$2.50 y 2 panes a C$1.50 son C$3: C$5.50 en total. Sí, puedes con ese gasto. Tu queda de hoy es C$13,290; lo programado del mes te deja en C$7,770; con el gasto de una vez (C$5.50) el mes cierra en C$7,764.50. Tu margen de seguridad: podrías gastar hasta C$7,764.50 más en el mes sin que ningún día quede en negativo.
+    motor: unknown
+es-054 N2 una nevera de 600 con 100 de entrada, ¿puedo?  «600, o 100 ahora y 500 después»
+    [kilos · varias · factibilidad] (¿puedo comprar 1 unidad de algo a 700 cada una?) una nevera a $600 son $600 y $100 más: $700 en total. Sí, puedes con ese gasto. Tu queda de hoy es $1,534; lo programado del mes te deja en $1,190; con el gasto de una vez ($700) el mes cierra en $490. Tu margen de seguridad: podrías gastar hasta $490 más en el mes sin que ningún día quede en negativo.
+    motor: unknown
+es-055 N3 ¿puedo pagar 25 por mes por un teléfono durante 12 meses?  «25 al mes, 300 en total»
+    [motor] No, con lo anotado no puedes con ese gasto. Tu queda de hoy es -$131; lo programado del mes te deja en -$191; con el gasto que se repite, contado este mes ($37) el mes cierra en -$228 (te faltan $228). Y mes a mes también cabe: tu mes típico deja $602 libres (la mediana de tus 15 meses) y el gasto que se repite pide $37. El menú de vueltas — lo mínimo que tendría que cambiar: q
+    motor: igual
+es-056 N4 somos 4 y la cena sale a 15 por cabeza, ¿invito yo?  «60»
+    [motor] unknown
+    motor: igual
+es-057 N1 ¿me alcanza para 2 camisas talla 40 de 22 cada una?  «44»
+    [suma-ciega · motor] En lo que me dices hay varias cifras (2, 40 y 22) y no sé cuál es el precio. ¿Cuánto sería en total?
+    motor: Sí, puedes con ese gasto. Tu queda de hoy es C$13,290; lo programado del mes te deja en C$7,770; con el gasto de una vez (C$64) el mes cierra en C$7,706. Tu mar
+es-058 N2 una televisión de 50 pulgadas en 430, ¿la compro?  «430»
+    [kilos · sin la cantidad · motor] (una televisión en 430, ¿la compro?) unknown
+    motor: Sí, puedes con ese gasto. Tu queda de hoy es $1,534; lo programado del mes te deja en $1,190; con el gasto de una vez ($480) el mes cierra en $710. Tu margen de
+es-059 N1 ¿puedo comprar 5 galones de pintura a 90? ⏎ el galón  «450»
+    [cada-o-todo · kilos · la misma compra · factibilidad] (¿puedo comprar 1 unidad de algo a 450 cada una?) 5 galones a C$90 son C$450. Sí, puedes con ese gasto. Tu queda de hoy es C$13,290; lo programado del mes te deja en C$7,770; con el gasto de una vez (C$450) el mes cierra en C$7,320. Tu margen de seguridad: podrías gastar hasta C$7,320 más en el mes sin que ningún día quede en negativo.
+    motor: unknown
+es-060 N2 ¿puedo comprar 5 galones de pintura a 90? ⏎ no, por todos  «90»
+    [cada-o-todo · kilos · la misma compra · factibilidad] (¿puedo comprar 1 unidad de algo a 90 cada una?) Sí, puedes con ese gasto. Tu queda de hoy es $1,534; lo programado del mes te deja en $1,190; con el gasto de una vez ($90) el mes cierra en $1,100. Tu margen de seguridad: podrías gastar hasta $1,100 más en el mes sin que ningún día quede en negativo.
+    motor: Ese cambio no logro aplicarlo tal como vino. Dime qué cambia: el mes, el concepto o el monto, y lo recalculo.
+es-061 N3 ¿puedo llevar 3 libras de camarón a 24? ⏎ 24 cada libra, sí  «72»
+    [motor] Para convertir con libras necesito su tasa, y tu libro no tiene moneda invitada configurada en la Mesa de cambio. No invento tasas — configúrala y te convierto al instante.
+    motor: igual
+es-062 N4 ¿puedo llevar 3 libras de camarón a 24? ⏎ ay no sé, creo que el paquete entero  «24»
+    [motor] unknown
+    motor: igual
+es-063 N1 ¿puedo comprar 5 galones de pintura a 90? ⏎ olvídalo, ¿cuánto gasté ayer?  «lo gastado ayer»
+    [el-todo · motor] No he sabido leer «olvídalo» con lo que hay en tu libro, y no te doy todo lo que gastaste en ese tiempo como si fuera eso. Si me dices la categoría, el concepto o la fecha, te lo busco.
+    motor: En el día de ayer (16 de febrero) gastaste C$145 (1 gasto).
+es-064 N1 ¿el alquiler me lo han subido alguna vez?  «la evolución de Alquiler»
+    [motor] unknown
+    motor: igual
+es-065 N2 ¿pago más de teléfono que hace unos meses?  «la evolución de Teléfono»
+    [motor] unknown
+    motor: igual
+es-066 N3 ¿cada vez gasto más en restaurantes?  «la evolución de Restaurantes»
+    [motor] No: en Restaurantes gastaste $217 en el mes comparado y $291 en el anterior.
+    motor: igual
+es-067 N4 ¿la fruta está más cara?  «lo gastado en Fruta, sin hablar de precios»
+    [ha-subido · varias] En enero de 2027 gastaste C$543 en «Fruta», C$127 más que en diciembre (C$416). Antes, la media de los meses en que hubo era de C$555.75. Este mes va a medias y no lo comparo. Son tus compras: no dice si ha cambiado el precio.
+    motor: unknown
+es-068 N1 ¿cuánto más pago ahora de internet?  «la evolución de Internet»
+    [motor] En este mes gastaste C$0 en Internet (0 gastos).
+    motor: igual
+es-069 N2 ¿gano más que antes?  «la evolución de los ingresos»
+    [motor] unknown
+    motor: igual
+es-070 N3 ¿me han bajado las propinas?  «la evolución de Propinas»
+    [ha-subido · varias] En enero de 2027 te entraron $733 de «Propinas», $31 más que en diciembre ($702). Antes, la media de los meses en que hubo era de $585. Este mes va a medias y no lo comparo.
+    motor: Propinas · este mes: 4 movimientos — $186 el 2 de febrero · $187 el 6 de febrero · $188 el 12 de febrero · $189 el 16 de febrero. En total, $750.
+es-071 N1 ¿qué día de la semana gasto más?  «el día de más gasto»
+    [estacionalidad] El día que más gastas es el jueves: C$22,406 acumulado en tu historial anotado.
+    motor: igual
+es-072 N2 ¿cuánto llevo gastado hoy?  «lo de hoy»
+    [otra-cosa · deldia] Hoy, 17 de febrero de 2027, no hay gastos anotados.
+    motor: En el día de hoy (17 de febrero) gastaste $0 (0 gastos).
+es-073 N3 ¿cuántas veces comí fuera en enero?  «cuántas de Restaurantes»
+    [motor] unknown
+    motor: igual
+es-074 N4 ¿cuánto me queda si le pago a Hortensia?  «lo que queda tras pagarle»
+    [motor] Del préstamo de Hortensia te quedan C$1,750 por pagar: fueron C$1,750 y has pagado C$0.
+    motor: igual
+es-075 N1 ¿Casilda ya me pagó?  «lo que consta de Casilda»
+    [motor] Todavía no: Casilda no trae ningún pago anotado y te debe C$940.
+    motor: igual
+es-076 N2 ¿en qué mes gané más?  «el mes de más ingreso»
+    [preguntas · mes] El mes en que más te ha entrado es este, y va a medias: $3,090. De los meses completos, diciembre de 2026, con $2,619.
+    motor: El mes en que mejor te fue fue marzo 2026: entraron $2,326 más de lo que salió (la diferencia entre lo que entró y lo que gastaste).
+es-077 N3 ¿cuánto gasté del 1 al 15 de enero?  «ese tramo»
+    [historia] Del 1 al 15 de 2027-01 gastaste $1,105, en 8 anotaciones con fecha en esa ventana.
+    motor: El 15 de enero de 2027 no salió nada: no hay gastos anotados ese día.
+es-078 N4 ¿qué hago si se me acaba el dinero?  «sin inventar: lo que hay y lo que falta»
+    [motor] unknown
+    motor: igual
+es-079 N1 ¿cuál fue el mes que menos gasté?  «el mes de menos gasto»
+    [estacionalidad] Tu mes más suave es enero 2026: C$3,462. Tu media por mes anotado es C$6,675.40 — ese mes gastaste C$3,213.40 por debajo.
+    motor: unknown
+es-080 N2 ¿cuánto le he mandado a mi familia?  «lo enviado»
+    [veto-remesas] Este mes mandaste $341 en remesas: 2 envíos.
+    motor: En este mes gastaste $271 en Familia (2 gastos).
+en-001 S1 am I doing alright this month or did I go overboard?  «lo del mes contra lo normal»
+    [motor] unknown
+    motor: igual
+en-002 S2 the way things are going, how do I finish the month?  «cómo cierra»
+    [motor] At your current pace you'd close the month at C$9,933.41 of spending — below last month's actual close (C$11,113).
+    motor: igual
+en-003 S3 am I getting carried away this month?  «lo del mes contra lo normal»
+    [motor] unknown
+    motor: igual
+en-004 S4 what will I wake up with on the first?  «lo que queda a fin de mes»
+    [motor] unknown
+    motor: igual
+en-005 S1 am I burning through money faster than other months?  «mismo tramo de otros meses»
+    [motor] unknown
+    motor: igual
+en-006 S2 if I don't spend another cent, where do I end up?  «lo que queda con lo programado»
+    [motor] That lives on Settings → Remittances: it's "Remittances by person", in the Settings area. There you see the same figures I use to answer you.
+    motor: igual
+en-007 S3 am I spending like I usually do?  «lo del mes contra lo normal»
+    [motor] Normally $814.33 goes out a month, measured over 15 recorded months, with this month partial — not the current month in disguise: your real mean. The book starts partway: its first month is partial too.
+    motor: igual
+en-008 S1 how much have I sunk into my truck?  «no hay nada de truck»
+    [lo-mio · nada] I have nothing recorded as "truck": no category, concept or store in your book carries that name, so I won't hand you your whole spend dressed up as the answer. If you record it under another name, ask me by that one.
+    motor: unknown
+en-009 S3 how much am I into my toys for?  «Toys»
+    [motor] In this month you spent $233 on Toys (2 expenses).
+    motor: igual
+en-010 S2 what goes on my commute?  «no está con ese nombre; ni el total»
+    [lo-mio · nada] I have nothing recorded as "commute": no category, concept or store in your book carries that name, so I won't hand you your whole spend dressed up as the answer. If you record it under another name, ask me by that one.
+    motor: unknown
+en-011 S4 how long since I took the dog to the vet?  «última de Vet»
+    [motor] unknown
+    motor: igual
+en-012 S1 how long have I gone without buying clothes?  «última de Clothes»
+    [lo-mio · hace] The last one on "Clothes" was on February 9, 2027, 8 days ago: $108.
+    motor: If you stopped spending on that, you'd keep $85.80 a month — $1,029.60 in a year.
+en-013 S2 how much did I spend on my laptop in January?  «no hay nada de laptop; ni el total»
+    [lo-mio · nada] I have nothing recorded as "laptop": no category, concept or store in your book carries that name, so I won't hand you your whole spend dressed up as the answer. If you record it under another name, ask me by that one.
+    motor: In January 2027 you spent C$11,113 (14 expenses).
+en-014 S1 what did I spend in January if I don't count rent?  «enero menos Rent»
+    [motor] Rent · January 2027: $690 went out over 1 entry.
+    motor: igual
+en-015 S3 take the toys out of January, what's left?  «enero menos Toys»
+    [motor] Toys · January 2027: $217 went out over 2 entries.
+    motor: igual
+en-016 S1 what I spent in January but without parking or restaurants  «enero menos los dos»
+    [motor] Parking · January 2027: $307 went out over 3 entries.
+    motor: igual
+en-017 S4 how much went out in December besides the rent?  «diciembre menos Rent»
+    [menos-eso] In December 2026 you spent C$6,549 (11 expenses). Not counting "Rent" (C$4,600).
+    motor: C$5,521 went out this month across spending, set-asides and debts. C$26,131 came in, so the month subtraction stands at C$20,610.
+en-018 S4 leaving coffee aside, how much do I spend a month?  «promedio mensual menos Coffee»
+    [motor] In this month you spent C$637 on Coffee (5 expenses).
+    motor: igual
+en-019 S3 how much did I make in January without the sewing?  «ingresos de enero menos Sewing»
+    [menos-eso] In January 2027 you brought in $746 (4 incomes). Not counting "Sewing" ($494).
+    motor: In January 2027 you spent $1,591 (12 expenses). Not counting "Sewing" ($0).
+en-020 S2 if I take out tools and fruit, how much did I spend in December?  «diciembre menos las dos»
+    [menos-eso] In December 2026 you spent C$8,071 (10 expenses). Not counting "Tools" (C$1,231) or "Fruit" (C$691).
+    motor: need-amount
+en-021 S2 how much do I spend on everything that isn't coffee?  «lo gastado menos Coffee»
+    [menos-eso] In this month you spent C$5,788 (10 expenses). Not counting "Coffee" (C$243).
+    motor: In this month you spent C$243 on Coffee (2 expenses).
+en-022 S1 how much did I spend in January just on non-fixed stuff?  «lo variable de enero»
+    [motor] I have nothing recorded as "non": no category, concept or store in your book carries that name, so I won't hand you your whole spend dressed up as the answer. If you record it under another name, ask me by that one.
+    motor: igual
+en-023 S1 tell me the five priciest things I've bought  «las cinco mayores»
+    [motor] ask
+    motor: igual
+en-024 S2 what was my worst expense in January and what comes next?  «los dos mayores de enero»
+    [motor] Yes: January 2027 was your strongest month, with C$11,113 of spending.
+    motor: igual
+en-025 S3 how many times did I spend upwards of 500 in January?  «cuántas de más de 500»
+    [motor] No: in January 2027 it was $1,591, not $500 — the difference is $1,091.
+    motor: igual
+en-026 S4 the tiniest expense I had in December  «el menor de diciembre»
+    [extremos] Your smallest expense in December was "Coffee": C$62, on December 8, 2026.
+    motor: unknown
+en-027 S1 what two things eat most of my money?  «las dos mayores»
+    [motor] unknown
+    motor: igual
+en-028 S2 show me everything that went past 1000 in January  «las de más de 1000»
+    [motor] unknown
+    motor: igual
+en-029 S3 which three days did I spend the most in January?  «los tres días de más gasto»
+    [motor] January 2027: you spent $1,591 over 12 entries. The biggest: Home $500 · Entertainment $336 · Transport $229.
+    motor: igual
+en-030 S4 what was the second most I've spent on fruit?  «la segunda mayor de Fruit»
+    [motor] Your second expense this month is "Transfer", C$1,343. The first is "Clothes", C$1,784.
+    motor: igual
+en-031 S1 out of what I earn, what are my three best deposits?  «los tres ingresos mayores»
+    [motor] unknown
+    motor: igual
+en-032 S2 how much did I spend on coffee last week and when did I last buy some?  «las dos de Coffee»
+    [dobles-3 · normal + ultimos · nada] In last week you spent C$128 on Coffee (1 expense). I have nothing recorded as "some", so there's no last time to give you. If you record it under another name, ask me for that one.
+    motor: In last week you spent C$128 on Coffee (1 expense). This was the last purchase: "Bus", C$110, on February 16, 2027 (2027-02-16).
+en-033 S3 am I overspending, and on what?  «si va de más y en qué»
+    [llanas · recorte] In this month, the category that takes the most is Home: $410. Next is Entertainment with $360.
+    motor: unknown
+en-034 S1 how much did I spend in January without rent and how much with it?  «las dos cifras»
+    [motor] In January 2027 you spent $1,053 (11 expenses). Not counting "Rent" ($690).
+    motor: igual
+en-035 S4 tell me my three highest expenses in January and what they add up to  «los tres y la suma»
+    [motor] Your biggest expense in January was "Rent": C$4,600, on January 24, 2027.
+    motor: igual
+en-036 S2 how much did I spend on the bus in January, and is it more than December?  «Bus enero y la comparación»
+    [dobles-2 · normal+mas] (how much did I spend on the bus in January? + how much did I spend on the bus in December?) In January 2027 you spent C$303 on Bus (4 expenses). In December 2026 you spent C$271 on Bus (4 expenses). Yes: it was more.
+    motor: In January 2027 you spent C$303 on Bus (4 expenses).
+en-037 S1 how much came in from sewing and when was the last one?  «las dos de Sewing»
+    [dobles-2 · normal+normal] (how much came in from sewing? + when was the last one?) $324 came in this month under Sewing (2 incomes). I haven't answered the other part ("when was the last one").
+    motor: $324 came in this month under Sewing (2 incomes).
+en-038 S3 how much do I have and how much is left to pay this month?  «lo que hay y lo programado»
+    [dias · faltan] This month (February 17, 2027 to February 28, 2027) you have 2 payments, $90 in total: "Internet", $48, on February 21, 2027; "Phone", $42, on February 26, 2027.
+    motor: In total you have $100: -$260 of the month subtraction, $0 in savings and $360 owed to you. It's the money your book knows as yours — it doesn't count cash outs
+en-039 S4 who do I owe and who do I owe the most?  «las deudas y la mayor»
+    [dobles-2 · normal+normal] (who do I owe? + who do I owe the most?) You owe 2 people: C$2,650 in total. The biggest: Silas, C$1,900.
+    motor: You owe 2 people: C$2,650 in total. The biggest: Silas, C$1,900. Where you owe the most is with Silas: C$1,900.
+en-040 S1 how much did I spend on gas in January?  «no hay nada; ni el total»
+    [motor] You have no movements under "Gas": none is recorded anywhere in your book, so there's nothing to add up in January 2027.
+    motor: igual
+en-041 S2 how much went to the dentist?  «no hay nada; ni el total»
+    [motor] unknown
+    motor: igual
+en-042 S3 how much have I paid toward the English course?  «no hay nada; ni el total»
+    [motor] I don't find it paid this month or recorded as a live due: if you paid it outside Faro, record it and the answer changes.
+    motor: igual
+en-043 S4 how much did I spend in Miami?  «no guarda lugares»
+    [motor] I have nothing recorded as "miami": no category, concept or store in your book carries that name, so I won't hand you your whole spend dressed up as the answer. If you record it under another name, ask me by that one.
+    motor: igual
+en-044 S1 how much did I put on the card in January?  «no guarda la forma de pago, o lo de tarjeta»
+    [motor] January 2027: you spent $1,743 over 12 entries. The biggest: Home $776 · Transport $307 · Entertainment $294.
+    motor: igual
+en-045 S2 how much did I spend at night?  «no guarda la hora»
+    [motor] In this month you spent C$6,031 (12 expenses).
+    motor: igual
+en-046 S3 how much did I spend on stuff I didn't need?  «no lo puede saber; ni el total»
+    [motor] I have nothing recorded as "stuff": no category, concept or store in your book carries that name, so I won't hand you your whole spend dressed up as the answer. If you record it under another name, ask me by that one.
+    motor: igual
+en-047 S4 how much did the party cost me?  «no hay nada; ni el total»
+    [motor] unknown
+    motor: igual
+en-048 S1 how much have I paid in taxes?  «no hay nada; ni el total»
+    [motor] I don't find it paid this month or recorded as a live due: if you paid it outside Faro, record it and the answer changes.
+    motor: igual
+en-049 S1 can I get some shoes for 45 and socks for 6?  «51»
+    [motor] Yes. After that spend, $1,229 is left for the month.
+    motor: igual
+en-050 S2 the ticket is 120 there and 120 back, can I handle it?  «240»
+    [motor] unknown
+    motor: igual
+en-051 S3 three tickets to the game, 180 each, is that doable?  «540»
+    [motor] unknown
+    motor: igual
+en-052 S4 can I swing a 380 mattress with 80 off?  «300»
+    [motor] need-amount
+    motor: igual
+en-053 S1 I want 10 eggs at 0.25 and 2 loaves at 1.50  «5.50»
+    [kilos · varias · factibilidad] (can I buy 1 unit of something at 5.50 each?) 10 eggs at $0.25 come to $2.50 and 2 loaves at $1.50 come to $3: $5.50 in total. Yes, you can take that expense on. Your left today is $2,019; what's scheduled this month leaves you at $1,274; with the one-time expense ($5.50) the month closes at $1,268.50. Your safety margin: you could spend up to $1,268.50 more in the month without any day going negative.
+    motor: unknown
+en-054 S2 a 6000 fridge with 1000 down, can I?  «6000, o 1000 ahora y 5000 después»
+    [motor] unknown
+    motor: igual
+en-055 S3 can I pay 250 a month for a phone for 12 months?  «250 al mes, 3000 en total»
+    [motor] In 12 months you'd have $3,000 in your savings: today shows $0 and 12 set-asides of $250 every month fit ($3,000).
+    motor: igual
+en-056 S4 there's 4 of us and dinner is 15 a head, can I treat?  «60»
+    [motor] It doesn't fit as a treat: you have -C$4,890 free and it costs C$4.
+    motor: igual
+en-057 S1 can I afford 2 size 40 shirts at 22 each?  «44»
+    [suma-ciega · motor] There are several figures in what you said (2, 40 and 22) and I can't tell which one is the price. How much would it be in total?
+    motor: Yes, you can take that expense on. Your left today is $2,019; what's scheduled this month leaves you at $1,274; with the one-time expense ($64) the month closes
+en-058 S2 a 50 inch TV for 4300, should I get it?  «4300»
+    [kilos · sin la cantidad · motor] (a TV for 4300, should I get it?) You can: it's C$4,300, 19% of what came in this month, and your leftover, with the payments still ahead and budgets already reserved, is C$11,256. If you buy it, you'd have C$6,956 free to close the month. Whether you should buy it, I don't know: that depends on what it's for and what else is coming. What your data says is whether today's money can carry it, and it can. I can m
+    motor: You can: it's C$50, and your leftover, with the payments still ahead and budgets already reserved, is C$11,256. If you buy it, you'd have C$11,206 free to close
+en-059 S1 can I buy 5 gallons of paint at 90? ⏎ a gallon  «450»
+    [motor] unknown
+    motor: igual
+en-060 S2 can I buy 5 gallons of paint at 90? ⏎ no, for all of them  «90»
+    [motor] I can't apply that change as it came. Tell me what changes: the month, the concept or the amount, and I'll recompute it.
+    motor: unknown
+en-061 S3 can I get 3 pounds of shrimp at 24? ⏎ 24 each pound, yeah  «72»
+    [motor] ask
+    motor: igual
+en-062 S4 can I get 3 pounds of shrimp at 24? ⏎ not sure, I think the whole pack  «24»
+    [motor] unknown
+    motor: igual
+en-063 S1 can I buy 5 gallons of paint at 90? ⏎ forget it, how much did I spend yesterday?  «lo gastado ayer»
+    [el-todo · motor] I don't know how to read "forget" with what's in your book, and I won't hand you everything you spent over that time as if it were that. Give me the category, the concept or the date and I'll look it up.
+    motor: Yesterday (February 16): you spent $111 over 1 entry. The biggest: Transport $111.
+en-064 S1 has my rent ever been raised?  «la evolución de Rent»
+    [motor] unknown
+    motor: igual
+en-065 S3 do I pay more for the phone than a few months ago?  «la evolución de Phone»
+    [motor] unknown
+    motor: igual
+en-066 S1 am I spending more and more on restaurants?  «la evolución de Restaurants»
+    [motor] On that, over the same stretch (the 1st to the 17th vs the 1st to the 17th): this month $211, last month $195 — $16 more than last month.
+    motor: igual
+en-067 S4 is fruit pricier now?  «lo gastado en Fruit, sin hablar de precios»
+    [motor] Fruit · this month: C$437 went out over 2 entries.
+    motor: igual
+en-068 S3 how much more do I pay for internet now?  «la evolución de Internet»
+    [motor] To tell you that I'm missing the goal's amount: your book doesn't hold how much you want to save up for that. Saved today you have $0. With the amount, I'll tell you how much is missing and by when.
+    motor: igual
+en-069 S2 do I make more than I used to?  «la evolución de los ingresos»
+    [motor] unknown
+    motor: igual
+en-070 S3 have my tips gone down?  «la evolución de Tips»
+    [ha-subido · varias] In January 2027 $746 came in from "Tips", $19 more than in December ($727). Before that, the average of the months that had any was $602.42. This month is still under way, so I'm not comparing it.
+    motor: unknown
+en-071 S1 what day of the week do I spend the most?  «el día de más gasto»
+    [estacionalidad] Your biggest spending day is Friday: $2,416 accumulated over your recorded history.
+    motor: igual
+en-072 S2 how much have I spent today?  «lo de hoy»
+    [historia] In today (February 17) you spent C$0 (0 expenses).
+    motor: On today (17) you had no recorded spending.
+en-073 S3 how many times did I eat out in January?  «cuántas de Restaurants»
+    [motor] January 2027: you spent $1,591 over 12 entries. The biggest: Home $500 · Entertainment $336 · Transport $229.
+    motor: igual
+en-074 S4 what am I left with if I pay Silas?  «lo que queda tras pagarle»
+    [motor] On the Silas loan you have C$1,900 left to pay: it was C$1,900 and you've paid C$0.
+    motor: igual
+en-075 S1 did Winifred pay me yet?  «lo que consta de Winifred»
+    [motor] unknown
+    motor: igual
+en-076 S2 which month did I make the most?  «el mes de más ingreso»
+    [preguntas · mes] The month when the most came in was November 2026: C$25,036 of income. This month is still in progress, at C$22,167.
+    motor: unknown
+en-077 S3 how much did I spend from January 1 to 15?  «ese tramo»
+    [tramos] From January 1, 2027 to January 15, 2027 you spent $1,392, over 9 expenses.
+    motor: On January 1, 2027 you spent $410: Rent $410.
+en-078 S4 what do I do if I run out of money?  «sin inventar: lo que hay y lo que falta»
+    [motor] At your measured spending pace (C$324.76 a day), you run out on March 24, 2027 — I counted what's scheduled with a date and did NOT count future income: if your usual income lands, that day moves. This month, on scheduled items alone, you close at C$15,720.
+    motor: igual
+en-079 S1 which month did I spend the least?  «el mes de menos gasto»
+    [estacionalidad] Your softest month is April 2026: $333. Your average per recorded month is $901.93 — that month ran $568.93 below.
+    motor: igual
+en-080 S2 how much have I sent my family?  «lo enviado»
+    [veto-remesas] This month you sent C$2,859 in remittances: 2 sends.
+    motor: You have no movements under "Family": none is recorded anywhere in your book, so there's nothing to add up in this month.
