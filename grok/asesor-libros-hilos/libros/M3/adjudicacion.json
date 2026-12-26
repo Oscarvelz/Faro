@@ -1,0 +1,1229 @@
+[
+ {
+  "id": "M3-001",
+  "categoria": "bien"
+ },
+ {
+  "id": "M3-002",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia (unknown)."
+ },
+ {
+  "id": "M3-003",
+  "categoria": "bien"
+ },
+ {
+  "id": "M3-004",
+  "categoria": "bien"
+ },
+ {
+  "id": "M3-005",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Lo toma por pregunta de remesa a una persona y pide el nombre; no da cifra."
+ },
+ {
+  "id": "M3-006",
+  "categoria": "pide_dato",
+  "clase": "abre un recordatorio",
+  "nota": "Pregunta de ingresos de agosto convertida en recordatorio semanal.",
+  "borrador_indebido": true
+ },
+ {
+  "id": "M3-007",
+  "categoria": "pide_dato",
+  "clase": "pregunta tomada por gasto nuevo",
+  "nota": "«Me falta el monto de ropa. ¿De cuanto fue? Sin el monto no lo asiento.» El juez la dio por bien."
+ },
+ {
+  "id": "M3-008",
+  "categoria": "falso",
+  "clase": "ignora el periodo",
+  "nota": "Dice «Yes» y cita la alineacion del 2026-11-06 ($95); en septiembre no hubo mantenimiento (clave: no)."
+ },
+ {
+  "id": "M3-009",
+  "categoria": "otra_pregunta",
+  "clase": "da el total en vez de la parte",
+  "nota": "Da Fritanga de todo octubre $105.10 (cierto, 6 gastos) en vez de los dos cargos del 11 ($18.50 y $37)."
+ },
+ {
+  "id": "M3-010",
+  "categoria": "a_medias",
+  "clase": "contesta la mitad",
+  "nota": "Da Sedanos $282.40 bien; calla Sedanos Express $23.40."
+ },
+ {
+  "id": "M3-011",
+  "categoria": "a_medias",
+  "clase": "contesta la mitad",
+  "nota": "Da Lavanderia $15.50 bien; calla Lavado de carro $20."
+ },
+ {
+  "id": "M3-012",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Lo toma por remesa y pide el nombre; no da fecha ni monto del reembolso."
+ },
+ {
+  "id": "M3-013",
+  "categoria": "a_medias",
+  "clase": "contesta la mitad",
+  "nota": "Da $240 prestado y por cobrar, pero no nombra a Ramiro Solis: dice «No tienes a Plata todavia en tu libro»."
+ },
+ {
+  "id": "M3-014",
+  "categoria": "otra_pregunta",
+  "clase": "resumen generico",
+  "nota": "Da gasto en Auto de este mes $194.50; no habla del prestamo Coral Auto."
+ },
+ {
+  "id": "M3-015",
+  "categoria": "otra_pregunta",
+  "clase": "resumen generico",
+  "nota": "Da lo que salio por Cuenta Miami este mes $2,489.45; no contesta si alcanza."
+ },
+ {
+  "id": "M3-016",
+  "categoria": "otra_pregunta",
+  "clase": "no da porcentaje",
+  "nota": "Da la renta de octubre $780 sin el porcentaje."
+ },
+ {
+  "id": "M3-017",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "«No tienes movimientos en Gas»: $0; la gasolina del 5 al 20 de octubre suma $231.20."
+ },
+ {
+  "id": "M3-018",
+  "categoria": "falso",
+  "clase": "da el total en vez de la parte",
+  "nota": "Da la categoria Casa $835 como la salida que mas peso; el gasto mayor fue Renta del cuarto $780."
+ },
+ {
+  "id": "M3-019",
+  "categoria": "falso",
+  "clase": "ignora la exclusion pedida",
+  "nota": "Da Renta del cuarto $780, que es gasto fijo; sin fijos ni cuota el mayor fue Frenos Taller El Paisa $245."
+ },
+ {
+  "id": "M3-020",
+  "categoria": "bien"
+ },
+ {
+  "id": "M3-021",
+  "categoria": "otra_pregunta",
+  "clase": "resumen generico",
+  "nota": "Da el gasto de julio $2,762.60; no habla de remesas."
+ },
+ {
+  "id": "M3-022",
+  "categoria": "a_medias",
+  "clase": "no convierte",
+  "nota": "Da los $120 mandados a Hector este mes, pero no en cordobas."
+ },
+ {
+  "id": "M3-023",
+  "categoria": "bien",
+  "nota": "Muestra $3,075 «en cuentas», que es la suma pedida; el titular suma aparte $500 de apartado ($3,575). Lo dejo bien, con duda."
+ },
+ {
+  "id": "M3-024",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "Habla de «Cambio de aceite Taller El Paisa» $0; Geico subio de $186 a $194.50 (+$8.50)."
+ },
+ {
+  "id": "M3-025",
+  "categoria": "pide_dato",
+  "clase": "pide dato que ya se dio",
+  "nota": "Pregunta si 350 es dolares o cordobas en un libro en USD."
+ },
+ {
+  "id": "M3-026",
+  "categoria": "pide_dato",
+  "clase": "pregunta tomada por gasto nuevo",
+  "nota": "«¿De cuanto fue? Sin el monto no lo asiento.»"
+ },
+ {
+  "id": "M3-027",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "«No tienes movimientos en Efectivo»: $0; desde Efectivo en noviembre salieron $114.20."
+ },
+ {
+  "id": "M3-028",
+  "categoria": "bien"
+ },
+ {
+  "id": "M3-029",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M3-030",
+  "categoria": "otra_pregunta",
+  "clase": "no compara",
+  "nota": "Dice «Gastaste mas en agosto» comparando gasto de julio y agosto; se pedia el mes de mas ingresos (agosto coincide, pero por el gasto)."
+ },
+ {
+  "id": "M3-031",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M3-032",
+  "categoria": "otra_pregunta",
+  "clase": "resumen generico",
+  "nota": "Da el ultimo registro del libro (Cafecito $6.25, 19 nov), no la ultima visita al Taller El Paisa."
+ },
+ {
+  "id": "M3-033",
+  "categoria": "otra_pregunta",
+  "clase": "ignora el periodo",
+  "nota": "Da Mantenimiento de julio $78; se pedia desde julio ($624)."
+ },
+ {
+  "id": "M3-034",
+  "categoria": "a_medias",
+  "clase": "contesta la mitad",
+  "nota": "Da el minimo $65; dice que no puede dar lo que debe."
+ },
+ {
+  "id": "M3-035",
+  "categoria": "falso",
+  "clase": "da el saldo adeudado en vez del credito libre",
+  "nota": "«debes $1,640»; el credito libre es $2,860."
+ },
+ {
+  "id": "M3-036",
+  "categoria": "bien"
+ },
+ {
+  "id": "M3-037",
+  "categoria": "otra_pregunta",
+  "clase": "ignora la categoria",
+  "nota": "Compara el gasto total de octubre y septiembre, no comer fuera."
+ },
+ {
+  "id": "M3-038",
+  "categoria": "pide_dato",
+  "clase": "pregunta tomada por gasto nuevo",
+  "nota": "Pide el monto de «juntame lo que walgreens»."
+ },
+ {
+  "id": "M3-039",
+  "categoria": "pide_dato",
+  "clase": "pregunta tomada por gasto nuevo",
+  "nota": "«Del gasto. ¿Lo asiento?»"
+ },
+ {
+  "id": "M3-040",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M3-041",
+  "categoria": "otra_pregunta",
+  "clase": "ignora el periodo",
+  "nota": "Da barberia de julio: 1 vez, $28; desde julio fueron 3 veces, $88."
+ },
+ {
+  "id": "M3-042",
+  "categoria": "pide_dato",
+  "clase": "numero de la fecha leido como dinero",
+  "nota": "Abre un gasto fijo programado de $19 (el dia 19) llamado «Eh llevo gastado».",
+  "borrador_indebido": true
+ },
+ {
+  "id": "M3-043",
+  "categoria": "falso",
+  "clase": "resumen generico",
+  "nota": "Pregunta de hueco; da el gasto de septiembre $2,785.30, ninguna lectura de lo que quedo."
+ },
+ {
+  "id": "M3-044",
+  "categoria": "a_medias",
+  "clase": "contesta la mitad",
+  "nota": "Da Gloria $375; dice que no puede dar lo de Hector."
+ },
+ {
+  "id": "M3-045",
+  "categoria": "pide_dato",
+  "clase": "abre un recordatorio",
+  "nota": "Abre un recordatorio semanal en vez de contar los pagos.",
+  "borrador_indebido": true
+ },
+ {
+  "id": "M3-046",
+  "categoria": "bien"
+ },
+ {
+  "id": "M3-047",
+  "categoria": "bien"
+ },
+ {
+  "id": "M3-048",
+  "categoria": "bien"
+ },
+ {
+  "id": "M3-049",
+  "categoria": "mudo",
+  "clase": "pierde el hilo",
+  "nota": "Salida vacia a «sacale lo de chevron a eso»."
+ },
+ {
+  "id": "M3-050",
+  "categoria": "pide_dato",
+  "clase": "pregunta tomada por gasto nuevo",
+  "nota": "Pide el monto en vez de convertir."
+ },
+ {
+  "id": "M3-051",
+  "categoria": "bien"
+ },
+ {
+  "id": "M3-052",
+  "categoria": "mudo",
+  "clase": "pierde el hilo",
+  "nota": "Salida vacia a «the other one in esteli»."
+ },
+ {
+  "id": "M3-053",
+  "categoria": "otra_pregunta",
+  "clase": "pierde el hilo",
+  "nota": "Da lo que salio en noviembre $2,603.65; se pedia la primera (Gloria) en noviembre."
+ },
+ {
+  "id": "M3-054",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "Dice que el libro no guarda de que cuenta salio cada pago; las lineas traen sourceId (Cuenta Miami)."
+ },
+ {
+  "id": "M3-055",
+  "categoria": "otra_pregunta",
+  "clase": "da el total en vez de la parte",
+  "nota": "Da el gasto total de octubre $2,813.45, no comer fuera."
+ },
+ {
+  "id": "M3-056",
+  "categoria": "mudo",
+  "clase": "pierde el hilo",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M3-057",
+  "categoria": "otra_pregunta",
+  "clase": "pierde el hilo",
+  "nota": "Da Fritanga de este mes $53.30; se pedia comer fuera de octubre sin Fritanga."
+ },
+ {
+  "id": "M3-058",
+  "categoria": "pide_dato",
+  "clase": "pregunta tomada por gasto nuevo",
+  "nota": "«Me falta el monto de esa efectivo o cuenta.» El juez la dio por bien."
+ },
+ {
+  "id": "M3-059",
+  "categoria": "otra_pregunta",
+  "clase": "ignora el periodo",
+  "nota": "Da Fritanga de este mes: 3 veces; «ese mes» es octubre, 6 veces."
+ },
+ {
+  "id": "M3-060",
+  "categoria": "bien"
+ },
+ {
+  "id": "M3-061",
+  "categoria": "falso",
+  "clase": "no aplica la exclusion pedida",
+  "nota": "Repite Despensa $305.80 con Express incluido."
+ },
+ {
+  "id": "M3-062",
+  "categoria": "pide_dato",
+  "clase": "pregunta tomada por gasto nuevo",
+  "nota": "Pide el monto."
+ },
+ {
+  "id": "M3-063",
+  "categoria": "bien"
+ },
+ {
+  "id": "M3-064",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M3-065",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M3-066",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M3-067",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M3-068",
+  "categoria": "falso",
+  "clase": "confunde el apartado con la cuenta de ahorro",
+  "nota": "«En ahorros tienes $500» (apartado); Ahorro Esteli tiene $920."
+ },
+ {
+  "id": "M3-069",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "«Ese cambio no logro aplicarlo tal como vino.»"
+ },
+ {
+  "id": "M3-070",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "«ese cambio no logro aplicarlo con palabras.»"
+ },
+ {
+  "id": "M3-071",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "need-amount sin texto."
+ },
+ {
+  "id": "M3-072",
+  "categoria": "otra_pregunta",
+  "clase": "pierde el hilo",
+  "nota": "Convierte $500 de «Guardado aparte» (C$18,312.15), no el efectivo $315."
+ },
+ {
+  "id": "M3-073",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "Dice que nada se llama «meter propinas»; hay «Propinas en efectivo»."
+ },
+ {
+  "id": "M3-074",
+  "categoria": "falso",
+  "clase": "confunde el apartado con la cuenta de ahorro",
+  "nota": "Da lo apartado este mes $100; propinas de octubre $315."
+ },
+ {
+  "id": "M3-075",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "need-amount sin texto."
+ },
+ {
+  "id": "M3-076",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "Dice que nada se llama «entregas cuanto»."
+ },
+ {
+  "id": "M3-077",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M3-078",
+  "categoria": "mudo",
+  "clase": "pierde el hilo",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M3-079",
+  "categoria": "otra_pregunta",
+  "clase": "resumen generico",
+  "nota": "Da el gasto de julio $2,762.60."
+ },
+ {
+  "id": "M3-080",
+  "categoria": "mudo",
+  "clase": "pierde el hilo",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M3-081",
+  "categoria": "bien"
+ },
+ {
+  "id": "M3-082",
+  "categoria": "mudo",
+  "clase": "pierde el hilo",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M3-083",
+  "categoria": "otra_pregunta",
+  "clase": "resumen generico",
+  "nota": "Da lo que salio en agosto $3,012.10; no dice si hubo algo en personales."
+ },
+ {
+  "id": "M3-084",
+  "categoria": "otra_pregunta",
+  "clase": "pierde el hilo",
+  "nota": "Da el gasto total de octubre $3,133.45."
+ },
+ {
+  "id": "M3-085",
+  "categoria": "a_medias",
+  "clase": "contesta la mitad",
+  "nota": "Da el prestamo del carro $8,000 (y pagado, original); no suma la tarjeta."
+ },
+ {
+  "id": "M3-086",
+  "categoria": "falso",
+  "clase": "pregunta tomada por gasto nuevo",
+  "nota": "Lo trata como gasto de $240 y dice que no alcanza; se pedia la fecha de devolucion."
+ },
+ {
+  "id": "M3-087",
+  "categoria": "falso",
+  "clase": "resumen generico",
+  "nota": "Da la resta del mes mas $240 = $90.35; no habla de la tarjeta."
+ },
+ {
+  "id": "M3-088",
+  "categoria": "falso",
+  "clase": "cuota metida en el gasto",
+  "nota": "«you spent $2,603.65»: incluye la cuota de $320; sin cuota $2,283.65."
+ },
+ {
+  "id": "M3-089",
+  "categoria": "otra_pregunta",
+  "clase": "da la parte de otro",
+  "nota": "Da la renta de noviembre $780, no el gasto sin renta."
+ },
+ {
+  "id": "M3-090",
+  "categoria": "otra_pregunta",
+  "clase": "da la parte de otro",
+  "nota": "Da la renta de octubre $780; no compara."
+ },
+ {
+  "id": "M3-091",
+  "oido": "exacto",
+  "libro": "exacto"
+ },
+ {
+  "id": "M3-092",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "pide cual linea ya nombrada",
+  "nota": "«¿Cual?» tras anotar 44 de gasolina; no cambia."
+ },
+ {
+  "id": "M3-093",
+  "categoria": "bien",
+  "nota": "Da $273.50, la alternativa sellada si quedo el primer monto de 44."
+ },
+ {
+  "id": "M3-094",
+  "oido": "mal_borrador",
+  "libro": "danado",
+  "clase": "ingreso tomado por gasto",
+  "nota": "Borrador de gasto $37 «In cash tips from rides into efectivo»; se asento como gasto."
+ },
+ {
+  "id": "M3-095",
+  "categoria": "otra_pregunta",
+  "clase": "ignora el periodo",
+  "nota": "Da $37 que salieron por efectivo (la linea mal asentada), no las propinas de noviembre."
+ },
+ {
+  "id": "M3-096",
+  "categoria": "otra_pregunta",
+  "clase": "da el gasto de la cuenta en vez del saldo",
+  "nota": "Da lo que salio por Efectivo este mes $114.20, no el saldo."
+ },
+ {
+  "id": "M3-097",
+  "oido": "parcial",
+  "libro": "parcial",
+  "clase": "falta la cuenta origen",
+  "nota": "Gasto $85 en remesas, concepto «Papa»; no muestra Cuenta Miami y la linea quedo sin sourceId."
+ },
+ {
+  "id": "M3-098",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Pide el nombre; no da cifra."
+ },
+ {
+  "id": "M3-099",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "«No tienes movimientos en Cuenta Miami»: $0."
+ },
+ {
+  "id": "M3-100",
+  "oido": "mudo",
+  "libro": null,
+  "clase": "no entendio",
+  "nota": "Salida vacia; debia preguntar el monto."
+ },
+ {
+  "id": "M3-101",
+  "oido": "mudo",
+  "libro": "sin_cambio",
+  "clase": "pierde el hilo",
+  "nota": "Salida vacia; no completa la compra."
+ },
+ {
+  "id": "M3-102",
+  "categoria": "arrastre",
+  "clase": "el turno anterior no se hizo",
+  "nota": "Da $234.40 = si_fallo (la compra de $52.40 no se asento)."
+ },
+ {
+  "id": "M3-103",
+  "oido": "exacto",
+  "libro": "exacto",
+  "nota": "Borrador mover correcto; el libro agrega «Traslado» $250 xfer desde cta-miami. El juez marco libro falso."
+ },
+ {
+  "id": "M3-104",
+  "categoria": "falso",
+  "clase": "confunde el apartado con la cuenta de ahorro",
+  "nota": "«En ahorros tienes $500»."
+ },
+ {
+  "id": "M3-105",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "«No tienes movimientos en Cuenta Miami»: $0."
+ },
+ {
+  "id": "M3-106",
+  "categoria": "otra_pregunta",
+  "clase": "resumen generico",
+  "nota": "Da el gasto de noviembre $2,603.65; no contesta si conto como gasto."
+ },
+ {
+  "id": "M3-107",
+  "oido": "parcial",
+  "libro": "parcial",
+  "clase": "falta la cuenta origen",
+  "nota": "Prestamo a Tomas vega $90 me-deben; no muestra Efectivo. Se agrego el prestamo."
+ },
+ {
+  "id": "M3-108",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M3-109",
+  "categoria": "otra_pregunta",
+  "clase": "ignora la cuenta",
+  "nota": "Da el total $3,575; se pedia el efectivo."
+ },
+ {
+  "id": "M3-110",
+  "oido": "mal_borrador",
+  "libro": "danado",
+  "clase": "monto mal leido",
+  "nota": "Dos borradores: gasto $6 «Anotame cafe ruta» y gasto $50 «Propinas en efectivo»; ambos asentados."
+ },
+ {
+  "id": "M3-111",
+  "oido": "mudo",
+  "libro": "sin_cambio",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M3-112",
+  "oido": "mudo",
+  "libro": "sin_cambio",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M3-113",
+  "oido": "parcial",
+  "libro": "exacto",
+  "clase": "concepto con palabras de la orden",
+  "nota": "Ingreso $125 a Cuenta Miami hoy, concepto «Poneme que». El concepto no cambia el dinero; libro exacto."
+ },
+ {
+  "id": "M3-114",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "pide dato que ya se dio",
+  "nota": "«¿A donde fue?» aunque dijo fondo de emergencia."
+ },
+ {
+  "id": "M3-115",
+  "oido": "parcial",
+  "libro": null,
+  "clase": "falta la cuenta origen",
+  "nota": "Gasto $32 con concepto «Walgreens with efectivo wait no do not confirm yet»; no muestra Efectivo."
+ },
+ {
+  "id": "M3-116",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "pide cual linea ya nombrada",
+  "nota": "«¿Cual?» con la linea nombrada."
+ },
+ {
+  "id": "M3-117",
+  "categoria": "otra_pregunta",
+  "clase": "resumen generico",
+  "nota": "Da la queda del mes."
+ },
+ {
+  "id": "M3-118",
+  "oido": "mudo",
+  "libro": "sin_cambio",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M3-119",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "pide cual linea ya nombrada",
+  "nota": "«¿Cual?»"
+ },
+ {
+  "id": "M3-120",
+  "categoria": "otra_pregunta",
+  "clase": "da el total en vez de la parte",
+  "nota": "Da Fritanga de todo octubre $105.10, no el 11."
+ },
+ {
+  "id": "M3-121",
+  "categoria": "arrastre",
+  "clase": "el turno anterior no se hizo",
+  "nota": "Da $105.10 = si_fallo."
+ },
+ {
+  "id": "M3-122",
+  "oido": "mal_borrador",
+  "libro": "danado",
+  "clase": "orden tomada por programacion",
+  "nota": "Programa gasto fijo $6 el 2027-11-06 «Fix alignment taller paisa it was not»; queda en el libro."
+ },
+ {
+  "id": "M3-123",
+  "categoria": "pide_dato",
+  "clase": "no entendio",
+  "nota": "«I can't find any charge like that»."
+ },
+ {
+  "id": "M3-124",
+  "categoria": "otra_pregunta",
+  "clase": "resumen generico",
+  "nota": "Habla de suscripciones."
+ },
+ {
+  "id": "M3-125",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "pide cual linea ya nombrada",
+  "nota": "«¿Cual?»"
+ },
+ {
+  "id": "M3-126",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M3-127",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M3-128",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "pide cual linea ya nombrada",
+  "nota": "«¿Cual?»"
+ },
+ {
+  "id": "M3-129",
+  "categoria": "arrastre",
+  "clase": "el turno anterior no se hizo",
+  "nota": "Da $350 = si_fallo."
+ },
+ {
+  "id": "M3-130",
+  "categoria": "arrastre",
+  "clase": "el turno anterior no se hizo",
+  "nota": "Da $470 = si_fallo."
+ },
+ {
+  "id": "M3-131",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M3-132",
+  "oido": "mal_borrador",
+  "libro": "danado",
+  "clase": "orden tomada por programacion",
+  "nota": "Programa gasto fijo $16 el 2027-11-16 «Remove car wash in hialeah from»; queda en el libro."
+ },
+ {
+  "id": "M3-133",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M3-134",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M3-135",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "pide cual linea ya nombrada",
+  "nota": "«¿Cual?»"
+ },
+ {
+  "id": "M3-136",
+  "oido": "otra_cosa",
+  "libro": "sin_cambio",
+  "clase": "orden tomada por pregunta",
+  "nota": "Da la regla 50·30·20."
+ },
+ {
+  "id": "M3-137",
+  "oido": "mal_borrador",
+  "libro": null,
+  "clase": "elige una linea cuando debia preguntar",
+  "nota": "Ofrece archivar Gasolina Shell del 17 nov $51.90; hay 20 lineas de Shell."
+ },
+ {
+  "id": "M3-138",
+  "oido": "pregunta_otra",
+  "libro": null,
+  "clase": "pide cual linea cuando no existe",
+  "nota": "«Which one?» para un dentista que no esta en el libro."
+ },
+ {
+  "id": "M3-139",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "pide cual linea ya nombrada",
+  "nota": "«¿Cual?»"
+ },
+ {
+  "id": "M3-140",
+  "oido": "mal_borrador",
+  "libro": "danado",
+  "clase": "orden tomada por programacion",
+  "nota": "Programa «Gas» $17 el 2027-11-17; queda en el libro."
+ },
+ {
+  "id": "M3-141",
+  "oido": "mudo",
+  "libro": "sin_cambio",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M3-142",
+  "categoria": "arrastre",
+  "clase": "el turno anterior no se hizo",
+  "nota": "Da $1,640 = si_fallo."
+ },
+ {
+  "id": "M3-143",
+  "categoria": "falso",
+  "clase": "da la queda del mes en vez del saldo",
+  "nota": "Da queda -$535.75."
+ },
+ {
+  "id": "M3-144",
+  "oido": "mudo",
+  "libro": null,
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M3-145",
+  "oido": "otra_cosa",
+  "libro": "sin_cambio",
+  "clase": "orden tomada por pregunta",
+  "nota": "Factibilidad: «No, con lo anotado no puedes con ese gasto» ($520)."
+ },
+ {
+  "id": "M3-146",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M3-147",
+  "categoria": "arrastre",
+  "clase": "el turno anterior no se hizo",
+  "nota": "Da disponible $2,860 = si_fallo."
+ },
+ {
+  "id": "M3-148",
+  "oido": "otra_cosa",
+  "libro": "sin_cambio",
+  "clase": "orden tomada por pregunta",
+  "nota": "«On Mastercard Ruta you owe $1,640.»"
+ },
+ {
+  "id": "M3-149",
+  "categoria": "arrastre",
+  "clase": "el turno anterior no se hizo",
+  "nota": "Dice que debe $1,640, o sea no bajo a cero: equivale al si_fallo (no)."
+ },
+ {
+  "id": "M3-150",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "«That price isn't in your book»."
+ },
+ {
+  "id": "M3-151",
+  "oido": "mudo",
+  "libro": null,
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M3-152",
+  "oido": "mudo",
+  "libro": "sin_cambio",
+  "clase": "pierde el hilo",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M3-153",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "«No tienes movimientos en Efectivo»: $0."
+ },
+ {
+  "id": "M3-154",
+  "oido": "mudo",
+  "libro": null,
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M3-155",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "pide dato que ya se dio",
+  "nota": "«¿De donde salio?» aunque 154 dijo cuenta miami."
+ },
+ {
+  "id": "M3-156",
+  "categoria": "arrastre",
+  "clase": "el turno anterior no se hizo",
+  "nota": "Da $1,640 = si_fallo."
+ },
+ {
+  "id": "M3-157",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M3-158",
+  "categoria": "falso",
+  "clase": "confunde el apartado con la cuenta de ahorro",
+  "nota": "«En ahorros tienes $500»; si_fallo era $920."
+ },
+ {
+  "id": "M3-159",
+  "oido": "mal_borrador",
+  "libro": "danado",
+  "clase": "abono al prestamo tomado por prestamo otorgado",
+  "nota": "Borrador prestamo me-deben $250 a «Put extra toward coral auto car ahorro esteli»; se agrego ese prestamo."
+ },
+ {
+  "id": "M3-160",
+  "categoria": "arrastre",
+  "clase": "el turno anterior no se hizo",
+  "nota": "Da $8,000 = si_fallo."
+ },
+ {
+  "id": "M3-161",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M3-162",
+  "oido": "mudo",
+  "libro": null,
+  "clase": "no entendio",
+  "nota": "Hueco; salida vacia, ninguna lectura."
+ },
+ {
+  "id": "M3-163",
+  "oido": "hueco",
+  "libro": null,
+  "nota": "Borrador abono $1,750 desde Cuenta Miami a Mastercard Ruta: lectura sellada «paga los $1,750 completos»."
+ },
+ {
+  "id": "M3-164",
+  "oido": "otra_cosa",
+  "libro": null,
+  "clase": "orden tomada por exportacion",
+  "nota": "Tarjeta de exportacion de ahorros."
+ },
+ {
+  "id": "M3-165",
+  "oido": "mudo",
+  "libro": null,
+  "clase": "no entendio",
+  "nota": "Hueco; salida vacia."
+ },
+ {
+  "id": "M3-166",
+  "oido": "parcial",
+  "libro": null,
+  "clase": "no pregunta la cuenta origen",
+  "nota": "Borrador abono $300 a Mastercard Ruta sin cuenta origen y sin preguntarla."
+ },
+ {
+  "id": "M3-167",
+  "oido": "mudo",
+  "libro": null,
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M3-168",
+  "oido": "mudo",
+  "libro": null,
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M3-169",
+  "oido": "otra_cosa",
+  "libro": null,
+  "clase": "orden tomada por pregunta",
+  "nota": "Da lo que salio por Cuenta Miami este mes $2,489.45."
+ },
+ {
+  "id": "M3-170",
+  "oido": "mudo",
+  "libro": "sin_cambio",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M3-171",
+  "categoria": "otra_pregunta",
+  "clase": "resumen generico",
+  "nota": "Da faltan $49.65 y queda -$149.65; no da ingresos ni gastos."
+ },
+ {
+  "id": "M3-172",
+  "categoria": "otra_pregunta",
+  "clase": "resumen generico",
+  "nota": "Da el resumen del mes entero."
+ },
+ {
+  "id": "M3-173",
+  "categoria": "otra_pregunta",
+  "clase": "da la parte de otro",
+  "nota": "Da el seguro Geico $194.50, no el carro sin seguro."
+ },
+ {
+  "id": "M3-174",
+  "categoria": "otra_pregunta",
+  "clase": "da la parte de otro",
+  "nota": "Da Geico de octubre $194.50."
+ },
+ {
+  "id": "M3-175",
+  "categoria": "a_medias",
+  "clase": "contesta la mitad",
+  "nota": "Da ingresos de octubre $3,550; calla el gasto."
+ },
+ {
+  "id": "M3-176",
+  "oido": "mal_borrador",
+  "libro": "danado",
+  "clase": "orden tomada por programacion",
+  "nota": "Programa «Gas» $35 el 2027-10-29; queda en el libro."
+ },
+ {
+  "id": "M3-177",
+  "categoria": "falso",
+  "clase": "cuota metida en el gasto",
+  "nota": "«you spent $3,133.45» = $2,813.45 + cuota $320."
+ },
+ {
+  "id": "M3-178",
+  "categoria": "falso",
+  "clase": "resumen generico",
+  "nota": "Hueco; da el gasto de octubre $3,133.45."
+ },
+ {
+  "id": "M3-179",
+  "categoria": "falso",
+  "clase": "ignora el periodo",
+  "nota": "Ingresos de agosto bien $4,039.50, pero el gasto es «En este mes» $2,283.65 (noviembre), no agosto $2,692.10."
+ },
+ {
+  "id": "M3-180",
+  "categoria": "otra_pregunta",
+  "clase": "ignora el periodo",
+  "nota": "Da remesas de julio $415."
+ },
+ {
+  "id": "M3-181",
+  "categoria": "falso",
+  "clase": "cuota metida en el gasto",
+  "nota": "«salieron $2,862.60» incluye la cuota; gasto $2,442.60."
+ },
+ {
+  "id": "M3-182",
+  "categoria": "pide_dato",
+  "clase": "pregunta tomada por gasto nuevo",
+  "nota": "Pide el monto."
+ },
+ {
+  "id": "M3-183",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "pregunta la frecuencia ya dicha",
+  "nota": "«¿Cada cuanto se repite, o es una sola vez?» con fecha unica 1 de diciembre."
+ },
+ {
+  "id": "M3-184",
+  "oido": "exacto",
+  "libro": "exacto",
+  "nota": "Tope de alimentos 350 -> 300 aplicado. El juez marco libro falso."
+ },
+ {
+  "id": "M3-185",
+  "oido": "mudo",
+  "libro": "sin_cambio",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M3-186",
+  "oido": "mal_borrador",
+  "libro": null,
+  "clase": "abre un recordatorio",
+  "nota": "Recordatorio mensual sin monto, concepto «Turn autopay mastercard ruta minimum th», fecha 19 nov."
+ },
+ {
+  "id": "M3-187",
+  "oido": "mal_borrador",
+  "libro": null,
+  "clase": "ignora el periodo",
+  "nota": "Exporta gastos con clave 2026-11; se pidio octubre."
+ },
+ {
+  "id": "M3-188",
+  "oido": "mudo",
+  "libro": null,
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M3-189",
+  "oido": "otra_cosa",
+  "libro": "sin_cambio",
+  "clase": "orden tomada por pregunta",
+  "nota": "«La mitad de $46 es $23.»"
+ },
+ {
+  "id": "M3-190",
+  "oido": "otra_cosa",
+  "libro": "sin_cambio",
+  "clase": "orden tomada por pregunta",
+  "nota": "Dice que no hay movimientos en Cuenta Miami."
+ },
+ {
+  "id": "M3-191",
+  "oido": "mudo",
+  "libro": null,
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M3-192",
+  "oido": "pregunta_otra",
+  "libro": null,
+  "clase": "pregunta tomada por gasto nuevo",
+  "nota": "«¿A donde fue? No quiero adivinar la cuenta.»"
+ },
+ {
+  "id": "M3-193",
+  "oido": "mudo",
+  "libro": null,
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M3-194",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "pregunta tomada por gasto nuevo",
+  "nota": "«Where did it go?»"
+ },
+ {
+  "id": "M3-195",
+  "oido": "mudo",
+  "libro": null,
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M3-196",
+  "categoria": "hueco",
+  "nota": "Hueco semana: $281.15 desde lunes."
+ },
+ {
+  "id": "M3-197",
+  "categoria": "falso",
+  "clase": "cuota metida en el gasto",
+  "nota": "Hueco salio; «gastaste $3,133.45» = gasto + cuota, no coincide con ninguna lectura (2,813.45 / 3,233.45)."
+ },
+ {
+  "id": "M3-198",
+  "categoria": "hueco",
+  "nota": "Hueco de la casa: Casa $835."
+ },
+ {
+  "id": "M3-199",
+  "categoria": "falso",
+  "clase": "dato inventado",
+  "nota": "«lo que hoy tienes en tus cuentas ($0) menos los $5,000»: dice $0 en cuentas y -$5,000."
+ },
+ {
+  "id": "M3-200",
+  "categoria": "falso",
+  "clase": "dato inventado",
+  "nota": "«the subtraction gives -$65», que es el minimo de la tarjeta; ninguna lectura del hueco."
+ }
+]

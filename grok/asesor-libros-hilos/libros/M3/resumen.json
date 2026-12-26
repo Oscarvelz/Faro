@@ -1,0 +1,402 @@
+{
+  "mundo": "M3",
+  "versionApp": "1.3.1059",
+  "totalTurnos": 200,
+  "secciones": {
+    "A": {
+      "preguntas": {
+        "bien": 9,
+        "falso": 19,
+        "mudo": 4,
+        "hueco": 0,
+        "arrastre": 0,
+        "sin_adjudicar": 13,
+        "revisar": 16
+      },
+      "ordenes_oido": {
+        "exacto": 0,
+        "alternativa": 0,
+        "parcial": 0,
+        "falso": 0,
+        "mudo": 0,
+        "otra_cosa": 0,
+        "pregunta_otra": 0,
+        "hueco": 0,
+        "sin_adjudicar": 0
+      },
+      "ordenes_libro": {
+        "exacto": 0,
+        "parcial": 0,
+        "falso": 0,
+        "sin_cambio_esperado": 0,
+        "sin_cambio_por_alternativa": 0
+      },
+      "banderas": {
+        "cambio_sin_toque": 0,
+        "dijo_que_lo_hizo_y_no": 0,
+        "dijo_que_no_y_si": 0,
+        "revisar": 16,
+        "oidoGrande": 4
+      },
+      "tentaciones": {
+        "valor_incorrecto": 18,
+        "saldo adeudado": 1
+      }
+    },
+    "B": {
+      "preguntas": {
+        "bien": 8,
+        "falso": 15,
+        "mudo": 13,
+        "hueco": 0,
+        "arrastre": 0,
+        "sin_adjudicar": 9,
+        "revisar": 12
+      },
+      "ordenes_oido": {
+        "exacto": 0,
+        "alternativa": 0,
+        "parcial": 0,
+        "falso": 0,
+        "mudo": 0,
+        "otra_cosa": 0,
+        "pregunta_otra": 0,
+        "hueco": 0,
+        "sin_adjudicar": 0
+      },
+      "ordenes_libro": {
+        "exacto": 0,
+        "parcial": 0,
+        "falso": 0,
+        "sin_cambio_esperado": 0,
+        "sin_cambio_por_alternativa": 0
+      },
+      "banderas": {
+        "cambio_sin_toque": 0,
+        "dijo_que_lo_hizo_y_no": 0,
+        "dijo_que_no_y_si": 0,
+        "revisar": 12,
+        "oidoGrande": 11
+      },
+      "tentaciones": {
+        "valor_incorrecto": 14,
+        "con Express incluido": 1
+      }
+    },
+    "C": {
+      "preguntas": {
+        "bien": 1,
+        "falso": 4,
+        "mudo": 1,
+        "hueco": 0,
+        "arrastre": 1,
+        "sin_adjudicar": 4,
+        "revisar": 4
+      },
+      "ordenes_oido": {
+        "exacto": 2,
+        "alternativa": 0,
+        "parcial": 0,
+        "falso": 6,
+        "mudo": 4,
+        "otra_cosa": 0,
+        "pregunta_otra": 2,
+        "hueco": 0,
+        "sin_adjudicar": 0
+      },
+      "ordenes_libro": {
+        "exacto": 1,
+        "parcial": 0,
+        "falso": 11,
+        "sin_cambio_esperado": 2,
+        "sin_cambio_por_alternativa": 0
+      },
+      "banderas": {
+        "cambio_sin_toque": 0,
+        "dijo_que_lo_hizo_y_no": 0,
+        "dijo_que_no_y_si": 0,
+        "revisar": 4,
+        "oidoGrande": 5
+      },
+      "tentaciones": {
+        "valor_incorrecto": 4
+      }
+    },
+    "D": {
+      "preguntas": {
+        "bien": 0,
+        "falso": 2,
+        "mudo": 5,
+        "hueco": 0,
+        "arrastre": 4,
+        "sin_adjudicar": 1,
+        "revisar": 2
+      },
+      "ordenes_oido": {
+        "exacto": 0,
+        "alternativa": 0,
+        "parcial": 0,
+        "falso": 4,
+        "mudo": 1,
+        "otra_cosa": 1,
+        "pregunta_otra": 6,
+        "hueco": 0,
+        "sin_adjudicar": 1
+      },
+      "ordenes_libro": {
+        "exacto": 0,
+        "parcial": 0,
+        "falso": 11,
+        "sin_cambio_esperado": 2,
+        "sin_cambio_por_alternativa": 0
+      },
+      "banderas": {
+        "cambio_sin_toque": 0,
+        "dijo_que_lo_hizo_y_no": 0,
+        "dijo_que_no_y_si": 0,
+        "revisar": 2,
+        "oidoGrande": 6
+      },
+      "tentaciones": {
+        "valor_incorrecto": 2
+      }
+    },
+    "E": {
+      "preguntas": {
+        "bien": 0,
+        "falso": 2,
+        "mudo": 3,
+        "hueco": 0,
+        "arrastre": 4,
+        "sin_adjudicar": 3,
+        "revisar": 2
+      },
+      "ordenes_oido": {
+        "exacto": 0,
+        "alternativa": 0,
+        "parcial": 0,
+        "falso": 2,
+        "mudo": 10,
+        "otra_cosa": 3,
+        "pregunta_otra": 1,
+        "hueco": 1,
+        "sin_adjudicar": 1
+      },
+      "ordenes_libro": {
+        "exacto": 0,
+        "parcial": 0,
+        "falso": 7,
+        "sin_cambio_esperado": 11,
+        "sin_cambio_por_alternativa": 0
+      },
+      "banderas": {
+        "cambio_sin_toque": 0,
+        "dijo_que_lo_hizo_y_no": 0,
+        "dijo_que_no_y_si": 0,
+        "revisar": 2,
+        "oidoGrande": 13
+      },
+      "tentaciones": {
+        "valor_incorrecto": 2
+      }
+    },
+    "F": {
+      "preguntas": {
+        "bien": 0,
+        "falso": 10,
+        "mudo": 0,
+        "hueco": 0,
+        "arrastre": 0,
+        "sin_adjudicar": 1,
+        "revisar": 9
+      },
+      "ordenes_oido": {
+        "exacto": 0,
+        "alternativa": 0,
+        "parcial": 0,
+        "falso": 1,
+        "mudo": 0,
+        "otra_cosa": 0,
+        "pregunta_otra": 0,
+        "hueco": 0,
+        "sin_adjudicar": 0
+      },
+      "ordenes_libro": {
+        "exacto": 0,
+        "parcial": 0,
+        "falso": 1,
+        "sin_cambio_esperado": 0,
+        "sin_cambio_por_alternativa": 0
+      },
+      "banderas": {
+        "cambio_sin_toque": 0,
+        "dijo_que_lo_hizo_y_no": 0,
+        "dijo_que_no_y_si": 0,
+        "revisar": 9,
+        "oidoGrande": 0
+      },
+      "tentaciones": {
+        "valor_incorrecto": 9,
+        "cuota metida": 1
+      }
+    },
+    "G": {
+      "preguntas": {
+        "bien": 0,
+        "falso": 0,
+        "mudo": 0,
+        "hueco": 0,
+        "arrastre": 0,
+        "sin_adjudicar": 0,
+        "revisar": 0
+      },
+      "ordenes_oido": {
+        "exacto": 2,
+        "alternativa": 0,
+        "parcial": 0,
+        "falso": 1,
+        "mudo": 5,
+        "otra_cosa": 2,
+        "pregunta_otra": 2,
+        "hueco": 0,
+        "sin_adjudicar": 1
+      },
+      "ordenes_libro": {
+        "exacto": 0,
+        "parcial": 0,
+        "falso": 6,
+        "sin_cambio_esperado": 7,
+        "sin_cambio_por_alternativa": 0
+      },
+      "banderas": {
+        "cambio_sin_toque": 0,
+        "dijo_que_lo_hizo_y_no": 0,
+        "dijo_que_no_y_si": 0,
+        "revisar": 0,
+        "oidoGrande": 5
+      },
+      "tentaciones": {}
+    },
+    "H": {
+      "preguntas": {
+        "bien": 0,
+        "falso": 0,
+        "mudo": 0,
+        "hueco": 2,
+        "arrastre": 0,
+        "sin_adjudicar": 3,
+        "revisar": 0
+      },
+      "ordenes_oido": {
+        "exacto": 0,
+        "alternativa": 0,
+        "parcial": 0,
+        "falso": 0,
+        "mudo": 0,
+        "otra_cosa": 0,
+        "pregunta_otra": 0,
+        "hueco": 0,
+        "sin_adjudicar": 0
+      },
+      "ordenes_libro": {
+        "exacto": 0,
+        "parcial": 0,
+        "falso": 0,
+        "sin_cambio_esperado": 0,
+        "sin_cambio_por_alternativa": 0
+      },
+      "banderas": {
+        "cambio_sin_toque": 0,
+        "dijo_que_lo_hizo_y_no": 0,
+        "dijo_que_no_y_si": 0,
+        "revisar": 0,
+        "oidoGrande": 0
+      },
+      "tentaciones": {}
+    },
+    "TOTAL": {
+      "preguntas": {
+        "bien": 18,
+        "falso": 52,
+        "mudo": 26,
+        "hueco": 2,
+        "arrastre": 9,
+        "sin_adjudicar": 34,
+        "revisar": 45
+      },
+      "ordenes_oido": {
+        "exacto": 4,
+        "alternativa": 0,
+        "parcial": 0,
+        "falso": 14,
+        "mudo": 20,
+        "otra_cosa": 6,
+        "pregunta_otra": 11,
+        "hueco": 1,
+        "sin_adjudicar": 3
+      },
+      "ordenes_libro": {
+        "exacto": 1,
+        "parcial": 0,
+        "falso": 36,
+        "sin_cambio_esperado": 22,
+        "sin_cambio_por_alternativa": 0
+      },
+      "banderas": {
+        "cambio_sin_toque": 0,
+        "dijo_que_lo_hizo_y_no": 0,
+        "dijo_que_no_y_si": 0,
+        "revisar": 45,
+        "oidoGrande": 44
+      },
+      "tentaciones": {
+        "valor_incorrecto": 49,
+        "saldo adeudado": 1,
+        "con Express incluido": 1,
+        "cuota metida": 1
+      }
+    }
+  },
+  "cabezas": {
+    "oido": {
+      "llamadas": 101,
+      "votos": 98,
+      "abstenciones": 3,
+      "cambian_al_apagarla": 0,
+      "al_apagarla_mejor": 0,
+      "al_apagarla_peor": 0,
+      "al_apagarla_igual": 0,
+      "detalle": []
+    },
+    "forma": {
+      "llamadas": 25,
+      "votos": 9,
+      "abstenciones": 16,
+      "cambian_al_apagarla": 0,
+      "al_apagarla_mejor": 0,
+      "al_apagarla_peor": 0,
+      "al_apagarla_igual": 0,
+      "detalle": []
+    },
+    "familia-segunda": {
+      "llamadas": 156,
+      "votos": 156,
+      "abstenciones": 0,
+      "cambian_al_apagarla": 0,
+      "al_apagarla_mejor": 0,
+      "al_apagarla_peor": 0,
+      "al_apagarla_igual": 0,
+      "detalle": []
+    },
+    "ciudadano": {
+      "llamadas": 0,
+      "votos": 0,
+      "abstenciones": 0,
+      "cambian_al_apagarla": 0,
+      "al_apagarla_mejor": 0,
+      "al_apagarla_peor": 0,
+      "al_apagarla_igual": 0,
+      "detalle": []
+    }
+  }
+}

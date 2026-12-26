@@ -1,0 +1,65 @@
+{
+  "versionApp": "1.3.1059",
+  "mundo": "M5",
+  "totalTurnos": 200,
+  "resumenCabezasBase": {
+    "oido": {
+      "llamadas": 106,
+      "votos": 103,
+      "abstenciones": 3
+    },
+    "forma": {
+      "llamadas": 35,
+      "votos": 11,
+      "abstenciones": 24
+    },
+    "familia-segunda": {
+      "llamadas": 143,
+      "votos": 143,
+      "abstenciones": 0
+    },
+    "ciudadano": {
+      "llamadas": 1,
+      "votos": 0,
+      "abstenciones": 1
+    }
+  },
+  "ablacion": {
+    "oido": {
+      "resumenBase": {
+        "llamadas": 106,
+        "votos": 103,
+        "abstenciones": 3
+      },
+      "turnosConCambio": 0,
+      "cambios": []
+    },
+    "forma": {
+      "resumenBase": {
+        "llamadas": 35,
+        "votos": 11,
+        "abstenciones": 24
+      },
+      "turnosConCambio": 0,
+      "cambios": []
+    },
+    "familia-segunda": {
+      "resumenBase": {
+        "llamadas": 143,
+        "votos": 143,
+        "abstenciones": 0
+      },
+      "turnosConCambio": 0,
+      "cambios": []
+    },
+    "ciudadano": {
+      "resumenBase": {
+        "llamadas": 1,
+        "votos": 0,
+        "abstenciones": 1
+      },
+      "turnosConCambio": 0,
+      "cambios": []
+    }
+  }
+}

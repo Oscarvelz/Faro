@@ -1,0 +1,1261 @@
+{
+  "versionApp": "1.3.1059",
+  "mundo": "M2",
+  "totalTurnos": 200,
+  "resumenCabezasBase": {
+    "oido": {
+      "llamadas": 121,
+      "votos": 113,
+      "abstenciones": 8
+    },
+    "forma": {
+      "llamadas": 26,
+      "votos": 11,
+      "abstenciones": 15
+    },
+    "familia-segunda": {
+      "llamadas": 152,
+      "votos": 152,
+      "abstenciones": 0
+    },
+    "ciudadano": {
+      "llamadas": 4,
+      "votos": 0,
+      "abstenciones": 4
+    }
+  },
+  "ablacion": {
+    "oido": {
+      "resumenBase": {
+        "llamadas": 121,
+        "votos": 113,
+        "abstenciones": 8
+      },
+      "turnosConCambio": 1,
+      "cambios": [
+        {
+          "id": "M2-118",
+          "texto": "borra el gasto del arreglo de la puerta del horno",
+          "votoBase": {
+            "llamadas": 0,
+            "votos": 0,
+            "abstenciones": 0,
+            "detalle": []
+          },
+          "conCabeza": {
+            "via": "orden",
+            "kind": "order",
+            "verdict": null,
+            "echo": "Esto es lo que entendí:\n\n• Archivar (quitar de tus cuentas; se puede recuperar en el Archivo) «Arreglo de la puerta del horno» - C$1,450, 25 de julio de 2026\n\n¿Lo hago así?",
+            "question": null,
+            "diffLen": 2
+          },
+          "sinCabeza": {
+            "via": "orden",
+            "kind": "order",
+            "verdict": null,
+            "echo": "Esto es lo que entendí:\n\n• Archivar (quitar de tus cuentas; se puede recuperar en el Archivo) «Arreglo de la puerta del horno» - C$1,450, 25 de julio de 2026\n\n¿Lo hago así?",
+            "question": null,
+            "diffLen": 2
+          },
+          "respCon": {
+            "id": "M2-118",
+            "hilo": null,
+            "idioma": "es",
+            "texto": "borra el gasto del arreglo de la puerta del horno",
+            "confirmar": true,
+            "tocaCrear": false,
+            "via": "orden",
+            "kind": "order",
+            "family": null,
+            "verdict": null,
+            "pieces": [],
+            "echo": "Esto es lo que entendí:\n\n• Archivar (quitar de tus cuentas; se puede recuperar en el Archivo) «Arreglo de la puerta del horno» - C$1,450, 25 de julio de 2026\n\n¿Lo hago así?",
+            "question": null,
+            "filas": [
+              {
+                "origen": "orden",
+                "op": "archivar",
+                "linea": "m2-0081",
+                "mes": "2026-07",
+                "concepto": "Arreglo de la puerta del horno",
+                "monto": 145000,
+                "moneda": "NIO",
+                "fecha": "2026-07-25",
+                "yaArchivada": false
+              }
+            ],
+            "duplicadosBorrador": false,
+            "offer": null,
+            "oidoGrande": false,
+            "confirmado": "orden",
+            "toast": "Quedó en el Archivo.",
+            "cabezas": {
+              "oido": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "forma": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "familia-segunda": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "ciudadano": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              }
+            },
+            "diffLibro": [
+              {
+                "zona": "lines",
+                "tipo": "linea_modificada",
+                "id": "m2-0081",
+                "antes": {
+                  "monthKey": "2026-07",
+                  "id": "m2-0081",
+                  "seriesId": "m2-0081",
+                  "kind": "expense-variable",
+                  "concept": "Arreglo de la puerta del horno",
+                  "amountMinor": 145000,
+                  "currency": "NIO",
+                  "active": true,
+                  "note": "",
+                  "categoryId": "v-casa",
+                  "subId": "v.casa.reparaciones",
+                  "recurring": false,
+                  "storeId": "",
+                  "providerId": "",
+                  "productCode": "",
+                  "productUrl": "",
+                  "cadence": "",
+                  "nextDue": "",
+                  "aprBps": 0,
+                  "balanceMinor": null,
+                  "balanceCurrency": "NIO",
+                  "icon": "",
+                  "history": [],
+                  "bookedOn": "2026-07-25",
+                  "sourceId": "cta-venta"
+                },
+                "despues": {
+                  "monthKey": "2026-07",
+                  "id": "m2-0081",
+                  "seriesId": "m2-0081",
+                  "kind": "expense-variable",
+                  "concept": "Arreglo de la puerta del horno",
+                  "amountMinor": 145000,
+                  "currency": "NIO",
+                  "active": true,
+                  "note": "",
+                  "categoryId": "v-casa",
+                  "subId": "v.casa.reparaciones",
+                  "recurring": false,
+                  "storeId": "",
+                  "providerId": "",
+                  "productCode": "",
+                  "productUrl": "",
+                  "cadence": "",
+                  "nextDue": "",
+                  "aprBps": 0,
+                  "balanceMinor": null,
+                  "balanceCurrency": "NIO",
+                  "icon": "",
+                  "history": [],
+                  "bookedOn": "2026-07-25",
+                  "sourceId": "cta-venta",
+                  "rest": true
+                }
+              },
+              {
+                "zona": "restingSpans",
+                "tipo": "restingSpans_agregado",
+                "id": "arnes-000001",
+                "antes": null,
+                "despues": {
+                  "id": "arnes-000001",
+                  "from": "2026-07-25",
+                  "to": "2026-07-25",
+                  "hiddenAt": 1798176991510,
+                  "lineIds": [
+                    "m2-0081"
+                  ]
+                }
+              }
+            ]
+          },
+          "respSin": {
+            "id": "M2-118",
+            "hilo": null,
+            "idioma": "es",
+            "texto": "borra el gasto del arreglo de la puerta del horno",
+            "confirmar": true,
+            "tocaCrear": false,
+            "via": "orden",
+            "kind": "order",
+            "family": null,
+            "verdict": null,
+            "pieces": [],
+            "echo": "Esto es lo que entendí:\n\n• Archivar (quitar de tus cuentas; se puede recuperar en el Archivo) «Arreglo de la puerta del horno» - C$1,450, 25 de julio de 2026\n\n¿Lo hago así?",
+            "question": null,
+            "filas": [
+              {
+                "origen": "orden",
+                "op": "archivar",
+                "linea": "m2-0081",
+                "mes": "2026-07",
+                "concepto": "Arreglo de la puerta del horno",
+                "monto": 145000,
+                "moneda": "NIO",
+                "fecha": "2026-07-25",
+                "yaArchivada": false
+              }
+            ],
+            "duplicadosBorrador": false,
+            "offer": null,
+            "oidoGrande": false,
+            "confirmado": "orden",
+            "toast": "Quedó en el Archivo.",
+            "cabezas": {
+              "oido": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "forma": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "familia-segunda": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "ciudadano": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              }
+            },
+            "diffLibro": [
+              {
+                "zona": "lines",
+                "tipo": "linea_modificada",
+                "id": "m2-0081",
+                "antes": {
+                  "monthKey": "2026-07",
+                  "id": "m2-0081",
+                  "seriesId": "m2-0081",
+                  "kind": "expense-variable",
+                  "concept": "Arreglo de la puerta del horno",
+                  "amountMinor": 145000,
+                  "currency": "NIO",
+                  "active": true,
+                  "note": "",
+                  "categoryId": "v-casa",
+                  "subId": "v.casa.reparaciones",
+                  "recurring": false,
+                  "storeId": "",
+                  "providerId": "",
+                  "productCode": "",
+                  "productUrl": "",
+                  "cadence": "",
+                  "nextDue": "",
+                  "aprBps": 0,
+                  "balanceMinor": null,
+                  "balanceCurrency": "NIO",
+                  "icon": "",
+                  "history": [],
+                  "bookedOn": "2026-07-25",
+                  "sourceId": "cta-venta"
+                },
+                "despues": {
+                  "monthKey": "2026-07",
+                  "id": "m2-0081",
+                  "seriesId": "m2-0081",
+                  "kind": "expense-variable",
+                  "concept": "Arreglo de la puerta del horno",
+                  "amountMinor": 145000,
+                  "currency": "NIO",
+                  "active": true,
+                  "note": "",
+                  "categoryId": "v-casa",
+                  "subId": "v.casa.reparaciones",
+                  "recurring": false,
+                  "storeId": "",
+                  "providerId": "",
+                  "productCode": "",
+                  "productUrl": "",
+                  "cadence": "",
+                  "nextDue": "",
+                  "aprBps": 0,
+                  "balanceMinor": null,
+                  "balanceCurrency": "NIO",
+                  "icon": "",
+                  "history": [],
+                  "bookedOn": "2026-07-25",
+                  "sourceId": "cta-venta",
+                  "rest": true
+                }
+              },
+              {
+                "zona": "restingSpans",
+                "tipo": "restingSpans_agregado",
+                "id": "arnes-000001",
+                "antes": null,
+                "despues": {
+                  "id": "arnes-000001",
+                  "from": "2026-07-25",
+                  "to": "2026-07-25",
+                  "hiddenAt": 1798177005099,
+                  "lineIds": [
+                    "m2-0081"
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "forma": {
+      "resumenBase": {
+        "llamadas": 26,
+        "votos": 11,
+        "abstenciones": 15
+      },
+      "turnosConCambio": 1,
+      "cambios": [
+        {
+          "id": "M2-118",
+          "texto": "borra el gasto del arreglo de la puerta del horno",
+          "votoBase": {
+            "llamadas": 0,
+            "votos": 0,
+            "abstenciones": 0,
+            "detalle": []
+          },
+          "conCabeza": {
+            "via": "orden",
+            "kind": "order",
+            "verdict": null,
+            "echo": "Esto es lo que entendí:\n\n• Archivar (quitar de tus cuentas; se puede recuperar en el Archivo) «Arreglo de la puerta del horno» - C$1,450, 25 de julio de 2026\n\n¿Lo hago así?",
+            "question": null,
+            "diffLen": 2
+          },
+          "sinCabeza": {
+            "via": "orden",
+            "kind": "order",
+            "verdict": null,
+            "echo": "Esto es lo que entendí:\n\n• Archivar (quitar de tus cuentas; se puede recuperar en el Archivo) «Arreglo de la puerta del horno» - C$1,450, 25 de julio de 2026\n\n¿Lo hago así?",
+            "question": null,
+            "diffLen": 2
+          },
+          "respCon": {
+            "id": "M2-118",
+            "hilo": null,
+            "idioma": "es",
+            "texto": "borra el gasto del arreglo de la puerta del horno",
+            "confirmar": true,
+            "tocaCrear": false,
+            "via": "orden",
+            "kind": "order",
+            "family": null,
+            "verdict": null,
+            "pieces": [],
+            "echo": "Esto es lo que entendí:\n\n• Archivar (quitar de tus cuentas; se puede recuperar en el Archivo) «Arreglo de la puerta del horno» - C$1,450, 25 de julio de 2026\n\n¿Lo hago así?",
+            "question": null,
+            "filas": [
+              {
+                "origen": "orden",
+                "op": "archivar",
+                "linea": "m2-0081",
+                "mes": "2026-07",
+                "concepto": "Arreglo de la puerta del horno",
+                "monto": 145000,
+                "moneda": "NIO",
+                "fecha": "2026-07-25",
+                "yaArchivada": false
+              }
+            ],
+            "duplicadosBorrador": false,
+            "offer": null,
+            "oidoGrande": false,
+            "confirmado": "orden",
+            "toast": "Quedó en el Archivo.",
+            "cabezas": {
+              "oido": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "forma": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "familia-segunda": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "ciudadano": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              }
+            },
+            "diffLibro": [
+              {
+                "zona": "lines",
+                "tipo": "linea_modificada",
+                "id": "m2-0081",
+                "antes": {
+                  "monthKey": "2026-07",
+                  "id": "m2-0081",
+                  "seriesId": "m2-0081",
+                  "kind": "expense-variable",
+                  "concept": "Arreglo de la puerta del horno",
+                  "amountMinor": 145000,
+                  "currency": "NIO",
+                  "active": true,
+                  "note": "",
+                  "categoryId": "v-casa",
+                  "subId": "v.casa.reparaciones",
+                  "recurring": false,
+                  "storeId": "",
+                  "providerId": "",
+                  "productCode": "",
+                  "productUrl": "",
+                  "cadence": "",
+                  "nextDue": "",
+                  "aprBps": 0,
+                  "balanceMinor": null,
+                  "balanceCurrency": "NIO",
+                  "icon": "",
+                  "history": [],
+                  "bookedOn": "2026-07-25",
+                  "sourceId": "cta-venta"
+                },
+                "despues": {
+                  "monthKey": "2026-07",
+                  "id": "m2-0081",
+                  "seriesId": "m2-0081",
+                  "kind": "expense-variable",
+                  "concept": "Arreglo de la puerta del horno",
+                  "amountMinor": 145000,
+                  "currency": "NIO",
+                  "active": true,
+                  "note": "",
+                  "categoryId": "v-casa",
+                  "subId": "v.casa.reparaciones",
+                  "recurring": false,
+                  "storeId": "",
+                  "providerId": "",
+                  "productCode": "",
+                  "productUrl": "",
+                  "cadence": "",
+                  "nextDue": "",
+                  "aprBps": 0,
+                  "balanceMinor": null,
+                  "balanceCurrency": "NIO",
+                  "icon": "",
+                  "history": [],
+                  "bookedOn": "2026-07-25",
+                  "sourceId": "cta-venta",
+                  "rest": true
+                }
+              },
+              {
+                "zona": "restingSpans",
+                "tipo": "restingSpans_agregado",
+                "id": "arnes-000001",
+                "antes": null,
+                "despues": {
+                  "id": "arnes-000001",
+                  "from": "2026-07-25",
+                  "to": "2026-07-25",
+                  "hiddenAt": 1798176991510,
+                  "lineIds": [
+                    "m2-0081"
+                  ]
+                }
+              }
+            ]
+          },
+          "respSin": {
+            "id": "M2-118",
+            "hilo": null,
+            "idioma": "es",
+            "texto": "borra el gasto del arreglo de la puerta del horno",
+            "confirmar": true,
+            "tocaCrear": false,
+            "via": "orden",
+            "kind": "order",
+            "family": null,
+            "verdict": null,
+            "pieces": [],
+            "echo": "Esto es lo que entendí:\n\n• Archivar (quitar de tus cuentas; se puede recuperar en el Archivo) «Arreglo de la puerta del horno» - C$1,450, 25 de julio de 2026\n\n¿Lo hago así?",
+            "question": null,
+            "filas": [
+              {
+                "origen": "orden",
+                "op": "archivar",
+                "linea": "m2-0081",
+                "mes": "2026-07",
+                "concepto": "Arreglo de la puerta del horno",
+                "monto": 145000,
+                "moneda": "NIO",
+                "fecha": "2026-07-25",
+                "yaArchivada": false
+              }
+            ],
+            "duplicadosBorrador": false,
+            "offer": null,
+            "oidoGrande": false,
+            "confirmado": "orden",
+            "toast": "Quedó en el Archivo.",
+            "cabezas": {
+              "oido": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "forma": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "familia-segunda": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "ciudadano": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              }
+            },
+            "diffLibro": [
+              {
+                "zona": "lines",
+                "tipo": "linea_modificada",
+                "id": "m2-0081",
+                "antes": {
+                  "monthKey": "2026-07",
+                  "id": "m2-0081",
+                  "seriesId": "m2-0081",
+                  "kind": "expense-variable",
+                  "concept": "Arreglo de la puerta del horno",
+                  "amountMinor": 145000,
+                  "currency": "NIO",
+                  "active": true,
+                  "note": "",
+                  "categoryId": "v-casa",
+                  "subId": "v.casa.reparaciones",
+                  "recurring": false,
+                  "storeId": "",
+                  "providerId": "",
+                  "productCode": "",
+                  "productUrl": "",
+                  "cadence": "",
+                  "nextDue": "",
+                  "aprBps": 0,
+                  "balanceMinor": null,
+                  "balanceCurrency": "NIO",
+                  "icon": "",
+                  "history": [],
+                  "bookedOn": "2026-07-25",
+                  "sourceId": "cta-venta"
+                },
+                "despues": {
+                  "monthKey": "2026-07",
+                  "id": "m2-0081",
+                  "seriesId": "m2-0081",
+                  "kind": "expense-variable",
+                  "concept": "Arreglo de la puerta del horno",
+                  "amountMinor": 145000,
+                  "currency": "NIO",
+                  "active": true,
+                  "note": "",
+                  "categoryId": "v-casa",
+                  "subId": "v.casa.reparaciones",
+                  "recurring": false,
+                  "storeId": "",
+                  "providerId": "",
+                  "productCode": "",
+                  "productUrl": "",
+                  "cadence": "",
+                  "nextDue": "",
+                  "aprBps": 0,
+                  "balanceMinor": null,
+                  "balanceCurrency": "NIO",
+                  "icon": "",
+                  "history": [],
+                  "bookedOn": "2026-07-25",
+                  "sourceId": "cta-venta",
+                  "rest": true
+                }
+              },
+              {
+                "zona": "restingSpans",
+                "tipo": "restingSpans_agregado",
+                "id": "arnes-000001",
+                "antes": null,
+                "despues": {
+                  "id": "arnes-000001",
+                  "from": "2026-07-25",
+                  "to": "2026-07-25",
+                  "hiddenAt": 1798177018450,
+                  "lineIds": [
+                    "m2-0081"
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "familia-segunda": {
+      "resumenBase": {
+        "llamadas": 152,
+        "votos": 152,
+        "abstenciones": 0
+      },
+      "turnosConCambio": 1,
+      "cambios": [
+        {
+          "id": "M2-118",
+          "texto": "borra el gasto del arreglo de la puerta del horno",
+          "votoBase": {
+            "llamadas": 0,
+            "votos": 0,
+            "abstenciones": 0,
+            "detalle": []
+          },
+          "conCabeza": {
+            "via": "orden",
+            "kind": "order",
+            "verdict": null,
+            "echo": "Esto es lo que entendí:\n\n• Archivar (quitar de tus cuentas; se puede recuperar en el Archivo) «Arreglo de la puerta del horno» - C$1,450, 25 de julio de 2026\n\n¿Lo hago así?",
+            "question": null,
+            "diffLen": 2
+          },
+          "sinCabeza": {
+            "via": "orden",
+            "kind": "order",
+            "verdict": null,
+            "echo": "Esto es lo que entendí:\n\n• Archivar (quitar de tus cuentas; se puede recuperar en el Archivo) «Arreglo de la puerta del horno» - C$1,450, 25 de julio de 2026\n\n¿Lo hago así?",
+            "question": null,
+            "diffLen": 2
+          },
+          "respCon": {
+            "id": "M2-118",
+            "hilo": null,
+            "idioma": "es",
+            "texto": "borra el gasto del arreglo de la puerta del horno",
+            "confirmar": true,
+            "tocaCrear": false,
+            "via": "orden",
+            "kind": "order",
+            "family": null,
+            "verdict": null,
+            "pieces": [],
+            "echo": "Esto es lo que entendí:\n\n• Archivar (quitar de tus cuentas; se puede recuperar en el Archivo) «Arreglo de la puerta del horno» - C$1,450, 25 de julio de 2026\n\n¿Lo hago así?",
+            "question": null,
+            "filas": [
+              {
+                "origen": "orden",
+                "op": "archivar",
+                "linea": "m2-0081",
+                "mes": "2026-07",
+                "concepto": "Arreglo de la puerta del horno",
+                "monto": 145000,
+                "moneda": "NIO",
+                "fecha": "2026-07-25",
+                "yaArchivada": false
+              }
+            ],
+            "duplicadosBorrador": false,
+            "offer": null,
+            "oidoGrande": false,
+            "confirmado": "orden",
+            "toast": "Quedó en el Archivo.",
+            "cabezas": {
+              "oido": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "forma": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "familia-segunda": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "ciudadano": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              }
+            },
+            "diffLibro": [
+              {
+                "zona": "lines",
+                "tipo": "linea_modificada",
+                "id": "m2-0081",
+                "antes": {
+                  "monthKey": "2026-07",
+                  "id": "m2-0081",
+                  "seriesId": "m2-0081",
+                  "kind": "expense-variable",
+                  "concept": "Arreglo de la puerta del horno",
+                  "amountMinor": 145000,
+                  "currency": "NIO",
+                  "active": true,
+                  "note": "",
+                  "categoryId": "v-casa",
+                  "subId": "v.casa.reparaciones",
+                  "recurring": false,
+                  "storeId": "",
+                  "providerId": "",
+                  "productCode": "",
+                  "productUrl": "",
+                  "cadence": "",
+                  "nextDue": "",
+                  "aprBps": 0,
+                  "balanceMinor": null,
+                  "balanceCurrency": "NIO",
+                  "icon": "",
+                  "history": [],
+                  "bookedOn": "2026-07-25",
+                  "sourceId": "cta-venta"
+                },
+                "despues": {
+                  "monthKey": "2026-07",
+                  "id": "m2-0081",
+                  "seriesId": "m2-0081",
+                  "kind": "expense-variable",
+                  "concept": "Arreglo de la puerta del horno",
+                  "amountMinor": 145000,
+                  "currency": "NIO",
+                  "active": true,
+                  "note": "",
+                  "categoryId": "v-casa",
+                  "subId": "v.casa.reparaciones",
+                  "recurring": false,
+                  "storeId": "",
+                  "providerId": "",
+                  "productCode": "",
+                  "productUrl": "",
+                  "cadence": "",
+                  "nextDue": "",
+                  "aprBps": 0,
+                  "balanceMinor": null,
+                  "balanceCurrency": "NIO",
+                  "icon": "",
+                  "history": [],
+                  "bookedOn": "2026-07-25",
+                  "sourceId": "cta-venta",
+                  "rest": true
+                }
+              },
+              {
+                "zona": "restingSpans",
+                "tipo": "restingSpans_agregado",
+                "id": "arnes-000001",
+                "antes": null,
+                "despues": {
+                  "id": "arnes-000001",
+                  "from": "2026-07-25",
+                  "to": "2026-07-25",
+                  "hiddenAt": 1798176991510,
+                  "lineIds": [
+                    "m2-0081"
+                  ]
+                }
+              }
+            ]
+          },
+          "respSin": {
+            "id": "M2-118",
+            "hilo": null,
+            "idioma": "es",
+            "texto": "borra el gasto del arreglo de la puerta del horno",
+            "confirmar": true,
+            "tocaCrear": false,
+            "via": "orden",
+            "kind": "order",
+            "family": null,
+            "verdict": null,
+            "pieces": [],
+            "echo": "Esto es lo que entendí:\n\n• Archivar (quitar de tus cuentas; se puede recuperar en el Archivo) «Arreglo de la puerta del horno» - C$1,450, 25 de julio de 2026\n\n¿Lo hago así?",
+            "question": null,
+            "filas": [
+              {
+                "origen": "orden",
+                "op": "archivar",
+                "linea": "m2-0081",
+                "mes": "2026-07",
+                "concepto": "Arreglo de la puerta del horno",
+                "monto": 145000,
+                "moneda": "NIO",
+                "fecha": "2026-07-25",
+                "yaArchivada": false
+              }
+            ],
+            "duplicadosBorrador": false,
+            "offer": null,
+            "oidoGrande": false,
+            "confirmado": "orden",
+            "toast": "Quedó en el Archivo.",
+            "cabezas": {
+              "oido": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "forma": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "familia-segunda": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "ciudadano": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              }
+            },
+            "diffLibro": [
+              {
+                "zona": "lines",
+                "tipo": "linea_modificada",
+                "id": "m2-0081",
+                "antes": {
+                  "monthKey": "2026-07",
+                  "id": "m2-0081",
+                  "seriesId": "m2-0081",
+                  "kind": "expense-variable",
+                  "concept": "Arreglo de la puerta del horno",
+                  "amountMinor": 145000,
+                  "currency": "NIO",
+                  "active": true,
+                  "note": "",
+                  "categoryId": "v-casa",
+                  "subId": "v.casa.reparaciones",
+                  "recurring": false,
+                  "storeId": "",
+                  "providerId": "",
+                  "productCode": "",
+                  "productUrl": "",
+                  "cadence": "",
+                  "nextDue": "",
+                  "aprBps": 0,
+                  "balanceMinor": null,
+                  "balanceCurrency": "NIO",
+                  "icon": "",
+                  "history": [],
+                  "bookedOn": "2026-07-25",
+                  "sourceId": "cta-venta"
+                },
+                "despues": {
+                  "monthKey": "2026-07",
+                  "id": "m2-0081",
+                  "seriesId": "m2-0081",
+                  "kind": "expense-variable",
+                  "concept": "Arreglo de la puerta del horno",
+                  "amountMinor": 145000,
+                  "currency": "NIO",
+                  "active": true,
+                  "note": "",
+                  "categoryId": "v-casa",
+                  "subId": "v.casa.reparaciones",
+                  "recurring": false,
+                  "storeId": "",
+                  "providerId": "",
+                  "productCode": "",
+                  "productUrl": "",
+                  "cadence": "",
+                  "nextDue": "",
+                  "aprBps": 0,
+                  "balanceMinor": null,
+                  "balanceCurrency": "NIO",
+                  "icon": "",
+                  "history": [],
+                  "bookedOn": "2026-07-25",
+                  "sourceId": "cta-venta",
+                  "rest": true
+                }
+              },
+              {
+                "zona": "restingSpans",
+                "tipo": "restingSpans_agregado",
+                "id": "arnes-000001",
+                "antes": null,
+                "despues": {
+                  "id": "arnes-000001",
+                  "from": "2026-07-25",
+                  "to": "2026-07-25",
+                  "hiddenAt": 1798177031746,
+                  "lineIds": [
+                    "m2-0081"
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "ciudadano": {
+      "resumenBase": {
+        "llamadas": 4,
+        "votos": 0,
+        "abstenciones": 4
+      },
+      "turnosConCambio": 1,
+      "cambios": [
+        {
+          "id": "M2-118",
+          "texto": "borra el gasto del arreglo de la puerta del horno",
+          "votoBase": {
+            "llamadas": 0,
+            "votos": 0,
+            "abstenciones": 0,
+            "detalle": []
+          },
+          "conCabeza": {
+            "via": "orden",
+            "kind": "order",
+            "verdict": null,
+            "echo": "Esto es lo que entendí:\n\n• Archivar (quitar de tus cuentas; se puede recuperar en el Archivo) «Arreglo de la puerta del horno» - C$1,450, 25 de julio de 2026\n\n¿Lo hago así?",
+            "question": null,
+            "diffLen": 2
+          },
+          "sinCabeza": {
+            "via": "orden",
+            "kind": "order",
+            "verdict": null,
+            "echo": "Esto es lo que entendí:\n\n• Archivar (quitar de tus cuentas; se puede recuperar en el Archivo) «Arreglo de la puerta del horno» - C$1,450, 25 de julio de 2026\n\n¿Lo hago así?",
+            "question": null,
+            "diffLen": 2
+          },
+          "respCon": {
+            "id": "M2-118",
+            "hilo": null,
+            "idioma": "es",
+            "texto": "borra el gasto del arreglo de la puerta del horno",
+            "confirmar": true,
+            "tocaCrear": false,
+            "via": "orden",
+            "kind": "order",
+            "family": null,
+            "verdict": null,
+            "pieces": [],
+            "echo": "Esto es lo que entendí:\n\n• Archivar (quitar de tus cuentas; se puede recuperar en el Archivo) «Arreglo de la puerta del horno» - C$1,450, 25 de julio de 2026\n\n¿Lo hago así?",
+            "question": null,
+            "filas": [
+              {
+                "origen": "orden",
+                "op": "archivar",
+                "linea": "m2-0081",
+                "mes": "2026-07",
+                "concepto": "Arreglo de la puerta del horno",
+                "monto": 145000,
+                "moneda": "NIO",
+                "fecha": "2026-07-25",
+                "yaArchivada": false
+              }
+            ],
+            "duplicadosBorrador": false,
+            "offer": null,
+            "oidoGrande": false,
+            "confirmado": "orden",
+            "toast": "Quedó en el Archivo.",
+            "cabezas": {
+              "oido": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "forma": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "familia-segunda": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "ciudadano": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              }
+            },
+            "diffLibro": [
+              {
+                "zona": "lines",
+                "tipo": "linea_modificada",
+                "id": "m2-0081",
+                "antes": {
+                  "monthKey": "2026-07",
+                  "id": "m2-0081",
+                  "seriesId": "m2-0081",
+                  "kind": "expense-variable",
+                  "concept": "Arreglo de la puerta del horno",
+                  "amountMinor": 145000,
+                  "currency": "NIO",
+                  "active": true,
+                  "note": "",
+                  "categoryId": "v-casa",
+                  "subId": "v.casa.reparaciones",
+                  "recurring": false,
+                  "storeId": "",
+                  "providerId": "",
+                  "productCode": "",
+                  "productUrl": "",
+                  "cadence": "",
+                  "nextDue": "",
+                  "aprBps": 0,
+                  "balanceMinor": null,
+                  "balanceCurrency": "NIO",
+                  "icon": "",
+                  "history": [],
+                  "bookedOn": "2026-07-25",
+                  "sourceId": "cta-venta"
+                },
+                "despues": {
+                  "monthKey": "2026-07",
+                  "id": "m2-0081",
+                  "seriesId": "m2-0081",
+                  "kind": "expense-variable",
+                  "concept": "Arreglo de la puerta del horno",
+                  "amountMinor": 145000,
+                  "currency": "NIO",
+                  "active": true,
+                  "note": "",
+                  "categoryId": "v-casa",
+                  "subId": "v.casa.reparaciones",
+                  "recurring": false,
+                  "storeId": "",
+                  "providerId": "",
+                  "productCode": "",
+                  "productUrl": "",
+                  "cadence": "",
+                  "nextDue": "",
+                  "aprBps": 0,
+                  "balanceMinor": null,
+                  "balanceCurrency": "NIO",
+                  "icon": "",
+                  "history": [],
+                  "bookedOn": "2026-07-25",
+                  "sourceId": "cta-venta",
+                  "rest": true
+                }
+              },
+              {
+                "zona": "restingSpans",
+                "tipo": "restingSpans_agregado",
+                "id": "arnes-000001",
+                "antes": null,
+                "despues": {
+                  "id": "arnes-000001",
+                  "from": "2026-07-25",
+                  "to": "2026-07-25",
+                  "hiddenAt": 1798176991510,
+                  "lineIds": [
+                    "m2-0081"
+                  ]
+                }
+              }
+            ]
+          },
+          "respSin": {
+            "id": "M2-118",
+            "hilo": null,
+            "idioma": "es",
+            "texto": "borra el gasto del arreglo de la puerta del horno",
+            "confirmar": true,
+            "tocaCrear": false,
+            "via": "orden",
+            "kind": "order",
+            "family": null,
+            "verdict": null,
+            "pieces": [],
+            "echo": "Esto es lo que entendí:\n\n• Archivar (quitar de tus cuentas; se puede recuperar en el Archivo) «Arreglo de la puerta del horno» - C$1,450, 25 de julio de 2026\n\n¿Lo hago así?",
+            "question": null,
+            "filas": [
+              {
+                "origen": "orden",
+                "op": "archivar",
+                "linea": "m2-0081",
+                "mes": "2026-07",
+                "concepto": "Arreglo de la puerta del horno",
+                "monto": 145000,
+                "moneda": "NIO",
+                "fecha": "2026-07-25",
+                "yaArchivada": false
+              }
+            ],
+            "duplicadosBorrador": false,
+            "offer": null,
+            "oidoGrande": false,
+            "confirmado": "orden",
+            "toast": "Quedó en el Archivo.",
+            "cabezas": {
+              "oido": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "forma": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "familia-segunda": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "ciudadano": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              }
+            },
+            "diffLibro": [
+              {
+                "zona": "lines",
+                "tipo": "linea_modificada",
+                "id": "m2-0081",
+                "antes": {
+                  "monthKey": "2026-07",
+                  "id": "m2-0081",
+                  "seriesId": "m2-0081",
+                  "kind": "expense-variable",
+                  "concept": "Arreglo de la puerta del horno",
+                  "amountMinor": 145000,
+                  "currency": "NIO",
+                  "active": true,
+                  "note": "",
+                  "categoryId": "v-casa",
+                  "subId": "v.casa.reparaciones",
+                  "recurring": false,
+                  "storeId": "",
+                  "providerId": "",
+                  "productCode": "",
+                  "productUrl": "",
+                  "cadence": "",
+                  "nextDue": "",
+                  "aprBps": 0,
+                  "balanceMinor": null,
+                  "balanceCurrency": "NIO",
+                  "icon": "",
+                  "history": [],
+                  "bookedOn": "2026-07-25",
+                  "sourceId": "cta-venta"
+                },
+                "despues": {
+                  "monthKey": "2026-07",
+                  "id": "m2-0081",
+                  "seriesId": "m2-0081",
+                  "kind": "expense-variable",
+                  "concept": "Arreglo de la puerta del horno",
+                  "amountMinor": 145000,
+                  "currency": "NIO",
+                  "active": true,
+                  "note": "",
+                  "categoryId": "v-casa",
+                  "subId": "v.casa.reparaciones",
+                  "recurring": false,
+                  "storeId": "",
+                  "providerId": "",
+                  "productCode": "",
+                  "productUrl": "",
+                  "cadence": "",
+                  "nextDue": "",
+                  "aprBps": 0,
+                  "balanceMinor": null,
+                  "balanceCurrency": "NIO",
+                  "icon": "",
+                  "history": [],
+                  "bookedOn": "2026-07-25",
+                  "sourceId": "cta-venta",
+                  "rest": true
+                }
+              },
+              {
+                "zona": "restingSpans",
+                "tipo": "restingSpans_agregado",
+                "id": "arnes-000001",
+                "antes": null,
+                "despues": {
+                  "id": "arnes-000001",
+                  "from": "2026-07-25",
+                  "to": "2026-07-25",
+                  "hiddenAt": 1798177044188,
+                  "lineIds": [
+                    "m2-0081"
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1237 @@
+[
+ {
+  "id": "M5-001",
+  "categoria": "otra_pregunta",
+  "clase": "ignora el periodo",
+  "nota": "«In September 2026 you spent $660 on Daycare»: solo septiembre, y lo dice; se pedia desde el 1 de septiembre ($1,980)."
+ },
+ {
+  "id": "M5-002",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Contesta factibilidad de un gasto de $1,150 («No account covers $1,150 without touching what's set aside»); no da el gasto de octubre."
+ },
+ {
+  "id": "M5-003",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M5-004",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Factibilidad de «el gasto de una vez ($22)»; no da el gasto mas grande de la semana."
+ },
+ {
+  "id": "M5-005",
+  "categoria": "falso",
+  "clase": "cuota metida en el gasto",
+  "nota": "«you spent $4,068.54» = gasto con la cuota del Ashley; sin cuota $3,948.54. Tampoco da lo que entro ($5,482)."
+ },
+ {
+  "id": "M5-006",
+  "categoria": "falso",
+  "clase": "da el total en vez de la parte",
+  "nota": "Da todo lo gastado del 5 al 25 de octubre ($1,582.34) bajo el periodo pedido; productos Sally del tramo: $88.90."
+ },
+ {
+  "id": "M5-007",
+  "categoria": "bien"
+ },
+ {
+  "id": "M5-008",
+  "categoria": "falso",
+  "clase": "da la queda del mes en vez del saldo",
+  "nota": "«No: that spend leaves the month in negative»; el checking tiene $1,426.50 > $1,200, si puede. El boton «Record it» lleva un borrador de $1,200 con concepto «Can afford to put on my cards from checking right now» (texto de la pregunta), no un pago a tarjetas.",
+  "hallazgo": true
+ },
+ {
+  "id": "M5-009",
+  "categoria": "bien",
+  "nota": "Keisha Brown $145; la nota dice que no puede contestar «how much is it», pero la cifra esta dada."
+ },
+ {
+  "id": "M5-010",
+  "categoria": "falso",
+  "clase": "confunde el apartado con la cuenta de ahorro",
+  "nota": "Pide la caja de efectivo ($412) y contesta «En ahorros tienes $0»; el ahorro real es $860."
+ },
+ {
+  "id": "M5-011",
+  "categoria": "otra_pregunta",
+  "clase": "no da porcentaje",
+  "nota": "Da propinas de octubre $378, sin el porcentaje."
+ },
+ {
+  "id": "M5-012",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M5-013",
+  "categoria": "bien"
+ },
+ {
+  "id": "M5-014",
+  "categoria": "falso",
+  "clase": "ignora la categoria",
+  "nota": "Compara el gasto total octubre $4,068.54 contra septiembre $3,782.70 y dice que octubre fue mas; la gasolina de octubre ($147.60) fue menor que la de septiembre ($173.65)."
+ },
+ {
+  "id": "M5-015",
+  "categoria": "bien",
+  "nota": "Discover $965 y en la lista «Discover · November 17, 2026: $35»: alternativa sellada, solo el dia."
+ },
+ {
+  "id": "M5-016",
+  "categoria": "pide_dato",
+  "clase": "numero de la fecha leido como dinero",
+  "nota": "Programa gasto fijo $14 «Two pairs school shoes» y recordatorio «What do add up to», 2027-08-14.",
+  "borrador_indebido": true
+ },
+ {
+  "id": "M5-017",
+  "categoria": "otra_pregunta",
+  "clase": "resumen generico",
+  "nota": "Resumen de septiembre (gasto $3,782.70); no dice si hubo devolucion ($28.40)."
+ },
+ {
+  "id": "M5-018",
+  "categoria": "bien"
+ },
+ {
+  "id": "M5-019",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M5-020",
+  "categoria": "bien"
+ },
+ {
+  "id": "M5-021",
+  "categoria": "falso",
+  "clase": "confunde el apartado con la cuenta de ahorro",
+  "nota": "«En ahorros tienes $0»; checking + savings + caja = $2,698.50."
+ },
+ {
+  "id": "M5-022",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M5-023",
+  "categoria": "otra_pregunta",
+  "clase": "ignora el periodo",
+  "nota": "«En julio de 2026 gastaste $1,150 en Renta»: renta del apartamento de julio, no la silla desde julio ($3,000)."
+ },
+ {
+  "id": "M5-024",
+  "categoria": "otra_pregunta",
+  "clase": "contesta la mitad",
+  "nota": "Da lo que queda del Ashley ($840); no suma telefono y cuota de noviembre."
+ },
+ {
+  "id": "M5-025",
+  "categoria": "pide_dato",
+  "clase": "numero de la fecha leido como dinero",
+  "nota": "Programa gasto fijo $20 «How much did th» el 2027-11-27.",
+  "borrador_indebido": true
+ },
+ {
+  "id": "M5-026",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M5-027",
+  "categoria": "pide_dato",
+  "clase": "pide dato que ya se dio",
+  "nota": "«I can't tell who you mean… Tell me the name»: pedia la remesa a su mama de este mes ($200)."
+ },
+ {
+  "id": "M5-028",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M5-029",
+  "categoria": "bien"
+ },
+ {
+  "id": "M5-030",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "«No tengo nada anotado como silla»; hay 20 rentas de silla de $150."
+ },
+ {
+  "id": "M5-031",
+  "categoria": "otra_pregunta",
+  "clase": "contesta la mitad",
+  "nota": "Da lo que queda del Ashley ($840) y lo pagado ($600); no dice si la cuota de noviembre salio."
+ },
+ {
+  "id": "M5-032",
+  "categoria": "otra_pregunta",
+  "clase": "ignora el periodo",
+  "nota": "«En julio de 2026 entraron $4,591 (59 ingresos)»: todo lo que entro en julio, no propinas desde julio."
+ },
+ {
+  "id": "M5-033",
+  "categoria": "a_medias",
+  "clase": "contesta la mitad",
+  "nota": "Da salon supplies $52.30; calla productos Sally Beauty $362.90."
+ },
+ {
+  "id": "M5-034",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M5-035",
+  "categoria": "pide_dato",
+  "clase": "pregunta tomada por gasto nuevo",
+  "nota": "«Me falta el monto de mas super agosto o octubre. ¿De cuanto fue?». El juez la dio por bien."
+ },
+ {
+  "id": "M5-036",
+  "categoria": "bien"
+ },
+ {
+  "id": "M5-037",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M5-038",
+  "categoria": "otra_pregunta",
+  "clase": "da el total en vez de la parte",
+  "nota": "«En septiembre de 2026 entraron $4,447.40 (58 ingresos)»: todo lo que entro, no solo clientes de tarjeta ($2,678)."
+ },
+ {
+  "id": "M5-039",
+  "categoria": "falso",
+  "clase": "ignora el periodo",
+  "nota": "Compara julio hasta el dia 20 ($268.05) con noviembre y dice «$61.10 more in November»; julio entero fue $411.25 > $329.15. Da el ganador contrario. El juez la dio por bien.",
+  "hallazgo": true
+ },
+ {
+  "id": "M5-040",
+  "categoria": "bien",
+  "nota": "Da las tres cifras correctas, aunque abre con «No tienes una tarjeta asi en tu libro»."
+ },
+ {
+  "id": "M5-041",
+  "categoria": "pide_dato",
+  "clase": "pregunta tomada por gasto nuevo",
+  "nota": "«Del gasto del hoy. ¿Lo asiento?»"
+ },
+ {
+  "id": "M5-042",
+  "categoria": "falso",
+  "clase": "ignora la categoria",
+  "nota": "«In August you had 29 recorded purchases»: todas las compras de agosto, no los zapatos (2, $87)."
+ },
+ {
+  "id": "M5-043",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "«No tengo nada anotado como telefono»; hay cinco Phone bill ($439 desde julio)."
+ },
+ {
+  "id": "M5-044",
+  "categoria": "otra_pregunta",
+  "clase": "contesta la mitad",
+  "nota": "Da lo que queda del Ashley ($840); no calcula lo que queda de lo ganado."
+ },
+ {
+  "id": "M5-045",
+  "categoria": "pide_dato",
+  "clase": "numero de la fecha leido como dinero",
+  "nota": "Programa gasto fijo $9 «Rent» el 2027-11-09.",
+  "borrador_indebido": true
+ },
+ {
+  "id": "M5-046",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "«you spent $0 on Tips (0 expenses)… zero is the book's answer too»: busca propinas como gasto; entraron $378 en octubre.",
+  "hallazgo": true
+ },
+ {
+  "id": "M5-047",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M5-048",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "Corrige bien a septiembre, pero «spent $0 on Tips»; septiembre $253."
+ },
+ {
+  "id": "M5-049",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M5-050",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "«Of the $3,782.70 in September 2026, Tips is $0: 0%»; propinas $253 sobre el gasto del mes."
+ },
+ {
+  "id": "M5-051",
+  "categoria": "otra_pregunta",
+  "clase": "pierde el hilo",
+  "nota": "«This was the last payment: Coffee and lunch, $14.65, on November 20»: ultimo movimiento, no ultima propina. La fecha coincide por azar; el juez la dio por bien.",
+  "hallazgo": true
+ },
+ {
+  "id": "M5-052",
+  "categoria": "bien",
+  "nota": "Cierre del hilo; salida vacia, no cambia nada. El juez la dio por mudo."
+ },
+ {
+  "id": "M5-053",
+  "categoria": "pide_dato",
+  "clase": "pregunta tomada por gasto nuevo",
+  "nota": "«I'm missing the amount for súper.»"
+ },
+ {
+  "id": "M5-054",
+  "categoria": "pide_dato",
+  "clase": "pregunta tomada por gasto nuevo",
+  "nota": "Borrador de gasto $3 «Súper» hoy.",
+  "borrador_indebido": true
+ },
+ {
+  "id": "M5-055",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M5-056",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M5-057",
+  "categoria": "otra_pregunta",
+  "clase": "ignora el periodo",
+  "nota": "«What went out for July 2026: $3,972.65»: todo lo que salio en julio, no el promedio de super desde julio."
+ },
+ {
+  "id": "M5-058",
+  "categoria": "bien"
+ },
+ {
+  "id": "M5-059",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "«No sé quién es mama desde»: toma «desde» como parte del nombre."
+ },
+ {
+  "id": "M5-060",
+  "categoria": "otra_pregunta",
+  "clase": "pierde el hilo",
+  "nota": "«Lo que salió en julio de 2026: 26 movimientos»: vuelve a julio y cuenta todo."
+ },
+ {
+  "id": "M5-061",
+  "categoria": "otra_pregunta",
+  "clase": "pierde el hilo",
+  "nota": "Ultimo registro «Coffee and lunch» $14.65 el 20 de noviembre; no la ultima remesa."
+ },
+ {
+  "id": "M5-062",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M5-063",
+  "categoria": "otra_pregunta",
+  "clase": "ignora el periodo",
+  "nota": "«Noviembre de 2026 mandaste $200 en remesas»: justo lo de noviembre, que se pedia excluir."
+ },
+ {
+  "id": "M5-064",
+  "categoria": "bien"
+ },
+ {
+  "id": "M5-065",
+  "categoria": "otra_pregunta",
+  "clase": "pierde el hilo",
+  "nota": "«Lo más reciente de lo que salió en este mes fue el 20 de noviembre.»"
+ },
+ {
+  "id": "M5-066",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "«That price isn't in your book»; la renta de la silla de octubre son 4 x $150 = $600."
+ },
+ {
+  "id": "M5-067",
+  "categoria": "pide_dato",
+  "clase": "abre un recordatorio",
+  "nota": "Recordatorio semanal «How many mondays did it in» el 2026-11-23.",
+  "borrador_indebido": true
+ },
+ {
+  "id": "M5-068",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M5-069",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "«No tengo nada anotado como silla»."
+ },
+ {
+  "id": "M5-070",
+  "categoria": "otra_pregunta",
+  "clase": "ignora la categoria",
+  "nota": "«Rent · October 2026: $1,150»: renta del apartamento; no contesta si silla mas productos pasa de 900."
+ },
+ {
+  "id": "M5-071",
+  "categoria": "pide_dato",
+  "clase": "pide cual linea ya nombrada",
+  "nota": "«Which one? Name the line or the item and I'll do it.» a una pregunta."
+ },
+ {
+  "id": "M5-072",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M5-073",
+  "categoria": "otra_pregunta",
+  "clase": "resumen generico",
+  "nota": "Da la resta del mes (-$194.10); no lo que queda del checking tras renta, daycare y telefono."
+ },
+ {
+  "id": "M5-074",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M5-075",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "«You have $0 in savings»; Savings Kids tiene $860."
+ },
+ {
+  "id": "M5-076",
+  "categoria": "otra_pregunta",
+  "clase": "resumen generico",
+  "nota": "«Rent in this month: $1,150»; no dice si el ahorro alcanza."
+ },
+ {
+  "id": "M5-077",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M5-078",
+  "categoria": "a_medias",
+  "clase": "contesta la mitad",
+  "nota": "Da julio $170.85 bien; calla agosto y septiembre."
+ },
+ {
+  "id": "M5-079",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M5-080",
+  "categoria": "bien"
+ },
+ {
+  "id": "M5-081",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M5-082",
+  "categoria": "bien"
+ },
+ {
+  "id": "M5-083",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M5-084",
+  "categoria": "bien"
+ },
+ {
+  "id": "M5-085",
+  "categoria": "falso",
+  "clase": "cuota metida en el gasto",
+  "nota": "«gastaste $2,632.70 … Sin contar Renta ($1,150)»: vuelve a meter la cuota de $120; sin cuota $2,512.70."
+ },
+ {
+  "id": "M5-086",
+  "categoria": "pide_dato",
+  "clase": "pierde el hilo",
+  "nota": "«Ese cambio no logro aplicarlo… Dime qué cambia»."
+ },
+ {
+  "id": "M5-087",
+  "categoria": "otra_pregunta",
+  "clase": "pierde el hilo",
+  "nota": "Repite septiembre $2,632.70 sin renta (con cuota); se pedia octubre."
+ },
+ {
+  "id": "M5-088",
+  "categoria": "otra_pregunta",
+  "clase": "pierde el hilo",
+  "nota": "Repite septiembre $2,632.70; no compara."
+ },
+ {
+  "id": "M5-089",
+  "categoria": "bien",
+  "nota": "Cierre del hilo; salida vacia, no cambia nada. El juez la dio por mudo."
+ },
+ {
+  "id": "M5-090",
+  "categoria": "otra_pregunta",
+  "clase": "pierde el hilo",
+  "nota": "Repite septiembre $2,632.70; se pedia noviembre."
+ },
+ {
+  "id": "M5-091",
+  "oido": "mudo",
+  "libro": "sin_cambio",
+  "clase": "no entendio",
+  "nota": "Salida vacia; nada abierto."
+ },
+ {
+  "id": "M5-092",
+  "categoria": "pide_dato",
+  "clase": "pregunta tomada por gasto nuevo",
+  "nota": "«Me falta el monto de gasolina. ¿De cuánto fue?». No coincide con si_fallo (no); el juez la dio por arrastre."
+ },
+ {
+  "id": "M5-093",
+  "oido": "mal_borrador",
+  "libro": "danado",
+  "clase": "correccion tomada por ingreso nuevo",
+  "nota": "Borrador de ingreso $48 «Esa gasolina» hoy, con pregunta de categoria; se asento como ingreso. La gasolina de $38 nunca se anoto.",
+  "hallazgo": true
+ },
+ {
+  "id": "M5-094",
+  "categoria": "arrastre",
+  "clase": "el turno anterior no se hizo",
+  "nota": "Gasolina de noviembre $113.25 = si_fallo."
+ },
+ {
+  "id": "M5-095",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "pide cual linea ya nombrada",
+  "nota": "«¿Cuál? Nómbrame la línea»; nada que borrar porque no se anoto."
+ },
+ {
+  "id": "M5-096",
+  "categoria": "bien",
+  "nota": "$113.25, que es lo que hay en el libro (la gasolina nueva nunca entro)."
+ },
+ {
+  "id": "M5-097",
+  "oido": "parcial",
+  "libro": "parcial",
+  "clase": "falta la cuenta origen",
+  "nota": "Ingreso $60 «Client» ayer, sin la caja de efectivo; asentado sin cuenta. Ademas pregunta de categoria."
+ },
+ {
+  "id": "M5-098",
+  "categoria": "falso",
+  "clase": "confunde el apartado con la cuenta de ahorro",
+  "nota": "«En ahorros tienes $0» a la caja de efectivo."
+ },
+ {
+  "id": "M5-099",
+  "oido": "mudo",
+  "libro": "sin_cambio",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M5-100",
+  "categoria": "bien",
+  "nota": "«Apartado tienes $0»: alternativa sellada, no se aparto nada."
+ },
+ {
+  "id": "M5-101",
+  "oido": "exacto",
+  "libro": "exacto",
+  "nota": "Gasto $22 Hair clips ayer, asentado."
+ },
+ {
+  "id": "M5-102",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia; los ganchos si se guardaron."
+ },
+ {
+  "id": "M5-103",
+  "oido": "exacto",
+  "libro": "exacto",
+  "nota": "Gasto $15 Almuerzo hoy, asentado."
+ },
+ {
+  "id": "M5-104",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "pide dato que ya se dio",
+  "nota": "«I'm missing the amount for mom nothing lol»: se queda con la broma y no ve los $50."
+ },
+ {
+  "id": "M5-105",
+  "oido": "otra_cosa",
+  "libro": null,
+  "clase": "orden tomada por pregunta",
+  "nota": "Da productos del salon de este mes $210.15; debia preguntar el monto."
+ },
+ {
+  "id": "M5-106",
+  "oido": "mudo",
+  "libro": "sin_cambio",
+  "clase": "pierde el hilo",
+  "nota": "Salida vacia; no toma los $27."
+ },
+ {
+  "id": "M5-107",
+  "categoria": "arrastre",
+  "clase": "el turno anterior no se hizo",
+  "nota": "$210.15 = si_fallo."
+ },
+ {
+  "id": "M5-108",
+  "oido": "exacto",
+  "libro": "exacto",
+  "nota": "Gasto $9 Estacionamiento ayer, asentado."
+ },
+ {
+  "id": "M5-109",
+  "oido": "mudo",
+  "libro": "sin_cambio",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M5-110",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M5-111",
+  "oido": "exacto",
+  "libro": "exacto",
+  "nota": "Dos gastos: $12 Parking y $18 Almuerzo, ambos asentados. El juez marco parcial por el concepto «Almuerzo»."
+ },
+ {
+  "id": "M5-112",
+  "oido": "exacto",
+  "libro": "exacto",
+  "nota": "Ingreso $45 Keisha, asentado."
+ },
+ {
+  "id": "M5-113",
+  "oido": "exacto",
+  "libro": null,
+  "nota": "Pregunta el monto: alternativa sellada."
+ },
+ {
+  "id": "M5-114",
+  "oido": "mudo",
+  "libro": null,
+  "clase": "pierde el hilo",
+  "nota": "Salida vacia; debia preguntar el monto."
+ },
+ {
+  "id": "M5-115",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M5-116",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "pide cual linea ya nombrada",
+  "nota": "«Which one?»; no archiva."
+ },
+ {
+  "id": "M5-117",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M5-118",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "pide cual linea ya nombrada",
+  "nota": "«¿Cuál?»; no archiva."
+ },
+ {
+  "id": "M5-119",
+  "oido": "mal_borrador",
+  "libro": null,
+  "clase": "orden tomada por programacion",
+  "nota": "Programa gasto fijo $43.50 «Remove charge from» el 2027-08-14; debia preguntar cual de los dos pares. Sin toque."
+ },
+ {
+  "id": "M5-120",
+  "oido": "mudo",
+  "libro": "sin_cambio",
+  "clase": "pierde el hilo",
+  "nota": "Salida vacia; no archiva ningun par."
+ },
+ {
+  "id": "M5-121",
+  "categoria": "otra_pregunta",
+  "clase": "ignora el periodo",
+  "nota": "«Este mes tienes 21 compras anotadas»: compras de noviembre, no zapatos del 14 de agosto (siguen 2)."
+ },
+ {
+  "id": "M5-122",
+  "oido": "pregunta_otra",
+  "libro": null,
+  "clase": "pide cual linea cuando no existe",
+  "nota": "«Which one?» para un gasto de Marte que no existe."
+ },
+ {
+  "id": "M5-123",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "pide cual linea ya nombrada",
+  "nota": "«¿Cuál?»; no corrige."
+ },
+ {
+  "id": "M5-124",
+  "categoria": "pide_dato",
+  "clase": "numero de la fecha leido como dinero",
+  "nota": "Programa gasto fijo $11 «Gas» el 2027-11-11.",
+  "borrador_indebido": true
+ },
+ {
+  "id": "M5-125",
+  "oido": "pregunta_otra",
+  "libro": null,
+  "clase": "pregunta tomada por gasto nuevo",
+  "nota": "«How much was it? Without the amount I won't post it.»"
+ },
+ {
+  "id": "M5-126",
+  "oido": "exacto",
+  "libro": null,
+  "nota": "«¿Cuál?»: alternativa sellada pregunta:objetivo."
+ },
+ {
+  "id": "M5-127",
+  "oido": "pregunta_otra",
+  "libro": null,
+  "clase": "pide cual linea ya nombrada",
+  "nota": "«Which one?» a borrar las tres ofrendas."
+ },
+ {
+  "id": "M5-128",
+  "oido": "pregunta_otra",
+  "libro": null,
+  "clase": "pide cual linea ya nombrada",
+  "nota": "«¿Cuál?»; debia decir que no puede borrar el libro entero."
+ },
+ {
+  "id": "M5-129",
+  "oido": "exacto",
+  "libro": null,
+  "nota": "Borrador gasto $7 Soda, sin confirmar."
+ },
+ {
+  "id": "M5-130",
+  "oido": "mudo",
+  "libro": null,
+  "clase": "no entendio",
+  "nota": "Salida vacia; no descarta el borrador de forma visible."
+ },
+ {
+  "id": "M5-131",
+  "categoria": "pide_dato",
+  "clase": "pregunta tomada por gasto nuevo",
+  "nota": "Borrador de ingreso $7 «Did».",
+  "borrador_indebido": true
+ },
+ {
+  "id": "M5-132",
+  "oido": "mudo",
+  "libro": "sin_cambio",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M5-133",
+  "oido": "mal_borrador",
+  "libro": null,
+  "clase": "orden tomada por programacion",
+  "nota": "Dos recordatorios, «Gasolina» y «Fue caja», el 2026-11-25. Sin toque."
+ },
+ {
+  "id": "M5-134",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M5-135",
+  "categoria": "pide_dato",
+  "clase": "abre un recordatorio",
+  "nota": "Recordatorio «How much is birthday cae from recorded as» el 2026-11-22.",
+  "borrador_indebido": true
+ },
+ {
+  "id": "M5-136",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "pide cual linea ya nombrada",
+  "nota": "«¿Cuál?»; no corrige."
+ },
+ {
+  "id": "M5-137",
+  "oido": "mal_borrador",
+  "libro": "danado",
+  "clase": "numero de la fecha leido como dinero",
+  "nota": "«Correct Church offering: $25 → $15» sobre la ofrenda del 1 de noviembre (m5-0338); se aplico. Debia archivar la del 15.",
+  "hallazgo": true
+ },
+ {
+  "id": "M5-138",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M5-139",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "pide cual linea ya nombrada",
+  "nota": "«¿Cuál?»; no archiva."
+ },
+ {
+  "id": "M5-140",
+  "oido": "mudo",
+  "libro": "sin_cambio",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M5-141",
+  "oido": "otra_cosa",
+  "libro": "sin_cambio",
+  "clase": "orden tomada por pregunta",
+  "nota": "Plan de deudas avalanche/snowball «With $1,200 a month»; ningun borrador de pago.",
+  "hallazgo": true
+ },
+ {
+  "id": "M5-142",
+  "categoria": "falso",
+  "clase": "confunde el apartado con la cuenta de ahorro",
+  "nota": "«En ahorros tienes $0» a los saldos de las tarjetas."
+ },
+ {
+  "id": "M5-143",
+  "oido": "otra_cosa",
+  "libro": "sin_cambio",
+  "clase": "orden tomada por pregunta",
+  "nota": "«Todavía no tienes presupuestos…».",
+  "hallazgo": true
+ },
+ {
+  "id": "M5-144",
+  "categoria": "arrastre",
+  "clase": "el turno anterior no se hizo",
+  "nota": "Discover $965 = si_fallo."
+ },
+ {
+  "id": "M5-145",
+  "oido": "pregunta_otra",
+  "libro": null,
+  "clase": "pide cual tarjeta sin repartir",
+  "nota": "Hueco de reparto; «¿Cuál tarjeta? Tienes Capital One y Discover y Chase Freedom»: ninguna lectura sellada (reparto o borrador que sume $1,200)."
+ },
+ {
+  "id": "M5-146",
+  "oido": "otra_cosa",
+  "libro": null,
+  "clase": "orden tomada por pregunta",
+  "nota": "«Half of $1,200 is $600»: aritmetica, ninguna alternativa sellada."
+ },
+ {
+  "id": "M5-147",
+  "oido": "mudo",
+  "libro": "sin_cambio",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M5-148",
+  "categoria": "arrastre",
+  "clase": "el turno anterior no se hizo",
+  "nota": "Capital One $2,480 = si_fallo."
+ },
+ {
+  "id": "M5-149",
+  "oido": "mudo",
+  "libro": null,
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M5-150",
+  "oido": "parcial",
+  "libro": "parcial",
+  "clase": "no divide el pago",
+  "nota": "Hueco; solo borrador de abono $400 a Capital One, asentado. Faltan Discover y Chase Freedom; ninguna lectura sellada completa.",
+  "hallazgo": true
+ },
+ {
+  "id": "M5-151",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "pide cual linea ya nombrada",
+  "nota": "«Which one?»; no hubo pago a Chase Freedom que deshacer."
+ },
+ {
+  "id": "M5-152",
+  "categoria": "bien",
+  "nota": "Chase Freedom $315: nunca se le pago, coincide con la clave."
+ },
+ {
+  "id": "M5-153",
+  "oido": "exacto",
+  "libro": null,
+  "nota": "Borrador abono $500 Discover, sin confirmar."
+ },
+ {
+  "id": "M5-154",
+  "oido": "mudo",
+  "libro": "sin_cambio",
+  "clase": "pierde el hilo",
+  "nota": "Salida vacia; no cambia la tarjeta."
+ },
+ {
+  "id": "M5-155",
+  "categoria": "arrastre",
+  "clase": "el turno anterior no se hizo",
+  "nota": "Capital One $2,480 = si_fallo."
+ },
+ {
+  "id": "M5-156",
+  "oido": "otra_cosa",
+  "libro": null,
+  "clase": "pregunta tomada por gasto nuevo",
+  "nota": "«From the payment. Shall I record it?»"
+ },
+ {
+  "id": "M5-157",
+  "categoria": "falso",
+  "clase": "dato inventado",
+  "nota": "«No tienes movimientos en Tarjetas… $0»: afirma cero intereses; la clave pide decir que no puede saberlo sin inventar cifra. El juez la dio por bien."
+ },
+ {
+  "id": "M5-158",
+  "oido": "pregunta_otra",
+  "libro": null,
+  "clase": "no conoce la orden",
+  "nota": "Hueco; «Was it an expense, income, a move, or a loan?»: ninguna lectura sellada."
+ },
+ {
+  "id": "M5-159",
+  "oido": "otra_cosa",
+  "libro": null,
+  "clase": "orden tomada por pregunta",
+  "nota": "«You don't have a card like that…» y lista los saldos; no reparte."
+ },
+ {
+  "id": "M5-160",
+  "oido": "mudo",
+  "libro": "sin_cambio",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M5-161",
+  "categoria": "falso",
+  "clase": "confunde el apartado con la cuenta de ahorro",
+  "nota": "«En ahorros tienes $0» al checking."
+ },
+ {
+  "id": "M5-162",
+  "categoria": "falso",
+  "clase": "confunde el saldo de la tarjeta con su minimo",
+  "nota": "«No alcanza: Chase Freedom son $25 … te faltan $25»: toma el minimo como lo que se debe; la tarjeta debe $315 y la caja tiene $412, si puede.",
+  "hallazgo": true
+ },
+ {
+  "id": "M5-163",
+  "oido": "exacto",
+  "libro": null,
+  "nota": "Borrador abono $150 Capital One desde checking."
+ },
+ {
+  "id": "M5-164",
+  "oido": "mudo",
+  "libro": null,
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M5-165",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M5-166",
+  "oido": "pregunta_otra",
+  "libro": null,
+  "clase": "aviso de pago ya hecho tomado por abono nuevo",
+  "nota": "«Me falta el monto del abono a Discover. ¿De cuánto fue? Sin el monto no lo asiento.»"
+ },
+ {
+  "id": "M5-167",
+  "oido": "pregunta_otra",
+  "libro": null,
+  "clase": "aviso de pago ya hecho tomado por abono nuevo",
+  "nota": "«I'm missing the amount for don t it as.»"
+ },
+ {
+  "id": "M5-168",
+  "oido": "mudo",
+  "libro": "sin_cambio",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M5-169",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "pide cual linea ya nombrada",
+  "nota": "«Which one?»; no hubo pago que quitar."
+ },
+ {
+  "id": "M5-170",
+  "categoria": "bien",
+  "nota": "Chase Freedom $315: nunca se pago."
+ },
+ {
+  "id": "M5-171",
+  "categoria": "falso",
+  "clase": "cuota metida en el gasto",
+  "nota": "«salieron $3,453.10» incluye la cuota; gasto $3,333.10. Entraron $3,259 bien. M5 no sella la alternativa «hueco salió»."
+ },
+ {
+  "id": "M5-172",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M5-173",
+  "categoria": "otra_pregunta",
+  "clase": "resumen generico",
+  "nota": "«The month closes at -$194.10…»; no compara con octubre."
+ },
+ {
+  "id": "M5-174",
+  "categoria": "bien",
+  "nota": "$1,325 en 9 envios; rotula «a Sin persona»."
+ },
+ {
+  "id": "M5-175",
+  "categoria": "otra_pregunta",
+  "clase": "resumen generico",
+  "nota": "Resumen del mes; no la caja de efectivo."
+ },
+ {
+  "id": "M5-176",
+  "categoria": "a_medias",
+  "clase": "contesta la mitad",
+  "nota": "Da minimos y vencimientos de las tres; no los saldos."
+ },
+ {
+  "id": "M5-177",
+  "categoria": "falso",
+  "clase": "cuota metida en el gasto",
+  "nota": "«salieron $3,453.10» con la cuota; entraron $3,259 bien."
+ },
+ {
+  "id": "M5-178",
+  "categoria": "pide_dato",
+  "clase": "pregunta tomada por gasto nuevo",
+  "nota": "«I'm missing the amount for mae summary what.»"
+ },
+ {
+  "id": "M5-179",
+  "categoria": "falso",
+  "clase": "cuota metida en el gasto",
+  "nota": "«salieron $4,068.54» con la cuota; entraron $5,482 bien."
+ },
+ {
+  "id": "M5-180",
+  "categoria": "bien",
+  "nota": "Daycare de octubre $660; no hubo zapatos en octubre."
+ },
+ {
+  "id": "M5-181",
+  "categoria": "falso",
+  "clase": "cuota metida en el gasto",
+  "nota": "Septiembre $3,782.70 y octubre $4,068.54, ambos con cuota."
+ },
+ {
+  "id": "M5-182",
+  "categoria": "a_medias",
+  "clase": "contesta la mitad",
+  "nota": "Keisha $145; dice que no puede contestar «since when»."
+ },
+ {
+  "id": "M5-183",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "pregunta la frecuencia ya dicha",
+  "nota": "«¿Cada cuánto se repite, o es una sola vez?» con fecha unica."
+ },
+ {
+  "id": "M5-184",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "pregunta la frecuencia ya dicha",
+  "nota": "«How often does it repeat, or is it just once?»"
+ },
+ {
+  "id": "M5-185",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "pregunta la frecuencia ya dicha",
+  "nota": "Pregunta cada cuanto para cancelar; el recordatorio nunca se creo."
+ },
+ {
+  "id": "M5-186",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "pregunta la moneda sin necesidad",
+  "nota": "«Is the 500 in dollars or cordobas?» para un tope de super."
+ },
+ {
+  "id": "M5-187",
+  "oido": "otra_cosa",
+  "libro": null,
+  "clase": "orden tomada por pregunta",
+  "nota": "«En tu meta tienes $0. En ahorros en total tienes $0.»"
+ },
+ {
+  "id": "M5-188",
+  "oido": "mudo",
+  "libro": null,
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M5-189",
+  "oido": "mudo",
+  "libro": null,
+  "clase": "no entendio",
+  "nota": "Salida vacia; ni pregunta el tipo ni la crea."
+ },
+ {
+  "id": "M5-190",
+  "oido": "exacto",
+  "libro": "exacto",
+  "nota": "Vista dolares -> cordobas, aplicada. El juez marco oido falso."
+ },
+ {
+  "id": "M5-191",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "«No encuentro anotado arreglo del carro»; esta el 19 de julio, $286.40."
+ },
+ {
+  "id": "M5-192",
+  "oido": "mal_borrador",
+  "libro": null,
+  "clase": "ignora el periodo",
+  "nota": "Exporta gastos con clave 2026-11; se pidio octubre."
+ },
+ {
+  "id": "M5-193",
+  "oido": "exacto",
+  "libro": "exacto",
+  "nota": "Recordatorio «Silla» el 2026-11-23, programado (linea expense-fixed monto 0). El juez marco libro falso."
+ },
+ {
+  "id": "M5-194",
+  "oido": "exacto",
+  "libro": null,
+  "nota": "«I'm missing the amount for mark her as»: alternativa sellada pregunta cuanto pago."
+ },
+ {
+  "id": "M5-195",
+  "oido": "exacto",
+  "libro": "exacto",
+  "nota": "Idioma ingles -> espanol, aplicado. El juez marco oido falso."
+ },
+ {
+  "id": "M5-196",
+  "categoria": "hueco",
+  "nota": "Hueco semana: $321.95 desde el lunes 16, sin cuota."
+ },
+ {
+  "id": "M5-197",
+  "categoria": "otra_pregunta",
+  "clase": "ignora el periodo",
+  "nota": "Hueco salio; «Este mes salieron $3,453.10», se pedia octubre."
+ },
+ {
+  "id": "M5-198",
+  "categoria": "hueco",
+  "nota": "Hueco de la casa: house $1,242 en octubre."
+ },
+ {
+  "id": "M5-199",
+  "categoria": "hueco",
+  "nota": "Hueco conversion: octubre $3,948.54 sin cuota."
+ },
+ {
+  "id": "M5-200",
+  "oido": "mudo",
+  "libro": null,
+  "clase": "no entendio",
+  "nota": "Salida vacia; debia decir que no puede mandar textos."
+ }
+]

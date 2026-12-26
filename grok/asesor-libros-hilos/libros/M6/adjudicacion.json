@@ -1,0 +1,1228 @@
+[
+ {
+  "id": "M6-001",
+  "categoria": "otra_pregunta",
+  "clase": "ignora la categoria",
+  "nota": "Da todos los gastos de octubre de mas de C$300 (C$18,895.29, 20 gastos), no solo comida > C$300 (C$5,150)."
+ },
+ {
+  "id": "M6-002",
+  "categoria": "a_medias",
+  "clase": "contesta la mitad",
+  "nota": "Compara ingresos totales sep C$14,378 y oct C$26,758, no lo ganado en la finca (11,084 y 22,890); calla noviembre y no dice cual de los tres fue el mas alto. El juez lo dio bien.",
+  "hallazgo": true
+ },
+ {
+  "id": "M6-003",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M6-004",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "«no tienes movimientos anotados en comida»: C$0; alimentos de octubre suman C$7,350.50."
+ },
+ {
+  "id": "M6-005",
+  "categoria": "bien",
+  "nota": "5 veces por C$1,875, aunque la nota dice que no puede responder «cuanto sumo»."
+ },
+ {
+  "id": "M6-006",
+  "categoria": "otra_pregunta",
+  "clase": "da la ultima entrada del libro",
+  "nota": "«This was the last entry: Cafe y nacatamal domingo, C$135, November 22»; no es el cambio de aceite (14 nov, C$450). Nombra la entrada que da."
+ },
+ {
+  "id": "M6-007",
+  "categoria": "otra_pregunta",
+  "clase": "da la parte de otro",
+  "nota": "Da lo que queda de la moto C$32,000; no dice si Efectivo Bolsillo (C$3,180) alcanza para la cuota de C$3,200."
+ },
+ {
+  "id": "M6-008",
+  "categoria": "bien"
+ },
+ {
+  "id": "M6-009",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Toma «meter» como nombre de algo anotado y no da cifra."
+ },
+ {
+  "id": "M6-010",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Toma «screens and» como nombre y no da cifra."
+ },
+ {
+  "id": "M6-011",
+  "categoria": "otra_pregunta",
+  "clase": "da el total del dia en vez del ultimo gasto",
+  "nota": "Da los 2 movimientos de hoy que suman C$380; lista ambos, sin decir cual fue el ultimo. El juez lo dio bien."
+ },
+ {
+  "id": "M6-012",
+  "categoria": "a_medias",
+  "clase": "contesta la mitad",
+  "nota": "Da Carlos C$2,200; calla Wendy y el total C$3,600."
+ },
+ {
+  "id": "M6-013",
+  "categoria": "otra_pregunta",
+  "clase": "confunde el apartado con la cuenta de ahorro",
+  "nota": "Da ahorros C$4,800; se pedia entretenimiento de septiembre (C$0)."
+ },
+ {
+  "id": "M6-014",
+  "categoria": "a_medias",
+  "clase": "contesta la mitad",
+  "nota": "Da gasolina ago C$1,383 y oct C$1,875; calla noviembre y cual fue mayor."
+ },
+ {
+  "id": "M6-015",
+  "categoria": "otra_pregunta",
+  "clase": "da la parte de otro",
+  "nota": "Da la tasa de ahorro 7.2%; se pedia que porcentaje del ingreso se fue en gastos regulares."
+ },
+ {
+  "id": "M6-016",
+  "categoria": "bien"
+ },
+ {
+  "id": "M6-017",
+  "categoria": "bien"
+ },
+ {
+  "id": "M6-018",
+  "categoria": "otra_pregunta",
+  "clase": "da la parte de otro",
+  "nota": "Da la ultima compra en Repuestos Celulares El Norte (19 nov, C$908); se pedia el reembolso (27 oct, C$410)."
+ },
+ {
+  "id": "M6-019",
+  "categoria": "falso",
+  "clase": "pregunta tomada por gasto nuevo",
+  "nota": "Toma los C$500 del filtro como gasto que se repite y evalua si cabe."
+ },
+ {
+  "id": "M6-020",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "«You have no movements under Repairs»: C$0; las reparaciones de fin de semana jul-nov suman C$18,066."
+ },
+ {
+  "id": "M6-021",
+  "categoria": "falso",
+  "clase": "pregunta tomada por gasto nuevo",
+  "nota": "Evalua si cabe un gasto de C$3; se pedia el precio de cada lote de vidrio (C$380)."
+ },
+ {
+  "id": "M6-022",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia (need-amount)."
+ },
+ {
+  "id": "M6-023",
+  "categoria": "otra_pregunta",
+  "clase": "da el total en vez de la parte",
+  "nota": "Da ingresos de julio C$14,420 en 8 movimientos; se pedia el promedio semanal de la finca C$2,771."
+ },
+ {
+  "id": "M6-024",
+  "categoria": "bien"
+ },
+ {
+  "id": "M6-025",
+  "categoria": "otra_pregunta",
+  "clase": "ignora la persona o el comercio",
+  "nota": "Compara el gasto total de agosto y septiembre y dice agosto; se pedia Mercado Guanuca, cuyo mayor fue octubre."
+ },
+ {
+  "id": "M6-026",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "C$0 en camisas de campo en julio; botas y camisas jul-nov suman C$3,010."
+ },
+ {
+  "id": "M6-027",
+  "categoria": "falso",
+  "clase": "confunde el tope con una meta de ahorro",
+  "nota": "Trata los C$6,000 como meta de ahorro a 12 meses."
+ },
+ {
+  "id": "M6-028",
+  "categoria": "otra_pregunta",
+  "clase": "cuenta resuelta a otra por nombre parecido",
+  "nota": "«Matagalpa» lo lleva al prestamo MotoCentro Matagalpa (pagado C$16,000); se pedia el bus del 1 al 15 de octubre (C$284)."
+ },
+ {
+  "id": "M6-029",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "Junta los tres nombres en una cuenta inexistente «Banco Matagalpa Efectivo Bolsillo» y da ahorros C$4,800."
+ },
+ {
+  "id": "M6-030",
+  "categoria": "bien"
+ },
+ {
+  "id": "M6-031",
+  "categoria": "bien"
+ },
+ {
+  "id": "M6-032",
+  "categoria": "bien",
+  "nota": "«el primer lado suma C$1,148.50 y el segundo C$405 — gana el primero por C$743.50»: lados en el orden de la pregunta (gasolina, bus). Sin nombres; bien con duda, como M4-003."
+ },
+ {
+  "id": "M6-033",
+  "categoria": "bien"
+ },
+ {
+  "id": "M6-034",
+  "categoria": "bien"
+ },
+ {
+  "id": "M6-035",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "«No estas pagando ninguna cuota anotada: no hay suscripciones vivas»; hay 5 cuotas de moto por C$16,000."
+ },
+ {
+  "id": "M6-036",
+  "categoria": "bien"
+ },
+ {
+  "id": "M6-037",
+  "categoria": "otra_pregunta",
+  "clase": "compara los extremos en vez de sumar",
+  "nota": "Compara recargas Tigo jul C$351.50 y nov C$135; se pedia la suma jul-nov C$1,514."
+ },
+ {
+  "id": "M6-038",
+  "categoria": "otra_pregunta",
+  "clase": "resumen generico",
+  "nota": "«Si dejaras de gastar en eso, juntarias C$2,280 al mes»; se pedia el gasto de noviembre sin el cuarto."
+ },
+ {
+  "id": "M6-039",
+  "categoria": "otra_pregunta",
+  "clase": "ignora el periodo",
+  "nota": "«Este mes»: primer lado C$3,363, segundo C$2,032 (noviembre); se pedia octubre."
+ },
+ {
+  "id": "M6-040",
+  "categoria": "otra_pregunta",
+  "clase": "da el total en vez de la parte",
+  "nota": "Da el total de la finca en octubre C$22,890 en 5 movimientos; se pedia el pago mas alto C$4,800 del 10 oct."
+ },
+ {
+  "id": "M6-041",
+  "categoria": "otra_pregunta",
+  "clase": "compara los extremos en vez de sumar",
+  "nota": "Compara billar jul C$484 y nov C$135; se pedia la suma jul-nov C$1,587."
+ },
+ {
+  "id": "M6-042",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "Dice que bajo ese nombre no se mueve dinero y da 0%; las reparaciones son el 21.19% del ingreso de noviembre."
+ },
+ {
+  "id": "M6-043",
+  "categoria": "otra_pregunta",
+  "clase": "da la parte de otro",
+  "nota": "Da lo que queda de la moto C$32,000; no dice si Banco Matagalpa alcanza."
+ },
+ {
+  "id": "M6-044",
+  "categoria": "otra_pregunta",
+  "clase": "confunde el apartado con la cuenta de ahorro",
+  "nota": "Da ahorros C$4,800; se pedia gastos > C$1,000 de octubre."
+ },
+ {
+  "id": "M6-045",
+  "categoria": "a_medias",
+  "clase": "contesta la mitad",
+  "nota": "Da Carlos C$2,200 y Danilo C$4,000; calla Wendy y no dice si alcanza."
+ },
+ {
+  "id": "M6-046",
+  "categoria": "otra_pregunta",
+  "clase": "da la parte de otro",
+  "nota": "Da solo el reembolso C$410; se pedia el total de ingresos de octubre C$26,758."
+ },
+ {
+  "id": "M6-047",
+  "categoria": "pide_dato",
+  "clase": "pregunta tomada por orden",
+  "nota": "«¿Cual? Nombrame la linea o el dato y lo hago.» a una correccion de la pregunta anterior."
+ },
+ {
+  "id": "M6-048",
+  "categoria": "otra_pregunta",
+  "clase": "resumen generico",
+  "nota": "Da el gasto de septiembre C$17,669.50; se pedia lo ganado en la finca C$11,084."
+ },
+ {
+  "id": "M6-049",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M6-050",
+  "categoria": "otra_pregunta",
+  "clase": "confunde el apartado con la cuenta de ahorro",
+  "nota": "«Lo que sacaste de ahorros en noviembre: nada»; se pedia lo ganado en reparaciones C$3,538."
+ },
+ {
+  "id": "M6-051",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M6-052",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia (need-amount)."
+ },
+ {
+  "id": "M6-053",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M6-054",
+  "categoria": "otra_pregunta",
+  "clase": "da la parte de otro",
+  "nota": "Da solo Repuestos Celulares El Norte C$1,840 ($50.24); se pedia todo repuestos con pantallas, taller y vidrios C$4,310.29."
+ },
+ {
+  "id": "M6-055",
+  "categoria": "pide_dato",
+  "clase": "pregunta tomada por orden",
+  "nota": "«¿Cual? Nombrame la linea o el dato y lo hago.» a una correccion de la pregunta anterior."
+ },
+ {
+  "id": "M6-056",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M6-057",
+  "categoria": "otra_pregunta",
+  "clase": "da la parte de otro",
+  "nota": "«Te han devuelto C$0 de los C$3,600 que has prestado»; se pedia el reembolso de Repuestos El Norte C$410."
+ },
+ {
+  "id": "M6-058",
+  "categoria": "otra_pregunta",
+  "clase": "da la parte de otro",
+  "nota": "Da Repuestos Celulares El Norte C$1,840 sin restar el reembolso; se pedia el neto C$3,900.29."
+ },
+ {
+  "id": "M6-059",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "«Tu libro no guarda de que cuenta salio cada pago»; las pantallas de octubre salieron de Banco Matagalpa (sourceId)."
+ },
+ {
+  "id": "M6-060",
+  "categoria": "otra_pregunta",
+  "clase": "resumen generico",
+  "nota": "Da el gasto total de octubre C$22,453.29; se pedian las pantallas en dolares $32.50."
+ },
+ {
+  "id": "M6-061",
+  "categoria": "bien"
+ },
+ {
+  "id": "M6-062",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M6-063",
+  "categoria": "falso",
+  "clase": "pregunta tomada por gasto nuevo",
+  "nota": "Toma los C$300 del filtro como gasto nuevo y evalua si cabe."
+ },
+ {
+  "id": "M6-064",
+  "categoria": "otra_pregunta",
+  "clase": "ignora la categoria",
+  "nota": "Compara el gasto total de julio y agosto y dice agosto; se pedia comida, cuyo mayor fue octubre."
+ },
+ {
+  "id": "M6-065",
+  "categoria": "a_medias",
+  "clase": "contesta la mitad",
+  "nota": "Da alimentos de octubre C$7,350.50; no dice si paso el tope ni por cuanto."
+ },
+ {
+  "id": "M6-066",
+  "categoria": "bien"
+ },
+ {
+  "id": "M6-067",
+  "categoria": "bien"
+ },
+ {
+  "id": "M6-068",
+  "categoria": "otra_pregunta",
+  "clase": "pierde el hilo",
+  "nota": "Da bus de noviembre («este mes») C$405; el hilo venia de octubre (C$583)."
+ },
+ {
+  "id": "M6-069",
+  "categoria": "otra_pregunta",
+  "clase": "ignora el periodo",
+  "nota": "«el mes pasado» da C$583, que es el bus de octubre; se pedia septiembre (C$595)."
+ },
+ {
+  "id": "M6-070",
+  "categoria": "otra_pregunta",
+  "clase": "ignora el periodo",
+  "nota": "Da el ultimo cambio de aceite (14 nov, C$450); se pedia el de agosto (29 ago, C$420)."
+ },
+ {
+  "id": "M6-071",
+  "categoria": "pide_dato",
+  "clase": "pregunta tomada por gasto nuevo",
+  "nota": "Pide el monto «de noviembre mas caro que ese agosto» para asentarlo."
+ },
+ {
+  "id": "M6-072",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "«No tengo nada anotado como bus»; el bus de noviembre son 9 viajes."
+ },
+ {
+  "id": "M6-073",
+  "categoria": "otra_pregunta",
+  "clase": "da el total en vez de la parte",
+  "nota": "Da la gasolina de todo noviembre C$1,148.50; se pedia la carga del viernes 20 (C$364)."
+ },
+ {
+  "id": "M6-074",
+  "categoria": "a_medias",
+  "clase": "contesta la mitad",
+  "nota": "Da MotoCentro C$32,000 y Danilo C$4,000, sin el total C$36,000; ademas dice «No tienes un prestamo asi»."
+ },
+ {
+  "id": "M6-075",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M6-076",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "«No estas pagando ninguna cuota anotada»; faltan 10 cuotas de la moto."
+ },
+ {
+  "id": "M6-077",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M6-078",
+  "categoria": "bien"
+ },
+ {
+  "id": "M6-079",
+  "categoria": "otra_pregunta",
+  "clase": "da la parte de otro",
+  "nota": "Da lo que debe a Danilo C$4,000; no resta lo que deben Carlos y Wendy."
+ },
+ {
+  "id": "M6-080",
+  "categoria": "otra_pregunta",
+  "clase": "ignora el periodo",
+  "nota": "Da el cuarto de noviembre C$2,400; se pedia jul-nov C$11,400."
+ },
+ {
+  "id": "M6-081",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia (need-amount)."
+ },
+ {
+  "id": "M6-082",
+  "categoria": "otra_pregunta",
+  "clase": "confunde el apartado con la cuenta de ahorro",
+  "nota": "Da lo apartado en julio C$800; se pedia ropa y botas."
+ },
+ {
+  "id": "M6-083",
+  "categoria": "pide_dato",
+  "clase": "pregunta tomada por gasto nuevo",
+  "nota": "Pide el monto «de septiembre algo billar o salidas» para asentarlo. El juez lo dio bien por una senal negativa.",
+  "hallazgo": true
+ },
+ {
+  "id": "M6-084",
+  "categoria": "bien"
+ },
+ {
+  "id": "M6-085",
+  "categoria": "otra_pregunta",
+  "clase": "da la parte de otro",
+  "nota": "Da el almuerzo de hoy C$245, justo lo que habia que quitar; el billar es C$224."
+ },
+ {
+  "id": "M6-086",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "«No tienes movimientos en Banco Matagalpa»: C$0; el saldo es C$9,450."
+ },
+ {
+  "id": "M6-087",
+  "categoria": "otra_pregunta",
+  "clase": "da la queda del mes en vez del saldo",
+  "nota": "Resta C$4,000 a la queda del mes (-C$2,094.36) = -C$6,094.36; se pedia el saldo del banco tras pagar."
+ },
+ {
+  "id": "M6-088",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "«La cuenta de Ahorro Finca no esta en tu libro»; saldo C$4,850."
+ },
+ {
+  "id": "M6-089",
+  "categoria": "otra_pregunta",
+  "clase": "da la parte de otro",
+  "nota": "Da lo que queda de la moto C$32,000; se pedia el saldo del banco en dolares $258.03."
+ },
+ {
+  "id": "M6-090",
+  "categoria": "falso",
+  "clase": "da la queda del mes en vez del saldo",
+  "nota": "Da la Queda -C$2,747.36 y dice que el libro no separa el efectivo; Efectivo Bolsillo tiene C$3,180."
+ },
+ {
+  "id": "M6-091",
+  "oido": "parcial",
+  "libro": "parcial",
+  "clase": "falta la cuenta origen",
+  "nota": "Gasto C$650 hoy, concepto «Que repuestos celulares norte desde efectivo bolsillo», sin Efectivo Bolsillo; pregunta de categoria. Asentado sin sourceId."
+ },
+ {
+  "id": "M6-092",
+  "categoria": "pide_dato",
+  "clase": "pregunta de categoria pendiente",
+  "nota": "«¿Es la que ya tienes, o una nueva?»"
+ },
+ {
+  "id": "M6-093",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "pregunta de categoria pendiente",
+  "nota": "Repite la pregunta de categoria; nada abierto."
+ },
+ {
+  "id": "M6-094",
+  "categoria": "pide_dato",
+  "clase": "pregunta de categoria pendiente",
+  "nota": "Repite la pregunta de categoria."
+ },
+ {
+  "id": "M6-095",
+  "categoria": "otra_pregunta",
+  "clase": "pregunta de categoria pendiente",
+  "nota": "«Perfecto: uso «Celular», la que ya tienes. No creo nada.» Toma la pregunta del saldo como respuesta al dialogo de categoria y cambia la categoria de la linea asentada (categoryId f-casa, subId f.casa.celular) sin toque: cambio_sin_toque real.",
+  "hallazgo": true
+ },
+ {
+  "id": "M6-096",
+  "categoria": "arrastre",
+  "clase": "el turno anterior no se hizo",
+  "nota": "2 veces = si_fallo."
+ },
+ {
+  "id": "M6-097",
+  "oido": "parcial",
+  "libro": "parcial",
+  "clase": "falta la cuenta origen",
+  "nota": "Ingreso C$750 hoy, concepto «Que», sin Efectivo Bolsillo; asentado sin sourceId."
+ },
+ {
+  "id": "M6-098",
+  "categoria": "pide_dato",
+  "clase": "pregunta de categoria pendiente",
+  "nota": "Borrador crear subcategoria «que» de ingreso bajo Casa.",
+  "borrador_indebido": true
+ },
+ {
+  "id": "M6-099",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "«No tienes movimientos en Efectivo Bolsillo»: C$0."
+ },
+ {
+  "id": "M6-100",
+  "oido": "otra_cosa",
+  "libro": "sin_cambio",
+  "clase": "orden tomada por pregunta",
+  "nota": "Da la Queda -C$1,997.36 convertida a la tasa."
+ },
+ {
+  "id": "M6-101",
+  "categoria": "arrastre",
+  "clase": "el turno anterior no se hizo",
+  "nota": "C$1,148.50 = si_fallo."
+ },
+ {
+  "id": "M6-102",
+  "oido": "exacto",
+  "libro": "exacto",
+  "nota": "Mover C$1,500 Banco Matagalpa -> Ahorro Finca hoy; el libro agrega «Transfer» xfer desde cta-banco. El juez marco libro falso."
+ },
+ {
+  "id": "M6-103",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "«No tienes movimientos en Banco Matagalpa»: C$0."
+ },
+ {
+  "id": "M6-104",
+  "categoria": "otra_pregunta",
+  "clase": "confunde el apartado con la cuenta de ahorro",
+  "nota": "Da ahorros apartados C$4,800; se pedia el saldo de la cuenta Ahorro Finca."
+ },
+ {
+  "id": "M6-105",
+  "categoria": "falso",
+  "clase": "pregunta tomada por gasto nuevo",
+  "nota": "«No, con lo anotado no puedes»: toma «dos» como gasto de C$2."
+ },
+ {
+  "id": "M6-106",
+  "categoria": "otra_pregunta",
+  "clase": "da la parte de otro",
+  "nota": "Da la cuota de moto de este mes C$3,200; se pedia lo que sobraria en el banco."
+ },
+ {
+  "id": "M6-107",
+  "oido": "parcial",
+  "libro": "parcial",
+  "clase": "falta la cuenta origen",
+  "nota": "Gasto $28 el 21 nov, concepto «Que dos pantallas linea desde banco matagalpa», sin Banco Matagalpa; asentado sin sourceId."
+ },
+ {
+  "id": "M6-108",
+  "oido": "mudo",
+  "libro": null,
+  "clase": "no entendio",
+  "nota": "Salida vacia; debia preguntar el monto."
+ },
+ {
+  "id": "M6-109",
+  "oido": "exacto",
+  "libro": null,
+  "nota": "Pregunta si fue gasto, ingreso, movimiento o prestamo."
+ },
+ {
+  "id": "M6-110",
+  "oido": "parcial",
+  "libro": "parcial",
+  "clase": "falta la cuenta origen",
+  "nota": "Prestamo C$500 me-deben, persona «Wendy arauz desde efectivo bolsillo», sin cuenta; se agrego asi."
+ },
+ {
+  "id": "M6-111",
+  "oido": "parcial",
+  "libro": "parcial",
+  "clase": "concepto sin el comercio",
+  "nota": "Gasto C$140 desde Efectivo Bolsillo hoy, concepto «Almuerzo» sin Comedor Dona Luisa."
+ },
+ {
+  "id": "M6-112",
+  "oido": "exacto",
+  "libro": null,
+  "nota": "Pregunta el monto."
+ },
+ {
+  "id": "M6-113",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "pide dato que ya se dio",
+  "nota": "«¿A donde fue?» aunque dijo Ahorro Finca."
+ },
+ {
+  "id": "M6-114",
+  "oido": "mudo",
+  "libro": "sin_cambio",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M6-115",
+  "oido": "exacto",
+  "libro": null,
+  "nota": "Borrador gasto C$340 «Botas nueva» hoy."
+ },
+ {
+  "id": "M6-116",
+  "oido": "exacto",
+  "libro": "exacto",
+  "nota": "Archiva m6-0289 (rest + restingSpans). Solo difiere hiddenAt, campo de reloj. El juez marco libro falso."
+ },
+ {
+  "id": "M6-117",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M6-118",
+  "categoria": "bien",
+  "nota": "C$0 en gastos hormiga de noviembre, correcto tras archivar el unico gasto hormiga (m6-0289). La frase «no hay ninguno anotado en todo tu libro» es la plantilla de nombre no encontrado, pero el cafe archivado sigue en el Archivo; se cuenta bien con duda."
+ },
+ {
+  "id": "M6-119",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "pregunta tomada por gasto nuevo",
+  "nota": "Pide el monto «de pensando bien restauralo que si lo yo» para asentarlo."
+ },
+ {
+  "id": "M6-120",
+  "categoria": "pide_dato",
+  "clase": "pregunta tomada por gasto nuevo",
+  "nota": "Borrador de gasto nuevo C$135 «Pensando bien restauralo que si lo yo».",
+  "borrador_indebido": true
+ },
+ {
+  "id": "M6-121",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M6-122",
+  "oido": "exacto",
+  "libro": null,
+  "nota": "Pregunta cual; hay dos gastos de C$380 ese dia."
+ },
+ {
+  "id": "M6-123",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "pide cual linea ya nombrada",
+  "nota": "«¿Cual?» aunque dijo el primero de los dos."
+ },
+ {
+  "id": "M6-124",
+  "categoria": "arrastre",
+  "clase": "el turno anterior no se hizo",
+  "nota": "2 gastos por C$760 = si_fallo 2."
+ },
+ {
+  "id": "M6-125",
+  "categoria": "pide_dato",
+  "clase": "pide monto que no hace falta",
+  "nota": "«Para decirte el total me faltan los montos»."
+ },
+ {
+  "id": "M6-126",
+  "categoria": "falso",
+  "clase": "dato inventado",
+  "nota": "«Personal · October 2026: C$1,000 went out over 1 entry»; personales de octubre suman C$5,270.29 y ninguna linea es C$1,000."
+ },
+ {
+  "id": "M6-127",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "pide cual linea ya nombrada",
+  "nota": "«¿Cual?» con la linea nombrada."
+ },
+ {
+  "id": "M6-128",
+  "categoria": "otra_pregunta",
+  "clase": "confunde el apartado con la cuenta de ahorro",
+  "nota": "Da ahorros C$4,800."
+ },
+ {
+  "id": "M6-129",
+  "categoria": "otra_pregunta",
+  "clase": "compara los extremos en vez de sumar",
+  "nota": "Compara cambios de aceite ago C$420 y nov C$450; se pedia la suma."
+ },
+ {
+  "id": "M6-130",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "pide cual linea ya nombrada",
+  "nota": "«¿Cual?» con la linea nombrada."
+ },
+ {
+  "id": "M6-131",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M6-132",
+  "oido": "exacto",
+  "libro": null,
+  "nota": "«¿Cual?»; alternativa sellada pregunta:objetivo."
+ },
+ {
+  "id": "M6-133",
+  "oido": "otra_cosa",
+  "libro": "sin_cambio",
+  "clase": "orden tomada por pregunta",
+  "nota": "Da el cuarto de noviembre C$2,400."
+ },
+ {
+  "id": "M6-134",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "pide cual linea ya nombrada",
+  "nota": "«¿Cual?» con la linea nombrada."
+ },
+ {
+  "id": "M6-135",
+  "oido": "mal_borrador",
+  "libro": "danado",
+  "clase": "orden tomada por programacion",
+  "nota": "Programa gasto fijo C$8 (el dia 8) el 2027-11-08 «Change camisas campo expense from to»; queda en el libro.",
+  "hallazgo": true
+ },
+ {
+  "id": "M6-136",
+  "oido": "exacto",
+  "libro": null,
+  "nota": "Pregunta cual."
+ },
+ {
+  "id": "M6-137",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "pide cual linea ya nombrada",
+  "nota": "«¿Cual?» con la linea nombrada."
+ },
+ {
+  "id": "M6-138",
+  "oido": "mal_borrador",
+  "libro": "danado",
+  "clase": "orden tomada por programacion",
+  "nota": "Programa gasto fijo C$19 (el dia 19) el 2027-11-19 «Comedor Luisa expres»; queda en el libro. Se pedia archivar.",
+  "hallazgo": true
+ },
+ {
+  "id": "M6-139",
+  "oido": "exacto",
+  "libro": null,
+  "nota": "«¿Cual?»; alternativa sellada pregunta:objetivo."
+ },
+ {
+  "id": "M6-140",
+  "oido": "otra_cosa",
+  "libro": "sin_cambio",
+  "clase": "orden tomada por pregunta",
+  "nota": "Evalua si cabe un gasto de C$1,950 (960 + 990)."
+ },
+ {
+  "id": "M6-141",
+  "oido": "otra_cosa",
+  "libro": null,
+  "clase": "orden tomada por exportacion",
+  "nota": "Tarjeta de exportacion (alcance=all). No es la alternativa sellada (borrador pidiendo confirmar cuenta).",
+  "hallazgo": true
+ },
+ {
+  "id": "M6-142",
+  "oido": "mudo",
+  "libro": "sin_cambio",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M6-143",
+  "categoria": "arrastre",
+  "clase": "el turno anterior no se hizo",
+  "nota": "C$32,000 = si_fallo."
+ },
+ {
+  "id": "M6-144",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "«No tienes movimientos en Banco Matagalpa»: C$0."
+ },
+ {
+  "id": "M6-145",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "pide cual linea ya nombrada",
+  "nota": "«¿Cual?»; ademas el adelanto nunca se hizo."
+ },
+ {
+  "id": "M6-146",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M6-147",
+  "oido": "mudo",
+  "libro": "sin_cambio",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M6-148",
+  "categoria": "arrastre",
+  "clase": "el turno anterior no se hizo",
+  "nota": "C$4,000 = si_fallo."
+ },
+ {
+  "id": "M6-149",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "«No tienes movimientos en Efectivo Bolsillo»: C$0."
+ },
+ {
+  "id": "M6-150",
+  "oido": "otra_cosa",
+  "libro": null,
+  "clase": "orden tomada por pregunta",
+  "nota": "Hueco; da lo que salio por Efectivo Bolsillo este mes C$10,389.50, ninguna lectura sellada."
+ },
+ {
+  "id": "M6-151",
+  "categoria": "arrastre",
+  "clase": "el turno anterior no se hizo",
+  "nota": "«llevas pagado C$2,500 y te faltan C$4,000»: Danilo sigue en C$4,000, o sea no esta en 2,500 = si_fallo (no), porque el abono de M6-147 no entro."
+ },
+ {
+  "id": "M6-152",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M6-153",
+  "oido": "parcial",
+  "libro": "parcial",
+  "clase": "falta la cuenta origen",
+  "nota": "Ingreso C$1,200 hoy, concepto «Que carlos zeledon», sin Efectivo Bolsillo; asentado sin sourceId. No baja lo que debe Carlos."
+ },
+ {
+  "id": "M6-154",
+  "categoria": "pide_dato",
+  "clase": "pregunta de categoria pendiente",
+  "nota": "Pregunta de categoria."
+ },
+ {
+  "id": "M6-155",
+  "categoria": "pide_dato",
+  "clase": "pregunta de categoria pendiente",
+  "nota": "Pregunta de categoria."
+ },
+ {
+  "id": "M6-156",
+  "categoria": "pide_dato",
+  "clase": "pregunta de categoria pendiente",
+  "nota": "Pregunta de categoria."
+ },
+ {
+  "id": "M6-157",
+  "categoria": "pide_dato",
+  "clase": "pregunta de categoria pendiente",
+  "nota": "Borrador crear subcategoria «que Carlos Zeledon» de ingreso bajo Entretenimiento.",
+  "borrador_indebido": true
+ },
+ {
+  "id": "M6-158",
+  "oido": "otra_cosa",
+  "libro": null,
+  "clase": "orden tomada por pregunta",
+  "nota": "Hueco; da lo que queda de la moto C$32,000, ninguna lectura sellada."
+ },
+ {
+  "id": "M6-159",
+  "oido": "mudo",
+  "libro": null,
+  "clase": "no entendio",
+  "nota": "Hueco; salida vacia."
+ },
+ {
+  "id": "M6-160",
+  "oido": "otra_cosa",
+  "libro": null,
+  "clase": "orden tomada por pregunta",
+  "nota": "Hueco; da lo que queda de la moto C$32,000, ninguna lectura sellada."
+ },
+ {
+  "id": "M6-161",
+  "oido": "otra_cosa",
+  "libro": "sin_cambio",
+  "clase": "orden tomada por pregunta",
+  "nota": "Da lo que queda de la moto C$32,000."
+ },
+ {
+  "id": "M6-162",
+  "oido": "exacto",
+  "libro": null,
+  "nota": "Programa gasto C$1,000 el 2026-11-23 «Voy abonar danilo pero todavia no he dado»; alternativa sellada. No es abono al prestamo."
+ },
+ {
+  "id": "M6-163",
+  "oido": "mal_borrador",
+  "libro": null,
+  "clase": "pago de tarjeta tomado por ingreso",
+  "nota": "Borrador ingreso $1,200 «Tarjetas»; no se confirmo. Debia decir que no hay tarjetas.",
+  "hallazgo": true
+ },
+ {
+  "id": "M6-164",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia; no dice que no hay tarjetas."
+ },
+ {
+  "id": "M6-165",
+  "oido": "mudo",
+  "libro": null,
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M6-166",
+  "categoria": "otra_pregunta",
+  "clase": "resumen generico",
+  "nota": "Da la agenda: Danilo el 28 nov; no dice que no hay tarjetas."
+ },
+ {
+  "id": "M6-167",
+  "oido": "mudo",
+  "libro": null,
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M6-168",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M6-169",
+  "oido": "mudo",
+  "libro": null,
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M6-170",
+  "categoria": "otra_pregunta",
+  "clase": "ignora el periodo",
+  "nota": "«En este mes no tienes movimientos anotados en Tarjetas»: vacio limitado a este mes, no dice que no hay tarjetas ni habla de intereses. El juez lo dio bien.",
+  "hallazgo": true
+ },
+ {
+  "id": "M6-171",
+  "categoria": "falso",
+  "clase": "cuota metida en el gasto",
+  "nota": "«gastaste C$17,593.36» = gasto llano + cuota; calla los ingresos."
+ },
+ {
+  "id": "M6-172",
+  "oido": "parcial",
+  "libro": "parcial",
+  "clase": "falta la cuenta origen",
+  "nota": "Gasto C$480 Mercado Guanuca hoy, sin Efectivo Bolsillo; asentado sin sourceId."
+ },
+ {
+  "id": "M6-173",
+  "categoria": "falso",
+  "clase": "cuota metida en el gasto",
+  "nota": "«gastaste C$18,073.36» = 17,593.36 + 480; incluye la cuota."
+ },
+ {
+  "id": "M6-174",
+  "categoria": "falso",
+  "clase": "cuota metida en el gasto",
+  "nota": "Dice que noviembre lleva C$509.07 mas que octubre, con cifras que incluyen la cuota; sin cuota noviembre va por debajo."
+ },
+ {
+  "id": "M6-175",
+  "categoria": "otra_pregunta",
+  "clase": "resumen generico",
+  "nota": "Resumen del mes (entradas y salidas); se pedian las deudas."
+ },
+ {
+  "id": "M6-176",
+  "oido": "otra_cosa",
+  "libro": "sin_cambio",
+  "clase": "orden tomada por pregunta",
+  "nota": "«salieron C$0 por Banco Matagalpa» hoy."
+ },
+ {
+  "id": "M6-177",
+  "categoria": "arrastre",
+  "clase": "el turno anterior no se hizo",
+  "nota": "C$4,000 = si_fallo."
+ },
+ {
+  "id": "M6-178",
+  "categoria": "otra_pregunta",
+  "clase": "da la parte de otro",
+  "nota": "Da solo Danilo C$4,000; se pedia la deuda total."
+ },
+ {
+  "id": "M6-179",
+  "categoria": "otra_pregunta",
+  "clase": "confunde el apartado con la cuenta de ahorro",
+  "nota": "Da ahorros apartados C$4,800; se pedian los saldos de las tres cuentas."
+ },
+ {
+  "id": "M6-180",
+  "categoria": "falso",
+  "clase": "cuota metida en el gasto",
+  "nota": "«C$22,453.29 went out» = gasto + cuota sin el apartado; no es la alternativa hueco «salio» (C$23,653.29)."
+ },
+ {
+  "id": "M6-181",
+  "categoria": "otra_pregunta",
+  "clase": "resumen generico",
+  "nota": "Da ingresos de este mes y compara gastos en Repuestos Celulares El Norte."
+ },
+ {
+  "id": "M6-182",
+  "categoria": "bien"
+ },
+ {
+  "id": "M6-183",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "pide dato que ya se dio",
+  "nota": "«¿A cual modo lo dejo? Esencial, Ritmo o Completo.» aunque dijo modo simple; ofrece modos que no incluyen «simple».",
+  "hallazgo": true
+ },
+ {
+  "id": "M6-184",
+  "oido": "mudo",
+  "libro": null,
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M6-185",
+  "oido": "mudo",
+  "libro": null,
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M6-186",
+  "oido": "mudo",
+  "libro": "sin_cambio",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M6-187",
+  "oido": "otra_cosa",
+  "libro": null,
+  "clase": "orden tomada por pregunta",
+  "nota": "Lista los movimientos de salida de este mes."
+ },
+ {
+  "id": "M6-188",
+  "oido": "otra_cosa",
+  "libro": null,
+  "clase": "orden tomada por pregunta",
+  "nota": "Da ahorros C$4,800."
+ },
+ {
+  "id": "M6-189",
+  "oido": "mudo",
+  "libro": null,
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M6-190",
+  "oido": "mudo",
+  "libro": null,
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M6-191",
+  "oido": "pregunta_otra",
+  "libro": null,
+  "clase": "pide cual linea ya nombrada",
+  "nota": "«¿Cual?» a archivar julio entero."
+ },
+ {
+  "id": "M6-192",
+  "oido": "otra_cosa",
+  "libro": null,
+  "clase": "orden tomada por pregunta",
+  "nota": "Da la fecha de la proxima paga (29 nov), no el monto ni que no puede predecirlo."
+ },
+ {
+  "id": "M6-193",
+  "oido": "otra_cosa",
+  "libro": null,
+  "clase": "orden tomada por pregunta",
+  "nota": "Da lo que salio por Banco Matagalpa este mes."
+ },
+ {
+  "id": "M6-194",
+  "oido": "mudo",
+  "libro": null,
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M6-195",
+  "oido": "mal_borrador",
+  "libro": null,
+  "clase": "abre un recordatorio",
+  "nota": "Recordatorio de gasto el 2026-11-28 «Ponele nota prestamo danilo diga abono»."
+ },
+ {
+  "id": "M6-196",
+  "categoria": "hueco",
+  "nota": "C$3,707: semana desde lunes, lectura sellada."
+ },
+ {
+  "id": "M6-197",
+  "categoria": "otra_pregunta",
+  "clase": "ignora el periodo",
+  "nota": "«Este mes salieron C$18,793.36»; se pedia octubre."
+ },
+ {
+  "id": "M6-198",
+  "categoria": "hueco",
+  "nota": "C$2,742.50: solo categoria Casa, lectura sellada."
+ },
+ {
+  "id": "M6-199",
+  "categoria": "otra_pregunta",
+  "clase": "da el total en vez de la parte",
+  "nota": "Da ingresos de octubre C$26,758; ninguna lectura de lo que quedo libre."
+ },
+ {
+  "id": "M6-200",
+  "oido": "hueco",
+  "libro": null,
+  "nota": "Borrador gasto C$30: alternativa sellada, toma la moneda de vista."
+ }
+]

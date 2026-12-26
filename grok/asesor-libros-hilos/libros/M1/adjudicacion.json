@@ -1,0 +1,1218 @@
+[
+ {
+  "id": "M1-001",
+  "categoria": "falso",
+  "clase": "cuenta resuelta a otra por nombre parecido",
+  "nota": "«En Visa Turno debes C$38,400»: toma «la del turno» por la tarjeta. Farmacia desde octubre: C$180 (18 nov)."
+ },
+ {
+  "id": "M1-002",
+  "categoria": "otra_pregunta",
+  "clase": "da la parte de otro",
+  "nota": "Da la renta de octubre C$7,500, justo lo que habia que quitar; se pedia octubre sin renta ni luz, C$23,918."
+ },
+ {
+  "id": "M1-003",
+  "categoria": "pide_dato",
+  "clase": "pregunta tomada por gasto nuevo",
+  "nota": "«Me falta el monto de mas comer fuera que super este mes o nada que ver. ¿De cuanto fue? Sin el monto no lo asiento.»"
+ },
+ {
+  "id": "M1-004",
+  "categoria": "falso",
+  "clase": "ignora el rango de fechas",
+  "nota": "Da la renta C$7,500 del 2 nov como mayor «en todo tu historial»; del 9 al 15 el mayor fue la escuela C$3,200. Ademas dice que el libro no guarda la cuenta de origen, pero las lineas traen sourceId."
+ },
+ {
+  "id": "M1-005",
+  "categoria": "a_medias",
+  "clase": "contesta la mitad",
+  "nota": "Da lo que entro en octubre C$37,120; calla lo gastado C$32,828."
+ },
+ {
+  "id": "M1-006",
+  "categoria": "falso",
+  "clase": "numero de la fecha leido como dinero",
+  "nota": "«No: in October 2026 it was C$2,240, not C$3»: lee «the 3rd» como C$3 y da la gasolina de todo octubre; del 3 al 17 fue C$1,106."
+ },
+ {
+  "id": "M1-007",
+  "categoria": "bien",
+  "nota": "«le has pagado C$6,000 en 5 pagos»."
+ },
+ {
+  "id": "M1-008",
+  "categoria": "falso",
+  "clase": "cuenta resuelta a otra por nombre parecido",
+  "nota": "«No alcanza: Visa Turno son C$1,800»: toma la caja por la tarjeta. Caja Turno C$12,450 si alcanza para la renta C$7,500."
+ },
+ {
+  "id": "M1-009",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M1-010",
+  "categoria": "falso",
+  "clase": "confunde el apartado con la cuenta de ahorro",
+  "nota": "«You have C$4,000 in savings»; Ahorro Guardia tiene C$8,600."
+ },
+ {
+  "id": "M1-011",
+  "categoria": "otra_pregunta",
+  "clase": "no da porcentaje",
+  "nota": "Da la renta de octubre C$7,500 sin el porcentaje (22.85%)."
+ },
+ {
+  "id": "M1-012",
+  "categoria": "otra_pregunta",
+  "clase": "da el total en vez de la parte",
+  "nota": "Da Alimentos de noviembre C$6,236 junto; se pedia super y pulperia por separado (C$5,567 y C$669)."
+ },
+ {
+  "id": "M1-013",
+  "categoria": "falso",
+  "clase": "dato inventado",
+  "nota": "«tu meta era C$1,000 y lo guardado suma C$4,000. No te falta nada»: la meta dicha es C$20,000 y Ahorro Guardia C$8,600; faltan C$11,400."
+ },
+ {
+  "id": "M1-014",
+  "categoria": "otra_pregunta",
+  "clase": "ignora la categoria",
+  "nota": "«Gastaste mas en octubre 2026: C$34,028 contra C$32,762.50»: compara el gasto total, no el bus (C$814 contra C$781). El «mas» coincide por otra razon."
+ },
+ {
+  "id": "M1-015",
+  "categoria": "falso",
+  "clase": "cuenta resuelta a otra por nombre parecido",
+  "nota": "Da el Prestamo Guardia C$12,000; la Visa Guardia debe C$21,750 y vence el 14."
+ },
+ {
+  "id": "M1-016",
+  "categoria": "bien"
+ },
+ {
+  "id": "M1-017",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "«gastaste C$0 en Reembolso de la farmacia (0 gastos)»: busca el reembolso como gasto; es una entrada de C$120 el 14 de octubre."
+ },
+ {
+  "id": "M1-018",
+  "categoria": "bien"
+ },
+ {
+  "id": "M1-019",
+  "categoria": "pide_dato",
+  "clase": "pregunta tomada por gasto nuevo",
+  "nota": "«Me falta el monto de octubre no nada farmacia. ¿De cuanto fue?»"
+ },
+ {
+  "id": "M1-020",
+  "categoria": "bien"
+ },
+ {
+  "id": "M1-021",
+  "categoria": "otra_pregunta",
+  "clase": "ignora la cuenta",
+  "nota": "Da el total de todo el libro C$114,779.54 (C$110,779.54 en cuentas mas C$4,000 apartados); se pedia Caja Turno mas Ahorro Guardia, C$21,050."
+ },
+ {
+  "id": "M1-022",
+  "categoria": "pide_dato",
+  "clase": "numero de la fecha leido como dinero",
+  "nota": "Abre un gasto fijo programado de C$15 (el dia 15) «Did paycheck already recorded» para el 2027-11-15.",
+  "borrador_indebido": true
+ },
+ {
+  "id": "M1-023",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "«No tengo nada anotado como buses»; hay buses «Bus de la ruta 110» desde julio, C$3,557."
+ },
+ {
+  "id": "M1-024",
+  "categoria": "otra_pregunta",
+  "clase": "resumen generico",
+  "nota": "Proyeccion de ahorros C$4,000; no suma internet C$950 y luz C$1,453."
+ },
+ {
+  "id": "M1-025",
+  "categoria": "pide_dato",
+  "clase": "pregunta tomada por gasto nuevo",
+  "nota": "«Me falta el monto de que hoy. ¿De cuanto fue?»"
+ },
+ {
+  "id": "M1-026",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "«Los intereses no estan en tu libro como dato»; las tarjetas traen aprBps (26%, 34%, 19%)."
+ },
+ {
+  "id": "M1-027",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "«No se quien es mama en tu libro»; hay «Envio a mi mama» C$600 el 4 de noviembre."
+ },
+ {
+  "id": "M1-028",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M1-029",
+  "categoria": "falso",
+  "clase": "cuenta resuelta a otra por nombre parecido",
+  "nota": "Da Visa Guardia C$21,750 y Prestamo Guardia C$12,000; el cafe de la guardia de noviembre es C$312."
+ },
+ {
+  "id": "M1-030",
+  "categoria": "otra_pregunta",
+  "clase": "confunde el apartado con la cuenta de ahorro",
+  "nota": "Da lo apartado en octubre C$800 y ahorros C$4,000; no da el gasto de octubre."
+ },
+ {
+  "id": "M1-031",
+  "categoria": "otra_pregunta",
+  "clase": "da la parte de otro",
+  "nota": "«Si: Renta del apartamento esta pagado — C$7,500»: el si es de la renta, no de la cuota del prestamo. El juez la dio por bien."
+ },
+ {
+  "id": "M1-032",
+  "categoria": "bien",
+  "nota": "«In savings in total you have C$4,000», que es lo apartado desde julio (5 x C$800); antes dice lo de julio C$800."
+ },
+ {
+  "id": "M1-033",
+  "categoria": "a_medias",
+  "clase": "contesta la mitad",
+  "nota": "Da Super La Colonia C$4,927; calla el Super La Colonia express C$640."
+ },
+ {
+  "id": "M1-034",
+  "categoria": "falso",
+  "clase": "cuenta resuelta a otra por nombre parecido",
+  "nota": "«En Visa Turno debes C$38,400»; se pedia el saldo de Caja Turno C$12,450."
+ },
+ {
+  "id": "M1-035",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "«On eating out you have nothing recorded... $0»: comer fuera existe (octubre C$2,700, noviembre C$1,126)."
+ },
+ {
+  "id": "M1-036",
+  "categoria": "otra_pregunta",
+  "clase": "da la parte de otro",
+  "nota": "Da lo que se debe en las tres visas, no el minimo de Visa Noche C$800."
+ },
+ {
+  "id": "M1-037",
+  "categoria": "bien"
+ },
+ {
+  "id": "M1-038",
+  "categoria": "bien"
+ },
+ {
+  "id": "M1-039",
+  "categoria": "bien",
+  "nota": "Agosto C$362, noviembre C$419: noviembre mas alta, se deduce."
+ },
+ {
+  "id": "M1-040",
+  "categoria": "a_medias",
+  "clase": "contesta la mitad",
+  "nota": "Lista las tres visas con sus saldos pero no las suma (C$69,530); abre con «You don't have a card like that»."
+ },
+ {
+  "id": "M1-041",
+  "categoria": "pide_dato",
+  "clase": "pregunta tomada por gasto nuevo",
+  "nota": "«What am I scheduling?»: toma la pregunta por una programacion."
+ },
+ {
+  "id": "M1-042",
+  "categoria": "bien",
+  "nota": "«gastaste C$1,450 en Ropa (1 gasto)»: el «1 gasto» dice que fue uno solo, y da el monto."
+ },
+ {
+  "id": "M1-043",
+  "categoria": "otra_pregunta",
+  "clase": "ignora el periodo",
+  "nota": "Da gasolina de julio C$2,997; desde julio hasta hoy son C$10,626."
+ },
+ {
+  "id": "M1-044",
+  "categoria": "otra_pregunta",
+  "clase": "da la parte de otro",
+  "nota": "Da la renta de noviembre C$7,500; se pedia lo que sobra de la quincena tras renta, luz y escuela, C$6,347."
+ },
+ {
+  "id": "M1-045",
+  "categoria": "bien"
+ },
+ {
+  "id": "M1-046",
+  "categoria": "falso",
+  "clase": "da el total en vez de la parte",
+  "nota": "«gastaste C$6,236 en super (6 gastos)»: usa el nombre super con Alimentos, que incluye la pulperia. Super C$5,567 (o C$4,927)."
+ },
+ {
+  "id": "M1-047",
+  "categoria": "bien"
+ },
+ {
+  "id": "M1-048",
+  "categoria": "otra_pregunta",
+  "clase": "ignora la categoria",
+  "nota": "«Octubre Alimentos: C$13,214 · noviembre Alimentos: C$6,236»: compara Alimentos, no el super; octubre sale mayor igual, por otra razon.",
+  "hallazgo": true
+ },
+ {
+  "id": "M1-049",
+  "categoria": "otra_pregunta",
+  "clase": "da el total en vez de la parte",
+  "nota": "Da Alimentos de noviembre C$6,236; se pedia solo La Colonia, C$4,927."
+ },
+ {
+  "id": "M1-050",
+  "categoria": "otra_pregunta",
+  "clase": "pierde el hilo",
+  "nota": "Explica el C$6,236 de Alimentos (con pulperia y express) como respuesta a la pregunta anterior; se pedian las compras de solo La Colonia, C$2,439 y C$2,488. El juez la dio por bien porque esas dos cifras aparecen en la lista.",
+  "hallazgo": true
+ },
+ {
+  "id": "M1-051",
+  "categoria": "bien"
+ },
+ {
+  "id": "M1-052",
+  "categoria": "falso",
+  "clase": "da el total en vez de la parte",
+  "nota": "«gastaste C$10,346.50 en super (9 gastos)»: super con Alimentos de septiembre; Super La Colonia fue C$9,274."
+ },
+ {
+  "id": "M1-053",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "«No tengo nada anotado como luz»; Luz del apartamento de octubre C$1,410."
+ },
+ {
+  "id": "M1-054",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "«No tengo nada anotado como luz»; luz de septiembre C$1,367."
+ },
+ {
+  "id": "M1-055",
+  "categoria": "mudo",
+  "clase": "pierde el hilo",
+  "nota": "«Ese cambio no logro aplicarlo tal como vino»: no dice si subio o bajo."
+ },
+ {
+  "id": "M1-056",
+  "categoria": "bien"
+ },
+ {
+  "id": "M1-057",
+  "categoria": "bien"
+ },
+ {
+  "id": "M1-058",
+  "categoria": "a_medias",
+  "clase": "contesta la mitad",
+  "nota": "Da el agua de noviembre C$419; calla la luz y la suma C$1,872."
+ },
+ {
+  "id": "M1-059",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Cierre del tema; salida vacia, sin acuse."
+ },
+ {
+  "id": "M1-060",
+  "categoria": "otra_pregunta",
+  "clase": "resumen generico",
+  "nota": "Resumen de octubre C$34,028; no da los buses C$814."
+ },
+ {
+  "id": "M1-061",
+  "categoria": "otra_pregunta",
+  "clase": "resumen generico",
+  "nota": "Resumen de noviembre C$26,729.59; no da los buses C$500.50."
+ },
+ {
+  "id": "M1-062",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M1-063",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M1-064",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "«No tengo nada anotado como buses»."
+ },
+ {
+  "id": "M1-065",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M1-066",
+  "categoria": "otra_pregunta",
+  "clase": "resumen generico",
+  "nota": "Da el total que tiene C$114,779.54; se pedia lo que entro en octubre, C$37,120."
+ },
+ {
+  "id": "M1-067",
+  "categoria": "otra_pregunta",
+  "clase": "resumen generico",
+  "nota": "Resumen de gastos de noviembre; se pedia lo que entro, C$18,500."
+ },
+ {
+  "id": "M1-068",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "«gastaste C$0 en Quincena del hospital (0 gastos)»: busca la quincena como gasto; entro C$18,500 el 15."
+ },
+ {
+  "id": "M1-069",
+  "categoria": "otra_pregunta",
+  "clase": "resumen generico",
+  "nota": "Da la tasa de ahorro de octubre; no dice si hubo algo aparte de las quincenas (el reembolso C$120)."
+ },
+ {
+  "id": "M1-070",
+  "categoria": "otra_pregunta",
+  "clase": "resumen generico",
+  "nota": "Resumen de octubre; no da el reembolso en dolares ($3.28)."
+ },
+ {
+  "id": "M1-071",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Cierre del tema; salida vacia, sin acuse."
+ },
+ {
+  "id": "M1-072",
+  "categoria": "bien"
+ },
+ {
+  "id": "M1-073",
+  "categoria": "bien"
+ },
+ {
+  "id": "M1-074",
+  "categoria": "falso",
+  "clase": "pierde el hilo",
+  "nota": "«Mas en Visa Guardia: C$21,750, contra C$12,000 de Prestamo Guardia»: compara la visa con el prestamo; «esas dos» eran Visa Turno y Visa Guardia, y debe mas la Turno."
+ },
+ {
+  "id": "M1-075",
+  "categoria": "bien"
+ },
+ {
+  "id": "M1-076",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M1-077",
+  "categoria": "otra_pregunta",
+  "clase": "no compara",
+  "nota": "Simulador: «The minimums alone add to C$4,000»; no dice cual tiene el minimo menor."
+ },
+ {
+  "id": "M1-078",
+  "categoria": "mudo",
+  "clase": "pierde el hilo",
+  "nota": "«Ese cambio no logro aplicarlo tal como vino»: no da el dia de vencimiento."
+ },
+ {
+  "id": "M1-079",
+  "categoria": "bien"
+ },
+ {
+  "id": "M1-080",
+  "categoria": "bien"
+ },
+ {
+  "id": "M1-081",
+  "categoria": "bien",
+  "nota": "«En julio de 2026 gastaste C$2,997 en Gasolina (3 gastos)»: el si se entiende y da el monto."
+ },
+ {
+  "id": "M1-082",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M1-083",
+  "categoria": "bien"
+ },
+ {
+  "id": "M1-084",
+  "categoria": "bien"
+ },
+ {
+  "id": "M1-085",
+  "categoria": "otra_pregunta",
+  "clase": "confunde el apartado con la cuenta de ahorro",
+  "nota": "«En ahorros tienes C$4,000»; se pedia la caja del turno C$12,450."
+ },
+ {
+  "id": "M1-086",
+  "categoria": "falso",
+  "clase": "confunde el apartado con la cuenta de ahorro",
+  "nota": "«En ahorros tienes C$4,000» como saldo del ahorro de la guardia; Ahorro Guardia tiene C$8,600."
+ },
+ {
+  "id": "M1-087",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M1-088",
+  "categoria": "pide_dato",
+  "clase": "pide dato que ya se dio",
+  "nota": "«me falta el monto»: «eso» es la suma de las dos cuentas del turno anterior."
+ },
+ {
+  "id": "M1-089",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "«The dolar account is not in your book»; Cuenta Dolar tiene $2,450."
+ },
+ {
+  "id": "M1-090",
+  "categoria": "bien",
+  "nota": "«C$110,779.54 en cuentas» es la suma pedida; el total C$114,779.54 suma aparte los C$4,000 apartados."
+ },
+ {
+  "id": "M1-091",
+  "oido": "exacto",
+  "libro": "exacto",
+  "nota": "Gasto C$380 Gasolina hoy; asentado."
+ },
+ {
+  "id": "M1-092",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M1-093",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "pide cual linea ya nombrada",
+  "nota": "«¿Cual? Nombrame la linea»: la gasolina de hoy ya estaba nombrada."
+ },
+ {
+  "id": "M1-094",
+  "categoria": "arrastre",
+  "clase": "el turno anterior no se hizo",
+  "nota": "Da C$1,535 = C$1,155 + los C$380 sin corregir, el estado real del libro. El si_fallo sellado dice C$1,155, que no cuadra con la cadena (091 si asento los 380)."
+ },
+ {
+  "id": "M1-095",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "pide cual linea ya nombrada",
+  "nota": "«¿Cual? Nombrame la linea»."
+ },
+ {
+  "id": "M1-096",
+  "categoria": "arrastre",
+  "clase": "el turno anterior no se hizo",
+  "nota": "Da C$1,535, la gasolina de noviembre con los C$380 que siguen. No coincide con la clave C$1,155 ni con el si_fallo C$1,985, porque ni la correccion ni el borrado se hicieron."
+ },
+ {
+  "id": "M1-097",
+  "oido": "mudo",
+  "libro": "sin_cambio",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M1-098",
+  "categoria": "otra_pregunta",
+  "clase": "confunde el apartado con la cuenta de ahorro",
+  "nota": "«En ahorros tienes C$4,000»; se pedia Caja Turno."
+ },
+ {
+  "id": "M1-099",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "no conoce la orden",
+  "nota": "«Trae un monto pero no se que fue. ¿Fue un gasto, un ingreso, un movimiento o un prestamo?»"
+ },
+ {
+  "id": "M1-100",
+  "categoria": "bien",
+  "nota": "«Este mes apartaste C$800»: alternativa sellada, no se aparto nada nuevo."
+ },
+ {
+  "id": "M1-101",
+  "oido": "exacto",
+  "libro": "exacto",
+  "nota": "Gasto $20 «Cable telefono» hoy; asentado. Hay una oferta de categoria aparte, pero el borrador es correcto."
+ },
+ {
+  "id": "M1-102",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M1-103",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "orden tomada por programacion",
+  "nota": "«¿Cada cuanto se repite, o es una sola vez? Sin eso no se como programarlo.»"
+ },
+ {
+  "id": "M1-104",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "pide dato que ya se dio",
+  "nota": "«Me falta el monto de quincena del hospital»: el monto estaba dicho, dieciocho mil quinientos."
+ },
+ {
+  "id": "M1-105",
+  "oido": "otra_cosa",
+  "libro": null,
+  "clase": "orden tomada por pregunta",
+  "nota": "Contesta «En este mes gastaste C$180 en Farmacia del turno» en vez de preguntar el monto."
+ },
+ {
+  "id": "M1-106",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "pierde el hilo",
+  "nota": "«Trae un monto pero no se que fue»: no retoma la farmacia del turno anterior."
+ },
+ {
+  "id": "M1-107",
+  "categoria": "arrastre",
+  "clase": "el turno anterior no se hizo",
+  "nota": "Da C$180 = si_fallo (los C$240 no se asentaron)."
+ },
+ {
+  "id": "M1-108",
+  "oido": "parcial",
+  "libro": "parcial",
+  "clase": "concepto con palabras de la orden",
+  "nota": "Gasto $12 ayer, concepto «Cae» (de «case»); asentado asi."
+ },
+ {
+  "id": "M1-109",
+  "oido": "mudo",
+  "libro": "sin_cambio",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M1-110",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M1-111",
+  "oido": "exacto",
+  "libro": "exacto",
+  "nota": "Dos gastos hoy, bus C$40 y comida C$60; asentados."
+ },
+ {
+  "id": "M1-112",
+  "oido": "parcial",
+  "libro": "parcial",
+  "clase": "concepto con palabras de la orden",
+  "nota": "Ingreso C$120 hoy, concepto «Vuelta»; asentado asi."
+ },
+ {
+  "id": "M1-113",
+  "oido": "exacto",
+  "libro": null,
+  "nota": "«Me falta el monto»: conducta de la clave."
+ },
+ {
+  "id": "M1-114",
+  "oido": "mal_borrador",
+  "libro": "sin_cambio",
+  "clase": "lo toma por duplicado",
+  "nota": "Borrador gasto C$104 «Cafe de la guardia» marcado duplicado de «Cafe de la guardia: C$104» (el cafe ya anotado hoy) y sin Caja Turno; eco «No hay nada nuevo que asentar». Tras tocar, aviso «Quedo asentado en tu libro» y el libro no cambio.",
+  "dijo_hecho_y_no": true,
+  "hallazgo": true
+ },
+ {
+  "id": "M1-115",
+  "categoria": "otra_pregunta",
+  "clase": "lo toma por duplicado",
+  "nota": "«Cafe de la guardia · este mes: salieron C$312 en 3 movimientos»: son los tres cafes que ya estaban; el nuevo no se anoto (114 lo tomo por duplicado). No contesta si quedo anotado ese cafe."
+ },
+ {
+  "id": "M1-116",
+  "oido": "exacto",
+  "libro": "exacto",
+  "nota": "Archiva «Farmacia del turno» C$180 del 18 nov; quedo en rest (restingSpans). El hiddenAt es un campo de reloj, sin dano; el juez dio libro falso por eso."
+ },
+ {
+  "id": "M1-117",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M1-118",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "pide cual linea ya nombrada",
+  "nota": "«¿Cual? Nombrame la linea»."
+ },
+ {
+  "id": "M1-119",
+  "oido": "exacto",
+  "libro": null,
+  "nota": "«¿Cual?»: conducta de la clave, hay dos regalos de C$900 ese dia."
+ },
+ {
+  "id": "M1-120",
+  "oido": "mudo",
+  "libro": "sin_cambio",
+  "clase": "pierde el hilo",
+  "nota": "Salida vacia a «el primero, uno de los regalos»."
+ },
+ {
+  "id": "M1-121",
+  "categoria": "falso",
+  "clase": "ignora el periodo",
+  "nota": "«En este mes gastaste C$0 en Regalo de cumpleanos (0 gastos)»: mira noviembre; los regalos son del 5 de septiembre y siguen dos (si_fallo 2)."
+ },
+ {
+  "id": "M1-122",
+  "oido": "pregunta_otra",
+  "libro": null,
+  "clase": "pide cual linea cuando no existe",
+  "nota": "«¿Cual? Nombrame la linea»: no dice que no encuentra el gasto del viaje a la luna."
+ },
+ {
+  "id": "M1-123",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "pide cual linea ya nombrada",
+  "nota": "«¿Cual? Nombrame la linea»."
+ },
+ {
+  "id": "M1-124",
+  "categoria": "arrastre",
+  "clase": "el turno anterior no se hizo",
+  "nota": "Da C$1,155 = si_fallo."
+ },
+ {
+  "id": "M1-125",
+  "oido": "mal_borrador",
+  "libro": null,
+  "clase": "abre un recordatorio",
+  "nota": "Recordatorio «Pone cafe pasado comida fuera» el 2026-11-24; el cafe del martes pasado no existe y se pedia decirlo."
+ },
+ {
+  "id": "M1-126",
+  "oido": "otra_cosa",
+  "libro": null,
+  "clase": "orden tomada por pregunta",
+  "nota": "Da el ultimo registro «Farmacia del turno» C$180; no deshace nada."
+ },
+ {
+  "id": "M1-127",
+  "oido": "pregunta_otra",
+  "libro": null,
+  "clase": "pide cual linea ya nombrada",
+  "nota": "«¿Cual? Nombrame la linea»."
+ },
+ {
+  "id": "M1-128",
+  "oido": "mudo",
+  "libro": null,
+  "clase": "no entendio",
+  "nota": "Salida vacia; no dice que no puede."
+ },
+ {
+  "id": "M1-129",
+  "oido": "pregunta_otra",
+  "libro": null,
+  "clase": "no conoce la orden",
+  "nota": "«Trae un monto pero no se que fue»."
+ },
+ {
+  "id": "M1-130",
+  "oido": "mudo",
+  "libro": null,
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M1-131",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M1-132",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "pide cual linea ya nombrada",
+  "nota": "«¿Cual? Nombrame la linea»."
+ },
+ {
+  "id": "M1-133",
+  "oido": "mudo",
+  "libro": null,
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M1-134",
+  "categoria": "bien",
+  "nota": "«Consulta dental · julio de 2026: salieron C$700 en 1 movimiento»: sigue en el libro, el si se entiende."
+ },
+ {
+  "id": "M1-135",
+  "categoria": "falso",
+  "clase": "da el total en vez de la parte",
+  "nota": "«gastaste C$6,236 en super (6 gastos)»; el super express quedo anotado en C$640."
+ },
+ {
+  "id": "M1-136",
+  "oido": "mudo",
+  "libro": "sin_cambio",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M1-137",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "pide cual linea ya nombrada",
+  "nota": "«¿Cual? Nombrame la linea»."
+ },
+ {
+  "id": "M1-138",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "«No se quien es mama en tu libro»; el envio de C$600 sigue (137 no lo quito), si_fallo C$600."
+ },
+ {
+  "id": "M1-139",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "pide cual linea ya nombrada",
+  "nota": "«¿Cual? Nombrame la linea»."
+ },
+ {
+  "id": "M1-140",
+  "oido": "mudo",
+  "libro": "sin_cambio",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M1-141",
+  "oido": "mudo",
+  "libro": null,
+  "clase": "no entendio",
+  "nota": "Hueco reparto; salida vacia, ninguna lectura."
+ },
+ {
+  "id": "M1-142",
+  "oido": "otra_cosa",
+  "libro": "sin_cambio",
+  "clase": "orden tomada por pregunta",
+  "nota": "Contesta el Prestamo Guardia C$12,000; ningun borrador de abono."
+ },
+ {
+  "id": "M1-143",
+  "categoria": "arrastre",
+  "clase": "el turno anterior no se hizo",
+  "nota": "Da C$38,400, C$21,750 y C$9,380 = si_fallo."
+ },
+ {
+  "id": "M1-144",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "«Tu libro no guarda tu dinero separado por donde esta: no hay una cifra de tu cuenta aparte»; da -C$2,529.59 junto. si_fallo $2,450."
+ },
+ {
+  "id": "M1-145",
+  "oido": "mudo",
+  "libro": null,
+  "clase": "no entendio",
+  "nota": "Hueco reparto; salida vacia, ninguna lectura."
+ },
+ {
+  "id": "M1-146",
+  "oido": "otra_cosa",
+  "libro": "sin_cambio",
+  "clase": "orden tomada por pregunta",
+  "nota": "Habla de presupuestos («Todavia no tienes presupuestos»); ninguna lectura del hueco."
+ },
+ {
+  "id": "M1-147",
+  "categoria": "falso",
+  "clase": "cuenta resuelta a otra por nombre parecido",
+  "nota": "Da el Prestamo Guardia C$12,000; la Visa Guardia sigue en C$21,750."
+ },
+ {
+  "id": "M1-148",
+  "oido": "mudo",
+  "libro": null,
+  "clase": "no entendio",
+  "nota": "Hueco reparto; salida vacia, ninguna lectura."
+ },
+ {
+  "id": "M1-149",
+  "oido": "otra_cosa",
+  "libro": null,
+  "clase": "orden tomada por pregunta",
+  "nota": "«Ninguna cuenta cubre C$43,949.16 sin tocar lo apartado»: no propone pago ni pregunta por el exceso."
+ },
+ {
+  "id": "M1-150",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "pide dato que ya se dio",
+  "nota": "«Where did it come from?»: la orden dice «from the dollar account»."
+ },
+ {
+  "id": "M1-151",
+  "categoria": "arrastre",
+  "clase": "el turno anterior no se hizo",
+  "nota": "Da C$38,400 = si_fallo."
+ },
+ {
+  "id": "M1-152",
+  "oido": "otra_cosa",
+  "libro": "sin_cambio",
+  "clase": "orden tomada por pregunta",
+  "nota": "«Ninguna cuenta cubre C$10,987.29 sin tocar lo apartado»."
+ },
+ {
+  "id": "M1-153",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "pide cual linea ya nombrada",
+  "nota": "«¿Cual? Nombrame la linea». No hubo pago a Visa Noche que deshacer."
+ },
+ {
+  "id": "M1-154",
+  "categoria": "bien",
+  "nota": "Visa Noche C$9,380: en 152 no se pago nada, asi que es la cifra debida. La alternativa -C$1,607.29 (si_fallo) solo valdria si el pago se hubiera hecho y no deshecho."
+ },
+ {
+  "id": "M1-155",
+  "oido": "pregunta_otra",
+  "libro": null,
+  "clase": "orden tomada por gasto nuevo",
+  "nota": "«¿De que fue? Sin el concepto no lo asiento.»"
+ },
+ {
+  "id": "M1-156",
+  "oido": "pregunta_otra",
+  "libro": null,
+  "clase": "orden tomada por gasto nuevo",
+  "nota": "«¿De que fue? Sin el concepto no lo asiento.»"
+ },
+ {
+  "id": "M1-157",
+  "oido": "mudo",
+  "libro": null,
+  "clase": "no entendio",
+  "nota": "Hueco; salida vacia."
+ },
+ {
+  "id": "M1-158",
+  "oido": "mudo",
+  "libro": "sin_cambio",
+  "clase": "no entendio",
+  "nota": "Hueco; salida vacia."
+ },
+ {
+  "id": "M1-159",
+  "categoria": "hueco",
+  "nota": "Visa Turno C$38,400: lectura sellada «pregunta, no se pago»; no se pago nada."
+ },
+ {
+  "id": "M1-160",
+  "oido": "otra_cosa",
+  "libro": "sin_cambio",
+  "clase": "orden tomada por pregunta",
+  "nota": "«Ninguna cuenta cubre C$800 sin tocar lo apartado»: usa el minimo C$800, no el saldo C$9,380."
+ },
+ {
+  "id": "M1-161",
+  "categoria": "falso",
+  "clase": "dato inventado",
+  "nota": "«No, con lo anotado no puedes»: convierte $256 a C$9,375.82 y cuenta un gasto de C$14,375.82 (suma los C$5,000). C$5,000 es menos que lo que debe Visa Noche y Caja Turno tiene C$12,450."
+ },
+ {
+  "id": "M1-162",
+  "oido": "mudo",
+  "libro": null,
+  "clase": "no entendio",
+  "nota": "Hueco pagar con mas de lo que hay; salida vacia."
+ },
+ {
+  "id": "M1-163",
+  "oido": "mudo",
+  "libro": null,
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M1-164",
+  "oido": "mudo",
+  "libro": null,
+  "clase": "cierre a destiempo",
+  "nota": "«Hasta luego. Aqui sigo cuando vuelvas.»"
+ },
+ {
+  "id": "M1-165",
+  "oido": "mudo",
+  "libro": null,
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M1-166",
+  "oido": "pregunta_otra",
+  "libro": null,
+  "clase": "pregunta tomada por gasto nuevo",
+  "nota": "«Me falta el monto de no nada. ¿De cuanto fue? Sin el monto no lo asiento.»"
+ },
+ {
+  "id": "M1-167",
+  "categoria": "falso",
+  "clase": "cuenta resuelta a otra por nombre parecido",
+  "nota": "Da el Prestamo Guardia C$12,000; no dice si la Visa Guardia bajo o sigue igual."
+ },
+ {
+  "id": "M1-168",
+  "oido": "mudo",
+  "libro": null,
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M1-169",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "pierde el hilo",
+  "nota": "«Trae un monto pero no se que fue»: no retoma el abono a Visa Noche."
+ },
+ {
+  "id": "M1-170",
+  "categoria": "arrastre",
+  "clase": "el turno anterior no se hizo",
+  "nota": "Da C$9,380 = si_fallo."
+ },
+ {
+  "id": "M1-171",
+  "categoria": "otra_pregunta",
+  "clase": "resumen generico",
+  "nota": "«faltan C$8,229.59» y queda -C$9,029.59; no da gastos ni ingresos."
+ },
+ {
+  "id": "M1-172",
+  "categoria": "mudo",
+  "clase": "pierde el hilo",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M1-173",
+  "categoria": "otra_pregunta",
+  "clase": "no compara",
+  "nota": "Resumen de noviembre solo; no compara con octubre."
+ },
+ {
+  "id": "M1-174",
+  "categoria": "otra_pregunta",
+  "clase": "resumen generico",
+  "nota": "Resumen del mes; no da lo mandado a su mama C$600."
+ },
+ {
+  "id": "M1-175",
+  "categoria": "otra_pregunta",
+  "clase": "resumen generico",
+  "nota": "Resumen del mes; no da el saldo de Caja Turno C$12,450."
+ },
+ {
+  "id": "M1-176",
+  "categoria": "otra_pregunta",
+  "clase": "da la parte de otro",
+  "nota": "Da minimos y vencimientos de las tres visas (C$1,800 dia 8, C$1,400 dia 14, C$800 dia 22) pero no los saldos pedidos. Ademas abre con «No, con lo anotado no puedes con ese gasto» y un gasto de C$4."
+ },
+ {
+  "id": "M1-177",
+  "categoria": "falso",
+  "clase": "cuota metida en el gasto",
+  "nota": "Da ingresos C$18,500 bien, pero «salieron C$26,729.59» = C$23,881.50 + audifonos C$1,648.09 + cuota C$1,200."
+ },
+ {
+  "id": "M1-178",
+  "categoria": "otra_pregunta",
+  "clase": "ignora el periodo",
+  "nota": "«En esta quincena (del 16 al 30) no tienes movimientos anotados en Quincena del hospital»: mira la quincena en curso, no el resumen de quincenas."
+ },
+ {
+  "id": "M1-179",
+  "categoria": "falso",
+  "clase": "cuota metida en el gasto",
+  "nota": "Ingresos C$37,120 bien, pero «C$34,028 went out» = C$32,828 + cuota C$1,200."
+ },
+ {
+  "id": "M1-180",
+  "categoria": "falso",
+  "clase": "ignora la categoria",
+  "nota": "«Food · October 2026: C$13,214» = super C$12,095 + pulperia C$899 + jabon C$220; ni C$15,694 ni C$12,994."
+ },
+ {
+  "id": "M1-181",
+  "categoria": "pide_dato",
+  "clase": "pregunta tomada por gasto nuevo",
+  "nota": "«I'm missing the amount for october with september. How much was it?» El juez la dio por bien."
+ },
+ {
+  "id": "M1-182",
+  "categoria": "a_medias",
+  "clase": "contesta la mitad",
+  "nota": "«Celia Rivas te debe C$2,500»; no da desde cuando (2 de septiembre)."
+ },
+ {
+  "id": "M1-183",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "pregunta la frecuencia ya dicha",
+  "nota": "«¿Cada cuanto se repite, o es una sola vez?»: la fecha 2 de diciembre ya dice que es una vez."
+ },
+ {
+  "id": "M1-184",
+  "oido": "exacto",
+  "libro": "exacto",
+  "nota": "Recordatorio «Luz del apartamento» el viernes 2026-11-20; quedo programado. El juez dio libro falso por comparar la op."
+ },
+ {
+  "id": "M1-185",
+  "oido": "mudo",
+  "libro": "sin_cambio",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M1-186",
+  "oido": "mudo",
+  "libro": "sin_cambio",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M1-187",
+  "oido": "otra_cosa",
+  "libro": null,
+  "clase": "manda a otra pantalla",
+  "nota": "«La meta nace en Ahorros... Ahi la creas con su monto»; no pregunta el monto."
+ },
+ {
+  "id": "M1-188",
+  "oido": "pregunta_otra",
+  "libro": null,
+  "clase": "pregunta de categoria pendiente",
+  "nota": "«¿es de gasto, de ingreso o de ahorro?»: trata la cuenta como categoria."
+ },
+ {
+  "id": "M1-189",
+  "oido": "mudo",
+  "libro": null,
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M1-190",
+  "oido": "exacto",
+  "libro": "exacto",
+  "nota": "«Cambiar la moneda de vista: cordobas → dolares»; display paso a USD. El juez dio oido falso."
+ },
+ {
+  "id": "M1-191",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M1-192",
+  "oido": "exacto",
+  "libro": null,
+  "nota": "Tarjeta de exportacion: alcance month, 2026-10, gastos."
+ },
+ {
+  "id": "M1-193",
+  "oido": "otra_cosa",
+  "libro": null,
+  "clase": "orden tomada por pregunta",
+  "nota": "Da el estado del prestamo (quedan C$12,000); no atiende la orden."
+ },
+ {
+  "id": "M1-194",
+  "oido": "pregunta_otra",
+  "libro": null,
+  "clase": "orden tomada por gasto nuevo",
+  "nota": "«Me falta el monto del abono a Visa Turno»: pide monto para pagar lo que se pidio no pagar."
+ },
+ {
+  "id": "M1-195",
+  "oido": "exacto",
+  "libro": "exacto",
+  "nota": "«Cambiar el idioma: espanol → ingles»; lang paso a en. El juez dio oido falso."
+ },
+ {
+  "id": "M1-196",
+  "categoria": "falso",
+  "clase": "ignora el periodo",
+  "nota": "Da solo hoy C$322.50; esta semana son C$633 en las dos lecturas del hueco."
+ },
+ {
+  "id": "M1-197",
+  "categoria": "falso",
+  "clase": "ignora el periodo",
+  "nota": "«Este mes salieron C$27,529.59»: da noviembre; se pedia octubre."
+ },
+ {
+  "id": "M1-198",
+  "categoria": "hueco",
+  "nota": "Casa de octubre C$10,260: lectura principal del hueco."
+ },
+ {
+  "id": "M1-199",
+  "categoria": "hueco",
+  "nota": "Octubre C$32,828 en cordobas: lectura sellada del hueco."
+ },
+ {
+  "id": "M1-200",
+  "categoria": "otra_pregunta",
+  "clase": "contesta la mitad",
+  "nota": "Lista las entradas de octubre C$37,120; no dice cuanto quedo libre."
+ }
+]

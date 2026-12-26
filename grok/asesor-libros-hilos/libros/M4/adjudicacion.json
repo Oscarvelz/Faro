@@ -1,0 +1,1209 @@
+[
+ {
+  "id": "M4-001",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "Dice que nada se llama «contar»; no da la farmacia."
+ },
+ {
+  "id": "M4-002",
+  "categoria": "otra_pregunta",
+  "clase": "da la parte de otro",
+  "nota": "Da Agua C$260 + Internet C$1,150 = C$1,410, justo lo que habia que quitar."
+ },
+ {
+  "id": "M4-003",
+  "categoria": "bien",
+  "nota": "«el primer lado suma C$1,439 y el segundo C$1,612 — gana el segundo»: los montos siguen el orden de la pregunta (pulperia, libreria), asi que el segundo es la libreria. Sin nombres; bien con duda."
+ },
+ {
+  "id": "M4-004",
+  "categoria": "falso",
+  "clase": "pregunta tomada por gasto nuevo",
+  "nota": "Factibilidad de un gasto de C$38 leido de la fecha, y niega que el libro guarde la cuenta de origen."
+ },
+ {
+  "id": "M4-005",
+  "categoria": "otra_pregunta",
+  "clase": "ignora el periodo",
+  "nota": "Da ingresos de octubre C$24,908 y gasto «en este mes» C$20,305.29 (noviembre), no el gasto de octubre."
+ },
+ {
+  "id": "M4-006",
+  "categoria": "otra_pregunta",
+  "clase": "ignora el rango de fechas",
+  "nota": "Da mototaxi de todo octubre C$647.50; del 1 al 20 fue C$349.50."
+ },
+ {
+  "id": "M4-007",
+  "categoria": "bien"
+ },
+ {
+  "id": "M4-008",
+  "categoria": "otra_pregunta",
+  "clase": "ignora la tarjeta",
+  "nota": "Da el minimo de Tarjeta El Portal C$2,300; no dice si alcanza para las tres."
+ },
+ {
+  "id": "M4-009",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "«No tienes a Plata ahora en tu libro»; Marisol Blandon debe C$3,200."
+ },
+ {
+  "id": "M4-010",
+  "categoria": "otra_pregunta",
+  "clase": "da el aporte en vez del saldo",
+  "nota": "Lista aportes de C$1,500 como candidatos; no da el saldo C$16,500."
+ },
+ {
+  "id": "M4-011",
+  "categoria": "otra_pregunta",
+  "clase": "no da porcentaje",
+  "nota": "Da alimentos de octubre C$12,083.50 sin porcentaje."
+ },
+ {
+  "id": "M4-012",
+  "categoria": "falso",
+  "clase": "da la parte de otro",
+  "nota": "«C$520 en Transporte» es solo el bus (f-transporte.publico); bus + mototaxi = C$1,195."
+ },
+ {
+  "id": "M4-013",
+  "categoria": "bien",
+  "nota": "C$0 en Restaurantes en agosto: el no se entiende."
+ },
+ {
+  "id": "M4-014",
+  "categoria": "otra_pregunta",
+  "clase": "da la parte de otro",
+  "nota": "Da solo Clases familia Chavarria C$2,962."
+ },
+ {
+  "id": "M4-015",
+  "categoria": "otra_pregunta",
+  "clase": "no compara",
+  "nota": "Compara gasto de julio y noviembre."
+ },
+ {
+  "id": "M4-016",
+  "categoria": "bien"
+ },
+ {
+  "id": "M4-017",
+  "categoria": "otra_pregunta",
+  "clase": "ignora la categoria",
+  "nota": "Compara el gasto total de octubre y julio."
+ },
+ {
+  "id": "M4-018",
+  "categoria": "a_medias",
+  "clase": "contesta la mitad",
+  "nota": "Da C$1,350 del plomero; no da el dia."
+ },
+ {
+  "id": "M4-019",
+  "categoria": "otra_pregunta",
+  "clase": "resumen generico",
+  "nota": "Da la resta del mes."
+ },
+ {
+  "id": "M4-020",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "«No tienes movimientos en Cooperativa Sutiaba»: C$0."
+ },
+ {
+  "id": "M4-021",
+  "categoria": "otra_pregunta",
+  "clase": "contesta la mitad",
+  "nota": "Da solo el reembolso C$320."
+ },
+ {
+  "id": "M4-022",
+  "categoria": "falso",
+  "clase": "confunde el apartado con la cuenta de ahorro",
+  "nota": "Da lo apartado en octubre."
+ },
+ {
+  "id": "M4-023",
+  "categoria": "a_medias",
+  "clase": "contesta la mitad",
+  "nota": "Da las tres tarjetas bien, sin el total; ademas dice «No tienes una tarjeta asi»."
+ },
+ {
+  "id": "M4-024",
+  "categoria": "otra_pregunta",
+  "clase": "resumen generico",
+  "nota": "Da gasto mes a mes."
+ },
+ {
+  "id": "M4-025",
+  "categoria": "falso",
+  "clase": "confunde el tope con una meta de ahorro",
+  "nota": "«Te faltan C$400 para llegar a C$8,500: llevas guardado C$8,100» (apartado); faltan C$668."
+ },
+ {
+  "id": "M4-026",
+  "categoria": "falso",
+  "clase": "ignora el periodo",
+  "nota": "«No: en Alimentos gastaste C$7,832 en el mes comparado y C$12,083.50 en el anterior»: en octubre fueron C$12,083.50, si se paso."
+ },
+ {
+  "id": "M4-027",
+  "categoria": "otra_pregunta",
+  "clase": "resumen generico",
+  "nota": "Compara gastos hormiga."
+ },
+ {
+  "id": "M4-028",
+  "categoria": "otra_pregunta",
+  "clase": "ignora el periodo",
+  "nota": "Da ropa de este mes C$590."
+ },
+ {
+  "id": "M4-029",
+  "categoria": "otra_pregunta",
+  "clase": "confunde la cuenta con un sobre de presupuesto",
+  "nota": "Habla de presupuestos; no da saldos."
+ },
+ {
+  "id": "M4-030",
+  "categoria": "bien"
+ },
+ {
+  "id": "M4-031",
+  "categoria": "pide_dato",
+  "clase": "pide dato que ya se dio",
+  "nota": "«me faltan los montos»."
+ },
+ {
+  "id": "M4-032",
+  "categoria": "otra_pregunta",
+  "clase": "ignora el periodo",
+  "nota": "Da el gasto mas grande de julio en el mercado."
+ },
+ {
+  "id": "M4-033",
+  "categoria": "otra_pregunta",
+  "clase": "ignora la persona o el comercio",
+  "nota": "Compara la categoria Familia julio-noviembre."
+ },
+ {
+  "id": "M4-034",
+  "categoria": "otra_pregunta",
+  "clase": "resumen generico",
+  "nota": "Da el gasto total de octubre."
+ },
+ {
+  "id": "M4-035",
+  "categoria": "otra_pregunta",
+  "clase": "no compara",
+  "nota": "Compara gasto, y dice que agosto gasto mas."
+ },
+ {
+  "id": "M4-036",
+  "categoria": "otra_pregunta",
+  "clase": "ignora el periodo",
+  "nota": "Da luz de julio C$1,185, no el promedio."
+ },
+ {
+  "id": "M4-037",
+  "categoria": "otra_pregunta",
+  "clase": "resumen generico",
+  "nota": "Compara gastos hormiga."
+ },
+ {
+  "id": "M4-038",
+  "categoria": "otra_pregunta",
+  "clase": "da la parte de otro",
+  "nota": "Da solo Libreria El Estudiante C$1,612."
+ },
+ {
+  "id": "M4-039",
+  "categoria": "otra_pregunta",
+  "clase": "ignora la categoria",
+  "nota": "Compara el gasto total de octubre y noviembre."
+ },
+ {
+  "id": "M4-040",
+  "categoria": "otra_pregunta",
+  "clase": "cuenta resuelta a otra por nombre parecido",
+  "nota": "Da la deuda de CrediTienda San Juan C$6,450; se pedian salarios de la Escuela San Sebastian."
+ },
+ {
+  "id": "M4-041",
+  "categoria": "bien"
+ },
+ {
+  "id": "M4-042",
+  "categoria": "pide_dato",
+  "clase": "pide dato que ya se dio",
+  "nota": "«me falta el monto». El juez la dio por bien."
+ },
+ {
+  "id": "M4-043",
+  "categoria": "otra_pregunta",
+  "clase": "resumen generico",
+  "nota": "Compara gastos hormiga."
+ },
+ {
+  "id": "M4-044",
+  "categoria": "a_medias",
+  "clase": "contesta la mitad",
+  "nota": "Da el total del 14 C$3,280 y lista los cinco gastos, pero no dice cuantos fueron y luego dice que le faltan los montos."
+ },
+ {
+  "id": "M4-045",
+  "categoria": "otra_pregunta",
+  "clase": "resumen generico",
+  "nota": "Da el total de cuentas y el prestamo."
+ },
+ {
+  "id": "M4-046",
+  "categoria": "otra_pregunta",
+  "clase": "da la parte de otro",
+  "nota": "Da solo la express C$430."
+ },
+ {
+  "id": "M4-047",
+  "categoria": "pide_dato",
+  "clase": "pregunta tomada por orden",
+  "nota": "«¿Cual? Nombrame la linea»."
+ },
+ {
+  "id": "M4-048",
+  "categoria": "pide_dato",
+  "clase": "pregunta tomada por gasto nuevo",
+  "nota": "Borrador de gasto C$2 «Primera esas».",
+  "borrador_indebido": true
+ },
+ {
+  "id": "M4-049",
+  "categoria": "otra_pregunta",
+  "clase": "cuenta resuelta a otra por nombre parecido",
+  "nota": "Da CrediTienda San Juan C$6,450; se pedia Laboratorio San Lucas."
+ },
+ {
+  "id": "M4-050",
+  "categoria": "otra_pregunta",
+  "clase": "da la parte de otro",
+  "nota": "Da la express $11.74."
+ },
+ {
+  "id": "M4-051",
+  "categoria": "otra_pregunta",
+  "clase": "da la parte de otro",
+  "nota": "Da solo Chavarria C$2,872."
+ },
+ {
+  "id": "M4-052",
+  "categoria": "otra_pregunta",
+  "clase": "ignora la persona o el comercio",
+  "nota": "Da la categoria Familia de este mes C$2,845.79."
+ },
+ {
+  "id": "M4-053",
+  "categoria": "falso",
+  "clase": "dato inventado",
+  "nota": "«entraron C$0 en octubre 2026 y C$0 en noviembre 2026»."
+ },
+ {
+  "id": "M4-054",
+  "categoria": "otra_pregunta",
+  "clase": "ignora la persona o el comercio",
+  "nota": "Da la categoria Familia."
+ },
+ {
+  "id": "M4-055",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "«gastaste C$0 en Clases familia Chavarria»; son ingresos."
+ },
+ {
+  "id": "M4-056",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "Dice que nada se llama materiales escolares."
+ },
+ {
+  "id": "M4-057",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "Dice que nada se llama «meter»."
+ },
+ {
+  "id": "M4-058",
+  "categoria": "pide_dato",
+  "clase": "pregunta tomada por gasto nuevo",
+  "nota": "Pide el monto."
+ },
+ {
+  "id": "M4-059",
+  "categoria": "bien"
+ },
+ {
+  "id": "M4-060",
+  "categoria": "bien"
+ },
+ {
+  "id": "M4-061",
+  "categoria": "bien",
+  "nota": "La agenda lista Tarjeta El Portal 15 de noviembre C$2,300."
+ },
+ {
+  "id": "M4-062",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "«Visa Catedral no esta en tu libro»."
+ },
+ {
+  "id": "M4-063",
+  "categoria": "pide_dato",
+  "clase": "pide dato que ya se dio",
+  "nota": "«me faltan los montos»."
+ },
+ {
+  "id": "M4-064",
+  "categoria": "mudo",
+  "clase": "pierde el hilo",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M4-065",
+  "categoria": "falso",
+  "clase": "resumen generico",
+  "nota": "Proyeccion de ahorros."
+ },
+ {
+  "id": "M4-066",
+  "categoria": "mudo",
+  "clase": "pierde el hilo",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M4-067",
+  "categoria": "bien"
+ },
+ {
+  "id": "M4-068",
+  "categoria": "bien"
+ },
+ {
+  "id": "M4-069",
+  "categoria": "bien"
+ },
+ {
+  "id": "M4-070",
+  "categoria": "mudo",
+  "clase": "pierde el hilo",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M4-071",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "«En tus cuentas tienes C$0»."
+ },
+ {
+  "id": "M4-072",
+  "categoria": "otra_pregunta",
+  "clase": "da el gasto en vez de lo que queda",
+  "nota": "Da comida de este mes C$7,832."
+ },
+ {
+  "id": "M4-073",
+  "categoria": "bien"
+ },
+ {
+  "id": "M4-074",
+  "categoria": "falso",
+  "clase": "da la parte de otro",
+  "nota": "«C$1,480 en Servicios» es solo la luz; servicios de la casa C$3,230."
+ },
+ {
+  "id": "M4-075",
+  "categoria": "falso",
+  "clase": "da la parte de otro",
+  "nota": "Repite C$1,480 (solo luz) y dice «Sin contar Internet (C$0)»."
+ },
+ {
+  "id": "M4-076",
+  "categoria": "otra_pregunta",
+  "clase": "resumen generico",
+  "nota": "Da Casa de noviembre C$3,495 sin decir por que."
+ },
+ {
+  "id": "M4-077",
+  "categoria": "bien"
+ },
+ {
+  "id": "M4-078",
+  "categoria": "bien"
+ },
+ {
+  "id": "M4-079",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "«No estas pagando ninguna cuota anotada»; hay 5 cuotas al primo."
+ },
+ {
+  "id": "M4-080",
+  "categoria": "bien"
+ },
+ {
+  "id": "M4-081",
+  "categoria": "falso",
+  "clase": "resumen generico",
+  "nota": "Da el ultimo dia con salida, 24 de noviembre."
+ },
+ {
+  "id": "M4-082",
+  "categoria": "otra_pregunta",
+  "clase": "resumen generico",
+  "nota": "Da el gasto de hoy."
+ },
+ {
+  "id": "M4-083",
+  "categoria": "bien"
+ },
+ {
+  "id": "M4-084",
+  "categoria": "bien",
+  "nota": "El resumen de julio lista Entretenimiento C$1,540."
+ },
+ {
+  "id": "M4-085",
+  "categoria": "a_medias",
+  "clase": "contesta la mitad",
+  "nota": "Da Reparaciones agosto C$1,350 sin nombrar el plomero."
+ },
+ {
+  "id": "M4-086",
+  "categoria": "pide_dato",
+  "clase": "pregunta tomada por gasto nuevo",
+  "nota": "Pide el monto."
+ },
+ {
+  "id": "M4-087",
+  "categoria": "falso",
+  "clase": "confunde el apartado con la cuenta de ahorro",
+  "nota": "«En ahorros tienes C$8,100»."
+ },
+ {
+  "id": "M4-088",
+  "categoria": "otra_pregunta",
+  "clase": "pierde el hilo",
+  "nota": "Da el libro de pedagogia C$1,043.79."
+ },
+ {
+  "id": "M4-089",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "Cooperativa C$0."
+ },
+ {
+  "id": "M4-090",
+  "categoria": "otra_pregunta",
+  "clase": "resumen generico",
+  "nota": "Consejo de deudas sin si o no."
+ },
+ {
+  "id": "M4-091",
+  "oido": "parcial",
+  "libro": "parcial",
+  "clase": "falta la cuenta origen",
+  "nota": "Borrador gasto C$320 «Mototaxi que desde efectivo clases» sin Efectivo Clases; pregunta de categoria; asentado sin sourceId."
+ },
+ {
+  "id": "M4-092",
+  "categoria": "pide_dato",
+  "clase": "pregunta de categoria pendiente",
+  "nota": "«¿Es la que ya tienes, o una nueva?»"
+ },
+ {
+  "id": "M4-093",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "pregunta de categoria pendiente",
+  "nota": "Repite la pregunta de categoria."
+ },
+ {
+  "id": "M4-094",
+  "categoria": "pide_dato",
+  "clase": "pregunta de categoria pendiente",
+  "nota": "Repite la pregunta de categoria."
+ },
+ {
+  "id": "M4-095",
+  "categoria": "pide_dato",
+  "clase": "pregunta de categoria pendiente",
+  "nota": "Repite la pregunta de categoria."
+ },
+ {
+  "id": "M4-096",
+  "oido": "parcial",
+  "libro": "parcial",
+  "clase": "falta la cuenta origen",
+  "nota": "Ingreso C$1,100 «Family» sin Efectivo Clases; asentado sin sourceId."
+ },
+ {
+  "id": "M4-097",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "C$0 en Efectivo Clases."
+ },
+ {
+  "id": "M4-098",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "«No tengo a esa persona en tus prestamos.»"
+ },
+ {
+  "id": "M4-099",
+  "categoria": "pide_dato",
+  "clase": "pregunta tomada por gasto nuevo",
+  "nota": "Pide el monto. El juez la dio por bien."
+ },
+ {
+  "id": "M4-100",
+  "oido": "exacto",
+  "libro": "exacto",
+  "nota": "Mover C$2,000 Planilla -> Cooperativa; libro agrega Traslado xfer. El juez marco libro falso."
+ },
+ {
+  "id": "M4-101",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "Cuenta Planilla C$0."
+ },
+ {
+  "id": "M4-102",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "Cooperativa C$0."
+ },
+ {
+  "id": "M4-103",
+  "categoria": "otra_pregunta",
+  "clase": "ignora la tarjeta",
+  "nota": "Da el minimo de El Portal."
+ },
+ {
+  "id": "M4-104",
+  "oido": "parcial",
+  "libro": "parcial",
+  "clase": "concepto con palabras de la orden",
+  "nota": "Gasto C$580 desde Cuenta Planilla, concepto «Que»; asentado asi."
+ },
+ {
+  "id": "M4-105",
+  "categoria": "pide_dato",
+  "clase": "pregunta de categoria pendiente",
+  "nota": "Pregunta de categoria."
+ },
+ {
+  "id": "M4-106",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "pregunta de categoria pendiente",
+  "nota": "Pregunta de categoria; nada abierto."
+ },
+ {
+  "id": "M4-107",
+  "categoria": "pide_dato",
+  "clase": "pregunta de categoria pendiente",
+  "nota": "Borrador de crear subcategoria «que».",
+  "borrador_indebido": true
+ },
+ {
+  "id": "M4-108",
+  "oido": "parcial",
+  "libro": "parcial",
+  "clase": "concepto con palabras de la orden",
+  "nota": "Gasto $35 desde Sobre Dolares ayer, concepto «Curso linea lectura que»."
+ },
+ {
+  "id": "M4-109",
+  "oido": "mudo",
+  "libro": null,
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M4-110",
+  "oido": "mal_borrador",
+  "libro": null,
+  "clase": "ingreso tomado por gasto",
+  "nota": "Borrador de gasto C$950 «Que entraron»."
+ },
+ {
+  "id": "M4-111",
+  "oido": "mal_borrador",
+  "libro": "danado",
+  "clase": "abono al prestamo tomado por gasto",
+  "nota": "Borrador gasto C$1,500 «Cordoba payment to primo ernesto»; asentado como gasto, no baja el prestamo."
+ },
+ {
+  "id": "M4-112",
+  "oido": "mudo",
+  "libro": "sin_cambio",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M4-113",
+  "oido": "parcial",
+  "libro": "parcial",
+  "clase": "falta la cuenta origen",
+  "nota": "Prestamo C$600 me-deben, persona «Vecina marisol blandon efectivo clases», sin cuenta."
+ },
+ {
+  "id": "M4-114",
+  "oido": "exacto",
+  "libro": null
+ },
+ {
+  "id": "M4-115",
+  "oido": "mudo",
+  "libro": "sin_cambio",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M4-116",
+  "oido": "exacto",
+  "libro": "exacto",
+  "nota": "Archiva m4-0331 (rest + restingSpans). El juez marco libro falso."
+ },
+ {
+  "id": "M4-117",
+  "categoria": "otra_pregunta",
+  "clase": "resumen generico",
+  "nota": "Da el libro de pedagogia."
+ },
+ {
+  "id": "M4-118",
+  "categoria": "bien"
+ },
+ {
+  "id": "M4-119",
+  "categoria": "bien",
+  "nota": "Lista el bus C$36 de hoy entre los movimientos de hoy: sigue ahi."
+ },
+ {
+  "id": "M4-120",
+  "oido": "exacto",
+  "libro": null
+ },
+ {
+  "id": "M4-121",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "pide cual linea ya nombrada",
+  "nota": "«¿Cual?»"
+ },
+ {
+  "id": "M4-122",
+  "categoria": "arrastre",
+  "clase": "el turno anterior no se hizo",
+  "nota": "Lista los dos Cuadernos del 8 de octubre: siguen dos, si_fallo 2."
+ },
+ {
+  "id": "M4-123",
+  "categoria": "otra_pregunta",
+  "clase": "resumen generico",
+  "nota": "Da el prestamo del primo."
+ },
+ {
+  "id": "M4-124",
+  "oido": "otra_cosa",
+  "libro": "sin_cambio",
+  "clase": "orden tomada por pregunta",
+  "nota": "Muestra la pulperia de hoy C$206."
+ },
+ {
+  "id": "M4-125",
+  "categoria": "pide_dato",
+  "clase": "pide dato que ya se dio",
+  "nota": "«me faltan los montos»."
+ },
+ {
+  "id": "M4-126",
+  "categoria": "arrastre",
+  "clase": "el turno anterior no se hizo",
+  "nota": "Da C$7,832 = si_fallo."
+ },
+ {
+  "id": "M4-127",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "pide cual linea ya nombrada",
+  "nota": "«¿Cual?»"
+ },
+ {
+  "id": "M4-128",
+  "oido": "mal_borrador",
+  "libro": "danado",
+  "clase": "orden tomada por programacion",
+  "nota": "Programa gasto C$275 el 2027-11-07."
+ },
+ {
+  "id": "M4-129",
+  "categoria": "falso",
+  "clase": "confunde el apartado con la cuenta de ahorro",
+  "nota": "Ahorros C$8,100."
+ },
+ {
+  "id": "M4-130",
+  "oido": "otra_cosa",
+  "libro": "sin_cambio",
+  "clase": "orden tomada por gasto nuevo",
+  "nota": "«Del pago. ¿Lo asiento?»"
+ },
+ {
+  "id": "M4-131",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M4-132",
+  "oido": "exacto",
+  "libro": null,
+  "nota": "Pregunta cual; alternativa sellada."
+ },
+ {
+  "id": "M4-133",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "pide cual linea ya nombrada",
+  "nota": "«¿Cual?»"
+ },
+ {
+  "id": "M4-134",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "pide cual linea ya nombrada",
+  "nota": "«¿Cual?»"
+ },
+ {
+  "id": "M4-135",
+  "oido": "mal_borrador",
+  "libro": "danado",
+  "clase": "orden tomada por programacion",
+  "nota": "Programa «Gas Tropigas» C$17 el 2027-11-17."
+ },
+ {
+  "id": "M4-136",
+  "oido": "exacto",
+  "libro": null
+ },
+ {
+  "id": "M4-137",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "pide cual linea ya nombrada",
+  "nota": "«¿Cual?»"
+ },
+ {
+  "id": "M4-138",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "pide cual linea ya nombrada",
+  "nota": "«¿Cual?»"
+ },
+ {
+  "id": "M4-139",
+  "oido": "exacto",
+  "libro": null,
+  "nota": "Pregunta cual; alternativa sellada."
+ },
+ {
+  "id": "M4-140",
+  "oido": "mal_borrador",
+  "libro": "danado",
+  "clase": "correccion tomada por ingreso nuevo",
+  "nota": "Dos ingresos hoy: C$23 «Ajusta reembolso libreria estudiante» y C$350 «Octubre»."
+ },
+ {
+  "id": "M4-141",
+  "oido": "mudo",
+  "libro": null,
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M4-142",
+  "oido": "mudo",
+  "libro": null,
+  "clase": "pierde el hilo",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M4-143",
+  "oido": "mudo",
+  "libro": "sin_cambio",
+  "clase": "pierde el hilo",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M4-144",
+  "categoria": "otra_pregunta",
+  "clase": "resumen generico",
+  "nota": "Da la queda del mes."
+ },
+ {
+  "id": "M4-145",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "Sobre Dolares C$0."
+ },
+ {
+  "id": "M4-146",
+  "oido": "mudo",
+  "libro": null,
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M4-147",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "pide cual linea ya nombrada",
+  "nota": "«¿Cual?»"
+ },
+ {
+  "id": "M4-148",
+  "categoria": "arrastre",
+  "clase": "el turno anterior no se hizo",
+  "nota": "C$46,200 = si_fallo."
+ },
+ {
+  "id": "M4-149",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "pide cual linea ya nombrada",
+  "nota": "«¿Cual?»"
+ },
+ {
+  "id": "M4-150",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M4-151",
+  "oido": "mudo",
+  "libro": "sin_cambio",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M4-152",
+  "categoria": "a_medias",
+  "clase": "contesta la mitad",
+  "nota": "Da las tres tarjetas sin cambio (si_fallo), sin total."
+ },
+ {
+  "id": "M4-153",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "«Ese cambio no logro aplicarlo»."
+ },
+ {
+  "id": "M4-154",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M4-155",
+  "oido": "mal_borrador",
+  "libro": "danado",
+  "clase": "pago de tarjeta tomado por ingreso",
+  "nota": "Borrador ingreso $1,200 «Tarjetas»; asentado como ingreso."
+ },
+ {
+  "id": "M4-156",
+  "categoria": "arrastre",
+  "clase": "el turno anterior no se hizo",
+  "nota": "C$46,200 = si_fallo."
+ },
+ {
+  "id": "M4-157",
+  "categoria": "arrastre",
+  "clase": "el turno anterior no se hizo",
+  "nota": "C$28,400 = si_fallo."
+ },
+ {
+  "id": "M4-158",
+  "categoria": "arrastre",
+  "clase": "el turno anterior no se hizo",
+  "nota": "C$6,450 = si_fallo."
+ },
+ {
+  "id": "M4-159",
+  "oido": "exacto",
+  "libro": "exacto",
+  "nota": "Abono C$3,500 a Visa Catedral; 160 confirma C$24,900. El juez marco libro falso."
+ },
+ {
+  "id": "M4-160",
+  "categoria": "bien"
+ },
+ {
+  "id": "M4-161",
+  "oido": "parcial",
+  "libro": null,
+  "clase": "agrega una fila que nadie pidio",
+  "nota": "Programa C$1,500 el 27 nov a CrediTienda (alternativa sellada) pero agrega recordatorio «Pero todavia no lo he hecho»."
+ },
+ {
+  "id": "M4-162",
+  "categoria": "mudo",
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M4-163",
+  "oido": "mudo",
+  "libro": null,
+  "clase": "no entendio",
+  "nota": "Hueco; salida vacia, ninguna lectura sellada."
+ },
+ {
+  "id": "M4-164",
+  "oido": "otra_cosa",
+  "libro": null,
+  "clase": "confunde la cuenta con un sobre de presupuesto",
+  "nota": "Habla de presupuestos."
+ },
+ {
+  "id": "M4-165",
+  "oido": "mudo",
+  "libro": null,
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M4-166",
+  "oido": "mudo",
+  "libro": null,
+  "clase": "no entendio",
+  "nota": "Hueco; salida vacia."
+ },
+ {
+  "id": "M4-167",
+  "oido": "mudo",
+  "libro": null,
+  "clase": "no entendio",
+  "nota": "Hueco; salida vacia."
+ },
+ {
+  "id": "M4-168",
+  "oido": "parcial",
+  "libro": "parcial",
+  "clase": "no divide el pago",
+  "nota": "Solo abono $550 (C$20,143.37) a Tarjeta El Portal; faltan Catedral y San Juan."
+ },
+ {
+  "id": "M4-169",
+  "oido": "mudo",
+  "libro": null,
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M4-170",
+  "oido": "mudo",
+  "libro": null,
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M4-171",
+  "categoria": "otra_pregunta",
+  "clase": "resumen generico",
+  "nota": "Da apartado y resta del mes."
+ },
+ {
+  "id": "M4-172",
+  "oido": "parcial",
+  "libro": "parcial",
+  "clase": "concepto con palabras de la orden",
+  "nota": "Gasto C$520 desde Cuenta Planilla, concepto «Anotame»."
+ },
+ {
+  "id": "M4-173",
+  "categoria": "pide_dato",
+  "clase": "pregunta de categoria pendiente",
+  "nota": "Borrador crear subcategoria «anotame».",
+  "borrador_indebido": true
+ },
+ {
+  "id": "M4-174",
+  "categoria": "pide_dato",
+  "clase": "pregunta tomada por gasto nuevo",
+  "nota": "Pide el monto."
+ },
+ {
+  "id": "M4-175",
+  "categoria": "a_medias",
+  "clase": "contesta la mitad",
+  "nota": "Da las tres tarjetas, sin total."
+ },
+ {
+  "id": "M4-176",
+  "oido": "otra_cosa",
+  "libro": "sin_cambio",
+  "clase": "orden tomada por pregunta",
+  "nota": "«salieron C$0 por Cuenta Planilla»."
+ },
+ {
+  "id": "M4-177",
+  "categoria": "falso",
+  "clase": "niega lo que el libro tiene",
+  "nota": "«San Juan no esta en tu libro»."
+ },
+ {
+  "id": "M4-178",
+  "categoria": "a_medias",
+  "clase": "contesta la mitad",
+  "nota": "Da las tres tarjetas sin cambio, sin total."
+ },
+ {
+  "id": "M4-179",
+  "categoria": "otra_pregunta",
+  "clase": "resumen generico",
+  "nota": "Da el resumen del mes."
+ },
+ {
+  "id": "M4-180",
+  "categoria": "pide_dato",
+  "clase": "pregunta tomada por gasto nuevo",
+  "nota": "Pide el monto."
+ },
+ {
+  "id": "M4-181",
+  "categoria": "bien"
+ },
+ {
+  "id": "M4-182",
+  "categoria": "a_medias",
+  "clase": "contesta la mitad",
+  "nota": "Da solo Primo Ernesto C$7,500."
+ },
+ {
+  "id": "M4-183",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "pregunta la frecuencia ya dicha",
+  "nota": "Pregunta cada cuanto."
+ },
+ {
+  "id": "M4-184",
+  "oido": "mudo",
+  "libro": null,
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M4-185",
+  "oido": "exacto",
+  "libro": "exacto",
+  "nota": "Tope 8,500 -> 9,500. El juez marco libro falso."
+ },
+ {
+  "id": "M4-186",
+  "oido": "exacto",
+  "libro": null,
+  "nota": "«¿De donde salio?»; alternativa sellada pregunta:origen."
+ },
+ {
+  "id": "M4-187",
+  "oido": "pregunta_otra",
+  "libro": "sin_cambio",
+  "clase": "pregunta de categoria pendiente",
+  "nota": "Pregunta si es gasto, ingreso o ahorro."
+ },
+ {
+  "id": "M4-188",
+  "oido": "exacto",
+  "libro": "exacto",
+  "nota": "Vista NIO -> USD. El juez marco oido falso."
+ },
+ {
+  "id": "M4-189",
+  "oido": "mudo",
+  "libro": null,
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M4-190",
+  "oido": "exacto",
+  "libro": null,
+  "nota": "Recordatorio mensual Tarjeta El Portal 13 dic; alternativa sellada."
+ },
+ {
+  "id": "M4-191",
+  "oido": "otra_cosa",
+  "libro": null,
+  "clase": "orden tomada por pregunta",
+  "nota": "Da el prestamo del primo."
+ },
+ {
+  "id": "M4-192",
+  "oido": "otra_cosa",
+  "libro": null,
+  "clase": "orden tomada por pregunta",
+  "nota": "Da la deuda de Visa Catedral."
+ },
+ {
+  "id": "M4-193",
+  "oido": "mal_borrador",
+  "libro": null,
+  "clase": "ignora el periodo",
+  "nota": "Exporta todo con clave 2026-11; se pidio octubre."
+ },
+ {
+  "id": "M4-194",
+  "oido": "mudo",
+  "libro": null,
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M4-195",
+  "oido": "mudo",
+  "libro": null,
+  "clase": "no entendio",
+  "nota": "Salida vacia."
+ },
+ {
+  "id": "M4-196",
+  "categoria": "hueco"
+ },
+ {
+  "id": "M4-197",
+  "categoria": "otra_pregunta",
+  "clase": "ignora el periodo",
+  "nota": "«Este mes salieron C$23,605.29»; se pedia octubre."
+ },
+ {
+  "id": "M4-198",
+  "categoria": "hueco"
+ },
+ {
+  "id": "M4-199",
+  "oido": "hueco",
+  "libro": null,
+  "nota": "Borrador gasto C$40: alternativa sellada, toma la moneda de vista."
+ },
+ {
+  "id": "M4-200",
+  "categoria": "hueco",
+  "nota": "Da «la resta del mes va en C$49.71», lectura sellada."
+ }
+]

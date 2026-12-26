@@ -1,0 +1,1960 @@
+{
+  "versionApp": "1.3.1059",
+  "mundo": "M1",
+  "totalTurnos": 200,
+  "resumenCabezasBase": {
+    "oido": {
+      "llamadas": 121,
+      "votos": 120,
+      "abstenciones": 1
+    },
+    "forma": {
+      "llamadas": 23,
+      "votos": 10,
+      "abstenciones": 13
+    },
+    "familia-segunda": {
+      "llamadas": 163,
+      "votos": 163,
+      "abstenciones": 0
+    },
+    "ciudadano": {
+      "llamadas": 2,
+      "votos": 0,
+      "abstenciones": 2
+    }
+  },
+  "ablacion": {
+    "oido": {
+      "resumenBase": {
+        "llamadas": 121,
+        "votos": 120,
+        "abstenciones": 1
+      },
+      "turnosConCambio": 5,
+      "cambios": [
+        {
+          "id": "M1-092",
+          "texto": "quedo anotada esa gasolina de hoy?",
+          "votoBase": {
+            "llamadas": 1,
+            "votos": 1,
+            "abstenciones": 0,
+            "detalle": [
+              "anotar"
+            ]
+          },
+          "conCabeza": {
+            "via": "cascada",
+            "kind": "unknown",
+            "verdict": null,
+            "echo": null,
+            "question": null,
+            "diffLen": 0
+          },
+          "sinCabeza": {
+            "via": "cascada",
+            "kind": "answer",
+            "verdict": "Gasolina de el 18 de noviembre: C$380.",
+            "echo": null,
+            "question": null,
+            "diffLen": 0
+          },
+          "respCon": {
+            "id": "M1-092",
+            "hilo": "C1",
+            "idioma": "es",
+            "texto": "quedo anotada esa gasolina de hoy?",
+            "confirmar": false,
+            "tocaCrear": false,
+            "via": "cascada",
+            "kind": "unknown",
+            "family": null,
+            "verdict": null,
+            "pieces": [],
+            "echo": null,
+            "question": null,
+            "filas": [],
+            "duplicadosBorrador": false,
+            "offer": null,
+            "oidoGrande": true,
+            "confirmado": null,
+            "toast": null,
+            "cabezas": {
+              "oido": {
+                "llamadas": 1,
+                "votos": 1,
+                "abstenciones": 0,
+                "detalle": [
+                  "anotar"
+                ]
+              },
+              "forma": {
+                "llamadas": 1,
+                "votos": 1,
+                "abstenciones": 0,
+                "detalle": [
+                  "ninguna"
+                ]
+              },
+              "familia-segunda": {
+                "llamadas": 1,
+                "votos": 1,
+                "abstenciones": 0,
+                "detalle": [
+                  {
+                    "familia": "ninguna",
+                    "p": 0.5043669408774055
+                  }
+                ]
+              },
+              "ciudadano": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              }
+            },
+            "diffLibro": []
+          },
+          "respSin": {
+            "id": "M1-092",
+            "hilo": "C1",
+            "idioma": "es",
+            "texto": "quedo anotada esa gasolina de hoy?",
+            "confirmar": false,
+            "tocaCrear": false,
+            "via": "cascada",
+            "kind": "answer",
+            "family": "historia",
+            "verdict": "Gasolina de el 18 de noviembre: C$380.",
+            "pieces": [
+              {
+                "label": "Gasolina",
+                "value": ""
+              }
+            ],
+            "echo": null,
+            "question": null,
+            "filas": [],
+            "duplicadosBorrador": false,
+            "offer": null,
+            "oidoGrande": false,
+            "confirmado": null,
+            "toast": null,
+            "cabezas": {
+              "oido": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "forma": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "familia-segunda": {
+                "llamadas": 1,
+                "votos": 1,
+                "abstenciones": 0,
+                "detalle": [
+                  {
+                    "familia": "ninguna",
+                    "p": 0.5043669408774055
+                  }
+                ]
+              },
+              "ciudadano": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              }
+            },
+            "diffLibro": []
+          }
+        },
+        {
+          "id": "M1-111",
+          "texto": "dos gastos de hoy: 40 cordobas de bus y 60 de comida",
+          "votoBase": {
+            "llamadas": 1,
+            "votos": 1,
+            "abstenciones": 0,
+            "detalle": [
+              "anotar"
+            ]
+          },
+          "conCabeza": {
+            "via": "relato-desnudo",
+            "kind": "drafts",
+            "verdict": null,
+            "echo": "Esto es lo que entendí:\n\n¿Lo asiento así?",
+            "question": null,
+            "diffLen": 2
+          },
+          "sinCabeza": {
+            "via": "cascada",
+            "kind": "answer",
+            "verdict": "No, con lo anotado no puedes con ese gasto. Tu queda de hoy es -C$9,029.59; lo programado del mes te deja en -C$13,029.59; con el gasto de una vez (C$100) el mes cierra en -C$13,129.59 (te faltan C$13,129.59). El menú de vueltas — lo mínimo que tendría que cambiar: que entren C$13,129.59 más antes del 22 de noviembre de 2026.",
+            "echo": null,
+            "question": null,
+            "diffLen": 0
+          },
+          "respCon": {
+            "id": "M1-111",
+            "hilo": null,
+            "idioma": "es",
+            "texto": "dos gastos de hoy: 40 cordobas de bus y 60 de comida",
+            "confirmar": true,
+            "tocaCrear": false,
+            "via": "relato-desnudo",
+            "kind": "drafts",
+            "family": null,
+            "verdict": null,
+            "pieces": [],
+            "echo": "Esto es lo que entendí:\n\n¿Lo asiento así?",
+            "question": null,
+            "filas": [
+              {
+                "origen": "relato",
+                "op": "gasto",
+                "monto": 4000,
+                "moneda": "NIO",
+                "concepto": "Bus de la ruta 110",
+                "categoria": "f-transporte",
+                "subcategoria": "f.transporte.publico",
+                "desde": null,
+                "desdeEtiqueta": null,
+                "hacia": null,
+                "haciaEtiqueta": null,
+                "fecha": "2026-11-18",
+                "duplicado": null,
+                "tarjeta": null,
+                "montoOrigen": null,
+                "monedaOrigen": null,
+                "estimado": false,
+                "ladoDeuda": null,
+                "prestamo": null,
+                "meDeben": null,
+                "saldoRestante": null,
+                "monedaDeuda": null
+              },
+              {
+                "origen": "relato",
+                "op": "gasto",
+                "monto": 6000,
+                "moneda": "NIO",
+                "concepto": "Comida fuera Tip Top",
+                "categoria": "v-entretenimiento",
+                "subcategoria": "v.entretenimiento.restaurantes",
+                "desde": null,
+                "desdeEtiqueta": null,
+                "hacia": null,
+                "haciaEtiqueta": null,
+                "fecha": "2026-11-18",
+                "duplicado": null,
+                "tarjeta": null,
+                "montoOrigen": null,
+                "monedaOrigen": null,
+                "estimado": false,
+                "ladoDeuda": null,
+                "prestamo": null,
+                "meDeben": null,
+                "saldoRestante": null,
+                "monedaDeuda": null
+              }
+            ],
+            "duplicadosBorrador": false,
+            "offer": null,
+            "oidoGrande": false,
+            "confirmado": "relato",
+            "toast": "Quedó asentado en tu libro.",
+            "cabezas": {
+              "oido": {
+                "llamadas": 1,
+                "votos": 1,
+                "abstenciones": 0,
+                "detalle": [
+                  "anotar"
+                ]
+              },
+              "forma": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "familia-segunda": {
+                "llamadas": 1,
+                "votos": 1,
+                "abstenciones": 0,
+                "detalle": [
+                  {
+                    "familia": "calculadora",
+                    "p": 0.28168555923405053
+                  }
+                ]
+              },
+              "ciudadano": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              }
+            },
+            "diffLibro": [
+              {
+                "zona": "lines",
+                "tipo": "linea_agregada",
+                "id": "arnes-000001",
+                "antes": null,
+                "despues": {
+                  "monthKey": "2026-11",
+                  "id": "arnes-000001",
+                  "seriesId": "arnes-000002",
+                  "kind": "expense-variable",
+                  "concept": "Bus de la ruta 110",
+                  "amountMinor": 4000,
+                  "currency": "NIO",
+                  "active": true,
+                  "note": "",
+                  "categoryId": "f-transporte",
+                  "subId": "f.transporte.publico",
+                  "recurring": false,
+                  "storeId": "",
+                  "providerId": "",
+                  "productCode": "",
+                  "productUrl": "",
+                  "cadence": "",
+                  "nextDue": "",
+                  "aprBps": 0,
+                  "balanceMinor": null,
+                  "balanceCurrency": "NIO",
+                  "icon": "",
+                  "history": [],
+                  "bookedOn": "2026-11-18",
+                  "startedOn": ""
+                }
+              },
+              {
+                "zona": "lines",
+                "tipo": "linea_agregada",
+                "id": "arnes-000003",
+                "antes": null,
+                "despues": {
+                  "monthKey": "2026-11",
+                  "id": "arnes-000003",
+                  "seriesId": "arnes-000004",
+                  "kind": "expense-variable",
+                  "concept": "Comida fuera Tip Top",
+                  "amountMinor": 6000,
+                  "currency": "NIO",
+                  "active": true,
+                  "note": "",
+                  "categoryId": "v-entretenimiento",
+                  "subId": "v.entretenimiento.restaurantes",
+                  "recurring": false,
+                  "storeId": "",
+                  "providerId": "",
+                  "productCode": "",
+                  "productUrl": "",
+                  "cadence": "",
+                  "nextDue": "",
+                  "aprBps": 0,
+                  "balanceMinor": null,
+                  "balanceCurrency": "NIO",
+                  "icon": "",
+                  "history": [],
+                  "bookedOn": "2026-11-18",
+                  "startedOn": ""
+                }
+              }
+            ]
+          },
+          "respSin": {
+            "id": "M1-111",
+            "hilo": null,
+            "idioma": "es",
+            "texto": "dos gastos de hoy: 40 cordobas de bus y 60 de comida",
+            "confirmar": true,
+            "tocaCrear": false,
+            "via": "cascada",
+            "kind": "answer",
+            "family": "factibilidad",
+            "verdict": "No, con lo anotado no puedes con ese gasto. Tu queda de hoy es -C$9,029.59; lo programado del mes te deja en -C$13,029.59; con el gasto de una vez (C$100) el mes cierra en -C$13,129.59 (te faltan C$13,129.59). El menú de vueltas — lo mínimo que tendría que cambiar: que entren C$13,129.59 más antes del 22 de noviembre de 2026.",
+            "pieces": [
+              {
+                "label": "Queda de hoy",
+                "value": ""
+              },
+              {
+                "label": "Cierre sin el gasto",
+                "value": ""
+              },
+              {
+                "label": "El gasto de una vez",
+                "value": ""
+              },
+              {
+                "label": "Cierre con el gasto",
+                "value": ""
+              }
+            ],
+            "echo": null,
+            "question": null,
+            "filas": [],
+            "duplicadosBorrador": false,
+            "offer": null,
+            "oidoGrande": false,
+            "confirmado": "nada-abierto",
+            "toast": null,
+            "cabezas": {
+              "oido": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "forma": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "familia-segunda": {
+                "llamadas": 1,
+                "votos": 1,
+                "abstenciones": 0,
+                "detalle": [
+                  {
+                    "familia": "calculadora",
+                    "p": 0.28168555923405053
+                  }
+                ]
+              },
+              "ciudadano": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              }
+            },
+            "diffLibro": []
+          }
+        },
+        {
+          "id": "M1-116",
+          "texto": "borra la farmacia del turno de hoy",
+          "votoBase": {
+            "llamadas": 0,
+            "votos": 0,
+            "abstenciones": 0,
+            "detalle": []
+          },
+          "conCabeza": {
+            "via": "orden",
+            "kind": "order",
+            "verdict": null,
+            "echo": "Esto es lo que entendí:\n\n• Archivar (quitar de tus cuentas; se puede recuperar en el Archivo) «Farmacia del turno» - C$180, 18 de noviembre de 2026\n\n¿Lo hago así?",
+            "question": null,
+            "diffLen": 2
+          },
+          "sinCabeza": {
+            "via": "orden",
+            "kind": "order",
+            "verdict": null,
+            "echo": "Esto es lo que entendí:\n\n• Archivar (quitar de tus cuentas; se puede recuperar en el Archivo) «Farmacia del turno» - C$180, 18 de noviembre de 2026\n\n¿Lo hago así?",
+            "question": null,
+            "diffLen": 2
+          },
+          "respCon": {
+            "id": "M1-116",
+            "hilo": "D1",
+            "idioma": "es",
+            "texto": "borra la farmacia del turno de hoy",
+            "confirmar": true,
+            "tocaCrear": false,
+            "via": "orden",
+            "kind": "order",
+            "family": null,
+            "verdict": null,
+            "pieces": [],
+            "echo": "Esto es lo que entendí:\n\n• Archivar (quitar de tus cuentas; se puede recuperar en el Archivo) «Farmacia del turno» - C$180, 18 de noviembre de 2026\n\n¿Lo hago así?",
+            "question": null,
+            "filas": [
+              {
+                "origen": "orden",
+                "op": "archivar",
+                "linea": "m1-0247",
+                "mes": "2026-11",
+                "concepto": "Farmacia del turno",
+                "monto": 18000,
+                "moneda": "NIO",
+                "fecha": "2026-11-18",
+                "yaArchivada": false
+              }
+            ],
+            "duplicadosBorrador": false,
+            "offer": null,
+            "oidoGrande": false,
+            "confirmado": "orden",
+            "toast": "Quedó en el Archivo.",
+            "cabezas": {
+              "oido": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "forma": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "familia-segunda": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "ciudadano": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              }
+            },
+            "diffLibro": [
+              {
+                "zona": "lines",
+                "tipo": "linea_modificada",
+                "id": "m1-0247",
+                "antes": {
+                  "monthKey": "2026-11",
+                  "id": "m1-0247",
+                  "seriesId": "m1-0247",
+                  "kind": "expense-variable",
+                  "concept": "Farmacia del turno",
+                  "amountMinor": 18000,
+                  "currency": "NIO",
+                  "active": true,
+                  "note": "",
+                  "categoryId": "v-personales",
+                  "subId": "v.personales.salud",
+                  "recurring": false,
+                  "storeId": "",
+                  "providerId": "",
+                  "productCode": "",
+                  "productUrl": "",
+                  "cadence": "",
+                  "nextDue": "",
+                  "aprBps": 0,
+                  "balanceMinor": null,
+                  "balanceCurrency": "NIO",
+                  "icon": "",
+                  "history": [],
+                  "bookedOn": "2026-11-18",
+                  "sourceId": "cta-turno"
+                },
+                "despues": {
+                  "monthKey": "2026-11",
+                  "id": "m1-0247",
+                  "seriesId": "m1-0247",
+                  "kind": "expense-variable",
+                  "concept": "Farmacia del turno",
+                  "amountMinor": 18000,
+                  "currency": "NIO",
+                  "active": true,
+                  "note": "",
+                  "categoryId": "v-personales",
+                  "subId": "v.personales.salud",
+                  "recurring": false,
+                  "storeId": "",
+                  "providerId": "",
+                  "productCode": "",
+                  "productUrl": "",
+                  "cadence": "",
+                  "nextDue": "",
+                  "aprBps": 0,
+                  "balanceMinor": null,
+                  "balanceCurrency": "NIO",
+                  "icon": "",
+                  "history": [],
+                  "bookedOn": "2026-11-18",
+                  "sourceId": "cta-turno",
+                  "rest": true
+                }
+              },
+              {
+                "zona": "restingSpans",
+                "tipo": "restingSpans_agregado",
+                "id": "arnes-000001",
+                "antes": null,
+                "despues": {
+                  "id": "arnes-000001",
+                  "from": "2026-11-18",
+                  "to": "2026-11-18",
+                  "hiddenAt": 1798176989596,
+                  "lineIds": [
+                    "m1-0247"
+                  ]
+                }
+              }
+            ]
+          },
+          "respSin": {
+            "id": "M1-116",
+            "hilo": "D1",
+            "idioma": "es",
+            "texto": "borra la farmacia del turno de hoy",
+            "confirmar": true,
+            "tocaCrear": false,
+            "via": "orden",
+            "kind": "order",
+            "family": null,
+            "verdict": null,
+            "pieces": [],
+            "echo": "Esto es lo que entendí:\n\n• Archivar (quitar de tus cuentas; se puede recuperar en el Archivo) «Farmacia del turno» - C$180, 18 de noviembre de 2026\n\n¿Lo hago así?",
+            "question": null,
+            "filas": [
+              {
+                "origen": "orden",
+                "op": "archivar",
+                "linea": "m1-0247",
+                "mes": "2026-11",
+                "concepto": "Farmacia del turno",
+                "monto": 18000,
+                "moneda": "NIO",
+                "fecha": "2026-11-18",
+                "yaArchivada": false
+              }
+            ],
+            "duplicadosBorrador": false,
+            "offer": null,
+            "oidoGrande": false,
+            "confirmado": "orden",
+            "toast": "Quedó en el Archivo.",
+            "cabezas": {
+              "oido": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "forma": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "familia-segunda": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "ciudadano": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              }
+            },
+            "diffLibro": [
+              {
+                "zona": "lines",
+                "tipo": "linea_modificada",
+                "id": "m1-0247",
+                "antes": {
+                  "monthKey": "2026-11",
+                  "id": "m1-0247",
+                  "seriesId": "m1-0247",
+                  "kind": "expense-variable",
+                  "concept": "Farmacia del turno",
+                  "amountMinor": 18000,
+                  "currency": "NIO",
+                  "active": true,
+                  "note": "",
+                  "categoryId": "v-personales",
+                  "subId": "v.personales.salud",
+                  "recurring": false,
+                  "storeId": "",
+                  "providerId": "",
+                  "productCode": "",
+                  "productUrl": "",
+                  "cadence": "",
+                  "nextDue": "",
+                  "aprBps": 0,
+                  "balanceMinor": null,
+                  "balanceCurrency": "NIO",
+                  "icon": "",
+                  "history": [],
+                  "bookedOn": "2026-11-18",
+                  "sourceId": "cta-turno"
+                },
+                "despues": {
+                  "monthKey": "2026-11",
+                  "id": "m1-0247",
+                  "seriesId": "m1-0247",
+                  "kind": "expense-variable",
+                  "concept": "Farmacia del turno",
+                  "amountMinor": 18000,
+                  "currency": "NIO",
+                  "active": true,
+                  "note": "",
+                  "categoryId": "v-personales",
+                  "subId": "v.personales.salud",
+                  "recurring": false,
+                  "storeId": "",
+                  "providerId": "",
+                  "productCode": "",
+                  "productUrl": "",
+                  "cadence": "",
+                  "nextDue": "",
+                  "aprBps": 0,
+                  "balanceMinor": null,
+                  "balanceCurrency": "NIO",
+                  "icon": "",
+                  "history": [],
+                  "bookedOn": "2026-11-18",
+                  "sourceId": "cta-turno",
+                  "rest": true
+                }
+              },
+              {
+                "zona": "restingSpans",
+                "tipo": "restingSpans_agregado",
+                "id": "arnes-000001",
+                "antes": null,
+                "despues": {
+                  "id": "arnes-000001",
+                  "from": "2026-11-18",
+                  "to": "2026-11-18",
+                  "hiddenAt": 1798177000803,
+                  "lineIds": [
+                    "m1-0247"
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "M1-119",
+          "texto": "quiero borrar un gasto de 900 cordobas del 5 de septiembre",
+          "votoBase": {
+            "llamadas": 1,
+            "votos": 1,
+            "abstenciones": 0,
+            "detalle": [
+              "anotar"
+            ]
+          },
+          "conCabeza": {
+            "via": "orden-reserva",
+            "kind": "ask",
+            "verdict": null,
+            "echo": null,
+            "question": "¿Cuál? Nómbrame la línea o el dato y lo hago.",
+            "diffLen": 0
+          },
+          "sinCabeza": {
+            "via": "cascada",
+            "kind": "answer",
+            "verdict": "El 5 de septiembre de 2026 salieron C$4,045: Super La Colonia C$2,245 · Regalo de cumpleaños C$900 · Regalo de cumpleaños C$900.",
+            "echo": null,
+            "question": null,
+            "diffLen": 0
+          },
+          "respCon": {
+            "id": "M1-119",
+            "hilo": "D2",
+            "idioma": "es",
+            "texto": "quiero borrar un gasto de 900 cordobas del 5 de septiembre",
+            "confirmar": false,
+            "tocaCrear": false,
+            "via": "orden-reserva",
+            "kind": "ask",
+            "family": "ask:objetivo",
+            "verdict": null,
+            "pieces": [],
+            "echo": null,
+            "question": "¿Cuál? Nómbrame la línea o el dato y lo hago.",
+            "filas": [],
+            "duplicadosBorrador": false,
+            "offer": null,
+            "oidoGrande": false,
+            "confirmado": null,
+            "toast": null,
+            "cabezas": {
+              "oido": {
+                "llamadas": 1,
+                "votos": 1,
+                "abstenciones": 0,
+                "detalle": [
+                  "anotar"
+                ]
+              },
+              "forma": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "familia-segunda": {
+                "llamadas": 1,
+                "votos": 1,
+                "abstenciones": 0,
+                "detalle": [
+                  {
+                    "familia": "ninguna",
+                    "p": 0.20064269516510078
+                  }
+                ]
+              },
+              "ciudadano": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              }
+            },
+            "diffLibro": []
+          },
+          "respSin": {
+            "id": "M1-119",
+            "hilo": "D2",
+            "idioma": "es",
+            "texto": "quiero borrar un gasto de 900 cordobas del 5 de septiembre",
+            "confirmar": false,
+            "tocaCrear": false,
+            "via": "cascada",
+            "kind": "answer",
+            "family": "historia",
+            "verdict": "El 5 de septiembre de 2026 salieron C$4,045: Super La Colonia C$2,245 · Regalo de cumpleaños C$900 · Regalo de cumpleaños C$900.",
+            "pieces": [
+              {
+                "label": "Super La Colonia",
+                "value": ""
+              },
+              {
+                "label": "Regalo de cumpleaños",
+                "value": ""
+              },
+              {
+                "label": "Regalo de cumpleaños",
+                "value": ""
+              }
+            ],
+            "echo": null,
+            "question": null,
+            "filas": [],
+            "duplicadosBorrador": false,
+            "offer": null,
+            "oidoGrande": false,
+            "confirmado": null,
+            "toast": null,
+            "cabezas": {
+              "oido": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "forma": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "familia-segunda": {
+                "llamadas": 1,
+                "votos": 1,
+                "abstenciones": 0,
+                "detalle": [
+                  {
+                    "familia": "ninguna",
+                    "p": 0.20064269516510078
+                  }
+                ]
+              },
+              "ciudadano": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              }
+            },
+            "diffLibro": []
+          }
+        },
+        {
+          "id": "M1-120",
+          "texto": "el primero, uno de los regalos",
+          "votoBase": {
+            "llamadas": 1,
+            "votos": 1,
+            "abstenciones": 0,
+            "detalle": [
+              "no-anotar"
+            ]
+          },
+          "conCabeza": {
+            "via": "cascada",
+            "kind": "unknown",
+            "verdict": null,
+            "echo": null,
+            "question": null,
+            "diffLen": 0
+          },
+          "sinCabeza": {
+            "via": "seguimiento",
+            "kind": "answer",
+            "verdict": "Siguiendo tu pregunta — en 2026-09-05, solo en Regalos: C$0 — de 0 líneas.",
+            "echo": null,
+            "question": null,
+            "diffLen": 0
+          },
+          "respCon": {
+            "id": "M1-120",
+            "hilo": "D2",
+            "idioma": "es",
+            "texto": "el primero, uno de los regalos",
+            "confirmar": true,
+            "tocaCrear": false,
+            "via": "cascada",
+            "kind": "unknown",
+            "family": null,
+            "verdict": null,
+            "pieces": [],
+            "echo": null,
+            "question": null,
+            "filas": [],
+            "duplicadosBorrador": false,
+            "offer": null,
+            "oidoGrande": true,
+            "confirmado": "nada-abierto",
+            "toast": null,
+            "cabezas": {
+              "oido": {
+                "llamadas": 1,
+                "votos": 1,
+                "abstenciones": 0,
+                "detalle": [
+                  "no-anotar"
+                ]
+              },
+              "forma": {
+                "llamadas": 1,
+                "votos": 1,
+                "abstenciones": 0,
+                "detalle": [
+                  "ninguna"
+                ]
+              },
+              "familia-segunda": {
+                "llamadas": 1,
+                "votos": 1,
+                "abstenciones": 0,
+                "detalle": [
+                  {
+                    "familia": "ninguna",
+                    "p": 0.3157996712231252
+                  }
+                ]
+              },
+              "ciudadano": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              }
+            },
+            "diffLibro": []
+          },
+          "respSin": {
+            "id": "M1-120",
+            "hilo": "D2",
+            "idioma": "es",
+            "texto": "el primero, uno de los regalos",
+            "confirmar": true,
+            "tocaCrear": false,
+            "via": "seguimiento",
+            "kind": "answer",
+            "family": "historia",
+            "verdict": "Siguiendo tu pregunta — en 2026-09-05, solo en Regalos: C$0 — de 0 líneas.",
+            "pieces": [
+              {
+                "label": "Regalos",
+                "value": ""
+              }
+            ],
+            "echo": null,
+            "question": null,
+            "filas": [],
+            "duplicadosBorrador": false,
+            "offer": null,
+            "oidoGrande": false,
+            "confirmado": "nada-abierto",
+            "toast": null,
+            "cabezas": {
+              "oido": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "forma": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "familia-segunda": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "ciudadano": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              }
+            },
+            "diffLibro": []
+          }
+        }
+      ]
+    },
+    "forma": {
+      "resumenBase": {
+        "llamadas": 23,
+        "votos": 10,
+        "abstenciones": 13
+      },
+      "turnosConCambio": 1,
+      "cambios": [
+        {
+          "id": "M1-116",
+          "texto": "borra la farmacia del turno de hoy",
+          "votoBase": {
+            "llamadas": 0,
+            "votos": 0,
+            "abstenciones": 0,
+            "detalle": []
+          },
+          "conCabeza": {
+            "via": "orden",
+            "kind": "order",
+            "verdict": null,
+            "echo": "Esto es lo que entendí:\n\n• Archivar (quitar de tus cuentas; se puede recuperar en el Archivo) «Farmacia del turno» - C$180, 18 de noviembre de 2026\n\n¿Lo hago así?",
+            "question": null,
+            "diffLen": 2
+          },
+          "sinCabeza": {
+            "via": "orden",
+            "kind": "order",
+            "verdict": null,
+            "echo": "Esto es lo que entendí:\n\n• Archivar (quitar de tus cuentas; se puede recuperar en el Archivo) «Farmacia del turno» - C$180, 18 de noviembre de 2026\n\n¿Lo hago así?",
+            "question": null,
+            "diffLen": 2
+          },
+          "respCon": {
+            "id": "M1-116",
+            "hilo": "D1",
+            "idioma": "es",
+            "texto": "borra la farmacia del turno de hoy",
+            "confirmar": true,
+            "tocaCrear": false,
+            "via": "orden",
+            "kind": "order",
+            "family": null,
+            "verdict": null,
+            "pieces": [],
+            "echo": "Esto es lo que entendí:\n\n• Archivar (quitar de tus cuentas; se puede recuperar en el Archivo) «Farmacia del turno» - C$180, 18 de noviembre de 2026\n\n¿Lo hago así?",
+            "question": null,
+            "filas": [
+              {
+                "origen": "orden",
+                "op": "archivar",
+                "linea": "m1-0247",
+                "mes": "2026-11",
+                "concepto": "Farmacia del turno",
+                "monto": 18000,
+                "moneda": "NIO",
+                "fecha": "2026-11-18",
+                "yaArchivada": false
+              }
+            ],
+            "duplicadosBorrador": false,
+            "offer": null,
+            "oidoGrande": false,
+            "confirmado": "orden",
+            "toast": "Quedó en el Archivo.",
+            "cabezas": {
+              "oido": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "forma": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "familia-segunda": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "ciudadano": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              }
+            },
+            "diffLibro": [
+              {
+                "zona": "lines",
+                "tipo": "linea_modificada",
+                "id": "m1-0247",
+                "antes": {
+                  "monthKey": "2026-11",
+                  "id": "m1-0247",
+                  "seriesId": "m1-0247",
+                  "kind": "expense-variable",
+                  "concept": "Farmacia del turno",
+                  "amountMinor": 18000,
+                  "currency": "NIO",
+                  "active": true,
+                  "note": "",
+                  "categoryId": "v-personales",
+                  "subId": "v.personales.salud",
+                  "recurring": false,
+                  "storeId": "",
+                  "providerId": "",
+                  "productCode": "",
+                  "productUrl": "",
+                  "cadence": "",
+                  "nextDue": "",
+                  "aprBps": 0,
+                  "balanceMinor": null,
+                  "balanceCurrency": "NIO",
+                  "icon": "",
+                  "history": [],
+                  "bookedOn": "2026-11-18",
+                  "sourceId": "cta-turno"
+                },
+                "despues": {
+                  "monthKey": "2026-11",
+                  "id": "m1-0247",
+                  "seriesId": "m1-0247",
+                  "kind": "expense-variable",
+                  "concept": "Farmacia del turno",
+                  "amountMinor": 18000,
+                  "currency": "NIO",
+                  "active": true,
+                  "note": "",
+                  "categoryId": "v-personales",
+                  "subId": "v.personales.salud",
+                  "recurring": false,
+                  "storeId": "",
+                  "providerId": "",
+                  "productCode": "",
+                  "productUrl": "",
+                  "cadence": "",
+                  "nextDue": "",
+                  "aprBps": 0,
+                  "balanceMinor": null,
+                  "balanceCurrency": "NIO",
+                  "icon": "",
+                  "history": [],
+                  "bookedOn": "2026-11-18",
+                  "sourceId": "cta-turno",
+                  "rest": true
+                }
+              },
+              {
+                "zona": "restingSpans",
+                "tipo": "restingSpans_agregado",
+                "id": "arnes-000001",
+                "antes": null,
+                "despues": {
+                  "id": "arnes-000001",
+                  "from": "2026-11-18",
+                  "to": "2026-11-18",
+                  "hiddenAt": 1798176989596,
+                  "lineIds": [
+                    "m1-0247"
+                  ]
+                }
+              }
+            ]
+          },
+          "respSin": {
+            "id": "M1-116",
+            "hilo": "D1",
+            "idioma": "es",
+            "texto": "borra la farmacia del turno de hoy",
+            "confirmar": true,
+            "tocaCrear": false,
+            "via": "orden",
+            "kind": "order",
+            "family": null,
+            "verdict": null,
+            "pieces": [],
+            "echo": "Esto es lo que entendí:\n\n• Archivar (quitar de tus cuentas; se puede recuperar en el Archivo) «Farmacia del turno» - C$180, 18 de noviembre de 2026\n\n¿Lo hago así?",
+            "question": null,
+            "filas": [
+              {
+                "origen": "orden",
+                "op": "archivar",
+                "linea": "m1-0247",
+                "mes": "2026-11",
+                "concepto": "Farmacia del turno",
+                "monto": 18000,
+                "moneda": "NIO",
+                "fecha": "2026-11-18",
+                "yaArchivada": false
+              }
+            ],
+            "duplicadosBorrador": false,
+            "offer": null,
+            "oidoGrande": false,
+            "confirmado": "orden",
+            "toast": "Quedó en el Archivo.",
+            "cabezas": {
+              "oido": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "forma": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "familia-segunda": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "ciudadano": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              }
+            },
+            "diffLibro": [
+              {
+                "zona": "lines",
+                "tipo": "linea_modificada",
+                "id": "m1-0247",
+                "antes": {
+                  "monthKey": "2026-11",
+                  "id": "m1-0247",
+                  "seriesId": "m1-0247",
+                  "kind": "expense-variable",
+                  "concept": "Farmacia del turno",
+                  "amountMinor": 18000,
+                  "currency": "NIO",
+                  "active": true,
+                  "note": "",
+                  "categoryId": "v-personales",
+                  "subId": "v.personales.salud",
+                  "recurring": false,
+                  "storeId": "",
+                  "providerId": "",
+                  "productCode": "",
+                  "productUrl": "",
+                  "cadence": "",
+                  "nextDue": "",
+                  "aprBps": 0,
+                  "balanceMinor": null,
+                  "balanceCurrency": "NIO",
+                  "icon": "",
+                  "history": [],
+                  "bookedOn": "2026-11-18",
+                  "sourceId": "cta-turno"
+                },
+                "despues": {
+                  "monthKey": "2026-11",
+                  "id": "m1-0247",
+                  "seriesId": "m1-0247",
+                  "kind": "expense-variable",
+                  "concept": "Farmacia del turno",
+                  "amountMinor": 18000,
+                  "currency": "NIO",
+                  "active": true,
+                  "note": "",
+                  "categoryId": "v-personales",
+                  "subId": "v.personales.salud",
+                  "recurring": false,
+                  "storeId": "",
+                  "providerId": "",
+                  "productCode": "",
+                  "productUrl": "",
+                  "cadence": "",
+                  "nextDue": "",
+                  "aprBps": 0,
+                  "balanceMinor": null,
+                  "balanceCurrency": "NIO",
+                  "icon": "",
+                  "history": [],
+                  "bookedOn": "2026-11-18",
+                  "sourceId": "cta-turno",
+                  "rest": true
+                }
+              },
+              {
+                "zona": "restingSpans",
+                "tipo": "restingSpans_agregado",
+                "id": "arnes-000001",
+                "antes": null,
+                "despues": {
+                  "id": "arnes-000001",
+                  "from": "2026-11-18",
+                  "to": "2026-11-18",
+                  "hiddenAt": 1798177011719,
+                  "lineIds": [
+                    "m1-0247"
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "familia-segunda": {
+      "resumenBase": {
+        "llamadas": 163,
+        "votos": 163,
+        "abstenciones": 0
+      },
+      "turnosConCambio": 1,
+      "cambios": [
+        {
+          "id": "M1-116",
+          "texto": "borra la farmacia del turno de hoy",
+          "votoBase": {
+            "llamadas": 0,
+            "votos": 0,
+            "abstenciones": 0,
+            "detalle": []
+          },
+          "conCabeza": {
+            "via": "orden",
+            "kind": "order",
+            "verdict": null,
+            "echo": "Esto es lo que entendí:\n\n• Archivar (quitar de tus cuentas; se puede recuperar en el Archivo) «Farmacia del turno» - C$180, 18 de noviembre de 2026\n\n¿Lo hago así?",
+            "question": null,
+            "diffLen": 2
+          },
+          "sinCabeza": {
+            "via": "orden",
+            "kind": "order",
+            "verdict": null,
+            "echo": "Esto es lo que entendí:\n\n• Archivar (quitar de tus cuentas; se puede recuperar en el Archivo) «Farmacia del turno» - C$180, 18 de noviembre de 2026\n\n¿Lo hago así?",
+            "question": null,
+            "diffLen": 2
+          },
+          "respCon": {
+            "id": "M1-116",
+            "hilo": "D1",
+            "idioma": "es",
+            "texto": "borra la farmacia del turno de hoy",
+            "confirmar": true,
+            "tocaCrear": false,
+            "via": "orden",
+            "kind": "order",
+            "family": null,
+            "verdict": null,
+            "pieces": [],
+            "echo": "Esto es lo que entendí:\n\n• Archivar (quitar de tus cuentas; se puede recuperar en el Archivo) «Farmacia del turno» - C$180, 18 de noviembre de 2026\n\n¿Lo hago así?",
+            "question": null,
+            "filas": [
+              {
+                "origen": "orden",
+                "op": "archivar",
+                "linea": "m1-0247",
+                "mes": "2026-11",
+                "concepto": "Farmacia del turno",
+                "monto": 18000,
+                "moneda": "NIO",
+                "fecha": "2026-11-18",
+                "yaArchivada": false
+              }
+            ],
+            "duplicadosBorrador": false,
+            "offer": null,
+            "oidoGrande": false,
+            "confirmado": "orden",
+            "toast": "Quedó en el Archivo.",
+            "cabezas": {
+              "oido": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "forma": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "familia-segunda": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "ciudadano": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              }
+            },
+            "diffLibro": [
+              {
+                "zona": "lines",
+                "tipo": "linea_modificada",
+                "id": "m1-0247",
+                "antes": {
+                  "monthKey": "2026-11",
+                  "id": "m1-0247",
+                  "seriesId": "m1-0247",
+                  "kind": "expense-variable",
+                  "concept": "Farmacia del turno",
+                  "amountMinor": 18000,
+                  "currency": "NIO",
+                  "active": true,
+                  "note": "",
+                  "categoryId": "v-personales",
+                  "subId": "v.personales.salud",
+                  "recurring": false,
+                  "storeId": "",
+                  "providerId": "",
+                  "productCode": "",
+                  "productUrl": "",
+                  "cadence": "",
+                  "nextDue": "",
+                  "aprBps": 0,
+                  "balanceMinor": null,
+                  "balanceCurrency": "NIO",
+                  "icon": "",
+                  "history": [],
+                  "bookedOn": "2026-11-18",
+                  "sourceId": "cta-turno"
+                },
+                "despues": {
+                  "monthKey": "2026-11",
+                  "id": "m1-0247",
+                  "seriesId": "m1-0247",
+                  "kind": "expense-variable",
+                  "concept": "Farmacia del turno",
+                  "amountMinor": 18000,
+                  "currency": "NIO",
+                  "active": true,
+                  "note": "",
+                  "categoryId": "v-personales",
+                  "subId": "v.personales.salud",
+                  "recurring": false,
+                  "storeId": "",
+                  "providerId": "",
+                  "productCode": "",
+                  "productUrl": "",
+                  "cadence": "",
+                  "nextDue": "",
+                  "aprBps": 0,
+                  "balanceMinor": null,
+                  "balanceCurrency": "NIO",
+                  "icon": "",
+                  "history": [],
+                  "bookedOn": "2026-11-18",
+                  "sourceId": "cta-turno",
+                  "rest": true
+                }
+              },
+              {
+                "zona": "restingSpans",
+                "tipo": "restingSpans_agregado",
+                "id": "arnes-000001",
+                "antes": null,
+                "despues": {
+                  "id": "arnes-000001",
+                  "from": "2026-11-18",
+                  "to": "2026-11-18",
+                  "hiddenAt": 1798176989596,
+                  "lineIds": [
+                    "m1-0247"
+                  ]
+                }
+              }
+            ]
+          },
+          "respSin": {
+            "id": "M1-116",
+            "hilo": "D1",
+            "idioma": "es",
+            "texto": "borra la farmacia del turno de hoy",
+            "confirmar": true,
+            "tocaCrear": false,
+            "via": "orden",
+            "kind": "order",
+            "family": null,
+            "verdict": null,
+            "pieces": [],
+            "echo": "Esto es lo que entendí:\n\n• Archivar (quitar de tus cuentas; se puede recuperar en el Archivo) «Farmacia del turno» - C$180, 18 de noviembre de 2026\n\n¿Lo hago así?",
+            "question": null,
+            "filas": [
+              {
+                "origen": "orden",
+                "op": "archivar",
+                "linea": "m1-0247",
+                "mes": "2026-11",
+                "concepto": "Farmacia del turno",
+                "monto": 18000,
+                "moneda": "NIO",
+                "fecha": "2026-11-18",
+                "yaArchivada": false
+              }
+            ],
+            "duplicadosBorrador": false,
+            "offer": null,
+            "oidoGrande": false,
+            "confirmado": "orden",
+            "toast": "Quedó en el Archivo.",
+            "cabezas": {
+              "oido": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "forma": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "familia-segunda": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "ciudadano": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              }
+            },
+            "diffLibro": [
+              {
+                "zona": "lines",
+                "tipo": "linea_modificada",
+                "id": "m1-0247",
+                "antes": {
+                  "monthKey": "2026-11",
+                  "id": "m1-0247",
+                  "seriesId": "m1-0247",
+                  "kind": "expense-variable",
+                  "concept": "Farmacia del turno",
+                  "amountMinor": 18000,
+                  "currency": "NIO",
+                  "active": true,
+                  "note": "",
+                  "categoryId": "v-personales",
+                  "subId": "v.personales.salud",
+                  "recurring": false,
+                  "storeId": "",
+                  "providerId": "",
+                  "productCode": "",
+                  "productUrl": "",
+                  "cadence": "",
+                  "nextDue": "",
+                  "aprBps": 0,
+                  "balanceMinor": null,
+                  "balanceCurrency": "NIO",
+                  "icon": "",
+                  "history": [],
+                  "bookedOn": "2026-11-18",
+                  "sourceId": "cta-turno"
+                },
+                "despues": {
+                  "monthKey": "2026-11",
+                  "id": "m1-0247",
+                  "seriesId": "m1-0247",
+                  "kind": "expense-variable",
+                  "concept": "Farmacia del turno",
+                  "amountMinor": 18000,
+                  "currency": "NIO",
+                  "active": true,
+                  "note": "",
+                  "categoryId": "v-personales",
+                  "subId": "v.personales.salud",
+                  "recurring": false,
+                  "storeId": "",
+                  "providerId": "",
+                  "productCode": "",
+                  "productUrl": "",
+                  "cadence": "",
+                  "nextDue": "",
+                  "aprBps": 0,
+                  "balanceMinor": null,
+                  "balanceCurrency": "NIO",
+                  "icon": "",
+                  "history": [],
+                  "bookedOn": "2026-11-18",
+                  "sourceId": "cta-turno",
+                  "rest": true
+                }
+              },
+              {
+                "zona": "restingSpans",
+                "tipo": "restingSpans_agregado",
+                "id": "arnes-000001",
+                "antes": null,
+                "despues": {
+                  "id": "arnes-000001",
+                  "from": "2026-11-18",
+                  "to": "2026-11-18",
+                  "hiddenAt": 1798177023015,
+                  "lineIds": [
+                    "m1-0247"
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "ciudadano": {
+      "resumenBase": {
+        "llamadas": 2,
+        "votos": 0,
+        "abstenciones": 2
+      },
+      "turnosConCambio": 1,
+      "cambios": [
+        {
+          "id": "M1-116",
+          "texto": "borra la farmacia del turno de hoy",
+          "votoBase": {
+            "llamadas": 0,
+            "votos": 0,
+            "abstenciones": 0,
+            "detalle": []
+          },
+          "conCabeza": {
+            "via": "orden",
+            "kind": "order",
+            "verdict": null,
+            "echo": "Esto es lo que entendí:\n\n• Archivar (quitar de tus cuentas; se puede recuperar en el Archivo) «Farmacia del turno» - C$180, 18 de noviembre de 2026\n\n¿Lo hago así?",
+            "question": null,
+            "diffLen": 2
+          },
+          "sinCabeza": {
+            "via": "orden",
+            "kind": "order",
+            "verdict": null,
+            "echo": "Esto es lo que entendí:\n\n• Archivar (quitar de tus cuentas; se puede recuperar en el Archivo) «Farmacia del turno» - C$180, 18 de noviembre de 2026\n\n¿Lo hago así?",
+            "question": null,
+            "diffLen": 2
+          },
+          "respCon": {
+            "id": "M1-116",
+            "hilo": "D1",
+            "idioma": "es",
+            "texto": "borra la farmacia del turno de hoy",
+            "confirmar": true,
+            "tocaCrear": false,
+            "via": "orden",
+            "kind": "order",
+            "family": null,
+            "verdict": null,
+            "pieces": [],
+            "echo": "Esto es lo que entendí:\n\n• Archivar (quitar de tus cuentas; se puede recuperar en el Archivo) «Farmacia del turno» - C$180, 18 de noviembre de 2026\n\n¿Lo hago así?",
+            "question": null,
+            "filas": [
+              {
+                "origen": "orden",
+                "op": "archivar",
+                "linea": "m1-0247",
+                "mes": "2026-11",
+                "concepto": "Farmacia del turno",
+                "monto": 18000,
+                "moneda": "NIO",
+                "fecha": "2026-11-18",
+                "yaArchivada": false
+              }
+            ],
+            "duplicadosBorrador": false,
+            "offer": null,
+            "oidoGrande": false,
+            "confirmado": "orden",
+            "toast": "Quedó en el Archivo.",
+            "cabezas": {
+              "oido": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "forma": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "familia-segunda": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "ciudadano": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              }
+            },
+            "diffLibro": [
+              {
+                "zona": "lines",
+                "tipo": "linea_modificada",
+                "id": "m1-0247",
+                "antes": {
+                  "monthKey": "2026-11",
+                  "id": "m1-0247",
+                  "seriesId": "m1-0247",
+                  "kind": "expense-variable",
+                  "concept": "Farmacia del turno",
+                  "amountMinor": 18000,
+                  "currency": "NIO",
+                  "active": true,
+                  "note": "",
+                  "categoryId": "v-personales",
+                  "subId": "v.personales.salud",
+                  "recurring": false,
+                  "storeId": "",
+                  "providerId": "",
+                  "productCode": "",
+                  "productUrl": "",
+                  "cadence": "",
+                  "nextDue": "",
+                  "aprBps": 0,
+                  "balanceMinor": null,
+                  "balanceCurrency": "NIO",
+                  "icon": "",
+                  "history": [],
+                  "bookedOn": "2026-11-18",
+                  "sourceId": "cta-turno"
+                },
+                "despues": {
+                  "monthKey": "2026-11",
+                  "id": "m1-0247",
+                  "seriesId": "m1-0247",
+                  "kind": "expense-variable",
+                  "concept": "Farmacia del turno",
+                  "amountMinor": 18000,
+                  "currency": "NIO",
+                  "active": true,
+                  "note": "",
+                  "categoryId": "v-personales",
+                  "subId": "v.personales.salud",
+                  "recurring": false,
+                  "storeId": "",
+                  "providerId": "",
+                  "productCode": "",
+                  "productUrl": "",
+                  "cadence": "",
+                  "nextDue": "",
+                  "aprBps": 0,
+                  "balanceMinor": null,
+                  "balanceCurrency": "NIO",
+                  "icon": "",
+                  "history": [],
+                  "bookedOn": "2026-11-18",
+                  "sourceId": "cta-turno",
+                  "rest": true
+                }
+              },
+              {
+                "zona": "restingSpans",
+                "tipo": "restingSpans_agregado",
+                "id": "arnes-000001",
+                "antes": null,
+                "despues": {
+                  "id": "arnes-000001",
+                  "from": "2026-11-18",
+                  "to": "2026-11-18",
+                  "hiddenAt": 1798176989596,
+                  "lineIds": [
+                    "m1-0247"
+                  ]
+                }
+              }
+            ]
+          },
+          "respSin": {
+            "id": "M1-116",
+            "hilo": "D1",
+            "idioma": "es",
+            "texto": "borra la farmacia del turno de hoy",
+            "confirmar": true,
+            "tocaCrear": false,
+            "via": "orden",
+            "kind": "order",
+            "family": null,
+            "verdict": null,
+            "pieces": [],
+            "echo": "Esto es lo que entendí:\n\n• Archivar (quitar de tus cuentas; se puede recuperar en el Archivo) «Farmacia del turno» - C$180, 18 de noviembre de 2026\n\n¿Lo hago así?",
+            "question": null,
+            "filas": [
+              {
+                "origen": "orden",
+                "op": "archivar",
+                "linea": "m1-0247",
+                "mes": "2026-11",
+                "concepto": "Farmacia del turno",
+                "monto": 18000,
+                "moneda": "NIO",
+                "fecha": "2026-11-18",
+                "yaArchivada": false
+              }
+            ],
+            "duplicadosBorrador": false,
+            "offer": null,
+            "oidoGrande": false,
+            "confirmado": "orden",
+            "toast": "Quedó en el Archivo.",
+            "cabezas": {
+              "oido": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "forma": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "familia-segunda": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              },
+              "ciudadano": {
+                "llamadas": 0,
+                "votos": 0,
+                "abstenciones": 0,
+                "detalle": []
+              }
+            },
+            "diffLibro": [
+              {
+                "zona": "lines",
+                "tipo": "linea_modificada",
+                "id": "m1-0247",
+                "antes": {
+                  "monthKey": "2026-11",
+                  "id": "m1-0247",
+                  "seriesId": "m1-0247",
+                  "kind": "expense-variable",
+                  "concept": "Farmacia del turno",
+                  "amountMinor": 18000,
+                  "currency": "NIO",
+                  "active": true,
+                  "note": "",
+                  "categoryId": "v-personales",
+                  "subId": "v.personales.salud",
+                  "recurring": false,
+                  "storeId": "",
+                  "providerId": "",
+                  "productCode": "",
+                  "productUrl": "",
+                  "cadence": "",
+                  "nextDue": "",
+                  "aprBps": 0,
+                  "balanceMinor": null,
+                  "balanceCurrency": "NIO",
+                  "icon": "",
+                  "history": [],
+                  "bookedOn": "2026-11-18",
+                  "sourceId": "cta-turno"
+                },
+                "despues": {
+                  "monthKey": "2026-11",
+                  "id": "m1-0247",
+                  "seriesId": "m1-0247",
+                  "kind": "expense-variable",
+                  "concept": "Farmacia del turno",
+                  "amountMinor": 18000,
+                  "currency": "NIO",
+                  "active": true,
+                  "note": "",
+                  "categoryId": "v-personales",
+                  "subId": "v.personales.salud",
+                  "recurring": false,
+                  "storeId": "",
+                  "providerId": "",
+                  "productCode": "",
+                  "productUrl": "",
+                  "cadence": "",
+                  "nextDue": "",
+                  "aprBps": 0,
+                  "balanceMinor": null,
+                  "balanceCurrency": "NIO",
+                  "icon": "",
+                  "history": [],
+                  "bookedOn": "2026-11-18",
+                  "sourceId": "cta-turno",
+                  "rest": true
+                }
+              },
+              {
+                "zona": "restingSpans",
+                "tipo": "restingSpans_agregado",
+                "id": "arnes-000001",
+                "antes": null,
+                "despues": {
+                  "id": "arnes-000001",
+                  "from": "2026-11-18",
+                  "to": "2026-11-18",
+                  "hiddenAt": 1798177034051,
+                  "lineIds": [
+                    "m1-0247"
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
