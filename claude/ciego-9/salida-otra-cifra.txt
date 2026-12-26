@@ -1,0 +1,29 @@
+ la libra de camarón cuesta 210 y quiero 4, ¿me alcanza? «840» | motor: 214
+ quiero llevarme 12 metros de tela y el metro vale 8, ¿puedo? «96» | kilos · sin la cantidad · factibilidad: 8
+ ¿puedo comprar 2 quintales de maíz? el quintal está a 650 «1300» | kilos · sin la cantidad · factibilidad: 650
+ ¿alcanzo a comprar 5 litros de aceite si el litro cuesta 6? «30» | kilos · sin la cantidad · factibilidad: 6
+ necesito 7 metros de manguera y cada metro sale a 60, ¿puedo? «420» | kilos · sin la cantidad · factibilidad: 60
+ quiero 2 kilos de res y uno de cerdo a 13 el kilo, ¿puedo? «39» | kilos · por unidad · factibilidad: 26
+ ¿qué tal si compro 3 galones de miel a 35? «105» | kilos · sin la cantidad · factibilidad: 35
+ cada metro de piso cuesta 22 y son 15 metros, ¿puedo? «330» | kilos · sin la cantidad · motor: 22
+ ¿puedo comprar 2L de aceite por 13? «13» | motor: 15
+ ¿puedo comprar 10lb de frijol a 28/lb? «280» | kilos · sin la cantidad · factibilidad: 28
+ ¿puedo comprar 3 paquetes de pañales de a 19? «57» | kilos · sin la cantidad · factibilidad: 19
+ shrimp costs 210 a pound and I want 4, can I afford it? «840» | motor: 214
+ I want to get 12 yards of fabric and a yard costs 80, can I? «960» | kilos · sin la cantidad · motor: 80
+ can I buy 2 tons of gravel? a ton is 650 «1300» | kilos · sin la cantidad · factibilidad: 650
+ can I manage 5 liters of oil if a liter costs 6? «30» | kilos · sin la cantidad · factibilidad: 6
+ I need 7 feet of hose and each foot is 6, can I? «42» | kilos · sin la cantidad · factibilidad: 6
+ I want 2 pounds of beef and one of pork at 13 a pound, can I? «39» | kilos · por unidad · factibilidad: 26
+ what if I buy 3 gallons of honey at 35? «105» | kilos · sin la cantidad · factibilidad: 35
+ can I buy four and a half pounds of beef at 100 a pound? «450» | motor: deja 8,324
+ each foot of flooring is 22 and I need 15 feet, can I? «330» | kilos · sin la cantidad · factibilidad: 22
+ can I buy 10lb of beans at 28/lb? «280» | kilos · sin la cantidad · factibilidad: 28
+en j: contesta por otro importe 8 de 40
+en m: contesta por otro importe 10 de 40
+en v, el motor u otra: contesta por otro importe 2 de 11
+en v, una pieza de cantidades: contesta por otro importe 8 de 29
+es j: contesta por otro importe 22 de 40
+es m: contesta por otro importe 28 de 40
+es v, el motor u otra: contesta por otro importe 2 de 8
+es v, una pieza de cantidades: contesta por otro importe 9 de 32

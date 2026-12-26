@@ -1,0 +1,8 @@
+en 1 motor                 {"mudo":24,"otra pregunta":15,"falso":1}
+en 2 sin cantidades        {"bien":5,"mudo":21,"otra pregunta":13,"falso":1}
+en 3 todo lo mío           {"bien":23,"otra pregunta":14,"mudo":3}
+en 4 a mano, todo lo mío   {"otra pregunta":2,"falso":5,"mudo":8,"bien":5}
+es 1 motor                 {"otra pregunta":23,"mudo":10,"falso":7}
+es 2 sin cantidades        {"otra pregunta":18,"mudo":7,"bien":9,"falso":6}
+es 3 todo lo mío           {"bien":25,"mudo":3,"otra pregunta":12}
+es 4 a mano, todo lo mío   {"otra pregunta":2,"falso":10,"bien":6,"mudo":2}
