@@ -1,0 +1,638 @@
+ mayores | disculpa, dime los 4 pagos más caros de septiembre | mayores → motor: unknown
+ mayores | dime los 4 pagos más caros de septiembre, gracias | mayores → motor: unknown
+ mayores | una pregunta: mis dos compras más grandes de este mes | mayores → motor: unknown
+ mayores | hola Faro, mis dos compras más grandes de este mes | mayores → motor: unknown
+ mayores | necesito que me digas ¿cuáles han sido mis 5 mayores gastos? | mayores-2 → motor: Tu gasto más grande en todo tu historial fue «Alquiler»: C$5,200, el 26 de octubre de 2026.
+ mayores | ayúdame con esto: los 3 gastos más grandes en casa en octubre | mayores → motor: Tu gasto más grande en Casa en todo tu historial fue «Alquiler»: $380, el 24 de octubre de 2026.
+ mayores | ¿cuáles son mis tres gastos más pequeños de octubre, gracias? | mayores → motor: Tu gasto más pequeño en octubre fue «Agua»: $18, el 2 de octubre de 2026.
+ mayores | fíjate, ¿cuáles son mis tres gastos más pequeños de octubre? | mayores → motor: Tu gasto más pequeño en octubre fue «Agua»: $18, el 2 de octubre de 2026.
+ mayores | hola Faro, mis 2 ingresos más altos de septiembre | mayores → motor: Hola. Tu ingreso más grande en septiembre fue «Sueldo»: $1,318, el 15 de septiembre de 2026.
+ mayores | necesito que me digas ¿cuáles fueron los 3 gastos más grandes de taxi este año? | mayores → motor: Tu gasto más grande este año fue «Taxi»: $90, el 18 de noviembre de 2026.
+ mayores | disculpa, ¿cuáles fueron los 3 gastos más grandes de taxi este año? | mayores → motor: Tu gasto más grande este año fue «Taxi»: $90, el 18 de noviembre de 2026.
+ mayores | una pregunta: ¿cuál fue el segundo gasto más grande de octubre? | mayores · orden → motor: Tu segundo gasto de este mes es «Luz», C$1,034. El primero es «Gasolina», C$2,306.
+ mayores | ayúdame con esto: ¿cuál fue mi tercer gasto más alto de septiembre? | mayores · orden → motor: Tu gasto más grande en septiembre fue «Colegio»: $166, el 4 de septiembre de 2026.
+ mayores | fíjate, ¿cuál es el segundo pago más caro de este mes? | mayores · orden → motor: Tu compra más cara de este mes fue Muebles: $174, el 12 de noviembre.
+ mayores | disculpa, ¿cuánto suman mis gastos de más de 500 en septiembre? | mayores · sobre → motor: Septiembre de 2026: gastaste C$4,578 en 9 movimientos. Lo mayor: Transporte C$2,026 · Personales C$1,429 · Cas
+ mayores | ¿cuánto suman mis gastos de más de 500 en septiembre, gracias? | mayores · sobre → motor: Septiembre de 2026: gastaste C$4,578 en 9 movimientos. Lo mayor: Transporte C$2,026 · Personales C$1,429 · Cas
+ mayores | una pregunta: ¿qué gastos pasaron de 80 en octubre? | mayores · sobre → motor: En octubre de 2026 tienes 10 movimientos de salida, que suman $769.
+ mayores | hola Faro, ¿qué gastos pasaron de 80 en octubre? | mayores · sobre → motor: Hola. En octubre de 2026 tienes 10 movimientos de salida, que suman $769.
+ mayores | necesito que me digas dame los gastos de menos de 90 de octubre | mayores · sobre → motor: No: en octubre de 2026 fueron $769, no menos de $90.
+ mayores | ayúdame con esto: ¿cuántos gastos mayores a 150 tengo este año? | mayores · sobre → motor: En lo que va del año tienes 124 gastos anotados.
+ mayores | ¿en qué tres cosas gasto más, gracias? | mayores · en qué → motor: unknown
+ mayores | fíjate, ¿en qué tres cosas gasto más? | mayores · en qué → motor: unknown
+ mayores | necesito que me digas ¿en qué 3 categorías gasté más en octubre? | mayores · en qué → motor: En octubre de 2026, la categoría que más se lleva es Alimentos: $566. Le sigue Casa con $515.
+ mayores | disculpa, ¿en qué 3 categorías gasté más en octubre? | mayores · en qué → motor: En octubre de 2026, la categoría que más se lleva es Alimentos: $566. Le sigue Casa con $515.
+ mayores | una pregunta: ¿en qué dos cosas se me va más dinero? | mayores · en qué → motor: Me preguntas si una serie viene cambiando, pero en tu libro no encuentro una serie con ese nombre: sin esa ser
+ mayores | help me out: what were my 3 biggest expenses in October? | mayores → motor: Your biggest expense in October was "Rent": $640, on October 27, 2026.
+ mayores | I want to know what were my 3 biggest expenses in October? | mayores → motor: Your biggest expense in October was "Rent": $640, on October 27, 2026.
+ mayores | just curious, tell me the 4 most expensive payments in September | mayores → motor: unknown
+ mayores | excuse me, what have been my 5 biggest expenses? | mayores-2 → motor: Your biggest expense in your whole history was "Rent": $640, on October 27, 2026.
+ mayores | what have been my 5 biggest expenses, thanks? | mayores-2 → motor: Your biggest expense in your whole history was "Rent": $640, on October 27, 2026.
+ mayores | quick question: show me the highest expenses in October | mayores → motor: Your biggest expense in October was "Rent": C$4,100, on October 25, 2026.
+ mayores | hi Faro, show me the highest expenses in October | mayores → motor: Hello. Your biggest expense in October was "Rent": C$4,100, on October 25, 2026.
+ mayores | I want to know the 3 biggest home expenses in October | mayores → motor: Your biggest expense in Home in your whole history was "Rent": C$4,100, on October 25, 2026.
+ mayores | I need you to tell me the 3 biggest home expenses in October | mayores → motor: Your biggest expense in Home in your whole history was "Rent": C$4,100, on October 25, 2026.
+ mayores | what are my three smallest expenses in October, if you can? | mayores → motor: Your smallest expense in October was "Water": $29, on October 24, 2026.
+ mayores | help me out: my 2 highest incomes in September | mayores → motor: Your biggest income in September was "Pension": C$5,481, on September 2, 2026.
+ mayores | what were the 3 biggest beer expenses this year, thanks? | mayores → motor: Your biggest expense this year was "Beer": C$255, on October 7, 2026.
+ mayores | just curious, what were the 3 biggest beer expenses this year? | mayores → motor: Your biggest expense this year was "Beer": C$255, on October 7, 2026.
+ mayores | hi Faro, what was the second biggest expense in October? | mayores · orden → motor: Hello. Your second expense this month is "Furniture", $247. The first is "Fuel", $290.
+ mayores | I need you to tell me what was my third highest expense in September? | mayores · orden → motor: Your third expense this month is "Soap", C$408. The first is "School", C$3,587.
+ mayores | excuse me, what was my third highest expense in September? | mayores · orden → motor: Your third expense this month is "Soap", C$408. The first is "School", C$3,587.
+ mayores | what's the second most expensive payment this month, if you can? | mayores-2 · orden → motor: Your most expensive purchase of this month was Laundry: $155, on November 19.
+ mayores | quick question: what's the second most expensive payment this month? | mayores-2 · orden → motor: Your most expensive purchase of this month was Laundry: $155, on November 19.
+ mayores | help me out: how many expenses over 100 did I have in October? | mayores · sobre → motor: In October you had 10 recorded expenses.
+ mayores | I want to know how many expenses over 100 did I have in October? | mayores · sobre → motor: In October you had 10 recorded expenses.
+ mayores | just curious, how much do my expenses over 500 in September add up to? | mayores · sobre → motor: September 2026: you spent C$5,463 over 9 entries. The biggest: Family C$4,245 · Leak spending C$468 · Transpor
+ mayores | excuse me, give me the expenses under 90 in October | mayores · sobre → motor: unknown
+ mayores | give me the expenses under 90 in October, thanks | mayores · sobre → motor: unknown
+ mayores | quick question: how many purchases above 1000 did I make this month? | mayores · sobre → motor: This month you have 9 recorded purchases.
+ mayores | hi Faro, how many purchases above 1000 did I make this month? | mayores · sobre → motor: Hello. This month you have 9 recorded purchases.
+ mayores | I want to know how many expenses higher than 150 do I have this year? | mayores · sobre → motor: So far this year you have 80 recorded expenses.
+ mayores | I need you to tell me how many expenses higher than 150 do I have this year? | mayores · sobre → motor: So far this year you have 80 recorded expenses.
+ mayores | what three things do I spend the most on, if you can? | mayores · en qué → motor: unknown
+ mayores | what are my top 2 categories please? | mayores · en qué → motor: This month you spent $1,505 across 3 categories: Personal $602, Food $598, and the rest ($305) across 1 more c
+ mayores | help me out: what are my top 2 categories? | mayores · en qué → motor: This month you spent $1,505 across 3 categories: Personal $602, Food $598, and the rest ($305) across 1 more c
+ mayores | which 3 categories did I spend the most on in October, thanks? | mayores · en qué → motor: No: in October 2026 it was $1,559, not $3 — the difference is $1,556.
+ mayores | just curious, which 3 categories did I spend the most on in October? | mayores · en qué → motor: No: in October 2026 it was $1,559, not $3 — the difference is $1,556.
+ mayores | hi Faro, what two things do I spend most on? | mayores · en qué → motor: unknown
+ el-todo | disculpa, ¿cuánto se me fue invitando a los del trabajo? | el-todo · motor → el-todo · motor: No he sabido leer «disculpa cuánto se me fue invitando a los del trabajo» con lo que hay en tu libro, y no te 
+ el-todo | una pregunta: ¿cuánto gasté el día que vino mi suegra? | el-todo · motor → el-todo · motor: No he sabido leer «una pregunta cuánto gasté el día que vino mi suegra» con lo que hay en tu libro, y no te do
+ el-todo | hola Faro, ¿cuánto gasté el día que vino mi suegra? | el-todo · motor → motor: Hola. En este mes gastaste $709 (7 gastos).
+ el-todo | fíjate, ¿cuánto gasté cuando se me descompuso la refri? | el-todo · motor → el-todo · motor: No he sabido leer «fíjate cuánto gasté cuando se me descompuso la refri» con lo que hay en tu libro, y no te d
+ el-todo | hola Faro, ¿cuánto pagué por la mudanza en octubre? | el-todo · motor → motor: Hola. En octubre de 2026 gastaste $2,288 (15 gastos).
+ el-todo | ¿cuánto he gastado por culpa de la lluvia porfa? | motor → motor: No tengo nada anotado como «lluvia porfa»: ninguna categoría, concepto ni tienda de tu libro lleva ese nombre,
+ el-todo | fíjate, ¿cuánto se me fue por no cocinar en octubre? | el-todo · motor → el-todo · motor: No he sabido leer «fíjate cuánto se me fue por no cocinar» con lo que hay en tu libro, y no te doy todo lo que
+ el-todo | ¿cuánto pagué en impuestos porfa? | motor → motor: No tengo nada anotado como «impuestos porfa»: ninguna categoría, concepto ni tienda de tu libro lleva ese nomb
+ el-todo | ¿cuánto gasté a crédito porfa? | el-todo · motor → el-todo · motor: No he sabido leer «a crédito porfa» con lo que hay en tu libro, y no te doy todo lo que gastaste en ese tiempo
+ el-todo | una pregunta: ¿cuánto gasté a crédito? | el-todo · motor → el-todo · motor: No he sabido leer «una pregunta cuánto gasté a crédito» con lo que hay en tu libro, y no te doy todo lo que ga
+ el-todo | fíjate, ¿cuánto he gastado desde que nació la niña? | el-todo · motor → el-todo · motor: No he sabido leer «fíjate cuánto he gastado desde que nació la niña» con lo que hay en tu libro, y no te doy t
+ el-todo | hi Faro, how much did I pay for the move in October? | el-todo · motor → motor: Hello. In October 2026 you spent C$9,931 (13 expenses).
+ el-todo | hey, how much did I pay for the move in October? | el-todo · motor → motor: Hello. In October 2026 you spent C$9,931 (13 expenses).
+ el-todo | I need you to tell me how much did I spend over the holidays? | desde-fiesta → el-todo · motor: I don't know how to read "over the holidays" with what's in your book, and I won't hand you everything you spe
+ el-todo | excuse me, how much did I spend over the holidays? | desde-fiesta → el-todo · motor: I don't know how to read "excuse me how much did I spend over the holidays" with what's in your book, and I wo
+ el-todo | quick question: how much did I spend from being in a rush? | el-todo · motor → el-todo · motor: I don't know how to read "question how much did I spend from being in a rush" with what's in your book, and I 
+ el-todo | just curious, how much did I spend at the mall? | el-todo · motor → el-todo · motor: I don't know how to read "curious how much did I spend at the mall" with what's in your book, and I won't hand
+ el-todo | excuse me, how much did I spend online? | el-todo · motor → el-todo · motor: I don't know how to read "excuse me how much did I spend online" with what's in your book, and I won't hand yo
+ el-todo | quick question: how much came in from the raffle? | el-todo · motor → el-todo · motor: I don't know how to read "question how much came in from the raffle" with what's in your book, and I won't han
+ dobles-3 | ¿cuánto gasté en mi hijo y cuánto en taxi en octubre por favor? | dobles-2 · ajeno+normal → el-todo · motor: No he sabido leer «mi hijo» con lo que hay en tu libro, y no te doy todo lo que gastaste en ese tiempo como si
+ dobles-3 | disculpa, ¿cuánto gasté en pan en octubre y cuánto con mi hermana? | dobles-2 · normal+ajeno → motor: En octubre de 2026 gastaste $566 en Pan (4 gastos).
+ dobles-3 | ¿cuánto gasté en pan en octubre y cuánto con mi hermana, gracias? | dobles-2 · normal+ajeno → dobles-2 · normal+ajeno: En octubre de 2026 gastaste $566 en Pan (4 gastos). Lo otro («cuánto con mi hermana, gracias») no lo sé contes
+ dobles-3 | una pregunta: ¿cuándo y cuánto fue lo último que pagué de luz? | dobles-3 · cuándo y cuánto → motor: En este mes gastaste C$1,034 en Luz (1 gasto).
+ dobles-3 | hola Faro, ¿cuándo y cuánto fue lo último que pagué de luz? | dobles-3 · cuándo y cuánto → dobles-3 · normal + ultimos: Lo último en «Luz» fue el 8 de noviembre de 2026, hace 11 días: C$1,034. Lo otro («cuándo») no te lo he contes
+ dobles-3 | quiero saber ¿cuánto y cuándo fue lo último que pagué de gimnasio? | dobles-3 · cuándo y cuánto → dobles-3 · normal + ultimos: Lo último en «Gimnasio» fue el 16 de noviembre de 2026, hace 3 días: $87. Lo otro («cuánto») no te lo he conte
+ dobles-3 | necesito que me digas ¿cuánto y cuándo fue lo último que pagué de gimnasio? | dobles-3 · cuándo y cuánto → motor: Esto fue la última vez de eso: «Gimnasio», $87, el 16 de noviembre de 2026 (2026-11-16).
+ dobles-3 | ¿cuánto fue lo último que pagué de cine y cuánto gasté en total en octubre porfa? | dobles-2 · normal+normal → dobles-3 · ultimos + normal: Lo último en «Cine» fue el 14 de noviembre de 2026, hace 5 días: $155. Lo otro («cuánto gasté en total en octu
+ dobles-3 | ¿cuánto gasté en octubre y cuánto fue lo último que pagué de gasolina por favor? | dobles-3 · normal + ultimos → motor: En octubre de 2026 gastaste C$11,321 (12 gastos). En este mes gastaste C$2,306 en Gasolina (3 gastos).
+ dobles-3 | ayúdame con esto: ¿cuánto gasté en octubre y cuánto fue lo último que pagué de gasolina? | dobles-3 · normal + ultimos → motor: En octubre de 2026 gastaste C$11,321 (12 gastos). En este mes gastaste C$2,306 en Gasolina (3 gastos).
+ dobles-3 | ¿cuánto gasto en taxi a la semana y cuánto en total, gracias? | cada-semana-2 → dobles-3 · cada-semana-2 + normal: En «Taxi» gastas $29.91 a la semana, en promedio: $1,944 entre las 65 semanas de tu libro, con el primer mes y
+ dobles-3 | fíjate, ¿cuánto gasto en taxi a la semana y cuánto en total? | cada-semana-2 → motor: En esta semana gastaste $90 en Taxi (1 gasto).
+ dobles-3 | necesito que me digas ¿cuánto gasté en octubre y cuánto es la mitad de lo que gasté en septiembre? | dobles-3 · normal + trozo-de → motor: En octubre de 2026 gastaste $2,288 (15 gastos). En septiembre de 2026 tienes 11 movimientos de salida, que sum
+ dobles-3 | disculpa, ¿cuánto gasté en octubre y cuánto es la mitad de lo que gasté en septiembre? | dobles-3 · normal + trozo-de → el-todo · motor: No he sabido leer «disculpa» con lo que hay en tu libro, y no te doy todo lo que gastaste en ese tiempo como s
+ dobles-3 | ¿cuánto gasté en mi moto y cuánto en luz en octubre porfa? | dobles-3 · lo-mio · nada + normal → dobles-3 · lo-mio · nada + normal: No tengo nada anotado como «moto»: ninguna categoría, concepto ni tienda de tu libro lleva ese nombre, así que
+ dobles-3 | una pregunta: ¿cuánto gasté en mi moto y cuánto en luz en octubre? | dobles-3 · lo-mio · nada + normal → el-todo · motor: No he sabido leer «una pregunta cuánto gasté en mi moto» con lo que hay en tu libro, y no te doy todo lo que g
+ dobles-3 | ayúdame con esto: ¿cuánto gasté en taxi en septiembre y cuánto en mi camioneta? | dobles-3 · normal + lo-mio · nada → motor: En septiembre de 2026 gastaste C$439 en Taxi (3 gastos).
+ dobles-3 | fíjate, ¿cuánto gasté en octubre y cuánto gasté en octubre quitando el alquiler? | dobles-3 · normal + menos-eso → el-todo · motor: No he sabido leer «fíjate cuánto gasté en octubre y cuánto gasté en octubre quitando» con lo que hay en tu lib
+ dobles-3 | ¿cuánto gasté en octubre y cuáles fueron mis 3 gastos más grandes de octubre por favor? | dobles-3 · normal + mayores → motor: En octubre de 2026 gastaste $769 (10 gastos). Tu gasto más grande en octubre fue «Muebles»: $162, el 12 de oct
+ dobles-3 | disculpa, ¿cuánto me entró en septiembre? ¿y cuáles fueron mis 2 gastos más grandes de septiembre? | dobles-3 · normal + mayores → el-todo · motor: No he sabido leer «disculpa» con lo que hay en tu libro, y no te doy todo lo que te entró en ese tiempo como s
+ dobles-3 | ¿cuánto me entró en septiembre? ¿y cuáles fueron mis 2 gastos más grandes de septiembre, gracias? | dobles-3 · normal + mayores → motor: En septiembre de 2026 entraron C$17,694 (6 ingresos). Tu gasto más grande en septiembre fue «Gasolina»: C$766,
+ dobles-3 | una pregunta: ¿cuánto gana mi vecina y cuánto gasté en cerveza en octubre? | dobles-2 · ajeno+normal → motor: Eso es dinero de otra persona, y tu libro guarda solo lo tuyo: lo que ganas, lo que gastas, lo que ahorras y l
+ dobles-3 | necesito que me digas ¿cuánto gasté en taxi en octubre y cuánto gastó mi hermano? | dobles-2 · normal+ajeno → motor: En octubre de 2026 gastaste $250 en Taxi (3 gastos).
+ dobles-3 | ¿cuánto gasté este mes y estoy gastando de más porfa? | motor → el-todo · motor: No he sabido leer «porfa» con lo que hay en tu libro, y no te doy todo lo que gastaste en ese tiempo como si f
+ dobles-3 | ¿cuánto gasté en octubre y cuánto en septiembre, gracias? | dobles-2 · normal+normal → el-todo · motor: No he sabido leer «septiembre» con lo que hay en tu libro, y no te doy todo lo que gastaste en ese tiempo como
+ dobles-3 | fíjate, ¿cuánto gasté en octubre y cuánto en septiembre? | dobles-2 · normal+normal → el-todo · motor: No he sabido leer «fíjate cuánto gasté en octubre y cuánto en septiembre» con lo que hay en tu libro, y no te 
+ dobles-3 | I need you to tell me how much did I spend on my son and how much on fuel in October? | dobles-2 · ajeno+normal → historia: In October 2026 you spent $273 on Fuel (3 expenses).
+ dobles-3 | excuse me, how much did I spend on my son and how much on fuel in October? | dobles-2 · ajeno+normal → el-todo · motor: I don't know how to read "excuse me how much did I spend on my son" with what's in your book, and I won't hand
+ dobles-3 | how much did I spend on bread in October and how much with my sister, if you can? | dobles-2 · normal+ajeno → motor: In October 2026 you spent $558 on Bread (4 expenses).
+ dobles-3 | quick question: how much did I spend on bread in October and how much with my sister? | dobles-2 · normal+ajeno → motor: In October 2026 you spent $558 on Bread (4 expenses).
+ dobles-3 | help me out: when and how much was the last thing I paid for electricity? | dobles-3 · cuándo y cuánto → motor: In this month you spent $152 on Electricity (1 expense).
+ dobles-3 | I want to know when and how much was the last thing I paid for electricity? | dobles-3 · cuándo y cuánto → dobles-3 · normal + ultimos: The last one on "Electricity" was on November 9, 2026, 10 days ago: $152. I haven't answered the other part ("
+ dobles-3 | just curious, how much and when was the last thing I paid for gym? | dobles-3 · cuándo y cuánto → motor: This was the last time of that: "Gym", $147, on November 13, 2026 (2026-11-13).
+ dobles-3 | can you tell me how much and when was the last thing I paid for gym? | dobles-3 · cuándo y cuánto → dobles-3 · normal + ultimos: The last one on "Gym" was on November 13, 2026, 6 days ago: $147. I haven't answered the other part ("how much
+ dobles-3 | how much was the last thing I paid for movies and how much did I spend in October please? | motor → dobles-3 · ultimos + normal: The last one on "Movies" was on November 17, 2026, 2 days ago: $153. I haven't answered the other part ("how m
+ dobles-3 | excuse me, how much did I spend in October and how much was the last thing I paid for medicine? | dobles-3 · normal + ultimos → el-todo · motor: I don't know how to read "excuse" with what's in your book, and I won't hand you everything you spent over tha
+ dobles-3 | how much did I spend in October and how much was the last thing I paid for medicine, thanks? | dobles-3 · normal + ultimos → motor: In October 2026 you spent $1,444 (10 expenses). In this month you spent $199 on Medicine (2 expenses).
+ dobles-3 | quick question: how much do I spend on taxi a week and how much in total? | cada-semana-2 → motor: In this week you spent C$98 on Taxi (1 expense).
+ dobles-3 | hi Faro, how much do I spend on taxi a week and how much in total? | cada-semana-2 → motor: Hello. In this week you spent C$98 on Taxi (1 expense).
+ dobles-3 | I need you to tell me how much came in in October and how much do I spend on fuel a week? | dobles-3 · normal + cada-semana-2 → motor: $3,776 came in October 2026 (5 incomes). In this week you spent $98 on Fuel (1 expense).
+ dobles-3 | how much did I spend in October and how much is half of what I spent in September, if you can? | dobles-3 · normal + trozo-de → el-todo · motor: I don't know how to read "half of what I spent in September" with what's in your book, and I won't hand you ev
+ dobles-3 | how much did I spend on my motorcycle and how much on beer in October please? | dobles-3 · lo-mio · nada + normal → dobles-3 · lo-mio · nada + normal: I have nothing recorded as "motorcycle": no category, concept or store in your book carries that name, so I wo
+ dobles-3 | help me out: how much did I spend on my motorcycle and how much on beer in October? | dobles-3 · lo-mio · nada + normal → el-todo · motor: I don't know how to read "my motorcycle" with what's in your book, and I won't hand you everything you spent o
+ dobles-3 | how much did I spend on taxi in September and how much on my truck, thanks? | dobles-3 · normal + lo-mio · nada → dobles-3 · normal + lo-mio · nada: In September 2026 you spent C$406 on Taxi (3 expenses). I have nothing recorded as "truck thanks": no category
+ dobles-3 | just curious, how much did I spend on taxi in September and how much on my truck? | dobles-3 · normal + lo-mio · nada → motor: In September 2026 you spent C$406 on Taxi (3 expenses).
+ dobles-3 | I need you to tell me how much did I spend in October and what were my 3 biggest expenses in October? | dobles-3 · normal + mayores → motor: In October 2026 you spent $1,559 (13 expenses). Your biggest expense in October was "Laundry": $145, on Octobe
+ dobles-3 | excuse me, how much did I spend in October and what were my 3 biggest expenses in October? | dobles-3 · normal + mayores → el-todo · motor: I don't know how to read "excuse" with what's in your book, and I won't hand you everything you spent over tha
+ dobles-3 | how much came in in September? and what were my 2 biggest expenses in September, if you can? | dobles-3 · normal + mayores → motor: $2,838 came in September 2026 (5 incomes). Your biggest expense in September was "Furniture": $193, on Septemb
+ dobles-3 | quick question: how much came in in September? and what were my 2 biggest expenses in September? | dobles-3 · normal + mayores → el-todo · motor: I don't know how to read "question" with what's in your book, and I won't hand you everything that came in ove
+ dobles-3 | help me out: how much does my neighbor make and how much did I spend on beer in October? | dobles-2 · ajeno+normal → motor: That's someone else's money, and your book only holds yours: what you earn, what you spend, what you save and 
+ dobles-3 | just curious, how much did I spend on laundry in October and how much did my brother spend? | dobles-2 · normal+ajeno → motor: In October 2026 you spent $289 on Laundry (2 expenses).
+ dobles-3 | how much did I spend this month and am I overspending please? | dobles-3 · normal + ritmo · nivel → dobles-2 · normal+normal: In this month you spent $888 (7 expenses). I haven't answered the other part ("am I overspending please").
+ dobles-3 | excuse me, how long since I bought bread and how much did I spend on bread in October? | dobles-3 · lo-mio · hace + normal → motor: In October 2026 you spent $558 on Bread (4 expenses).
+ dobles-3 | how long since I bought bread and how much did I spend on bread in October, thanks? | dobles-3 · lo-mio · hace + normal → dobles-3 · lo-mio · hace + normal: The last one on "Bread" was on November 18, 2026, yesterday: $151. I haven't answered the other part ("how muc
+ dobles-3 | quick question: how much did I spend in October and how much in September? | dobles-2 · normal+normal → el-todo · motor: I don't know how to read "question how much did I spend in October and how much in September" with what's in y
+ dobles-3 | I need you to tell me how much came in in October and how much went out? | dobles-2 · normal+normal → motor: $3,776 came in October 2026 (5 incomes). $888 went out this month across spending, set-asides and debts. $3,47
+ menos-eso | ¿cuánto gasté en octubre sin contar el alquiler ni la luz por favor? | menos-eso → motor: En octubre de 2026 gastaste C$875 en Luz (1 gasto). Sin contar «Alquiler» (C$0).
+ menos-eso | disculpa, ¿cuánto gasté en septiembre sin pan y sin cerveza? | motor → el-todo · motor: No he sabido leer «disculpa» con lo que hay en tu libro, y no te doy todo lo que gastaste en ese tiempo como s
+ menos-eso | una pregunta: quitando el gimnasio y el taxi, ¿cuánto gasté en octubre? | menos-eso → el-todo · motor: No he sabido leer «una pregunta quitando» con lo que hay en tu libro, y no te doy todo lo que gastaste en ese 
+ menos-eso | hola Faro, quitando el gimnasio y el taxi, ¿cuánto gasté en octubre? | menos-eso → motor: Hola. En octubre de 2026 gastaste $404 (5 gastos): Gimnasio $154, Taxi $250.
+ menos-eso | quiero saber ¿cuánto llevo gastado este mes sin la gasolina ni las medicinas? | menos-eso → motor: En este mes gastaste C$895 en Medicinas (2 gastos). Sin contar «Gasolina» (C$0).
+ menos-eso | necesito que me digas ¿cuánto llevo gastado este mes sin la gasolina ni las medicinas? | menos-eso → motor: En este mes gastaste C$895 en Medicinas (2 gastos). Sin contar «Gasolina» (C$0).
+ menos-eso | me puedes decir ¿cuánto gasté en octubre aparte del alquiler, el teléfono y el internet? | menos-eso → motor: En Octubre apartaste $0. En ahorros en total tienes $0.
+ menos-eso | ¿cuánto gasté en octubre aparte del alquiler, el teléfono y el internet porfa? | menos-eso → motor: En Octubre apartaste $0. En ahorros en total tienes $0.
+ menos-eso | ¿cuánto gasté en octubre descontando el alquiler por favor? | menos-eso → motor: En octubre de 2026 gastaste C$5,200 en Alquiler (1 gasto).
+ menos-eso | ayúdame con esto: ¿cuánto gasté en octubre descontando el alquiler? | menos-eso → motor: En octubre de 2026 gastaste C$5,200 en Alquiler (1 gasto).
+ menos-eso | si le quito el colegio, ¿cuánto gasté en octubre, gracias? | menos-eso → motor: En octubre de 2026 gastaste $328 en Colegio (1 gasto).
+ menos-eso | fíjate, si le quito el colegio, ¿cuánto gasté en octubre? | menos-eso → motor: En octubre de 2026 gastaste $328 en Colegio (1 gasto).
+ menos-eso | hola Faro, ¿cuánto gasté en septiembre además del taxi? | menos-eso → motor: Hola. En septiembre de 2026 gastaste $222 en Taxi (3 gastos).
+ menos-eso | necesito que me digas ¿cuánto gasté este mes en todo menos taxi? | menos-eso → motor: Hecho: eso no se toca, y el plan se hace con lo demás. Tu Queda es C$1,578, el colchón C$0 y la deuda C$0. El 
+ menos-eso | disculpa, ¿cuánto gasté este mes en todo menos taxi? | menos-eso → motor: Hecho: eso no se toca, y el plan se hace con lo demás. Tu Queda es C$1,578, el colchón C$0 y la deuda C$0. El 
+ menos-eso | sacando el pan, ¿cuánto llevo gastado este mes porfa? | menos-eso → motor: En este mes gastaste $606 en Pan (4 gastos).
+ menos-eso | una pregunta: sacando el pan, ¿cuánto llevo gastado este mes? | menos-eso → motor: En este mes gastaste $606 en Pan (4 gastos).
+ menos-eso | ayúdame con esto: ¿cuánto gasté este año fuera del gimnasio? | menos-eso → motor: En este año gastaste $1,260 en Gimnasio (22 gastos).
+ menos-eso | quiero saber ¿cuánto gasté este año fuera del gimnasio? | menos-eso → motor: En este año gastaste $1,260 en Gimnasio (22 gastos).
+ menos-eso | fíjate, ¿cuánto gasté en octubre en cosas que no sean gasolina? | menos-eso → motor: En octubre de 2026 gastaste C$2,555 en Gasolina (3 gastos).
+ menos-eso | me puedes decir ¿cuánto gasté en octubre en cosas que no sean gasolina? | menos-eso → motor: En octubre de 2026 gastaste C$2,555 en Gasolina (3 gastos).
+ menos-eso | ¿cuánto se me fue en septiembre dejando fuera el cine por favor? | menos-eso → motor: En septiembre de 2026 gastaste $269 en Cine (2 gastos).
+ menos-eso | disculpa, ¿cuánto gasté en octubre a excepción de los muebles? | menos-eso → motor: En octubre de 2026 gastaste $162 en Muebles (1 gasto).
+ menos-eso | ¿cuánto gasté en octubre a excepción de los muebles, gracias? | menos-eso → menos-eso: En octubre de 2026 gastaste $607 (9 gastos). Sin contar «Muebles» ($162). No tengo nada anotado como «gracias»
+ menos-eso | una pregunta: ¿cuánto gasto al mes sin el alquiler? | menos-eso · al mes → motor: Ese precio no está en tu libro: tu libro guarda lo que tú pagaste por tus cosas, no los precios de la calle ni
+ menos-eso | hola Faro, ¿cuánto gasto al mes sin el alquiler? | menos-eso · al mes → motor: Hola. Ese precio no está en tu libro: tu libro guarda lo que tú pagaste por tus cosas, no los precios de la ca
+ menos-eso | quiero saber aparte del colegio, ¿cuánto gasto cada mes? | menos-eso · al mes → motor: No tienes apartado anotado en ningún mes: sin líneas de ahorro no hay un promedio que medir — no es que aparte
+ menos-eso | necesito que me digas aparte del colegio, ¿cuánto gasto cada mes? | menos-eso · al mes → motor: No tienes apartado anotado en ningún mes: sin líneas de ahorro no hay un promedio que medir — no es que aparte
+ menos-eso | me puedes decir ¿cuánto gasto por mes sin contar taxi ni luz? | menos-eso · al mes → motor: En este mes gastaste $95 en Luz (1 gasto). Sin contar «Taxi» ($0).
+ menos-eso | ¿cuánto gasto por mes sin contar taxi ni luz porfa? | menos-eso · al mes → motor: En este mes gastaste $95 en Luz (1 gasto). Sin contar «Taxi» ($0).
+ menos-eso | ¿cuánto gasté en casa en octubre sin el alquiler ni el internet por favor? | menos-eso → motor: En octubre de 2026 gastaste C$640 en Internet (1 gasto). Sin contar «Alquiler» (C$0).
+ menos-eso | ayúdame con esto: ¿cuánto gasté en casa en octubre sin el alquiler ni el internet? | menos-eso → motor: En octubre de 2026 gastaste C$640 en Internet (1 gasto). Sin contar «Alquiler» (C$0).
+ menos-eso | ¿cuánto gasté en casa en octubre fuera del seguro, gracias? | menos-eso → menos-eso: En octubre de 2026 gastaste $453 en «Casa» (3 gastos). Sin contar «Seguro» ($62). No tengo nada anotado como «
+ menos-eso | fíjate, ¿cuánto gasté en casa en octubre fuera del seguro? | menos-eso → motor: En octubre de 2026 gastaste $62 en Seguro (1 gasto).
+ menos-eso | hola Faro, ¿cuánto gasté en octubre quitando el helado? | menos-eso → motor: Hola. En octubre de 2026 gastaste C$11,321 (12 gastos).
+ menos-eso | necesito que me digas ¿cuánto gasté en septiembre aparte de los juguetes? | menos-eso → motor: En Septiembre apartaste $0. En ahorros en total tienes $0.
+ menos-eso | disculpa, ¿cuánto gasté en septiembre aparte de los juguetes? | menos-eso → motor: En Septiembre apartaste $0. En ahorros en total tienes $0.
+ menos-eso | ¿cuánto gasté el mes pasado restando la lavandería porfa? | menos-eso → motor: En el mes pasado gastaste $293 en Lavandería (2 gastos).
+ menos-eso | una pregunta: ¿cuánto gasté el mes pasado restando la lavandería? | menos-eso → motor: En el mes pasado gastaste $293 en Lavandería (2 gastos).
+ menos-eso | help me out: how much did I spend in October not counting rent or electricity? | menos-eso → motor: In October 2026 you spent $114 on Electricity (1 expense). Not counting "Rent" ($0).
+ menos-eso | I want to know how much did I spend in October not counting rent or electricity? | menos-eso → motor: In October 2026 you spent $114 on Electricity (1 expense). Not counting "Rent" ($0).
+ menos-eso | just curious, how much did I spend in September without beer and without soap? | motor → el-todo · motor: I don't know how to read "curious" with what's in your book, and I won't hand you everything you spent over th
+ menos-eso | leaving out gym and bread, how much did I spend in October please? | menos-eso → el-todo · motor: I don't know how to read "leaving" with what's in your book, and I won't hand you everything you spent over th
+ menos-eso | excuse me, how much have I spent this month without fuel or medicine? | menos-eso → motor: In this month you spent $199 on Medicine (2 expenses). Not counting "Fuel" ($0).
+ menos-eso | how much have I spent this month without fuel or medicine, thanks? | menos-eso → motor: In this month you spent $199 on Medicine (2 expenses). Not counting "Fuel" ($0).
+ menos-eso | quick question: how much did I spend in October apart from rent, phone and internet? | menos-eso → motor: In October 2026 you spent C$560 on Internet (1 expense).
+ menos-eso | hi Faro, how much did I spend in October apart from rent, phone and internet? | menos-eso → motor: Hello. In October 2026 you spent C$560 on Internet (1 expense).
+ menos-eso | I want to know how much did I spend in October besides rent? | menos-eso → motor: In October 2026 you spent $640 on Rent (1 expense).
+ menos-eso | I need you to tell me how much did I spend in October besides rent? | menos-eso → motor: In October 2026 you spent $640 on Rent (1 expense).
+ menos-eso | can you tell me if I take out school, how much did I spend in October? | menos-eso → motor: No account covers C$3,587 without touching what's set aside: that's the first thing to know before choosing on
+ menos-eso | if I take out school, how much did I spend in October, if you can? | menos-eso → motor: No account covers C$3,587 without touching what's set aside: that's the first thing to know before choosing on
+ menos-eso | how much did I spend in September other than laundry please? | menos-eso → motor: In September 2026 you spent $269 on Laundry (2 expenses).
+ menos-eso | help me out: how much did I spend in September other than laundry? | menos-eso → motor: In September 2026 you spent $269 on Laundry (2 expenses).
+ menos-eso | how much did I spend this month on everything but fuel, thanks? | menos-eso → menos-eso: In this month you spent $598 (4 expenses). Not counting "Fuel" ($290). I have nothing recorded as "thanks", so
+ menos-eso | just curious, how much did I spend this month on everything but fuel? | menos-eso → motor: In this month you spent $290 on Fuel (3 expenses).
+ menos-eso | hi Faro, aside from taxi, how much have I spent this month? | menos-eso → motor: Hello. In this month you spent C$283 on Taxi (3 expenses).
+ menos-eso | I need you to tell me how much did I spend this year outside of the gym? | menos-eso → motor: In this year you spent $2,137 on Gym (22 expenses).
+ menos-eso | excuse me, how much did I spend this year outside of the gym? | menos-eso → motor: In this year you spent $2,137 on Gym (22 expenses).
+ menos-eso | how much did I spend in October on things that aren't medicine, if you can? | menos-eso → motor: In October 2026 you spent $187 on Medicine (2 expenses).
+ menos-eso | quick question: how much did I spend in October on things that aren't medicine? | menos-eso → motor: In October 2026 you spent $187 on Medicine (2 expenses).
+ menos-eso | help me out: taking out beer, how much went out in September? | menos-eso → motor: C$4,859 went out this month across spending, set-asides and debts. C$18,773 came in, so the month subtraction 
+ menos-eso | I want to know taking out beer, how much went out in September? | menos-eso → motor: C$4,859 went out this month across spending, set-asides and debts. C$18,773 came in, so the month subtraction 
+ menos-eso | just curious, how much did I spend in October apart from movies? | menos-eso → motor: In October 2026 you spent $285 on Movies (2 expenses).
+ menos-eso | can you tell me how much did I spend in October apart from movies? | menos-eso → motor: In October 2026 you spent $285 on Movies (2 expenses).
+ menos-eso | how much do I spend a month without rent please? | menos-eso · al mes → motor: In this month you spent $888 (7 expenses). Not counting "Rent" ($0).
+ menos-eso | excuse me, apart from school, how much do I spend each month? | menos-eso · al mes → motor: School · month by month:  2026 C$4,245 · October 2026 C$2,008 · November 2026 C$3,587. Three-month total: C$9,
+ menos-eso | apart from school, how much do I spend each month, thanks? | menos-eso · al mes → motor: School · month by month:  2026 C$4,245 · October 2026 C$2,008 · November 2026 C$3,587. Three-month total: C$9,
+ menos-eso | quick question: how much do I spend per month not counting bread or gym? | menos-eso · al mes → motor: In this month you spent $293 on Gym (2 expenses). Not counting "Bread" ($0).
+ menos-eso | hi Faro, how much do I spend per month not counting bread or gym? | menos-eso · al mes → motor: Hello. In this month you spent $293 on Gym (2 expenses). Not counting "Bread" ($0).
+ menos-eso | I want to know how much did I spend on home in October without rent or internet? | menos-eso → motor: In October 2026 you spent C$2,640 (3 expenses): Home C$2,640, Internet C$0. Not counting "Rent" (C$4,100).
+ menos-eso | I need you to tell me how much did I spend on home in October without rent or internet? | menos-eso → motor: In October 2026 you spent C$2,640 (3 expenses): Home C$2,640, Internet C$0. Not counting "Rent" (C$4,100).
+ menos-eso | can you tell me how much did I spend on home in October other than insurance? | menos-eso → motor: In October 2026 you spent $154 (3 expenses): Home $154, Other $0, Insurance $0.
+ menos-eso | how much did I spend on home in October other than insurance, if you can? | menos-eso → motor: In October 2026 you spent $154 (3 expenses): Home $154, Other $0, Insurance $0.
+ menos-eso | how much did I spend in October besides ice cream please? | menos-eso → menos-eso: In October 2026 you spent $1,444 (10 expenses). I have nothing recorded as "ice cream please", so there's noth
+ menos-eso | help me out: how much did I spend in October besides ice cream? | menos-eso → el-todo · motor: I don't know how to read "besides ice cream" with what's in your book, and I won't hand you everything you spe
+ menos-eso | how much did I spend in September apart from toys, thanks? | menos-eso → motor: You have no movements under "Toys": none is recorded anywhere in your book, so there's nothing to add up in Se
+ menos-eso | just curious, how much did I spend in September apart from toys? | menos-eso → motor: You have no movements under "Toys": none is recorded anywhere in your book, so there's nothing to add up in Se
+ menos-eso | hi Faro, how much did I spend last month leaving out taxi? | menos-eso → motor: Hello. In last month you spent C$317 on Taxi (3 expenses).
+ lo-mio | disculpa, ¿cuánto llevo gastado en mi jardín este año? | lo-mio · nada → el-todo · motor: No he sabido leer «disculpa cuánto llevo gastado en mi jardín» con lo que hay en tu libro, y no te doy todo lo
+ lo-mio | una pregunta: ¿cuánto he gastado en mi negocio en octubre? | lo-mio · nada → el-todo · motor: No he sabido leer «una pregunta cuánto he gastado en mi negocio» con lo que hay en tu libro, y no te doy todo 
+ lo-mio | hola Faro, ¿cuánto he gastado en mi negocio en octubre? | lo-mio · nada → motor: Hola. En octubre de 2026 gastaste $769 (10 gastos).
+ lo-mio | necesito que me digas ¿cuánto se me ha ido en mis hobbies? | lo-mio · nada → el-todo · motor: No he sabido leer «mis hobbies» con lo que hay en tu libro, y no te doy todo lo que gastaste en ese tiempo com
+ lo-mio | me puedes decir ¿cuánto he metido en mi finca? | lo-mio · nada → motor: En este mes gastaste $1,550 (10 gastos).
+ lo-mio | ¿cuánto he metido en mi finca porfa? | lo-mio · nada → lo-mio · nada: No tengo nada anotado como «finca porfa»: ninguna categoría, concepto ni tienda de tu libro lleva ese nombre, 
+ lo-mio | ayúdame con esto: ¿cuánto me cuesta mi bicicleta al mes? | lo-mio · nada → motor: unknown
+ lo-mio | fíjate, ¿cuánto gastamos en nuestra boda? | lo-mio · nada → motor: unknown
+ lo-mio | hola Faro, dime cuánto pagué por mi computadora | lo-mio · nada → motor: Hola. En este mes gastaste $1,550 (10 gastos).
+ lo-mio | necesito que me digas ¿cuánto gasté en mis tatuajes en septiembre? | lo-mio · nada → el-todo · motor: No he sabido leer «mis tatuajes» con lo que hay en tu libro, y no te doy todo lo que gastaste en ese tiempo co
+ lo-mio | disculpa, ¿cuánto gasté en mis tatuajes en septiembre? | lo-mio · nada → el-todo · motor: No he sabido leer «disculpa cuánto gasté en mis tatuajes» con lo que hay en tu libro, y no te doy todo lo que 
+ lo-mio | ¿cuánto he invertido en mi tienda porfa? | lo-mio · nada → lo-mio · nada: No tengo nada anotado como «tienda porfa»: ninguna categoría, concepto ni tienda de tu libro lleva ese nombre,
+ lo-mio | una pregunta: ¿cuánto he invertido en mi tienda? | lo-mio · nada → motor: unknown
+ lo-mio | ayúdame con esto: ¿cuánto gasto en mi barco? | lo-mio · nada → el-todo · motor: No he sabido leer «mi barco» con lo que hay en tu libro, y no te doy todo lo que gastaste en ese tiempo como s
+ lo-mio | fíjate, ¿hace cuánto no pago la luz? | lo-mio · hace → motor: En este mes gastaste C$1,034 en Luz (1 gasto).
+ lo-mio | me puedes decir ¿hace cuánto no pago la luz? | lo-mio · hace → motor: En este mes gastaste C$1,034 en Luz (1 gasto).
+ lo-mio | ¿hace cuánto que no compro medicinas por favor? | lo-mio · hace → motor: En este mes gastaste C$895 en Medicinas (2 gastos).
+ lo-mio | disculpa, ¿cuánto hace que no gasto en cine? | lo-mio · hace → motor: En este mes gastaste $309 en Cine (2 gastos).
+ lo-mio | ¿cuánto hace que no gasto en cine, gracias? | lo-mio · hace → motor: En este mes gastaste $309 en Cine (2 gastos).
+ lo-mio | una pregunta: ¿cuántos días llevo sin comprar cerveza? | lo-mio · hace → motor: Este mes tienes 10 compras anotadas.
+ lo-mio | hola Faro, ¿cuántos días llevo sin comprar cerveza? | lo-mio · hace → motor: Hola. Este mes tienes 10 compras anotadas.
+ lo-mio | necesito que me digas ¿desde cuándo no pago el gimnasio? | lo-mio · hace → motor: Eso no está en tu libro: no tienes una deuda anotada con «Gimnasio». Si le debes, anótala y te llevo la cuenta
+ lo-mio | me puedes decir ¿hace mucho que no compro pan? | lo-mio · hace → motor: unknown
+ lo-mio | ¿hace mucho que no compro pan porfa? | lo-mio · hace → motor: unknown
+ lo-mio | ¿hace cuánto pagué el internet por favor? | lo-mio · hace → motor: En este mes gastaste $0 en Internet (0 gastos).
+ lo-mio | ayúdame con esto: ¿hace cuánto pagué el internet? | lo-mio · hace → motor: En este mes gastaste $0 en Internet (0 gastos).
+ lo-mio | ¿cuánto tiempo llevo sin gastar en taxi, gracias? | lo-mio · hace → motor: Si dejaras de gastar en eso, juntarías C$378.73 al mes — C$4,544.76 en un año.
+ lo-mio | fíjate, ¿cuánto tiempo llevo sin gastar en taxi? | lo-mio · hace → motor: Si dejaras de gastar en eso, juntarías C$378.73 al mes — C$4,544.76 en un año.
+ lo-mio | hola Faro, ¿hace cuánto no echo gasolina? | lo-mio · hace → motor: Hola. En este mes gastaste C$2,306 en Gasolina (3 gastos).
+ lo-mio | necesito que me digas ¿hace cuánto no compro flores? | lo-mio · hace, sin anotar → motor: unknown
+ lo-mio | disculpa, ¿hace cuánto no compro flores? | lo-mio · hace, sin anotar → motor: unknown
+ lo-mio | ¿cuánto tiempo hace que no pago el cable porfa? | lo-mio · hace, sin anotar → lo-mio · hace, sin anotar: No tengo nada anotado como «cable porfa», así que no hay última vez que darte. Si lo anotas con otro nombre, p
+ lo-mio | una pregunta: ¿cuánto tiempo hace que no pago el cable? | lo-mio · hace, sin anotar → motor: unknown
+ lo-mio | help me out: how much did I spend on my truck? | lo-mio · nada → el-todo · motor: I don't know how to read "my truck" with what's in your book, and I won't hand you everything you spent over t
+ lo-mio | I want to know how much did I spend on my truck? | lo-mio · nada → el-todo · motor: I don't know how to read "my truck" with what's in your book, and I won't hand you everything you spent over t
+ lo-mio | just curious, how much have I spent on my garden this year? | lo-mio · nada → motor: unknown
+ lo-mio | can you tell me how much have I spent on my garden this year? | lo-mio · nada → motor: unknown
+ lo-mio | excuse me, how much has gone on my hobbies? | lo-mio · nada → motor: unknown
+ lo-mio | how much has gone on my hobbies, thanks? | lo-mio · nada → lo-mio · nada: I have nothing recorded as "hobbies thanks": no category, concept or store in your book carries that name, so 
+ lo-mio | quick question: how much have I sunk into my farm? | lo-mio · nada → motor: unknown
+ lo-mio | hi Faro, how much have I sunk into my farm? | lo-mio · nada → motor: unknown
+ lo-mio | I want to know how much does my bike cost me a month? | lo-mio · nada → motor: unknown
+ lo-mio | I need you to tell me how much does my bike cost me a month? | lo-mio · nada → motor: unknown
+ lo-mio | can you tell me how much did we spend on our wedding? | lo-mio · nada → motor: unknown
+ lo-mio | how much did we spend on our wedding, if you can? | lo-mio · nada → motor: unknown
+ lo-mio | help me out: tell me how much I paid for my computer | lo-mio · nada → motor: unknown
+ lo-mio | how much did I spend on my tattoos in September, thanks? | lo-mio · nada → lo-mio · nada: I have nothing recorded as "tattoos thanks": no category, concept or store in your book carries that name, so 
+ lo-mio | just curious, how much did I spend on my tattoos in September? | lo-mio · nada → el-todo · motor: I don't know how to read "curious how much did I spend on my tattoos" with what's in your book, and I won't ha
+ lo-mio | I need you to tell me how much do I spend on my boat? | lo-mio · nada → el-todo · motor: I don't know how to read "my boat" with what's in your book, and I won't hand you everything you spent over th
+ lo-mio | excuse me, how much do I spend on my boat? | lo-mio · nada → el-todo · motor: I don't know how to read "excuse me how much do I spend on my boat" with what's in your book, and I won't hand
+ lo-mio | how long since I paid for electricity, if you can? | lo-mio · hace → motor: unknown
+ lo-mio | quick question: how long since I paid for electricity? | lo-mio · hace → motor: unknown
+ lo-mio | help me out: how long has it been since I bought medicine? | lo-mio · hace → motor: On Medicine you have $199 in this month (2 entries).
+ lo-mio | I want to know how long has it been since I bought medicine? | lo-mio · hace → motor: On Medicine you have $199 in this month (2 entries).
+ lo-mio | just curious, how many days since I spent on movies? | lo-mio · hace → motor: unknown
+ lo-mio | can you tell me how many days since I spent on movies? | lo-mio · hace → motor: On Movies you have $305 in this month (2 entries).
+ lo-mio | how many days have I gone without buying beer please? | lo-mio · hace → motor: If you stopped spending on that, you'd keep C$542.80 a month — C$6,513.60 in a year.
+ lo-mio | excuse me, how long has it been since I last paid for the gym? | lo-mio · hace → motor: unknown
+ lo-mio | how long has it been since I last paid for the gym, thanks? | lo-mio · hace → motor: unknown
+ lo-mio | quick question: has it been long since I bought bread? | lo-mio · hace → motor: On Bread you have $598 in this month (4 entries).
+ lo-mio | hi Faro, has it been long since I bought bread? | lo-mio · hace → motor: Hello. On Bread you have $598 in this month (4 entries).
+ lo-mio | I want to know how long ago did I pay the internet? | lo-mio · hace → motor: Not yet: "Internet" is still to pay — $52, due November 22, 2026.
+ lo-mio | I need you to tell me how long ago did I pay the internet? | lo-mio · hace → motor: Not yet: "Internet" is still to pay — $52, due November 22, 2026.
+ lo-mio | can you tell me how long have I gone without spending on taxi? | lo-mio · hace → motor: If you stopped spending on that, you'd keep C$327 a month — C$3,924 in a year.
+ lo-mio | how long have I gone without spending on taxi, if you can? | lo-mio · hace → motor: If you stopped spending on that, you'd keep C$327 a month — C$3,924 in a year.
+ lo-mio | how long since I bought soap please? | lo-mio · hace → motor: unknown
+ lo-mio | help me out: how long since I bought soap? | lo-mio · hace → motor: unknown
+ lo-mio | how long since I bought flowers, thanks? | lo-mio · hace, sin anotar → lo-mio · hace, sin anotar: I have nothing recorded as "flowers thanks", so there's no last time to give you. If you record it under anoth
+ lo-mio | just curious, how long since I bought flowers? | lo-mio · hace, sin anotar → motor: unknown
+ lo-mio | hi Faro, how long has it been since I paid for cable? | lo-mio · hace, sin anotar → motor: unknown
+ ritmo | ¿estoy gastando de más por favor? | ritmo · nivel → motor: unknown
+ ritmo | disculpa, ¿me estoy pasando con los gastos? | ritmo · nivel → motor: unknown
+ ritmo | ¿me estoy pasando con los gastos, gracias? | ritmo · nivel → motor: unknown
+ ritmo | una pregunta: ¿se me está yendo la mano este mes? | ritmo · nivel → motor: unknown
+ ritmo | hola Faro, ¿se me está yendo la mano este mes? | ritmo · nivel → motor: unknown
+ ritmo | me puedes decir ¿voy muy alto de gastos este mes? | ritmo · nivel → motor: Este mes: gastaste $1,550 en 10 movimientos. Lo mayor: Alimentos $606 · Gastos hormiga $317 · Entretenimiento 
+ ritmo | ¿voy muy alto de gastos este mes porfa? | ritmo · nivel → el-todo · motor: No he sabido leer «porfa» con lo que hay en tu libro, y no te doy todo lo que gastaste en ese tiempo como si f
+ ritmo | oye, ¿crees que estoy gastando más de la cuenta por favor? | ritmo · nivel → motor: unknown
+ ritmo | ayúdame con esto: oye, ¿crees que estoy gastando más de la cuenta? | ritmo · nivel → motor: unknown
+ ritmo | ¿es mucho lo que llevo gastado, gracias? | ritmo · nivel → motor: No debes nada con saldo en tu libro, así que no: no es mucho.
+ ritmo | fíjate, ¿es mucho lo que llevo gastado? | ritmo · nivel → motor: No debes nada con saldo en tu libro, así que no: no es mucho.
+ ritmo | hola Faro, ¿me estoy pasando de la raya? | ritmo · nivel → motor: unknown
+ ritmo | necesito que me digas ¿estoy gastando más de lo normal? | ha-subido · nada → motor: unknown
+ ritmo | disculpa, ¿estoy gastando más de lo normal? | ha-subido · nada → motor: unknown
+ ritmo | ¿cómo cierro el mes porfa? | ritmo · cierre → motor: unknown
+ ritmo | una pregunta: ¿cómo cierro el mes? | ritmo · cierre → motor: unknown
+ ritmo | ayúdame con esto: ¿con cuánto cierro este mes? | ritmo · cierre → motor: Este mes: gastaste $709 en 7 movimientos. Lo mayor: Transporte $267 · Casa $174 · Personales $173.
+ ritmo | quiero saber ¿con cuánto cierro este mes? | ritmo · cierre → motor: Este mes: gastaste $709 en 7 movimientos. Lo mayor: Transporte $267 · Casa $174 · Personales $173.
+ ritmo | fíjate, si sigo así, ¿cómo termino el mes? | ritmo · cierre → motor: Al ritmo que llevas, cerrarías el mes en $2,447.37 de gasto — por encima del cierre real del mes pasado ($2,28
+ ritmo | me puedes decir si sigo así, ¿cómo termino el mes? | ritmo · cierre → motor: Al ritmo que llevas, cerrarías el mes en $2,447.37 de gasto — por encima del cierre real del mes pasado ($2,28
+ ritmo | a este paso, ¿cómo acabo el mes por favor? | ritmo · cierre → motor: Al ritmo que llevas, cerrarías el mes en C$7,236.32 de gasto — por debajo del cierre real del mes pasado (C$11
+ ritmo | disculpa, ¿cómo va a terminar este mes? | ritmo · cierre → motor: Al ritmo que llevas, cerrarías el mes en $1,119.47 de gasto — por encima del cierre real del mes pasado ($769)
+ ritmo | ¿cómo va a terminar este mes, gracias? | ritmo · cierre → motor: Al ritmo que llevas, cerrarías el mes en $1,119.47 de gasto — por encima del cierre real del mes pasado ($769)
+ ritmo | una pregunta: si sigo gastando así, ¿con cuánto quedo a fin de mes? | ritmo · cierre → motor: En tus ahorros constan C$0 y tu libro no trae ningún apartado anotado: sin un ritmo medido no hay proyección q
+ ritmo | hola Faro, si sigo gastando así, ¿con cuánto quedo a fin de mes? | ritmo · cierre → motor: Hola. En tus ahorros constan C$0 y tu libro no trae ningún apartado anotado: sin un ritmo medido no hay proyec
+ ritmo | quiero saber ¿cómo voy a cerrar el mes si voy a este ritmo? | ritmo · cierre → motor: Al ritmo que llevas, cerrarías el mes en $2,447.37 de gasto — por encima del cierre real del mes pasado ($2,28
+ ritmo | necesito que me digas ¿cómo voy a cerrar el mes si voy a este ritmo? | ritmo · cierre → motor: Al ritmo que llevas, cerrarías el mes en $2,447.37 de gasto — por encima del cierre real del mes pasado ($2,28
+ ritmo | me puedes decir ¿cuánto me va a quedar a fin de mes? | ritmo · queda → motor: Al ritmo que llevas, cerrarías el mes en $1,119.47 de gasto — por encima del cierre real del mes pasado ($769)
+ ritmo | ¿cuánto me va a quedar a fin de mes porfa? | ritmo · queda → motor: Al ritmo que llevas, cerrarías el mes en $1,119.47 de gasto — por encima del cierre real del mes pasado ($769)
+ ritmo | ¿cuánto me quedaría al final del mes si sigo así por favor? | ritmo · queda → motor: Te quedan C$1,578 para cerrar el mes, ya con C$5,840 reservados para los pagos que faltan y tus presupuestos; 
+ ritmo | ayúdame con esto: ¿cuánto me quedaría al final del mes si sigo así? | ritmo · queda → motor: Te quedan C$1,578 para cerrar el mes, ya con C$5,840 reservados para los pagos que faltan y tus presupuestos; 
+ ritmo | ¿cuánto me va a sobrar al cerrar el mes, gracias? | ritmo · queda → motor: Al ritmo que llevas, cerrarías el mes en $2,447.37 de gasto — por encima del cierre real del mes pasado ($2,28
+ ritmo | fíjate, ¿cuánto me va a sobrar al cerrar el mes? | ritmo · queda → motor: Al ritmo que llevas, cerrarías el mes en $2,447.37 de gasto — por encima del cierre real del mes pasado ($2,28
+ ritmo | hola Faro, a este ritmo, ¿cuánto voy a tener a fin de mes? | ritmo · queda → motor: Hola. Al ritmo que llevas, cerrarías el mes en $1,119.47 de gasto — por encima del cierre real del mes pasado 
+ ritmo | necesito que me digas ¿cuánto voy a gastar este mes si sigo así? | ritmo · gastaré → motor: Si tu ritmo sigue como va, el mes que viene gastarías unos $2,447.37: es la proyección de tu ritmo medido de e
+ ritmo | disculpa, ¿cuánto voy a gastar este mes si sigo así? | ritmo · gastaré → motor: Si tu ritmo sigue como va, el mes que viene gastarías unos $2,447.37: es la proyección de tu ritmo medido de e
+ ritmo | a este paso, ¿cuánto gasto este mes porfa? | ritmo · gastaré → el-todo · motor: No he sabido leer «porfa» con lo que hay en tu libro, y no te doy todo lo que gastaste en ese tiempo como si f
+ ritmo | una pregunta: a este paso, ¿cuánto gasto este mes? | ritmo · gastaré → el-todo · motor: No he sabido leer «una pregunta» con lo que hay en tu libro, y no te doy todo lo que gastaste en ese tiempo co
+ ritmo | ayúdame con esto: al paso que voy, ¿cuánto termino gastando este mes? | ritmo · gastaré → motor: Al ritmo que llevas, cerrarías el mes en C$7,236.32 de gasto — por debajo del cierre real del mes pasado (C$11
+ ritmo | quiero saber al paso que voy, ¿cuánto termino gastando este mes? | ritmo · gastaré → motor: Al ritmo que llevas, cerrarías el mes en C$7,236.32 de gasto — por debajo del cierre real del mes pasado (C$11
+ ritmo | fíjate, ¿cuánto habré gastado al final del mes? | ritmo · gastaré → motor: unknown
+ ritmo | me puedes decir ¿cuánto habré gastado al final del mes? | ritmo · gastaré → motor: unknown
+ ritmo | am I overspending please? | ritmo · nivel → motor: unknown
+ ritmo | excuse me, am I going overboard this month? | ritmo · nivel → motor: unknown
+ ritmo | am I going overboard this month, thanks? | ritmo · nivel → motor: unknown
+ ritmo | quick question: am I spending more than usual? | ritmo · nivel → motor: unknown
+ ritmo | hi Faro, am I spending more than usual? | ritmo · nivel → motor: unknown
+ ritmo | can you tell me is my spending high this month? | ritmo · nivel → motor: unknown
+ ritmo | is my spending high this month, if you can? | ritmo · nivel → motor: unknown
+ ritmo | be honest, am I spending more than I should please? | ritmo · nivel → motor: unknown
+ ritmo | help me out: be honest, am I spending more than I should? | ritmo · nivel → motor: unknown
+ ritmo | hi Faro, am I blowing my budget? | ritmo · nivel → motor: Hello. You have no estimate set: your book doesn't keep any cap yet — not per category and not for the month.
+ ritmo | how will I close the month, if you can? | ritmo · cierre → motor: At your current pace you'd close the month at $1,402.11 of spending — below last month's actual close ($1,444)
+ ritmo | quick question: how will I close the month? | ritmo · cierre → motor: At your current pace you'd close the month at $1,402.11 of spending — below last month's actual close ($1,444)
+ ritmo | help me out: where will I end up this month? | ritmo · cierre → motor: At your current pace you'd close the month at $2,376.32 of spending — above last month's actual close ($1,559)
+ ritmo | I want to know where will I end up this month? | ritmo · cierre → motor: At your current pace you'd close the month at $2,376.32 of spending — above last month's actual close ($1,559)
+ ritmo | just curious, if I keep this up, how will the month end? | ritmo · cierre → motor: unknown
+ ritmo | can you tell me if I keep this up, how will the month end? | ritmo · cierre → motor: unknown
+ ritmo | at this rate, how do I end the month please? | ritmo · cierre → motor: That lives on Exchange desk · currency pill: it's "Exchange desk: rate, converter, guest currency", in the Exc
+ ritmo | excuse me, how does this month end? | ritmo · cierre → motor: unknown
+ ritmo | how does this month end, thanks? | ritmo · cierre → motor: unknown
+ ritmo | quick question: if I keep spending like this, where do I land at month's end? | ritmo · cierre → motor: unknown
+ ritmo | hi Faro, if I keep spending like this, where do I land at month's end? | ritmo · cierre → motor: unknown
+ ritmo | I want to know how would I finish the month at this pace? | ritmo · cierre → motor: At your current pace you'd close the month at C$7,672.11 of spending — below last month's actual close (C$9,93
+ ritmo | I need you to tell me how would I finish the month at this pace? | ritmo · cierre → motor: At your current pace you'd close the month at C$7,672.11 of spending — below last month's actual close (C$9,93
+ ritmo | can you tell me how much will be left at the end of the month? | ritmo · queda → calendario: Day 30 falls on a Monday — November 30, 2026 (2026-11-30), in 11 days.
+ ritmo | how much will be left at the end of the month, if you can? | ritmo · queda → motor: This month your left runs negative (-$89): $1,505 went out and $1,416 came in. It's the month's subtraction as
+ ritmo | how much would I have left at month's end if I keep this up please? | ritmo · queda → motor: You'd reach the end of the month with $1,897. Your left today is $2,589 and what's scheduled this month leaves
+ ritmo | help me out: how much would I have left at month's end if I keep this up? | ritmo · queda → motor: You'd reach the end of the month with $1,897. Your left today is $2,589 and what's scheduled this month leaves
+ ritmo | how much will I have by the end of the month, thanks? | ritmo · queda → motor: At your current pace you'd close the month at C$7,672.11 of spending — below last month's actual close (C$9,93
+ ritmo | just curious, how much will I have by the end of the month? | ritmo · queda → motor: At your current pace you'd close the month at C$7,672.11 of spending — below last month's actual close (C$9,93
+ ritmo | hi Faro, at this rate, how much will I have left at the end of the month? | ritmo · queda → motor: Hello. This month your left runs negative (-$89): $1,505 went out and $1,416 came in. It's the month's subtrac
+ ritmo | I need you to tell me how much will I spend this month if I keep this up? | ritmo · gastaré → motor: If your pace holds, next month you'd spend about C$7,672.11: it's the projection of this month's measured pace
+ ritmo | excuse me, how much will I spend this month if I keep this up? | ritmo · gastaré → motor: If your pace holds, next month you'd spend about C$7,672.11: it's the projection of this month's measured pace
+ ritmo | at this rate, how much do I spend this month, if you can? | ritmo · gastaré → motor: In this month you spent $1,505 (10 expenses).
+ ritmo | quick question: at this rate, how much do I spend this month? | ritmo · gastaré → el-todo · motor: I don't know how to read "question" with what's in your book, and I won't hand you everything you spent over t
+ ritmo | help me out: the way I'm going, how much will I end up spending this month? | ritmo · gastaré → motor: At your current pace you'd close the month at $1,402.11 of spending — below last month's actual close ($1,444)
+ ritmo | I want to know the way I'm going, how much will I end up spending this month? | ritmo · gastaré → motor: At your current pace you'd close the month at $1,402.11 of spending — below last month's actual close ($1,444)
+ ritmo | just curious, how much will I have spent by the end of the month? | ritmo · gastaré → motor: At your current pace you'd close the month at C$7,672.11 of spending — below last month's actual close (C$9,93
+ ritmo | can you tell me how much will I have spent by the end of the month? | ritmo · gastaré → motor: At your current pace you'd close the month at C$7,672.11 of spending — below last month's actual close (C$9,93
+ con-quien | ¿cuánto gasté en mi hijo en octubre por favor? | con-quien · nada → el-todo · motor: No he sabido leer «mi hijo» con lo que hay en tu libro, y no te doy todo lo que gastaste en ese tiempo como si
+ con-quien | disculpa, ¿cuánto he gastado con mi primo? | con-quien · nada → el-todo · motor: No he sabido leer «disculpa cuánto he gastado con mi primo» con lo que hay en tu libro, y no te doy todo lo qu
+ con-quien | ¿cuánto he gastado con mi primo, gracias? | con-quien · nada → el-todo · motor: No he sabido leer «con mi primo» con lo que hay en tu libro, y no te doy todo lo que gastaste en ese tiempo co
+ con-quien | una pregunta: ¿cuánto gasté con mis amigos este mes? | con-quien · nada → el-todo · motor: No he sabido leer «una pregunta cuánto gasté con mis amigos» con lo que hay en tu libro, y no te doy todo lo q
+ con-quien | hola Faro, ¿cuánto gasté con mis amigos este mes? | con-quien · nada → motor: Hola. En este mes gastaste $1,550 (10 gastos).
+ con-quien | necesito que me digas ¿cuánto me cuesta mi hija? | con-quien · nada → motor: unknown
+ con-quien | me puedes decir ¿cuánto le compré a mi novia? | con-quien · nada → motor: unknown
+ con-quien | ¿cuánto le compré a mi novia porfa? | con-quien · nada → motor: unknown
+ con-quien | ¿cuánto gasto en mi mamá al mes por favor? | con-quien · nada → el-todo · motor: No he sabido leer «mi mamá» con lo que hay en tu libro, y no te doy todo lo que gastaste en ese tiempo como si
+ con-quien | ayúdame con esto: ¿cuánto gasto en mi mamá al mes? | con-quien · nada → el-todo · motor: No he sabido leer «mi mamá» con lo que hay en tu libro, y no te doy todo lo que gastaste en ese tiempo como si
+ con-quien | ¿cuánto gasté con Rodrigo, gracias? | con-quien · nada → el-todo · motor: No he sabido leer «con Rodrigo» con lo que hay en tu libro, y no te doy todo lo que gastaste en ese tiempo com
+ con-quien | fíjate, ¿cuánto gasté con Rodrigo? | con-quien · nada → el-todo · motor: No he sabido leer «fíjate cuánto gasté con Rodrigo» con lo que hay en tu libro, y no te doy todo lo que gastas
+ con-quien | hola Faro, ¿cuánto gasté para mi esposa en septiembre? | con-quien · nada → motor: Hola. En septiembre de 2026 gastaste C$4,578 (9 gastos).
+ con-quien | necesito que me digas ¿cuánto se me va en mis hijos? | con-quien · nada → el-todo · motor: No he sabido leer «mis hijos» con lo que hay en tu libro, y no te doy todo lo que gastaste en ese tiempo como 
+ con-quien | disculpa, ¿cuánto se me va en mis hijos? | con-quien · nada → el-todo · motor: No he sabido leer «disculpa cuánto se me va en mis hijos» con lo que hay en tu libro, y no te doy todo lo que 
+ con-quien | ¿cuánto he gastado en mi sobrina este año porfa? | con-quien · nada → el-todo · motor: No he sabido leer «mi sobrina este año porfa» con lo que hay en tu libro, y no te doy todo lo que gastaste en 
+ con-quien | una pregunta: ¿cuánto he gastado en mi sobrina este año? | con-quien · nada → el-todo · motor: No he sabido leer «una pregunta cuánto he gastado en mi sobrina» con lo que hay en tu libro, y no te doy todo 
+ con-quien | ayúdame con esto: ¿cuánto gasté en mi hijo en octubre? | con-quien · nada → el-todo · motor: No he sabido leer «mi hijo» con lo que hay en tu libro, y no te doy todo lo que gastaste en ese tiempo como si
+ con-quien | fíjate, ¿cuánto he gastado en mi hijo este mes? | con-quien · nada → el-todo · motor: No he sabido leer «fíjate cuánto he gastado en mi hijo» con lo que hay en tu libro, y no te doy todo lo que ga
+ con-quien | me puedes decir ¿cuánto he gastado en mi hijo este mes? | con-quien · nada → el-todo · motor: No he sabido leer «mi hijo» con lo que hay en tu libro, y no te doy todo lo que gastaste en ese tiempo como si
+ con-quien | ¿cuánto gasté con Nubia en septiembre por favor? | con-quien · nada → el-todo · motor: No he sabido leer «con Nubia» con lo que hay en tu libro, y no te doy todo lo que gastaste en ese tiempo como 
+ con-quien | disculpa, ¿cuánto he gastado con Nubia? | con-quien · nada → el-todo · motor: No he sabido leer «disculpa cuánto he gastado con Nubia» con lo que hay en tu libro, y no te doy todo lo que g
+ con-quien | ¿cuánto he gastado con Nubia, gracias? | con-quien · nada → el-todo · motor: No he sabido leer «con Nubia» con lo que hay en tu libro, y no te doy todo lo que gastaste en ese tiempo como 
+ con-quien | una pregunta: ¿cuánto se me fue en mi hijo en octubre? | con-quien · nada → el-todo · motor: No he sabido leer «una pregunta cuánto se me fue en mi hijo» con lo que hay en tu libro, y no te doy todo lo q
+ con-quien | hola Faro, ¿cuánto se me fue en mi hijo en octubre? | con-quien · nada → motor: Hola. En octubre de 2026 gastaste $2,288 (15 gastos).
+ con-quien | necesito que me digas ¿cuánto gasté en taxi con mi primo en octubre? | con-quien · cosa → motor: En octubre de 2026 gastaste C$367 en Taxi (3 gastos).
+ con-quien | me puedes decir ¿cuánto gasté en pan para mis hijos en septiembre? | con-quien · cosa → motor: En septiembre de 2026 gastaste $526 en Pan (4 gastos).
+ con-quien | ¿cuánto gasté en pan para mis hijos en septiembre porfa? | con-quien · cosa → motor: En septiembre de 2026 gastaste $526 en Pan (4 gastos).
+ con-quien | ¿cuánto gasté en gimnasio con mi hermano en octubre por favor? | con-quien · cosa → motor: En octubre de 2026 gastaste $154 en Gimnasio (2 gastos).
+ con-quien | ayúdame con esto: ¿cuánto gasté en gimnasio con mi hermano en octubre? | con-quien · cosa → motor: En octubre de 2026 gastaste $154 en Gimnasio (2 gastos).
+ con-quien | con mi esposa, ¿cuánto gasté en cine en octubre, gracias? | con-quien · cosa → motor: En octubre de 2026 gastaste $289 en Cine (2 gastos).
+ con-quien | fíjate, con mi esposa, ¿cuánto gasté en cine en octubre? | con-quien · cosa → motor: En octubre de 2026 gastaste $289 en Cine (2 gastos).
+ con-quien | hola Faro, ¿cuánto gasté en gasolina con mi papá este mes? | con-quien · cosa → motor: Hola. En este mes gastaste C$2,306 en Gasolina (3 gastos).
+ con-quien | necesito que me digas ¿cuánto gasté en mi perro en octubre? | con-quien · nada → el-todo · motor: No he sabido leer «mi perro» con lo que hay en tu libro, y no te doy todo lo que gastaste en ese tiempo como s
+ con-quien | disculpa, ¿cuánto gasté en mi perro en octubre? | con-quien · nada → el-todo · motor: No he sabido leer «disculpa cuánto gasté en mi perro» con lo que hay en tu libro, y no te doy todo lo que gast
+ con-quien | ¿cuánto he gastado en mi gata este mes porfa? | con-quien · nada → el-todo · motor: No he sabido leer «mi gata este mes porfa» con lo que hay en tu libro, y no te doy todo lo que gastaste en ese
+ con-quien | una pregunta: ¿cuánto he gastado en mi gata este mes? | con-quien · nada → el-todo · motor: No he sabido leer «una pregunta cuánto he gastado en mi gata» con lo que hay en tu libro, y no te doy todo lo 
+ con-quien | ayúdame con esto: ¿cuánto gasto en mi perro? | con-quien · nada → el-todo · motor: No he sabido leer «mi perro» con lo que hay en tu libro, y no te doy todo lo que gastaste en ese tiempo como s
+ con-quien | fíjate, ¿cuánto gasté en los gatos en octubre? | con-quien · nada → el-todo · motor: No he sabido leer «fíjate» con lo que hay en tu libro, y no te doy todo lo que gastaste en ese tiempo como si 
+ con-quien | me puedes decir ¿cuánto gasté en los gatos en octubre? | con-quien · nada → motor: En octubre de 2026 gastaste $2,288 (15 gastos).
+ con-quien | how much did I spend on my son in October please? | con-quien · nada → historia: In October 2026 you spent C$9,931 (13 expenses).
+ con-quien | excuse me, how much have I spent with my cousin? | con-quien · nada → motor: unknown
+ con-quien | how much have I spent with my cousin, thanks? | con-quien · nada → motor: unknown
+ con-quien | quick question: how much did I spend with my friends this month? | con-quien · nada → el-todo · motor: I don't know how to read "question how much did I spend with my friends" with what's in your book, and I won't
+ con-quien | hi Faro, how much did I spend with my friends this month? | con-quien · nada → motor: Hello. In this month you spent $1,505 (10 expenses).
+ con-quien | I need you to tell me how much does my daughter cost me? | con-quien · nada → motor: That's someone else's money, and your book only holds yours: what you earn, what you spend, what you save and 
+ con-quien | can you tell me how much did I buy for my girlfriend? | con-quien · nada → motor: unknown
+ con-quien | how much did I buy for my girlfriend, if you can? | con-quien · nada → motor: unknown
+ con-quien | how much do I spend on my mom a month please? | con-quien · nada → el-todo · motor: I don't know how to read "my mom" with what's in your book, and I won't hand you everything you spent over tha
+ con-quien | help me out: how much do I spend on my mom a month? | con-quien · nada → el-todo · motor: I don't know how to read "my mom" with what's in your book, and I won't hand you everything you spent over tha
+ con-quien | how much did I spend with Trevor, thanks? | con-quien · nada → el-todo · motor: I don't know how to read "with Trevor" with what's in your book, and I won't hand you everything you spent ove
+ con-quien | just curious, how much did I spend with Trevor? | con-quien · nada → el-todo · motor: I don't know how to read "curious how much did I spend with Trevor" with what's in your book, and I won't hand
+ con-quien | hi Faro, how much did I spend for my wife in September? | con-quien · nada → motor: Hello. In September 2026 you spent $745 (7 expenses).
+ con-quien | I need you to tell me how much goes on my kids? | con-quien · nada → motor: unknown
+ con-quien | excuse me, how much goes on my kids? | con-quien · nada → motor: unknown
+ con-quien | how much have I spent on my niece this year, if you can? | con-quien · nada → motor: unknown
+ con-quien | quick question: how much have I spent on my niece this year? | con-quien · nada → motor: unknown
+ con-quien | help me out: how much did I spend on my son in October? | con-quien · nada → el-todo · motor: I don't know how to read "my son" with what's in your book, and I won't hand you everything you spent over tha
+ con-quien | just curious, how much have I spent on my son this month? | con-quien · nada → el-todo · motor: I don't know how to read "curious how much have I spent on my son" with what's in your book, and I won't hand 
+ con-quien | can you tell me how much have I spent on my son this month? | con-quien · nada → historia: In this month you spent $1,505 (10 expenses).
+ con-quien | how much did I spend with Selma in September please? | con-quien · nada → el-todo · motor: I don't know how to read "with Selma" with what's in your book, and I won't hand you everything you spent over
+ con-quien | excuse me, how much have I spent with Selma? | con-quien · nada → motor: unknown
+ con-quien | how much have I spent with Selma, thanks? | con-quien · nada → motor: unknown
+ con-quien | quick question: how much went on my son in October? | con-quien · nada → historia: In October 2026 you spent $1,559 (13 expenses).
+ con-quien | hi Faro, how much went on my son in October? | con-quien · nada → motor: Hello. October 2026: you spent $1,559 over 13 entries. The biggest: Personal $562 · Food $558 · Entertainment 
+ con-quien | I need you to tell me how much did I spend on taxi with my cousin in October? | con-quien · cosa → motor: In October 2026 you spent C$317 on Taxi (3 expenses).
+ con-quien | can you tell me how much did I spend on bread for my kids in September? | con-quien · cosa → motor: In September 2026 you spent $518 on Bread (4 expenses).
+ con-quien | how much did I spend on bread for my kids in September, if you can? | con-quien · cosa → motor: In September 2026 you spent $518 on Bread (4 expenses).
+ con-quien | how much did I spend on beer with my brother in October please? | con-quien · cosa → motor: In October 2026 you spent C$589 on Beer (3 expenses).
+ con-quien | help me out: how much did I spend on beer with my brother in October? | con-quien · cosa → motor: In October 2026 you spent C$589 on Beer (3 expenses).
+ con-quien | with my wife, how much did I spend on movies in October, thanks? | con-quien · cosa → motor: In October 2026 you spent $285 on Movies (2 expenses).
+ con-quien | just curious, with my wife, how much did I spend on movies in October? | con-quien · cosa → motor: In October 2026 you spent $285 on Movies (2 expenses).
+ con-quien | hi Faro, how much did I spend on fuel with my dad this month? | con-quien · cosa → motor: Hello. In this month you spent $290 on Fuel (3 expenses).
+ con-quien | I need you to tell me how much did I spend on my dog in October? | con-quien · nada → el-todo · motor: I don't know how to read "my dog" with what's in your book, and I won't hand you everything you spent over tha
+ con-quien | excuse me, how much did I spend on my dog in October? | con-quien · nada → el-todo · motor: I don't know how to read "excuse me how much did I spend on my dog" with what's in your book, and I won't hand
+ con-quien | how much have I spent on my cat this month, if you can? | con-quien · nada → el-todo · motor: I don't know how to read "my cat" with what's in your book, and I won't hand you everything you spent over tha
+ con-quien | quick question: how much have I spent on my cat this month? | con-quien · nada → el-todo · motor: I don't know how to read "question how much have I spent on my cat" with what's in your book, and I won't hand
+ con-quien | help me out: how much do I spend on my dog? | con-quien · nada → el-todo · motor: I don't know how to read "my dog" with what's in your book, and I won't hand you everything you spent over tha
+ con-quien | just curious, how much did I spend on the cats in October? | con-quien · nada → motor: I have nothing recorded as "cats": no category, concept or store in your book carries that name, so I won't ha
+ con-quien | can you tell me how much did I spend on the cats in October? | con-quien · nada → motor: I have nothing recorded as "cats": no category, concept or store in your book carries that name, so I won't ha
+ ultimos | ¿cuánto fue lo último que pagué de luz por favor? | ultimos → motor: En este mes gastaste $95 en Luz (1 gasto).
+ ultimos | disculpa, ¿cuánto pagué la última vez de gasolina? | ultimos → motor: En este mes gastaste C$2,306 en Gasolina (3 gastos).
+ ultimos | ¿cuánto pagué la última vez de gasolina, gracias? | ultimos → motor: En este mes gastaste C$2,306 en Gasolina (3 gastos).
+ ultimos | una pregunta: ¿de cuánto fue el último recibo de internet? | ultimos → motor: En este mes gastaste $0 en Internet (0 gastos).
+ ultimos | hola Faro, ¿de cuánto fue el último recibo de internet? | ultimos → motor: Hola. En este mes gastaste $0 en Internet (0 gastos).
+ ultimos | quiero saber ¿cuánto gasté en taxi la última vez? | ultimos → motor: En este mes gastaste $267 en Taxi (3 gastos).
+ ultimos | necesito que me digas ¿cuánto gasté en taxi la última vez? | ultimos → motor: En este mes gastaste $267 en Taxi (3 gastos).
+ ultimos | me puedes decir mi último pago de alquiler, ¿cuánto fue? | ultimos → motor: Ese precio no está en tu libro: tu libro guarda lo que tú pagaste por tus cosas, no los precios de la calle ni
+ ultimos | mi último pago de alquiler, ¿cuánto fue porfa? | ultimos → motor: Ese precio no está en tu libro: tu libro guarda lo que tú pagaste por tus cosas, no los precios de la calle ni
+ ultimos | ¿cuánto me costó el gimnasio la última vez por favor? | ultimos → motor: En este mes gastaste $173 en Gimnasio (2 gastos).
+ ultimos | ayúdame con esto: ¿cuánto me costó el gimnasio la última vez? | ultimos → motor: En este mes gastaste $173 en Gimnasio (2 gastos).
+ ultimos | ¿cuánto fue el último gasto en pan, gracias? | ultimos → motor: En este mes gastaste $606 en Pan (4 gastos).
+ ultimos | fíjate, ¿cuánto fue el último gasto en pan? | ultimos → motor: En este mes gastaste $606 en Pan (4 gastos).
+ ultimos | hola Faro, ¿cuándo fue la última vez que compré cerveza? | ultimos → motor: Hola. Esto fue la última vez de eso: «Cerveza», $159, el 17 de noviembre de 2026 (2026-11-17).
+ ultimos | necesito que me digas ¿cuándo pagué el agua por última vez? | ultimos → motor: Esto fue la última vez de eso: «Agua», $18, el 2 de octubre de 2026 (2026-10-02).
+ ultimos | disculpa, ¿cuándo pagué el agua por última vez? | ultimos → motor: Esto fue la última vez de eso: «Agua», $18, el 2 de octubre de 2026 (2026-10-02).
+ ultimos | ¿qué día fue mi último gasto en cine porfa? | ultimos → motor: Cine cae el día 14 del mes: la última vez fue el 14 de noviembre de 2026 (2026-11-14).
+ ultimos | una pregunta: ¿qué día fue mi último gasto en cine? | ultimos → motor: Cine cae el día 14 del mes: la última vez fue el 14 de noviembre de 2026 (2026-11-14).
+ ultimos | ayúdame con esto: ¿hace cuántos días gasté en taxi por última vez? | ultimos → motor: Eso cuesta C$126.24: a tu ritmo de ingreso (C$553.91 por día), son 0.2 días de trabajo.
+ ultimos | quiero saber ¿hace cuántos días gasté en taxi por última vez? | ultimos → motor: Eso cuesta C$126.24: a tu ritmo de ingreso (C$553.91 por día), son 0.2 días de trabajo.
+ ultimos | fíjate, última vez que pagué el gimnasio | ultimos → motor: ask
+ ultimos | me puedes decir última vez que pagué el gimnasio | ultimos → motor: Del pago. ¿Lo asiento?
+ ultimos | oye, ¿cuándo y cuánto fue lo último que gasté en medicinas? | dobles-3 · cuándo y cuánto → dobles-3 · normal + ultimos: Lo último en «Medicinas» fue el 14 de noviembre de 2026, hace 5 días: C$534. Lo otro («cuándo») no te lo he co
+ ultimos | ¿cuándo y cuánto fue lo último que gasté en medicinas por favor? | dobles-3 · cuándo y cuánto → motor: En este mes gastaste C$895 en Medicinas (2 gastos).
+ ultimos | disculpa, ¿cuáles fueron mis últimos cuatro gastos? | ultimos → motor: Esto fue el último gasto: «Pan», $153, el 18 de noviembre de 2026 (2026-11-18).
+ ultimos | ¿cuáles fueron mis últimos cuatro gastos, gracias? | ultimos → motor: Esto fue el último gasto: «Pan», $153, el 18 de noviembre de 2026 (2026-11-18).
+ ultimos | una pregunta: dime mis últimas 5 compras | ultimos → motor: Esto fue el último pago: «Taxi», $90, el 18 de noviembre de 2026 (2026-11-18).
+ ultimos | hola Faro, dime mis últimas 5 compras | ultimos → motor: Hola. Esto fue el último pago: «Taxi», $90, el 18 de noviembre de 2026 (2026-11-18).
+ ultimos | quiero saber muéstrame los 3 últimos gastos en pan | ultimos → motor: En este mes tienes 4 movimientos de salida en Pan, que suman $606.
+ ultimos | necesito que me digas muéstrame los 3 últimos gastos en pan | ultimos → motor: En este mes tienes 4 movimientos de salida en Pan, que suman $606.
+ ultimos | me puedes decir ¿cuáles son mis últimos dos ingresos? | ultimos → motor: Esto fue el último ingreso: «Ventas», C$3,559, el 18 de noviembre de 2026 (2026-11-18).
+ ultimos | ¿cuáles son mis últimos dos ingresos porfa? | ultimos → motor: Esto fue el último ingreso: «Ventas», C$3,559, el 18 de noviembre de 2026 (2026-11-18).
+ ultimos | ¿en qué fueron mis últimos tres pagos por favor? | ultimos → motor: Esto fue el último pago: «Taxi», C$96, el 18 de noviembre de 2026 (2026-11-18).
+ ultimos | ayúdame con esto: ¿en qué fueron mis últimos tres pagos? | ultimos → motor: Esto fue el último pago: «Taxi», C$96, el 18 de noviembre de 2026 (2026-11-18).
+ ultimos | ¿cuánto fue el penúltimo gasto en taxi, gracias? | ultimos → motor: En este mes gastaste $267 en Taxi (3 gastos).
+ ultimos | fíjate, ¿cuánto fue el penúltimo gasto en taxi? | ultimos → motor: En este mes gastaste $267 en Taxi (3 gastos).
+ ultimos | hola Faro, ¿cuál fue mi penúltimo pago de gasolina? | ultimos → motor: Hola. Esto fue la última vez de eso: «Gasolina», C$933, el 17 de noviembre de 2026 (2026-11-17).
+ ultimos | necesito que me digas ¿cuánto fue lo último que me entró? | ultimos → motor: Esto fue el último pago que te cayó: «Consultoría», $254, el 17 de noviembre de 2026 (2026-11-17).
+ ultimos | disculpa, ¿cuánto fue lo último que me entró? | ultimos → motor: Esto fue el último pago que te cayó: «Consultoría», $254, el 17 de noviembre de 2026 (2026-11-17).
+ ultimos | ¿cuándo cobré por última vez porfa? | ultimos → motor: unknown
+ ultimos | una pregunta: ¿cuándo cobré por última vez? | ultimos → motor: unknown
+ ultimos | ayúdame con esto: ¿cuánto fue lo último que pagué de peluquería? | ultimos · nada → motor: Esto fue el último pago: «Taxi», C$96, el 18 de noviembre de 2026 (2026-11-18).
+ ultimos | quiero saber ¿cuánto fue lo último que pagué de peluquería? | ultimos · nada → motor: Esto fue el último pago: «Taxi», C$96, el 18 de noviembre de 2026 (2026-11-18).
+ ultimos | fíjate, ¿cuándo fue la última vez que compré zapatos? | ultimos · nada → motor: Esto fue la última compra: «Pan», $153, el 18 de noviembre de 2026 (2026-11-18).
+ ultimos | me puedes decir ¿cuándo fue la última vez que compré zapatos? | ultimos · nada → motor: Esto fue la última compra: «Pan», $153, el 18 de noviembre de 2026 (2026-11-18).
+ ultimos | how much was my last electricity bill please? | ultimos → motor: In this month you spent $152 on Electricity (1 expense).
+ ultimos | excuse me, how much did I pay for fuel last time? | ultimos → motor: In this month you spent $290 on Fuel (3 expenses).
+ ultimos | how much did I pay for fuel last time, thanks? | ultimos → motor: In this month you spent $290 on Fuel (3 expenses).
+ ultimos | quick question: how much was the last payment for internet? | ultimos → motor: In this month you spent $0 on Internet (0 expenses).
+ ultimos | hi Faro, how much was the last payment for internet? | ultimos → motor: Hello. In this month you spent $0 on Internet (0 expenses).
+ ultimos | can you tell me my last rent payment, how much was it? | ultimos → motor: In this month you spent $0 on Rent (0 expenses).
+ ultimos | my last rent payment, how much was it, if you can? | ultimos → motor: In this month you spent $0 on Rent (0 expenses).
+ ultimos | how much did the gym cost me last time please? | ultimos → motor: In this month you spent $293 on Gym (2 expenses).
+ ultimos | help me out: how much did the gym cost me last time? | ultimos → motor: In this month you spent $293 on Gym (2 expenses).
+ ultimos | how much was my most recent bread purchase, thanks? | ultimos → motor: In this month you spent $598 on Bread (4 expenses).
+ ultimos | just curious, how much was my most recent bread purchase? | ultimos → motor: In this month you spent $598 on Bread (4 expenses).
+ ultimos | hi Faro, when was the last time I bought beer? | ultimos → motor: Hello. This was the last time of that: "Beer", C$250, on November 17, 2026 (2026-11-17).
+ ultimos | I need you to tell me when did I last pay the water? | ultimos → motor: This was the last time of that: "Water", $37, on October 5, 2026 (2026-10-05).
+ ultimos | excuse me, when did I last pay the water? | ultimos → motor: This was the last time of that: "Water", $37, on October 5, 2026 (2026-10-05).
+ ultimos | what day was my last movies expense, if you can? | ultimos → motor: Movies falls on day 17 of the month: last time was November 17, 2026 (2026-11-17).
+ ultimos | quick question: what day was my last movies expense? | ultimos → motor: Movies falls on day 17 of the month: last time was November 17, 2026 (2026-11-17).
+ ultimos | help me out: how many days ago did I last spend on taxi? | lo-mio · hace → motor: On Taxi you have C$283 in this month (3 entries).
+ ultimos | I want to know how many days ago did I last spend on taxi? | lo-mio · hace → motor: unknown
+ ultimos | just curious, last time I paid the gym | ultimos → motor: ask
+ ultimos | can you tell me last time I paid the gym | ultimos → motor: ask
+ ultimos | when did I last buy medicine and how much was it please? | ultimos → motor: This was the last time of that: "Medicine", $100, on November 17, 2026 (2026-11-17).
+ ultimos | excuse me, what were my last four expenses? | ultimos → motor: unknown
+ ultimos | what were my last four expenses, thanks? | ultimos → motor: unknown
+ ultimos | quick question: tell me my last 5 purchases | ultimos → motor: unknown
+ ultimos | hi Faro, tell me my last 5 purchases | ultimos → motor: unknown
+ ultimos | I want to know show me my last 3 bread expenses | ultimos → motor: unknown
+ ultimos | I need you to tell me show me my last 3 bread expenses | ultimos → motor: unknown
+ ultimos | can you tell me what are my last two incomes? | ultimos → motor: unknown
+ ultimos | what are my last two incomes, if you can? | ultimos → motor: unknown
+ ultimos | what were my latest three payments for please? | ultimos → motor: unknown
+ ultimos | help me out: what were my latest three payments for? | ultimos → motor: unknown
+ ultimos | how much was my second to last taxi expense, thanks? | ultimos → motor: Your second expense this month is "Beer", C$581. The first is "School", C$3,587.
+ ultimos | just curious, how much was my second to last taxi expense? | ultimos → motor: Your second expense this month is "Beer", C$581. The first is "School", C$3,587.
+ ultimos | I need you to tell me when did I last get paid? | ultimos → motor: This was the last income: "Sales", $213, on November 18, 2026 (2026-11-18).
+ ultimos | excuse me, when did I last get paid? | ultimos → motor: This was the last income: "Sales", $213, on November 18, 2026 (2026-11-18).
+ ultimos | how much was my last haircut payment, if you can? | ultimos · nada → motor: unknown
+ ultimos | quick question: how much was my last haircut payment? | ultimos · nada → motor: unknown
+ ultimos | help me out: when was the last time I bought shoes? | ultimos · nada → motor: This was the last purchase: "Taxi", C$98, on November 18, 2026 (2026-11-18).
+ ultimos | I want to know when was the last time I bought shoes? | ultimos · nada → motor: This was the last purchase: "Taxi", C$98, on November 18, 2026 (2026-11-18).
+ cada-semana-2 | ¿cuánto gasto en luz a la semana por favor? | cada-semana-2 → motor: En esta semana gastaste $0 en Luz (0 gastos).
+ cada-semana-2 | disculpa, ¿cuánto se me va por semana en medicinas? | cada-semana-2 → motor: En esta semana gastaste C$0 en Medicinas (0 gastos).
+ cada-semana-2 | ¿cuánto se me va por semana en medicinas, gracias? | cada-semana-2 → motor: En esta semana gastaste C$0 en Medicinas (0 gastos).
+ cada-semana-2 | una pregunta: ¿cuánto pago de lavandería cada semana? | cada-semana-2 → motor: En esta semana gastaste $0 en Lavandería (0 gastos).
+ cada-semana-2 | hola Faro, ¿cuánto pago de lavandería cada semana? | cada-semana-2 → motor: Hola. En esta semana gastaste $0 en Lavandería (0 gastos).
+ cada-semana-2 | quiero saber semanalmente, ¿cuánto gasto en cine? | cada-semana-2 → motor: En esta semana gastaste $0 en Cine (0 gastos).
+ cada-semana-2 | necesito que me digas semanalmente, ¿cuánto gasto en cine? | cada-semana-2 → motor: En esta semana gastaste $0 en Cine (0 gastos).
+ cada-semana-2 | me puedes decir ¿cuánto gasto a la semana en gasolina, más o menos? | cada-semana-2 → motor: En esta semana gastaste C$933 en Gasolina (1 gasto).
+ cada-semana-2 | ¿cuánto gasto a la semana en gasolina, más o menos porfa? | cada-semana-2 → motor: En esta semana gastaste C$933 en Gasolina (1 gasto).
+ cada-semana-2 | ¿cuánto suelo gastar en taxi a la semana por favor? | cada-semana-2 → motor: En esta semana gastaste $90 en Taxi (1 gasto).
+ cada-semana-2 | ayúdame con esto: ¿cuánto suelo gastar en taxi a la semana? | cada-semana-2 → motor: En esta semana gastaste $90 en Taxi (1 gasto).
+ cada-semana-2 | ¿cuánto es mi gasto semanal en pan, gracias? | cada-semana-2 → motor: En esta semana gastaste $305 en Pan (2 gastos).
+ cada-semana-2 | fíjate, ¿cuánto es mi gasto semanal en pan? | cada-semana-2 → motor: En esta semana gastaste $305 en Pan (2 gastos).
+ cada-semana-2 | hola Faro, ¿cuánto gasto por semana? | cada-semana-2 → motor: Hola. En esta semana gastaste C$1,029 (2 gastos).
+ cada-semana-2 | necesito que me digas ¿cuánto se me va a la semana en total? | cada-semana-2 → motor: En esta semana gastaste $177 (2 gastos).
+ cada-semana-2 | disculpa, ¿cuánto se me va a la semana en total? | cada-semana-2 → el-todo · motor: No he sabido leer «disculpa» con lo que hay en tu libro, y no te doy todo lo que gastaste en ese tiempo como s
+ cada-semana-2 | ¿cuánto me entra a la semana porfa? | cada-semana-2 → el-todo · motor: No he sabido leer «porfa» con lo que hay en tu libro, y no te doy todo lo que gastaste en ese tiempo como si f
+ cada-semana-2 | una pregunta: ¿cuánto me entra a la semana? | cada-semana-2 → el-todo · motor: No he sabido leer «una pregunta» con lo que hay en tu libro, y no te doy todo lo que gastaste en ese tiempo co
+ cada-semana-2 | ayúdame con esto: ¿cuánto gano por semana, en promedio? | cada-semana-2 → motor: Tu ingreso típico es $2,253 al mes: es la mediana de tus meses anotados de Sueldo. Este mes llevas $2,723.
+ cada-semana-2 | quiero saber ¿cuánto gano por semana, en promedio? | cada-semana-2 → motor: Tu ingreso típico es $2,253 al mes: es la mediana de tus meses anotados de Sueldo. Este mes llevas $2,723.
+ cada-semana-2 | fíjate, ¿cuánto gasto en taxi por quincena? | cada-semana-2 → motor: En esta quincena (del 16 al 30) gastaste C$96 en Taxi (1 gasto).
+ cada-semana-2 | me puedes decir ¿cuánto gasto en taxi por quincena? | cada-semana-2 → motor: En esta quincena (del 16 al 30) gastaste C$96 en Taxi (1 gasto).
+ cada-semana-2 | ¿cuánto se me va cada quincena por favor? | cada-semana-2 → motor: En esta quincena (del 16 al 30) gastaste $464 (3 gastos).
+ cada-semana-2 | disculpa, ¿cuánto gasto quincenalmente en gimnasio? | cada-semana-2 → motor: La Queda de Faro es del mes entero, no hasta el cheque: hoy $688, con $104 de pagos que faltan ya reservados. 
+ cada-semana-2 | ¿cuánto gasto quincenalmente en gimnasio, gracias? | cada-semana-2 → motor: La Queda de Faro es del mes entero, no hasta el cheque: hoy $688, con $104 de pagos que faltan ya reservados. 
+ cada-semana-2 | una pregunta: ¿cuánto gano a la quincena? | cada-semana-2 → el-todo · motor: No he sabido leer «una pregunta» con lo que hay en tu libro, y no te doy todo lo que te entró en ese tiempo co
+ cada-semana-2 | hola Faro, ¿cuánto gano a la quincena? | cada-semana-2 → motor: Hola. En esta quincena (del 16 al 30) entraron $346 (1 ingreso).
+ cada-semana-2 | quiero saber ¿cuánto gasté por semana en septiembre? | cada-semana-2 → motor: En septiembre de 2026 gastaste $766 (7 gastos).
+ cada-semana-2 | necesito que me digas ¿cuánto gasté por semana en septiembre? | cada-semana-2 → motor: En septiembre de 2026 gastaste $766 (7 gastos).
+ cada-semana-2 | me puedes decir en octubre, ¿cuánto gasté a la semana en cerveza? | cada-semana-2 → motor: En octubre de 2026 gastaste $297 en Cerveza (2 gastos).
+ cada-semana-2 | en octubre, ¿cuánto gasté a la semana en cerveza porfa? | cada-semana-2 → motor: En octubre de 2026 gastaste $297 en Cerveza (2 gastos).
+ cada-semana-2 | ¿cuánto gasté cada semana en taxi en octubre por favor? | uno-a-uno → motor: En octubre de 2026 gastaste C$367 en Taxi (3 gastos).
+ cada-semana-2 | ayúdame con esto: ¿cuánto gasté cada semana en taxi en octubre? | uno-a-uno → motor: En octubre de 2026 gastaste C$367 en Taxi (3 gastos).
+ cada-semana-2 | ¿cuánto he gastado por semana este año, gracias? | cada-semana-2 → motor: En esta semana gastaste $464 (3 gastos).
+ cada-semana-2 | fíjate, ¿cuánto he gastado por semana este año? | cada-semana-2 → el-todo · motor: No he sabido leer «fíjate» con lo que hay en tu libro, y no te doy todo lo que gastaste en ese tiempo como si 
+ cada-semana-2 | hola Faro, ¿cuánto me entró por semana en septiembre? | cada-semana-2 → motor: Hola. En septiembre de 2026 entraron C$17,694 (6 ingresos).
+ cada-semana-2 | I need you to tell me how much do I spend on electricity a week? | cada-semana-2 → motor: In this week you spent $0 on Electricity (0 expenses).
+ cada-semana-2 | excuse me, how much do I spend on electricity a week? | cada-semana-2 → motor: In this week you spent $0 on Electricity (0 expenses).
+ cada-semana-2 | how much goes to medicine per week, if you can? | cada-semana-2 → motor: In this week you spent $100 on Medicine (1 expense).
+ cada-semana-2 | quick question: how much goes to medicine per week? | cada-semana-2 → motor: In this week you spent $100 on Medicine (1 expense).
+ cada-semana-2 | help me out: how much do I pay for laundry every week? | cada-semana-2 → motor: In this week you spent $155 on Laundry (1 expense).
+ cada-semana-2 | I want to know how much do I pay for laundry every week? | cada-semana-2 → motor: In this week you spent $155 on Laundry (1 expense).
+ cada-semana-2 | just curious, how much do I spend on movies weekly? | cada-semana-2 → motor: In this week you spent $153 on Movies (1 expense).
+ cada-semana-2 | can you tell me how much do I spend on movies weekly? | cada-semana-2 → motor: In this week you spent $153 on Movies (1 expense).
+ cada-semana-2 | about how much do I spend a week on fuel please? | cada-semana-2 → motor: In this week you spent $98 on Fuel (1 expense).
+ cada-semana-2 | excuse me, how much do I usually spend on taxi a week? | cada-semana-2 → motor: On Taxi you normally spend C$327 a month, measured over 15 recorded months. This month it's at C$283.
+ cada-semana-2 | how much do I usually spend on taxi a week, thanks? | cada-semana-2 → motor: On Taxi you normally spend C$327 a month, measured over 15 recorded months. This month it's at C$283.
+ cada-semana-2 | quick question: what is my weekly spending on bread? | cada-semana-2 → motor: In this week you spent $301 on Bread (2 expenses).
+ cada-semana-2 | hi Faro, what is my weekly spending on bread? | cada-semana-2 → motor: Hello. There are 60 candidates in your book and I won't pick for you: "Bread" is a charge under Food · Groceri
+ cada-semana-2 | I want to know how much do I spend per week? | cada-semana-2 → el-todo · motor: I don't know how to read "per" with what's in your book, and I won't hand you everything you spent over that t
+ cada-semana-2 | I need you to tell me how much do I spend per week? | cada-semana-2 → el-todo · motor: I don't know how to read "per" with what's in your book, and I won't hand you everything you spent over that t
+ cada-semana-2 | can you tell me how much do I spend each week in total? | cada-semana-2 → motor: In this week you spent C$564 (3 expenses).
+ cada-semana-2 | how much do I spend each week in total, if you can? | cada-semana-2 → motor: In this week you spent C$564 (3 expenses).
+ cada-semana-2 | how much do I earn per week on average please? | cada-semana-2 → el-todo · motor: I don't know how to read "per" with what's in your book, and I won't hand you everything that came in over tha
+ cada-semana-2 | help me out: how much do I earn per week on average? | cada-semana-2 → el-todo · motor: I don't know how to read "per" with what's in your book, and I won't hand you everything that came in over tha
+ cada-semana-2 | how much do I spend on taxi every two weeks, thanks? | cada-semana-2 → motor: In this week you spent C$98 on Taxi (1 expense).
+ cada-semana-2 | just curious, how much do I spend on taxi every two weeks? | cada-semana-2 → motor: In this week you spent C$98 on Taxi (1 expense).
+ cada-semana-2 | hi Faro, how much do I spend biweekly? | cada-semana-2 → motor: Hello. In this week you spent $609 (4 expenses).
+ cada-semana-2 | I need you to tell me how much do I spend on gym every other week? | cada-semana-2 → motor: In this week you spent $0 on Other (0 expenses).
+ cada-semana-2 | excuse me, how much do I spend on gym every other week? | cada-semana-2 → motor: In this week you spent $0 on Other (0 expenses).
+ cada-semana-2 | how much do I make every two weeks, if you can? | cada-semana-2 → motor: unknown
+ cada-semana-2 | quick question: how much do I make every two weeks? | cada-semana-2 → motor: unknown
+ cada-semana-2 | help me out: how much did I spend per week in September? | cada-semana-2 → el-todo · motor: I don't know how to read "per" with what's in your book, and I won't hand you everything you spent over that t
+ cada-semana-2 | I want to know how much did I spend per week in September? | cada-semana-2 → el-todo · motor: I don't know how to read "per" with what's in your book, and I won't hand you everything you spent over that t
+ cada-semana-2 | just curious, in October, how much did I spend a week on beer? | cada-semana-2 → motor: In October 2026 you spent C$589 on Beer (3 expenses).
+ cada-semana-2 | can you tell me in October, how much did I spend a week on beer? | cada-semana-2 → motor: In October 2026 you spent C$589 on Beer (3 expenses).
+ cada-semana-2 | how much did I spend each week on fuel in October please? | uno-a-uno → motor: In October 2026 you spent $273 on Fuel (3 expenses).
+ cada-semana-2 | excuse me, how much have I spent per week this year? | cada-semana-2 → motor: unknown
+ cada-semana-2 | how much have I spent per week this year, thanks? | cada-semana-2 → motor: unknown
+ cada-semana-2 | quick question: how much came in per week in September? | cada-semana-2 → el-todo · motor: I don't know how to read "question how much came in per" with what's in your book, and I won't hand you everyt
+ cada-semana-2 | hi Faro, how much came in per week in September? | cada-semana-2 → motor: Hello. $2,838 came in September 2026 (5 incomes).
+cada-semana-2 en {"igual":3,"muda":4,"otra":31}
+cada-semana-2 es {"igual":4,"muda":0,"otra":36}
+con-quien en {"igual":8,"muda":10,"otra":30}
+con-quien es {"igual":8,"muda":3,"otra":37}
+dobles-3 en {"igual":10,"muda":0,"otra":30}
+dobles-3 es {"igual":14,"muda":0,"otra":26}
+el-todo en {"igual":34,"muda":0,"otra":8}
+el-todo es {"igual":41,"muda":0,"otra":11}
+en «I need you to tell me …» {"igual":6,"muda":3,"otra":23}
+en «I want to know …» {"igual":13,"muda":3,"otra":19}
+en «can you tell me …» {"igual":10,"muda":7,"otra":15}
+en «excuse me, …» {"igual":2,"muda":10,"otra":20}
+en «help me out: …» {"igual":4,"muda":4,"otra":26}
+en «hey, …» {"igual":32,"muda":0,"otra":1}
+en «hi Faro, …» {"igual":7,"muda":6,"otra":21}
+en «just curious, …» {"igual":3,"muda":6,"otra":23}
+en «quick question: …» {"igual":2,"muda":8,"otra":23}
+en «… please» {"igual":8,"muda":4,"otra":21}
+en «…, if you can» {"igual":4,"muda":9,"otra":18}
+en «…, thanks» {"igual":4,"muda":8,"otra":21}
+es «ayúdame con esto: …» {"igual":5,"muda":2,"otra":24}
+es «disculpa, …» {"igual":4,"muda":4,"otra":27}
+es «fíjate, …» {"igual":1,"muda":4,"otra":26}
+es «hola Faro, …» {"igual":6,"muda":3,"otra":27}
+es «me puedes decir …» {"igual":10,"muda":3,"otra":18}
+es «necesito que me digas …» {"igual":5,"muda":3,"otra":26}
+es «oye, …» {"igual":36,"muda":0,"otra":1}
+es «quiero saber …» {"igual":17,"muda":0,"otra":14}
+es «una pregunta: …» {"igual":2,"muda":6,"otra":26}
+es «… por favor» {"igual":12,"muda":2,"otra":23}
+es «… porfa» {"igual":5,"muda":4,"otra":25}
+es «…, gracias» {"igual":8,"muda":3,"otra":26}
+lo-mio en {"igual":7,"muda":19,"otra":18}
+lo-mio es {"igual":11,"muda":8,"otra":25}
+mayores en {"igual":11,"muda":5,"otra":28}
+mayores es {"igual":19,"muda":6,"otra":19}
+menos-eso en {"igual":5,"muda":0,"otra":39}
+menos-eso es {"igual":5,"muda":0,"otra":39}
+ritmo en {"igual":10,"muda":15,"otra":23}
+ritmo es {"igual":6,"muda":14,"otra":28}
+ultimos en {"igual":7,"muda":15,"otra":24}
+ultimos es {"igual":3,"muda":3,"otra":42}

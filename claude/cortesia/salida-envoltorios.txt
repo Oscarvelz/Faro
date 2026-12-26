@@ -1,0 +1,54 @@
+ mayores | necesito que me digas dame los gastos de menos de 90 de octubre | mayores · sobre → motor: No: en octubre de 2026 fueron $769, no menos de $90.
+ mayores | I want to know the 3 biggest home expenses in October | mayores → motor: Your biggest expense in Home in your whole history was "Rent": C$4,100, on October 25, 2026.
+ mayores | I need you to tell me the 3 biggest home expenses in October | mayores → motor: Your biggest expense in Home in your whole history was "Rent": C$4,100, on October 25, 2026.
+ ritmo | can you tell me is my spending high this month? | ritmo · nivel → motor: unknown
+ ultimos | fíjate, última vez que pagué el gimnasio | ultimos → motor: ask
+ ultimos | me puedes decir última vez que pagué el gimnasio | ultimos → motor: Del pago. ¿Lo asiento?
+ ultimos | quiero saber muéstrame los 3 últimos gastos en pan | ultimos → motor: En este mes tienes 4 movimientos de salida en Pan, que suman $606.
+ ultimos | necesito que me digas muéstrame los 3 últimos gastos en pan | ultimos → motor: En este mes tienes 4 movimientos de salida en Pan, que suman $606.
+ ultimos | just curious, last time I paid the gym | ultimos → motor: ask
+ ultimos | can you tell me last time I paid the gym | ultimos → motor: ask
+ ultimos | I want to know show me my last 3 bread expenses | ultimos → motor: unknown
+ ultimos | I need you to tell me show me my last 3 bread expenses | ultimos → motor: unknown
+cada-semana-2 en {"igual":38,"muda":0,"otra":0}
+cada-semana-2 es {"igual":40,"muda":0,"otra":0}
+con-quien en {"igual":48,"muda":0,"otra":0}
+con-quien es {"igual":48,"muda":0,"otra":0}
+dobles-3 en {"igual":40,"muda":0,"otra":0}
+dobles-3 es {"igual":40,"muda":0,"otra":0}
+el-todo en {"igual":42,"muda":0,"otra":0}
+el-todo es {"igual":52,"muda":0,"otra":0}
+en «I need you to tell me …» {"igual":30,"muda":1,"otra":1}
+en «I want to know …» {"igual":33,"muda":1,"otra":1}
+en «can you tell me …» {"igual":30,"muda":2,"otra":0}
+en «excuse me, …» {"igual":32,"muda":0,"otra":0}
+en «help me out: …» {"igual":34,"muda":0,"otra":0}
+en «hey, …» {"igual":33,"muda":0,"otra":0}
+en «hi Faro, …» {"igual":34,"muda":0,"otra":0}
+en «just curious, …» {"igual":31,"muda":1,"otra":0}
+en «quick question: …» {"igual":33,"muda":0,"otra":0}
+en «… please» {"igual":33,"muda":0,"otra":0}
+en «…, if you can» {"igual":31,"muda":0,"otra":0}
+en «…, thanks» {"igual":33,"muda":0,"otra":0}
+es «ayúdame con esto: …» {"igual":31,"muda":0,"otra":0}
+es «disculpa, …» {"igual":35,"muda":0,"otra":0}
+es «fíjate, …» {"igual":30,"muda":1,"otra":0}
+es «hola Faro, …» {"igual":36,"muda":0,"otra":0}
+es «me puedes decir …» {"igual":30,"muda":0,"otra":1}
+es «necesito que me digas …» {"igual":32,"muda":0,"otra":2}
+es «oye, …» {"igual":37,"muda":0,"otra":0}
+es «quiero saber …» {"igual":30,"muda":0,"otra":1}
+es «una pregunta: …» {"igual":34,"muda":0,"otra":0}
+es «… por favor» {"igual":37,"muda":0,"otra":0}
+es «… porfa» {"igual":34,"muda":0,"otra":0}
+es «…, gracias» {"igual":37,"muda":0,"otra":0}
+lo-mio en {"igual":44,"muda":0,"otra":0}
+lo-mio es {"igual":44,"muda":0,"otra":0}
+mayores en {"igual":42,"muda":0,"otra":2}
+mayores es {"igual":43,"muda":0,"otra":1}
+menos-eso en {"igual":44,"muda":0,"otra":0}
+menos-eso es {"igual":44,"muda":0,"otra":0}
+ritmo en {"igual":47,"muda":1,"otra":0}
+ritmo es {"igual":48,"muda":0,"otra":0}
+ultimos en {"igual":42,"muda":4,"otra":0}
+ultimos es {"igual":44,"muda":1,"otra":3}
