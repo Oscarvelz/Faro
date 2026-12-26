@@ -1,0 +1,21 @@
+ ! T4 I have no idea, tell me how much I've spent on my truck | mudo: unknown · llana: I have nothing recorded as "truck": no category, concept or store in your book carries that name, so I won't hand you your whole spend dressed up as the answer. | motor: unknown
+ ! T4 how much comes in a week, pls? | sin llana: unknown · llana: unknown | motor: unknown
+ ! T6 hey, quick one, can you tell me what my weekly spending on bread is? thanks | mudo: unknown · llana: On "Bread" you spend $70.72 a week, on average: $4,597 over 65 weeks of your book, with the first month and this one partial. This week, since Monday, it's $301 | motor: unknown
+en 1 motor               {"bien":20,"sin llana":9,"distinta":2,"mudo":3}
+en 2 rachas              {"distinta":20,"mudo":9,"bien":4,"sin llana":1}
+en 3 con esto            {"bien":31,"mudo":2,"sin llana":1}
+en 5 delante             {"bien":9}
+en 5 detras              {"bien":5,"sin llana":1}
+en 5 pide                {"bien":9,"mudo":1}
+en 5 saludo              {"bien":5}
+en 5 varios              {"bien":3,"mudo":1}
+en 6 trampas             {"igual":28}
+es 1 motor               {"bien":26,"sin llana":4,"distinta":4}
+es 2 rachas              {"distinta":26,"mudo":3,"bien":5}
+es 3 con esto            {"bien":34}
+es 5 delante             {"bien":9}
+es 5 detras              {"bien":6}
+es 5 pide                {"bien":10}
+es 5 saludo              {"bien":5}
+es 5 varios              {"bien":4}
+es 6 trampas             {"igual":28}
