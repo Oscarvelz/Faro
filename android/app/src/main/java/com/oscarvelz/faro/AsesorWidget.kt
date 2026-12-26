@@ -602,7 +602,12 @@ fun Torre(face: AsesorFace) {
                 AskPill(face, p)
             }
             AsesorFace.RESPUESTA -> {
-                RespuestaCara(face, p, conNota = conDia)
+                RespuestaCara(face, p)
+                if (conDia) {
+                    Spacer(GlanceModifier.height(10.dp))
+                    PuertasDia(face, p)
+                    ResumenDia(face, p)
+                }
             }
             else -> {
                 QuedaRow(face, p, conCifra = true)
@@ -634,15 +639,17 @@ class RespuestaFuera : ActionCallback {
 }
 
 /** La cara de la respuesta (2b, la escena de la maqueta v30): el eco de
- *  la pregunta con su cierre, el veredicto y la cuenta, y la caja de
- *  preguntar debajo. Tocar la respuesta abre el Asesor en la app.
- *  En la torre corta la cuenta no cabe sin cortar la caja de preguntar
- *  (medido en la foto del emulador: la cara entera pasa de la celda por
- *  unos 15dp y la plataforma recorta la pastilla), así que la corta
- *  lleva el titular — eco y veredicto — y la cuenta entera vive en la
- *  torre alta y a un toque en la app. */
+ *  la pregunta con su cierre, el veredicto y la cuenta entera, y la caja
+ *  de preguntar debajo. Tocar la respuesta abre el Asesor en la app.
+ *  La cuenta va también en la torre corta: corrección de Oscar del
+ *  2026-12-26 sobre la cura anterior, que la había retirado de la corta
+ *  — su corrección era que una línea cortaba la caja, no que el texto
+ *  de la respuesta estuviera mal; sin la cuenta, la corta quedaba con
+ *  una cola muerta bajo la caja. Y en la torre alta la cara lleva debajo
+ *  el resto de la torre (las puertas del día y su resumen), como la cara
+ *  normal: nada de espacio muerto. */
 @Composable
-private fun RespuestaCara(face: AsesorFace, p: Paleta, conNota: Boolean) {
+private fun RespuestaCara(face: AsesorFace, p: Paleta) {
     val ctx = LocalContext.current
     Column {
         Spacer(GlanceModifier.height(10.dp))
@@ -675,7 +682,7 @@ private fun RespuestaCara(face: AsesorFace, p: Paleta, conNota: Boolean) {
                 style = TextStyle(color = ColorProvider(p.ink), fontSize = 19.sp, fontWeight = FontWeight.Bold),
                 modifier = GlanceModifier.semantics { testTag = "w-respuesta" },
             )
-            if (conNota && face.respNote.isNotEmpty()) {
+            if (face.respNote.isNotEmpty()) {
                 Spacer(GlanceModifier.height(4.dp))
                 Text(
                     text = face.respNote,
