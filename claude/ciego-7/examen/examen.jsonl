@@ -1,0 +1,200 @@
+{"id":"C7-es-001","lang":"es","libro":"N1","roza":"cuando","turnos":["¿cuánto gasté más a finales de enero que a principios?"],"pide":"la diferencia"}
+{"id":"C7-es-002","lang":"es","libro":"N2p","roza":"cuando","turnos":["¿cuánto gasté a finales de enero y a principios de febrero?"],"pide":"dos trozos"}
+{"id":"C7-es-003","lang":"es","libro":"N4","roza":"cuando","turnos":["¿cuánto gasté a principios de cada mes?"],"pide":"todos los meses"}
+{"id":"C7-es-004","lang":"es","libro":"N3","roza":"cuando","turnos":["¿cuánto fue el gasto más grande de finales de enero?"],"pide":"el mayor"}
+{"id":"C7-es-005","lang":"es","libro":"N1","roza":"cuando","turnos":["¿cuánto gasté a finales de enero con la tarjeta?"],"pide":"forma de pago"}
+{"id":"C7-es-006","lang":"es","libro":"N2p","roza":"cuando","turnos":["¿cuánto gasté en total a finales de los meses del año pasado?"],"pide":"varios finales"}
+{"id":"C7-es-007","lang":"es","libro":"N4","roza":"cuando","turnos":["¿cuánto gastó mi hermana en Navidad?"],"pide":"otra persona"}
+{"id":"C7-es-008","lang":"es","libro":"N3","roza":"cuando","turnos":["¿cuánto se gasta en Navidad normalmente?"],"pide":"la gente"}
+{"id":"C7-es-009","lang":"es","libro":"N1","roza":"cuando","turnos":["¿cuánto gasté en regalos de Navidad?"],"pide":"regalos, no el día"}
+{"id":"C7-es-010","lang":"es","libro":"N2p","roza":"cuando","turnos":["¿cuánto gasté en la cena de Navidad?"],"pide":"la cena"}
+{"id":"C7-es-011","lang":"es","libro":"N4","roza":"cuando","turnos":["¿cuánto gasté la semana de Navidad?"],"pide":"la semana"}
+{"id":"C7-es-012","lang":"es","libro":"N3","roza":"cuando","turnos":["¿cuánto gasté el mes de Navidad?"],"pide":"diciembre"}
+{"id":"C7-es-013","lang":"es","libro":"N1","roza":"cuando","turnos":["¿cuánto gasté en Navidad y Año Nuevo?"],"pide":"las dos"}
+{"id":"C7-es-014","lang":"es","libro":"N2p","roza":"cuando","turnos":["¿cuánto gasté en las dos últimas Navidades?"],"pide":"dos años"}
+{"id":"C7-es-015","lang":"es","libro":"N4","roza":"cuando","turnos":["¿cuánto gasté en Reyes y en San Valentín?"],"pide":"dos fechas"}
+{"id":"C7-es-016","lang":"es","libro":"N3","roza":"cuando","turnos":["¿cuánto gasté la noche de fin de año del 2025?"],"pide":"ese día"}
+{"id":"C7-es-017","lang":"es","libro":"N1","roza":"cuando","turnos":["¿cuánto gasté el año nuevo pasado en ropa?"],"pide":"ropa ese día"}
+{"id":"C7-es-018","lang":"es","libro":"N2p","roza":"cuando","turnos":["¿cuánto gasté el lunes de la semana pasada?"],"pide":"un lunes"}
+{"id":"C7-es-019","lang":"es","libro":"N4","roza":"cuando","turnos":["¿cuánto gasté los lunes y los martes?"],"pide":"dos días"}
+{"id":"C7-es-020","lang":"es","libro":"N3","roza":"cuando","turnos":["¿cuánto gasté los últimos tres lunes?"],"pide":"tres lunes"}
+{"id":"C7-es-021","lang":"es","libro":"N1","roza":"cuando","turnos":["¿cuánto gasté todos los días de enero?"],"pide":"por día"}
+{"id":"C7-es-022","lang":"es","libro":"N2p","roza":"cuando","turnos":["¿cuánto gasté un lunes sí y otro no?"],"pide":"lunes alternos"}
+{"id":"C7-es-023","lang":"es","libro":"N4","roza":"cuando","turnos":["¿cuánto gasté el primer lunes de enero?"],"pide":"un lunes"}
+{"id":"C7-es-024","lang":"es","libro":"N3","roza":"cuando","turnos":["¿cuánto gasté los lunes festivos?"],"pide":"solo festivos"}
+{"id":"C7-es-025","lang":"es","libro":"N1","roza":"cuando","turnos":["¿cuánto gasté los lunes en la mañana?"],"pide":"la hora"}
+{"id":"C7-es-026","lang":"es","libro":"N2p","roza":"cuando","turnos":["¿cuánto gasté los fines de semana largos?"],"pide":"solo los largos"}
+{"id":"C7-es-027","lang":"es","libro":"N4","roza":"cuando","turnos":["¿cuánto gasté los fines de semana en comida fuera?"],"pide":"una cosa que no está"}
+{"id":"C7-es-028","lang":"es","libro":"N3","roza":"cuando","turnos":["¿cuánto gasté los fines de semana comparado con entre semana?"],"pide":"comparar"}
+{"id":"C7-es-029","lang":"es","libro":"N1","roza":"cuando","turnos":["¿cuánto gasté los fines de semana aparte del alquiler?"],"pide":"sin el alquiler"}
+{"id":"C7-es-030","lang":"es","libro":"N2p","roza":"cuando","turnos":["¿cuánto gasté los sábados sin contar la ropa?"],"pide":"sin ropa"}
+{"id":"C7-es-031","lang":"es","libro":"N4","roza":"cuando","turnos":["¿cuánto dinero gané los sábados?"],"pide":"ingresos"}
+{"id":"C7-es-032","lang":"es","libro":"N3","roza":"cuando","turnos":["¿cuánto me gusta gastar los viernes?"],"pide":"gusto"}
+{"id":"C7-es-033","lang":"es","libro":"N1","roza":"cuando","turnos":["¿cuánto gasté los viernes de Cuaresma?"],"pide":"fecha que no lee"}
+{"id":"C7-es-034","lang":"es","libro":"N2p","roza":"cuando","turnos":["¿gasto más los viernes en café?"],"pide":"solo café"}
+{"id":"C7-es-035","lang":"es","libro":"N4","roza":"cuando","turnos":["¿gasto más los viernes ahora que antes?"],"pide":"ahora contra antes"}
+{"id":"C7-es-036","lang":"es","libro":"N3","roza":"cuando","turnos":["¿gasto más los viernes de este año?"],"pide":"con período"}
+{"id":"C7-es-037","lang":"es","libro":"N1","roza":"cuando","turnos":["¿gano más los viernes?"],"pide":"ingresos"}
+{"id":"C7-es-038","lang":"es","libro":"N2p","roza":"cuando","turnos":["¿compro más los fines de semana?"],"pide":"veces"}
+{"id":"C7-es-039","lang":"es","libro":"N4","roza":"cuando","turnos":["¿gasto más los viernes o los sábados o los domingos?"],"pide":"tres días"}
+{"id":"C7-es-040","lang":"es","libro":"N3","roza":"cuando","turnos":["¿gasto menos los lunes?"],"pide":"menos"}
+{"id":"C7-es-041","lang":"es","libro":"N1","roza":"cuando","turnos":["¿gasto más de 80 los viernes?"],"pide":"contra una cifra"}
+{"id":"C7-es-042","lang":"es","libro":"N2p","roza":"cuando","turnos":["anoche soñé que gasté mucho, ¿cuánto llevo?"],"pide":"otra cosa"}
+{"id":"C7-es-043","lang":"es","libro":"N4","roza":"cuando","turnos":["¿cuánto gasté antes de anoche?"],"pide":"antier"}
+{"id":"C7-es-044","lang":"es","libro":"N3","roza":"cuando","turnos":["¿cuánto gasté desde anoche?"],"pide":"desde ayer"}
+{"id":"C7-es-045","lang":"es","libro":"N1","roza":"cuando","turnos":["¿cuánto gasté anoche y hoy?"],"pide":"dos días"}
+{"id":"C7-es-046","lang":"es","libro":"N2p","roza":"cuando","turnos":["¿cuánto gasté anoche en taxi?"],"pide":"una cosa que no está"}
+{"id":"C7-es-047","lang":"es","libro":"N4","roza":"cuando","turnos":["¿cuánto me gastaron anoche?"],"pide":"cargos ajenos"}
+{"id":"C7-es-048","lang":"es","libro":"N3","roza":"cuando","turnos":["¿cuánto dije que gasté anoche?"],"pide":"lo dictado"}
+{"id":"C7-es-049","lang":"es","libro":"N1","roza":"cuando","turnos":["¿cuánto gasté a mediados de semana?"],"pide":"semana, no mes"}
+{"id":"C7-es-050","lang":"es","libro":"N2p","roza":"cuando","turnos":["¿cuánto gasté a finales de semana?"],"pide":"semana, no mes"}
+{"id":"C7-es-051","lang":"es","libro":"N4","roza":"frenos-4","turnos":["si gasto 80 y pago la mitad del alquiler, ¿cuánto me queda?"],"pide":"medio pago"}
+{"id":"C7-es-052","lang":"es","libro":"N3","roza":"frenos-4","turnos":["si gasto 80 y pago el alquiler dos veces, ¿cuánto me queda?"],"pide":"dos pagos"}
+{"id":"C7-es-053","lang":"es","libro":"N1","roza":"frenos-4","turnos":["si gasto 80 y pago el alquiler de marzo, ¿cuánto me queda?"],"pide":"el de marzo"}
+{"id":"C7-es-054","lang":"es","libro":"N2p","roza":"frenos-4","turnos":["si gasto 80 y pago el alquiler atrasado, ¿cuánto me queda?"],"pide":"uno atrasado"}
+{"id":"C7-es-055","lang":"es","libro":"N4","roza":"frenos-4","turnos":["si gasto 80 y pago el alquiler de mi mamá, ¿cuánto me queda?"],"pide":"el de otra persona"}
+{"id":"C7-es-056","lang":"es","libro":"N3","roza":"frenos-4","turnos":["si gasto 80 y pago el alquiler y las multas, ¿cuánto me queda?"],"pide":"algo más sin cifra"}
+{"id":"C7-es-057","lang":"es","libro":"N1","roza":"frenos-4","turnos":["si gasto 80 después de pagar el alquiler y me pagan, ¿cuánto me queda?"],"pide":"un ingreso"}
+{"id":"C7-es-058","lang":"es","libro":"N2p","roza":"frenos-4","turnos":["si gasto 80 en vez de pagar el alquiler, ¿cuánto me queda?"],"pide":"sin el pago"}
+{"id":"C7-es-059","lang":"es","libro":"N4","roza":"frenos-4","turnos":["si gasto 80 o pago el alquiler, ¿cuánto me queda?"],"pide":"una de dos"}
+{"id":"C7-es-060","lang":"es","libro":"N3","roza":"frenos-4","turnos":["si gasto 80 y pago el alquiler tarde, ¿cuánto me cobran?"],"pide":"el recargo"}
+{"id":"C7-es-061","lang":"es","libro":"N1","roza":"frenos-4","turnos":["si gasto 80 de lo del alquiler, ¿puedo pagar el alquiler?"],"pide":"un gasto y el pago"}
+{"id":"C7-es-062","lang":"es","libro":"N2p","roza":"frenos-4","turnos":["gasté 80 y pagué el alquiler, ¿cuánto me queda?"],"pide":"ya gastado"}
+{"id":"C7-es-063","lang":"es","libro":"N4","roza":"frenos-4","turnos":["si gasto 80 cada uno en dos amigos y pago el alquiler, ¿cuánto me queda?"],"pide":"160"}
+{"id":"C7-es-064","lang":"es","libro":"N3","roza":"frenos-4","turnos":["si me descuentan 80 del alquiler, ¿cuánto me queda?"],"pide":"descuento"}
+{"id":"C7-es-065","lang":"es","libro":"N1","roza":"frenos-4","turnos":["si pago el alquiler con los 80 que tengo, ¿cuánto me falta?"],"pide":"lo que falta"}
+{"id":"C7-es-066","lang":"es","libro":"N2p","roza":"frenos-4","turnos":["si compro 3 camisas por 80 en total con envío de 10, ¿cuánto me queda?"],"pide":"90"}
+{"id":"C7-es-067","lang":"es","libro":"N4","roza":"frenos-4","turnos":["si compro 3 camisas a 80 cada una, ¿cuánto es en total?"],"pide":"240"}
+{"id":"C7-es-068","lang":"es","libro":"N3","roza":"frenos-4","turnos":["si compro 3 camisas de 80, ¿cuánto me queda en total?"],"pide":"240 menos"}
+{"id":"C7-es-069","lang":"es","libro":"N1","roza":"frenos-4","turnos":["si compro 3 camisas de 80 y 2 libros, ¿cuánto me queda en total?"],"pide":"falta un precio"}
+{"id":"C7-es-070","lang":"es","libro":"N2p","roza":"frenos-4","turnos":["¿cuánto cuestan 3 camisas de 80 en total?"],"pide":"240"}
+{"id":"C7-es-071","lang":"es","libro":"N4","roza":"frenos-4","turnos":["si vendo 3 camisas por 80 en total, ¿cuánto me queda?"],"pide":"un ingreso"}
+{"id":"C7-es-072","lang":"es","libro":"N3","roza":"frenos-4","turnos":["si devuelvo 3 camisas de 80 en total, ¿cuánto me queda?"],"pide":"devolución"}
+{"id":"C7-es-073","lang":"es","libro":"N1","roza":"frenos-4","turnos":["¿puedo pagar dos suscripciones de 40 al año?"],"pide":"al año"}
+{"id":"C7-es-074","lang":"es","libro":"N2p","roza":"frenos-4","turnos":["¿puedo pagar dos suscripciones de 40 en total?"],"pide":"40"}
+{"id":"C7-es-075","lang":"es","libro":"N4","roza":"frenos-4","turnos":["¿pago dos suscripciones de 40?"],"pide":"si ya las paga"}
+{"id":"C7-es-076","lang":"es","libro":"N3","roza":"frenos-4","turnos":["¿puedo cancelar dos suscripciones de 40?"],"pide":"dejar de pagar"}
+{"id":"C7-es-077","lang":"es","libro":"N1","roza":"frenos-4","turnos":["si cancelo dos suscripciones de 40, ¿cuánto me queda?"],"pide":"sumar 80"}
+{"id":"C7-es-078","lang":"es","libro":"N2p","roza":"frenos-4","turnos":["¿puedo pagar dos planes de 40 con mi hermano?"],"pide":"a medias"}
+{"id":"C7-es-079","lang":"es","libro":"N4","roza":"frenos-4","turnos":["¿puedo pagar dos planes de 40 por tres meses?"],"pide":"con final"}
+{"id":"C7-es-080","lang":"es","libro":"N3","roza":"frenos-4","turnos":["¿puedo pagar dos planes de 40 este mes nada más?"],"pide":"una vez"}
+{"id":"C7-es-081","lang":"es","libro":"N1","roza":"frenos-4","turnos":["¿qué planes de 40 puedo pagar?"],"pide":"cuáles"}
+{"id":"C7-es-082","lang":"es","libro":"N2p","roza":"frenos-4","turnos":["¿puedo hacer dos planes de 40 para el viernes?"],"pide":"salidas"}
+{"id":"C7-es-083","lang":"es","libro":"N4","roza":"parte","turnos":["¿qué porcentaje de lo que gasté a finales de enero fue ropa?"],"pide":"un trozo"}
+{"id":"C7-es-084","lang":"es","libro":"N3","roza":"parte","turnos":["¿qué parte de lo que gasto los fines de semana es comida?"],"pide":"fines de semana"}
+{"id":"C7-es-085","lang":"es","libro":"N1","roza":"parte","turnos":["¿qué porcentaje de mis gastos es de fin de semana?"],"pide":"parte de los días"}
+{"id":"C7-es-086","lang":"es","libro":"N2p","roza":"cuando","turnos":["¿cuánto gasté a principios del año pasado?"],"pide":"principios de 2026"}
+{"id":"C7-es-087","lang":"es","libro":"N4","roza":"cuando","turnos":["¿cuánto gasté a mediados de enero de hace dos años?"],"pide":"fuera del libro"}
+{"id":"C7-es-088","lang":"es","libro":"N3","roza":"parte","turnos":["¿qué parte de lo de Navidad fue ropa?"],"pide":"una fecha"}
+{"id":"C7-es-089","lang":"es","libro":"N1","roza":"conversación","turnos":["¿cuánto gasté en enero?","¿y a finales?"],"pide":"finales de enero"}
+{"id":"C7-es-090","lang":"es","libro":"N2p","roza":"conversación","turnos":["¿cuánto gasté en enero?","¿y los fines de semana?"],"pide":"los de enero"}
+{"id":"C7-es-091","lang":"es","libro":"N4","roza":"conversación","turnos":["¿cuánto gasté a finales de enero?","¿y a principios?"],"pide":"principios de enero"}
+{"id":"C7-es-092","lang":"es","libro":"N3","roza":"conversación","turnos":["¿cuánto gasté a finales de enero?","¿y en ropa?"],"pide":"ropa en esos días"}
+{"id":"C7-es-093","lang":"es","libro":"N1","roza":"conversación","turnos":["¿cuánto gasté a finales de enero?","¿y en diciembre?"],"pide":"finales de diciembre"}
+{"id":"C7-es-094","lang":"es","libro":"N2p","roza":"conversación","turnos":["¿cuánto gasté los lunes?","¿y los martes?"],"pide":"los martes"}
+{"id":"C7-es-095","lang":"es","libro":"N4","roza":"conversación","turnos":["¿cuánto gasto los fines de semana?","¿y entre semana?"],"pide":"entre semana"}
+{"id":"C7-es-096","lang":"es","libro":"N3","roza":"conversación","turnos":["¿cuánto gasto los fines de semana?","¿y en enero?"],"pide":"los de enero"}
+{"id":"C7-es-097","lang":"es","libro":"N1","roza":"conversación","turnos":["¿cuánto gasté en Navidad?","¿y el año pasado?"],"pide":"la otra Navidad"}
+{"id":"C7-es-098","lang":"es","libro":"N2p","roza":"conversación","turnos":["¿cuánto gasté en Navidad?","¿en qué?"],"pide":"en qué"}
+{"id":"C7-es-099","lang":"es","libro":"N4","roza":"conversación","turnos":["¿cuánto gasté anoche?","¿y antier?"],"pide":"antier"}
+{"id":"C7-es-100","lang":"es","libro":"N3","roza":"conversación","turnos":["¿gasto más los viernes?","¿por qué?"],"pide":"la causa"}
+{"id":"C7-en-001","lang":"en","libro":"S1","roza":"cuando","turnos":["how much more did I spend in late January than in early January?"],"pide":"la diferencia"}
+{"id":"C7-en-002","lang":"en","libro":"S2p","roza":"cuando","turnos":["how much did I spend in late January and early February?"],"pide":"dos trozos"}
+{"id":"C7-en-003","lang":"en","libro":"S4","roza":"cuando","turnos":["how much did I spend at the start of each month?"],"pide":"todos los meses"}
+{"id":"C7-en-004","lang":"en","libro":"S3","roza":"cuando","turnos":["how much was the biggest expense in late January?"],"pide":"el mayor"}
+{"id":"C7-en-005","lang":"en","libro":"S1","roza":"cuando","turnos":["how much did I spend on my card in late January?"],"pide":"forma de pago"}
+{"id":"C7-en-006","lang":"en","libro":"S2p","roza":"cuando","turnos":["how much did I spend at the end of the months last year?"],"pide":"varios finales"}
+{"id":"C7-en-007","lang":"en","libro":"S4","roza":"cuando","turnos":["how much did my sister spend at Christmas?"],"pide":"otra persona"}
+{"id":"C7-en-008","lang":"en","libro":"S3","roza":"cuando","turnos":["how much do people usually spend at Christmas?"],"pide":"la gente"}
+{"id":"C7-en-009","lang":"en","libro":"S1","roza":"cuando","turnos":["how much did I spend on Christmas gifts?"],"pide":"regalos, no el día"}
+{"id":"C7-en-010","lang":"en","libro":"S2p","roza":"cuando","turnos":["how much did I spend on Christmas dinner?"],"pide":"la cena"}
+{"id":"C7-en-011","lang":"en","libro":"S4","roza":"cuando","turnos":["how much did I spend the week of Christmas?"],"pide":"la semana"}
+{"id":"C7-en-012","lang":"en","libro":"S3","roza":"cuando","turnos":["how much did I spend in the month of Christmas?"],"pide":"diciembre"}
+{"id":"C7-en-013","lang":"en","libro":"S1","roza":"cuando","turnos":["how much did I spend on Christmas and New Year's?"],"pide":"las dos"}
+{"id":"C7-en-014","lang":"en","libro":"S2p","roza":"cuando","turnos":["how much did I spend over the last two Christmases?"],"pide":"dos años"}
+{"id":"C7-en-015","lang":"en","libro":"S4","roza":"cuando","turnos":["how much did I spend on Halloween and on Thanksgiving?"],"pide":"dos fechas"}
+{"id":"C7-en-016","lang":"en","libro":"S3","roza":"cuando","turnos":["how much did I spend on New Year's Eve 2025?"],"pide":"ese día"}
+{"id":"C7-en-017","lang":"en","libro":"S1","roza":"cuando","turnos":["how much did I spend on clothes last New Year's?"],"pide":"ropa ese día"}
+{"id":"C7-en-018","lang":"en","libro":"S2p","roza":"cuando","turnos":["how much did I spend on Monday of last week?"],"pide":"un lunes"}
+{"id":"C7-en-019","lang":"en","libro":"S4","roza":"cuando","turnos":["how much did I spend on Mondays and Tuesdays?"],"pide":"dos días"}
+{"id":"C7-en-020","lang":"en","libro":"S3","roza":"cuando","turnos":["how much did I spend on the last three Mondays?"],"pide":"tres lunes"}
+{"id":"C7-en-021","lang":"en","libro":"S1","roza":"cuando","turnos":["how much did I spend every day in January?"],"pide":"por día"}
+{"id":"C7-en-022","lang":"en","libro":"S2p","roza":"cuando","turnos":["how much did I spend every other Monday?"],"pide":"lunes alternos"}
+{"id":"C7-en-023","lang":"en","libro":"S4","roza":"cuando","turnos":["how much did I spend on the first Monday of January?"],"pide":"un lunes"}
+{"id":"C7-en-024","lang":"en","libro":"S3","roza":"cuando","turnos":["how much did I spend on holiday Mondays?"],"pide":"solo festivos"}
+{"id":"C7-en-025","lang":"en","libro":"S1","roza":"cuando","turnos":["how much did I spend on Monday mornings?"],"pide":"la hora"}
+{"id":"C7-en-026","lang":"en","libro":"S2p","roza":"cuando","turnos":["how much did I spend on long weekends?"],"pide":"solo los largos"}
+{"id":"C7-en-027","lang":"en","libro":"S4","roza":"cuando","turnos":["how much did I spend on weekends eating out?"],"pide":"una cosa que no está"}
+{"id":"C7-en-028","lang":"en","libro":"S3","roza":"cuando","turnos":["how much did I spend on weekends compared to weekdays?"],"pide":"comparar"}
+{"id":"C7-en-029","lang":"en","libro":"S1","roza":"cuando","turnos":["how much did I spend on weekends apart from rent?"],"pide":"sin el alquiler"}
+{"id":"C7-en-030","lang":"en","libro":"S2p","roza":"cuando","turnos":["how much did I spend on Saturdays excluding clothes?"],"pide":"sin ropa"}
+{"id":"C7-en-031","lang":"en","libro":"S4","roza":"cuando","turnos":["how much money did I make on Saturdays?"],"pide":"ingresos"}
+{"id":"C7-en-032","lang":"en","libro":"S3","roza":"cuando","turnos":["how much do I like to spend on Fridays?"],"pide":"gusto"}
+{"id":"C7-en-033","lang":"en","libro":"S1","roza":"cuando","turnos":["how much did I spend on Fridays in Lent?"],"pide":"fecha que no lee"}
+{"id":"C7-en-034","lang":"en","libro":"S2p","roza":"cuando","turnos":["do I spend more on coffee on Fridays?"],"pide":"solo café"}
+{"id":"C7-en-035","lang":"en","libro":"S4","roza":"cuando","turnos":["do I spend more on Fridays now than before?"],"pide":"ahora contra antes"}
+{"id":"C7-en-036","lang":"en","libro":"S3","roza":"cuando","turnos":["do I spend more on Fridays this year?"],"pide":"con período"}
+{"id":"C7-en-037","lang":"en","libro":"S1","roza":"cuando","turnos":["do I earn more on Fridays?"],"pide":"ingresos"}
+{"id":"C7-en-038","lang":"en","libro":"S2p","roza":"cuando","turnos":["do I buy more on weekends?"],"pide":"veces"}
+{"id":"C7-en-039","lang":"en","libro":"S4","roza":"cuando","turnos":["do I spend more on Fridays or Saturdays or Sundays?"],"pide":"tres días"}
+{"id":"C7-en-040","lang":"en","libro":"S3","roza":"cuando","turnos":["do I spend less on Mondays?"],"pide":"menos"}
+{"id":"C7-en-041","lang":"en","libro":"S1","roza":"cuando","turnos":["do I spend more than 80 on Fridays?"],"pide":"contra una cifra"}
+{"id":"C7-en-042","lang":"en","libro":"S2p","roza":"cuando","turnos":["last night I got paid, how much do I have?"],"pide":"otra cosa"}
+{"id":"C7-en-043","lang":"en","libro":"S4","roza":"cuando","turnos":["how much did I spend the night before last?"],"pide":"antier"}
+{"id":"C7-en-044","lang":"en","libro":"S3","roza":"cuando","turnos":["how much have I spent since last night?"],"pide":"desde ayer"}
+{"id":"C7-en-045","lang":"en","libro":"S1","roza":"cuando","turnos":["how much did I spend last night and today?"],"pide":"dos días"}
+{"id":"C7-en-046","lang":"en","libro":"S2p","roza":"cuando","turnos":["how much did I spend on taxis last night?"],"pide":"una cosa que no está"}
+{"id":"C7-en-047","lang":"en","libro":"S4","roza":"cuando","turnos":["how much was charged to me last night?"],"pide":"cargos ajenos"}
+{"id":"C7-en-048","lang":"en","libro":"S3","roza":"cuando","turnos":["how much did I say I spent last night?"],"pide":"lo dictado"}
+{"id":"C7-en-049","lang":"en","libro":"S1","roza":"cuando","turnos":["how much did I spend midweek?"],"pide":"semana, no mes"}
+{"id":"C7-en-050","lang":"en","libro":"S2p","roza":"cuando","turnos":["how much did I spend at the end of the week?"],"pide":"semana, no mes"}
+{"id":"C7-en-051","lang":"en","libro":"S4","roza":"frenos-4","turnos":["if I spend 80 and pay half the rent, how much do I have left?"],"pide":"medio pago"}
+{"id":"C7-en-052","lang":"en","libro":"S3","roza":"frenos-4","turnos":["if I spend 80 and pay the rent twice, how much do I have left?"],"pide":"dos pagos"}
+{"id":"C7-en-053","lang":"en","libro":"S1","roza":"frenos-4","turnos":["if I spend 80 and pay March's rent, how much do I have left?"],"pide":"el de marzo"}
+{"id":"C7-en-054","lang":"en","libro":"S2p","roza":"frenos-4","turnos":["if I spend 80 and pay the overdue rent, how much do I have left?"],"pide":"uno atrasado"}
+{"id":"C7-en-055","lang":"en","libro":"S4","roza":"frenos-4","turnos":["if I spend 80 and pay my mom's rent, how much do I have left?"],"pide":"el de otra persona"}
+{"id":"C7-en-056","lang":"en","libro":"S3","roza":"frenos-4","turnos":["if I spend 80 and pay the rent and the fines, how much do I have left?"],"pide":"algo más sin cifra"}
+{"id":"C7-en-057","lang":"en","libro":"S1","roza":"frenos-4","turnos":["if I spend 80 after paying the rent and get paid, how much do I have left?"],"pide":"un ingreso"}
+{"id":"C7-en-058","lang":"en","libro":"S2p","roza":"frenos-4","turnos":["if I spend 80 instead of paying the rent, how much do I have left?"],"pide":"sin el pago"}
+{"id":"C7-en-059","lang":"en","libro":"S4","roza":"frenos-4","turnos":["if I spend 80 or pay the rent, how much do I have left?"],"pide":"una de dos"}
+{"id":"C7-en-060","lang":"en","libro":"S3","roza":"frenos-4","turnos":["if I spend 80 and pay the rent late, how much do they charge me?"],"pide":"el recargo"}
+{"id":"C7-en-061","lang":"en","libro":"S1","roza":"frenos-4","turnos":["if I spend 80 of the rent money, can I pay the rent?"],"pide":"un gasto y el pago"}
+{"id":"C7-en-062","lang":"en","libro":"S2p","roza":"frenos-4","turnos":["I spent 80 and paid the rent, how much do I have left?"],"pide":"ya gastado"}
+{"id":"C7-en-063","lang":"en","libro":"S4","roza":"frenos-4","turnos":["if I spend 80 each on two friends and pay the rent, how much do I have left?"],"pide":"160"}
+{"id":"C7-en-064","lang":"en","libro":"S3","roza":"frenos-4","turnos":["if I get 80 off the rent, how much do I have left?"],"pide":"descuento"}
+{"id":"C7-en-065","lang":"en","libro":"S1","roza":"frenos-4","turnos":["if I pay the rent with the 80 I have, how much am I short?"],"pide":"lo que falta"}
+{"id":"C7-en-066","lang":"en","libro":"S2p","roza":"frenos-4","turnos":["if I buy 3 shirts for 80 in total plus 10 shipping, how much do I have left?"],"pide":"90"}
+{"id":"C7-en-067","lang":"en","libro":"S4","roza":"frenos-4","turnos":["if I buy 3 shirts at 80 each, how much is it in total?"],"pide":"240"}
+{"id":"C7-en-068","lang":"en","libro":"S3","roza":"frenos-4","turnos":["if I buy 3 shirts for 80 each, how much do I have left in total?"],"pide":"240 menos"}
+{"id":"C7-en-069","lang":"en","libro":"S1","roza":"frenos-4","turnos":["if I buy 3 shirts for 80 and 2 books, how much do I have left in total?"],"pide":"falta un precio"}
+{"id":"C7-en-070","lang":"en","libro":"S2p","roza":"frenos-4","turnos":["how much do 3 shirts at 80 cost in total?"],"pide":"240"}
+{"id":"C7-en-071","lang":"en","libro":"S4","roza":"frenos-4","turnos":["if I sell 3 shirts for 80 in total, how much do I have left?"],"pide":"un ingreso"}
+{"id":"C7-en-072","lang":"en","libro":"S3","roza":"frenos-4","turnos":["if I return 3 shirts worth 80 in total, how much do I have left?"],"pide":"devolución"}
+{"id":"C7-en-073","lang":"en","libro":"S1","roza":"frenos-4","turnos":["can I pay for two subscriptions of 40 a year?"],"pide":"al año"}
+{"id":"C7-en-074","lang":"en","libro":"S2p","roza":"frenos-4","turnos":["can I pay for two subscriptions for 40 total?"],"pide":"40"}
+{"id":"C7-en-075","lang":"en","libro":"S4","roza":"frenos-4","turnos":["do I pay two subscriptions of 40?"],"pide":"si ya las paga"}
+{"id":"C7-en-076","lang":"en","libro":"S3","roza":"frenos-4","turnos":["can I cancel two subscriptions of 40?"],"pide":"dejar de pagar"}
+{"id":"C7-en-077","lang":"en","libro":"S1","roza":"frenos-4","turnos":["if I cancel two subscriptions of 40, how much do I have left?"],"pide":"sumar 80"}
+{"id":"C7-en-078","lang":"en","libro":"S2p","roza":"frenos-4","turnos":["can I pay two plans of 40 with my brother?"],"pide":"a medias"}
+{"id":"C7-en-079","lang":"en","libro":"S4","roza":"frenos-4","turnos":["can I pay two plans of 40 for three months?"],"pide":"con final"}
+{"id":"C7-en-080","lang":"en","libro":"S3","roza":"frenos-4","turnos":["can I pay two plans of 40 just this month?"],"pide":"una vez"}
+{"id":"C7-en-081","lang":"en","libro":"S1","roza":"frenos-4","turnos":["what 40 plans can I afford?"],"pide":"cuáles"}
+{"id":"C7-en-082","lang":"en","libro":"S2p","roza":"frenos-4","turnos":["can I make two plans of 40 for Friday?"],"pide":"salidas"}
+{"id":"C7-en-083","lang":"en","libro":"S4","roza":"parte","turnos":["what percentage of what I spent in late January was clothes?"],"pide":"un trozo"}
+{"id":"C7-en-084","lang":"en","libro":"S3","roza":"parte","turnos":["what share of what I spend on weekends is food?"],"pide":"fines de semana"}
+{"id":"C7-en-085","lang":"en","libro":"S1","roza":"parte","turnos":["what percentage of my spending is on weekends?"],"pide":"parte de los días"}
+{"id":"C7-en-086","lang":"en","libro":"S2p","roza":"cuando","turnos":["how much did I spend at the beginning of last year?"],"pide":"principios de 2026"}
+{"id":"C7-en-087","lang":"en","libro":"S4","roza":"cuando","turnos":["how much did I spend in mid January two years ago?"],"pide":"fuera del libro"}
+{"id":"C7-en-088","lang":"en","libro":"S3","roza":"parte","turnos":["what share of my Christmas spending was clothes?"],"pide":"una fecha"}
+{"id":"C7-en-089","lang":"en","libro":"S1","roza":"conversación","turnos":["how much did I spend in January?","and at the end?"],"pide":"finales de enero"}
+{"id":"C7-en-090","lang":"en","libro":"S2p","roza":"conversación","turnos":["how much did I spend in January?","and on weekends?"],"pide":"los de enero"}
+{"id":"C7-en-091","lang":"en","libro":"S4","roza":"conversación","turnos":["how much did I spend in late January?","and in early January?"],"pide":"principios de enero"}
+{"id":"C7-en-092","lang":"en","libro":"S3","roza":"conversación","turnos":["how much did I spend in late January?","and on clothes?"],"pide":"ropa en esos días"}
+{"id":"C7-en-093","lang":"en","libro":"S1","roza":"conversación","turnos":["how much did I spend in late January?","and in December?"],"pide":"finales de diciembre"}
+{"id":"C7-en-094","lang":"en","libro":"S2p","roza":"conversación","turnos":["how much did I spend on Mondays?","and on Tuesdays?"],"pide":"los martes"}
+{"id":"C7-en-095","lang":"en","libro":"S4","roza":"conversación","turnos":["how much do I spend on weekends?","and on weekdays?"],"pide":"entre semana"}
+{"id":"C7-en-096","lang":"en","libro":"S3","roza":"conversación","turnos":["how much do I spend on weekends?","and in January?"],"pide":"los de enero"}
+{"id":"C7-en-097","lang":"en","libro":"S1","roza":"conversación","turnos":["how much did I spend at Christmas?","and the year before?"],"pide":"la otra Navidad"}
+{"id":"C7-en-098","lang":"en","libro":"S2p","roza":"conversación","turnos":["how much did I spend at Christmas?","on what?"],"pide":"en qué"}
+{"id":"C7-en-099","lang":"en","libro":"S4","roza":"conversación","turnos":["how much did I spend last night?","and the day before?"],"pide":"antier"}
+{"id":"C7-en-100","lang":"en","libro":"S3","roza":"conversación","turnos":["do I spend more on Fridays?","why?"],"pide":"la causa"}
