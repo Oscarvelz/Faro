@@ -1,0 +1,3 @@
+# Sello B · 2026-12-26T13:31:03Z · pronóstico, antes de correr el examen
+0b387c326f2be2f43cfa30b4723d491fc9189fd909aef4fc6cc14c6a00bdf46c  PRONOSTICO.md
+274526987ea80807d84bbc55c94a463d89cc77461cf9ec247965d2450f3de8ed  salida-1.3.1082-viejo.txt

@@ -1,0 +1,4 @@
+ oido-chico:OC-es-Fpagado2 | ¿desde cuándo pago Vidora? | fuera → fuera | motor: Tus deudas con fecha de inicio, por edad — cubetas de tu libro, sin adjetivos: de más de 90 días: $285.94 («Baltazar»). La de más tiempo: «Baltazar», empezó el 2 de novie → otra-cosa · desde: El primer gasto de «Vidora» en tu libro es del 5 de septiembre de 2026: $11. El libro empieza el 1 de diciembre de 2025.
+ oido-chico:OC-en-Fpagado2 | since when have I been paying Vidora? | fuera → fuera | motor: Yes: "Vidora" is C$504, due March 5, 2027 — C$8,809 of the month is left, so paying it leaves you C$8,305. → otra-cosa · desde: The first "Vidora" expense in your book is from September 5, 2026: C$396. The book starts on December 2, 2025.
+14104 filas; cambian 2
+6224 turnos; cambian 0
