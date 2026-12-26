@@ -9845,3 +9845,27 @@ frente en mi silla cae solo en los tres especímenes parados de siempre de
 modos-ola12 (el censo de agregadores, el brazo C y la YearCard), tipos en cero.
 
 Corrida: 7.997 pruebas, 10 fallos, el conjunto idéntico al de la 1074 (4 especímenes parados y las 6 deudas de la ola 1047 de Inspiration); tipos en cero.
+
+## 1.3.1076 — El plan que tocas, en su tarjeta (2026-12-25)
+
+Paquete de la línea Windows - Faro, verificado en su copia sobre la 1.3.1075
+y portado a Canon cura por cura (los dos archivos quedan byte a byte como la
+copia verificada):
+
+- sobres.tsx: la tarjeta de cada plan gana su ancla única «sobre-card-<id>»,
+  en la raíz viva y en la cerrada (antes todas compartían «sobre-card»).
+- budgets-card.tsx: tocar un plan en el widget de Presupuestos de Central ya
+  no abre Estudio a secas: salta por goTopic con el pliegue de Planes abierto
+  y la tarjeta de ese plan centrada y marcada. Cubre los planes sueltos y los
+  del pliegue «N planes más». La sección hermana de la chip de Central,
+  SobresChipSection, con el mismo defecto, queda curada igual: su línea por
+  plan salta a la tarjeta y su puerta agregada aterriza en la cabecera del
+  pliegue. Las estimaciones no cambian: se editan en el sitio.
+
+Verificación de origen: tipos en cero, build limpio, cercas de captura que
+leen los archivos tocados 31 de 31 y banco a ancho de teléfono con libro
+sucio: el toque en un plan suelto y en uno plegado aterriza con el pliegue
+abierto, la tarjeta centrada y el anillo puesto (fotos en
+faro-center-study/planes-banco). En Canon: tipos en cero tras el porte.
+
+Corrida: 7.997 pruebas, 10 fallos, el conjunto idéntico al de la 1075; tipos en cero.
