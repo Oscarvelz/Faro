@@ -1,0 +1,3 @@
+// El cargador de ../asesor-libro-nuevo/hook.mjs, y además: quien pida ../preguntas/comun.ts recibe ./comun.ts, y quien pida ../cruces/recibidas.ts, ./recibidas.ts. Así se mide la cura en todas las piezas sin tocar ninguna.
+import "../asesor-libro-nuevo/hook.mjs"; import { register } from "node:module"; const u = (p) => new URL(p, import.meta.url).href, CAMBIO = { [u("../preguntas/comun.ts")]: u("./comun.ts"), [u("../cruces/recibidas.ts")]: u("./recibidas.ts") };
+register("data:text/javascript," + encodeURIComponent(`const C = ${JSON.stringify(CAMBIO)}; export async function resolve(s, c, n) { const r = await n(s, c); return C[r.url] ? { ...r, url: C[r.url] } : r; }`), import.meta.url);
