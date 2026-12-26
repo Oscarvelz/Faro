@@ -1,6 +1,6 @@
 /* LA PIEZA · ritmo: «¿estoy gastando de más?», «¿cómo cierro el mes?», «¿cuánto me va a quedar a fin de mes?», «¿cuánto voy a gastar este mes si sigo así?». No hace cuentas: pregunta al motor (`dice`) con las palabras que entiende, y junta lo que haga falta. Si el motor no contesta como se espera, calla. */
 import type { Toma } from "../segundos/fila.ts"; import { junta, largas, LL, W } from "../ultimos/nombre.ts"; import * as V from "./palabras.ts"; type A = "es" | "en";
-const PIDE = { nivel: { es: "¿estoy gastando mucho?", en: "am I spending a lot?" }, queda: { es: "¿cuánto me queda para cerrar el mes?", en: "how much will I have left at the end of the month?" }, ritmo: { es: "¿cómo termino el mes?", en: "how will I end the month?" } };
+const PIDE = { nivel: { es: "¿estoy gastando mucho?", en: "am I spending a lot?" }, queda: { es: "¿cuánto me queda para cerrar el mes?", en: "how much do I have left to finish the month?" }, ritmo: { es: "¿cómo termino el mes?", en: "how will I end the month?" } };
 const DA = { nivel: { es: /^Este mes has gastado .*a este ritmo cierra el mes/, en: /^This month you've spent .*at this pace closes the month/ }, queda: { es: /reservados?.* resta del mes/, en: /reserved.* subtraction/ }, ritmo: { es: /^Al ritmo que llevas, cerrarías el mes en [^.]*\d/, en: /^At your current pace you'd close the month at .*\d/ } };
 /** Qué se pide, o null. */
 export function pide(q: string, a: A): { t: "nivel" | "cierre" | "queda" | "gastaré"; asi: boolean } | null {
