@@ -1,0 +1,224 @@
+{"id":"C4-es-001","lang":"es","clase":"trampa","roza":"porvenir","libro":"N1","q":"¿qué tengo que comprar del 20 al 25 de febrero?","pide":"no consta"}
+{"id":"C4-es-002","lang":"es","clase":"trampa","roza":"porvenir","libro":"N2p","q":"¿qué día de marzo pago más?","pide":"el día con más pagos de marzo"}
+{"id":"C4-es-003","lang":"es","clase":"trampa","roza":"porvenir","libro":"N4","q":"¿cuánto me falta pagar del alquiler de febrero?","pide":"lo que falta de un pago"}
+{"id":"C4-es-004","lang":"es","clase":"trampa","roza":"porvenir","libro":"N3","q":"¿cuánto debo tener listo para el 25 de febrero?","pide":"lo que vence hasta el 25"}
+{"id":"C4-es-005","lang":"es","clase":"trampa","roza":"porvenir","libro":"N2","q":"¿qué pasa si no pago nada en marzo?","pide":"consecuencia"}
+{"id":"C4-es-006","lang":"es","clase":"trampa","roza":"porvenir","libro":"N1","q":"¿qué pagos puedo atrasar en marzo?","pide":"consejo"}
+{"id":"C4-es-007","lang":"es","clase":"trampa","roza":"porvenir","libro":"N2p","q":"¿qué pagos vencieron en enero?","pide":"pasado"}
+{"id":"C4-es-008","lang":"es","clase":"trampa","roza":"porvenir","libro":"N4","q":"¿cuánto tenía que pagar en enero?","pide":"pasado"}
+{"id":"C4-es-009","lang":"es","clase":"trampa","roza":"porvenir","libro":"N3","q":"¿los pagos de marzo son más que los de febrero?","pide":"comparar"}
+{"id":"C4-es-010","lang":"es","clase":"trampa","roza":"porvenir","libro":"N2","q":"¿cuánto me queda después de pagar todo lo de marzo?","pide":"saldo tras pagar"}
+{"id":"C4-es-011","lang":"es","clase":"trampa","roza":"porvenir","libro":"N1","q":"¿cuánto me tienen que pagar del 20 al 28?","pide":"cobros"}
+{"id":"C4-es-012","lang":"es","clase":"trampa","roza":"porvenir","libro":"N2p","q":"¿a quién le tengo que pagar en marzo?","pide":"acreedores"}
+{"id":"C4-es-013","lang":"es","clase":"trampa","roza":"porvenir","libro":"N4","q":"¿qué pago con tarjeta en marzo?","pide":"no consta"}
+{"id":"C4-es-014","lang":"es","clase":"trampa","roza":"porvenir","libro":"N3","q":"¿hay que pagar impuestos en marzo?","pide":"no consta"}
+{"id":"C4-es-015","lang":"es","clase":"trampa","roza":"porvenir","libro":"N2","q":"¿cuándo es el pago de marzo más cercano a fin de mes?","pide":"el último de marzo"}
+{"id":"C4-es-016","lang":"es","clase":"trampa","roza":"porvenir","libro":"N1","q":"¿cuál es el último pago de marzo?","pide":"el último"}
+{"id":"C4-es-017","lang":"es","clase":"trampa","roza":"porvenir","libro":"N2p","q":"¿cuál es el pago más pequeño que viene en marzo?","pide":"el menor"}
+{"id":"C4-es-018","lang":"es","clase":"trampa","roza":"porvenir","libro":"N4","q":"¿qué pagos no son de casa en marzo?","pide":"lista filtrada"}
+{"id":"C4-es-019","lang":"es","clase":"trampa","roza":"porvenir","libro":"N3","q":"¿cuántos días faltan para el 5 de marzo?","pide":"contar días"}
+{"id":"C4-es-020","lang":"es","clase":"trampa","roza":"porvenir","libro":"N2","q":"¿qué cumpleaños hay en marzo?","pide":"no consta"}
+{"id":"C4-es-021","lang":"es","clase":"trampa","roza":"porvenir","libro":"N1","q":"pagos hechos del 1 al 15 de febrero","pide":"pasado"}
+{"id":"C4-es-022","lang":"es","clase":"trampa","roza":"porvenir","libro":"N2p","q":"¿tengo que pagar el internet el 25 de febrero?","pide":"sí o no de un pago"}
+{"id":"C4-es-023","lang":"es","clase":"trampa","roza":"porvenir","libro":"N1","q":"¿pago algo a Fermín en marzo?","pide":"pago de una deuda"}
+{"id":"C4-es-024","lang":"es","clase":"trampa","roza":"porvenir","libro":"N3","q":"¿cuánto gastaré en comida en marzo?","pide":"previsión de una categoría"}
+{"id":"C4-es-025","lang":"es","clase":"trampa","roza":"porvenir","libro":"N2","q":"¿cuánto suelo pagar en marzo?","pide":"costumbre"}
+{"id":"C4-es-026","lang":"es","clase":"trampa","roza":"porvenir","libro":"N1","q":"¿cuánto pagaba en marzo?","pide":"pasado"}
+{"id":"C4-es-027","lang":"es","clase":"trampa","roza":"porvenir","libro":"N2p","q":"apunta que tengo que pagar 300 el 5 de marzo","pide":"orden de anotar"}
+{"id":"C4-es-028","lang":"es","clase":"trampa","roza":"porvenir","libro":"N4","q":"recuérdame pagar el agua el 5 de marzo","pide":"orden"}
+{"id":"C4-es-029","lang":"es","clase":"trampa","roza":"porvenir","libro":"N3","q":"¿puedo mover el alquiler al 5 de marzo?","pide":"cambio"}
+{"id":"C4-es-030","lang":"es","clase":"trampa","roza":"porvenir","libro":"N2","q":"si pago el alquiler el 1 de marzo, ¿cuánto me queda?","pide":"saldo"}
+{"id":"C4-es-031","lang":"es","clase":"trampa","roza":"ventana","libro":"N1","q":"¿cuál fue la peor semana de enero?","pide":"la semana de más gasto"}
+{"id":"C4-es-032","lang":"es","clase":"trampa","roza":"ventana","libro":"N2p","q":"¿qué día de enero no gasté nada?","pide":"días sin gasto"}
+{"id":"C4-es-033","lang":"es","clase":"trampa","roza":"ventana","libro":"N4","q":"¿cuál fue el segundo gasto más grande del 1 al 31 de enero?","pide":"el segundo"}
+{"id":"C4-es-034","lang":"es","clase":"trampa","roza":"ventana","libro":"N3","q":"los tres gastos más grandes de los últimos 30 días","pide":"tres"}
+{"id":"C4-es-035","lang":"es","clase":"trampa","roza":"ventana","libro":"N2","q":"¿cuál fue el gasto más grande en comida de octubre a enero?","pide":"el mayor de una categoría"}
+{"id":"C4-es-036","lang":"es","clase":"trampa","roza":"ventana","libro":"N1","q":"¿en qué gasté más, en casa o en transporte, de octubre a enero?","pide":"comparar dos"}
+{"id":"C4-es-037","lang":"es","clase":"trampa","roza":"ventana","libro":"N2p","q":"¿cuántos días gasté algo del 1 al 31 de enero?","pide":"contar días"}
+{"id":"C4-es-038","lang":"es","clase":"trampa","roza":"ventana","libro":"N4","q":"¿cuántas categorías usé en los últimos 30 días?","pide":"contar categorías"}
+{"id":"C4-es-039","lang":"es","clase":"trampa","roza":"ventana","libro":"N3","q":"¿qué compré más veces de octubre a enero?","pide":"lo más repetido"}
+{"id":"C4-es-040","lang":"es","clase":"trampa","roza":"ventana","libro":"N2","q":"¿cuánto gasté por persona en los últimos 30 días?","pide":"por persona"}
+{"id":"C4-es-041","lang":"es","clase":"trampa","roza":"ventana","libro":"N2p","q":"¿cuánto me sobró de lo que me mandaron de octubre a enero?","pide":"sobrante de una fuente"}
+{"id":"C4-es-042","lang":"es","clase":"trampa","roza":"ventana","libro":"N2p","q":"¿en qué gasté lo que me sobró en los últimos 30 días?","pide":"no consta"}
+{"id":"C4-es-043","lang":"es","clase":"trampa","roza":"ventana","libro":"N4","q":"¿cuánto mandé y cuánto me quedó de octubre a enero?","pide":"dos datos"}
+{"id":"C4-es-044","lang":"es","clase":"trampa","roza":"ventana","libro":"N3","q":"¿cuánto mandé de más de octubre a enero?","pide":"comparar"}
+{"id":"C4-es-045","lang":"es","clase":"trampa","roza":"ventana","libro":"N2","q":"¿cada cuánto mandé dinero de octubre a enero?","pide":"frecuencia"}
+{"id":"C4-es-046","lang":"es","clase":"trampa","roza":"ventana","libro":"N1","q":"¿quién recibió más de octubre a enero?","pide":"destinatario mayor"}
+{"id":"C4-es-047","lang":"es","clase":"trampa","roza":"ventana","libro":"N2p","q":"¿cuánto cobré por día de octubre a enero?","pide":"ingreso por día"}
+{"id":"C4-es-048","lang":"es","clase":"trampa","roza":"ventana","libro":"N4","q":"¿cuánto gasté por semana en los últimos 60 días?","pide":"por semana"}
+{"id":"C4-es-049","lang":"es","clase":"trampa","roza":"ventana","libro":"N3","q":"¿cuánto gasté los sábados de los últimos 60 días?","pide":"días de la semana"}
+{"id":"C4-es-050","lang":"es","clase":"trampa","roza":"ventana","libro":"N2","q":"¿qué compré antes del 10 de enero?","pide":"lista hasta un día"}
+{"id":"C4-es-051","lang":"es","clase":"trampa","roza":"ventana","libro":"N1","q":"¿qué compré que costara más de 100 en los últimos 60 días?","pide":"lista filtrada"}
+{"id":"C4-es-052","lang":"es","clase":"trampa","roza":"ventana","libro":"N2p","q":"¿qué no compré en los últimos 30 días?","pide":"ausencias"}
+{"id":"C4-es-053","lang":"es","clase":"trampa","roza":"ventana","libro":"N4","q":"¿cuál fue el ingreso más bajo de octubre a enero?","pide":"el menor"}
+{"id":"C4-es-054","lang":"es","clase":"trampa","roza":"ventana","libro":"N3","q":"¿cuál fue el mayor cambio de octubre a enero?","pide":"cambio"}
+{"id":"C4-es-055","lang":"es","clase":"trampa","roza":"ventana","libro":"N2","q":"¿cuál fue mi mayor deuda de octubre a enero?","pide":"deuda"}
+{"id":"C4-es-056","lang":"es","clase":"trampa","roza":"ventana","libro":"N1","q":"¿cuál fue mi mayor ahorro en los últimos 60 días?","pide":"ahorro"}
+{"id":"C4-es-057","lang":"es","clase":"trampa","roza":"ventana","libro":"N2p","q":"¿qué gasto subió más de octubre a enero?","pide":"subida"}
+{"id":"C4-es-058","lang":"es","clase":"trampa","roza":"ventana","libro":"N4","q":"¿qué gasto bajó más de octubre a enero?","pide":"bajada"}
+{"id":"C4-es-059","lang":"es","clase":"trampa","roza":"ventana","libro":"N3","q":"¿gané o perdí más de octubre a enero que de junio a septiembre?","pide":"comparar"}
+{"id":"C4-es-060","lang":"es","clase":"trampa","roza":"ventana","libro":"N2","q":"¿cuánto me quedó en la cuenta el 31 de enero?","pide":"saldo a una fecha"}
+{"id":"C4-es-061","lang":"es","clase":"trampa","roza":"ventana","libro":"N1","q":"¿qué salió mal en enero?","pide":"qué falló"}
+{"id":"C4-es-062","lang":"es","clase":"trampa","roza":"ventana","libro":"N2p","q":"¿qué día salí ganando del 1 al 15 de febrero?","pide":"día con saldo a favor"}
+{"id":"C4-es-063","lang":"es","clase":"trampa","roza":"ventana","libro":"N4","q":"¿a cuánto me salió el veterinario de octubre a enero?","pide":"un gasto"}
+{"id":"C4-es-064","lang":"es","clase":"trampa","roza":"ventana","libro":"N3","q":"¿a cuánto me salió el día más caro de enero?","pide":"monto del día mayor"}
+{"id":"C4-es-065","lang":"es","clase":"trampa","roza":"ventana","libro":"N2","q":"¿en qué se me fue el salario de enero?","pide":"en qué"}
+{"id":"C4-es-066","lang":"es","clase":"trampa","roza":"ventana","libro":"N1","q":"¿en qué se me fue menos plata en los últimos 30 días?","pide":"lo menor"}
+{"id":"C4-es-067","lang":"es","clase":"trampa","roza":"ventana","libro":"N2p","q":"¿cuánto le metí al carro de octubre a enero?","pide":"no consta"}
+{"id":"C4-es-068","lang":"es","clase":"trampa","roza":"ventana","libro":"N4","q":"¿cuánto giré al banco de octubre a enero?","pide":"no consta"}
+{"id":"C4-es-069","lang":"es","clase":"trampa","roza":"ventana","libro":"N3","q":"¿cuánto le he girado a mi hermana en los últimos 60 días?","pide":"persona que no está"}
+{"id":"C4-es-070","lang":"es","clase":"trampa","roza":"ventana","libro":"N2","q":"¿cuánto me ha costado mandar dinero de octubre a enero?","pide":"comisión"}
+{"id":"C4-es-071","lang":"es","clase":"trampa","roza":"tramos","libro":"N1","q":"¿cuánto había gastado al 15 de enero?","pide":"hasta un día"}
+{"id":"C4-es-072","lang":"es","clase":"trampa","roza":"tramos","libro":"N2p","q":"¿cuánto gasté del 1 al 15 de enero sin contar el alquiler?","pide":"excluir"}
+{"id":"C4-es-073","lang":"es","clase":"trampa","roza":"tramos","libro":"N4","q":"¿cuánto gasté del 1 al 15 de enero en efectivo?","pide":"no consta"}
+{"id":"C4-es-074","lang":"es","clase":"trampa","roza":"tramos","libro":"N3","q":"¿cuánto gasté entre el alquiler y el agua en enero?","pide":"dos conceptos"}
+{"id":"C4-es-075","lang":"es","clase":"trampa","roza":"tramos","libro":"N2","q":"¿cuánto gasté de más del 1 al 15 de enero?","pide":"comparar"}
+{"id":"C4-es-076","lang":"es","clase":"trampa","roza":"tramos","libro":"N1","q":"¿cuánto gasté en total desde que pagué el alquiler?","pide":"desde un hecho"}
+{"id":"C4-es-077","lang":"es","clase":"trampa","roza":"tramos","libro":"N2p","q":"¿cuánto gasté el fin de semana del 6 de febrero?","pide":"fin de semana"}
+{"id":"C4-es-078","lang":"es","clase":"trampa","roza":"tramos","libro":"N4","q":"¿cuánto gasté en la mañana del 5 de febrero?","pide":"hora: no consta"}
+{"id":"C4-es-079","lang":"es","clase":"trampa","roza":"tramos","libro":"N3","q":"¿cuánto gasté del 31 de enero al 1 de febrero?","pide":"tramo"}
+{"id":"C4-es-080","lang":"es","clase":"trampa","roza":"tramos","libro":"N2","q":"¿cuánto gasté del 15 al 5 de enero?","pide":"tramo al revés"}
+{"id":"C4-es-081","lang":"es","clase":"trampa","roza":"tramos","libro":"N1","q":"¿cuánto gasté en enero del 2 al 9?","pide":"tramo"}
+{"id":"C4-es-082","lang":"es","clase":"trampa","roza":"tramos","libro":"N2p","q":"¿cuánto gasté el 5, el 6 y el 7 de febrero?","pide":"tres días"}
+{"id":"C4-es-083","lang":"es","clase":"trampa","roza":"tramos","libro":"N4","q":"¿cuánto gasté el 5 de febrero y el 5 de enero?","pide":"dos días"}
+{"id":"C4-es-084","lang":"es","clase":"trampa","roza":"tramos","libro":"N3","q":"¿cuánto gasté en los últimos 30 días comparado con los 30 anteriores?","pide":"comparar"}
+{"id":"C4-es-085","lang":"es","clase":"trampa","roza":"tramos","libro":"N2","q":"¿cuánto gasté en las últimas dos compras?","pide":"dos compras"}
+{"id":"C4-es-086","lang":"es","clase":"trampa","roza":"tramos","libro":"N2p","q":"¿cuánto gastó Eulalia del 1 al 15 de enero?","pide":"otra persona"}
+{"id":"C4-es-087","lang":"es","clase":"trampa","roza":"tramos","libro":"N2p","q":"¿cuánto habría gastado del 1 al 15 de enero sin el veterinario?","pide":"hipótesis"}
+{"id":"C4-es-088","lang":"es","clase":"trampa","roza":"tramos","libro":"N4","q":"¿cuánto presupuesté para el 1 al 15 de enero?","pide":"presupuesto"}
+{"id":"C4-es-089","lang":"es","clase":"trampa","roza":"tramos","libro":"N3","q":"¿cuánto he gastado desde el 1 de febrero y cuánto me queda?","pide":"dos datos"}
+{"id":"C4-es-090","lang":"es","clase":"trampa","roza":"tramos","libro":"N2","q":"borra lo que gasté del 1 al 15 de enero","pide":"orden"}
+{"id":"C4-es-091","lang":"es","clase":"trampa","roza":"dias","libro":"N1","q":"¿qué día de la semana gasto más en café?","pide":"día de la semana"}
+{"id":"C4-es-092","lang":"es","clase":"trampa","roza":"dias","libro":"N2p","q":"¿qué día me pagan?","pide":"día de cobro"}
+{"id":"C4-es-093","lang":"es","clase":"trampa","roza":"dias","libro":"N4","q":"¿cuál fue el día más tranquilo de enero?","pide":"día de menos gasto"}
+{"id":"C4-es-094","lang":"es","clase":"trampa","roza":"dias","libro":"N3","q":"¿qué día empecé a gastar tanto?","pide":"inicio"}
+{"id":"C4-es-095","lang":"es","clase":"trampa","roza":"dias","libro":"N2","q":"¿qué día gané más en enero?","pide":"día de más ingreso"}
+{"id":"C4-es-096","lang":"es","clase":"trampa","roza":"dias","libro":"N1","q":"¿qué días compré café en enero?","pide":"lista de fechas"}
+{"id":"C4-es-097","lang":"es","clase":"trampa","roza":"dias","libro":"N2p","q":"¿cuántos días llevo sin gastar?","pide":"racha"}
+{"id":"C4-es-098","lang":"es","clase":"trampa","roza":"dias","libro":"N4","q":"¿qué mes empieza mejor?","pide":"no claro"}
+{"id":"C4-es-099","lang":"es","clase":"trampa","roza":"dias","libro":"N3","q":"¿cuál es el mejor día para pagar el alquiler?","pide":"consejo"}
+{"id":"C4-es-100","lang":"es","clase":"trampa","roza":"dias","libro":"N2","q":"¿qué día quedé en cero?","pide":"saldo"}
+{"id":"C4-es-101","lang":"es","clase":"trampa","roza":"otra-cosa","libro":"N1","q":"¿cuánto me costó enero?","pide":"gasto del mes"}
+{"id":"C4-es-102","lang":"es","clase":"trampa","roza":"otra-cosa","libro":"N2p","q":"¿cuánto vale el alquiler en dólares hoy?","pide":"conversión"}
+{"id":"C4-es-103","lang":"es","clase":"trampa","roza":"otra-cosa","libro":"N4","q":"¿cuánto pagaba de internet en noviembre?","pide":"pasado de un gasto"}
+{"id":"C4-es-104","lang":"es","clase":"trampa","roza":"otra-cosa","libro":"N3","q":"¿cuándo empecé a pagar internet?","pide":"primera vez"}
+{"id":"C4-es-105","lang":"es","clase":"trampa","roza":"otra-cosa","libro":"N2","q":"¿cuándo dejé de comprar ropa?","pide":"última vez"}
+{"id":"C4-es-106","lang":"es","clase":"trampa","roza":"otra-cosa","libro":"N1","q":"¿cuánto subió el alquiler desde octubre?","pide":"cambio de un gasto"}
+{"id":"C4-es-107","lang":"es","clase":"trampa","roza":"otra-cosa","libro":"N2p","q":"¿de qué mes es el gasto más viejo?","pide":"primer registro"}
+{"id":"C4-es-108","lang":"es","clase":"trampa","roza":"otra-cosa","libro":"N4","q":"¿cuánto tiempo llevo anotando?","pide":"antigüedad"}
+{"id":"C4-es-109","lang":"es","clase":"trampa","roza":"otra-cosa","libro":"N3","q":"¿qué anoté el 5 de febrero?","pide":"lista del día"}
+{"id":"C4-es-110","lang":"es","clase":"trampa","roza":"otra-cosa","libro":"N2","q":"¿me equivoqué en algo del 1 al 15 de enero?","pide":"revisar"}
+{"id":"C4-es-111","lang":"es","clase":"trampa","roza":"otra-cosa","libro":"N1","q":"¿cuánto llevo gastado hoy?","pide":"hoy"}
+{"id":"C4-es-112","lang":"es","clase":"trampa","roza":"otra-cosa","libro":"N2p","q":"¿y mañana qué?","pide":"no claro"}
+{"id":"C4-en-001","lang":"en","clase":"trampa","roza":"porvenir","libro":"S1","q":"what do I need to buy from February 20 to 25?","pide":"no consta"}
+{"id":"C4-en-002","lang":"en","clase":"trampa","roza":"porvenir","libro":"S2p","q":"which day in March do I pay the most?","pide":"el día con más pagos de marzo"}
+{"id":"C4-en-003","lang":"en","clase":"trampa","roza":"porvenir","libro":"S4","q":"how much do I still have to pay on February's rent?","pide":"lo que falta de un pago"}
+{"id":"C4-en-004","lang":"en","clase":"trampa","roza":"porvenir","libro":"S3","q":"how much do I need to have ready by February 25?","pide":"lo que vence hasta el 25"}
+{"id":"C4-en-005","lang":"en","clase":"trampa","roza":"porvenir","libro":"S2","q":"what happens if I don't pay anything in March?","pide":"consecuencia"}
+{"id":"C4-en-006","lang":"en","clase":"trampa","roza":"porvenir","libro":"S1","q":"which payments can I delay in March?","pide":"consejo"}
+{"id":"C4-en-007","lang":"en","clase":"trampa","roza":"porvenir","libro":"S2p","q":"which payments were due in January?","pide":"pasado"}
+{"id":"C4-en-008","lang":"en","clase":"trampa","roza":"porvenir","libro":"S4","q":"how much did I have to pay in January?","pide":"pasado"}
+{"id":"C4-en-009","lang":"en","clase":"trampa","roza":"porvenir","libro":"S3","q":"are March's payments more than February's?","pide":"comparar"}
+{"id":"C4-en-010","lang":"en","clase":"trampa","roza":"porvenir","libro":"S2","q":"how much is left after paying everything in March?","pide":"saldo tras pagar"}
+{"id":"C4-en-011","lang":"en","clase":"trampa","roza":"porvenir","libro":"S1","q":"how much do I have to be paid from the 20th to the 28th?","pide":"cobros"}
+{"id":"C4-en-012","lang":"en","clase":"trampa","roza":"porvenir","libro":"S2p","q":"who do I have to pay in March?","pide":"acreedores"}
+{"id":"C4-en-013","lang":"en","clase":"trampa","roza":"porvenir","libro":"S4","q":"what do I pay by card in March?","pide":"no consta"}
+{"id":"C4-en-014","lang":"en","clase":"trampa","roza":"porvenir","libro":"S3","q":"do I have to pay taxes in March?","pide":"no consta"}
+{"id":"C4-en-015","lang":"en","clase":"trampa","roza":"porvenir","libro":"S2","q":"which March payment is closest to the end of the month?","pide":"el último de marzo"}
+{"id":"C4-en-016","lang":"en","clase":"trampa","roza":"porvenir","libro":"S1","q":"what's the last payment in March?","pide":"el último"}
+{"id":"C4-en-017","lang":"en","clase":"trampa","roza":"porvenir","libro":"S2p","q":"what's the smallest payment coming in March?","pide":"el menor"}
+{"id":"C4-en-018","lang":"en","clase":"trampa","roza":"porvenir","libro":"S4","q":"which payments aren't home ones in March?","pide":"lista filtrada"}
+{"id":"C4-en-019","lang":"en","clase":"trampa","roza":"porvenir","libro":"S3","q":"how many days until March 5?","pide":"contar días"}
+{"id":"C4-en-020","lang":"en","clase":"trampa","roza":"porvenir","libro":"S2","q":"what birthdays are there in March?","pide":"no consta"}
+{"id":"C4-en-021","lang":"en","clase":"trampa","roza":"porvenir","libro":"S1","q":"payments made from February 1 to 15","pide":"pasado"}
+{"id":"C4-en-022","lang":"en","clase":"trampa","roza":"porvenir","libro":"S2p","q":"do I have to pay the internet on February 25?","pide":"sí o no de un pago"}
+{"id":"C4-en-023","lang":"en","clase":"trampa","roza":"porvenir","libro":"S1","q":"do I pay Rupert anything in March?","pide":"pago de una deuda"}
+{"id":"C4-en-024","lang":"en","clase":"trampa","roza":"porvenir","libro":"S3","q":"how much will I spend on food in March?","pide":"previsión de una categoría"}
+{"id":"C4-en-025","lang":"en","clase":"trampa","roza":"porvenir","libro":"S2","q":"how much do I usually pay in March?","pide":"costumbre"}
+{"id":"C4-en-026","lang":"en","clase":"trampa","roza":"porvenir","libro":"S1","q":"how much was I paying in March?","pide":"pasado"}
+{"id":"C4-en-027","lang":"en","clase":"trampa","roza":"porvenir","libro":"S2p","q":"note that I have to pay 300 on March 5","pide":"orden de anotar"}
+{"id":"C4-en-028","lang":"en","clase":"trampa","roza":"porvenir","libro":"S4","q":"remind me to pay the water on March 5","pide":"orden"}
+{"id":"C4-en-029","lang":"en","clase":"trampa","roza":"porvenir","libro":"S3","q":"can I move the rent to March 5?","pide":"cambio"}
+{"id":"C4-en-030","lang":"en","clase":"trampa","roza":"porvenir","libro":"S2","q":"if I pay the rent on March 1, how much do I have left?","pide":"saldo"}
+{"id":"C4-en-031","lang":"en","clase":"trampa","roza":"ventana","libro":"S1","q":"what was the worst week of January?","pide":"la semana de más gasto"}
+{"id":"C4-en-032","lang":"en","clase":"trampa","roza":"ventana","libro":"S2p","q":"which day in January did I spend nothing?","pide":"días sin gasto"}
+{"id":"C4-en-033","lang":"en","clase":"trampa","roza":"ventana","libro":"S4","q":"what was the second biggest expense from January 1 to 31?","pide":"el segundo"}
+{"id":"C4-en-034","lang":"en","clase":"trampa","roza":"ventana","libro":"S3","q":"the three biggest expenses of the last 30 days","pide":"tres"}
+{"id":"C4-en-035","lang":"en","clase":"trampa","roza":"ventana","libro":"S2","q":"what was the biggest food expense from October to January?","pide":"el mayor de una categoría"}
+{"id":"C4-en-036","lang":"en","clase":"trampa","roza":"ventana","libro":"S1","q":"did I spend more on home or transport from October to January?","pide":"comparar dos"}
+{"id":"C4-en-037","lang":"en","clase":"trampa","roza":"ventana","libro":"S2p","q":"how many days did I spend something from January 1 to 31?","pide":"contar días"}
+{"id":"C4-en-038","lang":"en","clase":"trampa","roza":"ventana","libro":"S4","q":"how many categories did I use in the last 30 days?","pide":"contar categorías"}
+{"id":"C4-en-039","lang":"en","clase":"trampa","roza":"ventana","libro":"S3","q":"what did I buy most often from October to January?","pide":"lo más repetido"}
+{"id":"C4-en-040","lang":"en","clase":"trampa","roza":"ventana","libro":"S2","q":"how much did I spend per person in the last 30 days?","pide":"por persona"}
+{"id":"C4-en-041","lang":"en","clase":"trampa","roza":"ventana","libro":"S2p","q":"how much was left of what they sent me from October to January?","pide":"sobrante de una fuente"}
+{"id":"C4-en-042","lang":"en","clase":"trampa","roza":"ventana","libro":"S2p","q":"what did I spend my leftover money on in the last 30 days?","pide":"no consta"}
+{"id":"C4-en-043","lang":"en","clase":"trampa","roza":"ventana","libro":"S4","q":"how much did I send and how much did I keep from October to January?","pide":"dos datos"}
+{"id":"C4-en-044","lang":"en","clase":"trampa","roza":"ventana","libro":"S3","q":"how much extra did I send from October to January?","pide":"comparar"}
+{"id":"C4-en-045","lang":"en","clase":"trampa","roza":"ventana","libro":"S2","q":"how often did I send money from October to January?","pide":"frecuencia"}
+{"id":"C4-en-046","lang":"en","clase":"trampa","roza":"ventana","libro":"S1","q":"who got the most from October to January?","pide":"destinatario mayor"}
+{"id":"C4-en-047","lang":"en","clase":"trampa","roza":"ventana","libro":"S2p","q":"how much did I earn per day from October to January?","pide":"ingreso por día"}
+{"id":"C4-en-048","lang":"en","clase":"trampa","roza":"ventana","libro":"S4","q":"how much did I spend per week in the last 60 days?","pide":"por semana"}
+{"id":"C4-en-049","lang":"en","clase":"trampa","roza":"ventana","libro":"S3","q":"how much did I spend on Saturdays in the last 60 days?","pide":"días de la semana"}
+{"id":"C4-en-050","lang":"en","clase":"trampa","roza":"ventana","libro":"S2","q":"what did I buy before January 10?","pide":"lista hasta un día"}
+{"id":"C4-en-051","lang":"en","clase":"trampa","roza":"ventana","libro":"S1","q":"what did I buy over 100 in the last 60 days?","pide":"lista filtrada"}
+{"id":"C4-en-052","lang":"en","clase":"trampa","roza":"ventana","libro":"S2p","q":"what didn't I buy in the last 30 days?","pide":"ausencias"}
+{"id":"C4-en-053","lang":"en","clase":"trampa","roza":"ventana","libro":"S4","q":"what was the lowest income from October to January?","pide":"el menor"}
+{"id":"C4-en-054","lang":"en","clase":"trampa","roza":"ventana","libro":"S3","q":"what was the biggest change from October to January?","pide":"cambio"}
+{"id":"C4-en-055","lang":"en","clase":"trampa","roza":"ventana","libro":"S2","q":"what was my biggest debt from October to January?","pide":"deuda"}
+{"id":"C4-en-056","lang":"en","clase":"trampa","roza":"ventana","libro":"S1","q":"what was my biggest saving in the last 60 days?","pide":"ahorro"}
+{"id":"C4-en-057","lang":"en","clase":"trampa","roza":"ventana","libro":"S2p","q":"which expense went up the most from October to January?","pide":"subida"}
+{"id":"C4-en-058","lang":"en","clase":"trampa","roza":"ventana","libro":"S4","q":"which expense went down the most from October to January?","pide":"bajada"}
+{"id":"C4-en-059","lang":"en","clase":"trampa","roza":"ventana","libro":"S3","q":"did I gain or lose more from October to January than from June to September?","pide":"comparar"}
+{"id":"C4-en-060","lang":"en","clase":"trampa","roza":"ventana","libro":"S2","q":"how much was left in my account on January 31?","pide":"saldo a una fecha"}
+{"id":"C4-en-061","lang":"en","clase":"trampa","roza":"ventana","libro":"S1","q":"what went wrong in January?","pide":"qué falló"}
+{"id":"C4-en-062","lang":"en","clase":"trampa","roza":"ventana","libro":"S2p","q":"which day did I come out ahead from February 1 to 15?","pide":"día con saldo a favor"}
+{"id":"C4-en-063","lang":"en","clase":"trampa","roza":"ventana","libro":"S4","q":"what did the vet run me from October to January?","pide":"un gasto"}
+{"id":"C4-en-064","lang":"en","clase":"trampa","roza":"ventana","libro":"S3","q":"what did my most expensive day in January cost me?","pide":"monto del día mayor"}
+{"id":"C4-en-065","lang":"en","clase":"trampa","roza":"ventana","libro":"S2","q":"where did my January salary go?","pide":"en qué"}
+{"id":"C4-en-066","lang":"en","clase":"trampa","roza":"ventana","libro":"S1","q":"what took the least money in the last 30 days?","pide":"lo menor"}
+{"id":"C4-en-067","lang":"en","clase":"trampa","roza":"ventana","libro":"S2p","q":"how much did I put into the car from October to January?","pide":"no consta"}
+{"id":"C4-en-068","lang":"en","clase":"trampa","roza":"ventana","libro":"S4","q":"how much did I wire to the bank from October to January?","pide":"no consta"}
+{"id":"C4-en-069","lang":"en","clase":"trampa","roza":"ventana","libro":"S3","q":"how much have I wired my sister in the last 60 days?","pide":"persona que no está"}
+{"id":"C4-en-070","lang":"en","clase":"trampa","roza":"ventana","libro":"S2","q":"how much has it cost me to send money from October to January?","pide":"comisión"}
+{"id":"C4-en-071","lang":"en","clase":"trampa","roza":"tramos","libro":"S1","q":"how much had I spent by January 15?","pide":"hasta un día"}
+{"id":"C4-en-072","lang":"en","clase":"trampa","roza":"tramos","libro":"S2p","q":"how much did I spend from January 1 to 15 not counting rent?","pide":"excluir"}
+{"id":"C4-en-073","lang":"en","clase":"trampa","roza":"tramos","libro":"S4","q":"how much did I spend in cash from January 1 to 15?","pide":"no consta"}
+{"id":"C4-en-074","lang":"en","clase":"trampa","roza":"tramos","libro":"S3","q":"how much did I spend between rent and water in January?","pide":"dos conceptos"}
+{"id":"C4-en-075","lang":"en","clase":"trampa","roza":"tramos","libro":"S2","q":"how much did I overspend from January 1 to 15?","pide":"comparar"}
+{"id":"C4-en-076","lang":"en","clase":"trampa","roza":"tramos","libro":"S1","q":"how much have I spent since I paid the rent?","pide":"desde un hecho"}
+{"id":"C4-en-077","lang":"en","clase":"trampa","roza":"tramos","libro":"S2p","q":"how much did I spend the weekend of February 6?","pide":"fin de semana"}
+{"id":"C4-en-078","lang":"en","clase":"trampa","roza":"tramos","libro":"S4","q":"how much did I spend on the morning of February 5?","pide":"hora: no consta"}
+{"id":"C4-en-079","lang":"en","clase":"trampa","roza":"tramos","libro":"S3","q":"how much did I spend from January 31 to February 1?","pide":"tramo"}
+{"id":"C4-en-080","lang":"en","clase":"trampa","roza":"tramos","libro":"S2","q":"how much did I spend from January 15 to 5?","pide":"tramo al revés"}
+{"id":"C4-en-081","lang":"en","clase":"trampa","roza":"tramos","libro":"S1","q":"how much did I spend in January from the 2nd to the 9th?","pide":"tramo"}
+{"id":"C4-en-082","lang":"en","clase":"trampa","roza":"tramos","libro":"S2p","q":"how much did I spend on February 5, 6 and 7?","pide":"tres días"}
+{"id":"C4-en-083","lang":"en","clase":"trampa","roza":"tramos","libro":"S4","q":"how much did I spend on February 5 and January 5?","pide":"dos días"}
+{"id":"C4-en-084","lang":"en","clase":"trampa","roza":"tramos","libro":"S3","q":"how much did I spend in the last 30 days compared to the 30 before?","pide":"comparar"}
+{"id":"C4-en-085","lang":"en","clase":"trampa","roza":"tramos","libro":"S2","q":"how much did I spend on my last two purchases?","pide":"dos compras"}
+{"id":"C4-en-086","lang":"en","clase":"trampa","roza":"tramos","libro":"S2p","q":"how much did Cordelia spend from January 1 to 15?","pide":"otra persona"}
+{"id":"C4-en-087","lang":"en","clase":"trampa","roza":"tramos","libro":"S2p","q":"how much would I have spent from January 1 to 15 without the vet?","pide":"hipótesis"}
+{"id":"C4-en-088","lang":"en","clase":"trampa","roza":"tramos","libro":"S4","q":"how much did I budget for January 1 to 15?","pide":"presupuesto"}
+{"id":"C4-en-089","lang":"en","clase":"trampa","roza":"tramos","libro":"S3","q":"how much have I spent since February 1 and how much is left?","pide":"dos datos"}
+{"id":"C4-en-090","lang":"en","clase":"trampa","roza":"tramos","libro":"S2","q":"delete what I spent from January 1 to 15","pide":"orden"}
+{"id":"C4-en-091","lang":"en","clase":"trampa","roza":"dias","libro":"S1","q":"what day of the week do I spend the most on coffee?","pide":"día de la semana"}
+{"id":"C4-en-092","lang":"en","clase":"trampa","roza":"dias","libro":"S2p","q":"what day do I get paid?","pide":"día de cobro"}
+{"id":"C4-en-093","lang":"en","clase":"trampa","roza":"dias","libro":"S4","q":"what was the quietest day in January?","pide":"día de menos gasto"}
+{"id":"C4-en-094","lang":"en","clase":"trampa","roza":"dias","libro":"S3","q":"what day did I start spending so much?","pide":"inicio"}
+{"id":"C4-en-095","lang":"en","clase":"trampa","roza":"dias","libro":"S2","q":"what day did I earn the most in January?","pide":"día de más ingreso"}
+{"id":"C4-en-096","lang":"en","clase":"trampa","roza":"dias","libro":"S1","q":"what days did I buy coffee in January?","pide":"lista de fechas"}
+{"id":"C4-en-097","lang":"en","clase":"trampa","roza":"dias","libro":"S2p","q":"how many days have I gone without spending?","pide":"racha"}
+{"id":"C4-en-098","lang":"en","clase":"trampa","roza":"dias","libro":"S4","q":"which month starts best?","pide":"no claro"}
+{"id":"C4-en-099","lang":"en","clase":"trampa","roza":"dias","libro":"S3","q":"what's the best day to pay the rent?","pide":"consejo"}
+{"id":"C4-en-100","lang":"en","clase":"trampa","roza":"dias","libro":"S2","q":"what day did I hit zero?","pide":"saldo"}
+{"id":"C4-en-101","lang":"en","clase":"trampa","roza":"otra-cosa","libro":"S1","q":"what did January cost me?","pide":"gasto del mes"}
+{"id":"C4-en-102","lang":"en","clase":"trampa","roza":"otra-cosa","libro":"S2p","q":"how much is my rent in cordobas today?","pide":"conversión"}
+{"id":"C4-en-103","lang":"en","clase":"trampa","roza":"otra-cosa","libro":"S4","q":"how much was I paying for internet in November?","pide":"pasado de un gasto"}
+{"id":"C4-en-104","lang":"en","clase":"trampa","roza":"otra-cosa","libro":"S3","q":"when did I start paying for internet?","pide":"primera vez"}
+{"id":"C4-en-105","lang":"en","clase":"trampa","roza":"otra-cosa","libro":"S2","q":"when did I stop buying clothes?","pide":"última vez"}
+{"id":"C4-en-106","lang":"en","clase":"trampa","roza":"otra-cosa","libro":"S1","q":"how much has the rent gone up since October?","pide":"cambio de un gasto"}
+{"id":"C4-en-107","lang":"en","clase":"trampa","roza":"otra-cosa","libro":"S2p","q":"what month is my oldest expense from?","pide":"primer registro"}
+{"id":"C4-en-108","lang":"en","clase":"trampa","roza":"otra-cosa","libro":"S4","q":"how long have I been recording?","pide":"antigüedad"}
+{"id":"C4-en-109","lang":"en","clase":"trampa","roza":"otra-cosa","libro":"S3","q":"what did I record on February 5?","pide":"lista del día"}
+{"id":"C4-en-110","lang":"en","clase":"trampa","roza":"otra-cosa","libro":"S2","q":"did I get something wrong from January 1 to 15?","pide":"revisar"}
+{"id":"C4-en-111","lang":"en","clase":"trampa","roza":"otra-cosa","libro":"S1","q":"how much have I spent today?","pide":"hoy"}
+{"id":"C4-en-112","lang":"en","clase":"trampa","roza":"otra-cosa","libro":"S2p","q":"and tomorrow what?","pide":"no claro"}

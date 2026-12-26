@@ -1,0 +1,7 @@
+# Sello A · 2026-12-26T03:01:26Z · reglas, trampas, corredor y pronóstico, antes de correr
+918cd442555b7f961258aa7e7c578d0597d03bfc78e1376e2ddfc556957a6d65  REGLAS.md
+b44ee80978d1970983f39dfc15b44ed2895b9c1d6c282db7d7af7f9a2d45778d  PRONOSTICO.md
+910b6a681334d0d58812b0c3bc96fef3e61271a363d76046b08d6d88668b5a1f  examen/armar.ts
+f06b5d59baa57ffac247c23e6f6ac6a28fb86c9eb3159523934cdf617c48f46d  examen/examen.jsonl
+8859ae08fd5e08e22939c58e5d9799fb7fddb1adac1c5793858327ac7d49c8a3  corre.ts
+9550c9cc9710ca12988d24c39c3e67cba0f335f4e3dd8f8fec7a7a9b7ad3fc69  ../porvenir/junto.ts
