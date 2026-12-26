@@ -1,0 +1,3 @@
+# Sello E · 2026-12-26T15:49:11Z · examen, antes de la pieza
+87f49911229e5550beaa7e99ba191340ed691ea7487e73a5b22a7b7829f8e559  examen/armar.ts
+e1633f40a91376466fe92be7531a31bbdf5208a89ce9513ceab60902d06a5e40  examen/examen.jsonl
