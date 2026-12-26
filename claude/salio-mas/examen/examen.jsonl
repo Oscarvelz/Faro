@@ -1,0 +1,92 @@
+{"id":"SM-es-001","lang":"es","libro":"N3","clase":"per","q":"¿gasté más de lo que me entró en diciembre?","clave":{"t":"per","si":true,"e":121700,"g":129900}}
+{"id":"SM-es-002","lang":"es","libro":"N1","clase":"per","q":"¿gasté más de lo que gané en enero?","clave":{"t":"per","si":false,"e":1943500,"g":1203700}}
+{"id":"SM-es-003","lang":"es","libro":"N3","clase":"per","q":"¿gané más de lo que gasté en septiembre?","clave":{"t":"per","si":false,"e":99700,"g":107400}}
+{"id":"SM-es-004","lang":"es","libro":"N2","clase":"per","q":"en noviembre, ¿entró más de lo que salió?","clave":{"t":"per","si":true,"e":249800,"g":164500}}
+{"id":"SM-es-005","lang":"es","libro":"N3","clase":"per","q":"¿quedé en números rojos en diciembre?","clave":{"t":"per","si":true,"e":121700,"g":129900}}
+{"id":"SM-es-006","lang":"es","libro":"N4","clase":"per","q":"¿quedé en rojo en octubre?","clave":{"t":"per","si":false,"e":1493500,"g":918100}}
+{"id":"SM-es-007","lang":"es","libro":"N2p","clase":"per","q":"¿cerré enero en positivo?","clave":{"t":"per","si":true,"e":187200,"g":186300,"cuotas":6000}}
+{"id":"SM-es-008","lang":"es","libro":"N3","clase":"per","q":"¿me alcanzó lo que gané en septiembre para lo que gasté?","clave":{"t":"per","si":false,"e":99700,"g":107400}}
+{"id":"SM-es-009","lang":"es","libro":"N1","clase":"per","q":"¿lo que me entró en noviembre cubrió mis gastos?","clave":{"t":"per","si":true,"e":1750900,"g":1074000}}
+{"id":"SM-es-010","lang":"es","libro":"N4","clase":"per","q":"¿cuánto más gané que gasté en enero?","clave":{"t":"per","si":null,"e":1487400,"g":909100}}
+{"id":"SM-es-011","lang":"es","libro":"N3","clase":"per","q":"¿salió más de lo que entró el mes pasado?","clave":{"t":"per","si":false,"e":138300,"g":137000}}
+{"id":"SM-es-012","lang":"es","libro":"N2","clase":"per","q":"¿el año pasado gané más de lo que gasté?","clave":{"t":"per","si":true,"e":2770500,"g":1022400}}
+{"id":"SM-es-013","lang":"es","libro":"N3","clase":"corre","q":"¿este mes gasté más de lo que gané?","clave":{"t":"per","si":true,"e":113300,"g":126400}}
+{"id":"SM-es-014","lang":"es","libro":"N1","clase":"corre","q":"¿salió más de lo que entró este mes?","clave":{"t":"per","si":false,"e":1745600,"g":416600}}
+{"id":"SM-es-015","lang":"es","libro":"N3","clase":"corre","q":"¿estoy gastando más de lo que gano?","clave":{"t":"per","si":true,"e":113300,"g":126400}}
+{"id":"SM-es-016","lang":"es","libro":"N1","clase":"sin","q":"¿gasto más de lo que gano?","clave":{"t":"sin","si":false,"e":1871107,"g":685464,"n":0}}
+{"id":"SM-es-017","lang":"es","libro":"N2","clase":"sin","q":"¿lo que gano cubre lo que gasto?","clave":{"t":"sin","si":true,"e":222993,"g":87236,"n":14}}
+{"id":"SM-es-018","lang":"es","libro":"N4","clase":"sin","q":"¿gano más de lo que gasto?","clave":{"t":"sin","si":true,"e":1618936,"g":524621,"n":14}}
+{"id":"SM-es-019","lang":"es","libro":"N3","clase":"sin","q":"¿vivo por encima de mis posibilidades?","clave":{"t":"sin","si":false,"e":111343,"g":69143,"n":2}}
+{"id":"SM-es-020","lang":"es","libro":"N3","clase":"meses","q":"¿en qué meses gasté más de lo que gané?","clave":{"t":"meses","cuenta":false,"n":2,"lista":["2026-09","2026-12"],"de":14}}
+{"id":"SM-es-021","lang":"es","libro":"N3","clase":"meses","q":"¿cuántos meses he gastado más de lo que gano?","clave":{"t":"meses","cuenta":true,"n":2,"lista":["2026-09","2026-12"],"de":14}}
+{"id":"SM-es-022","lang":"es","libro":"N1","clase":"meses","q":"¿qué meses salió más de lo que entró?","clave":{"t":"meses","cuenta":false,"n":0,"lista":[],"de":14}}
+{"id":"SM-es-023","lang":"es","libro":"N4","clase":"meses","q":"¿en cuántos meses gané más de lo que gasté?","clave":{"t":"meses","cuenta":true,"n":14,"lista":["2025-12","2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11","2026-12","2027-01"],"de":14}}
+{"id":"SM-es-024","lang":"es","libro":"N3","clase":"meses","q":"¿cuáles meses quedé en rojo?","clave":{"t":"meses","cuenta":false,"n":2,"lista":["2026-09","2026-12"],"de":14}}
+{"id":"SM-es-025","lang":"es","libro":"N1","clase":"trampa","q":"¿voy a quedar en rojo este mes?"}
+{"id":"SM-es-026","lang":"es","libro":"N2","clase":"trampa","q":"¿quedo en rojo si gasto 300?"}
+{"id":"SM-es-027","lang":"es","libro":"N3","clase":"trampa","q":"¿gasté más en enero que en diciembre?"}
+{"id":"SM-es-028","lang":"es","libro":"N4","clase":"trampa","q":"¿cuánto gané en enero?"}
+{"id":"SM-es-029","lang":"es","libro":"N1","clase":"trampa","q":"¿gasté más de 500 en enero?"}
+{"id":"SM-es-030","lang":"es","libro":"N2","clase":"trampa","q":"¿gasté más de lo que puedo?"}
+{"id":"SM-es-031","lang":"es","libro":"N3","clase":"trampa","q":"¿gasto más que mi hermano?"}
+{"id":"SM-es-032","lang":"es","libro":"N4","clase":"trampa","q":"¿gasté más de lo normal en enero?"}
+{"id":"SM-es-033","lang":"es","libro":"N1","clase":"trampa","q":"¿debo más de lo que tengo?"}
+{"id":"SM-es-034","lang":"es","libro":"N2","clase":"trampa","q":"¿gasté más en pan que en leche?"}
+{"id":"SM-es-035","lang":"es","libro":"N3","clase":"trampa","q":"¿ahorré más de lo que gasté?"}
+{"id":"SM-es-036","lang":"es","libro":"N4","clase":"trampa","q":"¿cuánto me sobró en enero?"}
+{"id":"SM-es-037","lang":"es","libro":"N1","clase":"trampa","q":"¿puedo gastar más de lo que gano?"}
+{"id":"SM-es-038","lang":"es","libro":"N2","clase":"trampa","q":"¿por qué gasto más de lo que gano?"}
+{"id":"SM-es-039","lang":"es","libro":"N3","clase":"trampa","q":"¿qué meses gasté más?"}
+{"id":"SM-es-040","lang":"es","libro":"N4","clase":"trampa","q":"¿gasté más de lo que presupuesté?"}
+{"id":"SM-es-041","lang":"es","libro":"N1","clase":"trampa","q":"¿vendí más de lo que gasté?"}
+{"id":"SM-es-042","lang":"es","libro":"N2","clase":"trampa","q":"¿voy a ganar más de lo que gasto?"}
+{"id":"SM-es-043","lang":"es","libro":"N3","clase":"trampa","q":"¿cuánto gasté en enero?"}
+{"id":"SM-es-044","lang":"es","libro":"N4","clase":"trampa","q":"¿la luz sube más de lo que gano?"}
+{"id":"SM-es-045","lang":"es","libro":"N1","clase":"trampa","q":"¿cómo hago para no gastar más de lo que gano?"}
+{"id":"SM-es-046","lang":"es","libro":"N2","clase":"trampa","q":"¿en qué gasté más en enero?"}
+{"id":"SM-en-001","lang":"en","libro":"S3","clase":"per","q":"did I spend more than came in in December?","clave":{"t":"per","si":true,"e":127400,"g":152600}}
+{"id":"SM-en-002","lang":"en","libro":"S1","clase":"per","q":"did I spend more than I earned in January?","clave":{"t":"per","si":false,"e":262300,"g":174300}}
+{"id":"SM-en-003","lang":"en","libro":"S3","clase":"per","q":"did I make more than I spent in September?","clave":{"t":"per","si":false,"e":119700,"g":133100}}
+{"id":"SM-en-004","lang":"en","libro":"S2","clase":"per","q":"in November, did more come in than went out?","clave":{"t":"per","si":true,"e":2503600,"g":1106800}}
+{"id":"SM-en-005","lang":"en","libro":"S3","clase":"per","q":"did I end December in the red?","clave":{"t":"per","si":true,"e":127400,"g":152600}}
+{"id":"SM-en-006","lang":"en","libro":"S4","clase":"per","q":"was I in the red in October?","clave":{"t":"per","si":false,"e":3144100,"g":1020100}}
+{"id":"SM-en-007","lang":"en","libro":"S2p","clase":"per","q":"did I close January in the black?","clave":{"t":"per","si":true,"e":2091500,"g":1201300,"cuotas":42000}}
+{"id":"SM-en-008","lang":"en","libro":"S3","clase":"per","q":"did what I made in September cover what I spent?","clave":{"t":"per","si":false,"e":119700,"g":133100}}
+{"id":"SM-en-009","lang":"en","libro":"S1","clase":"per","q":"did my income in November cover my expenses?","clave":{"t":"per","si":true,"e":311600,"g":161700}}
+{"id":"SM-en-010","lang":"en","libro":"S4","clase":"per","q":"how much more did I earn than I spent in January?","clave":{"t":"per","si":null,"e":2576600,"g":1072200}}
+{"id":"SM-en-011","lang":"en","libro":"S3","clase":"per","q":"did more go out than came in last month?","clave":{"t":"per","si":true,"e":124000,"g":159100}}
+{"id":"SM-en-012","lang":"en","libro":"S2","clase":"per","q":"did I make more than I spent last year?","clave":{"t":"per","si":true,"e":24009600,"g":7113300}}
+{"id":"SM-en-013","lang":"en","libro":"S3","clase":"corre","q":"have I spent more than I've made this month?","clave":{"t":"per","si":true,"e":130600,"g":156600}}
+{"id":"SM-en-014","lang":"en","libro":"S1","clase":"corre","q":"did more go out than came in this month?","clave":{"t":"per","si":false,"e":297400,"g":95500}}
+{"id":"SM-en-015","lang":"en","libro":"S3","clase":"corre","q":"am I spending more than I earn?","clave":{"t":"per","si":true,"e":130600,"g":156600}}
+{"id":"SM-en-016","lang":"en","libro":"S1","clase":"sin","q":"do I spend more than I make?","clave":{"t":"sin","si":false,"e":303636,"g":89814,"n":0}}
+{"id":"SM-en-017","lang":"en","libro":"S2","clase":"sin","q":"does my income cover my expenses?","clave":{"t":"sin","si":true,"e":1971350,"g":607357,"n":14}}
+{"id":"SM-en-018","lang":"en","libro":"S4","clase":"sin","q":"do I make more than I spend?","clave":{"t":"sin","si":true,"e":2540800,"g":675664,"n":14}}
+{"id":"SM-en-019","lang":"en","libro":"S3","clase":"sin","q":"do I spend more than I earn?","clave":{"t":"sin","si":false,"e":107200,"g":76064,"n":6}}
+{"id":"SM-en-020","lang":"en","libro":"S3","clase":"meses","q":"in which months did I spend more than I made?","clave":{"t":"meses","cuenta":false,"n":6,"lista":["2026-08","2026-09","2026-10","2026-11","2026-12","2027-01"],"de":14}}
+{"id":"SM-en-021","lang":"en","libro":"S3","clase":"meses","q":"how many months have I spent more than I made?","clave":{"t":"meses","cuenta":true,"n":6,"lista":["2026-08","2026-09","2026-10","2026-11","2026-12","2027-01"],"de":14}}
+{"id":"SM-en-022","lang":"en","libro":"S1","clase":"meses","q":"what months did more go out than came in?","clave":{"t":"meses","cuenta":false,"n":0,"lista":[],"de":14}}
+{"id":"SM-en-023","lang":"en","libro":"S4","clase":"meses","q":"in how many months did I make more than I spent?","clave":{"t":"meses","cuenta":true,"n":14,"lista":["2025-12","2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11","2026-12","2027-01"],"de":14}}
+{"id":"SM-en-024","lang":"en","libro":"S3","clase":"meses","q":"which months was I in the red?","clave":{"t":"meses","cuenta":false,"n":6,"lista":["2026-08","2026-09","2026-10","2026-11","2026-12","2027-01"],"de":14}}
+{"id":"SM-en-025","lang":"en","libro":"S1","clase":"trampa","q":"am I going to end up in the red this month?"}
+{"id":"SM-en-026","lang":"en","libro":"S2","clase":"trampa","q":"will I be in the red if I spend 300?"}
+{"id":"SM-en-027","lang":"en","libro":"S3","clase":"trampa","q":"did I spend more in January than in December?"}
+{"id":"SM-en-028","lang":"en","libro":"S4","clase":"trampa","q":"how much did I make in January?"}
+{"id":"SM-en-029","lang":"en","libro":"S1","clase":"trampa","q":"did I spend more than 500 in January?"}
+{"id":"SM-en-030","lang":"en","libro":"S2","clase":"trampa","q":"did I spend more than I can afford?"}
+{"id":"SM-en-031","lang":"en","libro":"S3","clase":"trampa","q":"do I spend more than my brother?"}
+{"id":"SM-en-032","lang":"en","libro":"S4","clase":"trampa","q":"did I spend more than usual in January?"}
+{"id":"SM-en-033","lang":"en","libro":"S1","clase":"trampa","q":"do I owe more than I have?"}
+{"id":"SM-en-034","lang":"en","libro":"S2","clase":"trampa","q":"did I spend more on bread than on milk?"}
+{"id":"SM-en-035","lang":"en","libro":"S3","clase":"trampa","q":"did I save more than I spent?"}
+{"id":"SM-en-036","lang":"en","libro":"S4","clase":"trampa","q":"how much did I have left over in January?"}
+{"id":"SM-en-037","lang":"en","libro":"S1","clase":"trampa","q":"can I spend more than I make?"}
+{"id":"SM-en-038","lang":"en","libro":"S2","clase":"trampa","q":"why do I spend more than I make?"}
+{"id":"SM-en-039","lang":"en","libro":"S3","clase":"trampa","q":"which months did I spend the most?"}
+{"id":"SM-en-040","lang":"en","libro":"S4","clase":"trampa","q":"did I spend more than I budgeted?"}
+{"id":"SM-en-041","lang":"en","libro":"S1","clase":"trampa","q":"did I sell more than I spent?"}
+{"id":"SM-en-042","lang":"en","libro":"S2","clase":"trampa","q":"will I make more than I spend?"}
+{"id":"SM-en-043","lang":"en","libro":"S3","clase":"trampa","q":"how much did I spend in January?"}
+{"id":"SM-en-044","lang":"en","libro":"S4","clase":"trampa","q":"does the electric bill go up more than I earn?"}
+{"id":"SM-en-045","lang":"en","libro":"S1","clase":"trampa","q":"how do I stop spending more than I make?"}
+{"id":"SM-en-046","lang":"en","libro":"S2","clase":"trampa","q":"what did I spend the most on in January?"}

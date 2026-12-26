@@ -1,0 +1,5 @@
+# Sello E · 2026-12-26T21:57:13Z · examen y juez, antes de la pieza
+3115b399b2f736a254daff65e864df149c7124532918dd2b0fa9ee05ecb50604  examen/armar.ts
+42685d01a9b0e2291281c4ceb9c290197df9f0476a081169453ad8214f12acc5  examen/examen.jsonl
+764d33b6ceaadf74bdf2332ebb07f202d788b0c7c3c292be5e334bbaaf283223  juez.ts
+726be62dd28c2d758415520a81e4e946a34fa541e9f31fc9a02545b7da182b8a  juez.test.ts
