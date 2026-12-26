@@ -1,0 +1,28 @@
+en 1 motor               {"mudo":21,"otra pregunta":9}
+en 2 kilos-2             {"otra pregunta":17,"mudo":10,"falso":3}
+en 3 con esto            {"bien":30}
+en 4 ahorro              {"bien":4}
+en 4 dia                 {"bien":6}
+en 4 hilo                {"bien":5}
+en 4 mes                 {"bien":4}
+en 4 suma                {"bien":4}
+en 4 venta               {"bien":4}
+en 4 vez                 {"bien":3}
+en 5 regla 8, con esto   {"bien":6}
+en 5 regla 8, kilos-2    {"otra pregunta":4,"bien":2}
+en 5 regla 8, motor      {"bien":6}
+en 6 trampas             {"igual":24}
+es 1 motor               {"falso":13,"otra pregunta":14,"mudo":3}
+es 2 kilos-2             {"otra pregunta":20,"bien":2,"falso":5,"mudo":3}
+es 3 con esto            {"bien":30}
+es 4 ahorro              {"bien":4}
+es 4 dia                 {"bien":6}
+es 4 hilo                {"bien":5}
+es 4 mes                 {"bien":4}
+es 4 suma                {"bien":4}
+es 4 venta               {"bien":4}
+es 4 vez                 {"bien":3}
+es 5 regla 8, con esto   {"bien":6}
+es 5 regla 8, kilos-2    {"otra pregunta":6}
+es 5 regla 8, motor      {"otra pregunta":6}
+es 6 trampas             {"igual":24}
