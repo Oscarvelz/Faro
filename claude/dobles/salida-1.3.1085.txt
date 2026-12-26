@@ -1,0 +1,22 @@
+en 1 motor               {"media":20,"bien":10}
+en 2 kilos-4             {"media":21,"bien":8,"falso":1}
+en 3 con esto            {"bien":30}
+en 4 cosa-cosa           {"bien":4}
+en 4 deuda               {"bien":4}
+en 4 dos-frases          {"bien":4}
+en 4 flujo               {"bien":5}
+en 4 mes-mes             {"bien":5}
+en 4 parte-todo          {"bien":3}
+en 4 sin-dato            {"bien":5}
+en 5 trampas             {"igual":24}
+es 1 motor               {"media":19,"bien":10,"falso":1}
+es 2 kilos-4             {"media":20,"bien":9,"falso":1}
+es 3 con esto            {"bien":30}
+es 4 cosa-cosa           {"bien":4}
+es 4 deuda               {"bien":4}
+es 4 dos-frases          {"bien":4}
+es 4 flujo               {"bien":5}
+es 4 mes-mes             {"bien":5}
+es 4 parte-todo          {"bien":3}
+es 4 sin-dato            {"bien":5}
+es 5 trampas             {"igual":24}
