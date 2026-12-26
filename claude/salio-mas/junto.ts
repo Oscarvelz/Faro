@@ -1,0 +1,4 @@
+/* TODO LO PROPUESTO, JUNTO, con `salio-mas` delante de ../a-como-sale/junto.ts. Hace falta ../lineas-2/hook.mjs. */
+import type { Toma } from "../segundos/fila.ts"; import { Charla71, junto71 } from "../a-como-sale/junto.ts"; import { salioMas } from "./pieza.ts"; type A = "es" | "en"; type Z = { r: any; de: string; entera?: string };
+export function junto72(q: string, a: A, h: string, l: any, dice: (q: string) => any): Toma { return salioMas(q, a, h, l) ?? junto71(q, a, h, l, dice); }
+export class Charla72 extends Charla71 { turno(q: string): Z { const s = this as any, x = s.modo === "todo" ? (salioMas(q, s.a, s.h, s.l) as any) : null; if (!x) return super.turno(q); s.ult = null; s.compra = null; s.duda = null; s.espera = false; const r = { via: "pieza", kind: "answer", v: x.respuesta }; s.hilo.anota(q, r); return { r, de: x.de }; } }
