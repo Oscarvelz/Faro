@@ -1,0 +1,3 @@
+ oido-chico:OC-es-Faprendido1 | ¿cuánto le gasté a la patrona? | fuera → fuera | motor: unknown → con-quien · nada: Tu libro no guarda en quién ni con quién gastas, y ningún gasto nombra a la patrona: no te doy el total como si fuera eso. Si lo pones en la nota del gasto, te lo sumo.
+ oido-chico:OC-en-Faprendido1 | how much did I spend on the boss? | fuera → fuera | motor: I have nothing recorded as "boss": no category, concept or store in your book carries that name, so I won't hand you you → con-quien · nada: Your book doesn't keep who you spend on or with, and no expense names the boss, so I won't give you the total as if it were that. If you put it in the expense's note, I'll add it up.
+14104 filas; cambian 2
