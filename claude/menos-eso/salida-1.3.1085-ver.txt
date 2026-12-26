@@ -1,0 +1,18 @@
+en 1 motor               {"al revés":12,"bien":1,"falso":6,"sin quitar":1,"sin nombrar":1,"otra pregunta":1}
+en 2 lo-mio              {"al revés":12,"bien":1,"falso":6,"sin quitar":1,"sin nombrar":1,"otra pregunta":1}
+en 3 con esto            {"bien":22}
+en 5 al mes              {"bien":3}
+en 5 dentro              {"bien":2}
+en 5 dos                 {"bien":5}
+en 5 no está             {"bien":2}
+en 5 una                 {"bien":10}
+en 6 trampas             {"igual":22}
+es 1 motor               {"al revés":15,"bien":1,"falso":4,"otra pregunta":1,"sin nombrar":1}
+es 2 lo-mio              {"al revés":15,"bien":1,"falso":4,"otra pregunta":1,"sin nombrar":1}
+es 3 con esto            {"bien":22}
+es 5 al mes              {"bien":3}
+es 5 dentro              {"bien":2}
+es 5 dos                 {"bien":5}
+es 5 no está             {"bien":2}
+es 5 una                 {"bien":10}
+es 6 trampas             {"igual":22}
