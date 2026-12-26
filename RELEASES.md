@@ -10054,3 +10054,35 @@ cifra del día 20 no se mueve y la cifra dicha se sigue calculando
 entera. El grupo del frente en verde y tipos en cero.
 
 Corrida: 8.020 pruebas, 10 fallos, el conjunto idéntico al de la 1081; tipos en cero.
+
+## 1.3.1083 — La parte, una sola cifra (2026-12-26)
+
+La armonización de la parte (acta del Constructor sobre la viva 1081,
+compuesta en Canon a tres bandas sobre la 1082): la orden es la
+Enmienda 20, el fallo que armoniza las dos puertas de la parte sobre
+la base del fallo 9.
+
+- La puerta vieja de la captura847 contaba la cuota dentro de la base:
+  la Renta daba 27,7% de $3.434,44 mientras la puerta nueva daba
+  30,2% de $3.149,44. La misma pregunta en dos grafías daba dos
+  porcentajes.
+- Su rama de la parte ahora calcula la cuota del mes con el mismo
+  detector de la puerta nueva, la resta de la base, excluye su
+  concepto de las partidas y la nombra aparte con las palabras de la
+  puerta nueva. Preguntada la cuota misma como parte, su parte del
+  gasto es cero y la frase de aparte la nombra. La puerta nueva no se
+  toca; las demás ramas de la puerta vieja no dan la parte sobre la
+  base del gasto y quedan fuera, declaradas en el acta.
+
+Medida del Constructor: baterías 14 de 14 con la 847 y la puerta nueva
+al lado, tipos en cero, suite con los 9 de base, par de campo 0
+distintas de 4.939 (el banco no trae la forma canónica con cuota en el
+mes en curso; la batería es la medida). Un re-clavo suyo con su razón
+en porcentaje-parte.test.ts: el clavo de la forma de la 847 se movió
+de la base derogada a la de la ley. En Canon: el grupo del frente en
+verde (34 de 34 con montos, hilo y factibilidad al lado) y tipos en
+cero. La entrada de Novedades la pone Canon: el acta no traía ninguna
+y la cifra que la persona ve sí cambia, así que la ola la nombra en
+una línea menor.
+
+Corrida: 8.023 pruebas, 10 fallos, el conjunto idéntico al de la 1082; tipos en cero.
