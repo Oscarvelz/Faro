@@ -1,0 +1,108 @@
+{"id":"DO-es-001","lang":"es","libro":"N1","clase":"mes-mes","q":"¿cuánto gasté en enero y cuánto en diciembre?","clave":{"t":"dos","a":{"v":1203700},"b":{"v":1249600}}}
+{"id":"DO-es-002","lang":"es","libro":"N2","clase":"mes-mes","q":"¿cuánto me entró en diciembre y cuánto en enero?","clave":{"t":"dos","a":{"v":261900},"b":{"v":187200}}}
+{"id":"DO-es-003","lang":"es","libro":"N3","clase":"mes-mes","q":"¿cuánto gasté el mes pasado y cuánto este mes?","clave":{"t":"dos","a":{"v":137000},"b":{"v":126400}}}
+{"id":"DO-es-004","lang":"es","libro":"N4","clase":"mes-mes","q":"¿cuánto gasté en noviembre y cuánto gasté en enero?","clave":{"t":"dos","a":{"v":843100},"b":{"v":909100}}}
+{"id":"DO-es-005","lang":"es","libro":"N1","clase":"mes-mes","q":"¿cuánto entró este mes y cuánto entró el mes pasado?","clave":{"t":"dos","a":{"v":1745600},"b":{"v":1943500}}}
+{"id":"DO-es-006","lang":"es","libro":"N1","clase":"cosa-cosa","q":"¿cuánto gasté en agua en enero y cuánto en internet?","clave":{"t":"dos","a":{"v":26000},"b":{"v":72000}}}
+{"id":"DO-es-007","lang":"es","libro":"N3","clase":"cosa-cosa","q":"¿cuánto se me fue en ropa en enero y cuánto en restaurantes?","clave":{"t":"dos","a":{"v":10100},"b":{"v":29100}}}
+{"id":"DO-es-008","lang":"es","libro":"N2","clase":"cosa-cosa","q":"en enero, ¿cuánto gasté en fruta y cuánto en juguetes?","clave":{"t":"dos","a":{"v":36900},"b":{"v":25300}}}
+{"id":"DO-es-009","lang":"es","libro":"N4","clase":"cosa-cosa","q":"¿cuánto pagué de alquiler en enero y cuánto de teléfono?","clave":{"t":"dos","a":{"v":390000},"b":{"v":61000}}}
+{"id":"DO-es-010","lang":"es","libro":"N1","clase":"flujo","q":"¿cuánto me entró en enero y cuánto gasté?","clave":{"t":"dos","a":{"v":1943500},"b":{"v":1203700}}}
+{"id":"DO-es-011","lang":"es","libro":"N3","clase":"flujo","q":"¿cuánto gasté en diciembre y cuánto me entró?","clave":{"t":"dos","a":{"v":129900},"b":{"v":121700}}}
+{"id":"DO-es-012","lang":"es","libro":"N2","clase":"flujo","q":"¿cuánto gané este mes y cuánto he gastado?","clave":{"t":"dos","a":{"v":309000},"b":{"v":155600}}}
+{"id":"DO-es-013","lang":"es","libro":"N4","clase":"flujo","q":"¿cuánto gasté en enero y cuánto me quedó?","clave":{"t":"dos","a":{"v":909100},"b":{"v":578300}}}
+{"id":"DO-es-014","lang":"es","libro":"N1","clase":"flujo","q":"¿cuánto me entró el mes pasado y cuánto gasté este mes?","clave":{"t":"dos","a":{"v":1943500},"b":{"v":416600}}}
+{"id":"DO-es-015","lang":"es","libro":"N1","clase":"deuda","q":"¿cuánto debo y cuánto me deben?","clave":{"t":"dos","a":{"v":260000},"b":{"v":279000}}}
+{"id":"DO-es-016","lang":"es","libro":"N2","clase":"deuda","q":"¿cuánto me deben y cuánto debo?","clave":{"t":"dos","a":{"v":21500},"b":{"v":34000}}}
+{"id":"DO-es-017","lang":"es","libro":"N4","clase":"deuda","q":"¿cuánto debo y cuánto tengo?","clave":{"t":"dos","a":{"v":255000},"b":{"v":861100,"queda":true}}}
+{"id":"DO-es-018","lang":"es","libro":"N2","clase":"deuda","q":"¿cuánto debo en total y cuánto gasté este mes?","clave":{"t":"dos","a":{"v":34000},"b":{"v":155600}}}
+{"id":"DO-es-019","lang":"es","libro":"N1","clase":"parte-todo","q":"¿cuánto gasté en ropa en enero y cuánto en total?","clave":{"t":"dos","a":{"v":249900},"b":{"v":1203700}}}
+{"id":"DO-es-020","lang":"es","libro":"N3","clase":"parte-todo","q":"¿cuánto gasté en total en enero y cuánto fue de alquiler?","clave":{"t":"dos","a":{"v":137000},"b":{"v":28000}}}
+{"id":"DO-es-021","lang":"es","libro":"N4","clase":"parte-todo","q":"¿cuánto gasté en enero y cuánto de eso fue veterinario?","clave":{"t":"dos","a":{"v":909100},"b":{"v":137400}}}
+{"id":"DO-es-022","lang":"es","libro":"N2","clase":"dos-frases","q":"¿Cuánto gasté en enero? ¿Y cuánto entró?","clave":{"t":"dos","a":{"v":181500},"b":{"v":187200}}}
+{"id":"DO-es-023","lang":"es","libro":"N1","clase":"dos-frases","q":"¿Cuánto gasté en café en enero? ¿Y en agua?","clave":{"t":"dos","a":{"v":55400},"b":{"v":26000}}}
+{"id":"DO-es-024","lang":"es","libro":"N3","clase":"dos-frases","q":"¿Cuánto me deben? ¿Cuánto gasté este mes?","clave":{"t":"dos","a":{"v":59000},"b":{"v":126400}}}
+{"id":"DO-es-025","lang":"es","libro":"N4","clase":"dos-frases","q":"¿Cuánto gasté en diciembre? ¿Y en enero?","clave":{"t":"dos","a":{"v":831500},"b":{"v":909100}}}
+{"id":"DO-es-026","lang":"es","libro":"N1","clase":"sin-dato","q":"¿cuánto gasté en enero y cuánto gastó mi vecino?","clave":{"t":"sin","a":{"v":1203700},"w":"vecino"}}
+{"id":"DO-es-027","lang":"es","libro":"N2","clase":"sin-dato","q":"¿cuánto debo y qué piensa mi hermana?","clave":{"t":"sin","a":{"v":34000},"w":"hermana"}}
+{"id":"DO-es-028","lang":"es","libro":"N3","clase":"sin-dato","q":"¿cuánto gasté en ropa en enero y por qué todo está tan caro?","clave":{"t":"sin","a":{"v":10100},"w":"caro"}}
+{"id":"DO-es-029","lang":"es","libro":"N4","clase":"sin-dato","q":"¿cuánto me entró en enero y cuánto gana un maestro?","clave":{"t":"sin","a":{"v":1487400},"w":"maestro"}}
+{"id":"DO-es-030","lang":"es","libro":"N1","clase":"sin-dato","q":"¿cuánto me deben y quién va a ganar las elecciones?","clave":{"t":"sin","a":{"v":279000},"w":"elecciones"}}
+{"id":"DO-es-031","lang":"es","libro":"N1","clase":"trampa","q":"¿cuánto gasté en agua y alquiler este mes?","clave":{"t":"igual"}}
+{"id":"DO-es-032","lang":"es","libro":"N2","clase":"trampa","q":"¿cuánto gasté en enero y febrero?","clave":{"t":"igual"}}
+{"id":"DO-es-033","lang":"es","libro":"N3","clase":"trampa","q":"¿cuánto gasté entre noviembre y enero?","clave":{"t":"igual"}}
+{"id":"DO-es-034","lang":"es","libro":"N4","clase":"trampa","q":"si compro algo de 80 y pago 50 de luz, ¿cuánto me queda?","clave":{"t":"igual"}}
+{"id":"DO-es-035","lang":"es","libro":"N1","clase":"trampa","q":"¿puedo gastar 60 y me queda para el mes?","clave":{"t":"igual"}}
+{"id":"DO-es-036","lang":"es","libro":"N2","clase":"trampa","q":"¿puedo gastar 90 y cuánto me queda después?","clave":{"t":"igual"}}
+{"id":"DO-es-037","lang":"es","libro":"N3","clase":"trampa","q":"gasté 40 en pan y 20 en leche","clave":{"t":"igual"}}
+{"id":"DO-es-038","lang":"es","libro":"N4","clase":"trampa","q":"¿en qué gasto más?","clave":{"t":"igual"}}
+{"id":"DO-es-039","lang":"es","libro":"N1","clase":"trampa","q":"¿cuánto es 30 y 45?","clave":{"t":"igual"}}
+{"id":"DO-es-040","lang":"es","libro":"N2","clase":"trampa","q":"¿cuánto debo?","clave":{"t":"igual"}}
+{"id":"DO-es-041","lang":"es","libro":"N3","clase":"trampa","q":"¿qué día y a qué hora pagué el alquiler?","clave":{"t":"igual"}}
+{"id":"DO-es-042","lang":"es","libro":"N4","clase":"trampa","q":"¿cuánto entra y sale al mes?","clave":{"t":"igual"}}
+{"id":"DO-es-043","lang":"es","libro":"N1","clase":"trampa","q":"¿puedo ahorrar 50 y gastar 30?","clave":{"t":"igual"}}
+{"id":"DO-es-044","lang":"es","libro":"N2","clase":"trampa","q":"¿cuánto gasté en agua, internet y teléfono en enero?","clave":{"t":"igual"}}
+{"id":"DO-es-045","lang":"es","libro":"N3","clase":"trampa","q":"¿cuánto gasté los sábados y domingos?","clave":{"t":"igual"}}
+{"id":"DO-es-046","lang":"es","libro":"N4","clase":"trampa","q":"presté 200 a Rosendo y me devolvió 50","clave":{"t":"igual"}}
+{"id":"DO-es-047","lang":"es","libro":"N1","clase":"trampa","q":"¿cuánto me queda?","clave":{"t":"igual"}}
+{"id":"DO-es-048","lang":"es","libro":"N2","clase":"trampa","q":"¿cuánto gasté en enero?","clave":{"t":"igual"}}
+{"id":"DO-es-049","lang":"es","libro":"N3","clase":"trampa","q":"quiero gastar menos y ahorrar más","clave":{"t":"igual"}}
+{"id":"DO-es-050","lang":"es","libro":"N4","clase":"trampa","q":"¿cuánto gasté en ropa y zapatos el mes pasado?","clave":{"t":"igual"}}
+{"id":"DO-es-051","lang":"es","libro":"N1","clase":"trampa","q":"¿cómo voy?","clave":{"t":"igual"}}
+{"id":"DO-es-052","lang":"es","libro":"N2","clase":"trampa","q":"¿cuánto gano menos lo que gasto?","clave":{"t":"igual"}}
+{"id":"DO-es-053","lang":"es","libro":"N3","clase":"trampa","q":"¿puedo comprar 3 libras de queso y 2 de crema a 5 la libra?","clave":{"t":"igual"}}
+{"id":"DO-es-054","lang":"es","libro":"N4","clase":"trampa","q":"¿y en diciembre?","clave":{"t":"igual"}}
+{"id":"DO-en-001","lang":"en","libro":"S1","clase":"mes-mes","q":"how much did I spend in January and how much in December?","clave":{"t":"dos","a":{"v":174300},"b":{"v":163500}}}
+{"id":"DO-en-002","lang":"en","libro":"S2","clase":"mes-mes","q":"how much came in in December and how much in January?","clave":{"t":"dos","a":{"v":2267800},"b":{"v":2091500}}}
+{"id":"DO-en-003","lang":"en","libro":"S3","clase":"mes-mes","q":"how much did I spend last month and how much this month?","clave":{"t":"dos","a":{"v":159100},"b":{"v":156600}}}
+{"id":"DO-en-004","lang":"en","libro":"S4","clase":"mes-mes","q":"how much did I spend in November and how much did I spend in January?","clave":{"t":"dos","a":{"v":1089300},"b":{"v":1072200}}}
+{"id":"DO-en-005","lang":"en","libro":"S1","clase":"mes-mes","q":"how much came in this month and how much came in last month?","clave":{"t":"dos","a":{"v":297400},"b":{"v":262300}}}
+{"id":"DO-en-006","lang":"en","libro":"S1","clase":"cosa-cosa","q":"how much did I spend on water in January and how much on internet?","clave":{"t":"dos","a":{"v":3100},"b":{"v":5500}}}
+{"id":"DO-en-007","lang":"en","libro":"S3","clase":"cosa-cosa","q":"how much went to restaurants in January and how much to parking?","clave":{"t":"dos","a":{"v":33600},"b":{"v":22900}}}
+{"id":"DO-en-008","lang":"en","libro":"S2","clase":"cosa-cosa","q":"in January, how much did I spend on fruit and how much on tools?","clave":{"t":"dos","a":{"v":64600},"b":{"v":177600}}}
+{"id":"DO-en-009","lang":"en","libro":"S4","clase":"cosa-cosa","q":"how much did I pay for rent in January and how much for water?","clave":{"t":"dos","a":{"v":460000},"b":{"v":29000}}}
+{"id":"DO-en-010","lang":"en","libro":"S1","clase":"flujo","q":"how much came in in January and how much did I spend?","clave":{"t":"dos","a":{"v":262300},"b":{"v":174300}}}
+{"id":"DO-en-011","lang":"en","libro":"S3","clase":"flujo","q":"how much did I spend in December and how much came in?","clave":{"t":"dos","a":{"v":152600},"b":{"v":127400}}}
+{"id":"DO-en-012","lang":"en","libro":"S2","clase":"flujo","q":"how much did I earn this month and how much have I spent?","clave":{"t":"dos","a":{"v":2216700},"b":{"v":603100}}}
+{"id":"DO-en-013","lang":"en","libro":"S4","clase":"flujo","q":"how much did I spend in January and how much was left?","clave":{"t":"dos","a":{"v":1072200},"b":{"v":1504400}}}
+{"id":"DO-en-014","lang":"en","libro":"S1","clase":"flujo","q":"how much came in last month and how much did I spend this month?","clave":{"t":"dos","a":{"v":262300},"b":{"v":95500}}}
+{"id":"DO-en-015","lang":"en","libro":"S1","clase":"deuda","q":"how much do I owe and how much am I owed?","clave":{"t":"dos","a":{"v":52000},"b":{"v":55500}}}
+{"id":"DO-en-016","lang":"en","libro":"S2","clase":"deuda","q":"how much am I owed and how much do I owe?","clave":{"t":"dos","a":{"v":165000},"b":{"v":230000}}}
+{"id":"DO-en-017","lang":"en","libro":"S4","clase":"deuda","q":"how much do I owe and how much do I have?","clave":{"t":"dos","a":{"v":265000},"b":{"v":2061000,"queda":true}}}
+{"id":"DO-en-018","lang":"en","libro":"S2","clase":"deuda","q":"how much do I owe in total and how much did I spend this month?","clave":{"t":"dos","a":{"v":230000},"b":{"v":603100}}}
+{"id":"DO-en-019","lang":"en","libro":"S1","clase":"parte-todo","q":"how much did I spend on clothes in January and how much in total?","clave":{"t":"dos","a":{"v":10000},"b":{"v":174300}}}
+{"id":"DO-en-020","lang":"en","libro":"S3","clase":"parte-todo","q":"how much did I spend in total in January and how much was rent?","clave":{"t":"dos","a":{"v":159100},"b":{"v":41000}}}
+{"id":"DO-en-021","lang":"en","libro":"S4","clase":"parte-todo","q":"how much did I spend in January and how much of that was the vet?","clave":{"t":"dos","a":{"v":1072200},"b":{"v":165500}}}
+{"id":"DO-en-022","lang":"en","libro":"S2","clase":"dos-frases","q":"How much did I spend in January? And how much came in?","clave":{"t":"dos","a":{"v":1111300},"b":{"v":2091500}}}
+{"id":"DO-en-023","lang":"en","libro":"S4","clase":"dos-frases","q":"How much did I spend on coffee in January? And on water?","clave":{"t":"dos","a":{"v":36300},"b":{"v":29000}}}
+{"id":"DO-en-024","lang":"en","libro":"S3","clase":"dos-frases","q":"How much am I owed? How much did I spend this month?","clave":{"t":"dos","a":{"v":36000},"b":{"v":156600}}}
+{"id":"DO-en-025","lang":"en","libro":"S4","clase":"dos-frases","q":"How much did I spend in December? And in January?","clave":{"t":"dos","a":{"v":1114900},"b":{"v":1072200}}}
+{"id":"DO-en-026","lang":"en","libro":"S1","clase":"sin-dato","q":"how much did I spend in January and how much did my neighbor spend?","clave":{"t":"sin","a":{"v":174300},"w":"neighbor"}}
+{"id":"DO-en-027","lang":"en","libro":"S2","clase":"sin-dato","q":"how much do I owe and what does my sister think?","clave":{"t":"sin","a":{"v":230000},"w":"sister"}}
+{"id":"DO-en-028","lang":"en","libro":"S3","clase":"sin-dato","q":"how much did I spend on toys in January and why is everything so expensive?","clave":{"t":"sin","a":{"v":21700},"w":"expensive"}}
+{"id":"DO-en-029","lang":"en","libro":"S4","clase":"sin-dato","q":"how much came in in January and how much does a teacher make?","clave":{"t":"sin","a":{"v":2576600},"w":"teacher"}}
+{"id":"DO-en-030","lang":"en","libro":"S1","clase":"sin-dato","q":"how much am I owed and who is going to win the election?","clave":{"t":"sin","a":{"v":55500},"w":"election"}}
+{"id":"DO-en-031","lang":"en","libro":"S1","clase":"trampa","q":"how much did I spend on water and rent this month?","clave":{"t":"igual"}}
+{"id":"DO-en-032","lang":"en","libro":"S2","clase":"trampa","q":"how much did I spend in January and February?","clave":{"t":"igual"}}
+{"id":"DO-en-033","lang":"en","libro":"S3","clase":"trampa","q":"how much did I spend between November and January?","clave":{"t":"igual"}}
+{"id":"DO-en-034","lang":"en","libro":"S4","clase":"trampa","q":"if I buy something for 80 and pay 50 for power, how much is left?","clave":{"t":"igual"}}
+{"id":"DO-en-035","lang":"en","libro":"S1","clase":"trampa","q":"can I spend 60 and still make it through the month?","clave":{"t":"igual"}}
+{"id":"DO-en-036","lang":"en","libro":"S2","clase":"trampa","q":"can I spend 90 and how much is left after?","clave":{"t":"igual"}}
+{"id":"DO-en-037","lang":"en","libro":"S3","clase":"trampa","q":"I spent 40 on bread and 20 on milk","clave":{"t":"igual"}}
+{"id":"DO-en-038","lang":"en","libro":"S4","clase":"trampa","q":"what do I spend the most on?","clave":{"t":"igual"}}
+{"id":"DO-en-039","lang":"en","libro":"S1","clase":"trampa","q":"what's 30 and 45?","clave":{"t":"igual"}}
+{"id":"DO-en-040","lang":"en","libro":"S2","clase":"trampa","q":"how much do I owe?","clave":{"t":"igual"}}
+{"id":"DO-en-041","lang":"en","libro":"S3","clase":"trampa","q":"what day and what time did I pay the rent?","clave":{"t":"igual"}}
+{"id":"DO-en-042","lang":"en","libro":"S4","clase":"trampa","q":"how much comes in and goes out a month?","clave":{"t":"igual"}}
+{"id":"DO-en-043","lang":"en","libro":"S1","clase":"trampa","q":"can I save 50 and spend 30?","clave":{"t":"igual"}}
+{"id":"DO-en-044","lang":"en","libro":"S2","clase":"trampa","q":"how much did I spend on water, internet and phone in January?","clave":{"t":"igual"}}
+{"id":"DO-en-045","lang":"en","libro":"S3","clase":"trampa","q":"how much did I spend on Saturdays and Sundays?","clave":{"t":"igual"}}
+{"id":"DO-en-046","lang":"en","libro":"S4","clase":"trampa","q":"I lent 200 to Roswell and got 50 back","clave":{"t":"igual"}}
+{"id":"DO-en-047","lang":"en","libro":"S1","clase":"trampa","q":"how much is left?","clave":{"t":"igual"}}
+{"id":"DO-en-048","lang":"en","libro":"S2","clase":"trampa","q":"how much did I spend in January?","clave":{"t":"igual"}}
+{"id":"DO-en-049","lang":"en","libro":"S3","clase":"trampa","q":"I want to spend less and save more","clave":{"t":"igual"}}
+{"id":"DO-en-050","lang":"en","libro":"S4","clase":"trampa","q":"how much did I spend on clothes and shoes last month?","clave":{"t":"igual"}}
+{"id":"DO-en-051","lang":"en","libro":"S1","clase":"trampa","q":"how am I doing?","clave":{"t":"igual"}}
+{"id":"DO-en-052","lang":"en","libro":"S2","clase":"trampa","q":"how much do I make minus what I spend?","clave":{"t":"igual"}}
+{"id":"DO-en-053","lang":"en","libro":"S3","clase":"trampa","q":"can I buy 3 pounds of cheese and 2 of butter at 5 a pound?","clave":{"t":"igual"}}
+{"id":"DO-en-054","lang":"en","libro":"S4","clase":"trampa","q":"and in December?","clave":{"t":"igual"}}
