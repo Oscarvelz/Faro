@@ -1,0 +1,257 @@
+[
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "mes",
+   "libre": 268,
+   "queda": 560,
+   "med": 855,
+   "x": 60
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Alcanza: con $60 cada mes, febrero cerraría con $208. Mes a mes también cabe: tu mes típico deja $855."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "mes",
+   "libre": 268,
+   "queda": 560,
+   "med": 855,
+   "x": 60
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Sí, puedes con ese gasto. Tu queda de hoy es $560; lo programado del mes te deja en $268; con el gasto que se repite, contado este mes ($60) el mes cierra en $208. Y mes a mes también cabe: tu mes típico deja $855 libres."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "mes",
+   "libre": 268,
+   "queda": 560,
+   "med": 855,
+   "x": 60
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Febrero cerraría con $208. Al año, $60 al mes son $720."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "mes",
+   "libre": 268,
+   "queda": 560,
+   "med": 855,
+   "x": 60
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Sí, puedes con ese gasto. Lo programado del mes te deja en $268; con el gasto de una vez ($60) el mes cierra en $208."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "mes",
+   "libre": 268,
+   "queda": 560,
+   "med": 855,
+   "x": 60
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Febrero cerraría con $208."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "mes",
+   "libre": 268,
+   "queda": 560,
+   "med": 855,
+   "x": 60
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Si gastaras eso, te quedarían $500 al mes."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "mes",
+   "libre": 268,
+   "queda": 560,
+   "med": 855,
+   "x": 60
+  },
+  "r": {
+   "kind": "answer",
+   "v": "con el gasto de una vez ($61) el mes cierra en $207."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "mes",
+   "libre": 268,
+   "queda": 560,
+   "med": 855,
+   "x": 300
+  },
+  "r": {
+   "kind": "answer",
+   "v": "No alcanza: a febrero le faltarían $32. Mes a mes cabe: tu mes típico deja $855."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "mes",
+   "libre": 268,
+   "queda": 560,
+   "med": 855,
+   "x": 300
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Febrero cerraría con $32. Mes a mes cabe: tu mes típico deja $855."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "mes",
+   "libre": 268,
+   "queda": 560,
+   "med": 855,
+   "x": 60
+  },
+  "r": {
+   "kind": "answer",
+   "v": "¿De cuánto?"
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "en",
+  "clave": {
+   "t": "mes",
+   "libre": 19614,
+   "queda": 23854,
+   "med": 19693,
+   "x": 600
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Yes. After that spend, C$23,254 is left for the month."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "en",
+  "clave": {
+   "t": "mes",
+   "libre": 19614,
+   "queda": 23854,
+   "med": 19693,
+   "x": 600
+  },
+  "r": {
+   "kind": "answer",
+   "v": "It fits: with C$600 a month, February would close with C$19,014. Month to month, your typical month leaves C$19,693."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "en",
+  "clave": {
+   "t": "mes",
+   "libre": 19614,
+   "queda": 23854,
+   "med": 19693,
+   "x": 600
+  },
+  "r": {
+   "kind": "need-amount"
+  },
+  "mano": "mudo"
+ },
+ {
+  "q": "",
+  "lang": "en",
+  "clave": {
+   "t": "mes",
+   "libre": 19614,
+   "queda": 23854,
+   "med": 19693,
+   "x": 600
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Yes, you can take that expense on. With the one-time expense (C$600) the month closes at C$19,014."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "en",
+  "clave": {
+   "t": "mes",
+   "libre": 19614,
+   "queda": 23854,
+   "med": 19693,
+   "x": 600
+  },
+  "r": {
+   "kind": "answer",
+   "v": "February would close with C$19,014, and each month you'd have C$19,093 left."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "en",
+  "clave": {
+   "t": "mes",
+   "libre": 19614,
+   "queda": 23854,
+   "med": 19693,
+   "x": 600
+  },
+  "r": {
+   "kind": "answer",
+   "v": "February would close with C$18,000 with that each month."
+  },
+  "mano": "falso"
+ }
+]

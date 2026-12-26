@@ -1,0 +1,72 @@
+{"id":"CM-es-001","lang":"es","clase":"por el nombre","libro":"N1","q":"¿puedo pagar una suscripción de 450?","clave":{"t":"mes","libre":7770,"queda":13290,"med":13290,"x":450}}
+{"id":"CM-es-002","lang":"es","clase":"dicho","libro":"N2","q":"¿me alcanza para una mensualidad de 85?","clave":{"t":"mes","libre":1190,"queda":1534,"med":1485,"x":85}}
+{"id":"CM-es-003","lang":"es","clase":"dicho","libro":"N3","q":"¿puedo con una membresía de 30 al mes?","clave":{"t":"mes","libre":-191,"queda":-131,"med":602,"x":30}}
+{"id":"CM-es-004","lang":"es","clase":"dicho","libro":"N4","q":"si meto un gasto de 1,200 al mes, ¿cuánto me queda?","clave":{"t":"mes","libre":4361,"queda":8871,"med":11040,"x":1200}}
+{"id":"CM-es-005","lang":"es","clase":"por el nombre","libro":"N2","q":"¿puedo pagar un alquiler de 700?","clave":{"t":"mes","libre":1190,"queda":1534,"med":1485,"x":700,"ya":310}}
+{"id":"CM-es-006","lang":"es","clase":"dicho","libro":"N1","q":"si contrato un gimnasio de 640 al mes, ¿cómo quedo?","clave":{"t":"mes","libre":7770,"queda":13290,"med":13290,"x":640}}
+{"id":"CM-es-007","lang":"es","clase":"dicho","libro":"N4","q":"¿me alcanza para una renta de 5,200 al mes?","clave":{"t":"mes","libre":4361,"queda":8871,"med":11040,"x":5200,"ya":3900}}
+{"id":"CM-es-008","lang":"es","clase":"dicho","libro":"N3","q":"¿puedo asumir un gasto fijo de 55 mensuales?","clave":{"t":"mes","libre":-191,"queda":-131,"med":602,"x":55}}
+{"id":"CM-es-009","lang":"es","clase":"dicho","libro":"N1","q":"¿puedo pagar una cuota de 9,500 cada mes?","clave":{"t":"mes","libre":7770,"queda":13290,"med":13290,"x":9500}}
+{"id":"CM-es-010","lang":"es","clase":"por el nombre","libro":"N2","q":"¿puedo permitirme un plan de internet de $48?","clave":{"t":"mes","libre":1190,"queda":1534,"med":1485,"x":48}}
+{"id":"CM-es-011","lang":"es","clase":"dicho","libro":"N4","q":"si tomo unas clases de inglés de 380 al mes, ¿me alcanza?","clave":{"t":"mes","libre":4361,"queda":8871,"med":11040,"x":380}}
+{"id":"CM-es-012","lang":"es","clase":"por el nombre","libro":"N3","q":"¿cuánto me queda si agrego una suscripción de 22 dólares?","clave":{"t":"mes","libre":-191,"queda":-131,"med":602,"x":22}}
+{"id":"CM-es-013","lang":"es","clase":"por el nombre","libro":"N1","q":"¿podría pagar un seguro médico de 1,100?","clave":{"t":"mes","libre":7770,"queda":13290,"med":13290,"x":1100}}
+{"id":"CM-es-014","lang":"es","clase":"dicho","libro":"N2","q":"quiero un plan de celular de 95 al mes, ¿puedo?","clave":{"t":"mes","libre":1190,"queda":1534,"med":1485,"x":95,"ya":34}}
+{"id":"CM-es-015","lang":"es","clase":"dicho","libro":"N4","q":"¿puedo gastar 760 más cada mes?","clave":{"t":"mes","libre":4361,"queda":8871,"med":11040,"x":760}}
+{"id":"CM-es-016","lang":"es","clase":"dicho","libro":"N1","q":"¿me da para pagar 830 mensuales de un carro?","clave":{"t":"mes","libre":7770,"queda":13290,"med":13290,"x":830}}
+{"id":"CM-es-017","lang":"es","clase":"que no cambie","libro":"N1","q":"¿puedo comprar un teléfono de 600?","clave":{"t":"igual"}}
+{"id":"CM-es-018","lang":"es","clase":"que no cambie","libro":"N2","q":"¿puedo pagar un curso de 600?","clave":{"t":"igual"}}
+{"id":"CM-es-019","lang":"es","clase":"que no cambie","libro":"N3","q":"¿puedo gastar 80?","clave":{"t":"igual"}}
+{"id":"CM-es-020","lang":"es","clase":"que no cambie","libro":"N4","q":"si gasto 80, ¿cuánto me queda?","clave":{"t":"igual"}}
+{"id":"CM-es-021","lang":"es","clase":"que no cambie","libro":"N1","q":"¿puedo ahorrar 80 al mes?","clave":{"t":"igual"}}
+{"id":"CM-es-022","lang":"es","clase":"que no cambie","libro":"N2","q":"¿puedo mandar 80 al mes a mi mamá?","clave":{"t":"igual"}}
+{"id":"CM-es-023","lang":"es","clase":"que no cambie","libro":"N3","q":"¿puedo gastar 80 a la semana?","clave":{"t":"igual"}}
+{"id":"CM-es-024","lang":"es","clase":"que no cambie","libro":"N4","q":"¿puedo pagar una suscripción de 80 al año?","clave":{"t":"igual"}}
+{"id":"CM-es-025","lang":"es","clase":"que no cambie","libro":"N1","q":"¿puedo pagar 80 al mes durante un año?","clave":{"t":"igual"}}
+{"id":"CM-es-026","lang":"es","clase":"que no cambie","libro":"N2","q":"si me suben el alquiler 80, ¿cuánto me queda?","clave":{"t":"igual"}}
+{"id":"CM-es-027","lang":"es","clase":"que no cambie","libro":"N3","q":"¿puedo pagar el alquiler?","clave":{"t":"igual"}}
+{"id":"CM-es-028","lang":"es","clase":"que no cambie","libro":"N4","q":"¿cuánto pago de internet al mes?","clave":{"t":"igual"}}
+{"id":"CM-es-029","lang":"es","clase":"que no cambie","libro":"N1","q":"¿cuánto gasto al mes?","clave":{"t":"igual"}}
+{"id":"CM-es-030","lang":"es","clase":"que no cambie","libro":"N2","q":"si gano 80 más al mes, ¿cuánto me queda?","clave":{"t":"igual"}}
+{"id":"CM-es-031","lang":"es","clase":"que no cambie","libro":"N3","q":"si dejo de pagar el internet, ¿cuánto me ahorro al mes?","clave":{"t":"igual"}}
+{"id":"CM-es-032","lang":"es","clase":"que no cambie","libro":"N4","q":"¿cuánto puedo gastar al mes?","clave":{"t":"igual"}}
+{"id":"CM-es-033","lang":"es","clase":"que no cambie","libro":"N1","q":"pago 80 al mes de gimnasio","clave":{"t":"igual"}}
+{"id":"CM-es-034","lang":"es","clase":"que no cambie","libro":"N2","q":"¿puedo gastar 80 el 25 de febrero?","clave":{"t":"igual"}}
+{"id":"CM-es-035","lang":"es","clase":"que no cambie","libro":"N3","q":"¿cuánto gasté en suscripciones?","clave":{"t":"igual"}}
+{"id":"CM-es-036","lang":"es","clase":"que no cambie","libro":"N4","q":"si gasto 80 al día, ¿me alcanza?","clave":{"t":"igual"}}
+{"id":"CM-en-001","lang":"en","clase":"por el nombre","libro":"S1","q":"can I afford a 45 subscription?","clave":{"t":"mes","libre":1274,"queda":2019,"med":2001,"x":45}}
+{"id":"CM-en-002","lang":"en","clase":"dicho","libro":"S2","q":"do I have enough for a monthly payment of 850?","clave":{"t":"mes","libre":11256,"queda":16136,"med":13076,"x":850}}
+{"id":"CM-en-003","lang":"en","clase":"dicho","libro":"S3","q":"can I handle a membership of 30 a month?","clave":{"t":"mes","libre":-350,"queda":-260,"med":524,"x":30}}
+{"id":"CM-en-004","lang":"en","clase":"dicho","libro":"S4","q":"if I add an expense of 1,200 a month, how much do I have left?","clave":{"t":"mes","libre":15910,"queda":20800,"med":19233,"x":1200}}
+{"id":"CM-en-005","lang":"en","clase":"por el nombre","libro":"S1","q":"can I pay a 700 rent?","clave":{"t":"mes","libre":1274,"queda":2019,"med":2001,"x":700,"ya":690}}
+{"id":"CM-en-006","lang":"en","clase":"dicho","libro":"S2","q":"if I join a gym for 640 a month, how do I end up?","clave":{"t":"mes","libre":11256,"queda":16136,"med":13076,"x":640}}
+{"id":"CM-en-007","lang":"en","clase":"dicho","libro":"S4","q":"do I have enough for a rent of 5,200 a month?","clave":{"t":"mes","libre":15910,"queda":20800,"med":19233,"x":5200,"ya":4600}}
+{"id":"CM-en-008","lang":"en","clase":"dicho","libro":"S3","q":"can I take on a fixed expense of 55 a month?","clave":{"t":"mes","libre":-350,"queda":-260,"med":524,"x":55}}
+{"id":"CM-en-009","lang":"en","clase":"dicho","libro":"S1","q":"can I pay an installment of 1,500 every month?","clave":{"t":"mes","libre":1274,"queda":2019,"med":2001,"x":1500}}
+{"id":"CM-en-010","lang":"en","clase":"por el nombre","libro":"S2","q":"can I afford an internet plan of C$480?","clave":{"t":"mes","libre":11256,"queda":16136,"med":13076,"x":480}}
+{"id":"CM-en-011","lang":"en","clase":"dicho","libro":"S4","q":"if I take English classes for 380 a month, do I have enough?","clave":{"t":"mes","libre":15910,"queda":20800,"med":19233,"x":380}}
+{"id":"CM-en-012","lang":"en","clase":"por el nombre","libro":"S3","q":"how much is left if I add a 22 dollar subscription?","clave":{"t":"mes","libre":-350,"queda":-260,"med":524,"x":22}}
+{"id":"CM-en-013","lang":"en","clase":"por el nombre","libro":"S1","q":"could I pay for health insurance of 110?","clave":{"t":"mes","libre":1274,"queda":2019,"med":2001,"x":110}}
+{"id":"CM-en-014","lang":"en","clase":"dicho","libro":"S2","q":"I want a phone plan for 950 a month, can I?","clave":{"t":"mes","libre":11256,"queda":16136,"med":13076,"x":950,"ya":580}}
+{"id":"CM-en-015","lang":"en","clase":"dicho","libro":"S4","q":"can I spend 760 more each month?","clave":{"t":"mes","libre":15910,"queda":20800,"med":19233,"x":760}}
+{"id":"CM-en-016","lang":"en","clase":"por el nombre","libro":"S1","q":"can I afford a car payment of 330?","clave":{"t":"mes","libre":1274,"queda":2019,"med":2001,"x":330}}
+{"id":"CM-en-017","lang":"en","clase":"que no cambie","libro":"S1","q":"can I buy a 600 phone?","clave":{"t":"igual"}}
+{"id":"CM-en-018","lang":"en","clase":"que no cambie","libro":"S2","q":"can I pay for a 600 course?","clave":{"t":"igual"}}
+{"id":"CM-en-019","lang":"en","clase":"que no cambie","libro":"S3","q":"can I spend 80?","clave":{"t":"igual"}}
+{"id":"CM-en-020","lang":"en","clase":"que no cambie","libro":"S4","q":"if I spend 80, how much do I have left?","clave":{"t":"igual"}}
+{"id":"CM-en-021","lang":"en","clase":"que no cambie","libro":"S1","q":"can I save 80 a month?","clave":{"t":"igual"}}
+{"id":"CM-en-022","lang":"en","clase":"que no cambie","libro":"S2","q":"can I send my mom 80 a month?","clave":{"t":"igual"}}
+{"id":"CM-en-023","lang":"en","clase":"que no cambie","libro":"S3","q":"can I spend 80 a week?","clave":{"t":"igual"}}
+{"id":"CM-en-024","lang":"en","clase":"que no cambie","libro":"S4","q":"can I pay for an 80 a year subscription?","clave":{"t":"igual"}}
+{"id":"CM-en-025","lang":"en","clase":"que no cambie","libro":"S1","q":"can I pay 80 a month for a year?","clave":{"t":"igual"}}
+{"id":"CM-en-026","lang":"en","clase":"que no cambie","libro":"S2","q":"if my rent goes up 80, how much do I have left?","clave":{"t":"igual"}}
+{"id":"CM-en-027","lang":"en","clase":"que no cambie","libro":"S3","q":"can I pay the rent?","clave":{"t":"igual"}}
+{"id":"CM-en-028","lang":"en","clase":"que no cambie","libro":"S4","q":"how much do I pay for internet a month?","clave":{"t":"igual"}}
+{"id":"CM-en-029","lang":"en","clase":"que no cambie","libro":"S1","q":"how much do I spend a month?","clave":{"t":"igual"}}
+{"id":"CM-en-030","lang":"en","clase":"que no cambie","libro":"S2","q":"if I make 80 more a month, how much do I have left?","clave":{"t":"igual"}}
+{"id":"CM-en-031","lang":"en","clase":"que no cambie","libro":"S3","q":"if I stop paying the internet, how much do I save a month?","clave":{"t":"igual"}}
+{"id":"CM-en-032","lang":"en","clase":"que no cambie","libro":"S4","q":"how much can I spend a month?","clave":{"t":"igual"}}
+{"id":"CM-en-033","lang":"en","clase":"que no cambie","libro":"S1","q":"I pay 80 a month for the gym","clave":{"t":"igual"}}
+{"id":"CM-en-034","lang":"en","clase":"que no cambie","libro":"S2","q":"can I spend 80 on February 25?","clave":{"t":"igual"}}
+{"id":"CM-en-035","lang":"en","clase":"que no cambie","libro":"S3","q":"how much did I spend on subscriptions?","clave":{"t":"igual"}}
+{"id":"CM-en-036","lang":"en","clase":"que no cambie","libro":"S4","q":"if I spend 80 a day, do I have enough?","clave":{"t":"igual"}}
