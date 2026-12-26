@@ -1,0 +1,96 @@
+{"id":"SC-es-001","lang":"es","libro":"T1","clase":"hay un precio","q":"tengo 3 hijos y quiero unos zapatos de 45, ¿puedo?","clave":{"v":[4500]}}
+{"id":"SC-es-002","lang":"es","libro":"T2","clase":"hay un precio","q":"¿puedo comprar un televisor de 50 pulgadas a 300?","clave":{"v":[30000]}}
+{"id":"SC-es-003","lang":"es","libro":"T3","clase":"hay un precio","q":"¿puedo comprar 2 boletos para el 5 de diciembre a 30?","clave":{"v":[6000]}}
+{"id":"SC-es-004","lang":"es","libro":"T1","clase":"hay un precio","q":"somos 5 y la cena sale en 40, ¿me alcanza?","clave":{"v":[4000,20000]}}
+{"id":"SC-es-005","lang":"es","libro":"T2","clase":"falta un precio","q":"quiero 3 camisas a 20 y un cinturón, ¿puedo?","clave":{"v":[]}}
+{"id":"SC-es-006","lang":"es","libro":"T3","clase":"hay un precio","q":"¿puedo comprar una bici de 90 en 2 semanas?","clave":{"v":[9000]}}
+{"id":"SC-es-007","lang":"es","libro":"T1","clase":"hay un precio","q":"¿me alcanza para un viaje de 3 días que cuesta 200?","clave":{"v":[20000]}}
+{"id":"SC-es-008","lang":"es","libro":"T2","clase":"hay un precio","q":"¿puedo comprar unas botas talla 42 de 60?","clave":{"v":[6000]}}
+{"id":"SC-es-009","lang":"es","libro":"T3","clase":"hay un precio","q":"¿puedo comprar un pastel para 20 personas de 35?","clave":{"v":[3500]}}
+{"id":"SC-es-010","lang":"es","libro":"T1","clase":"hay un precio","q":"cumplo 30 y quiero una fiesta de 150, ¿puedo?","clave":{"v":[15000]}}
+{"id":"SC-es-011","lang":"es","libro":"T2","clase":"hay un precio","q":"¿puedo pagar un hotel de 60 por 3 noches?","clave":{"v":[18000]}}
+{"id":"SC-es-012","lang":"es","libro":"T3","clase":"falta un precio","q":"¿puedo comprar 10 libras de papas y una sandía de 4?","clave":{"v":[]}}
+{"id":"SC-es-013","lang":"es","libro":"T1","clase":"falta un precio","q":"¿me alcanza para 2 litros de leche y pan de 3?","clave":{"v":[]}}
+{"id":"SC-es-014","lang":"es","libro":"T2","clase":"hay un precio","q":"¿puedo comprar una laptop de 8 gigas a 350?","clave":{"v":[35000]}}
+{"id":"SC-es-015","lang":"es","libro":"T3","clase":"hay un precio","q":"mis 2 primas quieren ir al cine y cuesta 12, ¿puedo?","clave":{"v":[1200,2400]}}
+{"id":"SC-es-016","lang":"es","libro":"T1","clase":"hay un precio","q":"¿puedo comprar un celular de 128 gigas en 220?","clave":{"v":[22000]}}
+{"id":"SC-es-017","lang":"es","libro":"T2","clase":"hay un precio","q":"¿puedo comprar una mesa para 8 de 120?","clave":{"v":[12000]}}
+{"id":"SC-es-018","lang":"es","libro":"T3","clase":"hay un precio","q":"¿puedo comprar 4 platos hondos y 6 llanos por 50?","clave":{"v":[5000]}}
+{"id":"SC-es-019","lang":"es","libro":"T1","clase":"falta un precio","q":"¿me alcanza para 3 entradas de 15 y el parqueo?","clave":{"v":[]}}
+{"id":"SC-es-020","lang":"es","libro":"T2","clase":"hay un precio","q":"¿puedo comprar un tanque de 40 galones en 75?","clave":{"v":[7500]}}
+{"id":"SC-es-021","lang":"es","libro":"T3","clase":"hay un precio","q":"en 3 meses quiero comprar una cama de 180, ¿puedo?","clave":{"v":[18000]}}
+{"id":"SC-es-022","lang":"es","libro":"T1","clase":"falta un precio","q":"¿puedo comprar 5 tomates, 2 cebollas y un queso de 6?","clave":{"v":[]}}
+{"id":"SC-es-023","lang":"es","libro":"T2","clase":"hay un precio","q":"¿puedo comprar una llanta número 15 en 55?","clave":{"v":[5500]}}
+{"id":"SC-es-024","lang":"es","libro":"T3","clase":"falta un precio","q":"¿puedo llevar 12 huevos de 3 y un aceite?","clave":{"v":[]}}
+{"id":"SC-es-025","lang":"es","libro":"T1","clase":"trampa","q":"¿puedo gastar 60 en pan y 40 en leche?"}
+{"id":"SC-es-026","lang":"es","libro":"T2","clase":"trampa","q":"¿puedo con 200 de luz y 100 de agua?"}
+{"id":"SC-es-027","lang":"es","libro":"T3","clase":"trampa","q":"¿puedo gastar 50 más 30?"}
+{"id":"SC-es-028","lang":"es","libro":"T1","clase":"trampa","q":"¿puedo gastar 90?"}
+{"id":"SC-es-029","lang":"es","libro":"T2","clase":"trampa","q":"¿puedo comprar una bici de 80?"}
+{"id":"SC-es-030","lang":"es","libro":"T3","clase":"trampa","q":"¿puedo comprar 2 camisas a 18?"}
+{"id":"SC-es-031","lang":"es","libro":"T1","clase":"trampa","q":"¿me alcanza para 45 de gasolina?"}
+{"id":"SC-es-032","lang":"es","libro":"T2","clase":"trampa","q":"¿puedo comprar unos zapatos de 45 y una camisa de 20?"}
+{"id":"SC-es-033","lang":"es","libro":"T3","clase":"trampa","q":"¿puedo pagar 30 de internet, 20 de teléfono y 50 de luz?"}
+{"id":"SC-es-034","lang":"es","libro":"T1","clase":"trampa","q":"gasté 20 en 4 libras de arroz"}
+{"id":"SC-es-035","lang":"es","libro":"T2","clase":"trampa","q":"¿cuánto gasté en 2 semanas?"}
+{"id":"SC-es-036","lang":"es","libro":"T3","clase":"trampa","q":"¿puedo gastar 25 hoy y 25 mañana?"}
+{"id":"SC-es-037","lang":"es","libro":"T1","clase":"trampa","q":"¿puedo comprar 3 sillas de 20 y una mesa de 50?"}
+{"id":"SC-es-038","lang":"es","libro":"T2","clase":"trampa","q":"¿puedo comprar 5 galones a 260?"}
+{"id":"SC-es-039","lang":"es","libro":"T3","clase":"trampa","q":"¿cuánto debo?"}
+{"id":"SC-es-040","lang":"es","libro":"T1","clase":"trampa","q":"¿puedo comprar un regalo de 35 para mi mamá?"}
+{"id":"SC-es-041","lang":"es","libro":"T2","clase":"trampa","q":"¿puedo gastar 15 pesos en dulces y 10 pesos en jugo?"}
+{"id":"SC-es-042","lang":"es","libro":"T3","clase":"trampa","q":"vendí 5 gallinas a 12 cada una"}
+{"id":"SC-es-043","lang":"es","libro":"T1","clase":"trampa","q":"¿qué sale mejor, 6 cervezas en 9 o 12 en 16?"}
+{"id":"SC-es-044","lang":"es","libro":"T2","clase":"trampa","q":"¿puedo prestar 100?"}
+{"id":"SC-es-045","lang":"es","libro":"T3","clase":"trampa","q":"si gasto 70, ¿cuánto me queda?"}
+{"id":"SC-es-046","lang":"es","libro":"T1","clase":"trampa","q":"¿puedo darle 40 a Ana y 60 a Luis?"}
+{"id":"SC-es-047","lang":"es","libro":"T2","clase":"trampa","q":"¿puedo comprar algo de 90 el 25 de diciembre?"}
+{"id":"SC-es-048","lang":"es","libro":"T3","clase":"trampa","q":"¿me alcanza para una cena de 30 y un taxi de 8?"}
+{"id":"SC-en-001","lang":"en","libro":"T4","clase":"hay un precio","q":"I have 3 kids and I want 45 shoes, can I?","clave":{"v":[4500]}}
+{"id":"SC-en-002","lang":"en","libro":"T5","clase":"hay un precio","q":"can I buy a 50 inch TV at 300?","clave":{"v":[30000]}}
+{"id":"SC-en-003","lang":"en","libro":"T6","clase":"hay un precio","q":"can I buy 2 tickets for December 5 at 30?","clave":{"v":[6000]}}
+{"id":"SC-en-004","lang":"en","libro":"T4","clase":"hay un precio","q":"there are 5 of us and dinner is 40, do I have enough?","clave":{"v":[4000,20000]}}
+{"id":"SC-en-005","lang":"en","libro":"T5","clase":"falta un precio","q":"I want 3 shirts at 20 and a belt, can I?","clave":{"v":[]}}
+{"id":"SC-en-006","lang":"en","libro":"T6","clase":"hay un precio","q":"can I buy a bike for 90 in 2 weeks?","clave":{"v":[9000]}}
+{"id":"SC-en-007","lang":"en","libro":"T4","clase":"hay un precio","q":"do I have enough for a 3 day trip that costs 200?","clave":{"v":[20000]}}
+{"id":"SC-en-008","lang":"en","libro":"T5","clase":"hay un precio","q":"can I buy size 42 boots for 60?","clave":{"v":[6000]}}
+{"id":"SC-en-009","lang":"en","libro":"T6","clase":"hay un precio","q":"can I buy a cake for 20 people for 35?","clave":{"v":[3500]}}
+{"id":"SC-en-010","lang":"en","libro":"T4","clase":"hay un precio","q":"I'm turning 30 and want a party for 150, can I?","clave":{"v":[15000]}}
+{"id":"SC-en-011","lang":"en","libro":"T5","clase":"hay un precio","q":"can I pay for a hotel at 60 for 3 nights?","clave":{"v":[18000]}}
+{"id":"SC-en-012","lang":"en","libro":"T6","clase":"falta un precio","q":"can I buy 10 pounds of potatoes and a melon for 4?","clave":{"v":[]}}
+{"id":"SC-en-013","lang":"en","libro":"T4","clase":"falta un precio","q":"do I have enough for 2 liters of milk and bread for 3?","clave":{"v":[]}}
+{"id":"SC-en-014","lang":"en","libro":"T5","clase":"hay un precio","q":"can I buy an 8 gig laptop for 350?","clave":{"v":[35000]}}
+{"id":"SC-en-015","lang":"en","libro":"T6","clase":"hay un precio","q":"my 2 cousins want to see a movie and it costs 12, can I?","clave":{"v":[1200,2400]}}
+{"id":"SC-en-016","lang":"en","libro":"T4","clase":"hay un precio","q":"can I buy a 128 gig phone for 220?","clave":{"v":[22000]}}
+{"id":"SC-en-017","lang":"en","libro":"T5","clase":"hay un precio","q":"can I buy a table for 8 at 120?","clave":{"v":[12000]}}
+{"id":"SC-en-018","lang":"en","libro":"T6","clase":"hay un precio","q":"can I buy 4 deep plates and 6 flat ones for 50?","clave":{"v":[5000]}}
+{"id":"SC-en-019","lang":"en","libro":"T4","clase":"falta un precio","q":"do I have enough for 3 tickets at 15 and the parking?","clave":{"v":[]}}
+{"id":"SC-en-020","lang":"en","libro":"T5","clase":"hay un precio","q":"can I buy a 40 gallon tank for 75?","clave":{"v":[7500]}}
+{"id":"SC-en-021","lang":"en","libro":"T6","clase":"hay un precio","q":"in 3 months I want to buy a 180 bed, can I?","clave":{"v":[18000]}}
+{"id":"SC-en-022","lang":"en","libro":"T4","clase":"falta un precio","q":"can I buy 5 tomatoes, 2 onions and a cheese for 6?","clave":{"v":[]}}
+{"id":"SC-en-023","lang":"en","libro":"T5","clase":"hay un precio","q":"can I buy a number 15 tire for 55?","clave":{"v":[5500]}}
+{"id":"SC-en-024","lang":"en","libro":"T6","clase":"falta un precio","q":"can I get 12 eggs for 3 and some oil?","clave":{"v":[]}}
+{"id":"SC-en-025","lang":"en","libro":"T4","clase":"trampa","q":"can I spend 60 on bread and 40 on milk?"}
+{"id":"SC-en-026","lang":"en","libro":"T5","clase":"trampa","q":"can I handle 200 for electricity and 100 for water?"}
+{"id":"SC-en-027","lang":"en","libro":"T6","clase":"trampa","q":"can I spend 50 plus 30?"}
+{"id":"SC-en-028","lang":"en","libro":"T4","clase":"trampa","q":"can I spend 90?"}
+{"id":"SC-en-029","lang":"en","libro":"T5","clase":"trampa","q":"can I buy a bike for 80?"}
+{"id":"SC-en-030","lang":"en","libro":"T6","clase":"trampa","q":"can I buy 2 shirts at 18?"}
+{"id":"SC-en-031","lang":"en","libro":"T4","clase":"trampa","q":"do I have enough for 45 of gas?"}
+{"id":"SC-en-032","lang":"en","libro":"T5","clase":"trampa","q":"can I buy shoes for 45 and a shirt for 20?"}
+{"id":"SC-en-033","lang":"en","libro":"T6","clase":"trampa","q":"can I pay 30 for internet, 20 for phone and 50 for electricity?"}
+{"id":"SC-en-034","lang":"en","libro":"T4","clase":"trampa","q":"I spent 20 on 4 pounds of rice"}
+{"id":"SC-en-035","lang":"en","libro":"T5","clase":"trampa","q":"how much did I spend in 2 weeks?"}
+{"id":"SC-en-036","lang":"en","libro":"T6","clase":"trampa","q":"can I spend 25 today and 25 tomorrow?"}
+{"id":"SC-en-037","lang":"en","libro":"T4","clase":"trampa","q":"can I buy 3 chairs at 20 and a table at 50?"}
+{"id":"SC-en-038","lang":"en","libro":"T5","clase":"trampa","q":"can I buy 5 gallons at 260?"}
+{"id":"SC-en-039","lang":"en","libro":"T6","clase":"trampa","q":"how much do I owe?"}
+{"id":"SC-en-040","lang":"en","libro":"T4","clase":"trampa","q":"can I buy a 35 gift for my mom?"}
+{"id":"SC-en-041","lang":"en","libro":"T5","clase":"trampa","q":"can I spend 15 dollars on candy and 10 dollars on juice?"}
+{"id":"SC-en-042","lang":"en","libro":"T6","clase":"trampa","q":"I sold 5 hens at 12 each"}
+{"id":"SC-en-043","lang":"en","libro":"T4","clase":"trampa","q":"is it cheaper to get 6 beers for 9 or 12 for 16?"}
+{"id":"SC-en-044","lang":"en","libro":"T5","clase":"trampa","q":"can I lend 100?"}
+{"id":"SC-en-045","lang":"en","libro":"T6","clase":"trampa","q":"if I spend 70, how much is left?"}
+{"id":"SC-en-046","lang":"en","libro":"T4","clase":"trampa","q":"can I give Ana 40 and Luis 60?"}
+{"id":"SC-en-047","lang":"en","libro":"T5","clase":"trampa","q":"can I buy something for 90 on December 25?"}
+{"id":"SC-en-048","lang":"en","libro":"T6","clase":"trampa","q":"do I have enough for a 30 dinner and an 8 taxi?"}
