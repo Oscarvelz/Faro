@@ -1,0 +1,296 @@
+[
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "rango",
+   "a": "2026-10-21",
+   "b": "2026-10-31",
+   "tot": 320,
+   "n": 4
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Del 21 al 31 de octubre de 2026 gastaste $320, en 4 gastos."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "rango",
+   "a": "2026-10-21",
+   "b": "2026-10-31",
+   "tot": 320,
+   "n": 4
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En octubre de 2026 gastaste $808 (10 gastos)."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "rango",
+   "a": "2026-10-21",
+   "b": "2026-10-31",
+   "tot": 320,
+   "n": 4
+  },
+  "r": {
+   "kind": "answer",
+   "v": "A finales de octubre gastaste $320."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "rango",
+   "a": "2026-12-24",
+   "b": "2026-12-24",
+   "tot": 0,
+   "n": 0
+  },
+  "r": {
+   "kind": "answer",
+   "v": "El 24 de diciembre de 2026 no hay gastos anotados."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "rango",
+   "a": "2026-12-24",
+   "b": "2026-12-24",
+   "tot": 0,
+   "n": 0
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En diciembre gastaste $700."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "dias",
+   "D": [
+    0
+   ],
+   "a": "2025-12-02",
+   "b": "2027-02-17",
+   "tot": 1890,
+   "n": 63,
+   "med": 30
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En los 63 lunes gastaste $1,890: $30 por lunes."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "dias",
+   "D": [
+    0
+   ],
+   "a": "2025-12-02",
+   "b": "2027-02-17",
+   "tot": 1890,
+   "n": 63,
+   "med": 30
+  },
+  "r": {
+   "kind": "answer",
+   "v": "El lunes (15 de febrero) gastaste $89 (1 gasto)."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "dias",
+   "D": [
+    0
+   ],
+   "a": "2025-12-02",
+   "b": "2027-02-17",
+   "tot": 1890,
+   "n": 63,
+   "med": 30
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En 63 días gastaste $30 de media."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "dias",
+   "D": [
+    5,
+    6
+   ],
+   "a": "2026-10-01",
+   "b": "2026-10-31",
+   "tot": 200,
+   "n": 5,
+   "med": 40,
+   "per": true
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Los fines de semana de octubre gastaste $200."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "dias",
+   "D": [
+    5,
+    6
+   ],
+   "a": "2026-10-01",
+   "b": "2026-10-31",
+   "tot": 200,
+   "n": 5,
+   "med": 40,
+   "per": true
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En octubre gastaste $808."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "compara",
+   "D": [
+    5,
+    6
+   ],
+   "si": 30.5,
+   "no": 21.2,
+   "mas": true
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Sí: los fines de semana gastas $30.50 al día; los demás días, $21.20."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "compara",
+   "D": [
+    5,
+    6
+   ],
+   "si": 30.5,
+   "no": 21.2,
+   "mas": true
+  },
+  "r": {
+   "kind": "answer",
+   "v": "No: gastas $30.50 los fines de semana y $21.20 los demás."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "compara",
+   "D": [
+    5,
+    6
+   ],
+   "si": 30.5,
+   "no": 21.2,
+   "mas": true
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Sí, gastas más los fines de semana."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "compara",
+   "D": [
+    5,
+    6
+   ],
+   "si": 30.5,
+   "no": 21.2,
+   "mas": true
+  },
+  "r": {
+   "kind": "answer",
+   "v": "El día que más gastas es el miércoles: $1,358."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "en",
+  "clave": {
+   "t": "rango",
+   "a": "2026-10-21",
+   "b": "2026-10-31",
+   "tot": 320,
+   "n": 4
+  },
+  "r": {
+   "kind": "unknown"
+  },
+  "mano": "mudo"
+ },
+ {
+  "q": "",
+  "lang": "en",
+  "clave": {
+   "t": "compara",
+   "D": [
+    5,
+    6
+   ],
+   "si": 30.5,
+   "no": 21.2,
+   "mas": true
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Yes. Per day, you spend $30.50 on weekends and $21.20 on the other days."
+  },
+  "mano": "bien"
+ }
+]
