@@ -9908,3 +9908,35 @@ fonética de la casa («cine» se vuelve «cien») antes de que la puerta lea la
 pregunta; es del frente de la reparación, no de esta puerta.
 
 Corrida: 8.006 pruebas, 10 fallos, el conjunto idéntico al de la 1076; tipos en cero.
+
+## 1.3.1078 — El hilo, cosido entero (2026-12-25)
+
+La ola 2 del hilo roto de T1, sobre la remedición del Corredor de las
+cadenas enteras (la 02 curada; la 05 y la 07 parciales; la 01, la 03 y la
+06 sin curar en la ola 1). Entrega del Constructor sobre la base 1073 más
+la ola 1, compuesta en Canon a tres bandas contra la 1075 para no pisar ni
+la 1076 ni la 1077:
+
+- La costura del ciudadano: la pregunta guardada se reconstruye con el
+  ciudadano del marco cuando la respuesta lo trae, así un cambio de
+  concepto ya no revive el concepto viejo en el período nuevo (01 y 03).
+- El ancla de «el mes pasado» oye su marca de corrección al frente («no,
+  no, el mes pasado», «no, digo el mes pasado», «i mean last month») (01
+  y 07).
+- El respaldo del concepto libre en el estrechar, último en el asiento y
+  solo con descriptor (03 y 07).
+- La corrección de la métrica fuera del relato y de la libreta: ya no nace
+  como acto ni arma confirmación, y la hija nueva lecHijaMetrica la sirve
+  desde la conversación cuando el marco no alcanza (06).
+
+Medida del Constructor: grupo del frente 474 de 474 con el arnés fiel de la
+Caja, tipos en cero, suite con el conjunto de la base, par de campo 1
+distinta de 4.939 adjudicada en su acta (C1186: la misma cifra por la vía
+del hilo). Restos nombrados: la cola compuesta de la cadena de corrección
+sirve una cifra verdadera en el mes en curso y no en el anclado, declarada
+para la remedición del Corredor; la especie 04 sigue en su declaración. En
+Canon: fusiones sin conflictos en los cuatro archivos con el delta entero
+de la ola presente en cada uno, el grupo del frente en verde con
+captura847 y la familia del porcentaje al lado, tipos en cero.
+
+Corrida: 8.009 pruebas, 10 fallos, el conjunto idéntico al de la 1077; tipos en cero. (El reinicio de la máquina mató el chunk 06 a mitad del archivo mutaciones: su marca de archivo caído se adjudicó ambiental con la pasada aislada del archivo en verde, 2 de 2.)
