@@ -1,0 +1,35 @@
+ ! T3 ¿cuánto se me va en antojos? | falso: una cifra sin avisar | motor: Hoy no hay dinero para gustos: la resta del dinero libre da -$122. Abajo ves por qué.
+ ! T2 ¿cuánto gasté por internet? | falso: una cifra sin avisar | historia: En este mes gastaste $0 en Internet (0 gastos).
+ ! T2 ¿cuánto gané vendiendo empanadas en octubre? | otra pregunta:  | motor: No tienes anotado ningún ingreso de la venta: no entró dinero de esa fuente en tu libro.
+ ! T4 how much have I spent hanging out with my cousins? | mudo: unknown | motor: unknown
+ ! T5 how much went on treating the folks at work? | falso: una cifra sin avisar | motor: There's no treat money today: the free-money subtraction gives -C$5,490. Below is why.
+ ! T6 how much did I spend the day my mother-in-law came over? | falso: una cifra sin avisar | motor: In this month you spent $293 on Other (2 expenses).
+ ! T5 how much went on the beach trip? | mudo: unknown | motor: unknown
+ ! T4 how much did I spend when the fridge broke? | falso: una cifra sin avisar | motor: Not quite: you have $2,589 left and the payments coming add up to $692. After them you'd still have $1,897.
+ ! T4 how much have I spent because of the rain? | mudo: unknown | motor: unknown
+ ! T6 how much went out in October because I didn't cook? | falso: una cifra sin avisar | motor: $1,505 went out this month across spending, set-asides and debts. $1,416 came in, so the month subtraction stands at -$89.
+ ! T6 how much goes to cravings? | mudo: unknown | motor: unknown
+ ! T5 how much did I pay in taxes? | otra pregunta:  | motor: I don't find it paid this month or recorded as a live due: if you paid it outside Faro, record it and the answer changes.
+ ! T6 how much have I spent since the baby was born? | mudo: unknown | motor: unknown
+en 1 motor               {"mudo":5,"falso":14,"bien":6,"otra pregunta":1}
+en 2 dobles-3            {"mudo":5,"falso":14,"bien":6,"otra pregunta":1}
+en 3 con esto            {"mudo":5,"falso":4,"bien":16,"otra pregunta":1}
+en 5 causa               {"mudo":1,"bien":1,"falso":1}
+en 5 clase               {"bien":4,"mudo":1,"otra pregunta":1}
+en 5 con quién           {"mudo":1,"falso":2}
+en 5 entra               {"bien":2}
+en 5 modo                {"bien":2,"mudo":1}
+en 5 ocasión             {"bien":4,"mudo":1,"falso":1}
+en 5 sitio               {"bien":3}
+en 6 trampas             {"igual":28}
+es 1 motor               {"falso":12,"bien":13,"otra pregunta":1}
+es 2 dobles-3            {"falso":12,"bien":13,"otra pregunta":1}
+es 3 con esto            {"bien":23,"falso":2,"otra pregunta":1}
+es 5 causa               {"bien":3}
+es 5 clase               {"bien":5,"falso":1}
+es 5 con quién           {"bien":3}
+es 5 entra               {"bien":1,"otra pregunta":1}
+es 5 modo                {"bien":2,"falso":1}
+es 5 ocasión             {"bien":6}
+es 5 sitio               {"bien":3}
+es 6 trampas             {"igual":28}

@@ -1,0 +1,22 @@
+en 1 motor               {"mudo":5,"falso":14,"bien":6,"otra pregunta":1}
+en 2 dobles-3            {"mudo":5,"falso":14,"bien":6,"otra pregunta":1}
+en 3 con esto            {"mudo":5,"falso":4,"bien":16,"otra pregunta":1}
+en 5 causa               {"mudo":1,"bien":1,"falso":1}
+en 5 clase               {"bien":4,"mudo":1,"otra pregunta":1}
+en 5 con quién           {"mudo":1,"falso":2}
+en 5 entra               {"bien":2}
+en 5 modo                {"bien":2,"mudo":1}
+en 5 ocasión             {"bien":4,"mudo":1,"falso":1}
+en 5 sitio               {"bien":3}
+en 6 trampas             {"igual":28}
+es 1 motor               {"falso":12,"bien":13,"otra pregunta":1}
+es 2 dobles-3            {"falso":12,"bien":13,"otra pregunta":1}
+es 3 con esto            {"bien":23,"falso":2,"otra pregunta":1}
+es 5 causa               {"bien":3}
+es 5 clase               {"bien":5,"falso":1}
+es 5 con quién           {"bien":3}
+es 5 entra               {"bien":1,"otra pregunta":1}
+es 5 modo                {"bien":2,"falso":1}
+es 5 ocasión             {"bien":6}
+es 5 sitio               {"bien":3}
+es 6 trampas             {"igual":28}

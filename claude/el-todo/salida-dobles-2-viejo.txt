@@ -1,0 +1,6 @@
+{
+  'es bien → bien': 26,
+  'es declarada → declarada': 1,
+  'en bien → bien': 25,
+  'en media → media': 2
+}
