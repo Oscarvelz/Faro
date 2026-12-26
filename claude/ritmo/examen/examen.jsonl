@@ -1,0 +1,92 @@
+{"id":"RI-es-001","lang":"es","libro":"T1","clase":"nivel","q":"¿estoy gastando de más?","clave":{"t":"nivel","g":458300,"pa":548100,"pr":723632,"li":157800,"asi":false}}
+{"id":"RI-es-002","lang":"es","libro":"T2","clase":"nivel","q":"¿me estoy pasando con los gastos?","clave":{"t":"nivel","g":155000,"pa":168800,"pr":244737,"li":116200,"asi":false}}
+{"id":"RI-es-003","lang":"es","libro":"T3","clase":"nivel","q":"¿se me está yendo la mano este mes?","clave":{"t":"nivel","g":70900,"pa":66500,"pr":111947,"li":68800,"asi":false}}
+{"id":"RI-es-004","lang":"es","libro":"T1","clase":"nivel","q":"¿ando gastando demasiado?","clave":{"t":"nivel","g":458300,"pa":548100,"pr":723632,"li":157800,"asi":false}}
+{"id":"RI-es-005","lang":"es","libro":"T2","clase":"nivel","q":"¿voy muy alto de gastos este mes?","clave":{"t":"nivel","g":155000,"pa":168800,"pr":244737,"li":116200,"asi":false}}
+{"id":"RI-es-006","lang":"es","libro":"T3","clase":"nivel","q":"oye, ¿crees que estoy gastando más de la cuenta?","clave":{"t":"nivel","g":70900,"pa":66500,"pr":111947,"li":68800,"asi":false}}
+{"id":"RI-es-007","lang":"es","libro":"T1","clase":"nivel","q":"¿es mucho lo que llevo gastado?","clave":{"t":"nivel","g":458300,"pa":548100,"pr":723632,"li":157800,"asi":false}}
+{"id":"RI-es-008","lang":"es","libro":"T2","clase":"nivel","q":"¿me estoy pasando de la raya?","clave":{"t":"nivel","g":155000,"pa":168800,"pr":244737,"li":116200,"asi":false}}
+{"id":"RI-es-009","lang":"es","libro":"T3","clase":"nivel","q":"¿estoy gastando más de lo normal?","clave":{"t":"nivel","g":70900,"pa":66500,"pr":111947,"li":68800,"asi":false}}
+{"id":"RI-es-010","lang":"es","libro":"T1","clase":"cierre","q":"¿cómo cierro el mes?","clave":{"t":"cierre","g":458300,"pa":548100,"pr":723632,"li":157800,"asi":false}}
+{"id":"RI-es-011","lang":"es","libro":"T3","clase":"cierre","q":"¿con cuánto cierro este mes?","clave":{"t":"cierre","g":70900,"pa":66500,"pr":111947,"li":68800,"asi":false}}
+{"id":"RI-es-012","lang":"es","libro":"T2","clase":"cierre","q":"si sigo así, ¿cómo termino el mes?","clave":{"t":"cierre","g":155000,"pa":168800,"pr":244737,"li":116200,"asi":true}}
+{"id":"RI-es-013","lang":"es","libro":"T1","clase":"cierre","q":"a este paso, ¿cómo acabo el mes?","clave":{"t":"cierre","g":458300,"pa":548100,"pr":723632,"li":157800,"asi":true}}
+{"id":"RI-es-014","lang":"es","libro":"T3","clase":"cierre","q":"¿cómo va a terminar este mes?","clave":{"t":"cierre","g":70900,"pa":66500,"pr":111947,"li":68800,"asi":false}}
+{"id":"RI-es-015","lang":"es","libro":"T1","clase":"cierre","q":"si sigo gastando así, ¿con cuánto quedo a fin de mes?","clave":{"t":"cierre","g":458300,"pa":548100,"pr":723632,"li":157800,"asi":true}}
+{"id":"RI-es-016","lang":"es","libro":"T2","clase":"cierre","q":"¿cómo voy a cerrar el mes si voy a este ritmo?","clave":{"t":"cierre","g":155000,"pa":168800,"pr":244737,"li":116200,"asi":true}}
+{"id":"RI-es-017","lang":"es","libro":"T3","clase":"queda","q":"¿cuánto me va a quedar a fin de mes?","clave":{"t":"queda","g":70900,"pa":66500,"pr":111947,"li":68800,"asi":false}}
+{"id":"RI-es-018","lang":"es","libro":"T1","clase":"queda","q":"¿cuánto me quedaría al final del mes si sigo así?","clave":{"t":"queda","g":458300,"pa":548100,"pr":723632,"li":157800,"asi":true}}
+{"id":"RI-es-019","lang":"es","libro":"T2","clase":"queda","q":"¿cuánto me va a sobrar al cerrar el mes?","clave":{"t":"queda","g":155000,"pa":168800,"pr":244737,"li":116200,"asi":false}}
+{"id":"RI-es-020","lang":"es","libro":"T3","clase":"queda","q":"a este ritmo, ¿cuánto voy a tener a fin de mes?","clave":{"t":"queda","g":70900,"pa":66500,"pr":111947,"li":68800,"asi":true}}
+{"id":"RI-es-021","lang":"es","libro":"T2","clase":"gastaré","q":"¿cuánto voy a gastar este mes si sigo así?","clave":{"t":"gastaré","g":155000,"pa":168800,"pr":244737,"li":116200,"asi":true}}
+{"id":"RI-es-022","lang":"es","libro":"T3","clase":"gastaré","q":"a este paso, ¿cuánto gasto este mes?","clave":{"t":"gastaré","g":70900,"pa":66500,"pr":111947,"li":68800,"asi":true}}
+{"id":"RI-es-023","lang":"es","libro":"T1","clase":"gastaré","q":"al paso que voy, ¿cuánto termino gastando este mes?","clave":{"t":"gastaré","g":458300,"pa":548100,"pr":723632,"li":157800,"asi":true}}
+{"id":"RI-es-024","lang":"es","libro":"T2","clase":"gastaré","q":"¿cuánto habré gastado al final del mes?","clave":{"t":"gastaré","g":155000,"pa":168800,"pr":244737,"li":116200,"asi":true}}
+{"id":"RI-es-025","lang":"es","libro":"T1","clase":"trampa","q":"¿llego a fin de mes?"}
+{"id":"RI-es-026","lang":"es","libro":"T2","clase":"trampa","q":"¿gasté más que el mes pasado?"}
+{"id":"RI-es-027","lang":"es","libro":"T3","clase":"trampa","q":"¿estoy gastando mucho en taxi?"}
+{"id":"RI-es-028","lang":"es","libro":"T1","clase":"trampa","q":"¿cuánto me queda este mes?"}
+{"id":"RI-es-029","lang":"es","libro":"T2","clase":"trampa","q":"¿cómo voy?"}
+{"id":"RI-es-030","lang":"es","libro":"T3","clase":"trampa","q":"¿cómo voy este mes?"}
+{"id":"RI-es-031","lang":"es","libro":"T1","clase":"trampa","q":"si sigo ahorrando así, ¿cuánto junto en un año?"}
+{"id":"RI-es-032","lang":"es","libro":"T2","clase":"trampa","q":"¿mi hermano gasta demasiado?"}
+{"id":"RI-es-033","lang":"es","libro":"T3","clase":"trampa","q":"si gasto 50 más, ¿cómo cierro el mes?"}
+{"id":"RI-es-034","lang":"es","libro":"T1","clase":"trampa","q":"¿cómo cerré el mes pasado?"}
+{"id":"RI-es-035","lang":"es","libro":"T2","clase":"trampa","q":"¿cuánto gasté este mes?"}
+{"id":"RI-es-036","lang":"es","libro":"T3","clase":"trampa","q":"¿cuánto voy a gastar en luz este mes?"}
+{"id":"RI-es-037","lang":"es","libro":"T1","clase":"trampa","q":"¿cuánto voy a ganar este mes?"}
+{"id":"RI-es-038","lang":"es","libro":"T2","clase":"trampa","q":"¿con cuánto cerré octubre?"}
+{"id":"RI-es-039","lang":"es","libro":"T3","clase":"trampa","q":"¿cuánto debo a fin de mes?"}
+{"id":"RI-es-040","lang":"es","libro":"T1","clase":"trampa","q":"¿es mucho 200 de luz?"}
+{"id":"RI-es-041","lang":"es","libro":"T2","clase":"trampa","q":"¿cuánto puedo gastar este mes?"}
+{"id":"RI-es-042","lang":"es","libro":"T3","clase":"trampa","q":"¿me alcanza para terminar el mes?"}
+{"id":"RI-es-043","lang":"es","libro":"T1","clase":"trampa","q":"¿cómo cierro una cuenta?"}
+{"id":"RI-es-044","lang":"es","libro":"T2","clase":"trampa","q":"¿cuánto me falta por pagar este mes?"}
+{"id":"RI-es-045","lang":"es","libro":"T3","clase":"trampa","q":"¿estoy ahorrando mucho?"}
+{"id":"RI-es-046","lang":"es","libro":"T1","clase":"trampa","q":"¿cuánto gasté de más en taxi que en luz?"}
+{"id":"RI-en-001","lang":"en","libro":"T4","clase":"nivel","q":"am I overspending?","clave":{"t":"nivel","g":88800,"pa":75200,"pr":140211,"li":189700,"asi":false}}
+{"id":"RI-en-002","lang":"en","libro":"T5","clase":"nivel","q":"am I going overboard this month?","clave":{"t":"nivel","g":485900,"pa":444100,"pr":767211,"li":842400,"asi":false}}
+{"id":"RI-en-003","lang":"en","libro":"T6","clase":"nivel","q":"am I spending more than usual?","clave":{"t":"nivel","g":150500,"pa":144600,"pr":237632,"li":-20200,"asi":false}}
+{"id":"RI-en-004","lang":"en","libro":"T4","clase":"nivel","q":"do I spend too much?","clave":{"t":"nivel","g":88800,"pa":75200,"pr":140211,"li":189700,"asi":false}}
+{"id":"RI-en-005","lang":"en","libro":"T5","clase":"nivel","q":"is my spending high this month?","clave":{"t":"nivel","g":485900,"pa":444100,"pr":767211,"li":842400,"asi":false}}
+{"id":"RI-en-006","lang":"en","libro":"T6","clase":"nivel","q":"be honest, am I spending more than I should?","clave":{"t":"nivel","g":150500,"pa":144600,"pr":237632,"li":-20200,"asi":false}}
+{"id":"RI-en-007","lang":"en","libro":"T4","clase":"nivel","q":"have I spent a lot this month?","clave":{"t":"nivel","g":88800,"pa":75200,"pr":140211,"li":189700,"asi":false}}
+{"id":"RI-en-008","lang":"en","libro":"T5","clase":"nivel","q":"am I blowing my budget?","clave":{"t":"nivel","g":485900,"pa":444100,"pr":767211,"li":842400,"asi":false}}
+{"id":"RI-en-009","lang":"en","libro":"T6","clase":"nivel","q":"am I spending too much lately?","clave":{"t":"nivel","g":150500,"pa":144600,"pr":237632,"li":-20200,"asi":false}}
+{"id":"RI-en-010","lang":"en","libro":"T4","clase":"cierre","q":"how will I close the month?","clave":{"t":"cierre","g":88800,"pa":75200,"pr":140211,"li":189700,"asi":false}}
+{"id":"RI-en-011","lang":"en","libro":"T6","clase":"cierre","q":"where will I end up this month?","clave":{"t":"cierre","g":150500,"pa":144600,"pr":237632,"li":-20200,"asi":false}}
+{"id":"RI-en-012","lang":"en","libro":"T5","clase":"cierre","q":"if I keep this up, how will the month end?","clave":{"t":"cierre","g":485900,"pa":444100,"pr":767211,"li":842400,"asi":true}}
+{"id":"RI-en-013","lang":"en","libro":"T4","clase":"cierre","q":"at this rate, how do I end the month?","clave":{"t":"cierre","g":88800,"pa":75200,"pr":140211,"li":189700,"asi":true}}
+{"id":"RI-en-014","lang":"en","libro":"T6","clase":"cierre","q":"how does this month end?","clave":{"t":"cierre","g":150500,"pa":144600,"pr":237632,"li":-20200,"asi":false}}
+{"id":"RI-en-015","lang":"en","libro":"T4","clase":"cierre","q":"if I keep spending like this, where do I land at month's end?","clave":{"t":"cierre","g":88800,"pa":75200,"pr":140211,"li":189700,"asi":true}}
+{"id":"RI-en-016","lang":"en","libro":"T5","clase":"cierre","q":"how would I finish the month at this pace?","clave":{"t":"cierre","g":485900,"pa":444100,"pr":767211,"li":842400,"asi":true}}
+{"id":"RI-en-017","lang":"en","libro":"T6","clase":"queda","q":"how much will be left at the end of the month?","clave":{"t":"queda","g":150500,"pa":144600,"pr":237632,"li":-20200,"asi":false}}
+{"id":"RI-en-018","lang":"en","libro":"T4","clase":"queda","q":"how much would I have left at month's end if I keep this up?","clave":{"t":"queda","g":88800,"pa":75200,"pr":140211,"li":189700,"asi":true}}
+{"id":"RI-en-019","lang":"en","libro":"T5","clase":"queda","q":"how much will I have by the end of the month?","clave":{"t":"queda","g":485900,"pa":444100,"pr":767211,"li":842400,"asi":false}}
+{"id":"RI-en-020","lang":"en","libro":"T6","clase":"queda","q":"at this rate, how much will I have left at the end of the month?","clave":{"t":"queda","g":150500,"pa":144600,"pr":237632,"li":-20200,"asi":true}}
+{"id":"RI-en-021","lang":"en","libro":"T5","clase":"gastaré","q":"how much will I spend this month if I keep this up?","clave":{"t":"gastaré","g":485900,"pa":444100,"pr":767211,"li":842400,"asi":true}}
+{"id":"RI-en-022","lang":"en","libro":"T6","clase":"gastaré","q":"at this rate, how much do I spend this month?","clave":{"t":"gastaré","g":150500,"pa":144600,"pr":237632,"li":-20200,"asi":true}}
+{"id":"RI-en-023","lang":"en","libro":"T4","clase":"gastaré","q":"the way I'm going, how much will I end up spending this month?","clave":{"t":"gastaré","g":88800,"pa":75200,"pr":140211,"li":189700,"asi":true}}
+{"id":"RI-en-024","lang":"en","libro":"T5","clase":"gastaré","q":"how much will I have spent by the end of the month?","clave":{"t":"gastaré","g":485900,"pa":444100,"pr":767211,"li":842400,"asi":true}}
+{"id":"RI-en-025","lang":"en","libro":"T4","clase":"trampa","q":"will I make it to the end of the month?"}
+{"id":"RI-en-026","lang":"en","libro":"T5","clase":"trampa","q":"did I spend more than last month?"}
+{"id":"RI-en-027","lang":"en","libro":"T6","clase":"trampa","q":"am I spending too much on taxi?"}
+{"id":"RI-en-028","lang":"en","libro":"T4","clase":"trampa","q":"how much do I have left this month?"}
+{"id":"RI-en-029","lang":"en","libro":"T5","clase":"trampa","q":"how am I doing?"}
+{"id":"RI-en-030","lang":"en","libro":"T6","clase":"trampa","q":"how am I doing this month?"}
+{"id":"RI-en-031","lang":"en","libro":"T4","clase":"trampa","q":"if I keep saving like this, how much do I have in a year?"}
+{"id":"RI-en-032","lang":"en","libro":"T5","clase":"trampa","q":"does my brother spend too much?"}
+{"id":"RI-en-033","lang":"en","libro":"T6","clase":"trampa","q":"if I spend 50 more, how do I end the month?"}
+{"id":"RI-en-034","lang":"en","libro":"T4","clase":"trampa","q":"how did I close last month?"}
+{"id":"RI-en-035","lang":"en","libro":"T5","clase":"trampa","q":"how much did I spend this month?"}
+{"id":"RI-en-036","lang":"en","libro":"T6","clase":"trampa","q":"how much will I spend on electricity this month?"}
+{"id":"RI-en-037","lang":"en","libro":"T4","clase":"trampa","q":"how much will I make this month?"}
+{"id":"RI-en-038","lang":"en","libro":"T5","clase":"trampa","q":"how did October end?"}
+{"id":"RI-en-039","lang":"en","libro":"T6","clase":"trampa","q":"how much do I owe at the end of the month?"}
+{"id":"RI-en-040","lang":"en","libro":"T4","clase":"trampa","q":"is 200 a lot for electricity?"}
+{"id":"RI-en-041","lang":"en","libro":"T5","clase":"trampa","q":"how much can I spend this month?"}
+{"id":"RI-en-042","lang":"en","libro":"T6","clase":"trampa","q":"is there enough to finish the month?"}
+{"id":"RI-en-043","lang":"en","libro":"T4","clase":"trampa","q":"how do I close an account?"}
+{"id":"RI-en-044","lang":"en","libro":"T5","clase":"trampa","q":"how much do I still have to pay this month?"}
+{"id":"RI-en-045","lang":"en","libro":"T6","clase":"trampa","q":"am I saving a lot?"}
+{"id":"RI-en-046","lang":"en","libro":"T4","clase":"trampa","q":"how much more did I spend on taxi than on electricity?"}
