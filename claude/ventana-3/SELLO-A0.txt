@@ -1,0 +1,3 @@
+# Sello A0 · 2026-12-26T02:13:04Z · vocabulario y maneras nuevas, antes que el examen
+1cd2af0375805e7a9b0d9090fe0052add3b73dbb7f3b5a9ed6e1f10c8a02bee4  palabras.ts
+8276c5e387446f080bb72fe73432992573515b199523ec9a124ce4d6f44de638  veta.json
