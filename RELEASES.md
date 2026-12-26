@@ -9940,3 +9940,27 @@ de la ola presente en cada uno, el grupo del frente en verde con
 captura847 y la familia del porcentaje al lado, tipos en cero.
 
 Corrida: 8.009 pruebas, 10 fallos, el conjunto idéntico al de la 1077; tipos en cero. (El reinicio de la máquina mató el chunk 06 a mitad del archivo mutaciones: su marca de archivo caído se adjudicó ambiental con la pasada aislada del archivo en verde, 2 de 2.)
+
+## 1.3.1079 — El reparto, con sus palabras (2026-12-26)
+
+La enmienda de la familia del porcentaje (acta del Constructor, sección
+«Enmienda del acta · 2026-12-26»), compuesta en Canon por sus dos toques
+sobre la 1078 viva:
+
+- La marca de la puerta oye el reparto a secas: «¿cómo se reparten mis
+  gastos?», «el reparto de mis gastos» y sus formas inglesas sirven la
+  composición del período. La remedición del Corredor había hallado la
+  frase exacta de las Novedades de la 1077 en desconocido; con esta
+  enmienda la frase anunciada sirve.
+- La cesión del día: un día nombrado («wednesday spending breakdown»,
+  «el día 15») es de la puerta del día, no del reparto del mes; la fila
+  C3995 del campo, cazada en el par de la enmienda, la dejó fuera y el
+  par cerró en 0 distintas de 4.939.
+
+Medida del Constructor: batería de la familia 11 de 11 con captura847 al
+lado, tipos en cero, suite con los 9 de base. En Canon: el grupo del
+frente en verde con la batería nueva (15 clavos) y tipos en cero. La
+diferencia de las dos bases del porcentaje queda nombrada en su acta
+para el fallo que le toque.
+
+Corrida: 8.010 pruebas, 10 fallos, el conjunto idéntico al de la 1078; tipos en cero.
