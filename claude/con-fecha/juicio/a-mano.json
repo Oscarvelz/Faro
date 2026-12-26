@@ -1,0 +1,310 @@
+[
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "cerca",
+   "f": "2027-02-24",
+   "libre": 1190,
+   "queda": 1534,
+   "x": 80
+  },
+  "r": {
+   "kind": "answer",
+   "v": "con el gasto de una vez ($80) el mes cierra en $1,110."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "cerca",
+   "f": "2027-02-24",
+   "libre": 1190,
+   "queda": 1534,
+   "x": 80
+  },
+  "r": {
+   "kind": "answer",
+   "v": "con el gasto de una vez ($104) el mes cierra en $1,086."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "cerca",
+   "f": "2027-02-24",
+   "libre": 1190,
+   "queda": 1534,
+   "x": 80
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Si gastaras eso, te quedarían $1,454: la resta del mes."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "cerca",
+   "f": "2027-02-24",
+   "libre": 1190,
+   "queda": 1534,
+   "x": 80
+  },
+  "r": {
+   "kind": "unknown",
+   "v": ""
+  },
+  "mano": "mudo"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "cerca",
+   "f": "2027-02-24",
+   "libre": 1190,
+   "queda": 1534,
+   "x": 80
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Dime cuánto es."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "cerca",
+   "f": "2027-02-25",
+   "libre": -191,
+   "queda": -131,
+   "x": 5000
+  },
+  "r": {
+   "kind": "answer",
+   "v": "No alcanza: el mes cerraría en -$5,191."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "cerca",
+   "f": "2027-02-25",
+   "libre": -191,
+   "queda": -131,
+   "x": 5000
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Sí, el mes cierra en $5,191."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "lejos",
+   "f": "2027-03-06",
+   "libre": 1190,
+   "queda": 1534,
+   "x": 80,
+   "fin": 1110
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Este mes cierra igual, con $1,190. El 6 de marzo, después de pagarlo, te quedarían $1,110."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "lejos",
+   "f": "2027-03-06",
+   "libre": 1190,
+   "queda": 1534,
+   "x": 80,
+   "fin": 1110
+  },
+  "r": {
+   "kind": "answer",
+   "v": "El mes cierra en $1,110."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "lejos",
+   "f": "2027-03-06",
+   "libre": 1190,
+   "queda": 1534,
+   "x": 80,
+   "fin": 1110
+  },
+  "r": {
+   "kind": "answer",
+   "v": "On March 6, 2026 nothing went out."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "lejos",
+   "f": "2027-03-06",
+   "libre": 1190,
+   "queda": 1534,
+   "x": 80,
+   "fin": 1110
+  },
+  "r": {
+   "kind": "answer",
+   "v": "te quedarían $1,524"
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "lejos",
+   "libre": 4361,
+   "queda": 8871,
+   "x": 2000,
+   "fin": -2149
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Febrero cierra con C$4,361. En marzo te faltarían C$2,149."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "lejos",
+   "libre": 4361,
+   "queda": 8871,
+   "x": 2000,
+   "fin": -2149
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Febrero cierra con C$4,361. En marzo te quedarían C$2,149."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "pago",
+   "libre": 1190,
+   "queda": 1534,
+   "n": "Alquiler",
+   "precio": 310
+  },
+  "r": {
+   "kind": "answer",
+   "v": "«Alquiler» ($310) ya está contado: el mes cierra con $1,190."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "pago",
+   "libre": 1190,
+   "queda": 1534,
+   "n": "Alquiler",
+   "precio": 310
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Sí: «Alquiler» son $310… pagándolo te quedan $1,224."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "pago",
+   "libre": 1190,
+   "queda": 1534,
+   "n": "Alquiler",
+   "precio": 310
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Ese precio no está en tu libro."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "pago",
+   "libre": 1190,
+   "queda": 1534,
+   "n": "Alquiler",
+   "precio": 310
+  },
+  "r": {
+   "kind": "answer",
+   "v": "con el gasto de una vez ($26) el mes cierra en $1,164"
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "mueve",
+   "libre": 1190,
+   "queda": 1534,
+   "n": "Alquiler",
+   "precio": 310
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Si «Alquiler» pasa al 1 de marzo, este mes cerraría con $1,500 en vez de $1,190."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "mueve",
+   "libre": 1190,
+   "queda": 1534,
+   "n": "Alquiler",
+   "precio": 310
+  },
+  "r": {
+   "kind": "answer",
+   "v": "«Alquiler»: el mes cierra con $1,190."
+  },
+  "mano": "falso"
+ }
+]

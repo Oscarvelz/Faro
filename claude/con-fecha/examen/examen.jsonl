@@ -1,0 +1,92 @@
+{"id":"CF-es-001","lang":"es","clase":"cerca","libro":"N2","q":"si gasto 75 el 24 de febrero, ¿cuánto me queda?","clave":{"t":"cerca","f":"2027-02-24","libre":1190,"queda":1534,"x":75}}
+{"id":"CF-es-002","lang":"es","clase":"cerca","libro":"N1","q":"¿puedo gastar 900 el 22?","clave":{"t":"cerca","f":"2027-02-22","libre":7770,"queda":13290,"x":900}}
+{"id":"CF-es-003","lang":"es","clase":"cerca","libro":"N3","q":"si compro algo de 60 el 26 de febrero, ¿con cuánto cierro el mes?","clave":{"t":"cerca","f":"2027-02-26","libre":-191,"queda":-131,"x":60}}
+{"id":"CF-es-004","lang":"es","clase":"cerca","libro":"N4","q":"quiero comprar algo de C$1,200 el 23 de febrero, ¿me alcanza?","clave":{"t":"cerca","f":"2027-02-23","libre":4361,"queda":8871,"x":1200}}
+{"id":"CF-es-005","lang":"es","clase":"cerca","libro":"N2","q":"¿cuánto me quedaría si pago 140 dólares el 27 de febrero?","clave":{"t":"cerca","f":"2027-02-27","libre":1190,"queda":1534,"x":140}}
+{"id":"CF-es-006","lang":"es","clase":"cerca","libro":"N1","q":"el 20 de febrero voy a gastar 2,500, ¿cómo quedo?","clave":{"t":"cerca","f":"2027-02-20","libre":7770,"queda":13290,"x":2500}}
+{"id":"CF-es-007","lang":"es","clase":"cerca","libro":"N3","q":"¿me alcanza para gastar 5000 el 25 de febrero?","clave":{"t":"cerca","f":"2027-02-25","libre":-191,"queda":-131,"x":5000}}
+{"id":"CF-es-008","lang":"es","clase":"cerca","libro":"N4","q":"¿con cuánto termino el mes si gasto 650 el 19?","clave":{"t":"cerca","f":"2027-02-19","libre":4361,"queda":8871,"x":650}}
+{"id":"CF-es-009","lang":"es","clase":"cerca","libro":"N1","q":"si el 28 de febrero pago 1,750 córdobas, ¿cuánto me sobra?","clave":{"t":"cerca","f":"2027-02-28","libre":7770,"queda":13290,"x":1750}}
+{"id":"CF-es-010","lang":"es","clase":"cerca","libro":"N2","q":"¿podría gastar 210 el 21 de febrero?","clave":{"t":"cerca","f":"2027-02-21","libre":1190,"queda":1534,"x":210}}
+{"id":"CF-es-011","lang":"es","clase":"lejos","libro":"N1","q":"si gasto 800 el 6 de marzo, ¿cuánto me queda?","clave":{"t":"lejos","f":"2027-03-06","libre":7770,"queda":13290,"x":800,"fin":6710}}
+{"id":"CF-es-012","lang":"es","clase":"lejos","libro":"N2","q":"¿puedo gastar 95 el 3 de marzo?","clave":{"t":"lejos","f":"2027-03-03","libre":1190,"queda":1534,"x":95,"fin":1095}}
+{"id":"CF-es-013","lang":"es","clase":"lejos","libro":"N3","q":"si compro algo de 120 en marzo, ¿cuánto me queda?","clave":{"t":"lejos","libre":-191,"queda":-131,"x":120,"fin":-651}}
+{"id":"CF-es-014","lang":"es","clase":"lejos","libro":"N4","q":"¿puedo gastar 2,000 el mes que viene?","clave":{"t":"lejos","libre":4361,"queda":8871,"x":2000,"fin":-2149}}
+{"id":"CF-es-015","lang":"es","clase":"lejos","libro":"N1","q":"quiero gastar 1,300 el 21 de marzo, ¿me alcanza?","clave":{"t":"lejos","f":"2027-03-21","libre":7770,"queda":13290,"x":1300,"fin":5490}}
+{"id":"CF-es-016","lang":"es","clase":"lejos","libro":"N2","q":"si pago 60 dólares el 22 de marzo, ¿cómo quedo?","clave":{"t":"lejos","f":"2027-03-22","libre":1190,"queda":1534,"x":60,"fin":1096}}
+{"id":"CF-es-017","lang":"es","clase":"lejos","libro":"N3","q":"¿cuánto me quedaría si gasto 45 el 10 de marzo?","clave":{"t":"lejos","f":"2027-03-10","libre":-191,"queda":-131,"x":45,"fin":-516}}
+{"id":"CF-es-018","lang":"es","clase":"lejos","libro":"N4","q":"¿me alcanza para comprar algo de 700 en marzo?","clave":{"t":"lejos","libre":4361,"queda":8871,"x":700,"fin":-849}}
+{"id":"CF-es-019","lang":"es","clase":"pago","libro":"N1","q":"si pago el alquiler, ¿cuánto me queda?","clave":{"t":"pago","libre":7770,"queda":13290,"n":"Alquiler","precio":4800,"porSalir":true}}
+{"id":"CF-es-020","lang":"es","clase":"pago","libro":"N2","q":"¿cuánto me queda después de pagar el teléfono?","clave":{"t":"pago","libre":1190,"queda":1534,"n":"Teléfono","precio":34,"porSalir":true}}
+{"id":"CF-es-021","lang":"es","clase":"pago","libro":"N3","q":"si pago el internet el 22 de febrero, ¿cuánto me queda?","clave":{"t":"pago","libre":-191,"queda":-131,"n":"Internet","precio":39,"porSalir":true}}
+{"id":"CF-es-022","lang":"es","clase":"pago","libro":"N4","q":"si pago el alquiler el 25, ¿con cuánto cierro el mes?","clave":{"t":"pago","libre":4361,"queda":8871,"n":"Alquiler","precio":3900,"porSalir":true}}
+{"id":"CF-es-023","lang":"es","clase":"pago","libro":"N3","q":"¿cuánto me queda si pago el agua?","clave":{"t":"pago","libre":-191,"queda":-131,"n":"Agua","precio":21,"porSalir":true}}
+{"id":"CF-es-024","lang":"es","clase":"pago","libro":"N2","q":"¿con cuánto termino el mes después de pagar el alquiler?","clave":{"t":"pago","libre":1190,"queda":1534,"n":"Alquiler","precio":310,"porSalir":true}}
+{"id":"CF-es-025","lang":"es","clase":"pago","libro":"N1","q":"¿puedo pagar el internet el 19 de febrero?","clave":{"t":"pago","libre":7770,"queda":13290,"n":"Internet","precio":720,"porSalir":true}}
+{"id":"CF-es-026","lang":"es","clase":"pago","libro":"N4","q":"si pago el teléfono mañana, ¿cómo quedo?","clave":{"t":"pago","libre":4361,"queda":8871,"n":"Teléfono","precio":610,"porSalir":true}}
+{"id":"CF-es-027","lang":"es","clase":"mueve","libro":"N2","q":"si pago el alquiler el 1 de marzo, ¿cuánto me queda este mes?","clave":{"t":"mueve","libre":1190,"queda":1534,"n":"Alquiler","precio":310,"porSalir":true}}
+{"id":"CF-es-028","lang":"es","clase":"mueve","libro":"N1","q":"si pago el internet el 3 de marzo, ¿con cuánto cierro el mes?","clave":{"t":"mueve","libre":7770,"queda":13290,"n":"Internet","precio":720,"porSalir":true}}
+{"id":"CF-es-029","lang":"es","clase":"mueve","libro":"N4","q":"¿cuánto me queda este mes si pago el alquiler el 2 de marzo?","clave":{"t":"mueve","libre":4361,"queda":8871,"n":"Alquiler","precio":3900,"porSalir":true}}
+{"id":"CF-es-030","lang":"es","clase":"mueve","libro":"N3","q":"si el agua la pago el 4 de marzo, ¿cómo cierro el mes?","clave":{"t":"mueve","libre":-191,"queda":-131,"n":"Agua","precio":21,"porSalir":true}}
+{"id":"CF-es-031","lang":"es","clase":"que no cambie","libro":"N1","q":"si gasto 80, ¿cuánto me queda?","clave":{"t":"igual"}}
+{"id":"CF-es-032","lang":"es","clase":"que no cambie","libro":"N2","q":"¿puedo gastar 80?","clave":{"t":"igual"}}
+{"id":"CF-es-033","lang":"es","clase":"que no cambie","libro":"N4","q":"¿cuánto gasté el 5 de febrero?","clave":{"t":"igual"}}
+{"id":"CF-es-034","lang":"es","clase":"que no cambie","libro":"N3","q":"si me entran 80 el 5 de marzo, ¿cuánto me queda?","clave":{"t":"igual"}}
+{"id":"CF-es-035","lang":"es","clase":"que no cambie","libro":"N1","q":"si no pago el alquiler, ¿cuánto me queda?","clave":{"t":"igual"}}
+{"id":"CF-es-036","lang":"es","clase":"que no cambie","libro":"N2","q":"si gasto 80 al mes, ¿cuánto me queda?","clave":{"t":"igual"}}
+{"id":"CF-es-037","lang":"es","clase":"que no cambie","libro":"N4","q":"si gasto 80 cada viernes, ¿cuánto me queda?","clave":{"t":"igual"}}
+{"id":"CF-es-038","lang":"es","clase":"que no cambie","libro":"N3","q":"si hubiera gastado 80 el 5 de enero, ¿cuánto me quedaría?","clave":{"t":"igual"}}
+{"id":"CF-es-039","lang":"es","clase":"que no cambie","libro":"N1","q":"¿cuánto puedo gastar hasta el 28 de febrero?","clave":{"t":"igual"}}
+{"id":"CF-es-040","lang":"es","clase":"que no cambie","libro":"N2","q":"¿puedo gastar 80 al día hasta el 28?","clave":{"t":"igual"}}
+{"id":"CF-es-041","lang":"es","clase":"que no cambie","libro":"N4","q":"¿cuánto pago el 25 de febrero?","clave":{"t":"igual"}}
+{"id":"CF-es-042","lang":"es","clase":"que no cambie","libro":"N3","q":"gasté 80 el 5 de febrero","clave":{"t":"igual"}}
+{"id":"CF-es-043","lang":"es","clase":"que no cambie","libro":"N1","q":"¿puedo ahorrar 80 el 25 de febrero?","clave":{"t":"igual"}}
+{"id":"CF-es-044","lang":"es","clase":"que no cambie","libro":"N2","q":"si mando 80 a mi mamá el 25 de febrero, ¿cuánto me queda?","clave":{"t":"igual"}}
+{"id":"CF-es-045","lang":"es","clase":"que no cambie","libro":"N4","q":"¿cuánto me queda?","clave":{"t":"igual"}}
+{"id":"CF-es-046","lang":"es","clase":"que no cambie","libro":"N3","q":"si gasto 80 menos en marzo, ¿cuánto me queda?","clave":{"t":"igual"}}
+{"id":"CF-en-001","lang":"en","clase":"cerca","libro":"S2","q":"if I spend 750 on February 22, how much do I have left?","clave":{"t":"cerca","f":"2027-02-22","libre":11256,"queda":16136,"x":750}}
+{"id":"CF-en-002","lang":"en","clase":"cerca","libro":"S1","q":"can I spend 90 on the 24th?","clave":{"t":"cerca","f":"2027-02-24","libre":1274,"queda":2019,"x":90}}
+{"id":"CF-en-003","lang":"en","clase":"cerca","libro":"S3","q":"if I buy something for 60 on February 26, how do I end the month?","clave":{"t":"cerca","f":"2027-02-26","libre":-350,"queda":-260,"x":60}}
+{"id":"CF-en-004","lang":"en","clase":"cerca","libro":"S4","q":"I want to buy something for C$1,200 on February 23, can I?","clave":{"t":"cerca","f":"2027-02-23","libre":15910,"queda":20800,"x":1200}}
+{"id":"CF-en-005","lang":"en","clase":"cerca","libro":"S2","q":"how much would I have left if I pay 1,400 cordobas on February 27?","clave":{"t":"cerca","f":"2027-02-27","libre":11256,"queda":16136,"x":1400}}
+{"id":"CF-en-006","lang":"en","clase":"cerca","libro":"S1","q":"on February 20 I'm going to spend 250, how much is left?","clave":{"t":"cerca","f":"2027-02-20","libre":1274,"queda":2019,"x":250}}
+{"id":"CF-en-007","lang":"en","clase":"cerca","libro":"S3","q":"do I have enough to spend 5000 on February 25?","clave":{"t":"cerca","f":"2027-02-25","libre":-350,"queda":-260,"x":5000}}
+{"id":"CF-en-008","lang":"en","clase":"cerca","libro":"S4","q":"how do I end the month if I spend 650 on the 19th?","clave":{"t":"cerca","f":"2027-02-19","libre":15910,"queda":20800,"x":650}}
+{"id":"CF-en-009","lang":"en","clase":"cerca","libro":"S1","q":"if on February 28 I pay 175 dollars, how much is left over?","clave":{"t":"cerca","f":"2027-02-28","libre":1274,"queda":2019,"x":175}}
+{"id":"CF-en-010","lang":"en","clase":"cerca","libro":"S2","q":"could I spend 2,100 on February 21?","clave":{"t":"cerca","f":"2027-02-21","libre":11256,"queda":16136,"x":2100}}
+{"id":"CF-en-011","lang":"en","clase":"lejos","libro":"S1","q":"if I spend 80 on March 6, how much do I have left?","clave":{"t":"lejos","f":"2027-03-06","libre":1274,"queda":2019,"x":80,"fin":1163}}
+{"id":"CF-en-012","lang":"en","clase":"lejos","libro":"S2","q":"can I spend 950 on March 3?","clave":{"t":"lejos","f":"2027-03-03","libre":11256,"queda":16136,"x":950,"fin":10306}}
+{"id":"CF-en-013","lang":"en","clase":"lejos","libro":"S3","q":"if I buy something for 120 in March, how much do I have left?","clave":{"t":"lejos","libre":-350,"queda":-260,"x":120,"fin":-970}}
+{"id":"CF-en-014","lang":"en","clase":"lejos","libro":"S4","q":"can I spend 2,000 next month?","clave":{"t":"lejos","libre":15910,"queda":20800,"x":2000,"fin":9020}}
+{"id":"CF-en-015","lang":"en","clase":"lejos","libro":"S1","q":"I want to spend 130 on March 21, do I have enough?","clave":{"t":"lejos","f":"2027-03-21","libre":1274,"queda":2019,"x":130,"fin":1058}}
+{"id":"CF-en-016","lang":"en","clase":"lejos","libro":"S2","q":"if I pay 600 cordobas on March 22, how much is left?","clave":{"t":"lejos","f":"2027-03-22","libre":11256,"queda":16136,"x":600,"fin":10076}}
+{"id":"CF-en-017","lang":"en","clase":"lejos","libro":"S3","q":"how much would I have left if I spend 45 on March 10?","clave":{"t":"lejos","f":"2027-03-10","libre":-350,"queda":-260,"x":45,"fin":-805}}
+{"id":"CF-en-018","lang":"en","clase":"lejos","libro":"S4","q":"do I have enough to buy something for 700 in March?","clave":{"t":"lejos","libre":15910,"queda":20800,"x":700,"fin":10320}}
+{"id":"CF-en-019","lang":"en","clase":"pago","libro":"S1","q":"if I pay the rent, how much do I have left?","clave":{"t":"pago","libre":1274,"queda":2019,"n":"Rent","precio":690,"porSalir":true}}
+{"id":"CF-en-020","lang":"en","clase":"pago","libro":"S2","q":"how much is left after I pay the phone?","clave":{"t":"pago","libre":11256,"queda":16136,"n":"Phone","precio":580,"porSalir":true}}
+{"id":"CF-en-021","lang":"en","clase":"pago","libro":"S3","q":"if I pay the internet on February 21, how much do I have left?","clave":{"t":"pago","libre":-350,"queda":-260,"n":"Internet","precio":48,"porSalir":true}}
+{"id":"CF-en-022","lang":"en","clase":"pago","libro":"S4","q":"if I pay the rent on the 24th, how do I end the month?","clave":{"t":"pago","libre":15910,"queda":20800,"n":"Rent","precio":4600,"porSalir":true}}
+{"id":"CF-en-023","lang":"en","clase":"pago","libro":"S3","q":"how much is left if I pay the phone?","clave":{"t":"pago","libre":-350,"queda":-260,"n":"Phone","precio":42,"porSalir":true}}
+{"id":"CF-en-024","lang":"en","clase":"pago","libro":"S2","q":"how do I end the month after paying the rent?","clave":{"t":"pago","libre":11256,"queda":16136,"n":"Rent","precio":4300,"porSalir":true}}
+{"id":"CF-en-025","lang":"en","clase":"pago","libro":"S1","q":"can I pay the internet on February 19?","clave":{"t":"pago","libre":1274,"queda":2019,"n":"Internet","precio":55,"porSalir":true}}
+{"id":"CF-en-026","lang":"en","clase":"pago","libro":"S4","q":"if I pay the water tomorrow, how much is left?","clave":{"t":"pago","libre":15910,"queda":20800,"n":"Water","precio":290,"porSalir":true}}
+{"id":"CF-en-027","lang":"en","clase":"mueve","libro":"S2","q":"if I pay the rent on March 1, how much do I have left this month?","clave":{"t":"mueve","libre":11256,"queda":16136,"n":"Rent","precio":4300,"porSalir":true}}
+{"id":"CF-en-028","lang":"en","clase":"mueve","libro":"S1","q":"if I pay the internet on March 3, how do I end the month?","clave":{"t":"mueve","libre":1274,"queda":2019,"n":"Internet","precio":55,"porSalir":true}}
+{"id":"CF-en-029","lang":"en","clase":"mueve","libro":"S4","q":"how much is left this month if I pay the rent on March 2?","clave":{"t":"mueve","libre":15910,"queda":20800,"n":"Rent","precio":4600,"porSalir":true}}
+{"id":"CF-en-030","lang":"en","clase":"mueve","libro":"S3","q":"if I pay the phone on March 4, how do I close the month?","clave":{"t":"mueve","libre":-350,"queda":-260,"n":"Phone","precio":42,"porSalir":true}}
+{"id":"CF-en-031","lang":"en","clase":"que no cambie","libro":"S1","q":"if I spend 80, how much do I have left?","clave":{"t":"igual"}}
+{"id":"CF-en-032","lang":"en","clase":"que no cambie","libro":"S2","q":"can I spend 80?","clave":{"t":"igual"}}
+{"id":"CF-en-033","lang":"en","clase":"que no cambie","libro":"S4","q":"how much did I spend on February 5?","clave":{"t":"igual"}}
+{"id":"CF-en-034","lang":"en","clase":"que no cambie","libro":"S3","q":"if I get 80 on March 5, how much do I have left?","clave":{"t":"igual"}}
+{"id":"CF-en-035","lang":"en","clase":"que no cambie","libro":"S1","q":"if I don't pay the rent, how much do I have left?","clave":{"t":"igual"}}
+{"id":"CF-en-036","lang":"en","clase":"que no cambie","libro":"S2","q":"if I spend 80 a month, how much do I have left?","clave":{"t":"igual"}}
+{"id":"CF-en-037","lang":"en","clase":"que no cambie","libro":"S4","q":"if I spend 80 every Friday, how much do I have left?","clave":{"t":"igual"}}
+{"id":"CF-en-038","lang":"en","clase":"que no cambie","libro":"S3","q":"if I had spent 80 on January 5, how much would I have left?","clave":{"t":"igual"}}
+{"id":"CF-en-039","lang":"en","clase":"que no cambie","libro":"S1","q":"how much can I spend until February 28?","clave":{"t":"igual"}}
+{"id":"CF-en-040","lang":"en","clase":"que no cambie","libro":"S2","q":"can I spend 80 a day until the 28th?","clave":{"t":"igual"}}
+{"id":"CF-en-041","lang":"en","clase":"que no cambie","libro":"S4","q":"how much do I pay on February 25?","clave":{"t":"igual"}}
+{"id":"CF-en-042","lang":"en","clase":"que no cambie","libro":"S3","q":"I spent 80 on February 5","clave":{"t":"igual"}}
+{"id":"CF-en-043","lang":"en","clase":"que no cambie","libro":"S1","q":"can I save 80 on February 25?","clave":{"t":"igual"}}
+{"id":"CF-en-044","lang":"en","clase":"que no cambie","libro":"S2","q":"if I send my mom 80 on February 25, how much do I have left?","clave":{"t":"igual"}}
+{"id":"CF-en-045","lang":"en","clase":"que no cambie","libro":"S4","q":"how much do I have left?","clave":{"t":"igual"}}
+{"id":"CF-en-046","lang":"en","clase":"que no cambie","libro":"S3","q":"if I spend 80 less in March, how much do I have left?","clave":{"t":"igual"}}
