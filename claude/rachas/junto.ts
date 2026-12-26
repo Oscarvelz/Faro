@@ -1,0 +1,4 @@
+/* TODO LO PROPUESTO, JUNTO, con `rachas` delante de ../quien-paga/junto.ts. Hace falta ../lineas-2/hook.mjs. */
+import type { Toma } from "../segundos/fila.ts"; import { Charla75, junto75 } from "../quien-paga/junto.ts"; import { rachas } from "./pieza.ts"; type A = "es" | "en"; type Z = { r: any; de: string; entera?: string };
+export function junto76(q: string, a: A, h: string, l: any, dice: (q: string) => any): Toma { return rachas(q, a, h, l) ?? junto75(q, a, h, l, dice); }
+export class Charla76 extends Charla75 { turno(q: string): Z { const s = this as any, x = s.modo === "todo" ? (rachas(q, s.a, s.h, s.l) as any) : null; if (!x) return super.turno(q); s.ult = null; s.compra = null; s.duda = null; s.espera = false; const r = { via: "pieza", kind: "answer", v: x.respuesta }; s.hilo.anota(q, r); return { r, de: x.de }; } }
