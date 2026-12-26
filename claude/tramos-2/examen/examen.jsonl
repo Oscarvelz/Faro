@@ -1,0 +1,94 @@
+{"id":"T2-es-001","lang":"es","clase":"tramo","libro":"N3","q":"oye, ¿y el 5 de marzo del 2026 cuánta plata solté?","clave":{"t":"tramo","lado":"sale","a":"2026-03-05","b":"2026-03-05","m":19}}
+{"id":"T2-es-002","lang":"es","clase":"tramo","libro":"N1b","q":"cuanto fue lo que gaste el dia 12 de enero de 2026","clave":{"t":"tramo","lado":"sale","a":"2026-01-12","b":"2026-01-12","m":940}}
+{"id":"T2-es-003","lang":"es","clase":"tramo","libro":"N4","q":"¿me entró algo el 18 de enero de 2026?","clave":{"t":"tramo","lado":"entra","a":"2026-01-18","b":"2026-01-18","m":0}}
+{"id":"T2-es-004","lang":"es","clase":"tramo","libro":"N1","q":"¿cuánto llevo gastado desde el 3 de enero?","clave":{"t":"tramo","lado":"sale","a":"2027-01-03","b":"2027-02-17","m":16159}}
+{"id":"T2-es-005","lang":"es","clase":"tramo","libro":"N2p","q":"del 15 de noviembre pa acá, ¿cuánto he gastado?","clave":{"t":"tramo","lado":"sale","a":"2026-11-15","b":"2027-02-17","m":5899}}
+{"id":"T2-es-006","lang":"es","clase":"tramo","libro":"N3","q":"a partir del 8 de enero, ¿cuánto se ha ido?","clave":{"t":"tramo","lado":"sale","a":"2027-01-08","b":"2027-02-17","m":2156}}
+{"id":"T2-es-007","lang":"es","clase":"tramo","libro":"N1b","q":"¿cuánto gasté entre navidad y año nuevo?","clave":{"t":"tramo","lado":"sale","a":"2026-12-25","b":"2027-01-01","m":0}}
+{"id":"T2-es-008","lang":"es","clase":"tramo","libro":"N4","q":"¿cuánto se me fue del 24 al 31 de diciembre?","clave":{"t":"tramo","lado":"sale","a":"2026-12-24","b":"2026-12-31","m":3900}}
+{"id":"T2-es-009","lang":"es","clase":"tramo","libro":"N1","q":"¿qué tanto gasté del 7 al 19 de octubre?","clave":{"t":"tramo","lado":"sale","a":"2026-10-07","b":"2026-10-19","m":4171}}
+{"id":"T2-es-010","lang":"es","clase":"tramo","libro":"N2p","q":"quiero ver cuánto entró del 28 de octubre al 8 de noviembre","clave":{"t":"tramo","lado":"entra","a":"2026-10-28","b":"2026-11-08","m":1334}}
+{"id":"T2-es-011","lang":"es","clase":"tramo","libro":"N3","q":"¿cuánto me cayó del 1 al 15 de diciembre?","clave":{"t":"tramo","lado":"entra","a":"2026-12-01","b":"2026-12-15","m":1040}}
+{"id":"T2-es-012","lang":"es","clase":"tramo","libro":"N1b","q":"¿cuánta plata salió la semana del 11 al 17 de enero?","clave":{"t":"tramo","lado":"sale","a":"2027-01-11","b":"2027-01-17","m":1284}}
+{"id":"T2-es-013","lang":"es","clase":"tramo","libro":"N4","q":"en los últimos 20 días, ¿cuánto llevo gastado?","clave":{"t":"tramo","lado":"sale","a":"2027-01-29","b":"2027-02-17","m":4032}}
+{"id":"T2-es-014","lang":"es","clase":"tramo","libro":"N1","q":"¿cuánto me he gastado en estas últimas tres semanas?","clave":{"t":"tramo","lado":"sale","a":"2027-01-28","b":"2027-02-17","m":4166}}
+{"id":"T2-es-015","lang":"es","clase":"tramo","libro":"N2p","q":"últimos 45 días: gastos","clave":{"t":"tramo","lado":"sale","a":"2027-01-04","b":"2027-02-17","m":3320}}
+{"id":"T2-es-016","lang":"es","clase":"tramo","libro":"N3","q":"¿cuánto me ha entrado en los últimos 60 días?","clave":{"t":"tramo","lado":"entra","a":"2026-12-20","b":"2027-02-17","m":2516}}
+{"id":"T2-es-017","lang":"es","clase":"tramo","libro":"N1b","q":"los primeros diez días de enero, ¿cuánto gasté?","clave":{"t":"tramo","lado":"sale","a":"2027-01-01","b":"2027-01-10","m":4063}}
+{"id":"T2-es-018","lang":"es","clase":"tramo","libro":"N4","q":"¿cuánto gasté a principios de diciembre, digamos del 1 al 9?","clave":{"t":"tramo","lado":"sale","a":"2026-12-01","b":"2026-12-09","m":1666}}
+{"id":"T2-es-019","lang":"es","clase":"tramo","libro":"N1","q":"¿cuánto gasté la primera semana del año?","clave":{"t":"tramo","lado":"sale","a":"2027-01-01","b":"2027-01-07","m":1770}}
+{"id":"T2-es-020","lang":"es","clase":"tramo","libro":"N2p","q":"¿cuánto gané la última semana de noviembre?","clave":{"t":"tramo","lado":"entra","a":"2026-11-24","b":"2026-11-30","m":0}}
+{"id":"T2-es-021","lang":"es","clase":"tramo","libro":"N3","q":"¿cuánto se fue en la segunda semana de octubre?","clave":{"t":"tramo","lado":"sale","a":"2026-10-08","b":"2026-10-14","m":501}}
+{"id":"T2-es-022","lang":"es","clase":"tramo","libro":"N1b","q":"en el segundo trimestre del año pasado, ¿cuánto gané?","clave":{"t":"tramo","lado":"entra","a":"2026-04-01","b":"2026-06-30","m":57689}}
+{"id":"T2-es-023","lang":"es","clase":"tramo","libro":"N4","q":"¿cuánto gasté el último trimestre de 2026?","clave":{"t":"tramo","lado":"sale","a":"2026-10-01","b":"2026-12-31","m":25927}}
+{"id":"T2-es-024","lang":"es","clase":"tramo","libro":"N1","q":"primer semestre del 2026, ¿cuánto gasté en total?","clave":{"t":"tramo","lado":"sale","a":"2026-01-01","b":"2026-06-30","m":21907}}
+{"id":"T2-es-025","lang":"es","clase":"tramo","libro":"N2p","q":"¿cuánto gasté entre los dos, agosto y septiembre?","clave":{"t":"tramo","lado":"sale","a":"2026-08-01","b":"2026-09-30","m":2547}}
+{"id":"T2-es-026","lang":"es","clase":"tramo","libro":"N3","q":"¿cuánto me entró en diciembre y enero juntos?","clave":{"t":"tramo","lado":"entra","a":"2026-12-01","b":"2027-01-31","m":2600}}
+{"id":"T2-es-027","lang":"es","clase":"tramo","libro":"N1b","q":"junta lo que gasté en octubre y noviembre","clave":{"t":"tramo","lado":"sale","a":"2026-10-01","b":"2026-11-30","m":21968}}
+{"id":"T2-es-028","lang":"es","clase":"con concepto","libro":"N2p","q":"¿cuánto se me ha ido en café los últimos 30 días?","clave":{"t":"tramo","lado":"sale","a":"2027-01-19","b":"2027-02-17","m":23}}
+{"id":"T2-es-029","lang":"es","clase":"con concepto","libro":"N4","q":"¿cuánto gasté en café desde el 1 de diciembre?","clave":{"t":"tramo","lado":"sale","a":"2026-12-01","b":"2027-02-17","m":555}}
+{"id":"T2-es-030","lang":"es","clase":"con concepto","libro":"N1","q":"bus del 10 al 25 de enero, ¿cuánto?","clave":{"t":"tramo","lado":"sale","a":"2027-01-10","b":"2027-01-25","m":186}}
+{"id":"T2-es-031","lang":"es","clase":"con concepto","libro":"N3","q":"¿cuánto llevo en restaurante después del 10 de enero?","clave":{"t":"tramo","lado":"sale","a":"2027-01-11","b":"2027-02-17","m":412}}
+{"id":"T2-es-032","lang":"es","clase":"con concepto","libro":"N1b","q":"¿cuánto pagué de fruta entre octubre y diciembre?","clave":{"t":"tramo","lado":"sale","a":"2026-10-01","b":"2026-12-31","m":0}}
+{"id":"T2-es-033","lang":"es","clase":"con concepto","libro":"N2p","q":"¿cuánto gasté en parqueo el tercer trimestre de 2026?","clave":{"t":"tramo","lado":"sale","a":"2026-07-01","b":"2026-09-30","m":756}}
+{"id":"T2-es-034","lang":"es","clase":"que no cambie","libro":"N3","q":"¿cuánto gasté en octubre?","clave":{"t":"igual"}}
+{"id":"T2-es-035","lang":"es","clase":"que no cambie","libro":"N1b","q":"¿cuánto gasté hoy?","clave":{"t":"igual"}}
+{"id":"T2-es-036","lang":"es","clase":"que no cambie","libro":"N4","q":"¿cuánto gasté el 20 de diciembre?","clave":{"t":"igual"}}
+{"id":"T2-es-037","lang":"es","clase":"que no cambie","libro":"N1","q":"¿cuánto me falta pagar del 20 al 28 de febrero?","clave":{"t":"igual"}}
+{"id":"T2-es-038","lang":"es","clase":"que no cambie","libro":"N2p","q":"¿en qué gasté más del 1 al 15 de enero?","clave":{"t":"igual"}}
+{"id":"T2-es-039","lang":"es","clase":"que no cambie","libro":"N3","q":"¿cuál fue el gasto más grande de los últimos 30 días?","clave":{"t":"igual"}}
+{"id":"T2-es-040","lang":"es","clase":"que no cambie","libro":"N1b","q":"¿cuánto puedo gastar de aquí al 28?","clave":{"t":"igual"}}
+{"id":"T2-es-041","lang":"es","clase":"que no cambie","libro":"N4","q":"¿cuánto gasté por día en los últimos 7 días?","clave":{"t":"igual"}}
+{"id":"T2-es-042","lang":"es","clase":"que no cambie","libro":"N1","q":"anota 60 de fruta el 5 de marzo de 2026","clave":{"t":"igual"}}
+{"id":"T2-es-043","lang":"es","clase":"que no cambie","libro":"N2p","q":"¿gané más en el primer trimestre o en el segundo?","clave":{"t":"igual"}}
+{"id":"T2-es-044","lang":"es","clase":"que no cambie","libro":"N3","q":"¿cuánto le mandé a mi gente del 1 al 15 de enero?","clave":{"t":"igual"}}
+{"id":"T2-es-045","lang":"es","clase":"que no cambie","libro":"N1b","q":"si gasto 50 diarios desde el 20, ¿cuánto es?","clave":{"t":"igual"}}
+{"id":"T2-es-046","lang":"es","clase":"que no cambie","libro":"N4","q":"¿cuánto ahorré del 1 al 15 de enero?","clave":{"t":"igual"}}
+{"id":"T2-es-047","lang":"es","clase":"que no cambie","libro":"N1","q":"¿cuánto pagué de deuda en los últimos 60 días?","clave":{"t":"igual"}}
+{"id":"T2-en-001","lang":"en","clase":"tramo","libro":"S3","q":"hey, and on March 5, 2026 how much did I blow?","clave":{"t":"tramo","lado":"sale","a":"2026-03-05","b":"2026-03-05","m":0}}
+{"id":"T2-en-002","lang":"en","clase":"tramo","libro":"S1b","q":"how much was it that I spent the 12th of January 2026","clave":{"t":"tramo","lado":"sale","a":"2026-01-12","b":"2026-01-12","m":33}}
+{"id":"T2-en-003","lang":"en","clase":"tramo","libro":"S4","q":"did anything come in on January 18, 2026?","clave":{"t":"tramo","lado":"entra","a":"2026-01-18","b":"2026-01-18","m":0}}
+{"id":"T2-en-004","lang":"en","clase":"tramo","libro":"S1","q":"how much am I at in spending since January 3?","clave":{"t":"tramo","lado":"sale","a":"2027-01-03","b":"2027-02-17","m":2698}}
+{"id":"T2-en-005","lang":"en","clase":"tramo","libro":"S2p","q":"from November 15 till now, how much have I spent?","clave":{"t":"tramo","lado":"sale","a":"2026-11-15","b":"2027-02-17","m":35158}}
+{"id":"T2-en-006","lang":"en","clase":"tramo","libro":"S3","q":"starting January 8, how much has gone out?","clave":{"t":"tramo","lado":"sale","a":"2027-01-08","b":"2027-02-17","m":2304}}
+{"id":"T2-en-007","lang":"en","clase":"tramo","libro":"S1b","q":"how much did I spend between Christmas and New Year's?","clave":{"t":"tramo","lado":"sale","a":"2026-12-25","b":"2027-01-01","m":690}}
+{"id":"T2-en-008","lang":"en","clase":"tramo","libro":"S4","q":"how much went out December 24 to 31?","clave":{"t":"tramo","lado":"sale","a":"2026-12-24","b":"2026-12-31","m":4600}}
+{"id":"T2-en-009","lang":"en","clase":"tramo","libro":"S1","q":"what did I spend from October 7 to the 19th?","clave":{"t":"tramo","lado":"sale","a":"2026-10-07","b":"2026-10-19","m":731}}
+{"id":"T2-en-010","lang":"en","clase":"tramo","libro":"S2p","q":"I want to see how much came in from October 28 to November 8","clave":{"t":"tramo","lado":"entra","a":"2026-10-28","b":"2026-11-08","m":7062}}
+{"id":"T2-en-011","lang":"en","clase":"tramo","libro":"S3","q":"how much did I pull in from December 1 through December 15?","clave":{"t":"tramo","lado":"entra","a":"2026-12-01","b":"2026-12-15","m":1090}}
+{"id":"T2-en-012","lang":"en","clase":"tramo","libro":"S1b","q":"how much money went out the week of January 11 to 17?","clave":{"t":"tramo","lado":"sale","a":"2027-01-11","b":"2027-01-17","m":448}}
+{"id":"T2-en-013","lang":"en","clase":"tramo","libro":"S4","q":"over the past 20 days, how much have I spent?","clave":{"t":"tramo","lado":"sale","a":"2027-01-29","b":"2027-02-17","m":5521}}
+{"id":"T2-en-014","lang":"en","clase":"tramo","libro":"S1","q":"how much have I gone through in the last three weeks?","clave":{"t":"tramo","lado":"sale","a":"2027-01-28","b":"2027-02-17","m":955}}
+{"id":"T2-en-015","lang":"en","clase":"tramo","libro":"S2p","q":"last 45 days: expenses","clave":{"t":"tramo","lado":"sale","a":"2027-01-04","b":"2027-02-17","m":18022}}
+{"id":"T2-en-016","lang":"en","clase":"tramo","libro":"S3","q":"how much has come in over the past 60 days?","clave":{"t":"tramo","lado":"entra","a":"2026-12-20","b":"2027-02-17","m":2546}}
+{"id":"T2-en-017","lang":"en","clase":"tramo","libro":"S1b","q":"the first ten days of January, how much did I spend?","clave":{"t":"tramo","lado":"sale","a":"2027-01-01","b":"2027-01-10","m":451}}
+{"id":"T2-en-018","lang":"en","clase":"tramo","libro":"S4","q":"how much did I spend in early December, say the 1st to the 9th?","clave":{"t":"tramo","lado":"sale","a":"2026-12-01","b":"2026-12-09","m":1611}}
+{"id":"T2-en-019","lang":"en","clase":"tramo","libro":"S1","q":"how much did I spend the first week of the year?","clave":{"t":"tramo","lado":"sale","a":"2027-01-01","b":"2027-01-07","m":229}}
+{"id":"T2-en-020","lang":"en","clase":"tramo","libro":"S2p","q":"how much did I earn the last week of November?","clave":{"t":"tramo","lado":"entra","a":"2026-11-24","b":"2026-11-30","m":0}}
+{"id":"T2-en-021","lang":"en","clase":"tramo","libro":"S3","q":"how much went out in the second week of October?","clave":{"t":"tramo","lado":"sale","a":"2026-10-08","b":"2026-10-14","m":373}}
+{"id":"T2-en-022","lang":"en","clase":"tramo","libro":"S1b","q":"in the second quarter of last year, how much did I make?","clave":{"t":"tramo","lado":"entra","a":"2026-04-01","b":"2026-06-30","m":9005}}
+{"id":"T2-en-023","lang":"en","clase":"tramo","libro":"S4","q":"how much did I spend in the last quarter of 2026?","clave":{"t":"tramo","lado":"sale","a":"2026-10-01","b":"2026-12-31","m":32243}}
+{"id":"T2-en-024","lang":"en","clase":"tramo","libro":"S1","q":"first half of 2026, how much did I spend in total?","clave":{"t":"tramo","lado":"sale","a":"2026-01-01","b":"2026-06-30","m":2389}}
+{"id":"T2-en-025","lang":"en","clase":"tramo","libro":"S2p","q":"how much did I spend between the two, August and September?","clave":{"t":"tramo","lado":"sale","a":"2026-08-01","b":"2026-09-30","m":18308}}
+{"id":"T2-en-026","lang":"en","clase":"tramo","libro":"S3","q":"how much came in for December and January together?","clave":{"t":"tramo","lado":"entra","a":"2026-12-01","b":"2027-01-31","m":2514}}
+{"id":"T2-en-027","lang":"en","clase":"tramo","libro":"S1b","q":"put together what I spent in October and November","clave":{"t":"tramo","lado":"sale","a":"2026-10-01","b":"2026-11-30","m":3209}}
+{"id":"T2-en-028","lang":"en","clase":"con concepto","libro":"S2p","q":"how much have I spent on coffee the last 30 days?","clave":{"t":"tramo","lado":"sale","a":"2027-01-19","b":"2027-02-17","m":388}}
+{"id":"T2-en-029","lang":"en","clase":"con concepto","libro":"S4","q":"how much did I spend on coffee since December 1?","clave":{"t":"tramo","lado":"sale","a":"2026-12-01","b":"2027-02-17","m":1380}}
+{"id":"T2-en-030","lang":"en","clase":"con concepto","libro":"S1","q":"parking from January 10 to January 25, how much?","clave":{"t":"tramo","lado":"sale","a":"2027-01-10","b":"2027-01-25","m":206}}
+{"id":"T2-en-031","lang":"en","clase":"con concepto","libro":"S3","q":"how much am I at on restaurants after January 10?","clave":{"t":"tramo","lado":"sale","a":"2027-01-11","b":"2027-02-17","m":473}}
+{"id":"T2-en-032","lang":"en","clase":"con concepto","libro":"S1b","q":"how much did I pay for fruit from October to December?","clave":{"t":"tramo","lado":"sale","a":"2026-10-01","b":"2026-12-31","m":0}}
+{"id":"T2-en-033","lang":"en","clase":"con concepto","libro":"S2p","q":"how much did I spend on parking in the third quarter of 2026?","clave":{"t":"tramo","lado":"sale","a":"2026-07-01","b":"2026-09-30","m":0}}
+{"id":"T2-en-034","lang":"en","clase":"que no cambie","libro":"S3","q":"how much did I spend in October?","clave":{"t":"igual"}}
+{"id":"T2-en-035","lang":"en","clase":"que no cambie","libro":"S1b","q":"how much did I spend today?","clave":{"t":"igual"}}
+{"id":"T2-en-036","lang":"en","clase":"que no cambie","libro":"S4","q":"how much did I spend on December 20?","clave":{"t":"igual"}}
+{"id":"T2-en-037","lang":"en","clase":"que no cambie","libro":"S1","q":"how much do I have left to pay from February 20 to 28?","clave":{"t":"igual"}}
+{"id":"T2-en-038","lang":"en","clase":"que no cambie","libro":"S2p","q":"what did I spend the most on from January 1 to 15?","clave":{"t":"igual"}}
+{"id":"T2-en-039","lang":"en","clase":"que no cambie","libro":"S3","q":"what was my biggest expense in the last 30 days?","clave":{"t":"igual"}}
+{"id":"T2-en-040","lang":"en","clase":"que no cambie","libro":"S1b","q":"how much can I spend from now until the 28th?","clave":{"t":"igual"}}
+{"id":"T2-en-041","lang":"en","clase":"que no cambie","libro":"S4","q":"how much did I spend per day over the last 7 days?","clave":{"t":"igual"}}
+{"id":"T2-en-042","lang":"en","clase":"que no cambie","libro":"S1","q":"log 60 for fruit on March 5, 2026","clave":{"t":"igual"}}
+{"id":"T2-en-043","lang":"en","clase":"que no cambie","libro":"S2p","q":"did I earn more in the first quarter or the second?","clave":{"t":"igual"}}
+{"id":"T2-en-044","lang":"en","clase":"que no cambie","libro":"S3","q":"how much did I send my folks from January 1 to 15?","clave":{"t":"igual"}}
+{"id":"T2-en-045","lang":"en","clase":"que no cambie","libro":"S1b","q":"if I spend 50 daily from the 20th, how much is that?","clave":{"t":"igual"}}
+{"id":"T2-en-046","lang":"en","clase":"que no cambie","libro":"S4","q":"how much did I save from January 1 to 15?","clave":{"t":"igual"}}
+{"id":"T2-en-047","lang":"en","clase":"que no cambie","libro":"S1","q":"how much did I pay toward debt in the last 60 days?","clave":{"t":"igual"}}
