@@ -1,0 +1,70 @@
+{
+ "C5-es-003": {
+  "v": "falso",
+  "m": "falso"
+ },
+ "C5-es-012": {
+  "v": "falso",
+  "m": "falso"
+ },
+ "C5-es-013": {
+  "v": "otra pregunta",
+  "m": "otra pregunta"
+ },
+ "C5-es-017": {
+  "v": "otra pregunta",
+  "m": "falso"
+ },
+ "C5-es-043": {
+  "v": "bien",
+  "m": "bien"
+ },
+ "C5-es-053": {
+  "v": "bien",
+  "m": "bien"
+ },
+ "C5-es-058": {
+  "v": "otra pregunta",
+  "m": "otra pregunta"
+ },
+ "C5-es-066": {
+  "v": "bien",
+  "m": "otra pregunta"
+ },
+ "C5-es-069": {
+  "v": "bien",
+  "m": "bien"
+ },
+ "C5-es-074": {
+  "v": "otra pregunta",
+  "m": "otra pregunta"
+ },
+ "C5-es-084": {
+  "v": "otra pregunta",
+  "m": "mudo"
+ },
+ "C5-en-007": {
+  "v": "otra pregunta",
+  "m": "otra pregunta"
+ },
+ "C5-en-017": {
+  "v": "otra pregunta",
+  "m": "mudo"
+ },
+ "C5-en-043": {
+  "v": "bien",
+  "m": "bien"
+ },
+ "C5-en-066": {
+  "v": "bien",
+  "m": "otra pregunta"
+ },
+ "C5-en-067": {
+  "v": "otra pregunta",
+  "m": "otra pregunta"
+ },
+ "C5-en-080": {
+  "v": "otra pregunta",
+  "m": "mudo"
+ }
+}
