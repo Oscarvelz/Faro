@@ -1,0 +1,22 @@
+ ! T1 ¿cuándo y cuánto fue lo último que gasté en medicinas? | falso: otra cifra | dobles-2 · normal+normal (¿cuándo? + ¿cuánto fue lo último que gasté en medicinas?): En este mes gastaste C$895 en Medicinas (2 gastos). Lo otro («cuándo») no te lo he contestado.
+ ! T4 what was my next to last fuel payment? | mudo: unknown | motor: unknown
+en 1 motor               {"bien":8,"falso":7,"mudo":9}
+en 2 cada-semana-2       {"bien":8,"falso":7,"mudo":9}
+en 3 con esto            {"bien":23,"mudo":1}
+en 5 cuándo              {"bien":6}
+en 5 cuánto              {"bien":7}
+en 5 entra               {"bien":2}
+en 5 lista               {"bien":5}
+en 5 nada                {"bien":2}
+en 5 penúltimo           {"bien":1,"mudo":1}
+en 6 trampas             {"igual":22}
+es 1 motor               {"bien":5,"falso":12,"otra pregunta":1,"mudo":2,"corta":4}
+es 2 cada-semana-2       {"bien":5,"falso":12,"otra pregunta":1,"mudo":2,"corta":4}
+es 3 con esto            {"bien":23,"falso":1}
+es 5 cuándo              {"bien":5,"falso":1}
+es 5 cuánto              {"bien":7}
+es 5 entra               {"bien":2}
+es 5 lista               {"bien":5}
+es 5 nada                {"bien":2}
+es 5 penúltimo           {"bien":2}
+es 6 trampas             {"igual":22}
