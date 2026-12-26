@@ -1,0 +1,3 @@
+/* EL JUEZ de `kilos`. Con dinero: el de ../monto (veredicto y cifra del cierre), sin tocarlo. Sin dinero en la frase: falso si da cualquier cifra con signo; bien si dice que no es dinero; mudo si calla. */
+import { pl, type Clase } from "../taller/leer.ts"; import { juzga as monto } from "../monto/juez.ts";
+export function juzga(f: any, r: any): [Clase | "otra pregunta", string] { if (f.clave.t !== "nodinero") return monto(f, r); if (r?.kind !== "answer") return ["mudo", String(r?.kind)]; const v = String(r.v); if (/\$\s?-?\d/.test(v)) return ["falso", "contesta con dinero"]; return /no (?:es|son|va de|van de) (?:una cantidad de )?dinero|(?:isn't|is not|aren't|are not|not) (?:about |an amount of )?money/.test(pl(v)) ? ["bien", ""] : ["otra pregunta", ""]; }

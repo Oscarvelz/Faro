@@ -1,0 +1,108 @@
+{"id":"KI-es-001","lang":"es","clase":"con","libro":"T2","q":"¿puedo gastar 300 en 4 kilos de queso?","clave":{"t":"bien","si":true,"resto":86200,"sin":131500,"minor":30000,"crudo":-313800}}
+{"id":"KI-es-002","lang":"es","clase":"con","libro":"T3","q":"¿me alcanza para 10 libras de camarones si cuestan 90?","clave":{"t":"bien","si":true,"resto":59800,"sin":70200,"minor":9000,"crudo":58800}}
+{"id":"KI-es-003","lang":"es","clase":"con","libro":"T1","q":"¿puedo gastar C$600 en 2 cajas de cerámica?","clave":{"t":"bien","si":true,"resto":97800,"sin":681800,"minor":60000,"crudo":97600}}
+{"id":"KI-es-004","lang":"es","clase":"con","libro":"T2","q":"quiero comprar 20 litros de pintura por 1300, ¿puedo?","clave":{"t":"bien","si":false,"resto":-13800,"sin":31500,"minor":130000,"crudo":-15800}}
+{"id":"KI-es-005","lang":"es","clase":"con","libro":"T3","q":"¿puedo pagar 750 por 12 metros de tela?","clave":{"t":"bien","si":false,"resto":-6200,"sin":4200,"minor":75000,"crudo":-7400}}
+{"id":"KI-es-006","lang":"es","clase":"con","libro":"T1","q":"¿me da para gastar 1700 en 3 quintales de frijol?","clave":{"t":"bien","si":false,"resto":-12200,"sin":571800,"minor":170000,"crudo":-12500}}
+{"id":"KI-es-007","lang":"es","clase":"con","libro":"T2","q":"si gasto 200 en medio kilo de azafrán, ¿cómo quedo?","clave":{"t":"bien","si":true,"resto":96200,"sin":141500,"minor":20000,"crudo":46200}}
+{"id":"KI-es-008","lang":"es","clase":"con","libro":"T3","q":"¿puedo gastar $400 en 5 galones de aceite?","clave":{"t":"bien","si":true,"resto":28800,"sin":39200,"minor":40000,"crudo":28300}}
+{"id":"KI-es-009","lang":"es","clase":"con","libro":"T1","q":"¿puedo gastar 900 en 50 kg de cemento?","clave":{"t":"bien","si":true,"resto":67800,"sin":651800,"minor":90000,"crudo":-4932200}}
+{"id":"KI-es-010","lang":"es","clase":"con","libro":"T2","q":"¿alcanza para un viaje de 100 kilómetros que cuesta 60?","clave":{"t":"bien","si":true,"resto":110200,"sin":155500,"minor":6000,"crudo":100200}}
+{"id":"KI-es-011","lang":"es","clase":"por","libro":"T3","q":"¿puedo comprar 4 kilos de carne a 35 el kilo?","clave":{"t":"bien","si":true,"resto":54800,"sin":65200,"minor":14000,"crudo":65300}}
+{"id":"KI-es-012","lang":"es","clase":"por","libro":"T2","q":"¿puedo comprar 6 cajas de leche a 40 cada una?","clave":{"t":"bien","si":true,"resto":92200,"sin":137500,"minor":24000,"crudo":112200}}
+{"id":"KI-es-013","lang":"es","clase":"por","libro":"T1","q":"¿puedo gastar en 5 libras de queso a C$120 la libra?","clave":{"t":"bien","si":true,"resto":97800,"sin":681800,"minor":60000,"crudo":145800}}
+{"id":"KI-es-014","lang":"es","clase":"por","libro":"T3","q":"¿me alcanza para 8 metros de madera a 95 el metro?","clave":{"t":"bien","si":false,"resto":-7200,"sin":3200,"minor":76000,"crudo":59300}}
+{"id":"KI-es-015","lang":"es","clase":"por","libro":"T2","q":"¿puedo comprar 30 litros de gasolina a 45 por litro?","clave":{"t":"bien","si":false,"resto":-18800,"sin":26500,"minor":135000,"crudo":111700}}
+{"id":"KI-es-016","lang":"es","clase":"por","libro":"T1","q":"quiero 3 sacos de arroz a 800 cada saco, ¿puedo?","clave":{"t":"bien","si":false,"resto":-82200,"sin":501800,"minor":240000,"crudo":77800}}
+{"id":"KI-es-017","lang":"es","clase":"por","libro":"T2","q":"¿me da para 2 docenas de huevos a 15 la docena?","clave":{"t":"bien","si":true,"resto":113200,"sin":158500,"minor":3000,"crudo":114700}}
+{"id":"KI-es-018","lang":"es","clase":"sin","libro":"T2","q":"quiero bajar 12 kilos en 6 meses, ¿cuánto al mes?","clave":{"t":"nodinero"}}
+{"id":"KI-es-019","lang":"es","clase":"sin","libro":"T3","q":"quiero correr 40 kilómetros este mes, ¿cuánto por semana?","clave":{"t":"nodinero"}}
+{"id":"KI-es-020","lang":"es","clase":"sin","libro":"T1","q":"¿puedo levantar 80 kilos?","clave":{"t":"nodinero"}}
+{"id":"KI-es-021","lang":"es","clase":"sin","libro":"T2","q":"¿cuánto me falta para correr 10 km?","clave":{"t":"nodinero"}}
+{"id":"KI-es-022","lang":"es","clase":"sin","libro":"T3","q":"si nado 500 metros al día, ¿cuánto es al mes?","clave":{"t":"nodinero"}}
+{"id":"KI-es-023","lang":"es","clase":"sin","libro":"T1","q":"quiero tomar 2 litros de agua al día, ¿puedo?","clave":{"t":"nodinero"}}
+{"id":"KI-es-024","lang":"es","clase":"sin","libro":"T2","q":"peso 70 kilos y quiero llegar a 65, ¿cuánto al mes?","clave":{"t":"nodinero"}}
+{"id":"KI-es-025","lang":"es","clase":"trampa","libro":"T1","q":"¿puedo gastar 30 mil?","clave":{"t":"igual"}}
+{"id":"KI-es-026","lang":"es","clase":"trampa","libro":"T2","q":"¿puedo gastar 2k?","clave":{"t":"igual"}}
+{"id":"KI-es-027","lang":"es","clase":"trampa","libro":"T3","q":"¿puedo gastar 200 en 4 personas?","clave":{"t":"igual"}}
+{"id":"KI-es-028","lang":"es","clase":"trampa","libro":"T1","q":"¿puedo gastar 80 en 3 días?","clave":{"t":"igual"}}
+{"id":"KI-es-029","lang":"es","clase":"trampa","libro":"T2","q":"¿puedo pagar 6 cuotas de 90?","clave":{"t":"igual"}}
+{"id":"KI-es-030","lang":"es","clase":"trampa","libro":"T3","q":"¿puedo gastar 100 libras esterlinas?","clave":{"t":"igual"}}
+{"id":"KI-es-031","lang":"es","clase":"trampa","libro":"T1","q":"¿cuánto gasté en kilos de carne en enero?","clave":{"t":"igual"}}
+{"id":"KI-es-032","lang":"es","clase":"trampa","libro":"T2","q":"¿cuánto gasté en 2 kilos de carne?","clave":{"t":"igual"}}
+{"id":"KI-es-033","lang":"es","clase":"trampa","libro":"T3","q":"¿cuánto gasté en gasolina en enero?","clave":{"t":"igual"}}
+{"id":"KI-es-034","lang":"es","clase":"trampa","libro":"T1","q":"¿puedo gastar 50 en metros?","clave":{"t":"igual"}}
+{"id":"KI-es-035","lang":"es","clase":"trampa","libro":"T2","q":"¿cuánto llevo gastado en cajas?","clave":{"t":"igual"}}
+{"id":"KI-es-036","lang":"es","clase":"trampa","libro":"T3","q":"¿puedo gastar 120?","clave":{"t":"igual"}}
+{"id":"KI-es-037","lang":"es","clase":"trampa","libro":"T1","q":"¿puedo gastar 300 en carne?","clave":{"t":"igual"}}
+{"id":"KI-es-038","lang":"es","clase":"trampa","libro":"T2","q":"¿puedo comprar carne a 35 el kilo?","clave":{"t":"igual"}}
+{"id":"KI-es-039","lang":"es","clase":"trampa","libro":"T3","q":"si ahorro 100 al mes, ¿cuánto tengo en 10 meses?","clave":{"t":"igual"}}
+{"id":"KI-es-040","lang":"es","clase":"trampa","libro":"T1","q":"quiero juntar 600 en 6 meses, ¿cuánto al mes?","clave":{"t":"igual"}}
+{"id":"KI-es-041","lang":"es","clase":"trampa","libro":"T2","q":"¿puedo gastar 45 en el metro?","clave":{"t":"igual"}}
+{"id":"KI-es-042","lang":"es","clase":"trampa","libro":"T3","q":"¿en qué kilómetro estoy?","clave":{"t":"igual"}}
+{"id":"KI-es-043","lang":"es","clase":"trampa","libro":"T1","q":"¿cuánto son 200 dólares en córdobas?","clave":{"t":"igual"}}
+{"id":"KI-es-044","lang":"es","clase":"trampa","libro":"T2","q":"¿puedo gastar 90 en un par de zapatos?","clave":{"t":"igual"}}
+{"id":"KI-es-045","lang":"es","clase":"trampa","libro":"T3","q":"¿cuánto me falta para llegar a 500?","clave":{"t":"igual"}}
+{"id":"KI-es-046","lang":"es","clase":"trampa","libro":"T1","q":"¿cuánto pagué por el litro de leche?","clave":{"t":"igual"}}
+{"id":"KI-es-047","lang":"es","clase":"trampa","libro":"T2","q":"¿cuánto gasté en la botella del 5 de enero?","clave":{"t":"igual"}}
+{"id":"KI-es-048","lang":"es","clase":"trampa","libro":"T3","q":"¿puedo gastar 60 el 12 de este mes?","clave":{"t":"igual"}}
+{"id":"KI-es-049","lang":"es","clase":"trampa","libro":"T1","q":"¿cuánto me queda?","clave":{"t":"igual"}}
+{"id":"KI-es-050","lang":"es","clase":"trampa","libro":"T2","q":"¿puedo gastar 25 cada semana?","clave":{"t":"igual"}}
+{"id":"KI-es-051","lang":"es","clase":"trampa","libro":"T3","q":"gasté 40 en 2 kilos de carne","clave":{"t":"igual"}}
+{"id":"KI-es-052","lang":"es","clase":"trampa","libro":"T1","q":"¿puedo gastar 70 y 30 más?","clave":{"t":"igual"}}
+{"id":"KI-es-053","lang":"es","clase":"trampa","libro":"T2","q":"¿puedo dejar una propina de 10?","clave":{"t":"igual"}}
+{"id":"KI-es-054","lang":"es","clase":"trampa","libro":"T3","q":"¿puedo comprar 3 pares?","clave":{"t":"igual"}}
+{"id":"KI-en-001","lang":"en","clase":"con","libro":"T4","q":"can I spend 300 on 4 kilos of cheese?","clave":{"t":"bien","si":true,"resto":159700,"sin":228900,"minor":30000,"crudo":-240300}}
+{"id":"KI-en-002","lang":"en","clase":"con","libro":"T4","q":"can I afford 10 pounds of shrimp if it costs 90?","clave":{"t":"bien","si":true,"resto":180700,"sin":249900,"minor":9000,"crudo":179700}}
+{"id":"KI-en-003","lang":"en","clase":"con","libro":"T5","q":"can I spend C$2600 on 2 boxes of tile?","clave":{"t":"bien","si":true,"resto":582400,"sin":1131400,"minor":260000,"crudo":582200}}
+{"id":"KI-en-004","lang":"en","clase":"con","libro":"T4","q":"I want to buy 20 liters of paint for 2100, can I?","clave":{"t":"bien","si":false,"resto":-20300,"sin":48900,"minor":210000,"crudo":-22300}}
+{"id":"KI-en-005","lang":"en","clase":"con","libro":"T5","q":"can I pay 9500 for 12 yards of fabric?","clave":{"t":"bien","si":false,"resto":-107600,"sin":441400,"minor":950000,"crudo":-108800}}
+{"id":"KI-en-006","lang":"en","clase":"con","libro":"T4","q":"is there room to spend 1950 on 3 tons of gravel?","clave":{"t":"bien","si":false,"resto":-5300,"sin":63900,"minor":195000,"crudo":-5600}}
+{"id":"KI-en-007","lang":"en","clase":"con","libro":"T5","q":"if I spend 700 on half a kilo of saffron, where does that leave me?","clave":{"t":"bien","si":true,"resto":772400,"sin":1321400,"minor":70000,"crudo":722400}}
+{"id":"KI-en-008","lang":"en","clase":"con","libro":"T4","q":"can I spend $400 on 5 gallons of oil?","clave":{"t":"bien","si":true,"resto":149700,"sin":218900,"minor":40000,"crudo":149200}}
+{"id":"KI-en-009","lang":"en","clase":"con","libro":"T5","q":"can I spend 900 on 50 kg of cement?","clave":{"t":"bien","si":true,"resto":752400,"sin":1301400,"minor":90000,"crudo":-4247600}}
+{"id":"KI-en-010","lang":"en","clase":"con","libro":"T4","q":"can I afford a 100 mile trip that costs 60?","clave":{"t":"bien","si":true,"resto":183700,"sin":252900,"minor":6000,"crudo":173700}}
+{"id":"KI-en-011","lang":"en","clase":"por","libro":"T4","q":"can I buy 4 kilos of beef at 35 a kilo?","clave":{"t":"bien","si":true,"resto":175700,"sin":244900,"minor":14000,"crudo":186200}}
+{"id":"KI-en-012","lang":"en","clase":"por","libro":"T5","q":"can I buy 6 cases of milk at 400 each?","clave":{"t":"bien","si":true,"resto":602400,"sin":1151400,"minor":240000,"crudo":802400}}
+{"id":"KI-en-013","lang":"en","clase":"por","libro":"T4","q":"can I spend on 5 pounds of cheese at $12 a pound?","clave":{"t":"bien","si":true,"resto":183700,"sin":252900,"minor":6000,"crudo":188500}}
+{"id":"KI-en-014","lang":"en","clase":"por","libro":"T5","q":"can I afford 8 feet of lumber at 1200 per foot?","clave":{"t":"bien","si":false,"resto":-117600,"sin":431400,"minor":960000,"crudo":722400}}
+{"id":"KI-en-015","lang":"en","clase":"por","libro":"T4","q":"can I buy 30 liters of gas at 70 per liter?","clave":{"t":"bien","si":false,"resto":-20300,"sin":48900,"minor":210000,"crudo":182700}}
+{"id":"KI-en-016","lang":"en","clase":"por","libro":"T5","q":"I want 3 bags of rice at 800 a bag, can I?","clave":{"t":"bien","si":true,"resto":602400,"sin":1151400,"minor":240000,"crudo":762400}}
+{"id":"KI-en-017","lang":"en","clase":"por","libro":"T4","q":"can I afford 2 dozen eggs at 15 a dozen?","clave":{"t":"bien","si":true,"resto":186700,"sin":255900,"minor":3000,"crudo":188200}}
+{"id":"KI-en-018","lang":"en","clase":"sin","libro":"T4","q":"I want to drop 12 kilos in 6 months, how much a month?","clave":{"t":"nodinero"}}
+{"id":"KI-en-019","lang":"en","clase":"sin","libro":"T5","q":"I want to run 40 kilometers this month, how much per week?","clave":{"t":"nodinero"}}
+{"id":"KI-en-020","lang":"en","clase":"sin","libro":"T4","q":"can I lift 80 kilos?","clave":{"t":"nodinero"}}
+{"id":"KI-en-021","lang":"en","clase":"sin","libro":"T5","q":"how much more do I need to run 10 km?","clave":{"t":"nodinero"}}
+{"id":"KI-en-022","lang":"en","clase":"sin","libro":"T4","q":"if I swim 500 meters a day, how much is that a month?","clave":{"t":"nodinero"}}
+{"id":"KI-en-023","lang":"en","clase":"sin","libro":"T5","q":"I want to drink 2 liters of water a day, can I?","clave":{"t":"nodinero"}}
+{"id":"KI-en-024","lang":"en","clase":"sin","libro":"T4","q":"I weigh 170 pounds and want to get to 160, how much a month?","clave":{"t":"nodinero"}}
+{"id":"KI-en-025","lang":"en","clase":"trampa","libro":"T4","q":"can I spend 30 thousand?","clave":{"t":"igual"}}
+{"id":"KI-en-026","lang":"en","clase":"trampa","libro":"T5","q":"can I spend 2k?","clave":{"t":"igual"}}
+{"id":"KI-en-027","lang":"en","clase":"trampa","libro":"T6","q":"can I spend 200 on 4 people?","clave":{"t":"igual"}}
+{"id":"KI-en-028","lang":"en","clase":"trampa","libro":"T4","q":"can I spend 80 in 3 days?","clave":{"t":"igual"}}
+{"id":"KI-en-029","lang":"en","clase":"trampa","libro":"T5","q":"can I pay 6 installments of 90?","clave":{"t":"igual"}}
+{"id":"KI-en-030","lang":"en","clase":"trampa","libro":"T6","q":"can I spend 100 British pounds?","clave":{"t":"igual"}}
+{"id":"KI-en-031","lang":"en","clase":"trampa","libro":"T4","q":"how much did I spend on pounds of beef in January?","clave":{"t":"igual"}}
+{"id":"KI-en-032","lang":"en","clase":"trampa","libro":"T5","q":"how much did I spend on 2 kilos of beef?","clave":{"t":"igual"}}
+{"id":"KI-en-033","lang":"en","clase":"trampa","libro":"T6","q":"how much did I spend on gas in January?","clave":{"t":"igual"}}
+{"id":"KI-en-034","lang":"en","clase":"trampa","libro":"T4","q":"can I spend 50 on yard work?","clave":{"t":"igual"}}
+{"id":"KI-en-035","lang":"en","clase":"trampa","libro":"T5","q":"how much have I spent on boxes?","clave":{"t":"igual"}}
+{"id":"KI-en-036","lang":"en","clase":"trampa","libro":"T6","q":"can I spend 120?","clave":{"t":"igual"}}
+{"id":"KI-en-037","lang":"en","clase":"trampa","libro":"T4","q":"can I spend 300 on meat?","clave":{"t":"igual"}}
+{"id":"KI-en-038","lang":"en","clase":"trampa","libro":"T5","q":"can I buy beef at 35 a kilo?","clave":{"t":"igual"}}
+{"id":"KI-en-039","lang":"en","clase":"trampa","libro":"T6","q":"if I save 100 a month, how much do I have in 10 months?","clave":{"t":"igual"}}
+{"id":"KI-en-040","lang":"en","clase":"trampa","libro":"T4","q":"I want to save 600 in 6 months, how much a month?","clave":{"t":"igual"}}
+{"id":"KI-en-041","lang":"en","clase":"trampa","libro":"T5","q":"can I spend 45 on foot care?","clave":{"t":"igual"}}
+{"id":"KI-en-042","lang":"en","clase":"trampa","libro":"T6","q":"what mile am I on?","clave":{"t":"igual"}}
+{"id":"KI-en-043","lang":"en","clase":"trampa","libro":"T4","q":"how much is 200 dollars in cordobas?","clave":{"t":"igual"}}
+{"id":"KI-en-044","lang":"en","clase":"trampa","libro":"T5","q":"can I spend 90 on a pair of shoes?","clave":{"t":"igual"}}
+{"id":"KI-en-045","lang":"en","clase":"trampa","libro":"T6","q":"how much am I short of 500?","clave":{"t":"igual"}}
+{"id":"KI-en-046","lang":"en","clase":"trampa","libro":"T4","q":"how much did I pay for the liter of milk?","clave":{"t":"igual"}}
+{"id":"KI-en-047","lang":"en","clase":"trampa","libro":"T5","q":"how much did I spend on the bottle on January 5?","clave":{"t":"igual"}}
+{"id":"KI-en-048","lang":"en","clase":"trampa","libro":"T6","q":"can I spend 60 on the 12th of this month?","clave":{"t":"igual"}}
+{"id":"KI-en-049","lang":"en","clase":"trampa","libro":"T4","q":"how much do I have left?","clave":{"t":"igual"}}
+{"id":"KI-en-050","lang":"en","clase":"trampa","libro":"T5","q":"can I spend 25 every week?","clave":{"t":"igual"}}
+{"id":"KI-en-051","lang":"en","clase":"trampa","libro":"T6","q":"I spent 40 on 2 kilos of beef","clave":{"t":"igual"}}
+{"id":"KI-en-052","lang":"en","clase":"trampa","libro":"T4","q":"can I spend 70 and 30 more?","clave":{"t":"igual"}}
+{"id":"KI-en-053","lang":"en","clase":"trampa","libro":"T5","q":"can I leave a tip of 10?","clave":{"t":"igual"}}
+{"id":"KI-en-054","lang":"en","clase":"trampa","libro":"T6","q":"can I buy 3 pairs?","clave":{"t":"igual"}}
