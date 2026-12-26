@@ -8,6 +8,7 @@ import androidx.glance.testing.unit.hasText
 import androidx.glance.appwidget.testing.unit.runGlanceAppWidgetUnitTest
 import androidx.test.core.app.ApplicationProvider
 import org.json.JSONObject
+import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -48,12 +49,62 @@ class AsesorShotsTest {
         return Snap.parse(o)
     }
 
+    /** La misma foto fresca, con la respuesta de hoy en el registro. */
+    private fun fotoRespuesta(): Snap {
+        val raw = javaClass.classLoader!!.getResource("widget-sample-es.json")!!.readText()
+        val o = JSONObject(raw)
+        val hoy = LocalDate.now()
+        o.put("at", Instant.now().toString())
+        o.put("month", YearMonth.from(hoy).toString())
+        o.put("hide", false)
+        o.put("lock", false)
+        o.put("pace", JSONObject()
+            .put("status", "ready").put("verdict", "under")
+            .put("spent", 40000).put("expected", 52000).put("projected", 90000).put("income", 150000))
+        o.put("day", JSONObject()
+            .put("due", JSONObject().put("name", "Luz").put("on", hoy.plusDays(1).toString()).put("amt", 8640))
+            .put("yTop", JSONObject().put("name", "Comida fuera").put("amt", 21430)))
+        o.put("respuesta", JSONObject()
+            .put("q", "¿Cómo voy?")
+            .put("verdict", "Vas bien.")
+            .put("note", "Hoy te quedan $1,110.36 con tus pagos ya apartados.")
+            .put("at", "2026-12-25T14:00:00.000Z"))
+        return Snap.parse(o)
+    }
+
     private fun cara(snap: Snap, modo: Int): AsesorFace {
         val ctx = ApplicationProvider.getApplicationContext<Context>()
         return AsesorFace.of(ctx, snap, modo, 7)
     }
 
     private fun ctx(): Context = ApplicationProvider.getApplicationContext()
+
+    @Test fun laRespuestaSeLeeDeLaFoto() {
+        val a = fotoRespuesta().asesor
+        assertEquals("¿Cómo voy?", a?.respQ)
+        assertEquals("Vas bien.", a?.respVerdict)
+        assertEquals("2026-12-25T14:00:00.000Z", a?.respAt)
+    }
+
+    @Test fun laRespuestaMandaHastaQueSeCierra() {
+        val snap = fotoRespuesta()
+        val hoy = LocalDate.now()
+        val abierta = AsesorFace.de(snap, AsesorMode.SHOW, 7, hoy, "")
+        assertEquals(AsesorFace.RESPUESTA, abierta.kind)
+        assertEquals("Vas bien.", abierta.respVerdict)
+        // Cerrada esa respuesta, el vistazo vuelve; con la cifra oculta
+        // o con llave, la respuesta no se enseña.
+        assertEquals(AsesorFace.DATA, AsesorFace.de(snap, AsesorMode.SHOW, 7, hoy, "2026-12-25T14:00:00.000Z").kind)
+        assertEquals(AsesorFace.DATA, AsesorFace.de(snap, AsesorMode.HIDE, 7, hoy, "").kind)
+    }
+
+    @Test fun torreConRespuesta() = runGlanceAppWidgetUnitTest {
+        setContext(ctx())
+        setAppWidgetSize(DpSize(342.dp, 234.dp))
+        provideComposable { Torre(cara(fotoRespuesta(), AsesorMode.SHOW)) }
+        onNode(hasTestTag("w-respuesta")).assert(hasText("Vas bien."))
+        onNode(hasTestTag("w-nombre")).assert(hasText("Asesor de Faro"))
+    }
 
     @Test fun torreConDia() = runGlanceAppWidgetUnitTest {
         setContext(ctx())

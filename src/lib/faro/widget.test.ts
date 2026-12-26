@@ -7,6 +7,8 @@ import { netBalance, addLent } from "./debts.ts";
 import { addLoan } from "./loans.ts";
 import { addReading, putCard, cardsOf } from "./cards.ts";
 import { buildWidgetSnapshot, savingsOf, shiftKey, widgetHide } from "./widget.ts";
+import { appendEntry } from "./askrecord.ts";
+import type { AskEntry } from "./types.ts";
 import { quedaFigure } from "./queda.ts";
 import type { Line, LedgerState } from "./types.ts";
 
@@ -44,6 +46,10 @@ function ledger(): LedgerState {
   s = putCard(s, { ...cardsOf(s).find((c) => c.id === "card-paypal")!, last4: "4321" });
   return s;
 }
+
+const askEntry = (p: Partial<AskEntry> & Pick<AskEntry, "id" | "day" | "at">): AskEntry => ({
+  q: "¿Cómo voy?", verdict: "Vas bien.", note: "Hoy te quedan $128.45.", key: { family: "queda", source: [] }, figures: [], currency: "USD", ...p,
+});
 
 describe("widget snapshot", () => {
   const s = ledger();
@@ -123,6 +129,19 @@ describe("widget snapshot", () => {
     assert.equal(text.includes("4321"), false);
     assert.equal(text.includes("Ana"), false);
     assert.equal(text.includes("Banco"), false);
+  });
+
+  it("la respuesta del Asesor (2b): solo la última de hoy viaja", () => {
+    assert.equal(snap.respuesta, null); // sin registro, sin respuesta
+    const ayer = appendEntry(s, askEntry({ id: "r-ayer", day: "2026-11-05", at: "2026-11-05T10:00:00.000Z", verdict: "Vas mal." }));
+    assert.equal(buildWidgetSnapshot(ayer, "es", { today: TODAY, hide: false, lock: false }).respuesta, null);
+    const hoy = appendEntry(ayer, askEntry({ id: "r-hoy1", day: TODAY, at: "2026-11-06T09:00:00.000Z", verdict: "Vas bien." }));
+    const hoy2 = appendEntry(hoy, askEntry({ id: "r-hoy2", day: TODAY, at: "2026-11-06T15:30:00.000Z", q: "¿Cuánto debo?", verdict: "Debes $960.73.", note: null }));
+    const r = buildWidgetSnapshot(hoy2, "es", { today: TODAY, hide: false, lock: false }).respuesta;
+    assert.equal(r?.verdict, "Debes $960.73.");
+    assert.equal(r?.q, "¿Cuánto debo?");
+    assert.equal(r?.note, "");
+    assert.equal(r?.at, "2026-11-06T15:30:00.000Z");
   });
 
   it("hide amounts: own choice wins, otherwise it follows the fingerprint lock", () => {

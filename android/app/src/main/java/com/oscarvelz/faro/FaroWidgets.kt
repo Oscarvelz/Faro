@@ -369,13 +369,17 @@ class Snap(
             curs = (o.optJSONArray("curs")?.let { a -> (0 until a.length()).mapNotNull { a.optString(it).takeIf { s -> s.isNotEmpty() } } } ?: emptyList()),
             pace = o.optJSONObject("pace")?.let { Pace(it.optString("status"), it.optString("verdict"), it.optLong("spent"), it.optLong("expected"), it.optLong("projected"), it.optLong("income")) },
             spent = if (o.has("spent")) o.optLong("spent") else o.optLong("spend"),
-            asesor = if (!o.has("day") && !o.has("asesorName")) null else AsesorSnap(
+            asesor = if (!o.has("day") && !o.has("asesorName") && !o.has("respuesta")) null else AsesorSnap(
                 name = o.optString("asesorName").ifBlank { null },
                 dueName = o.optJSONObject("day")?.optJSONObject("due")?.optString("name")?.ifBlank { null },
                 dueOn = o.optJSONObject("day")?.optJSONObject("due")?.optString("on")?.ifBlank { null },
                 dueAmt = o.optJSONObject("day")?.optJSONObject("due")?.let { if (it.isNull("amt")) null else it.optLong("amt") },
                 topName = o.optJSONObject("day")?.optJSONObject("yTop")?.optString("name")?.ifBlank { null },
                 topAmt = o.optJSONObject("day")?.optJSONObject("yTop")?.let { if (it.isNull("amt")) null else it.optLong("amt") },
+                respQ = o.optJSONObject("respuesta")?.optString("q")?.ifBlank { null },
+                respVerdict = o.optJSONObject("respuesta")?.optString("verdict")?.ifBlank { null },
+                respNote = o.optJSONObject("respuesta")?.optString("note") ?: "",
+                respAt = o.optJSONObject("respuesta")?.optString("at") ?: "",
             ),
         )
     }
@@ -387,6 +391,10 @@ class AsesorSnap(
     val name: String?,
     val dueName: String?, val dueOn: String?, val dueAmt: Long?,
     val topName: String?, val topAmt: Long?,
+    /** La respuesta del Asesor (Tiempo 2b): el último intercambio de hoy
+     *  del registro, compuesto por la página. Vacía en fotos viejas. */
+    val respQ: String? = null, val respVerdict: String? = null,
+    val respNote: String = "", val respAt: String = "",
 )
 
 /* ---------- words and numbers ---------- */

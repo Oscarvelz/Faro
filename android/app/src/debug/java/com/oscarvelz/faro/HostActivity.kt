@@ -232,6 +232,10 @@ class HostActivity : Activity() {
             val caraOk = when (cara) {
                 "barra" -> textos.any { it.contains("$") } && pregunta == null && resumen == null && dentroOk
                 "cifra" -> textos.any { it.contains("$") } && textos.any { it.contains("PUEDES GASTAR") } && pregunta == null && dentroOk
+                "respuesta" -> textos.any { it.contains("Asesor de Faro") } &&
+                    textos.any { it.contains("Vas bien") } &&
+                    textos.any { it.contains("¿Cómo voy?") } &&
+                    pregunta != null && textos.none { it.contains("PUEDES GASTAR") } && dentroOk
                 else -> {
                     val diaOk = if (conDia) {
                         resumen != null &&

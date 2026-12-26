@@ -17,7 +17,12 @@ import androidx.glance.Image
 import androidx.glance.ImageProvider
 import androidx.glance.LocalContext
 import androidx.glance.LocalSize
+import androidx.glance.action.ActionParameterKey
+import androidx.glance.action.ActionParameters
+import androidx.glance.action.actionParametersOf
 import androidx.glance.action.clickable
+import androidx.glance.appwidget.action.ActionCallback
+import androidx.glance.appwidget.action.actionRunCallback
 import androidx.glance.appwidget.action.actionStartActivity
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetManager
@@ -25,6 +30,8 @@ import androidx.glance.appwidget.GlanceAppWidgetReceiver
 import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.cornerRadius
 import androidx.glance.appwidget.provideContent
+import androidx.glance.appwidget.updateAll
+import androidx.glance.layout.defaultWeight
 import androidx.glance.background
 import androidx.glance.layout.Alignment
 import androidx.glance.layout.Box
@@ -101,22 +108,30 @@ data class AsesorFace(
     val hourText: String = "",
     /** La luciérnaga: algo amaneció sin caer en la cola del Asesor. */
     val luciernaga: Boolean = false,
+    /** La respuesta del Asesor (Tiempo 2b), cuando la cara es RESPUESTA. */
+    val respQ: String = "",
+    val respVerdict: String = "",
+    val respNote: String = "",
+    val respAt: String = "",
 ) {
     companion object {
         const val DATA = 0
         const val SIN_DATO = 1
         const val SIN_FOTO = 2
         const val CON_LLAVE = 3
+        const val RESPUESTA = 4
 
         fun of(ctx: Context, snap: Snap?, mode: Int, appWidgetId: Int): AsesorFace {
-            val f = de(snap, mode, appWidgetId, LocalDate.now())
+            val vista = ctx.getSharedPreferences("faro-widget", Context.MODE_PRIVATE)
+                .getString("aresp_vista", "") ?: ""
+            val f = de(snap, mode, appWidgetId, LocalDate.now(), vista)
             return if (f.kind == DATA && AsesorCola.amanecidoSinCaer(ctx)) f.copy(luciernaga = true) else f
         }
 
         /** La cara contra un hoy dado: la medianoche se prueba aquí, con
          *  el mismo snap y dos hoy distintos, sin pedirle al reloj de la
          *  lupa lo que el reloj del sistema no le promete. */
-        fun de(snap: Snap?, mode: Int, appWidgetId: Int, today: LocalDate): AsesorFace {
+        fun de(snap: Snap?, mode: Int, appWidgetId: Int, today: LocalDate, respVista: String = ""): AsesorFace {
             if (snap == null) {
                 return AsesorFace(SIN_FOTO, false, "Asesor de Faro", mode, "", null, null, null, "asesor", null, null, "", appWidgetId)
             }
@@ -165,7 +180,7 @@ data class AsesorFace(
                 if (en) "$h12:$mm ${if (z.hour < 12) "AM" else "PM"}"
                 else "$h12:$mm ${if (z.hour < 12) "a. m." else "p. m."}"
             }.getOrDefault("")
-            return AsesorFace(
+            val base = AsesorFace(
                 kind = DATA, en = en, name = name, mode = mode,
                 figure = if (hidden) "• • • •" else Fmt.money(snap.left, snap.cur),
                 hourText = hourText,
@@ -178,6 +193,19 @@ data class AsesorFace(
                 daysText = daysText,
                 appWidgetId = appWidgetId,
             )
+            // La respuesta (2b): la última de hoy manda sobre el vistazo
+            // hasta que la persona la cierra; con la cifra oculta no se
+            // enseña, porque una respuesta nombra dinero.
+            if (mode == AsesorMode.SHOW && a?.respVerdict != null && a.respAt.isNotEmpty() && a.respAt > respVista) {
+                return base.copy(
+                    kind = RESPUESTA,
+                    respQ = a.respQ ?: "",
+                    respVerdict = a.respVerdict,
+                    respNote = a.respNote,
+                    respAt = a.respAt,
+                )
+            }
+            return base
         }
 
         private fun relDay(iso: String, today: LocalDate, en: Boolean): String {
@@ -576,6 +604,9 @@ fun Torre(face: AsesorFace) {
                 Spacer(GlanceModifier.height(12.dp))
                 AskPill(face, p)
             }
+            AsesorFace.RESPUESTA -> {
+                RespuestaCara(face, p)
+            }
             else -> {
                 QuedaRow(face, p, conCifra = true)
                 Spacer(GlanceModifier.height(12.dp))
@@ -587,6 +618,70 @@ fun Torre(face: AsesorFace) {
                 }
             }
         }
+    }
+}
+
+/** El cierre de la respuesta (2b): la persona la vio y la torre vuelve
+ *  al vistazo. Se guarda la marca de la respuesta cerrada, no un
+ *  interruptor: la próxima respuesta, más nueva, se enseña sola. */
+class RespuestaFuera : ActionCallback {
+    override suspend fun onAction(context: Context, appWidgetId: Int, parameters: ActionParameters) {
+        val at = parameters[AtKey] ?: ""
+        context.getSharedPreferences("faro-widget", Context.MODE_PRIVATE)
+            .edit().putString("aresp_vista", at).commit()
+        AsesorWidget().updateAll(context)
+    }
+    companion object { val AtKey = ActionParameterKey<String>("respAt") }
+}
+
+/** La cara de la respuesta (2b, la escena de la maqueta v30): el eco de
+ *  la pregunta con su cierre, el veredicto y la cuenta, y la caja de
+ *  preguntar debajo. Tocar la respuesta abre el Asesor en la app. */
+@Composable
+private fun RespuestaCara(face: AsesorFace, p: Paleta) {
+    val ctx = LocalContext.current
+    Column {
+        Spacer(GlanceModifier.height(10.dp))
+        Row(modifier = GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text = face.respQ,
+                style = TextStyle(color = ColorProvider(p.ink2), fontSize = 13.5.sp),
+                modifier = GlanceModifier.defaultWeight(),
+            )
+            Box(
+                modifier = GlanceModifier.size(26.dp)
+                    .clickable(actionRunCallback<RespuestaFuera>(
+                        actionParametersOf(RespuestaFuera.AtKey to face.respAt))),
+                contentAlignment = Alignment.Center,
+            ) {
+                Image(
+                    provider = ImageProvider(R.drawable.ic_w_x),
+                    contentDescription = if (face.en) "Dismiss" else "Cerrar",
+                    modifier = GlanceModifier.size(15.dp),
+                    colorFilter = ColorFilter.tint(ColorProvider(p.muted)),
+                )
+            }
+        }
+        Column(
+            modifier = GlanceModifier.fillMaxWidth()
+                .clickable(actionStartActivity(openGo(ctx, "asesor"))),
+        ) {
+            Spacer(GlanceModifier.height(8.dp))
+            Text(
+                text = face.respVerdict,
+                style = TextStyle(color = ColorProvider(p.ink), fontSize = 19.sp, fontWeight = FontWeight.Bold),
+                modifier = GlanceModifier.semantics { testTag = "w-respuesta" },
+            )
+            if (face.respNote.isNotEmpty()) {
+                Spacer(GlanceModifier.height(4.dp))
+                Text(
+                    text = face.respNote,
+                    style = TextStyle(color = ColorProvider(p.ink2), fontSize = 12.5.sp),
+                )
+            }
+        }
+        Spacer(GlanceModifier.height(12.dp))
+        AskPill(face, p)
     }
 }
 

@@ -15,7 +15,7 @@
  *   must never read a new figure under the old label.
  */
 import { dateFmt } from "./datefmt";
-import { categorySlices, summarize } from "./engine";
+import { categorySlices, inView, isSpendLine, lineDay, summarize } from "./engine";
 import { keptTotal } from "./funds";
 import { modeOf, type Mode } from "./mode";
 import { paceReading } from "./patron";
@@ -24,6 +24,7 @@ import { savingsStock } from "./savings";
 import { duesWindow } from "./dues";
 import { todaySpend } from "./today";
 import { quedaFigure } from "./queda";
+import { askRecordOf } from "./askrecord";
 import { makeNamer } from "./defaults";
 import { monthKey } from "./money";
 import { netBalance } from "./debts";
@@ -32,7 +33,7 @@ import type { Lang, LedgerState } from "./types";
 
 /** Where a tap on the widget lands (routed by the web app, see components/faro/widget-host.tsx). */
 export type WidgetGo =
-  | "desk" | "pagos" | "cobros" | "add-in" | "add-out" | "tools" | "stats"
+  | "desk" | "pagos" | "cobros" | "add-in" | "add-out" | "tools" | "stats" | "asesor"
   | "income" | "fixed" | "variable" | "shops" | "subs"
   | "vault-save" | "vault-meta" | "vault-retiro" | "vault-emergencia" | "vault-owed" | "vault-owe" | "vault-loans";
 
@@ -46,6 +47,28 @@ export type WidgetDue = { name: string; kind: "cuota" | "card" | "loan"; on: str
 export type WidgetPace = { status: "learning" | "ready"; verdict: "under" | "on" | "over" | null; spent: number; expected: number; projected: number; income: number };
 export type WidgetCat = { name: string; amt: number; prev: number; save: boolean; go: WidgetGo };
 export type WidgetFlow = { key: string; label: string; inn: number; out: number };
+/** La bandeja del Día del widget del Asesor (Tiempo 1): «Tu día en breve» se
+ *  compone AQUÍ, en la web, y la carcasa solo la pinta — la costura de
+ *  siempre. `due` es el primer vencimiento de la ventana (el mismo que
+ *  encabeza `dues`) y viaja siempre, como su aviso. `yTop` es la categoría
+ *  de mayor gasto de AYER (Σ isSpendLine de ese día, en moneda de vista):
+ *  un dato de cara, y fuera de Ritmo viaja null, como las categorías. */
+export type WidgetDay = {
+  due: { name: string; on: string; amt: number | null } | null;
+  yTop: { name: string; amt: number } | null;
+};
+/** La respuesta del Asesor dentro del widget (Tiempo 2b): el último
+ *  intercambio del registro de preguntas (askrecord) del día de la foto,
+ *  tal como se presentó en la app — su eco, su veredicto y su nota. La
+ *  torre la pinta en su cara de respuesta hasta que la persona la cierra;
+ *  una respuesta de otro día no viaja: la torre no enseña respuestas
+ *  viejas como si fueran de hoy. Una foto vieja no la trae. */
+export type WidgetRespuesta = {
+  q: string;
+  verdict: string;
+  note: string;
+  at: string;
+};
 /** La naturaleza de un bolsillo en la foto (1.3.291, oleada 5 del modelo de ahorros,
  *  §4.5): la luz que el shell pinta junto al nombre — disco lleno «aparte», anillo
  *  «saldo», disco gris «sin-declarar» (el código de §7). Viaja solo cuando TODAS las
@@ -159,6 +182,18 @@ export type WidgetSnapshot = {
   /** 1.3.248: el patrón de ritmo, calculado por patron.paceReading sobre el libro
    *  ya filtrado por la puerta anti-fuga (su isOut lleva el mismo !rest). */
   pace: WidgetPace;
+  /** El nombre del Asesor elegido por la persona: vive en su CUENTA, no en
+   *  el libro (advisorname.ts), y llega por opts porque la foto solo recibe
+   *  el libro. La cabecera del widget lo enseña solo; sin nombre, la
+   *  carcasa compone «Asesor de Faro» por el idioma de la foto — la misma
+   *  regla de askTitle (1.3.1053). Una foto vieja no lo trae. */
+  asesorName: string | null;
+  /** La bandeja del Día (widget del Asesor, Tiempo 1). Una foto vieja no
+   *  la trae y la carcasa pinta la torre sin bandeja. */
+  day: WidgetDay;
+  /** La respuesta del Asesor (Tiempo 2b): el último intercambio de hoy
+   *  del registro, o null cuando hoy no se ha preguntado nada. */
+  respuesta: WidgetRespuesta | null;
 };
 
 const SAVINGS = "savings";
@@ -227,7 +262,7 @@ export function savingsOf(state: LedgerState, key: string, lang: Lang) {
 
 const goOfPocket = (id: string): WidgetGo => (id.endsWith(".meta") ? "vault-meta" : id.endsWith(".retiro") ? "vault-retiro" : id.endsWith(".emergencia") ? "vault-emergencia" : "vault-save");
 
-export type WidgetOptions = { today: string; hide: boolean; lock: boolean; now?: string };
+export type WidgetOptions = { today: string; hide: boolean; lock: boolean; now?: string; asesorName?: string | null };
 
 /** The snapshot for the calendar month of `today` (YYYY-MM-DD), whatever month the screen is showing. */
 /** 1.3.377: los tipos de notificación EFECTIVOS de un libro — el maestro
@@ -341,6 +376,39 @@ export function buildWidgetSnapshot(state: LedgerState, lang: Lang, opts: Widget
   }
   const longMonth = dateFmt(loc, { month: "long", timeZone: "UTC" }).format(mid(key));
 
+  // La bandeja del Día (widget del Asesor, Tiempo 1): el primer vencimiento
+  // de la ventana y el mayor gasto de ayer por categoría. Ayer se lee con
+  // lineDay (el día efectivo de la línea) y el gasto verdadero (isSpendLine),
+  // sumado en moneda de vista con inView — ninguna segunda verdad.
+  const yDate = new Date(`${today}T12:00:00Z`);
+  yDate.setUTCDate(yDate.getUTCDate() - 1);
+  const yesterday = yDate.toISOString().slice(0, 10);
+  let yTop: WidgetDay["yTop"] = null;
+  if (ritmoUp) {
+    const byCat = new Map<string, number>();
+    for (const l of state.months[yesterday.slice(0, 7)]?.lines ?? []) {
+      if (!l.active || lineDay(l) !== yesterday || !isSpendLine(state.structure, l)) continue;
+      byCat.set(l.categoryId, (byCat.get(l.categoryId) ?? 0) + inView(l, display, rateE4));
+    }
+    let bestId = "";
+    let bestAmt = 0;
+    for (const [id, amt] of byCat) if (amt > bestAmt) { bestId = id; bestAmt = amt; }
+    if (bestId) yTop = { name: names.cat(bestId) || "—", amt: bestAmt };
+  }
+  const day: WidgetDay = {
+    due: dues.length ? { name: dues[0].name, on: dues[0].on, amt: dues[0].amt } : null,
+    yTop,
+  };
+
+  // La respuesta del Asesor (Tiempo 2b): el registro de preguntas ya
+  // guarda cada intercambio tal como se presentó; la foto lleva solo
+  // el último de HOY, el día de la foto.
+  let respuesta: WidgetRespuesta | null = null;
+  for (const e of askRecordOf(state)) {
+    if (e.day !== today) continue;
+    if (!respuesta || e.at > respuesta.at) respuesta = { q: e.q, verdict: e.verdict, note: e.note ?? "", at: e.at };
+  }
+
   return {
     v: 1,
     at: opts.now ?? new Date().toISOString(),
@@ -438,6 +506,9 @@ export function buildWidgetSnapshot(state: LedgerState, lang: Lang, opts: Widget
       if (ritmoUp) return { pace: { status: "learning" as const, verdict: null, spent: r.spentMinor, expected: r.expectedMinor, projected: 0, income: s.income } };
       return { pace: { status: "learning" as const, verdict: null, spent: 0, expected: 0, projected: 0, income: 0 } };
     })(),
+    asesorName: (opts.asesorName ?? "").trim() || null,
+    day,
+    respuesta,
   };
 }
 

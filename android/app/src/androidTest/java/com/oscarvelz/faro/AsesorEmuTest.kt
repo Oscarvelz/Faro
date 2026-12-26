@@ -30,7 +30,7 @@ class AsesorEmuTest {
     private val appCtx: Context get() = InstrumentationRegistry.getInstrumentation().targetContext
 
     /** La foto fresca del libro de la maqueta, la misma de la lupa. */
-    private fun semilla() {
+    private fun semilla(conRespuesta: Boolean = false) {
         val raw = instr.context.assets.open("widget-sample-es.json").bufferedReader().readText()
         val o = JSONObject(raw)
         val hoy = LocalDate.now()
@@ -44,6 +44,11 @@ class AsesorEmuTest {
         o.put("day", JSONObject()
             .put("due", JSONObject().put("name", "Luz").put("on", hoy.plusDays(1).toString()).put("amt", 8640))
             .put("yTop", JSONObject().put("name", "Comida fuera").put("amt", 21430)))
+        if (conRespuesta) o.put("respuesta", JSONObject()
+            .put("q", "¿Cómo voy?")
+            .put("verdict", "Vas bien.")
+            .put("note", "Hoy te quedan $1,110.36 con tus pagos ya apartados, y a 10 días de cerrar el mes tu ritmo no te pasa de ahí.")
+            .put("at", Instant.now().toString()))
         FaroWidgets.save(appCtx, o.toString())
     }
 
@@ -137,6 +142,20 @@ class AsesorEmuTest {
         try {
             // La cifra a la suya: 160×110 de celda, con su acolchado.
             ventana("asesor-cifra-day", oscuro = false, conDia = false, alto = 126, corta = 0, ancho = 176, cara = "cifra")
+        } finally {
+            instr.uiAutomation.dropShellPermissionIdentity()
+        }
+    }
+
+    @Test
+    fun respuestaEnLaTorre() {
+        // La semilla con la respuesta de hoy: la torre la pinta en su
+        // cara (el acto la verifica por sus textos y su orden).
+        semilla(conRespuesta = true)
+        shell("cmd appwidget grantbind --package ${appCtx.packageName} --user 0")
+        instr.uiAutomation.adoptShellPermissionIdentity("android.permission.BIND_APPWIDGET")
+        try {
+            ventana("asesor-respuesta-night", oscuro = true, conDia = false, alto = 250, corta = 0, cara = "respuesta")
         } finally {
             instr.uiAutomation.dropShellPermissionIdentity()
         }
