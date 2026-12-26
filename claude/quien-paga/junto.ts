@@ -1,0 +1,4 @@
+/* TODO LO PROPUESTO, JUNTO, con `quien-paga` delante de ../mayores-2/junto.ts. Hace falta ../lineas-2/hook.mjs. */
+import type { Toma } from "../segundos/fila.ts"; import { Charla74, junto74 } from "../mayores-2/junto.ts"; import { quienPaga } from "./pieza.ts"; type A = "es" | "en"; type Z = { r: any; de: string; entera?: string };
+export function junto75(q: string, a: A, h: string, l: any, dice: (q: string) => any): Toma { return quienPaga(q, a, h, l) ?? junto74(q, a, h, l, dice); }
+export class Charla75 extends Charla74 { turno(q: string): Z { const s = this as any, x = s.modo === "todo" ? (quienPaga(q, s.a, s.h, s.l) as any) : null; if (!x) return super.turno(q); s.ult = null; s.compra = null; s.duda = null; s.espera = false; const r = { via: "pieza", kind: "answer", v: x.respuesta }; s.hilo.anota(q, r); return { r, de: x.de }; } }
