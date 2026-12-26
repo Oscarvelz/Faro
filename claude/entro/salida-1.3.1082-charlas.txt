@@ -1,0 +1,9 @@
+ T7-0346 | ¿cuánto me entró desde noviembre? | motor → entro · cuanto: Desde noviembre de 2026, hasta hoy, entraron $9,382 (5 ingresos).
+ T7-0398 | ¿cuánto me entró desde noviembre? | motor → entro · cuanto: Desde noviembre de 2026, hasta hoy, entraron $9,382 (5 ingresos).
+ T7-0452 | ¿cuánto me entró desde noviembre? | motor → entro · cuanto: Desde noviembre de 2026, hasta hoy, entraron $11,394 (6 ingresos).
+ T7-0506 | ¿cuánto me entró desde noviembre? | motor → entro · cuanto: Desde noviembre de 2026, hasta hoy, entraron $17,822 (9 ingresos).
+ T7-1346 | ¿cuánto me entró desde noviembre? | motor → entro · cuanto: Desde noviembre de 2026, hasta hoy, entraron C$42,360 (10 ingresos).
+ T7-1398 | ¿cuánto me entró desde noviembre? | motor → entro · cuanto: Desde noviembre de 2026, hasta hoy, entraron C$46,824 (11 ingresos).
+ T7-1452 | ¿cuánto me entró desde noviembre? | motor → entro · cuanto: Desde noviembre de 2026, hasta hoy, entraron C$56,058 (13 ingresos).
+ T7-1506 | ¿cuánto me entró desde noviembre? | motor → entro · cuanto: Desde noviembre de 2026, hasta hoy, entraron C$95,892 (21 ingresos).
+6224 turnos; cambian 8
