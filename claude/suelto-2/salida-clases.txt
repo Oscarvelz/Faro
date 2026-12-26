@@ -1,0 +1,30 @@
+en hilo j          {"falso":1,"bien":1,"mudo":1,"otra pregunta":1}
+en hilo m          {"falso":1,"bien":1,"mudo":1,"otra pregunta":1}
+en hilo v          {"bien":3,"mudo":1}
+en mayor j         {"bien":3,"mudo":1,"falso":1}
+en mayor m         {"bien":3,"mudo":1,"falso":1}
+en mayor v         {"bien":4,"mudo":1}
+en menos j         {"mudo":2,"bien":1}
+en menos m         {"mudo":3}
+en menos v         {"bien":3}
+en que j           {"falso":3,"otra pregunta":2,"mudo":5,"bien":2}
+en que m           {"falso":3,"otra pregunta":2,"mudo":5,"bien":2}
+en que v           {"falso":2,"bien":5,"otra pregunta":1,"mudo":4}
+en total j         {"mudo":4,"bien":2}
+en total m         {"mudo":5,"bien":1}
+en total v         {"mudo":3,"bien":3}
+es hilo j          {"falso":3,"bien":1}
+es hilo m          {"otra pregunta":1,"bien":1,"falso":2}
+es hilo v          {"bien":4}
+es mayor j         {"bien":2,"otra pregunta":1,"mudo":1,"falso":1}
+es mayor m         {"bien":2,"otra pregunta":1,"mudo":1,"falso":1}
+es mayor v         {"bien":4,"otra pregunta":1}
+es menos j         {"mudo":1,"bien":2}
+es menos m         {"mudo":2,"falso":1}
+es menos v         {"bien":3}
+es que j           {"falso":3,"otra pregunta":5,"mudo":2,"bien":2}
+es que m           {"falso":4,"otra pregunta":5,"mudo":2,"bien":1}
+es que v           {"bien":5,"falso":2,"otra pregunta":4,"mudo":1}
+es total j         {"bien":3,"mudo":1,"falso":2}
+es total m         {"bien":3,"mudo":1,"falso":2}
+es total v         {"bien":4,"mudo":1,"falso":1}
