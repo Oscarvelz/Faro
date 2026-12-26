@@ -1,0 +1,25 @@
+ ! T1 ¿cuánto entró en octubre, cuánto gasté y cuánto quedó? | declarada: falta: 3 | dobles-2 · normal+normal+normal (¿cuánto entró en octubre? + ¿cuánto gasté en octubre? + ¿cuánto quedó en octubre?): En octubre de 2026 entraron C$16,819 (6 ingresos). En octubre de 2026 gastaste C$11,321 (12 gastos). Lo otro («cuánto quedó») no te lo he contestado.
+ ! T4 how much did I pay for rent in October and what percent of the total was it? | media: falta: 2 | motor: In October 2026 you spent $640 on Rent (1 expense).
+ ! T6 how much have I spent this month, and last month how much was it? | media: falta: 1 | motor: Last month: you spent $1,559 over 13 entries. The biggest: Personal $562 · Food $558 · Entertainment $285.
+en 1 motor               {"media":19,"bien":4,"mudo":2,"falso":2}
+en 2 kilos-4             {"media":18,"bien":4,"mudo":2,"falso":3}
+en 3 dobles              {"falso":8,"bien":7,"mudo":2,"media":10}
+en 4 con esto            {"bien":25,"media":2}
+en 5 ajeno               {"bien":4}
+en 5 coma                {"bien":4}
+en 5 corta               {"bien":7,"media":1}
+en 5 delante             {"bien":3,"media":1}
+en 5 envuelta            {"bien":4}
+en 5 tres                {"bien":3}
+en 6 trampas             {"igual":24}
+es 1 motor               {"media":20,"bien":5,"falso":2}
+es 2 kilos-4             {"media":19,"bien":5,"falso":3}
+es 3 dobles              {"falso":8,"bien":7,"media":12}
+es 4 con esto            {"bien":26,"declarada":1}
+es 5 ajeno               {"bien":4}
+es 5 coma                {"bien":4}
+es 5 corta               {"bien":8}
+es 5 delante             {"bien":4}
+es 5 envuelta            {"bien":4}
+es 5 tres                {"declarada":1,"bien":2}
+es 6 trampas             {"igual":24}
