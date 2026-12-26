@@ -9964,3 +9964,37 @@ diferencia de las dos bases del porcentaje queda nombrada en su acta
 para el fallo que le toque.
 
 Corrida: 8.010 pruebas, 10 fallos, el conjunto idéntico al de la 1078; tipos en cero.
+
+## 1.3.1080 — «¿Puedo gastar?», con lo programado contado (2026-12-26)
+
+La factibilidad del «¿puedo gastar?» (acta del Constructor sobre la 1076;
+los dos archivos de motor quedaron idénticos en lo vivo tras la 1077 y la
+1078, cotejado por huella, y la pieza compuso limpia sobre la 1079):
+
+- La Enmienda 18, extendida y servida: el veredicto de spendAnswer camina
+  de queda menos lo programado menos el monto. Lo programado y no asentado
+  (el mínimo de la tarjeta por su día, la cuota por su vencimiento) se
+  resta hasta el fin del mes, o hasta el día nombrado si la pregunta lo
+  trae, y la respuesta lleva la pieza «Programado que sale» y nombra los
+  pagos contados. Lo de monto desconocido se nombra y no se resta; la
+  cuota ya asentada en el mes no se cuenta dos veces. Sin nada
+  programado, el comportamiento es el de la base, byte a byte. La nota
+  vieja que afirmaba que los vencimientos «ya están contados en la
+  queda» era falsa para lo no asentado y sale.
+- El día ya no se come el monto: en la intención de gasto el día se
+  extrae de la frase antes de analizar la cifra («puedo gastar 100 el
+  dia 20» conserva su 100 y su día).
+- Un re-clavo con su razón: escudriñio-d clavaba $90.01 contra la
+  aritmética defectuosa; el espécimen trae una Visa con mínimo de $25
+  que vence el día 28, programado y no asentado, y la cifra verdadera
+  bajo la Enmienda 18 es $65.01. El clavo se movió con la razón escrita
+  en la prueba.
+
+Medida del Constructor: batería 4 de 4, tipos en cero, suite con los 9
+de base, par de campo 0 distintas de 4.939 contra su control de la 1076.
+En Canon: la batería y el re-clavo en verde en la composición, tipos en
+cero. Alcance declarado en su acta: la forma inglesa que se escapa a
+historia y las especies del lector de montos son del frente siguiente,
+el lector de montos del motor.
+
+Corrida: 8.014 pruebas, 10 fallos, el conjunto idéntico al de la 1079; tipos en cero.
