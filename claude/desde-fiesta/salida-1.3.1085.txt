@@ -1,0 +1,18 @@
+en 1 motor               {"mudo":4,"falso":18}
+en 2 salio-mas           {"mudo":17,"falso":5}
+en 3 con esto            {"bien":22}
+en 5 antes               {"bien":3}
+en 5 desde               {"bien":9}
+en 5 entre               {"bien":3}
+en 5 fiestas             {"bien":3}
+en 5 semana              {"bien":4}
+en 6 trampas             {"igual":20}
+es 1 motor               {"falso":14,"sin las fechas":3,"mudo":5}
+es 2 salio-mas           {"mudo":17,"falso":4,"sin las fechas":1}
+es 3 con esto            {"bien":21,"falso":1}
+es 5 antes               {"bien":3}
+es 5 desde               {"bien":9}
+es 5 entre               {"bien":3}
+es 5 fiestas             {"bien":2,"falso":1}
+es 5 semana              {"bien":4}
+es 6 trampas             {"igual":20}
