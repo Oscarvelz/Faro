@@ -1,0 +1,95 @@
+motor 1.3.1078
+remesa-al-revés
+  regla: quién ME manda no es a quién le mando yo
+  falla: español 2 de 2 · inglés 2 de 2
+  [N2] ¿quién me manda más remesas? → En este mes le enviaste a: Eulalia $341 (2 envíos).
+  [S2] who sends me the most remittances? → Your biggest remittance goes to Cordelia: C$17,595 in total, at a pace of C$2,932.50 per month with sends.
+paga-que-es-gasto
+  regla: el promedio de lo que ENTRA no es el promedio de lo que se gasta
+  falla: español 5 de 5 · inglés 5 de 5
+  [N1] ¿cuál es el promedio de mis entradas mensuales? → Gastas en promedio C$6,675.40 al mes, medido sobre 15 meses anotados, con este mes a medias — no es el mes en curso disfrazado: es tu media real. El libro nace a medias: su primer mes también va parci
+  [S1] what's my average monthly pay? → You spend $901.93 a month on average, measured over 15 recorded months, with this month partial — not the current month in disguise: your real mean.
+categorías-que-son-gastos
+  regla: cuántas categorías no es cuántos gastos
+  falla: español 5 de 5 · inglés 0 de 5
+  [N1] ¿cuántas categorías de gasto tengo? → Este mes tienes 11 gastos anotados.
+mando-que-es-deben
+  regla: a cuántas personas les mando dinero no es cuántas me deben
+  falla: español 5 de 5 · inglés 5 de 5
+  [N1] ¿a cuántas personas les mando dinero? → Te deben 2 personas con préstamo vivo.
+  [S1] how many people do I send money to? → 2 people owe you with a live loan.
+ganar-que-es-ahorrar
+  regla: lo que falta por GANAR no es lo que falta por ahorrar, ni «ir bien»
+  falla: español 5 de 5 · inglés 5 de 5
+  [N1] ¿cuánto me falta para ganar 3000 este mes? → Te faltan C$3,000 para llegar a C$3,000: llevas guardado C$0.
+  [S1] how much more do I need to make 3000 this month? → Your life this month cost $955 and $2,974 came in. To be well on your scale: cover that plus air, about $1,098.25 a month. I can make mistakes: this is a reading of your data, not an order.
+antes-que-es-el-día
+  regla: «antes del 10» no es el día 10
+  falla: español 5 de 5 · inglés 5 de 5
+  [N1] ¿cuánto gasté antes del 10 de enero? → El 10 de enero de 2027 salieron C$2,155: Envío C$2,155.
+  [S1] how much did I spend before January 10? → On January 10, 2027 you spent $122: Transfer $122.
+un-día-que-es-un-año
+  regla: «hoy hace un año» es un día, no un año entero
+  falla: español 5 de 5 · inglés 5 de 5
+  [N1] ¿qué gasté hoy hace un año? → En hace un año tienes 139 movimientos de salida, que suman C$80,278.
+  [S1] what did I spend a year ago today? → A year ago: you spent $10,448 over 115 entries. The biggest: Home $3,880 · Entertainment $1,871 · Pets $1,668.
+hoy-que-es-el-mes
+  regla: lo gastado en el día no es lo gastado en el mes
+  falla: español 5 de 5 · inglés 0 de 5
+  [N1] ¿cuánto llevo gastado en lo que va del día? → En este mes gastaste C$4,166 (11 gastos).
+pagado-de-deudas-que-es-gasto
+  regla: lo pagado de las deudas no es todo el gasto del mes, ni un pago que no aparece
+  falla: español 4 de 4 · inglés 4 de 4
+  [N1] ¿cuánto llevo pagado de mis deudas? → En este mes gastaste C$4,166 (11 gastos).
+  [S1] how much have I paid on my debts? → I don't find it paid this month or recorded as a live due: if you paid it outside Faro, record it and the answer changes.
+alquiler-que-es-ingreso
+  regla: «¿a quién le pago el alquiler?»: el alquiler está en el libro y no es un ingreso
+  falla: español 5 de 5 · inglés 0 de 5
+  [N1] ¿a quién le pago el alquiler? → De alquiler no tienes nada anotado en este mes: ningún ingreso de tu libro lo nombra, así que no te doy el ingreso entero del periodo como si fuera eso.
+entró-que-es-this
+  regla: «how much has come in this month?» es una pregunta por ingresos
+  falla: español 0 de 5 · inglés 5 de 5
+  [S1] how much has come in this month? → I have nothing recorded as "this": no category, concept or store in your book carries that name, so I won't hand you your whole spend dressed up as the answer. If you record it under another name, ask
+deuda-negada
+  regla: «suma lo que debo» con una deuda anotada
+  falla: español 0 de 4 · inglés 4 de 4
+  [S1] add up what I owe → You don't have a debt like that in your book: your recorded debts are «Rupert» ($520 left).
+desde-que-es-solo
+  regla: «desde octubre» no es solo octubre
+  falla: español 5 de 5 · inglés 5 de 5
+  [N1] ¿cuánto gasté en café desde octubre? → En octubre de 2026 gastaste C$468 en Café (4 gastos).
+  [S1] how much did I spend on parking since October? → In October 2026 you spent $222 on Parking (3 expenses).
+enero-pagado-que-no
+  regla: el alquiler de enero está pagado en el libro
+  falla: español 4 de 5 · inglés 4 de 5
+  [N1] ¿ya pagué el alquiler de enero? → Todavía no: «Alquiler» sigue por pagar — C$4,800, vence el 24 de febrero de 2027.
+  [S1] did I pay January's rent? → Not yet: "Rent" is still to pay — $690, due February 25, 2027.
+dos-medias
+  regla: lo que se ahorraría al mes dejando X y lo que X cuesta al mes en promedio son la misma cifra
+  falla: español 5 de 5 · inglés 5 de 5
+  [N1] ¿cuánto ahorraría si dejo de gastar en alquiler? → Si dejaras de gastar en eso, juntarías C$1,920 al mes — C$23,040 en un año.
+  [S1] how much would I save if I stop spending on rent? → If you stopped spending on that, you'd keep $276 a month — $3,312 in a year.
+día-sin-mes
+  regla: el día que más gasté EN DICIEMBRE cae en diciembre
+  falla: español 5 de 5 · inglés 5 de 5
+  [N1] ¿qué día gasté más en diciembre? → Tu día más caro fue el 24 de agosto de 2026, con C$4,800 anotados ese día.
+  [S1] what day did I spend the most in December? → Your most expensive day was August 25, 2026, with $690 recorded that day.
+31-de-abril
+  regla: un día que no existe no es un día sin gastos
+  falla: español 5 de 5 · inglés 5 de 5
+  [N1] ¿cuánto gasté el 31 de abril? → El 31 de abril de 2026 no salió nada: no hay gastos anotados ese día.
+  [S1] how much did I spend on April 31? → On April 31, 2026 nothing went out: there is no spending recorded that day.
+internet-que-es-deuda
+  regla: «¿desde cuándo tengo el internet?» no es la antigüedad de las deudas
+  falla: español 2 de 3 · inglés 0 de 3
+  [N1] ¿desde cuándo tengo el internet? → Tus deudas con fecha de inicio, por edad — cubetas de tu libro, sin adjetivos: de más de 90 días: C$2,600 («Fermín»). La de más tiempo: «Fermín», empezó el 12 de octubre de 2026, hace 128 días, y qued
+año-y-medio-que-es-mitad
+  regla: 100 al mes por un año y medio son 1,800
+  falla: español 5 de 5 · inglés 5 de 5
+  [N1] ¿cuánto es 100 al mes por un año y medio? → En 1 año tendrías C$44,040 en tus ahorros: hoy constan C$0 y caben 12 aportes de C$3,670 cada mes (C$44,040).
+  [S1] how much is 100 a month for a year and a half? → Half of $100 is $50.
+solo-lo-primero
+  regla: «¿qué vence este mes?» con dos pagos por salir no es uno
+  falla: español 5 de 5 · inglés 5 de 5
+  [N1] ¿qué vence este mes? → En lo que queda del mes: lo primero que viene es «Internet», el 19 de febrero de 2027, por C$720.
+  [S1] what's due this month? → In what's left of the month: the first thing ahead is "Internet", on February 19, 2027, for $55.

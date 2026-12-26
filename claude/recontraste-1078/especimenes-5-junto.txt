@@ -1,0 +1,43 @@
+motor 1.3.1078
+año-dicho-que-se-cambia
+  regla: «9 de enero de 2026» es de 2026, no de 2027
+  falla: español 0 de 6 · inglés 0 de 6
+fecha-con-barras
+  regla: «4/1/2026» es una fecha, no una división
+  falla: español 0 de 6 · inglés 0 de 6
+tramo-de-dos-meses-que-es-un-día
+  regla: «del 20 de diciembre al 10 de enero» son 22 días
+  falla: español 0 de 6 · inglés 0 de 6
+tramo-de-un-mes-que-es-un-día
+  regla: «del 5 al 16 de noviembre» son 12 días
+  falla: español 0 de 6 · inglés 0 de 6
+dos-meses-que-son-uno
+  regla: «noviembre y diciembre» son dos meses
+  falla: español 0 de 6 · inglés 0 de 6
+de-noviembre-a-enero
+  regla: son tres meses, no el primero
+  falla: español 0 de 6 · inglés 0 de 6
+después-que-es-el-día
+  regla: «después del 20 de enero» no es el día 20
+  falla: español 0 de 6 · inglés 0 de 6
+desde-que-se-corta
+  regla: «desde el 10 de enero» llega hasta hoy, no hasta fin de enero
+  falla: español 0 de 6 · inglés 0 de 6
+últimos-días-que-no-existen
+  regla: «últimos 20 días» es un período, no un gasto llamado «últimos» ni un importe
+  falla: español 0 de 6 · inglés 0 de 6
+primera-semana-que-es-el-mes
+  regla: «la primera semana de enero» no es enero entero
+  falla: español 0 de 6 · inglés 0 de 6
+mitad-de-mes
+  regla: «la segunda mitad de diciembre» no es un gasto ni una división
+  falla: español 0 de 6 · inglés 0 de 6
+trimestre-con-año
+  regla: «el tercer trimestre de 2026» no es la tercera parte de 2026
+  falla: español 0 de 6 · inglés 0 de 6
+semestre
+  regla: «el segundo semestre de 2026» son seis meses
+  falla: español 0 de 6 · inglés 0 de 6
+ingresos-en-un-tramo
+  regla: lo mismo, por el lado de lo que entra
+  falla: español 0 de 6 · inglés 0 de 6

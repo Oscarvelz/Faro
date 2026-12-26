@@ -1,0 +1,2 @@
+ promedio:P-en-0208 | what share of my spending was electricity last month? | otra pregunta → otra pregunta | motor: "Electricity" is 17.1% of your spending this month: $152 of $888. → parte · gasto: In October 2026, "Electricity" was 15.9% of what you spent: $114 of $715.
+14104 filas; cambian 1
