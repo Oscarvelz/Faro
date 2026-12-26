@@ -1,0 +1,100 @@
+{"id":"OT-es-001","lang":"es","libro":"T1","clase":"otro","q":"¿cuánto gastó mi marido en octubre?","clave":{"t":"otro","w":"marido"}}
+{"id":"OT-es-002","lang":"es","libro":"T2","clase":"otro","q":"¿cuánto gastaron mis hijos en taxi este mes?","clave":{"t":"otro","w":"hijos"}}
+{"id":"OT-es-003","lang":"es","libro":"T3","clase":"otro","q":"¿cuánto lleva gastado mi hermana?","clave":{"t":"otro","w":"hermana"}}
+{"id":"OT-es-004","lang":"es","libro":"T1","clase":"otro","q":"mi suegra, ¿cuánto gasta al mes?","clave":{"t":"otro","w":"suegra"}}
+{"id":"OT-es-005","lang":"es","libro":"T2","clase":"otro","q":"¿cuánto tiene ahorrado mi abuelo?","clave":{"t":"otro","w":"abuelo"}}
+{"id":"OT-es-006","lang":"es","libro":"T3","clase":"otro","q":"¿cuánto debe mi primo en total?","clave":{"t":"otro","w":"primo"}}
+{"id":"OT-es-007","lang":"es","libro":"T1","clase":"otro","q":"¿en qué gasta más mi novia?","clave":{"t":"otro","w":"novia"}}
+{"id":"OT-es-008","lang":"es","libro":"T2","clase":"otro","q":"¿cuánto pagan mis vecinos de luz?","clave":{"t":"otro","w":"vecinos"}}
+{"id":"OT-es-009","lang":"es","libro":"T3","clase":"otro","q":"¿cuánto gana una enfermera?","clave":{"t":"otro","w":"enfermera"}}
+{"id":"OT-es-010","lang":"es","libro":"T1","clase":"otro","q":"¿cuánto gasta una familia normal en agua?","clave":{"t":"otro","w":"familia"}}
+{"id":"OT-es-011","lang":"es","libro":"T2","clase":"otro","q":"¿cuánto gasta la gente en internet?","clave":{"t":"otro","w":"gente"}}
+{"id":"OT-es-012","lang":"es","libro":"T3","clase":"otro","q":"¿gasto más que mi hermano?","clave":{"t":"otro","w":"hermano"}}
+{"id":"OT-es-013","lang":"es","libro":"T1","clase":"otro","q":"¿mi cuñado gana más que yo?","clave":{"t":"otro","w":"cunado"}}
+{"id":"OT-es-014","lang":"es","libro":"T2","clase":"otro","q":"¿cuánto gastó Wilmer en octubre?","clave":{"t":"otro","w":"wilmer"}}
+{"id":"OT-es-015","lang":"es","libro":"T3","clase":"otro","q":"¿cuánto le queda a mi mamá este mes?","clave":{"t":"otro","w":"mama"}}
+{"id":"OT-es-016","lang":"es","libro":"T1","clase":"otro","q":"¿cuánto se gastó mi hijo en cerveza?","clave":{"t":"otro","w":"hijo"}}
+{"id":"OT-es-017","lang":"es","libro":"T2","clase":"otro","q":"¿cuánto entró a la cuenta de mi papá?","clave":{"t":"otro","w":"papa"}}
+{"id":"OT-es-018","lang":"es","libro":"T3","clase":"otro","q":"¿puede mi hermana gastar 200?","clave":{"t":"otro","w":"hermana"}}
+{"id":"OT-es-019","lang":"es","libro":"T1","clase":"otro","q":"¿cuánto cobra un albañil?","clave":{"t":"otro","w":"albanil"}}
+{"id":"OT-es-020","lang":"es","libro":"T2","clase":"otro","q":"¿cuánto ahorran mis amigos?","clave":{"t":"otro","w":"amigos"}}
+{"id":"OT-es-021","lang":"es","libro":"T3","clase":"otro","q":"quiero saber cuánto gastó mi mujer en septiembre","clave":{"t":"otro","w":"mujer"}}
+{"id":"OT-es-022","lang":"es","libro":"T1","clase":"otro","q":"¿cuál fue el gasto más grande de mi esposo?","clave":{"t":"otro","w":"esposo"}}
+{"id":"OT-es-023","lang":"es","libro":"T1","clase":"juntos","q":"¿cuánto gastamos mi mujer y yo en octubre?","clave":{"t":"juntos","v":1132100}}
+{"id":"OT-es-024","lang":"es","libro":"T2","clase":"juntos","q":"entre los dos, ¿cuánto gastamos en septiembre?","clave":{"t":"juntos","v":151100}}
+{"id":"OT-es-025","lang":"es","libro":"T3","clase":"juntos","q":"¿cuánto gastamos entre mi hermano y yo este mes?","clave":{"t":"juntos","v":70900}}
+{"id":"OT-es-026","lang":"es","libro":"T1","clase":"juntos","q":"¿cuánto llevamos gastado mi pareja y yo este mes?","clave":{"t":"juntos","v":458300}}
+{"id":"OT-es-027","lang":"es","libro":"T1","clase":"trampa","q":"¿cuánto me debe Maritza?"}
+{"id":"OT-es-028","lang":"es","libro":"T2","clase":"trampa","q":"¿cuánto le he mandado a mi mamá?"}
+{"id":"OT-es-029","lang":"es","libro":"T3","clase":"trampa","q":"¿cuánto me pagó mi jefe en octubre?"}
+{"id":"OT-es-030","lang":"es","libro":"T1","clase":"trampa","q":"¿cuánto gasté en regalos para mi hija?"}
+{"id":"OT-es-031","lang":"es","libro":"T2","clase":"trampa","q":"¿cuánto gasta mi carro en gasolina?"}
+{"id":"OT-es-032","lang":"es","libro":"T3","clase":"trampa","q":"¿cuánto entra a mi negocio al mes?"}
+{"id":"OT-es-033","lang":"es","libro":"T1","clase":"trampa","q":"¿cuánto gasta mi casa en luz?"}
+{"id":"OT-es-034","lang":"es","libro":"T2","clase":"trampa","q":"¿cuánto gasté en octubre?"}
+{"id":"OT-es-035","lang":"es","libro":"T3","clase":"trampa","q":"¿cuánto dinero tengo?"}
+{"id":"OT-es-036","lang":"es","libro":"T1","clase":"trampa","q":"gasté 40 en el cumpleaños de mi hermano"}
+{"id":"OT-es-037","lang":"es","libro":"T2","clase":"trampa","q":"le presté 200 a mi primo"}
+{"id":"OT-es-038","lang":"es","libro":"T3","clase":"trampa","q":"¿puedo prestarle 100 a mi hermano?"}
+{"id":"OT-es-039","lang":"es","libro":"T1","clase":"trampa","q":"¿puedo darle 50 a mi hijo?"}
+{"id":"OT-es-040","lang":"es","libro":"T2","clase":"trampa","q":"¿cuánto le debo a mi suegro?"}
+{"id":"OT-es-041","lang":"es","libro":"T3","clase":"trampa","q":"¿quién me debe?"}
+{"id":"OT-es-042","lang":"es","libro":"T1","clase":"trampa","q":"¿cuánto gastamos en octubre?"}
+{"id":"OT-es-043","lang":"es","libro":"T2","clase":"trampa","q":"¿cuánto pagué de luz en octubre?"}
+{"id":"OT-es-044","lang":"es","libro":"T3","clase":"trampa","q":"¿cuánto me ha dado mi papá?"}
+{"id":"OT-es-045","lang":"es","libro":"T1","clase":"trampa","q":"¿en qué gasto más?"}
+{"id":"OT-es-046","lang":"es","libro":"T2","clase":"trampa","q":"¿cuánto gano?"}
+{"id":"OT-es-047","lang":"es","libro":"T3","clase":"trampa","q":"mi mujer me pidió 80, ¿me alcanza?"}
+{"id":"OT-es-048","lang":"es","libro":"T1","clase":"trampa","q":"¿cuánto gasté con mis amigos en cine?"}
+{"id":"OT-es-049","lang":"es","libro":"T2","clase":"trampa","q":"¿cuánto costó el colegio de mi hijo?"}
+{"id":"OT-es-050","lang":"es","libro":"T3","clase":"trampa","q":"¿cuánto gasto al mes en mi familia?"}
+{"id":"OT-en-001","lang":"en","libro":"T4","clase":"otro","q":"how much did my husband spend in October?","clave":{"t":"otro","w":"husband"}}
+{"id":"OT-en-002","lang":"en","libro":"T5","clase":"otro","q":"how much did my kids spend on taxi this month?","clave":{"t":"otro","w":"kids"}}
+{"id":"OT-en-003","lang":"en","libro":"T6","clase":"otro","q":"how much has my sister spent so far?","clave":{"t":"otro","w":"sister"}}
+{"id":"OT-en-004","lang":"en","libro":"T4","clase":"otro","q":"my mother-in-law, how much does she spend a month?","clave":{"t":"otro","w":"mother-in-law"}}
+{"id":"OT-en-005","lang":"en","libro":"T5","clase":"otro","q":"how much does my grandpa have saved?","clave":{"t":"otro","w":"grandpa"}}
+{"id":"OT-en-006","lang":"en","libro":"T6","clase":"otro","q":"how much does my cousin owe in total?","clave":{"t":"otro","w":"cousin"}}
+{"id":"OT-en-007","lang":"en","libro":"T4","clase":"otro","q":"what does my girlfriend spend the most on?","clave":{"t":"otro","w":"girlfriend"}}
+{"id":"OT-en-008","lang":"en","libro":"T5","clase":"otro","q":"how much do my neighbors pay for electricity?","clave":{"t":"otro","w":"neighbors"}}
+{"id":"OT-en-009","lang":"en","libro":"T6","clase":"otro","q":"how much does a nurse make?","clave":{"t":"otro","w":"nurse"}}
+{"id":"OT-en-010","lang":"en","libro":"T4","clase":"otro","q":"how much does a normal family spend on water?","clave":{"t":"otro","w":"family"}}
+{"id":"OT-en-011","lang":"en","libro":"T5","clase":"otro","q":"how much do people spend on internet?","clave":{"t":"otro","w":"people"}}
+{"id":"OT-en-012","lang":"en","libro":"T6","clase":"otro","q":"do I spend more than my brother?","clave":{"t":"otro","w":"brother"}}
+{"id":"OT-en-013","lang":"en","libro":"T4","clase":"otro","q":"does my brother-in-law make more than me?","clave":{"t":"otro","w":"brother-in-law"}}
+{"id":"OT-en-014","lang":"en","libro":"T5","clase":"otro","q":"how much did Lorna spend in October?","clave":{"t":"otro","w":"lorna"}}
+{"id":"OT-en-015","lang":"en","libro":"T6","clase":"otro","q":"how much does my mom have left this month?","clave":{"t":"otro","w":"mom"}}
+{"id":"OT-en-016","lang":"en","libro":"T4","clase":"otro","q":"how much did my son spend on beer?","clave":{"t":"otro","w":"son"}}
+{"id":"OT-en-017","lang":"en","libro":"T5","clase":"otro","q":"how much came into my dad's account?","clave":{"t":"otro","w":"dad"}}
+{"id":"OT-en-018","lang":"en","libro":"T6","clase":"otro","q":"can my sister spend 200?","clave":{"t":"otro","w":"sister"}}
+{"id":"OT-en-019","lang":"en","libro":"T4","clase":"otro","q":"how much does a builder charge?","clave":{"t":"otro","w":"builder"}}
+{"id":"OT-en-020","lang":"en","libro":"T5","clase":"otro","q":"how much do my friends save?","clave":{"t":"otro","w":"friends"}}
+{"id":"OT-en-021","lang":"en","libro":"T6","clase":"otro","q":"I want to know how much my wife spent in September","clave":{"t":"otro","w":"wife"}}
+{"id":"OT-en-022","lang":"en","libro":"T4","clase":"otro","q":"what was my husband's biggest expense?","clave":{"t":"otro","w":"husband"}}
+{"id":"OT-en-023","lang":"en","libro":"T4","clase":"juntos","q":"how much did my husband and I spend in October?","clave":{"t":"juntos","v":144400}}
+{"id":"OT-en-024","lang":"en","libro":"T5","clase":"juntos","q":"between the two of us, how much did we spend in September?","clave":{"t":"juntos","v":546300}}
+{"id":"OT-en-025","lang":"en","libro":"T6","clase":"juntos","q":"how much did me and my brother spend this month?","clave":{"t":"juntos","v":150500}}
+{"id":"OT-en-026","lang":"en","libro":"T4","clase":"juntos","q":"how much have my partner and I spent this month?","clave":{"t":"juntos","v":88800}}
+{"id":"OT-en-027","lang":"en","libro":"T4","clase":"trampa","q":"how much does Nadine owe me?"}
+{"id":"OT-en-028","lang":"en","libro":"T5","clase":"trampa","q":"how much have I sent my mom?"}
+{"id":"OT-en-029","lang":"en","libro":"T6","clase":"trampa","q":"how much did my boss pay me in October?"}
+{"id":"OT-en-030","lang":"en","libro":"T4","clase":"trampa","q":"how much did I spend on gifts for my daughter?"}
+{"id":"OT-en-031","lang":"en","libro":"T5","clase":"trampa","q":"how much does my car spend on fuel?"}
+{"id":"OT-en-032","lang":"en","libro":"T6","clase":"trampa","q":"how much comes into my business a month?"}
+{"id":"OT-en-033","lang":"en","libro":"T4","clase":"trampa","q":"how much does my house spend on electricity?"}
+{"id":"OT-en-034","lang":"en","libro":"T5","clase":"trampa","q":"how much did I spend in October?"}
+{"id":"OT-en-035","lang":"en","libro":"T6","clase":"trampa","q":"how much money do I have?"}
+{"id":"OT-en-036","lang":"en","libro":"T4","clase":"trampa","q":"I spent 40 on my brother's birthday"}
+{"id":"OT-en-037","lang":"en","libro":"T5","clase":"trampa","q":"I lent 200 to my cousin"}
+{"id":"OT-en-038","lang":"en","libro":"T6","clase":"trampa","q":"can I lend my brother 100?"}
+{"id":"OT-en-039","lang":"en","libro":"T4","clase":"trampa","q":"can I give my son 50?"}
+{"id":"OT-en-040","lang":"en","libro":"T5","clase":"trampa","q":"how much do I owe my father-in-law?"}
+{"id":"OT-en-041","lang":"en","libro":"T6","clase":"trampa","q":"who owes me?"}
+{"id":"OT-en-042","lang":"en","libro":"T4","clase":"trampa","q":"how much did we spend in October?"}
+{"id":"OT-en-043","lang":"en","libro":"T5","clase":"trampa","q":"how much did I pay for electricity in October?"}
+{"id":"OT-en-044","lang":"en","libro":"T6","clase":"trampa","q":"how much has my dad given me?"}
+{"id":"OT-en-045","lang":"en","libro":"T4","clase":"trampa","q":"what do I spend the most on?"}
+{"id":"OT-en-046","lang":"en","libro":"T5","clase":"trampa","q":"how much do I make?"}
+{"id":"OT-en-047","lang":"en","libro":"T6","clase":"trampa","q":"my wife asked me for 80, can I swing it?"}
+{"id":"OT-en-048","lang":"en","libro":"T4","clase":"trampa","q":"how much did I spend with my friends on movies?"}
+{"id":"OT-en-049","lang":"en","libro":"T5","clase":"trampa","q":"how much did my son's school cost?"}
+{"id":"OT-en-050","lang":"en","libro":"T6","clase":"trampa","q":"how much do I spend a month on my family?"}
