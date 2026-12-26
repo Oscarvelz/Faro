@@ -1,0 +1,3 @@
+# Sello A0 · 2026-12-26T04:29:59Z · vocabulario, antes que el examen
+ac4660573eb85ba834270fc35e6aed10320a300576705e0854b510819ab551b3  palabras.ts
+f111bf1067dd689048e86d2b6b8e15ef762f68085fff924508a7a464bb1f9df0  veta.json

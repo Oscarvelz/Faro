@@ -1,0 +1,76 @@
+{"id":"P3-es-001","lang":"es","clase":"resto","libro":"N1","q":"¿cuánto me queda por pagar del alquiler?","clave":{"t":"resto","n":"Alquiler","m":4800,"f":"2027-02-24","salio":false}}
+{"id":"P3-es-002","lang":"es","clase":"resto","libro":"N1","q":"¿qué queda pendiente del agua?","clave":{"t":"resto","n":"Agua","m":260,"f":"2027-02-05","salio":true}}
+{"id":"P3-es-003","lang":"es","clase":"resto","libro":"N2","q":"¿cuánto debo del celular este mes?","clave":{"t":"resto","n":"Teléfono","m":34,"f":"2027-02-20","salio":false}}
+{"id":"P3-es-004","lang":"es","clase":"resto","libro":"N2","q":"oye, ¿cuánto me falta para saldar la renta?","clave":{"t":"resto","n":"Alquiler","m":310,"f":"2027-02-26","salio":false}}
+{"id":"P3-es-005","lang":"es","clase":"resto","libro":"N3","q":"¿cuánto queda por pagar de internet?","clave":{"t":"resto","n":"Internet","m":39,"f":"2027-02-22","salio":false}}
+{"id":"P3-es-006","lang":"es","clase":"resto","libro":"N3","q":"¿cuánto debo del alquiler de este mes?","clave":{"t":"resto","n":"Alquiler","m":280,"f":"2027-02-01","salio":true}}
+{"id":"P3-es-007","lang":"es","clase":"resto","libro":"N3","q":"¿cuánto falta por pagar del agua exactamente?","clave":{"t":"resto","n":"Agua","m":21,"f":"2027-02-27","salio":false}}
+{"id":"P3-es-008","lang":"es","clase":"resto","libro":"N4","q":"¿todavía debo algo del teléfono? ¿cuánto es?","clave":{"t":"resto","n":"Teléfono","m":610,"f":"2027-02-18","salio":false}}
+{"id":"P3-es-009","lang":"es","clase":"resto","libro":"N4","q":"¿cuánto me falta pagar de renta este mes?","clave":{"t":"resto","n":"Alquiler","m":3900,"f":"2027-02-25","salio":false}}
+{"id":"P3-es-010","lang":"es","clase":"resto","libro":"N1b","q":"¿cuánto adeudo del internet?","clave":{"t":"resto","n":"Internet","m":720,"f":"2027-02-19","salio":false}}
+{"id":"P3-es-011","lang":"es","clase":"resto","libro":"N1b","q":"del recibo del agua, ¿cuánto queda por pagar?","clave":{"t":"resto","n":"Agua","m":260,"f":"2027-02-05","salio":true}}
+{"id":"P3-es-012","lang":"es","clase":"resto","libro":"N2p","q":"¿cuánto hay pendiente de la renta?","clave":{"t":"resto","n":"Alquiler","m":310,"f":"2027-02-26","salio":false}}
+{"id":"P3-es-013","lang":"es","clase":"nombrado","libro":"N1b","q":"¿cuánto tengo que pagar de internet en abril?","clave":{"t":"nombrado","n":"Internet","veces":1,"m":720,"otros":["Alquiler","Agua"]}}
+{"id":"P3-es-014","lang":"es","clase":"nombrado","libro":"N3","q":"¿cuánto se va en agua de marzo a junio?","clave":{"t":"nombrado","n":"Agua","veces":4,"m":84,"otros":["Internet","Alquiler"]}}
+{"id":"P3-es-015","lang":"es","clase":"nombrado","libro":"N2p","q":"¿cuánto toca de renta el próximo mes?","clave":{"t":"nombrado","n":"Alquiler","veces":1,"m":310,"otros":["Teléfono"]}}
+{"id":"P3-es-016","lang":"es","clase":"nombrado","libro":"N4","q":"en mayo, ¿cuánto pagaré de teléfono?","clave":{"t":"nombrado","n":"Teléfono","veces":1,"m":610,"otros":["Alquiler"]}}
+{"id":"P3-es-017","lang":"es","clase":"sueltas","libro":"N1","q":"¿qué me van a descontar la próxima semana?","clave":{"t":"lista","a":"2027-02-22","b":"2027-02-28","P":[{"n":"Alquiler","f":"2027-02-24","m":4800}],"m":4800,"D":[{"q":"Fermín","f":"2027-02-28"}],"otros":["Internet","Agua"]}}
+{"id":"P3-es-018","lang":"es","clase":"sueltas","libro":"N3","q":"¿cuánto suma lo que tengo que pagar en marzo?","clave":{"t":"cuanto","a":"2027-03-01","b":"2027-03-31","P":[{"n":"Alquiler","f":"2027-03-01","m":280},{"n":"Internet","f":"2027-03-22","m":39},{"n":"Agua","f":"2027-03-27","m":21}],"m":340,"D":[],"otros":[]}}
+{"id":"P3-es-019","lang":"es","clase":"sueltas","libro":"N2","q":"¿qué me tienen que cobrar de aquí al 28?","clave":{"t":"lista","a":"2027-02-18","b":"2027-02-28","P":[{"n":"Teléfono","f":"2027-02-20","m":34},{"n":"Alquiler","f":"2027-02-26","m":310}],"m":344,"D":[{"q":"Baltazar","f":"2027-02-28"}],"otros":[]}}
+{"id":"P3-es-020","lang":"es","clase":"sueltas","libro":"N4","q":"¿cuánto reservo para los recibos de marzo a abril?","clave":{"t":"cuanto","a":"2027-03-01","b":"2027-04-30","P":[{"n":"Teléfono","f":"2027-03-18","m":610},{"n":"Alquiler","f":"2027-03-25","m":3900},{"n":"Teléfono","f":"2027-04-18","m":610},{"n":"Alquiler","f":"2027-04-25","m":3900}],"m":9020,"D":[{"q":"Hortensia","f":"2027-03-28"},{"q":"Amancio","f":"2027-03-28"},{"q":"Hortensia","f":"2027-04-28"},{"q":"Amancio","f":"2027-04-28"}],"otros":[]}}
+{"id":"P3-es-021","lang":"es","clase":"sueltas","libro":"N1b","q":"¿cuántos pagos se me acumulan en marzo?","clave":{"t":"cuantos","a":"2027-03-01","b":"2027-03-31","P":[{"n":"Agua","f":"2027-03-05","m":260},{"n":"Internet","f":"2027-03-19","m":720},{"n":"Alquiler","f":"2027-03-24","m":4800}],"m":5780,"D":[{"q":"Fermín","f":"2027-03-28"}],"otros":[]}}
+{"id":"P3-es-022","lang":"es","clase":"sueltas","libro":"N3","q":"¿cuál es el recibo más alto que me llega en abril?","clave":{"t":"mayor","a":"2027-04-01","b":"2027-04-30","P":[{"n":"Alquiler","f":"2027-04-01","m":280},{"n":"Internet","f":"2027-04-22","m":39},{"n":"Agua","f":"2027-04-27","m":21}],"m":340,"D":[],"otros":[]}}
+{"id":"P3-es-023","lang":"es","clase":"sueltas","libro":"N2p","q":"¿cuánto se me va de la cuenta la semana que viene?","clave":{"t":"ira","a":"2027-02-22","b":"2027-02-28","P":[{"n":"Alquiler","f":"2027-02-26","m":310}],"m":310,"D":[{"q":"Baltazar","f":"2027-02-28"}],"otros":["Teléfono"]}}
+{"id":"P3-es-024","lang":"es","clase":"sueltas","libro":"N4","q":"¿lo primero que me toca en abril?","clave":{"t":"primero","a":"2027-04-01","b":"2027-04-30","P":[{"n":"Teléfono","f":"2027-04-18","m":610},{"n":"Alquiler","f":"2027-04-25","m":3900}],"m":4510,"D":[{"q":"Hortensia","f":"2027-04-28"},{"q":"Amancio","f":"2027-04-28"}],"otros":[]}}
+{"id":"P3-es-025","lang":"es","clase":"que no cambie","libro":"N1","q":"¿cuánto llevo pagado de alquiler?","clave":{"t":"igual"}}
+{"id":"P3-es-026","lang":"es","clase":"que no cambie","libro":"N3","q":"¿cuánto gasté en agua este mes?","clave":{"t":"igual"}}
+{"id":"P3-es-027","lang":"es","clase":"que no cambie","libro":"N1","q":"¿ya salió el alquiler?","clave":{"t":"igual"}}
+{"id":"P3-es-028","lang":"es","clase":"que no cambie","libro":"N3","q":"¿cuándo toca el agua?","clave":{"t":"igual"}}
+{"id":"P3-es-029","lang":"es","clase":"que no cambie","libro":"N1","q":"¿cuánto me deben todavía?","clave":{"t":"igual"}}
+{"id":"P3-es-030","lang":"es","clase":"que no cambie","libro":"N3","q":"¿a quién le debo?","clave":{"t":"igual"}}
+{"id":"P3-es-031","lang":"es","clase":"que no cambie","libro":"N1","q":"¿cuánto me queda este mes?","clave":{"t":"igual"}}
+{"id":"P3-es-032","lang":"es","clase":"que no cambie","libro":"N3","q":"¿cuánto gasté en internet en enero?","clave":{"t":"igual"}}
+{"id":"P3-es-033","lang":"es","clase":"que no cambie","libro":"N1","q":"¿qué me falta por pagar este mes?","clave":{"t":"igual"}}
+{"id":"P3-es-034","lang":"es","clase":"que no cambie","libro":"N3","q":"¿cuánto cobro en marzo?","clave":{"t":"igual"}}
+{"id":"P3-es-035","lang":"es","clase":"que no cambie","libro":"N1","q":"¿cuánto sube el alquiler?","clave":{"t":"igual"}}
+{"id":"P3-es-036","lang":"es","clase":"que no cambie","libro":"N3","q":"si dejo el internet, ¿cuánto me ahorro al año?","clave":{"t":"igual"}}
+{"id":"P3-es-037","lang":"es","clase":"que no cambie","libro":"N1","q":"¿puedo pagar el alquiler?","clave":{"t":"igual"}}
+{"id":"P3-es-038","lang":"es","clase":"que no cambie","libro":"N3","q":"¿cuánto he gastado en agua en total?","clave":{"t":"igual"}}
+{"id":"P3-en-001","lang":"en","clase":"resto","libro":"S1","q":"how much rent is left to pay?","clave":{"t":"resto","n":"Rent","m":690,"f":"2027-02-25","salio":false}}
+{"id":"P3-en-002","lang":"en","clase":"resto","libro":"S1","q":"what's outstanding on the water?","clave":{"t":"resto","n":"Water","m":31,"f":"2027-02-04","salio":true}}
+{"id":"P3-en-003","lang":"en","clase":"resto","libro":"S2","q":"how much do I owe on the phone this month?","clave":{"t":"resto","n":"Phone","m":580,"f":"2027-02-20","salio":false}}
+{"id":"P3-en-004","lang":"en","clase":"resto","libro":"S2","q":"how much do I still need to pay to settle the rent?","clave":{"t":"resto","n":"Rent","m":4300,"f":"2027-02-23","salio":false}}
+{"id":"P3-en-005","lang":"en","clase":"resto","libro":"S3","q":"how much is there left to pay on the internet?","clave":{"t":"resto","n":"Internet","m":48,"f":"2027-02-21","salio":false}}
+{"id":"P3-en-006","lang":"en","clase":"resto","libro":"S3","q":"how much do I owe on this month's rent?","clave":{"t":"resto","n":"Rent","m":410,"f":"2027-02-01","salio":true}}
+{"id":"P3-en-007","lang":"en","clase":"resto","libro":"S3","q":"how much exactly is left to pay on the phone bill?","clave":{"t":"resto","n":"Phone","m":42,"f":"2027-02-26","salio":false}}
+{"id":"P3-en-008","lang":"en","clase":"resto","libro":"S4","q":"do I still owe anything on the water? how much?","clave":{"t":"resto","n":"Water","m":290,"f":"2027-02-18","salio":false}}
+{"id":"P3-en-009","lang":"en","clase":"resto","libro":"S4","q":"how much of the rent is still outstanding?","clave":{"t":"resto","n":"Rent","m":4600,"f":"2027-02-24","salio":false}}
+{"id":"P3-en-010","lang":"en","clase":"resto","libro":"S1b","q":"how much am I still owing on the internet?","clave":{"t":"resto","n":"Internet","m":55,"f":"2027-02-19","salio":false}}
+{"id":"P3-en-011","lang":"en","clase":"resto","libro":"S1b","q":"on the water bill, how much is left to pay?","clave":{"t":"resto","n":"Water","m":31,"f":"2027-02-04","salio":true}}
+{"id":"P3-en-012","lang":"en","clase":"resto","libro":"S2p","q":"how much is pending on the rent?","clave":{"t":"resto","n":"Rent","m":4300,"f":"2027-02-23","salio":false}}
+{"id":"P3-en-013","lang":"en","clase":"nombrado","libro":"S1b","q":"how much do I have to pay for the internet in April?","clave":{"t":"nombrado","n":"Internet","veces":1,"m":55,"otros":["Rent","Water"]}}
+{"id":"P3-en-014","lang":"en","clase":"nombrado","libro":"S3","q":"how much goes to the phone from March to June?","clave":{"t":"nombrado","n":"Phone","veces":4,"m":168,"otros":["Internet","Rent"]}}
+{"id":"P3-en-015","lang":"en","clase":"nombrado","libro":"S2p","q":"how much rent is due next month?","clave":{"t":"nombrado","n":"Rent","veces":1,"m":4300,"otros":["Phone"]}}
+{"id":"P3-en-016","lang":"en","clase":"nombrado","libro":"S4","q":"in May, how much will I pay for water?","clave":{"t":"nombrado","n":"Water","veces":1,"m":290,"otros":["Rent"]}}
+{"id":"P3-en-017","lang":"en","clase":"sueltas","libro":"S1","q":"what bills will I be getting next week?","clave":{"t":"lista","a":"2027-02-22","b":"2027-02-28","P":[{"n":"Rent","f":"2027-02-25","m":690}],"m":690,"D":[{"q":"Rupert","f":"2027-02-28"}],"otros":["Internet","Water"]}}
+{"id":"P3-en-018","lang":"en","clase":"sueltas","libro":"S3","q":"what do my payments in March amount to?","clave":{"t":"cuanto","a":"2027-03-01","b":"2027-03-31","P":[{"n":"Rent","f":"2027-03-01","m":410},{"n":"Internet","f":"2027-03-21","m":48},{"n":"Phone","f":"2027-03-26","m":42}],"m":500,"D":[],"otros":[]}}
+{"id":"P3-en-019","lang":"en","clase":"sueltas","libro":"S2","q":"what am I going to be charged for by the 28th?","clave":{"t":"lista","a":"2027-02-18","b":"2027-02-28","P":[{"n":"Phone","f":"2027-02-20","m":580},{"n":"Rent","f":"2027-02-23","m":4300}],"m":4880,"D":[{"q":"Percival","f":"2027-02-28"}],"otros":[]}}
+{"id":"P3-en-020","lang":"en","clase":"sueltas","libro":"S4","q":"how much should I put aside for the bills from March to April?","clave":{"t":"cuanto","a":"2027-03-01","b":"2027-04-30","P":[{"n":"Water","f":"2027-03-18","m":290},{"n":"Rent","f":"2027-03-24","m":4600},{"n":"Water","f":"2027-04-18","m":290},{"n":"Rent","f":"2027-04-24","m":4600}],"m":9780,"D":[{"q":"Silas","f":"2027-03-28"},{"q":"Tabitha","f":"2027-03-28"},{"q":"Silas","f":"2027-04-28"},{"q":"Tabitha","f":"2027-04-28"}],"otros":[]}}
+{"id":"P3-en-021","lang":"en","clase":"sueltas","libro":"S1b","q":"how many bills land in March?","clave":{"t":"cuantos","a":"2027-03-01","b":"2027-03-31","P":[{"n":"Water","f":"2027-03-04","m":31},{"n":"Internet","f":"2027-03-19","m":55},{"n":"Rent","f":"2027-03-25","m":690}],"m":776,"D":[{"q":"Rupert","f":"2027-03-28"}],"otros":[]}}
+{"id":"P3-en-022","lang":"en","clase":"sueltas","libro":"S3","q":"what's the highest bill arriving in April?","clave":{"t":"mayor","a":"2027-04-01","b":"2027-04-30","P":[{"n":"Rent","f":"2027-04-01","m":410},{"n":"Internet","f":"2027-04-21","m":48},{"n":"Phone","f":"2027-04-26","m":42}],"m":500,"D":[],"otros":[]}}
+{"id":"P3-en-023","lang":"en","clase":"sueltas","libro":"S2p","q":"how much is leaving my account next week?","clave":{"t":"ira","a":"2027-02-22","b":"2027-02-28","P":[{"n":"Rent","f":"2027-02-23","m":4300}],"m":4300,"D":[{"q":"Percival","f":"2027-02-28"}],"otros":["Phone"]}}
+{"id":"P3-en-024","lang":"en","clase":"sueltas","libro":"S4","q":"the first thing that's due in April?","clave":{"t":"primero","a":"2027-04-01","b":"2027-04-30","P":[{"n":"Water","f":"2027-04-18","m":290},{"n":"Rent","f":"2027-04-24","m":4600}],"m":4890,"D":[{"q":"Silas","f":"2027-04-28"},{"q":"Tabitha","f":"2027-04-28"}],"otros":[]}}
+{"id":"P3-en-025","lang":"en","clase":"que no cambie","libro":"S1","q":"how much rent have I paid so far this year?","clave":{"t":"igual"}}
+{"id":"P3-en-026","lang":"en","clase":"que no cambie","libro":"S3","q":"how much did I spend on water this month?","clave":{"t":"igual"}}
+{"id":"P3-en-027","lang":"en","clase":"que no cambie","libro":"S1","q":"has the rent gone out already?","clave":{"t":"igual"}}
+{"id":"P3-en-028","lang":"en","clase":"que no cambie","libro":"S3","q":"when is the water due?","clave":{"t":"igual"}}
+{"id":"P3-en-029","lang":"en","clase":"que no cambie","libro":"S1","q":"how much do people still owe me?","clave":{"t":"igual"}}
+{"id":"P3-en-030","lang":"en","clase":"que no cambie","libro":"S3","q":"who do I owe?","clave":{"t":"igual"}}
+{"id":"P3-en-031","lang":"en","clase":"que no cambie","libro":"S1","q":"how much do I have left this month?","clave":{"t":"igual"}}
+{"id":"P3-en-032","lang":"en","clase":"que no cambie","libro":"S3","q":"how much did I spend on the internet in January?","clave":{"t":"igual"}}
+{"id":"P3-en-033","lang":"en","clase":"que no cambie","libro":"S1","q":"what do I still have to pay this month?","clave":{"t":"igual"}}
+{"id":"P3-en-034","lang":"en","clase":"que no cambie","libro":"S3","q":"how much do I get paid in March?","clave":{"t":"igual"}}
+{"id":"P3-en-035","lang":"en","clase":"que no cambie","libro":"S1","q":"is the rent going up?","clave":{"t":"igual"}}
+{"id":"P3-en-036","lang":"en","clase":"que no cambie","libro":"S3","q":"if I drop the internet, how much do I save a year?","clave":{"t":"igual"}}
+{"id":"P3-en-037","lang":"en","clase":"que no cambie","libro":"S1","q":"can I pay the rent?","clave":{"t":"igual"}}
+{"id":"P3-en-038","lang":"en","clase":"que no cambie","libro":"S3","q":"how much have I spent on water in total?","clave":{"t":"igual"}}
