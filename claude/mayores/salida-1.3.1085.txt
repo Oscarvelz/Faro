@@ -1,0 +1,16 @@
+en 1 motor               {"uno solo":7,"mudo":6,"falso":7,"sin cuántos":1,"bien":1}
+en 2 menos-eso           {"uno solo":7,"mudo":6,"falso":7,"sin cuántos":1,"bien":1}
+en 3 con esto            {"bien":20,"uno solo":1,"falso":1}
+en 5 en qué              {"bien":4}
+en 5 lista               {"bien":8,"uno solo":1}
+en 5 orden               {"bien":2,"falso":1}
+en 5 sobre               {"bien":6}
+en 6 trampas             {"igual":22}
+es 1 motor               {"uno solo":7,"mudo":3,"falso":9,"falta":2,"otra pregunta":1}
+es 2 menos-eso           {"uno solo":7,"mudo":3,"falso":9,"falta":2,"otra pregunta":1}
+es 3 con esto            {"bien":20,"uno solo":1,"falta":1}
+es 5 en qué              {"bien":3,"falta":1}
+es 5 lista               {"bien":8,"uno solo":1}
+es 5 orden               {"bien":3}
+es 5 sobre               {"bien":6}
+es 6 trampas             {"igual":22}

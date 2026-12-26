@@ -1,0 +1,20 @@
+ ! T1 ¿cuáles han sido mis 5 mayores gastos? | uno solo:  | motor: Tu gasto más grande en todo tu historial fue «Alquiler»: C$5,200, el 26 de octubre de 2026.
+ ! T1 ¿cuáles son las 2 categorías en las que más gasto? | falta: 1 de 2 | motor: En este mes, la categoría que más se lleva es Transporte: C$2,654. Le sigue Casa con C$1,034.
+ ! T4 what have been my 5 biggest expenses? | uno solo:  | motor: Your biggest expense in your whole history was "Rent": $640, on October 27, 2026.
+ ! T6 what's the second most expensive payment this month? | falso: otra cifra | motor: Your most expensive purchase of this month was Laundry: $155, on November 19.
+en 1 motor               {"uno solo":7,"mudo":6,"falso":7,"sin cuántos":1,"bien":1}
+en 2 menos-eso           {"uno solo":7,"mudo":6,"falso":7,"sin cuántos":1,"bien":1}
+en 3 con esto            {"bien":20,"uno solo":1,"falso":1}
+en 5 en qué              {"bien":4}
+en 5 lista               {"bien":8,"uno solo":1}
+en 5 orden               {"bien":2,"falso":1}
+en 5 sobre               {"bien":6}
+en 6 trampas             {"igual":22}
+es 1 motor               {"uno solo":7,"mudo":3,"falso":9,"falta":2,"otra pregunta":1}
+es 2 menos-eso           {"uno solo":7,"mudo":3,"falso":9,"falta":2,"otra pregunta":1}
+es 3 con esto            {"bien":20,"uno solo":1,"falta":1}
+es 5 en qué              {"bien":3,"falta":1}
+es 5 lista               {"bien":8,"uno solo":1}
+es 5 orden               {"bien":3}
+es 5 sobre               {"bien":6}
+es 6 trampas             {"igual":22}
