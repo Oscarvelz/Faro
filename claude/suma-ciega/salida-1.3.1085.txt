@@ -1,0 +1,12 @@
+en 1 motor               {"mudo":23,"falso":1}
+en 2 cada-o-todo         {"mudo":13,"bien":4,"falso":7}
+en 3 con esto            {"mudo":13,"bien":5,"falso":6}
+en 5 falta un precio     {"falso":5,"mudo":1}
+en 5 hay un precio       {"mudo":12,"bien":5,"falso":1}
+en 6 trampas             {"igual":24}
+es 1 motor               {"falso":23,"mudo":1}
+es 2 cada-o-todo         {"falso":21,"bien":3}
+es 3 con esto            {"falso":8,"bien":16}
+es 5 falta un precio     {"falso":5,"bien":1}
+es 5 hay un precio       {"falso":3,"bien":15}
+es 6 trampas             {"igual":24}

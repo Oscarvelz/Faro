@@ -1,0 +1,39 @@
+ ! T1 tengo 3 hijos y quiero unos zapatos de 45, ¿puedo? | falso: mira 135 | compra · factibilidad (¿puedo gastar 135?): 3 hijos a C$45 son C$135. Sí, puedes con ese gasto. Tu queda de hoy es C$7,418; lo programado del mes te deja en C$1,578; con el gasto de una vez (C$135) el mes cierra en C$1,443. Tu margen de seguridad: podrías gastar hasta C$1,443 más en el mes sin que ningún día quede en negativo.
+ ! T2 quiero 3 camisas a 20 y un cinturón, ¿puedo? | falso: mira 60 | monto: 3 por $20 son $60. Sí, puedes con ese gasto. Tu queda de hoy es $1,615; lo programado del mes te deja en $1,162; con el gasto de una vez ($60) el mes cierra en $1,102. Tu margen de seguridad: podrías gastar hasta $1,102 más en el mes sin que ningún día quede en negativo.
+ ! T3 ¿puedo comprar un pastel para 20 personas de 35? | falso: mira 700 | monto: 20 por $35 son $700. No, con lo anotado no puedes con ese gasto. Tu queda de hoy es $792; lo programado del mes te deja en $688; con el gasto de una vez ($700) el mes cierra en -$12 (te faltan $12). El menú de vueltas — lo mínimo que tendría que cambiar: que el gasto de una vez baje a $688; que entren $12 más antes del 27 de noviembre de 2026.
+ ! T3 ¿puedo comprar 10 libras de papas y una sandía de 4? | falso: mira 4 | kilos · sin la cantidad · factibilidad (¿puedo gastar 4?): Sí, puedes con ese gasto. Tu queda de hoy es $792; lo programado del mes te deja en $688; con el gasto de una vez ($4) el mes cierra en $684. Tu margen de seguridad: podrías gastar hasta $684 más en el mes sin que ningún día quede en negativo.
+ ! T1 ¿me alcanza para 2 litros de leche y pan de 3? | falso: mira 3 | kilos · sin la cantidad · factibilidad (¿puedo gastar 3?): Sí, puedes con ese gasto. Tu queda de hoy es C$7,418; lo programado del mes te deja en C$1,578; con el gasto de una vez (C$3) el mes cierra en C$1,575. Tu margen de seguridad: podrías gastar hasta C$1,575 más en el mes sin que ningún día quede en negativo.
+ ! T2 ¿puedo comprar una laptop de 8 gigas a 350? | falso: mira 2800 | monto: 8 por $350 son $2,800. No, con lo anotado no puedes con ese gasto. Tu queda de hoy es $1,615; lo programado del mes te deja en $1,162; con el gasto de una vez ($2,800) el mes cierra en -$1,638 (te faltan $1,638). El menú de vueltas — lo mínimo que tendría que cambiar: que el gasto de una vez baje a $1,162; que entren $1,638 más antes del 30 de noviembre de 2026.
+ ! T1 ¿me alcanza para 3 entradas de 15 y el parqueo? | falso: mira 45 | monto: 3 por C$15 son C$45. Sí, puedes con ese gasto. Tu queda de hoy es C$7,418; lo programado del mes te deja en C$1,578; con el gasto de una vez (C$45) el mes cierra en C$1,533. Tu margen de seguridad: podrías gastar hasta C$1,533 más en el mes sin que ningún día quede en negativo.
+ ! T3 ¿puedo llevar 12 huevos de 3 y un aceite? | falso: mira 36 | monto: 12 por $3 son $36. Sí, puedes con ese gasto. Tu queda de hoy es $792; lo programado del mes te deja en $688; con el gasto de una vez ($36) el mes cierra en $652. Tu margen de seguridad: podrías gastar hasta $652 más en el mes sin que ningún día quede en negativo.
+ ! T4 I have 3 kids and I want 45 shoes, can I? | mudo: unknown | motor: unknown
+ ! T6 can I buy 2 tickets for December 5 at 30? | mudo: need-amount | motor: need-amount
+ ! T4 there are 5 of us and dinner is 40, do I have enough? | mudo: unknown | motor: unknown
+ ! T5 I want 3 shirts at 20 and a belt, can I? | falso: mira 60 | monto: 3 times C$20 is C$60. Yes, you can take that expense on. Your left today is C$13,914; what's scheduled this month leaves you at C$8,424; with the one-time expense (C$60) the month closes at C$8,364. Your safety margin: you could spend up to C$8,364 more in the month without any day going negative.
+ ! T6 can I buy a bike for 90 in 2 weeks? | mudo: need-amount | motor: need-amount
+ ! T4 do I have enough for a 3 day trip that costs 200? | falso: mira 600 | compra · factibilidad (can I spend 600?): 3 day trip that at $200 is $600. Yes, you can take that expense on. Your left today is $2,589; what's scheduled this month leaves you at $1,897; with the one-time expense ($600) the month closes at $1,297. Your safety margin: you could spend up to $1,297 more in the month without any day going negative.
+ ! T5 can I buy size 42 boots for 60? | mudo: need-amount | motor: need-amount
+ ! T6 can I buy a cake for 20 people for 35? | mudo: need-amount | motor: need-amount
+ ! T4 I'm turning 30 and want a party for 150, can I? | mudo: unknown | motor: unknown
+ ! T5 can I pay for a hotel at 60 for 3 nights? | mudo: need-amount | motor: need-amount
+ ! T6 can I buy 10 pounds of potatoes and a melon for 4? | falso: mira 4 | kilos · sin la cantidad · factibilidad (can I spend 4?): No, with what's recorded you can't take that expense on. Your left today is -$89; what's scheduled this month leaves you at -$202; with the one-time expense ($4) the month closes at -$206 (you're short $206). The flip menu — the least that would have to change: $206 more coming in before November 28, 2026.
+ ! T4 do I have enough for 2 liters of milk and bread for 3? | falso: mira 3 | kilos · sin la cantidad · factibilidad (can I spend 3?): Yes, you can take that expense on. Your left today is $2,589; what's scheduled this month leaves you at $1,897; with the one-time expense ($3) the month closes at $1,894. Your safety margin: you could spend up to $1,894 more in the month without any day going negative.
+ ! T6 my 2 cousins want to see a movie and it costs 12, can I? | mudo: unknown | motor: unknown
+ ! T5 can I buy a table for 8 at 120? | mudo: need-amount | motor: need-amount
+ ! T6 can I buy 4 deep plates and 6 flat ones for 50? | mudo: need-amount | motor: need-amount
+ ! T4 do I have enough for 3 tickets at 15 and the parking? | falso: mira 45 | monto: 3 times $15 is $45. Yes, you can take that expense on. Your left today is $2,589; what's scheduled this month leaves you at $1,897; with the one-time expense ($45) the month closes at $1,852. Your safety margin: you could spend up to $1,852 more in the month without any day going negative.
+ ! T4 can I buy 5 tomatoes, 2 onions and a cheese for 6? | mudo: need-amount | motor: need-amount
+ ! T5 can I buy a number 15 tire for 55? | mudo: need-amount | motor: need-amount
+ ! T6 can I get 12 eggs for 3 and some oil? | falso: mira 3 | compra · factibilidad (can I spend 3?): 12 eggs for $3. No, with what's recorded you can't take that expense on. Your left today is -$89; what's scheduled this month leaves you at -$202; with the one-time expense ($3) the month closes at -$205 (you're short $205). The flip menu — the least that would have to change: $205 more coming in before November 28, 2026.
+en 1 motor               {"mudo":23,"falso":1}
+en 2 cada-o-todo         {"mudo":13,"bien":4,"falso":7}
+en 3 con esto            {"mudo":13,"bien":5,"falso":6}
+en 5 falta un precio     {"falso":5,"mudo":1}
+en 5 hay un precio       {"mudo":12,"bien":5,"falso":1}
+en 6 trampas             {"igual":24}
+es 1 motor               {"falso":23,"mudo":1}
+es 2 cada-o-todo         {"falso":21,"bien":3}
+es 3 con esto            {"falso":8,"bien":16}
+es 5 falta un precio     {"falso":5,"bien":1}
+es 5 hay un precio       {"falso":3,"bien":15}
+es 6 trampas             {"igual":24}
