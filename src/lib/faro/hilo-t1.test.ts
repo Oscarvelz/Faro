@@ -59,7 +59,11 @@ test("especie 07: la corrección del período con «digo» se aplica", () => {
   const v2 = cadena(["cuanto gaste en comida este mes", "digo el mes pasado"]);
   assert.match(v2[1], /en el mes pasado gastaste \$80 en Comida/);
   const v3 = cadena(["cuanto gaste en comida este mes", "no, digo en octubre"]);
-  assert.match(v3[1], /En octubre de 2026 gastaste \$80 en Comida/);
+  /* Ola 3: el mes nombrado desplaza por el seguimiento, con
+   * la etiqueta del marco para ese mes («el mes pasado» es
+   * el nombre que el marco da a octubre en este libro); la
+   * cifra y el ciudadano son los del mes nombrado. */
+  assert.match(v3[1], /Siguiendo tu pregunta — en el mes pasado gastaste \$80 en Comida/);
 });
 
 test("especies 01/02: «el mes pasado» se ancla a hoy; «el mes anterior a ese» encadena", () => {
@@ -110,6 +114,43 @@ test("ola 2 · la corrección de la métrica no nace como acto ni la toma el rel
   assert.match(v[2], /en este mes entraron \$2,300/);
   const v2 = cadena(["cuanto gaste en comida este mes", "no, perdon, lo que gaste"]);
   assert.doesNotMatch(v2[1], /Lo asiento/);
+});
+
+test("ola 3 · la cadena «corrige» entera: cada corrección se compone sobre la anterior", () => {
+  const v = cadena([
+    "¿cuánto gasté en renta este mes?",
+    "no, digo el mes pasado",
+    "perdón, en comida",
+    "¿y en total?",
+    "no, lo que me entró",
+    "mejor dicho, en octubre",
+    "no, perdón, lo que gasté",
+    "digo en luz",
+    "no, digo este mes",
+  ]);
+  assert.match(v[1], /en el mes pasado gastaste \$950 en Renta/);
+  assert.match(v[2], /en el mes pasado, solo en Comida: \$80/);
+  assert.match(v[3], /en el mes pasado, en total, sin quedarnos en Comida: gastaste \$2,324\.44/);
+  assert.match(v[4], /en el mes pasado entraron \$2,300/);
+  assert.match(v[5], /En octubre de 2026 entraron \$2,300/);
+  assert.match(v[6], /en octubre de 2026 gastaste \$2,324\.44/);
+  assert.match(v[7], /en octubre de 2026, solo en Luz: \$53/);
+  assert.match(v[8], /En este mes gastaste \$45 en Luz/);
+});
+
+test("ola 3 · la cerca del frío: el concepto del otro lado no sirve el cero del ciudadano", () => {
+  /* El respaldo ya no estrecha hacia el cero: el turno cae a
+   * la cascada, que sirve el vacío del libro con su forma
+   * fresca («ese vacío también es la respuesta»), no con la
+   * forma del seguimiento afirmando un ciudadano vacío. En
+   * este libro no hay ingresos de Luz; en el libro del juez
+   * la misma cerca deja pasar la cifra que la ola 1 servía. */
+  const v = cadena(["cuanto me entro este mes", "¿y en luz?"]);
+  assert.doesNotMatch(v[1], /Siguiendo tu pregunta/);
+  assert.doesNotMatch(v[1], /solo en «Luz»: \$0/);
+  const v2 = cadena(["cuanto gaste en renta el mes pasado", "¿y en comida?", "no, digo este mes"]);
+  assert.match(v2[1], /en el mes pasado, solo en Comida: \$80/);
+  assert.match(v2[2], /este mes.*Comida|Comida.*este mes/);
 });
 
 test("controles: sin par no se fabrica la cuenta, y la reparación sigue viva para el contenido ajeno", () => {

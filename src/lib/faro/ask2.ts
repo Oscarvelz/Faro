@@ -26676,6 +26676,23 @@ export function answerFollowUp(
       const rAbs = desplazarPeriod(c, frame, exclF, prevKey(c.key));
       if (rAbs) return rAbs;
     }
+    /* HILO T1 (ola 3, 2026-12-26): EL MES NOMBRADO TAMBIÉN
+     * DESPLAZA — «mejor dicho, en octubre», «perdón, en
+     * octubre»: la corrección que nombra otro mes no tenía
+     * rama y caía a la cascada, que la servía fresca con la
+     * métrica de siempre y perdía el hilo (la trenza de las
+     * cadenas «corrige»: tras el cambio de métrica, el mes
+     * nombrado servía gastos, y cada turno siguiente heredaba
+     * el daño). Desplaza al mes nombrado con la métrica y el
+     * filtro del marco, como el ancla hace con el relativo. */
+    if (frame.kind === "period1" && frame.period.kind === "month" && /\b(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre|january|february|march|april|may|june|july|august|september|october|november|december)\b/.test(folded)) {
+      const pNom = periodOf(c, folded);
+      if (pNom.kind === "month" && pNom.key !== frame.period.key
+        && (/^(no|digo|perdon|mejor dicho|i mean|i said)\b/.test(folded) || /^\s*¿?\s*(y|and|en)\b/.test(folded) || words <= 6)) {
+        const rNom = desplazarPeriod(c, frame, exclF, pNom.key);
+        if (rNom) return rNom;
+      }
+    }
     if (RE_SHIFT_F.test(folded)) {
       // OLA 35 (Q35-3): «EL AÑO PASADO» NO ES UN DESPLAZAMIENTO DE
       // MES — RE_SHIFT_F oye «y el ano pasado» y desplazarPeriod
@@ -26759,8 +26776,39 @@ export function answerFollowUp(
        * la puerta del marco y la palabra aprendida conservan
        * su precedencia, y solo el acierto con descriptor
        * estrecha por esta vía. */
+      /* HILO T1 (ola 3, 2026-12-26): el respaldo se juzga por
+       * la alberca del marco, no por el descriptor. La ola 2
+       * pecó por los dos lados: con descriptor servía también
+       * el cero de un ciudadano del otro lado («¿y en luz?»
+       * sobre una cadena de ingresos servía «entraron C$0» —
+       * la vara del frío rota en 6 filas y 8 celdas nuevas de
+       * la especie 04), y sin descriptor no servía nunca,
+       * aunque el concepto libre era justo el ciudadano que
+       * la puerta del marco no oye (el café de las cadenas
+       * «dos», especie 05). La cerca: el ciudadano tiene que
+       * tener líneas en el período y el lado del marco. Con
+       * descriptor estrecha el marco; sin descriptor sirve la
+       * cifra sobre la alberca con el nombre de las líneas
+       * mismas y el marco intacto, en la forma de la palabra
+       * aprendida. */
       const hitLibre = filterHitOf(c, folded);
-      if (hitLibre && hitLibre.desc && hitLibre.desc.label !== frame.filter?.label) return estrechar(c, frame, hitLibre as { fn: (l: Line) => boolean; desc: AskFrameFilter });
+      if (hitLibre && frame.kind === "period1") {
+        const poolLibre = historiaPool(c, frame.period, frame.income, hitLibre.fn, frameExclusionFn(c, frame.exclusion, frameTiePool(c, frame)));
+        if (poolLibre.lines > 0) {
+          if (hitLibre.desc && hitLibre.desc.label !== frame.filter?.label) return estrechar(c, frame, hitLibre as { fn: (l: Line) => boolean; desc: AskFrameFilter });
+          if (!hitLibre.desc) {
+            const periodoLibre = frame.period;
+            const lineaNombre = allLines(c).find((l) => hitLibre.fn(l) && inPeriod(c, l, periodoLibre));
+            const nombreLibre = lineaNombre?.concept ?? null;
+            /* El descriptor del concepto libre se construye
+             * con su nombre, como el §20 reconstruye el
+             * concepto: estrechar sirve este turno con el
+             * predicado del resolvedor y el marco guarda el
+             * ciudadano para los turnos que siguen. */
+            if (nombreLibre) return estrechar(c, frame, { fn: hitLibre.fn, desc: { kind: "concept", label: nombreLibre } });
+          }
+        }
+      }
     }
     const w877 = (c as { whole877?: string | null }).whole877;
     if (w877 && !(frame.kind === "period1" && frame.filter)) return answerSingle(state, key, lang, names, w877, parseCtx, today);
@@ -27216,6 +27264,17 @@ export function convoAfterFollowUp(state: LedgerState, key: string, names: Namer
         if (exclName && !question.includes(` sin ${exclName}`)) question = `${question} sin ${exclName}`;
       }
     } else if (RE_WIDEN_F.test(folded)) {
+      question = `${frameRes.income ? "cuanto me entro" : "cuanto gaste"}${perTexto ? ` ${perTexto}` : ""}`;
+      if (exclName && !question.includes(` sin ${exclName}`)) question = `${question} sin ${exclName}`;
+    } else if (prev.family === "historia" && (/\b(entro|entraron|ingres|came in|income)\b/.test(question) ? "in" : /\b(gaste|gastaste|gastado|salio|salieron|spent)\b/.test(question) ? "out" : null) !== null && (/\b(entro|entraron|ingres|came in|income)\b/.test(question) ? "in" : /\b(gaste|gastaste|gastado|salio|salieron|spent)\b/.test(question) ? "out" : null) !== (frameRes.income ? "in" : "out")) {
+      /* HILO T1 (ola 3, 2026-12-26) · LA COSTURA DE LA MÉTRICA:
+       * el cambio de métrica servido por el seguimiento vivía
+       * solo en el marco; la pregunta guardada seguía diciendo
+       * «gaste», y el primer turno que la cascada componía
+       * desde ella (el mes nombrado, la elipsis siguiente)
+       * volvía a la métrica vieja con el período nuevo — la
+       * trenza de las cadenas «corrige». La métrica del marco
+       * se cose a la pregunta citada, como el ciudadano. */
       question = `${frameRes.income ? "cuanto me entro" : "cuanto gaste"}${perTexto ? ` ${perTexto}` : ""}`;
       if (exclName && !question.includes(` sin ${exclName}`)) question = `${question} sin ${exclName}`;
     }

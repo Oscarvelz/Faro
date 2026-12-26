@@ -50,6 +50,20 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1081",
+    date: "2026-12-26",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "El hilo, tercera puntada",
+      en: "The thread, third stitch",
+    },
+    points: {
+      es: ["En una conversación seguida, si corriges nombrando otro mes («mejor dicho, en octubre»), el Asesor mueve la cuenta a ese mes con el mismo tema, sin perder el hilo."],
+      en: ["In a running conversation, if you correct by naming another month (\"I mean, in October\"), the Advisor moves the account to that month on the same topic, without losing the thread."],
+    },
+  },
+  {
     version: "1.3.1080",
     date: "2026-12-26",
     level: "menor",
