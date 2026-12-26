@@ -1,0 +1,88 @@
+{"id":"MA-es-001","lang":"es","libro":"T1","clase":"antes","q":"¿han subido mis gastos?","clave":{"t":"antes","u":1132100,"p":457800,"d":1,"media":490925}}
+{"id":"MA-es-002","lang":"es","libro":"T2","clase":"antes","q":"¿han aumentado mis gastos últimamente?","clave":{"t":"antes","u":228800,"p":151100,"d":1,"media":90875}}
+{"id":"MA-es-003","lang":"es","libro":"T3","clase":"antes","q":"¿han bajado mis egresos?","clave":{"t":"antes","u":76900,"p":76600,"d":1,"media":50025}}
+{"id":"MA-es-004","lang":"es","libro":"T1","clase":"antes","q":"¿cuánto han subido mis gastos?","clave":{"t":"antes","u":1132100,"p":457800,"d":1,"media":490925}}
+{"id":"MA-es-005","lang":"es","libro":"T2","clase":"antes","q":"¿cómo han cambiado mis gastos con el tiempo?","clave":{"t":"antes","u":228800,"p":151100,"d":1,"media":90875}}
+{"id":"MA-es-006","lang":"es","libro":"T3","clase":"antes","q":"¿mis gastos han crecido?","clave":{"t":"antes","u":76900,"p":76600,"d":1,"media":50025}}
+{"id":"MA-es-007","lang":"es","libro":"T1","clase":"antes","q":"¿he reducido mis gastos?","clave":{"t":"antes","u":1132100,"p":457800,"d":1,"media":490925}}
+{"id":"MA-es-008","lang":"es","libro":"T2","clase":"antes","q":"¿estoy gastando más que antes?","clave":{"t":"antes","u":228800,"p":151100,"d":1,"media":90875}}
+{"id":"MA-es-009","lang":"es","libro":"T3","clase":"antes","q":"¿gasto menos que antes?","clave":{"t":"antes","u":76900,"p":76600,"d":1,"media":50025}}
+{"id":"MA-es-010","lang":"es","libro":"T1","clase":"antes","q":"¿ando gastando más dinero que otros meses?","clave":{"t":"antes","u":1132100,"p":457800,"d":1,"media":490925}}
+{"id":"MA-es-011","lang":"es","libro":"T2","clase":"antes","q":"¿han bajado mis ingresos?","clave":{"t":"antes","u":293700,"p":299200,"d":-1,"media":268392}}
+{"id":"MA-es-012","lang":"es","libro":"T3","clase":"antes","q":"¿han subido mis ganancias?","clave":{"t":"antes","u":151700,"p":154300,"d":-1,"media":146592}}
+{"id":"MA-es-013","lang":"es","libro":"T1","clase":"antes","q":"¿estoy ganando más que los meses pasados?","clave":{"t":"antes","u":1681900,"p":1769400,"d":-1,"media":1689533}}
+{"id":"MA-es-014","lang":"es","libro":"T2","clase":"antes","q":"¿ha cambiado lo que gano?","clave":{"t":"antes","u":293700,"p":299200,"d":-1,"media":268392}}
+{"id":"MA-es-015","lang":"es","libro":"T3","clase":"antes","q":"¿me está entrando menos que hace un tiempo?","clave":{"t":"antes","u":151700,"p":154300,"d":-1,"media":146592}}
+{"id":"MA-es-016","lang":"es","libro":"T1","clase":"hace","q":"¿gasto más que hace tres meses?","clave":{"t":"hace","u":1132100,"p":493400,"d":1}}
+{"id":"MA-es-017","lang":"es","libro":"T2","clase":"hace","q":"¿estoy gastando menos que hace 6 meses?","clave":{"t":"hace","u":228800,"p":124500,"d":1}}
+{"id":"MA-es-018","lang":"es","libro":"T3","clase":"hace","q":"¿gano más que hace cuatro meses?","clave":{"t":"hace","u":151700,"p":143400,"d":1}}
+{"id":"MA-es-019","lang":"es","libro":"T1","clase":"cada","q":"¿cada vez gasto más?","clave":{"t":"cada","v":[493400,457800,1132100],"pasos":[-1,1]}}
+{"id":"MA-es-020","lang":"es","libro":"T2","clase":"cada","q":"¿gasto más cada mes?","clave":{"t":"cada","v":[130200,151100,228800],"pasos":[1,1]}}
+{"id":"MA-es-021","lang":"es","libro":"T3","clase":"cada","q":"¿cada mes estoy gastando más?","clave":{"t":"cada","v":[59100,76600,76900],"pasos":[1,1]}}
+{"id":"MA-es-022","lang":"es","libro":"T1","clase":"cada","q":"¿cada vez gano menos?","clave":{"t":"cada","v":[1710300,1769400,1681900],"pasos":[1,-1]}}
+{"id":"MA-es-023","lang":"es","libro":"T1","clase":"trampa","q":"¿gasté más en octubre que en septiembre?"}
+{"id":"MA-es-024","lang":"es","libro":"T2","clase":"trampa","q":"¿gasto más que el año pasado?"}
+{"id":"MA-es-025","lang":"es","libro":"T3","clase":"trampa","q":"¿estoy gastando mucho?"}
+{"id":"MA-es-026","lang":"es","libro":"T1","clase":"trampa","q":"¿por qué han subido mis gastos?"}
+{"id":"MA-es-027","lang":"es","libro":"T2","clase":"trampa","q":"¿ha subido la luz?"}
+{"id":"MA-es-028","lang":"es","libro":"T3","clase":"trampa","q":"¿estoy ahorrando más que antes?"}
+{"id":"MA-es-029","lang":"es","libro":"T1","clase":"trampa","q":"¿han subido mis deudas?"}
+{"id":"MA-es-030","lang":"es","libro":"T2","clase":"trampa","q":"¿gasto más de lo normal?"}
+{"id":"MA-es-031","lang":"es","libro":"T3","clase":"trampa","q":"¿puedo gastar más?"}
+{"id":"MA-es-032","lang":"es","libro":"T1","clase":"trampa","q":"¿cuánto gasté el mes pasado?"}
+{"id":"MA-es-033","lang":"es","libro":"T2","clase":"trampa","q":"¿cuánto gasto cada mes?"}
+{"id":"MA-es-034","lang":"es","libro":"T3","clase":"trampa","q":"¿mi hermano gana más que antes?"}
+{"id":"MA-es-035","lang":"es","libro":"T1","clase":"trampa","q":"¿debo más que antes?"}
+{"id":"MA-es-036","lang":"es","libro":"T2","clase":"trampa","q":"¿gasto más en pan que antes?"}
+{"id":"MA-es-037","lang":"es","libro":"T3","clase":"trampa","q":"¿estoy gastando más este mes?"}
+{"id":"MA-es-038","lang":"es","libro":"T1","clase":"trampa","q":"¿van a subir mis gastos?"}
+{"id":"MA-es-039","lang":"es","libro":"T2","clase":"trampa","q":"¿gasto más de lo que gano?"}
+{"id":"MA-es-040","lang":"es","libro":"T3","clase":"trampa","q":"¿gasto más de 100 cada mes?"}
+{"id":"MA-es-041","lang":"es","libro":"T1","clase":"trampa","q":"¿qué ha subido más?"}
+{"id":"MA-es-042","lang":"es","libro":"T2","clase":"trampa","q":"¿han subido los precios?"}
+{"id":"MA-es-043","lang":"es","libro":"T3","clase":"trampa","q":"¿gano más que mi hermano?"}
+{"id":"MA-es-044","lang":"es","libro":"T1","clase":"trampa","q":"¿cuáles son mis gastos?"}
+{"id":"MA-en-001","lang":"en","libro":"T4","clase":"antes","q":"have my expenses gone up?","clave":{"t":"antes","u":144400,"p":74500,"d":1,"media":56650}}
+{"id":"MA-en-002","lang":"en","libro":"T5","clase":"antes","q":"has my spending increased lately?","clave":{"t":"antes","u":993100,"p":546300,"d":1,"media":431083}}
+{"id":"MA-en-003","lang":"en","libro":"T6","clase":"antes","q":"have my costs gone down?","clave":{"t":"antes","u":155900,"p":130500,"d":1,"media":65500}}
+{"id":"MA-en-004","lang":"en","libro":"T4","clase":"antes","q":"how much have my expenses gone up?","clave":{"t":"antes","u":144400,"p":74500,"d":1,"media":56650}}
+{"id":"MA-en-005","lang":"en","libro":"T5","clase":"antes","q":"how has my spending changed over time?","clave":{"t":"antes","u":993100,"p":546300,"d":1,"media":431083}}
+{"id":"MA-en-006","lang":"en","libro":"T6","clase":"antes","q":"has my spending grown?","clave":{"t":"antes","u":155900,"p":130500,"d":1,"media":65500}}
+{"id":"MA-en-007","lang":"en","libro":"T4","clase":"antes","q":"have I cut my spending?","clave":{"t":"antes","u":144400,"p":74500,"d":1,"media":56650}}
+{"id":"MA-en-008","lang":"en","libro":"T5","clase":"antes","q":"am I spending more than before?","clave":{"t":"antes","u":993100,"p":546300,"d":1,"media":431083}}
+{"id":"MA-en-009","lang":"en","libro":"T6","clase":"antes","q":"do I spend less than I used to?","clave":{"t":"antes","u":155900,"p":130500,"d":1,"media":65500}}
+{"id":"MA-en-010","lang":"en","libro":"T4","clase":"antes","q":"am I spending more money than in past months?","clave":{"t":"antes","u":144400,"p":74500,"d":1,"media":56650}}
+{"id":"MA-en-011","lang":"en","libro":"T5","clase":"antes","q":"has my income gone down?","clave":{"t":"antes","u":2615400,"p":2305800,"d":1,"media":2320117}}
+{"id":"MA-en-012","lang":"en","libro":"T6","clase":"antes","q":"have my earnings gone up?","clave":{"t":"antes","u":200300,"p":206000,"d":-1,"media":194308}}
+{"id":"MA-en-013","lang":"en","libro":"T4","clase":"antes","q":"am I making more than in previous months?","clave":{"t":"antes","u":377600,"p":283800,"d":1,"media":312783}}
+{"id":"MA-en-014","lang":"en","libro":"T5","clase":"antes","q":"has what I make changed?","clave":{"t":"antes","u":2615400,"p":2305800,"d":1,"media":2320117}}
+{"id":"MA-en-015","lang":"en","libro":"T6","clase":"antes","q":"am I bringing in less than a while ago?","clave":{"t":"antes","u":200300,"p":206000,"d":-1,"media":194308}}
+{"id":"MA-en-016","lang":"en","libro":"T4","clase":"hace","q":"do I spend more than three months ago?","clave":{"t":"hace","u":144400,"p":65100,"d":1}}
+{"id":"MA-en-017","lang":"en","libro":"T5","clase":"hace","q":"am I spending less than 6 months ago?","clave":{"t":"hace","u":993100,"p":438900,"d":1}}
+{"id":"MA-en-018","lang":"en","libro":"T6","clase":"hace","q":"do I make more than four months ago?","clave":{"t":"hace","u":200300,"p":186300,"d":1}}
+{"id":"MA-en-019","lang":"en","libro":"T4","clase":"cada","q":"am I spending more and more?","clave":{"t":"cada","v":[65100,74500,144400],"pasos":[1,1]}}
+{"id":"MA-en-020","lang":"en","libro":"T5","clase":"cada","q":"do I spend more each month?","clave":{"t":"cada","v":[545200,546300,993100],"pasos":[1,1]}}
+{"id":"MA-en-021","lang":"en","libro":"T6","clase":"cada","q":"am I spending more every month?","clave":{"t":"cada","v":[120500,130500,155900],"pasos":[1,1]}}
+{"id":"MA-en-022","lang":"en","libro":"T4","clase":"cada","q":"am I earning less and less?","clave":{"t":"cada","v":[322700,283800,377600],"pasos":[-1,1]}}
+{"id":"MA-en-023","lang":"en","libro":"T4","clase":"trampa","q":"did I spend more in October than in September?"}
+{"id":"MA-en-024","lang":"en","libro":"T5","clase":"trampa","q":"do I spend more than last year?"}
+{"id":"MA-en-025","lang":"en","libro":"T6","clase":"trampa","q":"am I spending a lot?"}
+{"id":"MA-en-026","lang":"en","libro":"T4","clase":"trampa","q":"why have my expenses gone up?"}
+{"id":"MA-en-027","lang":"en","libro":"T5","clase":"trampa","q":"has the electricity gone up?"}
+{"id":"MA-en-028","lang":"en","libro":"T6","clase":"trampa","q":"am I saving more than before?"}
+{"id":"MA-en-029","lang":"en","libro":"T4","clase":"trampa","q":"have my debts gone up?"}
+{"id":"MA-en-030","lang":"en","libro":"T5","clase":"trampa","q":"do I spend more than usual?"}
+{"id":"MA-en-031","lang":"en","libro":"T6","clase":"trampa","q":"can I spend more?"}
+{"id":"MA-en-032","lang":"en","libro":"T4","clase":"trampa","q":"how much did I spend last month?"}
+{"id":"MA-en-033","lang":"en","libro":"T5","clase":"trampa","q":"how much do I spend each month?"}
+{"id":"MA-en-034","lang":"en","libro":"T6","clase":"trampa","q":"does my brother make more than before?"}
+{"id":"MA-en-035","lang":"en","libro":"T4","clase":"trampa","q":"do I owe more than before?"}
+{"id":"MA-en-036","lang":"en","libro":"T5","clase":"trampa","q":"do I spend more on bread than before?"}
+{"id":"MA-en-037","lang":"en","libro":"T6","clase":"trampa","q":"am I spending more this month?"}
+{"id":"MA-en-038","lang":"en","libro":"T4","clase":"trampa","q":"are my expenses going to go up?"}
+{"id":"MA-en-039","lang":"en","libro":"T5","clase":"trampa","q":"do I spend more than I make?"}
+{"id":"MA-en-040","lang":"en","libro":"T6","clase":"trampa","q":"do I spend more than 100 each month?"}
+{"id":"MA-en-041","lang":"en","libro":"T4","clase":"trampa","q":"what has gone up the most?"}
+{"id":"MA-en-042","lang":"en","libro":"T5","clase":"trampa","q":"have prices gone up?"}
+{"id":"MA-en-043","lang":"en","libro":"T6","clase":"trampa","q":"do I make more than my brother?"}
+{"id":"MA-en-044","lang":"en","libro":"T4","clase":"trampa","q":"what are my expenses?"}
