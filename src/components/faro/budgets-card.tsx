@@ -584,7 +584,7 @@ export function FlexCard() {
  * budgets.ts) y menos las que ya tienen tope (esas se ven en los
  * renglones y se cambian en su tarjeta). */
 export function BudgetsChip() {
-  const { session, lang, names, has, commit, setUi } = useFaro();
+  const { session, lang, names, has, commit, goTopic } = useFaro();
   const [open, setOpen] = useState<boolean>(() => {
     try { return localStorage.getItem("faro-budgets-chip-open") === "1"; } catch { return false; }
   });
@@ -670,10 +670,14 @@ export function BudgetsChip() {
       <button type="button" disabled={idx === count - 1} aria-label={L(lang, "Bajar", "Move down")} onClick={() => move(idx, 1)}><ChevronDown /></button>
     </span>
   );
-  const goStudy = () => {
-    setUi({ section: "stats" });
-    window.setTimeout(() => window.dispatchEvent(new CustomEvent("faro-open", { detail: "sobres" })), 60);
-  };
+  /* EL TOQUE VA AL PLAN QUE SE TOCÓ (Oscar, 2026-12-25): antes
+   * todo toque en un plan abría Estudio a secas y había que
+   * deslizar hasta encontrar el plan entre los pliegues; ahora el
+   * salto es el de la casa (goTopic, el mismo de «Ir allí»):
+   * Estudio abre con el pliegue de Planes abierto y la tarjeta
+   * de ESE plan centrada y marcada. El ancla por plan vive en
+   * SobreCard («sobre-card-<id>»). */
+  const goPlan = (env: (typeof livePlans)[number]) => goTopic("sobres", { screen: "stats", fold: "sobres", anchor: `sobre-card-${env.id}` }, "presupuestos");
   const planRow = (env: (typeof livePlans)[number]) => {
     const fig = envelopeFigure(session.ledger, env);
     const tot = Math.max(env.totalMinor, fig.spentMinor);
@@ -681,7 +685,7 @@ export function BudgetsChip() {
     const capStop = fig.overMinor > 0 && fig.spentMinor > 0 ? (env.totalMinor / fig.spentMinor) * 100 : undefined;
     const left = fig.overMinor > 0 ? -fig.overMinor : fig.leftMinor;
     return (
-      <button key={env.id} type="button" className="bud-plan-card" data-anchor="budgets-plan-go" onClick={goStudy} style={{ "--rowc": envelopeColor(env.id) } as React.CSSProperties}>
+      <button key={env.id} type="button" className="bud-plan-card" data-anchor="budgets-plan-go" onClick={() => goPlan(env)} style={{ "--rowc": envelopeColor(env.id) } as React.CSSProperties}>
         <span className="bud-plan-top">
           <PiecePlate small color={envelopeColor(env.id)} icon="Split" />
           <span className="bud-plan-name">{shortName(env.name)}{env.categoryId ? <span className="bud-plan-cat"> · {names.cat(env.categoryId)}</span> : null}</span>

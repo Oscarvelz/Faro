@@ -50,6 +50,20 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1076",
+    date: "2026-12-25",
+    level: "menor",
+    topic: "presupuestos",
+    title: {
+      es: "El plan que tocas, en su tarjeta",
+      en: "The plan you tap, on its card",
+    },
+    points: {
+      es: ["Toca un plan en el resumen de Central y Estudio se abre con los Planes desplegados y la tarjeta de ese plan centrada y marcada, sin deslizar hasta encontrarlo."],
+      en: ["Tap a plan in the Central summary and Study opens with Plans unfolded and that plan's card centered and marked, no scrolling to find it."],
+    },
+  },
+  {
     version: "1.3.1075",
     date: "2026-12-25",
     level: "menor",

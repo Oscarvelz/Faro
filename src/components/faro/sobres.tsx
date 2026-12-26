@@ -1160,7 +1160,7 @@ export function SobreCard({ env }: { env: Envelope }) {
   if (env.state === "closed" && env.close) {
     const close = env.close;
     return (
-      <div className="sob-env is-closed" data-anchor="sobre-card">
+      <div className="sob-env is-closed" data-anchor={`sobre-card-${env.id}`}>
         <div className="sob-env-head">
           <PiecePlate small color={color} icon="Split" />
           <span className="sob-env-title">{env.name}</span>
@@ -1228,7 +1228,7 @@ export function SobreCard({ env }: { env: Envelope }) {
     setNpName(""); setNpAmt(""); setNpTie(undefined); setAddingPart(false);
   };
   return (
-    <div className="sob-env" data-anchor="sobre-card">
+    <div className="sob-env" data-anchor={`sobre-card-${env.id}`}>
       <div className="sob-env-head">
         <PiecePlate small color={color} icon="Split" />
         {editName !== null ? (
@@ -1487,17 +1487,20 @@ export function SobresFold() {
 /* ---------- la sección de la chip de Central (§7 y §8) ---------- */
 
 export function SobresChipSection() {
-  const { session, lang, setUi, names } = useFaro();
+  const { session, lang, goTopic, names } = useFaro();
   useSobreMaintenance();
   const [creating, setCreating] = useState(false);
   const [deleting, setDeleting] = useState<Envelope | null>(null);
   if (!session) return null;
   const state = session.ledger;
   const live = liveEnvelopesOf(state);
-  const goStudy = () => {
-    setUi({ section: "stats" });
-    window.setTimeout(() => window.dispatchEvent(new CustomEvent("faro-open", { detail: "sobres" })), 60);
-  };
+  /* LA MISMA CURA QUE LA FICHA DE PRESUPUESTOS (Oscar,
+   * 2026-12-25): la línea de un plan salta a la tarjeta de ESE
+   * plan en Estudio, centrada y marcada; la puerta del montón
+   * (más de 2 planes) va al pliegue de Planes y aterriza en su
+   * cabeza, no en lo alto de Estudio. */
+  const goPlan = (env: Envelope) => goTopic("sobres", { screen: "stats", fold: "sobres", anchor: `sobre-card-${env.id}` }, "sobres");
+  const goStudy = () => goTopic("sobres", { screen: "stats", fold: "sobres", anchor: "sobres-fold" }, "sobres");
   return (
     <div className="sob-chip" data-anchor="sobres-chip">
       <div className="sob-chip-head">
@@ -1512,7 +1515,7 @@ export function SobresChipSection() {
             {/* Tocar la línea lleva a la tarjeta del sobre en
              * Estudio, donde se edita: la ✕ era la única puerta
              * y borrar no es editar (Oscar, 1.3.958). */}
-            <button type="button" className="sob-chip-go" data-anchor="sobre-chip-go" onClick={goStudy}>
+            <button type="button" className="sob-chip-go" data-anchor="sobre-chip-go" onClick={() => goPlan(env)}>
               <PiecePlate small color={envelopeColor(env.id)} icon="Split" />
               <span className="sob-chip-name">{shortName(env.name)}{env.categoryId ? <span className="sob-chip-cat"> · {names.cat(env.categoryId)}</span> : null}</span>
               <span className="sob-chip-left num">{L(lang, "Te quedan", "Left")} {formatMoney(fig.leftMinor, env.currency, lang)}</span>
