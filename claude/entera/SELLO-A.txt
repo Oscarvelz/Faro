@@ -1,0 +1,6 @@
+# Sello A · 2026-12-26T05:47:11Z · reglas, vocabulario y examen, antes de la pieza
+f77573f92ee2877a6a3a57d91c0ce4040f9402e2c7ad32f047c968c5003a383c  REGLAS.md
+6edb7e0837f5a7bfce0cd4b6c388cdffe402137d10373f705b5b9a46d53b750e  palabras.ts
+a19acb826f84fabad1d6f61b4f37bb007fd1534d98a4e10fe7e661e7e8dcec08  examen/armar.ts
+058c67248ab1f2e5d3df5d558e4a0517024ebe9d8c01c324b1429afc50328031  examen/examen.jsonl
+416126d7435502b82ff9f504ffdc0857d9dcd86ef7ca1d7f6fefa9aa160b0017  veta.json

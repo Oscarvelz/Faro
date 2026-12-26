@@ -1,0 +1,80 @@
+{"id":"EN-es-001","lang":"es","clase":"primera","libro":"N1","turnos":["si gasto 90 el 24 de febrero, ¿cuánto me queda?"]}
+{"id":"EN-es-002","lang":"es","clase":"primera","libro":"N2","turnos":["si compro algo de 75, ¿me alcanza?"]}
+{"id":"EN-es-003","lang":"es","clase":"primera","libro":"N3","turnos":["dime cuánto gasté en comida en enero"]}
+{"id":"EN-es-004","lang":"es","clase":"primera","libro":"N4","turnos":["si gasto 40 al día, ¿cómo cierro el mes?"]}
+{"id":"EN-es-005","lang":"es","clase":"primera","libro":"N1","turnos":["para pagar el alquiler, ¿me alcanza?"]}
+{"id":"EN-es-006","lang":"es","clase":"primera","libro":"N2","turnos":["dime cuánto debo en total"]}
+{"id":"EN-es-007","lang":"es","clase":"primera","libro":"N3","turnos":["si compro 2 entradas de 35, ¿cuánto me queda?"]}
+{"id":"EN-es-008","lang":"es","clase":"primera","libro":"N4","turnos":["con 50 más de gasto, ¿cuánto me queda?"]}
+{"id":"EN-es-009","lang":"es","clase":"primera","libro":"N1","turnos":["si gasto 120 hoy y 60 el lunes, ¿con cuánto termino?"]}
+{"id":"EN-es-010","lang":"es","clase":"primera","libro":"N2","turnos":["dime qué me toca pagar en marzo"]}
+{"id":"EN-es-011","lang":"es","clase":"primera","libro":"N3","turnos":["dime si me alcanza para el alquiler"]}
+{"id":"EN-es-012","lang":"es","clase":"primera","libro":"N4","turnos":["si gasto 65, ¿cuánto me queda?"]}
+{"id":"EN-es-013","lang":"es","clase":"detrás","libro":"N1","turnos":["¿cuánto gasté en enero?","si gasto 95 el 26 de febrero, ¿cuánto me queda?"]}
+{"id":"EN-es-014","lang":"es","clase":"detrás","libro":"N2","turnos":["¿cuánto me entró este mes?","dime cuánto mandé en diciembre"]}
+{"id":"EN-es-015","lang":"es","clase":"detrás","libro":"N3","turnos":["¿cuál fue mi gasto más grande en enero?","si compro algo de 140, ¿con cuánto cierro el mes?"]}
+{"id":"EN-es-016","lang":"es","clase":"detrás","libro":"N4","turnos":["¿cuánto gasté en enero?","dime cuál fue mi mes más caro"]}
+{"id":"EN-es-017","lang":"es","clase":"detrás","libro":"N1","turnos":["¿cuánto me entró este mes?","si gasto 55 al mes, ¿cuánto me queda?"]}
+{"id":"EN-es-018","lang":"es","clase":"detrás","libro":"N2","turnos":["¿cuál fue mi gasto más grande en enero?","si gasto 30 el 19 y 45 el 23, ¿me alcanza?"]}
+{"id":"EN-es-019","lang":"es","clase":"detrás","libro":"N3","turnos":["¿cuánto gasté en enero?","dime cuándo me toca pagar el alquiler"]}
+{"id":"EN-es-020","lang":"es","clase":"detrás","libro":"N4","turnos":["¿cuánto me entró este mes?","si compro un regalo de 85, ¿puedo pagar el alquiler?"]}
+{"id":"EN-es-021","lang":"es","clase":"detrás","libro":"N1","turnos":["¿cuál fue mi gasto más grande en enero?","para gastar 210, ¿me alcanza?"]}
+{"id":"EN-es-022","lang":"es","clase":"detrás","libro":"N2","turnos":["¿cuánto gasté en enero?","dime a quién le debo"]}
+{"id":"EN-es-023","lang":"es","clase":"detrás","libro":"N3","turnos":["¿cuánto me entró este mes?","si gasto 15 al día, ¿me alcanza?"]}
+{"id":"EN-es-024","lang":"es","clase":"detrás","libro":"N4","turnos":["¿cuál fue mi gasto más grande en enero?","dime cuántas veces compré ropa en enero"]}
+{"id":"EN-es-025","lang":"es","clase":"sigue","libro":"N1","turnos":["¿cuánto gasté en enero?","¿y en diciembre?"]}
+{"id":"EN-es-026","lang":"es","clase":"sigue","libro":"N2","turnos":["¿cuánto me entró este mes?","¿y si gasto 80?"]}
+{"id":"EN-es-027","lang":"es","clase":"sigue","libro":"N3","turnos":["¿cuál fue mi gasto más grande en enero?","dime en diciembre"]}
+{"id":"EN-es-028","lang":"es","clase":"sigue","libro":"N4","turnos":["¿cuánto gasté en enero?","solo en ropa"]}
+{"id":"EN-es-029","lang":"es","clase":"sigue","libro":"N1","turnos":["¿cuánto me entró este mes?","con ropa"]}
+{"id":"EN-es-030","lang":"es","clase":"sigue","libro":"N2","turnos":["¿cuál fue mi gasto más grande en enero?","para diciembre"]}
+{"id":"EN-es-031","lang":"es","clase":"sigue","libro":"N3","turnos":["¿cuánto gasté en enero?","no, en diciembre"]}
+{"id":"EN-es-032","lang":"es","clase":"sigue","libro":"N4","turnos":["¿cuánto me entró este mes?","ahora en noviembre"]}
+{"id":"EN-es-033","lang":"es","clase":"sigue","libro":"N1","turnos":["¿cuál fue mi gasto más grande en enero?","igual pero en noviembre"]}
+{"id":"EN-es-034","lang":"es","clase":"sigue","libro":"N2","turnos":["¿cuánto gasté en enero?","si es en noviembre"]}
+{"id":"EN-es-035","lang":"es","clase":"sigue","libro":"N3","turnos":["¿cuánto me entró este mes?","¿y el mes pasado?"]}
+{"id":"EN-es-036","lang":"es","clase":"sigue","libro":"N4","turnos":["¿cuál fue mi gasto más grande en enero?","entonces en diciembre"]}
+{"id":"EN-es-037","lang":"es","clase":"sigue","libro":"N1","turnos":["¿cuánto gasté en enero?","¿o en noviembre?"]}
+{"id":"EN-es-038","lang":"es","clase":"sigue","libro":"N2","turnos":["¿cuánto me entró este mes?","digo, en diciembre"]}
+{"id":"EN-es-039","lang":"es","clase":"sigue","libro":"N3","turnos":["¿cuál fue mi gasto más grande en enero?","si compro ropa"]}
+{"id":"EN-es-040","lang":"es","clase":"sigue","libro":"N4","turnos":["¿cuánto gasté en enero?","dime ropa"]}
+{"id":"EN-en-001","lang":"en","clase":"primera","libro":"S1","turnos":["do I have enough for the rent?"]}
+{"id":"EN-en-002","lang":"en","clase":"primera","libro":"S2","turnos":["do I spend more on food than on clothes?"]}
+{"id":"EN-en-003","lang":"en","clase":"primera","libro":"S3","turnos":["do I owe anyone money?"]}
+{"id":"EN-en-004","lang":"en","clase":"primera","libro":"S4","turnos":["what if I spend 90 on February 24, how much is left?"]}
+{"id":"EN-en-005","lang":"en","clase":"primera","libro":"S1","turnos":["do my expenses go up in December?"]}
+{"id":"EN-en-006","lang":"en","clase":"primera","libro":"S2","turnos":["say I buy 2 tickets at 35 each, how much do I have left?"]}
+{"id":"EN-en-007","lang":"en","clase":"primera","libro":"S3","turnos":["do I have enough if I spend 120 today and 60 on Monday?"]}
+{"id":"EN-en-008","lang":"en","clase":"primera","libro":"S4","turnos":["with 50 more in spending, how much do I have left?"]}
+{"id":"EN-en-009","lang":"en","clase":"primera","libro":"S1","turnos":["do I have bills due next week?"]}
+{"id":"EN-en-010","lang":"en","clase":"primera","libro":"S2","turnos":["do I have enough to spend 65?"]}
+{"id":"EN-en-011","lang":"en","clase":"primera","libro":"S3","turnos":["for the rent, do I have enough?"]}
+{"id":"EN-en-012","lang":"en","clase":"primera","libro":"S4","turnos":["do I spend a lot on restaurants?"]}
+{"id":"EN-en-013","lang":"en","clase":"detrás","libro":"S1","turnos":["how much did I spend in January?","do I have enough to pay the rent this month?"]}
+{"id":"EN-en-014","lang":"en","clase":"detrás","libro":"S2","turnos":["how much came in this month?","do I owe anything on the internet?"]}
+{"id":"EN-en-015","lang":"en","clase":"detrás","libro":"S3","turnos":["what was my biggest expense in January?","do I spend more than I make?"]}
+{"id":"EN-en-016","lang":"en","clase":"detrás","libro":"S4","turnos":["how much did I spend in January?","what if I spend 95 on February 26, how much is left?"]}
+{"id":"EN-en-017","lang":"en","clase":"detrás","libro":"S1","turnos":["how much came in this month?","do I have payments due in March?"]}
+{"id":"EN-en-018","lang":"en","clase":"detrás","libro":"S2","turnos":["what was my biggest expense in January?","do I have enough if I spend 30 on the 19th and 45 on the 23rd?"]}
+{"id":"EN-en-019","lang":"en","clase":"detrás","libro":"S3","turnos":["how much did I spend in January?","do I get paid next week?"]}
+{"id":"EN-en-020","lang":"en","clase":"detrás","libro":"S4","turnos":["how much came in this month?","do I spend more on weekends?"]}
+{"id":"EN-en-021","lang":"en","clase":"detrás","libro":"S1","turnos":["what was my biggest expense in January?","say I spend 140, how much is left?"]}
+{"id":"EN-en-022","lang":"en","clase":"detrás","libro":"S2","turnos":["how much did I spend in January?","do I have savings?"]}
+{"id":"EN-en-023","lang":"en","clase":"detrás","libro":"S3","turnos":["how much came in this month?","do I have enough to spend 15 a day?"]}
+{"id":"EN-en-024","lang":"en","clase":"detrás","libro":"S4","turnos":["what was my biggest expense in January?","do we have anything left this month?"]}
+{"id":"EN-en-025","lang":"en","clase":"sigue","libro":"S1","turnos":["how much did I spend in January?","and in December?"]}
+{"id":"EN-en-026","lang":"en","clase":"sigue","libro":"S2","turnos":["how much came in this month?","and if I spend 80?"]}
+{"id":"EN-en-027","lang":"en","clase":"sigue","libro":"S3","turnos":["what was my biggest expense in January?","do December"]}
+{"id":"EN-en-028","lang":"en","clase":"sigue","libro":"S4","turnos":["how much did I spend in January?","only on clothes"]}
+{"id":"EN-en-029","lang":"en","clase":"sigue","libro":"S1","turnos":["how much came in this month?","with clothes"]}
+{"id":"EN-en-030","lang":"en","clase":"sigue","libro":"S2","turnos":["what was my biggest expense in January?","for December"]}
+{"id":"EN-en-031","lang":"en","clase":"sigue","libro":"S3","turnos":["how much did I spend in January?","no, in December"]}
+{"id":"EN-en-032","lang":"en","clase":"sigue","libro":"S4","turnos":["how much came in this month?","now November"]}
+{"id":"EN-en-033","lang":"en","clase":"sigue","libro":"S1","turnos":["what was my biggest expense in January?","same but in November"]}
+{"id":"EN-en-034","lang":"en","clase":"sigue","libro":"S2","turnos":["how much did I spend in January?","what if it's November"]}
+{"id":"EN-en-035","lang":"en","clase":"sigue","libro":"S3","turnos":["how much came in this month?","and last month?"]}
+{"id":"EN-en-036","lang":"en","clase":"sigue","libro":"S4","turnos":["what was my biggest expense in January?","then in December"]}
+{"id":"EN-en-037","lang":"en","clase":"sigue","libro":"S1","turnos":["how much did I spend in January?","or in November?"]}
+{"id":"EN-en-038","lang":"en","clase":"sigue","libro":"S2","turnos":["how much came in this month?","I mean, in December"]}
+{"id":"EN-en-039","lang":"en","clase":"sigue","libro":"S3","turnos":["what was my biggest expense in January?","do clothes"]}
+{"id":"EN-en-040","lang":"en","clase":"sigue","libro":"S4","turnos":["how much did I spend in January?","do it for November"]}
