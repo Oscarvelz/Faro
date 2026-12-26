@@ -1,0 +1,3 @@
+ no-pago:N-es-0056 | si no pago el internet, ¿cuánto ahorro en un año? | fuera → fuera | contrafactual: Si dejaras de gastar en eso, juntarías $2.20 al mes — $26.40 en un año. → dejar-2 · ahorro: Si dejas «Internet», te ahorras $33 al mes: $396 en un año. Cuento con lo que pagas hoy: en tu libro van $33 en 1 pago, desde octubre de 2026, y por eso la medi
+ no-pago:N-en-0116 | if I don't pay the water bill, how much do I save in a year? | fuera → fuera | dejar · ahorro: If you drop "Water", you save $29 a month: $348 in a year. → dejar-2 · ahorro: If you drop "Water", you save $29 a month: $348 in a year. That goes by what you pay now: your book has $29 in 1 payment, since October 2026, so the average ove
+14104 filas; cambian 2
