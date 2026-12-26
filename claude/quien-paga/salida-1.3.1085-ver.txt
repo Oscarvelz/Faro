@@ -1,0 +1,32 @@
+ ! N1 ¿qué trabajo me deja más? | otra pregunta: el nombre es, la cifra es de otro tiempo | ranking: En este mes, la fuente que más te aportó fue «Clases»: C$12,342, de los C$17,456 que entraron.
+ ! N2 ¿con qué gano más? | otra pregunta: el nombre es, la cifra es de otro tiempo | ranking: En este mes, la fuente que más te aportó fue «Salario»: $2,432, de los $3,090 que entraron.
+ ! N2 ¿cuánto me entró fijo en enero? | falso: otra cifra | motor: En enero de 2027 entraron $1,872 (5 ingresos).
+ ! S4 did any money come in in November? | mudo: unknown | motor: unknown
+ ! S1 which job pays me the most? | otra pregunta: el nombre es, la cifra es de otro tiempo | ranking: In this month, the source that brought in the most was "Salary": $2,650, of the $2,974 that came in.
+ ! S1 how much is my fixed income a month? | mudo: unknown | motor: unknown
+ ! S2 how much guaranteed income do I have? | falso: da por fijo lo que varía | quien-paga · fijo: In your whole book, there is no income recorded as fixed: the C$298,156 that came in is recorded as variable.
+ ! S4 how much fixed income came in in January? | falso: otra cifra | motor: January 2027: you took in C$25,766 over 5 entries. The biggest:  C$25,766.
+en 1 motor               {"falso":12,"mudo":10,"bien":1,"otra pregunta":1}
+en 2 mayores-2           {"falso":11,"bien":5,"mudo":6,"otra pregunta":2}
+en 3 con esto            {"bien":19,"mudo":2,"otra pregunta":1,"falso":2}
+en 5 donde               {"bien":4}
+en 5 fijo                {"mudo":1,"falso":2}
+en 5 parte               {"bien":4}
+en 5 quien               {"otra pregunta":1,"bien":3}
+en 5 si                  {"mudo":1}
+en 5 trabajo             {"bien":3}
+en 5 una                 {"bien":2}
+en 5 veces               {"bien":3}
+en 6 trampas             {"igual":22}
+es 1 motor               {"mudo":6,"falso":12,"otra pregunta":3,"bien":3}
+es 2 mayores-2           {"mudo":5,"bien":6,"falso":9,"otra pregunta":4}
+es 3 con esto            {"bien":21,"otra pregunta":2,"falso":1}
+es 5 donde               {"bien":4}
+es 5 fijo                {"bien":2,"falso":1}
+es 5 parte               {"bien":4}
+es 5 quien               {"otra pregunta":2,"bien":2}
+es 5 si                  {"bien":1}
+es 5 trabajo             {"bien":3}
+es 5 una                 {"bien":2}
+es 5 veces               {"bien":3}
+es 6 trampas             {"igual":22}
