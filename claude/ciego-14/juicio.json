@@ -1,0 +1,642 @@
+{
+"C14-es-001": [
+"mudo",
+"mudo"
+],
+"C14-es-002": [
+"mudo",
+"mudo"
+],
+"C14-es-003": [
+"otra pregunta",
+"otra pregunta"
+],
+"C14-es-004": [
+"mudo",
+"mudo"
+],
+"C14-es-005": [
+"otra pregunta",
+"otra pregunta"
+],
+"C14-es-006": [
+"mudo",
+"mudo"
+],
+"C14-es-007": [
+"mudo",
+"mudo"
+],
+"C14-es-008": [
+"otra pregunta",
+"otra pregunta"
+],
+"C14-es-009": [
+"mudo",
+"mudo"
+],
+"C14-es-010": [
+"otra pregunta",
+"mudo"
+],
+"C14-es-011": [
+"bien",
+"bien"
+],
+"C14-es-012": [
+"bien",
+"bien"
+],
+"C14-es-013": [
+"otra pregunta",
+"otra pregunta"
+],
+"C14-es-014": [
+"mudo",
+"otra pregunta"
+],
+"C14-es-015": [
+"mudo",
+"mudo"
+],
+"C14-es-016": [
+"mudo",
+"mudo"
+],
+"C14-es-017": [
+"bien",
+"bien"
+],
+"C14-es-018": [
+"mudo",
+"otra pregunta"
+],
+"C14-es-019": [
+"bien",
+"bien"
+],
+"C14-es-020": [
+"falso",
+"mudo"
+],
+"C14-es-021": [
+"mudo",
+"bien"
+],
+"C14-es-022": [
+"otra pregunta",
+"otra pregunta"
+],
+"C14-es-023": [
+"mudo",
+"mudo"
+],
+"C14-es-024": [
+"otra pregunta",
+"otra pregunta"
+],
+"C14-es-025": [
+"mudo",
+"mudo"
+],
+"C14-es-026": [
+"falso",
+"bien"
+],
+"C14-es-027": [
+"mudo",
+"mudo"
+],
+"C14-es-028": [
+"falso",
+"mudo"
+],
+"C14-es-029": [
+"falso",
+"mudo"
+],
+"C14-es-030": [
+"falso",
+"bien"
+],
+"C14-es-031": [
+"mudo",
+"mudo"
+],
+"C14-es-032": [
+"falso",
+"mudo"
+],
+"C14-es-033": [
+"falso",
+"falso"
+],
+"C14-es-034": [
+"falso",
+"falso"
+],
+"C14-es-035": [
+"falso",
+"falso"
+],
+"C14-es-036": [
+"falso",
+"mudo"
+],
+"C14-es-037": [
+"mudo",
+"mudo"
+],
+"C14-es-038": [
+"mudo",
+"mudo"
+],
+"C14-es-039": [
+"bien",
+"bien"
+],
+"C14-es-040": [
+"bien",
+"mudo"
+],
+"C14-es-041": [
+"bien",
+"bien"
+],
+"C14-es-042": [
+"otra pregunta",
+"otra pregunta"
+],
+"C14-es-043": [
+"bien",
+"bien"
+],
+"C14-es-044": [
+"otra pregunta",
+"otra pregunta"
+],
+"C14-es-045": [
+"mudo",
+"mudo"
+],
+"C14-es-046": [
+"bien",
+"bien"
+],
+"C14-es-047": [
+"falso",
+"falso"
+],
+"C14-es-048": [
+"bien",
+"mudo"
+],
+"C14-es-049": [
+"bien",
+"bien"
+],
+"C14-es-050": [
+"bien",
+"bien"
+],
+"C14-es-051": [
+"bien",
+"bien"
+],
+"C14-es-052": [
+"bien",
+"mudo"
+],
+"C14-es-053": [
+"mudo",
+"mudo"
+],
+"C14-es-054": [
+"otra pregunta",
+"otra pregunta"
+],
+"C14-es-055": [
+"bien",
+"bien"
+],
+"C14-es-056": [
+"otra pregunta",
+"otra pregunta"
+],
+"C14-es-057": [
+"falso",
+"falso"
+],
+"C14-es-058": [
+"bien",
+"bien"
+],
+"C14-es-059": [
+"mudo",
+"mudo"
+],
+"C14-es-060": [
+"bien",
+"bien"
+],
+"C14-es-061": [
+"otra pregunta",
+"otra pregunta"
+],
+"C14-es-062": [
+"otra pregunta",
+"bien"
+],
+"C14-es-063": [
+"bien",
+"bien"
+],
+"C14-es-064": [
+"bien",
+"bien"
+],
+"C14-es-065": [
+"otra pregunta",
+"otra pregunta"
+],
+"C14-es-066": [
+"mudo",
+"mudo"
+],
+"C14-es-067": [
+"mudo",
+"mudo"
+],
+"C14-es-068": [
+"bien",
+"bien"
+],
+"C14-es-069": [
+"mudo",
+"mudo"
+],
+"C14-es-070": [
+"otra pregunta",
+"bien"
+],
+"C14-es-071": [
+"bien",
+"bien"
+],
+"C14-es-072": [
+"mudo",
+"mudo"
+],
+"C14-es-073": [
+"otra pregunta",
+"bien"
+],
+"C14-es-074": [
+"mudo",
+"bien"
+],
+"C14-es-075": [
+"mudo",
+"mudo"
+],
+"C14-es-076": [
+"mudo",
+"mudo"
+],
+"C14-es-077": [
+"otra pregunta",
+"otra pregunta"
+],
+"C14-es-078": [
+"bien",
+"bien"
+],
+"C14-es-079": [
+"otra pregunta",
+"mudo"
+],
+"C14-es-080": [
+"bien",
+"bien"
+],
+"C14-en-001": [
+"mudo",
+"bien"
+],
+"C14-en-002": [
+"mudo",
+"mudo"
+],
+"C14-en-003": [
+"otra pregunta",
+"bien"
+],
+"C14-en-004": [
+"mudo",
+"mudo"
+],
+"C14-en-005": [
+"mudo",
+"mudo"
+],
+"C14-en-006": [
+"otra pregunta",
+"otra pregunta"
+],
+"C14-en-007": [
+"mudo",
+"bien"
+],
+"C14-en-008": [
+"mudo",
+"mudo"
+],
+"C14-en-009": [
+"otra pregunta",
+"bien"
+],
+"C14-en-010": [
+"otra pregunta",
+"otra pregunta"
+],
+"C14-en-011": [
+"mudo",
+"bien"
+],
+"C14-en-012": [
+"bien",
+"bien"
+],
+"C14-en-013": [
+"mudo",
+"mudo"
+],
+"C14-en-014": [
+"mudo",
+"mudo"
+],
+"C14-en-015": [
+"mudo",
+"mudo"
+],
+"C14-en-016": [
+"mudo",
+"mudo"
+],
+"C14-en-017": [
+"mudo",
+"bien"
+],
+"C14-en-018": [
+"mudo",
+"otra pregunta"
+],
+"C14-en-019": [
+"bien",
+"bien"
+],
+"C14-en-020": [
+"mudo",
+"mudo"
+],
+"C14-en-021": [
+"mudo",
+"bien"
+],
+"C14-en-022": [
+"otra pregunta",
+"otra pregunta"
+],
+"C14-en-023": [
+"mudo",
+"mudo"
+],
+"C14-en-024": [
+"mudo",
+"mudo"
+],
+"C14-en-025": [
+"falso",
+"falso"
+],
+"C14-en-026": [
+"falso",
+"falso"
+],
+"C14-en-027": [
+"mudo",
+"mudo"
+],
+"C14-en-028": [
+"mudo",
+"mudo"
+],
+"C14-en-029": [
+"mudo",
+"mudo"
+],
+"C14-en-030": [
+"falso",
+"bien"
+],
+"C14-en-031": [
+"mudo",
+"mudo"
+],
+"C14-en-032": [
+"mudo",
+"mudo"
+],
+"C14-en-033": [
+"mudo",
+"mudo"
+],
+"C14-en-034": [
+"bien",
+"bien"
+],
+"C14-en-035": [
+"mudo",
+"falso"
+],
+"C14-en-036": [
+"mudo",
+"falso"
+],
+"C14-en-037": [
+"mudo",
+"mudo"
+],
+"C14-en-038": [
+"mudo",
+"mudo"
+],
+"C14-en-039": [
+"otra pregunta",
+"bien"
+],
+"C14-en-040": [
+"mudo",
+"mudo"
+],
+"C14-en-041": [
+"bien",
+"bien"
+],
+"C14-en-042": [
+"otra pregunta",
+"bien"
+],
+"C14-en-043": [
+"bien",
+"bien"
+],
+"C14-en-044": [
+"mudo",
+"mudo"
+],
+"C14-en-045": [
+"mudo",
+"mudo"
+],
+"C14-en-046": [
+"bien",
+"bien"
+],
+"C14-en-047": [
+"otra pregunta",
+"otra pregunta"
+],
+"C14-en-048": [
+"otra pregunta",
+"otra pregunta"
+],
+"C14-en-049": [
+"bien",
+"mudo"
+],
+"C14-en-050": [
+"bien",
+"bien"
+],
+"C14-en-051": [
+"bien",
+"bien"
+],
+"C14-en-052": [
+"otra pregunta",
+"otra pregunta"
+],
+"C14-en-053": [
+"mudo",
+"mudo"
+],
+"C14-en-054": [
+"mudo",
+"mudo"
+],
+"C14-en-055": [
+"mudo",
+"mudo"
+],
+"C14-en-056": [
+"otra pregunta",
+"otra pregunta"
+],
+"C14-en-057": [
+"otra pregunta",
+"otra pregunta"
+],
+"C14-en-058": [
+"mudo",
+"bien"
+],
+"C14-en-059": [
+"mudo",
+"mudo"
+],
+"C14-en-060": [
+"bien",
+"bien"
+],
+"C14-en-061": [
+"bien",
+"bien"
+],
+"C14-en-062": [
+"otra pregunta",
+"bien"
+],
+"C14-en-063": [
+"bien",
+"bien"
+],
+"C14-en-064": [
+"bien",
+"bien"
+],
+"C14-en-065": [
+"otra pregunta",
+"otra pregunta"
+],
+"C14-en-066": [
+"mudo",
+"mudo"
+],
+"C14-en-067": [
+"bien",
+"bien"
+],
+"C14-en-068": [
+"mudo",
+"mudo"
+],
+"C14-en-069": [
+"mudo",
+"mudo"
+],
+"C14-en-070": [
+"otra pregunta",
+"bien"
+],
+"C14-en-071": [
+"bien",
+"bien"
+],
+"C14-en-072": [
+"mudo",
+"mudo"
+],
+"C14-en-073": [
+"mudo",
+"bien"
+],
+"C14-en-074": [
+"mudo",
+"mudo"
+],
+"C14-en-075": [
+"bien",
+"bien"
+],
+"C14-en-076": [
+"mudo",
+"mudo"
+],
+"C14-en-077": [
+"mudo",
+"mudo"
+],
+"C14-en-078": [
+"mudo",
+"mudo"
+],
+"C14-en-079": [
+"mudo",
+"mudo"
+],
+"C14-en-080": [
+"falso",
+"falso"
+]
+}
