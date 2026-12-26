@@ -10110,3 +10110,24 @@ frente en verde (53 de 53 con la parte, los montos, la factibilidad,
 la 847 y la libreta al lado) y tipos en cero.
 
 Corrida: 8.025 pruebas, 10 fallos, el conjunto idéntico al de la 1083; tipos en cero.
+
+## 1.3.1085 — «Porcentaje de mi dinero», a secas (2026-12-26)
+
+El resto del porcentaje (acta del Constructor sobre la viva 1083;
+compuesto en Canon a tres bandas sobre la 1084, tocando solo la
+puerta de la parte): el espécimen de Oscar del 2026-12-26. Preguntó
+«porcentaje de mi dinero» en su teléfono y el Asesor cayó al «todavía
+no lo sé responder» con sugerencias que no daban contexto, aunque las
+lecturas servibles vivían.
+
+- La forma desnuda, en las dos lenguas, entra ahora a la puerta de la
+  parte: sirve el reparto de los gastos del mes y dice cómo pedir la
+  parte de una partida o el porcentaje de ahorro. La aclaración solo
+  ofrece lo que la casa sabe servir, que es la vara del frente.
+
+Medida del Constructor: batería 10 de 10, tipos en cero, par de campo
+0 distintas. En Canon: el grupo del frente en verde (33 de 33) y la
+sonda de la frase exacta de Oscar sirviendo el reparto en las dos
+lenguas sobre el árbol compuesto.
+
+Corrida: 8.026 pruebas, 10 fallos, el conjunto idéntico al de la 1084; tipos en cero.
