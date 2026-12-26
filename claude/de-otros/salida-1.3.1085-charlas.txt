@@ -1,0 +1,16 @@
+ T2-0006 | ¿cuánto gastamos entre los dos este mes? | motor → de-otros · juntos · historia: En este mes gastaste C$11,721 (10 gastos). Es lo que hay en tu libro, que no separa lo de cada quien.
+ T2-0017 | ¿cuánto gastó mi esposo este mes? | motor → de-otros: Eso es dinero de tu esposo, y tu libro guarda solo lo tuyo: no lo sé.
+ T2-0018 | ¿cuánto gastó mi pareja este mes? | motor → de-otros: Eso es dinero de tu pareja, y tu libro guarda solo lo tuyo: no lo sé.
+ T2-0025 | ¿cuánto gastamos entre los dos el mes pasado? | motor → de-otros · juntos · historia: En el mes pasado gastaste C$12,273 (11 gastos). Es lo que hay en tu libro, que no separa lo de cada quien.
+ T2-0036 | ¿cuánto gastó mi esposo el mes pasado? | motor → de-otros: Eso es dinero de tu esposo, y tu libro guarda solo lo tuyo: no lo sé.
+ T2-0037 | ¿cuánto gastó mi pareja el mes pasado? | motor → de-otros: Eso es dinero de tu pareja, y tu libro guarda solo lo tuyo: no lo sé.
+ T2-0044 | ¿cuánto gastamos entre los dos en octubre? | motor → de-otros · juntos · historia: En octubre de 2026 gastaste C$11,019 (11 gastos). Es lo que hay en tu libro, que no separa lo de cada quien.
+ T2-0055 | ¿cuánto gastó mi esposo en octubre? | motor → de-otros: Eso es dinero de tu esposo, y tu libro guarda solo lo tuyo: no lo sé.
+ T2-0056 | ¿cuánto gastó mi pareja en octubre? | motor → de-otros: Eso es dinero de tu pareja, y tu libro guarda solo lo tuyo: no lo sé.
+ T2-0074 | how much did my roommate spend this month? | motor → de-otros: That's your roommate's money, and your book only holds yours, so I don't know.
+ T2-0075 | how much did my partner spend this month? | motor → de-otros: That's your partner's money, and your book only holds yours, so I don't know.
+ T2-0093 | how much did my roommate spend last month? | motor → de-otros: That's your roommate's money, and your book only holds yours, so I don't know.
+ T2-0094 | how much did my partner spend last month? | motor → de-otros: That's your partner's money, and your book only holds yours, so I don't know.
+ T2-0112 | how much did my roommate spend in October? | motor → de-otros: That's your roommate's money, and your book only holds yours, so I don't know.
+ T2-0113 | how much did my partner spend in October? | motor → de-otros: That's your partner's money, and your book only holds yours, so I don't know.
+6224 turnos; cambian 15
