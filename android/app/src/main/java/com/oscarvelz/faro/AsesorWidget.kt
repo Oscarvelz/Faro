@@ -664,8 +664,12 @@ private fun RespuestaCara(face: AsesorFace, p: Paleta, corta: Boolean) {
                 style = TextStyle(color = ColorProvider(p.ink2), fontSize = 13.5.sp),
                 modifier = GlanceModifier.defaultWeight(),
             )
+            // La caja de la equis mide 23 de ancho, como la del ojo de la
+            // cabecera: su centro cae a 11.5 del borde, en el mismo eje
+            // que el ojo (orden de Oscar del 2026-12-26, con su rectángulo
+            // dibujado sobre la foto: la equis iba 1.5 dp a la izquierda).
             Box(
-                modifier = GlanceModifier.size(26.dp)
+                modifier = GlanceModifier.width(23.dp).height(26.dp)
                     .clickable(actionRunCallback<RespuestaFuera>()),
                 contentAlignment = Alignment.Center,
             ) {
