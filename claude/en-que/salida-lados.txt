@@ -1,0 +1,79 @@
+¿en qué gasté a principios de febrero?
+    en-que · que []: Del 1 al 10 de febrero de 2027 gastaste $513. Por categoría: Gastos hormiga, $175; Remesas, $143; Transporte, $91; Personales, $90; Casa, $14.
+
+¿en qué gasté en septiembre del año pasado?
+    en-que · que []: En septiembre de 2026 gastaste $771. Por categoría: Casa, $306; Gastos hormiga, $159; Remesas, $138; Transporte, $112; Personales, $56.
+
+¿en qué gasté en 2026?
+    motor []: Este mes, tu mayor gasto es Gastos hormiga: $264.
+
+¿en qué gasté la semana pasada?
+    motor []: En la semana pasada tienes 3 movimientos de salida, que suman $270.
+
+¿en qué gasté ayer?
+    motor []: Este mes, tu mayor gasto es Gastos hormiga: $264.
+
+¿en qué gasté en los últimos tres meses?
+    motor []: En los últimos 3 meses (con este mes a medias, hasta hoy) tienes 28 movimientos de salida, que suman $2,547.
+
+¿en qué gasté menos en septiembre?
+    motor []: Este mes, tu mayor gasto es Gastos hormiga: $264.
+
+¿en qué gasté en septiembre?
+    en-que · que []: En septiembre de 2026 gastaste $771. Por categoría: Casa, $306; Gastos hormiga, $159; Remesas, $138; Transporte, $112; Personales, $56.
+¿y en octubre?
+    hilo · en-que · que [¿en qué gasté en octubre?]: En octubre de 2026 gastaste $808. Por categoría: Casa, $306; Gastos hormiga, $177; Remesas, $139; Transporte, $125; Personales, $61.
+
+¿en qué gasté en septiembre?
+    en-que · que []: En septiembre de 2026 gastaste $771. Por categoría: Casa, $306; Gastos hormiga, $159; Remesas, $138; Transporte, $112; Personales, $56.
+¿y en agosto?
+    hilo · en-que · que [¿en qué gasté en agosto?]: En agosto de 2026 gastaste $619. Por categoría: Casa, $306; Gastos hormiga, $138; Transporte, $97; Personales, $78.
+¿cuánto fue en total?
+    motor []: unknown
+
+¿en qué gasté a principios de septiembre?
+    en-que · que []: Del 1 al 10 de septiembre de 2026 gastaste $368. Por categoría: Remesas, $138; Gastos hormiga, $105; Personales, $56; Transporte, $55; Casa, $14.
+¿y cuánto me entró?
+    cuando-hilo · cuando · días [¿cuánto me entró a principios de septiembre?]: Del 1 al 10 de septiembre de 2026 entraron $716, en 3 ingresos.
+
+¿en qué gasté a principios de septiembre?
+    en-que · que []: Del 1 al 10 de septiembre de 2026 gastaste $368. Por categoría: Remesas, $138; Gastos hormiga, $105; Personales, $56; Transporte, $55; Casa, $14.
+¿y en octubre?
+    en-que · que [¿cuánto gasté a principios de octubre?]: Del 1 al 10 de octubre de 2026 gastaste $393. Por categoría: Remesas, $139; Gastos hormiga, $117; Transporte, $62; Personales, $61; Casa, $14.
+
+¿cuánto gasté a principios de septiembre?
+    cuando · días []: Del 1 al 10 de septiembre de 2026 gastaste $368, en 6 gastos.
+¿en qué más?
+    ranking []: La categoría que más se llevó este mes fue Gastos hormiga: $264 de $694.
+
+¿cuánto gasté a principios de septiembre?
+    cuando · días []: Del 1 al 10 de septiembre de 2026 gastaste $368, en 6 gastos.
+¿en qué?
+    en-que · que [¿cuánto gasté a principios de septiembre?]: Del 1 al 10 de septiembre de 2026 gastaste $368. Por categoría: Remesas, $138; Gastos hormiga, $105; Personales, $56; Transporte, $55; Casa, $14.
+¿y en transporte?
+    cuando-hilo · cuando · días [¿cuánto gasté en transporte a principios de septiembre?]: Del 1 al 10 de septiembre de 2026 gastaste $55 en «Transporte», en 1 gasto.
+
+what did I spend on in September?
+    en-que · que []: In September 2026 you spent C$8,149. By category: Home, C$4,240; Entertainment, C$1,877; Remittances, C$1,005; Family, C$541; Food, C$486.
+and in October?
+    hilo · en-que · que [what did I spend on in October?]: In October 2026 you spent C$7,299. By category: Home, C$4,240; Entertainment, C$1,215; Remittances, C$1,078; Food, C$383; Family, C$383.
+
+what did I spend on last week?
+    motor []: Last week: you spent C$2,745 over 4 entries. The biggest: Remittances C$1,066 · Entertainment C$835 · Family C$690.
+
+what did I spend on this month?
+    motor []: This month: you spent C$3,698 over 7 entries. The biggest: Entertainment C$1,437 · Remittances C$1,066 · Family C$690.
+
+how much did I spend in early September?
+    cuando · días []: From September 1 to 10, 2026 you spent C$2,246, over 4 expenses.
+on what?
+    en-que · que [how much did I spend in early september?]: From September 1 to 10, 2026 you spent C$2,246. By category: Remittances, C$1,005; Entertainment, C$915; Food, C$326.
+why?
+    motor []: There's no figure to explain yet in this conversation: ask me the figure first and I'll show you where it comes from, piece by piece.
+
+¿en qué gasté el sábado?
+    motor []: Este mes, tu mayor gasto es Gastos hormiga: $264.
+
+¿en qué gasté en diciembre de 2025?
+    en-que · que []: Del 2 al 31 de diciembre de 2025 gastaste $100. Por categoría: Personales, $64; Gastos hormiga, $19; Transporte, $17.
+
