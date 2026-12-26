@@ -1,0 +1,56 @@
+{"id":"L3-es-001","lang":"es","libro":"N1","q":"¿cuánto gasté del 5 al 20 de octubre?","clave":{"t":"nota","n":10,"lado":"g"}}
+{"id":"L3-es-002","lang":"es","libro":"N2","q":"¿qué gasté entre el 3 y el 12 de diciembre?","clave":{"t":"nota","n":6,"lado":"g"}}
+{"id":"L3-es-003","lang":"es","libro":"N3","q":"¿cuánto gasté desde octubre?","clave":{"t":"nota","n":24,"lado":"g"}}
+{"id":"L3-es-004","lang":"es","libro":"N4","q":"¿de dónde me vino la plata en octubre?","clave":{"t":"nota","n":5,"lado":"e"}}
+{"id":"L3-es-005","lang":"es","libro":"N1","q":"¿en qué se me fue el dinero en diciembre?","clave":{"t":"nota","n":14,"lado":"g"}}
+{"id":"L3-es-006","lang":"es","libro":"N2","q":"¿qué ingresos tuve en diciembre?","clave":{"t":"nota","n":5,"lado":"e"}}
+{"id":"L3-es-007","lang":"es","libro":"N3","q":"¿cuánto gasté a principios de octubre?","clave":{"t":"nota","n":5,"lado":"g"}}
+{"id":"L3-es-008","lang":"es","libro":"N4","q":"¿en qué gasté más en 2026?","clave":{"t":"nota","n":22,"lado":"g"}}
+{"id":"L3-es-009","lang":"es","libro":"N1","q":"¿cuál fue la fuente que más me dejó en 2026?","clave":{"t":"nota","n":10,"lado":"e"}}
+{"id":"L3-es-010","lang":"es","libro":"N2","q":"haceme el desglose de lo que gasté en octubre","clave":{"t":"nota","n":13,"lado":"g"}}
+{"id":"L3-es-011","lang":"es","libro":"N3","q":"¿cuánto gasté a finales de diciembre?","clave":{"t":"nota","n":2,"lado":"g"}}
+{"id":"L3-es-012","lang":"es","libro":"N4","q":"¿cuánto gasté en Navidad?","clave":{"t":"nota","n":1,"lado":"g"}}
+{"id":"L3-es-013","lang":"es","libro":"N1","q":"¿en qué se me ha ido la plata en los últimos tres meses?","clave":{"t":"nota","n":14,"lado":"g"}}
+{"id":"L3-es-014","lang":"es","libro":"N2","q":"¿cuánto gasté del 15 de octubre al 15 de diciembre?","clave":{"t":"nota","n":14,"lado":"g"}}
+{"id":"L3-es-015","lang":"es","libro":"N1","q":"¿cuánto gasté del 5 al 20 de noviembre?","clave":{"t":"nota","n":0}}
+{"id":"L3-es-016","lang":"es","libro":"N2","q":"¿de dónde me vino la plata en noviembre?","clave":{"t":"nota","n":0}}
+{"id":"L3-es-017","lang":"es","libro":"N3","q":"¿en qué se me fue el dinero en enero?","clave":{"t":"nota","n":0}}
+{"id":"L3-es-018","lang":"es","libro":"N4","q":"¿cuánto gasté a principios de septiembre?","clave":{"t":"nota","n":0}}
+{"id":"L3-es-019","lang":"es","libro":"N1","q":"¿cuánto gasté desde enero?","clave":{"t":"nota","n":0}}
+{"id":"L3-es-020","lang":"es","libro":"N2","q":"¿qué ingresos tuve en enero?","clave":{"t":"nota","n":0}}
+{"id":"L3-es-021","lang":"es","libro":"N3","q":"¿en qué gasté más este año?","clave":{"t":"nota","n":0}}
+{"id":"L3-es-022","lang":"es","libro":"N4","q":"¿puedo gastar 80 el 25 de febrero?","clave":{"t":"nota","n":0}}
+{"id":"L3-es-023","lang":"es","libro":"N1","q":"¿qué me toca pagar en marzo?","clave":{"t":"nota","n":0}}
+{"id":"L3-es-024","lang":"es","libro":"N2","q":"¿cuánto me queda este mes?","clave":{"t":"nota","n":0}}
+{"id":"L3-es-025","lang":"es","libro":"N3","q":"¿cuánto gasté en los últimos 10 días?","clave":{"t":"nota","n":0}}
+{"id":"L3-es-026","lang":"es","libro":"N4","q":"¿cuánto debo?","clave":{"t":"nota","n":0}}
+{"id":"L3-es-027","lang":"es","libro":"N1","q":"¿cuánto son 3 por 45?","clave":{"t":"nota","n":0}}
+{"id":"L3-es-028","lang":"es","libro":"N2","q":"haceme el desglose de lo que gasté en septiembre","clave":{"t":"nota","n":0}}
+{"id":"L3-en-001","lang":"en","libro":"S1","q":"how much did I spend from October 5 to October 20?","clave":{"t":"nota","n":9,"lado":"g"}}
+{"id":"L3-en-002","lang":"en","libro":"S2","q":"what did I spend between December 3 and December 12?","clave":{"t":"nota","n":7,"lado":"g"}}
+{"id":"L3-en-003","lang":"en","libro":"S3","q":"how much have I spent since October?","clave":{"t":"nota","n":24,"lado":"g"}}
+{"id":"L3-en-004","lang":"en","libro":"S4","q":"where did my money come from in October?","clave":{"t":"nota","n":5,"lado":"e"}}
+{"id":"L3-en-005","lang":"en","libro":"S1","q":"where did my money go in December?","clave":{"t":"nota","n":12,"lado":"g"}}
+{"id":"L3-en-006","lang":"en","libro":"S2","q":"what income did I have in December?","clave":{"t":"nota","n":6,"lado":"e"}}
+{"id":"L3-en-007","lang":"en","libro":"S3","q":"how much did I spend in early October?","clave":{"t":"nota","n":7,"lado":"g"}}
+{"id":"L3-en-008","lang":"en","libro":"S4","q":"what did I spend the most on in 2026?","clave":{"t":"nota","n":24,"lado":"g"}}
+{"id":"L3-en-009","lang":"en","libro":"S1","q":"which source brought in the most in 2026?","clave":{"t":"nota","n":8,"lado":"e"}}
+{"id":"L3-en-010","lang":"en","libro":"S2","q":"break down what I spent in October","clave":{"t":"nota","n":14,"lado":"g"}}
+{"id":"L3-en-011","lang":"en","libro":"S3","q":"how much did I spend in late December?","clave":{"t":"nota","n":2,"lado":"g"}}
+{"id":"L3-en-012","lang":"en","libro":"S4","q":"how much did I spend at Christmas?","clave":{"t":"nota","n":1,"lado":"g"}}
+{"id":"L3-en-013","lang":"en","libro":"S1","q":"where has my money gone over the last three months?","clave":{"t":"nota","n":12,"lado":"g"}}
+{"id":"L3-en-014","lang":"en","libro":"S2","q":"how much did I spend from October 15 to December 15?","clave":{"t":"nota","n":16,"lado":"g"}}
+{"id":"L3-en-015","lang":"en","libro":"S1","q":"how much did I spend from November 5 to November 20?","clave":{"t":"nota","n":0}}
+{"id":"L3-en-016","lang":"en","libro":"S2","q":"where did my money come from in November?","clave":{"t":"nota","n":0}}
+{"id":"L3-en-017","lang":"en","libro":"S3","q":"where did my money go in January?","clave":{"t":"nota","n":0}}
+{"id":"L3-en-018","lang":"en","libro":"S4","q":"how much did I spend in early September?","clave":{"t":"nota","n":0}}
+{"id":"L3-en-019","lang":"en","libro":"S1","q":"how much have I spent since January?","clave":{"t":"nota","n":0}}
+{"id":"L3-en-020","lang":"en","libro":"S2","q":"what income did I have in January?","clave":{"t":"nota","n":0}}
+{"id":"L3-en-021","lang":"en","libro":"S3","q":"what have I spent the most on this year?","clave":{"t":"nota","n":0}}
+{"id":"L3-en-022","lang":"en","libro":"S4","q":"can I spend 80 on February 25?","clave":{"t":"nota","n":0}}
+{"id":"L3-en-023","lang":"en","libro":"S1","q":"what do I have to pay in March?","clave":{"t":"nota","n":0}}
+{"id":"L3-en-024","lang":"en","libro":"S2","q":"how much do I have left this month?","clave":{"t":"nota","n":0}}
+{"id":"L3-en-025","lang":"en","libro":"S3","q":"how much did I spend in the last 10 days?","clave":{"t":"nota","n":0}}
+{"id":"L3-en-026","lang":"en","libro":"S4","q":"how much do I owe?","clave":{"t":"nota","n":0}}
+{"id":"L3-en-027","lang":"en","libro":"S1","q":"how much is 3 times 45?","clave":{"t":"nota","n":0}}
+{"id":"L3-en-028","lang":"en","libro":"S2","q":"break down what I spent in September","clave":{"t":"nota","n":0}}
