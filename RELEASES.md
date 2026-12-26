@@ -9998,3 +9998,32 @@ historia y las especies del lector de montos son del frente siguiente,
 el lector de montos del motor.
 
 Corrida: 8.014 pruebas, 10 fallos, el conjunto idéntico al de la 1079; tipos en cero.
+
+## 1.3.1081 — El hilo, tercera puntada (2026-12-26)
+
+La ola 3 del hilo roto de T1 (acta del Constructor sobre el árbol de la
+ola 2; compuesta en Canon por sus cuatro toques sobre la 1080 viva, con
+la remedición del Corredor ya cerrada: el libro sube a 3.545 bien, la 03
+curada en su grueso, la 04 sin sus falsos y la vara del frío restaurada):
+
+- El mes nombrado también desplaza: «mejor dicho, en octubre»,
+  «perdón, en octubre» mueve la cuenta al mes nombrado con la métrica y
+  el filtro del marco; antes caía a la cascada y perdía el hilo.
+- El respaldo del concepto libre se juzga por la alberca del marco, no
+  por el descriptor: el ciudadano tiene que tener líneas en el período
+  y el lado del marco (la ola 2 servía el cero del otro lado y no servía
+  nunca sin descriptor).
+- La costura de la métrica: la métrica del marco se cose a la pregunta
+  guardada, como el ciudadano, para que el turno que la cascada compone
+  desde ella no vuelva a la métrica vieja.
+
+Medida del Constructor: batería 12 de 12, tipos en cero, suite con los 9
+de base, campo 8 distintas de 4.939 sin pérdida de cifra. En Canon: los
+cuatro toques aplicados a mano sobre lo vivo con el cotejo por
+diferencia (fuera de la puerta del porcentaje, que su línea no trae, el
+árbol compuesto y el suyo coinciden), el grupo del frente en verde y
+tipos en cero. La familia no cierra entera: la 05, el defecto de lectura
+de la 06 y los restos nombrados van a la ola 4, en ese orden, por la
+cuenta del Corredor.
+
+Corrida: 8.016 pruebas, 10 fallos, el conjunto idéntico al de la 1080; tipos en cero.
