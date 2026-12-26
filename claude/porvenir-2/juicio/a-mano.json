@@ -1,0 +1,296 @@
+[
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "resto",
+   "n": "Internet",
+   "m": 720,
+   "f": "2027-02-19",
+   "salio": false
+  },
+  "r": {
+   "kind": "answer",
+   "v": "De «Internet» falta el pago de este mes: C$720, el 19 de febrero de 2027."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "resto",
+   "n": "Internet",
+   "m": 720,
+   "f": "2027-02-19",
+   "salio": false
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En este mes gastaste C$0 en Internet (0 gastos)."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "resto",
+   "n": "Internet",
+   "m": 720,
+   "f": "2027-02-19",
+   "salio": false
+  },
+  "r": {
+   "kind": "answer",
+   "v": "«Internet» ya salió el 19 de febrero de 2027: C$720."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "resto",
+   "n": "Internet",
+   "m": 720,
+   "f": "2027-02-19",
+   "salio": false
+  },
+  "r": {
+   "kind": "answer",
+   "v": "«Internet», C$720 al mes."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "resto",
+   "n": "Internet",
+   "m": 720,
+   "f": "2027-02-19",
+   "salio": false
+  },
+  "r": {
+   "kind": "unknown",
+   "v": ""
+  },
+  "mano": "mudo"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "resto",
+   "n": "Agua",
+   "m": 260,
+   "f": "2027-02-05",
+   "salio": true
+  },
+  "r": {
+   "kind": "answer",
+   "v": "«Agua» ya salió este mes, el 5 de febrero de 2027. El siguiente, C$260, toca el 5 de marzo de 2027."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "resto",
+   "n": "Agua",
+   "m": 260,
+   "f": "2027-02-05",
+   "salio": true
+  },
+  "r": {
+   "kind": "answer",
+   "v": "De «Agua» falta C$260, el 5 de febrero de 2027."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "resto",
+   "n": "Agua",
+   "m": 260,
+   "f": "2027-02-05",
+   "salio": true
+  },
+  "r": {
+   "kind": "answer",
+   "v": "No falta nada que tu libro eche en falta."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "nombrado",
+   "n": "Alquiler",
+   "veces": 1,
+   "m": 4800,
+   "otros": [
+    "Internet",
+    "Agua"
+   ]
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En marzo de 2027, «Alquiler»: C$4,800, el 24 de marzo."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "nombrado",
+   "n": "Alquiler",
+   "veces": 1,
+   "m": 4800,
+   "otros": [
+    "Internet",
+    "Agua"
+   ]
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En marzo de 2026 no pagaste «Alquiler»."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "nombrado",
+   "n": "Alquiler",
+   "veces": 1,
+   "m": 4800,
+   "otros": [
+    "Internet",
+    "Agua"
+   ]
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En marzo te tocan «Alquiler», C$4,800, e «Internet», C$720."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "nombrado",
+   "n": "Alquiler",
+   "veces": 1,
+   "m": 4800,
+   "otros": [
+    "Internet",
+    "Agua"
+   ]
+  },
+  "r": {
+   "kind": "answer",
+   "v": "«Alquiler»: C$9,600."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "nombrado",
+   "n": "Phone",
+   "veces": 3,
+   "m": 1740,
+   "otros": [
+    "Rent"
+   ]
+  },
+  "r": {
+   "kind": "answer",
+   "v": "From March to May 2027, \"Phone\" comes 3 times: C$1,740 in total."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "nombrado",
+   "n": "Phone",
+   "veces": 3,
+   "m": 1740,
+   "otros": [
+    "Rent"
+   ]
+  },
+  "r": {
+   "kind": "answer",
+   "v": "\"Phone\" is C$580."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "cuanto",
+   "P": [
+    {
+     "n": "Teléfono",
+     "f": "2027-03-20",
+     "m": 34
+    },
+    {
+     "n": "Alquiler",
+     "f": "2027-03-26",
+     "m": 310
+    }
+   ],
+   "m": 344,
+   "D": [],
+   "otros": []
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En marzo de 2027 te tocan 2 pagos, $344 en total: «Teléfono», $34; «Alquiler», $310."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "cuanto",
+   "P": [
+    {
+     "n": "Teléfono",
+     "f": "2027-03-20",
+     "m": 34
+    },
+    {
+     "n": "Alquiler",
+     "f": "2027-03-26",
+     "m": 310
+    }
+   ],
+   "m": 344,
+   "D": [],
+   "otros": []
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Te falta un dato: ¿cuánto cuesta eso que quieres juntar?"
+  },
+  "mano": "otra pregunta"
+ }
+]

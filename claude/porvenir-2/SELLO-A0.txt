@@ -1,0 +1,3 @@
+# Sello A0 · 2026-12-26T04:12:25Z · vocabulario, maneras equivalentes y formas, antes que el examen
+2af58aa818064c2439c6cc66fd743048f7be3c37811bdbbae98c6f09dfc2b9a4  palabras.ts
+bbf965bb75bbdaca3d662fb1849b7eff6a7d3e20718bedee61491b8ca9b6dabd  veta.json

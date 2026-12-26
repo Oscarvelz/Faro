@@ -1,0 +1,5 @@
+/* LA VERDAD, de los hechos del libro y sin el motor. Lo que viene, por ../porvenir/verdad.ts; y de un pago nombrado, si ya salió este mes y cuándo toca el siguiente. */
+import { HOY, LIBROS } from "../otra-cosa/examen/libros.ts"; import { CON } from "../taller2/libros.ts"; import { verdad as v1 } from "../porvenir/verdad.ts"; export { v1 as periodo };
+const z = (n: number) => String(n).padStart(2, "0"), libro = (id: string) => (LIBROS as any[]).find((l) => l.id === id);
+export function resto(id: string, k: string) { const L = libro(id), p = L.prog.find((o: any) => o.k === k), K = HOY.slice(0, 7); if (!p) throw new Error(id + k); const f = `${K}-${z(p.dia)}`; return { n: (CON as any)[k][L.lang], m: p.amt, f, salio: f <= HOY }; }
+export function nombrado(id: string, k: string, a: string, b: string) { const L = libro(id), n = (CON as any)[k][L.lang], P = v1(id, a, b).P; if (!P.some((p) => p.n === n)) throw new Error(id + k + a); return { n, veces: P.filter((p) => p.n === n).length, m: P.filter((p) => p.n === n).reduce((s, p) => s + p.m, 0), otros: L.prog.map((p: any) => (CON as any)[p.k][L.lang]).filter((x: string) => x !== n) }; }
