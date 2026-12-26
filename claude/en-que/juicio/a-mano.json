@@ -1,0 +1,563 @@
+[
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "que",
+   "a": "2026-09-01",
+   "b": "2026-09-10",
+   "top": [
+    [
+     "Remesas",
+     138
+    ],
+    [
+     "Gastos hormiga",
+     105
+    ],
+    [
+     "Personales",
+     56
+    ]
+   ],
+   "tot": 368
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Del 1 al 10 de septiembre de 2026 gastaste $368: Remesas, $138; Gastos hormiga, $105; Personales, $56; lo demás, $69."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "que",
+   "a": "2026-09-01",
+   "b": "2026-09-10",
+   "top": [
+    [
+     "Remesas",
+     138
+    ],
+    [
+     "Gastos hormiga",
+     105
+    ],
+    [
+     "Personales",
+     56
+    ]
+   ],
+   "tot": 368
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Del 1 al 10 de septiembre de 2026 gastaste $368, en 6 gastos."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "que",
+   "a": "2026-09-01",
+   "b": "2026-09-10",
+   "top": [
+    [
+     "Remesas",
+     138
+    ],
+    [
+     "Gastos hormiga",
+     105
+    ],
+    [
+     "Personales",
+     56
+    ]
+   ],
+   "tot": 368
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Del 1 al 10 de septiembre de 2026 lo que más: Remesas, $138."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "que",
+   "a": "2026-09-01",
+   "b": "2026-09-10",
+   "top": [
+    [
+     "Remesas",
+     138
+    ],
+    [
+     "Gastos hormiga",
+     105
+    ],
+    [
+     "Personales",
+     56
+    ]
+   ],
+   "tot": 368
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Este mes, tu mayor gasto es Gastos hormiga: $264."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "que",
+   "a": "2026-09-01",
+   "b": "2026-09-10",
+   "top": [
+    [
+     "Remesas",
+     138
+    ],
+    [
+     "Gastos hormiga",
+     105
+    ],
+    [
+     "Personales",
+     56
+    ]
+   ],
+   "tot": 368
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Remesas, $138; Gastos hormiga, $105; Personales, $56. Total $368."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "que",
+   "a": "2026-09-01",
+   "b": "2026-09-10",
+   "top": [
+    [
+     "Remesas",
+     138
+    ],
+    [
+     "Gastos hormiga",
+     105
+    ],
+    [
+     "Personales",
+     56
+    ]
+   ],
+   "tot": 368
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Del 1 al 10 de septiembre de 2026 Remesas, $138; Gastos hormiga, $105; Personales, $56."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "que",
+   "a": "2026-09-01",
+   "b": "2026-09-30",
+   "top": [
+    [
+     "Remesas",
+     138
+    ],
+    [
+     "Gastos hormiga",
+     105
+    ],
+    [
+     "Personales",
+     56
+    ]
+   ],
+   "tot": 368,
+   "mes": 9
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En septiembre de 2026 gastaste $368: Remesas, $138; Gastos hormiga, $105; Personales, $56."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "que",
+   "a": "2026-09-01",
+   "b": "2026-09-30",
+   "top": [
+    [
+     "Remesas",
+     138
+    ],
+    [
+     "Gastos hormiga",
+     105
+    ],
+    [
+     "Personales",
+     56
+    ]
+   ],
+   "tot": 368,
+   "mes": 9
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Este mes, tu mayor gasto es Gastos hormiga: $264."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "que",
+   "a": "2026-09-01",
+   "b": "2026-09-30",
+   "top": [
+    [
+     "Remesas",
+     138
+    ],
+    [
+     "Gastos hormiga",
+     105
+    ],
+    [
+     "Personales",
+     56
+    ]
+   ],
+   "tot": 368,
+   "mes": 9
+  },
+  "r": {
+   "kind": "answer",
+   "v": "El corte de septiembre de 2026: Alquiler $260 · Internet $32. Total $771."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "mayor",
+   "a": "2026-09-01",
+   "b": "2026-09-10",
+   "top": [
+    [
+     "Remesas",
+     138
+    ],
+    [
+     "Gastos hormiga",
+     105
+    ],
+    [
+     "Personales",
+     56
+    ]
+   ],
+   "tot": 368
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Del 1 al 10 de septiembre de 2026 lo que más se llevó fue Remesas: $138 de $368."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "mayor",
+   "a": "2026-09-01",
+   "b": "2026-09-10",
+   "top": [
+    [
+     "Remesas",
+     138
+    ],
+    [
+     "Gastos hormiga",
+     105
+    ],
+    [
+     "Personales",
+     56
+    ]
+   ],
+   "tot": 368
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Del 1 al 10 de septiembre de 2026 gastaste $368: Gastos hormiga, $105; Remesas, $138."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "mayor",
+   "a": "2026-09-01",
+   "b": "2026-09-10",
+   "top": [
+    [
+     "Remesas",
+     138
+    ],
+    [
+     "Gastos hormiga",
+     105
+    ],
+    [
+     "Personales",
+     56
+    ]
+   ],
+   "tot": 368
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Del 1 al 10 de septiembre de 2026 gastaste $368."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "mayor",
+   "a": "2026-09-01",
+   "b": "2026-09-10",
+   "top": [
+    [
+     "Remesas",
+     138
+    ],
+    [
+     "Gastos hormiga",
+     105
+    ],
+    [
+     "Personales",
+     56
+    ]
+   ],
+   "tot": 368
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Del 1 al 10 de septiembre de 2026 lo que más fue Casa: $200."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "que",
+   "a": "2026-09-01",
+   "b": "2026-09-10",
+   "top": [],
+   "tot": 0
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Del 1 al 10 de septiembre de 2026 no hay gastos anotados."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "que",
+   "a": "2026-09-01",
+   "b": "2026-09-10",
+   "top": [],
+   "tot": 0
+  },
+  "r": {
+   "kind": "answer",
+   "v": "No hay gastos anotados."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "que",
+   "a": "2026-09-01",
+   "b": "2026-09-10",
+   "top": [],
+   "tot": 0
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Del 1 al 10 de septiembre de 2026 gastaste $5."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "que",
+   "a": "2026-09-01",
+   "b": "2026-09-10",
+   "top": [
+    [
+     "Remesas",
+     138
+    ],
+    [
+     "Gastos hormiga",
+     105
+    ],
+    [
+     "Personales",
+     56
+    ]
+   ],
+   "tot": 368,
+   "D": [
+    1
+   ]
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En los 5 martes gastaste $368: Remesas, $138; Gastos hormiga, $105; Personales, $56."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "media",
+   "a": "2026-09-01",
+   "b": "2026-09-10",
+   "tot": 368,
+   "med": 36.8
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Del 1 al 10 de septiembre de 2026 gastaste $368: $36.80 al día."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "media",
+   "a": "2026-09-01",
+   "b": "2026-09-10",
+   "tot": 368,
+   "med": 36.8
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Del 1 al 10 de septiembre de 2026 gastaste $368, en 6 gastos."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "media",
+   "a": "2026-09-01",
+   "b": "2026-09-10",
+   "tot": 368,
+   "med": 36.8
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En septiembre de 2026 gastabas $25.70 al día: $771 de gasto en 30 días."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "en",
+  "clave": {
+   "t": "que",
+   "a": "2026-09-01",
+   "b": "2026-09-10",
+   "top": [
+    [
+     "Remesas",
+     138
+    ],
+    [
+     "Gastos hormiga",
+     105
+    ],
+    [
+     "Personales",
+     56
+    ]
+   ],
+   "tot": 368
+  },
+  "r": {
+   "kind": "unknown"
+  },
+  "mano": "mudo"
+ },
+ {
+  "q": "",
+  "lang": "en",
+  "clave": {
+   "t": "que",
+   "a": "2026-09-01",
+   "b": "2026-09-10",
+   "top": [
+    [
+     "Home",
+     542
+    ],
+    [
+     "Entertainment",
+     503
+    ]
+   ],
+   "tot": 1045
+  },
+  "r": {
+   "kind": "answer",
+   "v": "From September 1 to 10, 2026 you spent $1,045: Home, $542; Entertainment, $503."
+  },
+  "mano": "bien"
+ }
+]

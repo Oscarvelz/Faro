@@ -1,0 +1,60 @@
+{"id":"EQ-es-001","lang":"es","clase":"suelta","libro":"N1","turnos":["¿en qué gasté a finales de enero?"],"clave":{"t":"que","a":"2027-01-21","b":"2027-01-31","top":[["Casa",4800],["Personales",1170]],"tot":5970}}
+{"id":"EQ-es-002","lang":"es","clase":"suelta","libro":"N2","turnos":["¿en qué se me fue la plata en noviembre?"],"clave":{"t":"que","a":"2026-11-01","b":"2026-11-30","mes":11,"top":[["Casa",344],["Transporte",333],["Remesas",329]],"tot":1645}}
+{"id":"EQ-es-003","lang":"es","clase":"suelta","libro":"N3","turnos":["¿en qué gasto los fines de semana?"],"clave":{"t":"que","a":"2025-12-02","b":"2027-02-17","D":[5,6],"top":[["Entretenimiento",783],["Casa",680],["Estudio",609]],"tot":3173}}
+{"id":"EQ-es-004","lang":"es","clase":"suelta","libro":"N4","turnos":["¿en qué gasté en agosto?"],"clave":{"t":"que","a":"2026-08-01","b":"2026-08-31","mes":8,"top":[["Casa",4510],["Mascotas",1272],["Familia",1215]],"tot":7651}}
+{"id":"EQ-es-005","lang":"es","clase":"suelta","libro":"N1","turnos":["¿a dónde se me fue el dinero a principios de diciembre?"],"clave":{"t":"que","a":"2026-12-01","b":"2026-12-10","top":[["Remesas",2203],["Personales",651],["Gastos hormiga",261]],"tot":3509}}
+{"id":"EQ-es-006","lang":"es","clase":"suelta","libro":"N2","turnos":["¿en qué gasté más a mediados de octubre?"],"clave":{"t":"mayor","a":"2026-10-11","b":"2026-10-20","top":[["Transporte",205],["Remesas",163],["Familia",100]],"tot":599}}
+{"id":"EQ-es-007","lang":"es","clase":"suelta","libro":"N4","turnos":["¿en qué gasto más los viernes?"],"clave":{"t":"mayor","a":"2025-12-02","b":"2027-02-17","D":[4],"top":[["Casa",9020],["Remesas",2683],["Mascotas",2129]],"tot":17273}}
+{"id":"EQ-es-008","lang":"es","clase":"suelta","libro":"N3","turnos":["¿cuánto gasté al día a principios de enero?"],"clave":{"t":"media","a":"2027-01-01","b":"2027-01-10","tot":782,"med":78.2}}
+{"id":"EQ-es-009","lang":"es","clase":"suelta","libro":"N1","turnos":["desglosa mis gastos del mes pasado"],"clave":{"t":"que","a":"2027-01-01","b":"2027-01-31","mes":1,"top":[["Casa",5780],["Personales",2499],["Remesas",2155]],"tot":12037}}
+{"id":"EQ-es-010","lang":"es","clase":"hilo","libro":"N2","turnos":["¿cuánto gasté a principios de enero?","¿en qué?"],"clave":{"t":"que","a":"2027-01-01","b":"2027-01-10","top":[["Alimentos",245],["Remesas",168],["Transporte",128]],"tot":792}}
+{"id":"EQ-es-011","lang":"es","clase":"hilo","libro":"N4","turnos":["¿cuánto gasté a mediados de noviembre?","¿en qué gasté más?"],"clave":{"t":"mayor","a":"2026-11-11","b":"2026-11-20","top":[["Remesas",1078],["Casa",610],["Familia",475]],"tot":2398}}
+{"id":"EQ-es-012","lang":"es","clase":"hilo","libro":"N1","turnos":["¿cuánto gasté a finales de septiembre?","¿y en promedio?"],"clave":{"t":"media","a":"2026-09-21","b":"2026-09-30","tot":5573,"med":557.3}}
+{"id":"EQ-es-013","lang":"es","clase":"hilo","libro":"N3","turnos":["¿cuánto gasté en ropa a mediados de enero?","¿y en total?"],"clave":{"t":"rango","a":"2027-01-11","b":"2027-01-20","tot":528,"n":5}}
+{"id":"EQ-es-014","lang":"es","clase":"hilo","libro":"N2","turnos":["¿cuánto me entró a mediados de diciembre?","¿de dónde?"],"clave":{"t":"que","a":"2026-12-11","b":"2026-12-20","top":[["Salario",880],["Costura",155]],"tot":1035}}
+{"id":"EQ-es-015","lang":"es","clase":"hilo","libro":"N4","turnos":["¿en qué gasté a finales de enero?","¿y a principios?"],"clave":{"t":"que","a":"2027-01-01","b":"2027-01-10","top":[["Mascotas",1374],["Familia",573],["Alimentos",251]],"tot":2264}}
+{"id":"EQ-es-016","lang":"es","clase":"hilo","libro":"N3","turnos":["¿cuánto gasté los sábados?","¿en qué?"],"clave":{"t":"que","a":"2025-12-02","b":"2027-02-17","D":[5],"top":[["Entretenimiento",394],["Transporte",337],["Estudio",325]],"tot":1548}}
+{"id":"EQ-es-017","lang":"es","clase":"hilo","libro":"N1","turnos":["¿cuánto gasté en Año Nuevo?","¿en qué se me fue?"],"clave":{"t":"que","a":"2026-12-31","b":"2027-01-01","top":[],"tot":0}}
+{"id":"EQ-es-018","lang":"es","clase":"hilo","libro":"N2","turnos":["¿cuánto gasté a principios de noviembre?","¿y a mediados?","¿en qué?"],"clave":{"t":"que","a":"2026-11-11","b":"2026-11-20","top":[["Transporte",223],["Remesas",165],["Familia",109]],"tot":637}}
+{"id":"EQ-es-019","lang":"es","clase":"que no cambie","libro":"N1","turnos":["¿en qué gasto más?"],"clave":{"t":"igual"}}
+{"id":"EQ-es-020","lang":"es","clase":"que no cambie","libro":"N2","turnos":["¿en qué gasté más en enero?"],"clave":{"t":"igual"}}
+{"id":"EQ-es-021","lang":"es","clase":"que no cambie","libro":"N3","turnos":["¿en qué puedo ahorrar?"],"clave":{"t":"igual"}}
+{"id":"EQ-es-022","lang":"es","clase":"que no cambie","libro":"N4","turnos":["¿en qué mes gasté más?"],"clave":{"t":"igual"}}
+{"id":"EQ-es-023","lang":"es","clase":"que no cambie","libro":"N1","turnos":["¿qué día gasté más en enero?"],"clave":{"t":"igual"}}
+{"id":"EQ-es-024","lang":"es","clase":"que no cambie","libro":"N2","turnos":["¿cuánto gasté a finales de enero?"],"clave":{"t":"igual"}}
+{"id":"EQ-es-025","lang":"es","clase":"que no cambie","libro":"N3","turnos":["¿cuánto gasto en promedio?"],"clave":{"t":"igual"}}
+{"id":"EQ-es-026","lang":"es","clase":"que no cambie","libro":"N4","turnos":["¿cuánto gasté en enero?","¿en qué?"],"clave":{"t":"igual"}}
+{"id":"EQ-es-027","lang":"es","clase":"que no cambie","libro":"N1","turnos":["¿cuánto debo?","¿a quién?"],"clave":{"t":"igual"}}
+{"id":"EQ-es-028","lang":"es","clase":"que no cambie","libro":"N2","turnos":["¿cuánto gasté a finales de enero?","¿y en ropa?"],"clave":{"t":"igual"}}
+{"id":"EQ-es-029","lang":"es","clase":"que no cambie","libro":"N3","turnos":["¿puedo gastar 200 a finales de mes?"],"clave":{"t":"igual"}}
+{"id":"EQ-es-030","lang":"es","clase":"que no cambie","libro":"N4","turnos":["¿cuánto me queda este mes?","¿en qué gasto más?"],"clave":{"t":"igual"}}
+{"id":"EQ-en-001","lang":"en","clase":"suelta","libro":"S1","turnos":["what did I spend on in late January?"],"clave":{"t":"que","a":"2027-01-21","b":"2027-01-31","top":[["Home",690]],"tot":690}}
+{"id":"EQ-en-002","lang":"en","clase":"suelta","libro":"S2","turnos":["where did my money go in November?"],"clave":{"t":"que","a":"2026-11-01","b":"2026-11-30","mes":11,"top":[["Home",4880],["Remittances",3124],["Study",1850]],"tot":11068}}
+{"id":"EQ-en-003","lang":"en","clase":"suelta","libro":"S3","turnos":["what do I spend on on weekends?"],"clave":{"t":"que","a":"2025-12-02","b":"2027-02-17","D":[5,6],"top":[["Home",952],["Entertainment",924],["Family",613]],"tot":3338}}
+{"id":"EQ-en-004","lang":"en","clase":"suelta","libro":"S4","turnos":["what did I spend my money on in August?"],"clave":{"t":"que","a":"2026-08-01","b":"2026-08-31","mes":8,"top":[["Home",4890],["Personal",2093],["Pets",1160]],"tot":8732}}
+{"id":"EQ-en-005","lang":"en","clase":"suelta","libro":"S1","turnos":["where did my money go in early December?"],"clave":{"t":"que","a":"2026-12-01","b":"2026-12-10","top":[["Remittances",121],["Transport",88],["Personal",86]],"tot":409}}
+{"id":"EQ-en-006","lang":"en","clase":"suelta","libro":"S2","turnos":["what did I spend the most on in mid October?"],"clave":{"t":"mayor","a":"2026-10-11","b":"2026-10-20","top":[["Study",1455],["Remittances",1100],["Home",580]],"tot":3604}}
+{"id":"EQ-en-007","lang":"en","clase":"suelta","libro":"S4","turnos":["what do I spend the most on on Fridays?"],"clave":{"t":"mayor","a":"2025-12-01","b":"2027-02-17","D":[4],"top":[["Remittances",3736],["Personal",3189],["Pets",1866]],"tot":10995}}
+{"id":"EQ-en-008","lang":"en","clase":"suelta","libro":"S3","turnos":["how much did I spend a day in early January?"],"clave":{"t":"media","a":"2027-01-01","b":"2027-01-10","tot":1164,"med":116.4}}
+{"id":"EQ-en-009","lang":"en","clase":"suelta","libro":"S1","turnos":["break down my spending last month"],"clave":{"t":"que","a":"2027-01-01","b":"2027-01-31","mes":1,"top":[["Home",776],["Transport",307],["Entertainment",294]],"tot":1743}}
+{"id":"EQ-en-010","lang":"en","clase":"hilo","libro":"S2","turnos":["how much did I spend in early January?","on what?"],"clave":{"t":"que","a":"2027-01-01","b":"2027-01-10","top":[["Remittances",1591],["Food",377],["Transport",150]],"tot":2222}}
+{"id":"EQ-en-011","lang":"en","clase":"hilo","libro":"S4","turnos":["how much did I spend in mid November?","what did I spend the most on?"],"clave":{"t":"mayor","a":"2026-11-11","b":"2026-11-20","top":[["Remittances",2304],["Personal",788],["Home",290]],"tot":3715}}
+{"id":"EQ-en-012","lang":"en","clase":"hilo","libro":"S1","turnos":["how much did I spend in late September?","and on average?"],"clave":{"t":"media","a":"2026-09-21","b":"2026-09-30","tot":690,"med":69}}
+{"id":"EQ-en-013","lang":"en","clase":"hilo","libro":"S3","turnos":["how much did I spend on toys in mid January?","and in total?"],"clave":{"t":"rango","a":"2027-01-11","b":"2027-01-20","tot":337,"n":3}}
+{"id":"EQ-en-014","lang":"en","clase":"hilo","libro":"S2","turnos":["how much came in in mid December?","where from?"],"clave":{"t":"que","a":"2026-12-11","b":"2026-12-20","top":[["Tutoring",7323],["Honey sales",2995]],"tot":10318}}
+{"id":"EQ-en-015","lang":"en","clase":"hilo","libro":"S4","turnos":["what did I spend on in late January?","and at the beginning?"],"clave":{"t":"que","a":"2027-01-01","b":"2027-01-10","top":[["Pets",1655],["Personal",560],["Leak spending",177]],"tot":2564}}
+{"id":"EQ-en-016","lang":"en","clase":"hilo","libro":"S3","turnos":["how much did I spend on Saturdays?","on what?"],"clave":{"t":"que","a":"2025-12-02","b":"2027-02-17","D":[5],"top":[["Home",542],["Entertainment",503],["Family",339]],"tot":1823}}
+{"id":"EQ-en-017","lang":"en","clase":"hilo","libro":"S1","turnos":["how much did I spend on New Year's?","what was it on?"],"clave":{"t":"que","a":"2026-12-31","b":"2027-01-01","top":[],"tot":0}}
+{"id":"EQ-en-018","lang":"en","clase":"hilo","libro":"S2","turnos":["how much did I spend in early November?","and in the middle?","on what?"],"clave":{"t":"que","a":"2026-11-11","b":"2026-11-20","top":[["Study",1850],["Remittances",1817],["Home",580]],"tot":4704}}
+{"id":"EQ-en-019","lang":"en","clase":"que no cambie","libro":"S1","turnos":["what do I spend the most on?"],"clave":{"t":"igual"}}
+{"id":"EQ-en-020","lang":"en","clase":"que no cambie","libro":"S2","turnos":["what did I spend the most on in January?"],"clave":{"t":"igual"}}
+{"id":"EQ-en-021","lang":"en","clase":"que no cambie","libro":"S3","turnos":["where can I save?"],"clave":{"t":"igual"}}
+{"id":"EQ-en-022","lang":"en","clase":"que no cambie","libro":"S4","turnos":["what month did I spend the most?"],"clave":{"t":"igual"}}
+{"id":"EQ-en-023","lang":"en","clase":"que no cambie","libro":"S1","turnos":["what day did I spend the most in January?"],"clave":{"t":"igual"}}
+{"id":"EQ-en-024","lang":"en","clase":"que no cambie","libro":"S2","turnos":["how much did I spend in late January?"],"clave":{"t":"igual"}}
+{"id":"EQ-en-025","lang":"en","clase":"que no cambie","libro":"S3","turnos":["how much do I spend on average?"],"clave":{"t":"igual"}}
+{"id":"EQ-en-026","lang":"en","clase":"que no cambie","libro":"S4","turnos":["how much did I spend in January?","on what?"],"clave":{"t":"igual"}}
+{"id":"EQ-en-027","lang":"en","clase":"que no cambie","libro":"S1","turnos":["how much do I owe?","to whom?"],"clave":{"t":"igual"}}
+{"id":"EQ-en-028","lang":"en","clase":"que no cambie","libro":"S2","turnos":["how much did I spend in late January?","and on clothes?"],"clave":{"t":"igual"}}
+{"id":"EQ-en-029","lang":"en","clase":"que no cambie","libro":"S3","turnos":["can I spend 200 at the end of the month?"],"clave":{"t":"igual"}}
+{"id":"EQ-en-030","lang":"en","clase":"que no cambie","libro":"S4","turnos":["how much do I have left this month?","what do I spend the most on?"],"clave":{"t":"igual"}}
