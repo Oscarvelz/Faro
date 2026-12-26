@@ -1,0 +1,4 @@
+ preguntas:P-en-0230 | how much do I owe next week? | fuera → fuera | motor: In total you owe $520: $520 in loans. → porvenir-2 · lista: From February 22, 2027 to February 28, 2027 you have 1 payment: "Rent", $690, on February 25, 2027. Separately, February 28, 2027 is the payment day with Rupert
+ segundos:S2-es-0807 | ¿cuánto debo del internet? | fuera → fuera | motor: En este mes gastaste $0 en Internet (0 gastos). → porvenir-2 · resto: De «Internet» te falta por pagar $39 este mes: toca el 22 de febrero de 2027.
+ segundos:S2-en-0868 | how much do I owe on the internet? | fuera → fuera | motor: In this month you spent $0 on Internet (0 expenses). → porvenir-2 · resto: For "Internet" you still have $48 to pay this month: it's due on February 21, 2027.
+14104 filas; cambian 3
