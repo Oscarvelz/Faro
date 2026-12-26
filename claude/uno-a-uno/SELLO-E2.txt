@@ -1,0 +1,4 @@
+# Sello E2 · 2026-12-26T21:18:56Z · el examen, que faltaba en el sello E: ./armar.ts paraba con un empate; antes de la pieza
+dd0d3df9f36280d63c71b0262205cecc6d06b6ac2b336186f8a532f7396f84a5  examen/armar-2.ts
+f661268d8854e0bc2c958166bb629b426b67e27249ec69b1d56f04b44a323dbd  juez.ts
+63e0ce01aeaa5ab003a1c98c828ef6311dbba6751b862084d99632bdec19f411  juez.test.ts
