@@ -1,0 +1,88 @@
+{"id":"TD-es-001","lang":"es","libro":"T1","clase":"hoy","q":"¿cuánto puedo gastar hoy?","clave":{"t":"hoy","d":1,"Q":157800,"x":13150,"dia":13150}}
+{"id":"TD-es-002","lang":"es","libro":"T2","clase":"hoy","q":"¿cuánto puedo gastar hoy sin pasarme de la raya?","clave":{"t":"hoy","d":1,"Q":116200,"x":9683,"dia":9683}}
+{"id":"TD-es-003","lang":"es","libro":"T3","clase":"hoy","q":"¿cuánto puedo gastar al día sin quedarme corto?","clave":{"t":"hoy","d":1,"Q":68800,"x":5733,"dia":5733}}
+{"id":"TD-es-004","lang":"es","libro":"T1","clase":"hoy","q":"¿cuánto me toca gastar por día?","clave":{"t":"hoy","d":1,"Q":157800,"x":13150,"dia":13150}}
+{"id":"TD-es-005","lang":"es","libro":"T2","clase":"hoy","q":"¿cuál es mi límite diario?","clave":{"t":"hoy","d":1,"Q":116200,"x":9683,"dia":9683}}
+{"id":"TD-es-006","lang":"es","libro":"T1","clase":"tramo","q":"¿cuánto puedo gastar esta semana?","clave":{"t":"tramo","d":4,"Q":157800,"x":52600,"dia":13150}}
+{"id":"TD-es-007","lang":"es","libro":"T2","clase":"tramo","q":"¿cuánto debería gastar en lo que queda de la semana?","clave":{"t":"tramo","d":4,"Q":116200,"x":38733,"dia":9683}}
+{"id":"TD-es-008","lang":"es","libro":"T3","clase":"tramo","q":"¿cuánto me queda para gastar esta semana?","clave":{"t":"tramo","d":4,"Q":68800,"x":22933,"dia":5733}}
+{"id":"TD-es-009","lang":"es","libro":"T1","clase":"tramo","q":"¿cuánto puedo gastar de aquí al domingo?","clave":{"t":"tramo","d":4,"Q":157800,"x":52600,"dia":13150}}
+{"id":"TD-es-010","lang":"es","libro":"T2","clase":"tramo","q":"esta semana, ¿cuánto puedo gastar sin problemas?","clave":{"t":"tramo","d":4,"Q":116200,"x":38733,"dia":9683}}
+{"id":"TD-es-011","lang":"es","libro":"T3","clase":"tramo","q":"¿cuánto puedo gastar este fin de semana?","clave":{"t":"tramo","d":2,"Q":68800,"x":11467,"dia":5733}}
+{"id":"TD-es-012","lang":"es","libro":"T1","clase":"tramo","q":"¿cuánto puedo gastar el finde sin pasarme?","clave":{"t":"tramo","d":2,"Q":157800,"x":26300,"dia":13150}}
+{"id":"TD-es-013","lang":"es","libro":"T2","clase":"tramo","q":"¿cuánto dinero puedo gastar este finde?","clave":{"t":"tramo","d":2,"Q":116200,"x":19367,"dia":9683}}
+{"id":"TD-es-014","lang":"es","libro":"T3","clase":"tramo","q":"¿cuánto puedo gastar mañana?","clave":{"t":"tramo","d":1,"Q":68800,"x":5733,"dia":5733}}
+{"id":"TD-es-015","lang":"es","libro":"T1","clase":"tramo","q":"¿y mañana cuánto puedo gastar?","clave":{"t":"tramo","d":1,"Q":157800,"x":13150,"dia":13150}}
+{"id":"TD-es-016","lang":"es","libro":"T2","clase":"tramo","q":"¿cuánto puedo gastar a la semana?","clave":{"t":"tramo","d":7,"Q":116200,"x":67783,"dia":9683}}
+{"id":"TD-es-017","lang":"es","libro":"T3","clase":"tramo","q":"¿cuánto debería gastar por semana?","clave":{"t":"tramo","d":7,"Q":68800,"x":40133,"dia":5733}}
+{"id":"TD-es-018","lang":"es","libro":"T1","clase":"tramo","q":"¿cuánto puedo gastar cada semana como máximo?","clave":{"t":"tramo","d":7,"Q":157800,"x":92050,"dia":13150}}
+{"id":"TD-es-019","lang":"es","libro":"T2","clase":"tramo","q":"¿cuánto puedo gastar hasta el 25?","clave":{"t":"tramo","d":7,"Q":116200,"x":67783,"dia":9683}}
+{"id":"TD-es-020","lang":"es","libro":"T3","clase":"tramo","q":"¿cuánto puedo gastar de aquí al 27 de noviembre?","clave":{"t":"tramo","d":9,"Q":68800,"x":51600,"dia":5733}}
+{"id":"TD-es-021","lang":"es","libro":"T1","clase":"tramo","q":"¿cuánto puedo gastar hasta el 5 de diciembre?","clave":{"t":"tramo","d":12,"Q":157800,"x":157800,"dia":13150,"corta":true}}
+{"id":"TD-es-022","lang":"es","libro":"T2","clase":"tramo","q":"¿cuánto puedo gastar en los próximos 5 días?","clave":{"t":"tramo","d":5,"Q":116200,"x":48417,"dia":9683}}
+{"id":"TD-es-023","lang":"es","libro":"T1","clase":"trampa","q":"¿puedo gastar 50 hoy?"}
+{"id":"TD-es-024","lang":"es","libro":"T2","clase":"trampa","q":"¿cuánto gasté hoy?"}
+{"id":"TD-es-025","lang":"es","libro":"T3","clase":"trampa","q":"¿cuánto gasté esta semana?"}
+{"id":"TD-es-026","lang":"es","libro":"T1","clase":"trampa","q":"¿cuánto gasto al día?"}
+{"id":"TD-es-027","lang":"es","libro":"T2","clase":"trampa","q":"¿cuánto gasto a la semana?"}
+{"id":"TD-es-028","lang":"es","libro":"T3","clase":"trampa","q":"¿cuánto puedo gastar este mes?"}
+{"id":"TD-es-029","lang":"es","libro":"T1","clase":"trampa","q":"¿cuánto puedo gastar en taxi esta semana?"}
+{"id":"TD-es-030","lang":"es","libro":"T2","clase":"trampa","q":"¿cuánto puedo gastar?"}
+{"id":"TD-es-031","lang":"es","libro":"T3","clase":"trampa","q":"¿cuánto me queda este mes?"}
+{"id":"TD-es-032","lang":"es","libro":"T1","clase":"trampa","q":"¿cuánto puedo ahorrar a la semana?"}
+{"id":"TD-es-033","lang":"es","libro":"T2","clase":"trampa","q":"¿cuánto gané esta semana?"}
+{"id":"TD-es-034","lang":"es","libro":"T3","clase":"trampa","q":"¿puedo gastar 20 al día?"}
+{"id":"TD-es-035","lang":"es","libro":"T1","clase":"trampa","q":"¿cuánto puedo gastar hoy si pago la luz?"}
+{"id":"TD-es-036","lang":"es","libro":"T2","clase":"trampa","q":"¿cuánto puedo gastar el mes que viene?"}
+{"id":"TD-es-037","lang":"es","libro":"T3","clase":"trampa","q":"¿cuánto puedo gastar en diciembre?"}
+{"id":"TD-es-038","lang":"es","libro":"T1","clase":"trampa","q":"¿cuánto tengo hoy?"}
+{"id":"TD-es-039","lang":"es","libro":"T2","clase":"trampa","q":"¿cuánto debo hoy?"}
+{"id":"TD-es-040","lang":"es","libro":"T3","clase":"trampa","q":"¿qué pago esta semana?"}
+{"id":"TD-es-041","lang":"es","libro":"T1","clase":"trampa","q":"¿cuánto puedo gastar en ropa?"}
+{"id":"TD-es-042","lang":"es","libro":"T2","clase":"trampa","q":"¿cuánto puede gastar mi hermana hoy?"}
+{"id":"TD-es-043","lang":"es","libro":"T3","clase":"trampa","q":"¿cuánto podría haber gastado hoy?"}
+{"id":"TD-es-044","lang":"es","libro":"T1","clase":"trampa","q":"¿cuánto gasté mañana?"}
+{"id":"TD-en-001","lang":"en","libro":"T4","clase":"hoy","q":"how much can I spend today?","clave":{"t":"hoy","d":1,"Q":189700,"x":15808,"dia":15808}}
+{"id":"TD-en-002","lang":"en","libro":"T5","clase":"hoy","q":"how much can I spend today without overdoing it?","clave":{"t":"hoy","d":1,"Q":842400,"x":70200,"dia":70200}}
+{"id":"TD-en-003","lang":"en","libro":"T6","clase":"sin nada","q":"how much can I spend a day without running short?","clave":{"t":"hoy","d":1,"Q":-20200,"x":-1683,"dia":-1683}}
+{"id":"TD-en-004","lang":"en","libro":"T4","clase":"hoy","q":"how much should I spend per day?","clave":{"t":"hoy","d":1,"Q":189700,"x":15808,"dia":15808}}
+{"id":"TD-en-005","lang":"en","libro":"T5","clase":"hoy","q":"what's my daily limit?","clave":{"t":"hoy","d":1,"Q":842400,"x":70200,"dia":70200}}
+{"id":"TD-en-006","lang":"en","libro":"T4","clase":"tramo","q":"how much can I spend this week?","clave":{"t":"tramo","d":4,"Q":189700,"x":63233,"dia":15808}}
+{"id":"TD-en-007","lang":"en","libro":"T5","clase":"tramo","q":"how much should I spend the rest of the week?","clave":{"t":"tramo","d":4,"Q":842400,"x":280800,"dia":70200}}
+{"id":"TD-en-008","lang":"en","libro":"T6","clase":"sin nada","q":"how much do I have to spend this week?","clave":{"t":"tramo","d":4,"Q":-20200,"x":-6733,"dia":-1683}}
+{"id":"TD-en-009","lang":"en","libro":"T4","clase":"tramo","q":"how much can I spend through Sunday?","clave":{"t":"tramo","d":4,"Q":189700,"x":63233,"dia":15808}}
+{"id":"TD-en-010","lang":"en","libro":"T5","clase":"tramo","q":"this week, how much can I spend safely?","clave":{"t":"tramo","d":4,"Q":842400,"x":280800,"dia":70200}}
+{"id":"TD-en-011","lang":"en","libro":"T5","clase":"tramo","q":"how much can I spend this weekend?","clave":{"t":"tramo","d":2,"Q":842400,"x":140400,"dia":70200}}
+{"id":"TD-en-012","lang":"en","libro":"T4","clase":"tramo","q":"how much can I spend over the weekend without going over?","clave":{"t":"tramo","d":2,"Q":189700,"x":31617,"dia":15808}}
+{"id":"TD-en-013","lang":"en","libro":"T6","clase":"sin nada","q":"how much money can I spend this weekend?","clave":{"t":"tramo","d":2,"Q":-20200,"x":-3367,"dia":-1683}}
+{"id":"TD-en-014","lang":"en","libro":"T5","clase":"tramo","q":"how much can I spend tomorrow?","clave":{"t":"tramo","d":1,"Q":842400,"x":70200,"dia":70200}}
+{"id":"TD-en-015","lang":"en","libro":"T4","clase":"tramo","q":"and tomorrow, how much can I spend?","clave":{"t":"tramo","d":1,"Q":189700,"x":15808,"dia":15808}}
+{"id":"TD-en-016","lang":"en","libro":"T5","clase":"tramo","q":"how much can I spend a week?","clave":{"t":"tramo","d":7,"Q":842400,"x":491400,"dia":70200}}
+{"id":"TD-en-017","lang":"en","libro":"T4","clase":"tramo","q":"how much should I spend per week?","clave":{"t":"tramo","d":7,"Q":189700,"x":110658,"dia":15808}}
+{"id":"TD-en-018","lang":"en","libro":"T5","clase":"tramo","q":"how much can I spend every week at most?","clave":{"t":"tramo","d":7,"Q":842400,"x":491400,"dia":70200}}
+{"id":"TD-en-019","lang":"en","libro":"T4","clase":"tramo","q":"how much can I spend until the 25th?","clave":{"t":"tramo","d":7,"Q":189700,"x":110658,"dia":15808}}
+{"id":"TD-en-020","lang":"en","libro":"T5","clase":"tramo","q":"how much can I spend through November 27?","clave":{"t":"tramo","d":9,"Q":842400,"x":631800,"dia":70200}}
+{"id":"TD-en-021","lang":"en","libro":"T4","clase":"tramo","q":"how much can I spend until December 5?","clave":{"t":"tramo","d":12,"Q":189700,"x":189700,"dia":15808,"corta":true}}
+{"id":"TD-en-022","lang":"en","libro":"T5","clase":"tramo","q":"how much can I spend over the next 5 days?","clave":{"t":"tramo","d":5,"Q":842400,"x":351000,"dia":70200}}
+{"id":"TD-en-023","lang":"en","libro":"T4","clase":"trampa","q":"can I spend 50 today?"}
+{"id":"TD-en-024","lang":"en","libro":"T5","clase":"trampa","q":"how much did I spend today?"}
+{"id":"TD-en-025","lang":"en","libro":"T6","clase":"trampa","q":"how much did I spend this week?"}
+{"id":"TD-en-026","lang":"en","libro":"T4","clase":"trampa","q":"how much do I spend a day?"}
+{"id":"TD-en-027","lang":"en","libro":"T5","clase":"trampa","q":"how much do I spend a week?"}
+{"id":"TD-en-028","lang":"en","libro":"T6","clase":"trampa","q":"how much can I spend this month?"}
+{"id":"TD-en-029","lang":"en","libro":"T4","clase":"trampa","q":"how much can I spend on taxis this week?"}
+{"id":"TD-en-030","lang":"en","libro":"T5","clase":"trampa","q":"how much can I spend?"}
+{"id":"TD-en-031","lang":"en","libro":"T6","clase":"trampa","q":"how much do I have left this month?"}
+{"id":"TD-en-032","lang":"en","libro":"T4","clase":"trampa","q":"how much can I save a week?"}
+{"id":"TD-en-033","lang":"en","libro":"T5","clase":"trampa","q":"how much did I make this week?"}
+{"id":"TD-en-034","lang":"en","libro":"T6","clase":"trampa","q":"can I spend 20 a day?"}
+{"id":"TD-en-035","lang":"en","libro":"T4","clase":"trampa","q":"how much can I spend today if I pay the electricity?"}
+{"id":"TD-en-036","lang":"en","libro":"T5","clase":"trampa","q":"how much can I spend next month?"}
+{"id":"TD-en-037","lang":"en","libro":"T6","clase":"trampa","q":"how much can I spend in December?"}
+{"id":"TD-en-038","lang":"en","libro":"T4","clase":"trampa","q":"how much do I have today?"}
+{"id":"TD-en-039","lang":"en","libro":"T5","clase":"trampa","q":"how much do I owe today?"}
+{"id":"TD-en-040","lang":"en","libro":"T6","clase":"trampa","q":"what do I pay this week?"}
+{"id":"TD-en-041","lang":"en","libro":"T4","clase":"trampa","q":"how much can I spend on clothes?"}
+{"id":"TD-en-042","lang":"en","libro":"T5","clase":"trampa","q":"how much can my sister spend today?"}
+{"id":"TD-en-043","lang":"en","libro":"T6","clase":"trampa","q":"how much could I have spent today?"}
+{"id":"TD-en-044","lang":"en","libro":"T4","clase":"trampa","q":"how much did I spend last weekend?"}
