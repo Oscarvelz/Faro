@@ -1,0 +1,3 @@
+/* EL JUEZ CORREGIDO, escrito DESPUÉS de correr. El sellado (juez.ts) da por buena cualquier respuesta donde aparezca el importe pedido, aunque la cuenta se haga con otro. Aquí manda el importe con el que se mira si cabe: «con el gasto de una vez ($X)», y si no lo dice, el sellado. Solo puede quitar aciertos. */
+import { juzga as sellado } from "./juez.ts"; import { cifras } from "../taller/leer.ts";
+export function juzga(f: any, r: any): [string, string] { const j = sellado(f, r) as [string, string], v = String(r?.v ?? ""), m = v.match(/(?:con el gasto de una vez|with the one-time expense) \((-?C?\$[\d,.]*\d)\)/); if (!f.clave?.t || !m) return j; return Math.abs(cifras(m[1])[0] - f.clave.t) <= 1 ? j : ["falso", `mira si cabe ${m[1]}`]; }

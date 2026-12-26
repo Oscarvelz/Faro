@@ -1,0 +1,22 @@
+en 1 motor               {"falso":3,"mudo":24,"bien":1}
+en 2 cortesia            {"mudo":16,"bien":9,"falso":3}
+en 3 con esto            {"bien":28}
+en 5 coma                {"bien":3}
+en 5 describe            {"bien":7}
+en 5 entrada             {"bien":2}
+en 5 falta               {"bien":3}
+en 5 personas            {"bien":5}
+en 5 rebaja              {"bien":5}
+en 5 trayecto            {"bien":3}
+en 6 trampas             {"igual":24}
+es 1 motor               {"falso":17,"mudo":9,"bien":1,"otra pregunta":1}
+es 2 cortesia            {"mudo":12,"bien":5,"falso":10,"sin la entrada":1}
+es 3 con esto            {"bien":27,"falta el sí":1}
+es 5 coma                {"bien":3}
+es 5 describe            {"bien":6,"falta el sí":1}
+es 5 entrada             {"bien":2}
+es 5 falta               {"bien":3}
+es 5 personas            {"bien":5}
+es 5 rebaja              {"bien":5}
+es 5 trayecto            {"bien":3}
+es 6 trampas             {"igual":24}
