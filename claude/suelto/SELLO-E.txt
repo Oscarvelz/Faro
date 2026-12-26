@@ -1,0 +1,6 @@
+# Sello E · 2026-12-26T10:34:57Z · examen y juez; el vocabulario ya estaba sellado y subido; sin pieza
+fd7d841486b77111b75df75fb1ecf246383343bbe2c5af67e018929a3fba3ddc  examen/armar.ts
+1afa75fc80ba6e8c0a8b139ae6457a22ac29c642b2d2b22cd7faca0ab56851b1  examen/examen.jsonl
+9de786312df0989719e384fad7c260e89d788e254a6541b2cc238c17f6d4fa81  juez.ts
+20a3e9c88384d39908a8ac94a56c7bd743873c520d3c403490f48a19e1c0a64c  ../en-que-2/verdad.ts
+007dcb2b474caa8bbad569f37b584e1bdb0d3ecc831e0dd71fab0f6960343e9d  ../en-que-2/juez.ts

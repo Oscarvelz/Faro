@@ -1,0 +1,3 @@
+/* EL JUEZ: el de ../en-que-2, y para el total: la cifra del total y el período por su nombre. */
+import { pl } from "../taller/leer.ts"; import { juzga as j2 } from "../en-que-2/juez.ts";
+export function juzga(f: any, r: any): [string, string?] { const k = f.clave; if (k.t !== "total") return j2(f, r); if (r?.kind !== "answer") return ["mudo", r?.kind]; const v = String(r.v), $ = [...v.matchAll(/C?\$\s?(\d[\d,]*(?:\.\d+)?)/g)].map((m) => +m[1].replace(/,/g, "")); if (!$.length) return ["otra pregunta"]; if (!$.some((x) => Math.abs(x - k.tot) < 0.011)) return ["falso", "otra cifra"]; return new RegExp(k.dice).test(pl(v)) ? ["bien"] : ["otra pregunta", "no dice de cuándo"]; }
