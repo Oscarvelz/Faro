@@ -1,0 +1,7 @@
+# Sello C · 2026-12-26T14:42:11Z · la carpeta entera al entregar
+d80b4f4b1795fbca6e9d15fdb0e7f83b3b3613c52e7328a447056206421d6b53  ./LEEME.md
+151b8e039ba9abeeefd30805e76770d46609dae0aa4ea97aa46c27d9a35abc4d  ./especimenes-11.test.ts
+cba831354fbc6c5cda433dcb7d212aa643b5f8b1fd6836a779ba85ed3619b1fa  ./especimenes.ts
+f75013d6b6760e1689ac7533df8338d82c73392f4badc1b260e86964ff88ffcd  ./salida-1.3.1082-junto.txt
+a493d05ddc3a8f74f5dec5d34065528bd4f0ed2a96e883dad3db2b9ab447d674  ./salida-1.3.1082.txt
+4560139279a3601f1f545e2c0a2eee427fbf60c1a504c773f1151af2512351aa  ./veta.json
