@@ -1,0 +1,6 @@
+# Sello E · 2026-12-26T16:10:10Z · corrección de la regla 8, examen y juez, antes de la pieza
+528cbf1d9cda21e1b5489224c241e5c9dc18450f19d1448374e8f733888c9e6d  REGLAS-B.md
+63fbc56f035c2ebd67b841cce35521106ed3e774f5b61c9b18e98515aa5b0aa7  examen/armar.ts
+02e94e4efe7540ca7086f074c6cb91ca817181f661b8f03ba8572b825c7142a3  examen/examen.jsonl
+e7f9413ccdad2a40d667c1c3089ba14a9c44e45fdbc6d40272881f36e06a3977  juez.ts
+8a8803314796f901fb05f18966639af894ee7d88e2ca1727246887f5215de9f5  juez.test.ts

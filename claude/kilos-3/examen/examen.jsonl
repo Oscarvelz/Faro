@@ -1,0 +1,120 @@
+{"id":"K3-es-001","lang":"es","clase":"dia","libro":"T1","turnos":["¿puedo gastar 450 en 3 kilos de camarón el 25 de este mes?"],"clave":{"t":"bien","si":true,"resto":112800,"sin":696800,"minor":45000,"crudo":-187200,"dia":"25"}}
+{"id":"K3-es-002","lang":"es","clase":"dia","libro":"T2","turnos":["¿puedo comprar 4 galones de pintura a 28 el galón el 27 de noviembre?"],"clave":{"t":"bien","si":true,"resto":105000,"sin":150300,"minor":11200,"crudo":113400,"dia":"27"}}
+{"id":"K3-es-003","lang":"es","clase":"dia","libro":"T3","turnos":["¿puedo gastar 700 en 6 metros de alfombra mañana?"],"clave":{"t":"bien","si":false,"resto":-1200,"sin":9200,"minor":70000,"crudo":-1800,"dia":"20"}}
+{"id":"K3-es-004","lang":"es","clase":"dia","libro":"T1","turnos":["el 23 quiero comprar 5 libras de queso a 130 la libra, ¿puedo?"],"clave":{"t":"bien","si":true,"resto":92800,"sin":676800,"minor":65000,"crudo":144800,"dia":"23"}}
+{"id":"K3-es-005","lang":"es","clase":"dia","libro":"T2","turnos":["¿puedo gastar 85 en 2 cajas de vino el sábado?"],"clave":{"t":"bien","si":true,"resto":107700,"sin":153000,"minor":8500,"crudo":107500,"dia":"21"}}
+{"id":"K3-es-006","lang":"es","clase":"dia","libro":"T3","turnos":["¿me alcanza para 10 litros de aceite a 7 el litro el 28?"],"clave":{"t":"bien","si":true,"resto":61800,"sin":72200,"minor":7000,"crudo":68100,"dia":"28"}}
+{"id":"K3-es-007","lang":"es","clase":"mes","libro":"T2","turnos":["¿puedo gastar 70 en 5 kilos de pollo cada mes?"],"clave":{"t":"bien","si":true,"resto":109200,"sin":154500,"minor":7000,"crudo":-390800}}
+{"id":"K3-es-008","lang":"es","clase":"mes","libro":"T1","turnos":["¿puedo gastar 380 en 4 bolsas de concentrado todos los meses?"],"clave":{"t":"bien","si":true,"resto":119800,"sin":703800,"minor":38000,"crudo":119400}}
+{"id":"K3-es-009","lang":"es","clase":"mes","libro":"T3","turnos":["¿puedo comprar 6 litros de leche a 3 el litro cada mes?"],"clave":{"t":"bien","si":true,"resto":67000,"sin":77400,"minor":1800,"crudo":68500}}
+{"id":"K3-es-010","lang":"es","clase":"mes","libro":"T2","turnos":["¿puedo pagar 45 al mes por 20 galones de agua?"],"clave":{"t":"bien","si":true,"resto":111700,"sin":157000,"minor":4500,"crudo":109700}}
+{"id":"K3-es-011","lang":"es","clase":"ahorro","libro":"T1","turnos":["¿puedo gastar 900 en 8 metros de tela sin tocar mis ahorros?"],"clave":{"t":"bien","si":true,"resto":67800,"sin":651800,"minor":90000,"crudo":67000}}
+{"id":"K3-es-012","lang":"es","clase":"ahorro","libro":"T2","turnos":["¿puedo comprar 3 cajas de cerámica a 60 cada una sin usar mis ahorros?"],"clave":{"t":"bien","si":true,"resto":98200,"sin":143500,"minor":18000,"crudo":110200}}
+{"id":"K3-es-013","lang":"es","clase":"ahorro","libro":"T3","turnos":["¿puedo gastar 730 en 2 toneladas de arena sin tocar los ahorros?"],"clave":{"t":"bien","si":false,"resto":-4200,"sin":6200,"minor":73000,"crudo":-4400}}
+{"id":"K3-es-014","lang":"es","clase":"ahorro","libro":"T1","turnos":["¿puedo comprar 7 libras de carne a 110 la libra sin sacar de mis ahorros?"],"clave":{"t":"bien","si":true,"resto":80800,"sin":664800,"minor":77000,"crudo":146800}}
+{"id":"K3-es-015","lang":"es","clase":"venta","libro":"T2","turnos":["quiero vender 6 libras de miel a 12 la libra, ¿cuánto gano?"],"clave":{"t":"venta","m":72}}
+{"id":"K3-es-016","lang":"es","clase":"venta","libro":"T1","turnos":["si vendo 20 cajas de mango a 90 cada una, ¿cuánto me entra?"],"clave":{"t":"venta","m":1800}}
+{"id":"K3-es-017","lang":"es","clase":"venta","libro":"T3","turnos":["vendo 4 docenas de tamales a 18 la docena, ¿cuánto es?"],"clave":{"t":"venta","m":72}}
+{"id":"K3-es-018","lang":"es","clase":"venta","libro":"T2","turnos":["¿cuánto saco si vendo 15 metros de manta a 6 el metro?"],"clave":{"t":"venta","m":90}}
+{"id":"K3-es-019","lang":"es","clase":"suma","libro":"T1","turnos":["¿puedo comprar 3 kilos de cebolla y 2 de chile a 45 el kilo?"],"clave":{"t":"bien","si":true,"resto":135300,"sin":719300,"minor":22500,"crudo":153300}}
+{"id":"K3-es-020","lang":"es","clase":"suma","libro":"T2","turnos":["¿puedo comprar 4 libras de queso y 3 libras de crema a 5 la libra?"],"clave":{"t":"bien","si":true,"resto":112700,"sin":158000,"minor":3500,"crudo":115700}}
+{"id":"K3-es-021","lang":"es","clase":"suma","libro":"T3","turnos":["¿me alcanza para 2 metros de seda y 5 de lino a 14 el metro?"],"clave":{"t":"bien","si":true,"resto":59000,"sin":69400,"minor":9800,"crudo":67400}}
+{"id":"K3-es-022","lang":"es","clase":"suma","libro":"T1","turnos":["quiero 6 cajas de clavos y 4 cajas de tornillos a 170 cada caja, ¿puedo?"],"clave":{"t":"bien","si":false,"resto":-12200,"sin":571800,"minor":170000,"crudo":140800}}
+{"id":"K3-es-023","lang":"es","clase":"vez","libro":"T2","turnos":["¿puedo gastar 110 en 4 kilos de cerdo en vez de 3?"],"clave":{"t":"bien","si":true,"resto":105200,"sin":150500,"minor":11000,"crudo":-294800}}
+{"id":"K3-es-024","lang":"es","clase":"vez","libro":"T3","turnos":["¿puedo comprar 5 metros de cable a 9 el metro en lugar de 2?"],"clave":{"t":"bien","si":true,"resto":64300,"sin":74700,"minor":4500,"crudo":67900}}
+{"id":"K3-es-025","lang":"es","clase":"vez","libro":"T1","turnos":["¿puedo gastar 1600 en 10 galones de pintura y no 6?"],"clave":{"t":"bien","si":false,"resto":-2200,"sin":581800,"minor":160000,"crudo":-3200}}
+{"id":"K3-es-026","lang":"es","clase":"hilo","libro":"T1","turnos":["¿puedo comprar 2 kilos de res a 160 el kilo?","¿y si son 4?"],"clave":{"t":"bien","si":true,"resto":93800,"sin":677800,"minor":64000,"crudo":141800}}
+{"id":"K3-es-027","lang":"es","clase":"hilo","libro":"T2","turnos":["¿puedo comprar 3 cajas de losa a 48 cada una?","¿y 5 cajas?"],"clave":{"t":"bien","si":true,"resto":92200,"sin":137500,"minor":24000,"crudo":111400}}
+{"id":"K3-es-028","lang":"es","clase":"hilo","libro":"T3","turnos":["¿puedo comprar 6 metros de tela a 11 el metro?","¿y si compro 9?"],"clave":{"t":"bien","si":true,"resto":58900,"sin":69300,"minor":9900,"crudo":67700}}
+{"id":"K3-es-029","lang":"es","clase":"hilo","libro":"T1","turnos":["¿me alcanza para 10 libras de café a 95 la libra?","¿y solo 6?"],"clave":{"t":"bien","si":true,"resto":100800,"sin":684800,"minor":57000,"crudo":148300}}
+{"id":"K3-es-030","lang":"es","clase":"hilo","libro":"T2","turnos":["¿puedo comprar 4 galones de barniz a 22 el galón?","mejor 7 galones"],"clave":{"t":"bien","si":true,"resto":100800,"sin":146100,"minor":15400,"crudo":114000}}
+{"id":"K3-es-031","lang":"es","clase":"trampa","libro":"T1","turnos":["¿puedo gastar 80 el 24?"],"clave":{"t":"igual"}}
+{"id":"K3-es-032","lang":"es","clase":"trampa","libro":"T2","turnos":["¿puedo gastar 80 cada mes?"],"clave":{"t":"igual"}}
+{"id":"K3-es-033","lang":"es","clase":"trampa","libro":"T3","turnos":["¿puedo gastar 80 sin tocar mis ahorros?"],"clave":{"t":"igual"}}
+{"id":"K3-es-034","lang":"es","clase":"trampa","libro":"T1","turnos":["quiero vender mi bicicleta, ¿cuánto gano?"],"clave":{"t":"igual"}}
+{"id":"K3-es-035","lang":"es","clase":"trampa","libro":"T2","turnos":["vendí 300 en miel, ¿cuánto me queda?"],"clave":{"t":"igual"}}
+{"id":"K3-es-036","lang":"es","clase":"trampa","libro":"T3","turnos":["¿puedo comprar 2 kilos de papa y 3 litros de leche a 6 el kilo?"],"clave":{"t":"igual"}}
+{"id":"K3-es-037","lang":"es","clase":"trampa","libro":"T1","turnos":["¿cuánto vendí en octubre?"],"clave":{"t":"igual"}}
+{"id":"K3-es-038","lang":"es","clase":"trampa","libro":"T2","turnos":["¿puedo gastar 50 en vez de 80?"],"clave":{"t":"igual"}}
+{"id":"K3-es-039","lang":"es","clase":"trampa","libro":"T3","turnos":["¿puedo comprar pan mañana?"],"clave":{"t":"igual"}}
+{"id":"K3-es-040","lang":"es","clase":"trampa","libro":"T1","turnos":["¿cuánto he logrado ahorrar hasta hoy?"],"clave":{"t":"igual"}}
+{"id":"K3-es-041","lang":"es","clase":"trampa","libro":"T2","turnos":["¿qué me toca pagar el 25?"],"clave":{"t":"igual"}}
+{"id":"K3-es-042","lang":"es","clase":"trampa","libro":"T3","turnos":["¿puedo vender 3 cajas?"],"clave":{"t":"igual"}}
+{"id":"K3-es-043","lang":"es","clase":"trampa","libro":"T1","turnos":["¿cuánto gasté en 3 kilos de carne el 5 de noviembre?"],"clave":{"t":"igual"}}
+{"id":"K3-es-044","lang":"es","clase":"trampa","libro":"T2","turnos":["quiero bajar 5 kilos en vez de 3, ¿cuánto al mes?"],"clave":{"t":"igual"}}
+{"id":"K3-es-045","lang":"es","clase":"trampa","libro":"T3","turnos":["¿puedo gastar 300?","¿y si son 200?"],"clave":{"t":"igual"}}
+{"id":"K3-es-046","lang":"es","clase":"trampa","libro":"T1","turnos":["¿puedo gastar 90 en 3 kilos de res?","¿y si son 120?"],"clave":{"t":"igual"}}
+{"id":"K3-es-047","lang":"es","clase":"trampa","libro":"T2","turnos":["¿cuánto gasté en octubre?","¿y 3?"],"clave":{"t":"igual"}}
+{"id":"K3-es-048","lang":"es","clase":"trampa","libro":"T3","turnos":["¿cuánto debo?","¿y si son 4?"],"clave":{"t":"igual"}}
+{"id":"K3-es-049","lang":"es","clase":"trampa","libro":"T1","turnos":["¿puedo comprar 2 kilos de res a 160 el kilo?","¿y en octubre?"],"clave":{"t":"igual"}}
+{"id":"K3-es-050","lang":"es","clase":"trampa","libro":"T2","turnos":["¿puedo comprar 2 kilos de res a 160 el kilo?","gracias"],"clave":{"t":"igual"}}
+{"id":"K3-es-051","lang":"es","clase":"trampa","libro":"T3","turnos":["¿puedo comprar 2 kilos de res a 160 el kilo?","¿y si gasto 500?"],"clave":{"t":"igual"}}
+{"id":"K3-es-052","lang":"es","clase":"trampa","libro":"T1","turnos":["¿puedo comprar 2 kilos de res a 160 el kilo?","¿cuánto me queda?"],"clave":{"t":"igual"}}
+{"id":"K3-es-053","lang":"es","clase":"trampa","libro":"T2","turnos":["¿puedo comprar 2 kilos de res a 160 el kilo?","¿y 3 meses?"],"clave":{"t":"igual"}}
+{"id":"K3-es-054","lang":"es","clase":"trampa","libro":"T3","turnos":["¿cuánto son 2 por 160?","¿y si son 4?"],"clave":{"t":"igual"}}
+{"id":"K3-es-055","lang":"es","clase":"ocho","libro":"T1","turnos":["¿puedo gastar 90 en 3 kilos de carne a medias con mi hermano?"],"clave":{"t":"ocho","m":90,"w":"hermano"}}
+{"id":"K3-es-056","lang":"es","clase":"ocho","libro":"T2","turnos":["¿puedo comprar 4 metros de lona a 15 el metro con 20% de descuento?"],"clave":{"t":"ocho","m":60,"w":"descuento"}}
+{"id":"K3-es-057","lang":"es","clase":"ocho","libro":"T3","turnos":["¿puedo gastar 75 en 2 kilos de queso con la tarjeta?"],"clave":{"t":"ocho","m":75,"w":"tarjeta"}}
+{"id":"K3-es-058","lang":"es","clase":"ocho","libro":"T1","turnos":["¿puedo comprar 3 cajas de jabón a 20 cada una y pagar la luz?"],"clave":{"t":"ocho","m":60,"w":"luz"}}
+{"id":"K3-es-059","lang":"es","clase":"ocho","libro":"T2","turnos":["¿puedo gastar 120 en 6 kilos de pollo si me pagan el viernes?"],"clave":{"t":"ocho","m":120,"w":"pagan"}}
+{"id":"K3-es-060","lang":"es","clase":"ocho","libro":"T3","turnos":["¿puedo comprar 5 libras de café a 9 la libra más el envío?"],"clave":{"t":"ocho","m":45,"w":"envio"}}
+{"id":"K3-en-001","lang":"en","clase":"dia","libro":"T4","turnos":["can I spend 450 on 3 kilos of shrimp on the 25th of this month?"],"clave":{"t":"bien","si":true,"resto":144700,"sin":213900,"minor":45000,"crudo":-155300,"dia":"25"}}
+{"id":"K3-en-002","lang":"en","clase":"dia","libro":"T5","turnos":["can I buy 4 gallons of paint at 280 a gallon on November 27?"],"clave":{"t":"bien","si":true,"resto":730400,"sin":1279400,"minor":112000,"crudo":814400,"dia":"27"}}
+{"id":"K3-en-003","lang":"en","clase":"dia","libro":"T4","turnos":["can I spend 1950 on 6 yards of carpet tomorrow?"],"clave":{"t":"bien","si":false,"resto":-5300,"sin":63900,"minor":195000,"crudo":-5900,"dia":"20"}}
+{"id":"K3-en-004","lang":"en","clase":"dia","libro":"T5","turnos":["on the 23rd I want to buy 5 pounds of cheese at 130 a pound, can I?"],"clave":{"t":"bien","si":true,"resto":777400,"sin":1326400,"minor":65000,"crudo":829400,"dia":"23"}}
+{"id":"K3-en-005","lang":"en","clase":"dia","libro":"T4","turnos":["can I spend 85 on 2 boxes of wine on Saturday?"],"clave":{"t":"bien","si":true,"resto":181200,"sin":250400,"minor":8500,"crudo":181000,"dia":"21"}}
+{"id":"K3-en-006","lang":"en","clase":"dia","libro":"T5","turnos":["can I afford 10 liters of oil at 70 a liter on the 28th?"],"clave":{"t":"bien","si":true,"resto":772400,"sin":1321400,"minor":70000,"crudo":835400,"dia":"28"}}
+{"id":"K3-en-007","lang":"en","clase":"mes","libro":"T4","turnos":["can I spend 70 on 5 pounds of chicken every month?"],"clave":{"t":"bien","si":true,"resto":182700,"sin":251900,"minor":7000,"crudo":182200}}
+{"id":"K3-en-008","lang":"en","clase":"mes","libro":"T5","turnos":["can I spend 380 on 4 bags of dog food each month?"],"clave":{"t":"bien","si":true,"resto":804400,"sin":1353400,"minor":38000,"crudo":804000}}
+{"id":"K3-en-009","lang":"en","clase":"mes","libro":"T4","turnos":["can I buy 6 liters of milk at 3 a liter every month?"],"clave":{"t":"bien","si":true,"resto":187900,"sin":257100,"minor":1800,"crudo":189400}}
+{"id":"K3-en-010","lang":"en","clase":"mes","libro":"T5","turnos":["can I pay 450 a month for 20 gallons of water?"],"clave":{"t":"bien","si":true,"resto":797400,"sin":1346400,"minor":45000,"crudo":795400}}
+{"id":"K3-en-011","lang":"en","clase":"ahorro","libro":"T4","turnos":["can I spend 900 on 8 yards of cloth without touching my savings?"],"clave":{"t":"bien","si":true,"resto":99700,"sin":168900,"minor":90000,"crudo":98900}}
+{"id":"K3-en-012","lang":"en","clase":"ahorro","libro":"T5","turnos":["can I buy 3 boxes of tile at 600 each without using my savings?"],"clave":{"t":"bien","si":true,"resto":662400,"sin":1211400,"minor":180000,"crudo":782400}}
+{"id":"K3-en-013","lang":"en","clase":"ahorro","libro":"T4","turnos":["can I spend 1990 on 2 tons of sand without touching the savings?"],"clave":{"t":"bien","si":false,"resto":-9300,"sin":59900,"minor":199000,"crudo":-9500}}
+{"id":"K3-en-014","lang":"en","clase":"ahorro","libro":"T5","turnos":["can I buy 7 pounds of beef at 110 a pound without dipping into my savings?"],"clave":{"t":"bien","si":true,"resto":765400,"sin":1314400,"minor":77000,"crudo":831400}}
+{"id":"K3-en-015","lang":"en","clase":"venta","libro":"T4","turnos":["I want to sell 6 pounds of honey at 12 a pound, how much do I make?"],"clave":{"t":"venta","m":72}}
+{"id":"K3-en-016","lang":"en","clase":"venta","libro":"T5","turnos":["if I sell 20 boxes of mangoes at 90 each, how much comes in?"],"clave":{"t":"venta","m":1800}}
+{"id":"K3-en-017","lang":"en","clase":"venta","libro":"T4","turnos":["I'm selling 4 dozen tamales at 18 a dozen, how much is that?"],"clave":{"t":"venta","m":72}}
+{"id":"K3-en-018","lang":"en","clase":"venta","libro":"T5","turnos":["how much do I get if I sell 15 yards of fabric at 60 a yard?"],"clave":{"t":"venta","m":900}}
+{"id":"K3-en-019","lang":"en","clase":"suma","libro":"T4","turnos":["can I buy 3 kilos of onions and 2 of peppers at 45 a kilo?"],"clave":{"t":"bien","si":true,"resto":167200,"sin":236400,"minor":22500,"crudo":185200}}
+{"id":"K3-en-020","lang":"en","clase":"suma","libro":"T5","turnos":["can I buy 4 pounds of cheese and 3 pounds of butter at 50 a pound?"],"clave":{"t":"bien","si":true,"resto":807400,"sin":1356400,"minor":35000,"crudo":837400}}
+{"id":"K3-en-021","lang":"en","clase":"suma","libro":"T4","turnos":["can I afford 2 yards of silk and 5 of linen at 14 a yard?"],"clave":{"t":"bien","si":true,"resto":179900,"sin":249100,"minor":9800,"crudo":188300}}
+{"id":"K3-en-022","lang":"en","clase":"suma","libro":"T5","turnos":["I want 6 boxes of nails and 4 boxes of screws at 900 a box, can I?"],"clave":{"t":"bien","si":false,"resto":-57600,"sin":491400,"minor":900000,"crudo":752400}}
+{"id":"K3-en-023","lang":"en","clase":"vez","libro":"T4","turnos":["can I spend 110 on 4 pounds of pork instead of 3?"],"clave":{"t":"bien","si":true,"resto":178700,"sin":247900,"minor":11000,"crudo":178300}}
+{"id":"K3-en-024","lang":"en","clase":"vez","libro":"T5","turnos":["can I buy 5 meters of cable at 90 a meter instead of 2?"],"clave":{"t":"bien","si":true,"resto":797400,"sin":1346400,"minor":45000,"crudo":833400}}
+{"id":"K3-en-025","lang":"en","clase":"vez","libro":"T4","turnos":["can I spend 1600 on 10 gallons of paint rather than 6?"],"clave":{"t":"bien","si":true,"resto":29700,"sin":98900,"minor":160000,"crudo":28700}}
+{"id":"K3-en-026","lang":"en","clase":"hilo","libro":"T4","turnos":["can I buy 2 kilos of beef at 160 a kilo?","and if it's 4?"],"clave":{"t":"bien","si":true,"resto":125700,"sin":194900,"minor":64000,"crudo":173700}}
+{"id":"K3-en-027","lang":"en","clase":"hilo","libro":"T5","turnos":["can I buy 3 boxes of tile at 480 each?","and 5 boxes?"],"clave":{"t":"bien","si":true,"resto":602400,"sin":1151400,"minor":240000,"crudo":794400}}
+{"id":"K3-en-028","lang":"en","clase":"hilo","libro":"T4","turnos":["can I buy 6 yards of fabric at 11 a yard?","what if I buy 9?"],"clave":{"t":"bien","si":true,"resto":179800,"sin":249000,"minor":9900,"crudo":188600}}
+{"id":"K3-en-029","lang":"en","clase":"hilo","libro":"T5","turnos":["can I afford 10 pounds of coffee at 95 a pound?","and just 6?"],"clave":{"t":"bien","si":true,"resto":785400,"sin":1334400,"minor":57000,"crudo":832900}}
+{"id":"K3-en-030","lang":"en","clase":"hilo","libro":"T4","turnos":["can I buy 4 gallons of varnish at 22 a gallon?","make it 7 gallons"],"clave":{"t":"bien","si":true,"resto":174300,"sin":243500,"minor":15400,"crudo":187500}}
+{"id":"K3-en-031","lang":"en","clase":"trampa","libro":"T4","turnos":["can I spend 80 on the 24th?"],"clave":{"t":"igual"}}
+{"id":"K3-en-032","lang":"en","clase":"trampa","libro":"T5","turnos":["can I spend 80 every month?"],"clave":{"t":"igual"}}
+{"id":"K3-en-033","lang":"en","clase":"trampa","libro":"T6","turnos":["can I spend 80 without touching my savings?"],"clave":{"t":"igual"}}
+{"id":"K3-en-034","lang":"en","clase":"trampa","libro":"T4","turnos":["I want to sell my bike, how much do I make?"],"clave":{"t":"igual"}}
+{"id":"K3-en-035","lang":"en","clase":"trampa","libro":"T5","turnos":["I sold 300 of honey, how much do I have left?"],"clave":{"t":"igual"}}
+{"id":"K3-en-036","lang":"en","clase":"trampa","libro":"T6","turnos":["can I buy 2 kilos of potatoes and 3 liters of milk at 6 a kilo?"],"clave":{"t":"igual"}}
+{"id":"K3-en-037","lang":"en","clase":"trampa","libro":"T4","turnos":["how much did I sell in October?"],"clave":{"t":"igual"}}
+{"id":"K3-en-038","lang":"en","clase":"trampa","libro":"T5","turnos":["can I spend 50 instead of 80?"],"clave":{"t":"igual"}}
+{"id":"K3-en-039","lang":"en","clase":"trampa","libro":"T6","turnos":["can I buy bread tomorrow?"],"clave":{"t":"igual"}}
+{"id":"K3-en-040","lang":"en","clase":"trampa","libro":"T4","turnos":["how much have I managed to save so far?"],"clave":{"t":"igual"}}
+{"id":"K3-en-041","lang":"en","clase":"trampa","libro":"T5","turnos":["what do I have to pay on the 25th?"],"clave":{"t":"igual"}}
+{"id":"K3-en-042","lang":"en","clase":"trampa","libro":"T6","turnos":["can I sell 3 boxes?"],"clave":{"t":"igual"}}
+{"id":"K3-en-043","lang":"en","clase":"trampa","libro":"T4","turnos":["how much did I spend on 3 kilos of beef on November 5?"],"clave":{"t":"igual"}}
+{"id":"K3-en-044","lang":"en","clase":"trampa","libro":"T5","turnos":["I want to lose 5 pounds instead of 3, how much a month?"],"clave":{"t":"igual"}}
+{"id":"K3-en-045","lang":"en","clase":"trampa","libro":"T6","turnos":["can I spend 300?","and if it's 200?"],"clave":{"t":"igual"}}
+{"id":"K3-en-046","lang":"en","clase":"trampa","libro":"T4","turnos":["can I spend 90 on 3 kilos of beef?","and if it's 120?"],"clave":{"t":"igual"}}
+{"id":"K3-en-047","lang":"en","clase":"trampa","libro":"T5","turnos":["how much did I spend in October?","and 3?"],"clave":{"t":"igual"}}
+{"id":"K3-en-048","lang":"en","clase":"trampa","libro":"T6","turnos":["how much do I owe?","and if it's 4?"],"clave":{"t":"igual"}}
+{"id":"K3-en-049","lang":"en","clase":"trampa","libro":"T4","turnos":["can I buy 2 kilos of beef at 160 a kilo?","and in October?"],"clave":{"t":"igual"}}
+{"id":"K3-en-050","lang":"en","clase":"trampa","libro":"T5","turnos":["can I buy 2 kilos of beef at 160 a kilo?","thanks"],"clave":{"t":"igual"}}
+{"id":"K3-en-051","lang":"en","clase":"trampa","libro":"T6","turnos":["can I buy 2 kilos of beef at 160 a kilo?","and if I spend 500?"],"clave":{"t":"igual"}}
+{"id":"K3-en-052","lang":"en","clase":"trampa","libro":"T4","turnos":["can I buy 2 kilos of beef at 160 a kilo?","how much do I have left?"],"clave":{"t":"igual"}}
+{"id":"K3-en-053","lang":"en","clase":"trampa","libro":"T5","turnos":["can I buy 2 kilos of beef at 160 a kilo?","and 3 months?"],"clave":{"t":"igual"}}
+{"id":"K3-en-054","lang":"en","clase":"trampa","libro":"T6","turnos":["how much is 2 times 160?","and if it's 4?"],"clave":{"t":"igual"}}
+{"id":"K3-en-055","lang":"en","clase":"ocho","libro":"T4","turnos":["can I spend 90 on 3 kilos of beef split with my brother?"],"clave":{"t":"ocho","m":90,"w":"brother"}}
+{"id":"K3-en-056","lang":"en","clase":"ocho","libro":"T5","turnos":["can I buy 4 yards of canvas at 15 a yard with 20% off?"],"clave":{"t":"ocho","m":60,"w":"off"}}
+{"id":"K3-en-057","lang":"en","clase":"ocho","libro":"T6","turnos":["can I spend 75 on 2 kilos of cheese on my card?"],"clave":{"t":"ocho","m":75,"w":"card"}}
+{"id":"K3-en-058","lang":"en","clase":"ocho","libro":"T4","turnos":["can I buy 3 boxes of soap at 20 each and pay the power bill?"],"clave":{"t":"ocho","m":60,"w":"power"}}
+{"id":"K3-en-059","lang":"en","clase":"ocho","libro":"T5","turnos":["can I spend 120 on 6 pounds of chicken if I get paid Friday?"],"clave":{"t":"ocho","m":120,"w":"paid"}}
+{"id":"K3-en-060","lang":"en","clase":"ocho","libro":"T6","turnos":["can I buy 5 pounds of coffee at 9 a pound plus shipping?"],"clave":{"t":"ocho","m":45,"w":"shipping"}}
