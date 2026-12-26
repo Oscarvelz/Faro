@@ -1,0 +1,3 @@
+# Sello A0 · 2026-12-26T00:57:37Z · palabras y formas nuevas, antes que el examen
+a65cd727dc282b46f9bb974c043404219ff61a7a6bca6ad1bd7dadca8e987fda  palabras.ts
+8bd66a02bad5b53cfcffa603ffd25b14cf71865e4814336e8b47024240405547  veta.json
