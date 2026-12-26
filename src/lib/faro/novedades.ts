@@ -50,6 +50,20 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1083",
+    date: "2026-12-26",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "La parte, una sola cifra",
+      en: "The share, one single figure",
+    },
+    points: {
+      es: ["Preguntes como preguntes qué parte de tu gasto es una partida, el porcentaje sale de la misma base: las cuotas de préstamo no cuentan como gasto y se nombran aparte. Antes, dos formas de preguntarlo daban dos porcentajes distintos."],
+      en: ["However you ask what share of your spending a line is, the percentage now comes from the same base: loan installments do not count as spending and are named apart. Before, two ways of asking gave two different percentages."],
+    },
+  },
+  {
     version: "1.3.1082",
     date: "2026-12-26",
     level: "menor",

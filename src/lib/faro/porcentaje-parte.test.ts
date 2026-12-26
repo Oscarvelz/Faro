@@ -83,10 +83,12 @@ test("las familias vecinas no se tocan", () => {
 });
 
 test("la forma canónica de la ola 847 queda en su puerta, con su forma", () => {
-  /* La base de la 847 es la suya: su gasto del mes cuenta la
-   * línea de la cuota ($3,434.44); la de esta puerta la deja
-   * fuera por el fallo 9 ($3,149.44). La diferencia de base
-   * entre las dos grafías queda nombrada en el acta de la
-   * enmienda, para su fallo; aquí se clava la forma. */
-  assert.match(frio("que porcentaje de mi gasto es la renta"), /«Renta» es el 27,7% de tu gasto de este mes: \$950 de \$3,434\.44/);
+  /* RE-CLAVO (armonización, Enmienda 20, 2026-12-26): el
+   * comandante falló que las dos puertas se armonizan sobre
+   * la base del fallo 9. La puerta de la 847 ya no cuenta la
+   * cuota dentro: su base es $3,149.44, la Renta da 30,2% y
+   * la cuota se nombra aparte — la misma cifra que esta
+   * puerta da en su grafía. El clavo anterior (27,7% de
+   * $3,434.44) clavaba la base derogada por el fallo. */
+  assert.match(frio("que porcentaje de mi gasto es la renta"), /«Renta» es el 30,2% de tu gasto de este mes: \$950 de \$3,149\.44/);
 });

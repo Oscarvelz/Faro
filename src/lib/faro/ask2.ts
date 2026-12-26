@@ -21280,13 +21280,26 @@ function composicionDeriva847(c: Ctx, folded: string): BankResult | null {
   const s847 = summarize(c.state, c.key, c.lang);
 
   if (/(que (parte|porcentaje) de mi gasto|what (part|share|percentage) of my spending)/.test(folded)) {
-    const x = conceptos847()[0];
+    /* LA BASE DE LA LEY (armonización, Enmienda 20, 2026-12-26):
+     * la cuota no es gasto (fallo 9): la base de la parte es el
+     * gasto SIN la cuota y la cuota se nombra aparte, la misma
+     * base que sirve la puerta nueva de la parte. Esta puerta
+     * contaba la cuota dentro (la Renta daba 27,7%) y la misma
+     * pregunta en dos grafías daba dos porcentajes; ahora da
+     * uno solo (30,2%). */
+    const cuota847 = gasto847.filter((l) => l.loanId).reduce((a, l) => a + valor847(l), 0);
+    const base847 = s847.spend - cuota847;
+    const aparte847 = cuota847 > 0
+      ? L(c.lang, ` Aparte, las cuotas de préstamo de este mes suman ${c.money(cuota847)}: son pago de deuda, no gasto, y no entran en esa cifra.`, ` Separately, this month's loan payments total ${c.money(cuota847)}: they are debt payments, not spending, and are not in that figure.`)
+      : "";
+    const conceptosSinCuota847 = () => conceptos847().filter((x) => !gasto847.some((l) => l.loanId && foldQ(l.concept || "") === x.k));
+    const x = conceptosSinCuota847()[0];
     if (!x) return { kind: "answer", family: "reparto",
-      verdict: L(c.lang, "Este mes no veo ese gasto anotado, así que su parte es cero.", "I don't see that spending recorded this month, so its share is zero."),
+      verdict: L(c.lang, "Este mes no veo ese gasto anotado, así que su parte es cero.", "I don't see that spending recorded this month, so its share is zero.") + aparte847,
       pieces: [], note: null, source: ["historial.stream"], lines: 0 };
     return { kind: "answer", family: "reparto",
-      verdict: L(c.lang, `«${x.name}» es el ${pct847(x.total, s847.spend)} de tu gasto de este mes: ${c.money(x.total)} de ${c.money(s847.spend)}.`, `"${x.name}" is ${pct847(x.total, s847.spend)} of your spending this month: ${c.money(x.total)} of ${c.money(s847.spend)}.`),
-      pieces: [{ label: x.name, minor: x.total }, { label: L(c.lang, "Gasto del mes", "Month's spending"), minor: s847.spend }],
+      verdict: L(c.lang, `«${x.name}» es el ${pct847(x.total, base847)} de tu gasto de este mes: ${c.money(x.total)} de ${c.money(base847)}.`, `"${x.name}" is ${pct847(x.total, base847)} of your spending this month: ${c.money(x.total)} of ${c.money(base847)}.`) + aparte847,
+      pieces: [{ label: x.name, minor: x.total }, { label: L(c.lang, "Gasto del mes", "Month's spending"), minor: base847 }],
       note: null, source: ["historial.stream"], lines: x.n };
   }
   if (/(porcentaje de mi dinero tiene|cuanto de lo mio tiene|how much of (my money|mine) does|what percentage of my money)/.test(folded)) {
