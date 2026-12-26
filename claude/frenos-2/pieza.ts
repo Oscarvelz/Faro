@@ -19,7 +19,7 @@ const F: [RegExp, Record<A, RegExp>][] = [
   [/^extremos/, { es: /\bvienen?\b|\btocan?\b|\bsera\b|\bproxim[oa]s?\b|\bvencen?\b|\bpor venir\b/, en: /\bcoming\b|\bwill\b|\bdue\b|\bupcoming\b|\bnext\b/ }],
   [/^ventana/, { es: /\bcomision(?:es)?\b|\bcostad[oa]\b|\bcost[oa]\b|\bcuestan?\b|\bcobran?\b|\btarifas?\b/, en: /\bfees?\b|\bcosts?\b|\bcharged?s?\b/ }],
   [/^calendario/, { es: /\bque\W*$/, en: /\bwhat\W*$/ }],
-  [/^estacionalidad/, { es: /\ben que (?:se|gaste|fue|lo)\b|\bque compre\b/, en: /\bwhat did (?:it|i)\b|\bon what\b/ }],
-  [/^llanas/, { es: /\bque (?:hago|hacer|puedo hacer|deberia|debo hacer|recomiendas|aconsejas|me (?:recomiendas|aconsejas))\b/, en: /\bwhat (?:do|should|can|could) i do\b|\brecommend\b|\badvi[cs]e\b/ }],
+  [/^estacionalidad/, { es: /(?<!\bmes )\ben que (?:se|gaste|fue|lo)\b|\bque compre\b/, en: /\bwhat did (?:it|i)\b|\bon what\b/ }],
+  [/^llanas(?! · recorte)/, { es: /\bque (?:hago|hacer|puedo hacer|deberia|debo hacer|recomiendas|aconsejas|me (?:recomiendas|aconsejas))\b/, en: /\bwhat (?:do|should|can|could) i do\b|\brecommend\b|\badvi[cs]e\b/ }],
 ];
 export function frena2(q: string, a: A, t: Toma): Toma { if (!t) return t; const s = pl(q).replace(/[’]/g, "'"); return F.some(([p, r]) => p.test(t.de) && r[a].test(s)) ? null : t; }
