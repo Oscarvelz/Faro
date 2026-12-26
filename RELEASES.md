@@ -10027,3 +10027,30 @@ de la 06 y los restos nombrados van a la ola 4, en ese orden, por la
 cuenta del Corredor.
 
 Corrida: 8.016 pruebas, 10 fallos, el conjunto idéntico al de la 1080; tipos en cero.
+
+## 1.3.1082 — Las cifras, como las escribes (2026-12-26)
+
+El lector de montos del motor (acta del Constructor sobre la viva 1079;
+compuesto en Canon a tres bandas en ask2 y por copia cotejada en relato
+y textparse, para no pisar la 1080 ni la 1081):
+
+- La cifra compuesta es una sola en todos los lectores de la casa:
+  «1,250.50» y «1.250,50» son 1250.50, y la coma decimal española no se
+  vuelve miles («1,5» es 1.50).
+- La «k» pegada multiplica por mil, en pregunta y en dictado: «16.5k»
+  son 16,500 (la base leía «10k» como $10; las dos distintas de su par
+  de campo son esas ganancias).
+- El número de la frase del día en inglés no nace como monto («100 on
+  the 20th» lee 100, no 20), y la factibilidad con día ya no cae en la
+  puerta del día.
+
+Medida del Constructor: batería 4 de 4, tipos en cero, suite con los 9
+de base, par de campo 2 distintas de 4.939, las dos ganancias. En Canon:
+un re-clavo con su razón (ENMIENDA DE CANON 1.3.1082 en
+montos.test.ts): la batería nació sobre la base sin factibilidad y sus
+dos cifras sin día suben los $15 programados que el libro de prueba
+trae tras el día 20 y que la Enmienda 18 ya descuenta en lo vivo; la
+cifra del día 20 no se mueve y la cifra dicha se sigue calculando
+entera. El grupo del frente en verde y tipos en cero.
+
+Corrida: 8.020 pruebas, 10 fallos, el conjunto idéntico al de la 1081; tipos en cero.
