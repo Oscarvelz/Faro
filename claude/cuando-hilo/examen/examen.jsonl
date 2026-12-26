@@ -1,0 +1,52 @@
+{"id":"CH-es-001","lang":"es","clase":"trozo","libro":"N1","turnos":["¿cuánto gasté a finales de noviembre?","¿y a principios?"],"clave":{"t":"rango","a":"2026-11-01","b":"2026-11-10","tot":2815,"n":6}}
+{"id":"CH-es-002","lang":"es","clase":"trozo","libro":"N2","turnos":["¿cuánto gasté en diciembre?","¿y a mediados?"],"clave":{"t":"rango","a":"2026-12-11","b":"2026-12-20","tot":675,"n":6}}
+{"id":"CH-es-003","lang":"es","clase":"trozo","libro":"N3","turnos":["¿cuánto gasté en noviembre?","¿y los fines de semana?"],"clave":{"t":"dias","D":[5,6],"a":"2026-11-01","b":"2026-11-30","tot":619,"n":5,"med":123.8,"per":true}}
+{"id":"CH-es-004","lang":"es","clase":"trozo","libro":"N4","turnos":["¿cuánto gasté a mediados de enero?","¿y en octubre?"],"clave":{"t":"rango","a":"2026-10-11","b":"2026-10-20","tot":2820,"n":5}}
+{"id":"CH-es-005","lang":"es","clase":"dias","libro":"N1","turnos":["¿cuánto gasto los jueves?","¿y los sábados?"],"clave":{"t":"dias","D":[5],"a":"2025-12-02","b":"2027-02-17","tot":18236,"n":63,"med":289.46}}
+{"id":"CH-es-006","lang":"es","clase":"dias","libro":"N2","turnos":["¿cuánto gasté entre semana en enero?","¿y los fines de semana?"],"clave":{"t":"dias","D":[5,6],"a":"2027-01-01","b":"2027-01-31","tot":546,"n":5,"med":109.2,"per":true}}
+{"id":"CH-es-007","lang":"es","clase":"dias","libro":"N3","turnos":["¿cuánto gasté los viernes de enero?","¿y en diciembre?"],"clave":{"t":"dias","D":[4],"a":"2026-12-01","b":"2026-12-31","tot":92,"n":4,"med":23,"per":true}}
+{"id":"CH-es-008","lang":"es","clase":"dias","libro":"N4","turnos":["¿cuánto gasto los fines de semana?","¿y entre semana?"],"clave":{"t":"dias","D":[0,1,2,3,4],"a":"2025-12-02","b":"2027-02-17","tot":59210,"n":317,"med":186.78}}
+{"id":"CH-es-009","lang":"es","clase":"fecha","libro":"N1","turnos":["¿cuánto gasté en Nochebuena?","¿y en Navidad?"],"clave":{"t":"rango","a":"2026-12-24","b":"2026-12-25","tot":4800,"n":1}}
+{"id":"CH-es-010","lang":"es","clase":"fecha","libro":"N2","turnos":["¿cuánto gasté en Navidad?","¿y el año pasado?"],"clave":{"t":"rango","a":"2025-12-24","b":"2025-12-25","tot":0,"n":0}}
+{"id":"CH-es-011","lang":"es","clase":"fecha","libro":"N3","turnos":["¿cuánto gasté en Semana Santa?","¿y en Año Nuevo?"],"clave":{"t":"rango","a":"2026-12-31","b":"2027-01-01","tot":280,"n":1}}
+{"id":"CH-es-012","lang":"es","clase":"fecha","libro":"N4","turnos":["¿cuánto gasté anoche?","¿y a principios de mes?"],"clave":{"t":"rango","a":"2027-02-01","b":"2027-02-10","tot":1893,"n":5}}
+{"id":"CH-es-013","lang":"es","clase":"cosa y lado","libro":"N1","turnos":["¿cuánto gasté a finales de octubre?","¿y en ropa?"],"clave":{"t":"rango","a":"2026-10-21","b":"2026-10-31","tot":555,"n":1}}
+{"id":"CH-es-014","lang":"es","clase":"cosa y lado","libro":"N3","turnos":["¿cuánto gasté los sábados?","¿y solo en ropa?"],"clave":{"t":"dias","D":[5],"a":"2025-12-02","b":"2027-02-17","tot":173,"n":63,"med":2.75}}
+{"id":"CH-es-015","lang":"es","clase":"cosa y lado","libro":"N4","turnos":["¿cuánto gasté a principios de enero?","¿y cuánto me entró?"],"clave":{"t":"rango","a":"2027-01-01","b":"2027-01-10","tot":8781,"n":3}}
+{"id":"CH-es-016","lang":"es","clase":"cosa y lado","libro":"N1","turnos":["¿cuánto gasté a finales de noviembre?","¿y a principios?","¿y en enero?"],"clave":{"t":"rango","a":"2027-01-01","b":"2027-01-10","tot":4063,"n":6}}
+{"id":"CH-es-017","lang":"es","clase":"que no cambie","libro":"N1","turnos":["¿cuánto gasté en enero?","¿y en diciembre?"],"clave":{"t":"igual"}}
+{"id":"CH-es-018","lang":"es","clase":"que no cambie","libro":"N2","turnos":["¿cuánto gasté en enero?","¿y en ropa?"],"clave":{"t":"igual"}}
+{"id":"CH-es-019","lang":"es","clase":"que no cambie","libro":"N3","turnos":["¿cuánto me queda este mes?","¿y los fines de semana?"],"clave":{"t":"igual"}}
+{"id":"CH-es-020","lang":"es","clase":"que no cambie","libro":"N4","turnos":["¿puedo gastar 300?","¿y a finales de mes?"],"clave":{"t":"igual"}}
+{"id":"CH-es-021","lang":"es","clase":"que no cambie","libro":"N1","turnos":["¿cuánto gasté a finales de enero?","¿cuánto debo?"],"clave":{"t":"igual"}}
+{"id":"CH-es-022","lang":"es","clase":"que no cambie","libro":"N2","turnos":["¿cuánto gasté a finales de enero?","¿puedo gastar 200?"],"clave":{"t":"igual"}}
+{"id":"CH-es-023","lang":"es","clase":"que no cambie","libro":"N3","turnos":["¿cuánto gasté en Navidad?","¿cuánto me queda este mes?"],"clave":{"t":"igual"}}
+{"id":"CH-es-024","lang":"es","clase":"que no cambie","libro":"N4","turnos":["¿cuánto gasté los lunes?","gracias"],"clave":{"t":"igual"}}
+{"id":"CH-es-025","lang":"es","clase":"que no cambie","libro":"N1","turnos":["¿pagué el alquiler en enero?","¿y en diciembre?"],"clave":{"t":"igual"}}
+{"id":"CH-es-026","lang":"es","clase":"que no cambie","libro":"N2","turnos":["¿cuánto gasté los lunes?","¿cuál fue mi gasto más grande de enero?"],"clave":{"t":"igual"}}
+{"id":"CH-en-001","lang":"en","clase":"trozo","libro":"S1","turnos":["how much did I spend in late November?","and at the beginning?"],"clave":{"t":"rango","a":"2026-11-01","b":"2026-11-10","tot":468,"n":5}}
+{"id":"CH-en-002","lang":"en","clase":"trozo","libro":"S2","turnos":["how much did I spend in December?","and in the middle?"],"clave":{"t":"rango","a":"2026-12-11","b":"2026-12-20","tot":3227,"n":7}}
+{"id":"CH-en-003","lang":"en","clase":"trozo","libro":"S3","turnos":["how much did I spend in November?","what about weekends?"],"clave":{"t":"dias","D":[5,6],"a":"2026-11-01","b":"2026-11-30","tot":649,"n":5,"med":129.8,"per":true}}
+{"id":"CH-en-004","lang":"en","clase":"trozo","libro":"S4","turnos":["how much did I spend in mid January?","and in October?"],"clave":{"t":"rango","a":"2026-10-11","b":"2026-10-20","tot":2749,"n":6}}
+{"id":"CH-en-005","lang":"en","clase":"dias","libro":"S1","turnos":["how much do I spend on Thursdays?","and on Saturdays?"],"clave":{"t":"dias","D":[5],"a":"2025-12-01","b":"2027-02-17","tot":1644,"n":63,"med":26.1}}
+{"id":"CH-en-006","lang":"en","clase":"dias","libro":"S2","turnos":["how much did I spend on weekdays in January?","and on weekends?"],"clave":{"t":"dias","D":[5,6],"a":"2027-01-01","b":"2027-01-31","tot":4828,"n":5,"med":965.6,"per":true}}
+{"id":"CH-en-007","lang":"en","clase":"dias","libro":"S3","turnos":["how much did I spend on Fridays in January?","and in December?"],"clave":{"t":"dias","D":[4],"a":"2026-12-01","b":"2026-12-31","tot":102,"n":4,"med":25.5,"per":true}}
+{"id":"CH-en-008","lang":"en","clase":"dias","libro":"S4","turnos":["how much do I spend on weekends?","how about weekdays?"],"clave":{"t":"dias","D":[0,1,2,3,4],"a":"2025-12-01","b":"2027-02-17","tot":70265,"n":318,"med":220.96}}
+{"id":"CH-en-009","lang":"en","clase":"fecha","libro":"S1","turnos":["how much did I spend on Christmas Eve?","and on Christmas?"],"clave":{"t":"rango","a":"2026-12-24","b":"2026-12-25","tot":690,"n":1}}
+{"id":"CH-en-010","lang":"en","clase":"fecha","libro":"S2","turnos":["how much did I spend at Christmas?","and the year before?"],"clave":{"t":"rango","a":"2025-12-24","b":"2025-12-25","tot":0,"n":0}}
+{"id":"CH-en-011","lang":"en","clase":"fecha","libro":"S3","turnos":["how much did I spend during Holy Week?","and on New Year's?"],"clave":{"t":"rango","a":"2026-12-31","b":"2027-01-01","tot":410,"n":1}}
+{"id":"CH-en-012","lang":"en","clase":"fecha","libro":"S4","turnos":["how much did I spend last night?","and early this month?"],"clave":{"t":"rango","a":"2027-02-01","b":"2027-02-10","tot":2453,"n":5}}
+{"id":"CH-en-013","lang":"en","clase":"cosa y lado","libro":"S1","turnos":["how much did I spend in late October?","and on clothes?"],"clave":{"t":"rango","a":"2026-10-21","b":"2026-10-31","tot":0,"n":0}}
+{"id":"CH-en-014","lang":"en","clase":"cosa y lado","libro":"S3","turnos":["how much did I spend on Saturdays?","just on toys?"],"clave":{"t":"dias","D":[5],"a":"2025-12-02","b":"2027-02-17","tot":339,"n":63,"med":5.38}}
+{"id":"CH-en-015","lang":"en","clase":"cosa y lado","libro":"S4","turnos":["how much did I spend in early January?","and how much came in?"],"clave":{"t":"rango","a":"2027-01-01","b":"2027-01-10","tot":13790,"n":3}}
+{"id":"CH-en-016","lang":"en","clase":"cosa y lado","libro":"S1","turnos":["how much did I spend in late November?","and at the beginning?","and in January?"],"clave":{"t":"rango","a":"2027-01-01","b":"2027-01-10","tot":451,"n":5}}
+{"id":"CH-en-017","lang":"en","clase":"que no cambie","libro":"S1","turnos":["how much did I spend in January?","and in December?"],"clave":{"t":"igual"}}
+{"id":"CH-en-018","lang":"en","clase":"que no cambie","libro":"S2","turnos":["how much did I spend in January?","and on clothes?"],"clave":{"t":"igual"}}
+{"id":"CH-en-019","lang":"en","clase":"que no cambie","libro":"S3","turnos":["how much do I have left this month?","and on weekends?"],"clave":{"t":"igual"}}
+{"id":"CH-en-020","lang":"en","clase":"que no cambie","libro":"S4","turnos":["can I spend 300?","and at the end of the month?"],"clave":{"t":"igual"}}
+{"id":"CH-en-021","lang":"en","clase":"que no cambie","libro":"S1","turnos":["how much did I spend in late January?","how much do I owe?"],"clave":{"t":"igual"}}
+{"id":"CH-en-022","lang":"en","clase":"que no cambie","libro":"S2","turnos":["how much did I spend in late January?","can I spend 200?"],"clave":{"t":"igual"}}
+{"id":"CH-en-023","lang":"en","clase":"que no cambie","libro":"S3","turnos":["how much did I spend at Christmas?","how much do I have left this month?"],"clave":{"t":"igual"}}
+{"id":"CH-en-024","lang":"en","clase":"que no cambie","libro":"S4","turnos":["how much did I spend on Mondays?","thanks"],"clave":{"t":"igual"}}
+{"id":"CH-en-025","lang":"en","clase":"que no cambie","libro":"S1","turnos":["did I pay the rent in January?","and in December?"],"clave":{"t":"igual"}}
+{"id":"CH-en-026","lang":"en","clase":"que no cambie","libro":"S2","turnos":["how much did I spend on Mondays?","what was my biggest expense in January?"],"clave":{"t":"igual"}}
