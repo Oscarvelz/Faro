@@ -602,7 +602,7 @@ fun Torre(face: AsesorFace) {
                 AskPill(face, p)
             }
             AsesorFace.RESPUESTA -> {
-                RespuestaCara(face, p)
+                RespuestaCara(face, p, corta = !conDia)
                 if (conDia) {
                     Spacer(GlanceModifier.height(10.dp))
                     PuertasDia(face, p)
@@ -647,12 +647,17 @@ class RespuestaFuera : ActionCallback {
  *  de la respuesta estuviera mal; sin la cuenta, la corta quedaba con
  *  una cola muerta bajo la caja. Y en la torre alta la cara lleva debajo
  *  el resto de la torre (las puertas del día y su resumen), como la cara
- *  normal: nada de espacio muerto. */
+ *  normal: nada de espacio muerto.
+ *  En la corta, con la cuenta de vuelta, la cara pasa de la celda por
+ *  unos pocos dp y la plataforma recorta la caja de preguntar por abajo
+ *  (foto del emulador, corrida de la cura): la forma de hacerla caber,
+ *  orden de Oscar del 2026-12-26, es apretar los aires de la cara corta
+ *  — nunca quitar texto ni tocar la caja —; la alta guarda sus aires. */
 @Composable
-private fun RespuestaCara(face: AsesorFace, p: Paleta) {
+private fun RespuestaCara(face: AsesorFace, p: Paleta, corta: Boolean) {
     val ctx = LocalContext.current
     Column {
-        Spacer(GlanceModifier.height(10.dp))
+        Spacer(GlanceModifier.height(if (corta) 6.dp else 10.dp))
         Row(modifier = GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Text(
                 text = face.respQ,
@@ -676,21 +681,21 @@ private fun RespuestaCara(face: AsesorFace, p: Paleta) {
             modifier = GlanceModifier.fillMaxWidth()
                 .clickable(actionStartActivity(openGo(ctx, "asesor"))),
         ) {
-            Spacer(GlanceModifier.height(8.dp))
+            Spacer(GlanceModifier.height(if (corta) 5.dp else 8.dp))
             Text(
                 text = face.respVerdict,
                 style = TextStyle(color = ColorProvider(p.ink), fontSize = 19.sp, fontWeight = FontWeight.Bold),
                 modifier = GlanceModifier.semantics { testTag = "w-respuesta" },
             )
             if (face.respNote.isNotEmpty()) {
-                Spacer(GlanceModifier.height(4.dp))
+                Spacer(GlanceModifier.height(if (corta) 3.dp else 4.dp))
                 Text(
                     text = face.respNote,
                     style = TextStyle(color = ColorProvider(p.ink2), fontSize = 12.5.sp),
                 )
             }
         }
-        Spacer(GlanceModifier.height(12.dp))
+        Spacer(GlanceModifier.height(if (corta) 8.dp else 12.dp))
         AskPill(face, p)
     }
 }
