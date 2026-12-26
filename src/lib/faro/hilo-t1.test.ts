@@ -159,3 +159,32 @@ test("controles: sin par no se fabrica la cuenta, y la reparación sigue viva pa
   const v2 = cadena(["cuanto gaste en comida este mes", "no, digo en la luna"]);
   assert.match(v2[1], /Ese cambio no logro aplicarlo|\(unknown\)/);
 });
+
+test("ola 4 · especie 05: el par del concepto — las cuentas corren sobre los dos conceptos del mismo mes", () => {
+  /* La cola que moría en las cadenas del juez: servidos dos
+   * conceptos del mismo período, la diferencia caía en la
+   * servida del concepto solo y el resto quedaba mudo. El
+   * par nace también en el eje del concepto (Renta $950 y
+   * Luz $53, las dos del mes pasado de este libro). */
+  const v = cadena(["cuanto gaste en renta el mes pasado", "¿y en luz?", "¿cuanto es la diferencia?", "¿cual de los dos fue mas?", "¿y los dos juntos?", "¿y este mes?"]);
+  assert.match(v[2], /La diferencia es \$897: «Renta» sumó \$950 y «Luz» \$53/);
+  assert.match(v[3], /Fue más «Renta»: \$950, contra \$53 de «Luz»/);
+  assert.match(v[4], /Entre los dos suman \$1,003: «Renta» \$950 y «Luz» \$53/);
+  assert.match(v[5], /este mes.*Luz|Luz.*este mes/);
+});
+
+test("ola 4 · especie 06: la corrección inglesa no la toma el relato ni la orden", () => {
+  /* La lectura tomada por acto: la corrección de la métrica
+   * en inglés es pregunta para el banco, con su marca al
+   * frente («i mean», «actually», «sorry») o sin ella en la
+   * frase de la métrica; y la corrección del período o del
+   * concepto con «actually» también. El relato sigue
+   * oyendo lo suyo: un gasto asentado no es pregunta. */
+  assert.equal(classifyBankQuestion("I mean what came in, not what I spent").isQuestion, true);
+  assert.equal(classifyBankQuestion("no, sorry, what I spent").isQuestion, true);
+  assert.equal(classifyBankQuestion("actually in October").isQuestion, true);
+  assert.equal(classifyBankQuestion("actually last month").isQuestion, true);
+  assert.equal(classifyBankQuestion("actually, on gas").isQuestion, true);
+  assert.equal(classifyBankQuestion("gaste 200 en comida").isQuestion, false);
+  assert.equal(classifyBankQuestion("actually I spent 200 on gas").isQuestion, false);
+});

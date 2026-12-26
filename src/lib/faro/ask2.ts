@@ -26261,7 +26261,11 @@ function metricaCorregidaEn(folded: string): EjeMetricaT1 | null {
   let target: EjeMetricaT1;
   let used: string[];
   if (inAt.length && outAt.length) {
-    const ref = f.indexOf("me refiero a");
+    /* El desambiguador es «me refiero a» o su forma inglesa
+     * «i mean» (ola 4, 2026-12-26): «I mean what came in, not
+     * what I spent» trae las dos frases y la que manda es la
+     * primera tras la marca, como en español. */
+    const ref = Math.max(f.indexOf("me refiero a"), f.indexOf("i mean"));
     if (ref < 0) return null;
     const firstAfter = [...inAt.map((x) => ({ ...x, s: "in" as const })), ...outAt.map((x) => ({ ...x, s: "out" as const }))]
       .filter((x) => x.at > ref).sort((a, b) => a.at - b.at)[0];
@@ -26274,7 +26278,11 @@ function metricaCorregidaEn(folded: string): EjeMetricaT1 | null {
   }
   let rest = f;
   for (const p of used) rest = rest.replace(p, " ");
-  rest = rest.replace(/\b(me refiero a|mejor dicho|en realidad|quise decir|perdon|digo)\b/g, " ");
+  /* La envoltura inglesa de la corrección se quita como la
+   * española (ola 4): «sorry», «actually», «i mean» y el
+   * «not» de la lectura rechazada; sin quitarla, el resto
+   * nunca quedaba vacío y la corrección inglesa no servía. */
+  rest = rest.replace(/\b(me refiero a|mejor dicho|en realidad|quise decir|perdon|digo|i mean|actually|sorry|not)\b/g, " ");
   const quedan = rest.split(/\s+/).filter((w) => w && !FOLLOWUP_STOP.has(w));
   return quedan.length ? null : target;
 }
@@ -26937,7 +26945,7 @@ export type ConvoFrame = {
    * dos). Viaja solo cuando la servida nueva es del mismo
    * asunto (la misma pregunta salvo el período) y de otro
    * período que la anterior. */
-  par?: { label: string; minor: number } | null;
+  par?: { label: string; minor: number; labelNext?: string } | null;
   source: string[];
   verdict: string;
   /* LA LIBRETA DE LA CADENA (Plan HILO V3, Fase 4,
@@ -27341,7 +27349,7 @@ export function convoAfterFollowUp(state: LedgerState, key: string, names: Namer
       ? [(newPeriod ?? prev.periodPhrase), exclName ? `sin ${exclName}` : null].filter(Boolean).join(" · ")
       : prev.forkName,
   };
-  const parT1 = parDeT1(prev, builtT1);
+  const parT1 = parDeT1(prev, builtT1, (t) => etiquetaConceptoDe(state, names, t));
   return parT1 ? { ...builtT1, par: parT1 } : builtT1;
 }
 
@@ -27351,23 +27359,72 @@ export function convoAfterFollowUp(state: LedgerState, key: string, names: Namer
  * anterior queda guardada como el segundo operando de las
  * cuentas sobre lo recién contestado. La servida idéntica
  * (mismo rótulo y misma cifra) no es un par: es la misma. */
-function parDeT1(prev: ConvoFrame | null, next: ConvoFrame): { label: string; minor: number } | null {
+/* El nombre que el libro usa para el tramo que difiere
+ * entre las dos preguntas del par del concepto: el concepto
+ * tal como está escrito en sus líneas, o el nombre de la
+ * categoría. Sin hallazgo, el tramo mismo hace de rótulo. */
+function etiquetaConceptoDe(state: LedgerState, names: Namer, tramo: string): string | null {
+  for (const m of Object.values(state.months)) for (const l of m.lines) {
+    if (l.concept && foldQ(l.concept) === tramo) return l.concept;
+  }
+  for (const cat of state.structure.categories) {
+    const n = names.cat(cat.id);
+    if (n && foldQ(n) === tramo) return n;
+  }
+  return null;
+}
+
+function parDeT1(prev: ConvoFrame | null, next: ConvoFrame, etiqueta?: (tramo: string) => string | null): { label: string; minor: number; labelNext?: string } | null {
   if (!prev || prev.family !== "historia" || next.family !== "historia") return null;
-  if (!prev.periodPhrase || !next.periodPhrase || samePeriodPhrase(prev.periodPhrase, next.periodPhrase)) return null;
   const p0 = prev.pieces?.[0];
   const n0 = next.pieces?.[0];
   if (!p0 || typeof p0.minor !== "number" || !n0 || typeof n0.minor !== "number") return null;
   if (p0.label === n0.label && p0.minor === n0.minor) return null;
   const sinPer = (q: string, p: string) => replaceWholeWord(q, p, " ").replace(/\s+/g, " ").trim();
-  const restoNext = sinPer(next.question, next.periodPhrase);
-  /* El mismo asunto se prueba de dos maneras: la pregunta
-   * cosida del seguimiento (la misma salvo el período), o el
-   * fragmento desnudo de la cascada, cuya pregunta guardada
-   * es el propio fragmento y no trae más que la frase del
-   * período y su envoltura — el asunto es el del marco. */
-  const esFragmento = restoNext.split(/\s+/).filter((w) => w && !FOLLOWUP_STOP.has(w)).length === 0;
-  if (sinPer(prev.question, prev.periodPhrase) !== restoNext && !esFragmento) return null;
-  return { label: p0.label, minor: p0.minor };
+  if (prev.periodPhrase && next.periodPhrase && !samePeriodPhrase(prev.periodPhrase, next.periodPhrase)) {
+    const restoNext = sinPer(next.question, next.periodPhrase);
+    /* El mismo asunto se prueba de dos maneras: la pregunta
+     * cosida del seguimiento (la misma salvo el período), o el
+     * fragmento desnudo de la cascada, cuya pregunta guardada
+     * es el propio fragmento y no trae más que la frase del
+     * período y su envoltura — el asunto es el del marco. */
+    const esFragmento = restoNext.split(/\s+/).filter((w) => w && !FOLLOWUP_STOP.has(w)).length === 0;
+    if (sinPer(prev.question, prev.periodPhrase) !== restoNext && !esFragmento) return null;
+    return { label: p0.label, minor: p0.minor };
+  }
+  /* EL EJE DEL CONCEPTO (ola 4 del hilo, 2026-12-26): el par
+   * también nace cuando lo que cambia entre las dos servidas
+   * es el concepto y no el período — «¿cuánto gasté en
+   * gasolina el mes pasado?» y luego «¿y en café?» — porque
+   * las cuentas sobre lo recién contestado («¿cuál de los
+   * dos fue más?», «¿cuánto es la diferencia?», «¿y los dos
+   * juntos?») hablan de ese par igual que del de los dos
+   * períodos. Sin este eje la cola de la cadena moría: la
+   * diferencia caía en la servida del concepto solo y el
+   * marco que dejaba ya no traía par, y los turnos siguientes
+   * quedaban mudos. La prueba de un solo eje: mismo período
+   * (o ninguno nombrado en las dos), y las preguntas, quitado
+   * el período, difieren en un solo tramo — el nombre del
+   * concepto — con la cabeza de la métrica en el prefijo
+   * común. Los rótulos del par son ese tramo, resuelto al
+   * nombre que el libro usa; la pieza de cada servida no
+   * sirve de rótulo aquí, porque la servida de la cascada
+   * titula su pieza con el período y la del seguimiento con
+   * el concepto. */
+  const mismoPeriodo = (!prev.periodPhrase && !next.periodPhrase)
+    || (!!prev.periodPhrase && !!next.periodPhrase && samePeriodPhrase(prev.periodPhrase, next.periodPhrase));
+  if (!mismoPeriodo) return null;
+  const limpiaQ = (q: string) => q.replace(/^[¿¡\s]+/, "").replace(/[?¡!\s]+$/, "");
+  const qa = limpiaQ(prev.periodPhrase ? sinPer(prev.question, prev.periodPhrase) : prev.question);
+  const qb = limpiaQ(next.periodPhrase ? sinPer(next.question, next.periodPhrase) : next.question);
+  if (qa === qb) return null;
+  const wa = qa.split(/\s+/).filter(Boolean), wb = qb.split(/\s+/).filter(Boolean);
+  let i = 0; while (i < wa.length && i < wb.length && wa[i] === wb[i]) i++;
+  let j = 0; while (j < wa.length - i && j < wb.length - i && wa[wa.length - 1 - j] === wb[wb.length - 1 - j]) j++;
+  const tramoA = wa.slice(i, wa.length - j).join(" "), tramoB = wb.slice(i, wb.length - j).join(" ");
+  if (i < 2 || !tramoA || !tramoB || tramoA === tramoB) return null;
+  const nombreDe = (tramo: string, pieza: string) => foldQ(pieza) === tramo ? pieza : (etiqueta ? etiqueta(tramo) ?? tramo : tramo);
+  return { label: nombreDe(tramoA, p0.label), minor: p0.minor, labelNext: nombreDe(tramoB, n0.label) };
 }
 
 const FOLLOWUP_STOP = new Set(["y", "no", "en", "de", "a", "el", "la", "los", "las", "un", "una", "que", "tal", "comparado", "comparada", "con", "por", "favor", "oye", "oiga", "and", "what", "about", "the", "at", "in", "on", "sin", "without",
@@ -33920,7 +33977,10 @@ function lecHijaDos(c: Ctx, folded: string, convo?: ConvoFrame | null): BankResu
   const actual = convo.pieces?.[0];
   if (!actual || typeof actual.minor !== "number") return null;
   const a = convo.par.minor, b = actual.minor;
-  const la = convo.par.label, lb = actual.label;
+  /* En el eje del concepto el rótulo de la servida nueva
+   * viaja en el par: la pieza de la cascada se titula con el
+   * período y no con el concepto que la cuenta nombra. */
+  const la = convo.par.label, lb = convo.par.labelNext ?? actual.label;
   const srcDos: string[] = Array.isArray(convo.source) && convo.source.length ? [...convo.source] : ["central.gastare"];
   const esMayor = /\b(cual|que) de (los|las) dos (fue )?(mas|mayor)\b/.test(folded) || /\bwhich (of the two|one) was (more|bigger|higher|greater)\b/.test(folded);
   const esDiferencia = /\b(cuanto|que|cual) es la diferencia\b/.test(folded) || /\by la diferencia\b/.test(folded) || /\bwhats the difference\b/.test(folded) || /\bhow much is the difference\b/.test(folded);
@@ -36837,7 +36897,7 @@ function answerBankQuestionInner(
   const withConvo = (r: BankResult, sourceRaw: string): BankResult => {
     if (r.kind !== "answer" || "convo" in r) return r;
     const built = buildConvoFrame(state, key, names, sourceRaw, today, r);
-    const par = parDeT1(convo ?? null, built);
+    const par = parDeT1(convo ?? null, built, (t) => etiquetaConceptoDe(state, names, t));
     return { ...r, convo: par ? { ...built, par } : built };
   };
   /* LA LIBRETA DEL HILO (Fase 4 de la ruta del estado
@@ -37837,7 +37897,7 @@ function answerBankQuestionInner(
         // nombre (el nombre que buildConvoFrame deriva de la
         // pregunta queda como respaldo).
         const nf = buildConvoFrame(state, key, names, rw.question, today, r);
-        const parRw = parDeT1(convo ?? null, nf);
+        const parRw = parDeT1(convo ?? null, nf, (t) => etiquetaConceptoDe(state, names, t));
         const convoN: ConvoFrame = { ...(rw.fork ? { ...nf, forkName: rw.fork } : nf), ...(parRw ? { par: parRw } : {}) };
         // OLA 32 (Familia 3, Q32-3): sin cambio de eje no hay nota de
         // cambio — la respuesta se sirve tal cual, sin el eco.
@@ -41171,9 +41231,24 @@ export function classifyBankQuestion(raw: string): { isQuestion: boolean; family
    * por acto. Con su marca de corrección al frente y la
    * frase de la métrica dentro, el turno es una pregunta
    * para el banco: su capa de hijas la sirve del hilo. */
-  const esCorreccionMetrica = /^(no|mejor dicho|me refiero a|digo|perdon)\b/.test(folded)
+  const esCorreccionMetrica = /^(no|mejor dicho|me refiero a|digo|perdon|i mean|actually|sorry)\b/.test(folded)
     && /\b(lo que me entro|lo que entro|mis ingresos|lo que gane|lo que gaste|lo que me salio|mis gastos|what came in|what i spent|my income|my spending)\b/.test(folded);
+  /* HILO T1 (ola 4, 2026-12-26): la corrección del período o
+   * del concepto en inglés («actually in October», «actually
+   * last month», «actually, on gas») tampoco trae palabra de
+   * pregunta, y el relato y la orden la tomaban por acto —
+   * la misma corrección tomada por acto, en su otra cara.
+   * Con la marca de corrección al frente y el resto del turno
+   * entero en la frase del período o en «on/en» y el nombre,
+   * sin cifras, el turno es una pregunta para el banco: el
+   * seguimiento la sirve del hilo. */
+  const restoCorr = folded.replace(/^(actually|no|perdon|digo|mejor dicho|sorry|i mean)\b[,\s]*/, "");
+  const frasePer = restoCorr !== folded && !/\d/.test(restoCorr) ? periodPhraseIn(restoCorr) : null;
+  const esCorreccionDesplazamiento = restoCorr !== folded && !/\d/.test(restoCorr) && (
+    (frasePer !== null && restoCorr.replace(frasePer, " ").replace(/\b(y|and|en|on|the|el|la|in)\b/g, " ").trim() === "")
+    || /^(on|en)\s+[a-záéíóúñ]+(\s+[a-záéíóúñ]+)?$/.test(restoCorr));
   const isQuestion = esCorreccionMetrica
+    || esCorreccionDesplazamiento
     || /[¿?]/.test(raw)
     || /\b(cuanto|cuanta|cuantos|cuantas|cuando|donde|cual|cuales|quien|quienes|como|por que|para que|puedo|puedes|puede|debo|hay|tengo|quiero|necesito|sabes|dime|muestrame|ensename)\b/.test(foldedQ)
     || /^(si |if )/.test(folded)

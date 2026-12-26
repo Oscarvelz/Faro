@@ -50,6 +50,20 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1084",
+    date: "2026-12-26",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "El hilo, cuarta puntada",
+      en: "The thread, fourth stitch",
+    },
+    points: {
+      es: ["El Asesor ya sigue la cuenta cuando comparas dos partidas del mismo mes («¿cuál de los dos fue más?», «¿y los dos juntos?») y entiende las correcciones en inglés («I mean what came in», «actually in October») sin tomarlas por un gasto dictado."],
+      en: ["The Advisor now follows the account when you compare two lines of the same month (\"which of the two was more?\", \"and both together?\") and understands corrections in English (\"I mean what came in\", \"actually in October\") without taking them for a dictated spend."],
+    },
+  },
+  {
     version: "1.3.1083",
     date: "2026-12-26",
     level: "menor",
