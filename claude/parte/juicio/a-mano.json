@@ -1,0 +1,210 @@
+[
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "parte",
+   "base": "gasto",
+   "x": 90,
+   "tot": 694,
+   "p": 13.0
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En enero de 2027, «Ropa» fue el 13% de lo que gastaste: $90 de $694."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "en",
+  "clave": {
+   "t": "parte",
+   "base": "gasto",
+   "x": 90,
+   "tot": 694,
+   "p": 13.0
+  },
+  "r": {
+   "kind": "answer",
+   "v": "In January 2027, \"Clothes\" was 13.0% of what you spent: $90 of $694."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "parte",
+   "base": "gasto",
+   "x": 90,
+   "tot": 694,
+   "p": 13.0
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En este mes, «Ropa» es el 11,3% de tus gastos: $108 de $955."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "parte",
+   "base": "gasto",
+   "x": 90,
+   "tot": 694,
+   "p": 13.0
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En enero de 2027 tienes 2 movimientos de salida en Ropa, que suman $90."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "parte",
+   "base": "gasto",
+   "x": 90,
+   "tot": 694,
+   "p": 13.0
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En enero gastaste $694 en total."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "en",
+  "clave": {
+   "t": "parte",
+   "base": "gasto",
+   "x": 90,
+   "tot": 694,
+   "p": 13.0
+  },
+  "r": {
+   "kind": "answer",
+   "v": "No money moves under that name in your book: its measured share is 0%."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "en",
+  "clave": {
+   "t": "parte",
+   "base": "gasto",
+   "x": 90,
+   "tot": 694,
+   "p": 13.0
+  },
+  "r": {
+   "kind": "answer",
+   "v": "I don't see that spending recorded this month, so its share is zero."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "parte",
+   "base": "gasto",
+   "x": 0,
+   "tot": 694,
+   "p": 0
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En enero de 2027 no hay gastos anotados en «Ropa»; en total gastaste $694."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "en",
+  "clave": {
+   "t": "parte",
+   "base": "gasto",
+   "x": 0,
+   "tot": 694,
+   "p": 0
+  },
+  "r": {
+   "kind": "answer",
+   "v": "In January 2027 there are no expenses on record for \"Clothes\"; you spent $694 in all."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "parte",
+   "base": "gasto",
+   "x": 0,
+   "tot": 694,
+   "p": 0
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En enero, «Ropa» fue el 5% de lo que gastaste: $35 de $694."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "parte",
+   "base": "gasto",
+   "x": 90,
+   "tot": 694,
+   "p": 13.0
+  },
+  "r": {
+   "kind": "answer",
+   "v": "«Ropa» fue el 13% de lo que gastaste."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "parte",
+   "base": "gasto",
+   "x": 90,
+   "tot": 694,
+   "p": 13.0
+  },
+  "r": {
+   "kind": "answer",
+   "v": "«Ropa» fue el 13% de lo que gastaste: $90 de $1,694."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "parte",
+   "base": "gasto",
+   "x": 90,
+   "tot": 694,
+   "p": 13.0
+  },
+  "r": {
+   "kind": "unknown",
+   "v": ""
+  },
+  "mano": "mudo"
+ }
+]
