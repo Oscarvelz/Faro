@@ -149,6 +149,15 @@ export function actoDelDictado(raw: string): ActoV1 | null {
    * cierre del Corredor). Y un fragmento de pregunta
    * («el dia 15 en q gaste», C3580) tampoco es dictado. */
   if (/\b(how much|how many|cuanto|cuanta|cuantos|cuando|cual|quien|quienes|en q|en que)\b/.test(f)) return null;
+  /* HILO T1 (ola 2, 2026-12-25): la corrección de la métrica
+   * («no, perdón, lo que gasté», «me refiero a lo que me
+   * entró») trae el verbo en pasado y nacía como acto de
+   * gasto: es una pregunta sobre la lectura, con su marca de
+   * corrección al frente y la frase de la métrica dentro —
+   * el mismo predicado que la clasificación del banco. No
+   * es dictado. */
+  if (/^(no|mejor dicho|me refiero a|digo|perdon)\b/.test(f)
+    && /\b(lo que me entro|lo que entro|mis ingresos|lo que gane|lo que gaste|lo que me salio|mis gastos|what came in|what i spent|my income|my spending)\b/.test(f)) return null;
   const monto = montoEn(f);
   const dia = diaEn(f);
   const persona = personaEn(f);

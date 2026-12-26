@@ -50,6 +50,20 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1078",
+    date: "2026-12-25",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "El hilo, cosido entero",
+      en: "The thread, sewn whole",
+    },
+    points: {
+      es: ["En una conversación seguida, cuando corriges el tema, el mes o si preguntas por lo que gastaste o lo que te entró, el Asesor aplica la corrección sobre lo que venían hablando en vez de perder el hilo."],
+      en: ["In a running conversation, when you correct the topic, the month, or whether you ask about what you spent or what came in, the Advisor applies the correction to what you were talking about instead of losing the thread."],
+    },
+  },
+  {
     version: "1.3.1077",
     date: "2026-12-25",
     level: "menor",

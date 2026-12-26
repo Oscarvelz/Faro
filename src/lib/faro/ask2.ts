@@ -26667,8 +26667,12 @@ export function answerFollowUp(
      * servía el anterior al nombrado. La forma absoluta se
      * ancla a hoy: sirve el mes anterior al del libro, con el
      * filtro y la métrica del marco; la relativa sigue
-     * desplazando desde el marco. */
-    if (frame.kind === "period1" && /^\s*¿?\s*(y el mes pasado|and last month)\s*\??\s*$/.test(folded)) {
+     * desplazando desde el marco. La remedición del libro
+     * (ola 2) mostró la forma con su marca de corrección
+     * («no, digo el mes pasado», «no, no, el mes pasado»):
+     * la marca abre el turno y la forma sigue siendo la
+     * absoluta desnuda, así que el ancla la oye también. */
+    if (frame.kind === "period1" && /^\s*¿?\s*(?:(?:no|digo|perdon|mejor dicho|i mean|i said),?\s+){0,3}(?:y\s+|and\s+)?(el mes pasado|last month)\s*\??\s*$/.test(folded)) {
       const rAbs = desplazarPeriod(c, frame, exclF, prevKey(c.key));
       if (rAbs) return rAbs;
     }
@@ -26745,6 +26749,18 @@ export function answerFollowUp(
       // y el marco sobrevive el turno intacto.
       const learnedHit = aliasIn(c.learned, folded);
       if (learnedHit && (learnedHit.kind === "sub" || learnedHit.kind === "cat")) return estrecharAprendido(c, frame, learnedHit);
+      /* HILO T1 (ola 2, 2026-12-25): la puerta del filtro del
+       * marco solo oye los nombres de la estructura; el
+       * concepto libre del libro («luz», la gasolina anotada
+       * como concepto) vive en el resolvedor de la cascada
+       * (filterHitOf, el mismo que sirve la pregunta fresca).
+       * Sin su respaldo, el cambio de concepto en cadena caía
+       * fuera del seguimiento entero. El respaldo va ÚLTIMO:
+       * la puerta del marco y la palabra aprendida conservan
+       * su precedencia, y solo el acierto con descriptor
+       * estrecha por esta vía. */
+      const hitLibre = filterHitOf(c, folded);
+      if (hitLibre && hitLibre.desc && hitLibre.desc.label !== frame.filter?.label) return estrechar(c, frame, hitLibre as { fn: (l: Line) => boolean; desc: AskFrameFilter });
     }
     const w877 = (c as { whole877?: string | null }).whole877;
     if (w877 && !(frame.kind === "period1" && frame.filter)) return answerSingle(state, key, lang, names, w877, parseCtx, today);
@@ -27180,6 +27196,30 @@ export function convoAfterFollowUp(state: LedgerState, key: string, names: Namer
     if (!question.includes(` sin ${exclNow.folded}`)) question = `${question} sin ${exclNow.folded}`;
   }
   const exclName = exclNow ? exclNow.folded : prev.exclusionName;
+  /* HILO T1 (ola 2, 2026-12-25) · LA COSTURA DEL CIUDADANO:
+   * la costura cosía el período y la exclusión y dejaba al
+   * ciudadano fuera — tras un cambio de concepto servido por
+   * el seguimiento, la pregunta guardada seguía nombrando el
+   * concepto viejo, y la cascada, que compone desde la
+   * pregunta guardada, lo revivía en el período nuevo (el
+   * tema viejo que revive; el concepto nuevo que tira el
+   * mes). Cuando el marco de la respuesta trae su filtro, la
+   * pregunta citada se reconstruye con ese ciudadano y el
+   * período cosido; en el ensanche, sin él. */
+  const frameRes = (result as { frame?: AskFrame }).frame;
+  if (frameRes && frameRes.kind === "period1") {
+    const perTexto = newPeriod ?? prev.periodPhrase;
+    if (frameRes.filter) {
+      const citTexto = foldQ(frameRes.filter.label);
+      if (!question.includes(citTexto)) {
+        question = `${frameRes.income ? "cuanto me entro" : "cuanto gaste"} en ${citTexto}${perTexto ? ` ${perTexto}` : ""}`;
+        if (exclName && !question.includes(` sin ${exclName}`)) question = `${question} sin ${exclName}`;
+      }
+    } else if (RE_WIDEN_F.test(folded)) {
+      question = `${frameRes.income ? "cuanto me entro" : "cuanto gaste"}${perTexto ? ` ${perTexto}` : ""}`;
+      if (exclName && !question.includes(` sin ${exclName}`)) question = `${question} sin ${exclName}`;
+    }
+  }
   // OLA 34 (Familia 10): la misma guarda de nacimiento — la persona
   // que el turno nombra solo dentro del nombre de una cuenta no
   // entra al marco; sin persona nueva, la del marco sigue.
@@ -33733,6 +33773,31 @@ const MESES_HIJA_PCT: Record<string, number> = {
  * los dos períodos por los rótulos con que se sirvieron.
  * Sin par guardado, la hija cede entera: no fabrica el
  * segundo operando. */
+/* HILO T1 (ola 2, 2026-12-25) · LA HIJA DE LA MÉTRICA: en la
+ * sesión entera la corrección de la métrica no siempre llega
+ * al §20 — el marco puede venir muerto o el turno puede
+ * entrar por la cascada — y la reparación la tomaba por una
+ * pregunta sin eje. La hija la sirve desde la conversación:
+ * el período es el de la pregunta guardada, la métrica
+ * nueva es la que la frase nombra, y el cálculo es el del
+ * §20 (servirMetrica sobre un marco compuesto del hilo). */
+function lecHijaMetrica(c: Ctx, folded: string, convo?: ConvoFrame | null): BankResult | null {
+  if (!convo || convo.family !== "historia") return null;
+  const target = metricaCorregidaEn(folded);
+  if (!target) return null;
+  const q = convo.question;
+  const actual: EjeMetricaT1 | null = /\b(entro|entraron|ingres|came in|income)\b/.test(q) ? "in" : /\b(gaste|gastaste|gastado|salio|salieron|spent)\b/.test(q) ? "out" : null;
+  if (!actual || actual === target) return null;
+  const period = periodOf(c, q);
+  if (period.kind !== "month") return null;
+  const marco: Extract<AskFrame, { kind: "period1" }> = { kind: "period1", period, income: actual === "in", filter: null, total: 0, exclusion: null };
+  const r = servirMetrica(c, marco);
+  if (!r || r.kind !== "answer") return null;
+  const frase = convo.periodPhrase ?? "";
+  const compuesta = `${target === "in" ? "cuanto me entro" : "cuanto gaste"}${frase ? ` ${frase}` : ""}`;
+  return { ...r, convo: buildConvoFrame(c.state, c.key, c.names, compuesta, c.today, r) };
+}
+
 function lecHijaDos(c: Ctx, folded: string, convo?: ConvoFrame | null): BankResult | null {
   if (!convo || convo.family !== "historia" || !convo.par) return null;
   const actual = convo.pieces?.[0];
@@ -36980,7 +37045,7 @@ function answerBankQuestionInner(
    * contra lo pedido. La lectura solo sirve sus formas
    * declaradas sobre una madre de desglose; lo demás sigue. */
   if (!pin && convo) {
-    const hijaD = lecHijaDesglose(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaPorcentaje(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijasDeudas(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaRastro(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaPrestamo(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaBruto(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaTotalFuente(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaCambioFuente(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaAumento(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaDos(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo);
+    const hijaD = lecHijaDesglose(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaPorcentaje(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijasDeudas(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaRastro(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaPrestamo(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaBruto(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaTotalFuente(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaCambioFuente(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaAumento(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaMetrica(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaDos(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo);
     if (hijaD) return withConvo(hijaD, raw);
   }
   // LA MONEDA SE OYE · EL ECO CONVERSOR (puerto de la Rama Agente,
@@ -37785,7 +37850,7 @@ function answerBankQuestionInner(
    * sirve sus formas declaradas: la sustitución de período, la
    * vuelta de lo excluido y el desglose de la diferencia. */
   if (single.kind === "unknown" && convo && !pin && followUpShaped(raw)) {
-    const hijaD = lecHijaDesglose(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaPorcentaje(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijasDeudas(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaRastro(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaPrestamo(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaBruto(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaTotalFuente(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaCambioFuente(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaAumento(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaDos(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo);
+    const hijaD = lecHijaDesglose(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaPorcentaje(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijasDeudas(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaRastro(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaPrestamo(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaBruto(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaTotalFuente(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaCambioFuente(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaAumento(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaMetrica(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo) ?? lecHijaDos(lecCtx(state, key, lang, names, today, mode, learned), normalizeEs(repairGateTypos(foldQ(raw))), convo);
     if (hijaD) return withConvo(hijaD, raw);
   }
   if (single.kind === "unknown" && convo && !sinReparacion && !pin && followUpShaped(raw) && !esPregunta678) {
@@ -40982,7 +41047,17 @@ export function classifyBankQuestion(raw: string): { isQuestion: boolean; family
   /* C6 (2026-12-22): «muéstrame todo en córdobas» es la orden de la
    * moneda de vista, no una consulta: no es pregunta. */
   if (/^(muestrame|ensename|show me|quiero ver)\s+(todo|toda la app|la app|everything|the app|all)\s+(en|in)\s+(cordobas|dolares|dollars|nio|usd)$/.test(folded)) return { isQuestion: false, family: null };
-  const isQuestion = /[¿?]/.test(raw)
+  /* HILO T1 (ola 2, 2026-12-25): la corrección de la métrica
+   * («no, lo que me entró», «me refiero a lo que gasté») no
+   * trae palabra de pregunta y el relato la tomaba por acto
+   * antes de que el banco la oyera — la corrección tomada
+   * por acto. Con su marca de corrección al frente y la
+   * frase de la métrica dentro, el turno es una pregunta
+   * para el banco: su capa de hijas la sirve del hilo. */
+  const esCorreccionMetrica = /^(no|mejor dicho|me refiero a|digo|perdon)\b/.test(folded)
+    && /\b(lo que me entro|lo que entro|mis ingresos|lo que gane|lo que gaste|lo que me salio|mis gastos|what came in|what i spent|my income|my spending)\b/.test(folded);
+  const isQuestion = esCorreccionMetrica
+    || /[¿?]/.test(raw)
     || /\b(cuanto|cuanta|cuantos|cuantas|cuando|donde|cual|cuales|quien|quienes|como|por que|para que|puedo|puedes|puede|debo|hay|tengo|quiero|necesito|sabes|dime|muestrame|ensename)\b/.test(foldedQ)
     || /^(si |if )/.test(folded)
     /* C5 · B2 (2026-12-22): «que pagos vienen el mes que viene» y «avg

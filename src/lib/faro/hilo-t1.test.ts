@@ -2,25 +2,43 @@
 /* EL HILO ROTO DE T1 (libro nuevo de Claude, entrega del
  * Corredor; construido el 2026-12-25 sobre la 1.3.1073):
  * las cadenas de conversación se sirven con el arnés fiel
- * de la caja — el seguimiento primero, la cascada después,
- * con el marco y la conversación enhebrados. Las especies:
- * la corrección con «digo», el ancla absoluta de «el mes
- * pasado», el eje de la métrica y las cuentas sobre lo
- * recién contestado. */
+ * de la caja del libro — el relato primero si el turno no
+ * es pregunta (con su corte de marco y conversación), el
+ * seguimiento §20, la cascada con el hilo de la libreta
+ * enhebrado. Las especies: la corrección con «digo», el
+ * ancla absoluta de «el mes pasado», el eje de la métrica
+ * y las cuentas sobre lo recién contestado. La ola 2 trae
+ * la costura del ciudadano, el ancla con su marca, el
+ * respaldo del concepto libre en el estrechar y la
+ * corrección de la métrica fuera del relato. */
 import test from "node:test";
 import assert from "node:assert/strict";
-import { answerBankQuestion, answerFollowUp, convoAfterFollowUp, convoTurnoMuerto } from "./ask2.ts";
+import { answerBankQuestion, answerFollowUp, classifyBankQuestion, convoAfterFollowUp, convoTurnoMuerto } from "./ask2.ts";
+import { alPreguntar, aplicarTurno, sesionVacia } from "./libreta.ts";
+import { parseRelato } from "./relato.ts";
 import { makeNamer } from "./defaults.ts";
+import { askPatternsOf } from "./asklearn.ts";
 import { HOY_PRUEBA, KEY_PRUEBA, libroPrueba } from "./libro-prueba.ts";
 
 function cadena(turnos: string[]) {
   const state = libroPrueba();
   const names = makeNamer(state.structure, "es");
-  const ctx = { ledger: state, lang: "es" as const, today: HOY_PRUEBA, display: "USD" as const, makeId: () => "q1", now: `${HOY_PRUEBA}T12:00:00.000Z` };
-  let frame: any = null; let convo: any = null;
+  let frame: any = null; let convo: any = null; let hilo: any = sesionVacia();
+  let reloj = Date.parse(`${HOY_PRUEBA}T18:00:00.000Z`); let n = 0;
+  const corta = () => { frame = null; convo = null; };
   const turno = (raw: string): any => {
-    const fu = frame ? answerFollowUp(state, KEY_PRUEBA, "es", names, raw, ctx, HOY_PRUEBA, frame, undefined, []) : null;
-    const r = fu ?? answerBankQuestion(state, KEY_PRUEBA, "es", names, raw, ctx, HOY_PRUEBA, undefined, undefined, [], convo, frame);
+    reloj += 60_000;
+    const now = new Date(reloj).toISOString();
+    const ctx = { ledger: state, lang: "es" as const, today: HOY_PRUEBA, display: "USD" as const, makeId: () => "q" + ++n, now };
+    if (!classifyBankQuestion(raw).isQuestion) {
+      const rr: any = parseRelato(state, KEY_PRUEBA, "es", names, raw, HOY_PRUEBA);
+      if (rr.kind !== "unknown") { corta(); return rr; }
+    }
+    const patterns = askPatternsOf(state);
+    hilo = alPreguntar(hilo, now);
+    const fu = frame ? answerFollowUp(state, KEY_PRUEBA, "es", names, raw, ctx, HOY_PRUEBA, frame, undefined, patterns) : null;
+    const r = fu ?? answerBankQuestion(state, KEY_PRUEBA, "es", names, raw, ctx, HOY_PRUEBA, undefined, undefined, patterns, convo, frame, { advisorName: null, greetPending: false, callIndex: 0, cierreCordial: false } as any, hilo);
+    hilo = aplicarTurno(hilo, raw, now, { respondido: r.kind === "answer" });
     if (r.kind === "answer") {
       frame = r.frame ?? null;
       convo = fu ? convoAfterFollowUp(state, KEY_PRUEBA, names, convo, raw, HOY_PRUEBA, r) : (r.convo ?? null);
@@ -34,10 +52,12 @@ function cadena(turnos: string[]) {
 }
 
 test("especie 07: la corrección del período con «digo» se aplica", () => {
+  /* La celda es la misma de la ola 1; la ola 2 la sirve el
+   * ancla del §20, con su forma de seguimiento. */
   const v = cadena(["cuanto gaste en comida este mes", "no, digo el mes pasado"]);
-  assert.match(v[1], /En el mes pasado gastaste \$80 en Comida/);
+  assert.match(v[1], /en el mes pasado gastaste \$80 en Comida/);
   const v2 = cadena(["cuanto gaste en comida este mes", "digo el mes pasado"]);
-  assert.match(v2[1], /En el mes pasado gastaste \$80 en Comida/);
+  assert.match(v2[1], /en el mes pasado gastaste \$80 en Comida/);
   const v3 = cadena(["cuanto gaste en comida este mes", "no, digo en octubre"]);
   assert.match(v3[1], /En octubre de 2026 gastaste \$80 en Comida/);
 });
@@ -67,6 +87,29 @@ test("especie 05: las cuentas sobre lo recién contestado se sirven de las dos s
 test("especie 05: el empate se dice como empate", () => {
   const v = cadena(["cuanto gaste en comida el mes pasado", "y en octubre", "cual de los dos fue mas"]);
   assert.match(v[2], /Quedaron iguales: \$80 en «el mes pasado» y \$80 en «octubre de 2026»/);
+});
+
+test("ola 2 · la costura del ciudadano: el tema nuevo no revive el viejo (especies 01 y 03)", () => {
+  const v = cadena(["cuanto gaste en comida este mes", "no, digo el mes pasado", "perdon, en octubre", "no, en casa", "no, no, el mes pasado", "perdon, en restaurante"]);
+  assert.match(v[4], /en el mes pasado gastaste \$1,093\.99 en Casa/);
+  assert.match(v[5], /en el mes pasado, solo en Restaurantes: \$92/);
+});
+
+test("ola 2 · el ancla oye su marca de corrección (especie 07)", () => {
+  const v = cadena(["cuanto gaste en casa este mes", "y el mes pasado", "y en comida", "y en octubre", "no, digo el mes pasado"]);
+  assert.match(v[4], /en el mes pasado gastaste \$80 en Comida/);
+});
+
+test("ola 2 · el concepto libre estrecha por el respaldo de la cascada (especies 03 y 07)", () => {
+  const v = cadena(["cuanto gaste en luz este mes", "mejor dicho, el mes pasado", "mejor dicho, en restaurante"]);
+  assert.match(v[2], /en el mes pasado, solo en Restaurantes: \$92/);
+});
+
+test("ola 2 · la corrección de la métrica no nace como acto ni la toma el relato (especie 06)", () => {
+  const v = cadena(["cuanto gaste en comida este mes", "y en total", "no, lo que me entro"]);
+  assert.match(v[2], /en este mes entraron \$2,300/);
+  const v2 = cadena(["cuanto gaste en comida este mes", "no, perdon, lo que gaste"]);
+  assert.doesNotMatch(v2[1], /Lo asiento/);
 });
 
 test("controles: sin par no se fabrica la cuenta, y la reparación sigue viva para el contenido ajeno", () => {
