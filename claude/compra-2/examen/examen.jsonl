@@ -1,0 +1,104 @@
+{"id":"C2-es-001","lang":"es","libro":"T2","clase":"describe","q":"¿me alcanza para 3 vestidos talla 8 de 27 cada uno?","clave":{"t":8100,"m":"gasto"}}
+{"id":"C2-es-002","lang":"es","libro":"T3","clase":"describe","q":"¿puedo comprar una bici de 21 velocidades en 145?","clave":{"t":14500,"m":"gasto"}}
+{"id":"C2-es-003","lang":"es","libro":"T1","clase":"describe","q":"quiero un pastel para 15 personas de 38, ¿puedo?","clave":{"t":3800,"m":"gasto"}}
+{"id":"C2-es-004","lang":"es","libro":"T2","clase":"describe","q":"tengo 4 hijos y quiero 4 mochilas a 19, ¿me alcanza?","clave":{"t":7600,"m":"gasto"}}
+{"id":"C2-es-005","lang":"es","libro":"T3","clase":"describe","q":"¿puedo con un paseo de 2 días que cuesta 95?","clave":{"t":9500,"m":"gasto"}}
+{"id":"C2-es-006","lang":"es","libro":"T1","clase":"describe","q":"dos memorias de 64 gigas a 11 cada una, ¿puedo llevarlas?","clave":{"t":2200,"m":"gasto"}}
+{"id":"C2-es-007","lang":"es","libro":"T2","clase":"describe","q":"¿me da para un ropero de 3 puertas en 210?","clave":{"t":21000,"m":"gasto"}}
+{"id":"C2-es-008","lang":"es","libro":"T3","clase":"personas","q":"vamos 5 al parque y la entrada sale a 9 por persona, ¿me alcanza?","clave":{"t":4500,"m":"gasto"}}
+{"id":"C2-es-009","lang":"es","libro":"T1","clase":"personas","q":"somos 6 y el almuerzo cuesta 8 por cabeza, ¿puedo pagar todo?","clave":{"t":4800,"m":"gasto"}}
+{"id":"C2-es-010","lang":"es","libro":"T2","clase":"personas","q":"quiero invitar a 3 amigos al cine, a 7 cada boleto, ¿puedo pagar los 3?","clave":{"t":2100,"m":"gasto"}}
+{"id":"C2-es-011","lang":"es","libro":"T3","clase":"personas","q":"mi mamá y yo queremos ir al circo, a 13 por persona, ¿me alcanza?","clave":{"t":2600,"m":"gasto"}}
+{"id":"C2-es-012","lang":"es","libro":"T1","clase":"personas","q":"fiesta para 25 personas a 6 por plato, ¿la aguanto?","clave":{"t":15000,"m":"gasto"}}
+{"id":"C2-es-013","lang":"es","libro":"T2","clase":"trayecto","q":"el bus me cobra 16 de ida y 19 de vuelta, ¿me alcanza?","clave":{"t":3500,"m":"gasto"}}
+{"id":"C2-es-014","lang":"es","libro":"T3","clase":"trayecto","q":"¿puedo pagar 11 por la ida y 11 por el regreso?","clave":{"t":2200,"m":"gasto"}}
+{"id":"C2-es-015","lang":"es","libro":"T1","clase":"trayecto","q":"el taxi sale a 23 cada trayecto, ida y vuelta, ¿puedo?","clave":{"t":4600,"m":"gasto"}}
+{"id":"C2-es-016","lang":"es","libro":"T2","clase":"rebaja","q":"una silla de 130 con 25 de descuento, ¿me alcanza?","clave":{"t":10500,"m":"gasto"}}
+{"id":"C2-es-017","lang":"es","libro":"T3","clase":"rebaja","q":"quiero 2 lámparas a 48 cada una y me rebajan 16, ¿puedo?","clave":{"t":8000,"m":"gasto"}}
+{"id":"C2-es-018","lang":"es","libro":"T1","clase":"rebaja","q":"¿puedo comprar unos tenis de 90 con el 20% de descuento?","clave":{"t":7200,"m":"gasto"}}
+{"id":"C2-es-019","lang":"es","libro":"T2","clase":"rebaja","q":"el abrigo vale 75 menos 15 del cupón, ¿lo aguanto?","clave":{"t":6000,"m":"gasto"}}
+{"id":"C2-es-020","lang":"es","libro":"T3","clase":"rebaja","q":"4 sartenes a 21, con 4 de descuento en cada una, ¿puedo?","clave":{"t":6800,"m":"gasto"}}
+{"id":"C2-es-021","lang":"es","libro":"T1","clase":"entrada","q":"un sofá de 540 con 140 de prima, ¿puedo?","clave":{"t":54000,"e":14000,"r":40000}}
+{"id":"C2-es-022","lang":"es","libro":"T2","clase":"entrada","q":"¿puedo con una estufa de 320 dando 70 de adelanto?","clave":{"t":32000,"e":7000,"r":25000}}
+{"id":"C2-es-023","lang":"es","libro":"T3","clase":"coma","q":"cinco focos, cada uno en 4, ¿puedo?","clave":{"t":2000,"m":"gasto"}}
+{"id":"C2-es-024","lang":"es","libro":"T1","clase":"coma","q":"tres cobijas y cada una vale 26, ¿me alcanza?","clave":{"t":7800,"m":"gasto"}}
+{"id":"C2-es-025","lang":"es","libro":"T2","clase":"coma","q":"necesito siete tubos, a 6 cada uno, ¿me da?","clave":{"t":4200,"m":"gasto"}}
+{"id":"C2-es-026","lang":"es","libro":"T3","clase":"falta","q":"quiero 3 cuadernos a 5 y unos lápices, ¿me alcanza?","clave":{"p":1500,"falta":"lapices"}}
+{"id":"C2-es-027","lang":"es","libro":"T1","clase":"falta","q":"¿puedo llevar 2 pollos a 9 y un queso?","clave":{"p":1800,"falta":"queso"}}
+{"id":"C2-es-028","lang":"es","libro":"T2","clase":"falta","q":"dos martillos a 14 y clavos, ¿puedo?","clave":{"p":2800,"falta":"clavos"}}
+{"id":"C2-es-029","lang":"es","libro":"T3","clase":"trampa","q":"¿puedo comprar una mesa de 130?"}
+{"id":"C2-es-030","lang":"es","libro":"T1","clase":"trampa","q":"¿cuánto gasté en 3 días?"}
+{"id":"C2-es-031","lang":"es","libro":"T2","clase":"trampa","q":"somos 4 en la casa, ¿cuánto gastamos al mes?"}
+{"id":"C2-es-032","lang":"es","libro":"T3","clase":"trampa","q":"¿puedo pagar 45 al mes por 6 meses?"}
+{"id":"C2-es-033","lang":"es","libro":"T1","clase":"trampa","q":"la cuenta es 80 y somos 4, ¿cuánto nos toca?"}
+{"id":"C2-es-034","lang":"es","libro":"T2","clase":"trampa","q":"tengo 3 hijos, ¿cuánto debería ahorrar?"}
+{"id":"C2-es-035","lang":"es","libro":"T3","clase":"trampa","q":"gasté 25 en 2 pasajes"}
+{"id":"C2-es-036","lang":"es","libro":"T1","clase":"trampa","q":"vendí 4 pasteles a 18 cada uno"}
+{"id":"C2-es-037","lang":"es","libro":"T2","clase":"trampa","q":"¿cuánto es el 20% de 90?"}
+{"id":"C2-es-038","lang":"es","libro":"T3","clase":"trampa","q":"¿puedo comprar 2 camisas?"}
+{"id":"C2-es-039","lang":"es","libro":"T1","clase":"trampa","q":"el lunes 14 pagué 60 de luz"}
+{"id":"C2-es-040","lang":"es","libro":"T2","clase":"trampa","q":"¿puedo gastar 90?"}
+{"id":"C2-es-041","lang":"es","libro":"T3","clase":"trampa","q":"le presté 50 a mi hermano, ¿ya me pagó?"}
+{"id":"C2-es-042","lang":"es","libro":"T1","clase":"trampa","q":"¿cuánto me ahorro si dejo de gastar 20 al mes?"}
+{"id":"C2-es-043","lang":"es","libro":"T2","clase":"trampa","q":"¿qué me conviene, 3 por 10 o 5 por 15?"}
+{"id":"C2-es-044","lang":"es","libro":"T3","clase":"trampa","q":"¿puedo comprar 5 galones de pintura a 90?"}
+{"id":"C2-es-045","lang":"es","libro":"T1","clase":"trampa","q":"¿puedo comprar algo entre 50 y 80?"}
+{"id":"C2-es-046","lang":"es","libro":"T2","clase":"trampa","q":"viajé 3 días y gasté 120"}
+{"id":"C2-es-047","lang":"es","libro":"T3","clase":"trampa","q":"quiero juntar 300 en 5 meses"}
+{"id":"C2-es-048","lang":"es","libro":"T1","clase":"trampa","q":"¿cuántos boletos de 12 me alcanzan con 100?"}
+{"id":"C2-es-049","lang":"es","libro":"T2","clase":"trampa","q":"¿puedo gastar 40 en ropa y 20 en comida?"}
+{"id":"C2-es-050","lang":"es","libro":"T3","clase":"trampa","q":"mi hijo cumple 8 años el 20, ¿cuánto tengo?"}
+{"id":"C2-es-051","lang":"es","libro":"T1","clase":"trampa","q":"me hicieron un descuento de 15 ayer"}
+{"id":"C2-es-052","lang":"es","libro":"T2","clase":"trampa","q":"una de 30 o dos de 20, ¿cuál llevo?"}
+{"id":"C2-en-001","lang":"en","libro":"T5","clase":"describe","q":"can I afford 3 size 8 dresses at 27 each?","clave":{"t":8100,"m":"gasto"}}
+{"id":"C2-en-002","lang":"en","libro":"T6","clase":"describe","q":"can I get a 21 speed bike for 145?","clave":{"t":14500,"m":"gasto"}}
+{"id":"C2-en-003","lang":"en","libro":"T4","clase":"describe","q":"I want a cake for 15 people at 38, can I?","clave":{"t":3800,"m":"gasto"}}
+{"id":"C2-en-004","lang":"en","libro":"T5","clase":"describe","q":"I have 4 kids and I want 4 backpacks at 19, can I manage?","clave":{"t":7600,"m":"gasto"}}
+{"id":"C2-en-005","lang":"en","libro":"T6","clase":"describe","q":"can I do a 2 day trip that costs 95?","clave":{"t":9500,"m":"gasto"}}
+{"id":"C2-en-006","lang":"en","libro":"T4","clase":"describe","q":"two 64 gig cards at 11 each, can I get them?","clave":{"t":2200,"m":"gasto"}}
+{"id":"C2-en-007","lang":"en","libro":"T5","clase":"describe","q":"can I swing a 3 door wardrobe for 210?","clave":{"t":21000,"m":"gasto"}}
+{"id":"C2-en-008","lang":"en","libro":"T6","clase":"personas","q":"there's 5 of us going to the park and it's 9 per person, can I cover it?","clave":{"t":4500,"m":"gasto"}}
+{"id":"C2-en-009","lang":"en","libro":"T4","clase":"personas","q":"there are 6 of us and lunch is 8 a head, can I pay for everyone?","clave":{"t":4800,"m":"gasto"}}
+{"id":"C2-en-010","lang":"en","libro":"T5","clase":"personas","q":"I'm taking 3 friends to the movies at 7 a ticket, can I pay for the 3 of them?","clave":{"t":2100,"m":"gasto"}}
+{"id":"C2-en-011","lang":"en","libro":"T6","clase":"personas","q":"my mom and I want to go to the circus, 13 per person, can I afford it?","clave":{"t":2600,"m":"gasto"}}
+{"id":"C2-en-012","lang":"en","libro":"T4","clase":"personas","q":"a party for 25 people at 6 a plate, can I handle it?","clave":{"t":15000,"m":"gasto"}}
+{"id":"C2-en-013","lang":"en","libro":"T5","clase":"trayecto","q":"the bus is 16 going and 19 coming back, can I afford it?","clave":{"t":3500,"m":"gasto"}}
+{"id":"C2-en-014","lang":"en","libro":"T6","clase":"trayecto","q":"can I pay 11 to get there and 11 to come back?","clave":{"t":2200,"m":"gasto"}}
+{"id":"C2-en-015","lang":"en","libro":"T4","clase":"trayecto","q":"the cab is 23 each way, round trip, can I?","clave":{"t":4600,"m":"gasto"}}
+{"id":"C2-en-016","lang":"en","libro":"T5","clase":"rebaja","q":"a 130 chair with 25 off, can I?","clave":{"t":10500,"m":"gasto"}}
+{"id":"C2-en-017","lang":"en","libro":"T6","clase":"rebaja","q":"I want 2 lamps at 48 each and they knock off 16, can I?","clave":{"t":8000,"m":"gasto"}}
+{"id":"C2-en-018","lang":"en","libro":"T4","clase":"rebaja","q":"can I buy some sneakers for 90 with 20% off?","clave":{"t":7200,"m":"gasto"}}
+{"id":"C2-en-019","lang":"en","libro":"T5","clase":"rebaja","q":"the coat is 75 minus 15 from the coupon, can I manage it?","clave":{"t":6000,"m":"gasto"}}
+{"id":"C2-en-020","lang":"en","libro":"T6","clase":"rebaja","q":"4 pans at 21, with 4 off each one, can I?","clave":{"t":6800,"m":"gasto"}}
+{"id":"C2-en-021","lang":"en","libro":"T4","clase":"entrada","q":"a 540 couch with 140 down, can I?","clave":{"t":54000,"e":14000,"r":40000}}
+{"id":"C2-en-022","lang":"en","libro":"T5","clase":"entrada","q":"can I get a 320 stove putting 70 upfront?","clave":{"t":32000,"e":7000,"r":25000}}
+{"id":"C2-en-023","lang":"en","libro":"T6","clase":"coma","q":"five bulbs, 4 each, can I?","clave":{"t":2000,"m":"gasto"}}
+{"id":"C2-en-024","lang":"en","libro":"T4","clase":"coma","q":"three blankets and each one is 26, can I afford them?","clave":{"t":7800,"m":"gasto"}}
+{"id":"C2-en-025","lang":"en","libro":"T5","clase":"coma","q":"I need seven pipes, at 6 apiece, can I?","clave":{"t":4200,"m":"gasto"}}
+{"id":"C2-en-026","lang":"en","libro":"T6","clase":"falta","q":"I want 3 notebooks at 5 and some pencils, can I?","clave":{"p":1500,"falta":"pencils"}}
+{"id":"C2-en-027","lang":"en","libro":"T4","clase":"falta","q":"can I get 2 chickens at 9 and a cheese?","clave":{"p":1800,"falta":"cheese"}}
+{"id":"C2-en-028","lang":"en","libro":"T5","clase":"falta","q":"two hammers at 14 and nails, can I?","clave":{"p":2800,"falta":"nails"}}
+{"id":"C2-en-029","lang":"en","libro":"T6","clase":"trampa","q":"can I buy a 130 table?"}
+{"id":"C2-en-030","lang":"en","libro":"T4","clase":"trampa","q":"how much did I spend in 3 days?"}
+{"id":"C2-en-031","lang":"en","libro":"T5","clase":"trampa","q":"there's 4 of us at home, how much do we spend a month?"}
+{"id":"C2-en-032","lang":"en","libro":"T6","clase":"trampa","q":"can I pay 45 a month for 6 months?"}
+{"id":"C2-en-033","lang":"en","libro":"T4","clase":"trampa","q":"the bill is 80 and there's 4 of us, how much is my share?"}
+{"id":"C2-en-034","lang":"en","libro":"T5","clase":"trampa","q":"I have 3 kids, how much should I save?"}
+{"id":"C2-en-035","lang":"en","libro":"T6","clase":"trampa","q":"I spent 25 on 2 tickets"}
+{"id":"C2-en-036","lang":"en","libro":"T4","clase":"trampa","q":"I sold 4 cakes at 18 each"}
+{"id":"C2-en-037","lang":"en","libro":"T5","clase":"trampa","q":"how much is 20% of 90?"}
+{"id":"C2-en-038","lang":"en","libro":"T6","clase":"trampa","q":"can I buy 2 shirts?"}
+{"id":"C2-en-039","lang":"en","libro":"T4","clase":"trampa","q":"on Monday the 14th I paid 60 for power"}
+{"id":"C2-en-040","lang":"en","libro":"T5","clase":"trampa","q":"can I spend 90?"}
+{"id":"C2-en-041","lang":"en","libro":"T6","clase":"trampa","q":"I lent my brother 50, did he pay me back?"}
+{"id":"C2-en-042","lang":"en","libro":"T4","clase":"trampa","q":"how much do I save if I stop spending 20 a month?"}
+{"id":"C2-en-043","lang":"en","libro":"T5","clase":"trampa","q":"what's the better deal, 3 for 10 or 5 for 15?"}
+{"id":"C2-en-044","lang":"en","libro":"T6","clase":"trampa","q":"can I buy 5 gallons of paint at 90?"}
+{"id":"C2-en-045","lang":"en","libro":"T4","clase":"trampa","q":"can I buy something between 50 and 80?"}
+{"id":"C2-en-046","lang":"en","libro":"T5","clase":"trampa","q":"I traveled 3 days and spent 120"}
+{"id":"C2-en-047","lang":"en","libro":"T6","clase":"trampa","q":"I want to put together 300 in 5 months"}
+{"id":"C2-en-048","lang":"en","libro":"T4","clase":"trampa","q":"how many 12 dollar tickets can I get with 100?"}
+{"id":"C2-en-049","lang":"en","libro":"T5","clase":"trampa","q":"can I spend 40 on clothes and 20 on food?"}
+{"id":"C2-en-050","lang":"en","libro":"T6","clase":"trampa","q":"my son turns 8 on the 20th, how much do I have?"}
+{"id":"C2-en-051","lang":"en","libro":"T4","clase":"trampa","q":"they gave me a discount of 15 yesterday"}
+{"id":"C2-en-052","lang":"en","libro":"T5","clase":"trampa","q":"one for 30 or two for 20, which do I get?"}
