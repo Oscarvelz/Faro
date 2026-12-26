@@ -10086,3 +10086,27 @@ y la cifra que la persona ve sí cambia, así que la ola la nombra en
 una línea menor.
 
 Corrida: 8.023 pruebas, 10 fallos, el conjunto idéntico al de la 1082; tipos en cero.
+
+## 1.3.1084 — El hilo, cuarta puntada (2026-12-26)
+
+La ola 4 del hilo (acta del Constructor sobre la viva 1083; cierra lo
+que la remedición de la ola 3 dejó nombrado: la 05, el defecto de
+lectura de la 06 y los restos):
+
+- La pareja del hilo ya compone: comparar dos partidas del mismo mes
+  («¿cuál de los dos fue más?», «¿y los dos juntos?») sigue la cuenta
+  del marco en vez de caer fuera.
+- El defecto de lectura de la 06 queda curado: la forma de contar ya
+  no corre por delante de la cifra de la métrica (los 36 falsos de la
+  especie, rescatados uno por uno en el libro del juez con su
+  instrumento: 0 respuestas perdidas).
+- Las correcciones en inglés («I mean what came in», «actually in
+  October») se entienden como corrección del hilo, no como un gasto
+  dictado.
+
+Medida del Constructor: batería 14 de 14, tipos en cero, suite con los
+9 de base, par de campo 0 distintas de 4.939. En Canon: el grupo del
+frente en verde (53 de 53 con la parte, los montos, la factibilidad,
+la 847 y la libreta al lado) y tipos en cero.
+
+Corrida: 8.025 pruebas, 10 fallos, el conjunto idéntico al de la 1083; tipos en cero.
