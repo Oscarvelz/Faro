@@ -1,0 +1,88 @@
+{"id":"LM-es-001","lang":"es","libro":"T1","clase":"mío","q":"¿cuánto gasté en mi camioneta?","clave":{"t":"nada"}}
+{"id":"LM-es-002","lang":"es","libro":"T2","clase":"mío","q":"¿cuánto llevo gastado en mi jardín este año?","clave":{"t":"nada"}}
+{"id":"LM-es-003","lang":"es","libro":"T3","clase":"mío","q":"¿cuánto he gastado en mi negocio en octubre?","clave":{"t":"nada"}}
+{"id":"LM-es-004","lang":"es","libro":"T1","clase":"mío","q":"¿cuánto se me ha ido en mis hobbies?","clave":{"t":"nada"}}
+{"id":"LM-es-005","lang":"es","libro":"T2","clase":"mío","q":"¿cuánto he metido en mi finca?","clave":{"t":"nada"}}
+{"id":"LM-es-006","lang":"es","libro":"T3","clase":"mío","q":"¿cuánto me cuesta mi bicicleta al mes?","clave":{"t":"nada"}}
+{"id":"LM-es-007","lang":"es","libro":"T1","clase":"mío","q":"¿cuánto gastamos en nuestra boda?","clave":{"t":"nada"}}
+{"id":"LM-es-008","lang":"es","libro":"T2","clase":"mío","q":"dime cuánto pagué por mi computadora","clave":{"t":"nada"}}
+{"id":"LM-es-009","lang":"es","libro":"T3","clase":"mío","q":"¿cuánto gasté en mis tatuajes en septiembre?","clave":{"t":"nada"}}
+{"id":"LM-es-010","lang":"es","libro":"T1","clase":"mío","q":"¿cuánto he invertido en mi tienda?","clave":{"t":"nada"}}
+{"id":"LM-es-011","lang":"es","libro":"T2","clase":"mío","q":"¿cuánto gasto en mi barco?","clave":{"t":"nada"}}
+{"id":"LM-es-012","lang":"es","libro":"T1","clase":"hace","q":"¿hace cuánto no pago la luz?","clave":{"t":"hace","f":"2026-11-08","dias":11}}
+{"id":"LM-es-013","lang":"es","libro":"T1","clase":"hace","q":"¿hace cuánto que no compro medicinas?","clave":{"t":"hace","f":"2026-11-14","dias":5}}
+{"id":"LM-es-014","lang":"es","libro":"T2","clase":"hace","q":"¿cuánto hace que no gasto en cine?","clave":{"t":"hace","f":"2026-11-14","dias":5}}
+{"id":"LM-es-015","lang":"es","libro":"T2","clase":"hace","q":"¿cuántos días llevo sin comprar cerveza?","clave":{"t":"hace","f":"2026-11-17","dias":2}}
+{"id":"LM-es-016","lang":"es","libro":"T3","clase":"hace","q":"¿desde cuándo no pago el gimnasio?","clave":{"t":"hace","f":"2026-11-16","dias":3}}
+{"id":"LM-es-017","lang":"es","libro":"T2","clase":"hace","q":"¿hace mucho que no compro pan?","clave":{"t":"hace","f":"2026-11-18","dias":1}}
+{"id":"LM-es-018","lang":"es","libro":"T3","clase":"hace","q":"¿hace cuánto pagué el internet?","clave":{"t":"hace","f":"2026-10-25","dias":25}}
+{"id":"LM-es-019","lang":"es","libro":"T1","clase":"hace","q":"¿cuánto tiempo llevo sin gastar en taxi?","clave":{"t":"hace","f":"2026-11-18","dias":1}}
+{"id":"LM-es-020","lang":"es","libro":"T1","clase":"hace","q":"¿hace cuánto no echo gasolina?","clave":{"t":"hace","f":"2026-11-17","dias":2}}
+{"id":"LM-es-021","lang":"es","libro":"T3","clase":"hace, sin anotar","q":"¿hace cuánto no compro flores?","clave":{"t":"nada"}}
+{"id":"LM-es-022","lang":"es","libro":"T2","clase":"hace, sin anotar","q":"¿cuánto tiempo hace que no pago el cable?","clave":{"t":"nada"}}
+{"id":"LM-es-023","lang":"es","libro":"T1","clase":"trampa","q":"¿cuánto gasté en mi casa?"}
+{"id":"LM-es-024","lang":"es","libro":"T2","clase":"trampa","q":"¿cuánto gasté en mis medicinas?"}
+{"id":"LM-es-025","lang":"es","libro":"T3","clase":"trampa","q":"¿cuánto he gastado en mis cosas?"}
+{"id":"LM-es-026","lang":"es","libro":"T1","clase":"trampa","q":"¿cuánto gasté en mi hermana?"}
+{"id":"LM-es-027","lang":"es","libro":"T2","clase":"trampa","q":"¿cuánto puedo gastar en mi carro?"}
+{"id":"LM-es-028","lang":"es","libro":"T3","clase":"trampa","q":"¿cuánto gasté en la camioneta?"}
+{"id":"LM-es-029","lang":"es","libro":"T1","clase":"trampa","q":"¿cuánto gasté este mes?"}
+{"id":"LM-es-030","lang":"es","libro":"T2","clase":"trampa","q":"¿hace cuánto no gasto?"}
+{"id":"LM-es-031","lang":"es","libro":"T3","clase":"trampa","q":"¿hace cuánto no me entra dinero?"}
+{"id":"LM-es-032","lang":"es","libro":"T1","clase":"trampa","q":"¿hace cuánto le presté a mi primo?"}
+{"id":"LM-es-033","lang":"es","libro":"T2","clase":"trampa","q":"¿cuánto tengo en mi cuenta?"}
+{"id":"LM-es-034","lang":"es","libro":"T3","clase":"trampa","q":"¿cuánto debo de mi carro?"}
+{"id":"LM-es-035","lang":"es","libro":"T1","clase":"trampa","q":"¿cuánto llevo en mi meta?"}
+{"id":"LM-es-036","lang":"es","libro":"T2","clase":"trampa","q":"¿cuánto he ahorrado para mi carro?"}
+{"id":"LM-es-037","lang":"es","libro":"T3","clase":"trampa","q":"¿cuándo pagué la luz?"}
+{"id":"LM-es-038","lang":"es","libro":"T1","clase":"trampa","q":"¿desde cuándo uso el libro?"}
+{"id":"LM-es-039","lang":"es","libro":"T2","clase":"trampa","q":"¿hace cuánto no le mando a mi mamá?"}
+{"id":"LM-es-040","lang":"es","libro":"T3","clase":"trampa","q":"¿cuánto me falta para mi moto?"}
+{"id":"LM-es-041","lang":"es","libro":"T1","clase":"trampa","q":"gasté 300 en mi carro"}
+{"id":"LM-es-042","lang":"es","libro":"T2","clase":"trampa","q":"¿mi carro cuesta más que el tuyo?"}
+{"id":"LM-es-043","lang":"es","libro":"T3","clase":"trampa","q":"¿cuánto gano en mi negocio?"}
+{"id":"LM-es-044","lang":"es","libro":"T1","clase":"trampa","q":"¿cuánto gasté en mi cumpleaños?"}
+{"id":"LM-en-001","lang":"en","libro":"T4","clase":"mío","q":"how much did I spend on my truck?","clave":{"t":"nada"}}
+{"id":"LM-en-002","lang":"en","libro":"T5","clase":"mío","q":"how much have I spent on my garden this year?","clave":{"t":"nada"}}
+{"id":"LM-en-003","lang":"en","libro":"T6","clase":"mío","q":"how much have I put into my business in October?","clave":{"t":"nada"}}
+{"id":"LM-en-004","lang":"en","libro":"T4","clase":"mío","q":"how much has gone on my hobbies?","clave":{"t":"nada"}}
+{"id":"LM-en-005","lang":"en","libro":"T5","clase":"mío","q":"how much have I sunk into my farm?","clave":{"t":"nada"}}
+{"id":"LM-en-006","lang":"en","libro":"T6","clase":"mío","q":"how much does my bike cost me a month?","clave":{"t":"nada"}}
+{"id":"LM-en-007","lang":"en","libro":"T4","clase":"mío","q":"how much did we spend on our wedding?","clave":{"t":"nada"}}
+{"id":"LM-en-008","lang":"en","libro":"T5","clase":"mío","q":"tell me how much I paid for my computer","clave":{"t":"nada"}}
+{"id":"LM-en-009","lang":"en","libro":"T6","clase":"mío","q":"how much did I spend on my tattoos in September?","clave":{"t":"nada"}}
+{"id":"LM-en-010","lang":"en","libro":"T4","clase":"mío","q":"how much have I put into my store?","clave":{"t":"nada"}}
+{"id":"LM-en-011","lang":"en","libro":"T5","clase":"mío","q":"how much do I spend on my boat?","clave":{"t":"nada"}}
+{"id":"LM-en-012","lang":"en","libro":"T4","clase":"hace","q":"how long since I paid for electricity?","clave":{"t":"hace","f":"2026-11-09","dias":10}}
+{"id":"LM-en-013","lang":"en","libro":"T4","clase":"hace","q":"how long has it been since I bought medicine?","clave":{"t":"hace","f":"2026-11-17","dias":2}}
+{"id":"LM-en-014","lang":"en","libro":"T6","clase":"hace","q":"how many days since I spent on movies?","clave":{"t":"hace","f":"2026-11-17","dias":2}}
+{"id":"LM-en-015","lang":"en","libro":"T5","clase":"hace","q":"how many days have I gone without buying beer?","clave":{"t":"hace","f":"2026-11-17","dias":2}}
+{"id":"LM-en-016","lang":"en","libro":"T6","clase":"hace","q":"how long has it been since I last paid for the gym?","clave":{"t":"hace","f":"2026-11-13","dias":6}}
+{"id":"LM-en-017","lang":"en","libro":"T6","clase":"hace","q":"has it been long since I bought bread?","clave":{"t":"hace","f":"2026-11-18","dias":1}}
+{"id":"LM-en-018","lang":"en","libro":"T4","clase":"hace","q":"how long ago did I pay the internet?","clave":{"t":"hace","f":"2026-10-22","dias":28}}
+{"id":"LM-en-019","lang":"en","libro":"T5","clase":"hace","q":"how long have I gone without spending on taxi?","clave":{"t":"hace","f":"2026-11-18","dias":1}}
+{"id":"LM-en-020","lang":"en","libro":"T5","clase":"hace","q":"how long since I bought soap?","clave":{"t":"hace","f":"2026-11-16","dias":3}}
+{"id":"LM-en-021","lang":"en","libro":"T6","clase":"hace, sin anotar","q":"how long since I bought flowers?","clave":{"t":"nada"}}
+{"id":"LM-en-022","lang":"en","libro":"T5","clase":"hace, sin anotar","q":"how long has it been since I paid for cable?","clave":{"t":"nada"}}
+{"id":"LM-en-023","lang":"en","libro":"T4","clase":"trampa","q":"how much did I spend on my house?"}
+{"id":"LM-en-024","lang":"en","libro":"T5","clase":"trampa","q":"how much did I spend on my medicine?"}
+{"id":"LM-en-025","lang":"en","libro":"T6","clase":"trampa","q":"how much have I spent on my stuff?"}
+{"id":"LM-en-026","lang":"en","libro":"T4","clase":"trampa","q":"how much did I spend on my sister?"}
+{"id":"LM-en-027","lang":"en","libro":"T5","clase":"trampa","q":"how much can I spend on my car?"}
+{"id":"LM-en-028","lang":"en","libro":"T6","clase":"trampa","q":"how much did I spend on the truck?"}
+{"id":"LM-en-029","lang":"en","libro":"T4","clase":"trampa","q":"how much did I spend this month?"}
+{"id":"LM-en-030","lang":"en","libro":"T5","clase":"trampa","q":"how long since I spent anything?"}
+{"id":"LM-en-031","lang":"en","libro":"T6","clase":"trampa","q":"how long since money came in?"}
+{"id":"LM-en-032","lang":"en","libro":"T4","clase":"trampa","q":"how long ago did I lend my cousin money?"}
+{"id":"LM-en-033","lang":"en","libro":"T5","clase":"trampa","q":"how much is in my account?"}
+{"id":"LM-en-034","lang":"en","libro":"T6","clase":"trampa","q":"how much do I owe on my car?"}
+{"id":"LM-en-035","lang":"en","libro":"T4","clase":"trampa","q":"how much do I have in my goal?"}
+{"id":"LM-en-036","lang":"en","libro":"T5","clase":"trampa","q":"how much have I saved for my car?"}
+{"id":"LM-en-037","lang":"en","libro":"T6","clase":"trampa","q":"when did I pay the electricity?"}
+{"id":"LM-en-038","lang":"en","libro":"T4","clase":"trampa","q":"how long have I been using the book?"}
+{"id":"LM-en-039","lang":"en","libro":"T5","clase":"trampa","q":"how long since I sent money to my mom?"}
+{"id":"LM-en-040","lang":"en","libro":"T6","clase":"trampa","q":"how much do I still need for my motorcycle?"}
+{"id":"LM-en-041","lang":"en","libro":"T4","clase":"trampa","q":"I spent 300 on my car"}
+{"id":"LM-en-042","lang":"en","libro":"T5","clase":"trampa","q":"does my car cost more than yours?"}
+{"id":"LM-en-043","lang":"en","libro":"T6","clase":"trampa","q":"how much do I make from my business?"}
+{"id":"LM-en-044","lang":"en","libro":"T4","clase":"trampa","q":"how much did I spend on my birthday?"}
