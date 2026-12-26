@@ -1,0 +1,29 @@
+ ! T2 ¿cuánto serían 3 kilos de uva a 4 y 2 de mango a 3? | falso: da otra cifra | motor: En total serían $3,009.
+ ! T4 I want 8 boards at 9, 2 hinges at 4 and 1 can of varnish at 21, can I? | mudo: unknown | motor: unknown
+ ! T4 they'll sell me 30 pounds of cocoa for 240, is there enough? | mudo: unknown | motor: unknown
+en 1 motor               {"mudo":24,"falso":4,"otra pregunta":4}
+en 2 de-otros            {"mudo":21,"falso":4,"bien":1,"otra pregunta":6}
+en 3 con esto            {"bien":30,"mudo":2}
+en 5 cada                {"bien":4}
+en 5 costo               {"bien":4}
+en 5 cuarto              {"bien":2}
+en 5 cuántas             {"bien":4}
+en 5 dos                 {"bien":4,"mudo":1}
+en 5 extra               {"bien":3}
+en 5 mejor               {"bien":4}
+en 5 oferta              {"bien":2,"mudo":1}
+en 5 vez                 {"bien":3}
+en 6 trampas             {"igual":24}
+es 1 motor               {"falso":18,"mudo":14}
+es 2 de-otros            {"falso":14,"mudo":14,"bien":3,"otra pregunta":1}
+es 3 con esto            {"bien":31,"falso":1}
+es 5 cada                {"bien":4}
+es 5 costo               {"bien":3,"falso":1}
+es 5 cuarto              {"bien":2}
+es 5 cuántas             {"bien":4}
+es 5 dos                 {"bien":5}
+es 5 extra               {"bien":3}
+es 5 mejor               {"bien":4}
+es 5 oferta              {"bien":3}
+es 5 vez                 {"bien":3}
+es 6 trampas             {"igual":24}
