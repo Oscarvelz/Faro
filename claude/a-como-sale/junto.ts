@@ -1,0 +1,4 @@
+/* TODO LO PROPUESTO, JUNTO, con `a-como-sale` delante de ../mas-que-antes/junto.ts. Hace falta ../lineas-2/hook.mjs. */
+import type { Toma } from "../segundos/fila.ts"; import { Charla70, junto70 } from "../mas-que-antes/junto.ts"; import { aComoSale } from "./pieza.ts"; type A = "es" | "en"; type Z = { r: any; de: string; entera?: string }; const nio = (l: any) => l.settings?.display === "NIO";
+export function junto71(q: string, a: A, h: string, l: any, dice: (q: string) => any): Toma { return aComoSale(q, a, nio(l)) ?? junto70(q, a, h, l, dice); }
+export class Charla71 extends Charla70 { turno(q: string): Z { const s = this as any, x = s.modo === "todo" ? (aComoSale(q, s.a, nio(s.l)) as any) : null; if (!x) return super.turno(q); s.ult = null; s.compra = null; s.duda = null; s.espera = false; const r = { via: "pieza", kind: "answer", v: x.respuesta }; s.hilo.anota(q, r); return { r, de: x.de }; } }
