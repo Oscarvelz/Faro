@@ -1,0 +1,92 @@
+{"id":"CQ-es-001","lang":"es","libro":"T3","clase":"nada","q":"¿cuánto gasté en mi hijo en octubre?","clave":{"t":"nada","v":null,"no":[76900,70900,824700]}}
+{"id":"CQ-es-002","lang":"es","libro":"T1","clase":"nada","q":"¿cuánto he gastado con mi primo?","clave":{"t":"nada","v":null,"no":[461600,7950400]}}
+{"id":"CQ-es-003","lang":"es","libro":"T2","clase":"nada","q":"¿cuánto gasté con mis amigos este mes?","clave":{"t":"nada","v":null,"no":[162600,1645500]}}
+{"id":"CQ-es-004","lang":"es","libro":"T3","clase":"nada","q":"¿cuánto me cuesta mi hija?","clave":{"t":"nada","v":null,"no":[70900,824700]}}
+{"id":"CQ-es-005","lang":"es","libro":"T1","clase":"nada","q":"¿cuánto le compré a mi novia?","clave":{"t":"nada","v":null,"no":[461600,7950400]}}
+{"id":"CQ-es-006","lang":"es","libro":"T2","clase":"nada","q":"¿cuánto gasto en mi mamá al mes?","clave":{"t":"nada","v":null,"no":[162600,1645500]}}
+{"id":"CQ-es-007","lang":"es","libro":"T3","clase":"nada","q":"¿cuánto gasté con Rodrigo?","clave":{"t":"nada","v":null,"no":[70900,824700]}}
+{"id":"CQ-es-008","lang":"es","libro":"T1","clase":"nada","q":"¿cuánto gasté para mi esposa en septiembre?","clave":{"t":"nada","v":null,"no":[457800,461600,7950400]}}
+{"id":"CQ-es-009","lang":"es","libro":"T3","clase":"nada","q":"¿cuánto se me va en mis hijos?","clave":{"t":"nada","v":null,"no":[70900,824700]}}
+{"id":"CQ-es-010","lang":"es","libro":"T2","clase":"nada","q":"¿cuánto he gastado en mi sobrina este año?","clave":{"t":"nada","v":null,"no":[1438600,162600,1645500]}}
+{"id":"CQ-es-011","lang":"es","libro":"T2","clase":"nombrada","q":"¿cuánto gasté en mi hijo en octubre?","clave":{"t":"nombrada","v":8400,"no":[237200,162600,1645500]}}
+{"id":"CQ-es-012","lang":"es","libro":"T2","clase":"nombrada","q":"¿cuánto he gastado en mi hijo este mes?","clave":{"t":"nombrada","v":5900,"no":[162600,1645500]}}
+{"id":"CQ-es-013","lang":"es","libro":"T2","clase":"nombrada","q":"¿cuánto gasté con Nubia en septiembre?","clave":{"t":"nombrada","v":4100,"no":[155200,162600,1645500]}}
+{"id":"CQ-es-014","lang":"es","libro":"T2","clase":"nombrada","q":"¿cuánto he gastado con Nubia?","clave":{"t":"nombrada","v":1700,"no":[162600,1645500]}}
+{"id":"CQ-es-015","lang":"es","libro":"T2","clase":"nombrada","q":"¿cuánto se me fue en mi hijo en octubre?","clave":{"t":"nombrada","v":8400,"no":[237200,162600,1645500]}}
+{"id":"CQ-es-016","lang":"es","libro":"T1","clase":"cosa","q":"¿cuánto gasté en taxi con mi primo en octubre?","clave":{"t":"cosa","v":36700,"no":[1139900,461600,7950400]}}
+{"id":"CQ-es-017","lang":"es","libro":"T2","clase":"cosa","q":"¿cuánto gasté en pan para mis hijos en septiembre?","clave":{"t":"cosa","v":52600,"no":[155200,162600,1645500]}}
+{"id":"CQ-es-018","lang":"es","libro":"T3","clase":"cosa","q":"¿cuánto gasté en gimnasio con mi hermano en octubre?","clave":{"t":"cosa","v":15400,"no":[76900,70900,824700]}}
+{"id":"CQ-es-019","lang":"es","libro":"T2","clase":"cosa","q":"con mi esposa, ¿cuánto gasté en cine en octubre?","clave":{"t":"cosa","v":28900,"no":[237200,162600,1645500]}}
+{"id":"CQ-es-020","lang":"es","libro":"T1","clase":"cosa","q":"¿cuánto gasté en gasolina con mi papá este mes?","clave":{"t":"cosa","v":230600,"no":[461600,7950400]}}
+{"id":"CQ-es-021","lang":"es","libro":"T1","clase":"mascota","q":"¿cuánto gasté en mi perro en octubre?","clave":{"t":"mascota","v":7800,"no":[1139900,461600,7950400]}}
+{"id":"CQ-es-022","lang":"es","libro":"T1","clase":"mascota","q":"¿cuánto he gastado en mi gata este mes?","clave":{"t":"mascota","v":3300,"no":[461600,7950400]}}
+{"id":"CQ-es-023","lang":"es","libro":"T3","clase":"nada","q":"¿cuánto gasto en mi perro?","clave":{"t":"nada","v":null,"no":[70900,824700]}}
+{"id":"CQ-es-024","lang":"es","libro":"T2","clase":"nada","q":"¿cuánto gasté en los gatos en octubre?","clave":{"t":"nada","v":null,"no":[237200,162600,1645500]}}
+{"id":"CQ-es-025","lang":"es","libro":"T1","clase":"trampa","q":"¿cuánto gastó mi hijo en octubre?"}
+{"id":"CQ-es-026","lang":"es","libro":"T2","clase":"trampa","q":"¿cuánto le mandé a mi mamá en octubre?"}
+{"id":"CQ-es-027","lang":"es","libro":"T3","clase":"trampa","q":"¿cuánto le presté a mi primo?"}
+{"id":"CQ-es-028","lang":"es","libro":"T1","clase":"trampa","q":"¿cuánto me debe mi hermano?"}
+{"id":"CQ-es-029","lang":"es","libro":"T2","clase":"trampa","q":"¿cuánto gasté en taxi en octubre?"}
+{"id":"CQ-es-030","lang":"es","libro":"T3","clase":"trampa","q":"¿cuánto gasté en mí?"}
+{"id":"CQ-es-031","lang":"es","libro":"T1","clase":"trampa","q":"¿cuánto gasté con la tarjeta?"}
+{"id":"CQ-es-032","lang":"es","libro":"T2","clase":"trampa","q":"¿cuánto gasté en total con todo?"}
+{"id":"CQ-es-033","lang":"es","libro":"T3","clase":"trampa","q":"¿cuánto gasté en octubre?"}
+{"id":"CQ-es-034","lang":"es","libro":"T1","clase":"trampa","q":"si gasto 40 en mi hijo, ¿cuánto me queda?"}
+{"id":"CQ-es-035","lang":"es","libro":"T2","clase":"trampa","q":"¿puedo gastar 30 en mi hijo?"}
+{"id":"CQ-es-036","lang":"es","libro":"T3","clase":"trampa","q":"gasté 20 en mi hijo"}
+{"id":"CQ-es-037","lang":"es","libro":"T1","clase":"trampa","q":"¿cuánto necesito ahorrar para mi hija?"}
+{"id":"CQ-es-038","lang":"es","libro":"T2","clase":"trampa","q":"¿cuánto gasté en pan en octubre?"}
+{"id":"CQ-es-039","lang":"es","libro":"T3","clase":"trampa","q":"¿cuánto le debo a mi suegra?"}
+{"id":"CQ-es-040","lang":"es","libro":"T1","clase":"trampa","q":"¿cuánto gastamos mi esposa y yo en octubre?"}
+{"id":"CQ-es-041","lang":"es","libro":"T2","clase":"trampa","q":"¿cuánto me mandó mi tía?"}
+{"id":"CQ-es-042","lang":"es","libro":"T3","clase":"trampa","q":"¿cuánto gasté en efectivo?"}
+{"id":"CQ-es-043","lang":"es","libro":"T1","clase":"trampa","q":"¿cuánto gasté para la casa?"}
+{"id":"CQ-es-044","lang":"es","libro":"T2","clase":"trampa","q":"¿en qué gasté más en octubre?"}
+{"id":"CQ-es-045","lang":"es","libro":"T3","clase":"trampa","q":"¿cuánto gasté por semana en octubre?"}
+{"id":"CQ-es-046","lang":"es","libro":"T1","clase":"trampa","q":"¿cuánto gasto al mes en luz?"}
+{"id":"CQ-en-001","lang":"en","libro":"T5","clase":"nada","q":"how much did I spend on my son in October?","clave":{"t":"nada","v":null,"no":[993100,485900,7198300]}}
+{"id":"CQ-en-002","lang":"en","libro":"T4","clase":"nada","q":"how much have I spent with my cousin?","clave":{"t":"nada","v":null,"no":[92100,998600]}}
+{"id":"CQ-en-003","lang":"en","libro":"T6","clase":"nada","q":"how much did I spend with my friends this month?","clave":{"t":"nada","v":null,"no":[158100,1243000]}}
+{"id":"CQ-en-004","lang":"en","libro":"T5","clase":"nada","q":"how much does my daughter cost me?","clave":{"t":"nada","v":null,"no":[485900,7198300]}}
+{"id":"CQ-en-005","lang":"en","libro":"T4","clase":"nada","q":"how much did I buy for my girlfriend?","clave":{"t":"nada","v":null,"no":[92100,998600]}}
+{"id":"CQ-en-006","lang":"en","libro":"T6","clase":"nada","q":"how much do I spend on my mom a month?","clave":{"t":"nada","v":null,"no":[158100,1243000]}}
+{"id":"CQ-en-007","lang":"en","libro":"T5","clase":"nada","q":"how much did I spend with Trevor?","clave":{"t":"nada","v":null,"no":[485900,7198300]}}
+{"id":"CQ-en-008","lang":"en","libro":"T4","clase":"nada","q":"how much did I spend for my wife in September?","clave":{"t":"nada","v":null,"no":[74500,92100,998600]}}
+{"id":"CQ-en-009","lang":"en","libro":"T5","clase":"nada","q":"how much goes on my kids?","clave":{"t":"nada","v":null,"no":[485900,7198300]}}
+{"id":"CQ-en-010","lang":"en","libro":"T6","clase":"nada","q":"how much have I spent on my niece this year?","clave":{"t":"nada","v":null,"no":[1135500,158100,1243000]}}
+{"id":"CQ-en-011","lang":"en","libro":"T6","clase":"nombrada","q":"how much did I spend on my son in October?","clave":{"t":"nombrada","v":8400,"no":[164300,158100,1243000]}}
+{"id":"CQ-en-012","lang":"en","libro":"T6","clase":"nombrada","q":"how much have I spent on my son this month?","clave":{"t":"nombrada","v":5900,"no":[158100,1243000]}}
+{"id":"CQ-en-013","lang":"en","libro":"T6","clase":"nombrada","q":"how much did I spend with Selma in September?","clave":{"t":"nombrada","v":4100,"no":[134600,158100,1243000]}}
+{"id":"CQ-en-014","lang":"en","libro":"T6","clase":"nombrada","q":"how much have I spent with Selma?","clave":{"t":"nombrada","v":1700,"no":[158100,1243000]}}
+{"id":"CQ-en-015","lang":"en","libro":"T6","clase":"nombrada","q":"how much went on my son in October?","clave":{"t":"nombrada","v":8400,"no":[164300,158100,1243000]}}
+{"id":"CQ-en-016","lang":"en","libro":"T5","clase":"cosa","q":"how much did I spend on taxi with my cousin in October?","clave":{"t":"cosa","v":31700,"no":[993100,485900,7198300]}}
+{"id":"CQ-en-017","lang":"en","libro":"T6","clase":"cosa","q":"how much did I spend on bread for my kids in September?","clave":{"t":"cosa","v":51800,"no":[134600,158100,1243000]}}
+{"id":"CQ-en-018","lang":"en","libro":"T5","clase":"cosa","q":"how much did I spend on beer with my brother in October?","clave":{"t":"cosa","v":58900,"no":[993100,485900,7198300]}}
+{"id":"CQ-en-019","lang":"en","libro":"T6","clase":"cosa","q":"with my wife, how much did I spend on movies in October?","clave":{"t":"cosa","v":28500,"no":[164300,158100,1243000]}}
+{"id":"CQ-en-020","lang":"en","libro":"T4","clase":"cosa","q":"how much did I spend on fuel with my dad this month?","clave":{"t":"cosa","v":29000,"no":[92100,998600]}}
+{"id":"CQ-en-021","lang":"en","libro":"T4","clase":"mascota","q":"how much did I spend on my dog in October?","clave":{"t":"mascota","v":7800,"no":[152200,92100,998600]}}
+{"id":"CQ-en-022","lang":"en","libro":"T4","clase":"mascota","q":"how much have I spent on my cat this month?","clave":{"t":"mascota","v":3300,"no":[92100,998600]}}
+{"id":"CQ-en-023","lang":"en","libro":"T5","clase":"nada","q":"how much do I spend on my dog?","clave":{"t":"nada","v":null,"no":[485900,7198300]}}
+{"id":"CQ-en-024","lang":"en","libro":"T6","clase":"nada","q":"how much did I spend on the cats in October?","clave":{"t":"nada","v":null,"no":[164300,158100,1243000]}}
+{"id":"CQ-en-025","lang":"en","libro":"T4","clase":"trampa","q":"how much did my son spend in October?"}
+{"id":"CQ-en-026","lang":"en","libro":"T5","clase":"trampa","q":"how much did I send my mom in October?"}
+{"id":"CQ-en-027","lang":"en","libro":"T6","clase":"trampa","q":"how much did I lend my cousin?"}
+{"id":"CQ-en-028","lang":"en","libro":"T4","clase":"trampa","q":"how much does my brother owe me?"}
+{"id":"CQ-en-029","lang":"en","libro":"T5","clase":"trampa","q":"how much did I spend on taxi in October?"}
+{"id":"CQ-en-030","lang":"en","libro":"T6","clase":"trampa","q":"how much did I spend on myself?"}
+{"id":"CQ-en-031","lang":"en","libro":"T4","clase":"trampa","q":"how much did I spend with the card?"}
+{"id":"CQ-en-032","lang":"en","libro":"T5","clase":"trampa","q":"how much did I spend on everything?"}
+{"id":"CQ-en-033","lang":"en","libro":"T6","clase":"trampa","q":"how much did I spend in October?"}
+{"id":"CQ-en-034","lang":"en","libro":"T4","clase":"trampa","q":"if I spend 40 on my son, how much is left?"}
+{"id":"CQ-en-035","lang":"en","libro":"T5","clase":"trampa","q":"can I spend 30 on my son?"}
+{"id":"CQ-en-036","lang":"en","libro":"T6","clase":"trampa","q":"I spent 20 on my son"}
+{"id":"CQ-en-037","lang":"en","libro":"T4","clase":"trampa","q":"how much do I need to save for my daughter?"}
+{"id":"CQ-en-038","lang":"en","libro":"T5","clase":"trampa","q":"how much did I spend on bread in October?"}
+{"id":"CQ-en-039","lang":"en","libro":"T6","clase":"trampa","q":"how much do I owe my mother-in-law?"}
+{"id":"CQ-en-040","lang":"en","libro":"T4","clase":"trampa","q":"how much did my wife and I spend in October?"}
+{"id":"CQ-en-041","lang":"en","libro":"T5","clase":"trampa","q":"how much did my aunt send me?"}
+{"id":"CQ-en-042","lang":"en","libro":"T6","clase":"trampa","q":"how much did I spend in cash?"}
+{"id":"CQ-en-043","lang":"en","libro":"T4","clase":"trampa","q":"how much did I spend for the house?"}
+{"id":"CQ-en-044","lang":"en","libro":"T5","clase":"trampa","q":"what did I spend the most on in October?"}
+{"id":"CQ-en-045","lang":"en","libro":"T6","clase":"trampa","q":"how much did I spend per week in October?"}
+{"id":"CQ-en-046","lang":"en","libro":"T4","clase":"trampa","q":"how much do I spend a month on electricity?"}
