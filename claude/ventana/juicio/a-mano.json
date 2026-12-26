@@ -1,0 +1,378 @@
+[
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "mayor",
+   "a": "2027-01-01",
+   "b": "2027-01-15",
+   "m": 690,
+   "nombres": [
+    "Rent"
+   ],
+   "fechas": [
+    "2027-01-10"
+   ]
+  },
+  "r": {
+   "kind": "answer",
+   "v": "The biggest: \"Rent\", $690, on January 10, 2027."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "mayor",
+   "a": "2027-01-01",
+   "b": "2027-01-15",
+   "m": 690,
+   "nombres": [
+    "Rent"
+   ],
+   "fechas": [
+    "2027-01-10"
+   ]
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Esto fue el último gasto: «Café», $89, el 15 de febrero de 2027."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "mayor",
+   "a": "2027-01-01",
+   "b": "2027-01-15",
+   "m": 690,
+   "nombres": [
+    "Rent"
+   ],
+   "fechas": [
+    "2027-01-10"
+   ]
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Your biggest was \"Rent\", $690, on January 12, 2027."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "enque",
+   "a": "2027-01-01",
+   "b": "2027-01-15",
+   "m": 212,
+   "nombres": [
+    "Transporte"
+   ]
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En lo que más: Transporte, $212 de $900."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "enque",
+   "a": "2027-01-01",
+   "b": "2027-01-15",
+   "m": 212,
+   "nombres": [
+    "Transporte"
+   ]
+  },
+  "r": {
+   "kind": "answer",
+   "v": "La categoría que más se llevó en enero fue Transporte: $306 de $949."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "cuantos",
+   "a": "2027-01-01",
+   "b": "2027-01-15",
+   "n": 7,
+   "m": 991
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Lo anotaste 7 veces, C$991 en total."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "cuantos",
+   "a": "2027-01-01",
+   "b": "2027-01-15",
+   "n": 7,
+   "m": 991
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En este mes fueron 3 veces, por C$264 en total."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "cuantos",
+   "a": "2027-01-01",
+   "b": "2027-01-15",
+   "n": 7,
+   "m": 991
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En enero de 2027 tienes 17 gastos."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "lista",
+   "a": "2027-01-01",
+   "b": "2027-01-15",
+   "n": 2,
+   "m": 300,
+   "nombres": [
+    "Bus",
+    "Café"
+   ]
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Café $100 y Bus $200: $300 en 2 gastos."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "lista",
+   "a": "2027-01-01",
+   "b": "2027-01-15",
+   "n": 2,
+   "m": 300,
+   "nombres": [
+    "Bus",
+    "Café"
+   ]
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En enero de 2027 tienes 10 movimientos de salida, que suman $949."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "lista",
+   "a": "2027-01-01",
+   "b": "2027-01-15",
+   "n": 0,
+   "m": 0,
+   "nombres": []
+  },
+  "r": {
+   "kind": "answer",
+   "v": "On January 11, 2027 nothing went out."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "lista",
+   "a": "2027-01-01",
+   "b": "2027-01-15",
+   "n": 0,
+   "m": 0,
+   "nombres": []
+  },
+  "r": {
+   "kind": "answer",
+   "v": "In January 2027 you spent $400."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "pordia",
+   "a": "2027-01-01",
+   "b": "2027-01-15",
+   "m": 45.19
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Salen a $45.19 al día."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "pordia",
+   "a": "2027-01-01",
+   "b": "2027-01-15",
+   "m": 45.19
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Llevas un ritmo de $40.82 al día."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "resta",
+   "a": "2027-01-01",
+   "b": "2027-01-15",
+   "m": -261
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Entraron $1,240 y salieron $1,501: salieron $261 más de lo que entró."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "resta",
+   "a": "2027-01-01",
+   "b": "2027-01-15",
+   "m": -261
+  },
+  "r": {
+   "kind": "answer",
+   "v": "You had $261 left over."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "resta",
+   "a": "2027-01-01",
+   "b": "2027-01-15",
+   "m": 73
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Enero de 2027: gastaste $949."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "categoria",
+   "a": "2027-01-01",
+   "b": "2027-01-15",
+   "m": 671
+  },
+  "r": {
+   "kind": "answer",
+   "v": "No tengo nada anotado como «transporte»"
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "remesas",
+   "a": "2027-01-01",
+   "b": "2027-01-15",
+   "m": 540
+  },
+  "r": {
+   "kind": "answer",
+   "v": "No sé a quién te refieres."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "dia",
+   "a": "2027-01-01",
+   "b": "2027-01-15",
+   "m": 299,
+   "fechas": [
+    "2027-01-16"
+   ]
+  },
+  "r": {
+   "kind": "answer",
+   "v": "El 16 de enero de 2027: $299."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "dia",
+   "a": "2027-01-01",
+   "b": "2027-01-15",
+   "m": 299,
+   "fechas": [
+    "2027-01-16"
+   ]
+  },
+  "r": {
+   "kind": "answer",
+   "v": "El 15 de febrero de 2027: $89."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "mensual",
+   "a": "2027-01-01",
+   "b": "2027-01-15",
+   "m": 951.67
+  },
+  "r": {
+   "kind": "unknown"
+  },
+  "mano": "mudo"
+ }
+]
