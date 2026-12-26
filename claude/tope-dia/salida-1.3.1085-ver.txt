@@ -1,0 +1,16 @@
+ ! T1 ¿cuánto me toca gastar por día? | otra pregunta:  | motor: Llevas un ritmo de C$241.21 al día: C$4,583 de gasto en 19 días de este mes.
+ ! T2 ¿cuánto debería gastar en lo que queda de la semana? | otra pregunta:  | motor: Lo normal de otra gente no te sirve; tu número sale de tu mes. Te entraron $3,165 y con los pagos que faltan y los presupuestos reservados tu Queda es $1,162. Gastar por debajo de lo que entra, dejando algo apartado, es la única regla que tu libro respalda: si apartaras el 10% de lo que entra, $316.50, tu techo de gasto del mes sería $2,848.50. El porcentaje lo eliges tú. Puedo cometer errores: es una lectura de tus 
+ ! T5 what's my daily limit? | mudo: unknown | motor: unknown
+en 1 motor               {"bien":3,"otra pregunta":12,"mudo":7}
+en 2 ha-subido           {"bien":2,"otra pregunta":13,"mudo":7}
+en 3 con esto            {"bien":21,"mudo":1}
+en 5 hoy                 {"bien":3,"mudo":1}
+en 5 sin nada            {"bien":3}
+en 5 tramo               {"bien":15}
+en 6 trampas             {"igual":22}
+es 1 motor               {"bien":3,"otra pregunta":12,"mudo":7}
+es 2 ha-subido           {"otra pregunta":16,"mudo":6}
+es 3 con esto            {"bien":20,"otra pregunta":2}
+es 5 hoy                 {"bien":4,"otra pregunta":1}
+es 5 tramo               {"bien":16,"otra pregunta":1}
+es 6 trampas             {"igual":22}

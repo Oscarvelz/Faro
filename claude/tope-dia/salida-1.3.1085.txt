@@ -1,0 +1,13 @@
+en 1 motor               {"bien":3,"otra pregunta":12,"mudo":7}
+en 2 ha-subido           {"bien":2,"otra pregunta":13,"mudo":7}
+en 3 con esto            {"bien":21,"mudo":1}
+en 5 hoy                 {"bien":3,"mudo":1}
+en 5 sin nada            {"bien":3}
+en 5 tramo               {"bien":15}
+en 6 trampas             {"igual":22}
+es 1 motor               {"bien":3,"otra pregunta":12,"mudo":7}
+es 2 ha-subido           {"otra pregunta":16,"mudo":6}
+es 3 con esto            {"bien":20,"otra pregunta":2}
+es 5 hoy                 {"bien":4,"otra pregunta":1}
+es 5 tramo               {"bien":16,"otra pregunta":1}
+es 6 trampas             {"igual":22}
