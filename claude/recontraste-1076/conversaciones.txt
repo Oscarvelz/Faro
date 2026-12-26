@@ -1,0 +1,10 @@
+es motor    {'bien': 1055, 'falso': 82, 'hueco': 16, 'mudo': 118, 'otra pregunta': 214, 'pregunta de vuelta': 15}
+en motor    {'bien': 466, 'falso': 70, 'hueco': 8, 'mudo': 68, 'otra pregunta': 101, 'pregunta de vuelta': 39}
+es hilo     {'bien': 1432, 'hueco': 16, 'mudo': 20, 'otra pregunta': 32}
+en hilo     {'bien': 708, 'hueco': 8, 'mudo': 20, 'otra pregunta': 16}
+es todo     {'bien': 1432, 'hueco': 16, 'mudo': 20, 'otra pregunta': 32}
+en todo     {'bien': 708, 'hueco': 8, 'mudo': 20, 'otra pregunta': 16}
+es hilo     pierde 0 buenas, gana 377; falsas nuevas 0
+en hilo     pierde 0 buenas, gana 242; falsas nuevas 0
+es todo     pierde 0 buenas, gana 377; falsas nuevas 0
+en todo     pierde 0 buenas, gana 242; falsas nuevas 0
