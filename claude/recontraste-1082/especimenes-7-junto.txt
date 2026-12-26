@@ -1,0 +1,38 @@
+motor 1.3.1082
+se-reparten·este-mes
+  de 4 — español: 4 bien, 0 falla, 0 calla · inglés: 4 bien, 0 falla, 0 calla
+se-reparten·semana-pasada
+  de 4 — español: 4 bien, 0 falla, 0 calla · inglés: 4 bien, 0 falla, 0 calla
+se-reparten·mes-pasado
+  de 4 — español: 4 bien, 0 falla, 0 calla · inglés: 4 bien, 0 falla, 0 calla
+se-reparten·enero
+  de 4 — español: 0 bien, 4 falla, 0 calla · inglés: 0 bien, 4 falla, 0 calla
+  [N1] ¿cómo se reparten mis gastos de enero? → En este mes, tus gastos se reparten así: Personales 27,2% (C$1,135) · Remesas 22,9% (C$952) · Mascotas 19,3% (C$804) · Gastos hormiga 13,8% (C$574) · el resto 16,8% (C$701) — de C$4,166 en total.
+  [S1] how does my spending break down in January? → In this month, your spending breaks down like this: Transport 34.6% ($330) · Entertainment 22.1% ($211) · Remittances 16.6% ($159) · Pets 12.1% ($116) · the rest 14.6% ($139) — out of $955 in total.
+se-reparten·octubre
+  de 4 — español: 0 bien, 4 falla, 0 calla · inglés: 0 bien, 4 falla, 0 calla
+  [N1] ¿cómo se reparten mis gastos de octubre? → En este mes, tus gastos se reparten así: Personales 27,2% (C$1,135) · Remesas 22,9% (C$952) · Mascotas 19,3% (C$804) · Gastos hormiga 13,8% (C$574) · el resto 16,8% (C$701) — de C$4,166 en total.
+  [S1] how does my spending break down in October? → In this month, your spending breaks down like this: Transport 34.6% ($330) · Entertainment 22.1% ($211) · Remittances 16.6% ($159) · Pets 12.1% ($116) · the rest 14.6% ($139) — out of $955 in total.
+se-reparten·este-año
+  de 4 — español: 0 bien, 4 falla, 0 calla · inglés: 0 bien, 4 falla, 0 calla
+  [N1] ¿cómo se reparten mis gastos de este año? → En este mes, tus gastos se reparten así: Personales 27,2% (C$1,135) · Remesas 22,9% (C$952) · Mascotas 19,3% (C$804) · Gastos hormiga 13,8% (C$574) · el resto 16,8% (C$701) — de C$4,166 en total.
+  [S1] how does my spending break down this year? → In this month, your spending breaks down like this: Transport 34.6% ($330) · Entertainment 22.1% ($211) · Remittances 16.6% ($159) · Pets 12.1% ($116) · the rest 14.6% ($139) — out of $955 in total.
+se-reparten·2026
+  de 4 — español: 0 bien, 4 falla, 0 calla · inglés: 0 bien, 4 falla, 0 calla
+  [N1] ¿cómo se reparten mis gastos de 2026? → En este mes, tus gastos se reparten así: Personales 27,2% (C$1,135) · Remesas 22,9% (C$952) · Mascotas 19,3% (C$804) · Gastos hormiga 13,8% (C$574) · el resto 16,8% (C$701) — de C$4,166 en total.
+  [S1] how does my spending break down in 2026? → In this month, your spending breaks down like this: Transport 34.6% ($330) · Entertainment 22.1% ($211) · Remittances 16.6% ($159) · Pets 12.1% ($116) · the rest 14.6% ($139) — out of $955 in total.
+se-reparten·tres-meses
+  de 4 — español: 0 bien, 4 falla, 0 calla · inglés: 0 bien, 4 falla, 0 calla
+  [N1] ¿cómo se reparten mis gastos de los últimos tres meses? → En este mes, tus gastos se reparten así: Personales 27,2% (C$1,135) · Remesas 22,9% (C$952) · Mascotas 19,3% (C$804) · Gastos hormiga 13,8% (C$574) · el resto 16,8% (C$701) — de C$4,166 en total.
+  [S1] how does my spending break down in the last three months? → In this month, your spending breaks down like this: Transport 34.6% ($330) · Entertainment 22.1% ($211) · Remittances 16.6% ($159) · Pets 12.1% ($116) · the rest 14.6% ($139) — out of $955 in total.
+en-qué·ayer
+  de 4 — español: 4 bien, 0 falla, 0 calla · inglés: 4 bien, 0 falla, 0 calla
+en-qué·semana-pasada
+  de 4 — español: 4 bien, 0 falla, 0 calla · inglés: 4 bien, 0 falla, 0 calla
+en-qué·enero
+  de 4 — español: 4 bien, 0 falla, 0 calla · inglés: 4 bien, 0 falla, 0 calla
+en-qué·2026
+  de 4 — español: 4 bien, 0 falla, 0 calla · inglés: 4 bien, 0 falla, 0 calla
+en-qué·desde-octubre
+  de 4 — español: 4 bien, 0 falla, 0 calla · inglés: 4 bien, 0 falla, 0 calla
+

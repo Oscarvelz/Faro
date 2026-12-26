@@ -1,0 +1,150 @@
+# motor 1.3.1082
+{"id":"tajadas-oido:E-gas-0788","m":{"kind":"unknown"},"p":null,"f":{"de":"promedio","q":"Zapatos: ¿qué porcentaje de mi gasto es?","r":{"kind":"answer","v":"«Zapatos» es el 16,5% de tu gasto de este  
+  ⇒ {"id":"tajadas-oido:E-gas-0788","m":{"kind":"answer","v":"En este mes, «Zapatos» es el 16,5% de tus gastos: C$2,275 de C$13,821."},"p":null,"f":{"de":"promedio","q":"Zapatos: ¿qué porcentaje de mi gas
+{"id":"tajadas-oido:E-gas-0789","m":{"kind":"unknown"},"p":null,"f":{"de":"promedio","q":"Renta: ¿qué porcentaje de mi gasto es?","r":{"kind":"answer","v":"«Renta» es el 37,3% de tu gasto de este mes: 
+  ⇒ {"id":"tajadas-oido:E-gas-0789","m":{"kind":"answer","v":"En este mes, «Renta» es el 37,3% de tus gastos: C$5,150 de C$13,821."},"p":null,"f":{"de":"promedio","q":"Renta: ¿qué porcentaje de mi gasto e
+{"id":"tajadas-oido:E-gas-0798","m":{"kind":"unknown"},"p":null,"f":{"de":"promedio","q":"Farmacia: ¿qué porcentaje de mi gasto es?","r":{"kind":"answer","v":"«Farmacia» es el 39,3% de tu gasto de est 
+  ⇒ {"id":"tajadas-oido:E-gas-0798","m":{"kind":"answer","v":"En este mes, «Farmacia» es el 39,3% de tus gastos: $371 de $945."},"p":null,"f":{"de":"promedio","q":"Farmacia: ¿qué porcentaje de mi gasto es
+{"id":"tajadas-oido:E-gas-0799","m":{"kind":"unknown"},"p":null,"f":{"de":"promedio","q":"Regalos: ¿qué porcentaje de mi gasto es?","r":{"kind":"answer","v":"«Regalos» es el 21,9% de tu gasto de este  
+  ⇒ {"id":"tajadas-oido:E-gas-0799","m":{"kind":"answer","v":"En este mes, «Regalos» es el 21,9% de tus gastos: $207 de $945."},"p":null,"f":{"de":"promedio","q":"Regalos: ¿qué porcentaje de mi gasto es?"
+{"id":"tajadas-oido:E-gas-0807","m":{"kind":"unknown"},"p":null,"f":{"de":"promedio","q":"Helados: ¿qué porcentaje de mi gasto es?","r":{"kind":"answer","v":"«Helados» es el 26,5% de tu gasto de este  
+  ⇒ {"id":"tajadas-oido:E-gas-0807","m":{"kind":"answer","v":"En este mes, «Helados» es el 26,5% de tus gastos: C$2,289 de C$8,628."},"p":null,"f":{"de":"promedio","q":"Helados: ¿qué porcentaje de mi gast
+1.3.1082: 11528 filas, 151 distintas de la 1.3.1070
+1565abc61e0dbb1dc3a29a81fb016c5de4d7e9c201e22f61b3cd4fcc0075e84e especimenes 64 igual
+5555fd1830bc8024b1da415d6dfd82f9384db852ea9f25825baa61a67818fd87 ley-ocho 23 DISTINTA
+728566ae97b4dfec253725820b95acb4401c3fc2e19367a61ed01d1ad2a7da71 metas-6/examen 288 DISTINTA
+8f51699769e5f6fe2e0818ac4bb1b7df235980befad0e20175c45c7f573a62cb metas-6/ajenas 488 DISTINTA
+f0bd3d9653fd5fdac7f201c8cd6f20a3f0dba6cc3c05f166146f05fdae16ae62 veto-historia-2/examen 144 igual
+a75f9cfcae2961cd5516549c2f0c54a1a39918095facc6c53fc25be2c86bfc09 oido-chico-2/oido-chico-2 528 DISTINTA
+93bfdf165227869bd56d7f8324daad719d165573395954cf2d248cb9e6c5490e oido-chico-2/candidatas-2 360 DISTINTA
+64c0c3df0ff2ae574f982803c1d05c710ba5c8e2abe5e571c50b7307ce4f01a8 oido-chico-2/veto-historia-2 144 igual
+005d9380b6570e1949af2923bffedfde9e5dcdaded248f354d7577ff4b35139b oido-chico-2/oido-chico 272 igual
+8aa45c50cfe5c4a394b8dbf76626ee4c67093a30e8d8fda34f744b59c917f2ef oido-chico-2/ajenas 327 igual
+conjunto3: DISTINTA (14104 filas)
+examen CORRIDA DISTINTA
+segunda CORRIDA DISTINTA
+primera CORRIDA DISTINTA
+ajenas CORRIDA DISTINTA
+hilo-3 nuevo: igual (544 filas)
+hilo-3 repaso: igual (2252 filas)
+hilo-3 a1: igual (308 filas)
+hilo-3 a2: igual (308 filas)
+hilo-3 b1: igual (308 filas)
+hilo-3 b2: igual (308 filas)
+dictado: igual (224 filas)
+monto-4 examen: DISTINTA (136 filas)
+monto-4 primera: DISTINTA (136 filas)
+monto-4 segunda: igual (136 filas)
+monto-4 tercera: igual (136 filas)
+
+real	22m10.500s
+user	48m46.097s
+sys	0m56.552s
+vuelta       128 filas, 0 distintas 
+vuelta-2     300 filas, 0 distintas 
+vuelta-3     240 filas, 0 distintas 
+vuelta-4     288 filas, 0 distintas 
+vuelta-5     144 filas, 0 distintas 
+pague        176 filas, 0 distintas 
+pague-2      192 filas, 0 distintas 
+conjunto5    80 filas, 0 distintas 
+huecos       176 filas, 0 distintas 
+huecos-2     224 filas, 0 distintas 
+huecos-3     224 filas, 0 distintas 
+huecos-4     256 filas, 0 distintas 
+huecos-5     256 filas, 2 distintas {"en m fuera":2,"en j fuera":2,"en v fuera":2}
+huecos-6     280 filas, 0 distintas 
+huecos-7     280 filas, 0 distintas 
+ciego        340 filas, 0 distintas 
+llanas       280 filas, 0 distintas 
+llanas-2     280 filas, 0 distintas 
+conjunto6    160 filas, 0 distintas 
+me-mandan    220 filas, 0 distintas 
+ciego-2      268 filas, 0 distintas 
+frenos       160 filas, 0 distintas 
+ciego-3      284 filas, 0 distintas 
+dias         116 filas, 0 distintas 
+dias-2       100 filas, 0 distintas 
+otra-cosa    168 filas, 0 distintas 
+tramos       128 filas, 1 distintas {"en m fuera":1,"en j fuera":1,"en v fuera":1}
+tramos-2     94 filas, 0 distintas 
+tramos-3     98 filas, 0 distintas 
+ventana      116 filas, 1 distintas {"en m fuera":1,"en j fuera":1,"en v fuera":1}
+ventana-2    104 filas, 0 distintas 
+ventana-3    120 filas, 0 distintas 
+porvenir     106 filas, 0 distintas 
+ciego-4      224 filas, 0 distintas 
+con-fecha    92 filas, 5 distintas {"en m otra pregunta → falso":2,"en m otra pregunta → mudo":1,"en m falso → mudo":2,"en j falso → mudo":2,"en j otra pregunta → falso":1}
+dejar        68 filas, 0 distintas 
+dejar-2      52 filas, 0 distintas 
+frenos-2     106 filas, 2 distintas {"en m otra pregunta → mudo":1,"en j otra pregunta → mudo":1,"en m otra pregunta → falso":1,"en j otra pregunta → falso":1}
+porvenir-2   96 filas, 0 distintas 
+porvenir-3   76 filas, 0 distintas 
+ciego-5      200 filas, 9 distintas {"en v fuera":9}
+frenos-3     126 filas, 2 distintas {"en m falso → bien":1,"en j falso → bien":1,"en m falso → falso":1,"en j falso → falso":1}
+cada-mes     72 filas, 1 distintas {"en m fuera":1}
+entera       80 filas, 0 distintas 
+parte        68 filas, 0 distintas 
+ciego-6      200 filas, 5 distintas {"es m fuera":1,"en m fuera":4,"en v fuera":4}
+frenos-4     106 filas, 6 distintas {"es m otra pregunta → falso":1,"en m otra pregunta → otra pregunta":3,"en j otra pregunta → otra pregunta":3,"en m otra pregunta → falso":1,"en m fuera":1}
+primera      44 filas, 5 distintas {"es m fuera":1,"en m fuera":4}
+cuando       112 filas, 0 distintas 
+cuando-2     116 filas, 0 distintas 
+ciego-7      200 filas, 0 distintas 
+frenos-5     76 filas, 2 distintas {"en m falso → otra pregunta":1,"en j falso → otra pregunta":1,"en m fuera":1}
+cuando-hilo  52 filas, 0 distintas 
+en-que       60 filas, 0 distintas 
+en-que-2     68 filas, 0 distintas 
+en-que-3     56 filas, 0 distintas 
+suelto       80 filas, 0 distintas 
+suelto-2     108 filas, 0 distintas 
+suelto-3     100 filas, 0 distintas 
+EN TOTAL 9024 filas, 41 distintas
+
+real	9m23.980s
+user	25m37.098s
+sys	0m25.667s
+monto-hilo-2 examen DISTINTA 84
+monto-hilo-3 examen DISTINTA 104
+monto-hilo-3 primera DISTINTA 84
+monto-hilo-3 segunda DISTINTA 84
+monto-hilo-4 examen DISTINTA 104
+monto-hilo-4 primera DISTINTA 84
+monto-hilo-4 segunda DISTINTA 84
+monto-hilo-4 tercera DISTINTA 104
+monto-hilo-5 cuarta DISTINTA 104
+monto-hilo-5 examen DISTINTA 104
+monto-hilo-5 primera DISTINTA 84
+monto-hilo-5 segunda DISTINTA 84
+monto-hilo-5 tercera DISTINTA 104
+monto-hilo-6 cuarta DISTINTA 104
+monto-hilo-6 examen-a DISTINTA 104
+monto-hilo-6 examen-b DISTINTA 104
+monto-hilo-6 primera DISTINTA 84
+monto-hilo-6 quinta DISTINTA 104
+monto-hilo-6 segunda DISTINTA 84
+monto-hilo-6 tercera DISTINTA 104
+monto-hilo-7 cuarta DISTINTA 104
+monto-hilo-7 examen DISTINTA 140
+monto-hilo-7 primera DISTINTA 84
+monto-hilo-7 quinta DISTINTA 104
+monto-hilo-7 segunda DISTINTA 84
+monto-hilo-7 sexta-a DISTINTA 104
+monto-hilo-7 sexta-b DISTINTA 104
+monto-hilo-7 tercera DISTINTA 104
+monto-hilo-8 cuarta DISTINTA 104
+monto-hilo-8 examen DISTINTA 140
+monto-hilo-8 primera DISTINTA 84
+monto-hilo-8 quinta DISTINTA 104
+monto-hilo-8 segunda DISTINTA 84
+monto-hilo-8 septima DISTINTA 140
+monto-hilo-8 sexta-a DISTINTA 104
+monto-hilo-8 sexta-b DISTINTA 104
+monto-hilo-8 tercera DISTINTA 104
+monto-hilo examen DISTINTA 84
+
+real	8m44.912s
+user	22m17.897s
+sys	0m20.790s
+conjunto3 1.3.1081 a62a4f9f189c17a606751b0d2ac4056162bd502dfe06aa84f1d267be8baad32c 14104
+conjunto3 1.3.1082 695754a0ea7c201f62d37d68652205f0dcae3d5252c46e80820cf2e5ea6dfd10 14104
