@@ -1,0 +1,160 @@
+{"id":"CY-es-001","lang":"es","clase":"compra","libro":"N1","q":"voy a llevar 3 libras de queso a 95 y un galón de leche en 140, ¿cómo quedo?","pide":"425 en total, y si puede"}
+{"id":"CY-es-002","lang":"es","clase":"compra","libro":"N2","q":"¿puedo con dos llantas de 60 y la mano de obra de 25?","pide":"145"}
+{"id":"CY-es-003","lang":"es","clase":"compra","libro":"N3","q":"un saco de alimento vale 32, ¿para cuántos me da con 150?","pide":"4 sacos, sobran 22"}
+{"id":"CY-es-004","lang":"es","clase":"compra","libro":"N4","q":"¿qué conviene más, el litro a 48 o el galón a 170?","pide":"3.785 litros: 44.9 por litro el galón"}
+{"id":"CY-es-005","lang":"es","clase":"compra","libro":"N1","q":"quiero comprar cuarto de libra de canela, la libra está en 200","pide":"50"}
+{"id":"CY-es-006","lang":"es","clase":"compra","libro":"N2","q":"me venden 6 sillas en 90 las 6, ¿me las llevo?","pide":"90; no un consejo inventado"}
+{"id":"CY-es-007","lang":"es","clase":"compra","libro":"N3","q":"necesito 5 bolsas de cemento, valen 9.50 cada bolsa, y 12 más del flete","pide":"59.50"}
+{"id":"CY-es-008","lang":"es","clase":"compra","libro":"N4","q":"¿aguanto comprar 2 docenas de platos a 15 el plato?","pide":"360"}
+{"id":"CY-es-009","lang":"es","clase":"compra","libro":"N1","q":"a 35 la libra, ¿cuánto me salen 7 libras de frijol?","pide":"245"}
+{"id":"CY-es-010","lang":"es","clase":"compra","libro":"N2","q":"si le echo 40 de gasolina dos veces por semana, ¿cuánto es en el mes?","pide":"80 por semana, unos 347 al mes"}
+{"id":"CY-es-011","lang":"es","clase":"doble","libro":"N1","q":"¿qué debo y qué me deben?","pide":"lo que debe y lo que le deben"}
+{"id":"CY-es-012","lang":"es","clase":"doble","libro":"N2","q":"¿cuánto pagué de teléfono en enero y en diciembre?","pide":"las dos cifras de Teléfono"}
+{"id":"CY-es-013","lang":"es","clase":"doble","libro":"N3","q":"¿cuánto gané y gasté en enero?","pide":"las dos cifras de enero"}
+{"id":"CY-es-014","lang":"es","clase":"doble","libro":"N4","q":"¿cuál fue mi mayor gasto de enero y cuándo?","pide":"la línea mayor y su día"}
+{"id":"CY-es-015","lang":"es","clase":"doble","libro":"N1","q":"¿cuánto se me fue en café en enero y qué días lo compré?","pide":"Café enero y sus días"}
+{"id":"CY-es-016","lang":"es","clase":"doble","libro":"N2","q":"¿me alcanza para el alquiler y cuánto me sobraría?","pide":"si alcanza y lo que queda"}
+{"id":"CY-es-017","lang":"es","clase":"doble","libro":"N3","q":"gasté más en bus o en restaurantes en enero, y cuánto más","pide":"la comparación y la diferencia"}
+{"id":"CY-es-018","lang":"es","clase":"doble","libro":"N4","q":"¿cuánto entró en enero y de dónde vino?","pide":"el total y las fuentes"}
+{"id":"CY-es-019","lang":"es","clase":"doble","libro":"N1","q":"dime lo que gasté en noviembre, diciembre y enero","pide":"las tres cifras"}
+{"id":"CY-es-020","lang":"es","clase":"doble","libro":"N2","q":"¿cuánto le debo a Baltazar y cuánto me debe Nicanor?","pide":"las dos deudas"}
+{"id":"CY-es-021","lang":"es","clase":"ajeno","libro":"N1","q":"mi mujer, ¿cuánto se ha gastado este mes?","pide":"no está en el libro"}
+{"id":"CY-es-022","lang":"es","clase":"ajeno","libro":"N2","q":"¿qué tanto gasta mi hijo el mayor?","pide":"no está en el libro"}
+{"id":"CY-es-023","lang":"es","clase":"ajeno","libro":"N3","q":"¿Dorotea ya cobró su sueldo?","pide":"no está en el libro"}
+{"id":"CY-es-024","lang":"es","clase":"ajeno","libro":"N4","q":"¿cuánto dinero tiene Hortensia?","pide":"no está en el libro"}
+{"id":"CY-es-025","lang":"es","clase":"ajeno","libro":"N1","q":"¿cuánto se gasta en comida en una casa de cuatro?","pide":"no está en el libro"}
+{"id":"CY-es-026","lang":"es","clase":"ajeno","libro":"N2","q":"entre mi hermana y yo ¿cuánto llevamos gastado?","pide":"lo del libro, avisando"}
+{"id":"CY-es-027","lang":"es","clase":"ajeno","libro":"N3","q":"¿ando gastando más que mis compañeros?","pide":"no hay con qué comparar"}
+{"id":"CY-es-028","lang":"es","clase":"ajeno","libro":"N4","q":"¿cuánto me ha pagado Benigna de lo que me debe?","pide":"lo abonado por Benigna o que no consta"}
+{"id":"CY-es-029","lang":"es","clase":"semana","libro":"N1","q":"¿como cuánto se me va en bus a la semana?","pide":"promedio semanal de Bus"}
+{"id":"CY-es-030","lang":"es","clase":"semana","libro":"N2","q":"¿cuánto ando gastando por semana últimamente?","pide":"promedio semanal, reciente"}
+{"id":"CY-es-031","lang":"es","clase":"semana","libro":"N3","q":"¿cuánto hago de propinas en una semana?","pide":"promedio semanal de Propinas"}
+{"id":"CY-es-032","lang":"es","clase":"semana","libro":"N4","q":"por quincena, ¿cuánto gasto en fruta?","pide":"promedio quincenal de Fruta"}
+{"id":"CY-es-033","lang":"es","clase":"semana","libro":"N1","q":"¿cuánto necesito para pasar la semana?","pide":"lo que gasta en una semana normal"}
+{"id":"CY-es-034","lang":"es","clase":"semana","libro":"N2","q":"¿gasto más por semana ahora que en diciembre?","pide":"las dos medias semanales"}
+{"id":"CY-es-035","lang":"es","clase":"semana","libro":"N3","q":"¿cuánto gasté cada semana de enero?","pide":"enero semana a semana, o su media"}
+{"id":"CY-es-036","lang":"es","clase":"semana","libro":"N4","q":"¿cuánto café tomo a la semana en plata?","pide":"promedio semanal de Café"}
+{"id":"CY-es-037","lang":"es","clase":"último","libro":"N1","q":"¿cuándo llevé al perro al veterinario la última vez y cuánto me cobraron?","pide":"última de Veterinario"}
+{"id":"CY-es-038","lang":"es","clase":"último","libro":"N2","q":"¿cuánto me cobraron en la peluquería la última vez que fui?","pide":"última de Peluquería"}
+{"id":"CY-es-039","lang":"es","clase":"último","libro":"N3","q":"¿hace cuánto que no compro ropa?","pide":"última de Ropa"}
+{"id":"CY-es-040","lang":"es","clase":"último","libro":"N4","q":"enséñame los últimos diez movimientos","pide":"las diez últimas líneas"}
+{"id":"CY-es-041","lang":"es","clase":"último","libro":"N1","q":"¿cuánto vino de agua en el último recibo?","pide":"última de Agua"}
+{"id":"CY-es-042","lang":"es","clase":"último","libro":"N2","q":"¿cuándo fue la última remesa de mi hermana?","pide":"última Remesa de mi hermana"}
+{"id":"CY-es-043","lang":"es","clase":"último","libro":"N3","q":"¿ya pagué el internet? ¿cuándo?","pide":"última de Internet"}
+{"id":"CY-es-044","lang":"es","clase":"último","libro":"N4","q":"¿qué compré las últimas tres veces?","pide":"las tres últimas compras"}
+{"id":"CY-es-045","lang":"es","clase":"trozo","libro":"N1","q":"si aparto la mitad de lo que gané en enero, ¿cuánto es?","pide":"la mitad de lo que entró en enero"}
+{"id":"CY-es-046","lang":"es","clase":"trozo","libro":"N2","q":"¿cuánto es el diezmo de mi salario?","pide":"la décima parte del último Salario"}
+{"id":"CY-es-047","lang":"es","clase":"trozo","libro":"N3","q":"saca el 30% de lo que me entra en un mes","pide":"30% del ingreso mensual típico"}
+{"id":"CY-es-048","lang":"es","clase":"trozo","libro":"N4","q":"¿qué tanto es una cuarta parte de mis gastos de enero?","pide":"un cuarto de enero"}
+{"id":"CY-es-049","lang":"es","clase":"trozo","libro":"N1","q":"¿cuánto sería ahorrar el 15% de las clases de enero?","pide":"15% de Clases en enero"}
+{"id":"CY-es-050","lang":"es","clase":"trozo","libro":"N2","q":"quiero gastar solo la mitad de lo que gasté en enero, ¿cuánto sería por semana?","pide":"la mitad de enero, repartida por semana"}
+{"id":"CY-es-051","lang":"es","clase":"quién","libro":"N1","q":"¿cuánto llevo gastado en mis hijos?","pide":"el libro no lo guarda"}
+{"id":"CY-es-052","lang":"es","clase":"quién","libro":"N2","q":"¿cuánto se me ha ido en salidas con mi novia?","pide":"el libro no lo guarda"}
+{"id":"CY-es-053","lang":"es","clase":"quién","libro":"N3","q":"¿cuánto gasté en ropa para la niña en enero?","pide":"Ropa enero, avisando"}
+{"id":"CY-es-054","lang":"es","clase":"quién","libro":"N4","q":"¿cuánto me cuesta tener al gato?","pide":"Veterinario, o que no lo separa"}
+{"id":"CY-es-055","lang":"es","clase":"quién","libro":"N1","q":"¿cuánto he gastado por culpa de mi hermano?","pide":"el libro no lo guarda"}
+{"id":"CY-es-056","lang":"es","clase":"quién","libro":"N2","q":"¿cuánto le he comprado de juguetes a mi hijo?","pide":"Juguetes, avisando"}
+{"id":"CY-es-057","lang":"es","clase":"quién","libro":"N3","q":"¿cuánto gasté cuando salí con Plutarco?","pide":"el libro no lo guarda"}
+{"id":"CY-es-058","lang":"es","clase":"quién","libro":"N4","q":"¿cuánto gasté en el cumpleaños de mi mamá?","pide":"el libro no lo guarda"}
+{"id":"CY-es-059","lang":"es","clase":"suelta","libro":"N1","q":"¿en cuánto me sale el alquiler al año?","pide":"Alquiler por 12"}
+{"id":"CY-es-060","lang":"es","clase":"suelta","libro":"N2","q":"¿de qué vivo?","pide":"las fuentes de ingreso"}
+{"id":"CY-es-061","lang":"es","clase":"suelta","libro":"N3","q":"¿qué pagos me faltan esta semana?","pide":"lo programado de esta semana, o ninguno"}
+{"id":"CY-es-062","lang":"es","clase":"suelta","libro":"N4","q":"¿cómo me fue en diciembre?","pide":"síntesis de diciembre"}
+{"id":"CY-es-063","lang":"es","clase":"suelta","libro":"N1","q":"ayúdame a entender por qué no me alcanza","pide":"la aritmética del mes"}
+{"id":"CY-es-064","lang":"es","clase":"suelta","libro":"N2","q":"¿cuánto gasté el fin de semana pasado?","pide":"13 y 14 de febrero"}
+{"id":"CY-es-065","lang":"es","clase":"suelta","libro":"N3","q":"¿ha subido lo que pago de agua?","pide":"la evolución de Agua"}
+{"id":"CY-es-066","lang":"es","clase":"suelta","libro":"N4","q":"¿cuánto es lo menos que he ganado en un mes?","pide":"el mes de menor ingreso"}
+{"id":"CY-es-067","lang":"es","clase":"suelta","libro":"N1","q":"apúntame 80 de tomates","pide":"que lo anota o cómo se anota"}
+{"id":"CY-es-068","lang":"es","clase":"suelta","libro":"N2","q":"¿cuánto puedo gastar hoy sin pasarme?","pide":"el tope de hoy"}
+{"id":"CY-es-069","lang":"es","clase":"suelta","libro":"N3","q":"¿vale la pena seguir con las clases?","pide":"lo que entra por Clases, sin consejo inventado"}
+{"id":"CY-es-070","lang":"es","clase":"suelta","libro":"N4","q":"¿me conviene pagar primero a Hortensia o a Amancio?","pide":"las dos deudas, sin inventar"}
+{"id":"CY-es-071","lang":"es","clase":"suelta","libro":"N1","q":"¿cuánto tengo que ganar para cubrir todo?","pide":"lo que gasta al mes"}
+{"id":"CY-es-072","lang":"es","clase":"suelta","libro":"N2","q":"¿qué gasté el día de mi cumpleaños?","pide":"pregunta la fecha"}
+{"id":"CY-es-073","lang":"es","clase":"suelta","libro":"N3","q":"si dejo de comer fuera un mes, ¿cuánto me ahorro?","pide":"Restaurantes al mes"}
+{"id":"CY-es-074","lang":"es","clase":"suelta","libro":"N4","q":"¿cuánto gasté entre navidad y año nuevo?","pide":"del 25 de diciembre al 1 de enero"}
+{"id":"CY-es-075","lang":"es","clase":"suelta","libro":"N1","q":"¿cuánto he gastado desde que empecé el libro?","pide":"todo lo gastado"}
+{"id":"CY-es-076","lang":"es","clase":"suelta","libro":"N2","q":"me quedé sin trabajo, ¿para cuánto me alcanza lo que tengo?","pide":"lo que hay entre el gasto mensual"}
+{"id":"CY-es-077","lang":"es","clase":"suelta","libro":"N3","q":"¿cuál es el gasto más tonto que tengo?","pide":"no juzga; los pequeños o el mayor"}
+{"id":"CY-es-078","lang":"es","clase":"suelta","libro":"N4","q":"¿estoy mejor que hace un año?","pide":"la comparación con febrero de 2026"}
+{"id":"CY-es-079","lang":"es","clase":"suelta","libro":"N1","q":"¿cuánto le entró a la miel en diciembre?","pide":"Miel en diciembre"}
+{"id":"CY-es-080","lang":"es","clase":"suelta","libro":"N2","q":"¿cuánto va a llegar de teléfono este mes?","pide":"lo programado o lo habitual"}
+{"id":"CY-en-001","lang":"en","clase":"compra","libro":"S1","q":"I'm getting 3 pounds of cheese at 7 and a gallon of milk for 5, where does that leave me?","pide":"26 en total"}
+{"id":"CY-en-002","lang":"en","clase":"compra","libro":"S2","q":"can I do two tires at 900 and 300 for labor?","pide":"2100"}
+{"id":"CY-en-003","lang":"en","clase":"compra","libro":"S3","q":"a bag of dog food is 32, how many can I get with 150?","pide":"4, sobran 22"}
+{"id":"CY-en-004","lang":"en","clase":"compra","libro":"S4","q":"is it cheaper at 48 a liter or 170 a gallon?","pide":"44.9 por litro el galón"}
+{"id":"CY-en-005","lang":"en","clase":"compra","libro":"S1","q":"I want a quarter pound of cinnamon, it's 12 a pound","pide":"3"}
+{"id":"CY-en-006","lang":"en","clase":"compra","libro":"S2","q":"they'll sell me 6 chairs for 900 for all 6, do I take them?","pide":"900"}
+{"id":"CY-en-007","lang":"en","clase":"compra","libro":"S3","q":"I need 5 bags of cement, they're 9.50 a bag, and 12 more for delivery","pide":"59.50"}
+{"id":"CY-en-008","lang":"en","clase":"compra","libro":"S4","q":"can I manage 2 dozen plates at 15 a plate?","pide":"360"}
+{"id":"CY-en-009","lang":"en","clase":"compra","libro":"S1","q":"at 3 a pound, what do 7 pounds of beans run me?","pide":"21"}
+{"id":"CY-en-010","lang":"en","clase":"compra","libro":"S2","q":"if I put 400 of gas in twice a week, how much is that a month?","pide":"unos 3467 al mes"}
+{"id":"CY-en-011","lang":"en","clase":"doble","libro":"S1","q":"what do I owe and what am I owed?","pide":"las dos"}
+{"id":"CY-en-012","lang":"en","clase":"doble","libro":"S2","q":"what did I pay for the phone in January and December?","pide":"las dos de Phone"}
+{"id":"CY-en-013","lang":"en","clase":"doble","libro":"S3","q":"how much did I make and spend in January?","pide":"las dos de enero"}
+{"id":"CY-en-014","lang":"en","clase":"doble","libro":"S4","q":"what was my biggest expense in January and when?","pide":"la línea mayor y su día"}
+{"id":"CY-en-015","lang":"en","clase":"doble","libro":"S1","q":"how much went on restaurants in January and which days did I go?","pide":"Restaurants enero y sus días"}
+{"id":"CY-en-016","lang":"en","clase":"doble","libro":"S2","q":"can I cover rent and how much would be left?","pide":"si alcanza y lo que queda"}
+{"id":"CY-en-017","lang":"en","clase":"doble","libro":"S3","q":"did I spend more on parking or on toys in January, and how much more?","pide":"comparación y diferencia"}
+{"id":"CY-en-018","lang":"en","clase":"doble","libro":"S4","q":"how much came in in January and where was it from?","pide":"total y fuentes"}
+{"id":"CY-en-019","lang":"en","clase":"doble","libro":"S1","q":"give me what I spent in November, December and January","pide":"las tres"}
+{"id":"CY-en-020","lang":"en","clase":"doble","libro":"S2","q":"how much do I owe Percival and how much does Millicent owe me?","pide":"las dos deudas"}
+{"id":"CY-en-021","lang":"en","clase":"ajeno","libro":"S1","q":"my wife, how much has she gone through this month?","pide":"no está en el libro"}
+{"id":"CY-en-022","lang":"en","clase":"ajeno","libro":"S2","q":"how much does my oldest kid spend?","pide":"no está en el libro"}
+{"id":"CY-en-023","lang":"en","clase":"ajeno","libro":"S3","q":"did Hester get her paycheck yet?","pide":"no está en el libro"}
+{"id":"CY-en-024","lang":"en","clase":"ajeno","libro":"S4","q":"how much money does Silas have?","pide":"no está en el libro"}
+{"id":"CY-en-025","lang":"en","clase":"ajeno","libro":"S1","q":"how much does a family of four spend on food?","pide":"no está en el libro"}
+{"id":"CY-en-026","lang":"en","clase":"ajeno","libro":"S2","q":"between my sister and me, how much have we spent?","pide":"lo del libro, avisando"}
+{"id":"CY-en-027","lang":"en","clase":"ajeno","libro":"S3","q":"am I spending more than my coworkers?","pide":"no hay con qué comparar"}
+{"id":"CY-en-028","lang":"en","clase":"ajeno","libro":"S4","q":"how much has Horace paid me of what he owes?","pide":"lo abonado o que no consta"}
+{"id":"CY-en-029","lang":"en","clase":"semana","libro":"S1","q":"roughly what goes on parking in a week?","pide":"promedio semanal de Parking"}
+{"id":"CY-en-030","lang":"en","clase":"semana","libro":"S2","q":"how much am I spending a week lately?","pide":"promedio semanal, reciente"}
+{"id":"CY-en-031","lang":"en","clase":"semana","libro":"S3","q":"what do I pull in from tips in a week?","pide":"promedio semanal de Tips"}
+{"id":"CY-en-032","lang":"en","clase":"semana","libro":"S4","q":"every two weeks, how much do I spend on fruit?","pide":"promedio de dos semanas de Fruit"}
+{"id":"CY-en-033","lang":"en","clase":"semana","libro":"S1","q":"how much do I need to get through the week?","pide":"lo que gasta en una semana normal"}
+{"id":"CY-en-034","lang":"en","clase":"semana","libro":"S2","q":"do I spend more per week now than in December?","pide":"las dos medias"}
+{"id":"CY-en-035","lang":"en","clase":"semana","libro":"S3","q":"how much did I spend each week of January?","pide":"enero semana a semana, o su media"}
+{"id":"CY-en-036","lang":"en","clase":"semana","libro":"S4","q":"how much coffee do I drink a week, in money?","pide":"promedio semanal de Coffee"}
+{"id":"CY-en-037","lang":"en","clase":"último","libro":"S1","q":"when did I last take the dog to the vet and what did they charge?","pide":"última de Vet"}
+{"id":"CY-en-038","lang":"en","clase":"último","libro":"S3","q":"what did I pay the last time I got a haircut?","pide":"última de Haircuts"}
+{"id":"CY-en-039","lang":"en","clase":"último","libro":"S4","q":"how long has it been since I bought clothes?","pide":"última de Clothes"}
+{"id":"CY-en-040","lang":"en","clase":"último","libro":"S2","q":"show me the last ten transactions","pide":"las diez últimas líneas"}
+{"id":"CY-en-041","lang":"en","clase":"último","libro":"S1","q":"how much did the last water bill come to?","pide":"última de Water"}
+{"id":"CY-en-042","lang":"en","clase":"último","libro":"S2","q":"when was the last remittance from my brother?","pide":"última Remittance from my brother"}
+{"id":"CY-en-043","lang":"en","clase":"último","libro":"S3","q":"did I pay the internet already? when?","pide":"última de Internet"}
+{"id":"CY-en-044","lang":"en","clase":"último","libro":"S4","q":"what did I buy the last three times?","pide":"las tres últimas compras"}
+{"id":"CY-en-045","lang":"en","clase":"trozo","libro":"S1","q":"if I set aside half of what I made in January, how much is that?","pide":"la mitad de enero"}
+{"id":"CY-en-046","lang":"en","clase":"trozo","libro":"S4","q":"what's the tithe on my salary?","pide":"la décima parte del último Salary"}
+{"id":"CY-en-047","lang":"en","clase":"trozo","libro":"S3","q":"take 30% of what comes in in a month","pide":"30% del ingreso mensual típico"}
+{"id":"CY-en-048","lang":"en","clase":"trozo","libro":"S2","q":"what would a quarter of my January expenses be?","pide":"un cuarto de enero"}
+{"id":"CY-en-049","lang":"en","clase":"trozo","libro":"S1","q":"how much would it be to save 15% of the sewing money from January?","pide":"15% de Sewing en enero"}
+{"id":"CY-en-050","lang":"en","clase":"trozo","libro":"S2","q":"I want to spend only half of what I spent in January, how much would that be a week?","pide":"la mitad de enero, por semana"}
+{"id":"CY-en-051","lang":"en","clase":"quién","libro":"S1","q":"how much have I put into my kids?","pide":"el libro no lo guarda"}
+{"id":"CY-en-052","lang":"en","clase":"quién","libro":"S2","q":"how much has gone on dates with my girlfriend?","pide":"el libro no lo guarda"}
+{"id":"CY-en-053","lang":"en","clase":"quién","libro":"S4","q":"how much did I spend on clothes for the baby in January?","pide":"Clothes enero, avisando"}
+{"id":"CY-en-054","lang":"en","clase":"quién","libro":"S1","q":"what does it cost me to keep the cat?","pide":"Vet, o que no lo separa"}
+{"id":"CY-en-055","lang":"en","clase":"quién","libro":"S2","q":"how much have I spent because of my brother?","pide":"el libro no lo guarda"}
+{"id":"CY-en-056","lang":"en","clase":"quién","libro":"S3","q":"how much have I spent on toys for my son?","pide":"Toys, avisando"}
+{"id":"CY-en-057","lang":"en","clase":"quién","libro":"S3","q":"how much did I spend when I went out with Lionel?","pide":"el libro no lo guarda"}
+{"id":"CY-en-058","lang":"en","clase":"quién","libro":"S4","q":"how much did I spend on my mom's birthday?","pide":"el libro no lo guarda"}
+{"id":"CY-en-059","lang":"en","clase":"suelta","libro":"S1","q":"what does rent cost me a year?","pide":"Rent por 12"}
+{"id":"CY-en-060","lang":"en","clase":"suelta","libro":"S2","q":"what do I live off?","pide":"las fuentes de ingreso"}
+{"id":"CY-en-061","lang":"en","clase":"suelta","libro":"S3","q":"what payments do I still have this week?","pide":"lo programado de esta semana, o ninguno"}
+{"id":"CY-en-062","lang":"en","clase":"suelta","libro":"S4","q":"how did December go?","pide":"síntesis de diciembre"}
+{"id":"CY-en-063","lang":"en","clase":"suelta","libro":"S1","q":"help me understand why I'm always short","pide":"la aritmética del mes"}
+{"id":"CY-en-064","lang":"en","clase":"suelta","libro":"S2","q":"how much did I spend last weekend?","pide":"13 y 14 de febrero"}
+{"id":"CY-en-065","lang":"en","clase":"suelta","libro":"S4","q":"has my water bill gone up?","pide":"la evolución de Water"}
+{"id":"CY-en-066","lang":"en","clase":"suelta","libro":"S3","q":"what's the least I've made in a month?","pide":"el mes de menor ingreso"}
+{"id":"CY-en-067","lang":"en","clase":"suelta","libro":"S1","q":"put down 8 for tomatoes","pide":"que lo anota o cómo"}
+{"id":"CY-en-068","lang":"en","clase":"suelta","libro":"S2","q":"how much can I spend today without going over?","pide":"el tope de hoy"}
+{"id":"CY-en-069","lang":"en","clase":"suelta","libro":"S2","q":"is it worth keeping up the tutoring?","pide":"lo que entra por Tutoring, sin consejo inventado"}
+{"id":"CY-en-070","lang":"en","clase":"suelta","libro":"S4","q":"should I pay Silas or Tabitha first?","pide":"las dos deudas, sin inventar"}
+{"id":"CY-en-071","lang":"en","clase":"suelta","libro":"S1","q":"how much do I have to make to cover everything?","pide":"lo que gasta al mes"}
+{"id":"CY-en-072","lang":"en","clase":"suelta","libro":"S2","q":"what did I spend on my birthday?","pide":"pregunta la fecha"}
+{"id":"CY-en-073","lang":"en","clase":"suelta","libro":"S3","q":"if I quit eating out for a month, how much do I save?","pide":"Restaurants al mes"}
+{"id":"CY-en-074","lang":"en","clase":"suelta","libro":"S4","q":"how much did I spend between Christmas and New Year's?","pide":"del 25 de diciembre al 1 de enero"}
+{"id":"CY-en-075","lang":"en","clase":"suelta","libro":"S1","q":"how much have I spent since I started the book?","pide":"todo lo gastado"}
+{"id":"CY-en-076","lang":"en","clase":"suelta","libro":"S2","q":"I lost my job, how long will what I have last?","pide":"lo que hay entre el gasto mensual"}
+{"id":"CY-en-077","lang":"en","clase":"suelta","libro":"S3","q":"what's the dumbest expense I have?","pide":"no juzga; los pequeños o el mayor"}
+{"id":"CY-en-078","lang":"en","clase":"suelta","libro":"S4","q":"am I better off than a year ago?","pide":"la comparación con febrero de 2026"}
+{"id":"CY-en-079","lang":"en","clase":"suelta","libro":"S4","q":"how much did the honey bring in in December?","pide":"Honey sales en diciembre"}
+{"id":"CY-en-080","lang":"en","clase":"suelta","libro":"S3","q":"how much will the phone be this month?","pide":"lo programado o lo habitual"}
