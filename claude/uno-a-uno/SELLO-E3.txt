@@ -1,0 +1,5 @@
+# Sello E3 · 2026-12-26T21:19:55Z · el examen, que faltaba en los sellos E y E2 (el armador paraba con un empate); antes de la pieza
+66291d99bc32cf56699294ec86c28b2534162d5ccea4781a0b54b48d3f034e4f  examen/armar-2.ts
+658410ee17af721ce2dda3282d578c2c83881e7fb81776534122fef843a86e14  examen/examen.jsonl
+f661268d8854e0bc2c958166bb629b426b67e27249ec69b1d56f04b44a323dbd  juez.ts
+63e0ce01aeaa5ab003a1c98c828ef6311dbba6751b862084d99632bdec19f411  juez.test.ts
