@@ -17,9 +17,7 @@ import androidx.glance.Image
 import androidx.glance.ImageProvider
 import androidx.glance.LocalContext
 import androidx.glance.LocalSize
-import androidx.glance.action.ActionParameterKey
 import androidx.glance.action.ActionParameters
-import androidx.glance.action.actionParametersOf
 import androidx.glance.action.clickable
 import androidx.glance.appwidget.action.ActionCallback
 import androidx.glance.appwidget.action.actionRunCallback
@@ -31,7 +29,6 @@ import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.cornerRadius
 import androidx.glance.appwidget.provideContent
 import androidx.glance.appwidget.updateAll
-import androidx.glance.layout.defaultWeight
 import androidx.glance.background
 import androidx.glance.layout.Alignment
 import androidx.glance.layout.Box
@@ -622,16 +619,18 @@ fun Torre(face: AsesorFace) {
 }
 
 /** El cierre de la respuesta (2b): la persona la vio y la torre vuelve
- *  al vistazo. Se guarda la marca de la respuesta cerrada, no un
- *  interruptor: la próxima respuesta, más nueva, se enseña sola. */
+ *  al vistazo. Se guarda la marca de la respuesta cerrada — la que la
+ *  foto trae en ese momento —, no un interruptor: la próxima respuesta,
+ *  más nueva, se enseña sola. */
 class RespuestaFuera : ActionCallback {
-    override suspend fun onAction(context: Context, appWidgetId: Int, parameters: ActionParameters) {
-        val at = parameters[AtKey] ?: ""
-        context.getSharedPreferences("faro-widget", Context.MODE_PRIVATE)
-            .edit().putString("aresp_vista", at).commit()
+    override suspend fun onAction(context: Context, glanceId: GlanceId, parameters: ActionParameters) {
+        val at = FaroWidgets.load(context)?.asesor?.respAt ?: ""
+        if (at.isNotEmpty()) {
+            context.getSharedPreferences("faro-widget", Context.MODE_PRIVATE)
+                .edit().putString("aresp_vista", at).commit()
+        }
         AsesorWidget().updateAll(context)
     }
-    companion object { val AtKey = ActionParameterKey<String>("respAt") }
 }
 
 /** La cara de la respuesta (2b, la escena de la maqueta v30): el eco de
@@ -650,8 +649,7 @@ private fun RespuestaCara(face: AsesorFace, p: Paleta) {
             )
             Box(
                 modifier = GlanceModifier.size(26.dp)
-                    .clickable(actionRunCallback<RespuestaFuera>(
-                        actionParametersOf(RespuestaFuera.AtKey to face.respAt))),
+                    .clickable(actionRunCallback<RespuestaFuera>()),
                 contentAlignment = Alignment.Center,
             ) {
                 Image(
