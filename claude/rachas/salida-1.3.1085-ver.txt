@@ -1,0 +1,29 @@
+ ! N3 ¿cuánto queda del mes? | trampa, antes: Te quedan -$191 para terminar el mes, ya con $60 reservados y la resta del mes en -$131: entraron $1,133 y salieron $1,264. Esa queda es parte de tu t | rachas · faltan: Faltan 11 días, sin contar hoy: el mes acaba el 28 de febrero de 2027.
+en 1 motor               {"mudo":11,"falso":13}
+en 2 quien-paga          {"mudo":14,"falso":8,"bien":2}
+en 3 con esto            {"bien":24}
+en 5 compra              {"bien":3}
+en 5 con                 {"bien":3}
+en 5 faltan              {"bien":2}
+en 5 llevo               {"bien":3}
+en 5 max                 {"bien":1}
+en 5 min                 {"bien":1}
+en 5 pordia              {"bien":1}
+en 5 racha               {"bien":3}
+en 5 sin                 {"bien":4}
+en 5 todos               {"bien":3}
+en 6 trampas             {"igual":22}
+es 1 motor               {"mudo":8,"falso":16}
+es 2 quien-paga          {"mudo":7,"falso":17}
+es 3 con esto            {"bien":24}
+es 5 compra              {"bien":3}
+es 5 con                 {"bien":3}
+es 5 faltan              {"bien":2}
+es 5 llevo               {"bien":3}
+es 5 max                 {"bien":1}
+es 5 min                 {"bien":1}
+es 5 pordia              {"bien":1}
+es 5 racha               {"bien":3}
+es 5 sin                 {"bien":4}
+es 5 todos               {"bien":3}
+es 6 trampas             {"igual":21,"cambia":1}
