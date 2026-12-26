@@ -1,0 +1,4 @@
+# Sello A · 2026-12-26T10:34:14Z · vocabulario y reglas; sin examen y sin pieza
+0ff83ed77a86c5135b8124051e570ddc874398bd56b7dfc730a34ffee5e1e9a7  REGLAS.md
+d5d35d755b668e500604de22845430299e3842a056864cba6658705d50027a4e  palabras.ts
+22e2dd0b0f38c065821c306f252cefd514debfc03b3a7f5883a5788c9ac72dfd  veta.json
