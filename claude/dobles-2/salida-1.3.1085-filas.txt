@@ -1,0 +1,3 @@
+ veto-remesas:V-es-0082 | ¿cuánto envié y cuánto recibí desde agosto? | fuera → fuera | motor: En agosto de 2026 entraron $1,407 (2 ingresos). → dobles-2: Entre agosto y noviembre de 2026 mandaste $404 en remesas: 4 envíos. En entre agosto y noviembre de 2026 entraron $5,670 (8 ingresos).
+ veto-remesas:V-es-0083 | ¿cuánto envié y cuánto recibí entre agosto y septiembre? | fuera → fuera | motor: En entre agosto y septiembre de 2026 entraron $4,556 (4 ingresos). → dobles-2: Entre agosto y septiembre de 2026 mandaste $534 en remesas: 5 envíos. En entre agosto y septiembre de 2026 entraron $4,556 (4 ingresos).
+14104 filas; cambian 2
