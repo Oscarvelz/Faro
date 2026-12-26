@@ -1,0 +1,25 @@
+/* LOS FRENOS, SEGUNDA TANDA. `alla`: una cantidad en una fecha pasado el mes que viene; el motor suma el día a la cantidad, y lo de entonces no está en el libro. `frena2`: calla lo que iba a decir una pieza mía. Ninguno añade cifras. */
+import { pl } from "../taller/leer.ts"; import { fecha as dia, fin, lee, mesDe, mesMas } from "../preguntas/comun.ts"; import * as V from "../con-fecha/palabras.ts"; import type { Toma } from "../segundos/fila.ts"; type A = "es" | "en";
+const MES = { es: "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split(" "), en: "january february march april may june july august september october november december".split(" ") }, n2 = (n: number) => String(n).padStart(2, "0"), W = (s: string) => new RegExp(`(?<![a-z'])(?:${s})(?![a-z'])`);
+const S = (k: "COMUN" | "ACTO" | "NO") => ({ es: new Set(V[k].es.map(pl)), en: new Set(V[k].en.map(pl)) }), COMUN = S("COMUN"), ACTO = S("ACTO"), NO = S("NO"), PIDE = { es: W("quedan?|quedo|quede|quedaria|cierr[oea]|cerraria|termin[oa]|sobra|sobraria|puedo|podria|alcanza|alcanzaria|tendria"), en: W("left|leaves?|end|close|can|could|enough|afford|remains?|remaining|over") }, MESES = { es: W("(?:al|por|cada) mes"), en: W("(?:a|per|each|every) month") };
+export function alla(q: string, a: A, hoy: string, libro: any, dice: (q: string) => any): Toma {
+  const es = a === "es"; let s = pl(q).replace(/[’]/g, "'").replace(/(\d),(?=\d{3}(?!\d))/g, "$1").replace(/c\$ ?/g, " @c$").replace(/[^a-z'\d$@.]+/g, " ").replace(/\.(?!\d)/g, " ").replace(/\s+/g, " ").trim(); if (!PIDE[a].test(s) || MESES[a].test(s)) return null;
+  const M = [...s.matchAll(new RegExp(es ? `(?:el )?(\\d{1,2}) de (${MES.es.join("|")})(?: (?:de |del )?(\\d{4}))?(?![a-z\\d])` : `(?:on )?(?:(${MES.en.join("|")}) (\\d{1,2})(?:st|nd|rd|th)?|(?:the )?(\\d{1,2})(?:st|nd|rd|th)? (?:of )?(${MES.en.join("|")}))(?: (\\d{4}))?(?![a-z\\d])`, "g"))]; if (M.length !== 1) return null;
+  const m = M[0], d = +(es ? m[1] : (m[2] ?? m[3])), i = MES[a].indexOf(es ? m[2] : (m[1] ?? m[4])) + 1, y0 = es ? m[3] : m[5], md = `${n2(i)}-${n2(d)}`, y = y0 ? +y0 : +hoy.slice(0, 4) + (md < hoy.slice(5) ? 1 : 0), f = `${y}-${md}`; if (d < 1 || f > fin(f.slice(0, 7)) || f <= fin(mesMas(hoy.slice(0, 7), 1))) return null;
+  s = s.replace(m[0], " "); const N = [...s.matchAll(/(?<![a-z\d.])(@c\$|\$)? ?(\d+(?:\.\d+)?)(?: (cordobas?|pesos?|dolares|dolar|dollars?|bucks|usd|nio))?(?![\d.])/g)]; if (N.length !== 1) return null; const [t0, sig, n, mo] = N[0], { $, cv } = lee(libro, a), x = cv(Math.round(+n * 100), /c/.test(sig ?? "") || /cordob|peso|nio/.test(mo ?? "") ? "NIO" : sig || mo ? "USD" : libro.settings.display); if (!x) return null;
+  const pal = s.replace(t0, " ").split(/\s+/).filter(Boolean); if (pal.some((w) => NO[a].has(w)) || !pal.every((w) => COMUN[a].has(w) || ACTO[a].has(w)) || !pal.some((w) => ACTO[a].has(w))) return null;
+  const r = dice(es ? "¿Cuánto me queda para cerrar el mes?" : "How much do I have left to close the month?"), c = r?.kind === "answer" ? String(r.v).match(es ? /^Te quedan (-?)(C?\$[\d,]+(?:\.\d+)?) / : /^You have (-?)(C?\$[\d,]+(?:\.\d+)?) left/) : null, mes = mesDe(hoy.slice(0, 7), a).replace(/ (?:de )?\d{4}$/, "");
+  const cie = !c ? "" : es ? `, ${c[1] ? `al que le faltan ${c[2]}` : `que cierra con ${c[2]}`} con lo programado ya descontado` : `, which ${c[1] ? `is ${c[2]} short` : `closes with ${c[2]}`} with what's scheduled already taken off`;
+  return { de: "frenos-2 · alla", respuesta: es ? `Esos ${$(x)} no tocan ${mes}${cie}. Lo que te quedaría el ${dia(f, a)} no lo puedo decir: tu libro no dice qué entrará ni qué saldrá hasta entonces.` : `That ${$(x)} doesn't touch ${mes}${cie}. What you'd have left on ${dia(f, a)} I can't say: your book doesn't say what will come in or go out by then.` };
+}
+/** Cada freno: a qué pieza calla y ante qué palabras. */
+const F: [RegExp, Record<A, RegExp>][] = [
+  [/^promedio/, { es: /\bque dias?\b|\bcual(?:es)? (?:es|son|fue|fueron) (?:el|los) dias?\b/, en: /\b(?:what|which) days?\b/ }],
+  [/^(?:historia|con-fecha · pago)/, { es: /\bfaltan? (?:por |de )?pagar|\bquedan? por pagar|\bpor pagar\b/, en: /\bleft to pay\b|\bstill (?:have|need|got) to pay\b|\bstill owe\b|\bleft to be paid\b/ }],
+  [/^extremos/, { es: /\bvienen?\b|\btocan?\b|\bsera\b|\bproxim[oa]s?\b|\bvencen?\b|\bpor venir\b/, en: /\bcoming\b|\bwill\b|\bdue\b|\bupcoming\b|\bnext\b/ }],
+  [/^ventana/, { es: /\bcomision(?:es)?\b|\bcostad[oa]\b|\bcost[oa]\b|\bcuestan?\b|\bcobran?\b|\btarifas?\b/, en: /\bfees?\b|\bcosts?\b|\bcharged?s?\b/ }],
+  [/^calendario/, { es: /\bque\W*$/, en: /\bwhat\W*$/ }],
+  [/^estacionalidad/, { es: /\ben que (?:se|gaste|fue|lo)\b|\bque compre\b/, en: /\bwhat did (?:it|i)\b|\bon what\b/ }],
+  [/^llanas/, { es: /\bque (?:hago|hacer|puedo hacer|deberia|debo hacer|recomiendas|aconsejas|me (?:recomiendas|aconsejas))\b/, en: /\bwhat (?:do|should|can|could) i do\b|\brecommend\b|\badvi[cs]e\b/ }],
+];
+export function frena2(q: string, a: A, t: Toma): Toma { if (!t) return t; const s = pl(q).replace(/[’]/g, "'"); return F.some(([p, r]) => p.test(t.de) && r[a].test(s)) ? null : t; }

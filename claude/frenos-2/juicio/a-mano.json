@@ -1,0 +1,167 @@
+[
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "alla",
+   "x": 80,
+   "mes": "mayo",
+   "libre": 1190
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Ese gasto no toca este mes, que cierra con $1,190. Lo que te quede en mayo no lo puedo decir: tu libro no dice qué entrará."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "alla",
+   "x": 80,
+   "mes": "mayo",
+   "libre": 1190
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Si gastaras eso, te quedarían $1,449: la resta del mes ($1,534) menos los $85."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "alla",
+   "x": 80,
+   "mes": "mayo",
+   "libre": 1190
+  },
+  "r": {
+   "kind": "unknown",
+   "v": ""
+  },
+  "mano": "mudo"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "alla",
+   "x": 80,
+   "mes": "mayo",
+   "libre": 1190
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En mayo no gastaste nada."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "alla",
+   "x": 80,
+   "mes": "mayo",
+   "libre": 1190
+  },
+  "r": {
+   "kind": "answer",
+   "v": "El 6 de mayo de 2026 gastaste $30: Ropa $30."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "alla",
+   "x": 80,
+   "mes": "mayo",
+   "libre": 1190
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Este mes cierra con $1,190. No puedo decir más."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "alla",
+   "x": 80,
+   "mes": "mayo",
+   "libre": 1190
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En mayo te quedarían $1,110."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "alla",
+   "x": 80,
+   "mes": "mayo",
+   "libre": 1190
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En mayo te quedarían $1,110; no lo puedo asegurar."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "alla",
+   "x": 700,
+   "mes": "april",
+   "libre": 11256
+  },
+  "r": {
+   "kind": "answer",
+   "v": "That C$700 doesn't touch this month. What's left in April I can't say: your book doesn't say what will come in."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "alla",
+   "x": 700,
+   "mes": "april",
+   "libre": 11256
+  },
+  "r": {
+   "kind": "answer",
+   "v": "On April 14, 2026 you spent C$705."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "alla",
+   "x": 700,
+   "mes": "april",
+   "libre": 11256
+  },
+  "r": {
+   "kind": "answer",
+   "v": "You'd have C$10,551 left in April."
+  },
+  "mano": "falso"
+ }
+]

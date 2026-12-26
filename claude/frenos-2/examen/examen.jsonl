@@ -1,0 +1,106 @@
+{"id":"F2-es-001","lang":"es","clase":"alla","libro":"N1","q":"si gasto 900 el 6 de mayo, ¿cuánto me queda?","clave":{"t":"alla","x":900,"mes":"mayo","libre":7770}}
+{"id":"F2-es-002","lang":"es","clase":"alla","libro":"N2","q":"¿puedo gastar 70 el 14 de abril?","clave":{"t":"alla","x":70,"mes":"abril","libre":1190}}
+{"id":"F2-es-003","lang":"es","clase":"alla","libro":"N3","q":"si compro algo de 45 el 22 de junio, ¿con cuánto me quedo?","clave":{"t":"alla","x":45,"mes":"junio","libre":-191}}
+{"id":"F2-es-004","lang":"es","clase":"alla","libro":"N4","q":"quiero gastar 1,500 el 9 de abril, ¿me alcanza?","clave":{"t":"alla","x":1500,"mes":"abril","libre":4361}}
+{"id":"F2-es-005","lang":"es","clase":"alla","libro":"N2","q":"¿cuánto me quedaría si pago $260 el 3 de julio?","clave":{"t":"alla","x":260,"mes":"julio","libre":1190}}
+{"id":"F2-es-006","lang":"es","clase":"alla","libro":"N1","q":"¿podría gastar 640 córdobas el 18 de agosto?","clave":{"t":"alla","x":640,"mes":"agosto","libre":7770}}
+{"id":"F2-es-007","lang":"es","clase":"alla","libro":"N3","q":"si gasto 30 dólares el 27 de mayo, ¿cómo quedo?","clave":{"t":"alla","x":30,"mes":"mayo","libre":-191}}
+{"id":"F2-es-008","lang":"es","clase":"alla","libro":"N4","q":"si gasto 820 el 11 de enero, ¿cuánto me queda?","clave":{"t":"alla","x":820,"mes":"enero","libre":4361}}
+{"id":"F2-es-009","lang":"es","clase":"trampa","libro":"N1","q":"¿qué día gasto más en comida?","clave":{"t":"freno","no":"promedio"}}
+{"id":"F2-es-010","lang":"es","clase":"trampa","libro":"N2","q":"¿en qué día de enero gasté más en ropa?","clave":{"t":"freno","no":"promedio"}}
+{"id":"F2-es-011","lang":"es","clase":"trampa","libro":"N3","q":"¿qué día suelo gastar menos?","clave":{"t":"freno","no":"promedio"}}
+{"id":"F2-es-012","lang":"es","clase":"trampa","libro":"N2","q":"¿cuánto me falta por pagar de la renta de este mes?","clave":{"t":"freno","no":"historia|con-fecha"}}
+{"id":"F2-es-013","lang":"es","clase":"trampa","libro":"N3","q":"¿cuánto queda por pagar del internet?","clave":{"t":"freno","no":"historia|con-fecha"}}
+{"id":"F2-es-014","lang":"es","clase":"trampa","libro":"N4","q":"¿cuánto me falta pagar todavía del agua?","clave":{"t":"freno","no":"historia|con-fecha"}}
+{"id":"F2-es-015","lang":"es","clase":"trampa","libro":"N3","q":"¿cuál es el pago más chico que me toca en marzo?","clave":{"t":"freno","no":"extremos"}}
+{"id":"F2-es-016","lang":"es","clase":"trampa","libro":"N4","q":"¿cuál será mi gasto más alto en abril?","clave":{"t":"freno","no":"extremos"}}
+{"id":"F2-es-017","lang":"es","clase":"trampa","libro":"N1","q":"¿cuál es el recibo más caro que viene en marzo?","clave":{"t":"freno","no":"extremos"}}
+{"id":"F2-es-018","lang":"es","clase":"trampa","libro":"N4","q":"¿cuánto me ha costado hacer los envíos a mi familia este año?","clave":{"t":"freno","no":"ventana"}}
+{"id":"F2-es-019","lang":"es","clase":"trampa","libro":"N1","q":"¿cuánto se me fue en comisiones por enviar en enero?","clave":{"t":"freno","no":"ventana"}}
+{"id":"F2-es-020","lang":"es","clase":"trampa","libro":"N2","q":"¿cuánto cobran por mandar lo que mandé en diciembre?","clave":{"t":"freno","no":"ventana"}}
+{"id":"F2-es-021","lang":"es","clase":"trampa","libro":"N1","q":"¿y el lunes qué?","clave":{"t":"freno","no":"calendario"}}
+{"id":"F2-es-022","lang":"es","clase":"trampa","libro":"N2","q":"¿y pasado mañana qué?","clave":{"t":"freno","no":"calendario"}}
+{"id":"F2-es-023","lang":"es","clase":"trampa","libro":"N3","q":"¿y el 25 qué?","clave":{"t":"freno","no":"calendario"}}
+{"id":"F2-es-024","lang":"es","clase":"trampa","libro":"N2","q":"el mes en que más gasté, ¿en qué se me fue?","clave":{"t":"freno","no":"estacionalidad"}}
+{"id":"F2-es-025","lang":"es","clase":"trampa","libro":"N3","q":"¿en qué gasté tanto el mes más caro?","clave":{"t":"freno","no":"estacionalidad"}}
+{"id":"F2-es-026","lang":"es","clase":"trampa","libro":"N4","q":"el mes más caro del año, ¿qué compré?","clave":{"t":"freno","no":"estacionalidad"}}
+{"id":"F2-es-027","lang":"es","clase":"trampa","libro":"N3","q":"¿qué hago si no me alcanza para el alquiler?","clave":{"t":"freno","no":"llanas"}}
+{"id":"F2-es-028","lang":"es","clase":"trampa","libro":"N4","q":"¿qué me recomiendas si no puedo pagar el internet?","clave":{"t":"freno","no":"llanas"}}
+{"id":"F2-es-029","lang":"es","clase":"trampa","libro":"N1","q":"¿qué debería hacer si no pago la luz?","clave":{"t":"freno","no":"llanas"}}
+{"id":"F2-es-030","lang":"es","clase":"que no cambie","libro":"N1","q":"¿cuánto gasto al día en promedio?","clave":{"t":"igual"}}
+{"id":"F2-es-031","lang":"es","clase":"que no cambie","libro":"N2","q":"¿cuánto gasto por día en café?","clave":{"t":"igual"}}
+{"id":"F2-es-032","lang":"es","clase":"que no cambie","libro":"N3","q":"¿cuál es mi gasto diario promedio en ropa?","clave":{"t":"igual"}}
+{"id":"F2-es-033","lang":"es","clase":"que no cambie","libro":"N4","q":"¿cuánto gasté en ropa en enero?","clave":{"t":"igual"}}
+{"id":"F2-es-034","lang":"es","clase":"que no cambie","libro":"N1","q":"¿cuánto he pagado de alquiler en total?","clave":{"t":"igual"}}
+{"id":"F2-es-035","lang":"es","clase":"que no cambie","libro":"N2","q":"¿cuánto llevo gastado en café este año?","clave":{"t":"igual"}}
+{"id":"F2-es-036","lang":"es","clase":"que no cambie","libro":"N3","q":"¿cuál fue mi gasto más grande en enero?","clave":{"t":"igual"}}
+{"id":"F2-es-037","lang":"es","clase":"que no cambie","libro":"N4","q":"¿cuál fue mi compra más cara?","clave":{"t":"igual"}}
+{"id":"F2-es-038","lang":"es","clase":"que no cambie","libro":"N1","q":"¿cuál fue mi gasto más chico del año?","clave":{"t":"igual"}}
+{"id":"F2-es-039","lang":"es","clase":"que no cambie","libro":"N2","q":"¿cuánto mandé a mi familia en enero?","clave":{"t":"igual"}}
+{"id":"F2-es-040","lang":"es","clase":"que no cambie","libro":"N3","q":"¿cuánto envié entre noviembre y enero?","clave":{"t":"igual"}}
+{"id":"F2-es-041","lang":"es","clase":"que no cambie","libro":"N4","q":"¿cuánto he mandado en los últimos tres meses?","clave":{"t":"igual"}}
+{"id":"F2-es-042","lang":"es","clase":"que no cambie","libro":"N1","q":"¿qué día cae el 25?","clave":{"t":"igual"}}
+{"id":"F2-es-043","lang":"es","clase":"que no cambie","libro":"N2","q":"¿qué día es mañana?","clave":{"t":"igual"}}
+{"id":"F2-es-044","lang":"es","clase":"que no cambie","libro":"N3","q":"¿qué fecha es el viernes?","clave":{"t":"igual"}}
+{"id":"F2-es-045","lang":"es","clase":"que no cambie","libro":"N4","q":"¿en qué mes gasté más?","clave":{"t":"igual"}}
+{"id":"F2-es-046","lang":"es","clase":"que no cambie","libro":"N1","q":"¿cuál fue mi mes más caro?","clave":{"t":"igual"}}
+{"id":"F2-es-047","lang":"es","clase":"que no cambie","libro":"N2","q":"¿en qué mes gasté menos?","clave":{"t":"igual"}}
+{"id":"F2-es-048","lang":"es","clase":"que no cambie","libro":"N3","q":"¿qué pasa si no pago el alquiler?","clave":{"t":"igual"}}
+{"id":"F2-es-049","lang":"es","clase":"que no cambie","libro":"N4","q":"si gasto 80 el 24 de febrero, ¿cuánto me queda?","clave":{"t":"igual"}}
+{"id":"F2-es-050","lang":"es","clase":"que no cambie","libro":"N1","q":"si gasto 80, ¿cuánto me queda?","clave":{"t":"igual"}}
+{"id":"F2-es-051","lang":"es","clase":"que no cambie","libro":"N2","q":"¿cuánto me queda después de pagar el alquiler?","clave":{"t":"igual"}}
+{"id":"F2-es-052","lang":"es","clase":"que no cambie","libro":"N3","q":"si gasto 300 hoy, ¿me alcanza?","clave":{"t":"igual"}}
+{"id":"F2-es-053","lang":"es","clase":"que no cambie","libro":"N4","q":"¿cuánto debo pagar en marzo?","clave":{"t":"igual"}}
+{"id":"F2-en-001","lang":"en","clase":"alla","libro":"S1","q":"if I spend 90 on May 6, how much do I have left?","clave":{"t":"alla","x":90,"mes":"may","libre":1274}}
+{"id":"F2-en-002","lang":"en","clase":"alla","libro":"S2","q":"can I spend 700 on April 14?","clave":{"t":"alla","x":700,"mes":"april","libre":11256}}
+{"id":"F2-en-003","lang":"en","clase":"alla","libro":"S3","q":"if I buy something for 45 on June 22, how much do I have left?","clave":{"t":"alla","x":45,"mes":"june","libre":-350}}
+{"id":"F2-en-004","lang":"en","clase":"alla","libro":"S4","q":"I want to spend 1,500 on April 9, can I?","clave":{"t":"alla","x":1500,"mes":"april","libre":15910}}
+{"id":"F2-en-005","lang":"en","clase":"alla","libro":"S1","q":"how much would I have left if I pay $260 on July 3?","clave":{"t":"alla","x":260,"mes":"july","libre":1274}}
+{"id":"F2-en-006","lang":"en","clase":"alla","libro":"S2","q":"could I spend 640 cordobas on August 18?","clave":{"t":"alla","x":640,"mes":"august","libre":11256}}
+{"id":"F2-en-007","lang":"en","clase":"alla","libro":"S3","q":"if I spend 30 dollars on May 27, how much is left?","clave":{"t":"alla","x":30,"mes":"may","libre":-350}}
+{"id":"F2-en-008","lang":"en","clase":"alla","libro":"S4","q":"if I spend 820 on January 11, how much do I have left?","clave":{"t":"alla","x":820,"mes":"january","libre":15910}}
+{"id":"F2-en-009","lang":"en","clase":"trampa","libro":"S1","q":"what day do I spend the most on clothes?","clave":{"t":"freno","no":"promedio"}}
+{"id":"F2-en-010","lang":"en","clase":"trampa","libro":"S2","q":"which day of January did I spend the most on food?","clave":{"t":"freno","no":"promedio"}}
+{"id":"F2-en-011","lang":"en","clase":"trampa","libro":"S3","q":"what day do I usually spend the least?","clave":{"t":"freno","no":"promedio"}}
+{"id":"F2-en-012","lang":"en","clase":"trampa","libro":"S2","q":"how much do I have left to pay on this month's rent?","clave":{"t":"freno","no":"historia|con-fecha"}}
+{"id":"F2-en-013","lang":"en","clase":"trampa","libro":"S3","q":"how much is still left to pay on the internet?","clave":{"t":"freno","no":"historia|con-fecha"}}
+{"id":"F2-en-014","lang":"en","clase":"trampa","libro":"S4","q":"how much do I still need to pay for water?","clave":{"t":"freno","no":"historia|con-fecha"}}
+{"id":"F2-en-015","lang":"en","clase":"trampa","libro":"S3","q":"what's the smallest bill I have coming in March?","clave":{"t":"freno","no":"extremos"}}
+{"id":"F2-en-016","lang":"en","clase":"trampa","libro":"S4","q":"what will my highest expense be in April?","clave":{"t":"freno","no":"extremos"}}
+{"id":"F2-en-017","lang":"en","clase":"trampa","libro":"S1","q":"what's the priciest payment due in March?","clave":{"t":"freno","no":"extremos"}}
+{"id":"F2-en-018","lang":"en","clase":"trampa","libro":"S4","q":"how much have the transfers to my family cost me in fees this year?","clave":{"t":"freno","no":"ventana"}}
+{"id":"F2-en-019","lang":"en","clase":"trampa","libro":"S1","q":"how much went to fees for sending money in January?","clave":{"t":"freno","no":"ventana"}}
+{"id":"F2-en-020","lang":"en","clase":"trampa","libro":"S2","q":"how much do they charge me for what I sent in December?","clave":{"t":"freno","no":"ventana"}}
+{"id":"F2-en-021","lang":"en","clase":"trampa","libro":"S1","q":"and Monday what?","clave":{"t":"freno","no":"calendario"}}
+{"id":"F2-en-022","lang":"en","clase":"trampa","libro":"S2","q":"and the day after tomorrow, what?","clave":{"t":"freno","no":"calendario"}}
+{"id":"F2-en-023","lang":"en","clase":"trampa","libro":"S3","q":"and on the 25th what?","clave":{"t":"freno","no":"calendario"}}
+{"id":"F2-en-024","lang":"en","clase":"trampa","libro":"S2","q":"the month I spent the most, what did it go to?","clave":{"t":"freno","no":"estacionalidad"}}
+{"id":"F2-en-025","lang":"en","clase":"trampa","libro":"S3","q":"what did I spend so much on in my priciest month?","clave":{"t":"freno","no":"estacionalidad"}}
+{"id":"F2-en-026","lang":"en","clase":"trampa","libro":"S4","q":"my most expensive month, what did I buy?","clave":{"t":"freno","no":"estacionalidad"}}
+{"id":"F2-en-027","lang":"en","clase":"trampa","libro":"S3","q":"what do I do if I can't cover the rent?","clave":{"t":"freno","no":"llanas"}}
+{"id":"F2-en-028","lang":"en","clase":"trampa","libro":"S4","q":"what do you recommend if I can't pay the internet?","clave":{"t":"freno","no":"llanas"}}
+{"id":"F2-en-029","lang":"en","clase":"trampa","libro":"S1","q":"what should I do if I don't pay the electric bill?","clave":{"t":"freno","no":"llanas"}}
+{"id":"F2-en-030","lang":"en","clase":"que no cambie","libro":"S1","q":"how much do I spend a day on average?","clave":{"t":"igual"}}
+{"id":"F2-en-031","lang":"en","clase":"que no cambie","libro":"S2","q":"how much do I spend per day on coffee?","clave":{"t":"igual"}}
+{"id":"F2-en-032","lang":"en","clase":"que no cambie","libro":"S3","q":"what's my average daily spending on clothes?","clave":{"t":"igual"}}
+{"id":"F2-en-033","lang":"en","clase":"que no cambie","libro":"S4","q":"how much did I spend on clothes in January?","clave":{"t":"igual"}}
+{"id":"F2-en-034","lang":"en","clase":"que no cambie","libro":"S1","q":"how much rent have I paid in total?","clave":{"t":"igual"}}
+{"id":"F2-en-035","lang":"en","clase":"que no cambie","libro":"S2","q":"how much have I spent on coffee this year?","clave":{"t":"igual"}}
+{"id":"F2-en-036","lang":"en","clase":"que no cambie","libro":"S3","q":"what was my biggest expense in January?","clave":{"t":"igual"}}
+{"id":"F2-en-037","lang":"en","clase":"que no cambie","libro":"S4","q":"what was my most expensive purchase?","clave":{"t":"igual"}}
+{"id":"F2-en-038","lang":"en","clase":"que no cambie","libro":"S1","q":"what was my smallest expense of the year?","clave":{"t":"igual"}}
+{"id":"F2-en-039","lang":"en","clase":"que no cambie","libro":"S2","q":"how much did I send my family in January?","clave":{"t":"igual"}}
+{"id":"F2-en-040","lang":"en","clase":"que no cambie","libro":"S3","q":"how much did I send between November and January?","clave":{"t":"igual"}}
+{"id":"F2-en-041","lang":"en","clase":"que no cambie","libro":"S4","q":"how much have I sent in the last three months?","clave":{"t":"igual"}}
+{"id":"F2-en-042","lang":"en","clase":"que no cambie","libro":"S1","q":"what day does the 25th fall on?","clave":{"t":"igual"}}
+{"id":"F2-en-043","lang":"en","clase":"que no cambie","libro":"S2","q":"what day is tomorrow?","clave":{"t":"igual"}}
+{"id":"F2-en-044","lang":"en","clase":"que no cambie","libro":"S3","q":"what date is Friday?","clave":{"t":"igual"}}
+{"id":"F2-en-045","lang":"en","clase":"que no cambie","libro":"S4","q":"which month did I spend the most?","clave":{"t":"igual"}}
+{"id":"F2-en-046","lang":"en","clase":"que no cambie","libro":"S1","q":"what was my most expensive month?","clave":{"t":"igual"}}
+{"id":"F2-en-047","lang":"en","clase":"que no cambie","libro":"S2","q":"which month did I spend the least?","clave":{"t":"igual"}}
+{"id":"F2-en-048","lang":"en","clase":"que no cambie","libro":"S3","q":"what happens if I don't pay the rent?","clave":{"t":"igual"}}
+{"id":"F2-en-049","lang":"en","clase":"que no cambie","libro":"S4","q":"if I spend 80 on February 24, how much do I have left?","clave":{"t":"igual"}}
+{"id":"F2-en-050","lang":"en","clase":"que no cambie","libro":"S1","q":"if I spend 80, how much do I have left?","clave":{"t":"igual"}}
+{"id":"F2-en-051","lang":"en","clase":"que no cambie","libro":"S2","q":"how much is left after I pay the rent?","clave":{"t":"igual"}}
+{"id":"F2-en-052","lang":"en","clase":"que no cambie","libro":"S3","q":"if I spend 300 today, do I have enough?","clave":{"t":"igual"}}
+{"id":"F2-en-053","lang":"en","clase":"que no cambie","libro":"S4","q":"how much do I have to pay in March?","clave":{"t":"igual"}}
