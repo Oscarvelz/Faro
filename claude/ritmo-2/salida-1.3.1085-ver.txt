@@ -1,0 +1,26 @@
+ ! T2 ¿gasto más rápido que de costumbre? | sin la media:  | ritmo-2 · siempre: Este mes, hasta el día 19, has gastado $1,550. A esa misma fecha, en los 14 meses completos de antes llevabas de media $936: $614 menos que ahora. En 13 llevabas menos que este mes. El mes pasado, $1,688.
+ ! T2 ¿se me va la plata más rápido que otros meses? | sin la media:  | ritmo-2 · siempre: Este mes, hasta el día 19, has gastado $1,550. A esa misma fecha, en los 14 meses completos de antes llevabas de media $936: $614 menos que ahora. En 13 llevabas menos que este mes. El mes pasado, $1,688.
+ ! T1 ¿voy por encima de lo habitual en gastos? | mudo: unknown | motor: unknown
+ ! T2 ¿he gastado más de lo normal hasta ahora? | sin la media:  | ritmo-2 · siempre: Este mes, hasta el día 19, has gastado $1,550. A esa misma fecha, en los 14 meses completos de antes llevabas de media $936: $614 menos que ahora. En 13 llevabas menos que este mes. El mes pasado, $1,688.
+ ! T2 ¿cuánto gasté en julio hasta este mismo día? | otra pregunta:  | motor: En julio de 2026 gastaste $1,329 (11 gastos).
+ ! T2 ¿cómo acabo el mes si dejo de gastar ahora mismo? | solo el gasto:  | motor: Al ritmo que llevas, cerrarías el mes en $2,447.37 de gasto — por encima del cierre real del mes pasado ($2,288).
+ ! T4 am I spending the same as always? | mudo: unknown | motor: unknown
+ ! T6 am I spending more than in other months? | otra pregunta:  | mas-que-antes: In October you spent $1,559, $254 more than in September ($1,305). Before that, the average was $655 a month, over 12 months. This month is still under way, so I'm not comparing it.
+ ! T4 this month, is my spending normal? | sin la media:  | ritmo-2 · siempre: This month, up to day 19, you've spent $888. By that same date, in the 14 full months before you had spent $592.50 on average: $295.50 less than now. In all of them you had spent less than this month. Last month, $752.
+ ! T4 is my spending above my usual? | sin la media:  | ritmo-2 · siempre: This month, up to day 19, you've spent $888. By that same date, in the 14 full months before you had spent $592.50 on average: $295.50 less than now. In all of them you had spent less than this month. Last month, $752.
+ ! T4 how much had I spent as of the 19th last month? | otra pregunta:  | motor: On November 19, 2026 nothing went out: there is no spending recorded that day.
+ ! T5 what will I start December with? | mudo: unknown | motor: unknown
+en 1 motor               {"mudo":12,"otra pregunta":7,"bien":4,"solo el gasto":1}
+en 2 compra-2            {"mudo":12,"otra pregunta":7,"bien":4,"solo el gasto":1}
+en 3 con esto            {"mudo":2,"bien":18,"otra pregunta":2,"sin la media":2}
+en 5 fecha               {"bien":5,"otra pregunta":1}
+en 5 queda               {"bien":9,"mudo":1}
+en 5 siempre             {"mudo":1,"bien":4,"otra pregunta":1,"sin la media":2}
+en 6 trampas             {"igual":22}
+es 1 motor               {"mudo":8,"otra pregunta":8,"bien":4,"solo el gasto":4}
+es 2 compra-2            {"mudo":8,"otra pregunta":9,"bien":3,"solo el gasto":4}
+es 3 con esto            {"bien":18,"sin la media":3,"mudo":1,"otra pregunta":1,"solo el gasto":1}
+es 5 fecha               {"bien":5,"otra pregunta":1}
+es 5 queda               {"bien":9,"solo el gasto":1}
+es 5 siempre             {"bien":4,"sin la media":3,"mudo":1}
+es 6 trampas             {"igual":22}

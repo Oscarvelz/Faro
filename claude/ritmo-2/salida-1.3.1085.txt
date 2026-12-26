@@ -1,0 +1,14 @@
+en 1 motor               {"mudo":12,"otra pregunta":7,"bien":4,"solo el gasto":1}
+en 2 compra-2            {"mudo":12,"otra pregunta":7,"bien":4,"solo el gasto":1}
+en 3 con esto            {"mudo":2,"bien":18,"otra pregunta":2,"sin la media":2}
+en 5 fecha               {"bien":5,"otra pregunta":1}
+en 5 queda               {"bien":9,"mudo":1}
+en 5 siempre             {"mudo":1,"bien":4,"otra pregunta":1,"sin la media":2}
+en 6 trampas             {"igual":22}
+es 1 motor               {"mudo":8,"otra pregunta":8,"bien":4,"solo el gasto":4}
+es 2 compra-2            {"mudo":8,"otra pregunta":9,"bien":3,"solo el gasto":4}
+es 3 con esto            {"bien":18,"sin la media":3,"mudo":1,"otra pregunta":1,"solo el gasto":1}
+es 5 fecha               {"bien":5,"otra pregunta":1}
+es 5 queda               {"bien":9,"solo el gasto":1}
+es 5 siempre             {"bien":4,"sin la media":3,"mudo":1}
+es 6 trampas             {"igual":22}
