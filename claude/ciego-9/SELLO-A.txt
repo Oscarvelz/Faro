@@ -1,0 +1,9 @@
+# Sello A · 2026-12-26T16:59:31Z · reglas, examen, corredor y pronóstico, antes de correr
+e13e607b1fcd54abbb82b378951d2a4ec73a613082ca7eaa6c42703b00110604  REGLAS.md
+25ce04a2b45d401d45ef7c441f09d5b0d141944952a52f67bdbf834de4f63860  PRONOSTICO.md
+280f9e00f9fb869b953a5f0a040322101d9a32763262a2b8b3569322b4bf57c8  examen/armar.ts
+71fa2231e3dc1e882860ad66a7a1f5ca843f2f61568578ac1bd31315a0570cef  examen/examen.jsonl
+45a0fba4d4ad0b47dccd0aaac981ea22cccf77457c13b911e69e1c6715e09e93  corre.ts
+7a3e1eb726ea658111ed2e01961af4d23818be22cbd66e4ca4d600b1fbffee66  veta.json
+9fd87c87b4f449cfd3efcd2cfa6be0882cba22ad5ff689e46e54377d7a87f88c  ../kilos-3/junto.ts
+30aad303cccd7ccfdd002056af2a83cb4055a5ee486ceb4d48fc5cd19742b842  ../kilos-3/pieza.ts
