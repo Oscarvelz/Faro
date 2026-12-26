@@ -1,0 +1,4 @@
+/* TODO LO PROPUESTO, JUNTO, con `ha-subido` delante de ../suma-ciega/junto.ts. Hace falta ../lineas-2/hook.mjs. */
+import type { Toma } from "../segundos/fila.ts"; import { trozos } from "../dobles-2/pieza.ts"; import { Charla66, junto66 } from "../suma-ciega/junto.ts"; import { haSubido } from "./pieza.ts"; type A = "es" | "en"; type Z = { r: any; de: string; entera?: string };
+export function junto67(q: string, a: A, h: string, l: any, dice: (q: string) => any): Toma { return (trozos(q, a) ? null : haSubido(q, a, h, l)) ?? junto66(q, a, h, l, dice); }
+export class Charla67 extends Charla66 { turno(q: string): Z { const s = this as any, x = s.modo === "todo" && !trozos(q, s.a) ? (haSubido(q, s.a, s.h, s.l) as any) : null; if (!x) return super.turno(q); s.ult = null; s.compra = null; s.duda = null; s.espera = false; const r = { via: "pieza", kind: "answer", v: x.respuesta }; s.hilo.anota(q, r); return { r, de: x.de }; } }

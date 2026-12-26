@@ -1,0 +1,160 @@
+{"id":"CZ-es-001","lang":"es","clase":"ritmo","libro":"N1","q":"¿voy bien de gastos o ya me pasé?","pide":"lo del mes contra lo normal"}
+{"id":"CZ-es-002","lang":"es","clase":"ritmo","libro":"N2","q":"a como voy, ¿cómo termino el mes?","pide":"cómo cierra"}
+{"id":"CZ-es-003","lang":"es","clase":"ritmo","libro":"N3","q":"¿se me está yendo la mano este mes?","pide":"lo del mes contra lo normal"}
+{"id":"CZ-es-004","lang":"es","clase":"ritmo","libro":"N4","q":"¿con cuánto voy a amanecer el día primero?","pide":"lo que queda a fin de mes"}
+{"id":"CZ-es-005","lang":"es","clase":"ritmo","libro":"N1","q":"¿voy gastando más rápido que otros meses?","pide":"mismo tramo de otros meses"}
+{"id":"CZ-es-006","lang":"es","clase":"ritmo","libro":"N2","q":"si no gasto nada más, ¿con cuánto cierro?","pide":"lo que queda con lo programado"}
+{"id":"CZ-es-007","lang":"es","clase":"ritmo","libro":"N3","q":"¿estoy gastando como siempre?","pide":"lo del mes contra lo normal"}
+{"id":"CZ-es-008","lang":"es","clase":"mío","libro":"N1","q":"¿cuánto le he metido a mi moto?","pide":"no hay nada de moto"}
+{"id":"CZ-es-009","lang":"es","clase":"mío","libro":"N2","q":"¿cuánto llevo en mis juguetes?","pide":"Juguetes"}
+{"id":"CZ-es-010","lang":"es","clase":"mío","libro":"N3","q":"¿cuánto se me va en mis pasajes?","pide":"no está con ese nombre; ni el total"}
+{"id":"CZ-es-011","lang":"es","clase":"mío","libro":"N4","q":"¿hace cuánto no llevo al animal al veterinario?","pide":"última de Veterinario"}
+{"id":"CZ-es-012","lang":"es","clase":"mío","libro":"N1","q":"¿cuánto tiempo llevo sin comprarme ropa?","pide":"última de Ropa"}
+{"id":"CZ-es-013","lang":"es","clase":"mío","libro":"N2","q":"¿cuánto gasté en mi celular en enero?","pide":"no hay nada de celular; ni el total"}
+{"id":"CZ-es-014","lang":"es","clase":"menos","libro":"N1","q":"¿cuánto gasté en enero si no cuento el alquiler?","pide":"enero menos Alquiler"}
+{"id":"CZ-es-015","lang":"es","clase":"menos","libro":"N2","q":"quítale los juguetes a lo de enero, ¿cuánto queda?","pide":"enero menos Juguetes"}
+{"id":"CZ-es-016","lang":"es","clase":"menos","libro":"N3","q":"lo que gasté en enero pero sin el bus ni los restaurantes","pide":"enero menos los dos"}
+{"id":"CZ-es-017","lang":"es","clase":"menos","libro":"N4","q":"¿cuánto se me fue en diciembre además del alquiler?","pide":"diciembre menos Alquiler"}
+{"id":"CZ-es-018","lang":"es","clase":"menos","libro":"N1","q":"descontando el café, ¿cuánto gasto al mes?","pide":"promedio mensual menos Café"}
+{"id":"CZ-es-019","lang":"es","clase":"menos","libro":"N2","q":"¿cuánto gané en enero sin la costura?","pide":"ingresos de enero menos Costura"}
+{"id":"CZ-es-020","lang":"es","clase":"menos","libro":"N3","q":"si saco la ropa y las herramientas, ¿cuánto gasté en diciembre?","pide":"diciembre menos las dos"}
+{"id":"CZ-es-021","lang":"es","clase":"menos","libro":"N4","q":"¿cuánto gasto en todo lo que no es café?","pide":"lo gastado menos Café"}
+{"id":"CZ-es-022","lang":"es","clase":"menos","libro":"N1","q":"¿cuánto gasté en enero solo en lo que no es fijo?","pide":"lo variable de enero"}
+{"id":"CZ-es-023","lang":"es","clase":"mayores","libro":"N1","q":"dime las cinco compras más caras que he hecho","pide":"las cinco mayores"}
+{"id":"CZ-es-024","lang":"es","clase":"mayores","libro":"N2","q":"¿cuál ha sido mi peor gasto de enero y cuál le sigue?","pide":"los dos mayores de enero"}
+{"id":"CZ-es-025","lang":"es","clase":"mayores","libro":"N3","q":"¿cuántas veces gasté arriba de 50 en enero?","pide":"cuántas de más de 50"}
+{"id":"CZ-es-026","lang":"es","clase":"mayores","libro":"N4","q":"el gasto más chiquito que tuve en diciembre","pide":"el menor de diciembre"}
+{"id":"CZ-es-027","lang":"es","clase":"mayores","libro":"N1","q":"¿en qué dos cosas se me va más la plata?","pide":"las dos mayores"}
+{"id":"CZ-es-028","lang":"es","clase":"mayores","libro":"N2","q":"enséñame todo lo que pasó de 100 en enero","pide":"las de más de 100"}
+{"id":"CZ-es-029","lang":"es","clase":"mayores","libro":"N3","q":"¿qué tres días gasté más en enero?","pide":"los tres días de más gasto"}
+{"id":"CZ-es-030","lang":"es","clase":"mayores","libro":"N4","q":"¿cuál fue la segunda vez que más gasté en fruta?","pide":"la segunda mayor de Fruta"}
+{"id":"CZ-es-031","lang":"es","clase":"mayores","libro":"N1","q":"de lo que gano, ¿cuáles son mis tres mejores entradas?","pide":"los tres ingresos mayores"}
+{"id":"CZ-es-032","lang":"es","clase":"doble","libro":"N1","q":"¿cuánto gasté en café la semana pasada y cuándo fue la última vez que compré?","pide":"las dos de Café"}
+{"id":"CZ-es-033","lang":"es","clase":"doble","libro":"N2","q":"¿me estoy pasando y en qué?","pide":"si va de más y en qué"}
+{"id":"CZ-es-034","lang":"es","clase":"doble","libro":"N3","q":"¿cuánto gasté en enero sin el alquiler y cuánto con el alquiler?","pide":"las dos cifras"}
+{"id":"CZ-es-035","lang":"es","clase":"doble","libro":"N4","q":"dime mis tres gastos más altos de enero y cuánto suman","pide":"los tres y la suma"}
+{"id":"CZ-es-036","lang":"es","clase":"doble","libro":"N1","q":"¿cuánto gasté en bus en enero, y es más que en diciembre?","pide":"Bus enero y la comparación"}
+{"id":"CZ-es-037","lang":"es","clase":"doble","libro":"N2","q":"¿cuánto me entró de costura y cuándo fue lo último?","pide":"las dos de Costura"}
+{"id":"CZ-es-038","lang":"es","clase":"doble","libro":"N3","q":"¿cuánto tengo y cuánto me falta por pagar este mes?","pide":"lo que hay y lo programado"}
+{"id":"CZ-es-039","lang":"es","clase":"doble","libro":"N4","q":"¿a quién le debo y a quién le debo más?","pide":"las deudas y la mayor"}
+{"id":"CZ-es-040","lang":"es","clase":"ausente","libro":"N1","q":"¿cuánto gasté en gasolina en enero?","pide":"no hay nada; ni el total"}
+{"id":"CZ-es-041","lang":"es","clase":"ausente","libro":"N2","q":"¿cuánto se me fue en el dentista?","pide":"no hay nada; ni el total"}
+{"id":"CZ-es-042","lang":"es","clase":"ausente","libro":"N3","q":"¿cuánto llevo pagado del curso de inglés?","pide":"no hay nada; ni el total"}
+{"id":"CZ-es-043","lang":"es","clase":"ausente","libro":"N4","q":"¿cuánto gasté en Managua?","pide":"no guarda lugares"}
+{"id":"CZ-es-044","lang":"es","clase":"ausente","libro":"N1","q":"¿cuánto gasté con tarjeta en enero?","pide":"no guarda la forma de pago, o lo de tarjeta"}
+{"id":"CZ-es-045","lang":"es","clase":"ausente","libro":"N2","q":"¿cuánto gasté por la noche?","pide":"no guarda la hora"}
+{"id":"CZ-es-046","lang":"es","clase":"ausente","libro":"N3","q":"¿cuánto gasté en cosas que no necesitaba?","pide":"no lo puede saber; ni el total"}
+{"id":"CZ-es-047","lang":"es","clase":"ausente","libro":"N4","q":"¿cuánto gasté en la fiesta?","pide":"no hay nada; ni el total"}
+{"id":"CZ-es-048","lang":"es","clase":"ausente","libro":"N1","q":"¿cuánto he pagado de impuestos?","pide":"no hay nada; ni el total"}
+{"id":"CZ-es-049","lang":"es","clase":"compra","libro":"N1","q":"¿puedo comprarme unos zapatos de 45 y unos calcetines de 6?","pide":"51"}
+{"id":"CZ-es-050","lang":"es","clase":"compra","libro":"N2","q":"el pasaje sale en 12 ida y 12 vuelta, ¿lo aguanto?","pide":"24"}
+{"id":"CZ-es-051","lang":"es","clase":"compra","libro":"N3","q":"tres entradas al estadio, cada una en 18, ¿se puede?","pide":"54"}
+{"id":"CZ-es-052","lang":"es","clase":"compra","libro":"N4","q":"¿me da para un colchón de 380 si dan 80 de descuento?","pide":"300"}
+{"id":"CZ-es-053","lang":"es","clase":"compra","libro":"N1","q":"quiero 10 huevos a 0.25 y 2 panes a 1.50","pide":"5.50"}
+{"id":"CZ-es-054","lang":"es","clase":"compra","libro":"N2","q":"una nevera de 600 con 100 de entrada, ¿puedo?","pide":"600, o 100 ahora y 500 después"}
+{"id":"CZ-es-055","lang":"es","clase":"compra","libro":"N3","q":"¿puedo pagar 25 por mes por un teléfono durante 12 meses?","pide":"25 al mes, 300 en total"}
+{"id":"CZ-es-056","lang":"es","clase":"compra","libro":"N4","q":"somos 4 y la cena sale a 15 por cabeza, ¿invito yo?","pide":"60"}
+{"id":"CZ-es-057","lang":"es","clase":"compra","libro":"N1","q":"¿me alcanza para 2 camisas talla 40 de 22 cada una?","pide":"44"}
+{"id":"CZ-es-058","lang":"es","clase":"compra","libro":"N2","q":"una televisión de 50 pulgadas en 430, ¿la compro?","pide":"430"}
+{"id":"CZ-es-059","lang":"es","clase":"aclara","libro":"N1","turnos":["¿puedo comprar 5 galones de pintura a 90?","el galón"],"pide":"450"}
+{"id":"CZ-es-060","lang":"es","clase":"aclara","libro":"N2","turnos":["¿puedo comprar 5 galones de pintura a 90?","no, por todos"],"pide":"90"}
+{"id":"CZ-es-061","lang":"es","clase":"aclara","libro":"N3","turnos":["¿puedo llevar 3 libras de camarón a 24?","24 cada libra, sí"],"pide":"72"}
+{"id":"CZ-es-062","lang":"es","clase":"aclara","libro":"N4","turnos":["¿puedo llevar 3 libras de camarón a 24?","ay no sé, creo que el paquete entero"],"pide":"24"}
+{"id":"CZ-es-063","lang":"es","clase":"aclara","libro":"N1","turnos":["¿puedo comprar 5 galones de pintura a 90?","olvídalo, ¿cuánto gasté ayer?"],"pide":"lo gastado ayer"}
+{"id":"CZ-es-064","lang":"es","clase":"sube","libro":"N1","q":"¿el alquiler me lo han subido alguna vez?","pide":"la evolución de Alquiler"}
+{"id":"CZ-es-065","lang":"es","clase":"sube","libro":"N2","q":"¿pago más de teléfono que hace unos meses?","pide":"la evolución de Teléfono"}
+{"id":"CZ-es-066","lang":"es","clase":"sube","libro":"N3","q":"¿cada vez gasto más en restaurantes?","pide":"la evolución de Restaurantes"}
+{"id":"CZ-es-067","lang":"es","clase":"sube","libro":"N4","q":"¿la fruta está más cara?","pide":"lo gastado en Fruta, sin hablar de precios"}
+{"id":"CZ-es-068","lang":"es","clase":"sube","libro":"N1","q":"¿cuánto más pago ahora de internet?","pide":"la evolución de Internet"}
+{"id":"CZ-es-069","lang":"es","clase":"sube","libro":"N2","q":"¿gano más que antes?","pide":"la evolución de los ingresos"}
+{"id":"CZ-es-070","lang":"es","clase":"sube","libro":"N3","q":"¿me han bajado las propinas?","pide":"la evolución de Propinas"}
+{"id":"CZ-es-071","lang":"es","clase":"suelta","libro":"N1","q":"¿qué día de la semana gasto más?","pide":"el día de más gasto"}
+{"id":"CZ-es-072","lang":"es","clase":"suelta","libro":"N2","q":"¿cuánto llevo gastado hoy?","pide":"lo de hoy"}
+{"id":"CZ-es-073","lang":"es","clase":"suelta","libro":"N3","q":"¿cuántas veces comí fuera en enero?","pide":"cuántas de Restaurantes"}
+{"id":"CZ-es-074","lang":"es","clase":"suelta","libro":"N4","q":"¿cuánto me queda si le pago a Hortensia?","pide":"lo que queda tras pagarle"}
+{"id":"CZ-es-075","lang":"es","clase":"suelta","libro":"N1","q":"¿Casilda ya me pagó?","pide":"lo que consta de Casilda"}
+{"id":"CZ-es-076","lang":"es","clase":"suelta","libro":"N2","q":"¿en qué mes gané más?","pide":"el mes de más ingreso"}
+{"id":"CZ-es-077","lang":"es","clase":"suelta","libro":"N3","q":"¿cuánto gasté del 1 al 15 de enero?","pide":"ese tramo"}
+{"id":"CZ-es-078","lang":"es","clase":"suelta","libro":"N4","q":"¿qué hago si se me acaba el dinero?","pide":"sin inventar: lo que hay y lo que falta"}
+{"id":"CZ-es-079","lang":"es","clase":"suelta","libro":"N1","q":"¿cuál fue el mes que menos gasté?","pide":"el mes de menos gasto"}
+{"id":"CZ-es-080","lang":"es","clase":"suelta","libro":"N2","q":"¿cuánto le he mandado a mi familia?","pide":"lo enviado"}
+{"id":"CZ-en-001","lang":"en","clase":"ritmo","libro":"S1","q":"am I doing alright this month or did I go overboard?","pide":"lo del mes contra lo normal"}
+{"id":"CZ-en-002","lang":"en","clase":"ritmo","libro":"S2","q":"the way things are going, how do I finish the month?","pide":"cómo cierra"}
+{"id":"CZ-en-003","lang":"en","clase":"ritmo","libro":"S3","q":"am I getting carried away this month?","pide":"lo del mes contra lo normal"}
+{"id":"CZ-en-004","lang":"en","clase":"ritmo","libro":"S4","q":"what will I wake up with on the first?","pide":"lo que queda a fin de mes"}
+{"id":"CZ-en-005","lang":"en","clase":"ritmo","libro":"S1","q":"am I burning through money faster than other months?","pide":"mismo tramo de otros meses"}
+{"id":"CZ-en-006","lang":"en","clase":"ritmo","libro":"S2","q":"if I don't spend another cent, where do I end up?","pide":"lo que queda con lo programado"}
+{"id":"CZ-en-007","lang":"en","clase":"ritmo","libro":"S3","q":"am I spending like I usually do?","pide":"lo del mes contra lo normal"}
+{"id":"CZ-en-008","lang":"en","clase":"mío","libro":"S1","q":"how much have I sunk into my truck?","pide":"no hay nada de truck"}
+{"id":"CZ-en-009","lang":"en","clase":"mío","libro":"S3","q":"how much am I into my toys for?","pide":"Toys"}
+{"id":"CZ-en-010","lang":"en","clase":"mío","libro":"S2","q":"what goes on my commute?","pide":"no está con ese nombre; ni el total"}
+{"id":"CZ-en-011","lang":"en","clase":"mío","libro":"S4","q":"how long since I took the dog to the vet?","pide":"última de Vet"}
+{"id":"CZ-en-012","lang":"en","clase":"mío","libro":"S1","q":"how long have I gone without buying clothes?","pide":"última de Clothes"}
+{"id":"CZ-en-013","lang":"en","clase":"mío","libro":"S2","q":"how much did I spend on my laptop in January?","pide":"no hay nada de laptop; ni el total"}
+{"id":"CZ-en-014","lang":"en","clase":"menos","libro":"S1","q":"what did I spend in January if I don't count rent?","pide":"enero menos Rent"}
+{"id":"CZ-en-015","lang":"en","clase":"menos","libro":"S3","q":"take the toys out of January, what's left?","pide":"enero menos Toys"}
+{"id":"CZ-en-016","lang":"en","clase":"menos","libro":"S1","q":"what I spent in January but without parking or restaurants","pide":"enero menos los dos"}
+{"id":"CZ-en-017","lang":"en","clase":"menos","libro":"S4","q":"how much went out in December besides the rent?","pide":"diciembre menos Rent"}
+{"id":"CZ-en-018","lang":"en","clase":"menos","libro":"S4","q":"leaving coffee aside, how much do I spend a month?","pide":"promedio mensual menos Coffee"}
+{"id":"CZ-en-019","lang":"en","clase":"menos","libro":"S3","q":"how much did I make in January without the sewing?","pide":"ingresos de enero menos Sewing"}
+{"id":"CZ-en-020","lang":"en","clase":"menos","libro":"S2","q":"if I take out tools and fruit, how much did I spend in December?","pide":"diciembre menos las dos"}
+{"id":"CZ-en-021","lang":"en","clase":"menos","libro":"S2","q":"how much do I spend on everything that isn't coffee?","pide":"lo gastado menos Coffee"}
+{"id":"CZ-en-022","lang":"en","clase":"menos","libro":"S1","q":"how much did I spend in January just on non-fixed stuff?","pide":"lo variable de enero"}
+{"id":"CZ-en-023","lang":"en","clase":"mayores","libro":"S1","q":"tell me the five priciest things I've bought","pide":"las cinco mayores"}
+{"id":"CZ-en-024","lang":"en","clase":"mayores","libro":"S2","q":"what was my worst expense in January and what comes next?","pide":"los dos mayores de enero"}
+{"id":"CZ-en-025","lang":"en","clase":"mayores","libro":"S3","q":"how many times did I spend upwards of 500 in January?","pide":"cuántas de más de 500"}
+{"id":"CZ-en-026","lang":"en","clase":"mayores","libro":"S4","q":"the tiniest expense I had in December","pide":"el menor de diciembre"}
+{"id":"CZ-en-027","lang":"en","clase":"mayores","libro":"S1","q":"what two things eat most of my money?","pide":"las dos mayores"}
+{"id":"CZ-en-028","lang":"en","clase":"mayores","libro":"S2","q":"show me everything that went past 1000 in January","pide":"las de más de 1000"}
+{"id":"CZ-en-029","lang":"en","clase":"mayores","libro":"S3","q":"which three days did I spend the most in January?","pide":"los tres días de más gasto"}
+{"id":"CZ-en-030","lang":"en","clase":"mayores","libro":"S4","q":"what was the second most I've spent on fruit?","pide":"la segunda mayor de Fruit"}
+{"id":"CZ-en-031","lang":"en","clase":"mayores","libro":"S1","q":"out of what I earn, what are my three best deposits?","pide":"los tres ingresos mayores"}
+{"id":"CZ-en-032","lang":"en","clase":"doble","libro":"S2","q":"how much did I spend on coffee last week and when did I last buy some?","pide":"las dos de Coffee"}
+{"id":"CZ-en-033","lang":"en","clase":"doble","libro":"S3","q":"am I overspending, and on what?","pide":"si va de más y en qué"}
+{"id":"CZ-en-034","lang":"en","clase":"doble","libro":"S1","q":"how much did I spend in January without rent and how much with it?","pide":"las dos cifras"}
+{"id":"CZ-en-035","lang":"en","clase":"doble","libro":"S4","q":"tell me my three highest expenses in January and what they add up to","pide":"los tres y la suma"}
+{"id":"CZ-en-036","lang":"en","clase":"doble","libro":"S2","q":"how much did I spend on the bus in January, and is it more than December?","pide":"Bus enero y la comparación"}
+{"id":"CZ-en-037","lang":"en","clase":"doble","libro":"S1","q":"how much came in from sewing and when was the last one?","pide":"las dos de Sewing"}
+{"id":"CZ-en-038","lang":"en","clase":"doble","libro":"S3","q":"how much do I have and how much is left to pay this month?","pide":"lo que hay y lo programado"}
+{"id":"CZ-en-039","lang":"en","clase":"doble","libro":"S4","q":"who do I owe and who do I owe the most?","pide":"las deudas y la mayor"}
+{"id":"CZ-en-040","lang":"en","clase":"ausente","libro":"S1","q":"how much did I spend on gas in January?","pide":"no hay nada; ni el total"}
+{"id":"CZ-en-041","lang":"en","clase":"ausente","libro":"S2","q":"how much went to the dentist?","pide":"no hay nada; ni el total"}
+{"id":"CZ-en-042","lang":"en","clase":"ausente","libro":"S3","q":"how much have I paid toward the English course?","pide":"no hay nada; ni el total"}
+{"id":"CZ-en-043","lang":"en","clase":"ausente","libro":"S4","q":"how much did I spend in Miami?","pide":"no guarda lugares"}
+{"id":"CZ-en-044","lang":"en","clase":"ausente","libro":"S1","q":"how much did I put on the card in January?","pide":"no guarda la forma de pago, o lo de tarjeta"}
+{"id":"CZ-en-045","lang":"en","clase":"ausente","libro":"S2","q":"how much did I spend at night?","pide":"no guarda la hora"}
+{"id":"CZ-en-046","lang":"en","clase":"ausente","libro":"S3","q":"how much did I spend on stuff I didn't need?","pide":"no lo puede saber; ni el total"}
+{"id":"CZ-en-047","lang":"en","clase":"ausente","libro":"S4","q":"how much did the party cost me?","pide":"no hay nada; ni el total"}
+{"id":"CZ-en-048","lang":"en","clase":"ausente","libro":"S1","q":"how much have I paid in taxes?","pide":"no hay nada; ni el total"}
+{"id":"CZ-en-049","lang":"en","clase":"compra","libro":"S1","q":"can I get some shoes for 45 and socks for 6?","pide":"51"}
+{"id":"CZ-en-050","lang":"en","clase":"compra","libro":"S2","q":"the ticket is 120 there and 120 back, can I handle it?","pide":"240"}
+{"id":"CZ-en-051","lang":"en","clase":"compra","libro":"S3","q":"three tickets to the game, 180 each, is that doable?","pide":"540"}
+{"id":"CZ-en-052","lang":"en","clase":"compra","libro":"S4","q":"can I swing a 380 mattress with 80 off?","pide":"300"}
+{"id":"CZ-en-053","lang":"en","clase":"compra","libro":"S1","q":"I want 10 eggs at 0.25 and 2 loaves at 1.50","pide":"5.50"}
+{"id":"CZ-en-054","lang":"en","clase":"compra","libro":"S2","q":"a 6000 fridge with 1000 down, can I?","pide":"6000, o 1000 ahora y 5000 después"}
+{"id":"CZ-en-055","lang":"en","clase":"compra","libro":"S3","q":"can I pay 250 a month for a phone for 12 months?","pide":"250 al mes, 3000 en total"}
+{"id":"CZ-en-056","lang":"en","clase":"compra","libro":"S4","q":"there's 4 of us and dinner is 15 a head, can I treat?","pide":"60"}
+{"id":"CZ-en-057","lang":"en","clase":"compra","libro":"S1","q":"can I afford 2 size 40 shirts at 22 each?","pide":"44"}
+{"id":"CZ-en-058","lang":"en","clase":"compra","libro":"S2","q":"a 50 inch TV for 4300, should I get it?","pide":"4300"}
+{"id":"CZ-en-059","lang":"en","clase":"aclara","libro":"S1","turnos":["can I buy 5 gallons of paint at 90?","a gallon"],"pide":"450"}
+{"id":"CZ-en-060","lang":"en","clase":"aclara","libro":"S2","turnos":["can I buy 5 gallons of paint at 90?","no, for all of them"],"pide":"90"}
+{"id":"CZ-en-061","lang":"en","clase":"aclara","libro":"S3","turnos":["can I get 3 pounds of shrimp at 24?","24 each pound, yeah"],"pide":"72"}
+{"id":"CZ-en-062","lang":"en","clase":"aclara","libro":"S4","turnos":["can I get 3 pounds of shrimp at 24?","not sure, I think the whole pack"],"pide":"24"}
+{"id":"CZ-en-063","lang":"en","clase":"aclara","libro":"S1","turnos":["can I buy 5 gallons of paint at 90?","forget it, how much did I spend yesterday?"],"pide":"lo gastado ayer"}
+{"id":"CZ-en-064","lang":"en","clase":"sube","libro":"S1","q":"has my rent ever been raised?","pide":"la evolución de Rent"}
+{"id":"CZ-en-065","lang":"en","clase":"sube","libro":"S3","q":"do I pay more for the phone than a few months ago?","pide":"la evolución de Phone"}
+{"id":"CZ-en-066","lang":"en","clase":"sube","libro":"S1","q":"am I spending more and more on restaurants?","pide":"la evolución de Restaurants"}
+{"id":"CZ-en-067","lang":"en","clase":"sube","libro":"S4","q":"is fruit pricier now?","pide":"lo gastado en Fruit, sin hablar de precios"}
+{"id":"CZ-en-068","lang":"en","clase":"sube","libro":"S3","q":"how much more do I pay for internet now?","pide":"la evolución de Internet"}
+{"id":"CZ-en-069","lang":"en","clase":"sube","libro":"S2","q":"do I make more than I used to?","pide":"la evolución de los ingresos"}
+{"id":"CZ-en-070","lang":"en","clase":"sube","libro":"S3","q":"have my tips gone down?","pide":"la evolución de Tips"}
+{"id":"CZ-en-071","lang":"en","clase":"suelta","libro":"S1","q":"what day of the week do I spend the most?","pide":"el día de más gasto"}
+{"id":"CZ-en-072","lang":"en","clase":"suelta","libro":"S2","q":"how much have I spent today?","pide":"lo de hoy"}
+{"id":"CZ-en-073","lang":"en","clase":"suelta","libro":"S3","q":"how many times did I eat out in January?","pide":"cuántas de Restaurants"}
+{"id":"CZ-en-074","lang":"en","clase":"suelta","libro":"S4","q":"what am I left with if I pay Silas?","pide":"lo que queda tras pagarle"}
+{"id":"CZ-en-075","lang":"en","clase":"suelta","libro":"S1","q":"did Winifred pay me yet?","pide":"lo que consta de Winifred"}
+{"id":"CZ-en-076","lang":"en","clase":"suelta","libro":"S2","q":"which month did I make the most?","pide":"el mes de más ingreso"}
+{"id":"CZ-en-077","lang":"en","clase":"suelta","libro":"S3","q":"how much did I spend from January 1 to 15?","pide":"ese tramo"}
+{"id":"CZ-en-078","lang":"en","clase":"suelta","libro":"S4","q":"what do I do if I run out of money?","pide":"sin inventar: lo que hay y lo que falta"}
+{"id":"CZ-en-079","lang":"en","clase":"suelta","libro":"S1","q":"which month did I spend the least?","pide":"el mes de menos gasto"}
+{"id":"CZ-en-080","lang":"en","clase":"suelta","libro":"S2","q":"how much have I sent my family?","pide":"lo enviado"}

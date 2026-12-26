@@ -1,0 +1,5 @@
+# Sello A · 2026-12-26T21:03:48Z · reglas y examen, antes de correr nada
+3f75650a6c76486e0d76b6a2807524866857fe3209b9b3e606609f4485288333  REGLAS.md
+a89e4c0debef20b255541099670de9a8d5b300ce1b3a622d94d0b67107c4b159  examen/armar.ts
+bf0431b06a390a9508d69db645554f9990fd7c381b7c26259b5cf8d475eaf55e  examen/examen.jsonl
+b2abffbd95f1e37a96d5ca9959427e2c8fe884cc6afa9411dba71bd8f0f2691f  veta.json
