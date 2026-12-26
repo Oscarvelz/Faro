@@ -1,0 +1,113 @@
+# motor 1.3.1077
+1.3.1077: 11528 filas, 27 distintas de la 1.3.1070
+1565abc61e0dbb1dc3a29a81fb016c5de4d7e9c201e22f61b3cd4fcc0075e84e especimenes 64 igual
+5555fd1830bc8024b1da415d6dfd82f9384db852ea9f25825baa61a67818fd87 ley-ocho 23 DISTINTA
+a0e1efd66e728b93664017306511f2726a985dd64b776139ca49b8ed0e40f215 metas-6/examen 288 igual
+824145d368dd8a5767e3f7fc632d89535fa17b2f0053658d476a50be782b4a60 metas-6/ajenas 488 igual
+f0bd3d9653fd5fdac7f201c8cd6f20a3f0dba6cc3c05f166146f05fdae16ae62 veto-historia-2/examen 144 igual
+ed159d6451495a0fac0d17e8d09ea35fad35c6acee852675d07a25ce531684f2 oido-chico-2/oido-chico-2 528 DISTINTA
+3ed415c9b101b69833d195dbb361136f9a98670d092757848667b57579a9ee54 oido-chico-2/candidatas-2 360 igual
+64c0c3df0ff2ae574f982803c1d05c710ba5c8e2abe5e571c50b7307ce4f01a8 oido-chico-2/veto-historia-2 144 igual
+005d9380b6570e1949af2923bffedfde9e5dcdaded248f354d7577ff4b35139b oido-chico-2/oido-chico 272 igual
+8aa45c50cfe5c4a394b8dbf76626ee4c67093a30e8d8fda34f744b59c917f2ef oido-chico-2/ajenas 327 igual
+conjunto3: DISTINTA (14104 filas)
+examen CORRIDA DISTINTA
+segunda corrida repetida: igual
+primera CORRIDA DISTINTA
+ajenas corrida repetida: igual
+hilo-3 nuevo: igual (544 filas)
+hilo-3 repaso: igual (2252 filas)
+hilo-3 a1: igual (308 filas)
+hilo-3 a2: igual (308 filas)
+hilo-3 b1: igual (308 filas)
+hilo-3 b2: igual (308 filas)
+dictado: igual (224 filas)
+monto-4 examen: igual (136 filas)
+monto-4 primera: igual (136 filas)
+monto-4 segunda: igual (136 filas)
+monto-4 tercera: igual (136 filas)
+# nacidas en la 1.3.1074, la 1.3.1075 y la 1.3.1076
+# nacidas en la 1.3.1074
+vuelta       128 filas, 0 distintas 
+vuelta-2     300 filas, 0 distintas 
+vuelta-3     240 filas, 0 distintas 
+vuelta-4     288 filas, 0 distintas 
+vuelta-5     144 filas, 0 distintas 
+pague        176 filas, 0 distintas 
+pague-2      192 filas, 0 distintas 
+conjunto5    80 filas, 0 distintas 
+huecos       176 filas, 0 distintas 
+huecos-2     224 filas, 0 distintas 
+huecos-3     224 filas, 0 distintas 
+huecos-4     256 filas, 0 distintas 
+huecos-5     256 filas, 0 distintas 
+huecos-6     280 filas, 0 distintas 
+huecos-7     280 filas, 0 distintas 
+ciego        340 filas, 0 distintas 
+llanas       280 filas, 0 distintas 
+llanas-2     280 filas, 0 distintas 
+conjunto6    160 filas, 0 distintas 
+me-mandan    220 filas, 0 distintas 
+EN TOTAL 4524 filas, 0 distintas
+# nacidas en la 1.3.1075
+ciego-2      268 filas, 0 distintas 
+frenos       160 filas, 0 distintas 
+ciego-3      284 filas, 0 distintas 
+dias         116 filas, 0 distintas 
+dias-2       100 filas, 0 distintas 
+otra-cosa    168 filas, 0 distintas 
+tramos       128 filas, 0 distintas 
+tramos-2     94 filas, 0 distintas 
+tramos-3     98 filas, 0 distintas 
+EN TOTAL 1416 filas, 0 distintas
+# nacidas en la 1.3.1076
+ventana      116 filas, 0 distintas 
+ventana-2    104 filas, 0 distintas 
+ventana-3    120 filas, 0 distintas 
+porvenir     106 filas, 0 distintas 
+ciego-4      224 filas, 0 distintas 
+con-fecha    92 filas, 0 distintas 
+dejar        68 filas, 0 distintas 
+dejar-2      52 filas, 0 distintas 
+frenos-2     106 filas, 0 distintas 
+porvenir-2   96 filas, 0 distintas 
+EN TOTAL 1084 filas, 0 distintas
+# monto-hilo, contra la 1.3.1074
+monto-hilo-2 examen igual 84
+monto-hilo-3 examen igual 104
+monto-hilo-3 primera igual 84
+monto-hilo-3 segunda igual 84
+monto-hilo-4 examen igual 104
+monto-hilo-4 primera igual 84
+monto-hilo-4 segunda igual 84
+monto-hilo-4 tercera igual 104
+monto-hilo-5 cuarta igual 104
+monto-hilo-5 examen igual 104
+monto-hilo-5 primera igual 84
+monto-hilo-5 segunda igual 84
+monto-hilo-5 tercera igual 104
+monto-hilo-6 cuarta igual 104
+monto-hilo-6 examen-a igual 104
+monto-hilo-6 examen-b igual 104
+monto-hilo-6 primera igual 84
+monto-hilo-6 quinta igual 104
+monto-hilo-6 segunda igual 84
+monto-hilo-6 tercera igual 104
+monto-hilo-7 cuarta igual 104
+monto-hilo-7 examen igual 140
+monto-hilo-7 primera igual 84
+monto-hilo-7 quinta igual 104
+monto-hilo-7 segunda igual 84
+monto-hilo-7 sexta-a igual 104
+monto-hilo-7 sexta-b igual 104
+monto-hilo-7 tercera igual 104
+monto-hilo-8 cuarta igual 104
+monto-hilo-8 examen igual 140
+monto-hilo-8 primera igual 84
+monto-hilo-8 quinta igual 104
+monto-hilo-8 segunda igual 84
+monto-hilo-8 septima igual 140
+monto-hilo-8 sexta-a igual 104
+monto-hilo-8 sexta-b igual 104
+monto-hilo-8 tercera igual 104
+monto-hilo examen igual 84
