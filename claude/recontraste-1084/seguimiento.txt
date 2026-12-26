@@ -1,0 +1,57 @@
+== a
+nueva · en · hilo        {"igual":82}
+nueva · en · motor       {"igual":82}
+nueva · en · todo        {"igual":82}
+nueva · es · hilo        {"igual":74,"sin control":8}
+nueva · es · motor       {"igual":74,"sin control":8}
+nueva · es · todo        {"igual":76,"sin control":6}
+sigue · en · hilo        {"igual":62,"mudo":1,"distinta":1}
+sigue · en · motor       {"igual":36,"distinta":23,"mudo":5}
+sigue · en · todo        {"igual":62,"no distingue":2}
+sigue · es · hilo        {"igual":56,"sin control":8}
+sigue · es · motor       {"igual":32,"distinta":20,"sin control":8,"mudo":4}
+sigue · es · todo        {"igual":54,"no distingue":4,"sin control":6}
+«=» · en · hilo          {"igual":8}
+«=» · en · motor         {"igual":8}
+«=» · en · todo          {"igual":6,"distinta":2}
+«=» · es · hilo          {"igual":8}
+«=» · es · motor         {"igual":8}
+«=» · es · todo          {"igual":6,"distinta":2}
+== b
+nueva · en · hilo        {"igual":74,"sin control":8}
+nueva · en · motor       {"igual":74,"sin control":8}
+nueva · en · todo        {"igual":82}
+nueva · es · hilo        {"igual":80,"sin control":2}
+nueva · es · motor       {"igual":80,"sin control":2}
+nueva · es · todo        {"igual":82}
+sigue · en · hilo        {"igual":52,"sin control":6,"no distingue":2}
+sigue · en · motor       {"igual":28,"distinta":16,"sin control":6,"mudo":8,"no distingue":2}
+sigue · en · todo        {"igual":56,"no distingue":4}
+sigue · es · hilo        {"igual":58,"sin control":2}
+sigue · es · motor       {"igual":24,"distinta":22,"mudo":12,"sin control":2}
+sigue · es · todo        {"igual":54,"no distingue":6}
+«=» · en · hilo          {"igual":12}
+«=» · en · motor         {"igual":12}
+«=» · en · todo          {"igual":9,"distinta":3}
+«=» · es · hilo          {"igual":12}
+«=» · es · motor         {"igual":12}
+«=» · es · todo          {"igual":10,"distinta":2}
+== nuevo
+nueva · en · hilo        {"igual":72}
+nueva · en · motor       {"igual":72}
+nueva · en · todo        {"igual":72}
+nueva · es · hilo        {"igual":72}
+nueva · es · motor       {"igual":72}
+nueva · es · todo        {"igual":72}
+sigue · en · hilo        {"igual":143,"no distingue":17}
+sigue · en · motor       {"igual":91,"no distingue":17,"distinta":33,"mudo":19}
+sigue · en · todo        {"igual":138,"no distingue":22}
+sigue · es · hilo        {"igual":145,"no distingue":15}
+sigue · es · motor       {"igual":89,"no distingue":15,"distinta":49,"mudo":7}
+sigue · es · todo        {"igual":138,"no distingue":22}
+«=» · en · hilo          {"igual":40}
+«=» · en · motor         {"igual":40}
+«=» · en · todo          {"igual":40}
+«=» · es · hilo          {"igual":40}
+«=» · es · motor         {"igual":40}
+«=» · es · todo          {"igual":40}

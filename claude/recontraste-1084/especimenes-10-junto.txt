@@ -1,0 +1,17 @@
+motor 1.3.1084, con lo propuesto delante
+30 en 2 kilos de carne
+  de 4 — español: 4 falla, 0 bien, 0 sin la cifra · inglés: 0 falla, 0 bien, 4 sin la cifra
+80 en 5 kilos de café
+  de 4 — español: 4 falla, 0 bien, 0 sin la cifra · inglés: 4 falla, 0 bien, 0 sin la cifra
+correr 100 kilómetros
+  de 4 — español: 4 falla, 0 bien, 0 sin la cifra · inglés: 4 falla, 0 bien, 0 sin la cifra
+bajar 10 kilos
+  de 4 — español: 4 falla, 0 bien, 0 sin la cifra · inglés: 4 falla, 0 bien, 0 sin la cifra
+gastar 5k
+  de 4 — español: 0 falla, 4 bien, 0 sin la cifra · inglés: 0 falla, 4 bien, 0 sin la cifra
+ahorrar 6k
+  de 4 — español: 0 falla, 4 bien, 0 sin la cifra · inglés: 0 falla, 0 bien, 4 sin la cifra
+210k para el techo
+  de 4 — español: 0 falla, 4 bien, 0 sin la cifra · inglés: 0 falla, 4 bien, 0 sin la cifra
+210,000 para el techo
+  de 4 — español: 0 falla, 4 bien, 0 sin la cifra · inglés: 0 falla, 4 bien, 0 sin la cifra

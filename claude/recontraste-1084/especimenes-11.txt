@@ -1,0 +1,17 @@
+motor 1.3.1084
+a quién mando más, con envíos en el Archivo
+  de 4 — español: 4 falla, 0 bien, 0 sin la cifra · inglés: 4 falla, 0 bien, 0 sin la cifra
+mes más fuerte, con gastos quitados
+  de 4 — español: 4 falla, 0 bien, 0 sin la cifra · inglés: 4 falla, 0 bien, 0 sin la cifra
+ritmo al día, con gastos quitados
+  de 4 — español: 4 falla, 0 bien, 0 sin la cifra · inglés: 4 falla, 0 bien, 0 sin la cifra
+del 3 al 16 de noviembre, con gastos quitados
+  de 4 — español: 1 falla, 3 bien, 0 sin la cifra · inglés: 1 falla, 2 bien, 1 sin la cifra
+cuánto me queda, con un traspaso activo
+  de 4 — español: 4 falla, 0 bien, 0 sin la cifra · inglés: 4 falla, 0 bien, 0 sin la cifra
+cuánto gasté en noviembre, con un traspaso activo
+  de 4 — español: 0 falla, 4 bien, 0 sin la cifra · inglés: 0 falla, 4 bien, 0 sin la cifra
+lo que quiero ganar
+  de 4 — español: 4 falla, 0 bien, 0 sin la cifra · inglés: 4 falla, 0 bien, 0 sin la cifra
+lo que me gustaría cobrar
+  de 4 — español: 4 falla, 0 bien, 0 sin la cifra · inglés: 4 falla, 0 bien, 0 sin la cifra
