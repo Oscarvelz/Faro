@@ -1,0 +1,5 @@
+# Sello A · 2026-12-26T23:12:00Z · reglas, frases y lo que pide cada una, antes de correr nada
+f71489f3bf99f84f386de4be5961f9d6ad89e6764248c4fc3216c89926fd5940  REGLAS.md
+a97be1850a879d8f04d43f9c70eacd771adbdc0a3c86476b32923336028e57f5  examen/armar.ts
+53902ea0ac2f4844e5348c4ca8f54eb81cb8707ca8704911c6a73f8ce7d85cb0  examen/examen.jsonl
+ddb5dd9ace2737cb66b5ca7915f3cf140061bfd0c1b05c704c561101e58c6be5  corre.ts

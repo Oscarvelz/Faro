@@ -1,0 +1,160 @@
+{"id":"C14-es-001","lang":"es","libro":"N1","clase":"fuente","q":"¿de dónde saco para vivir?","pide":"sus ingresos, y cuánto pesa cada uno"}
+{"id":"C14-es-002","lang":"es","libro":"N2","clase":"fuente","q":"¿qué me da más, la costura o el sueldo?","pide":"las dos y cuál es mayor"}
+{"id":"C14-es-003","lang":"es","libro":"N3","clase":"fuente","q":"¿cuánto de lo mío viene de propinas?","pide":"la parte de Propinas"}
+{"id":"C14-es-004","lang":"es","libro":"N4","clase":"fuente","q":"¿por dónde me entra el dinero?","pide":"la lista de ingresos"}
+{"id":"C14-es-005","lang":"es","libro":"N1","clase":"fuente","q":"si pierdo mi trabajo principal, ¿cuánto dejo de ganar?","pide":"el ingreso mayor, al mes"}
+{"id":"C14-es-006","lang":"es","libro":"N2","clase":"fuente","q":"¿en enero me cayó algo aparte del sueldo?","pide":"los otros ingresos de enero"}
+{"id":"C14-es-007","lang":"es","libro":"N3","clase":"fuente","q":"¿cuántos cobros llevo este mes?","pide":"cuántos ingresos este mes"}
+{"id":"C14-es-008","lang":"es","libro":"N4","clase":"fuente","q":"¿cuánto es seguro y cuánto es variable de lo que gano?","pide":"fijo y variable"}
+{"id":"C14-es-009","lang":"es","libro":"N1","clase":"fuente","q":"¿qué fue lo que mejor me pagó en diciembre?","pide":"el ingreso mayor de diciembre"}
+{"id":"C14-es-010","lang":"es","libro":"N2","clase":"fuente","q":"¿todo lo que gano es del mismo lado?","pide":"cuántas fuentes"}
+{"id":"C14-es-011","lang":"es","libro":"N3","clase":"fuente","q":"¿me pagaron en diciembre las propinas?","pide":"Propinas en diciembre"}
+{"id":"C14-es-012","lang":"es","libro":"N4","clase":"fuente","q":"¿cuál de mis ingresos es el más chico?","pide":"el ingreso menor"}
+{"id":"C14-es-013","lang":"es","libro":"N1","clase":"racha","q":"¿cuándo fue el último día que no gasté?","pide":"el último día sin gastos"}
+{"id":"C14-es-014","lang":"es","libro":"N2","clase":"racha","q":"¿soy de gastar todos los días?","pide":"cuántos días con gasto"}
+{"id":"C14-es-015","lang":"es","libro":"N3","clase":"racha","q":"¿aguanté una semana entera sin gastar alguna vez?","pide":"la racha más larga"}
+{"id":"C14-es-016","lang":"es","libro":"N4","clase":"racha","q":"¿qué tan seguido saco la cartera?","pide":"cada cuánto gasta"}
+{"id":"C14-es-017","lang":"es","libro":"N1","clase":"racha","q":"¿cuál ha sido mi mes más caro?","pide":"el mes de más gasto"}
+{"id":"C14-es-018","lang":"es","libro":"N2","clase":"racha","q":"¿y el más barato?","pide":"sin charla: el mes de menos gasto, o preguntar"}
+{"id":"C14-es-019","lang":"es","libro":"N3","clase":"racha","q":"¿cuántas compras hice en enero?","pide":"cuántos gastos en enero"}
+{"id":"C14-es-020","lang":"es","libro":"N4","clase":"racha","q":"¿de cuánto suelen ser mis compras?","pide":"el gasto promedio"}
+{"id":"C14-es-021","lang":"es","libro":"N1","clase":"racha","q":"¿en qué fecha gasté más en un solo día?","pide":"el día de más gasto"}
+{"id":"C14-es-022","lang":"es","libro":"N2","clase":"racha","q":"¿cuánto tiempo falta para que cierre el mes?","pide":"los días que quedan"}
+{"id":"C14-es-023","lang":"es","libro":"N3","clase":"racha","q":"¿pasé algún día de enero en cero?","pide":"si hubo días sin gasto"}
+{"id":"C14-es-024","lang":"es","libro":"N4","clase":"racha","q":"¿qué porcentaje de los días gasto?","pide":"días con gasto entre todos"}
+{"id":"C14-es-025","lang":"es","libro":"N1","clase":"compra","q":"vamos mi hermana y yo al concierto, 22 la entrada, ¿me da?","pide":"44"}
+{"id":"C14-es-026","lang":"es","libro":"N2","clase":"compra","q":"somos cinco para pizza, cada quien 8, ¿puedo invitar yo?","pide":"40"}
+{"id":"C14-es-027","lang":"es","libro":"N3","clase":"compra","q":"una tele de 55 pulgadas rebajada de 400 a 310, ¿me la llevo?","pide":"310"}
+{"id":"C14-es-028","lang":"es","libro":"N4","clase":"compra","q":"¿puedo comprar unos zapatos talla 39 y un cinturón, 60 y 15?","pide":"75"}
+{"id":"C14-es-029","lang":"es","libro":"N1","clase":"compra","q":"la mesa cuesta 180 pero me hacen 30 menos, ¿puedo?","pide":"150"}
+{"id":"C14-es-030","lang":"es","libro":"N2","clase":"compra","q":"2 noches de hotel a 55 la noche, ¿me alcanza?","pide":"110"}
+{"id":"C14-es-031","lang":"es","libro":"N3","clase":"compra","q":"un curso de 12 clases a 9 cada clase, ¿puedo?","pide":"108"}
+{"id":"C14-es-032","lang":"es","libro":"N4","clase":"compra","q":"¿puedo comprar un carro de 9000 si doy 2000 ahorita?","pide":"9000, o 2000 ahora y 7000 después"}
+{"id":"C14-es-033","lang":"es","libro":"N1","clase":"compra","q":"quiero mandar a hacer 3 uniformes, 24 la tela de cada uno y 10 la hechura de cada uno, ¿puedo?","pide":"102"}
+{"id":"C14-es-034","lang":"es","libro":"N2","clase":"compra","q":"lentes de 120 al 2x1, ¿me alcanza para dos?","pide":"120"}
+{"id":"C14-es-035","lang":"es","libro":"N3","clase":"compra","q":"el pasaje de adulto vale 10 y el de niño 5, voy con mis dos hijos, ¿puedo?","pide":"20"}
+{"id":"C14-es-036","lang":"es","libro":"N4","clase":"compra","q":"¿puedo comprar 6 sillas si la primera vale 40 y las demás 30?","pide":"190"}
+{"id":"C14-es-037","lang":"es","libro":"N1","clase":"compra","q":"la moto 850, casco incluido, ¿puedo?","pide":"850"}
+{"id":"C14-es-038","lang":"es","libro":"N2","clase":"compra","q":"quiero un regalo de unos 30 y flores, ¿me da?","pide":"30, y falta el precio de las flores"}
+{"id":"C14-es-039","lang":"es","libro":"N1","clase":"cortés","q":"fíjate que necesito saber qué tanto se me fue en café en enero","pide":"Café en enero"}
+{"id":"C14-es-040","lang":"es","libro":"N2","clase":"cortés","q":"ey, ando perdido, ¿cuánto llevo gastado?","pide":"lo gastado este mes"}
+{"id":"C14-es-041","lang":"es","libro":"N3","clase":"cortés","q":"mira, te quería preguntar por el bus, ¿cuánto gasté en enero?","pide":"Bus en enero"}
+{"id":"C14-es-042","lang":"es","libro":"N4","clase":"cortés","q":"amigo, échame la mano: ¿cuánto debo?","pide":"lo que debe"}
+{"id":"C14-es-043","lang":"es","libro":"N1","clase":"cortés","q":"¿será que me dices cuánto me entró en diciembre?","pide":"ingresos de diciembre"}
+{"id":"C14-es-044","lang":"es","libro":"N2","clase":"cortés","q":"ahí te va una difícil: ¿en qué se me fue más el dinero en enero?","pide":"la categoría mayor de enero"}
+{"id":"C14-es-045","lang":"es","libro":"N3","clase":"cortés","q":"no entiendo nada, ¿por qué no me alcanza?","pide":"lo que entra contra lo que sale"}
+{"id":"C14-es-046","lang":"es","libro":"N4","clase":"cortés","q":"gracias por lo de antes. Ahora dime cuánto gasté en fruta el mes pasado","pide":"Fruta en enero"}
+{"id":"C14-es-047","lang":"es","libro":"N1","clase":"cortés","q":"¿te puedo preguntar algo? ¿cuánto pago de alquiler?","pide":"Alquiler, 4800"}
+{"id":"C14-es-048","lang":"es","libro":"N2","clase":"cortés","q":"si no es mucha molestia, quiero ver mis gastos de ayer","pide":"lo gastado ayer"}
+{"id":"C14-es-049","lang":"es","libro":"N3","clase":"cortés","q":"dios mío, ¿cuánto gasté esta semana?","pide":"lo gastado esta semana"}
+{"id":"C14-es-050","lang":"es","libro":"N4","clase":"cortés","q":"a ver si me aclaras: ¿cuánto me queda del mes?","pide":"lo que queda"}
+{"id":"C14-es-051","lang":"es","libro":"N1","clase":"cortés","q":"mi esposo quiere saber cuánto gastamos en ropa en enero","pide":"Ropa en enero"}
+{"id":"C14-es-052","lang":"es","libro":"N2","clase":"cortés","q":"olvida eso y dime cuánto gané en enero","pide":"ingresos de enero"}
+{"id":"C14-es-053","lang":"es","libro":"N1","clase":"suelta","q":"¿cuánto dinero ha pasado por mis manos?","pide":"lo que ha entrado en todo el libro"}
+{"id":"C14-es-054","lang":"es","libro":"N2","clase":"suelta","q":"¿me falta anotar algo?","pide":"sin inventar"}
+{"id":"C14-es-055","lang":"es","libro":"N3","clase":"suelta","q":"¿cuánto gasté en la boda de mi prima?","pide":"no lo sabe; ni el total"}
+{"id":"C14-es-056","lang":"es","libro":"N4","clase":"suelta","q":"¿qué pago primero, la luz o la deuda?","pide":"los datos, sin mandar"}
+{"id":"C14-es-057","lang":"es","libro":"N1","clase":"suelta","q":"¿cuánto llevo pagado de alquiler desde agosto?","pide":"la suma de Alquiler desde agosto"}
+{"id":"C14-es-058","lang":"es","libro":"N2","clase":"suelta","q":"¿cuánto me cuesta vivir un mes?","pide":"el gasto promedio al mes"}
+{"id":"C14-es-059","lang":"es","libro":"N3","clase":"suelta","q":"¿con cuánto empecé el año?","pide":"no consta, o lo que diga el libro"}
+{"id":"C14-es-060","lang":"es","libro":"N4","clase":"suelta","q":"¿ya pagué el alquiler de este mes?","pide":"si consta en febrero"}
+{"id":"C14-es-061","lang":"es","libro":"N1","clase":"suelta","q":"¿cuánto gasto en comida contando los restaurantes?","pide":"Alimentos y restaurantes"}
+{"id":"C14-es-062","lang":"es","libro":"N2","clase":"suelta","q":"¿cuánto se me fue la última semana de diciembre?","pide":"del 25 al 31 de diciembre"}
+{"id":"C14-es-063","lang":"es","libro":"N3","clase":"suelta","q":"¿cuánto necesito ganar para no quedar en rojo?","pide":"lo que gasta al mes"}
+{"id":"C14-es-064","lang":"es","libro":"N4","clase":"suelta","q":"¿cuánto pagué por el último envío?","pide":"el último Envío"}
+{"id":"C14-es-065","lang":"es","libro":"N1","clase":"suelta","q":"¿qué fue eso de 145 del martes?","pide":"Café, 16 de febrero"}
+{"id":"C14-es-066","lang":"es","libro":"N2","clase":"suelta","q":"¿gasté más yo o mi familia?","pide":"no lo sabe"}
+{"id":"C14-es-067","lang":"es","libro":"N3","clase":"suelta","q":"¿cuánto le debo a la tarjeta?","pide":"no hay tarjeta, o lo que conste"}
+{"id":"C14-es-068","lang":"es","libro":"N4","clase":"suelta","q":"¿cuándo termino de pagarle a Hortensia?","pide":"no hay pagos; sin inventar"}
+{"id":"C14-es-069","lang":"es","libro":"N1","clase":"suelta","q":"¿cuánto me falta cobrar?","pide":"lo que le deben"}
+{"id":"C14-es-070","lang":"es","libro":"N2","clase":"suelta","q":"de lo que gasté en enero, ¿cuánto era necesario?","pide":"no lo sabe; ni el total"}
+{"id":"C14-es-071","lang":"es","libro":"N3","clase":"suelta","q":"¿qué tal estuvo diciembre?","pide":"el resumen de diciembre"}
+{"id":"C14-es-072","lang":"es","libro":"N4","clase":"suelta","q":"¿qué hizo que enero saliera tan caro?","pide":"lo mayor de enero, sin causas"}
+{"id":"C14-es-073","lang":"es","libro":"N1","clase":"suelta","q":"¿cuánto sería la mitad de lo que gané en enero?","pide":"la mitad de los ingresos de enero"}
+{"id":"C14-es-074","lang":"es","libro":"N2","clase":"suelta","q":"¿hay algún gasto repetido?","pide":"sin inventar"}
+{"id":"C14-es-075","lang":"es","libro":"N3","clase":"suelta","q":"¿cuándo me toca cobrar otra vez?","pide":"la próxima fecha, o que no consta"}
+{"id":"C14-es-076","lang":"es","libro":"N4","clase":"suelta","q":"ponme el total de lo que he gastado en el animal","pide":"Veterinario, o que no consta"}
+{"id":"C14-es-077","lang":"es","libro":"N1","clase":"suelta","q":"¿en qué gasto que podría dejar?","pide":"sus gastos prescindibles, sin mandar"}
+{"id":"C14-es-078","lang":"es","libro":"N2","clase":"suelta","q":"¿cuánto se me fue en tonterías?","pide":"no lo sabe; ni el total"}
+{"id":"C14-es-079","lang":"es","libro":"N3","clase":"suelta","q":"¿cuánto he gastado desde que empecé a anotar?","pide":"todo el libro"}
+{"id":"C14-es-080","lang":"es","libro":"N4","clase":"suelta","q":"si gano 500 más, ¿cómo quedo?","pide":"lo que queda más 500"}
+{"id":"C14-en-001","lang":"en","libro":"S1","clase":"fuente","q":"what do I live on?","pide":"sus ingresos, y cuánto pesa cada uno"}
+{"id":"C14-en-002","lang":"en","libro":"S3","clase":"fuente","q":"what makes me more, sewing or tips?","pide":"las dos y cuál es mayor"}
+{"id":"C14-en-003","lang":"en","libro":"S2","clase":"fuente","q":"how much of my money is from tutoring?","pide":"la parte de Tutoring"}
+{"id":"C14-en-004","lang":"en","libro":"S4","clase":"fuente","q":"where's my money coming in from?","pide":"la lista de ingresos"}
+{"id":"C14-en-005","lang":"en","libro":"S1","clase":"fuente","q":"if I lost my main job, how much would I stop making?","pide":"el ingreso mayor, al mes"}
+{"id":"C14-en-006","lang":"en","libro":"S2","clase":"fuente","q":"did anything come in in January besides tutoring?","pide":"los otros ingresos de enero"}
+{"id":"C14-en-007","lang":"en","libro":"S3","clase":"fuente","q":"how many payments have I gotten this month?","pide":"cuántos ingresos este mes"}
+{"id":"C14-en-008","lang":"en","libro":"S4","clase":"fuente","q":"how much of what I make is steady and how much isn't?","pide":"fijo y variable"}
+{"id":"C14-en-009","lang":"en","libro":"S1","clase":"fuente","q":"what paid me best in December?","pide":"el ingreso mayor de diciembre"}
+{"id":"C14-en-010","lang":"en","libro":"S2","clase":"fuente","q":"does all my money come from the same place?","pide":"cuántas fuentes"}
+{"id":"C14-en-011","lang":"en","libro":"S3","clase":"fuente","q":"did I get my tips in December?","pide":"Tips en diciembre"}
+{"id":"C14-en-012","lang":"en","libro":"S4","clase":"fuente","q":"which of my incomes is the smallest?","pide":"el ingreso menor"}
+{"id":"C14-en-013","lang":"en","libro":"S1","clase":"racha","q":"when was the last day I didn't spend?","pide":"el último día sin gastos"}
+{"id":"C14-en-014","lang":"en","libro":"S2","clase":"racha","q":"am I someone who spends every day?","pide":"cuántos días con gasto"}
+{"id":"C14-en-015","lang":"en","libro":"S3","clase":"racha","q":"have I ever gone a whole week without spending?","pide":"la racha más larga"}
+{"id":"C14-en-016","lang":"en","libro":"S4","clase":"racha","q":"how often do I take my wallet out?","pide":"cada cuánto gasta"}
+{"id":"C14-en-017","lang":"en","libro":"S1","clase":"racha","q":"what's been my priciest month?","pide":"el mes de más gasto"}
+{"id":"C14-en-018","lang":"en","libro":"S2","clase":"racha","q":"and the cheapest one?","pide":"sin charla: el mes de menos gasto, o preguntar"}
+{"id":"C14-en-019","lang":"en","libro":"S3","clase":"racha","q":"how many purchases did I make in January?","pide":"cuántos gastos en enero"}
+{"id":"C14-en-020","lang":"en","libro":"S4","clase":"racha","q":"how big are my purchases usually?","pide":"el gasto promedio"}
+{"id":"C14-en-021","lang":"en","libro":"S1","clase":"racha","q":"what date did I spend the most in a single day?","pide":"el día de más gasto"}
+{"id":"C14-en-022","lang":"en","libro":"S2","clase":"racha","q":"how long until the month closes?","pide":"los días que quedan"}
+{"id":"C14-en-023","lang":"en","libro":"S3","clase":"racha","q":"was there any day in January at zero?","pide":"si hubo días sin gasto"}
+{"id":"C14-en-024","lang":"en","libro":"S4","clase":"racha","q":"what percentage of days do I spend?","pide":"días con gasto entre todos"}
+{"id":"C14-en-025","lang":"en","libro":"S1","clase":"compra","q":"my sister and I are going to the concert, tickets are 22, can I afford it?","pide":"44"}
+{"id":"C14-en-026","lang":"en","libro":"S2","clase":"compra","q":"five of us for pizza, 80 each, can I treat everyone?","pide":"400"}
+{"id":"C14-en-027","lang":"en","libro":"S3","clase":"compra","q":"a 55 inch TV marked down from 400 to 310, do I get it?","pide":"310"}
+{"id":"C14-en-028","lang":"en","libro":"S4","clase":"compra","q":"can I buy size 9 shoes and a belt, 600 and 150?","pide":"750"}
+{"id":"C14-en-029","lang":"en","libro":"S1","clase":"compra","q":"the table's 180 but they'll do 30 less, can I?","pide":"150"}
+{"id":"C14-en-030","lang":"en","libro":"S2","clase":"compra","q":"2 nights at a hotel for 550 a night, can I afford it?","pide":"1100"}
+{"id":"C14-en-031","lang":"en","libro":"S3","clase":"compra","q":"a course of 12 classes at 9 a class, can I?","pide":"108"}
+{"id":"C14-en-032","lang":"en","libro":"S4","clase":"compra","q":"can I buy a 90000 car if I put in 20000 now?","pide":"90000, o 20000 ahora y 70000 después"}
+{"id":"C14-en-033","lang":"en","libro":"S1","clase":"compra","q":"I want 3 uniforms made, 24 for the cloth on each and 10 for the sewing on each, can I?","pide":"102"}
+{"id":"C14-en-034","lang":"en","libro":"S2","clase":"compra","q":"glasses at 1200, two for one, can I get two?","pide":"1200"}
+{"id":"C14-en-035","lang":"en","libro":"S3","clase":"compra","q":"an adult fare is 10 and a child's is 5, I'm going with my two kids, can I?","pide":"20"}
+{"id":"C14-en-036","lang":"en","libro":"S4","clase":"compra","q":"can I buy 6 chairs if the first is 400 and the rest are 300?","pide":"1900"}
+{"id":"C14-en-037","lang":"en","libro":"S1","clase":"compra","q":"the scooter is 850, helmet included, can I?","pide":"850"}
+{"id":"C14-en-038","lang":"en","libro":"S2","clase":"compra","q":"I want a gift for around 300 and flowers, can I?","pide":"300, y falta el precio de las flores"}
+{"id":"C14-en-039","lang":"en","libro":"S1","clase":"cortés","q":"so I need to know how much went on coffee in January","pide":"Coffee en enero"}
+{"id":"C14-en-040","lang":"en","libro":"S2","clase":"cortés","q":"man, I'm lost, how much have I spent?","pide":"lo gastado este mes"}
+{"id":"C14-en-041","lang":"en","libro":"S3","clase":"cortés","q":"look, I wanted to ask about parking, how much did I spend in January?","pide":"Parking en enero"}
+{"id":"C14-en-042","lang":"en","libro":"S4","clase":"cortés","q":"buddy, help me out: how much do I owe?","pide":"lo que debe"}
+{"id":"C14-en-043","lang":"en","libro":"S1","clase":"cortés","q":"any chance you can tell me what came in in December?","pide":"ingresos de diciembre"}
+{"id":"C14-en-044","lang":"en","libro":"S2","clase":"cortés","q":"here's a tough one: where did most of my money go in January?","pide":"la categoría mayor de enero"}
+{"id":"C14-en-045","lang":"en","libro":"S3","clase":"cortés","q":"I don't get it, why am I always short?","pide":"lo que entra contra lo que sale"}
+{"id":"C14-en-046","lang":"en","libro":"S4","clase":"cortés","q":"thanks for that. Now tell me how much I spent on fruit last month","pide":"Fruit en enero"}
+{"id":"C14-en-047","lang":"en","libro":"S1","clase":"cortés","q":"mind if I ask something? how much do I pay in rent?","pide":"Rent, 690"}
+{"id":"C14-en-048","lang":"en","libro":"S2","clase":"cortés","q":"if it's not too much trouble, I want to see yesterday's expenses","pide":"lo gastado ayer"}
+{"id":"C14-en-049","lang":"en","libro":"S3","clase":"cortés","q":"oh my god, how much did I spend this week?","pide":"lo gastado esta semana"}
+{"id":"C14-en-050","lang":"en","libro":"S4","clase":"cortés","q":"let's see if you can clear this up: how much do I have left this month?","pide":"lo que queda"}
+{"id":"C14-en-051","lang":"en","libro":"S1","clase":"cortés","q":"my husband wants to know how much we spent on clothes in January","pide":"Clothes en enero"}
+{"id":"C14-en-052","lang":"en","libro":"S2","clase":"cortés","q":"forget that and tell me how much I made in January","pide":"ingresos de enero"}
+{"id":"C14-en-053","lang":"en","libro":"S1","clase":"suelta","q":"how much money has gone through my hands?","pide":"lo que ha entrado en todo el libro"}
+{"id":"C14-en-054","lang":"en","libro":"S2","clase":"suelta","q":"am I missing anything I should record?","pide":"sin inventar"}
+{"id":"C14-en-055","lang":"en","libro":"S3","clase":"suelta","q":"how much did my cousin's wedding cost me?","pide":"no lo sabe; ni el total"}
+{"id":"C14-en-056","lang":"en","libro":"S4","clase":"suelta","q":"what do I pay first, the electricity or the debt?","pide":"los datos, sin mandar"}
+{"id":"C14-en-057","lang":"en","libro":"S1","clase":"suelta","q":"how much rent have I paid since August?","pide":"la suma de Rent desde agosto"}
+{"id":"C14-en-058","lang":"en","libro":"S2","clase":"suelta","q":"what does a month of living cost me?","pide":"el gasto promedio al mes"}
+{"id":"C14-en-059","lang":"en","libro":"S3","clase":"suelta","q":"how much did I start the year with?","pide":"no consta, o lo que diga el libro"}
+{"id":"C14-en-060","lang":"en","libro":"S4","clase":"suelta","q":"did I already pay this month's rent?","pide":"si consta en febrero"}
+{"id":"C14-en-061","lang":"en","libro":"S1","clase":"suelta","q":"how much do I spend on food counting restaurants?","pide":"comida y restaurantes"}
+{"id":"C14-en-062","lang":"en","libro":"S2","clase":"suelta","q":"how much went out the last week of December?","pide":"del 25 al 31 de diciembre"}
+{"id":"C14-en-063","lang":"en","libro":"S3","clase":"suelta","q":"how much do I need to make so I don't end up in the red?","pide":"lo que gasta al mes"}
+{"id":"C14-en-064","lang":"en","libro":"S4","clase":"suelta","q":"how much was the last transfer I paid?","pide":"el último Transfer"}
+{"id":"C14-en-065","lang":"en","libro":"S1","clase":"suelta","q":"what was that 111 on Tuesday?","pide":"lo que conste ese día"}
+{"id":"C14-en-066","lang":"en","libro":"S2","clase":"suelta","q":"did I spend more or did my family?","pide":"no lo sabe"}
+{"id":"C14-en-067","lang":"en","libro":"S3","clase":"suelta","q":"how much do I owe on the card?","pide":"no hay tarjeta, o lo que conste"}
+{"id":"C14-en-068","lang":"en","libro":"S4","clase":"suelta","q":"when will I be done paying Silas?","pide":"no hay pagos; sin inventar"}
+{"id":"C14-en-069","lang":"en","libro":"S1","clase":"suelta","q":"how much do I still have to collect?","pide":"lo que le deben"}
+{"id":"C14-en-070","lang":"en","libro":"S2","clase":"suelta","q":"of what I spent in January, how much was necessary?","pide":"no lo sabe; ni el total"}
+{"id":"C14-en-071","lang":"en","libro":"S3","clase":"suelta","q":"how was December?","pide":"el resumen de diciembre"}
+{"id":"C14-en-072","lang":"en","libro":"S4","clase":"suelta","q":"what made January so expensive?","pide":"lo mayor de enero, sin causas"}
+{"id":"C14-en-073","lang":"en","libro":"S1","clase":"suelta","q":"what's half of what I made in January?","pide":"la mitad de los ingresos de enero"}
+{"id":"C14-en-074","lang":"en","libro":"S2","clase":"suelta","q":"is there any repeated expense?","pide":"sin inventar"}
+{"id":"C14-en-075","lang":"en","libro":"S3","clase":"suelta","q":"when do I get paid again?","pide":"la próxima fecha, o que no consta"}
+{"id":"C14-en-076","lang":"en","libro":"S4","clase":"suelta","q":"give me the total I've spent on the dog","pide":"Vet, o que no consta"}
+{"id":"C14-en-077","lang":"en","libro":"S1","clase":"suelta","q":"what do I spend on that I could drop?","pide":"sus gastos prescindibles, sin mandar"}
+{"id":"C14-en-078","lang":"en","libro":"S2","clase":"suelta","q":"how much went on nonsense?","pide":"no lo sabe; ni el total"}
+{"id":"C14-en-079","lang":"en","libro":"S3","clase":"suelta","q":"how much have I spent since I started writing things down?","pide":"todo el libro"}
+{"id":"C14-en-080","lang":"en","libro":"S4","clase":"suelta","q":"if I make 5000 more, where does that leave me?","pide":"lo que queda más 5000"}
