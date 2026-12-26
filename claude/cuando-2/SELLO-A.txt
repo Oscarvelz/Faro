@@ -1,0 +1,9 @@
+# Sello A · 2026-12-26T07:40:47Z · palabras, reglas, verdad, juez y examen; la pieza ya estaba en borrador, sin correr
+00e64392d0832cad5cf086aa410b3ba47f7fd397f4af1c3cd9413b7c4cc3ae25  REGLAS.md
+82831a5af9f7719a2505be1275ac7f06e4e184addb3af81c07980ab8ebb918d6  palabras.ts
+e4c7018bb9e07e30dd3a1517e43f2086caa9c8986bc354a3fe18042e5a3f44d2  verdad.ts
+d0c4a13e60b361195d8fbb544c5e77000d15b068a7d1eda15149b5e9c099c022  juez.ts
+687dd4dc20b96cc9b041747c4e341af40c29d72043f37f2c548dffd737c3b015  juicio/a-mano.json
+848e3b8ddb2b804ec3d5a5c19be7a57afe9c9a56035ae08d82bf47c7808f52f8  examen/armar.ts
+1dd08fd6b7d11a801ff55c52c38fce75adcecba3232f9913b7f89cefe039b8fd  examen/examen.jsonl
+082325e1a87880f87749d429f0a3a45b16f3e70ca20f9506be49a1cb86126477  veta.json

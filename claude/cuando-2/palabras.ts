@@ -1,0 +1,11 @@
+/* LO QUE `cuando-2` AÑADE a ../cuando/palabras.ts, sellado antes que el examen. */
+type A = "es" | "en"; const P = (s: string) => s.trim().split(/\s+/);
+/** Más fechas con nombre. Las que cambian de año en año se calculan. */
+export const FIESTA2: Record<A, [string, "valentin" | "reyes" | "halloween" | "griteria" | "santa" | "gracias" | "viernes"][]> = {
+  es: [["(?:en |para |el |dia de )*san valentin|(?:en |para )?(?:el )?dia de (?:los enamorados|la amistad|del amor)", "valentin"], ["(?:en |para |el |dia de |los )*reyes(?: magos)?", "reyes"], ["(?:en |para )?(?:el )?halloween|(?:en )?(?:la )?noche de brujas", "halloween"], ["(?:en |para )?(?:la )?griteria", "griteria"], ["(?:en |para |durante )?(?:la )?semana santa(?: pasada)?", "santa"], ["(?:en |para )?(?:el )?(?:dia de )?accion de gracias", "gracias"], ["(?:en |para )?(?:el )?(?:black friday|viernes negro)", "viernes"]],
+  en: [["(?:on |for |over )?(?:last )?valentine'?s?(?: day)?", "valentin"], ["(?:on |for )?(?:three kings(?: day)?|epiphany)", "reyes"], ["(?:on |for |at |over )?(?:last )?halloween", "halloween"], ["(?:over |during |for |on )?(?:last )?(?:holy week|easter week)", "santa"], ["(?:on |for |over |at )?(?:last )?thanksgiving(?: day)?", "gracias"], ["(?:on |for )?(?:last )?black friday", "viernes"]] };
+/** «¿Cuándo gasto más, entre semana o los fines de semana?» */
+export const CUAL: Record<A, string[]> = { es: ["(?:cuando|en que) (?:es que )?gasto mas (?:dinero )?@d o @d", "gasto mas (?:dinero )?@d o @d", "@d o @d (?:cuando )?gasto mas"], en: ["when do i (?:usually )?spend (?:the )?(?:more|most)(?: money)? @d or @d", "do i (?:usually )?spend more (?:money )?@d or @d", "@d or @d (?:when )?do i spend more"] };
+/** Una obligación o un plan no es lo gastado. */
+export const DEBER: Record<A, string> = { es: "(?:tengo|tenia|tendre|hay|habia) que|debo|deberia|debia|(?:me )?toca|(?:se )?vence|espero|pienso|planeo|suelen? cobrar", en: "(?:have|has|had|need|needed|got|supposed|plan|planning|expect|expecting|about|due|ought) to|gotta|should|planned|due|(?:am|are|is|i'm) (?:paying|spending|buying)" };
+export const MAS2: Record<A, string[]> = { es: P("dia dias mucho cuanta cuantos plata general generalmente tipico tipica tiende ando semana_"), en: P("day days general generally tend typical typically past") };

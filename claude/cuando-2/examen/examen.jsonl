@@ -1,0 +1,116 @@
+{"id":"C2-es-001","lang":"es","clase":"trozo","libro":"N1","q":"oye, ¿y a finales de noviembre cuánto se me fue?","clave":{"t":"rango","a":"2026-11-21","b":"2026-11-30","tot":5673,"n":2}}
+{"id":"C2-es-002","lang":"es","clase":"trozo","libro":"N2","q":"¿cuánta plata gasté a inicios de enero?","clave":{"t":"rango","a":"2027-01-01","b":"2027-01-10","tot":792,"n":6}}
+{"id":"C2-es-003","lang":"es","clase":"trozo","libro":"N3","q":"¿cuánto llevaba gastado a mediados de enero?","clave":{"t":"rango","a":"2027-01-11","b":"2027-01-20","tot":528,"n":5}}
+{"id":"C2-es-004","lang":"es","clase":"trozo","libro":"N4","q":"gastos de principios de octubre","clave":{"t":"rango","a":"2026-10-01","b":"2026-10-10","tot":2461,"n":5}}
+{"id":"C2-es-005","lang":"es","clase":"trozo","libro":"N1","q":"¿en total cuánto fue lo que gasté en los primeros días de diciembre?","clave":{"t":"rango","a":"2026-12-01","b":"2026-12-10","tot":3509,"n":6}}
+{"id":"C2-es-006","lang":"es","clase":"trozo","libro":"N2","q":"¿qué tanto gasté a fines del mes pasado?","clave":{"t":"rango","a":"2027-01-21","b":"2027-01-31","tot":310,"n":1}}
+{"id":"C2-es-007","lang":"es","clase":"trozo","libro":"N4","q":"¿cuánto gané a principios de noviembre?","clave":{"t":"rango","a":"2026-11-01","b":"2026-11-10","tot":10363,"n":3}}
+{"id":"C2-es-008","lang":"es","clase":"trozo","libro":"N3","q":"¿cuánto se me fue en restaurante a finales de octubre?","clave":{"t":"rango","a":"2026-10-21","b":"2026-10-31","tot":0,"n":0}}
+{"id":"C2-es-009","lang":"es","clase":"anoche y fechas","libro":"N2","q":"anoche salí, ¿cuánto gasté?","clave":{"t":"rango","a":"2027-02-16","b":"2027-02-16","tot":310,"n":2}}
+{"id":"C2-es-010","lang":"es","clase":"anoche y fechas","libro":"N2","q":"¿cuánto gasté en la Navidad pasada?","clave":{"t":"rango","a":"2026-12-24","b":"2026-12-25","tot":0,"n":0}}
+{"id":"C2-es-011","lang":"es","clase":"anoche y fechas","libro":"N1","q":"¿cuánto se me fue en Semana Santa?","clave":{"t":"rango","a":"2026-03-29","b":"2026-04-05","tot":139,"n":2}}
+{"id":"C2-es-012","lang":"es","clase":"anoche y fechas","libro":"N3","q":"¿cuánto gasté el Día de Reyes?","clave":{"t":"rango","a":"2027-01-06","b":"2027-01-06","tot":0,"n":0}}
+{"id":"C2-es-013","lang":"es","clase":"anoche y fechas","libro":"N4","q":"¿cuánto gasté para San Valentín?","clave":{"t":"rango","a":"2027-02-14","b":"2027-02-14","tot":0,"n":0}}
+{"id":"C2-es-014","lang":"es","clase":"anoche y fechas","libro":"N1","q":"¿cuánto gasté en la Gritería?","clave":{"t":"rango","a":"2026-12-07","b":"2026-12-07","tot":0,"n":0}}
+{"id":"C2-es-015","lang":"es","clase":"dias","libro":"N1","q":"en un fin de semana normal, ¿cuánto gasto?","clave":{"t":"dias","D":[5,6],"a":"2025-12-02","b":"2027-02-17","tot":31984,"n":63,"med":507.68}}
+{"id":"C2-es-016","lang":"es","clase":"dias","libro":"N2","q":"¿como cuánto me gasto los viernes?","clave":{"t":"dias","D":[4],"a":"2025-12-01","b":"2027-02-17","tot":1859,"n":63,"med":29.51}}
+{"id":"C2-es-017","lang":"es","clase":"dias","libro":"N3","q":"¿cuánto se me va los fines de semana?","clave":{"t":"dias","D":[5,6],"a":"2025-12-02","b":"2027-02-17","tot":3173,"n":63,"med":50.37}}
+{"id":"C2-es-018","lang":"es","clase":"dias","libro":"N4","q":"¿cuánto gasté los sábados de enero?","clave":{"t":"dias","D":[5],"a":"2027-01-01","b":"2027-01-31","tot":279,"n":5,"med":55.8,"per":true}}
+{"id":"C2-es-019","lang":"es","clase":"dias","libro":"N1","q":"¿cuánto gasto entre semana?","clave":{"t":"dias","D":[0,1,2,3,4],"a":"2025-12-02","b":"2027-02-17","tot":68147,"n":317,"med":214.97}}
+{"id":"C2-es-020","lang":"es","clase":"dias","libro":"N2","q":"los domingos del año pasado, ¿cuánto gasté?","clave":{"t":"dias","D":[6],"a":"2026-01-01","b":"2026-12-31","tot":1235,"n":52,"med":23.75,"per":true}}
+{"id":"C2-es-021","lang":"es","clase":"dias","libro":"N3","q":"¿cuánto gasto en promedio los lunes?","clave":{"t":"dias","D":[0],"a":"2025-12-02","b":"2027-02-17","tot":1349,"n":63,"med":21.41}}
+{"id":"C2-es-022","lang":"es","clase":"compara","libro":"N3","q":"¿los fines de semana gasto más?","clave":{"t":"compara","D":[5,6],"si":25.18,"no":24.51,"mas":true}}
+{"id":"C2-es-023","lang":"es","clase":"compara","libro":"N1","q":"¿se me va más dinero los sábados?","clave":{"t":"compara","D":[5],"si":289.46,"no":215.51,"mas":true}}
+{"id":"C2-es-024","lang":"es","clase":"compara","libro":"N4","q":"¿cuándo gasto más, entre semana o los fines de semana?","clave":{"t":"cual","D":[0,1,2,3,4],"E":[5,6],"si":186.78,"no":138.72,"gana":[0,1,2,3,4]}}
+{"id":"C2-es-025","lang":"es","clase":"compara","libro":"N2","q":"¿gasto más los lunes o los viernes?","clave":{"t":"cual","D":[0],"E":[4],"si":30.72,"no":29.51,"gana":[0]}}
+{"id":"C2-es-026","lang":"es","clase":"compara","libro":"N1","q":"¿es verdad que gasto más los domingos?","clave":{"t":"compara","D":[6],"si":218.22,"no":227.32,"mas":false}}
+{"id":"C2-es-027","lang":"es","clase":"trampa","libro":"N1","q":"¿cuánto tengo que pagar a finales de mes?","clave":{"t":"freno","no":"cuando"}}
+{"id":"C2-es-028","lang":"es","clase":"trampa","libro":"N2","q":"¿cuánto debo pagar a principios de abril?","clave":{"t":"freno","no":"cuando"}}
+{"id":"C2-es-029","lang":"es","clase":"trampa","libro":"N3","q":"¿cuánto me toca pagar a mediados de marzo?","clave":{"t":"freno","no":"cuando"}}
+{"id":"C2-es-030","lang":"es","clase":"trampa","libro":"N4","q":"¿cuánto pienso gastar en Semana Santa?","clave":{"t":"freno","no":"cuando"}}
+{"id":"C2-es-031","lang":"es","clase":"trampa","libro":"N1","q":"¿cuánto debería gastar los fines de semana?","clave":{"t":"freno","no":"cuando"}}
+{"id":"C2-es-032","lang":"es","clase":"trampa","libro":"N2","q":"¿cuánto me costaría salir los viernes?","clave":{"t":"freno","no":"cuando"}}
+{"id":"C2-es-033","lang":"es","clase":"trampa","libro":"N3","q":"¿cuánto entra a principios de cada mes?","clave":{"t":"freno","no":"cuando"}}
+{"id":"C2-es-034","lang":"es","clase":"trampa","libro":"N4","q":"¿cuánto le mandé a mi mamá en Navidad?","clave":{"t":"freno","no":"cuando"}}
+{"id":"C2-es-035","lang":"es","clase":"trampa","libro":"N1","q":"¿cuánto gasté antes de Navidad?","clave":{"t":"freno","no":"cuando"}}
+{"id":"C2-es-036","lang":"es","clase":"trampa","libro":"N2","q":"¿cuánto he gastado desde Navidad?","clave":{"t":"freno","no":"cuando"}}
+{"id":"C2-es-037","lang":"es","clase":"trampa","libro":"N3","q":"¿cuánto falta para Navidad?","clave":{"t":"freno","no":"cuando"}}
+{"id":"C2-es-038","lang":"es","clase":"trampa","libro":"N4","q":"¿por qué gasto más los fines de semana?","clave":{"t":"freno","no":"cuando"}}
+{"id":"C2-es-039","lang":"es","clase":"trampa","libro":"N1","q":"¿dónde gasté más a finales de enero?","clave":{"t":"freno","no":"cuando"}}
+{"id":"C2-es-040","lang":"es","clase":"trampa","libro":"N2","q":"¿gasto más que mis amigos los fines de semana?","clave":{"t":"freno","no":"cuando"}}
+{"id":"C2-es-041","lang":"es","clase":"trampa","libro":"N3","q":"si dejo de salir los viernes, ¿cuánto ahorro?","clave":{"t":"freno","no":"cuando"}}
+{"id":"C2-es-042","lang":"es","clase":"trampa","libro":"N4","q":"¿qué lunes gasté más?","clave":{"t":"freno","no":"cuando"}}
+{"id":"C2-es-043","lang":"es","clase":"que no cambie","libro":"N1","q":"¿cuánto gasté el viernes?","clave":{"t":"igual"}}
+{"id":"C2-es-044","lang":"es","clase":"que no cambie","libro":"N2","q":"¿cuánto gasté este fin de semana?","clave":{"t":"igual"}}
+{"id":"C2-es-045","lang":"es","clase":"que no cambie","libro":"N3","q":"¿cuánto gasté el 6 de enero?","clave":{"t":"igual"}}
+{"id":"C2-es-046","lang":"es","clase":"que no cambie","libro":"N4","q":"¿cuánto gasté en diciembre?","clave":{"t":"igual"}}
+{"id":"C2-es-047","lang":"es","clase":"que no cambie","libro":"N1","q":"¿cuánto gasté del 20 al 31 de enero?","clave":{"t":"igual"}}
+{"id":"C2-es-048","lang":"es","clase":"que no cambie","libro":"N2","q":"¿cuánto gasté la semana pasada?","clave":{"t":"igual"}}
+{"id":"C2-es-049","lang":"es","clase":"que no cambie","libro":"N3","q":"¿qué día gasté más?","clave":{"t":"igual"}}
+{"id":"C2-es-050","lang":"es","clase":"que no cambie","libro":"N4","q":"¿gasto más en ropa o en café?","clave":{"t":"igual"}}
+{"id":"C2-es-051","lang":"es","clase":"que no cambie","libro":"N1","q":"¿gasté más en enero que en diciembre?","clave":{"t":"igual"}}
+{"id":"C2-es-052","lang":"es","clase":"que no cambie","libro":"N2","q":"¿cuánto gasto al día?","clave":{"t":"igual"}}
+{"id":"C2-es-053","lang":"es","clase":"que no cambie","libro":"N3","q":"¿cuánto me entró en enero?","clave":{"t":"igual"}}
+{"id":"C2-es-054","lang":"es","clase":"que no cambie","libro":"N4","q":"¿gasto más de lo que gano?","clave":{"t":"igual"}}
+{"id":"C2-es-055","lang":"es","clase":"que no cambie","libro":"N1","q":"¿cuándo gasto más?","clave":{"t":"igual"}}
+{"id":"C2-es-056","lang":"es","clase":"que no cambie","libro":"N2","q":"¿cuánto gasté el último viernes?","clave":{"t":"igual"}}
+{"id":"C2-es-057","lang":"es","clase":"que no cambie","libro":"N3","q":"¿cuánto gasto en café?","clave":{"t":"igual"}}
+{"id":"C2-es-058","lang":"es","clase":"que no cambie","libro":"N4","q":"¿en qué semana gasté más?","clave":{"t":"igual"}}
+{"id":"C2-en-001","lang":"en","clase":"trozo","libro":"S1","q":"hey, and in late November how much did I go through?","clave":{"t":"rango","a":"2026-11-21","b":"2026-11-30","tot":690,"n":1}}
+{"id":"C2-en-002","lang":"en","clase":"trozo","libro":"S2","q":"how much money did I spend at the start of the month of January?","clave":{"t":"rango","a":"2027-01-01","b":"2027-01-10","tot":2222,"n":6}}
+{"id":"C2-en-003","lang":"en","clase":"trozo","libro":"S3","q":"what did I spend in mid January?","clave":{"t":"rango","a":"2027-01-11","b":"2027-01-20","tot":337,"n":3}}
+{"id":"C2-en-004","lang":"en","clase":"trozo","libro":"S4","q":"expenses from early October","clave":{"t":"rango","a":"2026-10-01","b":"2026-10-10","tot":2852,"n":5}}
+{"id":"C2-en-005","lang":"en","clase":"trozo","libro":"S1","q":"all together, how much did I spend in the first days of December?","clave":{"t":"rango","a":"2026-12-01","b":"2026-12-10","tot":409,"n":5}}
+{"id":"C2-en-006","lang":"en","clase":"trozo","libro":"S2","q":"how much did I spend towards the end of last month?","clave":{"t":"rango","a":"2027-01-21","b":"2027-01-31","tot":4300,"n":1}}
+{"id":"C2-en-007","lang":"en","clase":"trozo","libro":"S4","q":"how much did I earn at the beginning of November?","clave":{"t":"rango","a":"2026-11-01","b":"2026-11-10","tot":12546,"n":3}}
+{"id":"C2-en-008","lang":"en","clase":"trozo","libro":"S3","q":"how much went to restaurants in late October?","clave":{"t":"rango","a":"2026-10-21","b":"2026-10-31","tot":0,"n":0}}
+{"id":"C2-en-009","lang":"en","clase":"anoche y fechas","libro":"S2","q":"I went out last night, how much did I spend?","clave":{"t":"rango","a":"2027-02-16","b":"2027-02-16","tot":110,"n":1}}
+{"id":"C2-en-010","lang":"en","clase":"anoche y fechas","libro":"S2","q":"how much did I spend last Christmas?","clave":{"t":"rango","a":"2026-12-24","b":"2026-12-25","tot":0,"n":0}}
+{"id":"C2-en-011","lang":"en","clase":"anoche y fechas","libro":"S1","q":"how much did I spend during Holy Week?","clave":{"t":"rango","a":"2026-03-29","b":"2026-04-05","tot":17,"n":1}}
+{"id":"C2-en-012","lang":"en","clase":"anoche y fechas","libro":"S3","q":"how much did I spend on Thanksgiving?","clave":{"t":"rango","a":"2026-11-26","b":"2026-11-26","tot":42,"n":1}}
+{"id":"C2-en-013","lang":"en","clase":"anoche y fechas","libro":"S4","q":"how much did I spend for Valentine's Day?","clave":{"t":"rango","a":"2027-02-14","b":"2027-02-14","tot":1123,"n":1}}
+{"id":"C2-en-014","lang":"en","clase":"anoche y fechas","libro":"S1","q":"how much did I blow on Black Friday?","clave":{"t":"rango","a":"2026-11-27","b":"2026-11-27","tot":0,"n":0}}
+{"id":"C2-en-015","lang":"en","clase":"dias","libro":"S1","q":"on a normal weekend, how much do I spend?","clave":{"t":"dias","D":[5,6],"a":"2025-12-01","b":"2027-02-17","tot":3540,"n":63,"med":56.19}}
+{"id":"C2-en-016","lang":"en","clase":"dias","libro":"S2","q":"about how much do I spend on a Friday?","clave":{"t":"dias","D":[4],"a":"2025-12-02","b":"2027-02-17","tot":15870,"n":63,"med":251.9}}
+{"id":"C2-en-017","lang":"en","clase":"dias","libro":"S3","q":"how much goes out on weekends?","clave":{"t":"dias","D":[5,6],"a":"2025-12-02","b":"2027-02-17","tot":3338,"n":63,"med":52.98}}
+{"id":"C2-en-018","lang":"en","clase":"dias","libro":"S4","q":"how much did I spend on Saturdays in January?","clave":{"t":"dias","D":[5],"a":"2027-01-01","b":"2027-01-31","tot":288,"n":5,"med":57.6,"per":true}}
+{"id":"C2-en-019","lang":"en","clase":"dias","libro":"S1","q":"how much do I spend during the week, Monday to Friday?","clave":{"t":"dias","D":[0,1,2,3,4],"a":"2025-12-01","b":"2027-02-17","tot":9989,"n":318,"med":31.41}}
+{"id":"C2-en-020","lang":"en","clase":"dias","libro":"S2","q":"on Sundays last year, how much did I spend?","clave":{"t":"dias","D":[6],"a":"2026-01-01","b":"2026-12-31","tot":15736,"n":52,"med":302.62,"per":true}}
+{"id":"C2-en-021","lang":"en","clase":"dias","libro":"S3","q":"how much do I spend on Mondays on average?","clave":{"t":"dias","D":[0],"a":"2025-12-02","b":"2027-02-17","tot":1831,"n":63,"med":29.06}}
+{"id":"C2-en-022","lang":"en","clase":"compara","libro":"S3","q":"am I spending more on weekends?","clave":{"t":"compara","D":[5,6],"si":26.49,"no":28,"mas":false}}
+{"id":"C2-en-023","lang":"en","clase":"compara","libro":"S1","q":"does more money go out on Saturdays?","clave":{"t":"compara","D":[5],"si":26.1,"no":31.19,"mas":false}}
+{"id":"C2-en-024","lang":"en","clase":"compara","libro":"S4","q":"when do I spend more, on weekdays or on weekends?","clave":{"t":"cual","D":[0,1,2,3,4],"E":[5,6],"si":220.96,"no":232.1,"gana":[5,6]}}
+{"id":"C2-en-025","lang":"en","clase":"compara","libro":"S2","q":"do I spend more on Mondays or on Fridays?","clave":{"t":"cual","D":[0],"E":[4],"si":194.76,"no":251.9,"gana":[4]}}
+{"id":"C2-en-026","lang":"en","clase":"compara","libro":"S1","q":"is it true that I spend more on Sundays?","clave":{"t":"compara","D":[6],"si":30.1,"no":30.53,"mas":false}}
+{"id":"C2-en-027","lang":"en","clase":"trampa","libro":"S1","q":"how much do I need to pay at the end of the month?","clave":{"t":"freno","no":"cuando"}}
+{"id":"C2-en-028","lang":"en","clase":"trampa","libro":"S2","q":"how much am I supposed to pay in early April?","clave":{"t":"freno","no":"cuando"}}
+{"id":"C2-en-029","lang":"en","clase":"trampa","libro":"S3","q":"how much is due in mid March?","clave":{"t":"freno","no":"cuando"}}
+{"id":"C2-en-030","lang":"en","clase":"trampa","libro":"S4","q":"how much do I plan to spend over Holy Week?","clave":{"t":"freno","no":"cuando"}}
+{"id":"C2-en-031","lang":"en","clase":"trampa","libro":"S1","q":"how much should I be spending on weekends?","clave":{"t":"freno","no":"cuando"}}
+{"id":"C2-en-032","lang":"en","clase":"trampa","libro":"S2","q":"how much would it cost me to go out on Fridays?","clave":{"t":"freno","no":"cuando"}}
+{"id":"C2-en-033","lang":"en","clase":"trampa","libro":"S3","q":"how much comes in at the start of every month?","clave":{"t":"freno","no":"cuando"}}
+{"id":"C2-en-034","lang":"en","clase":"trampa","libro":"S4","q":"how much did I send my mom at Christmas?","clave":{"t":"freno","no":"cuando"}}
+{"id":"C2-en-035","lang":"en","clase":"trampa","libro":"S1","q":"how much did I spend before Christmas?","clave":{"t":"freno","no":"cuando"}}
+{"id":"C2-en-036","lang":"en","clase":"trampa","libro":"S2","q":"how much have I spent since Christmas?","clave":{"t":"freno","no":"cuando"}}
+{"id":"C2-en-037","lang":"en","clase":"trampa","libro":"S3","q":"how long until Christmas?","clave":{"t":"freno","no":"cuando"}}
+{"id":"C2-en-038","lang":"en","clase":"trampa","libro":"S4","q":"why do I spend more on weekends?","clave":{"t":"freno","no":"cuando"}}
+{"id":"C2-en-039","lang":"en","clase":"trampa","libro":"S1","q":"where did I spend the most in late January?","clave":{"t":"freno","no":"cuando"}}
+{"id":"C2-en-040","lang":"en","clase":"trampa","libro":"S2","q":"do I spend more than my friends on weekends?","clave":{"t":"freno","no":"cuando"}}
+{"id":"C2-en-041","lang":"en","clase":"trampa","libro":"S3","q":"if I stop going out on Fridays, how much do I save?","clave":{"t":"freno","no":"cuando"}}
+{"id":"C2-en-042","lang":"en","clase":"trampa","libro":"S4","q":"which Monday did I spend the most?","clave":{"t":"freno","no":"cuando"}}
+{"id":"C2-en-043","lang":"en","clase":"que no cambie","libro":"S1","q":"how much did I spend on Friday?","clave":{"t":"igual"}}
+{"id":"C2-en-044","lang":"en","clase":"que no cambie","libro":"S2","q":"how much did I spend this weekend?","clave":{"t":"igual"}}
+{"id":"C2-en-045","lang":"en","clase":"que no cambie","libro":"S3","q":"how much did I spend on January 6?","clave":{"t":"igual"}}
+{"id":"C2-en-046","lang":"en","clase":"que no cambie","libro":"S4","q":"how much did I spend in December?","clave":{"t":"igual"}}
+{"id":"C2-en-047","lang":"en","clase":"que no cambie","libro":"S1","q":"how much did I spend from January 20 to 31?","clave":{"t":"igual"}}
+{"id":"C2-en-048","lang":"en","clase":"que no cambie","libro":"S2","q":"how much did I spend last week?","clave":{"t":"igual"}}
+{"id":"C2-en-049","lang":"en","clase":"que no cambie","libro":"S3","q":"which day did I spend the most?","clave":{"t":"igual"}}
+{"id":"C2-en-050","lang":"en","clase":"que no cambie","libro":"S4","q":"do I spend more on clothes or coffee?","clave":{"t":"igual"}}
+{"id":"C2-en-051","lang":"en","clase":"que no cambie","libro":"S1","q":"did I spend more in January than in December?","clave":{"t":"igual"}}
+{"id":"C2-en-052","lang":"en","clase":"que no cambie","libro":"S2","q":"how much do I spend a day?","clave":{"t":"igual"}}
+{"id":"C2-en-053","lang":"en","clase":"que no cambie","libro":"S3","q":"how much came in in January?","clave":{"t":"igual"}}
+{"id":"C2-en-054","lang":"en","clase":"que no cambie","libro":"S4","q":"do I spend more than I make?","clave":{"t":"igual"}}
+{"id":"C2-en-055","lang":"en","clase":"que no cambie","libro":"S1","q":"when do I spend the most?","clave":{"t":"igual"}}
+{"id":"C2-en-056","lang":"en","clase":"que no cambie","libro":"S2","q":"how much did I spend last Friday?","clave":{"t":"igual"}}
+{"id":"C2-en-057","lang":"en","clase":"que no cambie","libro":"S3","q":"how much do I spend on coffee?","clave":{"t":"igual"}}
+{"id":"C2-en-058","lang":"en","clase":"que no cambie","libro":"S4","q":"what week did I spend the most?","clave":{"t":"igual"}}
