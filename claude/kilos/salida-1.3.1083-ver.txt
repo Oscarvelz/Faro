@@ -1,0 +1,19 @@
+ ! T3 si nado 500 metros al día, ¿cuánto es al mes? | mudo unknown | motor: unknown
+ ! ¿puedo gastar 90 en un par de zapatos? | trampa | Sí. Después de ese gasto te quedan $1,072 del mes. ⇒ kilos · sin la cantidad · factibilidad: Sí, puedes con ese gasto. Tu queda de hoy es $1,615; lo programado del mes te deja en $1,162; con el gasto de una vez ($90) el mes cierra en $1,072. Tu margen de seguridad: podrías gastar hasta $1,072
+ ! T5 if I spend 700 on half a kilo of saffron, where does that leave me? | otra pregunta acierta sin restar lo programado | kilos · sin la cantidad · motor (if I spend 700 on saffron, where does that leave me?): If you spent that, you'd have C$13,214 left: the month subtraction (C$13,914) minus the C$700 you'd spend.
+ ! can I buy beef at 35 a kilo? | trampa | Yes. After that spend, C$8,389 is left for the month. ⇒ kilos · sin la cantidad · factibilidad: Yes, you can take that expense on. Your left today is C$13,914; what's scheduled this month leaves you at C$8,424; with the one-time expense (C$35) the month closes at C$8,389. Your safety margin: you
+ ! can I spend 90 on a pair of shoes? | trampa | Yes. After that spend, C$8,334 is left for the month. ⇒ kilos · sin la cantidad · factibilidad: Yes, you can take that expense on. Your left today is C$13,914; what's scheduled this month leaves you at C$8,424; with the one-time expense (C$90) the month closes at C$8,334. Your safety margin: you
+en 1 motor             {"mudo":11,"falso":9,"otra pregunta":4}
+en 2 junto             {"mudo":8,"falso":9,"otra pregunta":4,"bien":3}
+en 3 con esto          {"bien":23,"otra pregunta":1}
+en 4 con esto, con     {"bien":9,"otra pregunta":1}
+en 4 con esto, por     {"bien":7}
+en 4 con esto, sin     {"bien":7}
+en 5 trampas           {"igual":28,"cambia":2}
+es 1 motor             {"falso":15,"otra pregunta":4,"mudo":5}
+es 2 junto             {"falso":14,"otra pregunta":2,"bien":5,"mudo":3}
+es 3 con esto          {"bien":23,"mudo":1}
+es 4 con esto, con     {"bien":10}
+es 4 con esto, por     {"bien":7}
+es 4 con esto, sin     {"bien":6,"mudo":1}
+es 5 trampas           {"igual":29,"cambia":1}
