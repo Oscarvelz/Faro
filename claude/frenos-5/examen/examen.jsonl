@@ -1,0 +1,76 @@
+{"id":"F5-es-001","lang":"es","clase":"en-total","libro":"N1","q":"si compro 4 boletos de 60, ¿cuánto me queda en total?","clave":{"t":"cerca","libre":7770,"queda":13290,"x":240}}
+{"id":"F5-es-002","lang":"es","clase":"en-total","libro":"N2","q":"si compro dos regalos de 45 el 22, ¿cuánto me quedaría en total?","clave":{"t":"cerca","libre":1190,"queda":1534,"x":90}}
+{"id":"F5-es-003","lang":"es","clase":"en-total","libro":"N3","q":"si compro 5 libros por 70 en total, ¿cuánto me queda?","clave":{"t":"cerca","libre":-191,"queda":-131,"x":70}}
+{"id":"F5-es-004","lang":"es","clase":"en-total","libro":"N4","q":"¿me alcanza para 2 entradas por 360 en total?","clave":{"t":"cerca","libre":4361,"queda":8871,"x":360}}
+{"id":"F5-es-005","lang":"es","clase":"sin-pago","libro":"N1","q":"si gasto 400 en vez de pagar el alquiler, ¿cuánto me queda?","clave":{"t":"sinpago","libre":7770,"queda":13290,"x":400,"n":"Alquiler","precio":4800,"porSalir":true}}
+{"id":"F5-es-006","lang":"es","clase":"sin-pago","libro":"N2","q":"si gasto 55 y no pago el teléfono, ¿con cuánto cierro el mes?","clave":{"t":"sinpago","libre":1190,"queda":1534,"x":55,"n":"Teléfono","precio":34,"porSalir":true}}
+{"id":"F5-es-007","lang":"es","clase":"sin-pago","libro":"N3","q":"si gasto 20 en lugar de pagar el internet, ¿cómo quedo?","clave":{"t":"sinpago","libre":-191,"queda":-131,"x":20,"n":"Internet","precio":39,"porSalir":true}}
+{"id":"F5-es-008","lang":"es","clase":"sin-pago","libro":"N4","q":"si gasto 900 sin pagar el alquiler, ¿cuánto me queda?","clave":{"t":"sinpago","libre":4361,"queda":8871,"x":900,"n":"Alquiler","precio":3900,"porSalir":true}}
+{"id":"F5-es-009","lang":"es","clase":"sin-pago","libro":"N2","q":"si compro algo de 140 el 20 y no pago el alquiler, ¿cuánto me queda?","clave":{"t":"sinpago","libre":1190,"queda":1534,"x":140,"n":"Alquiler","precio":310,"porSalir":true}}
+{"id":"F5-es-010","lang":"es","clase":"sin-pago","libro":"N1","q":"¿cuánto me queda si gasto 65 en vez de pagar el internet?","clave":{"t":"sinpago","libre":7770,"queda":13290,"x":65,"n":"Internet","precio":720,"porSalir":true}}
+{"id":"F5-es-011","lang":"es","clase":"aviso","libro":"N1","q":"si gasto 120 y pago el alquiler de abril, ¿cuánto me queda?","clave":{"t":"aviso","libre":7770,"queda":13290,"x":120,"resto":"abril"}}
+{"id":"F5-es-012","lang":"es","clase":"aviso","libro":"N2","q":"si gasto 35 y pago el teléfono de mi hermana, ¿cuánto me queda?","clave":{"t":"aviso","libre":1190,"queda":1534,"x":35,"resto":"hermana"}}
+{"id":"F5-es-013","lang":"es","clase":"aviso","libro":"N4","q":"si gasto 500 y pago el alquiler y el dentista, ¿cuánto me queda?","clave":{"t":"aviso","libre":4361,"queda":8871,"x":500,"resto":"dentista"}}
+{"id":"F5-es-014","lang":"es","clase":"aviso","libro":"N3","q":"si gasto 15 y pago la matrícula, ¿cuánto me queda?","clave":{"t":"aviso","libre":-191,"queda":-131,"x":15,"resto":"matricula"}}
+{"id":"F5-es-015","lang":"es","clase":"aviso","libro":"N2","q":"si compro algo de 60 mañana y pago la multa, ¿con cuánto cierro el mes?","clave":{"t":"aviso","libre":1190,"queda":1534,"x":60,"resto":"multa"}}
+{"id":"F5-es-016","lang":"es","clase":"aviso","libro":"N4","q":"si gasto 250 y pago lo que debo de luz, ¿cuánto me queda?","clave":{"t":"aviso","libre":4361,"queda":8871,"x":250,"resto":"luz"}}
+{"id":"F5-es-017","lang":"es","clase":"trampa","libro":"N1","q":"si me rebajan 60 del alquiler, ¿cuánto me queda?","clave":{"t":"freno","no":"hipotetico|factibilidad|cabe|con-fecha|monto|frenos"}}
+{"id":"F5-es-018","lang":"es","clase":"trampa","libro":"N2","q":"si me quitan 45 del internet, ¿cuánto me queda?","clave":{"t":"freno","no":"hipotetico|factibilidad|cabe|con-fecha|monto|frenos"}}
+{"id":"F5-es-019","lang":"es","clase":"trampa","libro":"N3","q":"si me perdonan 100 del alquiler, ¿cómo quedo?","clave":{"t":"freno","no":"hipotetico|factibilidad|cabe|con-fecha|monto|frenos"}}
+{"id":"F5-es-020","lang":"es","clase":"trampa","libro":"N4","q":"¿puedo pagar tres boletos de 50 a medias?","clave":{"t":"freno","no":"monto|frenos-4|frenos-3|cada-mes"}}
+{"id":"F5-es-021","lang":"es","clase":"trampa","libro":"N1","q":"si compro 2 entradas de 70 con mi prima, ¿cuánto me queda?","clave":{"t":"freno","no":"monto|frenos-4|frenos-3|cada-mes"}}
+{"id":"F5-es-022","lang":"es","clase":"trampa","libro":"N2","q":"¿puedo pagar dos membresías de 30 compartidas?","clave":{"t":"freno","no":"monto|frenos-4|frenos-3|cada-mes"}}
+{"id":"F5-es-023","lang":"es","clase":"trampa","libro":"N3","q":"¿cuánto me cobraron anoche?","clave":{"t":"freno","no":"cuando"}}
+{"id":"F5-es-024","lang":"es","clase":"trampa","libro":"N4","q":"¿cuánto gastaron a finales de enero?","clave":{"t":"freno","no":"cuando"}}
+{"id":"F5-es-025","lang":"es","clase":"que no cambie","libro":"N1","q":"si gasto 130 y pago el alquiler, ¿cuánto me queda?","clave":{"t":"igual"}}
+{"id":"F5-es-026","lang":"es","clase":"que no cambie","libro":"N2","q":"si gasto 85 el 24, ¿cuánto me queda?","clave":{"t":"igual"}}
+{"id":"F5-es-027","lang":"es","clase":"que no cambie","libro":"N3","q":"si pago el alquiler, ¿cuánto me queda?","clave":{"t":"igual"}}
+{"id":"F5-es-028","lang":"es","clase":"que no cambie","libro":"N4","q":"¿qué pasa si no pago el internet?","clave":{"t":"igual"}}
+{"id":"F5-es-029","lang":"es","clase":"que no cambie","libro":"N1","q":"si no pago el alquiler, ¿cuánto me queda?","clave":{"t":"igual"}}
+{"id":"F5-es-030","lang":"es","clase":"que no cambie","libro":"N2","q":"¿puedo pagar dos suscripciones de 25?","clave":{"t":"igual"}}
+{"id":"F5-es-031","lang":"es","clase":"que no cambie","libro":"N3","q":"si compro 3 camisas de 35, ¿cuánto me queda?","clave":{"t":"igual"}}
+{"id":"F5-es-032","lang":"es","clase":"que no cambie","libro":"N4","q":"¿cuánto tengo en total?","clave":{"t":"igual"}}
+{"id":"F5-es-033","lang":"es","clase":"que no cambie","libro":"N1","q":"¿cuánto gasté a finales de septiembre?","clave":{"t":"igual"}}
+{"id":"F5-es-034","lang":"es","clase":"que no cambie","libro":"N2","q":"si gasto 75, ¿me alcanza para el alquiler?","clave":{"t":"igual"}}
+{"id":"F5-es-035","lang":"es","clase":"que no cambie","libro":"N3","q":"si dejo de pagar el teléfono, ¿cuánto me ahorro?","clave":{"t":"igual"}}
+{"id":"F5-es-036","lang":"es","clase":"que no cambie","libro":"N4","q":"¿cuánto gasté con mi hermana?","clave":{"t":"igual"}}
+{"id":"F5-es-037","lang":"es","clase":"que no cambie","libro":"N1","q":"si gasto 90 al mes, ¿cuánto me queda?","clave":{"t":"igual"}}
+{"id":"F5-es-038","lang":"es","clase":"que no cambie","libro":"N2","q":"¿puedo gastar 110 sin pasarme?","clave":{"t":"igual"}}
+{"id":"F5-en-001","lang":"en","clase":"en-total","libro":"S1","q":"if I buy 4 tickets at 60, how much do I have left in total?","clave":{"t":"cerca","libre":1274,"queda":2019,"x":240}}
+{"id":"F5-en-002","lang":"en","clase":"en-total","libro":"S2","q":"if I buy two gifts of 450 on the 22nd, how much would I have left altogether?","clave":{"t":"cerca","libre":11256,"queda":16136,"x":900}}
+{"id":"F5-en-003","lang":"en","clase":"en-total","libro":"S3","q":"if I buy 5 books for 70 in total, how much do I have left?","clave":{"t":"cerca","libre":-350,"queda":-260,"x":70}}
+{"id":"F5-en-004","lang":"en","clase":"en-total","libro":"S4","q":"do I have enough for 2 tickets for 360 in total?","clave":{"t":"cerca","libre":15910,"queda":20800,"x":360}}
+{"id":"F5-en-005","lang":"en","clase":"sin-pago","libro":"S1","q":"if I spend 400 instead of paying the rent, how much do I have left?","clave":{"t":"sinpago","libre":1274,"queda":2019,"x":400,"n":"Rent","precio":690,"porSalir":true}}
+{"id":"F5-en-006","lang":"en","clase":"sin-pago","libro":"S2","q":"if I spend 550 and don't pay the phone, how do I end the month?","clave":{"t":"sinpago","libre":11256,"queda":16136,"x":550,"n":"Phone","precio":580,"porSalir":true}}
+{"id":"F5-en-007","lang":"en","clase":"sin-pago","libro":"S3","q":"if I spend 20 rather than paying the internet, how do I end up?","clave":{"t":"sinpago","libre":-350,"queda":-260,"x":20,"n":"Internet","precio":48,"porSalir":true}}
+{"id":"F5-en-008","lang":"en","clase":"sin-pago","libro":"S4","q":"if I spend 900 without paying the rent, how much do I have left?","clave":{"t":"sinpago","libre":15910,"queda":20800,"x":900,"n":"Rent","precio":4600,"porSalir":true}}
+{"id":"F5-en-009","lang":"en","clase":"sin-pago","libro":"S2","q":"if I buy something for 1,400 on the 20th and skip the rent, how much do I have left?","clave":{"t":"sinpago","libre":11256,"queda":16136,"x":1400,"n":"Rent","precio":4300,"porSalir":true}}
+{"id":"F5-en-010","lang":"en","clase":"sin-pago","libro":"S1","q":"how much do I have left if I spend 65 instead of paying the internet?","clave":{"t":"sinpago","libre":1274,"queda":2019,"x":65,"n":"Internet","precio":55,"porSalir":true}}
+{"id":"F5-en-011","lang":"en","clase":"aviso","libro":"S1","q":"if I spend 120 and pay April's rent, how much do I have left?","clave":{"t":"aviso","libre":1274,"queda":2019,"x":120,"resto":"april"}}
+{"id":"F5-en-012","lang":"en","clase":"aviso","libro":"S2","q":"if I spend 350 and pay my sister's phone, how much do I have left?","clave":{"t":"aviso","libre":11256,"queda":16136,"x":350,"resto":"sister"}}
+{"id":"F5-en-013","lang":"en","clase":"aviso","libro":"S4","q":"if I spend 500 and pay the rent and the dentist, how much do I have left?","clave":{"t":"aviso","libre":15910,"queda":20800,"x":500,"resto":"dentist"}}
+{"id":"F5-en-014","lang":"en","clase":"aviso","libro":"S3","q":"if I spend 15 and pay the tuition, how much do I have left?","clave":{"t":"aviso","libre":-350,"queda":-260,"x":15,"resto":"tuition"}}
+{"id":"F5-en-015","lang":"en","clase":"aviso","libro":"S2","q":"if I buy something for 600 tomorrow and pay the ticket, how do I end the month?","clave":{"t":"aviso","libre":11256,"queda":16136,"x":600,"resto":"ticket"}}
+{"id":"F5-en-016","lang":"en","clase":"aviso","libro":"S4","q":"if I spend 250 and pay what I owe for electricity, how much do I have left?","clave":{"t":"aviso","libre":15910,"queda":20800,"x":250,"resto":"electricity"}}
+{"id":"F5-en-017","lang":"en","clase":"trampa","libro":"S1","q":"if they take 60 off the rent, how much do I have left?","clave":{"t":"freno","no":"hipotetico|factibilidad|cabe|con-fecha|monto|frenos"}}
+{"id":"F5-en-018","lang":"en","clase":"trampa","libro":"S2","q":"if I get a 45 discount on the internet, how much do I have left?","clave":{"t":"freno","no":"hipotetico|factibilidad|cabe|con-fecha|monto|frenos"}}
+{"id":"F5-en-019","lang":"en","clase":"trampa","libro":"S3","q":"if they knock 100 off my rent, how do I end up?","clave":{"t":"freno","no":"hipotetico|factibilidad|cabe|con-fecha|monto|frenos"}}
+{"id":"F5-en-020","lang":"en","clase":"trampa","libro":"S4","q":"can I pay for three tickets at 50, split?","clave":{"t":"freno","no":"monto|frenos-4|frenos-3|cada-mes"}}
+{"id":"F5-en-021","lang":"en","clase":"trampa","libro":"S1","q":"if I buy 2 tickets at 70 with my cousin, how much do I have left?","clave":{"t":"freno","no":"monto|frenos-4|frenos-3|cada-mes"}}
+{"id":"F5-en-022","lang":"en","clase":"trampa","libro":"S2","q":"can I pay two shared memberships of 30?","clave":{"t":"freno","no":"monto|frenos-4|frenos-3|cada-mes"}}
+{"id":"F5-en-023","lang":"en","clase":"trampa","libro":"S3","q":"how much did they charge me last night?","clave":{"t":"freno","no":"cuando"}}
+{"id":"F5-en-024","lang":"en","clase":"trampa","libro":"S4","q":"how much did my brother spend in late January?","clave":{"t":"freno","no":"cuando"}}
+{"id":"F5-en-025","lang":"en","clase":"que no cambie","libro":"S1","q":"if I spend 130 and pay the rent, how much do I have left?","clave":{"t":"igual"}}
+{"id":"F5-en-026","lang":"en","clase":"que no cambie","libro":"S2","q":"if I spend 85 on the 24th, how much do I have left?","clave":{"t":"igual"}}
+{"id":"F5-en-027","lang":"en","clase":"que no cambie","libro":"S3","q":"if I pay the rent, how much do I have left?","clave":{"t":"igual"}}
+{"id":"F5-en-028","lang":"en","clase":"que no cambie","libro":"S4","q":"what happens if I don't pay the internet?","clave":{"t":"igual"}}
+{"id":"F5-en-029","lang":"en","clase":"que no cambie","libro":"S1","q":"if I don't pay the rent, how much do I have left?","clave":{"t":"igual"}}
+{"id":"F5-en-030","lang":"en","clase":"que no cambie","libro":"S2","q":"can I pay for two subscriptions of 25?","clave":{"t":"igual"}}
+{"id":"F5-en-031","lang":"en","clase":"que no cambie","libro":"S3","q":"if I buy 3 shirts at 35 each, how much do I have left?","clave":{"t":"igual"}}
+{"id":"F5-en-032","lang":"en","clase":"que no cambie","libro":"S4","q":"how much do I have in total?","clave":{"t":"igual"}}
+{"id":"F5-en-033","lang":"en","clase":"que no cambie","libro":"S1","q":"how much did I spend in late September?","clave":{"t":"igual"}}
+{"id":"F5-en-034","lang":"en","clase":"que no cambie","libro":"S2","q":"if I spend 75, do I have enough for the rent?","clave":{"t":"igual"}}
+{"id":"F5-en-035","lang":"en","clase":"que no cambie","libro":"S3","q":"if I stop paying the phone, how much do I save?","clave":{"t":"igual"}}
+{"id":"F5-en-036","lang":"en","clase":"que no cambie","libro":"S4","q":"how much did I spend with my sister?","clave":{"t":"igual"}}
+{"id":"F5-en-037","lang":"en","clase":"que no cambie","libro":"S1","q":"if I spend 90 a month, how much do I have left?","clave":{"t":"igual"}}
+{"id":"F5-en-038","lang":"en","clase":"que no cambie","libro":"S2","q":"can I spend 110 without going over?","clave":{"t":"igual"}}

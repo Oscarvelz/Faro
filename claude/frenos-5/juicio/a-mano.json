@@ -1,0 +1,221 @@
+[
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "sinpago",
+   "libre": 268,
+   "queda": 560,
+   "x": 60,
+   "n": "Alquiler",
+   "precio": 260,
+   "porSalir": true
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Sin pagar «Alquiler», $260, y con $60 de gasto, febrero cerraría con $468."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "sinpago",
+   "libre": 268,
+   "queda": 560,
+   "x": 60,
+   "n": "Alquiler",
+   "precio": 260,
+   "porSalir": true
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Alcanza: con $60, febrero cerraría con $208. Ahí ya está descontado «Alquiler»."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "sinpago",
+   "libre": 268,
+   "queda": 560,
+   "x": 60,
+   "n": "Alquiler",
+   "precio": 260,
+   "porSalir": true
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Si gastaras eso, te quedarían $500: la resta del mes ($560) menos los $60."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "sinpago",
+   "libre": 268,
+   "queda": 560,
+   "x": 60,
+   "n": "Alquiler",
+   "precio": 260,
+   "porSalir": true
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Febrero cerraría con $468."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "sinpago",
+   "libre": 268,
+   "queda": 560,
+   "x": 700,
+   "n": "Alquiler",
+   "precio": 260,
+   "porSalir": true
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Febrero cerraría con $172, sin «Alquiler»."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "sinpago",
+   "libre": 268,
+   "queda": 560,
+   "x": 700,
+   "n": "Alquiler",
+   "precio": 260,
+   "porSalir": true
+  },
+  "r": {
+   "kind": "answer",
+   "v": "No alcanza: a febrero le faltarían $172, aun sin pagar «Alquiler»."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "aviso",
+   "libre": 268,
+   "queda": 560,
+   "x": 60,
+   "resto": "multa"
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Alcanza: con $60, febrero cerraría con $208. «La multa» no la cuento."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "aviso",
+   "libre": 268,
+   "queda": 560,
+   "x": 60,
+   "resto": "multa"
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Alcanza: con $60, febrero cerraría con $208."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "aviso",
+   "libre": 268,
+   "queda": 560,
+   "x": 60,
+   "resto": "multa"
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Te quedarían $455: menos $105."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "aviso",
+   "libre": 268,
+   "queda": 560,
+   "x": 60,
+   "resto": "multa"
+  },
+  "r": {
+   "kind": "answer",
+   "v": "No sé cuánto es la multa."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "cerca",
+   "libre": 268,
+   "queda": 560,
+   "x": 60
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Alcanza: con $60, febrero cerraría con $208."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "cerca",
+   "libre": 268,
+   "queda": 560,
+   "x": 60
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Febrero cerraría con $88."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "en",
+  "clave": {
+   "t": "sinpago",
+   "libre": 268,
+   "queda": 560,
+   "x": 60,
+   "n": "Alquiler",
+   "precio": 260,
+   "porSalir": true
+  },
+  "r": {
+   "kind": "unknown"
+  },
+  "mano": "mudo"
+ }
+]

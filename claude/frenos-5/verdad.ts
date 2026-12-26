@@ -1,0 +1,2 @@
+/* LA VERDAD, de los hechos del libro: la de ../con-fecha/verdad.ts (`libre`: lo que queda del mes menos lo programado por salir). */
+import { verdad as cf } from "../con-fecha/verdad.ts"; export const total = (id: string, x: number) => ({ t: "cerca", ...cf(id, { m: x }) }), sinPago = (id: string, x: number, k: string) => { const v = cf(id, { m: x, k }) as any; if (!v.porSalir) throw new Error(`${id} ${k}`); return { t: "sinpago", ...v }; }, aviso = (id: string, x: number, resto: string) => ({ t: "aviso", ...cf(id, { m: x }), resto });
