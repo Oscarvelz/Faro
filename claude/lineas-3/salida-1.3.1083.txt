@@ -1,0 +1,4 @@
+en 1 con Archivo       {"bien":14}
+en 2 sin Archivo       {"bien":14}
+es 1 con Archivo       {"bien":14}
+es 2 sin Archivo       {"bien":14}
