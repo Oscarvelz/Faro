@@ -1,0 +1,19 @@
+ ! T2 ¿cuánto fue lo último que pagué de cine y cuánto gasté en total en octubre? | media: falta la primera | dobles-2 · normal+normal (¿cuánto fue lo último que pagué de cine en octubre? + ¿cuánto gasté en total en octubre?): En octubre de 2026 gastaste $289 en Cine (2 gastos). En octubre de 2026 gastaste $2,288 (15 gastos).
+ ! T3 ¿cuánto gasto en taxi a la semana y cuánto en total? | media: falta la segunda | cada-semana-2: En «Taxi» gastas $29.91 a la semana, en promedio: $1,944 entre las 65 semanas de tu libro, con el primer mes y este a medias. Esta semana, desde el lunes, van $90.
+ ! T2 ¿hace cuánto no compro pan y cuánto gasté en pan en octubre? | media: falta la primera | motor: En este mes gastaste $606 en Pan (4 gastos). En octubre de 2026 gastaste $566 en Pan (4 gastos).
+ ! T4 how much did I spend on my son and how much on fuel in October? | media: falta la primera | dobles-2 · ajeno+normal (how much did I spend on my son? + how much on fuel in October?): In October 2026 you spent $273 on Fuel (3 expenses). I can't answer the other part ("how much did I spend on my son") from your book.
+ ! T6 how much did I spend on bread in October and how much with my sister? | media: falta la segunda | dobles-2 · normal+ajeno (how much did I spend on bread in October? + [how much with my sister]): In October 2026 you spent $558 on Bread (4 expenses). I can't answer the other part ("how much with my sister") from your book.
+ ! T6 how much was the last thing I paid for movies and how much did I spend in October? | media: falta la primera | motor: In this month you spent $305 on Movies (2 expenses). In October 2026 you spent $1,559 (13 expenses).
+ ! T5 how much do I spend on taxi a week and how much in total? | media: falta la segunda | cada-semana-2: On "Taxi" you spend C$75.46 a week, on average: C$4,905 over 65 weeks of your book, with the first month and this one partial. This week, since Monday, it's C$98.
+ ! T5 how much does my neighbor make and how much did I spend on beer in October? | media: falta la primera | dobles-2 · ajeno+normal (how much does my neighbor make? + how much did I spend on beer in October?): In October 2026 you spent C$589 on Beer (3 expenses). I can't answer the other part ("how much does my neighbor make") from your book.
+ ! T6 how much did I spend on laundry in October and how much did my brother spend? | media: falta la segunda | dobles-2 · normal+ajeno (how much did I spend on laundry in October? + [how much did my brother spend]): In October 2026 you spent $289 on Laundry (2 expenses). I can't answer the other part ("how much did my brother spend") from your book.
+en 1 motor               {"media":17,"falso":2,"bien":1}
+en 2 mayores             {"media":14,"falso":1,"media avisada":2,"bien":3}
+en 3 con esto            {"media":6,"bien":14}
+en 5 doble               {"media":6,"bien":14}
+en 6 trampas             {"igual":16}
+es 1 motor               {"media":16,"falso":2,"bien":2}
+es 2 mayores             {"bien":7,"media avisada":2,"falso":1,"media":10}
+es 3 con esto            {"bien":17,"media":3}
+es 5 doble               {"bien":17,"media":3}
+es 6 trampas             {"igual":16}

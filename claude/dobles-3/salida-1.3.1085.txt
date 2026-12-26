@@ -1,0 +1,10 @@
+en 1 motor               {"media":17,"falso":2,"bien":1}
+en 2 mayores             {"media":14,"falso":1,"media avisada":2,"bien":3}
+en 3 con esto            {"media":6,"bien":14}
+en 5 doble               {"media":6,"bien":14}
+en 6 trampas             {"igual":16}
+es 1 motor               {"media":16,"falso":2,"bien":2}
+es 2 mayores             {"bien":7,"media avisada":2,"falso":1,"media":10}
+es 3 con esto            {"bien":17,"media":3}
+es 5 doble               {"bien":17,"media":3}
+es 6 trampas             {"igual":16}
