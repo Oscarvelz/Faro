@@ -1,0 +1,45 @@
+¿cuánto gasté a principios de septiembre?
+    cuando · días []: Del 1 al 10 de septiembre de 2026 gastaste $368, en 6 gastos.
+¿en qué?
+    cuando-hilo · cuando · días [¿cuánto gasté en que a principios de septiembre?]: Del 1 al 10 de septiembre de 2026 gastaste $368, en 6 gastos.
+
+¿cuánto gasté a principios de septiembre?
+    cuando · días []: Del 1 al 10 de septiembre de 2026 gastaste $368, en 6 gastos.
+¿y en total?
+    cuando-hilo · cuando · días [¿cuánto gasté en total a principios de septiembre?]: Del 1 al 10 de septiembre de 2026 gastaste $368, en 6 gastos.
+
+¿cuánto gasté a principios de septiembre?
+    cuando · días []: Del 1 al 10 de septiembre de 2026 gastaste $368, en 6 gastos.
+¿y en promedio?
+    cuando-hilo · cuando · días [¿cuánto gasté en promedio a principios de septiembre?]: Del 1 al 10 de septiembre de 2026 gastaste $368, en 6 gastos.
+
+¿cuánto gasté a principios de septiembre?
+    cuando · días []: Del 1 al 10 de septiembre de 2026 gastaste $368, en 6 gastos.
+¿y en dólares?
+    hilo [¿cuánto gasté a principios en dólares de septiembre?]: En septiembre de 2026 gastaste $771 (10 gastos).
+
+¿cuánto gasté a principios de septiembre?
+    cuando · días []: Del 1 al 10 de septiembre de 2026 gastaste $368, en 6 gastos.
+¿y en comparación?
+    hilo [¿cuánto gasté a principios en comparación de septiembre?]: No tengo nada anotado como «comparacion»: ninguna categoría, concepto ni tienda de tu libro lleva ese nombre, así que no te doy el gasto entero disfrazado de respuesta. Si lo anotas con otro
+
+how much did I spend in early September?
+    cuando · días []: From September 1 to 10, 2026 you spent C$2,246, over 4 expenses.
+on what?
+    cuando-hilo · cuando · días [how much did I spend on what in early september?]: From September 1 to 10, 2026 you spent C$2,246, over 4 expenses.
+
+how much did I spend in early September?
+    cuando · días []: From September 1 to 10, 2026 you spent C$2,246, over 4 expenses.
+and on average?
+    cuando-hilo · cuando · días [how much did I spend on average in early september?]: From September 1 to 10, 2026 you spent C$2,246, over 4 expenses.
+
+how much did I spend in early September?
+    cuando · días []: From September 1 to 10, 2026 you spent C$2,246, over 4 expenses.
+and for my mom?
+    motor []: unknown
+
+how much did I spend on Tuesdays?
+    cuando · se repite []: Over the 64 Tuesdays from December 1, 2025 to February 17, 2027, today, you spent C$13,145, over 18 expenses: C$205.39 per Tuesday, counting the ones with no expense.
+and from Cuthbert?
+    motor []: unknown
+
