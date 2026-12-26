@@ -1,0 +1,5 @@
+# Sello F · 2026-12-26T18:05:27Z · examen y juez, antes de la pieza; sustituye al sello E, que se hizo por error sin examen armado
+5d6addd4405d7a178c6d6e84dd72b93cf0d188da671653efe60b66c3b5fd47e1  examen/armar.ts
+ac6f71da188ba39f03a117df390d723322de96cfbaf57740d504982aa41ec141  examen/examen.jsonl
+cbece41618306d54f25a9e75093c2aed92923a6490005c3b54817f55987c6245  juez.ts
+5387bcf232c67d0c9366dc5a3403c72a0c78cf585a40a9f71d454bdfc5de9df3  juez.test.ts

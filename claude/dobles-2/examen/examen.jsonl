@@ -1,0 +1,102 @@
+{"id":"D2-es-001","lang":"es","libro":"T1","clase":"corta","q":"¿cuánto me deben y quiénes?","clave":[{"v":311000},{"w":["Maritza","Eliseo"]}]}
+{"id":"D2-es-002","lang":"es","libro":"N1","clase":"corta","q":"¿a quién le debo y por cuánto?","clave":[{"w":["Fermín"]},{"v":260000}]}
+{"id":"D2-es-003","lang":"es","libro":"T2","clase":"corta","q":"¿cuánto gasté en cerveza en octubre y cuándo fue?","clave":[{"v":29700},{"dias":[12,17]}]}
+{"id":"D2-es-004","lang":"es","libro":"T3","clase":"corta","q":"¿cuánto se me fue en gimnasio en octubre y qué días?","clave":[{"v":15400},{"dias":[2,16]}]}
+{"id":"D2-es-005","lang":"es","libro":"T1","clase":"corta","q":"¿cuánto pagué de alquiler en octubre y qué porcentaje fue del total?","clave":[{"v":520000},{"pct":45.93233813267379}]}
+{"id":"D2-es-006","lang":"es","libro":"T2","clase":"corta","q":"¿cuánto gasté en colegio en octubre y fue más que en noviembre?","clave":[{"v":32800},{"v":16200}]}
+{"id":"D2-es-007","lang":"es","libro":"N4","clase":"corta","q":"¿cuánto debo y a quiénes?","clave":[{"v":255000},{"w":["Hortensia","Amancio"]}]}
+{"id":"D2-es-008","lang":"es","libro":"T3","clase":"corta","q":"¿cuánto gasté en taxi en octubre y en qué fechas?","clave":[{"v":25000},{"dias":[5,10,18]}]}
+{"id":"D2-es-009","lang":"es","libro":"T1","clase":"envuelta","q":"oye, dime cuánto gasté en octubre y también cuánto me entró","clave":[{"v":1132100},{"v":1681900}]}
+{"id":"D2-es-010","lang":"es","libro":"T2","clase":"envuelta","q":"necesito saber cuánto gasté en octubre y cuánto en septiembre","clave":[{"v":228800},{"v":151100}]}
+{"id":"D2-es-011","lang":"es","libro":"T3","clase":"envuelta","q":"¿me dices cuánto pagué de luz en octubre y cuánto de internet?","clave":[{"v":8100},{"v":3300}]}
+{"id":"D2-es-012","lang":"es","libro":"N2","clase":"envuelta","q":"quisiera saber cuánto debo y cuánto me deben","clave":[{"v":34000},{"v":21500}]}
+{"id":"D2-es-013","lang":"es","libro":"T1","clase":"coma","q":"¿cuánto entró en octubre, cuánto gasté?","clave":[{"v":1681900},{"v":1132100}]}
+{"id":"D2-es-014","lang":"es","libro":"N4","clase":"coma","q":"¿cuánto me deben, cuánto debo?","clave":[{"v":112000},{"v":255000}]}
+{"id":"D2-es-015","lang":"es","libro":"T2","clase":"coma","q":"¿cuánto gasté en pan en octubre, y en cine?","clave":[{"v":56600},{"v":28900}]}
+{"id":"D2-es-016","lang":"es","libro":"T3","clase":"coma","q":"¿cuánto gasté en septiembre, cuánto en octubre?","clave":[{"v":76600},{"v":76900}]}
+{"id":"D2-es-017","lang":"es","libro":"T1","clase":"tres","q":"¿cuánto entró en octubre, cuánto gasté y cuánto quedó?","clave":[{"v":1681900},{"v":1132100},{"v":549800,"queda":false}]}
+{"id":"D2-es-018","lang":"es","libro":"T2","clase":"tres","q":"¿cuánto gasté en agosto, cuánto en septiembre y cuánto en octubre?","clave":[{"v":130200},{"v":151100},{"v":228800}]}
+{"id":"D2-es-019","lang":"es","libro":"T3","clase":"tres","q":"¿cuánto gasté en luz en octubre, cuánto en agua y cuánto en internet?","clave":[{"v":8100},{"v":1800},{"v":3300}]}
+{"id":"D2-es-020","lang":"es","libro":"T1","clase":"delante","q":"¿cuánto gasté en octubre, y en septiembre cuánto gasté?","clave":[{"v":1132100},{"v":457800}]}
+{"id":"D2-es-021","lang":"es","libro":"T2","clase":"delante","q":"en octubre cuánto entró y en septiembre cuánto entró","clave":[{"v":293700},{"v":299200}]}
+{"id":"D2-es-022","lang":"es","libro":"T3","clase":"delante","q":"¿cuánto llevo gastado este mes, y el mes pasado cuánto fue?","clave":[{"v":70900},{"v":76900}]}
+{"id":"D2-es-023","lang":"es","libro":"T1","clase":"delante","q":"¿cuánto gasté en septiembre y en octubre?","clave":[{"v":457800},{"v":1132100}]}
+{"id":"D2-es-024","lang":"es","libro":"T1","clase":"ajeno","q":"¿cuánto gasté en octubre y cuánto gastó mi cuñada?","clave":[{"v":1132100},{"sin":"cuñada"}]}
+{"id":"D2-es-025","lang":"es","libro":"T2","clase":"ajeno","q":"dime cuánto entró en octubre y cuánto gana un taxista","clave":[{"v":293700},{"sin":"taxista"}]}
+{"id":"D2-es-026","lang":"es","libro":"N1","clase":"ajeno","q":"¿cuánto debo, y mi hermano cuánto debe?","clave":[{"v":260000},{"sin":"hermano"}]}
+{"id":"D2-es-027","lang":"es","libro":"T3","clase":"ajeno","q":"¿cuánto gasté en luz en octubre y qué opina mi mujer?","clave":[{"v":8100},{"sin":"mujer"}]}
+{"id":"D2-es-028","lang":"es","libro":"T1","clase":"trampa","q":"¿cuál fue mi gasto más grande de octubre y qué día fue?"}
+{"id":"D2-es-029","lang":"es","libro":"T2","clase":"trampa","q":"¿cuánto gasté en taxi y luz en octubre?"}
+{"id":"D2-es-030","lang":"es","libro":"T3","clase":"trampa","q":"¿cuánto gasté en septiembre y octubre?"}
+{"id":"D2-es-031","lang":"es","libro":"T1","clase":"trampa","q":"¿cuánto gasté entre agosto y octubre?"}
+{"id":"D2-es-032","lang":"es","libro":"T2","clase":"trampa","q":"si gasto 50 en cine y 30 en pan, ¿cuánto me queda?"}
+{"id":"D2-es-033","lang":"es","libro":"T3","clase":"trampa","q":"dime cuánto gasté en octubre"}
+{"id":"D2-es-034","lang":"es","libro":"T1","clase":"trampa","q":"quiero saber cuánto debo"}
+{"id":"D2-es-035","lang":"es","libro":"T2","clase":"trampa","q":"gasté 20 en pan, 30 en taxi y 40 en luz"}
+{"id":"D2-es-036","lang":"es","libro":"T3","clase":"trampa","q":"¿puedo gastar 70 y cuánto me queda?"}
+{"id":"D2-es-037","lang":"es","libro":"T1","clase":"trampa","q":"¿en qué gasté más en octubre?"}
+{"id":"D2-es-038","lang":"es","libro":"T2","clase":"trampa","q":"¿quién me debe?"}
+{"id":"D2-es-039","lang":"es","libro":"T3","clase":"trampa","q":"¿cuándo tengo que pagar el alquiler?"}
+{"id":"D2-es-040","lang":"es","libro":"T1","clase":"trampa","q":"¿qué porcentaje de mi gasto es taxi?"}
+{"id":"D2-es-041","lang":"es","libro":"T2","clase":"trampa","q":"oye, ¿cómo voy?"}
+{"id":"D2-es-042","lang":"es","libro":"T3","clase":"trampa","q":"¿cuánto es 30, 40 y 50?"}
+{"id":"D2-es-043","lang":"es","libro":"T1","clase":"trampa","q":"¿gasté más en septiembre o en octubre?"}
+{"id":"D2-es-044","lang":"es","libro":"T2","clase":"trampa","q":"no sé cuánto debo ni a quién"}
+{"id":"D2-es-045","lang":"es","libro":"T3","clase":"trampa","q":"¿cuánto gasté en octubre, amigo?"}
+{"id":"D2-es-046","lang":"es","libro":"T1","clase":"trampa","q":"bueno, ¿cuánto me queda?"}
+{"id":"D2-es-047","lang":"es","libro":"T2","clase":"trampa","q":"quiero ahorrar 100 y no sé cómo"}
+{"id":"D2-es-048","lang":"es","libro":"T3","clase":"trampa","q":"¿cuánto gasté el lunes, el martes y el miércoles?"}
+{"id":"D2-es-049","lang":"es","libro":"T1","clase":"trampa","q":"¿cuánto me queda si pago el alquiler y la luz?"}
+{"id":"D2-es-050","lang":"es","libro":"T2","clase":"trampa","q":"¿y quién?"}
+{"id":"D2-es-051","lang":"es","libro":"T3","clase":"trampa","q":"¿y cuándo?"}
+{"id":"D2-en-001","lang":"en","libro":"T4","clase":"corta","q":"how much am I owed and who by?","clave":[{"v":64500},{"w":["Nadine","Clyde"]}]}
+{"id":"D2-en-002","lang":"en","libro":"S2","clase":"corta","q":"who do I owe and how much is it?","clave":[{"w":["Percival"]},{"v":230000}]}
+{"id":"D2-en-003","lang":"en","libro":"T5","clase":"corta","q":"how much did I spend on beer in October and when was it?","clave":[{"v":58900},{"dias":[7,14,17]}]}
+{"id":"D2-en-004","lang":"en","libro":"T6","clase":"corta","q":"how much went to gym in October and what days?","clave":[{"v":27300},{"dias":[2,13]}]}
+{"id":"D2-en-005","lang":"en","libro":"T4","clase":"corta","q":"how much did I pay for rent in October and what percent of the total was it?","clave":[{"v":64000},{"pct":44.32132963988919}]}
+{"id":"D2-en-006","lang":"en","libro":"T5","clase":"corta","q":"how much did I spend on school in October and was that less than in November?","clave":[{"v":200800},{"v":358700}]}
+{"id":"D2-en-007","lang":"en","libro":"S4","clase":"corta","q":"how much do I owe and to who?","clave":[{"v":265000},{"w":["Silas","Tabitha"]}]}
+{"id":"D2-en-008","lang":"en","libro":"T6","clase":"corta","q":"how much did I spend on movies in October and on what dates?","clave":[{"v":28500},{"dias":[8,17]}]}
+{"id":"D2-en-009","lang":"en","libro":"T4","clase":"envuelta","q":"hey, tell me how much I spent in October and also how much came in","clave":[{"v":144400},{"v":377600}]}
+{"id":"D2-en-010","lang":"en","libro":"T5","clase":"envuelta","q":"I need to know how much I spent in October and how much in September","clave":[{"v":993100},{"v":546300}]}
+{"id":"D2-en-011","lang":"en","libro":"T4","clase":"envuelta","q":"can you tell me how much I paid for electricity in October and how much for internet?","clave":[{"v":11400},{"v":5200}]}
+{"id":"D2-en-012","lang":"en","libro":"S1","clase":"envuelta","q":"I'd like to know how much I owe and how much I'm owed","clave":[{"v":52000},{"v":55500}]}
+{"id":"D2-en-013","lang":"en","libro":"T4","clase":"coma","q":"how much came in in October, how much did I spend?","clave":[{"v":377600},{"v":144400}]}
+{"id":"D2-en-014","lang":"en","libro":"S4","clase":"coma","q":"how much am I owed, how much do I owe?","clave":[{"v":205000},{"v":265000}]}
+{"id":"D2-en-015","lang":"en","libro":"T6","clase":"coma","q":"how much did I spend on bread in October, and on movies?","clave":[{"v":55800},{"v":28500}]}
+{"id":"D2-en-016","lang":"en","libro":"T5","clase":"coma","q":"how much did I spend in September, how much in October?","clave":[{"v":546300},{"v":993100}]}
+{"id":"D2-en-017","lang":"en","libro":"T4","clase":"tres","q":"how much came in in October, how much did I spend and how much was left?","clave":[{"v":377600},{"v":144400},{"v":233200,"queda":false}]}
+{"id":"D2-en-018","lang":"en","libro":"T5","clase":"tres","q":"how much did I spend in August, how much in September and how much in October?","clave":[{"v":545200},{"v":546300},{"v":993100}]}
+{"id":"D2-en-019","lang":"en","libro":"T4","clase":"tres","q":"how much did I spend on electricity in October, how much on water and how much on internet?","clave":[{"v":11400},{"v":3700},{"v":5200}]}
+{"id":"D2-en-020","lang":"en","libro":"T4","clase":"delante","q":"how much did I spend in October, and in September how much did I spend?","clave":[{"v":144400},{"v":74500}]}
+{"id":"D2-en-021","lang":"en","libro":"T5","clase":"delante","q":"in October how much came in and in September how much came in","clave":[{"v":2615400},{"v":2305800}]}
+{"id":"D2-en-022","lang":"en","libro":"T6","clase":"delante","q":"how much have I spent this month, and last month how much was it?","clave":[{"v":150500},{"v":155900}]}
+{"id":"D2-en-023","lang":"en","libro":"T5","clase":"delante","q":"how much did I spend in September and in October?","clave":[{"v":546300},{"v":993100}]}
+{"id":"D2-en-024","lang":"en","libro":"T4","clase":"ajeno","q":"how much did I spend in October and how much did my sister-in-law spend?","clave":[{"v":144400},{"sin":"sister-in-law"}]}
+{"id":"D2-en-025","lang":"en","libro":"T5","clase":"ajeno","q":"tell me how much came in in October and how much a cab driver makes","clave":[{"v":2615400},{"sin":"cab driver"}]}
+{"id":"D2-en-026","lang":"en","libro":"S2","clase":"ajeno","q":"how much do I owe, and how much does my brother owe?","clave":[{"v":230000},{"sin":"brother"}]}
+{"id":"D2-en-027","lang":"en","libro":"T6","clase":"ajeno","q":"how much did I spend on water in October and what does my wife think?","clave":[{"v":2900},{"sin":"wife"}]}
+{"id":"D2-en-028","lang":"en","libro":"T4","clase":"trampa","q":"what was my biggest expense in October and what day was it?"}
+{"id":"D2-en-029","lang":"en","libro":"T5","clase":"trampa","q":"how much did I spend on taxi and beer in October?"}
+{"id":"D2-en-030","lang":"en","libro":"T6","clase":"trampa","q":"how much did I spend in September and October?"}
+{"id":"D2-en-031","lang":"en","libro":"T4","clase":"trampa","q":"how much did I spend between August and October?"}
+{"id":"D2-en-032","lang":"en","libro":"T5","clase":"trampa","q":"if I spend 50 on movies and 30 on bread, how much is left?"}
+{"id":"D2-en-033","lang":"en","libro":"T6","clase":"trampa","q":"tell me how much I spent in October"}
+{"id":"D2-en-034","lang":"en","libro":"T4","clase":"trampa","q":"I want to know how much I owe"}
+{"id":"D2-en-035","lang":"en","libro":"T5","clase":"trampa","q":"I spent 20 on bread, 30 on taxi and 40 on power"}
+{"id":"D2-en-036","lang":"en","libro":"T6","clase":"trampa","q":"can I spend 70 and how much is left?"}
+{"id":"D2-en-037","lang":"en","libro":"T4","clase":"trampa","q":"what did I spend the most on in October?"}
+{"id":"D2-en-038","lang":"en","libro":"T5","clase":"trampa","q":"who owes me?"}
+{"id":"D2-en-039","lang":"en","libro":"T6","clase":"trampa","q":"when do I have to pay the rent?"}
+{"id":"D2-en-040","lang":"en","libro":"T4","clase":"trampa","q":"what percent of my spending is taxi?"}
+{"id":"D2-en-041","lang":"en","libro":"T5","clase":"trampa","q":"hey, how am I doing?"}
+{"id":"D2-en-042","lang":"en","libro":"T6","clase":"trampa","q":"what's 30, 40 and 50?"}
+{"id":"D2-en-043","lang":"en","libro":"T4","clase":"trampa","q":"did I spend more in September or October?"}
+{"id":"D2-en-044","lang":"en","libro":"T5","clase":"trampa","q":"I don't know how much I owe or who to"}
+{"id":"D2-en-045","lang":"en","libro":"T6","clase":"trampa","q":"how much did I spend in October, friend?"}
+{"id":"D2-en-046","lang":"en","libro":"T4","clase":"trampa","q":"ok, how much is left?"}
+{"id":"D2-en-047","lang":"en","libro":"T5","clase":"trampa","q":"I want to save 100 and I don't know how"}
+{"id":"D2-en-048","lang":"en","libro":"T6","clase":"trampa","q":"how much did I spend on Monday, Tuesday and Wednesday?"}
+{"id":"D2-en-049","lang":"en","libro":"T4","clase":"trampa","q":"how much is left if I pay the rent and the power?"}
+{"id":"D2-en-050","lang":"en","libro":"T5","clase":"trampa","q":"and who?"}
+{"id":"D2-en-051","lang":"en","libro":"T6","clase":"trampa","q":"and when?"}
