@@ -451,8 +451,30 @@ export function parseQuestion(raw: string, ctx: ParseCtx): ParsedQuestion | null
   let amountMinor: number | null = null;
   let currency: Currency | null = null;
   let concept = "";
+  let spendDay: number | null = null;
   if (intent === "spend") {
-    const drafts = parsePhrase(raw, ctx);
+    /* ENMIENDA 18 (frente de la factibilidad, 2026-12-25): el
+     * día nombrado del chequeo («puedo gastar 100 el dia 20»,
+     * «puedo gastar $100 el 20», «on the 20th») se lee a su
+     * campo y se retira del texto ANTES de leer la frase:
+     * dentro de la frase, el día se comía el monto (la forma
+     * caía en need-amount) o quedaba pegado al concepto y
+     * nadie lo juzgaba. Con día, el chequeo resta solo lo
+     * programado que vence hasta ese día. */
+    let rawSpend = raw;
+    const diaSpend = /(?:el\s+dia|dia)\s*(\d{1,2})\b/.exec(folded)
+      ?? /\bon the\s+(\d{1,2})(?:st|nd|rd|th)\b/.exec(folded)
+      ?? /\bel\s+(\d{1,2})\s*[?.]?\s*$/.exec(folded);
+    if (diaSpend) {
+      const dn = Number(diaSpend[1]);
+      if (dn >= 1 && dn <= 31) {
+        spendDay = dn;
+        rawSpend = raw.replace(/(?:el\s+d[ií]a|d[ií]a)\s*\d{1,2}\b/i, " ")
+          .replace(/\bon the\s+\d{1,2}(?:st|nd|rd|th)\b/i, " ")
+          .replace(/\bel\s+\d{1,2}\s*([?.])?\s*$/i, " $1");
+      }
+    }
+    const drafts = parsePhrase(rawSpend, ctx);
     const d = drafts[0];
     if (d) {
       amountMinor = d.amountMinor;
@@ -495,6 +517,7 @@ export function parseQuestion(raw: string, ctx: ParseCtx): ParsedQuestion | null
     }
   }
   let day: number | null = dayMatch ? Math.min(31, Math.max(1, Number(dayMatch[1]))) : null;
+  if (intent === "spend" && spendDay !== null) day = spendDay;
   let month: number | null = null;
   let weekday: number | null = null;
   let goalMinor: number | null = null;

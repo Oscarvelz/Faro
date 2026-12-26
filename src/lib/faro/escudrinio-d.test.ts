@@ -51,7 +51,12 @@ describe("escudriñio · frente D: el eje del porcentaje y el monto", () => {
   it("el monto de la condición: «¿Y $200?» tras «¿Puedo gastar $100 en zapatos?»", () => {
     const [, r] = cadena("es", ["¿Puedo gastar $100 en zapatos?", "¿Y $200?"]);
     assert.equal((r as { family: string }).family, "factibilidad");
-    assert.match(verdict(r), /\$90\.01/);
+    /* ENMIENDA 18 (2026-12-25): el clavo era $90.01 contra la
+     * aritmética vieja, que no restaba lo programado; este
+     * libro trae la Visa con mínimo de $25 que vence el 28 y
+     * no está anotado, así que la cuenta que manda deja
+     * $65.01 tras el gasto de $200. */
+    assert.match(verdict(r), /\$65\.01/);
   });
   it("control: nombrar el MISMO porcentaje no es cambio — cae en la reparación corta, no en un eco falso", () => {
     const [, r] = cadena("es", ["Si ahorro el 10% de mi salario, ¿cuánto sería eso?", "¿Y el 10%?"]);

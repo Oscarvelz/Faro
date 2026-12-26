@@ -156,7 +156,41 @@ function spendAnswer(
       draft: { amountMinor: q.amountMinor, currency: q.currency ?? display, concept: q.concept || L(lang, "Compra", "Purchase") },
     };
   }
-  const leftAfter = reading.left - amt;
+  /* ENMIENDA 18 (frente de la factibilidad, 2026-12-25): el
+   * chequeo juzga contra la queda MENOS lo programado que aún
+   * no está anotado — la cuota que vence el 30, el mínimo de
+   * la tarjeta — porque ese dinero ya está comprometido y el
+   * sí que lo ignora es un sí falso. Sin día nombrado se resta
+   * todo lo programado del mes; con día, solo lo que vence
+   * hasta ese día. La disciplina es la de la casa: la cuota
+   * cuya línea ya vive en el mes está contada en la queda y
+   * no se resta dos veces; lo que te deben entra, no sale; lo
+   * de monto desconocido se nombra como no contado. La nota
+   * nombra los pagos que la cuenta incluye. */
+  const keyNow = today.slice(0, 7);
+  const lastDay = new Date(Number(today.slice(0, 4)), Number(today.slice(5, 7)), 0).getDate();
+  const limitDay = q.day != null ? Math.min(q.day, lastDay) : lastDay;
+  const limitIso = `${keyNow}-${String(limitDay).padStart(2, "0")}`;
+  const schedOut: { name: string; amt: number }[] = [];
+  const schedUnknown: string[] = [];
+  for (const d of duesWindow(state, 62, today)) {
+    if (d.on > limitIso) continue;
+    if (d.kind === "lent") continue;
+    if (d.kind === "cuota" && d.line?.monthKey === keyNow) continue;
+    if (d.amt === null) { schedUnknown.push(d.name); continue; }
+    if (d.amt > 0) schedOut.push({ name: d.name, amt: d.amt });
+  }
+  const schedTotal = schedOut.reduce((a, d) => a + d.amt, 0);
+  const schedNames = [...new Map(schedOut.map((d) => [d.name, d.amt])).entries()];
+  const schedNote = schedTotal > 0
+    ? L(lang,
+      `En esta cuenta ya resté lo programado que sale ${q.day != null ? `hasta el día ${limitDay}` : "este mes"} y aún no está anotado: ${schedNames.slice(0, 3).map(([n, a]) => `${n} ${money(a)}`).join(", ")}${schedNames.length > 3 ? ` y ${schedNames.length - 3} más` : ""} — en total ${money(schedTotal)}.`,
+      `This check already subtracts what's scheduled to go out ${q.day != null ? `by day ${limitDay}` : "this month"} and isn't recorded yet: ${schedNames.slice(0, 3).map(([n, a]) => `${n} ${money(a)}`).join(", ")}${schedNames.length > 3 ? ` and ${schedNames.length - 3} more` : ""} — ${money(schedTotal)} in total.`)
+    : null;
+  const unknownNoteF = schedUnknown.length
+    ? L(lang, `Fuera de esta cuenta: ${[...new Set(schedUnknown)].join(", ")} — el libro sabe su fecha pero no el monto de su cuota, y no lo invento.`, `Outside this check: ${[...new Set(schedUnknown)].join(", ")} — the book knows its date but not its installment amount, and I won't invent it.`)
+    : null;
+  const leftAfter = reading.left - schedTotal - amt;
   const yes = leftAfter >= 0;
   /* OLA 789 (examen sellado, S-limites-10): la pregunta viene
    * en negativo («¿qué no puedo hacer con 50 dólares?») y el
@@ -168,18 +202,16 @@ function spendAnswer(
     const verdict789 = yes
       ? L(lang, `Nada, según este chequeo: un gasto de ${money(amt)} cabe, y después de hacerlo te quedan ${money(leftAfter)} del mes.`, `Nothing, by this check: a ${money(amt)} spend fits, and after it ${money(leftAfter)} is left for the month.`)
       : L(lang, `Esto: un gasto de ${money(amt)} no cabe — deja el mes en negativo (${money(leftAfter)}: saldría más de lo que entró).`, `This: a ${money(amt)} spend doesn't fit — it leaves the month in negative (${money(leftAfter)}: more would go out than came in).`);
-    const duesSoon789 = duesWindow(state, 7, today).reduce((a, d) => a + (d.amt ?? 0), 0);
     return {
       kind: "answer", intent: "spend", register: q.register, verdict: verdict789,
       pieces: [
         { label: L(lang, "Queda del mes hoy", "Left this month today"), minor: reading.left },
+        ...(schedTotal > 0 ? [{ label: L(lang, "Programado que sale", "Scheduled to go out"), minor: -schedTotal }] : []),
         { label: L(lang, "Con ese gasto", "With that spend"), minor: leftAfter },
       ],
-      note: !yes
+      note: [!yes
         ? L(lang, "Si lo haces igual, el mes cierra en negativo: algo de lo anotado tendría que esperar.", "If you do it anyway, the month closes negative: something recorded would have to wait.")
-        : duesSoon789 > 0
-          ? L(lang, `Esta semana vencen ${money(duesSoon789)} — ya están contados en la queda.`, `${money(duesSoon789)} comes due this week — already counted in what's left.`)
-          : null,
+        : null, schedNote, unknownNoteF].filter(Boolean).join(" ") || null,
       draft: { amountMinor: q.amountMinor, currency: q.currency ?? display, concept: q.concept || L(lang, "Compra", "Purchase") },
     };
   }
@@ -194,18 +226,19 @@ function spendAnswer(
       : q.register === "tecnico"
         ? yes ? `Viable: el cierre proyectado queda en ${money(leftAfter)}.` : `No viable: el cierre proyectado cae a negativo (${money(leftAfter)}: saldría más de lo que entró).`
         : yes ? `Sí. Después de ese gasto te quedan ${money(leftAfter)} del mes.` : `No: ese gasto deja el mes en negativo (${money(leftAfter)}: saldría más de lo que entró${reading.left < 0 ? "; el mes ya venía en negativo antes de este gasto" : ""}).`;
-  const duesSoon = duesWindow(state, 7, today).reduce((a, d) => a + (d.amt ?? 0), 0);
+  const duesSoon = schedTotal === 0 && !schedUnknown.length ? duesWindow(state, 7, today).reduce((a, d) => a + (d.amt ?? 0), 0) : 0;
   return {
     kind: "answer", intent: "spend", register: q.register, verdict,
     pieces: [
       { label: L(lang, "Queda del mes hoy", "Left this month today"), minor: reading.left },
+      ...(schedTotal > 0 ? [{ label: L(lang, "Programado que sale", "Scheduled to go out"), minor: -schedTotal }] : []),
       { label: L(lang, "Con ese gasto", "With that spend"), minor: leftAfter },
     ],
-    note: !yes
+    note: [!yes
       ? L(lang, "Si lo haces igual, el mes cierra en negativo: algo de lo anotado tendría que esperar.", "If you do it anyway, the month closes negative: something recorded would have to wait.")
       : duesSoon > 0
         ? L(lang, `Esta semana vencen ${money(duesSoon)} — ya están contados en la queda.`, `${money(duesSoon)} comes due this week — already counted in what's left.`)
-        : null,
+        : null, schedNote, unknownNoteF].filter(Boolean).join(" ") || null,
     draft: { amountMinor: q.amountMinor, currency: q.currency ?? display, concept: q.concept || L(lang, "Compra", "Purchase") },
   };
 }

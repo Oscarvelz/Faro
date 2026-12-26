@@ -50,6 +50,20 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1080",
+    date: "2026-12-26",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "«¿Puedo gastar?», con lo programado contado",
+      en: "\"Can I spend?\", with what's scheduled counted",
+    },
+    points: {
+      es: ["Cuando preguntas «¿puedo gastar $200?» o «¿puedo gastar $200 el día 20?», el Asesor descuenta primero lo que ya tienes programado pagar, la tarjeta y la cuota, y te nombra esos pagos en la respuesta."],
+      en: ["When you ask \"can I spend $200?\" or \"can I spend $200 on the 20th?\", the Advisor first subtracts what you already have scheduled to pay, the card and the installment, and names those payments in the answer."],
+    },
+  },
+  {
     version: "1.3.1079",
     date: "2026-12-26",
     level: "menor",
