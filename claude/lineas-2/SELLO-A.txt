@@ -1,0 +1,5 @@
+# Sello A · 2026-12-26T14:06:30Z · reglas, copias del examen y corredor, antes de la pieza
+3c3b462889318cb229d9081d47f2741e9c0c9a726a7552df40e5e9c3eb22bec9  REGLAS.md
+3220aa7cc6a33d32ef1eb330d0e14d06a6bc4ab54d1cf2f925bea16e4c4c3c39  veta.json
+423080eda458cbe4595d0d994cdb10ec99c62ea46db696e21886b9ec38cac001  ensucia.ts
+d0f094a7317587df7cb3c5ea95f90eced539b60ce627db6fd1593250f458ff4c  corre.ts
