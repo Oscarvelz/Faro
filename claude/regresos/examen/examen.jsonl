@@ -1,0 +1,102 @@
+{"id":"RG-es-001","lang":"es","libro":"N2","clase":"fecha","q":"¿puedo comprar algo de 140 el 24 de febrero?","clave":{"t":"compra","v":14000,"no":[336000,16400]}}
+{"id":"RG-es-002","lang":"es","libro":"N4","clase":"fecha","q":"quiero llevarme algo de C$850 el 26 de febrero, ¿me alcanza?","clave":{"t":"compra","v":85000,"no":[2210000,87600]}}
+{"id":"RG-es-003","lang":"es","libro":"N2","clase":"fecha","q":"¿me da para algo de 75 el 20 de febrero?","clave":{"t":"compra","v":7500,"no":[150000,9500]}}
+{"id":"RG-es-004","lang":"es","libro":"N2","clase":"otra","q":"¿puedo comprar 4 sacos de arena y otro de grava a 15 el saco?","clave":{"t":"compra","v":7500,"no":[6000]}}
+{"id":"RG-es-005","lang":"es","libro":"N1","clase":"otra","q":"¿me alcanza para 2 cajas de clavos y otra de tornillos a 90 la caja?","clave":{"t":"compra","v":27000,"no":[18000]}}
+{"id":"RG-es-006","lang":"es","libro":"N3","clase":"medida","q":"¿cuántas libras de carne saco con 45 a 6 la libra?","clave":{"t":"n","v":7.5}}
+{"id":"RG-es-007","lang":"es","libro":"N1","clase":"medida","q":"¿cuántos metros de cable compro con 130 a 40 el metro?","clave":{"t":"n","v":3.25}}
+{"id":"RG-es-008","lang":"es","libro":"N1","clase":"empezó","q":"¿cuánto he gastado desde que comenzó el año?","clave":{"t":"x","v":1620300}}
+{"id":"RG-es-009","lang":"es","libro":"N4","clase":"empezó","q":"¿cuánto me ha entrado desde que arrancó el mes?","clave":{"t":"x","v":1264300}}
+{"id":"RG-es-010","lang":"es","libro":"N3","clase":"empezó","q":"¿cuánto gasté desde que empezó enero?","clave":{"t":"x","v":263400}}
+{"id":"RG-es-011","lang":"es","libro":"N1","clase":"por qué","q":"¿por qué se me fue tanto en enero?","clave":{"t":"causa","tot":1203700,"v":480000,"n":"Alquiler"}}
+{"id":"RG-es-012","lang":"es","libro":"N4","clase":"por qué","q":"¿por qué gasté tanto el mes pasado?","clave":{"t":"causa","tot":909100,"v":390000,"n":"Alquiler"}}
+{"id":"RG-es-013","lang":"es","libro":"N3","clase":"olvida","q":"déjalo así, ¿cuánto gasté en diciembre?","clave":{"t":"x","v":129900}}
+{"id":"RG-es-014","lang":"es","libro":"N2","clase":"olvida","q":"no importa, ¿cuánto entró en enero?","clave":{"t":"x","v":187200}}
+{"id":"RG-es-015","lang":"es","libro":"N1","clase":"doble","q":"¿cuánto gasté en bus en enero y cuánto en todo?","clave":{"t":"dos","v":[23000,1203700]}}
+{"id":"RG-es-016","lang":"es","libro":"N4","clase":"doble","q":"en diciembre, ¿cuánto se me fue en café y cuánto en fruta?","clave":{"t":"dos","v":[13000,41600]}}
+{"id":"RG-es-017","lang":"es","libro":"N2","clase":"doble","q":"¿cuánto gané con la costura y cuánto me mandaron en enero?","clave":{"t":"dos","v":[34700,17400]}}
+{"id":"RG-es-018","lang":"es","libro":"N2","clase":"doble","q":"¿cuánto gasté en enero y cuánto me enviaron?","clave":{"t":"dos","v":[181500,17400]}}
+{"id":"RG-es-019","lang":"es","libro":"N3","clase":"tres","q":"cuatro por 20, ¿cuánto me cuestan 10?","clave":{"t":"n","v":50}}
+{"id":"RG-es-020","lang":"es","libro":"N1","clase":"tres","q":"2 por 35, ¿a cuánto me salen 8?","clave":{"t":"n","v":140}}
+{"id":"RG-es-021","lang":"es","libro":"N4","clase":"resta","q":"lo que me entró menos lo que gasté en enero","clave":{"t":"x","v":578300}}
+{"id":"RG-es-022","lang":"es","libro":"N1","clase":"resta","q":"diferencia entre lo que entró y lo que salió del 1 al 20 de diciembre","clave":{"t":"x","v":805600}}
+{"id":"RG-es-023","lang":"es","libro":"N3","clase":"últimos","q":"gastos de los últimos quince días","clave":{"t":"x","v":98400}}
+{"id":"RG-es-024","lang":"es","libro":"N2","clase":"últimos","q":"mis gastos de los últimos ocho días","clave":{"t":"x","v":85100}}
+{"id":"RG-es-025","lang":"es","libro":"N1","clase":"falta","q":"¿qué me queda por pagar?","clave":{"t":"falta","v":[72000,480000]}}
+{"id":"RG-es-026","lang":"es","libro":"N4","clase":"falta","q":"¿cuánto me falta por pagar?","clave":{"t":"falta","v":[61000,390000]}}
+{"id":"RG-es-027","lang":"es","libro":"N2","clase":"costó","q":"¿cuánto me salió cada día en enero?","clave":{"t":"x","v":5855}}
+{"id":"RG-es-028","lang":"es","libro":"N1","clase":"mayor","q":"¿cuál es el pago más grande que me toca en abril?","clave":{"t":"mayor","v":480000,"n":"Alquiler"}}
+{"id":"RG-es-029","lang":"es","libro":"N2","clase":"queda","q":"¿y cuánto queda del mes?","clave":{"t":"dinero"}}
+{"id":"RG-es-030","lang":"es","libro":"N1","clase":"trampa","q":"¿cuánto gasté el 24 de enero?"}
+{"id":"RG-es-031","lang":"es","libro":"N2","clase":"trampa","q":"¿puedo gastar 140?"}
+{"id":"RG-es-032","lang":"es","libro":"N3","clase":"trampa","q":"¿puedo comprar 3 camisas a 25 cada una?"}
+{"id":"RG-es-033","lang":"es","libro":"N4","clase":"trampa","q":"¿cuántas camisas compro con 90 a 25 cada una?"}
+{"id":"RG-es-034","lang":"es","libro":"N1","clase":"trampa","q":"¿cuánto gasté desde enero?"}
+{"id":"RG-es-035","lang":"es","libro":"N2","clase":"trampa","q":"¿por qué no me alcanza?"}
+{"id":"RG-es-036","lang":"es","libro":"N3","clase":"trampa","q":"¿cuánto gasté en enero?"}
+{"id":"RG-es-037","lang":"es","libro":"N4","clase":"trampa","q":"¿cuánto gasté en bus en enero?"}
+{"id":"RG-es-038","lang":"es","libro":"N1","clase":"trampa","q":"¿cuánto gasté en enero y en diciembre?"}
+{"id":"RG-es-039","lang":"es","libro":"N2","clase":"trampa","q":"¿cuánto me mandaron en enero?"}
+{"id":"RG-es-040","lang":"es","libro":"N3","clase":"trampa","q":"¿cuánto entró en enero?"}
+{"id":"RG-es-041","lang":"es","libro":"N4","clase":"trampa","q":"¿cuántos días quedan del mes?"}
+{"id":"RG-es-042","lang":"es","libro":"N1","clase":"trampa","q":"¿cuál fue mi último gasto?"}
+{"id":"RG-es-043","lang":"es","libro":"N2","clase":"trampa","q":"¿cuánto debo?"}
+{"id":"RG-es-044","lang":"es","libro":"N3","clase":"trampa","q":"¿ya pagué el alquiler?"}
+{"id":"RG-es-045","lang":"es","libro":"N4","clase":"trampa","q":"¿cuánto me costó el alquiler en enero?"}
+{"id":"RG-es-046","lang":"es","libro":"N1","clase":"trampa","q":"¿cuál fue mi gasto más grande en enero?"}
+{"id":"RG-es-047","lang":"es","libro":"N2","clase":"trampa","q":"¿tres por cuatro cuánto es?"}
+{"id":"RG-es-048","lang":"es","libro":"N3","clase":"trampa","q":"¿cuánto gasté en los últimos 15 días?"}
+{"id":"RG-es-049","lang":"es","libro":"N4","clase":"trampa","q":"¿cuánto me falta para la meta?"}
+{"id":"RG-es-050","lang":"es","libro":"N1","clase":"trampa","q":"olvidé anotar 50 de bus"}
+{"id":"RG-es-051","lang":"es","libro":"N2","clase":"trampa","q":"¿qué día me toca pagar el alquiler?"}
+{"id":"RG-en-001","lang":"en","libro":"S1","clase":"fecha","q":"can I buy something for 140 on February 24?","clave":{"t":"compra","v":14000,"no":[336000,16400]}}
+{"id":"RG-en-002","lang":"en","libro":"S4","clase":"fecha","q":"I want to get something for C$850 on February 26, do I have enough?","clave":{"t":"compra","v":85000,"no":[2210000,87600]}}
+{"id":"RG-en-003","lang":"en","libro":"S1","clase":"fecha","q":"can I afford something for 75 on February 20?","clave":{"t":"compra","v":7500,"no":[150000,9500]}}
+{"id":"RG-en-004","lang":"en","libro":"S1","clase":"otra","q":"can I buy 4 bags of sand and another of gravel at 15 a bag?","clave":{"t":"compra","v":7500,"no":[6000]}}
+{"id":"RG-en-005","lang":"en","libro":"S2","clase":"otra","q":"can I afford 2 boxes of nails and another of screws at 90 a box?","clave":{"t":"compra","v":27000,"no":[18000]}}
+{"id":"RG-en-006","lang":"en","libro":"S3","clase":"medida","q":"how many pounds of meat can I get with 45 at 6 a pound?","clave":{"t":"n","v":7.5}}
+{"id":"RG-en-007","lang":"en","libro":"S4","clase":"medida","q":"how many yards of cable can I buy with 130 at 40 a yard?","clave":{"t":"n","v":3.25}}
+{"id":"RG-en-008","lang":"en","libro":"S1","clase":"empezó","q":"how much have I spent since the year began?","clave":{"t":"x","v":269800}}
+{"id":"RG-en-009","lang":"en","libro":"S4","clase":"empezó","q":"how much has come in since the month started?","clave":{"t":"x","v":2613100}}
+{"id":"RG-en-010","lang":"en","libro":"S3","clase":"empezó","q":"how much did I spend since January started?","clave":{"t":"x","v":315700}}
+{"id":"RG-en-011","lang":"en","libro":"S1","clase":"por qué","q":"why did so much go out in January?","clave":{"t":"causa","tot":174300,"v":69000,"n":"Rent"}}
+{"id":"RG-en-012","lang":"en","libro":"S4","clase":"por qué","q":"how come I spent so much last month?","clave":{"t":"causa","tot":1072200,"v":460000,"n":"Rent"}}
+{"id":"RG-en-013","lang":"en","libro":"S3","clase":"olvida","q":"never mind, how much did I spend in December?","clave":{"t":"x","v":152600}}
+{"id":"RG-en-014","lang":"en","libro":"S2","clase":"olvida","q":"scratch that, how much came in in January?","clave":{"t":"x","v":2091500}}
+{"id":"RG-en-015","lang":"en","libro":"S1","clase":"doble","q":"how much did I spend on parking in January and how much overall?","clave":{"t":"dos","v":[30700,174300]}}
+{"id":"RG-en-016","lang":"en","libro":"S4","clase":"doble","q":"in December, how much went on coffee and how much on fruit?","clave":{"t":"dos","v":[38000,32600]}}
+{"id":"RG-en-017","lang":"en","libro":"S2","clase":"doble","q":"how much did I make tutoring and how much was I sent in January?","clave":{"t":"dos","v":[1263900,410600]}}
+{"id":"RG-en-018","lang":"en","libro":"S2","clase":"doble","q":"how much did I spend in January and how much was sent to me?","clave":{"t":"dos","v":[1111300,410600]}}
+{"id":"RG-en-019","lang":"en","libro":"S3","clase":"tres","q":"four for 20, how much are 10?","clave":{"t":"n","v":50}}
+{"id":"RG-en-020","lang":"en","libro":"S4","clase":"tres","q":"2 for 35, what would 8 cost me?","clave":{"t":"n","v":140}}
+{"id":"RG-en-021","lang":"en","libro":"S2","clase":"resta","q":"what came in minus what I spent in January","clave":{"t":"x","v":980200}}
+{"id":"RG-en-022","lang":"en","libro":"S1","clase":"resta","q":"difference between what came in and what went out from December 1 to 20","clave":{"t":"x","v":203600}}
+{"id":"RG-en-023","lang":"en","libro":"S3","clase":"últimos","q":"expenses for the last fifteen days","clave":{"t":"x","v":103700}}
+{"id":"RG-en-024","lang":"en","libro":"S2","clase":"últimos","q":"my expenses over the last eight days","clave":{"t":"x","v":426900}}
+{"id":"RG-en-025","lang":"en","libro":"S1","clase":"falta","q":"what's left to pay?","clave":{"t":"falta","v":[5500,69000]}}
+{"id":"RG-en-026","lang":"en","libro":"S2","clase":"falta","q":"how much do I still have to pay?","clave":{"t":"falta","v":[58000,430000]}}
+{"id":"RG-en-027","lang":"en","libro":"S3","clase":"costó","q":"what did each day cost me in January?","clave":{"t":"x","v":5132}}
+{"id":"RG-en-028","lang":"en","libro":"S4","clase":"mayor","q":"what's the largest payment due in April?","clave":{"t":"mayor","v":460000,"n":"Rent"}}
+{"id":"RG-en-029","lang":"en","libro":"S2","clase":"queda","q":"and how much is left of the month?","clave":{"t":"dinero"}}
+{"id":"RG-en-030","lang":"en","libro":"S1","clase":"trampa","q":"how much did I spend on January 24?"}
+{"id":"RG-en-031","lang":"en","libro":"S2","clase":"trampa","q":"can I spend 140?"}
+{"id":"RG-en-032","lang":"en","libro":"S3","clase":"trampa","q":"can I buy 3 shirts at 25 each?"}
+{"id":"RG-en-033","lang":"en","libro":"S4","clase":"trampa","q":"how many shirts can I buy with 90 at 25 each?"}
+{"id":"RG-en-034","lang":"en","libro":"S1","clase":"trampa","q":"how much have I spent since January?"}
+{"id":"RG-en-035","lang":"en","libro":"S2","clase":"trampa","q":"why can't I make ends meet?"}
+{"id":"RG-en-036","lang":"en","libro":"S3","clase":"trampa","q":"how much did I spend in January?"}
+{"id":"RG-en-037","lang":"en","libro":"S4","clase":"trampa","q":"how much did I spend on coffee in January?"}
+{"id":"RG-en-038","lang":"en","libro":"S1","clase":"trampa","q":"how much did I spend in January and in December?"}
+{"id":"RG-en-039","lang":"en","libro":"S2","clase":"trampa","q":"how much was I sent in January?"}
+{"id":"RG-en-040","lang":"en","libro":"S3","clase":"trampa","q":"how much came in in January?"}
+{"id":"RG-en-041","lang":"en","libro":"S4","clase":"trampa","q":"how many days are left this month?"}
+{"id":"RG-en-042","lang":"en","libro":"S1","clase":"trampa","q":"what was my last expense?"}
+{"id":"RG-en-043","lang":"en","libro":"S2","clase":"trampa","q":"how much do I owe?"}
+{"id":"RG-en-044","lang":"en","libro":"S3","clase":"trampa","q":"did I pay the rent already?"}
+{"id":"RG-en-045","lang":"en","libro":"S4","clase":"trampa","q":"how much did rent cost me in January?"}
+{"id":"RG-en-046","lang":"en","libro":"S1","clase":"trampa","q":"what was my biggest expense in January?"}
+{"id":"RG-en-047","lang":"en","libro":"S2","clase":"trampa","q":"what's three times four?"}
+{"id":"RG-en-048","lang":"en","libro":"S3","clase":"trampa","q":"how much did I spend in the last 15 days?"}
+{"id":"RG-en-049","lang":"en","libro":"S4","clase":"trampa","q":"how far am I from my goal?"}
+{"id":"RG-en-050","lang":"en","libro":"S1","clase":"trampa","q":"I forgot to log 50 for the bus"}
+{"id":"RG-en-051","lang":"en","libro":"S2","clase":"trampa","q":"what day do I have to pay the rent?"}

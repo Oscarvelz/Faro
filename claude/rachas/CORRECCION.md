@@ -1,0 +1,2 @@
+# Corrección al LEEME de `rachas`, escrita después del sello C
+El LEEME dice que la fila que pasa de «mudo» a «otra pregunta» («cuantos dias quedan para que termine el mes») viene de un juez «que esperaba callar». **No es así.** Su clave pide justo eso, 11 días hasta el 30 de noviembre, y la pieza los da. El juez de `../calendario` solo reconoce una fecha escrita como la escribe el motor, «(2026-11-30)», y aquí va en palabras. La cuenta es buena; el veredicto, de formato. Lo demás del LEEME no cambia.

@@ -1,0 +1,6 @@
+# Sello E · 2026-12-26T23:37:37Z · regla 14, examen y juez, antes de la pieza
+cfccfda84de2013b1ed179b98b9d27528a4cd8ff25c0d3da6a2fa7d1e2a9acdb  REGLAS-2.md
+341ae27489924987c6d7738dac58e81af5a18ec15cfb4f4c034ef0f08df73e41  examen/armar.ts
+681b6a332ab022a9c79eb8c2366ef013975a0cfa93a4a36876f195bbb9e20125  examen/examen.jsonl
+3344afc20d383bf29a08c5081d3926f12ca03ad54aa63afbba660c23add05b0c  juez.ts
+5def5c3128d47e5bdaf2f0ed1ba72b07b324a5514d5951f0180204d069b36daf  juez.test.ts
