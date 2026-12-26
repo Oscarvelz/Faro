@@ -1,0 +1,43 @@
+motor 1.3.1081
+a secas · mandé en diciembre
+  de 8 — español: 0 igual, 8 otra (8 la sigue; 8 con otra cifra), 0 calla · inglés: 8 igual, 0 otra (0 la sigue; 0 con otra cifra), 0 calla
+a secas · mandé en remesas en octubre
+  de 8 — español: 0 igual, 8 otra (8 la sigue; 8 con otra cifra), 0 calla · inglés: 8 igual, 0 otra (0 la sigue; 0 con otra cifra), 0 calla
+a secas · pagar el alquiler
+  de 8 — español: 4 igual, 4 otra (4 la sigue; 4 con otra cifra), 0 calla · inglés: 8 igual, 0 otra (0 la sigue; 0 con otra cifra), 0 calla
+a secas · cuánto debo
+  de 8 — español: 8 igual, 0 otra (0 la sigue; 0 con otra cifra), 0 calla · inglés: 8 igual, 0 otra (0 la sigue; 0 con otra cifra), 0 calla
+a secas · en qué gasté más en octubre
+  de 8 — español: 0 igual, 8 otra (8 la sigue; 8 con otra cifra), 0 calla · inglés: 0 igual, 8 otra (8 la sigue; 8 con otra cifra), 0 calla
+a secas · cuánto gasté en octubre
+  de 8 — español: 0 igual, 8 otra (8 la sigue; 4 con otra cifra), 0 calla · inglés: 8 igual, 0 otra (0 la sigue; 0 con otra cifra), 0 calla
+a secas · cuánto entró en octubre
+  de 8 — español: 0 igual, 8 otra (8 la sigue; 4 con otra cifra), 0 calla · inglés: 0 igual, 8 otra (8 la sigue; 4 con otra cifra), 0 calla
+a secas · mayor gasto de enero
+  de 8 — español: 8 igual, 0 otra (0 la sigue; 0 con otra cifra), 0 calla · inglés: 8 igual, 0 otra (0 la sigue; 0 con otra cifra), 0 calla
+a secas · ahorrado
+  de 8 — español: 8 igual, 0 otra (0 la sigue; 0 con otra cifra), 0 calla · inglés: 8 igual, 0 otra (0 la sigue; 0 con otra cifra), 0 calla
+a secas · puedo gastar 100
+  de 8 — español: 8 igual, 0 otra (0 la sigue; 0 con otra cifra), 0 calla · inglés: 8 igual, 0 otra (0 la sigue; 0 con otra cifra), 0 calla
+= a secas, de 80 — español: 36 igual, 44 otra (44 la sigue; 36 con otra cifra), 0 calla · inglés: 64 igual, 16 otra (16 la sigue; 12 con otra cifra), 0 calla
+con «dime» · mandé en diciembre
+  de 8 — español: 0 igual, 8 otra (8 la sigue; 8 con otra cifra), 0 calla · inglés: 8 igual, 0 otra (0 la sigue; 0 con otra cifra), 0 calla
+con «dime» · mandé en remesas en octubre
+  de 8 — español: 8 igual, 0 otra (0 la sigue; 0 con otra cifra), 0 calla · inglés: 8 igual, 0 otra (0 la sigue; 0 con otra cifra), 0 calla
+con «dime» · pagar el alquiler
+  de 8 — español: 4 igual, 4 otra (4 la sigue; 4 con otra cifra), 0 calla · inglés: 8 igual, 0 otra (0 la sigue; 0 con otra cifra), 0 calla
+con «dime» · cuánto debo
+  de 8 — español: 8 igual, 0 otra (0 la sigue; 0 con otra cifra), 0 calla · inglés: 8 igual, 0 otra (0 la sigue; 0 con otra cifra), 0 calla
+con «dime» · en qué gasté más en octubre
+  de 8 — español: 0 igual, 8 otra (8 la sigue; 8 con otra cifra), 0 calla · inglés: 8 igual, 0 otra (0 la sigue; 0 con otra cifra), 0 calla
+con «dime» · cuánto gasté en octubre
+  de 8 — español: 0 igual, 8 otra (8 la sigue; 4 con otra cifra), 0 calla · inglés: 8 igual, 0 otra (0 la sigue; 0 con otra cifra), 0 calla
+con «dime» · cuánto entró en octubre
+  de 8 — español: 0 igual, 8 otra (8 la sigue; 4 con otra cifra), 0 calla · inglés: 8 igual, 0 otra (0 la sigue; 0 con otra cifra), 0 calla
+con «dime» · mayor gasto de enero
+  de 8 — español: 8 igual, 0 otra (0 la sigue; 0 con otra cifra), 0 calla · inglés: 8 igual, 0 otra (0 la sigue; 0 con otra cifra), 0 calla
+con «dime» · ahorrado
+  de 8 — español: 8 igual, 0 otra (0 la sigue; 0 con otra cifra), 0 calla · inglés: 8 igual, 0 otra (0 la sigue; 0 con otra cifra), 0 calla
+con «dime» · puedo gastar 100
+  de 8 — español: 8 igual, 0 otra (0 la sigue; 0 con otra cifra), 0 calla · inglés: 8 igual, 0 otra (0 la sigue; 0 con otra cifra), 0 calla
+= con «dime», de 80 — español: 44 igual, 36 otra (36 la sigue; 28 con otra cifra), 0 calla · inglés: 80 igual, 0 otra (0 la sigue; 0 con otra cifra), 0 calla

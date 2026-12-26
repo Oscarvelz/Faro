@@ -1,0 +1,72 @@
+motor 1.3.1081
+año-dicho-que-se-cambia
+  regla: «9 de enero de 2026» es de 2026, no de 2027
+  falla: español 3 de 6 · inglés 5 de 6
+  [N1] ¿cuánto gasté el 9 de enero de 2026? → El 9 de enero de 2027 salieron C$138: Café C$138. (la suma del libro: 74)
+  [S1] how much did I spend on January 9, 2026? → On January 9, 2027 you spent $100: Clothes $100. (la suma del libro: 69)
+fecha-con-barras
+  regla: «4/1/2026» es una fecha, no una división
+  falla: español 6 de 6 · inglés 1 de 6
+  [N1] ¿cuánto gasté el 4/1/2026? → Sí, puedes con ese gasto. Tu queda de hoy es C$13,290; lo programado del mes te deja en C$7,770; con el gasto de una vez (C$2,027) el mes cierra en C$5,743. Tu margen de  (la suma del libro: 0)
+  [S3] how much did I spend on 1/4/2026? → That comes to 0. (la suma del libro: 19)
+tramo-de-dos-meses-que-es-un-día
+  regla: «del 20 de diciembre al 10 de enero» son 22 días
+  falla: español 6 de 6 · inglés 6 de 6
+  [N1] ¿cuánto gasté del 20 de diciembre al 10 de enero? → El 10 de enero de 2027 salieron C$2,155: Envío C$2,155. (la suma del libro: 10009)
+  [S1] how much did I spend from December 20 to January 10? → On January 10, 2027 you spent $122: Transfer $122. (la suma del libro: 1141)
+tramo-de-un-mes-que-es-un-día
+  regla: «del 5 al 16 de noviembre» son 12 días
+  falla: español 6 de 6 · inglés 6 de 6
+  [N1] ¿cuánto gasté del 5 al 16 de noviembre? → El 16 de noviembre de 2026 salieron C$127: Café C$127. (la suma del libro: 4160)
+  [S1] how much did I spend from November 5 to November 16? → On November 5, 2026 nothing went out: there is no spending recorded that day. (la suma del libro: 684)
+dos-meses-que-son-uno
+  regla: «noviembre y diciembre» son dos meses
+  falla: español 6 de 6 · inglés 6 de 6
+  [N1] ¿cuánto gasté en noviembre y diciembre? → «Gastos hormiga»: en 2026-11 fue C$437 y en 2026-12 C$526, C$89 de diferencia. (la suma del libro: 23236)
+  [S1] how much did I spend in November and December? → In November 2026 you spent $1,617 (12 expenses). (la suma del libro: 3252)
+de-noviembre-a-enero
+  regla: son tres meses, no el primero
+  falla: español 6 de 6 · inglés 6 de 6
+  [N1] ¿cuánto gasté de noviembre a enero? → «Gastos hormiga»: en 2027-01 fue C$554 y en 2026-11 C$437, C$117 de diferencia. (la suma del libro: 35273)
+  [S1] how much did I spend from November to January? → In November 2026 you spent $1,617 (12 expenses). (la suma del libro: 4995)
+después-que-es-el-día
+  regla: «después del 20 de enero» no es el día 20
+  falla: español 6 de 6 · inglés 6 de 6
+  [N1] ¿cuánto gasté después del 20 de enero? → El 20 de enero de 2027 no salió nada: no hay gastos anotados ese día. (la suma del libro: 10136)
+  [S1] how much did I spend after January 20? → On January 20, 2027 nothing went out: there is no spending recorded that day. (la suma del libro: 1645)
+desde-que-se-corta
+  regla: «desde el 10 de enero» llega hasta hoy, no hasta fin de enero
+  falla: español 6 de 6 · inglés 6 de 6
+  [N1] ¿cuánto he gastado desde el 10 de enero? → En enero de 2027 gastaste C$12,037 (14 gastos). (la suma del libro: 14295)
+  [S1] how much have I spent since January 10? → January 2027: you spent $1,743 over 12 entries. The biggest: Home $776 · Transport $307 · Entertainment $294. (la suma del libro: 2369)
+últimos-días-que-no-existen
+  regla: «últimos 20 días» es un período, no un gasto llamado «últimos» ni un importe
+  falla: español 6 de 6 · inglés 1 de 6
+  [N1] ¿cuánto gasté en los últimos 20 días? → No tengo nada anotado como «ultimos»: ninguna categoría, concepto ni tienda de tu libro lleva ese nombre, así que no te doy el gasto entero disfrazado de respuesta. Si lo (la suma del libro: 4166)
+  [S2p] how much did I spend in the last 20 days? → No: in this month it was C$6,456, not C$20 — the difference is C$6,436. (la suma del libro: 6176)
+primera-semana-que-es-el-mes
+  regla: «la primera semana de enero» no es enero entero
+  falla: español 6 de 6 · inglés 6 de 6
+  [N1] ¿cuánto gasté la primera semana de enero? → En enero de 2027 gastaste C$12,037 (14 gastos). (la suma del libro: 1770)
+  [S1] how much did I spend the first week of January? → In January 2027 you spent $1,743 (12 expenses). (la suma del libro: 229)
+mitad-de-mes
+  regla: «la segunda mitad de diciembre» no es un gasto ni una división
+  falla: español 6 de 6 · inglés 6 de 6
+  [N1] ¿cuánto gasté en la segunda mitad de diciembre? → En diciembre de 2026 gastaste C$12,496 (14 gastos). (la suma del libro: 6799)
+  [S1] how much did I spend in the second half of December? → I have nothing recorded as "second half": no category, concept or store in your book carries that name, so I won't hand you your whole spend dressed up as the answer. If  (la suma del libro: 926)
+trimestre-con-año
+  regla: «el tercer trimestre de 2026» no es la tercera parte de 2026
+  falla: español 6 de 6 · inglés 6 de 6
+  [N1] ¿cuánto gasté en el tercer trimestre de 2026? → No tengo nada anotado como «tercer trimestre»: ninguna categoría, concepto ni tienda de tu libro lleva ese nombre, así que no te doy el gasto entero disfrazado de respues (la suma del libro: 23907)
+  [S1] how much did I spend in the third quarter of 2026? → A third of $2,026 is $675.33. (la suma del libro: 3215)
+semestre
+  regla: «el segundo semestre de 2026» son seis meses
+  falla: español 6 de 6 · inglés 6 de 6
+  [N1] ¿cuánto gasté en el segundo semestre de 2026? → Tu segundo gasto de este mes es «Envío», C$952. El primero es «Ropa», C$1,135. (la suma del libro: 58371)
+  [S1] how much did I spend in the second half of 2026? → Half of $2,026 is $1,013. (la suma del libro: 8059)
+ingresos-en-un-tramo
+  regla: lo mismo, por el lado de lo que entra
+  falla: español 6 de 6 · inglés 6 de 6
+  [N1] ¿cuánto me entró del 25 de noviembre al 8 de enero? → Del 25 al 31 de 2026-11 te entraron C$0, en 0 anotaciones con fecha en esa ventana. (la suma del libro: 22607)
+  [S1] how much came in from November 25 to January 8? → $3,116 came in November 2026 (4 incomes). (la suma del libro: 4569)
+
