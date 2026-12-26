@@ -1,0 +1,92 @@
+{"id":"UL-es-001","lang":"es","libro":"T3","clase":"cuánto","q":"¿cuánto fue lo último que pagué de luz?","clave":{"t":"uno","v":[9500],"f":"2026-11-09","fe":false}}
+{"id":"UL-es-002","lang":"es","libro":"T1","clase":"cuánto","q":"¿cuánto pagué la última vez de gasolina?","clave":{"t":"uno","v":[93300],"f":"2026-11-17","fe":false}}
+{"id":"UL-es-003","lang":"es","libro":"T2","clase":"cuánto","q":"¿de cuánto fue el último recibo de internet?","clave":{"t":"uno","v":[2800],"f":"2026-10-30","fe":false}}
+{"id":"UL-es-004","lang":"es","libro":"T3","clase":"cuánto","q":"¿cuánto gasté en taxi la última vez?","clave":{"t":"uno","v":[9000],"f":"2026-11-18","fe":false}}
+{"id":"UL-es-005","lang":"es","libro":"T1","clase":"cuánto","q":"mi último pago de alquiler, ¿cuánto fue?","clave":{"t":"uno","v":[520000],"f":"2026-10-26","fe":false}}
+{"id":"UL-es-006","lang":"es","libro":"T3","clase":"cuánto","q":"¿cuánto me costó el gimnasio la última vez?","clave":{"t":"uno","v":[8700],"f":"2026-11-16","fe":false}}
+{"id":"UL-es-007","lang":"es","libro":"T2","clase":"cuánto","q":"¿cuánto fue el último gasto en pan?","clave":{"t":"uno","v":[15300],"f":"2026-11-18","fe":false}}
+{"id":"UL-es-008","lang":"es","libro":"T2","clase":"cuándo","q":"¿cuándo fue la última vez que compré cerveza?","clave":{"t":"uno","v":[15900],"f":"2026-11-17","fe":true}}
+{"id":"UL-es-009","lang":"es","libro":"T3","clase":"cuándo","q":"¿cuándo pagué el agua por última vez?","clave":{"t":"uno","v":[1800],"f":"2026-10-02","fe":true}}
+{"id":"UL-es-010","lang":"es","libro":"T2","clase":"cuándo","q":"¿qué día fue mi último gasto en cine?","clave":{"t":"uno","v":[15500],"f":"2026-11-14","fe":true}}
+{"id":"UL-es-011","lang":"es","libro":"T1","clase":"cuándo","q":"¿hace cuántos días gasté en taxi por última vez?","clave":{"t":"uno","v":[9600],"f":"2026-11-18","fe":true}}
+{"id":"UL-es-012","lang":"es","libro":"T3","clase":"cuándo","q":"última vez que pagué el gimnasio","clave":{"t":"uno","v":[8700],"f":"2026-11-16","fe":true}}
+{"id":"UL-es-013","lang":"es","libro":"T1","clase":"cuándo","q":"¿cuándo y cuánto fue lo último que gasté en medicinas?","clave":{"t":"uno","v":[53400],"f":"2026-11-14","fe":true}}
+{"id":"UL-es-014","lang":"es","libro":"T2","clase":"lista","q":"¿cuáles fueron mis últimos cuatro gastos?","clave":{"t":"lista","v":[15300,15900,15200,15500]}}
+{"id":"UL-es-015","lang":"es","libro":"T3","clase":"lista","q":"dime mis últimas 5 compras","clave":{"t":"lista","v":[9000,8700,17400,8900,9500]}}
+{"id":"UL-es-016","lang":"es","libro":"T2","clase":"lista","q":"muéstrame los 3 últimos gastos en pan","clave":{"t":"lista","v":[15300,15200,15100]}}
+{"id":"UL-es-017","lang":"es","libro":"T1","clase":"lista","q":"¿cuáles son mis últimos dos ingresos?","clave":{"t":"lista","v":[355900,155700]}}
+{"id":"UL-es-018","lang":"es","libro":"T1","clase":"lista","q":"¿en qué fueron mis últimos tres pagos?","clave":{"t":"lista","v":[9600,93300,53400]}}
+{"id":"UL-es-019","lang":"es","libro":"T3","clase":"penúltimo","q":"¿cuánto fue el penúltimo gasto en taxi?","clave":{"t":"uno","v":[8900],"f":"2026-11-10","fe":false}}
+{"id":"UL-es-020","lang":"es","libro":"T1","clase":"penúltimo","q":"¿cuál fue mi penúltimo pago de gasolina?","clave":{"t":"uno","v":[85100],"f":"2026-11-13","fe":false}}
+{"id":"UL-es-021","lang":"es","libro":"T2","clase":"entra","q":"¿cuánto fue lo último que me entró?","clave":{"t":"uno","v":[25400],"f":"2026-11-17","fe":false}}
+{"id":"UL-es-022","lang":"es","libro":"T3","clase":"entra","q":"¿cuándo cobré por última vez?","clave":{"t":"uno","v":[34600],"f":"2026-11-17","fe":true}}
+{"id":"UL-es-023","lang":"es","libro":"T1","clase":"nada","q":"¿cuánto fue lo último que pagué de peluquería?","clave":{"t":"nada"}}
+{"id":"UL-es-024","lang":"es","libro":"T2","clase":"nada","q":"¿cuándo fue la última vez que compré zapatos?","clave":{"t":"nada"}}
+{"id":"UL-es-025","lang":"es","libro":"T1","clase":"trampa","q":"¿cuánto gasté en los últimos tres meses?"}
+{"id":"UL-es-026","lang":"es","libro":"T2","clase":"trampa","q":"¿cuánto gasté la última semana?"}
+{"id":"UL-es-027","lang":"es","libro":"T3","clase":"trampa","q":"¿cuánto gasté en taxi en los últimos 30 días?"}
+{"id":"UL-es-028","lang":"es","libro":"T1","clase":"trampa","q":"¿cuánto le mandé a mi mamá la última vez?"}
+{"id":"UL-es-029","lang":"es","libro":"T2","clase":"trampa","q":"¿cuándo fue el último abono al préstamo?"}
+{"id":"UL-es-030","lang":"es","libro":"T3","clase":"trampa","q":"¿cuánto debo de la última cuota?"}
+{"id":"UL-es-031","lang":"es","libro":"T1","clase":"trampa","q":"¿cuál es mi próximo pago?"}
+{"id":"UL-es-032","lang":"es","libro":"T2","clase":"trampa","q":"¿qué fue lo último que compré?"}
+{"id":"UL-es-033","lang":"es","libro":"T3","clase":"trampa","q":"¿cuál fue mi compra más cara?"}
+{"id":"UL-es-034","lang":"es","libro":"T1","clase":"trampa","q":"¿cuánto gasté en pan este mes?"}
+{"id":"UL-es-035","lang":"es","libro":"T2","clase":"trampa","q":"¿cuánto gasté en taxi en octubre?"}
+{"id":"UL-es-036","lang":"es","libro":"T3","clase":"trampa","q":"¿cuánto gasté el último mes?"}
+{"id":"UL-es-037","lang":"es","libro":"T1","clase":"trampa","q":"compré pan por última vez a 20"}
+{"id":"UL-es-038","lang":"es","libro":"T2","clase":"trampa","q":"¿a quién le presté la última vez?"}
+{"id":"UL-es-039","lang":"es","libro":"T3","clase":"trampa","q":"¿cuánto gasté ayer?"}
+{"id":"UL-es-040","lang":"es","libro":"T1","clase":"trampa","q":"si pago el último recibo, ¿cuánto me queda?"}
+{"id":"UL-es-041","lang":"es","libro":"T2","clase":"trampa","q":"¿puedo pagar el último recibo de 50?"}
+{"id":"UL-es-042","lang":"es","libro":"T3","clase":"trampa","q":"¿cuántas veces compré pan?"}
+{"id":"UL-es-043","lang":"es","libro":"T1","clase":"trampa","q":"¿cuál fue el mayor de mis últimos gastos?"}
+{"id":"UL-es-044","lang":"es","libro":"T2","clase":"trampa","q":"¿cuánto es el promedio de mis últimos 3 meses?"}
+{"id":"UL-es-045","lang":"es","libro":"T3","clase":"trampa","q":"¿cuánto gastó mi hermana la última vez?"}
+{"id":"UL-es-046","lang":"es","libro":"T1","clase":"trampa","q":"¿cuánto gasto en agua?"}
+{"id":"UL-en-001","lang":"en","libro":"T4","clase":"cuánto","q":"how much was my last electricity bill?","clave":{"t":"uno","v":[15200],"f":"2026-11-09","fe":false}}
+{"id":"UL-en-002","lang":"en","libro":"T4","clase":"cuánto","q":"how much did I pay for fuel last time?","clave":{"t":"uno","v":[9800],"f":"2026-11-18","fe":false}}
+{"id":"UL-en-003","lang":"en","libro":"T6","clase":"cuánto","q":"how much was the last payment for internet?","clave":{"t":"uno","v":[4100],"f":"2026-10-03","fe":false}}
+{"id":"UL-en-004","lang":"en","libro":"T5","clase":"cuánto","q":"what was the last amount I spent on taxi?","clave":{"t":"uno","v":[9800],"f":"2026-11-18","fe":false}}
+{"id":"UL-en-005","lang":"en","libro":"T4","clase":"cuánto","q":"my last rent payment, how much was it?","clave":{"t":"uno","v":[64000],"f":"2026-10-27","fe":false}}
+{"id":"UL-en-006","lang":"en","libro":"T6","clase":"cuánto","q":"how much did the gym cost me last time?","clave":{"t":"uno","v":[14700],"f":"2026-11-13","fe":false}}
+{"id":"UL-en-007","lang":"en","libro":"T6","clase":"cuánto","q":"how much was my most recent bread purchase?","clave":{"t":"uno","v":[15100],"f":"2026-11-18","fe":false}}
+{"id":"UL-en-008","lang":"en","libro":"T5","clase":"cuándo","q":"when was the last time I bought beer?","clave":{"t":"uno","v":[25000],"f":"2026-11-17","fe":true}}
+{"id":"UL-en-009","lang":"en","libro":"T4","clase":"cuándo","q":"when did I last pay the water?","clave":{"t":"uno","v":[3700],"f":"2026-10-05","fe":true}}
+{"id":"UL-en-010","lang":"en","libro":"T6","clase":"cuándo","q":"what day was my last movies expense?","clave":{"t":"uno","v":[15300],"f":"2026-11-17","fe":true}}
+{"id":"UL-en-011","lang":"en","libro":"T5","clase":"cuándo","q":"how many days ago did I last spend on taxi?","clave":{"t":"uno","v":[9800],"f":"2026-11-18","fe":true}}
+{"id":"UL-en-012","lang":"en","libro":"T6","clase":"cuándo","q":"last time I paid the gym","clave":{"t":"uno","v":[14700],"f":"2026-11-13","fe":true}}
+{"id":"UL-en-013","lang":"en","libro":"T4","clase":"cuándo","q":"when did I last buy medicine and how much was it?","clave":{"t":"uno","v":[10000],"f":"2026-11-17","fe":true}}
+{"id":"UL-en-014","lang":"en","libro":"T5","clase":"lista","q":"what were my last four expenses?","clave":{"t":"lista","v":[9800,25000,21600,16600]}}
+{"id":"UL-en-015","lang":"en","libro":"T6","clase":"lista","q":"tell me my last 5 purchases","clave":{"t":"lista","v":[15500,15100,15300,15000,14700]}}
+{"id":"UL-en-016","lang":"en","libro":"T6","clase":"lista","q":"show me my last 3 bread expenses","clave":{"t":"lista","v":[15100,15000,14900]}}
+{"id":"UL-en-017","lang":"en","libro":"T4","clase":"lista","q":"what are my last two incomes?","clave":{"t":"lista","v":[16300,181000]}}
+{"id":"UL-en-018","lang":"en","libro":"T4","clase":"lista","q":"what were my latest three payments for?","clave":{"t":"lista","v":[9800,10000,9700]}}
+{"id":"UL-en-019","lang":"en","libro":"T5","clase":"penúltimo","q":"how much was my second to last taxi expense?","clave":{"t":"uno","v":[10600],"f":"2026-11-11","fe":false}}
+{"id":"UL-en-020","lang":"en","libro":"T4","clase":"penúltimo","q":"what was my next to last fuel payment?","clave":{"t":"uno","v":[9700],"f":"2026-11-14","fe":false}}
+{"id":"UL-en-021","lang":"en","libro":"T5","clase":"entra","q":"how much was the last income I got?","clave":{"t":"uno","v":[428600],"f":"2026-11-13","fe":false}}
+{"id":"UL-en-022","lang":"en","libro":"T6","clase":"entra","q":"when did I last get paid?","clave":{"t":"uno","v":[21300],"f":"2026-11-18","fe":true}}
+{"id":"UL-en-023","lang":"en","libro":"T4","clase":"nada","q":"how much was my last haircut payment?","clave":{"t":"nada"}}
+{"id":"UL-en-024","lang":"en","libro":"T5","clase":"nada","q":"when was the last time I bought shoes?","clave":{"t":"nada"}}
+{"id":"UL-en-025","lang":"en","libro":"T4","clase":"trampa","q":"how much did I spend in the last three months?"}
+{"id":"UL-en-026","lang":"en","libro":"T5","clase":"trampa","q":"how much did I spend last week?"}
+{"id":"UL-en-027","lang":"en","libro":"T6","clase":"trampa","q":"how much did I spend on taxi in the last 30 days?"}
+{"id":"UL-en-028","lang":"en","libro":"T4","clase":"trampa","q":"how much did I send my mom last time?"}
+{"id":"UL-en-029","lang":"en","libro":"T5","clase":"trampa","q":"when was the last installment on the loan?"}
+{"id":"UL-en-030","lang":"en","libro":"T6","clase":"trampa","q":"how much do I owe on the last installment?"}
+{"id":"UL-en-031","lang":"en","libro":"T4","clase":"trampa","q":"what's my next payment?"}
+{"id":"UL-en-032","lang":"en","libro":"T5","clase":"trampa","q":"what was the last thing I bought?"}
+{"id":"UL-en-033","lang":"en","libro":"T6","clase":"trampa","q":"what was my most expensive purchase?"}
+{"id":"UL-en-034","lang":"en","libro":"T4","clase":"trampa","q":"how much did I spend on bread this month?"}
+{"id":"UL-en-035","lang":"en","libro":"T5","clase":"trampa","q":"how much did I spend on taxi in October?"}
+{"id":"UL-en-036","lang":"en","libro":"T6","clase":"trampa","q":"how much did I spend last month?"}
+{"id":"UL-en-037","lang":"en","libro":"T4","clase":"trampa","q":"I bought bread last time for 20"}
+{"id":"UL-en-038","lang":"en","libro":"T5","clase":"trampa","q":"who did I lend to last time?"}
+{"id":"UL-en-039","lang":"en","libro":"T6","clase":"trampa","q":"how much did I spend yesterday?"}
+{"id":"UL-en-040","lang":"en","libro":"T4","clase":"trampa","q":"if I pay the last bill, how much is left?"}
+{"id":"UL-en-041","lang":"en","libro":"T5","clase":"trampa","q":"can I pay the last bill of 50?"}
+{"id":"UL-en-042","lang":"en","libro":"T6","clase":"trampa","q":"how many times did I buy bread?"}
+{"id":"UL-en-043","lang":"en","libro":"T4","clase":"trampa","q":"what was the biggest of my last expenses?"}
+{"id":"UL-en-044","lang":"en","libro":"T5","clase":"trampa","q":"what's the average of my last 3 months?"}
+{"id":"UL-en-045","lang":"en","libro":"T6","clase":"trampa","q":"how much did my sister spend last time?"}
+{"id":"UL-en-046","lang":"en","libro":"T4","clase":"trampa","q":"how much do I spend on water?"}
