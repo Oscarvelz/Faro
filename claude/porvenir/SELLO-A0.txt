@@ -1,0 +1,3 @@
+# Sello A0 · 2026-12-26T02:31:55Z · vocabulario, tramos y formas, antes que el examen
+5eebdc8e4357b5e892e543cd10710b17fa6683d15d3dca158c16199290269bd4  palabras.ts
+0630205a3d05540622fe1a9af779e265c4b8d40bae849de55136f86cfe270801  veta.json
