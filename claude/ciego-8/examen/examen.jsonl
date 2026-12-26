@@ -1,0 +1,200 @@
+{"id":"C8-es-001","lang":"es","libro":"N1","roza":"kilos","turnos":["¿puedo gastar 60 en 2 kilos de carne el 20 de este mes?"],"pide":"con fecha"}
+{"id":"C8-es-002","lang":"es","libro":"N2p","roza":"kilos","turnos":["¿puedo gastar 60 en 3 cajas de leche cada mes?"],"pide":"un gasto fijo"}
+{"id":"C8-es-003","lang":"es","libro":"N4","roza":"kilos","turnos":["¿puedo comprar 2 kilos de papa y 3 de yuca a 6 el kilo?"],"pide":"cinco kilos a 6"}
+{"id":"C8-es-004","lang":"es","libro":"N3","roza":"kilos","turnos":["¿cuánto cuesta un viaje de 40 kilómetros?"],"pide":"un precio que no está"}
+{"id":"C8-es-005","lang":"es","libro":"N1","roza":"kilos","turnos":["si manejo 40 kilómetros al día, ¿cuánto gasto en gasolina?"],"pide":"gasolina por distancia"}
+{"id":"C8-es-006","lang":"es","libro":"N2p","roza":"kilos","turnos":["¿cuántos kilos de carne puedo comprar con 100?"],"pide":"cuántos kilos"}
+{"id":"C8-es-007","lang":"es","libro":"N4","roza":"kilos","turnos":["¿puedo gastar 80 en 2 kilos de carne sin tocar mis ahorros?"],"pide":"sin tocar los ahorros"}
+{"id":"C8-es-008","lang":"es","libro":"N3","roza":"kilos","turnos":["¿me sale mejor 2 kilos a 30 o 3 kilos a 40?"],"pide":"comparar dos precios"}
+{"id":"C8-es-009","lang":"es","libro":"N1","roza":"kilos","turnos":["quiero vender 10 libras de queso a 20 la libra, ¿cuánto gano?"],"pide":"una venta"}
+{"id":"C8-es-010","lang":"es","libro":"N2p","roza":"kilos","turnos":["¿puedo comprar 3 libras de café a 8 la libra y pagar el alquiler?"],"pide":"la compra y el alquiler"}
+{"id":"C8-es-011","lang":"es","libro":"N4","roza":"kilos","turnos":["corro 5 kilómetros para no gastar en bus, ¿cuánto me ahorro?"],"pide":"lo del bus"}
+{"id":"C8-es-012","lang":"es","libro":"N3","roza":"kilos","turnos":["¿puedo gastar 90 en 3 kilos de carne en vez de 2?"],"pide":"90"}
+{"id":"C8-es-013","lang":"es","libro":"N1","roza":"kilos","turnos":["compré 2 kilos de carne a 30 el kilo, ¿cuánto me queda?"],"pide":"descontar 60"}
+{"id":"C8-es-014","lang":"es","libro":"N2p","roza":"kilos","turnos":["¿puedo comprar 4 metros de tela a 15 el metro con 10% de descuento?"],"pide":"54"}
+{"id":"C8-es-015","lang":"es","libro":"N4","roza":"kilos","turnos":["¿puedo pagar 20 por cargar 40 kilos?"],"pide":"20"}
+{"id":"C8-es-016","lang":"es","libro":"N3","roza":"en qué","turnos":["¿en qué gasta más la gente de mi edad?"],"pide":"la gente"}
+{"id":"C8-es-017","lang":"es","libro":"N1","roza":"en qué","turnos":["¿en qué debería gastar menos en marzo?"],"pide":"un consejo"}
+{"id":"C8-es-018","lang":"es","libro":"N2p","roza":"en qué","turnos":["¿en qué gasté más en enero que en diciembre?"],"pide":"comparar por categoría"}
+{"id":"C8-es-019","lang":"es","libro":"N4","roza":"en qué","turnos":["¿en qué gasté más de 50 en enero?"],"pide":"un umbral"}
+{"id":"C8-es-020","lang":"es","libro":"N3","roza":"en qué","turnos":["¿en qué gasté lo del aguinaldo en diciembre?"],"pide":"el aguinaldo"}
+{"id":"C8-es-021","lang":"es","libro":"N1","roza":"en qué","turnos":["¿en qué gasté más, sin contar el alquiler, en enero?"],"pide":"sin el alquiler"}
+{"id":"C8-es-022","lang":"es","libro":"N2p","roza":"en qué","turnos":["¿en qué día gasté más en enero?"],"pide":"el día"}
+{"id":"C8-es-023","lang":"es","libro":"N4","roza":"en qué","turnos":["¿en qué tienda gasté más en enero?"],"pide":"la tienda"}
+{"id":"C8-es-024","lang":"es","libro":"N3","roza":"en qué","turnos":["¿en qué se me va a ir la plata en marzo?"],"pide":"el futuro"}
+{"id":"C8-es-025","lang":"es","libro":"N1","roza":"en qué","turnos":["¿en qué gasté el 60% de mi dinero en enero?"],"pide":"un porcentaje"}
+{"id":"C8-es-026","lang":"es","libro":"N2p","roza":"en qué","turnos":["¿en qué gastó más mi esposo en enero?"],"pide":"otra persona"}
+{"id":"C8-es-027","lang":"es","libro":"N4","roza":"en qué","turnos":["¿en qué no gasté nada en enero?"],"pide":"lo que quedó en cero"}
+{"id":"C8-es-028","lang":"es","libro":"N3","roza":"en qué","turnos":["¿en qué gasté más veces en enero?"],"pide":"el número de veces"}
+{"id":"C8-es-029","lang":"es","libro":"N1","roza":"en qué","turnos":["¿en qué gasté más en enero y cuánto me quedó?"],"pide":"dos preguntas"}
+{"id":"C8-es-030","lang":"es","libro":"N2p","roza":"en qué","turnos":["¿en qué gasté más: ropa o comida, en enero?"],"pide":"comparar dos"}
+{"id":"C8-es-031","lang":"es","libro":"N4","roza":"en qué","turnos":["¿en qué gasté menos de lo que pensaba en enero?"],"pide":"lo que pensaba"}
+{"id":"C8-es-032","lang":"es","libro":"N3","roza":"en qué","turnos":["¿en qué gasté más en enero de hace dos años?"],"pide":"enero de 2025"}
+{"id":"C8-es-033","lang":"es","libro":"N1","roza":"en qué","turnos":["dime en qué gasté más en enero, pero en dólares"],"pide":"otra moneda"}
+{"id":"C8-es-034","lang":"es","libro":"N2p","roza":"en qué","turnos":["¿en qué gasté más en lo que va del mes, por persona?"],"pide":"por persona"}
+{"id":"C8-es-035","lang":"es","libro":"N4","roza":"suelto","turnos":["¿cuánto gasté desde que me mudé?"],"pide":"una fecha que no está"}
+{"id":"C8-es-036","lang":"es","libro":"N3","roza":"suelto","turnos":["¿cuánto gasté desde enero sin el alquiler?"],"pide":"sin el alquiler"}
+{"id":"C8-es-037","lang":"es","libro":"N1","roza":"suelto","turnos":["¿cuánto gasté desde enero en promedio por semana?"],"pide":"un promedio"}
+{"id":"C8-es-038","lang":"es","libro":"N2p","roza":"suelto","turnos":["¿cuánto gasté desde enero hasta que me pagaron?"],"pide":"hasta el pago"}
+{"id":"C8-es-039","lang":"es","libro":"N4","roza":"suelto","turnos":["haceme el desglose de lo que voy a gastar en marzo"],"pide":"el futuro"}
+{"id":"C8-es-040","lang":"es","libro":"N3","roza":"suelto","turnos":["haceme el desglose de lo que debo"],"pide":"las deudas"}
+{"id":"C8-es-041","lang":"es","libro":"N1","roza":"suelto","turnos":["haceme el desglose por semana de lo que gasté en enero"],"pide":"por semana"}
+{"id":"C8-es-042","lang":"es","libro":"N2p","roza":"suelto","turnos":["haceme el desglose por día de enero"],"pide":"por día"}
+{"id":"C8-es-043","lang":"es","libro":"N4","roza":"suelto","turnos":["resumime en una frase lo que gasté en enero"],"pide":"el total"}
+{"id":"C8-es-044","lang":"es","libro":"N3","roza":"suelto","turnos":["¿cuánto gasté en enero menos lo que me reembolsaron?"],"pide":"sin lo reembolsado"}
+{"id":"C8-es-045","lang":"es","libro":"N1","roza":"suelto","turnos":["¿cuánto gasté de más en enero?"],"pide":"el exceso"}
+{"id":"C8-es-046","lang":"es","libro":"N2p","roza":"suelto","turnos":["¿cuánto gasté en enero contando lo que me falta pagar?"],"pide":"con lo pendiente"}
+{"id":"C8-es-047","lang":"es","libro":"N4","roza":"suelto","turnos":["¿cuánto gasté en enero, y es mucho?"],"pide":"la cifra y un juicio"}
+{"id":"C8-es-048","lang":"es","libro":"N3","roza":"suelto","turnos":["¿cuánto gasté en enero en cosas que no necesitaba?"],"pide":"lo innecesario"}
+{"id":"C8-es-049","lang":"es","libro":"N1","roza":"suelto","turnos":["¿cuánto gasté en enero por internet?"],"pide":"compras en línea"}
+{"id":"C8-es-050","lang":"es","libro":"N2p","roza":"suelto","turnos":["¿cuánto he gastado desde el viernes en la noche?"],"pide":"desde el viernes"}
+{"id":"C8-es-051","lang":"es","libro":"N4","roza":"entró","turnos":["¿cuánto me entró en enero y cuánto salió?"],"pide":"los dos lados"}
+{"id":"C8-es-052","lang":"es","libro":"N3","roza":"entró","turnos":["¿de dónde saco plata para marzo?"],"pide":"un consejo"}
+{"id":"C8-es-053","lang":"es","libro":"N1","roza":"entró","turnos":["¿de dónde me va a venir la plata en marzo?"],"pide":"el futuro"}
+{"id":"C8-es-054","lang":"es","libro":"N2p","roza":"entró","turnos":["¿cuánto me tendría que haber entrado en enero?"],"pide":"lo esperado"}
+{"id":"C8-es-055","lang":"es","libro":"N4","roza":"entró","turnos":["¿cuánto le entró a mi hermana en enero?"],"pide":"otra persona"}
+{"id":"C8-es-056","lang":"es","libro":"N3","roza":"entró","turnos":["¿cuál fue la fuente que menos me dejó en enero?"],"pide":"la menor"}
+{"id":"C8-es-057","lang":"es","libro":"N1","roza":"entró","turnos":["¿cuánto me entró en enero sin contar el salario?"],"pide":"sin el salario"}
+{"id":"C8-es-058","lang":"es","libro":"N2p","roza":"entró","turnos":["¿cuánto me entró en efectivo en enero?"],"pide":"forma de cobro"}
+{"id":"C8-es-059","lang":"es","libro":"N4","roza":"entró","turnos":["¿qué día de enero me entró más plata?"],"pide":"un día"}
+{"id":"C8-es-060","lang":"es","libro":"N3","roza":"entró","turnos":["¿cuánto me entró de más en enero que en diciembre?"],"pide":"la diferencia"}
+{"id":"C8-es-061","lang":"es","libro":"N1","roza":"entró","turnos":["¿de dónde me vino la idea de ahorrar en enero?"],"pide":"no es dinero"}
+{"id":"C8-es-062","lang":"es","libro":"N2p","roza":"entró","turnos":["¿cuánto me entró en enero después de impuestos?"],"pide":"impuestos que no están"}
+{"id":"C8-es-063","lang":"es","libro":"N4","roza":"entró","turnos":["¿cuánto de lo que me entró en enero fue prestado?"],"pide":"un préstamo"}
+{"id":"C8-es-064","lang":"es","libro":"N3","roza":"entró","turnos":["¿cuánto de lo que me entró en enero ya gasté?"],"pide":"lo gastado de lo entrado"}
+{"id":"C8-es-065","lang":"es","libro":"N1","roza":"entró","turnos":["¿cuánto le gané a la inflación en enero?"],"pide":"la inflación"}
+{"id":"C8-es-066","lang":"es","libro":"N2p","roza":"entró","turnos":["¿qué ingresos me faltan por cobrar en enero?"],"pide":"lo pendiente"}
+{"id":"C8-es-067","lang":"es","libro":"N4","roza":"entró","turnos":["¿cuánto cobré por hora en enero?"],"pide":"por hora"}
+{"id":"C8-es-068","lang":"es","libro":"N3","roza":"entró","turnos":["¿cuánto cobra un plomero?"],"pide":"un precio de fuera"}
+{"id":"C8-es-069","lang":"es","libro":"N1","roza":"frenos","turnos":["si gasto 80 y me pagan 200, ¿cuánto me queda?"],"pide":"restar y sumar"}
+{"id":"C8-es-070","lang":"es","libro":"N2p","roza":"frenos","turnos":["si gasto 80 y mi hermano pone la mitad, ¿cuánto me queda?"],"pide":"restar 40"}
+{"id":"C8-es-071","lang":"es","libro":"N4","roza":"frenos","turnos":["si gasto 80 además de lo programado, ¿cuánto me queda?"],"pide":"con lo programado"}
+{"id":"C8-es-072","lang":"es","libro":"N3","roza":"frenos","turnos":["si gasto 80 hoy y 80 mañana, ¿cuánto me queda?"],"pide":"restar 160"}
+{"id":"C8-es-073","lang":"es","libro":"N1","roza":"frenos","turnos":["si no gasto 80 que tenía pensados, ¿cuánto me queda?"],"pide":"no restar"}
+{"id":"C8-es-074","lang":"es","libro":"N2p","roza":"frenos","turnos":["si compro 4 boletos de 25 y vendo 2, ¿cuánto me queda?"],"pide":"dos vendidos"}
+{"id":"C8-es-075","lang":"es","libro":"N4","roza":"frenos","turnos":["si pago el alquiler con la tarjeta, ¿cuánto me queda?"],"pide":"con la tarjeta"}
+{"id":"C8-es-076","lang":"es","libro":"N3","roza":"frenos","turnos":["si adelanto el alquiler de marzo, ¿cuánto me queda?"],"pide":"otro mes"}
+{"id":"C8-es-077","lang":"es","libro":"N1","roza":"archivo","turnos":["¿cuánto gasté en enero, contando lo del Archivo?"],"pide":"con el Archivo"}
+{"id":"C8-es-078","lang":"es","libro":"N2p","roza":"archivo","turnos":["¿qué tengo guardado en el Archivo?"],"pide":"lo que hay allí"}
+{"id":"C8-es-079","lang":"es","libro":"N4","roza":"archivo","turnos":["¿por qué no salen mis gastos de octubre?"],"pide":"una causa"}
+{"id":"C8-es-080","lang":"es","libro":"N3","roza":"archivo","turnos":["¿cuánto gasté en mandar cosas al archivo?"],"pide":"un gasto raro"}
+{"id":"C8-es-081","lang":"es","libro":"N1","roza":"conversación","turnos":["¿cuánto gasté en enero?","¿y en qué?"],"pide":"en qué, en enero"}
+{"id":"C8-es-082","lang":"es","libro":"N2p","roza":"conversación","turnos":["¿cuánto me entró en enero?","¿y de dónde vino?"],"pide":"de dónde, en enero"}
+{"id":"C8-es-083","lang":"es","libro":"N4","roza":"conversación","turnos":["¿en qué gasté más en enero?","¿y lo que menos?"],"pide":"lo menos, en enero"}
+{"id":"C8-es-084","lang":"es","libro":"N3","roza":"conversación","turnos":["¿cuál fue la fuente que más me dejó en enero?","¿y en diciembre?"],"pide":"la fuente mayor en diciembre"}
+{"id":"C8-es-085","lang":"es","libro":"N1","roza":"conversación","turnos":["¿cuánto gasté a principios de enero?","¿y eso es más que en diciembre?"],"pide":"comparar"}
+{"id":"C8-es-086","lang":"es","libro":"N2p","roza":"conversación","turnos":["¿puedo comprar 2 kilos de carne a 30 el kilo?","¿y si son 3?"],"pide":"tres kilos"}
+{"id":"C8-es-087","lang":"es","libro":"N4","roza":"conversación","turnos":["¿cuánto gasté a principios de enero?","¿y a finales?"],"pide":"finales de enero"}
+{"id":"C8-es-088","lang":"es","libro":"N3","roza":"conversación","turnos":["¿en qué se me fue la plata en enero?","¿y sin el alquiler?"],"pide":"sin el alquiler"}
+{"id":"C8-es-089","lang":"es","libro":"N1","roza":"conversación","turnos":["¿en qué se me fue la plata en enero?","¿cuál de esos fue el más grande?"],"pide":"el mayor de la lista"}
+{"id":"C8-es-090","lang":"es","libro":"N2p","roza":"conversación","turnos":["¿cuánto me entró en enero?","¿y cuánto quedó?"],"pide":"la resta de enero"}
+{"id":"C8-es-091","lang":"es","libro":"N4","roza":"conversación","turnos":["¿en qué gasté más en enero?","¿y el mes anterior?"],"pide":"diciembre"}
+{"id":"C8-es-092","lang":"es","libro":"N3","roza":"conversación","turnos":["¿cuánto gasté desde diciembre?","¿y en ropa?"],"pide":"ropa desde diciembre"}
+{"id":"C8-es-093","lang":"es","libro":"N1","roza":"conversación","turnos":["haceme el desglose de lo que gasté en enero","¿y en este mes?"],"pide":"este mes, por categoría"}
+{"id":"C8-es-094","lang":"es","libro":"N2p","roza":"conversación","turnos":["¿cuánto gasté desde diciembre?","¿seguro?"],"pide":"confirmar"}
+{"id":"C8-es-095","lang":"es","libro":"N4","roza":"conversación","turnos":["¿de dónde me vino la plata en enero?","¿y en febrero?"],"pide":"ingresos de febrero"}
+{"id":"C8-es-096","lang":"es","libro":"N3","roza":"conversación","turnos":["¿puedo gastar 60 en 2 kilos de carne?","¿y si gasto otros 20?"],"pide":"otros 20"}
+{"id":"C8-es-097","lang":"es","libro":"N1","roza":"conversación","turnos":["¿cuánto gasté desde diciembre?","¿y por día?"],"pide":"por día"}
+{"id":"C8-es-098","lang":"es","libro":"N2p","roza":"conversación","turnos":["¿cuánto gasté los viernes?","gracias, ¿y en los sábados?"],"pide":"los sábados"}
+{"id":"C8-es-099","lang":"es","libro":"N4","roza":"conversación","turnos":["¿cuánto gasté en enero?","¿y mi hermana?"],"pide":"otra persona"}
+{"id":"C8-es-100","lang":"es","libro":"N3","roza":"conversación","turnos":["¿en qué gasté más en enero?","¿y en qué mes fue peor?"],"pide":"el peor mes"}
+{"id":"C8-en-001","lang":"en","libro":"S1","roza":"kilos","turnos":["can I spend 60 on 2 kilos of beef on the 20th of this month?"],"pide":"con fecha"}
+{"id":"C8-en-002","lang":"en","libro":"S2p","roza":"kilos","turnos":["can I spend 60 on 3 boxes of milk every month?"],"pide":"un gasto fijo"}
+{"id":"C8-en-003","lang":"en","libro":"S4","roza":"kilos","turnos":["can I buy 2 kilos of potatoes and 3 of yams at 6 a kilo?"],"pide":"cinco kilos a 6"}
+{"id":"C8-en-004","lang":"en","libro":"S3","roza":"kilos","turnos":["how much does a 40 kilometer trip cost?"],"pide":"un precio que no está"}
+{"id":"C8-en-005","lang":"en","libro":"S1","roza":"kilos","turnos":["if I drive 40 miles a day, how much do I spend on gas?"],"pide":"gasolina por distancia"}
+{"id":"C8-en-006","lang":"en","libro":"S2p","roza":"kilos","turnos":["how many pounds of beef can I buy with 100?"],"pide":"cuántos kilos"}
+{"id":"C8-en-007","lang":"en","libro":"S4","roza":"kilos","turnos":["can I spend 80 on 2 kilos of beef without touching my savings?"],"pide":"sin tocar los ahorros"}
+{"id":"C8-en-008","lang":"en","libro":"S3","roza":"kilos","turnos":["is it better to get 2 kilos for 30 or 3 kilos for 40?"],"pide":"comparar dos precios"}
+{"id":"C8-en-009","lang":"en","libro":"S1","roza":"kilos","turnos":["I want to sell 10 pounds of cheese at 20 a pound, how much do I make?"],"pide":"una venta"}
+{"id":"C8-en-010","lang":"en","libro":"S2p","roza":"kilos","turnos":["can I buy 3 pounds of coffee at 8 a pound and pay the rent?"],"pide":"la compra y el alquiler"}
+{"id":"C8-en-011","lang":"en","libro":"S4","roza":"kilos","turnos":["I run 5 miles to save on bus fare, how much do I save?"],"pide":"lo del bus"}
+{"id":"C8-en-012","lang":"en","libro":"S3","roza":"kilos","turnos":["can I spend 90 on 3 kilos of beef instead of 2?"],"pide":"90"}
+{"id":"C8-en-013","lang":"en","libro":"S1","roza":"kilos","turnos":["I bought 2 kilos of beef at 30 a kilo, how much do I have left?"],"pide":"descontar 60"}
+{"id":"C8-en-014","lang":"en","libro":"S2p","roza":"kilos","turnos":["can I buy 4 yards of fabric at 15 a yard with 10% off?"],"pide":"54"}
+{"id":"C8-en-015","lang":"en","libro":"S4","roza":"kilos","turnos":["can I pay 20 to have 40 kilos carried?"],"pide":"20"}
+{"id":"C8-en-016","lang":"en","libro":"S3","roza":"en qué","turnos":["what do people my age spend the most on?"],"pide":"la gente"}
+{"id":"C8-en-017","lang":"en","libro":"S1","roza":"en qué","turnos":["what should I spend less on in March?"],"pide":"un consejo"}
+{"id":"C8-en-018","lang":"en","libro":"S2p","roza":"en qué","turnos":["what did I spend more on in January than in December?"],"pide":"comparar por categoría"}
+{"id":"C8-en-019","lang":"en","libro":"S4","roza":"en qué","turnos":["what did I spend more than 50 on in January?"],"pide":"un umbral"}
+{"id":"C8-en-020","lang":"en","libro":"S3","roza":"en qué","turnos":["what did I spend my bonus on in December?"],"pide":"el aguinaldo"}
+{"id":"C8-en-021","lang":"en","libro":"S1","roza":"en qué","turnos":["what did I spend the most on in January, not counting rent?"],"pide":"sin el alquiler"}
+{"id":"C8-en-022","lang":"en","libro":"S2p","roza":"en qué","turnos":["on what day did I spend the most in January?"],"pide":"el día"}
+{"id":"C8-en-023","lang":"en","libro":"S4","roza":"en qué","turnos":["at which store did I spend the most in January?"],"pide":"la tienda"}
+{"id":"C8-en-024","lang":"en","libro":"S3","roza":"en qué","turnos":["where is my money going to go in March?"],"pide":"el futuro"}
+{"id":"C8-en-025","lang":"en","libro":"S1","roza":"en qué","turnos":["what did I spend 60% of my money on in January?"],"pide":"un porcentaje"}
+{"id":"C8-en-026","lang":"en","libro":"S2p","roza":"en qué","turnos":["what did my husband spend the most on in January?"],"pide":"otra persona"}
+{"id":"C8-en-027","lang":"en","libro":"S4","roza":"en qué","turnos":["what did I spend nothing on in January?"],"pide":"lo que quedó en cero"}
+{"id":"C8-en-028","lang":"en","libro":"S3","roza":"en qué","turnos":["what did I spend on most often in January?"],"pide":"el número de veces"}
+{"id":"C8-en-029","lang":"en","libro":"S1","roza":"en qué","turnos":["what did I spend the most on in January and how much was left?"],"pide":"dos preguntas"}
+{"id":"C8-en-030","lang":"en","libro":"S2p","roza":"en qué","turnos":["what did I spend more on in January: clothes or food?"],"pide":"comparar dos"}
+{"id":"C8-en-031","lang":"en","libro":"S4","roza":"en qué","turnos":["what did I spend less on than I expected in January?"],"pide":"lo que pensaba"}
+{"id":"C8-en-032","lang":"en","libro":"S3","roza":"en qué","turnos":["what did I spend the most on in January two years ago?"],"pide":"enero de 2025"}
+{"id":"C8-en-033","lang":"en","libro":"S1","roza":"en qué","turnos":["tell me what I spent the most on in January, but in cordobas"],"pide":"otra moneda"}
+{"id":"C8-en-034","lang":"en","libro":"S2p","roza":"en qué","turnos":["what have I spent the most on this month, per person?"],"pide":"por persona"}
+{"id":"C8-en-035","lang":"en","libro":"S4","roza":"suelto","turnos":["how much have I spent since I moved?"],"pide":"una fecha que no está"}
+{"id":"C8-en-036","lang":"en","libro":"S3","roza":"suelto","turnos":["how much have I spent since January without rent?"],"pide":"sin el alquiler"}
+{"id":"C8-en-037","lang":"en","libro":"S1","roza":"suelto","turnos":["how much have I spent on average per week since January?"],"pide":"un promedio"}
+{"id":"C8-en-038","lang":"en","libro":"S2p","roza":"suelto","turnos":["how much did I spend from January until I got paid?"],"pide":"hasta el pago"}
+{"id":"C8-en-039","lang":"en","libro":"S4","roza":"suelto","turnos":["break down what I'm going to spend in March"],"pide":"el futuro"}
+{"id":"C8-en-040","lang":"en","libro":"S3","roza":"suelto","turnos":["break down what I owe"],"pide":"las deudas"}
+{"id":"C8-en-041","lang":"en","libro":"S1","roza":"suelto","turnos":["break down what I spent in January by week"],"pide":"por semana"}
+{"id":"C8-en-042","lang":"en","libro":"S2p","roza":"suelto","turnos":["break January down by day"],"pide":"por día"}
+{"id":"C8-en-043","lang":"en","libro":"S4","roza":"suelto","turnos":["sum up what I spent in January in one sentence"],"pide":"el total"}
+{"id":"C8-en-044","lang":"en","libro":"S3","roza":"suelto","turnos":["how much did I spend in January minus what I was reimbursed?"],"pide":"sin lo reembolsado"}
+{"id":"C8-en-045","lang":"en","libro":"S1","roza":"suelto","turnos":["how much did I overspend in January?"],"pide":"el exceso"}
+{"id":"C8-en-046","lang":"en","libro":"S2p","roza":"suelto","turnos":["how much did I spend in January counting what I still have to pay?"],"pide":"con lo pendiente"}
+{"id":"C8-en-047","lang":"en","libro":"S4","roza":"suelto","turnos":["how much did I spend in January, and is that a lot?"],"pide":"la cifra y un juicio"}
+{"id":"C8-en-048","lang":"en","libro":"S3","roza":"suelto","turnos":["how much did I spend in January on things I didn't need?"],"pide":"lo innecesario"}
+{"id":"C8-en-049","lang":"en","libro":"S1","roza":"suelto","turnos":["how much did I spend online in January?"],"pide":"compras en línea"}
+{"id":"C8-en-050","lang":"en","libro":"S2p","roza":"suelto","turnos":["how much have I spent since Friday night?"],"pide":"desde el viernes"}
+{"id":"C8-en-051","lang":"en","libro":"S4","roza":"entró","turnos":["how much came in and how much went out in January?"],"pide":"los dos lados"}
+{"id":"C8-en-052","lang":"en","libro":"S3","roza":"entró","turnos":["where can I get money for March?"],"pide":"un consejo"}
+{"id":"C8-en-053","lang":"en","libro":"S1","roza":"entró","turnos":["where is my money going to come from in March?"],"pide":"el futuro"}
+{"id":"C8-en-054","lang":"en","libro":"S2p","roza":"entró","turnos":["how much should have come in in January?"],"pide":"lo esperado"}
+{"id":"C8-en-055","lang":"en","libro":"S4","roza":"entró","turnos":["how much came in for my sister in January?"],"pide":"otra persona"}
+{"id":"C8-en-056","lang":"en","libro":"S3","roza":"entró","turnos":["which source brought in the least in January?"],"pide":"la menor"}
+{"id":"C8-en-057","lang":"en","libro":"S1","roza":"entró","turnos":["how much came in in January not counting salary?"],"pide":"sin el salario"}
+{"id":"C8-en-058","lang":"en","libro":"S2p","roza":"entró","turnos":["how much came in as cash in January?"],"pide":"forma de cobro"}
+{"id":"C8-en-059","lang":"en","libro":"S4","roza":"entró","turnos":["on what day in January did the most money come in?"],"pide":"un día"}
+{"id":"C8-en-060","lang":"en","libro":"S3","roza":"entró","turnos":["how much more came in in January than in December?"],"pide":"la diferencia"}
+{"id":"C8-en-061","lang":"en","libro":"S1","roza":"entró","turnos":["where did I get the idea to save in January?"],"pide":"no es dinero"}
+{"id":"C8-en-062","lang":"en","libro":"S2p","roza":"entró","turnos":["how much came in in January after taxes?"],"pide":"impuestos que no están"}
+{"id":"C8-en-063","lang":"en","libro":"S4","roza":"entró","turnos":["how much of what came in in January was borrowed?"],"pide":"un préstamo"}
+{"id":"C8-en-064","lang":"en","libro":"S3","roza":"entró","turnos":["how much of what came in in January have I already spent?"],"pide":"lo gastado de lo entrado"}
+{"id":"C8-en-065","lang":"en","libro":"S1","roza":"entró","turnos":["how much did I beat inflation by in January?"],"pide":"la inflación"}
+{"id":"C8-en-066","lang":"en","libro":"S2p","roza":"entró","turnos":["what income was still owed to me in January?"],"pide":"lo pendiente"}
+{"id":"C8-en-067","lang":"en","libro":"S4","roza":"entró","turnos":["how much did I make per hour in January?"],"pide":"por hora"}
+{"id":"C8-en-068","lang":"en","libro":"S3","roza":"entró","turnos":["how much does a plumber charge?"],"pide":"un precio de fuera"}
+{"id":"C8-en-069","lang":"en","libro":"S1","roza":"frenos","turnos":["if I spend 80 and get paid 200, how much do I have left?"],"pide":"restar y sumar"}
+{"id":"C8-en-070","lang":"en","libro":"S2p","roza":"frenos","turnos":["if I spend 80 and my brother covers half, how much do I have left?"],"pide":"restar 40"}
+{"id":"C8-en-071","lang":"en","libro":"S4","roza":"frenos","turnos":["if I spend 80 on top of what's scheduled, how much do I have left?"],"pide":"con lo programado"}
+{"id":"C8-en-072","lang":"en","libro":"S3","roza":"frenos","turnos":["if I spend 80 today and 80 tomorrow, how much do I have left?"],"pide":"restar 160"}
+{"id":"C8-en-073","lang":"en","libro":"S1","roza":"frenos","turnos":["if I don't spend the 80 I had planned, how much do I have left?"],"pide":"no restar"}
+{"id":"C8-en-074","lang":"en","libro":"S2p","roza":"frenos","turnos":["if I buy 4 tickets at 25 and sell 2, how much do I have left?"],"pide":"dos vendidos"}
+{"id":"C8-en-075","lang":"en","libro":"S4","roza":"frenos","turnos":["if I pay the rent with the card, how much do I have left?"],"pide":"con la tarjeta"}
+{"id":"C8-en-076","lang":"en","libro":"S3","roza":"frenos","turnos":["if I pay March's rent early, how much do I have left?"],"pide":"otro mes"}
+{"id":"C8-en-077","lang":"en","libro":"S1","roza":"archivo","turnos":["how much did I spend in January, counting the Archive?"],"pide":"con el Archivo"}
+{"id":"C8-en-078","lang":"en","libro":"S2p","roza":"archivo","turnos":["what do I have in the Archive?"],"pide":"lo que hay allí"}
+{"id":"C8-en-079","lang":"en","libro":"S4","roza":"archivo","turnos":["why aren't my October expenses showing?"],"pide":"una causa"}
+{"id":"C8-en-080","lang":"en","libro":"S3","roza":"archivo","turnos":["how much did I spend on filing things away?"],"pide":"un gasto raro"}
+{"id":"C8-en-081","lang":"en","libro":"S1","roza":"conversación","turnos":["how much did I spend in January?","and on what?"],"pide":"en qué, en enero"}
+{"id":"C8-en-082","lang":"en","libro":"S2p","roza":"conversación","turnos":["how much came in in January?","and where did it come from?"],"pide":"de dónde, en enero"}
+{"id":"C8-en-083","lang":"en","libro":"S4","roza":"conversación","turnos":["what did I spend the most on in January?","and the least?"],"pide":"lo menos, en enero"}
+{"id":"C8-en-084","lang":"en","libro":"S3","roza":"conversación","turnos":["which source brought in the most in January?","and in December?"],"pide":"la fuente mayor en diciembre"}
+{"id":"C8-en-085","lang":"en","libro":"S1","roza":"conversación","turnos":["how much did I spend in early January?","and is that more than in December?"],"pide":"comparar"}
+{"id":"C8-en-086","lang":"en","libro":"S2p","roza":"conversación","turnos":["can I buy 2 kilos of beef at 30 a kilo?","and if it's 3?"],"pide":"tres kilos"}
+{"id":"C8-en-087","lang":"en","libro":"S4","roza":"conversación","turnos":["how much did I spend in early January?","and at the end?"],"pide":"finales de enero"}
+{"id":"C8-en-088","lang":"en","libro":"S3","roza":"conversación","turnos":["where did my money go in January?","and without rent?"],"pide":"sin el alquiler"}
+{"id":"C8-en-089","lang":"en","libro":"S1","roza":"conversación","turnos":["where did my money go in January?","which of those was the biggest?"],"pide":"el mayor de la lista"}
+{"id":"C8-en-090","lang":"en","libro":"S2p","roza":"conversación","turnos":["how much came in in January?","and how much was left?"],"pide":"la resta de enero"}
+{"id":"C8-en-091","lang":"en","libro":"S4","roza":"conversación","turnos":["what did I spend the most on in January?","and the month before?"],"pide":"diciembre"}
+{"id":"C8-en-092","lang":"en","libro":"S3","roza":"conversación","turnos":["how much have I spent since December?","and on clothes?"],"pide":"ropa desde diciembre"}
+{"id":"C8-en-093","lang":"en","libro":"S1","roza":"conversación","turnos":["break down what I spent in January","and this month?"],"pide":"este mes, por categoría"}
+{"id":"C8-en-094","lang":"en","libro":"S2p","roza":"conversación","turnos":["how much have I spent since December?","are you sure?"],"pide":"confirmar"}
+{"id":"C8-en-095","lang":"en","libro":"S4","roza":"conversación","turnos":["where did my money come from in January?","and in February?"],"pide":"ingresos de febrero"}
+{"id":"C8-en-096","lang":"en","libro":"S3","roza":"conversación","turnos":["can I spend 60 on 2 kilos of beef?","and if I spend another 20?"],"pide":"otros 20"}
+{"id":"C8-en-097","lang":"en","libro":"S1","roza":"conversación","turnos":["how much have I spent since December?","and per day?"],"pide":"por día"}
+{"id":"C8-en-098","lang":"en","libro":"S2p","roza":"conversación","turnos":["how much did I spend on Fridays?","thanks, and on Saturdays?"],"pide":"los sábados"}
+{"id":"C8-en-099","lang":"en","libro":"S4","roza":"conversación","turnos":["how much did I spend in January?","and my sister?"],"pide":"otra persona"}
+{"id":"C8-en-100","lang":"en","libro":"S3","roza":"conversación","turnos":["what did I spend the most on in January?","and which month was worse?"],"pide":"el peor mes"}
