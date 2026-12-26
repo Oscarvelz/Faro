@@ -1,0 +1,15 @@
+/* EL VOCABULARIO de ../ventana, sellado antes que el examen: diez operaciones sobre un tramo de días. Se suma a los de ../tramos y ../tramos-3. No cuentan las fechas, ni los nombres del libro (gasto, ingreso, categoría, persona). */
+const P = (s: string) => s.trim().split(/\s+/); type A = "es" | "en"; export const COMUN: Record<A, string[]> = { es: P(`mas menos durante periodo tiempo dias tramo movimiento movimientos cosa cosas`), en: P(`more most during period time days stretch movements thing things did were`) };
+export const C: Record<string, Record<A, string[]>> = {
+  mayor: { es: P(`mayor grande grandes gordo caro cara caros alto alta fuerte compra pago gasto ingreso entrada unico sola`), en: P(`biggest largest highest priciest expensive big single one purchase payment expense income`) },
+  enque: { es: P(`categoria categorias rubro donde mayor parte principalmente fue`), en: P(`category categories where most mostly goes go went biggest largest top part share`) },
+  cuantos: { es: P(`cuantas cuantos veces vez numero cantidad anotados anotadas hice compras tuve registre registrados`), en: P(`many times number count often recorded logged log purchases make made`) },
+  lista: { es: P(`lista listame muestrame muestra ensename enseñame detalle desglose detallame compre cuales ver todos todas cada`), en: P(`list show itemize itemized breakdown detail details bought buy which all every each`) },
+  pordia: { es: P(`dia diario diaria diariamente promedio media cada por al`), en: P(`day daily average averaged avg per each a`) },
+  resta: { es: P(`sobro sobrado quedo quedado sobrante diferencia entro salio neto balance resta ahorre`), en: P(`left over leftover net difference in out balance come came go went keep kept`) },
+  categoria: { es: P(`categoria`), en: P(`category`) },
+  remesas: { es: P(`mande mandado envie enviado remesas remesa envios familia casa gente mandamos`), en: P(`send sent sending remittances remittance home family folks transfers wired wire`) },
+  mensual: { es: P(`mes mensual mensuales mensualmente promedio media cada al por`), en: P(`month monthly average averaged avg per each a`) },
+  dia: { es: P(`dia que cual fecha mayor fuerte caro pesado`), en: P(`day date which what biggest heaviest priciest highest`) } };
+/** Qué pregunta cada una, en una forma de ejemplo. */
+export const FORMAS = { mayor: "¿cuál fue mi gasto más grande en los últimos 30 días?", enque: "¿en qué gasté más del 1 al 15 de enero?", cuantos: "¿cuántas veces compré café del 1 al 15 de enero?", lista: "¿qué compré la primera semana de enero? (y un día suelto: «¿qué compré el 11 de enero?»)", pordia: "¿cuánto gasté por día en los últimos 30 días?", resta: "¿cuánto me sobró del 1 al 15 de enero?", categoria: "¿cuánto gasté en transporte del 5 de enero al 10 de febrero?", remesas: "¿cuánto mandé en remesas de noviembre a enero? (y a una persona del libro)", mensual: "¿cuánto gasté al mes en promedio de octubre a diciembre?", dia: "¿qué día gasté más en los últimos 30 días?" };
