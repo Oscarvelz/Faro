@@ -1,0 +1,3 @@
+ calendario:D-es-0080 | ¿cuántos días llevo sin gastar en gimnasio? | fuera → fuera | motor: Si dejaras de gastar en eso, juntarías $105.80 al mes — $1,269.60 en un año. → lo-mio · hace: Lo último en «Gimnasio» fue el 16 de noviembre de 2026, hace 3 días: $87.
+ calendario:D-en-0174 | how many days have I gone without spending on movies? | fuera → fuera | motor: If you stopped spending on that, you'd keep $165.40 a month — $1,984.80 in a year. → lo-mio · hace: The last one on "Movies" was on November 17, 2026, 2 days ago: $153.
+14104 filas; cambian 2

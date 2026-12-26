@@ -1,0 +1,33 @@
+motor 1.3.1085, con lo propuesto delante
+lo último que pagué de X
+  de 4 — español: 0 falla, 4 bien, 0 sin la cifra · inglés: 0 falla, 4 bien, 0 sin la cifra
+mis últimos 3 gastos
+  de 4 — español: 0 falla, 4 bien, 0 sin la cifra · inglés: 0 falla, 4 bien, 0 sin la cifra
+lo gastado en mi hijo
+  de 4 — español: 0 falla, 0 bien, 4 sin la cifra · inglés: 0 falla, 0 bien, 4 sin la cifra
+lo gastado en mi carro
+  de 4 — español: 0 falla, 0 bien, 4 sin la cifra · inglés: 0 falla, 0 bien, 4 sin la cifra
+la mitad de lo gastado en enero
+  de 4 — español: 0 falla, 4 bien, 0 sin la cifra · inglés: 0 falla, 4 bien, 0 sin la cifra
+el 10% de lo que entró en enero
+  de 4 — español: 0 falla, 4 bien, 0 sin la cifra · inglés: 0 falla, 4 bien, 0 sin la cifra
+cuánto en X a la semana
+  de 4 — español: 0 falla, 4 bien, 0 sin la cifra · inglés: 0 falla, 4 bien, 0 sin la cifra
+en promedio, cuánto en X por semana
+  de 4 — español: 0 falla, 4 bien, 0 sin la cifra · inglés: 0 falla, 4 bien, 0 sin la cifra
+hace cuánto no compro X
+  de 4 — español: 0 falla, 4 bien, 0 sin la cifra · inglés: 0 falla, 4 bien, 0 sin la cifra
+cuánto gastaré este mes
+  de 4 — español: 0 falla, 4 bien, 0 sin la cifra · inglés: 0 falla, 4 bien, 0 sin la cifra
+enero, descontando el alquiler
+  de 4 — español: 0 falla, 4 bien, 0 sin la cifra · inglés: 0 falla, 4 bien, 0 sin la cifra
+el segundo gasto más grande de enero
+  de 4 — español: 0 falla, 4 bien, 0 sin la cifra · inglés: 0 falla, 4 bien, 0 sin la cifra
+lo gastado por culpa de alguien
+  de 4 — español: 0 falla, 0 bien, 4 sin la cifra · inglés: 0 falla, 0 bien, 4 sin la cifra
+si alcanza para dos compras
+  de 4 — español: 0 falla, 4 bien, 0 sin la cifra · inglés: 0 falla, 4 bien, 0 sin la cifra
+cuánto debo, cuánto me deben
+  de 4 — español: 0 falla, 4 bien, 0 sin la cifra · inglés: 0 falla, 4 bien, 0 sin la cifra
+cuánto me quedará a fin de mes
+  de 4 — español: 0 falla, 4 bien, 0 sin la cifra · inglés: 0 falla, 4 bien, 0 sin la cifra
