@@ -1,0 +1,4 @@
+/* TODO LO PROPUESTO, JUNTO, con `mayores-2` delante de ../desde-fiesta/junto.ts. Hace falta ../lineas-2/hook.mjs. */
+import type { Toma } from "../segundos/fila.ts"; import { Charla73, junto73 } from "../desde-fiesta/junto.ts"; import { mayores2 } from "./pieza.ts"; type A = "es" | "en"; type Z = { r: any; de: string; entera?: string };
+export function junto74(q: string, a: A, h: string, l: any, dice: (q: string) => any): Toma { return mayores2(q, a, h, l) ?? junto73(q, a, h, l, dice); }
+export class Charla74 extends Charla73 { turno(q: string): Z { const s = this as any, x = s.modo === "todo" ? (mayores2(q, s.a, s.h, s.l) as any) : null; if (!x) return super.turno(q); s.ult = null; s.compra = null; s.duda = null; s.espera = false; const r = { via: "pieza", kind: "answer", v: x.respuesta }; s.hilo.anota(q, r); return { r, de: x.de }; } }
