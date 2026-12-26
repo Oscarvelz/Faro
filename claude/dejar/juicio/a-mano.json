@@ -1,0 +1,258 @@
+[
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "ahorro",
+   "n": "Teléfono",
+   "mes": 34,
+   "meses": 12,
+   "total": 408
+  },
+  "r": {
+   "kind": "answer",
+   "v": "«Teléfono» son $34 al mes: en un año, $408."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "ahorro",
+   "n": "Teléfono",
+   "mes": 34,
+   "meses": 12,
+   "total": 408
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Si dejaras de gastar en eso, juntarías $13.60 al mes — $163.20 en un año."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "ahorro",
+   "n": "Teléfono",
+   "mes": 34,
+   "meses": 12,
+   "total": 408
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Ese precio no está en tu libro: guarda lo que pagaste."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "ahorro",
+   "n": "Teléfono",
+   "mes": 34,
+   "meses": 12,
+   "total": 408
+  },
+  "r": {
+   "kind": "unknown",
+   "v": ""
+  },
+  "mano": "mudo"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "ahorro",
+   "n": "Teléfono",
+   "mes": 34,
+   "meses": 12,
+   "total": 408
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Te ahorras $408."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "ahorro",
+   "n": "Teléfono",
+   "mes": 34,
+   "meses": 12,
+   "total": 408
+  },
+  "r": {
+   "kind": "answer",
+   "v": "«Teléfono»: $374 en un año."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "ahorro",
+   "n": "Rent",
+   "mes": 690,
+   "meses": 6,
+   "total": 4140
+  },
+  "r": {
+   "kind": "answer",
+   "v": "\"Rent\" is $690 a month: $4,140 over 6 months."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "ahorro",
+   "n": "Rent",
+   "mes": 690,
+   "meses": 6,
+   "total": 4140
+  },
+  "r": {
+   "kind": "answer",
+   "v": "\"Rent\" is $690 a month."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "ahorro",
+   "n": "Rent",
+   "mes": 690,
+   "meses": 6,
+   "total": 4140
+  },
+  "r": {
+   "kind": "answer",
+   "v": "If you stopped spending on that, you'd keep $276 a month."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "ahorro",
+   "n": "Rent",
+   "mes": 690,
+   "meses": 6,
+   "total": 4140
+  },
+  "r": {
+   "kind": "answer",
+   "v": "You'd need the goal's amount."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "costo",
+   "n": "Internet",
+   "mes": 720,
+   "meses": 12,
+   "total": 8640
+  },
+  "r": {
+   "kind": "answer",
+   "v": "«Internet», C$720 al mes, son C$8,640 al año."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "costo",
+   "n": "Internet",
+   "mes": 720,
+   "meses": 12,
+   "total": 8640
+  },
+  "r": {
+   "kind": "answer",
+   "v": "No tienes ninguna suscripción anotada como «Internet»."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "costo",
+   "n": "Internet",
+   "mes": 720,
+   "meses": 12,
+   "total": 8640
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Para responderte no necesito internet."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "costo",
+   "n": "Internet",
+   "mes": 720,
+   "meses": 12,
+   "total": 8640
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En este mes gastaste C$0 en Internet."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "ahorro",
+   "n": "Agua",
+   "mes": 21,
+   "meses": 1,
+   "total": 21
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Dejando «Agua» se liberan $21 al mes, $252 al año."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "ahorro",
+   "n": "Agua",
+   "mes": 21,
+   "meses": 1,
+   "total": 21
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Dejando «Agua» se liberan $252 al año."
+  },
+  "mano": "falso"
+ }
+]
