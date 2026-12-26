@@ -50,6 +50,20 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1077",
+    date: "2026-12-25",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "La parte de cada gasto",
+      en: "Each expense's share",
+    },
+    points: {
+      es: ["Pregunta «¿qué porcentaje de mis gastos es la renta?» o «¿cómo se reparten mis gastos?» y el Asesor te dice la parte y la composición de tus gastos, con las cuotas de préstamo nombradas aparte."],
+      en: ["Ask \"what percentage of my spending is rent?\" or \"how is my spending split?\" and the Advisor tells you each share and the makeup of your spending, with loan installments named apart."],
+    },
+  },
+  {
     version: "1.3.1076",
     date: "2026-12-25",
     level: "menor",

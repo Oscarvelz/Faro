@@ -32161,6 +32161,143 @@ function albercaDesglose(c: Ctx, p: PeriodoDesg): Line[] {
   return out;
 }
 
+/* LA FAMILIA DEL PORCENTAJE (frente diagnosticado el
+ * 2026-12-24, construido el 2026-12-25): la pregunta por la
+ * PARTE que una partida es de los gastos no tenía puerta en
+ * frío — «qué porcentaje de mis gastos es la renta» caía en
+ * desconocido y dos de sus formas («cuánto por ciento…»,
+ * «cuánto representa…») servían el MONTO de la partida, la
+ * parte servida como monto. Esta puerta sirve la parte como
+ * porcentaje: la partida sobre el total de gastos del
+ * período, con la alberca de gasto de la casa — las cuotas
+ * fuera (fallo 9: son pago de deuda, no gasto, y se nombran
+ * aparte) y los apartados fuera (son ahorro). La forma sin
+ * partida («¿cuál es el porcentaje de mis gastos?») sirve
+ * el reparto del período por categoría, con lo sin
+ * categoría nombrado como lo que es (fallo 3). Las
+ * diferencias entre períodos son de lecPorcentaje y de su
+ * hija: con «diferencia» esta puerta cede entera. */
+function lecPartePorcentaje(c: Ctx, folded: string): BankResult | null {
+  const marca = /\b(porcentaje|por ciento|porciento|percent|percentage)\b/.test(folded)
+    || /\b(que parte|what part)\b/.test(folded)
+    || /\b(cuanto representa|que tanto representa|how much of)\b/.test(folded);
+  if (!marca) return null;
+  if (!/\b(gastos|gasto|expenses|expense|spending|spent)\b/.test(folded)) return null;
+  if (/\b(diferencia|difference)\b/.test(folded)) return null;
+  if (/\b(meta|goal|ahorro|ahorros|savings|save)\b/.test(folded)) return null;
+  if (/\b(prestamo|prestamos|loan|loans|ingreso|ingresos|income|tarjeta|tarjetas|card|cards)\b/.test(folded)) return null;
+  /* El sueldo es su propia puerta (la queda del sueldo): «how
+   * much of my paycheck is left after todays spending» trae la
+   * marca y el ámbito y no es de esta familia — fila C1010 del
+   * campo, cazada en el par. */
+  if (/\b(sueldo|salario|paycheck|salary|wage|wages)\b/.test(folded)) return null;
+  const p = periodoDesglose(c, folded);
+  /* La forma canónica de la ola 847 («qué porcentaje de mi
+   * gasto…», este mes) es de su puerta (composicionDeriva847),
+   * que la sirve con su base nombrada: esta puerta le cede
+   * su frase exacta en su mes, y sirve todo lo demás — los
+   * demás períodos y las demás grafías que la 847 no oye. */
+  if (/(que (parte|porcentaje) de mi gasto|what (part|share|percentage) of my spending)/.test(folded)
+    && p.meses.length === 1 && p.meses[0] === c.key) return null;
+  const pool: { l: Line; v: number }[] = [];
+  let cuotaTotal = 0;
+  for (const k of p.meses) {
+    for (const l of c.state.months[k]?.lines ?? []) {
+      if (!isSpendLine(c.state.structure, l)) continue;
+      const v = inView(l, c.state.settings.display, c.state.settings.rateE4);
+      if (!v) continue;
+      const f = l.bookedOn && l.bookedOn.startsWith(l.monthKey) ? l.bookedOn : `${l.monthKey}-01`;
+      if (f < p.desde || f > p.hasta) continue;
+      if (l.loanId) { cuotaTotal += v; continue; }
+      pool.push({ l, v });
+    }
+  }
+  const total = pool.reduce((a, x) => a + x.v, 0);
+  const es = c.lang === "es";
+  /* El formato del porcentaje es el de la casa (ola 847): un
+   * decimal cuando lo hay, y en español la coma decimal. */
+  const fmtP = (x: number) => `${String(Math.round(x * 10) / 10).replace(".", es ? "," : ".")}%`;
+  const pctDe = (parte: number) => Math.round((parte / total) * 1000) / 10;
+  const aparteCuota = cuotaTotal > 0
+    ? L(c.lang, ` Aparte, las cuotas de préstamo del periodo suman ${c.money(cuotaTotal)}: son pago de deuda, no gasto, y no entran en esa cifra.`, ` Separately, the period's loan payments total ${c.money(cuotaTotal)}: they are debt payments, not spending, and are not in that figure.`)
+    : "";
+  const etiqueta = es ? p.etiqueta : p.etiquetaEn;
+  if (total <= 0) {
+    return {
+      kind: "answer", family: "historia",
+      verdict: L(c.lang, `En ${etiqueta} no tienes gastos anotados: no hay porcentaje que dar.`, `In ${etiqueta} you have no spending recorded: there is no percentage to give.`),
+      pieces: [], note: null, source: ["central.gastare"], lines: 0,
+    };
+  }
+  /* La partida: lo sin categoría por su nombre, o el
+   * ciudadano que el resolvedor de la casa halla en la
+   * pregunta. Cuando el resolvedor halla la función sin
+   * descriptor, la partida se nombra desde la alberca
+   * misma — el concepto o la categoría cuyo nombre la
+   * pregunta trae — como la puerta de la ola 847 nombra
+   * la suya; «esa partida» no es un nombre. */
+  let parteFn: ((l: Line) => boolean) | null = null;
+  let parteLabel: string | null = null;
+  if (/\b(sin categoria|uncategorized|no category)\b/.test(folded)) {
+    parteFn = (l) => !l.categoryId;
+    parteLabel = L(c.lang, "Lo sin categoría", "The uncategorized spending");
+  } else {
+    const hit = filterHitOf(c, folded);
+    if (hit && hit.desc?.kind !== "remit") { parteFn = hit.fn; parteLabel = hit.desc?.label ?? null; }
+    if (parteFn && !parteLabel) {
+      let mejor: { nombre: string; largo: number } | null = null;
+      const candidatos = new Map<string, string>();
+      for (const x of pool) {
+        if (x.l.concept) candidatos.set(foldQ(x.l.concept), x.l.concept);
+        if (x.l.categoryId) candidatos.set(foldQ(c.names.cat(x.l.categoryId)), c.names.cat(x.l.categoryId));
+      }
+      for (const [k, nombre] of candidatos) {
+        if (k && folded.includes(k) && (!mejor || k.length > mejor.largo)) mejor = { nombre, largo: k.length };
+      }
+      if (mejor) parteLabel = mejor.nombre;
+    }
+  }
+  if (parteFn) {
+    const parte = pool.filter((x) => parteFn!(x.l)).reduce((a, x) => a + x.v, 0);
+    const nombre = parteLabel ?? L(c.lang, "Esa partida", "That item");
+    return {
+      kind: "answer", family: "historia",
+      verdict: L(c.lang, `En ${etiqueta}, «${nombre}» es el ${fmtP(pctDe(parte))} de tus gastos: ${c.money(parte)} de ${c.money(total)}.${aparteCuota}`, `In ${etiqueta}, "${nombre}" is ${fmtP(pctDe(parte))} of your spending: ${c.money(parte)} of ${c.money(total)}.${aparteCuota}`),
+      pieces: [{ label: nombre, minor: parte }, { label: L(c.lang, "Tus gastos", "Your spending"), minor: total }],
+      note: null, source: ["central.gastare"], lines: 0,
+    };
+  }
+  /* Sin partida resuelta: si la forma trae un tramo tras el
+   * «es», es una partida que el libro no conoce — la falta
+   * honesta con su nombre. Sin tramo, es la forma desnuda:
+   * el reparto del período. */
+  const mTramo = folded.match(/\b(?:es|is|son)\s+(?:la\s+|el\s+|the\s+|my\s+|mis\s+)?([a-z][a-z ]{2,})$/);
+  const tramo = mTramo?.[1]?.trim() ?? "";
+  const tramoUtil = tramo.split(/\s+/).filter((w) => !/^(de|del|mis|my|gastos|gasto|expenses|spending|este|esta|mes|month|pasado|last|semana|week|trimestre|quarter|porcentaje|porciento|percent|percentage|parte|part|ciento|el|la|los|las|un|una|the|a|an|en|in|of|que|what|cual|cuanto)$/.test(w)).join(" ");
+  if (tramoUtil) {
+    return {
+      kind: "answer", family: "historia",
+      verdict: L(c.lang, `No tienes nada anotado como «${tramoUtil}» en tus gastos de ${etiqueta}: no hay parte que dar de eso. Tus gastos de ${etiqueta} suman ${c.money(total)}.`, `You have nothing recorded as "${tramoUtil}" in your spending for ${etiqueta}: there is no share to give for it. Your spending for ${etiqueta} totals ${c.money(total)}.`),
+      pieces: [{ label: L(c.lang, "Tus gastos", "Your spending"), minor: total }],
+      note: null, source: ["central.gastare"], lines: 0,
+    };
+  }
+  const por = new Map<string, number>();
+  for (const x of pool) por.set(x.l.categoryId || "", (por.get(x.l.categoryId || "") ?? 0) + x.v);
+  const ordenadas = [...por.entries()].sort((a, b) => b[1] - a[1]);
+  const nombreCat = (id: string) => id ? c.names.cat(id) : L(c.lang, "Sin categoría", "Uncategorized");
+  const cabeza = ordenadas.slice(0, 4);
+  const resto = ordenadas.slice(4).reduce((a, [, v]) => a + v, 0);
+  const partes: string[] = cabeza.map(([id, v]) => `${nombreCat(id)} ${fmtP(pctDe(v))} (${c.money(v)})`);
+  if (resto > 0) partes.push(`${L(c.lang, "el resto", "the rest")} ${fmtP(pctDe(resto))} (${c.money(resto)})`);
+  return {
+    kind: "answer", family: "historia",
+    verdict: L(c.lang, `En ${etiqueta}, tus gastos se reparten así: ${partes.join(" · ")} — de ${c.money(total)} en total.${aparteCuota}`, `In ${etiqueta}, your spending breaks down like this: ${partes.join(" · ")} — out of ${c.money(total)} in total.${aparteCuota}`),
+    pieces: cabeza.map(([id, v]) => ({ label: nombreCat(id), minor: v })),
+    note: null, source: ["central.gastare"], lines: 0,
+  };
+}
+
 function lecDesglose(c: Ctx, folded: string): BankResult | null {
   /* El presente («se me va») es del relator y de las preguntas
    * de puerta («dónde veo en qué se va»): esta puerta solo toma
@@ -39367,6 +39504,15 @@ function answerSingle(
   {
     const vn = lecVencimientos(c, folded);
     if (vn) return vn;
+  }
+  // 0c-5b · LA FAMILIA DEL PORCENTAJE (frente diagnosticado
+  // el 2026-12-24): la parte que una partida es de los
+  // gastos, servida como porcentaje y no como monto, y el
+  // reparto del período para la forma desnuda; las
+  // diferencias entre períodos ceden a sus puertas.
+  {
+    const pp = lecPartePorcentaje(c, folded);
+    if (pp) return pp;
   }
   // 0c-6 · EL DESGLOSE EN QUÉ SE FUE (Paso 3, frente del cubo 2,
   // tercer corte, 2026-12-22): la pregunta por las partes de un
