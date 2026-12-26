@@ -1,0 +1,5 @@
+ oido-chico-2:O2A-en-Fpagado2 | when is Vidora | fuera → fuera | motor: Vidora · this month: C$504 went out over 1 entry. → agenda: "Vidora" falls on March 5, 2027 (2027-03-05) — in 16 days.
+ charla T8-0031 | ¿cuánto gasté en despensa en agosto? | historia: En agosto de 2026 gastaste C$0 en Despensa (0 gastos). → historia · suma: En agosto de 2026 no cuento nada en Despensa: lo que hay con ese nombre está en el Archivo. Aparte, hay 11 gastos de esos días en el Archivo, y no los cuento.
+ charla T8-0067 | how much did I spend on groceries in August? | historia: In August 2026 you spent $0 on Groceries (0 expenses). → historia · suma: In August 2026 I count nothing on Groceries: what there is with that name is in the Archive. Apart from that, 10 expenses from those days are in the Archive, and I don't 
+14104 filas; cambian 1
+6224 turnos; cambian 2
