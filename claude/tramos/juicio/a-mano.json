@@ -1,0 +1,209 @@
+[
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "tramo",
+   "lado": "sale",
+   "a": "2026-01-09",
+   "b": "2026-01-09",
+   "m": 74
+  },
+  "r": {
+   "kind": "answer",
+   "v": "El 9 de enero de 2027 salieron C$143: Café C$143."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "tramo",
+   "lado": "sale",
+   "a": "2026-01-09",
+   "b": "2026-01-09",
+   "m": 74
+  },
+  "r": {
+   "kind": "answer",
+   "v": "El 9 de enero de 2026 gastaste C$74, en 1 gasto."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "tramo",
+   "lado": "entra",
+   "a": "2026-01-16",
+   "b": "2026-01-16",
+   "m": 0
+  },
+  "r": {
+   "kind": "answer",
+   "v": "El 16 de enero de 2027 no entró nada."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "tramo",
+   "lado": "entra",
+   "a": "2026-01-16",
+   "b": "2026-01-16",
+   "m": 0
+  },
+  "r": {
+   "kind": "answer",
+   "v": "El 16 de enero de 2026 no hay ingresos anotados."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "tramo",
+   "lado": "sale",
+   "a": "2027-01-05",
+   "b": "2027-01-15",
+   "m": 5026
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Del 5 al 15 de 2027-01 gastaste C$5,026, en 8 anotaciones con fecha en esa ventana."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "tramo",
+   "lado": "sale",
+   "a": "2027-01-05",
+   "b": "2027-01-15",
+   "m": 700
+  },
+  "r": {
+   "kind": "answer",
+   "v": "On January 5, 2027 nothing went out: there is no spending recorded that day."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "tramo",
+   "lado": "sale",
+   "a": "2027-02-01",
+   "b": "2027-02-07",
+   "m": 1527
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En febrero de 2027 gastaste C$4,166 (11 gastos)."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "tramo",
+   "lado": "sale",
+   "a": "2027-02-11",
+   "b": "2027-02-17",
+   "m": 443
+  },
+  "r": {
+   "kind": "answer",
+   "v": "No: in this month it was $955, not $7 — the difference is $948."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "tramo",
+   "lado": "sale",
+   "a": "2027-02-11",
+   "b": "2027-02-17",
+   "m": 443
+  },
+  "r": {
+   "kind": "answer",
+   "v": "I have nothing recorded as \"first half\": no category"
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "tramo",
+   "lado": "entra",
+   "a": "2026-11-01",
+   "b": "2026-12-31",
+   "m": 1000
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Del 1 de noviembre al 31 de diciembre de 2026 entraron C$1,000, en 4 ingresos."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "tramo",
+   "lado": "entra",
+   "a": "2026-11-01",
+   "b": "2026-12-31",
+   "m": 1000
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Del 1 de noviembre al 31 de diciembre de 2026 gastaste C$1,000."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "tramo",
+   "lado": "sale",
+   "a": "2026-11-01",
+   "b": "2026-12-31",
+   "m": 1000
+  },
+  "r": {
+   "kind": "unknown"
+  },
+  "mano": "mudo"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "tramo",
+   "lado": "sale",
+   "a": "2026-11-01",
+   "b": "2026-12-31",
+   "m": 0
+  },
+  "r": {
+   "kind": "answer",
+   "v": "From November 1 to December 31, 2026 there are no expenses on record."
+  },
+  "mano": "bien"
+ }
+]
