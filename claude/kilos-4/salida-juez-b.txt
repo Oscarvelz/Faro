@@ -1,0 +1,8 @@
+ ¿puedo comprar 3 libras de jamón a 20 el kilo? | 3 con esto: falso → bien
+ ¿puedo comprar 2 galones de leche si el litro vale 3? | 3 con esto: falso → bien
+en 1 motor {"falso":5,"mudo":29,"otra pregunta":8,"bien":1}
+en 2 kilos-3 {"falso":20,"otra pregunta":11,"bien":5,"mudo":7}
+en 3 con esto {"bien":42,"otra pregunta":1}
+es 1 motor {"mudo":8,"falso":30,"otra pregunta":5}
+es 2 kilos-3 {"mudo":4,"otra pregunta":5,"falso":28,"bien":6}
+es 3 con esto {"bien":43}

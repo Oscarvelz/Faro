@@ -1,0 +1,37 @@
+ ! T2 ¿puedo comprar 3 libras de jamón a 20 el kilo? | pedir el total | kilos · falta el total: No logro emparejar esa cantidad con ese precio. ¿Cuánto sería en total?
+ ! T3 ¿puedo comprar 2 galones de leche si el litro vale 3? | pedir el total | kilos · falta el total: No logro emparejar esa cantidad con ese precio. ¿Cuánto sería en total?
+ ! T4 can I buy three quarters of a pound of coffee at 16 a pound? | otra pregunta: no dice si queda bien o mal | motor: Three quarters of $3 is $2.25.
+en 1 motor               {"falso":4,"mudo":29,"otra pregunta":8}
+en 2 kilos-3             {"falso":18,"otra pregunta":11,"bien":5,"mudo":7}
+en 3 con esto            {"bien":40,"otra pregunta":1}
+en 4 antes               {"bien":5}
+en 4 barra               {"bien":4}
+en 4 cambio              {"bien":3}
+en 4 cuenta              {"bien":5}
+en 4 duda                {"bien":5}
+en 4 hilo                {"bien":5}
+en 4 medio               {"bien":3,"otra pregunta":1}
+en 4 pares               {"bien":3}
+en 4 total               {"bien":4}
+en 4 uno                 {"bien":3}
+en 5 pedir el total, con esto {"bien":2}
+en 5 pedir el total, kilos-3 {"falso":2}
+en 5 pedir el total, motor {"bien":1,"falso":1}
+en 6 trampas             {"igual":20}
+es 1 motor               {"mudo":8,"falso":28,"otra pregunta":5}
+es 2 kilos-3             {"mudo":4,"otra pregunta":5,"falso":26,"bien":6}
+es 3 con esto            {"bien":41}
+es 4 antes               {"bien":5}
+es 4 barra               {"bien":4}
+es 4 cambio              {"bien":3}
+es 4 cuenta              {"bien":5}
+es 4 duda                {"bien":5}
+es 4 hilo                {"bien":5}
+es 4 medio               {"bien":4}
+es 4 pares               {"bien":3}
+es 4 total               {"bien":4}
+es 4 uno                 {"bien":3}
+es 5 pedir el total, con esto {"falso":2}
+es 5 pedir el total, kilos-3 {"falso":2}
+es 5 pedir el total, motor {"falso":2}
+es 6 trampas             {"igual":20}
