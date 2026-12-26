@@ -82,6 +82,27 @@ test("las familias vecinas no se tocan", () => {
   assert.match(frio("cual es la diferencia en porcentaje entre este mes y el pasado"), /Gastaste \$825 más este mes que el pasado/);
 });
 
+test("la forma desnuda sirve el reparto y nombra las otras lecturas servibles", () => {
+  /* Espécimen de Oscar en su teléfono (2026-12-26): la forma
+   * a secas caía al desconocido sin contexto. Sirve el
+   * reparto del período — la misma composición de la forma
+   * con palabras — y la nota nombra la parte de una partida
+   * y el porcentaje de ahorro, las dos con su frase. */
+  const v = frio("porcentaje de mi dinero");
+  assert.match(v, /tus gastos se reparten así: Casa 34,5%/);
+  const state = libroPrueba();
+  const names = makeNamer(state.structure, "es");
+  const ctx = { ledger: state, lang: "es" as const, today: HOY_PRUEBA, display: "USD" as const, makeId: () => "q", now: "2026-11-28T12:00:00.000Z" };
+  const r2: any = answerBankQuestion(state, KEY_PRUEBA, "es", names, "porcentaje de mi dinero", ctx as any, HOY_PRUEBA);
+  assert.match(r2.note ?? "", /qué porcentaje de mis gastos es la renta/);
+  assert.match(r2.note ?? "", /qué porcentaje ahorro/);
+  const v3 = frio("percentage of my money", "en");
+  assert.match(v3, /your spending breaks down like this/);
+  /* La tasa de ahorro sigue en su puerta: la desnuda no la
+   * toca, porque su forma trae la palabra del ahorro. */
+  assert.doesNotMatch(frio("porcentaje de ahorro"), /se reparten así/);
+});
+
 test("la forma canónica de la ola 847 queda en su puerta, con su forma", () => {
   /* RE-CLAVO (armonización, Enmienda 20, 2026-12-26): el
    * comandante falló que las dos puertas se armonizan sobre

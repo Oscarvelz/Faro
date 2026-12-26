@@ -50,6 +50,20 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1085",
+    date: "2026-12-26",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "«Porcentaje de mi dinero», a secas",
+      en: "\"Percentage of my money\", just like that",
+    },
+    points: {
+      es: ["Si preguntas «porcentaje de mi dinero» a secas, el Asesor ya te da el reparto de tus gastos y te dice cómo pedir la parte de una partida o tu porcentaje de ahorro."],
+      en: ["If you ask \"percentage of my money\" just like that, the Advisor now gives you the breakdown of your spending and tells you how to ask for the share of one line or your savings percentage."],
+    },
+  },
+  {
     version: "1.3.1084",
     date: "2026-12-26",
     level: "menor",

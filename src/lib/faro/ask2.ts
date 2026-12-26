@@ -32381,7 +32381,19 @@ function lecPartePorcentaje(c: Ctx, folded: string): BankResult | null {
      * Corredor en su remedición, 2026-12-26). */
     || /\b(como se reparten|como se reparte|el reparto de|how is my spending split|how does my spending break down|spending breakdown|expense breakdown)\b/.test(folded);
   if (!marca) return null;
-  if (!/\b(gastos|gasto|expenses|expense|spending|spent)\b/.test(folded)) return null;
+  /* LA FORMA DESNUDA (resto de la familia, espécimen de
+   * Oscar en su teléfono, 2026-12-26): «porcentaje de mi
+   * dinero» / «percentage of my money», a secas, no trae la
+   * palabra del gasto y caía al «todavía no lo sé responder»
+   * sin contexto, aunque las lecturas servibles existen. La
+   * forma entera del turno es solo eso — con su envoltura de
+   * pregunta — y su lectura servible es el reparto del
+   * período, con la nota que nombra las otras dos lecturas
+   * que la casa sí sirve: la parte de una partida y el
+   * porcentaje de ahorro. La aclaración solo ofrece lo que
+   * se sabe servir. */
+  const desnuda = /^\s*¿?\s*(?:que\s+|cual\s+es\s+(?:el\s+)?|el\s+)?(porcentaje|percentage)(?:\s+de\s+mi\s+dinero|\s+of\s+my\s+money|\s+de\s+mi\s+plata)?\s*\??\s*$/.test(folded);
+  if (!desnuda && !/\b(gastos|gasto|expenses|expense|spending|spent)\b/.test(folded)) return null;
   if (/\b(diferencia|difference)\b/.test(folded)) return null;
   if (/\b(meta|goal|ahorro|ahorros|savings|save)\b/.test(folded)) return null;
   if (/\b(prestamo|prestamos|loan|loans|ingreso|ingresos|income|tarjeta|tarjetas|card|cards)\b/.test(folded)) return null;
@@ -32443,7 +32455,11 @@ function lecPartePorcentaje(c: Ctx, folded: string): BankResult | null {
    * la suya; «esa partida» no es un nombre. */
   let parteFn: ((l: Line) => boolean) | null = null;
   let parteLabel: string | null = null;
-  if (/\b(sin categoria|uncategorized|no category)\b/.test(folded)) {
+  if (desnuda) {
+    /* La forma desnuda no nombra partida: no se resuelve
+     * ninguna, y tampoco corre la falta del tramo — su
+     * camino es el reparto, con su nota. */
+  } else if (/\b(sin categoria|uncategorized|no category)\b/.test(folded)) {
     parteFn = (l) => !l.categoryId;
     parteLabel = L(c.lang, "Lo sin categoría", "The uncategorized spending");
   } else {
@@ -32479,7 +32495,7 @@ function lecPartePorcentaje(c: Ctx, folded: string): BankResult | null {
   const mTramo = folded.match(/\b(?:es|is|son)\s+(?:la\s+|el\s+|the\s+|my\s+|mis\s+)?([a-z][a-z ]{2,})$/);
   const tramo = mTramo?.[1]?.trim() ?? "";
   const tramoUtil = tramo.split(/\s+/).filter((w) => !/^(de|del|mis|my|gastos|gasto|expenses|spending|este|esta|mes|month|pasado|last|semana|week|trimestre|quarter|porcentaje|porciento|percent|percentage|parte|part|ciento|el|la|los|las|un|una|the|a|an|en|in|of|que|what|cual|cuanto)$/.test(w)).join(" ");
-  if (tramoUtil) {
+  if (tramoUtil && !desnuda) {
     return {
       kind: "answer", family: "historia",
       verdict: L(c.lang, `No tienes nada anotado como «${tramoUtil}» en tus gastos de ${etiqueta}: no hay parte que dar de eso. Tus gastos de ${etiqueta} suman ${c.money(total)}.`, `You have nothing recorded as "${tramoUtil}" in your spending for ${etiqueta}: there is no share to give for it. Your spending for ${etiqueta} totals ${c.money(total)}.`),
@@ -32499,7 +32515,12 @@ function lecPartePorcentaje(c: Ctx, folded: string): BankResult | null {
     kind: "answer", family: "historia",
     verdict: L(c.lang, `En ${etiqueta}, tus gastos se reparten así: ${partes.join(" · ")} — de ${c.money(total)} en total.${aparteCuota}`, `In ${etiqueta}, your spending breaks down like this: ${partes.join(" · ")} — out of ${c.money(total)} in total.${aparteCuota}`),
     pieces: cabeza.map(([id, v]) => ({ label: nombreCat(id), minor: v })),
-    note: null, source: ["central.gastare"], lines: 0,
+    /* La nota de la forma desnuda: las otras dos lecturas
+     * servibles, nombradas con la frase que las sirve. */
+    note: desnuda
+      ? L(c.lang, `Si buscabas la parte de una partida, pregúntame «¿qué porcentaje de mis gastos es la renta?»; si buscabas cuánto ahorras, «¿qué porcentaje ahorro?».`, `If you meant one item's share, ask me "what percentage of my spending is rent?"; if you meant how much you save, "what percentage do I save?".`)
+      : null,
+    source: ["central.gastare"], lines: 0,
   };
 }
 
