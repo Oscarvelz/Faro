@@ -1,0 +1,2 @@
+/* EL JUEZ de ../ventana con un arreglo: si no hubo ninguno, «no hay gastos» es un recuento bueno. */
+import { juzga as j0 } from "../ventana/juez.ts"; import { pl } from "../taller/leer.ts"; export function juzga(f: any, r: any): [string, string?] { if (f.clave.t === "cuantos" && f.clave.n === 0 && r?.kind === "answer" && /no hay (?:gastos|ingresos)|no expenses|no income/.test(pl(String(r.v))) && !/[1-9]\d* (?:gastos|veces|times|expenses)/.test(pl(String(r.v)))) return ["bien"]; return j0(f, r); }

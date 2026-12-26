@@ -1,0 +1,120 @@
+{"id":"V3-es-001","lang":"es","clase":"mayor","libro":"N3","q":"de noviembre a diciembre, ¿qué fue lo más caro?","clave":{"t":"mayor","a":"2026-11-01","b":"2026-12-31","m":280,"nombres":["Alquiler"],"fechas":["2026-11-01","2026-12-01"],"otros":["Propinas","Bus","Restaurantes","Clases","Ropa","Herramientas","Alquiler","Internet","Agua","Envío"]}}
+{"id":"V3-es-002","lang":"es","clase":"mayor","libro":"N1","q":"¿cuál ha sido el pago más pesado en los últimos 35 días?","clave":{"t":"mayor","a":"2027-01-14","b":"2027-02-17","m":4800,"nombres":["Alquiler"],"fechas":["2027-01-24"],"otros":["Bus","Café","Clases","Ropa","Miel","Veterinario","Agua","Internet","Alquiler","Envío"]}}
+{"id":"V3-es-003","lang":"es","clase":"mayor","libro":"N2p","q":"lo más caro que compré del 2 al 19 de diciembre","clave":{"t":"mayor","a":"2026-12-02","b":"2026-12-19","m":167,"nombres":["Envío"],"fechas":["2026-12-16"],"otros":["Salario","Fruta","Parqueo","Juguetes","Costura","Peluquería","Teléfono","Alquiler","Envío","Remesa de mi hermana"]}}
+{"id":"V3-es-004","lang":"es","clase":"mayor","libro":"N4","q":"¿cuál fue el ingreso más grande que entró del 1 al 25 de noviembre?","clave":{"t":"mayor","a":"2026-11-01","b":"2026-11-25","lado":"entra","m":5080,"nombres":["Miel"],"fechas":["2026-11-03"],"otros":["Fruta","Miel","Veterinario","Costura","Juguetes","Café","Teléfono","Alquiler","Envío"]}}
+{"id":"V3-es-005","lang":"es","clase":"enque","libro":"N1","q":"¿en qué se me ha ido más dinero en los últimos 25 días?","clave":{"t":"enque","a":"2027-01-24","b":"2027-02-17","m":5060,"nombres":["Casa"]}}
+{"id":"V3-es-006","lang":"es","clase":"enque","libro":"N2p","q":"la mayoría de mis gastos del 1 al 15 de noviembre, ¿en qué fue?","clave":{"t":"enque","a":"2026-11-01","b":"2026-11-15","m":315,"nombres":["Alimentos"]}}
+{"id":"V3-es-007","lang":"es","clase":"enque","libro":"N3","q":"¿qué categoría se comió más plata de octubre a enero?","clave":{"t":"enque","a":"2026-10-01","b":"2027-01-31","m":1360,"nombres":["Casa"]}}
+{"id":"V3-es-008","lang":"es","clase":"enque","libro":"N4","q":"¿cuál es mi gasto principal en las últimas 4 semanas?","clave":{"t":"enque","a":"2027-01-21","b":"2027-02-17","m":3900,"nombres":["Casa"]}}
+{"id":"V3-es-009","lang":"es","clase":"cuantos","libro":"N4","q":"¿cuántas compras hubo del 3 al 21 de diciembre?","clave":{"t":"cuantos","a":"2026-12-03","b":"2026-12-21","n":9,"m":4322}}
+{"id":"V3-es-010","lang":"es","clase":"cuantos","libro":"N2p","q":"¿cuántas veces llevo comprando fruta en los últimos 40 días?","clave":{"t":"cuantos","a":"2027-01-09","b":"2027-02-17","c":"Fruta","n":4,"m":520}}
+{"id":"V3-es-011","lang":"es","clase":"cuantos","libro":"N1","q":"cuéntame los gastos que hice la segunda semana de febrero","clave":{"t":"cuantos","a":"2027-02-08","b":"2027-02-14","n":5,"m":2190}}
+{"id":"V3-es-012","lang":"es","clase":"cuantos","libro":"N3","q":"¿cuántas veces pagué ropa entre noviembre y enero?","clave":{"t":"cuantos","a":"2026-11-01","b":"2027-01-31","c":"Ropa","n":3,"m":274}}
+{"id":"V3-es-013","lang":"es","clase":"lista","libro":"N1","q":"dame todo lo que compré del 5 al 16 de febrero","clave":{"t":"lista","a":"2027-02-05","b":"2027-02-16","n":9,"m":3878,"nombres":["Agua","Ropa","Café","Envío","Bus","Veterinario"]}}
+{"id":"V3-es-014","lang":"es","clase":"lista","libro":"N4","q":"¿qué cosas pagué los últimos 9 días?","clave":{"t":"lista","a":"2027-02-09","b":"2027-02-17","n":6,"m":2238,"nombres":["Café","Envío","Fruta","Juguetes","Veterinario"]}}
+{"id":"V3-es-015","lang":"es","clase":"lista","libro":"N2p","q":"¿qué salió el 12 de enero?","clave":{"t":"lista","a":"2027-01-12","b":"2027-01-12","n":1,"m":129,"nombres":["Parqueo"]}}
+{"id":"V3-es-016","lang":"es","clase":"lista","libro":"N3","q":"enumérame las compras de la primera quincena de enero","clave":{"t":"lista","a":"2027-01-01","b":"2027-01-15","n":8,"m":1105,"nombres":["Alquiler","Bus","Restaurantes","Envío","Ropa","Herramientas"]}}
+{"id":"V3-es-017","lang":"es","clase":"pordia","libro":"N2p","q":"¿a cuánto me salió el día del 1 al 25 de enero?","clave":{"t":"pordia","a":"2027-01-01","b":"2027-01-25","m":62.12,"tot":1553,"d":25}}
+{"id":"V3-es-018","lang":"es","clase":"pordia","libro":"N4","q":"mi gasto diario de los últimos 25 días","clave":{"t":"pordia","a":"2027-01-24","b":"2027-02-17","m":317.28,"tot":7932,"d":25}}
+{"id":"V3-es-019","lang":"es","clase":"pordia","libro":"N3","q":"¿cuánto se me fue por día la segunda quincena de diciembre?","clave":{"t":"pordia","a":"2026-12-16","b":"2026-12-31","m":15.38,"tot":246,"d":16}}
+{"id":"V3-es-020","lang":"es","clase":"pordia","libro":"N1","q":"¿a qué ritmo por día gasté entre el 3 y el 22 de enero?","clave":{"t":"pordia","a":"2027-01-03","b":"2027-01-22","m":359.65,"tot":7193,"d":20}}
+{"id":"V3-es-021","lang":"es","clase":"resta","libro":"N2p","q":"¿salí perdiendo o ganando del 1 al 31 de enero?","clave":{"t":"resta","a":"2027-01-01","b":"2027-01-31","m":9,"entra":1872,"sale":1863}}
+{"id":"V3-es-022","lang":"es","clase":"resta","libro":"N3","q":"lo que entró menos lo que salió, del 5 al 30 de noviembre","clave":{"t":"resta","a":"2026-11-05","b":"2026-11-30","m":216,"entra":1061,"sale":845}}
+{"id":"V3-es-023","lang":"es","clase":"resta","libro":"N1","q":"¿cuánto me quedó libre de noviembre a diciembre?","clave":{"t":"resta","a":"2026-11-01","b":"2026-12-31","m":8879,"entra":32115,"sale":23236}}
+{"id":"V3-es-024","lang":"es","clase":"resta","libro":"N4","q":"¿me quedó algo en los últimos 20 días?","clave":{"t":"resta","a":"2027-01-29","b":"2027-02-17","m":8611,"entra":12643,"sale":4032}}
+{"id":"V3-es-025","lang":"es","clase":"categoria","libro":"N4","q":"¿cuánto he metido en mascotas de noviembre a enero?","clave":{"t":"categoria","a":"2026-11-01","b":"2027-01-31","cat":"Mascotas","m":3744}}
+{"id":"V3-es-026","lang":"es","clase":"categoria","libro":"N3","q":"transporte en los últimos 45 días, ¿cuánto llevo?","clave":{"t":"categoria","a":"2027-01-04","b":"2027-02-17","cat":"Transporte","m":552}}
+{"id":"V3-es-027","lang":"es","clase":"categoria","libro":"N2p","q":"¿cuánto se fue a casa del 20 de noviembre al 20 de enero?","clave":{"t":"categoria","a":"2026-11-20","b":"2027-01-20","cat":"Casa","m":722}}
+{"id":"V3-es-028","lang":"es","clase":"categoria","libro":"N1","q":"dame el total de personales de octubre a diciembre","clave":{"t":"categoria","a":"2026-10-01","b":"2026-12-31","cat":"Personales","m":5517}}
+{"id":"V3-es-029","lang":"es","clase":"remesas","libro":"N4","q":"¿cuánto giré de octubre a diciembre?","clave":{"t":"remesas","a":"2026-10-01","b":"2026-12-31","m":3620,"n":3}}
+{"id":"V3-es-030","lang":"es","clase":"remesas","libro":"N1","q":"¿cuánto le he mandado a los míos en los últimos 100 días?","clave":{"t":"remesas","a":"2026-11-10","b":"2027-02-17","m":6531,"n":4}}
+{"id":"V3-es-031","lang":"es","clase":"remesas","libro":"N2p","q":"¿cuánto le transferí a Eulalia de noviembre a enero?","clave":{"t":"remesas","a":"2026-11-01","b":"2027-01-31","pers":"Eulalia","m":999,"n":7}}
+{"id":"V3-es-032","lang":"es","clase":"remesas","libro":"N3","q":"total de envíos a la familia desde el 1 de noviembre","clave":{"t":"remesas","a":"2026-11-01","b":"2027-02-17","m":793,"n":4}}
+{"id":"V3-es-033","lang":"es","clase":"mensual","libro":"N1","q":"de septiembre a diciembre, ¿a cuánto me salió el mes?","clave":{"t":"mensual","a":"2026-09-01","b":"2026-12-31","m":11191.5,"tot":44766,"k":4}}
+{"id":"V3-es-034","lang":"es","clase":"mensual","libro":"N3","q":"¿cuánto se me va al mes en promedio, contando de octubre a diciembre?","clave":{"t":"mensual","a":"2026-10-01","b":"2026-12-31","m":1213.67,"tot":3641,"k":3}}
+{"id":"V3-es-035","lang":"es","clase":"mensual","libro":"N4","q":"mi ingreso mensual promedio de octubre a diciembre","clave":{"t":"mensual","a":"2026-10-01","b":"2026-12-31","lado":"entra","m":16798.67,"tot":50396,"k":3}}
+{"id":"V3-es-036","lang":"es","clase":"mensual","libro":"N2p","q":"gasto por mes, en promedio, el segundo trimestre de 2026","clave":{"t":"mensual","a":"2026-04-01","b":"2026-06-30","m":479.67,"tot":1439,"k":3}}
+{"id":"V3-es-037","lang":"es","clase":"dia","libro":"N3","q":"¿cuál fue el peor día de los últimos 60 días en gastos?","clave":{"t":"dia","a":"2026-12-20","b":"2027-02-17","m":280,"fechas":["2027-01-01","2027-02-01"]}}
+{"id":"V3-es-038","lang":"es","clase":"dia","libro":"N1","q":"¿cuándo gasté más del 1 al 20 de enero?","clave":{"t":"dia","a":"2027-01-01","b":"2027-01-20","m":2155,"fechas":["2027-01-10"]}}
+{"id":"V3-es-039","lang":"es","clase":"dia","libro":"N4","q":"el día que más se me fue, de octubre a noviembre","clave":{"t":"dia","a":"2026-10-01","b":"2026-11-30","m":3900,"fechas":["2026-10-25","2026-11-25"]}}
+{"id":"V3-es-040","lang":"es","clase":"dia","libro":"N2p","q":"¿qué día fue el más caro de la primera quincena de enero?","clave":{"t":"dia","a":"2027-01-01","b":"2027-01-15","m":168,"fechas":["2027-01-05"]}}
+{"id":"V3-es-041","lang":"es","clase":"que no cambie","libro":"N2p","q":"¿cuál es el gasto más caro que viene del 18 al 28 de febrero?","clave":{"t":"igual"}}
+{"id":"V3-es-042","lang":"es","clase":"que no cambie","libro":"N1","q":"¿qué cosas tengo que pagar del 20 al 28 de febrero?","clave":{"t":"igual"}}
+{"id":"V3-es-043","lang":"es","clase":"que no cambie","libro":"N4","q":"¿cuánto se me va a ir por día del 18 al 28 de febrero?","clave":{"t":"igual"}}
+{"id":"V3-es-044","lang":"es","clase":"que no cambie","libro":"N3","q":"¿qué sale de mi cuenta el 25 de febrero?","clave":{"t":"igual"}}
+{"id":"V3-es-045","lang":"es","clase":"que no cambie","libro":"N2p","q":"¿a cuánto me sale el día?","clave":{"t":"igual"}}
+{"id":"V3-es-046","lang":"es","clase":"que no cambie","libro":"N1","q":"¿a cuánto me sale el mes?","clave":{"t":"igual"}}
+{"id":"V3-es-047","lang":"es","clase":"que no cambie","libro":"N4","q":"¿en qué se me va la plata?","clave":{"t":"igual"}}
+{"id":"V3-es-048","lang":"es","clase":"que no cambie","libro":"N3","q":"¿salí ganando o perdiendo este mes?","clave":{"t":"igual"}}
+{"id":"V3-es-049","lang":"es","clase":"que no cambie","libro":"N2p","q":"¿cuánto le he girado a mi familia?","clave":{"t":"igual"}}
+{"id":"V3-es-050","lang":"es","clase":"que no cambie","libro":"N1","q":"¿cuánto me giraron de octubre a diciembre?","clave":{"t":"igual"}}
+{"id":"V3-es-051","lang":"es","clase":"que no cambie","libro":"N4","q":"¿cuánto me transfirió Eulalia de noviembre a enero?","clave":{"t":"igual"}}
+{"id":"V3-es-052","lang":"es","clase":"que no cambie","libro":"N3","q":"¿cuál fue mi peor mes de octubre a enero?","clave":{"t":"igual"}}
+{"id":"V3-es-053","lang":"es","clase":"que no cambie","libro":"N2p","q":"¿qué fue lo más barato de los últimos 30 días?","clave":{"t":"igual"}}
+{"id":"V3-es-054","lang":"es","clase":"que no cambie","libro":"N1","q":"¿cuánto le metí a la deuda de octubre a diciembre?","clave":{"t":"igual"}}
+{"id":"V3-es-055","lang":"es","clase":"que no cambie","libro":"N4","q":"¿cuánto le metí al ahorro de octubre a diciembre?","clave":{"t":"igual"}}
+{"id":"V3-es-056","lang":"es","clase":"que no cambie","libro":"N3","q":"¿cuál fue el préstamo más grande de octubre a diciembre?","clave":{"t":"igual"}}
+{"id":"V3-es-057","lang":"es","clase":"que no cambie","libro":"N2p","q":"¿cuánto le he pagado a la tarjeta en los últimos 60 días?","clave":{"t":"igual"}}
+{"id":"V3-es-058","lang":"es","clase":"que no cambie","libro":"N1","q":"¿cuántos días faltan del 17 al 28 de febrero?","clave":{"t":"igual"}}
+{"id":"V3-es-059","lang":"es","clase":"que no cambie","libro":"N4","q":"¿qué compré más caro en enero que en diciembre?","clave":{"t":"igual"}}
+{"id":"V3-es-060","lang":"es","clase":"que no cambie","libro":"N3","q":"¿es más caro octubre que noviembre?","clave":{"t":"igual"}}
+{"id":"V3-en-001","lang":"en","clase":"mayor","libro":"S3","q":"from November to December, what was the most expensive thing?","clave":{"t":"mayor","a":"2026-11-01","b":"2026-12-31","m":410,"nombres":["Rent"],"fechas":["2026-11-01","2026-12-01"],"otros":["Restaurants","Tips","Haircuts","Sewing","Parking","Toys","Rent","Internet","Phone","Transfer"]}}
+{"id":"V3-en-002","lang":"en","clase":"mayor","libro":"S1","q":"what's been the steepest payment in the last 35 days?","clave":{"t":"mayor","a":"2027-01-14","b":"2027-02-17","m":690,"nombres":["Rent"],"fechas":["2027-01-25"],"otros":["Salary","Parking","Sewing","Restaurants","Clothes","Vet","Water","Internet","Rent","Transfer"]}}
+{"id":"V3-en-003","lang":"en","clase":"mayor","libro":"S2p","q":"the priciest thing I bought from December 2 to 19","clave":{"t":"mayor","a":"2026-12-02","b":"2026-12-19","m":1619,"nombres":["Transfer"],"fechas":["2026-12-06"],"otros":["Bus","Fruit","Tutoring","Coffee","Honey sales","Tools","Phone","Rent","Transfer","Remittance from my brother"]}}
+{"id":"V3-en-004","lang":"en","clase":"mayor","libro":"S4","q":"what was the biggest income that came in from November 1 to 25?","clave":{"t":"mayor","a":"2026-11-01","b":"2026-11-25","lado":"entra","m":5228,"nombres":["Honey sales"],"fechas":["2026-11-04"],"otros":["Salary","Fruit","Coffee","Honey sales","Clothes","Vet","Water","Rent","Transfer"]}}
+{"id":"V3-en-005","lang":"en","clase":"enque","libro":"S1","q":"where has most of my money gone in the last 25 days?","clave":{"t":"enque","a":"2027-01-24","b":"2027-02-17","m":721,"nombres":["Home"]}}
+{"id":"V3-en-006","lang":"en","clase":"enque","libro":"S2p","q":"the bulk of my spending from November 1 to 15, what was it on?","clave":{"t":"enque","a":"2026-11-01","b":"2026-11-15","m":3124,"nombres":["Remittances"]}}
+{"id":"V3-en-007","lang":"en","clase":"enque","libro":"S3","q":"which category ate up the most money from October to January?","clave":{"t":"enque","a":"2026-10-01","b":"2027-01-31","m":2000,"nombres":["Home"]}}
+{"id":"V3-en-008","lang":"en","clase":"enque","libro":"S4","q":"what's my main expense category in the last 4 weeks?","clave":{"t":"enque","a":"2027-01-21","b":"2027-02-17","m":4600,"nombres":["Home"]}}
+{"id":"V3-en-009","lang":"en","clase":"cuantos","libro":"S4","q":"how many purchases were there from December 3 to 21?","clave":{"t":"cuantos","a":"2026-12-03","b":"2026-12-21","n":10,"m":6398}}
+{"id":"V3-en-010","lang":"en","clase":"cuantos","libro":"S2p","q":"how many times have I been buying fruit over the last 40 days?","clave":{"t":"cuantos","a":"2027-01-09","b":"2027-02-17","c":"Fruit","n":5,"m":911}}
+{"id":"V3-en-011","lang":"en","clase":"cuantos","libro":"S1","q":"count the expenses I had the second week of February","clave":{"t":"cuantos","a":"2027-02-08","b":"2027-02-14","n":5,"m":599}}
+{"id":"V3-en-012","lang":"en","clase":"cuantos","libro":"S3","q":"how many times did I pay for restaurants between November and January?","clave":{"t":"cuantos","a":"2026-11-01","b":"2027-01-31","c":"Restaurants","n":9,"m":936}}
+{"id":"V3-en-013","lang":"en","clase":"lista","libro":"S1","q":"give me everything I bought from February 5 to 16","clave":{"t":"lista","a":"2027-02-05","b":"2027-02-16","n":7,"m":815,"nombres":["Restaurants","Clothes","Transfer","Parking","Vet"]}}
+{"id":"V3-en-014","lang":"en","clase":"lista","libro":"S4","q":"what things did I pay for the last 9 days?","clave":{"t":"lista","a":"2027-02-09","b":"2027-02-17","n":7,"m":4388,"nombres":["Vet","Transfer","Coffee","Clothes","Fruit"]}}
+{"id":"V3-en-015","lang":"en","clase":"lista","libro":"S2p","q":"what went out on January 12?","clave":{"t":"lista","a":"2027-01-12","b":"2027-01-12","n":1,"m":1776,"nombres":["Tools"]}}
+{"id":"V3-en-016","lang":"en","clase":"lista","libro":"S3","q":"itemize my purchases for the first half of January","clave":{"t":"lista","a":"2027-01-01","b":"2027-01-15","n":9,"m":1392,"nombres":["Rent","Restaurants","Haircuts","Parking","Toys","Transfer"]}}
+{"id":"V3-en-017","lang":"en","clase":"pordia","libro":"S2p","q":"what did a day cost me from January 1 to 25?","clave":{"t":"pordia","a":"2027-01-01","b":"2027-01-25","m":480.52,"tot":12013,"d":25}}
+{"id":"V3-en-018","lang":"en","clase":"pordia","libro":"S4","q":"my daily spending for the last 25 days","clave":{"t":"pordia","a":"2027-01-24","b":"2027-02-17","m":404.84,"tot":10121,"d":25}}
+{"id":"V3-en-019","lang":"en","clase":"pordia","libro":"S3","q":"how much went out per day in the second half of December?","clave":{"t":"pordia","a":"2026-12-16","b":"2026-12-31","m":11.94,"tot":191,"d":16}}
+{"id":"V3-en-020","lang":"en","clase":"pordia","libro":"S1","q":"at what daily rate did I spend between January 3 and 22?","clave":{"t":"pordia","a":"2027-01-03","b":"2027-01-22","m":52.65,"tot":1053,"d":20}}
+{"id":"V3-en-021","lang":"en","clase":"resta","libro":"S2p","q":"did I come out behind or ahead from January 1 to 31?","clave":{"t":"resta","a":"2027-01-01","b":"2027-01-31","m":8902,"entra":20915,"sale":12013}}
+{"id":"V3-en-022","lang":"en","clase":"resta","libro":"S3","q":"what came in minus what went out, November 5 to 30","clave":{"t":"resta","a":"2026-11-05","b":"2026-11-30","m":152,"entra":1014,"sale":862}}
+{"id":"V3-en-023","lang":"en","clase":"resta","libro":"S1","q":"how much was I left with from November to December?","clave":{"t":"resta","a":"2026-11-01","b":"2026-12-31","m":2845,"entra":6097,"sale":3252}}
+{"id":"V3-en-024","lang":"en","clase":"resta","libro":"S4","q":"did I have anything left in the last 20 days?","clave":{"t":"resta","a":"2027-01-29","b":"2027-02-17","m":20610,"entra":26131,"sale":5521}}
+{"id":"V3-en-025","lang":"en","clase":"categoria","libro":"S4","q":"how much have I put into pets from November to January?","clave":{"t":"categoria","a":"2026-11-01","b":"2027-01-31","cat":"Pets","m":4188}}
+{"id":"V3-en-026","lang":"en","clase":"categoria","libro":"S3","q":"transport over the last 45 days, how much am I at?","clave":{"t":"categoria","a":"2027-01-04","b":"2027-02-17","cat":"Transport","m":474}}
+{"id":"V3-en-027","lang":"en","clase":"categoria","libro":"S2p","q":"how much went toward home from November 20 to January 20?","clave":{"t":"categoria","a":"2026-11-20","b":"2027-01-20","cat":"Home","m":10340}}
+{"id":"V3-en-028","lang":"en","clase":"categoria","libro":"S1","q":"give me the total for personal from October to December","clave":{"t":"categoria","a":"2026-10-01","b":"2026-12-31","cat":"Personal","m":273}}
+{"id":"V3-en-029","lang":"en","clase":"remesas","libro":"S4","q":"how much did I wire from October to December?","clave":{"t":"remesas","a":"2026-10-01","b":"2026-12-31","m":5640,"n":3}}
+{"id":"V3-en-030","lang":"en","clase":"remesas","libro":"S1","q":"how much have I sent my folks in the last 100 days?","clave":{"t":"remesas","a":"2026-11-10","b":"2027-02-17","m":569,"n":4}}
+{"id":"V3-en-031","lang":"en","clase":"remesas","libro":"S2p","q":"how much did I transfer to Cordelia from November to January?","clave":{"t":"remesas","a":"2026-11-01","b":"2027-01-31","pers":"Cordelia","m":9123,"n":7}}
+{"id":"V3-en-032","lang":"en","clase":"remesas","libro":"S3","q":"total sent to the family since November 1","clave":{"t":"remesas","a":"2026-11-01","b":"2027-02-17","m":794,"n":4}}
+{"id":"V3-en-033","lang":"en","clase":"mensual","libro":"S1","q":"from September to December, what did a month cost me?","clave":{"t":"mensual","a":"2026-09-01","b":"2026-12-31","m":1600.75,"tot":6403,"k":4}}
+{"id":"V3-en-034","lang":"en","clase":"mensual","libro":"S3","q":"how much goes out a month on average, counting October to December?","clave":{"t":"mensual","a":"2026-10-01","b":"2026-12-31","m":1461,"tot":4383,"k":3}}
+{"id":"V3-en-035","lang":"en","clase":"mensual","libro":"S4","q":"my average monthly income from October to December","clave":{"t":"mensual","a":"2026-10-01","b":"2026-12-31","lado":"entra","m":26806.67,"tot":80420,"k":3}}
+{"id":"V3-en-036","lang":"en","clase":"mensual","libro":"S2p","q":"spending per month, on average, in the second quarter of 2026","clave":{"t":"mensual","a":"2026-04-01","b":"2026-06-30","m":3066,"tot":9198,"k":3}}
+{"id":"V3-en-037","lang":"en","clase":"dia","libro":"S3","q":"what was the worst day of the last 60 days for spending?","clave":{"t":"dia","a":"2026-12-20","b":"2027-02-17","m":410,"fechas":["2027-01-01","2027-02-01"]}}
+{"id":"V3-en-038","lang":"en","clase":"dia","libro":"S1","q":"when did I spend the most from January 1 to 20?","clave":{"t":"dia","a":"2027-01-01","b":"2027-01-20","m":154,"fechas":["2027-01-19"]}}
+{"id":"V3-en-039","lang":"en","clase":"dia","libro":"S4","q":"the day the most money went out, October to November","clave":{"t":"dia","a":"2026-10-01","b":"2026-11-30","m":4600,"fechas":["2026-10-24","2026-11-24"]}}
+{"id":"V3-en-040","lang":"en","clase":"dia","libro":"S2p","q":"which day was the priciest in the first half of January?","clave":{"t":"dia","a":"2027-01-01","b":"2027-01-15","m":1955,"fechas":["2027-01-15"]}}
+{"id":"V3-en-041","lang":"en","clase":"que no cambie","libro":"S2p","q":"what's the priciest expense coming up from February 18 to 28?","clave":{"t":"igual"}}
+{"id":"V3-en-042","lang":"en","clase":"que no cambie","libro":"S1","q":"what things do I have to pay from February 20 to 28?","clave":{"t":"igual"}}
+{"id":"V3-en-043","lang":"en","clase":"que no cambie","libro":"S4","q":"how much will go out per day from February 18 to 28?","clave":{"t":"igual"}}
+{"id":"V3-en-044","lang":"en","clase":"que no cambie","libro":"S3","q":"what goes out of my account on February 25?","clave":{"t":"igual"}}
+{"id":"V3-en-045","lang":"en","clase":"que no cambie","libro":"S2p","q":"what does a day cost me?","clave":{"t":"igual"}}
+{"id":"V3-en-046","lang":"en","clase":"que no cambie","libro":"S1","q":"what does a month run me?","clave":{"t":"igual"}}
+{"id":"V3-en-047","lang":"en","clase":"que no cambie","libro":"S4","q":"what's eating my money?","clave":{"t":"igual"}}
+{"id":"V3-en-048","lang":"en","clase":"que no cambie","libro":"S3","q":"did I come out ahead or behind this month?","clave":{"t":"igual"}}
+{"id":"V3-en-049","lang":"en","clase":"que no cambie","libro":"S2p","q":"how much have I wired my family?","clave":{"t":"igual"}}
+{"id":"V3-en-050","lang":"en","clase":"que no cambie","libro":"S1","q":"how much was I wired from October to December?","clave":{"t":"igual"}}
+{"id":"V3-en-051","lang":"en","clase":"que no cambie","libro":"S4","q":"how much did Cordelia transfer me from November to January?","clave":{"t":"igual"}}
+{"id":"V3-en-052","lang":"en","clase":"que no cambie","libro":"S3","q":"what was my worst month from October to January?","clave":{"t":"igual"}}
+{"id":"V3-en-053","lang":"en","clase":"que no cambie","libro":"S2p","q":"what was the cheapest thing in the last 30 days?","clave":{"t":"igual"}}
+{"id":"V3-en-054","lang":"en","clase":"que no cambie","libro":"S1","q":"how much did I put toward my debt from October to December?","clave":{"t":"igual"}}
+{"id":"V3-en-055","lang":"en","clase":"que no cambie","libro":"S4","q":"how much did I put into savings from October to December?","clave":{"t":"igual"}}
+{"id":"V3-en-056","lang":"en","clase":"que no cambie","libro":"S3","q":"what was the biggest loan from October to December?","clave":{"t":"igual"}}
+{"id":"V3-en-057","lang":"en","clase":"que no cambie","libro":"S2p","q":"how much have I paid on my card in the last 60 days?","clave":{"t":"igual"}}
+{"id":"V3-en-058","lang":"en","clase":"que no cambie","libro":"S1","q":"how many days are left from February 17 to 28?","clave":{"t":"igual"}}
+{"id":"V3-en-059","lang":"en","clase":"que no cambie","libro":"S4","q":"what did I buy that was pricier in January than in December?","clave":{"t":"igual"}}
+{"id":"V3-en-060","lang":"en","clase":"que no cambie","libro":"S3","q":"is October more expensive than November?","clave":{"t":"igual"}}
