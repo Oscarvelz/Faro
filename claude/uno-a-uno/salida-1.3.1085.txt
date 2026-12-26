@@ -1,0 +1,16 @@
+en 1 motor               {"otra pregunta":14,"mudo":6,"falta":2}
+en 2 tope-dia            {"otra pregunta":14,"mudo":6,"falta":2}
+en 3 con esto            {"bien":18,"otra pregunta":1,"falso":3}
+en 5 dia                 {"bien":3}
+en 5 mes                 {"bien":9}
+en 5 qué semana          {"falso":3}
+en 5 semana              {"bien":6,"otra pregunta":1}
+en 6 trampas             {"igual":22}
+es 1 motor               {"otra pregunta":19,"mudo":2,"falta":1}
+es 2 tope-dia            {"otra pregunta":19,"mudo":2,"falta":1}
+es 3 con esto            {"bien":19,"falso":3}
+es 5 dia                 {"bien":3}
+es 5 mes                 {"bien":9}
+es 5 qué semana          {"falso":3}
+es 5 semana              {"bien":7}
+es 6 trampas             {"igual":22}

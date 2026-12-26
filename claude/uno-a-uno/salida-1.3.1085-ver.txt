@@ -1,0 +1,23 @@
+ ! T2 ¿en qué semana de octubre gasté más? | falso: da otra | uno-a-uno · qué semana: La semana en que más gastaste: del 12 al 18 de octubre, con $727. Las demás: del 1 al 4 de octubre, $468; del 5 al 11 de octubre, $493; del 19 al 25 de octubre, $572; del 26 al 31 de octubre, $28.
+ ! T1 ¿en qué semana de octubre gasté menos? | falso: da otra | uno-a-uno · qué semana: La semana en que menos gastaste: del 19 al 25 de octubre, con C$640. Las demás: del 1 al 4 de octubre, C$819; del 5 al 11 de octubre, C$1,893; del 12 al 18 de octubre, C$2,769; del 26 al 31 de octubre, C$5,200.
+ ! T1 ¿qué semana de octubre me entró más? | falso: da otra | uno-a-uno · qué semana: La semana en que más te entró: del 12 al 18 de octubre, con C$8,862. Las demás: del 1 al 4 de octubre, C$0; del 5 al 11 de octubre, C$5,675; del 19 al 25 de octubre, C$0; del 26 al 31 de octubre, C$2,282.
+ ! T4 how much came in each week of October? | otra pregunta:  | cada-semana-2: In October 2026 you brought in $852.65 a week, on average: $3,776 over 31 days.
+ ! T5 which week of October did I spend the most? | falso: da otra | uno-a-uno · qué semana: The week you spent the most: October 19 to 25, with C$4,930. The others: October 1 to 4, C$2,008; October 5 to 11, C$1,913; October 12 to 18, C$520; October 26 to 31, C$560.
+ ! T4 what week in October did I spend the least? | falso: da otra | uno-a-uno · qué semana: The week you spent the least: October 19 to 25, with $52. The others: October 1 to 4, $90; October 5 to 11, $244; October 12 to 18, $418; October 26 to 31, $640.
+ ! T4 which week in October did I make the most? | falso: da otra | uno-a-uno · qué semana: The week the most came in: October 1 to 4, with $1,917. The others: October 5 to 11, $157; October 12 to 18, $1,542; October 19 to 25, $160; October 26 to 31, $0.
+en 1 motor               {"otra pregunta":14,"mudo":6,"falta":2}
+en 2 tope-dia            {"otra pregunta":14,"mudo":6,"falta":2}
+en 3 con esto            {"bien":18,"otra pregunta":1,"falso":3}
+en 5 dia                 {"bien":3}
+en 5 mes                 {"bien":9}
+en 5 qué semana          {"falso":3}
+en 5 semana              {"bien":6,"otra pregunta":1}
+en 6 trampas             {"igual":22}
+es 1 motor               {"otra pregunta":19,"mudo":2,"falta":1}
+es 2 tope-dia            {"otra pregunta":19,"mudo":2,"falta":1}
+es 3 con esto            {"bien":19,"falso":3}
+es 5 dia                 {"bien":3}
+es 5 mes                 {"bien":9}
+es 5 qué semana          {"falso":3}
+es 5 semana              {"bien":7}
+es 6 trampas             {"igual":22}
