@@ -1,0 +1,16 @@
+en 1 motor               {"falso":10,"mudo":5,"otra pregunta":1,"sin aviso":7,"bien":1}
+en 2 trozo-de            {"falso":9,"mudo":5,"otra pregunta":1,"sin aviso":8,"bien":1}
+en 3 con esto            {"bien":24}
+en 5 cosa                {"bien":5}
+en 5 mascota             {"bien":2}
+en 5 nada                {"bien":12}
+en 5 nombrada            {"bien":5}
+en 6 trampas             {"igual":22}
+es 1 motor               {"falso":14,"mudo":2,"sin aviso":8}
+es 2 trozo-de            {"falso":14,"mudo":2,"sin aviso":8}
+es 3 con esto            {"bien":24}
+es 5 cosa                {"bien":5}
+es 5 mascota             {"bien":2}
+es 5 nada                {"bien":12}
+es 5 nombrada            {"bien":5}
+es 6 trampas             {"igual":22}
