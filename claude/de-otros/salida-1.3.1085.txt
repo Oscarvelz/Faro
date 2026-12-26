@@ -1,0 +1,12 @@
+en 1 motor               {"falso":6,"mudo":8,"otra pregunta":1,"bien":6,"sin nombrar":1,"sin aviso":4}
+en 2 dobles-2            {"falso":6,"mudo":8,"otra pregunta":1,"bien":6,"sin nombrar":1,"sin aviso":4}
+en 3 con esto            {"bien":26}
+en 5 juntos              {"bien":4}
+en 5 otro                {"bien":22}
+en 6 trampas             {"igual":24}
+es 1 motor               {"falso":6,"otra pregunta":1,"mudo":8,"bien":7,"sin aviso":4}
+es 2 dobles-2            {"falso":6,"otra pregunta":1,"mudo":8,"bien":7,"sin aviso":4}
+es 3 con esto            {"bien":26}
+es 5 juntos              {"bien":4}
+es 5 otro                {"bien":22}
+es 6 trampas             {"igual":24}
