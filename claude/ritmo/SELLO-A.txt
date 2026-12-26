@@ -1,0 +1,4 @@
+# Sello A · 2026-12-26T19:39:29Z · vocabulario y reglas, antes del examen y de la pieza
+df95b31f753e4e421122e71ed39ff65cd95effa027a018e495e118ef3a7ae894  palabras.ts
+c35026281ad953470b093a32aea711823bea2bb501757cf740bffc5e181895d2  REGLAS.md
+54caf1e1dc8967cd5e7671b3f9fbdda2894a9786654c529066cd3fef4b08ba19  veta.json
