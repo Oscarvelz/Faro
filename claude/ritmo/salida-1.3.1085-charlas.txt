@@ -1,0 +1,7 @@
+ T3-0022 | ¿con cuánto voy a cerrar el mes? | motor → ritmo · cierre: Te quedan C$18,328 para terminar el mes, ya con C$0 reservados y la resta del mes en C$18,328: entraron C$27,544 y salieron C$9,216. Esa queda es part
+ T3-0053 | ¿con cuánto voy a cerrar el mes? | motor → ritmo · cierre: Te quedan C$18,328 para terminar el mes, ya con C$0 reservados y la resta del mes en C$18,328: entraron C$27,544 y salieron C$9,216. Esa queda es part
+ T3-0084 | ¿con cuánto voy a cerrar el mes? | motor → ritmo · cierre: Te quedan C$18,328 para terminar el mes, ya con C$0 reservados y la resta del mes en C$18,328: entraron C$27,544 y salieron C$9,216. Esa queda es part
+ T3-0200 | ¿con cuánto voy a cerrar el mes? | motor → ritmo · cierre: Te quedan C$13,098 para terminar el mes, ya con C$0 reservados y la resta del mes en C$13,098: entraron C$22,444 y salieron C$9,346. Esa queda es part
+ T3-0223 | ¿con cuánto voy a cerrar el mes? | motor → ritmo · cierre: Te quedan C$13,098 para terminar el mes, ya con C$0 reservados y la resta del mes en C$13,098: entraron C$22,444 y salieron C$9,346. Esa queda es part
+ T3-0246 | ¿con cuánto voy a cerrar el mes? | motor → ritmo · cierre: Te quedan C$13,098 para terminar el mes, ya con C$0 reservados y la resta del mes en C$13,098: entraron C$22,444 y salieron C$9,346. Esa queda es part
+6224 turnos; cambian 6
