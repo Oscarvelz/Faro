@@ -32220,7 +32220,13 @@ function albercaDesglose(c: Ctx, p: PeriodoDesg): Line[] {
 function lecPartePorcentaje(c: Ctx, folded: string): BankResult | null {
   const marca = /\b(porcentaje|por ciento|porciento|percent|percentage)\b/.test(folded)
     || /\b(que parte|what part)\b/.test(folded)
-    || /\b(cuanto representa|que tanto representa|how much of)\b/.test(folded);
+    || /\b(cuanto representa|que tanto representa|how much of)\b/.test(folded)
+    /* El reparto a secas («¿cómo se reparten mis gastos?»)
+     * es la forma desnuda de esta familia con otras
+     * palabras: la frase anunciada en las Novedades de la
+     * pieza tiene que servir (resto nombrado por el
+     * Corredor en su remedición, 2026-12-26). */
+    || /\b(como se reparten|como se reparte|el reparto de|how is my spending split|how does my spending break down|spending breakdown|expense breakdown)\b/.test(folded);
   if (!marca) return null;
   if (!/\b(gastos|gasto|expenses|expense|spending|spent)\b/.test(folded)) return null;
   if (/\b(diferencia|difference)\b/.test(folded)) return null;
@@ -32231,6 +32237,12 @@ function lecPartePorcentaje(c: Ctx, folded: string): BankResult | null {
    * marca y el ámbito y no es de esta familia — fila C1010 del
    * campo, cazada en el par. */
   if (/\b(sueldo|salario|paycheck|salary|wage|wages)\b/.test(folded)) return null;
+  /* El día nombrado es su propio ámbito (la puerta del día):
+   * «wednesday spending breakdown» pide el miércoles, no el
+   * reparto del mes — fila C3995 del campo, cazada en el par
+   * de la enmienda. */
+  if (/\b(lunes|martes|miercoles|jueves|viernes|sabado|domingo|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/.test(folded)) return null;
+  if (/\b(el dia|dia) \d{1,2}\b/.test(folded) || /\bon the \d{1,2}(st|nd|rd|th)?\b/.test(folded)) return null;
   const p = periodoDesglose(c, folded);
   /* La forma canónica de la ola 847 («qué porcentaje de mi
    * gasto…», este mes) es de su puerta (composicionDeriva847),

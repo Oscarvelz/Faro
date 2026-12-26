@@ -52,6 +52,12 @@ test("la forma desnuda sirve el reparto del período", () => {
   const v = frio("cual es el porcentaje de mis gastos");
   assert.match(v, /tus gastos se reparten así: Casa 34,5% \(\$1,085\.99\)/);
   assert.match(v, /de \$3,149\.44 en total/);
+  /* La frase de las Novedades: «¿cómo se reparten mis
+   * gastos?» sirve el mismo reparto (resto del Corredor). */
+  assert.match(frio("como se reparten mis gastos"), /tus gastos se reparten así: Casa 34,5%/);
+  /* El día nombrado cede a la puerta del día (C3995). */
+  assert.doesNotMatch(frio("hey wednesday spending breakdown?", "en"), /breaks down like this/);
+  assert.match(frio("como se reparte mi gasto"), /tus gastos se reparten así/);
 });
 
 test("el período nombrado manda: el mes pasado se mide en su mes", () => {
