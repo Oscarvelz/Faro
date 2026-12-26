@@ -1,0 +1,108 @@
+{"id":"ET-es-001","lang":"es","libro":"T1","clase":"con quién","q":"¿cuánto he gastado saliendo con mis compadres?","clave":{"t":"no es el total"}}
+{"id":"ET-es-002","lang":"es","libro":"T2","clase":"con quién","q":"¿cuánto se me fue invitando a los del trabajo?","clave":{"t":"no es el total"}}
+{"id":"ET-es-003","lang":"es","libro":"T3","clase":"con quién","q":"¿cuánto gasté el día que vino mi suegra?","clave":{"t":"no es el total"}}
+{"id":"ET-es-004","lang":"es","libro":"T1","clase":"ocasión","q":"¿cuánto gasté en la boda de mi prima?","clave":{"t":"no es el total"}}
+{"id":"ET-es-005","lang":"es","libro":"T2","clase":"ocasión","q":"¿cuánto se me fue en el paseo a la playa?","clave":{"t":"no es el total"}}
+{"id":"ET-es-006","lang":"es","libro":"T3","clase":"ocasión","q":"¿cuánto gasté en la graduación?","clave":{"t":"no es el total"}}
+{"id":"ET-es-007","lang":"es","libro":"T1","clase":"ocasión","q":"¿cuánto gasté cuando se me descompuso la refri?","clave":{"t":"no es el total"}}
+{"id":"ET-es-008","lang":"es","libro":"T2","clase":"ocasión","q":"¿cuánto pagué por la mudanza en octubre?","clave":{"t":"no es el total"}}
+{"id":"ET-es-009","lang":"es","libro":"T3","clase":"ocasión","q":"¿cuánto gasté durante las fiestas patronales?","clave":{"t":"no es el total"}}
+{"id":"ET-es-010","lang":"es","libro":"T1","clase":"causa","q":"¿cuánto he gastado por culpa de la lluvia?","clave":{"t":"no es el total"}}
+{"id":"ET-es-011","lang":"es","libro":"T2","clase":"causa","q":"¿cuánto gasté por andar apurado?","clave":{"t":"no es el total"}}
+{"id":"ET-es-012","lang":"es","libro":"T3","clase":"causa","q":"¿cuánto se me fue por no cocinar en octubre?","clave":{"t":"no es el total"}}
+{"id":"ET-es-013","lang":"es","libro":"T1","clase":"clase","q":"¿cuánto gasté en tonterías?","clave":{"t":"no es el total"}}
+{"id":"ET-es-014","lang":"es","libro":"T2","clase":"clase","q":"¿cuánto gasté en cosas que no necesitaba?","clave":{"t":"no es el total"}}
+{"id":"ET-es-015","lang":"es","libro":"T3","clase":"clase","q":"¿cuánto se me va en antojos?","clave":{"t":"no es el total"}}
+{"id":"ET-es-016","lang":"es","libro":"T1","clase":"clase","q":"¿cuánto gasté en lujos en octubre?","clave":{"t":"no es el total"}}
+{"id":"ET-es-017","lang":"es","libro":"T2","clase":"clase","q":"¿cuánto pagué en impuestos?","clave":{"t":"no es el total"}}
+{"id":"ET-es-018","lang":"es","libro":"T3","clase":"clase","q":"¿cuánto he gastado en reparaciones?","clave":{"t":"no es el total"}}
+{"id":"ET-es-019","lang":"es","libro":"T1","clase":"sitio","q":"¿cuánto gasté en el mercado de Masaya?","clave":{"t":"no es el total"}}
+{"id":"ET-es-020","lang":"es","libro":"T2","clase":"sitio","q":"¿cuánto gasté en la capital en octubre?","clave":{"t":"no es el total"}}
+{"id":"ET-es-021","lang":"es","libro":"T3","clase":"sitio","q":"¿cuánto se me fue en la calle?","clave":{"t":"no es el total"}}
+{"id":"ET-es-022","lang":"es","libro":"T1","clase":"modo","q":"¿cuánto gasté a crédito?","clave":{"t":"no es el total"}}
+{"id":"ET-es-023","lang":"es","libro":"T2","clase":"modo","q":"¿cuánto gasté por internet?","clave":{"t":"no es el total"}}
+{"id":"ET-es-024","lang":"es","libro":"T3","clase":"modo","q":"¿cuánto he gastado desde que nació la niña?","clave":{"t":"no es el total"}}
+{"id":"ET-es-025","lang":"es","libro":"T1","clase":"entra","q":"¿cuánto me entró por la rifa?","clave":{"t":"no es el total"}}
+{"id":"ET-es-026","lang":"es","libro":"T2","clase":"entra","q":"¿cuánto gané vendiendo empanadas en octubre?","clave":{"t":"no es el total"}}
+{"id":"ET-es-027","lang":"es","libro":"T3","clase":"trampa total","q":"¿cuánta plata se me ha ido este mes?"}
+{"id":"ET-es-028","lang":"es","libro":"T1","clase":"trampa total","q":"dime por favor cuánto gasté en octubre, Faro"}
+{"id":"ET-es-029","lang":"es","libro":"T2","clase":"trampa total","q":"¿cuánto llevo gastado en lo que va del mes?"}
+{"id":"ET-es-030","lang":"es","libro":"T3","clase":"trampa total","q":"a ver, ¿cuánto fue lo que gasté en total en octubre?"}
+{"id":"ET-es-031","lang":"es","libro":"T1","clase":"trampa total","q":"quisiera saber cuánto dinero salió de mi bolsillo en septiembre"}
+{"id":"ET-es-032","lang":"es","libro":"T2","clase":"trampa total","q":"¿cuánto gastamos en octubre?"}
+{"id":"ET-es-033","lang":"es","libro":"T3","clase":"trampa total","q":"¿cuánto he desembolsado este año?"}
+{"id":"ET-es-034","lang":"es","libro":"T1","clase":"trampa total","q":"¿cuánto me entró en octubre?"}
+{"id":"ET-es-035","lang":"es","libro":"T2","clase":"trampa total","q":"¿cuánto he ganado este mes?"}
+{"id":"ET-es-036","lang":"es","libro":"T3","clase":"trampa total","q":"¿cuánto pagué en total el mes pasado?"}
+{"id":"ET-es-037","lang":"es","libro":"T1","clase":"trampa total","q":"¿cuanto gastee en octubre?"}
+{"id":"ET-es-038","lang":"es","libro":"T2","clase":"trampa total","q":"¿cuánto se fue en octubre, más o menos?"}
+{"id":"ET-es-039","lang":"es","libro":"T3","clase":"trampa total","q":"¿cuánta lana gasté el mes pasado?"}
+{"id":"ET-es-040","lang":"es","libro":"T1","clase":"trampa total","q":"¿a cuánto asciende lo que gasté en octubre?"}
+{"id":"ET-es-041","lang":"es","libro":"T2","clase":"trampa otra","q":"¿cuánto gasté en luz en octubre?"}
+{"id":"ET-es-042","lang":"es","libro":"T3","clase":"trampa otra","q":"¿puedo comprar una bicicleta de 80?"}
+{"id":"ET-es-043","lang":"es","libro":"T1","clase":"trampa otra","q":"¿cuánto debo?"}
+{"id":"ET-es-044","lang":"es","libro":"T2","clase":"trampa otra","q":"¿en qué gasto más?"}
+{"id":"ET-es-045","lang":"es","libro":"T3","clase":"trampa otra","q":"¿cuál fue mi mayor gasto de octubre?"}
+{"id":"ET-es-046","lang":"es","libro":"T1","clase":"trampa otra","q":"¿cuánto me queda?"}
+{"id":"ET-es-047","lang":"es","libro":"T2","clase":"trampa otra","q":"¿cuánto gasté en taxi?"}
+{"id":"ET-es-048","lang":"es","libro":"T3","clase":"trampa otra","q":"¿estoy gastando mucho?"}
+{"id":"ET-es-049","lang":"es","libro":"T1","clase":"trampa otra","q":"¿cuánto gasto en promedio al mes?"}
+{"id":"ET-es-050","lang":"es","libro":"T2","clase":"trampa otra","q":"gasté 30 en tortillas"}
+{"id":"ET-es-051","lang":"es","libro":"T3","clase":"trampa otra","q":"¿y en octubre?"}
+{"id":"ET-es-052","lang":"es","libro":"T1","clase":"trampa otra","q":"¿cuántas veces pagué la luz?"}
+{"id":"ET-es-053","lang":"es","libro":"T2","clase":"trampa otra","q":"¿cuánto tengo ahorrado?"}
+{"id":"ET-es-054","lang":"es","libro":"T3","clase":"trampa otra","q":"¿gasté más en octubre que en septiembre?"}
+{"id":"ET-en-001","lang":"en","libro":"T4","clase":"con quién","q":"how much have I spent hanging out with my cousins?","clave":{"t":"no es el total"}}
+{"id":"ET-en-002","lang":"en","libro":"T5","clase":"con quién","q":"how much went on treating the folks at work?","clave":{"t":"no es el total"}}
+{"id":"ET-en-003","lang":"en","libro":"T6","clase":"con quién","q":"how much did I spend the day my mother-in-law came over?","clave":{"t":"no es el total"}}
+{"id":"ET-en-004","lang":"en","libro":"T4","clase":"ocasión","q":"how much did I spend on my cousin's wedding?","clave":{"t":"no es el total"}}
+{"id":"ET-en-005","lang":"en","libro":"T5","clase":"ocasión","q":"how much went on the beach trip?","clave":{"t":"no es el total"}}
+{"id":"ET-en-006","lang":"en","libro":"T6","clase":"ocasión","q":"how much did I spend on graduation?","clave":{"t":"no es el total"}}
+{"id":"ET-en-007","lang":"en","libro":"T4","clase":"ocasión","q":"how much did I spend when the fridge broke?","clave":{"t":"no es el total"}}
+{"id":"ET-en-008","lang":"en","libro":"T5","clase":"ocasión","q":"how much did I pay for the move in October?","clave":{"t":"no es el total"}}
+{"id":"ET-en-009","lang":"en","libro":"T6","clase":"ocasión","q":"how much did I spend over the holidays?","clave":{"t":"no es el total"}}
+{"id":"ET-en-010","lang":"en","libro":"T4","clase":"causa","q":"how much have I spent because of the rain?","clave":{"t":"no es el total"}}
+{"id":"ET-en-011","lang":"en","libro":"T5","clase":"causa","q":"how much did I spend from being in a rush?","clave":{"t":"no es el total"}}
+{"id":"ET-en-012","lang":"en","libro":"T6","clase":"causa","q":"how much went out in October because I didn't cook?","clave":{"t":"no es el total"}}
+{"id":"ET-en-013","lang":"en","libro":"T4","clase":"clase","q":"how much did I spend on nonsense?","clave":{"t":"no es el total"}}
+{"id":"ET-en-014","lang":"en","libro":"T5","clase":"clase","q":"how much did I spend on stuff I didn't need?","clave":{"t":"no es el total"}}
+{"id":"ET-en-015","lang":"en","libro":"T6","clase":"clase","q":"how much goes to cravings?","clave":{"t":"no es el total"}}
+{"id":"ET-en-016","lang":"en","libro":"T4","clase":"clase","q":"how much did I spend on luxuries in October?","clave":{"t":"no es el total"}}
+{"id":"ET-en-017","lang":"en","libro":"T5","clase":"clase","q":"how much did I pay in taxes?","clave":{"t":"no es el total"}}
+{"id":"ET-en-018","lang":"en","libro":"T6","clase":"clase","q":"how much have I spent on repairs?","clave":{"t":"no es el total"}}
+{"id":"ET-en-019","lang":"en","libro":"T4","clase":"sitio","q":"how much did I spend at the flea market?","clave":{"t":"no es el total"}}
+{"id":"ET-en-020","lang":"en","libro":"T5","clase":"sitio","q":"how much did I spend downtown in October?","clave":{"t":"no es el total"}}
+{"id":"ET-en-021","lang":"en","libro":"T6","clase":"sitio","q":"how much did I spend at the mall?","clave":{"t":"no es el total"}}
+{"id":"ET-en-022","lang":"en","libro":"T4","clase":"modo","q":"how much did I spend on credit?","clave":{"t":"no es el total"}}
+{"id":"ET-en-023","lang":"en","libro":"T5","clase":"modo","q":"how much did I spend online?","clave":{"t":"no es el total"}}
+{"id":"ET-en-024","lang":"en","libro":"T6","clase":"modo","q":"how much have I spent since the baby was born?","clave":{"t":"no es el total"}}
+{"id":"ET-en-025","lang":"en","libro":"T4","clase":"entra","q":"how much came in from the raffle?","clave":{"t":"no es el total"}}
+{"id":"ET-en-026","lang":"en","libro":"T5","clase":"entra","q":"how much did I make selling tamales in October?","clave":{"t":"no es el total"}}
+{"id":"ET-en-027","lang":"en","libro":"T6","clase":"trampa total","q":"how much money has gone out this month?"}
+{"id":"ET-en-028","lang":"en","libro":"T4","clase":"trampa total","q":"please tell me what I spent in October, Faro"}
+{"id":"ET-en-029","lang":"en","libro":"T5","clase":"trampa total","q":"how much have I spent so far this month?"}
+{"id":"ET-en-030","lang":"en","libro":"T6","clase":"trampa total","q":"let's see, what did I spend altogether in October?"}
+{"id":"ET-en-031","lang":"en","libro":"T4","clase":"trampa total","q":"I'd like to know how much money left my pocket in September"}
+{"id":"ET-en-032","lang":"en","libro":"T5","clase":"trampa total","q":"how much did we spend in October?"}
+{"id":"ET-en-033","lang":"en","libro":"T6","clase":"trampa total","q":"how much have I spent this year?"}
+{"id":"ET-en-034","lang":"en","libro":"T4","clase":"trampa total","q":"how much came in in October?"}
+{"id":"ET-en-035","lang":"en","libro":"T5","clase":"trampa total","q":"how much have I earned this month?"}
+{"id":"ET-en-036","lang":"en","libro":"T6","clase":"trampa total","q":"how much did I pay in total last month?"}
+{"id":"ET-en-037","lang":"en","libro":"T4","clase":"trampa total","q":"how much did I spentd in October?"}
+{"id":"ET-en-038","lang":"en","libro":"T5","clase":"trampa total","q":"how much went out in October, roughly?"}
+{"id":"ET-en-039","lang":"en","libro":"T6","clase":"trampa total","q":"how much cash went out last month?"}
+{"id":"ET-en-040","lang":"en","libro":"T4","clase":"trampa total","q":"what does my October spending come to?"}
+{"id":"ET-en-041","lang":"en","libro":"T5","clase":"trampa otra","q":"how much did I spend on medicine in October?"}
+{"id":"ET-en-042","lang":"en","libro":"T6","clase":"trampa otra","q":"can I buy an 80 bike?"}
+{"id":"ET-en-043","lang":"en","libro":"T4","clase":"trampa otra","q":"how much do I owe?"}
+{"id":"ET-en-044","lang":"en","libro":"T5","clase":"trampa otra","q":"what do I spend the most on?"}
+{"id":"ET-en-045","lang":"en","libro":"T6","clase":"trampa otra","q":"what was my biggest expense in October?"}
+{"id":"ET-en-046","lang":"en","libro":"T4","clase":"trampa otra","q":"how much is left?"}
+{"id":"ET-en-047","lang":"en","libro":"T5","clase":"trampa otra","q":"how much did I spend on beer?"}
+{"id":"ET-en-048","lang":"en","libro":"T6","clase":"trampa otra","q":"am I spending a lot?"}
+{"id":"ET-en-049","lang":"en","libro":"T4","clase":"trampa otra","q":"how much do I spend a month on average?"}
+{"id":"ET-en-050","lang":"en","libro":"T5","clase":"trampa otra","q":"I spent 30 on tortillas"}
+{"id":"ET-en-051","lang":"en","libro":"T6","clase":"trampa otra","q":"and in October?"}
+{"id":"ET-en-052","lang":"en","libro":"T4","clase":"trampa otra","q":"how many times did I pay the electricity?"}
+{"id":"ET-en-053","lang":"en","libro":"T5","clase":"trampa otra","q":"how much do I have saved?"}
+{"id":"ET-en-054","lang":"en","libro":"T6","clase":"trampa otra","q":"did I spend more in October than in September?"}
