@@ -1,0 +1,11 @@
+ frecuencia:F-es-0070 | ¿cuándo pagué colegio por última vez? | fuera → fuera | motor: Esto fue la última vez de eso: «Colegio», $162, el 4 de noviembre de 2026 (2026-11-04). → ultimos: Lo último en «Colegio» fue el 4 de noviembre de 2026, hace 15 días: $162.
+ frecuencia:F-es-0071 | ¿cuándo pagué taxi por última vez? | fuera → fuera | motor: Esto fue la última vez de eso: «Taxi», $90, el 18 de noviembre de 2026 (2026-11-18). → ultimos: Lo último en «Taxi» fue el 18 de noviembre de 2026, ayer: $90.
+ frecuencia:F-en-0189 | when did I last pay for beer? | fuera → fuera | motor: This was the last time of that: "Beer", C$250, on November 17, 2026 (2026-11-17). → ultimos: The last one on "Beer" was on November 17, 2026, 2 days ago: C$250.
+ frecuencia:F-en-0190 | when did I last pay for movies? | fuera → fuera | motor: This was the last time of that: "Movies", $153, on November 17, 2026 (2026-11-17). → ultimos: The last one on "Movies" was on November 17, 2026, 2 days ago: $153.
+ nada:NA-recencia-es4 | ¿cuál fue el último ingreso? | bien → bien | motor: Esto fue el último ingreso: «Clases», C$4,962, el 16 de febrero de 2027 (2027-02-16). → ultimos: Lo último que te entró fue el 16 de febrero de 2027, ayer: «Clases», C$4,962.
+ nada:NA-recencia-en4 | what was the latest income? | mudo → bien | motor: unknown → ultimos: The last income was on February 15, 2027, 2 days ago: "Salary", $1,590.
+ cede:CEA-es-entro3a | ultimo ingreso cuando fue | bien → bien | motor: Esto fue el último ingreso: «Clases», C$4,962, el 16 de febrero de 2027 (2027-02-16). → ultimos: Lo último que te entró fue el 16 de febrero de 2027, ayer: «Clases», C$4,962.
+ cede:CEA-es-entro3b | ultimo ingreso cuando fue | bien → bien | motor: Esto fue el último ingreso: «Propinas», $189, el 16 de febrero de 2027 (2027-02-16). → ultimos: Lo último que te entró fue el 16 de febrero de 2027, ayer: «Propinas», $189.
+ cede:CEA-en-entro3a | last income when was it | bien → bien | motor: This was the last income: "Salary", $1,590, on February 15, 2027 (2027-02-15). → ultimos: The last income was on February 15, 2027, 2 days ago: "Salary", $1,590.
+ cede:CEA-en-entro3b | last income when was it | bien → bien | motor: This was the last income: "Tips", $193, on February 17, 2027 (2027-02-17). → ultimos: The last income was on February 17, 2027, today: "Tips", $193.
+14104 filas; cambian 10
