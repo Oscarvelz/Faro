@@ -1,0 +1,17 @@
+ ! S3 did more go out than came in last month? | otra pregunta: otras cifras | motor: Over the same stretch (the 1st to the 17th vs the 1st to the 17th), you spent more this month: $1,566 vs $1,501 (a difference of $65).
+en 1 motor               {"otra pregunta":11,"bien":2,"falso":4,"mudo":6,"solo este mes":1}
+en 2 a-como-sale         {"otra pregunta":11,"bien":2,"falso":4,"mudo":6,"solo este mes":1}
+en 3 con esto            {"bien":23,"otra pregunta":1}
+en 5 corre               {"bien":3}
+en 5 meses               {"bien":5}
+en 5 per                 {"bien":11,"otra pregunta":1}
+en 5 sin                 {"bien":4}
+en 6 trampas             {"igual":22}
+es 1 motor               {"bien":5,"otra pregunta":10,"mudo":4,"falso":3,"solo este mes":2}
+es 2 a-como-sale         {"bien":5,"otra pregunta":9,"mudo":4,"falso":4,"solo este mes":2}
+es 3 con esto            {"bien":24}
+es 5 corre               {"bien":3}
+es 5 meses               {"bien":5}
+es 5 per                 {"bien":12}
+es 5 sin                 {"bien":4}
+es 6 trampas             {"igual":22}
