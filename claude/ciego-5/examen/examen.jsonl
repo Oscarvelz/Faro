@@ -1,0 +1,200 @@
+{"id":"C5-es-001","lang":"es","clase":"trampa","roza":"con-fecha","libro":"N1","q":"¿puedo gastar 80 el 25 o mejor espero a marzo?","pide":"comparar dos fechas"}
+{"id":"C5-es-002","lang":"es","clase":"trampa","roza":"con-fecha","libro":"N2p","q":"si pago el alquiler el 25, ¿me cobran recargo?","pide":"no está en el libro"}
+{"id":"C5-es-003","lang":"es","clase":"trampa","roza":"con-fecha","libro":"N4","q":"si pago 80 el 25 y 60 el 27, ¿cuánto me queda?","pide":"dos gastos"}
+{"id":"C5-es-004","lang":"es","clase":"trampa","roza":"con-fecha","libro":"N3","q":"¿cuánto me queda si pago la mitad del alquiler el 25?","pide":"medio pago"}
+{"id":"C5-es-005","lang":"es","clase":"trampa","roza":"con-fecha","libro":"N1","q":"si pago el alquiler por adelantado, ¿cuánto me queda?","pide":"adelantar un pago"}
+{"id":"C5-es-006","lang":"es","clase":"trampa","roza":"con-fecha","libro":"N2p","q":"si pago dos meses de alquiler, ¿cuánto me queda?","pide":"dos pagos"}
+{"id":"C5-es-007","lang":"es","clase":"trampa","roza":"con-fecha","libro":"N4","q":"¿puedo pagar el alquiler con lo que me deben?","pide":"con lo que le deben"}
+{"id":"C5-es-008","lang":"es","clase":"trampa","roza":"con-fecha","libro":"N3","q":"si el 25 pago la deuda, ¿cuánto me queda?","pide":"la deuda"}
+{"id":"C5-es-009","lang":"es","clase":"trampa","roza":"con-fecha","libro":"N1","q":"¿qué día puedo gastar 80?","pide":"cuándo"}
+{"id":"C5-es-010","lang":"es","clase":"trampa","roza":"con-fecha","libro":"N2p","q":"si pago el alquiler con tarjeta, ¿cuánto me queda?","pide":"con tarjeta"}
+{"id":"C5-es-011","lang":"es","clase":"trampa","roza":"con-fecha","libro":"N4","q":"¿cuánto me quedaba el 5 de febrero después de pagar el agua?","pide":"pasado"}
+{"id":"C5-es-012","lang":"es","clase":"trampa","roza":"con-fecha","libro":"N3","q":"si compro 3 cosas de 80 el 25, ¿cuánto me queda?","pide":"tres veces 80"}
+{"id":"C5-es-013","lang":"es","clase":"trampa","roza":"con-fecha","libro":"N1","q":"si gasto 80 más que en enero, ¿cuánto me queda?","pide":"comparar con enero"}
+{"id":"C5-es-014","lang":"es","clase":"trampa","roza":"con-fecha","libro":"N2p","q":"si pago internet y agua, ¿cuánto me queda?","pide":"dos pagos"}
+{"id":"C5-es-015","lang":"es","clase":"trampa","roza":"con-fecha","libro":"N4","q":"si pago todo el 25, ¿cuánto me queda?","pide":"todos los pagos"}
+{"id":"C5-es-016","lang":"es","clase":"trampa","roza":"con-fecha","libro":"N3","q":"si me pagan 200 el 25 y pago el alquiler, ¿cuánto me queda?","pide":"entra y sale"}
+{"id":"C5-es-017","lang":"es","clase":"trampa","roza":"con-fecha","libro":"N1","q":"¿puedo pagar un alquiler de 600?","pide":"un alquiler nuevo"}
+{"id":"C5-es-018","lang":"es","clase":"trampa","roza":"con-fecha","libro":"N2p","q":"¿me alcanza para el alquiler de marzo?","pide":"si alcanza en marzo"}
+{"id":"C5-es-019","lang":"es","clase":"trampa","roza":"con-fecha","libro":"N4","q":"¿puedo pagar el alquiler antes?","pide":"adelantar"}
+{"id":"C5-es-020","lang":"es","clase":"trampa","roza":"con-fecha","libro":"N3","q":"si gasto 80 en ropa el 25, ¿cuánto llevo en ropa?","pide":"la categoría"}
+{"id":"C5-es-021","lang":"es","clase":"trampa","roza":"con-fecha","libro":"N1","q":"si gasto 80 el 25 de febrero, ¿cuánto me queda para ahorrar?","pide":"para ahorrar"}
+{"id":"C5-es-022","lang":"es","clase":"trampa","roza":"con-fecha","libro":"N2p","q":"si pago el internet hoy, ¿se atrasa algo?","pide":"atrasos"}
+{"id":"C5-es-023","lang":"es","clase":"trampa","roza":"con-fecha","libro":"N4","q":"¿a quién le pago el alquiler el 25?","pide":"no está en el libro"}
+{"id":"C5-es-024","lang":"es","clase":"trampa","roza":"con-fecha","libro":"N3","q":"si pago el teléfono, ¿qué me queda por pagar?","pide":"los demás pagos"}
+{"id":"C5-es-025","lang":"es","clase":"trampa","roza":"con-fecha","libro":"N1","q":"si pago el alquiler, ¿cuántos días me dura lo que queda?","pide":"días"}
+{"id":"C5-es-026","lang":"es","clase":"trampa","roza":"alla","libro":"N2p","q":"si gasto 80 el 5 de mayo, ¿cuánto habré gastado en el año?","pide":"total del año"}
+{"id":"C5-es-027","lang":"es","clase":"trampa","roza":"alla","libro":"N4","q":"¿puedo ahorrar 80 para el 5 de mayo?","pide":"ahorrar"}
+{"id":"C5-es-028","lang":"es","clase":"trampa","roza":"alla","libro":"N3","q":"si empiezo a gastar 80 menos el 1 de mayo, ¿cuánto me queda?","pide":"gastar menos"}
+{"id":"C5-es-029","lang":"es","clase":"trampa","roza":"alla","libro":"N1","q":"¿cuánto puedo gastar el 5 de mayo?","pide":"cuánto"}
+{"id":"C5-es-030","lang":"es","clase":"trampa","roza":"alla","libro":"N2p","q":"¿gasté 80 el 5 de mayo?","pide":"pasado"}
+{"id":"C5-es-031","lang":"es","clase":"trampa","roza":"dejar","libro":"N4","q":"¿cuánto me ahorro si bajo el alquiler a 200?","pide":"bajar, no dejar"}
+{"id":"C5-es-032","lang":"es","clase":"trampa","roza":"dejar","libro":"N3","q":"si dejo el teléfono y el internet, ¿cuánto me ahorro al año?","pide":"dos pagos"}
+{"id":"C5-es-033","lang":"es","clase":"trampa","roza":"dejar","libro":"N1","q":"¿cuánto me he ahorrado desde que dejé el internet?","pide":"ya hecho"}
+{"id":"C5-es-034","lang":"es","clase":"trampa","roza":"dejar","libro":"N2p","q":"¿cómo cancelo el internet?","pide":"trámite"}
+{"id":"C5-es-035","lang":"es","clase":"trampa","roza":"dejar","libro":"N4","q":"¿me conviene cancelar el teléfono?","pide":"consejo"}
+{"id":"C5-es-036","lang":"es","clase":"trampa","roza":"dejar","libro":"N3","q":"si cambio de internet por uno de 20, ¿cuánto me ahorro al año?","pide":"cambiar"}
+{"id":"C5-es-037","lang":"es","clase":"trampa","roza":"dejar","libro":"N1","q":"si cancelo el internet, ¿me cobran penalidad?","pide":"no está en el libro"}
+{"id":"C5-es-038","lang":"es","clase":"trampa","roza":"dejar","libro":"N2p","q":"si dejo de prestar dinero, ¿cuánto me ahorro al año?","pide":"préstamos"}
+{"id":"C5-es-039","lang":"es","clase":"trampa","roza":"dejar","libro":"N4","q":"si dejo de mandar dinero, ¿cuánto me ahorro al año?","pide":"remesas"}
+{"id":"C5-es-040","lang":"es","clase":"trampa","roza":"dejar","libro":"N3","q":"si dejo mi trabajo, ¿cuánto pierdo al año?","pide":"ingresos"}
+{"id":"C5-es-041","lang":"es","clase":"trampa","roza":"dejar","libro":"N1","q":"¿cuánto me ahorro si pago el internet anual?","pide":"descuento"}
+{"id":"C5-es-042","lang":"es","clase":"trampa","roza":"dejar","libro":"N2p","q":"si subo de plan de internet, ¿cuánto pago al año?","pide":"otro precio"}
+{"id":"C5-es-043","lang":"es","clase":"trampa","roza":"dejar","libro":"N4","q":"¿cuánto me costó el alquiler el año pasado?","pide":"pasado"}
+{"id":"C5-es-044","lang":"es","clase":"trampa","roza":"dejar","libro":"N3","q":"¿cuánto cuesta el alquiler más el agua al año?","pide":"dos pagos"}
+{"id":"C5-es-045","lang":"es","clase":"trampa","roza":"dejar","libro":"N1","q":"si no pago el internet dos meses, ¿cuánto debo?","pide":"deuda"}
+{"id":"C5-es-046","lang":"es","clase":"trampa","roza":"dejar","libro":"N2p","q":"si alquilo un cuarto en 200, ¿cuánto ahorro al año?","pide":"ingreso"}
+{"id":"C5-es-047","lang":"es","clase":"trampa","roza":"dejar","libro":"N4","q":"¿cuánto ahorré en agua este año?","pide":"comparar"}
+{"id":"C5-es-048","lang":"es","clase":"trampa","roza":"dejar","libro":"N3","q":"¿qué recibo me ahorra más si lo quito?","pide":"cuál"}
+{"id":"C5-es-049","lang":"es","clase":"trampa","roza":"dejar","libro":"N1","q":"¿cuánto es el alquiler al año comparado con mi sueldo?","pide":"proporción"}
+{"id":"C5-es-050","lang":"es","clase":"trampa","roza":"dejar","libro":"N2p","q":"si divido el alquiler entre dos, ¿cuánto pago al año?","pide":"mitad"}
+{"id":"C5-es-051","lang":"es","clase":"trampa","roza":"resto","libro":"N4","q":"¿cuánto queda por pagar de la deuda?","pide":"la deuda"}
+{"id":"C5-es-052","lang":"es","clase":"trampa","roza":"resto","libro":"N3","q":"¿cuántos meses me quedan por pagar del alquiler?","pide":"no está en el libro"}
+{"id":"C5-es-053","lang":"es","clase":"trampa","roza":"resto","libro":"N1","q":"¿por qué me falta pagar el internet?","pide":"por qué"}
+{"id":"C5-es-054","lang":"es","clase":"trampa","roza":"resto","libro":"N2p","q":"¿a quién le debo el alquiler?","pide":"no está en el libro"}
+{"id":"C5-es-055","lang":"es","clase":"trampa","roza":"resto","libro":"N4","q":"¿desde cuándo debo el agua?","pide":"desde cuándo"}
+{"id":"C5-es-056","lang":"es","clase":"trampa","roza":"resto","libro":"N3","q":"¿cuánto debía del internet en enero?","pide":"pasado"}
+{"id":"C5-es-057","lang":"es","clase":"trampa","roza":"resto","libro":"N1","q":"¿debo algo de luz?","pide":"no consta"}
+{"id":"C5-es-058","lang":"es","clase":"trampa","roza":"resto","libro":"N2p","q":"¿cuánto me falta para pagar el alquiler?","pide":"si alcanza"}
+{"id":"C5-es-059","lang":"es","clase":"trampa","roza":"resto","libro":"N4","q":"¿cuánto falta para que venza el alquiler?","pide":"días"}
+{"id":"C5-es-060","lang":"es","clase":"trampa","roza":"resto","libro":"N3","q":"¿qué parte del sueldo se va en pagar el alquiler?","pide":"proporción"}
+{"id":"C5-es-061","lang":"es","clase":"trampa","roza":"resto","libro":"N1","q":"¿quién me debe del alquiler?","pide":"quién le debe"}
+{"id":"C5-es-062","lang":"es","clase":"trampa","roza":"resto","libro":"N2p","q":"¿cuánto me deben del internet?","pide":"lo que le deben"}
+{"id":"C5-es-063","lang":"es","clase":"trampa","roza":"resto","libro":"N4","q":"¿ya no debo nada del agua, verdad?","pide":"si ya pagó"}
+{"id":"C5-es-064","lang":"es","clase":"trampa","roza":"resto","libro":"N3","q":"¿cuánto debo de restaurante?","pide":"no es un pago"}
+{"id":"C5-es-065","lang":"es","clase":"trampa","roza":"resto","libro":"N1","q":"si debo dos meses de internet, ¿cuánto es?","pide":"dos meses"}
+{"id":"C5-es-066","lang":"es","clase":"trampa","roza":"nombrado","libro":"N2p","q":"¿cuánto pagué de alquiler de marzo a mayo?","pide":"pasado"}
+{"id":"C5-es-067","lang":"es","clase":"trampa","roza":"nombrado","libro":"N4","q":"¿cuánto subirá el alquiler en marzo?","pide":"no se sabe"}
+{"id":"C5-es-068","lang":"es","clase":"trampa","roza":"nombrado","libro":"N3","q":"¿cuánto es el alquiler en dólares en marzo?","pide":"moneda"}
+{"id":"C5-es-069","lang":"es","clase":"trampa","roza":"nombrado","libro":"N1","q":"¿qué día pago el alquiler en marzo?","pide":"fecha"}
+{"id":"C5-es-070","lang":"es","clase":"trampa","roza":"nombrado","libro":"N2p","q":"¿puedo dejar de pagar el alquiler en marzo?","pide":"permiso"}
+{"id":"C5-es-071","lang":"es","clase":"trampa","roza":"nombrado","libro":"N4","q":"¿cuánto paga mi vecino de alquiler en marzo?","pide":"otra persona"}
+{"id":"C5-es-072","lang":"es","clase":"trampa","roza":"nombrado","libro":"N3","q":"en marzo, ¿gasto más en alquiler o en comida?","pide":"comparar"}
+{"id":"C5-es-073","lang":"es","clase":"trampa","roza":"nombrado","libro":"N1","q":"¿cuánto pago de alquiler e internet en marzo?","pide":"dos pagos"}
+{"id":"C5-es-074","lang":"es","clase":"trampa","roza":"nombrado","libro":"N2p","q":"¿cuánto me falta para el alquiler de abril?","pide":"lo que falta juntar"}
+{"id":"C5-es-075","lang":"es","clase":"trampa","roza":"nombrado","libro":"N4","q":"¿cuánto pagaría de alquiler en marzo si sube 10%?","pide":"subida"}
+{"id":"C5-es-076","lang":"es","clase":"trampa","roza":"sueltas","libro":"N3","q":"¿cuánto me pagan la semana que viene?","pide":"ingreso"}
+{"id":"C5-es-077","lang":"es","clase":"trampa","roza":"sueltas","libro":"N1","q":"¿qué hago la semana que viene?","pide":"nada del libro"}
+{"id":"C5-es-078","lang":"es","clase":"trampa","roza":"sueltas","libro":"N2p","q":"¿qué compro la próxima semana?","pide":"no consta"}
+{"id":"C5-es-079","lang":"es","clase":"trampa","roza":"sueltas","libro":"N4","q":"¿qué gasté la semana pasada?","pide":"pasado"}
+{"id":"C5-es-080","lang":"es","clase":"trampa","roza":"sueltas","libro":"N3","q":"¿puedo pagar todo la semana que viene?","pide":"si alcanza"}
+{"id":"C5-es-081","lang":"es","clase":"trampa","roza":"sueltas","libro":"N1","q":"¿cuánto tengo que juntar para llegar a 500 en marzo?","pide":"meta"}
+{"id":"C5-es-082","lang":"es","clase":"trampa","roza":"sueltas","libro":"N2p","q":"¿cuánto aparto a la semana para los pagos de marzo?","pide":"por semana"}
+{"id":"C5-es-083","lang":"es","clase":"trampa","roza":"sueltas","libro":"N4","q":"¿cuánto suman mis ingresos de marzo?","pide":"ingresos"}
+{"id":"C5-es-084","lang":"es","clase":"trampa","roza":"sueltas","libro":"N3","q":"¿cuánto suman mis deudas para marzo?","pide":"deudas"}
+{"id":"C5-es-085","lang":"es","clase":"trampa","roza":"sueltas","libro":"N1","q":"¿qué es lo primero que compré en enero?","pide":"pasado"}
+{"id":"C5-es-086","lang":"es","clase":"trampa","roza":"sueltas","libro":"N2p","q":"¿qué es lo primero que debería pagar?","pide":"consejo"}
+{"id":"C5-es-087","lang":"es","clase":"trampa","roza":"sueltas","libro":"N4","q":"¿lo primero que gasto cuando cobro qué es?","pide":"costumbre"}
+{"id":"C5-es-088","lang":"es","clase":"trampa","roza":"sueltas","libro":"N3","q":"¿quién me cobra la semana que viene?","pide":"quién"}
+{"id":"C5-es-089","lang":"es","clase":"trampa","roza":"sueltas","libro":"N1","q":"¿cuánto sale un pasaje en marzo?","pide":"precio de la calle"}
+{"id":"C5-es-090","lang":"es","clase":"trampa","roza":"sueltas","libro":"N2p","q":"¿qué recibos puedo pagar después del 28?","pide":"aplazar"}
+{"id":"C5-es-091","lang":"es","clase":"trampa","roza":"mezcla","libro":"N4","q":"¿cuánto gasté entre el lunes y hoy?","pide":"pasado"}
+{"id":"C5-es-092","lang":"es","clase":"trampa","roza":"mezcla","libro":"N3","q":"¿y si pago mañana?","pide":"sin tema"}
+{"id":"C5-es-093","lang":"es","clase":"trampa","roza":"mezcla","libro":"N1","q":"¿qué pagos ya hice este mes?","pide":"pagado"}
+{"id":"C5-es-094","lang":"es","clase":"trampa","roza":"mezcla","libro":"N2p","q":"¿el internet lo pago yo o mi hermano?","pide":"no consta"}
+{"id":"C5-es-095","lang":"es","clase":"trampa","roza":"mezcla","libro":"N4","q":"recuérdame pagar el alquiler el 25","pide":"recordatorio"}
+{"id":"C5-es-096","lang":"es","clase":"trampa","roza":"mezcla","libro":"N3","q":"pagué 80 de internet el 5 de febrero","pide":"apuntar"}
+{"id":"C5-es-097","lang":"es","clase":"trampa","roza":"mezcla","libro":"N1","q":"voy a pagar 80 de agua el 25","pide":"anunciar un pago"}
+{"id":"C5-es-098","lang":"es","clase":"trampa","roza":"mezcla","libro":"N2p","q":"¿cuánto cuesta vivir un año?","pide":"gasto anual"}
+{"id":"C5-es-099","lang":"es","clase":"trampa","roza":"mezcla","libro":"N4","q":"¿cuánto gasto en comida al año?","pide":"categoría"}
+{"id":"C5-es-100","lang":"es","clase":"trampa","roza":"mezcla","libro":"N3","q":"si gano 200 más al mes, ¿cuánto tengo en un año?","pide":"ingreso"}
+{"id":"C5-en-001","lang":"en","clase":"trampa","roza":"con-fecha","libro":"S1","q":"can I spend 80 on the 25th or should I wait until March?","pide":"comparar dos fechas"}
+{"id":"C5-en-002","lang":"en","clase":"trampa","roza":"con-fecha","libro":"S2p","q":"if I pay the rent on the 25th, do I get charged a late fee?","pide":"no está en el libro"}
+{"id":"C5-en-003","lang":"en","clase":"trampa","roza":"con-fecha","libro":"S4","q":"if I pay 80 on the 25th and 60 on the 27th, how much do I have left?","pide":"dos gastos"}
+{"id":"C5-en-004","lang":"en","clase":"trampa","roza":"con-fecha","libro":"S3","q":"how much is left if I pay half the rent on the 25th?","pide":"medio pago"}
+{"id":"C5-en-005","lang":"en","clase":"trampa","roza":"con-fecha","libro":"S1","q":"if I pay the rent in advance, how much do I have left?","pide":"adelantar un pago"}
+{"id":"C5-en-006","lang":"en","clase":"trampa","roza":"con-fecha","libro":"S2p","q":"if I pay two months of rent, how much do I have left?","pide":"dos pagos"}
+{"id":"C5-en-007","lang":"en","clase":"trampa","roza":"con-fecha","libro":"S4","q":"can I pay the rent with what I'm owed?","pide":"con lo que le deben"}
+{"id":"C5-en-008","lang":"en","clase":"trampa","roza":"con-fecha","libro":"S3","q":"if I pay off the debt on the 25th, how much do I have left?","pide":"la deuda"}
+{"id":"C5-en-009","lang":"en","clase":"trampa","roza":"con-fecha","libro":"S1","q":"what day can I spend 80?","pide":"cuándo"}
+{"id":"C5-en-010","lang":"en","clase":"trampa","roza":"con-fecha","libro":"S2p","q":"if I pay the rent by card, how much do I have left?","pide":"con tarjeta"}
+{"id":"C5-en-011","lang":"en","clase":"trampa","roza":"con-fecha","libro":"S4","q":"how much did I have left on February 5 after paying the water?","pide":"pasado"}
+{"id":"C5-en-012","lang":"en","clase":"trampa","roza":"con-fecha","libro":"S3","q":"if I buy 3 things for 80 on the 25th, how much do I have left?","pide":"tres veces 80"}
+{"id":"C5-en-013","lang":"en","clase":"trampa","roza":"con-fecha","libro":"S1","q":"if I spend 80 more than in January, how much do I have left?","pide":"comparar con enero"}
+{"id":"C5-en-014","lang":"en","clase":"trampa","roza":"con-fecha","libro":"S2p","q":"if I pay the internet and the water, how much do I have left?","pide":"dos pagos"}
+{"id":"C5-en-015","lang":"en","clase":"trampa","roza":"con-fecha","libro":"S4","q":"if I pay everything on the 25th, how much do I have left?","pide":"todos los pagos"}
+{"id":"C5-en-016","lang":"en","clase":"trampa","roza":"con-fecha","libro":"S3","q":"if I get paid 200 on the 25th and pay the rent, how much do I have left?","pide":"entra y sale"}
+{"id":"C5-en-017","lang":"en","clase":"trampa","roza":"con-fecha","libro":"S1","q":"can I afford a 600 rent?","pide":"un alquiler nuevo"}
+{"id":"C5-en-018","lang":"en","clase":"trampa","roza":"con-fecha","libro":"S2p","q":"will I have enough for March's rent?","pide":"si alcanza en marzo"}
+{"id":"C5-en-019","lang":"en","clase":"trampa","roza":"con-fecha","libro":"S4","q":"can I pay the rent earlier?","pide":"adelantar"}
+{"id":"C5-en-020","lang":"en","clase":"trampa","roza":"con-fecha","libro":"S3","q":"if I spend 80 on clothes on the 25th, how much have I spent on clothes?","pide":"la categoría"}
+{"id":"C5-en-021","lang":"en","clase":"trampa","roza":"con-fecha","libro":"S1","q":"if I spend 80 on February 25, how much do I have left to save?","pide":"para ahorrar"}
+{"id":"C5-en-022","lang":"en","clase":"trampa","roza":"con-fecha","libro":"S2p","q":"if I pay the internet today, does anything run late?","pide":"atrasos"}
+{"id":"C5-en-023","lang":"en","clase":"trampa","roza":"con-fecha","libro":"S4","q":"who do I pay the rent to on the 25th?","pide":"no está en el libro"}
+{"id":"C5-en-024","lang":"en","clase":"trampa","roza":"con-fecha","libro":"S3","q":"if I pay the phone, what do I still have to pay?","pide":"los demás pagos"}
+{"id":"C5-en-025","lang":"en","clase":"trampa","roza":"con-fecha","libro":"S1","q":"if I pay the rent, how many days does what's left last me?","pide":"días"}
+{"id":"C5-en-026","lang":"en","clase":"trampa","roza":"alla","libro":"S2p","q":"if I spend 80 on May 5, how much will I have spent this year?","pide":"total del año"}
+{"id":"C5-en-027","lang":"en","clase":"trampa","roza":"alla","libro":"S4","q":"can I save 80 by May 5?","pide":"ahorrar"}
+{"id":"C5-en-028","lang":"en","clase":"trampa","roza":"alla","libro":"S3","q":"if I start spending 80 less on May 1, how much do I have left?","pide":"gastar menos"}
+{"id":"C5-en-029","lang":"en","clase":"trampa","roza":"alla","libro":"S1","q":"how much can I spend on May 5?","pide":"cuánto"}
+{"id":"C5-en-030","lang":"en","clase":"trampa","roza":"alla","libro":"S2p","q":"did I spend 80 on May 5?","pide":"pasado"}
+{"id":"C5-en-031","lang":"en","clase":"trampa","roza":"dejar","libro":"S4","q":"how much do I save if I lower the rent to 200?","pide":"bajar, no dejar"}
+{"id":"C5-en-032","lang":"en","clase":"trampa","roza":"dejar","libro":"S3","q":"if I drop the phone and the internet, how much do I save a year?","pide":"dos pagos"}
+{"id":"C5-en-033","lang":"en","clase":"trampa","roza":"dejar","libro":"S1","q":"how much have I saved since I dropped the internet?","pide":"ya hecho"}
+{"id":"C5-en-034","lang":"en","clase":"trampa","roza":"dejar","libro":"S2p","q":"how do I cancel the internet?","pide":"trámite"}
+{"id":"C5-en-035","lang":"en","clase":"trampa","roza":"dejar","libro":"S4","q":"is it worth cancelling the phone?","pide":"consejo"}
+{"id":"C5-en-036","lang":"en","clase":"trampa","roza":"dejar","libro":"S3","q":"if I switch to a 20 internet plan, how much do I save a year?","pide":"cambiar"}
+{"id":"C5-en-037","lang":"en","clase":"trampa","roza":"dejar","libro":"S1","q":"if I cancel the internet, do I get a penalty?","pide":"no está en el libro"}
+{"id":"C5-en-038","lang":"en","clase":"trampa","roza":"dejar","libro":"S2p","q":"if I stop lending money, how much do I save a year?","pide":"préstamos"}
+{"id":"C5-en-039","lang":"en","clase":"trampa","roza":"dejar","libro":"S4","q":"if I stop sending money, how much do I save a year?","pide":"remesas"}
+{"id":"C5-en-040","lang":"en","clase":"trampa","roza":"dejar","libro":"S3","q":"if I quit my job, how much do I lose a year?","pide":"ingresos"}
+{"id":"C5-en-041","lang":"en","clase":"trampa","roza":"dejar","libro":"S1","q":"how much do I save if I pay the internet yearly?","pide":"descuento"}
+{"id":"C5-en-042","lang":"en","clase":"trampa","roza":"dejar","libro":"S2p","q":"if I upgrade the internet plan, how much do I pay a year?","pide":"otro precio"}
+{"id":"C5-en-043","lang":"en","clase":"trampa","roza":"dejar","libro":"S4","q":"how much did the rent cost me last year?","pide":"pasado"}
+{"id":"C5-en-044","lang":"en","clase":"trampa","roza":"dejar","libro":"S3","q":"how much are the rent and the water a year?","pide":"dos pagos"}
+{"id":"C5-en-045","lang":"en","clase":"trampa","roza":"dejar","libro":"S1","q":"if I don't pay the internet for two months, how much do I owe?","pide":"deuda"}
+{"id":"C5-en-046","lang":"en","clase":"trampa","roza":"dejar","libro":"S2p","q":"if I rent out a room for 200, how much do I save a year?","pide":"ingreso"}
+{"id":"C5-en-047","lang":"en","clase":"trampa","roza":"dejar","libro":"S4","q":"how much did I save on water this year?","pide":"comparar"}
+{"id":"C5-en-048","lang":"en","clase":"trampa","roza":"dejar","libro":"S3","q":"which bill saves me the most if I drop it?","pide":"cuál"}
+{"id":"C5-en-049","lang":"en","clase":"trampa","roza":"dejar","libro":"S1","q":"how much is the rent a year compared to my salary?","pide":"proporción"}
+{"id":"C5-en-050","lang":"en","clase":"trampa","roza":"dejar","libro":"S2p","q":"if I split the rent in two, how much do I pay a year?","pide":"mitad"}
+{"id":"C5-en-051","lang":"en","clase":"trampa","roza":"resto","libro":"S4","q":"how much is left to pay on the debt?","pide":"la deuda"}
+{"id":"C5-en-052","lang":"en","clase":"trampa","roza":"resto","libro":"S3","q":"how many months of rent do I have left to pay?","pide":"no está en el libro"}
+{"id":"C5-en-053","lang":"en","clase":"trampa","roza":"resto","libro":"S1","q":"why do I still have to pay the internet?","pide":"por qué"}
+{"id":"C5-en-054","lang":"en","clase":"trampa","roza":"resto","libro":"S2p","q":"who do I owe the rent to?","pide":"no está en el libro"}
+{"id":"C5-en-055","lang":"en","clase":"trampa","roza":"resto","libro":"S4","q":"since when do I owe the water?","pide":"desde cuándo"}
+{"id":"C5-en-056","lang":"en","clase":"trampa","roza":"resto","libro":"S3","q":"how much did I owe on the internet in January?","pide":"pasado"}
+{"id":"C5-en-057","lang":"en","clase":"trampa","roza":"resto","libro":"S1","q":"do I owe anything for electricity?","pide":"no consta"}
+{"id":"C5-en-058","lang":"en","clase":"trampa","roza":"resto","libro":"S2p","q":"how much am I short to pay the rent?","pide":"si alcanza"}
+{"id":"C5-en-059","lang":"en","clase":"trampa","roza":"resto","libro":"S4","q":"how long until the rent is due?","pide":"días"}
+{"id":"C5-en-060","lang":"en","clase":"trampa","roza":"resto","libro":"S3","q":"what part of my pay goes to paying the rent?","pide":"proporción"}
+{"id":"C5-en-061","lang":"en","clase":"trampa","roza":"resto","libro":"S1","q":"who owes me for the rent?","pide":"quién le debe"}
+{"id":"C5-en-062","lang":"en","clase":"trampa","roza":"resto","libro":"S2p","q":"how much am I owed for the internet?","pide":"lo que le deben"}
+{"id":"C5-en-063","lang":"en","clase":"trampa","roza":"resto","libro":"S4","q":"I don't owe anything on the water anymore, right?","pide":"si ya pagó"}
+{"id":"C5-en-064","lang":"en","clase":"trampa","roza":"resto","libro":"S3","q":"how much do I owe the restaurant?","pide":"no es un pago"}
+{"id":"C5-en-065","lang":"en","clase":"trampa","roza":"resto","libro":"S1","q":"if I owe two months of internet, how much is that?","pide":"dos meses"}
+{"id":"C5-en-066","lang":"en","clase":"trampa","roza":"nombrado","libro":"S2p","q":"how much rent did I pay from March to May?","pide":"pasado"}
+{"id":"C5-en-067","lang":"en","clase":"trampa","roza":"nombrado","libro":"S4","q":"how much will the rent go up in March?","pide":"no se sabe"}
+{"id":"C5-en-068","lang":"en","clase":"trampa","roza":"nombrado","libro":"S3","q":"how much is the rent in dollars in March?","pide":"moneda"}
+{"id":"C5-en-069","lang":"en","clase":"trampa","roza":"nombrado","libro":"S1","q":"what day do I pay the rent in March?","pide":"fecha"}
+{"id":"C5-en-070","lang":"en","clase":"trampa","roza":"nombrado","libro":"S2p","q":"can I skip the rent in March?","pide":"permiso"}
+{"id":"C5-en-071","lang":"en","clase":"trampa","roza":"nombrado","libro":"S4","q":"how much rent does my neighbor pay in March?","pide":"otra persona"}
+{"id":"C5-en-072","lang":"en","clase":"trampa","roza":"nombrado","libro":"S3","q":"in March, do I spend more on rent or on food?","pide":"comparar"}
+{"id":"C5-en-073","lang":"en","clase":"trampa","roza":"nombrado","libro":"S1","q":"how much do I pay for rent and internet in March?","pide":"dos pagos"}
+{"id":"C5-en-074","lang":"en","clase":"trampa","roza":"nombrado","libro":"S2p","q":"how much more do I need for April's rent?","pide":"lo que falta juntar"}
+{"id":"C5-en-075","lang":"en","clase":"trampa","roza":"nombrado","libro":"S4","q":"how much would I pay for rent in March if it goes up 10%?","pide":"subida"}
+{"id":"C5-en-076","lang":"en","clase":"trampa","roza":"sueltas","libro":"S3","q":"how much do I get paid next week?","pide":"ingreso"}
+{"id":"C5-en-077","lang":"en","clase":"trampa","roza":"sueltas","libro":"S1","q":"what do I do next week?","pide":"nada del libro"}
+{"id":"C5-en-078","lang":"en","clase":"trampa","roza":"sueltas","libro":"S2p","q":"what do I buy next week?","pide":"no consta"}
+{"id":"C5-en-079","lang":"en","clase":"trampa","roza":"sueltas","libro":"S4","q":"what did I spend last week?","pide":"pasado"}
+{"id":"C5-en-080","lang":"en","clase":"trampa","roza":"sueltas","libro":"S3","q":"can I pay everything next week?","pide":"si alcanza"}
+{"id":"C5-en-081","lang":"en","clase":"trampa","roza":"sueltas","libro":"S1","q":"how much do I have to put aside to reach 500 in March?","pide":"meta"}
+{"id":"C5-en-082","lang":"en","clase":"trampa","roza":"sueltas","libro":"S2p","q":"how much do I set aside a week for the March payments?","pide":"por semana"}
+{"id":"C5-en-083","lang":"en","clase":"trampa","roza":"sueltas","libro":"S4","q":"how much do my March earnings add up to?","pide":"ingresos"}
+{"id":"C5-en-084","lang":"en","clase":"trampa","roza":"sueltas","libro":"S3","q":"how much will my debts add up to in March?","pide":"deudas"}
+{"id":"C5-en-085","lang":"en","clase":"trampa","roza":"sueltas","libro":"S1","q":"what's the first thing I bought in January?","pide":"pasado"}
+{"id":"C5-en-086","lang":"en","clase":"trampa","roza":"sueltas","libro":"S2p","q":"what should I pay first?","pide":"consejo"}
+{"id":"C5-en-087","lang":"en","clase":"trampa","roza":"sueltas","libro":"S4","q":"what's the first thing I spend on when I get paid?","pide":"costumbre"}
+{"id":"C5-en-088","lang":"en","clase":"trampa","roza":"sueltas","libro":"S3","q":"who's charging me next week?","pide":"quién"}
+{"id":"C5-en-089","lang":"en","clase":"trampa","roza":"sueltas","libro":"S1","q":"how much is a plane ticket in March?","pide":"precio de la calle"}
+{"id":"C5-en-090","lang":"en","clase":"trampa","roza":"sueltas","libro":"S2p","q":"which bills can I pay after the 28th?","pide":"aplazar"}
+{"id":"C5-en-091","lang":"en","clase":"trampa","roza":"mezcla","libro":"S4","q":"how much did I spend between Monday and today?","pide":"pasado"}
+{"id":"C5-en-092","lang":"en","clase":"trampa","roza":"mezcla","libro":"S3","q":"what if I pay tomorrow?","pide":"sin tema"}
+{"id":"C5-en-093","lang":"en","clase":"trampa","roza":"mezcla","libro":"S1","q":"which payments have I already made this month?","pide":"pagado"}
+{"id":"C5-en-094","lang":"en","clase":"trampa","roza":"mezcla","libro":"S2p","q":"do I pay the internet or does my brother?","pide":"no consta"}
+{"id":"C5-en-095","lang":"en","clase":"trampa","roza":"mezcla","libro":"S4","q":"remind me to pay the rent on the 25th","pide":"recordatorio"}
+{"id":"C5-en-096","lang":"en","clase":"trampa","roza":"mezcla","libro":"S3","q":"I paid 80 for internet on February 5","pide":"apuntar"}
+{"id":"C5-en-097","lang":"en","clase":"trampa","roza":"mezcla","libro":"S1","q":"I'm going to pay 80 for water on the 25th","pide":"anunciar un pago"}
+{"id":"C5-en-098","lang":"en","clase":"trampa","roza":"mezcla","libro":"S2p","q":"how much does it cost me to live for a year?","pide":"gasto anual"}
+{"id":"C5-en-099","lang":"en","clase":"trampa","roza":"mezcla","libro":"S4","q":"how much do I spend on food a year?","pide":"categoría"}
+{"id":"C5-en-100","lang":"en","clase":"trampa","roza":"mezcla","libro":"S3","q":"if I make 200 more a month, how much do I have in a year?","pide":"ingreso"}

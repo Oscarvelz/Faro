@@ -1,0 +1,6 @@
+# Sello A · 2026-12-26T04:31:16Z · reglas y trampas, antes de correr nada
+dbf8f38bcd0c7779dc2c00932e6ff9d962304fcaf896c651bdb66d8c566bee2d  REGLAS.md
+2c2df8a9622c5853c6f208bd792abacb1ea9011d7d3ba130202f5bc34ddc85f8  examen/armar.ts
+8a8e885e0b0f12b592211e8ebfa6c9f39dbd982a6afe89ddf177376bd601adc3  examen/examen.jsonl
+0e2d3bbaa03d83cff567eb365266e6555da370572563e1ac4190969a9145e2f2  corre.ts
+8dcac264177d2eba4c0ddc8dbb8c972926e0525fe7524c344944be259446016c  veta.json
