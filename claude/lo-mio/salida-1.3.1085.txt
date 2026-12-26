@@ -1,0 +1,14 @@
+en 1 motor               {"falso":3,"mudo":12,"bien":2,"otra pregunta":5}
+en 2 ritmo               {"falso":3,"mudo":12,"bien":2,"otra pregunta":5}
+en 3 con esto            {"bien":22}
+en 5 hace                {"bien":9}
+en 5 hace, sin anotar    {"bien":2}
+en 5 mío                 {"bien":11}
+en 6 trampas             {"igual":21,"cambia":1}
+es 1 motor               {"falso":7,"otra pregunta":9,"mudo":6}
+es 2 ritmo               {"falso":7,"otra pregunta":9,"mudo":6}
+es 3 con esto            {"bien":22}
+es 5 hace                {"bien":9}
+es 5 hace, sin anotar    {"bien":2}
+es 5 mío                 {"bien":11}
+es 6 trampas             {"igual":21,"cambia":1}

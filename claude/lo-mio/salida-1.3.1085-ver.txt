@@ -1,0 +1,16 @@
+ ! T2 ¿cuánto gasté en mis medicinas? | trampa, antes: En este mes gastaste $1,550 (10 gastos). | lo-mio · nada: No tengo nada anotado como «medicinas»: ninguna categoría, concepto ni tienda de tu libro lleva ese nombre, así que no te doy el gasto entero disfrazado de respuesta. Si lo anotas con otro nombre, pregúntame por ese.
+ ! T5 how much did I spend on my medicine? | trampa, antes: In this month you spent C$4,859 (9 expenses). | lo-mio · nada: I have nothing recorded as "medicine": no category, concept or store in your book carries that name, so I won't hand you your whole spend dressed up as the answer. If you record it under another name, ask me by that one.
+en 1 motor               {"falso":3,"mudo":12,"bien":2,"otra pregunta":5}
+en 2 ritmo               {"falso":3,"mudo":12,"bien":2,"otra pregunta":5}
+en 3 con esto            {"bien":22}
+en 5 hace                {"bien":9}
+en 5 hace, sin anotar    {"bien":2}
+en 5 mío                 {"bien":11}
+en 6 trampas             {"igual":21,"cambia":1}
+es 1 motor               {"falso":7,"otra pregunta":9,"mudo":6}
+es 2 ritmo               {"falso":7,"otra pregunta":9,"mudo":6}
+es 3 con esto            {"bien":22}
+es 5 hace                {"bien":9}
+es 5 hace, sin anotar    {"bien":2}
+es 5 mío                 {"bien":11}
+es 6 trampas             {"igual":21,"cambia":1}
