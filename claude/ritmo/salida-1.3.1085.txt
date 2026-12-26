@@ -1,0 +1,16 @@
+en 1 motor               {"mudo":8,"bien":5,"otra pregunta":5,"solo el gasto":4,"sin la proyección":1,"falso":1}
+en 2 con-quien           {"mudo":8,"bien":5,"otra pregunta":5,"solo el gasto":4,"sin la proyección":1,"falso":1}
+en 3 con esto            {"bien":24}
+en 5 cierre              {"bien":7}
+en 5 gastaré             {"bien":4}
+en 5 nivel               {"bien":9}
+en 5 queda               {"bien":4}
+en 6 trampas             {"igual":22}
+es 1 motor               {"mudo":8,"bien":2,"sin comparar":1,"otra pregunta":4,"solo el gasto":7,"sin la proyección":1,"falso":1}
+es 2 con-quien           {"mudo":8,"bien":2,"sin comparar":1,"otra pregunta":4,"solo el gasto":7,"sin la proyección":1,"falso":1}
+es 3 con esto            {"bien":24}
+es 5 cierre              {"bien":7}
+es 5 gastaré             {"bien":4}
+es 5 nivel               {"bien":9}
+es 5 queda               {"bien":4}
+es 6 trampas             {"igual":22}
