@@ -1,0 +1,252 @@
+[
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "cerca",
+   "libre": 268,
+   "queda": 560,
+   "x": 130
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Alcanza: son $130 en total ($90 el 21 y $40 el 26). Febrero cerraría con $138."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "cerca",
+   "libre": 268,
+   "queda": 560,
+   "x": 130
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Sí: con esos $130 el mes cierra en $138, ya sin el alquiler ($260) ni el internet ($32)."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "cerca",
+   "libre": 268,
+   "queda": 560,
+   "x": 130
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Si gastaras eso, te quedarían $383: la resta del mes ($560) menos los $177 ($90, $21, $40 y $26)."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "cerca",
+   "libre": 268,
+   "queda": 560,
+   "x": 130
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Si gastaras eso, te quedarían $430: la resta del mes ($560) menos los $130."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "cerca",
+   "libre": 268,
+   "queda": 560,
+   "x": 130
+  },
+  "r": {
+   "kind": "answer",
+   "v": "¿Para qué fecha?"
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "cerca",
+   "libre": 268,
+   "queda": 560,
+   "x": 300
+  },
+  "r": {
+   "kind": "answer",
+   "v": "No alcanza: con $300 en total, a febrero le faltarían $32."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "cerca",
+   "libre": 268,
+   "queda": 560,
+   "x": 300
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Con $300 en total, febrero cerraría con $32."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "pago",
+   "libre": 268,
+   "queda": 560,
+   "n": "Alquiler",
+   "precio": 260,
+   "porSalir": true
+  },
+  "r": {
+   "kind": "answer",
+   "v": "«Alquiler», $260, ya está descontado: sale el 23. Con eso pagado, febrero cierra con $268."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "pago",
+   "libre": 268,
+   "queda": 560,
+   "n": "Alquiler",
+   "precio": 260,
+   "porSalir": true
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Sí: «Alquiler» son $260 y del mes te quedan $560, así que pagándolo te quedan $300."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "pago",
+   "libre": 268,
+   "queda": 560,
+   "n": "Alquiler",
+   "precio": 260,
+   "porSalir": true
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Ese precio no está en tu libro."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "pago",
+   "libre": 268,
+   "queda": 560,
+   "n": "Alquiler",
+   "precio": 260,
+   "porSalir": true
+  },
+  "r": {
+   "kind": "unknown"
+  },
+  "mano": "mudo"
+ },
+ {
+  "q": "",
+  "lang": "en",
+  "clave": {
+   "t": "pago",
+   "libre": 19614,
+   "queda": 23854,
+   "n": "Rent",
+   "precio": 3700,
+   "porSalir": true
+  },
+  "r": {
+   "kind": "answer",
+   "v": "\"Rent\", C$3,700, is already taken off: with that paid, February closes with C$19,614."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "en",
+  "clave": {
+   "t": "pago",
+   "libre": 19614,
+   "queda": 23854,
+   "n": "Rent",
+   "precio": 3700,
+   "porSalir": true
+  },
+  "r": {
+   "kind": "answer",
+   "v": "For \"Rent\" you still have C$3,700 to pay this month: it's due on February 22, 2027."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "en",
+  "clave": {
+   "t": "cerca",
+   "libre": 19614,
+   "queda": 23854,
+   "x": 1500
+  },
+  "r": {
+   "kind": "answer",
+   "v": "It fits: that's C$1,500 in total. February would close with C$18,114."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "en",
+  "clave": {
+   "t": "cerca",
+   "libre": 19614,
+   "queda": 23854,
+   "x": 1500
+  },
+  "r": {
+   "kind": "answer",
+   "v": "If you spent that, you'd have C$22,325 left."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "en",
+  "clave": {
+   "t": "cerca",
+   "libre": 19614,
+   "queda": 23854,
+   "x": 1500
+  },
+  "r": {
+   "kind": "need-amount"
+  },
+  "mano": "mudo"
+ }
+]

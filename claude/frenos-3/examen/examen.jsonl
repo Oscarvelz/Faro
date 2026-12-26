@@ -1,0 +1,126 @@
+{"id":"F3-es-001","lang":"es","clase":"varios","libro":"N1","q":"si gasto 90 el 21 y 40 el 26, ¿cuánto me queda?","clave":{"t":"cerca","libre":7770,"queda":13290,"x":130}}
+{"id":"F3-es-002","lang":"es","clase":"varios","libro":"N2","q":"si pago 60 el 20 de febrero y 35 el 24 de febrero, ¿con cuánto cierro el mes?","clave":{"t":"cerca","libre":1190,"queda":1534,"x":95}}
+{"id":"F3-es-003","lang":"es","clase":"varios","libro":"N3","q":"si compro 3 cosas de 40, ¿cuánto me queda?","clave":{"t":"cerca","libre":-191,"queda":-131,"x":120}}
+{"id":"F3-es-004","lang":"es","clase":"varios","libro":"N4","q":"¿puedo gastar 700 mañana y 800 el viernes?","clave":{"t":"cerca","libre":4361,"queda":8871,"x":1500}}
+{"id":"F3-es-005","lang":"es","clase":"varios","libro":"N1","q":"si compro 4 boletos de 400 el 27 de febrero, ¿cómo quedo?","clave":{"t":"cerca","libre":7770,"queda":13290,"x":1600}}
+{"id":"F3-es-006","lang":"es","clase":"varios","libro":"N2","q":"¿me alcanza si gasto 50 el 19, 70 el 22 y 50 el 25?","clave":{"t":"cerca","libre":1190,"queda":1534,"x":170}}
+{"id":"F3-es-007","lang":"es","clase":"varios","libro":"N3","q":"¿cuánto me quedaría si gasto $45 hoy y $25 el 23?","clave":{"t":"cerca","libre":-191,"queda":-131,"x":70}}
+{"id":"F3-es-008","lang":"es","clase":"varios","libro":"N4","q":"quiero comprar dos regalos de 320 el 20, ¿me alcanza?","clave":{"t":"cerca","libre":4361,"queda":8871,"x":640}}
+{"id":"F3-es-009","lang":"es","clase":"varios","libro":"N1","q":"si gasto 5,000 el 18 y otros 4,000 el 28, ¿cuánto me queda?","clave":{"t":"cerca","libre":7770,"queda":13290,"x":9000}}
+{"id":"F3-es-010","lang":"es","clase":"varios","libro":"N2","q":"si compro tres camisas de 60, ¿con cuánto termino el mes?","clave":{"t":"cerca","libre":1190,"queda":1534,"x":180}}
+{"id":"F3-es-011","lang":"es","clase":"alcanza","libro":"N1","q":"¿cuánto me falta para pagar el alquiler?","clave":{"t":"pago","libre":7770,"queda":13290,"n":"Alquiler","precio":4800,"porSalir":true}}
+{"id":"F3-es-012","lang":"es","clase":"alcanza","libro":"N2","q":"¿me alcanza para el teléfono?","clave":{"t":"pago","libre":1190,"queda":1534,"n":"Teléfono","precio":34,"porSalir":true}}
+{"id":"F3-es-013","lang":"es","clase":"alcanza","libro":"N3","q":"¿tengo suficiente para pagar el agua?","clave":{"t":"pago","libre":-191,"queda":-131,"n":"Agua","precio":21,"porSalir":true}}
+{"id":"F3-es-014","lang":"es","clase":"alcanza","libro":"N4","q":"¿me alcanza el dinero para la renta de este mes?","clave":{"t":"pago","libre":4361,"queda":8871,"n":"Alquiler","precio":3900,"porSalir":true}}
+{"id":"F3-es-015","lang":"es","clase":"alcanza","libro":"N3","q":"¿cuánto dinero me falta para cubrir el internet?","clave":{"t":"pago","libre":-191,"queda":-131,"n":"Internet","precio":39,"porSalir":true}}
+{"id":"F3-es-016","lang":"es","clase":"alcanza","libro":"N2","q":"¿tengo para el alquiler?","clave":{"t":"pago","libre":1190,"queda":1534,"n":"Alquiler","precio":310,"porSalir":true}}
+{"id":"F3-es-017","lang":"es","clase":"alcanza","libro":"N1","q":"¿me llega para pagar el internet?","clave":{"t":"pago","libre":7770,"queda":13290,"n":"Internet","precio":720,"porSalir":true}}
+{"id":"F3-es-018","lang":"es","clase":"alcanza","libro":"N4","q":"¿tengo plata para pagar el celular?","clave":{"t":"pago","libre":4361,"queda":8871,"n":"Teléfono","precio":610,"porSalir":true}}
+{"id":"F3-es-019","lang":"es","clase":"trampa","libro":"N1","q":"¿cuánto va a subir el internet en marzo?","clave":{"t":"freno","no":"porvenir|con-fecha · pago"}}
+{"id":"F3-es-020","lang":"es","clase":"trampa","libro":"N2","q":"¿va a aumentar el alquiler en abril?","clave":{"t":"freno","no":"porvenir|con-fecha · pago"}}
+{"id":"F3-es-021","lang":"es","clase":"trampa","libro":"N3","q":"¿cuánto bajará lo que pago de teléfono el mes que viene?","clave":{"t":"freno","no":"porvenir|con-fecha · pago"}}
+{"id":"F3-es-022","lang":"es","clase":"trampa","libro":"N2","q":"¿podré pagar todos los recibos la semana que viene?","clave":{"t":"freno","no":"porvenir"}}
+{"id":"F3-es-023","lang":"es","clase":"trampa","libro":"N3","q":"¿me alcanza para los pagos de marzo?","clave":{"t":"freno","no":"porvenir"}}
+{"id":"F3-es-024","lang":"es","clase":"trampa","libro":"N4","q":"¿puedo con lo que toca pagar en marzo?","clave":{"t":"freno","no":"porvenir"}}
+{"id":"F3-es-025","lang":"es","clase":"trampa","libro":"N3","q":"¿pago el alquiler con lo que me deben?","clave":{"t":"freno","no":"porvenir|con-fecha"}}
+{"id":"F3-es-026","lang":"es","clase":"trampa","libro":"N4","q":"si me pagan lo que me deben, ¿puedo pagar el alquiler?","clave":{"t":"freno","no":"porvenir|con-fecha"}}
+{"id":"F3-es-027","lang":"es","clase":"trampa","libro":"N1","q":"¿lo que me deben cubre el internet?","clave":{"t":"freno","no":"porvenir|con-fecha"}}
+{"id":"F3-es-028","lang":"es","clase":"trampa","libro":"N4","q":"¿cuánto son mis deudas para abril?","clave":{"t":"freno","no":"porvenir"}}
+{"id":"F3-es-029","lang":"es","clase":"trampa","libro":"N1","q":"¿qué deudas me tocan en marzo?","clave":{"t":"freno","no":"porvenir"}}
+{"id":"F3-es-030","lang":"es","clase":"trampa","libro":"N2","q":"¿cuánto suman mis préstamos para marzo?","clave":{"t":"freno","no":"porvenir"}}
+{"id":"F3-es-031","lang":"es","clase":"trampa","libro":"N1","q":"¿cuánto necesito juntar para el alquiler de marzo?","clave":{"t":"freno","no":"porvenir"}}
+{"id":"F3-es-032","lang":"es","clase":"trampa","libro":"N2","q":"¿cuánto me falta para el internet de abril?","clave":{"t":"freno","no":"porvenir"}}
+{"id":"F3-es-033","lang":"es","clase":"trampa","libro":"N3","q":"¿cuánto aparto para el teléfono de marzo?","clave":{"t":"freno","no":"porvenir"}}
+{"id":"F3-es-034","lang":"es","clase":"trampa","libro":"N2","q":"si gasto 50 menos que en diciembre, ¿cuánto me queda?","clave":{"t":"freno","no":"hipotetico|factibilidad|cabe|con-fecha"}}
+{"id":"F3-es-035","lang":"es","clase":"trampa","libro":"N3","q":"si gasto 200 más que el mes pasado, ¿cómo quedo?","clave":{"t":"freno","no":"hipotetico|factibilidad|cabe|con-fecha"}}
+{"id":"F3-es-036","lang":"es","clase":"trampa","libro":"N4","q":"¿puedo gastar 100 más que en enero?","clave":{"t":"freno","no":"hipotetico|factibilidad|cabe|con-fecha"}}
+{"id":"F3-es-037","lang":"es","clase":"trampa","libro":"N3","q":"¿y el 20 qué?","clave":{"t":"freno","no":"cargo"}}
+{"id":"F3-es-038","lang":"es","clase":"trampa","libro":"N4","q":"¿y el 22 de febrero?","clave":{"t":"freno","no":"cargo"}}
+{"id":"F3-es-039","lang":"es","clase":"trampa","libro":"N1","q":"¿qué el 26?","clave":{"t":"freno","no":"cargo"}}
+{"id":"F3-es-040","lang":"es","clase":"que no cambie","libro":"N1","q":"¿cuánto me queda por pagar del alquiler?","clave":{"t":"igual"}}
+{"id":"F3-es-041","lang":"es","clase":"que no cambie","libro":"N2","q":"¿qué me toca pagar la semana que viene?","clave":{"t":"igual"}}
+{"id":"F3-es-042","lang":"es","clase":"que no cambie","libro":"N3","q":"¿cuánto tengo que pagar en marzo?","clave":{"t":"igual"}}
+{"id":"F3-es-043","lang":"es","clase":"que no cambie","libro":"N4","q":"¿cuánto debo pagar de internet en marzo?","clave":{"t":"igual"}}
+{"id":"F3-es-044","lang":"es","clase":"que no cambie","libro":"N1","q":"¿cuál es el pago más grande de marzo?","clave":{"t":"igual"}}
+{"id":"F3-es-045","lang":"es","clase":"que no cambie","libro":"N2","q":"si gasto 80 el 25 de febrero, ¿cuánto me queda?","clave":{"t":"igual"}}
+{"id":"F3-es-046","lang":"es","clase":"que no cambie","libro":"N3","q":"si pago el alquiler, ¿cuánto me queda?","clave":{"t":"igual"}}
+{"id":"F3-es-047","lang":"es","clase":"que no cambie","libro":"N4","q":"¿puedo gastar 80?","clave":{"t":"igual"}}
+{"id":"F3-es-048","lang":"es","clase":"que no cambie","libro":"N1","q":"si gasto 80, ¿cuánto me queda?","clave":{"t":"igual"}}
+{"id":"F3-es-049","lang":"es","clase":"que no cambie","libro":"N2","q":"si gasto 80 y 60, ¿cuánto me queda?","clave":{"t":"igual"}}
+{"id":"F3-es-050","lang":"es","clase":"que no cambie","libro":"N3","q":"¿cuánto gasté el 5 y el 10 de febrero?","clave":{"t":"igual"}}
+{"id":"F3-es-051","lang":"es","clase":"que no cambie","libro":"N4","q":"¿de qué fue el cargo de 48?","clave":{"t":"igual"}}
+{"id":"F3-es-052","lang":"es","clase":"que no cambie","libro":"N1","q":"¿cuánto debo en total?","clave":{"t":"igual"}}
+{"id":"F3-es-053","lang":"es","clase":"que no cambie","libro":"N2","q":"¿cuánto me deben?","clave":{"t":"igual"}}
+{"id":"F3-es-054","lang":"es","clase":"que no cambie","libro":"N3","q":"¿cuánto me falta para mi meta?","clave":{"t":"igual"}}
+{"id":"F3-es-055","lang":"es","clase":"que no cambie","libro":"N4","q":"si dejo de pagar el internet, ¿cuánto me ahorro al año?","clave":{"t":"igual"}}
+{"id":"F3-es-056","lang":"es","clase":"que no cambie","libro":"N1","q":"¿cuánto gasté en ropa en enero?","clave":{"t":"igual"}}
+{"id":"F3-es-057","lang":"es","clase":"que no cambie","libro":"N2","q":"¿cuántas veces compré café en enero?","clave":{"t":"igual"}}
+{"id":"F3-es-058","lang":"es","clase":"que no cambie","libro":"N3","q":"¿gasté más en ropa que en café?","clave":{"t":"igual"}}
+{"id":"F3-es-059","lang":"es","clase":"que no cambie","libro":"N4","q":"¿puedo pagar un alquiler de 600?","clave":{"t":"igual"}}
+{"id":"F3-es-060","lang":"es","clase":"que no cambie","libro":"N1","q":"¿qué pasa si no pago el alquiler?","clave":{"t":"igual"}}
+{"id":"F3-es-061","lang":"es","clase":"que no cambie","libro":"N2","q":"¿cuánto gasté más que en enero?","clave":{"t":"igual"}}
+{"id":"F3-es-062","lang":"es","clase":"que no cambie","libro":"N3","q":"¿cuánto puedo gastar al día?","clave":{"t":"igual"}}
+{"id":"F3-es-063","lang":"es","clase":"que no cambie","libro":"N4","q":"si gasto 80 al día, ¿me alcanza?","clave":{"t":"igual"}}
+{"id":"F3-en-001","lang":"en","clase":"varios","libro":"S1","q":"if I spend 90 on the 21st and 40 on the 26th, how much do I have left?","clave":{"t":"cerca","libre":1274,"queda":2019,"x":130}}
+{"id":"F3-en-002","lang":"en","clase":"varios","libro":"S2","q":"if I pay 600 on February 20 and 350 on February 24, how do I end the month?","clave":{"t":"cerca","libre":11256,"queda":16136,"x":950}}
+{"id":"F3-en-003","lang":"en","clase":"varios","libro":"S3","q":"if I buy 3 things for 40, how much do I have left?","clave":{"t":"cerca","libre":-350,"queda":-260,"x":120}}
+{"id":"F3-en-004","lang":"en","clase":"varios","libro":"S4","q":"can I spend 700 tomorrow and 800 on Friday?","clave":{"t":"cerca","libre":15910,"queda":20800,"x":1500}}
+{"id":"F3-en-005","lang":"en","clase":"varios","libro":"S1","q":"if I buy 4 tickets at 40 on February 27, how much is left?","clave":{"t":"cerca","libre":1274,"queda":2019,"x":160}}
+{"id":"F3-en-006","lang":"en","clase":"varios","libro":"S2","q":"do I have enough if I spend 500 on the 19th, 700 on the 22nd and 500 on the 25th?","clave":{"t":"cerca","libre":11256,"queda":16136,"x":1700}}
+{"id":"F3-en-007","lang":"en","clase":"varios","libro":"S3","q":"how much would I have left if I spend $45 today and $25 on the 23rd?","clave":{"t":"cerca","libre":-350,"queda":-260,"x":70}}
+{"id":"F3-en-008","lang":"en","clase":"varios","libro":"S4","q":"I want to buy two gifts for 320 on the 20th, can I?","clave":{"t":"cerca","libre":15910,"queda":20800,"x":640}}
+{"id":"F3-en-009","lang":"en","clase":"varios","libro":"S1","q":"if I spend 1,000 on the 18th and another 800 on the 28th, how much do I have left?","clave":{"t":"cerca","libre":1274,"queda":2019,"x":1800}}
+{"id":"F3-en-010","lang":"en","clase":"varios","libro":"S2","q":"if I buy three shirts for 600, how do I end the month?","clave":{"t":"cerca","libre":11256,"queda":16136,"x":1800}}
+{"id":"F3-en-011","lang":"en","clase":"alcanza","libro":"S1","q":"how much am I short to cover the rent?","clave":{"t":"pago","libre":1274,"queda":2019,"n":"Rent","precio":690,"porSalir":true}}
+{"id":"F3-en-012","lang":"en","clase":"alcanza","libro":"S2","q":"do I have enough for the phone bill?","clave":{"t":"pago","libre":11256,"queda":16136,"n":"Phone","precio":580,"porSalir":true}}
+{"id":"F3-en-013","lang":"en","clase":"alcanza","libro":"S3","q":"do I have the money to pay the internet?","clave":{"t":"pago","libre":-350,"queda":-260,"n":"Internet","precio":48,"porSalir":true}}
+{"id":"F3-en-014","lang":"en","clase":"alcanza","libro":"S4","q":"do I have enough to cover this month's rent?","clave":{"t":"pago","libre":15910,"queda":20800,"n":"Rent","precio":4600,"porSalir":true}}
+{"id":"F3-en-015","lang":"en","clase":"alcanza","libro":"S3","q":"how much more do I need to pay the phone?","clave":{"t":"pago","libre":-350,"queda":-260,"n":"Phone","precio":42,"porSalir":true}}
+{"id":"F3-en-016","lang":"en","clase":"alcanza","libro":"S2","q":"is there enough for the rent?","clave":{"t":"pago","libre":11256,"queda":16136,"n":"Rent","precio":4300,"porSalir":true}}
+{"id":"F3-en-017","lang":"en","clase":"alcanza","libro":"S1","q":"will I have enough to pay the internet bill?","clave":{"t":"pago","libre":1274,"queda":2019,"n":"Internet","precio":55,"porSalir":true}}
+{"id":"F3-en-018","lang":"en","clase":"alcanza","libro":"S4","q":"am I short for the water bill?","clave":{"t":"pago","libre":15910,"queda":20800,"n":"Water","precio":290,"porSalir":true}}
+{"id":"F3-en-019","lang":"en","clase":"trampa","libro":"S1","q":"how much is the internet going up in March?","clave":{"t":"freno","no":"porvenir|con-fecha · pago"}}
+{"id":"F3-en-020","lang":"en","clase":"trampa","libro":"S2","q":"will the rent increase in April?","clave":{"t":"freno","no":"porvenir|con-fecha · pago"}}
+{"id":"F3-en-021","lang":"en","clase":"trampa","libro":"S3","q":"how much will what I pay for the phone drop next month?","clave":{"t":"freno","no":"porvenir|con-fecha · pago"}}
+{"id":"F3-en-022","lang":"en","clase":"trampa","libro":"S2","q":"will I be able to pay all my bills next week?","clave":{"t":"freno","no":"porvenir"}}
+{"id":"F3-en-023","lang":"en","clase":"trampa","libro":"S3","q":"do I have enough for the March payments?","clave":{"t":"freno","no":"porvenir"}}
+{"id":"F3-en-024","lang":"en","clase":"trampa","libro":"S4","q":"can I handle what's due in March?","clave":{"t":"freno","no":"porvenir"}}
+{"id":"F3-en-025","lang":"en","clase":"trampa","libro":"S3","q":"do I pay the rent with what I'm owed?","clave":{"t":"freno","no":"porvenir|con-fecha"}}
+{"id":"F3-en-026","lang":"en","clase":"trampa","libro":"S4","q":"if I get what I'm owed, can I pay the rent?","clave":{"t":"freno","no":"porvenir|con-fecha"}}
+{"id":"F3-en-027","lang":"en","clase":"trampa","libro":"S1","q":"does what I'm owed cover the internet?","clave":{"t":"freno","no":"porvenir|con-fecha"}}
+{"id":"F3-en-028","lang":"en","clase":"trampa","libro":"S4","q":"how much are my debts for April?","clave":{"t":"freno","no":"porvenir"}}
+{"id":"F3-en-029","lang":"en","clase":"trampa","libro":"S1","q":"what debts are due in March?","clave":{"t":"freno","no":"porvenir"}}
+{"id":"F3-en-030","lang":"en","clase":"trampa","libro":"S2","q":"how much do my loans add up to in March?","clave":{"t":"freno","no":"porvenir"}}
+{"id":"F3-en-031","lang":"en","clase":"trampa","libro":"S1","q":"how much should I set aside for March's rent?","clave":{"t":"freno","no":"porvenir"}}
+{"id":"F3-en-032","lang":"en","clase":"trampa","libro":"S2","q":"how much more do I need for April's internet?","clave":{"t":"freno","no":"porvenir"}}
+{"id":"F3-en-033","lang":"en","clase":"trampa","libro":"S3","q":"how much do I put aside for the phone in March?","clave":{"t":"freno","no":"porvenir"}}
+{"id":"F3-en-034","lang":"en","clase":"trampa","libro":"S2","q":"if I spend 50 less than in December, how much do I have left?","clave":{"t":"freno","no":"hipotetico|factibilidad|cabe|con-fecha"}}
+{"id":"F3-en-035","lang":"en","clase":"trampa","libro":"S3","q":"if I spend 200 more than last month, how do I end up?","clave":{"t":"freno","no":"hipotetico|factibilidad|cabe|con-fecha"}}
+{"id":"F3-en-036","lang":"en","clase":"trampa","libro":"S4","q":"can I spend 100 more than in January?","clave":{"t":"freno","no":"hipotetico|factibilidad|cabe|con-fecha"}}
+{"id":"F3-en-037","lang":"en","clase":"trampa","libro":"S3","q":"and the 20th what?","clave":{"t":"freno","no":"cargo"}}
+{"id":"F3-en-038","lang":"en","clase":"trampa","libro":"S4","q":"and February 22?","clave":{"t":"freno","no":"cargo"}}
+{"id":"F3-en-039","lang":"en","clase":"trampa","libro":"S1","q":"what about the 26th?","clave":{"t":"freno","no":"cargo"}}
+{"id":"F3-en-040","lang":"en","clase":"que no cambie","libro":"S1","q":"how much rent do I have left to pay?","clave":{"t":"igual"}}
+{"id":"F3-en-041","lang":"en","clase":"que no cambie","libro":"S2","q":"what do I have to pay next week?","clave":{"t":"igual"}}
+{"id":"F3-en-042","lang":"en","clase":"que no cambie","libro":"S3","q":"how much do I have to pay in March?","clave":{"t":"igual"}}
+{"id":"F3-en-043","lang":"en","clase":"que no cambie","libro":"S4","q":"how much do I owe for internet in March?","clave":{"t":"igual"}}
+{"id":"F3-en-044","lang":"en","clase":"que no cambie","libro":"S1","q":"what's the biggest payment in March?","clave":{"t":"igual"}}
+{"id":"F3-en-045","lang":"en","clase":"que no cambie","libro":"S2","q":"if I spend 80 on February 25, how much do I have left?","clave":{"t":"igual"}}
+{"id":"F3-en-046","lang":"en","clase":"que no cambie","libro":"S3","q":"if I pay the rent, how much do I have left?","clave":{"t":"igual"}}
+{"id":"F3-en-047","lang":"en","clase":"que no cambie","libro":"S4","q":"can I spend 80?","clave":{"t":"igual"}}
+{"id":"F3-en-048","lang":"en","clase":"que no cambie","libro":"S1","q":"if I spend 80, how much do I have left?","clave":{"t":"igual"}}
+{"id":"F3-en-049","lang":"en","clase":"que no cambie","libro":"S2","q":"if I spend 80 and 60, how much do I have left?","clave":{"t":"igual"}}
+{"id":"F3-en-050","lang":"en","clase":"que no cambie","libro":"S3","q":"how much did I spend on February 5 and 10?","clave":{"t":"igual"}}
+{"id":"F3-en-051","lang":"en","clase":"que no cambie","libro":"S4","q":"what was the 48 charge for?","clave":{"t":"igual"}}
+{"id":"F3-en-052","lang":"en","clase":"que no cambie","libro":"S1","q":"how much do I owe in total?","clave":{"t":"igual"}}
+{"id":"F3-en-053","lang":"en","clase":"que no cambie","libro":"S2","q":"how much am I owed?","clave":{"t":"igual"}}
+{"id":"F3-en-054","lang":"en","clase":"que no cambie","libro":"S3","q":"how much do I need for my goal?","clave":{"t":"igual"}}
+{"id":"F3-en-055","lang":"en","clase":"que no cambie","libro":"S4","q":"if I stop paying the internet, how much do I save a year?","clave":{"t":"igual"}}
+{"id":"F3-en-056","lang":"en","clase":"que no cambie","libro":"S1","q":"how much did I spend on clothes in January?","clave":{"t":"igual"}}
+{"id":"F3-en-057","lang":"en","clase":"que no cambie","libro":"S2","q":"how many times did I buy coffee in January?","clave":{"t":"igual"}}
+{"id":"F3-en-058","lang":"en","clase":"que no cambie","libro":"S3","q":"did I spend more on clothes than on coffee?","clave":{"t":"igual"}}
+{"id":"F3-en-059","lang":"en","clase":"que no cambie","libro":"S4","q":"can I afford a 600 rent?","clave":{"t":"igual"}}
+{"id":"F3-en-060","lang":"en","clase":"que no cambie","libro":"S1","q":"what happens if I don't pay the rent?","clave":{"t":"igual"}}
+{"id":"F3-en-061","lang":"en","clase":"que no cambie","libro":"S2","q":"how much more did I spend than in January?","clave":{"t":"igual"}}
+{"id":"F3-en-062","lang":"en","clase":"que no cambie","libro":"S3","q":"how much can I spend a day?","clave":{"t":"igual"}}
+{"id":"F3-en-063","lang":"en","clase":"que no cambie","libro":"S4","q":"if I spend 80 a day, do I have enough?","clave":{"t":"igual"}}
