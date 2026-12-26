@@ -1,0 +1,4 @@
+/* TODO LO PROPUESTO, JUNTO, con `uno-a-uno` delante de ../tope-dia/junto.ts. Hace falta ../lineas-2/hook.mjs. */
+import type { Toma } from "../segundos/fila.ts"; import { Charla68, junto68 } from "../tope-dia/junto.ts"; import { unoAUno } from "./pieza.ts"; type A = "es" | "en"; type Z = { r: any; de: string; entera?: string };
+export function junto69(q: string, a: A, h: string, l: any, dice: (q: string) => any): Toma { return unoAUno(q, a, h, l) ?? junto68(q, a, h, l, dice); }
+export class Charla69 extends Charla68 { turno(q: string): Z { const s = this as any, x = s.modo === "todo" ? (unoAUno(q, s.a, s.h, s.l) as any) : null; if (!x) return super.turno(q); s.ult = null; s.compra = null; s.duda = null; s.espera = false; const r = { via: "pieza", kind: "answer", v: x.respuesta }; s.hilo.anota(q, r); return { r, de: x.de }; } }
