@@ -1,0 +1,4 @@
+/* TODO LO PROPUESTO, JUNTO, con `tope-dia` delante de ../ha-subido/junto.ts. Hace falta ../lineas-2/hook.mjs. */
+import type { Toma } from "../segundos/fila.ts"; import { Charla67, junto67 } from "../ha-subido/junto.ts"; import { topeDia } from "./pieza.ts"; type A = "es" | "en"; type Z = { r: any; de: string; entera?: string };
+export function junto68(q: string, a: A, h: string, l: any, dice: (q: string) => any): Toma { return topeDia(q, a, h, dice) ?? junto67(q, a, h, l, dice); }
+export class Charla68 extends Charla67 { turno(q: string): Z { const s = this as any, x = s.modo === "todo" ? (topeDia(q, s.a, s.h, (p) => new Charla67(s.l, s.a, s.h, "motor", s.uso).turno(p).r) as any) : null; if (!x) return super.turno(q); s.ult = null; s.compra = null; s.duda = null; s.espera = false; const r = { via: "pieza", kind: "answer", v: x.respuesta }; s.hilo.anota(q, r); return { r, de: x.de }; } }

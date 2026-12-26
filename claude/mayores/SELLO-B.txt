@@ -1,0 +1,9 @@
+# Sello B · 2026-12-26T21:15:16Z · pieza, pruebas, lo guardado y pronóstico, antes de correr
+534c40dda8199c5e95bea1d69e253344c8db1dd2a29b5326bc1d778dcfca7d06  pieza.ts
+34abffaff4a284b1f3c4ba6d1cd3f4da006801c7de9750365dd50d4d642bfd3a  junto.ts
+fa6b14cfa853480525d8df4dd0b91896a6a6454ccfafe4aa9a77462ec3ec0917  corre.ts
+ae251b43c6bbfd9438679b0ebfbba26a6eebe99d4faf757a94b319479b87f2a2  sonda.ts
+00b9b2a89713662d3cae97523505ee36b566a5b9b042519c5270458434294b3a  mayores.test.ts
+152efbc1492b10f897ac229c21694a03069567128a2edd095402c18a8142a0be  PRONOSTICO.md
+d57d4f8cfe74c26f8d678d412a0b76deaa1d03e2f6b5ce30a35e7fa8a3dda194  salida-1.3.1085-filas.txt
+59df05af183430da4c8e19fd584b63a13a1ef21ac4a148c1008c06031c8b79a7  salida-1.3.1085-charlas.txt
