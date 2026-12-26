@@ -1,0 +1,6 @@
+# Sello B · 2026-12-26T07:32:34Z · pieza, orden, corredor, pruebas y pronóstico, antes de correr
+b0132859abd3a258cea6093720a4228a7c3fb690d404fb40409ca935f514ff90  PRONOSTICO.md
+db4615ed27735f90db129441ae3805066c3eed527c8cc42c31d0cef0ffcc6c6e  pieza.ts
+f374ce2589d81b4f64a8fe90a0ad41d8f91762e4af7c08fe8f7e3997fc38f3ec  junto.ts
+92d85c265cae1eac80615d8e95ebf4c38e3b936369d1b6f95c519c07cfd092a0  corre.ts
+baf346d199760f6700dd412b5e9c05f6b1b0b689eadf2043716586c2f9777f7c  cuando.test.ts
