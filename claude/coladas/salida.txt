@@ -1,0 +1,114 @@
+con-fecha · SU PRONÓSTICO DICE QUE NINGUNA HABÍA PASADO · 6 filas de 92
+  es · pago · «si pago el alquiler, ¿cuánto me queda?» · cambia: «Alquiler», C$4,800, ya está descontado: sale el 24 de febrero de 2027. Con eso pagado, febrero cierra con C$7,770. También está d
+  es · que no cambie · «¿puedo gastar 80?» · no cambia
+  es · que no cambie · «si gasto 80 cada viernes, ¿cuánto me queda?» · no cambia
+  es · que no cambie · «gasté 80 el 5 de febrero» · no cambia
+  en · que no cambie · «if I had spent 80 on January 5, how much would I have left?» · no cambia
+  en · que no cambie · «I spent 80 on February 5» · no cambia
+  denominadores: es lo demás 30 → 29 · es que no cambie 16 → 13 · en lo demás 30 · en que no cambie 16 → 14
+conjunto6 · sin afirmarlo así · 3 filas de 160
+  es · por día · «¿cuánto gano por día?» · no cambia
+  es · por día · «mi ingreso diario» · no cambia
+  en · por día · «how much do I make a day?» · no cambia
+dejar · SU PRONÓSTICO DICE QUE NINGUNA HABÍA PASADO · 5 filas de 68
+  es · que no cambie · «¿cuánto pagué de internet el año pasado?» · no cambia
+  es · que no cambie · «¿funcionas sin internet?» · no cambia
+  en · costo · «how much is the rent a year?» · cambia: "Rent" is C$4,300 a month: in a year, C$51,600, if it stays the same.
+  en · que no cambie · «how much did I spend on rent this year?» · no cambia
+  en · que no cambie · «how much do I save a year?» · no cambia
+  denominadores: es lo demás 20 · es que no cambie 14 → 12 · en lo demás 20 → 19 · en que no cambie 14 → 12
+dias · sin afirmarlo así · 2 filas de 116
+  es · día · «¿qué día gasté más?» · cambia: El día en que más gastaste en todo tu libro fue el 24 de enero de 2027: C$4,800, en «Alquiler». Empata con otros 5 días del mismo 
+  es · que no cambie · «¿qué día gané más?» · no cambia
+dictado · sin afirmarlo así · 3 filas de 224
+  es · - · «gasté en café»
+  es · - · «lo que gasté en café»
+  es · - · «cuánto gasté en café»
+entera · sin afirmarlo así · 6 filas de 80
+  es · sigue · «¿y en diciembre?» · no cambia
+  es · sigue · «¿y si gasto 80?» · no cambia
+  es · sigue · «dime en diciembre» · no cambia
+  es · sigue · «con ropa» · no cambia
+  en · primera · «do I have enough for the rent?» · cambia: Yes, there's enough. "Rent", $690, is already taken off: it goes out on February 25, 2027. With that paid, February closes with $1
+  en · sigue · «with clothes» · no cambia
+espanol-3 · sin afirmarlo así · 3 filas de 198
+  es · - · «puedo gastar la mitad de ochenta dolares»
+  es · - · «tengo 800 guardados, ¿o no?»
+  es · - · «¿en qué mes solté más el año pasado?»
+frenos · sin afirmarlo así · 3 filas de 160
+  es · que no cambie · «¿cuántas veces pagué internet en enero?» · no cambia
+  en · que no cambie · «how often do I buy fruit?» · no cambia
+  en · que no cambie · «who do I owe the most?» · no cambia
+frenos-2 · SU PRONÓSTICO DICE QUE NINGUNA HABÍA PASADO · 5 filas de 106
+  es · que no cambie · «¿qué día es mañana?» · no cambia
+  es · que no cambie · «si gasto 80 el 24 de febrero, ¿cuánto me queda?» · no cambia
+  es · que no cambie · «si gasto 80, ¿cuánto me queda?» · no cambia
+  en · que no cambie · «which month did I spend the most?» · no cambia
+  en · que no cambie · «how much is left after I pay the rent?» · no cambia
+  denominadores: es lo demás 29 · es que no cambie 24 → 21 · en lo demás 29 · en que no cambie 24 → 22
+frenos-3 · SU PRONÓSTICO DICE QUE NINGUNA HABÍA PASADO · 3 filas de 126
+  es · que no cambie · «si gasto 80 y 60, ¿cuánto me queda?» · no cambia
+  es · que no cambie · «¿cuánto gasté el 5 y el 10 de febrero?» · no cambia
+  es · que no cambie · «¿cuánto me falta para mi meta?» · no cambia
+  denominadores: es lo demás 39 · es que no cambie 24 → 21 · en lo demás 39 · en que no cambie 24
+huecos · sin afirmarlo así · 2 filas de 176
+  es · fuera · «¿cuánto aparté en diciembre?» · no cambia
+  es · fuera · «¿cuánto aparté en diciembre?» · no cambia
+huecos-3 · sin afirmarlo así · 6 filas de 224
+  es · fuera · «¿cuál fue el último pago que hice?» · no cambia
+  es · fuera · «¿cuál fue el último pago que hice?» · no cambia
+  es · fuera · «¿cuál fue el último pago que hice?» · no cambia
+  en · fuera · «what was the last payment I made?» · no cambia
+  en · fuera · «what was the last payment I made?» · no cambia
+  en · fuera · «what was the last payment I made?» · no cambia
+llanas · sin afirmarlo así · 4 filas de 280
+  es · fuera · «¿cuánto debería gastar al mes?» · no cambia
+  es · fuera · «¿en qué gasto menos?» · no cambia
+  en · fuera · «how much can I spend a month?» · no cambia
+  en · fuera · «what happens if they don't pay me?» · no cambia
+mina-oido · sin afirmarlo así · 3 filas de 744
+  es · gasto · «mis gastos en el tercer trimestre»
+  es · categoria · «gastos de transporte ayer»
+  es · gasto · «mis gastos en el tercer trimestre»
+mina-remesas · sin afirmarlo así · 4 filas de 432
+  es · - · «mis remesas»
+  es · - · «mis remesas»
+  es · - · «mis remesas»
+  es · - · «ya le mandé a Mamá»
+otra-cosa · SU PRONÓSTICO DICE QUE NINGUNA HABÍA PASADO · 3 filas de 168
+  es · que no cambie · «¿a cuántas personas les debo?» · no cambia
+  en · que no cambie · «how many people owe me?» · no cambia
+  en · que no cambie · «how much is 100 a month for a year?» · no cambia
+  denominadores: es lo demás 60 · es que no cambie 24 → 23 · en lo demás 60 · en que no cambie 24 → 22
+pague · sin afirmarlo así · 8 filas de 176
+  es · - · «¿me pagaron en diciembre?» · no cambia
+  es · - · «¿me pagaron en diciembre?» · no cambia
+  es · - · «¿me pagaron en diciembre?» · no cambia
+  es · - · «¿me pagaron en diciembre?» · no cambia
+  en · - · «did I get paid in December?» · no cambia
+  en · - · «did I get paid in December?» · no cambia
+  en · - · «did I get paid in December?» · no cambia
+  en · - · «did I get paid in December?» · no cambia
+porvenir · SU PRONÓSTICO DICE QUE NINGUNA HABÍA PASADO · 1 filas de 106
+  en · que no cambie · «will I spend more in March than in February?» · no cambia
+  denominadores: es lo demás 35 · es que no cambie 18 · en lo demás 35 · en que no cambie 18 → 17
+porvenir-2 · SU PRONÓSTICO DICE QUE NINGUNA HABÍA PASADO · 6 filas de 96
+  es · que no cambie · «¿cuánto me falta por cobrar?» · no cambia
+  es · que no cambie · «¿cuánto debo?» · no cambia
+  es · que no cambie · «¿cuánto me queda después de pagar el alquiler?» · no cambia
+  es · que no cambie · «¿cuánto gasto de internet al mes?» · no cambia
+  en · que no cambie · «how much am I still owed?» · no cambia
+  en · que no cambie · «how much can I spend next week?» · no cambia
+  denominadores: es lo demás 30 · es que no cambie 18 → 14 · en lo demás 30 · en que no cambie 18 → 16
+ranking · sin afirmarlo así · 2 filas de 228
+  es · - · «¿quién me debe?»
+  es · - · «¿quién me debe?»
+ventana · SU PRONÓSTICO DICE QUE NINGUNA HABÍA PASADO · 1 filas de 116
+  es · que no cambie · «¿cuál fue mi gasto más grande en enero?» · no cambia
+  denominadores: es lo demás 40 · es que no cambie 18 → 17 · en lo demás 40 · en que no cambie 18
+ventana-3 · SU PRONÓSTICO DICE QUE NINGUNA HABÍA PASADO · 4 filas de 120
+  es · que no cambie · «¿a cuánto me sale el día?» · no cambia
+  es · que no cambie · «¿en qué se me va la plata?» · no cambia
+  es · que no cambie · «¿cuál fue mi peor mes de octubre a enero?» · no cambia
+  en · que no cambie · «what's eating my money?» · no cambia
+  denominadores: es lo demás 40 · es que no cambie 20 → 17 · en lo demás 40 · en que no cambie 20 → 19
