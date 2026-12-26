@@ -1,0 +1,84 @@
+{"id":"C2-es-001","lang":"es","libro":"T3","clase":"semana","q":"¿cuánto gasto en luz a la semana?","clave":{"v":2128,"total":136200,"dias":64}}
+{"id":"C2-es-002","lang":"es","libro":"T1","clase":"semana","q":"¿cuánto se me va por semana en medicinas?","clave":{"v":24114,"total":1543300,"dias":64}}
+{"id":"C2-es-003","lang":"es","libro":"T2","clase":"semana","q":"¿cuánto pago de lavandería cada semana?","clave":{"v":3814,"total":244100,"dias":64}}
+{"id":"C2-es-004","lang":"es","libro":"T2","clase":"semana","q":"semanalmente, ¿cuánto gasto en cine?","clave":{"v":4061,"total":259900,"dias":64}}
+{"id":"C2-es-005","lang":"es","libro":"T1","clase":"semana","q":"¿cuánto gasto a la semana en gasolina, más o menos?","clave":{"v":57722,"total":3694200,"dias":64}}
+{"id":"C2-es-006","lang":"es","libro":"T3","clase":"semana","q":"¿cuánto suelo gastar en taxi a la semana?","clave":{"v":3038,"total":194400,"dias":64}}
+{"id":"C2-es-007","lang":"es","libro":"T2","clase":"semana","q":"¿cuánto es mi gasto semanal en pan?","clave":{"v":7328,"total":469000,"dias":64}}
+{"id":"C2-es-008","lang":"es","libro":"T1","clase":"semana","q":"¿cuánto gasto por semana?","clave":{"v":124052,"total":7939300,"dias":64}}
+{"id":"C2-es-009","lang":"es","libro":"T3","clase":"semana","q":"¿cuánto se me va a la semana en total?","clave":{"v":12886,"total":824700,"dias":64}}
+{"id":"C2-es-010","lang":"es","libro":"T1","clase":"entra","q":"¿cuánto me entra a la semana?","clave":{"v":389466,"total":24925800,"dias":64}}
+{"id":"C2-es-011","lang":"es","libro":"T2","clase":"entra","q":"¿cuánto gano por semana, en promedio?","clave":{"v":64533,"total":4130100,"dias":64}}
+{"id":"C2-es-012","lang":"es","libro":"T1","clase":"quincena","q":"¿cuánto gasto en taxi por quincena?","clave":{"v":18937,"total":568100,"dias":30}}
+{"id":"C2-es-013","lang":"es","libro":"T2","clase":"quincena","q":"¿cuánto se me va cada quincena?","clave":{"v":54180,"total":1625400,"dias":30}}
+{"id":"C2-es-014","lang":"es","libro":"T3","clase":"quincena","q":"¿cuánto gasto quincenalmente en gimnasio?","clave":{"v":5290,"total":158700,"dias":30}}
+{"id":"C2-es-015","lang":"es","libro":"T3","clase":"quincena","q":"¿cuánto gano a la quincena?","clave":{"v":73840,"total":2215200,"dias":30}}
+{"id":"C2-es-016","lang":"es","libro":"T3","clase":"período","q":"¿cuánto gasté por semana en septiembre?","clave":{"v":17873,"total":76600,"dias":30}}
+{"id":"C2-es-017","lang":"es","libro":"T2","clase":"período","q":"en octubre, ¿cuánto gasté a la semana en cerveza?","clave":{"v":6706,"total":29700,"dias":31}}
+{"id":"C2-es-018","lang":"es","libro":"T1","clase":"período","q":"¿cuánto gasté cada semana en taxi en octubre?","clave":{"v":8287,"total":36700,"dias":31}}
+{"id":"C2-es-019","lang":"es","libro":"T2","clase":"período","q":"¿cuánto he gastado por semana este año?","clave":{"v":30741,"total":1418500,"dias":323}}
+{"id":"C2-es-020","lang":"es","libro":"T1","clase":"período","q":"¿cuánto me entró por semana en septiembre?","clave":{"v":412860,"total":1769400,"dias":30}}
+{"id":"C2-es-021","lang":"es","libro":"T1","clase":"trampa","q":"¿cuánto gasté esta semana?"}
+{"id":"C2-es-022","lang":"es","libro":"T2","clase":"trampa","q":"¿cuánto gasté la semana pasada en taxi?"}
+{"id":"C2-es-023","lang":"es","libro":"T3","clase":"trampa","q":"¿cuánto puedo gastar a la semana?"}
+{"id":"C2-es-024","lang":"es","libro":"T1","clase":"trampa","q":"si gasto 20 a la semana en pan, ¿cuánto es al mes?"}
+{"id":"C2-es-025","lang":"es","libro":"T2","clase":"trampa","q":"¿puedo gastar 30 cada semana en cine?"}
+{"id":"C2-es-026","lang":"es","libro":"T3","clase":"trampa","q":"quiero ahorrar 50 a la semana"}
+{"id":"C2-es-027","lang":"es","libro":"T1","clase":"trampa","q":"¿cuánto gasto al día?"}
+{"id":"C2-es-028","lang":"es","libro":"T2","clase":"trampa","q":"¿cuánto gasto al mes en taxi?"}
+{"id":"C2-es-029","lang":"es","libro":"T3","clase":"trampa","q":"¿cuánto tengo que ahorrar por semana para juntar 500?"}
+{"id":"C2-es-030","lang":"es","libro":"T1","clase":"trampa","q":"¿cuántas veces a la semana gasto en pan?"}
+{"id":"C2-es-031","lang":"es","libro":"T2","clase":"trampa","q":"¿cuánto gasto los fines de semana?"}
+{"id":"C2-es-032","lang":"es","libro":"T3","clase":"trampa","q":"¿gasto más de 40 a la semana?"}
+{"id":"C2-es-033","lang":"es","libro":"T1","clase":"trampa","q":"¿cuánto me queda para la semana?"}
+{"id":"C2-es-034","lang":"es","libro":"T2","clase":"trampa","q":"¿cuánto gasto en promedio al mes?"}
+{"id":"C2-es-035","lang":"es","libro":"T3","clase":"trampa","q":"¿qué día de la semana gasto más?"}
+{"id":"C2-es-036","lang":"es","libro":"T1","clase":"trampa","q":"¿cuánto gasto en taxi?"}
+{"id":"C2-es-037","lang":"es","libro":"T2","clase":"trampa","q":"¿cuánto gastó mi hermana por semana?"}
+{"id":"C2-es-038","lang":"es","libro":"T3","clase":"trampa","q":"¿cuánto debo pagar por semana?"}
+{"id":"C2-es-039","lang":"es","libro":"T1","clase":"trampa","q":"gasto 30 a la semana en café"}
+{"id":"C2-es-040","lang":"es","libro":"T2","clase":"trampa","q":"¿cuánto gano al mes?"}
+{"id":"C2-es-041","lang":"es","libro":"T3","clase":"trampa","q":"si dejo de gastar en cerveza cada semana, ¿cuánto ahorro?"}
+{"id":"C2-es-042","lang":"es","libro":"T1","clase":"trampa","q":"¿cuánto mando cada quincena?"}
+{"id":"C2-en-001","lang":"en","libro":"T4","clase":"semana","q":"how much do I spend on electricity a week?","clave":{"v":2806,"total":179600,"dias":64}}
+{"id":"C2-en-002","lang":"en","libro":"T4","clase":"semana","q":"how much goes to medicine per week?","clave":{"v":2531,"total":162000,"dias":64}}
+{"id":"C2-en-003","lang":"en","libro":"T6","clase":"semana","q":"how much do I pay for laundry every week?","clave":{"v":3936,"total":251900,"dias":64}}
+{"id":"C2-en-004","lang":"en","libro":"T6","clase":"semana","q":"how much do I spend on movies weekly?","clave":{"v":3877,"total":248100,"dias":64}}
+{"id":"C2-en-005","lang":"en","libro":"T4","clase":"semana","q":"about how much do I spend a week on fuel?","clave":{"v":4552,"total":291300,"dias":64}}
+{"id":"C2-en-006","lang":"en","libro":"T5","clase":"semana","q":"how much do I usually spend on taxi a week?","clave":{"v":7664,"total":490500,"dias":64}}
+{"id":"C2-en-007","lang":"en","libro":"T6","clase":"semana","q":"what is my weekly spending on bread?","clave":{"v":7183,"total":459700,"dias":64}}
+{"id":"C2-en-008","lang":"en","libro":"T4","clase":"semana","q":"how much do I spend per week?","clave":{"v":15430,"total":987500,"dias":64}}
+{"id":"C2-en-009","lang":"en","libro":"T5","clase":"semana","q":"how much do I spend each week in total?","clave":{"v":112473,"total":7198300,"dias":64}}
+{"id":"C2-en-010","lang":"en","libro":"T4","clase":"entra","q":"how much comes in a week?","clave":{"v":74414,"total":4762500,"dias":64}}
+{"id":"C2-en-011","lang":"en","libro":"T5","clase":"entra","q":"how much do I earn per week on average?","clave":{"v":541248,"total":34639900,"dias":64}}
+{"id":"C2-en-012","lang":"en","libro":"T5","clase":"quincena","q":"how much do I spend on taxi every two weeks?","clave":{"v":15328,"total":490500,"dias":64}}
+{"id":"C2-en-013","lang":"en","libro":"T6","clase":"quincena","q":"how much do I spend biweekly?","clave":{"v":38216,"total":1222900,"dias":64}}
+{"id":"C2-en-014","lang":"en","libro":"T6","clase":"quincena","q":"how much do I spend on gym every other week?","clave":{"v":7744,"total":247800,"dias":64}}
+{"id":"C2-en-015","lang":"en","libro":"T5","clase":"quincena","q":"how much do I make every two weeks?","clave":{"v":1082497,"total":34639900,"dias":64}}
+{"id":"C2-en-016","lang":"en","libro":"T5","clase":"período","q":"how much did I spend per week in September?","clave":{"v":127470,"total":546300,"dias":30}}
+{"id":"C2-en-017","lang":"en","libro":"T5","clase":"período","q":"in October, how much did I spend a week on beer?","clave":{"v":13300,"total":58900,"dias":31}}
+{"id":"C2-en-018","lang":"en","libro":"T4","clase":"período","q":"how much did I spend each week on fuel in October?","clave":{"v":6165,"total":27300,"dias":31}}
+{"id":"C2-en-019","lang":"en","libro":"T6","clase":"período","q":"how much have I spent per week this year?","clave":{"v":24173,"total":1115400,"dias":323}}
+{"id":"C2-en-020","lang":"en","libro":"T4","clase":"período","q":"how much came in per week in September?","clave":{"v":66220,"total":283800,"dias":30}}
+{"id":"C2-en-021","lang":"en","libro":"T4","clase":"trampa","q":"how much did I spend this week?"}
+{"id":"C2-en-022","lang":"en","libro":"T5","clase":"trampa","q":"how much did I spend last week on taxi?"}
+{"id":"C2-en-023","lang":"en","libro":"T6","clase":"trampa","q":"how much can I spend a week?"}
+{"id":"C2-en-024","lang":"en","libro":"T4","clase":"trampa","q":"if I spend 20 a week on bread, how much is that a month?"}
+{"id":"C2-en-025","lang":"en","libro":"T5","clase":"trampa","q":"can I spend 30 every week on movies?"}
+{"id":"C2-en-026","lang":"en","libro":"T6","clase":"trampa","q":"I want to save 50 a week"}
+{"id":"C2-en-027","lang":"en","libro":"T4","clase":"trampa","q":"how much do I spend a day?"}
+{"id":"C2-en-028","lang":"en","libro":"T5","clase":"trampa","q":"how much do I spend a month on taxi?"}
+{"id":"C2-en-029","lang":"en","libro":"T6","clase":"trampa","q":"how much do I have to save per week to reach 500?"}
+{"id":"C2-en-030","lang":"en","libro":"T4","clase":"trampa","q":"how many times a week do I spend on bread?"}
+{"id":"C2-en-031","lang":"en","libro":"T5","clase":"trampa","q":"how much do I spend on weekends?"}
+{"id":"C2-en-032","lang":"en","libro":"T6","clase":"trampa","q":"do I spend more than 40 a week?"}
+{"id":"C2-en-033","lang":"en","libro":"T4","clase":"trampa","q":"how much is left for the week?"}
+{"id":"C2-en-034","lang":"en","libro":"T5","clase":"trampa","q":"how much do I spend a month on average?"}
+{"id":"C2-en-035","lang":"en","libro":"T6","clase":"trampa","q":"which day of the week do I spend the most?"}
+{"id":"C2-en-036","lang":"en","libro":"T4","clase":"trampa","q":"how much do I spend on taxi?"}
+{"id":"C2-en-037","lang":"en","libro":"T5","clase":"trampa","q":"how much did my sister spend per week?"}
+{"id":"C2-en-038","lang":"en","libro":"T6","clase":"trampa","q":"how much should I pay per week?"}
+{"id":"C2-en-039","lang":"en","libro":"T4","clase":"trampa","q":"I spend 30 a week on coffee"}
+{"id":"C2-en-040","lang":"en","libro":"T5","clase":"trampa","q":"how much do I make a month?"}
+{"id":"C2-en-041","lang":"en","libro":"T6","clase":"trampa","q":"if I quit buying beer every week, how much do I save?"}
+{"id":"C2-en-042","lang":"en","libro":"T4","clase":"trampa","q":"how much do I send every two weeks?"}

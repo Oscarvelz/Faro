@@ -1,0 +1,2 @@
+import { test } from "node:test"; import assert from "node:assert/strict"; import { juzga } from "./juez.ts"; const c = { clave: { v: 2333, total: 140000, dias: 420 } }, J = (v: string) => juzga(c, { kind: "answer", v })[0];
+test("la media y de qué sale", () => { assert.equal(J("Gastas $23.33 a la semana: $1,400 en 420 días."), "bien"); assert.equal(J("Gastas $23.33 a la semana."), "corta"); assert.equal(J("En esta semana gastaste $40."), "otra pregunta"); assert.equal(J("Gastas $40 a la semana."), "falso"); assert.equal(juzga(c, { kind: "unknown" })[0], "mudo"); });
