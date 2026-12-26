@@ -1,0 +1,391 @@
+[
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "que",
+   "a": "2027-02-08",
+   "b": "2027-02-14",
+   "dice": "semana pasada|last week",
+   "top": [
+    [
+     "Transporte",
+     92
+    ],
+    [
+     "Personales",
+     90
+    ],
+    [
+     "Gastos hormiga",
+     88
+    ]
+   ],
+   "tot": 270
+  },
+  "r": {
+   "kind": "answer",
+   "v": "La semana pasada gastaste $270. Por categoría: Transporte, $92; Personales, $90; Gastos hormiga, $88."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "que",
+   "a": "2027-02-08",
+   "b": "2027-02-14",
+   "dice": "semana pasada|last week",
+   "top": [
+    [
+     "Transporte",
+     92
+    ],
+    [
+     "Personales",
+     90
+    ],
+    [
+     "Gastos hormiga",
+     88
+    ]
+   ],
+   "tot": 270
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Del 8 al 14 de febrero de 2027 gastaste $270. Por categoría: Transporte, $92; Personales, $90; Gastos hormiga, $88."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "que",
+   "a": "2027-02-08",
+   "b": "2027-02-14",
+   "dice": "semana pasada|last week",
+   "top": [
+    [
+     "Transporte",
+     92
+    ],
+    [
+     "Personales",
+     90
+    ],
+    [
+     "Gastos hormiga",
+     88
+    ]
+   ],
+   "tot": 270
+  },
+  "r": {
+   "kind": "answer",
+   "v": "En la semana pasada tienes 3 movimientos de salida, que suman $270."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "que",
+   "a": "2027-02-08",
+   "b": "2027-02-14",
+   "dice": "semana pasada|last week",
+   "top": [
+    [
+     "Transporte",
+     92
+    ],
+    [
+     "Personales",
+     90
+    ],
+    [
+     "Gastos hormiga",
+     88
+    ]
+   ],
+   "tot": 270
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Este mes, tu mayor gasto es Gastos hormiga: $264."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "que",
+   "a": "2027-02-08",
+   "b": "2027-02-14",
+   "dice": "semana pasada|last week",
+   "top": [
+    [
+     "Transporte",
+     92
+    ],
+    [
+     "Personales",
+     90
+    ],
+    [
+     "Gastos hormiga",
+     88
+    ]
+   ],
+   "tot": 270
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Gastaste $270: Transporte, $92; Personales, $90; Gastos hormiga, $88."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "mayor",
+   "a": "2027-02-08",
+   "b": "2027-02-14",
+   "dice": "semana pasada|last week",
+   "top": [
+    [
+     "Transporte",
+     92
+    ],
+    [
+     "Personales",
+     90
+    ],
+    [
+     "Gastos hormiga",
+     88
+    ]
+   ],
+   "tot": 270
+  },
+  "r": {
+   "kind": "answer",
+   "v": "La categoría que más se llevó la semana pasada fue Transporte: $92 de $270."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "mayor",
+   "a": "2027-02-08",
+   "b": "2027-02-14",
+   "dice": "semana pasada|last week",
+   "top": [
+    [
+     "Transporte",
+     92
+    ],
+    [
+     "Personales",
+     90
+    ],
+    [
+     "Gastos hormiga",
+     88
+    ]
+   ],
+   "tot": 270
+  },
+  "r": {
+   "kind": "answer",
+   "v": "La semana pasada, Personales: $90."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "menos",
+   "a": "2027-02-08",
+   "b": "2027-02-14",
+   "dice": "semana pasada|last week",
+   "top": [
+    [
+     "Gastos hormiga",
+     88
+    ],
+    [
+     "Personales",
+     90
+    ],
+    [
+     "Transporte",
+     92
+    ]
+   ],
+   "tot": 270
+  },
+  "r": {
+   "kind": "answer",
+   "v": "La semana pasada, donde menos gastaste fue Gastos hormiga: $88 de $270."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "menos",
+   "a": "2027-02-08",
+   "b": "2027-02-14",
+   "dice": "semana pasada|last week",
+   "top": [
+    [
+     "Gastos hormiga",
+     88
+    ],
+    [
+     "Personales",
+     90
+    ],
+    [
+     "Transporte",
+     92
+    ]
+   ],
+   "tot": 270
+  },
+  "r": {
+   "kind": "answer",
+   "v": "La semana pasada gastaste $270: Transporte, $92; Gastos hormiga, $88."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "menos",
+   "a": "2027-02-08",
+   "b": "2027-02-14",
+   "dice": "semana pasada|last week",
+   "top": [
+    [
+     "Gastos hormiga",
+     88
+    ],
+    [
+     "Personales",
+     90
+    ],
+    [
+     "Transporte",
+     92
+    ]
+   ],
+   "tot": 270
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Gastos hormiga, $88."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "menos",
+   "a": "2027-02-08",
+   "b": "2027-02-14",
+   "dice": "semana pasada|last week",
+   "top": [
+    [
+     "Gastos hormiga",
+     88
+    ],
+    [
+     "Personales",
+     90
+    ],
+    [
+     "Transporte",
+     92
+    ]
+   ],
+   "tot": 270
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Este mes, tu mayor gasto es Gastos hormiga: $264."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "menos",
+   "a": "2027-02-08",
+   "b": "2027-02-14",
+   "dice": "semana pasada|last week",
+   "top": [
+    [
+     "Gastos hormiga",
+     88
+    ],
+    [
+     "Personales",
+     90
+    ],
+    [
+     "Transporte",
+     92
+    ]
+   ],
+   "tot": 270
+  },
+  "r": {
+   "kind": "answer",
+   "v": "No sé."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "en",
+  "clave": {
+   "t": "que",
+   "a": "2027-02-08",
+   "b": "2027-02-14",
+   "dice": "semana pasada|last week",
+   "top": [
+    [
+     "Transporte",
+     92
+    ],
+    [
+     "Personales",
+     90
+    ],
+    [
+     "Gastos hormiga",
+     88
+    ]
+   ],
+   "tot": 270
+  },
+  "r": {
+   "kind": "unknown"
+  },
+  "mano": "mudo"
+ }
+]

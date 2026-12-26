@@ -1,0 +1,11 @@
+# Sello A · 2026-12-26T09:03:39Z · palabras, reglas, verdad, juez y examen; sin nada escrito de la pieza
+46aac0b9643828dabb2ca332d909517a77875bf7985eb21e38eb8174d8c0c121  REGLAS.md
+1b00cdef3ce9b27aafb21d0dc81c1e0d7b315f9bdbb36b051944b2fd612aa9e2  palabras.ts
+20a3e9c88384d39908a8ac94a56c7bd743873c520d3c403490f48a19e1c0a64c  verdad.ts
+007dcb2b474caa8bbad569f37b584e1bdb0d3ecc831e0dd71fab0f6960343e9d  juez.ts
+4a3c9ac64b6d8f2df2b73fd4da0193f49f5cab4110ac348cfd5169aefb77f1c6  juicio/a-mano.json
+db726d8596dc4a42c9f0c5af257f0335a226401c96985979f6484f2d53cdc4e3  examen/armar.ts
+21151609ea2e05fc3394f80a0467705caee4e0bcc7504c9928dd689ecd2afd92  examen/examen.jsonl
+e05d4329c187f398db8403153babdb85cc51f2ff5a4e646da2f37013e70b0c62  veta.json
+29d4f5feafb72315ecba367555746f113dd04271747538765a013b2a190f4af3  ../en-que/verdad.ts
+be5cd948502eb82331652b0054b74e5c6eed1b57bdb99d2d7a8d0cb4d9121cce  ../en-que/juez.ts
