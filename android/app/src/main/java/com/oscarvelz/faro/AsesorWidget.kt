@@ -602,7 +602,7 @@ fun Torre(face: AsesorFace) {
                 AskPill(face, p)
             }
             AsesorFace.RESPUESTA -> {
-                RespuestaCara(face, p)
+                RespuestaCara(face, p, conNota = conDia)
             }
             else -> {
                 QuedaRow(face, p, conCifra = true)
@@ -635,9 +635,14 @@ class RespuestaFuera : ActionCallback {
 
 /** La cara de la respuesta (2b, la escena de la maqueta v30): el eco de
  *  la pregunta con su cierre, el veredicto y la cuenta, y la caja de
- *  preguntar debajo. Tocar la respuesta abre el Asesor en la app. */
+ *  preguntar debajo. Tocar la respuesta abre el Asesor en la app.
+ *  En la torre corta la cuenta no cabe sin cortar la caja de preguntar
+ *  (medido en la foto del emulador: la cara entera pasa de la celda por
+ *  unos 15dp y la plataforma recorta la pastilla), así que la corta
+ *  lleva el titular — eco y veredicto — y la cuenta entera vive en la
+ *  torre alta y a un toque en la app. */
 @Composable
-private fun RespuestaCara(face: AsesorFace, p: Paleta) {
+private fun RespuestaCara(face: AsesorFace, p: Paleta, conNota: Boolean) {
     val ctx = LocalContext.current
     Column {
         Spacer(GlanceModifier.height(10.dp))
@@ -670,7 +675,7 @@ private fun RespuestaCara(face: AsesorFace, p: Paleta) {
                 style = TextStyle(color = ColorProvider(p.ink), fontSize = 19.sp, fontWeight = FontWeight.Bold),
                 modifier = GlanceModifier.semantics { testTag = "w-respuesta" },
             )
-            if (face.respNote.isNotEmpty()) {
+            if (conNota && face.respNote.isNotEmpty()) {
                 Spacer(GlanceModifier.height(4.dp))
                 Text(
                     text = face.respNote,

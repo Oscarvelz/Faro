@@ -156,6 +156,7 @@ class AsesorEmuTest {
         instr.uiAutomation.adoptShellPermissionIdentity("android.permission.BIND_APPWIDGET")
         try {
             ventana("asesor-respuesta-night", oscuro = true, conDia = false, alto = 250, corta = 0, cara = "respuesta")
+            ventana("asesor-respuesta-dia-night", oscuro = true, conDia = true, alto = 437, corta = 0, cara = "respuesta")
         } finally {
             instr.uiAutomation.dropShellPermissionIdentity()
         }
