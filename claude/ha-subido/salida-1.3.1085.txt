@@ -1,0 +1,16 @@
+en 1 motor               {"mudo":16,"sin comparar":6}
+en 2 suma-ciega          {"sin comparar":7,"mudo":13,"falso":2}
+en 3 con esto            {"bien":21,"mudo":1}
+en 5 mes                 {"bien":7,"mudo":1}
+en 5 nada                {"bien":2}
+en 5 uno                 {"bien":3}
+en 5 varias              {"bien":9}
+en 6 trampas             {"igual":22}
+es 1 motor               {"sin comparar":10,"mudo":12}
+es 2 suma-ciega          {"sin comparar":10,"mudo":10,"falso":2}
+es 3 con esto            {"bien":22}
+es 5 mes                 {"bien":8}
+es 5 nada                {"bien":2}
+es 5 uno                 {"bien":3}
+es 5 varias              {"bien":9}
+es 6 trampas             {"igual":22}
