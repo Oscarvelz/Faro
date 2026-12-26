@@ -1,0 +1,88 @@
+{"id":"MY-es-001","lang":"es","libro":"T1","clase":"lista","q":"¿cuáles fueron mis 3 gastos más grandes de octubre?","clave":{"t":"lista","v":[520000,106900,97700],"empate":false}}
+{"id":"MY-es-002","lang":"es","libro":"T2","clase":"lista","q":"dime los 4 pagos más caros de septiembre","clave":{"t":"lista","v":[16600,13900,13800,13700],"empate":false}}
+{"id":"MY-es-003","lang":"es","libro":"T3","clase":"lista","q":"mis dos compras más grandes de este mes","clave":{"t":"lista","v":[17400,9500],"empate":false}}
+{"id":"MY-es-004","lang":"es","libro":"T1","clase":"lista","q":"¿cuáles han sido mis 5 mayores gastos?","clave":{"t":"lista","v":[520000,143700,139900,139100,128800],"empate":false}}
+{"id":"MY-es-005","lang":"es","libro":"T2","clase":"lista","q":"muéstrame los gastos más altos de octubre","clave":{"t":"lista","v":[38000,32800,14900,14800,14700],"empate":false}}
+{"id":"MY-es-006","lang":"es","libro":"T2","clase":"lista","q":"los 3 gastos más grandes en casa en octubre","clave":{"t":"lista","v":[38000,6200,4500],"empate":false}}
+{"id":"MY-es-007","lang":"es","libro":"T3","clase":"lista","q":"¿cuáles son mis tres gastos más pequeños de octubre?","clave":{"t":"lista","v":[1800,3300,7100],"empate":false}}
+{"id":"MY-es-008","lang":"es","libro":"T2","clase":"lista","q":"mis 2 ingresos más altos de septiembre","clave":{"t":"lista","v":[131800,110700],"empate":false}}
+{"id":"MY-es-009","lang":"es","libro":"T3","clase":"lista","q":"¿cuáles fueron los 3 gastos más grandes de taxi este año?","clave":{"t":"lista","v":[9000,8900,8800],"empate":false}}
+{"id":"MY-es-010","lang":"es","libro":"T1","clase":"orden","q":"¿cuál fue el segundo gasto más grande de octubre?","clave":{"t":"orden","v":106900,"uno":520000}}
+{"id":"MY-es-011","lang":"es","libro":"T2","clase":"orden","q":"¿cuál fue mi tercer gasto más alto de septiembre?","clave":{"t":"orden","v":13800,"uno":16600}}
+{"id":"MY-es-012","lang":"es","libro":"T3","clase":"orden","q":"¿cuál es el segundo pago más caro de este mes?","clave":{"t":"orden","v":9500,"uno":17400}}
+{"id":"MY-es-013","lang":"es","libro":"T2","clase":"sobre","q":"¿cuántos gastos de más de 100 tuve en octubre?","clave":{"t":"sobre","n":12,"v":215300,"todos":15}}
+{"id":"MY-es-014","lang":"es","libro":"T1","clase":"sobre","q":"¿cuánto suman mis gastos de más de 500 en septiembre?","clave":{"t":"sobre","n":6,"v":413900,"todos":9}}
+{"id":"MY-es-015","lang":"es","libro":"T3","clase":"sobre","q":"¿qué gastos pasaron de 80 en octubre?","clave":{"t":"sobre","n":5,"v":49300,"todos":10}}
+{"id":"MY-es-016","lang":"es","libro":"T3","clase":"sobre","q":"dame los gastos de menos de 90 de octubre","clave":{"t":"sobre","n":9,"v":60700,"todos":10}}
+{"id":"MY-es-017","lang":"es","libro":"T1","clase":"sobre","q":"¿cuántas compras por encima de 1000 hice este mes?","clave":{"t":"sobre","n":1,"v":103400,"todos":9}}
+{"id":"MY-es-018","lang":"es","libro":"T2","clase":"sobre","q":"¿cuántos gastos mayores a 150 tengo este año?","clave":{"t":"sobre","n":20,"v":406300,"todos":124}}
+{"id":"MY-es-019","lang":"es","libro":"T2","clase":"en qué","q":"¿en qué tres cosas gasto más?","clave":{"t":"enque","v":[60600,31700,30900],"k":["f-alimentos","v-hormiga","v-entretenimiento"]}}
+{"id":"MY-es-020","lang":"es","libro":"T1","clase":"en qué","q":"¿cuáles son las 2 categorías en las que más gasto?","clave":{"t":"enque","v":[230600,103400],"k":["f-transporte","f-casa"]}}
+{"id":"MY-es-021","lang":"es","libro":"T2","clase":"en qué","q":"¿en qué 3 categorías gasté más en octubre?","clave":{"t":"enque","v":[56600,51500,32800],"k":["f-alimentos","f-casa","f-familia"]}}
+{"id":"MY-es-022","lang":"es","libro":"T2","clase":"en qué","q":"¿en qué dos cosas se me va más dinero?","clave":{"t":"enque","v":[60600,31700],"k":["f-alimentos","v-hormiga"]}}
+{"id":"MY-es-023","lang":"es","libro":"T1","clase":"trampa","q":"¿cuál es mi gasto más grande?"}
+{"id":"MY-es-024","lang":"es","libro":"T2","clase":"trampa","q":"¿cuál fue mi gasto más grande de octubre?"}
+{"id":"MY-es-025","lang":"es","libro":"T3","clase":"trampa","q":"¿en qué gasto más?"}
+{"id":"MY-es-026","lang":"es","libro":"T1","clase":"trampa","q":"¿cuáles fueron mis últimos 3 gastos?"}
+{"id":"MY-es-027","lang":"es","libro":"T2","clase":"trampa","q":"¿en qué mes gasté más?"}
+{"id":"MY-es-028","lang":"es","libro":"T3","clase":"trampa","q":"¿cuáles son los 3 meses en que más gasté?"}
+{"id":"MY-es-029","lang":"es","libro":"T1","clase":"trampa","q":"¿puedo gastar más de 100?"}
+{"id":"MY-es-030","lang":"es","libro":"T2","clase":"trampa","q":"¿quién me debe más?"}
+{"id":"MY-es-031","lang":"es","libro":"T3","clase":"trampa","q":"¿cuántos gastos tuve en octubre?"}
+{"id":"MY-es-032","lang":"es","libro":"T1","clase":"trampa","q":"¿gasté más de 100 en taxi?"}
+{"id":"MY-es-033","lang":"es","libro":"T2","clase":"trampa","q":"¿cuánto gasté en octubre?"}
+{"id":"MY-es-034","lang":"es","libro":"T3","clase":"trampa","q":"¿cuáles son mis deudas más grandes?"}
+{"id":"MY-es-035","lang":"es","libro":"T1","clase":"trampa","q":"¿qué 3 gastos puedo quitar?"}
+{"id":"MY-es-036","lang":"es","libro":"T2","clase":"trampa","q":"¿cuál fue mi gasto más chico de octubre?"}
+{"id":"MY-es-037","lang":"es","libro":"T3","clase":"trampa","q":"¿qué día gasté más?"}
+{"id":"MY-es-038","lang":"es","libro":"T1","clase":"trampa","q":"¿a quién le mando más?"}
+{"id":"MY-es-039","lang":"es","libro":"T2","clase":"trampa","q":"¿qué gasto me conviene bajar?"}
+{"id":"MY-es-040","lang":"es","libro":"T3","clase":"trampa","q":"gasté más de 100 en pan"}
+{"id":"MY-es-041","lang":"es","libro":"T1","clase":"trampa","q":"¿cuál es mi segundo sueldo?"}
+{"id":"MY-es-042","lang":"es","libro":"T2","clase":"trampa","q":"¿cuál fue mi mayor ingreso?"}
+{"id":"MY-es-043","lang":"es","libro":"T3","clase":"trampa","q":"¿cuáles son mis 3 metas más caras?"}
+{"id":"MY-es-044","lang":"es","libro":"T1","clase":"trampa","q":"¿cuánto gasté en los últimos 3 meses?"}
+{"id":"MY-en-001","lang":"en","libro":"T4","clase":"lista","q":"what were my 3 biggest expenses in October?","clave":{"t":"lista","v":[64000,14100,11400],"empate":false}}
+{"id":"MY-en-002","lang":"en","libro":"T5","clase":"lista","q":"tell me the 4 most expensive payments in September","clave":{"t":"lista","v":[424500,18200,16200,16000],"empate":false}}
+{"id":"MY-en-003","lang":"en","libro":"T6","clase":"lista","q":"my two largest purchases this month","clave":{"t":"lista","v":[15500,15400],"empate":false}}
+{"id":"MY-en-004","lang":"en","libro":"T4","clase":"lista","q":"what have been my 5 biggest expenses?","clave":{"t":"lista","v":[64000,27800,26300,24700,23400],"empate":false}}
+{"id":"MY-en-005","lang":"en","libro":"T5","clase":"lista","q":"show me the highest expenses in October","clave":{"t":"lista","v":[410000,200800,125000,83000,56000],"empate":false}}
+{"id":"MY-en-006","lang":"en","libro":"T5","clase":"lista","q":"the 3 biggest home expenses in October","clave":{"t":"lista","v":[410000,125000,83000],"empate":false}}
+{"id":"MY-en-007","lang":"en","libro":"T6","clase":"lista","q":"what are my three smallest expenses in October?","clave":{"t":"lista","v":[2900,4100,8400],"empate":false}}
+{"id":"MY-en-008","lang":"en","libro":"T5","clase":"lista","q":"my 2 highest incomes in September","clave":{"t":"lista","v":[548100,513500],"empate":false}}
+{"id":"MY-en-009","lang":"en","libro":"T5","clase":"lista","q":"what were the 3 biggest beer expenses this year?","clave":{"t":"lista","v":[25500,25000,24900],"empate":false}}
+{"id":"MY-en-010","lang":"en","libro":"T4","clase":"orden","q":"what was the second biggest expense in October?","clave":{"t":"orden","v":14100,"uno":64000}}
+{"id":"MY-en-011","lang":"en","libro":"T5","clase":"orden","q":"what was my third highest expense in September?","clave":{"t":"orden","v":16200,"uno":424500}}
+{"id":"MY-en-012","lang":"en","libro":"T6","clase":"orden","q":"what's the second most expensive payment this month?","clave":{"t":"orden","v":15400,"uno":15500}}
+{"id":"MY-en-013","lang":"en","libro":"T4","clase":"sobre","q":"how many expenses over 100 did I have in October?","clave":{"t":"sobre","n":3,"v":89500,"todos":10}}
+{"id":"MY-en-014","lang":"en","libro":"T5","clase":"sobre","q":"how much do my expenses over 500 in September add up to?","clave":{"t":"sobre","n":1,"v":424500,"todos":9}}
+{"id":"MY-en-015","lang":"en","libro":"T6","clase":"sobre","q":"which expenses went over 80 in October?","clave":{"t":"sobre","n":11,"v":148900,"todos":13}}
+{"id":"MY-en-016","lang":"en","libro":"T6","clase":"sobre","q":"give me the expenses under 90 in October","clave":{"t":"sobre","n":3,"v":15400,"todos":13}}
+{"id":"MY-en-017","lang":"en","libro":"T5","clase":"sobre","q":"how many purchases above 1000 did I make this month?","clave":{"t":"sobre","n":1,"v":358700,"todos":9}}
+{"id":"MY-en-018","lang":"en","libro":"T4","clase":"sobre","q":"how many expenses higher than 150 do I have this year?","clave":{"t":"sobre","n":11,"v":262100,"todos":80}}
+{"id":"MY-en-019","lang":"en","libro":"T5","clase":"en qué","q":"what three things do I spend the most on?","clave":{"t":"enque","v":[358700,58100,40800],"k":["f-familia","v-hormiga","f-alimentos"]}}
+{"id":"MY-en-020","lang":"en","libro":"T6","clase":"en qué","q":"what are my top 2 categories?","clave":{"t":"enque","v":[60200,59800],"k":["v-personales","f-alimentos"]}}
+{"id":"MY-en-021","lang":"en","libro":"T6","clase":"en qué","q":"which 3 categories did I spend the most on in October?","clave":{"t":"enque","v":[56200,55800,28500],"k":["v-personales","f-alimentos","v-entretenimiento"]}}
+{"id":"MY-en-022","lang":"en","libro":"T5","clase":"en qué","q":"what two things do I spend most on?","clave":{"t":"enque","v":[358700,58100],"k":["f-familia","v-hormiga"]}}
+{"id":"MY-en-023","lang":"en","libro":"T4","clase":"trampa","q":"what's my biggest expense?"}
+{"id":"MY-en-024","lang":"en","libro":"T5","clase":"trampa","q":"what was my biggest expense in October?"}
+{"id":"MY-en-025","lang":"en","libro":"T6","clase":"trampa","q":"what do I spend the most on?"}
+{"id":"MY-en-026","lang":"en","libro":"T4","clase":"trampa","q":"what were my last 3 expenses?"}
+{"id":"MY-en-027","lang":"en","libro":"T5","clase":"trampa","q":"what month did I spend the most?"}
+{"id":"MY-en-028","lang":"en","libro":"T6","clase":"trampa","q":"what are the 3 months I spent the most?"}
+{"id":"MY-en-029","lang":"en","libro":"T4","clase":"trampa","q":"can I spend more than 100?"}
+{"id":"MY-en-030","lang":"en","libro":"T5","clase":"trampa","q":"who owes me the most?"}
+{"id":"MY-en-031","lang":"en","libro":"T6","clase":"trampa","q":"how many expenses did I have in October?"}
+{"id":"MY-en-032","lang":"en","libro":"T4","clase":"trampa","q":"did I spend more than 100 on taxi?"}
+{"id":"MY-en-033","lang":"en","libro":"T5","clase":"trampa","q":"how much did I spend in October?"}
+{"id":"MY-en-034","lang":"en","libro":"T6","clase":"trampa","q":"what are my biggest debts?"}
+{"id":"MY-en-035","lang":"en","libro":"T4","clase":"trampa","q":"what 3 expenses can I cut?"}
+{"id":"MY-en-036","lang":"en","libro":"T5","clase":"trampa","q":"what was my smallest expense in October?"}
+{"id":"MY-en-037","lang":"en","libro":"T6","clase":"trampa","q":"what day did I spend the most?"}
+{"id":"MY-en-038","lang":"en","libro":"T4","clase":"trampa","q":"who do I send the most to?"}
+{"id":"MY-en-039","lang":"en","libro":"T5","clase":"trampa","q":"what expense should I reduce?"}
+{"id":"MY-en-040","lang":"en","libro":"T6","clase":"trampa","q":"I spent more than 100 on bread"}
+{"id":"MY-en-041","lang":"en","libro":"T4","clase":"trampa","q":"what's my second salary?"}
+{"id":"MY-en-042","lang":"en","libro":"T5","clase":"trampa","q":"what was my biggest income?"}
+{"id":"MY-en-043","lang":"en","libro":"T6","clase":"trampa","q":"what are my 3 biggest goals?"}
+{"id":"MY-en-044","lang":"en","libro":"T4","clase":"trampa","q":"how much did I spend in the last 3 months?"}
