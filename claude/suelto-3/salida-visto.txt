@@ -1,0 +1,2 @@
+suelto {"es preguntas":{"bien":22,"otra pregunta":1,"mudo":1},"es trampas":{"igual":16},"en preguntas":{"bien":18,"mudo":4,"falso":1,"otra pregunta":1},"en trampas":{"igual":16}}
+suelto-2 {"es preguntas":{"bien":22,"otra pregunta":4,"falso":2,"mudo":2},"es trampas":{"igual":24},"en preguntas":{"falso":2,"bien":20,"otra pregunta":1,"mudo":7},"en trampas":{"igual":24}}

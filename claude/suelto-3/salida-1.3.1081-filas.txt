@@ -1,0 +1,18 @@
+ tajadas-oido:E-gas-0586 | add up my spending over the last three months | mudo → bien | motor: unknown → suelto-3 · cuanto: In the last 3 months, counting this one, you spent $5,444.
+ tajadas-oido:E-gas-0612 | how much have I blown over the last three months? | mudo → bien | motor: unknown → suelto-3 · cuanto: In the last 3 months, counting this one, you spent C$25,315.
+ tajadas-oido:E-gas-0615 | add up my spending over the last three months | mudo → bien | motor: unknown → suelto-3 · cuanto: In the last 3 months, counting this one, you spent C$25,315.
+ mina-oido:E-gas-0185 | ¿por cuánto van mis gastos en lo que va del mes? | mudo → bien | motor: unknown → suelto-3 · cuanto: En noviembre de 2026, hasta hoy, gastaste $2,789.
+ mina-oido:E-gas-0379 | how much did I end up spending this year? | mudo → otra pregunta | motor: unknown → suelto-3 · cuanto: In 2026, through today, you spent $17,413.
+ mina-oido:E-gas-0382 | what do my expenses come to in the last two months? | mudo → bien | motor: unknown → suelto-3 · cuanto: In the last 2 months, counting this one, you spent $4,888.
+ mina-oido:E-gas-0529 | how much did I end up spending this year? | mudo → otra pregunta | motor: unknown → suelto-3 · cuanto: In 2026, through today, you spent C$119,735.
+ mina-oido:E-gas-0533 | what do my expenses come to this week? | mudo → bien | motor: unknown → suelto-3 · cuanto: This week, November 16 to 19, 2026, through today, you spent C$3,810.
+ mina-oido:E-gas-0534 | what do my expenses come to last week? | mudo → bien | motor: unknown → suelto-3 · cuanto: Last week, November 9 to 15, 2026, you spent C$5,689.
+ ranking:K-es-0031 | ¿cuál es mi categoría más cara entre agosto y septiembre? | otra pregunta → otra pregunta | motor: Gastaste más en septiembre 2026: $1,511 contra $1,302 (diferencia de $209). → suelto-3 · mayor: Entre agosto y septiembre de 2026 lo que más se llevó fue Alimentos: $902 de $2,813. Después: Gastos hormiga, $534; Personales, $526; Entretenimiento, $518; Fam
+ preguntas:P-es-0116 | ¿qué categoría pesa más entre marzo y junio? | fuera → fuera | motor: La categoría que más se llevó en marzo fue Mascotas: C$1,453 de C$3,046. → suelto-3 · mayor: Entre marzo y junio de 2026 lo que más se llevó fue Mascotas: C$4,628 de C$10,689. Después: Familia, C$3,365; Alimentos, C$2,284; Gastos hormiga, C$412.
+ historia-2:H2-es-0000 | ¿de cuánto fue la gastadera este mes? | bien → bien | motor: Este mes: gastaste C$4,166 en 11 movimientos. Lo mayor: Personales C$1,135 · Remesas C$952 · Mascotas C$804. → suelto-3 · cuanto: En febrero de 2027, hasta hoy, gastaste C$4,166.
+ historia-2:H2-es-0001 | ¿de cuánto fue la gastadera en lo que va del año? | bien → bien | motor: En lo que va del año: gastaste $3,371 en 24 movimientos. Lo mayor: Transporte $801 · Alimentos $765 · Remesas $678. → suelto-3 · cuanto: En 2027, hasta hoy, gastaste $3,371.
+ historia-2:H2-en-0134 | what did my spending come to last week? | mudo → bien | motor: unknown → suelto-3 · cuanto: Last week, February 8 to 14, 2027, you spent $441.
+ historia-2:H2-en-0135 | what did my spending come to between October and December? | mudo → bien | motor: unknown → suelto-3 · cuanto: Between October and December 2026 you spent $4,844.
+ historia-2:H2-en-0136 | everything I spent in May last year | mudo → bien | motor: ask → suelto-3 · cuanto: In May 2026 you spent C$4,330.
+ espanol-2:E2-historia-2-0ca | ¿cuánta plata he quemado en los últimos tres meses? | otra pregunta → bien | motor: Esto fue el último registro: «Envío», $171, el 16 de febrero de 2027 (2027-02-16). → suelto-3 · cuanto: En los últimos 3 meses, contando este, gastaste $5,101.
+14104 filas; cambian 17
