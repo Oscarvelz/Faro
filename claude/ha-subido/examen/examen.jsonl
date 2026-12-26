@@ -1,0 +1,88 @@
+{"id":"HS-es-001","lang":"es","libro":"T1","clase":"mes","q":"¿ha subido la luz?","clave":{"t":"mes","u":103400,"p":87500,"d":1}}
+{"id":"HS-es-002","lang":"es","libro":"T3","clase":"mes","q":"¿me subió el recibo de luz?","clave":{"t":"mes","u":9500,"p":8100,"d":1}}
+{"id":"HS-es-003","lang":"es","libro":"T2","clase":"mes","q":"¿ha bajado lo que pago de colegio?","clave":{"t":"mes","u":16200,"p":32800,"d":-1}}
+{"id":"HS-es-004","lang":"es","libro":"T1","clase":"mes","q":"¿estoy pagando más de luz que antes?","clave":{"t":"mes","u":103400,"p":87500,"d":1}}
+{"id":"HS-es-005","lang":"es","libro":"T3","clase":"mes","q":"¿ha cambiado lo que pago de muebles?","clave":{"t":"mes","u":17400,"p":16200,"d":1}}
+{"id":"HS-es-006","lang":"es","libro":"T2","clase":"mes","q":"¿me están cobrando más de colegio?","clave":{"t":"mes","u":16200,"p":32800,"d":-1}}
+{"id":"HS-es-007","lang":"es","libro":"T1","clase":"mes","q":"¿cuánto ha subido la factura de la luz?","clave":{"t":"mes","u":103400,"p":87500,"d":1}}
+{"id":"HS-es-008","lang":"es","libro":"T1","clase":"varias","q":"¿estoy gastando más en gasolina?","clave":{"t":"varias","u":255500,"p":202600,"media":250458,"d":1}}
+{"id":"HS-es-009","lang":"es","libro":"T2","clase":"varias","q":"¿gasto más en pan que antes?","clave":{"t":"varias","u":56600,"p":52600,"media":24933,"d":1}}
+{"id":"HS-es-010","lang":"es","libro":"T3","clase":"varias","q":"¿ha aumentado lo que gasto en taxi?","clave":{"t":"varias","u":25000,"p":22200,"media":10042,"d":1}}
+{"id":"HS-es-011","lang":"es","libro":"T2","clase":"varias","q":"¿la cerveza va subiendo?","clave":{"t":"varias","u":29700,"p":27700,"media":15808,"d":1}}
+{"id":"HS-es-012","lang":"es","libro":"T1","clase":"varias","q":"¿han subido las medicinas?","clave":{"t":"varias","u":137400,"p":142900,"media":97792,"d":-1}}
+{"id":"HS-es-013","lang":"es","libro":"T3","clase":"varias","q":"¿ha bajado el gimnasio últimamente?","clave":{"t":"varias","u":15400,"p":14300,"media":9308,"d":1}}
+{"id":"HS-es-014","lang":"es","libro":"T2","clase":"varias","q":"¿estoy gastando más en cine últimamente?","clave":{"t":"varias","u":28900,"p":26900,"media":14433,"d":1}}
+{"id":"HS-es-015","lang":"es","libro":"T1","clase":"uno","q":"¿ha subido el internet?","clave":{"t":"uno","x":64000}}
+{"id":"HS-es-016","lang":"es","libro":"T2","clase":"uno","q":"¿me subieron el seguro?","clave":{"t":"uno","x":6200}}
+{"id":"HS-es-017","lang":"es","libro":"T3","clase":"uno","q":"¿ha subido el agua?","clave":{"t":"uno","x":1800}}
+{"id":"HS-es-018","lang":"es","libro":"T2","clase":"varias","q":"¿me ha subido el sueldo?","clave":{"t":"varias","u":233800,"p":242500,"media":207850,"d":-1}}
+{"id":"HS-es-019","lang":"es","libro":"T3","clase":"mes","q":"¿ha subido la pensión?","clave":{"t":"mes","u":61800,"p":66000,"d":-1}}
+{"id":"HS-es-020","lang":"es","libro":"T1","clase":"varias","q":"¿han bajado las ventas?","clave":{"t":"varias","u":1397200,"p":1511600,"media":1410567,"d":-1}}
+{"id":"HS-es-021","lang":"es","libro":"T1","clase":"nada","q":"¿ha subido el gas?","clave":{"t":"nada"}}
+{"id":"HS-es-022","lang":"es","libro":"T3","clase":"nada","q":"¿estoy gastando más en flores?","clave":{"t":"nada"}}
+{"id":"HS-es-023","lang":"es","libro":"T1","clase":"trampa","q":"¿gasté más en luz en octubre que en septiembre?"}
+{"id":"HS-es-024","lang":"es","libro":"T2","clase":"trampa","q":"¿gasto más que el mes pasado?"}
+{"id":"HS-es-025","lang":"es","libro":"T3","clase":"trampa","q":"¿ha subido el dólar?"}
+{"id":"HS-es-026","lang":"es","libro":"T1","clase":"trampa","q":"¿han subido mis gastos?"}
+{"id":"HS-es-027","lang":"es","libro":"T2","clase":"trampa","q":"¿han subido mis deudas?"}
+{"id":"HS-es-028","lang":"es","libro":"T3","clase":"trampa","q":"¿cuánto gasté en luz?"}
+{"id":"HS-es-029","lang":"es","libro":"T1","clase":"trampa","q":"¿ya pagué la luz?"}
+{"id":"HS-es-030","lang":"es","libro":"T2","clase":"trampa","q":"¿cuándo subió la luz?"}
+{"id":"HS-es-031","lang":"es","libro":"T3","clase":"trampa","q":"¿por qué subió la luz?"}
+{"id":"HS-es-032","lang":"es","libro":"T1","clase":"trampa","q":"¿va a subir la luz?"}
+{"id":"HS-es-033","lang":"es","libro":"T2","clase":"trampa","q":"¿cuánto pago de luz?"}
+{"id":"HS-es-034","lang":"es","libro":"T3","clase":"trampa","q":"¿estoy gastando mucho?"}
+{"id":"HS-es-035","lang":"es","libro":"T1","clase":"trampa","q":"¿estoy gastando más este mes?"}
+{"id":"HS-es-036","lang":"es","libro":"T2","clase":"trampa","q":"¿ha subido la tasa de cambio?"}
+{"id":"HS-es-037","lang":"es","libro":"T3","clase":"trampa","q":"¿puedo gastar 50 más en pan?"}
+{"id":"HS-es-038","lang":"es","libro":"T1","clase":"trampa","q":"la luz subió 30 este mes"}
+{"id":"HS-es-039","lang":"es","libro":"T2","clase":"trampa","q":"¿y si sube la luz?"}
+{"id":"HS-es-040","lang":"es","libro":"T3","clase":"trampa","q":"¿en qué gasto más?"}
+{"id":"HS-es-041","lang":"es","libro":"T1","clase":"trampa","q":"¿qué ha subido más?"}
+{"id":"HS-es-042","lang":"es","libro":"T2","clase":"trampa","q":"¿ha bajado mi ahorro?"}
+{"id":"HS-es-043","lang":"es","libro":"T3","clase":"trampa","q":"¿cómo subo una foto?"}
+{"id":"HS-es-044","lang":"es","libro":"T1","clase":"trampa","q":"¿subió mi hermano?"}
+{"id":"HS-en-001","lang":"en","libro":"T4","clase":"mes","q":"has the electricity gone up?","clave":{"t":"mes","u":15200,"p":11400,"d":1}}
+{"id":"HS-en-002","lang":"en","libro":"T4","clase":"mes","q":"did my electricity bill go up?","clave":{"t":"mes","u":15200,"p":11400,"d":1}}
+{"id":"HS-en-003","lang":"en","libro":"T5","clase":"mes","q":"has what I pay for school gone down?","clave":{"t":"mes","u":358700,"p":200800,"d":1}}
+{"id":"HS-en-004","lang":"en","libro":"T4","clase":"mes","q":"am I paying more for electricity than before?","clave":{"t":"mes","u":15200,"p":11400,"d":1}}
+{"id":"HS-en-005","lang":"en","libro":"T4","clase":"mes","q":"has the furniture payment changed?","clave":{"t":"mes","u":24700,"p":14100,"d":1}}
+{"id":"HS-en-006","lang":"en","libro":"T5","clase":"mes","q":"are they charging me more for school?","clave":{"t":"mes","u":358700,"p":200800,"d":1}}
+{"id":"HS-en-007","lang":"en","libro":"T4","clase":"mes","q":"how much has the electricity gone up?","clave":{"t":"mes","u":15200,"p":11400,"d":1}}
+{"id":"HS-en-008","lang":"en","libro":"T4","clase":"varias","q":"am I spending more on fuel?","clave":{"t":"varias","u":27300,"p":25700,"media":17442,"d":1}}
+{"id":"HS-en-009","lang":"en","libro":"T6","clase":"varias","q":"do I spend more on bread than before?","clave":{"t":"varias","u":55800,"p":51800,"media":24358,"d":1}}
+{"id":"HS-en-010","lang":"en","libro":"T5","clase":"varias","q":"is my taxi spending going up?","clave":{"t":"varias","u":31700,"p":40600,"media":32492,"d":-1}}
+{"id":"HS-en-011","lang":"en","libro":"T5","clase":"varias","q":"is beer getting more expensive?","clave":{"t":"varias","u":58900,"p":46800,"media":54200,"d":1}}
+{"id":"HS-en-012","lang":"en","libro":"T4","clase":"varias","q":"has medicine gone up?","clave":{"t":"varias","u":18700,"p":17700,"media":8808,"d":1}}
+{"id":"HS-en-013","lang":"en","libro":"T6","clase":"varias","q":"has the gym gone down lately?","clave":{"t":"varias","u":27300,"p":25300,"media":13825,"d":1}}
+{"id":"HS-en-014","lang":"en","libro":"T6","clase":"varias","q":"am I spending more on movies lately?","clave":{"t":"varias","u":28500,"p":26500,"media":13550,"d":1}}
+{"id":"HS-en-015","lang":"en","libro":"T4","clase":"uno","q":"has the internet gone up?","clave":{"t":"uno","x":5200}}
+{"id":"HS-en-016","lang":"en","libro":"T5","clase":"uno","q":"did they raise the insurance?","clave":{"t":"uno","x":125000}}
+{"id":"HS-en-017","lang":"en","libro":"T6","clase":"uno","q":"has the water bill gone up?","clave":{"t":"uno","x":2900}}
+{"id":"HS-en-018","lang":"en","libro":"T4","clase":"varias","q":"has my paycheck gone up?","clave":{"t":"varias","u":330000,"p":237500,"media":275350,"d":1}}
+{"id":"HS-en-019","lang":"en","libro":"T5","clase":"mes","q":"has my pension gone up?","clave":{"t":"mes","u":430800,"p":764500,"d":-1}}
+{"id":"HS-en-020","lang":"en","libro":"T6","clase":"varias","q":"have sales gone down?","clave":{"t":"varias","u":70100,"p":75200,"media":69342,"d":-1}}
+{"id":"HS-en-021","lang":"en","libro":"T4","clase":"nada","q":"has the gas bill gone up?","clave":{"t":"nada"}}
+{"id":"HS-en-022","lang":"en","libro":"T6","clase":"nada","q":"am I spending more on flowers?","clave":{"t":"nada"}}
+{"id":"HS-en-023","lang":"en","libro":"T4","clase":"trampa","q":"did I spend more on electricity in October than in September?"}
+{"id":"HS-en-024","lang":"en","libro":"T5","clase":"trampa","q":"am I spending more than last month?"}
+{"id":"HS-en-025","lang":"en","libro":"T6","clase":"trampa","q":"has the dollar gone up?"}
+{"id":"HS-en-026","lang":"en","libro":"T4","clase":"trampa","q":"have my expenses gone up?"}
+{"id":"HS-en-027","lang":"en","libro":"T5","clase":"trampa","q":"have my debts gone up?"}
+{"id":"HS-en-028","lang":"en","libro":"T6","clase":"trampa","q":"how much did I spend on electricity?"}
+{"id":"HS-en-029","lang":"en","libro":"T4","clase":"trampa","q":"did I pay the electricity already?"}
+{"id":"HS-en-030","lang":"en","libro":"T5","clase":"trampa","q":"when did the electricity go up?"}
+{"id":"HS-en-031","lang":"en","libro":"T6","clase":"trampa","q":"why did the electricity go up?"}
+{"id":"HS-en-032","lang":"en","libro":"T4","clase":"trampa","q":"is the electricity going to go up?"}
+{"id":"HS-en-033","lang":"en","libro":"T5","clase":"trampa","q":"how much do I pay for electricity?"}
+{"id":"HS-en-034","lang":"en","libro":"T6","clase":"trampa","q":"am I spending a lot?"}
+{"id":"HS-en-035","lang":"en","libro":"T4","clase":"trampa","q":"am I spending more this month?"}
+{"id":"HS-en-036","lang":"en","libro":"T5","clase":"trampa","q":"has the exchange rate gone up?"}
+{"id":"HS-en-037","lang":"en","libro":"T6","clase":"trampa","q":"can I spend 50 more on bread?"}
+{"id":"HS-en-038","lang":"en","libro":"T4","clase":"trampa","q":"the electricity went up 30 this month"}
+{"id":"HS-en-039","lang":"en","libro":"T5","clase":"trampa","q":"what if the electricity goes up?"}
+{"id":"HS-en-040","lang":"en","libro":"T6","clase":"trampa","q":"what do I spend the most on?"}
+{"id":"HS-en-041","lang":"en","libro":"T4","clase":"trampa","q":"what has gone up the most?"}
+{"id":"HS-en-042","lang":"en","libro":"T5","clase":"trampa","q":"have my savings gone down?"}
+{"id":"HS-en-043","lang":"en","libro":"T6","clase":"trampa","q":"how do I upload a photo?"}
+{"id":"HS-en-044","lang":"en","libro":"T4","clase":"trampa","q":"did my brother go up?"}
