@@ -1,0 +1,3 @@
+/* LA VERDAD, de los hechos del libro y sin el motor: la de ../con-fecha/verdad.ts (`libre`: lo que queda del mes menos lo programado por salir) y la de ../cada-mes/verdad.ts (la mediana de los 15 meses). */
+import { verdad as cf } from "../con-fecha/verdad.ts"; import { verdad as cm } from "../cada-mes/verdad.ts";
+export const yPago = (id: string, x: number, k: string) => { const v = cf(id, { m: x, k }) as any; if (!v.porSalir) throw new Error(`${id} ${k}: no sale este mes`); return { t: "ypago", ...v }; }, enTotal = (id: string, x: number) => ({ t: "cerca", ...cf(id, { m: x }) }), alMes = (id: string, x: number) => ({ t: "mes", ...cm(id, x) });

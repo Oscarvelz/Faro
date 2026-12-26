@@ -1,0 +1,13 @@
+/* EL VOCABULARIO de `frenos-4`, sellado antes que el examen. TOTAL: lo que dice que la cantidad es por todas las cosas. ENLACE: cómo se junta un gasto con un pago programado (@g el gasto con su fecha, @c el pago, @f una fecha). SERVICIO: lo que se paga cada mes, en plural. FRENOS: a qué pieza calla cada uno y ante qué palabras. */
+type A = "es" | "en";
+export const TOTAL: Record<A, string> = { es: "en total|por tod[oa]s|por l[oa]s (?:dos|tres|cuatro|cinco|seis)|tod[oa]s juntas?|tod[oa]s juntos|el paquete|en conjunto", en: "in total|total|altogether|in all|for all|for both|for the (?:two|three|four|five|six|lot|set|bundle)|all together|combined" };
+/** Antes o después del gasto: «si gasto 80 el 20 y pago el alquiler el 25», «si pago el alquiler y gasto 80», «¿me alcanza para el alquiler si gasto 80?», «si gasto 80, ¿me alcanza para el alquiler?», «si gasto 80, ¿cuánto queda para el alquiler?». */
+export const ENLACE: Record<A, string[]> = {
+  es: ["(?:y |y luego |y despues |y tambien |mas )?(?:pago|pagar|cubro|cubrir) (?:el |la |mi )?@c(?: @f)?", "(?:me )?(?:alcanza|alcanzaria|llega|queda|quedaria|sobra)(?: suficiente)? para (?:pagar |cubrir )?(?:el |la |mi )?@c(?: @f)?", "puedo (?:todavia |aun |igual )?(?:pagar|cubrir) (?:el |la |mi )?@c(?: @f)?"],
+  en: ["(?:and |and then |and also |plus )?(?:i )?(?:pay|cover|paying) (?:the |my )?@c(?: @f)?", "(?:do i |will i |would i )?(?:still )?have enough (?:left )?(?:for|to pay|to cover) (?:the |my )?@c(?: @f)?", "(?:can|could) i (?:still )?(?:pay|cover|afford) (?:the |my )?@c(?: @f)?", "(?:how much |anything |enough )?(?:is )?left for (?:the |my )?@c(?: @f)?"] };
+export const SERVICIO: Record<A, string> = { es: "suscripciones|mensualidades|membresias|cuotas mensuales|planes", en: "subscriptions|memberships|monthly payments|plans" };
+export const FRENOS: [string, Record<A, string>][] = [
+  ["^parte", { es: "(?:gaste|gasto|gastado|pague|pagado|gastos) (?:en|de|del) (?:el |la |los |las |mi )?@n|quier[oa]|quisiera|llevar|meta|ideal|(?:los )?gastos (?:de|en) (?:mi |la )?casa|hogar", en: "(?:spent|spend|spending|paid|expenses) (?:on|for) (?:the |my )?@n|want|would like|aim|target|household|house's|@n(?:'s)? (?:spending|expenses)" }],
+  ["^cada-mes", { es: "de una (?:sola )?vez|de golpe|de contado|una sola vez|un solo pago", en: "all at once|at once|one[- ]time|once|up ?front|in full|lump sum|one payment" }],
+  ["^oido · disponible", { es: "para (?!cerrar|terminar|acabar|lo que|el (?:mes|resto)|este mes|gastar|hoy|manana|la semana)\\S+", en: "for (?!the (?:month|rest|week)|this month|today|tomorrow|now|spending)\\S+" }],
+];

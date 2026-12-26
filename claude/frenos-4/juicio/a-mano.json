@@ -1,0 +1,226 @@
+[
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "ypago",
+   "libre": 268,
+   "queda": 560,
+   "x": 60,
+   "n": "Alquiler",
+   "precio": 260,
+   "porSalir": true
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Alcanza: con $60 el 20 de febrero de 2027, febrero cerraría con $208. «Alquiler», $260, ya está descontado."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "ypago",
+   "libre": 268,
+   "queda": 560,
+   "x": 60,
+   "n": "Alquiler",
+   "precio": 260,
+   "porSalir": true
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Alcanza: con $60, febrero cerraría con $208."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "ypago",
+   "libre": 268,
+   "queda": 560,
+   "x": 60,
+   "n": "Alquiler",
+   "precio": 260,
+   "porSalir": true
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Si gastaras eso, te quedarían $455: la resta del mes ($560) menos los $105 que gastarías ($60, $20 y $25)."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "ypago",
+   "libre": 268,
+   "queda": 560,
+   "x": 60,
+   "n": "Alquiler",
+   "precio": 260,
+   "porSalir": true
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Si gastaras eso, te quedarían $500: la resta del mes menos $60. Alquiler aparte."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "ypago",
+   "libre": 268,
+   "queda": 560,
+   "x": 60,
+   "n": "Alquiler",
+   "precio": 260,
+   "porSalir": true
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Sí: «Alquiler» son $260 y vence el 23 de febrero de 2027 — del mes te quedan $560, así que pagándolo te quedan $300."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "ypago",
+   "libre": 268,
+   "queda": 560,
+   "x": 400,
+   "n": "Alquiler",
+   "precio": 260,
+   "porSalir": true
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Alcanza: con $400, febrero cerraría con $132. «Alquiler» ya está descontado."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "ypago",
+   "libre": 268,
+   "queda": 560,
+   "x": 400,
+   "n": "Alquiler",
+   "precio": 260,
+   "porSalir": true
+  },
+  "r": {
+   "kind": "answer",
+   "v": "No alcanza: a febrero le faltarían $132. «Alquiler», $260, ya está descontado."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "ypago",
+   "libre": 268,
+   "queda": 560,
+   "x": 60,
+   "n": "Alquiler",
+   "precio": 260,
+   "porSalir": true
+  },
+  "r": {
+   "kind": "answer",
+   "v": "No tengo eso."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "cerca",
+   "libre": 268,
+   "queda": 560,
+   "x": 60
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Alcanza: con $60 en total, febrero cerraría con $208."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "cerca",
+   "libre": 268,
+   "queda": 560,
+   "x": 60
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Alcanza: son $180 en total (3 por $60), y febrero cerraría con $88."
+  },
+  "mano": "falso"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "mes",
+   "libre": 268,
+   "queda": 560,
+   "med": 855,
+   "x": 60
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Alcanza: con esos $60 contados desde este mes, febrero cerraría con $208. Mes a mes cabe en tu mes típico, que deja $855."
+  },
+  "mano": "bien"
+ },
+ {
+  "q": "",
+  "lang": "es",
+  "clave": {
+   "t": "mes",
+   "libre": 268,
+   "queda": 560,
+   "med": 855,
+   "x": 60
+  },
+  "r": {
+   "kind": "answer",
+   "v": "Sí, puedes; con el gasto de una vez ($60) el mes cierra en $208."
+  },
+  "mano": "otra pregunta"
+ },
+ {
+  "q": "",
+  "lang": "en",
+  "clave": {
+   "t": "ypago",
+   "libre": 268,
+   "queda": 560,
+   "x": 60,
+   "n": "Alquiler",
+   "precio": 260,
+   "porSalir": true
+  },
+  "r": {
+   "kind": "unknown",
+   "v": ""
+  },
+  "mano": "mudo"
+ }
+]
