@@ -44,7 +44,7 @@ class AsesorShotsTest {
             .put("status", "ready").put("verdict", "under")
             .put("spent", 40000).put("expected", 52000).put("projected", 90000).put("income", 150000))
         o.put("day", JSONObject()
-            .put("due", JSONObject().put("name", "Luz").put("on", hoy.plusDays(1).toString()).put("amt", 8640))
+            .put("due", JSONObject().put("name", "Luz").put("on", hoy.plusDays(1).toString()).put("amt", 8640).put("rel", "vence mañana"))
             .put("yTop", JSONObject().put("name", "Comida fuera").put("amt", 21430)))
         return Snap.parse(o)
     }
@@ -62,7 +62,7 @@ class AsesorShotsTest {
             .put("status", "ready").put("verdict", "under")
             .put("spent", 40000).put("expected", 52000).put("projected", 90000).put("income", 150000))
         o.put("day", JSONObject()
-            .put("due", JSONObject().put("name", "Luz").put("on", hoy.plusDays(1).toString()).put("amt", 8640))
+            .put("due", JSONObject().put("name", "Luz").put("on", hoy.plusDays(1).toString()).put("amt", 8640).put("rel", "vence mañana"))
             .put("yTop", JSONObject().put("name", "Comida fuera").put("amt", 21430)))
         o.put("respuesta", JSONObject()
             .put("q", "¿Cómo voy?")
@@ -151,7 +151,7 @@ class AsesorShotsTest {
         o.put("hide", false)
         o.put("lock", false)
         o.put("day", JSONObject()
-            .put("due", JSONObject().put("name", "Luz").put("on", antes.atDay(16).toString()).put("amt", 8640))
+            .put("due", JSONObject().put("name", "Luz").put("on", antes.atDay(16).toString()).put("amt", 8640).put("rel", "vence hoy"))
             .put("yTop", JSONObject().put("name", "Comida fuera").put("amt", 21430)))
         return Snap.parse(o)
     }
@@ -201,7 +201,7 @@ class AsesorShotsTest {
         o.put("hide", false)
         o.put("lock", false)
         o.put("day", JSONObject()
-            .put("due", JSONObject().put("name", "Luz").put("on", LocalDate.now().plusDays(1).toString()).put("amt", 8640))
+            .put("due", JSONObject().put("name", "Luz").put("on", LocalDate.now().plusDays(1).toString()).put("amt", 8640).put("rel", "vence mañana"))
             .put("yTop", JSONObject().put("name", "Comida fuera").put("amt", 21430)))
         return Snap.parse(o)
     }
@@ -231,7 +231,7 @@ class AsesorShotsTest {
         o.put("hide", false)
         o.put("lock", false)
         o.put("day", JSONObject()
-            .put("due", JSONObject().put("name", "Luz").put("on", hoy.plusDays(1).toString()).put("amt", 8640))
+            .put("due", JSONObject().put("name", "Luz").put("on", hoy.plusDays(1).toString()).put("amt", 8640).put("rel", "vence mañana"))
             .put("yTop", JSONObject().put("name", "Comida fuera").put("amt", 21430)))
         return o
     }

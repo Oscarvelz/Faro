@@ -42,7 +42,7 @@ class AsesorEmuTest {
             .put("status", "ready").put("verdict", "under")
             .put("spent", 40000).put("expected", 52000).put("projected", 90000).put("income", 150000))
         o.put("day", JSONObject()
-            .put("due", JSONObject().put("name", "Luz").put("on", hoy.plusDays(1).toString()).put("amt", 8640))
+            .put("due", JSONObject().put("name", "Luz").put("on", hoy.plusDays(1).toString()).put("amt", 8640).put("rel", "vence mañana"))
             .put("yTop", JSONObject().put("name", "Comida fuera").put("amt", 21430)))
         if (conRespuesta) o.put("respuesta", JSONObject()
             .put("q", "¿Cómo voy?")
