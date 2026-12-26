@@ -1,0 +1,3 @@
+/* EL LIBRO QUE RECIBEN MIS PIEZAS: el de siempre, sin las líneas que el motor no cuenta en ninguna lectura (`inView` e `isSpendLine`): inactivas, en el Archivo, quitadas y entre cuentas propias. No toca el original. */
+const M = new WeakMap<object, any>(); export const viva = (x: any) => x.active !== false && !x.rest && !x.archived && !x.xfer;
+export function limpio(l: any): any { if (!l?.months) return l; const y = M.get(l); if (y) return y; let quita = false; const months = Object.fromEntries(Object.entries<any>(l.months).map(([m, x]) => { const L = (x.lines ?? []).filter(viva); if (L.length !== (x.lines ?? []).length) quita = true; return [m, { ...x, lines: L }]; })), z = quita ? { ...l, months } : l; M.set(l, z); if (z !== l) M.set(z, z); return z; }

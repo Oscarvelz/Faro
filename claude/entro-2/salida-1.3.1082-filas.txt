@@ -1,0 +1,14 @@
+ tajadas-oido:E-ent-0425 | what were my earnings over the last three months? | mudo → bien | motor: unknown → entro · cuanto: In the last 3 months, counting this one, $8,264 came in (11 incomes).
+ tajadas-oido:E-ent-0426 | what were my earnings this week? | mudo → bien | motor: unknown → entro · cuanto: This week, December 14 to 16, 2026, through today, $1,805 came in (1 income).
+ tajadas-oido:E-ent-0427 | what were my earnings this year? | mudo → bien | motor: unknown → entro · cuanto: In 2026, through today, $18,416 came in (27 incomes). Your book starts on June 1, 2026.
+ tajadas-oido:E-ent-0428 | what did I take in in October? | mudo → bien | motor: unknown → entro · que: In October 2026, $2,768 came in. From: "Salary", $1,739 (62.8%); "Tutoring", $1,029 (37.2%).
+ tajadas-oido:E-ent-0430 | what did I take in in September? | mudo → bien | motor: unknown → entro · que: In September 2026, $2,660 came in. From: "Salary", $1,712 (64.4%); "Tutoring", $948 (35.6%).
+ tajadas-oido:E-ent-0439 | what were my earnings in October? | mudo → bien | motor: unknown → entro · cuanto: In October 2026, C$17,246 came in (5 incomes).
+ tajadas-oido:E-ent-0440 | what were my earnings this year? | mudo → bien | motor: unknown → entro · cuanto: In 2026, through today, C$110,879 came in (34 incomes). Your book starts on June 3, 2026.
+ tajadas-oido:E-ent-0441 | what were my earnings yesterday? | mudo → otra pregunta | motor: unknown → entro · cuanto: Yesterday, December 15, 2026, there is no income on record.
+ tajadas-oido:E-ent-0443 | what did I take in in September? | mudo → bien | motor: unknown → entro · que: In September 2026, C$16,301 came in. From: "Sales", C$13,554 (83.1%); "Sewing", C$2,747 (16.9%).
+ tajadas-oido:E-ent-0446 | what did I take in over the last three months? | mudo → bien | motor: unknown → entro · que: In the last 3 months, counting this one, C$49,945 came in. From: "Sales", C$39,212 (78.5%); "Sewing", C$10,733 (21.5%).
+ mina-oido/tercera:T-0031 | what did I earn from in August? | fuera → fuera | motor: unknown → entro · que: In August 2026, $4,128 came in. From: "Paycheck", $2,121 (51.4%); "Sales", $2,007 (48.6%).
+ mina-oido/tercera:T-0032 | what did I earn from this month? | fuera → fuera | motor: unknown → entro · que: In November 2026, through today, $4,198 came in. From: "Paycheck", $2,149 (51.2%); "Sales", $2,049 (48.8%).
+ extremos:X-es-0052 | ¿cuánto fue lo más que me entró de un solo esta semana? | otra pregunta → otra pregunta | motor: Esta semana: te entraron $346 en 1 movimiento. Lo mayor:  $346. → entro · mayor: Esta semana, del 16 al 19 de noviembre de 2026, hasta hoy, hubo una sola fuente de ingreso: «Ventas», $346.
+14104 filas; cambian 13
