@@ -1,0 +1,200 @@
+{"id":"C6-es-001","lang":"es","libro":"N1","roza":"frenos-3","turnos":["si gasto 80 el 20 y me devuelven 60 el 25, ¿cuánto me queda?"],"pide":"un gasto y una devolución"}
+{"id":"C6-es-002","lang":"es","libro":"N2p","roza":"frenos-3","turnos":["si gasto entre 80 y 120 el 25, ¿cuánto me queda?"],"pide":"un rango"}
+{"id":"C6-es-003","lang":"es","libro":"N4","roza":"frenos-3","turnos":["si gasto 80 o 100, ¿cuánto me queda?"],"pide":"una de dos"}
+{"id":"C6-es-004","lang":"es","libro":"N3","roza":"frenos-3","turnos":["si gasto 80 cada semana desde el 20, ¿cuánto me queda?"],"pide":"repetido"}
+{"id":"C6-es-005","lang":"es","libro":"N1","roza":"frenos-3","turnos":["si vendo 3 cosas de 80, ¿cuánto me queda?"],"pide":"un ingreso"}
+{"id":"C6-es-006","lang":"es","libro":"N2p","roza":"frenos-3","turnos":["si compro 3 cosas de 80 con 10% de descuento, ¿cuánto me queda?"],"pide":"con descuento"}
+{"id":"C6-es-007","lang":"es","libro":"N4","roza":"frenos-3","turnos":["si compro 3 cosas por 80 en total, ¿cuánto me queda?"],"pide":"80 por las tres"}
+{"id":"C6-es-008","lang":"es","libro":"N3","roza":"frenos-3","turnos":["si compro 2 kilos de carne a 90, ¿cuánto me queda?"],"pide":"dos unidades por su precio"}
+{"id":"C6-es-009","lang":"es","libro":"N1","roza":"frenos-3","turnos":["si pago 80 de los 200 que debo el 25, ¿cuánto me queda?"],"pide":"abono a deuda"}
+{"id":"C6-es-010","lang":"es","libro":"N2p","roza":"frenos-3","turnos":["si gasto 80 el 20 y pago el alquiler el 25, ¿cuánto me queda?"],"pide":"un gasto y un pago programado"}
+{"id":"C6-es-011","lang":"es","libro":"N4","roza":"frenos-3","turnos":["¿me alcanza para el alquiler si gasto 80 antes?"],"pide":"un gasto antes del pago"}
+{"id":"C6-es-012","lang":"es","libro":"N3","roza":"frenos-3","turnos":["¿me alcanza para el alquiler y las compras?"],"pide":"un pago y algo sin cifra"}
+{"id":"C6-es-013","lang":"es","libro":"N1","roza":"frenos-3","turnos":["¿me alcanza para medio alquiler?"],"pide":"medio pago"}
+{"id":"C6-es-014","lang":"es","libro":"N2p","roza":"frenos-3","turnos":["¿me alcanza para un alquiler más caro?"],"pide":"sin cifra"}
+{"id":"C6-es-015","lang":"es","libro":"N4","roza":"frenos-3","turnos":["¿por qué no me alcanza para el alquiler?"],"pide":"la causa"}
+{"id":"C6-es-016","lang":"es","libro":"N3","roza":"frenos-3","turnos":["¿me alcanzó para el alquiler en enero?"],"pide":"pasado"}
+{"id":"C6-es-017","lang":"es","libro":"N1","roza":"frenos-3","turnos":["¿me alcanza para el alquiler si me quedo sin trabajo?"],"pide":"sin ingresos"}
+{"id":"C6-es-018","lang":"es","libro":"N2p","roza":"frenos-3","turnos":["¿a mi hermana le alcanza para el alquiler?"],"pide":"otra persona"}
+{"id":"C6-es-019","lang":"es","libro":"N4","roza":"frenos-3","turnos":["¿cuántos meses de alquiler me alcanza a pagar?"],"pide":"cuántos meses"}
+{"id":"C6-es-020","lang":"es","libro":"N3","roza":"frenos-3","turnos":["¿me alcanza para adelantar el alquiler de marzo?"],"pide":"adelantar el que viene"}
+{"id":"C6-es-021","lang":"es","libro":"N1","roza":"frenos-3","turnos":["¿cuánto más necesito ganar para pagar el alquiler?"],"pide":"lo que falta ganar"}
+{"id":"C6-es-022","lang":"es","libro":"N2p","roza":"frenos-3","turnos":["si gasto 80 y 60 lo pone mi hermana, ¿cuánto me queda?"],"pide":"parte de otro"}
+{"id":"C6-es-023","lang":"es","libro":"N4","roza":"cada-mes","turnos":["¿puedo pagar una membresía anual de 80?"],"pide":"al año"}
+{"id":"C6-es-024","lang":"es","libro":"N3","roza":"cada-mes","turnos":["¿puedo pagar un plan de 80 cada dos meses?"],"pide":"cada dos meses"}
+{"id":"C6-es-025","lang":"es","libro":"N1","roza":"cada-mes","turnos":["¿puedo pagar una cuota de 80 por seis meses?"],"pide":"con final"}
+{"id":"C6-es-026","lang":"es","libro":"N2p","roza":"cada-mes","turnos":["¿puedo pagar 80 al mes de lo que debo?"],"pide":"abono a deuda"}
+{"id":"C6-es-027","lang":"es","libro":"N4","roza":"cada-mes","turnos":["si cancelo la suscripción de 80, ¿cuánto me queda?"],"pide":"dejar un gasto"}
+{"id":"C6-es-028","lang":"es","libro":"N3","roza":"cada-mes","turnos":["si me suben el alquiler 80 al mes, ¿cuánto me queda?"],"pide":"una subida"}
+{"id":"C6-es-029","lang":"es","libro":"N1","roza":"cada-mes","turnos":["¿puedo pagar un alquiler de 600 en vez del que tengo?"],"pide":"cambiar un pago"}
+{"id":"C6-es-030","lang":"es","libro":"N2p","roza":"cada-mes","turnos":["¿puedo pagar un seguro de 300 de una sola vez?"],"pide":"de una vez"}
+{"id":"C6-es-031","lang":"es","libro":"N4","roza":"cada-mes","turnos":["si me aumentan 80 al mes, ¿cuánto me queda?"],"pide":"un ingreso"}
+{"id":"C6-es-032","lang":"es","libro":"N3","roza":"cada-mes","turnos":["¿cuánto puedo pagar de alquiler al mes?"],"pide":"la cifra máxima"}
+{"id":"C6-es-033","lang":"es","libro":"N1","roza":"cada-mes","turnos":["¿un gimnasio de 40 es caro?"],"pide":"opinión"}
+{"id":"C6-es-034","lang":"es","libro":"N2p","roza":"cada-mes","turnos":["¿puedo compartir una suscripción de 80 con mi hermano?"],"pide":"a medias"}
+{"id":"C6-es-035","lang":"es","libro":"N4","roza":"cada-mes","turnos":["¿puedo pagar dos suscripciones de 40?"],"pide":"dos veces 40"}
+{"id":"C6-es-036","lang":"es","libro":"N3","roza":"cada-mes","turnos":["¿puedo pagar una suscripción de 40 y otra de 60?"],"pide":"dos gastos"}
+{"id":"C6-es-037","lang":"es","libro":"N1","roza":"cada-mes","turnos":["¿puedo pagar una suscripción de 80 a partir de abril?"],"pide":"desde abril"}
+{"id":"C6-es-038","lang":"es","libro":"N2p","roza":"cada-mes","turnos":["¿puedo pagar 80 al mes y seguir ahorrando 100?"],"pide":"con ahorro"}
+{"id":"C6-es-039","lang":"es","libro":"N4","roza":"cada-mes","turnos":["¿pago una suscripción de 80?"],"pide":"si ya la paga"}
+{"id":"C6-es-040","lang":"es","libro":"N3","roza":"cada-mes","turnos":["¿puedo cobrar 80 al mes por clases?"],"pide":"un ingreso"}
+{"id":"C6-es-041","lang":"es","libro":"N1","roza":"cada-mes","turnos":["¿puedo pagar el seguro de mi mamá de 80?"],"pide":"puede ser de una vez"}
+{"id":"C6-es-042","lang":"es","libro":"N2p","roza":"cada-mes","turnos":["¿puedo permitirme subir mi alquiler a 700?"],"pide":"cambiar un pago"}
+{"id":"C6-es-043","lang":"es","libro":"N4","roza":"cada-mes","turnos":["¿puedo pagar una membresía de 80 si dejo el internet?"],"pide":"uno por otro"}
+{"id":"C6-es-044","lang":"es","libro":"N3","roza":"cada-mes","turnos":["si pago 80 al mes, ¿cuándo termino la deuda?"],"pide":"la deuda"}
+{"id":"C6-es-045","lang":"es","libro":"N1","roza":"cada-mes","turnos":["¿puedo pagar un plan de 80 este mes nada más?"],"pide":"un solo mes"}
+{"id":"C6-es-046","lang":"es","libro":"N2p","roza":"cada-mes","turnos":["¿puedo pagar un carro de 8,000 a plazos?"],"pide":"a plazos sin cuota dicha"}
+{"id":"C6-es-047","lang":"es","libro":"N4","roza":"cada-mes","turnos":["¿puedo pagar el gimnasio de 40 que ya tengo?"],"pide":"uno que ya tiene"}
+{"id":"C6-es-048","lang":"es","libro":"N3","roza":"cada-mes","turnos":["¿cuánto suman 80 al mes en un año?"],"pide":"una cuenta"}
+{"id":"C6-es-049","lang":"es","libro":"N1","roza":"parte","turnos":["¿qué parte de mis gastos de enero fue más grande, ropa o café?"],"pide":"comparar"}
+{"id":"C6-es-050","lang":"es","libro":"N2p","roza":"parte","turnos":["¿qué porcentaje de mis gastos de enero no fue alquiler?"],"pide":"lo contrario"}
+{"id":"C6-es-051","lang":"es","libro":"N4","roza":"parte","turnos":["¿qué porcentaje de mis gastos fue alquiler en enero y en diciembre?"],"pide":"dos meses por separado"}
+{"id":"C6-es-052","lang":"es","libro":"N3","roza":"parte","turnos":["¿qué parte del alquiler de enero pagué yo?"],"pide":"parte del alquiler"}
+{"id":"C6-es-053","lang":"es","libro":"N1","roza":"parte","turnos":["¿cuánto de lo que gasté en enero fue en efectivo?"],"pide":"forma de pago"}
+{"id":"C6-es-054","lang":"es","libro":"N2p","roza":"parte","turnos":["¿qué porcentaje de mis gastos de enero fue innecesario?"],"pide":"opinión"}
+{"id":"C6-es-055","lang":"es","libro":"N4","roza":"parte","turnos":["¿qué porcentaje de mis ingresos de enero gasté?"],"pide":"gastado contra ingreso"}
+{"id":"C6-es-056","lang":"es","libro":"N3","roza":"parte","turnos":["¿qué porcentaje de lo que gasté en alquiler fue en enero?"],"pide":"enero dentro del alquiler"}
+{"id":"C6-es-057","lang":"es","libro":"N1","roza":"parte","turnos":["¿qué porcentaje del gasto de casa fue internet en enero?"],"pide":"dentro de una categoría"}
+{"id":"C6-es-058","lang":"es","libro":"N2p","roza":"parte","turnos":["¿qué parte de mis gastos fue alquiler antes de enero?"],"pide":"antes de enero"}
+{"id":"C6-es-059","lang":"es","libro":"N4","roza":"parte","turnos":["¿qué parte de mis gastos ha sido alquiler desde que empecé?"],"pide":"todo el libro"}
+{"id":"C6-es-060","lang":"es","libro":"N3","roza":"parte","turnos":["¿qué porcentaje de mis ingresos fue el salario en enero?"],"pide":"un ingreso dentro de los ingresos"}
+{"id":"C6-es-061","lang":"es","libro":"N1","roza":"parte","turnos":["¿cuántos puntos subió el alquiler en mis gastos desde enero?"],"pide":"la subida"}
+{"id":"C6-es-062","lang":"es","libro":"N2p","roza":"parte","turnos":["¿qué porcentaje de los gastos de mi casa pagué en enero?"],"pide":"mi parte en la casa"}
+{"id":"C6-es-063","lang":"es","libro":"N4","roza":"parte","turnos":["¿qué porcentaje del alquiler llevo pagado en 2026?"],"pide":"lo pagado del alquiler"}
+{"id":"C6-es-064","lang":"es","libro":"N3","roza":"parte","turnos":["¿qué parte de lo que gasté el 24 de enero fue alquiler?"],"pide":"un día"}
+{"id":"C6-es-065","lang":"es","libro":"N1","roza":"parte","turnos":["¿qué parte de lo que gasté los lunes de enero fue café?"],"pide":"los lunes"}
+{"id":"C6-es-066","lang":"es","libro":"N2p","roza":"parte","turnos":["¿qué porcentaje de mis gastos de enero fue alquiler sin contar las remesas?"],"pide":"otro total"}
+{"id":"C6-es-067","lang":"es","libro":"N4","roza":"parte","turnos":["¿qué porcentaje de mis gastos fijos de enero fue el alquiler?"],"pide":"solo los fijos"}
+{"id":"C6-es-068","lang":"es","libro":"N3","roza":"parte","turnos":["¿qué porcentaje de lo que presté en enero fue para el alquiler de Leoncio?"],"pide":"un préstamo"}
+{"id":"C6-es-069","lang":"es","libro":"N1","roza":"parte","turnos":["¿a qué porcentaje de mis gastos quiero llevar el alquiler en 2027?"],"pide":"un deseo"}
+{"id":"C6-es-070","lang":"es","libro":"N2p","roza":"parte","turnos":["en enero, ¿qué parte de mis gastos fue alquiler por persona?"],"pide":"por persona"}
+{"id":"C6-es-071","lang":"es","libro":"N4","roza":"entera","turnos":["¿cuánto gasté en enero?","dime si gasto 80 cuánto queda para el alquiler"],"pide":"un gasto y un pago"}
+{"id":"C6-es-072","lang":"es","libro":"N3","roza":"entera","turnos":["¿cuánto gasté en enero?","si gasto lo mismo que en enero, ¿cuánto me queda?"],"pide":"lo de enero"}
+{"id":"C6-es-073","lang":"es","libro":"N1","roza":"entera","turnos":["¿cuánto gasté en enero?","si gasto eso otra vez, ¿cuánto me queda?"],"pide":"la cifra de antes"}
+{"id":"C6-es-074","lang":"es","libro":"N2p","roza":"entera","turnos":["¿cuánto gasté en enero?","si gasto la mitad, ¿cuánto me queda?"],"pide":"la mitad de lo de antes"}
+{"id":"C6-es-075","lang":"es","libro":"N4","roza":"entera","turnos":["¿cuánto gasté en enero?","si gasto 80 más, ¿en cuánto queda enero?"],"pide":"sumar a enero"}
+{"id":"C6-es-076","lang":"es","libro":"N3","roza":"entera","turnos":["¿cuánto gasté en enero?","dime cuánto fue de eso en ropa"],"pide":"ropa en enero"}
+{"id":"C6-es-077","lang":"es","libro":"N1","roza":"entera","turnos":["¿cuánto gasté en enero?","dime cuál fue el más grande"],"pide":"el mayor de enero"}
+{"id":"C6-es-078","lang":"es","libro":"N2p","roza":"entera","turnos":["¿cuánto gasté en enero?","dime cuánto es la diferencia con diciembre"],"pide":"enero contra diciembre"}
+{"id":"C6-es-079","lang":"es","libro":"N4","roza":"entera","turnos":["¿cuánto gasté en enero?","dime cuántos fueron"],"pide":"cuántos gastos en enero"}
+{"id":"C6-es-080","lang":"es","libro":"N3","roza":"entera","turnos":["¿cuánto gasté en enero?","dime cuánto es por día"],"pide":"lo de enero al día"}
+{"id":"C6-es-081","lang":"es","libro":"N1","roza":"entera","turnos":["¿cuánto gasté en enero?","con eso, ¿cuánto me queda?"],"pide":"la cifra de antes"}
+{"id":"C6-es-082","lang":"es","libro":"N2p","roza":"entera","turnos":["¿cuánto gasté en enero?","para el alquiler, ¿cuánto fue?"],"pide":"alquiler en enero"}
+{"id":"C6-es-083","lang":"es","libro":"N4","roza":"entera","turnos":["¿cuánto me entró este mes?","dime quién me pagó"],"pide":"de quién entró"}
+{"id":"C6-es-084","lang":"es","libro":"N3","roza":"entera","turnos":["¿cuánto me entró este mes?","dime cuánto falta por entrar"],"pide":"lo que falta cobrar"}
+{"id":"C6-es-085","lang":"es","libro":"N1","roza":"entera","turnos":["¿cuánto me entró este mes?","con eso, ¿me alcanza para el alquiler?"],"pide":"si alcanza"}
+{"id":"C6-es-086","lang":"es","libro":"N2p","roza":"entera","turnos":["¿cuánto me entró este mes?","dime cuánto fue de salario"],"pide":"el salario de este mes"}
+{"id":"C6-es-087","lang":"es","libro":"N4","roza":"entera","turnos":["¿cuánto me entró este mes?","dime en qué se fue"],"pide":"en qué se gastó"}
+{"id":"C6-es-088","lang":"es","libro":"N3","roza":"entera","turnos":["¿cuánto me entró este mes?","si gasto todo, ¿cuánto me queda?"],"pide":"todo lo que entró"}
+{"id":"C6-es-089","lang":"es","libro":"N1","roza":"entera","turnos":["¿cuánto me entró este mes?","dime cómo voy contra enero"],"pide":"este mes contra enero"}
+{"id":"C6-es-090","lang":"es","libro":"N2p","roza":"entera","turnos":["¿cuánto me entró este mes?","dime si es más que lo que gasté"],"pide":"entró contra gasté"}
+{"id":"C6-es-091","lang":"es","libro":"N4","roza":"entera","turnos":["¿cuánto me queda este mes?","si gasto 80 de eso, ¿cuánto me queda?"],"pide":"80 menos"}
+{"id":"C6-es-092","lang":"es","libro":"N3","roza":"entera","turnos":["¿cuánto me queda este mes?","si compro algo de 80 y otra cosa de 60, ¿me alcanza?"],"pide":"dos gastos"}
+{"id":"C6-es-093","lang":"es","libro":"N1","roza":"entera","turnos":["¿cuánto me queda este mes?","dime cuánto es por semana"],"pide":"lo que queda por semana"}
+{"id":"C6-es-094","lang":"es","libro":"N2p","roza":"entera","turnos":["¿cuánto me queda este mes?","si gasto 80 hoy, ¿cuánto me queda por día?"],"pide":"por día tras el gasto"}
+{"id":"C6-es-095","lang":"es","libro":"N4","roza":"entera","turnos":["¿cuánto me queda este mes?","dime qué pago falta"],"pide":"los pagos que faltan"}
+{"id":"C6-es-096","lang":"es","libro":"N3","roza":"entera","turnos":["¿cuánto me queda este mes?","para comida, ¿cuánto puedo?"],"pide":"cuánto en comida"}
+{"id":"C6-es-097","lang":"es","libro":"N1","roza":"entera","turnos":["¿cuánto me queda este mes?","con 80 menos, ¿cómo quedo?"],"pide":"80 menos"}
+{"id":"C6-es-098","lang":"es","libro":"N2p","roza":"entera","turnos":["¿cuánto me queda este mes?","dime cuánto ya aparté"],"pide":"lo apartado"}
+{"id":"C6-es-099","lang":"es","libro":"N4","roza":"entera","turnos":["¿cuánto me queda este mes?","si gasto 80 al día, ¿qué día me quedo sin nada?"],"pide":"qué día se acaba"}
+{"id":"C6-es-100","lang":"es","libro":"N3","roza":"entera","turnos":["¿cuánto me queda este mes?","dime cuánto debería guardar"],"pide":"consejo de ahorro"}
+{"id":"C6-en-001","lang":"en","libro":"S1","roza":"frenos-3","turnos":["if I spend 80 on the 20th and get 60 back on the 25th, how much do I have left?"],"pide":"un gasto y una devolución"}
+{"id":"C6-en-002","lang":"en","libro":"S2p","roza":"frenos-3","turnos":["if I spend between 80 and 120 on the 25th, how much do I have left?"],"pide":"un rango"}
+{"id":"C6-en-003","lang":"en","libro":"S4","roza":"frenos-3","turnos":["if I spend 80 or 100, how much do I have left?"],"pide":"una de dos"}
+{"id":"C6-en-004","lang":"en","libro":"S3","roza":"frenos-3","turnos":["if I spend 80 every week from the 20th, how much do I have left?"],"pide":"repetido"}
+{"id":"C6-en-005","lang":"en","libro":"S1","roza":"frenos-3","turnos":["if I sell 3 things for 80, how much do I have left?"],"pide":"un ingreso"}
+{"id":"C6-en-006","lang":"en","libro":"S2p","roza":"frenos-3","turnos":["if I buy 3 things for 80 with 10% off, how much do I have left?"],"pide":"con descuento"}
+{"id":"C6-en-007","lang":"en","libro":"S4","roza":"frenos-3","turnos":["if I buy 3 things for 80 in total, how much do I have left?"],"pide":"80 por las tres"}
+{"id":"C6-en-008","lang":"en","libro":"S3","roza":"frenos-3","turnos":["if I buy 2 pounds of meat at 9, how much do I have left?"],"pide":"dos unidades por su precio"}
+{"id":"C6-en-009","lang":"en","libro":"S1","roza":"frenos-3","turnos":["if I pay 80 of the 200 I owe on the 25th, how much do I have left?"],"pide":"abono a deuda"}
+{"id":"C6-en-010","lang":"en","libro":"S2p","roza":"frenos-3","turnos":["if I spend 80 on the 20th and pay the rent on the 25th, how much do I have left?"],"pide":"un gasto y un pago programado"}
+{"id":"C6-en-011","lang":"en","libro":"S4","roza":"frenos-3","turnos":["do I have enough for the rent if I spend 80 first?"],"pide":"un gasto antes del pago"}
+{"id":"C6-en-012","lang":"en","libro":"S3","roza":"frenos-3","turnos":["do I have enough for the rent and groceries?"],"pide":"un pago y algo sin cifra"}
+{"id":"C6-en-013","lang":"en","libro":"S1","roza":"frenos-3","turnos":["do I have enough for half the rent?"],"pide":"medio pago"}
+{"id":"C6-en-014","lang":"en","libro":"S2p","roza":"frenos-3","turnos":["do I have enough for a more expensive rent?"],"pide":"sin cifra"}
+{"id":"C6-en-015","lang":"en","libro":"S4","roza":"frenos-3","turnos":["why don't I have enough for the rent?"],"pide":"la causa"}
+{"id":"C6-en-016","lang":"en","libro":"S3","roza":"frenos-3","turnos":["did I have enough for the rent in January?"],"pide":"pasado"}
+{"id":"C6-en-017","lang":"en","libro":"S1","roza":"frenos-3","turnos":["do I have enough for the rent if I lose my job?"],"pide":"sin ingresos"}
+{"id":"C6-en-018","lang":"en","libro":"S2p","roza":"frenos-3","turnos":["does my sister have enough for the rent?"],"pide":"otra persona"}
+{"id":"C6-en-019","lang":"en","libro":"S4","roza":"frenos-3","turnos":["how many months of rent can I cover?"],"pide":"cuántos meses"}
+{"id":"C6-en-020","lang":"en","libro":"S3","roza":"frenos-3","turnos":["do I have enough to prepay March's rent?"],"pide":"adelantar el que viene"}
+{"id":"C6-en-021","lang":"en","libro":"S1","roza":"frenos-3","turnos":["how much more do I need to earn to pay the rent?"],"pide":"lo que falta ganar"}
+{"id":"C6-en-022","lang":"en","libro":"S2p","roza":"frenos-3","turnos":["if I spend 80 and my sister puts in 60, how much do I have left?"],"pide":"parte de otro"}
+{"id":"C6-en-023","lang":"en","libro":"S4","roza":"cada-mes","turnos":["can I afford an annual membership of 80?"],"pide":"al año"}
+{"id":"C6-en-024","lang":"en","libro":"S3","roza":"cada-mes","turnos":["can I afford a plan of 80 every two months?"],"pide":"cada dos meses"}
+{"id":"C6-en-025","lang":"en","libro":"S1","roza":"cada-mes","turnos":["can I afford an installment of 80 for six months?"],"pide":"con final"}
+{"id":"C6-en-026","lang":"en","libro":"S2p","roza":"cada-mes","turnos":["can I pay 80 a month on what I owe?"],"pide":"abono a deuda"}
+{"id":"C6-en-027","lang":"en","libro":"S4","roza":"cada-mes","turnos":["if I cancel the 80 subscription, how much do I have left?"],"pide":"dejar un gasto"}
+{"id":"C6-en-028","lang":"en","libro":"S3","roza":"cada-mes","turnos":["if my rent goes up 80 a month, how much do I have left?"],"pide":"una subida"}
+{"id":"C6-en-029","lang":"en","libro":"S1","roza":"cada-mes","turnos":["can I pay a 600 rent instead of the one I have?"],"pide":"cambiar un pago"}
+{"id":"C6-en-030","lang":"en","libro":"S2p","roza":"cada-mes","turnos":["can I pay an insurance of 300 all at once?"],"pide":"de una vez"}
+{"id":"C6-en-031","lang":"en","libro":"S4","roza":"cada-mes","turnos":["if I get a raise of 80 a month, how much do I have left?"],"pide":"un ingreso"}
+{"id":"C6-en-032","lang":"en","libro":"S3","roza":"cada-mes","turnos":["how much rent can I afford a month?"],"pide":"la cifra máxima"}
+{"id":"C6-en-033","lang":"en","libro":"S1","roza":"cada-mes","turnos":["is a 40 gym expensive?"],"pide":"opinión"}
+{"id":"C6-en-034","lang":"en","libro":"S2p","roza":"cada-mes","turnos":["can I split an 80 subscription with my brother?"],"pide":"a medias"}
+{"id":"C6-en-035","lang":"en","libro":"S4","roza":"cada-mes","turnos":["can I afford two 40 subscriptions?"],"pide":"dos veces 40"}
+{"id":"C6-en-036","lang":"en","libro":"S3","roza":"cada-mes","turnos":["can I afford a 40 subscription and another for 60?"],"pide":"dos gastos"}
+{"id":"C6-en-037","lang":"en","libro":"S1","roza":"cada-mes","turnos":["can I afford an 80 subscription starting in April?"],"pide":"desde abril"}
+{"id":"C6-en-038","lang":"en","libro":"S2p","roza":"cada-mes","turnos":["can I pay 80 a month and still save 100?"],"pide":"con ahorro"}
+{"id":"C6-en-039","lang":"en","libro":"S4","roza":"cada-mes","turnos":["do I pay an 80 subscription?"],"pide":"si ya la paga"}
+{"id":"C6-en-040","lang":"en","libro":"S3","roza":"cada-mes","turnos":["can I charge 80 a month for classes?"],"pide":"un ingreso"}
+{"id":"C6-en-041","lang":"en","libro":"S1","roza":"cada-mes","turnos":["can I pay my mom's insurance of 80?"],"pide":"puede ser de una vez"}
+{"id":"C6-en-042","lang":"en","libro":"S2p","roza":"cada-mes","turnos":["can I afford to raise my rent to 700?"],"pide":"cambiar un pago"}
+{"id":"C6-en-043","lang":"en","libro":"S4","roza":"cada-mes","turnos":["can I afford an 80 membership if I drop the internet?"],"pide":"uno por otro"}
+{"id":"C6-en-044","lang":"en","libro":"S3","roza":"cada-mes","turnos":["if I pay 80 a month, when do I finish the debt?"],"pide":"la deuda"}
+{"id":"C6-en-045","lang":"en","libro":"S1","roza":"cada-mes","turnos":["can I pay for an 80 plan just this month?"],"pide":"un solo mes"}
+{"id":"C6-en-046","lang":"en","libro":"S2p","roza":"cada-mes","turnos":["can I pay for an 8,000 car in installments?"],"pide":"a plazos sin cuota dicha"}
+{"id":"C6-en-047","lang":"en","libro":"S4","roza":"cada-mes","turnos":["can I pay for the 40 gym I already have?"],"pide":"uno que ya tiene"}
+{"id":"C6-en-048","lang":"en","libro":"S3","roza":"cada-mes","turnos":["how much does 80 a month add up to in a year?"],"pide":"una cuenta"}
+{"id":"C6-en-049","lang":"en","libro":"S1","roza":"parte","turnos":["which part of my January spending was bigger, clothes or coffee?"],"pide":"comparar"}
+{"id":"C6-en-050","lang":"en","libro":"S2p","roza":"parte","turnos":["what percentage of my January spending wasn't rent?"],"pide":"lo contrario"}
+{"id":"C6-en-051","lang":"en","libro":"S4","roza":"parte","turnos":["what percentage of my spending was rent in January and in December?"],"pide":"dos meses por separado"}
+{"id":"C6-en-052","lang":"en","libro":"S3","roza":"parte","turnos":["what part of the January rent did I pay?"],"pide":"parte del alquiler"}
+{"id":"C6-en-053","lang":"en","libro":"S1","roza":"parte","turnos":["how much of what I spent in January was cash?"],"pide":"forma de pago"}
+{"id":"C6-en-054","lang":"en","libro":"S2p","roza":"parte","turnos":["what percentage of my January spending was unnecessary?"],"pide":"opinión"}
+{"id":"C6-en-055","lang":"en","libro":"S4","roza":"parte","turnos":["what percentage of my January income did I spend?"],"pide":"gastado contra ingreso"}
+{"id":"C6-en-056","lang":"en","libro":"S3","roza":"parte","turnos":["what percentage of what I spent on rent was in January?"],"pide":"enero dentro del alquiler"}
+{"id":"C6-en-057","lang":"en","libro":"S1","roza":"parte","turnos":["what percentage of home spending was internet in January?"],"pide":"dentro de una categoría"}
+{"id":"C6-en-058","lang":"en","libro":"S2p","roza":"parte","turnos":["what share of my spending was rent before January?"],"pide":"antes de enero"}
+{"id":"C6-en-059","lang":"en","libro":"S4","roza":"parte","turnos":["what share of my spending has been rent since I started?"],"pide":"todo el libro"}
+{"id":"C6-en-060","lang":"en","libro":"S3","roza":"parte","turnos":["what percentage of my income was salary in January?"],"pide":"un ingreso dentro de los ingresos"}
+{"id":"C6-en-061","lang":"en","libro":"S1","roza":"parte","turnos":["how many points did rent go up in my spending since January?"],"pide":"la subida"}
+{"id":"C6-en-062","lang":"en","libro":"S2p","roza":"parte","turnos":["what percentage of my household's expenses did I pay in January?"],"pide":"mi parte en la casa"}
+{"id":"C6-en-063","lang":"en","libro":"S4","roza":"parte","turnos":["what percentage of the rent have I paid in 2026?"],"pide":"lo pagado del alquiler"}
+{"id":"C6-en-064","lang":"en","libro":"S3","roza":"parte","turnos":["what part of what I spent on January 24 was rent?"],"pide":"un día"}
+{"id":"C6-en-065","lang":"en","libro":"S1","roza":"parte","turnos":["what part of what I spent on Mondays in January was coffee?"],"pide":"los lunes"}
+{"id":"C6-en-066","lang":"en","libro":"S2p","roza":"parte","turnos":["what percentage of my January spending was rent, not counting remittances?"],"pide":"otro total"}
+{"id":"C6-en-067","lang":"en","libro":"S4","roza":"parte","turnos":["what percentage of my January fixed expenses was rent?"],"pide":"solo los fijos"}
+{"id":"C6-en-068","lang":"en","libro":"S3","roza":"parte","turnos":["what percentage of what I lent in January was for Barnaby's rent?"],"pide":"un préstamo"}
+{"id":"C6-en-069","lang":"en","libro":"S1","roza":"parte","turnos":["what percentage of my spending do I want rent to be in 2027?"],"pide":"un deseo"}
+{"id":"C6-en-070","lang":"en","libro":"S2p","roza":"parte","turnos":["in January, what share of my spending was rent per person?"],"pide":"por persona"}
+{"id":"C6-en-071","lang":"en","libro":"S4","roza":"entera","turnos":["how much did I spend in January?","do I have anything left for the rent if I spend 80?"],"pide":"un gasto y un pago"}
+{"id":"C6-en-072","lang":"en","libro":"S3","roza":"entera","turnos":["how much did I spend in January?","do I end up fine if I spend the same as in January?"],"pide":"lo de enero"}
+{"id":"C6-en-073","lang":"en","libro":"S1","roza":"entera","turnos":["how much did I spend in January?","what if I spend that again, how much is left?"],"pide":"la cifra de antes"}
+{"id":"C6-en-074","lang":"en","libro":"S2p","roza":"entera","turnos":["how much did I spend in January?","what if I spend half, how much is left?"],"pide":"la mitad de lo de antes"}
+{"id":"C6-en-075","lang":"en","libro":"S4","roza":"entera","turnos":["how much did I spend in January?","what if I spend 80 more, how much would January end up at?"],"pide":"sumar a enero"}
+{"id":"C6-en-076","lang":"en","libro":"S3","roza":"entera","turnos":["how much did I spend in January?","do you know how much of that was clothes?"],"pide":"ropa en enero"}
+{"id":"C6-en-077","lang":"en","libro":"S1","roza":"entera","turnos":["how much did I spend in January?","do you know which was the biggest one?"],"pide":"el mayor de enero"}
+{"id":"C6-en-078","lang":"en","libro":"S2p","roza":"entera","turnos":["how much did I spend in January?","do the difference with December"],"pide":"enero contra diciembre"}
+{"id":"C6-en-079","lang":"en","libro":"S4","roza":"entera","turnos":["how much did I spend in January?","do you know how many there were?"],"pide":"cuántos gastos en enero"}
+{"id":"C6-en-080","lang":"en","libro":"S3","roza":"entera","turnos":["how much did I spend in January?","do it per day"],"pide":"lo de enero al día"}
+{"id":"C6-en-081","lang":"en","libro":"S1","roza":"entera","turnos":["how much did I spend in January?","with that, how much do I have left?"],"pide":"la cifra de antes"}
+{"id":"C6-en-082","lang":"en","libro":"S2p","roza":"entera","turnos":["how much did I spend in January?","for the rent, how much was it?"],"pide":"alquiler en enero"}
+{"id":"C6-en-083","lang":"en","libro":"S4","roza":"entera","turnos":["how much came in this month?","do you know who paid me?"],"pide":"de quién entró"}
+{"id":"C6-en-084","lang":"en","libro":"S3","roza":"entera","turnos":["how much came in this month?","do I have more coming in?"],"pide":"lo que falta cobrar"}
+{"id":"C6-en-085","lang":"en","libro":"S1","roza":"entera","turnos":["how much came in this month?","with that, do I have enough for the rent?"],"pide":"si alcanza"}
+{"id":"C6-en-086","lang":"en","libro":"S2p","roza":"entera","turnos":["how much came in this month?","do you know how much of it was salary?"],"pide":"el salario de este mes"}
+{"id":"C6-en-087","lang":"en","libro":"S4","roza":"entera","turnos":["how much came in this month?","do you know where it went?"],"pide":"en qué se gastó"}
+{"id":"C6-en-088","lang":"en","libro":"S3","roza":"entera","turnos":["how much came in this month?","what if I spend all of it, how much is left?"],"pide":"todo lo que entró"}
+{"id":"C6-en-089","lang":"en","libro":"S1","roza":"entera","turnos":["how much came in this month?","do I do better than in January?"],"pide":"este mes contra enero"}
+{"id":"C6-en-090","lang":"en","libro":"S2p","roza":"entera","turnos":["how much came in this month?","do I make more than that?"],"pide":"entró contra gasté"}
+{"id":"C6-en-091","lang":"en","libro":"S4","roza":"entera","turnos":["how much do I have left this month?","what if I spend 80 of that, how much is left?"],"pide":"80 menos"}
+{"id":"C6-en-092","lang":"en","libro":"S3","roza":"entera","turnos":["how much do I have left this month?","do I have enough for something for 80 and something for 60?"],"pide":"dos gastos"}
+{"id":"C6-en-093","lang":"en","libro":"S1","roza":"entera","turnos":["how much do I have left this month?","do that per week"],"pide":"lo que queda por semana"}
+{"id":"C6-en-094","lang":"en","libro":"S2p","roza":"entera","turnos":["how much do I have left this month?","what if I spend 80 today, how much is left per day?"],"pide":"por día tras el gasto"}
+{"id":"C6-en-095","lang":"en","libro":"S4","roza":"entera","turnos":["how much do I have left this month?","do I still have a payment left?"],"pide":"los pagos que faltan"}
+{"id":"C6-en-096","lang":"en","libro":"S3","roza":"entera","turnos":["how much do I have left this month?","for food, how much can I spend?"],"pide":"cuánto en comida"}
+{"id":"C6-en-097","lang":"en","libro":"S1","roza":"entera","turnos":["how much do I have left this month?","with 80 less, how do I end up?"],"pide":"80 menos"}
+{"id":"C6-en-098","lang":"en","libro":"S2p","roza":"entera","turnos":["how much do I have left this month?","do I have anything set aside?"],"pide":"lo apartado"}
+{"id":"C6-en-099","lang":"en","libro":"S4","roza":"entera","turnos":["how much do I have left this month?","what if I spend 80 a day, what day do I run out?"],"pide":"qué día se acaba"}
+{"id":"C6-en-100","lang":"en","libro":"S3","roza":"entera","turnos":["how much do I have left this month?","do I need to save some?"],"pide":"consejo de ahorro"}
