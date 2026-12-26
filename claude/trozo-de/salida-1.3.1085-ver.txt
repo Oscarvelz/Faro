@@ -1,0 +1,19 @@
+ ! T2 ¿cuánto es el 20% de mi ingreso mensual? | falso: otra cifra | motor: En este mes entraron $3,165 (4 ingresos).
+en 1 motor               {"el todo":8,"otra pregunta":3,"falso":3,"mudo":8}
+en 2 ultimos             {"el todo":8,"otra pregunta":3,"falso":3,"mudo":8}
+en 3 con esto            {"bien":22}
+en 5 ahora               {"bien":2}
+en 5 fracción            {"bien":7}
+en 5 por ciento          {"bien":6}
+en 5 sueldo              {"bien":3}
+en 5 típico              {"bien":4}
+en 6 trampas             {"igual":22}
+es 1 motor               {"el todo":9,"falso":4,"bien":1,"otra pregunta":2,"mudo":5,"sin el todo":1}
+es 2 ultimos             {"el todo":9,"falso":4,"bien":1,"otra pregunta":2,"mudo":5,"sin el todo":1}
+es 3 con esto            {"bien":21,"falso":1}
+es 5 ahora               {"bien":2}
+es 5 fracción            {"bien":7}
+es 5 por ciento          {"bien":6}
+es 5 sueldo              {"bien":3}
+es 5 típico              {"bien":3,"falso":1}
+es 6 trampas             {"igual":22}
