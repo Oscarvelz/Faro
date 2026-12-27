@@ -6,7 +6,7 @@ Escritas antes del examen, del entrenamiento y de la pieza. Motor **1.3.1085**. 
 **La idea:** un oído pequeño, aprendido, dice cuál de las preguntas que ya se saben contestar es esta, y una mano la escribe con el tiempo y el nombre que traía la frase. No calcula nada: contesta la pieza de siempre.
 
 1. **Solo habla donde lo propuesto calla:** `unknown`, «¿de cuánto?» a algo que no lo pedía, o «no he sabido leer…». Donde ya había respuesta, no se toca. Remesas y su veto, siempre antes (ley 23).
-2. **Aprende solo de construcción:** `material/*.txt`, gramáticas mías, y `../oido-chico/material/otras.jsonl` como ejemplos de fuera. **Una frase que esté en cualquier examen de la rama se quita del material** (ley 26). Los vectores son los públicos de `../oido-chico`. Nada del modelo privado.
+2. **Aprende solo de construcción:** `material/*.txt`, gramáticas y frases mías, con sus ejemplos de fuera. **Una frase que esté en cualquier examen de la rama se quita del material** (ley 26). Los vectores son los públicos de `../oido-chico`. Nada del modelo privado.
 3. **El tiempo** («en enero», «el mes pasado») **y lo del libro** («café») se tapan antes de oír y se vuelven a poner tal cual.
 4. **Nada se pierde en silencio.** Si queda un número, un «sin», otra persona, un segundo nombre, o algo detrás de «en», «de», «con», «para» que ni está en el libro ni el oído ha visto nunca, calla.
 5. Si la familia no admite el tiempo o el nombre que trae la frase, calla.

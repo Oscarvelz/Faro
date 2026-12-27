@@ -1,5 +1,5 @@
 """ENTRENA el oído de `oido-3`. Uso: python -I entrena.py <carpeta con es.whl y en.whl> [compara|dev <salida>]
-Las cuentas (vectores, rasgos, red) son las de ../oido-chico-2/entrena.py. El material es otro: material/{es,en}.txt, material/sueltas-{es,en}.txt, material/otra-{es,en}.txt y, como ejemplos de fuera, los de ../oido-chico/material/otras.jsonl que no son de ninguna de estas familias.
+Las cuentas (vectores, rasgos, red) son las de ../oido-chico-2/entrena.py. El material es otro: material/{es,en}.txt, material/sueltas-{es,en}.txt, material/otra-{es,en}.txt.
 Ley 26: toda frase que esté en un examen de la rama se quita."""
 import os
 os.environ["OMP_NUM_THREADS"] = os.environ["OPENBLAS_NUM_THREADS"] = "1"
@@ -35,17 +35,13 @@ def material(l):
                 S.add(abre(L, r))
                 if len(S) >= K: break
             X += [(q, fam, f"{arch}{i}") for q in sorted(S)]
-    # de fuera, de antes: solo lo que no es de ninguna familia de aquí
-    for i, L in enumerate(open(AQUI + "/../oido-chico/material/otras.jsonl")):
-        a, q, f, d = json.loads(L)
-        if a == l and d in ("reparto", "calendario", "faro-mismo", "ley-uno", "contrafactual", "seguro", "simulador", "metas", "mina-remesas", "no-pago"): X.append((q, "otra", f"o{i}"))
     E = examenes(); return [x for x in X if limpia(x[0]) not in E]
 if __name__ == "__main__":
     ruta, modo = sys.argv[1], (sys.argv + [""])[2]; mal = 0; DEV = []; FR = []
     for l in ("es", "en"):
         N, M, w = e2.vectores(ruta, l); E = ({x: i for i, x in enumerate(N)}, M.astype(float), w / 255.); D = material(l); F = sorted({y for _, y, _ in D}); y = np.array([F.index(a) for _, a, _ in D]); c = {}
         for _, _, g in D: c[g] = c.get(g, 0) + 1
-        s = np.array([(1. if a != "otra" else .6 if g.startswith("otra") else .09) * min(1., c[g] / 6) ** .5 / c[g] for _, a, g in D]); X = np.array([e2.rasgos(q, E) for q, _, _ in D], dtype=np.float32)
+        s = np.array([(1. if a != "otra" else .7) * min(1., c[g] / 6) ** .5 / c[g] for _, a, g in D]); X = np.array([e2.rasgos(q, E) for q, _, _ in D], dtype=np.float32)
         if modo == "dev":
             r = random.Random(3); pl = {g: r.randrange(5) for g in sorted(c)}; pf = np.array([pl[g] for _, _, g in D]); P = np.zeros((len(D), len(F)))
             for f in range(5): P[pf == f] = e2.dice(X[pf == f], e2.aprende(X[pf != f], y[pf != f], len(F), s[pf != f], ep=30))

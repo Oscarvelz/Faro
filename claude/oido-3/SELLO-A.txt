@@ -1,0 +1,13 @@
+# Sello A · 2026-12-27T00:19:30Z · reglas, material, entrenamiento y pesos, antes del examen y de la pieza
+2893a9edc593eeca5b7c851f422cbbc36baccfc6662d7e598aa885e67dbfecf3  REGLAS.md
+76f1ffafe116b0547ffe899af393e16d08ca8fb616bd37a524006fd99619848e  veta.json
+430be22835329b07c2916416ab8e905d5fb1b835ebd1261d3a56210597273dcc  entrena.py
+42c561b804a2f48a4e8351ac9a39476aa918e6eb086312a193967bef9fa8baed  material/es.txt
+8a0ea5929900ddf3e25bb9bb626d20f30359c4b85256363304a2fa6a17b71fd2  material/en.txt
+79496001bd3c3fecc48ee8110359b8983b36783cc107e7a79273391f52345143  material/sueltas-es.txt
+cd9825a64022307631c12b13aa1e6f0cf399ffd7f6c3e0f6e5827807861e7165  material/sueltas-en.txt
+c89fa54ae90975c2594f79df2c0905a9dba87d4f4433a4dfd4282beb19054c1b  material/otra-es.txt
+04ebf7eebb791b6e81294b5fd380875fcd41ad529d5fe98bd1bcb63a94cd809f  material/otra-en.txt
+c9a738dfd5e04861eaa4adf64d0c7a29297f55b85c4454aeb9c737b40d65a2a2  pesos/es.json
+f3806f1de3e3d78dfb34a12e2a00332893bf085059755b2c3c8ff45607c4eaf3  pesos/en.json
+b8ac78fcb3c64b94e52ce32115f777752f404854e1eaa73553f3ba40ee7721cb  pesos/frases.jsonl

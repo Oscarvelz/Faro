@@ -65,3 +65,18 @@
 [cuánto dinero ha pasado|cuánto he movido|cuánto circula] [por mis manos|en total|]
 [cuánto queda|cuánto falta] [de la deuda|para mi meta|del préstamo|por ahorrar]
 [a quién|a quiénes] [le debo|le pagué más|le he mandado]
+[cuánto falta|cuántos días quedan|qué tan lejos está] para [el viernes|el jueves|el puente|el año nuevo|que empiece marzo]
+[cuántos días|cuántas semanas] tiene [abril|un año|febrero|este mes]
+[de qué cuenta|con qué tarjeta] [me cobran|sale|pago] #c
+[dónde|cómo] [miro|veo|encuentro] [mis préstamos|mis metas|mis cuentas|el historial]
+[quiénes son|dónde pongo] mis [beneficiarios|contactos|familiares]
+[cuánto gana|cuánto cobra|cuánto pagan a] [un doctor|una enfermera|un albañil]
+[qué tarjeta|qué banco|qué seguro] [me conviene|es mejor|cobra menos]
+[y si|qué tal si] [gano más|gano menos|gasto {N} menos|dejo el trabajo|subo el precio]
+[cuánto interés|qué interés] [pago|me cobran|genera]
+[es deducible|cuánto pago de impuestos por|se puede facturar] #c
+[cuánto tengo|cuánto hay] en [el banco|la cuenta de ahorro|la caja|efectivo|la alcancía]
+[a nombre de quién|desde cuándo] [está|tengo] #c
+[cuánto sube|cuánto baja|cuánto cambia] [al año|por la inflación|el precio de #c]
+[cuál es el más barato|dónde es más barato|quién vende] #c
+[le pagué|ya le pagué|me pagó] a [mi hermana|don Luis|la señora]
