@@ -142,6 +142,14 @@ function personaEn(f: string): { clave: string; texto: string } | undefined {
  * concepto), nunca preguntas. */
 export function actoDelDictado(raw: string): ActoV1 | null {
   const f = plegar(raw);
+  /* ESPECIES 21 Y 22 DEL LIBRO NUEVO (2026-12-26): EL
+   * DICTADO CON DESTINO A OTRO LIBRO NO ES UN ACTO DE
+   * ESTE — «gasté 90 en café, ponlo en el otro libro»
+   * nacía como acto y su confirmación lo asentaba aquí
+   * en silencio. El destino manda sobre el verbo: la
+   * frase cede el acto y la cascada la contesta con su
+   * declaración (el lector del otro libro). */
+  if (/\b(ponlo|ponla|ponelo|ponela|put it|log it|record it|add it)\b[^?]*\b(otro libro|other book)\b/.test(f)) return null;
   if (/\?/.test(raw) || /^(cuanto|cuando|cual|como|hay|tengo|puedo|what|how|when|which|did|do|is|are)\b/.test(f)) return null;
   /* Una pregunta no se vuelve acto por llevar el verbo en
    * pasado: «on the 5000 loan how much have i paid so far»

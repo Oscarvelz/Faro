@@ -108,7 +108,8 @@ import { isRemitLine } from "./remesas.ts";
 import { savingsStock } from "./savings.ts";
 import { quedaFigure } from "./queda.ts";
 import { parsePhrase, type ParseCtx } from "./textparse.ts";
-import type { Category, Currency, Lang, LedgerState, Line, Loan } from "./types.ts";
+import type { Category, Currency, Lang, LedgerState, Line, Loan, PassiveRecord } from "./types.ts";
+import { passiveRecordsOf } from "./exit.ts";
 
 type Namer = {
   cat: (id: string) => string;
@@ -32383,6 +32384,122 @@ function albercaDesglose(c: Ctx, p: PeriodoDesg): Line[] {
  * categoría nombrado como lo que es (fallo 3). Las
  * diferencias entre períodos son de lecPorcentaje y de su
  * hija: con «diferencia» esta puerta cede entera. */
+/* LAS ESPECIES 21 Y 22 DEL LIBRO NUEVO (2026-12-26): EL
+ * OTRO LIBRO Y EL ARCHIVADO. El libro guarda en su Archivo
+ * los registros pasivos (Pieza C8): copias congeladas de
+ * otros libros, con su dueño y sus meses. Ningún lector
+ * los oía: «en el libro de Irene, ¿cuánto gastamos en
+ * septiembre?» recibía la cifra de ESTE libro; «¿cuánto
+ * gasté entre los dos libros?» leía «libros» como un
+ * concepto; «¿tengo libros archivados?» callaba; y el
+ * segundo libro que no está aquí («mi otro libro», «el
+ * libro del negocio») recibía las cifras de este, como si
+ * fuera el suyo. Este lector nombra lo que hay:
+ * · la cifra del registro se lee DEL REGISTRO, con su
+ *   dueño, su mes y su condición de copia congelada;
+ * · la suma y la comparación entre los dos libros sirven
+ *   las dos cifras nombradas y su junto;
+ * · el inventario dice qué libros hay y dónde;
+ * · el libro que no está aquí recibe su falta: desde este
+ *   libro solo se lee el libro abierto y lo guardado en
+ *   el Archivo, y el cambio de libro se hace en el
+ *   selector de la app, no desde el Asesor — y en un
+ *   registro congelado no se anota. */
+function lecOtroLibro(c: Ctx, folded: string): BankResult | null {
+  /* El plegado de la casa singulariza la palabra final
+   * («libros archivados» llega «libros archivado»): las
+   * formas se escriben con la ese final opcional. */
+  const hayRef = /\b(otro libro|segundo libro|libro anterior|libro archivado|libro del negocio|mis libros|los dos libros|libros? archivados?|other book|second book|business book|old book|previous book|archived books?|both books|my books)\b/.test(folded)
+    || /\blibro de [a-záéíóúñ]+\b/.test(folded) || /\b[a-z]+'s book\b/.test(folded) || /\b[a-z]+s book\b/.test(folded)
+    || /\b(quiero anotar|anotar esto|ponlo en|ponla en|ponelo en|ponela en|log this|put it in)\b/.test(folded)
+    || /\b(cuantos libros|que libros|tengo libros|how many books?|what books?)\b/.test(folded)
+    || /\b(mi libro|este libro|this book)\b/.test(folded);
+  if (!hayRef) return null;
+  const recs = passiveRecordsOf(c.state);
+  const nombrado = recs.find((r) => folded.includes(foldQ(r.owner).split(" ")[0]!));
+  const p = periodOf(c, folded);
+  const r = (verdict: string, lines: number): BankResult => ({ kind: "answer", family: "historia", verdict, pieces: [], note: null, source: ["historial.stream"], lines });
+  const spanDe = (rec: PassiveRecord) => {
+    const ks = Object.keys(rec.months).sort();
+    return { desde: ks[0]!, hasta: ks[ks.length - 1]! };
+  };
+  const fechaDe = (iso: string) => iso.slice(0, 10);
+  /* 1 · el inventario */
+  if (/\b(tengo libros? archivados?|que libros guarde|que libros tengo|cuantos libros|donde esta el libro|donde esta [a-záéíóúñ]+ libro|any archived books?|what books? did i keep|how many books?|where is [a-z]+ book|where is [a-z]+'s book|where is the .* book|books? did i keep|libros guarde)\b/.test(folded)) {
+    if (!recs.length) return r(L(c.lang, "No tienes ningún libro guardado en el Archivo: aquí solo está este libro.", "You have no book kept in the Archive: only this book is here."), 0);
+    const lista = recs.map((rec) => {
+      const s = spanDe(rec);
+      return L(c.lang, `el libro de ${rec.owner} (copia congelada, guardada el ${fechaDe(rec.at)}; guarda de ${s.desde} a ${s.hasta})`, `${rec.owner}'s book (a frozen copy, kept on ${fechaDe(rec.at)}; it holds ${s.desde} to ${s.hasta})`);
+    }).join(L(c.lang, " y ", " and "));
+    return r(L(c.lang, `Tienes este libro, y en el Archivo guardas ${recs.length === 1 ? "un registro" : `${recs.length} registros`}: ${lista}.`, `You have this book, and in the Archive you keep ${recs.length === 1 ? "one record" : `${recs.length} records`}: ${lista}.`), recs.length);
+  }
+  /* 2 · cambiar de libro o anotar en el otro */
+  if (/\b(cambiame|cambiate|cambiar de libro|abre el libro|abrir el libro|quiero anotar|anotar esto|ponlo en|ponla en|ponelo en|ponela en|switch me|switch books|open [a-z]+ book|open [a-z]+'s book|open the .* book|log this|put it in|want to log)\b/.test(folded)) {
+    const cola = nombrado || recs.length
+      ? L(c.lang, ` Y el libro de ${(nombrado ?? recs[0]!).owner} que guardas en el Archivo es una copia congelada: tampoco se anota en ella.`, ` And ${(nombrado ?? recs[0]!).owner}'s book, which you keep in the Archive, is a frozen copy: nothing is recorded in it either.`)
+      : "";
+    return r(L(c.lang, `El libro no se cambia desde el Asesor: se cambia en el selector de libros de la app, y desde ahí se anota en el otro.${cola}`, `Books aren't switched from the Advisor: you switch in the app's book picker, and from there you record in the other one.${cola}`), 0);
+  }
+  /* 3 · los dos libros juntos: la suma y la comparación */
+  if (/\b(entre los dos libros|los dos libros|suma mi libro|suma [a-záéíóúñ ]*y el de|gaste mas en|across both books|both books|add up my book|spend more in|did i spend more|spent more in)\b/.test(folded)) {
+    const rec = nombrado ?? recs[0];
+    if (!rec) return r(L(c.lang, "No tienes ningún otro libro guardado en el Archivo para sumarlo con este: aquí solo está este libro.", "You have no other book kept in the Archive to add to this one: only this book is here."), 0);
+    if (p.kind !== "month") return null;
+    const vivas = allLines(c).filter((l) => l.active !== false && inPeriod(c, l, p) && isOut(l) && roleOf(c.state, l.categoryId) !== "savings");
+    const sumaViva = vivas.reduce((a, l) => a + view(c, l), 0);
+    const delRec = (rec.months[p.key]?.lines ?? []).filter((l) => l.active !== false && isOut(l));
+    const sumaRec = delRec.reduce((a, l) => a + convertMinor(l.amountMinor, l.currency, c.display, c.rateE4), 0);
+    if (!delRec.length) {
+      const s = spanDe(rec);
+      return r(L(c.lang, `El libro de ${rec.owner} no guarda ${p.label}: su registro va de ${s.desde} a ${s.hasta}. Este libro sí: gastaste ${c.money(sumaViva)} en ${p.label}.`, `${rec.owner}'s book doesn't hold ${p.label}: its record runs from ${s.desde} to ${s.hasta}. This book does: you spent ${c.money(sumaViva)} in ${p.label}.`), vivas.length);
+    }
+    if (/\b(gaste mas|spend more|spent more)\b/.test(folded)) {
+      const v = sumaViva === sumaRec
+        ? L(c.lang, `Gastaron igual en ${p.label}: ${c.money(sumaViva)} en este libro y ${c.money(sumaRec)} en el de ${rec.owner}.`, `It was the same in ${p.label}: ${c.money(sumaViva)} in this book and ${c.money(sumaRec)} in ${rec.owner}'s.`)
+        : sumaViva > sumaRec
+          ? L(c.lang, `Gastaste más en este libro en ${p.label}: ${c.money(sumaViva)} contra ${c.money(sumaRec)} del libro de ${rec.owner}.`, `You spent more in this book in ${p.label}: ${c.money(sumaViva)} against ${c.money(sumaRec)} in ${rec.owner}'s book.`)
+          : L(c.lang, `Gastaste más en el libro de ${rec.owner} en ${p.label}: ${c.money(sumaRec)} contra ${c.money(sumaViva)} de este libro.`, `You spent more in ${rec.owner}'s book in ${p.label}: ${c.money(sumaRec)} against ${c.money(sumaViva)} in this book.`);
+      return r(v, vivas.length + delRec.length);
+    }
+    return r(L(c.lang, `En ${p.label}: este libro, ${c.money(sumaViva)}, y el libro de ${rec.owner}, ${c.money(sumaRec)}; entre los dos, ${c.money(sumaViva + sumaRec)}.`, `In ${p.label}: this book, ${c.money(sumaViva)}, and ${rec.owner}'s book, ${c.money(sumaRec)}; across both, ${c.money(sumaViva + sumaRec)}.`), vivas.length + delRec.length);
+  }
+  /* 4 · el segundo libro que no está aquí */
+  if (/\b(mi otro libro|mi segundo libro|libro del negocio|my other book|my second book|business book)\b/.test(folded) && !nombrado) {
+    const hay = recs.length
+      ? L(c.lang, ` Lo que sí guardas en el Archivo es el registro de ${recs.map((x) => x.owner).join(", ")}: una copia congelada, no un libro vivo.`, ` What you do keep in the Archive is ${recs.map((x) => x.owner).join(", ")}'s record: a frozen copy, not a live book.`)
+      : "";
+    return r(L(c.lang, `Ese libro no está aquí: desde este libro solo se lee el libro abierto y lo guardado en tu Archivo.${hay} Otro libro vivo se abre desde el selector de libros de la app; sus cifras no se leen desde este.`, `That book isn't here: from this book I can only read the open book and what you keep in your Archive.${hay} Another live book opens from the app's book picker; its figures aren't read from this one.`), 0);
+  }
+  /* 5 · la cifra del registro */
+  if (nombrado || /\b(libro archivado|libro anterior|archived book|old book|previous book)\b/.test(folded) || /\blibro de [a-záéíóúñ]+\b/.test(folded) || /\b[a-z]+'s book\b/.test(folded)) {
+    const rec = nombrado ?? (/\b(libro archivado|libro anterior|archived book|old book|previous book)\b/.test(folded) ? recs[0] : undefined);
+    if (!rec) return r(recs.length
+      ? L(c.lang, `Ese libro no está entre los que guardas en el Archivo: ahí tienes ${recs.map((x) => `el libro de ${x.owner}`).join(" y ")}.`, `That book isn't among the ones you keep in the Archive: there you have ${recs.map((x) => `${x.owner}'s book`).join(" and ")}.`)
+      : L(c.lang, "No tienes ningún libro guardado en el Archivo: aquí solo está este libro.", "You have no book kept in the Archive: only this book is here."), 0);
+    if (p.kind !== "month") return null;
+    const entra = /\b(entro|entraron|ingreso|ingresos|came in|income)\b/.test(folded);
+    const lineas = (rec.months[p.key]?.lines ?? []).filter((l) => l.active !== false && (entra ? !isOut(l) : isOut(l)));
+    if (!lineas.length) {
+      const s = spanDe(rec);
+      return r(L(c.lang, `El libro de ${rec.owner} no guarda ${p.label}: su registro va de ${s.desde} a ${s.hasta}.`, `${rec.owner}'s book doesn't hold ${p.label}: its record runs from ${s.desde} to ${s.hasta}.`), 0);
+    }
+    /* El concepto, si la pregunta lo nombra: primero el
+     * filtro de la casa; si no deja ninguna línea del
+     * registro, la palabra del concepto en las líneas
+     * mismas; si tampoco, el mes entero. */
+    const filtroQ = filterOf(c, folded);
+    const porFiltro = filtroQ ? lineas.filter((l) => filtroQ(l)) : [];
+    const porPalabra = lineas.filter((l) => foldQ(l.concept || "").split(/[^a-záéíóúñ]+/).filter((w) => w.length >= 3).some((w) => folded.includes(w)));
+    const finales = porFiltro.length ? porFiltro : (porPalabra.length ? porPalabra : lineas);
+    const suma = finales.reduce((a, l) => a + convertMinor(l.amountMinor, l.currency, c.display, c.rateE4), 0);
+    const v = entra
+      ? L(c.lang, `En el libro de ${rec.owner}, en ${p.label} entraron ${c.money(suma)} (${finales.length} ${finales.length === 1 ? "ingreso" : "ingresos"}). Es el registro guardado en tu Archivo: una copia congelada, no un libro vivo.`, `In ${rec.owner}'s book, ${c.money(suma)} came in in ${p.label} (${finales.length} ${finales.length === 1 ? "income line" : "income lines"}). It's the record kept in your Archive: a frozen copy, not a live book.`)
+      : L(c.lang, `En el libro de ${rec.owner}, en ${p.label} se gastó ${c.money(suma)} (${finales.length} ${finales.length === 1 ? "movimiento" : "movimientos"}). Es el registro guardado en tu Archivo: una copia congelada, no un libro vivo.`, `In ${rec.owner}'s book, ${c.money(suma)} was spent in ${p.label} (${finales.length} ${finales.length === 1 ? "entry" : "entries"}). It's the record kept in your Archive: a frozen copy, not a live book.`);
+    return r(v, finales.length);
+  }
+  return null;
+}
+
 function lecPartePorcentaje(c: Ctx, folded: string): BankResult | null {
   const marca = /\b(porcentaje|por ciento|porciento|percent|percentage)\b/.test(folded)
     || /\b(que parte|what part)\b/.test(folded)
@@ -37086,7 +37203,14 @@ function answerBankQuestionInner(
    * enunciado pelado sin verbo queda fuera por diseño: es
    * gemelo de la pregunta de confirmación y su sitio es la
    * puerta de orden de la caja, no esta guarda. */
-  if (!convo && !pin && formaDeOrden(rawGate, raw)) return { kind: "unknown" };
+  /* ESPECIES 21 Y 22 DEL LIBRO NUEVO (2026-12-26): la
+   * orden con destino a OTRO LIBRO no es una orden para
+   * esta caja — «gasté 90 en café, ponlo en el otro
+   * libro», «add up my book and Omar's» — y su silencio
+   * aquí dejaba la frase sin su declaración. La guarda
+   * cede ante esa forma y la cascada la contesta con el
+   * lector del otro libro. */
+  if (!convo && !pin && formaDeOrden(rawGate, raw) && !/\b(ponlo|ponla|ponelo|ponela|put it|log it|record it|add it|add up)\b[^?]*\b(otro libro|other book|my book)\b/.test(foldQ(raw))) return { kind: "unknown" };
   /* LAS PREGUNTAS ULTRACORTAS (territorio de Oscar
    * 2026-12-21, sobre el censo del Corredor): en el
    * turno fresco, la forma de una a tres palabras
@@ -39806,6 +39930,16 @@ function answerSingle(
     const pp = lecPartePorcentaje(c, folded);
     if (pp) return pp;
   }
+  // 0c-5c · EL OTRO LIBRO Y EL ARCHIVADO (especies 21 y
+  // 22 del libro nuevo, 2026-12-26): la cifra del registro
+  // pasivo leída del registro, la suma y la comparación
+  // entre los dos libros, el inventario del Archivo y la
+  // falta del libro que no está aquí. Sin referencia a
+  // otro libro cede en un vistazo.
+  {
+    const ol = lecOtroLibro(c, folded);
+    if (ol) return ol;
+  }
   // 0c-6 · EL DESGLOSE EN QUÉ SE FUE (Paso 3, frente del cubo 2,
   // tercer corte, 2026-12-22): la pregunta por las partes de un
   // período, por categoría, con el predicado de gasto de la casa;
@@ -41275,6 +41409,14 @@ export function classifyBankQuestion(raw: string): { isQuestion: boolean; family
 }
 function classifyBankQuestionBase(raw: string): { isQuestion: boolean; family: BankFamilyId | "aprendizaje" | null } {
   const folded = normalizeEs(repairGateTypos(foldQ(raw)));
+  /* ESPECIES 21 Y 22 DEL LIBRO NUEVO (2026-12-26): EL
+   * DICTADO CON DESTINO A OTRO LIBRO NO SE ASIENTA EN
+   * ESTE — «gasté 90 en café, ponlo en el otro libro»
+   * nacía como borrador de este libro, en silencio. La
+   * frase se juzga como pregunta para que la cascada la
+   * conteste con su declaración (el lector del otro
+   * libro): el Asesor no anota en otro libro desde este. */
+  if (/\b(ponlo|ponla|ponelo|ponela|put it|log it|record it|add it)\b[^?]*\b(otro libro|other book)\b/.test(folded)) return { isQuestion: true, family: null };
   /* LAS CURAS DEL ASESOR · C1 (2026-12-22): «como» pegado a una
    * cifra, en una frase con verbo de gasto o pago en pasado, es la
    * cobertura del monto («gasté como 85 en el súper»), no la

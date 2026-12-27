@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1093",
+    date: "2026-12-27",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "El Asesor ya lee el libro que guardas en el Archivo, sin mezclarlo con el tuyo",
+      en: "The Advisor now reads the book you keep in the Archive, without mixing it with yours",
+    },
+    points: {
+      es: [
+        "«¿Cuánto se gastó en el libro de Irene en septiembre?», «¿cuánto gasté entre los dos libros?» y «¿tengo libros archivados?» ya reciben la cifra de cada libro con su nombre.",
+      ],
+      en: [
+        "\"How much was spent in Irene's book in September?\", \"how much did I spend across both books?\" and \"do I have archived books?\" now get each book's figure under its own name.",
+      ],
+    },
+  },
+  {
     version: "1.3.1092",
     date: "2026-12-27",
     level: "menor",
