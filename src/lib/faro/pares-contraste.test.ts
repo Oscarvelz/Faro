@@ -253,13 +253,13 @@ describe("pares de contraste · el banco de diseño, contado entero", () => {
  * de la capacidad, cuya voz de la queda oye el verbo «quedarse». */
 describe("pares de contraste · la séptima frontera, respaldo contra ahorros", () => {
   const { porLado, total } = contar(libroPares(), PARES_RESPALDO);
-  it("el total de la frontera: bien 30 · mal 1 · sin 1 de 32", () => {
-    assert.deepEqual(total, { bien: 30, mal: 1, sin: 1 });
+  it("el total de la frontera: bien 32 · mal 0 · sin 0 de 32", () => {
+    assert.deepEqual(total, { bien: 32, mal: 0, sin: 0 }); // ENMIENDA DE CANON (1.3.1094): la pieza de ahorros del relevo cura el mal y el sin de esta frontera; ningún bien se perdió
   });
   it("el lado verdadero entero: 16 de 16", () => {
     assert.deepEqual(porLado.get("respaldo/ahorros · verdadera"), { bien: 16, mal: 0, sin: 0 });
   });
-  it("el lado vecino no se mueve: 14 · 1 · 1, como en su foto de antes", () => {
-    assert.deepEqual(porLado.get("respaldo/ahorros · vecina"), { bien: 14, mal: 1, sin: 1 });
+  it("el lado vecino no se mueve: 16 · 0 · 0, como en su foto de antes", () => {
+    assert.deepEqual(porLado.get("respaldo/ahorros · vecina"), { bien: 16, mal: 0, sin: 0 }); // ENMIENDA DE CANON (1.3.1094): idem, el lado vecino gana el mal y el sin
   });
 });

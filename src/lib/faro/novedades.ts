@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1094",
+    date: "2026-12-27",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "El Asesor ya entiende más formas de preguntar por lo ahorrado",
+      en: "The Advisor now understands more ways to ask about your savings",
+    },
+    points: {
+      es: [
+        "«¿Cuánto tengo ahorrado?», «¿cuánto llevo guardado en el fondo de emergencia?» y «¿cuánto ahorré en noviembre?» ya reciben la cifra de tu libro.",
+      ],
+      en: [
+        "\"How much do I have saved?\", \"how much have I put away in the emergency fund?\" and \"how much did I save in November?\" now get the figure from your book.",
+      ],
+    },
+  },
+  {
     version: "1.3.1093",
     date: "2026-12-27",
     level: "menor",

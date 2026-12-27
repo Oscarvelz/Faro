@@ -337,7 +337,7 @@ describe("pares · encargo 4 · meta y falta, el banco contado entero", () => {
     assert.equal(total.bien + total.mal + total.sin, 1882);
   });
   it("el total queda donde la adjudicación lo dejó: bien 1.118 · mal 181 · sin 583 (1.3.744, examen sellado clase 4: la puerta del respaldo oye el colchón pedido en meses y seis formas que ahorros servía con la cifra pasan a la medida en tiempo; la cesión de la brecha guarda las filas de la meta y ningún bien se perdió en ningún grupo)", () => {
-    assert.deepEqual(total, { bien: 1153, mal: 218, sin: 511 }); // 1.3.881: las puertas de la cacería del 2026-12-12 (lo que salió, la persona ausente) curan un mal sin perder ningún bien
+    assert.deepEqual(total, { bien: 1154, mal: 218, sin: 510 }); // 1.3.881: las puertas de la cacería del 2026-12-12 (lo que salió, la persona ausente) curan un mal sin perder ningún bien // ENMIENDA DE CANON (1.3.1094): la pieza de ahorros del relevo mueve una fila de sin a bien; mal intacto, ningún bien perdido
     // LA ENMIENDA DE LA RESPUESTA HONESTA (1.3.914, frente de
     // consulta, 2026-12-18): la foto se re-fija en dos partes
     // adjudicadas por separado. (1) LA DERIVA PREVIA, medida
@@ -381,7 +381,7 @@ describe("pares · encargo 4 · meta y falta, el banco contado entero", () => {
     assert.deepEqual(porLado.get("falta · verdadera"), { bien: 142, mal: 14, sin: 39 }); // 1.3.914: +1 bien (los intereses en inglés, de silencio a bien), mal intacto
   });
   it("las vecinas se conservan contra la foto de antes", () => {
-    assert.deepEqual(porLado.get("ahorros · vecina"), { bien: 150, mal: 13, sin: 31 }); // deriva previa a la 1.3.914, medida con la pieza revertida (ver la enmienda en el total); la pieza no mueve ninguna vecina
+    assert.deepEqual(porLado.get("ahorros · vecina"), { bien: 151, mal: 13, sin: 30 }); // deriva previa a la 1.3.914, medida con la pieza revertida (ver la enmienda en el total); la pieza no mueve ninguna vecina // ENMIENDA DE CANON (1.3.1094): la pieza de ahorros del relevo mueve esta vecina de sin a bien
     assert.deepEqual(porLado.get("factibilidad · vecina"), { bien: 70, mal: 24, sin: 104 }); // deriva previa, idem
     assert.deepEqual(porLado.get("proyeccion · vecina"), { bien: 130, mal: 19, sin: 29 });
     assert.deepEqual(porLado.get("respaldo · vecina"), { bien: 89, mal: 25, sin: 62 }); // deriva previa, idem

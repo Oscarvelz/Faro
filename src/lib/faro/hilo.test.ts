@@ -145,7 +145,13 @@ describe("hilo · las mutaciones de discurso (tercera lectura)", () => {
     const follow = ans(b.ask("¿y en septiembre?"));
     // El resultado válido no es qué contexto gana: es que la herencia
     // se DECLARA con la pregunta nombrada, nunca se cuela en silencio.
-    assert.match(follow.note ?? "", /cuanto tengo apartado/);
+    // ENMIENDA DE CANON (1.3.1094): con la pieza de ahorros del
+    // relevo, la pregunta corre en su forma canónica («¿cuánto tengo
+    // ahorrado?») y el seguimiento nombra esa forma, la que corrió;
+    // la costura bajo la pregunta ORIGINAL del usuario es el resto
+    // declarado de la especie de las manos (C2800), cuya cura viaja
+    // en la próxima ola de ese frente y cubre la casa entera.
+    assert.match(follow.note ?? "", /cuanto tengo ahorrado/);
   });
   // PENDIENTE DE SU OLA (acta de la integración de la 75): este
   // espécimen es de la Ola P3, que en la cola de canon entra tras

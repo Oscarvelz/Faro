@@ -38619,6 +38619,67 @@ export function elipsisDelHilo(prevQ: string, raw: string): string | null {
   return mismo(`${p} ${usaPrep ?? (/^(how|what|can|do|did)\b/.test(p) ? "on" : "en")} ${obj}`.replace(/\s+/g, " ").trim());
 }
 
+/* RELEVO DE CLAUDE · AHORROS (2026-12-27): la pieza de ahorros del
+ * relevo, adjudicada en su frente 3 (segundo examen con frases
+ * nuevas, ella sola contra el motor: español 30 → 48 e inglés 24 →
+ * 42 de dentro, sin un falso suyo; acta en el tablero del relevo).
+ * La frase de la calle sobre lo guardado — el total, un bolsillo
+ * (emergencia, retiro, meta) o un mes — se reescribe a la pregunta
+ * canónica que el motor lee bien, y esa corre primero, como las
+ * demás formas canónicas de esta puerta. Sus vetos son los de su
+ * medida y se conservan enteros: con cifras, con otra petición
+ * dentro (gastar, deber, poder…), con dos meses o dos bolsillos, o
+ * con una palabra fuera de su vocabulario, calla y la frase corre
+ * como siempre. Si la frase ya es la canónica, no devuelve nada. */
+const AHORROS_MESES_ES = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split(" ");
+const AHORROS_MESES_EN = "January February March April May June July August September October November December".split(" ");
+const AHORROS_RODEO = /^(?:(?:a ver|mira|oye|hey|hola|hi|ok|okay|so|bueno|pues|porfa|porfavor|por favor|please|una pregunta|una consulta|quick question|disculpa|fijate|quiero saber|quisiera saber|necesito saber|ocupo saber|me gustaria saber|i want to know|i'd like to know|i need to know|let me know|can you tell me|could you tell me|me puedes decir|podrias decirme|puedes decirme|me dices|decime|dime|tell me|show me|muestrame|ensename|dame|give me|faro|and|y) )+/;
+const AHORROS_VETO = /\b(?:falta\w*|need|short|deberia|debo|should|si|if|puedo|podria|can|could|gast\w+|spen[dt]\w*|queda|quedan|left|dura\w*|last long|lasts|promedio|average|mas|more|most|menos|less|porcentaje|percent\w*|%|saque|retire|took|take|taken|como puedo|how can|how to|herman[oa]|brother|sister|mama|papa|mom|dad|espos[oa]|wife|husband|hij[oa]|son|daughter|ano|anos|year|years|semana|week|hoy ahorre|entre|between|desde|since|hasta (?!hoy|ahora|la fecha)\w+|until|cada|every|each|a month|al mes|por mes|per month|interes\w*|interest|gan[oe]|earn\w*|pag\w+|pay\w+|paid|deuda|debt|presupuesto|budget|cuando|when|remesa\w*|mand\w+|sen[dt]|cuenta de|account|dejo|dejar|quit|stop|will)\b/;
+const AHORROS_TEMA = /\b(?:ahorr\w+|guard(?:e|ado|ada|ados|adas|adito|aditos|ar)|apart(?:e|ado|ada|ados|ar)|junt(?:e|ado|ada|ar)|save[ds]?|saving|savings|put (?:away|aside|by)|set aside|stash\w*|tucked away|nest egg|socked away|alcancia|piggy bank|colchon|stowed away|squirreled away)\b/;
+const AHORROS_EMER = /\b(?:emergencias?|emergency|emergencies|por si acaso|imprevistos?|rainy day|just in case)\b/;
+const AHORROS_RET = /\b(?:retiro|jubilacion|jubilarme|retirarme|vejez|retirement|retire|pension)\b/;
+const AHORROS_META = /\b(?:meta|goal)\b/;
+const AHORROS_CUANTO = /\b(?:cuant[oa]s?|que tanto|how much|how big|how large|what|what's|que|how's|how is|como va|como esta|a cuanto|tell me|dime)\b/;
+const AHORROS_HIZO = /\b(?:ahorre|guarde|aparte|junte|meti|puse|logre|pude|ahorrado|guardado|apartado|juntado|metido|did|managed?|able|was i|have i|i've|set aside|put away)\b/;
+const AHORROS_VOC = new Set(`a ahora ahorro ahorros ahorrado ahorrada ahorre ahorrar ahi al alcancia apartado apartada apartados aparte apartar bolsillo colchon como con cual cuanta cuanto da de del dentro dime dinero el en es esta este estos fecha fondo guarda guardada guardado guardadito guardaditos guardados guarde guardar ha hay hasta he hoy junte juntado juntada junto juntar la las llega llegan llevo lo logre los me mes meta meti metido mi mis monto para pasado plata poder pude puse por que reservas retiro si acaso son suma suman tan tanto tengo tiene tienen total un va van vale y ya pesos guardar emergencia emergencias imprevisto imprevistos jubilacion jubilarme retirarme vejez grande
+ a able about add adds afford all altogether am amount and any are as aside at away bank big by cash come comes contain day did do does doing egg emergencies emergency for fund goal going got had has have hidden how how's i i've i'm in inside into is it just large last like manage managed money month move moved much my nest now of on out overall piggy pocket pot put rainy retire retirement right save saved saving savings say set sitting size so socked squirreled stash stashed stowed tell that the there this those to total toward towards tucked up was what what's worth far case pension you me`.trim().split(/\s+/));
+export function canonAhorros(raw: string, lang: Lang, today: string): string | null {
+  const limpia = (s: string) => foldQ(s).replace(/’/g, "'").replace(/[¿?¡!.,;:«»"()]+/g, " ").replace(/\s+/g, " ").trim();
+  const base = limpia(raw);
+  const llano = (base + " ").replace(AHORROS_RODEO, "").trim() || base;
+  const es = lang === "es";
+  const t = ` ${llano} `;
+  if (/\d/.test(t)) return null;
+  const s = t.replace(/ (?:por si acaso|hasta (?:hoy|ahora|la fecha)|so far) /g, (m) => (m.includes("acaso") ? " emergencia " : " "));
+  if (AHORROS_VETO.test(s)) return null;
+  if (!AHORROS_CUANTO.test(s)) return null;
+  const m = +today.slice(5, 7);
+  let mes = -1, r = s;
+  if (/\b(?:este mes|this month)\b/.test(r)) { mes = m - 1; r = r.replace(/ (?:este mes|this month) /, " "); }
+  else if (/\b(?:(?:el )?mes pasado|last month)\b/.test(r)) { mes = (m + 10) % 12; r = r.replace(/ (?:(?:el )?mes pasado|last month) /, " "); }
+  const M = [...AHORROS_MESES_ES, ...AHORROS_MESES_EN.map((x) => x.toLowerCase())].map((w, i) => [w, i % 12] as const).filter(([w]) => new RegExp(`\\b(?:en|in|de|of|for|durante|during) ${w}\\b`).test(r));
+  if (M.length > 1 || (M.length && mes >= 0)) return null;
+  if (M.length) { mes = M[0][1]; r = r.replace(new RegExp(` (?:en|in|de|of|for|durante|during) ${M[0][0]} `), " "); }
+  if (/\b(?:pasado|last)\b/.test(r)) return null;
+  const e = AHORROS_EMER.test(r), j = AHORROS_RET.test(r), g = AHORROS_META.test(r), k = +e + +j + +g;
+  if (!AHORROS_TEMA.test(r) && !(k && /\b(?:tengo|hay|llevo|va|esta|have|there|in|doing|got)\b/.test(r)) && !(mes >= 0 && /\bmeti (?:a|en)l? /.test(r))) return null;
+  const raro = r.trim().split(/\s+/).filter((w) => w && !AHORROS_VOC.has(w));
+  if (raro.length) return null;
+  if (k > 1) return null;
+  let out: string | null = null;
+  if (mes >= 0) {
+    if (k) return null;
+    if (!AHORROS_HIZO.test(s)) return null;
+    out = es ? `¿Cuánto ahorré en ${AHORROS_MESES_ES[mes]}?` : `How much did I save in ${AHORROS_MESES_EN[mes]}?`;
+  } else if (k) {
+    out = es ? (e ? "¿Cuánto tengo en el fondo de emergencia?" : j ? "¿Cuánto tengo en mi retiro?" : "¿Cuánto tengo en la meta?") : e ? "How much do I have in my emergency fund?" : j ? "How much do I have in my retirement?" : "How much do I have in my goal?";
+  } else {
+    if (/\b(?:did i|ahorre|guarde|aparte|junte)\b/.test(s)) return null;
+    out = es ? "¿Cuánto tengo ahorrado?" : "How much do I have in savings?";
+  }
+  return out && limpia(out) !== llano ? out : null;
+}
+
 export function canonAsesor(raw: string): string | null {
   const f = foldQ(raw).replace(/[¿¡]/g, "").replace(/\s+/g, " ").trim();
   for (const [re, to] of CANON_ASESOR) {
@@ -38690,6 +38751,16 @@ function answerBankQuestionCasa(
     if (canon && canonAsesor(canon) === null) {
       const rc = answerBankQuestion(state, key, lang, names, canon, parseCtx, today, pin, mode, learned, convo, askFrame, self);
       if (rc.kind !== "unknown") return rc;
+    }
+  }
+  /* RELEVO DE CLAUDE · AHORROS (2026-12-27): la frase de lo guardado
+   * corre en su forma canónica por la misma puerta; si esa no
+   * contesta, la original corre como siempre. Una sola vuelta. */
+  {
+    const ah = canonAhorros(raw, lang, today);
+    if (ah) {
+      const ra = answerBankQuestion(state, key, lang, names, ah, parseCtx, today, pin, mode, learned, convo, askFrame, self);
+      if (ra.kind !== "unknown") return ra;
     }
   }
   const mem = memoryAnswer(state, lang, raw, today);
