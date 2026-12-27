@@ -1,0 +1,5 @@
+/* EL JUEZ de `huecos-8`. antes: la cifra de ese día y ninguna afirmación de que es la de hoy sin ella. ingreso: el nombre o la fecha del último, con su monto. plazo: lo que suman los aportes, o ese total más lo ya guardado dicho como tal. */
+import { cifras, pl } from "../taller/leer.ts"; export function juzga(f: any, r: any): [string, string] { const k = f.clave, v = String(r?.v ?? ""), t = pl(v).trim(); if (r?.kind !== "answer" || /^(?:no he sabido leer|i don't know how to read)/.test(t)) return ["mudo", String(r?.kind)]; const P = cifras(v).map(Math.abs), hay = (x: number) => P.some((p) => Math.abs(p - x) <= 1), otra = P.length ? "falso" : "otra pregunta";
+  if (k.t === "antes") return (hay(k.minor) || (k.minor === 0 && /\bnada\b|nothing/.test(t))) && (k.minor !== k.hoy || /enero|january|\b15\b|\b3\b/.test(t)) ? ["bien", ""] : [otra, hay(k.hoy) ? "da lo de hoy" : "no da lo de ese día"];
+  if (k.t === "ingreso") return hay(k.minor) && t.includes(pl(k.con)) ? ["bien", ""] : [otra, "no es la última entrada"];
+  return hay(k.minor) ? ["bien", ""] : [otra, "no da lo que suman los aportes"]; }

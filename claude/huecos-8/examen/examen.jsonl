@@ -1,0 +1,180 @@
+{"id":"H8-es-001","lang":"es","libro":"N1a","clase":"antes","q":"¿con cuánto contaba yo en ahorros en octubre?","clave":{"t":"antes","minor":708600,"hoy":2595800,"d":"2026-10-31"}}
+{"id":"H8-es-002","lang":"es","libro":"N2a","clase":"antes","q":"¿cuánto llevaba guardado el 15 de noviembre?","clave":{"t":"antes","minor":33200,"hoy":96800,"d":"2026-11-15"}}
+{"id":"H8-es-003","lang":"es","libro":"N3a","clase":"antes","q":"¿cuánto tenía ahorrado hace tres meses?","clave":{"t":"antes","minor":42900,"hoy":124800,"d":"2026-11-17"}}
+{"id":"H8-es-004","lang":"es","libro":"N4a","clase":"antes","q":"al empezar el año, ¿cuánto había en mis ahorros?","clave":{"t":"antes","minor":1753200,"hoy":2962200,"d":"2026-12-31"}}
+{"id":"H8-es-005","lang":"es","libro":"N2a","clase":"antes","q":"¿qué tenía yo apartado cuando se acabó diciembre?","clave":{"t":"antes","minor":50200,"hoy":96800,"d":"2026-12-31"}}
+{"id":"H8-es-006","lang":"es","libro":"N3a","clase":"antes","q":"¿en cuánto estaban mis ahorros el mes pasado?","clave":{"t":"antes","minor":98800,"hoy":124800,"d":"2027-01-31"}}
+{"id":"H8-es-007","lang":"es","libro":"N4a","clase":"antes","q":"dime cuánta plata tenía guardada en septiembre","clave":{"t":"antes","minor":297600,"hoy":2962200,"d":"2026-09-30"}}
+{"id":"H8-es-008","lang":"es","libro":"N1a","clase":"antes","q":"a mediados de enero, ¿cuánto llevaba ahorrado?","clave":{"t":"antes","minor":1805000,"hoy":2595800,"d":"2027-01-15"}}
+{"id":"H8-es-009","lang":"es","libro":"N3a","clase":"antes","q":"¿cuánto tenía de colchón en noviembre?","clave":{"t":"antes","minor":42900,"hoy":124800,"d":"2026-11-30"}}
+{"id":"H8-es-010","lang":"es","libro":"N4a","clase":"antes","q":"para octubre, ¿cuánto llevaba yo juntado?","clave":{"t":"antes","minor":765800,"hoy":2962200,"d":"2026-10-31"}}
+{"id":"H8-es-011","lang":"es","libro":"N1a","clase":"antes","q":"¿cuánto tenía en la alcancía a fin del año pasado?","clave":{"t":"antes","minor":1333200,"hoy":2595800,"d":"2026-12-31"}}
+{"id":"H8-es-012","lang":"es","libro":"N2a","clase":"antes","q":"quiero saber lo que tenía ahorrado hace dos meses","clave":{"t":"antes","minor":50200,"hoy":96800,"d":"2026-12-17"}}
+{"id":"H8-es-013","lang":"es","libro":"N4a","clase":"antes","q":"¿a cuánto llegaban mis ahorros el 3 de enero?","clave":{"t":"antes","minor":1753200,"hoy":2962200,"d":"2027-01-03"}}
+{"id":"H8-es-014","lang":"es","libro":"N1a","clase":"antes","q":"¿cuánto dinero había logrado guardar para diciembre?","clave":{"t":"antes","minor":1333200,"hoy":2595800,"d":"2026-12-31"}}
+{"id":"H8-es-015","lang":"es","libro":"N2a","clase":"antes","q":"ahorros que tenía en agosto, ¿cuánto eran?","clave":{"t":"antes","minor":0,"hoy":96800,"d":"2026-08-31"}}
+{"id":"H8-es-016","lang":"es","libro":"N2a","clase":"ingreso","q":"¿cuál fue la última platica que me entró?","clave":{"t":"ingreso","con":"Salario","minor":124400,"d":"2027-02-15"}}
+{"id":"H8-es-017","lang":"es","libro":"N3a","clase":"ingreso","q":"¿cuánto fue lo último que cobré?","clave":{"t":"ingreso","con":"Propinas","minor":18900,"d":"2027-02-16"}}
+{"id":"H8-es-018","lang":"es","libro":"N4a","clase":"ingreso","q":"¿cuándo me cayó dinero por última vez?","clave":{"t":"ingreso","con":"Costura","minor":136400,"d":"2027-02-16"}}
+{"id":"H8-es-019","lang":"es","libro":"N1a","clase":"ingreso","q":"la última vez que me pagaron, ¿cuánto fue?","clave":{"t":"ingreso","con":"Clases","minor":496200,"d":"2027-02-16"}}
+{"id":"H8-es-020","lang":"es","libro":"N3a","clase":"ingreso","q":"¿qué fue lo más reciente que recibí de dinero?","clave":{"t":"ingreso","con":"Propinas","minor":18900,"d":"2027-02-16"}}
+{"id":"H8-es-021","lang":"es","libro":"N4a","clase":"ingreso","q":"dime mi último cobro","clave":{"t":"ingreso","con":"Costura","minor":136400,"d":"2027-02-16"}}
+{"id":"H8-es-022","lang":"es","libro":"N1a","clase":"ingreso","q":"¿cuál es el ingreso más nuevo que tengo?","clave":{"t":"ingreso","con":"Clases","minor":496200,"d":"2027-02-16"}}
+{"id":"H8-es-023","lang":"es","libro":"N2a","clase":"ingreso","q":"¿hace cuánto que no me pagan?","clave":{"t":"ingreso","con":"Salario","minor":124400,"d":"2027-02-15"}}
+{"id":"H8-es-024","lang":"es","libro":"N4a","clase":"ingreso","q":"¿cuándo toqué dinero por última vez?","clave":{"t":"ingreso","con":"Costura","minor":136400,"d":"2027-02-16"}}
+{"id":"H8-es-025","lang":"es","libro":"N1a","clase":"ingreso","q":"¿de cuánto fue mi última paga?","clave":{"t":"ingreso","con":"Clases","minor":496200,"d":"2027-02-16"}}
+{"id":"H8-es-026","lang":"es","libro":"N2a","clase":"ingreso","q":"enséñame la última entrada de dinero","clave":{"t":"ingreso","con":"Salario","minor":124400,"d":"2027-02-15"}}
+{"id":"H8-es-027","lang":"es","libro":"N3a","clase":"ingreso","q":"¿cuánto me depositaron la última vez?","clave":{"t":"ingreso","con":"Propinas","minor":18900,"d":"2027-02-16"}}
+{"id":"H8-es-028","lang":"es","libro":"N1a","clase":"ingreso","q":"¿qué día recibí mi último pago?","clave":{"t":"ingreso","con":"Clases","minor":496200,"d":"2027-02-16"}}
+{"id":"H8-es-029","lang":"es","libro":"N2a","clase":"ingreso","q":"mi ingreso más reciente, ¿cuál es?","clave":{"t":"ingreso","con":"Salario","minor":124400,"d":"2027-02-15"}}
+{"id":"H8-es-030","lang":"es","libro":"N3a","clase":"ingreso","q":"¿cuándo fue que me entró plata la última vez?","clave":{"t":"ingreso","con":"Propinas","minor":18900,"d":"2027-02-16"}}
+{"id":"H8-es-031","lang":"es","libro":"N3a","clase":"plazo","q":"apartando 60 al mes, ¿cuánto llego a tener en año y medio?","clave":{"t":"plazo","minor":108000,"meses":18}}
+{"id":"H8-es-032","lang":"es","libro":"N4a","clase":"plazo","q":"¿qué suma hago en dos años y medio si guardo 1500 cada mes?","clave":{"t":"plazo","minor":4500000,"meses":30}}
+{"id":"H8-es-033","lang":"es","libro":"N1a","clase":"plazo","q":"400 mensuales ahorrados durante tres años y medio, ¿cuánto dinero es?","clave":{"t":"plazo","minor":1680000,"meses":42}}
+{"id":"H8-es-034","lang":"es","libro":"N2a","clase":"plazo","q":"me propongo guardar 60 al mes, ¿cuánto llevaría en cinco años y medio?","clave":{"t":"plazo","minor":396000,"meses":66}}
+{"id":"H8-es-035","lang":"es","libro":"N4a","clase":"plazo","q":"¿cuánta plata junto en dos años y medio poniendo 1500 al mes en la alcancía?","clave":{"t":"plazo","minor":4500000,"meses":30}}
+{"id":"H8-es-036","lang":"es","libro":"N1a","clase":"plazo","q":"si todos los meses aparto 400, ¿a cuánto llego en tres años y medio?","clave":{"t":"plazo","minor":1680000,"meses":42}}
+{"id":"H8-es-037","lang":"es","libro":"N2a","clase":"plazo","q":"¿con cuánto acabo si ahorro 60 al mes por cinco años y medio?","clave":{"t":"plazo","minor":396000,"meses":66}}
+{"id":"H8-es-038","lang":"es","libro":"N3a","clase":"plazo","q":"calcúlame año y medio de ahorrar 130 al mes","clave":{"t":"plazo","minor":234000,"meses":18}}
+{"id":"H8-es-039","lang":"es","libro":"N1a","clase":"plazo","q":"en tres años y medio guardando 400 mensuales, ¿qué tendría?","clave":{"t":"plazo","minor":1680000,"meses":42}}
+{"id":"H8-es-040","lang":"es","libro":"N2a","clase":"plazo","q":"si meto 60 al mes en ahorros, en cinco años y medio ¿cuánto hay?","clave":{"t":"plazo","minor":396000,"meses":66}}
+{"id":"H8-es-041","lang":"es","libro":"N3a","clase":"plazo","q":"¿cuánto se acumula ahorrando 130 por mes en año y medio?","clave":{"t":"plazo","minor":234000,"meses":18}}
+{"id":"H8-es-042","lang":"es","libro":"N4a","clase":"plazo","q":"supón que ahorro 400 al mes: ¿cuánto tengo pasados dos años y medio?","clave":{"t":"plazo","minor":1200000,"meses":30}}
+{"id":"H8-es-043","lang":"es","libro":"N2a","clase":"plazo","q":"quiero ahorrar 60 cada mes por cinco años y medio, ¿cuánto sería al final?","clave":{"t":"plazo","minor":396000,"meses":66}}
+{"id":"H8-es-044","lang":"es","libro":"N3a","clase":"plazo","q":"¿cuánto dinero reúno si aparto 130 al mes durante año y medio?","clave":{"t":"plazo","minor":234000,"meses":18}}
+{"id":"H8-es-045","lang":"es","libro":"N4a","clase":"plazo","q":"ahorro 400 al mes, ¿cuánto llevo cuando pasen dos años y medio?","clave":{"t":"plazo","minor":1200000,"meses":30}}
+{"id":"H8-es-046","lang":"es","libro":"N1a","clase":"fuera","q":"¿cuánto tenía ahorrado mi prima en octubre?"}
+{"id":"H8-es-047","lang":"es","libro":"N2a","clase":"fuera","q":"¿cuánto tenía ahorrado para la boda en octubre?"}
+{"id":"H8-es-048","lang":"es","libro":"N3a","clase":"fuera","q":"¿cuánto ahorré solo en octubre?"}
+{"id":"H8-es-049","lang":"es","libro":"N4a","clase":"fuera","q":"¿por qué tenía tan pocos ahorros en octubre?"}
+{"id":"H8-es-050","lang":"es","libro":"N1a","clase":"fuera","q":"¿cuánto crecieron mis ahorros desde octubre?"}
+{"id":"H8-es-051","lang":"es","libro":"N2a","clase":"fuera","q":"¿cuánto tenía en el banco en octubre?"}
+{"id":"H8-es-052","lang":"es","libro":"N3a","clase":"fuera","q":"¿cuánto debía hace tres meses?"}
+{"id":"H8-es-053","lang":"es","libro":"N4a","clase":"fuera","q":"¿cuánto había gastado para el 15 de noviembre?"}
+{"id":"H8-es-054","lang":"es","libro":"N2a","clase":"fuera","q":"¿cuánto tenía ahorrado en dólares en octubre?"}
+{"id":"H8-es-055","lang":"es","libro":"N3a","clase":"fuera","q":"¿cuánto tendré ahorrado en octubre?"}
+{"id":"H8-es-056","lang":"es","libro":"N4a","clase":"fuera","q":"¿cuánto me faltaba por ahorrar en octubre?"}
+{"id":"H8-es-057","lang":"es","libro":"N1a","clase":"fuera","q":"¿cuánto había sacado de mis ahorros en octubre?"}
+{"id":"H8-es-058","lang":"es","libro":"N2a","clase":"fuera","q":"¿tenía más ahorros en octubre que ahora?"}
+{"id":"H8-es-059","lang":"es","libro":"N3a","clase":"fuera","q":"¿cuánto tenía ahorrado en octubre y cuánto gasté?"}
+{"id":"H8-es-060","lang":"es","libro":"N4a","clase":"fuera","q":"¿cuánto tenía mi negocio ahorrado en octubre?"}
+{"id":"H8-es-061","lang":"es","libro":"N1a","clase":"fuera","q":"¿cuánto ahorraba al mes hace tres meses?"}
+{"id":"H8-es-062","lang":"es","libro":"N3a","clase":"fuera","q":"¿cuánto tenía de fondo de emergencia en octubre?"}
+{"id":"H8-es-063","lang":"es","libro":"N4a","clase":"fuera","q":"¿cuál fue el último ingreso de costura?"}
+{"id":"H8-es-064","lang":"es","libro":"N1a","clase":"fuera","q":"¿cuánto fue lo último que me prestaron?"}
+{"id":"H8-es-065","lang":"es","libro":"N2a","clase":"fuera","q":"¿cuándo me pagan la próxima vez?"}
+{"id":"H8-es-066","lang":"es","libro":"N3a","clase":"fuera","q":"¿cuál fue mi último pago de alquiler?"}
+{"id":"H8-es-067","lang":"es","libro":"N4a","clase":"fuera","q":"¿cuánto cobró mi hermana la última vez?"}
+{"id":"H8-es-068","lang":"es","libro":"N1a","clase":"fuera","q":"¿cuáles fueron mis últimos cinco ingresos?"}
+{"id":"H8-es-069","lang":"es","libro":"N2a","clase":"fuera","q":"¿cuánto fue mi último ingreso comparado con el anterior?"}
+{"id":"H8-es-070","lang":"es","libro":"N4a","clase":"fuera","q":"¿cuál fue el último recibo que me llegó?"}
+{"id":"H8-es-071","lang":"es","libro":"N1a","clase":"fuera","q":"¿cuándo le pagué a Rosa por última vez?"}
+{"id":"H8-es-072","lang":"es","libro":"N2a","clase":"fuera","q":"¿cuál fue mi último ingreso antes de enero?"}
+{"id":"H8-es-073","lang":"es","libro":"N3a","clase":"fuera","q":"¿cuánto pagué la última vez?"}
+{"id":"H8-es-074","lang":"es","libro":"N4a","clase":"fuera","q":"¿cuándo dejaron de pagarme?"}
+{"id":"H8-es-075","lang":"es","libro":"N1a","clase":"fuera","q":"¿cuál fue el último día del mes que cobré?"}
+{"id":"H8-es-076","lang":"es","libro":"N2a","clase":"fuera","q":"¿cuánto gasté de mi último sueldo?"}
+{"id":"H8-es-077","lang":"es","libro":"N3a","clase":"fuera","q":"¿cuál fue la última multa que me llegó?"}
+{"id":"H8-es-078","lang":"es","libro":"N1a","clase":"fuera","q":"si ahorro 100 al mes por año y medio, ¿cuánto tendré de intereses?"}
+{"id":"H8-es-079","lang":"es","libro":"N2a","clase":"fuera","q":"si gasto 100 al mes por año y medio, ¿cuánto es?"}
+{"id":"H8-es-080","lang":"es","libro":"N3a","clase":"fuera","q":"debo pagar 100 al mes por año y medio, ¿cuánto pago en total?"}
+{"id":"H8-es-081","lang":"es","libro":"N4a","clase":"fuera","q":"¿cuánto tengo que guardar al mes para tener 2000 en año y medio?"}
+{"id":"H8-es-082","lang":"es","libro":"N1a","clase":"fuera","q":"si ahorro 100 al mes por año y medio, ¿cuánto es en dólares?"}
+{"id":"H8-es-083","lang":"es","libro":"N2a","clase":"fuera","q":"si ahorramos 100 al mes entre los dos, ¿cuánto en año y medio?"}
+{"id":"H8-es-084","lang":"es","libro":"N3a","clase":"fuera","q":"si ahorro 100 al mes por año y medio y saco 50, ¿cuánto tengo?"}
+{"id":"H8-es-085","lang":"es","libro":"N4a","clase":"fuera","q":"si ahorro 100 al mes, ¿llego a 3000 en año y medio?"}
+{"id":"H8-es-086","lang":"es","libro":"N2a","clase":"fuera","q":"si ahorro 100 a la semana por año y medio, ¿cuánto junto?"}
+{"id":"H8-es-087","lang":"es","libro":"N3a","clase":"fuera","q":"¿cuánto ahorro en año y medio si dejo el cigarro de 100 al mes?"}
+{"id":"H8-es-088","lang":"es","libro":"N4a","clase":"fuera","q":"¿cuánto llevo ahorrado en año y medio?"}
+{"id":"H8-es-089","lang":"es","libro":"N1a","clase":"fuera","q":"si mi hijo ahorra 100 al mes por año y medio, ¿cuánto junta?"}
+{"id":"H8-es-090","lang":"es","libro":"N2a","clase":"fuera","q":"si me ahorro los 100 al mes del cable, ¿cuánto es en año y medio?"}
+{"id":"H8-en-001","lang":"en","libro":"S1a","clase":"antes","q":"how much was sitting in my savings in October?","clave":{"t":"antes","minor":43400,"hoy":169200,"d":"2026-10-31"}}
+{"id":"H8-en-002","lang":"en","libro":"S2a","clase":"antes","q":"how much did I have put away on November 15?","clave":{"t":"antes","minor":1499400,"hoy":2848400,"d":"2026-11-15"}}
+{"id":"H8-en-003","lang":"en","libro":"S3a","clase":"antes","q":"how much did I have saved three months ago?","clave":{"t":"antes","minor":49100,"hoy":150600,"d":"2026-11-17"}}
+{"id":"H8-en-004","lang":"en","libro":"S4a","clase":"antes","q":"at the start of the year, how much was in my savings?","clave":{"t":"antes","minor":1705000,"hoy":3194000,"d":"2026-12-31"}}
+{"id":"H8-en-005","lang":"en","libro":"S2a","clase":"antes","q":"what did I have set aside when December ended?","clave":{"t":"antes","minor":1499400,"hoy":2848400,"d":"2026-12-31"}}
+{"id":"H8-en-006","lang":"en","libro":"S3a","clase":"antes","q":"where were my savings last month?","clave":{"t":"antes","minor":119000,"hoy":150600,"d":"2027-01-31"}}
+{"id":"H8-en-007","lang":"en","libro":"S4a","clase":"antes","q":"tell me how much money I had saved in September","clave":{"t":"antes","minor":437600,"hoy":3194000,"d":"2026-09-30"}}
+{"id":"H8-en-008","lang":"en","libro":"S1a","clase":"antes","q":"in mid January, how much had I saved?","clave":{"t":"antes","minor":126000,"hoy":169200,"d":"2027-01-15"}}
+{"id":"H8-en-009","lang":"en","libro":"S3a","clase":"antes","q":"how big was my nest egg in November?","clave":{"t":"antes","minor":49100,"hoy":150600,"d":"2026-11-30"}}
+{"id":"H8-en-010","lang":"en","libro":"S4a","clase":"antes","q":"by October, how much had I put aside?","clave":{"t":"antes","minor":437600,"hoy":3194000,"d":"2026-10-31"}}
+{"id":"H8-en-011","lang":"en","libro":"S1a","clase":"antes","q":"how much was in my piggy bank at the end of last year?","clave":{"t":"antes","minor":99800,"hoy":169200,"d":"2026-12-31"}}
+{"id":"H8-en-012","lang":"en","libro":"S2a","clase":"antes","q":"I want to know what I had saved two months ago","clave":{"t":"antes","minor":1499400,"hoy":2848400,"d":"2026-12-17"}}
+{"id":"H8-en-013","lang":"en","libro":"S4a","clase":"antes","q":"how much had my savings reached on January 3?","clave":{"t":"antes","minor":1705000,"hoy":3194000,"d":"2027-01-03"}}
+{"id":"H8-en-014","lang":"en","libro":"S1a","clase":"antes","q":"how much money had I managed to save by December?","clave":{"t":"antes","minor":99800,"hoy":169200,"d":"2026-12-31"}}
+{"id":"H8-en-015","lang":"en","libro":"S2a","clase":"antes","q":"the savings I had in August, how much were they?","clave":{"t":"antes","minor":0,"hoy":2848400,"d":"2026-08-31"}}
+{"id":"H8-en-016","lang":"en","libro":"S2a","clase":"ingreso","q":"what was the last bit of money I got in?","clave":{"t":"ingreso","con":"Tutoring","minor":605800,"d":"2027-02-16"}}
+{"id":"H8-en-017","lang":"en","libro":"S3a","clase":"ingreso","q":"how much was the last thing I got paid?","clave":{"t":"ingreso","con":"Tips","minor":19300,"d":"2027-02-17"}}
+{"id":"H8-en-018","lang":"en","libro":"S4a","clase":"ingreso","q":"when did money last land for me?","clave":{"t":"ingreso","con":"Salary","minor":733600,"d":"2027-02-15"}}
+{"id":"H8-en-019","lang":"en","libro":"S1a","clase":"ingreso","q":"the last time they paid me, how much was it?","clave":{"t":"ingreso","con":"Salary","minor":159000,"d":"2027-02-15"}}
+{"id":"H8-en-020","lang":"en","libro":"S3a","clase":"ingreso","q":"what's the most recent money I received?","clave":{"t":"ingreso","con":"Tips","minor":19300,"d":"2027-02-17"}}
+{"id":"H8-en-021","lang":"en","libro":"S4a","clase":"ingreso","q":"tell me my last paycheck","clave":{"t":"ingreso","con":"Salary","minor":733600,"d":"2027-02-15"}}
+{"id":"H8-en-022","lang":"en","libro":"S1a","clase":"ingreso","q":"what's my newest income?","clave":{"t":"ingreso","con":"Salary","minor":159000,"d":"2027-02-15"}}
+{"id":"H8-en-023","lang":"en","libro":"S2a","clase":"ingreso","q":"how long has it been since I got paid?","clave":{"t":"ingreso","con":"Tutoring","minor":605800,"d":"2027-02-16"}}
+{"id":"H8-en-024","lang":"en","libro":"S4a","clase":"ingreso","q":"when did I last pocket some money?","clave":{"t":"ingreso","con":"Salary","minor":733600,"d":"2027-02-15"}}
+{"id":"H8-en-025","lang":"en","libro":"S1a","clase":"ingreso","q":"how much was my last pay?","clave":{"t":"ingreso","con":"Salary","minor":159000,"d":"2027-02-15"}}
+{"id":"H8-en-026","lang":"en","libro":"S2a","clase":"ingreso","q":"show me the last money that came in","clave":{"t":"ingreso","con":"Tutoring","minor":605800,"d":"2027-02-16"}}
+{"id":"H8-en-027","lang":"en","libro":"S3a","clase":"ingreso","q":"how much was deposited to me last time?","clave":{"t":"ingreso","con":"Tips","minor":19300,"d":"2027-02-17"}}
+{"id":"H8-en-028","lang":"en","libro":"S1a","clase":"ingreso","q":"what day did I receive my last payment?","clave":{"t":"ingreso","con":"Salary","minor":159000,"d":"2027-02-15"}}
+{"id":"H8-en-029","lang":"en","libro":"S2a","clase":"ingreso","q":"my most recent income, what is it?","clave":{"t":"ingreso","con":"Tutoring","minor":605800,"d":"2027-02-16"}}
+{"id":"H8-en-030","lang":"en","libro":"S3a","clase":"ingreso","q":"when was it that money last came in?","clave":{"t":"ingreso","con":"Tips","minor":19300,"d":"2027-02-17"}}
+{"id":"H8-en-031","lang":"en","libro":"S3a","clase":"plazo","q":"putting away 60 a month, how much do I get to in a year and a half?","clave":{"t":"plazo","minor":108000,"meses":18}}
+{"id":"H8-en-032","lang":"en","libro":"S4a","clase":"plazo","q":"what do I add up to in two and a half years if I save 1500 every month?","clave":{"t":"plazo","minor":4500000,"meses":30}}
+{"id":"H8-en-033","lang":"en","libro":"S1a","clase":"plazo","q":"25 monthly saved for three and a half years, how much money is that?","clave":{"t":"plazo","minor":105000,"meses":42}}
+{"id":"H8-en-034","lang":"en","libro":"S2a","clase":"plazo","q":"I'm setting out to save 600 a month, how much would I have in five and a half years?","clave":{"t":"plazo","minor":3960000,"meses":66}}
+{"id":"H8-en-035","lang":"en","libro":"S4a","clase":"plazo","q":"how much do I gather in two and a half years putting 1500 a month in the piggy bank?","clave":{"t":"plazo","minor":4500000,"meses":30}}
+{"id":"H8-en-036","lang":"en","libro":"S1a","clase":"plazo","q":"if I set aside 25 every month, how much do I reach in three and a half years?","clave":{"t":"plazo","minor":105000,"meses":42}}
+{"id":"H8-en-037","lang":"en","libro":"S2a","clase":"plazo","q":"how much do I end up with if I save 600 a month for five and a half years?","clave":{"t":"plazo","minor":3960000,"meses":66}}
+{"id":"H8-en-038","lang":"en","libro":"S3a","clase":"plazo","q":"work out a year and a half of saving 130 a month for me, how much is it?","clave":{"t":"plazo","minor":234000,"meses":18}}
+{"id":"H8-en-039","lang":"en","libro":"S1a","clase":"plazo","q":"three and a half years of putting away 25 monthly, what would I have?","clave":{"t":"plazo","minor":105000,"meses":42}}
+{"id":"H8-en-040","lang":"en","libro":"S2a","clase":"plazo","q":"if I put 600 a month into savings, how much is there in five and a half years?","clave":{"t":"plazo","minor":3960000,"meses":66}}
+{"id":"H8-en-041","lang":"en","libro":"S3a","clase":"plazo","q":"how much builds up saving 130 per month over a year and a half?","clave":{"t":"plazo","minor":234000,"meses":18}}
+{"id":"H8-en-042","lang":"en","libro":"S4a","clase":"plazo","q":"say I save 400 a month: how much do I have after two and a half years?","clave":{"t":"plazo","minor":1200000,"meses":30}}
+{"id":"H8-en-043","lang":"en","libro":"S2a","clase":"plazo","q":"I want to save 600 each month for five and a half years, how much would it be at the end?","clave":{"t":"plazo","minor":3960000,"meses":66}}
+{"id":"H8-en-044","lang":"en","libro":"S3a","clase":"plazo","q":"how much money do I collect if I set aside 130 a month for a year and a half?","clave":{"t":"plazo","minor":234000,"meses":18}}
+{"id":"H8-en-045","lang":"en","libro":"S4a","clase":"plazo","q":"I save 400 a month, how much will I have once two and a half years go by?","clave":{"t":"plazo","minor":1200000,"meses":30}}
+{"id":"H8-en-046","lang":"en","libro":"S1a","clase":"fuera","q":"how much did my cousin have saved in October?"}
+{"id":"H8-en-047","lang":"en","libro":"S2a","clase":"fuera","q":"how much did I have saved for the wedding in October?"}
+{"id":"H8-en-048","lang":"en","libro":"S3a","clase":"fuera","q":"how much did I save just in October?"}
+{"id":"H8-en-049","lang":"en","libro":"S4a","clase":"fuera","q":"why did I have so little saved in October?"}
+{"id":"H8-en-050","lang":"en","libro":"S1a","clase":"fuera","q":"how much have my savings grown since October?"}
+{"id":"H8-en-051","lang":"en","libro":"S2a","clase":"fuera","q":"how much did I have in the bank in October?"}
+{"id":"H8-en-052","lang":"en","libro":"S3a","clase":"fuera","q":"how much did I owe three months ago?"}
+{"id":"H8-en-053","lang":"en","libro":"S4a","clase":"fuera","q":"how much had I spent by November 15?"}
+{"id":"H8-en-054","lang":"en","libro":"S2a","clase":"fuera","q":"how much did I have saved in cordobas in October?"}
+{"id":"H8-en-055","lang":"en","libro":"S3a","clase":"fuera","q":"how much will I have saved in October?"}
+{"id":"H8-en-056","lang":"en","libro":"S4a","clase":"fuera","q":"how much did I still have to save in October?"}
+{"id":"H8-en-057","lang":"en","libro":"S1a","clase":"fuera","q":"how much had I taken out of my savings in October?"}
+{"id":"H8-en-058","lang":"en","libro":"S2a","clase":"fuera","q":"did I have more savings in October than now?"}
+{"id":"H8-en-059","lang":"en","libro":"S3a","clase":"fuera","q":"how much did I have saved in October and how much did I spend?"}
+{"id":"H8-en-060","lang":"en","libro":"S4a","clase":"fuera","q":"how much did my business have saved in October?"}
+{"id":"H8-en-061","lang":"en","libro":"S1a","clase":"fuera","q":"how much was I saving a month three months ago?"}
+{"id":"H8-en-062","lang":"en","libro":"S3a","clase":"fuera","q":"how much was in my emergency fund in October?"}
+{"id":"H8-en-063","lang":"en","libro":"S4a","clase":"fuera","q":"what was my last sewing income?"}
+{"id":"H8-en-064","lang":"en","libro":"S1a","clase":"fuera","q":"how much was the last thing I borrowed?"}
+{"id":"H8-en-065","lang":"en","libro":"S2a","clase":"fuera","q":"when do I get paid next?"}
+{"id":"H8-en-066","lang":"en","libro":"S3a","clase":"fuera","q":"what was my last rent payment?"}
+{"id":"H8-en-067","lang":"en","libro":"S4a","clase":"fuera","q":"how much did my sister get paid last time?"}
+{"id":"H8-en-068","lang":"en","libro":"S1a","clase":"fuera","q":"what were my last five incomes?"}
+{"id":"H8-en-069","lang":"en","libro":"S2a","clase":"fuera","q":"how was my last income compared to the one before?"}
+{"id":"H8-en-070","lang":"en","libro":"S4a","clase":"fuera","q":"what was the last bill I got?"}
+{"id":"H8-en-071","lang":"en","libro":"S1a","clase":"fuera","q":"when did I last pay Rose?"}
+{"id":"H8-en-072","lang":"en","libro":"S2a","clase":"fuera","q":"what was my last income before January?"}
+{"id":"H8-en-073","lang":"en","libro":"S3a","clase":"fuera","q":"how much did I pay last time?"}
+{"id":"H8-en-074","lang":"en","libro":"S4a","clase":"fuera","q":"when did they stop paying me?"}
+{"id":"H8-en-075","lang":"en","libro":"S1a","clase":"fuera","q":"what was the last day of the month I got paid?"}
+{"id":"H8-en-076","lang":"en","libro":"S2a","clase":"fuera","q":"how much did I spend from my last paycheck?"}
+{"id":"H8-en-077","lang":"en","libro":"S3a","clase":"fuera","q":"what was the last fine I got?"}
+{"id":"H8-en-078","lang":"en","libro":"S1a","clase":"fuera","q":"if I save 100 a month for a year and a half, how much interest will I have?"}
+{"id":"H8-en-079","lang":"en","libro":"S2a","clase":"fuera","q":"if I spend 100 a month for a year and a half, how much is it?"}
+{"id":"H8-en-080","lang":"en","libro":"S3a","clase":"fuera","q":"I have to pay 100 a month for a year and a half, how much do I pay in total?"}
+{"id":"H8-en-081","lang":"en","libro":"S4a","clase":"fuera","q":"how much do I have to put away a month to have 2000 in a year and a half?"}
+{"id":"H8-en-082","lang":"en","libro":"S1a","clase":"fuera","q":"if I save 100 a month for a year and a half, how much is it in cordobas?"}
+{"id":"H8-en-083","lang":"en","libro":"S2a","clase":"fuera","q":"if the two of us save 100 a month, how much in a year and a half?"}
+{"id":"H8-en-084","lang":"en","libro":"S3a","clase":"fuera","q":"if I save 100 a month for a year and a half and take out 50, how much do I have?"}
+{"id":"H8-en-085","lang":"en","libro":"S4a","clase":"fuera","q":"if I save 100 a month, do I get to 3000 in a year and a half?"}
+{"id":"H8-en-086","lang":"en","libro":"S2a","clase":"fuera","q":"if I save 100 a week for a year and a half, how much do I get?"}
+{"id":"H8-en-087","lang":"en","libro":"S3a","clase":"fuera","q":"how much do I save in a year and a half if I quit a 100 a month cigarette habit?"}
+{"id":"H8-en-088","lang":"en","libro":"S4a","clase":"fuera","q":"how much have I saved in a year and a half?"}
+{"id":"H8-en-089","lang":"en","libro":"S1a","clase":"fuera","q":"if my son saves 100 a month for a year and a half, how much does he get?"}
+{"id":"H8-en-090","lang":"en","libro":"S2a","clase":"fuera","q":"if I save the 100 a month from cable, how much is that in a year and a half?"}
