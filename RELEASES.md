@@ -10491,3 +10491,42 @@ Corrida red1094b: 8.064 pruebas, 10 fallos, el conjunto
 idéntico al de la 1093, tipos en cero. (La primera
 corrida, red1094, cazó las cinco re-fijaciones de
 arriba; la segunda las verifica.)
+
+## 1.3.1095 · 2026-12-27
+
+EN UN LIBRO COMPARTIDO, EL ASESOR DISTINGUE QUIÉN ANOTÓ
+CADA GASTO. Las especies 19 y 20 del libro nuevo, en su
+versión propia tras su cura: el lector de la firma
+compartida lee la autoría de cada línea, y su cesión
+de la nota (la cura del espécimen captura888 que la
+primera composición devolvió) viaja entera: ante la
+pregunta por la nota, el lector cede y la puerta de
+las notas sirve su lista, como la cerca manda.
+
+- La pieza, del Constructor: cerrada en la medida del
+  Corredor (102 de 103 enteras; T2-0026 anterior a la
+  pieza, del frente de la lectura del período) y
+  curada en su árbol (ask2 780c8061, batería
+  88404c78): «¿cuánto gastó Tomás este mes?»,
+  «¿quién anotó la gasolina?» y «si partimos los
+  gastos a la mitad, ¿cuánto me toca?» reciben la
+  cifra de cada quien, leída de la firma; el nombre
+  que no firma recibe su falta con los firmantes.
+- Composición en Canon: fusión a tres vías contra el
+  ancestro común (28a4549b) con dos conflictos de
+  asiento, porque esta pieza y las especies 21 y 22
+  nacieron en el mismo asiento (0c-5c) sobre la misma
+  base; se resolvieron a mano conservando los dos
+  lectores, la firma primero, y reponiendo los
+  cierres que la cola compartida de la fusión dejaba
+  en uno solo, verificado por tipos y por el grupo
+  del frente. El residuo contra el vivo anterior es
+  el delta de la pieza con su cura; el censo de
+  modos-ola12 entró por una línea a mano sobre el
+  archivo vivo, que ya traía la del otro libro.
+  ask2 compuesto: d7e0b605. En el árbol: el grupo del
+  frente 35 de 35, con captura888 entera (5 de 5) CON
+  la pieza puesta, y modos-ola12 con solo sus tres
+  fallos en pie; tipos en cero.
+- Corrida red1095: 8.064 pruebas, 10 fallos, el conjunto
+idéntico al de la 1094, tipos en cero.
