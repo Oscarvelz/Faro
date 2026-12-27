@@ -1,0 +1,3 @@
+# Sello A · 2026-12-27T00:50:58Z · reglas, antes del examen
+3d04d3726173cbd170898bc415a7c86bcdee98d9e73040eabfffae02d19f36e7  REGLAS.md
+1491cf2e1f465b05c6d0203ac716489ee828f7bf1dc347573245725db09590e2  veta.json
