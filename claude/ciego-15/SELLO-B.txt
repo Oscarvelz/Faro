@@ -1,0 +1,3 @@
+# Sello B · 2026-12-27T03:27:45Z · guion y pronóstico, antes de correr
+066054b0083cc3f9949bffbee722d8b55146e0efbff898877578cab32214975f  corre.ts
+a339140b1eb01f2424887de3b5c9514e22f0a587b50b09ba8537ec226acd2ad2  PRONOSTICO.md
