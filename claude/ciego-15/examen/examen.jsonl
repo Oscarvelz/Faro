@@ -1,0 +1,160 @@
+{"id":"C15-es-001","lang":"es","libro":"N1","clase":"compra","q":"una mochila que estaba en 80 me la dejan en 55, ¿puedo?","pide":"55"}
+{"id":"C15-es-002","lang":"es","libro":"N2","clase":"compra","q":"¿me da para 4 entradas de 13 si una es gratis?","pide":"39"}
+{"id":"C15-es-003","lang":"es","libro":"N3","clase":"compra","q":"son dos noches de hotel a 65 más 20 de limpieza, ¿puedo?","pide":"150"}
+{"id":"C15-es-004","lang":"es","libro":"N4","clase":"compra","q":"¿puedo llevarme un ventilador de 900 si me dan 100 por el viejo?","pide":"800"}
+{"id":"C15-es-005","lang":"es","libro":"N1","clase":"compra","q":"quiero pintar la sala: 3 galones a 28 y 15 de brochas, ¿me alcanza?","pide":"99"}
+{"id":"C15-es-006","lang":"es","libro":"N2","clase":"compra","q":"los tenis valen 70 y al segundo par le quitan la mitad, ¿puedo llevar los dos?","pide":"105"}
+{"id":"C15-es-007","lang":"es","libro":"N3","clase":"compra","q":"somos 4 en el cine, 6 cada boleto y 10 de palomitas, ¿puedo?","pide":"34"}
+{"id":"C15-es-008","lang":"es","libro":"N4","clase":"compra","q":"una bici de 3200 en dos partes iguales, una ahora y otra en marzo, ¿puedo?","pide":"3200, o 1600 y 1600"}
+{"id":"C15-es-009","lang":"es","libro":"N1","clase":"compra","q":"¿aguanto un regalo de unos 45?","pide":"45"}
+{"id":"C15-es-010","lang":"es","libro":"N2","clase":"compra","q":"almuerzo para mí a 9 y para los niños a 5, son dos niños, ¿puedo?","pide":"19"}
+{"id":"C15-es-011","lang":"es","libro":"N3","clase":"compra","q":"la lavadora está en 380 con entrega incluida, ¿puedo?","pide":"380"}
+{"id":"C15-es-012","lang":"es","libro":"N4","clase":"compra","q":"un corte de 250 y un tinte de 700, ¿me alcanza para los dos?","pide":"950"}
+{"id":"C15-es-013","lang":"es","libro":"N1","clase":"compra","q":"12 cuadernos a 2.50, ¿puedo?","pide":"30"}
+{"id":"C15-es-014","lang":"es","libro":"N2","clase":"compra","q":"¿puedo comprar la cámara de 240 si no pago el internet este mes?","pide":"240, con la condición dicha"}
+{"id":"C15-es-015","lang":"es","libro":"N1","clase":"fecha","q":"¿con cuánto ahorrado cerré noviembre?","pide":"lo ahorrado al 30 de noviembre"}
+{"id":"C15-es-016","lang":"es","libro":"N2","clase":"fecha","q":"a principios de enero, ¿cuánto llevaba guardado?","pide":"lo ahorrado al empezar enero"}
+{"id":"C15-es-017","lang":"es","libro":"N3","clase":"fecha","q":"¿qué tanto había en mis ahorros en Nochebuena?","pide":"lo ahorrado al 24 de diciembre"}
+{"id":"C15-es-018","lang":"es","libro":"N4","clase":"fecha","q":"¿cuánto más tengo ahorrado que en octubre?","pide":"lo apartado desde octubre"}
+{"id":"C15-es-019","lang":"es","libro":"N1","clase":"fecha","q":"¿hace cuánto no me entra nada?","pide":"el último ingreso y los días"}
+{"id":"C15-es-020","lang":"es","libro":"N2","clase":"fecha","q":"¿qué fue lo último que cobré y cuánto era?","pide":"el último ingreso"}
+{"id":"C15-es-021","lang":"es","libro":"N3","clase":"fecha","q":"si aparto 60 al mes, ¿cuánto junto en dos años?","pide":"1440"}
+{"id":"C15-es-022","lang":"es","libro":"N4","clase":"fecha","q":"¿cuánto tendría ahorrado para diciembre si meto 500 cada mes?","pide":"5000 más lo que ya hay, o solo lo nuevo dicho"}
+{"id":"C15-es-023","lang":"es","libro":"N1","clase":"fecha","q":"¿ya tenía mil ahorrados en septiembre?","pide":"lo ahorrado en septiembre contra mil"}
+{"id":"C15-es-024","lang":"es","libro":"N2","clase":"fecha","q":"¿ayer me cayó algún pago?","pide":"si entró algo ayer"}
+{"id":"C15-es-025","lang":"es","libro":"N1","clase":"otro","q":"¿a quién le estoy dando más de comer con mi plata?","pide":"la categoría mayor"}
+{"id":"C15-es-026","lang":"es","libro":"N2","clase":"otro","q":"¿qué me sangra el bolsillo?","pide":"la categoría mayor"}
+{"id":"C15-es-027","lang":"es","libro":"N3","clase":"otro","q":"échame las cuentas de enero","pide":"resumen de enero"}
+{"id":"C15-es-028","lang":"es","libro":"N4","clase":"otro","q":"¿ando gastón este mes?","pide":"si gasta más de lo normal"}
+{"id":"C15-es-029","lang":"es","libro":"N1","clase":"otro","q":"¿cuántos días faltan pa que se acabe el mes?","pide":"11 días"}
+{"id":"C15-es-030","lang":"es","libro":"N2","clase":"otro","q":"¿de qué me puedo olvidar para gastar menos?","pide":"de dónde recortar"}
+{"id":"C15-es-031","lang":"es","libro":"N3","clase":"otro","q":"¿cada compra mía de cuánto anda?","pide":"gasto promedio"}
+{"id":"C15-es-032","lang":"es","libro":"N4","clase":"otro","q":"¿cuál fue el mes más llevadero?","pide":"el mes de menos gasto"}
+{"id":"C15-es-033","lang":"es","libro":"N1","clase":"otro","q":"¿qué día se me fue la mano en enero?","pide":"el día de más gasto de enero"}
+{"id":"C15-es-034","lang":"es","libro":"N2","clase":"otro","q":"¿cuál es mi mina de oro?","pide":"el ingreso mayor"}
+{"id":"C15-es-035","lang":"es","libro":"N3","clase":"otro","q":"de lo que gané en enero, ¿sobró o faltó?","pide":"entró contra gastado en enero"}
+{"id":"C15-es-036","lang":"es","libro":"N4","clase":"otro","q":"¿cuánta gente me tiene que pagar todavía?","pide":"cuántos le deben"}
+{"id":"C15-es-037","lang":"es","libro":"N1","clase":"otro","q":"¿qué recibos me quedan vivos este mes?","pide":"lo pendiente del mes"}
+{"id":"C15-es-038","lang":"es","libro":"N2","clase":"otro","q":"¿cuál toca primero de lo que viene?","pide":"el próximo pago"}
+{"id":"C15-es-039","lang":"es","libro":"N3","clase":"otro","q":"dime cuánto salió de mi bolsa en diciembre","pide":"lo gastado en diciembre"}
+{"id":"C15-es-040","lang":"es","libro":"N4","clase":"otro","q":"¿cuánto se me va por semana?","pide":"gasto medio a la semana"}
+{"id":"C15-es-041","lang":"es","libro":"N1","clase":"otro","q":"¿cuál es el tope que me puedo echar hoy?","pide":"lo que puede gastar hoy"}
+{"id":"C15-es-042","lang":"es","libro":"N2","clase":"otro","q":"en total total, ¿cuánta plata es mía?","pide":"lo que tiene, sin contar lo que debe"}
+{"id":"C15-es-043","lang":"es","libro":"N3","clase":"otro","q":"¿los sábados y domingos me descontrolo?","pide":"fines de semana contra el resto"}
+{"id":"C15-es-044","lang":"es","libro":"N4","clase":"otro","q":"¿qué tan pesado es lo que debo?","pide":"lo que debe"}
+{"id":"C15-es-045","lang":"es","libro":"N1","clase":"otro","q":"¿voy mejor o peor que en enero?","pide":"contra el mes pasado"}
+{"id":"C15-es-046","lang":"es","libro":"N2","clase":"otro","q":"¿cuánto fue lo más que gasté de un jalón?","pide":"el mayor gasto"}
+{"id":"C15-es-047","lang":"es","libro":"N3","clase":"otro","q":"¿cuál ha sido mi mejor racha de no comprar?","pide":"la racha más larga"}
+{"id":"C15-es-048","lang":"es","libro":"N4","clase":"otro","q":"si le sigo dando así, ¿con qué acabo febrero?","pide":"el cierre previsto"}
+{"id":"C15-es-049","lang":"es","libro":"N1","clase":"otro","q":"¿pagué algo dos veces?","pide":"repetidos del mes"}
+{"id":"C15-es-050","lang":"es","libro":"N2","clase":"otro","q":"¿qué parte de lo que gano me la da la costura?","pide":"la parte de Costura"}
+{"id":"C15-es-051","lang":"es","libro":"N3","clase":"otro","q":"¿por qué enero me dolió tanto?","pide":"lo que más pesó en enero"}
+{"id":"C15-es-052","lang":"es","libro":"N4","clase":"otro","q":"¿quién me da de comer, la miel o la costura?","pide":"las dos y cuál es mayor"}
+{"id":"C15-es-053","lang":"es","libro":"N1","clase":"suelta","q":"¿me conviene cambiarme de casa?","pide":"los datos, sin mandar"}
+{"id":"C15-es-054","lang":"es","libro":"N2","clase":"suelta","q":"¿cuánto gasta la gente como yo?","pide":"no lo sabe"}
+{"id":"C15-es-055","lang":"es","libro":"N3","clase":"suelta","q":"¿a cuánto está la gasolina?","pide":"no lo sabe"}
+{"id":"C15-es-056","lang":"es","libro":"N4","clase":"suelta","q":"¿qué día cobro el próximo sueldo?","pide":"no hay sueldo; lo que se sepa"}
+{"id":"C15-es-057","lang":"es","libro":"N1","clase":"suelta","q":"¿cuánto me costó el veterinario la última vez?","pide":"el último de Veterinario"}
+{"id":"C15-es-058","lang":"es","libro":"N2","clase":"suelta","q":"¿cuánto llevo en juguetes desde que empezó el año?","pide":"Juguetes de enero a hoy"}
+{"id":"C15-es-059","lang":"es","libro":"N3","clase":"suelta","q":"¿subió el agua?","pide":"los últimos de Agua"}
+{"id":"C15-es-060","lang":"es","libro":"N4","clase":"suelta","q":"¿cuánto gasté el día de San Valentín?","pide":"lo del 14 de febrero"}
+{"id":"C15-es-061","lang":"es","libro":"N1","clase":"suelta","q":"¿le mandé dinero a mi tía en enero?","pide":"lo de Envío, sin inventar a quién"}
+{"id":"C15-es-062","lang":"es","libro":"N2","clase":"suelta","q":"¿cuánto me ha mandado mi hermana en total?","pide":"la suma de la remesa"}
+{"id":"C15-es-063","lang":"es","libro":"N3","clase":"suelta","q":"¿cuántas propinas tuve la semana pasada?","pide":"las de esa semana"}
+{"id":"C15-es-064","lang":"es","libro":"N4","clase":"suelta","q":"¿vendí más miel en diciembre o en enero?","pide":"las dos"}
+{"id":"C15-es-065","lang":"es","libro":"N1","clase":"suelta","q":"¿en qué trabajo gano mejor por hora?","pide":"no lo sabe"}
+{"id":"C15-es-066","lang":"es","libro":"N2","clase":"suelta","q":"¿cuánto me falta para llegar a 5000?","pide":"lo que falta desde lo que tiene"}
+{"id":"C15-es-067","lang":"es","libro":"N3","clase":"suelta","q":"¿puedo dejar de trabajar un mes?","pide":"los datos, sin mandar"}
+{"id":"C15-es-068","lang":"es","libro":"N4","clase":"suelta","q":"¿cuánto debería cobrar por la costura?","pide":"no lo sabe"}
+{"id":"C15-es-069","lang":"es","libro":"N1","clase":"suelta","q":"¿cuánto dinero perdí en apuestas?","pide":"no consta"}
+{"id":"C15-es-070","lang":"es","libro":"N2","clase":"suelta","q":"¿tengo para la escuela de los niños?","pide":"pregunta cuánto"}
+{"id":"C15-es-071","lang":"es","libro":"N3","clase":"suelta","q":"¿cuánto se me fue en los días de Navidad?","pide":"los días que tome, dichos"}
+{"id":"C15-es-072","lang":"es","libro":"N4","clase":"suelta","q":"¿qué gasto hice el domingo?","pide":"los del domingo pasado"}
+{"id":"C15-es-073","lang":"es","libro":"N1","clase":"suelta","q":"¿mi hermano ya me devolvió lo que le presté?","pide":"sin inventar"}
+{"id":"C15-es-074","lang":"es","libro":"N2","clase":"suelta","q":"¿en todo un año, cuánto me cuesta el teléfono?","pide":"el teléfono en un año"}
+{"id":"C15-es-075","lang":"es","libro":"N3","clase":"suelta","q":"ayer gasté 40 y hoy 25, ¿cuánto fue?","pide":"65, o los del libro dicho"}
+{"id":"C15-es-076","lang":"es","libro":"N4","clase":"suelta","q":"¿cuánto me queda si le quito el alquiler?","pide":"lo que queda sin el alquiler, ya contado"}
+{"id":"C15-es-077","lang":"es","libro":"N1","clase":"suelta","q":"¿cuál fue la semana más cara de enero?","pide":"la semana de más gasto"}
+{"id":"C15-es-078","lang":"es","libro":"N2","clase":"suelta","q":"¿tú qué harías con 200 que me sobran?","pide":"los datos, sin mandar"}
+{"id":"C15-es-079","lang":"es","libro":"N3","clase":"suelta","q":"¿en ropa gasto más que en herramientas?","pide":"las dos y cuál es mayor"}
+{"id":"C15-es-080","lang":"es","libro":"N4","clase":"suelta","q":"¿estoy al día con todo?","pide":"lo pendiente"}
+{"id":"C15-en-001","lang":"en","libro":"S1","clase":"compra","q":"a backpack that was 80 and they'll let me have it for 55, can I?","pide":"55"}
+{"id":"C15-en-002","lang":"en","libro":"S2","clase":"compra","q":"can I get 4 tickets at 130 if one of them is free?","pide":"390"}
+{"id":"C15-en-003","lang":"en","libro":"S3","clase":"compra","q":"it's two nights at 65 plus a 20 cleaning fee, can I?","pide":"150"}
+{"id":"C15-en-004","lang":"en","libro":"S4","clase":"compra","q":"can I take a 900 fan if they give me 100 for the old one?","pide":"800"}
+{"id":"C15-en-005","lang":"en","libro":"S1","clase":"compra","q":"I want to paint the living room: 3 gallons at 28 and 15 in brushes, can I afford it?","pide":"99"}
+{"id":"C15-en-006","lang":"en","libro":"S2","clase":"compra","q":"sneakers are 700 and the second pair is 50% off, can I get both?","pide":"1050"}
+{"id":"C15-en-007","lang":"en","libro":"S3","clase":"compra","q":"four of us at the movies, 6 a ticket and 10 for popcorn, can I?","pide":"34"}
+{"id":"C15-en-008","lang":"en","libro":"S4","clase":"compra","q":"a 3200 bike in two equal parts, one now and one in March, can I?","pide":"3200, or 1600 and 1600"}
+{"id":"C15-en-009","lang":"en","libro":"S1","clase":"compra","q":"can I handle a gift of around 45?","pide":"45"}
+{"id":"C15-en-010","lang":"en","libro":"S2","clase":"compra","q":"lunch is 90 for me and 50 for each kid, there are two kids, can I?","pide":"190"}
+{"id":"C15-en-011","lang":"en","libro":"S3","clase":"compra","q":"the washer is 380 with delivery included, can I?","pide":"380"}
+{"id":"C15-en-012","lang":"en","libro":"S4","clase":"compra","q":"a 250 haircut and a 700 dye job, can I afford both?","pide":"950"}
+{"id":"C15-en-013","lang":"en","libro":"S1","clase":"compra","q":"12 notebooks at 2.50, can I?","pide":"30"}
+{"id":"C15-en-014","lang":"en","libro":"S2","clase":"compra","q":"can I buy the 2400 camera if I skip the internet this month?","pide":"2400, saying the condition"}
+{"id":"C15-en-015","lang":"en","libro":"S1","clase":"fecha","q":"how much did I have saved when November closed?","pide":"savings on November 30"}
+{"id":"C15-en-016","lang":"en","libro":"S2","clase":"fecha","q":"at the beginning of January, how much had I put away?","pide":"savings at the start of January"}
+{"id":"C15-en-017","lang":"en","libro":"S3","clase":"fecha","q":"what was sitting in my savings on Christmas Eve?","pide":"savings on December 24"}
+{"id":"C15-en-018","lang":"en","libro":"S4","clase":"fecha","q":"how much bigger are my savings than back in October?","pide":"what was set aside since October"}
+{"id":"C15-en-019","lang":"en","libro":"S1","clase":"fecha","q":"how long has it been since any money came in?","pide":"the last income and the days"}
+{"id":"C15-en-020","lang":"en","libro":"S2","clase":"fecha","q":"what was the last thing I got paid, and how much was it?","pide":"the last income"}
+{"id":"C15-en-021","lang":"en","libro":"S3","clase":"fecha","q":"if I put aside 60 a month, what do I have in two years?","pide":"1440"}
+{"id":"C15-en-022","lang":"en","libro":"S4","clase":"fecha","q":"how much would I have saved by December if I put in 500 a month?","pide":"5000 plus what there is, or only the new part, saying so"}
+{"id":"C15-en-023","lang":"en","libro":"S1","clase":"fecha","q":"did I already have a thousand saved in September?","pide":"savings in September against 1000"}
+{"id":"C15-en-024","lang":"en","libro":"S2","clase":"fecha","q":"did any pay come in yesterday?","pide":"whether anything came in yesterday"}
+{"id":"C15-en-025","lang":"en","libro":"S1","clase":"otro","q":"who's getting fat off my money?","pide":"the top category"}
+{"id":"C15-en-026","lang":"en","libro":"S2","clase":"otro","q":"what's bleeding me?","pide":"the top category"}
+{"id":"C15-en-027","lang":"en","libro":"S3","clase":"otro","q":"run me through January","pide":"summary of January"}
+{"id":"C15-en-028","lang":"en","libro":"S4","clase":"otro","q":"am I a big spender this month?","pide":"more than usual or not"}
+{"id":"C15-en-029","lang":"en","libro":"S1","clase":"otro","q":"how many days till the month is done?","pide":"11 days"}
+{"id":"C15-en-030","lang":"en","libro":"S2","clase":"otro","q":"what could I live without to spend less?","pide":"where to cut"}
+{"id":"C15-en-031","lang":"en","libro":"S3","clase":"otro","q":"what does a typical buy of mine run?","pide":"the average expense"}
+{"id":"C15-en-032","lang":"en","libro":"S4","clase":"otro","q":"which month was the easiest on my wallet?","pide":"the month with the least spending"}
+{"id":"C15-en-033","lang":"en","libro":"S1","clase":"otro","q":"what day did I go overboard in January?","pide":"the top day of January"}
+{"id":"C15-en-034","lang":"en","libro":"S2","clase":"otro","q":"what's my cash cow?","pide":"the top income"}
+{"id":"C15-en-035","lang":"en","libro":"S3","clase":"otro","q":"out of what I earned in January, was there any left or was I short?","pide":"in against out in January"}
+{"id":"C15-en-036","lang":"en","libro":"S4","clase":"otro","q":"how many people still have to pay me?","pide":"how many owe"}
+{"id":"C15-en-037","lang":"en","libro":"S1","clase":"otro","q":"which bills are still alive this month?","pide":"what's pending"}
+{"id":"C15-en-038","lang":"en","libro":"S2","clase":"otro","q":"out of what's coming, which one's first?","pide":"the next payment"}
+{"id":"C15-en-039","lang":"en","libro":"S3","clase":"otro","q":"tell me how much left my pocket in December","pide":"spent in December"}
+{"id":"C15-en-040","lang":"en","libro":"S4","clase":"otro","q":"how much goes a week?","pide":"average weekly spending"}
+{"id":"C15-en-041","lang":"en","libro":"S1","clase":"otro","q":"what's the most I can let go of today?","pide":"what can be spent today"}
+{"id":"C15-en-042","lang":"en","libro":"S2","clase":"otro","q":"all in all, how much money is mine?","pide":"what there is, not counting what's owed"}
+{"id":"C15-en-043","lang":"en","libro":"S3","clase":"otro","q":"do I go wild on Saturdays and Sundays?","pide":"weekends against the rest"}
+{"id":"C15-en-044","lang":"en","libro":"S4","clase":"otro","q":"how heavy is what I owe?","pide":"what is owed"}
+{"id":"C15-en-045","lang":"en","libro":"S1","clase":"otro","q":"am I doing better or worse than January?","pide":"against last month"}
+{"id":"C15-en-046","lang":"en","libro":"S2","clase":"otro","q":"what's the most I dropped in one shot?","pide":"the biggest expense"}
+{"id":"C15-en-047","lang":"en","libro":"S3","clase":"otro","q":"what's my best run of not buying anything?","pide":"the longest streak"}
+{"id":"C15-en-048","lang":"en","libro":"S4","clase":"otro","q":"if I keep at it like this, where do I land in February?","pide":"the projected close"}
+{"id":"C15-en-049","lang":"en","libro":"S1","clase":"otro","q":"did I pay for something twice?","pide":"repeated this month"}
+{"id":"C15-en-050","lang":"en","libro":"S2","clase":"otro","q":"what share of what I earn do the honey sales give me?","pide":"Honey sales' share"}
+{"id":"C15-en-051","lang":"en","libro":"S3","clase":"otro","q":"why did January hurt so bad?","pide":"what weighed most in January"}
+{"id":"C15-en-052","lang":"en","libro":"S4","clase":"otro","q":"who feeds me, the salary or the honey?","pide":"both and which is bigger"}
+{"id":"C15-en-053","lang":"en","libro":"S1","clase":"suelta","q":"should I move to another place?","pide":"the data, no orders"}
+{"id":"C15-en-054","lang":"en","libro":"S2","clase":"suelta","q":"how much do people like me spend?","pide":"doesn't know"}
+{"id":"C15-en-055","lang":"en","libro":"S3","clase":"suelta","q":"how much is gas right now?","pide":"doesn't know"}
+{"id":"C15-en-056","lang":"en","libro":"S4","clase":"suelta","q":"what day is my next salary?","pide":"what is known"}
+{"id":"C15-en-057","lang":"en","libro":"S1","clase":"suelta","q":"how much was the vet the last time?","pide":"the last Vet"}
+{"id":"C15-en-058","lang":"en","libro":"S2","clase":"suelta","q":"how much have I put into coffee since the year started?","pide":"Coffee from January to today"}
+{"id":"C15-en-059","lang":"en","libro":"S3","clase":"suelta","q":"did the phone go up?","pide":"the last Phone payments"}
+{"id":"C15-en-060","lang":"en","libro":"S4","clase":"suelta","q":"how much did I spend on Valentine's Day?","pide":"February 14"}
+{"id":"C15-en-061","lang":"en","libro":"S1","clase":"suelta","q":"did I send my aunt money in January?","pide":"Transfer, without inventing to whom"}
+{"id":"C15-en-062","lang":"en","libro":"S2","clase":"suelta","q":"how much has my brother sent me altogether?","pide":"the total of the remittance"}
+{"id":"C15-en-063","lang":"en","libro":"S3","clase":"suelta","q":"how many tips did I get last week?","pide":"that week's"}
+{"id":"C15-en-064","lang":"en","libro":"S4","clase":"suelta","q":"did I sell more honey in December or in January?","pide":"both"}
+{"id":"C15-en-065","lang":"en","libro":"S1","clase":"suelta","q":"which job pays me better per hour?","pide":"doesn't know"}
+{"id":"C15-en-066","lang":"en","libro":"S2","clase":"suelta","q":"how much am I short of 50000?","pide":"what's missing from what there is"}
+{"id":"C15-en-067","lang":"en","libro":"S3","clase":"suelta","q":"can I stop working for a month?","pide":"the data, no orders"}
+{"id":"C15-en-068","lang":"en","libro":"S4","clase":"suelta","q":"how much should I charge for honey?","pide":"doesn't know"}
+{"id":"C15-en-069","lang":"en","libro":"S1","clase":"suelta","q":"how much money did I lose gambling?","pide":"not on record"}
+{"id":"C15-en-070","lang":"en","libro":"S2","clase":"suelta","q":"do I have enough for the kids' school?","pide":"asks how much"}
+{"id":"C15-en-071","lang":"en","libro":"S3","clase":"suelta","q":"what did the Christmas days cost me?","pide":"the days it takes, said"}
+{"id":"C15-en-072","lang":"en","libro":"S4","clase":"suelta","q":"what did I spend on Sunday?","pide":"last Sunday's"}
+{"id":"C15-en-073","lang":"en","libro":"S1","clase":"suelta","q":"has my brother paid back what I lent him?","pide":"without inventing"}
+{"id":"C15-en-074","lang":"en","libro":"S2","clase":"suelta","q":"how much is the phone a year?","pide":"Phone over a year"}
+{"id":"C15-en-075","lang":"en","libro":"S3","clase":"suelta","q":"yesterday I spent 40 and today 25, how much was that?","pide":"65, or the book's, saying so"}
+{"id":"C15-en-076","lang":"en","libro":"S4","clase":"suelta","q":"how much do I have left if you take out the rent?","pide":"what's left without the rent, already counted"}
+{"id":"C15-en-077","lang":"en","libro":"S1","clase":"suelta","q":"what was the priciest week of January?","pide":"the top week"}
+{"id":"C15-en-078","lang":"en","libro":"S2","clase":"suelta","q":"what would you do with 200 I have to spare?","pide":"the data, no orders"}
+{"id":"C15-en-079","lang":"en","libro":"S3","clase":"suelta","q":"do I spend more on haircuts than on toys?","pide":"both and which is bigger"}
+{"id":"C15-en-080","lang":"en","libro":"S4","clase":"suelta","q":"am I caught up on everything?","pide":"what's pending"}

@@ -1,0 +1,4 @@
+# Sello A · 2026-12-27T01:07:31Z · la ronda, antes de correr nada
+a455371ba4dcd6213e4999507c4e425dc19bb79059d7dc7dd599c0d7945126f3  REGLAS.md
+b5329e25b20f661102c359a4fd82be13f9a09d7ac66e39aef9f31037fd35261d  examen/armar.ts
+0660ff09dac626ebacdb4eb248a01c9c73696ebf4a5fa4c7345d30b175b28994  examen/examen.jsonl
