@@ -1,0 +1,24 @@
+en 1 motor               {"falso":10,"bien":1,"mudo":3}
+en 2 ritmo-2             {"bien":11,"falso":3}
+en 3 con esto            {"bien":14}
+en 5 delante             {"bien":2}
+en 5 dentro              {"bien":2}
+en 5 detrás              {"bien":1}
+en 5 entre               {"bien":2}
+en 5 falta               {"bien":1}
+en 5 peso                {"bien":2}
+en 5 semana              {"bien":2}
+en 5 último              {"bien":2}
+en 6 trampas             {"igual":14}
+es 1 motor               {"falso":9,"bien":3,"mudo":2}
+es 2 ritmo-2             {"bien":11,"falso":3}
+es 3 con esto            {"bien":14}
+es 5 delante             {"bien":2}
+es 5 dentro              {"bien":2}
+es 5 detrás              {"bien":1}
+es 5 entre               {"bien":2}
+es 5 falta               {"bien":1}
+es 5 peso                {"bien":2}
+es 5 semana              {"bien":2}
+es 5 último              {"bien":2}
+es 6 trampas             {"igual":14}
