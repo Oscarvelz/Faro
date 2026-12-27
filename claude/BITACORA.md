@@ -3,6 +3,8 @@
 Orden permanente de la casa (2026-12-25): especializar el territorio de la cabeza grande en piezas pequeñas. Se actualiza al cerrar cada pieza. Las piezas quedan **propuestas**: la casa reproduce, adjudica y aterriza. Aparcado = pregunta exacta para la casa, escrita en el LEEME de la veta.
 
 ## Dónde estoy
+**2026-12-27: en pausa, a la espera de aviso.** Orden vigente, `mi-libro/junto.ts`. Abiertas y sin correr: `ciego-15/` y `fijos/`. El informe de todo está en `informe/INFORME.md`.
+
 La fila está terminada: 18 familias, el repaso de mis jueces (`repaso-jueces/`) y la mirada de conjunto (`conjunto/`). Sigue lo que la casa falle y las versiones 2, que piden material nuevo.
 
 Cerrada la fila entera con vetos de frontera (`fila/`). Cerradas `ley-uno-2/`, `cruces/` y `preguntas/`. Sigue la fila del contrato largo (2026-12-25), en su orden:
