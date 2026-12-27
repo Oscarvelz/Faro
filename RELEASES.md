@@ -10131,3 +10131,38 @@ sonda de la frase exacta de Oscar sirviendo el reparto en las dos
 lenguas sobre el árbol compuesto.
 
 Corrida: 8.026 pruebas, 10 fallos, el conjunto idéntico al de la 1084; tipos en cero.
+## 1.3.1086 — El Asesor llega a tu pantalla de inicio (2026-12-26)
+
+La ola de Inspiration, entregada a Canon para su publicación por
+orden de Oscar («ok terminamos. Envíalo al Canon»), integrada por
+Inspiration en el árbol y asentada con él foto a foto:
+
+- El paquete del widget del Asesor: torre y barra en la pantalla de
+  inicio, asentar y preguntar desde el widget y la respuesta leída
+  ahí mismo; la equis centrada en el eje del ojo a 1.5 dp medidos;
+  la lista de iconos de Vencimientos en 24 con sus nombres; el
+  ámbar de Tron en el mes. La mitad Android vive en la rama
+  widget-dev con sus dos corridas en verde (pruebas y emulador).
+  La frase del vencimiento se compone en la foto (campo rel del
+  día en widget.ts).
+- El paquete Billetera + Bandeja, aplicado como ediciones puntuales
+  sobre los archivos del árbol: notices-fold.tsx y tray.tsx quedan
+  byte a byte como los aprobados, y sample-mode.css con todas las
+  reglas aprobadas.
+- Las curas del calendario en su estado final: el mes actual en el
+  ámbar oficial de Tron (#ffc23a) y el otro mes en celeste; el
+  título subido 2 píxeles con la línea premium de la casa debajo
+  como divisora, en ámbar o celeste según el mes; las iniciales de
+  la semana en el tinte de su mes; el aro del día marcado vestido
+  de premium en cualquier mes; la semana en español va Lu Ma Mi Ju
+  Vi Sá Do. La rejilla se probó en dos formas y Oscar la retiró:
+  la versión va sin rejilla.
+
+La entrada de Novedades de la 1086 está escrita bajo la regla
+proyectiva y el sw.js se estampó a mano. Verificación de
+Inspiration: tipos en cero, build en verde, su batería de 4.889
+con los 3 fallos de la ola curados y reverificados (los dos pines
+de la grande re-fijados a la 1086 con su ENMIENDA y el censo de la
+cáscara en verde); los 9 rojos en pie no son de esta ola.
+
+Corrida: 8.033 pruebas, 10 fallos, el conjunto idéntico al de la 1085; tipos en cero.
