@@ -1,0 +1,322 @@
+# Frases sueltas de construcción, español. Escritas tras ver, solo con el propio material, qué familias se confundían. Mismo formato.
+= gasto
+¿cuánto he quemado [#t|]?
+quiero saber la cuenta total de #c [#t|]
+¿a cuánto me va saliendo #c [#t|]?
+¿cuánto dinero le he dedicado a #c [#t|]?
+¿se me fue mucho en #c [#t|]?
+¿cuánto llevo tirado en #c?
+súmame lo de #c [#t|]
+¿cuánto puse en #c entre todo [#t|]?
+¿qué cantidad de dinero salió de mi bolsa #t?
+a ver cuánto gasté #t
+¿y en #c cuánto fue [#t|]?
+¿cuánto me ha tocado pagar [de #c|] #t?
+¿cuánto se nos fue [#t|]?
+lo que llevo pagado de #c [#t|]
+= entro
+¿cuánto ha caído [#t|]?
+quiero ver cuánto hice de dinero [#t|]
+¿a cuánto llegó lo que gané [#t|]?
+¿qué tal de ingresos [#t|], cuánto fue?
+¿cuánto junté trabajando [#t|]?
+¿cuánta lana me entró [#t|]?
+súmame lo que me pagaron [#t|]
+¿cuánto dinero me ha llegado de mis trabajos [#t|]?
+¿cuánto me han dado de pago [#t|]?
+¿cuánto me embolsé [#t|]?
+¿cuánto produje [#t|]?
+¿cuánto me ingresaron [#t|]?
+= fuentes
+¿de qué trabajo sale lo que gasto?
+quiero ver de dónde sale cada peso
+¿qué me mantiene a flote?
+¿cuál de mis trabajos me conviene más por lo que paga?
+¿de cuál chamba saco más?
+¿quién me sostiene [#t|]?
+¿cuál es el ingreso que más pesa?
+¿cómo está repartido lo que me entra [#t|]?
+¿todo mi dinero sale de lo mismo?
+¿tengo un solo ingreso o varios?
+¿de cuántos lados me cae dinero?
+¿qué ha sido lo que más dinero me trajo [#t|]?
+ordéname mis ingresos de mayor a menor
+¿a qué le gano más [#t|]?
+¿cuál actividad me paga mejor?
+= veces
+¿cuántas veces cobré [#t|]?
+¿cuántos cobros tuve [#t|]?
+¿cuántas entradas de dinero van [#t|]?
+¿cuántos ingresos llevo anotados [#t|]?
+¿cuántas veces he pagado algo [#t|]?
+¿cuántas compras llevo hechas [#t|]?
+¿cuántos gastos tengo apuntados [#t|]?
+cuéntame los gastos que hice [#t|]
+¿cuántos movimientos de salida hubo [#t|]?
+¿cuántas veces abrí la cartera [#t|]?
+¿en cuántas partes me pagaron [#t|]?
+¿cuántos depósitos me hicieron [#t|]?
+¿cuántas veces metí gasto [#t|]?
+= parte
+¿qué tan importante es #c para mis ingresos?
+¿cuánto de mi dinero es por #c?
+sin #c, ¿qué parte de mis ingresos se cae?
+¿#c es la mitad de lo que gano?
+¿cuánto pone #c en la bolsa?
+¿la mayoría de lo que gano es de #c?
+¿qué tanto aporta #c [#t|]?
+¿en qué porcentaje dependo de #c?
+= fuente-menor
+¿cuál ha sido el pago más flaco que me han dado?
+¿cuál fue la vez que menos me pagaron?
+¿cuánto fue lo menos que cobré?
+¿el ingreso más bajito cuál fue?
+¿qué cobro fue el peor?
+¿cuál es la entrada de dinero más chica que tengo?
+= enque
+¿qué gasto me pegó más duro [#t|]?
+¿qué fue lo que más me costó [#t|]?
+¿cuál es mi hoyo más grande de dinero?
+¿por dónde se me va el dinero sin darme cuenta?
+¿en qué ando gastando tanto?
+¿cuál es mi peor vicio de gasto?
+¿qué se está comiendo mi quincena?
+¿adónde fue a parar mi dinero [#t|]?
+¿en qué se me va el sueldo?
+¿cuál fue la compra más grande que hice [#t|]?
+¿qué pago fue el más pesado [#t|]?
+¿qué me salió más caro [#t|]?
+¿qué cosa me tiene quebrado?
+dime en qué se fue la mayor parte [#t|]
+¿cuál es el gasto que más duele [#t|]?
+¿cuál fue mi desembolso más alto [#t|]?
+= mes
+¿cuándo gasté como loco?
+¿cuál mes fue el más duro para mi bolsillo?
+¿qué mes me descontrolé más?
+¿cuál mes fue el más llevadero?
+¿en qué mes me porté mejor con el dinero?
+¿cuál mes gasté menos de todos?
+¿cuál fue mi récord de gasto en un mes?
+¿qué mes salió carísimo?
+¿cuál ha sido el mes más austero?
+¿hubo algún mes en que casi no gasté, cuál?
+de todos los meses, ¿en cuál se fue más?
+de todos los meses, ¿en cuál se fue menos?
+= dia-caro
+¿qué día fue el que más me dolió?
+¿cuándo tuve el día más caro?
+¿qué día se me fue la mano?
+¿en qué fecha saqué más dinero?
+¿cuál fue el día que quedé más pelado?
+¿en qué día se me juntaron más gastos [#t|]?
+¿cuál es mi récord de gasto en un día?
+= dias-sin
+¿cuántos días me porté bien y no compré nada [#t|]?
+¿hubo días que no saqué la cartera [#t|]?
+¿cuántas veces pasé el día sin gastar [#t|]?
+¿logré no gastar algún día [#t|]?
+¿soy de los que compran a diario?
+¿cuántos días limpios de gasto tuve [#t|]?
+¿saco dinero todos los días?
+¿qué tan seguido gasto?
+¿cada cuánto saco dinero para comprar?
+¿gasté siquiera un día en cero [#t|]?
+= racha
+¿cuánto he durado sin gastar un centavo?
+¿cuál es el mayor tiempo que llevo sin comprar?
+¿he aguantado siete días sin gastar?
+¿cuántos días corridos sin comprar he logrado?
+¿cuál ha sido mi mejor marca sin gastar?
+lo más que he estado sin sacar un peso
+= compra-media
+¿gasto de a poquito o de a mucho cada vez?
+¿cuánto cuesta en promedio cada cosa que compro?
+¿qué tan grandes son mis compras?
+¿cuánto me sale cada salida de compras?
+¿de a cuánto son mis gastos por lo general?
+si divido todo lo gastado entre las compras, ¿cuánto da?
+= media
+¿cuánto dinero me hace falta para vivir un mes?
+¿cuánto me cuesta mi vida mensual?
+¿cuál es mi promedio de gasto?
+¿cuánto se me va por lo regular en un mes?
+¿qué tanto gasto por día más o menos?
+¿cuánto me sale la semana?
+¿cuánto necesito para pasar la semana?
+¿cuánto me cuesta amanecer cada día?
+¿cuánto suelo gastar por semana?
+¿cuánto suelo gastar al mes?
+¿cuánto suelo gastar en el día?
+¿cuánto me gasto de #c a la semana?
+¿cuánto me cuesta #c al mes?
+mi promedio [semanal|diario|mensual] de gasto
+= dias-quedan
+¿ya casi se acaba el mes?
+¿cuánto falta para el treinta?
+¿cuántos días hay que aguantar para fin de mes?
+¿cuánto tiempo le queda a este mes?
+¿cuánto falta para el primero?
+¿qué tan lejos está el fin de mes?
+= queda
+¿qué me queda para vivir lo que falta del mes?
+¿ya con todo apartado, cuánto es para mí?
+¿de cuánto puedo echar mano sin problema?
+¿cuánto me puedo dar de gusto este mes?
+¿cuánto dinero suelto tengo para el mes?
+¿todavía tengo de dónde gastar?
+¿cuánto hay para gustos este mes?
+¿cuánto sobra después de lo fijo?
+¿me queda para algo más este mes?
+¿con cuánto me las arreglo hasta fin de mes?
+= siempre
+¿voy muy volado con los gastos?
+¿se me está yendo más de lo que debería?
+¿estoy dentro de lo que gasto normalmente?
+¿mi gasto va alto o bajo para la fecha?
+¿ando gastón este mes?
+¿voy despacio o rápido con el dinero?
+¿es mucho lo que llevo gastado para estas fechas?
+¿este mes se me está saliendo de control?
+¿estoy gastando como loco?
+¿voy por buen camino con los gastos?
+= cierre
+¿cómo va a acabar esto si no cambio nada?
+¿voy a llegar con algo al último día?
+¿con qué me voy a quedar cuando acabe el mes?
+¿cuánto tendré el día último?
+¿cómo pinta el final del mes para mí?
+¿me va a quedar algo cuando cierre el mes?
+¿termino el mes bien o mal?
+suponiendo que ya no compre nada, ¿con cuánto termino?
+¿voy a acabar el mes con dinero?
+= deuda
+¿cuánto tengo que devolver?
+¿cuánto traigo de deuda encima?
+¿a cuánta gente le debo y cuánto?
+¿cuánto me tienen que dar los que les presté?
+¿quién no me ha devuelto lo mío?
+¿cuánto de lo mío anda prestado?
+¿cuánto debo si junto todo?
+¿estoy muy endeudado?
+¿cuánto dinero me tienen guardado otros?
+¿qué me deben los demás?
+¿qué tanto debo?
+¿cuánto me falta por cobrar de lo que presté?
+¿ya nadie me debe nada?
+= falta-pagar
+¿qué cuentas me quedan por cubrir?
+¿me falta algún recibo?
+¿qué pagos tengo encima todavía?
+¿cuánto se va a ir en recibos lo que queda del mes?
+¿qué compromisos me quedan este mes?
+¿todavía debo pagar algo antes del treinta?
+¿qué falta por salir de mi cuenta?
+¿ya salí de todos los pagos?
+¿cuánto tengo comprometido de aquí al día último?
+= proximo
+¿qué recibo me cae primero?
+¿qué pago está más cerca?
+¿cuál es el siguiente que me van a cobrar?
+¿qué viene ahora de pagos?
+¿cuándo es mi siguiente pago?
+¿qué se vence más pronto?
+¿para cuándo es lo próximo que pago?
+= ultimo
+¿qué fue lo más nuevo que gasté?
+¿en qué se me fue el dinero la última vez?
+¿cuándo fue la última vez que solté dinero en #c?
+¿cuándo compré #c por última vez?
+¿cuál es el gasto más nuevo que tengo?
+¿hace mucho que no pago #c?
+¿lo último de #c cuándo fue?
+enséñame la última compra
+= balance
+¿gané o perdí [#t|]?
+¿salí bien librado [#t|]?
+¿me comí más de lo que traje [#t|]?
+¿estuve en saldo positivo [#t|]?
+¿me quedó algo de lo que gané [#t|]?
+¿entró suficiente para tapar lo que salió [#t|]?
+¿vivo con lo que gano?
+¿gasto más de lo que me entra?
+¿saqué ganancia [#t|]?
+lo que gané [#t|], ¿dio para todo?
+¿me fue en ganancia o en pérdida [#t|]?
+¿estoy perdiendo dinero cada mes?
+= porque
+¿qué me hizo gastar tanto [#t|]?
+¿por qué #t salió carísimo?
+¿por qué se disparó lo que gasto [#t|]?
+¿a dónde se fue tanto dinero que quedé en ceros [#t|]?
+¿qué tuvo #t que gasté tanto?
+explícame por qué me quedé sin dinero [#t|]
+¿por qué me salió tan pesado #t?
+¿cómo fue que se me fue todo [#t|]?
+= compara
+¿llevo más gastado que el mes pasado?
+¿voy más caro que el mes anterior?
+¿mejoré respecto al mes pasado?
+¿este mes estoy gastando menos que el otro?
+¿cómo voy frente al mes que pasó?
+ponme este mes contra el anterior
+¿la diferencia de gasto con el mes pasado cuánta es?
+= tope
+¿cuánto me toca por día de aquí a que acabe el mes?
+¿hasta cuánto me puedo gastar hoy sin problema?
+si quiero llegar a fin de mes, ¿cuánto diario?
+¿cuánto es lo más que debería gastar hoy?
+¿a cuánto me toca el día?
+repárteme lo que queda por días
+¿cuánto puedo usar cada día sin quedarme sin nada?
+¿cuánto me doy hoy para no quedar mal?
+= tengo
+¿cuánto dinero me acompaña?
+¿cuánto hay en total de lo mío?
+¿cuánto traigo?
+¿de cuánto dispongo ahora?
+¿cuánto suma todo lo que tengo?
+¿qué tanto dinero junté hasta ahora?
+¿cuánta lana tengo?
+enséñame cuánto tengo
+= resumen
+¿cómo estuvo el dinero #t?
+¿#t fue bueno o malo para mí?
+ponme al día con mis cuentas
+¿cómo andan mis números?
+dime cómo voy en general
+quiero un repaso rápido de #t
+¿qué tal pinta mi mes hasta ahora?
+hazme la cuenta de cómo me fue #t
+= finde
+¿los sábados se me va más el dinero?
+¿el fin de semana me sale más caro?
+¿gasto distinto en fin de semana?
+¿soy más gastón los domingos?
+¿los días de descanso gasto más que los de trabajo?
+¿me cuestan más los fines de semana?
+= repetido
+¿no me habrán cobrado doble?
+¿tengo gastos iguales anotados?
+¿apunté dos veces el mismo gasto?
+¿salió algo dos veces?
+¿hay cobros que se repiten por error?
+¿no metí el mismo pago dos veces?
+= recorte
+¿en qué debería apretarme el cinturón?
+¿dónde me estoy gastando de más y puedo bajar?
+¿de qué me puedo privar?
+¿qué le recorto a mis gastos?
+¿por dónde empiezo a ahorrar?
+¿qué gasto me puedo quitar de encima?
+¿qué cosa no me hace falta y me cuesta?
+quiero gastar menos, ¿por dónde empiezo?
+= pagado
+¿#c ya salió?
+¿ya salí de #c [este mes|]?
+¿ya cumplí con #c?
+¿#c está pendiente o ya no?
+¿ya me quité #c de encima?
+¿todavía falta #c?
+¿se me olvidó pagar #c?
+¿ya di lo de #c?

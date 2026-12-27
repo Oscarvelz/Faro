@@ -1,0 +1,322 @@
+# Loose construction phrases, English.
+= gasto
+how much have I burned through [#t|]?
+I want the full bill for #c [#t|]
+what's #c running me so far [#t|]?
+how much money has #c eaten [#t|]?
+did a lot go to #c [#t|]?
+add up everything for #c [#t|]
+how much came out of my pocket #t?
+let's see how much I spent #t
+and on #c, how much was it [#t|]?
+how much have I had to pay [for #c|] #t?
+what have we spent [#t|]?
+what have I paid for #c so far [#t|]?
+how much have I sunk into #c?
+what's my #c bill up to [#t|]?
+= entro
+how much has landed in my pocket [#t|]?
+I want to see how much I made [#t|]
+what did my pay come to [#t|]?
+how much did I get for my work [#t|]?
+how much have I been paid [#t|]?
+add up what they paid me [#t|]
+how much money did my jobs bring [#t|]?
+how much did I pocket [#t|]?
+how'd I do on income [#t|], how much was it?
+what's my pay so far [#t|]?
+how much cash did I bring home [#t|]?
+how much was deposited to me [#t|]?
+= fuentes
+which job covers what I spend?
+I want to see where every dollar comes from
+what keeps me afloat?
+which of my jobs is worth the most?
+what gig do I get the most out of?
+who's supporting me [#t|]?
+which income carries the most weight?
+how is what I make split up [#t|]?
+does all my cash come from the same thing?
+do I have one income or several?
+from how many places do I get money?
+what has brought me the most money [#t|]?
+rank my incomes from high to low
+what am I making the most at [#t|]?
+which activity pays me better?
+what's my bread and butter?
+= veces
+how many times did I collect [#t|]?
+how many paychecks did I get [#t|]?
+how many times has money landed [#t|]?
+how many incomes have I logged [#t|]?
+how many times have I paid for something [#t|]?
+how many purchases so far [#t|]?
+how many expenses do I have written down [#t|]?
+count the expenses I had [#t|]
+how many outgoing entries were there [#t|]?
+how many times did I open my wallet [#t|]?
+in how many payments was I paid [#t|]?
+how many deposits did they make me [#t|]?
+= parte
+how important is #c to my income?
+how much of my money is thanks to #c?
+without #c, what part of my income disappears?
+is #c half of what I make?
+how much does #c put in the pot?
+is most of what I earn from #c?
+how much does #c bring to the table [#t|]?
+what percent do I rely on #c for?
+= fuente-menor
+what's the skimpiest payment I've been given?
+when was I paid the least?
+what's the least I've collected?
+my lowest income, which was it?
+which paycheck was the worst?
+what's the smallest amount of money that's come in?
+= enque
+which expense hit me hardest [#t|]?
+what ended up costing me the most [#t|]?
+what's my biggest money pit?
+where does my money slip away without me noticing?
+what am I spending so much on?
+what's my worst spending habit?
+what's eating up my paycheck?
+where did my money end up [#t|]?
+what does my salary go to?
+what was the biggest purchase I made [#t|]?
+which payment was the heaviest [#t|]?
+what turned out the priciest [#t|]?
+what's keeping me broke?
+tell me where most of it went [#t|]
+which expense hurts the most [#t|]?
+what was my highest single payment [#t|]?
+= mes
+when did I spend like crazy?
+which month was hardest on my wallet?
+what month did I lose control the most?
+which month was the easiest on me?
+what month was I best with money?
+which month did I spend the least of all?
+what's my record spending for a month?
+what month turned out super expensive?
+what's been my thriftiest month?
+was there a month I barely spent, which one?
+of all the months, which one took the most?
+of all the months, which one took the least?
+= dia-caro
+which day hurt the most?
+when was my most expensive day?
+what day did I go overboard?
+on which date did I pull out the most money?
+which day left me the most broke?
+what day did the most expenses pile up [#t|]?
+what's my record for spending in a day?
+= dias-sin
+how many days was I good and bought nothing [#t|]?
+were there days I didn't take out my wallet [#t|]?
+how many times did I get through the day without spending [#t|]?
+did I manage not to spend on any day [#t|]?
+am I one of those who shop daily?
+how many clean days with no spending did I have [#t|]?
+do I pull out money every day?
+how frequently do I spend?
+every how many days do I buy something?
+did I have even one zero day [#t|]?
+= racha
+how long have I lasted without spending a cent?
+what's the longest time I've gone without shopping?
+have I held out seven days without spending?
+how many days running without buying have I managed?
+what's my best mark for not spending?
+the most I've gone without pulling out a dollar
+= compra-media
+do I spend a little or a lot each time?
+what does each thing I buy cost on average?
+how large are my purchases?
+what does each shopping trip come out to?
+how big are my expenses generally?
+if I divide everything spent by the purchases, what do I get?
+= media
+how much money do I need to live for a month?
+what does my life cost me monthly?
+what's my average spending?
+how much usually goes in a month?
+how much do I spend per day more or less?
+what does the week cost me?
+how much do I need to get through the week?
+what does waking up each day cost me?
+how much do I tend to spend per week?
+how much do I tend to spend a month?
+how much do I tend to spend in a day?
+how much #c do I pay for a week?
+what does #c cost me a month?
+my [weekly|daily|monthly] average for spending
+= dias-quedan
+is the month almost over?
+how long till the thirtieth?
+how many days do I have to hold on until month end?
+how much time does this month have left?
+how long until the first?
+how far off is the end of the month?
+= queda
+what do I have to live on for what's left of the month?
+with everything set aside, how much is for me?
+how much can I tap into with no problem?
+how much can I treat myself to this month?
+how much loose money do I have for the month?
+do I still have something to spend from?
+how much is there for fun this month?
+how much is extra after the fixed stuff?
+do I have room for anything else this month?
+what do I have to get by with until month end?
+= siempre
+am I flying through my money?
+is more going out than should be?
+am I within what I normally spend?
+is my spending high or low for this date?
+am I being a big spender this month?
+am I going slow or fast with money?
+is what I've spent a lot for this time of the month?
+is this month getting out of hand?
+am I spending like crazy?
+am I on a good path with my spending?
+= cierre
+how does this end if I change nothing?
+will I get to the last day with something?
+what will I be left with when the month's over?
+how much will I have on the last day?
+how does the end of the month look for me?
+will something be left when the month closes?
+do I finish the month well or badly?
+supposing I buy nothing more, what do I finish with?
+will I end the month with money?
+= deuda
+how much do I have to give back?
+how much debt am I carrying?
+how many people do I owe and how much?
+how much do the ones I lent to have to give me?
+who hasn't returned what's mine?
+how much of mine is lent out?
+what do I owe if I put it all together?
+am I deep in debt?
+how much of my money are others holding?
+what do others owe me?
+how much is it that I owe?
+how much of what I lent is still to come back?
+does nobody owe me anything now?
+= falta-pagar
+what bills do I still have to cover?
+am I missing any bill?
+what payments are still on my plate?
+how much is going to bills for the rest of the month?
+what commitments do I have left this month?
+do I still have to pay something before the thirtieth?
+what's left to come out of my account?
+am I done with all the payments?
+how much is committed from here to the last day?
+= proximo
+which bill hits first?
+which payment is closest?
+what's the next one they'll charge me?
+what's coming up in payments?
+when's my next payment?
+what expires the soonest?
+when is the next thing I pay?
+= ultimo
+what's the newest thing I spent on?
+what did my money go to the last time?
+when's the last time I put money into #c?
+when did I buy #c for the last time?
+what's the newest expense I have?
+has it been long since I paid #c?
+the last #c, when was it?
+show me the latest purchase
+= balance
+did I win or lose money [#t|]?
+did I come out okay [#t|]?
+did I eat through more than I brought [#t|]?
+was my balance positive [#t|]?
+did I keep anything of what I earned [#t|]?
+did enough come in to cover what went out [#t|]?
+do I live on what I make?
+do I spend more than comes in?
+did I turn a profit [#t|]?
+what I made [#t|], was it enough for everything?
+was it a gain or a loss [#t|]?
+am I losing money every month?
+= porque
+what made me spend so much [#t|]?
+why did #t turn out so pricey?
+why did what I spend shoot up [#t|]?
+where did so much money go that I ended up at zero [#t|]?
+what was it about #t that I spent so much?
+explain why I ran out of money [#t|]
+why was #t so heavy on me?
+how did it all slip away [#t|]?
+= compara
+have I spent more so far than last month?
+am I running pricier than the previous month?
+did I improve from last month?
+this month am I spending less than the other one?
+how am I against the month that passed?
+put this month up against the last one
+what's the spending difference with last month?
+= tope
+how much do I get per day from here till the month ends?
+how much can I spend today with no trouble?
+if I want to make it to month end, how much a day?
+what's the most I should spend today?
+what's my share per day?
+split what's left into days for me
+how much can I use each day without running dry?
+how much do I give myself today to stay okay?
+= tengo
+how much money do I have with me?
+what's the total of what's mine?
+how much am I carrying?
+what do I have available now?
+what does everything I have add up to?
+how much money have I gathered up to now?
+how much dough do I have?
+show me how much I have
+= resumen
+how was money #t?
+was #t good or bad for me?
+bring me up to speed on my accounts
+how are my numbers?
+tell me how I'm doing overall
+I want a quick recap of #t
+how does my month look so far?
+run through how #t went for me
+= finde
+does my money go faster on saturdays?
+is the weekend pricier for me?
+do I spend differently on weekends?
+am I a bigger spender on sundays?
+do my days off cost more than work days?
+do weekends cost me more?
+= repetido
+could they have charged me double?
+do I have identical expenses written down?
+did I write the same expense twice?
+did anything come out twice?
+are there charges repeated by mistake?
+did I put in the same payment two times?
+= recorte
+where should I tighten my belt?
+where am I overspending that I can bring down?
+what can I go without?
+what do I trim from my expenses?
+where do I start saving?
+which expense can I get off my back?
+what don't I need that costs me?
+I want to spend less, where do I start?
+= pagado
+did #c go out already?
+am I done with #c [this month|]?
+did I take care of #c?
+is #c pending or not anymore?
+did I get #c out of the way?
+is #c still missing?
+did I forget to pay #c?
+have I given them the #c money?
