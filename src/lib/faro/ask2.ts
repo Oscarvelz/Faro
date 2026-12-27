@@ -48,6 +48,7 @@
  */
 import { bookMode, readAdvisor, type BookMode } from "./advisor.ts";
 import { actoAEnmendar, actoDelDictado, alPreguntar, completarPregunta, enmiendaDe, esAfirmacion, esNegacion, esPreguntaCompleta, responderDelActo, veredictoAsentado, veredictoConfirmacion, veredictoEnmienda, veredictoFaltaEdad, veredictoFaltaSoltado, veredictoSoltado, type SesionHilo } from "./libreta.ts";
+import { manoPara } from "./manos.ts";
 import { cabezaOidoVota } from "./cabeza-oido.ts";
 import { cabezaCiudadanoLista, cabezaCiudadanoResuelve, type CiudadanoLibro } from "./cabeza-ciudadano.ts";
 import { cabezaFormaVota } from "./cabeza-forma.ts";
@@ -288,7 +289,7 @@ type Ctx = {
 };
 
 /** 1.3.537: lo que la caja enhebra sobre el propio Asesor. */
-export type AskSelf = { advisorName?: string | null; greetPending?: boolean; callIndex?: number; cierreCordial?: boolean; /** C3·D1 (2026-12-22): la elipsis del hilo ya se completó en esta vuelta. */ elipsisHecha?: boolean };
+export type AskSelf = { advisorName?: string | null; greetPending?: boolean; callIndex?: number; cierreCordial?: boolean; /** C3·D1 (2026-12-22): la elipsis del hilo ya se completó en esta vuelta. */ elipsisHecha?: boolean; /** LAS MANOS (2026-12-26): la reformulación de la mano ya corrió en esta vuelta; no corre dos veces. */ manoUsada?: boolean };
 
 function roleOf(state: LedgerState, categoryId: string): string {
   return state.structure.categories.find((c) => c.id === categoryId)?.role ?? "";
@@ -38075,6 +38076,22 @@ function answerBankQuestionInner(
   if (single.kind === "unknown") {
     const lec = capaLecturas(state, key, lang, names, raw, parseCtx, today, mode, learned, convo);
     if (lec) return withConvo(lec, raw);
+  }
+  /* LAS MANOS DETRÁS DE LA CASCADA (frente de las manos,
+   * 2026-12-26): el último asiento, donde el desconocido
+   * nace. La mano lee la frase contra el libro y la
+   * reformula en la forma canónica que la cascada contesta;
+   * la pregunta formulada corre la cascada entera una sola
+   * vez (la marca en self lo impide dos veces), y si también
+   * calla, el desconocido original queda en pie, sin
+   * sustitución. Delante de la mano va el veto de remesas,
+   * dentro de manoPara, como delante de todas las piezas. */
+  if (single.kind === "unknown" && !self?.manoUsada) {
+    const mq = manoPara(state, raw, lang, today, !!(convo || askFrame));
+    if (mq && mq !== raw) {
+      const rm = answerBankQuestionInner(state, key, lang, names, mq, parseCtx, today, pin, mode, learned, convo, askFrame, { ...(self ?? {}), manoUsada: true }, hilo);
+      if (rm.kind === "answer") return rm;
+    }
   }
   return withConvo(single, raw);
 }

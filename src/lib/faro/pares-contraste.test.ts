@@ -204,6 +204,17 @@ describe("pares de contraste · el banco de diseño, contado entero", () => {
     // verdadero de contrafactual/ahorros queda 16 · 0 · 0
     // y el total bien 173 · mal 6 · sin 13, sin un solo
     // mal nuevo y con el lado vecino intacto.
+    // NOTA DEL ATERRIZAJE DE LAS MANOS (2026-12-26, sin
+    // movimiento): la mano sentada tras la cascada llegó a
+    // formular sobre «How much have I spent on the car
+    // this year?» tirando el concepto que el libro no
+    // nombra («car» no es nombre de este libro) y la
+    // cascada servía el total en familia historia — un
+    // bien de familia con la cifra equivocada. La cerca
+    // del concepto ausente la calla: la frase queda en
+    // silencio, como en la base, y su resto (la asimetría
+    // inglesa de «spent on the car», C0811 del corte 3)
+    // sigue declarado en su frente. Esta foto no se mueve.
     assert.deepEqual(total, { bien: 173, mal: 6, sin: 13 });
   });
   it("el lado verdadero por frontera: la bisagra se oye", () => {

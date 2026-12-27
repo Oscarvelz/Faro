@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1087",
+    date: "2026-12-27",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "El Asesor entiende más formas de preguntar lo mismo",
+      en: "The Advisor understands more ways of asking the same thing",
+    },
+    points: {
+      es: [
+        "El Asesor ya entiende más formas de preguntar lo mismo: «¿cuánto me están debiendo?», «en q gaste el transporte» o «gaste en la farmacia» reciben su respuesta en vez del «todavía no lo sé responder».",
+      ],
+      en: [
+        "The Advisor now understands more ways of asking the same thing: \"how much are they owing me?\", \"wat did i spend on transport\" or \"spent at the pharmacy\" get their answer instead of \"I don't know how to answer that yet\".",
+      ],
+    },
+  },
+  {
     version: "1.3.1086",
     date: "2026-12-26",
     level: "grande",
