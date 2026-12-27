@@ -82,7 +82,7 @@ import { cleanAdvisorName, defaultAdvisorName, renameAskBack, renameQuestion } f
 import { greetingPrefixOf, socialKindOf, socialLine } from "./social.ts";
 import { ageOn, dateText, ownAgeDeclaredOf, ownBirthdateOf, parseDatePhrase, personByRelation, personHasRealName, personSaveQuestion, relationFromText, relationWord, type PersonSave } from "./person-registry.ts";
 import { nextBirthday, personTotals } from "./people.ts";
-import { makeNamer } from "./defaults.ts";
+import { LABELS, makeNamer } from "./defaults.ts";
 import { guideOf, readCoach } from "./coach.ts";
 import { aliasIn, describeLearned, frequentAliases, type LearnedAlias } from "./asklearn.ts";
 import { answerQuestion, askReaches, askReachesFloor, modeWord, pieceFloor, type AskResult } from "./ask.ts";
@@ -38973,6 +38973,221 @@ export function canonFaroMismo(raw: string, lang: Lang): string | null {
   return limpia(out) !== llano ? out : null;
 }
 
+/* RELEVO DE CLAUDE · CARGO (2026-12-27): la pieza de identidad y
+ * cargo del relevo, adjudicada en su frente 3 (segundo examen con
+ * frases nuevas, ella sola contra el motor: español 8 → 30 e inglés
+ * 15 → 26 de dentro, sin un falso suyo; los dos falsos que quedan en
+ * su familia en inglés son del motor y ya van como diagnóstico
+ * aparte). Dos preguntas reescribe: qué es un cargo (o un ingreso)
+ * del que solo se sabe el monto, y si algo se cobró dos veces. Para
+ * eso lee los nombres del libro — conceptos asentados, categorías y
+ * subcategorías, con su lado — por el puente de lenguas de la
+ * propia pieza: un diccionario cerrado (los LABELS de la app y una
+ * lista general de la casa) que solo traduce hacia un nombre que ya
+ * está en el libro; si no lo hay, no inventa y calla. El índice se
+ * construye una vez por estado y se guarda por identidad. Sus
+ * vetos y su vocabulario viajan enteros: un número que no sabe
+ * leer, otra petición dentro, o una palabra fuera de su lista la
+ * callan, y la frase corre como siempre. Si la frase ya es la
+ * canónica, no devuelve nada. */
+const CARGO_LISTA = `luz,electricidad,energia,energia electrica,corriente,recibo de luz,recibo de la luz|electricity,electric bill,electricity bill,power bill,light bill,power
+agua,recibo del agua|water,water bill
+gas,gas propano,cilindro de gas|gas,cooking gas,propane
+gasolina,combustible,nafta,diesel|gasoline,fuel,gas,petrol
+internet,wifi|internet,wifi,internet bill
+celular,movil,recarga,recargas,plan del celular|cell phone,mobile,phone,phone bill,cell
+telefono,telefono fijo|phone,landline,telephone
+cable,television,tele,tv|cable,tv,television
+renta,alquiler,arriendo|rent
+hipoteca|mortgage
+despensa,super,supermercado,mandado,viveres|groceries,grocery,supermarket,food shopping
+comida,alimentos,alimentacion|food
+restaurante,comer afuera|restaurant,eating out,dining out,dining
+comida rapida|fast food
+cafe,cafecito,cafeteria|coffee
+pan,panaderia|bread,bakery
+pan dulce|sweet bread,pastry
+leche|milk
+carne,carniceria|meat,butcher
+pollo|chicken
+fruta,verdura,frutas y verduras|fruit,vegetable,produce
+tortilla|tortilla
+pizza|pizza
+dulce,golosina|candy,sweet
+refresco,gaseosa,bebida|soda,soft drink,drink
+cerveza,cervecita,birra|beer
+licor,trago|liquor,booze,alcohol
+cigarro,cigarrillo|cigarette
+taxi,carrera|taxi,cab,taxi ride
+bus,autobus,pasaje|bus,bus fare
+transporte|transport,transportation
+transporte publico|public transport,transit
+parqueo,estacionamiento|parking
+mecanico,taller|mechanic,car repair
+repuesto|part,spare part
+llanta|tire
+seguro|insurance
+seguro del carro,seguro de auto|car insurance,auto insurance
+medicina,medicamento,farmacia,remedio|medicine,med,medication,pharmacy,drugstore
+medico,doctor|doctor,medical
+dentista|dentist
+hospital,clinica|hospital,clinic
+salud|health
+ropa|clothe,clothing
+zapato|shoe
+uniforme|uniform
+colegio,escuela,colegiatura|school,tuition,school fee
+universidad|college,university
+utiles,utiles escolares|supply,school supply
+libro|book
+juguete|toy
+panal|diaper
+gimnasio,gym|gym,fitness
+cine,pelicula|movie,cinema
+concierto,evento|concert,event
+fiesta|party
+entretenimiento,diversion|entertainment,fun
+suscripcion|subscription
+viaje|travel,trip
+hotel|hotel
+boleto,entrada|ticket
+regalo|gift,present
+flor|flower
+lavanderia|laundry
+peluqueria,barberia,corte de pelo|haircut,barber,hairdresser
+maquillaje|makeup
+belleza|beauty,grooming
+jabon|soap
+higiene|toiletry,hygiene
+limpieza|cleaning,cleaning supply
+mueble|furniture
+herramienta|tool
+pintura|paint
+reparacion|repair
+mantenimiento|maintenance
+mascota|pet
+perro|dog
+gato|cat
+veterinario|vet
+impuesto|tax
+comision|fee,commission
+remesa,envio|remittance,money sent home
+ahorro|saving
+negocio|business
+inventario,mercaderia|inventory,stock
+personal|personal
+familia|family
+casa,hogar|home,house
+salario,sueldo,quincena,nomina|salary,paycheck,wage,pay
+pension,jubilacion|pension,retirement
+consultoria|consulting
+reposteria,postre|baking,dessert
+costura|sewing
+clase,tutoria|tutoring,class,lesson
+freelance,trabajo independiente|freelance
+diseno|design
+carpinteria|carpentry
+jardineria|gardening
+fotografia|photography
+musica|music
+mesada|allowance
+beca|scholarship
+bono,aguinaldo|bonus
+propina|tip
+venta|sale`;
+const CARGO_ART = /^(?:(?:el|la|los|las|lo|mi|mis|un|una|the|my|a) )+/;
+const cargoPliega = (s: string) => s.normalize("NFD").replace(/\p{Mn}/gu, "").toLowerCase();
+const cargoUno = (w: string) => { if (w.length < 4) return w; const x = w.replace(/y$/, "i"); return /ss$/.test(x) ? x : x.replace(/(?:es|s|e)$/, ""); };
+const cargoRaiz = (s: string) => cargoPliega(s).replace(/[^\p{L}\p{N} ]+/gu, " ").replace(/\s+/g, " ").trim().replace(CARGO_ART, "").split(" ").map(cargoUno).join(" ");
+const CARGO_G: Array<{ es: string[]; en: string[] }> = [...CARGO_LISTA.split("\n").map((l) => { const [a, b] = l.split("|"); return { es: a.split(",").map(cargoRaiz), en: b.split(",").map(cargoRaiz) }; }), ...Object.values(LABELS).filter((x: any) => !/^(otros?|other)$/i.test(x.es)).map((x: any) => ({ es: x.es.split(" / ").map(cargoRaiz), en: x.en.split(" / ").map(cargoRaiz) }))];
+const CARGO_DONDE = new Map<string, number[]>(); CARGO_G.forEach((g, i) => { for (const w of new Set([...g.es, ...g.en])) CARGO_DONDE.set(w, [...(CARGO_DONDE.get(w) ?? []), i]); });
+type CargoNombre = { nombre: string; raiz: string; lado: "gasto" | "entra"; orden: 0 | 1 | 2 };
+type CargoIndice = { nombres: CargoNombre[] };
+function cargoIndiceDe(libro: LedgerState): CargoIndice {
+  const m = new Map<string, CargoNombre>();
+  const pon = (n: string, lado: "gasto" | "entra", orden: 0 | 1 | 2) => { const r = cargoRaiz(n ?? ""); if (!r || /^(otro|other)$/.test(r)) return; const k = lado + r, v = m.get(k); if (!v || v.orden > orden) m.set(k, { nombre: (n ?? "").trim(), raiz: r, lado, orden }); };
+  const lang: Lang = ((libro.settings as any)?.lang ?? "es") as Lang;
+  const N = makeNamer(libro.structure, lang);
+  for (const x of Object.values(libro.months ?? {}) as any[]) for (const l of x.lines ?? []) { const lado = String(l.kind).startsWith("income") ? "entra" : "gasto"; pon(l.concept, lado as "gasto" | "entra", 0); if (lado === "gasto") { if (l.subId) pon(N.sub(l.subId), lado, 1); if (l.categoryId) pon(N.cat(l.categoryId), lado, 2); } }
+  return { nombres: [...m.values()] };
+}
+const cargoCache = new WeakMap<object, CargoIndice>();
+function cargoDelLibro(libro: LedgerState): CargoIndice { let n = cargoCache.get(libro); if (!n) cargoCache.set(libro, (n = cargoIndiceDe(libro))); return n; }
+function cargoEnLibro(palabra: string, L: CargoIndice, lado?: "gasto" | "entra"): CargoNombre | null {
+  const r = cargoRaiz(palabra), N = L.nombres.filter((n) => !lado || n.lado === lado), ya = N.filter((n) => n.raiz === r);
+  if (ya.length) return ya.length === 1 ? ya[0] : null;
+  const g = CARGO_DONDE.get(r) ?? [], c = N.filter((n) => g.some((i) => CARGO_G[i].es.includes(n.raiz) || CARGO_G[i].en.includes(n.raiz)));
+  if (!c.length) return null;
+  const o = Math.min(...c.map((n) => n.orden)), b = c.filter((n) => n.orden === o);
+  return b.length === 1 ? b[0] : null;
+}
+function cargoHalla(t: string, L: CargoIndice): { n: CargoNombre; trozo: string; resto: string } | null {
+  const w = t.split(" ");
+  for (let k = 4; k >= 1; k--) for (let i = 0; i + k <= w.length; i++) { const s = w.slice(i, i + k).join(" "); if (k > 1 && (CARGO_ART.test(s + " ") && CARGO_ART.test(w[i] + " ") || /^(de|del|en|a|por|on|in|for|of|to)$/.test(w[i]) || /^(de|del|en|a|por|on|in|for|of|to|el|la|the)$/.test(w[i + k - 1]))) continue; if (k === 1 && /^(gas(?:to|tos|te|ta|tado)?|pago|entradas?|ventas?|sales?|class|personal|part|pay|power|sweet|present|fun|book)$/.test(s) && !L.nombres.some((n) => n.raiz === cargoRaiz(s))) continue; const n = cargoEnLibro(s, L); if (n) return { n, trozo: s, resto: [...w.slice(0, i), n.lado === "gasto" ? "@gasto" : "@entra", ...w.slice(i + k)].join(" ") }; }
+  return null;
+}
+const CARGO_VETO = /\b(?:anota|apunta|agrega|registra|add|record|log|borra\w*|elimina\w*|quita|delete|remove|cambia\w*|corrige|change|fix|edit|reclam\w+|dispute|refund|devolucion|puedo|podria|can i|could|should|debe|deben|debo|owes?|prest\w+|lent|lend|cuant[oa]s?|how (?:much|many)|mayor|grande|biggest|largest|mas|plus|menos|minus|si|if|por que|why|sub(?:e|io)|went up|go up|dolar(?:es)?|cordobas?|dollars?|usd|cuando|when|ayer|yesterday|gaste|i spent|pagaron|get paid|got paid|tasa|rate|fijo|fixed|pasad[oa]|last|al mes|a month|remesas?|remittances?|mando|mande|sent)\b/;
+const CARGO_DOBLE = /\b(?:dos veces|2 veces|doble|dobles|duplic\w+|repetid[oa]s?|repitio|iguales|twice|double|doubled|duplicate[sd]?|repeated|identical|two times)\b/;
+const CARGO_COBRO = /\b(?:cargos?|cobros?|cobr\w+|pag(?:o|os|ue|ar|ado)|gastos?|movimientos?|charge[sd]?|charging|payments?|paid|pay|billed|bill|transactions?|entries|entry)\b/;
+const CARGO_QUE = /\b(?:que|cual|reconozco|reconoces|recuerdo|se|suena|what|what's|recognize|recognise|know|remember|recall|where|donde)\b/;
+const CARGO_VOC = new Set(`where's @m @gasto a al algo algun alguno algunos aparece aparecen aparecio ahi aqui cargo cargos cobraron cobrado cobran cobro cobros compra compre con conozco corresponde creo cual cuenta de del desconocido deposito donde dos doble dobles duplicado duplicados duplicaron duplico el en entrada entro entraron es esa ese eso esos esta este esto estos fue fueron gasto gastos ha han hay hice iguales ingreso la las le lo los llego llega me mes mi mis movimiento movimientos no nombre pagado pagando pagar pago pagos pague por porque que quien reconozco recuerdo repetido repetidos repetida repetidas repitio revisa mira salio se sera si son sale suena tengo transaccion un una uno veces vienen viene y yo ya
+ a about again am an and any anything are book buy by can't charge charged charges come correspond did do does don't deposit double doubled duplicate duplicated duplicates entries entry expense for from get go got had have here i identical in income is it know listed me month my name not of on one out paid pay payment payments purchase recall recognise recognize remember repeated same see showing shows strange that the there there's these they thing this those time times to transaction transactions twice two was weird were what what's where who with billed bill look check if up`.trim().split(/\s+/));
+const CARGO_RODEO = /^(?:(?:a ver|mira|oye|hey|hola|hi|ok|okay|so|bueno|pues|porfa|porfavor|por favor|please|una pregunta|una consulta|quick question|disculpa|fijate|quiero saber|quisiera saber|necesito saber|ocupo saber|me gustaria saber|i want to know|i'd like to know|i need to know|let me know|can you tell me|could you tell me|me puedes decir|podrias decirme|puedes decirme|me dices|decime|dime|tell me|show me|muestrame|ensename|dame|give me|faro|and|y) )+/;
+function cargoDoblado(n: string, es: boolean): string {
+  return n.length < 4 ? (es ? "¿Tengo cargos duplicados?" : "Do I have duplicate charges?") : (es ? `¿Me cobraron dos veces ${n.toLowerCase()}?` : `Was I charged twice for ${n.toLowerCase()}?`);
+}
+export function canonCargo(raw: string, lang: Lang, state: LedgerState): string | null {
+  const limpia = (s: string) => foldQ(s).replace(/’/g, "'").replace(/[¿?¡!.,;:«»"()]+/g, " ").replace(/\s+/g, " ").trim();
+  const es = lang === "es";
+  /* La forma llana de una frase: primero los montos a su forma de
+   * trabajo (1,234 → 1234; 12.34 → 12_34, para que el punto no se
+   * pierda al plegar), después el pliegue y el rodeo. La salida se
+   * compara contra la entrada en ESTA forma: comparar el texto
+   * crudo dejaría pasar la canónica con centavos («…de $125.00»)
+   * como si fuera otra frase, y la puerta se llamaría a sí misma
+   * sin fin. */
+  const llanoDe = (s: string) => { const b = limpia(s.replace(/(\d),(?=\d{3}\b)/g, "$1").replace(/(\d)\.(?=\d)/g, "$1_")); return (b + " ").replace(CARGO_RODEO, "").trim() || b; };
+  const llano = llanoDe(raw);
+  /* DEVOLUCIÓN DE CANON (red1098) Y SU CURA (2026-12-27): la casa
+   * ya contesta el cargo suelto por su propia puerta (la ola 68: el
+   * origen, la fuente y el no reconocimiento, con la evidencia y la
+   * nota que esta pieza aplanaba al reescribir la frase a su
+   * forma), y «¿de qué es el cargo…?» es la canónica declarada de
+   * esa familia. Lo que ya llega por esa puerta pasa intacto: la
+   * pieza cede enteras el origen y la fuente, el no reconocimiento
+   * y esa canónica, y se queda con la calle que la casa no oía. */
+  if (/\bde donde\b|\bde que cuenta\b/.test(llano)) return null;
+  if (/\bno (?:lo )?reconozco\b|\bdesconozco\b/.test(llano)) return null;
+  if (/\bdon'?t recognize\b|\bdo not recognize\b|\bdon'?t recognise\b|\bdo not recognise\b/.test(llano)) return null;
+  if (/^de que es (?:el|este|ese) cargo\b/.test(llano)) return null;
+  if (/\bwhere (?:did|does) this charge\b|\bwhat account\b|\bwhich account\b|\bwhich card\b/.test(llano)) return null;
+  let t = ` ${llano} `;
+  const M: string[] = [];
+  t = t.replace(/ (c?\$\s?)?(\d+(?:_\d{1,2})?)(?= (?!veces ))/g, (_m, s, n) => (M.push((s ? s.trim().toUpperCase() : "") + n.replace("_", ".")), " @m"));
+  if (/\d/.test(t.replace(/\b2 veces\b/, ""))) return null;
+  const h = cargoHalla(t.replace(/\s+/g, " ").trim(), cargoDelLibro(state));
+  const s = ` ${(h ? h.resto : t).replace(/\s+/g, " ").trim()} `;
+  const doble = CARGO_DOBLE.test(s);
+  if (CARGO_VETO.test(doble ? s.replace(/\bif i have\b/, " ") : s)) return null;
+  const raras = s.trim().split(/\s+/).filter((w) => w && !CARGO_VOC.has(w));
+  if (raras.length) return null;
+  if (h && h.n.lado === "entra") return null;
+  let out: string | null = null;
+  if (doble) {
+    if (M.length || !CARGO_COBRO.test(s)) {
+      if (!(h && !M.length && /\b(?:salio|sale|llego|entro|went|came)\b/.test(s))) return null;
+      out = cargoDoblado(h.n.nombre, es);
+    } else out = h ? cargoDoblado(h.n.nombre, es) : (es ? "¿Tengo cargos duplicados?" : "Do I have duplicate charges?");
+  } else {
+    if (M.length !== 1 || h) return null;
+    if (!CARGO_QUE.test(s)) return null;
+    out = /\b(?:deposito|entro|entraron|entrada|ingreso|income|deposit|i got)\b/.test(s)
+      ? (es ? `¿Qué es este ingreso de ${M[0]}?` : `What is this income of ${M[0]}?`)
+      : (es ? `¿Qué es este cargo de ${M[0]}?` : `What is this charge of ${M[0]}?`);
+  }
+  return out && llanoDe(out) !== llano ? out : null;
+}
+
 export function canonAsesor(raw: string): string | null {
   const f = foldQ(raw).replace(/[¿¡]/g, "").replace(/\s+/g, " ").trim();
   for (const [re, to] of CANON_ASESOR) {
@@ -39076,6 +39291,19 @@ function answerBankQuestionCasa(
     if (fm) {
       const rf = answerBankQuestion(state, key, lang, names, fm, parseCtx, today, pin, mode, learned, convo, askFrame, self);
       if (rf.kind !== "unknown") return rf;
+    }
+  }
+  /* RELEVO DE CLAUDE · CARGO (2026-12-27): la pregunta por un cargo
+   * de monto solo, o por un cobro doble, corre en su forma canónica
+   * por la misma puerta; si esa no contesta, la original corre como
+   * siempre. Una sola vuelta. Su enganche va tras el de canonAsesor
+   * y detrás de los de ahorros, seguro y faro-mismo cuando ya hayan
+   * aterrizado. */
+  {
+    const cg = canonCargo(raw, lang, state);
+    if (cg) {
+      const rcg = answerBankQuestion(state, key, lang, names, cg, parseCtx, today, pin, mode, learned, convo, askFrame, self);
+      if (rcg.kind !== "unknown") return rcg;
     }
   }
   const mem = memoryAnswer(state, lang, raw, today);

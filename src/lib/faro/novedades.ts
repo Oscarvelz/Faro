@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1098",
+    date: "2026-12-27",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "El Asesor ya entiende más formas de preguntar qué es un cargo",
+      en: "The Advisor now understands more ways to ask what a charge is",
+    },
+    points: {
+      es: [
+        "Ya puedes preguntar «¿qué es este cargo de $125?» o «¿me cobraron dos veces lo mismo?» con tus palabras: el Asesor busca ese monto en tu libro y te dice qué es.",
+      ],
+      en: [
+        "You can now ask “what is this $125 charge?” or “was I charged twice for the same thing?” in your own words: the Advisor looks that amount up in your book and tells you what it is.",
+      ],
+    },
+  },
+  {
     version: "1.3.1097",
     date: "2026-12-27",
     level: "menor",
