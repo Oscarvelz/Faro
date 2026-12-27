@@ -10378,3 +10378,39 @@ tienda); sin genérico conocido el nombre no se toca.
 Corrida red1091: 8.055 pruebas (las 4 nuevas de la
 cerca), 10 fallos, el conjunto idéntico al de la 1090,
 tipos en cero.
+
+## 1.3.1092 — Pagar con la tarjeta ya no se asienta como pago de la tarjeta (2026-12-27)
+
+La ronda del medio nombrado, entera (familia del hallazgo
+grave de la 1041; construida y medida en copia el
+2026-12-26; asiento goal_e1937147a8bd). Pieza 1: la cerca
+de la 1041 miraba solo «con»/«with» a una o dos palabras, y
+cuatro formas medidas con sonda seguían perdiendo el gasto
+en un abono: el medio en gerundio («pagué 40 de uber
+usando la visa», «paid 40 for uber using my visa») y el
+modificador a tres palabras («con mi nueva visa», «with
+my new visa»). La cerca ahora escanea hacia atrás desde el
+token de la tarjeta saltando el relleno hasta tres pasos
+(esMedio), en las dos cercas de cardClause. Pieza 2: la
+cláusula simple no conocía la frase del medio y sus
+palabras ensuciaban el archivo (el medio al frente
+archivaba «Pago Visa» con categoría de tarjetas; el medio
+por últimos 4 hacía preguntar el concepto ya traído);
+medioEnClausula localiza la frase y sus posiciones viajan
+a la cláusula en el conjunto que aparta los números del
+día.
+
+- relato.ts: solo los dos deltas de la ronda (la
+  diferencia entera contra el vivo son sus cinco trozos,
+  70 líneas). relato.ts compuesto: c2ef6437.
+- ronda-medio.test.ts NUEVO, de Canon: cerca las nueve
+  formas medidas. En el árbol: sonda de primera mano con
+  las cuatro formas cayendo en gasto «Uber», el medio al
+  frente y por últimos 4 con el concepto limpio, y las
+  tres contraformas («de la visa», «a la visa», «a la
+  tarjeta visa») intactas en abono; vecindario del relato
+  78 de 78 y la cerca nueva 4 de 4, tipos en cero.
+
+Corrida red1092: 8.059 pruebas (las 4 nuevas de la
+cerca), 10 fallos, el conjunto idéntico al de la 1091,
+tipos en cero.
