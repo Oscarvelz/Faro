@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1099",
+    date: "2026-12-27",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "El Asesor ya entiende más formas de partir una cuenta",
+      en: "The Advisor now understands more ways to split a bill",
+    },
+    points: {
+      es: [
+        "Ya puedes decir «reparte 200 entre 5», «somos 4, la cuenta fue 86» o «¿cuánto pone cada uno?» con tus palabras: el Asesor hace la división y te dice cuánto toca por persona.",
+      ],
+      en: [
+        "You can now say “split 200 between 5”, “there are 4 of us, the bill was 86” or “how much does each of us put in?” in your own words: the Advisor does the division and tells you the share per person.",
+      ],
+    },
+  },
+  {
     version: "1.3.1098",
     date: "2026-12-27",
     level: "menor",

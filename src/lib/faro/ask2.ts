@@ -39188,6 +39188,100 @@ export function canonCargo(raw: string, lang: Lang, state: LedgerState): string 
   return out && llanoDe(out) !== llano ? out : null;
 }
 
+/* RELEVO DE CLAUDE · REPARTO (2026-12-27): la pieza de partir una
+ * cuenta, adjudicada en el frente 3 del relevo (segundo examen con
+ * frases nuevas, ella sola contra el motor: español 15 → 36 e
+ * inglés 11 → 31 de dentro; los falsos de su familia bajan de 5 a
+ * 1 por lengua y el que queda es del motor). Lee el monto, la
+ * propina en porcentaje y cuántos somos, contando a quien pregunta
+ * («entre siete amigos y yo» son ocho partes, la lectura que el
+ * motor perdía y cuyo diagnóstico viaja con esta pieza), y pide la
+ * cuenta en la forma que el motor sí sabe hacer: «Divide 105.60
+ * entre 4», o la mitad cuando es la mitad. Los nombres propios de
+ * una lista («Ana, Leo y yo») se cuentan por su mayúscula antes de
+ * plegar la frase. Sus vetos y su vocabulario viajan enteros: un
+ * reparto desigual, un porcentaje que no es propina, dos montos
+ * que no se suman o una palabra fuera de su lista la callan. La
+ * frase que ya viene como el motor la lee no devuelve nada. */
+const REPARTO_NUM: Record<string, number> = { dos: 2, two: 2, tres: 3, three: 3, cuatro: 4, four: 4, cinco: 5, five: 5, seis: 6, six: 6, siete: 7, seven: 7, ocho: 8, eight: 8, nueve: 9, nine: 9, diez: 10, ten: 10, doce: 12, twelve: 12, uno: 1, un: 1, one: 1 };
+const REPARTO_XN = `\\d{1,2}|${Object.keys(REPARTO_NUM).join("|")}`;
+const REPARTO_G = "personas?|amig[oa]s?|companer[oa]s?|herman[oa]s|prim[oa]s|vecin[oa]s|gente|partes?|people|persons?|friends?|roommates?|coworkers?|cousins?|guys";
+const REPARTO_VETO = /\b(?:doble|triple|double|twice|debe|deben|owes me|puedo|can i|mes|meses|months?|dias|days|semana|week|weeks|anos?|years?|gaste|spent|preste|lent|mande|sent|queda|left|sueldo|paycheck|gano|earn|ahorros?|savings|metas?|goals?|veces|times|menos|less|resto|rest|desigual|uneven|interes|interest|sabado|domingo|lunes|cada mes|necesidades|needs)\b/;
+const REPARTO_PIDE = /\b(?:divid\w*|divide\w*|repart\w+|parte|partir|partimos|split\w*|cuanto|cuanta|how much|what|what's|a como|cut|share|cada un[oa]|each)\b|^(?:la )?mitad de|^half of/;
+const REPARTO_VOC = new Set(`@m @n @tip @y @media a al amigos boleto boletos bebidas cafe cada cena cine comida como cuanta cuanto cuenta cuesta costo cobraron con da dan de debo del divide dividela dividelo divideme dividimos dividir dividirla dividirlo divido doy el ella en entrada entradas entre era es factura fue gas gasolina hay hotel iguales igual la las le les lo los mas me mi mis monto nos o pagamos pagar pago pague pagan paga para parte partes partimos partir persona pizza pone ponemos ponen poner pongo por porcion pedazos propina que quien regalo renta reparte repartela repartelo reparten repartimos repartir reparto sale salio se si somos son taxi toca tocan todo todos total tragos un una uno vale vamos viaje y yo bus super almuerzo desayuno
+ a all am and are at be between bill breakfast bus by came can cab cinema cost costs cover dinner divide divided do does drinks each equal equally even evenly everyone everybody food for from get gets gift give groceries hotel how i if i'm in into is it it's its lunch me movies much my of on our out owe parts pay paying pays person pieces pizza put rent restaurant share shares split splitting splits tab taxi that that's the them there there's these they this tickets tip to total trip two up us was way ways we we're we'd what what's with would you us person's one`.trim().split(/\s+/));
+const REPARTO_RODEO = /^(?:(?:a ver|mira|oye|hey|hola|hi|ok|okay|so|bueno|pues|porfa|porfavor|por favor|please|una pregunta|una consulta|quick question|disculpa|fijate|quiero saber|quisiera saber|necesito saber|ocupo saber|me gustaria saber|i want to know|i'd like to know|i need to know|let me know|can you tell me|could you tell me|me puedes decir|podrias decirme|puedes decirme|me dices|decime|dime|tell me|show me|muestrame|ensename|dame|give me|faro|and|y) )+/;
+const repartoCent = (s: string) => Math.round(Number(s.replace("_", ".")) * 100);
+const repartoDi = (c: number) => (c % 100 ? (c / 100).toFixed(2) : String(c / 100));
+const repartoNombres = (q: string) => { const P = "\\p{Lu}\\p{Ll}+", Y = "(?:yo|mí|mi|me|I|myself)(?!\\p{L})"; return q.replace(new RegExp(`(?<=\\p{L}[^.?!]*\\s)(${P}(?:, ${P})*(?:,? (?:y|e|and|&) (?:${P}|${Y}))?)(?!\\p{L})`, "gu"), (m, _g, i) => { const L = m.split(/, (?:y |e |and )?| (?:y|e|and|&) /).filter(Boolean); return L.length === 1 && /\b(?:con|with)\s$/i.test(q.slice(0, i)) ? " @c2 " : L.length === 1 ? m : ` @c${L.length} `; }); };
+export function canonReparto(raw: string, lang: Lang): string | null {
+  const limpia = (s: string) => foldQ(s).replace(/’/g, "'").replace(/[¿?¡!.,;:«»"()]+/g, " ").replace(/\s+/g, " ").trim();
+  const llanoDe = (s: string) => { const b = limpia(s); return (b + " ").replace(REPARTO_RODEO, "").trim() || b; };
+  const es = lang === "es";
+  if (/\d\s*\/\s*\d|\d\s*[x*]\s*\d/.test(raw)) return null;
+  if (/^\W*(?:divide|split) \$?[\d.,]+ (?:entre|between) \$?\d+\W*$/iu.test(raw)) return null;
+  /* La gemela con nombres («Divide 200 entre Ana, Luis y yo») se
+   * prueba sin la bandera de mayúsculas: con ella, \p{Lu} también
+   * casa las minúsculas y la puerta callaba «divide 1480 entre
+   * siete amigos y yo» como si ya estuviera dicha, dejando el
+   * «siete» leído como persona en manos del motor. */
+  if (/^\W*(?:[Dd]ivide|[Ss]plit) \$?[\d.,]+ (?:entre|between) \$?[A-ZÁÉÍÓÚÑÜ][\p{L}, ]+ (?:y yo|and me)\W*$/u.test(raw)) return null;
+  /* DEVOLUCIÓN DE CANON (red1098r) Y SU CURA (2026-12-27): la
+   * calculadora desnuda de la casa contesta cuánto ES la operación
+   * («¿cuánto es 100 entre 4?» → «100 entre 4 es 25»); esta pieza
+   * la reescribía a su forma de partir y la respuesta salía como
+   * un reparto, con dinero inventado cuando la operación no daba
+   * entero («0 entre 5» → «$1 cada una»). La forma de la
+   * calculadora — cuánto es N entre M, y su gemela en inglés, sin
+   * cuenta ni personas por partir — se cede entera; partir una
+   * cuenta entre personas, el territorio de la pieza, queda
+   * intacto. */
+  const calc = llanoDe(raw);
+  const NUMC = String.raw`(?:\d+(?:[.,]\d+)?|${REPARTO_XN})`;
+  if (new RegExp(`^cuanto es ${NUMC} (?:entre|dividido (?:entre|por)) ${NUMC}$`).test(calc)) return null;
+  if (new RegExp(`^(?:how much|what) is ${NUMC} (?:divided by|over) ${NUMC}$`).test(calc)) return null;
+  let t = ` ${llanoDe(repartoNombres(raw).replace(/(\d),(?=\d{3}\b)/g, "$1").replace(/(\d)\.(?=\d)/g, "$1_").replace(/@c(\d+)/g, "zz$1"))} `.replace(/c?\$\s?(?=\d)/g, "");
+  let n: number | null = null, cn = 0, tip = 0;
+  if (REPARTO_VETO.test(t)) return null;
+  const pon = (v: number) => { n = v; cn++; return " @n "; };
+  const W = (w: string) => REPARTO_NUM[w] ?? +w;
+  t = t.replace(/ (?:(?:mas|con|plus|with|and|y) )?(?:(?:dejamos|dejando|we tip|tipping|tip|el|la|del|a|an|un) )*(\d{1,2}(?:_\d+)?) ?(?:%|por ciento|percent) (?:de |of |mas de )?(?:propina|tip)(?= )/g, (_m, p) => ((tip += repartoCent(p)), " @tip"))
+    .replace(/ (?:(?:mas|con|plus|with|and|y) )?(?:(?:una|la|a|the|we|dejamos) )*(?:propina|tip) (?:de |del |of )?(?:el )?(\d{1,2}(?:_\d+)?) ?(?:%|por ciento|percent)(?= )/g, (_m, p) => ((tip += repartoCent(p)), " @tip"))
+    .replace(/ (?:y dejamos |and )?we tip (\d{1,2}) (?:%|percent)(?= )/g, (_m, p) => ((tip += repartoCent(p)), " @tip"));
+  if (/%|por ciento|percent/.test(t)) return null;
+  if (/\b(?:propina|tip)\b/.test(t.replace(/@tip/g, ""))) return null;
+  t = t.replace(/ (?:(?:entre|between|among|para|for) )?zz(\d+)(?= )/g, (_m, k) => pon(+k));
+  t = t.replace(new RegExp(` (?:(?:entre|somos|vamos|between|among|it's|we're|with|con|for|para|son|es) )?(?:los |las |mis |the |my )?(${REPARTO_XN})(?: (?:${REPARTO_G}))? (?:mas )?(?:y|mas|and|plus) (?:yo|me|mi|i|myself)(?= )`, "g"), (_m, k) => pon(W(k) + 1))
+    .replace(new RegExp(` (?:con|with) (?:otr[oa]s )?(?:mis |my )?(${REPARTO_XN}) (?:other |more )?(?:${REPARTO_G})(?: mas| more)?(?= )`, "g"), (_m, k) => pon(W(k) + 1))
+    .replace(new RegExp(` (?:between|among) me and (?:my )?(${REPARTO_XN}) (?:${REPARTO_G})(?= )`, "g"), (_m, k) => pon(W(k) + 1));
+  t = t.replace(new RegExp(` (${REPARTO_XN}) (?:ways|of us)(?= )`, "g"), (_m, k) => pon(W(k)))
+    .replace(new RegExp(` (?:(?:into|en) )(${REPARTO_XN})(?: equal| even)? (?:partes|pedazos|porciones|parts|pieces|shares)(?: iguales)?(?= )`, "g"), (_m, k) => pon(W(k)))
+    .replace(new RegExp(` (?:entre|between|among|somos|vamos|para|we're|we are|for|by|los|son) (?:los |las |the |nosotros )?(${REPARTO_XN})(?: (?:${REPARTO_G}))?(?= )(?! (?:de|for|of) )`, "g"), (m, k) => (/^ (?:son|para|for|los) /.test(m) && (W(k) > 20 || cn) ? m : pon(W(k))));
+  const medias = / (?:a medias|mitad y mitad|mitad mitad|fifty fifty|50 50|halves|half and half|a la mitad|in half|por la mitad)(?= )/g;
+  t = t.replace(medias, () => { pon(2); return " @media"; });
+  let mitad = false;
+  if (!n) t = t.replace(/ (?:la )?(?:mitad de|half of)(?= )/, () => ((mitad = true), " @media"));
+  const M: number[] = [];
+  t = t.replace(/ (\d+(?:_\d{1,2})?)(?= )/g, (_m, k) => (M.push(repartoCent(k)), " @m"));
+  const s = t.replace(/\s+/g, " ").trim();
+  if (!REPARTO_PIDE.test(s) && !mitad) return null;
+  if (/\d/.test(s)) return null;
+  if (cn > 1) return null;
+  if (!M.length || M.length > 3) return null;
+  if (M.length > 1 && (mitad || !/@m(?: [a-z']+){0,4} (?:y|and|mas|plus) (?:[a-z']+ ){0,2}@m/.test(s))) return null;
+  const raras = s.split(/\s+/).filter((w) => w && !REPARTO_VOC.has(w));
+  if (raras.length) return null;
+  const T = Math.round((M.reduce((a, b) => a + b, 0) * (10000 + tip)) / 10000);
+  let out: string | null = null;
+  if (mitad) { if (tip) return null; out = es ? `¿Cuánto es la mitad de ${repartoDi(T)}?` : `What is half of ${repartoDi(T)}?`; }
+  else { if (!n || n < 2) return null; out = es ? `Divide ${repartoDi(T)} entre ${n}` : `Split ${repartoDi(T)} between ${n}`; }
+  /* La forma de la mitad no la caza la puerta de «ya está dicho»
+   * (que solo mira divide/split): sin esta comparación, la canónica
+   * de la mitad se reescribiría a sí misma por la puerta recursiva
+   * sin fin, como le pasó a cargo con los centavos. */
+  return out && llanoDe(out) !== llanoDe(raw) ? out : null;
+}
+
 export function canonAsesor(raw: string): string | null {
   const f = foldQ(raw).replace(/[¿¡]/g, "").replace(/\s+/g, " ").trim();
   for (const [re, to] of CANON_ASESOR) {
@@ -39304,6 +39398,18 @@ function answerBankQuestionCasa(
     if (cg) {
       const rcg = answerBankQuestion(state, key, lang, names, cg, parseCtx, today, pin, mode, learned, convo, askFrame, self);
       if (rcg.kind !== "unknown") return rcg;
+    }
+  }
+  /* RELEVO DE CLAUDE · REPARTO (2026-12-27): la cuenta por partir
+   * corre en su forma canónica por la misma puerta; si esa no
+   * contesta, la original corre como siempre. Una sola vuelta. Su
+   * enganche va tras el de canonAsesor y detrás de los de ahorros,
+   * seguro, faro-mismo y cargo cuando ya hayan aterrizado. */
+  {
+    const rp = canonReparto(raw, lang);
+    if (rp) {
+      const rrp = answerBankQuestion(state, key, lang, names, rp, parseCtx, today, pin, mode, learned, convo, askFrame, self);
+      if (rrp.kind !== "unknown") return rrp;
     }
   }
   const mem = memoryAnswer(state, lang, raw, today);
