@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1095",
+    date: "2026-12-27",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "En un libro compartido, el Asesor distingue quién anotó cada gasto",
+      en: "In a shared book, the Advisor tells who noted each expense",
+    },
+    points: {
+      es: [
+        "Si tu libro lo firman dos personas, ya puedes preguntar «¿cuánto gastó Tomás este mes?», «¿quién anotó la gasolina?» o «si partimos los gastos a la mitad, ¿cuánto me toca?»: el Asesor lee la firma de cada línea y contesta con la cifra de cada quien.",
+      ],
+      en: [
+        "If two people sign your book, you can now ask “how much did Tomás spend this month?”, “who noted the gas?” or “if we split the expenses in half, how much is mine?”: the Advisor reads the signature on each line and answers with each person's figure.",
+      ],
+    },
+  },
+  {
     version: "1.3.1094",
     date: "2026-12-27",
     level: "menor",

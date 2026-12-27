@@ -22115,12 +22115,23 @@ function caceria865(c: Ctx, folded: string, raw: string): BankResult | null {
   }
   // Ola 882: la autoría se lee donde hay firma.
   if (/(quien anoto|quien lo anoto|eso lo anote yo|lo anote yo|quien puso (ese|este|el) |quien escribio (eso|esto|la nota|esa nota|el apunte))/.test(folded)) {
+    /* ESPECIES 19 Y 20 DEL LIBRO NUEVO (2026-12-26): cuando
+     * el turno nombra el concepto («¿quién anotó la
+     * gasolina?»), la lista general de firmantes no es la
+     * respuesta: la autoría de ESE concepto en su período
+     * la sirve la rama de la línea nombrada, con las sumas
+     * por firmante. La lista queda para la pregunta sin
+     * concepto, que es la suya. */
+    const conceptoNombrado882 = allLines(c).some((l) => (l.byName ?? "").trim().length > 0
+      && foldQ(l.concept || c.names.cat(l.categoryId)).split(/\s+/).filter((w) => w.length >= 3).some((w) => folded.includes(w)));
+    if (!conceptoNombrado882) {
     const firmadas = allLines(c).filter((l) => (l.byName ?? "").trim().length > 0);
     const nombres = [...new Set(firmadas.map((l) => l.byName!))];
     return r("identidad", L(c.lang,
       nombres.length ? `Las líneas firmadas de tu libro las anotó: ${nombres.map((n) => `«${n}»`).join(", ")} (${firmadas.length} ${firmadas.length === 1 ? "línea firmada" : "líneas firmadas"}). La firma se congela al anotar: cambiarse el nombre después no la reescribe.` : "En este libro ninguna línea trae firma de autoría: es un libro personal, y lo no firmado no se le atribuye a nadie.",
       nombres.length ? `The signed lines in your book were recorded by: ${nombres.map((n) => `"${n}"`).join(", ")} (${firmadas.length} signed lines). The signature freezes when the line is recorded.` : "No line in this book carries an authorship signature: it's a personal book, and unsigned lines are attributed to no one."),
       [], "historial.stream", firmadas.length);
+    }
   }
   // Ola 884: la lista por autora y la atribución de la línea nombrada.
   if (/(que anoto|que pagos? anoto|que apunto|que puso en mi libro)/.test(folded) && !/(quien anoto)/.test(folded)) {
@@ -22133,10 +22144,37 @@ function caceria865(c: Ctx, folded: string, raw: string): BankResult | null {
     const txt884 = grupos.map(([n, ls]) => `«${n}» anotó ${ls.length} ${ls.length === 1 ? "línea" : "líneas"}: ${ls.slice(0, 3).map((l) => l.concept || c.names.cat(l.categoryId)).join(", ")}`).join("; ");
     return r("identidad", L(c.lang, `${txt884}.`, `${txt884}.`), [], "historial.stream", firmadas884.length);
   }
-  if (/(quien anoto (el|la|ese|este|esa) |quien anoto mi |quien puso el pago|quien registro)/.test(folded)) {
+  if (/(quien anoto (el|la|ese|este|esa) |quien anoto mi |quien puso el pago|quien registro|quien pago (el|la|ese|este|esa) )/.test(folded)) {
     const todas884 = allLines(c);
     const hallada884 = todas884.find((l) => foldQ(l.concept || c.names.cat(l.categoryId)).split(/\s+/).filter((w) => w.length >= 3).some((w) => folded.includes(w)));
     if (!hallada884) return r("identidad", L(c.lang, "Esa línea no está en tu libro, así que no hay autoría que leer de ella.", "That line isn't in your book, so there is no authorship to read for it."), [], "historial.stream", 0);
+    /* ESPECIES 19 Y 20 DEL LIBRO NUEVO (2026-12-26): el
+     * concepto nombrado con líneas firmadas en el período
+     * se sirve por firmante, con su suma — «¿quién anotó
+     * la gasolina este mes?» nombra a quien la anotó ESTE
+     * MES y por cuánto, no la firma de una sola línea
+     * suelta. La forma de una línea (el deíctico, la nota)
+     * queda para lo que no junta bolsa en el período. */
+    {
+      const p884 = periodOf(c, folded);
+      const delConcepto884 = todas884.filter((l) => l.active !== false && inPeriod(c, l, p884) && isOut(l)
+        && foldQ(l.concept || c.names.cat(l.categoryId)).split(/\s+/).filter((w) => w.length >= 3).some((w) => folded.includes(w)));
+      const firmadas884b = delConcepto884.filter((l) => (l.byName ?? "").trim().length > 0);
+      if (firmadas884b.length) {
+        const porFirma884 = new Map<string, { s: number; k: number }>();
+        for (const l of firmadas884b) {
+          const e = porFirma884.get(l.byName!) ?? { s: 0, k: 0 };
+          e.s += view(c, l); e.k += 1;
+          porFirma884.set(l.byName!, e);
+        }
+        const partes884 = [...porFirma884.entries()].map(([n, e]) => `${n} (${c.money(e.s)}, ${e.k} ${e.k === 1 ? L(c.lang, "línea", "line") : L(c.lang, "líneas", "lines")})`).join(L(c.lang, " y ", " and "));
+        const concepto884 = hallada884.concept || c.names.cat(hallada884.categoryId);
+        return r("identidad", L(c.lang,
+          `«${concepto884}» en ${p884.label} lo anotó ${partes884}.`,
+          `"${concepto884}" in ${p884.label} was recorded by ${partes884}.`),
+          [], "historial.stream", firmadas884b.length);
+      }
+    }
     return r("identidad", L(c.lang,
       hallada884.byName ? `«${hallada884.concept || c.names.cat(hallada884.categoryId)}» la anotó ${hallada884.byName}: su firma quedó en la línea al anotarla.` : `«${hallada884.concept || c.names.cat(hallada884.categoryId)}» no trae firma de autoría en tu libro: lo no firmado no se le atribuye a nadie.`,
       hallada884.byName ? `"${hallada884.concept || c.names.cat(hallada884.categoryId)}" was recorded by ${hallada884.byName}: their signature froze on the line when it was recorded.` : `"${hallada884.concept || c.names.cat(hallada884.categoryId)}" carries no authorship signature in your book.`),
@@ -32384,6 +32422,153 @@ function albercaDesglose(c: Ctx, p: PeriodoDesg): Line[] {
  * categoría nombrado como lo que es (fallo 3). Las
  * diferencias entre períodos son de lecPorcentaje y de su
  * hija: con «diferencia» esta puerta cede entera. */
+
+/* LAS ESPECIES 19 Y 20 DEL LIBRO NUEVO (2026-12-26): EL
+ * LIBRO COMPARTIDO POR PERSONA. La firma de autoría vive
+ * en las líneas desde la Pieza C4 y ningún lector la oía
+ * para las cifras: «¿cuánto gastó Tomás este mes?» recibía
+ * el total del libro entero en la voz de la dueña, y «¿quién
+ * anotó la gasolina?» callaba o servía otra cosa. Este
+ * lector oye la firma donde la hay: sin dos firmas de
+ * persona en el libro, cede entero en un vistazo (todo
+ * libro personal queda intacto).
+ * · El firmante nombrado sirve SU bolsa: su total, con el
+ *   filtro del concepto y el período de la casa.
+ * · «Yo» no es un dato del libro: es el complemento del
+ *   nombrado entre las líneas firmadas («sin contar a
+ *   Tomás», «yo solo»), servido en segunda persona.
+ * · El «otro» de la relación («mi esposo», «my roommate»)
+ *   se resuelve solo cuando el libro lo declara sin
+ *   ambigüedad: dos firmantes y uno solo firmando el
+ *   ingreso del libro — ese es quien pregunta. Sin esa
+ *   declaración, la forma de la relación cede.
+ * · «¿Quién anotó/pagó este concepto?» se lee de la firma
+ *   de sus líneas (en este libro, quien anota es quien
+ *   paga: la línea sin fundedBy la pagó quien la anotó
+ *   con el dinero de la casa, y la especie los nombra
+ *   con la misma etiqueta).
+ * · El nombre que no firma en el libro recibe su falta
+ *   honesta, con los firmantes nombrados: jamás el total
+ *   del libro a nombre de un extraño. */
+function lecFirmaCompartida(c: Ctx, folded: string): BankResult | null {
+  /* LA CESIÓN DE LA NOTA (espécimen captura888, devuelto
+   * por Canon en la composición de la 1093): la familia
+   * de la nota es de la puerta de notas, pregunte quien
+   * pregunte — «¿qué puse en la nota de ese gasto?» trae
+   * «puse» y este lector se quedaba con el turno sirviendo
+   * el gasto del otro firmante. Ante la pregunta por la
+   * nota, el lector cede entero. */
+  if (/(que dice la nota|que dices la nota|que anote en la nota|que puse en la nota|puse alguna nota|deje una nota|nota deje|en que gasto deje|ese pago tiene nota|la nota de|que nota|what does the note say|what did i put in the note|did i leave a note|the note on|note say)/.test(folded)) return null;
+  const firmadas = allLines(c).filter((l) => l.active !== false && typeof l.by === "string" && l.by !== "" && l.by !== "faro" && (l.byName ?? "").trim().length > 0);
+  const nombres = [...new Set(firmadas.map((l) => l.byName!))];
+  if (nombres.length < 2) return null;
+  const p = periodOf(c, folded);
+  const filtro = filterOf(c, folded);
+  const bolsa = (ls: Line[]) => ls.filter((l) => inPeriod(c, l, p) && isOut(l) && roleOf(c.state, l.categoryId) !== "savings" && (filtro ? filtro(l) : true));
+  const suma = (ls: Line[]) => bolsa(ls).reduce((a, l) => a + view(c, l), 0);
+  const cuenta = (ls: Line[]) => bolsa(ls).length;
+  const deNombre = (n: string) => firmadas.filter((l) => l.byName === n);
+  const nombrado = nombres.find((n) => folded.includes(foldQ(n).split(" ")[0]!));
+  const duena = (() => {
+    const firmantesIngreso = new Set(firmadas.filter((l) => !isOut(l)).map((l) => l.byName!));
+    return firmantesIngreso.size === 1 ? [...firmantesIngreso][0]! : null;
+  })();
+  const otro = nombres.length === 2 && duena ? nombres.find((n) => n !== duena)! : null;
+  const restoDe = (n: string) => firmadas.filter((l) => l.byName !== n);
+  const r = (verdict: string, lines: number): BankResult => ({ kind: "answer", family: "historia", verdict, pieces: [], note: null, source: ["historial.stream"], lines });
+  const verboGasto = /\b(gast\w*|puso|puesto|spend|spent|spending)\b/.test(folded);
+  /* 1 · ¿quién gastó más? */
+  if (/\b(quien gasto mas|who spent more|who spends more)\b/.test(folded)) {
+    const a = nombrado ?? nombres[0]!;
+    const sa = suma(deNombre(a)), sb = suma(restoDe(a));
+    const na = cuenta(deNombre(a)), nb = cuenta(restoDe(a));
+    if (!na && !nb) return null;
+    const v = sa === sb
+      ? L(c.lang, `Gastaron igual en ${p.label}: ${c.money(sa)} cada uno.`, `You spent the same in ${p.label}: ${c.money(sa)} each.`)
+      : sa > sb
+        ? L(c.lang, `${a} gastó más en ${p.label}: ${c.money(sa)} contra tus ${c.money(sb)}.`, `${a} spent more in ${p.label}: ${c.money(sa)} against your ${c.money(sb)}.`)
+        : L(c.lang, `Tú gastaste más en ${p.label}: ${c.money(sb)} contra ${c.money(sa)} de ${a}.`, `You spent more in ${p.label}: ${c.money(sb)} against ${a}'s ${c.money(sa)}.`);
+    return r(v, na + nb);
+  }
+  /* 2 · ¿quién anotó / pagó el concepto? */
+  if (/\b(quien (anoto|pago|puso|registro)|who (logged|paid|recorded|put in))\b/.test(folded)) {
+    /* El filtro de la casa no siempre resuelve el concepto
+     * tras el «quién» («quién anotó la gasolina»): la firma
+     * se busca entonces en las líneas cuyo concepto la
+     * pregunta nombra, la misma lectura de la ola 884. */
+    const filtroQuien = filtro ?? ((l: Line) => {
+      const palabras = foldQ(l.concept || c.names.cat(l.categoryId)).split(/[^a-záéíóúñ]+/).filter((w) => w.length >= 3);
+      return palabras.length > 0 && palabras.some((w) => folded.includes(w));
+    });
+    const bolsaQ = (ls: Line[]) => ls.filter((l) => inPeriod(c, l, p) && isOut(l) && roleOf(c.state, l.categoryId) !== "savings" && filtroQuien(l));
+    const porNombre = nombres.map((n) => {
+      const ls = bolsaQ(deNombre(n));
+      return { n, s: ls.reduce((a, l) => a + view(c, l), 0), k: ls.length };
+    }).filter((x) => x.k > 0);
+    if (!porNombre.length) return null;
+    const partes = porNombre.map((x) => `${x.n === duena ? L(c.lang, "tú", "you") : x.n} (${c.money(x.s)})`).join(L(c.lang, " y ", " and "));
+    return r(L(c.lang, `En ${p.label}, eso lo anotó ${partes}.`, `In ${p.label}, that was recorded by ${partes}.`), porNombre.reduce((a, x) => a + x.k, 0));
+  }
+  /* 3 · el reparto a la mitad */
+  if (/\b(partimos|partir|a la mitad|le toca a cada|cuanto me toca|cuanto le toca|split (it |the |spending |expenses )?in half|split spending|split expenses|my share|each of us (owe|pay))\b/.test(folded)) {
+    const todas = allLines(c).filter((l) => l.active !== false && inPeriod(c, l, p) && isOut(l) && roleOf(c.state, l.categoryId) !== "savings");
+    const total = todas.reduce((a, l) => a + view(c, l), 0);
+    if (!todas.length) return null;
+    const mitad = Math.round(total / 2);
+    const v = /\b(cada uno|each of us)\b/.test(folded)
+      ? L(c.lang, `Los gastos de ${p.label} suman ${c.money(total)} entre los dos; a la mitad, a cada uno le tocan ${c.money(mitad)}.`, `Spending in ${p.label} adds up to ${c.money(total)} between you; split in half, each of you owes ${c.money(mitad)}.`)
+      : L(c.lang, `Los gastos de ${p.label} suman ${c.money(total)} entre los dos; a la mitad, te tocan ${c.money(mitad)}.`, `Spending in ${p.label} adds up to ${c.money(total)} between you; split in half, your share is ${c.money(mitad)}.`);
+    return r(v, todas.length);
+  }
+  /* 4 · ¿cuánto más que el otro gasté yo? */
+  if (/\b(cuanto mas que|how much more than)\b/.test(folded) && (nombrado || otro)) {
+    const a = nombrado ?? otro!;
+    const sa = suma(deNombre(a)), sb = suma(restoDe(a));
+    const d = sb - sa;
+    const v = d === 0
+      ? L(c.lang, `Gastaron igual en ${p.label}: ${c.money(sa)} cada uno.`, `You spent the same in ${p.label}: ${c.money(sa)} each.`)
+      : d > 0
+        ? L(c.lang, `Gastaste ${c.money(d)} más que ${a} en ${p.label}: tú ${c.money(sb)}, ${a} ${c.money(sa)}.`, `You spent ${c.money(d)} more than ${a} in ${p.label}: you ${c.money(sb)}, ${a} ${c.money(sa)}.`)
+        : L(c.lang, `Gastaste ${c.money(-d)} menos que ${a} en ${p.label}: tú ${c.money(sb)}, ${a} ${c.money(sa)}.`, `You spent ${c.money(-d)} less than ${a} in ${p.label}: you ${c.money(sb)}, ${a} ${c.money(sa)}.`);
+    return r(v, cuenta(deNombre(a)) + cuenta(restoDe(a)));
+  }
+  /* 5 · los dos juntos, nombrados */
+  if (nombrado && /\b(hemos gastado|gastamos|entre los dos|and i\b|y yo\b)\b/.test(folded)) {
+    const sa = suma(deNombre(nombrado)), sb = suma(restoDe(nombrado));
+    return r(L(c.lang, `Entre los dos gastaron ${c.money(sa + sb)} en ${p.label}: ${nombrado} ${c.money(sa)} y tú ${c.money(sb)}.`, `Together you spent ${c.money(sa + sb)} in ${p.label}: ${nombrado} ${c.money(sa)} and you ${c.money(sb)}.`), cuenta(deNombre(nombrado)) + cuenta(restoDe(nombrado)));
+  }
+  /* 6 · lo mío solo: el complemento del nombrado */
+  if (/\b(sin contar|yo solo|yo sola|gaste yo|not counting|just i|i alone|i spend alone)\b/.test(folded) && (nombrado || otro)) {
+    const a = nombrado ?? otro!;
+    const sb = suma(restoDe(a)), nb = cuenta(restoDe(a));
+    return r(L(c.lang, `Tú, sin contar a ${a}, gastaste ${c.money(sb)} en ${p.label} (${nb} ${nb === 1 ? "gasto" : "gastos"}).`, `You, not counting ${a}, spent ${c.money(sb)} in ${p.label} (${nb} ${nb === 1 ? "expense" : "expenses"}).`), nb);
+  }
+  /* 7 · la relación: el otro, cuando el libro lo declara */
+  if (/\b(mi )?(esposo|esposa|marido|pareja)\b|\bmy (roommate|partner|husband|wife)\b/.test(folded) && verboGasto) {
+    if (!otro) return null;
+    const so = suma(deNombre(otro)), no = cuenta(deNombre(otro));
+    return r(L(c.lang, `${otro} gastó ${c.money(so)} en ${p.label} (${no} ${no === 1 ? "gasto" : "gastos"}).`, `${otro} spent ${c.money(so)} in ${p.label} (${no} ${no === 1 ? "expense" : "expenses"}).`), no);
+  }
+  /* 8 · el firmante nombrado y su bolsa */
+  if (nombrado && (verboGasto || /\bgastos de\b|\bspending\b|\bput in\b|\bpuso\b/.test(folded))) {
+    const sn = suma(deNombre(nombrado)), nn = cuenta(deNombre(nombrado));
+    return r(L(c.lang, `${nombrado} gastó ${c.money(sn)} en ${p.label} (${nn} ${nn === 1 ? "gasto" : "gastos"}).`, `${nombrado} spent ${c.money(sn)} in ${p.label} (${nn} ${nn === 1 ? "expense" : "expenses"}).`), nn);
+  }
+  /* 9 · el nombre que no firma: su falta, con los firmantes */
+  if (verboGasto) {
+    const sujeto = folded.match(/\b(?:gasto|gastos de|puso|ha gastado|did|does)\s+([a-záéíóúñ]+)/)?.[1]
+      ?? folded.match(/\b([a-záéíóúñ]+)\s+(?:spend|spent|spending)\b/)?.[1]
+      ?? folded.match(/\b([a-záéíóúñ]+)'s spending\b/)?.[1];
+    const parada = new Set(["este", "esta", "el", "la", "en", "de", "mi", "me", "yo", "tu", "que", "cuanto", "cuanta", "the", "this", "that", "last", "in", "on", "for", "my", "how", "much", "what", "who"]);
+    if (sujeto && !parada.has(sujeto) && !MONTH_NAMES[sujeto] && !nombres.some((n) => foldQ(n).split(" ")[0] === sujeto) && !filtro) {
+      const lista = nombres.map((n) => `«${n}»`).join(L(c.lang, " y ", " and "));
+      const nombrePropio = sujeto.charAt(0).toUpperCase() + sujeto.slice(1);
+      return r(L(c.lang, `${nombrePropio} no anota en este libro: quienes firman aquí son ${lista}, y lo de un extraño no se lee del libro de otros.`, `${nombrePropio} doesn't record in this book: the people who sign here are ${lista}, and a stranger's spending isn't read from someone else's book.`), 0);
+    }
+  }
+  return null;
+}
+
 /* LAS ESPECIES 21 Y 22 DEL LIBRO NUEVO (2026-12-26): EL
  * OTRO LIBRO Y EL ARCHIVADO. El libro guarda en su Archivo
  * los registros pasivos (Pieza C8): copias congeladas de
@@ -32496,6 +32681,7 @@ function lecOtroLibro(c: Ctx, folded: string): BankResult | null {
       ? L(c.lang, `En el libro de ${rec.owner}, en ${p.label} entraron ${c.money(suma)} (${finales.length} ${finales.length === 1 ? "ingreso" : "ingresos"}). Es el registro guardado en tu Archivo: una copia congelada, no un libro vivo.`, `In ${rec.owner}'s book, ${c.money(suma)} came in in ${p.label} (${finales.length} ${finales.length === 1 ? "income line" : "income lines"}). It's the record kept in your Archive: a frozen copy, not a live book.`)
       : L(c.lang, `En el libro de ${rec.owner}, en ${p.label} se gastó ${c.money(suma)} (${finales.length} ${finales.length === 1 ? "movimiento" : "movimientos"}). Es el registro guardado en tu Archivo: una copia congelada, no un libro vivo.`, `In ${rec.owner}'s book, ${c.money(suma)} was spent in ${p.label} (${finales.length} ${finales.length === 1 ? "entry" : "entries"}). It's the record kept in your Archive: a frozen copy, not a live book.`);
     return r(v, finales.length);
+
   }
   return null;
 }
@@ -40001,6 +40187,19 @@ function answerSingle(
     const pp = lecPartePorcentaje(c, folded);
     if (pp) return pp;
   }
+
+  // 0c-5c · EL LIBRO COMPARTIDO POR PERSONA (especies 19 y
+  // 20 del libro nuevo, 2026-12-26): la firma de autoría
+  // leída para las cifras — el firmante nombrado, el
+  // complemento del que pregunta, quién anotó el concepto,
+  // el reparto a la mitad y la falta del nombre que no
+  // firma. Sin dos firmas de persona en el libro cede en
+  // un vistazo y ningún libro personal cambia.
+  {
+    const fc = lecFirmaCompartida(c, folded);
+    if (fc) return fc;
+  }
+
   // 0c-5c · EL OTRO LIBRO Y EL ARCHIVADO (especies 21 y
   // 22 del libro nuevo, 2026-12-26): la cifra del registro
   // pasivo leída del registro, la suma y la comparación
@@ -40010,6 +40209,7 @@ function answerSingle(
   {
     const ol = lecOtroLibro(c, folded);
     if (ol) return ol;
+
   }
   // 0c-6 · EL DESGLOSE EN QUÉ SE FUE (Paso 3, frente del cubo 2,
   // tercer corte, 2026-12-22): la pregunta por las partes de un
