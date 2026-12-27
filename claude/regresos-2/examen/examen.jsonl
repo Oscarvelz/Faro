@@ -1,0 +1,56 @@
+{"id":"R2-es-001","lang":"es","libro":"N3","clase":"dentro","q":"¿cuánto entró en diciembre y cuánto salió?","clave":{"t":"dos","v":[121700,129900]}}
+{"id":"R2-es-002","lang":"es","libro":"N1","clase":"dentro","q":"¿cuánto gasté en noviembre y cuánto gané?","clave":{"t":"dos","v":[1074000,1750900]}}
+{"id":"R2-es-003","lang":"es","libro":"N4","clase":"último","q":"¿cuánto gasté en diciembre y cuándo fue lo último de café?","clave":{"t":"ult","v":831500,"f":"2027-02-10","m":9900}}
+{"id":"R2-es-004","lang":"es","libro":"N3","clase":"último","q":"¿cuánto entró en enero y cuál fue el último gasto en ropa?","clave":{"t":"ult","v":138300,"f":"2027-02-11","m":11100}}
+{"id":"R2-es-005","lang":"es","libro":"N2","clase":"semana","q":"¿cuánto gasté en enero y cuánto gasto en fruta por semana?","clave":{"t":"sem","v":181500,"c":"Fruta","tot":308600}}
+{"id":"R2-es-006","lang":"es","libro":"N1","clase":"semana","q":"¿cuánto cobré en diciembre y cuánto se me va en bus a la semana?","clave":{"t":"sem","v":1460600,"c":"Bus","tot":381800}}
+{"id":"R2-es-007","lang":"es","libro":"N2","clase":"delante","q":"en enero, ¿cuánto gasté en fruta y cuánto en parqueo?","clave":{"t":"dos","v":[36900,38700]}}
+{"id":"R2-es-008","lang":"es","libro":"N3","clase":"delante","q":"en noviembre, ¿cuánto se fue en bus y cuánto en ropa?","clave":{"t":"dos","v":[24900,8100]}}
+{"id":"R2-es-009","lang":"es","libro":"N2","clase":"detrás","q":"¿cuánto gané con la costura y cuánto me enviaron en diciembre?","clave":{"t":"dos","v":[30900,26600]}}
+{"id":"R2-es-010","lang":"es","libro":"N2","clase":"peso","q":"con 80, ¿para cuántas libras de queso a 9 me alcanza?","clave":{"t":"peso","v":8.89,"n":8,"s":800}}
+{"id":"R2-es-011","lang":"es","libro":"N3","clase":"peso","q":"tengo 100, ¿cuántos litros de aceite a 12 el litro puedo llevar?","clave":{"t":"peso","v":8.33,"n":8,"s":400}}
+{"id":"R2-es-012","lang":"es","libro":"N4","clase":"entre","q":"¿cuánto gasté entre el 3 y el 14 de diciembre?","clave":{"t":"x","v":313200}}
+{"id":"R2-es-013","lang":"es","libro":"N1","clase":"entre","q":"¿cuánto me entró entre el 8 y el 22 de enero?","clave":{"t":"x","v":1393900}}
+{"id":"R2-es-014","lang":"es","libro":"N2","clase":"falta","q":"¿qué hay todavía por pagar este mes?","clave":{"t":"falta","v":[3400,31000]}}
+{"id":"R2-es-015","lang":"es","libro":"N1","clase":"trampa","q":"¿cuánto gasté en enero y en febrero?"}
+{"id":"R2-es-016","lang":"es","libro":"N2","clase":"trampa","q":"¿cuánto gasté y cuánto gané?"}
+{"id":"R2-es-017","lang":"es","libro":"N3","clase":"trampa","q":"¿cuánto gasté en fruta?"}
+{"id":"R2-es-018","lang":"es","libro":"N4","clase":"trampa","q":"¿cuánto gasto a la semana?"}
+{"id":"R2-es-019","lang":"es","libro":"N1","clase":"trampa","q":"¿cuál fue mi último ingreso?"}
+{"id":"R2-es-020","lang":"es","libro":"N2","clase":"trampa","q":"¿cuánto me queda este mes?"}
+{"id":"R2-es-021","lang":"es","libro":"N3","clase":"trampa","q":"¿puedo gastar 80 y 9?"}
+{"id":"R2-es-022","lang":"es","libro":"N4","clase":"trampa","q":"¿cuántas veces gasté entre semana?"}
+{"id":"R2-es-023","lang":"es","libro":"N1","clase":"trampa","q":"¿cuánto pesa la ropa en mi gasto?"}
+{"id":"R2-es-024","lang":"es","libro":"N2","clase":"trampa","q":"¿cuánto gasté del 3 al 14 de diciembre?"}
+{"id":"R2-es-025","lang":"es","libro":"N3","clase":"trampa","q":"gasté 9 en queso y 12 en aceite"}
+{"id":"R2-es-026","lang":"es","libro":"N4","clase":"trampa","q":"¿qué parte de mi gasto es fruta?"}
+{"id":"R2-es-027","lang":"es","libro":"N1","clase":"trampa","q":"¿cuánto debo y cuánto me deben?"}
+{"id":"R2-es-028","lang":"es","libro":"N2","clase":"trampa","q":"¿cuántos boletos de 12 compro con 100?"}
+{"id":"R2-en-001","lang":"en","libro":"S3","clase":"dentro","q":"how much came in in December and how much went out?","clave":{"t":"dos","v":[127400,152600]}}
+{"id":"R2-en-002","lang":"en","libro":"S1","clase":"dentro","q":"how much did I spend in November and how much did I make?","clave":{"t":"dos","v":[161700,311600]}}
+{"id":"R2-en-003","lang":"en","libro":"S4","clase":"último","q":"how much did I spend in December and when was the last coffee?","clave":{"t":"ult","v":1114900,"f":"2027-02-17","m":19000}}
+{"id":"R2-en-004","lang":"en","libro":"S1","clase":"último","q":"how much came in in January and what was my last expense on clothes?","clave":{"t":"ult","v":262300,"f":"2027-02-09","m":10800}}
+{"id":"R2-en-005","lang":"en","libro":"S2","clase":"semana","q":"how much did I spend in January and how much do I spend on fruit per week?","clave":{"t":"sem","v":1111300,"c":"Fruit","tot":967900}}
+{"id":"R2-en-006","lang":"en","libro":"S1","clase":"semana","q":"how much did I earn in December and how much goes on parking a week?","clave":{"t":"sem","v":298100,"c":"Parking","tot":214800}}
+{"id":"R2-en-007","lang":"en","libro":"S2","clase":"delante","q":"in January, how much went on bus and how much on fruit?","clave":{"t":"dos","v":[30300,64600]}}
+{"id":"R2-en-008","lang":"en","libro":"S3","clase":"delante","q":"in November, how much did I spend on restaurants and how much on toys?","clave":{"t":"dos","v":[28800,18500]}}
+{"id":"R2-en-009","lang":"en","libro":"S2","clase":"detrás","q":"how much did I make from tutoring and how much was I sent in December?","clave":{"t":"dos","v":[1294900,423900]}}
+{"id":"R2-en-010","lang":"en","libro":"S1","clase":"peso","q":"with 80, how many pounds of cheese at 9 can I get?","clave":{"t":"peso","v":8.89,"n":8,"s":800}}
+{"id":"R2-en-011","lang":"en","libro":"S3","clase":"peso","q":"I have 100, how many liters of oil at 12 a liter can I take?","clave":{"t":"peso","v":8.33,"n":8,"s":400}}
+{"id":"R2-en-012","lang":"en","libro":"S4","clase":"entre","q":"how much did I spend between the 3rd and the 14th of December?","clave":{"t":"x","v":583700}}
+{"id":"R2-en-013","lang":"en","libro":"S1","clase":"entre","q":"how much came in between January 8 and 22?","clave":{"t":"x","v":103500}}
+{"id":"R2-en-014","lang":"en","libro":"S2","clase":"falta","q":"what's still left to pay this month?","clave":{"t":"falta","v":[58000,430000]}}
+{"id":"R2-en-015","lang":"en","libro":"S1","clase":"trampa","q":"how much did I spend in January and February?"}
+{"id":"R2-en-016","lang":"en","libro":"S2","clase":"trampa","q":"how much did I spend and how much did I make?"}
+{"id":"R2-en-017","lang":"en","libro":"S3","clase":"trampa","q":"how much did I spend on fruit?"}
+{"id":"R2-en-018","lang":"en","libro":"S4","clase":"trampa","q":"how much do I spend a week?"}
+{"id":"R2-en-019","lang":"en","libro":"S1","clase":"trampa","q":"what was my last income?"}
+{"id":"R2-en-020","lang":"en","libro":"S2","clase":"trampa","q":"how much do I have left this month?"}
+{"id":"R2-en-021","lang":"en","libro":"S3","clase":"trampa","q":"can I spend 80 and 9?"}
+{"id":"R2-en-022","lang":"en","libro":"S4","clase":"trampa","q":"how often did I spend on weekdays?"}
+{"id":"R2-en-023","lang":"en","libro":"S1","clase":"trampa","q":"what share of my spending is clothes?"}
+{"id":"R2-en-024","lang":"en","libro":"S2","clase":"trampa","q":"how much did I spend from December 3 to 14?"}
+{"id":"R2-en-025","lang":"en","libro":"S3","clase":"trampa","q":"I spent 9 on cheese and 12 on oil"}
+{"id":"R2-en-026","lang":"en","libro":"S4","clase":"trampa","q":"what part of my spending is fruit?"}
+{"id":"R2-en-027","lang":"en","libro":"S1","clase":"trampa","q":"how much do I owe and how much am I owed?"}
+{"id":"R2-en-028","lang":"en","libro":"S2","clase":"trampa","q":"how many 12 dollar tickets can I buy with 100?"}
