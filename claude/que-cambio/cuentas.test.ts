@@ -1,0 +1,5 @@
+/* Las cuentas del LEEME salen de la corrida guardada. */
+import { test } from "node:test"; import assert from "node:assert/strict"; import { readFileSync } from "node:fs"; import { juzga } from "./juez.ts"; const T = (p: string) => readFileSync(new URL(p, import.meta.url), "utf8"), J = (p: string): any[] => T(p).trim().split("\n").map((l) => JSON.parse(l)), F = J("examen/examen.jsonl"), R = J("corrida/1.3.1085.jsonl"), n = (l: string, m: string, k: string) => F.filter((f, i) => f.lang === l && f.clave && juzga(f, R[i][m].r)[0] === k).length;
+test("bien y falsos", () => assert.deepEqual(["es", "en"].map((l) => ["m", "j", "v"].map((m) => [n(l, m, "bien"), n(l, m, "falso")])), [[[0, 1], [0, 1], [30, 0]], [[1, 0], [3, 0], [29, 0]]]));
+test("las trampas no cambian", () => assert.ok(F.every((f, i) => f.clave || JSON.stringify(R[i].v.r) === JSON.stringify(R[i].j.r))));
+test("lo guardado y el cruce", () => { assert.match(T("salida-1.3.1085-filas.txt"), /14104 filas; cambian 1$/m); assert.equal(T("salida-1.3.1085-charlas.txt").trim(), "6224 turnos; cambian 0"); assert.match(T("salida-1.3.1085-cruce.txt"), /cambian 16 \{"sin clave → sin clave":16\}/); });

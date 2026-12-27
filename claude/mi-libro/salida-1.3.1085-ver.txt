@@ -1,0 +1,40 @@
+ ! N2 ¿desde qué fecha hay datos en mi libro? | mudo: unknown | motor: unknown
+ ! N3 ¿cuánto tiempo llevo usando esta app? | mudo: unknown | motor: unknown
+ ! N4 ¿hace cuánto que empecé a apuntar? | mudo: unknown | motor: unknown
+ ! N4 muéstrame mi primera anotación | otra pregunta:  | motor: En este mes tienes 10 movimientos de salida, que suman C$4,032.
+ ! N1 ¿cuánto se me ha ido desde que abrí el libro? | mudo: answer | el-todo · motor: No he sabido leer «desde que abrí» con lo que hay en tu libro, y no te doy todo lo que gastaste en ese tiempo como si fuera eso. Si me dices la categoría, el concepto o la fecha, te lo busco.
+ ! N1 desde que uso Faro, ¿cuánto he gastado? | mudo: answer | el-todo · motor: No he sabido leer «desde que uso» con lo que hay en tu libro, y no te doy todo lo que gastaste en ese tiempo como si fuera eso. Si me dices la categoría, el concepto o la fecha, te lo busco.
+ ! S1 what day did I start recording my expenses? | otra pregunta:  | mi-libro · primera: Your first expense, on December 3, 2025: "Parking", $9.
+ ! S3 how long have I been using this app? | mudo: unknown | motor: unknown
+ ! S2 how many weeks have I been keeping this book? | a medias: solo el día | mi-libro · tiempo: You've had the book for 63 full weeks and 2 days, since December 2, 2025, counting today.
+ ! S3 what's the first entry I ever made? | mudo: unknown | motor: unknown
+ ! S1 what was the first thing I got paid for? | otra pregunta:  | motor: I don't find it paid this month or recorded as a live due: if you paid it outside Faro, record it and the answer changes.
+ ! S1 how much has gone out since I opened the book? | mudo: unknown | motor: unknown
+en 1 motor               {"mudo":22,"bien":1,"otra pregunta":7}
+en 2 antes               {"mudo":22,"otra pregunta":7,"bien":1}
+en 3 con esto            {"otra pregunta":2,"bien":24,"mudo":3,"a medias":1}
+en 5 dias                {"bien":1}
+en 5 gastos              {"bien":2}
+en 5 ingresos            {"bien":1}
+en 5 inicio              {"otra pregunta":1,"bien":5}
+en 5 meses               {"mudo":1,"bien":3}
+en 5 primer              {"bien":3,"otra pregunta":1}
+en 5 primera             {"mudo":1,"bien":1}
+en 5 semanas             {"a medias":1}
+en 5 todas               {"bien":3}
+en 5 total               {"mudo":1,"bien":5}
+en 6 trampas             {"igual":22}
+es 1 motor               {"otra pregunta":13,"mudo":15,"falso":1,"bien":1}
+es 2 antes               {"otra pregunta":10,"mudo":18,"falso":1,"bien":1}
+es 3 con esto            {"bien":24,"mudo":5,"otra pregunta":1}
+es 5 dias                {"bien":1}
+es 5 gastos              {"bien":2}
+es 5 ingresos            {"bien":1}
+es 5 inicio              {"bien":5,"mudo":1}
+es 5 meses               {"mudo":2,"bien":2}
+es 5 primer              {"bien":4}
+es 5 primera             {"bien":1,"otra pregunta":1}
+es 5 semanas             {"bien":1}
+es 5 todas               {"bien":3}
+es 5 total               {"mudo":2,"bien":4}
+es 6 trampas             {"igual":22}
