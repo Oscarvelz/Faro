@@ -1,0 +1,2 @@
+ ranking:K-es-0103 | ¿qué categoría subió más entre agosto y septiembre? | fuera → fuera | motor: La categoría que más se llevó en agosto fue Alimentos: $376 de $1,302. → que-cambio · sube: Septiembre contra agosto: lo que más subió fue «Alimentos», de $376 a $526, $150 más. Después, «Entretenimiento», de $249 a $269, $20 más.
+14104 filas; cambian 1

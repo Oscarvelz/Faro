@@ -1,0 +1,5 @@
+ estacionalidad:E-es-0093 | ¿cuántos meses llevo anotando? | fuera → fuera | motor: unknown → mi-libro · tiempo: Tu libro tiene 15 meses, desde el 3 de septiembre de 2025, contando este, que va a medias.
+ estacionalidad:E-es-0094 | ¿cuántos meses llevo anotando? | fuera → fuera | motor: unknown → mi-libro · tiempo: Tu libro tiene 15 meses, desde el 1 de septiembre de 2025, contando este, que va a medias.
+ estacionalidad:E-en-0212 | how many months have I been recording? | fuera → fuera | motor: unknown → mi-libro · tiempo: Your book has 15 months, since September 1, 2025, counting this one, which is still under way.
+ estacionalidad:E-en-0213 | how many months have I been recording? | fuera → fuera | motor: unknown → mi-libro · tiempo: Your book has 15 months, since September 2, 2025, counting this one, which is still under way.
+14104 filas; cambian 4
