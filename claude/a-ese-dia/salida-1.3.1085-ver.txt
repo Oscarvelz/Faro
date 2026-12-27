@@ -1,0 +1,22 @@
+ ! N4 ¿cuánto tenía gastado el 18 de noviembre, contando desde el primero? | mudo: answer | el-todo · motor: No he sabido leer «contando» con lo que hay en tu libro, y no te doy todo lo que gastaste en ese tiempo como si fuera eso. Si me dices la categoría, el concepto o la fecha, te lo busco.
+ ! N4 ¿cuánto llevaba ganado con la miel al 9 de diciembre? | otra pregunta:  | motor: En diciembre de 2026 entraron C$15,238 en Miel (3 ingresos).
+en 1 motor               {"falso":10,"otra pregunta":10,"mudo":5,"a medias":5}
+en 2 antes               {"falso":6,"mudo":12,"otra pregunta":8,"a medias":4}
+en 3 con esto            {"bien":30}
+en 5 mitades-g           {"bien":7}
+en 5 mitades-i           {"bien":1}
+en 5 nombre-g            {"bien":4}
+en 5 nombre-i            {"bien":2}
+en 5 tramo-g             {"bien":12}
+en 5 tramo-i             {"bien":4}
+en 6 trampas             {"igual":22}
+es 1 motor               {"otra pregunta":19,"falso":2,"bien":1,"mudo":6,"a medias":2}
+es 2 antes               {"mudo":12,"otra pregunta":13,"falso":2,"bien":1,"a medias":2}
+es 3 con esto            {"bien":28,"mudo":1,"otra pregunta":1}
+es 5 mitades-g           {"bien":7}
+es 5 mitades-i           {"bien":1}
+es 5 nombre-g            {"bien":4}
+es 5 nombre-i            {"bien":1,"otra pregunta":1}
+es 5 tramo-g             {"bien":11,"mudo":1}
+es 5 tramo-i             {"bien":4}
+es 6 trampas             {"igual":22}
