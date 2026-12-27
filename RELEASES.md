@@ -10310,3 +10310,38 @@ préstamo.
 Corrida red1089: 8.048 pruebas (las 7 nuevas de la
 especie), 10 fallos, el conjunto idéntico al de la 1088,
 tipos en cero.
+
+## 1.3.1090 — El Asesor contesta la ventana que le pides en inglés (2026-12-27)
+
+La especie 10 del frente del traslado, la ventana leída
+como monto (entrega del Constructor, acta ACTA-ESPECIE-10;
+cerrada por el Corredor el 2026-12-26 con su remedición de
+37 de 37 formas de meses con su cifra). En la cadena de
+borrado de confirmacionAnswer, la cantidad de la ventana
+dejó de leerse como un monto afirmado: «how much did I
+spend in the last 2 months?» salía corregida («it was
+$6,110, not $2») y ahora la pregunta se contesta con su
+ventana. El número de la ventana se borra de lo que esa
+familia lee, como el de «hace 3 días»; un monto afirmado
+fuera de la ventana queda intacto. Su resto declarado al
+entregar, las 35 formas de días, es la especie 11, en
+construcción en la silla del Constructor.
+
+- ask2.ts: dos reemplazos añadidos en la cadena, con su
+  comentario ESPECIE 10. Composición de Canon: fusión a
+  tres vías contra el ancestro común (28a4549b), sin
+  conflictos; el residuo contra el ask2 entregado
+  (6cb57a42) son los asientos de las manos y de la especie
+  8 que su base no traía (33 líneas), y contra el vivo
+  anterior solo el delta de la especie (13 líneas).
+  ask2 compuesto: 6a17976a.
+- ventana-monto.test.ts NUEVO (cbf1b346). Grupo del frente
+  en el árbol: 32 de 32 (ventana-monto, mixta, manos,
+  hilo-t1), tipos en cero.
+
+Corrida red1090: 8.051 pruebas (las 3 nuevas de la
+especie), 10 fallos, el conjunto idéntico al de la 1089,
+tipos en cero. El paso de tipos de la propia corrida lo
+cortó un reinicio del servicio con los siete tramos ya
+contados; se corrió aislado sobre la misma copia y dio
+cero, como en el árbol.
