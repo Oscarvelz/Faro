@@ -1,0 +1,104 @@
+{"id":"YC-es-001","lang":"es","libro":"N1","clase":"todo","q":"¿ya me pagaron?","clave":{"t":"si","n":5,"suma":1745600,"montos":[410600,262300,327400,249100,496200],"ult":{"c":"Clases","m":496200,"f":"2027-02-16"}}}
+{"id":"YC-es-002","lang":"es","libro":"N2","clase":"todo","q":"¿ya cobré este mes?","clave":{"t":"si","n":5,"suma":309000,"montos":[118800,15700,29700,20400,124400],"ult":{"c":"Salario","m":124400,"f":"2027-02-15"}}}
+{"id":"YC-es-003","lang":"es","libro":"N3","clase":"todo","q":"¿me cayó plata hoy?","clave":{"t":"no","n":0,"suma":0,"montos":[],"ult":{"c":"Propinas","m":18900,"f":"2027-02-16"}}}
+{"id":"YC-es-004","lang":"es","libro":"N4","clase":"todo","q":"¿me entró dinero ayer?","clave":{"t":"si","n":1,"suma":136400,"montos":[136400],"ult":{"c":"Costura","m":136400,"f":"2027-02-16"}}}
+{"id":"YC-es-005","lang":"es","libro":"N1","clase":"todo","q":"¿me han depositado algo esta semana?","clave":{"t":"si","n":1,"suma":496200,"montos":[496200],"ult":{"c":"Clases","m":496200,"f":"2027-02-16"}}}
+{"id":"YC-es-006","lang":"es","libro":"N2","clase":"todo","q":"¿ha entrado dinero esta semana?","clave":{"t":"si","n":1,"suma":124400,"montos":[124400],"ult":{"c":"Salario","m":124400,"f":"2027-02-15"}}}
+{"id":"YC-es-007","lang":"es","libro":"N3","clase":"todo","q":"¿ya llegó algún pago este mes?","clave":{"t":"si","n":6,"suma":113300,"montos":[18600,18700,19000,18800,19300,18900],"ult":{"c":"Propinas","m":18900,"f":"2027-02-16"}}}
+{"id":"YC-es-008","lang":"es","libro":"N4","clase":"todo","q":"¿me pagaron la semana pasada?","clave":{"t":"si","n":2,"suma":525100,"montos":[246500,278600],"ult":{"c":"Costura","m":136400,"f":"2027-02-16"}}}
+{"id":"YC-es-009","lang":"es","libro":"N1","clase":"todo","q":"¿me llegó algún depósito hoy?","clave":{"t":"no","n":0,"suma":0,"montos":[],"ult":{"c":"Clases","m":496200,"f":"2027-02-16"}}}
+{"id":"YC-es-010","lang":"es","libro":"N2","clase":"todo","q":"¿recibí algún pago ayer?","clave":{"t":"no","n":0,"suma":0,"montos":[],"ult":{"c":"Salario","m":124400,"f":"2027-02-15"}}}
+{"id":"YC-es-011","lang":"es","libro":"N3","clase":"todo","q":"¿ya me ingresaron algo en la cuenta?","clave":{"t":"si","n":6,"suma":113300,"montos":[18600,18700,19000,18800,19300,18900],"ult":{"c":"Propinas","m":18900,"f":"2027-02-16"}}}
+{"id":"YC-es-012","lang":"es","libro":"N4","clase":"todo","q":"a ver, ¿ya entró algo esta semana?","clave":{"t":"si","n":1,"suma":136400,"montos":[136400],"ult":{"c":"Costura","m":136400,"f":"2027-02-16"}}}
+{"id":"YC-es-013","lang":"es","libro":"N1","clase":"fuente","q":"¿ya me pagaron la miel?","clave":{"t":"si","n":2,"suma":511400,"montos":[262300,249100],"ult":{"c":"Miel","m":249100,"f":"2027-02-13"}}}
+{"id":"YC-es-014","lang":"es","libro":"N2","clase":"fuente","q":"¿ya cayó lo de la costura?","clave":{"t":"si","n":2,"suma":36100,"montos":[15700,20400],"ult":{"c":"Costura","m":20400,"f":"2027-02-14"}}}
+{"id":"YC-es-015","lang":"es","libro":"N3","clase":"fuente","q":"¿me pagaron clases esta semana?","clave":{"t":"si","n":1,"suma":19300,"montos":[19300],"ult":{"c":"Clases","m":19300,"f":"2027-02-15"}}}
+{"id":"YC-es-016","lang":"es","libro":"N4","clase":"fuente","q":"¿entró algo de miel esta semana?","clave":{"t":"no","n":0,"suma":0,"montos":[],"ult":{"c":"Miel","m":278600,"f":"2027-02-14"}}}
+{"id":"YC-es-017","lang":"es","libro":"N1","clase":"fuente","q":"¿me pagaron clases ayer?","clave":{"t":"si","n":1,"suma":496200,"montos":[496200],"ult":{"c":"Clases","m":496200,"f":"2027-02-16"}}}
+{"id":"YC-es-018","lang":"es","libro":"N3","clase":"fuente","q":"¿me cayeron propinas hoy?","clave":{"t":"no","n":0,"suma":0,"montos":[],"ult":{"c":"Propinas","m":18900,"f":"2027-02-16"}}}
+{"id":"YC-es-019","lang":"es","libro":"N4","clase":"fuente","q":"¿ya cobré la costura este mes?","clave":{"t":"si","n":2,"suma":396200,"montos":[259800,136400],"ult":{"c":"Costura","m":136400,"f":"2027-02-16"}}}
+{"id":"YC-es-020","lang":"es","libro":"N1","clase":"fuente","q":"¿me entró miel la semana pasada?","clave":{"t":"si","n":2,"suma":511400,"montos":[262300,249100],"ult":{"c":"Miel","m":249100,"f":"2027-02-13"}}}
+{"id":"YC-es-021","lang":"es","libro":"N2","clase":"fuente","q":"¿ya me cayó el salario?","clave":{"t":"si","n":2,"suma":243200,"montos":[118800,124400],"ult":{"c":"Salario","m":124400,"f":"2027-02-15"}}}
+{"id":"YC-es-022","lang":"es","libro":"N2","clase":"fuente","q":"¿ya entró la quincena?","clave":{"t":"si","n":2,"suma":243200,"montos":[118800,124400],"ult":{"c":"Salario","m":124400,"f":"2027-02-15"}}}
+{"id":"YC-es-023","lang":"es","libro":"N2","clase":"fuente","q":"¿ya me depositaron la nómina de este mes?","clave":{"t":"si","n":2,"suma":243200,"montos":[118800,124400],"ult":{"c":"Salario","m":124400,"f":"2027-02-15"}}}
+{"id":"YC-es-024","lang":"es","libro":"N2","clase":"fuente","q":"¿me pagaron el sueldo esta semana?","clave":{"t":"si","n":1,"suma":124400,"montos":[124400],"ult":{"c":"Salario","m":124400,"f":"2027-02-15"}}}
+{"id":"YC-es-025","lang":"es","libro":"N2","clase":"fuente","q":"¿me cayó el sueldo hoy?","clave":{"t":"no","n":0,"suma":0,"montos":[],"ult":{"c":"Salario","m":124400,"f":"2027-02-15"}}}
+{"id":"YC-es-026","lang":"es","libro":"N2","clase":"fuente","q":"¿ya me llegó el cheque?","clave":{"t":"si","n":2,"suma":243200,"montos":[118800,124400],"ult":{"c":"Salario","m":124400,"f":"2027-02-15"}}}
+{"id":"YC-es-027","lang":"es","libro":"N1","clase":"sin-sueldo","q":"¿ya me depositaron el sueldo?","clave":{"t":"sin-sueldo","n":5,"suma":1745600,"montos":[410600,262300,327400,249100,496200],"ult":{"c":"Clases","m":496200,"f":"2027-02-16"}}}
+{"id":"YC-es-028","lang":"es","libro":"N3","clase":"sin-sueldo","q":"¿ya cayó mi quincena?","clave":{"t":"sin-sueldo","n":6,"suma":113300,"montos":[18600,18700,19000,18800,19300,18900],"ult":{"c":"Propinas","m":18900,"f":"2027-02-16"}}}
+{"id":"YC-es-029","lang":"es","libro":"N4","clase":"sin-sueldo","q":"¿ya me entró el salario este mes?","clave":{"t":"sin-sueldo","n":5,"suma":1264300,"montos":[343000,259800,246500,278600,136400],"ult":{"c":"Costura","m":136400,"f":"2027-02-16"}}}
+{"id":"YC-es-030","lang":"es","libro":"N1","clase":"sin-sueldo","q":"¿ya recibí la nómina?","clave":{"t":"sin-sueldo","n":5,"suma":1745600,"montos":[410600,262300,327400,249100,496200],"ult":{"c":"Clases","m":496200,"f":"2027-02-16"}}}
+{"id":"YC-es-031","lang":"es","libro":"N1","clase":"trampa","q":"¿ya pagué el alquiler?"}
+{"id":"YC-es-032","lang":"es","libro":"N2","clase":"trampa","q":"¿cuándo me pagan?"}
+{"id":"YC-es-033","lang":"es","libro":"N3","clase":"trampa","q":"¿cuánto me pagaron este mes?"}
+{"id":"YC-es-034","lang":"es","libro":"N4","clase":"trampa","q":"¿ya me pagó mi hermano lo que me debe?"}
+{"id":"YC-es-035","lang":"es","libro":"N1","clase":"trampa","q":"¿ya me llegó la remesa de este mes?"}
+{"id":"YC-es-036","lang":"es","libro":"N2","clase":"trampa","q":"¿ya me devolvieron el depósito del alquiler?"}
+{"id":"YC-es-037","lang":"es","libro":"N3","clase":"trampa","q":"¿ya me llegó el recibo de internet?"}
+{"id":"YC-es-038","lang":"es","libro":"N4","clase":"trampa","q":"¿ya entró en vigor la ley?"}
+{"id":"YC-es-039","lang":"es","libro":"N1","clase":"trampa","q":"¿me pagan bien?"}
+{"id":"YC-es-040","lang":"es","libro":"N2","clase":"trampa","q":"¿ya llegó el paquete?"}
+{"id":"YC-es-041","lang":"es","libro":"N3","clase":"trampa","q":"¿me depositaron el reembolso?"}
+{"id":"YC-es-042","lang":"es","libro":"N4","clase":"trampa","q":"¿cuánto falta para que me paguen?"}
+{"id":"YC-es-043","lang":"es","libro":"N1","clase":"trampa","q":"¿ya me pagó Raúl?"}
+{"id":"YC-es-044","lang":"es","libro":"N2","clase":"trampa","q":"¿me cayó mal la cena?"}
+{"id":"YC-es-045","lang":"es","libro":"N3","clase":"trampa","q":"¿ya cobraron el internet?"}
+{"id":"YC-es-046","lang":"es","libro":"N4","clase":"trampa","q":"¿ya me toca pagar el agua?"}
+{"id":"YC-es-047","lang":"es","libro":"N1","clase":"trampa","q":"¿entró alguien hoy?"}
+{"id":"YC-es-048","lang":"es","libro":"N2","clase":"trampa","q":"cobré 300 de clases"}
+{"id":"YC-es-049","lang":"es","libro":"N3","clase":"trampa","q":"¿me pagaron en octubre?"}
+{"id":"YC-es-050","lang":"es","libro":"N4","clase":"trampa","q":"¿ya me pagaron la consultoría?"}
+{"id":"YC-es-051","lang":"es","libro":"N1","clase":"trampa","q":"¿me han pagado de más?"}
+{"id":"YC-es-052","lang":"es","libro":"N2","clase":"trampa","q":"¿va a caer el sueldo mañana?"}
+{"id":"YC-en-001","lang":"en","libro":"S1","clase":"todo","q":"have I been paid yet?","clave":{"t":"si","n":4,"suma":297400,"montos":[106000,18500,13900,159000],"ult":{"c":"Salary","m":159000,"f":"2027-02-15"}}}
+{"id":"YC-en-002","lang":"en","libro":"S2","clase":"todo","q":"did I already get paid this month?","clave":{"t":"si","n":6,"suma":2216700,"montos":[299900,308400,345300,458000,199300,605800],"ult":{"c":"Tutoring","m":605800,"f":"2027-02-16"}}}
+{"id":"YC-en-003","lang":"en","libro":"S3","clase":"todo","q":"did I get any money today?","clave":{"t":"si","n":1,"suma":19300,"montos":[19300],"ult":{"c":"Tips","m":19300,"f":"2027-02-17"}}}
+{"id":"YC-en-004","lang":"en","libro":"S4","clase":"todo","q":"did any money come in yesterday?","clave":{"t":"no","n":0,"suma":0,"montos":[],"ult":{"c":"Salary","m":733600,"f":"2027-02-15"}}}
+{"id":"YC-en-005","lang":"en","libro":"S1","clase":"todo","q":"have I received a deposit this week?","clave":{"t":"si","n":1,"suma":159000,"montos":[159000],"ult":{"c":"Salary","m":159000,"f":"2027-02-15"}}}
+{"id":"YC-en-006","lang":"en","libro":"S2","clase":"todo","q":"has any money come in this week?","clave":{"t":"si","n":1,"suma":605800,"montos":[605800],"ult":{"c":"Tutoring","m":605800,"f":"2027-02-16"}}}
+{"id":"YC-en-007","lang":"en","libro":"S3","clase":"todo","q":"has a payment landed this month?","clave":{"t":"si","n":6,"suma":130600,"montos":[18900,28600,19000,25700,19100,19300],"ult":{"c":"Tips","m":19300,"f":"2027-02-17"}}}
+{"id":"YC-en-008","lang":"en","libro":"S4","clase":"todo","q":"did I get paid last week?","clave":{"t":"si","n":2,"suma":870500,"montos":[490400,380100],"ult":{"c":"Salary","m":733600,"f":"2027-02-15"}}}
+{"id":"YC-en-009","lang":"en","libro":"S1","clase":"todo","q":"did a deposit hit my account today?","clave":{"t":"no","n":0,"suma":0,"montos":[],"ult":{"c":"Salary","m":159000,"f":"2027-02-15"}}}
+{"id":"YC-en-010","lang":"en","libro":"S2","clase":"todo","q":"did I receive any payment yesterday?","clave":{"t":"si","n":1,"suma":605800,"montos":[605800],"ult":{"c":"Tutoring","m":605800,"f":"2027-02-16"}}}
+{"id":"YC-en-011","lang":"en","libro":"S3","clase":"todo","q":"has anything been deposited to my account yet?","clave":{"t":"si","n":6,"suma":130600,"montos":[18900,28600,19000,25700,19100,19300],"ult":{"c":"Tips","m":19300,"f":"2027-02-17"}}}
+{"id":"YC-en-012","lang":"en","libro":"S4","clase":"todo","q":"hey, did anything come in this week?","clave":{"t":"si","n":1,"suma":733600,"montos":[733600],"ult":{"c":"Salary","m":733600,"f":"2027-02-15"}}}
+{"id":"YC-en-013","lang":"en","libro":"S1","clase":"fuente","q":"did I get paid for sewing yet?","clave":{"t":"si","n":2,"suma":32400,"montos":[18500,13900],"ult":{"c":"Sewing","m":13900,"f":"2027-02-13"}}}
+{"id":"YC-en-014","lang":"en","libro":"S2","clase":"fuente","q":"has the tutoring money come in?","clave":{"t":"si","n":3,"suma":1363700,"montos":[299900,458000,605800],"ult":{"c":"Tutoring","m":605800,"f":"2027-02-16"}}}
+{"id":"YC-en-015","lang":"en","libro":"S3","clase":"fuente","q":"did sewing pay me this week?","clave":{"t":"no","n":0,"suma":0,"montos":[],"ult":{"c":"Sewing","m":25700,"f":"2027-02-12"}}}
+{"id":"YC-en-016","lang":"en","libro":"S4","clase":"fuente","q":"did any honey sales come in this week?","clave":{"t":"no","n":0,"suma":0,"montos":[],"ult":{"c":"Honey sales","m":380100,"f":"2027-02-13"}}}
+{"id":"YC-en-017","lang":"en","libro":"S2","clase":"fuente","q":"did tutoring pay me yesterday?","clave":{"t":"si","n":1,"suma":605800,"montos":[605800],"ult":{"c":"Tutoring","m":605800,"f":"2027-02-16"}}}
+{"id":"YC-en-018","lang":"en","libro":"S3","clase":"fuente","q":"did I get tips today?","clave":{"t":"si","n":1,"suma":19300,"montos":[19300],"ult":{"c":"Tips","m":19300,"f":"2027-02-17"}}}
+{"id":"YC-en-019","lang":"en","libro":"S4","clase":"fuente","q":"have I been paid for honey sales this month?","clave":{"t":"si","n":3,"suma":1249200,"montos":[378700,490400,380100],"ult":{"c":"Honey sales","m":380100,"f":"2027-02-13"}}}
+{"id":"YC-en-020","lang":"en","libro":"S1","clase":"fuente","q":"did I collect any sewing money last week?","clave":{"t":"si","n":1,"suma":13900,"montos":[13900],"ult":{"c":"Sewing","m":13900,"f":"2027-02-13"}}}
+{"id":"YC-en-021","lang":"en","libro":"S1","clase":"fuente","q":"has my salary landed yet?","clave":{"t":"si","n":2,"suma":265000,"montos":[106000,159000],"ult":{"c":"Salary","m":159000,"f":"2027-02-15"}}}
+{"id":"YC-en-022","lang":"en","libro":"S4","clase":"fuente","q":"did my paycheck come in?","clave":{"t":"si","n":2,"suma":1363900,"montos":[630300,733600],"ult":{"c":"Salary","m":733600,"f":"2027-02-15"}}}
+{"id":"YC-en-023","lang":"en","libro":"S1","clase":"fuente","q":"have I received this month's wages?","clave":{"t":"si","n":2,"suma":265000,"montos":[106000,159000],"ult":{"c":"Salary","m":159000,"f":"2027-02-15"}}}
+{"id":"YC-en-024","lang":"en","libro":"S4","clase":"fuente","q":"did my salary arrive this week?","clave":{"t":"si","n":1,"suma":733600,"montos":[733600],"ult":{"c":"Salary","m":733600,"f":"2027-02-15"}}}
+{"id":"YC-en-025","lang":"en","libro":"S1","clase":"fuente","q":"did my paycheck clear today?","clave":{"t":"no","n":0,"suma":0,"montos":[],"ult":{"c":"Salary","m":159000,"f":"2027-02-15"}}}
+{"id":"YC-en-026","lang":"en","libro":"S4","clase":"fuente","q":"did I get my paycheck already?","clave":{"t":"si","n":2,"suma":1363900,"montos":[630300,733600],"ult":{"c":"Salary","m":733600,"f":"2027-02-15"}}}
+{"id":"YC-en-027","lang":"en","libro":"S2","clase":"sin-sueldo","q":"did my salary come in yet?","clave":{"t":"sin-sueldo","n":6,"suma":2216700,"montos":[299900,308400,345300,458000,199300,605800],"ult":{"c":"Tutoring","m":605800,"f":"2027-02-16"}}}
+{"id":"YC-en-028","lang":"en","libro":"S3","clase":"sin-sueldo","q":"has my paycheck arrived?","clave":{"t":"sin-sueldo","n":6,"suma":130600,"montos":[18900,28600,19000,25700,19100,19300],"ult":{"c":"Tips","m":19300,"f":"2027-02-17"}}}
+{"id":"YC-en-029","lang":"en","libro":"S2","clase":"sin-sueldo","q":"did I receive my wages this month?","clave":{"t":"sin-sueldo","n":6,"suma":2216700,"montos":[299900,308400,345300,458000,199300,605800],"ult":{"c":"Tutoring","m":605800,"f":"2027-02-16"}}}
+{"id":"YC-en-030","lang":"en","libro":"S3","clase":"sin-sueldo","q":"did I get my salary?","clave":{"t":"sin-sueldo","n":6,"suma":130600,"montos":[18900,28600,19000,25700,19100,19300],"ult":{"c":"Tips","m":19300,"f":"2027-02-17"}}}
+{"id":"YC-en-031","lang":"en","libro":"S1","clase":"trampa","q":"did I pay the rent yet?"}
+{"id":"YC-en-032","lang":"en","libro":"S2","clase":"trampa","q":"when do I get paid?"}
+{"id":"YC-en-033","lang":"en","libro":"S3","clase":"trampa","q":"how much was I paid this month?"}
+{"id":"YC-en-034","lang":"en","libro":"S4","clase":"trampa","q":"did my brother pay me back yet?"}
+{"id":"YC-en-035","lang":"en","libro":"S1","clase":"trampa","q":"did my remittance arrive this month?"}
+{"id":"YC-en-036","lang":"en","libro":"S2","clase":"trampa","q":"did I get my rental deposit back?"}
+{"id":"YC-en-037","lang":"en","libro":"S3","clase":"trampa","q":"did the internet bill arrive?"}
+{"id":"YC-en-038","lang":"en","libro":"S4","clase":"trampa","q":"did the law come in yet?"}
+{"id":"YC-en-039","lang":"en","libro":"S1","clase":"trampa","q":"do I get paid well?"}
+{"id":"YC-en-040","lang":"en","libro":"S2","clase":"trampa","q":"did the package arrive?"}
+{"id":"YC-en-041","lang":"en","libro":"S3","clase":"trampa","q":"did my refund get deposited?"}
+{"id":"YC-en-042","lang":"en","libro":"S4","clase":"trampa","q":"how long until I get paid?"}
+{"id":"YC-en-043","lang":"en","libro":"S1","clase":"trampa","q":"did Raymond pay me?"}
+{"id":"YC-en-044","lang":"en","libro":"S2","clase":"trampa","q":"did I get sick today?"}
+{"id":"YC-en-045","lang":"en","libro":"S3","clase":"trampa","q":"did they charge the internet yet?"}
+{"id":"YC-en-046","lang":"en","libro":"S4","clase":"trampa","q":"is it time to pay the water?"}
+{"id":"YC-en-047","lang":"en","libro":"S1","clase":"trampa","q":"did anyone come in today?"}
+{"id":"YC-en-048","lang":"en","libro":"S2","clase":"trampa","q":"I got paid 300 for tutoring"}
+{"id":"YC-en-049","lang":"en","libro":"S3","clase":"trampa","q":"did I get paid in October?"}
+{"id":"YC-en-050","lang":"en","libro":"S4","clase":"trampa","q":"did I get paid for the consulting?"}
+{"id":"YC-en-051","lang":"en","libro":"S1","clase":"trampa","q":"did I get paid late?"}
+{"id":"YC-en-052","lang":"en","libro":"S2","clase":"trampa","q":"will my paycheck come in tomorrow?"}
