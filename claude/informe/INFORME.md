@@ -49,7 +49,7 @@ Es el modelo que ya tiene Faro: oye la frase, adivina una de 63 familias y hace 
 
 Con él, los mudos del ×12 bajan de 9,778 a 1,968, y los falsos **suben en 1,057**. Está en `asesor-libro-nuevo/`.
 
-**¿Cuánto codificador hace falta?** Para las piezas que ya ganaban, ninguno: 0 MB. Probé la base entera, recortada a 1, 2, 4, 6 y 8 capas, y sin ella. La entera suma pocas filas (en conversión, ninguna; en entradas, 4). Los pesos de esas piezas ocupan entre 43 y 86 KB. Es un estudio con filas ya vistas, no un examen (`mina-oido/`).
+**¿Cuánto codificador hace falta?** Para las piezas que ya ganaban, ninguno: 0 MB. Probé la base entera, recortada a 1, 2, 4, 6 y 8 capas, y sin ella. La entera suma pocas filas (en conversión, ninguna; en entradas, 9). Los pesos de esas piezas ocupan entre 43 y 86 KB. Es un estudio con filas ya vistas, no un examen (`mina-oido/`).
 
 **Los oídos pequeños que entrené,** con frases mías y vectores públicos, 1.6 MB por idioma en el primero:
 
@@ -155,4 +155,4 @@ Las demás preguntas aparcadas están en el informe de cada carpeta.
 3. Escribir la pieza de `fijos`.
 4. Volver al oído, entrenándolo con más frases corrientes que no son suyas.
 
-La cuenta de cada pieza, una por una, está en `claude/BITACORA.md`.
+**Todo el trabajo automático, entrada por entrada, está en `claude/informe/ANEXO.md`:** las 205, pasaran o no, con fecha y cuentas.
