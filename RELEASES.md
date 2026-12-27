@@ -10591,3 +10591,49 @@ aterrizaje.
   vecindario de la casa 32 de 32 y tipos en cero.
 - Corrida red1097: 8.064 pruebas, 10 fallos, el conjunto
 idéntico al de la 1096, tipos en cero.
+
+
+
+## 1.3.1098 · 2026-12-27
+
+EL ASESOR YA ENTIENDE MÁS FORMAS DE PREGUNTAR QUÉ ES
+UN CARGO. La cuarta pieza del frente 5 del relevo, en
+su segunda entrega: la pregunta por un cargo o un
+ingreso nombrado solo por su monto, o por un cobro
+doble, se reescribe a su forma canónica y esa corre
+primero en la casa, tras faro-mismo, en el orden de
+su aterrizaje.
+
+- La pieza, del relevo de Claude (su examen sobre
+  copia congelada: español 8 a 28 con los falsos de 2
+  a 0, inglés 15 a 26; 34 de 1.116 respuestas
+  cambiadas, todas de cargo, ninguna a peor). Es la
+  primera del relevo que lee el libro: un puente de
+  diccionario cerrado, las etiquetas de la app y una
+  lista general de la casa, que solo traduce hacia un
+  nombre ya asentado. Los 2 falsos que quedan en
+  inglés son el sí de duplicado del motor, la familia
+  1 de las cuatro familias, ya asentada como pieza
+  propia; no se duplican aquí.
+- Su primera entrega volvió del relevo con la cura
+  que Canon pidió en su devolución (corrida red1098:
+  9 fallos nuevos de la familia del cargo de la
+  casa): la pieza cede enteras las formas de origen y
+  de fuente, las de no reconocimiento y la canónica
+  declarada de la familia, y su guarda compara contra
+  las formas canónicas de la casa tal cual. En el
+  árbol, el frente entero de su familia (banco,
+  done-donde, ola28 y mutaciones) da 629 de 629.
+- Reparto, la pieza siguiente, también volvió al
+  relevo desde su corrida (red1098r: 2 fallos nuevos
+  de una especie: la calculadora desnuda); su enganche
+  entrará tras el de cargo cuando vuelva curada.
+- Composición en Canon: sus dos inserciones exactas
+  de su archivo medido (el bloque canonCargo, 214
+  líneas con la cesión, y su gancho en la casa, 13,
+  tras el de faro-mismo) y su único cambio fuera de
+  ellas, la línea de importación de defaults que suma
+  LABELS, verificado presente en el árbol. ask2
+  compuesto: 6220a1f8. En el árbol: tipos en cero.
+- Corrida red1098c: 8.064 pruebas, 10 fallos, el
+conjunto idéntico al de la 1097, tipos en cero.
