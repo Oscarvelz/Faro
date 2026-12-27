@@ -1,0 +1,4 @@
+ ciego-3:C3-es-004 | ¿ya me pagaron las clases? | sin clave → sin clave | motor: Sí: cayó el lunes 15 de febrero de 2027 — «Clases», $193. → ya-cayo · sí: Sí: este mes «Clases» ha entrado 2 veces, $383 en total. Lo último fue $193, el 15 de febrero.
+ quien-paga:QP-es-039 | ¿ya me cayó el sueldo? | sin clave → sin clave | motor: unknown → ya-cayo · sin sueldo: Tu libro no tiene ningún ingreso con ese nombre. Este mes sí entró dinero 6 veces, $1,133 en total: lo último fue «Propinas», $189, el 16 de febrero, ayer.
+ quien-paga:QP-en-039 | has my paycheck hit yet? | sin clave → sin clave | motor: unknown → ya-cayo · sin sueldo: Your book has no income by that name. Money did come in this month, 6 times, $1,306 in total: the latest was "Tips", $193, on February 17, today.
+12950 preguntas de 101 exámenes; habla en 3; cambian 3 {"sin clave → sin clave":3}; 8 exámenes sin sus libros
