@@ -6,7 +6,7 @@ os.environ["OMP_NUM_THREADS"] = os.environ["OPENBLAS_NUM_THREADS"] = "1"
 import base64, glob, hashlib, importlib.util, json, random, re, sys
 import numpy as np
 AQUI = os.path.dirname(os.path.abspath(__file__)); sp = importlib.util.spec_from_file_location("e2", AQUI + "/../oido-chico-2/entrena.py"); e2 = importlib.util.module_from_spec(sp); sp.loader.exec_module(e2)
-K = 24; limpia = e2.limpia; EX = None
+K = 24; limpia = e2.limpia; EX = None; e2.DIM = 128
 TIEMPO = {"es": r"\b(?:en |de |del |durante )?(?:(?:este|el) (?:mes|año)(?: pasado| anterior)?|(?:esta|la) semana(?: pasada)?|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|hoy|ayer)(?: de 20\d\d)?\b", "en": r"\b(?:in |on |during |for )?(?:this (?:month|year|week)|last (?:month|year|week)|january|february|march|april|may|june|july|august|september|october|november|december|today|yesterday)(?: 20\d\d)?\b"}
 def examenes():
     """Las frases de todos los exámenes, y las mismas con el tiempo tapado."""
@@ -45,7 +45,7 @@ if __name__ == "__main__":
     for l in ("es", "en"):
         N, M, w = e2.vectores(ruta, l); E = ({x: i for i, x in enumerate(N)}, M.astype(float), w / 255.); D = material(l); F = sorted({y for _, y, _ in D}); y = np.array([F.index(a) for _, a, _ in D]); c = {}
         for _, _, g in D: c[g] = c.get(g, 0) + 1
-        s = np.array([(1. if a != "otra" else .4 if g.startswith("otra") else .06) * min(1., c[g] / 6) ** .5 / c[g] for _, a, g in D]); X = np.array([e2.rasgos(q, E) for q, _, _ in D], dtype=np.float32)
+        s = np.array([(1. if a != "otra" else .6 if g.startswith("otra") else .09) * min(1., c[g] / 6) ** .5 / c[g] for _, a, g in D]); X = np.array([e2.rasgos(q, E) for q, _, _ in D], dtype=np.float32)
         if modo == "dev":
             r = random.Random(3); pl = {g: r.randrange(5) for g in sorted(c)}; pf = np.array([pl[g] for _, _, g in D]); P = np.zeros((len(D), len(F)))
             for f in range(5): P[pf == f] = e2.dice(X[pf == f], e2.aprende(X[pf != f], y[pf != f], len(F), s[pf != f], ep=30))

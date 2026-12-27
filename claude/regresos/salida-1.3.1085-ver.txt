@@ -1,0 +1,37 @@
+ ! S1 how much did I spend on parking in January and how much overall? | a medias: solo una | dobles-2 · normal+normal (how much did I spend on parking in January? + how much overall?): In January 2027 you spent $307 on Parking (3 expenses). I haven't answered the other part ("how much overall").
+en 1 motor               {"mudo":12,"falso":7,"otra pregunta":1,"a medias":5,"bien":4}
+en 2 ritmo-2             {"bien":11,"falso":8,"mudo":5,"a medias":5}
+en 3 con esto            {"bien":28,"a medias":1}
+en 5 costó               {"bien":1}
+en 5 doble               {"a medias":1,"bien":3}
+en 5 empezó              {"bien":3}
+en 5 falta               {"bien":2}
+en 5 fecha               {"bien":3}
+en 5 mayor               {"bien":1}
+en 5 medida              {"bien":2}
+en 5 olvida              {"bien":2}
+en 5 otra                {"bien":2}
+en 5 por qué             {"bien":2}
+en 5 queda               {"bien":1}
+en 5 resta               {"bien":2}
+en 5 tres                {"bien":2}
+en 5 últimos             {"bien":2}
+en 6 trampas             {"igual":22}
+es 1 motor               {"otra pregunta":3,"bien":6,"mudo":8,"falso":8,"a medias":4}
+es 2 ritmo-2             {"falso":12,"mudo":10,"a medias":3,"bien":3,"otra pregunta":1}
+es 3 con esto            {"bien":29}
+es 5 costó               {"bien":1}
+es 5 doble               {"bien":4}
+es 5 empezó              {"bien":3}
+es 5 falta               {"bien":2}
+es 5 fecha               {"bien":3}
+es 5 mayor               {"bien":1}
+es 5 medida              {"bien":2}
+es 5 olvida              {"bien":2}
+es 5 otra                {"bien":2}
+es 5 por qué             {"bien":2}
+es 5 queda               {"bien":1}
+es 5 resta               {"bien":2}
+es 5 tres                {"bien":2}
+es 5 últimos             {"bien":2}
+es 6 trampas             {"igual":22}
