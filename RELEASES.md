@@ -10206,3 +10206,62 @@ Constructor con su acta ACTA-ATERIZAJE-MANOS, base declarada la
   cero.
 
 Corrida: 8.041 pruebas, 10 fallos, el conjunto idéntico al de la 1086; tipos en cero.
+
+## 1.3.1088 — Empezar de nuevo: borrar tu libro desde Ajustes (2026-12-27)
+
+El paquete de las tres ventanas de borrado de la línea
+Windows - Faro (su orden de Oscar del 2026-12-26: «Ahora sí.
+Pasalo a la cola de canon», aprobado foto a foto), portado a
+Canon cura por cura desde su copia verificada y aterrizado
+sobre el árbol de la 1.3.1087:
+
+- La puerta nueva «Empezar de nuevo» en Ajustes, entre Cerrar
+  sesión y la zona de Eliminar cuenta, con resetBook en el
+  proveedor: guarda primero una copia de respaldo automática
+  y conserva la presentación, el modo y la tasa. Su ventana
+  «¿Borrar tu libro?» va en forma de partes, con los conteos
+  vivos (movimientos, planes, deudas) y la puerta de escribir
+  el correo letra por letra.
+- La ventana de «Eliminar cuenta» rehecha en la misma forma
+  de partes, con sus hechos exactos intactos: la tarjeta de
+  pérdida premium con su sello de 56px sobre su placa roja,
+  la cabecera «Esto desaparece permanentemente.», las
+  pastillas con su color (verde Entró, rojo Salió) y los
+  signos + / − dibujados en su círculo, «Descargar mi libro
+  primero» en degradado cian y «Eliminar» en degradado rojo
+  con letras blancas, y la nota bajo el campo reducida a
+  «Escribe tu correo letra por letra.».
+- En el Archivo, la tarjeta de un período oculto dice
+  «Período oculto» en vez de la fecha y sus movimientos
+  llevan su separación de 8px (.arch-lines).
+- El tema «empezar-de-nuevo» entra al Manual con todas sus
+  palabras en español e inglés.
+- Puerto verificado en admisión: contra la base de la copia
+  (el árbol de la 1.3.1085, que la corrida red1086 guardó),
+  el árbol vivo no trae deriva alguna en los nueve archivos
+  del paquete (ni styles.css, que la 1086 sí tocó en su
+  propia ola ya asentada en esa base), así que los nueve
+  archivos y sus nueve baterías entran por copia cotejada;
+  el grupo del paquete en el árbol: 188 de 188, tipos en
+  cero. Las dos cercas de grande (captura385 y novedades346)
+  re-fijadas a la 1088 con su ENMIENDA.
+- Una re-fijación de Canon, declarada: la corrida cazó la
+  cerca de la captura 928 sobre la nota bajo el campo. La
+  928 (orden de Oscar del 2026-12-18) fijaba la nota larga
+  («Escríbelo letra por letra: pegarlo o elegirlo del
+  teclado no cuenta.»); el paquete aprobado el 2026-12-26,
+  posterior, la dejó en su forma reducida («Escribe tu
+  correo letra por letra.»). La expectativa de captura928
+  se re-fija a la forma aprobada con su ENMIENDA DE CANON
+  (1.3.1088); la ley de la 928 queda entera en todo lo
+  demás (el Archivo sin puerta escrita, el campo que
+  rechaza el salto, el pegado y el arrastre, la nota
+  pintada solo cuando la ventana la trae), verificado
+  aserto por aserto: era el único fallo nuevo de la ola.
+
+Corrida red1088: 8.041 pruebas, 10 fallos, el conjunto
+idéntico al de la 1087 (los cuatro especímenes en pie y las
+seis deudas de la ola 1047 de Inspiration), tipos en cero.
+El chunk 06 se corrió dos veces sobre la misma copia: la
+primera trajo el fallo nuevo de la nota de la 928 y la
+segunda, con la re-fijación aplicada, volvió al conjunto.
