@@ -1,0 +1,104 @@
+{"id":"FI-es-001","lang":"es","libro":"N1","clase":"suma","q":"¿cuánto se me va en gastos fijos?","clave":{"t":"suma","mes":"2027-01","f":601000,"v":602700,"c":"f","L":[["Alquiler",480000],["Internet",72000],["Agua",26000],["Bus",23000]]}}
+{"id":"FI-es-002","lang":"es","libro":"N2","clase":"suma","q":"¿cuánto pagué en gastos fijos en diciembre?","clave":{"t":"suma","mes":"2026-12","f":68600,"v":104400,"c":"f","L":[["Fruta",34200],["Alquiler",31000],["Teléfono",3400]]}}
+{"id":"FI-es-003","lang":"es","libro":"N3","clase":"suma","q":"¿cuánto llevo en gastos fijos este mes?","clave":{"t":"suma","mes":"2027-02","f":62000,"v":64400,"c":"f","L":[["Bus",34000],["Alquiler",28000]]}}
+{"id":"FI-es-004","lang":"es","libro":"N4","clase":"suma","q":"¿a cuánto llegan mis gastos variables?","clave":{"t":"suma","mes":"2027-01","f":505300,"v":403800,"c":"v","L":[["Envío",140600],["Veterinario",137400],["Juguetes",119200],["Café",6600]]}}
+{"id":"FI-es-005","lang":"es","libro":"N1","clase":"suma","q":"¿cuánto gasté en lo que no es fijo en diciembre?","clave":{"t":"suma","mes":"2026-12","f":618500,"v":631100,"c":"v","L":[["Envío",220300],["Ropa",179700],["Veterinario",178500],["Café",52600]]}}
+{"id":"FI-es-006","lang":"es","libro":"N2","clase":"suma","q":"¿cuánto fueron los variables de enero?","clave":{"t":"suma","mes":"2027-01","f":71300,"v":110200,"c":"v","L":[["Parqueo",38700],["Envío",33700],["Juguetes",25300],["Peluquería",12500]]}}
+{"id":"FI-es-007","lang":"es","libro":"N3","clase":"suma","q":"total de mis costos fijos","clave":{"t":"suma","mes":"2027-01","f":65400,"v":71600,"c":"f","L":[["Bus",31400],["Alquiler",28000],["Internet",3900],["Agua",2100]]}}
+{"id":"FI-es-008","lang":"es","libro":"N4","clase":"suma","q":"¿cuánto gasté en fijos el mes pasado?","clave":{"t":"suma","mes":"2027-01","f":505300,"v":403800,"c":"f","L":[["Alquiler",390000],["Teléfono",61000],["Fruta",54300]]}}
+{"id":"FI-es-009","lang":"es","libro":"N1","clase":"lista","q":"dime cuáles son todos mis gastos fijos","clave":{"t":"lista","mes":"2027-01","f":601000,"v":602700,"c":"f","L":[["Alquiler",480000],["Internet",72000],["Agua",26000],["Bus",23000]]}}
+{"id":"FI-es-010","lang":"es","libro":"N2","clase":"lista","q":"¿qué gastos fijos tengo?","clave":{"t":"lista","mes":"2027-01","f":71300,"v":110200,"c":"f","L":[["Fruta",36900],["Alquiler",31000],["Teléfono",3400]]}}
+{"id":"FI-es-011","lang":"es","libro":"N3","clase":"lista","q":"muéstrame los gastos variables de enero","clave":{"t":"lista","mes":"2027-01","f":65400,"v":71600,"c":"v","L":[["Restaurantes",29100],["Envío",19900],["Herramientas",12500],["Ropa",10100]]}}
+{"id":"FI-es-012","lang":"es","libro":"N4","clase":"lista","q":"¿cuáles fueron mis gastos fijos en diciembre?","clave":{"t":"lista","mes":"2026-12","f":492600,"v":338900,"c":"f","L":[["Alquiler",390000],["Teléfono",61000],["Fruta",41600]]}}
+{"id":"FI-es-013","lang":"es","libro":"N1","clase":"lista","q":"listado de gastos variables","clave":{"t":"lista","mes":"2027-01","f":601000,"v":602700,"c":"v","L":[["Ropa",249900],["Envío",215500],["Veterinario",81900],["Café",55400]]}}
+{"id":"FI-es-014","lang":"es","libro":"N2","clase":"mayor","q":"¿cuál es el gasto fijo que más pesa?","clave":{"t":"mayor","mes":"2027-01","f":71300,"v":110200,"c":"f","L":[["Fruta",36900],["Alquiler",31000],["Teléfono",3400]]}}
+{"id":"FI-es-015","lang":"es","libro":"N3","clase":"mayor","q":"¿cuál es mi mayor gasto variable?","clave":{"t":"mayor","mes":"2027-01","f":65400,"v":71600,"c":"v","L":[["Restaurantes",29100],["Envío",19900],["Herramientas",12500],["Ropa",10100]]}}
+{"id":"FI-es-016","lang":"es","libro":"N4","clase":"mayor","q":"¿qué gasto fijo fue el más alto en diciembre?","clave":{"t":"mayor","mes":"2026-12","f":492600,"v":338900,"c":"f","L":[["Alquiler",390000],["Teléfono",61000],["Fruta",41600]]}}
+{"id":"FI-es-017","lang":"es","libro":"N1","clase":"menor","q":"¿cuál de mis gastos fijos es el más chico?","clave":{"t":"menor","mes":"2027-01","f":601000,"v":602700,"c":"f","L":[["Alquiler",480000],["Internet",72000],["Agua",26000],["Bus",23000]]}}
+{"id":"FI-es-018","lang":"es","libro":"N2","clase":"mayor","q":"¿cuál fue el gasto variable más caro de enero?","clave":{"t":"mayor","mes":"2027-01","f":71300,"v":110200,"c":"v","L":[["Parqueo",38700],["Envío",33700],["Juguetes",25300],["Peluquería",12500]]}}
+{"id":"FI-es-019","lang":"es","libro":"N3","clase":"parte","q":"¿qué parte de mis gastos es fija?","clave":{"t":"parte","mes":"2027-01","f":65400,"v":71600,"c":"f","L":[["Bus",31400],["Alquiler",28000],["Internet",3900],["Agua",2100]]}}
+{"id":"FI-es-020","lang":"es","libro":"N4","clase":"parte","q":"¿qué porcentaje de lo que gasté en enero fue fijo?","clave":{"t":"parte","mes":"2027-01","f":505300,"v":403800,"c":"f","L":[["Alquiler",390000],["Teléfono",61000],["Fruta",54300]]}}
+{"id":"FI-es-021","lang":"es","libro":"N1","clase":"parte","q":"¿cuánto por ciento de mi gasto es variable?","clave":{"t":"parte","mes":"2027-01","f":601000,"v":602700,"c":"v","L":[["Ropa",249900],["Envío",215500],["Veterinario",81900],["Café",55400]]}}
+{"id":"FI-es-022","lang":"es","libro":"N2","clase":"contra","q":"¿pago más en fijos o en variables?","clave":{"t":"contra","mes":"2027-01","f":71300,"v":110200}}
+{"id":"FI-es-023","lang":"es","libro":"N3","clase":"contra","q":"gastos fijos contra variables en diciembre","clave":{"t":"contra","mes":"2026-12","f":62200,"v":67700}}
+{"id":"FI-es-024","lang":"es","libro":"N4","clase":"contra","q":"¿qué es más, lo fijo o lo variable?","clave":{"t":"contra","mes":"2027-01","f":505300,"v":403800}}
+{"id":"FI-es-025","lang":"es","libro":"N1","clase":"contra","q":"en enero, ¿se me fue más en fijos o en variables?","clave":{"t":"contra","mes":"2027-01","f":601000,"v":602700}}
+{"id":"FI-es-026","lang":"es","libro":"N2","clase":"es","q":"¿el alquiler es fijo?","clave":{"t":"es","mes":"2027-01","f":71300,"v":110200,"nom":"Alquiler","fijo":true,"pregunta":"f"}}
+{"id":"FI-es-027","lang":"es","libro":"N3","clase":"es","q":"¿la ropa cuenta como gasto fijo?","clave":{"t":"es","mes":"2027-01","f":65400,"v":71600,"nom":"Ropa","fijo":false,"pregunta":"f"}}
+{"id":"FI-es-028","lang":"es","libro":"N4","clase":"es","q":"¿tengo el teléfono como gasto fijo?","clave":{"t":"es","mes":"2027-01","f":505300,"v":403800,"nom":"Teléfono","fijo":true,"pregunta":"f"}}
+{"id":"FI-es-029","lang":"es","libro":"N1","clase":"es","q":"¿el veterinario es un gasto variable?","clave":{"t":"es","mes":"2027-01","f":601000,"v":602700,"nom":"Veterinario","fijo":false,"pregunta":"v"}}
+{"id":"FI-es-030","lang":"es","libro":"N2","clase":"es","q":"¿la peluquería es gasto fijo o variable?","clave":{"t":"es","mes":"2027-01","f":71300,"v":110200,"nom":"Peluquería","fijo":false,"pregunta":"cual"}}
+{"id":"FI-es-031","lang":"es","libro":"N1","clase":"trampa","q":"¿cuáles son mis ingresos fijos?"}
+{"id":"FI-es-032","lang":"es","libro":"N2","clase":"trampa","q":"¿tengo sueldo fijo?"}
+{"id":"FI-es-033","lang":"es","libro":"N3","clase":"trampa","q":"¿cuánto me queda tras pagar los fijos?"}
+{"id":"FI-es-034","lang":"es","libro":"N4","clase":"trampa","q":"¿subieron mis gastos fijos?"}
+{"id":"FI-es-035","lang":"es","libro":"N1","clase":"trampa","q":"¿puedo bajar mis gastos fijos?"}
+{"id":"FI-es-036","lang":"es","libro":"N2","clase":"trampa","q":"¿cuánto es mi presupuesto de gastos fijos?"}
+{"id":"FI-es-037","lang":"es","libro":"N3","clase":"trampa","q":"pon el internet como gasto fijo"}
+{"id":"FI-es-038","lang":"es","libro":"N4","clase":"trampa","q":"¿cuánto debería gastar en fijos?"}
+{"id":"FI-es-039","lang":"es","libro":"N1","clase":"trampa","q":"¿cuál es mi gasto más grande?"}
+{"id":"FI-es-040","lang":"es","libro":"N2","clase":"trampa","q":"¿la gasolina es un gasto fijo?"}
+{"id":"FI-es-041","lang":"es","libro":"N3","clase":"trampa","q":"¿qué gastos fijos me faltan por pagar?"}
+{"id":"FI-es-042","lang":"es","libro":"N4","clase":"trampa","q":"¿cuánto pago de alquiler?"}
+{"id":"FI-es-043","lang":"es","libro":"N1","clase":"trampa","q":"¿qué suscripciones tengo?"}
+{"id":"FI-es-044","lang":"es","libro":"N2","clase":"trampa","q":"¿el precio de la fruta es fijo?"}
+{"id":"FI-es-045","lang":"es","libro":"N3","clase":"trampa","q":"¿cuánto gasto en promedio al mes?"}
+{"id":"FI-es-046","lang":"es","libro":"N4","clase":"trampa","q":"¿a plazo fijo o variable?"}
+{"id":"FI-es-047","lang":"es","libro":"N1","clase":"trampa","q":"¿la tasa de mi deuda es fija?"}
+{"id":"FI-es-048","lang":"es","libro":"N2","clase":"trampa","q":"¿qué parte de mis gastos es comida?"}
+{"id":"FI-es-049","lang":"es","libro":"N3","clase":"trampa","q":"¿tengo trabajo fijo?"}
+{"id":"FI-es-050","lang":"es","libro":"N4","clase":"trampa","q":"¿cuáles son los gastos fijos de mi hermana?"}
+{"id":"FI-es-051","lang":"es","libro":"N1","clase":"trampa","q":"¿gasté más en enero o en diciembre?"}
+{"id":"FI-es-052","lang":"es","libro":"N2","clase":"trampa","q":"¿cuánto gasté en fijos esta semana?"}
+{"id":"FI-en-001","lang":"en","libro":"S1","clase":"suma","q":"how much goes to fixed expenses?","clave":{"t":"suma","mes":"2027-01","f":77600,"v":96700,"c":"f","L":[["Rent",69000],["Internet",5500],["Water",3100]]}}
+{"id":"FI-en-002","lang":"en","libro":"S2","clase":"suma","q":"how much did I pay in fixed costs in December?","clave":{"t":"suma","mes":"2026-12","f":584200,"v":415100,"c":"f","L":[["Rent",430000],["Fruit",69100],["Phone",58000],["Bus",27100]]}}
+{"id":"FI-en-003","lang":"en","libro":"S3","clase":"suma","q":"how much have I spent on fixed expenses this month?","clave":{"t":"suma","mes":"2027-02","f":41000,"v":115600,"c":"f","L":[["Rent",41000]]}}
+{"id":"FI-en-004","lang":"en","libro":"S4","clase":"suma","q":"what do my variable expenses add up to?","clave":{"t":"suma","mes":"2027-01","f":526800,"v":545400,"c":"v","L":[["Clothes",183800],["Vet",165500],["Transfer",159800],["Coffee",36300]]}}
+{"id":"FI-en-005","lang":"en","libro":"S1","clase":"suma","q":"how much did I spend on things that are not fixed in December?","clave":{"t":"suma","mes":"2026-12","f":77600,"v":85900,"c":"v","L":[["Parking",27700],["Restaurants",25200],["Vet",12300],["Transfer",12100],["Clothes",8600]]}}
+{"id":"FI-en-006","lang":"en","libro":"S2","clase":"suma","q":"how much were my variable costs in January?","clave":{"t":"suma","mes":"2027-01","f":582900,"v":528400,"c":"v","L":[["Transfer",327700],["Tools",177600],["Coffee",23100]]}}
+{"id":"FI-en-007","lang":"en","libro":"S3","clase":"suma","q":"total of my fixed costs","clave":{"t":"suma","mes":"2027-01","f":50000,"v":109100,"c":"f","L":[["Rent",41000],["Internet",4800],["Phone",4200]]}}
+{"id":"FI-en-008","lang":"en","libro":"S4","clase":"suma","q":"how much did I spend on fixed stuff last month?","clave":{"t":"suma","mes":"2027-01","f":526800,"v":545400,"c":"f","L":[["Rent",460000],["Fruit",37800],["Water",29000]]}}
+{"id":"FI-en-009","lang":"en","libro":"S1","clase":"lista","q":"tell me all my fixed expenses","clave":{"t":"lista","mes":"2027-01","f":77600,"v":96700,"c":"f","L":[["Rent",69000],["Internet",5500],["Water",3100]]}}
+{"id":"FI-en-010","lang":"en","libro":"S2","clase":"lista","q":"which fixed costs do I have?","clave":{"t":"lista","mes":"2027-01","f":582900,"v":528400,"c":"f","L":[["Rent",430000],["Fruit",64600],["Phone",58000],["Bus",30300]]}}
+{"id":"FI-en-011","lang":"en","libro":"S3","clase":"lista","q":"show me January's variable expenses","clave":{"t":"lista","mes":"2027-01","f":50000,"v":109100,"c":"v","L":[["Restaurants",33600],["Parking",22900],["Toys",21700],["Transfer",19900],["Haircuts",11000]]}}
+{"id":"FI-en-012","lang":"en","libro":"S4","clase":"lista","q":"what were my fixed expenses in December?","clave":{"t":"lista","mes":"2026-12","f":521600,"v":593300,"c":"f","L":[["Rent",460000],["Fruit",32600],["Water",29000]]}}
+{"id":"FI-en-013","lang":"en","libro":"S1","clase":"lista","q":"variable expenses list","clave":{"t":"lista","mes":"2027-01","f":77600,"v":96700,"c":"v","L":[["Parking",30700],["Restaurants",29400],["Vet",14400],["Transfer",12200],["Clothes",10000]]}}
+{"id":"FI-en-014","lang":"en","libro":"S2","clase":"mayor","q":"which fixed cost is the highest?","clave":{"t":"mayor","mes":"2027-01","f":582900,"v":528400,"c":"f","L":[["Rent",430000],["Fruit",64600],["Phone",58000],["Bus",30300]]}}
+{"id":"FI-en-015","lang":"en","libro":"S3","clase":"mayor","q":"what is my top variable expense?","clave":{"t":"mayor","mes":"2027-01","f":50000,"v":109100,"c":"v","L":[["Restaurants",33600],["Parking",22900],["Toys",21700],["Transfer",19900],["Haircuts",11000]]}}
+{"id":"FI-en-016","lang":"en","libro":"S4","clase":"mayor","q":"which fixed expense was the largest in December?","clave":{"t":"mayor","mes":"2026-12","f":521600,"v":593300,"c":"f","L":[["Rent",460000],["Fruit",32600],["Water",29000]]}}
+{"id":"FI-en-017","lang":"en","libro":"S1","clase":"menor","q":"which of my fixed expenses is the smallest?","clave":{"t":"menor","mes":"2027-01","f":77600,"v":96700,"c":"f","L":[["Rent",69000],["Internet",5500],["Water",3100]]}}
+{"id":"FI-en-018","lang":"en","libro":"S2","clase":"mayor","q":"what was the most expensive variable cost in January?","clave":{"t":"mayor","mes":"2027-01","f":582900,"v":528400,"c":"v","L":[["Transfer",327700],["Tools",177600],["Coffee",23100]]}}
+{"id":"FI-en-019","lang":"en","libro":"S3","clase":"parte","q":"what share of my expenses is fixed?","clave":{"t":"parte","mes":"2027-01","f":50000,"v":109100,"c":"f","L":[["Rent",41000],["Internet",4800],["Phone",4200]]}}
+{"id":"FI-en-020","lang":"en","libro":"S4","clase":"parte","q":"what percentage of what I spent in January was fixed?","clave":{"t":"parte","mes":"2027-01","f":526800,"v":545400,"c":"f","L":[["Rent",460000],["Fruit",37800],["Water",29000]]}}
+{"id":"FI-en-021","lang":"en","libro":"S1","clase":"parte","q":"what portion of my spending is variable?","clave":{"t":"parte","mes":"2027-01","f":77600,"v":96700,"c":"v","L":[["Parking",30700],["Restaurants",29400],["Vet",14400],["Transfer",12200],["Clothes",10000]]}}
+{"id":"FI-en-022","lang":"en","libro":"S2","clase":"contra","q":"do I pay more in fixed or variable costs?","clave":{"t":"contra","mes":"2027-01","f":582900,"v":528400}}
+{"id":"FI-en-023","lang":"en","libro":"S3","clase":"contra","q":"fixed versus variable expenses in December","clave":{"t":"contra","mes":"2026-12","f":50000,"v":102600}}
+{"id":"FI-en-024","lang":"en","libro":"S4","clase":"contra","q":"which is more, fixed or variable?","clave":{"t":"contra","mes":"2027-01","f":526800,"v":545400}}
+{"id":"FI-en-025","lang":"en","libro":"S1","clase":"contra","q":"in January, did more go to fixed or variable?","clave":{"t":"contra","mes":"2027-01","f":77600,"v":96700}}
+{"id":"FI-en-026","lang":"en","libro":"S2","clase":"es","q":"is rent fixed?","clave":{"t":"es","mes":"2027-01","f":582900,"v":528400,"nom":"Rent","fijo":true,"pregunta":"f"}}
+{"id":"FI-en-027","lang":"en","libro":"S3","clase":"es","q":"do haircuts count as a fixed expense?","clave":{"t":"es","mes":"2027-01","f":50000,"v":109100,"nom":"Haircuts","fijo":false,"pregunta":"f"}}
+{"id":"FI-en-028","lang":"en","libro":"S4","clase":"es","q":"is water one of my fixed expenses?","clave":{"t":"es","mes":"2027-01","f":526800,"v":545400,"nom":"Water","fijo":true,"pregunta":"f"}}
+{"id":"FI-en-029","lang":"en","libro":"S1","clase":"es","q":"is the vet a variable expense?","clave":{"t":"es","mes":"2027-01","f":77600,"v":96700,"nom":"Vet","fijo":false,"pregunta":"v"}}
+{"id":"FI-en-030","lang":"en","libro":"S2","clase":"es","q":"is coffee fixed or variable?","clave":{"t":"es","mes":"2027-01","f":582900,"v":528400,"nom":"Coffee","fijo":false,"pregunta":"cual"}}
+{"id":"FI-en-031","lang":"en","libro":"S1","clase":"trampa","q":"what are my fixed incomes?"}
+{"id":"FI-en-032","lang":"en","libro":"S2","clase":"trampa","q":"do I have a fixed salary?"}
+{"id":"FI-en-033","lang":"en","libro":"S3","clase":"trampa","q":"how much is left after I pay the fixed ones?"}
+{"id":"FI-en-034","lang":"en","libro":"S4","clase":"trampa","q":"did my fixed expenses go up?"}
+{"id":"FI-en-035","lang":"en","libro":"S1","clase":"trampa","q":"can I lower my fixed expenses?"}
+{"id":"FI-en-036","lang":"en","libro":"S2","clase":"trampa","q":"what's my budget for fixed expenses?"}
+{"id":"FI-en-037","lang":"en","libro":"S3","clase":"trampa","q":"set internet as a fixed expense"}
+{"id":"FI-en-038","lang":"en","libro":"S4","clase":"trampa","q":"how much should I spend on fixed expenses?"}
+{"id":"FI-en-039","lang":"en","libro":"S1","clase":"trampa","q":"what's my biggest expense?"}
+{"id":"FI-en-040","lang":"en","libro":"S2","clase":"trampa","q":"is gas a fixed expense?"}
+{"id":"FI-en-041","lang":"en","libro":"S3","clase":"trampa","q":"which fixed expenses are still due?"}
+{"id":"FI-en-042","lang":"en","libro":"S4","clase":"trampa","q":"how much do I pay in rent?"}
+{"id":"FI-en-043","lang":"en","libro":"S1","clase":"trampa","q":"what subscriptions do I have?"}
+{"id":"FI-en-044","lang":"en","libro":"S2","clase":"trampa","q":"is the price of fruit fixed?"}
+{"id":"FI-en-045","lang":"en","libro":"S3","clase":"trampa","q":"how much do I spend on average a month?"}
+{"id":"FI-en-046","lang":"en","libro":"S4","clase":"trampa","q":"fixed or variable term?"}
+{"id":"FI-en-047","lang":"en","libro":"S1","clase":"trampa","q":"is the rate on my debt fixed?"}
+{"id":"FI-en-048","lang":"en","libro":"S2","clase":"trampa","q":"what part of my spending is food?"}
+{"id":"FI-en-049","lang":"en","libro":"S3","clase":"trampa","q":"I need the sink fixed"}
+{"id":"FI-en-050","lang":"en","libro":"S4","clase":"trampa","q":"what are my sister's fixed expenses?"}
+{"id":"FI-en-051","lang":"en","libro":"S1","clase":"trampa","q":"did I spend more in January or December?"}
+{"id":"FI-en-052","lang":"en","libro":"S2","clase":"trampa","q":"how much did I spend on fixed things this week?"}
