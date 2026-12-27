@@ -10166,3 +10166,43 @@ de la grande re-fijados a la 1086 con su ENMIENDA y el censo de la
 cáscara en verde); los 9 rojos en pie no son de esta ola.
 
 Corrida: 8.033 pruebas, 10 fallos, el conjunto idéntico al de la 1085; tipos en cero.
+
+## 1.3.1087 — El Asesor entiende más formas de preguntar lo mismo (2026-12-27)
+
+El aterrizaje de las manos (frente del traslado, entrega del
+Constructor con su acta ACTA-ATERIZAJE-MANOS, base declarada la
+1.3.1084 pura; cerrada la composición en Canon sobre el árbol vivo):
+
+- La mano detrás de la cascada: cuando ninguna lectura contesta,
+  la frase se lee contra el libro y se reformula en la forma
+  canónica que la cascada sí contesta («¿cuánto me están
+  debiendo?», «en q gaste el transporte», «gaste en la farmacia»);
+  la pregunta formulada corre la cascada entera una sola vez, y
+  si también calla, el desconocido original queda en pie, sin
+  sustitución. La mano no contesta: reformula. El veto de remesas
+  va delante de la mano, dentro de manoPara, como delante de
+  todas las piezas. Seis adaptaciones de la casa sobre el puerto
+  de la mina, todas medidas (la confianza nace en cero; la regla
+  del esqueleto; la conjunción con marco vivo calla la mano; las
+  cercas de dirección de «me deben»; el léxico solo trae grupos
+  que el libro tiene; lo preguntado sin nombre calla la mano).
+- Resto declarado del frente: C2800 «me alcanza pa diciembre?» —
+  la respuesta de la mano se cose bajo la pregunta reformulada;
+  su cura nombrada (coserla bajo la pregunta original) viaja en
+  la próxima ola del frente, con C2800 y C1801 de especímenes.
+- Composición de Canon, declarada entera: el árbol entregado por
+  el Constructor no desciende de su base declarada (28a4549b,
+  idéntica al ask2 vivo), desciende de su línea de trabajo
+  anterior a la 1.3.1085, y su ask2 llegaba SIN el asiento de la
+  forma desnuda del porcentaje que la 1085 puso en vivo. Copiarlo
+  entero lo habría borrado del vivo: lo cazó la corrida del
+  frente de Canon en el árbol (la desnuda cayó a desconocido,
+  40 de 41) y el asiento de la mano se aplicó a mano sobre el
+  ask2 vivo (import, campo manoUsada y el bloque tras la capa de
+  lecturas), con el residuo contra su árbol verificado línea a
+  línea = solo el asiento de la desnuda. manos.ts, manos.test.ts
+  y pares-contraste.test.ts (solo su nota) entran por copia
+  cotejada a su huella. Frente en el árbol: 41 de 41, tipos en
+  cero.
+
+Corrida: 8.041 pruebas, 10 fallos, el conjunto idéntico al de la 1086; tipos en cero.
