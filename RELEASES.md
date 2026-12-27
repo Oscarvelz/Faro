@@ -10679,3 +10679,23 @@ casa, tras cargo, en el orden de su aterrizaje.
   y tipos en cero.
 - Corrida red1099: 8.064 pruebas, 10 fallos, el
 conjunto idéntico al de la 1098, tipos en cero.
+
+## 1.3.1100 · 2026-12-27
+
+FARO YA NO SE QUEDA EN LA PANTALLA DEL FARO AL
+ABRIR. La cura del arranque colgado, publicada
+desde Windows por orden de Oscar y el protocolo
+de la casa, sin perturbar la cola de Canon.
+
+- La cura es un archivo, spa/main.tsx: un techo
+  de 6 segundos (BOOT_SESSION_MS) a la espera de
+  sesión en el arranque, con Promise.race y el
+  catch «offline o espera vencida»: si la red no
+  contesta, la app entra al libro en vez de
+  quedarse en la pantalla del faro.
+- Novedades: «Si al abrir Faro la red no contesta,
+  la app ya no se queda en la pantalla del faro:
+  entra a tu libro en unos segundos.»
+- Evidencia de esta línea: banco con la forma
+  exacta del fallo (antes 20 s colgado, después
+  dentro de Central), cercas 24/24, tsc 0.
