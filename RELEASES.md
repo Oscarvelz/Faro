@@ -10345,3 +10345,36 @@ tipos en cero. El paso de tipos de la propia corrida lo
 cortó un reinicio del servicio con los siete tramos ya
 contados; se corrió aislado sobre la misma copia y dio
 cero, como en el árbol.
+
+## 1.3.1091 — El escáner ya escribe bien el nombre de CVS (2026-12-27)
+
+La cura del nombre «CVS pharmacy» del escáner (orden de
+Oscar del 2026-12-25; construida y medida en copia el
+2026-12-26; asiento goal_920e04c6dc0c). Dos especímenes
+suyos, ambos con el monto bien leído: la línea asentada
+«cvS pharmacy (R» ($0.59) y la hoja de revisión
+«cvSpharmacy» fundido ($26.57). Causa: titleCase deja
+intactas las palabras de caso mixto y canonicalMerchant no
+tenía entrada para CVS. La cura vive entera en
+canonicalMerchant (receiptparse.ts), el único asiento donde
+el concepto se compone: la tabla MERCHANT_CANON gana CVS
+(la misma tabla abierta de Publix), la cola del logotipo
+(«(R», «(R)» o «®») sale del final de cualquier nombre, y
+la forma fundida se parte solo cuando abre con una marca
+de la tabla y el resto es el genérico del oficio (pharmacy,
+farmacia, market, supermarket, supermercado, store,
+tienda); sin genérico conocido el nombre no se toca.
+
+- receiptparse.ts: solo el delta de canonicalMerchant
+  (la diferencia entera contra el vivo es la cura, 40
+  líneas). receiptparse.ts compuesto: b3ec62fb.
+- cvs-nombre.test.ts NUEVO, de Canon: cerca los dos
+  especímenes con su monto y las contraformas. En el
+  árbol: sonda de los especímenes en verde (59 y 2.657
+  centavos intactos), vecindario del escáner 36 de 36
+  (receiptparse, saldoocr, stmtocr, scanrotate) y la
+  cerca nueva 4 de 4, tipos en cero.
+
+Corrida red1091: 8.055 pruebas (las 4 nuevas de la
+cerca), 10 fallos, el conjunto idéntico al de la 1090,
+tipos en cero.
