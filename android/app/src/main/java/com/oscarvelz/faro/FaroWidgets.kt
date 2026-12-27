@@ -1,5 +1,6 @@
 package com.oscarvelz.faro
 
+import androidx.glance.appwidget.updateAll
 import android.app.AlarmManager
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
@@ -55,6 +56,9 @@ object FaroWidgets {
         if (!ok) return false
         ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY, clean).apply()
         refreshAll(ctx)
+        // La torre del Asesor es Glance: se redibuja en la misma costura, para
+        // que ninguna foto nueva deje un widget viejo en pie.
+        runCatching { kotlinx.coroutines.runBlocking { AsesorWidget().updateAll(ctx) } }
         FaroNotify.onSnapshot(ctx)
         return true
     }
@@ -177,7 +181,95 @@ object WidgetCfg {
 
 /* ---------- the snapshot ---------- */
 
-class Due(val name: String, val kind: String, val on: String, val amt: Long?, val go: String)
+class Due(val name: String, val kind: String, val on: String, val amt: Long?, val go: String, val icon: String = "")
+
+/**
+ * El icono de un vencimiento. La elección de la persona manda: la foto
+ * la trae en el campo icon (la app la guardará donde el vencimiento
+ * vive y el usuario la elegirá ahí — esa mitad es de la página). Sin
+ * elección, el nombre propone el suyo entre los conocidos; lo que no
+ * se conoce lleva la campana, sin inventar.
+ */
+object DueIcon {
+    /** El juego entero, en su orden de hoja: clave, dibujo y nombre corto. */
+    val TODOS: List<Triple<String, Int, String>> = listOf(
+        Triple("gym", R.drawable.w_ic_gym, "Gimnasio"),
+        Triple("tv", R.drawable.w_ic_tv, "Pantalla"),
+        Triple("music", R.drawable.w_ic_music, "Música"),
+        Triple("bolt", R.drawable.w_ic_bolt, "Luz"),
+        Triple("drop", R.drawable.w_ic_drop, "Agua"),
+        Triple("wifi", R.drawable.w_ic_wifi, "Internet"),
+        Triple("phone", R.drawable.w_ic_phone, "Teléfono"),
+        Triple("home", R.drawable.w_ic_home, "Casa"),
+        Triple("car", R.drawable.w_ic_car, "Carro"),
+        Triple("card", R.drawable.w_ic_card, "Tarjeta"),
+        Triple("shield", R.drawable.w_ic_shield, "Seguro"),
+        Triple("heart", R.drawable.w_ic_heart, "Corazón"),
+        Triple("cart", R.drawable.w_ic_cart, "Mercado"),
+        Triple("brief", R.drawable.w_ic_brief, "Trabajo"),
+        Triple("book", R.drawable.w_ic_book, "Libro"),
+        Triple("food", R.drawable.w_ic_food, "Comida"),
+        Triple("fuel", R.drawable.w_ic_fuel, "Gasolina"),
+        Triple("health", R.drawable.w_ic_health, "Salud"),
+        Triple("bank", R.drawable.w_ic_bank, "Banco"),
+        Triple("save", R.drawable.w_ic_save, "Ahorro"),
+        Triple("gift", R.drawable.w_ic_gift, "Regalo"),
+        Triple("plane", R.drawable.w_ic_plane, "Viaje"),
+        Triple("paw", R.drawable.w_ic_paw, "Mascota"),
+        Triple("bell", R.drawable.w_ic_bell, "Campana"),
+    )
+
+    private val porClave: Map<String, Int> = TODOS.associate { it.first to it.second }
+
+    /** La elección hecha en la hoja del widget, por nombre del vencimiento. */
+    fun eleccion(ctx: Context, nombre: String): String =
+        ctx.getSharedPreferences("faro-widget", Context.MODE_PRIVATE)
+            .getString("dueicon_" + nombre.trim().lowercase(), "") ?: ""
+
+    /** Guarda la elección (clave vacía = volver al automático del nombre). */
+    fun elegir(ctx: Context, nombre: String, clave: String) {
+        val ed = ctx.getSharedPreferences("faro-widget", Context.MODE_PRIVATE).edit()
+        val k = "dueicon_" + nombre.trim().lowercase()
+        if (clave.isEmpty()) ed.remove(k) else ed.putString(k, clave)
+        ed.commit()
+    }
+
+    private val porNombre: List<Pair<List<String>, Int>> = listOf(
+        listOf("netflix", "hbo", "disney", "hulu", "prime video", "apple tv", "youtube premium", "crunchyroll") to R.drawable.w_ic_tv,
+        listOf("spotify", "apple music", "youtube music", "tidal", "deezer") to R.drawable.w_ic_music,
+        listOf("gimnasio", "gym", "crossfit") to R.drawable.w_ic_gym,
+        listOf("luz", "eléctric", "electric", "energía", "energia") to R.drawable.w_ic_bolt,
+        listOf("agua", "water") to R.drawable.w_ic_drop,
+        listOf("internet", "wifi", "fibra") to R.drawable.w_ic_wifi,
+        listOf("celular", "teléfono", "telefono", "móvil", "movil", "phone") to R.drawable.w_ic_phone,
+        listOf("alquiler", "renta", "hipoteca", "mortgage", "rent") to R.drawable.w_ic_home,
+        listOf("carro", "coche", "auto", "vehículo", "vehiculo") to R.drawable.w_ic_car,
+        listOf("banco", "bank", "préstamo", "prestamo", "loan", "crédito", "credito") to R.drawable.w_ic_bank,
+        listOf("tarjeta", "visa", "mastercard", "amex", "paypal", "card") to R.drawable.w_ic_card,
+        listOf("comida", "restaurante", "restaurant", "pizza", "food") to R.drawable.w_ic_food,
+        listOf("gasolina", "gas", "combustible", "fuel", "diésel", "diesel") to R.drawable.w_ic_fuel,
+        listOf("salud", "farmacia", "médico", "medico", "clínica", "clinica", "dentista", "doctor", "pharmacy") to R.drawable.w_ic_health,
+        listOf("ahorro", "ahorros", "savings") to R.drawable.w_ic_save,
+        listOf("regalo", "gift", "cumpleaños") to R.drawable.w_ic_gift,
+        listOf("viaje", "vuelo", "avión", "avion", "hotel", "travel", "flight") to R.drawable.w_ic_plane,
+        listOf("mascota", "perro", "gato", "veterinaria", "pet") to R.drawable.w_ic_paw,
+        listOf("seguro", "insurance") to R.drawable.w_ic_shield,
+        listOf("iglesia", "diezmo", "church") to R.drawable.w_ic_heart,
+        listOf("escuela", "colegio", "universidad", "curso", "school") to R.drawable.w_ic_book,
+        listOf("mercado", "súper", "super", "compras", "grocery") to R.drawable.w_ic_cart,
+        listOf("trabajo", "oficina", "office") to R.drawable.w_ic_brief,
+    )
+
+    fun of(ctx: Context, d: Due): Int {
+        // Manda, en orden: el campo de la foto (la elección de la app),
+        // la elección de la hoja del widget y el nombre.
+        porClave[d.icon.trim().lowercase()]?.let { return it }
+        porClave[eleccion(ctx, d.name)]?.let { return it }
+        val n = d.name.lowercase()
+        for ((claves, res) in porNombre) if (claves.any { n.contains(it) }) return res
+        return R.drawable.w_ic_bell
+    }
+}
 class Cat(val name: String, val amt: Long, val prev: Long, val save: Boolean, val go: String)
 /** Una casa para los apuntes rápidos (quickadd.ts quickHomes): ids de Estructura + nombre.
  *  1.3.251: con `store` la casa es una pieza del catálogo (una fija de Tiendas o de IA):
@@ -193,6 +285,10 @@ class Pocket(val name: String, val amt: Long, val go: String)
 class Snap(
     val at: String, val lang: String, val cur: String, val rateE4: Long, val rateSrc: String, val rateAsOf: String, val month: String, val monthLabel: String,
     val hide: Boolean, val have: Long, val spend: Long, val left: Long, val usedPct: Int?, val pay: Long, val tone: String,
+    /** La llave de huella de la app (widget.ts la trae desde el principio; la
+     *  carcasa no la leía hasta la torre del Asesor: su modo «con llave» la
+     *  necesita para saber si hay llave que pedir). */
+    val lock: Boolean = false,
     val saveMonth: Long, val saveGoal: Long, val saveTotal: Long, val pockets: List<Pocket>,
     val owed: Long, val owe: Long, val dues: List<Due>, val cats: List<Cat>, val flow: List<Flow>,
     /** 1.3.148: the user's Avisos switch (Ajustes); snapshots from older web builds don't carry it = on. */
@@ -236,6 +332,11 @@ class Snap(
      *  anterior no lo trae: parse cae a `spend` (la conducta de hoy, solo para
      *  esa foto). */
     val spent: Long = spend,
+    /** El bloque del widget del Asesor (Tiempo 1): el nombre de la cuenta y la
+     *  bandeja del Día, compuestos por la página en widget.ts (asesorName, day).
+     *  Una foto de una página anterior no lo trae = null, y la torre pinta su
+     *  cara «Sin dato» hasta que una foto nueva la alimenta. */
+    val asesor: AsesorSnap? = null,
 ) {
     val en get() = lang == "en"
 
@@ -245,12 +346,12 @@ class Snap(
     /** A copy with another amounts-hidden flag (the per-widget option; see WidgetCfg). All other fields as-is. */
     fun withHide(h: Boolean): Snap = Snap(
         at = at, lang = lang, cur = cur, rateE4 = rateE4, rateSrc = rateSrc, rateAsOf = rateAsOf, month = month, monthLabel = monthLabel,
-        hide = h, have = have, spend = spend, left = left, usedPct = usedPct, pay = pay, tone = tone,
+        hide = h, have = have, spend = spend, left = left, usedPct = usedPct, pay = pay, tone = tone, lock = lock,
         saveMonth = saveMonth, saveGoal = saveGoal, saveTotal = saveTotal, pockets = pockets,
         owed = owed, owe = owe, dues = dues, cats = cats, flow = flow, notify = notify,
         notifyDues = notifyDues, notifyPace = notifyPace, notifyClose = notifyClose,
         qhIn = qhIn, qhOut = qhOut, qpIn = qpIn, qpOut = qpOut, qsOut = qsOut, curs = curs, pace = pace,
-        spent = spent,
+        spent = spent, asesor = asesor,
     )
 
     companion object {
@@ -262,6 +363,7 @@ class Snap(
             at = o.optString("at"), lang = o.optString("lang", "es"), cur = o.optString("cur", "USD"), rateE4 = o.optLong("rateE4"),
             rateSrc = o.optString("rateSrc"), rateAsOf = o.optString("rateAsOf"),
             month = o.optString("month"), monthLabel = o.optString("monthLabel"), hide = o.optBoolean("hide"),
+            lock = o.optBoolean("lock"),
             notify = o.optBoolean("notify", true),
             notifyDues = o.optBoolean("notifyDues", o.optBoolean("notify", true)),
             notifyPace = o.optBoolean("notifyPace", o.optBoolean("notify", true)),
@@ -272,7 +374,7 @@ class Snap(
             saveMonth = o.optLong("saveMonth"), saveGoal = o.optLong("saveGoal"), saveTotal = o.optLong("saveTotal"),
             pockets = arr(o, "pockets").map { Pocket(it.optString("name"), it.optLong("amt"), it.optString("go", "vault-save")) },
             owed = o.optLong("owed"), owe = o.optLong("owe"),
-            dues = arr(o, "dues").map { Due(it.optString("name"), it.optString("kind"), it.optString("on"), if (it.isNull("amt")) null else it.optLong("amt"), it.optString("go", "pagos")) },
+            dues = arr(o, "dues").map { Due(it.optString("name"), it.optString("kind"), it.optString("on"), if (it.isNull("amt")) null else it.optLong("amt"), it.optString("go", "pagos"), it.optString("icon", "")) },
             cats = arr(o, "cats").map { Cat(it.optString("name"), it.optLong("amt"), it.optLong("prev"), it.optBoolean("save"), it.optString("go", "desk")) },
             flow = arr(o, "flow").map { Flow(it.optString("label"), it.optLong("inn"), it.optLong("out"), it.optString("key")) },
             qhIn = arr(o, "qhIn").map { QHome(it.optString("c"), it.optString("s"), it.optString("n")) },
@@ -283,9 +385,34 @@ class Snap(
             curs = (o.optJSONArray("curs")?.let { a -> (0 until a.length()).mapNotNull { a.optString(it).takeIf { s -> s.isNotEmpty() } } } ?: emptyList()),
             pace = o.optJSONObject("pace")?.let { Pace(it.optString("status"), it.optString("verdict"), it.optLong("spent"), it.optLong("expected"), it.optLong("projected"), it.optLong("income")) },
             spent = if (o.has("spent")) o.optLong("spent") else o.optLong("spend"),
+            asesor = if (!o.has("day") && !o.has("asesorName") && !o.has("respuesta")) null else AsesorSnap(
+                name = o.optString("asesorName").ifBlank { null },
+                dueName = o.optJSONObject("day")?.optJSONObject("due")?.optString("name")?.ifBlank { null },
+                dueOn = o.optJSONObject("day")?.optJSONObject("due")?.optString("on")?.ifBlank { null },
+                dueRel = o.optJSONObject("day")?.optJSONObject("due")?.optString("rel")?.ifBlank { null },
+                dueAmt = o.optJSONObject("day")?.optJSONObject("due")?.let { if (it.isNull("amt")) null else it.optLong("amt") },
+                topName = o.optJSONObject("day")?.optJSONObject("yTop")?.optString("name")?.ifBlank { null },
+                topAmt = o.optJSONObject("day")?.optJSONObject("yTop")?.let { if (it.isNull("amt")) null else it.optLong("amt") },
+                respQ = o.optJSONObject("respuesta")?.optString("q")?.ifBlank { null },
+                respVerdict = o.optJSONObject("respuesta")?.optString("verdict")?.ifBlank { null },
+                respNote = o.optJSONObject("respuesta")?.optString("note") ?: "",
+                respAt = o.optJSONObject("respuesta")?.optString("at") ?: "",
+            ),
         )
     }
 }
+
+/** Lo que la torre del Asesor lee de la foto: el nombre de la cuenta y la
+ *  bandeja del Día ya compuesta por la página (widget.ts). */
+class AsesorSnap(
+    val name: String?,
+    val dueName: String?, val dueOn: String?, val dueRel: String?, val dueAmt: Long?,
+    val topName: String?, val topAmt: Long?,
+    /** La respuesta del Asesor (Tiempo 2b): el último intercambio de hoy
+     *  del registro, compuesto por la página. Vacía en fotos viejas. */
+    val respQ: String? = null, val respVerdict: String? = null,
+    val respNote: String = "", val respAt: String = "",
+)
 
 /* ---------- words and numbers ---------- */
 
@@ -382,20 +509,24 @@ object Render {
         return panelV(ctx, s, if (w >= 1000 && h >= 520) R.layout.w_panel_xl else if (w >= 700) R.layout.w_panel_l else R.layout.w_panel_m)
     }
 
-    private val DUES_1 = SizeF(250f, 73f)
-    private val DUES_2 = SizeF(250f, 99f)
-    private val DUES_4 = SizeF(250f, 151f)
+    // La geometría del acabado premium: cabecera 24 + la línea y su aire
+    // 16 + filas de 30 + el aire de la placa 23. Cada talla declara la suya.
+    private val DUES_1 = SizeF(250f, 92f)
+    private val DUES_2 = SizeF(250f, 122f)
+    private val DUES_3 = SizeF(250f, 152f)
+    private val DUES_4 = SizeF(250f, 182f)
 
     /** "Faro · Vencimientos": the dues alone. One layout (w_dues); how many rows show follows the widget's height. */
     fun duesWidget(ctx: Context, m: AppWidgetManager, id: Int): RemoteViews {
         val s = FaroWidgets.load(ctx)?.let { WidgetCfg.apply(ctx, id, it) } ?: return empty(ctx)
         if (Build.VERSION.SDK_INT >= 31) {
             return RemoteViews(mapOf(
-                DUES_1 to duesV(ctx, s, 1), DUES_2 to duesV(ctx, s, 2), DUES_4 to duesV(ctx, s, 4),
+                DUES_1 to duesV(ctx, s, 1), DUES_2 to duesV(ctx, s, 2),
+                DUES_3 to duesV(ctx, s, 3), DUES_4 to duesV(ctx, s, 4),
             ))
         }
         val (_, h) = size(ctx, m.getAppWidgetOptions(id))
-        return duesV(ctx, s, if (h < 99) 1 else if (h < 151) 2 else 4)
+        return duesV(ctx, s, if (h < 122) 1 else if (h < 152) 2 else if (h < 182) 3 else 4)
     }
 
     internal fun duesV(ctx: Context, s: Snap, rows: Int): RemoteViews {
@@ -403,12 +534,12 @@ object Render {
         val list = s.dues.mapNotNull { d -> Fmt.daysLeft(d.on)?.let { d to it } }.filter { it.second <= 31 }.sortedBy { it.second }
         v.setTextViewText(R.id.w_dues_title, L(s, "Vencimientos", "Due dates"))
         v.setTextViewText(R.id.w_stamp, Fmt.clock(s.at, s.en))
-        val first = list.firstOrNull()
-        v.setTextViewText(R.id.w_dues_sum, first?.let { Fmt.daysWord(it.second, s.en) } ?: "")
-        v.setTextColor(R.id.w_dues_sum, ctx.getColor(if (first == null) R.color.w_muted else if (first.second < 0) R.color.w_bad else if (first.second <= 3) R.color.w_amber else R.color.w_muted))
+        // Sin suma en la cabecera: el día del primer vencimiento ya va en
+        // su fila; arriba duplicaba y en rojo (orden de Oscar, 2026-12-25).
+        v.setViewVisibility(R.id.w_dues_sum, View.GONE)
         v.setOnClickPendingIntent(R.id.w_dues_head, FaroWidgets.openIntent(ctx, "desk"))
         v.setOnClickPendingIntent(R.id.w_root, FaroWidgets.openIntent(ctx, "desk"))
-        dues(ctx, v, s, rows, 31, long = true)
+        dues(ctx, v, s, rows, 31, long = true, premium = true)
         // This widget's own empty line (dues() words it for a section of a bigger widget).
         if (list.isEmpty()) v.setTextViewText(R.id.w_dues_none, L(s, "Sin vencimientos próximos", "No upcoming dues"))
         return v
@@ -523,13 +654,14 @@ object Render {
 
     private val DUE_ROWS = intArrayOf(R.id.w_d0, R.id.w_d1, R.id.w_d2, R.id.w_d3, R.id.w_d4, R.id.w_d5)
     private val DUE_DOT = intArrayOf(R.id.w_d0_dot, R.id.w_d1_dot, R.id.w_d2_dot, R.id.w_d3_dot, R.id.w_d4_dot, R.id.w_d5_dot)
+    private val DUE_ICON = intArrayOf(R.id.w_d0_icon, R.id.w_d1_icon, R.id.w_d2_icon, R.id.w_d3_icon, R.id.w_d4_icon, R.id.w_d5_icon)
     private val DUE_NAME = intArrayOf(R.id.w_d0_name, R.id.w_d1_name, R.id.w_d2_name, R.id.w_d3_name, R.id.w_d4_name, R.id.w_d5_name)
     private val DUE_DAYS = intArrayOf(R.id.w_d0_days, R.id.w_d1_days, R.id.w_d2_days, R.id.w_d3_days, R.id.w_d4_days, R.id.w_d5_days)
     private val DUE_AMT = intArrayOf(R.id.w_d0_amt, R.id.w_d1_amt, R.id.w_d2_amt, R.id.w_d3_amt, R.id.w_d4_amt, R.id.w_d5_amt)
     private val POCKETS = arrayOf(intArrayOf(R.id.w_p0, R.id.w_p0_name, R.id.w_p0_amt), intArrayOf(R.id.w_p1, R.id.w_p1_name, R.id.w_p1_amt), intArrayOf(R.id.w_p2, R.id.w_p2_name, R.id.w_p2_amt))
 
     /** Overdue first (red dot), then by date: amber within 3 days, muted later. `horizon` in days. */
-    private fun dues(ctx: Context, v: RemoteViews, s: Snap, rows: Int, horizon: Int, long: Boolean): Long {
+    private fun dues(ctx: Context, v: RemoteViews, s: Snap, rows: Int, horizon: Int, long: Boolean, premium: Boolean = false): Long {
         val list = s.dues.mapNotNull { d -> Fmt.daysLeft(d.on)?.let { d to it } }.filter { it.second <= horizon }.sortedBy { it.second }
         var total = 0L
         for (i in 0 until 6) {
@@ -538,9 +670,27 @@ object Render {
             val (d, days) = row
             if (days >= 0) total += d.amt ?: 0
             v.setViewVisibility(DUE_ROWS[i], View.VISIBLE)
-            v.setImageViewResource(DUE_DOT[i], if (days < 0) R.drawable.w_dot_bad else if (days <= 3) R.drawable.w_dot_amber else R.drawable.w_dot_muted)
+            // El acabado premium cambia el punto por la tableta con el icono
+            // del vencimiento; las demás superficies guardan su punto.
+            if (premium) {
+                v.setImageViewResource(DUE_ICON[i], DueIcon.of(ctx, d))
+                // El icono mismo es la puerta de su hoja: tocarlo abre el
+                // selector en el widget; el resto de la fila sigue yendo
+                // al vencimiento en la app.
+                val hoja = Intent(ctx, IconoActivity::class.java)
+                    .setData(Uri.parse("faro-widget://icono/$i"))
+                    .putExtra(IconoActivity.EXTRA_NOMBRE, d.name)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                v.setOnClickPendingIntent(DUE_ICON[i],
+                    PendingIntent.getActivity(ctx, 700 + i, hoja,
+                        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE))
+            }
+            else v.setImageViewResource(DUE_DOT[i], if (days < 0) R.drawable.w_dot_bad else if (days <= 3) R.drawable.w_dot_amber else R.drawable.w_dot_muted)
             v.setTextViewText(DUE_NAME[i], d.name)
             v.setTextViewText(DUE_DAYS[i], if (long && days > 3) Fmt.shortDay(d.on, s.en) + " · " + Fmt.daysWord(days, s.en) else Fmt.daysWord(days, s.en))
+            // El rojo vive en las filas: la cabecera ya no lo duplica,
+            // así que cada día lleva su color de urgencia sin competir
+            // con nada de arriba (orden de Oscar, 2026-12-25).
             v.setTextColor(DUE_DAYS[i], ctx.getColor(if (days < 0) R.color.w_bad else if (days <= 3) R.color.w_amber else R.color.w_muted))
             v.setTextViewText(DUE_AMT[i], d.amt?.let { money(s, it) } ?: "")
             v.setOnClickPendingIntent(DUE_ROWS[i], FaroWidgets.openIntent(ctx, d.go))

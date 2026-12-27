@@ -106,7 +106,7 @@ export function TrayCard() {
       </button>
       ) : null}
       {view === "sheet" ? <TraySheet onClose={() => setView("none")} onReview={() => setView("table")} /> : null}
-      {view === "table" ? <ReviewTable onClose={() => setView("none")} /> : null}
+      {view === "table" ? <ReviewTable onClose={() => setView("sheet")} /> : null}
     </>
   );
 }

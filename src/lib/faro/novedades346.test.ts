@@ -270,9 +270,14 @@ test("346 · el anuncio: una sola tarjeta, la grande más nueva sin ver", () => 
   // el asiento del micrófono de Inspiration compuesto
   // en Canon el 2026-12-24, con su mitad nativa) también
   // nace GRANDE: la grande más nueva pasa a ser la 1055.
-  assert.equal(announcementFor("1.3.344", FARO_VERSION)?.version, "1.3.1055");
+  // ENMIENDA 1.3.1086: la 1086 (El Asesor llega a tu
+  // pantalla de inicio, el paquete del widget de
+  // Inspiration integrado por ella misma el
+  // 2026-12-26 por orden de Oscar) también nace
+  // GRANDE: la grande más nueva pasa a ser la 1086.
+  assert.equal(announcementFor("1.3.344", FARO_VERSION)?.version, "1.3.1086");
   // Desde la 342 (menor): la grande más nueva del tramo es una sola, no una pila.
-  assert.equal(announcementFor("1.3.342", FARO_VERSION)?.version, "1.3.1055");
+  assert.equal(announcementFor("1.3.342", FARO_VERSION)?.version, "1.3.1086");
   // El tramo (seen, current] no incluye lo ya visto ni lo futuro.
   const tramo = newsBetween("1.3.340", "1.3.344").map((n) => n.version);
   assert.deepEqual(tramo, ["1.3.344", "1.3.343", "1.3.342"]);

@@ -1402,6 +1402,10 @@ export function Shell() {
     }
   };
   const week = dateFmt(lang === "en" ? "en-US" : "es-NI", { weekday: "narrow" }).format;
+  // En español, las iniciales de la semana van de dos letras y con su
+  // acento (orden de Oscar, 2026-12-26): Lu Ma Mi Ju Vi Sá Do, en el
+  // orden de la fila, que nace en lunes como el ancla de abajo.
+  const weekEs = ["Lu", "Ma", "Mi", "Ju", "Vi", "Sá", "Do"];
   const weekStart = new Date(2024, 0, 1);
 
   const homeSide = moneyOpen || vault || ui.section === "desk" || ui.section === "settings" ? "left" : "right";
@@ -1651,7 +1655,7 @@ export function Shell() {
                           {monthName(lang, calMonth)} {calYear}
                         </button>
                         <div className="cal-week">
-                          {Array.from({ length: 7 }, (_, i) => <span key={i}>{week(new Date(weekStart.getFullYear(), weekStart.getMonth(), weekStart.getDate() + i))}</span>)}
+                          {Array.from({ length: 7 }, (_, i) => <span key={i}>{lang === "es" ? weekEs[i] : week(new Date(weekStart.getFullYear(), weekStart.getMonth(), weekStart.getDate() + i))}</span>)}
                         </div>
                         <div className="cal-days">
                           {Array.from({ length: cal.lead }, (_, i) => <span key={`e${i}`} />)}

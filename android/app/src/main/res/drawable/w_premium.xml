@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- La línea premium de la casa, en dibujo: ámbar al 45 en el centro,
+     desvanecida en los extremos. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient android:type="linear" android:angle="0"
+        android:startColor="#00FFC23A" android:centerColor="#73FFC23A" android:endColor="#00FFC23A" />
+</shape>

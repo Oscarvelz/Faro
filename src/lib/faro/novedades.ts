@@ -50,6 +50,30 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1086",
+    date: "2026-12-26",
+    level: "grande",
+    topic: "asesor",
+    title: {
+      es: "El Asesor llega a tu pantalla de inicio",
+      en: "The Advisor comes to your home screen",
+    },
+    points: {
+      es: [
+        "Ya puedes poner el widget del Asesor en tu pantalla de inicio: te enseña cuánto puedes gastar hoy sin abrir la app, y desde el mismo widget puedes asentar un gasto y preguntarle a tu Asesor; su respuesta se lee ahí mismo, entera.",
+        "El widget de Vencimientos también se renovó: cada pago lleva su icono, y tocando el icono de una fila eliges otro entre 24, o lo dejas en Automático y el nombre lo propone.",
+        "Se arregló la tarjeta «Billetera por notificaciones» de Ajustes: el interruptor ya no se monta sobre el texto, las apps se marcan con su casilla grande y la nota de privacidad quedó al final; y al revisar los borradores de la bandeja, Cancelar ya te devuelve a la bandeja, no te saca de ella.",
+        "En el tema Tron, el título del mes actual del calendario se ve en ámbar; al pasar a otro mes sigue en celeste, para que sepas de un vistazo si estás en tu mes.",
+      ],
+      en: [
+        "You can now put the Advisor widget on your home screen: it shows how much you can spend today without opening the app, and from the widget itself you can note a spend and ask your Advisor; its answer reads right there, in full.",
+        "The Dues widget was renewed too: each payment carries its icon, and tapping a row's icon you pick another from 24, or leave it on Automatic and the name suggests it.",
+        "The \"Wallet by notifications\" card in Settings was fixed: the switch no longer sits on top of the text, apps are ticked with their large checkbox and the privacy note now closes the card; and when reviewing your tray drafts, Cancel now takes you back to the tray instead of out of it.",
+        "In the Tron theme, the calendar's current month title shows in amber; move to another month and it stays light blue, so you can tell at a glance whether you are in your month.",
+      ],
+    },
+  },
+  {
     version: "1.3.1085",
     date: "2026-12-26",
     level: "menor",

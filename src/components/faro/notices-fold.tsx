@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { BellOff, ChevronDown, Wallet } from "lucide-react";
+import { BellOff, ChevronDown, Ear, Lightbulb, Wallet } from "lucide-react";
 import { useFaro } from "./provider";
 import { FoldEndArrow } from "./fold-end";
 import { Hint } from "./hint";
@@ -101,12 +101,9 @@ export function NoticesFold() {
                 mismo en pocas palabras directas. El detalle entero —
                 la lista cerrada, lo que jamás se toca — vive en el
                 tema del Manual, tras la ayuda «?» de esta tarjeta. */}
-            <p className="aj-note">{L(lang,
+            <p className="aj-note aj-note-ic"><Lightbulb aria-hidden />{L(lang,
               "Los avisos de pago de las apps que elijas se vuelven borradores en tu bandeja. Nada se anota sin que lo revises.",
               "Payment notices from the apps you choose become drafts in your tray. Nothing is noted without your review.")}</p>
-            <p className="aj-note">{L(lang,
-              "Los códigos de verificación nunca se leen, y ningún aviso sale de tu teléfono.",
-              "Verification codes are never read, and no notice ever leaves your phone.")}</p>
             {canState && perm !== "granted" ? (
               <div className="aj-perm">
                 <span className="aj-sub">{L(lang, "Android da este permiso fuera de la app.", "Android grants this permission outside the app.")}</span>
@@ -121,6 +118,7 @@ export function NoticesFold() {
               <>
                 <div role="switch" tabIndex={0} aria-checked={on} className="manual-row aj-row smp-row" data-anchor="notices-switch" onClick={flip}
                   onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); } }}>
+                  <Ear aria-hidden />
                   <span className="manual-row-text">
                     <span className="aj-title-line">{L(lang, "Escuchar los avisos de pago", "Listen to payment notices")}</span>
                     <span className="aj-sub">{on ? L(lang, "Encendida", "On") : L(lang, "Apagada", "Off")}</span>
@@ -155,6 +153,9 @@ export function NoticesFold() {
                 ) : null}
               </>
             )}
+            <p className="aj-note aj-note-ic aj-note-final"><Lightbulb aria-hidden />{L(lang,
+              "Los códigos de verificación nunca se leen, y ningún aviso sale de tu teléfono.",
+              "Verification codes are never read, and no notice ever leaves your phone.")}</p>
             <FoldEndArrow lang={lang} onClose={() => setOpen(false)} />
           </div>
         ) : null}

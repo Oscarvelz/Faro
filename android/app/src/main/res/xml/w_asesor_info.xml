@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- El Asesor (Glance, Tiempo 1): la torre 4×2 y su forma con Día 4×3.
+     Sin initialLayout: Glance compone la cara desde la foto guardada. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="150dp" android:minHeight="52dp"
+    android:minResizeWidth="150dp" android:minResizeHeight="52dp"
+    android:maxResizeWidth="400dp" android:maxResizeHeight="448dp"
+    android:targetCellWidth="4" android:targetCellHeight="3"
+    android:resizeMode="horizontal|vertical"
+    android:widgetCategory="home_screen"
+    android:updatePeriodMillis="1800000"
+    android:description="@string/w_asesor_desc" />

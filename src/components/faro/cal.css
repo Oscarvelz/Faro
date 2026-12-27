@@ -6,6 +6,19 @@
 /* Holidays: a soft amber ring around the number; festivities lighter. */
 .cal-sheet { --hol: var(--warn); }
 [data-theme="tron"] .cal-sheet { --hol: #ffc23a; }
+/* El mes actual, en el ámbar de Tron (orden de Oscar, 2026-12-26): el
+   título del mes en pantalla cuando es el mes en curso; al pasar a otro
+   mes el título sigue en el acento, el celeste, como hasta hoy. */
+[data-theme="tron"] .cal-month:not(.is-away) { color: #ffc23a; }
+/* La misma lógica para su línea premium divisora (Oscar, 2026-12-26):
+   ámbar cuando el mes en pantalla es el actual, y del otro color — el
+   acento, el celeste — cuando no, como la pinta la regla base. */
+[data-theme="tron"] .cal-month:not(.is-away) { background-image: linear-gradient(90deg, transparent, color-mix(in oklab, #ffc23a 45%, var(--line)), transparent); }
+/* Las iniciales de la semana, con la misma lógica y en leve (Oscar,
+   2026-12-26): un ámbar menos fuerte en el mes actual y su celeste
+   suave en el otro, los dos bajados contra el gris de la fila. */
+[data-theme="tron"] .cal-month:not(.is-away) + .cal-week span { color: color-mix(in oklab, #ffc23a 55%, var(--faint)); }
+[data-theme="tron"] .cal-month.is-away + .cal-week span { color: color-mix(in oklab, var(--accent) 55%, var(--faint)); }
 .cal-days button.is-hol > span:first-child { position: relative; }
 .cal-days button.is-hol > span:first-child::before { content: ""; position: absolute; left: 50%; top: 50%; width: 1.85em; height: 1.85em; translate: -50% -50%; border-radius: 999px; pointer-events: none;
   box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--hol) 60%, transparent); background: color-mix(in oklab, var(--hol) 10%, transparent); }
