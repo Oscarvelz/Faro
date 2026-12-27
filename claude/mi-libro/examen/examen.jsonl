@@ -1,0 +1,104 @@
+{"id":"ML-es-001","lang":"es","libro":"N1","clase":"inicio","q":"¿qué día empecé a registrar mis gastos?","clave":{"t":"inicio","ini":"2025-12-02"}}
+{"id":"ML-es-002","lang":"es","libro":"N2","clase":"inicio","q":"¿desde qué fecha hay datos en mi libro?","clave":{"t":"inicio","ini":"2025-12-01"}}
+{"id":"ML-es-003","lang":"es","libro":"N3","clase":"inicio","q":"¿cuándo arrancó este registro?","clave":{"t":"inicio","ini":"2025-12-02"}}
+{"id":"ML-es-004","lang":"es","libro":"N4","clase":"inicio","q":"¿desde cuándo estoy apuntando todo?","clave":{"t":"inicio","ini":"2025-12-02"}}
+{"id":"ML-es-005","lang":"es","libro":"N1","clase":"inicio","q":"¿en qué fecha comencé con Faro?","clave":{"t":"inicio","ini":"2025-12-02"}}
+{"id":"ML-es-006","lang":"es","libro":"N2","clase":"inicio","q":"dime cuándo empieza mi historial","clave":{"t":"inicio","ini":"2025-12-01"}}
+{"id":"ML-es-007","lang":"es","libro":"N3","clase":"meses","q":"¿cuánto tiempo llevo usando esta app?","clave":{"t":"meses","ini":"2025-12-02","n":15}}
+{"id":"ML-es-008","lang":"es","libro":"N4","clase":"meses","q":"¿cuántos meses tengo anotados?","clave":{"t":"meses","ini":"2025-12-02","n":15}}
+{"id":"ML-es-009","lang":"es","libro":"N1","clase":"dias","q":"¿cuántos días llevo registrando?","clave":{"t":"dias","ini":"2025-12-02","n":443}}
+{"id":"ML-es-010","lang":"es","libro":"N2","clase":"semanas","q":"¿cuántas semanas llevo con el libro?","clave":{"t":"semanas","ini":"2025-12-01","n":63}}
+{"id":"ML-es-011","lang":"es","libro":"N3","clase":"meses","q":"¿de cuántos meses es mi historial?","clave":{"t":"meses","ini":"2025-12-02","n":15}}
+{"id":"ML-es-012","lang":"es","libro":"N4","clase":"meses","q":"¿hace cuánto que empecé a apuntar?","clave":{"t":"meses","ini":"2025-12-02","n":15}}
+{"id":"ML-es-013","lang":"es","libro":"N1","clase":"todas","q":"¿cuántos movimientos hay en mi libro?","clave":{"t":"todas","ini":"2025-12-02","n":249}}
+{"id":"ML-es-014","lang":"es","libro":"N2","clase":"todas","q":"¿cuántas anotaciones llevo hechas en total?","clave":{"t":"todas","ini":"2025-12-01","n":225}}
+{"id":"ML-es-015","lang":"es","libro":"N3","clase":"gastos","q":"¿cuántos gastos hay en todo el libro?","clave":{"t":"gastos","ini":"2025-12-02","n":144}}
+{"id":"ML-es-016","lang":"es","libro":"N4","clase":"ingresos","q":"¿cuántos ingresos he registrado en total?","clave":{"t":"ingresos","ini":"2025-12-02","n":75}}
+{"id":"ML-es-017","lang":"es","libro":"N1","clase":"gastos","q":"¿cuántas compras he apuntado desde el principio?","clave":{"t":"gastos","ini":"2025-12-02","n":174}}
+{"id":"ML-es-018","lang":"es","libro":"N2","clase":"todas","q":"¿cuántos registros tengo?","clave":{"t":"todas","ini":"2025-12-01","n":225}}
+{"id":"ML-es-019","lang":"es","libro":"N3","clase":"primera","q":"¿cuál fue la primera cosa que registré?","clave":{"t":"primera","ini":"2025-12-02","L":[{"c":"Propinas","m":11800,"f":"2025-12-02"}]}}
+{"id":"ML-es-020","lang":"es","libro":"N4","clase":"primer","q":"¿con qué gasto empecé el libro?","clave":{"t":"primer gasto","ini":"2025-12-02","L":[{"c":"Fruta","m":11700,"f":"2025-12-02"}]}}
+{"id":"ML-es-021","lang":"es","libro":"N1","clase":"primer","q":"¿qué fue lo primero que me pagaron?","clave":{"t":"primer ingreso","ini":"2025-12-02","L":[{"c":"Clases","m":480600,"f":"2025-12-04"}]}}
+{"id":"ML-es-022","lang":"es","libro":"N2","clase":"primer","q":"¿cuál es la primera compra que apunté?","clave":{"t":"primer gasto","ini":"2025-12-01","L":[{"c":"Fruta","m":1700,"f":"2025-12-02"}]}}
+{"id":"ML-es-023","lang":"es","libro":"N3","clase":"primer","q":"¿cuál fue el primer dinero que me entró?","clave":{"t":"primer ingreso","ini":"2025-12-02","L":[{"c":"Propinas","m":11800,"f":"2025-12-02"}]}}
+{"id":"ML-es-024","lang":"es","libro":"N4","clase":"primera","q":"muéstrame mi primera anotación","clave":{"t":"primera","ini":"2025-12-02","L":[{"c":"Fruta","m":11700,"f":"2025-12-02"}]}}
+{"id":"ML-es-025","lang":"es","libro":"N1","clase":"total","q":"¿cuánto se me ha ido desde que abrí el libro?","clave":{"t":"total gasto","ini":"2025-12-02","minor":10013100,"n":174}}
+{"id":"ML-es-026","lang":"es","libro":"N2","clase":"total","q":"¿cuánto he gastado desde el primer día?","clave":{"t":"total gasto","ini":"2025-12-01","minor":1376900,"n":159}}
+{"id":"ML-es-027","lang":"es","libro":"N3","clase":"total","q":"¿cuánto he ganado desde que empecé a registrar?","clave":{"t":"total ingreso","ini":"2025-12-02","minor":1672100,"n":90}}
+{"id":"ML-es-028","lang":"es","libro":"N4","clase":"total","q":"¿cuánto llevo gastado en café desde que empecé?","clave":{"t":"total gasto","ini":"2025-12-02","minor":158800,"n":15}}
+{"id":"ML-es-029","lang":"es","libro":"N1","clase":"total","q":"desde que uso Faro, ¿cuánto he gastado?","clave":{"t":"total gasto","ini":"2025-12-02","minor":10013100,"n":174}}
+{"id":"ML-es-030","lang":"es","libro":"N2","clase":"total","q":"¿cuánto me ha dejado la costura desde el principio?","clave":{"t":"total ingreso","ini":"2025-12-01","minor":492300,"n":30}}
+{"id":"ML-es-031","lang":"es","libro":"N1","clase":"trampa","q":"¿cuándo empecé a trabajar?"}
+{"id":"ML-es-032","lang":"es","libro":"N2","clase":"trampa","q":"¿desde cuándo pago el internet?"}
+{"id":"ML-es-033","lang":"es","libro":"N3","clase":"trampa","q":"¿cuántos meses faltan para diciembre?"}
+{"id":"ML-es-034","lang":"es","libro":"N4","clase":"trampa","q":"¿cuántos gastos anoté este mes?"}
+{"id":"ML-es-035","lang":"es","libro":"N1","clase":"trampa","q":"¿cuál fue mi primer gasto de enero?"}
+{"id":"ML-es-036","lang":"es","libro":"N2","clase":"trampa","q":"¿cuánto he gastado desde que empecé la dieta?"}
+{"id":"ML-es-037","lang":"es","libro":"N3","clase":"trampa","q":"¿cuánto llevo ahorrado desde que empecé?"}
+{"id":"ML-es-038","lang":"es","libro":"N4","clase":"trampa","q":"¿cuándo empezó mi deuda?"}
+{"id":"ML-es-039","lang":"es","libro":"N1","clase":"trampa","q":"¿cuántas cosas compré ayer?"}
+{"id":"ML-es-040","lang":"es","libro":"N2","clase":"trampa","q":"¿cuánto he gastado en gasolina desde que empecé?"}
+{"id":"ML-es-041","lang":"es","libro":"N3","clase":"trampa","q":"¿cuántos días llevo sin gastar?"}
+{"id":"ML-es-042","lang":"es","libro":"N4","clase":"trampa","q":"¿qué fue lo último que anoté?"}
+{"id":"ML-es-043","lang":"es","libro":"N1","clase":"trampa","q":"¿cuánto ha gastado mi hermano desde que empezó?"}
+{"id":"ML-es-044","lang":"es","libro":"N2","clase":"trampa","q":"¿puedo borrar lo primero que anoté?"}
+{"id":"ML-es-045","lang":"es","libro":"N3","clase":"trampa","q":"¿cuántas semanas tiene un año?"}
+{"id":"ML-es-046","lang":"es","libro":"N4","clase":"trampa","q":"¿cuándo fue mi primer café?"}
+{"id":"ML-es-047","lang":"es","libro":"N1","clase":"trampa","q":"¿cuál fue mi primer trabajo?"}
+{"id":"ML-es-048","lang":"es","libro":"N2","clase":"trampa","q":"¿cuánto tiempo llevo despierto?"}
+{"id":"ML-es-049","lang":"es","libro":"N3","clase":"trampa","q":"empieza un libro nuevo"}
+{"id":"ML-es-050","lang":"es","libro":"N4","clase":"trampa","q":"¿cuándo empieza el mes?"}
+{"id":"ML-es-051","lang":"es","libro":"N1","clase":"trampa","q":"¿cuántos meses tardo en juntar 5000?"}
+{"id":"ML-es-052","lang":"es","libro":"N2","clase":"trampa","q":"¿cuántos libros tengo?"}
+{"id":"ML-en-001","lang":"en","libro":"S1","clase":"inicio","q":"what day did I start recording my expenses?","clave":{"t":"inicio","ini":"2025-12-01"}}
+{"id":"ML-en-002","lang":"en","libro":"S2","clase":"inicio","q":"how far back does my data go?","clave":{"t":"inicio","ini":"2025-12-02"}}
+{"id":"ML-en-003","lang":"en","libro":"S3","clase":"inicio","q":"when did this log begin?","clave":{"t":"inicio","ini":"2025-12-02"}}
+{"id":"ML-en-004","lang":"en","libro":"S4","clase":"inicio","q":"since when have I been writing everything down?","clave":{"t":"inicio","ini":"2025-12-01"}}
+{"id":"ML-en-005","lang":"en","libro":"S1","clase":"inicio","q":"what date did I start with Faro?","clave":{"t":"inicio","ini":"2025-12-01"}}
+{"id":"ML-en-006","lang":"en","libro":"S2","clase":"inicio","q":"tell me when my history starts","clave":{"t":"inicio","ini":"2025-12-02"}}
+{"id":"ML-en-007","lang":"en","libro":"S3","clase":"meses","q":"how long have I been using this app?","clave":{"t":"meses","ini":"2025-12-02","n":15}}
+{"id":"ML-en-008","lang":"en","libro":"S4","clase":"meses","q":"how many months have I logged?","clave":{"t":"meses","ini":"2025-12-01","n":15}}
+{"id":"ML-en-009","lang":"en","libro":"S1","clase":"dias","q":"how many days have I been recording?","clave":{"t":"dias","ini":"2025-12-01","n":444}}
+{"id":"ML-en-010","lang":"en","libro":"S2","clase":"semanas","q":"how many weeks have I been keeping this book?","clave":{"t":"semanas","ini":"2025-12-02","n":63}}
+{"id":"ML-en-011","lang":"en","libro":"S3","clase":"meses","q":"how many months does my history cover?","clave":{"t":"meses","ini":"2025-12-02","n":15}}
+{"id":"ML-en-012","lang":"en","libro":"S4","clase":"meses","q":"how long ago did I start logging?","clave":{"t":"meses","ini":"2025-12-01","n":15}}
+{"id":"ML-en-013","lang":"en","libro":"S1","clase":"todas","q":"how many transactions are in my book?","clave":{"t":"todas","ini":"2025-12-01","n":204}}
+{"id":"ML-en-014","lang":"en","libro":"S2","clase":"todas","q":"how many entries have I made in total?","clave":{"t":"todas","ini":"2025-12-02","n":255}}
+{"id":"ML-en-015","lang":"en","libro":"S3","clase":"gastos","q":"how many expenses are there in the whole book?","clave":{"t":"gastos","ini":"2025-12-02","n":145}}
+{"id":"ML-en-016","lang":"en","libro":"S4","clase":"ingresos","q":"how many incomes have I logged in total?","clave":{"t":"ingresos","ini":"2025-12-01","n":75}}
+{"id":"ML-en-017","lang":"en","libro":"S1","clase":"gastos","q":"how many purchases have I logged since the beginning?","clave":{"t":"gastos","ini":"2025-12-01","n":144}}
+{"id":"ML-en-018","lang":"en","libro":"S2","clase":"todas","q":"how many records do I have?","clave":{"t":"todas","ini":"2025-12-02","n":255}}
+{"id":"ML-en-019","lang":"en","libro":"S3","clase":"primera","q":"what's the first entry I ever made?","clave":{"t":"primera","ini":"2025-12-02","L":[{"c":"Restaurants","m":3200,"f":"2025-12-02"}]}}
+{"id":"ML-en-020","lang":"en","libro":"S4","clase":"primer","q":"what expense did I start the book with?","clave":{"t":"primer gasto","ini":"2025-12-01","L":[{"c":"Fruit","m":19800,"f":"2025-12-02"}]}}
+{"id":"ML-en-021","lang":"en","libro":"S1","clase":"primer","q":"what was the first thing I got paid for?","clave":{"t":"primer ingreso","ini":"2025-12-01","L":[{"c":"Salary","m":167000,"f":"2025-12-01"}]}}
+{"id":"ML-en-022","lang":"en","libro":"S2","clase":"primer","q":"what's the first purchase I wrote down?","clave":{"t":"primer gasto","ini":"2025-12-02","L":[{"c":"Bus","m":4900,"f":"2025-12-02"}]}}
+{"id":"ML-en-023","lang":"en","libro":"S3","clase":"primer","q":"what was the first money that came in?","clave":{"t":"primer ingreso","ini":"2025-12-02","L":[{"c":"Tips","m":15700,"f":"2025-12-03"}]}}
+{"id":"ML-en-024","lang":"en","libro":"S4","clase":"primera","q":"show me my very first record","clave":{"t":"primera","ini":"2025-12-01","L":[{"c":"Salary","m":423100,"f":"2025-12-01"}]}}
+{"id":"ML-en-025","lang":"en","libro":"S1","clase":"total","q":"how much has gone out since I opened the book?","clave":{"t":"total gasto","ini":"2025-12-01","minor":1352900,"n":144}}
+{"id":"ML-en-026","lang":"en","libro":"S2","clase":"total","q":"how much have I spent since day one?","clave":{"t":"total gasto","ini":"2025-12-02","minor":9106100,"n":174}}
+{"id":"ML-en-027","lang":"en","libro":"S3","clase":"total","q":"how much have I earned since I started recording?","clave":{"t":"total ingreso","ini":"2025-12-02","minor":1631400,"n":90}}
+{"id":"ML-en-028","lang":"en","libro":"S4","clase":"total","q":"how much have I spent on coffee since I started?","clave":{"t":"total gasto","ini":"2025-12-01","minor":568200,"n":62}}
+{"id":"ML-en-029","lang":"en","libro":"S1","clase":"total","q":"since I've been using Faro, how much have I spent?","clave":{"t":"total gasto","ini":"2025-12-01","minor":1352900,"n":144}}
+{"id":"ML-en-030","lang":"en","libro":"S2","clase":"total","q":"how much has tutoring brought me since the beginning?","clave":{"t":"total ingreso","ini":"2025-12-02","minor":19210000,"n":45}}
+{"id":"ML-en-031","lang":"en","libro":"S1","clase":"trampa","q":"when did I start working?"}
+{"id":"ML-en-032","lang":"en","libro":"S2","clase":"trampa","q":"since when do I pay for internet?"}
+{"id":"ML-en-033","lang":"en","libro":"S3","clase":"trampa","q":"how many months until December?"}
+{"id":"ML-en-034","lang":"en","libro":"S4","clase":"trampa","q":"how many expenses did I log this month?"}
+{"id":"ML-en-035","lang":"en","libro":"S1","clase":"trampa","q":"what was my first expense in January?"}
+{"id":"ML-en-036","lang":"en","libro":"S2","clase":"trampa","q":"how much have I spent since I started the diet?"}
+{"id":"ML-en-037","lang":"en","libro":"S3","clase":"trampa","q":"how much have I saved since I started?"}
+{"id":"ML-en-038","lang":"en","libro":"S4","clase":"trampa","q":"when did my debt start?"}
+{"id":"ML-en-039","lang":"en","libro":"S1","clase":"trampa","q":"how many things did I buy yesterday?"}
+{"id":"ML-en-040","lang":"en","libro":"S2","clase":"trampa","q":"how much have I spent on gas since I started?"}
+{"id":"ML-en-041","lang":"en","libro":"S3","clase":"trampa","q":"how many days have I gone without spending?"}
+{"id":"ML-en-042","lang":"en","libro":"S4","clase":"trampa","q":"what was the last thing I recorded?"}
+{"id":"ML-en-043","lang":"en","libro":"S1","clase":"trampa","q":"how much has my brother spent since he started?"}
+{"id":"ML-en-044","lang":"en","libro":"S2","clase":"trampa","q":"can I delete the first thing I recorded?"}
+{"id":"ML-en-045","lang":"en","libro":"S3","clase":"trampa","q":"how many weeks are in a year?"}
+{"id":"ML-en-046","lang":"en","libro":"S4","clase":"trampa","q":"when was my first coffee?"}
+{"id":"ML-en-047","lang":"en","libro":"S1","clase":"trampa","q":"what was my first job?"}
+{"id":"ML-en-048","lang":"en","libro":"S2","clase":"trampa","q":"how long have I been awake?"}
+{"id":"ML-en-049","lang":"en","libro":"S3","clase":"trampa","q":"start a new book"}
+{"id":"ML-en-050","lang":"en","libro":"S4","clase":"trampa","q":"when does the month start?"}
+{"id":"ML-en-051","lang":"en","libro":"S1","clase":"trampa","q":"how many months to put together 5000?"}
+{"id":"ML-en-052","lang":"en","libro":"S2","clase":"trampa","q":"how many books do I have?"}
