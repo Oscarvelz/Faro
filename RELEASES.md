@@ -10446,3 +10446,48 @@ con destino a otro libro. Solo lee, no escribe.
 
 Corrida red1093b: 8.064 pruebas, 10 fallos, el conjunto
 idéntico al de la 1092, tipos en cero.
+
+## 1.3.1094 — El Asesor ya entiende más formas de preguntar por lo ahorrado (2026-12-27)
+
+La primera pieza del frente 5 del relevo de Claude:
+ahorros. La frase de la calle sobre lo guardado (el
+total, un bolsillo: emergencia, retiro, meta, o un
+mes) se reescribe a la pregunta canónica que el motor
+lee bien y esa corre primero en la casa, junto a las
+demás formas canónicas; sus vetos viajan enteros
+(con cifras, con otra petición dentro, con dos meses
+o dos bolsillos, o con una palabra fuera de su
+vocabulario, la pieza calla). Medida del relevo sobre
+copia congelada del vivo: español 30 a 48 e inglés 24
+a 42 de dentro, sin un falso suyo; de 1.116 frases
+solo 38 respuestas cambiaron, todas de ahorros.
+
+- ask2.ts: fusión a tres vías contra la base de su
+  medida (af5a98b5), sin conflictos; el residuo contra
+  el vivo anterior es exactamente sus dos inserciones
+  (71 líneas: el bloque canonAhorros y su gancho en la
+  casa) y contra su archivo, solo los asientos que el
+  vivo ganó después (173 líneas). ask2 compuesto:
+  f3e8a511. En el árbol: el vecindario de la casa 28
+  de 28 (con captura888 entera) y modos-ola12 con solo
+  sus tres fallos en pie; tipos en cero.
+- Cinco re-fijaciones de Canon (ENMIENDA DE CANON
+  1.3.1094 en cada una), cazadas por la primera
+  corrida: la frontera respaldo contra ahorros gana
+  su mal y su sin (30·1·1 pasa a 32·0·0, y el lado
+  vecino 14·1·1 a 16·0·0); el banco del encargo 4
+  mueve una fila de sin a bien en su total (1153 a
+  1154) y otra en la vecina de ahorros (150 a 151),
+  sin perder ningún bien en ningún grupo; y el
+  seguimiento del hilo nombra la pregunta en la
+  forma canónica que corrió («¿cuánto tengo
+  ahorrado?»), donde la costura bajo la pregunta
+  original del usuario es el resto declarado de la
+  especie de las manos (C2800), con su cura nombrada
+  en la próxima ola de ese frente para la casa
+  entera.
+
+Corrida red1094b: 8.064 pruebas, 10 fallos, el conjunto
+idéntico al de la 1093, tipos en cero. (La primera
+corrida, red1094, cazó las cinco re-fijaciones de
+arriba; la segunda las verifica.)
