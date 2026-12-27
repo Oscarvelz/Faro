@@ -10637,3 +10637,45 @@ su aterrizaje.
   compuesto: 6220a1f8. En el árbol: tipos en cero.
 - Corrida red1098c: 8.064 pruebas, 10 fallos, el
 conjunto idéntico al de la 1097, tipos en cero.
+
+## 1.3.1099 · 2026-12-27
+
+EL ASESOR YA ENTIENDE MÁS FORMAS DE PARTIR UNA
+CUENTA. La quinta pieza del frente 5 del relevo, en
+su segunda entrega: la cuenta por partir, dicha como
+sea, se reescribe a su forma canónica («Divide tanto
+entre tantos», o la mitad) y esa corre primero en la
+casa, tras cargo, en el orden de su aterrizaje.
+
+- La pieza, del relevo de Claude (su examen sobre el
+  árbol con cargo: español 15 a 37 e inglés 11 a 32
+  de dentro, los falsos de 5 a 0 por idioma; 47 de
+  1.116 respuestas cambiadas, todas de reparto,
+  ninguna a peor). Lee el monto, la propina si la
+  nombras y entre cuántos partimos contándote a ti.
+- Su primera entrega volvió del relevo con la cura
+  que Canon pidió en su devolución (corrida red1098r:
+  2 fallos nuevos de una especie, la calculadora
+  desnuda de la casa, con cifra falsa en el cero): la
+  pieza cede entera la forma «cuánto es N entre M» y
+  su gemela en inglés. Y una corrección del propio
+  relevo, aceptada en esta mesa: la familia 2 de las
+  cuatro familias («siete amigos y yo» leído como ocho
+  partes) NO viajaba curada en la primera entrega,
+  como su nota decía; la causa era la bandera de
+  mayúsculas de la puerta de nombres, y la cura viaja
+  en esta entrega, con sus dos filas dando $185 por
+  parte. Cuando el asiento de las cuatro familias
+  llegue, esa familia se adjudica curada por esta
+  entrega de reparto.
+- Composición en Canon: sus dos inserciones exactas
+  de su archivo medido (el bloque canonReparto, 93
+  líneas con las dos curas, y su gancho en la casa,
+  12, tras el de cargo), con el residuo contra el vivo
+  de solo 106 líneas añadidas y ninguna quitada; el
+  ask2 compuesto reproduce su archivo medido byte a
+  byte (b5f5f34a). En el árbol: el vecindario con la
+  calculadora y las sondas de desconfianza 531 de 531
+  y tipos en cero.
+- Corrida red1099: 8.064 pruebas, 10 fallos, el
+conjunto idéntico al de la 1098, tipos en cero.
