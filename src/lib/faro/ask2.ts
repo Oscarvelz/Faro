@@ -38911,6 +38911,68 @@ export function canonSeguro(raw: string, lang: Lang): string | null {
   return out && limpia(out) !== llano ? out : null;
 }
 
+/* RELEVO DE CLAUDE · FARO MISMO (2026-12-27): la pieza de las
+ * preguntas sobre la propia app, adjudicada en el frente 3 del
+ * relevo (segundo examen con frases nuevas, ella sola contra el
+ * motor: español 12 → 28 e inglés 20 → 26 de dentro, sin un falso
+ * suyo, y en español quita el único falso que el motor daba en su
+ * familia). La frase de la calle sobre cómo o dónde se hace algo en
+ * Faro se reescribe a la pregunta canónica de las doce que el motor
+ * sabe explicar — sin internet, importar, exportar, la copia, el
+ * idioma, la tasa, las remesas, las recompensas, los préstamos, los
+ * ahorros, el historial, anotar — y esa corre por la puerta de las
+ * formas canónicas. Lo que el motor no sabe explicar (borrar, el
+ * tema, la calculadora) la pieza también lo calla, como en su
+ * medida; con cifras, con otra petición dentro o con una palabra
+ * fuera de su vocabulario, calla igual. Si la frase ya es la
+ * canónica, no devuelve nada. */
+const FARO_VETO = /\b(?:cuant[oa]s?|how (?:much|many)|borr\w+|elimin\w+|delete|remove|edit\w*|correg\w+|corrij\w+|fix|deshac\w+|deshago|undo|tema|oscuro|dark|theme|calculadora|calculator|gratis|free|contrasena|password|categoria\w*|category|categories|rapido|faster|mas rapido|ultim[oa]|last|latest|pido|pedir|conseguir|consigo|get a loan|pagar|pago|pay|gasto mas|spend|ahorro mas|save more|voy|am i|mejor|better|quien|who|cuando|when|por que|why|guardan|guardados?|kept|stored|hoy|ayer|yesterday|pasado|porque|debo hacer|deberia|should)\b/;
+const FARO_COMO = /\b(?:como|donde|en que (?:parte|pantalla|lugar|sitio|seccion|menu)|a donde|how (?:do|can|would) (?:i|you|we)|how to|where|what (?:screen|page|section|menu)|which (?:screen|page|section|menu))\b/;
+const FARO_TABLA: Array<[string, RegExp, string, string]> = [
+  ["internet", /\b(?:sin (?:internet|conexion|wifi|red|datos|senal)|offline|without (?:an? )?(?:internet|connection|wifi|signal|data)|(?:necesit\w+|need) (?:an? )?(?:internet|wifi|conexion|connection)|requiere (?:internet|conexion))\b/, "¿Funciona sin internet?", "Does it work offline?"],
+  ["importar", /\b(?:import\w*|(?:sub(?:o|ir)|met(?:o|er)|carg(?:o|ar)|traigo|traer|paso|pasar|upload|bring in|load|pull in|get)(?: \w+){0,5} (?:banco|bank|estado de cuenta|statement))\b/, "¿Dónde importo del banco?", "Where do I import from the bank?"],
+  ["exportar", /\b(?:export\w*|(?:sac(?:o|ar)|descarg\w+|baj(?:o|ar)|pas(?:o|ar)|imprim\w+|download|print|get|save|turn)(?: \w+){0,5} (?:excel|pdf|csv|spreadsheet|hoja de calculo|archivo|file))\b/, "¿Cómo exporto mi libro?", "How do I export my book?"],
+  ["copia", /\b(?:respald\w+|copia de seguridad|copias de seguridad|backup|backups|back up|sincron\w+|sync\w*|otro (?:telefono|celular|aparato|dispositivo)|another (?:phone|device)|other (?:phone|device))\b/, "¿Cómo hago una copia de seguridad?", "How do I make a backup?"],
+  ["idioma", /\b(?:idioma|lengua|lenguaje|language|en (?:ingles|espanol)|(?:in|to|into) (?:spanish|english))\b/, "¿Cómo cambio el idioma?", "How do I change the language?"],
+  ["tasa", /\b(?:tasa|tipo de cambio|exchange rate|dollar rate|rate)\b/, "¿Dónde cambio la tasa?", "Where do I change the rate?"],
+  ["remesas", /\b(?:remesas?|remittances?)\b/, "¿Dónde veo mis remesas?", "Where do I see my remittances?"],
+  ["tarjetas", /\b(?:recompensas?|rewards?|cashback|puntos|points|tarjetas?|cards?)\b/, "¿Dónde veo mis recompensas?", "Where do I see my rewards?"],
+  ["prestamos", /\b(?:prestamos?|loans?)\b/, "¿Dónde veo mis préstamos?", "Where do I see my loans?"],
+  ["ahorros", /\b(?:ahorros?|ahorrado|savings?|i've saved|i have saved)\b/, "¿Dónde veo mis ahorros?", "Where do I see my savings?"],
+  ["historial", /\b(?:historial|history|(?:todos|todas|all)(?: \w+){0,3} (?:movimientos|transacciones|transactions|entries|movements))\b/, "¿Dónde veo el historial?", "Where do I see the history?"],
+  ["anotar", /\b(?:anot(?:o|ar)|apunt(?:o|ar)|registr(?:o|ar)|escrib(?:o|ir)|agreg(?:o|ar)|anad(?:o|ir)|log|record|write down|add|enter|jot down|note down)\b/, "¿Dónde anoto un gasto?", "How do I add an expense?"]];
+const FARO_LUGAR = /\b(?:veo|ver|miro|mirar|encuentro|encontrar|estan?|salen?|aparecen?|hallo|llego|llegar|abro|abrir|entro|show|shows|find|see|look|are|is|get to|open|view|check|live|screen|pantalla|parte|quedan|reviso|revisar)\b/;
+const FARO_NUEVO = /\b(?:anot\w+|apunt\w+|registr\w+|agreg\w+|anad\w+|log|record|add|write|enter|mando|mandar|envio|enviar|send|abono|abonar|meto|meter|guardo|guardar|put|move)\b/;
+const FARO_VOC = new Set(`a aca al alguna anoto anotar anade anado agrego agregar apunto apuntar ahi ahora aparato aparece aparecen aparezco app aplicacion archivo asi aqui bajar bajo banco buscar busco cambiar cambio cambiarle calculo celular cargar cargo cashback como compra compras compro con conexion copia copias credito csv cuenta cuentas cuales cual cosas dato datos de debo del descargar descargo desde descarga dispositivo dolar dolares donde el en encontrar encuentro entro envie es esa esta estan este estado escribir escribo excel espanol exportar exporto faro funciona gasto gastos ganado gente hacer hago hallo historial hoja idioma importar importo imprimir imprimo informacion ingles internet ingreso ingresos la las le lengua lenguaje libro libros linea llegar llego lo los lugar me menu meter meto mi mio miro mirar mis movimiento movimientos necesita necesito no nueva nuevo o otra otro para parte pantalla pasar paso pdf pero persona personas poder poner pongo por prestamo prestamos puedo puede puntos que quiero recompensa recompensas red registrar registro remesa remesas requiere respaldar respaldo revisar reviso sacar saco sale salen se seccion segura seguridad senal ser si sin sincronizar sincronizo sirve sitio son subir subo tarjeta tarjetas tasa telefono tener tengo tipo toda todas todo todos traer traigo transacciones trabaja un una usar usarlo uso usa va ver veo viejo vista wifi y ya ahorro ahorros ahorrado hoy seguir abro abrir banca actualizar actualizo ajusto ajustar fijar fijo
+ everything purchase purchases a able account add adding all an and another any app are as at back backup backups bank bring book books buy by can card cards cashback change changing check checking connection copy csv currency data device do does doing dollar download down english enter entries entry even excel exchange expense expenses export faro faro's file files find for from get go have history how i i've import in income info information internet into is it its jot language list live lives load loans loan log look make me menu money movements my need new note of offline on one open or other our out owe owed page paper pdf people person phone points print pull put rate rates record remittance remittances rewards reward run saved save savings saving screen section see set setting shows show signal somewhere spanish spreadsheet statement statements still switch sync syncing the them there these to transaction transactions turn up update upload use using view want what where which wifi with without work works would write you your different works safe down`.trim().split(/\s+/));
+const FARO_RODEO = /^(?:(?:a ver|mira|oye|hey|hola|hi|ok|okay|so|bueno|pues|porfa|porfavor|por favor|please|una pregunta|una consulta|quick question|disculpa|fijate|quiero saber|quisiera saber|necesito saber|ocupo saber|me gustaria saber|i want to know|i'd like to know|i need to know|let me know|can you tell me|could you tell me|me puedes decir|podrias decirme|puedes decirme|me dices|decime|dime|tell me|show me|muestrame|ensename|dame|give me|faro|and|y) )+/;
+export function canonFaroMismo(raw: string, lang: Lang): string | null {
+  const limpia = (s: string) => foldQ(s).replace(/’/g, "'").replace(/[¿?¡!.,;:«»"()]+/g, " ").replace(/\s+/g, " ").trim();
+  const base = limpia(raw);
+  const llano = (base + " ").replace(FARO_RODEO, "").trim() || base;
+  const es = lang === "es";
+  const t = ` ${llano} `;
+  const s = t.replace(/ (?:lo que (?:tengo|llevo) ahorrado|what i've saved|que debo|i owe) /g, (m) => (/ahorr|saved/.test(m) ? " ahorros " : " "));
+  if (/\d/.test(t)) return null;
+  const net = FARO_TABLA[0][1].test(s);
+  if (!FARO_COMO.test(s) && !(net && /\b(?:funciona|sirve|trabaja|necesit\w+|requiere|puedo|se puede|work|works|need|can|run|use)\b/.test(s))) return null;
+  if (FARO_VETO.test(s)) return null;
+  const raro = s.trim().split(/\s+/).filter((w) => w && !FARO_VOC.has(w));
+  if (raro.length) return null;
+  const h = FARO_TABLA.filter(([, re]) => re.test(s));
+  if (!h.length) return null;
+  const [de, , a, b] = h[0];
+  if (["remesas", "tarjetas", "prestamos", "ahorros"].includes(de)) {
+    if (FARO_NUEVO.test(s)) return null;
+    if (!FARO_LUGAR.test(s)) return null;
+    if (h.filter(([x]) => ["remesas", "tarjetas", "prestamos", "ahorros"].includes(x)).length > 1) return null;
+  }
+  if (de === "tasa" && !/\b(?:cambi\w+|pongo|poner|actualiz\w+|ajust\w+|fij\w+|change|set|update|put|adjust|switch)\b/.test(s)) return null;
+  if (de === "idioma" && !/\b(?:cambi\w+|pongo|poner|paso|pasar|change|switch|set|put|turn|esta|is|find|encuentro|get)\b/.test(s)) return null;
+  const out = es ? a : b;
+  return limpia(out) !== llano ? out : null;
+}
+
 export function canonAsesor(raw: string): string | null {
   const f = foldQ(raw).replace(/[¿¡]/g, "").replace(/\s+/g, " ").trim();
   for (const [re, to] of CANON_ASESOR) {
@@ -39002,6 +39064,18 @@ function answerBankQuestionCasa(
     if (sg) {
       const rs = answerBankQuestion(state, key, lang, names, sg, parseCtx, today, pin, mode, learned, convo, askFrame, self);
       if (rs.kind !== "unknown") return rs;
+    }
+  }
+  /* RELEVO DE CLAUDE · FARO MISMO (2026-12-27): la pregunta sobre la
+   * propia app corre en su forma canónica por la misma puerta; si
+   * esa no contesta, la original corre como siempre. Una sola
+   * vuelta. Su enganche va tras el de canonAsesor y detrás de los de
+   * ahorros y seguro cuando ya hayan aterrizado. */
+  {
+    const fm = canonFaroMismo(raw, lang);
+    if (fm) {
+      const rf = answerBankQuestion(state, key, lang, names, fm, parseCtx, today, pin, mode, learned, convo, askFrame, self);
+      if (rf.kind !== "unknown") return rf;
     }
   }
   const mem = memoryAnswer(state, lang, raw, today);

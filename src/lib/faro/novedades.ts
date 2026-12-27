@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1097",
+    date: "2026-12-27",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "El Asesor ya entiende más formas de preguntar cómo funciona Faro",
+      en: "The Advisor now understands more ways to ask how Faro works",
+    },
+    points: {
+      es: [
+        "Ya puedes preguntar «¿cómo importo mi libro?», «¿dónde pongo la tasa?» o «¿cómo anoto eso?» con tus palabras: el Asesor entiende la forma y te explica el paso con el dato de la app.",
+      ],
+      en: [
+        "You can now ask “how do I import my book?”, “where do I set the rate?” or “how do I note that?” in your own words: the Advisor understands the form and explains the step from the app itself.",
+      ],
+    },
+  },
+  {
     version: "1.3.1096",
     date: "2026-12-27",
     level: "menor",
