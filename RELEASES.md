@@ -10414,3 +10414,35 @@ día.
 Corrida red1092: 8.059 pruebas (las 4 nuevas de la
 cerca), 10 fallos, el conjunto idéntico al de la 1091,
 tipos en cero.
+
+
+## 1.3.1093 — El Asesor ya lee el libro que guardas en el Archivo (2026-12-27)
+
+Las especies 21 y 22 del traslado, el otro libro
+(entrega del Constructor; cerradas por el Corredor el
+2026-12-27: 48 de 50 cambian, 47 enteras y T8-0029 en
+el resto declarado de la costura del seguimiento). El
+lector nuevo lecOtroLibro lee los registros pasivos
+del Archivo sin mezclarlos con el libro vivo: la cifra
+del libro nombrado sale del registro, con su dueño y
+su mes; la suma y la comparación entre los dos libros
+sirven las dos cifras nombradas; el inventario dice
+qué libros hay; y el libro que no está aquí recibe su
+falta. La libreta cede a este lector el acto dictado
+con destino a otro libro. Solo lee, no escribe.
+
+- ask2.ts: fusión a tres vías contra la base declarada
+  (28a4549b), sin conflictos; el residuo contra el
+  ask2 entregado son solo los asientos que su línea no
+  trae (las manos y las especies 8 y 10, 46 líneas) y
+  contra el vivo anterior, solo su delta medido en la
+  admisión (146 líneas). ask2 compuesto: 84e50304.
+- libreta.ts por copia cotejada (su base era el vivo
+  byte a byte): 20bb5079. otro-libro.test.ts NUEVO, a
+  su huella (2df03722); modos-ola12.test.ts: solo la
+  línea del censo del lector nuevo. En el árbol: grupo
+  del frente 40 de 40; modos-ola12 con solo sus tres
+  fallos en pie adjudicados, tipos en cero.
+
+Corrida red1093b: 8.064 pruebas, 10 fallos, el conjunto
+idéntico al de la 1092, tipos en cero.
