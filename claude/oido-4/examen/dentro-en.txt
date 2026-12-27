@@ -1,0 +1,100 @@
+# frase | tiempo | nombre | libro
+= gasto
+what sum left my wallet in December? | in December
+how much have clothes cost me in January? | in January | clothes | S1
+= entro
+how much money did I grab in January? | in January
+what amount has come my way this month? | this month
+= fuentes
+which pockets does what I earn come out of?
+= fuente-mayor
+which gig leaves me the most cash?
+= cobros
+over how many payments did I get what I earned in January? | in January
+= gastos
+how many times did money leave my wallet in December? | in December
+= parte
+of everything I earn, how much does honey sales put in? | | Honey sales | S4
+how important is sewing to my income? | | Sewing | S1
+= fuente-menor
+what was the skimpiest payment I received?
+which of my incomes was the teeniest?
+= enque
+which category is sucking my wallet dry?
+= mayor
+what purchase emptied my pocket in January? | in January
+= mes-caro
+which month left me flat broke from spending?
+= mes-barato
+which month did I spend next to nothing?
+= dia-caro
+what day did the most money get away from me in January? | in January
+on which date did I make my craziest expense?
+= dias-sin
+how many days did I go blank, buying nothing, in December? | in December
+how many days was I good and didn't spend in January? | in January
+= racha
+what's the most I've held out without letting go of a dollar?
+what's my record of days in a row without paying for anything?
+= compra
+how much do I drop each time I buy something?
+what size do my payments tend to be?
+= media-mes
+how much money do I need a month to live the way I live?
+= media-semana
+how much vanishes in expenses each week?
+= dias-quedan
+how much does the month still have in it, in days?
+in how many days do we run out of February?
+= queda
+how much do I have to spare for spending from here to the 28th?
+once the bills are paid, what money do I have free?
+= siempre
+am I flying off the handle with my expenses?
+am I spending like crazy or is it the usual?
+= cierre
+at this spending trot, what do I finish the month with?
+how does month end look if I keep spending the same?
+= debo
+how far in debt am I?
+= me-deben
+how much of my cash is out there on loan?
+= falta
+what payments am I behind on or still have pending this month?
+which bills haven't I covered yet?
+= proximo
+which bill lands on me first?
+what do I have to pay that's up next?
+= ultimo
+what was the last thing I reached into my wallet for?
+when did I last buy coffee? | | coffee | S2
+= balance
+does what I earn stretch to what I spend?
+in January, did I earn more than went out? | in January
+= porque
+what puffed up my expenses so much in January? | in January
+what's behind my spending such a ton in December? | in December
+= compara
+have I spent less than at this point last month?
+did my expenses climb against the previous month?
+= tope
+what's the most I can spend today without going over?
+how much a day do I have to stretch my money to?
+= tengo
+what does all my money amount to?
+how much cash do I add up to across everything I have?
+= resumen
+give me a review of my accounts for December | in December
+how did January look money-wise? | in January
+= finde
+does more cash leave on Saturday and Sunday?
+do I spend differently on the weekend?
+= repetido
+is any purchase written down in duplicate?
+did a double expense slip in?
+= recorte
+where do I start bringing my expenses down?
+which expense can I spare myself?
+= pagado
+is the internet already paid off? | | internet | S1
+am I done with the phone bill yet? | | phone | S2

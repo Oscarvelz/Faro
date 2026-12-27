@@ -1,0 +1,100 @@
+# frase | tiempo | nombre | libro
+= gasto
+¿qué suma se me fue de la billetera en diciembre? | en diciembre
+¿cuánto me ha costado la ropa en enero? | en enero | ropa | N1
+= entro
+¿cuánta plata agarré en enero? | en enero
+¿qué monto me ha caído este mes? | este mes
+= fuentes
+¿de qué bolsillo sale lo que gano?
+= fuente-mayor
+¿cuál chamba me deja más billete?
+= cobros
+¿en cuántas veces me repartieron lo que cobré en enero? | en enero
+= gastos
+¿cuántas salidas de plata hice en diciembre? | en diciembre
+= parte
+de todo lo que cobro, ¿cuánto pone la miel? | | Miel | N4
+¿qué tan importante es la costura en mis ingresos? | | Costura | N2
+= fuente-menor
+¿cuál fue el pago más raquítico que recibí?
+¿qué cobro mío fue el más chiquitito?
+= enque
+¿cuál categoría me está chupando la cartera?
+= mayor
+¿qué compra me vació el bolsillo en enero? | en enero
+= mes-caro
+¿qué mes me dejó en la lona de tanto gastar?
+= mes-barato
+¿cuál fue el mes en que gasté poquitito?
+= dia-caro
+¿qué día se me escapó más plata en enero? | en enero
+¿en cuál fecha hice el gasto más loco?
+= dias-sin
+¿cuántos días pasé en blanco, sin comprar nada, en diciembre? | en diciembre
+¿cuántos días me porté bien y no gasté en enero? | en enero
+= racha
+¿cuánto es lo máximo que he aguantado sin soltar un peso?
+¿cuál es mi récord de días corridos sin pagar nada?
+= compra
+¿cuánto se lleva cada compra mía, más o menos?
+¿de qué tamaño suelen ser mis pagos?
+= media-mes
+¿cuánta plata necesito al mes para vivir como vivo?
+= media-semana
+¿cuánto se me esfuma cada semana en gastos?
+= dias-quedan
+¿cuánto le cuelga todavía al mes, en días?
+¿en cuántos días se nos acaba febrero?
+= queda
+¿cuánto me sobra para gastar de aquí al 28?
+después de pagar los recibos, ¿qué plata me queda libre?
+= siempre
+¿me estoy volando con los gastos?
+¿ando gastando como loco o lo de siempre?
+= cierre
+a este trote de gasto, ¿con qué termino el mes?
+¿cómo pinta el cierre del mes si sigo gastando igual?
+= debo
+¿de qué tamaño es la deuda que cargo?
+= me-deben
+¿cuánta plata mía anda prestada por ahí?
+= falta
+¿qué pagos traigo atrasados o pendientes este mes?
+¿qué recibos no he cubierto aún?
+= proximo
+¿cuál recibo me cae encima primero?
+¿qué me toca pagar ahorita que sigue?
+= ultimo
+¿en qué fue lo último que metí la mano a la cartera?
+¿cuándo compré fruta por última vez? | | fruta | N2
+= balance
+¿lo que gano alcanza para lo que gasto?
+en enero, ¿gané más de lo que se me fue? | en enero
+= porque
+¿qué infló tanto mis gastos en enero? | en enero
+¿a qué se debe que haya gastado tantísimo en diciembre? | en diciembre
+= compara
+¿llevo gastado menos que a estas alturas del mes pasado?
+¿mis gastos subieron contra el mes anterior?
+= tope
+¿cuánto es lo más que puedo gastar hoy sin pasarme?
+¿a cuánto por día tengo que estirar la plata?
+= tengo
+¿a cuánto asciende toda mi plata?
+¿cuánto dinero junto entre todo lo que tengo?
+= resumen
+dame un repaso de mis cuentas de diciembre | en diciembre
+¿cómo pintó enero con el dinero? | en enero
+= finde
+¿se me va más plata sábado y domingo?
+¿gasto distinto el fin de semana?
+= repetido
+¿hay alguna compra anotada por duplicado?
+¿se me coló un gasto doble?
+= recorte
+¿por dónde empiezo a bajarle a los gastos?
+¿qué gasto me puedo ahorrar?
+= pagado
+¿ya quedó pagado el internet? | | internet | N1
+¿ya salí del recibo del agua? | | agua | N3

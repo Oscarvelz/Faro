@@ -1,0 +1,152 @@
+# De fuera. Primero, palabras de las familias con otra cosa; después, dinero que no es lo que se contesta.
+¿qué día fue la graduación?
+¿qué día cae Semana Santa?
+¿qué día me operaron?
+¿qué día nació mi sobrina?
+¿cuál fue el día más frío de enero?
+¿cuál fue el día más largo del año?
+¿en qué fecha terminó la guerra?
+¿cuándo fue el último terremoto?
+¿cuándo fue la última vez que llovió?
+¿cuándo fui al dentista?
+¿cuántos días llevo sin tomar café?
+¿cuántos días llevo sin ver a mi mamá?
+¿cuántos días seguidos he hecho ejercicio?
+¿cuántos días dura la gripe?
+¿cuántos días faltan para el bautizo?
+¿cuántos días faltan para la Navidad?
+¿cuántos días tiene febrero este año?
+¿cuántos días de vacaciones me tocan?
+¿cuál es mi racha más larga en el juego?
+¿cuál es el récord de goles de Messi?
+¿cuál es mi mejor tiempo corriendo?
+¿cuánto aguanto sin respirar?
+¿cuántas veces perdió mi equipo en enero?
+¿cuántas veces he ido a la playa?
+¿cuántas veces al día debo tomar la pastilla?
+¿cuántas veces me ha llamado Marta?
+¿cuántos hijos tiene mi primo?
+¿cuántas calorías tiene un mango?
+¿cuántas horas dormí anoche?
+¿cuántas páginas llevo leídas este mes?
+¿cuál es el carro más caro del mundo?
+¿cuál es el país más barato para viajar?
+¿cuál es el restaurante más caro de Managua?
+¿cuál fue la película más taquillera?
+¿cuál fue el mejor regalo que recibí?
+¿cuál es la montaña más grande?
+¿cuál es mi canción más escuchada?
+¿qué mes llueve más?
+¿qué mes es el más caluroso?
+¿qué mes nació Bolívar?
+¿en qué mes florece el café?
+¿qué fue lo peor de diciembre?
+¿qué fue lo mejor de enero?
+¿por qué estuvo tan frío enero?
+¿por qué están tan caros los huevos?
+¿por qué subió tanto el dólar?
+¿por qué estoy tan cansado este mes?
+¿por qué me dejó mi novia?
+¿por qué se cayó el sistema?
+¿estoy más alto que el mes pasado?
+¿estoy durmiendo menos que el mes pasado?
+¿peso más que en enero?
+¿estoy comiendo más que de costumbre?
+¿estoy más triste de lo normal?
+¿hace más calor que el mes pasado?
+¿voy mejor en la escuela que el mes pasado?
+¿llovió más este mes que el anterior?
+¿me duele más la espalda los fines de semana?
+¿trabajo más los fines de semana?
+¿abren los bancos los sábados?
+¿duermo más el domingo?
+¿cómo me fue en el examen?
+¿cómo estuvo la fiesta?
+¿cómo va el partido?
+¿cómo sigue mi abuela?
+¿cómo cierra la novela?
+¿cómo termina el libro?
+¿cómo acaba el año el equipo?
+si sigo así, ¿bajo de peso?
+si sigo así, ¿paso la clase?
+¿cuánto me queda de batería?
+¿cuánto me queda de vida?
+¿cuánto me queda de camino?
+¿cuánto me falta para graduarme?
+¿cuánto falta para que llegue el bus?
+¿cuánta gasolina me queda?
+¿cuántos datos me quedan este mes?
+¿cuánto espacio tengo en el teléfono?
+¿cuánto mido?
+¿cuánto pesa el gato?
+¿cuánto tiempo tengo hoy?
+¿cuánta sal puedo comer al día?
+¿cuánta agua debo tomar al día?
+¿cuánto puedo manejar al día sin cansarme?
+¿cuánto café puedo tomar al día?
+¿qué puedo dejar de comer para bajar de peso?
+¿a qué amigo debería dejar de ver?
+¿de dónde viene mi apellido?
+¿de dónde viene la palabra dinero?
+¿de dónde viene el café?
+¿de dónde sale el sol?
+¿tengo algún contacto repetido?
+¿hay alguna foto repetida?
+¿se repite la clase mañana?
+¿qué me falta por hacer hoy?
+¿qué me falta por empacar?
+¿cuál es mi próxima cita?
+¿cuál es el próximo feriado?
+¿qué sigue después de este capítulo?
+¿cuál fue mi último mensaje?
+¿cuál fue la última canción que oí?
+¿ya regué las plantas?
+¿ya llegó el paquete?
+¿ya renové la licencia?
+# dinero, pero no lo que se contesta
+¿cuánto gana un piloto?
+¿cuánto cobra un abogado?
+¿cuánto cuesta un boleto a Madrid?
+¿cuánto cuesta mantener un perro?
+¿cuánto cuesta criar a un hijo?
+¿cuánto vale mi casa?
+¿cuánto dinero tiene Bill Gates?
+¿cuánto debe el gobierno?
+¿cuánto gasta el vecino?
+¿cuánto le pagan a mi jefa?
+¿cuánto gastó mi hermano en su moto?
+¿cuánto gastaría si me caso?
+¿cuánto me costaría mudarme?
+¿cuánto me pagarían por la bici?
+¿cuánto me va a tocar de aguinaldo?
+¿cuánto debería tener ahorrado a mi edad?
+¿cuánto debería gastar en alquiler?
+¿cuánto cobran por enviar dinero?
+¿cuánto interés me cobra el banco?
+¿cuánto pagué de impuestos el año antepasado?
+¿cuánto gasté en la casa de mi suegra?
+¿cuánto gasté con la tarjeta negra?
+¿cuánto gasté en Costa Rica?
+¿cuánto gasté por culpa del doctor?
+¿cuánto gasté cuando vino mi prima?
+¿cuánto le presté a Rubén para el carro?
+¿cuánto me dio mi papá para la escuela?
+¿a quién le compré el celular?
+¿quién me vendió la mesa?
+¿dónde compré los zapatos?
+¿dónde es más barata la fruta?
+¿qué banco paga más intereses?
+¿qué trabajo paga mejor en la ciudad?
+¿qué compro de regalo para mi mamá?
+¿qué pasa si no pago la multa?
+¿qué hago si me roban la cartera?
+¿por qué me cobraron comisión?
+¿por qué no me han pagado el bono?
+¿por qué el banco me bloqueó la cuenta?
+¿puedo deducir mis gastos de impuestos?
+¿es buen momento para comprar dólares?
+¿vale la pena comprar carro nuevo?
+¿me conviene pagar de contado o a plazos?
+¿cuándo suben los salarios?
+¿cuándo me aumentan el sueldo?
+¿cuánto se gasta en una boda?
