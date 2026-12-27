@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1089",
+    date: "2026-12-27",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "El Asesor asienta y responde en el mismo mensaje",
+      en: "The Advisor settles and answers in the same message",
+    },
+    points: {
+      es: [
+        "El Asesor ya asienta y responde en el mismo mensaje: «gasté 230 en despensa y gasté 95 en gasolina, ¿cuánto llevo gastado este mes?» presenta los dos gastos para confirmar y contesta la pregunta con lo ya asentado, nombrando aparte lo que acabas de dictar.",
+      ],
+      en: [
+        "The Advisor now settles and answers in the same message: \"I spent 230 on groceries and 95 on gas, how much have I spent this month?\" shows both expenses for you to confirm and answers the question with what is already settled, naming separately what you just dictated.",
+      ],
+    },
+  },
+  {
     version: "1.3.1088",
     date: "2026-12-27",
     level: "grande",

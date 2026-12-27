@@ -50,6 +50,7 @@ import { bookMode, readAdvisor, type BookMode } from "./advisor.ts";
 import { actoAEnmendar, actoDelDictado, alPreguntar, completarPregunta, enmiendaDe, esAfirmacion, esNegacion, esPreguntaCompleta, responderDelActo, veredictoAsentado, veredictoConfirmacion, veredictoEnmienda, veredictoFaltaEdad, veredictoFaltaSoltado, veredictoSoltado, type SesionHilo } from "./libreta.ts";
 import { manoPara } from "./manos.ts";
 import { cabezaOidoVota } from "./cabeza-oido.ts";
+import { esEmisionMixta } from "./mixta.ts";
 import { cabezaCiudadanoLista, cabezaCiudadanoResuelve, type CiudadanoLibro } from "./cabeza-ciudadano.ts";
 import { cabezaFormaVota } from "./cabeza-forma.ts";
 import { cabezaFamiliaSegundaVota } from "./cabeza-familia-segunda.ts";
@@ -41248,7 +41249,20 @@ function answerSingle(
 // mientras el motor de respuestas sigue estricto. Su consistencia con
 // el motor la cerca el banco: donde el motor responde con familia, el
 // oído no puede nombrar otra.
+/* LA EMISIÓN MIXTA (especie 8 del libro nuevo, 2026-12-26):
+ * el turno que trae actos asentables y una pregunta en el
+ * mismo respiro no es una pregunta pura para el enrutado:
+ * si el clasificador lo da por pregunta, el relato nunca
+ * corre y los actos se pierden; la forma mixta (mixta.ts)
+ * lo manda al camino del relato, que parte la emisión,
+ * asienta los actos y compone la respuesta de la pregunta
+ * en el eco. La familia queda la que la tabla computa. */
 export function classifyBankQuestion(raw: string): { isQuestion: boolean; family: BankFamilyId | "aprendizaje" | null } {
+  const r = classifyBankQuestionBase(raw);
+  if (r.isQuestion && esEmisionMixta(raw)) return { isQuestion: false, family: r.family };
+  return r;
+}
+function classifyBankQuestionBase(raw: string): { isQuestion: boolean; family: BankFamilyId | "aprendizaje" | null } {
   const folded = normalizeEs(repairGateTypos(foldQ(raw)));
   /* LAS CURAS DEL ASESOR · C1 (2026-12-22): «como» pegado a una
    * cifra, en una frase con verbo de gasto o pago en pasado, es la

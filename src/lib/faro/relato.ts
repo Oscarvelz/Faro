@@ -37,7 +37,8 @@ import { cardsOf } from "./cards.ts";
 import { lentOf, lentState, personKey } from "./debts.ts";
 import { loansOf, loanState } from "./loans.ts";
 import { duesWindow } from "./dues.ts";
-import { lineDate, normalizeEs, parseWordNumber, repairAgentText } from "./ask2.ts";
+import { answerBankQuestion, lineDate, normalizeEs, parseWordNumber, repairAgentText } from "./ask2.ts";
+import { partirEmisionMixta } from "./mixta.ts";
 import { marcaConfigurar, marcaEditar } from "./orden.ts";
 import { displayName, type makeNamer } from "./defaults.ts";
 import { foldQ } from "./lexicon.ts";
@@ -2054,6 +2055,89 @@ function reescribirPeticion(folded: string): string {
   return folded;
 }
 
+/* LA EMISIÓN MIXTA · la composición (especie 8, 2026-12-26).
+ * Parte el turno, asienta los actos por el camino entero
+ * del relato y contesta la pregunta por el banco. Devuelve
+ * null cuando la forma no es la mixta o alguna parte no se
+ * sostiene; devuelve el silencio del relato cuando la
+ * pregunta, sola, no la contesta el banco — así la cascada
+ * oye el turno entero como siempre (la conversión que cita
+ * la cifra de los actos es el espécimen). */
+let mixtoSeq = 0;
+function intentarMixto(
+  state: LedgerState, key: string, lang: Lang, names: Namer, raw: string, today: string,
+): RelatoResult | null {
+  const p = partirEmisionMixta(raw);
+  if (!p.pregunta) return null;
+  /* La parte es pregunta si trae su cabeza interrogativa:
+   * el clasificador no oye la pregunta inglesa sin signo
+   * (su ceguera en pie, la que el marco suple por su lado),
+   * y la parte pegada la trae sin signo; la guarda de
+   * verdad es la respuesta del banco, abajo — si no
+   * contesta, la pieza cede el turno entero. */
+  if (!/^\s*¿?\s*(?:cu[aá]nto|cu[aá]l|c[oó]mo|qu[eé]|cu[aá]ndo|d[oó]nde|how much|how many|what|how)\b/i.test(p.pregunta)) return null;
+  const actos = parseRelato(state, key, lang, names, p.actos, today);
+  if (actos.kind !== "drafts" || actos.drafts.length === 0) return null;
+  const ctx = {
+    ledger: state, lang, today, display: state.settings?.display ?? "USD",
+    makeId: () => `mixta-${++mixtoSeq}`, now: `${today}T12:00:00.000Z`,
+  } as unknown as Parameters<typeof answerBankQuestion>[5];
+  const r1 = answerBankQuestion(state, key, lang, names, p.pregunta, ctx, today);
+  if (r1.kind !== "answer") return { kind: "unknown", figures: [] };
+  /* La respuesta con los actos ya asentados: el mismo
+   * banco sobre una copia del libro con los borradores
+   * como líneas. Solo con gastos e ingresos — el mover,
+   * el abono y el préstamo se asientan por sus propios
+   * caminos y su «con ellos» no se compone aquí. */
+  let conEllos: string | null = null;
+  if (actos.drafts.every((d) => d.op === "gasto" || d.op === "ingreso")) {
+    try {
+      const copia = structuredClone(state) as LedgerState;
+      actos.drafts.forEach((d, i) => {
+        const mk = d.date.slice(0, 7);
+        (copia.months[mk] ??= { lines: [] }).lines.push({
+          id: `mixta-${i}`, monthKey: mk, currency: d.currency, active: true, bookedOn: d.date,
+          subId: d.subId ?? "", kind: d.op === "ingreso" ? "income-variable" : "expense-variable",
+          amountMinor: d.amountMinor, concept: d.concept, categoryId: d.categoryId ?? "",
+        } as Line);
+      });
+      const r2 = answerBankQuestion(copia, key, lang, names, p.pregunta, ctx, today);
+      if (r2.kind === "answer" && r2.verdict !== r1.verdict) conEllos = r2.verdict;
+    } catch { /* sin la segunda respuesta, la primera basta */ }
+  }
+  const porMoneda = new Map<string, number>();
+  for (const d of actos.drafts) porMoneda.set(d.currency, (porMoneda.get(d.currency) ?? 0) + d.amountMinor);
+  const sumas = [...porMoneda.entries()].map(([c, m]) => formatMoney(m, c as Currency, lang)).join(" + ");
+  const conceptos = [...new Set(actos.drafts.map((d) => d.concept))].join(", ");
+  const n = actos.drafts.length;
+  /* Si la pregunta es por un concepto que el turno acaba
+   * de dictar, el aparte nombra la suma dictada de ese
+   * concepto (la forma del bien según la clave del juez). */
+  const pregPlegada = p.pregunta.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  const delConcepto = new Map<string, { suma: Map<string, number> }>();
+  for (const d of actos.drafts) {
+    const c = d.concept.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+    if (c && pregPlegada.includes(c)) {
+      const e = delConcepto.get(d.concept) ?? { suma: new Map<string, number>() };
+      e.suma.set(d.currency, (e.suma.get(d.currency) ?? 0) + d.amountMinor);
+      delConcepto.set(d.concept, e);
+    }
+  }
+  const fraseConcepto = [...delConcepto.entries()].map(([concepto, e]) => {
+    const s = [...e.suma.entries()].map(([c, m]) => formatMoney(m, c as Currency, lang)).join(" + ");
+    return L(lang, `De lo dictado, ${s} es de ${concepto}.`, `Of what you dictated, ${s} is ${concepto}.`);
+  }).join(" ");
+  const aparte = L(lang,
+    `Aparte, me dictaste ${n} ${n === 1 ? "movimiento" : "movimientos"} por ${sumas} (${conceptos}) que están por confirmar: no entran en esa cifra.`,
+    `Separately, you dictated ${n} ${n === 1 ? "movement" : "movements"} for ${sumas} (${conceptos}) that are awaiting confirmation: they are not in that figure.`)
+    + (fraseConcepto ? ` ${fraseConcepto}` : "");
+  const conFrase = conEllos
+    ? " " + L(lang, `Contando los que acabas de dictar: ${conEllos}`, `Counting the ones you just dictated: ${conEllos}`)
+    : "";
+  const eco = `${r1.verdict}${r1.note ? ` ${r1.note}` : ""}\n\n${aparte}${conFrase} ${L(lang, "¿Lo asiento así?", "Shall I post it like this?")}`;
+  return { kind: "drafts", drafts: actos.drafts, echo: eco, figures: actos.figures, projected: actos.projected };
+}
+
 /* LOS LECTORES EN SOMBRA (❄️, asiento 2026-12-20): los
  * lectores de cuotas, transferencias y día de pago
  * leen la frase entera a la salida del relato y su
@@ -2104,6 +2188,24 @@ export function parseRelato(
         return { ...cabeza, echo: `${cabeza.echo}\n\n${aviso}` };
       }
     }
+  }
+  /* LA EMISIÓN MIXTA (especie 8 del libro nuevo, 2026-12-26):
+   * el turno trae actos y una pregunta en el mismo respiro.
+   * El clasificador lo manda a este camino (la forma mixta
+   * no es pregunta pura para el enrutado) y aquí se parte:
+   * los actos se asientan como siempre y la pregunta se
+   * contesta sobre el libro asentado, con los actos
+   * nombrados aparte como lo que son — borradores por
+   * confirmar que no entran en la cifra — y la respuesta
+   * que saldría con ellos ya asentados. Si alguna de las
+   * dos partes no se sostiene, la pieza cede: la pregunta
+   * que el banco no contesta sobre su parte sola devuelve
+   * el silencio del relato y la cascada oye el turno entero
+   * como siempre; la parte de actos sin borradores deja el
+   * camino ordinario intacto. */
+  if (!forced) {
+    const mix = intentarMixto(state, key, lang, names, raw, today);
+    if (mix) return mix;
   }
   const rInterno = parseRelatoInterno(state, key, lang, names, raw, today, forced);
   /* LA ALZA DEL LECTOR DE DEUDAS (piloto de familia,
