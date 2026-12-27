@@ -24173,7 +24173,18 @@ function confirmacionAnswer(c: Ctx, folded: string, raw: string): BankResult | n
   const UNITW = "(?:horas?|minutos?|días?|dias?|semanas?|meses?|años?|anos?|hours?|minutes?|days?|weeks?|months?|years?)";
   const rawSinTiempo = raw
     .replace(new RegExp(`\\bhace\\s+${NUMW}\\s+${UNITW}\\b`, "gi"), "hace tantos")
-    .replace(new RegExp(`\\b${NUMW}\\s+${UNITW}\\s+ago\\b`, "gi"), "some time ago");
+    .replace(new RegExp(`\\b${NUMW}\\s+${UNITW}\\s+ago\\b`, "gi"), "some time ago")
+    /* ESPECIE 10 DEL LIBRO NUEVO (2026-12-26): LA CANTIDAD DE
+     * LA VENTANA TAMPOCO ES DINERO — «how much did I spend in
+     * the last 2 months?» leía el 2 como una cifra afirmada y
+     * la pregunta llana salía corregida («it was $6,110, not
+     * $2»): el número cuenta la ventana, como el de «hace 3
+     * días», y la pregunta es de la historia, que la contesta
+     * con esa misma ventana. Se borra de lo que esta familia
+     * lee; un monto afirmado fuera de la ventana («gasté $50
+     * en los últimos 2 meses, ¿verdad?») queda intacto. */
+    .replace(new RegExp(`\\blast\\s+${NUMW}\\s+${UNITW}\\b`, "gi"), "last lapso")
+    .replace(new RegExp(`\\b(ultimos|ultimas|pasados|pasadas)\\s+${NUMW}\\s+${UNITW}\\b`, "gi"), "ese lapso");
   /* HISTORIA (Regla de 50, 2026-12-03): LA VARA Y LA FECHA TAMPOCO
    * SON UNA AFIRMACIÓN — la misma doctrina de la cantidad de
    * tiempo, sobre las otras dos cantidades que no afirman un total:

@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1090",
+    date: "2026-12-27",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "El Asesor contesta la ventana que le pides en inglés",
+      en: "The Advisor answers the window you ask for in English",
+    },
+    points: {
+      es: [
+        "El Asesor ya contesta la ventana que le pides en inglés: «how much did I spend in the last 2 months?» recibe el gasto de esos dos meses, sin corregirte una cifra que no dijiste.",
+      ],
+      en: [
+        "The Advisor now answers the window you ask for in English: \"how much did I spend in the last 2 months?\" gets the spending of those two months, without correcting you on a figure you never said.",
+      ],
+    },
+  },
+  {
     version: "1.3.1089",
     date: "2026-12-27",
     level: "menor",
