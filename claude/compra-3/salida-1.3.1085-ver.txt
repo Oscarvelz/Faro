@@ -1,0 +1,28 @@
+en 1 motor               {"mudo":16,"falso":9,"bien":4,"otra pregunta":1}
+en 2 regresos-2          {"mudo":12,"falso":6,"bien":7,"falta el sí":4,"otra pregunta":1}
+en 3 con esto            {"bien":30}
+en 5 ahora               {"bien":3}
+en 5 costos              {"bien":3}
+en 5 dospor              {"bien":3}
+en 5 incluido            {"bien":3}
+en 5 mitad               {"bien":3}
+en 5 orden               {"bien":3}
+en 5 primera             {"bien":3}
+en 5 rebajada            {"bien":3}
+en 5 sesiones            {"bien":3}
+en 5 tarifas             {"bien":3}
+en 6 trampas             {"igual":24}
+es 1 motor               {"falso":17,"mudo":8,"bien":5}
+es 2 regresos-2          {"falso":9,"bien":10,"mudo":7,"falta el sí":4}
+es 3 con esto            {"bien":30}
+es 5 ahora               {"bien":3}
+es 5 costos              {"bien":3}
+es 5 dospor              {"bien":3}
+es 5 incluido            {"bien":3}
+es 5 mitad               {"bien":3}
+es 5 orden               {"bien":3}
+es 5 primera             {"bien":3}
+es 5 rebajada            {"bien":3}
+es 5 sesiones            {"bien":3}
+es 5 tarifas             {"bien":3}
+es 6 trampas             {"igual":24}
