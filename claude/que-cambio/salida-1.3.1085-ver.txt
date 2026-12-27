@@ -1,0 +1,21 @@
+ ! S2 what's my smallest category? | mudo: unknown | motor: unknown
+en 1 motor               {"otra pregunta":16,"bien":1,"mudo":13}
+en 2 antes               {"otra pregunta":17,"bien":3,"mudo":10}
+en 3 con esto            {"bien":29,"mudo":1}
+en 5 baja                {"bien":8}
+en 5 cambio              {"bien":4}
+en 5 chica               {"mudo":1,"bien":4}
+en 5 lista-baja          {"bien":2}
+en 5 lista-sube          {"bien":2}
+en 5 sube                {"bien":9}
+en 6 trampas             {"igual":22}
+es 1 motor               {"otra pregunta":18,"mudo":11,"falso":1}
+es 2 antes               {"otra pregunta":17,"mudo":12,"falso":1}
+es 3 con esto            {"bien":30}
+es 5 baja                {"bien":8}
+es 5 cambio              {"bien":4}
+es 5 chica               {"bien":5}
+es 5 lista-baja          {"bien":2}
+es 5 lista-sube          {"bien":2}
+es 5 sube                {"bien":9}
+es 6 trampas             {"igual":22}
