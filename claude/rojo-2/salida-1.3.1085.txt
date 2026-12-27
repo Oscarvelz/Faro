@@ -1,0 +1,10 @@
+en 1 motor               {"falso":31,"mudo":9}
+en 2 antes               {"bien":3,"mudo":9,"falso":28}
+en 3 con esto            {"bien":29,"mudo":2,"falso":9}
+en 5 compra              {"bien":29,"mudo":2,"falso":9}
+en 6 trampas             {"igual":49,"cambia":1}
+es 1 motor               {"falso":37,"mudo":3}
+es 2 antes               {"bien":10,"mudo":3,"falso":27}
+es 3 con esto            {"bien":34,"mudo":1,"falso":5}
+es 5 compra              {"bien":34,"mudo":1,"falso":5}
+es 6 trampas             {"igual":50}

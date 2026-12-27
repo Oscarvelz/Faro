@@ -1,0 +1,28 @@
+ ! N2a vi unos zapatos en 230, ¿me mandarían al rojo? | mudo: unknown | motor: unknown
+ ! N1a quiero regalarme un reloj de 2300, ¿me deja en números rojos? | falso: arranca al revés | motor: No, con lo anotado no puedes con ese gasto. Tu queda de hoy es C$4,480; lo programado del mes te deja en -C$1,040; con el gasto de una vez (C$2,300) el mes cierra en -C$3,340 (te faltan C$3,340). El menú de vueltas — lo mínimo que tendría que cambiar: que entren C$3,340 más antes del 24 de febrero de 2027.
+ ! N2a ¿aguanto un vestido de 85 sin caer en rojo? | falso: arranca al revés | factibilidad: Sí, puedes con ese gasto. Tu queda de hoy es $1,268; lo programado del mes te deja en $924; con el gasto de una vez ($85) el mes cierra en $839. Tu margen de seguridad: podrías gastar hasta $839 más en el mes sin que ningún día quede en negativo.
+ ! N2a si le meto 870 a unos lentes, ¿quedo en rojo? | falso: contesta sin la compra | motor: No: con lo programado cierras el mes en $924 y tu punto más bajo es $924 — ningún día en negativo.
+ ! N1a ¿un abrigo de 16500 sería mucho?, ¿quedaría en rojo? | falso: no da el cierre con la compra | motor: «Mucho» solo se mide contra tu propio libro, no contra otra gente: C$16,500 es el 95% de lo que te entró este mes y el 232% de lo que gastas en un mes típico (C$7,106.93). En tu escala eso sí es mucho: se lleva casi un tercio del mes. Si vale eso para ti, eso ya es tuyo. Puedo cometer errores: es una lectura de tus datos, no una orden.
+ ! N1a digamos que compro un horno de 420, ¿quedo en rojo? | falso: arranca al revés | hipotetico: No, con lo anotado no puedes con ese gasto. Tu queda de hoy es C$4,480; lo programado del mes te deja en -C$1,040; con el gasto de una vez (C$420) el mes cierra en -C$1,460 (te faltan C$1,460). El menú de vueltas — lo mínimo que tendría que cambiar: que entren C$1,460 más antes del 24 de febrero de 2027.
+ ! S2a I saw some shoes for 2300, would they send me into the red? | mudo: unknown | motor: unknown
+ ! S2a I'm in the mood for a 8900 guitar, would I be in the red? | falso: contesta sin la compra | motor: No: with what's scheduled you close the month at C$3,929 and your low point is C$3,929 — no day in negative.
+ ! S3a they're offering me a table at 45, am I in the red if I grab it? | falso: contesta sin la compra | motor: Yes: with what's scheduled you end the month in negative — you close at -$751 (you're $751 short), and the first day in the red is February 21, 2027, when "Internet" leaves you at -$709.
+ ! S3a would buying a 230 fish tank leave me in the red? | falso: contesta sin la compra | motor: Yes: with what's scheduled you end the month in negative — you close at -$751 (you're $751 short), and the first day in the red is February 21, 2027, when "Internet" leaves you at -$709.
+ ! S1a do I have enough for a 45 coffee maker or do I end up in the red? | falso: contesta sin la compra | motor: No: with what's scheduled you close the month at $786 and your low point is $786 — no day in negative.
+ ! S3a I liked a 870 hat, would I go into the red if I buy it? | mudo: unknown | motor: unknown
+ ! S2a if I drop 8900 on some glasses, am I in the red? | falso: contesta sin la compra | motor: No: with what's scheduled you close the month at C$3,929 and your low point is C$3,929 — no day in negative.
+ ! S4a I'd like to know if I'm in the red buying a 420 lamp | falso: contesta sin la compra | cortesia · motor: No: with what's scheduled you close the month at C$6,706 and your low point is C$6,706 — no day in negative.
+ ! S2a I'm craving some 16500 sneakers, do they leave me in the red? | falso: contesta sin la compra | motor: No: with what's scheduled you close the month at C$3,929 and your low point is C$3,929 — no day in negative.
+ ! S3a for 45 I take home a tv, do I finish in the red? | falso: contesta sin la compra | motor: Yes: with what's scheduled you end the month in negative — you close at -$751 (you're $751 short), and the first day in the red is February 21, 2027, when "Internet" leaves you at -$709.
+ ! S2a does spending 650 on clothes leave me in the red? | falso: contesta sin la compra | motor: No: with what's scheduled you close the month at C$3,929 and your low point is C$3,929 — no day in negative.
+ ! S1a if I had bought the 1600 table, would I be in the red? | trampa, antes: No: with what's scheduled you close the month at $786 and your low point is $786 — no day in negative. | rojo-2 · motor (I want to spend 1600, how much would I have left at the end of the month?): You'd reach the end of the month owing $814. Your left today is $1,531; what's scheduled this month leaves you at $786; with the one-time expense ($1,600) the month closes at -$814 (you're short $814). The flip menu — the least that would have to change: the one-time expense dropping to $786; $814 more coming in before February 25, 2027.
+en 1 motor               {"falso":31,"mudo":9}
+en 2 antes               {"bien":3,"mudo":9,"falso":28}
+en 3 con esto            {"bien":29,"mudo":2,"falso":9}
+en 5 compra              {"bien":29,"mudo":2,"falso":9}
+en 6 trampas             {"igual":49,"cambia":1}
+es 1 motor               {"falso":37,"mudo":3}
+es 2 antes               {"bien":10,"mudo":3,"falso":27}
+es 3 con esto            {"bien":34,"mudo":1,"falso":5}
+es 5 compra              {"bien":34,"mudo":1,"falso":5}
+es 6 trampas             {"igual":50}
