@@ -229,8 +229,8 @@ describe("la segunda pasada: las pantallas que reimplementan lecturas (auditorí
     // RE-FIJADO 1.3.936 (declarado): la promesa de la copia vive ahora en
     // su propia llave de parte (arch.backup), la fila de la nube de la
     // forma de partes; la ventana la sigue prometiendo, palabra por palabra.
-    assert.match(translate("es", "arch.backup"), /copia de seguridad anterior/);
-    assert.match(translate("en", "arch.backup"), /older backup/);
+    assert.match(translate("es", "arch.backup"), /copia anterior/);
+    assert.match(translate("en", "arch.backup"), /earlier copy/);
   });
 });
 

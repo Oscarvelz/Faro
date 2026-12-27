@@ -82,13 +82,14 @@ export function ArchivoScreen() {
   const dayPlain = (iso: string) => (iso ? dateFmt(lang === "en" ? "en-US" : "es-NI", { day: "numeric", month: "long" }).format(new Date(`${iso.slice(0, 10)}T12:00:00`)) : "");
 
   const spanPeriod = (e: RestingEntry) => e.span.label || `${shortDay(lang, e.span.from)} – ${shortDay(lang, e.span.to)}`;
-  /* La cabeza de la tarjeta (Oscar, 2026-12-19, con su captura): un
-     período de un solo día no se titula repitiendo el día dos veces
-     («1 dic – 1 dic»); se escribe entero y en una línea: «1 de
-     diciembre». El año no va en el título porque ya vive en la línea
-     de contexto («Libros: dic 2026»). Los rangos conservan su forma
-     corta. spanPeriod sigue sirviendo a los textos de las ventanas. */
-  const spanTitle = (e: RestingEntry) => e.span.label || (e.span.from === e.span.to ? dayPlain(e.span.from) : spanPeriod(e));
+  /* La cabeza de la tarjeta (Oscar, 2026-12-25, con su captura): la
+     fecha sale del título — cada tarjeta de movimiento ya lleva la
+     suya — y la tarjeta se nombra por lo que es, con un título
+     universal. Esto sustituye su orden del 2026-12-19 (la fecha entera
+     para un día, la forma corta para el rango). El nombre de fuente,
+     cuando el período lo trae, se queda: es un nombre, no una fecha.
+     spanPeriod sigue sirviendo a los textos de las ventanas. */
+  const spanTitle = (e: RestingEntry) => e.span.label || t("arch.spans.one");
   const countWords = (n: number) => (n === 1 ? t("hist.count1") : t("hist.count").replace("{n}", String(n)));
 
   const askDeleteSpan = (e: RestingEntry) => {
@@ -104,7 +105,7 @@ export function ArchivoScreen() {
         sub: t("arch.del.sub")
           .replace("{count}", countWords(e.count))
           .replace("{period}", spanPeriod(e)),
-        pills: [`${t("hist.in")}: ${fmt(e.inMinor)}`, `${t("hist.out")}: ${fmt(e.outMinor)}`],
+        pills: [`+ ${t("hist.in")}: ${fmt(e.inMinor)}`, `− ${t("hist.out")}: ${fmt(e.outMinor)}`],
       },
       ...(e.months.length
         ? [{ icon: "book" as const, text: t("arch.books").replace("{list}", e.months.map((mk) => bookLabel(lang, mk)).join(", ")) }]
@@ -202,7 +203,7 @@ export function ArchivoScreen() {
             icon: "card" as const,
             text: t("arch.delSel.part1"),
             sub: t("arch.delSel.sub").replace("{n}", String(lines.length)),
-            pills: [`${t("hist.in")}: ${fmt(inMinor)}`, `${t("hist.out")}: ${fmt(outMinor)}`],
+            pills: [`+ ${t("hist.in")}: ${fmt(inMinor)}`, `− ${t("hist.out")}: ${fmt(outMinor)}`],
           },
           { icon: "cloud" as const, text: t("arch.backup") },
         ];

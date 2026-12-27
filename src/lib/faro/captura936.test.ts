@@ -16,7 +16,19 @@
 // — cada consecuencia con su icono en su fila: los libros que toca
 //   (solo si toca alguno), la copia de seguridad, el ritmo de gasto;
 // — «Descargar mi libro primero» se hace botón entero con su icono
-//   y su flecha;
+//   (la flecha de la derecha salió por innecesaria; tras las rondas
+//   de especial y de sólido, el botón volvió a su estilo original —
+//   la placa entera del acento — con las letras en negro, Oscar,
+//   2026-12-26);
+// — la losa del bote es la esquina izquierda de la tarjeta (Oscar,
+//   2026-12-26, con su rectángulo rojo): pegada a su borde, a todo
+//   su alto, con el glifo centrado en la columna de los iconos de
+//   las filas de abajo; el glifo es el bote que Oscar mandó en su
+//   recorte, ubicado con la máquina desde su imagen, para las
+//   tres tarjetas; el botón de peligro dice solo «Eliminar» en
+//   las tres ventanas (2026-12-26) y su letra va en negro, el
+//   color del fondo (orden final del mismo día, tras la del
+//   blanco);
 // — el marco de la ventana se publica, pero no en rojo: ni el filete
 //   mezclado con el tono de peligro ni, en Tron, el marco completo
 //   del armado con su ciclo de luz entran en esta forma;
@@ -66,14 +78,28 @@ test("captura936 · la composición: centro arriba, marco sin rojo, luz ancha en
   assert.match(temas, /\[data-theme="tron"\] \.ask\.is-parts:has\(\.ask-btn\.is-danger:not\(:disabled\)\)::after \{ content: none; \}/, "el ciclo de luz del armado no entra en esta forma");
 });
 
-test("captura936 · la tarjeta: icono desnudo en rojo difuminado y texto que continúa", () => {
+test("captura936 · la tarjeta: el texto solo en su caja premium, con la letra crecida en equilibrio", () => {
   const finish = read("components/faro/finish.css");
-  const ico = finish.slice(finish.indexOf(".askp-ico {"), finish.indexOf("}", finish.indexOf(".askp-ico {")));
-  assert.ok(ico.includes("color-mix(in oklab, var(--bad) 80%, transparent)"), "el icono es el trazo en rojo difuminado");
-  assert.ok(!ico.includes("background"), "sin losa detrás del icono");
-  assert.match(finish, /\.askp-card \.askp-text \{ font-weight: 550; \}/, "la primera línea lleva su peso");
-  assert.match(finish, /\.askp-sub \{[^}]*color: var\(--fg\);[^}]*font-size: \.98rem;[^}]*font-weight: 550;/, "la segunda línea es el mismo texto: mismo color, tamaño y peso que la primera");
-  assert.match(finish, /\.ask\.is-parts > \.ask-extra \{[^}]*background: var\(--accent\);/, "la salida amable se hace botón entero en el acento");
+  const provider = read("components/faro/provider.tsx");
+  const tarjeta = provider.slice(provider.indexOf('className="askp-card"'), provider.indexOf('className="askp-card"') + 200);
+  assert.ok(!tarjeta.includes("askp-ico"), "la tarjeta ya no pinta la pastilla: el texto se defiende solo (Oscar, 2026-12-26)");
+  assert.ok(!finish.includes(".askp-ico"), "no queda regla de la pastilla en la hoja: salió entera");
+  assert.match(finish, /\.askp-card \{[^}]*grid-template-columns: minmax\(0, 1fr\);/, "la tarjeta es una sola columna de texto");
+  assert.match(finish, /\.askp-card \{[^}]*border: 1px solid color-mix\(in oklab, var\(--bad\) 45%, transparent\);/, "la caja lleva el borde del peligro al 45, el número de la casa (Oscar, 2026-12-26: «More like this one»)");
+  assert.match(finish, /\.askp-card \{[^}]*linear-gradient\(180deg, color-mix\(in oklab, var\(--bad\) 13%, var\(--surface-2\)\), var\(--surface-2\)\);/, "la caja lleva el tinte del peligro al 13, desvanecido sobre su superficie");
+  assert.match(finish, /\.askp-card \{[^}]*box-shadow: 0 0 18px color-mix\(in oklab, var\(--bad\) 16%, transparent\);/, "la caja lleva su halo suave");
+  assert.ok(!finish.includes(".askp-card::before"), "la línea sin caja quedó fuera: Oscar se quedó con la caja");
+  assert.match(finish, /\.askp-card \.askp-text \{ color: var\(--bad\); font-weight: 700; font-size: 1rem;/, "el encabezado de la pérdida va en rojo al 1rem: la letra crecida para equilibrar la caja (Oscar, 2026-12-26)");
+  assert.match(finish, /\.askp-sub \{[^}]*color: var\(--fg\);[^}]*font-size: \.88rem;[^}]*font-weight: 550;/, "el detalle sube al .88 con el encabezado");
+  assert.ok(provider.includes("askp-sign"), "el signo de la pastillita se pinta en su propio círculo (Oscar, 2026-12-26)");
+  assert.match(finish, /\.askp-sign \{[^}]*border: 1px solid[^}]*border-radius: 999px;/, "el más y el menos llevan su círculo de borde, para no parecer secundarios en su fila");
+  assert.match(finish, /\.askp-pill \{ display: inline-flex; align-items: center;/, "el icono va centrado con su texto dentro de la burbuja: la pastilla es fila flexible (Oscar, 2026-12-26)");
+  assert.ok(provider.includes('M4.3 5.9h15.2'), "el bote medido con la máquina queda en la librería de iconos, fuera de la tarjeta por orden de Oscar (2026-12-26): asa de medio punto, tapa del 4.3 al 19.5, cuerpo al 5.9-18.0 y dos rayas medidas");
+  const extra = provider.slice(provider.indexOf('className="ask-extra"'), provider.indexOf('className="ask-extra"') + 700);
+  assert.ok(!extra.includes("m9.5 5.5"), "la salida amable ya no lleva la flecha de la derecha (Oscar, 2026-12-26: «esto es innecesario»)");
+  assert.match(finish, /\.ask\.is-parts > \.ask-extra \{[^}]*background: var\(--accent\);[^}]*color: var\(--accent-fg\);[^}]*border: 0;/, "la salida amable lleva su estilo original: la placa entera del acento, sin borde, con las letras en negro del accent-fg (Oscar, 2026-12-26)");
+  const styles = read("styles.css");
+  assert.match(styles, /\.ask-btn\.is-danger \{ background: var\(--bad\); color: var\(--bg\); \}/, "la letra del botón de peligro va en negro, el color del fondo (Oscar, 2026-12-26: «Vuelve eliminar para siempre en negro»)");
 });
 
 test("captura936 · las tres ventanas del Archivo componen sus partes", () => {
@@ -85,14 +111,14 @@ test("captura936 · las tres ventanas del Archivo componen sus partes", () => {
   assert.ok(archivo.includes('icon: "cloud"') && archivo.includes('t("arch.backup")'), "la copia va en su fila con su nube");
   assert.ok(archivo.includes('icon: "chart"') && archivo.includes('t("arch.rhythm")'), "el ritmo va en su fila con su gráfica");
   assert.ok(archivo.includes('icon: "book"') && archivo.includes('t("arch.books")'), "los libros van en su fila con su libro");
-  assert.ok(archivo.includes('`${t("hist.in")}:') && archivo.includes('`${t("hist.out")}:'), "las pastillas dicen Entró y Salió con las palabras de la casa");
+  assert.ok(archivo.includes('`+ ${t("hist.in")}:') && archivo.includes('`− ${t("hist.out")}:'), "las pastillas dicen Entró y Salió con su signo, + y −, en neutro (Oscar, 2026-12-26)");
   assert.ok(!archivo.includes("arch.del.body") && !archivo.includes("arch.delSel.body") && !archivo.includes("arch.delOne.body"), "ninguna ventana compone ya el cuerpo corrido viejo");
 });
 
 test("captura936 · las llaves nuevas dicen lo asentado, cortas y en los dos idiomas", () => {
   const i18n = read("lib/faro/i18n.ts");
   for (const k of ["arch.del.part1", "arch.delSel.part1", "arch.delOne.part1"]) {
-    assert.deepEqual(vals(i18n, k), ["Perderás de forma permanente:", "You will permanently lose:"], `${k}: la línea asentada en los dos idiomas`);
+    assert.deepEqual(vals(i18n, k), ["Esto desaparece permanentemente.", "This disappears permanently."], `${k}: la línea asentada en los dos idiomas`);
   }
   assert.deepEqual(vals(i18n, "ask.undo"), ["Esta acción no se puede deshacer", "This action cannot be undone"], "el subtítulo, en los dos idiomas");
   for (const k of ["arch.del.sub", "arch.delSel.sub", "arch.delOne.sub", "arch.backup", "arch.rhythm", "arch.books"]) {

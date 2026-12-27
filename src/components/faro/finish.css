@@ -47,11 +47,22 @@
 .cat-kind-ic { width: 14px; height: 14px; flex: none; color: var(--faint); }
 
 /* Confirm dialog: the seal sits beside the title, not on its own row; body and the equal-width pair span below. */
-.ask { grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; row-gap: 6px; align-items: center; justify-items: start; text-align: left; padding: 22px 20px 18px; }
+.ask { grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; row-gap: 6px; align-items: center; justify-items: start; text-align: left; padding: 18px 20px 16px; }
 .ask > .ask-seal { grid-column: 1; grid-row: 1; width: 44px; height: 44px; margin: 0; border-radius: 14px; }
-.ask > .ask-seal svg { width: 23px; height: 23px; }
-.ask > .ask-title { grid-column: 2; grid-row: 1; font-size: 1.38rem; }
+/* La placa enmarca al título (ley de la cabecera de la casa): si el
+   título crece a dos líneas, la placa se estira a su altura con el
+   glifo centrado, en vez de quedarse en 44px junto a un título que
+   la dobla — la desproporción que Oscar marcó el 2026-12-22 en
+   «¿Guardar este registro?». La forma de partes trae su propio
+   sello centrado y no se toca. */
+.ask:not(.is-parts) > .ask-seal { align-self: stretch; height: auto; min-height: 44px; }
+.ask > .ask-seal svg { width: 26px; height: 26px; }
+.ask > .ask-title { grid-column: 2; grid-row: 1; font-size: 1.25rem; }
 .ask > .ask-body, .ask > .ask-bodies, .ask > .ask-actions, .ask > .ask-extra, .ask > .ask-type-hint, .ask > .ask-type { grid-column: 1 / -1; }
+/* La nota bajo el campo («Escribe tu correo letra por letra.») habita
+   más estrecha: menos aire arriba y abajo (Oscar, 2026-12-26). */
+.ask-type + .ask-type-hint { margin-top: 4px; }
+.ask:has(> .ask-type) > .ask-actions { margin-top: 2px; }
 /* 1.3.409 (Oscar, la misma foto): el cuerpo, justificado a la izquierda,
    dejaba la derecha hueca en los diálogos de una línea; el cuerpo se centra
    bajo la fila del sello y el título — que no se mueven — y la pareja de
@@ -73,13 +84,29 @@
 .ask.is-parts > .ask-title { grid-column: 1 / -1; grid-row: auto; text-align: center; }
 .ask.is-parts > .ask-sub { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: .87rem; }
 .ask-parts { display: grid; gap: 12px; grid-column: 1 / -1; width: 100%; margin-top: 8px; text-align: left; }
-.askp-card { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: start; background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
-.askp-ico { width: 26px; height: 26px; display: grid; place-items: center; margin-top: 5px; color: color-mix(in oklab, var(--bad) 80%, transparent); }
+/* LA TARJETA DE LA PÉRDIDA, FORMA PREMIUM (Oscar, 2026-12-25/26,
+   sobre la sugerencia de Gemini que él mandó copiar): el bote va en
+   su losa con el borde rojo vivo, su degradado y su halo suave; el
+   encabezado va en rojo y el detalle baja un punto; el fondo de la
+   ventana y de la tarjeta no se toca. Las pastillas de cifras bajan
+   a su tamaño quieto.
+   LA CAJA VUELVE, CON EL TEXTO MÁS GRANDE (Oscar, 2026-12-26,
+   12:20, sobre la foto de la caja: «Ok. More like this one.
+   Increase the text size in the red box. The idea is to make
+   it more balance.»): entre la línea sin caja y esta, se queda
+   con la caja; la pastilla sigue fuera y el texto se defiende
+   solo dentro de ella, con el vestido premium (tinte al 13
+   desvanecido, borde al 45, halo suave) y la letra crecida
+   para equilibrarla: el encabezado al 1rem, el detalle al .88
+   y las pastillitas al .72. */
+.askp-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 11px; align-items: stretch; background: linear-gradient(180deg, color-mix(in oklab, var(--bad) 13%, var(--surface-2)), var(--surface-2)); border: 1px solid color-mix(in oklab, var(--bad) 45%, transparent); border-radius: 14px; padding: 9px 11px 12px; box-shadow: 0 0 18px color-mix(in oklab, var(--bad) 16%, transparent); }
 .askp-rico { width: 34px; height: 34px; display: grid; place-items: center; color: var(--muted); }
-.askp-ico svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .askp-rico svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.askp-card .askp-text { font-weight: 550; }
-.askp-sub { margin: 2px 0 0; color: var(--fg); font-size: .98rem; font-weight: 550; line-height: 1.45; }
+/* El librito monta un pelín alto junto a su línea: baja 2px
+   (Oscar, 2026-12-26, con su raya roja sobre la foto). */
+.askp-rico[data-icon="book"] svg { transform: translateY(2px); }
+.askp-card .askp-text { color: var(--bad); font-weight: 700; font-size: 1rem; line-height: 1.25; padding-top: 0; }
+.askp-sub { margin: 3px 0 0; color: var(--fg); font-size: .88rem; font-weight: 550; line-height: 1.35; }
 /* La nota secundaria de la tarjeta (Oscar, 2026-12-19): lo que baja
    separado del hecho principal — la fecha de la línea — como texto
    secundario, sin mucho énfasis, como la casa lo hace en sus filas. */
@@ -88,15 +115,60 @@
    2026-12-19): no un anillo, una luz ancha y suave que respira
    alrededor del botón de emergencia. */
 .ask.is-parts.is-danger > .ask-seal { box-shadow: 0 0 46px 8px color-mix(in oklab, var(--bad) 30%, transparent), 0 0 110px 18px color-mix(in oklab, var(--bad) 13%, transparent); }
+/* El triángulo centrado a ojo, medido (Oscar, 2026-12-26: «Centra
+   mejor el triángulo en su fondo»): la caja del dibujo ya cae al
+   centro de la losa, pero su tinta pesa abajo (la base ancha y el
+   signo) y el centroide medido en la foto del banco cae 2.6px bajo
+   el centro; el glifo sube esos 2.6px y queda centrado de verdad. */
+.ask.is-danger > .ask-seal svg { transform: translateY(-2.6px); }
 .askp-text { margin: 0; color: var(--fg); font-size: .98rem; line-height: 1.45; overflow-wrap: anywhere; padding-top: 6px; }
 .askp-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-.askp-pill { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; font-size: .85rem; color: var(--muted); white-space: nowrap; }
+.askp-pill { display: inline-flex; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 3px 9px; font-size: .72rem; color: var(--muted); white-space: nowrap; }
+/* El signo de la pastillita en su círculo de borde (Oscar,
+   2026-12-26): el más y el menos no van sueltos como texto, para
+   que no parezcan secundarios en su fila. Y el icono va centrado
+   con su texto dentro de la burbuja (Oscar, 2026-12-26): la
+   pastilla es fila flexible y el círculo comparte el centro. */
+.askp-sign { display: inline-grid; place-items: center; width: 15px; height: 15px; margin-right: 5px; border: 1px solid color-mix(in oklab, var(--fg) 55%, transparent); border-radius: 999px; color: var(--fg); font-size: .6rem; font-weight: 700; line-height: 1; }
 .askp-row { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; align-items: start; padding: 0 2px; }
 .askp-row .askp-text { color: var(--muted); }
+/* LA SALIDA AMABLE (Oscar, 2026-12-26): la flecha de la derecha
+   salió («esto es innecesario») y, tras las rondas de especial y
+   de sólido, el botón vuelve a su estilo original — la placa
+   entera del acento, sin borde — con las letras en negro, que es
+   el accent-fg del tema: «Dale el Descargar mi libro el mismo
+   estilo que el original. Con letras en negro». */
 .ask.is-parts > .ask-extra { grid-column: 1 / -1; width: 100%; margin-top: 14px; display: flex; align-items: center; gap: 10px; background: var(--accent); color: var(--accent-fg); border: 0; border-radius: 12px; padding: 13px 16px; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
 .ask.is-parts > .ask-extra svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 .ask.is-parts > .ask-extra .ask-extra-label { flex: 1; text-align: left; }
-.ask > .ask-actions { margin-top: 14px; }
+/* EL VESTIDO DE GEMINI (Oscar, 2026-12-26: probado en el banco
+   sobre las tres ventanas, «Precioso. Aplícaselo a las otras
+   dos», y pulido en sus rondas de la tarde): entra al código tal
+   como se vio en las fotos aprobadas. El sello de peligro en su
+   placa roja de 56px; la hoja que sostiene todo con las esquinas
+   suavizadas (34px, borde tenue, sombra alta); la tarjeta de la
+   pérdida en su degradado rojo con el borde al .38; las pastillas
+   con su color propio (la primera en verde, la segunda en rojo)
+   y los signos dibujados en su círculo, sin el borde anterior; la
+   descarga en su degradado cian con su sombra; y el Eliminar en
+   su degradado rojo con las letras blancas. */
+.ask.is-danger > .ask-seal { background: rgba(239, 68, 68, .12); border: 1px solid rgba(239, 68, 68, .35); }
+.ask.is-parts.is-danger > .ask-seal { width: 56px; height: 56px; box-shadow: 0 0 24px rgba(239, 68, 68, .22); }
+.ask-back:not(.is-center) > .ask { border-color: rgba(255, 255, 255, .06); border-radius: 34px 34px 0 0; box-shadow: 0 -18px 48px rgba(0, 0, 0, .55); }
+.askp-card { background: linear-gradient(180deg, rgba(239, 68, 68, .10), rgba(239, 68, 68, .05)); border-color: rgba(239, 68, 68, .38); border-radius: 16px; box-shadow: 0 0 20px rgba(239, 68, 68, .08); }
+.askp-pill:first-child { background: rgba(16, 185, 129, .08); border-color: rgba(52, 211, 153, .32); color: #d1fae5; }
+.askp-pill:nth-child(2) { background: rgba(239, 68, 68, .08); border-color: rgba(248, 113, 113, .32); color: #fee2e2; }
+.askp-sign { border: 0; background: transparent; }
+.askp-pill:first-child .askp-sign { color: #34d399; }
+.askp-pill:nth-child(2) .askp-sign { color: #f87171; }
+.ask.is-parts > .ask-extra { background: linear-gradient(180deg, #22d3ee, #06b6d4); box-shadow: 0 8px 20px rgba(6, 182, 212, .25); }
+.ask-btn.is-danger { background: linear-gradient(180deg, #ff4b4b, #e11d1d); color: #fff; box-shadow: 0 8px 22px rgba(239, 68, 68, .35); }
+.ask > .ask-actions { margin-top: 10px; }
+/* La pareja de botones, a la medida de la casa (Oscar, 2026-12-22:
+   la ventana se veía desproporcionada): 46px en vez de los 50 del
+   núcleo, título un paso más abajo y el glifo del sello más
+   presente — la ventana abraza su contenido. */
+.ask > .ask-actions .ask-btn { min-height: 46px; }
 .ask > .ask-glow { left: 42px; top: -110px; }
 .ask > .ask-actions .ask-btn { white-space: nowrap; padding: 0 10px; }
 .fx-note strong { color: var(--fg); font-weight: 650; }

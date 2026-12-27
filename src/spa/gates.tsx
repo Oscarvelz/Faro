@@ -6,7 +6,8 @@ import { advisorNameOf } from "@/lib/faro/advisorname";
 import { disableLock, enableLock, lockCredential, lockSupported } from "./lock";
 import { currentLang, w } from "./words";
 import { ArrowUpRight, ScrollText, ShieldCheck, UserX } from "lucide-react";
-import { useFaro } from "@/components/faro/provider";
+import { useFaro, type ConfirmPart } from "@/components/faro/provider";
+import { envelopesOf } from "@/lib/faro/sobre";
 import { Hint } from "@/components/faro/hint";
 import { wipeLocalBackups } from "./vault";
 
@@ -37,7 +38,7 @@ function wipeDevice(uid: string) {
 
 export function UserButton() {
   const user = useFaroUser();
-  const { confirm, exportJson } = useFaro();
+  const { confirm, exportJson, session, resetBook } = useFaro();
   const [busy, setBusy] = useState(false);
   const [canLock, setCanLock] = useState(false);
   const [locked, setLocked] = useState(false);
@@ -54,6 +55,48 @@ export function UserButton() {
   }, [user]);
   if (!user) return null;
   const label = user.name || user.email || "Faro";
+  /* Empezar de nuevo (Oscar, 2026-12-25): vaciar el libro conservando la
+     cuenta. Su ventana sigue el patrón oro del Archivo (la forma de
+     partes de «Eliminar este período») con las características del
+     libro entero: la cuenta de lo que se va, leída del libro vivo, y la
+     puerta de correo escrito, porque el libro entero es serio como la
+     cuenta. Antes de borrar, el proveedor guarda la copia de seguridad
+     automática: con una copia anterior, lo borrado vuelve. */
+  const askResetBook = () => {
+    const book = session?.ledger;
+    const movs = book ? Object.values(book.months).reduce((n, b) => n + b.lines.length, 0) : 0;
+    const planes = book ? envelopesOf(book).filter((e) => e.state !== "archived").length : 0;
+    const debts = book
+      ? (Array.isArray(book.loans) ? book.loans.filter((l) => !l.archived).length : 0)
+        + (Array.isArray(book.lent) ? book.lent.length : 0)
+        + (Array.isArray(book.cards) ? book.cards.length : 0)
+      : 0;
+    const bits = [
+      movs ? w("acct.resetMovs").replace("{n}", String(movs)) : "",
+      planes ? w("acct.resetPlanes").replace("{n}", String(planes)) : "",
+      debts ? w("acct.resetDebts").replace("{n}", String(debts)) : "",
+    ].filter(Boolean);
+    const sub = bits.length ? `${w("acct.resetAll")} ${bits.join(", ")}.` : w("acct.resetEmpty");
+    const parts: ConfirmPart[] = [
+      { icon: "card", text: w("arch.del.part1"), sub },
+      { icon: "book", text: w("acct.resetStays") },
+      { icon: "cloud", text: w("acct.resetBackup") },
+      { icon: "chart", text: w("acct.resetRhythm") },
+    ];
+    confirm({
+      title: w("acct.resetTitle"),
+      subtitle: w("ask.undo"),
+      parts,
+      body: [sub, w("acct.resetStays"), w("acct.resetBackup"), w("acct.resetRhythm")].join("\n\n"),
+      danger: true,
+      typeText: user.email || undefined,
+      typeNote: w("acct.typeNote"),
+      extraLabel: w("acct.delGetBook"),
+      extraRun: () => exportJson(),
+      yes: w("acct.resetYes"),
+      run: () => resetBook(),
+    });
+  };
   return (
     <div className="grid gap-3">
       <div className="flex items-center gap-2">
@@ -124,6 +167,20 @@ export function UserButton() {
         </button>
         <Hint topic="cerrar-sesion" />
       </div>
+      {/* Empezar de nuevo: la fila hermana de Cerrar sesión, con su
+          ayuda al lado (Oscar, 2026-12-25). Vacía el libro y conserva
+          la cuenta; su ventana es la de askResetBook. */}
+      <div className="acct-out-row">
+        <button
+          type="button"
+          className="btn danger"
+          disabled={busy}
+          onClick={askResetBook}
+        >
+          {w("acct.reset")}
+        </button>
+        <Hint topic="empezar-de-nuevo" />
+      </div>
       {/* Eliminar cuenta (Oscar, chat de ventanas, 2026-11-11): es el único acto de
           Faro sin regreso — por eso vive separado, tranquilo, tras su propio borde
           y SIN rótulo (corrección de Oscar, 2026-11-12: «No quiero 'zona de
@@ -135,7 +192,18 @@ export function UserButton() {
           className="btn danger"
           disabled={busy}
           onClick={() => confirm({
+            // La forma de partes del patrón oro del Archivo (Oscar,
+            // 2026-12-25): la ventana se viste como la de «Eliminar
+            // este período» conservando su precisión entera — cada
+            // hecho de acct.delWarn vive en su parte, y el texto
+            // corrido queda como cuerpo de la misma ventana.
             title: w("acct.delTitle"),
+            subtitle: w("ask.undo"),
+            parts: [
+              { icon: "card", text: w("arch.del.part1"), sub: w("acct.delWhat") },
+              { icon: "cloud", text: w("acct.delDevices") },
+              { icon: "book", text: w("acct.delOrOut") },
+            ] as ConfirmPart[],
             body: w("acct.delWarn"),
             danger: true,
             typeText: user.email || undefined,

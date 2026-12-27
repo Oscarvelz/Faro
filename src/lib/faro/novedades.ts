@@ -50,6 +50,28 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1088",
+    date: "2026-12-27",
+    level: "grande",
+    topic: "empezar-de-nuevo",
+    title: {
+      es: "Empezar de nuevo: borrar tu libro desde Ajustes",
+      en: "Start over: erase your book from Settings",
+    },
+    points: {
+      es: [
+        "En Ajustes tienes una puerta nueva, «Empezar de nuevo»: abre la ventana «¿Borrar tu libro?», que te enseña cuántos movimientos, planes y deudas se van, guarda primero una copia de respaldo automática y te pide escribir tu correo letra por letra antes de borrar.",
+        "La ventana de «Eliminar cuenta» se rehízo con la misma forma: la tarjeta de lo que desaparece con su sello, el botón «Descargar mi libro primero» y el campo de tu correo con su nota «Escribe tu correo letra por letra.»",
+        "En el Archivo, la tarjeta de un período oculto ya dice «Período oculto» en vez de la fecha, y sus movimientos se ven separados, fila a fila.",
+      ],
+      en: [
+        "Settings has a new door, \"Start over\": it opens the \"Erase your book?\" window, which shows you how many movements, plans and debts will go, first saves an automatic backup copy, and asks you to type your email letter by letter before erasing.",
+        "The \"Delete account\" window was redone in the same form: the card of what disappears with its seal, the \"Download my book first\" button, and your email field with its note \"Type your email letter by letter.\"",
+        "In the Archive, a hidden period's card now says \"Hidden period\" instead of the date, and its movements show separated, row by row.",
+      ],
+    },
+  },
+  {
     version: "1.3.1087",
     date: "2026-12-27",
     level: "menor",

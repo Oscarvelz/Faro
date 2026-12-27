@@ -323,6 +323,11 @@
    la foto de sus extremos marcados). El marco propio de cada línea
    ya separa; aquí solo va el respiro. */
 .arch-lines { margin-top: 2px; }
+/* Las tarjetas respiran también en el Archivo (Oscar, 2026-12-25, con
+   su captura): la hoja del día en Folios es una rejilla con aire y
+   aquí las mismas tarjetas se apilaban sin él, con los bordes
+   pegados. La misma rejilla y el mismo aire de la hoja: 8px. */
+.arch-lines { display: grid; gap: 8px; }
 /* El recuadro de la línea dentro del Archivo, con un poquito más
    de contraste (Oscar, 2026-12-19): dentro de la tarjeta madre el
    filo de la casa (8%) se lavaba; aquí sube al 16%. */

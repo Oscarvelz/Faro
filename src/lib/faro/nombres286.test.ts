@@ -72,6 +72,8 @@ const BARE_OK: ReadonlyArray<readonly [string, string, 0 | 1, string, number]> =
   ["copias", "what", 1, "Backups", 1],
   ["eliminar-cuenta", "what", 0, "Ajustes", 2],
   ["eliminar-cuenta", "what", 1, "Settings", 2],
+  ["empezar-de-nuevo", "what", 0, "Ajustes", 1],
+  ["empezar-de-nuevo", "what", 1, "Settings", 1],
 ];
 
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

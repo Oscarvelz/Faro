@@ -53,7 +53,7 @@ import { DEFAULT_SHORTCUTS, NIGHT_THEMES, THEME_IDS } from "@/lib/faro/types";
  * pastillas. La traen los borrados del Archivo; las demás ventanas siguen
  * con el cuerpo de texto. */
 export type ConfirmPart = { icon: "card" | "cloud" | "chart" | "book"; text: string; /** La segunda línea de la tarjeta: la continuación del hecho, en su mismo estilo. */ sub?: string; /** La nota secundaria de la tarjeta: texto menor, sin énfasis (la fecha de la línea). */ note?: string; pills?: string[] };
-type ConfirmOpts = { title: string; body: string; danger?: boolean; yes?: string; no?: string; center?: boolean; run: () => void; /** La línea bajo el título (p. ej. «Esta acción no se puede deshacer»): la trae la forma de partes. */ subtitle?: string; /** El cuerpo en partes con icono: si viene, manda sobre el texto. */ parts?: ConfirmPart[]; /** La puerta de GitHub (Oscar, chat de ventanas, 2026-11-10): la ventana más irreversible exige ESCRIBIR este texto exacto para armar el botón de confirmar — que el usuario demuestre que sabe lo que está haciendo, no solo que tocó dos veces. Vive SOLO en «Eliminar cuenta»: cerrar sesión es ida y vuelta y no la merece (su corrección del 2026-11-11), y los borrados dentro del Archivo de Folios tampoco: para esos basta la ventana de confirmación (orden de Oscar del 2026-12-18, que retiró el typeText que archivo.tsx llevaba desde el 2026-11-12). Y se escribe LETRA POR LETRA (misma orden): el campo no acepta un salto de más de un carácter — pegar el correo o tocarlo cuando el teclado lo ofrece no cuenta. */ typeText?: string; /** La nota visible de la puerta escrita (p. ej. que hay que escribir letra por letra): se pinta bajo el campo, solo cuando la ventana la trae. */ typeNote?: string; /** Una salida amable DENTRO de la ventana, antes del punto de no retorno (p. ej. «Descargar mi libro» al eliminar la cuenta): corre sin cerrar la ventana. */ extraLabel?: string; extraRun?: () => void };
+type ConfirmOpts = { title: string; body: string; danger?: boolean; yes?: string; no?: string; center?: boolean; run: () => void; /** La línea bajo el título (p. ej. «Esta acción no se puede deshacer»): la trae la forma de partes. */ subtitle?: string; /** El cuerpo en partes con icono: si viene, manda sobre el texto. */ parts?: ConfirmPart[]; /** La puerta de GitHub (Oscar, chat de ventanas, 2026-11-10): la ventana más irreversible exige ESCRIBIR este texto exacto para armar el botón de confirmar — que el usuario demuestre que sabe lo que está haciendo, no solo que tocó dos veces. Vive en «Eliminar cuenta» y en «Empezar de nuevo» (el vaciado del libro: orden de Oscar del 2026-12-25, porque el libro entero se va y es serio como la cuenta): cerrar sesión es ida y vuelta y no la merece (su corrección del 2026-11-11), y los borrados dentro del Archivo de Folios tampoco: para esos basta la ventana de confirmación (orden de Oscar del 2026-12-18, que retiró el typeText que archivo.tsx llevaba desde el 2026-11-12). Y se escribe LETRA POR LETRA (misma orden): el campo no acepta un salto de más de un carácter — pegar el correo o tocarlo cuando el teclado lo ofrece no cuenta. */ typeText?: string; /** La nota visible de la puerta escrita (p. ej. que hay que escribir letra por letra): se pinta bajo el campo, solo cuando la ventana la trae. */ typeNote?: string; /** Una salida amable DENTRO de la ventana, antes del punto de no retorno (p. ej. «Descargar mi libro» al eliminar la cuenta): corre sin cerrar la ventana. */ extraLabel?: string; extraRun?: () => void };
 // La puerta escrita ganó una segunda casa por orden de Oscar (2026-11-12, el Historial):
 // eliminar un período apartado en el Archivo universal la exige con el mismo ritual
 // (el correo de la sesión, exacto y case sensitive, sin ayuda del teclado — las
@@ -217,6 +217,7 @@ export type Api = {
   backups: BackupInfo[];
   backupNow: () => void;
   restoreBackup: (info: BackupInfo) => void;
+  resetBook: () => void;
   restoreConflict: () => void;
   goSection: (delta: number) => void;
   goMonth: (delta: number) => void;
@@ -255,9 +256,18 @@ export type Api = {
   markSpot: () => void;
 };
 
-/** Los iconos de las partes del cuerpo (trazo de la casa, como el sello). */
+/** Los iconos de las partes del cuerpo (trazo de la casa, como el sello).
+ * El de la tarjeta de la pérdida era el bote que Oscar mandó en su
+ * recorte (2026-12-26), ubicado con la máquina desde su imagen,
+ * píxel a píxel, no a mano: el asa es un medio punto (pies al 8.6
+ * y 15.4, alto 2.7), la tapa va del 4.3 al 19.5 (ejes, no bordes),
+ * el cuerpo del 5.9 al 18.0 con las esquinas de abajo al 1.8, las
+ * rayas al 10.3 y 13.7 del 10.5 al 15.4, y el trazo mide 1.85. La
+ * medida vive en faro-center-study/bote-medida.txt. La tarjeta ya
+ * no lo pinta (Oscar, 2026-12-26: fuera la pastilla, el texto solo
+ * en su caja premium); el dibujo queda en la librería, medido. */
 const PART_ICONS: Record<ConfirmPart["icon"], ReactNode> = {
-  card: (<svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5" /><path d="M2.5 10h19" /></svg>),
+  card: (<svg viewBox="0 0 24 24" style={{ strokeWidth: 1.85 }}><path d="M8.6 6.1a3.4 3.4 0 0 1 6.8 0" /><path d="M4.3 5.9h15.2" /><rect x="5.9" y="7.2" width="12.1" height="12.6" rx="1.8" /><path d="M10.3 10.5v4.9M13.7 10.5v4.9" /></svg>),
   cloud: (<svg viewBox="0 0 24 24"><path d="M6.8 19a4.2 4.2 0 1 1 .45-8.37 6 6 0 0 1 11.6 1.23A3.6 3.6 0 0 1 17.8 19h-4.3" /><path d="M12 12.5V21" /><path d="m8.9 15.4 3.1-3.1 3.1 3.1" /></svg>),
   chart: (<svg viewBox="0 0 24 24"><path d="m3 17.5 6-6 4 4 7.5-7.5" /><path d="M14.8 8H21v6.2" /></svg>),
   book: (<svg viewBox="0 0 24 24"><path d="M5.5 4.6A1.6 1.6 0 0 1 7.1 3H19.5v14.5H7.1a1.6 1.6 0 0 0-1.6 1.6V4.6Z" /><path d="M5.5 19.1A1.6 1.6 0 0 0 7.1 20.7h12.4v-3.2" /></svg>),
@@ -2216,6 +2226,36 @@ export function FaroProvider({ userId, children }: { userId: string; children: R
     restoreBackup: (info) => {
       void readBackup(userId, info).then((text) => { if (text) askRestore(text, t("backup.restore.title")); else setUi({ notice: t("backup.bad") }); }).catch(() => setUi({ notice: t("backup.bad") }));
     },
+    resetBook: () => {
+      // Empezar de nuevo (Oscar, 2026-12-25): vaciar el libro conservando
+      // la cuenta. Corre por el mismo camino que restaurar una copia:
+      // primero la copia de seguridad automática del libro actual (con
+      // ella, el libro borrado puede volver entero), después el libro
+      // nuevo en una sesión sin pasado (blankSession quema Deshacer) y
+      // con la revisión subida, para que la sincronización lo lleve a la
+      // cuenta y a los demás dispositivos. Del libro viejo se conservan
+      // solo los ajustes de la persona: idioma y tema (en el nacimiento),
+      // moneda de vista, tasa y modo.
+      const cur = sessionRef.current?.ledger;
+      if (!cur) return;
+      const fresh = createInitial(cur.settings.lang, cur.settings.theme);
+      fresh.settings = {
+        ...fresh.settings,
+        display: cur.settings.display,
+        mode: cur.settings.mode,
+        rateE4: cur.settings.rateE4,
+        rateSource: cur.settings.rateSource,
+        rateAsOf: cur.settings.rateAsOf,
+      };
+      const apply = () => {
+        const updatedAt = new Date().toISOString();
+        const rev = (cur.revision ?? 1) + 1;
+        baseRevRef.current = rev;
+        tabBlockedRef.current = false;
+        setSession(blankSession({ ...fresh, revision: rev, updatedAt }, true));
+      };
+      void autoBackup(userId, cur, { online: false, safety: true, device: snapshotDeviceLayer(browserPackStorage(), userId), dueFile: snapshotDueFile(browserPackStorage()) }).catch(() => undefined).finally(apply);
+    },
     pickFolder: () => {
       const picker = (window as Window & { showDirectoryPicker?: () => Promise<FileSystemDirectoryHandle> }).showDirectoryPicker;
       if (!picker) {
@@ -2342,21 +2382,23 @@ export function FaroProvider({ userId, children }: { userId: string; children: R
               <div id="faro-confirm-body" className="ask-parts">
                 {confirmState.parts.map((part, i) => i === 0 ? (
                   <div key={i} className="askp-card">
-                    <span className="askp-ico" aria-hidden>{PART_ICONS[part.icon]}</span>
                     <div>
                       <p className="askp-text">{part.text}</p>
                       {part.sub ? <p className="askp-sub">{part.sub}</p> : null}
                       {part.note ? <p className="askp-note">{part.note}</p> : null}
                       {part.pills ? (
                         <div className="askp-pills">
-                          {part.pills.map((pill, j) => <span key={j} className="askp-pill">{pill}</span>)}
+                          {part.pills.map((pill, j) => {
+                            const sign = pill.startsWith("+ ") || pill.startsWith("− ") ? pill.charAt(0) : null;
+                            return <span key={j} className="askp-pill">{sign ? <><span className="askp-sign" aria-hidden>{sign === "+" ? (<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="16" /><line x1="8" y1="12" x2="16" y2="12" /></svg>) : (<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10" /><line x1="8" y1="12" x2="16" y2="12" /></svg>)}</span>{pill.slice(2)}</> : pill}</span>;
+                          })}
                         </div>
                       ) : null}
                     </div>
                   </div>
                 ) : (
                   <div key={i} className="askp-row">
-                    <span className="askp-rico" aria-hidden>{PART_ICONS[part.icon]}</span>
+                    <span className="askp-rico" data-icon={part.icon} aria-hidden>{PART_ICONS[part.icon]}</span>
                     <p className="askp-text">{part.text}</p>
                   </div>
                 ))}
@@ -2374,7 +2416,6 @@ export function FaroProvider({ userId, children }: { userId: string; children: R
                   <>
                     <svg viewBox="0 0 24 24" aria-hidden><path d="M12 4v10.5" /><path d="m6.6 10.4 5.4 5.4 5.4-5.4" /><path d="M4.5 20.5h15" /></svg>
                     <span className="ask-extra-label">{confirmState.extraLabel}</span>
-                    <svg viewBox="0 0 24 24" aria-hidden><path d="m9.5 5.5 6.5 6.5-6.5 6.5" /></svg>
                   </>
                 ) : confirmState.extraLabel}
               </button>

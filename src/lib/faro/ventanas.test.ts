@@ -71,14 +71,17 @@ describe("el registro de ventanas — ninguna ventana nace fuera del sistema", (
     assert.match(allCss, /\.modal-back\s*\{[^}]*place-items:\s*center/);
   });
 
-  it("la puerta de GitHub vive SOLO en Eliminar cuenta, nunca en Cerrar sesión", () => {
+  it("la puerta de GitHub vive en Eliminar cuenta y en Empezar de nuevo, nunca en Cerrar sesión", () => {
     const provider = fs.readFileSync(path.join(root, "components/faro/provider.tsx"), "utf8");
     const gates = fs.readFileSync(path.join(root, "spa/gates.tsx"), "utf8");
     assert.match(provider, /typeText\?: string/);
     assert.match(provider, /disabled=\{!!confirmState\.typeText && confirmTyped !== confirmState\.typeText\}/);
-    // Exactamente UNA puerta en Cuenta: la de eliminar. Cerrar sesión es ida y vuelta.
-    assert.equal(gates.match(/typeText: user\.email \|\| undefined/g)?.length, 1);
-    assert.match(gates, /title: w\("acct\.delTitle"\),\n\s+body: w\("acct\.delWarn"\),\n\s+danger: true,\n\s+typeText: user\.email \|\| undefined,/);
+    // Exactamente DOS puertas en Cuenta: la de eliminar la cuenta y la de
+    // vaciar el libro (Oscar, 2026-12-25: el libro entero se va y es serio
+    // como la cuenta). Cerrar sesión es ida y vuelta.
+    assert.equal(gates.match(/typeText: user\.email \|\| undefined/g)?.length, 2);
+    assert.match(gates, /title: w\("acct\.delTitle"\),\n\s+subtitle: w\("ask\.undo"\),/);
+    assert.match(gates, /body: w\("acct\.delWarn"\),\n\s+danger: true,\n\s+typeText: user\.email \|\| undefined,/);
     const outBlock = gates.slice(gates.indexOf('title: w("acct.out")'), gates.indexOf('title: w("acct.out")') + 200);
     assert.ok(!outBlock.includes("typeText"), "Cerrar sesión no lleva typeText");
   });

@@ -275,9 +275,15 @@ test("346 · el anuncio: una sola tarjeta, la grande más nueva sin ver", () => 
   // Inspiration integrado por ella misma el
   // 2026-12-26 por orden de Oscar) también nace
   // GRANDE: la grande más nueva pasa a ser la 1086.
-  assert.equal(announcementFor("1.3.344", FARO_VERSION)?.version, "1.3.1086");
+  // ENMIENDA 1.3.1088: la 1088 (Empezar de nuevo:
+  // borrar tu libro desde Ajustes, el paquete de las
+  // tres ventanas de borrado de la línea Windows,
+  // aprobado por Oscar foto a foto el 2026-12-26 y
+  // portado a Canon) también nace GRANDE: la grande
+  // más nueva pasa a ser la 1088.
+  assert.equal(announcementFor("1.3.344", FARO_VERSION)?.version, "1.3.1088");
   // Desde la 342 (menor): la grande más nueva del tramo es una sola, no una pila.
-  assert.equal(announcementFor("1.3.342", FARO_VERSION)?.version, "1.3.1086");
+  assert.equal(announcementFor("1.3.342", FARO_VERSION)?.version, "1.3.1088");
   // El tramo (seen, current] no incluye lo ya visto ni lo futuro.
   const tramo = newsBetween("1.3.340", "1.3.344").map((n) => n.version);
   assert.deepEqual(tramo, ["1.3.344", "1.3.343", "1.3.342"]);

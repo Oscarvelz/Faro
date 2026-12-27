@@ -42,8 +42,17 @@ describe("captura 928 · la cuenta es la única casa de la puerta, letra por let
   });
 
   it("la nota existe en los dos idiomas y dice la regla", () => {
-    assert.match(words, /"acct\.typeNote": "Escríbelo letra por letra: pegarlo o elegirlo del teclado no cuenta\."/);
-    assert.match(words, /"acct\.typeNote": "Type it letter by letter: pasting it or picking it from the keyboard does not count\."/);
+    // ENMIENDA DE CANON (1.3.1088): la nota bajo el campo queda en su
+    // forma reducida, «Escribe tu correo letra por letra.» / «Type your
+    // email letter by letter.», la forma final que Oscar aprobó foto a
+    // foto en el paquete de las tres ventanas de borrado de la línea
+    // Windows el 2026-12-26, posterior a la orden de esta captura
+    // (2026-12-18). La ley de la 928 queda entera: la puerta escrita
+    // vive solo en las puertas drásticas (la cuenta y, por el mismo
+    // paquete, el libro entero), el campo sigue rechazando el salto,
+    // el pegado y el arrastre, y el Archivo sigue sin puerta escrita.
+    assert.match(words, /"acct\.typeNote": "Escribe tu correo letra por letra\."/);
+    assert.match(words, /"acct\.typeNote": "Type your email letter by letter\."/);
   });
 
   it("el Manual y el guion enseñan la ley nueva, no el ritual viejo", () => {

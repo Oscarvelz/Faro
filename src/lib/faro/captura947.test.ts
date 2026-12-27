@@ -29,9 +29,9 @@ test("947 · ningún tema enmarca las placas de filas y Archivo", () => {
   assert.ok(cyb && !/box-shadow/.test(cyb[0]), "Cyberpunk sin el anillo interior");
 });
 
-test("947 · la cabeza del período de un día se escribe entera", () => {
+test("947 · la cabeza del período lleva su nombre o el título universal, nunca la fecha", () => {
   const src = read("../../components/faro/archivo.tsx");
-  assert.match(src, /const spanTitle = \(e: RestingEntry\) => e\.span\.label \|\| \(e\.span\.from === e\.span\.to \? dayPlain\(e\.span\.from\) : spanPeriod\(e\)\)/, "un día: la fecha entera; rango: la forma corta");
+  assert.match(src, /const spanTitle = \(e: RestingEntry\) => e\.span\.label \|\| t\("arch\.spans\.one"\)/, "el título es el nombre de fuente o el universal «Período oculto» (Oscar, 2026-12-25: la fecha ya vive en cada tarjeta)");
   assert.match(src, /<strong className="arch-name">\{spanTitle\(e\)\}<\/strong>/, "la cabeza usa spanTitle");
 });
 
