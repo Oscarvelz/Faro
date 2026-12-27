@@ -1,0 +1,66 @@
+en 1 motor                 {"mudo":38,"igual":6,"distinta":15,"vale":1,"no se sabe":2}
+en 2 regresos-2            {"mudo":38,"igual":9,"distinta":11,"vale":2,"no se sabe":2}
+en 3 con esto              {"mudo":10,"igual":36,"distinta":12,"vale":2,"no se sabe":2}
+en 4 de lo que callaba     {"mudo":10,"igual":27,"distinta":1}
+en 5 balance               {"igual":1}
+en 5 compara               {"igual":1}
+en 5 compra                {"igual":2}
+en 5 debo                  {"igual":1}
+en 5 dia-caro              {"igual":1,"mudo":1}
+en 5 dias-quedan           {"mudo":1}
+en 5 dias-sin              {"mudo":1,"igual":1}
+en 5 enque                 {"igual":1}
+en 5 entro                 {"igual":1}
+en 5 falta                 {"igual":2}
+en 5 finde                 {"mudo":1,"igual":1}
+en 5 fuente-mayor          {"igual":1}
+en 5 fuente-menor          {"igual":1,"distinta":1}
+en 5 fuentes               {"igual":1}
+en 5 gasto                 {"mudo":1}
+en 5 gastos                {"igual":1}
+en 5 mayor                 {"igual":1}
+en 5 media-mes             {"igual":1}
+en 5 media-semana          {"mudo":1}
+en 5 parte                 {"igual":1}
+en 5 porque                {"mudo":1,"igual":1}
+en 5 proximo               {"igual":1}
+en 5 racha                 {"mudo":1,"igual":1}
+en 5 recorte               {"igual":1,"mudo":1}
+en 5 resumen               {"igual":2}
+en 5 siempre               {"igual":2}
+en 5 tope                  {"mudo":1}
+en 6 fuera                 {"no toca":147,"contesta":3}
+es 1 motor                 {"mudo":36,"igual":7,"vale":3,"distinta":16}
+es 2 regresos-2            {"mudo":35,"igual":10,"vale":4,"distinta":13}
+es 3 con esto              {"mudo":11,"igual":33,"vale":4,"distinta":14}
+es 4 de lo que callaba     {"mudo":11,"igual":23,"distinta":1}
+es 5 cobros                {"igual":1}
+es 5 compra                {"igual":1,"mudo":1}
+es 5 debo                  {"mudo":1}
+es 5 dia-caro              {"igual":2}
+es 5 dias-quedan           {"igual":1,"distinta":1}
+es 5 enque                 {"mudo":1}
+es 5 entro                 {"igual":1}
+es 5 falta                 {"igual":1,"mudo":1}
+es 5 finde                 {"igual":1}
+es 5 fuente-mayor          {"igual":1}
+es 5 fuente-menor          {"mudo":1}
+es 5 fuentes               {"igual":1}
+es 5 gasto                 {"mudo":1}
+es 5 gastos                {"igual":1}
+es 5 mayor                 {"igual":1}
+es 5 me-deben              {"igual":1}
+es 5 media-mes             {"igual":1}
+es 5 media-semana          {"mudo":1}
+es 5 mes-barato            {"igual":1}
+es 5 mes-caro              {"mudo":1}
+es 5 parte                 {"igual":1}
+es 5 porque                {"igual":1}
+es 5 proximo               {"igual":1}
+es 5 racha                 {"mudo":1}
+es 5 repetido              {"igual":1}
+es 5 resumen               {"igual":1,"mudo":1}
+es 5 siempre               {"igual":2}
+es 5 tope                  {"mudo":1}
+es 5 ultimo                {"igual":1}
+es 6 fuera                 {"no toca":146,"contesta":4}

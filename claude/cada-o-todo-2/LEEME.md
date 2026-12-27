@@ -38,6 +38,8 @@ Por clase: de cada uno, 9 y 10 de 10; de todo, 9 y 9 de 10; con otra cifra, 6 y 
 - Los turnos guardados se midieron antes de poner el freno, que solo añade silencio. No hay ninguno en que Faro haga esta pregunta y se le conteste así: el 0 dice que no estorba, no que acierte.
 - Cruce: 502 conversaciones de 19 exámenes, cambian 3 (`salida-1.3.1085-cruce.txt`).
 
+- **La capa de debajo cambió después de correr.** `../las-tres` llevaba `../oido-4`, que no pasó su puerta, y se quitó. Repetida la corrida con la capa nueva, sale igual letra por letra. El cruce es de la capa de antes.
+
 ## Sigue
 Diminutivos de la medida y «covers».
 

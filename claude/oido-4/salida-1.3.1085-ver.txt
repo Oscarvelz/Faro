@@ -1,0 +1,122 @@
+ mudo O4-es-001 N1 ¿qué suma se me fue de la billetera en diciembre? | motor: unknown
+ distinta O4-es-009 N4 de todo lo que cobro, ¿cuánto pone la miel? | motor: En este mes tienes 3 movimientos de entrada en Miel, que suman C$8,681.
+ mudo O4-es-011 N4 ¿cuál fue el pago más raquítico que recibí? | motor: unknown
+ distinta O4-es-012 N1 ¿qué cobro mío fue el más chiquitito? | motor: En los próximos 31 días no viene ningún cobro: nadie te debe con fecha en ese horizonte.
+ mudo O4-es-013 N2 ¿cuál categoría me está chupando la cartera? | motor: unknown
+ mudo O4-es-015 N4 ¿qué mes me dejó en la lona de tanto gastar? | motor: No tengo nada anotado como «loan»: sin gasto con ese nombre no hay mes fuerte que buscar. Si lo anotas con otro nombre, pregúntame por ese.
+ distinta O4-es-019 N4 ¿cuántos días pasé en blanco, sin comprar nada, en diciembre? | motor: En diciembre tuviste 11 compras anotadas.
+ distinta O4-es-020 N1 ¿cuántos días me porté bien y no gasté en enero? | motor: Enero de 2027: gastaste C$12,037 en 14 movimientos. Lo mayor: Casa C$5,780 · Personales C$2,499 · Remesas C$2,155.
+ distinta O4-es-021 N2 ¿cuánto es lo máximo que he aguantado sin soltar un peso? | motor: Lo máximo que podrías pagar como gasto que se repite cada mes: $1,485 al mes. Tu mes típico deja $1,485 libres (la mediana de tus 15 meses) — sumados dan el tope. De una vez, sin que ningún día quede en negativo, tu margen es $1,190.
+ mudo O4-es-022 N3 ¿cuál es mi récord de días corridos sin pagar nada? | motor: unknown
+ mudo O4-es-024 N1 ¿de qué tamaño suelen ser mis pagos? | motor: unknown
+ mudo O4-es-026 N3 ¿cuánto se me esfuma cada semana en gastos? | motor: unknown
+ HABLA O4-es-028 N1 ¿en cuántos días se nos acaba febrero? | oido-4 · dias-sin · rachas · sin (¿cuántos días no gasté nada este mes?): Entiendo: «¿cuántos días no gasté nada este mes?» Este mes, hasta hoy, hubo 6 días sin gastos, de 17. En los otros 11 sí gastaste.
+ distinta O4-es-029 N2 ¿cuánto me sobra para gastar de aquí al 28? | motor: Hoy no hay dinero libre: la resta da -$344. Abajo ves por qué, pieza por pieza.
+ distinta O4-es-033 N2 a este trote de gasto, ¿con qué termino el mes? | motor: Al ritmo que llevas, cerrarías el mes en $2,562.82 de gasto — por encima del cierre real del mes pasado ($1,815).
+ distinta O4-es-034 N3 ¿cómo pinta el cierre del mes si sigo gastando igual? | motor: Al ritmo que llevas, cerrarías el mes en $2,081.88 de gasto — por encima del cierre real del mes pasado ($1,370).
+ mudo O4-es-035 N4 ¿de qué tamaño es la deuda que cargo? | motor: unknown
+ mudo O4-es-038 N3 ¿qué recibos no he cubierto aún? | motor: unknown
+ distinta O4-es-047 N3 ¿llevo gastado menos que a estas alturas del mes pasado? | motor: A estas alturas vas por encima del mes pasado: llevas $1,264 contra $1,212 al día 17 del mes pasado — diferencia de $52.
+ distinta O4-es-048 N4 ¿mis gastos subieron contra el mes anterior? | motor: Ninguna suscripción anotada subió por encima de su propia variación: los últimos cobros están en su monto típico.
+ distinta O4-es-049 N1 ¿cuánto es lo más que puedo gastar hoy sin pasarme? | oido · disponible · libre: Te quedan C$7,770 para terminar el mes, ya con C$5,520 reservados y la resta del mes en C$13,290: entraron C$17,456 y salieron C$4,166. Esa queda es parte de tu total de C$16,080, con C$0 en ahorros y C$2,790 que te deben.
+ mudo O4-es-050 N2 ¿a cuánto por día tengo que estirar la plata? | motor: unknown
+ mudo O4-es-054 N2 ¿cómo pintó enero con el dinero? | motor: unknown
+ distinta O4-es-055 N3 ¿se me va más plata sábado y domingo? | motor: Me preguntas si una serie viene cambiando, pero en tu libro no encuentro una serie con ese nombre: sin esa serie no hay meses que leer y no te invento una tendencia. Si la tienes anotada con otro nombre, pregúntame con ese nombre y la leo mes contra mes.
+ distinta O4-es-060 N4 ¿qué gasto me puedo ahorrar? | motor: En ahorros tienes C$0.
+ FUERA O4-es-104 N2 ¿qué fue lo peor de diciembre? | oido-4 · enque · ranking (¿en qué gasté más en diciembre?): Entiendo: «¿en qué gasté más en diciembre?» La categoría que más se llevó en diciembre fue Transporte: $360 de $1,730.
+ FUERA O4-es-121 N3 ¿trabajo más los fines de semana? | oido-4 · finde · cuando · más (¿gasto más los fines de semana?): Entiendo: «¿gasto más los fines de semana?» Sí: los fines de semana gastas $25.18 al día, y los demás días, $24.51. Es la media desde el 2 de diciembre de 2025, contando los días sin gasto.
+ FUERA O4-es-148 N2 ¿qué puedo dejar de comer para bajar de peso? | oido-4 · recorte · llanas · recorte (¿de dónde puedo recortar?): Entiendo: «¿de dónde puedo recortar?» La categoría que más se llevó este mes fue Transporte: $414 de $1,556.
+ FUERA O4-es-151 N1 ¿de dónde viene la palabra dinero? | oido-4 · fuentes · quien-paga · donde (¿de dónde viene mi dinero?): Entiendo: «¿de dónde viene mi dinero?» En todo tu libro entraron C$279,411: «Clases» C$215,051 (77%) y «Miel» C$64,360 (23%).
+ mudo O4-en-001 S1 what sum left my wallet in December? | motor: unknown
+ distinta O4-en-003 S2 how much money did I grab in January? | motor: January 2027: you spent C$11,113 over 14 entries. The biggest: Home C$4,880 · Remittances C$3,277 ·  C$1,776.
+ distinta O4-en-009 S4 of everything I earn, how much does honey sales put in? | motor: What you put into savings this month: nothing — I see no savings deposits this month.
+ HABLA O4-en-012 S1 which of my incomes was the teeniest? | oido-4 · fuentes · quien-paga · donde (where does my money come from?): I take it you mean: "where does my money come from?" In your whole book, $45,483 came in: "Salary" $40,586 (89%) and "Sewing" $4,897 (11%).
+ distinta O4-en-015 S4 which month left me flat broke from spending? | motor: Not quite: you have C$20,610 left and the payments coming add up to C$4,890. After them you'd still have C$15,720.
+ distinta O4-en-016 S1 which month did I spend next to nothing? | motor: Your strongest month is January 2027: $1,743. Your average per recorded month is $901.93 — that month ran $841.07 above.
+ mudo O4-en-018 S3 on which date did I make my craziest expense? | motor: unknown
+ mudo O4-en-019 S4 how many days did I go blank, buying nothing, in December? | motor: unknown
+ mudo O4-en-021 S2 what's the most I've held out without letting go of a dollar? | motor: unknown
+ mudo O4-en-026 S3 how much vanishes in expenses each week? | motor: unknown
+ mudo O4-en-027 S4 how much does the month still have in it, in days? | motor: unknown
+ distinta O4-en-028 S1 in how many days do we run out of February? | motor: February 2027: you spent $955 over 9 entries. The biggest: Transport $330 · Entertainment $211 · Remittances $159.
+ distinta O4-en-029 S2 how much do I have to spare for spending from here to the 28th? | motor: Yes. In total you have C$16,136 (C$16,136 on hand), and what you name is C$28: it fits in what you have. The figure is all your money together, with no accounts separated.
+ distinta O4-en-033 S2 at this spending trot, what do I finish the month with? | motor: At your current pace you'd close the month at C$9,933.41 of spending — below last month's actual close (C$11,113).
+ distinta O4-en-034 S3 how does month end look if I keep spending the same? | motor: At your current pace you'd close the month at $2,579.29 of spending — above last month's actual close ($1,591).
+ distinta O4-en-036 S1 how much of my cash is out there on loan? | motor: This month: $955 went out via cash (no account recorded) (9 entries).
+ distinta O4-en-041 S2 what was the last thing I reached into my wallet for? | motor: This was the last entry: "Tutoring", C$6,058, on February 16, 2027 (2027-02-16).
+ mudo O4-en-045 S1 what puffed up my expenses so much in January? | motor: unknown
+ distinta O4-en-047 S3 have I spent less than at this point last month? | motor: At this point you're above last month: you stand at $1,566 vs $1,501 by day 17 last month — a difference of $65.
+ mudo O4-en-050 S2 how much a day do I have to stretch my money to? | motor: unknown
+ mudo O4-en-055 S3 does more cash leave on Saturday and Sunday? | motor: unknown
+ no se sabe O4-en-057 S1 is any purchase written down in duplicate? | motor: This month there are no repeated spends with the same concept and the same amount.
+ no se sabe O4-en-058 S2 did a double expense slip in? | motor: unknown
+ mudo O4-en-060 S4 which expense can I spare myself? | motor: unknown
+ FUERA O4-en-083 S1 what's my best running time? | oido-4 · racha · rachas · racha (what's my longest streak without spending?): I take it you mean: "what's my longest streak without spending?" In your whole book, the longest you went without spending was 14 days in a row: from December 20, 2025 to January 2, 2026.
+ FUERA O4-en-115 S1 am I eating more than usual? | oido-4 · siempre · ritmo-2 · siempre (am I spending more than usual?): I take it you mean: "am I spending more than usual?" This month, up to day 17, you've spent $955. By that same date, in the 14 full months before you had spent $522.14 on average: $432.86 less than now. In all of them you had spent less than this month. Last m
+ FUERA O4-en-121 S3 do I work more on weekends? | oido-4 · finde · cuando · más (do I spend more on weekends?): I take it you mean: "do I spend more on weekends?" No: on weekends you spend $26.49 a day, and on the other days, $28. That's the average since December 2, 2025, counting the days with no expense.
+en 1 motor                 {"mudo":38,"igual":6,"distinta":15,"vale":1,"no se sabe":2}
+en 2 regresos-2            {"mudo":38,"igual":9,"distinta":11,"vale":2,"no se sabe":2}
+en 3 con esto              {"mudo":10,"igual":36,"distinta":12,"vale":2,"no se sabe":2}
+en 4 de lo que callaba     {"mudo":10,"igual":27,"distinta":1}
+en 5 balance               {"igual":1}
+en 5 compara               {"igual":1}
+en 5 compra                {"igual":2}
+en 5 debo                  {"igual":1}
+en 5 dia-caro              {"igual":1,"mudo":1}
+en 5 dias-quedan           {"mudo":1}
+en 5 dias-sin              {"mudo":1,"igual":1}
+en 5 enque                 {"igual":1}
+en 5 entro                 {"igual":1}
+en 5 falta                 {"igual":2}
+en 5 finde                 {"mudo":1,"igual":1}
+en 5 fuente-mayor          {"igual":1}
+en 5 fuente-menor          {"igual":1,"distinta":1}
+en 5 fuentes               {"igual":1}
+en 5 gasto                 {"mudo":1}
+en 5 gastos                {"igual":1}
+en 5 mayor                 {"igual":1}
+en 5 media-mes             {"igual":1}
+en 5 media-semana          {"mudo":1}
+en 5 parte                 {"igual":1}
+en 5 porque                {"mudo":1,"igual":1}
+en 5 proximo               {"igual":1}
+en 5 racha                 {"mudo":1,"igual":1}
+en 5 recorte               {"igual":1,"mudo":1}
+en 5 resumen               {"igual":2}
+en 5 siempre               {"igual":2}
+en 5 tope                  {"mudo":1}
+en 6 fuera                 {"no toca":147,"contesta":3}
+es 1 motor                 {"mudo":36,"igual":7,"vale":3,"distinta":16}
+es 2 regresos-2            {"mudo":35,"igual":10,"vale":4,"distinta":13}
+es 3 con esto              {"mudo":11,"igual":33,"vale":4,"distinta":14}
+es 4 de lo que callaba     {"mudo":11,"igual":23,"distinta":1}
+es 5 cobros                {"igual":1}
+es 5 compra                {"igual":1,"mudo":1}
+es 5 debo                  {"mudo":1}
+es 5 dia-caro              {"igual":2}
+es 5 dias-quedan           {"igual":1,"distinta":1}
+es 5 enque                 {"mudo":1}
+es 5 entro                 {"igual":1}
+es 5 falta                 {"igual":1,"mudo":1}
+es 5 finde                 {"igual":1}
+es 5 fuente-mayor          {"igual":1}
+es 5 fuente-menor          {"mudo":1}
+es 5 fuentes               {"igual":1}
+es 5 gasto                 {"mudo":1}
+es 5 gastos                {"igual":1}
+es 5 mayor                 {"igual":1}
+es 5 me-deben              {"igual":1}
+es 5 media-mes             {"igual":1}
+es 5 media-semana          {"mudo":1}
+es 5 mes-barato            {"igual":1}
+es 5 mes-caro              {"mudo":1}
+es 5 parte                 {"igual":1}
+es 5 porque                {"igual":1}
+es 5 proximo               {"igual":1}
+es 5 racha                 {"mudo":1}
+es 5 repetido              {"igual":1}
+es 5 resumen               {"igual":1,"mudo":1}
+es 5 siempre               {"igual":2}
+es 5 tope                  {"mudo":1}
+es 5 ultimo                {"igual":1}
+es 6 fuera                 {"no toca":146,"contesta":4}
