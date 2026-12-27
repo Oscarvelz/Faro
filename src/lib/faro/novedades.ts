@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1096",
+    date: "2026-12-27",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "El Asesor ya entiende más formas de preguntar por tu seguro de vida",
+      en: "The Advisor now understands more ways to ask about your life insurance",
+    },
+    points: {
+      es: [
+        "Ya puedes preguntar «¿cuánto pago de seguro de vida?», «¿cuándo se cobra?», «¿quién es el beneficiario?» o «¿mi seguro de vida cuenta como ahorro?» con tus palabras: el Asesor entiende la forma y contesta con el dato de tu libro.",
+      ],
+      en: [
+        "You can now ask “how much is my life insurance premium?”, “when is it charged?”, “who is the beneficiary?” or “does my life insurance count as savings?” in your own words: the Advisor understands the form and answers with the figure from your book.",
+      ],
+    },
+  },
+  {
     version: "1.3.1095",
     date: "2026-12-27",
     level: "menor",

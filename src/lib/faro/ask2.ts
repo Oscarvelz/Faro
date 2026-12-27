@@ -38866,6 +38866,51 @@ export function canonAhorros(raw: string, lang: Lang, today: string): string | n
   return out && limpia(out) !== llano ? out : null;
 }
 
+/* RELEVO DE CLAUDE · SEGURO (2026-12-27): la pieza del seguro de
+ * vida del relevo, adjudicada en su frente 3 (segundo examen con
+ * frases nuevas, ella sola contra el motor: español 20 → 38 e
+ * inglés 18 → 34 de dentro, sin un falso suyo). La frase de la
+ * calle sobre el plan se reescribe a la pregunta canónica del dato
+ * que pide — la prima, el día de cobro, desde cuándo, de qué cuenta
+ * sale, la cobertura, el beneficiario, o si cuenta como ahorro — y
+ * esa corre por la puerta de las formas canónicas. «Seguro» a secas
+ * solo cuenta si la frase habla de morir o de beneficiarios, como
+ * en su medida; lo demás (otro seguro, un cambio, una deuda, un mes
+ * nombrado, una palabra fuera de su vocabulario, una cifra) la
+ * calla y la frase corre como siempre. Si la frase ya es la
+ * canónica, no devuelve nada. */
+const SEGURO_VETO = /\b(?:carro|auto|coche|moto|casa|vivienda|medico|medica|salud|dental|viaje|car|home|house|health|medical|travel|renters|pet|hasta cuando|until when|termin\w+|vence|expires?|end|ends|he pagado|have i paid|did i pay|pague|llevo pagado|proximo|que viene|next|cambi\w+|change|quit\w+|remove|agreg\w+|anade|add|cancel\w*|conviene|worth|should|debo|debe\w*|owes?|herman[oa]|espos[oa]|mama|papa|hij[oa]|brother|sister|wife|husband|mom|dad|my son|daughter|seguros|subio|bajo|went up|go up|gone up|went down|queda|left|puedo pagar|afford|gast\w+|spen[dt]\w*|mejor|better|recomiend\w+|recommend|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|january|february|march|april|may|june|july|august|september|october|november|december|este mes|this month|pasado|last|cuantas veces|how many times|mas|more|menos|less|i paid|estas|are you|deuda|debt|buy|comprar|contratar|sacar un|get a)\b/;
+const SEGURO_VIDA = /\b(?:(?:seguro|poliza|prima) (?:del? )*(?:seguro )?de vida|life (?:insurance|policy)|(?:insured|asegurad[oa]) (?:for |de )?(?:on my )?(?:life|vida)|asegurado de vida)\b/;
+const SEGURO_SEG = /\b(?:seguro|poliza|insurance|policy)\b/;
+const SEGURO_MUERTE = /\b(?:muero|muera|muriera|morir|fallezco|fallecer|falto|faltara|falte|me pasa algo|me pase algo|die|died|dead|death|pass away|passed away|i'm gone|something happens|happened to me|no estoy|ya no este)\b/;
+const SEGURO_BENEF = /\b(?:beneficiari[oa]s?|beneficiary|beneficiaries)\b/;
+const SEGURO_VOC = new Set(`saque paga pagan they a abri abrio acaso adentro ahorro ahorros algo al ano aparece apunte asegurada asegurado aseguradora banco beneficiaria beneficiario beneficiarios beneficiarias cada caen cae carga cargan cargo carguen cobertura cobran cobra cobro como con contrate costo costando cual cuales cuando cuanta cuanto cuenta cuentan cuesta cubre cubierto cubriria da dan daria de dejan deje del descuenta descuentan descuento desde dia dias dinero donde el empece en entregan es esta este fallezco faltara falte falto fecha fue guardado hace inicio la las le les lo los llevo me mensual mes mi mis monto muera muero muriera morir no nombre nombres para parte pasa pasan pasaria pase pagan pagar pagaria pago plata poliza por prima puedo puse que quedan queda quedo quien quienes recibe reciben recibiria retirar saca sacar sacan sale salen se seguro si son suma sumar tengo tiempo toca tocaria todavia un una usar vale va van vida y ya cobraria cobrarian estoy cuanto pagado bienes ahorrado
+ a account accounts active added adds am amount an any are as ask bank beneficiaries beneficiary bill billed by can card cash charge charged charges come comes coming cost costing costs count counted counts cover coverage covered covers cover's date day days debited did die died do does draft drafted due each every fall falls for from gets get given go goes gone happened happens has have hits how how's i if i'm in insurance insured insurer is it it's land lands life list listed long me money month monthly much my name named names no of off on open opened out paid part pass away pay paying payment payout pays piece plan policy premium pull pulled put receive receives run runs saving savings set sign signed since something start started take taken takes taking the them then this through time to up use used was what what's when where which who who's will with withdraw withdrawn would year years you own go happens into`.trim().split(/\s+/));
+const SEGURO_RODEO = /^(?:(?:a ver|mira|oye|hey|hola|hi|ok|okay|so|bueno|pues|porfa|porfavor|por favor|please|una pregunta|una consulta|quick question|disculpa|fijate|quiero saber|quisiera saber|necesito saber|ocupo saber|me gustaria saber|i want to know|i'd like to know|i need to know|let me know|can you tell me|could you tell me|me puedes decir|podrias decirme|puedes decirme|me dices|decime|dime|tell me|show me|muestrame|ensename|dame|give me|faro|and|y) )+/;
+export function canonSeguro(raw: string, lang: Lang): string | null {
+  const limpia = (s: string) => foldQ(s).replace(/’/g, "'").replace(/[¿?¡!.,;:«»"()]+/g, " ").replace(/\s+/g, " ").trim();
+  const base = limpia(raw);
+  const llano = (base + " ").replace(SEGURO_RODEO, "").trim() || base;
+  const es = lang === "es";
+  const t = ` ${llano} `;
+  if (/\d/.test(t)) return null;
+  if (!SEGURO_SEG.test(t) && !(SEGURO_BENEF.test(t) && /\b(?:mis?|my|quien\w*|who|cuales|which)\b/.test(t))) return null;
+  if (SEGURO_VETO.test(t)) return null;
+  if (!SEGURO_VIDA.test(t) && !SEGURO_MUERTE.test(t) && !SEGURO_BENEF.test(t)) return null;
+  const raro = t.trim().split(/\s+/).filter((w) => w && !SEGURO_VOC.has(w));
+  if (raro.length) return null;
+  if (/\b(?:como (?:abro|saco|contrato|hago)|how (?:do|can) i)\b/.test(t)) return null;
+  let out: string | null = null;
+  if (/\b(?:ahorros?|ahorrado|savings?|retirar|withdraw|puedo (?:sacar|usar)|can i (?:take|use|pull|get))\b/.test(t)) out = es ? "¿Mi seguro de vida cuenta como ahorro?" : "Does my life insurance count as savings?";
+  else if (/\b(?:quien|quienes|who|who's)\b/.test(t) || SEGURO_BENEF.test(t)) out = es ? "¿Quién es el beneficiario de mi seguro de vida?" : "Who is the beneficiary of my life insurance?";
+  else if (/\b(?:cubre|cubriria|cobertura|cover\w*|asegurad[oa]|insured|payout|pay out|daria|pagaria|recibiria\w*)\b/.test(t) || (SEGURO_MUERTE.test(t) && /\b(?:cuant[oa]|how much|monto|amount)\b/.test(t))) out = es ? "¿Cuál es la cobertura de mi seguro de vida?" : "What is the coverage of my life insurance?";
+  else if (/\b(?:de donde|que cuenta|cual cuenta|que banco|cual banco|where|which account|what account|which bank|what bank|que tarjeta|which card|what card)\b/.test(t)) out = es ? "¿De qué cuenta sale mi seguro de vida?" : "Which account pays my life insurance?";
+  else if (/\b(?:desde cuando|cuanto tiempo|que ano|how long|what year|which year|since when)\b/.test(t) || (/\b(?:cuando|que fecha|when|what date)\b/.test(t) && /\b(?:abri|contrate|saque|empece|inicio|puse|open|opened|start|started|sign|signed|take out|did i)\b/.test(t))) out = es ? "¿Desde cuándo tengo el seguro de vida?" : "Since when do I have life insurance?";
+  else if (/\b(?:cuando|que dias?|que fecha|when|what days?|which day|what date|on what date)\b/.test(t)) out = es ? "¿Cuándo se cobra mi seguro de vida?" : "When is my life insurance charged?";
+  else if (/\b(?:cuanto|que|cual|how much|what|what's)\b/.test(t) && /\b(?:pago|pagar|pagan|sale|cuesta|costo|costando|prima|vale|quedo|queda|cobran|esta|descuentan|cargan|pay|paying|cost|costs|costing|premium|run|runs|charge|charged|payment|bill|billed)\b/.test(t)) out = es ? "¿Cuánto pago de seguro de vida?" : "How much is my life insurance premium?";
+  return out && limpia(out) !== llano ? out : null;
+}
+
 export function canonAsesor(raw: string): string | null {
   const f = foldQ(raw).replace(/[¿¡]/g, "").replace(/\s+/g, " ").trim();
   for (const [re, to] of CANON_ASESOR) {
@@ -38947,6 +38992,16 @@ function answerBankQuestionCasa(
     if (ah) {
       const ra = answerBankQuestion(state, key, lang, names, ah, parseCtx, today, pin, mode, learned, convo, askFrame, self);
       if (ra.kind !== "unknown") return ra;
+    }
+  }
+  /* RELEVO DE CLAUDE · SEGURO (2026-12-27): la frase del seguro de
+   * vida corre en su forma canónica por la misma puerta; si esa no
+   * contesta, la original corre como siempre. Una sola vuelta. */
+  {
+    const sg = canonSeguro(raw, lang);
+    if (sg) {
+      const rs = answerBankQuestion(state, key, lang, names, sg, parseCtx, today, pin, mode, learned, convo, askFrame, self);
+      if (rs.kind !== "unknown") return rs;
     }
   }
   const mem = memoryAnswer(state, lang, raw, today);
