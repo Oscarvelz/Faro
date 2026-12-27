@@ -1,0 +1,600 @@
+{"id":"O3-es-001","lang":"es","libro":"N1","clase":"gasto","q":"¿a cuánto ascendió la cuenta en enero?","clave":["¿cuánto gasté en enero?"]}
+{"id":"O3-es-002","lang":"es","libro":"N2","clase":"gasto","q":"échale un ojo a mis salidas de diciembre y dame la cifra","clave":["¿cuánto gasté en diciembre?"]}
+{"id":"O3-es-003","lang":"es","libro":"N1","clase":"gasto","q":"¿cuánto se me esfumó en ropa en enero?","clave":["¿cuánto gasté en ropa en enero?"]}
+{"id":"O3-es-004","lang":"es","libro":"N1","clase":"gasto","q":"¿cuánta plata le entregué al veterinario en diciembre?","clave":["¿cuánto gasté en veterinario en diciembre?"]}
+{"id":"O3-es-005","lang":"es","libro":"N2","clase":"gasto","q":"necesito saber lo que he desembolsado en fruta en enero","clave":["¿cuánto gasté en fruta en enero?"]}
+{"id":"O3-es-006","lang":"es","libro":"N3","clase":"entro","q":"¿cuánto me ha tocado cobrar en enero?","clave":["¿cuánto entró en enero?"]}
+{"id":"O3-es-007","lang":"es","libro":"N4","clase":"entro","q":"¿qué cantidad me abonaron en diciembre?","clave":["¿cuánto entró en diciembre?"]}
+{"id":"O3-es-008","lang":"es","libro":"N1","clase":"entro","q":"¿cuánto me metieron a la bolsa en enero?","clave":["¿cuánto entró en enero?"]}
+{"id":"O3-es-009","lang":"es","libro":"N2","clase":"entro","q":"quisiera ver lo que he percibido este mes","clave":["¿cuánto entró este mes?"]}
+{"id":"O3-es-010","lang":"es","libro":"N3","clase":"entro","q":"¿cuánto llevo ingresado este mes?","clave":["¿cuánto entró este mes?"]}
+{"id":"O3-es-011","lang":"es","libro":"N4","clase":"fuentes","q":"¿de dónde sale lo que me entra?","clave":["¿de dónde viene mi dinero?"]}
+{"id":"O3-es-012","lang":"es","libro":"N1","clase":"fuentes","q":"¿con qué trabajos me estoy sosteniendo?","clave":["¿de dónde viene mi dinero?"]}
+{"id":"O3-es-013","lang":"es","libro":"N2","clase":"fuentes","q":"¿qué me da de comer a mí?","clave":["¿de dónde viene mi dinero?"]}
+{"id":"O3-es-014","lang":"es","libro":"N3","clase":"fuentes","q":"quiero ver mis entradas separadas por origen","clave":["¿de dónde viene mi dinero?"]}
+{"id":"O3-es-015","lang":"es","libro":"N4","clase":"fuentes","q":"¿cómo se desglosan mis ingresos de enero?","clave":["¿de dónde viene mi dinero en enero?"]}
+{"id":"O3-es-016","lang":"es","libro":"N1","clase":"fuente-mayor","q":"¿cuál es mi gallina de los huevos de oro?","clave":["¿qué ingreso me dio más?","¿de dónde viene mi dinero?"]}
+{"id":"O3-es-017","lang":"es","libro":"N2","clase":"fuente-mayor","q":"¿qué me está rindiendo más dinero?","clave":["¿qué ingreso me dio más?","¿de dónde viene mi dinero?"]}
+{"id":"O3-es-018","lang":"es","libro":"N3","clase":"fuente-mayor","q":"¿de cuál trabajito saqué más en enero?","clave":["¿qué ingreso me dio más en enero?","¿de dónde viene mi dinero en enero?"]}
+{"id":"O3-es-019","lang":"es","libro":"N4","clase":"fuente-mayor","q":"¿a cuál de mis trabajos le saco más jugo?","clave":["¿qué ingreso me dio más?","¿de dónde viene mi dinero?"]}
+{"id":"O3-es-020","lang":"es","libro":"N1","clase":"fuente-mayor","q":"¿cuál de mis entradas es la más fuerte?","clave":["¿qué ingreso me dio más?","¿de dónde viene mi dinero?"]}
+{"id":"O3-es-021","lang":"es","libro":"N2","clase":"cobros","q":"¿en cuántas ocasiones me ha llegado un pago en enero?","clave":["¿cuántas veces me pagaron en enero?"]}
+{"id":"O3-es-022","lang":"es","libro":"N3","clase":"cobros","q":"¿cuántas veces he recibido plata este mes?","clave":["¿cuántas veces me pagaron este mes?"]}
+{"id":"O3-es-023","lang":"es","libro":"N4","clase":"cobros","q":"¿cuántos cobros llevo en lo que va del mes?","clave":["¿cuántas veces me pagaron este mes?"]}
+{"id":"O3-es-024","lang":"es","libro":"N1","clase":"cobros","q":"¿cuántos pagos me han caído en diciembre?","clave":["¿cuántas veces me pagaron en diciembre?"]}
+{"id":"O3-es-025","lang":"es","libro":"N2","clase":"cobros","q":"dime cuántas veces entró dinero en enero","clave":["¿cuántas veces me pagaron en enero?"]}
+{"id":"O3-es-026","lang":"es","libro":"N3","clase":"gastos","q":"¿cuántas veces solté dinero en enero?","clave":["¿cuántos gastos hice en enero?"]}
+{"id":"O3-es-027","lang":"es","libro":"N4","clase":"gastos","q":"¿cuántas compritas llevo este mes?","clave":["¿cuántos gastos hice este mes?"]}
+{"id":"O3-es-028","lang":"es","libro":"N1","clase":"gastos","q":"¿cuántos gastos me salen apuntados en diciembre?","clave":["¿cuántos gastos hice en diciembre?"]}
+{"id":"O3-es-029","lang":"es","libro":"N2","clase":"gastos","q":"¿qué cantidad de gastos tuve en enero?","clave":["¿cuántos gastos hice en enero?"]}
+{"id":"O3-es-030","lang":"es","libro":"N3","clase":"gastos","q":"¿cuántas veces pasé por caja en diciembre?","clave":["¿cuántos gastos hice en diciembre?"]}
+{"id":"O3-es-031","lang":"es","libro":"N1","clase":"parte","q":"¿qué tajada de mis ingresos ponen las clases?","clave":["¿qué parte de mis ingresos viene de Clases?"]}
+{"id":"O3-es-032","lang":"es","libro":"N3","clase":"parte","q":"¿cuánto pesan las propinas en todo lo que gano?","clave":["¿qué parte de mis ingresos viene de Propinas?"]}
+{"id":"O3-es-033","lang":"es","libro":"N4","clase":"parte","q":"de lo que gano, ¿qué tanto es de la miel?","clave":["¿qué parte de mis ingresos viene de Miel?"]}
+{"id":"O3-es-034","lang":"es","libro":"N2","clase":"parte","q":"¿qué porcentaje me aporta la costura?","clave":["¿qué parte de mis ingresos viene de Costura?"]}
+{"id":"O3-es-035","lang":"es","libro":"N2","clase":"parte","q":"¿mi salario qué parte es de mis ingresos?","clave":["¿qué parte de mis ingresos viene de Salario?"]}
+{"id":"O3-es-036","lang":"es","libro":"N4","clase":"fuente-menor","q":"¿cuál fue el cobro más miserable que he tenido?","clave":["¿cuál fue mi ingreso más chico?"]}
+{"id":"O3-es-037","lang":"es","libro":"N1","clase":"fuente-menor","q":"¿cuánto fue el pago más bajo que me han hecho?","clave":["¿cuál fue mi ingreso más chico?"]}
+{"id":"O3-es-038","lang":"es","libro":"N2","clase":"fuente-menor","q":"¿qué entrada de dinero fue la más pequeñita?","clave":["¿cuál fue mi ingreso más chico?"]}
+{"id":"O3-es-039","lang":"es","libro":"N3","clase":"fuente-menor","q":"¿cuál ha sido mi ingreso más pobre?","clave":["¿cuál fue mi ingreso más chico?"]}
+{"id":"O3-es-040","lang":"es","libro":"N4","clase":"fuente-menor","q":"¿cuál es lo más poquito que me han pagado?","clave":["¿cuál fue mi ingreso más chico?"]}
+{"id":"O3-es-041","lang":"es","libro":"N1","clase":"enque","q":"¿qué se me lleva la mayor parte de la plata?","clave":["¿en qué gasté más?"]}
+{"id":"O3-es-042","lang":"es","libro":"N2","clase":"enque","q":"¿en qué se me está escurriendo el dinero?","clave":["¿en qué gasté más?"]}
+{"id":"O3-es-043","lang":"es","libro":"N3","clase":"enque","q":"¿cuál es mi gasto estrella?","clave":["¿en qué gasté más?"]}
+{"id":"O3-es-044","lang":"es","libro":"N4","clase":"enque","q":"¿qué rubro me pesó más en enero?","clave":["¿en qué gasté más en enero?"]}
+{"id":"O3-es-045","lang":"es","libro":"N1","clase":"enque","q":"¿a dónde se me fue casi todo en diciembre?","clave":["¿en qué gasté más en diciembre?"]}
+{"id":"O3-es-046","lang":"es","libro":"N2","clase":"mayor","q":"¿cuál fue el pago más gordo que hice en enero?","clave":["¿cuál fue mi gasto más grande en enero?"]}
+{"id":"O3-es-047","lang":"es","libro":"N3","clase":"mayor","q":"¿qué fue lo más carito que compré en diciembre?","clave":["¿cuál fue mi gasto más grande en diciembre?"]}
+{"id":"O3-es-048","lang":"es","libro":"N4","clase":"mayor","q":"¿cuál es la compra más cara que tengo anotada?","clave":["¿cuál fue mi gasto más grande?","¿cuál fue mi gasto más grande este mes?"]}
+{"id":"O3-es-049","lang":"es","libro":"N1","clase":"mayor","q":"¿de cuánto fue mi gasto más bestia?","clave":["¿cuál fue mi gasto más grande?","¿cuál fue mi gasto más grande este mes?"]}
+{"id":"O3-es-050","lang":"es","libro":"N2","clase":"mayor","q":"¿cuál fue el golpe más duro al bolsillo en enero?","clave":["¿cuál fue mi gasto más grande en enero?"]}
+{"id":"O3-es-051","lang":"es","libro":"N3","clase":"mes-caro","q":"¿cuál mes me dejó temblando la cartera?","clave":["¿en qué mes gasté más?"]}
+{"id":"O3-es-052","lang":"es","libro":"N4","clase":"mes-caro","q":"¿en qué mes me volví loco gastando?","clave":["¿en qué mes gasté más?"]}
+{"id":"O3-es-053","lang":"es","libro":"N1","clase":"mes-caro","q":"¿cuál ha sido mi mes más despilfarrador?","clave":["¿en qué mes gasté más?"]}
+{"id":"O3-es-054","lang":"es","libro":"N2","clase":"mes-caro","q":"¿qué mes me costó un ojo de la cara?","clave":["¿en qué mes gasté más?"]}
+{"id":"O3-es-055","lang":"es","libro":"N3","clase":"mes-caro","q":"¿cuándo tuve el mes de más gasto?","clave":["¿en qué mes gasté más?"]}
+{"id":"O3-es-056","lang":"es","libro":"N4","clase":"mes-barato","q":"¿cuál fue mi mes más ahorrador?","clave":["¿en qué mes gasté menos?"]}
+{"id":"O3-es-057","lang":"es","libro":"N1","clase":"mes-barato","q":"¿en qué mes me medí mejor?","clave":["¿en qué mes gasté menos?"]}
+{"id":"O3-es-058","lang":"es","libro":"N2","clase":"mes-barato","q":"¿qué mes gasté poquitito?","clave":["¿en qué mes gasté menos?"]}
+{"id":"O3-es-059","lang":"es","libro":"N3","clase":"mes-barato","q":"¿cuál ha sido el mes más barato de mi libro?","clave":["¿en qué mes gasté menos?"]}
+{"id":"O3-es-060","lang":"es","libro":"N4","clase":"mes-barato","q":"¿cuándo tuve un mes flojito de gastos?","clave":["¿en qué mes gasté menos?"]}
+{"id":"O3-es-061","lang":"es","libro":"N1","clase":"dia-caro","q":"¿cuál fue mi día más derrochador?","clave":["¿qué día gasté más?"]}
+{"id":"O3-es-062","lang":"es","libro":"N2","clase":"dia-caro","q":"¿qué fecha me salió más cara en enero?","clave":["¿qué día gasté más en enero?"]}
+{"id":"O3-es-063","lang":"es","libro":"N3","clase":"dia-caro","q":"¿en qué día se me fue más la plata?","clave":["¿qué día gasté más?"]}
+{"id":"O3-es-064","lang":"es","libro":"N4","clase":"dia-caro","q":"¿cuándo gasté más en una sola jornada?","clave":["¿qué día gasté más?"]}
+{"id":"O3-es-065","lang":"es","libro":"N1","clase":"dia-caro","q":"¿cuál día de diciembre fue el más pesado para el bolsillo?","clave":["¿qué día gasté más en diciembre?"]}
+{"id":"O3-es-066","lang":"es","libro":"N2","clase":"dias-sin","q":"¿cuántos días me salvé de gastar en enero?","clave":["¿cuántos días no gasté nada en enero?"]}
+{"id":"O3-es-067","lang":"es","libro":"N3","clase":"dias-sin","q":"¿cuántos días no toqué el dinero en diciembre?","clave":["¿cuántos días no gasté nada en diciembre?"]}
+{"id":"O3-es-068","lang":"es","libro":"N4","clase":"dias-sin","q":"¿hubo días en enero en que no se fue ni un centavo?","clave":["¿cuántos días no gasté nada en enero?"]}
+{"id":"O3-es-069","lang":"es","libro":"N1","clase":"dias-sin","q":"¿cuántos días de cero gasto llevo?","clave":["¿cuántos días no gasté nada?"]}
+{"id":"O3-es-070","lang":"es","libro":"N2","clase":"dias-sin","q":"¿cuántos días cerré la cartera en enero?","clave":["¿cuántos días no gasté nada en enero?"]}
+{"id":"O3-es-071","lang":"es","libro":"N3","clase":"racha","q":"¿cuánto es lo máximo que he resistido sin gastar?","clave":["¿cuál es mi racha más larga sin gastar?"]}
+{"id":"O3-es-072","lang":"es","libro":"N4","clase":"racha","q":"¿cuántos días al hilo he estado sin comprar nada?","clave":["¿cuál es mi racha más larga sin gastar?"]}
+{"id":"O3-es-073","lang":"es","libro":"N1","clase":"racha","q":"¿cuál es mi mejor racha de no gastar?","clave":["¿cuál es mi racha más larga sin gastar?"]}
+{"id":"O3-es-074","lang":"es","libro":"N2","clase":"racha","q":"¿cuánto tiempo seguido he logrado no soltar dinero?","clave":["¿cuál es mi racha más larga sin gastar?"]}
+{"id":"O3-es-075","lang":"es","libro":"N3","clase":"racha","q":"dime mi marca de días sin gastar","clave":["¿cuál es mi racha más larga sin gastar?"]}
+{"id":"O3-es-076","lang":"es","libro":"N4","clase":"compra","q":"¿de cuánto suele ser cada gasto mío?","clave":["¿de cuánto es mi compra promedio?"]}
+{"id":"O3-es-077","lang":"es","libro":"N1","clase":"compra","q":"¿cuánto me cuesta por lo regular cada compra?","clave":["¿de cuánto es mi compra promedio?"]}
+{"id":"O3-es-078","lang":"es","libro":"N2","clase":"compra","q":"¿qué valor tiene mi compra típica?","clave":["¿de cuánto es mi compra promedio?"]}
+{"id":"O3-es-079","lang":"es","libro":"N3","clase":"compra","q":"¿cuánto dejo cada vez que compro algo?","clave":["¿de cuánto es mi compra promedio?"]}
+{"id":"O3-es-080","lang":"es","libro":"N4","clase":"compra","q":"¿a cuánto me salen las compras, una con otra?","clave":["¿de cuánto es mi compra promedio?"]}
+{"id":"O3-es-081","lang":"es","libro":"N1","clase":"media-mes","q":"¿cuánto me cuesta un mes cualquiera?","clave":["¿cuánto gasto al mes en promedio?"]}
+{"id":"O3-es-082","lang":"es","libro":"N2","clase":"media-mes","q":"¿con cuánto la paso al mes?","clave":["¿cuánto gasto al mes en promedio?"]}
+{"id":"O3-es-083","lang":"es","libro":"N3","clase":"media-mes","q":"¿cuánto se me suele ir mensualmente?","clave":["¿cuánto gasto al mes en promedio?"]}
+{"id":"O3-es-084","lang":"es","libro":"N1","clase":"media-mes","q":"¿cuánto me gasto de ropa por mes?","clave":["¿cuánto gasto en ropa al mes?"]}
+{"id":"O3-es-085","lang":"es","libro":"N4","clase":"media-mes","q":"¿cuál es el costo de mi vida al mes?","clave":["¿cuánto gasto al mes en promedio?"]}
+{"id":"O3-es-086","lang":"es","libro":"N1","clase":"media-dia","q":"¿cuánto se me escapa por día?","clave":["¿cuánto gasto al día en promedio?"]}
+{"id":"O3-es-087","lang":"es","libro":"N2","clase":"media-dia","q":"¿cuánto me cuesta cada día que pasa?","clave":["¿cuánto gasto al día en promedio?"]}
+{"id":"O3-es-088","lang":"es","libro":"N3","clase":"media-dia","q":"¿qué ando gastando diario, más o menos?","clave":["¿cuánto gasto al día en promedio?"]}
+{"id":"O3-es-089","lang":"es","libro":"N4","clase":"media-dia","q":"¿cuál es mi gasto por día?","clave":["¿cuánto gasto al día en promedio?"]}
+{"id":"O3-es-090","lang":"es","libro":"N1","clase":"media-dia","q":"¿a cuánto me sale un día normal?","clave":["¿cuánto gasto al día en promedio?"]}
+{"id":"O3-es-091","lang":"es","libro":"N2","clase":"media-semana","q":"¿cuánto se me va semana con semana?","clave":["¿cuánto gasto a la semana en promedio?"]}
+{"id":"O3-es-092","lang":"es","libro":"N3","clase":"media-semana","q":"¿qué me cuesta pasar siete días?","clave":["¿cuánto gasto a la semana en promedio?"]}
+{"id":"O3-es-093","lang":"es","libro":"N4","clase":"media-semana","q":"¿qué gasto por semana, más o menos?","clave":["¿cuánto gasto a la semana en promedio?"]}
+{"id":"O3-es-094","lang":"es","libro":"N2","clase":"media-semana","q":"¿cuánto le meto a la fruta cada semana?","clave":["¿cuánto gasto en fruta a la semana?"]}
+{"id":"O3-es-095","lang":"es","libro":"N1","clase":"media-semana","q":"¿en cuánto anda mi gasto de cada semana?","clave":["¿cuánto gasto a la semana en promedio?"]}
+{"id":"O3-es-096","lang":"es","libro":"N2","clase":"dias-quedan","q":"¿cuánto falta para que se termine este mes?","clave":["¿cuántos días faltan para fin de mes?"]}
+{"id":"O3-es-097","lang":"es","libro":"N3","clase":"dias-quedan","q":"¿cuántos días le restan al mes?","clave":["¿cuántos días faltan para fin de mes?"]}
+{"id":"O3-es-098","lang":"es","libro":"N4","clase":"dias-quedan","q":"¿ya mero es fin de mes?","clave":["¿cuántos días faltan para fin de mes?"]}
+{"id":"O3-es-099","lang":"es","libro":"N1","clase":"dias-quedan","q":"¿cuánto le cuelga al mes?","clave":["¿cuántos días faltan para fin de mes?"]}
+{"id":"O3-es-100","lang":"es","libro":"N2","clase":"dias-quedan","q":"¿qué tan cerca estamos de que cierre el mes?","clave":["¿cuántos días faltan para fin de mes?"]}
+{"id":"O3-es-101","lang":"es","libro":"N3","clase":"queda","q":"¿cuánto tengo para pasar lo que resta del mes?","clave":["¿cuánto me queda este mes?"]}
+{"id":"O3-es-102","lang":"es","libro":"N4","clase":"queda","q":"¿cuánta plata libre me queda?","clave":["¿cuánto me queda este mes?"]}
+{"id":"O3-es-103","lang":"es","libro":"N1","clase":"queda","q":"¿cuánto me puedo gastar aún sin meterme en líos este mes?","clave":["¿cuánto me queda este mes?"]}
+{"id":"O3-es-104","lang":"es","libro":"N2","clase":"queda","q":"¿con cuánto me quedo después de los recibos?","clave":["¿cuánto me queda este mes?"]}
+{"id":"O3-es-105","lang":"es","libro":"N3","clase":"queda","q":"¿me queda aire para gastar este mes?","clave":["¿cuánto me queda este mes?"]}
+{"id":"O3-es-106","lang":"es","libro":"N4","clase":"siempre","q":"¿se me está yendo la mano con el gasto?","clave":["¿estoy gastando más que siempre?"]}
+{"id":"O3-es-107","lang":"es","libro":"N1","clase":"siempre","q":"¿estoy gastando más de lo que acostumbro?","clave":["¿estoy gastando más que siempre?"]}
+{"id":"O3-es-108","lang":"es","libro":"N2","clase":"siempre","q":"¿ando dentro de lo normal en gastos?","clave":["¿estoy gastando más que siempre?"]}
+{"id":"O3-es-109","lang":"es","libro":"N3","clase":"siempre","q":"¿voy pasado de gastos para esta fecha?","clave":["¿estoy gastando más que siempre?"]}
+{"id":"O3-es-110","lang":"es","libro":"N4","clase":"siempre","q":"¿este mes voy más gastador que de costumbre?","clave":["¿estoy gastando más que siempre?"]}
+{"id":"O3-es-111","lang":"es","libro":"N1","clase":"cierre","q":"¿cómo voy a quedar a fin de mes?","clave":["si sigo así, ¿cómo cierro el mes?","si no gasto más, ¿cómo cierro el mes?"]}
+{"id":"O3-es-112","lang":"es","libro":"N2","clase":"cierre","q":"a este ritmo, ¿con cuánto termino el mes?","clave":["si sigo así, ¿cómo cierro el mes?","si no gasto más, ¿cómo cierro el mes?"]}
+{"id":"O3-es-113","lang":"es","libro":"N3","clase":"cierre","q":"¿me va a sobrar algo al acabar el mes?","clave":["si sigo así, ¿cómo cierro el mes?","si no gasto más, ¿cómo cierro el mes?"]}
+{"id":"O3-es-114","lang":"es","libro":"N4","clase":"cierre","q":"¿cómo se ve el cierre de este mes?","clave":["si sigo así, ¿cómo cierro el mes?","si no gasto más, ¿cómo cierro el mes?"]}
+{"id":"O3-es-115","lang":"es","libro":"N1","clase":"cierre","q":"¿llego a fin de mes con dinero?","clave":["si sigo así, ¿cómo cierro el mes?","si no gasto más, ¿cómo cierro el mes?"]}
+{"id":"O3-es-116","lang":"es","libro":"N2","clase":"debo","q":"¿cuánto me falta por devolver en total?","clave":["¿cuánto debo?"]}
+{"id":"O3-es-117","lang":"es","libro":"N3","clase":"debo","q":"¿cuánto dinero le debo a la gente?","clave":["¿cuánto debo?"]}
+{"id":"O3-es-118","lang":"es","libro":"N4","clase":"debo","q":"¿de cuánto es mi deuda completa?","clave":["¿cuánto debo?"]}
+{"id":"O3-es-119","lang":"es","libro":"N1","clase":"debo","q":"¿qué tan endeudada estoy?","clave":["¿cuánto debo?"]}
+{"id":"O3-es-120","lang":"es","libro":"N2","clase":"debo","q":"¿a cuánto suman las deudas que cargo?","clave":["¿cuánto debo?"]}
+{"id":"O3-es-121","lang":"es","libro":"N3","clase":"me-deben","q":"¿cuánta plata mía anda en manos de otros?","clave":["¿cuánto me deben?"]}
+{"id":"O3-es-122","lang":"es","libro":"N4","clase":"me-deben","q":"¿quién me debe dinero todavía?","clave":["¿cuánto me deben?"]}
+{"id":"O3-es-123","lang":"es","libro":"N1","clase":"me-deben","q":"¿cuánto tienen que regresarme?","clave":["¿cuánto me deben?"]}
+{"id":"O3-es-124","lang":"es","libro":"N2","clase":"me-deben","q":"¿cuánto suma lo que he prestado?","clave":["¿cuánto me deben?"]}
+{"id":"O3-es-125","lang":"es","libro":"N3","clase":"me-deben","q":"¿qué me falta cobrar de lo prestado?","clave":["¿cuánto me deben?"]}
+{"id":"O3-es-126","lang":"es","libro":"N4","clase":"falta","q":"¿qué recibos me faltan antes de que cierre el mes?","clave":["¿qué me falta por pagar este mes?"]}
+{"id":"O3-es-127","lang":"es","libro":"N1","clase":"falta","q":"¿qué me falta por cubrir este mes?","clave":["¿qué me falta por pagar este mes?"]}
+{"id":"O3-es-128","lang":"es","libro":"N2","clase":"falta","q":"¿cuánto me queda pendiente de pagos este mes?","clave":["¿qué me falta por pagar este mes?"]}
+{"id":"O3-es-129","lang":"es","libro":"N3","clase":"falta","q":"¿me queda algún pago por hacer este mes?","clave":["¿qué me falta por pagar este mes?"]}
+{"id":"O3-es-130","lang":"es","libro":"N4","clase":"falta","q":"¿qué cuentas siguen sin pagarse?","clave":["¿qué me falta por pagar este mes?"]}
+{"id":"O3-es-131","lang":"es","libro":"N1","clase":"proximo","q":"¿qué es lo que sigue por pagar?","clave":["¿cuál es mi próximo pago?"]}
+{"id":"O3-es-132","lang":"es","libro":"N2","clase":"proximo","q":"¿cuál recibo se me vence primero?","clave":["¿cuál es mi próximo pago?"]}
+{"id":"O3-es-133","lang":"es","libro":"N3","clase":"proximo","q":"¿qué pago tengo más cerca?","clave":["¿cuál es mi próximo pago?"]}
+{"id":"O3-es-134","lang":"es","libro":"N4","clase":"proximo","q":"¿qué me van a cobrar ahora?","clave":["¿cuál es mi próximo pago?"]}
+{"id":"O3-es-135","lang":"es","libro":"N1","clase":"proximo","q":"¿cuándo me toca soltar el siguiente pago?","clave":["¿cuál es mi próximo pago?"]}
+{"id":"O3-es-136","lang":"es","libro":"N2","clase":"ultimo","q":"¿en qué fue lo último que solté plata?","clave":["¿cuál fue mi último gasto?"]}
+{"id":"O3-es-137","lang":"es","libro":"N1","clase":"ultimo","q":"¿cuándo le compré algo de ropa por última vez?","clave":["¿cuál fue mi último gasto en ropa?"]}
+{"id":"O3-es-138","lang":"es","libro":"N3","clase":"ultimo","q":"¿cuál es mi gasto más fresco?","clave":["¿cuál fue mi último gasto?"]}
+{"id":"O3-es-139","lang":"es","libro":"N1","clase":"ultimo","q":"¿cuándo fue mi última visita al veterinario?","clave":["¿cuál fue mi último gasto en veterinario?"]}
+{"id":"O3-es-140","lang":"es","libro":"N4","clase":"ultimo","q":"muéstrame lo más reciente que pagué","clave":["¿cuál fue mi último gasto?"]}
+{"id":"O3-es-141","lang":"es","libro":"N1","clase":"balance","q":"¿salí ras con ras en enero?","clave":["¿gasté más de lo que gané en enero?"]}
+{"id":"O3-es-142","lang":"es","libro":"N2","clase":"balance","q":"¿lo que gané en diciembre dio para cubrir todo?","clave":["¿gasté más de lo que gané en diciembre?"]}
+{"id":"O3-es-143","lang":"es","libro":"N3","clase":"balance","q":"¿acabé en números rojos en enero?","clave":["¿gasté más de lo que gané en enero?"]}
+{"id":"O3-es-144","lang":"es","libro":"N4","clase":"balance","q":"¿estoy viviendo por encima de lo que gano?","clave":["¿gasto más de lo que gano?","¿gasté más de lo que gané este mes?"]}
+{"id":"O3-es-145","lang":"es","libro":"N1","clase":"balance","q":"¿en enero metí más dinero del que saqué?","clave":["¿gasté más de lo que gané en enero?"]}
+{"id":"O3-es-146","lang":"es","libro":"N2","clase":"porque","q":"¿qué me disparó el gasto en enero?","clave":["¿por qué gasté tanto en enero?","¿en qué gasté más en enero?"]}
+{"id":"O3-es-147","lang":"es","libro":"N3","clase":"porque","q":"¿cómo es que enero me salió tan carísimo?","clave":["¿por qué gasté tanto en enero?","¿en qué gasté más en enero?"]}
+{"id":"O3-es-148","lang":"es","libro":"N4","clase":"porque","q":"¿a qué se debió que gastara tanto en diciembre?","clave":["¿por qué gasté tanto en diciembre?","¿en qué gasté más en diciembre?"]}
+{"id":"O3-es-149","lang":"es","libro":"N1","clase":"porque","q":"¿qué fue lo que me encareció el mes pasado?","clave":["¿por qué gasté tanto el mes pasado?","¿en qué gasté más el mes pasado?"]}
+{"id":"O3-es-150","lang":"es","libro":"N2","clase":"porque","q":"¿por qué se me fue tantísimo este mes?","clave":["¿por qué gasté tanto este mes?","¿en qué gasté más este mes?"]}
+{"id":"O3-es-151","lang":"es","libro":"N3","clase":"compara","q":"¿voy más o menos gastado que el mes pasado?","clave":["¿gasté más este mes que el mes pasado?"]}
+{"id":"O3-es-152","lang":"es","libro":"N4","clase":"compara","q":"¿le estoy ganando al mes pasado en gastos?","clave":["¿gasté más este mes que el mes pasado?"]}
+{"id":"O3-es-153","lang":"es","libro":"N1","clase":"compara","q":"¿gasto más ahora que hace un mes?","clave":["¿gasté más este mes que el mes pasado?"]}
+{"id":"O3-es-154","lang":"es","libro":"N2","clase":"compara","q":"¿bajó mi gasto desde el mes pasado?","clave":["¿gasté más este mes que el mes pasado?"]}
+{"id":"O3-es-155","lang":"es","libro":"N3","clase":"compara","q":"¿ando peor que el mes pasado?","clave":["¿gasté más este mes que el mes pasado?"]}
+{"id":"O3-es-156","lang":"es","libro":"N4","clase":"tope","q":"¿de a cuánto diario puedo gastar?","clave":["¿cuánto puedo gastar al día?"]}
+{"id":"O3-es-157","lang":"es","libro":"N1","clase":"tope","q":"¿cuánto me alcanza para gastar por día?","clave":["¿cuánto puedo gastar al día?"]}
+{"id":"O3-es-158","lang":"es","libro":"N2","clase":"tope","q":"¿qué tope diario tengo para no pasarme?","clave":["¿cuánto puedo gastar al día?"]}
+{"id":"O3-es-159","lang":"es","libro":"N3","clase":"tope","q":"¿hasta dónde puedo estirar el gasto de hoy?","clave":["¿cuánto puedo gastar al día?"]}
+{"id":"O3-es-160","lang":"es","libro":"N4","clase":"tope","q":"para que me rinda hasta el treinta, ¿cuánto al día?","clave":["¿cuánto puedo gastar al día?"]}
+{"id":"O3-es-161","lang":"es","libro":"N1","clase":"tengo","q":"¿cuánta plata cargo?","clave":["¿cuánto tengo en total?"]}
+{"id":"O3-es-162","lang":"es","libro":"N2","clase":"tengo","q":"¿cuánto dinero junto tengo?","clave":["¿cuánto tengo en total?"]}
+{"id":"O3-es-163","lang":"es","libro":"N3","clase":"tengo","q":"¿con cuánto cuento en este momento?","clave":["¿cuánto tengo en total?"]}
+{"id":"O3-es-164","lang":"es","libro":"N4","clase":"tengo","q":"¿de cuánto es lo que tengo en mano?","clave":["¿cuánto tengo en total?"]}
+{"id":"O3-es-165","lang":"es","libro":"N1","clase":"tengo","q":"¿cómo estoy de dinero hoy?","clave":["¿cuánto tengo en total?"]}
+{"id":"O3-es-166","lang":"es","libro":"N2","clase":"resumen","q":"hazme un balance de enero","clave":["¿cómo me fue en enero?"]}
+{"id":"O3-es-167","lang":"es","libro":"N3","clase":"resumen","q":"¿qué tal me trató diciembre?","clave":["¿cómo me fue en diciembre?"]}
+{"id":"O3-es-168","lang":"es","libro":"N4","clase":"resumen","q":"cuéntame cómo se portó enero","clave":["¿cómo me fue en enero?"]}
+{"id":"O3-es-169","lang":"es","libro":"N1","clase":"resumen","q":"¿cómo andan mis cuentas este mes?","clave":["¿cómo me fue este mes?"]}
+{"id":"O3-es-170","lang":"es","libro":"N2","clase":"resumen","q":"dame el panorama de este mes","clave":["¿cómo me fue este mes?"]}
+{"id":"O3-es-171","lang":"es","libro":"N3","clase":"finde","q":"¿me sale más caro el fin de semana?","clave":["¿gasto más los fines de semana?"]}
+{"id":"O3-es-172","lang":"es","libro":"N4","clase":"finde","q":"¿los sábados y domingos me descontrolo más con el gasto?","clave":["¿gasto más los fines de semana?"]}
+{"id":"O3-es-173","lang":"es","libro":"N1","clase":"finde","q":"¿soy más gastadora los fines de semana?","clave":["¿gasto más los fines de semana?"]}
+{"id":"O3-es-174","lang":"es","libro":"N2","clase":"finde","q":"¿se me va más dinero en fin de semana que entre semana?","clave":["¿gasto más los fines de semana?"]}
+{"id":"O3-es-175","lang":"es","libro":"N3","clase":"finde","q":"¿el sábado y el domingo me pesan más en el bolsillo?","clave":["¿gasto más los fines de semana?"]}
+{"id":"O3-es-176","lang":"es","libro":"N4","clase":"repetido","q":"¿se me habrá colado un gasto doble?","clave":["¿hay algún gasto repetido?"]}
+{"id":"O3-es-177","lang":"es","libro":"N1","clase":"repetido","q":"¿anoté algo dos veces?","clave":["¿hay algún gasto repetido?"]}
+{"id":"O3-es-178","lang":"es","libro":"N2","clase":"repetido","q":"fíjate si hay gastos duplicados","clave":["¿hay algún gasto repetido?"]}
+{"id":"O3-es-179","lang":"es","libro":"N3","clase":"repetido","q":"¿tengo algún pago repetido por ahí?","clave":["¿hay algún gasto repetido?"]}
+{"id":"O3-es-180","lang":"es","libro":"N4","clase":"repetido","q":"¿me habrán cobrado lo mismo dos veces?","clave":["¿hay algún gasto repetido?"]}
+{"id":"O3-es-181","lang":"es","libro":"N1","clase":"recorte","q":"¿en qué me conviene apretar?","clave":["¿de dónde puedo recortar?"]}
+{"id":"O3-es-182","lang":"es","libro":"N2","clase":"recorte","q":"¿qué gasto podría bajarle?","clave":["¿de dónde puedo recortar?"]}
+{"id":"O3-es-183","lang":"es","libro":"N3","clase":"recorte","q":"¿dónde le meto tijera?","clave":["¿de dónde puedo recortar?"]}
+{"id":"O3-es-184","lang":"es","libro":"N4","clase":"recorte","q":"¿qué puedo dejar de comprar para gastar menos?","clave":["¿de dónde puedo recortar?"]}
+{"id":"O3-es-185","lang":"es","libro":"N1","clase":"recorte","q":"¿por dónde empiezo si quiero recortar?","clave":["¿de dónde puedo recortar?"]}
+{"id":"O3-es-186","lang":"es","libro":"N1","clase":"pagado","q":"¿ya quedó cubierto el alquiler?","clave":["¿ya pagué el alquiler?"]}
+{"id":"O3-es-187","lang":"es","libro":"N1","clase":"pagado","q":"¿ya está saldado el internet?","clave":["¿ya pagué el internet?"]}
+{"id":"O3-es-188","lang":"es","libro":"N2","clase":"pagado","q":"¿el teléfono ya lo dejé pagado?","clave":["¿ya pagué el teléfono?"]}
+{"id":"O3-es-189","lang":"es","libro":"N3","clase":"pagado","q":"¿sigue pendiente el agua?","clave":["¿ya pagué el agua?"]}
+{"id":"O3-es-190","lang":"es","libro":"N4","clase":"pagado","q":"¿todavía tengo que pagar el alquiler?","clave":["¿ya pagué el alquiler?"]}
+{"id":"O3-es-191","lang":"es","libro":"N1","clase":"fuera","q":"¿cuánto me gastaría si voy tres veces por semana al cine?"}
+{"id":"O3-es-192","lang":"es","libro":"N2","clase":"fuera","q":"¿cuánto se gasta mi cuñada en ropa?"}
+{"id":"O3-es-193","lang":"es","libro":"N3","clase":"fuera","q":"¿cuánto gasta una familia normal?"}
+{"id":"O3-es-194","lang":"es","libro":"N4","clase":"fuera","q":"¿cuánto debería estar gastando en comida?"}
+{"id":"O3-es-195","lang":"es","libro":"N1","clase":"fuera","q":"¿cuánto gasté en la piñata de mi sobrino?"}
+{"id":"O3-es-196","lang":"es","libro":"N2","clase":"fuera","q":"¿cuánto gasté en Granada?"}
+{"id":"O3-es-197","lang":"es","libro":"N3","clase":"fuera","q":"¿cuánto gasté con mi novia en enero?"}
+{"id":"O3-es-198","lang":"es","libro":"N4","clase":"fuera","q":"si quitas el alquiler, ¿cuánto gasté?"}
+{"id":"O3-es-199","lang":"es","libro":"N1","clase":"fuera","q":"¿cuánto gasté en ropa y en café?"}
+{"id":"O3-es-200","lang":"es","libro":"N2","clase":"fuera","q":"¿gasté más en ropa que en bus?"}
+{"id":"O3-es-201","lang":"es","libro":"N3","clase":"fuera","q":"¿cuánto le he pagado a don Chepe?"}
+{"id":"O3-es-202","lang":"es","libro":"N4","clase":"fuera","q":"¿cuánto gasté en la tarjeta azul?"}
+{"id":"O3-es-203","lang":"es","libro":"N1","clase":"fuera","q":"¿cuánto se me fue en pasajes para mi hija?"}
+{"id":"O3-es-204","lang":"es","libro":"N2","clase":"fuera","q":"¿cuánto gasté entre las 2 y las 5?"}
+{"id":"O3-es-205","lang":"es","libro":"N3","clase":"fuera","q":"¿cuánto gasté antes de comprarme la moto?"}
+{"id":"O3-es-206","lang":"es","libro":"N4","clase":"fuera","q":"¿cuánto entró después de la boda?"}
+{"id":"O3-es-207","lang":"es","libro":"N1","clase":"fuera","q":"¿cuánto me entró de propina el sábado del concierto?"}
+{"id":"O3-es-208","lang":"es","libro":"N2","clase":"fuera","q":"¿cuánto gana un taxista?"}
+{"id":"O3-es-209","lang":"es","libro":"N3","clase":"fuera","q":"¿cuánto me van a subir el sueldo?"}
+{"id":"O3-es-210","lang":"es","libro":"N4","clase":"fuera","q":"¿cuánto me tocaría cobrar si trabajo doble turno?"}
+{"id":"O3-es-211","lang":"es","libro":"N1","clase":"fuera","q":"¿cuánto voy a cobrar en marzo?"}
+{"id":"O3-es-212","lang":"es","libro":"N2","clase":"fuera","q":"¿cuánto cobro por hora?"}
+{"id":"O3-es-213","lang":"es","libro":"N3","clase":"fuera","q":"¿me conviene más cobrar por hora o por día?"}
+{"id":"O3-es-214","lang":"es","libro":"N4","clase":"fuera","q":"¿cómo consigo otro ingreso?"}
+{"id":"O3-es-215","lang":"es","libro":"N1","clase":"fuera","q":"¿qué trabajo me recomiendas?"}
+{"id":"O3-es-216","lang":"es","libro":"N2","clase":"fuera","q":"¿quién me pagó con un billete falso?"}
+{"id":"O3-es-217","lang":"es","libro":"N3","clase":"fuera","q":"¿de dónde vienen los impuestos?"}
+{"id":"O3-es-218","lang":"es","libro":"N4","clase":"fuera","q":"¿de dónde es el café que compro?"}
+{"id":"O3-es-219","lang":"es","libro":"N1","clase":"fuera","q":"¿cuál es el trabajo mejor pagado del país?"}
+{"id":"O3-es-220","lang":"es","libro":"N2","clase":"fuera","q":"¿cuántas veces fui al médico?"}
+{"id":"O3-es-221","lang":"es","libro":"N3","clase":"fuera","q":"¿cuántas veces hablé con mi jefe?"}
+{"id":"O3-es-222","lang":"es","libro":"N4","clase":"fuera","q":"¿cuántos clientes me compraron miel?"}
+{"id":"O3-es-223","lang":"es","libro":"N1","clase":"fuera","q":"¿cuántos kilos de fruta he comprado?"}
+{"id":"O3-es-224","lang":"es","libro":"N2","clase":"fuera","q":"¿cuántas personas viven en mi casa?"}
+{"id":"O3-es-225","lang":"es","libro":"N3","clase":"fuera","q":"¿cuántos gastos son de más de 200?"}
+{"id":"O3-es-226","lang":"es","libro":"N4","clase":"fuera","q":"¿cuántas veces gasté en algo innecesario?"}
+{"id":"O3-es-227","lang":"es","libro":"N1","clase":"fuera","q":"¿qué parte de mi sueldo se va en alquiler?"}
+{"id":"O3-es-228","lang":"es","libro":"N2","clase":"fuera","q":"¿qué porcentaje debería ahorrar?"}
+{"id":"O3-es-229","lang":"es","libro":"N3","clase":"fuera","q":"¿qué parte del alquiler paga mi hermano?"}
+{"id":"O3-es-230","lang":"es","libro":"N4","clase":"fuera","q":"¿cuál es el salario mínimo?"}
+{"id":"O3-es-231","lang":"es","libro":"N1","clase":"fuera","q":"¿cuál fue el precio más bajo de la gasolina?"}
+{"id":"O3-es-232","lang":"es","libro":"N2","clase":"fuera","q":"¿en qué se gasta el gobierno los impuestos?"}
+{"id":"O3-es-233","lang":"es","libro":"N3","clase":"fuera","q":"¿en qué me conviene invertir?"}
+{"id":"O3-es-234","lang":"es","libro":"N4","clase":"fuera","q":"¿cuál fue mi compra más tonta?"}
+{"id":"O3-es-235","lang":"es","libro":"N1","clase":"fuera","q":"¿cuál fue el regalo más caro que me dieron?"}
+{"id":"O3-es-236","lang":"es","libro":"N2","clase":"fuera","q":"¿cuál es la ciudad más cara para vivir?"}
+{"id":"O3-es-237","lang":"es","libro":"N3","clase":"fuera","q":"¿qué mes es mejor para comprar pasajes?"}
+{"id":"O3-es-238","lang":"es","libro":"N4","clase":"fuera","q":"¿en qué mes cumplo años?"}
+{"id":"O3-es-239","lang":"es","libro":"N1","clase":"fuera","q":"¿qué mes me voy de vacaciones?"}
+{"id":"O3-es-240","lang":"es","libro":"N2","clase":"fuera","q":"¿qué día me conviene pagar?"}
+{"id":"O3-es-241","lang":"es","libro":"N3","clase":"fuera","q":"¿qué día fue el concierto?"}
+{"id":"O3-es-242","lang":"es","libro":"N4","clase":"fuera","q":"¿cuántos días trabajé en enero?"}
+{"id":"O3-es-243","lang":"es","libro":"N1","clase":"fuera","q":"¿cuántos días estuve enfermo?"}
+{"id":"O3-es-244","lang":"es","libro":"N2","clase":"fuera","q":"¿cuántos días faltan para mi boda?"}
+{"id":"O3-es-245","lang":"es","libro":"N3","clase":"fuera","q":"¿cuántos días llevo sin fumar?"}
+{"id":"O3-es-246","lang":"es","libro":"N4","clase":"fuera","q":"¿cuál es la racha más larga de mi equipo?"}
+{"id":"O3-es-247","lang":"es","libro":"N1","clase":"fuera","q":"¿cuánto debe costar una lavadora?"}
+{"id":"O3-es-248","lang":"es","libro":"N2","clase":"fuera","q":"¿cuánto cuesta un mes de guardería?"}
+{"id":"O3-es-249","lang":"es","libro":"N3","clase":"fuera","q":"¿cuánto vale un día de trabajo mío?"}
+{"id":"O3-es-250","lang":"es","libro":"N4","clase":"fuera","q":"¿a la semana cuántas horas trabajo?"}
+{"id":"O3-es-251","lang":"es","libro":"N1","clase":"fuera","q":"¿cuánto me queda de gasolina en el tanque?"}
+{"id":"O3-es-252","lang":"es","libro":"N2","clase":"fuera","q":"¿cuánto me queda del préstamo?"}
+{"id":"O3-es-253","lang":"es","libro":"N3","clase":"fuera","q":"¿cuánto me queda si pago 300 de dentista?"}
+{"id":"O3-es-254","lang":"es","libro":"N4","clase":"fuera","q":"¿cuánto me quedaría si dejo el gimnasio?"}
+{"id":"O3-es-255","lang":"es","libro":"N1","clase":"fuera","q":"¿es normal que me duela la cabeza?"}
+{"id":"O3-es-256","lang":"es","libro":"N2","clase":"fuera","q":"¿estoy pagando de más por el internet?"}
+{"id":"O3-es-257","lang":"es","libro":"N3","clase":"fuera","q":"¿voy bien vestido para la entrevista?"}
+{"id":"O3-es-258","lang":"es","libro":"N4","clase":"fuera","q":"¿cómo cierro mi cuenta?"}
+{"id":"O3-es-259","lang":"es","libro":"N1","clase":"fuera","q":"¿cómo termina la novela?"}
+{"id":"O3-es-260","lang":"es","libro":"N2","clase":"fuera","q":"¿cómo acabo con las cucarachas?"}
+{"id":"O3-es-261","lang":"es","libro":"N3","clase":"fuera","q":"¿cuánto le debo a Toño?"}
+{"id":"O3-es-262","lang":"es","libro":"N4","clase":"fuera","q":"¿qué pasa si no le pago al banco?"}
+{"id":"O3-es-263","lang":"es","libro":"N1","clase":"fuera","q":"¿me conviene consolidar mis deudas?"}
+{"id":"O3-es-264","lang":"es","libro":"N2","clase":"fuera","q":"¿Marta me va a pagar algún día?"}
+{"id":"O3-es-265","lang":"es","libro":"N3","clase":"fuera","q":"¿cómo le cobro a mi primo sin pelear?"}
+{"id":"O3-es-266","lang":"es","libro":"N4","clase":"fuera","q":"¿qué recibos puedo deducir de impuestos?"}
+{"id":"O3-es-267","lang":"es","libro":"N1","clase":"fuera","q":"¿cómo pago el recibo de la luz por internet?"}
+{"id":"O3-es-268","lang":"es","libro":"N2","clase":"fuera","q":"¿cuándo es el próximo feriado?"}
+{"id":"O3-es-269","lang":"es","libro":"N3","clase":"fuera","q":"¿cuál es el próximo partido?"}
+{"id":"O3-es-270","lang":"es","libro":"N4","clase":"fuera","q":"¿cuándo es mi próxima cita con el dentista?"}
+{"id":"O3-es-271","lang":"es","libro":"N1","clase":"fuera","q":"¿cuál fue la última película que vi?"}
+{"id":"O3-es-272","lang":"es","libro":"N2","clase":"fuera","q":"¿cuándo me subieron el alquiler por última vez?"}
+{"id":"O3-es-273","lang":"es","libro":"N3","clase":"fuera","q":"¿ganó mi equipo en enero?"}
+{"id":"O3-es-274","lang":"es","libro":"N4","clase":"fuera","q":"¿gana más un plomero que un maestro?"}
+{"id":"O3-es-275","lang":"es","libro":"N1","clase":"fuera","q":"¿por qué está tan cara la vida?"}
+{"id":"O3-es-276","lang":"es","libro":"N2","clase":"fuera","q":"¿por qué me cobran comisión?"}
+{"id":"O3-es-277","lang":"es","libro":"N3","clase":"fuera","q":"¿por qué no me has contestado?"}
+{"id":"O3-es-278","lang":"es","libro":"N4","clase":"fuera","q":"¿subió la inflación desde el mes pasado?"}
+{"id":"O3-es-279","lang":"es","libro":"N1","clase":"fuera","q":"¿estoy más gordo que el mes pasado?"}
+{"id":"O3-es-280","lang":"es","libro":"N2","clase":"fuera","q":"¿cuánto límite tiene mi tarjeta?"}
+{"id":"O3-es-281","lang":"es","libro":"N3","clase":"fuera","q":"¿cuál es el límite de velocidad?"}
+{"id":"O3-es-282","lang":"es","libro":"N4","clase":"fuera","q":"¿cuánto tengo en la cuenta del banco azul?"}
+{"id":"O3-es-283","lang":"es","libro":"N1","clase":"fuera","q":"¿cuánto tengo que ahorrar para una casa?"}
+{"id":"O3-es-284","lang":"es","libro":"N2","clase":"fuera","q":"¿cuánta fiebre tengo?"}
+{"id":"O3-es-285","lang":"es","libro":"N3","clase":"fuera","q":"¿cómo me fue en el examen de manejo?"}
+{"id":"O3-es-286","lang":"es","libro":"N4","clase":"fuera","q":"hazme un resumen del libro que estoy leyendo"}
+{"id":"O3-es-287","lang":"es","libro":"N1","clase":"fuera","q":"¿qué hago este fin de semana?"}
+{"id":"O3-es-288","lang":"es","libro":"N2","clase":"fuera","q":"¿cuánto cuesta un hotel el fin de semana?"}
+{"id":"O3-es-289","lang":"es","libro":"N3","clase":"fuera","q":"¿hay algún gasto que no sea mío?"}
+{"id":"O3-es-290","lang":"es","libro":"N4","clase":"fuera","q":"borra el gasto repetido"}
+{"id":"O3-es-291","lang":"es","libro":"N1","clase":"fuera","q":"¿dónde puedo cortarme el pelo?"}
+{"id":"O3-es-292","lang":"es","libro":"N2","clase":"fuera","q":"¿qué plan de teléfono me conviene?"}
+{"id":"O3-es-293","lang":"es","libro":"N3","clase":"fuera","q":"¿ya pagó mi hermano el alquiler?"}
+{"id":"O3-es-294","lang":"es","libro":"N4","clase":"fuera","q":"¿ya llegó el internet a mi barrio?"}
+{"id":"O3-es-295","lang":"es","libro":"N1","clase":"fuera","q":"¿puedo pagar el alquiler en dos partes?"}
+{"id":"O3-es-296","lang":"es","libro":"N2","clase":"fuera","q":"apúntame 40 de ropa"}
+{"id":"O3-es-297","lang":"es","libro":"N3","clase":"fuera","q":"hoy gasté 25 en bus"}
+{"id":"O3-es-298","lang":"es","libro":"N4","clase":"fuera","q":"me cayeron 500 de las clases"}
+{"id":"O3-es-299","lang":"es","libro":"N1","clase":"fuera","q":"quiero ahorrar para diciembre"}
+{"id":"O3-es-300","lang":"es","libro":"N2","clase":"fuera","q":"gracias, eso era todo"}
+{"id":"O3-en-001","lang":"en","libro":"S1","clase":"gasto","q":"what did the bill come to in January?","clave":["how much did I spend in January?"]}
+{"id":"O3-en-002","lang":"en","libro":"S2","clase":"gasto","q":"take a look at my outgoings for December and give me the figure","clave":["how much did I spend in December?"]}
+{"id":"O3-en-003","lang":"en","libro":"S1","clase":"gasto","q":"how much vanished on clothes in January?","clave":["how much did I spend on clothes in January?"]}
+{"id":"O3-en-004","lang":"en","libro":"S1","clase":"gasto","q":"how much money did I hand over to the vet in December?","clave":["how much did I spend on vet in December?"]}
+{"id":"O3-en-005","lang":"en","libro":"S2","clase":"gasto","q":"I need to know what I've shelled out on fruit in January","clave":["how much did I spend on fruit in January?"]}
+{"id":"O3-en-006","lang":"en","libro":"S3","clase":"entro","q":"how much did I manage to collect in January?","clave":["how much came in in January?"]}
+{"id":"O3-en-007","lang":"en","libro":"S4","clase":"entro","q":"what amount was paid to me in December?","clave":["how much came in in December?"]}
+{"id":"O3-en-008","lang":"en","libro":"S1","clase":"entro","q":"how much did they put in my pocket in January?","clave":["how much came in in January?"]}
+{"id":"O3-en-009","lang":"en","libro":"S2","clase":"entro","q":"I'd like to see what I've brought in this month","clave":["how much came in this month?"]}
+{"id":"O3-en-010","lang":"en","libro":"S3","clase":"entro","q":"how much have I taken in this month?","clave":["how much came in this month?"]}
+{"id":"O3-en-011","lang":"en","libro":"S4","clase":"fuentes","q":"where does what I bring in come from?","clave":["where does my money come from?"]}
+{"id":"O3-en-012","lang":"en","libro":"S1","clase":"fuentes","q":"which jobs am I getting by on?","clave":["where does my money come from?"]}
+{"id":"O3-en-013","lang":"en","libro":"S2","clase":"fuentes","q":"what puts bread on my table?","clave":["where does my money come from?"]}
+{"id":"O3-en-014","lang":"en","libro":"S3","clase":"fuentes","q":"I want to see my incomes separated by origin","clave":["where does my money come from?"]}
+{"id":"O3-en-015","lang":"en","libro":"S4","clase":"fuentes","q":"how do my January earnings break down?","clave":["where did my money come from in January?"]}
+{"id":"O3-en-016","lang":"en","libro":"S1","clase":"fuente-mayor","q":"what's my golden goose?","clave":["which income brought me the most?","where does my money come from?"]}
+{"id":"O3-en-017","lang":"en","libro":"S2","clase":"fuente-mayor","q":"what's earning me the most money?","clave":["which income brought me the most?","where does my money come from?"]}
+{"id":"O3-en-018","lang":"en","libro":"S3","clase":"fuente-mayor","q":"which little job did I get the most out of in January?","clave":["which income gave me the most in January?","where did my money come from in January?"]}
+{"id":"O3-en-019","lang":"en","libro":"S4","clase":"fuente-mayor","q":"what pays me best?","clave":["which income brought me the most?","where does my money come from?"]}
+{"id":"O3-en-020","lang":"en","libro":"S1","clase":"fuente-mayor","q":"which of my incomes is the strongest?","clave":["which income brought me the most?","where does my money come from?"]}
+{"id":"O3-en-021","lang":"en","libro":"S2","clase":"cobros","q":"on how many occasions did a payment reach me in January?","clave":["how many times was I paid in January?"]}
+{"id":"O3-en-022","lang":"en","libro":"S3","clase":"cobros","q":"how many times have I received money this month?","clave":["how many times was I paid this month?"]}
+{"id":"O3-en-023","lang":"en","libro":"S4","clase":"cobros","q":"how many paychecks so far this month?","clave":["how many times was I paid this month?"]}
+{"id":"O3-en-024","lang":"en","libro":"S1","clase":"cobros","q":"how many payments landed for me in December?","clave":["how many times was I paid in December?"]}
+{"id":"O3-en-025","lang":"en","libro":"S2","clase":"cobros","q":"tell me how many times money came in during January","clave":["how many times was I paid in January?"]}
+{"id":"O3-en-026","lang":"en","libro":"S3","clase":"gastos","q":"how many times did I let go of money in January?","clave":["how many expenses did I have in January?"]}
+{"id":"O3-en-027","lang":"en","libro":"S4","clase":"gastos","q":"how many little purchases have I made this month?","clave":["how many expenses did I have this month?"]}
+{"id":"O3-en-028","lang":"en","libro":"S1","clase":"gastos","q":"how many expenses show up for me in December?","clave":["how many expenses did I have in December?"]}
+{"id":"O3-en-029","lang":"en","libro":"S2","clase":"gastos","q":"what number of expenses did I have in January?","clave":["how many expenses did I have in January?"]}
+{"id":"O3-en-030","lang":"en","libro":"S3","clase":"gastos","q":"how many times was I at the checkout in December?","clave":["how many expenses did I have in December?"]}
+{"id":"O3-en-031","lang":"en","libro":"S2","clase":"parte","q":"what slice of my income does tutoring give?","clave":["what part of my income comes from Tutoring?"]}
+{"id":"O3-en-032","lang":"en","libro":"S3","clase":"parte","q":"how much do tips weigh in everything I earn?","clave":["what part of my income comes from Tips?"]}
+{"id":"O3-en-033","lang":"en","libro":"S4","clase":"parte","q":"of what I earn, how much is from honey sales?","clave":["what part of my income comes from Honey sales?"]}
+{"id":"O3-en-034","lang":"en","libro":"S1","clase":"parte","q":"what percentage does sewing bring me?","clave":["what part of my income comes from Sewing?"]}
+{"id":"O3-en-035","lang":"en","libro":"S4","clase":"parte","q":"my salary is what part of my income?","clave":["what part of my income comes from Salary?"]}
+{"id":"O3-en-036","lang":"en","libro":"S4","clase":"fuente-menor","q":"what was the most miserable paycheck I've had?","clave":["what was my smallest income?"]}
+{"id":"O3-en-037","lang":"en","libro":"S1","clase":"fuente-menor","q":"how much was the lowest payment they've made me?","clave":["what was my smallest income?"]}
+{"id":"O3-en-038","lang":"en","libro":"S2","clase":"fuente-menor","q":"which bit of money coming in was the tiniest?","clave":["what was my smallest income?"]}
+{"id":"O3-en-039","lang":"en","libro":"S3","clase":"fuente-menor","q":"what's been my poorest income?","clave":["what was my smallest income?"]}
+{"id":"O3-en-040","lang":"en","libro":"S4","clase":"fuente-menor","q":"what's the very least I've been paid?","clave":["what was my smallest income?"]}
+{"id":"O3-en-041","lang":"en","libro":"S1","clase":"enque","q":"what takes the largest part of my cash?","clave":["what did I spend the most on?"]}
+{"id":"O3-en-042","lang":"en","libro":"S2","clase":"enque","q":"what is my money trickling away on?","clave":["what did I spend the most on?"]}
+{"id":"O3-en-043","lang":"en","libro":"S3","clase":"enque","q":"what's my number one spending category?","clave":["what did I spend the most on?"]}
+{"id":"O3-en-044","lang":"en","libro":"S4","clase":"enque","q":"which category weighed most on me in January?","clave":["what did I spend the most on in January?"]}
+{"id":"O3-en-045","lang":"en","libro":"S1","clase":"enque","q":"where did nearly all of it go in December?","clave":["what did I spend the most on in December?"]}
+{"id":"O3-en-046","lang":"en","libro":"S2","clase":"mayor","q":"what was the fattest payment I made in January?","clave":["what was my biggest expense in January?"]}
+{"id":"O3-en-047","lang":"en","libro":"S3","clase":"mayor","q":"what was the priciest thing I bought in December?","clave":["what was my biggest expense in December?"]}
+{"id":"O3-en-048","lang":"en","libro":"S4","clase":"mayor","q":"what's the costliest purchase I have written down?","clave":["what was my biggest expense?","what was my biggest expense this month?"]}
+{"id":"O3-en-049","lang":"en","libro":"S1","clase":"mayor","q":"how much was my most massive expense?","clave":["what was my biggest expense?","what was my biggest expense this month?"]}
+{"id":"O3-en-050","lang":"en","libro":"S2","clase":"mayor","q":"what was the hardest hit to my wallet in January?","clave":["what was my biggest expense in January?"]}
+{"id":"O3-en-051","lang":"en","libro":"S3","clase":"mes-caro","q":"which month left my wallet shaking?","clave":["which month did I spend the most?"]}
+{"id":"O3-en-052","lang":"en","libro":"S4","clase":"mes-caro","q":"in which month did I go wild with spending?","clave":["which month did I spend the most?"]}
+{"id":"O3-en-053","lang":"en","libro":"S1","clase":"mes-caro","q":"what's been my most wasteful month?","clave":["which month did I spend the most?"]}
+{"id":"O3-en-054","lang":"en","libro":"S2","clase":"mes-caro","q":"which month cost me an arm and a leg?","clave":["which month did I spend the most?"]}
+{"id":"O3-en-055","lang":"en","libro":"S3","clase":"mes-caro","q":"when did I have the highest spending month?","clave":["which month did I spend the most?"]}
+{"id":"O3-en-056","lang":"en","libro":"S4","clase":"mes-barato","q":"what was my most frugal month?","clave":["which month did I spend the least?"]}
+{"id":"O3-en-057","lang":"en","libro":"S1","clase":"mes-barato","q":"in which month did I control myself best?","clave":["which month did I spend the least?"]}
+{"id":"O3-en-058","lang":"en","libro":"S2","clase":"mes-barato","q":"what month did I spend just a tiny bit?","clave":["which month did I spend the least?"]}
+{"id":"O3-en-059","lang":"en","libro":"S3","clase":"mes-barato","q":"what's the cheapest month in my book?","clave":["which month did I spend the least?"]}
+{"id":"O3-en-060","lang":"en","libro":"S4","clase":"mes-barato","q":"when did I have a light month for expenses?","clave":["which month did I spend the least?"]}
+{"id":"O3-en-061","lang":"en","libro":"S1","clase":"dia-caro","q":"what was my most wasteful day?","clave":["which day did I spend the most?"]}
+{"id":"O3-en-062","lang":"en","libro":"S2","clase":"dia-caro","q":"which date came out the priciest in January?","clave":["which day did I spend the most in January?"]}
+{"id":"O3-en-063","lang":"en","libro":"S3","clase":"dia-caro","q":"what day did the most cash slip away?","clave":["which day did I spend the most?"]}
+{"id":"O3-en-064","lang":"en","libro":"S4","clase":"dia-caro","q":"when did I spend the most within a single day?","clave":["which day did I spend the most?"]}
+{"id":"O3-en-065","lang":"en","libro":"S1","clase":"dia-caro","q":"which day in December was the heaviest on my wallet?","clave":["which day did I spend the most in December?"]}
+{"id":"O3-en-066","lang":"en","libro":"S2","clase":"dias-sin","q":"how many days did I escape spending in January?","clave":["how many days did I not spend anything in January?"]}
+{"id":"O3-en-067","lang":"en","libro":"S3","clase":"dias-sin","q":"how many days did I not touch my money in December?","clave":["how many days did I not spend anything in December?"]}
+{"id":"O3-en-068","lang":"en","libro":"S4","clase":"dias-sin","q":"were there days in January when not a cent went out?","clave":["how many days did I not spend anything in January?"]}
+{"id":"O3-en-069","lang":"en","libro":"S1","clase":"dias-sin","q":"how many zero-spend days do I have?","clave":["how many days did I not spend anything?"]}
+{"id":"O3-en-070","lang":"en","libro":"S2","clase":"dias-sin","q":"how many days did I keep my wallet shut in January?","clave":["how many days did I not spend anything in January?"]}
+{"id":"O3-en-071","lang":"en","libro":"S3","clase":"racha","q":"what's the maximum I've resisted without spending?","clave":["what's my longest streak without spending?"]}
+{"id":"O3-en-072","lang":"en","libro":"S4","clase":"racha","q":"how many days straight have I been without buying anything?","clave":["what's my longest streak without spending?"]}
+{"id":"O3-en-073","lang":"en","libro":"S1","clase":"racha","q":"what's my best no-spend streak?","clave":["what's my longest streak without spending?"]}
+{"id":"O3-en-074","lang":"en","libro":"S2","clase":"racha","q":"how long in a row have I managed not to let go of money?","clave":["what's my longest streak without spending?"]}
+{"id":"O3-en-075","lang":"en","libro":"S3","clase":"racha","q":"tell me my record of days without spending","clave":["what's my longest streak without spending?"]}
+{"id":"O3-en-076","lang":"en","libro":"S4","clase":"compra","q":"how much does each of my expenses tend to be?","clave":["what's my average purchase?"]}
+{"id":"O3-en-077","lang":"en","libro":"S1","clase":"compra","q":"what does each purchase usually cost me?","clave":["what's my average purchase?"]}
+{"id":"O3-en-078","lang":"en","libro":"S2","clase":"compra","q":"what's the value of my typical purchase?","clave":["what's my average purchase?"]}
+{"id":"O3-en-079","lang":"en","libro":"S3","clase":"compra","q":"how much do I leave every time I buy something?","clave":["what's my average purchase?"]}
+{"id":"O3-en-080","lang":"en","libro":"S4","clase":"compra","q":"what do my purchases come out to, one with another?","clave":["what's my average purchase?"]}
+{"id":"O3-en-081","lang":"en","libro":"S1","clase":"media-mes","q":"what does any given month cost me?","clave":["how much do I spend a month on average?"]}
+{"id":"O3-en-082","lang":"en","libro":"S2","clase":"media-mes","q":"how much do I get by on per month?","clave":["how much do I spend a month on average?"]}
+{"id":"O3-en-083","lang":"en","libro":"S3","clase":"media-mes","q":"how much usually goes out monthly?","clave":["how much do I spend a month on average?"]}
+{"id":"O3-en-084","lang":"en","libro":"S1","clase":"media-mes","q":"what do clothes run me every month?","clave":["how much do I spend on clothes a month?"]}
+{"id":"O3-en-085","lang":"en","libro":"S4","clase":"media-mes","q":"what's the cost of my life per month?","clave":["how much do I spend a month on average?"]}
+{"id":"O3-en-086","lang":"en","libro":"S1","clase":"media-dia","q":"how much slips away per day?","clave":["how much do I spend a day on average?"]}
+{"id":"O3-en-087","lang":"en","libro":"S2","clase":"media-dia","q":"what does each passing day cost me?","clave":["how much do I spend a day on average?"]}
+{"id":"O3-en-088","lang":"en","libro":"S3","clase":"media-dia","q":"what am I spending daily, more or less?","clave":["how much do I spend a day on average?"]}
+{"id":"O3-en-089","lang":"en","libro":"S4","clase":"media-dia","q":"what's my per-day spending?","clave":["how much do I spend a day on average?"]}
+{"id":"O3-en-090","lang":"en","libro":"S1","clase":"media-dia","q":"what does a regular day run me?","clave":["how much do I spend a day on average?"]}
+{"id":"O3-en-091","lang":"en","libro":"S2","clase":"media-semana","q":"how much goes week after week?","clave":["how much do I spend a week on average?"]}
+{"id":"O3-en-092","lang":"en","libro":"S3","clase":"media-semana","q":"what does a regular week cost me?","clave":["how much do I spend a week on average?"]}
+{"id":"O3-en-093","lang":"en","libro":"S4","clase":"media-semana","q":"what do I spend per week, more or less?","clave":["how much do I spend a week on average?"]}
+{"id":"O3-en-094","lang":"en","libro":"S2","clase":"media-semana","q":"how much do I put into fruit each week?","clave":["how much do I spend on fruit a week?"]}
+{"id":"O3-en-095","lang":"en","libro":"S1","clase":"media-semana","q":"what's my weekly spending like?","clave":["how much do I spend a week on average?"]}
+{"id":"O3-en-096","lang":"en","libro":"S2","clase":"dias-quedan","q":"how long before this month is done?","clave":["how many days are left until the end of the month?"]}
+{"id":"O3-en-097","lang":"en","libro":"S3","clase":"dias-quedan","q":"how many days remain in the month?","clave":["how many days are left until the end of the month?"]}
+{"id":"O3-en-098","lang":"en","libro":"S4","clase":"dias-quedan","q":"is it nearly month end?","clave":["how many days are left until the end of the month?"]}
+{"id":"O3-en-099","lang":"en","libro":"S1","clase":"dias-quedan","q":"how much of the month is still ahead, in days?","clave":["how many days are left until the end of the month?"]}
+{"id":"O3-en-100","lang":"en","libro":"S2","clase":"dias-quedan","q":"in how many days does the month close?","clave":["how many days are left until the end of the month?"]}
+{"id":"O3-en-101","lang":"en","libro":"S3","clase":"queda","q":"how much do I have to get through what remains of the month?","clave":["how much do I have left this month?"]}
+{"id":"O3-en-102","lang":"en","libro":"S4","clase":"queda","q":"how much free cash is left for me?","clave":["how much do I have left this month?"]}
+{"id":"O3-en-103","lang":"en","libro":"S1","clase":"queda","q":"how much can I still spend without getting into trouble this month?","clave":["how much do I have left this month?"]}
+{"id":"O3-en-104","lang":"en","libro":"S2","clase":"queda","q":"what am I left with after the bills?","clave":["how much do I have left this month?"]}
+{"id":"O3-en-105","lang":"en","libro":"S3","clase":"queda","q":"is there any breathing space for spending this month?","clave":["how much do I have left this month?"]}
+{"id":"O3-en-106","lang":"en","libro":"S4","clase":"siempre","q":"is my spending getting away from me?","clave":["am I spending more than usual?"]}
+{"id":"O3-en-107","lang":"en","libro":"S1","clase":"siempre","q":"am I spending more than I'm used to?","clave":["am I spending more than usual?"]}
+{"id":"O3-en-108","lang":"en","libro":"S2","clase":"siempre","q":"am I within the normal range on expenses?","clave":["am I spending more than usual?"]}
+{"id":"O3-en-109","lang":"en","libro":"S3","clase":"siempre","q":"am I over on expenses for this date?","clave":["am I spending more than usual?"]}
+{"id":"O3-en-110","lang":"en","libro":"S4","clase":"siempre","q":"am I more of a spender this month than usual?","clave":["am I spending more than usual?"]}
+{"id":"O3-en-111","lang":"en","libro":"S1","clase":"cierre","q":"how am I going to be at the end of the month?","clave":["if I keep going like this, how do I end the month?","if I don't spend any more, how do I end the month?"]}
+{"id":"O3-en-112","lang":"en","libro":"S2","clase":"cierre","q":"at this rhythm, what do I finish the month with?","clave":["if I keep going like this, how do I end the month?","if I don't spend any more, how do I end the month?"]}
+{"id":"O3-en-113","lang":"en","libro":"S3","clase":"cierre","q":"is there going to be something left when the month ends?","clave":["if I keep going like this, how do I end the month?","if I don't spend any more, how do I end the month?"]}
+{"id":"O3-en-114","lang":"en","libro":"S4","clase":"cierre","q":"how does this month's close look?","clave":["if I keep going like this, how do I end the month?","if I don't spend any more, how do I end the month?"]}
+{"id":"O3-en-115","lang":"en","libro":"S1","clase":"cierre","q":"do I reach the end of the month with money?","clave":["if I keep going like this, how do I end the month?","if I don't spend any more, how do I end the month?"]}
+{"id":"O3-en-116","lang":"en","libro":"S2","clase":"debo","q":"how much do I still have to return altogether?","clave":["how much do I owe?"]}
+{"id":"O3-en-117","lang":"en","libro":"S3","clase":"debo","q":"how much money do I owe people?","clave":["how much do I owe?"]}
+{"id":"O3-en-118","lang":"en","libro":"S4","clase":"debo","q":"what's my complete debt?","clave":["how much do I owe?"]}
+{"id":"O3-en-119","lang":"en","libro":"S1","clase":"debo","q":"how indebted am I?","clave":["how much do I owe?"]}
+{"id":"O3-en-120","lang":"en","libro":"S2","clase":"debo","q":"what do the debts I carry add up to?","clave":["how much do I owe?"]}
+{"id":"O3-en-121","lang":"en","libro":"S3","clase":"me-deben","q":"how much of my cash is in other people's hands?","clave":["how much am I owed?"]}
+{"id":"O3-en-122","lang":"en","libro":"S4","clase":"me-deben","q":"who still owes me money?","clave":["how much am I owed?"]}
+{"id":"O3-en-123","lang":"en","libro":"S1","clase":"me-deben","q":"how much do they have to return to me?","clave":["how much am I owed?"]}
+{"id":"O3-en-124","lang":"en","libro":"S2","clase":"me-deben","q":"what does the money I've lent add up to?","clave":["how much am I owed?"]}
+{"id":"O3-en-125","lang":"en","libro":"S3","clase":"me-deben","q":"what do I have yet to collect from what I lent?","clave":["how much am I owed?"]}
+{"id":"O3-en-126","lang":"en","libro":"S4","clase":"falta","q":"which bills are missing before the month closes?","clave":["what do I have left to pay this month?"]}
+{"id":"O3-en-127","lang":"en","libro":"S1","clase":"falta","q":"what do I have yet to cover this month?","clave":["what do I have left to pay this month?"]}
+{"id":"O3-en-128","lang":"en","libro":"S2","clase":"falta","q":"how much is pending for me in payments this month?","clave":["what do I have left to pay this month?"]}
+{"id":"O3-en-129","lang":"en","libro":"S3","clase":"falta","q":"do I have any payment left to make this month?","clave":["what do I have left to pay this month?"]}
+{"id":"O3-en-130","lang":"en","libro":"S4","clase":"falta","q":"which bills are still unpaid?","clave":["what do I have left to pay this month?"]}
+{"id":"O3-en-131","lang":"en","libro":"S1","clase":"proximo","q":"what's the next thing to pay?","clave":["what's my next payment?"]}
+{"id":"O3-en-132","lang":"en","libro":"S2","clase":"proximo","q":"which bill falls due first for me?","clave":["what's my next payment?"]}
+{"id":"O3-en-133","lang":"en","libro":"S3","clase":"proximo","q":"what payment is nearest?","clave":["what's my next payment?"]}
+{"id":"O3-en-134","lang":"en","libro":"S4","clase":"proximo","q":"what are they going to charge me next?","clave":["what's my next payment?"]}
+{"id":"O3-en-135","lang":"en","libro":"S1","clase":"proximo","q":"when do I have to let go of the next payment?","clave":["what's my next payment?"]}
+{"id":"O3-en-136","lang":"en","libro":"S2","clase":"ultimo","q":"what's the last thing I let go of cash for?","clave":["what was my last expense?"]}
+{"id":"O3-en-137","lang":"en","libro":"S1","clase":"ultimo","q":"when did I last buy any clothes?","clave":["what was my last expense on clothes?"]}
+{"id":"O3-en-138","lang":"en","libro":"S3","clase":"ultimo","q":"what's my freshest expense?","clave":["what was my last expense?"]}
+{"id":"O3-en-139","lang":"en","libro":"S1","clase":"ultimo","q":"when was my last visit to the vet?","clave":["what was my last expense on vet?"]}
+{"id":"O3-en-140","lang":"en","libro":"S4","clase":"ultimo","q":"show me the most recent thing I paid","clave":["what was my last expense?"]}
+{"id":"O3-en-141","lang":"en","libro":"S1","clase":"balance","q":"did I break even in January?","clave":["did I spend more than I earned in January?"]}
+{"id":"O3-en-142","lang":"en","libro":"S2","clase":"balance","q":"was what I earned enough in December?","clave":["did I spend more than I earned in December?"]}
+{"id":"O3-en-143","lang":"en","libro":"S3","clase":"balance","q":"did I end up in the red in January?","clave":["did I spend more than I earned in January?"]}
+{"id":"O3-en-144","lang":"en","libro":"S4","clase":"balance","q":"am I living above what I earn?","clave":["do I spend more than I earn?","did I spend more than I earned this month?"]}
+{"id":"O3-en-145","lang":"en","libro":"S1","clase":"balance","q":"in January, did I take in more than I let out?","clave":["did I spend more than I earned in January?"]}
+{"id":"O3-en-146","lang":"en","libro":"S2","clase":"porque","q":"what shot up my spending in January?","clave":["why did I spend so much in January?","what did I spend the most on in January?"]}
+{"id":"O3-en-147","lang":"en","libro":"S3","clase":"porque","q":"how is it that January turned out so expensive?","clave":["why did I spend so much in January?","what did I spend the most on in January?"]}
+{"id":"O3-en-148","lang":"en","libro":"S4","clase":"porque","q":"what was the reason I spent so much in December?","clave":["why did I spend so much in December?","what did I spend the most on in December?"]}
+{"id":"O3-en-149","lang":"en","libro":"S1","clase":"porque","q":"what made last month so costly?","clave":["why did I spend so much last month?","what did I spend the most on last month?"]}
+{"id":"O3-en-150","lang":"en","libro":"S2","clase":"porque","q":"why has so very much gone out this month?","clave":["why did I spend so much this month?","what did I spend the most on this month?"]}
+{"id":"O3-en-151","lang":"en","libro":"S3","clase":"compara","q":"am I more or less spent than last month?","clave":["did I spend more this month than last month?"]}
+{"id":"O3-en-152","lang":"en","libro":"S4","clase":"compara","q":"am I beating last month on spending?","clave":["did I spend more this month than last month?"]}
+{"id":"O3-en-153","lang":"en","libro":"S1","clase":"compara","q":"compared with the previous month, do I spend more?","clave":["did I spend more this month than last month?"]}
+{"id":"O3-en-154","lang":"en","libro":"S2","clase":"compara","q":"has my spending dropped since last month?","clave":["did I spend more this month than last month?"]}
+{"id":"O3-en-155","lang":"en","libro":"S3","clase":"compara","q":"am I worse off than last month?","clave":["did I spend more this month than last month?"]}
+{"id":"O3-en-156","lang":"en","libro":"S4","clase":"tope","q":"how much a day am I able to spend?","clave":["how much can I spend a day?"]}
+{"id":"O3-en-157","lang":"en","libro":"S1","clase":"tope","q":"how much can I manage to spend per day?","clave":["how much can I spend a day?"]}
+{"id":"O3-en-158","lang":"en","libro":"S2","clase":"tope","q":"what daily cap do I have so I don't go over?","clave":["how much can I spend a day?"]}
+{"id":"O3-en-159","lang":"en","libro":"S3","clase":"tope","q":"how far can I stretch today's spending?","clave":["how much can I spend a day?"]}
+{"id":"O3-en-160","lang":"en","libro":"S4","clase":"tope","q":"how much can I spend each day to reach the end of the month?","clave":["how much can I spend a day?"]}
+{"id":"O3-en-161","lang":"en","libro":"S1","clase":"tengo","q":"how much cash am I holding?","clave":["how much do I have in total?"]}
+{"id":"O3-en-162","lang":"en","libro":"S2","clase":"tengo","q":"how much money do I have put together?","clave":["how much do I have in total?"]}
+{"id":"O3-en-163","lang":"en","libro":"S3","clase":"tengo","q":"what am I working with at this moment?","clave":["how much do I have in total?"]}
+{"id":"O3-en-164","lang":"en","libro":"S4","clase":"tengo","q":"how much is it that I have on hand?","clave":["how much do I have in total?"]}
+{"id":"O3-en-165","lang":"en","libro":"S1","clase":"tengo","q":"how am I for money today?","clave":["how much do I have in total?"]}
+{"id":"O3-en-166","lang":"en","libro":"S2","clase":"resumen","q":"give me a rundown of January","clave":["how did I do in January?"]}
+{"id":"O3-en-167","lang":"en","libro":"S3","clase":"resumen","q":"how did December turn out?","clave":["how did I do in December?"]}
+{"id":"O3-en-168","lang":"en","libro":"S4","clase":"resumen","q":"tell me how January behaved","clave":["how did I do in January?"]}
+{"id":"O3-en-169","lang":"en","libro":"S1","clase":"resumen","q":"what shape are my accounts in this month?","clave":["how did I do this month?"]}
+{"id":"O3-en-170","lang":"en","libro":"S2","clase":"resumen","q":"give me the big picture for this month","clave":["how did I do this month?"]}
+{"id":"O3-en-171","lang":"en","libro":"S3","clase":"finde","q":"does the weekend come out pricier for me?","clave":["do I spend more on weekends?"]}
+{"id":"O3-en-172","lang":"en","libro":"S4","clase":"finde","q":"on saturday and sunday do I spend more?","clave":["do I spend more on weekends?"]}
+{"id":"O3-en-173","lang":"en","libro":"S1","clase":"finde","q":"am I more of a spender on weekends?","clave":["do I spend more on weekends?"]}
+{"id":"O3-en-174","lang":"en","libro":"S2","clase":"finde","q":"does more money go on weekends than on weekdays?","clave":["do I spend more on weekends?"]}
+{"id":"O3-en-175","lang":"en","libro":"S3","clase":"finde","q":"do saturday and sunday weigh more on my wallet?","clave":["do I spend more on weekends?"]}
+{"id":"O3-en-176","lang":"en","libro":"S4","clase":"repetido","q":"could a double expense have slipped in?","clave":["do I have any repeated expense?"]}
+{"id":"O3-en-177","lang":"en","libro":"S1","clase":"repetido","q":"did I write something down twice?","clave":["do I have any repeated expense?"]}
+{"id":"O3-en-178","lang":"en","libro":"S2","clase":"repetido","q":"see whether there are duplicate expenses","clave":["do I have any repeated expense?"]}
+{"id":"O3-en-179","lang":"en","libro":"S3","clase":"repetido","q":"do I have some repeated payment in there?","clave":["do I have any repeated expense?"]}
+{"id":"O3-en-180","lang":"en","libro":"S4","clase":"repetido","q":"might they have charged me the same thing twice?","clave":["do I have any repeated expense?"]}
+{"id":"O3-en-181","lang":"en","libro":"S1","clase":"recorte","q":"where is it best for me to squeeze?","clave":["where can I cut back?"]}
+{"id":"O3-en-182","lang":"en","libro":"S2","clase":"recorte","q":"which expense could I bring down?","clave":["where can I cut back?"]}
+{"id":"O3-en-183","lang":"en","libro":"S3","clase":"recorte","q":"where do I take the scissors to?","clave":["where can I cut back?"]}
+{"id":"O3-en-184","lang":"en","libro":"S4","clase":"recorte","q":"what can I stop buying to spend less?","clave":["where can I cut back?"]}
+{"id":"O3-en-185","lang":"en","libro":"S1","clase":"recorte","q":"where do I begin if I want to cut back?","clave":["where can I cut back?"]}
+{"id":"O3-en-186","lang":"en","libro":"S1","clase":"pagado","q":"is the rent all squared away?","clave":["did I pay the rent?"]}
+{"id":"O3-en-187","lang":"en","libro":"S1","clase":"pagado","q":"has the internet been paid yet?","clave":["did I pay the internet?"]}
+{"id":"O3-en-188","lang":"en","libro":"S2","clase":"pagado","q":"did I settle the phone yet?","clave":["did I pay the phone?"]}
+{"id":"O3-en-189","lang":"en","libro":"S1","clase":"pagado","q":"is the water still pending?","clave":["did I pay the water?"]}
+{"id":"O3-en-190","lang":"en","libro":"S4","clase":"pagado","q":"is the rent something I still have to pay?","clave":["did I pay the rent?"]}
+{"id":"O3-en-191","lang":"en","libro":"S1","clase":"fuera","q":"how much would I spend if I go to the movies three times a week?"}
+{"id":"O3-en-192","lang":"en","libro":"S2","clase":"fuera","q":"how much does my sister-in-law spend on clothes?"}
+{"id":"O3-en-193","lang":"en","libro":"S3","clase":"fuera","q":"how much does a normal family spend?"}
+{"id":"O3-en-194","lang":"en","libro":"S4","clase":"fuera","q":"how much should I be spending on food?"}
+{"id":"O3-en-195","lang":"en","libro":"S1","clase":"fuera","q":"how much did I spend on my nephew's party?"}
+{"id":"O3-en-196","lang":"en","libro":"S2","clase":"fuera","q":"how much did I spend in Chicago?"}
+{"id":"O3-en-197","lang":"en","libro":"S3","clase":"fuera","q":"how much did I spend with my girlfriend in January?"}
+{"id":"O3-en-198","lang":"en","libro":"S4","clase":"fuera","q":"if you take out rent, how much did I spend?"}
+{"id":"O3-en-199","lang":"en","libro":"S1","clase":"fuera","q":"how much did I spend on clothes and coffee?"}
+{"id":"O3-en-200","lang":"en","libro":"S2","clase":"fuera","q":"did I spend more on clothes than on bus?"}
+{"id":"O3-en-201","lang":"en","libro":"S3","clase":"fuera","q":"how much have I paid Mr Jenkins?"}
+{"id":"O3-en-202","lang":"en","libro":"S4","clase":"fuera","q":"how much did I spend on the blue card?"}
+{"id":"O3-en-203","lang":"en","libro":"S1","clase":"fuera","q":"how much went on fares for my daughter?"}
+{"id":"O3-en-204","lang":"en","libro":"S2","clase":"fuera","q":"how much did I spend between 2 and 5 o'clock?"}
+{"id":"O3-en-205","lang":"en","libro":"S3","clase":"fuera","q":"how much did I spend before I bought the motorbike?"}
+{"id":"O3-en-206","lang":"en","libro":"S4","clase":"fuera","q":"how much came in after the wedding?"}
+{"id":"O3-en-207","lang":"en","libro":"S1","clase":"fuera","q":"how much did I make in tips on the Saturday of the concert?"}
+{"id":"O3-en-208","lang":"en","libro":"S2","clase":"fuera","q":"how much does a taxi driver make?"}
+{"id":"O3-en-209","lang":"en","libro":"S3","clase":"fuera","q":"how much are they going to raise my pay?"}
+{"id":"O3-en-210","lang":"en","libro":"S4","clase":"fuera","q":"how much would I get paid if I work a double shift?"}
+{"id":"O3-en-211","lang":"en","libro":"S1","clase":"fuera","q":"how much will I be paid in March?"}
+{"id":"O3-en-212","lang":"en","libro":"S2","clase":"fuera","q":"how much do I charge per hour?"}
+{"id":"O3-en-213","lang":"en","libro":"S3","clase":"fuera","q":"is it better for me to charge by the hour or by the day?"}
+{"id":"O3-en-214","lang":"en","libro":"S4","clase":"fuera","q":"how do I find another income?"}
+{"id":"O3-en-215","lang":"en","libro":"S1","clase":"fuera","q":"which job do you recommend?"}
+{"id":"O3-en-216","lang":"en","libro":"S2","clase":"fuera","q":"who paid me with a fake bill?"}
+{"id":"O3-en-217","lang":"en","libro":"S3","clase":"fuera","q":"where do taxes come from?"}
+{"id":"O3-en-218","lang":"en","libro":"S4","clase":"fuera","q":"where is the coffee I buy from?"}
+{"id":"O3-en-219","lang":"en","libro":"S1","clase":"fuera","q":"what's the best paid job in the country?"}
+{"id":"O3-en-220","lang":"en","libro":"S2","clase":"fuera","q":"how many times did I go to the doctor?"}
+{"id":"O3-en-221","lang":"en","libro":"S3","clase":"fuera","q":"how many times did I talk to my boss?"}
+{"id":"O3-en-222","lang":"en","libro":"S4","clase":"fuera","q":"how many clients bought honey from me?"}
+{"id":"O3-en-223","lang":"en","libro":"S1","clase":"fuera","q":"how many pounds of fruit have I bought?"}
+{"id":"O3-en-224","lang":"en","libro":"S2","clase":"fuera","q":"how many people live in my house?"}
+{"id":"O3-en-225","lang":"en","libro":"S3","clase":"fuera","q":"how many expenses are over 200?"}
+{"id":"O3-en-226","lang":"en","libro":"S4","clase":"fuera","q":"how many times did I spend on something unnecessary?"}
+{"id":"O3-en-227","lang":"en","libro":"S1","clase":"fuera","q":"what part of my paycheck goes to rent?"}
+{"id":"O3-en-228","lang":"en","libro":"S2","clase":"fuera","q":"what percentage should I save?"}
+{"id":"O3-en-229","lang":"en","libro":"S3","clase":"fuera","q":"what part of the rent does my brother pay?"}
+{"id":"O3-en-230","lang":"en","libro":"S4","clase":"fuera","q":"what's the minimum wage?"}
+{"id":"O3-en-231","lang":"en","libro":"S1","clase":"fuera","q":"what was the lowest gas price?"}
+{"id":"O3-en-232","lang":"en","libro":"S2","clase":"fuera","q":"what does the government spend taxes on?"}
+{"id":"O3-en-233","lang":"en","libro":"S3","clase":"fuera","q":"what's good for me to invest in?"}
+{"id":"O3-en-234","lang":"en","libro":"S4","clase":"fuera","q":"what was my silliest purchase?"}
+{"id":"O3-en-235","lang":"en","libro":"S1","clase":"fuera","q":"what was the most expensive gift they gave me?"}
+{"id":"O3-en-236","lang":"en","libro":"S2","clase":"fuera","q":"what's the most expensive city to live in?"}
+{"id":"O3-en-237","lang":"en","libro":"S3","clase":"fuera","q":"which month is best to buy plane tickets?"}
+{"id":"O3-en-238","lang":"en","libro":"S4","clase":"fuera","q":"which month is my birthday?"}
+{"id":"O3-en-239","lang":"en","libro":"S1","clase":"fuera","q":"which month am I going on vacation?"}
+{"id":"O3-en-240","lang":"en","libro":"S2","clase":"fuera","q":"what day is best for me to pay?"}
+{"id":"O3-en-241","lang":"en","libro":"S3","clase":"fuera","q":"what day was the concert?"}
+{"id":"O3-en-242","lang":"en","libro":"S4","clase":"fuera","q":"how many days did I work in January?"}
+{"id":"O3-en-243","lang":"en","libro":"S1","clase":"fuera","q":"how many days was I sick?"}
+{"id":"O3-en-244","lang":"en","libro":"S2","clase":"fuera","q":"how many days until my wedding?"}
+{"id":"O3-en-245","lang":"en","libro":"S3","clase":"fuera","q":"how many days have I gone without smoking?"}
+{"id":"O3-en-246","lang":"en","libro":"S4","clase":"fuera","q":"what's my team's longest streak?"}
+{"id":"O3-en-247","lang":"en","libro":"S1","clase":"fuera","q":"how much should a washing machine cost?"}
+{"id":"O3-en-248","lang":"en","libro":"S2","clase":"fuera","q":"how much is a month of daycare?"}
+{"id":"O3-en-249","lang":"en","libro":"S3","clase":"fuera","q":"how much is a day of my work worth?"}
+{"id":"O3-en-250","lang":"en","libro":"S4","clase":"fuera","q":"how many hours do I work a week?"}
+{"id":"O3-en-251","lang":"en","libro":"S1","clase":"fuera","q":"how much gas do I have left in the tank?"}
+{"id":"O3-en-252","lang":"en","libro":"S2","clase":"fuera","q":"how much of the loan is there still to go?"}
+{"id":"O3-en-253","lang":"en","libro":"S3","clase":"fuera","q":"how much do I have left if I pay 300 for the dentist?"}
+{"id":"O3-en-254","lang":"en","libro":"S4","clase":"fuera","q":"how much would I have left if I quit the gym?"}
+{"id":"O3-en-255","lang":"en","libro":"S1","clase":"fuera","q":"is it normal for my head to hurt?"}
+{"id":"O3-en-256","lang":"en","libro":"S2","clase":"fuera","q":"am I overpaying for internet?"}
+{"id":"O3-en-257","lang":"en","libro":"S3","clase":"fuera","q":"am I dressed okay for the interview?"}
+{"id":"O3-en-258","lang":"en","libro":"S4","clase":"fuera","q":"how do I close my account?"}
+{"id":"O3-en-259","lang":"en","libro":"S1","clase":"fuera","q":"how does the show end?"}
+{"id":"O3-en-260","lang":"en","libro":"S2","clase":"fuera","q":"how do I get rid of cockroaches?"}
+{"id":"O3-en-261","lang":"en","libro":"S3","clase":"fuera","q":"how much do I owe Tony?"}
+{"id":"O3-en-262","lang":"en","libro":"S4","clase":"fuera","q":"what happens if I don't pay the bank?"}
+{"id":"O3-en-263","lang":"en","libro":"S1","clase":"fuera","q":"should I consolidate my debts?"}
+{"id":"O3-en-264","lang":"en","libro":"S2","clase":"fuera","q":"will Martha ever pay me?"}
+{"id":"O3-en-265","lang":"en","libro":"S3","clase":"fuera","q":"how do I get my cousin to pay me without a fight?"}
+{"id":"O3-en-266","lang":"en","libro":"S4","clase":"fuera","q":"which bills can I deduct from taxes?"}
+{"id":"O3-en-267","lang":"en","libro":"S1","clase":"fuera","q":"how do I pay the power bill online?"}
+{"id":"O3-en-268","lang":"en","libro":"S2","clase":"fuera","q":"when is the next holiday?"}
+{"id":"O3-en-269","lang":"en","libro":"S3","clase":"fuera","q":"when is the next game?"}
+{"id":"O3-en-270","lang":"en","libro":"S4","clase":"fuera","q":"when is my next dentist appointment?"}
+{"id":"O3-en-271","lang":"en","libro":"S1","clase":"fuera","q":"what was the last movie I saw?"}
+{"id":"O3-en-272","lang":"en","libro":"S2","clase":"fuera","q":"when did they last raise my rent?"}
+{"id":"O3-en-273","lang":"en","libro":"S3","clase":"fuera","q":"did my team win in January?"}
+{"id":"O3-en-274","lang":"en","libro":"S4","clase":"fuera","q":"does a plumber earn more than a teacher?"}
+{"id":"O3-en-275","lang":"en","libro":"S1","clase":"fuera","q":"why is life so expensive?"}
+{"id":"O3-en-276","lang":"en","libro":"S2","clase":"fuera","q":"why do they charge me a fee?"}
+{"id":"O3-en-277","lang":"en","libro":"S3","clase":"fuera","q":"why haven't you answered me?"}
+{"id":"O3-en-278","lang":"en","libro":"S4","clase":"fuera","q":"has inflation gone up since last month?"}
+{"id":"O3-en-279","lang":"en","libro":"S1","clase":"fuera","q":"am I fatter than last month?"}
+{"id":"O3-en-280","lang":"en","libro":"S2","clase":"fuera","q":"what limit does my card have?"}
+{"id":"O3-en-281","lang":"en","libro":"S3","clase":"fuera","q":"what's the speed limit?"}
+{"id":"O3-en-282","lang":"en","libro":"S4","clase":"fuera","q":"how much do I have in the blue bank account?"}
+{"id":"O3-en-283","lang":"en","libro":"S1","clase":"fuera","q":"how much do I have to save for a house?"}
+{"id":"O3-en-284","lang":"en","libro":"S2","clase":"fuera","q":"how high is my fever?"}
+{"id":"O3-en-285","lang":"en","libro":"S3","clase":"fuera","q":"how did I do on my driving test?"}
+{"id":"O3-en-286","lang":"en","libro":"S4","clase":"fuera","q":"give me a summary of the book I'm reading"}
+{"id":"O3-en-287","lang":"en","libro":"S1","clase":"fuera","q":"what do I do this weekend?"}
+{"id":"O3-en-288","lang":"en","libro":"S2","clase":"fuera","q":"how much is a hotel on the weekend?"}
+{"id":"O3-en-289","lang":"en","libro":"S3","clase":"fuera","q":"is there any expense that isn't mine?"}
+{"id":"O3-en-290","lang":"en","libro":"S4","clase":"fuera","q":"delete the repeated expense"}
+{"id":"O3-en-291","lang":"en","libro":"S1","clase":"fuera","q":"where can I get my hair cut?"}
+{"id":"O3-en-292","lang":"en","libro":"S2","clase":"fuera","q":"which phone plan suits me?"}
+{"id":"O3-en-293","lang":"en","libro":"S3","clase":"fuera","q":"did my brother pay the rent already?"}
+{"id":"O3-en-294","lang":"en","libro":"S4","clase":"fuera","q":"has the internet reached my neighborhood?"}
+{"id":"O3-en-295","lang":"en","libro":"S1","clase":"fuera","q":"can I pay the rent in two parts?"}
+{"id":"O3-en-296","lang":"en","libro":"S2","clase":"fuera","q":"put down 40 for clothes"}
+{"id":"O3-en-297","lang":"en","libro":"S3","clase":"fuera","q":"today I spent 25 on the bus"}
+{"id":"O3-en-298","lang":"en","libro":"S4","clase":"fuera","q":"I got 500 from tutoring"}
+{"id":"O3-en-299","lang":"en","libro":"S1","clase":"fuera","q":"I want to save for December"}
+{"id":"O3-en-300","lang":"en","libro":"S2","clase":"fuera","q":"thanks, that was all"}
