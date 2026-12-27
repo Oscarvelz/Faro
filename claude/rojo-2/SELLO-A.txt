@@ -1,0 +1,3 @@
+# Sello A · 2026-12-27T02:33:11Z · reglas y palabras, antes del examen y de la pieza
+28ac2f2655d1390f47ce43dadeac0dae6a2849bb06d2a3eb7c6f71ecc47d4c85  REGLAS.md
+71bf3f5a6a9bbeeb1ba6f934f148a47538d5111d033930538e380e3fc1d72e1a  palabras.ts

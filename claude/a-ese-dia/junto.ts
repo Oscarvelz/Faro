@@ -1,0 +1,5 @@
+/* TODO LO PROPUESTO, JUNTO, con `a-ese-dia` por fuera de ../cada-o-todo-2/junto.ts. Hace falta ../lineas-2/hook.mjs. */
+import type { Toma } from "../segundos/fila.ts"; import { Charla87, junto87 } from "../cada-o-todo-2/junto.ts"; import { pela } from "../cortesia/pieza.ts"; import { aEseDia } from "./pieza.ts"; type A = "es" | "en"; type Z = { r: any; de: string; entera?: string };
+export const mira = (q: string, a: A, h: string, l: any): any => { const p = pela(q, a), r = aEseDia(p?.s ?? q, a, h, l) as any; return r && p?.saluda ? { ...r, respuesta: p.saluda + r.respuesta } : r; };
+export function junto89(q: string, a: A, h: string, l: any, dice: (q: string) => any): Toma { return mira(q, a, h, l) ?? junto87(q, a, h, l, dice); }
+export class Charla89 extends Charla87 { turno(q: string): Z { const s = this as any, x = s.modo === "todo" ? mira(q, s.a, s.h, s.l) : null; if (!x) return super.turno(q); s.ult = null; s.compra = null; s.duda = null; s.espera = false; const r = { via: "pieza", kind: "answer", v: x.respuesta }; s.hilo.anota(q, r); return { r, de: x.de }; } }
