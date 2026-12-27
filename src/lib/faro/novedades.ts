@@ -50,6 +50,41 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1101",
+    date: "2026-12-27",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "El Asesor ya entiende más formas de ensayar un pago de deudas",
+      en: "The Advisor now understands more ways to try out a debt payment",
+    },
+    points: {
+      es: [
+        "Ya puedes decir «si pago 300 al mes, ¿cuándo termino?» o «¿qué pasa si pago 150 cada quincena?» con tus palabras: el Asesor ensaya el pago contra tus deudas y te dice cuándo quedas libre.",
+      ],
+      en: [
+        "You can now say “if I pay 300 a month, when am I done?” or “what if I pay 150 every two weeks?” in your own words: the Advisor tries the payment against your debts and tells you when you are free.",
+      ],
+    },
+  },
+  {
+    version: "1.3.1100",
+    date: "2026-12-27",
+    level: "menor",
+    title: {
+      es: "Faro ya no se queda en la pantalla del faro al abrir",
+      en: "Faro no longer stays on the lighthouse screen when it opens",
+    },
+    points: {
+      es: [
+        "Si al abrir Faro la red no contesta, la app ya no se queda en la pantalla del faro: entra a tu libro en unos segundos.",
+      ],
+      en: [
+        "If the network does not answer when you open Faro, the app no longer stays on the lighthouse screen: it takes you into your book within a few seconds.",
+      ],
+    },
+  },
+  {
     version: "1.3.1099",
     date: "2026-12-27",
     level: "menor",

@@ -48,6 +48,17 @@ function Boot() {
   );
 }
 
+/** El techo de la espera de sesión al arrancar (Oscar, 2026-12-27, con
+ *  su foto: Faro colgado en la página del faro al iniciar sesión). La
+ *  sesión guardada vencida se renueva por red y esa llamada no trae
+ *  techo propio: con la red muerta la promesa no se resuelve nunca y
+ *  la puerta de arranque esperaba para siempre. A los 6 segundos la
+ *  espera cae por el camino de siempre sin red (el usuario recordado,
+ *  la puerta del libro, el Login): el libro es local y abrirlo no
+ *  puede depender de que la nube conteste. Si la sesión llega tarde,
+ *  el oyente de auth la recoge igual que hoy. */
+const BOOT_SESSION_MS = 6000;
+
 let splashOver = false;
 function Locked({ uid, onOpen }: { uid: string; onOpen: () => void }) {
   const [err, setErr] = useState("");
@@ -174,7 +185,10 @@ function Gate({ onReady }: { onReady: (v: boolean) => void }) {
     void (async () => {
       let live = false;
       try {
-        const { data, error } = await supabase.auth.getSession();
+        const { data, error } = await Promise.race([
+          supabase.auth.getSession(),
+          new Promise<never>((_, rej) => window.setTimeout(() => rej(new Error("faro-boot-session-timeout")), BOOT_SESSION_MS)),
+        ]);
         if (data.session) {
           live = true;
           emitUser(rememberUser(data.session));
@@ -183,7 +197,7 @@ function Gate({ onReady }: { onReady: (v: boolean) => void }) {
           // keep the local books available, but ask to sign in again to sync.
           setExpired(true);
         }
-      } catch { /* offline: keep the remembered user */ }
+      } catch { /* offline o espera vencida: keep the remembered user */ }
       if (!live) {
         // 1.3.168 (la puerta): no live session — the boot matrix decides (door.ts). Only the
         // door case changes anything: this device holds a book whose owner mark matches it,

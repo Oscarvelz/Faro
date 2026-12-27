@@ -39282,6 +39282,82 @@ export function canonReparto(raw: string, lang: Lang): string | null {
   return out && llanoDe(out) !== llanoDe(raw) ? out : null;
 }
 
+/* RELEVO DE CLAUDE · SIMULADOR (2026-12-27): la pieza del ensayo
+ * de deudas, adjudicada en el frente 3 del relevo (segundo examen
+ * con frases nuevas, ella sola contra el motor: español 10 → 32 e
+ * inglés 18 → 40 de dentro; los falsos que quedan en su familia,
+ * 4 y 6, son todos del motor en frases que la pieza no toma, la
+ * mayoría por leer el plazo como dinero, y ya van como diagnóstico
+ * aparte). Pasa la cuota a meses (la quincena por dos, la semana
+ * por 52/12, el doble sobre el ritmo del libro) y pide el ensayo
+ * con la palabra «deudas», que es la que el motor entiende; el
+ * ritmo y la prueba de «en N meses» los pone el propio motor, con
+ * su payoffPlan y su simulatePlan, que ask2 ya trae de debts.ts.
+ * Cuando la frase trae el plazo («quiero estar sin deudas en 7
+ * meses, ¿cuánto pago al mes?»), la pieza busca la cuota con el
+ * simulatePlan del motor hasta dar con la que cabe en el plazo, y
+ * la pide en la misma forma canónica. Lee el libro solo por el
+ * plan de deudas: sin deudas, calla. Sus vetos y su vocabulario
+ * viajan enteros. Y su salida se compara contra la entrada en la
+ * misma forma llana antes de devolverla: la canónica, leída de
+ * nuevo, daría la misma canónica, y por la puerta recursiva eso
+ * sería llamarse sin fin, la trampa de cargo y de la mitad. */
+const SIM_VETO = /\b(?:le (?:pague|abone|di)|i paid|have i|he (?:pagado|abonado)|hoy|today|manana|tomorrow|anota|apunta|registra|record|add|guard\w+|junt\w+|ahorrando|ahorrar|saving|reach|puedo|can i|could i|gast\w+|spend\w*|queda|quedaria|left|herman\w+|sister|brother|mama|papa|mom|dad|mother|father|espos\w+|wife|husband|hij[oa]|son|daughter|su deuda|her debt|his debt|their debt|soci[oa]|partner|primero|first|conviene|better|mejor|empece|start\w*|prestan?|borrow\w*|pasado|last|carro|auto|coche|car|al ano|a year|me (?:paga|pagan|debe|deben)|pays? me|owes? me|anota\w*|compr\w+|buy\w*|minimo|minimum|interes(?:es)?|interest|%)\b/;
+const SIM_DEUDA = /\b(?:deudas?|debts?|lo que debo|what i owe|debt[- ]free|paid off|out of debt|prestamos?|loans?)\b/;
+const SIM_FIN = /\b(?:termin\w+|acab\w+|salg\w+|salir|quedo (?:libre|sin)|tardo|cuando|when|how long|how many months|cuant[oa]s meses|finish|done|gone|until|clear|saldar|liquid\w+)\b/;
+const SIM_AHO = /\b(?:me (?:ahorro|ahorraria)|(?:do|would|will) i save)\b/;
+const SIM_PAGA = /\b(?:pag\w+|abon\w+|don|doy|dar|poniendo|pongo|poner|meto|metiendo|pay\w*|put(?:ting)?|give|giving|raise|raising|subo|sub(?:ir|iendo)|throw\w*)\b/;
+const SIM_VOC = new Set(`a al abonando abonar abonara abono acabar acabara acabaria acabo cada como con cuando cuanta cuantas cuanto cuantos cuota da dar de debo deberia debt del deuda deudas doblar doble doblo dos doy el en entonces es extra hasta hay la las libre lo los mas me mensual mensuales mensualmente mes meses metiendo meto mi mis para pagando pagar pagara pagaria pago pagos poner pongo poniendo por prestamo prestamos que quedo quiero quincena quincenal quincenales quince dias salgo salir saldar semana semanal semanales sera seria si sin subiendo subir subo tardo tardaria tengo terminar terminara terminaria termino todas todo todos vez veces y ya ahorro ahorraria le les
+ am an and at be biweekly by clear debt-free debts do does done double doubling doubled each every everything extra finish for free from get give giving gone have how i i'd i'll i'm if in into is it loan loans long many me month monthly months more much my need of off on out over owe pay paying payment payments paid put putting raise raising save should take takes the then this till to toward towards twice two until up want week weekly weeks what when will with would all be`.trim().split(/\s+/));
+const SIM_RODEO = /^(?:(?:a ver|mira|oye|hey|hola|hi|ok|okay|so|bueno|pues|porfa|porfavor|por favor|please|una pregunta|una consulta|quick question|disculpa|fijate|quiero saber|quisiera saber|necesito saber|ocupo saber|me gustaria saber|i want to know|i'd like to know|i need to know|let me know|can you tell me|could you tell me|me puedes decir|podrias decirme|puedes decirme|me dices|decime|dime|tell me|show me|muestrame|ensename|dame|give me|faro|and|y) )+/;
+export function canonSimulador(raw: string, lang: Lang, state: LedgerState, today: string): string | null {
+  const limpia = (s: string) => foldQ(s).replace(/’/g, "'").replace(/[¿?¡!.,;:«»"()]+/g, " ").replace(/\s+/g, " ").trim();
+  const llanoDe = (s: string) => { const b = limpia(s.replace(/(\d),(?=\d{3}\b)/g, "$1").replace(/(\d)\.(?=\d)/g, "$1_")); return (b + " ").replace(SIM_RODEO, "").trim() || b; };
+  const es = lang === "es";
+  const guarda = (out: string): string | null => (llanoDe(out) !== llanoDe(raw) ? out : null);
+  let t = ` ${llanoDe(raw)} `;
+  if (SIM_VETO.test(t)) return null;
+  const plan = payoffPlan(state, today);
+  if (!plan.debts.length) return null;
+  const deben: string[] = [];
+  for (const d of plan.debts) { const w = llanoDe(d.name); if (w && t.includes(` ${w} `)) { t = t.replaceAll(` ${w} `, " "); deben.push(d.name); } }
+  if (!SIM_DEUDA.test(t) && !deben.length && !(SIM_PAGA.test(t) && (SIM_FIN.test(t) || SIM_AHO.test(t)) && /\b(?:mes|mensual\w*|semana|semanal\w*|quincena\w*|month\w*|week\w*)\b/.test(t))) return null;
+  if (!SIM_FIN.test(t) && !SIM_AHO.test(t)) return null;
+  if (deben.length > 1) return null;
+  let N = 0;
+  t = t.replace(/ (?:en|in) (\d{1,2}) (?:meses|months) /, (_m, n) => ((N = +n), " "));
+  let sig = "", A = 0, k = 0;
+  t = t.replace(/ (?:cada )15 dias /, " quincenal ").replace(/ (c?\$\s?)?(\d+(?:_\d{1,2})?)(?= )/g, (_m, s, n) => (k++, (sig = (s ?? "").trim().toUpperCase()), (A = Number(n.replace("_", "."))), ""));
+  if (/\d/.test(t) || k > 1) return null;
+  const raro = t.trim().split(/\s+/).filter((w) => w && !SIM_VOC.has(w));
+  if (raro.length) return null;
+  const doble = /\b(?:doble|doblo|doblar|double|doubling)\b/.test(t);
+  const con = deben.length ? (es ? ` con ${deben[0]}` : ` to ${deben[0]}`) : "";
+  const num = (x: number) => (x % 1 ? x.toFixed(2) : String(x));
+  const pide = (m: string, mas: boolean): string => (es ? `Si pago ${m}${mas ? " más" : ""} al mes a mis deudas${con}, ¿cuándo termino?` : `If I pay ${m}${mas ? " more" : ""} a month on my debts${con}, when do I finish?`);
+  if (N) {
+    if (A || doble) return null;
+    if (!/\b(?:cuant[oa]|how much|what)\b/.test(t)) return null;
+    const total = plan.debts.reduce((sm, d) => sm + d.left, 0);
+    let lo = 1, hi = total + 100 * plan.minBudget + 100;
+    const cabe = (b: number) => { const r = simulatePlan(plan.debts, b, plan.order); return !!r && r.months <= N; };
+    while (lo < hi) { const m = Math.floor((lo + hi) / 2); if (cabe(m)) hi = m; else lo = m + 1; }
+    return guarda(pide(num(Math.ceil(lo / 100)), false));
+  }
+  if (doble) {
+    if (A) return null;
+    if (plan.budget <= 0) return null;
+    return guarda(pide(num((2 * plan.budget) / 100), false));
+  }
+  if (!A) return null;
+  const mas = /\b(?:mas|more|extra|subo|subir|subiendo|raise|raising)\b/.test(t);
+  const quin = /\b(?:quincena\w*|biweekly|every two weeks|twice a month|dos veces (?:al|por) mes)\b/.test(t);
+  const sem = !quin && /\b(?:semana\w*|week|weekly)\b/.test(t);
+  if (!quin && !sem && !/\b(?:al mes|por mes|cada mes|mensual\w*|a month|monthly|each month|every month|per month)\b/.test(t)) return null;
+  const m = quin ? A * 2 : sem ? Math.round((A * 5200) / 12) / 100 : A;
+  return guarda(pide(sig + num(m), mas));
+}
+
 export function canonAsesor(raw: string): string | null {
   const f = foldQ(raw).replace(/[¿¡]/g, "").replace(/\s+/g, " ").trim();
   for (const [re, to] of CANON_ASESOR) {
@@ -39410,6 +39486,18 @@ function answerBankQuestionCasa(
     if (rp) {
       const rrp = answerBankQuestion(state, key, lang, names, rp, parseCtx, today, pin, mode, learned, convo, askFrame, self);
       if (rrp.kind !== "unknown") return rrp;
+    }
+  }
+  /* RELEVO DE CLAUDE · SIMULADOR (2026-12-27): el ensayo de deudas
+   * corre en su forma canónica por la misma puerta; si esa no
+   * contesta, la original corre como siempre. Una sola vuelta. Su
+   * enganche va tras el de canonAsesor y detrás de los de ahorros,
+   * seguro, faro-mismo, cargo y reparto cuando ya hayan aterrizado. */
+  {
+    const sm = canonSimulador(raw, lang, state, today);
+    if (sm) {
+      const rsm = answerBankQuestion(state, key, lang, names, sm, parseCtx, today, pin, mode, learned, convo, askFrame, self);
+      if (rsm.kind !== "unknown") return rsm;
     }
   }
   const mem = memoryAnswer(state, lang, raw, today);
