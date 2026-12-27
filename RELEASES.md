@@ -10530,3 +10530,34 @@ las notas sirve su lista, como la cerca manda.
   fallos en pie; tipos en cero.
 - Corrida red1095: 8.064 pruebas, 10 fallos, el conjunto
 idéntico al de la 1094, tipos en cero.
+
+## 1.3.1096 · 2026-12-27
+
+EL ASESOR YA ENTIENDE MÁS FORMAS DE PREGUNTAR POR TU
+SEGURO DE VIDA. La segunda pieza del frente 5 del
+relevo: la frase de la calle sobre el plan se
+reescribe a la pregunta canónica del dato que pide
+y esa corre primero en la casa, junto a la de
+ahorros, en el orden de su aterrizaje.
+
+- La pieza, del relevo de Claude (paquete medido
+  sobre copia congelada del vivo: español 20 a 38 e
+  inglés 18 a 34 de dentro, sin un falso suyo; 44 de
+  1.116 respuestas cambiadas, todas del seguro): la
+  prima, el día de cobro, desde cuándo, de qué cuenta
+  sale, la cobertura, el beneficiario, o si el seguro
+  cuenta como ahorro. «Seguro» a secas solo cuenta si
+  la frase habla de morir o de beneficiarios; sus
+  vetos viajan enteros.
+- Composición en Canon: la fusión a tres vías contra
+  su base (8ef3a62e, el vivo con la especie 8) chocó
+  en los dos anclajes que ahorros ya ocupaba en el
+  vivo; la pieza se aplicó entonces por sus dos
+  inserciones exactas extraídas de su archivo medido
+  (el bloque canonSeguro, 44 líneas, y su gancho en
+  la casa, 10, tras el de ahorros), con el residuo
+  contra el vivo de solo esas 55 líneas y ninguna
+  quitada. ask2 compuesto: 8871ea62. En el árbol: el
+  vecindario de la casa 32 de 32 y tipos en cero.
+- Corrida red1096: 8.064 pruebas, 10 fallos, el conjunto
+idéntico al de la 1095, tipos en cero.
