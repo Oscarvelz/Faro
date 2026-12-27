@@ -1,0 +1,2 @@
+# `fijos`: abierta, con el examen sellado y sin pieza
+Sellos A y E hechos el 2026-12-27. **No hay pieza y nada se ha corrido con el examen.** Al motor solo se le hicieron preguntas de tanteo en los libros piloto, de donde salen las reglas. Lo siguiente es escribir `pieza.ts` mirando solo `REGLAS.md`, `palabras.ts` y los pilotos, sobre `../mi-libro/junto.ts` (las reglas nombran `../ya-cayo`, que no pasó en inglés: hay que declararlo).

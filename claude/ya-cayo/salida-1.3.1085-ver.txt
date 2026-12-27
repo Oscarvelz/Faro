@@ -1,0 +1,22 @@
+ ! S4 did any money come in yesterday? | otra pregunta:  | ya-cayo · no: I have no income recorded yesterday. The latest was "Salary", C$7,336, on February 15.
+ ! S2 has any money come in this week? | mudo: unknown | motor: unknown
+ ! S1 did a deposit hit my account today? | otra pregunta:  | ya-cayo · no: I have no income recorded today. The latest was "Salary", $1,590, on February 15.
+ ! S4 hey, did anything come in this week? | otra pregunta:  | cortesia · motor: There is one thing to flag in your book, in order of weight: "Leak spending" jumped this month: C$637 in the month. The usual was C$360.15 a month.
+ ! S3 did sewing pay me this week? | otra pregunta:  | ya-cayo · no: I have no income from "Sewing" recorded this week, since Monday. The latest from it was "Sewing", $257, on February 12.
+ ! S4 did any honey sales come in this week? | mudo: unknown | motor: unknown
+ ! S1 did I collect any sewing money last week? | mudo: unknown | motor: unknown
+ ! S1 did my paycheck clear today? | otra pregunta:  | ya-cayo · no: I have no income from "Salary" recorded today. The latest from it was "Salary", $1,590, on February 15.
+en 1 motor               {"otra pregunta":14,"mudo":13,"bien":1,"falso":2}
+en 2 antes               {"otra pregunta":8,"bien":5,"mudo":15,"falso":2}
+en 3 con esto            {"bien":22,"otra pregunta":5,"mudo":3}
+en 5 fuente              {"bien":10,"otra pregunta":2,"mudo":2}
+en 5 sin-sueldo          {"bien":4}
+en 5 todo                {"bien":8,"otra pregunta":3,"mudo":1}
+en 6 trampas             {"igual":22}
+es 1 motor               {"falso":3,"bien":8,"mudo":13,"otra pregunta":5,"a medias":1}
+es 2 antes               {"falso":3,"bien":12,"mudo":13,"otra pregunta":1,"a medias":1}
+es 3 con esto            {"bien":30}
+es 5 fuente              {"bien":14}
+es 5 sin-sueldo          {"bien":4}
+es 5 todo                {"bien":12}
+es 6 trampas             {"igual":22}
