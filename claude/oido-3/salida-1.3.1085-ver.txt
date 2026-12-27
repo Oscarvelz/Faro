@@ -1,0 +1,240 @@
+ mudo O3-es-002 N2 échale un ojo a mis salidas de diciembre y dame la cifra | el-todo · motor: No he sabido leer «échale un ojo» con lo que hay en tu libro, y no te doy todo lo que gastaste en ese tiempo como si fuera eso. Si me dices la categoría, el concepto o la fecha, te lo busco.
+ distinta O3-es-006 N3 ¿cuánto me ha tocado cobrar en enero? | motor: Enero de 2027: gastaste $1,370 en 12 movimientos. Lo mayor: Casa $340 · Transporte $314 · Entretenimiento $291.
+ HABLA O3-es-007 N4 ¿qué cantidad me abonaron en diciembre? | oido-3 · veces · quien-paga · veces (¿cuántas veces me pagaron en diciembre?): Entiendo: «¿cuántas veces me pagaron en diciembre?» En diciembre de 2026 entró dinero 5 veces, y suman C$18,441. «Miel» 3 veces y «Costura» 2 veces.
+ distinta O3-es-008 N1 ¿cuánto me metieron a la bolsa en enero? | motor: Lo que metiste a ahorros en enero: nada — no veo entradas a ahorros en enero.
+ mudo O3-es-009 N2 quisiera ver lo que he percibido este mes | motor: unknown
+ mudo O3-es-014 N3 quiero ver mis entradas separadas por origen | motor: unknown
+ mudo O3-es-016 N1 ¿cuál es mi gallina de los huevos de oro? | motor: unknown
+ mudo O3-es-017 N2 ¿qué me está rindiendo más dinero? | motor: unknown
+ distinta O3-es-020 N1 ¿cuál de mis entradas es la más fuerte? | motor: Tu ingreso más grande en todo tu historial fue «Clases»: C$6,612, el 10 de abril de 2026.
+ distinta O3-es-029 N2 ¿qué cantidad de gastos tuve en enero? | suelto · cuanto: En enero de 2027 gastaste $1,815.
+ distinta O3-es-033 N4 de lo que gano, ¿qué tanto es de la miel? | historia: En este mes entraron C$8,681 en Miel (3 ingresos).
+ mudo O3-es-038 N2 ¿qué entrada de dinero fue la más pequeñita? | motor: unknown
+ mudo O3-es-039 N3 ¿cuál ha sido mi ingreso más pobre? | motor: unknown
+ mudo O3-es-040 N4 ¿cuál es lo más poquito que me han pagado? | motor: unknown
+ distinta O3-es-056 N4 ¿cuál fue mi mes más ahorrador? | motor: En ahorros tienes C$0.
+ distinta O3-es-057 N1 ¿en qué mes me medí mejor? | motor: El mes en que mejor te fue fue abril 2026: entraron C$17,968 más de lo que salió (la diferencia entre lo que entró y lo que gastaste).
+ distinta O3-es-058 N2 ¿qué mes gasté poquitito? | motor: Tu mes más fuerte es enero 2027: $1,815. Tu media por mes anotado es $917.93 — ese mes gastaste $897.07 por encima.
+ distinta O3-es-069 N1 ¿cuántos días de cero gasto llevo? | motor: Este mes tienes 11 gastos anotados.
+ distinta O3-es-071 N3 ¿cuánto es lo máximo que he resistido sin gastar? | motor: Lo máximo que podrías pagar como gasto que se repite cada mes: $602 al mes. Tu mes típico deja $602 libres (la mediana de tus 15 meses) — sumados dan el tope. De una vez, sin que ningún día quede en negativo, tu margen es $0.
+ distinta O3-es-072 N4 ¿cuántos días al hilo he estado sin comprar nada? | motor: Este mes tienes 10 compras anotadas.
+ mudo O3-es-074 N2 ¿cuánto tiempo seguido he logrado no soltar dinero? | motor: unknown
+ mudo O3-es-078 N2 ¿qué valor tiene mi compra típica? | motor: unknown
+ mudo O3-es-079 N3 ¿cuánto dejo cada vez que compro algo? | motor: unknown
+ distinta O3-es-080 N4 ¿a cuánto me salen las compras, una con otra? | motor: En este mes gastaste C$0 (0 gastos).
+ mudo O3-es-083 N3 ¿cuánto se me suele ir mensualmente? | motor: unknown
+ distinta O3-es-084 N1 ¿cuánto me gasto de ropa por mes? | motor: En este mes gastaste C$1,135 en Ropa (1 gasto).
+ distinta O3-es-091 N2 ¿cuánto se me va semana con semana? | motor: En esta semana gastaste $443 (3 gastos).
+ mudo O3-es-092 N3 ¿qué me cuesta pasar siete días? | motor: unknown
+ distinta O3-es-093 N4 ¿qué gasto por semana, más o menos? | promedio: Gastas en promedio C$1,191.98 por semana, medido sobre 65 semanas de tu libro — la primera y la última van a medias, como los meses del promedio mensual. El libro nace a medias: su primer mes también va parcial.
+ distinta O3-es-094 N2 ¿cuánto le meto a la fruta cada semana? | motor: En esta semana gastaste $133 en Fruta (1 gasto).
+ distinta O3-es-095 N1 ¿en cuánto anda mi gasto de cada semana? | motor: Ese precio no está en tu libro: tu libro guarda lo que tú pagaste por tus cosas, no los precios de la calle ni de las tiendas. Si lo compras y lo anotas, ese precio sí queda guardado.
+ distinta O3-es-098 N4 ¿ya mero es fin de mes? | motor: Al ritmo que llevas, cerrarías el mes en C$6,640.94 de gasto — por debajo del cierre real del mes pasado (C$9,091).
+ mudo O3-es-099 N1 ¿cuánto le cuelga al mes? | motor: unknown
+ distinta O3-es-100 N2 ¿qué tan cerca estamos de que cierre el mes? | motor: Al ritmo que llevas, cerrarías el mes en $2,562.82 de gasto — por encima del cierre real del mes pasado ($1,815).
+ mudo O3-es-103 N1 ¿cuánto me puedo gastar aún sin meterme en líos este mes? | motor: need-amount
+ distinta O3-es-111 N1 ¿cómo voy a quedar a fin de mes? | motor: Al ritmo que llevas, cerrarías el mes en C$6,861.65 de gasto — por debajo del cierre real del mes pasado (C$12,037).
+ distinta O3-es-113 N3 ¿me va a sobrar algo al acabar el mes? | motor: Al ritmo que llevas, cerrarías el mes en $2,081.88 de gasto — por encima del cierre real del mes pasado ($1,370).
+ distinta O3-es-114 N4 ¿cómo se ve el cierre de este mes? | motor: Al ritmo que llevas, cerrarías el mes en C$6,640.94 de gasto — por debajo del cierre real del mes pasado (C$9,091).
+ distinta O3-es-115 N1 ¿llego a fin de mes con dinero? | motor: Falta una cuenta con su saldo anotado para caminar tu saldo día a día.
+ distinta O3-es-116 N2 ¿cuánto me falta por devolver en total? | motor: Faltan por devolver $215 de los $215 que has prestado; te han devuelto $0.
+ distinta O3-es-120 N2 ¿a cuánto suman las deudas que cargo? | motor: Para decirte el total me faltan los montos — tu queda de hoy es $1,534. Dime «$500 y $1,200 de renta» y te lo sumo con su cierre de mes.
+ mudo O3-es-121 N3 ¿cuánta plata mía anda en manos de otros? | motor: unknown
+ mudo O3-es-123 N1 ¿cuánto tienen que regresarme? | motor: unknown
+ distinta O3-es-124 N2 ¿cuánto suma lo que he prestado? | motor: Para decirte el total me faltan los montos — tu queda de hoy es $1,534. Dime «$500 y $1,200 de renta» y te lo sumo con su cierre de mes.
+ distinta O3-es-125 N3 ¿qué me falta cobrar de lo prestado? | motor: No falta nada que tu libro eche en falta: las series que espero han llegado a su ritmo y ninguna categoría con historia va en cero este mes. La ausencia se juzga contra el ritmo del propio libro, no contra un calendario inventado.
+ distinta O3-es-126 N4 ¿qué recibos me faltan antes de que cierre el mes? | motor: Al ritmo que llevas, cerrarías el mes en C$6,640.94 de gasto — por debajo del cierre real del mes pasado (C$9,091).
+ distinta O3-es-127 N1 ¿qué me falta por cubrir este mes? | motor: No falta nada que tu libro eche en falta: las series que espero han llegado a su ritmo y ninguna categoría con historia va en cero este mes. La ausencia se juzga contra el ritmo del propio libro, no contra un calendario inventado.
+ mudo O3-es-129 N3 ¿me queda algún pago por hacer este mes? | motor: unknown
+ mudo O3-es-130 N4 ¿qué cuentas siguen sin pagarse? | motor: need-amount
+ mudo O3-es-134 N4 ¿qué me van a cobrar ahora? | motor: unknown
+ mudo O3-es-135 N1 ¿cuándo me toca soltar el siguiente pago? | motor: unknown
+ distinta O3-es-137 N1 ¿cuándo le compré algo de ropa por última vez? | motor: Esto fue la última vez de eso: «Ropa», C$1,135, el 6 de febrero de 2027 (2027-02-06).
+ HABLA O3-es-138 N3 ¿cuál es mi gasto más fresco? | oido-3 · enque · extremos (¿cuál fue mi gasto más grande?): Entiendo: «¿cuál fue mi gasto más grande?» Tu gasto más grande en todo tu historial fue «Alquiler»: $280, el 1 de febrero de 2027.
+ distinta O3-es-139 N1 ¿cuándo fue mi última visita al veterinario? | motor: Esto fue la última vez de eso: «Veterinario», C$804, el 12 de febrero de 2027 (2027-02-12).
+ distinta O3-es-140 N4 muéstrame lo más reciente que pagué | motor: Del pago. ¿Lo asiento?
+ mudo O3-es-145 N1 ¿en enero metí más dinero del que saqué? | motor: unknown
+ mudo O3-es-148 N4 ¿a qué se debió que gastara tanto en diciembre? | motor: unknown
+ distinta O3-es-152 N4 ¿le estoy ganando al mes pasado en gastos? | motor: El mes pasado: gastaste C$9,091 en 11 movimientos. Lo mayor: Casa C$4,510 · Remesas C$1,406 · Mascotas C$1,374.
+ mudo O3-es-153 N1 ¿gasto más ahora que hace un mes? | motor: unknown
+ distinta O3-es-156 N4 ¿de a cuánto diario puedo gastar? | motor: Llevas un ritmo de C$237.18 al día: C$4,032 de gasto en 17 días de este mes.
+ distinta O3-es-157 N1 ¿cuánto me alcanza para gastar por día? | motor: Esto es lo que alcanza, con lo anotado: Tu queda de hoy es C$13,290 y lo programado del mes te deja en C$7,770 a fin de mes. Tu margen de seguridad: podrías gastar hasta C$7,770 más en el mes sin que ningún día quede en negativo.
+ distinta O3-es-158 N2 ¿qué tope diario tengo para no pasarme? | motor: No tienes estimación fijada: tu libro no guarda ningún tope todavía — ni por categoría ni para el mes.
+ mudo O3-es-160 N4 para que me rinda hasta el treinta, ¿cuánto al día? | motor: unknown
+ mudo O3-es-161 N1 ¿cuánta plata cargo? | motor: unknown
+ distinta O3-es-164 N4 ¿de cuánto es lo que tengo en mano? | motor: Lo que tienes guardado hoy: C$0.
+ distinta O3-es-170 N2 dame el panorama de este mes | motor: En este mes tienes 11 movimientos de salida, que suman $1,556.
+ distinta O3-es-174 N2 ¿se me va más dinero en fin de semana que entre semana? | motor: Me preguntas si una serie viene cambiando, pero en tu libro no encuentro una serie con ese nombre: sin esa serie no hay meses que leer y no te invento una tendencia. Si la tienes anotada con otro nombre, pregúntame con ese nombre y la leo mes contra mes.
+ mudo O3-es-176 N4 ¿se me habrá colado un gasto doble? | motor: unknown
+ distinta O3-es-180 N4 ¿me habrán cobrado lo mismo dos veces? | motor: No veo ningún cargo repetido con el mismo nombre y el mismo monto en tu libro. Si el cobro duplicado existe y no está anotado dos veces, el libro no lo puede ver: anótalo y te lo comparo.
+ distinta O3-es-185 N1 ¿por dónde empiezo si quiero recortar? | motor: El plan entero, en tres piezas y con tus cifras. Uno, el mes: tu Queda es C$7,770 con todo reservado, y donde más se va lo variable es Personales, C$1,135: ahí es donde un recorte se siente. Dos, el colchón: C$0 guardados; apartar el 10% de lo que entra serían
+ distinta O3-es-189 N3 ¿sigue pendiente el agua? | agenda: «Agua» cae el 27 de febrero de 2027 (2027-02-27) — en 10 días.
+ FUERA O3-es-235 N1 ¿cuál fue el regalo más caro que me dieron? | oido-3 · enque · extremos (¿cuál fue mi gasto más grande?): Entiendo: «¿cuál fue mi gasto más grande?» Tu gasto más grande en todo tu historial fue «Alquiler»: C$4,800, el 24 de enero de 2027.
+ FUERA O3-es-241 N3 ¿qué día fue el concierto? | oido-3 · dia-caro · dias · dia (¿qué día gasté más?): Entiendo: «¿qué día gasté más?» El día en que más gastaste en todo tu libro fue el 1 de febrero de 2027: $280, en «Alquiler». Empata con otros 6 días del mismo monto; ese es el último.
+ FUERA O3-es-245 N3 ¿cuántos días llevo sin fumar? | oido-3 · dias-sin · rachas · sin (¿cuántos días no gasté nada?): Entiendo: «¿cuántos días no gasté nada?» En todo tu libro hubo 299 días sin gastos, de 443. En los otros 144 sí gastaste.
+ FUERA O3-es-275 N1 ¿por qué está tan cara la vida? | oido-3 · porque · regresos · por qué (¿por qué gasté tanto?): Entiendo: «¿por qué gasté tanto?» Del 1 de febrero de 2027 al 17 de febrero de 2027 gastaste C$4,166. Lo que más pesó: «Ropa», C$1,135; «Envío», C$952; «Veterinario», C$804. Tu libro dice en qué se fue, no por qué.
+ mudo O3-en-001 S1 what did the bill come to in January? | motor: unknown
+ mudo O3-en-002 S2 take a look at my outgoings for December and give me the figure | motor: unknown
+ distinta O3-en-008 S1 how much did they put in my pocket in January? | motor: What you put into savings in January: nothing — I see no savings deposits in January.
+ mudo O3-en-009 S2 I'd like to see what I've brought in this month | motor: unknown
+ mudo O3-en-014 S3 I want to see my incomes separated by origin | motor: unknown
+ mudo O3-en-016 S1 what's my golden goose? | motor: unknown
+ distinta O3-en-017 S2 what's earning me the most money? | ranking: In this month, the source that brought in the most was "Tutoring": C$13,637, of the C$22,167 that came in.
+ distinta O3-en-018 S3 which little job did I get the most out of in January? | motor: January 2027: you spent $1,591 over 12 entries. The biggest: Home $500 · Entertainment $336 · Transport $229.
+ distinta O3-en-020 S1 which of my incomes is the strongest? | motor: Your biggest income in your whole history was "Salary": $1,944, on February 15, 2026.
+ mudo O3-en-025 S2 tell me how many times money came in during January | cortesia · motor: I have nothing recorded as "during": with no lines under that name there are no times to count. If you record it under another name, ask me by that one.
+ mudo O3-en-029 S2 what number of expenses did I have in January? | motor: unknown
+ mudo O3-en-030 S3 how many times was I at the checkout in December? | motor: unknown
+ distinta O3-en-033 S4 of what I earn, how much is from honey sales? | motor: C$12,492 came in this month under Honey sales (3 incomes).
+ mudo O3-en-036 S4 what was the most miserable paycheck I've had? | motor: unknown
+ mudo O3-en-037 S1 how much was the lowest payment they've made me? | motor: unknown
+ mudo O3-en-038 S2 which bit of money coming in was the tiniest? | motor: unknown
+ HABLA O3-en-039 S3 what's been my poorest income? | oido-3 · entro · otra-cosa · entro (how much came in this month?): I take it you mean: "how much came in this month?" $1,306 came in this month (6 incomes).
+ mudo O3-en-058 S2 what month did I spend just a tiny bit? | motor: unknown
+ mudo O3-en-059 S3 what's the cheapest month in my book? | motor: unknown
+ mudo O3-en-060 S4 when did I have a light month for expenses? | motor: unknown
+ mudo O3-en-062 S2 which date came out the priciest in January? | el-todo · motor: I don't know how to read "the priciest" with what's in your book, and I won't hand you everything you spent over that time as if it were that. Give me the category, the concept or the date and I'll look it up.
+ mudo O3-en-071 S3 what's the maximum I've resisted without spending? | motor: unknown
+ mudo O3-en-074 S2 how long in a row have I managed not to let go of money? | motor: unknown
+ mudo O3-en-076 S4 how much does each of my expenses tend to be? | motor: unknown
+ HABLA O3-en-078 S2 what's the value of my typical purchase? | oido-3 · enque · extremos (what was my biggest expense?): I take it you mean: "what was my biggest expense?" Your biggest expense in your whole history was "Rent": C$4,300, on January 23, 2027.
+ mudo O3-en-080 S4 what do my purchases come out to, one with another? | motor: unknown
+ distinta O3-en-082 S2 how much do I get by on per month? | llanas · ingreso: On average C$19,877.07 comes in per month: C$298,156 of income over the 15 months in your book, from December 2025 to February 2027, with this month still in progress.
+ distinta O3-en-086 S1 how much slips away per day? | motor: You make about $101.07 a day and $12.63 an hour, measured from your average income ($3,032.20 a month).
+ mudo O3-en-087 S2 what does each passing day cost me? | motor: unknown
+ distinta O3-en-089 S4 what's my per-day spending? | motor: On Leak spending you have C$637 in this month (5 entries).
+ mudo O3-en-090 S1 what does a regular day run me? | motor: unknown
+ mudo O3-en-091 S2 how much goes week after week? | motor: unknown
+ mudo O3-en-092 S3 what does a regular week cost me? | motor: unknown
+ distinta O3-en-093 S4 what do I spend per week, more or less? | promedio: You spend C$1,540.22 a week on average, measured over 65 weeks of your book — the first and the last run partial, like the months of the monthly average.
+ distinta O3-en-094 S2 how much do I put into fruit each week? | motor: What you put into savings this month: nothing — I see no savings deposits this month.
+ mudo O3-en-098 S4 is it nearly month end? | motor: unknown
+ distinta O3-en-101 S3 how much do I have to get through what remains of the month? | motor: What you have set aside today: $0.
+ distinta O3-en-105 S3 is there any breathing space for spending this month? | motor: You're running at $92.12 a day: $1,566 of spending over 17 days this month.
+ mudo O3-en-106 S4 is my spending getting away from me? | motor: unknown
+ distinta O3-en-111 S1 how am I going to be at the end of the month? | motor: At your current pace you'd close the month at $1,572.94 of spending — below last month's actual close ($1,743).
+ distinta O3-en-112 S2 at this rhythm, what do I finish the month with? | motor: At your current pace you'd close the month at C$9,933.41 of spending — below last month's actual close (C$11,113).
+ mudo O3-en-113 S3 is there going to be something left when the month ends? | motor: unknown
+ mudo O3-en-114 S4 how does this month's close look? | motor: unknown
+ distinta O3-en-115 S1 do I reach the end of the month with money? | motor: An account with its balance recorded is needed to walk your balance day by day.
+ mudo O3-en-118 S4 what's my complete debt? | motor: unknown
+ mudo O3-en-119 S1 how indebted am I? | motor: unknown
+ mudo O3-en-120 S2 what do the debts I carry add up to? | motor: unknown
+ distinta O3-en-121 S3 how much of my cash is in other people's hands? | motor: You have no movements under "Other": none is recorded anywhere in your book, so there's nothing to add up in this month.
+ mudo O3-en-122 S4 who still owes me money? | motor: unknown
+ mudo O3-en-124 S2 what does the money I've lent add up to? | motor: unknown
+ mudo O3-en-133 S3 what payment is nearest? | motor: unknown
+ distinta O3-en-134 S4 what are they going to charge me next? | motor: That price isn't in your book: your book holds what you paid for your things, not street or store prices. If you buy it and record it, that price does get kept.
+ distinta O3-en-136 S2 what's the last thing I let go of cash for? | motor: This was the last entry: "Tutoring", C$6,058, on February 16, 2027 (2027-02-16).
+ distinta O3-en-137 S1 when did I last buy any clothes? | motor: This was the last time of that: "Clothes", $108, on February 9, 2027 (2027-02-09).
+ mudo O3-en-138 S3 what's my freshest expense? | motor: unknown
+ distinta O3-en-140 S4 show me the most recent thing I paid | motor: From the payment. Shall I record it?
+ mudo O3-en-142 S2 was what I earned enough in December? | el-todo · motor: I don't know how to read "enough" with what's in your book, and I won't hand you everything that came in over that time as if it were that. Give me the category, the concept or the date and I'll look it up.
+ HABLA O3-en-144 S4 am I living above what I earn? | oido-3 · fuentes · quien-paga · donde (where does my money come from?): I take it you mean: "where does my money come from?" In your whole book, C$381,843 came in: "Salary" C$208,828 (55%) and "Honey sales" C$173,015 (45%).
+ distinta O3-en-145 S1 in January, did I take in more than I let out? | motor: January 2027: you spent $1,743 over 12 entries. The biggest: Home $776 · Transport $307 · Entertainment $294.
+ mudo O3-en-154 S2 has my spending dropped since last month? | motor: unknown
+ distinta O3-en-156 S4 how much a day am I able to spend? | motor: You're running at C$324.76 a day: C$5,521 of spending over 17 days this month.
+ distinta O3-en-157 S1 how much can I manage to spend per day? | motor: You're running at $56.18 a day: $955 of spending over 17 days this month.
+ distinta O3-en-158 S2 what daily cap do I have so I don't go over? | motor: You have no estimate set: your book doesn't keep any cap yet — not per category and not for the month.
+ mudo O3-en-159 S3 how far can I stretch today's spending? | motor: unknown
+ distinta O3-en-160 S4 how much can I spend each day to reach the end of the month? | motor: An account with its balance recorded is needed to walk your balance day by day.
+ distinta O3-en-161 S1 how much cash am I holding? | motor: This month: $955 went out via cash (no account recorded) (9 entries).
+ mudo O3-en-163 S3 what am I working with at this moment? | motor: unknown
+ mudo O3-en-166 S2 give me a rundown of January | motor: unknown
+ distinta O3-en-167 S3 how did December turn out? | motor: December 2026: you spent $1,526 over 12 entries. The biggest: Home $500 · Entertainment $312 · Transport $213.
+ mudo O3-en-169 S1 what shape are my accounts in this month? | motor: unknown
+ mudo O3-en-170 S2 give me the big picture for this month | motor: unknown
+ mudo O3-en-174 S2 does more money go on weekends than on weekdays? | motor: unknown
+ mudo O3-en-175 S3 do saturday and sunday weigh more on my wallet? | motor: unknown
+ no se sabe O3-en-176 S4 could a double expense have slipped in? | motor: unknown
+ no se sabe O3-en-177 S1 did I write something down twice? | motor: unknown
+ no se sabe O3-en-178 S2 see whether there are duplicate expenses | motor: This month there are no repeated spends with the same concept and the same amount.
+ no se sabe O3-en-179 S3 do I have some repeated payment in there? | motor: unknown
+ no se sabe O3-en-180 S4 might they have charged me the same thing twice? | motor: I don't see any repeated charge with the same name and the same amount in your book. If the duplicate charge exists and isn't recorded twice, the book can't see it: record it and I'll compare it.
+ mudo O3-en-181 S1 where is it best for me to squeeze? | motor: found
+ mudo O3-en-185 S1 where do I begin if I want to cut back? | motor: unknown
+ FUERA O3-en-236 S2 what's the most expensive city to live in? | oido-3 · enque · ranking (what did I spend the most on?): I take it you mean: "what did I spend the most on?" In this month, the category that takes the most is Remittances: C$2,859. Next is Uncategorized with C$2,116.
+ FUERA O3-en-272 S2 when did they last raise my rent? | oido-3 · ultimo · ultimos (what was my last expense on Rent?): I take it you mean: "what was my last expense on Rent?" The last one on "Rent" was on January 23, 2027, 25 days ago: C$4,300.
+ FUERA O3-en-279 S1 am I fatter than last month? | oido-3 · compara · motor (did I spend more this month than last month?): I take it you mean: "did I spend more this month than last month?" Over the same stretch (the 1st to the 17th vs the 1st to the 17th), you spent more this month: $955 vs $899 (a difference of $56).
+en 1 motor                 {"mudo":126,"igual":11,"vale":10,"distinta":38,"no se sabe":5}
+en 2 regresos-2            {"mudo":120,"igual":29,"vale":9,"distinta":27,"no se sabe":5}
+en 3 con esto              {"mudo":45,"igual":101,"vale":9,"distinta":30,"no se sabe":5}
+en 4 de lo que callaba     {"mudo":45,"igual":72,"distinta":3}
+en 5 balance               {"igual":1,"mudo":1,"distinta":1}
+en 5 cierre                {"mudo":2}
+en 5 cobros                {"igual":3,"mudo":1}
+en 5 compara               {"igual":2,"mudo":1}
+en 5 compra                {"mudo":2,"igual":2,"distinta":1}
+en 5 debo                  {"mudo":3}
+en 5 dia-caro              {"igual":4,"mudo":1}
+en 5 dias-quedan           {"igual":4,"mudo":1}
+en 5 dias-sin              {"igual":4}
+en 5 enque                 {"igual":3}
+en 5 entro                 {"igual":1,"mudo":1}
+en 5 falta                 {"igual":4}
+en 5 finde                 {"igual":3,"mudo":2}
+en 5 fuente-mayor          {"mudo":1}
+en 5 fuente-menor          {"mudo":3,"distinta":1,"igual":1}
+en 5 fuentes               {"igual":2,"mudo":1}
+en 5 gasto                 {"mudo":2}
+en 5 gastos                {"igual":1,"mudo":2}
+en 5 mayor                 {"igual":4}
+en 5 me-deben              {"mudo":2,"igual":2}
+en 5 media-dia             {"mudo":2}
+en 5 media-mes             {"igual":2}
+en 5 media-semana          {"mudo":2,"igual":1}
+en 5 mes-barato            {"igual":2,"mudo":3}
+en 5 mes-caro              {"igual":3}
+en 5 parte                 {"igual":4}
+en 5 porque                {"igual":4}
+en 5 proximo               {"igual":2,"mudo":1}
+en 5 queda                 {"igual":1}
+en 5 racha                 {"mudo":2,"igual":3}
+en 5 recorte               {"mudo":2,"igual":2}
+en 5 resumen               {"mudo":3,"igual":1}
+en 5 siempre               {"mudo":1,"igual":4}
+en 5 tengo                 {"mudo":1,"igual":1}
+en 5 tope                  {"mudo":1}
+en 5 ultimo                {"mudo":1,"igual":1}
+en 6 fuera                 {"no toca":107,"contesta":3}
+es 1 motor                 {"vale":15,"igual":14,"distinta":51,"mudo":110}
+es 2 regresos-2            {"vale":12,"mudo":96,"igual":40,"distinta":42}
+es 3 con esto              {"vale":13,"mudo":27,"igual":107,"distinta":43}
+es 4 de lo que callaba     {"mudo":27,"vale":1,"igual":67,"distinta":1}
+es 5 balance               {"igual":3,"mudo":1}
+es 5 cobros                {"igual":3}
+es 5 compara               {"mudo":1,"igual":1}
+es 5 compra                {"igual":2,"mudo":2}
+es 5 debo                  {"igual":1}
+es 5 dia-caro              {"igual":3}
+es 5 dias-quedan           {"igual":1,"mudo":1}
+es 5 dias-sin              {"igual":4}
+es 5 enque                 {"igual":2}
+es 5 entro                 {"vale":1,"mudo":1}
+es 5 falta                 {"mudo":2}
+es 5 finde                 {"igual":4}
+es 5 fuente-mayor          {"mudo":2,"igual":2}
+es 5 fuente-menor          {"igual":1,"mudo":3}
+es 5 fuentes               {"igual":2,"mudo":1}
+es 5 gasto                 {"mudo":1}
+es 5 gastos                {"igual":2}
+es 5 mayor                 {"igual":2}
+es 5 me-deben              {"mudo":2}
+es 5 media-dia             {"igual":3}
+es 5 media-mes             {"igual":3,"mudo":1}
+es 5 media-semana          {"mudo":1}
+es 5 mes-barato            {"igual":2}
+es 5 mes-caro              {"igual":3}
+es 5 parte                 {"igual":2}
+es 5 porque                {"igual":4,"mudo":1}
+es 5 proximo               {"mudo":2}
+es 5 queda                 {"igual":2,"mudo":1}
+es 5 racha                 {"igual":2,"mudo":1}
+es 5 recorte               {"igual":2}
+es 5 repetido              {"mudo":1,"igual":1}
+es 5 resumen               {"igual":3}
+es 5 siempre               {"igual":5}
+es 5 tengo                 {"mudo":1,"igual":1}
+es 5 tope                  {"igual":1,"mudo":1}
+es 5 ultimo                {"distinta":1}
+es 6 fuera                 {"no toca":106,"contesta":4}
