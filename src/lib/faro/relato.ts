@@ -1140,7 +1140,29 @@ function cardClause(
   if (ti < 0 && !named) return undefined;
   // «con la tarjeta» / «with the card»: la tarjeta es el medio con
   // que se pagó otra cosa, no lo pagado — manda la cláusula simple.
-  if (ti >= 0 && (toks[ti - 1] === "con" || toks[ti - 1] === "with" || toks[ti - 2] === "con" || toks[ti - 2] === "with")) return undefined;
+  /* LA RONDA DEL MEDIO (2026-12-26, sobre la cerca de la 1041):
+   * la cerca miraba solo «con»/«with» a una o dos palabras, y la
+   * familia del espécimen seguía cayendo en abono por dos
+   * rendijas medidas con sonda: el medio en gerundio («pagué 40
+   * de uber usando la visa», «paid 40 for uber using my visa»)
+   * y el modificador que aleja la marca a tres palabras («con
+   * mi nueva visa», «with my new visa»). La regla ahora escanea
+   * hacia atrás desde el token de la tarjeta saltando el relleno
+   * (artículos, posesivos y el modificador) hasta tres pasos: si
+   * la primera palabra con peso es la marca del medio, la
+   * tarjeta es el medio. Las contraformas quedan fuera por su
+   * primera palabra con peso: «de la visa» (de), «a la visa»
+   * (a), «a la tarjeta visa» (tarjeta). */
+  const MEDIO_MARCA = new Set(["con", "with", "usando", "using"]);
+  const MEDIO_RELLENO = new Set(["la", "el", "mi", "mis", "my", "the", "una", "un", "nueva", "nuevo", "new"]);
+  const esMedio = (pos: number): boolean => {
+    for (let p = pos - 1, pasos = 0; p >= 0 && pasos < 3; p--, pasos++) {
+      if (MEDIO_RELLENO.has(toks[p])) continue;
+      return MEDIO_MARCA.has(toks[p]);
+    }
+    return false;
+  };
+  if (ti >= 0 && esMedio(ti)) return undefined;
   /* ENMIENDA DE CANON (1.3.1041): la misma cerca del medio vale
    * para la tarjeta NOMBRADA. La cerca de arriba solo mira la
    * palabra genérica («tarjeta», «card»), así que «pagué 40 de
@@ -1161,7 +1183,7 @@ function cardClause(
       if (named.last4 !== "" && t === named.last4) namePos.add(i);
     });
     for (const p of namePos) {
-      if (toks[p - 1] === "con" || toks[p - 1] === "with" || toks[p - 2] === "con" || toks[p - 2] === "with") return undefined;
+      if (esMedio(p)) return undefined;
     }
   }
   const spans = amountSpans(toks, dayTok, def, lang);
@@ -1359,6 +1381,47 @@ function prestClause(
   }
   const s = spans[0];
   return { drafts: [{ op: "prestamo", debtSide: debo ? "debo" : "me-deben", amountMinor: s.minor, currency: s.currency, concept: personName, categoryId: "", subId: "", from: null, to: null, date, clause, duplicate: null }] };
+}
+
+/* EL MEDIO DENTRO DE LA CLÁUSULA SIMPLE (la pieza de los restos
+ * de la ronda del medio, 2026-12-26): cuando la puerta de la
+ * tarjeta cede porque la tarjeta es el medio, la cláusula simple
+ * no sabía nada de la frase del medio y sus palabras ensuciaban
+ * el archivo: el medio al frente («con la visa pagué 40 de
+ * uber») archivaba el gasto bajo el concepto «Pago Visa» y la
+ * categoría de tarjetas, y el medio por últimos 4 («pagué 40 de
+ * uber con la 1234») dejaba que la cifra se leyera como monto y
+ * la cláusula preguntaba el concepto que ya traía. La frase del
+ * medio — la marca (con/with/usando/using), el relleno y la
+ * referencia a la tarjeta (su palabra genérica, el nombre o la
+ * red de una tarjeta del libro, o sus últimos 4) — se localiza
+ * aquí y sus posiciones viajan a la cláusula simple en el mismo
+ * conjunto que aparta los números del día: ni son monto ni son
+ * concepto. Sin marca o sin referencia, no se toca nada. */
+const MEDIO_MARCA_CL = new Set(["con", "with", "usando", "using"]);
+const MEDIO_RELLENO_CL = new Set(["la", "el", "mi", "mis", "my", "the", "una", "un", "nueva", "nuevo", "new"]);
+function medioEnClausula(state: LedgerState, toks: string[]): Set<number> {
+  const refs = new Set<string>(["tarjeta", "tarjetas", "card", "cards"]);
+  for (const c of cardsOf(state)) {
+    for (const w of foldQ(c.name).split(/[^a-z0-9]+/)) if (w.length >= 3) refs.add(w);
+    if (c.network) refs.add(c.network);
+    if (c.last4) refs.add(c.last4);
+  }
+  const out = new Set<number>();
+  for (let i = 0; i < toks.length; i++) {
+    if (!MEDIO_MARCA_CL.has(toks[i])) continue;
+    for (let j = i + 1, pasos = 0; j < toks.length && pasos < 4; j++, pasos++) {
+      if (MEDIO_RELLENO_CL.has(toks[j])) continue;
+      if (!refs.has(toks[j])) break;
+      for (let k = i; k <= j; k++) out.add(k);
+      if ((toks[j + 1] === "de" && (toks[j + 2] === "credito" || toks[j + 2] === "credit")) || toks[j + 1] === "credit" || toks[j + 1] === "credito") {
+        out.add(j + 1);
+        if (toks[j + 1] === "de") out.add(j + 2);
+      }
+      return out;
+    }
+  }
+  return out;
 }
 
 function simpleClause(
@@ -3121,11 +3184,12 @@ function parseRelatoInterno(
      * canon asienta el pago de tarjeta con sus dos montos
      * dichos bajo la cerca de conversión, y eso no se toca. */
     if (cardOut !== undefined && (deliberacion || (verb === "ingreso" && cercaDesnuda))) continue;
+    const medioTok = ownVerb !== "mover" && cardOut === undefined ? medioEnClausula(state, toks) : null;
     const out = ownVerb === "mover"
       ? moverClause(toks, clauseText, date, timeToks, places, lang, defCur, forcedBox)
       : cardOut !== undefined
         ? cardOut
-        : simpleClause(toks, clauseText, verb, date, timeToks, places, idx, lang, pending, foodCat, defCur, forcedBox);
+        : simpleClause(toks, clauseText, verb, date, medioTok && medioTok.size ? new Set([...timeToks, ...medioTok]) : timeToks, places, idx, lang, pending, foodCat, defCur, forcedBox);
     if (!out) continue;
     if ("ask" in out) {
       if (cardOut === undefined && ownVerb !== "mover" && out.ask.kind === "ask" && out.ask.missing === "monto" && verb && !montoAsk) {

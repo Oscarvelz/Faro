@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1092",
+    date: "2026-12-27",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "Pagar con la tarjeta ya no se asienta como pago de la tarjeta",
+      en: "Paying with the card no longer posts as a payment to the card",
+    },
+    points: {
+      es: [
+        "«Pagué 40 de uber usando la visa», «pagué 40 de uber con mi nueva visa» y «con la visa pagué 40 de uber» ya se asientan como el gasto de Uber, no como un abono a la tarjeta.",
+      ],
+      en: [
+        "\"I paid 40 for uber using my visa\", \"paid 40 for uber with my new visa\" and paying with the card named first now post as the Uber expense, not as a payment to the card.",
+      ],
+    },
+  },
+  {
     version: "1.3.1091",
     date: "2026-12-27",
     level: "menor",
