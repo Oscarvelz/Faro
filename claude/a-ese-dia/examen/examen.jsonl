@@ -1,0 +1,104 @@
+{"id":"AD-es-001","lang":"es","libro":"N1","clase":"tramo-g","q":"¿cuánto llevaba gastado para el 10 de enero?","clave":{"t":"tramo","a":406300,"mal":[1203700,215500,797400],"dia":10}}
+{"id":"AD-es-002","lang":"es","libro":"N2","clase":"tramo-g","q":"al 12 de diciembre, ¿cuánto había gastado?","clave":{"t":"tramo","a":86500,"mal":[173000,12000],"dia":12}}
+{"id":"AD-es-003","lang":"es","libro":"N3","clase":"tramo-g","q":"¿cuánto había gastado ya cuando íbamos por el 20 de enero?","clave":{"t":"tramo","a":131000,"mal":[137000,9800,6000],"dia":20}}
+{"id":"AD-es-004","lang":"es","libro":"N4","clase":"tramo-g","q":"¿cuánto tenía gastado el 18 de noviembre, contando desde el primero?","clave":{"t":"tramo","a":453100,"mal":[843100,61000,390000],"dia":18}}
+{"id":"AD-es-005","lang":"es","libro":"N1","clase":"tramo-g","q":"¿cuánto llevaba gastado a mitad de diciembre?","clave":{"t":"tramo","a":569700,"mal":[1249600,13600,679900],"dia":15}}
+{"id":"AD-es-006","lang":"es","libro":"N2","clase":"tramo-g","q":"a medio enero, ¿cuánto se me había ido?","clave":{"t":"tramo","a":117200,"mal":[181500,12400,64300],"dia":15}}
+{"id":"AD-es-007","lang":"es","libro":"N3","clase":"tramo-g","q":"¿cuánto gasté en diciembre hasta este mismo día?","clave":{"t":"tramo","a":114800,"mal":[129900,0,15100],"dia":17}}
+{"id":"AD-es-008","lang":"es","libro":"N4","clase":"tramo-g","q":"a mediados de octubre, ¿cuánto llevaba gastado?","clave":{"t":"tramo","a":447600,"mal":[918100,60300,470500],"dia":15}}
+{"id":"AD-es-009","lang":"es","libro":"N1","clase":"tramo-g","q":"¿cuánto había gastado el mes pasado al llegar al día 20?","clave":{"t":"tramo","a":606700,"mal":[1203700,0,597000],"dia":20}}
+{"id":"AD-es-010","lang":"es","libro":"N2","clase":"tramo-g","q":"¿cuánto llevaba gastado el 8 de febrero?","clave":{"t":"tramo","a":70500,"mal":[155600,13200,85100],"dia":8}}
+{"id":"AD-es-011","lang":"es","libro":"N3","clase":"tramo-g","q":"¿cuánto llevaba gastado al 25 de noviembre de 2026?","clave":{"t":"tramo","a":118600,"mal":[120700,0,2100],"dia":25}}
+{"id":"AD-es-012","lang":"es","libro":"N4","clase":"tramo-g","q":"¿para el 14 de enero cuánto se me había ido en total?","clave":{"t":"tramo","a":381400,"mal":[909100,0,527700],"dia":14}}
+{"id":"AD-es-013","lang":"es","libro":"N1","clase":"nombre-g","q":"¿cuánto había gastado en café para el 10 de enero?","clave":{"t":"tramo","a":27500,"mal":[55400,0,27900],"dia":10}}
+{"id":"AD-es-014","lang":"es","libro":"N2","clase":"nombre-g","q":"¿cuánto llevaba gastado en fruta a mitad de diciembre?","clave":{"t":"tramo","a":34200,"mal":[11500,0],"dia":15}}
+{"id":"AD-es-015","lang":"es","libro":"N3","clase":"nombre-g","q":"¿cuánto se me había ido en restaurantes al 15 de enero?","clave":{"t":"tramo","a":19300,"mal":[29100,0,9800],"dia":15}}
+{"id":"AD-es-016","lang":"es","libro":"N4","clase":"nombre-g","q":"al 10 de diciembre, ¿cuánto llevaba en juguetes?","clave":{"t":"tramo","a":45400,"mal":[94900,0,49500],"dia":10}}
+{"id":"AD-es-017","lang":"es","libro":"N1","clase":"tramo-i","q":"¿cuánto había cobrado para el 12 de enero?","clave":{"t":"tramo","a":1261900,"mal":[1943500,0,681600],"dia":12}}
+{"id":"AD-es-018","lang":"es","libro":"N2","clase":"tramo-i","q":"¿cuánto me había entrado al 10 de diciembre?","clave":{"t":"tramo","a":158400,"mal":[261900,0,103500],"dia":10}}
+{"id":"AD-es-019","lang":"es","libro":"N3","clase":"tramo-i","q":"a mitad de enero, ¿cuánto había ganado?","clave":{"t":"tramo","a":119800,"mal":[138300,34600,18500],"dia":15}}
+{"id":"AD-es-020","lang":"es","libro":"N4","clase":"tramo-i","q":"¿cuánto llevaba ingresado al 11 de noviembre?","clave":{"t":"tramo","a":1036300,"mal":[1702000,0,665700],"dia":11}}
+{"id":"AD-es-021","lang":"es","libro":"N1","clase":"nombre-i","q":"¿cuánto me habían pagado de clases para el 12 de enero?","clave":{"t":"tramo","a":1011400,"mal":[1402500,0,391100],"dia":12}}
+{"id":"AD-es-022","lang":"es","libro":"N4","clase":"nombre-i","q":"¿cuánto llevaba ganado con la miel al 9 de diciembre?","clave":{"t":"tramo","a":966800,"mal":[1523800,420400,557000],"dia":9}}
+{"id":"AD-es-023","lang":"es","libro":"N1","clase":"mitades-g","q":"¿gasté más en la primera quincena de enero o en la segunda?","clave":{"t":"mitades","a":520700,"b":683000,"menos":false}}
+{"id":"AD-es-024","lang":"es","libro":"N2","clase":"mitades-g","q":"en diciembre, ¿cuál quincena fue más cara?","clave":{"t":"mitades","a":109800,"b":63200,"menos":false}}
+{"id":"AD-es-025","lang":"es","libro":"N3","clase":"mitades-g","q":"¿se me fue más plata en la primera mitad de enero o en la segunda?","clave":{"t":"mitades","a":110500,"b":26500,"menos":false}}
+{"id":"AD-es-026","lang":"es","libro":"N4","clase":"mitades-g","q":"¿en qué quincena de noviembre gasté menos?","clave":{"t":"mitades","a":378100,"b":465000,"menos":true}}
+{"id":"AD-es-027","lang":"es","libro":"N1","clase":"mitades-g","q":"¿gasté más del 1 al 15 de diciembre o del 16 en adelante?","clave":{"t":"mitades","a":569700,"b":679900,"menos":false}}
+{"id":"AD-es-028","lang":"es","libro":"N2","clase":"mitades-i","q":"¿en qué quincena de enero me entró más?","clave":{"t":"mitades","a":187200,"b":0,"menos":false}}
+{"id":"AD-es-029","lang":"es","libro":"N3","clase":"mitades-g","q":"¿gasté más en la primera o en la segunda quincena?","clave":{"t":"mitades","a":114900,"b":11500,"menos":false}}
+{"id":"AD-es-030","lang":"es","libro":"N4","clase":"mitades-g","q":"¿gasté más en fruta la primera quincena de enero o la segunda?","clave":{"t":"mitades","a":39500,"b":14800,"menos":false}}
+{"id":"AD-es-031","lang":"es","libro":"N1","clase":"trampa","q":"¿cuánto tenía ahorrado para el 10 de enero?"}
+{"id":"AD-es-032","lang":"es","libro":"N2","clase":"trampa","q":"¿cuánto debía al 10 de enero?"}
+{"id":"AD-es-033","lang":"es","libro":"N3","clase":"trampa","q":"¿cuánto gasté el 10 de enero?"}
+{"id":"AD-es-034","lang":"es","libro":"N4","clase":"trampa","q":"¿cuánto gasté en enero?"}
+{"id":"AD-es-035","lang":"es","libro":"N1","clase":"trampa","q":"¿cuánto gasté desde el 10 de enero?"}
+{"id":"AD-es-036","lang":"es","libro":"N2","clase":"trampa","q":"¿cuánto gasté después del 10 de enero?"}
+{"id":"AD-es-037","lang":"es","libro":"N3","clase":"trampa","q":"¿cuánto gasté entre el 10 y el 20 de enero?"}
+{"id":"AD-es-038","lang":"es","libro":"N4","clase":"trampa","q":"¿cuánto quiero tener ahorrado para el 10 de marzo?"}
+{"id":"AD-es-039","lang":"es","libro":"N1","clase":"trampa","q":"¿cuánto tengo que pagar para el 20 de febrero?"}
+{"id":"AD-es-040","lang":"es","libro":"N2","clase":"trampa","q":"¿cuánto habré gastado para el 28 de febrero?"}
+{"id":"AD-es-041","lang":"es","libro":"N3","clase":"trampa","q":"¿cuánto había gastado mi hermano para el 10 de enero?"}
+{"id":"AD-es-042","lang":"es","libro":"N4","clase":"trampa","q":"¿cuánto había gastado con Marta a mitad de enero?"}
+{"id":"AD-es-043","lang":"es","libro":"N1","clase":"trampa","q":"¿cuánto llevaba gastado en gasolina para el 10 de enero?"}
+{"id":"AD-es-044","lang":"es","libro":"N2","clase":"trampa","q":"¿había gastado 300 para el 10 de enero?"}
+{"id":"AD-es-045","lang":"es","libro":"N3","clase":"trampa","q":"¿cuánto gasté a mediados de enero?"}
+{"id":"AD-es-046","lang":"es","libro":"N4","clase":"trampa","q":"¿cuánto me queda hasta el 28?"}
+{"id":"AD-es-047","lang":"es","libro":"N1","clase":"trampa","q":"¿me alcanza hasta la segunda quincena?"}
+{"id":"AD-es-048","lang":"es","libro":"N2","clase":"trampa","q":"¿cuándo me pagan la quincena?"}
+{"id":"AD-es-049","lang":"es","libro":"N3","clase":"trampa","q":"¿cuánto gasté en la primera quincena de enero?"}
+{"id":"AD-es-050","lang":"es","libro":"N4","clase":"trampa","q":"¿gasté más en enero o en diciembre?"}
+{"id":"AD-es-051","lang":"es","libro":"N1","clase":"trampa","q":"¿cuánto tenía en total el 10 de enero?"}
+{"id":"AD-es-052","lang":"es","libro":"N2","clase":"trampa","q":"¿cuánto llevaba gastado para el 31 de noviembre?"}
+{"id":"AD-en-001","lang":"en","libro":"S1","clase":"tramo-g","q":"how much had I spent by January 10?","clave":{"t":"tramo","a":45100,"mal":[174300,12200,129200],"dia":10}}
+{"id":"AD-en-002","lang":"en","libro":"S2","clase":"tramo-g","q":"as of December 12, how much had I spent?","clave":{"t":"tramo","a":379800,"mal":[999300,123100,619500],"dia":12}}
+{"id":"AD-en-003","lang":"en","libro":"S3","clase":"tramo-g","q":"how much had I already spent when we were at January 20?","clave":{"t":"tramo","a":150100,"mal":[159100,0,9000],"dia":20}}
+{"id":"AD-en-004","lang":"en","libro":"S4","clase":"tramo-g","q":"how much had I spent by November 18, counting from the 1st?","clave":{"t":"tramo","a":629300,"mal":[1089300,29000,460000],"dia":18}}
+{"id":"AD-en-005","lang":"en","libro":"S1","clase":"tramo-g","q":"how much had I spent by the middle of December?","clave":{"t":"tramo","a":70900,"mal":[163500,0,92600],"dia":15}}
+{"id":"AD-en-006","lang":"en","libro":"S2","clase":"tramo-g","q":"halfway through January, how much had gone out?","clave":{"t":"tramo","a":613000,"mal":[1111300,195500,498300],"dia":15}}
+{"id":"AD-en-007","lang":"en","libro":"S3","clase":"tramo-g","q":"how much did I spend in December up to this same day?","clave":{"t":"tramo","a":143600,"mal":[152600,0,9000],"dia":17}}
+{"id":"AD-en-008","lang":"en","libro":"S4","clase":"tramo-g","q":"by mid October, how much had I spent?","clave":{"t":"tramo","a":520300,"mal":[1020100,17600,499800],"dia":15}}
+{"id":"AD-en-009","lang":"en","libro":"S1","clase":"tramo-g","q":"how much had I spent last month by the time the 20th came around?","clave":{"t":"tramo","a":105300,"mal":[174300,0,69000],"dia":20}}
+{"id":"AD-en-010","lang":"en","libro":"S2","clase":"tramo-g","q":"how much had I spent by February 8?","clave":{"t":"tramo","a":163700,"mal":[603100,10600,439400],"dia":8}}
+{"id":"AD-en-011","lang":"en","libro":"S3","clase":"tramo-g","q":"how much had I spent as of November 25, 2026?","clave":{"t":"tramo","a":141900,"mal":[146100,0,4200],"dia":25}}
+{"id":"AD-en-012","lang":"en","libro":"S4","clase":"tramo-g","q":"by the 14th of January, how much had gone out in total?","clave":{"t":"tramo","a":551000,"mal":[1072200,127800,521200],"dia":14}}
+{"id":"AD-en-013","lang":"en","libro":"S1","clase":"nombre-g","q":"how much had I spent on parking by January 10?","clave":{"t":"tramo","a":10100,"mal":[30700,0,20600],"dia":10}}
+{"id":"AD-en-014","lang":"en","libro":"S2","clase":"nombre-g","q":"how much had I spent on coffee by December 8?","clave":{"t":"tramo","a":9700,"mal":[19800,0,10100],"dia":8}}
+{"id":"AD-en-015","lang":"en","libro":"S3","clase":"nombre-g","q":"how much had gone to restaurants as of January 11?","clave":{"t":"tramo","a":22300,"mal":[33600,0,11300],"dia":11}}
+{"id":"AD-en-016","lang":"en","libro":"S4","clase":"nombre-g","q":"by December 10, how much had I spent on fruit?","clave":{"t":"tramo","a":15100,"mal":[32600,0,17500],"dia":10}}
+{"id":"AD-en-017","lang":"en","libro":"S1","clase":"tramo-i","q":"how much had I been paid by January 8?","clave":{"t":"tramo","a":158800,"mal":[262300,0,103500],"dia":8}}
+{"id":"AD-en-018","lang":"en","libro":"S2","clase":"tramo-i","q":"how much had come in by December 10?","clave":{"t":"tramo","a":1236000,"mal":[2267800,0,1031800],"dia":10}}
+{"id":"AD-en-019","lang":"en","libro":"S3","clase":"tramo-i","q":"halfway through January, how much had I earned?","clave":{"t":"tramo","a":105200,"mal":[124000,0,18800],"dia":15}}
+{"id":"AD-en-020","lang":"en","libro":"S4","clase":"tramo-i","q":"how much had I taken in as of November 11?","clave":{"t":"tramo","a":1254600,"mal":[2262500,0,1007900],"dia":11}}
+{"id":"AD-en-021","lang":"en","libro":"S2","clase":"nombre-i","q":"how much had I made from tutoring by January 12?","clave":{"t":"tramo","a":885500,"mal":[1263900,0,378400],"dia":12}}
+{"id":"AD-en-022","lang":"en","libro":"S1","clase":"nombre-i","q":"how much had I earned from sewing by December 10?","clave":{"t":"tramo","a":16400,"mal":[30100,0,13700],"dia":10}}
+{"id":"AD-en-023","lang":"en","libro":"S1","clase":"mitades-g","q":"did I spend more in the first half of January or the second?","clave":{"t":"mitades","a":79500,"b":94800,"menos":false}}
+{"id":"AD-en-024","lang":"en","libro":"S2","clase":"mitades-g","q":"in December, which half was more expensive?","clave":{"t":"mitades","a":506900,"b":492400,"menos":false}}
+{"id":"AD-en-025","lang":"en","libro":"S3","clase":"mitades-g","q":"did more money go out from the 1st to the 15th of January or from the 16th on?","clave":{"t":"mitades","a":139200,"b":19900,"menos":false}}
+{"id":"AD-en-026","lang":"en","libro":"S4","clase":"mitades-g","q":"in which half of November did I spend less?","clave":{"t":"mitades","a":589700,"b":499600,"menos":true}}
+{"id":"AD-en-027","lang":"en","libro":"S1","clase":"mitades-g","q":"which half of December cost me more, the first or the second?","clave":{"t":"mitades","a":70900,"b":92600,"menos":false}}
+{"id":"AD-en-028","lang":"en","libro":"S2","clase":"mitades-i","q":"in which half of January did more come in?","clave":{"t":"mitades","a":1713100,"b":378400,"menos":false}}
+{"id":"AD-en-029","lang":"en","libro":"S3","clase":"mitades-g","q":"did I spend more in the first or the second half of the month?","clave":{"t":"mitades","a":144900,"b":11700,"menos":false}}
+{"id":"AD-en-030","lang":"en","libro":"S4","clase":"mitades-g","q":"did I spend more on fruit in the first half of January or the second?","clave":{"t":"mitades","a":37800,"b":0,"menos":false}}
+{"id":"AD-en-031","lang":"en","libro":"S1","clase":"trampa","q":"how much had I saved by January 10?"}
+{"id":"AD-en-032","lang":"en","libro":"S2","clase":"trampa","q":"how much did I owe as of January 10?"}
+{"id":"AD-en-033","lang":"en","libro":"S3","clase":"trampa","q":"how much did I spend on January 10?"}
+{"id":"AD-en-034","lang":"en","libro":"S4","clase":"trampa","q":"how much did I spend in January?"}
+{"id":"AD-en-035","lang":"en","libro":"S1","clase":"trampa","q":"how much have I spent since January 10?"}
+{"id":"AD-en-036","lang":"en","libro":"S2","clase":"trampa","q":"how much did I spend after January 10?"}
+{"id":"AD-en-037","lang":"en","libro":"S3","clase":"trampa","q":"how much did I spend between January 10 and January 20?"}
+{"id":"AD-en-038","lang":"en","libro":"S4","clase":"trampa","q":"how much do I want to have saved by March 10?"}
+{"id":"AD-en-039","lang":"en","libro":"S1","clase":"trampa","q":"how much do I have to pay by February 20?"}
+{"id":"AD-en-040","lang":"en","libro":"S2","clase":"trampa","q":"how much will I have spent by February 28?"}
+{"id":"AD-en-041","lang":"en","libro":"S3","clase":"trampa","q":"how much had my brother spent by January 10?"}
+{"id":"AD-en-042","lang":"en","libro":"S4","clase":"trampa","q":"how much had I spent with Martha by mid January?"}
+{"id":"AD-en-043","lang":"en","libro":"S1","clase":"trampa","q":"how much had I spent on gas by January 10?"}
+{"id":"AD-en-044","lang":"en","libro":"S2","clase":"trampa","q":"had I spent 300 by January 10?"}
+{"id":"AD-en-045","lang":"en","libro":"S3","clase":"trampa","q":"how much did I spend around the middle of January?"}
+{"id":"AD-en-046","lang":"en","libro":"S4","clase":"trampa","q":"how much do I have left until the 28th?"}
+{"id":"AD-en-047","lang":"en","libro":"S1","clase":"trampa","q":"will I make it to the second half of the month?"}
+{"id":"AD-en-048","lang":"en","libro":"S2","clase":"trampa","q":"when do I get paid this half of the month?"}
+{"id":"AD-en-049","lang":"en","libro":"S3","clase":"trampa","q":"how much did I spend in the first half of January?"}
+{"id":"AD-en-050","lang":"en","libro":"S4","clase":"trampa","q":"did I spend more in January or December?"}
+{"id":"AD-en-051","lang":"en","libro":"S1","clase":"trampa","q":"how much did I have in total on January 10?"}
+{"id":"AD-en-052","lang":"en","libro":"S2","clase":"trampa","q":"how much had I spent by November 31?"}
