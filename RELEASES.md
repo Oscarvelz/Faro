@@ -10265,3 +10265,48 @@ seis deudas de la ola 1047 de Inspiration), tipos en cero.
 El chunk 06 se corrió dos veces sobre la misma copia: la
 primera trajo el fallo nuevo de la nota de la 928 y la
 segunda, con la re-fijación aplicada, volvió al conjunto.
+
+## 1.3.1089 — El Asesor asienta y responde en el mismo mensaje (2026-12-27)
+
+La especie 8 del frente del traslado, «la pregunta que se
+traga los actos» (entrega del Constructor, acta
+ACTA-ESPECIE-8; cerrada por el Corredor el 2026-12-26 con
+su remedición 320 de 320 en la forma de la clave). El turno
+que trae actos y pregunta en un solo aliento («gasté 230 en
+despensa y gasté 95 en gasolina, ¿cuánto llevo gastado este
+mes?») se sirve entero: los actos se presentan como
+borradores del relato, la pregunta se contesta en el eco de
+la misma tarjeta sobre el libro asentado, con lo recién
+dictado nombrado aparte (su suma y sus conceptos, y la suma
+dictada del concepto preguntado cuando es uno de ellos) sin
+entrar en la cifra, y la respuesta contando lo dictado
+cuando difiere. Cesiones nombradas por la clave: si el
+banco no puede contestar la pregunta sola, el relato
+devuelve su silencio y la cascada oye el turno entero como
+siempre; si la parte de actos no produce borradores, el
+camino ordinario queda; la respuesta contando lo dictado
+no se compone cuando los actos traen mover, abono o
+préstamo.
+
+- mixta.ts NUEVO (eb7b310e): partirEmisionMixta y el
+  detector estrecho esEmisionMixta.
+- ask2.ts: classifyBankQuestion queda como envoltorio de su
+  cuerpo intacto (classifyBankQuestionBase) y la emisión
+  mixta enruta el turno al camino del relato con
+  isQuestion: false. Composición de Canon: fusión a tres
+  vías contra el ancestro común (la base declarada
+  28a4549b, el árbol vivo antes de las manos), sin
+  conflictos; el residuo contra el ask2 entregado es solo
+  el asiento de las manos de la 1.3.1087, y contra el vivo
+  anterior solo el delta de la especie (14 líneas).
+  ask2 compuesto: 8ef3a62e.
+- relato.ts (7c62cd89): intentarMixto a la entrada de
+  parseRelato.
+- mixta.test.ts NUEVO (dd043677), 7 de 7. Grupo del frente
+  en el árbol: 67 de 67 (mixta, manos, montos, pesos,
+  escritura-cont, devolucion, fantasma, hilo-t1,
+  pares-contraste), tipos en cero.
+
+Corrida red1089: 8.048 pruebas (las 7 nuevas de la
+especie), 10 fallos, el conjunto idéntico al de la 1088,
+tipos en cero.
