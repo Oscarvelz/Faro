@@ -358,15 +358,47 @@ export function readStrength(lines: OcrLine[]): { amounts: number; letters: numb
  * la llave de comercio de las reglas nazcan ya canónicos. */
 const MERCHANT_CANON: { folded: string; canon: string }[] = [
   { folded: "publix", canon: "Publix" },
+  { folded: "cvs", canon: "CVS" },
 ];
+
+/* El genérico del oficio que sigue a la marca, en su forma de
+ * presentación: «pharmacy» tras CVS se presenta «Pharmacy». */
+const TRADE_GENERIC = new Set(["pharmacy", "farmacia", "market", "supermarket", "supermercado", "store", "tienda"]);
+const genericCase = (w: string) => w.charAt(0).toUpperCase() + w.slice(1);
 
 export function canonicalMerchant(name: string): string {
   const trimmed = name.trim();
   if (!trimmed) return name;
-  const first = trimmed.split(/\s+/)[0] ?? "";
-  const hit = MERCHANT_CANON.find((m) => fold(first) === m.folded);
-  if (!hit) return name;
-  return hit.canon + trimmed.slice(first.length);
+  /* LA COLA DEL LOGOTIPO (cura del nombre CVS, 2026-12-26): el
+   * ® del logotipo se cuela en la lectura como «(R» o «(R)» al
+   * final del nombre; es basura del logo, no parte del nombre,
+   * y sale sea cual sea el comercio. */
+  const s = trimmed.replace(/\s*(?:\(R\)?|®)\s*$/, "").trim();
+  if (!s) return name;
+  const tokens = s.split(/\s+/);
+  const first = tokens[0] ?? "";
+  const firstFolded = fold(first);
+  const hit = MERCHANT_CANON.find((m) => firstFolded === m.folded);
+  if (hit) {
+    const rest = tokens.slice(1);
+    if (rest.length && TRADE_GENERIC.has(fold(rest[0]))) rest[0] = genericCase(fold(rest[0]));
+    return hit.canon + (rest.length ? " " + rest.join(" ") : "");
+  }
+  /* LA FORMA FUNDIDA (misma cura): la lectura sin espacio
+   * («cvSpharmacy») no casa con la tabla por su primera
+   * palabra; si la palabra fundida abre con una marca de la
+   * tabla y el resto es el genérico del oficio, se parte en
+   * dos y nace canónica. Sin genérico conocido, no se toca. */
+  for (const m of MERCHANT_CANON) {
+    if (firstFolded.length > m.folded.length && firstFolded.startsWith(m.folded)) {
+      const rem = firstFolded.slice(m.folded.length);
+      if (TRADE_GENERIC.has(rem)) {
+        const rest = tokens.slice(1);
+        return m.canon + " " + genericCase(rem) + (rest.length ? " " + rest.join(" ") : "");
+      }
+    }
+  }
+  return s;
 }
 
 /** Is the draft already in the ledger (same concept, amount and day)? */

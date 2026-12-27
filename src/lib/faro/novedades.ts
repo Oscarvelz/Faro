@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1091",
+    date: "2026-12-27",
+    level: "menor",
+    topic: "escanear",
+    title: {
+      es: "El escáner ya escribe bien el nombre de CVS",
+      en: "The scanner now writes the CVS name right",
+    },
+    points: {
+      es: [
+        "Al escanear un recibo de CVS, el nombre ya sale «CVS Pharmacy»: ni la cola del logotipo pegada al final ni el nombre fundido en una sola palabra.",
+      ],
+      en: [
+        "When you scan a CVS receipt, the name now comes out \"CVS Pharmacy\": no logo tail stuck to the end and no name fused into a single word.",
+      ],
+    },
+  },
+  {
     version: "1.3.1090",
     date: "2026-12-27",
     level: "menor",
