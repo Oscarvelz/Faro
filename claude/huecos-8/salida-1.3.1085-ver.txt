@@ -1,0 +1,28 @@
+ ! N2a ¿qué tenía yo apartado cuando se acabó diciembre? | falso: da lo de hoy | motor: Apartado tienes $968. En ahorros en total tienes $968.
+ ! N4a para octubre, ¿cuánto llevaba yo juntado? | mudo: unknown | motor: unknown
+ ! N1a ¿cuál es el ingreso más nuevo que tengo? | mudo: unknown | motor: unknown
+ ! N2a ¿hace cuánto que no me pagan? | mudo: unknown | motor: unknown
+ ! N1a si todos los meses aparto 400, ¿a cuánto llego en tres años y medio? | mudo: ask-back | motor: Eso depende de cada cuánto apartas: ¿los C$400 son cada semana, cada mes, o una sola vez?
+ ! N3a ¿cuánto se acumula ahorrando 130 por mes en año y medio? | falso: no da lo que suman los aportes | motor: Apartas en promedio $83.20 al mes (este mes: $260), medido sobre 15 meses anotados.
+ ! N4a supón que ahorro 400 al mes: ¿cuánto tengo pasados dos años y medio? | falso: no da lo que suman los aportes | motor: Apartas en promedio C$1,974.80 al mes (este mes: C$6,898), medido sobre 15 meses anotados.
+ ! N2a quiero ahorrar 60 cada mes por cinco años y medio, ¿cuánto sería al final? | falso: no da lo que suman los aportes | motor: En 5 años tendrías $4,568 en tus ahorros: hoy constan $968 y caben 60 aportes de $60 cada mes ($3,600).
+ ! N4a ahorro 400 al mes, ¿cuánto llevo cuando pasen dos años y medio? | falso: no da lo que suman los aportes | motor: Apartas en promedio C$1,974.80 al mes (este mes: C$6,898), medido sobre 15 meses anotados.
+ ! S1a how much was in my piggy bank at the end of last year? | mudo: unknown | motor: unknown
+ ! S4a when did money last land for me? | mudo: unknown | motor: unknown
+ ! S4a when did I last pocket some money? | falso: no es la última entrada | motor: This was the last entry: "Coffee", C$119, on February 16, 2027 (2027-02-16).
+ ! S3a how much builds up saving 130 per month over a year and a half? | falso: no da lo que suman los aportes | motor: Half of $130 is $65.
+ ! S4a I save 400 a month, how much will I have once two and a half years go by? | falso: no da lo que suman los aportes | motor: Half of C$1 is C$0.50.
+en 1 motor               {"falso":26,"mudo":12,"bien":6,"otra pregunta":1}
+en 2 regresos-2          {"falso":24,"mudo":13,"bien":6,"otra pregunta":2}
+en 3 con esto            {"bien":40,"mudo":2,"falso":3}
+en 5 antes               {"bien":14,"mudo":1}
+en 5 ingreso             {"bien":13,"mudo":1,"falso":1}
+en 5 plazo               {"bien":13,"falso":2}
+en 6 fuera               {"igual":45}
+es 1 motor               {"falso":25,"mudo":11,"otra pregunta":1,"bien":8}
+es 2 regresos-2          {"falso":23,"mudo":10,"otra pregunta":1,"bien":11}
+es 3 con esto            {"bien":36,"falso":5,"mudo":4}
+es 5 antes               {"bien":13,"falso":1,"mudo":1}
+es 5 ingreso             {"bien":13,"mudo":2}
+es 5 plazo               {"bien":10,"mudo":1,"falso":4}
+es 6 fuera               {"igual":45}

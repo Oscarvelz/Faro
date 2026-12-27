@@ -1,0 +1,14 @@
+en 1 motor               {"falso":26,"mudo":12,"bien":6,"otra pregunta":1}
+en 2 regresos-2          {"falso":24,"mudo":13,"bien":6,"otra pregunta":2}
+en 3 con esto            {"bien":40,"mudo":2,"falso":3}
+en 5 antes               {"bien":14,"mudo":1}
+en 5 ingreso             {"bien":13,"mudo":1,"falso":1}
+en 5 plazo               {"bien":13,"falso":2}
+en 6 fuera               {"igual":45}
+es 1 motor               {"falso":25,"mudo":11,"otra pregunta":1,"bien":8}
+es 2 regresos-2          {"falso":23,"mudo":10,"otra pregunta":1,"bien":11}
+es 3 con esto            {"bien":36,"falso":5,"mudo":4}
+es 5 antes               {"bien":13,"falso":1,"mudo":1}
+es 5 ingreso             {"bien":13,"mudo":2}
+es 5 plazo               {"bien":10,"mudo":1,"falso":4}
+es 6 fuera               {"igual":45}
