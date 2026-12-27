@@ -1,0 +1,1 @@
+0 filas corridas: junto87 es junto86, la misma función (lo comprueba la prueba)

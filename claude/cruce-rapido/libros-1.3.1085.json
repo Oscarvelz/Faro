@@ -1,0 +1,547 @@
+{
+ "a-como-sale": {
+  "p": "../monto/examen/libros.ts",
+  "bien": 18,
+  "de": 18
+ },
+ "ciego": {
+  "p": "../agenda/examen/libros.ts",
+  "bien": 0,
+  "de": 0
+ },
+ "ciego-13": {
+  "p": "../otra-cosa/examen/libros.ts",
+  "bien": 16,
+  "de": 16
+ },
+ "ciego-4": {
+  "p": "../otra-cosa/examen/libros.ts",
+  "bien": 0,
+  "de": 0
+ },
+ "ciego-8": {
+  "p": "../otra-cosa/examen/libros.ts",
+  "bien": 17,
+  "de": 17
+ },
+ "compra-3": {
+  "p": "../monto/examen/libros.ts",
+  "bien": 18,
+  "de": 18
+ },
+ "conjunto6": {
+  "p": "../nada/examen/libros.ts",
+  "bien": 16,
+  "de": 16
+ },
+ "cuando-hilo": {
+  "p": "../otra-cosa/examen/libros.ts",
+  "bien": 18,
+  "de": 18
+ },
+ "desde-fiesta": {
+  "p": "../otra-cosa/examen/libros.ts",
+  "bien": 17,
+  "de": 17
+ },
+ "dobles": {
+  "p": "../otra-cosa/examen/libros.ts",
+  "bien": 18,
+  "de": 18
+ },
+ "en-que": {
+  "p": "../taller2/libros.ts",
+  "bien": 20,
+  "de": 20
+ },
+ "entro": {
+  "p": "../taller2/libros.ts",
+  "bien": 17,
+  "de": 17
+ },
+ "frenos-3": {
+  "p": "../taller2/libros.ts",
+  "bien": 18,
+  "de": 18
+ },
+ "huecos": {
+  "p": "../nada/examen/libros.ts",
+  "bien": 16,
+  "de": 16
+ },
+ "huecos-5": {
+  "p": "../nada/examen/libros.ts",
+  "bien": 16,
+  "de": 16
+ },
+ "kilos": {
+  "p": "../monto/examen/libros.ts",
+  "bien": 18,
+  "de": 18
+ },
+ "kilos-5": {
+  "p": "../monto/examen/libros.ts",
+  "bien": 16,
+  "de": 16
+ },
+ "lo-mio": {
+  "p": "../monto/examen/libros.ts",
+  "bien": 18,
+  "de": 18
+ },
+ "me-mandan": {
+  "p": "../me-mandan/examen/libros.ts",
+  "bien": 17,
+  "de": 17
+ },
+ "pague": {
+  "p": "../candidatas/examen/libros.ts",
+  "bien": 14,
+  "de": 16
+ },
+ "porvenir-2": {
+  "p": "../otra-cosa/examen/libros.ts",
+  "bien": 16,
+  "de": 16
+ },
+ "rachas": {
+  "p": "../otra-cosa/examen/libros.ts",
+  "bien": 19,
+  "de": 19
+ },
+ "ritmo-2": {
+  "p": "../monto/examen/libros.ts",
+  "bien": 19,
+  "de": 19
+ },
+ "suelto-3": {
+  "p": "../taller2/libros.ts",
+  "bien": 17,
+  "de": 17
+ },
+ "tramos-2": {
+  "p": "../otra-cosa/examen/libros.ts",
+  "bien": 19,
+  "de": 19
+ },
+ "uno-a-uno": {
+  "p": "../monto/examen/libros.ts",
+  "bien": 18,
+  "de": 18
+ },
+ "vuelta": {
+  "p": "../candidatas/examen/libros.ts",
+  "bien": 12,
+  "de": 16
+ },
+ "vuelta-5": {
+  "p": "../veto-historia/examen/libros.ts",
+  "bien": 5,
+  "de": 16
+ },
+ "cada-mes": {
+  "p": "../taller2/libros.ts",
+  "bien": 18,
+  "de": 18
+ },
+ "ciego-10": {
+  "p": "../otra-cosa/examen/libros.ts",
+  "bien": 16,
+  "de": 16
+ },
+ "ciego-14": {
+  "p": "../otra-cosa/examen/libros.ts",
+  "bien": 16,
+  "de": 16
+ },
+ "ciego-5": {
+  "p": "../otra-cosa/examen/libros.ts",
+  "bien": 0,
+  "de": 0
+ },
+ "ciego-9": {
+  "p": "../monto/examen/libros.ts",
+  "bien": 18,
+  "de": 18
+ },
+ "con-fecha": {
+  "p": "../taller2/libros.ts",
+  "bien": 19,
+  "de": 19
+ },
+ "cortesia": {
+  "p": "../monto/examen/libros.ts",
+  "bien": 18,
+  "de": 18
+ },
+ "de-otros": {
+  "p": "../monto/examen/libros.ts",
+  "bien": 17,
+  "de": 17
+ },
+ "dias": {
+  "p": "../me-mandan/examen/libros.ts",
+  "bien": 17,
+  "de": 17
+ },
+ "dobles-2": {
+  "p": "../monto/examen/libros.ts",
+  "bien": 16,
+  "de": 17
+ },
+ "en-que-2": {
+  "p": "../taller2/libros.ts",
+  "bien": 17,
+  "de": 17
+ },
+ "entro-2": {
+  "p": "../taller2/libros.ts",
+  "bien": 17,
+  "de": 17
+ },
+ "frenos-4": {
+  "p": "../taller2/libros.ts",
+  "bien": 18,
+  "de": 18
+ },
+ "huecos-2": {
+  "p": "../nada/examen/libros.ts",
+  "bien": 16,
+  "de": 16
+ },
+ "huecos-6": {
+  "p": "../nada/examen/libros.ts",
+  "bien": 17,
+  "de": 17
+ },
+ "kilos-2": {
+  "p": "../monto/examen/libros.ts",
+  "bien": 17,
+  "de": 17
+ },
+ "lineas-3": {
+  "p": "../taller2/libros.ts",
+  "bien": 0,
+  "de": 0
+ },
+ "mas-que-antes": {
+  "p": "../monto/examen/libros.ts",
+  "bien": 18,
+  "de": 18
+ },
+ "menos-eso": {
+  "p": "../monto/examen/libros.ts",
+  "bien": 18,
+  "de": 18
+ },
+ "pague-2": {
+  "p": "../candidatas/examen/libros.ts",
+  "bien": 14,
+  "de": 16
+ },
+ "porvenir-3": {
+  "p": "../otra-cosa/examen/libros.ts",
+  "bien": 19,
+  "de": 19
+ },
+ "regresos": {
+  "p": "../otra-cosa/examen/libros.ts",
+  "bien": 17,
+  "de": 17
+ },
+ "salio-mas": {
+  "p": "../otra-cosa/examen/libros.ts",
+  "bien": 19,
+  "de": 19
+ },
+ "suma-ciega": {
+  "p": "../monto/examen/libros.ts",
+  "bien": 16,
+  "de": 16
+ },
+ "tramos-3": {
+  "p": "../otra-cosa/examen/libros.ts",
+  "bien": 17,
+  "de": 17
+ },
+ "ventana": {
+  "p": "../otra-cosa/examen/libros.ts",
+  "bien": 17,
+  "de": 17
+ },
+ "vuelta-2": {
+  "p": "../candidatas/examen/libros.ts",
+  "bien": 6,
+  "de": 17
+ },
+ "cada-o-todo": {
+  "p": "../monto/examen/libros.ts",
+  "bien": 19,
+  "de": 19
+ },
+ "ciego-11": {
+  "p": "../otra-cosa/examen/libros.ts",
+  "bien": 16,
+  "de": 16
+ },
+ "ciego-2": {
+  "p": "../me-mandan/examen/libros.ts",
+  "bien": 17,
+  "de": 17
+ },
+ "ciego-6": {
+  "p": "../otra-cosa/examen/libros.ts",
+  "bien": 17,
+  "de": 17
+ },
+ "compra": {
+  "p": "../monto/examen/libros.ts",
+  "bien": 18,
+  "de": 18
+ },
+ "con-quien": {
+  "p": "../monto/examen/libros.ts",
+  "bien": 12,
+  "de": 19
+ },
+ "cuando": {
+  "p": "../taller2/libros.ts",
+  "bien": 16,
+  "de": 16
+ },
+ "dejar": {
+  "p": "../taller2/libros.ts",
+  "bien": 17,
+  "de": 17
+ },
+ "dias-2": {
+  "p": "../me-mandan/examen/libros.ts",
+  "bien": 17,
+  "de": 17
+ },
+ "dobles-3": {
+  "p": "../monto/examen/libros.ts",
+  "bien": 18,
+  "de": 18
+ },
+ "en-que-3": {
+  "p": "../taller2/libros.ts",
+  "bien": 19,
+  "de": 19
+ },
+ "frenos": {
+  "p": "../me-mandan/examen/libros.ts",
+  "bien": 16,
+  "de": 16
+ },
+ "frenos-5": {
+  "p": "../taller2/libros.ts",
+  "bien": 19,
+  "de": 19
+ },
+ "huecos-3": {
+  "p": "../nada/examen/libros.ts",
+  "bien": 16,
+  "de": 16
+ },
+ "huecos-7": {
+  "p": "../nada/examen/libros.ts",
+  "bien": 17,
+  "de": 17
+ },
+ "kilos-3": {
+  "p": "../monto/examen/libros.ts",
+  "bien": 18,
+  "de": 18
+ },
+ "llanas": {
+  "p": "../nada/examen/libros.ts",
+  "bien": 17,
+  "de": 17
+ },
+ "mayores": {
+  "p": "../monto/examen/libros.ts",
+  "bien": 18,
+  "de": 18
+ },
+ "oido-3": {
+  "p": "../otra-cosa/examen/libros.ts",
+  "bien": 17,
+  "de": 17
+ },
+ "parte": {
+  "p": "../taller2/libros.ts",
+  "bien": 17,
+  "de": 17
+ },
+ "primera": {
+  "p": "../taller2/libros.ts",
+  "bien": 22,
+  "de": 22
+ },
+ "regresos-2": {
+  "p": "../otra-cosa/examen/libros.ts",
+  "bien": 19,
+  "de": 19
+ },
+ "suelto": {
+  "p": "../taller2/libros.ts",
+  "bien": 16,
+  "de": 16
+ },
+ "tope-dia": {
+  "p": "../monto/examen/libros.ts",
+  "bien": 18,
+  "de": 18
+ },
+ "trozo-de": {
+  "p": "../monto/examen/libros.ts",
+  "bien": 18,
+  "de": 18
+ },
+ "ventana-2": {
+  "p": "../otra-cosa/examen/libros.ts",
+  "bien": 18,
+  "de": 18
+ },
+ "vuelta-3": {
+  "p": "../candidatas/examen/libros.ts",
+  "bien": 1,
+  "de": 16
+ },
+ "cada-semana-2": {
+  "p": "../asesor-libro-nuevo/libros.ts",
+  "bien": 0,
+  "de": 0
+ },
+ "ciego-12": {
+  "p": "../otra-cosa/examen/libros.ts",
+  "bien": 16,
+  "de": 16
+ },
+ "ciego-3": {
+  "p": "../me-mandan/examen/libros.ts",
+  "bien": 17,
+  "de": 17
+ },
+ "ciego-7": {
+  "p": "../otra-cosa/examen/libros.ts",
+  "bien": 17,
+  "de": 17
+ },
+ "compra-2": {
+  "p": "../monto/examen/libros.ts",
+  "bien": 18,
+  "de": 18
+ },
+ "conjunto5": {
+  "p": "../asesor-libro-nuevo/libros.ts",
+  "bien": 0,
+  "de": 0
+ },
+ "cuando-2": {
+  "p": "../taller2/libros.ts",
+  "bien": 17,
+  "de": 17
+ },
+ "dejar-2": {
+  "p": "../taller2/libros.ts",
+  "bien": 18,
+  "de": 18
+ },
+ "dictado": {
+  "p": "../veto-historia/examen/libros.ts",
+  "bien": 0,
+  "de": 0
+ },
+ "el-todo": {
+  "p": "../monto/examen/libros.ts",
+  "bien": 18,
+  "de": 18
+ },
+ "entera": {
+  "p": "../taller2/libros.ts",
+  "bien": 16,
+  "de": 16
+ },
+ "frenos-2": {
+  "p": "../taller2/libros.ts",
+  "bien": 18,
+  "de": 18
+ },
+ "ha-subido": {
+  "p": "../monto/examen/libros.ts",
+  "bien": 18,
+  "de": 18
+ },
+ "huecos-4": {
+  "p": "../nada/examen/libros.ts",
+  "bien": 16,
+  "de": 16
+ },
+ "huecos-8": {
+  "p": "../nada/examen/libros.ts",
+  "bien": 17,
+  "de": 17
+ },
+ "kilos-4": {
+  "p": "../monto/examen/libros.ts",
+  "bien": 18,
+  "de": 18
+ },
+ "llanas-2": {
+  "p": "../nada/examen/libros.ts",
+  "bien": 17,
+  "de": 17
+ },
+ "mayores-2": {
+  "p": "../monto/examen/libros.ts",
+  "bien": 16,
+  "de": 16
+ },
+ "otra-cosa": {
+  "p": "../otra-cosa/examen/libros.ts",
+  "bien": 17,
+  "de": 17
+ },
+ "porvenir": {
+  "p": "../otra-cosa/examen/libros.ts",
+  "bien": 18,
+  "de": 18
+ },
+ "quien-paga": {
+  "p": "../otra-cosa/examen/libros.ts",
+  "bien": 19,
+  "de": 19
+ },
+ "ritmo": {
+  "p": "../monto/examen/libros.ts",
+  "bien": 19,
+  "de": 19
+ },
+ "suelto-2": {
+  "p": "../taller2/libros.ts",
+  "bien": 18,
+  "de": 18
+ },
+ "tramos": {
+  "p": "../otra-cosa/examen/libros.ts",
+  "bien": 16,
+  "de": 16
+ },
+ "ultimos": {
+  "p": "../monto/examen/libros.ts",
+  "bien": 19,
+  "de": 19
+ },
+ "ventana-3": {
+  "p": "../otra-cosa/examen/libros.ts",
+  "bien": 18,
+  "de": 18
+ },
+ "vuelta-4": {
+  "p": "../agenda/examen/libros.ts",
+  "bien": 0,
+  "de": 16
+ }
+}
