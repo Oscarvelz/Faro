@@ -34,6 +34,66 @@ Lo que Faro contesta con ellas y antes no, o contestaba mal:
 | Hipótesis | dejar de pagar algo, gastar menos, ahorrar N años |
 | El libro mismo | cuándo empecé, cuántas cosas anoté |
 
+## El oído grande (el codificador de 245 MB)
+Es el modelo que ya tiene Faro: oye la frase, adivina una de 63 familias y hace la pregunta fija de esa familia, o enseña tarjetas. Lo medí sobre la 1.3.1060.
+
+**Oye bien y contesta mal.** En `segundos/` acierta la familia en 664 de 834 frases (80 %). Pero después pierde el monto, el mes o el nombre, porque no vuelve a usar la frase.
+
+| Turnos que el motor callaba | Libro nuevo | Libro ×12 |
+|---|---|---|
+| Los que oye | 370 | 9,696 |
+| Contesta solo | 6 | 1,092 |
+| … y acierta | **0** | **0** |
+| Ofrece tarjetas | 308 | 6,828 |
+| … y alguna lleva a la respuesta | 12 | 846 |
+
+Con él, los mudos del ×12 bajan de 9,778 a 1,968, y los falsos **suben en 1,057**. Está en `asesor-libro-nuevo/`.
+
+**¿Cuánto codificador hace falta?** Para las piezas que ya ganaban, ninguno: 0 MB. Probé la base entera, recortada a 1, 2, 4, 6 y 8 capas, y sin ella. La entera suma pocas filas (en conversión, ninguna; en entradas, 4). Los pesos de esas piezas ocupan entre 43 y 86 KB. Es un estudio con filas ya vistas, no un examen (`mina-oido/`).
+
+**Los oídos pequeños que entrené,** con frases mías y vectores públicos, 1.6 MB por idioma en el primero:
+
+| Oído | Bien, es / en | De fuera | Estado |
+|---|---|---|---|
+| `alumna/` (acierta la familia) | 57 % / 58 %; la grande, 77 % / 82 % | — | cerrada; no reemplaza a la grande |
+| `oido-chico/` | de 19 y 12 a 56 y 45, de 100 | 7 de 240 | entera no pasa |
+| `oido-chico-2/` | examen A: de 11 y 11 a 27 y 25, de 72; B: de 6 y 6 a 18 y 18 | 1 de 240 | **propuestas cuatro familias:** «¿ya pagué X?», exportar, disponible y ahorro a futuro |
+| `oido-3/` | 68 de 96 / 72 de 120 de lo que se callaba | 4 y 3 de 110 | no pasa por lo de fuera |
+| `oido-4/` | 23 de 35 / 27 de 38 | 4 y 3 de 150 | no pasa por una frase |
+
+Lo que les falta es callar ante lo ajeno: «¿trabajo más los fines de semana?» recibe «¿gasto más los fines de semana?».
+
+## La minería
+Consiste en partir el territorio de la cabeza grande en piezas pequeñas, familia por familia.
+
+1. **Primeras cuatro tajadas** (`tajadas-oido/`): conversión, entradas y gastos le ganan a la grande y al silencio. **Deudas, no.**
+2. **Segunda pasada** (`mina-oido/`): «me deben», 42 de 71 (la grande, 0); gastos rehecha, 143 de 286 (la grande, 2); historia gana en su tercera versión. Del mapa de las 63 familias salen 3 con tajada, 18 que solo piden manos y 42 de nada.
+3. **Factibilidad** (`mina-factibilidad/`): 54 de 101, sin falsos; la grande, 0. Aquí salió que «¿puedo gastar X?» no restaba lo programado.
+4. **Remesas** (`mina-remesas/`): 79 de 155, sin falsos; la grande, 0.
+5. **Las otras familias de solo manos,** cada una en su carpeta:
+
+| Familia | Primer examen: motor → con la pieza | Segundo examen, frases nuevas |
+|---|---|---|
+| Extremos | 19 → 89 de 136 | — |
+| Frecuencia | 55 → 120 de 136 | — |
+| Promedio | 47 → 145 de 160 | — |
+| Estacionalidad | 38 → 126 de 152 | — |
+| Ranking | 41 → 118 de 132 | — |
+| Contrafactual | 36 → 108 de 112 | — |
+| Calendario | 21 → 118 de 132 | — |
+| Agenda | 24 → 100 de 128 | — |
+| Reparto | 13 → 74 de 82 | 26 → **67** de 104 |
+| Identidad y cargo | 39 → 91 de 96 | 23 → **56** de 108 |
+| Hipotético | 6 → 70 de 72 | 4 → **66** de 104 |
+| Simulador | 16 → 78 de 80 | 28 → **72** de 104 |
+| Ahorros | 42 → 88 de 88 | 54 → **92** de 108 |
+| Seguro | 20 → 84 de 88 | 38 → **72** de 108 |
+| Faro mismo | 19 → 48 de 48 | 32 → **54** de 96 |
+
+**El segundo examen es el que vale.** Con frases nuevas, nueve piezas bajan de casi el 100 % a 66 % en español y 57 % en inglés. Siguen siendo unas tres veces mejores que el motor solo (21 % y 23 %) y no dieron ningún falso. En la tabla faltan dos de esas nueve, «rojo» y «si no pago», que nacieron después. En las que llevan «—» no hay segundo examen propio: su cifra está inflada.
+
+6. **Las 42 de «nada»** (`nada/`): 30 confirmadas. Las otras 12 parecían prometer (93 y 91 de 96) y **ninguna pasó el segundo examen**. De ahí se salvó metas, a la quinta mano (`metas-6/`).
+
 ## Lo que cerré en este último tramo
 | Pieza | Español | Inglés | Estado |
 |---|---|---|---|
