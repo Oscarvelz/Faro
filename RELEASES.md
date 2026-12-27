@@ -10561,3 +10561,33 @@ ahorros, en el orden de su aterrizaje.
   vecindario de la casa 32 de 32 y tipos en cero.
 - Corrida red1096: 8.064 pruebas, 10 fallos, el conjunto
 idéntico al de la 1095, tipos en cero.
+
+## 1.3.1097 · 2026-12-27
+
+EL ASESOR YA ENTIENDE MÁS FORMAS DE PREGUNTAR CÓMO
+FUNCIONA FARO. La tercera pieza del frente 5 del
+relevo: la pregunta sobre la propia app, dicha como
+sea, se reescribe a una de las preguntas canónicas
+que el motor sabe explicar y esa corre primero en
+la casa, tras ahorros y seguro, en el orden de su
+aterrizaje.
+
+- La pieza, del relevo de Claude (paquete medido
+  sobre copia congelada del vivo: español 12 a 28 e
+  inglés 20 a 25 de dentro, y el falso de familia del
+  motor desaparece; 23 de 1.116 respuestas cambiadas,
+  todas de faro-mismo). Lo que el motor no sabe
+  explicar (borrar, el tema, la calculadora) la pieza
+  también lo deja en silencio, como en su medida. Su
+  resto declarado viaja con ella: en inglés el motor
+  vivo contesta una frase un punto por debajo de la
+  foto de su rama, y así queda nombrado, no maquillado.
+- Composición en Canon: sus dos inserciones exactas
+  extraídas de su archivo medido (el bloque
+  canonFaroMismo, 61 líneas, y su gancho en la casa,
+  12, tras el de seguro), con el residuo contra el
+  vivo de solo 74 líneas añadidas y ninguna quitada.
+  ask2 compuesto: 1a67b2bd. En el árbol: el
+  vecindario de la casa 32 de 32 y tipos en cero.
+- Corrida red1097: 8.064 pruebas, 10 fallos, el conjunto
+idéntico al de la 1096, tipos en cero.
