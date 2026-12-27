@@ -1,0 +1,14 @@
+en 1 motor               {"mudo":26}
+en 2 antes               {"bien":2,"mudo":24}
+en 3 con esto            {"bien":25,"mudo":1}
+en 5 cada                {"bien":10}
+en 5 otra                {"bien":6}
+en 5 todo                {"mudo":1,"bien":9}
+en 6 trampas             {"igual":14}
+es 1 motor               {"mudo":24,"otra pregunta":2}
+es 2 antes               {"mudo":25,"bien":1}
+es 3 con esto            {"bien":24,"mudo":2}
+es 5 cada                {"bien":9,"mudo":1}
+es 5 otra                {"bien":6}
+es 5 todo                {"bien":9,"mudo":1}
+es 6 trampas             {"igual":14}
