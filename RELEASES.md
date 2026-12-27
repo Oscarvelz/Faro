@@ -10699,3 +10699,45 @@ de la casa, sin perturbar la cola de Canon.
 - Evidencia de esta línea: banco con la forma
   exacta del fallo (antes 20 s colgado, después
   dentro de Central), cercas 24/24, tsc 0.
+
+## 1.3.1101 · 2026-12-27
+
+EL ASESOR YA ENTIENDE MÁS FORMAS DE ENSAYAR UN PAGO
+DE DEUDAS. La sexta pieza del frente 5 del relevo: el
+ensayo de un pago contra las deudas, dicho como sea,
+se reescribe a su forma canónica, con la palabra
+«deudas», y esa corre primero en la casa, tras
+reparto, en el orden de su aterrizaje.
+
+- Aterriza como 1101 y no como 1100: la 1100 la
+  publicó la línea de Windows con su cura del
+  arranque, por orden de Oscar, en la ventana entre
+  las dos. La cura de Windows (spa/main.tsx, el techo
+  de 6 segundos a la espera de sesión) entró en este
+  árbol antes de construir, verificada por su diff
+  exacto contra la copia de su línea, para que el
+  vivo no la pierda; su entrada de novedades se trae
+  aquí tal cual se publicó.
+- La pieza, del relevo de Claude (su examen sobre
+  copia congelada: español 10 a 32 de dentro, inglés
+  18 a 40; 44 de 1.116 respuestas cambiadas, todas de
+  simulador). Convierte el pago a meses con el ritmo
+  de tu libro (la quincena por dos, la semana por
+  52/12, el doble sobre el ritmo) y pregunta el ensayo
+  con la palabra que la casa oye. Sin deudas en el
+  libro, calla.
+- Los falsos que quedan en su medida son la familia
+  3 de las cuatro familias (el plazo leído como
+  dinero), que NO viaja curada en esta pieza y queda
+  como pieza propia en su asiento, como su nota
+  declaró desde el principio.
+- Composición en Canon: sus dos inserciones exactas
+  de su archivo medido (el bloque canonSimulador, 75
+  líneas, y su gancho en la casa, 12, tras el de
+  reparto), con el residuo contra el vivo de solo 88
+  líneas añadidas y ninguna quitada. ask2 compuesto:
+  fbddac59. En el árbol: el vecindario de la casa 629
+  de 629 y tipos en cero.
+- Corrida red1100 (la copia lleva el número de su
+  composición): 8.064 pruebas, 10 fallos, el conjunto
+  idéntico al de la 1099, tipos en cero.
