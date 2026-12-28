@@ -10894,3 +10894,37 @@ antes de viajar.
   3 de 3 en el árbol. relato compuesto: 2cbdcc39.
   Tipos en cero.
 - Corrida: 8.064 pruebas y 10 fallos, el conjunto de siempre (cuatro especímenes en pie y las seis deudas de la 1047), con tipos en cero.
+
+## 1.3.1107 · 2026-12-27
+
+EL ASESOR YA CONTESTA EL TRAMO ENTERO QUE LE
+PIDES. La especie 9 del traslado, cerrada en la
+medida del Corredor antes de viajar.
+
+- «¿Cuánto gasté desde noviembre?», «¿cuánto
+  gasté de noviembre a enero?», «¿cuánto gasté en
+  noviembre y diciembre juntos?» y «¿cuánto gasté
+  del 20 de diciembre al 5 de enero?» reciben la
+  cifra de todo el tramo; antes la lectura servía
+  un solo extremo.
+- Su medida: el libro dio 192 de 192 sirviendo su
+  tramo; adversario idéntico; el campo en una
+  distinta adjudicada en su acta (C1236, ganancia
+  a medias).
+- Composición en Canon: su delta de ask2 (102
+  líneas contra su base, la 1097) por fusión de
+  tres vías sobre el árbol vivo, con el residuo
+  de solo 100 líneas añadidas y 2 quitadas (las
+  dos condiciones viejas de rango que su lectura
+  reemplaza); su batería nueva rangos.test.ts
+  (60923d6f), 3 de 3 en el árbol. ask2 compuesto:
+  f9b1605d. Tipos en cero.
+- ENMIENDA DE CANON (1.3.1107): los dos pins del
+  banco de pares (encargo 4) se re-fijan por las
+  ganancias de esta especie: el total pasa de
+  bien 1.154 a 1.156 y de sin 510 a 508, y las
+  vecinas de historia de bien 115 a 117 y de sin
+  53 a 51; el mal queda intacto en los dos, y la
+  batería de pares da 5 de 5 con las cifras
+  nuevas.
+- Corrida: 8.064 pruebas y 10 fallos, el conjunto de siempre (cuatro especímenes en pie y las seis deudas de la 1047), con tipos en cero.
