@@ -39474,6 +39474,133 @@ export function canonHipotetico(raw: string, lang: Lang): string | null {
 }
 
 
+/* RELEVO DE CLAUDE · FIJOS (2026-12-27): la pieza que Claude dejó
+ * con el examen sellado y sin escribir (su acta vive en
+ * ~/workspace/relevo-claude/ACTA-FIJOS.md). Contesta las preguntas
+ * de gastos fijos y variables leyendo la clase de cada gasto del
+ * propio libro: fijo o variable es lo que el libro marca (la
+ * suscripción es fija y la compra, variable), sin cuotas ni abonos
+ * (ley 8) ni lo apartado en bolsillos de ahorro (ley 10). Ventanas:
+ * con mes nombrado, ese mes; con «este mes», el mes en curso hasta
+ * hoy; sin tiempo, el último mes entero, por su nombre, y aparte
+ * lo que va de este. Lo que sus reglas dejan fuera la calla por su
+ * veto: ingresos o sueldo fijos, lo que queda tras los fijos,
+ * subidas y bajadas, presupuestos, suscripciones, deudas, lo que
+ * falta por pagar, promedios, ventanas que no sean un mes, otra
+ * persona, y poner o quitar la marca. Y un nombre que no está en
+ * el libro la calla también: la pregunta de si algo es fijo solo
+ * se contesta de lo anotado. */
+const FIJ_MESES_ES = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split(" ");
+const FIJ_MESES_EN = "january february march april may june july august september october november december".split(" ");
+const FIJ_FIJO: Record<Lang, RegExp> = { es: /(?:gastos? |pagos? |costos? |costes? |egresos? )?fij[oa]s?\b|gastos? de siempre\b|gastos? de cada mes\b/, en: /\bfixed(?: (?:expenses?|costs?|spending|payments?|bills?|ones?|stuff))?\b|(?:expenses?|costs?) (?:that are |that's )?fixed\b/ };
+const FIJ_VARIABLE: Record<Lang, RegExp> = { es: /(?:gastos? |pagos? |costos? |costes? |egresos? )?(?:variables?|no fij[oa]s?)\b|(?:lo |los |gastos? )que no (?:es|son|sean?) fij[oa]s?\b/, en: /\b(?:variable|non fixed|nonfixed|not fixed|flexible)(?: (?:expenses?|costs?|spending|payments?|ones?|stuff))?\b|(?:expenses?|costs?|stuff|things|what) that(?:'s| is| are|'re) not fixed\b/ };
+const FIJ_NO: Record<Lang, RegExp> = { es: /\b(?:ingres\w+|sueldo|salario|gan\w+|cobr\w+|entr(?:o|a|an|ada|adas)|qued\w+|sobr\w+|despues|antes|sub(?:io|ieron|e|en|ido)|baj(?:o|aron|a|an|ado)|crec\w+|aument\w+|presupuesto\w*|suscripci\w+|deud\w*|deb\w+|prest\w+|cuotas?|falta\w*|pendiente\w*|promedio|media|normalmente|semana\w*|dias?|hoy|ayer|anos?|desde|hasta|entre|ultimos|hermano|hermana|mama|papa|espos\w+|novi[oa]s?|hij\w+|vecin\w+|puedo|podria|deberia|quiero|agreg\w+|pon\w*|quit\w+|elimin\w+|borr\w+|cambi\w+|marc\w+|reducir|recort\w+|por que|sin|cuando|precio|tasa|plazo)\b/, en: /\b(?:incomes?|salary|wages?|earn\w*|made|make|came in|comes? in|left|leftover|after|before|gone up|went up|going up|go up|down|increas\w*|decreas\w*|grew|grow\w*|budget\w*|subscriptions?|debts?|owe\w*|loans?|installments?|due|pending|average|normally|usually|weeks?|days?|today|yesterday|years?|since|until|between|past|brother|sister|mom|dad|wife|husband|partner|son|daughter|neighbor|can i|could|should|want|add|set|remove|delete\w*|chang\w+|mark\w*|cut|reduc\w*|why|if|without|when|price|rate|term|broken|fix|repair\w*)\b/ };
+const FIJ_CUANTO: Record<Lang, RegExp> = { es: /\bcuant[oa]s?\b|a cuanto (?:suben|llegan|ascienden)|\btotal\b|\bsuma\b/, en: /how much(?: money)?|\btotal\b|what do\b|what does\b/ };
+const FIJ_CUALES: Record<Lang, RegExp> = { es: /\b(?:cuales|que|listado?|listame|muestrame|ensename|dime|nombrame)\b/, en: /\b(?:what|which|list|show me|tell me|name)\b/ };
+const FIJ_MAYOR: Record<Lang, RegExp> = { es: /(?:el |la )?(?:mas (?:grande|caro|cara|alto|alta|fuerte|pesado)|mayor|que mas (?:pesa|cuesta|se lleva)|numero uno)\b/, en: /(?:the |my )?(?:biggest|largest|highest|most expensive|top|costliest|main)\b/ };
+const FIJ_MENOR: Record<Lang, RegExp> = { es: /(?:el |la )?(?:mas (?:pequeno|pequena|chico|chica|barato|barata|bajo|baja)|menor)\b/, en: /(?:the |my )?(?:smallest|lowest|cheapest|least expensive)\b/ };
+const FIJ_PARTE: Record<Lang, RegExp> = { es: /que (?:parte|porcentaje|proporcion|tanto)\b|cuant[oa] de\b|cuanto por ciento|porcentaje|por ciento|la mitad\b/, en: /what (?:part|percent|percentage|share|portion|fraction)\b|how much of\b|percentage|percent|share\b/ };
+const FIJ_CONTRA: Record<Lang, RegExp> = { es: /\b(?:mas|o|contra|vs|versus|comparado con|frente a)\b/, en: /\b(?:more|or|against|vs|versus|compared (?:to|with))\b/ };
+export function fijosRespuesta(state: LedgerState, raw: string, lang: Lang, today: string): BankResult | null {
+  const limpia = (s: string) => foldQ(s).replace(/’/g, "'").replace(/[¿?¡!.,;:«»"()]+/g, " ").replace(/\s+/g, " ").trim();
+  const es = lang === "es";
+  const t = ` ${limpia(raw)} `;
+  /* El veto no muerde la suma: «add up to» es cuánto suma, no la
+   * orden de agregar de la regla 8, que es la que el veto calla. */
+  if (FIJ_NO[lang].test(t.replace(/\badd up\b/g, "addup"))) return null;
+  const sinVar = t.replace(new RegExp(FIJ_VARIABLE[lang].source, "g"), " @v ");
+  const hayV = sinVar !== t;
+  const hayF = FIJ_FIJO[lang].test(sinVar);
+  if (!hayF && !hayV) return null;
+  /* El libro, leído una sola vez y solo si la frase pasa las puertas. */
+  const disp = state.settings.display;
+  const tasa = state.settings.rateE4;
+  const S = disp === "USD" ? "$" : "C$";
+  const fmt = (minor: number) => `${minor < 0 ? "-" : ""}${S}${(Math.abs(minor) / 100).toLocaleString("en-US", { minimumFractionDigits: minor % 100 ? 2 : 0, maximumFractionDigits: 2 })}`;
+  const conv = (minor: number, cur: string) => (cur === disp || !tasa ? minor : disp === "USD" ? Math.round((minor * 1e4) / tasa) : Math.round((minor * tasa) / 1e4));
+  const ahorros = new Set((state.structure?.categories ?? []).filter((k) => k.role === "savings").map((k) => k.id));
+  type Lin = { nombre: string; fecha: string; minor: number; clase: "f" | "v" };
+  const lineas: Lin[] = [];
+  for (const m of Object.values(state.months ?? {})) for (const l of (m as { lines: Line[] }).lines ?? []) {
+    if (l.active === false || l.xfer || l.loanId || ahorros.has(l.categoryId)) continue;
+    const kind = l.kind === "purchase" ? "expense-variable" : l.kind === "subscription" ? "expense-fixed" : l.kind;
+    if (kind !== "expense-fixed" && kind !== "expense-variable") continue;
+    const fecha = l.bookedOn || `${l.monthKey}-01`;
+    if (fecha > today) continue;
+    lineas.push({ nombre: l.concept, fecha, minor: conv(l.amountMinor, l.currency), clase: kind === "expense-fixed" ? "f" : "v" });
+  }
+  const mesActual = today.slice(0, 7);
+  const mesPrevio = (() => { const [y, k] = mesActual.split("-").map(Number); const d = new Date(Date.UTC(y, k - 2, 1)); return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}`; })();
+  let mes = mesPrevio, parcial = false, sinTiempo = true;
+  if (/\beste mes\b/.test(t) || /\bthis month\b/.test(t)) { mes = mesActual; parcial = true; sinTiempo = false; }
+  else if (/\bmes pasado\b/.test(t) || /\blast month\b/.test(t)) { mes = mesPrevio; sinTiempo = false; }
+  else { const mm = t.match(new RegExp(`\\b(${[...FIJ_MESES_ES, ...FIJ_MESES_EN].join("|")})\\b`)); if (mm) { const n = Math.max(FIJ_MESES_ES.indexOf(mm[1]), FIJ_MESES_EN.indexOf(mm[1])) + 1; const y = +today.slice(0, 4) - (n > +today.slice(5, 7) ? 1 : 0); mes = `${y}-${String(n).padStart(2, "0")}`; parcial = mes === mesActual; sinTiempo = false; } }
+  const nombreMes = (mk: string) => { const [y, k] = mk.split("-").map(Number); return es ? `${FIJ_MESES_ES[k - 1]} de ${y}` : `${(FIJ_MESES_EN[k - 1][0].toUpperCase() + FIJ_MESES_EN[k - 1].slice(1))} ${y}`; };
+  const grupo = (mk: string, clase: "f" | "v") => { const R = new Map<string, number>(); for (const l of lineas) if (l.clase === clase && l.fecha.slice(0, 7) === mk) R.set(l.nombre, (R.get(l.nombre) ?? 0) + l.minor); return [...R.entries()].map(([nombre, monto]) => ({ nombre, monto })).sort((a, b) => b.monto - a.monto); };
+  const suma = (mk: string, clase: "f" | "v") => grupo(mk, clase).reduce((n, x) => n + x.monto, 0);
+  const claseTxt = (c: "f" | "v") => (es ? (c === "f" ? "fijos" : "variables") : c === "f" ? "fixed" : "variable");
+  const claseSing = (c: "f" | "v") => (es ? (c === "f" ? "fijo" : "variable") : c === "f" ? "fixed" : "variable");
+  const resp = (verdict: string): BankResult => ({ kind: "answer", family: "free", verdict, pieces: [], note: null, source: [], lines: 0 });
+  const sinClase = (c: "f" | "v") => resp(es ? `En ${nombreMes(mes)} no tienes gastos marcados como ${claseTxt(c)} en tu libro.` : `In ${nombreMes(mes)} you have no expenses marked as ${claseTxt(c)} in your book.`);
+  /* ¿X es fijo? Solo de lo anotado, y antes que las demás formas. */
+  {
+    const conceptos = [...new Set(lineas.map((l) => l.nombre))].sort((a, b) => b.length - a.length);
+    const hallado = conceptos.find((n) => new RegExp(`\\b${limpia(n).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`).test(t));
+    if (hallado && /\b(?:es|son|esta|estan|cuenta|cuentan|como|tengo|is|are|counts?|count|marked|considered|as)\b/.test(t)) {
+      const delNombre = lineas.filter((l) => l.nombre === hallado);
+      const nF = delNombre.filter((l) => l.clase === "f").length, nV = delNombre.filter((l) => l.clase === "v").length;
+      const veces = (n: number) => (es ? (n === 1 ? "1 vez" : `${n} veces`) : n === 1 ? "once" : `${n} times`);
+      if (nF && nV) return resp(es ? `En tu libro, ${hallado} aparece de las dos maneras: ${veces(nF)} como gasto fijo y ${veces(nV)} como gasto variable.` : `In your book, ${hallado} appears both ways: ${veces(nF)} as a fixed expense and ${veces(nV)} as a variable one.`);
+      const fijoEs = nF > 0;
+      if (hayF && hayV) return resp(es ? `En tu libro, ${hallado} es un gasto ${fijoEs ? "fijo" : "variable"} (${veces(fijoEs ? nF : nV)}).` : `In your book, ${hallado} is marked as a ${fijoEs ? "fixed" : "variable"} expense (${veces(fijoEs ? nF : nV)}).`);
+      const preguntaF = hayF;
+      const acierta = preguntaF === fijoEs;
+      return resp(es ? `${acierta ? "Sí" : "No"}: ${hallado} está marcado como gasto ${fijoEs ? "fijo" : "variable"} en tu libro (${veces(fijoEs ? nF : nV)}).` : `${acierta ? "Yes" : "No"}: ${hallado} is marked as a ${fijoEs ? "fixed" : "variable"} expense in your book (${veces(fijoEs ? nF : nV)}).`);
+    }
+  }
+  if (hayF && hayV) {
+    if (!FIJ_CONTRA[lang].test(t)) return null;
+    const f = suma(mes, "f"), v = suma(mes, "v");
+    const base = es ? `En ${nombreMes(mes)}: ${fmt(f)} en gastos fijos y ${fmt(v)} en variables.` : `In ${nombreMes(mes)}: ${fmt(f)} in fixed expenses and ${fmt(v)} in variable ones.`;
+    if (f === v) return resp(base + (es ? " Van iguales." : " They come out even."));
+    return resp(base + (es ? ` Se te va más en ${f > v ? "fijos" : "variables"} que en ${f > v ? "variables" : "fijos"}.` : ` More goes to ${f > v ? "fixed" : "variable"} than to ${f > v ? "variable" : "fixed"}.`));
+  }
+  const clase: "f" | "v" = hayF ? "f" : "v";
+  if (FIJ_PARTE[lang].test(t)) {
+    const f = suma(mes, "f"), v = suma(mes, "v"), tot = f + v;
+    if (!tot) return null;
+    const pct = Math.round((100 * (clase === "f" ? f : v)) / tot);
+    return resp(es ? `En ${nombreMes(mes)}, lo ${claseSing(clase)} es el ${pct}% de tus gastos: ${fmt(f)} en fijos y ${fmt(v)} en variables.` : `In ${nombreMes(mes)}, ${claseTxt(clase)} spending is ${pct}% of your expenses: ${fmt(f)} fixed and ${fmt(v)} variable.`);
+  }
+  const esMayor = FIJ_MAYOR[lang].test(t), esMenor = !esMayor && FIJ_MENOR[lang].test(t);
+  if (esMayor || esMenor) {
+    const G = grupo(mes, clase);
+    if (!G.length) return sinClase(clase);
+    const uno = esMayor ? G[0] : G[G.length - 1], otro = esMayor ? G[1] : G[G.length - 2];
+    const grado = es ? (esMayor ? "más grande" : "más chico") : esMayor ? "largest" : "smallest";
+    return resp(es ? `Tu gasto ${claseSing(clase)} ${grado} de ${nombreMes(mes)} es ${uno.nombre}, con ${fmt(uno.monto)}${otro ? `; le sigue ${otro.nombre}, con ${fmt(otro.monto)}` : ""}.` : `Your ${grado} ${claseTxt(clase)} expense in ${nombreMes(mes)} is ${uno.nombre}, at ${fmt(uno.monto)}${otro ? `; next is ${otro.nombre}, at ${fmt(otro.monto)}` : ""}.`);
+  }
+  if (FIJ_CUANTO[lang].test(t)) {
+    const s = suma(mes, clase);
+    if (!s) return sinClase(clase);
+    let out = parcial
+      ? (es ? `En lo que va de ${nombreMes(mes)}, tus gastos ${claseTxt(clase)} suman ${fmt(s)}.` : `So far in ${nombreMes(mes)}, your ${claseTxt(clase)} expenses add up to ${fmt(s)}.`)
+      : (es ? `En ${nombreMes(mes)} gastaste ${fmt(s)} en gastos ${claseTxt(clase)}.` : `In ${nombreMes(mes)} you spent ${fmt(s)} on ${claseTxt(clase)} expenses.`);
+    if (sinTiempo) { const sA = suma(mesActual, clase); if (sA) out += es ? ` En lo que va de ${nombreMes(mesActual)} van ${fmt(sA)}.` : ` So far in ${nombreMes(mesActual)} it's ${fmt(sA)}.`; }
+    return resp(out);
+  }
+  if (FIJ_CUALES[lang].test(t)) {
+    const G = grupo(mes, clase);
+    if (!G.length) return sinClase(clase);
+    const top = G.slice(0, 8), resto = G.length - top.length;
+    let out = (es ? `Tus gastos ${claseTxt(clase)} de ${nombreMes(mes)}: ` : `Your ${claseTxt(clase)} expenses for ${nombreMes(mes)}: `) + top.map((x) => `${x.nombre} ${fmt(x.monto)}`).join(", ") + (resto > 0 ? (es ? `, y ${resto} más.` : `, and ${resto} more.`) : ".");
+    if (sinTiempo) { const enMes = new Set(G.map((x) => x.nombre)); const nuevos = grupo(mesActual, clase).filter((x) => !enMes.has(x.nombre)); if (nuevos.length) out += es ? ` Aparte, en lo que va de este mes ya tienes ${nuevos.map((x) => x.nombre).join(", ")} como ${claseTxt(clase)}, que en ${nombreMes(mes)} no estaban.` : ` Apart from that, so far this month you already have ${nuevos.map((x) => x.nombre).join(", ")} as ${claseTxt(clase)}, which weren't there in ${nombreMes(mes)}.`; }
+    return resp(out);
+  }
+  return null;
+}
+
+
 export function canonAsesor(raw: string): string | null {
   const f = foldQ(raw).replace(/[¿¡]/g, "").replace(/\s+/g, " ").trim();
   for (const [re, to] of CANON_ASESOR) {
@@ -39628,6 +39755,15 @@ function answerBankQuestionCasa(
       const rhp = answerBankQuestion(state, key, lang, names, hp, parseCtx, today, pin, mode, learned, convo, askFrame, self);
       if (rhp.kind !== "unknown") return rhp;
     }
+  }
+  /* RELEVO DE CLAUDE · FIJOS (2026-12-27): las preguntas de gastos
+   * fijos y variables se contestan desde el libro por esta pieza;
+   * si ella calla, la frase corre como siempre. Su enganche va
+   * tras el de canonAsesor y detrás de los de las siete piezas del
+   * frente 5 cuando ya hayan aterrizado: es la última en llegar. */
+  {
+    const rf = fijosRespuesta(state, raw, lang, today);
+    if (rf) return rf;
   }
   const mem = memoryAnswer(state, lang, raw, today);
   if (mem) return conMayusculaInicial(conSombraUniverso(conSombraConsejos(conSombraAlcance(conServicioCadena(conSombraLiquidez(conSombraPresupuesto(conSombraAuditor(conPuertaFamilia(conSombraFamilia(mem, convo, raw), state, key, lang, names, raw, parseCtx, today, convo), state, today, names), state, key, names), state, today, names), state, key, today, names, raw, lang, parseCtx, convo), state, today, names, raw, lang), state, key, today, names, lang), state, key, today, names, lang));

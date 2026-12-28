@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1105",
+    date: "2026-12-27",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "El Asesor ya contesta cuánto suman tus gastos fijos y tus variables",
+      en: "The Advisor now answers how much your fixed and variable expenses add up to",
+    },
+    points: {
+      es: [
+        "Ya puedes preguntar «¿cuánto suman mis gastos fijos?», «¿cuál es mi gasto fijo más grande?» o «¿qué parte de mi gasto es fijo?»: el Asesor lee la clase de cada gasto en tu libro y te contesta con la cifra.",
+      ],
+      en: [
+        "You can now ask “how much do my fixed expenses add up to?”, “what is my largest fixed expense?” or “what share of my spending is fixed?”: the Advisor reads the class of each expense in your book and answers with the figure.",
+      ],
+    },
+  },
+  {
     version: "1.3.1104",
     date: "2026-12-27",
     level: "menor",
