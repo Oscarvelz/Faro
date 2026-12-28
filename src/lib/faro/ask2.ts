@@ -5130,6 +5130,29 @@ function periodOf(c: Ctx, folded: string): Period {
       }
     }
   }
+  /* LA ESPECIE 11 DEL LIBRO NUEVO (2026-12-27): LA VENTANA
+   * DE DÍAS — «los últimos 10 días», «the last 30 days». La
+   * ventana de meses tiene su rama y la de días no existía:
+   * la forma desnuda caía en la falta del nombre («ultimos»
+   * como concepto) y la forma con concepto servía el mes
+   * entero, con la ventana perdida. La ventana corre N
+   * días hacia atrás desde hoy, hoy incluido, y cruza el
+   * mes cuando toca: es un rango de fechas, y el rótulo la
+   * nombra. Con esta rama, la confirmación de la especie
+   * 10 cobra también su resto: su ventana de días ya se
+   * lee aquí. */
+  {
+    const ultD = /(?:ultimos|ultimas|last)\s+(\d+|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+(?:dias|days)/.exec(folded);
+    if (ultD) {
+      const n = Number(ultD[1]) || TIME_NUM[ultD[1]] || 0;
+      if (n >= 2) {
+        const t = new Date(`${c.today}T12:00:00Z`);
+        t.setUTCDate(t.getUTCDate() - (n - 1));
+        const from = t.toISOString().slice(0, 10);
+        return { kind: "range", from, to: c.today, label: L(c.lang, `los últimos ${n} días`, `the last ${n} days`) };
+      }
+    }
+  }
   /* HISTORIA (Regla de 50, 2026-12-03): el mes antepasado también
    * se nombra — «el mes antepasado» caía al mes en curso porque la
    * rama del pasado exige «mes pasado» entero y esta forma no lo
@@ -6912,7 +6935,7 @@ function historiaAnswer(c: Ctx, folded: string, aporteLabel?: string): BankResul
     /* CORTE LECTURA (fallos 4 y 21): si el periodo ya se leyó
      * como «los últimos N meses», la palabra del periodo no es
      * un nombre perdido: la falta de concepto no se sirve. */
-    const stray = /(?:ultimos|ultimas|last)\s+(?:\d+|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+(?:meses|months)/.test(foldedClean)
+    const stray = /(?:ultimos|ultimas|last)\s+(?:\d+|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+(?:meses|months|dias|days)/.test(foldedClean)
       ? null
       : strayFilterWord(c, foldedClean);
     if (stray) {

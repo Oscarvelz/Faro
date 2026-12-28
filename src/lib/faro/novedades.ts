@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1102",
+    date: "2026-12-27",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "El Asesor ya contesta por días y no solo por meses",
+      en: "The Advisor now answers by days, not only by months",
+    },
+    points: {
+      es: [
+        "Ya puedes preguntar «¿cuánto gasté en los últimos 10 días?» o «how much came in in the last 30 days?»: el Asesor te da la cifra de esa ventana, cruzando el mes cuando toca.",
+      ],
+      en: [
+        "You can now ask “how much did I spend in the last 10 days?” or “¿cuánto gasté en los últimos 30 días?”: the Advisor gives you the figure for that window, crossing the month when it needs to.",
+      ],
+    },
+  },
+  {
     version: "1.3.1101",
     date: "2026-12-27",
     level: "menor",
