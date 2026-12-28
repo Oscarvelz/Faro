@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1103",
+    date: "2026-12-27",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "El Asesor ya entiende más formas de preguntar si puedes con un gasto",
+      en: "The Advisor now understands more ways to ask if you can afford a purchase",
+    },
+    points: {
+      es: [
+        "Ya puedes decir «quiero gastar 200 en unos zapatos» o «si me compro esto de $500, ¿me alcanza?» con tus palabras: el Asesor hace la cuenta contra tu libro y te dice si puedes con ese gasto.",
+      ],
+      en: [
+        "You can now say “I want to spend 200 on shoes” or “if I buy this for $500, can I afford it?” in your own words: the Advisor does the math against your book and tells you whether you can afford that purchase.",
+      ],
+    },
+  },
+  {
     version: "1.3.1102",
     date: "2026-12-27",
     level: "menor",

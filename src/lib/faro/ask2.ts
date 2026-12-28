@@ -39381,6 +39381,84 @@ export function canonSimulador(raw: string, lang: Lang, state: LedgerState, toda
   return guarda(pide(sig + num(m), mas));
 }
 
+/* RELEVO DE CLAUDE · HIPOTÉTICO (2026-12-27): la pieza del gasto
+ * supuesto, adjudicada en el frente 3 del relevo con nota mayor
+ * (segundo examen con frases nuevas, ella sola contra el motor:
+ * español 4 → 34 e inglés 0 → 32 de dentro; su cobertura es
+ * parcial, y los falsos que quedan en su familia, 6 y 10, son
+ * todos del motor en frases que la pieza no toma, por no restar lo
+ * programado, la familia 4 de los diagnósticos, ya asentada).
+ * Suma lo que la frase supone gastar, con el precio por unidad
+ * cuando viene («tres camisas a 200 cada una»), y pide la forma
+ * que el motor lee restando lo programado por salir y nombrándolo:
+ * «¿Puedo con un gasto de tanto?». Los ingresos supuestos no se
+ * tocan: su veto los calla, como calla lo periódico, lo pasado, la
+ * mitad y el porcentaje. Montos en dos monedas a la vez la callan
+ * también, y una palabra fuera de su vocabulario que no venga tras
+ * una palabra de paso («un televisor») la calla igual. La canónica
+ * se calla a sí misma por su propio veto («puedo», «can i»), y el
+ * puerto añade la comparación en forma llana de las otras piezas
+ * por si acaso. */
+const HIPO_NUM: Record<string, number> = { dos: 2, two: 2, tres: 3, three: 3, cuatro: 4, four: 4, cinco: 5, five: 5, seis: 6, six: 6, diez: 10, ten: 10 };
+const HIPO_XN = `\\d{1,2}|${Object.keys(HIPO_NUM).join("|")}`;
+const HIPO_VETO = /\b(?:entran?|entrara\w*|entraron|came in|comes? in|coming in|cobro|cobrara|cobrar|gano|ganara|earn\w*|recib\w+|receive\w*|me (?:paga|pagan|pagara|devuelve|dan|regalan)|pays? me|gives? me|vend\w+|sell|sold|guard\w+|ahorr\w+|sav(?:e|ing|ings)|menos|less|entre|divid\w+|split|prest\w+|lend|lent|deb[eo]n?|deudas?|debts?|owes?|al mes|al dia|a la semana|por (?:semana|mes|dia)|cada (?:mes|semana|dia)|a (?:month|week|day)|(?:every|each|per) (?:month|week|day)|mensual\w*|monthly|weekly|daily|que viene|proxim[oa]|next|termin\w+|finish\w*|gaste|hubiera|hubiese|had|spent|bought|paid|pague|compre|sobro|dej(?:o|ar|ara)|stop|quit|sub(?:e|en|iera)|goes up|go up|llegar|reach|get to|mas de|more than|invert\w+|invest\w*|ano|anos|years?|mitad|half|por ciento|percent|puedo|can i|remesa\w*|remittance\w*|manda\w*|send)\b|%/;
+const HIPO_SUPONE = /\b(?:si|if|digamos|supon\w+|imagina\w*|quitando|sacando|gastando|pagando|comprando|despues de|say|suppos\w+|assum\w+|imagine|what if|taking out|after|spending|paying|buying|let's say)\b/;
+const HIPO_GASTA = /\b(?:gast\w+|pag\w+|compr\w+|sac\w+|suelt\w+|soltar\w*|quit(?:o|ando|ar|ara)|cobran?|cuesta|cobrara|spen[dt]\w*|pay\w*|buy\w*|get|take|taking|charges?|costs?|let go of|drop)\b/;
+const HIPO_QUEDA = /\b(?:qued(?:a|o|aria|arian|an|ara|are|arme)|sobra|sobraria|sobran|tendria|tengo|left|have|remains?)\b/;
+const HIPO_VOC = new Set(`@m a al algo asi casa con cuanta cuanto cuantos cobra cobran cobrara cuesta comprando comprar comprara compro de del despues digamos dinero el ella en entonces es ese esta este esto y yo gastando gastar gastara gasto hoy imagina la las libre lo los luego manana mas me mes mi mio mis para pagando pagar pagara pago plata por porque que queda quedan quedara quedaria quedarian quedo quito quitando quitar resto sacando sacar saco si sobra sobran sobraria suelto son suponiendo supon supongamos tambien tendria tengo tener todavia total un una uno unos unas ademas otro otra otros otras compra
+ about after all also am an and another any apiece assuming at be buy buying charge charges cost costs day do drop each for from get go going have how i i'd i'll i'm if imagine in is it left let let's like me money month much my now of off on one other out over pay paying plus remain remains rest say saying so some someone something spend spending still suppose supposing take taking that that's the then there these this those to today tomorrow total up us we what what's will with would`.trim().split(/\s+/));
+const HIPO_ANTES = new Set("en de del por para un una unos unas el la los las al a an the some new on for my mi mis otro otra another two dos tres three @k".split(" "));
+const HIPO_RODEO = /^(?:(?:a ver|mira|oye|hey|hola|hi|ok|okay|so|bueno|pues|porfa|porfavor|por favor|please|una pregunta|una consulta|quick question|disculpa|fijate|quiero saber|quisiera saber|necesito saber|ocupo saber|me gustaria saber|i want to know|i'd like to know|i need to know|let me know|can you tell me|could you tell me|me puedes decir|podrias decirme|puedes decirme|me dices|decime|dime|tell me|show me|muestrame|ensename|dame|give me|faro|and|y) )+/;
+export function canonHipotetico(raw: string, lang: Lang): string | null {
+  const limpia = (s: string) => foldQ(s).replace(/’/g, "'").replace(/[¿?¡!.,;:«»"()]+/g, " ").replace(/\s+/g, " ").trim();
+  const llanoDe = (s: string) => { const b = limpia(s.replace(/(\d),(?=\d{3}\b)/g, "$1").replace(/(\d)\.(?=\d)/g, "$1_")); return (b + " ").replace(HIPO_RODEO, "").trim() || b; };
+  const es = lang === "es";
+  let t = ` ${llanoDe(raw)} `;
+  /* DEVOLUCIÓN DE CANON Y SU CURA (2026-12-27): la casa ya sirve las
+   * formas ricas del hipotético con la aritmética de la pregunta
+   * entera (conceptos, cuentas, premisas, lo programado); esta pieza
+   * cede enteras, en los dos idiomas, las que la casa ya toma, y
+   * reescribe solo lo que hoy no contesta nadie en su familia:
+   * (1) la premisa con «tengo» y su cuenta (la de PayPal, la de los
+   * 500 tenidos: la premisa jamás se suma al gasto); (2) la pregunta
+   * directa «cuánto me queda / quedaría si…» con el monto dicho tras
+   * el verbo o con su concepto («si el internet cuesta»), que trae su
+   * proyección y su libro de supuestos; la forma del precio con «de»
+   * («algo de 16613», «una silla de 6616») no es esa y no se cede;
+   * (5) la forma española que abre con el «si» y cierra en «cuánto
+   * me queda» con su concepto («Si gasto $200 en zapatos, ¿cuánto me
+   * queda?»), cuya respuesta es la del libro («Si gastaras eso…»); el
+   * gasto adicional con «otros» y el de dos pasos con «después» no
+   * son esa forma y no se ceden. (3) las premisas de varios montos con concepto que cierran en
+   * «cuánto me queda / quedaría» (las canónicas declaradas de la
+   * familia); el pago en dos pasos con «después» no es esa y no se
+   * cede; (4) la premisa que nombra su fuente («de mi retiro», «from
+   * my retirement»): la clase es la fuente y la contesta ahorros. */
+  if (/\b(?:tengo|tienes|tuviera|tuviere|tuviese) (?:\S+ ){0,2}?\d/.test(t) || /\bi have (?:got )?(?:c?\$ ?)?\d/.test(t)) return null;
+  if (es && /\bcuanto me (?:queda|quedaria)\b/.test(t) && !/^cuanto\b/.test(t.trim()) && /\bsi (?:me )?(?:gast\w+|pag\w+|compr\w+)/.test(t) && !/\b(?:otros?|otra|despues|cada)\b/.test(t) && !/\bde \d/.test(t)) return null;
+  if (/^(?:cuanto me (?:queda|quedaria) si|how much (?:would|will|do) i have left if)\b/.test(t.trim()) && !/\bde \d/.test(t) && !/\balgo\b|\bsomething\b/.test(t)) return null;
+  if ((t.match(/\d[\d_]*/g) ?? []).length >= 2 && /\bcuanto me (?:queda|quedaria)\b|\bhow much (?:would|will|do) i have left\b/.test(t) && !/\bdespues\b|\bafterwards\b/.test(t) && ((t.match(/\b(?:en|on) [a-z]+/g) ?? []).length >= 2 || /\ben mi cuenta\b|\bin my account\b/.test(t))) return null;
+  if (/\b(?:sac\w+|gast\w+|pag\w+|compr\w+|tak\w+|spend\w*|pay\w*|buy\w*)\b/.test(t) && (/\bde mi (?:retiro|emergencia|ahorros?|cuenta|fondo)\b/.test(t) || /\bfrom my (?:retirement|emergency|savings|account|fund)\b/.test(t) || /\ben el retiro\b/.test(t))) return null;
+  if (HIPO_VETO.test(t)) return null;
+  if (!HIPO_SUPONE.test(t) || !HIPO_GASTA.test(t)) return null;
+  if (!HIPO_QUEDA.test(t) || !/\b(?:cuant[oa]|que|how much|what|what's)\b/.test(t)) return null;
+  const S = new Set<string>();
+  let c = 0, dudoso = false;
+  const val = (s: string | undefined, n: string) => (S.add((s ?? "").trim().toUpperCase()), Math.round(Number(n.replace("_", ".")) * 100));
+  t = t.replace(new RegExp(` (${HIPO_XN}) ((?:[a-z]+ ){0,2}?)(de|a|por|for|at) (c?\\$ ?)?(\\d+(?:_\\d{1,2})?)( (?:cada un[oa]|each|apiece|a piece))?(?= )`, "g"), (m, k, _w, p, s, n, cada) => { if (!cada && (p === "for" || p === "por" || p === "at")) { dudoso = true; return m; } c += (HIPO_NUM[k] ?? +k) * val(s, n); return " @k @m"; });
+  if (dudoso) return null;
+  if (/\b(?:cada un[oa]|each|apiece)\b/.test(t)) return null;
+  t = t.replace(/ (c?\$\s?)?(\d+(?:_\d{1,2})?)(?= )/g, (_m, s, n) => ((c += val(s, n)), " @m"));
+  if (/\d/.test(t) || !c) return null;
+  if (S.size > 1) return null;
+  const W = t.trim().split(/\s+/);
+  for (let i = 0; i < W.length; i++) if (W[i] !== "@k" && !HIPO_VOC.has(W[i]) && !HIPO_GASTA.test(W[i]) && !/^(?:lunes|martes|miercoles|jueves|viernes|sabado|domingo|(?:mon|tues|wednes|thurs|fri|satur|sun)day)$/.test(W[i]) && !(i && HIPO_ANTES.has(W[i - 1]))) return null;
+  const m = [...S][0] + (c % 100 ? (c / 100).toFixed(2) : String(c / 100));
+  const out = es ? `¿Puedo con un gasto de ${m}?` : `I want to spend ${m}, can I?`;
+  return llanoDe(out) !== llanoDe(raw) ? out : null;
+}
+
+
 export function canonAsesor(raw: string): string | null {
   const f = foldQ(raw).replace(/[¿¡]/g, "").replace(/\s+/g, " ").trim();
   for (const [re, to] of CANON_ASESOR) {
@@ -39521,6 +39599,19 @@ function answerBankQuestionCasa(
     if (sm) {
       const rsm = answerBankQuestion(state, key, lang, names, sm, parseCtx, today, pin, mode, learned, convo, askFrame, self);
       if (rsm.kind !== "unknown") return rsm;
+    }
+  }
+  /* RELEVO DE CLAUDE · HIPOTÉTICO (2026-12-27): el gasto supuesto
+   * corre en su forma canónica por la misma puerta; si esa no
+   * contesta, la original corre como siempre. Una sola vuelta. Su
+   * enganche va tras el de canonAsesor y detrás de los de ahorros,
+   * seguro, faro-mismo, cargo, reparto y simulador cuando ya hayan
+   * aterrizado: es la última pieza del frente 5. */
+  {
+    const hp = canonHipotetico(raw, lang);
+    if (hp) {
+      const rhp = answerBankQuestion(state, key, lang, names, hp, parseCtx, today, pin, mode, learned, convo, askFrame, self);
+      if (rhp.kind !== "unknown") return rhp;
     }
   }
   const mem = memoryAnswer(state, lang, raw, today);
