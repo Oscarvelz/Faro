@@ -129,9 +129,24 @@ export function nativeAuth(): Promise<boolean> {
   if (!n) return Promise.resolve(false);
   const id = Math.random().toString(36).slice(2);
   return new Promise((resolve) => {
+    let done = false;
+    // La red de última instancia (2026-12-27): si el aviso al teléfono se
+    // pierde — la ventana aún asentándose al arrancar sin red es el caso
+    // que Oscar vivió — ningún llamador se queda colgado en silencio para
+    // siempre; a los 60 s (el mismo techo que WebAuthn se da) la respuesta
+    // es «no», y la pantalla de la huella lo dice y ofrece reintentar.
+    const timer = window.setTimeout(() => {
+      if (done) return;
+      done = true;
+      window.removeEventListener("faronative-auth", on);
+      resolve(false);
+    }, 60_000);
     const on = (e: Event) => {
       const d = (e as CustomEvent<{ id: string; ok: boolean }>).detail;
       if (!d || d.id !== id) return;
+      if (done) return;
+      done = true;
+      window.clearTimeout(timer);
       window.removeEventListener("faronative-auth", on);
       resolve(!!d.ok);
     };
@@ -139,7 +154,7 @@ export function nativeAuth(): Promise<boolean> {
     try {
       n.authenticate(id, en() ? "Unlock Faro" : "Desbloquear Faro", en() ? "Use your fingerprint or your screen lock" : "Usa tu huella o el bloqueo de pantalla");
     } catch {
-      window.removeEventListener("faronative-auth", on);
+      if (!done) { done = true; window.clearTimeout(timer); window.removeEventListener("faronative-auth", on); }
       resolve(false);
     }
   });

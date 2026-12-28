@@ -64,20 +64,53 @@ function Locked({ uid, onOpen }: { uid: string; onOpen: () => void }) {
   const [err, setErr] = useState("");
   useEffect(() => { clearGlow(); }, []); // the "Ir allí" ring never shows over the lock
   const tried = useRef(false);
+  // La generación de la petición viva y su hora: una petición reemplazada
+  // ya no puede abrir ni marcar error — su respuesta llega tarde, o es el
+  // aviso que el propio teléfono canceló al salir la petición siguiente.
+  const gen = useRef(0);
+  const settled = useRef(false);
+  const askedAt = useRef(0);
   const go = async () => {
+    // Un toque sobre la petición recién hecha (el dedo en cualquier
+    // parte de la pantalla y el clic del botón son el mismo gesto) no
+    // la duplica: la petición en vuelo sigue siendo la que manda.
+    if (!settled.current && askedAt.current && Date.now() - askedAt.current < 1200) return;
+    const my = ++gen.current;
+    settled.current = false;
+    askedAt.current = Date.now();
     setErr("");
-    try { if (await unlock(uid)) onOpen(); else setErr(w("lock.failed")); } catch { setErr(w("lock.failed")); }
+    try {
+      const ok = await unlock(uid);
+      if (gen.current !== my) return;
+      settled.current = true;
+      if (ok) onOpen(); else setErr(w("lock.failed"));
+    } catch { if (gen.current === my) { settled.current = true; setErr(w("lock.failed")); } }
   };
   // Ask for the fingerprint only once the launch splash has finished, so it can be enjoyed first (Oscar, Nov 1 2026).
   useEffect(() => {
     if (tried.current) return;
-    const fire = () => { if (!tried.current) { tried.current = true; void go(); } };
+    const fire = () => {
+      if (tried.current) return;
+      tried.current = true;
+      void go();
+      // El vigilante de la petición (Oscar, 2026-12-27, vivido en su
+      // teléfono sin red): la petición automática era una sola y su
+      // promesa podía no asentarse nunca — el aviso al teléfono se
+      // pierde al arrancar y la pantalla esperaba en silencio para
+      // siempre; él la rescató tocando la pantalla, que es esta
+      // segunda petición hecha a mano. Ahora la casa la hace sola y
+      // pronto, para que se sienta como entrar de verdad: a los 2 s
+      // sin respuesta pide otra vez, y si la petición viva lleva 8 s
+      // más sin respuesta, la pantalla lo dice y el botón reintenta.
+      window.setTimeout(() => { if (!settled.current) void go(); }, 2_000);
+      window.setTimeout(() => { if (!settled.current && Date.now() - askedAt.current >= 8_000) setErr(w("lock.failed")); }, 10_000);
+    };
     if (splashOver || QUIET_BOOT) { fire(); return; }
     window.addEventListener("faro-splash-gone", fire, { once: true });
     return () => window.removeEventListener("faro-splash-gone", fire);
   });
   return (
-    <main className="gate">
+    <main className="gate" onPointerDown={() => void go()}>
       <Night />
       <header className="gate-brand">
         <span className="gate-lamp"><Mark className="size-10" /></span>

@@ -50,6 +50,23 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1111",
+    date: "2026-12-28",
+    level: "menor",
+    title: {
+      es: "La huella ya no se queda esperando en silencio",
+      en: "The fingerprint no longer waits in silence",
+    },
+    points: {
+      es: [
+        "Si al abrir Faro la petición de tu huella se pierde, la pantalla pide otra vez sola a los pocos segundos; tocarla en cualquier parte también pide al momento, y si nadie contesta te lo dice en vez de esperar para siempre.",
+      ],
+      en: [
+        "If the fingerprint prompt gets lost when Faro opens, the lock screen now asks again on its own after a few seconds; tapping it anywhere asks at once too, and if nothing answers it tells you instead of waiting forever.",
+      ],
+    },
+  },
+  {
     version: "1.3.1110",
     date: "2026-12-28",
     level: "menor",
