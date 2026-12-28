@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1104",
+    date: "2026-12-27",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "El Asesor ya entiende el monto dictado a trozos",
+      en: "The Advisor now understands amounts dictated in pieces",
+    },
+    points: {
+      es: [
+        "Ya puedes dictar «gasté 2 mil 300 en despensa», «gasté mil 200 en gasolina» o «spent twenty five fifty on gas»: asienta la cifra entera, con sus centavos cuando los dices.",
+      ],
+      en: [
+        "You can now dictate “I spent 2 thousand 300 on groceries”, “I spent a thousand 200 on gas” or “spent twenty five fifty on gas”: it settles the whole figure, with its cents when you say them.",
+      ],
+    },
+  },
+  {
     version: "1.3.1103",
     date: "2026-12-27",
     level: "menor",

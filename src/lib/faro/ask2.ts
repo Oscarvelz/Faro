@@ -8845,6 +8845,12 @@ export function parseWordNumber(toks: string[], start: number): { value: number;
       const nx = toks[i + 1];
       const nv = nx ? WORD_NUM_ALL[nx] : undefined;
       if (nv !== undefined && nv < 10 && ((t === "y" && lastKind === "tens") || (t === "and" && (lastKind === "hundreds" || lastKind === "hundred")))) { i++; continue; }
+      /* LA ESPECIE 17 DEL LIBRO NUEVO (2026-12-27): tras la
+       * centena, la conjunción también trae la decena —
+       * «a hundred and eighty», «doscientos y ochenta» —
+       * sin ella el número se partía en dos montos (100 y
+       * 80) y el dictado asentaba el primero. */
+      if (nv !== undefined && nv < 100 && nv % 10 === 0 && ((t === "and" && (lastKind === "hundreds" || lastKind === "hundred")) || (t === "y" && lastKind === "hundreds"))) { i++; continue; }
       break;
     }
     if (t === "mil" || t === "thousand") { total += (current || 1) * 1000; current = 0; lastKind = "scale"; consumed = true; i++; continue; }
@@ -8855,6 +8861,15 @@ export function parseWordNumber(toks: string[], start: number): { value: number;
     }
     const v = WORD_NUM_ALL[t];
     if (v === undefined) break;
+    /* LA ESPECIE 17 DEL LIBRO NUEVO: LA COLA DE CENTAVOS
+     * HABLADA — «twenty five fifty», «forty five fifty»:
+     * un entero completo y corto seguido de una decena
+     * redonda la lee como sus centavos (25.50), no como
+     * un segundo número que parte el monto. */
+    if (consumed && total === 0 && current >= 1 && current < 100 && v >= 20 && v < 100 && v % 10 === 0
+      && (lastKind === "unit" || lastKind === "teen" || lastKind === "fused" || lastKind === "tens")) {
+      return { value: current + v / 100, end: i + 1 };
+    }
     if (v >= 100) {
       if (lastKind === "hundreds" || lastKind === "hundred") break;
       current += v; lastKind = "hundreds"; consumed = true; i++; continue;

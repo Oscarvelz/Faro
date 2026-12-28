@@ -386,6 +386,32 @@ function amountSpans(toks: string[], dayTok: number | ReadonlySet<number>, def: 
        * ella el dictado asentaba $16.50 por $16,500. */
       if (scale === "mil" || scale === "thousand" || scale === "k") { v *= 1_000; end++; }
       else if (scale === "millon" || scale === "millones" || scale === "million" || scale === "millions") { v *= 1_000_000; end++; }
+      /* LA ESPECIE 17 DEL LIBRO NUEVO (2026-12-27): EL
+       * NÚMERO HABLADO A TROZOS, EN CIFRAS — «2 mil 300»,
+       * «1 500», «200 30»: el resto pegado, sin token de
+       * por medio, es parte del mismo monto y se suma a
+       * su escala («2 mil» + 300; el millar suelto de
+       * «1 500»; las decenas de «200 30»). Y el trozo que
+       * sigue a un «mil» en palabras («mil 200») se pliega
+       * en el tramo de la palabra. Dos montos vecinos de
+       * verdad traen su verbo o su conector entre ellos:
+       * sin token de por medio no hay dos montos. */
+      {
+        const dv2 = end < toks.length && !fenced.has(end) ? digitValue(toks[end], lang) : null;
+        const conEscala = scale === "mil" || scale === "thousand" || scale === "k" || scale === "millon" || scale === "millones" || scale === "million" || scale === "millions";
+        if (dv2 !== null) {
+          if ((scale === "mil" || scale === "thousand") && dv2 < 1000) { v += dv2; end++; }
+          else if (!conEscala && v < 10 && dv2 >= 100 && dv2 < 1000) { v = v * 1000 + dv2; end++; }
+          else if (!conEscala && v >= 100 && dv2 < 100) { v += dv2; end++; }
+        }
+        const prev = spans[spans.length - 1];
+        if (prev && prev.end === i && (toks[i - 1] === "mil" || toks[i - 1] === "thousand") && dv < 1000) {
+          prev.minor += Math.round(dv * 100);
+          prev.end = i + 1;
+          i = i + 1;
+          continue;
+        }
+      }
       // LA MONEDA SE OYE: el monto sin palabra de moneda es de la
       // moneda del libro (def), no del dólar por defecto — salvo
       // que la frase ya haya nombrado la suya (running).
@@ -417,7 +443,15 @@ function amountSpans(toks: string[], dayTok: number | ReadonlySet<number>, def: 
       i = end;
       continue;
     }
-    const p = parseWordNumber(toks, i);
+    let p = parseWordNumber(toks, i);
+    /* LA ESPECIE 17: «veinticinco con cincuenta» — el
+     * «con» entre un entero corto y su decena redonda es
+     * el punto de los centavos (25.50), no la preposición:
+     * sin el pliegue nacían dos montos, 25 y 50. */
+    if (p && p.value >= 1 && p.value < 100 && toks[p.end] === "con") {
+      const pc = parseWordNumber(toks, p.end + 1);
+      if (pc && pc.value >= 10 && pc.value < 100 && pc.value % 10 === 0) p = { value: p.value + pc.value / 100, end: pc.end };
+    }
     // «un» suelto es artículo, no dinero («compré un pollo»): el 1 en
     // palabra solo cuenta con escala («un mil») o moneda pegada.
     if (p && p.value === 1 && p.end === i + 1 && !CUR_WORDS.has(toks[p.end] ?? "")) { i++; continue; }
@@ -446,14 +480,21 @@ function amountSpans(toks: string[], dayTok: number | ReadonlySet<number>, def: 
         && !CUR_WORDS.has(despues)
         && !isVerbToken(toks, p.end)
         && digitValue(despues, lang) === null
-        && !/^(de|en|a|por|para|con|y|and|el|la|los|las|un|una|cada|del|al|for|of|to|the|an|per|each)$/.test(despues);
+        && !/^(de|en|a|por|para|con|y|and|el|la|los|las|un|una|cada|del|al|for|of|to|the|an|per|each|on)$/.test(despues);
       /* El nombre compuesto con cifra («7-eleven») no es
        * la cosa ni un segundo monto: su palabra-número va
        * pegada a la cifra y guarda su lectura de siempre
        * (la primera pareja del campo lo cazó: al matarla,
        * el 7 quedaba solo y paría un borrador de $7). */
       const pegadaACifra = i > 0 && digitValue(toks[i - 1], lang) !== null;
-      const esNumeroConCifra = hasDigit && !pegadaACifra && !near.some((x) => CUR_WORDS.has(x));
+      /* LA ESPECIE 17: la palabra-número que TERMINA en la
+       * escala («mil 200», «dos mil 300») no es el número
+       * de la cosa: es el millar del resto que sigue en
+       * cifras, y la exclusión de la convivencia con cifra
+       * no la mata — el tramo de la cifra se pliega en
+       * este en la rama de dígitos. */
+      const terminaEnEscala = toks[p.end - 1] === "mil" || toks[p.end - 1] === "thousand";
+      const esNumeroConCifra = hasDigit && !pegadaACifra && !terminaEnEscala && !near.some((x) => CUR_WORDS.has(x));
       const certified = !esCantidad && !esNumeroConCifra && (near.some((x) => CUR_WORDS.has(x)) || hasVerb || hasDigit);
       if (certified) {
         const named: Currency | null = monedaDePalabra(near[0]) ?? monedaDePalabra(near[1]);
