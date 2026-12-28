@@ -233,7 +233,32 @@ export const FARO_FUNCTION_MAP: FunctionEntry[] = [
     keys: ["debo", "prestamo", "me prestaron", "i owe", "loan"],
   },
   {
+    // LA ESPECIE 26 DEL LIBRO NUEVO (2026-12-28): dar de alta un
+    // préstamo tiene su asiento propio en el registro («loans.add»:
+    // Ritmo) y el mapa no lo nombraba: «¿dónde agrego un préstamo?»
+    // caía en la entrada del «debo» entero, cuyo lado vive en
+    // Esencial, y la respuesta mandaba a una puerta que el modo no
+    // tiene. Su casa no guarda cifras (sinCifras): el veredicto
+    // nombra el piso sin la fórmula.
+    id: "cobros.agregar-prestamo",
+    minMode: "ritmo",
+    sinCifras: true,
+    area: { es: "Cobros", en: "Collections" },
+    name: { es: "Dar de alta un préstamo", en: "Add a loan" },
+    does: { es: "Registrar un préstamo que recibiste: su monto, su día de pago y su interés.", en: "Register a loan you received: its amount, its payment day and its interest." },
+    screen: { es: "Cobros → Debo → Préstamos · Dar de alta", en: "Collections → I owe → Loans · Add" },
+    engine: "loans.ts · addLoan",
+    figures: ["monto", "día de pago", "interés"],
+    counts: "El alta nace en la cara de los préstamos recibidos; el Asesor no da de alta desde la caja: nombra la puerta y su piso.",
+    keys: ["add a loan", "agregar un prestamo", "agrego un prestamo", "anadir un prestamo", "nuevo prestamo", "new loan", "add loan", "dar de alta un prestamo"],
+  },
+  {
+    // LA ESPECIE 26 DEL LIBRO NUEVO (2026-12-28): el piso medido
+    // contra el registro de caras (mode.ts, «cards.add» y
+    // «cards.group»: Ritmo) — sin declararlo, la puerta mandaba a
+    // dar de alta la tarjeta en un modo que no muestra la cara.
     id: "cobros.tarjetas",
+    minMode: "ritmo",
     area: { es: "Cobros", en: "Collections" },
     name: { es: "Tarjetas de crédito", en: "Credit cards" },
     does: { es: "Tus tarjetas: saldo, disponible, mínimo, fecha de pago y recompensas.", en: "Your cards: balance, available, minimum, due date and rewards." },
@@ -400,6 +425,26 @@ export const FARO_FUNCTION_MAP: FunctionEntry[] = [
     keys: ["historial", "ultimo", "ultima vez", "cuando fue", "history", "last time"],
   },
   {
+    // LA ESPECIE 26 DEL LIBRO NUEVO (2026-12-28): ocultar un
+    // periodo tiene su asiento en el registro («archive.hide-
+    // period»: Completo) y el mapa no lo nombraba: «where do I
+    // hide a period from history?» casaba con el Historial entero
+    // por la clave «history» y la respuesta describía el río,
+    // sin nombrar la puerta ni su piso. Su casa no guarda cifras
+    // (sinCifras): el veredicto nombra el piso sin la fórmula.
+    id: "archivo.ocultar-periodo",
+    minMode: "completo",
+    sinCifras: true,
+    area: { es: "Folios", en: "Folios" },
+    name: { es: "Ocultar un periodo del Historial", en: "Hide a period from Historial" },
+    does: { es: "Apartar un tramo del Historial a la zona de descanso, sin borrarlo.", en: "Set a stretch of Historial aside into the resting zone, without deleting it." },
+    screen: { es: "Folios / Historial · Ocultar periodo", en: "Folios / Historial · Hide period" },
+    engine: "descanso.ts · hidePeriod",
+    figures: ["el tramo apartado"],
+    counts: "Ocultar no borra: el tramo descansa fuera de las cuentas y vuelve cuando lo restauras. La puerta vive en el Historial mismo, con su selección de tramo.",
+    keys: ["hide a period", "hide period", "hide from history", "ocultar un periodo", "ocultar periodo", "oculto un periodo", "ocultar del historial", "esconder un periodo"],
+  },
+  {
     id: "remesas.personas",
     area: { es: "Ajustes", en: "Settings" },
     name: { es: "Remesas por persona", en: "Remittances by person" },
@@ -433,7 +478,13 @@ export const FARO_FUNCTION_MAP: FunctionEntry[] = [
     keys: ["escribir", "pegar una lista", "escanear", "captura", "write", "scan", "paste"],
   },
   {
+    // LA ESPECIE 26 DEL LIBRO NUEVO (2026-12-28): el piso medido
+    // contra el registro de caras (mode.ts, «import.bank»:
+    // Completo, y el grupo dormido «importacion»: Completo) — sin
+    // declararlo, la puerta mandaba a importar en modos que no
+    // muestran la hoja.
     id: "captura.importar",
+    minMode: "completo",
     area: { es: "Captura", en: "Capture" },
     name: { es: "Importar (banco, Excel, PDF de Faro)", en: "Import (bank, Excel, Faro's own PDF)" },
     does: { es: "Traer movimientos de tu banco, de Excel o de un PDF de Faro.", en: "Bring entries from your bank, Excel or a Faro PDF." },

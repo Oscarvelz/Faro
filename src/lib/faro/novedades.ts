@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1116",
+    date: "2026-12-28",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "El Asesor ya te dice en qué modo vive cada cosa",
+      en: "The Advisor now tells you which mode each thing lives in",
+    },
+    points: {
+      es: [
+        "Si preguntas «¿cómo importo mi banco?» desde Ritmo o Esencial, te dice que Importar vive en Completo en vez de mandarte a una pantalla que no ves; «¿dónde agrego un préstamo?» y «¿dónde oculto un periodo?» reciben su puerta exacta, con su modo.",
+      ],
+      en: [
+        "Ask “how do I import my bank?” from Rhythm or Essential and it tells you Import lives in Complete instead of sending you to a screen you can't see; “where do I add a loan?” and “where do I hide a period?” get their exact door, with its mode.",
+      ],
+    },
+  },
+  {
     version: "1.3.1115",
     date: "2026-12-28",
     level: "menor",
