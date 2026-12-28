@@ -10741,3 +10741,26 @@ reparto, en el orden de su aterrizaje.
 - Corrida red1100 (la copia lleva el número de su
   composición): 8.064 pruebas, 10 fallos, el conjunto
   idéntico al de la 1099, tipos en cero.
+
+## 1.3.1102 · 2026-12-27
+
+EL ASESOR YA CONTESTA POR DÍAS Y NO SOLO POR
+MESES. La especie 11 del libro nuevo, el resto de
+la especie 10: la ventana de días que periodOf no
+leía.
+
+- La pieza, del Constructor: una rama nueva en
+  periodOf (la ventana corre N días hacia atrás
+  desde hoy, hoy incluido, cruzando el mes cuando
+  toca, y el rótulo la nombra) y la palabra de la
+  ventana sumada a la cerca del nombre perdido. Su
+  medida: el libro 85 de 85 con su ventana; campo
+  0 de 4.939; adversario 0 de 1.007. Cerrada en la
+  medida del Corredor.
+- Composición en Canon: su delta de 25 líneas
+  aplicado a mano sobre el vivo (la rama tras la de
+  meses en periodOf y la línea de la cerca), con su
+  batería nueva ventana-dias.test.ts (4 de 4 en el
+  árbol). ask2 compuesto: f6928f96.
+- Corrida red1102: 8.064 pruebas, 10 fallos, el
+  conjunto idéntico al de la 1101, tipos en cero.
