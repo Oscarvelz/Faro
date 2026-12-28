@@ -10764,3 +10764,39 @@ leía.
   árbol). ask2 compuesto: f6928f96.
 - Corrida red1102: 8.064 pruebas, 10 fallos, el
   conjunto idéntico al de la 1101, tipos en cero.
+
+## 1.3.1103 · 2026-12-27
+
+EL ASESOR YA ENTIENDE MÁS FORMAS DE PREGUNTAR SI
+PUEDES CON UN GASTO. Hipotético, la séptima y
+última pieza del frente 5 del relevo: con ella el
+frente cierra entero.
+
+- La pieza suma lo que la frase supone gastar, con
+  su precio por unidad cuando lo trae, y pregunta
+  «¿Puedo con un gasto de tanto?» por la puerta de
+  la casa. El ingreso supuesto no se toca: su veto
+  viaja entero.
+- Su primera entrega volvió de esta mesa: el
+  vecindario de la casa dio 14 fallos de su familia
+  (la reescritura aplanaba la proyección, el libro
+  de supuestos y las premisas con nombre que la
+  casa ya sirve). La segunda trae cinco cesiones al
+  frente, en los dos idiomas: la premisa con
+  «tengo», la pregunta directa de «cuánto me queda»
+  con su proyección, las premisas de varios montos
+  con concepto, la premisa que nombra su fuente y
+  la forma española de gasto con concepto. Su
+  examen: español 4 a 33 de dentro e inglés 0 a 32,
+  con una sola fila española cedida y declarada
+  («si pago tres cuotas de $1, ¿cuánto me
+  queda?»), que es de la familia 4 de las cuatro
+  familias y se cura en su puerta.
+- Composición en Canon: sus dos inserciones de su
+  archivo medido (el bloque canonHipotetico con la
+  cura al frente, 77 líneas, y su gancho, 13, tras
+  el de simulador), con el residuo contra el vivo
+  de solo 91 líneas añadidas y ninguna quitada.
+  ask2 compuesto: d0e7f92a. En el árbol: el
+  vecindario de la casa 629 de 629 y tipos en cero.
+- Corrida: 8.064 pruebas y 10 fallos, el conjunto de siempre (cuatro especímenes en pie y las seis deudas de la 1047), con tipos en cero.
