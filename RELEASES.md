@@ -10953,3 +10953,52 @@ viajar.
   (412506c4), 2 de 2 en el árbol. ask2 compuesto:
   24aaf53c. Tipos en cero.
 - Corrida: 8.064 pruebas y 10 fallos, el conjunto de siempre (cuatro especímenes en pie y las seis deudas de la 1047), con tipos en cero.
+
+## 1.3.1109 · 2026-12-28
+
+TU CUENTA DE BOLSILLO SE TOCA POR SUS DOS
+PUERTAS, Y SU ÍCONO SE ELIGE A TU GUSTO. El
+paquete de la línea Windows, aprobado por Oscar
+foto a foto el 2026-12-26, portado a Canon cura
+por cura.
+
+- La puerta del nombre: tocar el nombre o el
+  ícono de la cuenta de bolsillo abre su editor
+  de nombre; el lápiz permanente se fue. La
+  puerta del número: tocar la tarjeta o el monto
+  abre el panel para cambiar el monto o eliminar
+  la cuenta, con su confirmación.
+- El aspecto del ícono: al elegirlo se escoge
+  también su forma, redonda o de esquina suave;
+  su color queda plano, con los bordes y el
+  dibujo en el tono oscuro de ese mismo color, y
+  la selección se marca con un anillo de ese tono
+  con su halo suave. La rejilla de iconos se
+  ordena por tu historial de selección, en cuatro
+  filas enteras.
+- Las filas de la bóveda «Tus cuentas» no se
+  tocan: su lápiz sigue siendo su puerta de
+  nombre, como se declaró en el paquete.
+- Composición en Canon: contra su base (la
+  1.3.1082), el paquete toca ocho archivos; seis
+  entraron por copia entera porque el árbol vivo
+  no se había movido de esa base en ellos
+  (screens.tsx, fund.css, color-pick.tsx,
+  color-pick.css, tron.css, types.ts), y dos por
+  fusión de tres vías (i18n.ts y styles.css, con
+  residuos de solo 8 y 4 líneas contra el vivo).
+  Sus cercas del paquete dan 182 de 182 en el
+  árbol y los tipos en cero.
+- ENMIENDAS DE CANON (1.3.1109): las cercas de la
+  grande más nueva (novedades346 y captura385) se
+  re-fijan a esta versión, que nace grande, con
+  sus comentarios fechados; las dos dan verdes.
+  La puerta de esta nota en el Manual es
+  «ahorros-todas», el tema con lugar a la pantalla
+  de Ahorros (la sección «ahorros» a secas no es
+  un tema con puerta, y la cerca 354 lo cazó en la
+  primera corrida). Y el censo de rutas de
+  guardado (modos-ola12) clasifica el sitio nuevo
+  de esta ola, saveNum, en sus dos formas, con su
+  razón y su comentario fechado.
+- Corrida: 8.064 pruebas y 10 fallos, el conjunto de siempre (cuatro especímenes en pie y las seis deudas de la 1047), con tipos en cero. La primera corrida (red1109) cazó dos fallos de esta ola, la puerta del Manual sin tema con lugar y el sitio saveNum sin clasificar; curados los dos, la corrida buena es la red1109b.
