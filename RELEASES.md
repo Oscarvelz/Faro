@@ -11070,3 +11070,81 @@ en su teléfono el 2026-12-27 y mandó asentar.
   49 de 49 en el árbol (puerta, lockoffer,
   desactivar), como su paquete declaró.
 - Corrida: 8.064 pruebas y 10 fallos, el conjunto de siempre (cuatro especímenes en pie y las seis deudas de la 1047), con tipos en cero.
+
+## 1.3.1112 · 2026-12-28
+
+EL WIDGET DEL ASESOR, CON SUS CINCO CURAS. El
+paquete de la línea Windows, de lo que Oscar
+vio mal al colocarlo el 2026-12-27.
+
+- El «null» fuera de la foto: los lectores del
+  bloque del asesor en FaroWidgets.kt leen con
+  guarda estricta; un nulo de JSON, la palabra
+  «null», un blanco o una ausencia ya no llegan
+  a la cara. Y la cabecera es fija por orden de
+  Oscar: «Asesor de Faro» y «Faro Advisor», en
+  la torre y en las dos tarjetas.
+- La cara por encaje: la torre se compone solo
+  si la celda la sostiene (alto de 218 dp o más
+  y ancho mayor de 200 dp); la figura pide 120 dp
+  de alto; lo demás es la barra. Antes mandaba
+  el orden y el lanzador recortaba la torre al
+  colocarla.
+- La torre se redibuja sola: tras el pase de
+  RemoteViews corre también el de Glance, y la
+  alarma de medianoche se arma también cuando
+  existe un widget Glance del Asesor.
+- La cámara propia de Faro: la puerta de cámara
+  de la torre y el botón de RemoteViews abren
+  MainActivity con la puerta «camera», que el
+  anfitrión lleva a la pantalla del escritorio
+  con el tema «escanear» y el visor propio.
+  CapturePhotoActivity queda solo para la isla
+  «pick», y su cabecera lo declara.
+- Preguntar sin abrir la app: PreguntarActivity
+  nueva, espejo de la de asentar (escribir o
+  dictar; el dictado llena el campo y nunca
+  envía solo; identificador nacido en el primer
+  toque y estable por sesión), con su cola
+  durable propia en AsesorCola.kt y su puente en
+  MainActivity tras la puerta de confianza. En
+  la web, el módulo nuevo widgetask.ts drena la
+  cola sobre el motor: si hay respuesta asentable
+  se asienta y la cara RESPUESTA la enseña; si
+  el motor pediría aclaración o se abstendría,
+  la pregunta no se pierde: viaja a la caja del
+  Asesor dentro de la app, sembrada.
+- Composición en Canon, cura por cura sobre el
+  árbol vivo, nunca por copias enteras salvo
+  donde el vivo no había derivado: el androide
+  entero (ocho archivos, uno nuevo) y
+  widget-host.tsx y widget.ts entraron enteros
+  porque el vivo era idéntico a su base;
+  widgetask.ts y su batería son nuevos;
+  screens.tsx y src/spa/native.ts se compusieron
+  por mezcla de tres vías (en native.ts el
+  puente nuevo convive con el techo de la huella
+  de la 1111, regiones distintas, como el
+  paquete declaró). Su ask2 no se portó: su
+  delta contra la base era la pieza del seguro,
+  que ya vive en el árbol desde la 1096 en su
+  forma de casa; portarlo habría deshecho los
+  ganchos posteriores del frente 5. Sus cercas
+  de la familia dan verdes en el árbol
+  (widgetask y widget 17 de 17; fijarwidget,
+  tarjeta-widget, puerta y lockoffer 60 de 60).
+  La mitad Kotlin se revisa desde esta caja,
+  como siempre: su prueba de emulador corre en
+  la tubería de Android al integrar, que esta
+  publicación dispara al tocar android/**.
+- La corrida de Canon cazó tres cercas contra el
+  paquete y las tres se curaron en esta misma
+  versión, declaradas: las dos cercas de las
+  grandes (captura385 y novedades346) se
+  re-fijaron a la 1112 como la grande más nueva,
+  con sus enmiendas fechadas, y la cerca de la
+  cámara del widget (captura408) se re-fijó a la
+  puerta nueva que el propio paquete trae (la
+  app por la puerta «camera»; la isla queda para
+  «pick»), con su ENMIENDA DE CANON (1.3.1112).
+- Corrida: 8.064 pruebas y 10 fallos, el conjunto de siempre (cuatro especímenes en pie y las seis deudas de la 1047), con tipos en cero; la batería nueva del widget corre 7 de 7 sobre la copia de la corrida.
