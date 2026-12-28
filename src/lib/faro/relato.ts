@@ -2259,6 +2259,16 @@ export function parseRelato(
    * sale como borrador nuevo (un «sí» escribiría lo contrario de lo
    * pedido). El relato se abstiene y la orden la oye. Con forzado
    * (una continuación) el relato corre como siempre. */
+  /* LAS ESPECIES 15 Y 16 DEL LIBRO NUEVO (2026-12-27): LA
+   * ANULACIÓN EN EL MISMO TURNO — «gasté 300 en despensa
+   * no olvídalo», «spent 300 on groceries no never mind»:
+   * la anulación al final del dictado lo mata entero; sin
+   * esta cerca el relato asentaba el gasto anulado como si
+   * la cola no existiera. La cancelación como turno suelto
+   * sigue siendo de la sesión (esCancelacion, en la
+   * libreta); esta cerca es solo para la que viaja pegada
+   * a su dictado. */
+  if (!forced && /\b(no\s+)?(olvidalo|olvida eso|forget it|never mind)\s*[.!?]*\s*$/.test(foldQ(raw))) return { kind: "unknown", figures: [] };
   if (!forced && marcaEditar(raw)) return { kind: "unknown", figures: [] };
   /* C6, LA CERCA DE CONFIGURAR (2026-12-22; pieza 4 de la 1.20 y ley
    * del destino de Oscar): presupuesto, budget, límite, tope o cap
@@ -2382,7 +2392,17 @@ function parseRelatoInterno(
    * antes de tokenizar — el tokenizador no guarda el signo
    * solo y la moneda del signo se perdía, asentando en la
    * moneda corriente lo que el dictado firmó en dólares. */
-  const foldedCrudo = reescribirPeticion(agentFold(state, lang, names, raw).replace(/(?<!\d):[ \t]*(?=\$?\d)/g, ", ").replace(/\$\s+(?=\d)/g, "$").replace(/(\d[\d.,]*)\s*\$(?!\d)/g, "$$$1"));
+  const foldedCrudo = reescribirPeticion(agentFold(state, lang, names, raw).replace(/(?<!\d):[ \t]*(?=\$?\d)/g, ", ").replace(/\$\s+(?=\d)/g, "$").replace(/(\d[\d.,]*)\s*\$(?!\d)/g, "$$$1"))
+    /* LA ESPECIE 15 DEL LIBRO NUEVO (2026-12-27): LA CIFRA
+     * CORREGIDA — «gasté 200 no perdón 300», «gasté 200
+     * digo 300», «spent 200 no sorry 300», «spent 200 i
+     * mean 300»: la cifra dicha antes de la marca y la
+     * marca misma salen del dictado antes de leerlo, y
+     * queda la corregida con su concepto limpio; sin esta
+     * salida el dictado asentaba las dos cifras como dos
+     * gastos. La marca manda solo entre cifras: un «digo»
+     * que abre la frase no corrige nada. */
+    .replace(/\$?\d[\d.,]*\s+(?:no perdon|no sorry|digo|i mean)\s+(?=\$?\d)/g, "");
   /* CORTE 4 · LA TASA DADA NO ES UN MONTO: la cláusula de la
    * tasa («tasa 36.70», «el cambio está a 36.70», «a 36.70 el
    * cambio») es un dato de conversión, no un movimiento — su

@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1106",
+    date: "2026-12-27",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "El Asesor ya oye tu corrección y tu anulación en el mismo mensaje",
+      en: "The Advisor now hears your correction and your cancellation in the same message",
+    },
+    points: {
+      es: [
+        "Ya puedes decir «gasté 200, no, perdón, 300 en despensa» y asienta solo los 300; y «gasté 300 en despensa, no, olvídalo» no asienta nada.",
+      ],
+      en: [
+        "You can now say “I spent 200, no, sorry, 300 on groceries” and it settles only the 300; and “I spent 300 on groceries, no, never mind” settles nothing.",
+      ],
+    },
+  },
+  {
     version: "1.3.1105",
     date: "2026-12-27",
     level: "menor",

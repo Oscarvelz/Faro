@@ -142,6 +142,14 @@ function personaEn(f: string): { clave: string; texto: string } | undefined {
  * concepto), nunca preguntas. */
 export function actoDelDictado(raw: string): ActoV1 | null {
   const f = plegar(raw);
+  /* ESPECIE 16 DEL LIBRO NUEVO (2026-12-27): LA ANULACIÓN
+   * EN EL MISMO TURNO TAMBIÉN MATA EL ACTO DE LA LIBRETA —
+   * «gasté 300 en despensa no olvídalo» cedido por el
+   * relato caía aquí y la libreta lo confirmaba («Del
+   * gasto: $300. ¿Lo asiento?»), dejando la puerta abierta
+   * a que un «sí» asentara lo anulado. Con la cola de
+   * anulación, no hay acto. */
+  if (/\b(no )?(olvidalo|olvida eso|forget it|never mind)\s*[.!?]*\s*$/.test(f)) return null;
   /* ESPECIES 21 Y 22 DEL LIBRO NUEVO (2026-12-26): EL
    * DICTADO CON DESTINO A OTRO LIBRO NO ES UN ACTO DE
    * ESTE — «gasté 90 en café, ponlo en el otro libro»
