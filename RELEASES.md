@@ -11243,3 +11243,74 @@ cerrada en su silla y remedida por el Corredor.
   (puerta-modo.test.ts); las dos dan 24 de 24 en
   el árbol.
 - Corrida: 8.068 pruebas y 10 fallos, el conjunto de siempre (cuatro especímenes en pie y las seis deudas de la 1047), con tipos en cero; la batería nueva suma sus 2.
+
+## 1.3.1117 · 2026-12-28
+
+LAS PÁGINAS DE PRESUPUESTOS, el paquete de la
+línea Windows (su Tarea 11, rondas 11 a 11x),
+publicado por la propia línea con el protocolo
+de Inspiration y a Canon parado por orden de
+Oscar: cada plan gana su página y las
+estimaciones y los planes ganan la suya.
+
+- La página del plan: abierta, el plan ES
+  Central (la cabecera de siempre arriba, las
+  fichas abajo); se sale a mano, al dejar la
+  app, o a los 5 minutos sin tocarla, con un
+  aviso que nombra la causa. Las flechas pasan
+  al plan anterior y al siguiente, en el orden
+  de la página de Presupuestos.
+- La página de Presupuestos: una ventana con
+  las estimaciones y los planes, cada clase
+  marcada y en su vista (el carril desliza
+  entre las dos), con buscar, filtrar por
+  estado y por categoría, ordenar, crear, y
+  cerrar los vencidos en una sola acción. En
+  Central quedan dos planes a la vista y el
+  «Ver todos»; el tercer toque abre la página
+  del plan tocado, sin plegar a nadie.
+- El orden de pasados: el plan pasado va
+  primero en Central y en la página; entre
+  pasados manda el día en que cada uno cruzó
+  su total (no su último día de gasto), y la
+  misma señal ordena las estimaciones pasadas
+  por su último día con gasto.
+- Las fichas de la página: arriba, los totales
+  de cada clase una sola vez (en topes, en
+  planes, sin repartir); en cada vista, dos
+  datos únicos suyos: llevas y pasadas en
+  Estimaciones; primer vencimiento y pasados
+  en Planes. Los totales con monedas mezcladas
+  se dicen en la moneda de la parte mayor,
+  convirtiendo la otra con la tasa del libro y
+  declarándolo; sin tasa no se inventa cifra.
+- Estudio pierde los dos pliegues y gana la
+  puerta de la página; los saltos del manual a
+  esos pliegues abren la página, y el plan
+  pedido entra desplegado en su lista.
+- Los planes archivados viven también al pie
+  de la página de Presupuestos, desnudos de
+  cabeza, además de su carpeta en Folios.
+- Composición de esta línea sobre el árbol
+  parado de Canon: piezas nuevas pages.ts y
+  presupuestos.tsx; curas portadas a mano en
+  sobre.ts, budgets-card.tsx, sobres.tsx,
+  screens.tsx, provider.tsx, nav.ts, topics.ts,
+  budgets.css, sobres.css y las cercas ola19 y
+  captura962, con la enmienda de la grande más
+  nueva en novedades346. La estacionalidad de
+  Canon NO viaja en esta versión: su empalme
+  se revirtió solo en la copia de publicación
+  (65 líneas, la cuenta exacta) y Canon la
+  recompone sobre este árbol como la siguiente.
+- Corrida de esta línea: tipos en cero; build
+  limpio; captura962 y novedades346, 20 de 20;
+  el censo ola19 da 35 de 37, con sus dos
+  fallos idénticos sobre el canon prístino (la
+  receta sin clasificar de remit-people y su
+  cuenta): deuda del árbol, no de este paquete.
+  Banco en verde sobre el dist publicado: las
+  dos vistas de la página y la mixta, con las
+  medidas asentadas de la línea (la ficha
+  mixta dice $1.691,48 en topes con la tasa del
+  libro; carril 445, oración 518 a 568).
