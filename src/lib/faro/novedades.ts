@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1115",
+    date: "2026-12-28",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "El Asesor ya programa lo que le pides que te recuerde",
+      en: "The Advisor now schedules what you ask it to remind you",
+    },
+    points: {
+      es: [
+        "«Recuérdame pagar 300 de despensa el 28» queda programado para el 28, una sola vez, en vez de asentarse como un gasto del mes pasado.",
+      ],
+      en: [
+        "“Remind me to pay 300 for groceries on the 28th” is now scheduled for the 28th, just once, instead of being settled as last month's expense.",
+      ],
+    },
+  },
+  {
     version: "1.3.1114",
     date: "2026-12-28",
     level: "menor",

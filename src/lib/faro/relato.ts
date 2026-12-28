@@ -2269,6 +2269,16 @@ export function parseRelato(
    * libreta); esta cerca es solo para la que viaja pegada
    * a su dictado. */
   if (!forced && /\b(no\s+)?(olvidalo|olvida eso|forget it|never mind)\s*[.!?]*\s*$/.test(foldQ(raw))) return { kind: "unknown", figures: [] };
+  /* LA ESPECIE 24 DEL LIBRO NUEVO (2026-12-27): EL
+   * «RECUÉRDAME» NO SE ASIENTA — «recuérdame pagar 300 de
+   * despensa el 28» salía como un gasto asentado el 28 del
+   * mes pasado, con el preludio por concepto («Recuerdame
+   * pagar»): el recordatorio es de la puerta del programa,
+   * que corre detrás del relato en la caja y nunca lo oía.
+   * El relato cede cuando el turno ABRE con el verbo de
+   * recordar; el dictado con su «anota» y los demás
+   * preludios no se tocan. */
+  if (!forced && /^(recuerdame|recordame|acuerdame|acordame|recuerda|recorda|recordarme|acuerdate|remind)\b/.test(foldQ(raw))) return { kind: "unknown", figures: [] };
   if (!forced && marcaEditar(raw)) return { kind: "unknown", figures: [] };
   /* C6, LA CERCA DE CONFIGURAR (2026-12-22; pieza 4 de la 1.20 y ley
    * del destino de Oscar): presupuesto, budget, límite, tope o cap
@@ -3709,8 +3719,13 @@ export function parsePrograma(
     if (!cad && futureOnce) cad = { cadence: "once", dayOfMonth: null, weekday: null, monthDay: null };
     /* C5 (2026-12-22, contrato 4: la orden con marca de futuro se
      * programa): el futuro dicho con un día del mes suelto («pagaré 50
-     * de internet el 15») es una sola vez, el próximo día 15. */
-    if (!cad && (toks.some((t) => PROG_FUTURO.has(t)) || tokenize(foldQ(raw)).some((t) => PROG_FUTURO.has(t)))) {
+     * de internet el 15») es una sola vez, el próximo día 15.
+     * LA ESPECIE 24 DEL LIBRO NUEVO (2026-12-27): el verbo de
+     * recordar o de programar hace la misma marca de futuro que el
+     * tiempo futuro del verbo: «recuérdame pagar 300 de despensa el
+     * 28» es una sola vez, el próximo día 28 — sin esto la puerta
+     * preguntaba el «cuándo» de un acto cuya fecha venía dicha. */
+    if (!cad && (toks.some((t) => PROG_FUTURO.has(t) || PROG_VERBS.has(t)) || tokenize(foldQ(raw)).some((t) => PROG_FUTURO.has(t)))) {
       const dm0 = /(?:el dia|el|on the)\s*(\d{1,2})(?:st|nd|rd|th)?\b/.exec(clause);
       if (dm0) cad = { cadence: "once", dayOfMonth: Number(dm0[1]), weekday: null, monthDay: null };
     }
