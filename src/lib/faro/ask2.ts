@@ -39733,6 +39733,56 @@ export function fijosRespuesta(state: LedgerState, raw: string, lang: Lang, toda
 }
 
 
+/* RELEVO DE CLAUDE · FRECUENCIA (2026-12-28): el puerto de las manos de
+ * frecuencia (base congelada de Claude, claude/frecuencia/manos.ts), que
+ * pasaron su segundo examen de la casa (ACTA-A2: español bien 38 contra 29
+ * del motor, inglés 33 contra 25, falsos 0 suyos, neto +25 y +9, metidas 0).
+ * La maquinaria común del taller (el periodo de mina-remesas/manos2.ts y la
+ * vista de taller/comun.ts) se porta aquí con nombre propio; el índice de
+ * nombres del libro es el que cargo ya portó (cargoDelLibro, cargoHalla).
+ * La pieza reescribe la frase de la calle a la pregunta canónica de
+ * frecuencia; si calla, la frase corre como siempre. Una sola vuelta: la
+ * salida canónica, al reentrar, se reconoce y la pieza calla. */
+const FREC_MES_ES = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split(" "), FREC_MES_EN = "January February March April May June July August September October November December".split(" "), FREC_NUM: Record<string, number> = { dos: 2, tres: 3, cuatro: 4, seis: 6, two: 2, three: 3, four: 4, six: 6 };
+const frecIMes = (w: string) => { const e = FREC_MES_ES.indexOf(w === "setiembre" ? "septiembre" : w); return e >= 0 ? e : FREC_MES_EN.findIndex((x) => x.toLowerCase() === w); }, FREC_X = [...FREC_MES_ES, "setiembre", ...FREC_MES_EN.map((x) => x.toLowerCase())].join("|"), FREC_N = "dos|tres|cuatro|seis|two|three|four|six|[2-6]";
+type FrecPer = { es: string; en: string; dia?: boolean };
+function frecPeriodo(t: string, hoy: string): { per: FrecPer | null; resto: string } | "raro" { const [y, m] = hoy.split("-").map(Number); let per: FrecPer | null = null, raro = false, s = ` ${t} `;
+  const mes = (i: number): FrecPer => ({ es: "en " + FREC_MES_ES[i], en: "in " + FREC_MES_EN[i] }), entre = (a: number, b: number): FrecPer | null => (a < 0 || b < 0 || b > m - 1 || a > b ? null : a === b ? mes(a) : { es: `entre ${FREC_MES_ES[a]} y ${FREC_MES_ES[b]}`, en: `between ${FREC_MES_EN[a]} and ${FREC_MES_EN[b]}` });
+  const T: [RegExp, (g: string[]) => FrecPer | null][] = [
+    [new RegExp(` (?:(?:en|in|el|this|last) )?(?:${FREC_X}) (?:del?|of) (?:el )?(?:ano pasado|last year|\\d{4}) `), () => null], [/ (?:antier|anteayer|the day before yesterday|(?:el )?(?:fin de semana|finde)(?: pasado)?|(?:last |this )?weekend|\d+ (?:de|of) \w+|(?:el|last|on) (?:lunes|martes|miercoles|jueves|viernes|sabado|domingo|monday|tuesday|wednesday|thursday|friday|saturday|sunday)(?: pasado)?) /, () => null], [new RegExp(` (?:on )?(?:${FREC_X}) \\d+(?:st|nd|rd|th)? `), () => null],
+    [new RegExp(` (?:en |in )?(?:la |the )?(primera quincena|first half)(?: de| of) (${FREC_X}) `), (g) => { const i = frecIMes(g[2]); return i > m - 1 ? null : { es: `en la primera quincena de ${FREC_MES_ES[i]}`, en: `in the first half of ${FREC_MES_EN[i]}` }; }],
+    [new RegExp(` (?:entre|between|de|desde|from) (${FREC_X}) (?:y|and|a|hasta|to) (${FREC_X}) `), (g) => entre(frecIMes(g[1]), frecIMes(g[2]))], [new RegExp(` (?:desde|de|since|from) (${FREC_X})(?: para aca| a la fecha| until now| to now| on)? `), (g) => entre(frecIMes(g[1]), m - 1)],
+    [new RegExp(` (?:en |in |over )?(?:los |the )?(?:ultimos|last|past) (${FREC_N}) (?:meses|months) `), (g) => entre(m - (FREC_NUM[g[1]] ?? +g[1]), m - 1)], [/ (?:en |in )?(?:el |the )?(?:trimestre pasado|ultimo trimestre|last quarter) /, () => { const q = Math.floor((m - 1) / 3) * 3 - 3; return q < 0 ? null : entre(q, q + 2); }],
+    [new RegExp(` (?:hace (${FREC_N}) meses|(${FREC_N}) months ago) `), (g) => { const w = g[1] ?? g[2], i = m - 1 - (FREC_NUM[w] ?? +w); return i < 0 ? null : mes(i); }], [/ (?:en )?(?:lo que va del mes|(?:en )?lo que llevamos de mes|este mes|el mes actual|so far this month|this month(?: so far)?|the current month) /, () => ({ es: "este mes", en: "this month" })], [/ (?:en )?(?:el mes pasado|el mes anterior|last month|the previous month) /, () => ({ es: "el mes pasado", en: "last month" })],
+    [/ (?:en )?(?:lo que va del ano|lo que va de ano|este ano|so far this year|this year(?: so far)?|year to date) /, () => ({ es: "este año", en: "this year" })], [/ (?:el ano pasado|last year) /, () => ({ es: "el año pasado", en: "last year" })], [/ (?:en )?(?:la semana pasada|last week) /, () => ({ es: "la semana pasada", en: "last week" })], [/ (?:en )?(?:lo que va de la semana|esta semana|so far this week|this week(?: so far)?) /, () => ({ es: "esta semana", en: "this week" })],
+    [/ (?:ayer|yesterday) /, () => ({ es: "ayer", en: "yesterday", dia: true })], [/ (?:hoy|today) /, () => ({ es: "hoy", en: "today", dia: true })], [new RegExp(` (?:en|in|during|durante) (?:el mes de )?(${FREC_X}) `), (g) => mes(frecIMes(g[1]))]];
+  for (const [re, f] of T) { const g = s.match(re); if (!g) continue; if (per) return "raro"; const p = f(g); if (!p) { raro = true; break; } per = p; s = s.replace(re, " @per "); } if (raro || new RegExp(` (?:${FREC_X}) | \\d`).test(s)) return "raro"; return { per, resto: s.replace(/\s+/g, " ").trim() }; }
+const FREC_MES_TXT = "enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre|january|february|march|april|may|june|july|august|september|october|november|december";
+const frecPrepara = (t: string) => ` ${t} `.replace(/ del (mes pasado|mes anterior|ano pasado|trimestre pasado) /g, " el $1 ").replace(/ de (este mes|este ano|esta semana|la semana pasada|ayer|hoy) /g, " $1 ").replace(/ (?:of|for|from) (this month|last month|this year|last year|this week|last week|yesterday|today) /g, " $1 ").replace(/ (this month|last month|this year|last year|this week|last week|yesterday|today)'s /g, " $1 ").replace(new RegExp(` (${FREC_MES_TXT})'s `, "g"), " in $1 ").replace(new RegExp(` (?:del mes )?de (${FREC_MES_TXT}) (?!a |hasta |al |para |del? )`, "g"), " en $1 ").replace(new RegExp(` (?:of|for) (${FREC_MES_TXT}) (?!of |to )`, "g"), " in $1 ").trim();
+const frecLimpio = (q: string) => cargoPliega(q).replace(/’/g, "'").replace(/[¿?¡!.,;:«»"()]+/g, " ").replace(/\s+/g, " ").trim();
+const frecLlano = (q: string) => { const t = frecLimpio(q); return (t + " ").replace(CARGO_RODEO, "").trim() || t; };
+type FrecVista = { per: FrecPer | null; n: CargoNombre | null; resto: string };
+function frecMira(q: string, hoy: string, libro: LedgerState): FrecVista | "raro" { let t = frecPrepara(frecLlano(q)); const indice = cargoDelLibro(libro); if ((libro as any)?.settings?.lang === "en" && !indice.nombres.some((n) => n.raiz === "gas")) t = t.replace(/\bgas\b/g, "gasoline"); const p = frecPeriodo(t, hoy); if (p === "raro") return "raro"; const h = cargoHalla(p.resto, indice); return { per: p.per, n: h?.n ?? null, resto: h ? h.resto : p.resto }; }
+const FREC_CADA = /\b(?:cada (?:cuanto|cuando|cuant[oa]s (?:dias|semanas)|que tiempo|que tanto)|(?:tan|muy|mas o menos) (?:seguido|a menudo|frecuente)|frecuencia|cuant[oa]s (?:dias|semanas) (?:pasan|hay|van|transcurren) entre|how (?:often|frequently|regularly|frequent)|every how (?:many|much)|frequency|(?:days|weeks|time|gap) (?:\w+ ){0,3}between|gap between|often)\b/;
+const FREC_VECES = /\b(?:veces|(?:cuant[oa]s|numero de|cantidad de|cuantas) (?:pagos?|compras?|gastos?|cobros?|cargos?|ingresos?|entradas?|depositos?|movimientos?|recargas?)|(?:how many|number of|count) (?:\w+ )?(?:my )?(?:separate )?(?:@\w+ )?(?:times|payments?|purchases?|expenses?|charges?|deposits?|entries|bills)|times)\b/;
+const FREC_VETO = /\b(?:deberia\w*|debo|should|puedo|podria|can|could|abri|open|opened|app|mand[eoa]\w*|envi\w+|sent|send|remesas?|remittances?|deud\w+|debts?|tarjetas?|cards?|cuotas?|installments?|personas|people|faltan?|until|left|queda|tarde|late|por que|why|mas que|more|than|menos|less|avisame|recuerd\w*|remind|every time|each time|cada vez|cuesta|costs?|al mes|a month|per month|a week|al ano|por semana|por mes|ultim[oa]|last (?!@)|cuando fue|when|no|not|skip\w*|salt\w*|meses|months|sera|will|va a|going|quien|who|le|him|her|them|hermana|sister|hermano|brother|amig[oa]|friend|cuanto (?!me |se me |gasto|pago|compro|cobro|recibo|tiempo|cae|cai|hay|ech|tom|voy|es|sale|entra|gast|pag|compr|le|vend|gan)|how much)\b/;
+const FREC_VOC = new Set(`fui voy ido vamos @per @gasto @entra a al cada cuanto cuando cuantos cuantas cuanta que tan tanto tiempo dias semanas seguido menudo frecuente frecuentes frecuencia con de del en el la los las es son muy mas o menos pasan pasa hay van entre un una uno y otro otra me se mi mis toca pagar pago pagos paga pague pagado pagaron pagan pagamos gasto gastos gasta gaste gastado gastar compro compra compras compre comprado comprar cae caen cai caido plata dinero va fue fueron ido entra entran entro entraron entrado recibo recibi recibido cobro cobros cobre cobrado cobrar caja veces numero cantidad he ha han hice hago hecho llevo tuve tengo tenido tiene total cuentame dime muchas muchos las ingreso ingresos entrada entradas deposito depositos movimiento movimientos cargo cargos por para lo suelo normalmente regularmente echo eche echado tomo tome tomado usado uso
+ how often frequently regularly frequent every many days weeks time times do does did i am is are was were have has had been the a an for on of to in at my me from by with between go goes went gone gotten get got getting pay pays paying paid payment payments spend spending spent buy buying bought purchase purchases expense expenses charge charges charged bill bills deposit deposits entry entries come comes came coming arrive arrives arrived show shows up usual usually average gap pass frequency number count separate money make made making receive received receiving tell there what's what total ever so far one and next it whats take taking took hit hits earn earned`.split(/\s+/).filter(Boolean));
+export function canonFrecuencia(raw: string, lang: Lang, state: LedgerState, today: string): string | null {
+  const v = frecMira(raw, today, state); if (v === "raro") return null; if (!v.n) return null;
+  const s = ` ${v.resto} `.replace(/ (?:un|una) (@\w+) /, " $1 "), cada = FREC_CADA.test(s) && !/\bcuant[oa]s veces\b|\bhow many times\b/.test(s), veces = FREC_VECES.test(s);
+  if (!cada && !veces) return null;
+  if (FREC_VETO.test(s.replace(/\bmas o menos\b/g, " ").replace(/\b(?:go(?:es|ing)?) (?:by|between)\b/g, " "))) return null;
+  if (/@(?:gasto|entra).*@(?:gasto|entra)/.test(s)) return null;
+  const raras = v.resto.split(" ").filter((w) => w && !FREC_VOC.has(w)); if (raras.length) return null;
+  const es = lang === "es", n = v.n.nombre.toLowerCase(), entra = v.n.lado === "entra";
+  let pregunta: string;
+  if (cada) { if (entra) return null; if (v.per) return null; pregunta = es ? `¿Cada cuánto gasto en ${n}?` : `How often do I spend on ${n}?`; }
+  else { const d = v.per ? " " + v.per[lang] : /\b(?:en total|in total|ever)\b/.test(s) ? (es ? " en total" : " in total") : ""; pregunta = es ? (entra ? `¿Cuántas veces me entró ${n}${d}?` : `¿Cuántas veces gasté en ${n}${d}?`) : entra ? `How many times did ${n} come in${d}?` : `How many times did I spend on ${n}${d}?`; }
+  if (frecLlano(pregunta) === frecLlano(raw)) return null;
+  return pregunta;
+}
+
 export function canonAsesor(raw: string): string | null {
   const f = foldQ(raw).replace(/[¿¡]/g, "").replace(/\s+/g, " ").trim();
   for (const [re, to] of CANON_ASESOR) {
@@ -39896,6 +39946,18 @@ function answerBankQuestionCasa(
   {
     const rf = fijosRespuesta(state, raw, lang, today);
     if (rf) return rf;
+  }
+  /* RELEVO DE CLAUDE · FRECUENCIA (2026-12-28): la frase de cada
+   * cuánto y cuántas veces corre en su forma canónica por la misma
+   * puerta; si esa no contesta, la original corre como siempre. Una
+   * sola vuelta. Pasó su segundo examen de la casa (ACTA-A2) y su
+   * enganche va detrás del de fijos, la última en llegar. */
+  {
+    const fr = canonFrecuencia(raw, lang, state, today);
+    if (fr) {
+      const rfr = answerBankQuestion(state, key, lang, names, fr, parseCtx, today, pin, mode, learned, convo, askFrame, self);
+      if (rfr.kind !== "unknown") return rfr;
+    }
   }
   const mem = memoryAnswer(state, lang, raw, today);
   if (mem) return conMayusculaInicial(conSombraUniverso(conSombraConsejos(conSombraAlcance(conServicioCadena(conSombraLiquidez(conSombraPresupuesto(conSombraAuditor(conPuertaFamilia(conSombraFamilia(mem, convo, raw), state, key, lang, names, raw, parseCtx, today, convo), state, today, names), state, key, names), state, today, names), state, key, today, names, raw, lang, parseCtx, convo), state, today, names, raw, lang), state, key, today, names, lang), state, key, today, names, lang));

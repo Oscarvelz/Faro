@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1114",
+    date: "2026-12-28",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "El Asesor ya contesta cada cuánto y cuántas veces",
+      en: "The Advisor now answers how often and how many times",
+    },
+    points: {
+      es: [
+        "«¿Cada cuánto pago el internet?» y «¿cuántas veces pagué la luz?» ya reciben su respuesta del libro, con su ritmo y su cuenta.",
+      ],
+      en: [
+        "“How often do I pay for internet?” and “how many times did I pay the power bill?” now get their answer from your book, with the rhythm and the count.",
+      ],
+    },
+  },
+  {
     version: "1.3.1113",
     date: "2026-12-28",
     level: "menor",
