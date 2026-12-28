@@ -10830,3 +10830,34 @@ del Corredor antes de viajar.
   3 en el árbol. ask2 compuesto: 36db2576. Tipos
   en cero.
 - Corrida: 8.064 pruebas y 10 fallos, el conjunto de siempre (cuatro especímenes en pie y las seis deudas de la 1047), con tipos en cero.
+
+## 1.3.1105 · 2026-12-27
+
+EL ASESOR YA CONTESTA CUÁNTO SUMAN TUS GASTOS
+FIJOS Y TUS VARIABLES. Fijos, la pieza que Claude
+dejó con examen sellado y sin escribir, construida
+en casa desde sus reglas y su vocabulario.
+
+- La pieza lee la clase de cada gasto en el libro:
+  cuánto suman los fijos y cuánto los variables,
+  cuáles son, el mayor y el menor, qué parte del
+  gasto es fija, fijos contra variables, y si un
+  gasto nombrado es fijo o variable, con sus
+  ventanas de regla y su veto entero.
+- Su medida: el motor solo daba 1 bien y 7 falsos
+  en español y 2 y 5 en inglés de 30; con la pieza,
+  29 y 30 de 30 con cero falsos; las 44 trampas
+  intactas y ni una de las 1.116 respuestas de los
+  segundos cambió. Con ella viaja curado el
+  defecto 5 de los cinco del motor: «¿cuál es mi
+  gasto fijo más grande?» ya nombra el mayor (la
+  renta) en vez del total de los fijos.
+- Composición en Canon: sus dos inserciones de su
+  archivo medido (el bloque fijosRespuesta, 126
+  líneas, y su gancho, 9, tras el de hipotético,
+  la última de la Casa), con el residuo contra el
+  vivo de solo 136 líneas añadidas y ninguna
+  quitada. ask2 compuesto: 3a490405. En el árbol:
+  el vecindario de la casa 629 de 629 y tipos en
+  cero.
+- Corrida: 8.064 pruebas y 10 fallos, el conjunto de siempre (cuatro especímenes en pie y las seis deudas de la 1047), con tipos en cero.
