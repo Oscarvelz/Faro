@@ -337,7 +337,7 @@ describe("pares · encargo 4 · meta y falta, el banco contado entero", () => {
     assert.equal(total.bien + total.mal + total.sin, 1882);
   });
   it("el total queda donde la adjudicación lo dejó: bien 1.118 · mal 181 · sin 583 (1.3.744, examen sellado clase 4: la puerta del respaldo oye el colchón pedido en meses y seis formas que ahorros servía con la cifra pasan a la medida en tiempo; la cesión de la brecha guarda las filas de la meta y ningún bien se perdió en ningún grupo)", () => {
-    assert.deepEqual(total, { bien: 1154, mal: 218, sin: 510 }); // 1.3.881: las puertas de la cacería del 2026-12-12 (lo que salió, la persona ausente) curan un mal sin perder ningún bien // ENMIENDA DE CANON (1.3.1094): la pieza de ahorros del relevo mueve una fila de sin a bien; mal intacto, ningún bien perdido
+    assert.deepEqual(total, { bien: 1156, mal: 218, sin: 508 }); // 1.3.881: las puertas de la cacería del 2026-12-12 (lo que salió, la persona ausente) curan un mal sin perder ningún bien // ENMIENDA DE CANON (1.3.1094): la pieza de ahorros del relevo mueve una fila de sin a bien; mal intacto, ningún bien perdido // ENMIENDA DE CANON (1.3.1107): la especie 9 (el tramo entero) mueve dos filas de sin a bien; mal intacto, ningún bien perdido
     // LA ENMIENDA DE LA RESPUESTA HONESTA (1.3.914, frente de
     // consulta, 2026-12-18): la foto se re-fija en dos partes
     // adjudicadas por separado. (1) LA DERIVA PREVIA, medida
@@ -385,6 +385,6 @@ describe("pares · encargo 4 · meta y falta, el banco contado entero", () => {
     assert.deepEqual(porLado.get("factibilidad · vecina"), { bien: 70, mal: 24, sin: 104 }); // deriva previa, idem
     assert.deepEqual(porLado.get("proyeccion · vecina"), { bien: 130, mal: 19, sin: 29 });
     assert.deepEqual(porLado.get("respaldo · vecina"), { bien: 89, mal: 25, sin: 62 }); // deriva previa, idem
-    assert.deepEqual(porLado.get("historia · vecina"), { bien: 115, mal: 27, sin: 53 }); // 1.3.881: la misma cura mueve una vecina de historia de mal a bien; la capa de lecturas (2026-12-17) mueve veinte más, todas de silencio a bien
+    assert.deepEqual(porLado.get("historia · vecina"), { bien: 117, mal: 27, sin: 51 }); // 1.3.881: la misma cura mueve una vecina de historia de mal a bien; la capa de lecturas (2026-12-17) mueve veinte más, todas de silencio a bien // ENMIENDA DE CANON (1.3.1107): la especie 9 mueve dos vecinas de historia de sin a bien
   });
 });

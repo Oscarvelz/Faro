@@ -371,6 +371,21 @@ function prevKey(key: string): string {
  * premisa de ingreso, en el hipotético. */
 function proyeccionAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
   const src = ["ahorros.stock", "asesor.lectura"];
+  /* LA ESPECIE 9 DEL LIBRO NUEVO (2026-12-27): «¿cuánto
+   * gasté en noviembre y diciembre juntos?» firmaba
+   * contexto de ahorro por la palabra «junto» dentro de
+   * «juntos» y esta puerta servía su declaración de
+   * proyección sin ritmo. La pregunta por lo gastado o lo
+   * entrado en dos meses nombrados juntos es del período,
+   * no de la proyección: la puerta cede entera. */
+  {
+    const meses9 = new Set([...folded.matchAll(/\b(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre|january|february|march|april|may|june|july|august|september|october|november|december)\b/g)].map((m) => m[1]));
+    if (meses9.size >= 2 && /\b(juntos|juntas|combined|together)\b/.test(folded) && /\b(gaste|gasto|gastaste|gastado|entro|entrado|ingrese|ingreso|gane|spent|spend|spending|came in)\b/.test(folded)) return null;
+    /* Y el rango de días que cruza el mes («from December
+     * 20 to January 5») leía su primer día como un aporte
+     * de $20 con horizonte: la pregunta es del período. */
+    if (/\bfrom\s+[a-z]+\s+\d{1,2}\s+to\s+[a-z]+\s+\d{1,2}/.test(folded) || /\bdel?\s+\d{1,2}\s+de\s+[a-z]+\s+al?\s+\d{1,2}\s+de\s+[a-z]+/.test(folded)) return null;
+  }
   if (/(cuanto (tengo|debo|deberia|necesito|hay) que ahorrar|cuanto (debo|deberia|necesito) ahorrar|cuanto (debo|deberia|necesito) (apartar|guardar)|how much (do i|should i|must i) (need to )?save(?! up)|how much to save)/.test(folded)) return null;
   if (/(si (ganara|ganase|ganaria)|ganando (mas|más)|me (suben|subieran) el sueldo|si me pagaran)/.test(folded)) return null;
   /* LO QUE FALTA PARA LLEGAR es la pregunta por la brecha de
@@ -5001,6 +5016,58 @@ function periodOf(c: Ctx, folded: string): Period {
         to: `${t691.y}-${String(t691.m).padStart(2, "0")}-${String(lastDay691).padStart(2, "0")}`,
         label: L(c.lang, `entre ${fes} y ${tes} de ${t691.y}`, `between ${fen} and ${ten} ${t691.y}`),
       };
+    }
+    /* LA ESPECIE 9 DEL LIBRO NUEVO (2026-12-27): EL RANGO
+     * QUE SE QUEDABA EN UN EXTREMO — «desde noviembre»
+     * servía noviembre solo; «de noviembre a enero», lo
+     * mismo; «noviembre y diciembre juntos» caía fuera; y
+     * «del 20 de diciembre al 5 de enero» servía el día del
+     * final solo. El tramo entero es el período: los meses
+     * se toman en su orden de texto, cada uno con su año de
+     * ocurrencia reciente, y si el fin cae antes que el
+     * inicio su año avanza uno (noviembre a enero cruza el
+     * año). «Desde» cierra el tramo en hoy. */
+    {
+      const mesesTxt: Array<{ m: number; idx: number; fin: number }> = [];
+      for (const m of folded.matchAll(/\b(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre|january|february|march|april|may|june|july|august|september|october|november|december)\b/g)) {
+        if (monthPeople.has(m[1]) && /(?:\ba|\bto|\bpara)\s$/.test(folded.slice(0, m.index))) continue;
+        mesesTxt.push({ m: MONTH_NAMES[m[1]]!, idx: m.index, fin: m.index + m[1].length });
+      }
+      const ultimoDia = (y: number, m: number) => new Date(y, m, 0).getDate();
+      const tramo = (fy: number, fm: number, fd: number, ty: number, tm: number, td: number, label: string): Period => {
+        let [ay, am, ad, by, bm, bd] = [fy, fm, fd, ty, tm, td];
+        if (`${by}-${String(bm).padStart(2, "0")}-${String(bd).padStart(2, "0")}` < `${ay}-${String(am).padStart(2, "0")}-${String(ad).padStart(2, "0")}`) by += 1;
+        return { kind: "range", from: `${ay}-${String(am).padStart(2, "0")}-${String(ad).padStart(2, "0")}`, to: `${by}-${String(bm).padStart(2, "0")}-${String(bd).padStart(2, "0")}`, label };
+      };
+      const diaEs = folded.match(/\bdel?\s+(\d{1,2})\s+de\s+[a-z]+\s+al?\s+(\d{1,2})\s+de\s+[a-z]+/);
+      const diaEn = folded.match(/\bfrom\s+[a-z]+\s+(\d{1,2})\s+to\s+[a-z]+\s+(\d{1,2})/);
+      if (mesesTxt.length >= 2 && (diaEs || diaEn)) {
+        const [p9, s9] = [mesesTxt[0]!, mesesTxt[1]!];
+        const d1 = Number((diaEs ?? diaEn)![1]), d2 = Number((diaEs ?? diaEn)![2]);
+        const [fes, fen] = MONTH_LABELS[String(p9.m)];
+        const [tes, ten] = MONTH_LABELS[String(s9.m)];
+        return tramo(yearOf691(p9.m), p9.m, d1, yearOf691(s9.m), s9.m, d2,
+          L(c.lang, `del ${d1} de ${fes} al ${d2} de ${tes}`, `from ${fen} ${d1} to ${ten} ${d2}`));
+      }
+      if (mesesTxt.length >= 2) {
+        const [p9, s9] = [mesesTxt[0]!, mesesTxt[1]!];
+        const entre = folded.slice(p9.fin, s9.idx);
+        const [fes, fen] = MONTH_LABELS[String(p9.m)];
+        const [tes, ten] = MONTH_LABELS[String(s9.m)];
+        if (/\b(a|al|to)\b/.test(entre)) {
+          return tramo(yearOf691(p9.m), p9.m, 1, yearOf691(s9.m), s9.m, ultimoDia(yearOf691(s9.m), s9.m),
+            L(c.lang, `de ${fes} a ${tes}`, `from ${fen} to ${ten}`));
+        }
+        if (/\bjuntos\b|\bjuntas\b|\bcombined\b|\btogether\b/.test(folded)) {
+          return tramo(yearOf691(p9.m), p9.m, 1, yearOf691(s9.m), s9.m, ultimoDia(yearOf691(s9.m), s9.m),
+            L(c.lang, `en ${fes} y ${tes}`, `in ${fen} and ${ten}`));
+        }
+      }
+      if (mesesTxt.length >= 1 && /(?:\bdesde|\bsince)\s+$/.test(folded.slice(0, mesesTxt[0]!.idx))) {
+        const p9 = mesesTxt[0]!;
+        const [fes, fen] = MONTH_LABELS[String(p9.m)];
+        return { kind: "range", from: `${yearOf691(p9.m)}-${String(p9.m).padStart(2, "0")}-01`, to: c.today, label: L(c.lang, `desde ${fes}`, `since ${fen}`) };
+      }
     }
     /* OLA 691: LA QUINCENA DE UN MES NOMBRADO — «la primera
      * quincena de octubre» servía el mes entero: la rama de la
@@ -10200,6 +10267,12 @@ function periodsBetween(today: string, horizon: string, cad: "weekly" | "biweekl
 }
 
 function hipoteticoAnswer(c: Ctx, folded: string, raw: string, pinId?: string): BankResult | null {
+  /* LA ESPECIE 9 DEL LIBRO NUEVO (2026-12-27): el rango de
+   * días que cruza el mes («from December 20 to January
+   * 5») leía su primer día como un aporte con horizonte y
+   * preguntaba su cadencia: la pregunta es del período y
+   * esta puerta cede entera ante esa forma. */
+  if (/\bfrom\s+[a-z]+\s+\d{1,2}\s+to\s+[a-z]+\s+\d{1,2}/.test(folded) || /\bdel?\s+\d{1,2}\s+de\s+[a-z]+\s+al?\s+\d{1,2}\s+de\s+[a-z]+/.test(folded)) return null;
   /* ESCUDRIÑIO · FRENTE B (2026-12-04): el porcentaje de un dato
    * del libro bajo condición — «si ahorro el 10% de mi salario,
    * ¿cuánto sería eso?» — es una CUENTA, no la tasa real del mes:
@@ -22772,7 +22845,14 @@ function pendientes850(c: Ctx, folded: string): BankResult | null {
   }
   const rango = folded.match(/(?:desde el|del|entre el|from) (\d{1,2})(?:\s*(?:y el|al|hasta el|a el|to|and)\s*(\d{1,2}))?(?: de ([a-z]+))?/)
     || folded.match(/hasta el (\d{1,2})(?: de ([a-z]+))?/);
-  if (rango && /(gaste|gasto|spent|spending|entro|ingreso)/.test(folded) && /(desde|entre|hasta|del \d)/.test(folded)) {
+  /* LA ESPECIE 9 DEL LIBRO NUEVO (2026-12-27): el rango de
+   * días que CRUZA el mes («del 20 de diciembre al 5 de
+   * enero», «from December 20 to January 5») no es la
+   * ventana de un mes: esta lectura lo recortaba al mes
+   * del inicio. El tramo entero lo sirve el período. */
+  const rangoCruzaMes9 = /\bdel?\s+\d{1,2}\s+de\s+[a-z]+\s+al?\s+\d{1,2}\s+de\s+[a-z]+/.test(folded)
+    || /\bfrom\s+[a-z]+\s+\d{1,2}\s+to\s+[a-z]+\s+\d{1,2}/.test(folded);
+  if (rango && !rangoCruzaMes9 && /(gaste|gasto|spent|spending|entro|ingreso)/.test(folded) && /(desde|entre|hasta|del \d)/.test(folded)) {
     const hastaSolo = /^.*hasta el/.test(folded) && !/(desde|entre|del \d)/.test(folded);
     const mesNombre = (rango[3] || rango[2] || "") as string;
     const mi = MESES850.indexOf(mesNombre);
@@ -22824,7 +22904,18 @@ function pendientes850(c: Ctx, folded: string): BankResult | null {
       [{ label: c.key, minor: flujo(c.key) }, { label: prev, minor: flujo(prev) }], "ahorros.stock", mes.length);
   }
   const dosMeses = MESES850.filter((n) => new RegExp(`(^|[^a-z])${n}([^a-z]|$)`).test(folded));
-  if (dosMeses.length >= 2 && /(cuanto|fue|gaste)/.test(folded) && !/(mande|envie|remesa|mama|hermano|primo|le di)/.test(folded)) {
+  /* LA ESPECIE 9 DEL LIBRO NUEVO (2026-12-27): con
+   * «juntos» la pregunta pide LA SUMA de los dos meses,
+   * no su comparación — esta lectura comparaba y la suma
+   * la sirve el período; sin «juntos», la comparación
+   * sigue suya. */
+  const conectorRango9 = (() => {
+    if (dosMeses.length < 2) return false;
+    const pos = dosMeses.map((n) => folded.search(new RegExp(`(^|[^a-z])${n}([^a-z]|$)`))).filter((x) => x >= 0).sort((a, b) => a - b);
+    if (pos.length < 2) return false;
+    return /\b(a|al|to)\b/.test(folded.slice(pos[0], pos[pos.length - 1]));
+  })();
+  if (dosMeses.length >= 2 && !conectorRango9 && /(cuanto|fue|gaste)/.test(folded) && !/(juntos|juntas|combined|together)\b/.test(folded) && !/\bdel?\s+\d{1,2}\s+de\s+[a-z]+\s+al?\s+\d{1,2}\s+de\s+[a-z]+/.test(folded) && !/\bfrom\s+[a-z]+\s+\d{1,2}\s+to\s+[a-z]+\s+\d{1,2}/.test(folded) && !/(mande|envie|remesa|mama|hermano|primo|le di)/.test(folded)) {
     const ks = Object.keys(c.state.months).sort();
     const lecturas = dosMeses.slice(0, 2).map((n) => {
       const k = ks.filter((x) => Number(x.slice(5, 7)) === MESES850.indexOf(n) + 1).pop();
@@ -33328,6 +33419,13 @@ function lecDiaNombrado(c: Ctx, folded: string): BankResult | null {
    * pasa y este corte rompía; la cerca devuelve esas formas
    * intactas y no toca ninguna forma de la batería del corte. */
   if (/\b(desde|since|entre|between|hasta|until)\b/.test(folded)) return null;
+  /* LA ESPECIE 9 DEL LIBRO NUEVO (2026-12-27): el día que
+   * CIERRA un rango de días nombrados tampoco es el grano
+   * del día — «del 20 de diciembre al 5 de enero», «from
+   * December 20 to January 5»: el tramo lo sirve el
+   * período, y esta puerta servía el día del final solo. */
+  if (/\bdel?\s+\d{1,2}\s+de\s+[a-z]+\s+al?\s+\d{1,2}\s+de\s+[a-z]+/.test(folded)) return null;
+  if (/\bfrom\s+[a-z]+\s+\d{1,2}\s+to\s+[a-z]+\s+\d{1,2}/.test(folded)) return null;
   /* LA FACTIBILIDAD CON DÍA NO ES EL DÍA (lector de montos,
    * 2026-12-26): «can i spend 100 on the 20th» trae la palabra
    * de gasto y la frase del día, y esta puerta servía el día

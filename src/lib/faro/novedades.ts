@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1107",
+    date: "2026-12-27",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "El Asesor ya contesta el tramo entero que le pides",
+      en: "The Advisor now answers the whole span you ask for",
+    },
+    points: {
+      es: [
+        "Ya puedes preguntar «¿cuánto gasté desde noviembre?», «¿cuánto gasté de noviembre a enero?», «¿cuánto gasté en noviembre y diciembre juntos?» o «¿cuánto gasté del 20 de diciembre al 5 de enero?» y recibes la cifra de todo el tramo, no la de un solo extremo.",
+      ],
+      en: [
+        "You can now ask “how much did I spend since November?”, “how much did I spend from November to January?”, “how much did I spend in November and December together?” or “how much did I spend from December 20 to January 5?” and you get the figure for the whole span, not just one end of it.",
+      ],
+    },
+  },
+  {
     version: "1.3.1106",
     date: "2026-12-27",
     level: "menor",
