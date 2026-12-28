@@ -11202,3 +11202,23 @@ relevo de Claude que pasa su segundo examen.
   el ask2 vivo; 62 líneas añadidas con el
   separador, 0 quitadas.
 - Corrida: 8.064 pruebas y 10 fallos, el conjunto de siempre (cuatro especímenes en pie y las seis deudas de la 1047), con tipos en cero.
+
+## 1.3.1115 · 2026-12-28
+
+LA ESPECIE 24: EL «RECUÉRDAME» QUE PROGRAMA. La
+pieza del Constructor, cerrada en su silla y
+remedida por el Corredor.
+
+- El defecto: «recuérdame pagar 300 de despensa
+  el 28» se asentaba como un gasto ya hecho en
+  vez de quedar programado para su fecha.
+- La cura vive en relato.ts (19 líneas): el
+  recordatorio con su fecha futura se programa
+  una sola vez en esa fecha y no se asienta como
+  gasto pasado.
+- Composición en Canon: su base declarada es el
+  relato vivo (2cbdcc39, el mismo desde la 1106),
+  así que su archivo entra entero; su batería
+  nueva (recuerdame.test.ts) entra entera y da
+  2 de 2 en el árbol.
+- Corrida: 8.066 pruebas y 10 fallos, el conjunto de siempre (cuatro especímenes en pie y las seis deudas de la 1047), con tipos en cero; la batería nueva suma sus 2.
