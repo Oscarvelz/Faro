@@ -6318,7 +6318,13 @@ function strayFilterWord(c: Ctx, folded: string, skip?: ReadonlySet<string>): st
  * pasado no hay nada anotado en el tramo), la ausencia se
  * nombra y la cifra de este año se da igual. */
 function anoContraAnoAnswer(c: Ctx, folded: string): BankResult | null {
-  if (!/(comparad|contra el ano|versus|vs\.|que el ano pasado|than last year|compared (to|with)|ano contra ano|o el ano (pasado|anterior))/.test(folded)) return null;
+  /* LA ESPECIE 14 DEL LIBRO NUEVO (2026-12-27): la «o» de
+   * «o el año pasado» se leía dentro de «entró el año
+   * pasado» («entr-o el año…») y la pregunta llana por el
+   * ingreso del año pasado se volvía una comparación sin
+   * segundo lado. La alternativa pide su frontera de
+   * palabra: la «o» suelta, no la última letra de «entró». */
+  if (!/(comparad|contra el ano|versus|vs\.|que el ano pasado|than last year|compared (to|with)|ano contra ano|\bo el ano (pasado|anterior))/.test(folded)) return null;
   if (!/(este ano|ano pasado|this year|last year)/.test(folded)) return null;
   const income = /gane|gano|ganad|ingres|entro|entraron|earned|earn|came in/.test(folded);
   const spend = /gaste|gasto|gastad|gastar|gastando|spent|spend|salio|salieron/.test(folded);

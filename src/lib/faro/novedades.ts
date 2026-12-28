@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1113",
+    date: "2026-12-28",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "El Asesor contesta el año que le pides, sin volverlo comparación",
+      en: "The Advisor answers the year you ask about, without turning it into a comparison",
+    },
+    points: {
+      es: [
+        "«¿Cuánto me entró el año pasado?» ya recibe el ingreso de ese año entero; la comparación con este año queda para cuando la pides: «¿gasté más este año o el año pasado?».",
+      ],
+      en: [
+        "“How much came in last year?” now gets that whole year's income; the comparison with this year stays for when you ask for it: “did I spend more this year or last year?”.",
+      ],
+    },
+  },
+  {
     version: "1.3.1112",
     date: "2026-12-28",
     level: "grande",
