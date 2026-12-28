@@ -11148,3 +11148,30 @@ vio mal al colocarlo el 2026-12-27.
   app por la puerta «camera»; la isla queda para
   «pick»), con su ENMIENDA DE CANON (1.3.1112).
 - Corrida: 8.064 pruebas y 10 fallos, el conjunto de siempre (cuatro especímenes en pie y las seis deudas de la 1047), con tipos en cero; la batería nueva del widget corre 7 de 7 sobre la copia de la corrida.
+
+## 1.3.1113 · 2026-12-28
+
+LA ESPECIE 14: EL AÑO LLANO. La pieza del
+Constructor, cerrada en su silla y remedida por
+el Corredor (los 8 turnos sirven el año pedido;
+campo con una distinta adjudicada, la C1324).
+
+- El defecto: la cerca de la comparación de años
+  leía la alternativa «o el año pasado» sin
+  frontera de palabra, y la «o» final de «entró»
+  la disparaba: «¿cuánto me entró el año pasado?»
+  se volvía una comparación sin segundo lado en
+  vez de la pregunta llana por el ingreso de ese
+  año.
+- La cura es una sola cerca en ask2.ts: la
+  alternativa gana su frontera («\bo el ano
+  (pasado|anterior)»), con el comentario de la
+  especie. La comparación pedida de verdad
+  («¿gasté más este año o el año pasado?») sigue
+  entrando por la misma puerta.
+- Composición en Canon: su delta de 8 líneas
+  aplicado a mano sobre el ask2 vivo, que ya
+  traía las especies 9 y 12-13 de su linaje; su
+  batería nueva (ano-llano.test.ts) entra entera
+  y da 2 de 2 en el árbol, con tipos en cero.
+- Corrida: 8.064 pruebas y 10 fallos, el conjunto de siempre (cuatro especímenes en pie y las seis deudas de la 1047), con tipos en cero; la batería nueva corre 2 de 2 sobre la copia de la corrida.
