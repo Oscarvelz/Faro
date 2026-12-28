@@ -11029,3 +11029,44 @@ sobre su foto del teléfono.
   pliegue284, captura370), como su paquete
   declaró, y ninguna cerca fija la rejilla.
 - Corrida: 8.064 pruebas y 10 fallos, el conjunto de siempre (cuatro especímenes en pie y las seis deudas de la 1047), con tipos en cero.
+
+## 1.3.1111 · 2026-12-28
+
+LA HUELLA QUE SE COLGABA SIN RED. El paquete de
+la línea Windows, de un defecto que Oscar vivió
+en su teléfono el 2026-12-27 y mandó asentar.
+
+- La causa: la petición automática de huella al
+  arrancar era una sola, y su promesa (nativeAuth)
+  no traía techo; si el aviso al teléfono se
+  perdía al iniciar (sin red, arranque más lento),
+  la respuesta nunca llegaba y la pantalla de
+  bloqueo esperaba en silencio para siempre.
+  Oscar la rescataba tocando la pantalla, que es
+  la segunda petición, la manual.
+- La cura, en dos archivos: en spa/main.tsx, la
+  pantalla de bloqueo gana un vigilante de la
+  petición (a los 2 segundos sin respuesta pide
+  otra vez sola; tocar en cualquier parte de la
+  pantalla, el faro incluido, pide al momento,
+  con una guarda de 1,2 segundos para que el dedo
+  y el clic del botón no dupliquen; a los 8
+  segundos sin respuesta la pantalla dice «No se
+  pudo confirmar. Intenta de nuevo.» y el botón
+  reintenta; una guarda de generación hace que
+  una petición reemplazada ya no pueda abrir ni
+  marcar error). Y en src/spa/native.ts,
+  nativeAuth gana un techo de 60 segundos, el de
+  WebAuthn, y contesta «no» en vez de silencio
+  sin fin.
+- Composición en Canon: portado a mano sobre el
+  árbol vivo, nunca por copias enteras de
+  archivo. native.ts difiere de la copia del
+  paquete en nada (su delta era el archivo
+  entero) y main.tsx queda como la copia del
+  paquete más la cura del arranque de la 1100,
+  que vive en otra región y queda intacta;
+  config.ts no se toca. Sus cercas vecinas dan
+  49 de 49 en el árbol (puerta, lockoffer,
+  desactivar), como su paquete declaró.
+- Corrida: 8.064 pruebas y 10 fallos, el conjunto de siempre (cuatro especímenes en pie y las seis deudas de la 1047), con tipos en cero.
