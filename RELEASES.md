@@ -10928,3 +10928,28 @@ medida del Corredor antes de viajar.
   batería de pares da 5 de 5 con las cifras
   nuevas.
 - Corrida: 8.064 pruebas y 10 fallos, el conjunto de siempre (cuatro especímenes en pie y las seis deudas de la 1047), con tipos en cero.
+
+## 1.3.1108 · 2026-12-27
+
+EL ASESOR YA CONTESTA POR TRIMESTRES Y POR EL
+AÑO PASADO. Las especies 12 y 13 del traslado,
+cerradas en la medida del Corredor antes de
+viajar.
+
+- «¿Cuánto gasté el trimestre pasado?» recibe la
+  cifra del trimestre entero, y «¿cuánto gasté en
+  octubre del año pasado?» recibe la de ese
+  octubre, no la de este año.
+- Su medida: los libros dieron 60 de 60
+  sirviendo su período; adversario idéntico; el
+  campo en una distinta adjudicada en su acta
+  (C0968, el nombre del trimestre con la misma
+  cifra).
+- Composición en Canon: su delta de ask2 (30
+  líneas contra su base, la 1099) por fusión de
+  tres vías sobre el árbol vivo, con el residuo
+  de solo 29 líneas añadidas y 1 quitada; su
+  batería nueva trimestre-ano.test.ts
+  (412506c4), 2 de 2 en el árbol. ask2 compuesto:
+  24aaf53c. Tipos en cero.
+- Corrida: 8.064 pruebas y 10 fallos, el conjunto de siempre (cuatro especímenes en pie y las seis deudas de la 1047), con tipos en cero.
