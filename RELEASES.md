@@ -10861,3 +10861,36 @@ en casa desde sus reglas y su vocabulario.
   el vecindario de la casa 629 de 629 y tipos en
   cero.
 - Corrida: 8.064 pruebas y 10 fallos, el conjunto de siempre (cuatro especímenes en pie y las seis deudas de la 1047), con tipos en cero.
+
+## 1.3.1106 · 2026-12-27
+
+EL ASESOR YA OYE TU CORRECCIÓN Y TU ANULACIÓN EN
+EL MISMO MENSAJE. Las especies 15 y 16 del
+traslado, cerradas en la medida del Corredor
+antes de viajar.
+
+- La corrección dentro del dictado: «gasté 200,
+  no, perdón, 300 en despensa» y «spent 200, i
+  mean 300» asientan solo la cifra corregida con
+  su concepto limpio; sin esta salida el dictado
+  asentaba las dos cifras como dos gastos.
+- La anulación pegada a su dictado: «gasté 300 en
+  despensa, no, olvídalo» y «spent 300 on
+  groceries, never mind» no asientan nada. La
+  cancelación como turno suelto sigue siendo de
+  la sesión, como siempre.
+- Su medida: el libro dio 36 de 36 borradores
+  idénticos al control canónico y 18 de 18 sin
+  asentar ni confirmar lo anulado; campo y
+  adversario en cero.
+- Composición en Canon: su relato por fusión de
+  tres vías contra su base (el relato de antes de
+  la especie 17), adjudicada por multiconjunto:
+  el compuesto conserva entero el delta de la
+  especie 17 y suma solo sus dos cercas; su
+  libreta por copia entera (su base era la
+  libreta viva, huella 662f9b32) y su batería
+  nueva correccion-anulacion.test.ts (c503744e),
+  3 de 3 en el árbol. relato compuesto: 2cbdcc39.
+  Tipos en cero.
+- Corrida: 8.064 pruebas y 10 fallos, el conjunto de siempre (cuatro especímenes en pie y las seis deudas de la 1047), con tipos en cero.
