@@ -11175,3 +11175,30 @@ campo con una distinta adjudicada, la C1324).
   batería nueva (ano-llano.test.ts) entra entera
   y da 2 de 2 en el árbol, con tipos en cero.
 - Corrida: 8.064 pruebas y 10 fallos, el conjunto de siempre (cuatro especímenes en pie y las seis deudas de la 1047), con tipos en cero; la batería nueva corre 2 de 2 sobre la copia de la corrida.
+
+## 1.3.1114 · 2026-12-28
+
+FRECUENCIA, la primera familia del frente 7 del
+relevo de Claude que pasa su segundo examen.
+
+- La pieza: canonFrecuencia reescribe la frase de
+  cada cuánto y cuántas veces a su pregunta
+  canónica y la corre por la misma puerta que las
+  demás piezas de la Casa; si calla, la frase
+  corre como siempre. Su enganche va el último de
+  la Casa, detrás del de fijos.
+- Su medida (segundo examen de la casa, 238
+  filas, sobre el árbol vivo): español bien 31 a
+  40, inglés 26 a 32; 22 respuestas distintas,
+  todas de su familia; 0 filas a peor; el
+  vecindario sensible dio 629 de 629 en su copia
+  y 474 de 474 en el árbol compuesto de Canon.
+  Declaradas en su nota: la fila S2-en-0252, que
+  pasa de silencio a la cuenta verdadera del
+  libro, y la F2-en-0169, muda por delta del
+  motor entre fotos, que la pieza no toma.
+- Composición en Canon por empalme: el bloque de
+  la pieza (49 líneas) y su enganche (12) sobre
+  el ask2 vivo; 62 líneas añadidas con el
+  separador, 0 quitadas.
+- Corrida: 8.064 pruebas y 10 fallos, el conjunto de siempre (cuatro especímenes en pie y las seis deudas de la 1047), con tipos en cero.
