@@ -62,6 +62,12 @@ export type FaroNativeBridge = {
   peekAsesorEntries?(): string;
   ackAsesorEntries?(idsJson: string): void;
   rechazarAsesorEntry?(id: string, razon: string): void;
+  /** La cola de PREGUNTAS del widget (Tiempo 2c): la misma entrega en dos fases —
+   *  peek mira las preguntas sin vaciarla y ack retira solo los ids ya recogidos
+   *  (contestados contra el libro o entregados en la caja del Asesor). Ausentes
+   *  en shells sin la tarjeta de preguntar. */
+  peekPreguntas?(): string;
+  ackPreguntas?(idsJson: string): void;
   /** Ola 8 (1.3.388): la billetera por notificaciones — el estado real del permiso de escucha
    *  (del sistema: "granted" | "denied"), la puerta a la pantalla del sistema que lo concede,
    *  la elección de la página (interruptor + apps, JSON {on, apps}) que la cáscara obedece, y

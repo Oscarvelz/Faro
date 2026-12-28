@@ -11,24 +11,15 @@ import androidx.core.content.FileProvider
 import java.io.File
 
 /**
- * 1.3.408: la cámara del widget. El tercer botón de la cabecera («Fotografiar
- * un recibo») levanta esta actividad-isla, que no tiene interfaz propia: abre
- * la cámara del teléfono (ACTION_IMAGE_CAPTURE; como el manifiesto declara
- * CAMERA para el visor de Faro, Android exige concederlo también aquí y la
- * isla lo pide primero) con la foto destinada a la carpeta `camera/` de la
- * caché (la ruta que file_paths.xml ya expone por FileProvider).
+ * La puerta «Imágenes» del widget del Asesor entra por esta isla con la
+ * data «pick»: el selector del teléfono elige la imagen y la entrega
+ * sigue el camino de la foto, sin permiso de cámara.
  *
- * Al volver con foto, la entrega a MainActivity por la puerta de siempre —
- * ACTION_SEND con la imagen — marcada con la pista «receipt»: la bandeja la
- * recibe como cualquier foto compartida, pero la página la abre DIRECTA en
- * el escaneo de recibos (sin preguntar «¿qué es?»), porque este botón ya lo
- * dijo. Ahí la foto se procesa (OCR) y cae en la preview de revisión de
- * siempre: verificar, corregir, elegir categoría, poner la nota — y nada se
- * guarda hasta que él confirma, como en toda la Captura Inteligente.
- *
- * Sin foto (canceló, o el teléfono no tiene cámara): se cierra en silencio.
- * Vive en su propia tarea (taskAffinity=""), como la tarjeta rápida: nunca
- * arrastra la app entera detrás.
+ * Su mitad de cámara (ACTION_IMAGE_CAPTURE) quedó retirada el
+ * 2026-12-27 por orden de Oscar: la puerta «Cámara» del widget abre
+ * ahora la cámara PROPIA de Faro (el visor del escáner, en la app),
+ * porque Faro ya tiene la suya y la del teléfono sobraba. El código
+ * de la foto queda como estaba, sin llamadores desde los widgets.
  */
 class CapturePhotoActivity : Activity() {
 

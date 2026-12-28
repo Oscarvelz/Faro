@@ -50,6 +50,28 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1112",
+    date: "2026-12-28",
+    level: "grande",
+    topic: "asesor",
+    title: {
+      es: "El widget del Asesor ya contesta preguntas",
+      en: "The Advisor widget now answers questions",
+    },
+    points: {
+      es: [
+        "Desde el widget ahora puedes preguntar sin abrir la app: toca Preguntar, escribe o dicta tu pregunta, y la respuesta del Asesor aparece en la tarjeta.",
+        "Si tu pregunta necesita una aclaración, no se pierde: entra sola a la caja del Asesor dentro de la app, lista para seguirla allí.",
+        "La tarjeta ya no enseña «null» cuando un dato falta, y la torre se dibuja solo cuando cabe entera en su celda; la cámara del widget abre la cámara propia de Faro.",
+      ],
+      en: [
+        "From the widget you can now ask without opening the app: tap Ask, write or dictate your question, and the Advisor's answer appears on the card.",
+        "If your question needs a clarification, it is not lost: it lands on its own in the Advisor box inside the app, ready to continue there.",
+        "The card no longer shows “null” when a figure is missing, and the tower now draws only when it fits whole in its cell; the widget's camera opens Faro's own camera.",
+      ],
+    },
+  },
+  {
     version: "1.3.1111",
     date: "2026-12-28",
     level: "menor",

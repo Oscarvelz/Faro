@@ -139,6 +139,13 @@
         <activity android:name=".PendientesActivity" android:exported="false"
             android:theme="@android:style/Theme.Translucent.NoTitleBar"
             android:excludeFromRecents="true" android:taskAffinity="" />
+        <!-- Tiempo 2c: la tarjeta de preguntar del Asesor (escribir o
+             dictar sin abrir la app). La levanta la pastilla de la torre;
+             su pregunta espera en la cola de preguntas del shell. -->
+        <activity android:name=".PreguntarActivity" android:exported="false"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:excludeFromRecents="true" android:taskAffinity=""
+            android:windowSoftInputMode="stateVisible|adjustResize" />
         <!-- La hoja del icono de un vencimiento: la levanta el toque en el
              icono de una fila del widget premium. -->
         <activity android:name=".IconoActivity" android:exported="false"

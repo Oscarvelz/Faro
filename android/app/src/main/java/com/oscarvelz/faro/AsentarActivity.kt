@@ -122,7 +122,7 @@ class AsentarActivity : Activity() {
             setImageResource(if (oscuro) R.drawable.ic_w_compass else R.drawable.ic_w_compass_claro)
         }, LinearLayout.LayoutParams(dp(32), dp(32)))
         head.addView(TextView(this).apply {
-            text = snap?.asesor?.name ?: if (en) "Faro Advisor" else "Asesor de Faro"
+            text = if (en) "Faro Advisor" else "Asesor de Faro"
             textSize = 19f
             setTypeface(typeface, Typeface.BOLD)
             setTextColor(ink)

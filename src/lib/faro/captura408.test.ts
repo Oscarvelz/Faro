@@ -30,9 +30,15 @@ describe("408 · la cámara del widget", () => {
     assert.ok(head.includes("@drawable/w_btn_cam") && head.includes("@drawable/w_ic_cam"), "su placa y su glifo propios");
     assert.ok(head.includes("@string/w_add_cam"), "su nombre accesible");
   });
-  it("el botón levanta la actividad-isla de la cámara, no la app entera", () => {
+  // ENMIENDA DE CANON (1.3.1112): el paquete del widget de la línea
+  // Windows cambió esta puerta por orden de Oscar: el botón de cámara
+  // del widget ya no levanta la actividad-isla, abre la app por la
+  // puerta «camera» y la cámara propia de Faro; la isla queda solo
+  // para la puerta «pick», declarada como antes. La cerca se re-fija
+  // a la puerta nueva y guarda la isla en su sitio.
+  it("el botón abre la app por la puerta de la cámara, y la isla queda para «pick»", () => {
     assert.ok(widgets.includes("fun cameraIntent"), "el intent de la cámara existe");
-    assert.ok(widgets.includes("CapturePhotoActivity::class.java"), "apunta a la isla");
+    assert.ok(widgets.includes('openIntent(ctx, "camera")'), "apunta a la puerta de la cámara propia");
     assert.ok(widgets.includes("v.setOnClickPendingIntent(R.id.w_add_cam, FaroWidgets.cameraIntent(ctx))"), "hero() lo conecta");
     assert.ok(manifest.includes('android:name=".CapturePhotoActivity"'), "la isla está declarada");
     assert.ok(manifest.includes('android:taskAffinity=""'), "vive en su propia tarea");

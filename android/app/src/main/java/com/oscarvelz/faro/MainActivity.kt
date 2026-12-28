@@ -844,6 +844,20 @@ class MainActivity : Activity() {
             AsesorCola.rechazar(applicationContext, id, razon)
         }
 
+        /** La cola de preguntas (Tiempo 2c): la misma entrega en dos
+         *  fases que la de asientos — peek mira sin vaciar y ack retira
+         *  solo los ids que la página confirma recogidos (contestados
+         *  contra el libro vivo o entregados en la caja del Asesor). */
+        @JavascriptInterface fun peekPreguntas(): String {
+            if (!trusted) return ""
+            return AsesorPreguntas.peek(applicationContext)
+        }
+
+        @JavascriptInterface fun ackPreguntas(idsJson: String) {
+            if (!trusted) return
+            AsesorPreguntas.ack(applicationContext, idsJson)
+        }
+
         @JavascriptInterface fun sharedClear() {
             if (!trusted) return
             shareHint = null

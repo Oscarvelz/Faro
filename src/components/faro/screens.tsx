@@ -3486,6 +3486,19 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
     doorN.current += 1;
     setDoor({ which, n: doorN.current, rect });
   }
+  // La cámara del widget (2026-12-27): la puerta «Cámara» de la torre
+  // y el botón de cámara de los widgets viejos abren la app con el
+  // destino «camera» y el anfitrión del widget pide la puerta del
+  // escáner por este evento — la cámara que se abre es la PROPIA de
+  // Faro (el visor de ScanEntry), nunca la del teléfono. fireDoor solo
+  // toca estados y refs estables, así que la escucha nace una vez.
+  const fireDoorRef = useRef(fireDoor);
+  fireDoorRef.current = fireDoor;
+  useEffect(() => {
+    const open = () => fireDoorRef.current("scan", "out");
+    window.addEventListener("faro-open-scan", open);
+    return () => window.removeEventListener("faro-open-scan", open);
+  }, []);
   // 1.3.350: the swipe watch, shared by corner() and cornerDue() — a finger
   // that leaves the button by a clear margin (30 px, any direction) fires the
   // slot's destination at once and swallows the tap that would follow. Only

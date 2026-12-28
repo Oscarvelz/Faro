@@ -35,7 +35,8 @@ import type { Lang, LedgerState } from "./types";
 export type WidgetGo =
   | "desk" | "pagos" | "cobros" | "add-in" | "add-out" | "tools" | "stats" | "asesor"
   | "income" | "fixed" | "variable" | "shops" | "subs"
-  | "vault-save" | "vault-meta" | "vault-retiro" | "vault-emergencia" | "vault-owed" | "vault-owe" | "vault-loans";
+  | "vault-save" | "vault-meta" | "vault-retiro" | "vault-emergencia" | "vault-owed" | "vault-owe" | "vault-loans"
+  | "camera";
 
 export type WidgetDue = { name: string; kind: "cuota" | "card" | "loan"; on: string; amt: number | null; go: WidgetGo };
 /** El juicio del patrón de ritmo (1.3.248): la lectura de patron.ts tal cual, en

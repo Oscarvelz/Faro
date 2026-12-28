@@ -120,7 +120,9 @@ data class AsesorFace(
             val vista = ctx.getSharedPreferences("faro-widget", Context.MODE_PRIVATE)
                 .getString("aresp_vista", "") ?: ""
             val f = de(snap, mode, appWidgetId, LocalDate.now(), vista)
-            return if (f.kind == DATA && AsesorCola.amanecidoSinCaer(ctx)) f.copy(luciernaga = true) else f
+            // La luciérnaga vigila las dos colas: un asiento sin caer
+            // (2a) o una pregunta sin contestar (2c) que amanecieron.
+            return if (f.kind == DATA && (AsesorCola.amanecidoSinCaer(ctx) || AsesorPreguntas.amanecidoSinCaer(ctx))) f.copy(luciernaga = true) else f
         }
 
         /** La cara contra un hoy dado: la medianoche se prueba aquí, con
@@ -131,7 +133,11 @@ data class AsesorFace(
                 return AsesorFace(SIN_FOTO, false, "Asesor de Faro", mode, "", null, null, null, "asesor", null, null, "", appWidgetId)
             }
             val en = snap.en
-            val name = snap.asesor?.name ?: if (en) "Faro Advisor" else "Asesor de Faro"
+            // El encabezado del widget dice el nombre dado: «Asesor de
+            // Faro» (orden de Oscar, 2026-12-27), traducido como la casa
+            // ya lo traduce («Faro Advisor» en inglés). Ni el nombre
+            // puesto en la app ni un null entran en la cabecera.
+            val name = if (en) "Faro Advisor" else "Asesor de Faro"
             if (mode == AsesorMode.LOCK && snap.lock) {
                 return AsesorFace(CON_LLAVE, en, name, mode, "", null, null, null, "asesor", null, null, "", appWidgetId)
             }
@@ -240,10 +246,17 @@ fun Cara(face: AsesorFace) {
     val size = LocalSize.current
     val dark = (LocalContext.current.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) != Configuration.UI_MODE_NIGHT_NO
     val p = paleta(dark)
+    // La cara se elige por ENCAJE, no por orden de llegada (Oscar,
+    // 2026-12-27, sobre su foto al colocar el widget: la torre salía
+    // recortada en una celda ancha y corta — la etiqueta asomaba y la
+    // cifra quedaba bajo el borde de la celda): la torre solo se
+    // compone cuando su corte corto cabe entero, la cifra cuando el
+    // suyo cabe, y todo lo demás es la barra, que es la cara de una
+    // fila y cabe en cualquier celda de esa altura.
     when {
-        size.height <= 60.dp -> Barra(face, p)
-        size.width <= 200.dp -> Cifra(face, p)
-        else -> Torre(face)
+        size.height >= 218.dp && size.width > 200.dp -> Torre(face)
+        size.height >= 120.dp && size.width <= 200.dp -> Cifra(face, p)
+        else -> Barra(face, p)
     }
 }
 
@@ -470,6 +483,17 @@ private fun openGo(ctx: Context, go: String): Intent =
 private fun islaIntent(ctx: Context, cual: String): Intent =
     Intent(ctx, CapturePhotoActivity::class.java)
         .setData(Uri.parse("faro-widget://$cual"))
+        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+
+/** La puerta de preguntar (Tiempo 2c, 2026-12-27): la tarjeta de
+ *  preguntar del shell — escribir o dictar sin abrir la app. El
+ *  micrófono es su propia zona de toque: levanta la misma tarjeta con
+ *  el dictado armado. */
+private fun preguntarIntent(ctx: Context, appWidgetId: Int, dictar: Boolean): Intent =
+    Intent(ctx, PreguntarActivity::class.java)
+        .setData(Uri.parse("faro-widget://preguntar/$appWidgetId/${if (dictar) "voz" else "texto"}"))
+        .putExtra(PreguntarActivity.EXTRA_WIDGET, appWidgetId)
+        .putExtra(PreguntarActivity.EXTRA_DICTAR, dictar)
         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
 
 @Composable
@@ -817,34 +841,53 @@ private fun QuedaRow(face: AsesorFace, p: Paleta, conCifra: Boolean) {
     }
 }
 
-/** La barra de pregunta: una píldora entera, con su micrófono dentro. */
+/**
+ * La barra de pregunta: una píldora entera, con su micrófono dentro.
+ * Desde el Tiempo 2c (Oscar, 2026-12-27: «¿qué es el widget si me
+ * obliga a abrir la app?») la pastilla ya no es una puerta a la app:
+ * su cuerpo levanta la tarjeta de preguntar del shell y el micrófono,
+ * en su propia zona de toque, la levanta con el dictado armado. La
+ * pregunta se guarda en la cola y la respuesta vuelve a esta torre
+ * en su cara de respuesta, como las de la app.
+ */
 @Composable
 private fun AskPill(face: AsesorFace, p: Paleta) {
     val ctx = LocalContext.current
     Box(
         modifier = GlanceModifier.fillMaxWidth().height(42.dp).background(ImageProvider(p.askOutBg))
-            .padding(1.dp)
-            .clickable(actionStartActivity(openGo(ctx, "asesor"))),
+            .padding(1.dp),
     ) {
         Box(
             modifier = GlanceModifier.fillMaxSize().background(ImageProvider(p.askInBg)),
             contentAlignment = Alignment.CenterStart,
         ) {
             Row(
-                modifier = GlanceModifier.fillMaxWidth().padding(start = 13.dp, end = 14.dp),
+                modifier = GlanceModifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(
-                    text = if (face.en) "How can I help you?" else "¿Cómo puedo ayudarte?",
-                    style = TextStyle(color = ColorProvider(p.muted), fontSize = 13.5.sp),
-                    modifier = GlanceModifier.defaultWeight(),
-                )
-                Image(
-                    provider = ImageProvider(R.drawable.ic_w_mic),
-                    contentDescription = null,
-                    modifier = GlanceModifier.size(17.dp),
-                    colorFilter = ColorFilter.tint(ColorProvider(p.amber)),
-                )
+                Box(
+                    modifier = GlanceModifier.defaultWeight().height(40.dp)
+                        .clickable(actionStartActivity(preguntarIntent(ctx, face.appWidgetId, false))),
+                    contentAlignment = Alignment.CenterStart,
+                ) {
+                    Text(
+                        text = if (face.en) "How can I help you?" else "¿Cómo puedo ayudarte?",
+                        style = TextStyle(color = ColorProvider(p.muted), fontSize = 13.5.sp),
+                        modifier = GlanceModifier.padding(start = 13.dp),
+                    )
+                }
+                Box(
+                    modifier = GlanceModifier.width(44.dp).height(40.dp)
+                        .clickable(actionStartActivity(preguntarIntent(ctx, face.appWidgetId, true))),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Image(
+                        provider = ImageProvider(R.drawable.ic_w_mic),
+                        contentDescription = if (face.en) "Ask by voice" else "Preguntar por voz",
+                        modifier = GlanceModifier.size(17.dp),
+                        colorFilter = ColorFilter.tint(ColorProvider(p.amber)),
+                    )
+                }
             }
         }
     }
@@ -855,7 +898,7 @@ private fun AskPill(face: AsesorFace, p: Paleta) {
 private fun PuertasDia(face: AsesorFace, p: Paleta) {
     val ctx = LocalContext.current
     Row(modifier = GlanceModifier.fillMaxWidth()) {
-        Puerta(face, p, R.drawable.ic_w_camera, if (face.en) "Camera" else "Cámara", islaIntent(ctx, "camera"), GlanceModifier.defaultWeight())
+        Puerta(face, p, R.drawable.ic_w_camera, if (face.en) "Camera" else "Cámara", openGo(ctx, "camera"), GlanceModifier.defaultWeight())
         Spacer(GlanceModifier.width(8.dp))
         Puerta(face, p, R.drawable.ic_w_image, if (face.en) "Images" else "Imágenes", islaIntent(ctx, "pick"), GlanceModifier.defaultWeight())
     }

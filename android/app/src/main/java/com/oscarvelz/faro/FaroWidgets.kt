@@ -77,7 +77,23 @@ object FaroWidgets {
         for (id in phone) m.updateAppWidget(id, Render.phone(ctx, m, id))
         for (id in panel) m.updateAppWidget(id, Render.panel(ctx, m, id))
         for (id in dues) m.updateAppWidget(id, Render.duesWidget(ctx, m, id))
-        if (phone.isNotEmpty() || panel.isNotEmpty() || dues.isNotEmpty()) scheduleMidnight(ctx)
+        // La torre del Asesor es Glance y no cuelga de ningún proveedor
+        // RemoteViews: sin este redibujo su única renovación era una
+        // foto nueva, y la cara amanecía congelada en el día anterior
+        // (los días que quedan, la hora, la puerta de «Sin dato») hasta
+        // que Faro se abría (Oscar, 2026-12-27: que el widget actualice
+        // su información de forma automática). El tick de medianoche y
+        // el arranque ya pasan por aquí, así que la torre rueda con
+        // ellos: se redibuja contra el hoy del sistema, con la foto
+        // guardada — la cifra de ayer jamás se pinta como la de hoy,
+        // porque la cara juzga la frescura contra el día en curso.
+        runCatching { kotlinx.coroutines.runBlocking { AsesorWidget().updateAll(ctx) } }
+        val torre = runCatching {
+            kotlinx.coroutines.runBlocking {
+                androidx.glance.appwidget.GlanceAppWidgetManager(ctx).getGlanceIds(AsesorWidget::class.java)
+            }
+        }.getOrDefault(emptyList())
+        if (phone.isNotEmpty() || panel.isNotEmpty() || dues.isNotEmpty() || torre.isNotEmpty()) scheduleMidnight(ctx)
     }
 
     /** Redraws one widget instance (the configure screen saves and refreshes just that one). */
@@ -119,16 +135,13 @@ object FaroWidgets {
         return PendingIntent.getActivity(ctx, sign.hashCode(), i, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
     }
 
-    /** 1.3.408: la cámara del widget — el tercer botón de la cabecera. Levanta
-     *  CapturePhotoActivity (una isla sin interfaz, como la tarjeta rápida):
-     *  la cámara del teléfono hace la foto y la foto entra por la bandeja de
-     *  siempre como un recibo, directa a su preview de revisión. */
-    fun cameraIntent(ctx: Context): PendingIntent {
-        val i = Intent(ctx, CapturePhotoActivity::class.java)
-            .setData(Uri.parse("faro-widget://camera"))
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        return PendingIntent.getActivity(ctx, "camera".hashCode(), i, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
-    }
+    /** La cámara de los widgets: desde el 2026-12-27 abre la cámara
+     *  PROPIA de Faro (el visor del escáner de recibos, en la app),
+     *  por la puerta «camera» de siempre — antes levantaba la cámara
+     *  del teléfono (la isla de CapturePhotoActivity), y Oscar lo
+     *  retiró: «faro tiene su propia cámara». La isla queda solo para
+     *  la puerta de Imágenes de la torre, que es un selector. */
+    fun cameraIntent(ctx: Context): PendingIntent = openIntent(ctx, "camera")
 }
 
 /**
@@ -385,20 +398,46 @@ class Snap(
             curs = (o.optJSONArray("curs")?.let { a -> (0 until a.length()).mapNotNull { a.optString(it).takeIf { s -> s.isNotEmpty() } } } ?: emptyList()),
             pace = o.optJSONObject("pace")?.let { Pace(it.optString("status"), it.optString("verdict"), it.optLong("spent"), it.optLong("expected"), it.optLong("projected"), it.optLong("income")) },
             spent = if (o.has("spent")) o.optLong("spent") else o.optLong("spend"),
-            asesor = if (!o.has("day") && !o.has("asesorName") && !o.has("respuesta")) null else AsesorSnap(
-                name = o.optString("asesorName").ifBlank { null },
-                dueName = o.optJSONObject("day")?.optJSONObject("due")?.optString("name")?.ifBlank { null },
-                dueOn = o.optJSONObject("day")?.optJSONObject("due")?.optString("on")?.ifBlank { null },
-                dueRel = o.optJSONObject("day")?.optJSONObject("due")?.optString("rel")?.ifBlank { null },
-                dueAmt = o.optJSONObject("day")?.optJSONObject("due")?.let { if (it.isNull("amt")) null else it.optLong("amt") },
-                topName = o.optJSONObject("day")?.optJSONObject("yTop")?.optString("name")?.ifBlank { null },
-                topAmt = o.optJSONObject("day")?.optJSONObject("yTop")?.let { if (it.isNull("amt")) null else it.optLong("amt") },
-                respQ = o.optJSONObject("respuesta")?.optString("q")?.ifBlank { null },
-                respVerdict = o.optJSONObject("respuesta")?.optString("verdict")?.ifBlank { null },
-                respNote = o.optJSONObject("respuesta")?.optString("note") ?: "",
-                respAt = o.optJSONObject("respuesta")?.optString("at") ?: "",
-            ),
+            asesor = if (!o.has("day") && !o.has("asesorName") && !o.has("respuesta")) null else {
+                val dayO = o.optJSONObject("day")
+                val dueO = dayO?.optJSONObject("due")
+                val topO = dayO?.optJSONObject("yTop")
+                val respO = o.optJSONObject("respuesta")
+                AsesorSnap(
+                    name = strN(o, "asesorName"),
+                    dueName = strN(dueO, "name"),
+                    dueOn = strN(dueO, "on"),
+                    dueRel = strN(dueO, "rel"),
+                    dueAmt = dueO?.let { if (it.isNull("amt")) null else it.optLong("amt") },
+                    topName = strN(topO, "name"),
+                    topAmt = topO?.let { if (it.isNull("amt")) null else it.optLong("amt") },
+                    respQ = strN(respO, "q"),
+                    respVerdict = strN(respO, "verdict"),
+                    respNote = strV(respO, "note"),
+                    respAt = strV(respO, "at"),
+                )
+            },
         )
+
+        /** org.json devuelve la CADENA «null» por un null de JSON
+         *  (optString no lo distingue de un texto): el nombre del
+         *  Asesor sin poner llegaba a la torre como el texto «null»
+         *  (Oscar, 2026-12-27, con su libro vacío). Toda cadena del
+         *  bloque del Asesor pasa por aquí: ausente, JSON null, la
+         *  cadena «null» o blanca es «sin dato», nunca un texto. */
+        private fun strN(o: JSONObject?, k: String): String? {
+            if (o == null || !o.has(k) || o.isNull(k)) return null
+            val s = o.optString(k)
+            return s.ifBlank { null }?.takeIf { it != "null" }
+        }
+
+        /** La gemela con cadena vacía de caída (la nota y la hora de
+         *  la respuesta): el «null» de org.json tampoco es un texto. */
+        private fun strV(o: JSONObject?, k: String): String {
+            if (o == null || !o.has(k) || o.isNull(k)) return ""
+            val s = o.optString(k)
+            return if (s == "null") "" else s
+        }
     }
 }
 

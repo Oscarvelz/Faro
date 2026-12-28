@@ -287,9 +287,14 @@ test("346 · el anuncio: una sola tarjeta, la grande más nueva sin ver", () => 
   // foto a foto el 2026-12-26 y portado a Canon cura
   // por cura) también nace GRANDE: la grande más
   // nueva pasa a ser la 1109.
-  assert.equal(announcementFor("1.3.344", FARO_VERSION)?.version, "1.3.1109");
+  // ENMIENDA 1.3.1112: la 1112 (el widget del Asesor
+  // con sus cinco curas, el paquete de la línea
+  // Windows portado a Canon cura por cura) también
+  // nace GRANDE: la grande más nueva pasa a ser la
+  // 1112.
+  assert.equal(announcementFor("1.3.344", FARO_VERSION)?.version, "1.3.1112");
   // Desde la 342 (menor): la grande más nueva del tramo es una sola, no una pila.
-  assert.equal(announcementFor("1.3.342", FARO_VERSION)?.version, "1.3.1109");
+  assert.equal(announcementFor("1.3.342", FARO_VERSION)?.version, "1.3.1112");
   // El tramo (seen, current] no incluye lo ya visto ni lo futuro.
   const tramo = newsBetween("1.3.340", "1.3.344").map((n) => n.version);
   assert.deepEqual(tramo, ["1.3.344", "1.3.343", "1.3.342"]);

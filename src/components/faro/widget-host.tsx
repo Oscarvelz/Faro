@@ -37,13 +37,15 @@ import { lastUser } from "@/spa/cloud";
 import { lockCredential } from "@/spa/lock";
 import { personalGet, personalSet, sampleOn, sealedOn, stageOn } from "@/lib/faro/samplemode";
 import { packKeyOf, packLedgerOk } from "@/lib/faro/packguard";
-import type { LedgerState, WidgetPin } from "@/lib/faro/types";
+import type { AskEntry, LedgerState, WidgetPin } from "@/lib/faro/types";
 import { todayIso } from "@/lib/faro/loans";
 import { buildWidgetSnapshot, parseWidgetPushRecord, widgetHide, WIDGET_HIDE_KEY, WIDGET_LASTPUSH_KEY, type WidgetGo, type WidgetPushRecord } from "@/lib/faro/widget";
 import { advisorNameOf } from "@/lib/faro/advisorname";
 import { useFaroUser } from "@/spa/gates";
 import { hasStorePin, hasWidgetPin, ingestQuick, parseQuickEntries, pinGroups, searchPinCandidates, toggleStorePin, toggleWidgetPin, type PinCandidate, type QuickEntry } from "@/lib/faro/quickadd";
 import { ingestAsesor, parseAsesorEntries } from "@/lib/faro/asesorcola";
+import { appendEntry } from "@/lib/faro/askrecord";
+import { answerWidgetPregunta, parseWidgetPreguntas } from "@/lib/faro/widgetask";
 import { NOTICE_SENDERS, interpretNotices, parseNotices } from "@/lib/faro/notices";
 import { addDrafts } from "@/lib/faro/drafts";
 import { uid } from "@/lib/faro/money";
@@ -87,6 +89,7 @@ function verdictFields(v: string | undefined): { sent: boolean; why?: "shell"; s
 
 export const WIDGET_PLACES: Record<WidgetGo, GoLike> = {
   desk: { screen: "desk" },
+  camera: { screen: "desk" },
   pagos: { screen: "desk", lens: "debt" },
   cobros: { screen: "cobros" },
   "add-in": { screen: "desk" },
@@ -116,6 +119,7 @@ export const WIDGET_PLACES: Record<WidgetGo, GoLike> = {
  *  encontraba nada y la caída no habría tenido explicación propia.) */
 export const WIDGET_TOPICS: Record<WidgetGo, string> = {
   desk: "widget-android",
+  camera: "escanear",
   pagos: "pagos",
   cobros: "cobros",
   "add-in": "widget-android",
@@ -163,9 +167,24 @@ function pressCorner(anchor: "desk-plus" | "desk-minus") {
   window.setTimeout(step, 160);
 }
 
+/** La puerta «Cámara» del widget (2026-12-27): pide la puerta del
+ *  escáner de Central por su evento hasta que el visor propio aparece
+ *  (Central monta al llegar; el evento sin escucha se pierde, así que
+ *  se repite, como pressCorner reintenta su toque). La cámara que se
+ *  abre es la de Faro, nunca la del teléfono. */
+function pressScanDoor() {
+  const t0 = Date.now();
+  const step = () => {
+    if (document.querySelector(".scn-cam, .scn-sheet")) return;
+    window.dispatchEvent(new Event("faro-open-scan"));
+    if (Date.now() - t0 < 4000) window.setTimeout(step, 300);
+  };
+  window.setTimeout(step, 160);
+}
+
 export default function WidgetHost() {
   const { session, lang, goTopic, commit, userId } = useFaroRoot();
-  const { has } = useFaro();
+  const { has, names, key } = useFaro();
   // El nombre del Asesor vive en la cuenta: la foto del widget del Asesor
   // lo lleva para su cabecera (widget.ts, asesorName).
   const faroUser = useFaroUser();
@@ -281,6 +300,8 @@ export default function WidgetHost() {
       goTopic((WIDGET_TOPICS as Record<string, string>)[go] ?? "widget-android", place);
       if (go === "add-in") pressCorner("desk-plus");
       if (go === "add-out") pressCorner("desk-minus");
+      // La cámara del widget abre el visor propio de Faro sobre Central.
+      if (go === "camera") pressScanDoor();
       // El widget del Asesor cae en su caja con el campo enfocado: abrir el
       // Asesor es caer en la pregunta, no en la página que la contiene.
       if (go === "asesor") focusAsk();
@@ -371,6 +392,69 @@ export default function WidgetHost() {
       document.removeEventListener("visibilitychange", onVis);
     };
   }, [hasSession, commit, lang]);
+
+  // La cola de PREGUNTAS del widget (Tiempo 2c): la pregunta se hizo
+  // sin abrir la app y aquí se recoge, por el mismo protocolo en dos
+  // fases. Cada pregunta se contesta contra el libro vivo con el motor
+  // de la caja y su intercambio se escribe en el registro; la foto que
+  // el anfitrión empuja después lleva la respuesta a la torre. Lo que
+  // el motor no puede contestar sin la persona (una aclaración, una
+  // abstención) no se finge contestado: la pregunta se siembra en la
+  // caja del Asesor — que la instala y la envía como si la hubiera
+  // escrito allí — y también se confirma, porque ya está en sus manos.
+  // Con la app sellada o en modo de ejemplo no se recoge: la cola
+  // espera al libro real, como las demás.
+  useEffect(() => {
+    const n = native();
+    if (!n?.peekPreguntas || !hasSession) return;
+    const seedInBox = (q: string) => {
+      goTopic("asesor", { screen: "advice" });
+      const t0 = Date.now();
+      const step = () => {
+        if (document.querySelector('[data-anchor="ask-input"]')) {
+          window.dispatchEvent(new CustomEvent("faro-ask-seed", { detail: q }));
+          return;
+        }
+        if (Date.now() - t0 < 4000) window.setTimeout(step, 300);
+      };
+      window.setTimeout(step, 200);
+    };
+    const drain = () => {
+      if (sealedOn() || sampleOn()) return;
+      try {
+        const qs = parseWidgetPreguntas(n.peekPreguntas?.() ?? "");
+        if (!qs.length) return;
+        const liveS = sessionLive.current;
+        if (!liveS) return;
+        const done: string[] = [];
+        const entries: AskEntry[] = [];
+        const seeds: string[] = [];
+        for (const p of qs) {
+          const entry = answerWidgetPregunta(liveS.ledger, key, lang, names, p.q, new Date());
+          if (entry) entries.push(entry); else seeds.push(p.q);
+          done.push(p.id);
+        }
+        if (entries.length) {
+          commit((s) => entries.reduce((st, e) => appendEntry(st, e), s), lang === "en" ? "Widget question" : "Pregunta del widget");
+        }
+        if (done.length) n.ackPreguntas?.(JSON.stringify(done));
+        if (entries.length) window.dispatchEvent(new Event(WIDGET_REFRESH));
+        for (const q of seeds) seedInBox(q);
+      } catch { /* la cola espera a la próxima recogida */ }
+    };
+    drain();
+    const onVis = () => { if (document.visibilityState === "visible") drain(); };
+    window.addEventListener("faronative-open", drain);
+    window.addEventListener("faronative-resume", drain);
+    window.addEventListener("focus", drain);
+    document.addEventListener("visibilitychange", onVis);
+    return () => {
+      window.removeEventListener("faronative-open", drain);
+      window.removeEventListener("faronative-resume", drain);
+      window.removeEventListener("focus", drain);
+      document.removeEventListener("visibilitychange", onVis);
+    };
+  }, [hasSession, commit, lang, names, key, goTopic]);
 
   // La billetera por notificaciones (Ola 8, 1.3.388): la cáscara guarda los avisos de las
   // apps elegidas en su cola y aquí se recogen por el camino de la familia — el intérprete
