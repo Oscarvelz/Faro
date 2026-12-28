@@ -10800,3 +10800,33 @@ frente cierra entero.
   ask2 compuesto: d0e7f92a. En el árbol: el
   vecindario de la casa 629 de 629 y tipos en cero.
 - Corrida: 8.064 pruebas y 10 fallos, el conjunto de siempre (cuatro especímenes en pie y las seis deudas de la 1047), con tipos en cero.
+
+## 1.3.1104 · 2026-12-27
+
+EL ASESOR YA ENTIENDE EL MONTO DICTADO A TROZOS.
+La especie 17 del traslado, cerrada en la medida
+del Corredor antes de viajar.
+
+- En ask2, tras la centena la conjunción también
+  trae la decena: «a hundred and eighty» y
+  «doscientos y ochenta» ya no se parten en dos
+  montos; y la cola de centavos hablada se lee
+  entera: «twenty five fifty» asienta 25.50, no un
+  segundo número que parte el monto.
+- En relato, el tramo del monto abraza los trozos
+  que la especie nombra, de modo que «gasté 2 mil
+  300 en despensa» y «gasté mil 200 en gasolina»
+  asientan la cifra entera con su concepto.
+- Su medida: el libro dio 36 de 36 borradores
+  idénticos al control canónico; campo y
+  adversario en cero; la ganancia T1 de la especie
+  confirmada en la remedición.
+- Composición en Canon: sus dos inserciones de
+  ask2 aplicadas a mano sobre el vivo (15 líneas,
+  la zona de parseWordNumber no la toca ningún
+  asiento anterior), su relato por copia entera
+  (su base era el relato vivo, huella 1c221046) y
+  su batería nueva trozos.test.ts (96ec777f), 3 de
+  3 en el árbol. ask2 compuesto: 36db2576. Tipos
+  en cero.
+- Corrida: 8.064 pruebas y 10 fallos, el conjunto de siempre (cuatro especímenes en pie y las seis deudas de la 1047), con tipos en cero.
