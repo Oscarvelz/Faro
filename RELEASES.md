@@ -11002,3 +11002,30 @@ por cura.
   de esta ola, saveNum, en sus dos formas, con su
   razón y su comentario fechado.
 - Corrida: 8.064 pruebas y 10 fallos, el conjunto de siempre (cuatro especímenes en pie y las seis deudas de la 1047), con tipos en cero. La primera corrida (red1109) cazó dos fallos de esta ola, la puerta del Manual sin tema con lugar y el sitio saveNum sin clasificar; curados los dos, la corrida buena es la red1109b.
+
+## 1.3.1110 · 2026-12-28
+
+EL CALENDARIO QUEDA SIN REJILLA. El paquete de la
+línea Windows, por orden de Oscar del 2026-12-27
+sobre su foto del teléfono.
+
+- Las dos reglas de la rejilla leve que entraron
+  a prueba en la 1.3.1086 (el marco de la parrilla
+  y el de cada celda, en styles.css) se borran
+  enteras y el comentario de la casa queda
+  actualizado: probada el 2026-12-26, retirada el
+  2026-12-27. Los días quedan en limpio.
+- No se toca nada más del calendario: el aro de
+  hoy, el aro del día elegido, los aros ámbar de
+  los días marcados (cal.css), los puntos y la
+  línea premium bajo el nombre del mes quedan
+  como estaban.
+- Composición en Canon: aplicado a mano sobre el
+  styles.css vivo, que ya traía el sistema de
+  iconos de la 1109 en otra región; el diff contra
+  la copia del paquete deja solo esa región, que
+  es posterior a su base. Sus cercas vecinas dan
+  34 de 34 en el árbol (pliegues, fijas2,
+  pliegue284, captura370), como su paquete
+  declaró, y ninguna cerca fija la rejilla.
+- Corrida: 8.064 pruebas y 10 fallos, el conjunto de siempre (cuatro especímenes en pie y las seis deudas de la 1047), con tipos en cero.
