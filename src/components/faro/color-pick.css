@@ -19,6 +19,19 @@
 .cp-now { display: inline-flex; align-items: center; gap: 8px; flex: none; min-height: 0; height: 22px; padding: 0; border: 0; background: none; font-family: inherit; cursor: pointer; }
 .cp-now i { width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 32% 26%, rgb(255 255 255 / .55), transparent 44%), var(--sw); box-shadow: 0 0 0 2px var(--surface), 0 0 0 3.5px var(--fg); }
 .cp-head > .lab-head { flex: 0 1 auto; }
+.cp-head-main { display: inline-flex; align-items: center; gap: 7px; min-width: 0; }
+.cp-head-ico { width: 15px; height: 15px; flex: none; color: var(--seg, var(--accent)); }
+/* El secundario de «Elige un ícono»: el glifo seleccionado mismo. */
+.look-head-ico { width: 15px; height: 15px; flex: none; color: var(--seg, var(--accent)); }
+/* «Elige un ícono» baja de la sección del color: 2px primero y
+   1px más por su palabra (Oscar, 2026-12-26), para que el
+   encabezado no se pegue a los colores. */
+.look-icon-head { margin-top: 3px; }
+/* La línea Premium del encabezado «Elige un color» (Oscar,
+   2026-12-26): 2px, el color en curso al 55 en el centro y
+   desvanecida en los dos extremos, como manda la ley de la línea
+   premium de la casa. */
+.cp-prem-line { height: 2px; border-radius: 999px; margin: 0 2px 2px; background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--seg, var(--accent)) 55%, transparent), transparent); }
 /* Narrow docks or large text: the swatch alone (with its ring) says "current"; the word steps aside so nothing collides. */
 @container cp (max-width: 18rem) { .cp-now-t { display: none; } .cp-now { padding-right: 2px; } }
 .cp-mine { display: flex; align-items: center; gap: 8px; min-width: 0; }

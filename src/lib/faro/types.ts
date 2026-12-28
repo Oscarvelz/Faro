@@ -200,6 +200,10 @@ export type Line = {
   bookedOn?: string;
   startedOn?: string;
   color?: string;
+  /** La forma del icono de la cuenta (Oscar, 2026-12-26): redondo
+   * o cuadrado de esquinas suaves, a elección del usuario en el
+   * editor de la identidad. Ausente = redondo, la forma de siempre. */
+  iconShape?: "round" | "square";
   /** Optional tag: the person this spending was for (a gift). See people.ts. */
   personId?: string;
   /** El blanco de la meta (2026-12-07, fallo de Oscar): la cifra a la

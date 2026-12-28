@@ -48,7 +48,7 @@ import { ResumenDiaManager } from "@/components/faro/resumen-ajustes";
 import { WaitlistSection, WishEntry, WishSheet } from "@/components/faro/waitlist";
 import { ProjectionSection } from "@/components/faro/projection";
 import { useMasonry, usePinchZoom } from "@/components/faro/pinch";
-import { RotateCcw, Languages, Fingerprint, FolderTree, SlidersHorizontal, Keyboard, Hand, Hourglass, HandCoins, Umbrella, Lightbulb, Lock, LockOpen, ShieldCheck, UserRound, ArrowDownLeft, ArrowLeftRight, ArrowRight, ArrowUpRight, BookOpen, CalendarDays, ChevronLeft, ChevronRight, Check, ChevronDown, ChevronUp, CreditCard, Eraser, Eye, EyeOff, Filter, Gauge, GraduationCap, GripVertical, Image as ImageIcon, Info, Landmark, ListChecks, ClipboardList, Minus, Palette, Pencil, Pin, Plus, Repeat2, Search, Send, Settings as Gear, Smartphone, Sparkles, Trash2, Users, Wallet, X, FoldVertical, UnfoldVertical, Star, History, Sunrise, WalletCards } from "lucide-react";
+import { RotateCcw, Languages, Fingerprint, FolderTree, SlidersHorizontal, Keyboard, Hand, Hourglass, HandCoins, Umbrella, Lightbulb, Lock, LockOpen, ShieldCheck, UserRound, ArrowDownLeft, ArrowLeftRight, ArrowRight, ArrowUpRight, BookOpen, CalendarDays, ChevronLeft, ChevronRight, Check, ChevronDown, ChevronUp, CreditCard, Eraser, Eye, EyeOff, Filter, Gauge, GraduationCap, GripVertical, Image as ImageIcon, Info, Landmark, ListChecks, ClipboardList, Minus, Palette, Pencil, SquarePen, Pin, Plus, Repeat2, Search, Send, Settings as Gear, Smartphone, Sparkles, Trash2, Users, Wallet, X, FoldVertical, UnfoldVertical, Star, History, Sunrise, WalletCards } from "lucide-react";
 import { APK_URL, androidBrowser, inAndroidApp, nativeCanPickContactName, nativePickContactName } from "@/spa/native";
 import { WidgetCard, WIDGET_REFRESH } from "./widget-host";
 import { AccountLocalNote, NameRow, UserButton } from "@/lib/auth/gates";
@@ -242,26 +242,30 @@ function vaultGlyph(icon: string): string | null {
   return icon.startsWith("vault:g:") ? icon.slice(8) : null;
 }
 
-function BookLook({ glyph, color, onGlyph, onColor, pinned, startOpen, onClose, bubbles }: { glyph: string; color: string; onGlyph: (value: string) => void; onColor: (value: string) => void; pinned?: boolean; startOpen?: boolean; onClose?: () => void; bubbles?: boolean }) {
+function BookLook({ glyph, color, onGlyph, onColor, pinned, startOpen, onClose, bubbles, shape, onShape }: { glyph: string; color: string; onGlyph: (value: string) => void; onColor: (value: string) => void; pinned?: boolean; startOpen?: boolean; onClose?: () => void; bubbles?: boolean; shape?: "round" | "square"; onShape?: (value: "round" | "square") => void }) {
   const { t } = useFaro();
   const [open, setOpen] = useState(!!pinned || !!startOpen);
   const ref = useRef<HTMLDivElement>(null);
   const iconsRef = useRef<HTMLDivElement>(null);
+  /* El orden de la rejilla es el historial de selección (Oscar,
+     2026-12-26): el icono elegido se ubica en la primera fila; si
+     se elige otro, el previamente seleccionado se queda de
+     segundo, y así. Al abrir, encabeza el icono actual. */
+  const [order, setOrder] = useState<string[]>(() => [glyph, ...LOOK_ICONS.filter((name) => name !== glyph)]);
+  const pickGlyph = (name: string) => {
+    setOrder((o) => [name, ...o.filter((n) => n !== name)]);
+    onGlyph(name);
+  };
   // Live colour while the custom spectrum is open (previewed on the trigger and the icon chips).
   const [draft, setDraft] = useState<string | null>(null);
   useLayoutEffect(() => {
     if (!open) return;
     const sc = iconsRef.current;
-    const sel = sc?.querySelector<HTMLElement>('[aria-pressed="true"]');
-    if (!sc || !sel) return;
-    const box = sc.getBoundingClientRect(), hit = sel.getBoundingClientRect();
-    /* Put the selected icon's row third from the top (about the middle of the 4.5 visible rows), snapped to a row
-       boundary so the top row is never cut. */
-    const pad = parseFloat(getComputedStyle(sc).paddingTop) || 0;
-    const step = hit.height + (parseFloat(getComputedStyle(sc).rowGap) || 0);
-    const rowTop = sc.scrollTop + hit.top - box.top - pad;
-    sc.scrollTop = Math.max(0, rowTop - 2 * step);
-  }, [open]);
+    if (!sc) return;
+    /* La rejilla abre arriba: el seleccionado encabeza la primera
+       fila (Oscar, 2026-12-26). */
+    sc.scrollTop = 0;
+  }, [open ]);
   useEffect(() => {
     if (!open) return;
     const hold = window as Window & { __faroLook?: number; __faroSkipPop?: number };
@@ -336,14 +340,36 @@ function BookLook({ glyph, color, onGlyph, onColor, pinned, startOpen, onClose, 
         </button>
       )}
       {open ? (
-        <div className="look-dock" style={{ ["--seg" as string]: color }} onPointerDown={(event) => event.stopPropagation()}>
+        <div className="look-dock" data-shape={shape ?? "round"} style={{ ["--seg" as string]: color }} onPointerDown={(event) => event.stopPropagation()}>
           <ColorPick head={bubbles ? <span className="lab-head">{t("look.bubble")}<FieldTip topic="icono-color" /></span> : undefined} value={color} glyph={glyph} onPick={onColor} onDraft={setDraft} onConfirm={() => { setDraft(null); setOpen(false); onClose?.(); }} label={t("look.bubble")} />
-          {bubbles ? <p className="look-label"><span className="lab-head">{t("look.icon")}<FieldTip topic="icono-color" /></span></p> : null}
+          {/* El encabezado del ícono (Oscar, 2026-12-26): la misma
+              idea que «Elige un color» — nombre, línea Premium y su
+              icono secundario, que aquí es el ícono seleccionado:
+              cambia en vivo con la selección de la parrilla. */}
+          <div className="cp-head look-icon-head">
+            <span className="cp-head-main">
+              <Glyph name={glyph} className="look-head-ico" aria-hidden />
+              <span className="lab-head">{t("look.chooseIcon")}{bubbles ? <FieldTip topic="icono-color" /> : null}</span>
+            </span>
+          </div>
+          <div className="cp-prem-line" aria-hidden />
           <div className="look-icons" ref={iconsRef} onScroll={(event) => { const el = event.currentTarget; el.toggleAttribute("data-end", el.scrollTop + el.clientHeight >= el.scrollHeight - 2); }}>
-            {LOOK_ICONS.map((name) => (
-              <button key={name} type="button" aria-pressed={glyph === name} aria-label={name} style={{ ["--ink" as string]: draft ?? color, background: washForInk(draft ?? color), color: inkOn(washForInk(draft ?? color)) }} onClick={() => onGlyph(name)}><Glyph name={name} /></button>
+            {order.map((name) => (
+              <button key={name} type="button" aria-pressed={glyph === name} aria-label={name} style={{ ["--ink" as string]: draft ?? color, backgroundColor: washForInk(draft ?? color), color: "color-mix(in srgb, var(--ink) 45%, #000)" }} onClick={() => pickGlyph(name)}><Glyph name={name} /></button>
             ))}
           </div>
+          {onShape ? (
+            <div className="look-shapes" role="group" aria-label={t("look.chooseIcon")}>
+              <button type="button" className={`look-shape${(shape ?? "round") === "round" ? " is-on" : ""}`} aria-pressed={(shape ?? "round") === "round"} onClick={() => onShape("round")}>
+                <span className="look-shape-prev is-round" style={{ background: washForInk(draft ?? color), color: inkOn(washForInk(draft ?? color)) }}><Glyph name={glyph} /></span>
+                {t("look.round")}
+              </button>
+              <button type="button" className={`look-shape${(shape ?? "round") === "square" ? " is-on" : ""}`} aria-pressed={(shape ?? "round") === "square"} onClick={() => onShape("square")}>
+                <span className="look-shape-prev is-square" style={{ background: washForInk(draft ?? color), color: inkOn(washForInk(draft ?? color)) }}><Glyph name={glyph} /></span>
+                {t("look.square")}
+              </button>
+            </div>
+          ) : null}
         </div>
       ) : null}
     </div>
@@ -2109,6 +2135,12 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
   const [openSave, setOpenSave] = useState<string | null>(null);
   const [deskLine, setDeskLine] = useState<string | null>(null);
   const [editId, setEditId] = useState<string | null>(null);
+  // Las dos puertas de una cuenta de bolsillo (Oscar, 2026-12-26): el
+  // nombre y el icono abren UNA puerta (nombre + icono); el número abre
+  // la otra (cambiar el número y eliminar). Sin lapicito.
+  const [identId, setIdentId] = useState<string | null>(null);
+  const [numId, setNumId] = useState<string | null>(null);
+  const [numAmt, setNumAmt] = useState("");
   // 1.3.115: Libros savings books carry their own + (Apartado del mes) as a Back step.
   const [asideAdd, setAsideAdd] = useState(false);
   const [asideGlyph, setAsideGlyph] = useState("PiggyBank");
@@ -3071,6 +3103,45 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
       yes: t("yes"),
       run: () => commitGuarded((s) => dropPocketLine(s, key, line.id).state, label),
     });
+  }
+
+  // Puerta de la identidad (Oscar, 2026-12-26): tocar el nombre o el
+  // icono abre la misma puerta — renombrar y cambiar el icono, juntos.
+  // La puerta abre SIN el editor del nombre (Oscar, 2026-12-26,
+  // 11:46): la fila se ve tal cual, con su icono en vivo, para que
+  // al elegir colores e iconos los cambios se vean exactamente
+  // como quedan; el editor del nombre aparece solo cuando el
+  // usuario toca el nombre otra vez, ya con la puerta abierta.
+  function openIdent(line: (typeof lines)[number], label: string) {
+    setNumId(null);
+    setMoving(null);
+    if (identId === line.id) { setIdentId(null); setRenameId(null); return; }
+    setIdentId(line.id);
+    setRenameId(null);
+  }
+  // El segundo toque al nombre, con la puerta abierta: el editor.
+  function enterRename(line: (typeof lines)[number], label: string) {
+    setRenameId(line.id);
+    setRenameValue(label);
+  }
+  // Puerta del número (Oscar, 2026-12-26): tocar el número abre el
+  // panel para cambiarlo, y ahí vive también el eliminar de la tarjeta.
+  function openNum(line: (typeof lines)[number], minor: number) {
+    setIdentId(null);
+    setRenameId(null);
+    if (numId === line.id) { setNumId(null); return; }
+    setNumId(line.id);
+    setNumAmt((minor / 100).toFixed(2));
+  }
+  function saveNum(line: (typeof lines)[number], label: string) {
+    const v = parseAmount(numAmt);
+    if (v === null) return;
+    if (line.balanceMinor != null) {
+      commitGuarded((s) => patchLineWith(s, line.id, () => ({ amountMinor: v, balanceMinor: v, currency: rate.display, balanceCurrency: rate.display })), label);
+    } else {
+      commitGuarded((s) => patchLine(s, line.id, { amountMinor: v, currency: rate.display }), label);
+    }
+    setNumId(null);
   }
 
   function renamePocket(line: (typeof lines)[number], label: string) {
@@ -4103,9 +4174,24 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
             {focus && focus !== "save" && vaultSort ? blockArrows("board") : null}
           <div key={focus ? "ledger" : openSeg.id} data-dir={flowDir < 0 ? "-1" : "1"} data-anchor="vault-ledger" className={`save-ledger${!focus && ringFresh() ? " is-ring" : ""}${pocketKind === "retiro" ? " is-retiro" : ""}${focus && focus !== "save" ? " is-manage" : ""}${focus && focus !== "save" && pocketFold ? " is-folded" : ""}`} ref={ledgerRef} style={{ ["--seg" as string]: saveTints[Math.max(0, saveSegs.findIndex((s) => s.id === openSeg.id)) % saveTints.length] }} onClick={() => { if (focus && focus !== "save" && pocketFold) togglePocketFold(); }}>
             <div className={`save-ledger-head${focus && focus !== "save" ? " is-tab" : ""}`} onClick={(event) => { if (!focus || focus === "save") return; event.stopPropagation(); togglePocketFold(); }}>
-              <strong className="lab-head">{openSeg.name}<Hint topic={pocketKind === "retiro" ? "retiro" : pocketKind === "emergencia" ? "emergencia" : "meta"} /></strong>
+              {renameId === openSeg.id ? (
+                <input
+                  className="bank-rename"
+                  value={renameValue}
+                  autoFocus
+                  aria-label={t("save.accountName")}
+                  onChange={(e) => setRenameValue(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") saveRename({ id: openSeg.id, categoryId: openSeg.categoryId, name: openSeg.name });
+                    if (e.key === "Escape") setRenameId(null);
+                  }}
+                  onBlur={() => saveRename({ id: openSeg.id, categoryId: openSeg.categoryId, name: openSeg.name })}
+                />
+              ) : (
+                <strong className="lab-head">{seed.some((s) => s.id === openSeg.id) ? (<button type="button" className="lab-name-btn" onClick={(event) => { event.stopPropagation(); setRenameId(openSeg.id); setRenameValue(openSeg.name); }}>{openSeg.name}</button>) : openSeg.name}<Hint topic={pocketKind === "retiro" ? "retiro" : pocketKind === "emergencia" ? "emergencia" : "meta"} /></strong>
+              )}
               <span className="row">
-                {has("vault.kept") ? <span className="num">{fmt(openSeg.minor)}</span> : (
+                {renameId === openSeg.id ? null : has("vault.kept") ? <span className="num">{fmt(openSeg.minor)}</span> : (
                   <span onClick={(e) => e.stopPropagation()}>
                     <SourceNote label={t("desk.savings.from")} title={openSeg.name} meaning={t("save.pocket.plain")} formula={`${openSeg.name} ${fmt(openSeg.minor)}`} implication={t("save.kept.plain.note")}>
                       <span className="num">{fmt(openSeg.minor)}</span>
@@ -4170,7 +4256,17 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
               return (
                   <div key={line.id} className={`save-account pocket-row${line.active ? "" : " is-muted"}`}>
                     <span className="bank-tools">
-                      {has("vault.move-line") ? (
+                      {/* Mientras el editor del nombre está abierto, los
+                          puntitos de mover salen y su asiento lo ocupa
+                          el icono en vivo, junto al campo (Oscar,
+                          2026-12-26). Con la puerta abierta sin editor,
+                          el icono se ve en su sitio de siempre, en la
+                          fila misma. Al cerrar, los puntitos vuelven. */}
+                      {renameId === line.id ? (
+                        <span className={`look-mark is-live${line.iconShape === "square" ? " is-square" : ""}`} aria-hidden style={{ backgroundColor: washForInk(chosenTone(line.color, line.categoryId) || baseFor(session.ledger.structure, line.categoryId)), ["--tone" as string]: chosenTone(line.color, line.categoryId) || baseFor(session.ledger.structure, line.categoryId) }}>
+                          {line.icon?.startsWith("brand:") ? <BrandMark id={line.icon.slice(6)} className="size-4" /> : <Glyph name={line.icon && line.icon !== "Circle" ? line.icon : "Flag"} className="size-4" />}
+                        </span>
+                      ) : has("vault.move-line") ? (
                       <button type="button" className="bank-grip" data-anchor="vault-grip" aria-label={t("save.move")} aria-pressed={moving === line.id} onClick={() => { setMoving(moving === line.id ? null : line.id); setEditId(null); setAdding(false); }}>
                         <GripVertical />
                       </button>
@@ -4192,26 +4288,30 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
                             onBlur={() => renamePocket(line, label)}
                           />
                         ) : null}
-                        {renameId === line.id ? (
-                          <button type="button" className="bank-edit-drop" data-test="pocket-drop" aria-label={t("delete")} onPointerDown={(e) => e.preventDefault()} onMouseDown={(e) => e.preventDefault()} onClick={() => dropPocket(line, label)}>
-                            <Trash2 />
-                          </button>
-                        ) : (
+                        {renameId === line.id ? null : (
                           <span className="bank-name">
-                            <button type="button" className="look-mark" data-look-toggle aria-label={t("look.title")} aria-pressed={lookId === line.id} style={{ background: washForInk(chosenTone(line.color, line.categoryId) || baseFor(session.ledger.structure, line.categoryId)), color: "#14110e" }} onClick={(event) => { event.stopPropagation(); setLookId(lookId === line.id ? null : line.id); }}>
+                            <button type="button" className={`look-mark${line.iconShape === "square" ? " is-square" : ""}`} data-look-toggle aria-label={t("look.title")} aria-pressed={identId === line.id} style={{ backgroundColor: washForInk(chosenTone(line.color, line.categoryId) || baseFor(session.ledger.structure, line.categoryId)), ["--tone" as string]: chosenTone(line.color, line.categoryId) || baseFor(session.ledger.structure, line.categoryId) }} onClick={(event) => { event.stopPropagation(); openIdent(line, label); }}>
                               {line.icon?.startsWith("brand:") ? <BrandMark id={line.icon.slice(6)} className="size-4" /> : <Glyph name={line.icon && line.icon !== "Circle" ? line.icon : "Flag"} className="size-4" />}
                             </button>
-                            <span>{label}</span>
+                            <button type="button" className="bank-name-btn" aria-expanded={identId === line.id} onClick={(event) => { event.stopPropagation(); if (identId === line.id) { enterRename(line, label); } else { openIdent(line, label); } }}>{label}</button>
                             {fundLightFor(line)}
                           </span>
                         )}
-                        {renameId === line.id ? null : (
-                          <button type="button" className="bank-pencil" aria-label={t("edit")} onClick={() => { setRenameId(line.id); setRenameValue(label); setMoving(null); }}>
-                            <Pencil />
-                          </button>
-                        )}
                       </span>
-                      <span className="bank-sum num">{fmt(minor)}</span>
+                      {/* Al renombrar, el monto sale: no se edita en esta
+                          puerta y sobra (Oscar, 2026-12-26). Y con la
+                          puerta de identidad abierta, el monto también
+                          sale: es inútil en este editor; en su lugar va
+                          el lápiz que abre el editor del nombre, la
+                          forma intuitiva de decir qué se hace desde
+                          ahí (Oscar, 2026-12-26). */}
+                      {renameId === line.id ? null : identId === line.id ? (
+                        <button type="button" className="bank-edit-pencil" aria-label={t("save.accountName")} onClick={(event) => { event.stopPropagation(); enterRename(line, label); }}>
+                          <SquarePen />
+                        </button>
+                      ) : (
+                        <button type="button" className="bank-sum num" aria-expanded={numId === line.id} onClick={() => openNum(line, minor)}>{fmt(minor)}</button>
+                      )}
                       {focus && focus !== "save" && pocketKind === "retiro" && openLines.length > 1 ? (
                         <button type="button" className="bank-grip" aria-label={t("study.fold")} aria-expanded={retireOpen === line.id} onClick={() => { setRetireOpen(retireOpen === line.id ? null : line.id); setRetireDate(line.startedOn || ""); setRetireNow(""); }}>
                           <ChevronDown className={retireOpen === line.id ? "fold-chev is-open" : "fold-chev"} />
@@ -4243,15 +4343,30 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
                         <p className="fund-note">{t("fund.retiro.note")}</p>
                       </div>
                     ) : null}
-                    {lookId === line.id ? (
+                    {identId === line.id ? (
                       <BookLook
                         pinned
                         glyph={line.icon?.startsWith("brand:") ? "Plane" : (line.icon && line.icon !== "Circle" ? line.icon : "Flag")}
                         color={chosenTone(line.color, line.categoryId) || baseFor(session.ledger.structure, line.categoryId)}
                         onGlyph={(glyph) => paintLine(line, { icon: glyph })}
                         onColor={(color) => paintLine(line, { color })}
-                        onClose={() => setLookId(null)}
+                        shape={line.iconShape ?? "round"}
+                        onShape={(shape) => paintLine(line, { iconShape: shape })}
+                        onClose={() => { setIdentId(null); setRenameId(null); }}
                       />
+                    ) : null}
+                    {numId === line.id ? (
+                      <div className="ah-form is-account save-num-panel">
+                        <label className="label is-wide">
+                          <span className="lab-head">{t("amount")}</span>
+                          <input className="field num" inputMode="decimal" value={numAmt} onChange={(e) => setNumAmt(e.target.value)} />
+                        </label>
+                        <div className="ah-actions">
+                          <button type="button" className="btn danger" onClick={() => { setNumId(null); dropPocket(line, label); }}><Trash2 aria-hidden />{t("delete")}</button>
+                          <button type="button" className="btn secondary" onClick={() => setNumId(null)}>{t("cancel")}</button>
+                          <button type="button" className="btn" onClick={() => saveNum(line, label)}>{t("save.keep")}</button>
+                        </div>
+                      </div>
                     ) : null}
                   </div>
               );

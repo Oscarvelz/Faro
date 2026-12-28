@@ -10,7 +10,7 @@
  *   to its own ledger, so it stays isolated.
  */
 import { useEffect, useMemo, useRef, useState, type ReactNode, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
-import { Check, Pipette } from "lucide-react";
+import { Check, Palette, Pipette } from "lucide-react";
 import "./color-pick.css";
 import { useFaro } from "./provider";
 import { FieldTip } from "./ui";
@@ -128,8 +128,14 @@ export function ColorPick({ value, onPick, onDraft, onConfirm, glyph, face = "bu
   return (
     <div className="cp">
       {head !== undefined || outside ? (
+        <>
         <div className="cp-head">
-          {head ?? <span className="lab-head">{label ?? t("look.color")}</span>}
+          {/* El icono secundario del encabezado (Oscar, 2026-12-26):
+              la paleta sola, sin losa, en el color en curso. */}
+          <span className="cp-head-main">
+            <Palette className="cp-head-ico" aria-hidden />
+            {head ?? <span className="lab-head">{label ?? t("look.color")}</span>}
+          </span>
           {outside ? (
             <button type="button" className="cp-now" aria-pressed="true" aria-label={outside} title={t("cp.now")} onClick={() => tap(outside)}>
               <i style={{ ["--sw" as string]: faceOf(outside, face) }} aria-hidden />
@@ -137,6 +143,11 @@ export function ColorPick({ value, onPick, onDraft, onConfirm, glyph, face = "bu
             </button>
           ) : null}
         </div>
+        {/* La línea divisora Premium del encabezado (Oscar,
+            2026-12-26): lleva el color en curso, desvanecida en
+            los extremos. */}
+        <div className="cp-prem-line" aria-hidden />
+        </>
       ) : null}
       <div className="cp-quick" role="radiogroup" aria-label={label ?? t("look.color")}>
         {QUICK.map((c) => (

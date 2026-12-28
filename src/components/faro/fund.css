@@ -221,7 +221,7 @@
 }
 .save-accounts .look-mark {
   width: 36px; height: 36px; min-width: 36px;
-  border: 1px solid color-mix(in oklab, var(--sav, #c4a15a) 42%, var(--line));
+  border: 1.5px solid color-mix(in oklab, var(--sav, #c4a15a) 70%, var(--line));
   background: radial-gradient(circle at 34% 28%, color-mix(in oklab, var(--sav, #c4a15a) 32%, var(--surface)), color-mix(in oklab, var(--sav, #c4a15a) 10%, var(--surface)) 74%);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / .16);
 }
@@ -229,6 +229,46 @@
 .save-accounts .look-mark .bank-photo { width: 34px; height: 34px; border-radius: 999px; }
 .save-accounts .bank-name > button:not(.look-mark) { font-weight: 600; }
 .save-accounts .bank-sum { font-size: 1.07rem; font-weight: 650; letter-spacing: -.01em; }
+/* Las dos puertas de la cuenta de bolsillo (Oscar, 2026-12-26): el
+   nombre y el número son botones con la ropa de su texto — se tocan,
+   no se adornan. El panel del número se asienta bajo su fila. */
+.pocket-row .bank-name > button.bank-name-btn { font: inherit; font-weight: 600; color: inherit; background: transparent; border: 0; padding: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; text-align: left; }
+.pocket-row .bank-sum { cursor: pointer; }
+.lab-name-btn { font: inherit; color: inherit; background: transparent; border: 0; padding: 0; cursor: pointer; }
+.save-num-panel { flex: 1 0 100%; margin-top: 8px; }
+/* El editor del nombre se muestra completo (Oscar, 2026-12-26):
+   en la fila hay espacio, así que el campo toma todo el ancho del
+   nombre en vez del tope corto de otros asientos. */
+.pocket-row .save-account-name .bank-rename { flex: 1 1 auto; width: 100%; }
+.save-ledger-head > .bank-rename { flex: 1 1 auto; min-width: 0; }
+/* La forma del icono, a elección del usuario (Oscar, 2026-12-26):
+   redondo o cuadrado de esquinas suaves; la rejilla y la marca de
+   la fila visten la forma elegida, y cada icono lleva su borde. */
+.look-dock[data-shape="square"] .look-icons button { border-radius: 11px; }
+.look-mark.is-square { border-radius: 11px; }
+/* El contorno de la marca en su fila, visible (Oscar, 2026-12-26):
+   una versión oscura de su mismo color, negro con toques del
+   color, serio sin ser tan severo como el negro solo. Y así en
+   toda la familia de iconos, para mantener consistencia. */
+.pocket-row .look-mark { width: 26px; height: 26px; min-width: 26px; border: 1px solid color-mix(in srgb, var(--tone, #14110e) 45%, #000); color: color-mix(in srgb, var(--tone, #14110e) 45%, #000); }
+.pocket-row .look-mark svg { width: 14px; height: 14px; }
+.look-shapes { display: flex; gap: 8px; }
+.look-shape { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); color: var(--muted); font-size: .8rem; font-weight: 600; cursor: pointer; }
+.look-shape.is-on { color: var(--fg); border-color: color-mix(in oklab, var(--seg, var(--accent)) 55%, transparent); }
+.look-shape-prev { width: 26px; height: 26px; display: grid; place-items: center; flex: none; border: 1px solid color-mix(in srgb, var(--seg, var(--accent)) 45%, #000); color: color-mix(in srgb, var(--seg, var(--accent)) 45%, #000); }
+.look-shape-prev.is-round { border-radius: 999px; }
+.look-shape-prev.is-square { border-radius: 8px; }
+.look-shape-prev svg { width: 14px; height: 14px; }
+/* El lápiz en el lugar del monto, con la puerta de identidad
+   abierta (Oscar, 2026-12-26): el monto es inútil en este editor
+   y el lápiz dice sin palabras que el nombre se edita desde ahí.
+   Su fondo es el de siempre, con su toque de borde; lo que
+   cambia es solo el icono, el de editar con su marco, a su
+   tamaño. Y su centro cae en la misma línea que el círculo del
+   color actual debajo: medido en el banco, 320 contra 314, y el
+   margen de 6px lo deja en la línea. */
+.bank-edit-pencil { width: 34px; height: 34px; flex: none; margin-right: 6px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 999px; background: var(--surface-2); color: var(--accent); cursor: pointer; }
+.bank-edit-pencil svg { width: 16px; height: 16px; }
 /* 1.3.330 (Oscar): la tira de la tarjeta se integra — un medidor de
    proporción (cuánto del saldo ya tiene nombre) y las dos cifras como pares
    compactos, etiqueta y cifra juntas. Nada de filas a todo ancho con el

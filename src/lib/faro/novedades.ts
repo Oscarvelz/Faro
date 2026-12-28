@@ -50,6 +50,26 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1109",
+    date: "2026-12-28",
+    level: "grande",
+    topic: "ahorros-todas",
+    title: {
+      es: "Tu cuenta de bolsillo se toca por sus dos puertas, y su ícono se elige a tu gusto",
+      en: "Your pocket account opens by its two doors, and its icon is yours to choose",
+    },
+    points: {
+      es: [
+        "Toca el nombre o el ícono de tu cuenta de bolsillo para cambiarle el nombre, y toca la tarjeta o el número para cambiar el monto o eliminar la cuenta: el lápiz permanente se fue.",
+        "Al elegir el ícono puedes escoger su forma, redonda o de esquina suave, y su color queda plano, con los bordes y el dibujo en el tono oscuro de ese mismo color.",
+      ],
+      en: [
+        "Tap your pocket account's name or icon to rename it, and tap the card or the number to change the amount or delete the account: the permanent pencil is gone.",
+        "When you pick the icon you can choose its shape, round or soft square, and its color stays flat, with the borders and the glyph in the dark tone of that same color.",
+      ],
+    },
+  },
+  {
     version: "1.3.1108",
     date: "2026-12-27",
     level: "menor",
