@@ -11222,3 +11222,24 @@ remedida por el Corredor.
   nueva (recuerdame.test.ts) entra entera y da
   2 de 2 en el árbol.
 - Corrida: 8.066 pruebas y 10 fallos, el conjunto de siempre (cuatro especímenes en pie y las seis deudas de la 1047), con tipos en cero; la batería nueva suma sus 2.
+
+## 1.3.1116 · 2026-12-28
+
+LA ESPECIE 26: EL ASESOR NOMBRA EL MODO DONDE
+VIVE CADA PUERTA. La pieza del Constructor,
+cerrada en su silla y remedida por el Corredor.
+
+- El defecto: preguntado desde un modo reducido,
+  el Asesor mandaba a pantallas que ese modo no
+  muestra, sin decir dónde vive la puerta.
+- La cura vive en askmap.ts (51 líneas): cada
+  puerta del mapa nombra su modo verdadero, y la
+  respuesta lo dice con su piso.
+- Composición en Canon: su base declarada es el
+  askmap vivo (2a9f8aac), así que su archivo
+  entra entero, con su pin del censo de modos
+  (44 a 46 en modos-ola29.test.ts, con su
+  nacimiento declarado) y su batería nueva
+  (puerta-modo.test.ts); las dos dan 24 de 24 en
+  el árbol.
+- Corrida: 8.068 pruebas y 10 fallos, el conjunto de siempre (cuatro especímenes en pie y las seis deudas de la 1047), con tipos en cero; la batería nueva suma sus 2.
