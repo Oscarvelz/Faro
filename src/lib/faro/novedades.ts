@@ -50,6 +50,23 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1110",
+    date: "2026-12-28",
+    level: "menor",
+    title: {
+      es: "El calendario queda sin rejilla",
+      en: "The calendar is now grid-free",
+    },
+    points: {
+      es: [
+        "Se retiró la rejilla leve que el calendario traía a prueba: los días quedan en limpio, y hoy y el día que eliges conservan su aro.",
+      ],
+      en: [
+        "The light grid the calendar carried on trial is withdrawn: the days sit clean, and today and the day you pick keep their ring.",
+      ],
+    },
+  },
+  {
     version: "1.3.1109",
     date: "2026-12-28",
     level: "grande",
