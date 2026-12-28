@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1108",
+    date: "2026-12-27",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "El Asesor ya contesta por trimestres y por el año pasado",
+      en: "The Advisor now answers by quarters and by last year",
+    },
+    points: {
+      es: [
+        "Ya puedes preguntar «¿cuánto gasté el trimestre pasado?» y recibes la cifra del trimestre entero; y «¿cuánto gasté en octubre del año pasado?» recibe la de ese octubre, no la de este año.",
+      ],
+      en: [
+        "You can now ask “how much did I spend last quarter?” and get the figure for the whole quarter; and “how much did I spend in October of last year?” gets that October's figure, not this year's.",
+      ],
+    },
+  },
+  {
     version: "1.3.1107",
     date: "2026-12-27",
     level: "menor",

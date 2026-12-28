@@ -4992,7 +4992,15 @@ function periodOf(c: Ctx, folded: string): Period {
      * la ocurrencia reciente — «septiembre de 2019» servía
      * septiembre de 2026 con su etiqueta, el año en silencio. */
     const yM = folded.match(/\b(?:19|20)\d{2}\b/);
-    const yearOf691 = (m691: number) => (yM ? Number(yM[0]) : (m691 > curM ? curY - 1 : curY));
+    /* LA ESPECIE 13 DEL LIBRO NUEVO (2026-12-27): «octubre
+     * del año pasado» servía el octubre de este año — la
+     * frase «del año pasado» no trae dígitos y la
+     * ocurrencia reciente ganaba. Sin año dicho en
+     * dígitos, la frase desplaza la ocurrencia un año
+     * atrás; con año dicho, el año dicho manda como
+     * siempre. */
+    const anoPasado13 = !yM && /\b(ano pasado|last year)\b/.test(folded);
+    const yearOf691 = (m691: number) => (yM ? Number(yM[0]) : (m691 > curM ? curY - 1 : curY) - (anoPasado13 ? 1 : 0));
     const year = yearOf691(mm);
     const key = `${year}-${String(mm).padStart(2, "0")}`;
     const [es, en] = MONTH_LABELS[String(mm)];
@@ -5231,6 +5239,26 @@ function periodOf(c: Ctx, folded: string): Period {
   if (/mes pasado|el ultimo mes|last month/.test(folded)) {
     const k = prevKey(c.key);
     return { kind: "month", key: k, label: L(c.lang, "el mes pasado", "last month") };
+  }
+  /* LAS ESPECIES 12 Y 13 DEL LIBRO NUEVO (2026-12-27): EL
+   * TRIMESTRE — «el trimestre pasado» caía al mes en curso
+   * («En este mes gastaste…»). El trimestre es el de
+   * calendario, como la casa ya lo lee para «este
+   * trimestre» en su ventana: el pasado va entero, del
+   * día 1 de su primer mes al último día de su tercer
+   * mes; el en curso va de su primer día a hoy. */
+  if (/\b(trimestre pasado|ultimo trimestre|last quarter)\b/.test(folded)) {
+    const cy = Number(c.key.slice(0, 4)), cm = Number(c.key.slice(5, 7));
+    const iniEste = Math.floor((cm - 1) / 3) * 3 + 1;
+    let py = cy, pm = iniEste - 3;
+    if (pm < 1) { pm += 12; py -= 1; }
+    const ultimo = new Date(py, pm + 2, 0).getDate();
+    return { kind: "range", from: `${py}-${String(pm).padStart(2, "0")}-01`, to: `${py}-${String(pm + 2).padStart(2, "0")}-${String(ultimo).padStart(2, "0")}`, label: L(c.lang, "el trimestre pasado", "last quarter") };
+  }
+  if (/\b(este trimestre|trimestre en curso|this quarter)\b/.test(folded)) {
+    const cy = Number(c.key.slice(0, 4)), cm = Number(c.key.slice(5, 7));
+    const ini = Math.floor((cm - 1) / 3) * 3 + 1;
+    return { kind: "range", from: `${cy}-${String(ini).padStart(2, "0")}-01`, to: c.today, label: L(c.lang, "este trimestre", "this quarter") };
   }
   // OLA P1 · LAS ANCLAS DE UN DÍA Y EL FIN DE SEMANA (la clase 4 del
   // frente ambiguo, medida por el examen sellado: «¿cuánto gasté
