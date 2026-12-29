@@ -11923,3 +11923,57 @@ La pieza:
   sigue en su puerta de siempre.
 
 - Corrida de Canon (red1130): 8.089 pruebas, 7 fallos (el conjunto parado), tipos en cero.
+
+## 1.3.1131 · 2026-12-29
+
+LA CURA DE LOS «SÍ», del Constructor del
+traslado, cerrada en su silla y remedida
+por el Corredor (acta de remedición en su
+custodia).
+
+La pieza:
+- Lo dictado que caía en la confirmación de
+  la libreta (que decía «asentado» sin
+  escribir el libro, y en dólares sobre
+  libros en córdobas) ahora nace como
+  tarjeta del relato en la moneda del
+  libro; la devolución de gasto compartido
+  ya no nace como ingreso; y la libreta ya
+  no confirma lo que no puede asentar: a un
+  «sí» sin tarjeta sirve la falta verdadera.
+- Gobierna la ley 17 de los libros: el
+  «sí» escrito asienta como el toque cuando
+  hay una confirmación pendiente y el «sí»
+  la contesta; sin nada pendiente, no
+  asienta nada.
+- La forma «mi roommate me pagó su mitad de
+  la renta» queda FUERA de esta cura, por
+  la palabra de Oscar del 2026-12-26: no se
+  asienta contra el fallo 10 y nada se envió
+  a Duet.
+- Su medida: baterías dirigidas 108 de 108;
+  libro completo 0 distintas de 5.064; T1 0
+  de 5.064; campo 0 de 4.939; adversario 0
+  de 1.007. Cinco pins de batería fijaban
+  la confirmación de la libreta que la
+  pieza retira; viajaron movidos con la
+  cura, declarados uno por uno en su acta.
+- Restos declarados, en el tablero: la
+  vuelta compartida sin préstamo vivo aún
+  no se asienta (no hay línea de esa
+  naturaleza en el libro; espera su
+  representación); el «sí» bajo tarjeta del
+  relato es acuse, sin falso; y si el «sí»
+  confirma también las tarjetas de programa
+  y de orden sigue esperando la palabra de
+  Oscar.
+- Composición de Canon: relato, libreta y
+  las baterías viajaron enteros (el árbol
+  de Canon guardaba la misma base 1.3.1119
+  por huella); el delta de ask2, 23 líneas,
+  entró por mezcla de tres vías contra el
+  ancestro común, sin conflictos, y la
+  diferencia contra el árbol de ayer es
+  exactamente ese delta.
+
+- Corrida de Canon (red1131): 8.093 pruebas (las 4 nuevas son la batería si.test.ts de la pieza), 7 fallos (el conjunto parado), tipos en cero.
