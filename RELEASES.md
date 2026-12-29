@@ -11843,3 +11843,40 @@ La pieza:
   su puerta de siempre.
 
 - Corrida de Canon (red1128): 8.089 pruebas, 7 fallos (el conjunto parado), tipos en cero.
+
+## 1.3.1129 · 2026-12-29
+
+ROJO-2, la segunda pieza de la sección B
+del frente 7 del relevo de Claude (segunda
+mano, B2).
+
+La pieza:
+- canonRojo2 lee la compra nombrada en la
+  frase («una chaqueta de 900, ¿me deja en
+  rojo?») y la reescribe a la pregunta que
+  el motor contesta contando esa compra; el
+  enganche es el canónico, una vuelta sola,
+  y va detrás del de a-ese-día, en el orden
+  de llegada.
+- Su medida (acta B2): español bien 34 de
+  40 (antes 10, el motor solo 0), inglés 29
+  de 40 (antes 3), falsos 0 donde habla;
+  sobre el árbol vivo, español bien de 0 a
+  35 con falsos de 32 a 3, e inglés bien de
+  0 a 29 con falsos de 27 a 9, ninguna fila
+  a peor. Los falsos que quedan son donde
+  la pieza calla: su resto declarado son 11
+  maneras de comprar que su lista no lee y
+  3 que empiezan al revés, de piezas
+  anteriores. El vecindario da 629 de 629.
+- Su archivo traía también las líneas de
+  promedio curada, que ya vive en el árbol;
+  al componer se extrajo solo la pieza:
+  131 líneas añadidas y ninguna quitada.
+- Verificación de Canon en el árbol: el
+  espécimen de la chaqueta de 900 contesta
+  por factibilidad contando la compra en
+  los dos idiomas, y «¿cuánto gasté ayer?»
+  sigue en su puerta de siempre.
+
+- Corrida de Canon (red1129): 8.089 pruebas, 7 fallos (el conjunto parado), tipos en cero.
