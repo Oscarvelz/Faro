@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1126",
+    date: "2026-12-29",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "El Asesor ya contesta qué habría pasado si no hubieras gastado",
+      en: "The Advisor now answers what would have happened if you had not spent",
+    },
+    points: {
+      es: [
+        "«Si no hubiera comprado el carro, ¿cuánto tendría?» y «¿cuánto tendría si no hubiera pagado la renta?» ya reciben la respuesta de tu libro.",
+      ],
+      en: [
+        "\u201cIf I had not bought the car, how much would I have?\u201d and \u201chow much would I have if I had not paid the rent?\u201d now get your book's answer.",
+      ],
+    },
+  },
+  {
     version: "1.3.1125",
     date: "2026-12-29",
     level: "menor",

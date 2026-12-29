@@ -40191,6 +40191,90 @@ export function canonAgenda(raw: string, lang: string, state: LedgerState, today
   return pregunta;
 }
 
+/* RELEVO DE CLAUDE · CONTRAFACTUAL, SEGUNDA MANO (A10, 2026-12-28).
+ * Puerto de las manos de contrafactual con el vocabulario y las formas
+ * abiertos desde el mapa de su examen gastado (a10-contrafactual/
+ * manos2.ts de la base), que pasaron su examen nuevo sellado del
+ * organizador (198 filas, sha256 1a335cdb…): delante del motor de la
+ * rama, español bien 46 contra 16 del motor e inglés 28 contra 12,
+ * falsos 0, metidas 0 de 43 por idioma, neto +38 y +4 (acta ACTA-A10).
+ * En inglés pasa raspando: habla en 26 de 56 y su resto es vocabulario
+ * nombrado en el acta, asentado como espera declarada en el resto del
+ * relevo. Trae su vista del taller (periodo y prepara) con nombre
+ * propio (CON_) y el oído es el puente ya portado con cargo. Si calla,
+ * la original corre como siempre. La salida canónica, al reentrar, se
+ * reconoce y la pieza calla. */
+const CON_MES = "enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre|january|february|march|april|may|june|july|august|september|october|november|december";
+const conPrepara = (t: string) => ` ${t} `.replace(/ del (mes pasado|mes anterior|ano pasado|trimestre pasado) /g, " el $1 ").replace(/ de (este mes|este ano|esta semana|la semana pasada|ayer|hoy) /g, " $1 ").replace(/ (?:of|for|from) (this month|last month|this year|last year|this week|last week|yesterday|today) /g, " $1 ").replace(/ (this month|last month|this year|last year|this week|last week|yesterday|today)'s /g, " $1 ").replace(new RegExp(` (${CON_MES})'s `, "g"), " in $1 ").replace(new RegExp(` (?:del mes )?de (${CON_MES}) (?!a |hasta |al |para |del? )`, "g"), " en $1 ").replace(new RegExp(` (?:of|for) (${CON_MES}) (?!of |to )`, "g"), " in $1 ").trim();
+const CON_ESM = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split(" "), CON_ENM = "January February March April May June July August September October November December".split(" "), CON_NUMP: Record<string, number> = { dos: 2, tres: 3, cuatro: 4, seis: 6, two: 2, three: 3, four: 4, six: 6 };
+const conIMes = (w: string) => { const e = CON_ESM.indexOf(w === "setiembre" ? "septiembre" : w); return e >= 0 ? e : CON_ENM.findIndex((x) => x.toLowerCase() === w); }, CON_X = [...CON_ESM, "setiembre", ...CON_ENM.map((x) => x.toLowerCase())].join("|"), CON_NP = "dos|tres|cuatro|seis|two|three|four|six|[2-6]";
+type ConPer = { es: string; en: string; dia?: boolean };
+function conPeriodo(t: string, hoy: string): { per: ConPer | null; resto: string } | "raro" { const [y, m] = hoy.split("-").map(Number); void y; let per: ConPer | null = null, raro = false, s = ` ${t} `;
+  const mes = (i: number): ConPer => ({ es: "en " + CON_ESM[i], en: "in " + CON_ENM[i] }), entre = (a: number, b: number): ConPer | null => (a < 0 || b < 0 || b > m - 1 || a > b ? null : a === b ? mes(a) : { es: `entre ${CON_ESM[a]} y ${CON_ESM[b]}`, en: `between ${CON_ENM[a]} and ${CON_ENM[b]}` });
+  const T: [RegExp, (g: string[]) => ConPer | null][] = [
+    [new RegExp(` (?:(?:en|in|el|this|last) )?(?:${CON_X}) (?:del?|of) (?:el )?(?:ano pasado|last year|\\d{4}) `), () => null], [/ (?:antier|anteayer|the day before yesterday|(?:el )?(?:fin de semana|finde)(?: pasado)?|(?:last |this )?weekend|\d+ (?:de|of) \w+|(?:el|last|on) (?:lunes|martes|miercoles|jueves|viernes|sabado|domingo|monday|tuesday|wednesday|thursday|friday|saturday|sunday)(?: pasado)?) /, () => null], [new RegExp(` (?:on )?(?:${CON_X}) \\d+(?:st|nd|rd|th)? `), () => null],
+    [new RegExp(` (?:en |in )?(?:la |the )?(primera quincena|first half)(?: de| of) (${CON_X}) `), (g) => { const i = conIMes(g[2]); return i > m - 1 ? null : { es: `en la primera quincena de ${CON_ESM[i]}`, en: `in the first half of ${CON_ENM[i]}` }; }],
+    [new RegExp(` (?:entre|between|de|desde|from) (${CON_X}) (?:y|and|a|hasta|to) (${CON_X}) `), (g) => entre(conIMes(g[1]), conIMes(g[2]))], [new RegExp(` (?:desde|de|since|from) (${CON_X})(?: para aca| a la fecha| until now| to now| on)? `), (g) => entre(conIMes(g[1]), m - 1)],
+    [new RegExp(` (?:en |in |over )?(?:los |the )?(?:ultimos|last|past) (${CON_NP}) (?:meses|months) `), (g) => entre(m - (CON_NUMP[g[1]] ?? +g[1]), m - 1)], [/ (?:en |in )?(?:el |the )?(?:trimestre pasado|ultimo trimestre|last quarter) /, () => { const q = Math.floor((m - 1) / 3) * 3 - 3; return q < 0 ? null : entre(q, q + 2); }],
+    [new RegExp(` (?:hace (${CON_NP}) meses|(${CON_NP}) months ago) `), (g) => { const w = g[1] ?? g[2], i = m - 1 - (CON_NUMP[w] ?? +w); return i < 0 ? null : mes(i); }], [/ (?:en )?(?:lo que va del mes|(?:en )?lo que llevamos de mes|este mes|el mes actual|so far this month|this month(?: so far)?|the current month) /, () => ({ es: "este mes", en: "this month" })], [/ (?:en )?(?:el mes pasado|el mes anterior|last month|the previous month) /, () => ({ es: "el mes pasado", en: "last month" })],
+    [/ (?:en )?(?:lo que va del ano|lo que va de ano|este ano|so far this year|this year(?: so far)?|year to date) /, () => ({ es: "este año", en: "this year" })], [/ (?:el ano pasado|last year) /, () => ({ es: "el año pasado", en: "last year" })], [/ (?:en )?(?:la semana pasada|last week) /, () => ({ es: "la semana pasada", en: "last week" })], [/ (?:en )?(?:lo que va de la semana|esta semana|so far this week|this week(?: so far)?) /, () => ({ es: "esta semana", en: "this week" })],
+    [/ (?:ayer|yesterday) /, () => ({ es: "ayer", en: "yesterday", dia: true })], [/ (?:hoy|today) /, () => ({ es: "hoy", en: "today", dia: true })], [new RegExp(` (?:en|in|during|durante) (?:el mes de )?(${CON_X}) `), (g) => mes(conIMes(g[1]))]];
+  for (const [re, f] of T) { const g = s.match(re); if (!g) continue; if (per) return "raro"; const p = f(g); if (!p) { raro = true; break; } per = p; s = s.replace(re, " @per "); } if (raro || new RegExp(` (?:${CON_X}) | \\d`).test(s)) return "raro"; return { per, resto: s.replace(/\s+/g, " ").trim() }; }
+const CON_N: Record<string, number> = { un: 1, una: 1, a: 1, an: 1, one: 1, dos: 2, two: 2, tres: 3, three: 3, cuatro: 4, four: 4, cinco: 5, five: 5, seis: 6, six: 6, siete: 7, seven: 7, ocho: 8, eight: 8, nueve: 9, nine: 9, diez: 10, ten: 10, once: 11, eleven: 11, doce: 12, twelve: 12, dieciocho: 18, eighteen: 18 }, CON_NUM = `\\d+|${Object.keys(CON_N).join("|")}`;
+const CON_NOPLAZO = /\b(?:hace|ultim[oa]s|pasad[oa]s|last|past|previous)\s+(?:los |the )?(?:\d+|\w+) (?:mes|ano|month|year)|(?:months?|years?) ago/;
+const CON_PASADO = /\b(?:hubiera|hubiese|habria|haberme|had|hadnt|i'd|would have|gastaba|compraba|no haber)\b|hadn't|sin haber|without having|would \w+ have/;
+const CON_DEJO = /\b(?:dej(?:o|ar|ara|ando|e)|cort(?:o|ar|ando|ara)|elimin(?:o|ar|ando|ara)|quit(?:o|ar|ando|ara)|suspend(?:o|er|iendo|iera)|sin|no (?:gast\w+|pag\w+|compr\w+|hubiera|hubiese|haber)|aguant\w+|paus\w+|parando|quitad\w+|olvid\w+|taken out|no longer|forget|held off|without|quit|quitting|drop|dropping|cut(?:ting)? out|cut|stop|stopped|stopping|give up|gave up|giving up|skip|skipped|skipping|pause|paused|pausing|taking out|take out|don't|didn't|dont|didnt|hadn't|not spent|not bought|not spending)\b/;
+const CON_RINDE = /\b(?:junt\w+|ahorr\w+|guard\w+|tendria|tengo|tener|qued\w+|sobra|sobraria|gano|ganaria|pasa|pasaria|liber\w+|libre|sum\w+|save|saved|saving|keep|pil\w+|have|free up|gain|happens|put away|put aside|put together|adds? up|end up|left over)\b/;
+const CON_VETO = /\b(?:deberia|should|conviene|puedo|can|podria|could|cuando|when|donde|where|en que|necesito|need|tengo que|have to|invierto|invest\w*|interes|interest|mitad|half|herman[oa]|sister|brother|prest\w+|lent|lend|recib\w*|getting|pagarle|paying (?!for )|contar|counting|mas al|more a|suben|sube|goes up|meta|goal|porciento|percent|por ciento|resto|deuda\w*|debts?|he ahorrado|have i saved|llegar|reach|get to|did i|ahorre)\b/;
+const CON_VOC = new Set(`comprara compre comprando gastaria going go to @per @gasto @mes @sem @plz @num a ahorraria ahorro ahorrado ahorrar ahorra al algo alcancia aguantado aguanto aparto apartar apartando apartara compraba comprado comprar compro con corto cortar cortando cabo cosa cual cuanto cuanta dejando dejar dejara dejo deje de del dinero e el elimino eliminar eliminando eliminara en eso es esta fuera gastado gastaba gastando gastar gastara gasto gastos gano ganaria guardado guardados guardando guardar guardaria guardo guarde ha haber habre habria habra hoy hubiera hubiese ir junta juntaria juntar junto juntado la las libre libero lo los mas me menos meto metiendo mi no nada pagara pagar pagado pago para pasa pasaria plata pongo poniendo por q que queda quedado quedaria quitando quitar quito quitara recorto recortar recortando reduzco bajo bajando se si sin sobra sobraria suspendo suspender tendria tendre tener tengo total un una y yo dolares pesos cordobas sumo suma sumaria olvido parando pauso pausando quitado ya
+ the and an any aside away be bought buy buying by cut cutting did didn't didnt do does don't dont drop dropping each every extra for free from gain gained give gave giving had hadn't hadnt happens have having how i i'd i'll if in into is it jar keep keeping kept less many money more much my never not of off on out over pause paused pausing pay paid paying per pile piles piled put putting quit quitting save saved saving set setting skip skipped skipping some so spend spending spent stop stopped stopping take taking taken that then there to total up what what's will with without would year dollars left have more had add adds forget held longer together end gets`.split(/\s+/).filter(Boolean));
+const CON_PER_OK = /^(?:este mes|el mes pasado|este año|esta semana|la semana pasada|en (?!la |los |lo )\S+)$/;
+const conLimpio = (q: string) => cargoPliega(q).replace(/’/g, "'").replace(/[¿?¡!.,;:«»"()]+/g, " ").replace(/\s+/g, " ").trim();
+const conLlano = (q: string) => { const t = conLimpio(q); return (t + " ").replace(CARGO_RODEO, "").trim() || t; };
+function conRaras(resto: string): string[] { return resto.split(" ").filter((w) => w && !CON_VOC.has(w)); }
+export function canonContrafactual(raw: string, lang: string, state: LedgerState, today: string): string | null {
+  if (/%/.test(raw)) return null;
+  let t = ` ${conLlano(raw)} `; const es = lang === "es";
+  if (CON_NOPLAZO.test(t)) return null;
+  let cad: "mes" | "sem" | null = null, meses: number | null = null, plazos = 0; const plz = (n: number) => { meses = n; plazos++; return " @plz "; };
+  t = t.replace(new RegExp(` (?:(?:en|por|durante|dentro de|in|for|over|after|within) )(?:los |the )?(${CON_NUM}) (mes(?:es)?|anos?|months?|years?) `, "g"), (_, n, u) => plz((CON_N[n] ?? +n) * (/^(ano|year)/.test(u) ? 12 : 1))).replace(new RegExp(` (${CON_NUM.replace("|a|an|", "|")}) (mes(?:es)?|anos?|months?|years?) `, "g"), (_, n, u) => plz((CON_N[n] ?? +n) * (/^(ano|year)/.test(u) ? 12 : 1)));
+  t = t.replace(/ (?:medio ano|half a year) /g, () => plz(6));
+  t = t.replace(/ (?:al mes|cada mes|por mes|mensual(?:es|mente)?|a month|(?:each|every) month|per month|monthly) /g, () => ((cad = "mes"), " @mes ")).replace(/ (?:a la semana|cada semana|por semana|semanal(?:es|mente)?|a week|(?:each|every) week|per week|weekly) /g, () => ((cad = "sem"), " @sem ")).replace(/ (?:al ano|por ano|anual(?:es|mente)?|a year|per year|(?:each|every) year|yearly) /g, () => plz(12)); if (plazos > 1) return null;
+  const montos: number[] = []; t = t.replace(/ (?:c?\$ ?)?(\d+(?:\.\d+)?)(?= )/g, (_m, n) => (montos.push(+n), " @num")); if (montos.length > 1) return null; if (/\d/.test(t)) return null;
+  let tt = conPrepara(t.trim());
+  if (lang === "en" && !cargoDelLibro(state).nombres.some((n) => n.raiz === "gas")) tt = tt.replace(/\bgas\b/g, "gasoline");
+  const p = conPeriodo(tt, today); if (p === "raro") return null;
+  const h = cargoHalla(p.resto, cargoDelLibro(state));
+  const v = { per: p.per, n: h?.n ?? null, resto: h ? h.resto : p.resto };
+  const s = ` ${v.resto} `;
+  if (CON_VETO.test(s)) return null;
+  if (!/\b(?:cuant[oa]|how much|que pasa|que pasaria|que gano|what)\b/.test(s)) return null;
+  if (conRaras(v.resto).length) return null;
+  if (v.n && (!v.n.lado || v.n.lado === "entra")) return null;
+  const n = v.n?.nombre.toLowerCase();
+  const H = meses === null ? null : (meses as number) % 12 === 0 ? (meses === 12 ? (es ? "un año" : "a year") : `${meses / 12} ${es ? "años" : "years"}`) : `${meses} ${es ? "meses" : "months"}`;
+  let pregunta: string;
+  if (montos.length) { const guarda = /\b(?:guard|apart|ahorr|met|pon|sav|set|put)/.test(s), menos = /\b(?:gast\w+ @num menos|gast\w+ (?:@\w+ )*menos|spend(?:ing)? @num less|recort\w+|reduzco|baj\w+|cut(?:ting)?)\b/.test(s); if (!cad || !H || meses === 1 || v.per || CON_PASADO.test(s)) return null; if (!(menos || (guarda && !n)) || (/\b(?:gast|spen[dt])/.test(s) && !menos)) return null; const c = es ? (cad === "mes" ? "al mes" : "a la semana") : cad === "mes" ? "a month" : "a week"; pregunta = es ? `Si ahorro ${montos[0]} ${c}, ¿cuánto junto en ${H}?` : `If I save ${montos[0]} ${c}, how much do I have in ${H}?`; }
+  else { if (!n) return null; if (!CON_DEJO.test(s) || !CON_RINDE.test(s)) return null; if (cad === "sem") return null;
+    /* DEVOLUCIÓN DE LA CASA, EN LA CURA (2026-12-28): el no-pago de un
+     * pago fijo («si no pago el agua, ¿cuánto me sobra?», «si dejo de
+     * pagar el wifi, ¿qué pasa?», "if I don't pay the rent, how much do
+     * I free up?") lo sirve la maquinaria de no-pago de la casa, que
+     * contesta con la Queda del mes; esta pieza lo reescribía a la
+     * proyección de ahorro y robaba el turno, como cazó el examen de
+     * segundos (15 filas de la familia no-pago). La pieza cede el
+     * no-pago con pregunta de queda y sin plazo; el «no pagar» con
+     * plazo o con pregunta de ahorro («¿cuánto sumaría en un año si no
+     * pagara…?», «¿cuánto se ahorra si dejo de pagar…?») es de esta
+     * familia y se queda. */
+    if (!H && /\b(?:no pag\w+|dej\w+ de pagar|don't pay|do not pay)\b/.test(s) && /\b(?:sobra|sobraria|liber\w+|pasa|pasaria|left over|free up)\b|would i have (?:this month|@per)/.test(s)) return null;
+    if ((CON_PASADO.test(s) && !H) || v.per) { if (!CON_PASADO.test(s) || !v.per || H) return null; if (!CON_PER_OK.test(v.per.es)) return null; pregunta = es ? `Si no hubiera gastado en ${n} ${v.per.es}, ¿cuánto tendría?` : `If I hadn't spent on ${n} ${v.per.en}, how much would I have?`; }
+    else pregunta = es ? `Si dejo de gastar en ${n}, ¿cuánto ${H && meses !== 1 ? `junto en ${H}` : "ahorro al mes"}?` : `If I stop spending on ${n}, how much do I save ${H && meses !== 1 ? `in ${H}` : "a month"}?`; }
+  if (conLlano(pregunta) === conLlano(raw)) return null;
+  return pregunta;
+}
+
+
 export function canonAsesor(raw: string): string | null {
   const f = foldQ(raw).replace(/[¿¡]/g, "").replace(/\s+/g, " ").trim();
   for (const [re, to] of CANON_ASESOR) {
@@ -40419,6 +40503,18 @@ function answerBankQuestionCasa(
     if (ag) {
       const rag = answerBankQuestion(state, key, lang, names, ag, parseCtx, today, pin, mode, learned, convo, askFrame, self);
       if (rag.kind !== "unknown") return rag;
+    }
+  }
+  /* RELEVO DE CLAUDE · CONTRAFACTUAL, SEGUNDA MANO (A10, 2026-12-28): la
+   * frase del contrafactual corre en su forma canónica por la misma
+   * puerta; si esa no contesta, la original corre como siempre. Una
+   * vuelta sola. Al componer, este enganche va detrás del de extremos,
+   * en el orden de llegada. */
+  {
+    const co = canonContrafactual(raw, lang, state, today);
+    if (co) {
+      const rco = answerBankQuestion(state, key, lang, names, co, parseCtx, today, pin, mode, learned, convo, askFrame, self);
+      if (rco.kind !== "unknown") return rco;
     }
   }
   const mem = memoryAnswer(state, lang, raw, today);
