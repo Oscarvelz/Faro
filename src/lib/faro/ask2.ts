@@ -39783,6 +39783,67 @@ export function canonFrecuencia(raw: string, lang: Lang, state: LedgerState, tod
   return pregunta;
 }
 
+/* RELEVO DE CLAUDE · ESTACIONALIDAD (2026-12-28). Puerto de las manos de
+ * estacionalidad de la base congelada de Claude (claude/estacionalidad/manos.ts),
+ * que pasaron su segundo examen de la casa (ACTA-A4: español bien 48 contra
+ * 18 del motor, inglés 44 contra 18, falsos 0 suyos, neto +39 y +35, metidas
+ * 0 y 2 de 43). La vista común del taller va con nombre propio (EST_); el
+ * índice de nombres del libro es el que cargo ya portó (cargoDelLibro,
+ * cargoHalla). La pieza reescribe la frase de la calle a la pregunta
+ * canónica del mes o del día; si calla, la original corre como siempre. La
+ * salida canónica, al reentrar, se reconoce y la pieza calla. */
+const EST_MES = /\b(?:mes|meses|month|months|epoca|temporada|season|seasons|time of (?:the )?year|times of year)\b/, EST_DIA = /\b(?:que dia|cual dia|dia de la semana|dia de (?:mas|mayor)|el dia (?:que|en que) mas|(?:what|which) (?:day|weekday)|weekday|day of the week|(?:biggest|highest|top) spending day|spending day)\b/;
+const EST_MAX = /\b(?:mas(?! (?:chic|baj|barat|peque|suave|flojo))|mayor|most|highest|biggest|priciest|costliest|largest|top|more|strongest)\b/, EST_MIN = /\b(?:menos|menor|mas (?:barat[oa]|baj[oa]|chic[oa]|pequen[oa]|suave|flojo)|least|lowest|cheapest|smallest|lightest)\b/, EST_MEJOR = /\b(?:mejor|best)\b/, EST_PEOR = /\b(?:peor|worst)\b/, EST_QUEDO = /\b(?:me (?:quedo|sobro) mas|mas me (?:quedo|sobro)|most left(?: over)?)\b/;
+const EST_ENTRA = /@entra|\b(?:gan[eoa]\w*|ingres\w*|entr(?:o|a|aron|an|ada|adas)|vend\w+|cobr\w+|recib\w+|pagaron|income|earn\w*|(?:came|come|comes) in|make|made|sell|sold|receiv\w*)\b/;
+const EST_VETO = /\b(?:conviene|deberia|should|puedo|can|voy|vamos|will|going to|viene|proxim[oa]|next|ahead|upcoming|que viene|termino|terminare|finish|empece|start\w*|toca|vence|due|pagan|get paid|get my|prest\w+|lend|lent|loan|debt\w*|deud\w*|ahorr\w+|sav(?:e|ed|ing|ings)|remesas?|remittances?|mand\w+|envi\w+|sent|send|categoria|category|cuantos|how many|cuanto|how much|promedio|average|semana en que|which week|what week|por que|why|corto|largo|shortest|longest|que en|than|hoy|today|hermana|hermano|sister|brother|si|if|presupuesto|budget|dia del mes|day of the month|fecha|date|quincena|fortnight|segund[oa]|second|no|not)\b/;
+const EST_VOC = new Set(`@per @gasto @entra a al ano ahora caro cara costo costado cual cuales cuando dame de del dinero dia el en epoca es ese fue ha han hasta hay he la las lo los mas mayor me menor menos mes meses mi mis mismo mejor peor paso pago pague pagado pagar plata que quedo sobro salio sido se semana son suelo tengo temporada tenido tuve un una va y fuerte alto alta barato barata bajo baja chico chica suave flojo gasto gastos gaste gastado gastar gasta historial ido fui fueron cosa siempre todo toda sea echo compro compre comprado con para por
+ the a an of my me i in on for is are was were what what's which when do does did has have had been ever so far month months season time times year most money go goes went going out spend spending spent spendy expensive costliest priciest cheapest highest lowest biggest largest smallest least more pay paid cost that the there it to left over best worst day weekday week usually usual typically normally top strongest lightest all history hit bought buy buying whole one`.split(/\s+/).filter(Boolean));
+const EST_MES_ES = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split(" "), EST_MES_EN = "January February March April May June July August September October November December".split(" "), EST_NUM: Record<string, number> = { dos: 2, tres: 3, cuatro: 4, seis: 6, two: 2, three: 3, four: 4, six: 6 };
+const estIMes = (w: string) => { const e = EST_MES_ES.indexOf(w === "setiembre" ? "septiembre" : w); return e >= 0 ? e : EST_MES_EN.findIndex((x) => x.toLowerCase() === w); }, EST_X = [...EST_MES_ES, "setiembre", ...EST_MES_EN.map((x) => x.toLowerCase())].join("|"), EST_N = "dos|tres|cuatro|seis|two|three|four|six|[2-6]";
+type PromPer = { es: string; en: string; dia?: boolean };
+function estPeriodo(t: string, hoy: string): { per: PromPer | null; resto: string } | "raro" { const [y, m] = hoy.split("-").map(Number); let per: PromPer | null = null, raro = false, s = ` ${t} `;
+  const mes = (i: number): PromPer => ({ es: "en " + EST_MES_ES[i], en: "in " + EST_MES_EN[i] }), entre = (a: number, b: number): PromPer | null => (a < 0 || b < 0 || b > m - 1 || a > b ? null : a === b ? mes(a) : { es: `entre ${EST_MES_ES[a]} y ${EST_MES_ES[b]}`, en: `between ${EST_MES_EN[a]} and ${EST_MES_EN[b]}` });
+  const T: [RegExp, (g: string[]) => PromPer | null][] = [
+    [new RegExp(` (?:(?:en|in|el|this|last) )?(?:${EST_X}) (?:del?|of) (?:el )?(?:ano pasado|last year|\\d{4}) `), () => null], [/ (?:antier|anteayer|the day before yesterday|(?:el )?(?:fin de semana|finde)(?: pasado)?|(?:last |this )?weekend|\d+ (?:de|of) \w+|(?:el|last|on) (?:lunes|martes|miercoles|jueves|viernes|sabado|domingo|monday|tuesday|wednesday|thursday|friday|saturday|sunday)(?: pasado)?) /, () => null], [new RegExp(` (?:on )?(?:${EST_X}) \\d+(?:st|nd|rd|th)? `), () => null],
+    [new RegExp(` (?:en |in )?(?:la |the )?(primera quincena|first half)(?: de| of) (${EST_X}) `), (g) => { const i = estIMes(g[2]); return i > m - 1 ? null : { es: `en la primera quincena de ${EST_MES_ES[i]}`, en: `in the first half of ${EST_MES_EN[i]}` }; }],
+    [new RegExp(` (?:entre|between|de|desde|from) (${EST_X}) (?:y|and|a|hasta|to) (${EST_X}) `), (g) => entre(estIMes(g[1]), estIMes(g[2]))], [new RegExp(` (?:desde|de|since|from) (${EST_X})(?: para aca| a la fecha| until now| to now| on)? `), (g) => entre(estIMes(g[1]), m - 1)],
+    [new RegExp(` (?:en |in |over )?(?:los |the )?(?:ultimos|last|past) (${EST_N}) (?:meses|months) `), (g) => entre(m - (EST_NUM[g[1]] ?? +g[1]), m - 1)], [/ (?:en |in )?(?:el |the )?(?:trimestre pasado|ultimo trimestre|last quarter) /, () => { const q = Math.floor((m - 1) / 3) * 3 - 3; return q < 0 ? null : entre(q, q + 2); }],
+    [new RegExp(` (?:hace (${EST_N}) meses|(${EST_N}) months ago) `), (g) => { const w = g[1] ?? g[2], i = m - 1 - (EST_NUM[w] ?? +w); return i < 0 ? null : mes(i); }], [/ (?:en )?(?:lo que va del mes|(?:en )?lo que llevamos de mes|este mes|el mes actual|so far this month|this month(?: so far)?|the current month) /, () => ({ es: "este mes", en: "this month" })], [/ (?:en )?(?:el mes pasado|el mes anterior|last month|the previous month) /, () => ({ es: "el mes pasado", en: "last month" })],
+    [/ (?:en )?(?:lo que va del ano|lo que va de ano|este ano|so far this year|this year(?: so far)?|year to date) /, () => ({ es: "este año", en: "this year" })], [/ (?:el ano pasado|last year) /, () => ({ es: "el año pasado", en: "last year" })], [/ (?:en )?(?:la semana pasada|last week) /, () => ({ es: "la semana pasada", en: "last week" })], [/ (?:en )?(?:lo que va de la semana|esta semana|so far this week|this week(?: so far)?) /, () => ({ es: "esta semana", en: "this week" })],
+    [/ (?:ayer|yesterday) /, () => ({ es: "ayer", en: "yesterday", dia: true })], [/ (?:hoy|today) /, () => ({ es: "hoy", en: "today", dia: true })], [new RegExp(` (?:en|in|during|durante) (?:el mes de )?(${EST_X}) `), (g) => mes(estIMes(g[1]))]];
+  for (const [re, f] of T) { const g = s.match(re); if (!g) continue; if (per) return "raro"; const p = f(g); if (!p) { raro = true; break; } per = p; s = s.replace(re, " @per "); } if (raro || new RegExp(` (?:${EST_X}) | \\d`).test(s)) return "raro"; return { per, resto: s.replace(/\s+/g, " ").trim() }; }
+const EST_MES_TXT = "enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre|january|february|march|april|may|june|july|august|september|october|november|december";
+const estPrepara = (t: string) => ` ${t} `.replace(/ del (mes pasado|mes anterior|ano pasado|trimestre pasado) /g, " el $1 ").replace(/ de (este mes|este ano|esta semana|la semana pasada|ayer|hoy) /g, " $1 ").replace(/ (?:of|for|from) (this month|last month|this year|last year|this week|last week|yesterday|today) /g, " $1 ").replace(/ (this month|last month|this year|last year|this week|last week|yesterday|today)'s /g, " $1 ").replace(new RegExp(` (${EST_MES_TXT})'s `, "g"), " in $1 ").replace(new RegExp(` (?:del mes )?de (${EST_MES_TXT}) (?!a |hasta |al |para |del? )`, "g"), " en $1 ").replace(new RegExp(` (?:of|for) (${EST_MES_TXT}) (?!of |to )`, "g"), " in $1 ").trim();
+const estLimpio = (q: string) => cargoPliega(q).replace(/’/g, "'").replace(/[¿?¡!.,;:«»"()]+/g, " ").replace(/\s+/g, " ").trim();
+const estLlano = (q: string) => { const t = estLimpio(q); return (t + " ").replace(CARGO_RODEO, "").trim() || t; };
+type PromVista = { per: PromPer | null; n: CargoNombre | null; resto: string };
+function estMira(q: string, hoy: string, libro: LedgerState): PromVista | "raro" { let t = estPrepara(estLlano(q)); const indice = cargoDelLibro(libro); if ((libro as any)?.settings?.lang === "en" && !indice.nombres.some((n) => n.raiz === "gas")) t = t.replace(/\bgas\b/g, "gasoline"); const p = estPeriodo(t, hoy); if (p === "raro") return "raro"; const h = cargoHalla(p.resto, indice); return { per: p.per, n: h?.n ?? null, resto: h ? h.resto : p.resto }; }
+function estRaras(resto: string): string[] { return resto.split(" ").filter((w) => w && !EST_VOC.has(w)); }
+export function canonEstacionalidad(raw: string, lang: string, state: LedgerState, today: string): string | null {
+  /* CESIÓN (devolución de Canon, 2026-12-28): el día más grande del
+   * periodo, en pasado o con su superlativo («and what day was the
+   * biggest», «¿qué día gasté más?»), lo sirve la familia ranking de
+   * la casa con su respuesta; esta pieza lee el día de la semana en
+   * presente, y la forma desnuda en pasado no es suya. Si la frase
+   * nombra la semana, es de esta familia y no se cede. */
+  { const t = ` ${raw.normalize("NFD").replace(/\p{Mn}/gu, "").toLowerCase()} `; if (!/semana|week/.test(t) && /dia|day/.test(t) && (/\b(?:was|were|did|fue)\b/.test(t) || /\b(?:biggest|largest)\b/.test(t) || /\bgaste\b/.test(t) || /\bmas grande\b/.test(t))) return null; }
+  const v = estMira(raw.replace(/\b(?:del|en el) año(?! pasado)/gi, " "), today, state); if (v === "raro") return null; if (v.per) return null;
+  const s = ` ${v.resto} `, es = lang === "es", n = v.n?.nombre.toLowerCase();
+  if (EST_VETO.test(s) || /\d/.test(s)) return null;
+  if (/@(?:gasto|entra).*@(?:gasto|entra)/.test(s)) return null;
+  const dia = EST_DIA.test(s), mes = EST_MES.test(s); if (!dia && !mes) return null;
+  if (EST_ENTRA.test(s)) return null;
+  if (estRaras(v.resto).length) return null;
+  const mejor = EST_MEJOR.test(s) || EST_QUEDO.test(s), peor = EST_PEOR.test(s), max = EST_MAX.test(s), min = EST_MIN.test(s);
+  let pregunta: string | null = null;
+  if (dia && !mes) { if (n || !max || min || mejor || peor) return null; pregunta = es ? "¿Qué día de la semana gasto más?" : "What day of the week do I spend the most?"; }
+  else if (mejor || peor) { if (n || (mejor && peor) || /\b(?:gast|spen[dt])/.test(s)) return null; pregunta = es ? `¿Cuál fue mi ${mejor ? "mejor" : "peor"} mes?` : `What was my ${mejor ? "best" : "worst"} month?`; }
+  else { if (max === min) return null; if (!n && !/\b(?:gast\w+|spen[dt]\w*|se me (?:va|fue)|cost\w*|car[oa]|barat[oa]|expensive|priciest|cheapest|money (?:go|goes|went) out|pag\w+|paid|pay)\b/.test(s)) return null; pregunta = es ? `¿En qué mes ${max ? "gasto más" : "gasté menos"}${n ? " en " + n : ""}?` : `In which month d${max ? "o" : "id"} I spend the ${max ? "most" : "least"}${n ? " on " + n : ""}?`; }
+  if (!pregunta) return null;
+  if (estLlano(pregunta) === estLlano(raw)) return null;
+  return pregunta;
+}
+
 export function canonAsesor(raw: string): string | null {
   const f = foldQ(raw).replace(/[¿¡]/g, "").replace(/\s+/g, " ").trim();
   for (const [re, to] of CANON_ASESOR) {
@@ -39957,6 +40018,17 @@ function answerBankQuestionCasa(
     if (fr) {
       const rfr = answerBankQuestion(state, key, lang, names, fr, parseCtx, today, pin, mode, learned, convo, askFrame, self);
       if (rfr.kind !== "unknown") return rfr;
+    }
+  }
+  /* RELEVO DE CLAUDE · ESTACIONALIDAD (2026-12-28): la frase del mes o del
+   * día corre en su forma canónica por la misma puerta; si esa no contesta,
+   * la original corre como siempre. Una vuelta sola. Al componer, este
+   * enganche va detrás del de promedio, en el orden de llegada. */
+  {
+    const re2 = canonEstacionalidad(raw, lang, state, today);
+    if (re2) {
+      const rre = answerBankQuestion(state, key, lang, names, re2, parseCtx, today, pin, mode, learned, convo, askFrame, self);
+      if (rre.kind !== "unknown") return rre;
     }
   }
   const mem = memoryAnswer(state, lang, raw, today);

@@ -339,13 +339,18 @@ describe("tres modos, etapa 5 — el metadato del Manual (T-2)", () => {
     // «empezar-de-nuevo» leído Esencial (su capítulo es el de
     // la cuenta): esencial +1 y el total +1, y por alcance
     // ritmo +1 y completo +1 — acumulados 147 · 261 · 394.
-    assert.equal(count("esencial"), 147);
+    // ENMIENDA DE CANON (1.3.1118): la 1.3.1117 (el paquete de
+    // Presupuestos de la línea Windows) trajo siete temas leídos
+    // Esencial (las fichas de su página): esencial +7 y por alcance
+    // ritmo +7 y completo +7 — acumulados 154 · 268 · 401, al
+    // cerrar el censo de su paquete.
+    assert.equal(count("esencial"), 154);
     // ENMIENDA EXPEDIENTE (1.3.839): «asesor-expediente» en Ritmo — acumulados 141 · 255 · 386.
-    assert.equal(count("ritmo"), 261);
+    assert.equal(count("ritmo"), 268);
     // ENMIENDA SELECTOR (1.3.846): «imp-tarjeta-verificada» en Completo — acumulados 141 · 255 · 387.
     // ENMIENDA SALDOS (2026-12-22): nace «imp-saldo-declarado» en Completo — acumulados 146 · 260 · 393.
-    assert.equal(count("completo"), 394);
-    assert.equal(MANUAL_TOPICS.length, 394);
+    assert.equal(count("completo"), 401);
+    assert.equal(MANUAL_TOPICS.length, 401);
   });
 
   it("las excepciones de §6.2 llevan su valor exacto", () => {

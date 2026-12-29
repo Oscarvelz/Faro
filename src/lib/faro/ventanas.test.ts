@@ -12,7 +12,8 @@ import { describe, it } from "node:test";
 // centre (la ley del centro, centro.test.ts). Las disposiciones:
 //   center   — telón de ventana: la ventana va al centro preciso.
 //   rides    — variante sobre un telón registrado (no es telón por sí sola).
-//   anchored — telón cazaclics de un pop anclado a su botón (no es ventana).
+//   anchored — telón cazaclics de un pop anclado a su botón o de una hoja
+//              anclada a un borde de la pantalla (no es ventana centrada).
 //   button   — botón de regresar que lleva «back» en el nombre; no es telón.
 //   state    — clase de estado que termina en «back» por casualidad; no es telón.
 
@@ -34,6 +35,7 @@ const REGISTRY: Record<string, "center" | "rides" | "anchored" | "button" | "sta
   "debt-person-back": "rides",
   "card-scrim": "rides",
   "scn-pop-scrim": "anchored",
+  "pgb-sheet-back": "anchored", // 1.3.1117 — la hoja de filtros de Presupuestos: telón de hoja anclada al borde inferior (align-items: flex-end), no es ventana centrada. ENMIENDA DE CANON (1.3.1118): el paquete de la 1117 la trajo sin registrar; se clasifica aquí al cerrar su censo.
   "bk-back": "button",
   "mn-back": "button",
   "rp-back": "button",

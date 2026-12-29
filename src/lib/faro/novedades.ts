@@ -50,6 +50,44 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1118",
+    date: "2026-12-28",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "El Asesor ya compara tus meses y tus días",
+      en: "The Advisor now compares your months and your days",
+    },
+    points: {
+      es: [
+        "«¿En qué mes gasto más?» y «¿qué día de la semana gasto más?» ya reciben la respuesta de tu libro, en vez de quedarse sin contestar.",
+      ],
+      en: [
+        "“Which month do I spend the most in?” and “which day of the week do I spend the most on?” now get the answer from your book instead of going unanswered.",
+      ],
+    },
+  },
+  {
+    version: "1.3.1117",
+    date: "2026-12-28",
+    level: "grande",
+    topic: "presupuestos",
+    title: {
+      es: "Tus presupuestos tienen su página, y cada plan la suya",
+      en: "Your budgets have their own page, and each plan has its own",
+    },
+    points: {
+      es: [
+        "Toca el icono de lista junto a «Presupuestos» en Central: se abre su página, con tus estimaciones y tus planes en dos vistas, y ahí buscas, filtras, ordenas y cierras los vencidos de una vez.",
+        "Toca un plan y se abre en su propia página; con las flechas pasas al anterior y al siguiente, y si dejas la app cinco minutos sin tocarla, la página se cierra y un aviso te lo dice.",
+      ],
+      en: [
+        "Tap the list icon next to “Budgets” on Central: its page opens, with your estimates and your plans in two views, and there you search, filter, sort and close the expired ones at once.",
+        "Tap a plan and it opens on its own page; the arrows move to the previous and the next one, and if you leave the app untouched for five minutes, the page closes and a notice tells you.",
+      ],
+    },
+  },
+  {
     version: "1.3.1116",
     date: "2026-12-28",
     level: "menor",

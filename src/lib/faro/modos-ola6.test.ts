@@ -254,8 +254,9 @@ describe("ola6 · los temas re-asentados viven en el modo de su función", () =>
     // ENMIENDA 1.3.984: nace «dia-en-breve» en Esencial (declarado; su función es settings.resumen-dia — su pliegue de Ajustes). 146 · 114 · 132 sobre 392.
     // ENMIENDA SALDOS (2026-12-22): nace «imp-saldo-declarado» en Completo (declarado; su función es settings.bank-sources — la ficha de la cuenta, como sus hermanas imp-tarjeta). 146 · 114 · 133 sobre 393.
     // ENMIENDA EMPEZAR DE NUEVO (2026-12-25): nace «empezar-de-nuevo» en Esencial (declarado; su capítulo es el de la cuenta, junto a Cerrar sesión y Eliminar cuenta). 147 · 114 · 133 sobre 394.
-    assert.equal(MANUAL_TOPICS.length, 394);
-    assert.equal(count("esencial"), 147);
+    // ENMIENDA DE CANON (1.3.1118): la 1.3.1117 (el paquete de Presupuestos de la línea Windows) trajo siete temas de fichas de su página (sum-topes, sum-llevas, sum-en-planes, sum-pasados, sum-pasadas, sum-vence, sum-sin-repartir), todos en Esencial como declaran ellos mismos. 154 · 114 · 133 sobre 401, al cerrar el censo de su paquete.
+    assert.equal(MANUAL_TOPICS.length, 401);
+    assert.equal(count("esencial"), 154);
     assert.equal(count("ritmo"), 114);
     assert.equal(count("completo"), 133);
   });
