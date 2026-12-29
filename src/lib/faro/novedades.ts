@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1129",
+    date: "2026-12-29",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "El Asesor ya contesta si una compra te deja en rojo",
+      en: "The Advisor now answers whether a purchase leaves you in the red",
+    },
+    points: {
+      es: [
+        "«Si compro una chaqueta de 900, ¿me deja en rojo?» ya recibe la cuenta de tu libro contando esa compra.",
+      ],
+      en: [
+        "\u201cIf I buy a jacket for 900, will it leave me in the red?\u201d now gets your book's count with that purchase in it.",
+      ],
+    },
+  },
+  {
     version: "1.3.1128",
     date: "2026-12-29",
     level: "menor",
