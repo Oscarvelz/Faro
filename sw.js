@@ -1,5 +1,5 @@
 // FARO service worker: the app opens with no internet. Bump VERSION on every release.
-const VERSION = "faro-1.3.1119";
+const VERSION = "faro-1.3.1121";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./favicon.svg", "./icon-192.png", "./icon-512.png", "./precache.json"];
 
 self.addEventListener("install", (event) => {
@@ -140,13 +140,25 @@ self.addEventListener("fetch", (event) => {
   }
   if (req.mode === "navigate") {
     event.respondWith((async () => {
-      try {
-        const res = await fetch(req);
-        const cache = await caches.open(VERSION);
+      // La puerta tiene reloj (1.3.1121, orden de Oscar del 2026-12-28):
+      // la red corre contra 2500ms; si conecta pero no contesta — la red
+      // típica de viaje — la app entra con el index.html guardado y la
+      // petición sigue por detrás para refrescar la caché cuando
+      // aterrice. Antes la caché solo respondía si el fetch se
+      // rechazaba, y una red colgada dejaba la apertura en negro para
+      // siempre, con todo el libro ya en el teléfono.
+      const cache = await caches.open(VERSION);
+      const net = fetch(req).then((res) => {
         cache.put("./index.html", res.clone());
         return res;
+      });
+      try {
+        return await Promise.race([
+          net,
+          new Promise((_, reject) => setTimeout(() => reject(new Error("nav-timeout")), 2500)),
+        ]);
       } catch {
-        return (await caches.match("./index.html")) || (await caches.match("./")) || Response.error();
+        return (await cache.match("./index.html")) || (await caches.match("./")) || (await net.catch(() => null)) || Response.error();
       }
     })());
     return;
