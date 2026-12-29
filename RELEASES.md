@@ -11314,3 +11314,64 @@ estimaciones y los planes ganan la suya.
   medidas asentadas de la línea (la ficha
   mixta dice $1.691,48 en topes con la tasa del
   libro; carril 445, oración 518 a 568).
+
+
+## 1.3.1118 · 2026-12-28
+
+ESTACIONALIDAD CURADA, la tercera familia del
+frente 7 del relevo de Claude, y el censo del
+paquete de Presupuestos de la 1.3.1117 cerrado
+por Canon.
+
+La pieza:
+- canonEstacionalidad reescribe la pregunta del
+  mes o del día a su forma canónica y la corre
+  por la misma puerta de la Casa; su enganche va
+  detrás del de frecuencia.
+- Su primera composición cayó en la corrida de
+  Canon por un espécimen (granos: el día más
+  grande del mes es de la familia ranking); la
+  curada trae la cesión dentro: cede el día más
+  grande del periodo, en pasado o con
+  superlativo, a la familia ranking, y se queda
+  con el día de la semana en presente.
+- Su medida (examen de 238 filas): español bien
+  18 a 48, inglés 18 a 44, idéntica con la cura;
+  el vecindario dio 629 de 629.
+- Composición en Canon por empalme: el bloque de
+  la pieza (61 líneas) y su enganche (11) sobre
+  el ask2 vivo de la 1.3.1117 publicada; 72
+  líneas añadidas, 0 quitadas, tipos en cero en
+  el árbol.
+
+El censo del paquete de la 1.3.1117, cerrado
+aquí: la corrida de la casa caza lo que la
+publicación de la línea Windows dejó sin
+re-fijar, y cada cerca se cierra con su
+ENMIENDA DE CANON (1.3.1118) fechada: el pin de
+la grande más nueva de captura385 pasa a la
+1.3.1117; los siete temas de fichas de la
+página (sum-topes, sum-llevas, sum-en-planes,
+sum-pasados, sum-pasadas, sum-vence,
+sum-sin-repartir) se asientan en el mapa de
+modos-ola5 bajo study.budgets en Esencial; los
+conteos del Manual pasan a 401 temas y 154 en
+Esencial (modos-ola6, modos299 y
+manualejemplos275); el telón pgb-sheet-back se
+clasifica en el registro de ventanas como hoja
+anclada al borde inferior; y cuatro burbujas
+de ayuda de las fichas nuevas se acortan a la
+frase que la cerca de ayudabreve manda, con su
+sentido entero y su regla de la moneda de la
+parte mayor intactos.
+
+Promedio, la segunda familia, salió devuelta
+por segunda vez en esta misma jornada: la
+corrida cazó su toma del promedio del ingreso
+(«¿cuánto gano en promedio?» lo sirve la puerta
+de ingreso de la casa, no la del precio por
+tiempo); conserva su asiento y vuelve con la
+tercera cesión nombrada.
+
+- Corrida de la casa: 8.068 pruebas, los 10
+  fallos de siempre idénticos, tipos en cero.
