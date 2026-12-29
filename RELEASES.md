@@ -11793,3 +11793,53 @@ La pieza:
   respuesta propia.
 
 - Corrida de Canon (red1127): 8.089 pruebas, 7 fallos (el conjunto parado), tipos en cero.
+
+## 1.3.1128 · 2026-12-29
+
+A-ESE-DIA, la primera pieza de la sección
+B del frente 7 del relevo de Claude
+(segunda mano, B1).
+
+La pieza:
+- eseDiaRespuesta contesta ella misma
+  desde el libro: cuánto llevaba la persona
+  del día 1 a ese día nombrado, y qué
+  quincena pesó más; su lector propio cuenta
+  lo gastado sin cuotas, abonos ni
+  apartados, y lo entrado sin el dinero de
+  préstamo devuelto. Su enganche es de
+  respuesta directa, como el de fijos: si
+  contesta, esa es la respuesta; va detrás
+  del de contrafactual, en el orden de
+  llegada.
+- Su medida (acta B1, repetida letra por
+  letra): español bien 28 de 30, inglés 30
+  de 30, falsos 0 y las 22 trampas intactas
+  por idioma; sobre el árbol vivo, español
+  bien de 1 a 28 e inglés de 0 a 30, con los
+  falsos totales de 12 a 0 y ninguna fila a
+  peor. Una fila de bien a falso
+  («¿cuánto llevaba gastado a mediados de
+  enero?») quedó resuelta a favor de la
+  pieza por decisión del tablero: «a
+  mediados» con verbo de acumulado es el
+  corte del día 15.
+- Límites declarados: «contando desde el
+  primero» y «con la miel» quedan fuera, en
+  silencio y sin falso; el vecindario da
+  629 de 629.
+- Al extraer su enganche en Canon, la
+  primera pasada trajo una línea de más
+  (la cabeza del comentario vecino), que el
+  control de tipos del árbol cazó antes de
+  empaquetar; retirada, la composición
+  quedó en sus 69 líneas declaradas, ni una
+  más.
+- Verificación de Canon en el árbol: las
+  formas de acumulado a un día dan la
+  cuenta exacta del libro de prueba
+  ($1,453.46 al 10 de noviembre, en los dos
+  idiomas) y «¿cuánto gasté ayer?» sigue en
+  su puerta de siempre.
+
+- Corrida de Canon (red1128): 8.089 pruebas, 7 fallos (el conjunto parado), tipos en cero.
