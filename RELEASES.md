@@ -12080,3 +12080,45 @@ La pieza:
   reprodujo el dist publicado byte por
   byte: JS e2ff5d87 y CSS 632f4924, los de
   la viva.
+
+## 1.3.1134 · 2026-12-29
+
+EL PAQUETE DIVISAS + LISTA DE ESPERA, de
+la línea Structure, entregado a la cola de
+Canon por orden de Oscar y publicado por
+Canon en su turno.
+
+La pieza (8 archivos, delta verificado en
+admisión contra el árbol 1.3.1133, línea
+por línea como lo declaró la entrega):
+- El tema tasa-rapida del Manual se titula
+  «Divisas en Central» y su texto dice
+  Divisas, no Tasa (topics.ts, 4 líneas; el
+  enlace a Mesa de cambio se conserva).
+- Clave nueva «tools.title»: «Divisas y
+  remesas» (i18n.ts, 2 líneas).
+- La pila de instrumentos gana su cabecera
+  de página .fx-hero, y el ayudante fxSigns
+  compone la C de «C$» y el $ en su letra
+  (instruments.tsx, 45; instruments.css,
+  11: la letra Outfit para esos signos solo
+  en Tron).
+- La barrita de USADO sale de los seis
+  temas claros y pasa a todos los temas,
+  anclada a su celda y centrada con su
+  cifra (styles.css, 36).
+- En Tron, la cifra de los lentes sube 2px,
+  sus botones de esquina bajan a 28px y la
+  barra gana su banda (tron.css, 17).
+- La tarjeta de la Lista de espera bajo la
+  ley de envoltorio: anillo en medallón de
+  40px junto al nombre, monto en burbuja
+  píldora, bloque de la pregunta envuelto
+  (waitlist.tsx, 45; waitlist.css, 54).
+- Verificación de la línea sobre el
+  paquete: build limpio, tipos en cero,
+  lote dirigido 78/78, bancos con foto en
+  Tron y claro con libro sucio.
+- Corrida entera de Canon: red1134, 8.097
+  pruebas, 7 fallos (el conjunto parado
+  entero), tipos 0, CORRIDA_DONE.
