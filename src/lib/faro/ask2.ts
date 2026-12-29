@@ -39800,10 +39800,15 @@ const EST_VOC = new Set(`@per @gasto @entra a al ano ahora caro cara costo costa
  the a an of my me i in on for is are was were what what's which when do does did has have had been ever so far month months season time times year most money go goes went going out spend spending spent spendy expensive costliest priciest cheapest highest lowest biggest largest smallest least more pay paid cost that the there it to left over best worst day weekday week usually usual typically normally top strongest lightest all history hit bought buy buying whole one`.split(/\s+/).filter(Boolean));
 const EST_MES_ES = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split(" "), EST_MES_EN = "January February March April May June July August September October November December".split(" "), EST_NUM: Record<string, number> = { dos: 2, tres: 3, cuatro: 4, seis: 6, two: 2, three: 3, four: 4, six: 6 };
 const estIMes = (w: string) => { const e = EST_MES_ES.indexOf(w === "setiembre" ? "septiembre" : w); return e >= 0 ? e : EST_MES_EN.findIndex((x) => x.toLowerCase() === w); }, EST_X = [...EST_MES_ES, "setiembre", ...EST_MES_EN.map((x) => x.toLowerCase())].join("|"), EST_N = "dos|tres|cuatro|seis|two|three|four|six|[2-6]";
-type PromPer = { es: string; en: string; dia?: boolean };
-function estPeriodo(t: string, hoy: string): { per: PromPer | null; resto: string } | "raro" { const [y, m] = hoy.split("-").map(Number); let per: PromPer | null = null, raro = false, s = ` ${t} `;
-  const mes = (i: number): PromPer => ({ es: "en " + EST_MES_ES[i], en: "in " + EST_MES_EN[i] }), entre = (a: number, b: number): PromPer | null => (a < 0 || b < 0 || b > m - 1 || a > b ? null : a === b ? mes(a) : { es: `entre ${EST_MES_ES[a]} y ${EST_MES_ES[b]}`, en: `between ${EST_MES_EN[a]} and ${EST_MES_EN[b]}` });
-  const T: [RegExp, (g: string[]) => PromPer | null][] = [
+/* ENMIENDA DE CANON (1.3.1119): el bloque de estacionalidad declaraba
+ * sus tipos de vista con los nombres del bloque de promedio (PromPer,
+ * PromVista); al componer las dos piezas juntas chocan. Se renombran
+ * a EstPer y EstVista dentro de este bloque; es un cambio de nombres
+ * de tipos, sin tocar conducta. */
+type EstPer = { es: string; en: string; dia?: boolean };
+function estPeriodo(t: string, hoy: string): { per: EstPer | null; resto: string } | "raro" { const [y, m] = hoy.split("-").map(Number); let per: EstPer | null = null, raro = false, s = ` ${t} `;
+  const mes = (i: number): EstPer => ({ es: "en " + EST_MES_ES[i], en: "in " + EST_MES_EN[i] }), entre = (a: number, b: number): EstPer | null => (a < 0 || b < 0 || b > m - 1 || a > b ? null : a === b ? mes(a) : { es: `entre ${EST_MES_ES[a]} y ${EST_MES_ES[b]}`, en: `between ${EST_MES_EN[a]} and ${EST_MES_EN[b]}` });
+  const T: [RegExp, (g: string[]) => EstPer | null][] = [
     [new RegExp(` (?:(?:en|in|el|this|last) )?(?:${EST_X}) (?:del?|of) (?:el )?(?:ano pasado|last year|\\d{4}) `), () => null], [/ (?:antier|anteayer|the day before yesterday|(?:el )?(?:fin de semana|finde)(?: pasado)?|(?:last |this )?weekend|\d+ (?:de|of) \w+|(?:el|last|on) (?:lunes|martes|miercoles|jueves|viernes|sabado|domingo|monday|tuesday|wednesday|thursday|friday|saturday|sunday)(?: pasado)?) /, () => null], [new RegExp(` (?:on )?(?:${EST_X}) \\d+(?:st|nd|rd|th)? `), () => null],
     [new RegExp(` (?:en |in )?(?:la |the )?(primera quincena|first half)(?: de| of) (${EST_X}) `), (g) => { const i = estIMes(g[2]); return i > m - 1 ? null : { es: `en la primera quincena de ${EST_MES_ES[i]}`, en: `in the first half of ${EST_MES_EN[i]}` }; }],
     [new RegExp(` (?:entre|between|de|desde|from) (${EST_X}) (?:y|and|a|hasta|to) (${EST_X}) `), (g) => entre(estIMes(g[1]), estIMes(g[2]))], [new RegExp(` (?:desde|de|since|from) (${EST_X})(?: para aca| a la fecha| until now| to now| on)? `), (g) => entre(estIMes(g[1]), m - 1)],
@@ -39816,8 +39821,8 @@ const EST_MES_TXT = "enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembr
 const estPrepara = (t: string) => ` ${t} `.replace(/ del (mes pasado|mes anterior|ano pasado|trimestre pasado) /g, " el $1 ").replace(/ de (este mes|este ano|esta semana|la semana pasada|ayer|hoy) /g, " $1 ").replace(/ (?:of|for|from) (this month|last month|this year|last year|this week|last week|yesterday|today) /g, " $1 ").replace(/ (this month|last month|this year|last year|this week|last week|yesterday|today)'s /g, " $1 ").replace(new RegExp(` (${EST_MES_TXT})'s `, "g"), " in $1 ").replace(new RegExp(` (?:del mes )?de (${EST_MES_TXT}) (?!a |hasta |al |para |del? )`, "g"), " en $1 ").replace(new RegExp(` (?:of|for) (${EST_MES_TXT}) (?!of |to )`, "g"), " in $1 ").trim();
 const estLimpio = (q: string) => cargoPliega(q).replace(/’/g, "'").replace(/[¿?¡!.,;:«»"()]+/g, " ").replace(/\s+/g, " ").trim();
 const estLlano = (q: string) => { const t = estLimpio(q); return (t + " ").replace(CARGO_RODEO, "").trim() || t; };
-type PromVista = { per: PromPer | null; n: CargoNombre | null; resto: string };
-function estMira(q: string, hoy: string, libro: LedgerState): PromVista | "raro" { let t = estPrepara(estLlano(q)); const indice = cargoDelLibro(libro); if ((libro as any)?.settings?.lang === "en" && !indice.nombres.some((n) => n.raiz === "gas")) t = t.replace(/\bgas\b/g, "gasoline"); const p = estPeriodo(t, hoy); if (p === "raro") return "raro"; const h = cargoHalla(p.resto, indice); return { per: p.per, n: h?.n ?? null, resto: h ? h.resto : p.resto }; }
+type EstVista = { per: EstPer | null; n: CargoNombre | null; resto: string };
+function estMira(q: string, hoy: string, libro: LedgerState): EstVista | "raro" { let t = estPrepara(estLlano(q)); const indice = cargoDelLibro(libro); if ((libro as any)?.settings?.lang === "en" && !indice.nombres.some((n) => n.raiz === "gas")) t = t.replace(/\bgas\b/g, "gasoline"); const p = estPeriodo(t, hoy); if (p === "raro") return "raro"; const h = cargoHalla(p.resto, indice); return { per: p.per, n: h?.n ?? null, resto: h ? h.resto : p.resto }; }
 function estRaras(resto: string): string[] { return resto.split(" ").filter((w) => w && !EST_VOC.has(w)); }
 export function canonEstacionalidad(raw: string, lang: string, state: LedgerState, today: string): string | null {
   /* CESIÓN (devolución de Canon, 2026-12-28): el día más grande del
@@ -39841,6 +39846,85 @@ export function canonEstacionalidad(raw: string, lang: string, state: LedgerStat
   else { if (max === min) return null; if (!n && !/\b(?:gast\w+|spen[dt]\w*|se me (?:va|fue)|cost\w*|car[oa]|barat[oa]|expensive|priciest|cheapest|money (?:go|goes|went) out|pag\w+|paid|pay)\b/.test(s)) return null; pregunta = es ? `¿En qué mes ${max ? "gasto más" : "gasté menos"}${n ? " en " + n : ""}?` : `In which month d${max ? "o" : "id"} I spend the ${max ? "most" : "least"}${n ? " on " + n : ""}?`; }
   if (!pregunta) return null;
   if (estLlano(pregunta) === estLlano(raw)) return null;
+  return pregunta;
+}
+
+/* RELEVO DE CLAUDE · PROMEDIO (2026-12-28). Puerto de las manos de promedio
+ * de la base congelada de Claude (claude/promedio/manos.ts), que pasaron su
+ * segundo examen de la casa (ACTA-A3: español bien 52 contra 25 del motor,
+ * inglés 47 contra 22, falsos 0 suyos, neto +29 y +19, metidas 0 y 2 de 50).
+ * La vista común del taller es la que frecuencia ya portó (promMira); aquí
+ * van solo las formas de la familia y su vocabulario. La pieza reescribe la
+ * frase de la calle a la pregunta canónica de lo típico o de la parte; si
+ * calla, la original corre como siempre. La salida canónica, al reentrar,
+ * se reconoce y la pieza calla. */
+const PROM_TIPICO = /\b(?:promedio|promedios|media|tipic[oa]|normal|normalmente|por lo general|generalmente|usualmente|habitual\w*|suel[oea]\w*|mas o menos|average|averages|averaging|mean|typical|typically|usual|usually|normally|generally|on the whole|more or less)\b/, PROM_MES = /\b(?:al mes|por mes|cada mes|mensual\w*|mes|month|monthly)\b/, PROM_SEM = /\b(?:semana|semanal\w*|week|weekly)\b/, PROM_DIA = /\b(?:dia|diario|diaria|diariamente|day|daily)\b/;
+const PROM_PARTE = /\b(?:que (?:parte|porcentaje|porcion|tajada|fraccion|proporcion|tanto por ciento)|porcentaje|por ciento|cuanto pesan?|percent|percentage|what (?:part|share|slice|fraction|portion|proportion|chunk)|share|how big (?:is|are))\b/, PROM_DE_GANO = /\b(?:de (?:lo que (?:gano|me entra|me pagan|ingreso)|(?:mis?|todos mis) (?:ingresos?|entradas?|ganancias?))|of (?:what|everything|all) i (?:earn|make|bring in|get paid)|(?:of|from) my (?:income|earnings|pay)|out of what i (?:earn|make))\b/, PROM_DE_GASTO = /\b(?:(?:de|en|dentro de|entre) (?:lo que (?:gasto|se me va|pago)|(?:mis?|todos mis|el) gastos?)|(?:of|in|within|among) (?:what i (?:spend|spent)|(?:all )?my (?:spending|expenses|spend|outgoings)))\b/;
+const PROM_ENTRA = /@entra|\b(?:gan[oa]\w*|ingres\w*|entra|entran|me dejan?|sac(?:o|ar)|cobr\w+|recib\w+|me pagan|vale mi|dia de (?:mi )?trabajo|income|earn\w*|make|making|comes? in|bring\w*|receive|paid|get from|work)\b/, PROM_SALE = /@gasto|\b(?:gast\w+|se (?:me )?(?:va|fue|van)|pongo|pago|pagar|sali[oó]|spen[dt]\w*|expenses?|go(?:es|ing)? (?:through|to)|went|put into|cost)\b/;
+const PROM_VETO = /\b(?:es normal|is (?:it|that|this) (?:a )?normal|deberia|debo|should|puedo|can|could|podria|quedan?|left|sobra|remain\w*|save|saving\w*|ahorr\w+|presupuesto|budget|voy|will|going to|would|precio|price|interes|interest|deuda\w*|debts?|cuenta|bill|banco|bank|gente|people|person|family|familia|hermana|sister|mas que|more than|menos que|less than|subio|bajo|go up|went up|gone up|went down|veces|times|si|if|quien|who|por que|why|tarjeta|card|meta|goal|next|proxim[oa]|siguiente|hora|hour|ultim[oa]|remesas?|remittances?|mand\w+|sent|send)\b/;
+const PROM_VOC = new Set(`@per @gasto @entra a al cada cual cuanto cuanta cuantos como de del el la los las lo un una y o es son en por para con me se mi mis que va van fue gasto gastos gastar gasta gaste gastando pago pagar pongo suelo suele solemos ganar gano ingreso ingresos entra entran entrar deja dejan saco sacar cobro cobrar recibo recibir promedio promedios media tipico tipica normal normalmente general generalmente usualmente habitual habitualmente mas menos mes mensual mensuales mensualmente semana semanal semanales semanalmente dia diario diaria diariamente trabajo vale sale salio plata dinero parte porcentaje porcion tajada fraccion proporcion ciento tanto pesa pesan dentro entre todo todos total ganancia ganancias entradas come comen fueron tuve vas es ese esa
+ what what's whats is are was were the a an of my i i'm me on in for from to into out it its how much do does did you per each every day daily week weekly month monthly average averages averaging mean typical typically usual usually normal normally general generally more or less spend spending spent expense expenses expenditure go goes going went through put cost costs money cash income earn earning earnings make making made bring brings bringing come comes in get gets take takes receive pay percent percentage part share slice fraction portion proportion chunk big within among everything all during worth work and eat eats this that amount total`.split(/\s+/).filter(Boolean));
+const PROM_MES_ES = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split(" "), PROM_MES_EN = "January February March April May June July August September October November December".split(" "), PROM_NUM: Record<string, number> = { dos: 2, tres: 3, cuatro: 4, seis: 6, two: 2, three: 3, four: 4, six: 6 };
+const promIMes = (w: string) => { const e = PROM_MES_ES.indexOf(w === "setiembre" ? "septiembre" : w); return e >= 0 ? e : PROM_MES_EN.findIndex((x) => x.toLowerCase() === w); }, PROM_X = [...PROM_MES_ES, "setiembre", ...PROM_MES_EN.map((x) => x.toLowerCase())].join("|"), PROM_N = "dos|tres|cuatro|seis|two|three|four|six|[2-6]";
+type PromPer = { es: string; en: string; dia?: boolean };
+function promPeriodo(t: string, hoy: string): { per: PromPer | null; resto: string } | "raro" { const [y, m] = hoy.split("-").map(Number); let per: PromPer | null = null, raro = false, s = ` ${t} `;
+  const mes = (i: number): PromPer => ({ es: "en " + PROM_MES_ES[i], en: "in " + PROM_MES_EN[i] }), entre = (a: number, b: number): PromPer | null => (a < 0 || b < 0 || b > m - 1 || a > b ? null : a === b ? mes(a) : { es: `entre ${PROM_MES_ES[a]} y ${PROM_MES_ES[b]}`, en: `between ${PROM_MES_EN[a]} and ${PROM_MES_EN[b]}` });
+  const T: [RegExp, (g: string[]) => PromPer | null][] = [
+    [new RegExp(` (?:(?:en|in|el|this|last) )?(?:${PROM_X}) (?:del?|of) (?:el )?(?:ano pasado|last year|\\d{4}) `), () => null], [/ (?:antier|anteayer|the day before yesterday|(?:el )?(?:fin de semana|finde)(?: pasado)?|(?:last |this )?weekend|\d+ (?:de|of) \w+|(?:el|last|on) (?:lunes|martes|miercoles|jueves|viernes|sabado|domingo|monday|tuesday|wednesday|thursday|friday|saturday|sunday)(?: pasado)?) /, () => null], [new RegExp(` (?:on )?(?:${PROM_X}) \\d+(?:st|nd|rd|th)? `), () => null],
+    [new RegExp(` (?:en |in )?(?:la |the )?(primera quincena|first half)(?: de| of) (${PROM_X}) `), (g) => { const i = promIMes(g[2]); return i > m - 1 ? null : { es: `en la primera quincena de ${PROM_MES_ES[i]}`, en: `in the first half of ${PROM_MES_EN[i]}` }; }],
+    [new RegExp(` (?:entre|between|de|desde|from) (${PROM_X}) (?:y|and|a|hasta|to) (${PROM_X}) `), (g) => entre(promIMes(g[1]), promIMes(g[2]))], [new RegExp(` (?:desde|de|since|from) (${PROM_X})(?: para aca| a la fecha| until now| to now| on)? `), (g) => entre(promIMes(g[1]), m - 1)],
+    [new RegExp(` (?:en |in |over )?(?:los |the )?(?:ultimos|last|past) (${PROM_N}) (?:meses|months) `), (g) => entre(m - (PROM_NUM[g[1]] ?? +g[1]), m - 1)], [/ (?:en |in )?(?:el |the )?(?:trimestre pasado|ultimo trimestre|last quarter) /, () => { const q = Math.floor((m - 1) / 3) * 3 - 3; return q < 0 ? null : entre(q, q + 2); }],
+    [new RegExp(` (?:hace (${PROM_N}) meses|(${PROM_N}) months ago) `), (g) => { const w = g[1] ?? g[2], i = m - 1 - (PROM_NUM[w] ?? +w); return i < 0 ? null : mes(i); }], [/ (?:en )?(?:lo que va del mes|(?:en )?lo que llevamos de mes|este mes|el mes actual|so far this month|this month(?: so far)?|the current month) /, () => ({ es: "este mes", en: "this month" })], [/ (?:en )?(?:el mes pasado|el mes anterior|last month|the previous month) /, () => ({ es: "el mes pasado", en: "last month" })],
+    [/ (?:en )?(?:lo que va del ano|lo que va de ano|este ano|so far this year|this year(?: so far)?|year to date) /, () => ({ es: "este año", en: "this year" })], [/ (?:el ano pasado|last year) /, () => ({ es: "el año pasado", en: "last year" })], [/ (?:en )?(?:la semana pasada|last week) /, () => ({ es: "la semana pasada", en: "last week" })], [/ (?:en )?(?:lo que va de la semana|esta semana|so far this week|this week(?: so far)?) /, () => ({ es: "esta semana", en: "this week" })],
+    [/ (?:ayer|yesterday) /, () => ({ es: "ayer", en: "yesterday", dia: true })], [/ (?:hoy|today) /, () => ({ es: "hoy", en: "today", dia: true })], [new RegExp(` (?:en|in|during|durante) (?:el mes de )?(${PROM_X}) `), (g) => mes(promIMes(g[1]))]];
+  for (const [re, f] of T) { const g = s.match(re); if (!g) continue; if (per) return "raro"; const p = f(g); if (!p) { raro = true; break; } per = p; s = s.replace(re, " @per "); } if (raro || new RegExp(` (?:${PROM_X}) | \\d`).test(s)) return "raro"; return { per, resto: s.replace(/\s+/g, " ").trim() }; }
+const PROM_MES_TXT = "enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre|january|february|march|april|may|june|july|august|september|october|november|december";
+const promPrepara = (t: string) => ` ${t} `.replace(/ del (mes pasado|mes anterior|ano pasado|trimestre pasado) /g, " el $1 ").replace(/ de (este mes|este ano|esta semana|la semana pasada|ayer|hoy) /g, " $1 ").replace(/ (?:of|for|from) (this month|last month|this year|last year|this week|last week|yesterday|today) /g, " $1 ").replace(/ (this month|last month|this year|last year|this week|last week|yesterday|today)'s /g, " $1 ").replace(new RegExp(` (${PROM_MES_TXT})'s `, "g"), " in $1 ").replace(new RegExp(` (?:del mes )?de (${PROM_MES_TXT}) (?!a |hasta |al |para |del? )`, "g"), " en $1 ").replace(new RegExp(` (?:of|for) (${PROM_MES_TXT}) (?!of |to )`, "g"), " in $1 ").trim();
+const promLimpio = (q: string) => cargoPliega(q).replace(/’/g, "'").replace(/[¿?¡!.,;:«»"()]+/g, " ").replace(/\s+/g, " ").trim();
+const promLlano = (q: string) => { const t = promLimpio(q); return (t + " ").replace(CARGO_RODEO, "").trim() || t; };
+type PromVista = { per: PromPer | null; n: CargoNombre | null; resto: string };
+function promMira(q: string, hoy: string, libro: LedgerState): PromVista | "raro" { let t = promPrepara(promLlano(q)); const indice = cargoDelLibro(libro); if ((libro as any)?.settings?.lang === "en" && !indice.nombres.some((n) => n.raiz === "gas")) t = t.replace(/\bgas\b/g, "gasoline"); const p = promPeriodo(t, hoy); if (p === "raro") return "raro"; const h = cargoHalla(p.resto, indice); return { per: p.per, n: h?.n ?? null, resto: h ? h.resto : p.resto }; }
+function promRaras(resto: string): string[] { return resto.split(" ").filter((w) => w && !PROM_VOC.has(w)); }
+export function canonPromedio(raw: string, lang: string, state: LedgerState, today: string): string | null {
+  const v = promMira(raw, today, state); if (v === "raro") return null;
+  const s = ` ${v.resto} `, es = lang === "es", n = v.n?.nombre.toLowerCase(), p = v.per?.es ?? "";
+  if (PROM_VETO.test(s) || /\d/.test(s)) return null;
+  /* TERCERA CESIÓN (segunda devolución de Canon, 2026-12-28): el
+   * promedio del ganar no es el promedio del gastar. La pregunta
+   * directa por cuánto se gana o se cobra con marca de promedio o
+   * de lo normal («¿cuánto gano normalmente en un mes?», «¿cuánto
+   * gano en promedio, mes con mes?», "how much do I normally make
+   * in a month?", "how much do I make on average?") la sirve la
+   * puerta de ingreso de la casa con la cifra del mes; la pieza
+   * sirve el promedio del gasto y las formas del ingreso en
+   * sustantivo («mi ingreso promedio», «la media de mis
+   * ingresos», el mes típico), que son de su examen. */
+  { const pl = promLlano(raw); if (/\bcuanto suelo (?:ganar|cobrar)\b/.test(pl) || (/\bcuanto (?:gano|gana|cobro|cobra)\b|\bhow much do i (?:\w+ )?(?:make|earn)\b/.test(pl) && /\bpromedio\b|\bnormalmente\b|\bpor lo general\b|\ben general\b|\bmes con mes\b|\bon average\b|\bnormally\b|\busually\b/.test(pl))) return null; }
+  /* CESIÓN (2026-12-28, al curar estacionalidad): qué día es el que
+   * más gasta no es cuánto se gasta por día. La pregunta por el día
+   * (qué día, cuál día, en qué día, el día en que, what day, which
+   * day) es de la familia del día de la semana; esta pieza sirve la
+   * cantidad por día y calla en la pregunta por el día. */
+  if (/\b(?:que|cual|en que) dia\b|\bel dia en que\b|\b(?:what|which) day\b|\bthe day (?:i|we) \b/.test(promLlano(raw))) return null;
+  /* CESIÓN (devolución de Canon, 2026-12-28): el promedio desnudo del
+   * flujo de ahorros es de la familia de ahorros, por cerca escrita de
+   * la casa (tasa C3); si el promedio cae sobre el ahorro mismo, la
+   * pieza calla y la frase corre como siempre. */
+  if (v.n ? /^(?:ahorros?|savings?)$/.test(n ?? "") : /\b(?:ahorr\w*|sav\w*)\b/.test(promLlano(raw))) return null;
+  if (/@(?:gasto|entra).*@(?:gasto|entra)|@per.*@per/.test(s)) return null;
+  if (promRaras(v.resto).length) return null;
+  let pregunta: string | null = null;
+  if (PROM_PARTE.test(s)) { if (!v.n || v.n.lado !== "gasto") return null; const gano = PROM_DE_GANO.test(s), gasto = PROM_DE_GASTO.test(s); if (gano === gasto && !gano) return null; if (gano) { if (v.per && p !== "este mes") return null; pregunta = es ? `¿Qué parte de lo que gano se va en ${n}?` : `What share of my income goes to ${n}?`; }
+    else { if (p && p !== "este mes") return null; /* CESIÓN (devolución de Canon, 2026-12-28): la parte de mis gastos con su nombre, sin otro periodo, la sirve la maquinaria de la casa con su respuesta fijada (el porcentaje con las cuotas nombradas aparte); la pieza no la reescribe ni la reencamina. La parte de lo que gasto dicho de otra forma, que hoy cae en silencio o en otra lectura, se queda. */ if (/\bmis gastos\b|\bmy (?:expenses|spending)\b/.test(promLlano(raw))) return null; if (!n!.split(/[^\p{L}]+/u).some((w) => w.length >= 4)) return null; const N = v.n.nombre; pregunta = es ? `${N}: ¿qué porcentaje de mi gasto es?` : `${N}: what percentage of my spending is it?`; } }
+  else { const tip = PROM_TIPICO.test(s), dia = PROM_DIA.test(s), sem = !dia && PROM_SEM.test(s), mes = !dia && !sem && PROM_MES.test(s), entra = v.n ? v.n.lado === "entra" : PROM_ENTRA.test(s); if (!v.n && entra && /\b(?:gast|spen[dt]|expens)/.test(s)) return null; if (!v.n && !entra && !PROM_SALE.test(s)) return null;
+    if (dia) { if (entra) { if (v.n || p) return null; pregunta = es ? "¿Cuánto gano por día?" : "How much do I earn per day?"; } else { if (p && !/^(?:este mes|el mes pasado|en (?!la )\S+)$/.test(p)) return null; const pasado = !!p && p !== "este mes", d = pasado ? " " + v.per![lang === "es" ? "es" : "en"] : ""; pregunta = es ? `¿Cuánto ${pasado ? "gasté" : "gasto"} por día${n ? " en " + n : ""}${d}?` : `How much ${pasado ? "did" : "do"} I spend per day${n ? " on " + n : ""}${d}?`; } }
+    else if (p) return null;
+    else if (sem) { if (!tip && !/\bsemanal\w*|weekly\b/.test(s)) return null; if (entra || n) return null; pregunta = es ? "¿Cuánto gasto por semana en promedio?" : "How much do I spend per week on average?"; }
+    else { if (!tip && !(mes && /\bmensual\w*|monthly\b/.test(s))) return null;
+      if (entra) pregunta = n ? (es ? `¿Cuánto me entra de ${n} al mes en promedio?` : `How much do I earn from ${n} per month on average?`) : (es ? "¿Cuánto gano por día?" : "How much do I earn per day?");
+      else pregunta = es ? `¿Cuánto gasto${n ? " en " + n : ""} al mes en promedio?` : `How much do I spend${n ? " on " + n : ""} per month on average?`; } }
+  if (!pregunta) return null;
+  if (promLlano(pregunta) === promLlano(raw)) return null;
   return pregunta;
 }
 
@@ -40029,6 +40113,16 @@ function answerBankQuestionCasa(
     if (re2) {
       const rre = answerBankQuestion(state, key, lang, names, re2, parseCtx, today, pin, mode, learned, convo, askFrame, self);
       if (rre.kind !== "unknown") return rre;
+    }
+  }
+  /* RELEVO DE CLAUDE · PROMEDIO (2026-12-28): la frase del promedio corre
+   * en su forma canónica por la misma puerta; si esa no contesta, la
+   * original corre como siempre. Una vuelta sola. */
+  {
+    const pr = canonPromedio(raw, lang, state, today);
+    if (pr) {
+      const rp = answerBankQuestion(state, key, lang, names, pr, parseCtx, today, pin, mode, learned, convo, askFrame, self);
+      if (rp.kind !== "unknown") return rp;
     }
   }
   const mem = memoryAnswer(state, lang, raw, today);

@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1119",
+    date: "2026-12-28",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "El Asesor ya contesta el promedio de tus gastos",
+      en: "The Advisor now answers your average spending",
+    },
+    points: {
+      es: [
+        "«¿Cuánto gasto en promedio al mes en comida?» ya recibe el promedio de tu libro, calculado sobre los meses que el libro cubre.",
+      ],
+      en: [
+        "“How much do I spend on food on average each month?” now gets the average from your book, figured over the months your book covers.",
+      ],
+    },
+  },
+  {
     version: "1.3.1118",
     date: "2026-12-28",
     level: "menor",

@@ -215,7 +215,17 @@ describe("pares de contraste · el banco de diseño, contado entero", () => {
     // silencio, como en la base, y su resto (la asimetría
     // inglesa de «spent on the car», C0811 del corte 3)
     // sigue declarado en su frente. Esta foto no se mueve.
-    assert.deepEqual(total, { bien: 173, mal: 6, sin: 13 });
+    // LA ENMIENDA DE PROMEDIO (1.3.1119): la pieza del
+    // promedio, con su cesión del ingreso puesta, mueve
+    // una sola fila y a mejor: «¿De cuánto es mi sueldo
+    // normal?» (ingreso/historia, verdadera) salía en
+    // familia historia y ahora la sirve la puerta de
+    // ingreso, que es su clave. Ninguna fila empeora
+    // (los cinco mal que quedan son los adjudicados de
+    // siempre) y el silencio no se mueve: el total queda
+    // bien 174 · mal 5 · sin 13 y la bisagra de
+    // ingreso/historia verdadera 16 · 0 · 0.
+    assert.deepEqual(total, { bien: 174, mal: 5, sin: 13 });
   });
   it("el lado verdadero por frontera: la bisagra se oye", () => {
     const esperado: Record<string, Cuenta> = {
@@ -224,7 +234,7 @@ describe("pares de contraste · el banco de diseño, contado entero", () => {
       "cuenta-origen/ahorros · verdadera": { bien: 15, mal: 0, sin: 1 },
       "total/ahorros · verdadera": { bien: 15, mal: 0, sin: 1 },
       "falta/historia · verdadera": { bien: 15, mal: 0, sin: 1 },
-      "ingreso/historia · verdadera": { bien: 15, mal: 1, sin: 0 },
+      "ingreso/historia · verdadera": { bien: 16, mal: 0, sin: 0 },
     };
     for (const [clave, cuenta] of Object.entries(esperado)) {
       assert.deepEqual(porLado.get(clave), cuenta, clave);
