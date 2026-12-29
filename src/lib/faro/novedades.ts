@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1127",
+    date: "2026-12-29",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "El Asesor ya contesta cuál fue tu gasto más grande",
+      en: "The Advisor now answers which was your biggest expense",
+    },
+    points: {
+      es: [
+        "«¿Cuál fue mi gasto más grande en comida?» y «¿cuál fue mi cobro más chico?» ya reciben la respuesta de tu libro.",
+      ],
+      en: [
+        "\u201cWhat was my biggest food expense?\u201d and \u201cwhat was my smallest charge?\u201d now get your book's answer.",
+      ],
+    },
+  },
+  {
     version: "1.3.1126",
     date: "2026-12-29",
     level: "menor",

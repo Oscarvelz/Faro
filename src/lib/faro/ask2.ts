@@ -40275,6 +40275,115 @@ export function canonContrafactual(raw: string, lang: string, state: LedgerState
 }
 
 
+/* RELEVO DE CLAUDE · EXTREMOS, SEGUNDA MANO (A9, 2026-12-28). Puerto de
+ * las manos de extremos con el vocabulario y las formas abiertos desde el
+ * mapa del examen gastado (a9-extremos/manos2.ts de la base), que pasaron
+ * su examen nuevo sellado del organizador (248 filas, sha256 26702080…):
+ * delante del motor de la rama, español bien 40 contra 22 del motor e
+ * inglés 34 contra 18, falsos 0, metidas 0 de 56 por idioma, neto +36 y
+ * +32 (acta ACTA-A9). La primera mano había caído en su examen por hablar
+ * poco (neto −12 y −32); la segunda habla el doble sin un falso. Trae su
+ * vista del taller (periodo y prepara) con nombre propio (EXT_) y el oído
+ * es el puente ya portado con cargo. Si calla, la original corre como
+ * siempre. La salida canónica, al reentrar, se reconoce y la pieza calla. */
+const EXT_MES = "enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre|january|february|march|april|may|june|july|august|september|october|november|december";
+const extPrepara = (t: string) => ` ${t} `.replace(/ del (mes pasado|mes anterior|ano pasado|trimestre pasado) /g, " el $1 ").replace(/ de (este mes|este ano|esta semana|la semana pasada|ayer|hoy) /g, " $1 ").replace(/ (?:of|for|from) (this month|last month|this year|last year|this week|last week|yesterday|today) /g, " $1 ").replace(/ (this month|last month|this year|last year|this week|last week|yesterday|today)'s /g, " $1 ").replace(new RegExp(` (${EXT_MES})'s `, "g"), " in $1 ").replace(new RegExp(` (?:del mes )?de (${EXT_MES}) (?!a |hasta |al |para |del? )`, "g"), " en $1 ").replace(new RegExp(` (?:of|for) (${EXT_MES}) (?!of |to )`, "g"), " in $1 ").trim();
+const EXT_ESM = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split(" "), EXT_ENM = "January February March April May June July August September October November December".split(" "), EXT_NUM: Record<string, number> = { dos: 2, tres: 3, cuatro: 4, seis: 6, two: 2, three: 3, four: 4, six: 6 };
+const extIMes = (w: string) => { const e = EXT_ESM.indexOf(w === "setiembre" ? "septiembre" : w); return e >= 0 ? e : EXT_ENM.findIndex((x) => x.toLowerCase() === w); }, EXT_X = [...EXT_ESM, "setiembre", ...EXT_ENM.map((x) => x.toLowerCase())].join("|"), EXT_N = "dos|tres|cuatro|seis|two|three|four|six|[2-6]";
+type ExtPer = { es: string; en: string; dia?: boolean };
+function extPeriodo(t: string, hoy: string): { per: ExtPer | null; resto: string } | "raro" { const [y, m] = hoy.split("-").map(Number); void y; let per: ExtPer | null = null, raro = false, s = ` ${t} `;
+  const mes = (i: number): ExtPer => ({ es: "en " + EXT_ESM[i], en: "in " + EXT_ENM[i] }), entre = (a: number, b: number): ExtPer | null => (a < 0 || b < 0 || b > m - 1 || a > b ? null : a === b ? mes(a) : { es: `entre ${EXT_ESM[a]} y ${EXT_ESM[b]}`, en: `between ${EXT_ENM[a]} and ${EXT_ENM[b]}` });
+  const T: [RegExp, (g: string[]) => ExtPer | null][] = [
+    [new RegExp(` (?:(?:en|in|el|this|last) )?(?:${EXT_X}) (?:del?|of) (?:el )?(?:ano pasado|last year|\\d{4}) `), () => null], [/ (?:antier|anteayer|the day before yesterday|(?:el )?(?:fin de semana|finde)(?: pasado)?|(?:last |this )?weekend|\d+ (?:de|of) \w+|(?:el|last|on) (?:lunes|martes|miercoles|jueves|viernes|sabado|domingo|monday|tuesday|wednesday|thursday|friday|saturday|sunday)(?: pasado)?) /, () => null], [new RegExp(` (?:on )?(?:${EXT_X}) \\d+(?:st|nd|rd|th)? `), () => null],
+    [new RegExp(` (?:en |in )?(?:la |the )?(primera quincena|first half)(?: de| of) (${EXT_X}) `), (g) => { const i = extIMes(g[2]); return i > m - 1 ? null : { es: `en la primera quincena de ${EXT_ESM[i]}`, en: `in the first half of ${EXT_ENM[i]}` }; }],
+    [new RegExp(` (?:entre|between|de|desde|from) (${EXT_X}) (?:y|and|a|hasta|to) (${EXT_X}) `), (g) => entre(extIMes(g[1]), extIMes(g[2]))], [new RegExp(` (?:desde|de|since|from) (${EXT_X})(?: para aca| a la fecha| until now| to now| on)? `), (g) => entre(extIMes(g[1]), m - 1)],
+    [new RegExp(` (?:en |in |over )?(?:los |the )?(?:ultimos|last|past) (${EXT_N}) (?:meses|months) `), (g) => entre(m - (EXT_NUM[g[1]] ?? +g[1]), m - 1)], [/ (?:en |in )?(?:el |the )?(?:trimestre pasado|ultimo trimestre|last quarter) /, () => { const q = Math.floor((m - 1) / 3) * 3 - 3; return q < 0 ? null : entre(q, q + 2); }],
+    [new RegExp(` (?:hace (${EXT_N}) meses|(${EXT_N}) months ago) `), (g) => { const w = g[1] ?? g[2], i = m - 1 - (EXT_NUM[w] ?? +w); return i < 0 ? null : mes(i); }], [/ (?:en )?(?:lo que va del mes|(?:en )?lo que llevamos de mes|este mes|el mes actual|so far this month|this month(?: so far)?|the current month) /, () => ({ es: "este mes", en: "this month" })], [/ (?:en )?(?:el mes pasado|el mes anterior|last month|the previous month) /, () => ({ es: "el mes pasado", en: "last month" })],
+    [/ (?:en )?(?:lo que va del ano|lo que va de ano|este ano|so far this year|this year(?: so far)?|year to date) /, () => ({ es: "este año", en: "this year" })], [/ (?:el ano pasado|last year) /, () => ({ es: "el año pasado", en: "last year" })], [/ (?:en )?(?:la semana pasada|last week) /, () => ({ es: "la semana pasada", en: "last week" })], [/ (?:en )?(?:lo que va de la semana|esta semana|so far this week|this week(?: so far)?) /, () => ({ es: "esta semana", en: "this week" })],
+    [/ (?:ayer|yesterday) /, () => ({ es: "ayer", en: "yesterday", dia: true })], [/ (?:hoy|today) /, () => ({ es: "hoy", en: "today", dia: true })], [new RegExp(` (?:en|in|during|durante) (?:el mes de )?(${EXT_X}) `), (g) => mes(extIMes(g[1]))]];
+  for (const [re, f] of T) { const g = s.match(re); if (!g) continue; if (per) return "raro"; const p = f(g); if (!p) { raro = true; break; } per = p; s = s.replace(re, " @per "); } if (raro || new RegExp(` (?:${EXT_X}) | \\d`).test(s)) return "raro"; return { per, resto: s.replace(/\s+/g, " ").trim() }; }
+const EXT_MAX = /\b(?:mas (?:grandes?|car[oa]|fuerte|alt[oa]|gord[oa]|dur[oa]|costos[oa]|grandote|pesad[oa]|jugos[oa]|buen[oa])|mayor|mejor|maxim[oa]|record|tope|(?:lo|cuanto) mas que|la vez que mas|lo mas @|biggest|largest|highest|priciest|costliest|dearest|heftiest|best|top|maximum|max|most expensive|hardest|the most (?:that )?(?:i|money)|most i|single most|spend the most on @\w+ (?:at once|in one go)|se me fue (?:lo )?mas|lo que mas me cost|cost me the most|strongest|the most that has ever)\b/, EXT_MIN = /\b(?:mas (?:chic[oa]|chiquit[oa]|peque[nñ][oa]|pequen[oa]|barat[oa]|baj[oa]|economic[oa])|menor|minim[oa]|lo menos que|la vez que menos|cheapest|smallest|lowest|least|minimum|tiniest)\b/;
+const EXT_ENTRA = /@entra|\b(?:ingres\w*|entrada|entro|entrado|cobr\w+|gan[eoa]\w*|recib\w+|deposit\w*|pago que me|me (?:han |ha )?(?:hecho|hicieron|pagaron|pagado|depositaron)|income|came in|lleg\w+|caid\w+|land\w+|got paid|get paid|been paid|earn\w*|payday|made|make|gotten|coming in|received?|paid me|payment i got)\b/, EXT_SALE = /@gasto|\b(?:gast\w+|compr\w+|pag(?:o|ue|ado)|puesto|puse|bolsillo|solt\w+|desembols\w+|expense|spen[dt]\w*|shelled|bought|buy|purchase|paid|pay|payment|bill|cost)\b/;
+const EXT_VETO = /\b(?:quien|who|categoria|category|rubro|tienda|store|shop|where|donde|deud\w+|debt|debo|debe|owe\w*|tarjeta|cards?|limite?|fuente|source|promedio|average|media|ultim[oa]|last (?!@)|puedo|can i|podria|could|sera|will|como|how (?!much)|cuant[oa]s|how many|por que|why|segund[oa]|second|tercer\w*|third|dos|tres|cinco|two|three|five|mes(?:es)?|months?|dias?|days?|semanas?|weeks?|que el|than|mas que (?!he|h[ai]|me|pag|gast|cobr|gan|puse)|antes|before|ayer|tarde|numero|number|siguiente|next|proxim[oa]|deberia|should)\b/;
+const EXT_VOC = new Set(`tengo tuve tuvo tenido @per @gasto @entra a al algo alguna vez cosa cosas compra compre comprado cual cuanto cuantos de del dinero plata el ella en ha haber hecho han he hice hicieron es esa ese fue fueron sido era gasto gastos gastado gaste hacer hasta ahora historial historia la las lo los mas me mi mis movimiento monto pago pagos pague pagado para por puse puesto que se si sola solo un una unico y ido ingreso ingresos entrada entro entrado cobrado cobre ganado gane recibido recibi depositado deposito pagaron salio salida bolsillo golpe siempre todo toda total mayor mejor menor maximo maxima minimo minima record tope grande grandes caro cara fuerte alto alta gordo gorda duro dura costoso costosa pesado jugoso chico chica chiquito chiquita pequeno pequena barato barata bajo baja economico menos fui le cobro solte desembolso llego comprita mio caido
+ the a an all at amount any been best biggest bill bought buy by came come coming cost costliest cheapest dearest did do ever expense expenses expensive for from get go gone got gotten had hardest has have heftiest highest hit how i i've income in into it its largest least lowest made make max maximum me money most much my of on once one paid pay payday payment purchase priciest received record single smallest so something spend spent sum that the thing things time tiniest to top was were what what's whats which with yet far overall history out entry expenditure transaction deposit earned minimum is one-time only took run shelled item spending chunk landed mine bit`.split(/\s+/).filter(Boolean));
+const EXT_CORTO = /^(?:este mes|el mes pasado|este año|en (?!la )\S+)$/, EXT_SEMANA = /^(?:esta semana|la semana pasada)$/;
+const extLimpio = (q: string) => cargoPliega(q).replace(/’/g, "'").replace(/[¿?¡!.,;:«»"()]+/g, " ").replace(/\s+/g, " ").trim();
+const extLlano = (q: string) => { const t = extLimpio(q); return (t + " ").replace(CARGO_RODEO, "").trim() || t; };
+function extRaras(resto: string): string[] { return resto.split(" ").filter((w) => w && !EXT_VOC.has(w)); }
+export function canonExtremos(raw: string, lang: string, state: LedgerState, today: string): string | null {
+  let t = extPrepara(extLlano(raw));
+  /* DEVOLUCIÓN DE CANON (su corrida entera sobre la pieza compuesta,
+   * 2026-12-29), dos cesiones en esta guarda y una tras cargoHalla:
+   * (1) las formas de «tope» son del presupuesto: el tope de una
+   * categoría es el tope de su estimación, no un extremo sobre las
+   * líneas del libro («¿Cuál es mi tope de gasto en comida?» lo
+   * contestaba la pieza como gasto más grande); (2) la forma con el
+   * alcance del historial nombrado la sirve la maquinaria de la Casa
+   * con su alcance, y la pieza la aplanaba al global con otra cifra
+   * («Your biggest expense in your whole history»): la pieza no toca
+   * forma alguna que nombre el historial como alcance. */
+  if (/\btopes?\b/.test(t)) return null;
+  if (/\b(?:history|historial|historia)\b/.test(t)) return null;
+  if (lang === "en" && !cargoDelLibro(state).nombres.some((n) => n.raiz === "gas")) t = t.replace(/\bgas\b/g, "gasoline");
+  const p = extPeriodo(t, today); if (p === "raro") return null;
+  const h = cargoHalla(p.resto, cargoDelLibro(state));
+  /* (3) El alcance que solo resuelve como subcategoría no resuelve
+   * para la Casa, cuyo alcance de ranking es la categoría: «servicios,
+   * ¿cuál fue el más caro?» hallaba en el índice el nombre de la
+   * subcategoría Servicios (orden 1) y la pieza contestaba el global
+   * con ese alcance, cuando la forma debe ceder en silencio. Los
+   * conceptos de las líneas (orden 0) y las categorías (orden 2)
+   * siguen siendo alcance de la pieza, que es su examen. */
+  if (h && h.n.orden === 1) return null;
+  /* (4) SEGUNDA DEVOLUCIÓN DE CANON sobre la cura (2026-12-29), con
+   * su espécimen corregido: «what was the biggest food expense» lo
+   * fija la Casa en el Súper de $95, porque el alcance es la
+   * categoría Alimentos y su línea mayor es el Súper; la pieza
+   * resolvía la palabra genérica «food» al concepto de línea
+   * Comida ($42), por el puente de grupos, que prefiere el orden
+   * menor. La palabra genérica que en el libro nombra una categoría
+   * es alcance de categoría, como lo sirve la Casa (su propio
+   * escaneo registra «comida» y «groceries» como sinónimos de la
+   * categoría Alimentos); donde la resolución de la pieza y la de
+   * la Casa divergen sobre el mismo nombre, la pieza cede. La
+   * guarda: si el alcance hallado no es la categoría y el grupo de
+   * la palabra dicha trae la raíz de una categoría del libro, la
+   * pieza calla. La gemela «biggest grocery purchase?» no se toca:
+   * su grupo (despensa, súper, supermercado) no trae raíz de
+   * categoría alguna del libro, y su resolución al concepto Súper
+   * da la misma línea mayor de la Casa. */
+  if (h && h.n.orden !== 2) {
+    const grupos = CARGO_DONDE.get(cargoRaiz(h.trozo)) ?? [];
+    if (grupos.some((g) => cargoDelLibro(state).nombres.some((x) => x.orden === 2 && x.raiz !== h.n.raiz && (CARGO_G[g].es.includes(x.raiz) || CARGO_G[g].en.includes(x.raiz))))) return null;
+  }
+  const per = p.per, n = h?.n ?? null, resto = h ? h.resto : p.resto;
+  /* DEVOLUCIÓN DE LA CASA, EN LA CURA (2026-12-28): la compra como objeto
+   * («¿Cuál fue mi compra más grande?», «¿cuál fue mi compra más chica?»)
+   * la sirve la maquinaria de extremos de la casa, que filtra por las
+   * compras y lo dice con su nombre («compra más pequeña»); la forma
+   * genérica de gasto de esta pieza escoge otro movimiento. La pieza cede
+   * la compra en español cuando no nombra un concepto del libro; en
+   * inglés la casa no la sirve y la pieza la gana, y se queda. */
+  if (lang === "es" && /\b(?:compra|compras)\b/.test(resto) && (!n || /^(?:compra|compras)$/.test(n.nombre.toLowerCase()))) return null;
+  const s = ` ${resto} `;
+  if (/@per.*@per/.test(s)) return null;
+  if (EXT_VETO.test(s)) return null;
+  const max = EXT_MAX.test(s), min = EXT_MIN.test(s);
+  if (max === min) return null;
+  if (extRaras(resto).length) return null;
+  const entra = n ? n.lado === "entra" : EXT_ENTRA.test(s) && !/\b(?:gast|compr|expense|spen[dt]|purchase|bought)/.test(s);
+  if (!entra && !n && !EXT_SALE.test(s) && !/\bcar[oa]\b|\bbarat[oa]\b|cheapest|priciest|expensive|costliest/.test(s)) return null;
+  if (n && !n.lado) return null;
+  if (/\bmejor\b|\bbest\b/.test(s) && !entra) return null;
+  const pp = per?.es ?? "", sem = EXT_SEMANA.test(pp);
+  if (pp && !EXT_CORTO.test(pp) && !(sem && max && !entra && !n)) return null;
+  const es = lang === "es", d = per ? " " + (es ? per.es : per.en) : "", nn = n?.nombre.toLowerCase();
+  const pregunta = es ? `¿Cuál fue mi ${entra ? "ingreso" : "gasto"} más ${max ? "grande" : "chico"}${nn ? (entra ? " de " : " en ") + nn : ""}${d}?` : `What was my ${max ? "biggest" : "smallest"} ${entra ? "income" : "expense"}${nn ? (entra ? " from " : " on ") + nn : ""}${d}?`;
+  if (extLlano(pregunta) === extLlano(raw)) return null;
+  return pregunta;
+}
+
 export function canonAsesor(raw: string): string | null {
   const f = foldQ(raw).replace(/[¿¡]/g, "").replace(/\s+/g, " ").trim();
   for (const [re, to] of CANON_ASESOR) {
@@ -40503,6 +40612,17 @@ function answerBankQuestionCasa(
     if (ag) {
       const rag = answerBankQuestion(state, key, lang, names, ag, parseCtx, today, pin, mode, learned, convo, askFrame, self);
       if (rag.kind !== "unknown") return rag;
+    }
+  }
+  /* RELEVO DE CLAUDE · EXTREMOS, SEGUNDA MANO (A9, 2026-12-28): la frase
+   * del extremo corre en su forma canónica por la misma puerta; si esa no
+   * contesta, la original corre como siempre. Una vuelta sola. Al componer,
+   * este enganche va detrás del de agenda, en el orden de llegada. */
+  {
+    const ex = canonExtremos(raw, lang, state, today);
+    if (ex) {
+      const rex = answerBankQuestion(state, key, lang, names, ex, parseCtx, today, pin, mode, learned, convo, askFrame, self);
+      if (rex.kind !== "unknown") return rex;
     }
   }
   /* RELEVO DE CLAUDE · CONTRAFACTUAL, SEGUNDA MANO (A10, 2026-12-28): la
