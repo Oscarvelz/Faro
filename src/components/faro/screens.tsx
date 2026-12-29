@@ -1,3 +1,5 @@
+import { FaroPages, PlanIdleNotice } from "./presupuestos";
+import { openBudgetsPage, usePages } from "@/lib/faro/pages";
 import { takeTurn } from "@/lib/faro/turns";
 import { fontsSettled, forgetMeasure, measureSoon, type Measure } from "./measure-lane";
 import { arriveAll } from "@/lib/faro/late-cards";
@@ -6,8 +8,7 @@ import { FoldEndArrow } from "./fold-end";
 import { useTabletOne as useTabletOneAA } from "./book-side";
 import { DueAlertsCard } from "./due-alerts";
 import { BirthdayCards } from "./birthday-card";
-import { BudgetsChip, BudgetRows, BudgetsShowCentralPill, FlexCard, orderBudgetFigures } from "./budgets-card";
-import { SobresFold } from "./sobres";
+import { BudgetsChip, FlexCard } from "./budgets-card";
 import { envelopesOf, untieDead } from "@/lib/faro/sobre";
 import { QuedaDetail } from "./queda-card";
 import { PinnedNotices } from "./panel";
@@ -48,7 +49,7 @@ import { ResumenDiaManager } from "@/components/faro/resumen-ajustes";
 import { WaitlistSection, WishEntry, WishSheet } from "@/components/faro/waitlist";
 import { ProjectionSection } from "@/components/faro/projection";
 import { useMasonry, usePinchZoom } from "@/components/faro/pinch";
-import { RotateCcw, Languages, Fingerprint, FolderTree, SlidersHorizontal, Keyboard, Hand, Hourglass, HandCoins, Umbrella, Lightbulb, Lock, LockOpen, ShieldCheck, UserRound, ArrowDownLeft, ArrowLeftRight, ArrowRight, ArrowUpRight, BookOpen, CalendarDays, ChevronLeft, ChevronRight, Check, ChevronDown, ChevronUp, CreditCard, Eraser, Eye, EyeOff, Filter, Gauge, GraduationCap, GripVertical, Image as ImageIcon, Info, Landmark, ListChecks, ClipboardList, Minus, Palette, Pencil, SquarePen, Pin, Plus, Repeat2, Search, Send, Settings as Gear, Smartphone, Sparkles, Trash2, Users, Wallet, X, FoldVertical, UnfoldVertical, Star, History, Sunrise, WalletCards } from "lucide-react";
+import { RotateCcw, Languages, Fingerprint, FolderTree, SlidersHorizontal, Keyboard, Hand, Hourglass, HandCoins, Umbrella, Lightbulb, Lock, LockOpen, ShieldCheck, UserRound, ArrowDownLeft, ArrowLeftRight, ArrowRight, ArrowUpRight, BookOpen, CalendarDays, ChevronLeft, ChevronRight, Check, ChevronDown, ChevronUp, CreditCard, Eraser, Eye, EyeOff, Filter, Gauge, GraduationCap, GripVertical, Image as ImageIcon, Info, Landmark, LayoutList, ListChecks, ClipboardList, Minus, Palette, Pencil, SquarePen, Pin, Plus, Repeat2, Search, Send, Settings as Gear, Smartphone, Sparkles, Trash2, Users, Wallet, X, FoldVertical, UnfoldVertical, Star, History, Sunrise, WalletCards } from "lucide-react";
 import { APK_URL, androidBrowser, inAndroidApp, nativeCanPickContactName, nativePickContactName } from "@/spa/native";
 import { WidgetCard, WIDGET_REFRESH } from "./widget-host";
 import { AccountLocalNote, NameRow, UserButton } from "@/lib/auth/gates";
@@ -2089,6 +2090,7 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
   // `mode` a secas ya es la postura de naturalezas en esta función; el modo de la
   // app viaja como `faroMode`.
   const { has, mode: faroMode } = useFaro();
+  const pages = usePages();
   const [lens, setLens] = useState<"all" | "have" | "spend" | "debt">(() => (focus ? "all" : takeLensReturn(depth) ?? "all"));
   const lensByJump = useRef(false);
   // An Asesor step that stayed on Central (no remount) leaves nothing to bring back.
@@ -2138,9 +2140,8 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
   // Las dos puertas de una cuenta de bolsillo (Oscar, 2026-12-26): el
   // nombre y el icono abren UNA puerta (nombre + icono); el número abre
   // la otra (cambiar el número y eliminar). Sin lapicito.
-  const [identId, setIdentId] = useState<string | null>(null);
-  const [numId, setNumId] = useState<string | null>(null);
-  const [numAmt, setNumAmt] = useState("");
+  const [cardId, setCardId] = useState<string | null>(null);
+  const [cardDoor, setCardDoor] = useState<"ident" | "full" | null>(null);
   // 1.3.115: Libros savings books carry their own + (Apartado del mes) as a Back step.
   const [asideAdd, setAsideAdd] = useState(false);
   const [asideGlyph, setAsideGlyph] = useState("PiggyBank");
@@ -3105,58 +3106,25 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
     });
   }
 
-  // Puerta de la identidad (Oscar, 2026-12-26): tocar el nombre o el
-  // icono abre la misma puerta — renombrar y cambiar el icono, juntos.
-  // La puerta abre SIN el editor del nombre (Oscar, 2026-12-26,
-  // 11:46): la fila se ve tal cual, con su icono en vivo, para que
-  // al elegir colores e iconos los cambios se vean exactamente
-  // como quedan; el editor del nombre aparece solo cuando el
-  // usuario toca el nombre otra vez, ya con la puerta abierta.
-  function openIdent(line: (typeof lines)[number], label: string) {
-    setNumId(null);
+  // UNA SOLA PUERTA para la tarjeta guardada (Oscar, 2026-12-28):
+  // tocar la tarjeta — su icono, su nombre o su monto — abre EL
+  // editor de la tarjeta, bajo su fila, con dos puertas a la par:
+  // «Ícono», que se queda en el icono, el color y la forma, y
+  // «Detalles», que abre el editor completo de la línea — el mismo
+  // menú de cambios que nace al crear, con el campo del nombre
+  // (Concepto) a la cabeza. El nombre se cambia ahí y solo ahí:
+  // arriba, en la fila, no se edita. Antes había dos toques que
+  // editaban dos cosas distintas y un panelito de solo el monto;
+  // eso se acabó.
+  function openCard(line: (typeof lines)[number]) {
     setMoving(null);
-    if (identId === line.id) { setIdentId(null); setRenameId(null); return; }
-    setIdentId(line.id);
-    setRenameId(null);
+    if (cardId === line.id) { closeCard(); return; }
+    setCardId(line.id);
+    setCardDoor(null);
   }
-  // El segundo toque al nombre, con la puerta abierta: el editor.
-  function enterRename(line: (typeof lines)[number], label: string) {
-    setRenameId(line.id);
-    setRenameValue(label);
-  }
-  // Puerta del número (Oscar, 2026-12-26): tocar el número abre el
-  // panel para cambiarlo, y ahí vive también el eliminar de la tarjeta.
-  function openNum(line: (typeof lines)[number], minor: number) {
-    setIdentId(null);
-    setRenameId(null);
-    if (numId === line.id) { setNumId(null); return; }
-    setNumId(line.id);
-    setNumAmt((minor / 100).toFixed(2));
-  }
-  function saveNum(line: (typeof lines)[number], label: string) {
-    const v = parseAmount(numAmt);
-    if (v === null) return;
-    if (line.balanceMinor != null) {
-      commitGuarded((s) => patchLineWith(s, line.id, () => ({ amountMinor: v, balanceMinor: v, currency: rate.display, balanceCurrency: rate.display })), label);
-    } else {
-      commitGuarded((s) => patchLine(s, line.id, { amountMinor: v, currency: rate.display }), label);
-    }
-    setNumId(null);
-  }
-
-  function renamePocket(line: (typeof lines)[number], label: string) {
-    if (renameLock.current) return;
-    renameLock.current = true;
-    queueMicrotask(() => { renameLock.current = false; });
-    const next = renameValue.trim();
-    setRenameId(null);
-    if (!next || next === label) return;
-    confirm({
-      title: t("edit"),
-      body: `${label} → ${next}`,
-      yes: t("yes"),
-      run: () => commitGuarded((s) => patchLine(s, line.id, { concept: next }), next),
-    });
+  function closeCard() {
+    setCardId(null);
+    setCardDoor(null);
   }
 
   function setOpening(row: { id: string; name: string; categoryId: string }) {
@@ -3824,8 +3792,13 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
   // lines. 1.3.256: the desk no longer offers the sample data — its only door is the Ajustes toggle.
   const monthKeysWithLines = session ? Object.keys(session.ledger.months).filter((k) => (session.ledger.months[k]?.lines.length ?? 0) > 0) : [];
   const hasEarlierLines = monthKeysWithLines.some((k) => k < key);
+  /* LAS PÁGINAS DE PRESUPUESTOS SOBRE CENTRAL (Oscar, 2026-12-27):
+   * la página de un plan abierta ES Central mientras vive, y la
+   * de Presupuestos la cubre cuando se abre desde aquí. */
+  if (!focus && (pages.planId || pages.budgets === "desk")) return <FaroPages host="desk" />;
   return (
     <div className={focus ? "vault-pane" : "desk-layout"}>
+      {!focus && pages.idleNotice ? <PlanIdleNotice /> : null}
       {focus ? null : (
       <>
       <div className="desk-bar" data-over={summary.spentPct !== null && summary.spentPct > 100 ? "" : undefined} style={{ ["--usedf" as string]: String(Math.max(0, Math.min(1, (summary.spentPct ?? 0) / 100))) }}>
@@ -4269,62 +4242,23 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
               return (
                   <div key={line.id} className={`save-account pocket-row${line.active ? "" : " is-muted"}`}>
                     <span className="bank-tools">
-                      {/* Mientras el editor del nombre está abierto, los
-                          puntitos de mover salen y su asiento lo ocupa
-                          el icono en vivo, junto al campo (Oscar,
-                          2026-12-26). Con la puerta abierta sin editor,
-                          el icono se ve en su sitio de siempre, en la
-                          fila misma. Al cerrar, los puntitos vuelven. */}
-                      {renameId === line.id ? (
-                        <span className={`look-mark is-live${line.iconShape === "square" ? " is-square" : ""}`} aria-hidden style={{ backgroundColor: washForInk(chosenTone(line.color, line.categoryId) || baseFor(session.ledger.structure, line.categoryId)), ["--tone" as string]: chosenTone(line.color, line.categoryId) || baseFor(session.ledger.structure, line.categoryId) }}>
-                          {line.icon?.startsWith("brand:") ? <BrandMark id={line.icon.slice(6)} className="size-4" /> : <Glyph name={line.icon && line.icon !== "Circle" ? line.icon : "Flag"} className="size-4" />}
-                        </span>
-                      ) : has("vault.move-line") ? (
-                      <button type="button" className="bank-grip" data-anchor="vault-grip" aria-label={t("save.move")} aria-pressed={moving === line.id} onClick={() => { setMoving(moving === line.id ? null : line.id); setEditId(null); setAdding(false); }}>
+                      {has("vault.move-line") ? (
+                      <button type="button" className="bank-grip" data-anchor="vault-grip" aria-label={t("save.move")} aria-pressed={moving === line.id} onClick={() => { closeCard(); setMoving(moving === line.id ? null : line.id); setEditId(null); setAdding(false); }}>
                         <GripVertical />
                       </button>
                       ) : null}
                     </span>
                     <div className="save-account-hit">
                       <span className="save-account-name">
-                        {renameId === line.id ? (
-                          <input
-                            className="bank-rename"
-                            value={renameValue}
-                            autoFocus
-                            aria-label={t("save.accountName")}
-                            onChange={(e) => setRenameValue(e.target.value)}
-                            onKeyDown={(e) => {
-                              if (e.key === "Enter") renamePocket(line, label);
-                              if (e.key === "Escape") setRenameId(null);
-                            }}
-                            onBlur={() => renamePocket(line, label)}
-                          />
-                        ) : null}
-                        {renameId === line.id ? null : (
-                          <span className="bank-name">
-                            <button type="button" className={`look-mark${line.iconShape === "square" ? " is-square" : ""}`} data-look-toggle aria-label={t("look.title")} aria-pressed={identId === line.id} style={{ backgroundColor: washForInk(chosenTone(line.color, line.categoryId) || baseFor(session.ledger.structure, line.categoryId)), ["--tone" as string]: chosenTone(line.color, line.categoryId) || baseFor(session.ledger.structure, line.categoryId) }} onClick={(event) => { event.stopPropagation(); openIdent(line, label); }}>
-                              {line.icon?.startsWith("brand:") ? <BrandMark id={line.icon.slice(6)} className="size-4" /> : <Glyph name={line.icon && line.icon !== "Circle" ? line.icon : "Flag"} className="size-4" />}
-                            </button>
-                            <button type="button" className="bank-name-btn" aria-expanded={identId === line.id} onClick={(event) => { event.stopPropagation(); if (identId === line.id) { enterRename(line, label); } else { openIdent(line, label); } }}>{label}</button>
-                            {fundLightFor(line)}
-                          </span>
-                        )}
+                        <span className="bank-name">
+                          <button type="button" className={`look-mark${line.iconShape === "square" ? " is-square" : ""}`} data-look-toggle aria-label={t("edit")} aria-expanded={cardId === line.id} style={{ backgroundColor: washForInk(chosenTone(line.color, line.categoryId) || baseFor(session.ledger.structure, line.categoryId)), ["--tone" as string]: chosenTone(line.color, line.categoryId) || baseFor(session.ledger.structure, line.categoryId) }} onClick={(event) => { event.stopPropagation(); openCard(line); }}>
+                            {line.icon?.startsWith("brand:") ? <BrandMark id={line.icon.slice(6)} className="size-4" /> : <Glyph name={line.icon && line.icon !== "Circle" ? line.icon : "Flag"} className="size-4" />}
+                          </button>
+                          <button type="button" className="bank-name-btn" aria-expanded={cardId === line.id} onClick={(event) => { event.stopPropagation(); openCard(line); }}>{label}</button>
+                          {fundLightFor(line)}
+                        </span>
                       </span>
-                      {/* Al renombrar, el monto sale: no se edita en esta
-                          puerta y sobra (Oscar, 2026-12-26). Y con la
-                          puerta de identidad abierta, el monto también
-                          sale: es inútil en este editor; en su lugar va
-                          el lápiz que abre el editor del nombre, la
-                          forma intuitiva de decir qué se hace desde
-                          ahí (Oscar, 2026-12-26). */}
-                      {renameId === line.id ? null : identId === line.id ? (
-                        <button type="button" className="bank-edit-pencil" aria-label={t("save.accountName")} onClick={(event) => { event.stopPropagation(); enterRename(line, label); }}>
-                          <SquarePen />
-                        </button>
-                      ) : (
-                        <button type="button" className="bank-sum num" aria-expanded={numId === line.id} onClick={() => openNum(line, minor)}>{fmt(minor)}</button>
-                      )}
+                      <button type="button" className="bank-sum num" aria-expanded={cardId === line.id} onClick={() => openCard(line)}>{fmt(minor)}</button>
                       {focus && focus !== "save" && pocketKind === "retiro" && openLines.length > 1 ? (
                         <button type="button" className="bank-grip" aria-label={t("study.fold")} aria-expanded={retireOpen === line.id} onClick={() => { setRetireOpen(retireOpen === line.id ? null : line.id); setRetireDate(line.startedOn || ""); setRetireNow(""); }}>
                           <ChevronDown className={retireOpen === line.id ? "fold-chev is-open" : "fold-chev"} />
@@ -4356,28 +4290,43 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
                         <p className="fund-note">{t("fund.retiro.note")}</p>
                       </div>
                     ) : null}
-                    {identId === line.id ? (
-                      <BookLook
-                        pinned
-                        glyph={line.icon?.startsWith("brand:") ? "Plane" : (line.icon && line.icon !== "Circle" ? line.icon : "Flag")}
-                        color={chosenTone(line.color, line.categoryId) || baseFor(session.ledger.structure, line.categoryId)}
-                        onGlyph={(glyph) => paintLine(line, { icon: glyph })}
-                        onColor={(color) => paintLine(line, { color })}
-                        shape={line.iconShape ?? "round"}
-                        onShape={(shape) => paintLine(line, { iconShape: shape })}
-                        onClose={() => { setIdentId(null); setRenameId(null); }}
-                      />
-                    ) : null}
-                    {numId === line.id ? (
-                      <div className="ah-form is-account save-num-panel">
-                        <label className="label is-wide">
-                          <span className="lab-head">{t("amount")}</span>
-                          <input className="field num" inputMode="decimal" value={numAmt} onChange={(e) => setNumAmt(e.target.value)} />
-                        </label>
+                    {cardId === line.id ? (
+                      <div className="pocket-editor">
+                        {/* Las dos puertas, a la par (Oscar, 2026-12-28):
+                            «Ícono» en su propia tarjeta y «Detalles»
+                            en la suya; cada una despliega lo suyo debajo. */}
+                        <div className="pocket-editor-doors">
+                          <button type="button" className={`pocket-door${cardDoor === "ident" ? " is-on" : ""}`} aria-expanded={cardDoor === "ident"} onClick={() => setCardDoor(cardDoor === "ident" ? null : "ident")}>
+                            <span className="pocket-door-ic"><Palette aria-hidden /></span>
+                            <span className="pocket-door-lab">{t("look.icon")}</span>
+                            <ChevronDown className={`size-4 fold-chev${cardDoor === "ident" ? " is-open" : ""}`} />
+                          </button>
+                          <button type="button" className={`pocket-door${cardDoor === "full" ? " is-on" : ""}`} aria-expanded={cardDoor === "full"} onClick={() => setCardDoor(cardDoor === "full" ? null : "full")}>
+                            <span className="pocket-door-ic"><SquarePen aria-hidden /></span>
+                            <span className="pocket-door-lab">{t("details")}</span>
+                            <ChevronDown className={`size-4 fold-chev${cardDoor === "full" ? " is-open" : ""}`} />
+                          </button>
+                        </div>
+                        {cardDoor === "ident" ? (
+                          <BookLook
+                            pinned
+                            glyph={line.icon?.startsWith("brand:") ? "Plane" : (line.icon && line.icon !== "Circle" ? line.icon : "Flag")}
+                            color={chosenTone(line.color, line.categoryId) || baseFor(session.ledger.structure, line.categoryId)}
+                            onGlyph={(glyph) => paintLine(line, { icon: glyph })}
+                            onColor={(color) => paintLine(line, { color })}
+                            shape={line.iconShape ?? "round"}
+                            onShape={(shape) => paintLine(line, { iconShape: shape })}
+                            onClose={() => setCardDoor(null)}
+                          />
+                        ) : null}
+                        {cardDoor === "full" ? (
+                          <div className="line-edit">
+                            <LineForm kind={line.kind} existing={line} hideLook onClose={() => closeCard()} />
+                          </div>
+                        ) : null}
                         <div className="ah-actions">
-                          <button type="button" className="btn danger" onClick={() => { setNumId(null); dropPocket(line, label); }}><Trash2 aria-hidden />{t("delete")}</button>
-                          <button type="button" className="btn secondary" onClick={() => setNumId(null)}>{t("cancel")}</button>
-                          <button type="button" className="btn" onClick={() => saveNum(line, label)}>{t("save.keep")}</button>
+                          <button type="button" className="btn danger" onClick={() => { closeCard(); dropPocket(line, label); }}><Trash2 aria-hidden />{t("delete")}</button>
+                          <button type="button" className="btn secondary" onClick={() => closeCard()}>{t("close")}</button>
                         </div>
                       </div>
                     ) : null}
@@ -5441,6 +5390,7 @@ export function YearCard() {
 export function Study() {
   const coach = useCoach();
   const { t, insights, slices, session, ui, setUi, lang, summary, fmt, names, lines, viewLine, key, has } = useFaro();
+  const pages = usePages();
   usePinchZoom(lang);
   const [span, setSpan] = useState<"year" | "month" | "week">("year");
   const [picked, setPicked] = useState<string | null>(null);
@@ -5509,7 +5459,6 @@ export function Study() {
   // línea nunca cuenten dos verdades del mismo mes.
   const activePoint = points.find((p) => p.key === activeKey);
   const board = session ? studyBoard(session.ledger, `${ui.year}-${String(ui.month).padStart(2, "0")}`, lang, names) : null;
-  const budgetRows = session ? orderBudgetFigures(budgetFigures(session.ledger, `${ui.year}-${String(ui.month).padStart(2, "0")}`, `${ui.year}-${String(ui.month).padStart(2, "0")}` === todayIso().slice(0, 7) ? todayIso() : `${ui.year}-${String(ui.month).padStart(2, "0")}-01`), session.ledger.settings.budgetOrder) : [];
   const sankey = session ? cashSankey(session.ledger, `${ui.year}-${String(ui.month).padStart(2, "0")}`, lang, names) : { nodes: [], links: [] };
   const parts = summary
     ? [
@@ -5622,6 +5571,10 @@ export function Study() {
     year: "study.income-sources", rewards: "cards.rewards", seguro: "ins.premiums-paid",
   } as const;
   const modeVisible = visible.filter((id) => has(FOLD_FEATURE[id as keyof typeof FOLD_FEATURE] ?? "study.fold-shell"));
+  /* LAS PÁGINAS DE PRESUPUESTOS SOBRE ESTUDIO (Oscar, 2026-12-27):
+   * Estudio ya no lleva la lista de presupuestos ni la de planes;
+   * su puerta abre la página, y la página puesta lo cubre. */
+  if (pages.budgets === "stats") return <FaroPages host="stats" />;
   return (
     <StatFoldProvider
       label={t("study.unfold")}
@@ -5644,8 +5597,6 @@ export function Study() {
         { id: "sankey", label: t("study.sankey"), section: "spend" },
         { id: "rule", label: es ? "Regla 50 · 30 · 20" : "50 · 30 · 20 rule", section: "general" },
         { id: "plan", label: es ? "¿Vas dentro del tope?" : "Within your limits?", section: "general" },
-        { id: "budgets", label: es ? "Presupuestos" : "Budgets", section: "general" },
-        { id: "sobres", label: es ? "Planes" : "Plans", section: "general" },
         { id: "flex", label: es ? "Número flexible" : "Flexible number", section: "general" },
         { id: "movers", label: es ? "Qué se movió" : "What moved", section: "general" },
         { id: "time", label: es ? "Entra, sale y queda" : "In, out and left", section: "time" },
@@ -5670,6 +5621,15 @@ export function Study() {
       visible={modeVisible}
     >
     <StudyStack>
+      {pages.idleNotice ? <PlanIdleNotice /> : null}
+      <button type="button" className="pgb-door" data-anchor="study-budgets-door" onClick={() => openBudgetsPage("stats")}>
+        <span className="pano-mark"><LayoutList aria-hidden /></span>
+        <span className="pgb-door-txt">
+          <b>{es ? "Presupuestos" : "Budgets"}</b>
+          <small>{es ? "Estimaciones y planes, en su página" : "Estimates and plans, on their page"}</small>
+        </span>
+        <ChevronRight aria-hidden />
+      </button>
       <StatBreaks />
       {coach ? (
         <>
@@ -5690,14 +5650,11 @@ export function Study() {
       {earnAny && has("study.income-sources") ? <StatFold id="earnings"><EarningsStudy /></StatFold> : null}
       {pricesAny && has("study.prices") ? <StatFold id="prices"><PriceWatchStudy /></StatFold> : null}
       {board?.envelopes.length && has("study.budget-caps") ? <StatFold id="plan"><LimitsCard rows={board.envelopes} /></StatFold> : null}
-      {has("study.budgets") ? <StatFold id="budgets"><section className="card bud-card is-study"><div className="bud-head band-head is-stack"><span className="pano-mark"><Wallet aria-hidden /></span><div className="band-txt"><h2 className="serif">{es ? "Presupuestos" : "Budgets"}</h2><div className="band-sub">{budgetRows.length ? <span className="bud-count num">{budgetRows.length} {es ? (budgetRows.length === 1 ? "abierto" : "abiertos") : "open"}</span> : null}<Hint topic="presupuestos" /></div></div><BudgetsShowCentralPill /></div>{/* LA LÍNEA DE ESTIMACIONES TAMBIÉN AQUÍ (Oscar, 2026-12-24): la misma línea que la ficha de Central lleva sobre sus estimaciones — rótulo, su ayuda y la raya — abre también la lista de Estudio, para que las dos superficies hablen igual. Sin el botón de orden: ese vive en la ficha. */}
-      {budgetRows.length ? <div className="bud-sec-head"><span>{es ? "Estimaciones" : "Estimates"}</span><Hint topic="presupuestos" /><i aria-hidden /></div> : null}
-      {budgetRows.length ? <BudgetRows rows={budgetRows} lang={lang} names={names} card /> : <div className="pano-lead-row"><span className="pano-lead-ico" aria-hidden><Lightbulb /></span><p className="bud-empty">{es ? "Todavía no tienes presupuestos." : "You have no budgets yet."}</p></div>}</section></StatFold> : null}
-      {/* PLANES SIGUE A PRESUPUESTOS (Oscar, 2026-12-23): el
-          pliegue de Planes va directo bajo el de Presupuestos,
-          antes del Número flexible. Solo orden; la forma de la
-          tarjeta de Estudio no se toca. */}
-      {has("study.budgets") ? <StatFold id="sobres"><SobresFold /></StatFold> : null}
+      {/* PRESUPUESTOS Y PLANES SALIERON DE ESTUDIO (Oscar,
+          2026-12-27): las estimaciones y los planes viven en su
+          página, con sus herramientas de gestión y su archivo;
+          Estudio se queda con lo puntual. Su puerta queda aquí,
+          donde las dos listas vivían. */}
       {has("study.budgets") ? <StatFold id="flex"><FlexCard /></StatFold> : null}
       {numerosAny && has("study.key-numbers") ? <StatFold id="numeros"><KeyNumbers items={insights} /></StatFold> : null}
       <StudyCharts

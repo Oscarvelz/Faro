@@ -50,6 +50,29 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1121",
+    date: "2026-12-28",
+    level: "menor",
+    title: {
+      es: "Faro abre aunque la red no conteste",
+      en: "Faro opens even when the network won't answer",
+    },
+    points: {
+      es: [
+        "Si tu conexión se queda colgada al abrir, la app ya no se queda en negro: entra con lo que tu teléfono ya tiene guardado.",
+        "Toca una tarjeta guardada y se abre un solo editor: «Ícono» cambia el ícono y el color, y «Detalles» trae el formulario completo, con el nombre en su primer campo.",
+        "En Retiro, Meta y Emergencia, «Pagado con» ya no ofrece tarjetas de crédito: una bolsa se llena con dinero que ya tienes.",
+        "El menú de «Pagado con» se abre al ancho de toda la fila: los nombres de tus cuentas se leen enteros, sin cortes.",
+      ],
+      en: [
+        "If your connection hangs while the app opens, it no longer stays black: it comes in with what your phone already has saved.",
+        "Tap a saved card and a single editor opens: “Icon” changes the icon and color, and “Details” brings the full form, with the name in its first field.",
+        "In Retirement, Goal and Emergency, “Paid with” no longer offers credit cards: a pocket is filled with money you already have.",
+        "The “Paid with” menu now opens at the full width of the row: your account names read whole, with no cut-offs.",
+      ],
+    },
+  },
+  {
     version: "1.3.1119",
     date: "2026-12-28",
     level: "menor",

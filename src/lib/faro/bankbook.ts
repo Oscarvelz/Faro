@@ -18,12 +18,12 @@ type DefaultSource = BankSource & { name: string; icon: string; legacy?: string;
  * `oldRates` are earlier factory defaults: a saved account still on them moves to the new ones; edited rates stay.
  */
 export const DEFAULT_SOURCES: DefaultSource[] = [
-  { id: "acct-chase-chk", name: "Chase · cuenta", icon: "Landmark", bank: "chase", kind: "checking", rates: { other: 0 } },
-  { id: "acct-chase-card", name: "Chase · tarjeta", icon: "CreditCard", bank: "chase", kind: "card", rates: { travel: 500, dining: 300, drug: 300, other: 150 }, oldRates: [{ dining: 300, grocery: 300, drug: 300, other: 100 }] },
-  { id: "acct-wf-card", name: "Wells Fargo · tarjeta", icon: "CreditCard", bank: "wellsfargo", kind: "card", rates: { other: 200 }, legacy: "acct-sf-card", oldNames: ["State Farm · tarjeta"], oldRates: [{ other: 150 }] },
-  { id: "acct-pp-card", name: "PayPal · tarjeta", icon: "CreditCard", bank: "paypal", kind: "card", rates: { online: 300, other: 150 } },
+  { id: "acct-chase-chk", name: "Chase · Debit", icon: "Landmark", bank: "chase", kind: "checking", rates: { other: 0 }, oldNames: ["Chase · cuenta"] },
+  { id: "acct-chase-card", name: "Chase · Credit", icon: "CreditCard", bank: "chase", kind: "card", rates: { travel: 500, dining: 300, drug: 300, other: 150 }, oldNames: ["Chase · tarjeta"], oldRates: [{ dining: 300, grocery: 300, drug: 300, other: 100 }] },
+  { id: "acct-wf-card", name: "Wells Fargo · Credit", icon: "CreditCard", bank: "wellsfargo", kind: "card", rates: { other: 200 }, legacy: "acct-sf-card", oldNames: ["State Farm · tarjeta", "Wells Fargo · tarjeta"], oldRates: [{ other: 150 }] },
+  { id: "acct-pp-card", name: "PayPal · Credit", icon: "CreditCard", bank: "paypal", kind: "card", rates: { online: 300, other: 150 }, oldNames: ["PayPal · tarjeta"] },
   { id: "acct-paypal", name: "PayPal", icon: "Wallet", bank: "paypal", kind: "paypal", rates: { other: 0 }, oldRates: [{ online: 300, other: 300 }] },
-  { id: "acct-pp-save", name: "PayPal · ahorros", icon: "PiggyBank", bank: "paypal", kind: "savings", rates: { other: 0 } },
+  { id: "acct-pp-save", name: "PayPal · Savings APY", icon: "PiggyBank", bank: "paypal", kind: "savings", rates: { other: 0 }, oldNames: ["PayPal · ahorros"] },
 ];
 
 const sameRates = (a: BankSource["rates"] | undefined, b: BankSource["rates"]) => {
@@ -173,7 +173,27 @@ export function acctKindWord(kind: AcctKind, lang: string): string {
 }
 
 /** Kind words a name may already end with, in either language's naming or chip form ("… · tarjeta" names it; "Crédito" chips it). */
-const KIND_SUFFIX = new Set(["cuenta", "tarjeta", "ahorros", "billetera", "crédito", "credito", "débito", "debito", "account", "card", "savings", "wallet", "credit", "debit"]);
+const KIND_SUFFIX = new Set(["cuenta", "tarjeta", "ahorros", "billetera", "crédito", "credito", "débito", "debito", "rpa", "apy", "account", "card", "savings", "wallet", "credit", "debit"]);
+
+const FACTORY_NAMES = new Set(DEFAULT_SOURCES.flatMap((d) => [d.name, ...(d.oldNames ?? [])]));
+const APY_SEAT = DEFAULT_SOURCES.find((d) => d.id === "acct-pp-save");
+const APY_NAMES = new Set(APY_SEAT ? [APY_SEAT.name, ...(APY_SEAT.oldNames ?? [])] : []);
+
+/**
+ * Una cuenta DE FÁBRICA se lee con su palabra de tipo en el idioma
+ * de la app (Oscar, 2026-12-28: «según el idioma»): el nombre
+ * guardado la trae en un idioma fijo y la etiqueta la dice en el de
+ * la interfaz — «Chase · Credit» se lee «Chase · Crédito», y la de
+ * ahorros con rendimiento, «PayPal · Ahorros RPA» / «PayPal ·
+ * Savings APY». Un nombre que la persona editó no es de fábrica:
+ * devuelve null y no se toca.
+ */
+export function factoryKindLabel(a: { name: string; kind: AcctKind }, lang: string): string | null {
+  if (!FACTORY_NAMES.has(a.name)) return null;
+  const head = a.name.includes("·") ? a.name.slice(0, a.name.lastIndexOf("·")).trim() : a.name;
+  const word = APY_NAMES.has(a.name) ? (lang === "en" ? "Savings APY" : "Ahorros RPA") : acctKindWord(a.kind, lang);
+  return `${head} · ${word}`;
+}
 
 /**
  * 1.3.156: an account's picker label. Factory names already carry their kind ("PayPal · tarjeta") and pass
@@ -181,6 +201,8 @@ const KIND_SUFFIX = new Set(["cuenta", "tarjeta", "ahorros", "billetera", "créd
  * becomes "PayPal · Billetera" — so no picker row is ever ambiguous, and the word is never doubled.
  */
 export function payAcctLabel(a: { name: string; kind: AcctKind }, lang: string): string {
+  const f = factoryKindLabel(a, lang);
+  if (f) return f;
   const tail = (a.name.split("·").pop() ?? "").trim().toLowerCase();
   const last = tail.split(/\s+/).pop() ?? "";
   return KIND_SUFFIX.has(tail) || KIND_SUFFIX.has(last) ? a.name : `${a.name} · ${acctKindWord(a.kind, lang)}`;

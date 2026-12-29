@@ -135,6 +135,11 @@
 .cvs-seg { display: grid; grid-template-columns: 1fr 1fr; padding: 3px; gap: 3px; border-radius: 999px; background: color-mix(in oklab, var(--surface-2) 60%, var(--surface)); border: 1px solid var(--line); }
 .cvs-seg button { min-height: 34px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: inherit; font-size: .78rem; font-weight: 650; padding: 0 6px; }
 .cvs-seg button.is-on { background: var(--surface); color: var(--fg); box-shadow: 0 1px 4px color-mix(in oklab, var(--fg) 14%, transparent); }
+/* La pastilla en su talla (Oscar, 2026-12-28): donde declara un
+   dato corto — la moneda del editor — la pastilla se sienta a su
+   medida, sin estirarse a la casilla; la casilla vecina respira. */
+.cvs-seg.is-mini { display: inline-grid; grid-template-columns: auto auto; width: fit-content; }
+.cvs-seg.is-mini button { min-height: 32px; padding: 0 14px; }
 .cvs-amount { display: grid; gap: 4px; font-size: .72rem; color: var(--muted); font-weight: 650; }
 .cvs-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .cvs-reset { display: inline-flex; align-items: center; gap: 6px; border: 0; background: transparent; color: var(--muted); font: inherit; font-size: .82rem; font-weight: 600; padding: 6px 2px; }

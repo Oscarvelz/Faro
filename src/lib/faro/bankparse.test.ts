@@ -192,7 +192,7 @@ describe("review and commit", () => {
       imports: { sources: [{ id: "acct-sf-card", bank: "statefarm", kind: "card", rates: { other: 150 } }, { id: "acct-chase-card", bank: "chase", kind: "card", rates: { dining: 400, other: 100 } }], rules: [], maps: {} } };
     const a = accounts(old);
     const wf = a.find((x) => x.id === "acct-sf-card")!;
-    assert.equal(wf.name, "Wells Fargo · tarjeta"); assert.equal(wf.rates.other, 200); assert.equal(wf.bank, "wellsfargo");
+    assert.equal(wf.name, "Wells Fargo · Credit"); assert.equal(wf.rates.other, 200); assert.equal(wf.bank, "wellsfargo");
     assert.ok(!a.some((x) => x.id === "acct-wf-card"), "no second Wells Fargo account");
     assert.equal(a.find((x) => x.id === "acct-chase-card")!.rates.dining, 400, "edited rates stay");
     const e = ensureAccounts(old);

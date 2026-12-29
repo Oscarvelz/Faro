@@ -157,7 +157,7 @@ export function DayField({ value, onChange, min, max }: { value: string; onChang
  * contenido no cambian nunca: solo el lado y, en el peor caso, el alto.
  */
 function useMenuPlace(open: boolean, ref: { current: HTMLDivElement | null }, count: number) {
-  const [place, setPlace] = useState<{ up: boolean; maxH: number } | null>(null);
+  const [place, setPlace] = useState<{ up: boolean; maxH: number; w?: number; l?: number; tight?: number } | null>(null);
   useLayoutEffect(() => {
     if (!open) { setPlace(null); return; }
     const root = ref.current;
@@ -174,17 +174,70 @@ function useMenuPlace(open: boolean, ref: { current: HTMLDivElement | null }, co
     // La lógica de Oscar (2026-12-18, sobre su foto): si abajo se corta,
     // se muestra hacia arriba. Solo si arriba tampoco hay sitio vuelve
     // abajo, acortado a lo que quepa.
-    if (below >= want) setPlace({ up: false, maxH: 240 });
-    else if (above >= 120) setPlace({ up: true, maxH: Math.min(240, above) });
-    else setPlace({ up: false, maxH: Math.max(120, Math.min(240, below)) });
+    const vert = below >= want ? { up: false, maxH: 240 }
+      : above >= 120 ? { up: true, maxH: Math.min(240, above) }
+      : { up: false, maxH: Math.max(120, Math.min(240, below)) };
+    // La misma ley en horizontal (Oscar, 2026-12-28, sobre su foto del
+    // menú de Pagado con en gastos variables): la ventana heredaba el
+    // ancho de su campo y cortaba los nombres a los lados — «Wells
+    // Fargo · Créd…». El menú se abre al ancho de la fila entera de la
+    // forma, alineado a su borde, sin salir de la pantalla; el rótulo
+    // va completo en una línea, y si aun así no cabe, la letra baja un
+    // paso (la escalera de la regla 4: nunca se corta).
+    const host = root.closest<HTMLElement>(".fit-fields, .ah-grid, form") ?? sc;
+    let w: number | undefined; let l: number | undefined;
+    if (host) {
+      const hr = host.getBoundingClientRect();
+      l = Math.max(8 - br.left, hr.left - br.left);
+      w = Math.max(br.width, Math.min(hr.width, window.innerWidth - 8 - (br.left + l)));
+    }
+    setPlace({ ...vert, w, l, tight: 0 });
   }, [open, count]);
+  // Segunda pasada, ya con el ancho puesto: si algún rótulo aún no
+  // cabe entero, el menú baja un paso de letra y se vuelve a medir,
+  // hasta el piso de dos pasos.
+  useLayoutEffect(() => {
+    if (!open || !place || (place.tight ?? 0) >= 2) return;
+    const menu = ref.current?.querySelector<HTMLElement>(".theme-select-menu");
+    if (!menu) return;
+    let over = false;
+    menu.querySelectorAll<HTMLElement>("button").forEach((b) => {
+      const t = b.querySelector<HTMLElement>(".ts-txt") ?? b;
+      const prev = t.style.whiteSpace;
+      t.style.whiteSpace = "nowrap";
+      if (t.scrollWidth > t.clientWidth + 1) over = true;
+      t.style.whiteSpace = prev;
+    });
+    if (over) setPlace((p) => (p ? { ...p, tight: (p.tight ?? 0) + 1 } : p));
+  }, [open, place]);
   return place;
+}
+
+// El campo cerrado obedece la misma regla 4 que su menú (Oscar,
+// 2026-12-28): el nombre elegido se lee entero o la letra del campo
+// baja un paso — la misma escalera de dos pasos del menú —; nunca se
+// corta con puntos. Se mide el rótulo contra su caja y contra el
+// ancho del botón (descontados la flecha y los márgenes): la caja
+// con puntos suspensivos reporta su ancho visible en clientWidth y
+// el texto entero en scrollWidth.
+function useClosedTight(ref: { current: HTMLDivElement | null }, label: string | undefined) {
+  const [tight, setTight] = useState(0);
+  useLayoutEffect(() => { setTight(0); }, [label]);
+  useLayoutEffect(() => {
+    if (tight >= 2) return;
+    const btn = ref.current?.querySelector<HTMLElement>(".theme-select-btn");
+    const t = btn?.querySelector<HTMLElement>(".ts-txt");
+    if (!btn || !t) return;
+    if (t.scrollWidth > t.clientWidth + 1 || t.scrollWidth > btn.clientWidth - 48 + 1) setTight((v) => Math.min(2, v + 1));
+  }, [tight, label]);
+  return tight;
 }
 
 export function ThemeSelect({ value, onChange, options }: { value: string; onChange: (value: string) => void; options: { value: string; label: string }[] }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const place = useMenuPlace(open, ref, options.length);
+  const closedTight = useClosedTight(ref, options.find((o) => o.value === value)?.label);
   useEffect(() => {
     if (!open) return;
     const close = (e: PointerEvent) => {
@@ -197,12 +250,12 @@ export function ThemeSelect({ value, onChange, options }: { value: string; onCha
   const current = options.find((o) => o.value === value);
   return (
     <div className={`theme-select${place?.up ? " is-up" : ""}`} ref={ref}>
-      <button type="button" className="theme-select-btn" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
-        <span>{current?.label || "—"}</span>
+      <button type="button" className={`theme-select-btn${closedTight ? ` is-tight-${closedTight}` : ""}`} aria-expanded={open} onClick={() => setOpen((v) => !v)}>
+        <span className="ts-txt">{current?.label || "—"}</span>
         <ChevronDown className={open ? "size-4 fold-chev is-open" : "size-4 fold-chev"} />
       </button>
       {open ? (
-        <div className="theme-select-menu" role="listbox" style={place ? { maxHeight: place.maxH } : undefined}>
+        <div className={`theme-select-menu${place?.tight ? ` is-tight-${place.tight}` : ""}`} role="listbox" style={place ? { maxHeight: place.maxH, width: place.w, left: place.l } : undefined}>
           {options.map((o) => (
             <button key={o.value || "empty"} type="button" role="option" aria-selected={o.value === value} onClick={() => { onChange(o.value); setOpen(false); }}>
               {o.label || "—"}
@@ -223,6 +276,7 @@ export function MarkSelect({ value, onChange, options }: { value: string; onChan
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const place = useMenuPlace(open, ref, options.length);
+  const closedTight = useClosedTight(ref, options.find((o) => o.value === value)?.label);
   useEffect(() => {
     if (!open) return;
     const close = (e: PointerEvent) => {
@@ -235,12 +289,12 @@ export function MarkSelect({ value, onChange, options }: { value: string; onChan
   const current = options.find((o) => o.value === value);
   return (
     <div className={`theme-select theme-select--mark${place?.up ? " is-up" : ""}`} ref={ref}>
-      <button type="button" className="theme-select-btn" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
+      <button type="button" className={`theme-select-btn${closedTight ? ` is-tight-${closedTight}` : ""}`} aria-expanded={open} onClick={() => setOpen((v) => !v)}>
         <span className="ts-face">{current?.mark}<span className="ts-txt">{current?.label || "—"}</span></span>
         <ChevronDown className={open ? "size-4 fold-chev is-open" : "size-4 fold-chev"} />
       </button>
       {open ? (
-        <div className="theme-select-menu" role="listbox" style={place ? { maxHeight: place.maxH } : undefined}>
+        <div className={`theme-select-menu${place?.tight ? ` is-tight-${place.tight}` : ""}`} role="listbox" style={place ? { maxHeight: place.maxH, width: place.w, left: place.l } : undefined}>
           {options.map((o) => (
             <button key={o.value || "empty"} type="button" role="option" aria-selected={o.value === value} onClick={() => { onChange(o.value); setOpen(false); }}>
               <span className="ts-face">{o.mark}<span className="ts-txt">{o.label || "—"}</span></span>
@@ -299,7 +353,7 @@ function clearReportDraft(mode: "in" | "out") {
   localStorage.removeItem(draftKeyFor(mode));
 }
 
-export function LineForm({ kind, existing, onClose, preset, money, onMoney, seed, draftKey, draftTitle, glyph, swatch, dock, look, scan, onDirtyChange }: { kind: LineKind; existing?: Line; onClose: () => void; preset?: { categoryId?: string; subId?: string }; money?: Currency; onMoney?: (value: Currency) => void; seed?: ReportDraft | null; draftKey?: "in" | "out"; draftTitle?: string; glyph?: string; swatch?: string; dock?: boolean; look?: Look; scan?: ReactNode; onDirtyChange?: (dirty: boolean) => void }) {
+export function LineForm({ kind, existing, onClose, preset, money, onMoney, seed, draftKey, draftTitle, glyph, swatch, dock, look, hideLook, scan, onDirtyChange }: { kind: LineKind; existing?: Line; onClose: () => void; preset?: { categoryId?: string; subId?: string }; money?: Currency; onMoney?: (value: Currency) => void; seed?: ReportDraft | null; draftKey?: "in" | "out"; draftTitle?: string; glyph?: string; swatch?: string; dock?: boolean; look?: Look; hideLook?: boolean; scan?: ReactNode; onDirtyChange?: (dirty: boolean) => void }) {
   const { t, key, session, commit, confirm, focusAmount, names, lang, goTopic, fmt, has } = useFaro();
   const settings = session?.ledger.settings;
   const structure = session?.ledger.structure;
@@ -401,7 +455,14 @@ export function LineForm({ kind, existing, onClose, preset, money, onMoney, seed
   const payAccts = (() => {
     const led = session?.ledger;
     if (!led) return [];
-    const live = accounts(led);
+    // Un apartado (categoría f-ahorro: Retiro, Meta, Emergencia) se
+    // paga con dinero propio, nunca con crédito: una tarjeta no
+    // tiene saldo del usuario, tiene su deuda (fallo de Oscar,
+    // 2026-12-28; la taxonomía no cambia: el apartado ya es un
+    // gasto fijo de esa categoría). El origen que la línea ya trae
+    // se preserva abajo, aunque sea tarjeta, para que editar otra
+    // cosa no lo cambie en silencio.
+    const live = accounts(led).filter((a) => !(categoryId === "f-ahorro" && a.kind === "card"));
     const cur = existing?.sourceId;
     if (cur && cur !== CASH_SOURCE && !live.some((a) => a.id === cur)) {
       const old = accounts(led, true).find((a) => a.id === cur);
@@ -713,7 +774,12 @@ export function LineForm({ kind, existing, onClose, preset, money, onMoney, seed
   const suggest = kind === "subscription" && plainIcon ? iconForName(concept, [], lang, off) : "";
   // The line's look lives in its identifying field (no floating pill): the editor's own look when handed one, else this
   // form's icon + colour (Fijos, Variables, Compras, Cuotas; Ingresos have no bubble colour).
-  const lookHere: Look | null = look ?? (bubbleTone || kind === "purchase" ? { glyph: icon || "Circle", color: tone, onGlyph: (n) => { setIcon(n); setIconPicked(true); if (kind === "subscription") setBrandTouched(true); }, onColor: (hex) => setTone(hex) } : null);
+  // hideLook (Oscar, 2026-12-28): donde el anfitrión ya tiene su
+  // ventana de Ícono arriba — el editor de la tarjeta guardada — el
+  // formulario no cambia icono ni color: duplicarla aquí le quita el
+  // sentido a aquella. Al crear desde cero no hay ventana arriba y
+  // el selector se queda.
+  const lookHere: Look | null = hideLook ? null : look ?? (bubbleTone || kind === "purchase" ? { glyph: icon || "Circle", color: tone, onGlyph: (n) => { setIcon(n); setIconPicked(true); if (kind === "subscription") setBrandTouched(true); }, onColor: (hex) => setTone(hex) } : null);
   const head = (label: string, topic: string) => <span className="lab-head">{label}<FieldTip topic={topic} /></span>;
   // A chosen name too long for half a row takes the whole row (never cut, never "…").
   const long = (name: string | undefined) => ((name ?? "").length > 12 ? " is-long" : "");
@@ -746,7 +812,15 @@ export function LineForm({ kind, existing, onClose, preset, money, onMoney, seed
         {onMoney ? null : (
           <div className="label fit-f is-small" data-f="currency">
             {head(t("currency"), "f-moneda")}
-            <ThemeSelect value={currency} onChange={(value) => setCurrency(value as Currency)} options={[{ value: "NIO", label: "C$" }, { value: "USD", label: "$" }]} />
+            {/* La moneda, en su pastilla (Oscar, 2026-12-28): el
+                selector ancho ocupaba una casilla entera para dos
+                signos; la casa ya cambia la moneda con la pastilla
+                de Cambio — C$ y $ en un segmento, un toque. */}
+            <div className="cvs-seg is-mini" role="radiogroup" aria-label={t("currency")}>
+              {([["NIO", "C$"], ["USD", "$"]] as [Currency, string][]).map(([value, label]) => (
+                <button key={value} type="button" role="radio" aria-checked={currency === value} className={currency === value ? "is-on" : undefined} onClick={() => setCurrency(value)}>{label}</button>
+              ))}
+            </div>
           </div>
         )}
         {/* Ola 6 (CARA-1): «Pagado con» y el interruptor «Activo» son asientos

@@ -236,6 +236,35 @@
 .pocket-row .bank-sum { cursor: pointer; }
 .lab-name-btn { font: inherit; color: inherit; background: transparent; border: 0; padding: 0; cursor: pointer; }
 .save-num-panel { flex: 1 0 100%; margin-top: 8px; }
+/* El editor de la tarjeta, de una sola puerta (Oscar, 2026-12-28):
+   se abre bajo su fila, con dos puertas a la par, cada una con su
+   placa: «Ícono», que se queda en el icono, el color y la forma, y
+   «Detalles», que abre el editor completo de la línea, con el campo
+   del nombre (Concepto) a la cabeza — el nombre se cambia ahí y
+   solo ahí; arriba, en la fila, no se edita, y ninguna puerta lleva
+   la cifra al lado. Cada puerta despliega lo suyo debajo. El panel
+   respira al fondo: las acciones no se pegan al límite de la caja,
+   y Cerrar lleva los límites de su botón como Eliminar los suyos. */
+.pocket-editor { flex: 1 0 100%; margin-top: 8px; padding-bottom: 8px; display: grid; gap: 8px; }
+.pocket-editor-doors { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pocket-door { display: inline-flex; align-items: center; gap: 8px; min-width: 0; padding: 8px 9px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); color: var(--fg); font: inherit; font-size: .82rem; font-weight: 600; cursor: pointer; text-align: left; }
+.pocket-door-lab { min-width: 0; line-height: 1.15; }
+.pocket-door .look-mark { width: 26px; height: 26px; min-width: 26px; }
+.pocket-door-ic { width: 26px; height: 26px; min-width: 26px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; background: color-mix(in oklab, var(--seg, var(--accent)) 16%, var(--surface)); color: var(--seg, var(--accent)); }
+.pocket-door-ic svg { width: 15px; height: 15px; }
+.pocket-door .fold-chev { margin-left: auto; }
+.pocket-door.is-on { border-color: color-mix(in oklab, var(--seg, var(--accent)) 55%, transparent); }
+.pocket-editor .ah-actions { margin-top: 2px; }
+.pocket-editor .ah-actions .btn.secondary { border: 1px solid var(--line); }
+/* Eliminar lleva su propio color de fondo (Oscar, 2026-12-28): un
+   lavado de su rojo, para que se lea como la acción que es sin
+   tener que leer la palabra. */
+/* El botón de eliminar lleva su propio fondo (Oscar, 2026-12-28,
+   sobre el Eliminar del editor de la tarjeta guardada; extendido a
+   toda la familia .btn.danger el mismo día, por su orden de no
+   dejar nada asentado a la espera de su palabra): un lavado del
+   rojo de peligro al 18%, para que se lea como lo que es. */
+.btn.danger { background: color-mix(in oklab, var(--bad) 18%, transparent); }
 /* El editor del nombre se muestra completo (Oscar, 2026-12-26):
    en la fila hay espacio, así que el campo toma todo el ancho del
    nombre en vez del tope corto de otros asientos. */
@@ -245,7 +274,15 @@
    redondo o cuadrado de esquinas suaves; la rejilla y la marca de
    la fila visten la forma elegida, y cada icono lleva su borde. */
 .look-dock[data-shape="square"] .look-icons button { border-radius: 11px; }
-.look-mark.is-square { border-radius: 11px; }
+/* La forma cuadrada se lee cuadrada (Oscar, 2026-12-28): el radio
+   acompaña al tamaño de la marca — cerca de un quinto de su lado.
+   Con 11px fijos, la marca de 26px de la fila llevaba un 42% de
+   radio y se veía redonda aunque la forma guardada fuera la
+   cuadrada: la elección existía y no se notaba. */
+.look-mark.is-square { border-radius: 6px; }
+.save-accounts .look-mark.is-square { border-radius: 8px; }
+.pocket-row .look-mark.is-square { border-radius: 6px; }
+.look-mark.is-square .bank-photo { border-radius: 6px; }
 /* El contorno de la marca en su fila, visible (Oscar, 2026-12-26):
    una versión oscura de su mismo color, negro con toques del
    color, serio sin ser tan severo como el negro solo. Y así en
@@ -257,7 +294,7 @@
 .look-shape.is-on { color: var(--fg); border-color: color-mix(in oklab, var(--seg, var(--accent)) 55%, transparent); }
 .look-shape-prev { width: 26px; height: 26px; display: grid; place-items: center; flex: none; border: 1px solid color-mix(in srgb, var(--seg, var(--accent)) 45%, #000); color: color-mix(in srgb, var(--seg, var(--accent)) 45%, #000); }
 .look-shape-prev.is-round { border-radius: 999px; }
-.look-shape-prev.is-square { border-radius: 8px; }
+.look-shape-prev.is-square { border-radius: 6px; }
 .look-shape-prev svg { width: 14px; height: 14px; }
 /* El lápiz en el lugar del monto, con la puerta de identidad
    abierta (Oscar, 2026-12-26): el monto es inútil en este editor

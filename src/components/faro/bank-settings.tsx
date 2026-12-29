@@ -5,7 +5,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Note } from "./finish";
 import { Archive, BadgeCheck, Check, ChevronDown, Pencil, Plus, RotateCcw, Trash2, X } from "lucide-react";
-import { DEFAULT_SOURCES, ISSUERS, acctColor, acctKindWord, archiveBank, bankGroups, editAccount, isDefaultAcct, restoreBank, type Acct, type BankGroup, restoreDefaultAccounts, REWARD_CLASSES, accounts, addAccount, archiveAccount, classOfLabel, importBook, newBonus, rcLabel, restoreAccount, rowApplies, targets, withBook, type Target } from "@/lib/faro/bankbook";
+import { DEFAULT_SOURCES, ISSUERS, acctColor, acctKindWord, archiveBank, bankGroups, editAccount, factoryKindLabel, isDefaultAcct, restoreBank, type Acct, type BankGroup, restoreDefaultAccounts, REWARD_CLASSES, accounts, addAccount, archiveAccount, classOfLabel, importBook, newBonus, rcLabel, restoreAccount, rowApplies, targets, withBook, type Target } from "@/lib/faro/bankbook";
 import type { AccountSnap, AcctKind, BankSource, BonusRow, Currency } from "@/lib/faro/types";
 import { anotarSaldo, lecturasDeCuenta } from "@/lib/faro/saldos-libro";
 import { SaldosScan } from "./saldos-scan";
@@ -97,8 +97,8 @@ export default function BankSettings() {
     run: () => commit((s) => archiveBank(s, g.key), L(lang, `Quitar ${g.name}`, `Remove ${g.name}`)) });
   const back = (a: { id: string; name: string }) => commit((s) => restoreAccount(s, a.id), L(lang, `Restaurar ${a.name}`, `Restore ${a.name}`));
   const backGroup = (g: BankGroup) => commit((s) => restoreBank(s, g.key), L(lang, `Restaurar ${g.name}`, `Restore ${g.name}`));
-  // Under its bank, a row drops the bank's name ("Chase · tarjeta" → "Tarjeta"); any other name stays whole.
-  const rowName = (g: BankGroup, a: Acct) => { const p = `${g.name} · `; return a.name.toLowerCase().startsWith(p.toLowerCase()) && a.name.length > p.length ? a.name.slice(p.length).replace(/^./, (c) => c.toUpperCase()) : a.name; };
+  // Under its bank, a row drops the bank's name ("Chase · Credit" → "Credit"); any other name stays whole.
+  const rowName = (g: BankGroup, a: Acct) => { const label = factoryKindLabel(a, lang) ?? a.name; const p = `${g.name} · `; return label.toLowerCase().startsWith(p.toLowerCase()) && label.length > p.length ? label.slice(p.length).replace(/^./, (c) => c.toUpperCase()) : label; };
   const pen = (
     <button type="button" className="sub-gear bk-pen" data-test="bk-edit" aria-pressed={manage} aria-label={manage ? L(lang, "Listo", "Done") : L(lang, "Editar bancos y tarjetas", "Edit banks and cards")} onClick={() => { setManage((v) => !v); setEditing(null); }}>{manage ? <Check /> : <Pencil />}</button>
   );

@@ -37,7 +37,10 @@ export function PickButton({ mark, text, placeholder, open, onOpen, test, compac
     <button type="button" className={`field fit-pick-btn${text ? " is-set" : ""}${compact ? " is-compact" : ""}`} aria-expanded={open} aria-haspopup="dialog" aria-label={compact ? label || text || placeholder : undefined} data-test={test} onClick={onOpen}>
       <span className="fit-pick-mark" aria-hidden>{mark}</span>
       {compact ? null : <span className="fit-pick-text">{text || placeholder}</span>}
-      <ChevronDown className="fit-pick-chev" aria-hidden />
+      {/* La silla del puro icono no lleva flecha (Oscar, 2026-12-28):
+          la flecha lo apretaba dentro de su caja; la placa sola es
+          el botón y respira. Con texto, la flecha se queda. */}
+      {compact && !text ? null : <ChevronDown className="fit-pick-chev" aria-hidden />}
     </button>
   );
 }

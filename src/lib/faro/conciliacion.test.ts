@@ -301,13 +301,15 @@ describe("pagado con: la cara del selector (1.3.156)", () => {
     assert.equal(payAcctLabel(src("acct-paypal"), "en"), "PayPal · Wallet");
   });
 
-  it("los nombres de fábrica ya tipados pasan intactos — nunca «· tarjeta · Crédito»", () => {
-    assert.equal(payAcctLabel(src("acct-chase-chk"), "es"), "Chase · cuenta");
-    assert.equal(payAcctLabel(src("acct-chase-card"), "es"), "Chase · tarjeta");
-    assert.equal(payAcctLabel(src("acct-chase-card"), "en"), "Chase · tarjeta");
-    assert.equal(payAcctLabel(src("acct-wf-card"), "es"), "Wells Fargo · tarjeta");
-    assert.equal(payAcctLabel(src("acct-pp-card"), "es"), "PayPal · tarjeta");
-    assert.equal(payAcctLabel(src("acct-pp-save"), "es"), "PayPal · ahorros");
+  it("los nombres de fábrica se leen según el idioma — nunca «· tarjeta · Crédito»", () => {
+    assert.equal(payAcctLabel(src("acct-chase-chk"), "es"), "Chase · Débito");
+    assert.equal(payAcctLabel(src("acct-chase-chk"), "en"), "Chase · Debit");
+    assert.equal(payAcctLabel(src("acct-chase-card"), "es"), "Chase · Crédito");
+    assert.equal(payAcctLabel(src("acct-chase-card"), "en"), "Chase · Credit");
+    assert.equal(payAcctLabel(src("acct-wf-card"), "es"), "Wells Fargo · Crédito");
+    assert.equal(payAcctLabel(src("acct-pp-card"), "es"), "PayPal · Crédito");
+    assert.equal(payAcctLabel(src("acct-pp-save"), "es"), "PayPal · Ahorros RPA");
+    assert.equal(payAcctLabel(src("acct-pp-save"), "en"), "PayPal · Savings APY");
   });
 
   it("una cuenta propia sin tipo en el nombre lo gana; con tipo, no se duplica", () => {
