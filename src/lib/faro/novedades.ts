@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1125",
+    date: "2026-12-29",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "El Asesor ya contesta qué tienes en la semana",
+      en: "The Advisor now answers what you have this week",
+    },
+    points: {
+      es: [
+        "«¿Qué pagos tengo esta semana?» y «¿qué tengo el viernes?» ya reciben la respuesta de tu libro, con sus días.",
+      ],
+      en: [
+        "\u201cWhat payments do I have this week?\u201d and \u201cwhat do I have on Friday?\u201d now get your book's answer, with its days.",
+      ],
+    },
+  },
+  {
     version: "1.3.1124",
     date: "2026-12-29",
     level: "menor",

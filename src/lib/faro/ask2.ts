@@ -40096,6 +40096,101 @@ export function canonCalendario(raw: string, lang: string, state: LedgerState, t
   return pregunta;
 }
 
+/* RELEVO DE CLAUDE · AGENDA (2026-12-28). Puerto de las manos de agenda
+ * de la base congelada de Claude (claude/agenda/manos.ts), que pasaron su
+ * segundo examen de la casa (ACTA-A8: español bien 35 contra 13 del motor,
+ * inglés 30 contra 8, neto +21 y +15, falsos 0; su costura corta de ventana
+ * de días —3 filas a otra pregunta— va declarada en el acta y no es de esta
+ * pieza). La pieza lee la ventana que viene, la persona que debe y el pago
+ * programado del libro, y reescribe a la pregunta canónica de la agenda;
+ * lo que no lee, no lo toca. Si calla, la original corre como siempre. La
+ * salida canónica, al reentrar, se reconoce y la pieza calla. */
+const AGE_SS: [string, string][] = [["domingo", "sunday"], ["lunes", "monday"], ["martes", "tuesday"], ["miercoles", "wednesday"], ["jueves", "thursday"], ["viernes", "friday"], ["sabado", "saturday"]], AGE_XS = AGE_SS.flat().join("|"), AGE_DI = { es: ["el domingo", "el lunes", "el martes", "el miércoles", "el jueves", "el viernes", "el sábado"], en: ["on Sunday", "on Monday", "on Tuesday", "on Wednesday", "on Thursday", "on Friday", "on Saturday"] };
+const AGE_NUM: Record<string, number> = { dos: 2, two: 2, tres: 3, three: 3, cuatro: 4, four: 4, cinco: 5, five: 5, siete: 7, seven: 7, diez: 10, ten: 10, quince: 15, fifteen: 15, treinta: 30, thirty: 30 }, AGE_XN = `\\d{1,2}|${Object.keys(AGE_NUM).join("|")}`;
+type AgeW = { es: string; en: string; dia?: number }; const AGE_RARO = "raro" as const;
+function ageVentana(t: string, hoy: string): { w: AgeW | null | typeof AGE_RARO; resto: string } { let w: AgeW | null | typeof AGE_RARO = null, c = 0; const H = Date.parse(hoy + "T00:00:00Z") / 864e5, sem = new Date(H * 864e5).getUTCDay(), pon = (x: AgeW | typeof AGE_RARO) => { w = c++ ? AGE_RARO : x; return " @w "; }, dia = (i: number): AgeW => ({ es: AGE_DI.es[i], en: AGE_DI.en[i], dia: i }); let s = ` ${t} `; const R = (r: string, f: (...g: string[]) => AgeW | typeof AGE_RARO) => { s = s.replace(new RegExp(` ${r}(?= )`, "g"), (...a: any[]) => pon(f(...a.slice(1, -2)))); };
+  R("(?:de |en |para )?(?:la semana que viene|la proxima semana|la otra semana|el mes que viene|el proximo mes|el otro mes)|(?:in |for )?next (?:week|month)", () => AGE_RARO); R("(?:de |para )?pasado manana|(?:for )?(?:the )?day after tomorrow", () => ({ es: "pasado mañana", en: "the day after tomorrow" })); R("(?:de |para )?manana|(?:for )?tomorrow", () => ({ es: "mañana", en: "tomorrow" })); R("(?:de |para |el dia de )?hoy|(?:for )?today", () => ({ es: "hoy", en: "today" }));
+  R("(?:de |en |para )?(?:lo que queda de |el resto de )?(?:esta|la) semana|(?:in |for |during )?(?:the rest of )?this week", () => ({ es: "esta semana", en: "this week" })); R("(?:(?:de|en|para) )?(?:(?:lo que queda|el resto|lo que falta) )?(?:de |del )?(?:este mes|mes)|(?:(?:de aqui )?a(?:ntes de)? |hasta )?(?:el )?fin de mes|(?:in |for |during )?(?:(?:the rest of|what's left of) )?(?:this month|the month)|(?:(?:between now and|from now to|until|till|by|before) )?(?:the )?end of (?:the |this )?month", () => ({ es: "este mes", en: "this month" }));
+  R(`(?:(?:de|en|dentro de|para) )?(?:los proximos |los siguientes )?(${AGE_XN}) (dias|semanas)|(?:(?:in|within|for|over) )?(?:the next |the coming )?(${AGE_XN}) (days|weeks)`, (a, u, b, v) => { const n = AGE_NUM[a ?? b] ?? +(a ?? b); return { es: `en ${n} ${/^(?:sem|week)/.test(u ?? v) ? "semanas" : "días"}`, en: `in ${n} ${/^(?:sem|week)/.test(u ?? v) ? "weeks" : "days"}` }; });
+  R(`(?:(?:de|para) )?(?:el |del |este )?(?:proximo )?(${AGE_XS})(?: que viene)?|(?:(?:on|for|this) )?(?:the )?(${AGE_XS})`, (a, b) => dia(AGE_SS.findIndex((x) => x.includes(a ?? b)))); R("(?:(?:de|para) )?(?:el |del )(?:dia )?(\\d{1,2})(?! de)|(?:on |for |by )?the (\\d{1,2})(?:st|nd|rd|th)", (a, b) => { const D = +(a ?? b); for (let k = 0; k < 7; k++) if (new Date((H + k) * 864e5).getUTCDate() === D) return dia((sem + k) % 7); return AGE_RARO; }); return { w, resto: s.replace(/\s+/g, " ").trim() }; }
+const AGE_COBRA = /\b(?:cobr(?:o|ar|arle|os|arles)|me (?:van a |va a |tienen que |tiene que )?(?:pagan?|pagar|devuelven?|devolver)|pagarme|devolverme|pays? me|paying me|paid back|collect\w*|owed to me|pay me)\b/, AGE_PAGA = /\b(?:pag(?:o|os|ar|arse)|venc\w*|cuotas?|recibos?|facturas?|cuentas?|cobra|cobran|bills?|pay|paying|payments?|due|charged|charges?|toca|cae)\b/;
+const AGE_VETO = /\b(?:puedo|can i|podre|alcanza|enough|afford|ya|already|pague|pagado|pago (?:hoy|ayer)|paid (?!back)|recuerda\w*|remind|cambia\w*|mueve\w*|move|change|sueldo|salario|paycheck|salary|conviene|deberia|should|pasa si|happens|si|if|gast\w+|spen[dt]\w*|subio|went|termin\w+|finish\w*|ayer|yesterday|pasad[oa]|last|despues|after|total|licencia|license|no|not|don't|hacer|do first|quien le|promedio|average|al mes|a month|did i)\b/;
+const AGE_CUANDO = /\b(?:cuando|que dia|que fecha|fecha|cuantos dias|when|when's|what day|what date|how many days|due date|due|date)\b/, AGE_PROX = /\b(?:proxim[oa]|siguiente|primer[oa]?|next|first|upcoming|viene|coming up|sigue)\b/, AGE_CUANTO = /\b(?:cuanto|suman|how much|add up|total)\b/;
+const AGE_VOC = new Set(`until till @w @i @d @gasto a al algo alguien ahora cae caen cobra cobran cobrar cobrarle cobro cobros cual cuales cuando cuanto cuantos cuentas cuenta cuota cuotas de debo del deudas dia dias el en es esa eso esta faltan falta factura facturas fecha hay la las lo los llega llegan me mi mis nos otro pagar pagan paga pago pagos para pendiente pendientes pone por primera primero primer proxima proximo proximos que queda quedan quien quienes recibo recibos se siguiente son suma suman tengo tiene tienen toca tocan todavia un una va van vence vencen vencer vencerse vencimiento vencimientos ver viene vienen y cobrarles pagarme devolver devuelve devolverme cosas sigue cobranza
+ all am and any anything are back be bill bills by can charged charge charges collect collecting collection collections come comes coming date day days do does due falls fall for from get gets got has have hit hits how i i'm is it land lands left many me money my need needs next on one or owed pay paying payment payments pays pending person scheduled something still the there to up upcoming us what what's when when's which who who's will with of that much add in say`.split(/\s+/).filter(Boolean));
+const ageLimpio = (q: string) => cargoPliega(q).replace(/’/g, "'").replace(/[¿?¡!.,;:«»"()]+/g, " ").replace(/\s+/g, " ").trim();
+const ageLlano = (q: string) => { const t = ageLimpio(q); return (t + " ").replace(CARGO_RODEO, "").trim() || t; };
+function ageRaras(resto: string): string[] { return resto.split(" ").filter((w) => w && !AGE_VOC.has(w)); }
+export function canonAgenda(raw: string, lang: string, state: LedgerState, today: string): string | null {
+  const t = ageLlano(raw), es = lang === "es";
+  if (/\$/.test(raw)) return null;
+  if (/(?:pag|cobr)[óé](?!\p{L})|\bme pago\b/iu.test(raw)) return null;
+  /* DEVOLUCIÓN DE LA CASA, EN LA CURA (2026-12-28): «let me know when…» no
+   * pregunta: pide un aviso, y el examen sellado la deja fuera. La pieza
+   * cede esa forma entera; las demás son suyas. */
+  if (/^let me know\b/.test(ageLimpio(raw))) return null;
+  /* TRES DEVOLUCIONES DE LA CASA, EN LA CURA (2026-12-28), una por cerca:
+   * «cuando me toca pagar» con su pago lo oye el calendario de la casa, que
+   * trae el día de la semana; «qué día cae el N» con el día a secas también
+   * es del calendario (con concepto nombrado, la forma sí es de la agenda);
+   * y «qué pago primero» es el orden de vencimiento de las deudas, no el
+   * próximo pago de la agenda («qué viene primero por pagar» sí es suyo). */
+  if (/\bcuando me toca pagar\b/.test(t)) return null;
+  if (/\bque dia cae el (?:dia )?\d/.test(t)) return null;
+  if (/\bpago primero\b/.test(t) && !/\bviene\b/.test(t)) return null;
+  /* DEVOLUCIÓN DE CANON (su corrida entera sobre la pieza compuesta,
+   * 2026-12-29): dos tomas contra respuestas fijadas de la Casa. (1) Las
+   * formas de horizonte de pagos sin día nombrado —«los próximos N días»,
+   * «en un mes», «next N days» y sus hermanas de plazo en los dos
+   * idiomas— las sirve la puerta de tiempo de la Casa con su frase fijada
+   * («próximos 15 días», «En 1 mes», «next 15 days»); la pieza las
+   * reescribía a la suya («En 15 días», «En lo que queda del mes») y
+   * rompía la fijada. Las cede enteras: la pieza habla cuando la frase
+   * nombra la semana o un día, que es su examen. (2) La pregunta pelada
+   * de cuánto se recibe o se cobra al mes es de la historia del ingreso,
+   * no de la agenda; la pieza la tomaba porque su ventana se comía el
+   * «mes» de «al mes» y el veto llegaba tarde. */
+  if (!new RegExp(`\\b(?:${AGE_XS})\\b`).test(t) && !/\b(?:esta semana|este mes|this week|this month)\b/.test(t) && (new RegExp(`\\b(?:${AGE_XN}) (?:dias|semanas|days|weeks)\\b`).test(t) || /\b(?:en un mes|in (?:a|one) month)\b/.test(t))) {
+    /* ADJUDICACIÓN DE CANON sobre el alcance (2026-12-29), con su sonda
+     * sobre el árbol sin la pieza: la regla de la casa para toda cesión
+     * es ceder lo que la Casa ya sirve y quedarse lo que la Casa deja en
+     * silencio, porque ahí la respuesta de la pieza es servicio y no
+     * toma. Del lado de cobro, la Casa ya sirve solo dos formas: «qué
+     * cobros tengo en <plazo>» (su familia agenda propia) y «what
+     * charges do I have in <term>» (familia cargo); esas dos y sus
+     * hermanas de plazo se ceden. El resto del lado de cobro se queda:
+     * «qué me cobran en…» y «what do I get paid in…», donde la Casa
+     * calla hoy. El lado de pagos cede entero, como se entregó. */
+    if (/\b(?:cobros tengo|charges (?:do|did) i have)\b/.test(t)) return null;
+    if (AGE_COBRA.test(t) || /\b(?:cobran|cobra|cobros|charges?|get paid|pays? me|pay me|me pagan|me van a pagar)\b/.test(t)) {
+      /* lado de cobro o cargo sin la forma servida: se queda */
+    } else return null;
+  }
+  if (/^(?:cuanto|cuanta|how much)\b/.test(t) && /\b(?:recib\w*|cobr\w*|gan\w*|entr\w*|me pagan|do i (?:get|receive|earn|make)|i (?:get|receive|earn|make)|am i (?:paid|getting))\b/.test(t) && /\b(?:al mes|por mes|mensual\w*|a month|per month|monthly)\b/.test(t)) return null;
+  const V = ageVentana(t, today); if (V.w === AGE_RARO) return null;
+  let s = V.resto, quien: string | null = null, prog: string | null = null;
+  const pl = (x: string) => x.normalize("NFD").replace(/\p{Mn}/gu, "").toLowerCase();
+  for (const p of lentOf(state)) { const n = pl(p.person); if (new RegExp(`\\b${n}\\b`).test(s)) { if (quien) return null; quien = p.person; s = s.replace(new RegExp(`\\b${n}\\b`, "g"), "@d"); } }
+  const P = new Set<string>(); for (const m of Object.values(state.months ?? {}) as any[]) for (const l of m.lines) if (l.recurring && l.nextDue && l.nextDue >= today && String(l.kind).startsWith("expense")) P.add(l.concept);
+  for (const cn of [...P].sort((a, b) => b.length - a.length)) { const n = pl(cn); if (new RegExp(`\\b${n}\\b`).test(s)) { if (prog) return null; prog = cn; s = s.replace(new RegExp(`(?:\\b(?:el|la|los|las|lo de|the|my|mi) )?\\b${n}\\b`, "g"), "@i"); } }
+  if (AGE_VETO.test(s)) return null;
+  if (!prog && !quien) { const h = cargoHalla(s, cargoDelLibro(state)); if (h) { if (!P.has(h.n.nombre)) return null; prog = h.n.nombre; s = h.resto.replace(/@gasto/g, "@i"); } }
+  if (ageRaras(s).length) return null;
+  if (/\d/.test(s)) return null;
+  const cobra = AGE_COBRA.test(s) || !!quien, paga = AGE_PAGA.test(s);
+  if (!cobra && !paga && !prog) return null;
+  const w = V.w as AgeW | null;
+  let pregunta: string | null = null;
+  if (quien) { if (w || prog || !AGE_CUANDO.test(s) || !AGE_COBRA.test(s)) return null; pregunta = es ? `¿Cuándo me paga ${quien}?` : `When will ${quien} pay me back?`; }
+  else if (prog) { if (w || AGE_CUANTO.test(s) || !(AGE_CUANDO.test(s) || AGE_PROX.test(s)) || AGE_COBRA.test(s)) return null; pregunta = es ? `¿Cuándo vence ${prog.toLowerCase()}?` : `When is ${prog.toLowerCase()} due?`; }
+  else if (AGE_CUANTO.test(s) && !/\bcuantos dias\b/.test(s)) { if (cobra || w?.es !== "este mes") return null; pregunta = es ? "¿Cuánto tengo que pagar este mes?" : "How much do I have to pay this month?"; }
+  else if (!w) { if (!AGE_PROX.test(s)) return null; pregunta = es ? `¿Cuál es mi próximo ${cobra ? "cobro" : "pago"}?` : `What's my next ${cobra ? "collection" : "payment"}?`; }
+  else { if (/\b(?:cuando|when|debo|deudas)\b/.test(s)) return null; pregunta = cobra ? (es ? `¿Qué cobro ${w.es}?` : `What do I have to collect ${w.en}?`) : w.dia !== undefined ? (es ? `¿Qué me toca pagar ${w.es}?` : `What do I have to pay ${w.en}?`) : es ? `¿Qué vence ${w.es}?` : `What's due ${w.en}?`; }
+  if (!pregunta) return null;
+  if (ageLlano(pregunta) === ageLlano(raw)) return null;
+  return pregunta;
+}
+
 export function canonAsesor(raw: string): string | null {
   const f = foldQ(raw).replace(/[¿¡]/g, "").replace(/\s+/g, " ").trim();
   for (const [re, to] of CANON_ASESOR) {
@@ -40313,6 +40408,17 @@ function answerBankQuestionCasa(
     if (cl) {
       const rcl = answerBankQuestion(state, key, lang, names, cl, parseCtx, today, pin, mode, learned, convo, askFrame, self);
       if (rcl.kind !== "unknown") return rcl;
+    }
+  }
+  /* RELEVO DE CLAUDE · AGENDA (2026-12-28): la frase de la agenda corre en
+   * su forma canónica por la misma puerta; si esa no contesta, la original
+   * corre como siempre. Una vuelta sola. Al componer, este enganche va
+   * detrás del de calendario, en el orden de llegada. */
+  {
+    const ag = canonAgenda(raw, lang, state, today);
+    if (ag) {
+      const rag = answerBankQuestion(state, key, lang, names, ag, parseCtx, today, pin, mode, learned, convo, askFrame, self);
+      if (rag.kind !== "unknown") return rag;
     }
   }
   const mem = memoryAnswer(state, lang, raw, today);
