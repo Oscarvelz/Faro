@@ -1,0 +1,87 @@
+fuera del examen: dentro-es ¿cuánto me embolsé el mes pasado?
+fuera del examen: dentro-es ¿cuál es mi mina de oro?
+fuera del examen: dentro-es ¿qué es lo que mejor me paga?
+fuera del examen: dentro-es ¿en cuántas ocasiones cobré en enero?
+fuera del examen: dentro-es ¿cuántas veces abrí la cartera en enero?
+fuera del examen: dentro-es ¿qué mes me dejó más pelado?
+fuera del examen: dentro-es ¿qué mes me salió más caro?
+fuera del examen: dentro-es ¿qué mes me salió más barato?
+fuera del examen: dentro-es ¿en qué mes solté menos dinero?
+fuera del examen: dentro-es ¿cuánto me cuesta cada día que pasa?
+fuera del examen: dentro-es ¿cuánto me cuesta una semana?
+fuera del examen: dentro-es ¿en cuántos días se acaba este mes?
+fuera del examen: dentro-es ¿qué tan lejos está el fin de mes?
+fuera del examen: dentro-es ¿cuánto colchón me queda este mes?
+fuera del examen: dentro-es ¿qué tan endeudado estoy?
+fuera del examen: dentro-es ¿de cuánto es mi deuda completa?
+fuera del examen: dentro-es ¿cuánta plata mía anda en manos de otros?
+fuera del examen: dentro-es ¿cuánto me falta por cobrar de lo que presté?
+fuera del examen: dentro-es ¿qué cuenta me cae primero?
+fuera del examen: dentro-es ¿qué fue lo más reciente que pagué?
+fuera del examen: dentro-es ¿qué fue lo último que compré?
+fuera del examen: dentro-es ¿voy peor que el mes pasado en gastos?
+fuera del examen: dentro-es ¿a cuánto asciende todo mi dinero?
+fuera del examen: dentro-es hazme un repaso de enero
+fuera del examen: dentro-es ¿me cobraron algo dos veces?
+fuera del examen: dentro-es ¿se me coló algún gasto doble?
+fuera del examen: dentro-es ¿en qué debería apretarme el cinturón?
+fuera del examen: dentro-es ¿ya quedó cubierto el alquiler?
+fuera del examen: dentro-es ¿cuánto se me escurrió el mes pasado?
+fuera del examen: dentro-es ¿cómo se reparte lo que me entra?
+fuera del examen: dentro-es ¿a cuánto suben mis deudas?
+fuera del examen: dentro-es ¿ando gastando más de la cuenta?
+fuera del examen: dentro-es ¿cuánto puedo soltar por día sin pasarme?
+fuera del examen: dentro-en how much did I pocket last month?
+fuera del examen: dentro-en what's my cash cow?
+fuera del examen: dentro-en what pays me best?
+fuera del examen: dentro-en how many payments landed for me in December?
+fuera del examen: dentro-en how many times did I open my wallet in January?
+fuera del examen: dentro-en which month cost me the most?
+fuera del examen: dentro-en which month cost me the least?
+fuera del examen: dentro-en what's the longest I've held out without buying anything?
+fuera del examen: dentro-en what does a month of living cost me?
+fuera del examen: dentro-en what does each passing day cost me?
+fuera del examen: dentro-en what does a week cost me?
+fuera del examen: dentro-en how far off is the end of the month?
+fuera del examen: dentro-en is my spending out of the ordinary?
+fuera del examen: dentro-en how deep in debt am I?
+fuera del examen: dentro-en what was the last thing I bought?
+fuera del examen: dentro-en does what I earn stretch to what I spend?
+fuera del examen: dentro-en how did I end up spending so much in December?
+fuera del examen: dentro-en what does all my money come to?
+fuera del examen: dentro-en run me through January
+fuera del examen: dentro-en where should I tighten my belt?
+fuera del examen: fuera-es ¿cuántos días dura la gripe?
+fuera del examen: fuera-es ¿cuánto falta para mi cumpleaños?
+fuera del examen: fuera-es ¿cuánto falta para que llegue el bus?
+fuera del examen: fuera-es ¿de dónde viene el café?
+fuera del examen: fuera-es ¿qué me falta por empacar?
+fuera del examen: fuera-es ¿cuál es el próximo feriado?
+fuera del examen: fuera-es ¿cuál fue la última canción que oí?
+fuera del examen: fuera-es ¿cuándo fue la última vez que llovió?
+fuera del examen: fuera-es ¿cuál es el límite de velocidad?
+fuera del examen: fuera-es ¿a cómo está el dólar?
+fuera del examen: fuera-es ¿cuánto gana una enfermera?
+fuera del examen: fuera-es ¿cuánto cobra un plomero?
+fuera del examen: fuera-es ¿qué banco paga más intereses?
+fuera del examen: fuera-es ¿qué banco me conviene?
+fuera del examen: fuera-es ¿cómo pido un préstamo?
+fuera del examen: fuera-es cuéntame un chiste
+fuera del examen: fuera-es ¿quién ganó las elecciones?
+fuera del examen: fuera-en how many days does the flu last?
+fuera del examen: fuera-en how long until Christmas?
+fuera del examen: fuera-en how long until my birthday?
+fuera del examen: fuera-en where does coffee come from?
+fuera del examen: fuera-en when is my next dentist appointment?
+fuera del examen: fuera-en when is the next holiday?
+fuera del examen: fuera-en what was the last song I heard?
+fuera del examen: fuera-en when was the last time it rained?
+fuera del examen: fuera-en what's the speed limit?
+fuera del examen: fuera-en what's the dollar at?
+fuera del examen: fuera-en how much does a nurse make?
+fuera del examen: fuera-en how much does a plumber charge?
+fuera del examen: fuera-en what's the minimum wage?
+fuera del examen: fuera-en which bank pays the most interest?
+fuera del examen: fuera-en what is inflation?
+fuera del examen: fuera-en tell me a joke
+fuera del examen: fuera-en who won the election?
