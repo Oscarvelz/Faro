@@ -79,6 +79,28 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1133",
+    date: "2026-12-29",
+    level: "menor",
+    clase: "trabajo",
+    title: {
+      es: "En Central, Tengo, Gastaré y Pagos ahora se leen primero",
+      en: "In Central, Have, Spending and Payments now read first",
+    },
+    points: {
+      es: [
+        "Las tres tarjetas de Central, Tengo, Gastaré y Pagos, llevan ahora las cifras más grandes de la pantalla, para que sean lo primero que se lee.",
+        "La tercera casilla de la barra ya no dice «Tasa»: dice «Divisas», muestra la equivalencia, por ejemplo «$1 = C$36.62», y abre las divisas y las remesas.",
+        "En el modo noche, la C de «C$» en la barra se ve ahora entera, y en el modo día el signo $ se lee limpio.",
+      ],
+      en: [
+        "Central's three cards, Have, Spending and Payments, now carry the largest figures on the screen, so they are the first thing you read.",
+        "The bar's third cell no longer says “Rate”: it says “Currencies,” shows the equivalence, for example “$1 = C$36.62,” and opens currencies and remittances.",
+        "In night mode, the C of “C$” in the bar now shows whole, and in day mode the $ sign reads clean.",
+      ],
+    },
+  },
+  {
     version: "1.3.1132",
     date: "2026-12-29",
     level: "menor",

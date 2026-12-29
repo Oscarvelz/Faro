@@ -169,7 +169,27 @@ html[data-theme="tron"], html[data-theme="tron"] body { overflow-x: clip; }
   box-shadow: inset 0 -2px 0 #3fd6f5, 0 6px 16px -8px rgba(63, 214, 245, .6);
 }
 [data-theme="tron"] .desk-bar em { color: #8fd8ea; letter-spacing: .16em; }
-[data-theme="tron"] .desk-bar strong { color: #f2fdff; text-shadow: 0 0 10px rgba(63, 214, 245, .65); }
+[data-theme="tron"] .desk-bar strong { color: #f2fdff; text-shadow: none; }
+/* La Tasa, dato de referencia también en Tron (Oscar, 2026-12-28):
+   un escalón menor, tinta gris azulada y sin resplandor, para que
+   no compita con el dinero del mes. */
+[data-theme="tron"] .desk-bar [data-anchor="desk-rate"] strong { font-size: 0.88rem; font-weight: 500; color: #8fb1bb; text-shadow: none; }
+/* La barra lee al mismo tamaño en los dos temas (Oscar, 2026-12-29):
+   en Tron la cifra se dibuja en Exo 2 (la --font-serif del tema) con
+   el 600 de .num, y al mismo rem se leía más grande que la
+   Newsreader de los temas claros. Medido con las fuentes reales:
+   glifo de «C$0» a 18.72px, Newsreader 17.0px contra Exo 2 18.0px.
+   La barra baja un paso (×0.94) y al 550 de los temas claros; la
+   letra y el brillo de Tron quedan. */
+[data-theme="tron"] .desk-bar strong { font-weight: 700; -webkit-text-stroke: 0.4px currentColor; }
+/* La C plena (Oscar, 2026-12-29): la C de Exo 2 sale en chaflán a estos
+   tamaños: a su espalda baja le falta el tuco de la curva. La C del signo
+   de córdoba en la barra se compone en Outfit, cuya C es curva entera;
+   el resto de la cifra sigue en Exo 2. */
+[data-theme="tron"] .desk-bar .cur-c { font-family: "Outfit", "Exo 2", sans-serif; font-weight: 600; }
+/* La flechita de la puerta en el cian de la casa (Oscar, 2026-12-29:
+   con el --faint del tema se perdía en el fondo oscuro). */
+[data-theme="tron"] .desk-bar .rate-chev { color: #8fd8ea; opacity: 1; }
 [data-theme="tron"] .desk-bar strong.bad { color: #ff4d42; text-shadow: 0 0 10px rgba(255, 42, 42, .6); }
 
 html[data-theme="tron"] .lens {
@@ -412,7 +432,7 @@ html[data-theme="tron"][data-hidden] *, html[data-theme="tron"][data-hidden] *::
 
 /* Savings gauges: dark slots that fill with their own light. */
 [data-theme="tron"] .save-seg b { background: #02070a !important; box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--seg) 55%, transparent), inset 0 -2px 0 var(--seg), 0 0 8px -2px var(--seg) !important; }
-[data-theme="tron"] .save-seg b i { background: linear-gradient(180deg, color-mix(in oklab, white 25%, var(--seg)), var(--seg)) !important; box-shadow: 0 0 10px var(--seg); }
+[data-theme="tron"] .save-seg b i { background: linear-gradient(180deg, color-mix(in oklab, white 25%, var(--seg)), var(--seg)) !important; box-shadow: 0 0 5px var(--seg); }
 [data-theme="tron"] .save-seg .num { color: #f2fdff; }
 
 /* C$100 grid: lit tiles in each category's own color; what's left is an empty, outlined slot. */
@@ -510,7 +530,7 @@ html[data-theme="tron"][data-hidden] *, html[data-theme="tron"][data-hidden] *::
     var(--t-steel);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), 0 14px 28px -18px rgba(0, 0, 0, .9);
 }
-[data-theme="tron"] .save-band .save-name :is(h2, h2 button, .save-word) { font-family: var(--t-display); font-weight: 600; text-transform: uppercase; letter-spacing: .12em; font-size: 1.2rem; color: #eafbff; text-shadow: 0 0 12px rgba(63, 214, 245, .45); }
+[data-theme="tron"] .save-band .save-name :is(h2, h2 button, .save-word) { font-family: var(--t-display); font-weight: 600; text-transform: uppercase; letter-spacing: .12em; font-size: 1.02rem; color: #eafbff; text-shadow: 0 0 12px rgba(63, 214, 245, .22); }
 [data-theme="tron"] .save-band .save-tools strong.num { color: #f2fdff; text-shadow: 0 0 10px rgba(63, 214, 245, .55); }
 [data-theme="tron"] .save-band .save-tools em { color: #ffc070; font-style: normal; letter-spacing: .02em; }
 [data-theme="tron"] .save-band .bank-tap {
@@ -1214,7 +1234,7 @@ html[data-hidden] .line-edit::before, html[data-hidden] .line-edit::after { anim
     radial-gradient(80% 60% at 50% 0%, color-mix(in oklab, var(--sav) 9%, transparent), transparent 70%),
     var(--t-steel);
 }
-[data-theme="tron"] .sav-scope .save-name :is(h2, h2 button, .save-word) { color: #f6f0ff; text-shadow: 0 0 12px color-mix(in oklab, var(--sav) 60%, transparent); }
+[data-theme="tron"] .sav-scope .save-name :is(h2, h2 button, .save-word) { color: #f6f0ff; text-shadow: 0 0 12px color-mix(in oklab, var(--sav) 35%, transparent); }
 [data-theme="tron"] .sav-scope .save-word.is-gold { color: #f6f0ff; text-shadow: 0 0 14px color-mix(in oklab, var(--sav) 80%, transparent); }
 [data-theme="tron"] .sav-scope .save-tools strong.num { text-shadow: 0 0 10px color-mix(in oklab, var(--sav) 65%, transparent); }
 [data-theme="tron"] .sav-scope .bank-tap {

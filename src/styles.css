@@ -664,7 +664,7 @@ html[data-theme="cyberpunk"] .bank-sign.is-on:not(.is-save) { background: #3a2c1
 .save-seg.is-on { background: color-mix(in oklab, var(--seg, var(--accent)) 42%, transparent); border-color: var(--seg, var(--accent)); box-shadow: 0 0 0 1px var(--seg, var(--accent)), 0 8px 22px -10px var(--seg, var(--accent)); }
 .save-seg.is-on strong { color: var(--seg, var(--accent)); }
 .save-seg:active { transform: scale(0.98); }
-.save-seg b { display: block; height: 28px; border-radius: 8px; background: linear-gradient(180deg, color-mix(in oklab, white 55%, var(--seg, var(--accent))), color-mix(in oklab, var(--seg, var(--accent)) 42%, var(--surface))); position: relative; overflow: hidden; box-shadow: inset 0 -2px 0 color-mix(in oklab, var(--seg, var(--accent)) 70%, transparent); }
+.save-seg b { display: block; height: 20px; border-radius: 8px; background: linear-gradient(180deg, color-mix(in oklab, white 55%, var(--seg, var(--accent))), color-mix(in oklab, var(--seg, var(--accent)) 42%, var(--surface))); position: relative; overflow: hidden; box-shadow: inset 0 -2px 0 color-mix(in oklab, var(--seg, var(--accent)) 70%, transparent); }
 .save-seg.is-on b { background: linear-gradient(180deg, color-mix(in oklab, white 28%, var(--seg, var(--accent))), color-mix(in oklab, var(--seg, var(--accent)) 78%, var(--surface))); }
 .save-seg b i { position: absolute; left: 0; right: 0; bottom: 0; background: linear-gradient(180deg, color-mix(in oklab, white 30%, var(--seg, var(--accent))), var(--seg, var(--accent))) !important; }
 .save-ledger.is-manage.is-folded { cursor: pointer; }
@@ -897,13 +897,15 @@ html:is([data-theme="oscuro"], [data-theme="oled"], [data-theme="naturaleza"], [
 
 .lens-wrap { position: relative; min-width: 0; display: grid; }
 .lens-wrap > .lens { width: 100%; height: 100%; min-width: 0; min-height: 100%; padding: 8px 10px 8px; border-radius: 18px; align-content: stretch; grid-template-rows: auto minmax(0, 1fr) auto; gap: 2px; }
-.lens .lens-value { font-size: clamp(0.86rem, 10.7cqi, 1.06rem); letter-spacing: -0.04em; line-height: 1; align-self: center; }
+.lens .lens-value { font-size: clamp(1.5rem, 24cqi, 1.8rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1; align-self: center; justify-self: start; }
+.lens .lens-value.is-mid { font-size: clamp(1.3rem, 20cqi, 1.5rem); font-weight: 650; }
+.lens .lens-value.is-long { font-size: clamp(1.25rem, 19cqi, 1.45rem); font-weight: 650; }
 .lens .lens-kicker { font-size: 0.67rem; }
-.lens-wrap > .lens .lens-note { display: block; max-width: none; align-self: end; margin: 0; padding: 0 26px 1px 0; font-size: 0.58rem; line-height: 1.15; }
+.lens-wrap > .lens .lens-note { display: block; max-width: none; align-self: end; margin: 0; padding: 0 34px 1px 0; font-size: 0.58rem; line-height: 1.15; }
 .lenses { align-items: stretch; }
 .lens-wrap { height: 100%; align-self: stretch; }
-.lenses .lens { min-height: 4.89rem; height: 100%; padding: 8px 10px 8px; border-radius: 18px; align-content: stretch; grid-template-rows: auto minmax(0, 1fr) auto; gap: 2px; }
-.lenses > .lens { height: auto; min-height: 4.89rem; }
+.lenses .lens { min-height: 5.7rem; height: 100%; padding: 8px 10px 8px; border-radius: 18px; align-content: stretch; grid-template-rows: auto minmax(0, 1fr) auto; gap: 2px; }
+.lenses > .lens { height: auto; min-height: 5.7rem; }
 .lenses .lens.is-debt .lens-note { align-self: end; font-size: 0.573rem; line-height: 1.15; padding-bottom: 1px; margin-bottom: 0; }
 .lens-corner { right: 8px; bottom: 8px; width: 22px; height: 22px; min-width: 22px; }
 .lens-wrap:has(.is-have) .lens-corner { box-shadow: 0 0 0 2px color-mix(in oklab, #8aab9a 42%, transparent); }
@@ -911,11 +913,11 @@ html:is([data-theme="oscuro"], [data-theme="oled"], [data-theme="naturaleza"], [
 .lens .lens-kicker { display: flex; align-items: center; gap: 4px; }
 .lens .lens-mark { display: inline-grid; place-items: center; }
 .lens .lens-note { color: var(--muted); font-size: 0.72rem; line-height: 1.25; white-space: nowrap; }
-.lens-corner { position: absolute; right: 7px; bottom: 7px; z-index: 2; width: 22px; height: 22px; min-width: 22px; padding: 0; border: 0; border-radius: 999px; display: grid; place-items: center; font: inherit; font-size: 1rem; line-height: 1; font-weight: 650; transition: box-shadow .22s ease; }
+.lens-corner { position: absolute; right: 4px; bottom: 8px; z-index: 2; width: 30px; height: 30px; min-width: 30px; padding: 0; border: 0; border-radius: 999px; display: grid; place-items: center; font: inherit; font-size: 1.15rem; line-height: 1; font-weight: 650; transition: box-shadow .22s ease; }
 .lens-corner.is-plus { background: #1b6b48; color: #f4fbf6; }
-.lens-corner.is-minus { background: #8a5a2b; color: #fff8ee; }
-.lens-corner.is-cobro { background: linear-gradient(180deg, #e0918a, #8e3029); color: #fff6f5; }
-.lens-corner.is-cobro svg { width: 13px; height: 13px; }
+.lens-corner.is-minus { background: #b8860b; color: #fff8ee; }
+.lens-corner.is-cobro { background: #8e3029; color: #fff6f5; }
+.lens-corner.is-cobro svg { width: 15px; height: 15px; }
 .lens-wrap:has(.is-debt) .lens-corner { box-shadow: 0 0 0 2px color-mix(in oklab, #c98a82 42%, transparent); }
 .lens-corner[aria-pressed="true"] { outline: none; }
 .lens-wrap:has(.is-have) .lens-corner[aria-pressed="true"] { box-shadow: 0 0 0 2px #8aab9a, 0 0 12px color-mix(in oklab, #8aab9a 65%, transparent); }
@@ -1165,11 +1167,53 @@ html:is([data-theme="oscuro"], [data-theme="oled"], [data-theme="naturaleza"], [
 .stat-fold.is-shut > .stat-tile > :not(:first-child) { display: none; }
 .stat-fold > .card > .stat-head, .stat-fold > .card > h2 { padding-right: 56px; }
 
-.desk-bar { grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.7fr) minmax(0, 1fr); gap: 6px; padding: 10px 14px 9px; align-items: end; border-radius: 18px; }
+.desk-bar { grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.7fr) minmax(0, 1fr); gap: 6px; padding: 5px 12px 4px; align-items: end; border-radius: 12px; }
 .desk-bar span, .desk-bar button { display: grid; gap: 2px; min-width: 0; min-height: 0; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; }
+.desk-bar strong .cur-c, .desk-bar strong .cur-s { display: inline; }
+html:is([data-theme="claro"], [data-theme="lino"], [data-theme="costa"], [data-theme="marfil"], [data-theme="niebla"], [data-theme="piedra"]) .desk-bar .cur-s { font-family: "Outfit", var(--font-serif); font-weight: 400; }
 .desk-bar em { font-size: 0.64rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 650; }
-.desk-bar strong { font-size: clamp(1.05rem, 4.8vw, 1.26rem); font-weight: 550; letter-spacing: -0.03em; line-height: 1.05; overflow: hidden; white-space: nowrap; }
-.desk-bar { box-shadow: inset 0 1px 0 color-mix(in oklab, white 70%, transparent), 0 8px 18px color-mix(in oklab, var(--fg) 5%, transparent); }
+.desk-bar strong { font-size: clamp(1.05rem, 4.8vw, 1.26rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; overflow: hidden; white-space: nowrap; }
+.desk-bar { box-shadow: inset 0 1px 0 color-mix(in oklab, white 70%, transparent), 0 4px 10px color-mix(in oklab, var(--fg) 4%, transparent); }
+/* JERARQUÍA DE CENTRAL (Oscar, 2026-12-28, primera pasada): las
+   tres tarjetas del flujo (Tengo · Gastaré · Pagos) son el motor
+   del mes y mandan sobre la barra de contexto y sobre Ahorros.
+   Aquí va lo genérico de la pasada: una sola sombra suave para
+   las tres, el borde inferior grueso en su tono, la Tasa bajada
+   a dato de referencia (un escalón y tinta gris) y las olas de
+   Ahorros más bajas y menos saturadas. Las cifras suben en la
+   regla de .lens-value y los temas claros llevan su tinte y su
+   sombra en sus propios bloques. */
+.lenses .lens { box-shadow: 0 8px 20px color-mix(in oklab, var(--fg) 6%, transparent); }
+.lenses .lens.is-have { background: color-mix(in oklab, var(--accent) 34%, var(--surface)); border-bottom: 3px solid var(--accent); }
+.lenses .lens.is-spend { background: color-mix(in oklab, var(--warn) 13%, var(--surface)); border-bottom: 3px solid color-mix(in oklab, var(--warn) 65%, var(--line)); }
+.lenses .lens.is-debt { border-bottom-width: 3px; }
+.lenses .lens.is-debt.tone-warn { background: color-mix(in oklab, var(--warn) 18%, var(--surface)); }
+.lenses .lens.is-debt.tone-bad { background: color-mix(in oklab, var(--bad) 16%, var(--surface)); }
+.lens-corner svg { width: 16px; height: 16px; }
+.desk-bar [data-anchor="desk-rate"] strong { font-size: 0.88rem; font-weight: 500; color: var(--muted); letter-spacing: -0.03em; }
+.desk-bar .rate-head svg { opacity: 0.75; }
+.desk-bar [data-anchor="desk-rate"] { position: relative; background: color-mix(in oklab, var(--accent) 5%, transparent); grid-template-rows: auto 1fr; align-self: stretch; }
+.desk-bar .rate-chev { color: var(--faint); opacity: 0.85; pointer-events: none; flex: none; }
+/* La cifra y su flecha en fila, dentro del flujo (Oscar, 2026-12-29:
+   la flecha absoluta caía sobre la línea del borde y se leía comida;
+   en fila toma su propio espacio tras la cifra y no toca nada). La
+   fila entera baja los 2px de la barra; la cifra no se baja dos veces. */
+.desk-bar .rate-fig { display: inline-flex; align-items: center; gap: 5px; transform: translateY(2px); align-self: center; }
+.desk-bar .rate-fig strong { transform: none; }
+.desk-bar strong { transform: translateY(2px); }
+/* El distintivo asentado es el A, el más leve (fallo de Oscar,
+   2026-12-29, entre tres variantes): el velo del 5% sobre la celda
+   y la flecha junto a la cifra, en las reglas de arriba. Las
+   variantes B (rótulo como pastilla) y C (celda como tecla) se
+   mostraron y quedaron descartadas. */
+/* La puerta a las divisas (Oscar, 2026-12-29): la celda de la
+   tasa deja de leerse como un dato y se nombra como la puerta
+   que es — «Divisas», con la marca de cambio de la casa (⇄, la
+   misma de la moneda invitada) delante del nombre. La cifra
+   queda debajo como el hecho que invita a tocar. */
+.desk-bar button[data-anchor="desk-rate"] > em.rate-head { display: inline-flex; align-items: center; justify-content: flex-start; gap: 4px; }
+.desk-bar [data-anchor="desk-rate"] em { color: var(--faint); }
+.save-seg b.save-band { filter: saturate(0.78); }
 /* Etapa 4 (tres modos, E-1): «Puedes gastar hoy» — la banda hermana de la
  * barra del Desk: la etiqueta a la izquierda, la cifra a la derecha, y su
  * explicación (SourceNote) se abre al tocarla, como manda la ley del número. */
@@ -1185,7 +1229,7 @@ html[data-theme="costa"] .lens.is-have,
 html[data-theme="marfil"] .lens.is-have,
 html[data-theme="niebla"] .lens.is-have,
 html[data-theme="piedra"] .lens.is-have,
-html[data-theme="ion"] .lens.is-have { color: #163028; border-color: #8aab9a; border-width: 1.5px; border-radius: 18px; background: linear-gradient(165deg, #d5ebe1 0%, #eef6f2 34%, #ffffff 76%); box-shadow: none; }
+html[data-theme="ion"] .lens.is-have { color: #163028; border-color: #8aab9a; border-width: 1.5px 1.5px 3px; border-bottom-color: #4c8468; border-radius: 18px; background: linear-gradient(165deg, #aed6c2 0%, #d8ecdf 36%, #f2f8f4 78%); box-shadow: 0 8px 20px color-mix(in oklab, var(--fg) 7%, transparent); }
 html[data-theme="claro"] .lens.is-have .lens-kicker,
 html[data-theme="lino"] .lens.is-have .lens-kicker,
 html[data-theme="costa"] .lens.is-have .lens-kicker,
@@ -1213,7 +1257,7 @@ html[data-theme="costa"] .lens.is-spend,
 html[data-theme="marfil"] .lens.is-spend,
 html[data-theme="niebla"] .lens.is-spend,
 html[data-theme="piedra"] .lens.is-spend,
-html[data-theme="ion"] .lens.is-spend { color: #2a261e; border-color: #c6ae86; border-width: 1.5px; border-radius: 18px; background: linear-gradient(165deg, #f0e4cc 0%, #f8f3e8 34%, #ffffff 76%); box-shadow: none; }
+html[data-theme="ion"] .lens.is-spend { color: #2a261e; border-color: #c6ae86; border-width: 1.5px 1.5px 3px; border-bottom-color: #a37f3d; border-radius: 18px; background: linear-gradient(165deg, #ecd3a0 0%, #f6ead0 36%, #fbf7ec 78%); box-shadow: 0 8px 20px color-mix(in oklab, var(--fg) 7%, transparent); }
 html[data-theme="claro"] .lens.is-spend .lens-kicker,
 html[data-theme="lino"] .lens.is-spend .lens-kicker,
 html[data-theme="costa"] .lens.is-spend .lens-kicker,
@@ -1241,7 +1285,7 @@ html[data-theme="costa"] .lens.is-debt,
 html[data-theme="marfil"] .lens.is-debt,
 html[data-theme="niebla"] .lens.is-debt,
 html[data-theme="piedra"] .lens.is-debt,
-html[data-theme="ion"] .lens.is-debt { color: #163028; border-color: #6f9786; border-width: 1.5px; border-radius: 18px; background: linear-gradient(165deg, #e3eeea 0%, #f4f8f6 36%, #ffffff 78%); background-image: linear-gradient(165deg, #e3eeea 0%, #f4f8f6 36%, #ffffff 78%); box-shadow: none; }
+html[data-theme="ion"] .lens.is-debt { color: #163028; border-color: #b08a80; border-width: 1.5px 1.5px 3px; border-bottom-color: #a34a3e; border-radius: 18px; background: linear-gradient(165deg, #eccfc8 0%, #f6e8e2 36%, #fbf4f0 78%); background-image: linear-gradient(165deg, #eccfc8 0%, #f6e8e2 36%, #fbf4f0 78%); box-shadow: 0 8px 20px color-mix(in oklab, var(--fg) 7%, transparent); }
 html[data-theme="claro"] .lens.is-debt .lens-kicker,
 html[data-theme="lino"] .lens.is-debt .lens-kicker,
 html[data-theme="costa"] .lens.is-debt .lens-kicker,
@@ -1293,7 +1337,7 @@ html[data-theme="marfil"] .save-band,
 html[data-theme="niebla"] .save-band,
 html[data-theme="piedra"] .save-band,
 html[data-theme="ion"] .save-band { background: linear-gradient(180deg, #f3f7f4 0%, var(--surface) 42%); box-shadow: inset 0 1px 0 #fff; }
-.save-head h2 { font-size: 1.3rem; font-weight: 700; letter-spacing: -0.02em; }
+.save-head h2 { font-size: 1.12rem; font-weight: 650; letter-spacing: -0.02em; }
 .save-head em { justify-self: start; text-align: left; font-size: 0.74rem; }
 /* 1.3.408 (Oscar, 2026-11-22): las letras de las píldoras se veían más
    pequeñas de lo que debían — suben un poco (0.83 → 0.89rem), sin pasarse. */
@@ -1872,9 +1916,10 @@ html:is([data-theme="claro"], [data-theme="lino"], [data-theme="costa"], [data-t
 .bank-tap:active:after { animation: .52s cubic-bezier(.22, 1, .36, 1) bank-ripple; }
 @keyframes bank-ripple { 0% { opacity: .7; transform: translate(-50%, -50%) scale(.4); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(1); } }
 .save-name { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.save-name .ftip-btn { transform: translateY(-1.5px); }
 .save-head { align-items: center; }
 .save-name h2 { margin: 0; height: 36px; display: flex; align-items: center; line-height: 1; }
-.save-word { margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-family: var(--font-serif); font-size: 1.3rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
+.save-word { margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-family: var(--font-serif); font-size: 1.12rem; font-weight: 650; letter-spacing: -0.02em; line-height: 1; }
 .save-word.is-gold { color: #c4890a; text-shadow: 0 0 14px rgb(232 184 64 / 70%); }
 html:is([data-theme="oscuro"], [data-theme="oled"], [data-theme="naturaleza"], [data-theme="oceano"], [data-theme="sunset"], [data-theme="tinta"], [data-theme="bosque"], [data-theme="humo"], [data-theme="ion-noche"], [data-theme="tron"], [data-theme="cyberpunk"]) .save-word.is-gold { color: #f3e6c8; text-shadow: 0 0 16px rgb(243 230 200 / 42%); }
 .save-tools { flex-direction: column; align-items: flex-end; gap: 1px; }
@@ -2685,7 +2730,9 @@ html:is([data-theme="claro"], [data-theme="lino"], [data-theme="costa"], [data-t
   color: color-mix(in oklab, var(--accent) 82%, var(--fg));
 }
 /* slim spend meter under USADO */
-html:is([data-theme="claro"], [data-theme="lino"], [data-theme="costa"], [data-theme="marfil"], [data-theme="niebla"], [data-theme="piedra"]) .desk-bar > * { padding-bottom: 7px !important; }
+/* (Retirado el 2026-12-29 por orden de Oscar: el padding-bottom de 7px
+   solo en temas claros hacía la barra del día 8px más alta que la de
+   Tron; la barra del día baja a la altura de la de noche.) */
 html:is([data-theme="claro"], [data-theme="lino"], [data-theme="costa"], [data-theme="marfil"], [data-theme="niebla"], [data-theme="piedra"]) .desk-bar > :nth-child(2)::before,
 html:is([data-theme="claro"], [data-theme="lino"], [data-theme="costa"], [data-theme="marfil"], [data-theme="niebla"], [data-theme="piedra"]) .desk-bar > :nth-child(2)::after {
   content: ""; position: absolute; left: 12px; bottom: 0; height: 3px; border-radius: 3px; pointer-events: none;

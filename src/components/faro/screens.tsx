@@ -172,6 +172,22 @@ function outView(line: Line, view: (line: Line) => string): string {
   return line.amountMinor < 0 ? `+${view({ ...line, amountMinor: -line.amountMinor })}` : `−${view(line)}`;
 }
 
+/* La C del signo de córdoba y el signo $, en su propio tramo cada uno:
+   en Tron la C se compone en Outfit (curva entera) porque la C de Exo 2
+   sale en chaflán a tamaño de barra; en los temas de día el $ se compone
+   en Outfit porque el de Newsreader sale con púas a este tamaño
+   (Oscar, 2026-12-29). Fuera de esos temas los tramos no cambian nada. */
+function figC(s: string): ReactNode {
+  const wrapS = (p: string, kb: string): ReactNode => {
+    const ps = p.split("$");
+    if (ps.length === 1) return p;
+    return ps.map((q, j) => j === 0 ? q : <Fragment key={kb + j}><span className="cur-s">$</span>{q}</Fragment>);
+  };
+  const parts = s.split("C$");
+  if (parts.length === 1) return wrapS(s, "s");
+  return parts.map((p, i) => i === 0 ? wrapS(p, "a") : <Fragment key={i}><span className="cur-c">C</span><span className="cur-s">$</span>{wrapS(p, "b" + i)}</Fragment>);
+}
+
 function keepTail(label: string, glueShort = false) {
   const tail = label.replace(/ (\S{1,3})$/, "\u00a0$1");
   // Libros rows only: one-letter words ("o", "y") also travel with the word after them ("Bono / o pagos", never
@@ -1931,7 +1947,12 @@ function SourceNote({ label, title, meaning, formula, implication, children }: {
   );
 }
 
-/** Tasa (?) placed right after the "Tasa" label of the desk-bar button, measured so it follows any theme/font size. */
+/** La cifra del lente manda en su tarjeta: nace grande y solo
+    baja cuando su propio largo lo exige (la escalera de la casa:
+    la letra se achica, nunca se corta). */
+function lensLen(s: string): string { return s.length > 9 ? " is-long" : s.length > 6 ? " is-mid" : ""; }
+
+/** Divisas (?) placed right after the "Divisas" label of the desk-bar button, measured so it follows any theme/font size. */
 function RateHint() {
   const ref = useRef<HTMLSpanElement>(null);
   useLayoutEffect(() => {
@@ -3812,7 +3833,7 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
         <span data-anchor="desk-left">
           <em className="bar-head">{t("desk.bar.left")}<Hint topic="queda" className="is-bar" /></em>
           <button type="button" className="queda-fig" aria-label={t("desk.bar.left")} onClick={() => window.dispatchEvent(new CustomEvent("faro-queda"))}>
-            <strong className={`num ${(qf?.queda ?? summary.opportunity) < 0 ? "bad" : ""}`}>{fmt(qf?.queda ?? summary.opportunity)}</strong>
+            <strong className={`num ${(qf?.queda ?? summary.opportunity) < 0 ? "bad" : ""}`}>{figC(fmt(qf?.queda ?? summary.opportunity))}</strong>
           </button>
           {/* La doble lectura de la invitada (mapa F7): con la vista activa,
               la cifra grande va traducida y el original queda pequeño
@@ -3828,8 +3849,8 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
           if (window.matchMedia("(width >= 1100px)").matches && !document.querySelector(".app-frame.is-split")) window.dispatchEvent(new CustomEvent("faro-open", { detail: "money-aside" }));
           else setUi({ instruments: true, calcOpen: true });
         }}>
-          <em>{t("desk.bar.rate")}</em>
-          <strong className="num">C${formatRate(rate.rateE4)}</strong>
+          <em className="rate-head"><ArrowLeftRight size={11} aria-hidden />{t("desk.bar.rate")}</em>
+          <span className="rate-fig"><strong className="num">{figC(`$1 = C$${(rate.rateE4 / 10000).toFixed(2)}`)}</strong><ChevronRight className="rate-chev" size={12} aria-hidden /></span>
         </button>
         {/* The Tasa (?) cannot live inside the button; it is laid just after the button's own label (measured), so nothing moves. */}
         <RateHint />
@@ -3852,7 +3873,7 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
           <Hint topic="tengo" className="is-lens" group="lens" avoid=".lens-wrap .lens-kicker > span:last-child" />
           <button type="button" data-anchor="lens-have" className={`lens is-have${lens === "have" ? " is-picked" : ""}`} data-lens="have" aria-pressed={cardOn === "have"} onClick={() => focusLens("have")}>
             <span className="lens-kicker"><span className="lens-mark"><ArrowDownLeft className="size-3" /></span><span>{t("desk.have")}</span></span>
-            <span className="lens-value num">{fmt(summary.income)}</span>
+            <span className={"lens-value num" + lensLen(fmt(summary.income))}>{fmt(summary.income)}</span>
             <span className="lens-note">{t("desk.have.note")}</span>
           </button>
           <button type="button" data-anchor="desk-plus" className={`lens-corner is-plus${lowCorner("plus", "have") ? " is-low" : ""}`} aria-label={t("desk.addIn")} aria-pressed={quick === "in" || choose === "in"} style={(doorOf("in.swipe", "in") || gestureOf("in.swipe")) ? { touchAction: "none" } : undefined} {...corner("in")}>
@@ -3863,13 +3884,13 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
           <Hint topic="gastare" className="is-lens" group="lens" avoid=".lens-wrap .lens-kicker > span:last-child" />
           <button type="button" data-anchor="lens-spend" className={`lens is-spend${lens === "spend" ? " is-picked" : ""}`} data-lens="spend" aria-pressed={cardOn === "spend"} onClick={() => focusLens("spend")}>
             <span className="lens-kicker"><span className="lens-mark"><ArrowUpRight className="size-3" /></span><span>{t("desk.spend")}</span></span>
-            <span className="lens-value num">−{fmt(summary.expense)}</span>
-            {/* Ola 12 (BR12-5a): la cifra del lente es TODO lo que sale (su
-                tema «gastare» la define así y su lista focal lo confirma);
-                lo que la ley exige es que la MISMA pantalla nombre su
-                composición — cuando hay apartado, la nota lo dice con su
-                monto, para que nadie lea «gastado» lo que está guardado. */}
-            <span className="lens-note">{summary.savingsFlow > 0 ? t("desk.spend.note.saved").replace("{x}", fmt(summary.savingsFlow)) : t("desk.spend.note")}</span>
+            <span className={"lens-value num" + lensLen("−" + fmt(summary.expense))}>−{fmt(summary.expense)}</span>
+            {/* Ola 12 (BR12-5a): la cifra del lente es TODO lo que sale.
+                La nota queda simple por decisión de Oscar (2026-12-29):
+                «Sale este mes» siempre, sin nombrar el apartado — esa
+                composición es la historia de Ahorros y vive en su banda;
+                la fila héroe no se abarrota. */}
+            <span className="lens-note">{t("desk.spend.note")}</span>
           </button>
           <button type="button" data-anchor="desk-minus" className={`lens-corner is-minus${lowCorner("minus", "spend") ? " is-low" : ""}`} aria-label={t("desk.addOut")} aria-pressed={quick === "out" || choose === "out"} style={(doorOf("out.swipe", "out") || gestureOf("out.swipe")) ? { touchAction: "none" } : undefined} {...corner("out")}>
             <span aria-hidden>−</span>
@@ -3880,7 +3901,7 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
           <Hint topic="pagos" className="is-lens" group="lens" avoid=".lens-wrap .lens-kicker > span:last-child" />
           <button type="button" data-anchor="lens-debt" className={`lens is-debt tone-${summary.tone}${lens === "debt" ? " is-picked" : ""}`} data-lens="debt" aria-pressed={cardOn === "debt"} onClick={() => focusLens("debt")}>
             <span className="lens-kicker"><span className="lens-mark"><CreditCard className="size-3" /></span><span>{t("desk.debt")}</span></span>
-            <span className="lens-value num">{fmt(summary.debt)}</span>
+            <span className={"lens-value num" + lensLen(fmt(summary.debt))}>{fmt(summary.debt)}</span>
             <span className="lens-note">{t("desk.debt.note")}</span>
           </button>
           <button type="button" data-anchor="desk-cobro" className={`lens-corner is-cobro${lowCorner("cobro", "debt") ? " is-low" : ""}`} aria-label={t("cobro.open")} aria-pressed={btnOn === "cobro"} style={dueGestureOf("due.swipe") ? { touchAction: "none" } : undefined} {...cornerDue()}>

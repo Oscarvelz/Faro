@@ -348,7 +348,8 @@ html.manual-open { overflow: hidden; }
 
 /* Central: lens (?) floats in the lens' top-right corner (the +/− corner is bottom-right), so no layout moves. */
 .lens-wrap > .hint.is-lens { position: absolute; top: 4px; right: 4px; z-index: 3; }
-.lens-wrap > .hint.is-lens .ftip-btn { width: 20px; height: 20px; min-height: 20px; }
+.lens-wrap > .hint.is-lens .ftip-btn { width: 16px; height: 16px; min-height: 16px; opacity: .55; }
+.lens-wrap > .hint.is-lens .ftip-btn:hover, .lens-wrap > .hint.is-lens .ftip-btn:focus-visible { opacity: 1; }
 .desk-bar .bar-head { display: inline-flex; align-items: center; gap: 2px; white-space: nowrap; }
 .desk-bar { position: relative; }
 .desk-bar > span { grid-template-columns: minmax(0, 1fr); } /* a wide label must not widen the amount's track (fit.ts would shrink it) */

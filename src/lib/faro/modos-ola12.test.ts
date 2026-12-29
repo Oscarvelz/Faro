@@ -178,9 +178,15 @@ describe("§A · BR12-5 — el lente y el año nombran la composición en su pan
     assert.match(s, /r\.savedFlow > 0 \? <div><em>\{t\("study\.year\.gasto"\)\}/);
     assert.match(s, /r\.savedFlow > 0 \? <div><em>\{t\("study\.year\.apartado"\)\}/);
   });
-  it("la nota del lente nombra el apartado con su monto cuando lo hay (fuente)", () => {
+  /* RETIRADO por decisión de Oscar (2026-12-29, pieza de Central 1.3.1133):
+   * la nota del lente queda simple — «Sale este mes» siempre; la composición
+   * del gasto la cuenta la banda de Ahorros, no la fila héroe. La aserción
+   * vieja fijaba la nota con el apartado y su monto; la ley asentada es la
+   * contraria y es la que se fija ahora. */
+  it("la nota del lente es la simple siempre, sin nombrar el apartado (fuente)", () => {
     const s = SRC("../../components/faro/screens.tsx");
-    assert.match(s, /summary\.savingsFlow > 0 \? t\("desk\.spend\.note\.saved"\)\.replace\("\{x\}", fmt\(summary\.savingsFlow\)\) : t\("desk\.spend\.note"\)/);
+    assert.match(s, /<span className="lens-note">\{t\("desk\.spend\.note"\)\}<\/span>/);
+    assert.doesNotMatch(s, /desk\.spend\.note\.saved/);
   });
 });
 
@@ -327,9 +333,12 @@ const CARAS: Record<string, [Clase, string]> = {
   "components/faro/screens.tsx:Advisor:reading.realSpend": ["gasto", "«Gasto real» de las baldosas del Asesor: el río sin transferencias"],
   "components/faro/screens.tsx:Advisor:summary.expense": ["movimiento", "«Sale» de las baldosas: se pinta junto a «Gasto real» cuando difieren — la pareja nombrada"],
   "components/faro/screens.tsx:Advisor:summary.opportunity": ["movimiento", "lo libre del Asesor: caja (ingreso − salida), jamás nombrado gasto"],
-  "components/faro/screens.tsx:Desk:summary.expense": ["movimiento", "el lente «Gastaré»: todo lo que sale, y su nota nombra el apartado cuando lo hay (BR12-5a)"],
+  "components/faro/screens.tsx:Desk:summary.expense": ["movimiento", "el lente «Gastaré»: todo lo que sale; su nota es la simple siempre desde la decisión de Oscar del 2026-12-29 (pieza de Central 1.3.1133): la composición la cuenta la banda de Ahorros"],
   "components/faro/screens.tsx:Desk:summary.opportunity": ["movimiento", "«Queda» del lente: la caja del mes, ingreso − salida"],
-  "components/faro/screens.tsx:Desk:summary.savingsFlow": ["movimiento", "el apartado nombrado como apartado en Central (la banda y la nota del lente)"],
+  /* Entrada retirada (2026-12-29, pieza de Central 1.3.1133): la cara
+   * Desk:summary.savingsFlow ya no existe — era la nota del lente que
+   * nombraba el apartado, retirada por decisión de Oscar del mismo día;
+   * el apartado en Central lo nombra la banda de Ahorros. */
   "components/faro/screens.tsx:Study:activePoint.expense": ["gasto", "la leyenda del CashFlow lee el punto dibujado: solo-gasto (BR12-6)"],
   "components/faro/screens.tsx:Study:p.expense": ["gasto", "puntos del Estudio (spanPoints): solo-gasto"],
   "components/faro/screens.tsx:Study:summary.expense": ["interna", "solo el repliegue de la leyenda cuando no hay punto activo: sin línea dibujada con la que discrepar"],
