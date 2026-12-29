@@ -11375,3 +11375,52 @@ tercera cesión nombrada.
 
 - Corrida de la casa: 8.068 pruebas, los 10
   fallos de siempre idénticos, tipos en cero.
+
+## 1.3.1119 · 2026-12-28
+
+PROMEDIO, la segunda familia del frente 7 del
+relevo de Claude, en su tercera entrega.
+
+La pieza:
+- canonPromedio reescribe la pregunta del
+  promedio a su forma canónica y la corre por
+  la misma puerta de la Casa; su enganche va
+  detrás del de frecuencia y delante del de
+  estacionalidad, en el orden de llegada.
+- Trae cuatro cesiones dentro del bloque, dos
+  por cada devolución de Canon: el promedio
+  pelado del flujo de ahorros es de ahorros; la
+  parte de mis gastos con su nombre es de la
+  maquinaria del porcentaje; la pregunta por el
+  día de la semana no es el monto por día; y el
+  promedio del ganar o el cobrar es de la
+  puerta de ingreso.
+- Su medida: examen español bien 52, inglés 47,
+  sin perder una fila entre entregas; el
+  vecindario dio 629 de 629.
+- Composición en Canon por empalme: el bloque
+  (79 líneas) y su enganche (10) sobre el ask2
+  vivo de la 1.3.1118; 89 líneas añadidas, 0
+  quitadas.
+
+Dos enmiendas de Canon en esta versión:
+- El bloque de estacionalidad declaraba sus
+  tipos de vista con los nombres de promedio
+  (PromPer, PromVista); al vivir las dos piezas
+  juntas chocan en el compilador. Se renombran
+  a EstPer y EstVista dentro del bloque de
+  estacionalidad, con su comentario fechado;
+  cambio de nombres de tipos, sin tocar
+  conducta, verificado por la corrida.
+- El censo de pares de contraste se re-fija
+  por mejora probada fila por fila
+  (ENMIENDA DE PROMEDIO (1.3.1119) en la
+  batería): «¿De cuánto es mi sueldo normal?»
+  salía en familia historia y ahora la sirve
+  la puerta de ingreso, que es su clave; el
+  total pasa de bien 173 · mal 6 · sin 13 a
+  bien 174 · mal 5 · sin 13, sin una fila a
+  peor y con el silencio intacto.
+
+- Corrida de la casa: 8.068 pruebas, los 10
+  fallos de siempre idénticos, tipos en cero.
