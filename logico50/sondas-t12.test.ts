@@ -26,10 +26,15 @@ const cuota = (id: string, nextDue: string, minor = 2500, extra: Partial<Line> =
   line({ id, kind: "expense-fixed", concept: id, amountMinor: minor, bookedOn: "2026-11-01", seriesId: id, nextDue, recurring: true, cadence: "monthly", ...extra });
 
 describe("T12 · La ventana única de vencimientos", () => {
-  it("L12-01 la cuota a cinco días vive en la ventana y no en la tarjeta de tres", () => {
+  // ENMIENDA DE CANON (1.3.1124, cierre del paquete del panel
+  // 1.3.1123 de la línea Windows): la tarjeta de pagos reunió la
+  // semana entera (horizonte 7 en autopay.ts) y vive en el panel;
+  // la cuota a cinco días vive ahora también en la tarjeta, no
+  // solo en la ventana. El pin se re-fija a la verdad nueva.
+  it("L12-01 la cuota a cinco días vive en la ventana y en la tarjeta de la semana", () => {
     const s = base([cuota("c1", "2026-12-04")]);
     assert.equal(duesWindow(s, 7, TODAY).filter((e) => e.id === "c1").length, 1);
-    assert.equal(dueAlerts(s, TODAY).length, 0);
+    assert.equal(dueAlerts(s, TODAY).length, 1);
   });
   it("L12-02 la cuota a dos días entra en la tarjeta con su cifra", () => {
     const alerts = dueAlerts(base([cuota("c1", "2026-12-01")]), TODAY);

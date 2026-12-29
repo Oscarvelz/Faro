@@ -521,7 +521,12 @@ describe("ola2 · cerca estructural: todo componente de cara nombra al sistema d
     // tools.converter-send, Estudio por la suya).
     "remesas.tsx",
     "passive-folios.tsx", "to-top.tsx", "ui.tsx",
-    "panel.tsx", "papelera-fold.tsx", "queda-card.tsx", "bitacora-v2.tsx", "ask-record.tsx",
+    // ENMIENDA DE CANON (1.3.1124, cierre del censo del paquete
+    // del panel 1.3.1123): panel.tsx SALE de los exentos — con la
+    // tarjeta de pagos viviendo en el panel, el panel nombra el
+    // sistema de modos y la exención de la 632 ya no es verdad;
+    // el conjunto se re-declara a la verdad del árbol.
+    "papelera-fold.tsx", "queda-card.tsx", "bitacora-v2.tsx", "ask-record.tsx",
     "sobres.tsx",
   ];
   // ENMIENDA 1.3.948 (Los sobres): sobres.tsx entra por la familia

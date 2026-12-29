@@ -40025,6 +40025,77 @@ export function canonRanking(raw: string, lang: string, state: LedgerState, toda
   if (rankLlano(pregunta) === rankLlano(raw)) return null;
   return pregunta;
 }
+/* RELEVO DE CLAUDE · CALENDARIO (2026-12-28). Puerto de las manos de
+ * calendario de la base congelada de Claude (claude/calendario/manos.ts),
+ * que pasaron su segundo examen de la casa ya corregido (ACTA-A7: español
+ * bien 31 contra 15 del motor, inglés 24 contra 11, falsos 0 suyos — los 4
+ * por idioma son del motor — neto +5 y +7, metidas 0 de 28). La pieza halla
+ * la fecha de la que se habla y la reescribe a la pregunta canónica del día
+ * que cae; no lee el libro. Si calla, la original corre como siempre. La
+ * salida canónica, al reentrar, se reconoce y la pieza calla. */
+const CAL_MS = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split(" "), CAL_ME = "january february march april may june july august september october november december".split(" "), calMesDe = (w: string) => { const i = CAL_MS.indexOf(w === "setiembre" ? "septiembre" : w); return i >= 0 ? i : CAL_ME.indexOf(w); }, CAL_X = [...CAL_MS, "setiembre", ...CAL_ME].join("|");
+const CAL_SS: [string, string][] = [["domingo", "sunday"], ["lunes", "monday"], ["martes", "tuesday"], ["miercoles", "wednesday"], ["jueves", "thursday"], ["viernes", "friday"], ["sabado", "saturday"]], CAL_XS = CAL_SS.flat().join("|"), calSemDe = (w: string) => CAL_SS.findIndex((x) => x.includes(w));
+const CAL_NUM: Record<string, number> = { un: 1, una: 1, a: 1, an: 1, one: 1, dos: 2, two: 2, tres: 3, three: 3, cuatro: 4, four: 4, cinco: 5, five: 5, seis: 6, six: 6, siete: 7, seven: 7, ocho: 8, eight: 8, nueve: 9, nine: 9, diez: 10, ten: 10, quince: 15, fifteen: 15, veinte: 20, twenty: 20, treinta: 30, thirty: 30 }, CAL_XN = `\\d{1,3}|${Object.keys(CAL_NUM).join("|")}`;
+const CAL_FIESTAS: [RegExp, number, number][] = [[/(?:la )?nochebuena|christmas eve/, 12, 24], [/(?:la )?navidad|(?:dia de navidad)|christmas(?: day)?|xmas/, 12, 25], [/nochevieja|new year'?s eve/, 12, 31], [/(?:el )?ano nuevo|new year'?s?(?: day)?/, 1, 1], [/(?:el )?(?:dia de )?(?:san valentin|los enamorados)|valentine'?s?(?: day)?/, 2, 14], [/(?:el )?(?:dia de )?(?:los )?reyes(?: magos)?/, 1, 6], [/(?:el )?halloween/, 10, 31]];
+const CAL_U = (y: number, m: number, d: number) => Date.UTC(y, m - 1, d) / 864e5, calIso = (n: number) => new Date(n * 864e5).toISOString().slice(0, 10), calFin = (y: number, m: number) => new Date(Date.UTC(y, m, 0)).getUTCDate();
+const calSuma = (hoy: string, n: number, u: string): number => { const [y, m, d] = hoy.split("-").map(Number); if (/^(?:dia|day)/.test(u)) return CAL_U(y, m, d) + n; if (/^(?:semana|week)/.test(u)) return CAL_U(y, m, d) + 7 * n; const k = m - 1 + (/^(?:ano|year)/.test(u) ? 12 * n : n), Y = y + Math.floor(k / 12), M = (k % 12) + 1; return CAL_U(Y, M, Math.min(d, calFin(Y, M))); };
+function calFecha(q: string, hoy: string): { n: number; resto: string } | null | "dos" { const [y, m, d] = hoy.split("-").map(Number), H = CAL_U(y, m, d), sem = new Date(H * 864e5).getUTCDay(), viene = (M: number, D: number) => (D > 31 || D < 1 ? NaN : D > calFin(y, M) && !(M === 2 && D === 29) ? NaN : CAL_U(y, M, D) > H ? CAL_U(y, M, D) : CAL_U(y + 1, M, D)), con = (Y: string | undefined, M: number, D: number) => (Y ? (D > calFin(+Y, M) ? NaN : CAL_U(+Y, M, D)) : viene(M, D));
+  let t = ` ${q} `, n: number | null = null, c = 0; const pon = (v: number) => { n = v; c++; return " @f "; }, R = (r: string, f: (...g: string[]) => number) => { t = t.replace(new RegExp(` ${r}(?= )`, "g"), (...a: any[]) => pon(f(...a.slice(1, -2)))); };
+  R(`(?:el )?(?:dia )?(\\d{1,2})(?:ro|ero)? de (${CAL_X})(?: (?:de|del) (\\d{4}))?`, (D, M, Y) => con(Y, calMesDe(M) + 1, +D)); R(`(?:the )?(\\d{1,2})(?:st|nd|rd|th)? of (${CAL_X})(?: (\\d{4}))?`, (D, M, Y) => con(Y, calMesDe(M) + 1, +D)); R(`(${CAL_ME.join("|")}) (?:the )?(\\d{1,2})(?:st|nd|rd|th)?(?: (\\d{4}))?`, (M, D, Y) => con(Y, calMesDe(M) + 1, +D));
+  for (const [r, M, D] of CAL_FIESTAS) R(`(?:${r.source})`, () => viene(M, D)); R("(?:el )?(?:fin|final|ultimo dia) (?:de |del )(?:este )?mes|(?:the )?(?:end|last day) of (?:the |this )?month|month's end", () => (H === CAL_U(y, m, calFin(y, m)) ? NaN : CAL_U(y, m, calFin(y, m)))); R("(?:el )?(?:fin|final|ultimo dia) (?:de |del )(?:este )?ano|(?:the )?(?:end|last day) of (?:the |this )?year|year's end", () => (H === CAL_U(y, 12, 31) ? NaN : CAL_U(y, 12, 31)));
+  R("(?:the )?day after tomorrow|pasado manana", () => H + 2); R("tomorrow|manana", () => H + 1);
+  R(`(?:el |este )?(${CAL_XS}) de la (?:otra semana|semana que viene|proxima semana|semana proxima)`, (w) => H - ((sem + 6) % 7) + 7 + ((calSemDe(w) + 6) % 7)); R(`(${CAL_XS}) (?:of )?next week`, (w) => H - ((sem + 6) % 7) + 7 + ((calSemDe(w) + 6) % 7)); R(`(?:el |este |this |next |el proximo |proximo |the coming |this coming )?(${CAL_XS})(?: que viene| proximo)?`, (w) => H + (((calSemDe(w) - sem + 6) % 7) + 1));
+  R(`(${CAL_XN}) (dias?|semanas?|mes|meses|anos?|days?|weeks?|months?|years?)(?: (?:a partir de|desde|contando desde) hoy| from (?:now|today))`, (k, u) => calSuma(hoy, CAL_NUM[k] ?? +k, u)); R(`(?:dentro de|en|in|de aqui a|de hoy en|within) (${CAL_XN}) (dias?|semanas?|mes|meses|anos?|days?|weeks?|months?|years?)`, (k, u) => calSuma(hoy, CAL_NUM[k] ?? +k, u));
+  R("(?:el )?(?:dia )?(\\d{1,2})(?! (?:dias?|semanas?|mes|meses|anos?|days?|weeks?|months?|years?|de|%) )", (D) => { if (+D < 1 || +D > 31 || +D === d) return NaN; let M = m, Y = y; while (CAL_U(Y, M, Math.min(+D, calFin(Y, M))) <= H || +D > calFin(Y, M)) { M++; if (M > 12) { M = 1; Y++; } } return CAL_U(Y, M, +D); }); R("(?:the )?(\\d{1,2})(?:st|nd|rd|th)", (D) => { if (+D < 1 || +D > 31 || +D === d) return NaN; let M = m, Y = y; while (CAL_U(Y, M, Math.min(+D, calFin(Y, M))) <= H || +D > calFin(Y, M)) { M++; if (M > 12) { M = 1; Y++; } } return CAL_U(Y, M, +D); });
+  return c > 1 ? "dos" : n === null ? null : { n, resto: t.replace(/\s+/g, " ").trim() }; }
+const CAL_VOC = new Set(`@f a al aqui cae caen caera cual cuando cuanto cuantos cuantas de del desde dia dias el en entre es esta estamos este falta faltan fecha fin finde hasta hay hoy la lejos mas me mucho para que queda quedan semana sera separan ser si son tan tiempo toca ya casi o proximo y ano nos aun todavia
+ about almost are at away be by date day days do does fall falls far from how i's in is it it's left long many more much need next now number of off on or remain remaining still the then there this till time to today today's until up us we we're week weekday weekend what what's when when's will year yet between and`.split(/\s+/).filter(Boolean));
+const CAL_PIDE = /\b(?:cuant[oa]s?|faltan?|quedan?|que dia|que fecha|cual|cuando|cae|lejos|dia de la semana|how|what|what's|when|when's|days|far|weekday|is|falls?)\b/;
+const CAL_HOYES = /^(?:(?:en )?que (?:dia|fecha|mes|ano)(?: de la semana)? (?:es|estamos|tenemos|andamos)(?: hoy)?|hoy que (?:dia|fecha) es|a (?:que|cuanto|cuantos)(?: dia| fecha)? estamos(?: hoy)?|(?:cual es )?la fecha de hoy|que (?:dia|fecha) (?:es|tenemos) hoy|(?:what|which) (?:day|date|month|year)(?: of the week)? (?:is it|is today|are we in|are we on|is this)(?: today| now)?|(?:what's|what is) (?:the date|today's date|the day|today)(?: today)?|today's date|today is what (?:day|date))$/;
+const calLimpio = (q: string) => cargoPliega(q).replace(/’/g, "'").replace(/[¿?¡!.,;:«»"()]+/g, " ").replace(/\s+/g, " ").trim();
+const calLlano = (q: string) => { const t = calLimpio(q); return (t + " ").replace(CARGO_RODEO, "").trim() || t; };
+function calRaras(resto: string): string[] { return resto.split(" ").filter((w) => w && !CAL_VOC.has(w)); }
+export function canonCalendario(raw: string, lang: string, state: LedgerState, today: string): string | null {
+  void state;
+  const t = calLlano(raw), es = lang === "es";
+  if (/\$|%/.test(raw)) return null;
+  let pregunta: string | null = null;
+  if (CAL_HOYES.test(t)) pregunta = es ? "¿Qué día es hoy?" : "What day is it today?";
+  else {
+    const tn = t.match(new RegExp(`^(?:cuantos dias (?:tiene|trae|hay en)|how many days (?:does|are in|are there in|in|has)) (?:el mes de |the month of )?(${CAL_X}|este mes|this month)(?: have| has)?$`));
+    if (tn) { const i = /mes|month/.test(tn[1]) ? +today.slice(5, 7) - 1 : calMesDe(tn[1]); pregunta = es ? `¿Cuántos días tiene ${CAL_MS[i]}?` : `How many days are in ${CAL_ME[i][0].toUpperCase() + CAL_ME[i].slice(1)}?`; }
+    else {
+      if (/\b(?:hace|ago|fue|was|pasad[oa]s? (?!manana)|last|ayer|yesterday)\b/.test(t)) return null;
+      /* DEVOLUCIÓN DE CANON (su corrida entera sobre la pieza compuesta,
+       * 2026-12-29): la forma pelada «cuánto + en + plazo» sin día ni fecha
+       * nombrada («how much in six months?», «¿cuánto en seis meses?») la
+       * tomaba la pieza por su regla de «en N meses» y es territorio de la
+       * proyección: pregunta cuánto habrá, no qué día cae nada. La pieza la
+       * cede entera en los dos idiomas y habla solo cuando la frase nombra
+       * un día o una fecha, o pregunta qué día cae algo, que es su examen. */
+      if (/^(?:cuanto|cuanta|how much)\b/.test(t) && /\b(?:en|in)\b/.test(t) && /\b(?:mes|meses|semanas?|anos?|months?|weeks?|years?)\b/.test(t) && !/\b(?:dia|dias|day|days|fecha|date)\b/.test(t) && !new RegExp(`\\b(?:${CAL_X})\\b`).test(t)) return null;
+      /* DEVOLUCIÓN DE LA CASA, EN LA CURA (2026-12-28): la cuenta atrás al
+       * día desnudo («¿Cuántos días faltan para el día 15?», sin mes) la
+       * sirve la maquinaria propia del calendario de la casa con su frase
+       * («faltan 24 días», cerca de la ola 67); la pieza cede esa forma y
+       * toma las demás. */
+      if (/^(?:cuantos dias (?:faltan|quedan)|how many days (?:are )?(?:left|remain)|how many days until)\b/.test(t) && !new RegExp(`\\b(?:${CAL_X})\\b`).test(t) && !new RegExp(`\\b(?:${CAL_XS})\\b`).test(t) && /\d{1,2}/.test(t)) return null;
+      const f = calFecha(t, today); if (f === "dos" || !f || Number.isNaN(f.n)) return null;
+      const s = ` ${f.resto} `;
+      if (/\b(?:semanas|meses|weeks|months)\b/.test(s)) return null;
+      if (!CAL_PIDE.test(s)) return null;
+      if (calRaras(f.resto).length) return null;
+      if (/\bme (?:falta|queda)\b|\bi need\b/.test(s)) return null;
+      const H = calSuma(today, 0, "dia"), dd = calIso(f.n), [yy, mm] = dd.split("-").map(Number), D = +dd.slice(8); void yy;
+      if (f.n <= H || f.n - H > 365 || (mm === 2 && D === 29) || (f.n - H === 365 && dd.slice(5) === today.slice(5))) return null;
+      pregunta = es ? `¿Qué día cae el ${D} de ${CAL_MS[mm - 1]}?` : `What day is ${CAL_ME[mm - 1][0].toUpperCase() + CAL_ME[mm - 1].slice(1)} ${D}?`;
+    }
+  }
+  if (!pregunta) return null;
+  if (calLlano(pregunta) === calLlano(raw)) return null;
+  return pregunta;
+}
+
 export function canonAsesor(raw: string): string | null {
   const f = foldQ(raw).replace(/[¿¡]/g, "").replace(/\s+/g, " ").trim();
   for (const [re, to] of CANON_ASESOR) {
@@ -40231,6 +40302,17 @@ function answerBankQuestionCasa(
     if (rk) {
       const rrk = answerBankQuestion(state, key, lang, names, rk, parseCtx, today, pin, mode, learned, convo, askFrame, self);
       if (rrk.kind !== "unknown") return rrk;
+    }
+  }
+  /* RELEVO DE CLAUDE · CALENDARIO (2026-12-28): la frase de la fecha corre
+   * en su forma canónica por la misma puerta; si esa no contesta, la
+   * original corre como siempre. Una vuelta sola. Al componer, este
+   * enganche va detrás del de ranking, en el orden de llegada. */
+  {
+    const cl = canonCalendario(raw, lang, state, today);
+    if (cl) {
+      const rcl = answerBankQuestion(state, key, lang, names, cl, parseCtx, today, pin, mode, learned, convo, askFrame, self);
+      if (rcl.kind !== "unknown") return rcl;
     }
   }
   const mem = memoryAnswer(state, lang, raw, today);

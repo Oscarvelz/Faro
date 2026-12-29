@@ -21,6 +21,10 @@ const BARE_OK: ReadonlyArray<readonly [string, string, 0 | 1, string, number]> =
   // no el botón Pagos de Central.
   ["debo", "what", 0, "Pagos", 1],
   ["debo", "what", 1, "Payments", 1],
+  // «Pagos por atender» / «Payments to take care of»: la tarjeta del panel nombrándose
+  // dentro de su propio tema (avisos-pagos, 1.3.1123); marcarla saltaría a este mismo tema.
+  ["avisos-pagos", "what", 0, "Pagos", 1],
+  ["avisos-pagos", "what", 1, "Payments", 2],
   // «Payments are kept in that currency»: los pagos del préstamo, no el botón Pagos.
   ["f-prestamo-moneda", "what", 1, "Payments", 1],
   // «Queda anotado en la tarjeta»: el verbo quedar, no la lectura Queda de Central.

@@ -50,6 +50,44 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1124",
+    date: "2026-12-29",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "El Asesor ya contesta con la fecha en la mano",
+      en: "The Advisor now answers with the date in hand",
+    },
+    points: {
+      es: [
+        "«¿Cuánto gasté la semana pasada?» y «¿qué día cae el próximo pago?» ya reciben la respuesta de tu libro con su fecha.",
+      ],
+      en: [
+        "“How much did I spend last week?” and “what day does the next payment fall on?” now get your book's answer with its date.",
+      ],
+    },
+  },
+  {
+    version: "1.3.1123",
+    date: "2026-12-29",
+    level: "grande",
+    topic: "avisos-pagos",
+    title: {
+      es: "Tus pagos viven en el panel, en una sola tarjeta",
+      en: "Your payments live in the panel, on a single card",
+    },
+    points: {
+      es: [
+        "Abre el panel de la campana: arriba está la tarjeta «Pagos por atender», con tus pagos vencidos y los que vencen en la semana.",
+        "Los pagos ya no salen sueltos como avisos: cada uno es una fila de su tarjeta, y tocar la fila te lleva a su lugar.",
+      ],
+      en: [
+        "Open the bell panel: at the top sits the “Payments to take care of” card, with your overdue payments and those due within the week.",
+        "Payments no longer come out as loose notices: each one is a row on its card, and tapping the row takes you to its place.",
+      ],
+    },
+  },
+  {
     version: "1.3.1122",
     date: "2026-12-28",
     level: "menor",
