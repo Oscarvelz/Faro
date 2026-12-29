@@ -11700,3 +11700,44 @@ La pieza:
 
 - Corrida: 8.089 pruebas, 7 fallos, los
   siete del conjunto parado; tipos 0.
+
+## 1.3.1126 · 2026-12-29
+
+CONTRAFACTUAL, la séptima familia del
+frente 7 del relevo de Claude (segunda
+mano, A10), la última de la sección A.
+
+La pieza:
+- canonContrafactual reescribe la pregunta
+  del «si no hubiera» a su forma canónica y
+  la corre por la misma puerta de la Casa;
+  su enganche va en su sitio declarado,
+  detrás del de extremos. Como extremos
+  está fuera con su segunda devolución,
+  hoy el enganche queda tras el de agenda,
+  y al aterrizar extremos el suyo entra
+  delante, en el orden de llegada, como ya
+  se hizo con promedio y estacionalidad.
+- Su cesión declarada en el puerto: la
+  familia del no-pago de la Casa («si no
+  pago el agua, ¿cuánto me sobra?») pide el
+  Queda del mes y no una proyección de
+  ahorro; la pieza la cede cuando no hay
+  plazo nombrado, y el «no pagar» con plazo
+  o con pregunta de ahorro se queda.
+- Su medida (acta A10, examen nuevo del
+  organizador de 198 filas): español bien
+  16 a 46, inglés 12 a 28, que son las
+  cuentas exactas de la rama; 0 a peor,
+  falsos 0, metidas 0 de 43; el vecindario
+  629 de 629 y la fidelidad del puerto 198
+  de 198.
+- Su resto declarado: el inglés pasa
+  justo (habla en 26 de 56); el resto es
+  vocabulario de calle nuevo, nombrado
+  fila por fila en su acta, y queda en
+  espera declarada en el resto del relevo,
+  sin tercera mano por su iniciativa.
+
+- Corrida: 8.089 pruebas, 7 fallos, los
+  siete del conjunto parado; tipos 0.
