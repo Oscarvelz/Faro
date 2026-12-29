@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1130",
+    date: "2026-12-29",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "El Asesor ya contesta qué cambió de un mes a otro",
+      en: "The Advisor now answers what changed from one month to the next",
+    },
+    points: {
+      es: [
+        "«¿Qué cambió de octubre a noviembre?» ya recibe la cuenta de tu libro, con la categoría que más subió y la que más bajó.",
+      ],
+      en: [
+        "\u201cWhat changed from October to November?\u201d now gets your book's count, with the category that rose most and the one that fell most.",
+      ],
+    },
+  },
+  {
     version: "1.3.1129",
     date: "2026-12-29",
     level: "menor",
