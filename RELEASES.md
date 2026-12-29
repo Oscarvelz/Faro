@@ -11424,3 +11424,78 @@ Dos enmiendas de Canon en esta versión:
 
 - Corrida de la casa: 8.068 pruebas, los 10
   fallos de siempre idénticos, tipos en cero.
+
+## 1.3.1121 · 2026-12-28
+
+Publicada por la línea Structure bajo el
+protocolo, por orden de Oscar, con Canon
+parado: la cura de la puerta (el navigate del
+sw corre contra un reloj de 2500ms; si la red
+conecta pero no contesta, la app entra con el
+index guardado: medido con red colgada, 5.3s
+contra 32.5s de la 1.3.1119) y el paquete del
+editor de la tarjeta guardada (una puerta,
+Ícono y Detalles; nombres de fábrica según el
+idioma; tarjetas fuera del «Pagado con» de las
+bolsas; menús a la fila entera; el campo
+cerrado con la misma escalera de letra; fondo
+propio para la familia .btn.danger). Canon la
+integró en su árbol al seguir, verificada en
+vivo por la línea (sw faro-1.3.1121, JS y CSS
+iguales a su dist, precache 30 de 30). El
+empalme de ranking de la 1120 en preparación
+se revirtió en su copia; ranking se recompuso
+curado en la 1.3.1122.
+
+## 1.3.1122 · 2026-12-28
+
+RANKING CURADO, la cuarta familia del frente 7
+del relevo de Claude, tras su devolución.
+
+- La primera composición cayó en la corrida
+  entera de la casa (13 fallos, 3 nuevos): las
+  formas donde lo sin categoría entra en el
+  orden son de las puertas que lo nombran
+  aparte, por ley de los libros.
+- La curada trae tres cesiones dentro de
+  canonRanking: (a) «se me fue/va» sin la
+  palabra categoría y con periodo este mes
+  cede al desglose; (b) «categoría de mayor/más
+  gasto/salida» en español con este mes cede a
+  la puerta que aparta lo sin categoría; (c)
+  en inglés, «got/took the most» con periodo
+  de semana cede a la puerta que cierra con el
+  total del periodo. La misma forma en otro
+  periodo sigue siendo de la pieza.
+- Cambiar la canónica en vez de ceder se midió
+  en su silla y se retiró: las puertas no
+  comparten alberca y seis filas del examen
+  caían; declarado en el comentario del bloque.
+- Su medida: los especímenes de la devolución
+  13 de 13; su examen sin una fila distinta
+  (español bien 39, inglés 36); vecindario
+  ampliado 656 de 656.
+- Composición en Canon: el bloque curado (97
+  líneas) sustituye al bloque sin curar en su
+  mismo sitio; el enganche y la corrección de
+  orden de promedio y estacionalidad quedan
+  como la corrida de la 1120 los verificó.
+
+- Dentro de esta versión viaja también la
+  enmienda OLA 1047-E1 del relevo, asentada en
+  el árbol el 2026-12-28: remit.for se
+  re-asienta de Ritmo a Esencial en el registro
+  (mode.ts y sus cercas), por la palabra de
+  Oscar del 2026-12-24 de que el Destinatario
+  de Enviar a se muestra y se guarda en todo
+  modo. Su efecto, medido en esta corrida: las
+  deudas de la 1047 ligadas a ese asiento
+  (ola1, ola3 C3-2, ola9 §A-quater y los dos
+  censos del registro) quedan curadas; la
+  sexta deuda (el censo de recetas de ola19
+  §B) queda como estaba.
+- Corrida de la casa: 8.068 pruebas, 8 fallos
+  (los 10 de siempre menos las dos pruebas que
+  la enmienda E1 cura; ningún fallo nuevo,
+  verificado archivo por archivo contra la
+  copia de la 1.3.1119), tipos en cero.
