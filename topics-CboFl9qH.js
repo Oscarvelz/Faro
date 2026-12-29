@@ -1972,23 +1972,23 @@ Si un aviso no era un movimiento, en la mesa tocas «Esto no es un movimiento»:
 
 The apps listened to are a closed list you choose — never “all of them” — and changing it is [[Rhythm]] work.
 
-If a notice was not a movement, at the table you tap “This is not a movement”: that shape stops producing drafts, and the rule lives in your books, visible and erasable in the same setting.`],go:{screen:`settings`,anchor:`aj-notices`,where:[`Ajustes → Billetera por notificaciones`,`Settings → Wallet by notifications`]},terms:[[`Billetera`,`Wallet`],[`Samsung Wallet`,`Samsung Wallet`],[`Google Wallet`,`Google Wallet`],[`Códigos de verificación`,`Verification codes`]],keys:[`captura.billetera`]},{id:`avisos-pagos`,depth:`manual`,mode:`esencial`,title:[`Pagos que se acercan y pago automático`,`Upcoming payments and autopay`],sum:[`Central avisa cuando un pago se acerca, y una cuota puede pagarse sola.`,`Central warns when a payment is near, and a cuota can pay itself.`],what:[`Cuando una cuota o una tarjeta vence en tres días o menos — o ya venció — [[Central]] lo anuncia en una tarjeta, aunque el banco lo cobre automáticamente en línea: el aviso llega a tiempo de cambiar el monto, la fecha o la cuenta.
+If a notice was not a movement, at the table you tap “This is not a movement”: that shape stops producing drafts, and the rule lives in your books, visible and erasable in the same setting.`],go:{screen:`settings`,anchor:`aj-notices`,where:[`Ajustes → Billetera por notificaciones`,`Settings → Wallet by notifications`]},terms:[[`Billetera`,`Wallet`],[`Samsung Wallet`,`Samsung Wallet`],[`Google Wallet`,`Google Wallet`],[`Códigos de verificación`,`Verification codes`]],keys:[`captura.billetera`]},{id:`avisos-pagos`,depth:`manual`,mode:`esencial`,title:[`Pagos por atender y pago automático`,`Payments to take care of and autopay`],sum:[`El panel reúne tus pagos en su tarjeta: los vencidos y los que vencen en la semana, y una cuota puede pagarse sola.`,`The panel gathers your payments on its card: those overdue and those due within the week, and a cuota can pay itself.`],what:[`Cuando una cuota o una tarjeta vence en siete días o menos — o ya venció — el panel de notificaciones la reúne en la tarjeta «Pagos por atender», aunque el banco lo cobre automáticamente en línea: el aviso llega a tiempo de cambiar el monto, la fecha o la cuenta.
 
 Cada fila de la tarjeta es la puerta al lugar de ese pago, por la misma vía de este Manual.
 
-La tarjeta vive arriba de Tengo · Gastaré · [[Pagos]].
+La tarjeta vive en el panel, el de la campana, arriba de los demás avisos. Los pagos no salen sueltos como avisos: viven solo en su tarjeta.
 
-Su ✕ la quita de [[Central]] solo por ahora, tras preguntarte: vuelve mañana, o en cuanto cambie un pago.
+Su ✕ la quita del panel solo por ahora, tras preguntarte: vuelve mañana, o en cuanto cambie un pago.
 
-Y en una cuota puedes encender el pago automático: Faro anota solo el cargo en su fecha, desde la cuenta que elegiste para ese pago.`,`When a cuota or a card is due in three days or less — or is already overdue — [[Central]] announces it on a card, even if the bank charges it automatically online: the warning arrives in time to change the amount, the date or the account.
+Y en una cuota puedes encender el pago automático: Faro anota solo el cargo en su fecha, desde la cuenta que elegiste para ese pago.`,`When a cuota or a card is due in seven days or less — or is already overdue — the notifications panel gathers it on the «Payments to take care of» card, even if the bank charges it automatically online: the warning arrives in time to change the amount, the date or the account.
 
 Each row of the card is the door to that payment's place, by this Manual's own route.
 
-The card sits above I have · I will spend · [[Payments]].
+The card lives in the panel, the one behind the bell, above the other notices. Payments do not come out as loose notices: they live only on their card.
 
-Its ✕ removes it from [[Central]] only for now, after asking you: it comes back tomorrow, or as soon as a payment changes.
+Its ✕ removes it from the panel only for now, after asking you: it comes back tomorrow, or as soon as a payment changes.
 
-And on a cuota you can turn on autopay: Faro books the charge itself on its date, from the account you chose for that payment.`],bubble:[`[[Central]] avisa tres días antes de cada pago, aunque el banco lo cobre solo; y una cuota con pago automático se anota sola en su fecha.`,`[[Central]] warns three days before each payment, even if the bank charges it on its own; and a cuota with autopay books itself on its date.`],how:[`El aviso se enciende o se apaga en [[Ajustes]] → Avisos de pagos.
+And on a cuota you can turn on autopay: Faro books the charge itself on its date, from the account you chose for that payment.`],bubble:[`El panel reúne cada pago en su tarjeta una semana antes — y los ya vencidos — aunque el banco lo cobre solo; y una cuota con pago automático se anota sola en su fecha.`,`The panel gathers each payment on its card a week ahead — and those already overdue — even if the bank charges it on its own; and a cuota with autopay books itself on its date.`],how:[`El aviso se enciende o se apaga en [[Ajustes]] → Avisos de pagos.
 
 El pago automático se enciende en la propia cuota: ábrela en [[Cobros]] → [[Cuotas]], toca Pago automático y elige la cuenta.
 
