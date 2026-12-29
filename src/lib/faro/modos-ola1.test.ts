@@ -547,7 +547,16 @@ describe("ola1 · el registro contra la cara — ningún asiento R/C pierde a su
  *  de piso: ask.ts/ask2.ts nombran «nature.cushion» en la tabla de
  *  pisos del motor (ASK_FLOORS, cercada contra el registro en
  *  modos-ola23) y la pieza «Colchón por cubrir» nombra su piso donde
- *  se cita en vez de entregarse muda en Esencial. */
+ *  se cita en vez de entregarse muda en Esencial.
+ *  ENMIENDA OLA 1047-E1 (relevo, 2026-12-28, con su razón): remit.for
+ *  NO entra en esta lista porque dejó de ser un asiento R/C: se
+ *  RE-ASENTÓ a Esencial en el registro. Su consumidor de la Ola 3 (el
+ *  SendPanel puerteando el «Para») fue derogado por palabra expresa
+ *  de Oscar del 2026-12-24 (1.3.1047): en la ventana de Enviar a el
+ *  Destinatario se muestra y se guarda en todo modo. Como
+ *  editor.icon-color en la Ola 8, el asiento no se exime: se
+ *  re-asienta a su piso verdadero, y su mecanismo queda declarado en
+ *  la familia remit de la §A-quater (modos-ola9). */
 
 const SIN_CONSUMIDOR_LITERAL: readonly string[] = [
   "accounts.panel", "accounts.pin-panel", "advisor.credit-note", "advisor.daily-note",

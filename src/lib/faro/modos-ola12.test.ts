@@ -2471,22 +2471,16 @@ const FORMAS_ESCRITOR: Record<string, [Doctrina, string, string]> = {
   "components/faro/screens.tsx:rekind#1": ["campo", "el cambio de tipo parchea kind contra la línea viva por id", "patchLine"],
   "components/faro/screens.tsx:relocate#1": ["campo", "reubicar parchea categoría/sub contra la línea viva por id", "patchLine"],
   "components/faro/screens.tsx:addAccount#1": ["anexa", "la cuenta nueva nace con su línea de apertura fresca en el mismo commit que su sub", "upsertLine"],
-  /* RETIRADA (Oscar, 2026-12-28): el renombre del bolsillo desde su
-   * fila (renamePocket y el run de su confirmación) deja de existir —
-   * el nombre de la tarjeta se cambia en su editor completo, en el
-   * campo Concepto de Detalles; la entrada sale del censo. */
+  "components/faro/screens.tsx:run#1": ["campo", "el renombre del bolsillo (run de su confirmación) parchea el concepto contra lo vivo por id", "patchLine"],
   "components/faro/screens.tsx:setOpening#1": ["campo", "el saldo de apertura de la cuenta existente se parchea desde la línea viva (patchLineWith)", "patchLineWith"],
   "components/faro/screens.tsx:setOpening#2": ["anexa", "la cuenta sin línea nace fresca con su saldo de apertura", "upsertLine"],
   "components/faro/screens.tsx:adjustAccount#1": ["campo", "el ajuste de la cuenta se calcula DESDE la línea viva dentro del commit (patchLineWith: base, saldo e historial)", "patchLineWith"],
   /* ENMIENDA DE CANON (1.3.1109): la puerta del número de la cuenta de
    * bolsillo (paquete de Windows portado en esta versión) guarda por
    * saveNum, un sitio nuevo que el censo no conocía: se clasifica aquí
-   * con su razón, en sus dos formas.
-   * RETIRADAS (Oscar, 2026-12-28): el panelito de solo el monto deja
-   * de existir — la puerta del monto de la tarjeta abre el editor
-   * completo de la línea (LineForm), cuyos sitios de guardado son los
-   * suyos, ya clasificados; saveNum muere con su panel y sus dos
-   * entradas salen del censo, como el censo manda. */
+   * con su razón, en sus dos formas. */
+  "components/faro/screens.tsx:saveNum#1": ["campo", "el monto del bolsillo con saldo se fija sobre su línea viva por id (patchLineWith: monto y saldo del formulario, contra la línea del commit)", "patchLineWith"],
+  "components/faro/screens.tsx:saveNum#2": ["campo", "el monto del bolsillo sin saldo se parchea contra lo vivo por id (patchLine)", "patchLine"],
   "components/faro/screens.tsx:adjustAccount#2": ["anexa", "la cuenta sin línea nace fresca con el ajuste como saldo", "upsertLine"],
   "components/faro/screens.tsx:addPocket#1": ["anexa", "el bolsillo nuevo nace como línea fresca (freshLine) en el commit", "upsertLine"],
   "components/faro/screens.tsx:paintLine#1": ["campo", "paintLine aplica su parche (color/icono) contra la línea viva por id", "patchLine"],
@@ -2558,6 +2552,7 @@ const FORMAS_DELEGADAS: Record<string, [Doctrina, string, string]> = {
   "components/faro/provider.tsx:hideLineSelection#1": ["campo", "hideLines pone a descansar la selección sobre el vivo, dentro del commit", "hideLines"],
   "components/faro/remesas.tsx:undo#1": ["campo", "el deshacer de la remesa borra su línea por id sobre el vivo (deleteLine del reducer)", "deleteLine"],
   "components/faro/remit-people.tsx:add#1": ["anexa", "addRemitPerson nace la persona de remesa sobre la lista viva, dentro del commit", "addRemitPerson"],
+  "components/faro/remit-people.tsx:addLinked#1": ["anexa", "el puente de Oscar (2026-12-24): addLinkedRemitPerson nace la persona de remesa enlazada (pid) sobre la lista viva, dentro del commit guardado — y si ya existía una con su nombre, completa su pid sobre la viva en la misma composición, sin segunda copia", "addLinkedRemitPerson"],
   "components/faro/remit-people.tsx:drop#1": ["campo", "dropRemitPeople retira las personas marcadas de la lista viva, dentro del commit", "dropRemitPeople"],
   "components/faro/remit-people.tsx:rename#1": ["campo", "renameRemitPerson renombra por id sobre la lista viva, dentro del commit", "renameRemitPerson"],
   "components/faro/remit-people.tsx:color#1": ["campo", "colorRemitPerson recolorea por id sobre la lista viva, dentro del commit", "colorRemitPerson"],

@@ -197,13 +197,24 @@ describe("ola3 · las superficies declaradas ganan su puerta (Cara III)", () => 
     assert.ok(cards.includes("onManual()"), "fuera de Completo, «Actualizar» lleva a la actualización a mano: la función no desaparece, cambia de camino");
   });
 
-  it("el conversor no envía en Esencial y el «Para» no nace ni se guarda por debajo de Ritmo (C3-2)", () => {
+  it("el conversor no envía en Esencial; el Destinatario de Enviar a vive en todo modo y el «Para» del editor conserva su puerta (C3-2, enmendada)", () => {
     const instruments = SRC("../../components/faro/instruments.tsx");
     assert.ok(instruments.includes('has("tools.converter-send")'), "el botón «Enviar a» lleva la puerta de su asiento");
+    // ENMIENDA OLA 1047-E1 (relevo, 2026-12-28): la mitad del «Para»
+    // de esta cerca quedó derogada por palabra expresa de Oscar del
+    // 2026-12-24 (1.3.1047, asentada en la enmienda de la ola 2): en
+    // la ventana de Enviar a el Destinatario se muestra y se guarda en
+    // todo modo y con cualquier categoría, y remit.for se re-asentó a
+    // Esencial. La cerca se re-apunta a ese fallo: el panel NO lee
+    // remit.for, pinta el campo sin puerta y guarda al destinatario
+    // sin condición de modo; el «Para» que sí lleva puerta es el del
+    // editor de línea, bajo su propio asiento editor.for-remit.
     const remesas = SRC("../../components/faro/remesas.tsx");
-    assert.ok(remesas.includes('const canFor = has("remit.for")'), "el panel de envío lee el asiento del destinatario");
-    assert.ok(remesas.includes("canFor && remit && toWho"), "el camino de guardado respeta la puerta: sin ella ninguna línea nace con destinatario");
-    assert.ok(remesas.includes("canFor && remit ? <RemitToField"), "el campo «Para» solo se pinta con su puerta");
+    assert.ok(!remesas.includes('has("remit.for")'), "el panel de envío NO puertea el Destinatario: la derogación de Oscar (1.3.1047) sigue en pie");
+    assert.ok(remesas.includes("<RemitToField unified value={toWho} onChange={setToWho} />"), "el campo Destinatario se pinta sin puerta en la ventana de Enviar a");
+    assert.ok(remesas.includes("const sent = toName ? { ...line, to: toWho } : line;"), "el guardado lleva al destinatario sin condición de modo");
+    const lineForm = SRC("../../components/faro/line-form.tsx");
+    assert.ok(lineForm.includes('has("editor.for-remit") ? <RemitToField'), "el «Para» del editor de línea conserva la puerta de su asiento");
   });
 
   it("la gráfica de la deuda: asiento, salto y las tres monturas dicen lo mismo (C3-5)", () => {

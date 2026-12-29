@@ -39928,6 +39928,103 @@ export function canonPromedio(raw: string, lang: string, state: LedgerState, tod
   return pregunta;
 }
 
+/* RELEVO DE CLAUDE · RANKING (2026-12-28). Puerto de las manos de ranking
+ * de la base congelada de Claude (claude/ranking/manos.ts), que pasaron su
+ * segundo examen de la casa (ACTA-A5: español bien 41 contra 14 del motor,
+ * inglés 36 contra 25, falsos 0 suyos, neto +31 y +27, metidas 0 de 48). La
+ * vista común del taller va con nombre propio (RANK_); el índice de nombres
+ * del libro es el que cargo ya portó (cargoDelLibro, cargoHalla). La pieza
+ * reescribe la frase de la calle a la pregunta canónica de quién va primero;
+ * si calla, la original corre como siempre. La salida canónica, al reentrar,
+ * se reconoce y la pieza calla. */
+const RANK_MAX = /\b(?:mas|mayor|mejor|principal|most|biggest|highest|largest|heaviest|main|best|top|bulk|strongest)\b/, RANK_MIN = /\b(?:menos|menor|mas (?:chic[oa]|pequen[oa]|baj[oa]|flojo|floja|debil)|least|smallest|lowest|weakest)\b/;
+const RANK_DEUDA = /\b(?:deb[eo]n?|debiendo|deud\w+|acreedor\w*|owe[sd]?|owing|debts?|debtors?|creditors?|behind with me)\b/, RANK_MIAS = /\b(?:debo|estoy debiendo|acreedor\w*|creditors?|i(?: still)? owe|mi (?:\w+ )?(?:deuda|\w+ deuda)|mis deudas|my (?:\w+ )?debts?|debts? (?:of mine|do i|i have)|deudas? (?:es la mas \w+ )?que tengo|(?:con quien|who do i) (?:tengo|have) (?:la|mi|the|my)?)\b/, RANK_SUYAS = /\b(?:me (?:\w+ )?(?:deben?|debiendo)|deudor\w*|conmigo|owes? me|owing me|debtors?|with me)\b/;
+const RANK_FUENTE = /@entra|\b(?:fuentes?|sources?|(?:de|por) donde (?:me |mas |menos |sale |saco |viene |gano |vienen )+|comefrom|ingresos?|income|gan[oae]\w*|earn\w*|pays? me|me pagan?|makes? me|brings? me|gives? me|me (?:da|deja|dejo|dio|trae|entra|entro|aporta|aporto)|trabajos?|jobs?)\b/;
+const RANK_GASTO = /\b(?:categorias?|category|categories|rubros?|area|(?:en|a) que (?:cosa )?(?:se|es|gast|he|cat|mas|me)|(?:donde|que cosa) (?:se me|gast)|en que|a que|(?:where|what) (?:did|do|does|has|have|is|thing) .*(?:go|gone|going|spen[dt])|(?:takes?|took|eats?|eating|ate) .*money|me (?:come|comio|lleva|gasta|quita)|se me (?:va|fue|ha ido))\b/;
+const RANK_VETO = /\b(?:mes|meses|months?|dia|dias|days?|semanas?|weeks?|cuant[oa]s?|how (?:much|many)|total|tres|three|dos|two|cinco|five|segund[oa]|second|tarjetas?|cards?|tiendas?|stores?|shops?|primero|first|conviene|deberia|should|interes|interest|remesas?|remittances?|mand\w+|sent|send|que antes|than|por que|why|antes|before|hermana|hermano|sister|brother|si|if|no|not|voy|will|going to|presupuesto|budget|ahorr\w*|sav\w+|prest\w+|lent|lend|ha pagado|has paid|gasto mas (?:grande|caro)|expense|movimiento|subio|bajo mas|up|down)\b/;
+const RANK_VOC = new Set(`@per @entra a al ahora algo aporta aporto area cara caras categoria categorias chica chico pequena pequeno cosa cosas con conmigo cual cuales da dame de deben debe debiendo debo deja dejo del deuda deudas deudor deudores acreedor dinero dio donde el ella en entra entrada entradas entro es esta esta estoy lo la las los fue fuerte flojo floja debil gana ganado gane gano gasta gastado gastando gasto gaste gastos grande ha han he ido ingreso ingresos come comio le lleva llevado llevo llevando mas mayor me mejor menor menos mi mis monto paga pagan parte persona pesada plata principal que quien quienes quita rubro rubros saco sale se sea son tengo tiene todo toda trabajo trabajos trae un una va viene vienen y yo fuente fuentes siempre
+ comefrom the a an all and any area at ate behind best biggest highest largest heaviest bulk by bring brings brought came category categories come comes coming creditor debt debts debtor did do does earn earned earning earnings eat eating eats for from get give gives go goes going gone got has have heaviest i i've in into income is job jobs least lowest main mine money most my of on one ones out owe owes owed owing pay pays person people single smallest source sources spend spending spent still strongest takes take took that thing things to top me make makes making weakest was were what what's where which who who's whom whose with expensive priciest costliest biggest each it far so overall far`.split(/\s+/).filter(Boolean));
+const RANK_CAT_ES = /^(?:hoy no|este mes|el mes pasado|este año|esta semana|la semana pasada|en (?!la |los |lo )\S+)$/, RANK_CAT_EN_NO = /^(?:in the )?(?:last|past) \d+/;
+const RANK_MES_ES = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split(" "), RANK_MES_EN = "January February March April May June July August September October November December".split(" "), RANK_NUM: Record<string, number> = { dos: 2, tres: 3, cuatro: 4, seis: 6, two: 2, three: 3, four: 4, six: 6 };
+const rankIMes = (w: string) => { const e = RANK_MES_ES.indexOf(w === "setiembre" ? "septiembre" : w); return e >= 0 ? e : RANK_MES_EN.findIndex((x) => x.toLowerCase() === w); }, RANK_X = [...RANK_MES_ES, "setiembre", ...RANK_MES_EN.map((x) => x.toLowerCase())].join("|"), RANK_N = "dos|tres|cuatro|seis|two|three|four|six|[2-6]";
+type RankPer = { es: string; en: string; dia?: boolean };
+function rankPeriodo(t: string, hoy: string): { per: RankPer | null; resto: string } | "raro" { const [y, m] = hoy.split("-").map(Number); let per: RankPer | null = null, raro = false, s = ` ${t} `;
+  const mes = (i: number): RankPer => ({ es: "en " + RANK_MES_ES[i], en: "in " + RANK_MES_EN[i] }), entre = (a: number, b: number): RankPer | null => (a < 0 || b < 0 || b > m - 1 || a > b ? null : a === b ? mes(a) : { es: `entre ${RANK_MES_ES[a]} y ${RANK_MES_ES[b]}`, en: `between ${RANK_MES_EN[a]} and ${RANK_MES_EN[b]}` });
+  const T: [RegExp, (g: string[]) => RankPer | null][] = [
+    [new RegExp(` (?:(?:en|in|el|this|last) )?(?:${RANK_X}) (?:del?|of) (?:el )?(?:ano pasado|last year|\\d{4}) `), () => null], [/ (?:antier|anteayer|the day before yesterday|(?:el )?(?:fin de semana|finde)(?: pasado)?|(?:last |this )?weekend|\d+ (?:de|of) \w+|(?:el|last|on) (?:lunes|martes|miercoles|jueves|viernes|sabado|domingo|monday|tuesday|wednesday|thursday|friday|saturday|sunday)(?: pasado)?) /, () => null], [new RegExp(` (?:on )?(?:${RANK_X}) \\d+(?:st|nd|rd|th)? `), () => null],
+    [new RegExp(` (?:en |in )?(?:la |the )?(primera quincena|first half)(?: de| of) (${RANK_X}) `), (g) => { const i = rankIMes(g[2]); return i > m - 1 ? null : { es: `en la primera quincena de ${RANK_MES_ES[i]}`, en: `in the first half of ${RANK_MES_EN[i]}` }; }],
+    [new RegExp(` (?:entre|between|de|desde|from) (${RANK_X}) (?:y|and|a|hasta|to) (${RANK_X}) `), (g) => entre(rankIMes(g[1]), rankIMes(g[2]))], [new RegExp(` (?:desde|de|since|from) (${RANK_X})(?: para aca| a la fecha| until now| to now| on)? `), (g) => entre(rankIMes(g[1]), m - 1)],
+    [new RegExp(` (?:en |in |over )?(?:los |the )?(?:ultimos|last|past) (${RANK_N}) (?:meses|months) `), (g) => entre(m - (RANK_NUM[g[1]] ?? +g[1]), m - 1)], [/ (?:en |in )?(?:el |the )?(?:trimestre pasado|ultimo trimestre|last quarter) /, () => { const q = Math.floor((m - 1) / 3) * 3 - 3; return q < 0 ? null : entre(q, q + 2); }],
+    [new RegExp(` (?:hace (${RANK_N}) meses|(${RANK_N}) months ago) `), (g) => { const w = g[1] ?? g[2], i = m - 1 - (RANK_NUM[w] ?? +w); return i < 0 ? null : mes(i); }], [/ (?:en )?(?:lo que va del mes|(?:en )?lo que llevamos de mes|este mes|el mes actual|so far this month|this month(?: so far)?|the current month) /, () => ({ es: "este mes", en: "this month" })], [/ (?:en )?(?:el mes pasado|el mes anterior|last month|the previous month) /, () => ({ es: "el mes pasado", en: "last month" })],
+    [/ (?:en )?(?:lo que va del ano|lo que va de ano|este ano|so far this year|this year(?: so far)?|year to date) /, () => ({ es: "este año", en: "this year" })], [/ (?:el ano pasado|last year) /, () => ({ es: "el año pasado", en: "last year" })], [/ (?:en )?(?:la semana pasada|last week) /, () => ({ es: "la semana pasada", en: "last week" })], [/ (?:en )?(?:lo que va de la semana|esta semana|so far this week|this week(?: so far)?) /, () => ({ es: "esta semana", en: "this week" })],
+    [/ (?:ayer|yesterday) /, () => ({ es: "ayer", en: "yesterday", dia: true })], [/ (?:hoy|today) /, () => ({ es: "hoy", en: "today", dia: true })], [new RegExp(` (?:en|in|during|durante) (?:el mes de )?(${RANK_X}) `), (g) => mes(rankIMes(g[1]))]];
+  for (const [re, f] of T) { const g = s.match(re); if (!g) continue; if (per) return "raro"; const p = f(g); if (!p) { raro = true; break; } per = p; s = s.replace(re, " @per "); } if (raro || new RegExp(` (?:${RANK_X}) | \\d`).test(s)) return "raro"; return { per, resto: s.replace(/\s+/g, " ").trim() }; }
+const RANK_MES_TXT = "enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre|january|february|march|april|may|june|july|august|september|october|november|december";
+const rankPrepara = (t: string) => ` ${t} `.replace(/ del (mes pasado|mes anterior|ano pasado|trimestre pasado) /g, " el $1 ").replace(/ de (este mes|este ano|esta semana|la semana pasada|ayer|hoy) /g, " $1 ").replace(/ (?:of|for|from) (this month|last month|this year|last year|this week|last week|yesterday|today) /g, " $1 ").replace(/ (this month|last month|this year|last year|this week|last week|yesterday|today)'s /g, " $1 ").replace(new RegExp(` (${RANK_MES_TXT})'s `, "g"), " in $1 ").replace(new RegExp(` (?:del mes )?de (${RANK_MES_TXT}) (?!a |hasta |al |para |del? )`, "g"), " en $1 ").replace(new RegExp(` (?:of|for) (${RANK_MES_TXT}) (?!of |to )`, "g"), " in $1 ").trim();
+const rankLimpio = (q: string) => cargoPliega(q).replace(/’/g, "'").replace(/[¿?¡!.,;:«»"()]+/g, " ").replace(/\s+/g, " ").trim();
+const rankLlano = (q: string) => { const t = rankLimpio(q); return (t + " ").replace(CARGO_RODEO, "").trim() || t; };
+type RankVista = { per: RankPer | null; n: CargoNombre | null; resto: string };
+function rankMira(q: string, hoy: string, libro: LedgerState): RankVista | "raro" { let t = rankPrepara(rankLlano(q)); const indice = cargoDelLibro(libro); if ((libro as any)?.settings?.lang === "en" && !indice.nombres.some((n) => n.raiz === "gas")) t = t.replace(/\bgas\b/g, "gasoline"); const p = rankPeriodo(t, hoy); if (p === "raro") return "raro"; const h = cargoHalla(p.resto, indice); return { per: p.per, n: h?.n ?? null, resto: h ? h.resto : p.resto }; }
+function rankRaras(resto: string): string[] { return resto.split(" ").filter((w) => w && !RANK_VOC.has(w)); }
+export function canonRanking(raw: string, lang: string, state: LedgerState, today: string): string | null {
+  const v = rankMira(raw.replace(/\bpays? me\b/gi, "gives me").replace(/\b(?:come|comes|came|coming)(?: in)? from\b/gi, "comefrom"), today, state); if (v === "raro") return null;
+  const s = ` ${v.resto} `, es = lang === "es";
+  if (/@per.*@per/.test(s)) return null;
+  if (/\d/.test(s) || RANK_VETO.test(s.replace("@per", ""))) return null;
+  if (v.n) return null;
+  const min = RANK_MIN.test(s), max = RANK_MAX.test(s.replace(/\bmas (?:chic[oa]|pequen[oa]|baj[oa]|flojo|floja|debil)\b/g, ""));
+  if (min === max) return null;
+  if (rankRaras(v.resto).length) return null;
+  let pregunta: string | null = null;
+  if (RANK_DEUDA.test(s)) {
+    if (v.per) return null;
+    const su = RANK_SUYAS.test(s), mi = RANK_MIAS.test(s) && !su;
+    if (su === mi) return null;
+    if (su) pregunta = es ? `¿Quién me debe ${max ? "más" : "menos"}?` : `Who owes me the ${max ? "most" : "least"}?`;
+    else if (max) pregunta = es ? "¿A quién le debo más?" : "Who do I owe the most?";
+    else return null;
+  } else {
+    if (/\b(?:quien|quienes|who|whom|whose|who's|persona|person|people)\b/.test(s)) return null;
+    const p = v.per?.es ?? "", d = v.per ? " " + (es ? v.per.es : v.per.en) : es ? " este mes" : " this month";
+    if (RANK_FUENTE.test(s)) {
+      if (/\b(?:gast|spen[dt])/.test(s) || (/\b(?:ingreso|income|entrada)\b/.test(s) && !/\b(?:fuentes?|sources?|principal|main)\b/.test(s) && !/\b(?:de donde|comefrom)\b/.test(s))) return null;
+      pregunta = es ? `¿Cuál es mi ${max ? "mayor" : "menor"} fuente de ingresos${d}?` : `Which source brought in the ${max ? "most" : "least"}${d}?`;
+    } else {
+      if (!RANK_GASTO.test(s) && !/\bwhat (?:takes|eats) most\b/.test(s)) return null;
+      if (!max) return null;
+      /* DEVOLUCIÓN DE LA CASA, EN LA CURA (2026-12-28): la forma desnuda sin
+       * periodo («¿En qué gasto más?») es del relator por excepción escrita
+       * de la casa (modos-ola28): el ranking no tiene rama de categorías y
+       * el relator contesta la misma sustancia. Sin periodo, la pieza cede
+       * entera la categoría; con periodo nombrado, la forma es suya. */
+      if (!v.per) return null;
+      if (p && (es ? !RANK_CAT_ES.test(p) : RANK_CAT_EN_NO.test(v.per!.en))) return null;
+      /* DEVOLUCIÓN DE CANON (corrida entera de la 1119, 2026-12-28): tres
+       * especímenes de una sola clase: formas del mes o la semana en
+       * curso que una puerta de la casa ya sirve con su respuesta
+       * fijada por cerca, y la canónica de la pieza las movía a otra
+       * puerta sin esa ley. (a) «en qué se me fue más este mes», sin la
+       * palabra categoría, es la pregunta del desglose, que nombra lo
+       * sin categoría aparte (H9). (b) «cuál es mi categoría de mayor
+       * gasto este mes», la forma con el gasto en nombre y sin verbo
+       * de gastar, cae nativa en la puerta que aparta lo sin categoría
+       * (H9). (c) En inglés, la categoría que «got/took the most» en
+       * la semana la sirve la puerta que cierra con el total del
+       * periodo. Las tres cesiones van con su periodo nombrado: la
+       * misma forma en otro periodo es de la pieza, y su examen lo
+       * mide. Cambiar la canónica en vez de ceder se midió y se
+       * retiró: las puertas de la casa no comparten alberca (el año
+       * daba otra cifra) y seis filas del examen caían. */
+      if (v.per?.es === "este mes" && /\bse me (?:fue|va|van|ha ido|fueron)\b/.test(s) && !/\b(?:categoria|categorias|category|categories)\b/.test(s)) return null;
+      if (v.per?.es === "este mes" && es && /\bcategoria de (?:mayor|mas) (?:gasto|salida)\b/.test(s)) return null;
+      if (!es && /\bthis week|last week\b/.test(v.per?.en ?? "") && /\b(?:got|took) the most\b/.test(s)) return null;
+      pregunta = es ? `¿En qué categoría gasté más${d}?` : `What category did I spend the most on${d}?`;
+    }
+  }
+  if (!pregunta) return null;
+  if (rankLlano(pregunta) === rankLlano(raw)) return null;
+  return pregunta;
+}
 export function canonAsesor(raw: string): string | null {
   const f = foldQ(raw).replace(/[¿¡]/g, "").replace(/\s+/g, " ").trim();
   for (const [re, to] of CANON_ASESOR) {
@@ -40104,6 +40201,16 @@ function answerBankQuestionCasa(
       if (rfr.kind !== "unknown") return rfr;
     }
   }
+  /* RELEVO DE CLAUDE · PROMEDIO (2026-12-28): la frase del promedio corre
+   * en su forma canónica por la misma puerta; si esa no contesta, la
+   * original corre como siempre. Una vuelta sola. */
+  {
+    const pr = canonPromedio(raw, lang, state, today);
+    if (pr) {
+      const rp = answerBankQuestion(state, key, lang, names, pr, parseCtx, today, pin, mode, learned, convo, askFrame, self);
+      if (rp.kind !== "unknown") return rp;
+    }
+  }
   /* RELEVO DE CLAUDE · ESTACIONALIDAD (2026-12-28): la frase del mes o del
    * día corre en su forma canónica por la misma puerta; si esa no contesta,
    * la original corre como siempre. Una vuelta sola. Al componer, este
@@ -40115,14 +40222,15 @@ function answerBankQuestionCasa(
       if (rre.kind !== "unknown") return rre;
     }
   }
-  /* RELEVO DE CLAUDE · PROMEDIO (2026-12-28): la frase del promedio corre
-   * en su forma canónica por la misma puerta; si esa no contesta, la
-   * original corre como siempre. Una vuelta sola. */
+  /* RELEVO DE CLAUDE · RANKING (2026-12-28): la frase de quién va primero
+   * corre en su forma canónica por la misma puerta; si esa no contesta, la
+   * original corre como siempre. Una vuelta sola. Al componer, este
+   * enganche va detrás del de estacionalidad, en el orden de llegada. */
   {
-    const pr = canonPromedio(raw, lang, state, today);
-    if (pr) {
-      const rp = answerBankQuestion(state, key, lang, names, pr, parseCtx, today, pin, mode, learned, convo, askFrame, self);
-      if (rp.kind !== "unknown") return rp;
+    const rk = canonRanking(raw, lang, state, today);
+    if (rk) {
+      const rrk = answerBankQuestion(state, key, lang, names, rk, parseCtx, today, pin, mode, learned, convo, askFrame, self);
+      if (rrk.kind !== "unknown") return rrk;
     }
   }
   const mem = memoryAnswer(state, lang, raw, today);

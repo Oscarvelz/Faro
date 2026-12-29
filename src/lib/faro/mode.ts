@@ -507,7 +507,15 @@ export const FEATURES = {
   "people.dates": R, "people.gift": R, "people.import-vcf": C, "people.share-in": C,
   "people.totals": C, "people.delete": R,
   /* §1.15 Remesas */
-  "remit.send": R, "remit.for": R, "remit.card": R, "remit.manage": C,
+  // ENMIENDA OLA 1047-E1 (relevo, 2026-12-28): remit.for se RE-ASIENTA
+  // de Ritmo a Esencial. Su piso de Ritmo era la mentira del registro:
+  // por palabra expresa de Oscar del 2026-12-24 (1.3.1047), en la
+  // ventana de Enviar a el Destinatario se muestra y se guarda en todo
+  // modo y con cualquier categoría — el SendPanel ya no lo puertea, y
+  // ningún otro componente lo leía. El «Para» del editor de línea
+  // conserva su propio asiento (editor.for-remit, Ritmo). El asiento
+  // queda declarado por su familia en la §A-quater de modos-ola9.
+  "remit.send": R, "remit.for": E, "remit.card": R, "remit.manage": C,
   /* §1.16 Bancos, tarjetas y recompensas (fallo D-bis 10: alta corta en Ritmo) */
   "cards.group": R, "cards.add": R, "cards.add-full": C, "cards.update": R,
   "cards.pay": R, "cards.edit-delete": R, "cards.factory": C, "cards.capture-add": C,

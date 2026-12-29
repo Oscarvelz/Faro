@@ -718,7 +718,14 @@ const FAMILIAS_REGISTRO: Record<string, { mecanismo: string; cubre: string[] }> 
   // has("remit.manage"), remit-people.tsx): la higiene de esta tabla
   // manda que la enumeración muera el día que el asiento gana su
   // puerta, y ese día es hoy. La familia sigue cubriendo remit.send.
-  remit: { mecanismo: "Remesas: composición sobre remesas.ts; sus verbos finos llevan puerta", cubre: ["remit.send"] },
+  // ENMIENDA OLA 1047-E1 (relevo, 2026-12-28): remit.for ENTRA en la
+  // enumeración. El asiento se re-asentó a Esencial en mode.ts: por
+  // palabra expresa de Oscar del 2026-12-24 (1.3.1047), el
+  // Destinatario de la ventana de Enviar a se muestra y se guarda en
+  // todo modo, y el SendPanel dejó de puertearlo — el asiento declara
+  // ese fallo, como subs.fixed-exists declara el suyo. El «Para» del
+  // editor de línea lleva su propio asiento (editor.for-remit).
+  remit: { mecanismo: "Remesas: composición sobre remesas.ts; sus verbos finos llevan puerta. remit.for declara el fallo de Oscar del 2026-12-24 (1.3.1047): el Destinatario de Enviar a vive en Esencial, sin puerta en el panel", cubre: ["remit.send", "remit.for"] },
   rule: { mecanismo: "las reglas del Asesor: el motor las evalúa enteras (rules.ts); la familia declara el piso de cada aviso", cubre: ["rule.due", "rule.category", "rule.outlier", "rule.recurring", "rule.pace", "rule.goal", "rule.cushion", "rule.floor", "rule.overcommit", "rule.insurance"] },
   sample: { mecanismo: "la casa de muestra nace por composición (sample.ts); sus asientos declaran sus pisos", cubre: ["sample.door", "sample.house-filtered"] },
   scan: { mecanismo: "las hojas de escaneo nacen por composición; sus filas llevan asientos finos (scan.card-capture y hermanas). Captura Ola 1: la revisión completa del recibo emigró de la hoja a la mesa universal (su gobierno vive en capture.review-full); scan.receipt-full-review queda declarado por esta familia como el fallo de la ruta de reversa (DraftCard) hasta que la mesa se verifique en vivo", cubre: ["scan.receipt-review", "scan.receipt-full-review"] },

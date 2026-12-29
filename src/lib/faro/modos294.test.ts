@@ -144,7 +144,9 @@ const MANIFEST: readonly (readonly [FeatureId, Mode])[] = [
   ["people.dates", R], ["people.gift", R], ["people.import-vcf", C], ["people.share-in", C],
   ["people.totals", C], ["people.delete", R],
   // §1.15 Remesas
-  ["remit.send", R], ["remit.for", R], ["remit.card", R], ["remit.manage", C],
+  // remit.for en Esencial: re-asiento de la enmienda OLA 1047-E1
+  // (Oscar, 2026-12-24: el Destinatario de Enviar a vive en todo modo).
+  ["remit.send", R], ["remit.for", E], ["remit.card", R], ["remit.manage", C],
   // §1.16 Bancos, tarjetas y recompensas
   ["cards.group", R], ["cards.add", R], ["cards.add-full", C], ["cards.update", R],
   ["cards.pay", R], ["cards.edit-delete", R], ["cards.factory", C], ["cards.capture-add", C],
