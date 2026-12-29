@@ -47,7 +47,7 @@
  *    seguía contando entre las no nacidas.)
  */
 import { bookMode, readAdvisor, type BookMode } from "./advisor.ts";
-import { actoAEnmendar, actoDelDictado, alPreguntar, completarPregunta, enmiendaDe, esAfirmacion, esNegacion, esPreguntaCompleta, responderDelActo, veredictoAsentado, veredictoConfirmacion, veredictoEnmienda, veredictoFaltaEdad, veredictoFaltaSoltado, veredictoSoltado, type SesionHilo } from "./libreta.ts";
+import { actoAEnmendar, actoDelDictado, alPreguntar, completarPregunta, enmiendaDe, esAfirmacion, esNegacion, esPreguntaCompleta, responderDelActo, veredictoEnmienda, veredictoFaltaEdad, veredictoFaltaSoltado, veredictoSoltado, type SesionHilo } from "./libreta.ts";
 import { manoPara } from "./manos.ts";
 import { cabezaOidoVota } from "./cabeza-oido.ts";
 import { esEmisionMixta } from "./mixta.ts";
@@ -37471,7 +37471,16 @@ function answerBankQuestionInner(
      * la suelta los hace aplicarTurno; aquí se sirve la
      * forma. */
     if (hilo.esperaConfirmacion && hilo.borrador) {
-      if (esAfirmacion(raw)) return servirLibreta(veredictoAsentado(hilo.borrador, lang));
+      /* LA CURA DE LOS «SÍ» (2026-12-28): el «sí» ya no
+       * sirve un «asentado» que el libro no recibe — la
+       * libreta guarda la sesión y no escribe líneas.
+       * Los dictados que el relato vuelve tarjeta se
+       * asientan por su toque (y su «sí» escrito, por el
+       * fallo 17, en la caja); el acto que llegó hasta
+       * aquí no se volvió tarjeta, y su «sí» recibe la
+       * falta verdadera, no el asentado falso. El «no»
+       * sigue soltando, como siempre. */
+      if (esAfirmacion(raw)) return servirLibreta(veredictoFaltaSoltado({ acto: hilo.borrador, via: "sin-tarjeta" }, lang));
       if (esNegacion(raw)) return servirLibreta(veredictoSoltado(hilo.borrador, lang));
     }
     /* SEGUNDO CORTE SUCESOR, CLASE 1: el turno de
@@ -37481,8 +37490,14 @@ function answerBankQuestionInner(
      * monto como puerta del flujo se retiraron por
      * orden del comandante; el costo medido en el campo
      * se declara en el acta del corte. */
-    const actoNuevo = actoDelDictado(raw);
-    if (actoNuevo) return servirLibreta(veredictoConfirmacion(actoNuevo, lang));
+    /* LA CURA DE LOS «SÍ» (2026-12-28): la libreta ya no
+     * sirve su confirmación («¿Lo asiento?») — era una
+     * promesa sin camino: su «sí» no escribía el libro.
+     * Todo dictado que el relato puede volver tarjeta
+     * nace tarjeta en la puerta (con el puente del acto,
+     * en la moneda del libro); el que llega hasta aquí
+     * no tiene tarjeta, y la cascada sigue con el turno:
+     * lo que la casa no puede asentar no se confirma. */
     /* LA FALTA TRAS SOLTAR EL BORRADOR (tercer corte
      * sucesor, clase 1): si la sesión trae la marca de un
      * acto soltado y la pregunta es por ese acto — lo

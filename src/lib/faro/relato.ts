@@ -38,6 +38,7 @@ import { lentOf, lentState, personKey } from "./debts.ts";
 import { loansOf, loanState } from "./loans.ts";
 import { duesWindow } from "./dues.ts";
 import { answerBankQuestion, lineDate, normalizeEs, parseWordNumber, repairAgentText } from "./ask2.ts";
+import { actoDelDictado } from "./libreta.ts";
 import { partirEmisionMixta } from "./mixta.ts";
 import { marcaConfigurar, marcaEditar } from "./orden.ts";
 import { displayName, type makeNamer } from "./defaults.ts";
@@ -2168,6 +2169,89 @@ function reescribirPeticion(folded: string): string {
  * oye el turno entero como siempre (la conversión que cita
  * la cifra de los actos es el espécimen). */
 let mixtoSeq = 0;
+/* LA CURA DE LOS «SÍ» (2026-12-28): EL PUENTE DEL ACTO
+ * DE LA LIBRETA. El dictado que el camino de la casa no
+ * leyó y la libreta sí («envié 1000 de remesa») caía en
+ * la confirmación de la libreta — «¿Lo asiento?» — y su
+ * «sí» contestaba «asentado» sin que nada escribiera el
+ * libro: la libreta guarda la sesión, no asienta. Este
+ * puente nace donde el lector de deudas ya alzó su
+ * lectura: el acto leído por la libreta se vuelve
+ * borrador del relato, con la moneda del libro cuando
+ * el dictado no nombra otra (el acto nace «USD» por
+ * defecto, sin mirar el libro), y la tarjeta de la casa
+ * es la confirmación — su toque es el que asienta, y el
+ * «sí» escrito asienta igual que el toque (fallo 17).
+ * La devolución sin préstamo vivo que la ate no se
+ * vuelve borrador: la vuelta de un gasto compartido no
+ * es ingreso (fallo 10) y el libro no tiene hoy una
+ * línea con esa naturaleza; el puente cede y su resto
+ * queda declarado en el acta de la pieza. */
+function intentarActoLibreta(
+  state: LedgerState, lang: Lang, raw: string, today: string,
+): RelatoResult | null {
+  const acto = actoDelDictado(raw);
+  if (!acto || !acto.monto || !(acto.monto.valor > 0)) return null;
+  if (acto.operacion === "otro") return null;
+  const f = foldQ(raw);
+  let currency: Currency = state.settings.display;
+  if (/\b(dolares|dollars|verdes|bucks)\b/.test(f)) currency = "USD";
+  else if (/\b(cordobas|cords|pesos)\b/.test(f)) currency = "NIO";
+  const amountMinor = Math.round(acto.monto.valor * 100);
+  /* El concepto: el texto sin el verbo, sin la cifra,
+   * sin la moneda y sin la persona; el resto tras una
+   * preposición («de remesa», «en despensa», «por el
+   * internet») o el resto entero. */
+  let resto = " " + f.replace(/[¿?¡!.,;:]/g, " ") + " ";
+  resto = resto.replace(/\$\s*\d[\d.,]*/g, " ").replace(/\b\d[\d.,]*\b/g, " ");
+  resto = resto.replace(/\b(dolares|dollars|verdes|bucks|cordobas|cords|pesos|usd|nio)\b/g, " ");
+  resto = resto.replace(/^\s*(anota|apunta|pon|registra|oye|mira|ojo|hey|fyi|note|log|porfa|ya)\b[\s:,]*/, " ");
+  if (acto.personaTexto) {
+    resto = resto.replace(new RegExp("\\b(a|de|para|to|from)\\s+(mi\\s+|my\\s+)?" + acto.personaTexto.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "g"), " ");
+    resto = resto.replace(new RegExp("\\b(mi|my)\\s+" + acto.personaTexto.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "g"), " ");
+  }
+  resto = resto.replace(/\b(gaste|pague|compre|envie|mande|recibi|vendi|preste|deposite|saque|le di|me dio|me pago|me devolvio|me regreso|i spent|spent|i sent|sent|i got|received|sold|lent)\b/g, " ");
+  resto = resto.replace(/\s+/g, " ").trim();
+  const mPrep = /\b(?:de|del|en|por|para)\s+(?:la\s+|el\s+|las\s+|los\s+|the\s+)?(.+)$/.exec(resto);
+  let concepto = (mPrep ? mPrep[1] : resto).trim();
+  concepto = concepto.replace(/^(la|el|las|los|the)\s+/, "").trim();
+  const cap = (s: string) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
+  let op: RelatoOp | null = null;
+  let concept = cap(concepto);
+  let lentId: string | undefined;
+  let debtSide: "debo" | "me-deben" | undefined;
+  if (acto.devolucion) {
+    /* La devolución atada a un préstamo vivo baja ese
+     * registro (fallo 14: el cobro de lo prestado no es
+     * ingreso, es la vuelta del capital); sin préstamo
+     * que la ate, el puente cede. */
+    if (!acto.persona) return null;
+    const live = lentOf(state).filter((l) => !l.archived && personKey(l.person) === acto.persona);
+    if (live.length !== 1) return null;
+    op = "ingreso";
+    lentId = live[0].id;
+    concept = live[0].person;
+  } else if (acto.operacion === "gastar" || acto.operacion === "pagar") {
+    op = "gasto";
+  } else if (acto.operacion === "remesar") {
+    op = "gasto";
+    if (!concept) concept = lang === "en" ? "Remittance" : "Remesa";
+  } else if (acto.operacion === "recibir" || acto.operacion === "vender") {
+    op = "ingreso";
+  } else if (acto.operacion === "prestar") {
+    op = "prestamo";
+    debtSide = "me-deben";
+    concept = acto.personaNombre ?? (acto.personaTexto ? cap(acto.personaTexto) : concept);
+  }
+  if (!op || !concept) return null;
+  const drafts: RelatoDraft[] = [{
+    op, amountMinor, currency, concept, categoryId: "", subId: "",
+    from: null, to: null, date: today, clause: raw.trim(), duplicate: null,
+    ...(lentId ? { lentId } : {}), ...(debtSide ? { debtSide } : {}),
+  }];
+  return { kind: "drafts", drafts, echo: buildEcho(lang, drafts), figures: [], projected: null };
+}
+
 function intentarMixto(
   state: LedgerState, key: string, lang: Lang, names: Namer, raw: string, today: string,
 ): RelatoResult | null {
@@ -2279,6 +2363,22 @@ export function parseRelato(
    * recordar; el dictado con su «anota» y los demás
    * preludios no se tocan. */
   if (!forced && /^(recuerdame|recordame|acuerdame|acordame|recuerda|recorda|recordarme|acuerdate|remind)\b/.test(foldQ(raw))) return { kind: "unknown", figures: [] };
+  /* LA CURA DE LOS «SÍ» (2026-12-28): LA VUELTA DEL
+   * GASTO COMPARTIDO NO NACE INGRESO. «Mi roommate me
+   * pagó su mitad de la renta» se leía por el bigrama
+   * «me pagó» como un ingreso suelto de «Renta», y su
+   * tarjeta lo asentaba como ingreso — contra el fallo
+   * 10: lo devuelto de un gasto compartido es la vuelta
+   * de ese gasto, nunca ingreso. El libro no tiene hoy
+   * una línea atada al gasto para esta vuelta, así que
+   * el relato cede la forma: ni tarjeta de ingreso ni
+   * confirmación que la prometa; su resto queda
+   * declarado en el acta de la pieza. La marca es la
+   * parte nombrada (mitad, su parte, half, share) con
+   * el pago de vuelta; el pago a secas («Juan me pagó
+   * 50») no se toca. */
+  if (!forced && /\b(mitad|su parte|su mitad|half|share)\b/.test(foldQ(raw))
+    && /\b(me pago|me devolvio|me regreso|paid me|pays me|paid me back|gave me back)\b/.test(foldQ(raw))) return { kind: "unknown", figures: [] };
   if (!forced && marcaEditar(raw)) return { kind: "unknown", figures: [] };
   /* C6, LA CERCA DE CONFIGURAR (2026-12-22; pieza 4 de la 1.20 y ley
    * del destino de Oscar): presupuesto, budget, límite, tope o cap
@@ -2354,6 +2454,18 @@ export function parseRelato(
         }];
         r = { kind: "drafts", drafts, echo: buildEcho(lang, drafts), figures: [], projected: null };
       }
+    } catch { /* el resultado de la casa queda como va */ }
+  }
+  /* LA CURA DE LOS «SÍ» (2026-12-28): donde el camino de
+   * la casa y el lector de deudas no produjeron
+   * borradores, el acto que la libreta leyó se vuelve
+   * borrador del relato por el puente — la tarjeta es
+   * la confirmación que asienta. Si el puente cede, el
+   * resultado de la casa queda intacto. */
+  if (!forced && r.kind === "unknown") {
+    try {
+      const puente = intentarActoLibreta(state, lang, raw, today);
+      if (puente) r = puente;
     } catch { /* el resultado de la casa queda como va */ }
   }
   /* EL COMPONEDOR EN SOMBRA (❄️, asiento 2026-12-20):

@@ -27,17 +27,27 @@ function cadena(preguntas: string[], lang: "es" | "en" = "es") {
   return r;
 }
 
-test("el flujo del borrador: el dictado pide confirmación, el sí asienta, el no suelta", () => {
-  /* Corte sucesor, clase 3, en sus cuatro formas. */
+test("el flujo del borrador: el dictado ya no pide la confirmación de la libreta, el sí recibe la falta verdadera, el no suelta", () => {
+  /* Corte sucesor, clase 3, en sus cuatro formas.
+   * ENMIENDA DE LA CURA DE LOS «SÍ» (2026-12-28): la
+   * libreta ya no sirve su confirmación («¿Lo asiento?»)
+   * ni su «asentado» — guardaba la sesión y no escribía
+   * el libro, y la promesa era falsa. El dictado que el
+   * relato vuelve tarjeta se asienta por la tarjeta en
+   * la puerta de la caja; en esta vía aislada el «sí»
+   * recibe la falta verdadera («no quedó asentado») y la
+   * pregunta siguiente sirve el acto dictado desde la
+   * pila de la sesión, como siempre. */
   const r1 = cadena(["le preste 500 a mi hermano el martes"]);
-  assert.equal(r1.kind, "answer");
   if (r1.kind === "answer") {
-    assert.match(r1.verdict, /¿Lo asiento\?/, "el dictado devuelve su turno de confirmación");
-    assert.match(r1.verdict, /Del préstamo a tu hermano del martes/, "con su eco primero");
+    assert.doesNotMatch(r1.verdict, /¿Lo asiento\?/, "la libreta ya no confirma lo que no puede asentar");
   }
+  const rSi = cadena(["le preste 500 a mi hermano el martes", "si"]);
+  assert.equal(rSi.kind, "answer");
+  if (rSi.kind === "answer") assert.match(rSi.verdict, /eso no quedó asentado/, "el sí recibe la falta verdadera, nunca el asentado falso");
   const r2 = cadena(["le preste 500 a mi hermano el martes", "si", "cuanto fue"]);
   assert.equal(r2.kind, "answer");
-  if (r2.kind === "answer") assert.ok(r2.verdict.includes("$500"), "tras el sí, la pregunta sirve el acto asentado");
+  if (r2.kind === "answer") assert.ok(r2.verdict.includes("$500"), "tras el sí, la pregunta sirve el acto dictado en la sesión");
   const r3 = cadena(["le preste 500 a mi hermano el martes", "no", "cuanto fue"]);
   /* ENMIENDA DEL TERCER CORTE SUCESOR (clase 1, declaración
    * del 2026-12-24): tras el «no», la pregunta por el acto

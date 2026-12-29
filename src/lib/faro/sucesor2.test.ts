@@ -41,19 +41,27 @@ function frio(p: string, lang: "es" | "en" = "es") {
 }
 
 test("el borrador nace en cada dictado, también a mitad de sesión", () => {
+  /* ENMIENDA DE LA CURA DE LOS «SÍ» (2026-12-28): el
+   * borrador sigue naciendo en cada dictado — la pila lo
+   * prueba al final de la cadena — pero la libreta ya no
+   * sirve su confirmación («¿Lo asiento?») ni su
+   * «asentado»: no escribía el libro. El «sí» recibe la
+   * falta verdadera. */
   const r = cadena([{ t: "cuanto gaste este mes" }, { t: "le preste a mi tio 250" }, { t: "si" }, { t: "cuanto le preste a mi tio" }]);
-  assert.ok(r[1].includes("¿Lo asiento?"), r[1]);
-  assert.ok(r[1].includes("tio"), r[1]);
-  assert.ok(r[2].includes("asentado"), r[2]);
+  assert.ok(!r[1].includes("¿Lo asiento?"), r[1]);
+  assert.ok(r[2].includes("no quedó asentado"), r[2]);
   assert.ok(r[3].includes("$250"), r[3]);
 });
 
 test("el eco lleva el nombre propio dictado, en minúsculas o con mayúscula", () => {
+  /* ENMIENDA DE LA CURA DE LOS «SÍ» (2026-12-28): el eco
+   * con el nombre vive ahora en la falta del «sí» y en
+   * el seguimiento, no en la confirmación retirada. */
   const r = cadena([{ t: "le preste a santi 300" }, { t: "si" }, { t: "cuanto le preste a santi" }]);
-  assert.ok(r[0].toLowerCase().includes("santi"), r[0]);
+  assert.ok(r[1].toLowerCase().includes("santi"), r[1]);
   assert.ok(r[2].includes("$300"), r[2]);
   const r2 = cadena([{ t: "Le presté a Nora 150 el lunes" }, { t: "si" }]);
-  assert.ok(r2[0].includes("Nora"), r2[0]);
+  assert.ok(r2[1].includes("Nora"), r2[1]);
 });
 
 test("la edad expira en el hueco de 30 exactos y la respuesta es la falta", () => {

@@ -711,10 +711,20 @@ export function veredictoFaltaEdad(acto: ActoV1, lang: "es" | "en"): { verdict: 
  * por qué no se sirve — nunca la cifra del libro. Por el
  * cierre, la forma es la de la falta por edad; por el «no»
  * y por la muerte sin asentar, la suya. */
-export function veredictoFaltaSoltado(soltado: { acto: ActoV1; via: "no" | "muerte" | "cierre" | "caducada" }, lang: "es" | "en"): { verdict: string; familia: string } {
+export function veredictoFaltaSoltado(soltado: { acto: ActoV1; via: "no" | "muerte" | "cierre" | "caducada" | "sin-tarjeta" }, lang: "es" | "en"): { verdict: string; familia: string } {
   if (soltado.via === "cierre") return veredictoFaltaEdad(soltado.acto, lang);
   const eco = ecoDe(soltado.acto, lang);
   const es = lang === "es";
+  if (soltado.via === "sin-tarjeta") {
+    /* LA CURA DE LOS «SÍ» (2026-12-28): el acto que la
+     * libreta leyó y el relato no volvió tarjeta no se
+     * asienta con un «sí» — la libreta guarda la sesión,
+     * no escribe el libro. El «sí» recibe la verdad: no
+     * quedó asentado, y el camino que sí asienta. */
+    return { familia: soltado.acto.familia, verdict: es
+      ? `${eco}: eso no quedó asentado; no se volvió tarjeta de asiento, así que no entró a tu libro. Si me lo dictas con el monto y en qué fue, te lo dejo en la tarjeta para que lo asientes.`
+      : `${eco}: that was not recorded; it never became a posting card, so it did not enter your book. Dictate it with the amount and what it was, and I will put it on the card for you to post.` };
+  }
   if (soltado.via === "caducada") {
     return { familia: soltado.acto.familia, verdict: es
       ? `${eco}: eso quedó sin asentar; la confirmación caducó cuando el hilo siguió con otra pregunta y el acto se soltó, así que no está en el libro.`

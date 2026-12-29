@@ -112,14 +112,22 @@ test("clase 3: la lápida sirve en inglés como en español, con el hueco de 30 
 
 /* CLASE 4 */
 test("clase 4a: las tres paráfrasis nombradas nacen como dictado y su seguimiento se sirve", () => {
+  /* ENMIENDA DE LA CURA DE LOS «SÍ» (2026-12-28): las
+   * tres paráfrasis siguen naciendo como dictado — su
+   * seguimiento se sirve de la pila — pero la libreta ya
+   * no sirve su confirmación en el primer turno: no
+   * escribía el libro. El «sí» recibe la falta verdadera. */
   const radio = cadena([{ t: "el radio se fue en 135" }, { t: "si" }, { t: "cuanto fue eso" }]);
-  assert.match(radio[0], /Del gasto: \$135\. ¿Lo asiento\?/);
+  assert.doesNotMatch(radio[0], /¿Lo asiento\?/);
+  assert.match(radio[1], /no quedó asentado/);
   assert.match(radio[2], /fueron \$135/);
   const ivo = cadena([{ t: "ivo me quedo debiendo 280" }, { t: "si" }, { t: "cuanto me quedo debiendo ivo" }]);
-  assert.match(ivo[0], /Del préstamo a ivo: \$280/);
+  assert.doesNotMatch(ivo[0], /¿Lo asiento\?/);
+  assert.match(ivo[1], /Del préstamo a ivo: eso no quedó asentado/);
   assert.match(ivo[2], /fueron \$280/);
   const sup = cadena([{ t: "fueron 55 del super" }, { t: "si" }, { t: "cuanto fue eso" }]);
-  assert.match(sup[0], /Del gasto: \$55\. ¿Lo asiento\?/);
+  assert.doesNotMatch(sup[0], /¿Lo asiento\?/);
+  assert.match(sup[1], /no quedó asentado/);
   assert.match(sup[2], /fueron \$55/);
 });
 test("clase 4b: la pregunta por el acto anterior no recibe el más reciente", () => {
@@ -147,10 +155,15 @@ test("clase 6: el «sí» tras una pregunta ajena respondida no asienta el acto 
   const r = cadena([{ t: "le preste a mi tio 250" }, { t: "cuanto gaste este mes" }, { t: "si" }, { t: "cuanto le preste a mi tio" }]);
   assert.equal(r[2], "(unknown)");
   assert.match(r[3], /la confirmación caducó/);
+  /* ENMIENDA DE LA CURA DE LOS «SÍ» (2026-12-28): el
+   * «sí» directo ya no sirve el «asentado» falso de la
+   * libreta — no escribía el libro — sino la falta
+   * verdadera; la mitad de la caducidad, arriba, no se
+   * mueve. */
   const directo = cadena([{ t: "le preste a mi tio 250" }, { t: "si" }]);
-  assert.match(directo[1], /asentado, \$250/);
+  assert.match(directo[1], /eso no quedó asentado/);
   const sobreEl = cadena([{ t: "le preste a mi tio 250" }, { t: "cuanto le preste a mi tio" }, { t: "si" }]);
-  assert.match(sobreEl[2], /asentado, \$250/);
+  assert.match(sobreEl[2], /eso no quedó asentado/);
 });
 test("clase 6: la pregunta partida guarda su mes dado al llegar la cola", () => {
   const r = cadenaFiel([{ t: "cuanto gaste en comida el mes" }, { t: "pasado" }]);

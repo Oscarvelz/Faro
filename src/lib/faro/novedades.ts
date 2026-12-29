@@ -50,6 +50,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1131",
+    date: "2026-12-29",
+    level: "menor",
+    topic: "asesor",
+    title: {
+      es: "Si dictas una remesa, la tarjeta ya nace en la moneda de tu libro",
+      en: "If you dictate a remittance, the card is now born in your book's currency",
+    },
+    points: {
+      es: [
+        "Si dictas «envié 1000 de remesa», el Asesor ya te deja la tarjeta de asiento en la moneda de tu libro para que la confirmes, en vez de preguntarte «¿Lo asiento?» y decir «asentado» sin anotar nada; y cuando algo no llegó a tarjeta, un «sí» ya no te dice que quedó asentado: te dice que no entró a tu libro.",
+      ],
+      en: [
+        "If you dictate \u201cI sent 1000 as a remittance,\u201d the Advisor now leaves you the entry card in your book's currency for you to confirm, instead of asking \u201cShall I enter it?\u201d and saying \u201centered\u201d without writing anything; and when something never reached a card, a \u201cyes\u201d no longer tells you it was entered: it tells you it did not enter your book.",
+      ],
+    },
+  },
+  {
     version: "1.3.1130",
     date: "2026-12-29",
     level: "menor",
