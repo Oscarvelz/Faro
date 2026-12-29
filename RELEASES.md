@@ -11546,3 +11546,106 @@ entera, y reúne la semana.
   publicación con la forma entera medida. La
   corrida entera la repite Canon a la
   recomposición de su pieza.
+
+## 1.3.1124 · 2026-12-29
+
+CALENDARIO CURADO, la quinta familia del
+frente 7 del relevo de Claude, en su segunda
+entrega; y el cierre del censo del paquete
+del panel de la 1.3.1123.
+
+La pieza:
+- canonCalendario reescribe la pregunta de
+  la fecha (qué día cae, cuánto falta para
+  el día) a su forma canónica y la corre por
+  la misma puerta de la Casa; su enganche va
+  detrás del de ranking, en su sitio
+  declarado.
+- La primera entrega salió devuelta de la
+  corrida entera de Canon por una fila del
+  banco de pares: «How much in six months?»
+  pasaba de silencio a respuesta equivocada,
+  tomada por calendario siendo de la
+  proyección. La cura es la nombrada: una
+  guarda dentro de la pieza cede entera la
+  forma pelada «cuánto + en + plazo» sin día
+  ni fecha nombrados, en los dos idiomas y
+  también con el plazo en dígitos.
+- Verificación de Canon al componer: la
+  sonda del banco de pares entero (1.882
+  filas) sobre la pieza curada compuesta da
+  una foto idéntica, fila por fila, a la del
+  árbol sin la pieza: la fila devuelta
+  vuelve al silencio y ninguna otra fila se
+  mueve.
+- Su medida (acta A7 y la de su cura): el
+  examen de la familia sube en español de
+  bien 15 a 31 y en inglés de 11 a 24, 0 a
+  peor; la sonda de la cura da 14 de 14 y el
+  vecindario 629 de 629.
+
+El cierre del censo de la 1123 (el paquete
+del panel de la línea Windows, integrado en
+el árbol archivo por archivo desde su copia
+de publicación faro-panel-publish: la
+construcción del árbol reproduce el vivo
+byte a byte, JS e055be0c y CSS 9de9e778).
+Medido por las corridas enteras de las dos
+composiciones que lo precedieron:
+- captura385: el pin de la grande más nueva
+  se re-fija a la 1.3.1123 (ENMIENDA DE CANON
+  1.3.1124 en la propia cerca).
+- modos-ola2: panel.tsx sale del conjunto
+  exento declarado; el panel ya nombra el
+  sistema de modos (ENMIENDA en la cerca).
+- nombres286: los nombres «Pagos» y
+  «Payments» del tema avisos-pagos se
+  declaran BARE_OK con su razón (la tarjeta
+  nombrándose en su propio tema).
+- El tema avisos-pagos del Manual baja de
+  los muros: sus líneas quedan bajo las 50
+  palabras de captura379 y su burbuja bajo
+  las 26 de ayudabreve, con su sentido
+  entero.
+- Los cuatro temas sum-* de Presupuestos
+  (del paquete de la 1117) traían sus saltos
+  de párrafo como texto literal y líneas de
+  hasta 98 palabras: los saltos quedan como
+  párrafos de verdad y cada línea bajo el
+  muro, sin tocar una palabra. Con esto
+  captura379 cierra entera en verde por
+  primera vez desde la 1117.
+- sondas-t12 L12-01 se re-fija a la verdad
+  del paquete: la cuota a cinco días vive
+  ahora también en la tarjeta, que reunió la
+  semana entera (ENMIENDA DE CANON en la
+  sonda).
+
+AGENDA y EXTREMOS salieron DEVUELTAS de las
+corridas enteras de sus composiciones:
+agenda por cuatro tomas de formas que la
+Casa ya sirve con su frase fijada (la
+pregunta pelada de cuánto se recibe al mes
+y los horizontes de pagos sin día nombrado)
+y extremos por tres (la forma de «tope», de
+presupuesto, y el alcance que la Casa
+resuelve o que no resuelve, que la pieza
+aplanaba o contestaba). Sus curas ya están
+en casa: la de agenda con la guarda
+estrechada por adjudicación de Canon sobre
+su sonda (del lado de cobro cede solo lo
+que la Casa ya sirve; lo que la Casa deja
+en silencio se queda con la pieza) y la de
+extremos en construcción. Cada una conserva
+su asiento y su sitio de enganche
+declarados: agenda entre calendario y
+extremos, extremos detrás de agenda.
+
+- Corrida: 8.089 pruebas, 7 fallos, los
+  siete del conjunto parado (captura882, la
+  frontera §A · E12-1, el censo de agregador
+  y la YearCard de modos-ola12, y el censo
+  §B de modos-ola19); tipos 0. captura379
+  cierra en verde por primera vez desde la
+  1117 y sale del conjunto parado, que baja
+  de 8 a 7.
