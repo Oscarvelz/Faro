@@ -204,6 +204,23 @@ html[data-theme="tron"] .lens {
 html[data-theme="tron"] .lens .lens-kicker { color: #8fb1bb !important; letter-spacing: .12em; }
 html[data-theme="tron"] .lens .lens-note { color: #8fb1bb !important; }
 html[data-theme="tron"] .lens .lens-value { color: #f2fdff !important; }
+/* 2026-12-29 (fallo de Oscar sobre la 1.3.1133): en Tron la tinta de Exo 2
+   desborda su caja hacia abajo y la cifra de los lentes quedaba 2px más
+   baja que en claro, pegando con los botones de esquina (medido: tinta a
+   botón −3.6px en Tron contra −1.6px en claro). La cifra sube 2px, solo
+   en Tron, hasta la paridad con claro. */
+html[data-theme="tron"] .lens .lens-value { transform: translateY(-2px); }
+/* 2026-12-29 (orden de Oscar): los botones de esquina de las tres fichas
+   bajan un pelín (2px en la escala declarada), solo en Tron: 30px a 28px.
+   Su puesto no se mueve. */
+html[data-theme="tron"] .lens-corner { width: 28px; height: 28px; min-width: 28px; }
+/* 2026-12-29 (orden de Oscar): en Tron la barrita de USADO caía sobre la
+   línea brillante del borde y se fundía con ella. La barra gana 6px de
+   alto solo en Tron y la barrita se sienta en esa banda, bajo la cifra:
+   aire sobre ella y aire entre ella y el borde. */
+[data-theme="tron"] .desk-bar { padding-bottom: 10px; }
+[data-theme="tron"] .desk-bar > :nth-child(2)::before,
+[data-theme="tron"] .desk-bar > :nth-child(2)::after { bottom: -7px; }
 html[data-theme="tron"] .lens.is-have { box-shadow: inset 0 -2px 0 #3fd6f5, 0 6px 14px -8px rgba(63, 214, 245, .7) !important; }
 html[data-theme="tron"] .lens.is-spend { box-shadow: inset 0 -2px 0 #ff9d2a, 0 6px 14px -8px rgba(255, 122, 0, .7) !important; }
 html[data-theme="tron"] .lens.is-debt { box-shadow: inset 0 -2px 0 #ff2a2a, 0 6px 14px -8px rgba(255, 42, 42, .7) !important; }

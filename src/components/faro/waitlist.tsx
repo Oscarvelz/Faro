@@ -218,15 +218,20 @@ function WishCard({ w, now }: { w: Wish; now: Date }) {
   };
   return (
     <article className="wl-card" data-anchor="wish-card">
-      <div className="wl-ring-wrap" aria-hidden>
-        <svg className="wl-ring" viewBox="0 0 64 64">
-          <circle className="wl-ring-bg" cx="32" cy="32" r="26" />
-          <circle className="wl-ring-fg" cx="32" cy="32" r="26" strokeDasharray={C} strokeDashoffset={C * (1 - frac)} />
-        </svg>
-        <Hourglass className="wl-ring-ico" />
-      </div>
       <div className="wl-main">
         <div className="wl-top">
+          {/* El anillo vive en la línea de la cabeza (2026-12-29, ley de
+              envoltorio): como columna lateral de 64px dejaba una franja
+              muerta del alto entero de la tarjeta; como medallón de la
+              cabeza conserva su oficio — la cuenta atrás del deseo — sin
+              hueco. */}
+          <div className="wl-ring-wrap" aria-hidden>
+            <svg className="wl-ring" viewBox="0 0 64 64">
+              <circle className="wl-ring-bg" cx="32" cy="32" r="26" />
+              <circle className="wl-ring-fg" cx="32" cy="32" r="26" strokeDasharray={C} strokeDashoffset={C * (1 - frac)} />
+            </svg>
+            <Hourglass className="wl-ring-ico" />
+          </div>
           <strong className="wl-concept">{w.concept}</strong>
           <button type="button" className={`tray-drop${armed ? " is-armed" : ""}`} aria-label={L(lang, "Borrar deseo", "Delete wish")}
             onClick={() => {
@@ -237,7 +242,14 @@ function WishCard({ w, now }: { w: Wish; now: Date }) {
           </button>
         </div>
         {w.amountMinor != null
-          ? <p className="wl-price num">{fmtAmt(w.amountMinor, w.currency)}{w.store ? <span className="wl-store"> · {w.store}</span> : null}</p>
+          ? (
+            <div className="wl-price-row">
+              <p className="wl-price num">{fmtAmt(w.amountMinor, w.currency)}{w.store ? <span className="wl-store"> · {w.store}</span> : null}</p>
+              <button type="button" className="btn secondary wl-scenario-btn" data-anchor="wish-scenario" onClick={runScenario}>
+                {L(lang, "¿Qué pasaría si lo compro?", "What if I buy it?")}
+              </button>
+            </div>
+          )
           : (
             <div className="wl-noprice">
               <p className="wl-noprice-note">{L(lang, "Sin precio todavía: sin precio no hay escenario ni cuenta.", "No price yet: with no price there is no scenario and no tally.")}</p>
@@ -266,21 +278,14 @@ function WishCard({ w, now }: { w: Wish; now: Date }) {
         ) : null}
         {!ripe && !w.permanent ? <p className="wl-left">{leftText(w, lang, now)}</p> : null}
         {w.permanent ? <p className="wl-left">{L(lang, "En tu lista, sin más preguntas.", "On your list, with no more questions.")}</p> : null}
-        {w.amountMinor != null ? (
-          <>
-            <button type="button" className="btn secondary wl-scenario-btn" data-anchor="wish-scenario" onClick={runScenario}>
-              {L(lang, "¿Qué pasaría si lo compro?", "What if I buy it?")}
-            </button>
-            {showScenario && scenario ? (
-              <div className="wl-scenario" data-anchor="wish-scenario-out">
-                {scenario.map((line, i) => <p key={i}>{line}</p>)}
-              </div>
-            ) : null}
-          </>
+        {w.amountMinor != null && showScenario && scenario ? (
+          <div className="wl-scenario" data-anchor="wish-scenario-out">
+            {scenario.map((line, i) => <p key={i}>{line}</p>)}
+          </div>
         ) : null}
         {ripe ? (
           <div className="wl-ask" data-anchor="wish-ask">
-            <p className="wl-ask-q">{waitQuestion(lang, personName)}</p>
+            <p className="wl-ask-q"><Hourglass className="wl-ask-ico" aria-hidden />{waitQuestion(lang, personName)}</p>
             <div className="wl-ask-row">
               <button type="button" className="btn" data-anchor="wish-buy" onClick={() => setBuying(true)}>{L(lang, "Lo compro", "I'll buy it")}</button>
               <button type="button" className="btn secondary" data-anchor="wish-leave" onClick={() => commit((s) => leaveWish(s, w.id, new Date()), L(lang, "Deseo dejado", "Wish left"))}>{L(lang, "Lo dejo", "I'll leave it")}</button>

@@ -2,7 +2,7 @@ import "./instruments.css";
 import { Note } from "./finish";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { createPortal } from "react-dom";
-import { ArrowUpDown, Calculator, Check, ListPlus, RotateCcw, SlidersHorizontal, ChevronDown, Delete, Maximize2, Minimize2, Pencil, Send, Trash2, X } from "lucide-react";
+import { ArrowLeftRight, ArrowUpDown, Calculator, Check, ListPlus, RotateCcw, SlidersHorizontal, ChevronDown, Delete, Maximize2, Minimize2, Pencil, Send, Trash2, X } from "lucide-react";
 import { convertMinor, evalExpr, formatMoney, formatRate, parseAmount } from "@/lib/faro/money";
 import type { Currency } from "@/lib/faro/types";
 import { useFaro } from "./provider";
@@ -12,6 +12,34 @@ import { Hint } from "./hint";
 import { SlipApply } from "./slip-apply";
 
 const SLIPS_KEY = "faro-slips";
+
+/* Los signos de la tasa con letra propia (2026-12-29, fallo de Oscar):
+ * en Tron el $ de Exo 2 no se lee como signo de dólar (su barra no cruza
+ * la ese) ni en la cabecera «1 $ equivale a» ni en la cifra de la tasa.
+ * Como en la barra de Central (figC de screens.tsx), la C de «C$» y el $
+ * se componen en Outfit vía las clases fx-cur-c / fx-cur-s; la regla de
+ * letra vive en instruments.css y solo viste en Tron. */
+function fxSigns(s: string): React.ReactNode[] {
+  const out: React.ReactNode[] = [];
+  let rest = s;
+  let k = 0;
+  while (rest.length) {
+    const ci = rest.indexOf("C$");
+    const di = rest.indexOf("$");
+    if (ci === -1 && di === -1) { out.push(rest); break; }
+    if (ci !== -1 && (di === -1 || ci < di)) {
+      if (ci > 0) out.push(rest.slice(0, ci));
+      out.push(<span key={k++} className="fx-cur-c">C</span>);
+      out.push(<span key={k++} className="fx-cur-s">$</span>);
+      rest = rest.slice(ci + 2);
+    } else {
+      if (di > 0) out.push(rest.slice(0, di));
+      out.push(<span key={k++} className="fx-cur-s">$</span>);
+      rest = rest.slice(di + 1);
+    }
+  }
+  return out;
+}
 
 type Slip = { id: string; kind: "fx" | "sum"; from?: Currency; text: string; label: string };
 
@@ -144,18 +172,27 @@ export function Instruments({ pinned = false, contained = false }: { pinned?: bo
   };
   return (
     <div className="tool-stack" ref={box}>
+      {/* LA CABECERA DE LA PÁGINA (Oscar, 2026-12-29): la ventana se
+          nombra en grande con la placa de su icono, como Presupuestos:
+          «Divisas y remesas», porque la ventana es las dos cosas — la
+          tasa y el cambio, y el envío. La tarjeta del conversor conserva
+          su título propio, «Cambio». */}
+      <div className="fx-hero">
+        <span className="fx-hero-mark"><ArrowLeftRight aria-hidden /></span>
+        <span className="fx-hero-title">{t("tools.title")}</span>
+      </div>
       <section className={`card tool-card rate-plate${fxOpen ? "" : " is-shut"}`} data-anchor="tools-rate">
         <div className="tool-title">
           <div role="button" tabIndex={0} className="fx-fold" data-anchor="fx-fold" aria-expanded={fxOpen} onClick={() => setFxOpen((open) => !open)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setFxOpen((open) => !open); } }}>
-            <span className="serif text-xl lab-head">{t("rate.label")}<Hint topic="tasa" /></span>
-            {fxOpen ? null : <em className="fx-brief num">C${formatRate(settings.rateE4)}</em>}
+            <span className="serif text-xl lab-head">{fxSigns(t("rate.label"))}<Hint topic="tasa" /></span>
+            {fxOpen ? null : <em className="fx-brief num">{fxSigns(`C$${formatRate(settings.rateE4)}`)}</em>}
             <ChevronDown className={fxOpen ? "fold-chev is-open" : "fold-chev"} />
           </div>
         </div>
         {fxOpen ? (
           <>
             <div className="rate-head">
-              <p className="rate-figure num">C${formatRate(settings.rateE4)}</p>
+              <p className="rate-figure num">{fxSigns(`C$${formatRate(settings.rateE4)}`)}</p>
               <p className="rate-stamp">
                 <span>{settings.rateSource}</span>
                 <em>{t("rate.asof")} {settings.rateAsOf}</em>
@@ -303,6 +340,7 @@ export function Instruments({ pinned = false, contained = false }: { pinned?: bo
                 const all = n === slips.length;
                 const en = lang === "en";
                 confirm({
+                  icon: "Trash2",
                   title: all ? (en ? "Delete all saved?" : "¿Borrar todos los guardados?") : (en ? `Delete ${n} saved?` : `¿Borrar ${n} guardado${n === 1 ? "" : "s"}?`),
                   body: slips.filter((x) => picked.has(x.id)).map((x) => (x.kind === "sum" ? pretty(x.label) : x.label)).slice(0, 4).join("\n") + (n > 4 ? (en ? `\n…and ${n - 4} more` : `\n…y ${n - 4} más`) : ""),
                   danger: true,
@@ -390,7 +428,7 @@ export function Instruments({ pinned = false, contained = false }: { pinned?: bo
                   type="button"
                   className="slip-mini"
                   aria-label={t("delete")}
-                  onClick={() => confirm({ title: t("delete"), body: slip.label, danger: true, yes: t("delete"), run: () => writeSlips(slips.filter((item) => item.id !== slip.id)) })}
+                  onClick={() => confirm({ icon: "X", title: t("delete"), body: slip.label, danger: true, yes: t("delete"), run: () => writeSlips(slips.filter((item) => item.id !== slip.id)) })}
                 >
                   <X />
                 </button>

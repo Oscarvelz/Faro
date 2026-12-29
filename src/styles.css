@@ -2733,22 +2733,42 @@ html:is([data-theme="claro"], [data-theme="lino"], [data-theme="costa"], [data-t
 /* (Retirado el 2026-12-29 por orden de Oscar: el padding-bottom de 7px
    solo en temas claros hacía la barra del día 8px más alta que la de
    Tron; la barra del día baja a la altura de la de noche.) */
-html:is([data-theme="claro"], [data-theme="lino"], [data-theme="costa"], [data-theme="marfil"], [data-theme="niebla"], [data-theme="piedra"]) .desk-bar > :nth-child(2)::before,
-html:is([data-theme="claro"], [data-theme="lino"], [data-theme="costa"], [data-theme="marfil"], [data-theme="niebla"], [data-theme="piedra"]) .desk-bar > :nth-child(2)::after {
-  content: ""; position: absolute; left: 12px; bottom: 0; height: 3px; border-radius: 3px; pointer-events: none;
+/* 2026-12-29 (fallo de Oscar): la barrita vivía solo en los seis temas
+   claros y en Tron y los demás oscuros USADO no tenía barrita. La regla
+   es ahora de todos los temas, con la misma geometría y los mismos
+   colores relativos (el carril es la tinta al 8 % y el lleno el acento:
+   cada tema lo lee en su clima). */
+.desk-bar > :nth-child(2)::before,
+.desk-bar > :nth-child(2)::after {
+  content: ""; position: absolute; bottom: -2px; height: 3px; border-radius: 3px; pointer-events: none;
 }
-html:is([data-theme="claro"], [data-theme="lino"], [data-theme="costa"], [data-theme="marfil"], [data-theme="niebla"], [data-theme="piedra"]) .desk-bar > :nth-child(2)::before {
-  right: 10%; background: color-mix(in oklab, var(--fg) 8%, transparent);
+/* La barrita centrada bajo su cifra (2026-12-29, orden de Oscar): el
+   carril mide el 64 % de la celda y se centra en ella, a la medida de
+   la tinta del porcentaje; el lleno corre desde su borde izquierdo. */
+.desk-bar > :nth-child(2)::before {
+  left: 50%; transform: translateX(-50%); width: 64%; background: color-mix(in oklab, var(--fg) 8%, transparent);
 }
-html:is([data-theme="claro"], [data-theme="lino"], [data-theme="costa"], [data-theme="marfil"], [data-theme="niebla"], [data-theme="piedra"]) .desk-bar > :nth-child(2)::after {
-  width: calc((90% - 12px) * var(--usedf, 0));
+.desk-bar > :nth-child(2)::after {
+  left: 18%;
+  width: calc(64% * var(--usedf, 0));
   background: linear-gradient(90deg, color-mix(in oklab, var(--accent) 75%, #fff), var(--accent));
   box-shadow: 0 0 6px color-mix(in oklab, var(--accent) 35%, transparent);
   transition: width .6s cubic-bezier(.22, 1, .36, 1);
 }
-html:is([data-theme="claro"], [data-theme="lino"], [data-theme="costa"], [data-theme="marfil"], [data-theme="niebla"], [data-theme="piedra"]) .desk-bar[data-over] > :nth-child(2)::after {
+.desk-bar[data-over] > :nth-child(2)::after {
   background: linear-gradient(90deg, color-mix(in oklab, var(--bad) 70%, #fff), var(--bad));
 }
+/* La celda de USADO es el ancla de su barrita (2026-12-29): en los temas
+   claros la celda ya va posicionada por la regla del brillo (línea
+   2719); en Tron y los demás oscuros no lo estaba, y la barrita se
+   anclaba a la barra entera y la cruzaba de borde a borde. La celda se
+   posiciona en todos los temas y la barrita vive bajo su cifra. */
+/* Y su contenido va CENTRADO (2026-12-29, orden de Oscar con su
+   recuadro: la tinta del porcentaje quedaba a la izquierda de su
+   celda, 25px fuera del centro medido): el rótulo y la cifra de USADO
+   se centran en la celda, y la barrita, ya centrada, cae bajo la
+   cifra en el mismo eje. */
+.desk-bar > :nth-child(2) { position: relative; justify-items: center; }
 @media (prefers-reduced-motion: reduce) {
   html:is([data-theme="claro"], [data-theme="lino"], [data-theme="costa"], [data-theme="marfil"], [data-theme="niebla"], [data-theme="piedra"]) .desk-bar::after { animation: none; }
 }

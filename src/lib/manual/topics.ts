@@ -352,9 +352,9 @@ export const MANUAL_CHAPTERS: Chapter[] = [
       {
         id: "tasa-rapida",
         depth: "tip",
-        title: ["Tasa en Central", "Rate on Desk"],
+        title: ["Divisas en Central", "Currencies on Desk"],
         sum: ["Tu tasa de hoy, y la puerta a la Mesa de cambio.", "Today's rate, and the door to the Exchange desk."],
-        what: ["Tasa muestra cuántos córdobas vale un dólar en tu vista. Tócala para abrir la [[Mesa de cambio]] con la calculadora.", "Rate shows how many córdobas one dollar is worth in your view. Tap it to open the [[Exchange desk]] with the calculator."],
+        what: ["Divisas muestra cuántos córdobas vale un dólar en tu vista. Tócala para abrir la [[Mesa de cambio]] con la calculadora.", "Currencies shows how many córdobas one dollar is worth in your view. Tap it to open the [[Exchange desk]] with the calculator."],
         go: { screen: "desk", anchor: "desk-rate", where: ["Central, barra de arriba, a la derecha", "Desk, top strip, right"] },
         terms: [["Tipo de cambio", "Exchange rate"], ["Tasa y cambio", "Rate and exchange"]],
         keys: ["desk.rate"],

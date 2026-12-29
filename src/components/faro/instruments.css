@@ -184,3 +184,14 @@
 .slip-bulk .slip-all { display: inline-flex !important; align-items: center !important; min-height: 36px; margin: 0; padding: 0; }
 .slip-bulk { align-items: center; }
 
+/* 2026-12-29 (orden de Oscar): la ventana se nombra como página, con la
+   placa de su icono, en la forma asentada de Presupuestos (.pgb-hero):
+   «Divisas y remesas». La tarjeta del conversor conserva su «Cambio». */
+.fx-hero { display: flex; align-items: center; gap: 10px; }
+.fx-hero-mark { width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; background: color-mix(in oklab, var(--accent) 16%, transparent); border: 1px solid color-mix(in oklab, var(--accent) 45%, transparent); color: var(--accent); flex: none; }
+.fx-hero-mark svg { width: 21px; height: 21px; }
+.fx-hero-title { font-size: 1.3rem; font-weight: 700; letter-spacing: -.01em; }
+/* Los signos de la tasa en Tron (fallo de Oscar, 2026-12-29): el $ de
+   Exo 2 no se lee como signo de dólar; la C y el $ de la placa de la tasa
+   se componen en Outfit, como la C de la barra de Central. */
+[data-theme="tron"] .fx-cur-c, [data-theme="tron"] .fx-cur-s { font-family: "Outfit", "Exo 2", sans-serif; font-weight: 600; }

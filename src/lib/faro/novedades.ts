@@ -79,6 +79,28 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1134",
+    date: "2026-12-29",
+    level: "menor",
+    clase: "trabajo",
+    title: {
+      es: "La ventana de cambio se llama Divisas y remesas",
+      en: "The exchange window is now Currencies and Remittances",
+    },
+    points: {
+      es: [
+        "La ventana que abre la casilla Divisas de Central se titula ahora «Divisas y remesas», y el tema del Manual se llama «Divisas en Central».",
+        "La barrita que marca lo usado del mes aparece ahora en todos los temas, también en los claros, y va centrada con su cifra.",
+        "La tarjeta de la Lista de espera se ve recompuesta: el anillo va en un medallón junto al nombre y el monto en su burbuja.",
+      ],
+      en: [
+        "The window opened by Central's Currencies cell is now titled “Currencies and Remittances,” and the Manual topic is “Currencies on Desk.”",
+        "The bar that marks how much of the month is used now appears in every theme, light ones included, centered with its figure.",
+        "The Waiting List card has been recomposed: the ring sits in a medallion beside the name and the amount in its bubble.",
+      ],
+    },
+  },
+  {
     version: "1.3.1133",
     date: "2026-12-29",
     level: "menor",
