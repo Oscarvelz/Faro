@@ -11741,3 +11741,55 @@ La pieza:
 
 - Corrida: 8.089 pruebas, 7 fallos, los
   siete del conjunto parado; tipos 0.
+
+## 1.3.1127 · 2026-12-29
+
+EXTREMOS, la cuarta familia del frente 7
+del relevo de Claude (segunda mano, A9),
+en su tercera entrega.
+
+La pieza:
+- canonExtremos reescribe la pregunta del
+  extremo (el gasto más grande, el cobro
+  más chico, con su periodo y su alcance) a
+  su forma canónica y la corre por la misma
+  puerta de la Casa; su enganche entra
+  delante del de contrafactual, en su sitio
+  declarado del orden de llegada.
+- Salió devuelta dos veces de la corrida
+  entera de Canon. La primera, por tres
+  tomas: las formas de «tope» (de
+  presupuesto), el alcance del historial
+  aplanado al global y el alcance que no
+  resuelve contestado. La segunda, porque
+  su espécimen verdadero no era el del
+  historial: a «what was the biggest food
+  expense» la Casa contesta con el alcance
+  de la categoría Alimentos (el Súper de
+  $95) y la pieza resolvía la palabra
+  «food» al concepto de línea Comida ($42).
+- La cura final trae cuatro guardas: el
+  «tope» cede entero; la forma que nombra
+  el historial como alcance cede entera; el
+  alcance que solo resuelve como
+  subcategoría calla; y si el alcance
+  hallado no es la categoría y el grupo de
+  la palabra dicha trae la raíz de una
+  categoría del libro distinta del nombre
+  hallado, la pieza calla y la frase corre
+  por la Casa.
+- Su medida (acta A9 y las de sus curas):
+  el examen sellado de 248 filas sale
+  idéntico antes y después de la última
+  guarda (0 cambios); la sonda ampliada da
+  13 de 13 y el vecindario 629 de 629.
+- Verificación de Canon en el árbol al
+  componer: «food» ya da el Súper de $95
+  con su alcance, la gemela «grocery» no se
+  mueve, el «tope» va a presupuesto, el
+  historial da la Renta de $950, y la forma
+  española «en comida» contesta lo mismo
+  que la Casa sin la pieza, que es su
+  respuesta propia.
+
+- Corrida de Canon (red1127): 8.089 pruebas, 7 fallos (el conjunto parado), tipos en cero.
