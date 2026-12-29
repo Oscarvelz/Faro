@@ -11649,3 +11649,54 @@ extremos, extremos detrás de agenda.
   cierra en verde por primera vez desde la
   1117 y sale del conjunto parado, que baja
   de 8 a 7.
+
+## 1.3.1125 · 2026-12-29
+
+AGENDA CURADA, la sexta familia del frente
+7 del relevo de Claude, en su segunda
+entrega.
+
+La pieza:
+- canonAgenda reescribe la pregunta de la
+  semana y del día (qué pagos hay, qué cae
+  el viernes) a su forma canónica y la corre
+  por la misma puerta de la Casa; su
+  enganche va entre el de calendario y el
+  de extremos, en su sitio declarado.
+- La primera entrega salió devuelta de la
+  corrida entera de Canon por cuatro tomas:
+  la pregunta pelada de cuánto se recibe al
+  mes (de la historia) y tres horizontes de
+  pagos sin día nombrado que la puerta de
+  tiempo de la Casa ya sirve con su frase
+  fijada.
+- La cura trae dos guardas dentro de la
+  pieza: el horizonte de pagos sin día
+  nombrado cede entero a la puerta de
+  tiempo, y la pregunta pelada de cuánto se
+  recibe o cobra al mes cede entera a la
+  historia.
+- El alcance del lado de cobro lo adjudicó
+  Canon con su sonda sobre el árbol sin la
+  pieza: cede solo lo que la Casa ya sirve
+  («qué cobros tengo en <plazo>», de su
+  familia agenda propia, y «what charges do
+  I have in <term>», de cargo) y se queda lo
+  que la Casa deja en silencio («qué me
+  cobran en…», «what do I get paid in…»),
+  donde su respuesta es servicio y no toma.
+  La costura del examen bajó de 9 a 6 filas,
+  todas del lado de pagos.
+- Su medida (acta A8 y la de su cura): el
+  examen de la familia conserva 218 de 224;
+  la sonda de la cura da 20 de 20 y el
+  vecindario 629 de 629.
+- Verificación de Canon en el árbol al
+  componer: las cuatro formas devueltas
+  vuelven a su puerta con su frase fijada
+  (sondas-tiempo 14 de 14, la historia
+  recibe la suya) y las formas del examen
+  de la pieza contestan.
+
+- Corrida: 8.089 pruebas, 7 fallos, los
+  siete del conjunto parado; tipos 0.
