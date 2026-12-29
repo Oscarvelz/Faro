@@ -12027,3 +12027,56 @@ La pieza:
   verificada por huella.
 
 - Corrida de Canon (red1132): 8.097 pruebas (las 4 nuevas de la 1131 y las de la batería novedades-clase de esta ola), 7 fallos (el conjunto parado), tipos en cero. La corrida murió a mitad del chunk 06 por una muerte del servicio y se reanudó solo en lo que faltaba, sobre la misma copia.
+
+## 1.3.1133 · 2026-12-29
+
+LA PIEZA DE CENTRAL, de la línea
+Structure, aprobada por Oscar y publicada
+por esa línea bajo el protocolo, con el
+turno pasado por Canon desde la 1.3.1132.
+
+La pieza:
+- La fila héroe de Central: TENGO,
+  GASTARÉ y PAGOS con las cifras más
+  grandes de la pantalla y su escalera por
+  largo, para que sean lo primero que se
+  lee.
+- La tercera casilla de la barra es ahora
+  la puerta Divisas: muestra la
+  equivalencia («$1 = C$…») y abre divisas
+  y remesas, con el distintivo leve
+  asentado (variante A). La barra quedó
+  más plana y con la misma altura en día y
+  en noche.
+- En Tron, la C de «C$» se compone en
+  Outfit y en los temas claros el $
+  también, para que ambos signos se lean
+  enteros.
+- Los botones de esquina de las tres
+  fichas quedaron en 30px, y la nota de
+  GASTARÉ es la simple siempre («Sale este
+  mes»), por decisión de Oscar del
+  2026-12-29: la composición con el
+  apartado la cuenta la banda de Ahorros,
+  no la fila héroe. Dos retiros en
+  modos-ola12.test.ts nacen de esa misma
+  decisión y viajaron en el commit de
+  source de la línea.
+- La ayudita de la lupa en el Manual quedó
+  en 16px con su velo, visible entera al
+  pasar o al enfocar (manual.css).
+- Verificación de la línea: build y tipos
+  en cero; su corrida de la lista dio
+  4.889 pruebas con los mismos 6 fallos de
+  la 1.3.1132 prístina con el mismo
+  comando; bancos con datos sucios en
+  claro y en Tron, en orden.
+- Integración de Canon: el delta entró al
+  árbol por los archivos de la rama
+  (screens.tsx, styles.css, tron.css,
+  i18n.ts, novedades.ts con su nota,
+  modos-ola12.test.ts y manual.css), y la
+  reconstrucción del árbol integrado
+  reprodujo el dist publicado byte por
+  byte: JS e2ff5d87 y CSS 632f4924, los de
+  la viva.
