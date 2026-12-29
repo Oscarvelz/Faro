@@ -11977,3 +11977,53 @@ La pieza:
   exactamente ese delta.
 
 - Corrida de Canon (red1131): 8.093 pruebas (las 4 nuevas son la batería si.test.ts de la pieza), 7 fallos (el conjunto parado), tipos en cero.
+
+## 1.3.1132 · 2026-12-29
+
+LA OLA DE NOVEDADES, del Constructor del
+traslado: la corrección que Oscar ordenó
+el 2026-12-25, en su propia ola, sin
+interrumpir la cola que corría.
+
+La pieza:
+- Cada cambio lleva su clase marcada en el
+  dato: «fix» para lo que se solucionó o
+  arregló, «añadidura» para la función
+  nueva y «trabajo» para el trabajo hecho.
+  La clase nace con la ola: las notas ya
+  publicadas no la llevan y no se
+  reescriben (nunca retrospectivo); desde
+  NEWS_CLASS_SINCE, la cerca de la batería
+  novedades-clase exige la clase en toda
+  nota nueva.
+- El resumen que se presenta al abrir ya no
+  funde los títulos de varias versiones en
+  una sola línea bajo «Cambios menores»,
+  cortada con «y más cambios menores»:
+  cada cambio del tramo lleva su línea
+  propia, su primer punto verdadero con su
+  clase delante cuando la trae. El punto
+  medio de oro manda en el largo: pasadas
+  cinco líneas, una última cuenta las que
+  quedan y dice dónde vive cada una.
+- Su medida: baterías de Novedades 29 de
+  29; tipos en cero en sus dos árboles;
+  suites con conjuntos de fallo idénticos
+  (5 y 5); libro 0 de 5.064. Campo y
+  adversario no se corrieron, declarado con
+  su razón en el acta: el motor no importa
+  novedades.ts.
+- Canon fijó NEWS_CLASS_SINCE a «1.3.1132»,
+  la versión de la propia ola, con su
+  enmienda escrita en el dato, como pidió
+  el acta; y la nota de esta versión nace
+  ya con su clase («fix»: la línea fundida
+  era el defecto fallado). La composición
+  de novedades.ts fue por mezcla de tres
+  vías contra la base 1.3.1130, sin
+  conflictos, guardando la nota de la 1131
+  que el árbol ya traía; los demás archivos
+  viajaron enteros sobre la misma base,
+  verificada por huella.
+
+- Corrida de Canon (red1132): 8.097 pruebas (las 4 nuevas de la 1131 y las de la batería novedades-clase de esta ola), 7 fallos (el conjunto parado), tipos en cero. La corrida murió a mitad del chunk 06 por una muerte del servicio y se reanudó solo en lo que faltaba, sobre la misma copia.
