@@ -1,0 +1,2 @@
+/* Cambia los pesos del oído sin tocar ../oido-3: con OIDO=<carpeta>, lo que se lea de oido-3/pesos sale de ahí. Se carga con --import. */
+import fs from "node:fs"; import { syncBuiltinESMExports } from "node:module"; const D = process.env.OIDO, lee = fs.readFileSync; if (D) { fs.readFileSync = (p, ...r) => { const m = String(p?.href ?? p).match(/\/oido-3\/pesos\/((?:es|en)\.json|frases\.jsonl)$/); return m ? lee(`${D}/${m[1]}`, ...r) : lee(p, ...r); }; syncBuiltinESMExports(); }

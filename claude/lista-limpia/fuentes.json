@@ -1,0 +1,9 @@
+{
+ "lookups": {
+  "paquete": "spacy_lookups_data-1.0.5-py2.py3-none-any.whl",
+  "de": "https://pypi.org/project/spacy-lookups-data/1.0.5/",
+  "licencia": "MIT (Copyright 2019 ExplosionAI GmbH); el paquete no dice de qué textos salen las probabilidades",
+  "sha256": "466f21f087e4144bc93800679437ec5a17be7d0888734b1ba880b3ecb0978bc6"
+ },
+ "vectores": "../oido-chico/material/fuentes.json; el meta de cada paquete los lista como CC0"
+}
