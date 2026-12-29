@@ -1329,7 +1329,7 @@ export function Shell() {
           cards: [{
             kicker: lang === "en" ? `What's new · ${FARO_VERSION}` : `Novedades · ${FARO_VERSION}`,
             title: sum.title[lang],
-            points: [sum.point[lang]],
+            points: sum.points[lang],
           }],
           ok: lang === "en" ? "Got it" : "Entendido",
           next: lang === "en" ? "Next" : "Siguiente",

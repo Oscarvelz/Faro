@@ -22,12 +22,16 @@ describe("escudriñio · frente E: el título nombra el tema", () => {
     assert.equal(s.title.en, "A card's balance, by its name");
   });
 
-  it("varias menores mezcladas: el título es el tema común (cambios menores) y el punto las nombra a cada una", () => {
+  it("varias menores mezcladas: el título es el tema común (cambios menores) y cada una lleva su línea (ola de Novedades)", () => {
     const s = summaryFor("1.3.524", "1.3.527");
     assert.ok(s);
     assert.equal(s.title.es, "Cambios menores");
     assert.equal(s.title.en, "Smaller changes");
-    assert.match(s.point.es, /el saldo de una tarjeta, por su nombre\./);
+    /* ENMIENDA DE LA OLA DE NOVEDADES (2026-12-29): el punto fundido
+     * que nombraba los títulos murió; cada cambio se nombra en su
+     * propia línea, con su primer punto verdadero. */
+    assert.equal(s.points.es.length, 3);
+    assert.match(s.points.es[2], /responde el saldo de esa tarjeta/);
   });
 
   it("ningún tramo de menores, corto o largo, lleva un número de versión en el título", () => {

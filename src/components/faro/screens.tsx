@@ -6,7 +6,6 @@ import { arriveAll } from "@/lib/faro/late-cards";
 import { AreaAdvisor } from "./area-advisor";
 import { FoldEndArrow } from "./fold-end";
 import { useTabletOne as useTabletOneAA } from "./book-side";
-import { DueAlertsCard } from "./due-alerts";
 import { BirthdayCards } from "./birthday-card";
 import { BudgetsChip, FlexCard } from "./budgets-card";
 import { envelopesOf, untieDead } from "@/lib/faro/sobre";
@@ -78,7 +77,7 @@ import { FreqPresetEditor, PresetMark, SubPresetEditor } from "./sub-presets";
 import { cadenceLabel, customFreqsFor, freqPresetsOf, nextDueFrom } from "@/lib/faro/cadence";
 import { dateFmt } from "@/lib/faro/datefmt";
 import { formatMoney, formatRate, convertMinor, fxRateBroken, parseAmount, payDates, productHref, uid, GUEST_CURRENCIES, guestDef } from "@/lib/faro/money";
-import { cmpVersion, newsDateLabel, visibleNews } from "@/lib/faro/novedades";
+import { cmpVersion, newsClassLabel, newsDateLabel, visibleNews } from "@/lib/faro/novedades";
 import { readSettingVisits, recordSettingVisit, settingDoorTarget, subscribeSettingVisits } from "@/lib/faro/setting-visits";
 import { accounts } from "@/lib/faro/bankbook";
 import { insPaid, insTiming, insTotals, monthsSince, syncInsLine } from "@/lib/faro/insurance";
@@ -1039,6 +1038,7 @@ export function LinesBlock({ kind, title, categoryId, storeId, menu }: { kind: L
     const ids = selVisible.map((l) => l.id);
     if (!ids.length) return;
     confirm({
+      icon: "Trash2",
       title: t(ids.length === 1 ? "sel.lines.delete.title.one" : "sel.lines.delete.title").replace("{n}", String(ids.length)),
       body: t("sel.lines.delete.body").replace("{month}", monthLabel),
       yes: t("sel.lines.delete.yes"),
@@ -1112,6 +1112,7 @@ export function LinesBlock({ kind, title, categoryId, storeId, menu }: { kind: L
               const next: Currency = money === "USD" ? "NIO" : "USD";
               const word = next === "USD" ? (lang === "en" ? "dollars" : "dólares") : (lang === "en" ? "cordobas" : "córdobas");
               confirm({
+                icon: "ArrowLeftRight",
                 title: t("book.coin.title"),
                 body: t("book.coin.body").replaceAll("{cur}", word),
                 yes: t("book.coin.yes"),
@@ -1357,6 +1358,7 @@ function ShopBoard({ rows, money, onMoney, span }: { rows: Line[]; money: Curren
     const ids = selVisible.map((l) => l.id);
     if (!ids.length) return;
     confirm({
+      icon: "Trash2",
       title: t(ids.length === 1 ? "sel.lines.delete.title.one" : "sel.lines.delete.title").replace("{n}", String(ids.length)),
       body: t("sel.lines.delete.body").replace("{month}", shopMonthLabel),
       yes: t("sel.lines.delete.yes"),
@@ -1627,7 +1629,7 @@ function DueOwe() {
             </div>
           </div>
           <div className="cobro-actions">
-            <button type="button" className="btn secondary" onClick={() => { if (!dueDirty) { setAdding(false); return; } confirm({ title: t("entry.leave"), body: name.trim() || t("entry.this"), yes: t("entry.leave.yes"), run: () => setAdding(false) }); }}>{t("cancel")}</button>
+            <button type="button" className="btn secondary" onClick={() => { if (!dueDirty) { setAdding(false); return; } confirm({ icon: "X", title: t("entry.leave"), body: name.trim() || t("entry.this"), yes: t("entry.leave.yes"), run: () => setAdding(false) }); }}>{t("cancel")}</button>
             <button type="button" className="btn" onClick={addDue}>{t("save")}</button>
           </div>
         </div>
@@ -1641,7 +1643,7 @@ function DueOwe() {
               <p data-test="due-when">{line.cadence ? `${cadenceLabel(line.cadence, lang) || t(line.cadence)}${line.nextDue ? ` · ${new Date(`${nextDueFrom(line.nextDue, line.cadence, today)}T12:00:00`).toLocaleDateString(lang === "en" ? "en-US" : "es-NI", { day: "numeric", month: "short" }).replace(".", "")}` : ""}` : t("cobro.owe")}</p>
             </div>
             <strong className="num">{fmt(convertMinor(line.amountMinor, line.currency, display, session?.ledger.settings.rateE4 ?? 0))}</strong>
-            {has("cobros.archive") ? <button type="button" className="due-drop" aria-label={t("cobro.archive")} onClick={() => confirm({ title: t("cobro.archive"), body: t("cobro.owe.file.body"), yes: t("cobro.archive"), run: () => archive(line) })}><Trash2 /></button> : null}
+            {has("cobros.archive") ? <button type="button" className="due-drop" aria-label={t("cobro.archive")} onClick={() => confirm({ icon: "Trash2", title: t("cobro.archive"), body: t("cobro.owe.file.body"), yes: t("cobro.archive"), run: () => archive(line) })}><Trash2 /></button> : null}
           </div>
         </article>
       )) : <Note>{t("cobro.owe.empty")}</Note>}
@@ -2823,6 +2825,7 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
       commitGuarded((s) => pending.reduce((acc, f) => declareSeries(acc, f.seriesId, "saldo", accountId), s), "fondos");
     } else {
       confirm({
+        icon: "Wallet",
         title: t("fund.enc.title"),
         body: `${t("fund.guard").replace("{x}", fmt(total)).replace("{y}", fmt(libreAfter))} ${t("fund.enc.guardNote")}`,
         yes: t("fund.enc.done"),
@@ -2839,7 +2842,7 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
     if (stamp.fund === "saldo") {
       const g = guardFor(stock, stamp.fundHost ?? "", f.minor);
       if (!g.fits) {
-        confirm({ title: t("fund.enc.title"), body: t("fund.guard").replace("{x}", fmt(f.minor)).replace("{y}", fmt(g.libre)), yes: t("fund.enc.done"), run: () => {} });
+        confirm({ icon: "Wallet", title: t("fund.enc.title"), body: t("fund.guard").replace("{x}", fmt(f.minor)).replace("{y}", fmt(g.libre)), yes: t("fund.enc.done"), run: () => {} });
         return;
       }
     }
@@ -2865,6 +2868,7 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
       onRestore={restore} />
   );
   const restoreRetiroAsk = () => confirm({
+    icon: "RotateCcw",
     title: lang === "en" ? "Restore defaults" : "Restaurar de fábrica",
     body: lang === "en" ? "Primerica comes back to Retiro at $0, or with its saved history. Nothing is deleted." : "Primerica vuelve a Retiro en $0, o con su historial guardado. No se borra nada.",
     yes: lang === "en" ? "Restore" : "Restaurar", run: () => commitGuarded((s0) => restoreRetiro(s0, key), "Primerica") });
@@ -3076,6 +3080,7 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
     setRenameId(null);
     if (!next || next === row.name) return;
     confirm({
+      icon: "Pencil",
       title: t("edit"),
       body: `${row.name} → ${next}`,
       yes: t("yes"),
@@ -3096,6 +3101,7 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
     setRenameId(null);
     const kept = line.history.length > 0 || (line.balanceMinor ?? 0) !== 0 || line.amountMinor !== 0;
     confirm({
+      icon: "Trash2",
       title: t("delete"),
       body: kept
         ? (lang === "en" ? `${label}. It leaves the list; its history stays saved.` : `${label}. Sale de la lista; su historial queda guardado.`)
@@ -3186,6 +3192,7 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
 
   function dropAccount(row: { id: string; name: string; categoryId: string }) {
     confirm({
+      icon: "Trash2",
       title: t("delete"),
       body: `${row.name}. ${t("delete.warn")}`,
       danger: true,
@@ -3831,9 +3838,10 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
       {/* Los avisos fijados desde el panel viven arriba de Central, en
           filas delgadas, como notas en el escritorio. */}
       <PinnedNotices />
-      {/* 1.3.381 (Oscar): la tarjeta de pagos que se acercan vive ARRIBA
-          de las fichas, para que estas se desplieguen normalmente. */}
-      <DueAlertsCard />
+      {/* 2026-12-28 (Oscar): la tarjeta «Pagos por atender» se
+          muda al panel de notificaciones, tal cual — una sola
+          tarjeta, con su nombre y su forma. Lo fijado por la
+          persona sigue arriba, en PinnedNotices. */}
       {/* 1.3.425 (Oscar): el cumpleaños, en Central, con su propio acabado. */}
       <BirthdayCards />
       {/* REDISEÑO (2026-12-05): la tarjeta suelta de Presupuestos se
@@ -4231,6 +4239,7 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
                 misma enfermedad con otro nombre. */}
             {pocketKind === "retiro" && has("scan.retirement-stmt") ? <StmtScan seen={stmtSeen} onSave={applyStatement} tail={
               <button type="button" className="sub-gear stm-restore" data-test="retiro-restore" aria-label={t("save.restore.label")} onClick={() => confirm({
+                icon: "RotateCcw",
                 title: t("save.restore.title"),
                 body: t("save.restore.body"),
                 yes: t("save.restore.yes"), run: () => commitGuarded((s) => restoreRetiro(s, key), "Primerica") })}><RotateCcw /></button>
@@ -5922,7 +5931,7 @@ export function Advisor() {
       return;
     }
     // Unticking: ask first. Folded lasts until Faro opens again, then Desplegar is ticked by itself.
-    confirm({ title: t("advice.unfold.ask"), body: t("advice.unfold.body"), yes: t("advice.unfold.yes"), run: () => {
+    confirm({ icon: "EyeOff", title: t("advice.unfold.ask"), body: t("advice.unfold.body"), yes: t("advice.unfold.yes"), run: () => {
       advisorFolded = true;
       setUnfold(false);
       setSpreadParts(false);
@@ -6998,7 +7007,7 @@ export function Settings() {
             <button type="button" className="btn ghost key-change" onClick={() => setUi({ rebind: action })}>{ui.rebind === action ? t("settings.press") : t("settings.rebind")}</button>
           </div>
         ))}
-        <button type="button" className="btn ghost mt-2" onClick={() => confirm({ title: t("settings.resetKeys"), body: t("settings.resetKeys.body"), danger: true, yes: t("settings.resetKeys.yes"), run: () => commit((s) => ({ ...s, settings: { ...s.settings, shortcuts: { ...DEFAULT_SHORTCUTS } } }), "keys") })}>{t("settings.resetKeys")}</button>
+        <button type="button" className="btn ghost mt-2" onClick={() => confirm({ title: t("settings.resetKeys"), body: t("settings.resetKeys.body"), danger: true, icon: "RotateCcw", yes: t("settings.resetKeys.yes"), run: () => commit((s) => ({ ...s, settings: { ...s.settings, shortcuts: { ...DEFAULT_SHORTCUTS } } }), "keys") })}>{t("settings.resetKeys")}</button>
       </Fold>
       <Fold id="gestures" icon={Hand} sub={lang === "en" ? "Hold, double tap or swipe" : "Toque largo, doble o deslizar"} topic="atajos-mas-menos" title={t("gesture.title")} open={openFold === "gestures"} onToggle={() => toggle("gestures")}>
         <Note kind="tip">{t("gesture.help")}</Note>
@@ -7102,7 +7111,7 @@ export function Settings() {
         {has("settings.structure-card") && has("settings.templates") ? (
         <div className="aj-picks" role="group" aria-label={t("settings.structure")}>
           {(["soltero", "familia", "estudiante", "negocio"] as TemplateId[]).map((id) => (
-            <button key={id} type="button" className="btn ghost aj-pick" aria-pressed={session.ledger.structure.base === id} onClick={() => { const pv = templatePreview(session.ledger, id, lang); confirm({ title: t(`tpl.${id}`), body: `${templateExample(id, lang)}\n\n${pv.body}`, yes: pv.empty ? (lang === "en" ? "Got it" : "Entendido") : t("yes"), run: pv.empty ? () => {} : () => commit((s) => ({ ...s, structure: applyTemplate(s.structure, id) }), id) }); }}>
+            <button key={id} type="button" className="btn ghost aj-pick" aria-pressed={session.ledger.structure.base === id} onClick={() => { const pv = templatePreview(session.ledger, id, lang); confirm({ icon: "LayoutDashboard", title: t(`tpl.${id}`), body: `${templateExample(id, lang)}\n\n${pv.body}`, yes: pv.empty ? (lang === "en" ? "Got it" : "Entendido") : t("yes"), run: pv.empty ? () => {} : () => commit((s) => ({ ...s, structure: applyTemplate(s.structure, id) }), id) }); }}>
               <span className="aj-pick-name">{t(`tpl.${id}`)}</span>
               <span className="aj-pick-ex">{templateExample(id, lang)}</span>
             </button>
@@ -7110,7 +7119,7 @@ export function Settings() {
           {/* 1.3.187 (R-3): la quinta tarjeta, «Completa» — mostrar todo en un solo gesto,
               con la misma maquinaria honesta de las plantillas: vista previa con conteos
               y el aviso de que los ajustes a mano se reinician, un solo commit, un Deshacer. */}
-          <button type="button" className="btn ghost aj-pick aj-pick-wide" aria-pressed={session.ledger.structure.base === "completa"} onClick={() => { const pv = showAllPreview(session.ledger, lang); confirm({ title: t("tpl.completa"), body: `${showAllExample(lang)}\n\n${pv.body}`, yes: pv.empty ? (lang === "en" ? "Got it" : "Entendido") : t("yes"), run: pv.empty ? () => {} : () => commit((s) => ({ ...s, structure: showAllStructure(s.structure) }), "completa") }); }}>
+          <button type="button" className="btn ghost aj-pick aj-pick-wide" aria-pressed={session.ledger.structure.base === "completa"} onClick={() => { const pv = showAllPreview(session.ledger, lang); confirm({ icon: "LayoutDashboard", title: t("tpl.completa"), body: `${showAllExample(lang)}\n\n${pv.body}`, yes: pv.empty ? (lang === "en" ? "Got it" : "Entendido") : t("yes"), run: pv.empty ? () => {} : () => commit((s) => ({ ...s, structure: showAllStructure(s.structure) }), "completa") }); }}>
             <span className="aj-pick-name">{t("tpl.completa")}</span>
             <span className="aj-pick-ex">{showAllExample(lang)}</span>
           </button>
@@ -7228,7 +7237,7 @@ export function Settings() {
               <article key={n.version} className="news-item">
                 <header className="news-head">
                   <strong className="serif">{n.title[lang]}</strong>
-                  <span className="news-ver num">{n.version} · {newsDateLabel(n.date, lang)}</span>
+                  <span className="news-ver num">{n.version} · {newsDateLabel(n.date, lang)}{n.clase ? ` · ${newsClassLabel(n.clase, lang)}` : ""}</span>
                 </header>
                 <ul className="news-points">
                   {n.points[lang].map((p, i) => <li key={i}>{p}</li>)}
@@ -7259,6 +7268,7 @@ export function Settings() {
       {androidBrowser() ? (
         <section className="card manual-card" data-anchor="aj-android" data-topic-box="app-android">
           <button type="button" className="manual-row fold-btn" onClick={() => confirm({
+            icon: "Smartphone",
             title: lang === "en" ? "Install the Android app" : "Instalar app Android",
             body: lang === "en"
               ? "Faro.apk downloads now. Open it and install (Android may ask you to allow apps from Chrome). The app keeps its own data: sign in once and your books come back through sync. Check first that the sync dot says In your account."
@@ -7735,6 +7745,7 @@ function StructureTree() {
               <span className="tree-group-count num">{rows.length}</span>
             </button>
             {missingHere.length ? <button type="button" className="sub-gear tree-restore" data-test="cat-restore" data-group={group} aria-label={lang === "en" ? "Restore default categories" : "Restaurar categorías de fábrica"} onClick={() => confirm({
+              icon: "RotateCcw",
               title: lang === "en" ? "Restore default categories" : "Restaurar categorías de fábrica",
               body: (lang === "en" ? "These come back: " : "Vuelven: ") + missingHere.map((c) => `${displayName(c, lang)} (${t(c.group === "fixed" ? "group.fixed" : "group.variable").toLowerCase()})`).join(", ") + (lang === "en" ? ". Your own categories and every entry stay as they are." : ". Tus categorías propias y cada movimiento quedan como están."),
               yes: lang === "en" ? "Restore" : "Restaurar",
@@ -7922,6 +7933,7 @@ function TreePanel({ cat, onClose, exitRef }: { cat: Category; onClose: () => vo
     const sub = subId ? cat.subs.find((x) => x.id === subId) : undefined;
     const name = sub ? `${displayName(cat, lang)} · ${displayName(sub, lang)}` : displayName(cat, lang);
     confirm({
+      icon: "Pin",
       title: t(next ? "widget.pin.ask.title" : "widget.pin.ask.offTitle").replace("{name}", name),
       body: t(next ? "widget.pin.ask.body" : "widget.pin.ask.offBody") + " " + t("widget.pin.ask.staged") + (sampleOn() ? " " + t("widget.pin.sample") : ""),
       yes: next ? t("widget.pin.ask.yes") : t("widget.pin.remove"),
@@ -8189,7 +8201,7 @@ function TreePanel({ cat, onClose, exitRef }: { cat: Category; onClose: () => vo
       return false;
     };
     if (!panelDirty) return finish();
-    confirm({ title: t("entry.leave"), body: name.trim() || t("entry.this"), yes: t("entry.leave.yes"), run: () => { finish(); } });
+    confirm({ title: t("entry.leave"), icon: "X", body: name.trim() || t("entry.this"), yes: t("entry.leave.yes"), run: () => { finish(); } });
     return false;
   };
   const exitSelfRef = useRef(exitPanel);
@@ -8220,7 +8232,7 @@ function TreePanel({ cat, onClose, exitRef }: { cat: Category; onClose: () => vo
   // Desde su asiento, ocultar es ocultar: pregunta TODO toque cuyo resultado
   // es la pieza oculta, sin excepciones.
   const askHide = (name: string, bodyKey: string, stage: () => void) =>
-    confirm({ title: t("hide.title").replace("{name}", name), body: t(bodyKey), yes: t("hide"), run: stage });
+    confirm({ icon: "EyeOff", title: t("hide.title").replace("{name}", name), body: t(bodyKey), yes: t("hide"), run: stage });
   const toggleVis = (sub: Sub) => {
     const eff = stagedVis[sub.id] ?? sub.hidden;
     const next = !eff;
@@ -8354,6 +8366,7 @@ function TreePanel({ cat, onClose, exitRef }: { cat: Category; onClose: () => vo
         ? t("delete.sub.lines.one").replace("{totals}", totalsText)
         : t("delete.sub.lines").replace("{n}", String(summary.count)).replace("{totals}", totalsText)}`;
     confirm({
+      icon: "Trash2",
       title: t("delete"),
       body,
       danger: true,
@@ -8925,7 +8938,7 @@ function CatalogEditor() {
       : `${name}. ${summary.count === 1
         ? t(`${fam}.one`).replace("{totals}", totalsText)
         : t(fam).replace("{n}", String(summary.count)).replace("{totals}", totalsText)}`;
-    confirm({ title: t("delete"), body, danger: true, yes: t("yes"), run: () => commitGuarded((s) => (s.structure.catalog.some((c) => c.id === item.id) ? { ...s, structure: { ...s.structure, catalog: s.structure.catalog.filter((c) => c.id !== item.id) } } : s), item.id) });
+    confirm({ icon: "Trash2", title: t("delete"), body, danger: true, yes: t("yes"), run: () => commitGuarded((s) => (s.structure.catalog.some((c) => c.id === item.id) ? { ...s, structure: { ...s.structure, catalog: s.structure.catalog.filter((c) => c.id !== item.id) } } : s), item.id) });
   };
   // 1.3.225 (pedido de Oscar): el ojo del Catálogo era la última puerta muda de
   // la familia — la tarjeta de categoría avisa desde la 1.3.223 y este ojo
@@ -8934,7 +8947,7 @@ function CatalogEditor() {
   // promete); mostrar sigue sin preguntar, como en toda la familia.
   const toggleItemVis = (item: CatalogItem) => {
     const apply = () => commitGuarded((s) => (s.structure.catalog.some((c) => c.id === item.id) ? { ...s, structure: { ...s.structure, catalog: s.structure.catalog.map((c) => (c.id === item.id ? { ...c, hidden: !c.hidden } : c)) } } : s), item.id);
-    if (!item.hidden) { confirm({ title: t("hide.title").replace("{name}", displayName(item, lang)), body: t("hide.item.body"), yes: t("hide"), run: apply }); return; }
+    if (!item.hidden) { confirm({ icon: "EyeOff", title: t("hide.title").replace("{name}", displayName(item, lang)), body: t("hide.item.body"), yes: t("hide"), run: apply }); return; }
     apply();
   };
   // Replace (the palette's new job): the user picks what this slot becomes. When purchases hang from
@@ -9022,6 +9035,7 @@ function CatalogEditor() {
       window.dispatchEvent(new Event(WIDGET_REFRESH));
     };
     confirm({
+      icon: "Pin",
       title: t(on ? "widget.pin.ask.offTitle" : "widget.pin.ask.title").replace("{name}", displayName(item, lang)),
       body: t(on ? "widget.pin.ask.offBody" : "widget.pin.ask.storeBody") + (sampleOn() ? " " + t("widget.pin.sample") : ""),
       yes: on ? t("widget.pin.remove") : t("widget.pin.ask.yes"),

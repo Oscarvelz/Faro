@@ -27,10 +27,39 @@ import { findTopic } from "../manual/topics.ts";
 
 export type NewsLevel = "grande" | "menor";
 
+/** LA CLASE DE LA NOTA (ola de Novedades, fallo de Oscar del
+ * 2026-12-25): cada cambio lleva su clase marcada — «fix» para
+ * lo que se solucionó o arregló, como lo nombran los
+ * desarrolladores; lo demás es añadidura o trabajo hecho. Sin
+ * clase, el usuario no sabe si lo que lee es un arreglo o una
+ * función nueva, y la hoja fundía todo bajo «Cambios menores».
+ * La clase nace con la ola: las notas ya publicadas no la
+ * llevan y no se reescriben (nunca retrospectivo); desde
+ * NEWS_CLASS_SINCE, toda nota nueva la trae — la cerca de la
+ * batería novedades-clase lo exige. */
+export type NewsClass = "fix" | "anadidura" | "trabajo";
+
+/** La primera versión cuya nota debe traer clase: la de la
+ * propia ola al aterrizar. Canon la fija a esa versión al
+ * componer la ola, con su enmienda escrita, como re-fija los
+ * demás sellos de versión. */
+/* ENMIENDA DE CANON (1.3.1132): la ola aterriza como la
+ * 1.3.1132, así que el sello se fija a esa versión, la de la
+ * propia ola, como pidió el acta de su entrega. */
+export const NEWS_CLASS_SINCE = "1.3.1132";
+
+export function newsClassLabel(clase: NewsClass, lang: "es" | "en"): string {
+  if (lang === "en") return clase === "fix" ? "fix" : clase === "anadidura" ? "new" : "work done";
+  return clase === "fix" ? "fix" : clase === "anadidura" ? "añadidura" : "trabajo hecho";
+}
+
 export interface NewsEntry {
   version: string;
   date: string; // ISO yyyy-mm-dd
   level: NewsLevel;
+  /** La clase del cambio (ola de Novedades): fix, añadidura o
+   * trabajo hecho. Ausente en las notas anteriores a la ola. */
+  clase?: NewsClass;
   title: { es: string; en: string };
   points: { es: string[]; en: string[] };
   /** La puerta de la nota (1.3.354, Oscar): el tema del Manual cuyo
@@ -49,6 +78,24 @@ export interface NewsEntry {
 /** De la más nueva a la más vieja — el orden de esta lista ES el orden
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
+  {
+    version: "1.3.1132",
+    date: "2026-12-29",
+    level: "menor",
+    clase: "fix",
+    title: {
+      es: "En Novedades, cada cambio trae su propia línea y su clase",
+      en: "In What's new, each change now brings its own line and its class",
+    },
+    points: {
+      es: [
+        "En Novedades, cada cambio trae ahora su propia línea y su clase: «fix» si fue un arreglo, y si no, si es una función nueva o un trabajo hecho — ya no salen varios cambios fundidos en una sola línea bajo «Cambios menores».",
+      ],
+      en: [
+        "In What's new, each change now brings its own line and its class: \u201cfix\u201d if it was a fix, and if not, whether it is a new feature or work done — several changes no longer come fused into a single line under \u201cMinor changes.\u201d",
+      ],
+    },
+  },
   {
     version: "1.3.1131",
     date: "2026-12-29",
@@ -12485,16 +12532,49 @@ export function announcementsFor(seen: string, current: string): NewsEntry[] {
 
 export interface NewsSummary {
   title: { es: string; en: string };
-  point: { es: string; en: string };
+  points: { es: string[]; en: string[] };
+}
+
+/** LAS LÍNEAS DEL RESUMEN, UNA POR CAMBIO (ola de Novedades,
+ * fallo de Oscar del 2026-12-25): la hoja fundía los títulos
+ * de varias versiones en una sola línea bajo «Cambios
+ * menores», cortada con «y más cambios menores», y así no se
+ * sabía qué cambió ni si fue arreglo o añadidura. Ahora cada
+ * cambio del tramo lleva su línea propia: su primer punto
+ * verdadero — el que trae el contexto y la frase para
+ * probarlo — con su clase marcada delante cuando la nota la
+ * trae. El punto medio de oro que Oscar pidió manda en el
+ * largo: pasadas cinco líneas, las demás no se funden en una
+ * frase falsa — una última línea cuenta las que quedan y
+ * dice dónde vive cada una con la suya. */
+export function summaryLinesFor(fresh: NewsEntry[], lang: "es" | "en"): string[] {
+  const oldestFirst = [...fresh].reverse();
+  const mismoTexto = (a: string, b: string): boolean => a.replace(/[.\s]+$/, "").toLowerCase() === b.replace(/[.\s]+$/, "").toLowerCase();
+  const MAX = 5;
+  const linea = (n: NewsEntry): string => {
+    const pts = n.points[lang];
+    const cuerpo = pts.find((p) => !mismoTexto(p, n.title[lang])) ?? n.title[lang];
+    return n.clase ? `${newsClassLabel(n.clase, lang)} · ${cuerpo}` : cuerpo;
+  };
+  const lineas = oldestFirst.slice(0, MAX).map(linea);
+  if (oldestFirst.length > MAX) {
+    const quedan = oldestFirst.length - MAX;
+    lineas.push(lang === "es"
+      ? `y ${quedan} cambio${quedan === 1 ? "" : "s"} más, cada uno con su línea en Ajustes, en Novedades.`
+      : `and ${quedan} more change${quedan === 1 ? "" : "s"}, each with its own line in Settings, under What's new.`);
+  }
+  return lineas;
 }
 
 /** El resumen de un tramo sin grandes (1.3.533, fallo de Oscar): si entre
  * lo no visto no hay ninguna nota grande pero sí menores, el tramo se
- * presenta UNA vez al abrir como una sola tarjeta, con los títulos de
- * las menores resumidos en UN punto por idioma, leídos de la más vieja
- * a la más nueva. Con alguna grande dentro manda la serie de grandes
- * y esto calla (null); sin nada nuevo, también. Pasados cinco títulos,
- * el punto se corta con «y más cambios menores».
+ * presenta UNA vez al abrir como una sola tarjeta, con UNA LÍNEA POR
+ * CAMBIO (summaryLinesFor), leídas de la más vieja a la más nueva.
+ * Con alguna grande dentro manda la serie de grandes y esto calla
+ * (null); sin nada nuevo, también. La forma fundida original — los
+ * títulos resumidos en un punto, cortado con «y más cambios
+ * menores» — murió con la ola de Novedades (fallo de Oscar del
+ * 2026-12-25): esa línea era la que su captura mostraba.
  * ESCUDRIÑIO · FRENTE E (1.3.612): EL TÍTULO NOMBRA EL TEMA, NO EL
  * TRAMO — la tarjeta ya dice «Novedades · {versión}» en su línea de
  * arriba, y el título «De la X a la Y» repetía los números sin decir
@@ -12508,27 +12588,6 @@ export function summaryFor(seen: string, current: string): NewsSummary | null {
   const fresh = newsBetween(seen, current);
   if (fresh.length === 0 || fresh.some((n) => n.level === "grande")) return null;
   const oldestFirst = [...fresh].reverse();
-  const MAX = 5;
-  const join = (list: string[], lang: "es" | "en"): string => {
-    /* 1.3.857 · LA GRAMÁTICA DE LA COMA (Oscar, 2026-12-10):
-     * donde no hay punto pero hay coma, no hay mayúscula. En
-     * español solo el primer título abre la oración; los demás
-     * entran en minúscula, salvo los nombres propios de la casa.
-     * Un título que termina en signo («¿qué?») pierde su cierre
-     * al entrar en la lista, porque la lista sigue. */
-    const PROPIOS = /^(Faro|Expediente|Tron|Ritmo|Completo|Central|Asesor|Bitácora|Manual|Novedades|Excel|PDF|Sapphire|Freedom|Tu tarjeta exacta)\b/;
-    const enLista = (t: string, i: number): string => {
-      if (lang !== "es") return t.replace(/[.?]+$/, "");
-      const limpio = t.replace(/[.?]+$/, "");
-      if (i === 0 || PROPIOS.test(limpio)) return limpio;
-      return limpio.charAt(0).toLowerCase() + limpio.slice(1);
-    };
-    const shown = list.slice(0, MAX).map(enLista);
-    const and = lang === "es" ? " y " : " and ";
-    let s = shown.length <= 2 ? shown.join(and) : `${shown.slice(0, -1).join(", ")}${and}${shown[shown.length - 1]}`;
-    if (list.length > MAX) s += lang === "es" ? " y más cambios menores" : " and more smaller changes";
-    return `${s}.`;
-  };
   const theme = (lang: "es" | "en"): string => {
     if (oldestFirst.length === 1) return oldestFirst[0].title[lang];
     const topics = new Set(oldestFirst.map((n) => n.topic).filter(Boolean));
@@ -12539,28 +12598,17 @@ export function summaryFor(seen: string, current: string): NewsSummary | null {
     return lang === "es" ? "Cambios menores" : "Smaller changes";
   };
   /* 1.3.892 (fallo de Oscar, 2026-12-14, ley de envoltorio: redundancia
-   * cero): con UNA sola menor en el tramo, el punto compuesto con los
-   * títulos era el propio título repetido («La app corre más ligera»
-   * arriba y abajo en su teléfono). El punto de un tramo de una es el
-   * primer punto verdadero de la nota; el título sigue siendo el suyo.
-   * Y en cualquier tramo, si el punto compuesto quedara igual al
-   * título, manda el primer punto verdadero de la nota más nueva:
-   * título y punto nunca dicen lo mismo. */
-  const mismoTexto = (a: string, b: string): boolean => a.replace(/[.\s]+$/, "").toLowerCase() === b.replace(/[.\s]+$/, "").toLowerCase();
-  const pointFor = (lang: "es" | "en", titleText: string): string => {
-    if (oldestFirst.length === 1) {
-      const pts = oldestFirst[0].points[lang];
-      return pts.find((p) => !mismoTexto(p, titleText)) ?? pts[0];
-    }
-    const joined = join(oldestFirst.map((n) => n.title[lang]), lang);
-    if (!mismoTexto(joined, titleText)) return joined;
-    const pts = oldestFirst[oldestFirst.length - 1].points[lang];
-    return pts.find((p) => !mismoTexto(p, titleText)) ?? joined;
-  };
+   * cero) sigue gobernando por línea: la línea de cada cambio es su
+   * primer punto que no repite su propio título, como summaryLinesFor
+   * lo cose; título de la tarjeta y línea nunca dicen lo mismo en el
+   * tramo de una sola menor, que era su espécimen. La fusión de
+   * títulos en un solo punto (con su gramática de la coma de la
+   * 1.3.857) murió con la ola de Novedades: ya no hay frase fundida
+   * cuya gramática guardar. */
   const title = { es: theme("es"), en: theme("en") };
   return {
     title,
-    point: { es: pointFor("es", title.es), en: pointFor("en", title.en) },
+    points: { es: summaryLinesFor(fresh, "es"), en: summaryLinesFor(fresh, "en") },
   };
 }
 
