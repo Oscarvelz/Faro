@@ -11499,3 +11499,50 @@ del relevo de Claude, tras su devolución.
   la enmienda E1 cura; ningún fallo nuevo,
   verificado archivo por archivo contra la
   copia de la 1.3.1119), tipos en cero.
+
+## 1.3.1123 · 2026-12-29
+
+EL PANEL DE NOTIFICACIONES: LA TARJETA DE
+PAGOS, el paquete de la línea Windows,
+publicado por la propia línea con el protocolo
+de Inspiration y a Canon parado por orden de
+Oscar: la tarjeta de pagos vive en el panel,
+entera, y reúne la semana.
+
+- La mudanza: la tarjeta sale de Central y
+  vive arriba del panel de notificaciones, tal
+  cual — una sola tarjeta, con su nombre y su
+  forma, porque los pagos sueltos pierden el
+  hilo. La línea de deslizar abre el panel,
+  antes de la tarjeta.
+- El nombre y la reunión (2026-12-29): el
+  título «Pagos que se acercan» prometía los
+  que se acercan y la tarjeta mostraba
+  vencidos, mientras el que de verdad se
+  acercaba andaba suelto. La tarjeta se llama
+  «Pagos por atender», su horizonte pasa de 3
+  a 7 días y reúne los vencidos y los de la
+  semana; los avisos sueltos de pagos salen de
+  buildAvisos y la tarjeta ya no esconde filas
+  tras un «y N más».
+- La tarjeta del mes que cerró sale de la
+  bandeja hundida: superficie plena como el
+  resto y su icono centrado entre sus dos
+  líneas.
+- Las ayuditas de la tarjeta y de En guardia:
+  un solo tamaño (13) y un solo hueco (8.5),
+  al fallo de Oscar.
+- La pieza de Canon (calendario) se revirtió
+  solo en esta copia de publicación; Canon la
+  recompone encima y aterriza como la
+  1.3.1124.
+
+- Corrida de esta línea: tipos en cero; las
+  cercas de la vecindad en verde (novedades346
+  con su pin de la grande re-fijado a la 1123,
+  captura356/377/381/402/425, modos-ola28 y
+  ola5, panel-exit, vigilancia-superficie,
+  manualejemplos275); banco sobre la copia de
+  publicación con la forma entera medida. La
+  corrida entera la repite Canon a la
+  recomposición de su pieza.
