@@ -11880,3 +11880,46 @@ La pieza:
   sigue en su puerta de siempre.
 
 - Corrida de Canon (red1129): 8.089 pruebas, 7 fallos (el conjunto parado), tipos en cero.
+
+## 1.3.1130 · 2026-12-29
+
+QUE-CAMBIO, la tercera pieza de la sección
+B del frente 7 del relevo de Claude
+(segunda mano, B3); con ella el tramo B
+queda entero en la cola de aterrizaje.
+
+La pieza:
+- queCambioRespuesta contesta ella misma
+  desde el libro qué categoría subió o bajó
+  más de un mes a otro, comparando los
+  mismos días de cada mes; su enganche es
+  de respuesta directa, como el de fijos, y
+  va detrás del de rojo-2, en el orden de
+  llegada.
+- Su medida (acta B3, repetida letra por
+  letra): español bien 30 de 30 (el motor
+  daba 0), inglés 29 de 30 (antes 3), falsos
+  0 y las 22 trampas intactas; sobre el
+  árbol vivo, español bien de 0 a 30 con
+  falsos de 1 a 0, e inglés bien de 1 a 29,
+  ninguna fila a peor. El vecindario da 629
+  de 629.
+- Cura declarada dentro del puerto:
+  «¿cuál es mi categoría más pequeña?» se
+  contesta directo con la cuenta de la
+  pieza.
+- Su archivo difería del árbol vivo por
+  una divergencia de base de 63 líneas,
+  declarada a su admisión; al componer se
+  extrajeron solo las inserciones de la
+  pieza contra el árbol de hoy: 112 líneas
+  añadidas y ninguna quitada, su delta
+  declarado exacto.
+- Verificación de Canon en el árbol: las
+  formas de qué cambió contestan en los dos
+  idiomas con la comparación de los mismos
+  días, la categoría más pequeña se
+  contesta directo, y «¿cuánto gasté ayer?»
+  sigue en su puerta de siempre.
+
+- Corrida de Canon (red1130): 8.089 pruebas, 7 fallos (el conjunto parado), tipos en cero.
