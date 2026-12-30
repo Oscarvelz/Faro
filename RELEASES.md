@@ -12215,3 +12215,57 @@ La pieza:
 - Corrida entera de Canon: red1136, 8.100
   pruebas, 7 fallos (el conjunto parado
   entero), tipos 0, CORRIDA_DONE.
+
+## 1.3.1137 · 2026-12-29
+
+LA COSTURA DEL RELATO, del Constructor,
+admitida el 2026-12-29 y cerrada en la
+medida del Corredor el mismo día (baterías
+12/12, libro 0/5.064, adversario idéntico,
+campo con dos ganancias por su instrumento:
+C3912 y C4150, y C0698 idéntica).
+
+La pieza:
+- «Cuéntame qué gasté hoy», «avísame cuánto
+  entró», «decime qué pagué» y el «qué» a
+  secas al frente («qué gasté hoy») ya
+  entran como preguntas: el oído de pregunta
+  traía «dime» y «muéstrame» pero no esos
+  preludios, el relato tomaba la forma por
+  dictado sin monto y su «¿De cuánto fue?»
+  se quedaba con el turno, aunque la
+  cascada sí sirve la forma. En inglés,
+  «tell me what…» y «what did I…» al frente
+  corren la misma suerte.
+- La puerta del oído tampoco mata la forma
+  con su voto de dictado («cuéntame qué
+  ingresó hoy» oye «ingresó» y votaba
+  «anotar»): la guarda lleva ahora las dos
+  cesiones en la misma línea, la de destino
+  del resto del hilo y la de forma de
+  pregunta de esta pieza
+  (!formaPreguntaCostura(raw)), en la forma
+  combinada que el acta de la costura
+  escribe.
+- La puerta de la suma gana solo la rama
+  angosta del día: «what did I spend /
+  spent / pay / paid / earn / earned / buy /
+  bought / receive / received today».
+- Composición: el relato (4ba66460, 19
+  líneas contra la cura de los «sí») y la
+  batería nueva costura-relato.test.ts
+  (68bb16a5) viajaron enteros; el ask2 se
+  compuso por fusión de tres vías contra
+  su base (1a8ea277) con un solo conflicto,
+  en la guarda, resuelto con la forma
+  combinada del acta. La diferencia contra
+  su árbol de cura es solo la presencia del
+  resto del hilo, como manda la línea.
+- Resto declarado de la pieza: las formas
+  inglesas «what did I buy…» no diarias
+  quedan al frente de la compra; la puerta
+  de la suma queda angosta al día a
+  propósito.
+- Corrida entera de Canon: red1137, 8.103
+  pruebas, 7 fallos (el conjunto parado
+  entero), tipos 0, CORRIDA_DONE.
