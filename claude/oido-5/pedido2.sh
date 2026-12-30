@@ -1,0 +1,5 @@
+#!/bin/bash
+# EL EXAMEN BUENO, para la casa:  bash pedido2.sh <archivo del pedido 2>.  Quita las frases que ya estén en el pedido 1, arma examen/pedido-2.jsonl, corre los cuatro brazos y da el veredicto con las puertas de REGLAS.md. Se corre una vez.
+set -e; F=$(realpath "$1"); cd "$(dirname "$0")"; [ -e examen/pedido-2.jsonl ] && { echo "ya está corrido"; exit 1; }
+node -e 'const fs=require("fs"),n=(q)=>q.normalize("NFD").replace(/\p{Mn}/gu,"").toLowerCase().replace(/[^a-z0-9 ]/g,"").replace(/\s+/g," ").trim(),L=(f)=>fs.readFileSync(f,"utf8").trim().split(/\r?\n/).filter((l)=>l.split("|").length>=3),V=new Set(L("material/pedido-1.txt").map((l)=>n(l.split("|").slice(2).join("|")))),T=L(process.argv[1]),O=T.filter((l)=>!V.has(n(l.split("|").slice(2).join("|"))));fs.writeFileSync("examen/pedido-2.txt",O.join("\n")+"\n");console.log(T.length,"frases; quitadas por estar en el pedido 1:",T.length-O.length)' "$F"
+DE=examen/pedido-2.txt SAL=examen/pedido-2.jsonl P=G2 node --import ../dos-oidos-2/hook.mjs --import ../dos-oidos-2/oidos.mjs --experimental-strip-types --no-warnings examen/armar.ts; bash corrida.sh examen/pedido-2.jsonl g2
