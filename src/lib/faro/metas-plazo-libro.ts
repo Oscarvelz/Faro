@@ -1,7 +1,7 @@
 /* LA META CON PLAZO EN LA FORMA REAL DEL LIBRO
  * (Paso 3, frente del cubo 2, primer corte, 2026-12-22).
  *
- * El modelo sellado en ❄️ (duet/modelo-metas-plazo-v1, en
+ * El modelo sellado en ❄️ (modelo-metas-plazo-v1, en
  * src/lib/faro/metas-plazo/) lee un libro plano: la declaración
  * de la meta con su blanco y su plazo, y los apartados que la
  * nombran. La casa lo construye en su forma real: la declaración

@@ -1,5 +1,5 @@
 // Aritmética exacta en fracciones de enteros (BigInt), redondeo a dos decimales y formato por idioma.
-// COPIA DECLARADA, sin cambios, de duet/calculadora/exacto.ts (rama duet/calculadora-v1, 8c5fed1).
+// COPIA DECLARADA, sin cambios, de calculadora/exacto.ts (rama calculadora-v1, 8c5fed1).
 // Ningún cálculo pasa por coma flotante: el número de JavaScript solo se arma al final, desde centésimos.
 
 import type { Idioma } from './tipos.ts';

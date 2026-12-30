@@ -1,4 +1,4 @@
-/* EL FRENTE DE LOS LIBROS DE DUET · CORTE 3 · LA LECTURA DEL
+/* EL FRENTE DE LOS LIBROS SELLADOS · CORTE 3 · LA LECTURA DEL
  * LIBRO (2026-12-24). La batería del corte: las especies del
  * estudio (ESTUDIO-LECTURA.md) en sus formas medidas, grupo por
  * grupo, con los controles que no se mueven. Todo sobre el

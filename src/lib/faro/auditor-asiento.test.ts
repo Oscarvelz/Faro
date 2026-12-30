@@ -1,5 +1,5 @@
 /* EL ASIENTO DEL AUDITOR (❄️, 2026-12-20): convivencia
- * del auditor de consistencia (grok/consistencia-v6) con
+ * del auditor de consistencia (consistencia-v6) con
  * el libro de la casa. La sombra computa sobre el libro
  * de prueba y sus hallazgos se nombran; las respuestas
  * del Asesor no se mueven por llevar la sombra puesta. */

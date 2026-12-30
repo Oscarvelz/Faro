@@ -4896,7 +4896,7 @@ function rankingFuentesAnswer(c: Ctx, folded: string): BankResult | null {
     && /(se (me )?va|se (me )?fue|se lleva|gasto|gast|salida|spend|spent|swallow|goes|go |outflow|expense)/.test(folded)) {
     const byCat = new Map<string, number>();
     let n = 0;
-    /* HUECO H9 (libro ×10 de Duet, fallado por el
+    /* HUECO H9 (libro ×10, fallado por el
      * comandante, 2026-12-24): lo sin categoría no compite
      * como categoría. Se aparta de la alberca y se nombra
      * con su nombre propio; si es lo mayor del periodo, se
@@ -5183,7 +5183,7 @@ function periodOf(c: Ctx, folded: string): Period {
       return { kind: "year", year: y, label: L(c.lang, `hace ${n} año${n === 1 ? "" : "s"}`, `${n} year${n === 1 ? "" : "s"} ago`) };
     }
   }
-  /* CORTE LECTURA (frente de los libros de Duet, fallos 4 y 21):
+  /* CORTE LECTURA (frente de los libros sellados, fallos 4 y 21):
    * «los últimos N meses» ES un periodo — el mes en curso entra
    * entero en la cuenta, parcial hasta hoy, y la ventana corre
    * N meses hacia atrás desde el día 1 del mes que abre la
@@ -5558,7 +5558,7 @@ function filterFromDesc(c: Ctx, d: AskFrameFilter): (l: Line) => boolean {
  * si el filtro ganador nombra una pieza de la ESTRUCTURA (categoría,
  * sub, compra o tienda) y si esa pieza tiene líneas en algún mes —
  * para no dar un cero a secas sobre un nombre vacío en el libro
- * entero (el caso Mascotas de Hark: un «$0 en eso» insinúa una
+ * entero (el caso Mascotas: un «$0 en eso» insinúa una
  * categoría viva medida en cero; la verdad es que está vacía).
  * El mapa es débil y por función: ningún llamador de filterOf
  * cambia, y la procedencia se registra en cada salida. En canon el
@@ -6974,7 +6974,7 @@ function historiaAnswer(c: Ctx, folded: string, aporteLabel?: string): BankResul
   const union74 = citizensUnion74(c, foldedClean);
   const useUnion = !!union74 && (!filter || !/(tarjeta|efectivo|compras|suscripciones|card|cash|purchases|subscriptions)/.test(foldedClean));
   const effFilter = useUnion && union74 ? union74.fn : filter;
-  /* HUECO H10 (libro ×10 de Duet, fallado por el comandante,
+  /* HUECO H10 (libro ×10, fallado por el comandante,
    * 2026-12-24): el nombre repetido no se resuelve en
    * silencio. Si el ciudadano resuelto tiene un homónimo en
    * la estructura (otra categoría u otra subcategoría con el
@@ -7126,7 +7126,7 @@ function historiaAnswer(c: Ctx, folded: string, aporteLabel?: string): BankResul
   const medioText = medioWord && /\b(o|or)\b/.test(foldedClean)
     ? L(c.lang, ` Lo de «${medioWord}» no lo sumé: tu libro no anota el medio de cada línea, así que esa parte no se puede medir.`, ` I didn't add the "${medioWord}" part: your book doesn't record each line's payment method, so that side can't be measured.`)
     : "";
-  /* EL NOMBRE VACÍO (Hark, 2026-11-26; redacción llana
+  /* EL NOMBRE VACÍO (2026-11-26; redacción llana
    * acordada por los tres revisores el mismo día): si el
    * filtro nombra una pieza de la estructura que no tiene
    * líneas en NINGÚN mes, el cero a secas miente por
@@ -7945,7 +7945,7 @@ function remesasAnswer(c: Ctx, folded = ""): BankResult {
 /* COMPARAR — dos patas del mismo motor, lado a lado.                 */
 /* ------------------------------------------------------------------ */
 function compararAnswer(c: Ctx, folded: string): BankResult | null {
-  /* FALLO DE OSCAR (2026-11-26, a propuesta de Hark): LA COMPARACIÓN
+  /* FALLO DE OSCAR (2026-11-26): LA COMPARACIÓN
    * ES A IGUAL TRAMO. Lo que va del mes contra el mes pasado COMPLETO
    * hacía ver «gastando menos» a mitad de mes por construcción. El
    * tramo justo es del día 1 al día de hoy contra los mismos días del
@@ -7971,7 +7971,7 @@ function compararAnswer(c: Ctx, folded: string): BankResult | null {
   const fullNote = (fullB: number, spanB: number, prefix = "") => spanB !== fullB
     ? L(c.lang, `${prefix}el mes pasado completo sumó ${c.money(fullB)}.`, `${prefix}last month in full added up to ${c.money(fullB)}.`)
     : null;
-  /* EL BORDE DE HARK (2026-11-26): el día 31 contra un mes de 30 o
+  /* EL BORDE (2026-11-26): el día 31 contra un mes de 30 o
    * contra febrero — el tramo del pasado se corta en SU último día
    * y el veredicto lo nombra así; las sumas ya caían ahí (ningún
    * día pasa del último del mes), lo que mentía era el nombre. */
@@ -7981,7 +7981,7 @@ function compararAnswer(c: Ctx, folded: string): BankResult | null {
     ? L(c.lang, `del 1 al ${dayNow} contra del 1 al ${dayNow}`, `the 1st to the ${dayNow}th vs the 1st to the ${dayNow}th`)
     : L(c.lang, `del 1 al ${dayNow} contra del 1 al ${pastCap}, su último día`, `the 1st to the ${dayNow}th vs the 1st to the ${pastCap}th, its last day`);
   const pastLbl = L(c.lang, `Mes pasado, al día ${pastCap}`, `Last month, by day ${pastCap}`);
-  /* EL TERCER BORDE (Hark, 2026-11-26): el mes pasado con el libro
+  /* EL TERCER BORDE (2026-11-26): el mes pasado con el libro
    * recién nacido — si el primer registro del libro cae dentro del
    * mes pasado y no es el día 1, su tramo nació cortado y la nota
    * lo dice, en vez de comparar como si estuviera completo. Vale
@@ -8422,7 +8422,7 @@ function compararAnswer(c: Ctx, folded: string): BankResult | null {
      * sustituye por otro. Con mes nombrado, el tramo es el
      * suyo; si ese mes no trae líneas, la pata se declara
      * ausente en la voz de la familia, como en el borde de
-     * Hark de abajo. */
+     * abajo. */
     let namedKey654: string | null = null;
     for (let i = 1; i <= 12; i++) {
       const [es, en] = MONTH_LABELS[String(i)];
@@ -8500,7 +8500,7 @@ function compararAnswer(c: Ctx, folded: string): BankResult | null {
   if (/(cuanto mas|cuanto menos|la diferencia|how much more|how much less|difference)/.test(folded) && /(este mes|mes pasado|this month|last month)/.test(folded) && !filterOf(c, folded)) {
     const a = summarize(c.state, c.key, c.lang);
     const b = summarize(c.state, prevKey(c.key), c.lang);
-    /* EL BORDE DE HARK: sin mes pasado en el libro no hay
+    /* EL BORDE: sin mes pasado en el libro no hay
      * comparación — declararla contra $0 sería inventar el mes. */
     if (!c.state.months[prevKey(c.key)]) {
       const firstEver = !Object.keys(c.state.months).some((k) => k < c.key);
@@ -9077,7 +9077,7 @@ export function amountsIn(raw: string, def: Currency = "USD"): FoundAmount[] {
         ? "USD"
         : def;
     /* LA PALABRA INGLESA DEL DÓLAR (frente de los libros de
-     * Duet, corte de la moneda, 2026-12-24): «dollars» no
+     * la casa, corte de la moneda, 2026-12-24): «dollars» no
      * estaba en la alternancia del lector y «250 dollars»
      * caía en la moneda del libro — en un libro en córdobas
      * el conversor convertía al revés. La decisión de arriba
@@ -9261,7 +9261,7 @@ function verbAmounts(raw: string, def?: Currency): { list: VerbAmount[]; toks: s
       if (scaleWord === "mil" || scaleWord === "thousand" || scaleWord === "k") value *= 1_000;
       else if (scaleWord) value *= scaleWord.startsWith("b") ? 1_000_000_000 : 1_000_000;
       const word = foldQ((m[4] ?? "").toLowerCase());
-      /* EL GEMELO OYE LO MISMO (frente de los libros de Duet,
+      /* EL GEMELO OYE LO MISMO (frente de los libros sellados,
        * corte de la moneda, 2026-12-24): esta rama decidía la
        * moneda solo por el juego NIO y todo lo demás caía en
        * el defecto del libro — el signo $ y las palabras del
@@ -11575,7 +11575,7 @@ function conversorAnswer(c: Ctx, folded: string, raw: string): BankResult | null
    * y no inventa ninguna. */
   const gmAll = guestMatches(folded);
   const gm = gmAll[0] ?? null;
-  /* LOS PESOS NO SE CONVIERTEN (frente de los libros de Duet,
+  /* LOS PESOS NO SE CONVIERTEN (frente de los libros sellados,
    * corte de la moneda, 2026-12-24): la palabra «pesos» a
    * secas entraba disfrazada de córdoba (el lector de montos
    * la oye NIO) y la Mesa la convertía con la tasa
@@ -14009,7 +14009,7 @@ function contrafactualAnswer(c: Ctx, folded: string, raw: string): BankResult | 
 }
 
 /* PARES DE CONTRASTE (2026-11-30) · EL RESPALDO VECINO DE
- * AHORROS: la sonda de Hark midió respaldo en 4 de 60 con frases
+ * AHORROS: la sonda midió respaldo en 4 de 60 con frases
  * nuevas y el banco de diseño lo confirmó 1 de 16 — el oído
  * respondía el stock en dinero a la pregunta por el stock en
  * tiempo. El discriminador es la MEDIDA: respaldo mide lo
@@ -14583,7 +14583,7 @@ function metaAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
   const ctxMeta = /(ahorr|guard|junt|apart|save|saved|saving|stash|set aside|setting aside|put together|meta|goal|fondo|fund|enganche|down payment|complet|colchon|cushion|backup|emergency|emergencia)/.test(folded);
   /* ENCARGO 4 (2026-12-01) · EL CONTEXTO DE LA META TAMBIÉN LO TRAE
    * LA COSA CON SU MONTO: el banco de diseño de la otra mano (941
-   * pares, filtrado por Hark) mostró la puerta muriendo en su
+   * pares, filtrado) mostró la puerta muriendo en su
    * propio contexto — «Will I reach $310 for Scarleth's new
    * uniform before April?» no trae ni una palabra de guardado y es
    * meta entera: la cifra-meta, la cosa y la fecha. El monto con su
@@ -14812,7 +14812,7 @@ function metaAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
    * como prescripción — «how much do I save up in a year?»
    * pregunta el total juntado, no el apartado debido. Y la
    * llegada con meta y fecha NO cede desde aquí: el banco del
-   * encargo 4 (otra mano, filtrado por Hark) etiqueta esa forma
+   * encargo 4 (otra mano, filtrado) etiqueta esa forma
    * como de esta familia — la boca del ritmo y del alcance es
    * de la meta, con cosa o sin ella; la cesión que se probó
    * robó 53 bien de ese banco y se retiró entera. La frontera
@@ -18641,7 +18641,7 @@ function creditoDisponibleAnswer(c: Ctx, folded: string): BankResult | null {
 }
 
 function totalTodoAnswer(c: Ctx, folded: string, raw: string): BankResult | null {
-  /* HUECO H8 (libro ×10 de Duet, fallado por el comandante,
+  /* HUECO H8 (libro ×10, fallado por el comandante,
    * 2026-12-24): la palabra-tema SOLA no es una pregunta por
    * el total. «plata» a secas recibía la síntesis del total
    * como si la hubiera pedido; la palabra-tema pregunta de
@@ -21193,7 +21193,7 @@ function tasaAnswer(c: Ctx, folded: string): BankResult | null {
 /* confirmación de afirmaciones y la síntesis comparativa.            */
 /* ------------------------------------------------------------------ */
 
-/* LA PERSONA QUE NO ESTÁ EN EL LIBRO (prioridad de Hark,
+/* LA PERSONA QUE NO ESTÁ EN EL LIBRO (prioridad de la casa,
  * 2026-11-26): «¿cuánto le debo a Kenia?» sin ninguna Kenia en el
  * libro caía en silencio — el hueco declarado desde la P3. Los
  * tres estados se distinguen: la persona está y hay deuda (su
@@ -23630,7 +23630,7 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
         if (!f.known) return { card, f, text: L(c.lang, `De «${card.name}» no consta ningún corte todavía: no hay saldo anotado.`, `No statement is recorded yet for "${card.name}": there is no balance on record.`) };
         if (f.balance <= 0) return { card, f, text: L(c.lang, `«${card.name}» está en cero: no debes nada en ella.`, `"${card.name}" is at zero: you owe nothing on it.`) };
         /* LA CIFRA DE UNA TARJETA, EN SU MONEDA (frente de
-         * los libros de Duet, corte de la moneda, 2026-12-24):
+         * los libros sellados, corte de la moneda, 2026-12-24):
          * el saldo vive en la moneda de la tarjeta y se
          * formatea con ella — con c.money (la vista) una
          * tarjeta en dólares en un libro en córdobas se
@@ -25587,7 +25587,7 @@ function capacidadesProbeAnswer(c: Ctx, folded: string): BankResult | null {
 }
 
 /* LA CERCA DE PRESUPUESTO (1.3.519; el sí de Oscar y la adenda de
- * Grok, 2026-11-27): mientras el libro no guarda ningún tope, la
+ * 2026-11-27): mientras el libro no guarda ningún tope, la
  * frase que nombra presupuesto o tope recibe la verdad del dato
  * ausente — nunca la queda del mes disfrazada (left la robaba:
  * «¿Cuánto me queda de mi presupuesto de comida?»), nunca la mitad
@@ -28667,7 +28667,7 @@ const GATE_WORDS: string[] = [
    * libro cuando el libro trae la renta puesta; sin esa suerte,
    * la palabra correcta se deformaba. */
   "renta",
-  /* EL BARRIDO DEL REPARADOR (2026-11-27, propuesta de Gemini):
+  /* EL BARRIDO DEL REPARADOR (2026-11-27):
    * el vocabulario de todos los días pasado por el pipeline
    * entero, en las dos condiciones (sin protector y con el de
    * un libro típico). Cada palabra de aquí es una palabra
@@ -28991,7 +28991,7 @@ export function repairGateTypos(folded: string, protect?: Set<string>, lang?: La
    * escrito («Payal») se repara contra el nombre verdadero del
    * libro, no solo contra el diccionario. */
   /* EL PAR «done»/«donde» SE DESEMPATA POR EL IDIOMA DE LA
-   * CONVERSACIÓN (fallo de Hark, 2026-11-27, el mismo
+   * CONVERSACIÓN (fallo, 2026-11-27, el mismo
    * desempate que save/sabe): en una frase en español,
    * «done» es la errata de «dónde» sin su segunda d, y debe
    * seguir leyéndose «donde»; en inglés, «done» es la
@@ -34018,7 +34018,7 @@ function honestaCalifica(c: Ctx, folded: string): { forma: "meta-numerica" | "de
   return null;
 }
 
-/* EL CONTRAFACTUAL DE DUET (integración): la puerta vive
+/* EL CONTRAFACTUAL (integración): la puerta vive
  * temprano, junto a la forma de orden y la cabeza OÍDO, y
  * solo se consulta el módulo cuando el texto trae la
  * marca; el módulo manda sobre su
@@ -34076,7 +34076,7 @@ function puertaContrafactual(c: Ctx, rawPregunta: string): BankResult | null {
       rawPregunta,
       {
         hoy: c.today,
-        /* EL CONTEXTO DE LA CASA (toque de Duet
+        /* EL CONTEXTO DE LA CASA (toque
          * reverificado, 2026-12-19): la moneda de la vista
          * como candidata a moneda por omisión (el módulo la
          * aplica solo si el libro entero es de esa moneda)
@@ -34109,7 +34109,7 @@ function puertaContrafactual(c: Ctx, rawPregunta: string): BankResult | null {
   return lecAnswer(familia, "contrafactual", r.resumen, piezas, 0);
 }
 
-/* LA PUERTA DE LA CORDIALIDAD (Grok, asiento temprano,
+/* LA PUERTA DE LA CORDIALIDAD (asiento temprano,
  * 2026-12-19): las formas sociales puras (un «Hi» a secas, un
  * «buenas noches», un «de nada») se responden con cordialidad
  * antes de que el turno caiga en el desvío de no saber, que es
@@ -37840,7 +37840,7 @@ function answerBankQuestionInner(
   if (!convo && !pin && cabezaOidoVota(raw) === "anotar"
     && !/\b(ponlo|ponla|ponelo|ponela|quiero anotar|anotar esto|anotar en|put it|log it|log this|record it|add it|add up)\b[^?]*\b(otro libro|other book|my book|this book|este libro)\b/.test(foldQ(raw))
     && !formaPreguntaCostura(raw)) return { kind: "unknown" };
-  /* LA PUERTA DEL CONTRAFACTUAL (Duet, asiento temprano por
+  /* LA PUERTA DEL CONTRAFACTUAL (asiento temprano por
    * orden del comandante, 2026-12-19): la forma se reconoce
    * antes de computar sobre el contenido, como la puerta de
    * la orden. Cuando el turno trae la forma (hubiera,
@@ -37858,7 +37858,7 @@ function answerBankQuestionInner(
     const cf = puertaContrafactual(lecCtx(state, key, lang, names, today, mode, learned), raw);
     if (cf) return cf;
   }
-  /* LA PUERTA DE LA CORDIALIDAD (Grok, asiento temprano,
+  /* LA PUERTA DE LA CORDIALIDAD (asiento temprano,
    * 2026-12-19): tras la del contrafactual, con su misma
    * guarda. Su censo es de formas puras y cerrado: un turno
    * con cualquier contenido sale por null y la cascada queda
@@ -39256,7 +39256,7 @@ export function elipsisDelHilo(prevQ: string, raw: string): string | null {
   return mismo(`${p} ${usaPrep ?? (/^(how|what|can|do|did)\b/.test(p) ? "on" : "en")} ${obj}`.replace(/\s+/g, " ").trim());
 }
 
-/* RELEVO DE CLAUDE · AHORROS (2026-12-27): la pieza de ahorros del
+/* RELEVO · AHORROS (2026-12-27): la pieza de ahorros del
  * relevo, adjudicada en su frente 3 (segundo examen con frases
  * nuevas, ella sola contra el motor: español 30 → 48 e inglés 24 →
  * 42 de dentro, sin un falso suyo; acta en el tablero del relevo).
@@ -39317,7 +39317,7 @@ export function canonAhorros(raw: string, lang: Lang, today: string): string | n
   return out && limpia(out) !== llano ? out : null;
 }
 
-/* RELEVO DE CLAUDE · SEGURO (2026-12-27): la pieza del seguro de
+/* RELEVO · SEGURO (2026-12-27): la pieza del seguro de
  * vida del relevo, adjudicada en su frente 3 (segundo examen con
  * frases nuevas, ella sola contra el motor: español 20 → 38 e
  * inglés 18 → 34 de dentro, sin un falso suyo). La frase de la
@@ -39362,7 +39362,7 @@ export function canonSeguro(raw: string, lang: Lang): string | null {
   return out && limpia(out) !== llano ? out : null;
 }
 
-/* RELEVO DE CLAUDE · FARO MISMO (2026-12-27): la pieza de las
+/* RELEVO · FARO MISMO (2026-12-27): la pieza de las
  * preguntas sobre la propia app, adjudicada en el frente 3 del
  * relevo (segundo examen con frases nuevas, ella sola contra el
  * motor: español 12 → 28 e inglés 20 → 26 de dentro, sin un falso
@@ -39424,7 +39424,7 @@ export function canonFaroMismo(raw: string, lang: Lang): string | null {
   return limpia(out) !== llano ? out : null;
 }
 
-/* RELEVO DE CLAUDE · CARGO (2026-12-27): la pieza de identidad y
+/* RELEVO · CARGO (2026-12-27): la pieza de identidad y
  * cargo del relevo, adjudicada en su frente 3 (segundo examen con
  * frases nuevas, ella sola contra el motor: español 8 → 30 e inglés
  * 15 → 26 de dentro, sin un falso suyo; los dos falsos que quedan en
@@ -39639,7 +39639,7 @@ export function canonCargo(raw: string, lang: Lang, state: LedgerState): string 
   return out && llanoDe(out) !== llano ? out : null;
 }
 
-/* RELEVO DE CLAUDE · REPARTO (2026-12-27): la pieza de partir una
+/* RELEVO · REPARTO (2026-12-27): la pieza de partir una
  * cuenta, adjudicada en el frente 3 del relevo (segundo examen con
  * frases nuevas, ella sola contra el motor: español 15 → 36 e
  * inglés 11 → 31 de dentro; los falsos de su familia bajan de 5 a
@@ -39733,7 +39733,7 @@ export function canonReparto(raw: string, lang: Lang): string | null {
   return out && llanoDe(out) !== llanoDe(raw) ? out : null;
 }
 
-/* RELEVO DE CLAUDE · SIMULADOR (2026-12-27): la pieza del ensayo
+/* RELEVO · SIMULADOR (2026-12-27): la pieza del ensayo
  * de deudas, adjudicada en el frente 3 del relevo (segundo examen
  * con frases nuevas, ella sola contra el motor: español 10 → 32 e
  * inglés 18 → 40 de dentro; los falsos que quedan en su familia,
@@ -39809,7 +39809,7 @@ export function canonSimulador(raw: string, lang: Lang, state: LedgerState, toda
   return guarda(pide(sig + num(m), mas));
 }
 
-/* RELEVO DE CLAUDE · HIPOTÉTICO (2026-12-27): la pieza del gasto
+/* RELEVO · HIPOTÉTICO (2026-12-27): la pieza del gasto
  * supuesto, adjudicada en el frente 3 del relevo con nota mayor
  * (segundo examen con frases nuevas, ella sola contra el motor:
  * español 4 → 34 e inglés 0 → 32 de dentro; su cobertura es
@@ -39887,9 +39887,9 @@ export function canonHipotetico(raw: string, lang: Lang): string | null {
 }
 
 
-/* RELEVO DE CLAUDE · FIJOS (2026-12-27): la pieza que Claude dejó
+/* RELEVO · FIJOS (2026-12-27): la pieza que quedó
  * con el examen sellado y sin escribir (su acta vive en
- * ~/workspace/relevo-claude/ACTA-FIJOS.md). Contesta las preguntas
+ * ~/workspace/relevo/ACTA-FIJOS.md). Contesta las preguntas
  * de gastos fijos y variables leyendo la clase de cada gasto del
  * propio libro: fijo o variable es lo que el libro marca (la
  * suscripción es fija y la compra, variable), sin cuotas ni abonos
@@ -40014,8 +40014,8 @@ export function fijosRespuesta(state: LedgerState, raw: string, lang: Lang, toda
 }
 
 
-/* RELEVO DE CLAUDE · FRECUENCIA (2026-12-28): el puerto de las manos de
- * frecuencia (base congelada de Claude, claude/frecuencia/manos.ts), que
+/* RELEVO · FRECUENCIA (2026-12-28): el puerto de las manos de
+ * frecuencia (base congelada, frecuencia/manos.ts), que
  * pasaron su segundo examen de la casa (ACTA-A2: español bien 38 contra 29
  * del motor, inglés 33 contra 25, falsos 0 suyos, neto +25 y +9, metidas 0).
  * La maquinaria común del taller (el periodo de mina-remesas/manos2.ts y la
@@ -40064,8 +40064,8 @@ export function canonFrecuencia(raw: string, lang: Lang, state: LedgerState, tod
   return pregunta;
 }
 
-/* RELEVO DE CLAUDE · ESTACIONALIDAD (2026-12-28). Puerto de las manos de
- * estacionalidad de la base congelada de Claude (claude/estacionalidad/manos.ts),
+/* RELEVO · ESTACIONALIDAD (2026-12-28). Puerto de las manos de
+ * estacionalidad de la base congelada (estacionalidad/manos.ts),
  * que pasaron su segundo examen de la casa (ACTA-A4: español bien 48 contra
  * 18 del motor, inglés 44 contra 18, falsos 0 suyos, neto +39 y +35, metidas
  * 0 y 2 de 43). La vista común del taller va con nombre propio (EST_); el
@@ -40131,7 +40131,7 @@ export function canonEstacionalidad(raw: string, lang: string, state: LedgerStat
 }
 
 /* RELEVO DE CLAUDE · PROMEDIO (2026-12-28). Puerto de las manos de promedio
- * de la base congelada de Claude (claude/promedio/manos.ts), que pasaron su
+ * de la base congelada (promedio/manos.ts), que pasaron su
  * segundo examen de la casa (ACTA-A3: español bien 52 contra 25 del motor,
  * inglés 47 contra 22, falsos 0 suyos, neto +29 y +19, metidas 0 y 2 de 50).
  * La vista común del taller es la que frecuencia ya portó (promMira); aquí
@@ -40209,8 +40209,8 @@ export function canonPromedio(raw: string, lang: string, state: LedgerState, tod
   return pregunta;
 }
 
-/* RELEVO DE CLAUDE · RANKING (2026-12-28). Puerto de las manos de ranking
- * de la base congelada de Claude (claude/ranking/manos.ts), que pasaron su
+/* RELEVO · RANKING (2026-12-28). Puerto de las manos de ranking
+ * de la base congelada (ranking/manos.ts), que pasaron su
  * segundo examen de la casa (ACTA-A5: español bien 41 contra 14 del motor,
  * inglés 36 contra 25, falsos 0 suyos, neto +31 y +27, metidas 0 de 48). La
  * vista común del taller va con nombre propio (RANK_); el índice de nombres
@@ -40307,7 +40307,7 @@ export function canonRanking(raw: string, lang: string, state: LedgerState, toda
   return pregunta;
 }
 /* RELEVO DE CLAUDE · CALENDARIO (2026-12-28). Puerto de las manos de
- * calendario de la base congelada de Claude (claude/calendario/manos.ts),
+ * calendario de la base congelada (calendario/manos.ts),
  * que pasaron su segundo examen de la casa ya corregido (ACTA-A7: español
  * bien 31 contra 15 del motor, inglés 24 contra 11, falsos 0 suyos — los 4
  * por idioma son del motor — neto +5 y +7, metidas 0 de 28). La pieza halla
@@ -40378,7 +40378,7 @@ export function canonCalendario(raw: string, lang: string, state: LedgerState, t
 }
 
 /* RELEVO DE CLAUDE · AGENDA (2026-12-28). Puerto de las manos de agenda
- * de la base congelada de Claude (claude/agenda/manos.ts), que pasaron su
+ * de la base congelada (agenda/manos.ts), que pasaron su
  * segundo examen de la casa (ACTA-A8: español bien 35 contra 13 del motor,
  * inglés 30 contra 8, neto +21 y +15, falsos 0; su costura corta de ventana
  * de días —3 filas a otra pregunta— va declarada en el acta y no es de esta
@@ -40472,7 +40472,7 @@ export function canonAgenda(raw: string, lang: string, state: LedgerState, today
   return pregunta;
 }
 
-/* RELEVO DE CLAUDE · CONTRAFACTUAL, SEGUNDA MANO (A10, 2026-12-28).
+/* RELEVO · CONTRAFACTUAL, SEGUNDA MANO (A10, 2026-12-28).
  * Puerto de las manos de contrafactual con el vocabulario y las formas
  * abiertos desde el mapa de su examen gastado (a10-contrafactual/
  * manos2.ts de la base), que pasaron su examen nuevo sellado del
@@ -40578,7 +40578,7 @@ export function canonContrafactual(raw: string, lang: string, state: LedgerState
 }
 
 
-/* RELEVO DE CLAUDE · EXTREMOS, SEGUNDA MANO (A9, 2026-12-28). Puerto de
+/* RELEVO · EXTREMOS, SEGUNDA MANO (A9, 2026-12-28). Puerto de
  * las manos de extremos con el vocabulario y las formas abiertos desde el
  * mapa del examen gastado (a9-extremos/manos2.ts de la base), que pasaron
  * su examen nuevo sellado del organizador (248 filas, sha256 26702080…):
@@ -40749,7 +40749,7 @@ export function eseDiaRespuesta(state: LedgerState, raw: string, lang: string, t
 }
 
 /* RELEVO DE CLAUDE · ROJO-2 (B2, 2026-12-28): el puerto de la pieza
- * rojo-2 de la rama (base congelada de Claude, claude/rojo-2), que pasó
+ * rojo-2 de la rama (base congelada, rojo-2), que pasó
  * la adjudicación de la casa (ACTA-B2: español bien 34 de 40 contra 10
  * de antes, inglés 29 de 40 contra 3, falsos 0 donde habla, de fuera 0
  * y 1 de 50). La pieza lee la compra de la frase («una chaqueta de
@@ -40867,8 +40867,8 @@ export function canonRojo2(raw: string, lang: Lang): string | null {
   return x.pregunta;
 }
 
-/* RELEVO DE CLAUDE · QUE-CAMBIO (B3, 2026-12-28). Puerto de la pieza
- * del último tramo de Claude, adjudicada por la casa en ACTA-B3: su
+/* RELEVO · QUE-CAMBIO (B3, 2026-12-28). Puerto de la pieza
+ * del último tramo, adjudicada por la casa en ACTA-B3: su
  * examen sobre la base congelada dio español bien 30 de 30 e inglés 29
  * de 30, falsos 0, trampas 22 de 22 sin cambio por idioma, filas
  * guardadas 1 cambio sin clave y 0 a peor, turnos 0, cruce 16 cambios
@@ -41042,7 +41042,7 @@ function answerBankQuestionCasa(
       if (rc.kind !== "unknown") return rc;
     }
   }
-  /* RELEVO DE CLAUDE · AHORROS (2026-12-27): la frase de lo guardado
+  /* RELEVO · AHORROS (2026-12-27): la frase de lo guardado
    * corre en su forma canónica por la misma puerta; si esa no
    * contesta, la original corre como siempre. Una sola vuelta. */
   {
@@ -41052,7 +41052,7 @@ function answerBankQuestionCasa(
       if (ra.kind !== "unknown") return ra;
     }
   }
-  /* RELEVO DE CLAUDE · SEGURO (2026-12-27): la frase del seguro de
+  /* RELEVO · SEGURO (2026-12-27): la frase del seguro de
    * vida corre en su forma canónica por la misma puerta; si esa no
    * contesta, la original corre como siempre. Una sola vuelta. */
   {
@@ -41062,7 +41062,7 @@ function answerBankQuestionCasa(
       if (rs.kind !== "unknown") return rs;
     }
   }
-  /* RELEVO DE CLAUDE · FARO MISMO (2026-12-27): la pregunta sobre la
+  /* RELEVO · FARO MISMO (2026-12-27): la pregunta sobre la
    * propia app corre en su forma canónica por la misma puerta; si
    * esa no contesta, la original corre como siempre. Una sola
    * vuelta. Su enganche va tras el de canonAsesor y detrás de los de
@@ -41074,7 +41074,7 @@ function answerBankQuestionCasa(
       if (rf.kind !== "unknown") return rf;
     }
   }
-  /* RELEVO DE CLAUDE · CARGO (2026-12-27): la pregunta por un cargo
+  /* RELEVO · CARGO (2026-12-27): la pregunta por un cargo
    * de monto solo, o por un cobro doble, corre en su forma canónica
    * por la misma puerta; si esa no contesta, la original corre como
    * siempre. Una sola vuelta. Su enganche va tras el de canonAsesor
@@ -41087,7 +41087,7 @@ function answerBankQuestionCasa(
       if (rcg.kind !== "unknown") return rcg;
     }
   }
-  /* RELEVO DE CLAUDE · REPARTO (2026-12-27): la cuenta por partir
+  /* RELEVO · REPARTO (2026-12-27): la cuenta por partir
    * corre en su forma canónica por la misma puerta; si esa no
    * contesta, la original corre como siempre. Una sola vuelta. Su
    * enganche va tras el de canonAsesor y detrás de los de ahorros,
@@ -41099,7 +41099,7 @@ function answerBankQuestionCasa(
       if (rrp.kind !== "unknown") return rrp;
     }
   }
-  /* RELEVO DE CLAUDE · SIMULADOR (2026-12-27): el ensayo de deudas
+  /* RELEVO · SIMULADOR (2026-12-27): el ensayo de deudas
    * corre en su forma canónica por la misma puerta; si esa no
    * contesta, la original corre como siempre. Una sola vuelta. Su
    * enganche va tras el de canonAsesor y detrás de los de ahorros,
@@ -41111,7 +41111,7 @@ function answerBankQuestionCasa(
       if (rsm.kind !== "unknown") return rsm;
     }
   }
-  /* RELEVO DE CLAUDE · HIPOTÉTICO (2026-12-27): el gasto supuesto
+  /* RELEVO · HIPOTÉTICO (2026-12-27): el gasto supuesto
    * corre en su forma canónica por la misma puerta; si esa no
    * contesta, la original corre como siempre. Una sola vuelta. Su
    * enganche va tras el de canonAsesor y detrás de los de ahorros,
@@ -41124,7 +41124,7 @@ function answerBankQuestionCasa(
       if (rhp.kind !== "unknown") return rhp;
     }
   }
-  /* RELEVO DE CLAUDE · FIJOS (2026-12-27): las preguntas de gastos
+  /* RELEVO · FIJOS (2026-12-27): las preguntas de gastos
    * fijos y variables se contestan desde el libro por esta pieza;
    * si ella calla, la frase corre como siempre. Su enganche va
    * tras el de canonAsesor y detrás de los de las siete piezas del
@@ -41133,7 +41133,7 @@ function answerBankQuestionCasa(
     const rf = fijosRespuesta(state, raw, lang, today);
     if (rf) return rf;
   }
-  /* RELEVO DE CLAUDE · FRECUENCIA (2026-12-28): la frase de cada
+  /* RELEVO · FRECUENCIA (2026-12-28): la frase de cada
    * cuánto y cuántas veces corre en su forma canónica por la misma
    * puerta; si esa no contesta, la original corre como siempre. Una
    * sola vuelta. Pasó su segundo examen de la casa (ACTA-A2) y su
@@ -41145,7 +41145,7 @@ function answerBankQuestionCasa(
       if (rfr.kind !== "unknown") return rfr;
     }
   }
-  /* RELEVO DE CLAUDE · PROMEDIO (2026-12-28): la frase del promedio corre
+  /* RELEVO · PROMEDIO (2026-12-28): la frase del promedio corre
    * en su forma canónica por la misma puerta; si esa no contesta, la
    * original corre como siempre. Una vuelta sola. */
   {
@@ -41155,7 +41155,7 @@ function answerBankQuestionCasa(
       if (rp.kind !== "unknown") return rp;
     }
   }
-  /* RELEVO DE CLAUDE · ESTACIONALIDAD (2026-12-28): la frase del mes o del
+  /* RELEVO · ESTACIONALIDAD (2026-12-28): la frase del mes o del
    * día corre en su forma canónica por la misma puerta; si esa no contesta,
    * la original corre como siempre. Una vuelta sola. Al componer, este
    * enganche va detrás del de promedio, en el orden de llegada. */
@@ -41166,7 +41166,7 @@ function answerBankQuestionCasa(
       if (rre.kind !== "unknown") return rre;
     }
   }
-  /* RELEVO DE CLAUDE · RANKING (2026-12-28): la frase de quién va primero
+  /* RELEVO · RANKING (2026-12-28): la frase de quién va primero
    * corre en su forma canónica por la misma puerta; si esa no contesta, la
    * original corre como siempre. Una vuelta sola. Al componer, este
    * enganche va detrás del de estacionalidad, en el orden de llegada. */
@@ -41177,7 +41177,7 @@ function answerBankQuestionCasa(
       if (rrk.kind !== "unknown") return rrk;
     }
   }
-  /* RELEVO DE CLAUDE · CALENDARIO (2026-12-28): la frase de la fecha corre
+  /* RELEVO · CALENDARIO (2026-12-28): la frase de la fecha corre
    * en su forma canónica por la misma puerta; si esa no contesta, la
    * original corre como siempre. Una vuelta sola. Al componer, este
    * enganche va detrás del de ranking, en el orden de llegada. */
@@ -41188,7 +41188,7 @@ function answerBankQuestionCasa(
       if (rcl.kind !== "unknown") return rcl;
     }
   }
-  /* RELEVO DE CLAUDE · AGENDA (2026-12-28): la frase de la agenda corre en
+  /* RELEVO · AGENDA (2026-12-28): la frase de la agenda corre en
    * su forma canónica por la misma puerta; si esa no contesta, la original
    * corre como siempre. Una vuelta sola. Al componer, este enganche va
    * detrás del de calendario, en el orden de llegada. */
@@ -41199,7 +41199,7 @@ function answerBankQuestionCasa(
       if (rag.kind !== "unknown") return rag;
     }
   }
-  /* RELEVO DE CLAUDE · EXTREMOS, SEGUNDA MANO (A9, 2026-12-28): la frase
+  /* RELEVO · EXTREMOS, SEGUNDA MANO (A9, 2026-12-28): la frase
    * del extremo corre en su forma canónica por la misma puerta; si esa no
    * contesta, la original corre como siempre. Una vuelta sola. Al componer,
    * este enganche va detrás del de agenda, en el orden de llegada. */
@@ -41210,7 +41210,7 @@ function answerBankQuestionCasa(
       if (rex.kind !== "unknown") return rex;
     }
   }
-  /* RELEVO DE CLAUDE · CONTRAFACTUAL, SEGUNDA MANO (A10, 2026-12-28): la
+  /* RELEVO · CONTRAFACTUAL, SEGUNDA MANO (A10, 2026-12-28): la
    * frase del contrafactual corre en su forma canónica por la misma
    * puerta; si esa no contesta, la original corre como siempre. Una
    * vuelta sola. Al componer, este enganche va detrás del de extremos,
@@ -41222,7 +41222,7 @@ function answerBankQuestionCasa(
       if (rco.kind !== "unknown") return rco;
     }
   }
-  /* RELEVO DE CLAUDE · A-ESE-DIA (B1, 2026-12-28): la pieza contesta
+  /* RELEVO · A-ESE-DIA (B1, 2026-12-28): la pieza contesta
    * ella misma desde el libro; si contesta, esa es la respuesta, y si
    * calla, la frase corre como siempre. Al componer, este enganche va
    * detrás del de contrafactual, en el orden de llegada. */
@@ -41230,7 +41230,7 @@ function answerBankQuestionCasa(
     const rd = eseDiaRespuesta(state, raw, lang, today);
     if (rd) return rd;
   }
-  /* RELEVO DE CLAUDE · ROJO-2 (B2, 2026-12-28): la frase de la
+  /* RELEVO · ROJO-2 (B2, 2026-12-28): la frase de la
    * compra que deja en rojo corre en su forma canónica por la misma
    * puerta; si esa no contesta, la original corre como siempre. Una
    * sola vuelta. Pasó la adjudicación de la casa (ACTA-B2) y su
@@ -41242,7 +41242,7 @@ function answerBankQuestionCasa(
       if (rrj.kind !== "unknown") return rrj;
     }
   }
-  /* RELEVO DE CLAUDE · QUE-CAMBIO (B3, 2026-12-28): la pieza
+  /* RELEVO · QUE-CAMBIO (B3, 2026-12-28): la pieza
    * contesta ella misma desde el libro qué categoría subió o bajó
    * más de un mes a otro, y también la más chica, directo. Si calla,
    * la frase corre como siempre. Pasó la adjudicación de la casa
@@ -41385,7 +41385,7 @@ function conSombraFamilia(r: BankResult, convo: ConvoFrame | null | undefined, r
 }
 
 /* EL AUDITOR EN SOMBRA (❄️, asiento 2026-12-20): el
- * auditor de consistencia (grok/consistencia-v6, vía su
+ * auditor de consistencia (consistencia-v6, vía su
  * adaptador de la casa) corre sobre el libro entero a la
  * salida de la cascada y su resumen queda asentado en
  * sombraAuditor, sin servir nada: ninguna rama lee ese
@@ -41404,7 +41404,7 @@ function conSombraAuditor(r: BankResult, state: LedgerState, today: string, name
 }
 
 /* EL PRESUPUESTO EN SOMBRA (❄️, asiento 2026-12-20):
- * el módulo de presupuesto por categoría (duet, vía su
+ * el módulo de presupuesto por categoría (vía su
  * adaptador de la casa) corre sobre el mes de la
  * pregunta a la salida de la cascada y su resumen queda
  * asentado en sombraPresupuesto, sin servir nada:
@@ -41423,7 +41423,7 @@ function conSombraPresupuesto(r: BankResult, state: LedgerState, key: string, na
 }
 
 /* LA LIQUIDEZ EN SOMBRA (❄️, asiento 2026-12-20): el
- * módulo de liquidez comprometida (duet, vía su
+ * módulo de liquidez comprometida (vía su
  * adaptador de la casa) corre sobre el libro entero a
  * la salida de la cascada y su resumen queda asentado
  * en sombraLiquidez, sin servir nada: ninguna rama lee
@@ -42597,7 +42597,7 @@ function answerSingle(
     if (sdp) return sdp;
   }
   // 0c-8g · LA QUEDA Y EL SOBRÓ (CORTE LECTURA del frente de
-  // los libros de Duet, fallos 12 y 43): «lo que me queda» y
+  // los libros sellados, fallos 12 y 43): «lo que me queda» y
   // «lo que sobró» restan las cuotas del periodo que vencieron
   // y no se pagaron, nombrándolas — lo que queda es lo libre y
   // descuenta lo comprometido conocido; la cuota ya pagada no

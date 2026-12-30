@@ -53,7 +53,7 @@ describe("arte 216: el faro (MonthTower)", () => {
   it("el haz es una cuña plana amarilla con la opacidad atada al dato (--glow × 0.5), sin mezcla; la regla en pie es solo pintura", () => {
     // Pin volteado por la 1.3.218 (declarado): la 216 exigía aquí
     // «animation: none»; la corrección de Oscar devuelve el barrido,
-    // asignado en el bloque 1b bajo la ley de Hark — la regla en pie
+    // asignado en el bloque 1b bajo la ley de la casa — la regla en pie
     // del haz ya no declara animación alguna, ni para darla ni para
     // quitarla, y conserva la mezcla normal de la 216.
     assert.ok(section.includes("opacity: calc(var(--glow) * .5);"));
@@ -178,7 +178,7 @@ describe("arte 216: lo que no se tocó", () => {
 
 describe("arte 218, revertido en la 931, devuelto el 2026-12-21 y detenido otra vez por Oscar el 2026-12-22: la luz quieta", () => {
   // RE-FIJADO 1.3.931: la 218 había devuelto el movimiento a la luz por
-  // corrección de Oscar aprendida de Hark (el barrido cp-a2-turn, el
+  // corrección de Oscar (el barrido cp-a2-turn, el
   // destello de la lámpara y el pulso del halo, con su ley de pausa).
   // El 2026-12-18 Oscar retiró la ceremonia entera por rendimiento —
   // la página del Asesor se sentía pesada al subir y bajar rápido,

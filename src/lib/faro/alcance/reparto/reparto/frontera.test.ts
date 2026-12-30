@@ -1,7 +1,7 @@
 // Las fronteras, en los dos sentidos.
 // 1. Las frases de la calculadora y de los hermanos no se reparten aquí; las de la calculadora salen nombrándola.
 // 2. Las frases del reparto no dan resultado en la calculadora.
-// La segunda mitad necesita duet/calculadora/, que no está en main (vive en su rama sin fusionar, PR 15). Este
+// La segunda mitad necesita calculadora/, que no está en main (vive en su rama sin fusionar, PR 15). Este
 // archivo es el único que la toca, y solo por import dinámico en las pruebas: si la carpeta no está, esas pruebas
 // se saltan con su motivo. El reparto no importa nada de allí.
 

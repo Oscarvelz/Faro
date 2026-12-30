@@ -79,6 +79,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1141",
+    date: "2026-12-30",
+    level: "menor",
+    clase: "trabajo",
+    title: {
+      es: "Esta versión solo ordena por dentro",
+      en: "This version only tidies up inside",
+    },
+    points: {
+      es: [
+        "La app se ordenó por dentro; las pantallas, tus libros y lo que el Asesor responde quedan igual que ayer. No hay nada nuevo que probar en esta versión.",
+      ],
+      en: [
+        "The app was tidied up inside; the screens, your books and what the Advisor answers stay just as they were yesterday. There is nothing new to try in this version.",
+      ],
+    },
+  },
+  {
     version: "1.3.1140",
     date: "2026-12-29",
     level: "menor",

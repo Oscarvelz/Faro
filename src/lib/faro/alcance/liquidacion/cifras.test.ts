@@ -1,4 +1,4 @@
-// COPIA DECLARADA, sin cambios, de duet/calculadora/cifras.test.ts (rama duet/calculadora-v1, 8c5fed1): prueba que la
+// COPIA DECLARADA, sin cambios, de calculadora/cifras.test.ts (rama calculadora-v1, 8c5fed1): prueba que la
 // lectura copiada (con `piezas` llamando a `piezaEn`) lee igual que en la calculadora.
 // La lectura de cifras: dígitos con los separadores del idioma, palabras en los dos idiomas, cifras mixtas,
 // monedas pegadas, y «por» frente a «por ciento». Pruebas de la lectura sola, sin operación.

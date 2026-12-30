@@ -1,4 +1,4 @@
-// La ley del ritmo, copiada de duet/derivadas/ritmo.ts (rama duet/derivadas-v2, ee10f7d) y declarada en el LEEME.
+// La ley del ritmo, copiada de derivadas/ritmo.ts (rama derivadas-v2, ee10f7d) y declarada en el LEEME.
 // Copia sin cambios: `DIAS_UNIDAD` y `mesesCompletos`. Nuevo: `VENTANA_DIAS` y `ventanaDelRitmo`.
 //
 // La ley (casa, 19 dic): con ventana de meses completos, el ritmo mensual es el total ÷ meses y el anual el mensual × 12;

@@ -2,7 +2,7 @@
 // Todo sobre texto normalizado.
 // Copias declaradas (ver LEEME, «Lo copiado»): `normalizar`, `codigoMoneda`, `contienePalabra`, las marcas de
 // supuesto (`esSupuesto`), `RE_GASTO`, `RE_AHORRO`, `RE_INGRESO`, `leerClase`, `leerMonedaFrase` y `RE_DIFERENCIA`
-// son copia de duet/derivadas/texto.ts (rama duet/derivadas-v1, 66f5493), sin cambios. El resto es nuevo.
+// son copia de derivadas/texto.ts (rama derivadas-v1, 66f5493), sin cambios. El resto es nuevo.
 
 import type { Clase, Forma, Idioma, Medida } from './tipos.ts';
 

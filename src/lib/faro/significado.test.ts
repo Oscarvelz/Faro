@@ -1,5 +1,5 @@
 /**
- * significado — LA BATERÍA DE SIGNIFICADO (orden de Hark tras
+ * significado — LA BATERÍA DE SIGNIFICADO (orden de la casa tras
  * las etapas 8 y 9, 2026-11-26): las trampas que ningún banco
  * de frases caza porque cada frase, palabra por palabra, es
  * inocente. Homónimos (una persona y un servicio con el mismo

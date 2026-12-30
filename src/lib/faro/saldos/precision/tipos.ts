@@ -1,10 +1,10 @@
 /**
  * Tipos del banco de precisión del modelo de saldos ·
- * grok/saldos-precision
+ * saldos-precision
  *
  * Las formas del libro y de la salida son las del modelo
- * propuesto por Duet y sellado como propuesta
- * (duet/modelo-saldos): las líneas planas del libro, con
+ * propuesto y sellado como propuesta
+ * (modelo-saldos): las líneas planas del libro, con
  * las de tipo 'saldo' como lecturas que anclan su cuenta,
  * y el lector `leerSaldos(libro, { hoy })` que por cada
  * cuenta y moneda con lectura entrega el declarado de la

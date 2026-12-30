@@ -1,6 +1,6 @@
 /* EL ASIENTO DE LA LIQUIDEZ (❄️, 2026-12-20):
  * convivencia del módulo de liquidez comprometida
- * (duet, banco v1.2, módulo v2) con el libro de la
+ * (banco v1.2, módulo v2) con el libro de la
  * casa. La sombra computa sobre el libro de prueba, el
  * invariante del libre cierra por cuenta, y las
  * respuestas del Asesor no se mueven por llevarla. */

@@ -6,7 +6,7 @@ import { esEmisionMixta, partirEmisionMixta } from "./mixta.ts";
 import { makeNamer } from "./defaults.ts";
 import { HOY_PRUEBA, KEY_PRUEBA, libroPrueba } from "./libro-prueba.ts";
 
-/* LA EMISIÓN MIXTA (especie 8 del libro nuevo de Claude):
+/* LA EMISIÓN MIXTA (especie 8 del libro nuevo):
  * el turno trae actos y una pregunta en el mismo respiro.
  * La forma mixta va al camino del relato por el
  * clasificador; el relato parte la emisión, asienta los

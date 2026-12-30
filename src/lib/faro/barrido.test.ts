@@ -1,7 +1,7 @@
 /**
  * barrido — LA CERCA DEL BARRIDO DEL REPARADOR (registro
  * BARRIDO-REPARADOR-REGISTRO.md en runpod-comparacion,
- * propuesta de Gemini): el vocabulario de todos los días
+ * propuesta de la casa): el vocabulario de todos los días
  * pasado por el pipeline entero cazó 84 movimientos del
  * reparador; la adjudicación fijó 42 palabras en el
  * diccionario de las puertas (las dañadas, sus vecinas

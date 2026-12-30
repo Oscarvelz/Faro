@@ -4161,7 +4161,7 @@ html body .vault-lever > .fold-chev { color: var(--seg, var(--accent)); border-c
 .bar-head { display: inline-flex; align-items: center; gap: 5px; }
 
 
-/* EL «?» SOBRE LA TINTA (solucion de Hark, 2026-12-11): la caja del
+/* EL «?» SOBRE LA TINTA (solucion de la casa, 2026-12-11): la caja del
    «?» mide 1cap y su linea base es su borde inferior, asi que va de
    la linea base a la altura de las mayusculas y su centro es el
    centro de la tinta, en cualquier fuente y tema. */

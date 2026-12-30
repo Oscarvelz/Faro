@@ -1,5 +1,5 @@
 // Pruebas del módulo de contrafactuales. Datos 100 % sintéticos.
-// Correr desde la raíz del repo: npx tsx --test duet/contrafactual/*.test.ts
+// Correr desde la raíz del repo: npx tsx --test contrafactual/*.test.ts
 
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';

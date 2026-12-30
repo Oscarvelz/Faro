@@ -1,5 +1,5 @@
 /**
- * Tipos del universo restante de consejos · duet/consejos-universo
+ * Tipos del universo restante de consejos · consejos-universo
  *
  * Las proyecciones de entrada son las de los modulos cerrados, en la
  * forma que la ESPECIFICACION.md de esta carpeta declara. Esta pieza

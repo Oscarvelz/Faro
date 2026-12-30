@@ -1,10 +1,10 @@
 /**
  * Tipos del banco de precisión del modelo de metas con
- * plazo · grok/metas-plazo-precision
+ * plazo · metas-plazo-precision
  *
  * Las formas del libro y de la salida son las del modelo
- * propuesto por Duet y sellado como propuesta
- * (duet/modelo-metas-plazo): las líneas planas del libro,
+ * propuesto y sellado como propuesta
+ * (modelo-metas-plazo): las líneas planas del libro,
  * con las de tipo 'meta' como declaraciones que traen su
  * blanco y su plazo, las de tipo 'ahorro' con `hacia`
  * como sus apartados, y el lector `leerMetasConPlazo(

@@ -1,5 +1,5 @@
 // Aritmética de fechas en días enteros UTC. Ninguna función lee el reloj.
-// Copia sin cambios de duet/contrafactual/fechas.ts (rama duet/contrafactual-v3, 821ed9b); ver LEEME.
+// Copia sin cambios de contrafactual/fechas.ts (rama contrafactual-v3, 821ed9b); ver LEEME.
 
 const RE_FECHA = /^(\d{4})-(\d{2})-(\d{2})/;
 

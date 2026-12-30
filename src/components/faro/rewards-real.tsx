@@ -163,7 +163,7 @@ export function RewardRealBlock() {
   );
 }
 
-/** Ajustes, inside the Recompensas fold under Hark's rates table: every card's real figure — the always-reachable door. */
+/** Ajustes, inside the Recompensas fold under the house rates table: every card's real figure — the always-reachable door. */
 export function RewardRealSettings() {
   const { session, lang } = useFaro();
   const [edit, setEdit] = useState<string | null>(null);

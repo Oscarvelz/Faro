@@ -5,7 +5,7 @@ import { createInitial, makeNamer } from "./defaults.ts";
 import type { ParseCtx } from "./textparse.ts";
 import type { LedgerState, Line, LineKind } from "./types.ts";
 
-/* EL FALLO DE LOS MESES (Oscar, 2026-11-26, a propuesta de Hark):
+/* EL FALLO DE LOS MESES (Oscar, 2026-11-26):
  * la comparación de este mes contra el pasado es A IGUAL TRAMO —
  * del 1 al día de hoy contra los mismos días del mes pasado — y el
  * mes pasado completo va en la nota. Contra el mes completo, a

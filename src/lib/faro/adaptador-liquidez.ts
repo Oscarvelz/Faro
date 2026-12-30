@@ -1,7 +1,7 @@
 /* EL ADAPTADOR DEL MÓDULO DE LIQUIDEZ COMPROMETIDA
  * (Círculo ❄️, asiento 2026-12-20): la casa habla con
  * este adaptador, nunca con los internos del módulo. El
- * módulo (liquidez/, construido por el relevo de Duet
+ * módulo (liquidez/, construido por el relevo
  * contra su banco cerrado v1.2 y verificado por el
  * Juez ❄️ en su v2) no se edita: recibe el libro plano
  * y un día de pregunta, y separa por cuenta el saldo de

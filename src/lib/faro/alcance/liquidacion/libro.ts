@@ -1,8 +1,8 @@
 // Lecturas del libro: copia de lectura, sumas y conversión con tasas dadas, las deudas del libro y sus líneas.
 // Nada aquí escribe: toda función devuelve valores nuevos.
 // Copias declaradas (ver LEEME, «Lo copiado»), sin cambios: `leerLibro`, `buscarTasa`, `sumar`, `sumarConSigno`,
-// `redondear`, `monedaObjetivo`, `clave` y `cuentasDelLibro`, de duet/comparaciones/libro.ts (rama
-// duet/comparaciones-v2, beeaff1), que a su vez las copia de duet/derivadas y duet/contrafactual.
+// `redondear`, `monedaObjetivo`, `clave` y `cuentasDelLibro`, de comparaciones/libro.ts (rama
+// comparaciones-v2, beeaff1), que a su vez las copia de derivadas y contrafactual.
 // Nuevo: `SIGNO_DEUDA` (la regla de la forma 8 de los contrafactuales y de la C2/C3 de comparaciones, escrita como
 // tabla), `entidadesDeDeuda`, `lineasDeLaEntidad`, `otrasDeLaEntidad`.
 

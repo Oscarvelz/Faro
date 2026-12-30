@@ -1,5 +1,5 @@
-// BATERÍA · CORTE DE LA MONEDA (frente de los libros de Duet,
-// 2026-12-24): las cuatro especies medidas por Duet el real
+// BATERÍA · CORTE DE LA MONEDA (frente de los libros sellados,
+// 2026-12-24): las cuatro especies medidas sobre el banco sellado
 // sobre la 1.3.1040, cazadas en su raíz — la cifra de una
 // tarjeta se sirve en la moneda de la tarjeta; el signo $
 // nombra su moneda al dictar; «dollars» es palabra de moneda

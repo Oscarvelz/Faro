@@ -1,6 +1,6 @@
 // Normalización de texto y códigos de moneda.
-// Copias declaradas (ver LEEME, «Lo copiado»): `normalizar` y `codigoMoneda` de duet/horizonte/texto.ts
-// (rama duet/horizonte-v1, b8a2a10), que a su vez los copia de duet/derivadas/texto.ts. Sin cambios.
+// Copias declaradas (ver LEEME, «Lo copiado»): `normalizar` y `codigoMoneda` de horizonte/texto.ts
+// (rama horizonte-v1, b8a2a10), que a su vez los copia de derivadas/texto.ts. Sin cambios.
 
 /** Minúsculas, sin acentos, sin signos ¿?¡!, comillas tipográficas a rectas, espacios simples. (Copia.) */
 export function normalizar(texto: string): string {

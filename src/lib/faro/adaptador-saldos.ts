@@ -1,7 +1,7 @@
 /* EL ADAPTADOR DEL SALDO DECLARADO (Paso 3, corte SALDOS,
  * 2026-12-22): la casa habla con este adaptador, nunca con los
  * internos del módulo. El módulo (saldos/, el modelo sellado del
- * Círculo ❄️, rama duet/modelo-saldos-v1, byte a byte) no se
+ * Círculo ❄️, rama modelo-saldos-v1, byte a byte) no se
  * edita: recibe líneas planas y devuelve posiciones y faltas.
  *
  * LA PROYECCIÓN (el libro de Faro → LineaLibro[]), en la vista

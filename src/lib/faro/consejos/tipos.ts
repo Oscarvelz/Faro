@@ -1,8 +1,8 @@
 /**
- * Tipos de la pieza de los consejos · duet/consejos
+ * Tipos de la pieza de los consejos · consejos
  *
  * Las formas son las de la especificacion cerrada del banco de consejos
- * (duet/consejos-banco, v1.1): esta pieza consume las salidas de los
+ * (consejos-banco, v1.1): esta pieza consume las salidas de los
  * modulos cerrados en las proyecciones que aquella especificacion
  * declara, y decide los disparos de los cinco consejos.
  */
@@ -44,7 +44,7 @@ export interface LineaVista {
   readonly cuenta?: string;
 }
 
-/** Una meta, en la forma que el banco de consejos declara; la produce el lector de metas (duet/metas). */
+/** Una meta, en la forma que el banco de consejos declara; la produce el lector de metas (metas). */
 export interface MetaVista {
   readonly nombre: string;
   readonly objetivo: number;
@@ -53,7 +53,7 @@ export interface MetaVista {
   readonly fechaLimite: string;
 }
 
-/** Una tarjeta con su dia de corte; la produce el lector de corte (duet/corte). */
+/** Una tarjeta con su dia de corte; la produce el lector de corte (corte). */
 export interface TarjetaVista {
   readonly cuenta: string;
   /** Dia del mes del corte, de 1 a 31; si el mes no lo tiene, el corte es su ultimo dia. */
@@ -171,7 +171,7 @@ export interface ResultadoConsejos {
   };
 }
 
-/** Un caso del banco cerrado de consejos (duet/consejos-banco v1.1), para la bateria. */
+/** Un caso del banco cerrado de consejos (consejos-banco v1.1), para la bateria. */
 export interface CasoBanco {
   readonly id: string;
   readonly descripcion: string;

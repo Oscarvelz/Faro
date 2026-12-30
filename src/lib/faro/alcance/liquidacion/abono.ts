@@ -16,7 +16,7 @@ export type LecturaAbono =
   /** La frase trae una cifra, pero no se lee como abono mensual. */
   | { readonly tipo: 'falta'; readonly texto: string; readonly detalle: readonly [string, string] };
 
-/** Las marcas de mes de la D1 (duet/derivadas/texto.ts, `UNIDADES`, la del mes), al empezar el trozo que sigue a la cifra. */
+/** Las marcas de mes de la D1 (derivadas/texto.ts, `UNIDADES`, la del mes), al empezar el trozo que sigue a la cifra. */
 const MES_SIGUE = /^(al mes|por mes|mensual(?:es|mente)?|cada mes|a month|per month|monthly|each month|every month)\b/;
 /** Las mismas, en cualquier parte de la frase. */
 const MES_EN_FRASE = /\b(al mes|por mes|mensual(?:es|mente)?|cada mes|a month|per month|monthly|each month|every month)\b/;

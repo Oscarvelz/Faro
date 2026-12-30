@@ -6,7 +6,7 @@ import { BANCO_SALDOS } from "./precision/index.ts";
 /* EL CRUCE DEL BANCO DE PRECISIÓN CONTRA EL LECTOR SENTADO
  * (Paso 3, corte SALDOS, 2026-12-22): la misma medida que el
  * juez ❄️ corrió en su custodia sobre el lector sellado —
- * cada fila del banco de Grok se corre por el lector de la
+ * cada fila del banco sellado se corre por el lector de la
  * casa y su salida entera se compara con la esperada, sin el
  * texto de las faltas; y cada figura servida se coteja contra
  * el campo que nombra, con su cita. El banco vive byte a byte

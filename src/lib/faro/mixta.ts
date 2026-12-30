@@ -1,5 +1,5 @@
 /* LA EMISIÓN MIXTA · la pregunta que se traga los actos
- * (especie 8 del libro nuevo de Claude, medida por el
+ * (especie 8 del libro nuevo, medida por el
  * Corredor: 320 turnos, 0 bien en la base). El turno trae
  * actos asentables y una pregunta en el mismo respiro
  * («Gasté 230 en despensa y gasté 95 en gasolina. ¿cuánto

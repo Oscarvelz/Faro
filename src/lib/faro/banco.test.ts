@@ -3308,7 +3308,7 @@ describe("banco · ola 46 — el total de todo y lo que me deben en total (F1 + 
 
   it("el total suma las tres bolsas sin duplicar y declara su borde", () => {
     /* RE-FIJADO en el corte de lectura del frente de los
-     * libros de Duet (2026-12-24): el fallo 32 dirimió que en
+     * libros sellados (2026-12-24): el fallo 32 dirimió que en
      * «lo que tengo en total» NO entra lo que te deben — el
      * préstamo dado de $300 sale de la composición (su puerta
      * es «¿cuánto me deben?»), y sin deudas en este libro la

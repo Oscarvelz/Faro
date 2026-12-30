@@ -1,6 +1,6 @@
 // Normalización de la frase y la marca de supuesto.
 // Copias declaradas (ver LEEME, «Lo copiado»): `normalizar` y `esSupuesto` (con sus expresiones) son copia de
-// duet/comparaciones/texto.ts (rama duet/comparaciones-v1, bb9baad), que a su vez las copia de duet/derivadas/texto.ts.
+// comparaciones/texto.ts (rama comparaciones-v1, bb9baad), que a su vez las copia de derivadas/texto.ts.
 // Sin cambios. El resto del módulo es nuevo.
 
 /** Minúsculas, sin acentos, sin signos ¿?¡!, comillas tipográficas a rectas, espacios simples. (Copia.) */

@@ -301,7 +301,7 @@
 .rw-real { margin-top: 12px; padding-top: 10px; border-top: 1px solid color-mix(in oklab, var(--fg) 8%, transparent); display: grid; gap: 8px; }
 .rw-real-row { display: flex; align-items: center; gap: 10px; min-width: 0; flex-wrap: wrap; }
 .rw-real-name { font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-/* 1.3.157: each comparison row wears its card's mark (Hark's plates), left of the name. */
+/* 1.3.157: each comparison row wears its card's mark (the house plates), left of the name. */
 .rw-real-face { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
 .rw-real-est { margin-left: auto; display: flex; align-items: center; gap: 10px; }
 .rw-real-add { border: 0; background: none; font: inherit; font-size: .85rem; font-weight: 650; color: var(--good); cursor: pointer; padding: 4px 2px; white-space: nowrap; }
@@ -333,7 +333,7 @@
 .bk-set { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; container-type: inline-size; min-width: 0; }
 .bk-h { display: flex; align-items: center; }
 /* 1.3.152: Recompensas and Tus tarjetas are sibling fold cards (Oscar: each unfolds on purpose, born folded).
-   Only the container is new — the headings keep their tools, the bodies keep Hark's design. */
+   Only the container is new — the headings keep their tools, the bodies keep the house design. */
 .bk-fold { border: 1px solid var(--line); border-radius: 14px; background: color-mix(in oklab, var(--fg) 2%, var(--surface)); padding: 10px 12px 12px; min-width: 0; }
 .bk-fold-btn { display: flex; align-items: center; gap: 8px; min-height: 32px; cursor: pointer; }
 .bk-fold-btn .bk-h { flex: 1 1 auto; min-width: 0; }

@@ -17,7 +17,7 @@ import type {
  * saldo esta comprometido por programas dentro de una ventana, y
  * cuanto queda libre de verdad.
  *
- * Cumple la especificacion del banco cerrado duet/liquidez-banco en su
+ * Cumple la especificacion del banco cerrado liquidez-banco en su
  * v1.2, cerca por cerca; los 20 casos de ese banco son la bateria de
  * este modulo (casos-banco.ts) y pasan exactos. Las decisiones firmadas
  * por el comandante al cerrar el banco viven aqui tal como quedaron:

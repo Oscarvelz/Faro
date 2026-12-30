@@ -1,8 +1,8 @@
 /**
- * Tipos del modulo de presupuesto por categoria · duet/presupuesto
+ * Tipos del modulo de presupuesto por categoria · presupuesto
  *
  * La especificacion que este modulo cumple es la del banco cerrado
- * duet/presupuesto-banco en su v1.2 (rama duet/presupuesto-banco-v1.2);
+ * presupuesto-banco en su v1.2 (rama presupuesto-banco-v1.2);
  * este archivo declara las formas de su entrada y su salida.
  */
 

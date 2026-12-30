@@ -1,5 +1,5 @@
 /**
- * Tipos del lector de metas · duet/metas
+ * Tipos del lector de metas · metas
  *
  * La especificacion vive en ESPECIFICACION.md de esta carpeta; el banco
  * que la fija esta en banco.ts y el modulo en metas.ts. Las formas son

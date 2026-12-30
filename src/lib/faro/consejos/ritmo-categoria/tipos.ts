@@ -1,5 +1,5 @@
 /**
- * Tipos del ritmo de gasto por categoria · duet/ritmo-categoria
+ * Tipos del ritmo de gasto por categoria · ritmo-categoria
  *
  * La entrada trae el umbral como variable declarada: es el numero
  * que la firma de la ley tiene que dar, y esta pieza no trae valor

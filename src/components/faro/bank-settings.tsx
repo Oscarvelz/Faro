@@ -33,7 +33,7 @@ const readPct = (s: string) => { const n = Number(s.replace(",", ".").replace("%
  * 1.3.152 (Oscar): a part of Bancos y recompensas as its own little fold card — Recompensas folded beside
  * Tus tarjetas y cuentas, each one unfolded on purpose instead of everything read at a glance. The header is
  * a div-button like Ajustes' own folds, so the heading's (?) and its tools stay real buttons inside it; the
- * tools stop their click (below) so they never toggle the fold. Hark's headings and bodies pass through
+ * tools stop their click (below) so they never toggle the fold. The headings and bodies pass through
  * untouched — only the container is new.
  */
 function BkFold({ id, head, open, onToggle, children }: { id: string; head: ReactNode; open: boolean; onToggle: () => void; children: ReactNode }) {
@@ -89,10 +89,10 @@ export default function BankSettings() {
   const groups = bankGroups(state);
   const kindName = (k: AcctKind) => k === "card" ? L(lang, "Tarjeta de crédito", "Credit card") : k === "checking" ? L(lang, "Débito o cuenta", "Debit or checking") : L(lang, "Ahorros o billetera", "Savings or wallet");
   const kindChip = (k: AcctKind) => acctKindWord(k, lang);
-  const archive = (a: { id: string; name: string }) => confirm({ title: L(lang, `Quitar ${a.name}`, `Remove ${a.name}`), danger: true, yes: L(lang, "Quitar", "Remove"),
+  const archive = (a: { id: string; name: string }) => confirm({ icon: "Archive", title: L(lang, `Quitar ${a.name}`, `Remove ${a.name}`), danger: true, yes: L(lang, "Quitar", "Remove"),
     body: L(lang, "Sale de la tabla, del importador y de los consejos.\n\nSus movimientos, reglas e historial de recompensas se quedan. Para traerla de vuelta, usa la flecha que queda en su lugar.", "It leaves the table, the importer and the advice.\n\nIts entries, rules and rewards history stay. To bring it back, use the arrow left in its place."),
     run: () => commit((s) => archiveAccount(s, a.id), L(lang, `Quitar ${a.name}`, `Remove ${a.name}`)) });
-  const archiveGroup = (g: BankGroup) => confirm({ title: L(lang, `Quitar ${g.name}`, `Remove ${g.name}`), danger: true, yes: L(lang, "Quitar", "Remove"),
+  const archiveGroup = (g: BankGroup) => confirm({ icon: "Archive", title: L(lang, `Quitar ${g.name}`, `Remove ${g.name}`), danger: true, yes: L(lang, "Quitar", "Remove"),
     body: L(lang, `Salen sus ${g.live.length} cuentas de la tabla, del importador y de los consejos. Sus movimientos e historial se quedan; la flecha en su lugar lo trae de vuelta.`, `Its ${g.live.length} accounts leave the table, the importer and the advice. Their entries and history stay; the arrow in its place brings it back.`),
     run: () => commit((s) => archiveBank(s, g.key), L(lang, `Quitar ${g.name}`, `Remove ${g.name}`)) });
   const back = (a: { id: string; name: string }) => commit((s) => restoreAccount(s, a.id), L(lang, `Restaurar ${a.name}`, `Restore ${a.name}`));
@@ -136,7 +136,7 @@ export default function BankSettings() {
       <BkFold id="bk-rewards" open={bkOpen.rewards} onToggle={() => setBkOpen((f) => ({ ...f, rewards: !f.rewards }))} head={(
       <h3 className="bk-h lab-head" data-anchor="aj-rewards">{L(lang, "Recompensas por tarjeta", "Rewards by card")}<Hint topic="imp-recompensas" />
         <span className="bk-h-tools" onClick={(e) => e.stopPropagation()}>
-          <button type="button" className="sub-gear bk-reset" data-test="rates-reset" aria-label={L(lang, "Restaurar tasas", "Restore rates")} onClick={() => confirm({ title: L(lang, "Restaurar tasas", "Restore rates"), body: L(lang, "Vuelve a las tasas de fábrica de cada tarjeta. Las tasas que hayas ajustado se pierden.", "Goes back to each card's factory rates. Any rates you adjusted are lost."), danger: true, yes: L(lang, "Restaurar", "Restore"), run: () => { commit((s) => withBook(s, (b) => ({ ...b, sources: b.sources.map((x) => { const d = DEFAULT_SOURCES.find((y) => y.id === x.id || y.legacy === x.id); if (!d) return x; const n = { ...x, rates: { ...d.rates } }; delete n.elig; return n; }) })), L(lang, "Tasas de fábrica", "Factory rates")); bump((n) => n + 1); } })}><RotateCcw /></button>
+          <button type="button" className="sub-gear bk-reset" data-test="rates-reset" aria-label={L(lang, "Restaurar tasas", "Restore rates")} onClick={() => confirm({ icon: "RotateCcw", title: L(lang, "Restaurar tasas", "Restore rates"), body: L(lang, "Vuelve a las tasas de fábrica de cada tarjeta. Las tasas que hayas ajustado se pierden.", "Goes back to each card's factory rates. Any rates you adjusted are lost."), danger: true, yes: L(lang, "Restaurar", "Restore"), run: () => { commit((s) => withBook(s, (b) => ({ ...b, sources: b.sources.map((x) => { const d = DEFAULT_SOURCES.find((y) => y.id === x.id || y.legacy === x.id); if (!d) return x; const n = { ...x, rates: { ...d.rates } }; delete n.elig; return n; }) })), L(lang, "Tasas de fábrica", "Factory rates")); bump((n) => n + 1); } })}><RotateCcw /></button>
           {pen}
         </span>
       </h3>
@@ -158,7 +158,7 @@ export default function BankSettings() {
         {rows.map((rc) => (
           <div key={rc} className="bk-rate-row">
             <span className="bk-rate-label lab-head"><span className="bk-rate-text">{label(rc)}</span><Hint topic={tipOf(rc)} />
-              {rc.startsWith("b-") && manage ? <button type="button" className="bk-act is-danger bk-row-x" aria-label={L(lang, `Borrar fila ${label(rc)}`, `Delete row ${label(rc)}`)} onClick={() => confirm({ title: L(lang, "Borrar fila", "Delete row"), body: L(lang, `${label(rc)}: sus compras vuelven a Lo demás.`, `${label(rc)}: its purchases go back to Everything else.`), danger: true, yes: L(lang, "Borrar", "Delete"), run: () => commit((s) => withBook(s, (b) => ({ ...b, bonus: (b.bonus ?? []).filter((x) => x.id !== rc), sources: b.sources.map((x) => { if (!(rc in x.rates)) return x; const r = { ...x.rates }; delete r[rc]; return { ...x, rates: r }; }) })), label(rc)) })}><Trash2 /></button> : null}
+              {rc.startsWith("b-") && manage ? <button type="button" className="bk-act is-danger bk-row-x" aria-label={L(lang, `Borrar fila ${label(rc)}`, `Delete row ${label(rc)}`)} onClick={() => confirm({ icon: "Trash2", title: L(lang, "Borrar fila", "Delete row"), body: L(lang, `${label(rc)}: sus compras vuelven a Lo demás.`, `${label(rc)}: its purchases go back to Everything else.`), danger: true, yes: L(lang, "Borrar", "Delete"), run: () => commit((s) => withBook(s, (b) => ({ ...b, bonus: (b.bonus ?? []).filter((x) => x.id !== rc), sources: b.sources.map((x) => { if (!(rc in x.rates)) return x; const r = { ...x.rates }; delete r[rc]; return { ...x, rates: r }; }) })), label(rc)) })}><Trash2 /></button> : null}
             </span>
             {cols.map((a) => {
               if (a.off) return <span key={a.id} className="bk-gap" aria-hidden />;
@@ -184,7 +184,7 @@ export default function BankSettings() {
       <BkFold id="bk-cards" open={bkOpen.cards} onToggle={() => setBkOpen((f) => ({ ...f, cards: !f.cards }))} head={(
       <h3 className="bk-h lab-head" data-anchor="aj-cards">{L(lang, "Tus tarjetas y cuentas", "Your cards and accounts")}<Hint topic="imp-tarjetas" />
         <span className="bk-h-tools" onClick={(e) => e.stopPropagation()}>
-          <button type="button" className="sub-gear bk-h-restore" data-test="acct-restore" aria-label={L(lang, "Restaurar tarjetas de fábrica", "Restore factory cards")} onClick={() => confirm({ title: L(lang, "Restaurar tarjetas", "Restore cards"),
+          <button type="button" className="sub-gear bk-h-restore" data-test="acct-restore" aria-label={L(lang, "Restaurar tarjetas de fábrica", "Restore factory cards")} onClick={() => confirm({ icon: "RotateCcw", title: L(lang, "Restaurar tarjetas", "Restore cards"),
             body: L(lang, "Vuelven las tarjetas y cuentas de fábrica que quitaste. Las tuyas guardadas siguen guardadas y no se borra ningún movimiento.", "The factory cards and accounts you removed come back. Your own saved ones stay saved and no entry is deleted."),
             yes: L(lang, "Restaurar", "Restore"), run: () => commitGuarded((s) => restoreDefaultAccounts(s), L(lang, "Tarjetas de fábrica", "Factory cards")) })}><RotateCcw /></button>
           {pen}
@@ -251,7 +251,7 @@ export default function BankSettings() {
               <span className="bk-rule-name">{r.label}</span>
               <div className="bk-rule-edit">
                 <button type="button" className="imp-chip is-rule bk-rule-chip" onClick={() => setEdit(r.key)}><span>{chipLabel(list.find((t) => t.value === r.target), lang)}</span></button>
-                <button type="button" className="icon-btn line-act is-danger" aria-label={L(lang, `Borrar regla ${r.label}`, `Delete rule ${r.label}`)} onClick={() => confirm({ title: L(lang, "Borrar regla", "Delete rule"), body: r.label, danger: true, yes: L(lang, "Borrar", "Delete"), run: () => commit((s) => withBook(s, (b) => ({ ...b, rules: b.rules.filter((x) => x.key !== r.key) })), r.label) })}><Trash2 className="size-4" /></button>
+                <button type="button" className="icon-btn line-act is-danger" aria-label={L(lang, `Borrar regla ${r.label}`, `Delete rule ${r.label}`)} onClick={() => confirm({ icon: "Trash2", title: L(lang, "Borrar regla", "Delete rule"), body: r.label, danger: true, yes: L(lang, "Borrar", "Delete"), run: () => commit((s) => withBook(s, (b) => ({ ...b, rules: b.rules.filter((x) => x.key !== r.key) })), r.label) })}><Trash2 className="size-4" /></button>
               </div>
             </li>
           ))}

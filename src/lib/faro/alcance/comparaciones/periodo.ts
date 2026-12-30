@@ -1,7 +1,7 @@
 // Los periodos que nombra la frase, todos, con su posición; la ventana por omisión;
-// los periodos que no se pueden fijar. Copia sin cambios de duet/derivadas/periodo.ts
-// (rama duet/derivadas-v1, 66f5493), que a su vez copia los patrones de duet/contrafactual
-// (rama duet/contrafactual-v3, 821ed9b). Solo cambia este comentario. Ver LEEME, «Lo copiado».
+// los periodos que no se pueden fijar. Copia sin cambios de derivadas/periodo.ts
+// (rama derivadas-v1, 66f5493), que a su vez copia los patrones de contrafactual
+// (rama contrafactual-v3, 821ed9b). Solo cambia este comentario. Ver LEEME, «Lo copiado».
 
 import { finDeMes, inicioDeMes, lunesDe, sumarDias, sumarMeses } from './fechas.ts';
 

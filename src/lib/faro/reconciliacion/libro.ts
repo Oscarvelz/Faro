@@ -1,6 +1,6 @@
 // Lectura del libro y ley de signos.
 // Nada aquí escribe: toda función devuelve valores nuevos.
-// Copias declaradas (ver LEEME, «Lo copiado»), de duet/horizonte/libro.ts (rama duet/horizonte-v1, b8a2a10), sin cambios:
+// Copias declaradas (ver LEEME, «Lo copiado»), de horizonte/libro.ts (rama horizonte-v1, b8a2a10), sin cambios:
 //   `GENERICAS`, `clave` (la clave de una cuenta), `SIGNO_H1`, `TIPOS_POR_DIRECCION`, `DIRECCION` y `direccionDeLinea`
 //   (la ley de signos de la casa del 19 dic, con el TOQUE de signos).
 // `LineaLeida` y `leerLinea` son nuevos: leen además `monedaHacia`, `tasas` e `id`, y nombran la causa de una línea

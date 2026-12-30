@@ -1,7 +1,7 @@
 // @ts-nocheck
 /* LAS MANOS DETRÁS DE LA CASCADA (frente de las manos,
  * diagnóstico del Constructor del 2026-12-26; la maquinaria
- * viene de la mina de Claude, medida por el juez en su
+ * viene de la mina, medida por el juez en su
  * custodia, y aterriza como código de la casa).
  *
  * Una mano no contesta: REFORMULA. Lee la frase de la

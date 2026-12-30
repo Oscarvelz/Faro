@@ -1,6 +1,6 @@
 // Tipos del módulo de reconciliación bimoneda de Faro.
 // Objetos planos; ninguna clase, ningún estado.
-// `Linea` parte de duet/horizonte/tipos.ts (rama duet/horizonte-v1, b8a2a10), con tres añadidos declarados en el LEEME:
+// `Linea` parte de horizonte/tipos.ts (rama horizonte-v1, b8a2a10), con tres añadidos declarados en el LEEME:
 // `tasas` (las tasas que el libro guarda en el propio movimiento), `monedaHacia` (la moneda de entrada de un traspaso
 // entre cuentas de distinta moneda) e `id` (para nombrar el movimiento en las faltas). `Tasa` y `Dinero` son copia.
 // El resto es nuevo.

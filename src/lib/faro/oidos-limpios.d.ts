@@ -1,4 +1,4 @@
-/** Los dos oídos limpios. Generado en claude/integra-oidos; la fuente es entrada.ts. */
+/** Los dos oídos limpios. Generado en integra-oidos; la fuente es entrada.ts. */
 export type Lang = "es" | "en";
 export type Respuesta = { kind: string; v?: string };
 export type Lectura = { pregunta: string; familia: string };

@@ -65,7 +65,7 @@ import type { LedgerState, Line } from "./types.ts";
  * motor nuevo consigo mismo; la comparación válida corrió la
  * sonda con las rutas apuntadas al clon en reposo.)
  *
- * LO QUE ESTA CERCA ES Y LO QUE NO ES (cautela de Grok, aceptada
+ * LO QUE ESTA CERCA ES Y LO QUE NO ES (cautela de la casa, aceptada
  * por Oscar): este banco es material de DISEÑO — las reglas se
  * escribieron mirándolo, así que su lectura vigila regresiones y
  * no prueba generalización. La confirmación vive en el examen
@@ -192,7 +192,7 @@ describe("pares de contraste · el banco de diseño, contado entero", () => {
     // 10, la verdadera no se mueve.
     // LA ENMIENDA DEL CONTRAFACTUAL INTEGRADO (1.3.941,
     // 2026-12-19): la puerta del módulo contrafactual de
-    // Duet sirve la frontera con la familia de la casa, y
+    // la casa sirve la frontera con la familia de la casa, y
     // cuatro frases del lado verdadero se mueven,
     // adjudicadas una por una contra la sonda de pares de
     // la entrega: las dos de Carlos («¿Cómo estaría mi
@@ -251,7 +251,7 @@ describe("pares de contraste · el banco de diseño, contado entero", () => {
 });
 /* LA SÉPTIMA FRONTERA · RESPALDO CONTRA AHORROS (fallo de Oscar,
  * 2026-11-30: «Que entre respaldo»; ausencia no entró). La sonda
- * de Hark la midió en 4 de 60 con frases de otra mano y este banco
+ * la midió en 4 de 60 con frases de otra mano y este banco
  * de diseño (16 pares, escrito desde sus conteos) lo confirmó:
  * LA FOTO DE ANTES: bien 15 · mal 16 · sin 1; el lado verdadero
  * 1 de 16, con 14 de sus 15 mal en ahorros. LA FOTO DE DESPUÉS:

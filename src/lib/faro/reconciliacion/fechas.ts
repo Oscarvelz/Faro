@@ -1,6 +1,6 @@
 // Aritmética de fechas en días enteros UTC. Ninguna función lee el reloj.
-// Copia sin cambios de duet/horizonte/fechas.ts (rama duet/horizonte-v1, b8a2a10), que a su vez es copia de
-// duet/contrafactual/fechas.ts; ver LEEME. Este módulo usa solo `fechaISO`.
+// Copia sin cambios de horizonte/fechas.ts (rama horizonte-v1, b8a2a10), que a su vez es copia de
+// contrafactual/fechas.ts; ver LEEME. Este módulo usa solo `fechaISO`.
 
 const RE_FECHA = /^(\d{4})-(\d{2})-(\d{2})/;
 

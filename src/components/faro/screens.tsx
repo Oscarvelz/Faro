@@ -1964,7 +1964,7 @@ function RateHint() {
       // Range = the text itself (the em may stretch the cell width).
       const rg = document.createRange(); rg.selectNodeContents(em); const tr = rg.getBoundingClientRect();
       const right = tr.width ? tr.right : r.right;
-      // El centro de la TINTA, no de la caja (Hark/Oscar, 2026-12-11):
+      // El centro de la TINTA, no de la caja (Oscar, 2026-12-11):
       // la caja lleva aire que la mayuscula no tiene.
       const cs = getComputedStyle(em); const cv = document.createElement("canvas").getContext("2d");
       let ink = r.height / 2;

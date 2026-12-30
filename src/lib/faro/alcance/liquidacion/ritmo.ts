@@ -1,8 +1,8 @@
 // El ritmo de abonos del libro: la D1 de las derivadas sobre los abonos de la entidad, copiada y declarada.
 // Copias declaradas (ver LEEME, «Lo copiado»), sin cambios:
-//   `ventanaTresMeses` de duet/derivadas/periodo.ts (rama duet/derivadas-v2, ee10f7d): la ventana por omisión de la D1;
-//   `mesesCompletos` de duet/derivadas/ritmo.ts (misma rama): el toque 1 de la casa, división por meses completos.
-// La regla de historial es la de `faltaHistorial` de duet/derivadas/comun.ts (misma rama), reescrita sobre esta
+//   `ventanaTresMeses` de derivadas/periodo.ts (rama derivadas-v2, ee10f7d): la ventana por omisión de la D1;
+//   `mesesCompletos` de derivadas/ritmo.ts (misma rama): el toque 1 de la casa, división por meses completos.
+// La regla de historial es la de `faltaHistorial` de derivadas/comun.ts (misma rama), reescrita sobre esta
 // lectura del libro: la ventana está cubierta si el libro empieza en su primer día o antes. Nada aquí lee el reloj.
 
 import { finDeMes, inicioDeMes, sumarMeses } from './fechas.ts';

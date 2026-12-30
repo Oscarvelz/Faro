@@ -98,7 +98,7 @@ const TABLA: [string, Canon][] = [
   ["money check", CANON.totalEn], ["cash left", CANON.totalEn],
   ["enough left", CANON.totalEn],
   ["balance", CANON.totalEs], ["cuentas", CANON.totalEs],
-  /* HUECO H8 (libro ×10 de Duet, fallado por el comandante,
+  /* HUECO H8 (libro ×10, fallado por el comandante,
    * 2026-12-24): «plata» y «dinero» SOLAS salen de la tabla.
    * La palabra-tema desnuda no recibe la síntesis del total:
    * se pregunta qué se quiere saber de ella (la cerca vive

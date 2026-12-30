@@ -1296,7 +1296,7 @@ html[data-theme="cyberpunk"] .a2-tower-art circle[fill="#c9584d"] { fill: #b44a4
    centred on the lamp, its brightness still bound to the data at
    this wave's settlement (--glow × 0.5). The standing rule here is
    paint only; the motion is assigned in the 1b block below, under
-   Hark's vivo law. */
+   the vivo law. */
 html[data-theme="cyberpunk"] .a2-beam {
   filter: none; mix-blend-mode: normal;
   opacity: calc(var(--glow) * .5);

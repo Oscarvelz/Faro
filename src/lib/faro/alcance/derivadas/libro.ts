@@ -1,7 +1,7 @@
 // Lecturas del libro: copia de lectura, filtros, sumas y conversión con tasas dadas.
 // Nada aquí escribe: toda función devuelve valores nuevos.
-// `leerLibro`, `buscarTasa`, `sumar` y `redondear` son copia de duet/contrafactual/libro.ts
-// (rama duet/contrafactual-v3, 821ed9b); `redondear1`, `casaMarcas` y `monedaObjetivo` son nuevas.
+// `leerLibro`, `buscarTasa`, `sumar` y `redondear` son copia de contrafactual/libro.ts
+// (rama contrafactual-v3, 821ed9b); `redondear1`, `casaMarcas` y `monedaObjetivo` son nuevas.
 
 import { fechaISO } from './fechas.ts';
 import { codigoMoneda, contienePalabra, normalizar } from './texto.ts';

@@ -1,7 +1,7 @@
 /* EL ADAPTADOR DEL AUDITOR DE CONSISTENCIA (Círculo ❄️,
  * asiento 2026-12-20): la casa habla con este adaptador,
  * nunca con los internos del módulo. El módulo
- * (auditor/, rama grok/consistencia-v6, byte a byte) no
+ * (auditor/, rama consistencia-v6, byte a byte) no
  * se edita: recibe líneas planas y devuelve hallazgos.
  *
  * LA PROYECCIÓN (el libro de Faro → LineaLibro[]):

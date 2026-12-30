@@ -1,5 +1,5 @@
 /**
- * Tipos del modelo propuesto del saldo declarado · duet/modelo-saldos
+ * Tipos del modelo propuesto del saldo declarado · modelo-saldos
  *
  * Propuesta en papel: la forma plana de las piezas de esta linea,
  * como modelo ejecutable de la lectura. La casa, si el censo lo

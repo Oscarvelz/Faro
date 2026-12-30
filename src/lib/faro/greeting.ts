@@ -21,7 +21,7 @@ export function dayPartOf(d: Date): DayPart {
  * «good night» es despedida, no saludo. Sin nombre, el saludo solo.
  * Con nombre, el saludo lleva su admiración (ola 902, fallo de
  * Oscar del 2026-12-17: el énfasis de los signos, como lo hace
- * Gemini — «¡Buenos días, Oscar!»): el nombre se dice con energía,
+ * la casa — «¡Buenos días, Oscar!»): el nombre se dice con energía,
  * no en voz baja. */
 export function greetingLine(lang: "es" | "en", name: string | null, part: DayPart): string {
   const base = lang === "en"

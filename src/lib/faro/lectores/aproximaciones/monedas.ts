@@ -15,7 +15,7 @@ type Entrada = {
  * `$` desnudo tampoco. `córdobas`, `euros`, ISO, `us$`, `u$s`, `c$`, `€` y `£`
  * valen en ambos idiomas. `dólares` solo con `es`; `dollars` solo con `en`.
  * `pesos dominicanos` (`es`) / `Dominican pesos` (`en`) / `DOP` → `DOP`.
- * Copia interna adaptada de `grok/cuotas` / `grok/intereses` / `grok/deudas`.
+ * Copia interna adaptada de `cuotas` / `intereses` / `deudas`.
  */
 const ENTRADAS: Entrada[] = [
   { tokens: ['dolares', 'estadounidenses'], codigo: 'USD', idiomas: ['es'] },

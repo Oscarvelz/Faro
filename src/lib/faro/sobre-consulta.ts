@@ -9,7 +9,7 @@ import type { Currency, Envelope, EnvelopePart, EnvelopeSub, Lang, LedgerState }
 /**
  * LA CONSULTA DE LOS SOBRES (1.3.948, diseño §5) — lo que el Asesor
  * sabe de los sobres, en un módulo propio que la puerta de ask2
- * consulta como consulta a Duet y a Grok: si la pregunta no es de
+ * consulta como consulta a los bancos sellados: si la pregunta no es de
  * sobres, sale por null y la cascada sigue intacta.
  *
  * MAPA DE MODOS (declarado en el diseño): estas familias son

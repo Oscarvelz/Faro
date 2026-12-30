@@ -1,6 +1,6 @@
 /**
  * Pliegue de dictado: minúsculas, sin acentos, espacios simples.
- * Copia interna de `grok/diapago/` (no se importa de otras carpetas `grok/`).
+ * Copia interna de `diapago/` (no se importa de otras carpetas).
  */
 
 export function plegar(texto: string): string {

@@ -1,5 +1,5 @@
 /**
- * Tipos de la diferencia sin explicar · duet/diferencia-reconciliacion
+ * Tipos de la diferencia sin explicar · diferencia-reconciliacion
  *
  * La vista es la que la forma declarada por el asiento del parque
  * manda (FORMA-PROYECCION-RECONCILIACION, 2026-12-21), copiada aqui

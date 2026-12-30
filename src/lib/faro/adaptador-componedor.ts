@@ -2,7 +2,7 @@
  * (Círculo ❄️, asiento 2026-12-20): la casa habla con
  * este adaptador, nunca con los internos de la pieza.
  * El componedor (componedor/, construido por el relevo
- * de Grok, verificado por el Juez ❄️ contra el banco
+ * verificado por el Juez ❄️ contra el banco
  * de compuestas sellado en 49 de 49) no se edita:
  * compone un fragmento dictado en sus piezas y lee cada
  * una con el lector cerrado que le corresponde — los

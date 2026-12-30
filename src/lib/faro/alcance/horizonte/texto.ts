@@ -1,9 +1,9 @@
 // Lectura de la frase: normalización, idioma, la marca del fin del saldo, la marca de la D4, los supuestos,
 // la moneda pedida y las palabras con que se busca la cuenta. Todo sobre texto normalizado.
 // Copias declaradas (ver LEEME, «Lo copiado»): `normalizar`, `codigoMoneda` y `contienePalabra` de
-// duet/derivadas/texto.ts (rama duet/derivadas-v2, ee10f7d), sin cambios; las marcas de supuesto contrafactual
+// derivadas/texto.ts (rama derivadas-v2, ee10f7d), sin cambios; las marcas de supuesto contrafactual
 // (MARCA_*, NEGATIVA_*, CESE_*) del mismo archivo, sin cambios; RE_PROYECCION y RE_FUTURO de
-// duet/derivadas/horizonte.ts (misma rama), sin cambios, solo para reconocer la D4 y sacarla. El resto es nuevo.
+// derivadas/horizonte.ts (misma rama), sin cambios, solo para reconocer la D4 y sacarla. El resto es nuevo.
 
 import type { Idioma } from './tipos.ts';
 
@@ -78,11 +78,11 @@ export const RE_FIN = new RegExp(
 
 // ---------------------------------------------------------------- la D4 de las derivadas (para sacarla)
 
-/** (Copia de duet/derivadas/horizonte.ts.) «a este ritmo», «si sigo así», «at this rate»…: un ritmo sin supuesto. */
+/** (Copia de derivadas/horizonte.ts.) «a este ritmo», «si sigo así», «at this rate»…: un ritmo sin supuesto. */
 export const RE_PROYECCION =
   /\b(a este ritmo|al ritmo que voy|al paso que voy|a como voy|si sigo (asi|igual|como voy|gastando|ahorrando|ganando)|si (las cosas )?siguen (asi|igual)|siguiendo asi|at this rate|at the current rate|at my current rate|at this pace|if i keep (going|this up|it up|spending|saving|earning)( like this| this way)?|if things (stay|keep going|continue)|keeping this up)\b/;
 
-/** (Copia de duet/derivadas/horizonte.ts.) Verbos en futuro de gasto, ingreso o ahorro: también piden proyección. */
+/** (Copia de derivadas/horizonte.ts.) Verbos en futuro de gasto, ingreso o ahorro: también piden proyección. */
 export const RE_FUTURO =
   /\b(gastare|gastaremos|ahorrare|ganare|voy a gastar|voy a ahorrar|voy a ganar|will i spend|will i save|will i earn|will i make|am i going to spend|i'm going to spend|i will spend|i'll spend)\b/;
 
@@ -92,7 +92,7 @@ export const RE_CIFRA_FUTURA =
 
 // ---------------------------------------------------------------- supuestos (puerta de no reconocido)
 
-// (Copia de duet/derivadas/texto.ts.) Las marcas de los contrafactuales.
+// (Copia de derivadas/texto.ts.) Las marcas de los contrafactuales.
 const MARCA_ES = /\b(si (yo )?(hubiera|hubiese|hubieramos|hubiesemos|habria)|de haber)\b/;
 const MARCA_EN = /(\bif (i|we)(?: had|'d| would have| would've)\b|^had (i|we)\b|\bwhat if i had\b)/;
 const NEGATIVA_ES =

@@ -23,7 +23,7 @@ test("saludo · los tramos del día, en sus bordes exactos", () => {
 test("saludo · la línea, en ambos idiomas, con nombre y sin él", () => {
   // OLA 902 (fallo de Oscar, 2026-12-17): con nombre, el saludo
   // lleva la admiración — «¡Buenos días, Oscar!» — el énfasis que
-  // él vio en Gemini y mandó para este frente. Sin nombre, la
+  // él vio fuera y mandó para este frente. Sin nombre, la
   // línea queda como siempre.
   assert.equal(greetingLine("es", "Oscar", "morning"), "¡Buenos días, Oscar!");
   assert.equal(greetingLine("es", "Oscar", "afternoon"), "¡Buenas tardes, Oscar!");

@@ -1,4 +1,4 @@
-// 1.3.201 (+1.3.202 sweep rule) — Cyberpunk vivo (Hark): fences for the living skin. Skin only — these pins guard scope, the figure law,
+// 1.3.201 (+1.3.202 sweep rule) — Cyberpunk vivo: fences for the living skin. Skin only — these pins guard scope, the figure law,
 // the motion rules and the battery/visibility pauses; they hold no behaviour of the app.
 import { test } from "node:test";
 import assert from "node:assert/strict";

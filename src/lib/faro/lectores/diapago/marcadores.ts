@@ -1,7 +1,7 @@
 /**
  * Marcas obligatorias de día de pago, por idioma.
  * Sin una marca del idioma pedido, el lector devuelve `null`.
- * Copia interna de `grok/diapago/`.
+ * Copia interna de `diapago/`.
  */
 
 import type { Idioma } from './tipos.ts';

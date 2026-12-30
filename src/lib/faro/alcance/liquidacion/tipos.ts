@@ -1,8 +1,8 @@
 // Tipos del módulo de liquidación del libro de Faro (forma P1: el fin de una deuda a abono fijo).
 // Objetos planos; ninguna clase, ningún estado.
-// Copias declaradas (ver LEEME, «Lo copiado»): `Linea`, `Tasa` y `Dinero` de duet/derivadas/tipos.ts (rama
-// duet/derivadas-v2, ee10f7d), sin cambios en sus campos; `Idioma` y `Operacion` de duet/reparto/tipos.ts (rama
-// duet/reparto-v1, 40eb673), que la lectura de cifras copiada necesita. El resto es nuevo.
+// Copias declaradas (ver LEEME, «Lo copiado»): `Linea`, `Tasa` y `Dinero` de derivadas/tipos.ts (rama
+// derivadas-v2, ee10f7d), sin cambios en sus campos; `Idioma` y `Operacion` de reparto/tipos.ts (rama
+// reparto-v1, 40eb673), que la lectura de cifras copiada necesita. El resto es nuevo.
 
 export type Idioma = 'es' | 'en';
 

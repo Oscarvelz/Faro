@@ -1,5 +1,5 @@
 // @ts-nocheck
-/* EL HILO ROTO DE T1 (libro nuevo de Claude, entrega del
+/* EL HILO ROTO DE T1 (libro nuevo, entrega del
  * Corredor; construido el 2026-12-25 sobre la 1.3.1073):
  * las cadenas de conversación se sirven con el arnés fiel
  * de la caja del libro — el relato primero si el turno no

@@ -14,7 +14,7 @@ type Entrada = {
  * Nombres y símbolos inequívocos. `pesos`/`peso` no entran: son ambiguos.
  * `$` desnudo tampoco. `córdobas`, `euros`, ISO, `us$`, `u$s`, `c$`, `€` y `£`
  * valen en ambos idiomas. `dólares` solo con `es`; `dollars` solo con `en`.
- * Copia interna adaptada de `grok/intereses` / `grok/deudas`.
+ * Copia interna adaptada de `intereses` / `deudas`.
  */
 const ENTRADAS: Entrada[] = [
   { tokens: ['dolares', 'estadounidenses'], codigo: 'USD', idiomas: ['es'] },

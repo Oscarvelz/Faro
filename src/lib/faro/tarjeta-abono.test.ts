@@ -1,6 +1,6 @@
 /**
- * tarjeta-abono — LA CERCA DEL PAGO DE TARJETA (prioridad de Hark,
- * 2026-11-26, desde la segunda respuesta de Gemini).
+ * tarjeta-abono — LA CERCA DEL PAGO DE TARJETA (prioridad de la casa,
+ * 2026-11-26, desde la segunda respuesta).
  *
  * Pagar la tarjeta NO es un gasto: el gasto ya contó al comprar;
  * el pago liquida la deuda (payCard: transferencia xfer inactiva).

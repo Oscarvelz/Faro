@@ -19,7 +19,7 @@ export function quitarBordes(texto: string): string {
  * El guion de `ninety-five` / `twenty-four` pasa a espacio.
  * `24%` se parte en `24` y `%`.
  * `US$`, `U$S` y `C$` quedan enteros; `$` desnudo, `€` y `£` se separan.
- * Copia interna adaptada de la línea `grok/intereses` / `grok/deudas`.
+ * Copia interna adaptada de la línea `intereses` / `deudas`.
  */
 export function normalizarFrase(frase: string): string {
   let t = recortar(quitarBordes(plegar(frase)));

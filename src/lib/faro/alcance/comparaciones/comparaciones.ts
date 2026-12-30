@@ -2,7 +2,7 @@
 // Compara dos frentes en un periodo, dos ciudadanos, dos cuentas, o un frente contra su costumbre, con las dos cifras siempre declaradas.
 // Nunca asienta, nunca borra, nunca modifica la entrada, nunca enruta, nunca lee el reloj, nunca inventa una
 // cifra, una ventana ni una tasa: lo que falta se nombra, lado por lado.
-// Autocontenido: no importa nada de duet/contrafactual/ ni de duet/derivadas/ (lo copiado está declarado en el LEEME).
+// Autocontenido: no importa nada de contrafactual/ ni de derivadas/ (lo copiado está declarado en el LEEME).
 
 import { type Contexto, type LadoFrase, falta, leerPeriodo } from './comun.ts';
 import { ciudadanos } from './ciudadanos.ts';

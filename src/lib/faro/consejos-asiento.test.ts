@@ -78,7 +78,7 @@ describe("consejos-asiento · el parque sobre el libro de prueba", () => {
   test("la voz de los cinco consejos es la verificada del parque, en su forma exacta", () => {
     /* La subida (2026-12-21): la voz provisional de
      * este asiento murió; sirve la voz verificada de
-     * Duet (consejos-voz/), sin moneda nombrada y con
+     * la casa (consejos-voz/), sin moneda nombrada y con
      * la cifra como la dice la casa. */
     assert.equal(
       fraseConsejo({ tipo: "saldo_negativo", cuenta: "Chase", saldo: 200, comprometido: 260, libre: -60, fechaCruce: "2026-11-20", yaNegativo: false } as never, "es"),

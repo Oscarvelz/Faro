@@ -266,7 +266,7 @@ export type Line = {
   lentId?: string;
   /** El otro extremo de un abono a tarjeta oído en otra moneda
    * (paso 4 del acuerdo de los tres, 2026-11-26; recomendación de
-   * Hark: campo opcional y aditivo, los libros viejos no cambian).
+   * la casa: campo opcional y aditivo, los libros viejos no cambian).
    * La línea guarda en amountMinor lo que LLEGÓ a la tarjeta, en la
    * moneda de la tarjeta; estos dos campos guardan lo que SALIÓ de
    * la cuenta origen, en su moneda, cuando difiere. La tasa
@@ -568,7 +568,7 @@ export type CreditCard = {
 
 /** El saldo declarado de una cuenta (Paso 3, corte SALDOS, 2026-12-22): una lectura del saldo que el
  * banco muestra en una cuenta que no es tarjeta, con la misma forma que la casa guarda para las
- * tarjetas (CardSnap) estirada a toda cuenta — el modelo sellado del Círculo ❄️ (duet/modelo-saldos).
+ * tarjetas (CardSnap) estirada a toda cuenta — el modelo sellado del Círculo ❄️ (modelo-saldos).
  * Una lectura no es un movimiento: ancla la cuenta en su día y no suma por la vía de los movimientos.
  * `balanceMinor` lleva su signo tal como el banco lo da (una cuenta puede declarar negativo).
  * El origen viaja en la forma real (foto o manual), como en las tarjetas. */
@@ -729,15 +729,18 @@ export type Settings = {
   noticesListen?: boolean;
   noticesApps?: string[];
   /** Ola 6 (1.3.356): los avisos DENTRO de la app de los pagos que se
-   * acercan (Central los muestra con su puerta). Missing = on, como
-   * notify: un libro que ya existe no pierde el aviso el día que nace. */
+   * acercan. Missing = on, como notify: un libro que ya existe no
+   * pierde el aviso el día que nace. Desde el 2026-12-28 (Oscar) los
+   * avisos viven en el panel de notificaciones y este interruptor
+   * manda sobre ellos ahí. */
   dueAlerts?: boolean;
-  /** 1.3.381 (Oscar, 2026-11-21): la tarjeta de Central quitada «por
-   * ahora» — la firma del conjunto de pagos que se mostraba y el día
-   * en que se quitó. La tarjeta vuelve mañana, o en cuanto el conjunto
-   * cambie (un pago nuevo entra en la ventana, o uno se paga y sale):
-   * quitarla de Central es momentáneo y JAMÁS toca dueAlerts ni los
-   * avisos del teléfono. Missing = la tarjeta se muestra. */
+  /** 1.3.381 (Oscar, 2026-11-21): la tarjeta quitada «por ahora» —
+   * la firma del conjunto de pagos que se mostraba y el día en que
+   * se quitó. La tarjeta vuelve mañana, o en cuanto el conjunto
+   * cambie (un pago nuevo entra en la ventana, o uno se paga y
+   * sale): quitarla es momentáneo y JAMÁS toca dueAlerts ni los
+   * avisos del teléfono. Desde el 2026-12-28 la tarjeta vive en el
+   * panel de notificaciones y la quitada la saca del panel. */
   dueAlertsDismissed?: { sig: string; day: string };
   /** 1.3.522 (Oscar, 2026-11-27): la tarjeta de Presupuestos quitada
    * de Central por voluntad de la persona. Vive en los ajustes del

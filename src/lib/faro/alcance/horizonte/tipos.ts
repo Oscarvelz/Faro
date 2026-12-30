@@ -1,6 +1,6 @@
 // Tipos del módulo de horizonte del libro de Faro (forma H1: la fecha en que el dinero de una cuenta se acaba).
 // Objetos planos; ninguna clase, ningún estado.
-// `Linea`, `Tasa` y `Dinero` son copia de duet/derivadas/tipos.ts (rama duet/derivadas-v2, ee10f7d), con dos
+// `Linea`, `Tasa` y `Dinero` son copia de derivadas/tipos.ts (rama derivadas-v2, ee10f7d), con dos
 // añadidos declarados en el LEEME: el campo `hacia` (la cuenta de destino de un movimiento entre cuentas) y los
 // tipos 'mover', 'transferencia' y 'compra_credito' en la lista de tipos conocidos. El resto es nuevo.
 

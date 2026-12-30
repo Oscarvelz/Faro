@@ -2,7 +2,7 @@
  * (Círculo ❄️, asiento 2026-12-20): la casa habla con
  * este adaptador, nunca con los internos del módulo. El
  * módulo (presupuesto/, construido por el relevo de
- * Duet contra su banco cerrado v1.1 y verificado por el
+ * la casa contra su banco cerrado v1.1 y verificado por el
  * Juez ❄️) no se edita: recibe líneas planas con
  * categoría, los topes y el periodo, y dice por
  * categoría cuánto se gastó, cuánto queda y en qué

@@ -1,7 +1,7 @@
 /**
- * Tipos de la voz de los consejos · duet/consejos-voz
+ * Tipos de la voz de los consejos · consejos-voz
  *
- * Las formas del consejo son las de la pieza cerrada (duet/consejos),
+ * Las formas del consejo son las de la pieza cerrada (consejos),
  * copiadas aqui para que esta carpeta se sostenga sola. La voz recibe
  * un consejo ya disparado y devuelve la frase exacta que el Asesor
  * dira, en el idioma que se le pida.

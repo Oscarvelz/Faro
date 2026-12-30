@@ -5,7 +5,7 @@
 // 1. En este módulo: la frase de la D4 sale por la puerta de no reconocido nombrando a la D4; la frase de horizonte que
 //    también trae «a este ritmo» se queda aquí.
 // 2. En las derivadas: las frases de horizonte no salen calculadas, y las de la D4 sí entran en su forma. Esta mitad
-//    necesita duet/derivadas/ (no está en main): se importa de forma dinámica solo si está, y si no, sus pruebas se
+//    necesita derivadas/ (no está en main): se importa de forma dinámica solo si está, y si no, sus pruebas se
 //    saltan con el motivo escrito, como en los módulos hermanos.
 
 import { describe, it } from 'node:test';

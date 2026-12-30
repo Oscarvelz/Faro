@@ -1,5 +1,5 @@
 /**
- * Tipos del modelo propuesto de la meta con plazo · duet/modelo-metas-plazo
+ * Tipos del modelo propuesto de la meta con plazo · modelo-metas-plazo
  *
  * Propuesta en papel: la forma plana de las piezas de esta linea,
  * como modelo ejecutable de la lectura. La casa, si el censo lo

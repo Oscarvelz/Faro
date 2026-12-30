@@ -1,7 +1,7 @@
 // La frontera con los contrafactuales, en los dos sentidos.
 // 1. Una frase de «si hubiera…» (o «si no hubiera…», «si dejo de…») no es de este módulo: sale por su puerta de no reconocido.
 // 2. Una frase de ritmo, parte o diferencia sin «si» no entra en el módulo de contrafactuales.
-// La segunda mitad necesita duet/contrafactual/, que no está en main (vive en las ramas duet/contrafactual-v1…v3).
+// La segunda mitad necesita contrafactual/, que no está en main (vive en las ramas contrafactual-v1…v3).
 // Este archivo es el único que lo toca, y solo por import dinámico en las pruebas: si la carpeta no está,
 // esas pruebas se saltan con su motivo. El módulo de derivadas no importa nada de allí (ver cercas.test.ts y el LEEME).
 

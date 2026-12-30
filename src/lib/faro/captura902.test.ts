@@ -10,7 +10,7 @@ import { socialKindOf, socialLine, weaveFarewellName, weaveGreetingName } from "
  *    DENTRO del saludo — «¡Buenos días, Oscar! ¿En qué te ayudo?» —
  *    y la primera despedida también, en voz baja.
  * 2. El saludo con nombre lleva la admiración, el énfasis que él
- *    vio en Gemini («¡Buenos días, Oscar!»).
+ *    vio fuera («¡Buenos días, Oscar!»).
  * 3. El repertorio del trato crece AL FINAL de cada lista: las
  *    formas asentadas no se mueven ni cambian de índice, para que
  *    lo que se está midiendo del Asesor actual no cambie.

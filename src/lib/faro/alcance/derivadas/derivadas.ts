@@ -2,7 +2,7 @@
 // Computa ritmos, partes de un total y diferencias entre periodos desde las líneas
 // asentadas. Nunca asienta, nunca borra, nunca modifica la entrada, nunca enruta,
 // nunca lee el reloj, nunca inventa una cifra, una ventana ni una tasa: lo que falta se nombra.
-// Autocontenido: no importa nada de duet/contrafactual/ (lo copiado está declarado en el LEEME).
+// Autocontenido: no importa nada de contrafactual/ (lo copiado está declarado en el LEEME).
 
 import { fechaISO } from './fechas.ts';
 import { leerLibro } from './libro.ts';

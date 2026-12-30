@@ -1,7 +1,7 @@
 import type { CasoAdverso } from './tipos.ts';
 
 // Copia palabra por palabra del banco adverso sellado
-// duet/consejos-banco-adverso (SHA 53750530), con el nombre de la
+// consejos-banco-adverso (SHA 53750530), con el nombre de la
 // constante cambiado para convivir con el banco: la bateria de esta
 // carpeta corre estos casos contra el modulo, que es la medicion que
 // el sello dejo declarada para el asiento.
@@ -10,7 +10,7 @@ import type { CasoAdverso } from './tipos.ts';
  * Los casos adversos contra las cercas de los cinco consejos.
  *
  * Cada esperado se fijo a mano contra la especificacion cerrada del banco
- * de consejos (duet/consejos-banco, v1.1) antes de correr nada. Los
+ * de consejos (consejos-banco, v1.1) antes de correr nada. Los
  * ataques no buscan casos nuevos del uso normal: buscan los bordes donde
  * una cerca puede leerse de dos maneras, el orden que la salida promete
  * y el dato que falta disfrazado de dato. El dia de la pregunta es

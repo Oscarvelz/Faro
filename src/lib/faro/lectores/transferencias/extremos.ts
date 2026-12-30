@@ -3,7 +3,7 @@
  *
  * Recorte, minúsculas, pliegue y retiro de artículos/posesivos de borde
  * al inicio. El prefijo genérico se conserva cuando acompaña un nombre
- * propio (`cuenta chase`, `tarjeta visa`) para que `grok/nombres/` pueda
+ * propio (`cuenta chase`, `tarjeta visa`) para que `nombres/` pueda
  * distinguir `cuenta Chase` de `tarjeta Chase`.
  *
  * Vacío o genérico estructural suelto → `null`.

@@ -5,7 +5,7 @@
 // 1. En este módulo: la frase del horizonte sale nombrando al horizonte; la de la D4, nombrando a la D4; la frase de
 //    liquidación que también trae «a este ritmo» se queda aquí.
 // 2. En el horizonte y en las derivadas: las frases de liquidación no salen calculadas. Esta mitad necesita
-//    duet/horizonte/ y duet/derivadas/ (no están en main): se importan de forma dinámica solo si están, y si no, sus
+//    horizonte/ y derivadas/ (no están en main): se importan de forma dinámica solo si están, y si no, sus
 //    pruebas se saltan con el motivo escrito, como en los módulos hermanos.
 
 import { describe, it } from 'node:test';

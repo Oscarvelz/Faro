@@ -10,7 +10,7 @@ import type { LedgerState, Line } from "./types.ts";
 /* PARES · EL ENCARGO 4 (2026-12-01) · LA CERCA DE META Y FALTA.
  * Fallo de Oscar: los 941 pares de meta y falta (sha 2c538160),
  * escritos por otra mano solo desde las definiciones y filtrados
- * por Hark, son también el banco de diseño para curar meta y
+ * por la casa, son también el banco de diseño para curar meta y
  * falta en las reglas. Siguen siendo comida del piloto; no son
  * examen. El examen de fronteras ya está gastado y el examen de
  * decisión de 50 familias llegará solo en ciego, para una sola

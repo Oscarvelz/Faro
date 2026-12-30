@@ -3,8 +3,8 @@
 // Todo sobre texto normalizado.
 // Copias declaradas (ver LEEME, «Lo copiado»), sin cambios:
 //   `normalizar`, `codigoMoneda`, `contienePalabra`, `leerMonedaFrase`, `RE_FIN`, `RE_PROYECCION`, `RE_FUTURO`,
-//   `RE_CIFRA_FUTURA` y las marcas contrafactuales (MARCA_*, NEGATIVA_*, CESE_*): de duet/horizonte/texto.ts
-//   (rama duet/horizonte-v1, b8a2a10), que a su vez las copia de duet/derivadas (ee10f7d).
+//   `RE_CIFRA_FUTURA` y las marcas contrafactuales (MARCA_*, NEGATIVA_*, CESE_*): de horizonte/texto.ts
+//   (rama horizonte-v1, b8a2a10), que a su vez las copia de derivadas (ee10f7d).
 // Nuevo: `RE_LIQUIDA`, `RE_DEUDA_FUTURA`, `RE_INTERES`, `esContrafactual`, `leerIdioma` (con las palabras de esta
 // forma), `GENERICAS_DEUDA`, `VACIAS` y `palabrasDeEntidad`.
 
@@ -92,7 +92,7 @@ export const RE_INVERSA =
 
 // ---------------------------------------------------------------- los vecinos (para sacar la frase nombrándolos)
 
-/** (Copia de duet/horizonte/texto.ts.) La pregunta por el fin de un saldo que se gasta: es del horizonte. */
+/** (Copia de horizonte/texto.ts.) La pregunta por el fin de un saldo que se gasta: es del horizonte. */
 const VERBO_FIN_ES = '(?:acaban|acabaran|terminan|terminaran|agotan|acaba|acabara|acabaria|termina|terminara|agota|agotara|va a acabar|va a terminar|va a agotar|acabo|termino)';
 const VERBO_DURA_ES = '(?:alcanza|alcanzara|alcanzaria|da|dara|dura|durara|aguanta|aguantara|llega|llegara)';
 export const RE_FIN = new RegExp(
@@ -112,7 +112,7 @@ export const RE_FIN = new RegExp(
   ].join('|'),
 );
 
-/** (Copia de duet/horizonte/texto.ts, que la copia de duet/derivadas.) «a este ritmo», «si sigo así», «at this rate». */
+/** (Copia de horizonte/texto.ts, que la copia de derivadas.) «a este ritmo», «si sigo así», «at this rate». */
 export const RE_PROYECCION =
   /\b(a este ritmo|al ritmo que voy|al paso que voy|a como voy|si sigo (asi|igual|como voy|gastando|ahorrando|ganando)|si (las cosas )?siguen (asi|igual)|siguiendo asi|at this rate|at the current rate|at my current rate|at this pace|if i keep (going|this up|it up|spending|saving|earning)( like this| this way)?|if things (stay|keep going|continue)|keeping this up)\b/;
 
@@ -120,7 +120,7 @@ export const RE_PROYECCION =
 export const RE_FUTURO =
   /\b(gastare|gastaremos|ahorrare|ganare|voy a gastar|voy a ahorrar|voy a ganar|will i spend|will i save|will i earn|will i make|am i going to spend|i'm going to spend|i will spend|i'll spend)\b/;
 
-/** (Copia de duet/horizonte/texto.ts.) La cifra a una fecha que pregunta la D4 («¿cuánto tendré…?»). */
+/** (Copia de horizonte/texto.ts.) La cifra a una fecha que pregunta la D4 («¿cuánto tendré…?»). */
 export const RE_CIFRA_FUTURA =
   /\b(cuanto (tendre|voy a tener|me quedara|me va a quedar|me queda|habra|tendria)|que saldo tendre|how much (will|would) (i|we) have|how much (money )?(will|would) (be left|remain|i have left)|what will my balance be)\b/;
 
@@ -128,7 +128,7 @@ export const RE_CIFRA_FUTURA =
 export const RE_DEUDA_FUTURA =
   /\b(cuant[oa] (le |les |te )?(debere|deberemos|voy a deber|vamos a deber|seguire debiendo|quedare debiendo|estare debiendo)|cuant[oa] (me |nos )?(quedara|faltara|va a quedar|va a faltar) (por pagar|de deuda|debiendo)|how much (will|am going to) (i|we) (still )?owe|what will (i|we) (still )?owe|how much will (be left|remain) (to pay|owing|on)|what will (my|the) ([a-z]+ )?(debt|balance) be)\b/;
 
-// (Copia de duet/horizonte/texto.ts.) Las marcas de los contrafactuales.
+// (Copia de horizonte/texto.ts.) Las marcas de los contrafactuales.
 const MARCA_ES = /\b(si (yo )?(hubiera|hubiese|hubieramos|hubiesemos|habria)|de haber)\b/;
 const MARCA_EN = /(\bif (i|we)(?: had|'d| would have| would've)\b|^had (i|we)\b|\bwhat if i had\b)/;
 const NEGATIVA_ES =
@@ -150,7 +150,7 @@ export function esContrafactual(n: string): boolean {
 /** Nuevo: una tasa de interés nombrada («3 % mensual», «24% APR», «tasa de interés», «interest»). */
 export const RE_INTERES = /%|\b(por ?ciento|percent|interes|intereses|interest|apr|tasa de interes|tasa anual|tasa mensual|tasa efectiva)\b/;
 
-// ---------------------------------------------------------------- moneda de la frase (copia de duet/horizonte/texto.ts)
+// ---------------------------------------------------------------- moneda de la frase (copia de horizonte/texto.ts)
 
 const RE_MONEDA_FRASE = /\b(?:en|in) (dolares|dolar|dollars|usd|cordobas|cordoba|nio|pesos|peso|euros|euro|eur|mxn)\b/;
 

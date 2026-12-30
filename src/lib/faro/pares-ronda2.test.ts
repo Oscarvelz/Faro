@@ -1,6 +1,6 @@
 /* PARES DE CONTRASTE · RONDA 2 — las curas del examen de
  * contraste ciego (fallos de Oscar, 2026-11-30, sobre el
- * veredicto de Hark: bien 109 · mal 50 · silencio 99 de 258;
+ * veredicto: bien 109 · mal 50 · silencio 99 de 258;
  * aquel examen está GASTADO y ninguna frase suya vive aquí —
  * los especímenes se escriben desde sus patrones contados).
  *

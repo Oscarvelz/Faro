@@ -1,6 +1,6 @@
 // Tipos del módulo de derivadas del libro de Faro (primera tajada: formas D1, D2, D3).
 // Objetos planos; ninguna clase, ningún estado.
-// `Linea` y `Tasa` son copia de duet/contrafactual/tipos.ts (rama duet/contrafactual-v3);
+// `Linea` y `Tasa` son copia de contrafactual/tipos.ts (rama contrafactual-v3);
 // el resto es nuevo. Ver LEEME.md, «Lo copiado».
 
 export type TipoLinea =

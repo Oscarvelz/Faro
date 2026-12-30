@@ -7,7 +7,7 @@ import { addLoan } from "./loans.ts";
 import type { LedgerState } from "./types.ts";
 
 /* LA CONTINUACIÓN DE LA ESCRITURA (frente de los libros de
- * Duet, 2026-12-24): las especies del estudio
+ * aquel banco, 2026-12-24): las especies del estudio
  * ESTUDIO-ESCRITURA-CONT.md, una por una, sobre el libro de la
  * casa. Lo que el estudio declaró sin cura («500 del sueldo»,
  * ingreso por su fuente) y sin suelo («borrowed / me prestaron /

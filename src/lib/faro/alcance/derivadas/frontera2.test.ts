@@ -2,7 +2,7 @@
 // 1. Una frase con supuesto («si hubiera…») sale de derivadas por la puerta de no reconocido, nombrando a los contrafactuales,
 //    aunque hable de ritmo o de meta.
 // 2. Una frase de ritmo sin supuesto («a este ritmo», «si sigo así») no entra en los contrafactuales.
-// La segunda mitad necesita duet/contrafactual/ (no está en main): se importa de forma dinámica solo si está,
+// La segunda mitad necesita contrafactual/ (no está en main): se importa de forma dinámica solo si está,
 // y si no, sus pruebas se saltan con el motivo escrito, como en frontera.test.ts.
 
 import { describe, it } from 'node:test';

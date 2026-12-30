@@ -447,6 +447,17 @@ const CENSO19: Record<string, [ClasePuerta, number]> = {
   // los planes, cada uno en su commit sobre settings; la cuenta
   // pasa de 5 a 7.
   "components/faro/budgets-card.tsx|commit|inline|—": ["aterrizaje", 7],
+  // 1.3.1102+ (la página de Presupuestos, Oscar 2026-12-27): la
+  // página gana los dos aterrizajes del orden — el manual de las
+  // estimaciones y el de los planes, los mismos de la ficha, cada
+  // uno en su commit sobre settings.
+  "components/faro/presupuestos.tsx|commit|inline|—": ["aterrizaje", 3],
+  // La misma página: cerrar los vencidos compone el estado del
+  // vivo dentro del commit — cada plan con su resumen sellado y
+  // su evento de cierre (makeEvent) en el mismo commit, tras su
+  // confirmación.
+  "components/faro/presupuestos.tsx|commit|makeEvent|—": ["aterrizaje", 1],
+  "components/faro/presupuestos.tsx|commit|envelopesOf|—": ["aterrizaje", 1],
   // 1.3.948 (Los sobres): las escrituras de sobres.tsx componen el
   // estado desde envelopesOf del vivo dentro del commit — nacen,
   // cambian montos y ataduras, cierran, archivan y vuelven como base
@@ -578,7 +589,7 @@ const CENSO19: Record<string, [ClasePuerta, number]> = {
   // línea ni otro ajuste que el nombrado en el eco. Tres sitios
   // (archivar, ajuste, corregir); el ajuste de modo no comete aquí:
   // va por chooseMode, la mano del proveedor.
-  // ENMIENDA DE CANON (1.3.1011): las curas del Asesor de Claude
+  // ENMIENDA DE CANON (1.3.1011): las curas del Asesor
   // añaden el cuarto sitio — «Hacerlo así» del tope de la categoría
   // (C6) comete por la misma receta de aterrizaje; la cuenta sube
   // de 3 a 4.
@@ -675,6 +686,13 @@ const CENSO19: Record<string, [ClasePuerta, number]> = {
   "components/faro/remesas.tsx|commitGuarded|deleteLine|deleteLine+migrateAutopayConfig+withTrashed": ["guardada", 1],
   "components/faro/remesas.tsx|commit|upsertLine|upsertLine+withoutTrashEntry": ["aterrizaje", 1],
   "components/faro/remit-people.tsx|commitGuarded|addRemitPerson|—": ["guardada", 1],
+  // El puente de Oscar (2026-12-24): elegir a alguien del Registro
+  // nace su persona de Remesas enlazada (pid) por addLinkedRemitPerson,
+  // o completa el enlace de la que ya existía con su nombre — la
+  // receta se niega por identidad (ya enlazada, nombre vacío) y la
+  // negativa no deja marco: viaja por la puerta guardada, como las
+  // otras cinco manos de remit-people.
+  "components/faro/remit-people.tsx|commitGuarded|addLinkedRemitPerson|—": ["guardada", 1],
   "components/faro/remit-people.tsx|commitGuarded|colorRemitPerson|colorRemitPerson": ["guardada", 1],
   "components/faro/remit-people.tsx|commitGuarded|dropRemitPeople|dropRemitPeople": ["guardada", 1],
   "components/faro/remit-people.tsx|commitGuarded|iconRemitPerson|iconRemitPerson": ["guardada", 1],

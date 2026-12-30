@@ -14,7 +14,7 @@ import type {
  * cuanto se gasto, cuanto queda y en que estado esta el tope, y nombra
  * todo lo que no se pudo contar.
  *
- * Cumple la especificacion del banco cerrado duet/presupuesto-banco en
+ * Cumple la especificacion del banco cerrado presupuesto-banco en
  * su v1.2, cerca por cerca; los 18 casos de ese banco son la bateria de
  * este modulo (casos-banco.ts) y pasan exactos. Las decisiones firmadas
  * por el comandante al cerrar el banco viven aqui tal como quedaron:

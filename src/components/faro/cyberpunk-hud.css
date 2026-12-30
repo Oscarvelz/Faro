@@ -1,5 +1,5 @@
 /* =====================================================================
-   Faro · Cyberpunk HUD (1.3.203, Hark). Oscar, 2026-11-10 19:35 EST:
+   Faro · Cyberpunk HUD (1.3.203). Oscar, 2026-11-10 19:35 EST:
    «Keeping their colors, create better buttons following the cyberpunk
    style for the Ahorros chips. Instead of the scale above, create
    something that is truly cyberpunk between Me deben and Debo. Same
@@ -384,7 +384,7 @@ html:root[data-theme="cyberpunk"] .a2-river-bar { border-radius: 2px; }
   html:root[data-theme="cyberpunk"] .vb-fill { transform: none; background: color-mix(in oklab, var(--vtone) 22%, transparent); animation: ds-tint .45s ease-out forwards; }
 }
 
-/* ---------- 4. Estudio · Asesor, the rest of the board (1.3.206, Hark) ----------
+/* ---------- 4. Estudio · Asesor, the rest of the board (1.3.206) ----------
    Oscar, 2026-11-10 21:15 EST: «These are some of the graphics I want you to adapt to the
    Cyberpunk theme» — the Asesor's «Lo que yo haría ahora» / «Cinco chequeos» / «Palabras
    claras», the health dial, «Hasta dónde te alcanza», «El año», «De dónde viene tu dinero»,

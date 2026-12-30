@@ -461,13 +461,17 @@
    familia que la tarjeta del presupuesto sencillo de arriba —
    placa, nombre y su barra — en forma breve: una sola cifra, lo
    que queda, sin la bandeja de tres. Prima, no copia. */
+.bud-plan-wrap { margin-top: 8px; }
 .bud-plan-card {
-  display: block; width: 100%; margin-top: 8px;
+  display: block; width: 100%;
   padding: 10px 12px 11px; cursor: pointer; font: inherit; color: inherit; text-align: left;
   background: color-mix(in oklab, var(--fg) 3%, transparent);
   border: 1px solid color-mix(in oklab, var(--line) 85%, transparent);
   border-radius: 12px;
 }
+.bud-plan-card .fold-chev { width: 16px; height: 16px; flex: none; color: var(--muted, #57534e); transition: transform .2s ease; }
+.bud-plan-card .fold-chev.is-open { transform: rotate(180deg); }
+.bud-plan-open { margin-top: 8px; }
 .bud-plan-top { display: flex; align-items: center; gap: 9px; }
 .bud-plan-name { flex: 1 1 auto; min-width: 0; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bud-plan-cat { color: var(--muted, #57534e); font-weight: 500; }
@@ -517,7 +521,7 @@
    dos puertas van una debajo de la otra, a todo el ancho, cada
    una con su línea corta de ayuda debajo. */
 .bud-add-opts { display: grid; gap: 7px; min-width: 0; }
-/* CADA PUERTA, SU FICHA (la forma de Gemini, Oscar, 2026-12-23):
+/* CADA PUERTA, SU FICHA (la forma, Oscar, 2026-12-23):
    la ventana lleva dos fichas interiores, cada una con su botón
    grande, su línea y su pastilla. CAJA CUADRADA (Oscar,
    2026-12-24): la burbuja y sus fichas toman esquinas de caja,
@@ -527,7 +531,7 @@
 .bud-add-opt { position: relative; border: 1px solid color-mix(in oklab, var(--bud) 16%, var(--line, rgba(127, 127, 127, 0.35))); border-radius: 10px; padding: 9px 10px; background: color-mix(in srgb, var(--bud) 4%, transparent); min-width: 0; }
 
 /* EL PUNTO DULCE DE LA ALTURA (Oscar, 2026-12-24): las fichas
-   de Gemini lucen más finas; el botón baja de 52 a 44 y los
+   lucen más finas; el botón baja de 52 a 44 y los
    aires se aprietan un punto, sin llegar a flacas. */
 .bud-add-opt .bud-add-door { width: 100%; justify-content: center; min-height: 40px; font-size: .95rem; gap: 8px; }
 .bud-add-opt .bud-add-door svg { width: 16px; height: 16px; }
@@ -660,3 +664,173 @@
 .bud-row-editor { display: grid; gap: 8px; margin-top: 8px; }
 .bud-row-editor .bud-add-line { display: flex; gap: 8px; align-items: stretch; }
 .bud-row-editor .bud-add-line .field { flex: 1; }
+
+/* LAS PÁGINAS DE PRESUPUESTOS (Oscar, 2026-12-27): la página de
+   un plan y la página de Presupuestos cubren Central o Estudio
+   con la cabecera de siempre arriba y las fichas abajo; aquí vive
+   solo su cuerpo: la cabeza con su salida y sus flechas, el
+   resumen, las herramientas y las dos listas. */
+.pgp, .pgb { display: grid; gap: 12px; align-content: start; }
+.pgp-head { display: flex; align-items: center; gap: 8px; }
+.pgp-exit { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px 7px 9px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--bud) 45%, transparent); background: var(--surface-2, rgba(127, 127, 127, .08)); color: inherit; font: inherit; font-weight: 600; cursor: pointer; flex: none; }
+.pgp-exit svg { width: 16px; height: 16px; }
+.pgp-title { flex: 0 1 auto; min-width: 0; font-weight: 650; font-size: 1.02rem; overflow-wrap: anywhere; }
+.pgp-head .hint { margin-left: 5px; flex: none; }
+.pgp-head .bud-count { margin-left: auto; flex: none; }
+.pgp-arrows { display: inline-flex; gap: 6px; flex: none; margin-left: auto; }
+.pgp-arrows button { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 999px; border: 1px solid var(--line, rgba(127, 127, 127, .25)); background: var(--surface-2, rgba(127, 127, 127, .08)); color: inherit; cursor: pointer; }
+.pgp-arrows button:disabled { opacity: .35; cursor: default; }
+.pgp-arrows svg { width: 17px; height: 17px; }
+.pgp-page-note { display: inline-flex; align-items: center; gap: 8px; justify-self: start; padding: 8px 13px; border-radius: 999px; border: 1px solid var(--line, rgba(127, 127, 127, .25)); background: none; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+.pgp-page-note svg { width: 15px; height: 15px; }
+.bud-plan-page-door { margin-top: 8px; display: inline-flex; align-items: center; gap: 6px; }
+.bud-plan-page-door svg { width: 14px; height: 14px; }
+.pgb-sum { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.pgb-sum.is-partial { grid-template-columns: 1fr; }
+/* Las fichas en su campo (Oscar, 2026-12-28): dos por vista, y
+   cada una con su ayudita chiquita en la esquina superior
+   derecha, que explica qué es la cifra. */
+.pgb-sum-view { grid-template-columns: 1fr 1fr; }
+.pgb-sum-cell { position: relative; display: grid; gap: 2px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line, rgba(127, 127, 127, .22)); background: var(--surface-2, rgba(127, 127, 127, .06)); }
+/* La ayudita de la ficha va en su esquina superior derecha y
+   al tamaño de las demás ayudas de la app (Oscar, 2026-12-28):
+   la silla de esquina del componente trae su botón a 14px y
+   aquí se le devuelve el tamaño de la casa, 18px con su glifo
+   de 13, como ya se hizo en la barra de Ahorros. */
+.pgb-sum-cell .hint { position: absolute; top: 5px; right: 7px; line-height: 0; }
+.pgb-sum-cell .hint.is-corner .ftip-btn { width: 18px; height: 18px; min-height: 18px; overflow: visible; }
+.pgb-sum-cell .hint.is-corner .ftip-btn svg { width: 13px; height: 13px; }
+.pgb-sum-cell .pgb-sum-conv { font-size: .68rem; }
+/* LA FICHA SOLA (Oscar, 2026-12-28): cuando arriba hay una
+   sola cifra general, o en Planes queda solo la de los
+   pasados, la ficha no se estira a lo ancho: guarda la forma
+   apilada de siempre y toma el ancho de una ficha de la
+   pareja, el mismo que llevan las de su vista. */
+.pgb-sum-top.is-single .pgb-sum-cell { width: fit-content; max-width: calc(50% - 4px); justify-self: start; }
+/* EL BLOQUE SUBE SOBRE LA LÍNEA DEL PISO (Oscar,
+   2026-12-28): la fila de cifras generales recorta su
+   margen inferior y la barra de búsqueda, con todo lo de
+   abajo, sube hasta sentarse sobre la línea del horizonte.
+   La separación entre las fichas y la barra queda en 7,
+   con la línea 2.5 dentro del cuerpo de la barra. (La
+   búsqueda fue de primero una ronda y volvió a su sitio
+   por su palabra, el mismo día.) */
+.pgb-sum-top { margin-bottom: -5px; }
+/* LAS FICHAS DE LA VISTA BAJAN UN POCO (Oscar, 2026-12-28):
+   las dos fichas de Estimaciones y las dos de Planes se
+   despegan del botón de Filtrar con aire propio bajo la
+   línea divisora. */
+.pgb-sum-view { margin-top: 11px; }
+.pgb-sum-cell b { font-size: 1.08rem; }
+/* El tratamiento de las fichas del resumen: cada rótulo lleva
+   su icono secundario con su oficio — el ámbar del territorio
+   en la cifra de los planes, el peligro en la de los pasados. */
+.pgb-sum-lab { display: inline-flex; align-items: center; gap: 6px; }
+.pgb-sum-lab svg { width: 14px; height: 14px; flex: none; color: var(--muted, #57534e); }
+.pgb-sum-cell.is-main .pgb-sum-lab svg { color: var(--bud); }
+.pgb-sum-over .pgb-sum-lab svg { color: var(--danger); }
+.pgb-sum-cell span { color: var(--muted, #57534e); font-size: .78rem; }
+.pgb-sum-over b { color: var(--danger); }
+.pgb-tools { display: grid; gap: 8px; }
+.pgb-search { display: flex; align-items: center; gap: 8px; padding: 0 12px; min-height: 42px; border-radius: 12px; border: 1px solid var(--line, rgba(127, 127, 127, .25)); background: var(--surface-2, rgba(127, 127, 127, .06)); }
+.pgb-search svg { width: 16px; height: 16px; flex: none; color: var(--muted, #57534e); }
+.pgb-search input { flex: 1 1 auto; min-width: 0; background: none; border: 0; outline: none; color: inherit; font: inherit; }
+.pgb-search button { display: grid; place-items: center; width: 26px; height: 26px; border: 0; border-radius: 999px; background: none; color: var(--muted, #57534e); cursor: pointer; }
+/* La cabecera principal de la página: su nombre en grande, con
+   la placa de su icono, sobre la barra de búsqueda. */
+.pgb-hero { display: flex; align-items: center; gap: 10px; }
+.pgb-hero-mark { width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; background: color-mix(in srgb, var(--bud) 16%, transparent); border: 1px solid color-mix(in srgb, var(--bud) 45%, transparent); color: var(--bud); flex: none; }
+.pgb-hero-mark svg { width: 21px; height: 21px; }
+.pgb-hero-title { font-size: 1.3rem; font-weight: 700; letter-spacing: -.01em; }
+.pgb-hero .hint { margin-left: 2px; flex: none; }
+/* Las tarjetas de las dos páginas van SÓLIDAS: su fondo de casa
+   es un tinte casi transparente que sobre una tarjeta se lee
+   bien, pero sobre el piso de la pantalla deja ver la rejilla
+   (Oscar, 2026-12-27). En las páginas, fondo de superficie. */
+.pgp .sob-env, .pgb .sob-env, .pgb .bud-row.is-card { background: var(--surface); }
+/* El botón de Filtrar y su hoja: un botón profesional, con su
+   contador cuando un corte está puesto. */
+.pgb-toolrow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+/* LAS TRES VISTAS (Oscar, 2026-12-28): el selector corre con la
+   forma de los selectores de la casa; el carril deja pasar el
+   scroll vertical y recoge el desliz horizontal, y la vista
+   entrante llega corriendo desde el lado del desliz. */
+/* El selector corre sobre su carril en la forma del par de la
+   casa (.seg.is-follow.is-pair, la de Estudio/Asesor): con solo
+   Estimaciones y Planes respira mejor y es más grande, y Tron
+   no lo cuadra — el par conserva la pastilla redondeada. La
+   página no le añade ni una regla de forma. */
+/* La cabeza de cada sección ya no repite el nombre que el
+   selector dice: en corto, dice lo que cada clase es, y sirve
+   de divisor (Oscar, 2026-12-28). */
+.pgb-sec .bud-sec-head > span { font-size: .95rem; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--ink); }
+/* LA LÍNEA DIVISORA, SEGUNDA PASADA (Oscar, 2026-12-28): sin el
+   hueco de arriba y abajo, con fondo sólido para que el piso no
+   se le meta detrás, y las flechas de orden al extremo derecho
+   de la misma línea, separadas de la frase. El carril del par
+   también respira menos en esta página: su margen de la casa
+   es para un centro con contenido pegado, y aquí sobraba. */
+.seg.is-follow.is-pair.pgb-seg { margin-bottom: 3px; margin-top: -4px; }
+.pgb-sec .bud-sec-head { margin: 0; padding: 11px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; }
+/* LA FORMA DE LA ORACIÓN: la de Folios (Oscar, 2026-12-28).
+   La línea copia la presentación con icono secundario que la
+   casa encontró en Folios: una barra de esquinas suaves con su
+   bombilla a la izquierda y la oración en letra de lectura,
+   para que la línea se distinga y no repita el icono de la
+   ficha de arriba. La pastilla de la orden anterior queda
+   retirada por esta forma. Las flechas quedan en su extremo
+   derecho. */
+.pgb-sec .bud-sec-head .bud-ord-btn { margin-left: auto; }
+.pgb-pager { touch-action: pan-y; }
+.pgb-view.is-next { animation: pgb-in-next .18s cubic-bezier(.22, 1, .36, 1); }
+.pgb-view.is-prev { animation: pgb-in-prev .18s cubic-bezier(.22, 1, .36, 1); }
+@keyframes pgb-in-next { from { opacity: .35; transform: translateX(26px); } to { opacity: 1; transform: none; } }
+@keyframes pgb-in-prev { from { opacity: .35; transform: translateX(-26px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .pgb-view.is-next, .pgb-view.is-prev { animation: none; } }
+.pgb-filter-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line, rgba(127, 127, 127, .25)); background: var(--surface); color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+.pgb-filter-btn > svg { width: 17px; height: 17px; }
+.pgb-filter-btn .pgb-filter-chev { width: 14px; height: 14px; color: var(--muted, #57534e); }
+.pgb-filter-btn.is-on { background: color-mix(in srgb, var(--bud) 13%, transparent); border-color: color-mix(in srgb, var(--bud) 45%, transparent); color: var(--bud); }
+.pgb-filter-count { background: var(--bud); color: #201503; border-radius: 999px; min-width: 20px; height: 20px; display: grid; place-items: center; font-size: .75rem; font-weight: 700; padding: 0 5px; }
+.pgb-sheet-back { position: fixed; inset: 0; z-index: 80; background: rgba(4, 6, 8, .55); display: flex; align-items: flex-end; justify-content: center; }
+.pgb-sheet { width: 100%; max-width: 560px; max-height: 82dvh; overflow: auto; background: var(--surface); color: var(--fg); border: 1px solid var(--line, rgba(127, 127, 127, .25)); border-radius: 22px 22px 0 0; padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); display: grid; gap: 6px; }
+.pgb-sheet-head { display: flex; align-items: center; justify-content: space-between; font-size: 1.05rem; }
+.pgb-sheet-x { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 999px; border: 1px solid var(--line, rgba(127, 127, 127, .25)); background: none; color: inherit; cursor: pointer; }
+.pgb-sheet-x svg { width: 16px; height: 16px; }
+.pgb-sheet-kicker { margin: 10px 0 2px; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted, #57534e); font-weight: 700; display: flex; align-items: center; gap: 6px; }
+.pgb-sheet-kicker svg { width: 14px; height: 14px; flex: none; }
+.pgb-sheet-opt { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 46px; padding: 8px 12px; border-radius: 12px; border: 1px solid transparent; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.pgb-sheet-opt svg { width: 17px; height: 17px; flex: none; }
+.pgb-sheet-opt.is-on { background: color-mix(in srgb, var(--bud) 13%, transparent); border-color: color-mix(in srgb, var(--bud) 45%, transparent); color: var(--bud); font-weight: 600; }
+.pgb-sheet-clear { margin-top: 10px; min-height: 44px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--bad) 45%, transparent); color: var(--bad); background: none; font: inherit; font-weight: 600; cursor: pointer; }
+.pgb .bud-ord-btn:disabled { opacity: .35; cursor: default; }
+.pgb-close-expired { justify-self: start; display: inline-flex; align-items: center; gap: 7px; }
+.pgb-close-expired svg { width: 15px; height: 15px; flex: none; color: var(--muted, #57534e); }
+.pgb-sec { display: grid; gap: 6px; }
+/* Sin línea tras el rótulo de sección: cruzando el piso de la
+   pantalla la línea se leía sucia (Oscar, 2026-12-27); el
+   rótulo y su botón de orden bastan. */
+.pgb-sec .bud-sec-head > i { display: none; }
+/* Los iconos secundarios de los dos rótulos: solo el glifo, en
+   el color apagado, para que las dos clases se distingan de un
+   vistazo sin gritar. */
+.pgb-sec .bud-sec-head > span { display: inline-flex; align-items: center; gap: 7px; }
+.pgb-sec .bud-sec-head > span svg { width: 18px; height: 18px; flex: none; color: color-mix(in oklab, var(--accent) 78%, var(--ink)); }
+/* La palabra baja un punto: centrada por caja se sienta un
+   poco alta contra su icono; la tinta manda (Oscar, 2026-12-27). */
+.pgb-sec-word { display: inline-block; transform: translateY(1px); }
+.pgb-plans { display: grid; gap: 8px; }
+.pgb-plan-row { display: flex; gap: 8px; align-items: flex-start; }
+.pgb-plan-main { flex: 1 1 auto; min-width: 0; display: grid; gap: 6px; }
+.pgb-plan-main > .sob-env { width: 100%; }
+.pgb-ord-list { display: grid; gap: 8px; }
+.pgb-ord-row { display: flex; gap: 8px; align-items: center; border: 1px solid var(--line, rgba(127, 127, 127, .22)); background: var(--surface-2, rgba(127, 127, 127, .06)); border-radius: 12px; padding: 8px; }
+.pgb-ord-main { flex: 1 1 auto; min-width: 0; }
+.pgb-add-door { justify-self: start; }
+.pgb-arch-note { color: var(--muted, #57534e); font-size: .85rem; margin: 0; display: flex; align-items: center; gap: 7px; }
+.pgb-arch-note svg { width: 15px; height: 15px; flex: none; }
+.pgb-door { display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line, rgba(127, 127, 127, .22)); background: var(--surface-2, rgba(127, 127, 127, .06)); color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.pgb-door .pano-mark { width: 38px; height: 38px; flex: none; }
+.pgb-door > svg { width: 18px; height: 18px; flex: none; color: var(--muted, #57534e); }
+.pgb-door-txt { flex: 1 1 auto; min-width: 0; display: grid; gap: 1px; }
+.pgb-door-txt small { color: var(--muted, #57534e); }

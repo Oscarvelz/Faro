@@ -417,7 +417,7 @@ function amountSpans(toks: string[], dayTok: number | ReadonlySet<number>, def: 
       // moneda del libro (def), no del dólar por defecto — salvo
       // que la frase ya haya nombrado la suya (running).
       const wEnd = toks[end] ?? "";
-      /* EL SIGNO TAMBIÉN NOMBRA (frente de los libros de Duet,
+      /* EL SIGNO TAMBIÉN NOMBRA (frente de los libros sellados,
        * corte de la moneda, 2026-12-24): el token de dígitos
        * guarda su signo («$15», y «c$200» llega como «c» +
        * «$200») y digitValue lo borra para leer la cifra — la
@@ -1118,7 +1118,7 @@ function moverClause(toks: string[], clause: string, date: string, dayTok: Reado
   return { drafts: [{ op: "mover", amountMinor: s.minor, currency: s.currency, concept: "", categoryId: "", subId: "", from, to, date, clause, duplicate: null }] };
 }
 
-/* EL PAGO DE LA TARJETA (prioridad de Hark, 2026-11-26): pagar la
+/* EL PAGO DE LA TARJETA (prioridad de la casa, 2026-11-26): pagar la
  * tarjeta NO es un gasto — el gasto ya contó al comprar; el pago
  * liquida la deuda (en el motor: payCard, una transferencia xfer
  * inactiva que no cuenta en ninguna lectura). El relato lo asentaba
@@ -1297,7 +1297,7 @@ function cardClause(
   return { drafts: [{ ...base, amountMinor: est, currency: card.currency, srcMinor: f.minor, srcCurrency: f.currency, estimated: true }] };
 }
 
-/* EL PRÉSTAMO EN LAS DOS DIRECCIONES (prioridad de Hark,
+/* EL PRÉSTAMO EN LAS DOS DIRECCIONES (prioridad de la casa,
  * 2026-11-26): «le presté 50 a Alvin» y «Alvin me prestó 50»
  * caían en silencio simétrico (la cerca DIR-A1 de la Ola 74 lo
  * fijaba como diseño: el relato no tenía casa para préstamos).
@@ -1884,8 +1884,8 @@ export function parseRelatoRespuesta(
   return { kind: "unknown", figures: [] };
 }
 
-/* LA GUARDA DE LOS 13 (2026-12-15, propuesta de Hark y
- * pedida por Claude; doctrina de etiquetas, desempate 3):
+/* LA GUARDA DE LOS 13 (2026-12-15, propuesta y
+ * pedida; doctrina de etiquetas, desempate 3):
  * el dinero en reposo no es una orden, y la charla de
  * tarjeta sin pago no es un abono. En las reglas las dos
  * familias ya callan; esta guarda es preventiva, para que
@@ -2690,7 +2690,7 @@ function parseRelatoInterno(
   // ancla cae sobre ese borrador, no sobre el aire.
   let lastUnanchored = -1;
   /* EL TRASLADO · LAS CERCAS DE LA FRASE (2026-12-12; diseño v2
-   * de la adenda de las bandas del examen de Claude): la rama
+   * de la adenda de las bandas del examen): la rama
    * desnuda y la remesa por su verbo nacieron para la orden sin
    * verbo, y la cerca completa midió que sin cercas se tragan
    * 24 preguntas de los bancos (8 en canónicas y 16 en el B1) en
@@ -2798,7 +2798,7 @@ function parseRelatoInterno(
    * pregunta si trae signos, una palabra de pregunta en cualquier
    * parte, o un arranque de saber, de ver o de auxiliar. Ante esa
    * forma la cura no pregunta la acción: se calla (la enmienda de
-   * Claude a las bandas de la cuarta pieza). */
+   * la casa a las bandas de la cuarta pieza). */
   const parecePregunta = raw.includes("?")
     || fraseToks.some((t) => PREGUNTA_PALABRA.has(t))
     || /^(quiero saber|quiero ver|dime|tell me|can|could|do|does|did|puedo|puedes)\b/.test(folded);

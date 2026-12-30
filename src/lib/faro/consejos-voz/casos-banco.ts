@@ -3,7 +3,7 @@ import type { CasoBanco } from './tipos.ts';
 /**
  * El banco de los cinco consejos deterministas: 21 casos con la salida
  * esperada fijada a mano. Copia palabra por palabra del banco cerrado
- * duet/consejos-banco (v1.1): la bateria de esta carpeta lo usa para
+ * consejos-banco (v1.1): la bateria de esta carpeta lo usa para
  * probar que la voz cubre cada consejo que el banco produce.
  * Todos los nombres son inventados y todas las cifras son de juguete.
  * El dia de la pregunta en todos los casos es 2026-12-20.

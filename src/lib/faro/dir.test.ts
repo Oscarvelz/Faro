@@ -6,7 +6,7 @@
  * mismo signo para las dos direcciones.
  *
  * DIR-A1 (el préstamo): la Ola 74 lo fijó en silencio simétrico
- * (el relato no tenía casa para préstamos); el 2026-11-26 Hark
+ * (el relato no tenía casa para préstamos); el 2026-11-26 la casa
  * ordenó construir la casa — Debo y Me deben con el lado
  * declarado en el borrador — y esta cerca quedó reescrita con
  * su razón. DIR-A3 (el pago de lo debido): las dos

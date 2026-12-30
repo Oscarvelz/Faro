@@ -1,7 +1,7 @@
 // Lectura de la frase: normalización, idioma, marcas de supuesto, forma, clase,
 // unidad, moneda y marcas de búsqueda. Todo sobre texto normalizado.
-// `normalizar`, `codigoMoneda` y `contienePalabra` son copia de duet/contrafactual/frase.ts
-// (rama duet/contrafactual-v3, 821ed9b); las marcas de supuesto copian las de ese módulo
+// `normalizar`, `codigoMoneda` y `contienePalabra` son copia de contrafactual/frase.ts
+// (rama contrafactual-v3, 821ed9b); las marcas de supuesto copian las de ese módulo
 // para poder rechazarlas. El resto es nuevo. Ver LEEME.md, «Lo copiado».
 
 import type { Clase, Idioma, Unidad } from './tipos.ts';

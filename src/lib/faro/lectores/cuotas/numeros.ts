@@ -73,7 +73,7 @@ function eat(c: Cur): string | undefined {
 /**
  * Tres dígitos tras un único separador (`1.200`, `1,200`) son ambiguos
  * entre decimal y agrupación de miles → rechazo.
- * Copia interna alineada con `grok/intereses`.
+ * Copia interna alineada con `intereses`.
  */
 export function esAmbiguoMiles(token: string): boolean {
   return /^[0-9]+[.,][0-9]{3}$/u.test(token);

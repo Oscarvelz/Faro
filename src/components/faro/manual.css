@@ -651,7 +651,7 @@ label.label[data-anchor^="aj-"] > .lab-head .hint { margin-left: 4px; }
 .hint-acts { flex-wrap: nowrap; justify-content: space-between; gap: 10px; }
 .hint-acts .hint-more, .hint-acts .hint-act { font-size: .74rem; min-height: 32px; }
 
-/* 1cap manda (Hark): los rotulos en texto corrido, no flex. */
+/* 1cap manda: los rotulos en texto corrido, no flex. */
 .desk-bar .bar-head { display: block; }
 .lab-head { display: inline; }
 .fold-title, .imp-row-title { display: block; }

@@ -2,7 +2,7 @@
  * Constructor, 2026-12-20): la casa habla con este
  * adaptador, nunca con los internos de las piezas. El
  * parque junta lo que la pieza de los consejos
- * (consejos/, duet/consejos-v1, verificada por el Juez
+ * (consejos/, consejos-v1, verificada por el Juez
  * ❄️ con su banco cerrado y su banco adverso) declaró
  * que no era suyo:
  *
@@ -24,7 +24,7 @@
  *   `nombre` pasa a `cuenta` y `corte` a `diaCorte`.
  * - Le da a cada consejo la voz del Asesor: la voz
  *   verificada del parque (consejos-voz/, la pieza de
- *   Duet verificada por el Juez ❄️), que dice cada
+ *   la verificada por el Juez ❄️), que dice cada
  *   consejo con sus cifras y ninguna otra, sin nombrar
  *   moneda porque la salida del consejo no la trae.
  * - Desde el 2026-12-21 junta además la meta sin
@@ -36,7 +36,7 @@
  *   de 30 días que su banco midió; sus frases cierran
  *   las voces y su cuenta va en la sombra.
  * - Desde el 2026-12-22 junta además el ritmo de
- *   gasto por categoría: el consejo sellado de Duet
+ *   gasto por categoría: el consejo sellado
  *   (consejos/ritmo-categoria/) corre sobre la vista
  *   del presupuesto de este mismo adaptador, con el
  *   período del mes en curso y el umbral firmado en
@@ -198,12 +198,12 @@ function consejosSombraFresca(
 
   /* LA META SIN MOVIMIENTO (territorio ❄️, asiento
    * del Constructor, 2026-12-21): la extensión del
-   * lector de metas (grok/metas-ultimo-apartado,
+   * lector de metas (metas-ultimo-apartado,
    * sellada: banco 20 de 20 y cruce idéntico 20 de
    * 20 contra el lector v1.2.1) corre sobre las
    * mismas líneas proyectadas y trae la fecha del
-   * último apartado; el consejo de Duet
-   * (duet/metas-movimiento, sellado: banco 8 de 8)
+   * último apartado; el consejo
+   * (metas-movimiento, sellado: banco 8 de 8)
    * la consume con el tramo que su banco midió,
    * 30 días, declarado aquí como el valor del
    * asiento. Sus frases viajan tras las del parque
@@ -221,8 +221,8 @@ function consejosSombraFresca(
 
   /* EL RITMO DE GASTO POR CATEGORÍA (territorio ❄️,
    * asiento del Constructor, 2026-12-22): el consejo
-   * sellado de Duet (duet/ritmo-categoria-v1, banco
-   * 9 de 9 y banco de precisión de Grok sellado
+   * sellado (ritmo-categoria-v1, banco
+   * 9 de 9 y banco de precisión sellado
    * contra él) corre sobre la vista del presupuesto
    * que este adaptador ya compuso para el parque,
    * con el período del mes en curso (del día 1 al fin

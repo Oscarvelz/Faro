@@ -104,7 +104,7 @@ test("385 · la serie ofrece TODAS las grandes sin ver, en orden", () => {
   // ENMIENDA 1.3.1051: la 1050 (LA CAJA PROPIA DE
   // PRESUPUESTOS, la ola grande de Inspiration del
   // 2026-12-24) y la 1051 (LA CÁMARA ABRE DENTRO DE
-  // FARO, el arreglo de Claude del PR #44 compuesto
+  // FARO, el arreglo del PR #44 compuesto
   // en Canon) nacen GRANDES: la grande más nueva de
   // la serie pasa a ser la 1.3.1051 y el pin se
   // re-fija a la verdad del árbol.

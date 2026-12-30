@@ -1,7 +1,7 @@
 // Tipos del módulo de comparaciones del libro de Faro (primera tajada: formas C1, C2, C3).
 // Objetos planos; ninguna clase, ningún estado.
-// `Linea`, `Tasa` y `Opciones` son copia de duet/derivadas/tipos.ts (rama duet/derivadas-v1, 66f5493),
-// que a su vez copia duet/contrafactual/tipos.ts; el resto es nuevo. Ver LEEME.md, «Lo copiado».
+// `Linea`, `Tasa` y `Opciones` son copia de derivadas/tipos.ts (rama derivadas-v1, 66f5493),
+// que a su vez copia contrafactual/tipos.ts; el resto es nuevo. Ver LEEME.md, «Lo copiado».
 
 export type TipoLinea =
   | 'ingreso'

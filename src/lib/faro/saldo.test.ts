@@ -16,7 +16,7 @@ import type { LedgerState, Line, LineKind } from "./types.ts";
  * TOTAL = 80.000 + 20.000 + 30.000 = 130.000 ($1,300).
  * NETO = 130.000 − 50.000 = 80.000 ($800).
  * RE-FIJADO en el corte de lectura del frente de los libros
- * de Duet (2026-12-24): el fallo 32 dirimió que lo que te
+ * sellados (2026-12-24): el fallo 32 dirimió que lo que te
  * deben NO entra en «lo que tengo en total» — el préstamo a
  * Carlos ($300) sale de la composición y su puerta es
  * «¿cuánto me deben?». TOTAL = 80.000 en mano + 20.000 en

@@ -9,7 +9,7 @@ import type {
  * La pieza de los consejos deterministas del Asesor.
  *
  * Consume las salidas de los modulos cerrados en las proyecciones que
- * la especificacion del banco de consejos declara (duet/consejos-banco,
+ * la especificacion del banco de consejos declara (consejos-banco,
  * v1.1) y decide los disparos de los cinco consejos, con sus cifras
  * exactas, nombrando todo dato presente pero injuzgable. No escribe la
  * frase que la persona lee (eso es voz del Asesor) y no recalcula

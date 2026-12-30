@@ -1,7 +1,7 @@
 /* LA EXTENSIÓN DEL UNIVERSO DEL PARQUE (Círculo ❄️,
  * asiento del Constructor, 2026-12-21): la sucesora de
  * los cinco consejos (consejos-universo/, la pieza de
- * Duet sellada por el Juez ❄️ con su banco y su voz),
+ * la casa sellada por el Juez ❄️ con su banco y su voz),
  * sentada sobre las mismas salidas vivas que el parque
  * ya lee. La casa habla con este adaptador, nunca con
  * los internos de la pieza.
@@ -330,13 +330,13 @@ function universoSombraFresca(
   /* LA DIFERENCIA SIN EXPLICAR DE LA RECONCILIACIÓN
    * (territorio ❄️, asiento del Constructor,
    * 2026-12-21): el módulo de la reconciliación
-   * (reconciliacion/, duet/reconciliacion-v2 sellado)
+   * (reconciliacion/, reconciliacion-v2 sellado)
    * corre sobre la proyección que esta silla declaró
    * y el consejo sellado (consejos/diferencia-
-   * reconciliacion/, duet/diferencia-reconciliacion-v1)
+   * reconciliacion/, diferencia-reconciliacion-v1)
    * lo consume; sus frases cierran las voces de la
    * extensión y su cuenta va en la sombra. El banco
-   * de precisión de Grok contra el consejo quedó
+   * de precisión sellado contra el consejo quedó
    * sellado en la silla del Juez (18 de 18). */
   const vistaReconciliacion = proyectarReconciliacion(state, hoy, nombreDe);
   const diferencia = evaluarDiferencia(vistaReconciliacion);
@@ -349,10 +349,10 @@ function universoSombraFresca(
    * certificado por el Corredor con su examen entero)
    * corre sobre el libro y el consejo sellado
    * (consejos/programa-sin-saldo/,
-   * duet/programa-sin-saldo-v1) lo consume en la
+   * programa-sin-saldo-v1) lo consume en la
    * proyección de proyectarVistaPrograma; sus frases
    * cierran las voces de la extensión y su cuenta va
-   * en la sombra. El banco de precisión de Grok contra
+   * en la sombra. El banco de precisión sellado contra
    * el consejo quedó sellado en la silla del Juez ❄️
    * (19 filas, 46 figuras, veredictos 25 de 25). */
   const programa = evaluarProgramasSinSaldo(proyectarVistaPrograma(state, hoy));

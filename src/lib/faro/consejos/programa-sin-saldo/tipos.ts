@@ -1,5 +1,5 @@
 /**
- * Tipos del programa que viene sin saldo · duet/programa-sin-saldo
+ * Tipos del programa que viene sin saldo · programa-sin-saldo
  *
  * La vista es la salida del calculo de proyeccion cuya forma declaro
  * el Constructor (FORMA-CALCULO-PROGRAMA-SIN-SALDO, 2026-12-21),

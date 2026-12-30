@@ -1,6 +1,6 @@
 /* EL ASIENTO DEL PRESUPUESTO (❄️, 2026-12-20):
  * convivencia del módulo de presupuesto por categoría
- * (duet, banco v1.1) con el libro de la casa. La sombra
+ * (banco v1.1) con el libro de la casa. La sombra
  * computa sobre el libro de prueba y las respuestas del
  * Asesor no se mueven por llevarla puesta. */
 import { describe, test } from "node:test";

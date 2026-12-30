@@ -1,8 +1,8 @@
 /**
- * Tipos del modulo de liquidez comprometida · duet/liquidez
+ * Tipos del modulo de liquidez comprometida · liquidez
  *
  * La especificacion que este modulo cumple es la del banco cerrado
- * duet/liquidez-banco en su v1.2 (rama duet/liquidez-banco-v1.2);
+ * liquidez-banco en su v1.2 (rama liquidez-banco-v1.2);
  * este archivo declara las formas de su entrada y su salida.
  */
 

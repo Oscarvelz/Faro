@@ -1,10 +1,10 @@
 // Lecturas del libro: copia de lectura, filtros, sumas y conversión con tasas dadas, signo sobre el saldo.
 // Nada aquí escribe: toda función devuelve valores nuevos.
 // Copias declaradas (ver LEEME, «Lo copiado»):
-//   `leerLibro`, `buscarTasa`, `sumar`, `redondear`, `casaMarcas` y `monedaObjetivo`: de duet/derivadas/libro.ts
-//   (rama duet/derivadas-v1, 66f5493), sin cambios.
+//   `leerLibro`, `buscarTasa`, `sumar`, `redondear`, `casaMarcas` y `monedaObjetivo`: de derivadas/libro.ts
+//   (rama derivadas-v1, 66f5493), sin cambios.
 //   `SIGNO_EN_CUENTA`, `GENERICAS`, `clave`, `cuentasDelLibro`, `cuentasQueCasan`, `deCuenta`: de
-//   duet/contrafactual/libro.ts (rama duet/contrafactual-v3, 821ed9b), sin cambios.
+//   contrafactual/libro.ts (rama contrafactual-v3, 821ed9b), sin cambios.
 // `sumarConSigno` y `casaCuentaPorPalabras` son nuevas.
 
 import { fechaISO } from './fechas.ts';
@@ -132,7 +132,7 @@ export function monedaObjetivo(lineas: readonly LineaLeida[], deLaFrase: string 
   return { moneda, porque: 'mayoritaria' };
 }
 
-// ---------------------------------------------------------------- cuentas y signo (copia de duet/contrafactual)
+// ---------------------------------------------------------------- cuentas y signo (copia de contrafactual)
 
 /**
  * Signo de cada tipo sobre el saldo de una cuenta: entra +1, sale −1, null = el tipo no dice si entra o sale.

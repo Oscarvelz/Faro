@@ -1,7 +1,7 @@
 /**
  * Días del mes en dígitos y en palabras, 1..31, más formas fuera de rango
  * que el lector reconoce para devolver `null`.
- * Copia interna de `grok/diapago/`.
+ * Copia interna de `diapago/`.
  */
 
 import type { Idioma } from './tipos.ts';

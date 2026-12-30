@@ -1,8 +1,8 @@
 import type { CasoBanco } from './tipos.ts';
 
 /**
- * La bateria del banco cerrado: los 18 casos de duet/presupuesto-banco
- * en su v1.2 (rama duet/presupuesto-banco-v1.2), copiados palabra por
+ * La bateria del banco cerrado: los 18 casos de presupuesto-banco
+ * en su v1.2 (rama presupuesto-banco-v1.2), copiados palabra por
  * palabra de su banco.ts. Son la bateria minima de este modulo: deben
  * pasar exactos. Las salidas esperadas se fijaron a mano contra la
  * especificacion del banco; este modulo las cumple o no cumple. El caso

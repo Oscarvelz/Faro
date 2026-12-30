@@ -21,7 +21,7 @@ export function quitarBordes(texto: string): string {
  * `24%` se parte en `24` y `%`.
  * `US$`, `U$S` y `C$` quedan enteros; `$` desnudo, `€` y `£` se separan.
  * `o'clock` queda como `oclock`.
- * Copia interna adaptada de la línea `grok/cuotas` / `grok/intereses`.
+ * Copia interna adaptada de la línea `cuotas` / `intereses`.
  */
 export function normalizarFrase(frase: string): string {
   let t = recortar(quitarBordes(plegar(frase)));

@@ -1,9 +1,9 @@
 // Lecturas del libro: copia de lectura, cuentas, signo sobre el saldo, sumas y conversión con tasas dadas.
 // Nada aquí escribe: toda función devuelve valores nuevos.
 // Copias declaradas (ver LEEME, «Lo copiado»):
-//   `buscarTasa`, `sumar`, `redondear` y `monedaObjetivo`: de duet/derivadas/libro.ts (rama duet/derivadas-v2, ee10f7d), sin cambios.
+//   `buscarTasa`, `sumar`, `redondear` y `monedaObjetivo`: de derivadas/libro.ts (rama derivadas-v2, ee10f7d), sin cambios.
 //   `leerLibro`: de la misma, con un cambio declarado: lee también el campo `hacia`.
-//   `GENERICAS`, `clave`: de duet/comparaciones/libro.ts (rama duet/comparaciones-v2, beeaff1), sin cambios.
+//   `GENERICAS`, `clave`: de comparaciones/libro.ts (rama comparaciones-v2, beeaff1), sin cambios.
 //   `cuentasDelLibro`, `deCuenta`: de la misma, con un cambio declarado: miran también `hacia`.
 //   `sumarConSigno`: de la misma, sin cambios.
 // `SIGNO_H1`, `TIPOS_POR_DIRECCION`, `DIRECCION`, `direccionDeLinea` y `signoEnCuenta` son de este módulo (la ley de
@@ -217,7 +217,7 @@ export function signoEnCuenta(l: LineaLeida, k: string): 1 | -1 | 'fuera' | null
   return clave(l.cuenta) === k ? direccionDeLinea(l, DIRECCION.mover) : null;
 }
 
-/** Suma con signo: `signo(l)` da +1 o −1 por línea. Convierte solo con tasas dadas. (Copia de duet/comparaciones/libro.ts.) */
+/** Suma con signo: `signo(l)` da +1 o −1 por línea. Convierte solo con tasas dadas. (Copia de comparaciones/libro.ts.) */
 export function sumarConSigno(
   lineas: readonly LineaLeida[],
   signo: (l: LineaLeida) => 1 | -1,

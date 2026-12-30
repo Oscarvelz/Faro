@@ -1,6 +1,6 @@
 /**
  * prestamo — LA CERCA DEL PRÉSTAMO EN LAS DOS DIRECCIONES
- * (prioridad de Hark, 2026-11-26; puerto a canon 1.3.483).
+ * (prioridad de la casa, 2026-11-26; puerto a canon 1.3.483).
  *
  * «le presté 50 a Alvin» y «Alvin me prestó 50» caían en
  * silencio simétrico (DIR-A1, Ola 74). El servicio vive en

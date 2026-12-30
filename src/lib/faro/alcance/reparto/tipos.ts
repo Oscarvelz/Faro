@@ -1,6 +1,6 @@
 // Tipos del módulo reparto de Faro (primera tajada: R1 y R2).
 // Objetos planos; ninguna clase, ningún estado. `Idioma`, `Operacion` y `Cifra` son copia declarada de
-// duet/calculadora/tipos.ts (8c5fed1), que la lectura de cifras copiada necesita; el resto es nuevo.
+// calculadora/tipos.ts (8c5fed1), que la lectura de cifras copiada necesita; el resto es nuevo.
 
 export type Idioma = 'es' | 'en';
 

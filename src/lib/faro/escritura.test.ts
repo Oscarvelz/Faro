@@ -1,4 +1,4 @@
-/* EL FRENTE DE LOS LIBROS DE DUET · CORTE 2 · LA ESCRITURA DEL
+/* EL FRENTE DE LOS LIBROS SELLADOS · CORTE 2 · LA ESCRITURA DEL
  * LIBRO (2026-12-24). La batería del corte: las cuatro especies
  * con suelo del estudio (ESTUDIO-ESCRITURA.md) en sus formas, los
  * controles de la ley del frente (los fallos 1, 6 y 7) y los

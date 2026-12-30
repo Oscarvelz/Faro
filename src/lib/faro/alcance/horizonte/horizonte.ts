@@ -36,7 +36,7 @@ import type { Dinero, Faltante, Idioma, Linea, Opciones, Resultado, Ritmo } from
 
 export type * from './tipos.ts';
 
-/** Moneda con separador de miles y dos decimales: «1,500.00 USD». (Copia de duet/derivadas/comun.ts.) */
+/** Moneda con separador de miles y dos decimales: «1,500.00 USD». (Copia de derivadas/comun.ts.) */
 export function fmt(d: Dinero): string {
   const [ent, dec] = Math.abs(d.monto).toFixed(2).split('.');
   return `${d.monto < 0 ? '-' : ''}${ent.replace(/\B(?=(\d{3})+(?!\d))/g, ',')}.${dec} ${d.moneda}`;

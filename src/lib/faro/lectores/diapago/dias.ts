@@ -1,7 +1,7 @@
 /**
  * Días de semana. La salida es siempre el enumerado canónico español,
  * tanto si la frase vino en `es` como en `en`.
- * Copia interna de `grok/diapago/`.
+ * Copia interna de `diapago/`.
  */
 
 import type { DiaDeSemana, Idioma } from './tipos.ts';

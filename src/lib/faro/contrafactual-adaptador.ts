@@ -1,5 +1,5 @@
 // EL ADAPTADOR DEL CONTRAFACTUAL (integración de la tajada de
-// Duet, paso 1 del plan asentado): convierte las líneas reales
+// paso 1 del plan asentado): convierte las líneas reales
 // del libro (LedgerState) en las Linea que el módulo de
 // contrafactual/ espera, sin tocar el módulo.
 //

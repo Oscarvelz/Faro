@@ -121,7 +121,7 @@ export function loanPays(state: LedgerState, id: string): Line[] {
   const out: Line[] = [];
   for (const bucket of Object.values(state.months)) for (const line of bucket.lines) if (line.loanId === id && line.active) out.push(line);
   /* CORTE LECTURA (los pagos que no bajan el saldo, la especie
-   * del libro 4 del frente de los libros de Duet): el pago
+   * del libro 4 del frente de los libros sellados): el pago
    * dictado que no trae su loanId — la línea llana cuyo
    * concepto abre con el nombre del pago (cuota, pago, abono)
    * y nombra al prestamista — no bajaba el saldo en ningún

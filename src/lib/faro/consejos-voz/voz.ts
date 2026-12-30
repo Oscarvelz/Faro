@@ -23,7 +23,7 @@ import type { Consejo, Idioma } from './tipos.ts';
  * - Las fechas se dicen en palabras, en el idioma de la frase.
  *
  * La voz no decide disparos: recibe el consejo ya disparado por la
- * pieza cerrada (duet/consejos) y lo dice. No lee el reloj y la misma
+ * pieza cerrada (consejos) y lo dice. No lee el reloj y la misma
  * entrada da la misma frase.
  */
 

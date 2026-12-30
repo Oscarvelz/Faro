@@ -1,6 +1,6 @@
 // Piezas comunes a las tres formas: contexto, formato, ventana, faltantes, moneda común y el resultado comparado.
-// `fmt`, `armarVentana`, `primeraFecha` y la cerca del historial siguen a los de duet/derivadas/comun.ts
-// (rama duet/derivadas-v1, 66f5493); lo demás es nuevo.
+// `fmt`, `armarVentana`, `primeraFecha` y la cerca del historial siguen a los de derivadas/comun.ts
+// (rama derivadas-v1, 66f5493); lo demás es nuevo.
 
 import { diferenciaDias } from './fechas.ts';
 import { type LibroLeido, type LineaLeida, monedaObjetivo, redondear } from './libro.ts';

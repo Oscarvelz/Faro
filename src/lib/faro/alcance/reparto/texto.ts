@@ -1,6 +1,6 @@
 // Normalización de la frase y la marca de supuesto.
-// COPIA DECLARADA, sin cambios, de duet/calculadora/texto.ts (rama duet/calculadora-v1, 8c5fed1), que a su vez
-// copia `normalizar` y `esSupuesto` de duet/comparaciones/texto.ts (bb9baad) y de duet/derivadas/texto.ts.
+// COPIA DECLARADA, sin cambios, de calculadora/texto.ts (rama calculadora-v1, 8c5fed1), que a su vez
+// copia `normalizar` y `esSupuesto` de comparaciones/texto.ts (bb9baad) y de derivadas/texto.ts.
 // El reparto solo usa la parte contrafactual de `esSupuesto` (ver LEEME, «Fronteras»).
 
 /** Minúsculas, sin acentos, sin signos ¿?¡!, comillas tipográficas a rectas, espacios simples. (Copia.) */

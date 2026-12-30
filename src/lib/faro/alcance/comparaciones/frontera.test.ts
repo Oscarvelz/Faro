@@ -2,8 +2,8 @@
 // 1. Un mismo frente en dos periodos es la forma D3 de las derivadas: sale por la puerta de no reconocido, nombrándolas.
 // 2. Un supuesto («si hubiera…», «si dejo de…», «if I had…») es de los contrafactuales: sale por la misma puerta.
 // 3. Las frases de comparación sí entran aquí.
-// La segunda mitad (lo que hacen las derivadas y los contrafactuales con estas frases) necesita duet/derivadas/ y
-// duet/contrafactual/, que no están en main (viven en las ramas duet/derivadas-v1 y duet/contrafactual-v1…v3).
+// La segunda mitad (lo que hacen las derivadas y los contrafactuales con estas frases) necesita derivadas/ y
+// contrafactual/, que no están en main (viven en las ramas derivadas-v1 y contrafactual-v1…v3).
 // Este archivo es el único que los toca, y solo por import dinámico en las pruebas: si la carpeta no está, esas pruebas
 // se saltan con su motivo. El módulo no importa nada de allí (ver cercas.test.ts y el LEEME).
 
@@ -134,7 +134,7 @@ describe('frontera · las derivadas toman la D3 que este módulo les manda', () 
       assert.equal(r.forma, 'diferencia', JSON.stringify(r));
     });
   }
-  // Hueco entre los dos módulos, no defecto de este: sin «cuánto más», las derivadas (rama duet/derivadas-v1) no reconocen la D3.
+  // Hueco entre los dos módulos, no defecto de este: sin «cuánto más», las derivadas (rama derivadas-v1) no reconocen la D3.
   // Quedan como pruebas «todo»: corren, se ven, y no cuentan como falla. Ver LEEME, «La frontera».
   for (const q of D3_SIN_MARCA) {
     it(`«${q}»`, { skip: SIN_DERIVADAS, todo: 'hueco entre módulos: las derivadas no reconocen la D3 sin «cuánto más»' }, async () => {

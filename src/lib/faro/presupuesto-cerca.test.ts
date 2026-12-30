@@ -1,6 +1,6 @@
 /**
  * presupuesto-cerca — la cerca de la familia presupuesto (1.3.519;
- * el sí de Oscar y la adenda de Grok, 2026-11-27). Mientras el
+ * el sí de Oscar y la adenda, 2026-11-27). Mientras el
  * libro no guarda ningún tope, la frase que nombra presupuesto o
  * tope responde la verdad del dato ausente, firmada por
  * presupuesto, y NUNCA cae en la queda del mes ni en la mitad sin

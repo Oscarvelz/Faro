@@ -1,6 +1,6 @@
 /**
- * entidad-inexistente — LOS TRES ESTADOS (prioridad de Hark,
- * 2026-11-26, desde la segunda respuesta de Gemini).
+ * entidad-inexistente — LOS TRES ESTADOS (prioridad de la casa,
+ * 2026-11-26, desde la segunda respuesta).
  *
  * Ante un nombre, el motor distingue: (1) no entendí — silencio
  * o el nombre que no vive en ninguna parte («No tengo nada

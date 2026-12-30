@@ -1,7 +1,7 @@
 /**
- * Tipos de la extensión del lector de metas · grok/metas-ultimo-apartado
+ * Tipos de la extensión del lector de metas · metas-ultimo-apartado
  *
- * El lector de metas cerrado (duet/metas v1.2.1, sellado por el
+ * El lector de metas cerrado (metas v1.2.1, sellado por el
  * Juez · Círculo ❄️) lee las metas del libro y no trae la fecha
  * del último apartado: ese es el hueco que el mapa del universo
  * de consejos nombró para el consejo de la meta sin movimiento.

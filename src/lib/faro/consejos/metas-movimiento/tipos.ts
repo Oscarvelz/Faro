@@ -1,5 +1,5 @@
 /**
- * Tipos de la meta sin movimiento · duet/metas-movimiento
+ * Tipos de la meta sin movimiento · metas-movimiento
  *
  * La entrada es la salida del lector de metas extendida con la fecha
  * del ultimo apartado, en la forma que la ESPECIFICACION.md de esta

@@ -1,6 +1,6 @@
 // Los periodos que nombra la frase, todos, con su posición; la ventana por omisión;
 // los periodos que no se pueden fijar. Los patrones de cada periodo copian los de
-// duet/contrafactual/frase.ts (leerRango, rama duet/contrafactual-v3, 821ed9b), con tres
+// contrafactual/frase.ts (leerRango, rama contrafactual-v3, 821ed9b), con tres
 // cambios declarados en el LEEME: se leen todos y no solo el primero; un mes nombrado se
 // acepta también tras «que», «than», «y», «and», «vs»; «a fin de mes» no entra (es futuro).
 

@@ -1,6 +1,6 @@
 // EL LIBRO DE PRUEBA FIJO DEL EXAMEN DE CONVERSACIONES (2026-11-28).
-// Lo construye esta línea a pedido de Hark, para su corrida única del
-// examen: 9 conversaciones dictadas por Oscar y 51 escritas por Hark,
+// Lo construye esta línea para la corrida única del
+// examen: 9 conversaciones dictadas por Oscar y 51 escritas por otra mano,
 // selladas en su lado. Este libro es el suelo: datos inventados,
 // regulares, cada cifra calculable a mano desde el listado que lo
 // acompaña. Hoy fijo del libro: 2026-11-28. Moneda de vista: USD.

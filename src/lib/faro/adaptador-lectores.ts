@@ -2,7 +2,7 @@
  * (Círculo ❄️, asiento 2026-12-20, en el patrón del
  * piloto de cifras y fechas): la casa habla con este
  * adaptador, nunca con los internos de los lectores.
- * Los lectores (lectores/, construidos por Grok y su
+ * Los lectores (lectores/, construidos por la casa y su
  * relevo, verificados por el Juez ❄️) no se editan.
  *
  * TRES LECTORES EN SOMBRA: cuotas, transferencias y

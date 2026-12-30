@@ -1,5 +1,5 @@
 /**
- * Tipos del lector del dia de corte y de deudas de tarjeta · duet/corte
+ * Tipos del lector del dia de corte y de deudas de tarjeta · corte
  *
  * La especificacion vive en ESPECIFICACION.md de esta carpeta; el banco
  * que la fija esta en banco.ts y el modulo en corte.ts. Las formas son

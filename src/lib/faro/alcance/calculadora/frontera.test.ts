@@ -1,7 +1,7 @@
 // Las fronteras con los módulos hermanos, en los dos sentidos.
 // 1. Las frases de los hermanos (derivadas, contrafactuales, comparaciones) no se calculan aquí.
 // 2. Las frases de la calculadora no se calculan en los hermanos.
-// La segunda mitad necesita duet/derivadas/, duet/contrafactual/ y duet/comparaciones/, que no están en main
+// La segunda mitad necesita derivadas/, contrafactual/ y comparaciones/, que no están en main
 // (viven en sus ramas sin fusionar). Este archivo es el único que los toca, y solo por import dinámico en las
 // pruebas: si la carpeta no está, esas pruebas se saltan con su motivo. La calculadora no importa nada de allí.
 

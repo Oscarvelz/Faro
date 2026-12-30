@@ -229,7 +229,7 @@ describe("banco · ola 74 · la exclusión con excepción y el cruce con la comp
   });
   it("la comparación con exclusión compara los dos meses con la exclusión aplicada", () => {
     /* REESCRITO 2026-11-26 por el fallo de los meses de Oscar (a
-     * propuesta de Hark): la comparación es A IGUAL TRAMO. La forma
+     * propuesta de la casa): la comparación es A IGUAL TRAMO. La forma
      * vieja sumaba el mapa entero de este mes ($680) contra el mes
      * pasado; el tramo justo (del 1 al 22) deja fuera la línea de
      * $30 fechada después de hoy: este mes $650. La cerca nueva vive
@@ -258,7 +258,7 @@ describe("banco · ola 74 · la adversaria de silencios y same_abstention", () =
   it("ENMIENDA · ENCARGO 4 (2026-12-01): el saldo ajeno y la tarifa del mundo se declaran falta, no se callan", () => {
     /* El banco de diseño que Oscar encargó para la cura de falta
      * (941 pares escritos desde las definiciones y filtrados por
-     * Hark) trae el dinero dentro de la cuenta de otra persona y
+     * la casa) trae el dinero dentro de la cuenta de otra persona y
      * las tarifas de las instituciones etiquetados como falta:
      * la familia declara el dato ausente sin inventarlo, que es
      * su oficio. Los dos especímenes salen de la lista de

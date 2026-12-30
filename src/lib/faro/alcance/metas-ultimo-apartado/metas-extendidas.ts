@@ -2,7 +2,7 @@ import type { Linea, MetaExtendida, ResultadoExtendido } from './tipos.ts';
 
 /**
  * El lector de metas extendido: la salida del lector cerrado
- * (duet/metas v1.2.1) con la fecha del último apartado de
+ * (metas v1.2.1) con la fecha del último apartado de
  * cada meta, la entrada que el mapa del universo nombró para
  * el consejo de la meta sin movimiento.
  *

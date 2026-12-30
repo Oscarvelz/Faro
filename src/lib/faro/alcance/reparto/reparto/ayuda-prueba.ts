@@ -1,5 +1,5 @@
 // Ayudas de las pruebas: variantes de una frase y lectores de resultado. Datos 100 % sintéticos.
-// Adaptado de duet/calculadora/ayuda-prueba.ts (8c5fed1): las variantes salen siempre tres, con su etiqueta.
+// Adaptado de calculadora/ayuda-prueba.ts (8c5fed1): las variantes salen siempre tres, con su etiqueta.
 
 import assert from 'node:assert/strict';
 import type { Resultado, ResultadoFaltaDato, ResultadoNoReconocido, ResultadoRepartido } from './tipos.ts';

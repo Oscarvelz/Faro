@@ -1,5 +1,5 @@
 // Lectura de la frase en piezas: cifras (dígitos y palabras), fracciones, el porcentaje y los operadores.
-// COPIA DECLARADA de duet/calculadora/cifras.ts (rama duet/calculadora-v1, 8c5fed1), con tres cambios, los tres
+// COPIA DECLARADA de calculadora/cifras.ts (rama calculadora-v1, 8c5fed1), con tres cambios, los tres
 // declarados en el LEEME («Lo copiado»):
 //  1. El cuerpo del bucle de `piezas` sale a una función exportada, `piezaEn` (lee una pieza en una posición), y
 //     `piezas` la llama: mismo comportamiento (cifras.test.ts, copiado sin cambios, lo prueba).
