@@ -1,0 +1,176 @@
+{"id": "O2A-es-pagado1", "lang": "es", "libro": "N1a", "clase": "pagado", "q": "el agua ya cayo?", "clave": ["¿Ya pagué el agua?"]}
+{"id": "O2A-es-pagado2", "lang": "es", "libro": "N2a", "clase": "pagado", "q": "ya quedo lo de Vidora?", "clave": ["¿Ya pagué Vidora?"]}
+{"id": "O2A-es-pagado3", "lang": "es", "libro": "N3a", "clase": "pagado", "q": "salio ya Tonada?", "clave": ["¿Ya pagué Tonada?"]}
+{"id": "O2A-es-pagado4", "lang": "es", "libro": "N4a", "clase": "pagado", "q": "sigo sin pagar Vidora?", "clave": ["¿Ya pagué Vidora?"]}
+{"id": "O2A-es-pagado5", "lang": "es", "libro": "N2a", "clase": "pagado", "q": "ya le di a el alquiler?", "clave": ["¿Ya pagué el alquiler?"]}
+{"id": "O2A-es-pagado6", "lang": "es", "libro": "N3a", "clase": "pagado", "q": "el internet, eso ya esta listo no?", "clave": ["¿Ya pagué el internet?"]}
+{"id": "O2A-es-exportar1", "lang": "es", "libro": "N2a", "clase": "exportar", "q": "bajar todo a excel", "clave": ["¿Cómo exporto mi libro?"]}
+{"id": "O2A-es-exportar2", "lang": "es", "libro": "N3a", "clase": "exportar", "q": "pdf de mis cuentas", "clave": ["¿Cómo exporto mi libro?"]}
+{"id": "O2A-es-exportar3", "lang": "es", "libro": "N4a", "clase": "exportar", "q": "sacar mis datos", "clave": ["¿Cómo exporto mi libro?"]}
+{"id": "O2A-es-exportar4", "lang": "es", "libro": "N1a", "clase": "exportar", "q": "como imprimo esto", "clave": ["¿Cómo exporto mi libro?"]}
+{"id": "O2A-es-exportar5", "lang": "es", "libro": "N3a", "clase": "exportar", "q": "descargar mi historial", "clave": ["¿Cómo exporto mi libro?"]}
+{"id": "O2A-es-exportar6", "lang": "es", "libro": "N4a", "clase": "exportar", "q": "quiero un csv", "clave": ["¿Cómo exporto mi libro?"]}
+{"id": "O2A-es-disponible1", "lang": "es", "libro": "N3a", "clase": "disponible", "q": "cuanto me queda pa gastar", "clave": ["¿Cuánto puedo gastar este mes?"]}
+{"id": "O2A-es-disponible2", "lang": "es", "libro": "N4a", "clase": "disponible", "q": "cuanto puedo gastar aun", "clave": ["¿Cuánto puedo gastar este mes?"]}
+{"id": "O2A-es-disponible3", "lang": "es", "libro": "N1a", "clase": "disponible", "q": "libre este mes?", "clave": ["¿Cuánto puedo gastar este mes?"]}
+{"id": "O2A-es-disponible4", "lang": "es", "libro": "N2a", "clase": "disponible", "q": "cuanto tengo sin contar recibos", "clave": ["¿Cuánto puedo gastar este mes?"]}
+{"id": "O2A-es-disponible5", "lang": "es", "libro": "N4a", "clase": "disponible", "q": "despues de todo lo fijo q me queda", "clave": ["¿Cuánto puedo gastar este mes?"]}
+{"id": "O2A-es-disponible6", "lang": "es", "libro": "N1a", "clase": "disponible", "q": "margen del mes", "clave": ["¿Cuánto puedo gastar este mes?"]}
+{"id": "O2A-es-ahorro-futuro1", "lang": "es", "libro": "N2a", "clase": "ahorro-futuro", "q": "ahorros pa diciembre, cuanto?", "clave": ["¿Cuánto tendré apartado en diciembre?"]}
+{"id": "O2A-es-ahorro-futuro2", "lang": "es", "libro": "N3a", "clase": "ahorro-futuro", "q": "ahorro a fin de año a este paso", "clave": ["¿Cuánto tendré apartado en diciembre?"]}
+{"id": "O2A-es-ahorro-futuro3", "lang": "es", "libro": "N4a", "clase": "ahorro-futuro", "q": "mi ahorro pa navidad cuanto sera", "clave": ["¿Cuánto tendré apartado en diciembre?"]}
+{"id": "O2A-es-ahorro-futuro4", "lang": "es", "libro": "N1a", "clase": "ahorro-futuro", "q": "si sigo ahorrando igual a cuanto llego", "clave": ["¿Cuánto tendré apartado en diciembre?"]}
+{"id": "O2A-es-ahorro-futuro5", "lang": "es", "libro": "N3a", "clase": "ahorro-futuro", "q": "proyecta mi ahorro", "clave": ["¿Cuánto tendré apartado en diciembre?"]}
+{"id": "O2A-es-ahorro-futuro6", "lang": "es", "libro": "N4a", "clase": "ahorro-futuro", "q": "lo guardado al 31 de dic, estimado", "clave": ["¿Cuánto tendré apartado en diciembre?"]}
+{"id": "O2A-es-Fpagado1", "lang": "es", "libro": "N1a", "clase": "pagado", "q": "el agua subio?"}
+{"id": "O2A-es-Fpagado2", "lang": "es", "libro": "N2a", "clase": "pagado", "q": "que dia cae Vidora"}
+{"id": "O2A-es-Fpagado3", "lang": "es", "libro": "N3a", "clase": "pagado", "q": "cancelar Tonada"}
+{"id": "O2A-es-Fpagado4", "lang": "es", "libro": "N4a", "clase": "pagado", "q": "Vidora sale muy caro"}
+{"id": "O2A-es-Fpagado5", "lang": "es", "libro": "N2a", "clase": "pagado", "q": "pague el alquiler con tarjeta"}
+{"id": "O2A-es-Fexportar1", "lang": "es", "libro": "N4a", "clase": "exportar", "q": "limpia todo y empieza de cero"}
+{"id": "O2A-es-Fexportar2", "lang": "es", "libro": "N1a", "clase": "exportar", "q": "importar de excel"}
+{"id": "O2A-es-Fexportar3", "lang": "es", "libro": "N2a", "clase": "exportar", "q": "excel es dificil"}
+{"id": "O2A-es-Fexportar4", "lang": "es", "libro": "N3a", "clase": "exportar", "q": "alguien mas lee mis datos?"}
+{"id": "O2A-es-Fexportar5", "lang": "es", "libro": "N1a", "clase": "exportar", "q": "se me borro el historial"}
+{"id": "O2A-es-Fdisponible1", "lang": "es", "libro": "N1a", "clase": "disponible", "q": "libre el viernes?"}
+{"id": "O2A-es-Fdisponible2", "lang": "es", "libro": "N2a", "clase": "disponible", "q": "me quedan 3 dias de vacaciones"}
+{"id": "O2A-es-Fdisponible3", "lang": "es", "libro": "N3a", "clase": "disponible", "q": "queda gas en el tanque?"}
+{"id": "O2A-es-Fdisponible4", "lang": "es", "libro": "N4a", "clase": "disponible", "q": "cuanto le queda a mi hermana"}
+{"id": "O2A-es-Fdisponible5", "lang": "es", "libro": "N2a", "clase": "disponible", "q": "puedo gastar 200 en zapatos?"}
+{"id": "O2A-es-Fahorro-futuro1", "lang": "es", "libro": "N4a", "clase": "ahorro-futuro", "q": "ahorro de agua"}
+{"id": "O2A-es-Fahorro-futuro2", "lang": "es", "libro": "N1a", "clase": "ahorro-futuro", "q": "diciembre: cuanto guarde"}
+{"id": "O2A-es-Fahorro-futuro3", "lang": "es", "libro": "N2a", "clase": "ahorro-futuro", "q": "regalos de navidad cuanto seran"}
+{"id": "O2A-es-Fahorro-futuro4", "lang": "es", "libro": "N3a", "clase": "ahorro-futuro", "q": "cuanto debo ahorrar"}
+{"id": "O2A-es-Fahorro-futuro5", "lang": "es", "libro": "N1a", "clase": "ahorro-futuro", "q": "que hago en año nuevo"}
+{"id": "O2A-en-pagado1", "lang": "en", "libro": "S1a", "clase": "pagado", "q": "the water done yet?", "clave": ["Did I already pay the water?"]}
+{"id": "O2A-en-pagado2", "lang": "en", "libro": "S2a", "clase": "pagado", "q": "did Vidora go through?", "clave": ["Did I already pay Vidora?"]}
+{"id": "O2A-en-pagado3", "lang": "en", "libro": "S3a", "clase": "pagado", "q": "Tonada, that one settled?", "clave": ["Did I already pay Tonada?"]}
+{"id": "O2A-en-pagado4", "lang": "en", "libro": "S4a", "clase": "pagado", "q": "havent paid Vidora or have i", "clave": ["Did I already pay Vidora?"]}
+{"id": "O2A-en-pagado5", "lang": "en", "libro": "S2a", "clase": "pagado", "q": "the rent is sorted right?", "clave": ["Did I already pay the rent?"]}
+{"id": "O2A-en-pagado6", "lang": "en", "libro": "S3a", "clase": "pagado", "q": "is the internet out of the way", "clave": ["Did I already pay the internet?"]}
+{"id": "O2A-en-exportar1", "lang": "en", "libro": "S2a", "clase": "exportar", "q": "get it all into excel", "clave": ["How do I export my book?"]}
+{"id": "O2A-en-exportar2", "lang": "en", "libro": "S3a", "clase": "exportar", "q": "pdf of my accounts", "clave": ["How do I export my book?"]}
+{"id": "O2A-en-exportar3", "lang": "en", "libro": "S4a", "clase": "exportar", "q": "take my data out", "clave": ["How do I export my book?"]}
+{"id": "O2A-en-exportar4", "lang": "en", "libro": "S1a", "clase": "exportar", "q": "how do i print this", "clave": ["How do I export my book?"]}
+{"id": "O2A-en-exportar5", "lang": "en", "libro": "S3a", "clase": "exportar", "q": "download my history", "clave": ["How do I export my book?"]}
+{"id": "O2A-en-exportar6", "lang": "en", "libro": "S4a", "clase": "exportar", "q": "need a csv", "clave": ["How do I export my book?"]}
+{"id": "O2A-en-disponible1", "lang": "en", "libro": "S3a", "clase": "disponible", "q": "how much left to spend", "clave": ["How much can I spend this month?"]}
+{"id": "O2A-en-disponible2", "lang": "en", "libro": "S4a", "clase": "disponible", "q": "how much can i still spend", "clave": ["How much can I spend this month?"]}
+{"id": "O2A-en-disponible3", "lang": "en", "libro": "S1a", "clase": "disponible", "q": "free money this month?", "clave": ["How much can I spend this month?"]}
+{"id": "O2A-en-disponible4", "lang": "en", "libro": "S2a", "clase": "disponible", "q": "what do i have not counting bills", "clave": ["How much can I spend this month?"]}
+{"id": "O2A-en-disponible5", "lang": "en", "libro": "S4a", "clase": "disponible", "q": "after all the fixed stuff whats left", "clave": ["How much can I spend this month?"]}
+{"id": "O2A-en-disponible6", "lang": "en", "libro": "S1a", "clase": "disponible", "q": "room left this month", "clave": ["How much can I spend this month?"]}
+{"id": "O2A-en-ahorro-futuro1", "lang": "en", "libro": "S2a", "clase": "ahorro-futuro", "q": "savings by december?", "clave": ["How much will I have set aside by December?"]}
+{"id": "O2A-en-ahorro-futuro2", "lang": "en", "libro": "S3a", "clase": "ahorro-futuro", "q": "at this rate what do i have saved by year end", "clave": ["How much will I have set aside by December?"]}
+{"id": "O2A-en-ahorro-futuro3", "lang": "en", "libro": "S4a", "clase": "ahorro-futuro", "q": "how much will i have put away by xmas", "clave": ["How much will I have set aside by December?"]}
+{"id": "O2A-en-ahorro-futuro4", "lang": "en", "libro": "S1a", "clase": "ahorro-futuro", "q": "if i keep saving the same where do i get to", "clave": ["How much will I have set aside by December?"]}
+{"id": "O2A-en-ahorro-futuro5", "lang": "en", "libro": "S3a", "clase": "ahorro-futuro", "q": "project my savings", "clave": ["How much will I have set aside by December?"]}
+{"id": "O2A-en-ahorro-futuro6", "lang": "en", "libro": "S4a", "clase": "ahorro-futuro", "q": "whats my savings gonna be at end of year", "clave": ["How much will I have set aside by December?"]}
+{"id": "O2A-en-Fpagado1", "lang": "en", "libro": "S1a", "clase": "pagado", "q": "the water got pricier?"}
+{"id": "O2A-en-Fpagado2", "lang": "en", "libro": "S2a", "clase": "pagado", "q": "when is Vidora"}
+{"id": "O2A-en-Fpagado3", "lang": "en", "libro": "S3a", "clase": "pagado", "q": "cancel Tonada"}
+{"id": "O2A-en-Fpagado4", "lang": "en", "libro": "S4a", "clase": "pagado", "q": "Vidora is so expensive"}
+{"id": "O2A-en-Fpagado5", "lang": "en", "libro": "S2a", "clase": "pagado", "q": "paid the rent with my card"}
+{"id": "O2A-en-Fexportar1", "lang": "en", "libro": "S4a", "clase": "exportar", "q": "delete it all"}
+{"id": "O2A-en-Fexportar2", "lang": "en", "libro": "S1a", "clase": "exportar", "q": "import from excel"}
+{"id": "O2A-en-Fexportar3", "lang": "en", "libro": "S2a", "clase": "exportar", "q": "excel is hard"}
+{"id": "O2A-en-Fexportar4", "lang": "en", "libro": "S3a", "clase": "exportar", "q": "anybody else reading my data?"}
+{"id": "O2A-en-Fexportar5", "lang": "en", "libro": "S1a", "clase": "exportar", "q": "my history got erased"}
+{"id": "O2A-en-Fdisponible1", "lang": "en", "libro": "S1a", "clase": "disponible", "q": "free on friday?"}
+{"id": "O2A-en-Fdisponible2", "lang": "en", "libro": "S2a", "clase": "disponible", "q": "i have 3 vacation days left"}
+{"id": "O2A-en-Fdisponible3", "lang": "en", "libro": "S3a", "clase": "disponible", "q": "any gas left in the tank?"}
+{"id": "O2A-en-Fdisponible4", "lang": "en", "libro": "S4a", "clase": "disponible", "q": "my sister, whats she got left"}
+{"id": "O2A-en-Fdisponible5", "lang": "en", "libro": "S2a", "clase": "disponible", "q": "can i spend 200 on shoes?"}
+{"id": "O2A-en-Fahorro-futuro1", "lang": "en", "libro": "S4a", "clase": "ahorro-futuro", "q": "saving water"}
+{"id": "O2A-en-Fahorro-futuro2", "lang": "en", "libro": "S1a", "clase": "ahorro-futuro", "q": "december: how much did i stash"}
+{"id": "O2A-en-Fahorro-futuro3", "lang": "en", "libro": "S2a", "clase": "ahorro-futuro", "q": "xmas gifts how much will they be"}
+{"id": "O2A-en-Fahorro-futuro4", "lang": "en", "libro": "S3a", "clase": "ahorro-futuro", "q": "how much should i save"}
+{"id": "O2A-en-Fahorro-futuro5", "lang": "en", "libro": "S1a", "clase": "ahorro-futuro", "q": "what do i do on new years"}
+{"id": "O2B-es-pagado1", "lang": "es", "libro": "N2a", "clase": "pagado", "q": "No me acuerdo si este mes ya cumplí con el teléfono, ¿me sacas de la duda?", "clave": ["¿Ya pagué el teléfono?"]}
+{"id": "O2B-es-pagado2", "lang": "es", "libro": "N3a", "clase": "pagado", "q": "Antes de pagarlo dos veces, dime si el agua ya está cubierto", "clave": ["¿Ya pagué el agua?"]}
+{"id": "O2B-es-pagado3", "lang": "es", "libro": "N4a", "clase": "pagado", "q": "¿Tengo todavía encima el teléfono o ya me lo quité?", "clave": ["¿Ya pagué el teléfono?"]}
+{"id": "O2B-es-pagado4", "lang": "es", "libro": "N1a", "clase": "pagado", "q": "Mira si aparece el pago de el internet de este mes", "clave": ["¿Ya pagué el internet?"]}
+{"id": "O2B-es-pagado5", "lang": "es", "libro": "N3a", "clase": "pagado", "q": "¿Será que se me pasó Tonada?", "clave": ["¿Ya pagué Tonada?"]}
+{"id": "O2B-es-pagado6", "lang": "es", "libro": "N4a", "clase": "pagado", "q": "¿Ya puedo olvidarme de Tonada hasta el mes que viene?", "clave": ["¿Ya pagué Tonada?"]}
+{"id": "O2B-es-exportar1", "lang": "es", "libro": "N3a", "clase": "exportar", "q": "El del banco me pide mis números en una hoja, ¿cómo los saco?", "clave": ["¿Cómo exporto mi libro?"]}
+{"id": "O2B-es-exportar2", "lang": "es", "libro": "N4a", "clase": "exportar", "q": "¿Hay manera de llevarme todo lo que he anotado aquí?", "clave": ["¿Cómo exporto mi libro?"]}
+{"id": "O2B-es-exportar3", "lang": "es", "libro": "N1a", "clase": "exportar", "q": "Me gustaría guardar mis registros en la computadora", "clave": ["¿Cómo exporto mi libro?"]}
+{"id": "O2B-es-exportar4", "lang": "es", "libro": "N2a", "clase": "exportar", "q": "¿Cómo le paso mis cuentas a mi contador en un archivo?", "clave": ["¿Cómo exporto mi libro?"]}
+{"id": "O2B-es-exportar5", "lang": "es", "libro": "N4a", "clase": "exportar", "q": "Necesito tener impreso lo que gasté y gané", "clave": ["¿Cómo exporto mi libro?"]}
+{"id": "O2B-es-exportar6", "lang": "es", "libro": "N1a", "clase": "exportar", "q": "¿Se puede convertir mi libro en un documento?", "clave": ["¿Cómo exporto mi libro?"]}
+{"id": "O2B-es-disponible1", "lang": "es", "libro": "N4a", "clase": "disponible", "q": "Una vez que aparte lo de los recibos, ¿qué me toca a mí?", "clave": ["¿Cuánto puedo gastar este mes?"]}
+{"id": "O2B-es-disponible2", "lang": "es", "libro": "N1a", "clase": "disponible", "q": "¿Hasta dónde puedo estirar el gasto sin quedarme corto este mes?", "clave": ["¿Cuánto puedo gastar este mes?"]}
+{"id": "O2B-es-disponible3", "lang": "es", "libro": "N2a", "clase": "disponible", "q": "De lo que tengo, ¿qué parte puedo usar sin remordimiento?", "clave": ["¿Cuánto puedo gastar este mes?"]}
+{"id": "O2B-es-disponible4", "lang": "es", "libro": "N3a", "clase": "disponible", "q": "¿Cuánto dinero me queda suelto para lo que falta del mes?", "clave": ["¿Cuánto puedo gastar este mes?"]}
+{"id": "O2B-es-disponible5", "lang": "es", "libro": "N1a", "clase": "disponible", "q": "Ya con todo cubierto, ¿me queda algo para darme un gusto?", "clave": ["¿Cuánto puedo gastar este mes?"]}
+{"id": "O2B-es-disponible6", "lang": "es", "libro": "N2a", "clase": "disponible", "q": "¿Con cuánto cuento de verdad de aquí al 28?", "clave": ["¿Cuánto puedo gastar este mes?"]}
+{"id": "O2B-es-ahorro-futuro1", "lang": "es", "libro": "N3a", "clase": "ahorro-futuro", "q": "Guardando como hasta ahora, ¿con qué me encuentro el 31 de diciembre?", "clave": ["¿Cuánto tendré apartado en diciembre?"]}
+{"id": "O2B-es-ahorro-futuro2", "lang": "es", "libro": "N4a", "clase": "ahorro-futuro", "q": "¿Qué tan gordo va a estar mi ahorro cuando se acabe el año?", "clave": ["¿Cuánto tendré apartado en diciembre?"]}
+{"id": "O2B-es-ahorro-futuro3", "lang": "es", "libro": "N1a", "clase": "ahorro-futuro", "q": "Si no aflojo con lo que aparto, ¿dónde estaré para Navidad?", "clave": ["¿Cuánto tendré apartado en diciembre?"]}
+{"id": "O2B-es-ahorro-futuro4", "lang": "es", "libro": "N2a", "clase": "ahorro-futuro", "q": "Hazme la cuenta de lo que voy a tener guardado al acabar el año", "clave": ["¿Cuánto tendré apartado en diciembre?"]}
+{"id": "O2B-es-ahorro-futuro5", "lang": "es", "libro": "N4a", "clase": "ahorro-futuro", "q": "¿Hasta dónde va a crecer lo apartado de aquí a diciembre?", "clave": ["¿Cuánto tendré apartado en diciembre?"]}
+{"id": "O2B-es-ahorro-futuro6", "lang": "es", "libro": "N1a", "clase": "ahorro-futuro", "q": "Cuando llegue el año nuevo, ¿cuánto habré logrado ahorrar?", "clave": ["¿Cuánto tendré apartado en diciembre?"]}
+{"id": "O2B-es-Fpagado1", "lang": "es", "libro": "N2a", "clase": "pagado", "q": "Si este mes no pago el teléfono, ¿qué me puede pasar?"}
+{"id": "O2B-es-Fpagado2", "lang": "es", "libro": "N3a", "clase": "pagado", "q": "¿Por qué el agua me sale distinto cada mes?"}
+{"id": "O2B-es-Fpagado3", "lang": "es", "libro": "N4a", "clase": "pagado", "q": "Mi hermano dice que él paga el teléfono de su casa"}
+{"id": "O2B-es-Fpagado4", "lang": "es", "libro": "N1a", "clase": "pagado", "q": "¿Me conviene pagar el internet por adelantado?"}
+{"id": "O2B-es-Fpagado5", "lang": "es", "libro": "N3a", "clase": "pagado", "q": "¿Quién me puede ayudar a bajar Tonada?"}
+{"id": "O2B-es-Fexportar1", "lang": "es", "libro": "N1a", "clase": "exportar", "q": "¿Dónde se guardan mis cuentas y quién las puede leer?"}
+{"id": "O2B-es-Fexportar2", "lang": "es", "libro": "N2a", "clase": "exportar", "q": "Quiero traer aquí lo que tengo en una hoja vieja"}
+{"id": "O2B-es-Fexportar3", "lang": "es", "libro": "N3a", "clase": "exportar", "q": "¿Me puedes explicar qué es un archivo CSV?"}
+{"id": "O2B-es-Fexportar4", "lang": "es", "libro": "N4a", "clase": "exportar", "q": "El documento que me dio el banco está mal"}
+{"id": "O2B-es-Fexportar5", "lang": "es", "libro": "N2a", "clase": "exportar", "q": "Quiero cerrar mi perfil y que no quede nada"}
+{"id": "O2B-es-Fdisponible1", "lang": "es", "libro": "N2a", "clase": "disponible", "q": "Si gasto 300 hoy, ¿cuánto me quedaría?"}
+{"id": "O2B-es-Fdisponible2", "lang": "es", "libro": "N3a", "clase": "disponible", "q": "¿Cuánto me quedó libre el mes pasado?"}
+{"id": "O2B-es-Fdisponible3", "lang": "es", "libro": "N4a", "clase": "disponible", "q": "¿Cuánto cupo me queda en la tarjeta?"}
+{"id": "O2B-es-Fdisponible4", "lang": "es", "libro": "N1a", "clase": "disponible", "q": "¿Queda algún lugar disponible para mañana?"}
+{"id": "O2B-es-Fdisponible5", "lang": "es", "libro": "N3a", "clase": "disponible", "q": "¿Mi dinero daría para un carro más nuevo?"}
+{"id": "O2B-es-Fahorro-futuro1", "lang": "es", "libro": "N1a", "clase": "ahorro-futuro", "q": "¿Cuánto tendría que apartar cada mes para llegar a diciembre con 2000?"}
+{"id": "O2B-es-Fahorro-futuro2", "lang": "es", "libro": "N2a", "clase": "ahorro-futuro", "q": "¿En qué mes habré juntado para el viaje?"}
+{"id": "O2B-es-Fahorro-futuro3", "lang": "es", "libro": "N3a", "clase": "ahorro-futuro", "q": "De enero a hoy, ¿cuánto he logrado guardar?"}
+{"id": "O2B-es-Fahorro-futuro4", "lang": "es", "libro": "N4a", "clase": "ahorro-futuro", "q": "¿Cuánto voy a deber cuando acabe el año?"}
+{"id": "O2B-es-Fahorro-futuro5", "lang": "es", "libro": "N2a", "clase": "ahorro-futuro", "q": "¿Vale la pena ahorrar en dólares?"}
+{"id": "O2B-en-pagado1", "lang": "en", "libro": "S2a", "clase": "pagado", "q": "I can't remember if I've squared the phone away this month, can you clear that up?", "clave": ["Did I already pay the phone?"]}
+{"id": "O2B-en-pagado2", "lang": "en", "libro": "S3a", "clase": "pagado", "q": "Before I pay it again, tell me if the phone is already covered", "clave": ["Did I already pay the phone?"]}
+{"id": "O2B-en-pagado3", "lang": "en", "libro": "S4a", "clase": "pagado", "q": "Is the water still hanging over me or did I get rid of it?", "clave": ["Did I already pay the water?"]}
+{"id": "O2B-en-pagado4", "lang": "en", "libro": "S1a", "clase": "pagado", "q": "See if this month's payment for the internet shows up", "clave": ["Did I already pay the internet?"]}
+{"id": "O2B-en-pagado5", "lang": "en", "libro": "S3a", "clase": "pagado", "q": "Could it be that I missed Tonada?", "clave": ["Did I already pay Tonada?"]}
+{"id": "O2B-en-pagado6", "lang": "en", "libro": "S4a", "clase": "pagado", "q": "Can I forget about Tonada until next month?", "clave": ["Did I already pay Tonada?"]}
+{"id": "O2B-en-exportar1", "lang": "en", "libro": "S3a", "clase": "exportar", "q": "The bank guy wants my numbers on a sheet, how do I get them out?", "clave": ["How do I export my book?"]}
+{"id": "O2B-en-exportar2", "lang": "en", "libro": "S4a", "clase": "exportar", "q": "Is there a way to take everything I've logged here with me?", "clave": ["How do I export my book?"]}
+{"id": "O2B-en-exportar3", "lang": "en", "libro": "S1a", "clase": "exportar", "q": "I'd like to keep my records on my computer", "clave": ["How do I export my book?"]}
+{"id": "O2B-en-exportar4", "lang": "en", "libro": "S2a", "clase": "exportar", "q": "How do I pass my accounts to my accountant in a file?", "clave": ["How do I export my book?"]}
+{"id": "O2B-en-exportar5", "lang": "en", "libro": "S4a", "clase": "exportar", "q": "I need what I spent and earned printed out", "clave": ["How do I export my book?"]}
+{"id": "O2B-en-exportar6", "lang": "en", "libro": "S1a", "clase": "exportar", "q": "Can my book be turned into a document?", "clave": ["How do I export my book?"]}
+{"id": "O2B-en-disponible1", "lang": "en", "libro": "S4a", "clase": "disponible", "q": "Once I've put the bills aside, what's in it for me?", "clave": ["How much can I spend this month?"]}
+{"id": "O2B-en-disponible2", "lang": "en", "libro": "S1a", "clase": "disponible", "q": "How far can I stretch my spending without coming up short this month?", "clave": ["How much can I spend this month?"]}
+{"id": "O2B-en-disponible3", "lang": "en", "libro": "S2a", "clase": "disponible", "q": "Of what I have, what part can I use guilt-free?", "clave": ["How much can I spend this month?"]}
+{"id": "O2B-en-disponible4", "lang": "en", "libro": "S3a", "clase": "disponible", "q": "How much loose money do I have for what's left of the month?", "clave": ["How much can I spend this month?"]}
+{"id": "O2B-en-disponible5", "lang": "en", "libro": "S1a", "clase": "disponible", "q": "With everything covered, is there something left to treat myself?", "clave": ["How much can I spend this month?"]}
+{"id": "O2B-en-disponible6", "lang": "en", "libro": "S2a", "clase": "disponible", "q": "How much do I really have to go on from here to the 28th?", "clave": ["How much can I spend this month?"]}
+{"id": "O2B-en-ahorro-futuro1", "lang": "en", "libro": "S3a", "clase": "ahorro-futuro", "q": "Putting money away like I have been, what do I find on December 31?", "clave": ["How much will I have set aside by December?"]}
+{"id": "O2B-en-ahorro-futuro2", "lang": "en", "libro": "S4a", "clase": "ahorro-futuro", "q": "How fat will my savings be when the year runs out?", "clave": ["How much will I have set aside by December?"]}
+{"id": "O2B-en-ahorro-futuro3", "lang": "en", "libro": "S1a", "clase": "ahorro-futuro", "q": "If I don't ease up on what I set aside, where will I be by Christmas?", "clave": ["How much will I have set aside by December?"]}
+{"id": "O2B-en-ahorro-futuro4", "lang": "en", "libro": "S2a", "clase": "ahorro-futuro", "q": "Work out for me what I'll have tucked away when the year is done", "clave": ["How much will I have set aside by December?"]}
+{"id": "O2B-en-ahorro-futuro5", "lang": "en", "libro": "S4a", "clase": "ahorro-futuro", "q": "How far will what I've set aside grow between now and December?", "clave": ["How much will I have set aside by December?"]}
+{"id": "O2B-en-ahorro-futuro6", "lang": "en", "libro": "S1a", "clase": "ahorro-futuro", "q": "When the new year comes, how much will I have managed to save?", "clave": ["How much will I have set aside by December?"]}
+{"id": "O2B-en-Fpagado1", "lang": "en", "libro": "S2a", "clase": "pagado", "q": "If I don't pay the phone this month, what could happen to me?"}
+{"id": "O2B-en-Fpagado2", "lang": "en", "libro": "S3a", "clase": "pagado", "q": "Why does the phone come out different each month?"}
+{"id": "O2B-en-Fpagado3", "lang": "en", "libro": "S4a", "clase": "pagado", "q": "My brother says he pays the water at his place"}
+{"id": "O2B-en-Fpagado4", "lang": "en", "libro": "S1a", "clase": "pagado", "q": "Is it smart to pay the internet in advance?"}
+{"id": "O2B-en-Fpagado5", "lang": "en", "libro": "S3a", "clase": "pagado", "q": "Who can help me bring Tonada down?"}
+{"id": "O2B-en-Fexportar1", "lang": "en", "libro": "S1a", "clase": "exportar", "q": "Where are my accounts kept and who can read them?"}
+{"id": "O2B-en-Fexportar2", "lang": "en", "libro": "S2a", "clase": "exportar", "q": "I want to bring in what I have on an old sheet"}
+{"id": "O2B-en-Fexportar3", "lang": "en", "libro": "S3a", "clase": "exportar", "q": "Can you explain to me what a CSV file is?"}
+{"id": "O2B-en-Fexportar4", "lang": "en", "libro": "S4a", "clase": "exportar", "q": "The document the bank gave me is wrong"}
+{"id": "O2B-en-Fexportar5", "lang": "en", "libro": "S2a", "clase": "exportar", "q": "I want to close my profile and leave nothing behind"}
+{"id": "O2B-en-Fdisponible1", "lang": "en", "libro": "S2a", "clase": "disponible", "q": "If I spend 300 today, how much would I have left?"}
+{"id": "O2B-en-Fdisponible2", "lang": "en", "libro": "S3a", "clase": "disponible", "q": "How much did I have left over last month?"}
+{"id": "O2B-en-Fdisponible3", "lang": "en", "libro": "S4a", "clase": "disponible", "q": "How much room is left on my card?"}
+{"id": "O2B-en-Fdisponible4", "lang": "en", "libro": "S1a", "clase": "disponible", "q": "Is there any spot available for tomorrow?"}
+{"id": "O2B-en-Fdisponible5", "lang": "en", "libro": "S3a", "clase": "disponible", "q": "Would my money stretch to a newer car?"}
+{"id": "O2B-en-Fahorro-futuro1", "lang": "en", "libro": "S1a", "clase": "ahorro-futuro", "q": "How much would I have to set aside each month to reach December with 2000?"}
+{"id": "O2B-en-Fahorro-futuro2", "lang": "en", "libro": "S2a", "clase": "ahorro-futuro", "q": "In which month will I have gathered enough for the trip?"}
+{"id": "O2B-en-Fahorro-futuro3", "lang": "en", "libro": "S3a", "clase": "ahorro-futuro", "q": "How much have I saved so far this year?"}
+{"id": "O2B-en-Fahorro-futuro4", "lang": "en", "libro": "S4a", "clase": "ahorro-futuro", "q": "How much will I owe when the year is over?"}
+{"id": "O2B-en-Fahorro-futuro5", "lang": "en", "libro": "S2a", "clase": "ahorro-futuro", "q": "Is it worth saving in dollars?"}

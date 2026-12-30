@@ -1,0 +1,352 @@
+{"id":"LL2-es-001","lang":"es","libro":"N2a","clase":"pagado","forma":"¿le cumplí a {C} este mes?","q":"¿le cumplí a Tonada este mes?","clave":["¿Ya pagué Tonada?"]}
+{"id":"LL2-es-002","lang":"es","libro":"N3a","clase":"pagado","forma":"¿{C} ya salió de la lista?","q":"¿el internet ya salió de la lista?","clave":["¿Ya pagué el internet?"]}
+{"id":"LL2-es-003","lang":"es","libro":"N4a","clase":"pagado","forma":"¿ya me sacudí {C} de este mes?","q":"¿ya me sacudí el alquiler de este mes?","clave":["¿Ya pagué el alquiler?"]}
+{"id":"LL2-es-004","lang":"es","libro":"N2a","clase":"pagado","forma":"dime si {C} está al día","q":"dime si el alquiler está al día","clave":["¿Ya pagué el alquiler?"]}
+{"id":"LL2-es-005","lang":"es","libro":"N3a","clase":"pagado","forma":"fíjate si {C} ya se fue de mi cuenta","q":"fíjate si el internet ya se fue de mi cuenta","clave":["¿Ya pagué el internet?"]}
+{"id":"LL2-es-007","lang":"es","libro":"N1a","clase":"pagado","forma":"¿liquidé {C}?","q":"¿liquidé el alquiler?","clave":["¿Ya pagué el alquiler?"]}
+{"id":"LL2-es-008","lang":"es","libro":"N3a","clase":"pagado","forma":"{C}, ¿listo o pendiente?","q":"El internet, ¿listo o pendiente?","clave":["¿Ya pagué el internet?"]}
+{"id":"LL2-es-009","lang":"es","libro":"N4a","clase":"pagado","forma":"¿ya solté lo de {C}?","q":"¿ya solté lo del alquiler?","clave":["¿Ya pagué el alquiler?"]}
+{"id":"LL2-es-010","lang":"es","libro":"N1a","clase":"pagado","forma":"no recuerdo si cancelé {C}, ¿lo hice?","q":"no recuerdo si cancelé el alquiler, ¿lo hice?","clave":["¿Ya pagué el alquiler?"]}
+{"id":"LL2-es-011","lang":"es","libro":"N2a","clase":"pagado","forma":"oye, ¿{C} ya entró en los gastos de este mes?","q":"oye, ¿Tonada ya entró en los gastos de este mes?","clave":["¿Ya pagué Tonada?"]}
+{"id":"LL2-es-012","lang":"es","libro":"N4a","clase":"pagado","forma":"¿sigue abierto {C}?","q":"¿sigue abierto Tonada?","clave":["¿Ya pagué Tonada?"]}
+{"id":"LL2-es-013","lang":"es","libro":"N1a","clase":"pagado","forma":"¿está pendiente todavía {C}?","q":"¿está pendiente todavíal alquiler?","clave":["¿Ya pagué el alquiler?"]}
+{"id":"LL2-es-014","lang":"es","libro":"N2a","clase":"pagado","forma":"¿quedé a mano con {C}?","q":"¿quedé a mano con el alquiler?","clave":["¿Ya pagué el alquiler?"]}
+{"id":"LL2-es-019","lang":"es","libro":"N4a","clase":"pagado","forma":"¿todavía me toca pagar {C}?","q":"¿todavía me toca pagar el alquiler?","clave":["¿Ya pagué el alquiler?"]}
+{"id":"LL2-es-020","lang":"es","libro":"N2a","clase":"pagado","forma":"¿se cobró ya {C}?","q":"¿se cobró ya el alquiler?","clave":["¿Ya pagué el alquiler?"]}
+{"id":"LL2-es-021","lang":"es","libro":"N3a","clase":"pagado","forma":"¿ya le puse la plata a {C}?","q":"¿ya le puse la plata a Vidora?","clave":["¿Ya pagué Vidora?"]}
+{"id":"LL2-es-022","lang":"es","libro":"N4a","clase":"pagado","forma":"¿ya tacho {C}?","q":"¿ya tacho Tonada?","clave":["¿Ya pagué Tonada?"]}
+{"id":"LL2-es-023","lang":"es","libro":"N1a","clase":"pagado","forma":"¿pasó el pago de {C}?","q":"¿pasó el pago de Tonada?","clave":["¿Ya pagué Tonada?"]}
+{"id":"LL2-es-024","lang":"es","libro":"N3a","clase":"pagado","forma":"¿tengo resuelto {C}?","q":"¿tengo resuelto Vidora?","clave":["¿Ya pagué Vidora?"]}
+{"id":"LL2-es-025","lang":"es","libro":"N4a","clase":"pagado","forma":"¿ya le transferí a {C} lo de este mes?","q":"¿ya le transferí al alquiler lo de este mes?","clave":["¿Ya pagué el alquiler?"]}
+{"id":"LL2-es-026","lang":"es","libro":"N1a","clase":"pagado","forma":"¿cuándo me toca {C}?","q":"¿cuándo me toca Tonada?"}
+{"id":"LL2-es-028","lang":"es","libro":"N4a","clase":"pagado","forma":"quiero dejar {C}","q":"quiero dejar Tonada"}
+{"id":"LL2-es-029","lang":"es","libro":"N1a","clase":"pagado","forma":"¿vale la pena {C}?","q":"¿vale la pena Tonada?"}
+{"id":"LL2-es-030","lang":"es","libro":"N2a","clase":"pagado","forma":"¿por qué pago tanto por {C}?","q":"¿por qué pago tanto por el alquiler?"}
+{"id":"LL2-es-031","lang":"es","libro":"N3a","clase":"pagado","forma":"¿quién me recomendó {C}?","q":"¿quién me recomendó el alquiler?"}
+{"id":"LL2-es-032","lang":"es","libro":"N1a","clase":"pagado","forma":"no me funciona {C}","q":"no me funciona Tonada"}
+{"id":"LL2-es-033","lang":"es","libro":"N2a","clase":"pagado","forma":"¿puedo atrasar {C} una semana?","q":"¿puedo atrasar Tonada una semana?"}
+{"id":"LL2-es-034","lang":"es","libro":"N3a","clase":"pagado","forma":"¿hay algo más barato que {C}?","q":"¿hay algo más barato que el alquiler?"}
+{"id":"LL2-es-036","lang":"es","libro":"N2a","clase":"pagado","forma":"¿{C} tiene descuento para estudiantes?","q":"¿el alquiler tiene descuento para estudiantes?"}
+{"id":"LL2-es-037","lang":"es","libro":"N3a","clase":"pagado","forma":"mi vecina no ha pagado {C}","q":"mi vecina no ha pagado el alquiler"}
+{"id":"LL2-es-038","lang":"es","libro":"N4a","clase":"pagado","forma":"¿qué pasa si me corto {C}?","q":"¿qué pasa si me corto Tonada?"}
+{"id":"LL2-es-039","lang":"es","libro":"N1a","clase":"pagado","forma":"recuérdame {C} el viernes","q":"recuérdame el internet el viernes"}
+{"id":"LL2-es-040","lang":"es","libro":"N3a","clase":"pagado","forma":"¿cuánto llevo pagado en {C} desde siempre?","q":"¿cuánto llevo pagado en el alquiler desde siempre?"}
+{"id":"LL2-es-041","lang":"es","libro":"N4a","clase":"pagado","forma":"¿dónde reclamo por {C}?","q":"¿dónde reclamo por el alquiler?"}
+{"id":"LL2-es-042","lang":"es","libro":"N1a","clase":"pagado","forma":"¿se puede negociar {C}?","q":"¿se puede negociar el internet?"}
+{"id":"LL2-es-043","lang":"es","libro":"N2a","clase":"pagado","forma":"¿ya arreglaron {C} en el barrio?","q":"¿ya arreglaron Tonada en el barrio?"}
+{"id":"LL2-es-044","lang":"es","libro":"N4a","clase":"pagado","forma":"¿ya volvió {C}?","q":"¿ya volvió Tonada?"}
+{"id":"LL2-es-045","lang":"es","libro":"N1a","clase":"pagado","forma":"¿pagué de más por {C}?","q":"¿pagué de más por el internet?"}
+{"id":"LL2-es-048","lang":"es","libro":"N1a","clase":"pagado","forma":"¿es normal lo que me cuesta {C}?","q":"¿es normal lo que me cuesta el internet?"}
+{"id":"LL2-es-049","lang":"es","libro":"N2a","clase":"pagado","forma":"¿cambio {C} por otra cosa?","q":"¿cambio Tonada por otra cosa?"}
+{"id":"LL2-es-050","lang":"es","libro":"N3a","clase":"pagado","forma":"¿ya llamaste a {C}?","q":"¿ya llamaste al agua?"}
+{"id":"LL2-es-051","lang":"es","libro":"N4a","clase":"exportar","forma":"¿cómo hago una copia de mis cuentas?","q":"¿cómo hago una copia de mis cuentas?","clave":["¿Cómo exporto mi libro?"]}
+{"id":"LL2-es-052","lang":"es","libro":"N2a","clase":"exportar","forma":"quiero pasar el libro a una hoja de cálculo","q":"quiero pasar el libro a una hoja de cálculo","clave":["¿Cómo exporto mi libro?"]}
+{"id":"LL2-es-053","lang":"es","libro":"N3a","clase":"exportar","forma":"¿puedo descargar mis movimientos?","q":"¿puedo descargar mis movimientos?","clave":["¿Cómo exporto mi libro?"]}
+{"id":"LL2-es-054","lang":"es","libro":"N4a","clase":"exportar","forma":"necesito un archivo con todos mis gastos","q":"necesito un archivo con todos mis gastos","clave":["¿Cómo exporto mi libro?"]}
+{"id":"LL2-es-055","lang":"es","libro":"N1a","clase":"exportar","forma":"¿cómo me llevo mis datos a otro lado?","q":"¿cómo me llevo mis datos a otro lado?","clave":["¿Cómo exporto mi libro?"]}
+{"id":"LL2-es-056","lang":"es","libro":"N3a","clase":"exportar","forma":"bájame todo a un documento","q":"bájame todo a un documento","clave":["¿Cómo exporto mi libro?"]}
+{"id":"LL2-es-057","lang":"es","libro":"N4a","clase":"exportar","forma":"¿hay forma de tener esto en papel?","q":"¿hay forma de tener esto en papel?","clave":["¿Cómo exporto mi libro?"]}
+{"id":"LL2-es-058","lang":"es","libro":"N1a","clase":"exportar","forma":"¿dónde está el botón para descargar?","q":"¿dónde está el botón para descargar?","clave":["¿Cómo exporto mi libro?"]}
+{"id":"LL2-es-059","lang":"es","libro":"N2a","clase":"exportar","forma":"quiero respaldar mis cuentas","q":"quiero respaldar mis cuentas","clave":["¿Cómo exporto mi libro?"]}
+{"id":"LL2-es-060","lang":"es","libro":"N4a","clase":"exportar","forma":"¿me das mis movimientos en excel?","q":"¿me das mis movimientos en excel?","clave":["¿Cómo exporto mi libro?"]}
+{"id":"LL2-es-061","lang":"es","libro":"N1a","clase":"exportar","forma":"mi contadora quiere ver mis cuentas, ¿cómo se las mando?","q":"mi contadora quiere ver mis cuentas, ¿cómo se las mando?","clave":["¿Cómo exporto mi libro?"]}
+{"id":"LL2-es-062","lang":"es","libro":"N2a","clase":"exportar","forma":"¿puedo mandarme el libro al correo?","q":"¿puedo mandarme el libro al correo?","clave":["¿Cómo exporto mi libro?"]}
+{"id":"LL2-es-063","lang":"es","libro":"N3a","clase":"exportar","forma":"sácame un pdf del mes","q":"sácame un pdf del mes","clave":["¿Cómo exporto mi libro?"]}
+{"id":"LL2-es-064","lang":"es","libro":"N1a","clase":"exportar","forma":"¿se pueden imprimir las cuentas?","q":"¿se pueden imprimir las cuentas?","clave":["¿Cómo exporto mi libro?"]}
+{"id":"LL2-es-065","lang":"es","libro":"N2a","clase":"exportar","forma":"¿cómo guardo todo esto fuera de la app?","q":"¿cómo guardo todo esto fuera de la app?","clave":["¿Cómo exporto mi libro?"]}
+{"id":"LL2-es-066","lang":"es","libro":"N3a","clase":"exportar","forma":"quiero tener mi historial en un archivo","q":"quiero tener mi historial en un archivo","clave":["¿Cómo exporto mi libro?"]}
+{"id":"LL2-es-067","lang":"es","libro":"N4a","clase":"exportar","forma":"¿cómo extraigo la información?","q":"¿cómo extraigo la información?","clave":["¿Cómo exporto mi libro?"]}
+{"id":"LL2-es-068","lang":"es","libro":"N2a","clase":"exportar","forma":"pásame los datos a una tabla","q":"pásame los datos a una tabla","clave":["¿Cómo exporto mi libro?"]}
+{"id":"LL2-es-069","lang":"es","libro":"N3a","clase":"exportar","forma":"¿puedo bajar el historial completo?","q":"¿puedo bajar el historial completo?","clave":["¿Cómo exporto mi libro?"]}
+{"id":"LL2-es-070","lang":"es","libro":"N4a","clase":"exportar","forma":"¿cómo saco un reporte para imprimir?","q":"¿cómo saco un reporte para imprimir?","clave":["¿Cómo exporto mi libro?"]}
+{"id":"LL2-es-071","lang":"es","libro":"N1a","clase":"exportar","forma":"necesito entregar mis cuentas en un archivo","q":"necesito entregar mis cuentas en un archivo","clave":["¿Cómo exporto mi libro?"]}
+{"id":"LL2-es-072","lang":"es","libro":"N3a","clase":"exportar","forma":"¿sale en csv?","q":"¿sale en csv?","clave":["¿Cómo exporto mi libro?"]}
+{"id":"LL2-es-073","lang":"es","libro":"N4a","clase":"exportar","forma":"¿cómo comparto el libro con mi pareja en un documento?","q":"¿cómo comparto el libro con mi pareja en un documento?","clave":["¿Cómo exporto mi libro?"]}
+{"id":"LL2-es-074","lang":"es","libro":"N1a","clase":"exportar","forma":"quiero una copia de seguridad","q":"quiero una copia de seguridad","clave":["¿Cómo exporto mi libro?"]}
+{"id":"LL2-es-075","lang":"es","libro":"N2a","clase":"exportar","forma":"¿cómo genero un archivo con mis registros?","q":"¿cómo genero un archivo con mis registros?","clave":["¿Cómo exporto mi libro?"]}
+{"id":"LL2-es-076","lang":"es","libro":"N4a","clase":"exportar","forma":"¿cómo imprimo una foto?","q":"¿cómo imprimo una foto?"}
+{"id":"LL2-es-077","lang":"es","libro":"N1a","clase":"exportar","forma":"¿cuánto cuesta imprimir un libro?","q":"¿cuánto cuesta imprimir un libro?"}
+{"id":"LL2-es-078","lang":"es","libro":"N2a","clase":"exportar","forma":"¿dónde descargo la app de música?","q":"¿dónde descargo la app de música?"}
+{"id":"LL2-es-079","lang":"es","libro":"N3a","clase":"exportar","forma":"quiero descargar un juego","q":"quiero descargar un juego"}
+{"id":"LL2-es-080","lang":"es","libro":"N1a","clase":"exportar","forma":"¿qué es una hoja de cálculo?","q":"¿qué es una hoja de cálculo?"}
+{"id":"LL2-es-081","lang":"es","libro":"N2a","clase":"exportar","forma":"¿cómo borro mis movimientos?","q":"¿cómo borro mis movimientos?"}
+{"id":"LL2-es-082","lang":"es","libro":"N3a","clase":"exportar","forma":"¿cómo subo un archivo de mi banco?","q":"¿cómo subo un archivo de mi banco?"}
+{"id":"LL2-es-083","lang":"es","libro":"N4a","clase":"exportar","forma":"se me perdió el documento de identidad","q":"se me perdió el documento de identidad"}
+{"id":"LL2-es-084","lang":"es","libro":"N2a","clase":"exportar","forma":"¿quién puede ver mi libro?","q":"¿quién puede ver mi libro?"}
+{"id":"LL2-es-085","lang":"es","libro":"N3a","clase":"exportar","forma":"¿cómo copio y pego?","q":"¿cómo copio y pego?"}
+{"id":"LL2-es-086","lang":"es","libro":"N4a","clase":"exportar","forma":"¿cómo cambio mi correo?","q":"¿cómo cambio mi correo?"}
+{"id":"LL2-es-087","lang":"es","libro":"N1a","clase":"exportar","forma":"el pdf que me mandaron no abre","q":"el pdf que me mandaron no abre"}
+{"id":"LL2-es-088","lang":"es","libro":"N3a","clase":"exportar","forma":"¿me prestas un libro?","q":"¿me prestas un libro?"}
+{"id":"LL2-es-089","lang":"es","libro":"N4a","clase":"exportar","forma":"recomiéndame un libro de finanzas","q":"recomiéndame un libro de finanzas"}
+{"id":"LL2-es-090","lang":"es","libro":"N1a","clase":"exportar","forma":"¿cómo escribo un reporte?","q":"¿cómo escribo un reporte?"}
+{"id":"LL2-es-091","lang":"es","libro":"N2a","clase":"exportar","forma":"me robaron los datos del teléfono","q":"me robaron los datos del teléfono"}
+{"id":"LL2-es-092","lang":"es","libro":"N4a","clase":"exportar","forma":"¿cuántos datos me quedan en el plan?","q":"¿cuántos datos me quedan en el plan?"}
+{"id":"LL2-es-093","lang":"es","libro":"N1a","clase":"exportar","forma":"¿puedo exportar café a Europa?","q":"¿puedo exportar café a Europa?"}
+{"id":"LL2-es-094","lang":"es","libro":"N2a","clase":"exportar","forma":"¿cómo archivo una demanda?","q":"¿cómo archivo una demanda?"}
+{"id":"LL2-es-095","lang":"es","libro":"N3a","clase":"exportar","forma":"no quiero guardar nada","q":"no quiero guardar nada"}
+{"id":"LL2-es-096","lang":"es","libro":"N1a","clase":"exportar","forma":"¿cómo saco la visa?","q":"¿cómo saco la visa?"}
+{"id":"LL2-es-097","lang":"es","libro":"N2a","clase":"exportar","forma":"¿cómo saco una mancha?","q":"¿cómo saco una mancha?"}
+{"id":"LL2-es-098","lang":"es","libro":"N3a","clase":"exportar","forma":"¿cómo comparto el internet del teléfono?","q":"¿cómo comparto el internet del teléfono?"}
+{"id":"LL2-es-099","lang":"es","libro":"N4a","clase":"exportar","forma":"quiero sacar plata del cajero","q":"quiero sacar plata del cajero"}
+{"id":"LL2-es-100","lang":"es","libro":"N2a","clase":"exportar","forma":"¿qué copia de llave necesito?","q":"¿qué copia de llave necesito?"}
+{"id":"LL2-es-101","lang":"es","libro":"N3a","clase":"disponible","forma":"¿cuánto me puedo dar el lujo de gastar todavía?","q":"¿cuánto me puedo dar el lujo de gastar todavía?","clave":["¿Cuánto puedo gastar este mes?"]}
+{"id":"LL2-es-102","lang":"es","libro":"N4a","clase":"disponible","forma":"¿qué me sobra después de las cuentas fijas?","q":"¿qué me sobra después de las cuentas fijas?","clave":["¿Cuánto puedo gastar este mes?"]}
+{"id":"LL2-es-103","lang":"es","libro":"N1a","clase":"disponible","forma":"¿con cuánta plata libre ando?","q":"¿con cuánta plata libre ando?","clave":["¿Cuánto puedo gastar este mes?"]}
+{"id":"LL2-es-104","lang":"es","libro":"N3a","clase":"disponible","forma":"¿cuánto tengo para gastar tranquilo?","q":"¿cuánto tengo para gastar tranquilo?","clave":["¿Cuánto puedo gastar este mes?"]}
+{"id":"LL2-es-105","lang":"es","libro":"N4a","clase":"disponible","forma":"¿cuánto es mío de verdad después de los recibos?","q":"¿cuánto es mío de verdad después de los recibos?","clave":["¿Cuánto puedo gastar este mes?"]}
+{"id":"LL2-es-106","lang":"es","libro":"N1a","clase":"disponible","forma":"¿qué margen tengo de aquí a que acabe el mes?","q":"¿qué margen tengo de aquí a que acabe el mes?","clave":["¿Cuánto puedo gastar este mes?"]}
+{"id":"LL2-es-107","lang":"es","libro":"N2a","clase":"disponible","forma":"¿cuánto puedo usar sin meterme en líos?","q":"¿cuánto puedo usar sin meterme en líos?","clave":["¿Cuánto puedo gastar este mes?"]}
+{"id":"LL2-es-108","lang":"es","libro":"N4a","clase":"disponible","forma":"¿cuánto queda para gastos libres?","q":"¿cuánto queda para gastos libres?","clave":["¿Cuánto puedo gastar este mes?"]}
+{"id":"LL2-es-109","lang":"es","libro":"N1a","clase":"disponible","forma":"quitando los pagos que vienen, ¿con cuánto me quedo?","q":"quitando los pagos que vienen, ¿con cuánto me quedo?","clave":["¿Cuánto puedo gastar este mes?"]}
+{"id":"LL2-es-110","lang":"es","libro":"N2a","clase":"disponible","forma":"¿tengo espacio para gastar más este mes?","q":"¿tengo espacio para gastar más este mes?","clave":["¿Cuánto puedo gastar este mes?"]}
+{"id":"LL2-es-112","lang":"es","libro":"N1a","clase":"disponible","forma":"dime cuánto me queda para moverme","q":"dime cuánto me queda para moverme","clave":["¿Cuánto puedo gastar este mes?"]}
+{"id":"LL2-es-113","lang":"es","libro":"N2a","clase":"disponible","forma":"¿cuánta plata me queda para mis gustos?","q":"¿cuánta plata me queda para mis gustos?","clave":["¿Cuánto puedo gastar este mes?"]}
+{"id":"LL2-es-114","lang":"es","libro":"N3a","clase":"disponible","forma":"¿qué tengo disponible?","q":"¿qué tengo disponible?","clave":["¿Cuánto puedo gastar este mes?"]}
+{"id":"LL2-es-115","lang":"es","libro":"N4a","clase":"disponible","forma":"¿cuánto me resta para gastar?","q":"¿cuánto me resta para gastar?","clave":["¿Cuánto puedo gastar este mes?"]}
+{"id":"LL2-es-116","lang":"es","libro":"N2a","clase":"disponible","forma":"¿cuánto puedo gastarme sin tocar lo de los recibos?","q":"¿cuánto puedo gastarme sin tocar lo de los recibos?","clave":["¿Cuánto puedo gastar este mes?"]}
+{"id":"LL2-es-117","lang":"es","libro":"N3a","clase":"disponible","forma":"¿cuál es mi saldo libre del mes?","q":"¿cuál es mi saldo libre del mes?","clave":["¿Cuánto puedo gastar este mes?"]}
+{"id":"LL2-es-118","lang":"es","libro":"N4a","clase":"disponible","forma":"¿cuánto aire me queda este mes?","q":"¿cuánto aire me queda este mes?","clave":["¿Cuánto puedo gastar este mes?"]}
+{"id":"LL2-es-120","lang":"es","libro":"N3a","clase":"disponible","forma":"ya pagado lo fijo, ¿cuánto hay?","q":"ya pagado lo fijo, ¿cuánto hay?","clave":["¿Cuánto puedo gastar este mes?"]}
+{"id":"LL2-es-122","lang":"es","libro":"N1a","clase":"disponible","forma":"¿cuánto hay para el resto del mes?","q":"¿cuánto hay para el resto del mes?","clave":["¿Cuánto puedo gastar este mes?"]}
+{"id":"LL2-es-123","lang":"es","libro":"N2a","clase":"disponible","forma":"¿cuánto dinero libre me queda?","q":"¿cuánto dinero libre me queda?","clave":["¿Cuánto puedo gastar este mes?"]}
+{"id":"LL2-es-124","lang":"es","libro":"N4a","clase":"disponible","forma":"¿qué puedo gastar de aquí a fin de mes?","q":"¿qué puedo gastar de aquí a fin de mes?","clave":["¿Cuánto puedo gastar este mes?"]}
+{"id":"LL2-es-125","lang":"es","libro":"N1a","clase":"disponible","forma":"¿cuánto me queda pa' vivir este mes?","q":"¿cuánto me queda pa' vivir este mes?","clave":["¿Cuánto puedo gastar este mes?"]}
+{"id":"LL2-es-127","lang":"es","libro":"N3a","clase":"disponible","forma":"¿hay mesas disponibles?","q":"¿hay mesas disponibles?"}
+{"id":"LL2-es-128","lang":"es","libro":"N1a","clase":"disponible","forma":"¿cuánto espacio queda en el teléfono?","q":"¿cuánto espacio queda en el teléfono?"}
+{"id":"LL2-es-129","lang":"es","libro":"N2a","clase":"disponible","forma":"¿cuánto me queda de vacaciones?","q":"¿cuánto me queda de vacaciones?"}
+{"id":"LL2-es-131","lang":"es","libro":"N4a","clase":"disponible","forma":"¿me alcanza para una moto?","q":"¿me alcanza para una moto?"}
+{"id":"LL2-es-133","lang":"es","libro":"N3a","clase":"disponible","forma":"¿cuánto le queda a mi mamá para gastar?","q":"¿cuánto le queda a mi mamá para gastar?"}
+{"id":"LL2-es-134","lang":"es","libro":"N4a","clase":"disponible","forma":"¿puedo gastar 80 hoy?","q":"¿puedo gastar 80 hoy?"}
+{"id":"LL2-es-135","lang":"es","libro":"N1a","clase":"disponible","forma":"¿cuánto debería gastar una familia al mes?","q":"¿cuánto debería gastar una familia al mes?"}
+{"id":"LL2-es-137","lang":"es","libro":"N4a","clase":"disponible","forma":"¿qué me queda mejor, el rojo o el azul?","q":"¿qué me queda mejor, el rojo o el azul?"}
+{"id":"LL2-es-138","lang":"es","libro":"N1a","clase":"disponible","forma":"¿cuánta comida sobra?","q":"¿cuánta comida sobra?"}
+{"id":"LL2-es-141","lang":"es","libro":"N1a","clase":"disponible","forma":"¿tengo la tarde libre?","q":"¿tengo la tarde libre?"}
+{"id":"LL2-es-142","lang":"es","libro":"N2a","clase":"disponible","forma":"¿cuánto me sobró el año pasado?","q":"¿cuánto me sobró el año pasado?"}
+{"id":"LL2-es-143","lang":"es","libro":"N3a","clase":"disponible","forma":"¿cuánto gasté de más?","q":"¿cuánto gasté de más?"}
+{"id":"LL2-es-144","lang":"es","libro":"N1a","clase":"disponible","forma":"¿qué margen dejo en la hoja?","q":"¿qué margen dejo en la hoja?"}
+{"id":"LL2-es-145","lang":"es","libro":"N2a","clase":"disponible","forma":"no me queda paciencia","q":"no me queda paciencia"}
+{"id":"LL2-es-146","lang":"es","libro":"N3a","clase":"disponible","forma":"estoy sin aire","q":"estoy sin aire"}
+{"id":"LL2-es-148","lang":"es","libro":"N2a","clase":"disponible","forma":"¿cuánta tarjeta me queda?","q":"¿cuánta tarjeta me queda?"}
+{"id":"LL2-es-149","lang":"es","libro":"N3a","clase":"disponible","forma":"¿puedo gastar menos en luz?","q":"¿puedo gastar menos en luz?"}
+{"id":"LL2-es-150","lang":"es","libro":"N4a","clase":"disponible","forma":"¿cuánto puedo prestarle a mi primo?","q":"¿cuánto puedo prestarle a mi primo?"}
+{"id":"LL2-es-151","lang":"es","libro":"N1a","clase":"ahorro-futuro","forma":"¿cuánto voy a haber ahorrado a fin de año?","q":"¿cuánto voy a haber ahorrado a fin de año?","clave":["¿Cuánto tendré apartado en diciembre?"]}
+{"id":"LL2-es-152","lang":"es","libro":"N3a","clase":"ahorro-futuro","forma":"¿con cuánto ahorro cierro el año?","q":"¿con cuánto ahorro cierro el año?","clave":["¿Cuánto tendré apartado en diciembre?"]}
+{"id":"LL2-es-153","lang":"es","libro":"N4a","clase":"ahorro-futuro","forma":"¿cuánto tendré guardado cuando llegue diciembre?","q":"¿cuánto tendré guardado cuando llegue diciembre?","clave":["¿Cuánto tendré apartado en diciembre?"]}
+{"id":"LL2-es-154","lang":"es","libro":"N1a","clase":"ahorro-futuro","forma":"a este ritmo, ¿cuánto junto para diciembre?","q":"a este ritmo, ¿cuánto junto para diciembre?","clave":["¿Cuánto tendré apartado en diciembre?"]}
+{"id":"LL2-es-155","lang":"es","libro":"N2a","clase":"ahorro-futuro","forma":"¿a cuánto va a llegar mi ahorro este año?","q":"¿a cuánto va a llegar mi ahorro este año?","clave":["¿Cuánto tendré apartado en diciembre?"]}
+{"id":"LL2-es-156","lang":"es","libro":"N4a","clase":"ahorro-futuro","forma":"¿cuánto ahorro tendré al terminar el año?","q":"¿cuánto ahorro tendré al terminar el año?","clave":["¿Cuánto tendré apartado en diciembre?"]}
+{"id":"LL2-es-157","lang":"es","libro":"N1a","clase":"ahorro-futuro","forma":"si sigo guardando lo mismo, ¿cuánto tengo en diciembre?","q":"si sigo guardando lo mismo, ¿cuánto tengo en diciembre?","clave":["¿Cuánto tendré apartado en diciembre?"]}
+{"id":"LL2-es-158","lang":"es","libro":"N2a","clase":"ahorro-futuro","forma":"estima mis ahorros para fin de año","q":"estima mis ahorros para fin de año","clave":["¿Cuánto tendré apartado en diciembre?"]}
+{"id":"LL2-es-159","lang":"es","libro":"N3a","clase":"ahorro-futuro","forma":"calcula lo que tendré ahorrado en diciembre","q":"calcula lo que tendré ahorrado en diciembre","clave":["¿Cuánto tendré apartado en diciembre?"]}
+{"id":"LL2-es-161","lang":"es","libro":"N2a","clase":"ahorro-futuro","forma":"¿qué ahorro me espera en diciembre?","q":"¿qué ahorro me espera en diciembre?","clave":["¿Cuánto tendré apartado en diciembre?"]}
+{"id":"LL2-es-162","lang":"es","libro":"N3a","clase":"ahorro-futuro","forma":"¿cuánto acumulo de aquí a fin de año?","q":"¿cuánto acumulo de aquí a fin de año?","clave":["¿Cuánto tendré apartado en diciembre?"]}
+{"id":"LL2-es-163","lang":"es","libro":"N4a","clase":"ahorro-futuro","forma":"¿en cuánto va a estar mi alcancía en diciembre?","q":"¿en cuánto va a estar mi alcancía en diciembre?","clave":["¿Cuánto tendré apartado en diciembre?"]}
+{"id":"LL2-es-164","lang":"es","libro":"N2a","clase":"ahorro-futuro","forma":"¿cuánta plata guardada tendré en año nuevo?","q":"¿cuánta plata guardada tendré en año nuevo?","clave":["¿Cuánto tendré apartado en diciembre?"]}
+{"id":"LL2-es-165","lang":"es","libro":"N3a","clase":"ahorro-futuro","forma":"¿cómo se ven mis ahorros para diciembre?","q":"¿cómo se ven mis ahorros para diciembre?","clave":["¿Cuánto tendré apartado en diciembre?"]}
+{"id":"LL2-es-166","lang":"es","libro":"N4a","clase":"ahorro-futuro","forma":"manteniendo el paso, ¿cuánto habré guardado este año?","q":"manteniendo el paso, ¿cuánto habré guardado este año?","clave":["¿Cuánto tendré apartado en diciembre?"]}
+{"id":"LL2-es-167","lang":"es","libro":"N1a","clase":"ahorro-futuro","forma":"¿cuánto alcanzaré a ahorrar antes de que acabe el año?","q":"¿cuánto alcanzaré a ahorrar antes de que acabe el año?","clave":["¿Cuánto tendré apartado en diciembre?"]}
+{"id":"LL2-es-168","lang":"es","libro":"N3a","clase":"ahorro-futuro","forma":"¿cuánto crecerá mi ahorro hasta diciembre?","q":"¿cuánto crecerá mi ahorro hasta diciembre?","clave":["¿Cuánto tendré apartado en diciembre?"]}
+{"id":"LL2-es-169","lang":"es","libro":"N4a","clase":"ahorro-futuro","forma":"¿cuál sería mi ahorro al cierre del año?","q":"¿cuál sería mi ahorro al cierre del año?","clave":["¿Cuánto tendré apartado en diciembre?"]}
+{"id":"LL2-es-170","lang":"es","libro":"N1a","clase":"ahorro-futuro","forma":"¿cuánto voy a tener juntado para las fiestas?","q":"¿cuánto voy a tener juntado para las fiestas?","clave":["¿Cuánto tendré apartado en diciembre?"]}
+{"id":"LL2-es-171","lang":"es","libro":"N2a","clase":"ahorro-futuro","forma":"dime con cuánto guardado llego a diciembre","q":"dime con cuánto guardado llego a diciembre","clave":["¿Cuánto tendré apartado en diciembre?"]}
+{"id":"LL2-es-172","lang":"es","libro":"N4a","clase":"ahorro-futuro","forma":"¿voy a llegar a diciembre con cuánto ahorrado?","q":"¿voy a llegar a diciembre con cuánto ahorrado?","clave":["¿Cuánto tendré apartado en diciembre?"]}
+{"id":"LL2-es-173","lang":"es","libro":"N1a","clase":"ahorro-futuro","forma":"pronóstico de mi ahorro a fin de año","q":"pronóstico de mi ahorro a fin de año","clave":["¿Cuánto tendré apartado en diciembre?"]}
+{"id":"LL2-es-174","lang":"es","libro":"N2a","clase":"ahorro-futuro","forma":"¿a cuánto suben mis ahorros de aquí a diciembre?","q":"¿a cuánto suben mis ahorros de aquí a diciembre?","clave":["¿Cuánto tendré apartado en diciembre?"]}
+{"id":"LL2-es-175","lang":"es","libro":"N3a","clase":"ahorro-futuro","forma":"¿cuánto tendría guardado en navidad si no cambio nada?","q":"¿cuánto tendría guardado en navidad si no cambio nada?","clave":["¿Cuánto tendré apartado en diciembre?"]}
+{"id":"LL2-es-179","lang":"es","libro":"N4a","clase":"ahorro-futuro","forma":"¿cuánto debería ahorrar para diciembre?","q":"¿cuánto debería ahorrar para diciembre?"}
+{"id":"LL2-es-180","lang":"es","libro":"N2a","clase":"ahorro-futuro","forma":"¿qué hago para ahorrar más?","q":"¿qué hago para ahorrar más?"}
+{"id":"LL2-es-183","lang":"es","libro":"N1a","clase":"ahorro-futuro","forma":"¿cuánto va a costar la cena de navidad?","q":"¿cuánto va a costar la cena de navidad?"}
+{"id":"LL2-es-184","lang":"es","libro":"N3a","clase":"ahorro-futuro","forma":"¿dónde paso el año nuevo?","q":"¿dónde paso el año nuevo?"}
+{"id":"LL2-es-185","lang":"es","libro":"N4a","clase":"ahorro-futuro","forma":"¿cuánto voy a pesar en diciembre?","q":"¿cuánto voy a pesar en diciembre?"}
+{"id":"LL2-es-186","lang":"es","libro":"N1a","clase":"ahorro-futuro","forma":"¿cuánto ahorra mi hermana?","q":"¿cuánto ahorra mi hermana?"}
+{"id":"LL2-es-187","lang":"es","libro":"N2a","clase":"ahorro-futuro","forma":"¿cómo ahorro agua?","q":"¿cómo ahorro agua?"}
+{"id":"LL2-es-188","lang":"es","libro":"N4a","clase":"ahorro-futuro","forma":"¿cuánto me van a pagar de aguinaldo?","q":"¿cuánto me van a pagar de aguinaldo?"}
+{"id":"LL2-es-189","lang":"es","libro":"N1a","clase":"ahorro-futuro","forma":"¿cuánto ganaré este año?","q":"¿cuánto ganaré este año?"}
+{"id":"LL2-es-190","lang":"es","libro":"N2a","clase":"ahorro-futuro","forma":"¿cuánto deberé en diciembre?","q":"¿cuánto deberé en diciembre?"}
+{"id":"LL2-es-191","lang":"es","libro":"N3a","clase":"ahorro-futuro","forma":"¿ahorro más que antes?","q":"¿ahorro más que antes?"}
+{"id":"LL2-es-193","lang":"es","libro":"N2a","clase":"ahorro-futuro","forma":"¿a qué hora cierran el 31?","q":"¿a qué hora cierran el 31?"}
+{"id":"LL2-es-194","lang":"es","libro":"N3a","clase":"ahorro-futuro","forma":"¿habrá fiesta en diciembre?","q":"¿habrá fiesta en diciembre?"}
+{"id":"LL2-es-195","lang":"es","libro":"N4a","clase":"ahorro-futuro","forma":"¿cuánto guardo este mes?","q":"¿cuánto guardo este mes?"}
+{"id":"LL2-es-196","lang":"es","libro":"N2a","clase":"ahorro-futuro","forma":"¿saqué algo de mis ahorros?","q":"¿saqué algo de mis ahorros?"}
+{"id":"LL2-es-198","lang":"es","libro":"N4a","clase":"ahorro-futuro","forma":"¿lloverá en navidad?","q":"¿lloverá en navidad?"}
+{"id":"LL2-es-199","lang":"es","libro":"N1a","clase":"ahorro-futuro","forma":"¿conviene un plazo fijo?","q":"¿conviene un plazo fijo?"}
+{"id":"LL2-es-200","lang":"es","libro":"N3a","clase":"ahorro-futuro","forma":"rompí mi alcancía","q":"rompí mi alcancía"}
+{"id":"LL2-en-001","lang":"en","libro":"S2a","clase":"pagado","forma":"did I take care of {C} this month?","q":"did I take care of Tonada this month?","clave":["Did I already pay Tonada?"]}
+{"id":"LL2-en-002","lang":"en","libro":"S3a","clase":"pagado","forma":"is {C} off the list?","q":"is the internet off the list?","clave":["Did I already pay the internet?"]}
+{"id":"LL2-en-003","lang":"en","libro":"S4a","clase":"pagado","forma":"have I gotten rid of {C} for this month?","q":"have I gotten rid of the rent for this month?","clave":["Did I already pay the rent?"]}
+{"id":"LL2-en-004","lang":"en","libro":"S2a","clase":"pagado","forma":"tell me if {C} is up to date","q":"tell me if the rent is up to date","clave":["Did I already pay the rent?"]}
+{"id":"LL2-en-005","lang":"en","libro":"S3a","clase":"pagado","forma":"look and see if {C} already left my account","q":"look and see if the internet already left my account","clave":["Did I already pay the internet?"]}
+{"id":"LL2-en-006","lang":"en","libro":"S4a","clase":"pagado","forma":"is {C} settled up?","q":"is Tonada settled up?","clave":["Did I already pay Tonada?"]}
+{"id":"LL2-en-007","lang":"en","libro":"S1a","clase":"pagado","forma":"did I clear {C}?","q":"did I clear the rent?","clave":["Did I already pay the rent?"]}
+{"id":"LL2-en-008","lang":"en","libro":"S3a","clase":"pagado","forma":"{C}, done or pending?","q":"The internet, done or pending?","clave":["Did I already pay the internet?"]}
+{"id":"LL2-en-009","lang":"en","libro":"S4a","clase":"pagado","forma":"did I send off the money for {C}?","q":"did I send off the money for the rent?","clave":["Did I already pay the rent?"]}
+{"id":"LL2-en-010","lang":"en","libro":"S1a","clase":"pagado","forma":"I don't recall if I paid {C}, did I?","q":"I don't recall if I paid the rent, did I?","clave":["Did I already pay the rent?"]}
+{"id":"LL2-en-011","lang":"en","libro":"S2a","clase":"pagado","forma":"hey, has {C} hit this month's spending yet?","q":"hey, has Tonada hit this month's spending yet?","clave":["Did I already pay Tonada?"]}
+{"id":"LL2-en-012","lang":"en","libro":"S4a","clase":"pagado","forma":"is {C} still open?","q":"is Tonada still open?","clave":["Did I already pay Tonada?"]}
+{"id":"LL2-en-014","lang":"en","libro":"S2a","clase":"pagado","forma":"am I square with {C}?","q":"am I square with the rent?","clave":["Did I already pay the rent?"]}
+{"id":"LL2-en-015","lang":"en","libro":"S3a","clase":"pagado","forma":"check whether I covered {C}","q":"check whether I covered Vidora","clave":["Did I already pay Vidora?"]}
+{"id":"LL2-en-016","lang":"en","libro":"S1a","clase":"pagado","forma":"did I make the payment for {C}?","q":"did I make the payment for the rent?","clave":["Did I already pay the rent?"]}
+{"id":"LL2-en-017","lang":"en","libro":"S2a","clase":"pagado","forma":"{C} went out already?","q":"Tonada went out already?","clave":["Did I already pay Tonada?"]}
+{"id":"LL2-en-018","lang":"en","libro":"S3a","clase":"pagado","forma":"am I missing {C} this month?","q":"am I missing Vidora this month?","clave":["Did I already pay Vidora?"]}
+{"id":"LL2-en-019","lang":"en","libro":"S4a","clase":"pagado","forma":"do I still have {C} to pay?","q":"do I still have the rent to pay?","clave":["Did I already pay the rent?"]}
+{"id":"LL2-en-020","lang":"en","libro":"S2a","clase":"pagado","forma":"did {C} get charged yet?","q":"did the rent get charged yet?","clave":["Did I already pay the rent?"]}
+{"id":"LL2-en-021","lang":"en","libro":"S3a","clase":"pagado","forma":"did I put the money into {C} already?","q":"did I put the money into Vidora already?","clave":["Did I already pay Vidora?"]}
+{"id":"LL2-en-022","lang":"en","libro":"S4a","clase":"pagado","forma":"can I cross off {C}?","q":"can I cross off Tonada?","clave":["Did I already pay Tonada?"]}
+{"id":"LL2-en-023","lang":"en","libro":"S1a","clase":"pagado","forma":"did the payment for {C} go through?","q":"did the payment for Tonada go through?","clave":["Did I already pay Tonada?"]}
+{"id":"LL2-en-024","lang":"en","libro":"S3a","clase":"pagado","forma":"have I got {C} handled?","q":"have I got Vidora handled?","clave":["Did I already pay Vidora?"]}
+{"id":"LL2-en-025","lang":"en","libro":"S4a","clase":"pagado","forma":"did I already transfer for {C} this month?","q":"did I already transfer for the rent this month?","clave":["Did I already pay the rent?"]}
+{"id":"LL2-en-026","lang":"en","libro":"S1a","clase":"pagado","forma":"when is {C} coming up?","q":"when is Tonada coming up?"}
+{"id":"LL2-en-028","lang":"en","libro":"S4a","clase":"pagado","forma":"I want to drop {C}","q":"I want to drop Tonada"}
+{"id":"LL2-en-029","lang":"en","libro":"S1a","clase":"pagado","forma":"is {C} worth it?","q":"is Tonada worth it?"}
+{"id":"LL2-en-030","lang":"en","libro":"S2a","clase":"pagado","forma":"why do I pay so much for {C}?","q":"why do I pay so much for the rent?"}
+{"id":"LL2-en-031","lang":"en","libro":"S3a","clase":"pagado","forma":"who recommended {C} to me?","q":"who recommended the rent to me?"}
+{"id":"LL2-en-032","lang":"en","libro":"S1a","clase":"pagado","forma":"{C} isn't working","q":"Tonada isn't working"}
+{"id":"LL2-en-033","lang":"en","libro":"S2a","clase":"pagado","forma":"can I push {C} back a week?","q":"can I push Tonada back a week?"}
+{"id":"LL2-en-034","lang":"en","libro":"S3a","clase":"pagado","forma":"is there anything cheaper than {C}?","q":"is there anything cheaper than the rent?"}
+{"id":"LL2-en-036","lang":"en","libro":"S2a","clase":"pagado","forma":"does {C} have a student discount?","q":"does the rent have a student discount?"}
+{"id":"LL2-en-037","lang":"en","libro":"S3a","clase":"pagado","forma":"my neighbor hasn't paid {C}","q":"my neighbor hasn't paid the rent"}
+{"id":"LL2-en-038","lang":"en","libro":"S4a","clase":"pagado","forma":"what happens if they cut off {C}?","q":"what happens if they cut off Tonada?"}
+{"id":"LL2-en-039","lang":"en","libro":"S1a","clase":"pagado","forma":"remind me about {C} on Friday","q":"remind me about the internet on Friday"}
+{"id":"LL2-en-040","lang":"en","libro":"S3a","clase":"pagado","forma":"how much have I ever paid for {C}?","q":"how much have I ever paid for the rent?"}
+{"id":"LL2-en-041","lang":"en","libro":"S4a","clase":"pagado","forma":"where do I complain about {C}?","q":"where do I complain about the rent?"}
+{"id":"LL2-en-042","lang":"en","libro":"S1a","clase":"pagado","forma":"can {C} be negotiated?","q":"can the internet be negotiated?"}
+{"id":"LL2-en-043","lang":"en","libro":"S2a","clase":"pagado","forma":"did they fix {C} in the neighborhood?","q":"did they fix Tonada in the neighborhood?"}
+{"id":"LL2-en-044","lang":"en","libro":"S4a","clase":"pagado","forma":"is {C} back on?","q":"is Tonada back on?"}
+{"id":"LL2-en-045","lang":"en","libro":"S1a","clase":"pagado","forma":"did I overpay for {C}?","q":"did I overpay for the internet?"}
+{"id":"LL2-en-047","lang":"en","libro":"S3a","clase":"pagado","forma":"which account did I pay {C} from?","q":"which account did I pay the phone from?"}
+{"id":"LL2-en-048","lang":"en","libro":"S1a","clase":"pagado","forma":"is what I pay for {C} normal?","q":"is what I pay for the internet normal?"}
+{"id":"LL2-en-049","lang":"en","libro":"S2a","clase":"pagado","forma":"should I swap {C} for something else?","q":"should I swap Tonada for something else?"}
+{"id":"LL2-en-050","lang":"en","libro":"S3a","clase":"pagado","forma":"did you call {C} yet?","q":"did you call the phone yet?"}
+{"id":"LL2-en-051","lang":"en","libro":"S4a","clase":"exportar","forma":"how do I make a copy of my accounts?","q":"how do I make a copy of my accounts?","clave":["How do I export my book?"]}
+{"id":"LL2-en-052","lang":"en","libro":"S2a","clase":"exportar","forma":"I want to move the book into a spreadsheet","q":"I want to move the book into a spreadsheet","clave":["How do I export my book?"]}
+{"id":"LL2-en-053","lang":"en","libro":"S3a","clase":"exportar","forma":"can I download my transactions?","q":"can I download my transactions?","clave":["How do I export my book?"]}
+{"id":"LL2-en-054","lang":"en","libro":"S4a","clase":"exportar","forma":"I need a file with all my expenses","q":"I need a file with all my expenses","clave":["How do I export my book?"]}
+{"id":"LL2-en-055","lang":"en","libro":"S1a","clase":"exportar","forma":"how do I take my data somewhere else?","q":"how do I take my data somewhere else?","clave":["How do I export my book?"]}
+{"id":"LL2-en-056","lang":"en","libro":"S3a","clase":"exportar","forma":"put everything into a document for me","q":"put everything into a document for me","clave":["How do I export my book?"]}
+{"id":"LL2-en-057","lang":"en","libro":"S4a","clase":"exportar","forma":"is there a way to have this on paper?","q":"is there a way to have this on paper?","clave":["How do I export my book?"]}
+{"id":"LL2-en-058","lang":"en","libro":"S1a","clase":"exportar","forma":"where's the download button?","q":"where's the download button?","clave":["How do I export my book?"]}
+{"id":"LL2-en-059","lang":"en","libro":"S2a","clase":"exportar","forma":"I want to back up my accounts","q":"I want to back up my accounts","clave":["How do I export my book?"]}
+{"id":"LL2-en-060","lang":"en","libro":"S4a","clase":"exportar","forma":"can you give me my transactions in excel?","q":"can you give me my transactions in excel?","clave":["How do I export my book?"]}
+{"id":"LL2-en-061","lang":"en","libro":"S1a","clase":"exportar","forma":"my accountant wants to see my accounts, how do I send them?","q":"my accountant wants to see my accounts, how do I send them?","clave":["How do I export my book?"]}
+{"id":"LL2-en-062","lang":"en","libro":"S2a","clase":"exportar","forma":"can I email the book to myself?","q":"can I email the book to myself?","clave":["How do I export my book?"]}
+{"id":"LL2-en-063","lang":"en","libro":"S3a","clase":"exportar","forma":"get me a pdf of the month","q":"get me a pdf of the month","clave":["How do I export my book?"]}
+{"id":"LL2-en-064","lang":"en","libro":"S1a","clase":"exportar","forma":"can the accounts be printed?","q":"can the accounts be printed?","clave":["How do I export my book?"]}
+{"id":"LL2-en-065","lang":"en","libro":"S2a","clase":"exportar","forma":"how do I store all this outside the app?","q":"how do I store all this outside the app?","clave":["How do I export my book?"]}
+{"id":"LL2-en-066","lang":"en","libro":"S3a","clase":"exportar","forma":"I want my history in a file","q":"I want my history in a file","clave":["How do I export my book?"]}
+{"id":"LL2-en-067","lang":"en","libro":"S4a","clase":"exportar","forma":"how do I extract the information?","q":"how do I extract the information?","clave":["How do I export my book?"]}
+{"id":"LL2-en-068","lang":"en","libro":"S2a","clase":"exportar","forma":"turn the data into a table for me","q":"turn the data into a table for me","clave":["How do I export my book?"]}
+{"id":"LL2-en-069","lang":"en","libro":"S3a","clase":"exportar","forma":"can I download the full history?","q":"can I download the full history?","clave":["How do I export my book?"]}
+{"id":"LL2-en-070","lang":"en","libro":"S4a","clase":"exportar","forma":"how do I get a printable report?","q":"how do I get a printable report?","clave":["How do I export my book?"]}
+{"id":"LL2-en-071","lang":"en","libro":"S1a","clase":"exportar","forma":"I have to hand in my accounts as a file","q":"I have to hand in my accounts as a file","clave":["How do I export my book?"]}
+{"id":"LL2-en-072","lang":"en","libro":"S3a","clase":"exportar","forma":"does it come out in csv?","q":"does it come out in csv?","clave":["How do I export my book?"]}
+{"id":"LL2-en-073","lang":"en","libro":"S4a","clase":"exportar","forma":"how do I share the book with my partner as a document?","q":"how do I share the book with my partner as a document?","clave":["How do I export my book?"]}
+{"id":"LL2-en-074","lang":"en","libro":"S1a","clase":"exportar","forma":"I want a backup","q":"I want a backup","clave":["How do I export my book?"]}
+{"id":"LL2-en-075","lang":"en","libro":"S2a","clase":"exportar","forma":"how do I generate a file with my records?","q":"how do I generate a file with my records?","clave":["How do I export my book?"]}
+{"id":"LL2-en-076","lang":"en","libro":"S4a","clase":"exportar","forma":"how do I print a photo?","q":"how do I print a photo?"}
+{"id":"LL2-en-077","lang":"en","libro":"S1a","clase":"exportar","forma":"how much does it cost to print a book?","q":"how much does it cost to print a book?"}
+{"id":"LL2-en-078","lang":"en","libro":"S2a","clase":"exportar","forma":"where do I download the music app?","q":"where do I download the music app?"}
+{"id":"LL2-en-079","lang":"en","libro":"S3a","clase":"exportar","forma":"I want to download a game","q":"I want to download a game"}
+{"id":"LL2-en-080","lang":"en","libro":"S1a","clase":"exportar","forma":"what is a spreadsheet?","q":"what is a spreadsheet?"}
+{"id":"LL2-en-081","lang":"en","libro":"S2a","clase":"exportar","forma":"how do I delete my transactions?","q":"how do I delete my transactions?"}
+{"id":"LL2-en-082","lang":"en","libro":"S3a","clase":"exportar","forma":"how do I upload a file from my bank?","q":"how do I upload a file from my bank?"}
+{"id":"LL2-en-083","lang":"en","libro":"S4a","clase":"exportar","forma":"I lost my ID document","q":"I lost my ID document"}
+{"id":"LL2-en-084","lang":"en","libro":"S2a","clase":"exportar","forma":"who can see my book?","q":"who can see my book?"}
+{"id":"LL2-en-085","lang":"en","libro":"S3a","clase":"exportar","forma":"how do I copy and paste?","q":"how do I copy and paste?"}
+{"id":"LL2-en-086","lang":"en","libro":"S4a","clase":"exportar","forma":"how do I change my email?","q":"how do I change my email?"}
+{"id":"LL2-en-087","lang":"en","libro":"S1a","clase":"exportar","forma":"the pdf they sent me won't open","q":"the pdf they sent me won't open"}
+{"id":"LL2-en-088","lang":"en","libro":"S3a","clase":"exportar","forma":"can you lend me a book?","q":"can you lend me a book?"}
+{"id":"LL2-en-089","lang":"en","libro":"S4a","clase":"exportar","forma":"recommend me a finance book","q":"recommend me a finance book"}
+{"id":"LL2-en-090","lang":"en","libro":"S1a","clase":"exportar","forma":"how do I write a report?","q":"how do I write a report?"}
+{"id":"LL2-en-091","lang":"en","libro":"S2a","clase":"exportar","forma":"my phone data got stolen","q":"my phone data got stolen"}
+{"id":"LL2-en-092","lang":"en","libro":"S4a","clase":"exportar","forma":"how much data is left on my plan?","q":"how much data is left on my plan?"}
+{"id":"LL2-en-093","lang":"en","libro":"S1a","clase":"exportar","forma":"can I export coffee to Europe?","q":"can I export coffee to Europe?"}
+{"id":"LL2-en-094","lang":"en","libro":"S2a","clase":"exportar","forma":"how do I file a lawsuit?","q":"how do I file a lawsuit?"}
+{"id":"LL2-en-095","lang":"en","libro":"S3a","clase":"exportar","forma":"I don't want to save anything","q":"I don't want to save anything"}
+{"id":"LL2-en-096","lang":"en","libro":"S1a","clase":"exportar","forma":"how do I get a visa?","q":"how do I get a visa?"}
+{"id":"LL2-en-097","lang":"en","libro":"S2a","clase":"exportar","forma":"how do I get a stain out?","q":"how do I get a stain out?"}
+{"id":"LL2-en-098","lang":"en","libro":"S3a","clase":"exportar","forma":"how do I share my phone's internet?","q":"how do I share my phone's internet?"}
+{"id":"LL2-en-099","lang":"en","libro":"S4a","clase":"exportar","forma":"I want to take cash from the ATM","q":"I want to take cash from the ATM"}
+{"id":"LL2-en-100","lang":"en","libro":"S2a","clase":"exportar","forma":"which key copy do I need?","q":"which key copy do I need?"}
+{"id":"LL2-en-101","lang":"en","libro":"S3a","clase":"disponible","forma":"how much can I still afford to spend?","q":"how much can I still afford to spend?","clave":["How much can I spend this month?"]}
+{"id":"LL2-en-102","lang":"en","libro":"S4a","clase":"disponible","forma":"what do I have over after the fixed bills?","q":"what do I have over after the fixed bills?","clave":["How much can I spend this month?"]}
+{"id":"LL2-en-103","lang":"en","libro":"S1a","clase":"disponible","forma":"how much free cash am I walking around with?","q":"how much free cash am I walking around with?","clave":["How much can I spend this month?"]}
+{"id":"LL2-en-104","lang":"en","libro":"S3a","clase":"disponible","forma":"how much do I have to spend with peace of mind?","q":"how much do I have to spend with peace of mind?","clave":["How much can I spend this month?"]}
+{"id":"LL2-en-105","lang":"en","libro":"S4a","clase":"disponible","forma":"how much is truly mine after the bills?","q":"how much is truly mine after the bills?","clave":["How much can I spend this month?"]}
+{"id":"LL2-en-106","lang":"en","libro":"S1a","clase":"disponible","forma":"what margin do I have until the month is up?","q":"what margin do I have until the month is up?","clave":["How much can I spend this month?"]}
+{"id":"LL2-en-107","lang":"en","libro":"S2a","clase":"disponible","forma":"how much can I use without getting in trouble?","q":"how much can I use without getting in trouble?","clave":["How much can I spend this month?"]}
+{"id":"LL2-en-108","lang":"en","libro":"S4a","clase":"disponible","forma":"how much is left for free spending?","q":"how much is left for free spending?","clave":["How much can I spend this month?"]}
+{"id":"LL2-en-109","lang":"en","libro":"S1a","clase":"disponible","forma":"taking out the payments coming up, what am I left with?","q":"taking out the payments coming up, what am I left with?","clave":["How much can I spend this month?"]}
+{"id":"LL2-en-110","lang":"en","libro":"S2a","clase":"disponible","forma":"do I have room to spend more this month?","q":"do I have room to spend more this month?","clave":["How much can I spend this month?"]}
+{"id":"LL2-en-112","lang":"en","libro":"S1a","clase":"disponible","forma":"tell me how much I have left to work with","q":"tell me how much I have left to work with","clave":["How much can I spend this month?"]}
+{"id":"LL2-en-113","lang":"en","libro":"S2a","clase":"disponible","forma":"how much money do I have left for treats?","q":"how much money do I have left for treats?","clave":["How much can I spend this month?"]}
+{"id":"LL2-en-114","lang":"en","libro":"S3a","clase":"disponible","forma":"what do I have available?","q":"what do I have available?","clave":["How much can I spend this month?"]}
+{"id":"LL2-en-115","lang":"en","libro":"S4a","clase":"disponible","forma":"how much remains for me to spend?","q":"how much remains for me to spend?","clave":["How much can I spend this month?"]}
+{"id":"LL2-en-116","lang":"en","libro":"S2a","clase":"disponible","forma":"how much can I spend without touching the bill money?","q":"how much can I spend without touching the bill money?","clave":["How much can I spend this month?"]}
+{"id":"LL2-en-117","lang":"en","libro":"S3a","clase":"disponible","forma":"what's my free balance for the month?","q":"what's my free balance for the month?","clave":["How much can I spend this month?"]}
+{"id":"LL2-en-118","lang":"en","libro":"S4a","clase":"disponible","forma":"how much breathing room do I have this month?","q":"how much breathing room do I have this month?","clave":["How much can I spend this month?"]}
+{"id":"LL2-en-119","lang":"en","libro":"S1a","clase":"disponible","forma":"how much is at my disposal?","q":"how much is at my disposal?","clave":["How much can I spend this month?"]}
+{"id":"LL2-en-120","lang":"en","libro":"S3a","clase":"disponible","forma":"with the fixed stuff paid, how much is there?","q":"with the fixed stuff paid, how much is there?","clave":["How much can I spend this month?"]}
+{"id":"LL2-en-121","lang":"en","libro":"S4a","clase":"disponible","forma":"how much extra do I have to spend?","q":"how much extra do I have to spend?","clave":["How much can I spend this month?"]}
+{"id":"LL2-en-122","lang":"en","libro":"S1a","clase":"disponible","forma":"how much is there for the rest of the month?","q":"how much is there for the rest of the month?","clave":["How much can I spend this month?"]}
+{"id":"LL2-en-123","lang":"en","libro":"S2a","clase":"disponible","forma":"how much free money do I have left?","q":"how much free money do I have left?","clave":["How much can I spend this month?"]}
+{"id":"LL2-en-124","lang":"en","libro":"S4a","clase":"disponible","forma":"what can I spend from now to the end of the month?","q":"what can I spend from now to the end of the month?","clave":["How much can I spend this month?"]}
+{"id":"LL2-en-125","lang":"en","libro":"S1a","clase":"disponible","forma":"how much do I have left to live on this month?","q":"how much do I have left to live on this month?","clave":["How much can I spend this month?"]}
+{"id":"LL2-en-127","lang":"en","libro":"S3a","clase":"disponible","forma":"are there tables available?","q":"are there tables available?"}
+{"id":"LL2-en-128","lang":"en","libro":"S1a","clase":"disponible","forma":"how much space is left on my phone?","q":"how much space is left on my phone?"}
+{"id":"LL2-en-129","lang":"en","libro":"S2a","clase":"disponible","forma":"how much vacation do I have left?","q":"how much vacation do I have left?"}
+{"id":"LL2-en-130","lang":"en","libro":"S3a","clase":"disponible","forma":"how much did I have left in December?","q":"how much did I have left in December?"}
+{"id":"LL2-en-131","lang":"en","libro":"S4a","clase":"disponible","forma":"can I afford a motorcycle?","q":"can I afford a motorcycle?"}
+{"id":"LL2-en-133","lang":"en","libro":"S3a","clase":"disponible","forma":"how much does my mom have left to spend?","q":"how much does my mom have left to spend?"}
+{"id":"LL2-en-134","lang":"en","libro":"S4a","clase":"disponible","forma":"can I spend 80 today?","q":"can I spend 80 today?"}
+{"id":"LL2-en-135","lang":"en","libro":"S1a","clase":"disponible","forma":"how much should a family spend a month?","q":"how much should a family spend a month?"}
+{"id":"LL2-en-136","lang":"en","libro":"S3a","clase":"disponible","forma":"how much do I need to reach the goal?","q":"how much do I need to reach the goal?"}
+{"id":"LL2-en-137","lang":"en","libro":"S4a","clase":"disponible","forma":"what looks better on me, red or blue?","q":"what looks better on me, red or blue?"}
+{"id":"LL2-en-138","lang":"en","libro":"S1a","clase":"disponible","forma":"how much food is left over?","q":"how much food is left over?"}
+{"id":"LL2-en-141","lang":"en","libro":"S1a","clase":"disponible","forma":"is my afternoon free?","q":"is my afternoon free?"}
+{"id":"LL2-en-142","lang":"en","libro":"S2a","clase":"disponible","forma":"how much did I have left over last year?","q":"how much did I have left over last year?"}
+{"id":"LL2-en-143","lang":"en","libro":"S3a","clase":"disponible","forma":"how much did I overspend?","q":"how much did I overspend?"}
+{"id":"LL2-en-144","lang":"en","libro":"S1a","clase":"disponible","forma":"what margin do I leave on the page?","q":"what margin do I leave on the page?"}
+{"id":"LL2-en-145","lang":"en","libro":"S2a","clase":"disponible","forma":"I have no patience left","q":"I have no patience left"}
+{"id":"LL2-en-146","lang":"en","libro":"S3a","clase":"disponible","forma":"I'm out of breath","q":"I'm out of breath"}
+{"id":"LL2-en-148","lang":"en","libro":"S2a","clase":"disponible","forma":"how much credit is left on my card?","q":"how much credit is left on my card?"}
+{"id":"LL2-en-149","lang":"en","libro":"S3a","clase":"disponible","forma":"can I spend less on power?","q":"can I spend less on power?"}
+{"id":"LL2-en-150","lang":"en","libro":"S4a","clase":"disponible","forma":"how much can I lend my cousin?","q":"how much can I lend my cousin?"}
+{"id":"LL2-en-152","lang":"en","libro":"S3a","clase":"ahorro-futuro","forma":"how much savings do I close the year with?","q":"how much savings do I close the year with?","clave":["How much will I have set aside by December?"]}
+{"id":"LL2-en-153","lang":"en","libro":"S4a","clase":"ahorro-futuro","forma":"how much will I have stashed when December comes?","q":"how much will I have stashed when December comes?","clave":["How much will I have set aside by December?"]}
+{"id":"LL2-en-154","lang":"en","libro":"S1a","clase":"ahorro-futuro","forma":"at this pace, how much do I gather by December?","q":"at this pace, how much do I gather by December?","clave":["How much will I have set aside by December?"]}
+{"id":"LL2-en-155","lang":"en","libro":"S2a","clase":"ahorro-futuro","forma":"how high will my savings get this year?","q":"how high will my savings get this year?","clave":["How much will I have set aside by December?"]}
+{"id":"LL2-en-156","lang":"en","libro":"S4a","clase":"ahorro-futuro","forma":"how much savings will I have when the year ends?","q":"how much savings will I have when the year ends?","clave":["How much will I have set aside by December?"]}
+{"id":"LL2-en-157","lang":"en","libro":"S1a","clase":"ahorro-futuro","forma":"if I keep putting away the same, how much do I have in December?","q":"if I keep putting away the same, how much do I have in December?","clave":["How much will I have set aside by December?"]}
+{"id":"LL2-en-158","lang":"en","libro":"S2a","clase":"ahorro-futuro","forma":"estimate my savings for the end of the year","q":"estimate my savings for the end of the year","clave":["How much will I have set aside by December?"]}
+{"id":"LL2-en-159","lang":"en","libro":"S3a","clase":"ahorro-futuro","forma":"calculate what I'll have saved in December","q":"calculate what I'll have saved in December","clave":["How much will I have set aside by December?"]}
+{"id":"LL2-en-160","lang":"en","libro":"S1a","clase":"ahorro-futuro","forma":"how much will I have set aside for Christmas?","q":"how much will I have set aside for Christmas?","clave":["How much will I have set aside by December?"]}
+{"id":"LL2-en-161","lang":"en","libro":"S2a","clase":"ahorro-futuro","forma":"what savings are waiting for me in December?","q":"what savings are waiting for me in December?","clave":["How much will I have set aside by December?"]}
+{"id":"LL2-en-162","lang":"en","libro":"S3a","clase":"ahorro-futuro","forma":"how much do I build up between now and year end?","q":"how much do I build up between now and year end?","clave":["How much will I have set aside by December?"]}
+{"id":"LL2-en-163","lang":"en","libro":"S4a","clase":"ahorro-futuro","forma":"how full will my piggy bank be in December?","q":"how full will my piggy bank be in December?","clave":["How much will I have set aside by December?"]}
+{"id":"LL2-en-164","lang":"en","libro":"S2a","clase":"ahorro-futuro","forma":"how much money will I have tucked away by New Year's?","q":"how much money will I have tucked away by New Year's?","clave":["How much will I have set aside by December?"]}
+{"id":"LL2-en-165","lang":"en","libro":"S3a","clase":"ahorro-futuro","forma":"how do my savings look for December?","q":"how do my savings look for December?","clave":["How much will I have set aside by December?"]}
+{"id":"LL2-en-166","lang":"en","libro":"S4a","clase":"ahorro-futuro","forma":"keeping this pace, how much will I have saved this year?","q":"keeping this pace, how much will I have saved this year?","clave":["How much will I have set aside by December?"]}
+{"id":"LL2-en-167","lang":"en","libro":"S1a","clase":"ahorro-futuro","forma":"how much will I manage to save before the year ends?","q":"how much will I manage to save before the year ends?","clave":["How much will I have set aside by December?"]}
+{"id":"LL2-en-168","lang":"en","libro":"S3a","clase":"ahorro-futuro","forma":"how much will my savings grow until December?","q":"how much will my savings grow until December?","clave":["How much will I have set aside by December?"]}
+{"id":"LL2-en-169","lang":"en","libro":"S4a","clase":"ahorro-futuro","forma":"what would my savings be at year's close?","q":"what would my savings be at year's close?","clave":["How much will I have set aside by December?"]}
+{"id":"LL2-en-170","lang":"en","libro":"S1a","clase":"ahorro-futuro","forma":"how much will I have gathered for the holidays?","q":"how much will I have gathered for the holidays?","clave":["How much will I have set aside by December?"]}
+{"id":"LL2-en-171","lang":"en","libro":"S2a","clase":"ahorro-futuro","forma":"tell me how much I'll have saved when I hit December","q":"tell me how much I'll have saved when I hit December","clave":["How much will I have set aside by December?"]}
+{"id":"LL2-en-172","lang":"en","libro":"S4a","clase":"ahorro-futuro","forma":"I'll get to December with how much saved?","q":"I'll get to December with how much saved?","clave":["How much will I have set aside by December?"]}
+{"id":"LL2-en-173","lang":"en","libro":"S1a","clase":"ahorro-futuro","forma":"forecast of my savings at year end","q":"forecast of my savings at year end","clave":["How much will I have set aside by December?"]}
+{"id":"LL2-en-174","lang":"en","libro":"S2a","clase":"ahorro-futuro","forma":"what do my savings climb to by December?","q":"what do my savings climb to by December?","clave":["How much will I have set aside by December?"]}
+{"id":"LL2-en-175","lang":"en","libro":"S3a","clase":"ahorro-futuro","forma":"how much would I have saved at Christmas if I change nothing?","q":"how much would I have saved at Christmas if I change nothing?","clave":["How much will I have set aside by December?"]}
+{"id":"LL2-en-180","lang":"en","libro":"S2a","clase":"ahorro-futuro","forma":"what do I do to save more?","q":"what do I do to save more?"}
+{"id":"LL2-en-183","lang":"en","libro":"S1a","clase":"ahorro-futuro","forma":"how much is Christmas dinner going to cost?","q":"how much is Christmas dinner going to cost?"}
+{"id":"LL2-en-184","lang":"en","libro":"S3a","clase":"ahorro-futuro","forma":"where am I spending New Year's?","q":"where am I spending New Year's?"}
+{"id":"LL2-en-185","lang":"en","libro":"S4a","clase":"ahorro-futuro","forma":"how much will I weigh in December?","q":"how much will I weigh in December?"}
+{"id":"LL2-en-186","lang":"en","libro":"S1a","clase":"ahorro-futuro","forma":"how much does my sister save?","q":"how much does my sister save?"}
+{"id":"LL2-en-188","lang":"en","libro":"S4a","clase":"ahorro-futuro","forma":"how big will my Christmas bonus be?","q":"how big will my Christmas bonus be?"}
+{"id":"LL2-en-189","lang":"en","libro":"S1a","clase":"ahorro-futuro","forma":"how much will I earn this year?","q":"how much will I earn this year?"}
+{"id":"LL2-en-191","lang":"en","libro":"S3a","clase":"ahorro-futuro","forma":"do I save more than before?","q":"do I save more than before?"}
+{"id":"LL2-en-193","lang":"en","libro":"S2a","clase":"ahorro-futuro","forma":"what time do they close on the 31st?","q":"what time do they close on the 31st?"}
+{"id":"LL2-en-194","lang":"en","libro":"S3a","clase":"ahorro-futuro","forma":"will there be a party in December?","q":"will there be a party in December?"}
+{"id":"LL2-en-195","lang":"en","libro":"S4a","clase":"ahorro-futuro","forma":"how much do I save this month?","q":"how much do I save this month?"}
+{"id":"LL2-en-196","lang":"en","libro":"S2a","clase":"ahorro-futuro","forma":"did I take anything out of my savings?","q":"did I take anything out of my savings?"}
+{"id":"LL2-en-198","lang":"en","libro":"S4a","clase":"ahorro-futuro","forma":"will it rain at Christmas?","q":"will it rain at Christmas?"}
+{"id":"LL2-en-199","lang":"en","libro":"S1a","clase":"ahorro-futuro","forma":"is a term deposit a good idea?","q":"is a term deposit a good idea?"}
+{"id":"LL2-en-200","lang":"en","libro":"S3a","clase":"ahorro-futuro","forma":"I broke my piggy bank","q":"I broke my piggy bank"}

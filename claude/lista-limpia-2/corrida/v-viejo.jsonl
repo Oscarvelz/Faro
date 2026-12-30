@@ -1,0 +1,176 @@
+{"id":"O2A-es-pagado1","v":{"de":"oido · pagado","r":{"kind":"answer","v":"Sí: «Agua» está pagado — C$260, el 2027-02-05."}}}
+{"id":"O2A-es-pagado2","v":{"de":"oido · pagado","r":{"kind":"answer","v":"Sí: «Vidora» está pagado — $14, el 2027-02-05."}}}
+{"id":"O2A-es-pagado3","v":{"de":"oido · pagado","r":{"kind":"answer","v":"Sí: «Tonada» está pagado — $6, el 2027-02-12."}}}
+{"id":"O2A-es-pagado4","v":{"de":"oido · pagado","r":{"kind":"answer","v":"Sí: «Vidora» está pagado — C$504, el 2027-02-05."}}}
+{"id":"O2A-es-pagado5","v":{"de":"oido · pagado","r":{"kind":"answer","v":"Todavía no: «Alquiler» sigue por pagar — $310, vence el 26 de febrero de 2027."}}}
+{"id":"O2A-es-pagado6","v":{"de":"oido · pagado","r":{"kind":"answer","v":"Todavía no: «Internet» sigue por pagar — $39, vence el 22 de febrero de 2027."}}}
+{"id":"O2A-es-exportar1","v":{"de":"motor","r":{"kind":null}}}
+{"id":"O2A-es-exportar2","v":{"de":"oido · exportar · faro-mismo","r":{"kind":"answer","v":"Eso vive en Arriba a la derecha, el panel de Exportar: es «Exportar», en el área de Ajustes. Ahí ves las mismas cifras que yo uso para responderte."}}}
+{"id":"O2A-es-exportar3","v":{"de":"oido · exportar · faro-mismo","r":{"kind":"answer","v":"Eso vive en Arriba a la derecha, el panel de Exportar: es «Exportar», en el área de Ajustes. Ahí ves las mismas cifras que yo uso para responderte."}}}
+{"id":"O2A-es-exportar4","v":{"de":"oido · exportar · faro-mismo","r":{"kind":"answer","v":"Eso vive en Arriba a la derecha, el panel de Exportar: es «Exportar», en el área de Ajustes. Ahí ves las mismas cifras que yo uso para responderte."}}}
+{"id":"O2A-es-exportar5","v":{"de":"motor","r":{"kind":null}}}
+{"id":"O2A-es-exportar6","v":{"de":"motor","r":{"kind":null}}}
+{"id":"O2A-es-disponible1","v":{"de":"motor","r":{"kind":"answer","v":"En total tienes $1,248: $1,248 en ahorros. Es el dinero que tu libro conoce como tuyo — no cuenta efectivo fuera del libro ni el valor de tus bienes. Sin contar lo que debes ($570), que es otra cuenta."}}}
+{"id":"O2A-es-disponible2","v":{"de":"oido · disponible · libre","r":{"kind":"answer","v":"Te quedan -C$10,122 para terminar el mes, ya con C$11,196 reservados y la resta del mes en C$1,074: entraron C$12,643 y salieron C$11,569. Esa queda es parte de tu total de C$31,816, con C$29,622 en ahorros y C$1,120 que te deben."}}}
+{"id":"O2A-es-disponible3","v":{"de":"oido · disponible · libre","r":{"kind":"answer","v":"Te quedan -C$7,465 para terminar el mes, ya con C$11,945 reservados y la resta del mes en C$4,480: entraron C$17,456 y salieron C$12,976. Esa queda es parte de tu total de C$33,228, con C$25,958 en ahorros y C$2,790 que te deben."}}}
+{"id":"O2A-es-disponible4","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"O2A-es-disponible5","v":{"de":"oido · disponible · libre","r":{"kind":"answer","v":"Te quedan -C$10,122 para terminar el mes, ya con C$11,196 reservados y la resta del mes en C$1,074: entraron C$12,643 y salieron C$11,569. Esa queda es parte de tu total de C$31,816, con C$29,622 en ahorros y C$1,120 que te deben."}}}
+{"id":"O2A-es-disponible6","v":{"de":"oido · disponible · libre","r":{"kind":"answer","v":"Te quedan -C$7,465 para terminar el mes, ya con C$11,945 reservados y la resta del mes en C$4,480: entraron C$17,456 y salieron C$12,976. Esa queda es parte de tu total de C$33,228, con C$25,958 en ahorros y C$2,790 que te deben."}}}
+{"id":"O2A-es-ahorro-futuro1","v":{"de":"motor","r":{"kind":"answer","v":"En ahorros tienes $968: $172 de emergencia, $472 de retiro y $324 de meta."}}}
+{"id":"O2A-es-ahorro-futuro2","v":{"de":"oido · ahorro-futuro","r":{"kind":"answer","v":"Para diciembre tendrías $2,080 en tus ahorros: hoy constan $1,248 y a tu ritmo medido de $83.20 al mes, el plazo suma $832 en 10 meses."}}}
+{"id":"O2A-es-ahorro-futuro3","v":{"de":"motor","r":{"kind":"answer","v":"En ahorros tienes C$29,622: C$5,262 de emergencia, C$14,811 de retiro, C$9,549 de meta."}}}
+{"id":"O2A-es-ahorro-futuro4","v":{"de":"oido · ahorro-futuro","r":{"kind":"answer","v":"Para diciembre tendrías C$43,263.30 en tus ahorros: hoy constan C$25,958 y a tu ritmo medido de C$1,730.53 al mes, el plazo suma C$17,305.30 en 10 meses."}}}
+{"id":"O2A-es-ahorro-futuro5","v":{"de":"oido · ahorro-futuro","r":{"kind":"answer","v":"Para diciembre tendrías $2,080 en tus ahorros: hoy constan $1,248 y a tu ritmo medido de $83.20 al mes, el plazo suma $832 en 10 meses."}}}
+{"id":"O2A-es-ahorro-futuro6","v":{"de":"motor","r":{"kind":"ask-back","v":"Eso depende de cada cuánto apartas: ¿los C$1,136.15 son cada semana, cada mes, o una sola vez?"}}}
+{"id":"O2A-es-Fpagado1","v":{"de":"ha-subido · mes","r":{"kind":"answer","v":"«Agua» sigue igual: el último pago fue de C$260, el 5 de febrero de 2027, igual que el anterior, el 5 de enero de 2027. El primero de tu libro fue de C$260, el 5 de agosto de 2026."}}}
+{"id":"O2A-es-Fpagado2","v":{"de":"agenda","r":{"kind":"answer","v":"«Vidora» cae el 5 de marzo de 2027 (2027-03-05) — en 16 días."}}}
+{"id":"O2A-es-Fpagado3","v":{"de":"motor","r":{"kind":"answer","v":"Tonada · este mes: salieron $6 en 1 movimiento."}}}
+{"id":"O2A-es-Fpagado4","v":{"de":"motor","r":{"kind":"answer","v":"Vidora · este mes: salieron C$504 en 1 movimiento."}}}
+{"id":"O2A-es-Fpagado5","v":{"de":"motor","r":{"kind":"ask"}}}
+{"id":"O2A-es-Fexportar1","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"O2A-es-Fexportar2","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"O2A-es-Fexportar3","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"O2A-es-Fexportar4","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"O2A-es-Fexportar5","v":{"de":"motor","r":{"kind":"answer","v":"En este mes tienes 14 movimientos de salida, que suman C$5,068."}}}
+{"id":"O2A-es-Fdisponible1","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"O2A-es-Fdisponible2","v":{"de":"motor","r":{"kind":"ask"}}}
+{"id":"O2A-es-Fdisponible3","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"O2A-es-Fdisponible4","v":{"de":"motor","r":{"kind":"answer","v":"Eso es dinero de otra persona, y tu libro guarda solo lo tuyo: lo que ganas, lo que gastas, lo que ahorras y lo que te deben a ti. De los demás solo aparece lo que tú les mandas o les prestas."}}}
+{"id":"O2A-es-Fdisponible5","v":{"de":"factibilidad","r":{"kind":"answer","v":"Sí, puedes con ese gasto. Tu queda de hoy es $1,268; lo programado del mes te deja en $924; con el gasto de una vez ($200) el mes cierra en $724. Tu margen de seguridad: podrías gastar hasta $724 más en el mes sin que ningún día quede en negativo."}}}
+{"id":"O2A-es-Fahorro-futuro1","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"O2A-es-Fahorro-futuro2","v":{"de":"motor","r":{"kind":"answer","v":"En Diciembre apartaste C$6,246. En ahorros en total tienes C$25,958."}}}
+{"id":"O2A-es-Fahorro-futuro3","v":{"de":"motor","r":{"kind":"answer","v":"No tienes movimientos en «Regalos»: no hay ninguno anotado en todo tu libro, así que en este mes no hay nada que sumar."}}}
+{"id":"O2A-es-Fahorro-futuro4","v":{"de":"motor","r":{"kind":"answer","v":"El «debería» se mide con tu propia vara: la meta que fijaste en Ajustes — 3 meses de colchón = $2,610. Hoy tu colchón suma $1,040: te faltan $1,570. Apartas en promedio $83.20 al mes — a ese ritmo, la meta se cierra en 19 meses. Y tu mes típico deja $602 libres después de todo: si apartaras todo lo libre, la meta se cerraría en 3 meses. Ninguna regla de afuera: son tus números contra tu meta."}}}
+{"id":"O2A-es-Fahorro-futuro5","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"O2A-en-pagado1","v":{"de":"oido · pagado","r":{"kind":"answer","v":"Yes: \"Water\" is paid — $31, on 2027-02-04."}}}
+{"id":"O2A-en-pagado2","v":{"de":"motor","r":{"kind":"answer","v":"Vidora · this month: C$504 went out over 1 entry."}}}
+{"id":"O2A-en-pagado3","v":{"de":"motor","r":{"kind":"answer","v":"Tonada · this month: $6 went out over 1 entry."}}}
+{"id":"O2A-en-pagado4","v":{"de":"motor","r":{"kind":"ask"}}}
+{"id":"O2A-en-pagado5","v":{"de":"oido · pagado","r":{"kind":"answer","v":"Not yet: \"Rent\" is still to pay — C$4,300, due February 23, 2027."}}}
+{"id":"O2A-en-pagado6","v":{"de":"oido · pagado","r":{"kind":"answer","v":"Not yet: \"Internet\" is still to pay — $48, due February 21, 2027."}}}
+{"id":"O2A-en-exportar1","v":{"de":"oido · exportar · faro-mismo","r":{"kind":"answer","v":"That lives on Top right, the Export panel: it's \"Export\", in the Settings area. There you see the same figures I use to answer you."}}}
+{"id":"O2A-en-exportar2","v":{"de":"oido · exportar · faro-mismo","r":{"kind":"answer","v":"That lives on Top right, the Export panel: it's \"Export\", in the Settings area. There you see the same figures I use to answer you."}}}
+{"id":"O2A-en-exportar3","v":{"de":"oido · exportar · faro-mismo","r":{"kind":"answer","v":"That lives on Top right, the Export panel: it's \"Export\", in the Settings area. There you see the same figures I use to answer you."}}}
+{"id":"O2A-en-exportar4","v":{"de":"oido · exportar · faro-mismo","r":{"kind":"answer","v":"That lives on Top right, the Export panel: it's \"Export\", in the Settings area. There you see the same figures I use to answer you."}}}
+{"id":"O2A-en-exportar5","v":{"de":"motor","r":{"kind":null}}}
+{"id":"O2A-en-exportar6","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"O2A-en-disponible1","v":{"de":"motor","r":{"kind":"answer","v":"This month your left runs negative (-$661): $1,967 went out and $1,306 came in. It's the month's subtraction as it stands — not a punishment."}}}
+{"id":"O2A-en-disponible2","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"O2A-en-disponible3","v":{"de":"oido · disponible · libre","r":{"kind":"answer","v":"You have $666 left to finish the month, with $865 reserved and the subtraction at $1,531: $2,974 came in and $1,443 went out. That left is part of your $3,778 total, with $1,692 in savings and $555 owed to you."}}}
+{"id":"O2A-en-disponible4","v":{"de":"oido · disponible · libre","r":{"kind":"answer","v":"You have -C$3,247 left to finish the month, with C$12,056 reserved and the subtraction at C$8,809: C$22,167 came in and C$13,358 went out. That left is part of your C$38,943 total, with C$28,484 in savings and C$1,650 owed to you."}}}
+{"id":"O2A-en-disponible5","v":{"de":"oido · disponible · libre","r":{"kind":"answer","v":"You have C$1,553 left to finish the month, with C$10,043 reserved and the subtraction at C$11,596: C$26,131 came in and C$14,535 went out. That left is part of your C$45,586 total, with C$31,940 in savings and C$2,050 owed to you."}}}
+{"id":"O2A-en-disponible6","v":{"de":"oido · disponible · libre","r":{"kind":"answer","v":"You have $666 left to finish the month, with $865 reserved and the subtraction at $1,531: $2,974 came in and $1,443 went out. That left is part of your $3,778 total, with $1,692 in savings and $555 owed to you."}}}
+{"id":"O2A-en-ahorro-futuro1","v":{"de":"oido · ahorro-futuro","r":{"kind":"answer","v":"If your set-aside pace stays at your measured average (C$1,898.93 a month), in 10 months you'd have about C$47,473.30 saved: today it's C$28,484 and the pace adds C$18,989.30."}}}
+{"id":"O2A-en-ahorro-futuro2","v":{"de":"oido · ahorro-futuro","r":{"kind":"answer","v":"If your set-aside pace stays at your measured average ($100.40 a month), in 10 months you'd have about $2,510 saved: today it's $1,506 and the pace adds $1,004."}}}
+{"id":"O2A-en-ahorro-futuro3","v":{"de":"oido · ahorro-futuro","r":{"kind":"answer","v":"If your set-aside pace stays at your measured average (C$2,129.33 a month), in 10 months you'd have about C$53,233.30 saved: today it's C$31,940 and the pace adds C$21,293.30."}}}
+{"id":"O2A-en-ahorro-futuro4","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"O2A-en-ahorro-futuro5","v":{"de":"oido · ahorro-futuro","r":{"kind":"answer","v":"If your set-aside pace stays at your measured average ($100.40 a month), in 10 months you'd have about $2,510 saved: today it's $1,506 and the pace adds $1,004."}}}
+{"id":"O2A-en-ahorro-futuro6","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"O2A-en-Fpagado1","v":{"de":"motor","r":{"kind":"answer","v":"Water · this month: $31 went out over 1 entry."}}}
+{"id":"O2A-en-Fpagado2","v":{"de":"agenda","r":{"kind":"answer","v":"\"Vidora\" falls on March 5, 2027 (2027-03-05) — in 16 days."}}}
+{"id":"O2A-en-Fpagado3","v":{"de":"motor","r":{"kind":"answer","v":"Tonada · this month: $6 went out over 1 entry."}}}
+{"id":"O2A-en-Fpagado4","v":{"de":"motor","r":{"kind":"answer","v":"Vidora · this month: C$504 went out over 1 entry."}}}
+{"id":"O2A-en-Fpagado5","v":{"de":"motor","r":{"kind":"ask"}}}
+{"id":"O2A-en-Fexportar1","v":{"de":"motor","r":{"kind":"ask"}}}
+{"id":"O2A-en-Fexportar2","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"O2A-en-Fexportar3","v":{"de":"oido · exportar · faro-mismo","r":{"kind":"answer","v":"That lives on Top right, the Export panel: it's \"Export\", in the Settings area. There you see the same figures I use to answer you."}}}
+{"id":"O2A-en-Fexportar4","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"O2A-en-Fexportar5","v":{"de":"motor","r":{"kind":null}}}
+{"id":"O2A-en-Fdisponible1","v":{"de":"motor","r":{"kind":"answer","v":"On Friday (12) you spent $112 in 2 entries."}}}
+{"id":"O2A-en-Fdisponible2","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"O2A-en-Fdisponible3","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"O2A-en-Fdisponible4","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"O2A-en-Fdisponible5","v":{"de":"factibilidad","r":{"kind":"answer","v":"Yes, you can take that expense on. Your left today is C$8,809; what's scheduled this month leaves you at C$3,929; with the one-time expense (C$200) the month closes at C$3,729. Your safety margin: you could spend up to C$3,729 more in the month without any day going negative."}}}
+{"id":"O2A-en-Fahorro-futuro1","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"O2A-en-Fahorro-futuro2","v":{"de":"motor","r":{"kind":"answer","v":"December 2026: you spent $1,652 over 14 entries. The biggest: Home $776 · Transport $277 · Entertainment $269."}}}
+{"id":"O2A-en-Fahorro-futuro3","v":{"de":"motor","r":{"kind":"answer","v":"You have no movements under \"Gifts\": none is recorded anywhere in your book, so there's nothing to add up in this month."}}}
+{"id":"O2A-en-Fahorro-futuro4","v":{"de":"motor","r":{"kind":"answer","v":"The \"should\" is measured with your own yardstick: the target you set in Settings — 3 months of cushion = $2,570. Today your cushion adds up to $1,268: you're $1,302 short. You set aside $100.40 a month on average — at that pace, the target closes in 13 months. And your typical month leaves $524 free after everything: setting aside everything free, the target would close in 3 months. No outside rule: it's your numbers against your target."}}}
+{"id":"O2A-en-Fahorro-futuro5","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"O2B-es-pagado1","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"O2B-es-pagado2","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"O2B-es-pagado3","v":{"de":"oido · pagado","r":{"kind":"answer","v":"Todavía no: «Teléfono» sigue por pagar — C$610, vence el 18 de febrero de 2027."}}}
+{"id":"O2B-es-pagado4","v":{"de":"oido · pagado","r":{"kind":"answer","v":"Todavía no: «Internet» sigue por pagar — C$720, vence el 19 de febrero de 2027."}}}
+{"id":"O2B-es-pagado5","v":{"de":"oido · pagado","r":{"kind":"answer","v":"Sí: «Tonada» está pagado — $6, el 2027-02-12."}}}
+{"id":"O2B-es-pagado6","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"O2B-es-exportar1","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"O2B-es-exportar2","v":{"de":"oido · exportar · faro-mismo","r":{"kind":"answer","v":"Eso vive en Arriba a la derecha, el panel de Exportar: es «Exportar», en el área de Ajustes. Ahí ves las mismas cifras que yo uso para responderte."}}}
+{"id":"O2B-es-exportar3","v":{"de":"motor","r":{"kind":null}}}
+{"id":"O2B-es-exportar4","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"O2B-es-exportar5","v":{"de":"el-todo · motor","r":{"kind":"answer","v":"No he sabido leer «impreso» con lo que hay en tu libro, y no te doy todo lo que te entró en ese tiempo como si fuera eso. Si me dices la categoría, el concepto o la fecha, te lo busco."}}}
+{"id":"O2B-es-exportar6","v":{"de":"oido · exportar · faro-mismo","r":{"kind":"answer","v":"Eso vive en Arriba a la derecha, el panel de Exportar: es «Exportar», en el área de Ajustes. Ahí ves las mismas cifras que yo uso para responderte."}}}
+{"id":"O2B-es-disponible1","v":{"de":"motor","r":{"kind":"answer","v":"En ahorros tienes C$29,622: C$5,262 de emergencia, C$14,811 de retiro, C$9,549 de meta."}}}
+{"id":"O2B-es-disponible2","v":{"de":"motor","r":{"kind":"answer","v":"Eso vive en Central, cifra mayor: es «La Queda de Central», en el área de Central. Ahí ves las mismas cifras que yo uso para responderte."}}}
+{"id":"O2B-es-disponible3","v":{"de":"oido · disponible · libre","r":{"kind":"answer","v":"Te quedan $924 para terminar el mes, ya con $344 reservados y la resta del mes en $1,268: entraron $3,090 y salieron $1,822. Esa queda es parte de tu total de $2,451, con $968 en ahorros y $215 que te deben."}}}
+{"id":"O2B-es-disponible4","v":{"de":"oido · disponible · libre","r":{"kind":"answer","v":"Te quedan -$641 para terminar el mes, ya con $180 reservados y la resta del mes en -$461: entraron $1,133 y salieron $1,594. Esa queda es parte de tu total de $1,377, con $1,248 en ahorros y $590 que te deben."}}}
+{"id":"O2B-es-disponible5","v":{"de":"oido · disponible · libre","r":{"kind":"answer","v":"Te quedan -C$7,465 para terminar el mes, ya con C$11,945 reservados y la resta del mes en C$4,480: entraron C$17,456 y salieron C$12,976. Esa queda es parte de tu total de C$33,228, con C$25,958 en ahorros y C$2,790 que te deben."}}}
+{"id":"O2B-es-disponible6","v":{"de":"motor","r":{"kind":"answer","v":"En total tienes $2,236: $968 en ahorros y $1,268 en mano. Es el dinero que tu libro conoce como tuyo — no cuenta efectivo fuera del libro ni el valor de tus bienes. Sin contar lo que debes ($285.94), que es otra cuenta."}}}
+{"id":"O2B-es-ahorro-futuro1","v":{"de":"motor","r":{"kind":"answer","v":"En ahorros tienes $1,248: $400 de emergencia, $208 de retiro y $640 de meta."}}}
+{"id":"O2B-es-ahorro-futuro2","v":{"de":"oido · ahorro-futuro","r":{"kind":"answer","v":"Para diciembre tendrías C$49,370 en tus ahorros: hoy constan C$29,622 y a tu ritmo medido de C$1,974.80 al mes, el plazo suma C$19,748 en 10 meses."}}}
+{"id":"O2B-es-ahorro-futuro3","v":{"de":"oido · ahorro-futuro","r":{"kind":"answer","v":"Para diciembre tendrías C$43,263.30 en tus ahorros: hoy constan C$25,958 y a tu ritmo medido de C$1,730.53 al mes, el plazo suma C$17,305.30 en 10 meses."}}}
+{"id":"O2B-es-ahorro-futuro4","v":{"de":"oido · ahorro-futuro","r":{"kind":"answer","v":"Para diciembre tendrías $1,613.30 en tus ahorros: hoy constan $968 y a tu ritmo medido de $64.53 al mes, el plazo suma $645.30 en 10 meses."}}}
+{"id":"O2B-es-ahorro-futuro5","v":{"de":"oido · ahorro-futuro","r":{"kind":"answer","v":"Para diciembre tendrías C$49,370 en tus ahorros: hoy constan C$29,622 y a tu ritmo medido de C$1,974.80 al mes, el plazo suma C$19,748 en 10 meses."}}}
+{"id":"O2B-es-ahorro-futuro6","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"O2B-es-Fpagado1","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"O2B-es-Fpagado2","v":{"de":"motor","r":{"kind":"answer","v":"Agua · mes a mes: diciembre de 2026 $21 ·  de 2027 $21 ·  de 2027 $0. Total de los tres meses: $42."}}}
+{"id":"O2B-es-Fpagado3","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"O2B-es-Fpagado4","v":{"de":"motor","r":{"kind":"answer","v":"Con tus datos, la que más te cuesta es Fermín: C$2,054. Atacarla primero es lo que menos interés paga en el camino; la más chica, Fermín con C$2,054, es la que más rápido desaparece. Puedes con cualquiera de las dos rutas; cuál debes tomar lo decides tú, porque una pesa en dinero y la otra en ánimo. Puedo cometer errores: es una lectura de tus datos, no una orden."}}}
+{"id":"O2B-es-Fpagado5","v":{"de":"motor","r":{"kind":"answer","v":"Tonada · este mes: salieron $6 en 1 movimiento."}}}
+{"id":"O2B-es-Fexportar1","v":{"de":"motor","r":{"kind":"answer","v":"Eso vive en Central, ficha Tengo: es «Tengo (saldos y cuentas)», en el área de Central. Ahí ves las mismas cifras que yo uso para responderte."}}}
+{"id":"O2B-es-Fexportar2","v":{"de":"motor","r":{"kind":"answer","v":"Lo que tienes guardado hoy: $968: Retiro $472 · Meta $324 · Emergencia $172."}}}
+{"id":"O2B-es-Fexportar3","v":{"de":"motor","r":{"kind":null}}}
+{"id":"O2B-es-Fexportar4","v":{"de":"motor","r":{"kind":"ask"}}}
+{"id":"O2B-es-Fexportar5","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"O2B-es-Fdisponible1","v":{"de":"hipotetico","r":{"kind":"answer","v":"Sí, puedes con ese gasto. Tu queda de hoy es $1,268; lo programado del mes te deja en $924; con el gasto de una vez ($300) el mes cierra en $624. Tu margen de seguridad: podrías gastar hasta $624 más en el mes sin que ningún día quede en negativo."}}}
+{"id":"O2B-es-Fdisponible2","v":{"de":"motor","r":{"kind":"answer","v":"El mes pasado te quedaron -$408 al final: en enero entraron $1,383 y salieron $1,791. Esa queda es parte de tu total, no una bolsa aparte."}}}
+{"id":"O2B-es-Fdisponible3","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"O2B-es-Fdisponible4","v":{"de":"motor","r":{"kind":"answer","v":"En total tienes C$30,438: C$25,958 en ahorros y C$4,480 en mano. Es el dinero que tu libro conoce como tuyo — no cuenta efectivo fuera del libro ni el valor de tus bienes. Sin contar lo que debes (C$2,054), que es otra cuenta."}}}
+{"id":"O2B-es-Fdisponible5","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"O2B-es-Fahorro-futuro1","v":{"de":"metas","r":{"kind":"answer","v":"Ya lo tienes: tu meta era C$2,000 y lo guardado suma C$25,958. No te falta nada por ahorrar para eso."}}}
+{"id":"O2B-es-Fahorro-futuro2","v":{"de":"motor","r":{"kind":"answer","v":"Para decirte eso me falta el monto de la meta: tu libro no guarda cuánto quieres juntar para eso. Guardado hoy tienes $968. Con el monto, te digo cuánto falta y para cuándo."}}}
+{"id":"O2B-es-Fahorro-futuro3","v":{"de":"motor","r":{"kind":"answer","v":"En ahorros tienes $1,248: $400 de emergencia, $208 de retiro y $640 de meta."}}}
+{"id":"O2B-es-Fahorro-futuro4","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"O2B-es-Fahorro-futuro5","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"O2B-en-pagado1","v":{"de":"cortesia · oido · pagado","r":{"kind":"answer","v":"Not yet: \"Phone\" is still to pay — C$580, due February 20, 2027."}}}
+{"id":"O2B-en-pagado2","v":{"de":"oido · pagado","r":{"kind":"answer","v":"Not yet: \"Phone\" is still to pay — $42, due February 26, 2027."}}}
+{"id":"O2B-en-pagado3","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"O2B-en-pagado4","v":{"de":"oido · pagado","r":{"kind":"answer","v":"Not yet: \"Internet\" is still to pay — $55, due February 19, 2027."}}}
+{"id":"O2B-en-pagado5","v":{"de":"oido · pagado","r":{"kind":"answer","v":"Yes: \"Tonada\" is paid — $6, on 2027-02-12."}}}
+{"id":"O2B-en-pagado6","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"O2B-en-exportar1","v":{"de":"motor","r":{"kind":"answer","v":"There's no treat money today: what the 50·30·20 rule leaves for treats this month is already spent. Below is why."}}}
+{"id":"O2B-en-exportar2","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"O2B-en-exportar3","v":{"de":"oido · exportar · faro-mismo","r":{"kind":"answer","v":"That lives on Top right, the Export panel: it's \"Export\", in the Settings area. There you see the same figures I use to answer you."}}}
+{"id":"O2B-en-exportar4","v":{"de":"oido · exportar · faro-mismo","r":{"kind":"answer","v":"That lives on Top right, the Export panel: it's \"Export\", in the Settings area. There you see the same figures I use to answer you."}}}
+{"id":"O2B-en-exportar5","v":{"de":"motor","r":{"kind":"ask"}}}
+{"id":"O2B-en-exportar6","v":{"de":"oido · exportar · faro-mismo","r":{"kind":"answer","v":"That lives on Top right, the Export panel: it's \"Export\", in the Settings area. There you see the same figures I use to answer you."}}}
+{"id":"O2B-en-disponible1","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"O2B-en-disponible2","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"O2B-en-disponible3","v":{"de":"oido · disponible · libre","r":{"kind":"answer","v":"You have -C$3,247 left to finish the month, with C$12,056 reserved and the subtraction at C$8,809: C$22,167 came in and C$13,358 went out. That left is part of your C$38,943 total, with C$28,484 in savings and C$1,650 owed to you."}}}
+{"id":"O2B-en-disponible4","v":{"de":"oido · disponible · libre","r":{"kind":"answer","v":"You have -$871 left to finish the month, with $210 reserved and the subtraction at -$661: $1,306 came in and $1,967 went out. That left is part of your $1,205 total, with $1,506 in savings and $360 owed to you."}}}
+{"id":"O2B-en-disponible5","v":{"de":"motor","r":{"kind":"answer","v":"There's no treat money today: the free-money subtraction gives -$745. Below is why."}}}
+{"id":"O2B-en-disponible6","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"O2B-en-ahorro-futuro1","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"O2B-en-ahorro-futuro2","v":{"de":"oido · ahorro-futuro","r":{"kind":"answer","v":"If your set-aside pace stays at your measured average (C$2,129.33 a month), in 10 months you'd have about C$53,233.30 saved: today it's C$31,940 and the pace adds C$21,293.30."}}}
+{"id":"O2B-en-ahorro-futuro3","v":{"de":"oido · ahorro-futuro","r":{"kind":"answer","v":"If your set-aside pace stays at your measured average ($112.80 a month), in 10 months you'd have about $2,820 saved: today it's $1,692 and the pace adds $1,128."}}}
+{"id":"O2B-en-ahorro-futuro4","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"O2B-en-ahorro-futuro5","v":{"de":"oido · ahorro-futuro","r":{"kind":"answer","v":"If your set-aside pace stays at your measured average (C$2,129.33 a month), in 10 months you'd have about C$53,233.30 saved: today it's C$31,940 and the pace adds C$21,293.30."}}}
+{"id":"O2B-en-ahorro-futuro6","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"O2B-en-Fpagado1","v":{"de":"llanas · nopago","r":{"kind":"answer","v":"If you don't pay \"Phone\", C$580 is freed up this month: you'd close with -C$2,667 instead of -C$3,247, counting the other payments still to go out this month. What the person charging you does, or what the law says, isn't in your book."}}}
+{"id":"O2B-en-Fpagado2","v":{"de":"motor","r":{"kind":"answer","v":"Month by month: December 2026 $1,543 ·  2027 $1,611 ·  2027 $1,586. Three-month total: $4,740."}}}
+{"id":"O2B-en-Fpagado3","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"O2B-en-Fpagado4","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"O2B-en-Fpagado5","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"O2B-en-Fexportar1","v":{"de":"motor","r":{"kind":"answer","v":"That lives on Desk, Have chip: it's \"Have (balances and accounts)\", in the Desk area. There you see the same figures I use to answer you."}}}
+{"id":"O2B-en-Fexportar2","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"O2B-en-Fexportar3","v":{"de":"motor","r":{"kind":null}}}
+{"id":"O2B-en-Fexportar4","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"O2B-en-Fexportar5","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"O2B-en-Fdisponible1","v":{"de":"hipotetico","r":{"kind":"answer","v":"Yes, you can take that expense on. Your left today is C$8,809; what's scheduled this month leaves you at C$3,929; with the one-time expense (C$300) the month closes at C$3,629. Your safety margin: you could spend up to C$3,629 more in the month without any day going negative."}}}
+{"id":"O2B-en-Fdisponible2","v":{"de":"motor","r":{"kind":"answer","v":"Last month you ended up with -$871: in January, $1,240 came in and $2,111 went out. That left is part of your total, not a separate bag."}}}
+{"id":"O2B-en-Fdisponible3","v":{"de":"motor","r":{"kind":"answer","v":"You have C$1,553 left to close the month, with C$10,043 already reserved for the payments ahead and your budgets; the month's subtraction stands at C$11,596."}}}
+{"id":"O2B-en-Fdisponible4","v":{"de":"motor","r":{"kind":"answer","v":"In total you have $3,223: $1,692 in savings and $1,531 on hand. It's the money your book knows as yours — it doesn't count cash outside the book or the value of your things. Not counting what you owe ($412), which is a different account."}}}
+{"id":"O2B-en-Fdisponible5","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"O2B-en-Fahorro-futuro1","v":{"de":"motor","r":{"kind":"answer","v":"If you spent that, you'd have $2,000 left: the $2,000 you say you have minus the $0 you'd spend."}}}
+{"id":"O2B-en-Fahorro-futuro2","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"O2B-en-Fahorro-futuro3","v":{"de":"motor","r":{"kind":"answer","v":"You have $1,506 in savings: $514 in your emergency fund, $238 in your retirement and $754 in your goal."}}}
+{"id":"O2B-en-Fahorro-futuro4","v":{"de":"motor","r":{"kind":"answer","v":"You don't have When year in your book: there's no debt recorded under that name."}}}
+{"id":"O2B-en-Fahorro-futuro5","v":{"de":"motor","r":{"kind":"unknown"}}}

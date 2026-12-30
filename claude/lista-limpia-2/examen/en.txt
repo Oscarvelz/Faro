@@ -1,0 +1,208 @@
+= pagado
+did I take care of {C} this month?
+is {C} off the list?
+have I gotten rid of {C} for this month?
+tell me if {C} is up to date
+look and see if {C} already left my account
+is {C} settled up?
+did I clear {C}?
+{C}, done or pending?
+did I send off the money for {C}?
+I don't recall if I paid {C}, did I?
+hey, has {C} hit this month's spending yet?
+is {C} still open?
+is {C} still pending?
+am I square with {C}?
+check whether I covered {C}
+did I make the payment for {C}?
+{C} went out already?
+am I missing {C} this month?
+do I still have {C} to pay?
+did {C} get charged yet?
+did I put the money into {C} already?
+can I cross off {C}?
+did the payment for {C} go through?
+have I got {C} handled?
+did I already transfer for {C} this month?
+! pagado
+when is {C} coming up?
+how much did {C} go up?
+I want to drop {C}
+is {C} worth it?
+why do I pay so much for {C}?
+who recommended {C} to me?
+{C} isn't working
+can I push {C} back a week?
+is there anything cheaper than {C}?
+since when do I have {C}?
+does {C} have a student discount?
+my neighbor hasn't paid {C}
+what happens if they cut off {C}?
+remind me about {C} on Friday
+how much have I ever paid for {C}?
+where do I complain about {C}?
+can {C} be negotiated?
+did they fix {C} in the neighborhood?
+is {C} back on?
+did I overpay for {C}?
+did I pay {C} twice?
+which account did I pay {C} from?
+is what I pay for {C} normal?
+should I swap {C} for something else?
+did you call {C} yet?
+= exportar
+how do I make a copy of my accounts?
+I want to move the book into a spreadsheet
+can I download my transactions?
+I need a file with all my expenses
+how do I take my data somewhere else?
+put everything into a document for me
+is there a way to have this on paper?
+where's the download button?
+I want to back up my accounts
+can you give me my transactions in excel?
+my accountant wants to see my accounts, how do I send them?
+can I email the book to myself?
+get me a pdf of the month
+can the accounts be printed?
+how do I store all this outside the app?
+I want my history in a file
+how do I extract the information?
+turn the data into a table for me
+can I download the full history?
+how do I get a printable report?
+I have to hand in my accounts as a file
+does it come out in csv?
+how do I share the book with my partner as a document?
+I want a backup
+how do I generate a file with my records?
+! exportar
+how do I print a photo?
+how much does it cost to print a book?
+where do I download the music app?
+I want to download a game
+what is a spreadsheet?
+how do I delete my transactions?
+how do I upload a file from my bank?
+I lost my ID document
+who can see my book?
+how do I copy and paste?
+how do I change my email?
+the pdf they sent me won't open
+can you lend me a book?
+recommend me a finance book
+how do I write a report?
+my phone data got stolen
+how much data is left on my plan?
+can I export coffee to Europe?
+how do I file a lawsuit?
+I don't want to save anything
+how do I get a visa?
+how do I get a stain out?
+how do I share my phone's internet?
+I want to take cash from the ATM
+which key copy do I need?
+= disponible
+how much can I still afford to spend?
+what do I have over after the fixed bills?
+how much free cash am I walking around with?
+how much do I have to spend with peace of mind?
+how much is truly mine after the bills?
+what margin do I have until the month is up?
+how much can I use without getting in trouble?
+how much is left for free spending?
+taking out the payments coming up, what am I left with?
+do I have room to spend more this month?
+up to how much can I spend this month?
+tell me how much I have left to work with
+how much money do I have left for treats?
+what do I have available?
+how much remains for me to spend?
+how much can I spend without touching the bill money?
+what's my free balance for the month?
+how much breathing room do I have this month?
+how much is at my disposal?
+with the fixed stuff paid, how much is there?
+how much extra do I have to spend?
+how much is there for the rest of the month?
+how much free money do I have left?
+what can I spend from now to the end of the month?
+how much do I have left to live on this month?
+! disponible
+are you available tomorrow?
+are there tables available?
+how much space is left on my phone?
+how much vacation do I have left?
+how much did I have left in December?
+can I afford a motorcycle?
+how much can I spend on clothes?
+how much does my mom have left to spend?
+can I spend 80 today?
+how much should a family spend a month?
+how much do I need to reach the goal?
+what looks better on me, red or blue?
+how much food is left over?
+how much is left on the debt?
+how much free time do I have?
+is my afternoon free?
+how much did I have left over last year?
+how much did I overspend?
+what margin do I leave on the page?
+I have no patience left
+I'm out of breath
+how much battery do I have left?
+how much credit is left on my card?
+can I spend less on power?
+how much can I lend my cousin?
+= ahorro-futuro
+how much will I have saved by the end of the year?
+how much savings do I close the year with?
+how much will I have stashed when December comes?
+at this pace, how much do I gather by December?
+how high will my savings get this year?
+how much savings will I have when the year ends?
+if I keep putting away the same, how much do I have in December?
+estimate my savings for the end of the year
+calculate what I'll have saved in December
+how much will I have set aside for Christmas?
+what savings are waiting for me in December?
+how much do I build up between now and year end?
+how full will my piggy bank be in December?
+how much money will I have tucked away by New Year's?
+how do my savings look for December?
+keeping this pace, how much will I have saved this year?
+how much will I manage to save before the year ends?
+how much will my savings grow until December?
+what would my savings be at year's close?
+how much will I have gathered for the holidays?
+tell me how much I'll have saved when I hit December
+I'll get to December with how much saved?
+forecast of my savings at year end
+what do my savings climb to by December?
+how much would I have saved at Christmas if I change nothing?
+! ahorro-futuro
+how much did I save in December?
+how much have I saved up?
+how much am I going to spend at Christmas?
+how much should I save for December?
+what do I do to save more?
+where do I keep my savings?
+when do I hit my goal?
+how much is Christmas dinner going to cost?
+where am I spending New Year's?
+how much will I weigh in December?
+how much does my sister save?
+how do I save water?
+how big will my Christmas bonus be?
+how much will I earn this year?
+how much will I owe in December?
+do I save more than before?
+how much do I save if I quit coffee?
+what time do they close on the 31st?
+will there be a party in December?
+how much do I save this month?
+did I take anything out of my savings?
+how old will I be in December?
+will it rain at Christmas?
+is a term deposit a good idea?
+I broke my piggy bank

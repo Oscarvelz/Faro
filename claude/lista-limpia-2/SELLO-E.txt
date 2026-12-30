@@ -1,0 +1,13 @@
+# Sello E · 2026-12-30T01:52:43Z · examen, contador, corrida con el oído mudo y pronóstico, antes de encender ningún oído
+efbbc89b3f3751a571753f1e2ace187d93a2256c5360c3f7145a35641182ed56  examen/es.txt
+e4eaf1e9fedc9a1a7c3482bf79f9e5f2e8ce67b6c881c9925fe08f6a15d7ed22  examen/en.txt
+73c4d510fe8c7daf10acb772bb655404f9efc7c0522d141eb74d5dc48e30c59d  examen/armar.ts
+a8e0481e4a9ec06b3a53dd7c634c8927211fe408262cb5d3c98ea0a59a8bbb38  examen/limpia.py
+8b5cb8c35154263f8f969aa98099f9bdb554658f6a2c0ef7aced3d72c2bda913  examen/quitadas.txt
+16a209eb9c0fa9a51853822f097d2cacbcbb93a34e81156e33989b22461b33d5  examen/examen.jsonl
+0d2260610333bb8e52ad94f12d10dd5223dfda2a97d604cdcd273188c34eaa19  examen/viejo.jsonl
+1bcf829df9c93d3581311cfc36246961f34070653db39a4c627eec0d4720a356  cuenta.ts
+d0c3f57f5351b80b7ab3a0d1f712ad864ff0395c5c40cbb1b762b0943f4fd21a  corrida/n-mudo.jsonl
+4892b03495697678a24d24f601b3f454ceadf8f0d6469d407b5042b088f58cee  corrida/v-mudo.jsonl
+e86ced55ffdb9ab88b35e6c5446fb95dcbbfcd29f1ea6624ff3e6a4179b60d08  corrida/v-viejo.jsonl
+3f14a4badc9cf7a2683226ff4e1b383d34121a5ceeb1139b338fc092f26408fc  PRONOSTICO.md

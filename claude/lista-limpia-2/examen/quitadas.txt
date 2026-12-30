@@ -1,0 +1,48 @@
+oido-3	¿ya está saldado {C}?
+material	revisa si ya cubrí {C}
+material	¿ya hice el pago de {C}?
+material	¿{C} ya fue?
+material	¿me falta {C} este mes?
+ciego-2	¿cuánto subió {C}?
+material	¿desde cuándo tengo {C}?
+veto-historia-2	¿pagué {C} dos veces?
+material	¿con qué cuenta pagué {C}?
+ley-uno-2	¿hasta cuánto puedo gastar este mes?
+material	¿de cuánto dispongo?
+ciego	¿cuánto me sobra para gastar?
+candidatas	¿estás disponible mañana?
+material	¿cuánto me quedó en diciembre?
+material	¿cuánto puedo gastar en ropa?
+material	¿cuánto me falta para la meta?
+material	¿cuánto queda de la deuda?
+candidatas-2	¿cuánto tiempo libre tengo?
+oido-4	¿cuánto me queda de batería?
+material	¿cuánto habré apartado para navidad?
+material	¿cuánto ahorré en diciembre?
+ciego-10	¿cuánto llevo ahorrado?
+material	¿cuánto voy a gastar en navidad?
+ciego-2	¿dónde guardo mis ahorros?
+segundos	¿cuándo llego a mi meta?
+material	¿cuánto ahorro si dejo el café?
+material	¿cuántos años tendré en diciembre?
+material	is {C} still pending?
+ciego-2	how much did {C} go up?
+material	since when do I have {C}?
+veto-historia-2	did I pay {C} twice?
+ley-uno-2	up to how much can I spend this month?
+candidatas	are you available tomorrow?
+material	how much can I spend on clothes?
+material	how much is left on the debt?
+candidatas-2	how much free time do I have?
+oido-4	how much battery do I have left?
+material	how much will I have saved by the end of the year?
+material	how much did I save in December?
+ciego	how much have I saved up?
+cuando	how much am I going to spend at Christmas?
+material	how much should I save for December?
+ciego-2	where do I keep my savings?
+material	when do I hit my goal?
+material	how do I save water?
+material	how much will I owe in December?
+material	how much do I save if I quit coffee?
+material	how old will I be in December?

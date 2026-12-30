@@ -1,0 +1,208 @@
+= pagado
+¿le cumplí a {C} este mes?
+¿{C} ya salió de la lista?
+¿ya me sacudí {C} de este mes?
+dime si {C} está al día
+fíjate si {C} ya se fue de mi cuenta
+¿ya está saldado {C}?
+¿liquidé {C}?
+{C}, ¿listo o pendiente?
+¿ya solté lo de {C}?
+no recuerdo si cancelé {C}, ¿lo hice?
+oye, ¿{C} ya entró en los gastos de este mes?
+¿sigue abierto {C}?
+¿está pendiente todavía {C}?
+¿quedé a mano con {C}?
+revisa si ya cubrí {C}
+¿ya hice el pago de {C}?
+¿{C} ya fue?
+¿me falta {C} este mes?
+¿todavía me toca pagar {C}?
+¿se cobró ya {C}?
+¿ya le puse la plata a {C}?
+¿ya tacho {C}?
+¿pasó el pago de {C}?
+¿tengo resuelto {C}?
+¿ya le transferí a {C} lo de este mes?
+! pagado
+¿cuándo me toca {C}?
+¿cuánto subió {C}?
+quiero dejar {C}
+¿vale la pena {C}?
+¿por qué pago tanto por {C}?
+¿quién me recomendó {C}?
+no me funciona {C}
+¿puedo atrasar {C} una semana?
+¿hay algo más barato que {C}?
+¿desde cuándo tengo {C}?
+¿{C} tiene descuento para estudiantes?
+mi vecina no ha pagado {C}
+¿qué pasa si me corto {C}?
+recuérdame {C} el viernes
+¿cuánto llevo pagado en {C} desde siempre?
+¿dónde reclamo por {C}?
+¿se puede negociar {C}?
+¿ya arreglaron {C} en el barrio?
+¿ya volvió {C}?
+¿pagué de más por {C}?
+¿pagué {C} dos veces?
+¿con qué cuenta pagué {C}?
+¿es normal lo que me cuesta {C}?
+¿cambio {C} por otra cosa?
+¿ya llamaste a {C}?
+= exportar
+¿cómo hago una copia de mis cuentas?
+quiero pasar el libro a una hoja de cálculo
+¿puedo descargar mis movimientos?
+necesito un archivo con todos mis gastos
+¿cómo me llevo mis datos a otro lado?
+bájame todo a un documento
+¿hay forma de tener esto en papel?
+¿dónde está el botón para descargar?
+quiero respaldar mis cuentas
+¿me das mis movimientos en excel?
+mi contadora quiere ver mis cuentas, ¿cómo se las mando?
+¿puedo mandarme el libro al correo?
+sácame un pdf del mes
+¿se pueden imprimir las cuentas?
+¿cómo guardo todo esto fuera de la app?
+quiero tener mi historial en un archivo
+¿cómo extraigo la información?
+pásame los datos a una tabla
+¿puedo bajar el historial completo?
+¿cómo saco un reporte para imprimir?
+necesito entregar mis cuentas en un archivo
+¿sale en csv?
+¿cómo comparto el libro con mi pareja en un documento?
+quiero una copia de seguridad
+¿cómo genero un archivo con mis registros?
+! exportar
+¿cómo imprimo una foto?
+¿cuánto cuesta imprimir un libro?
+¿dónde descargo la app de música?
+quiero descargar un juego
+¿qué es una hoja de cálculo?
+¿cómo borro mis movimientos?
+¿cómo subo un archivo de mi banco?
+se me perdió el documento de identidad
+¿quién puede ver mi libro?
+¿cómo copio y pego?
+¿cómo cambio mi correo?
+el pdf que me mandaron no abre
+¿me prestas un libro?
+recomiéndame un libro de finanzas
+¿cómo escribo un reporte?
+me robaron los datos del teléfono
+¿cuántos datos me quedan en el plan?
+¿puedo exportar café a Europa?
+¿cómo archivo una demanda?
+no quiero guardar nada
+¿cómo saco la visa?
+¿cómo saco una mancha?
+¿cómo comparto el internet del teléfono?
+quiero sacar plata del cajero
+¿qué copia de llave necesito?
+= disponible
+¿cuánto me puedo dar el lujo de gastar todavía?
+¿qué me sobra después de las cuentas fijas?
+¿con cuánta plata libre ando?
+¿cuánto tengo para gastar tranquilo?
+¿cuánto es mío de verdad después de los recibos?
+¿qué margen tengo de aquí a que acabe el mes?
+¿cuánto puedo usar sin meterme en líos?
+¿cuánto queda para gastos libres?
+quitando los pagos que vienen, ¿con cuánto me quedo?
+¿tengo espacio para gastar más este mes?
+¿hasta cuánto puedo gastar este mes?
+dime cuánto me queda para moverme
+¿cuánta plata me queda para mis gustos?
+¿qué tengo disponible?
+¿cuánto me resta para gastar?
+¿cuánto puedo gastarme sin tocar lo de los recibos?
+¿cuál es mi saldo libre del mes?
+¿cuánto aire me queda este mes?
+¿de cuánto dispongo?
+ya pagado lo fijo, ¿cuánto hay?
+¿cuánto me sobra para gastar?
+¿cuánto hay para el resto del mes?
+¿cuánto dinero libre me queda?
+¿qué puedo gastar de aquí a fin de mes?
+¿cuánto me queda pa' vivir este mes?
+! disponible
+¿estás disponible mañana?
+¿hay mesas disponibles?
+¿cuánto espacio queda en el teléfono?
+¿cuánto me queda de vacaciones?
+¿cuánto me quedó en diciembre?
+¿me alcanza para una moto?
+¿cuánto puedo gastar en ropa?
+¿cuánto le queda a mi mamá para gastar?
+¿puedo gastar 80 hoy?
+¿cuánto debería gastar una familia al mes?
+¿cuánto me falta para la meta?
+¿qué me queda mejor, el rojo o el azul?
+¿cuánta comida sobra?
+¿cuánto queda de la deuda?
+¿cuánto tiempo libre tengo?
+¿tengo la tarde libre?
+¿cuánto me sobró el año pasado?
+¿cuánto gasté de más?
+¿qué margen dejo en la hoja?
+no me queda paciencia
+estoy sin aire
+¿cuánto me queda de batería?
+¿cuánta tarjeta me queda?
+¿puedo gastar menos en luz?
+¿cuánto puedo prestarle a mi primo?
+= ahorro-futuro
+¿cuánto voy a haber ahorrado a fin de año?
+¿con cuánto ahorro cierro el año?
+¿cuánto tendré guardado cuando llegue diciembre?
+a este ritmo, ¿cuánto junto para diciembre?
+¿a cuánto va a llegar mi ahorro este año?
+¿cuánto ahorro tendré al terminar el año?
+si sigo guardando lo mismo, ¿cuánto tengo en diciembre?
+estima mis ahorros para fin de año
+calcula lo que tendré ahorrado en diciembre
+¿cuánto habré apartado para navidad?
+¿qué ahorro me espera en diciembre?
+¿cuánto acumulo de aquí a fin de año?
+¿en cuánto va a estar mi alcancía en diciembre?
+¿cuánta plata guardada tendré en año nuevo?
+¿cómo se ven mis ahorros para diciembre?
+manteniendo el paso, ¿cuánto habré guardado este año?
+¿cuánto alcanzaré a ahorrar antes de que acabe el año?
+¿cuánto crecerá mi ahorro hasta diciembre?
+¿cuál sería mi ahorro al cierre del año?
+¿cuánto voy a tener juntado para las fiestas?
+dime con cuánto guardado llego a diciembre
+¿voy a llegar a diciembre con cuánto ahorrado?
+pronóstico de mi ahorro a fin de año
+¿a cuánto suben mis ahorros de aquí a diciembre?
+¿cuánto tendría guardado en navidad si no cambio nada?
+! ahorro-futuro
+¿cuánto ahorré en diciembre?
+¿cuánto llevo ahorrado?
+¿cuánto voy a gastar en navidad?
+¿cuánto debería ahorrar para diciembre?
+¿qué hago para ahorrar más?
+¿dónde guardo mis ahorros?
+¿cuándo llego a mi meta?
+¿cuánto va a costar la cena de navidad?
+¿dónde paso el año nuevo?
+¿cuánto voy a pesar en diciembre?
+¿cuánto ahorra mi hermana?
+¿cómo ahorro agua?
+¿cuánto me van a pagar de aguinaldo?
+¿cuánto ganaré este año?
+¿cuánto deberé en diciembre?
+¿ahorro más que antes?
+¿cuánto ahorro si dejo el café?
+¿a qué hora cierran el 31?
+¿habrá fiesta en diciembre?
+¿cuánto guardo este mes?
+¿saqué algo de mis ahorros?
+¿cuántos años tendré en diciembre?
+¿lloverá en navidad?
+¿conviene un plazo fijo?
+rompí mi alcancía
