@@ -1,0 +1,3 @@
+# Sello E · 2026-12-30T05:30:30Z · el examen: lo apartado, con su clave
+33de348a09dbe59b1d4584fa85322312ab1ad65542fb7af1e76e7184721b32f7  examen/examen.jsonl
+d62103e972f75bc5371f121e4950ac4de7803c15057fab11a40d1139acecfb0e  material/apartado.jsonl
