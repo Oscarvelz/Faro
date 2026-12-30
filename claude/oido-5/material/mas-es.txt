@@ -1,0 +1,52 @@
+# Frases propias para las clases que el pedido 1 no trae, y para las parejas contrarias. = clase.
+= debo
+[¿|][cuánto|qué cantidad] [debo|le debo a la gente|ando debiendo|estoy debiendo|tengo que devolver|me toca devolver|tengo que regresar] [en total|ahora|de lo que me prestaron|]?
+[¿|][a quién|a quiénes] [le debo|les debo|le ando debiendo|tengo que pagarle|debo] [dinero|plata|algo|]?
+[¿|][de qué tamaño|cuánto] [son mis deudas|suman mis deudas|es mi deuda|es lo que debo|pesa todo lo que debo]?
+= me-deben
+[¿|][a quién|a quiénes] le presté [dinero|plata|] y no me ha [pagado|devuelto]?
+[¿|]quién [me debe|no me ha pagado|me queda debiendo] [dinero|plata|todavía|]?
+= mes-caro
+[¿|][en qué|cuál fue el] mes [se me fue la mano|gasté demasiado|solté más dinero|gasté más|derroché más|fui más gastador|salió más caro|me costó más]?
+[¿|]cuál [ha sido|fue] [mi|el] [peor mes|mes más caro|mes más pesado|mes más duro] [de gastos|para el bolsillo|para la cartera|]?
+= cobros
+[¿|]cuántas veces [me depositaron|me cayó dinero|cobré|me entró dinero|me llegó plata|recibí un pago] [#t|]?
+[¿|]cuántos [ingresos|depósitos|cobros|pagos recibidos] [hubo|tuve|me llegaron|recibí] [#t|]?
+= gastos
+[¿|]cuántas [salidas|compras|compritas|veces gasté|veces solté dinero|veces saqué la cartera] [hubo|hice|llevo|tuve|van|] [#t|]?
+= entro
+[¿|]cuánto [dinero|] [recogí|junté cobrando|hice trabajando|me dieron|vi entrar|vi llegar|recibí|me metieron al bolsillo] [#t|]?
+= gasto
+[¿|][cuánta plata|cuánto dinero|qué monto] [se me voló|solté|se me escurrió|desembolsé|se me fue|dejé ir] [#t|]?
+[¿|]cuánto [solté|se me fue|gasté|pagué] en total [#t|el mes anterior|el mes pasado]?
+[¿|]qué tanto [gasté|pagué|solté] [#t|]?
+= mayor
+[¿|]cuál fue [la cuenta más pesada|el pago más fuerte|la compra más cara|el golpe más duro|el desembolso más grande] [#t|que hice|de todos|]?
+= enque
+[¿|]qué [me vació el bolsillo|se comió mi dinero|se llevó más plata|me chupa el dinero|consume más] [#t|]?
+[¿|][a dónde|en qué] se [me va|me fue|va] [casi todo|la mayor parte|más plata] [#t|]?
+= falta
+[¿|][qué recibos|qué cuentas|qué pagos|qué facturas] [faltan|están pendientes|quedan sin pagar|esperan todavía|me quedan por cubrir] [#t|]?
+[¿|]qué [me falta|me queda|tengo] [por|que] pagar [#t|]?
+= proximo
+[¿|][qué pago|qué cuenta|qué recibo] [está más cerca|viene primero|sigue|me toca ahora|vence antes]?
+= tengo
+[¿|][cuánta plata|cuánto dinero] [cargo|traigo|manejo|tengo encima|poseo|hay en total|tengo por todo]?
+= siempre
+[¿|][gasto|estoy soltando|se me va|estoy gastando] [más rápido|más plata|más|demasiado] [de lo normal|que siempre|de lo que acostumbro|que de costumbre]?
+= racha
+[¿|][cuántos días seguidos|hasta cuántos días seguidos|cuál es mi récord de días] [he llegado|aguanté|he pasado|estuve] sin [gastar|gastar nada|comprar]?
+= finde
+[¿|][gasto|se me va|suelto] más [dinero|plata|] [los sábados y domingos|cuando llega el fin de semana|en fin de semana]?
+= compra
+[¿|][de cuánto|a cuánto] [suele ser|me sale|anda] [cada compra|una compra normal|cada gasto|cada ticket]?
+= porque
+[¿|][qué hizo que|por qué] [se disparara el gasto|subiera tanto lo que gasté|gastara tanto|se me fuera tanto dinero] [#t|]?
+= dias-quedan
+[¿|]cuántos días [faltan|quedan] para [el treinta|acabar el mes|fin de mes|que acabe el mes]?
+= parte
+[¿|]qué [parte|porción|porcentaje|tajada] de lo que [gano|me entra|cobro] [es|sale de|viene de|pone] #c?
+= pagado
+[¿|][ya pagué|ya quedó|ya cubrí|está pagado|sigue pendiente|falta pagar|ya aboné|ya le mandé la plata a] #c?
+= resumen
+[¿|]cómo [salí|cerré|me fue|voy|ando|quedé] [#t|de plata #t]?

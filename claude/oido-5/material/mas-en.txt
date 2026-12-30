@@ -1,0 +1,57 @@
+# Frases propias para las clases que el pedido 1 no trae, y para las parejas contrarias. = clase.
+= debo
+how much [do I owe|am I in debt|do I have to pay back|do I have to give back|money do I owe people] [in total|right now|altogether|]?
+who [do I owe|do I have to pay back|am I in debt to] [money|]?
+what [do my debts|does everything I owe|does what I have to return] [add up to|come to|total]?
+= me-deben
+who [owes me|hasn't paid me back|still owes me] [money|cash|]?
+who did I lend [money|cash] to?
+= mes-caro
+which month [did my spending get out of control|did I spend the most|did I overspend|was the most expensive|cost me the most|did I go overboard|was I most wasteful]?
+what [has been|was] my [worst|most expensive|roughest|priciest|heaviest] month [for spending|for my wallet|]?
+= cobros
+how many times [did money come in|did I get paid|was I paid|did a deposit land|did I collect|did they pay me] [#t|]?
+how many [deposits|paychecks|incomes|payouts] [did I get|came in|did I receive|landed] [#t|]?
+= gastos
+how many times did I [spend|buy something|pay for something|let money go|pull out my wallet] [#t|]?
+how many [purchases|expenses|outgoing payments] [did I make|were there|do I have] [#t|]?
+= entro
+how much [did I take in|have I taken in|did I receive|did they pay me|money landed|did I collect|did they hand me|dough did I make] [#t|]?
+= gasto
+how much [flew out of my wallet|went out|did I shell out|did my payments come to|did I let go of|did I part with|did my spending come to] [#t|]?
+what [did #t come to in spending|did all my payments add up to #t|did I pay out in total #t]?
+= mayor
+what was the [heaviest bill|priciest purchase|largest payment|hardest hit|biggest single charge] [#t|I've made|of all|]?
+= enque
+what [category|kind of thing] [empties my wallet|eats my money|drains me|takes the most|is bleeding me] [#t|]?
+where does [most of|the bulk of] my [spending|money] go [#t|]?
+= falta
+[which|what] [bills|payments|charges] [are left|are still pending|do I still have to pay|haven't been paid|are unpaid] [#t|]?
+what [is left for me to pay|do I still have to pay|remains to be paid|have I yet to pay] [#t|]?
+= proximo
+[which|what] [payment|bill|charge] is [closest|coming up first|next|due soonest]?
+= tengo
+[how much money|how much cash] [do I have in all|am I carrying|do I hold|is there in total|have I got altogether]?
+= siempre
+[am I|is my money] [spending faster|going out faster|burning quicker|spending more] than [usual|normal|it usually does|I normally do]?
+= racha
+what's [the most days in a row|my record of days|the longest I've gone] without [spending|spending anything|buying anything]?
+= finde
+do I [overspend|spend more|let go of more money] [on weekends|when the weekend comes|on Saturdays and Sundays]?
+= compra
+what [does each purchase|does a purchase|does each expense] [usually|normally|] [come out to|run|average]?
+= porque
+why [did so much money go out|did my spending jump|was my spending so high|did my expenses swell|has so much gone out] [#t|]?
+= dias-quedan
+how many days [are left|until|till|to go before] [the thirtieth|the end of the month|the month ends|the month is over]?
+= cierre
+how [do I close out|will I finish|do I end up|will I close|do I wrap up] [the month|this month] [at this rate|if nothing changes|]?
+= parte
+what [share|part|slice|percent] of [what I earn|what I make|my income] [is|comes from] #c?
+= pagado
+[did I pay|have I covered|did I settle|do I still need to pay|am I done paying] #c?
+is #c [still pending|paid|still unpaid|still open|settled|done]?
+= resumen
+how [did I come out|did I do|am I doing with money|did it go with money] [#t|]?
+= tope
+how much [can I spend|am I able to spend|may I spend|am I allowed to spend] [a day|per day|each day]?
