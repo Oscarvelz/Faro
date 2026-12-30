@@ -12436,3 +12436,69 @@ La pieza:
   La primera corrida (red1141) dio un
   fallo más, el de la cerca de arriba, y
   se repitió entera tras la adjudicación.
+
+## 1.3.1142 · 2026-12-30
+
+LA CURA DEL MES NOMBRADO (defecto 8 del
+relevo de Claude), por orden de Oscar:
+este arreglo va antes que cualquier
+oído nuevo.
+
+El fallo: con el libro en febrero,
+preguntar por enero contestaba con los
+números de febrero y el rótulo «este
+mes». El resolvedor de la casa,
+periodOf, ya ata el mes nombrado; dos
+familias no lo usaban: el brazo de
+ingresos de caceria865 (sin ranura de
+período, totalizaba el mes en curso) y
+la puerta de descomposición sin marco
+de answerFollowUp (sus anclas no traen
+meses nombrados y el período nacía
+escrito a mano con la llave del mes en
+curso).
+
+La cura, en ask2.ts y dos puntos:
+- En caceria865 el brazo resuelve con
+  periodOf: si es el mes en curso, la
+  respuesta de hoy queda palabra por
+  palabra; si es otro, filtra con
+  inPeriod, suma con view y nombra el
+  período.
+- En la puerta sin marco, si periodOf
+  resuelve un mes distinto sirve ese
+  mes y el veredicto abre con su nombre
+  en los dos idiomas; si el mes
+  nombrado no tiene filas, la puerta se
+  abstiene en vez de servir el mes en
+  curso.
+- Control declarado: «el mes pasado»
+  en la forma de cobros pasa a enero,
+  porque caía por el mismo punto.
+
+Su medida en casa (libro sintético,
+hoy 2027-02-17): antes, la forma de
+cobros caía a febrero en 11 de 12 meses
+y la del gasto mayor por la puerta sin
+marco servía febrero en 11 de 12, en
+los dos idiomas; después, 12 de 12 atan
+y nombran su mes. Cambiaron 34 de 83
+respuestas: las caídas más el control.
+Sonda de Canon sobre el libro de
+prueba de la casa: «¿cuántas veces me
+pagaron en octubre?» nombra octubre;
+«este mes» conserva su respuesta
+palabra por palabra. El ask2 compuesto
+quedó idéntico al de su árbol curado
+(huella aae371fa).
+
+Enfermedad vecina nombrada en su acta,
+fuera de esta pieza: en inglés «How
+many times was I paid in X?» ata el mes
+pero contesta otra pregunta (el gasto,
+no los cobros); queda en el tablero
+como familia equivocada.
+
+- Corrida entera de Canon: red1142,
+  8.111 pruebas, 7 fallos (el conjunto
+  parado entero), tipos 0, CORRIDA_DONE.
