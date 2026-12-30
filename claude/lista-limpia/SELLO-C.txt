@@ -1,4 +1,4 @@
-# Sello C · 2026-12-29T22:11:05Z · la carpeta entera al entregar
+# Sello C · 2026-12-30T01:54:54Z · la carpeta entera al entregar
 f1e732364a36d4af75cb3b7cd54322fd9e12aa9e9de97a27ab7e3ec17e717842  ./BATUTA.md
 454bbb37af4d8b4f05117b0b2117496420a0de2f6d523f2afc0e4820fc262817  ./LEEME.md
 5894b23606f86f064479babf46441e56f6d16cd6da21db3263649fd2254d5816  ./LICENCIAS.md

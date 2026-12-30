@@ -1,0 +1,352 @@
+{"id":"LL2-es-001","v":{"de":"motor","r":{"kind":"answer","v":"Tonada · este mes: salieron $6 en 1 movimiento."}}}
+{"id":"LL2-es-002","v":{"de":"oido · pagado","r":{"kind":"answer","v":"Todavía no: «Internet» sigue por pagar — $39, vence el 22 de febrero de 2027."}}}
+{"id":"LL2-es-003","v":{"de":"oido · pagado","r":{"kind":"answer","v":"Todavía no: «Alquiler» sigue por pagar — C$3,900, vence el 25 de febrero de 2027."}}}
+{"id":"LL2-es-004","v":{"de":"cortesia · pague","r":{"kind":"answer","v":"Ninguno: hay un pago de Alquiler todos los meses, desde agosto de 2026 hasta enero de 2027."}}}
+{"id":"LL2-es-005","v":{"de":"oido · pagado","r":{"kind":"answer","v":"Todavía no: «Internet» sigue por pagar — $39, vence el 22 de febrero de 2027."}}}
+{"id":"LL2-es-007","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-es-008","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-es-009","v":{"de":"oido · pagado","r":{"kind":"answer","v":"Todavía no: «Alquiler» sigue por pagar — C$3,900, vence el 25 de febrero de 2027."}}}
+{"id":"LL2-es-010","v":{"de":"cortesia · oido · pagado","r":{"kind":"answer","v":"Todavía no: «Alquiler» sigue por pagar — C$4,800, vence el 24 de febrero de 2027."}}}
+{"id":"LL2-es-011","v":{"de":"cortesia · oido · pagado","r":{"kind":"answer","v":"Sí: «Tonada» está pagado — $6, el 2027-02-12."}}}
+{"id":"LL2-es-012","v":{"de":"oido · pagado","r":{"kind":"answer","v":"Sí: «Tonada» está pagado — C$216, el 2027-02-12."}}}
+{"id":"LL2-es-013","v":{"de":"oido · pagado","r":{"kind":"answer","v":"Todavía no: «Alquiler» sigue por pagar — C$4,800, vence el 24 de febrero de 2027."}}}
+{"id":"LL2-es-014","v":{"de":"oido · pagado","r":{"kind":"answer","v":"Todavía no: «Alquiler» sigue por pagar — $310, vence el 26 de febrero de 2027."}}}
+{"id":"LL2-es-019","v":{"de":"oido · pagado","r":{"kind":"answer","v":"Todavía no: «Alquiler» sigue por pagar — C$3,900, vence el 25 de febrero de 2027."}}}
+{"id":"LL2-es-020","v":{"de":"oido · pagado","r":{"kind":"answer","v":"Todavía no: «Alquiler» sigue por pagar — $310, vence el 26 de febrero de 2027."}}}
+{"id":"LL2-es-021","v":{"de":"oido · pagado","r":{"kind":"answer","v":"Sí: «Vidora» está pagado — $14, el 2027-02-05."}}}
+{"id":"LL2-es-022","v":{"de":"oido · pagado","r":{"kind":"answer","v":"Sí: «Tonada» está pagado — C$216, el 2027-02-12."}}}
+{"id":"LL2-es-023","v":{"de":"oido · pagado","r":{"kind":"answer","v":"Sí: «Tonada» está pagado — C$216, el 2027-02-12."}}}
+{"id":"LL2-es-024","v":{"de":"oido · pagado","r":{"kind":"answer","v":"Sí: «Vidora» está pagado — $14, el 2027-02-05."}}}
+{"id":"LL2-es-025","v":{"de":"oido · pagado","r":{"kind":"answer","v":"Todavía no: «Alquiler» sigue por pagar — C$3,900, vence el 25 de febrero de 2027."}}}
+{"id":"LL2-es-026","v":{"de":"agenda","r":{"kind":"answer","v":"«Tonada» cae el 12 de marzo de 2027 (2027-03-12) — en 23 días."}}}
+{"id":"LL2-es-028","v":{"de":"motor","r":{"kind":"answer","v":"Tonada · este mes: salieron C$216 en 1 movimiento."}}}
+{"id":"LL2-es-029","v":{"de":"motor","r":{"kind":"answer","v":"Tonada · este mes: salieron C$216 en 1 movimiento."}}}
+{"id":"LL2-es-030","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-es-031","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-es-032","v":{"de":"motor","r":{"kind":"answer","v":"Tonada · este mes: salieron C$216 en 1 movimiento."}}}
+{"id":"LL2-es-033","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-es-034","v":{"de":"motor","r":{"kind":"answer","v":"Hay una cosa que avisar de tu libro, en orden de peso: «Transporte» viene subiendo de a poco. Los últimos dos meses promedian $377 al mes, contra tu base de $125.31 (+201%)."}}}
+{"id":"LL2-es-036","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-es-037","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-es-038","v":{"de":"contrafactual","r":{"kind":"answer","v":"Si dejaras de gastar en eso, juntarías C$86.40 al mes — C$1,036.80 en un año."}}}
+{"id":"LL2-es-039","v":{"de":"motor","r":{"kind":"schedules"}}}
+{"id":"LL2-es-040","v":{"de":"motor","r":{"kind":"answer","v":"Ese precio no está en tu libro: tu libro guarda lo que tú pagaste por tus cosas, no los precios de la calle ni de las tiendas. Si lo compras y lo anotas, ese precio sí queda guardado."}}}
+{"id":"LL2-es-041","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-es-042","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-es-043","v":{"de":"oido · pagado","r":{"kind":"answer","v":"Sí: «Tonada» está pagado — $6, el 2027-02-12."}}}
+{"id":"LL2-es-044","v":{"de":"oido · pagado","r":{"kind":"answer","v":"Sí: «Tonada» está pagado — C$216, el 2027-02-12."}}}
+{"id":"LL2-es-045","v":{"de":"motor","r":{"kind":"answer","v":"Todavía no: «Internet» sigue por pagar — C$720, vence el 19 de febrero de 2027."}}}
+{"id":"LL2-es-048","v":{"de":"motor","r":{"kind":"answer","v":"Contra tu propio libro, que es la única vara honesta: te entraron C$17,456 este mes, salieron C$12,976, tu Queda es -C$7,465 y llevas C$25,958 guardados. Si me nombras la cifra exacta, te digo su porcentaje de tu mes al centavo. Puedo cometer errores: es una lectura de tus datos, no una orden."}}}
+{"id":"LL2-es-049","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-es-050","v":{"de":"oido · pagado","r":{"kind":"answer","v":"Todavía no: «Agua» sigue por pagar — $21, vence el 27 de febrero de 2027."}}}
+{"id":"LL2-es-051","v":{"de":"oido · exportar · faro-mismo","r":{"kind":"answer","v":"Eso vive en Arriba a la derecha, el panel de Exportar: es «Exportar», en el área de Ajustes. Ahí ves las mismas cifras que yo uso para responderte."}}}
+{"id":"LL2-es-052","v":{"de":"oido · exportar · faro-mismo","r":{"kind":"answer","v":"Eso vive en Arriba a la derecha, el panel de Exportar: es «Exportar», en el área de Ajustes. Ahí ves las mismas cifras que yo uso para responderte."}}}
+{"id":"LL2-es-053","v":{"de":"oido · exportar · faro-mismo","r":{"kind":"answer","v":"Eso vive en Arriba a la derecha, el panel de Exportar: es «Exportar», en el área de Ajustes. Ahí ves las mismas cifras que yo uso para responderte."}}}
+{"id":"LL2-es-054","v":{"de":"oido · exportar · faro-mismo","r":{"kind":"answer","v":"Eso vive en Arriba a la derecha, el panel de Exportar: es «Exportar», en el área de Ajustes. Ahí ves las mismas cifras que yo uso para responderte."}}}
+{"id":"LL2-es-055","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-es-056","v":{"de":"oido · exportar · faro-mismo","r":{"kind":"answer","v":"Eso vive en Arriba a la derecha, el panel de Exportar: es «Exportar», en el área de Ajustes. Ahí ves las mismas cifras que yo uso para responderte."}}}
+{"id":"LL2-es-057","v":{"de":"oido · exportar · faro-mismo","r":{"kind":"answer","v":"Eso vive en Arriba a la derecha, el panel de Exportar: es «Exportar», en el área de Ajustes. Ahí ves las mismas cifras que yo uso para responderte."}}}
+{"id":"LL2-es-058","v":{"de":"oido · exportar · faro-mismo","r":{"kind":"answer","v":"Eso vive en Arriba a la derecha, el panel de Exportar: es «Exportar», en el área de Ajustes. Ahí ves las mismas cifras que yo uso para responderte."}}}
+{"id":"LL2-es-059","v":{"de":"motor","r":{"kind":"answer","v":"La sincronía se ve en la barra de arriba, en su punto, y vive en Ajustes → Cuenta. Faro entra sin internet, trabaja y guarda en tu aparato, y sincroniza solo cuando vuelve la conexión: no tienes que hacer nada para respaldar lo local."}}}
+{"id":"LL2-es-060","v":{"de":"oido · exportar · faro-mismo","r":{"kind":"answer","v":"Eso vive en Arriba a la derecha, el panel de Exportar: es «Exportar», en el área de Ajustes. Ahí ves las mismas cifras que yo uso para responderte."}}}
+{"id":"LL2-es-061","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-es-062","v":{"de":"motor","r":{"kind":"answer","v":"Tu Queda de hoy es $924 con todo reservado: eso es lo que puedes mandar o prestar sin que el mes se rompa. Dime cuánto te piden y te digo exacto qué te quedaría. Puedo cometer errores: es una lectura de tus datos, no una orden."}}}
+{"id":"LL2-es-063","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-es-064","v":{"de":"oido · exportar · faro-mismo","r":{"kind":"answer","v":"Eso vive en Arriba a la derecha, el panel de Exportar: es «Exportar», en el área de Ajustes. Ahí ves las mismas cifras que yo uso para responderte."}}}
+{"id":"LL2-es-065","v":{"de":"motor","r":{"kind":"answer","v":"En ahorros tienes $968: $172 de emergencia, $472 de retiro y $324 de meta."}}}
+{"id":"LL2-es-066","v":{"de":"oido · exportar · faro-mismo","r":{"kind":"answer","v":"Eso vive en Arriba a la derecha, el panel de Exportar: es «Exportar», en el área de Ajustes. Ahí ves las mismas cifras que yo uso para responderte."}}}
+{"id":"LL2-es-067","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-es-068","v":{"de":"motor","r":{"kind":null}}}
+{"id":"LL2-es-069","v":{"de":"motor","r":{"kind":null}}}
+{"id":"LL2-es-070","v":{"de":"oido · exportar · faro-mismo","r":{"kind":"answer","v":"Eso vive en Arriba a la derecha, el panel de Exportar: es «Exportar», en el área de Ajustes. Ahí ves las mismas cifras que yo uso para responderte."}}}
+{"id":"LL2-es-071","v":{"de":"oido · exportar · faro-mismo","r":{"kind":"answer","v":"Eso vive en Arriba a la derecha, el panel de Exportar: es «Exportar», en el área de Ajustes. Ahí ves las mismas cifras que yo uso para responderte."}}}
+{"id":"LL2-es-072","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-es-073","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-es-074","v":{"de":"oido · exportar · faro-mismo","r":{"kind":"answer","v":"Eso vive en Arriba a la derecha, el panel de Exportar: es «Exportar», en el área de Ajustes. Ahí ves las mismas cifras que yo uso para responderte."}}}
+{"id":"LL2-es-075","v":{"de":"oido · exportar · faro-mismo","r":{"kind":"answer","v":"Eso vive en Arriba a la derecha, el panel de Exportar: es «Exportar», en el área de Ajustes. Ahí ves las mismas cifras que yo uso para responderte."}}}
+{"id":"LL2-es-076","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-es-077","v":{"de":"motor","r":{"kind":"answer","v":"Ese precio no está en tu libro: tu libro guarda lo que tú pagaste por tus cosas, no los precios de la calle ni de las tiendas. Si lo compras y lo anotas, ese precio sí queda guardado."}}}
+{"id":"LL2-es-078","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-es-079","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-es-080","v":{"de":"motor","r":{"kind":"answer","v":"No encuentro ningún cargo así en tu libro: ni por el monto ni por el nombre que trajiste. Si me das el monto exacto o el nombre tal cual aparece, lo busco de nuevo — no adivino cuál podría ser."}}}
+{"id":"LL2-es-081","v":{"de":"motor","r":{"kind":"answer","v":"En este mes tienes 14 movimientos de salida, que suman $1,600."}}}
+{"id":"LL2-es-082","v":{"de":"faro-mismo","r":{"kind":"answer","v":"Importas en Importar del banco, en su hoja de Importar: primero te muestra el mapa de columnas para que lo confirmes (Faro no adivina una columna en silencio), y todo lo importado pasa por la mesa de revisión antes de ser línea."}}}
+{"id":"LL2-es-083","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-es-084","v":{"de":"motor","r":{"kind":"answer","v":"Tu libro vive en tu teléfono y Faro no lo comparte con nadie: nadie más mira tus datos desde la app. Otra persona solo ve lo que tú le enseñes, en tu pantalla o en un Expediente que tú exportes y le pases."}}}
+{"id":"LL2-es-085","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-es-086","v":{"de":"motor","r":{"kind":"answer","v":"Eso vive en Mesa de cambio · píldora de moneda: es «Mesa de cambio: tasa, conversión y moneda invitada», en el área de Mesa de cambio. Ahí ves las mismas cifras que yo uso para responderte."}}}
+{"id":"LL2-es-087","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-es-088","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-es-089","v":{"de":"motor","r":{"kind":"answer","v":"No tienes ningún libro guardado en el Archivo: aquí solo está este libro."}}}
+{"id":"LL2-es-090","v":{"de":"motor","r":{"kind":"answer","v":"Anotas en la Hoja de Captura, con el + o el −: escribes el monto y el concepto en tus palabras, también pegando una lista o escaneando. Lo que escribes nace como borrador y solo al guardarlo en la mesa se vuelve línea."}}}
+{"id":"LL2-es-091","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-es-092","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-es-093","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-es-094","v":{"de":"motor","r":{"kind":"answer","v":"Eso es una pregunta legal y yo no soy abogado: lo que un acreedor puede o no puede hacer depende de tu estado y de tu contrato, y un error ahí sale caro, así que no lo adivino. Lo que sí te digo de tu libro: tu libro no trae deuda en tarjetas anotada. Con la cifra clara, la pregunta legal la responde quien conoce tu caso."}}}
+{"id":"LL2-es-095","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-es-096","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-es-097","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-es-098","v":{"de":"motor","r":{"kind":"answer","v":"Eso vive en La hoja de Compartir, al compartir desde otra app (sus puertas caen en Central): es «Compartir con Faro», en el área de Captura."}}}
+{"id":"LL2-es-099","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-es-100","v":{"de":"oido · exportar · faro-mismo","r":{"kind":"answer","v":"Eso vive en Arriba a la derecha, el panel de Exportar: es «Exportar», en el área de Ajustes. Ahí ves las mismas cifras que yo uso para responderte."}}}
+{"id":"LL2-es-101","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-es-102","v":{"de":"oido · disponible · libre","r":{"kind":"answer","v":"Te quedan -C$10,122 para terminar el mes, ya con C$11,196 reservados y la resta del mes en C$1,074: entraron C$12,643 y salieron C$11,569. Esa queda es parte de tu total de C$31,816, con C$29,622 en ahorros y C$1,120 que te deben."}}}
+{"id":"LL2-es-103","v":{"de":"oido · disponible · libre","r":{"kind":"answer","v":"Te quedan -C$7,465 para terminar el mes, ya con C$11,945 reservados y la resta del mes en C$4,480: entraron C$17,456 y salieron C$12,976. Esa queda es parte de tu total de C$33,228, con C$25,958 en ahorros y C$2,790 que te deben."}}}
+{"id":"LL2-es-104","v":{"de":"oido · disponible · libre","r":{"kind":"answer","v":"Te quedan -$641 para terminar el mes, ya con $180 reservados y la resta del mes en -$461: entraron $1,133 y salieron $1,594. Esa queda es parte de tu total de $1,377, con $1,248 en ahorros y $590 que te deben."}}}
+{"id":"LL2-es-105","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-es-106","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-es-107","v":{"de":"oido · disponible · libre","r":{"kind":"answer","v":"Te quedan $924 para terminar el mes, ya con $344 reservados y la resta del mes en $1,268: entraron $3,090 y salieron $1,822. Esa queda es parte de tu total de $2,451, con $968 en ahorros y $215 que te deben."}}}
+{"id":"LL2-es-108","v":{"de":"motor","r":{"kind":"answer","v":"Te quedan -C$10,122 para cerrar el mes, ya con C$11,196 reservados para los pagos que faltan y tus presupuestos; la resta del mes va en C$1,074."}}}
+{"id":"LL2-es-109","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-es-110","v":{"de":"oido · disponible · libre","r":{"kind":"answer","v":"Te quedan $924 para terminar el mes, ya con $344 reservados y la resta del mes en $1,268: entraron $3,090 y salieron $1,822. Esa queda es parte de tu total de $2,451, con $968 en ahorros y $215 que te deben."}}}
+{"id":"LL2-es-112","v":{"de":"cortesia · motor","r":{"kind":"answer","v":"Te quedan -C$7,465 para cerrar el mes, ya con C$11,945 reservados para los pagos que faltan y tus presupuestos; la resta del mes va en C$4,480."}}}
+{"id":"LL2-es-113","v":{"de":"motor","r":{"kind":"answer","v":"Hoy no hay dinero para gustos: la resta del dinero libre da -$344. Abajo ves por qué."}}}
+{"id":"LL2-es-114","v":{"de":"oido · disponible · libre","r":{"kind":"answer","v":"Te quedan -$641 para terminar el mes, ya con $180 reservados y la resta del mes en -$461: entraron $1,133 y salieron $1,594. Esa queda es parte de tu total de $1,377, con $1,248 en ahorros y $590 que te deben."}}}
+{"id":"LL2-es-115","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-es-116","v":{"de":"oido · disponible · libre","r":{"kind":"answer","v":"Te quedan $924 para terminar el mes, ya con $344 reservados y la resta del mes en $1,268: entraron $3,090 y salieron $1,822. Esa queda es parte de tu total de $2,451, con $968 en ahorros y $215 que te deben."}}}
+{"id":"LL2-es-117","v":{"de":"oido · disponible · libre","r":{"kind":"answer","v":"Te quedan -$641 para terminar el mes, ya con $180 reservados y la resta del mes en -$461: entraron $1,133 y salieron $1,594. Esa queda es parte de tu total de $1,377, con $1,248 en ahorros y $590 que te deben."}}}
+{"id":"LL2-es-118","v":{"de":"motor","r":{"kind":"answer","v":"Este mes: gastaste C$4,492 en 11 movimientos. Lo mayor: Mascotas C$1,202 · Remesas C$907 · Familia C$869."}}}
+{"id":"LL2-es-120","v":{"de":"motor","r":{"kind":"answer","v":"En enero de 2027 gastaste $674 en gastos fijos. En lo que va de febrero de 2027 van $640."}}}
+{"id":"LL2-es-122","v":{"de":"oido · disponible · libre","r":{"kind":"answer","v":"Te quedan -C$7,465 para terminar el mes, ya con C$11,945 reservados y la resta del mes en C$4,480: entraron C$17,456 y salieron C$12,976. Esa queda es parte de tu total de C$33,228, con C$25,958 en ahorros y C$2,790 que te deben."}}}
+{"id":"LL2-es-123","v":{"de":"oido · disponible · libre","r":{"kind":"answer","v":"Te quedan $924 para terminar el mes, ya con $344 reservados y la resta del mes en $1,268: entraron $3,090 y salieron $1,822. Esa queda es parte de tu total de $2,451, con $968 en ahorros y $215 que te deben."}}}
+{"id":"LL2-es-124","v":{"de":"oido · disponible · libre","r":{"kind":"answer","v":"Te quedan -C$10,122 para terminar el mes, ya con C$11,196 reservados y la resta del mes en C$1,074: entraron C$12,643 y salieron C$11,569. Esa queda es parte de tu total de C$31,816, con C$29,622 en ahorros y C$1,120 que te deben."}}}
+{"id":"LL2-es-125","v":{"de":"motor","r":{"kind":"answer","v":"En total tienes C$30,438: C$25,958 en ahorros y C$4,480 en mano. Es el dinero que tu libro conoce como tuyo — no cuenta efectivo fuera del libro ni el valor de tus bienes. Sin contar lo que debes (C$2,054), que es otra cuenta."}}}
+{"id":"LL2-es-127","v":{"de":"motor","r":{"kind":"answer","v":"En total tienes $1,248: $1,248 en ahorros. Es el dinero que tu libro conoce como tuyo — no cuenta efectivo fuera del libro ni el valor de tus bienes. Sin contar lo que debes ($570), que es otra cuenta."}}}
+{"id":"LL2-es-128","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-es-129","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-es-131","v":{"de":"motor","r":{"kind":"answer","v":"Para decirte si puedes con ese gasto me falta el monto — tu queda de hoy es C$1,074. Dime «$500», o «$500 y $1,200 de renta», y lo camino contra lo que ya tienes programado."}}}
+{"id":"LL2-es-133","v":{"de":"motor","r":{"kind":"answer","v":"Eso es dinero de otra persona, y tu libro guarda solo lo tuyo: lo que ganas, lo que gastas, lo que ahorras y lo que te deben a ti. De los demás solo aparece lo que tú les mandas o les prestas."}}}
+{"id":"LL2-es-134","v":{"de":"factibilidad","r":{"kind":"answer","v":"No, con lo anotado no puedes con ese gasto. Tu queda de hoy es C$1,074; lo programado del mes te deja en -C$3,436; con el gasto de una vez (C$80) el mes cierra en -C$3,516 (te faltan C$3,516). El menú de vueltas — lo mínimo que tendría que cambiar: que entren C$3,516 más antes del 25 de febrero de 2027."}}}
+{"id":"LL2-es-135","v":{"de":"motor","r":{"kind":"answer","v":"Lo normal de otra gente no te sirve; tu número sale de tu mes. Te entraron C$17,456 y con los pagos que faltan y los presupuestos reservados tu Queda es -C$7,465. Gastar por debajo de lo que entra, dejando algo apartado, es la única regla que tu libro respalda: si apartaras el 10% de lo que entra, C$1,745.60, tu techo de gasto del mes sería C$15,710.40. El porcentaje lo eliges tú. Puedo cometer errores: es una lectura de tus datos, no una orden."}}}
+{"id":"LL2-es-137","v":{"de":"motor","r":{"kind":"answer","v":"Te quedan -C$10,122 para cerrar el mes, ya con C$11,196 reservados para los pagos que faltan y tus presupuestos; la resta del mes va en C$1,074."}}}
+{"id":"LL2-es-138","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-es-141","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-es-142","v":{"de":"motor","r":{"kind":"answer","v":"Este mes, por ahora, te sobran $924: la Queda de Central va en $924 con lo que falta reservado."}}}
+{"id":"LL2-es-143","v":{"de":"motor","r":{"kind":"answer","v":"En este mes gastaste $1,284 (11 gastos). Aparte, las cuotas de préstamo del periodo suman $50: son pago de deuda, no gasto, y no entran en esa cifra. Aparte, en el periodo apartaste $260: es ahorro, no gasto, y no entra en esa cifra."}}}
+{"id":"LL2-es-144","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-es-145","v":{"de":"motor","r":{"kind":"answer","v":"Te quedan $924 para cerrar el mes, ya con $344 reservados para los pagos que faltan y tus presupuestos; la resta del mes va en $1,268."}}}
+{"id":"LL2-es-146","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-es-148","v":{"de":"motor","r":{"kind":"answer","v":"Tienes 0 tarjetas anotadas."}}}
+{"id":"LL2-es-149","v":{"de":"motor","r":{"kind":"need-amount"}}}
+{"id":"LL2-es-150","v":{"de":"motor","r":{"kind":"answer","v":"Esa persona no está en tu libro: no te debe nada anotado ni le has prestado antes, según tu libro. Si prestas, sale de tu Queda de hoy, -C$10,122, y queda a tu palabra y la suya, porque el libro no la conoce. Puedo cometer errores: es una lectura de tus datos, no una orden."}}}
+{"id":"LL2-es-151","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-es-152","v":{"de":"oido · ahorro-futuro","r":{"kind":"answer","v":"Para diciembre tendrías $2,080 en tus ahorros: hoy constan $1,248 y a tu ritmo medido de $83.20 al mes, el plazo suma $832 en 10 meses."}}}
+{"id":"LL2-es-153","v":{"de":"oido · ahorro-futuro","r":{"kind":"answer","v":"Para diciembre tendrías C$49,370 en tus ahorros: hoy constan C$29,622 y a tu ritmo medido de C$1,974.80 al mes, el plazo suma C$19,748 en 10 meses."}}}
+{"id":"LL2-es-154","v":{"de":"oido · ahorro-futuro","r":{"kind":"answer","v":"Para diciembre tendrías C$43,263.30 en tus ahorros: hoy constan C$25,958 y a tu ritmo medido de C$1,730.53 al mes, el plazo suma C$17,305.30 en 10 meses."}}}
+{"id":"LL2-es-155","v":{"de":"oido · ahorro-futuro","r":{"kind":"answer","v":"Para diciembre tendrías $1,613.30 en tus ahorros: hoy constan $968 y a tu ritmo medido de $64.53 al mes, el plazo suma $645.30 en 10 meses."}}}
+{"id":"LL2-es-156","v":{"de":"oido · ahorro-futuro","r":{"kind":"answer","v":"Para diciembre tendrías C$49,370 en tus ahorros: hoy constan C$29,622 y a tu ritmo medido de C$1,974.80 al mes, el plazo suma C$19,748 en 10 meses."}}}
+{"id":"LL2-es-157","v":{"de":"oido · ahorro-futuro","r":{"kind":"answer","v":"Para diciembre tendrías C$43,263.30 en tus ahorros: hoy constan C$25,958 y a tu ritmo medido de C$1,730.53 al mes, el plazo suma C$17,305.30 en 10 meses."}}}
+{"id":"LL2-es-158","v":{"de":"oido · ahorro-futuro","r":{"kind":"answer","v":"Para diciembre tendrías $1,613.30 en tus ahorros: hoy constan $968 y a tu ritmo medido de $64.53 al mes, el plazo suma $645.30 en 10 meses."}}}
+{"id":"LL2-es-159","v":{"de":"oido · ahorro-futuro","r":{"kind":"answer","v":"Para diciembre tendrías $2,080 en tus ahorros: hoy constan $1,248 y a tu ritmo medido de $83.20 al mes, el plazo suma $832 en 10 meses."}}}
+{"id":"LL2-es-161","v":{"de":"motor","r":{"kind":"answer","v":"En ahorros tienes $968: $172 de emergencia, $472 de retiro y $324 de meta."}}}
+{"id":"LL2-es-162","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-es-163","v":{"de":"oido · ahorro-futuro","r":{"kind":"answer","v":"Para diciembre tendrías C$49,370 en tus ahorros: hoy constan C$29,622 y a tu ritmo medido de C$1,974.80 al mes, el plazo suma C$19,748 en 10 meses."}}}
+{"id":"LL2-es-164","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-es-165","v":{"de":"oido · ahorro-futuro","r":{"kind":"answer","v":"Para diciembre tendrías $2,080 en tus ahorros: hoy constan $1,248 y a tu ritmo medido de $83.20 al mes, el plazo suma $832 en 10 meses."}}}
+{"id":"LL2-es-166","v":{"de":"oido · ahorro-futuro","r":{"kind":"answer","v":"Para diciembre tendrías C$49,370 en tus ahorros: hoy constan C$29,622 y a tu ritmo medido de C$1,974.80 al mes, el plazo suma C$19,748 en 10 meses."}}}
+{"id":"LL2-es-167","v":{"de":"motor","r":{"kind":"answer","v":"Esto es lo que alcanza, con lo anotado: Tu queda de hoy es C$4,480 y lo programado del mes te deja en -C$1,040 a fin de mes. El menú de vueltas — lo mínimo que tendría que cambiar: que entren C$1,040 más antes del 24 de febrero de 2027."}}}
+{"id":"LL2-es-168","v":{"de":"oido · ahorro-futuro","r":{"kind":"answer","v":"Para diciembre tendrías $2,080 en tus ahorros: hoy constan $1,248 y a tu ritmo medido de $83.20 al mes, el plazo suma $832 en 10 meses."}}}
+{"id":"LL2-es-169","v":{"de":"oido · ahorro-futuro","r":{"kind":"answer","v":"Para diciembre tendrías C$49,370 en tus ahorros: hoy constan C$29,622 y a tu ritmo medido de C$1,974.80 al mes, el plazo suma C$19,748 en 10 meses."}}}
+{"id":"LL2-es-170","v":{"de":"motor","r":{"kind":"answer","v":"No tienes movimientos en «Fiestas»: no hay ninguno anotado en todo tu libro, así que en este mes no hay nada que sumar."}}}
+{"id":"LL2-es-171","v":{"de":"cortesia · oido · ahorro-futuro","r":{"kind":"answer","v":"Para diciembre tendrías $1,613.30 en tus ahorros: hoy constan $968 y a tu ritmo medido de $64.53 al mes, el plazo suma $645.30 en 10 meses."}}}
+{"id":"LL2-es-172","v":{"de":"oido · ahorro-futuro","r":{"kind":"answer","v":"Para diciembre tendrías C$49,370 en tus ahorros: hoy constan C$29,622 y a tu ritmo medido de C$1,974.80 al mes, el plazo suma C$19,748 en 10 meses."}}}
+{"id":"LL2-es-173","v":{"de":"oido · ahorro-futuro","r":{"kind":"answer","v":"Para diciembre tendrías C$43,263.30 en tus ahorros: hoy constan C$25,958 y a tu ritmo medido de C$1,730.53 al mes, el plazo suma C$17,305.30 en 10 meses."}}}
+{"id":"LL2-es-174","v":{"de":"motor","r":{"kind":"answer","v":"Si tu ritmo de apartado sigue como tu promedio medido ($64.53 al mes), en 10 meses tendrás unos $1,613.30 guardados: hoy son $968 y el ritmo suma $645.30."}}}
+{"id":"LL2-es-175","v":{"de":"motor","r":{"kind":"answer","v":"Para Navidad tendrías $2,080 en tus ahorros: hoy constan $1,248 y a tu ritmo medido de $83.20 al mes, el plazo suma $832 en 10 meses."}}}
+{"id":"LL2-es-179","v":{"de":"motor","r":{"kind":"answer","v":"Para decirte el apartado me falta un solo dato: el monto de la meta — ¿cuánto cuesta eso que quieres juntar? El plazo ya lo tengo: de aquí a tu fecha hay 10 meses de apartado, y guardado ya tienes C$29,622. Con el monto, el apartado sale en el acto: (monto − lo guardado) ÷ 10."}}}
+{"id":"LL2-es-180","v":{"de":"motor","r":{"kind":"answer","v":"Tu libro no separa el ahorro por destino: no hay un bolsillo aparte para ahorrar mas. Todo tu ahorro junto es $968."}}}
+{"id":"LL2-es-183","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-es-184","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-es-185","v":{"de":"motor","r":{"kind":"answer","v":"Diciembre de 2026: gastaste C$8,927 en 13 movimientos. Lo mayor: Casa C$4,510 · Remesas C$1,295 · Mascotas C$1,015."}}}
+{"id":"LL2-es-186","v":{"de":"motor","r":{"kind":"answer","v":"Eso es dinero de otra persona, y tu libro guarda solo lo tuyo: lo que ganas, lo que gastas, lo que ahorras y lo que te deben a ti. De los demás solo aparece lo que tú les mandas o les prestas."}}}
+{"id":"LL2-es-187","v":{"de":"motor","r":{"kind":"answer","v":"En ahorros tienes $968: $172 de emergencia, $472 de retiro y $324 de meta."}}}
+{"id":"LL2-es-188","v":{"de":"motor","r":{"kind":"answer","v":"Tu próxima paga sería el 26 de febrero de 2027: tu paga viene cada 10 días — la última fue el 16 de febrero de 2027."}}}
+{"id":"LL2-es-189","v":{"de":"motor","r":{"kind":"answer","v":"Este año: gastaste C$17,643 en 29 movimientos. Lo mayor: Casa C$6,040 · Personales C$3,634 · Remesas C$3,107."}}}
+{"id":"LL2-es-190","v":{"de":"motor","r":{"kind":"answer","v":"En un año, sin pagar nada, deberías del préstamo: «Baltazar»: unos $337.41 en un año si no pagas nada (saldo de hoy más un año de interés simple a su tasa anotada). Es una cuenta con el saldo de hoy quieto, no una promesa. Puedo cometer errores: es una lectura de tus datos, no una orden."}}}
+{"id":"LL2-es-191","v":{"de":"motor","r":{"kind":"answer","v":"Este mes apartaste $260 de $1,133 que entraron: tu tasa de ahorro es el 22.9%. Bajó desde el 25.4% del mes anterior. Contra tu propia referencia, tu promedio medido de 15 meses con ingreso, que es el 7.5%: este mes vas por encima de tu promedio. Contra la referencia publicada, la regla 50·30·20, que pone el ahorro en el 20% del ingreso: estás en esa marca o por encima. La regla es una referencia, no una sentencia: la vara que manda es la tuya."}}}
+{"id":"LL2-es-193","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-es-194","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-es-195","v":{"de":"motor","r":{"kind":"answer","v":"Apartas en promedio C$1,974.80 al mes (este mes: C$6,898), medido sobre 15 meses anotados."}}}
+{"id":"LL2-es-196","v":{"de":"motor","r":{"kind":"answer","v":"En ahorros tienes $968: $172 de emergencia, $472 de retiro y $324 de meta."}}}
+{"id":"LL2-es-198","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-es-199","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-es-200","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-001","v":{"de":"oido · pagado","r":{"kind":"answer","v":"Yes: \"Tonada\" is paid — C$216, on 2027-02-12."}}}
+{"id":"LL2-en-002","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-003","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-004","v":{"de":"cortesia · pague","r":{"kind":"answer","v":"None: there is a payment for Rent every month since August 2026, through January 2027."}}}
+{"id":"LL2-en-005","v":{"de":"oido · pagado","r":{"kind":"answer","v":"Not yet: \"Internet\" is still to pay — $48, due February 21, 2027."}}}
+{"id":"LL2-en-006","v":{"de":"oido · pagado","r":{"kind":"answer","v":"Yes: \"Tonada\" is paid — C$216, on 2027-02-12."}}}
+{"id":"LL2-en-007","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-008","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-009","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-010","v":{"de":"cortesia · motor","r":{"kind":"answer","v":"Not yet: \"Rent\" is still to pay — $690, due February 25, 2027."}}}
+{"id":"LL2-en-011","v":{"de":"cortesia · oido · pagado","r":{"kind":"answer","v":"Yes: \"Tonada\" is paid — C$216, on 2027-02-12."}}}
+{"id":"LL2-en-012","v":{"de":"oido · pagado","r":{"kind":"answer","v":"Yes: \"Tonada\" is paid — C$216, on 2027-02-12."}}}
+{"id":"LL2-en-014","v":{"de":"oido · pagado","r":{"kind":"answer","v":"Not yet: \"Rent\" is still to pay — C$4,300, due February 23, 2027."}}}
+{"id":"LL2-en-015","v":{"de":"oido · pagado","r":{"kind":"answer","v":"Yes: \"Vidora\" is paid — $14, on 2027-02-05."}}}
+{"id":"LL2-en-016","v":{"de":"oido · pagado","r":{"kind":"answer","v":"Not yet: \"Rent\" is still to pay — $690, due February 25, 2027."}}}
+{"id":"LL2-en-017","v":{"de":"oido · pagado","r":{"kind":"answer","v":"Yes: \"Tonada\" is paid — C$216, on 2027-02-12."}}}
+{"id":"LL2-en-018","v":{"de":"oido · pagado","r":{"kind":"answer","v":"Yes: \"Vidora\" is paid — $14, on 2027-02-05."}}}
+{"id":"LL2-en-019","v":{"de":"oido · pagado","r":{"kind":"answer","v":"Not yet: \"Rent\" is still to pay — C$4,600, due February 24, 2027."}}}
+{"id":"LL2-en-020","v":{"de":"oido · pagado","r":{"kind":"answer","v":"Not yet: \"Rent\" is still to pay — C$4,300, due February 23, 2027."}}}
+{"id":"LL2-en-021","v":{"de":"oido · pagado","r":{"kind":"answer","v":"Yes: \"Vidora\" is paid — $14, on 2027-02-05."}}}
+{"id":"LL2-en-022","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-023","v":{"de":"oido · pagado","r":{"kind":"answer","v":"Yes: \"Tonada\" is paid — $6, on 2027-02-12."}}}
+{"id":"LL2-en-024","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-025","v":{"de":"oido · pagado","r":{"kind":"answer","v":"Not yet: \"Rent\" is still to pay — C$4,600, due February 24, 2027."}}}
+{"id":"LL2-en-026","v":{"de":"agenda","r":{"kind":"answer","v":"\"Tonada\" falls on March 12, 2027 (2027-03-12) — in 23 days."}}}
+{"id":"LL2-en-028","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-029","v":{"de":"motor","r":{"kind":"answer","v":"Tonada · this month: $6 went out over 1 entry."}}}
+{"id":"LL2-en-030","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-031","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-032","v":{"de":"motor","r":{"kind":"answer","v":"Tonada · this month: $6 went out over 1 entry."}}}
+{"id":"LL2-en-033","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-034","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-036","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-037","v":{"de":"motor","r":{"kind":"ask"}}}
+{"id":"LL2-en-038","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-039","v":{"de":"motor","r":{"kind":"schedules"}}}
+{"id":"LL2-en-040","v":{"de":"motor","r":{"kind":"answer","v":"In this month you spent $410 on Rent (1 expense)."}}}
+{"id":"LL2-en-041","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-042","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-043","v":{"de":"motor","r":{"kind":"answer","v":"On Tonada you have C$216 in this month (1 entry)."}}}
+{"id":"LL2-en-044","v":{"de":"motor","r":{"kind":"answer","v":"Tonada · this month: C$216 went out over 1 entry."}}}
+{"id":"LL2-en-045","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-047","v":{"de":"motor","r":{"kind":"answer","v":"Your book doesn't record which account each payment came from: it records the amount, the concept and the date, but not the source account. Your money is known together, not separated by account."}}}
+{"id":"LL2-en-048","v":{"de":"promedio","r":{"kind":"answer","v":"Internet costs you $55 a month on average — measured over 6 months with lines of its own, not over the book's 15 months. This month it's at $0."}}}
+{"id":"LL2-en-049","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-050","v":{"de":"oido · pagado","r":{"kind":"answer","v":"Not yet: \"Phone\" is still to pay — $42, due February 26, 2027."}}}
+{"id":"LL2-en-051","v":{"de":"oido · exportar · faro-mismo","r":{"kind":"answer","v":"That lives on Top right, the Export panel: it's \"Export\", in the Settings area. There you see the same figures I use to answer you."}}}
+{"id":"LL2-en-052","v":{"de":"oido · exportar · faro-mismo","r":{"kind":"answer","v":"That lives on Top right, the Export panel: it's \"Export\", in the Settings area. There you see the same figures I use to answer you."}}}
+{"id":"LL2-en-053","v":{"de":"oido · exportar · faro-mismo","r":{"kind":"answer","v":"That lives on Top right, the Export panel: it's \"Export\", in the Settings area. There you see the same figures I use to answer you."}}}
+{"id":"LL2-en-054","v":{"de":"oido · exportar · faro-mismo","r":{"kind":"answer","v":"That lives on Top right, the Export panel: it's \"Export\", in the Settings area. There you see the same figures I use to answer you."}}}
+{"id":"LL2-en-055","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-056","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-057","v":{"de":"oido · exportar · faro-mismo","r":{"kind":"answer","v":"That lives on Top right, the Export panel: it's \"Export\", in the Settings area. There you see the same figures I use to answer you."}}}
+{"id":"LL2-en-058","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-059","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-060","v":{"de":"oido · exportar · faro-mismo","r":{"kind":"answer","v":"That lives on Top right, the Export panel: it's \"Export\", in the Settings area. There you see the same figures I use to answer you."}}}
+{"id":"LL2-en-061","v":{"de":"motor","r":{"kind":"answer","v":"That lives on Desk, Have chip: it's \"Have (balances and accounts)\", in the Desk area. There you see the same figures I use to answer you."}}}
+{"id":"LL2-en-062","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-063","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-064","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-065","v":{"de":"motor","r":{"kind":"answer","v":"That lives on Study → Flow: it's \"Cash flow and where it goes\", in the Study area. There you see the same figures I use to answer you."}}}
+{"id":"LL2-en-066","v":{"de":"oido · exportar · faro-mismo","r":{"kind":"answer","v":"That lives on Top right, the Export panel: it's \"Export\", in the Settings area. There you see the same figures I use to answer you."}}}
+{"id":"LL2-en-067","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-068","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-069","v":{"de":"motor","r":{"kind":null}}}
+{"id":"LL2-en-070","v":{"de":"motor","r":{"kind":"answer","v":"That lives on Top right, the Export panel: it's \"Export\", in the Settings area. There you see the same figures I use to answer you."}}}
+{"id":"LL2-en-071","v":{"de":"oido · exportar · faro-mismo","r":{"kind":"answer","v":"That lives on Top right, the Export panel: it's \"Export\", in the Settings area. There you see the same figures I use to answer you."}}}
+{"id":"LL2-en-072","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-073","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-074","v":{"de":"oido · exportar · faro-mismo","r":{"kind":"answer","v":"That lives on Top right, the Export panel: it's \"Export\", in the Settings area. There you see the same figures I use to answer you."}}}
+{"id":"LL2-en-075","v":{"de":"oido · exportar · faro-mismo","r":{"kind":"answer","v":"That lives on Top right, the Export panel: it's \"Export\", in the Settings area. There you see the same figures I use to answer you."}}}
+{"id":"LL2-en-076","v":{"de":"motor","r":{"kind":"answer","v":"That lives on Top right, the Export panel: it's \"Export\", in the Settings area. There you see the same figures I use to answer you."}}}
+{"id":"LL2-en-077","v":{"de":"motor","r":{"kind":"answer","v":"That price isn't in your book: your book holds what you paid for your things, not street or store prices. If you buy it and record it, that price does get kept."}}}
+{"id":"LL2-en-078","v":{"de":"motor","r":{"kind":"answer","v":"That lives on Top right, the Export panel: it's \"Export\", in the Settings area. There you see the same figures I use to answer you."}}}
+{"id":"LL2-en-079","v":{"de":"oido · exportar · faro-mismo","r":{"kind":"answer","v":"That lives on Top right, the Export panel: it's \"Export\", in the Settings area. There you see the same figures I use to answer you."}}}
+{"id":"LL2-en-080","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-081","v":{"de":"motor","r":{"kind":"ask"}}}
+{"id":"LL2-en-082","v":{"de":"faro-mismo","r":{"kind":"answer","v":"You import in Import from your bank, on its Import sheet: first it shows you the column map to confirm (Faro never guesses a column silently), and everything imported passes through the review table before becoming a line."}}}
+{"id":"LL2-en-083","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-084","v":{"de":"motor","r":{"kind":"answer","v":"Your book lives on your phone and Faro shares it with no one: nobody else sees your data from the app. Another person only sees what you show them, on your screen or in a File you export and hand over."}}}
+{"id":"LL2-en-085","v":{"de":"motor","r":{"kind":"answer","v":"That lives on Capture sheet (+ / −): it's \"Write it as I think it / Paste a list / Scan\", in the Capture area. There you see the same figures I use to answer you."}}}
+{"id":"LL2-en-086","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-087","v":{"de":"motor","r":{"kind":"ask"}}}
+{"id":"LL2-en-088","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-089","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-090","v":{"de":"motor","r":{"kind":"answer","v":"That lives on Capture sheet (+ / −): it's \"Write it as I think it / Paste a list / Scan\", in the Capture area. There you see the same figures I use to answer you."}}}
+{"id":"LL2-en-091","v":{"de":"motor","r":{"kind":null}}}
+{"id":"LL2-en-092","v":{"de":"motor","r":{"kind":"answer","v":"You have C$1,553 left to close the month, with C$10,043 already reserved for the payments ahead and your budgets; the month's subtraction stands at C$11,596."}}}
+{"id":"LL2-en-093","v":{"de":"oido · exportar · faro-mismo","r":{"kind":"answer","v":"That lives on Top right, the Export panel: it's \"Export\", in the Settings area. There you see the same figures I use to answer you."}}}
+{"id":"LL2-en-094","v":{"de":"motor","r":{"kind":"answer","v":"That's a legal question and I'm not a lawyer: what a creditor can or can't do depends on your state and your contract, and a mistake there gets expensive, so I won't guess it. What I do tell you from your book: your book carries no recorded card debt. With the figure clear, the legal question goes to whoever knows your case."}}}
+{"id":"LL2-en-095","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-096","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-097","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-098","v":{"de":"motor","r":{"kind":"answer","v":"That lives on The Share sheet, when you share from another app (its doors land on the Desk): it's \"Sharing with Faro\", in the Capture area."}}}
+{"id":"LL2-en-099","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-100","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-101","v":{"de":"motor","r":{"kind":"answer","v":"To tell you whether you can take that expense on I need the amount — your left today is -$661. Tell me \"$500\", or \"$500 and $1,200 of rent\", and I'll walk it against what's already scheduled."}}}
+{"id":"LL2-en-102","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-103","v":{"de":"motor","r":{"kind":"answer","v":"There's no free money today: the subtraction gives -$745. Below is why, piece by piece."}}}
+{"id":"LL2-en-104","v":{"de":"motor","r":{"kind":"answer","v":"What you have set aside today: $1,506: Emergency $514 · Retirement $238 · Goal $754."}}}
+{"id":"LL2-en-105","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-106","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-107","v":{"de":"oido · disponible · libre","r":{"kind":"answer","v":"You have -C$3,247 left to finish the month, with C$12,056 reserved and the subtraction at C$8,809: C$22,167 came in and C$13,358 went out. That left is part of your C$38,943 total, with C$28,484 in savings and C$1,650 owed to you."}}}
+{"id":"LL2-en-108","v":{"de":"motor","r":{"kind":"answer","v":"You have C$1,553 left to close the month, with C$10,043 already reserved for the payments ahead and your budgets; the month's subtraction stands at C$11,596."}}}
+{"id":"LL2-en-109","v":{"de":"oido · disponible · libre","r":{"kind":"answer","v":"You have $666 left to finish the month, with $865 reserved and the subtraction at $1,531: $2,974 came in and $1,443 went out. That left is part of your $3,778 total, with $1,692 in savings and $555 owed to you."}}}
+{"id":"LL2-en-110","v":{"de":"el-todo · motor","r":{"kind":"answer","v":"I don't know how to read \"room\" with what's in your book, and I won't hand you everything you spent over that time as if it were that. Give me the category, the concept or the date and I'll look it up."}}}
+{"id":"LL2-en-112","v":{"de":"cortesia · motor","r":{"kind":"answer","v":"You have $666 left to close the month, with $865 already reserved for the payments ahead and your budgets; the month's subtraction stands at $1,531."}}}
+{"id":"LL2-en-113","v":{"de":"oido · disponible · libre","r":{"kind":"answer","v":"You have -C$3,247 left to finish the month, with C$12,056 reserved and the subtraction at C$8,809: C$22,167 came in and C$13,358 went out. That left is part of your C$38,943 total, with C$28,484 in savings and C$1,650 owed to you."}}}
+{"id":"LL2-en-114","v":{"de":"oido · disponible · libre","r":{"kind":"answer","v":"You have -$871 left to finish the month, with $210 reserved and the subtraction at -$661: $1,306 came in and $1,967 went out. That left is part of your $1,205 total, with $1,506 in savings and $360 owed to you."}}}
+{"id":"LL2-en-115","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-116","v":{"de":"oido · disponible · libre","r":{"kind":"answer","v":"You have -C$3,247 left to finish the month, with C$12,056 reserved and the subtraction at C$8,809: C$22,167 came in and C$13,358 went out. That left is part of your C$38,943 total, with C$28,484 in savings and C$1,650 owed to you."}}}
+{"id":"LL2-en-117","v":{"de":"oido · disponible · libre","r":{"kind":"answer","v":"You have -$871 left to finish the month, with $210 reserved and the subtraction at -$661: $1,306 came in and $1,967 went out. That left is part of your $1,205 total, with $1,506 in savings and $360 owed to you."}}}
+{"id":"LL2-en-118","v":{"de":"motor","r":{"kind":"answer","v":"This month: you spent C$6,051 over 12 entries. The biggest: Personal C$1,784 · Remittances C$1,343 · Pets C$1,320."}}}
+{"id":"LL2-en-119","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-120","v":{"de":"oido · disponible · libre","r":{"kind":"answer","v":"You have -$871 left to finish the month, with $210 reserved and the subtraction at -$661: $1,306 came in and $1,967 went out. That left is part of your $1,205 total, with $1,506 in savings and $360 owed to you."}}}
+{"id":"LL2-en-121","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-122","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-123","v":{"de":"oido · disponible · libre","r":{"kind":"answer","v":"You have -C$3,247 left to finish the month, with C$12,056 reserved and the subtraction at C$8,809: C$22,167 came in and C$13,358 went out. That left is part of your C$38,943 total, with C$28,484 in savings and C$1,650 owed to you."}}}
+{"id":"LL2-en-124","v":{"de":"libre","r":{"kind":"answer","v":"You have C$1,553 left to finish the month, with C$10,043 reserved and the subtraction at C$11,596: C$26,131 came in and C$14,535 went out. That left is part of your C$45,586 total, with C$31,940 in savings and C$2,050 owed to you."}}}
+{"id":"LL2-en-125","v":{"de":"motor","r":{"kind":"answer","v":"You have $666 left to close the month, with $865 already reserved for the payments ahead and your budgets; the month's subtraction stands at $1,531."}}}
+{"id":"LL2-en-127","v":{"de":"motor","r":{"kind":"answer","v":"In total you have $1,506: $1,506 in savings. It's the money your book knows as yours — it doesn't count cash outside the book or the value of your things. Not counting what you owe ($735), which is a different account."}}}
+{"id":"LL2-en-128","v":{"de":"motor","r":{"kind":"answer","v":"You have $666 left to close the month, with $865 already reserved for the payments ahead and your budgets; the month's subtraction stands at $1,531."}}}
+{"id":"LL2-en-129","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-130","v":{"de":"motor","r":{"kind":"answer","v":"On December 31, 2026 you had -$598 left of that month: by that day $1,274 had come in and $1,872 had gone out."}}}
+{"id":"LL2-en-131","v":{"de":"motor","r":{"kind":"answer","v":"To tell you whether you can take that expense on I need the amount — your left today is C$11,596. Tell me \"$500\", or \"$500 and $1,200 of rent\", and I'll walk it against what's already scheduled."}}}
+{"id":"LL2-en-133","v":{"de":"motor","r":{"kind":"answer","v":"That's someone else's money, and your book only holds yours: what you earn, what you spend, what you save and what's owed to you. For other people, only what you send them or lend them shows up."}}}
+{"id":"LL2-en-134","v":{"de":"factibilidad","r":{"kind":"answer","v":"Yes, you can take that expense on. Your left today is C$11,596; what's scheduled this month leaves you at C$6,706; with the one-time expense (C$80) the month closes at C$6,626. Your safety margin: you could spend up to C$6,626 more in the month without any day going negative."}}}
+{"id":"LL2-en-135","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-136","v":{"de":"motor","r":{"kind":"answer","v":"In your Goal pocket you have $754 set aside. Your book doesn't keep a target figure for that pocket, so there's no exact \"still to go\" to measure against it: the target I can measure is your cushion's — $2,570, and you're at $1,268, $1,302 to go. If your goal is a figure, ask me \"how much do I need to reach that figure?\" and the shortfall comes out exact."}}}
+{"id":"LL2-en-137","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-138","v":{"de":"motor","r":{"kind":"answer","v":"This month, so far, you have left $666: the Center's leftover stands at $666 with what's ahead reserved."}}}
+{"id":"LL2-en-141","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-142","v":{"de":"motor","r":{"kind":"answer","v":"This month, so far, you are short C$3,247: the Center's leftover stands at -C$3,247 with what's ahead reserved."}}}
+{"id":"LL2-en-143","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-144","v":{"de":"motor","r":{"kind":"answer","v":"I don't find it paid this month or recorded as a live due: if you paid it outside Faro, record it and the answer changes."}}}
+{"id":"LL2-en-145","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-146","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-148","v":{"de":"motor","r":{"kind":"answer","v":"You have no movements under \"Credit\": none is recorded anywhere in your book, so there's nothing to add up in this month."}}}
+{"id":"LL2-en-149","v":{"de":"motor","r":{"kind":"need-amount"}}}
+{"id":"LL2-en-150","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-152","v":{"de":"motor","r":{"kind":"answer","v":"You have $1,506 in savings: $514 in your emergency fund, $238 in your retirement and $754 in your goal."}}}
+{"id":"LL2-en-153","v":{"de":"el-todo · motor","r":{"kind":"answer","v":"I don't know how to read \"stashed\" with what's in your book, and I won't hand you everything you spent over that time as if it were that. Give me the category, the concept or the date and I'll look it up."}}}
+{"id":"LL2-en-154","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-155","v":{"de":"oido · ahorro-futuro","r":{"kind":"answer","v":"If your set-aside pace stays at your measured average (C$1,898.93 a month), in 10 months you'd have about C$47,473.30 saved: today it's C$28,484 and the pace adds C$18,989.30."}}}
+{"id":"LL2-en-156","v":{"de":"oido · ahorro-futuro","r":{"kind":"answer","v":"If your set-aside pace stays at your measured average (C$2,129.33 a month), in 10 months you'd have about C$53,233.30 saved: today it's C$31,940 and the pace adds C$21,293.30."}}}
+{"id":"LL2-en-157","v":{"de":"oido · ahorro-futuro","r":{"kind":"answer","v":"If your set-aside pace stays at your measured average ($112.80 a month), in 10 months you'd have about $2,820 saved: today it's $1,692 and the pace adds $1,128."}}}
+{"id":"LL2-en-158","v":{"de":"oido · ahorro-futuro","r":{"kind":"answer","v":"If your set-aside pace stays at your measured average (C$1,898.93 a month), in 10 months you'd have about C$47,473.30 saved: today it's C$28,484 and the pace adds C$18,989.30."}}}
+{"id":"LL2-en-159","v":{"de":"oido · ahorro-futuro","r":{"kind":"answer","v":"If your set-aside pace stays at your measured average ($100.40 a month), in 10 months you'd have about $2,510 saved: today it's $1,506 and the pace adds $1,004."}}}
+{"id":"LL2-en-160","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-161","v":{"de":"oido · ahorro-futuro","r":{"kind":"answer","v":"If your set-aside pace stays at your measured average (C$1,898.93 a month), in 10 months you'd have about C$47,473.30 saved: today it's C$28,484 and the pace adds C$18,989.30."}}}
+{"id":"LL2-en-162","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-163","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-164","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-165","v":{"de":"oido · ahorro-futuro","r":{"kind":"answer","v":"If your set-aside pace stays at your measured average ($100.40 a month), in 10 months you'd have about $2,510 saved: today it's $1,506 and the pace adds $1,004."}}}
+{"id":"LL2-en-166","v":{"de":"oido · ahorro-futuro","r":{"kind":"answer","v":"If your set-aside pace stays at your measured average (C$2,129.33 a month), in 10 months you'd have about C$53,233.30 saved: today it's C$31,940 and the pace adds C$21,293.30."}}}
+{"id":"LL2-en-167","v":{"de":"motor","r":{"kind":"answer","v":"You have $1,692 in savings: $525 in your emergency fund, $354 in your retirement and $813 in your goal."}}}
+{"id":"LL2-en-168","v":{"de":"oido · ahorro-futuro","r":{"kind":"answer","v":"If your set-aside pace stays at your measured average ($100.40 a month), in 10 months you'd have about $2,510 saved: today it's $1,506 and the pace adds $1,004."}}}
+{"id":"LL2-en-169","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-170","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-171","v":{"de":"cortesia · oido · ahorro-futuro","r":{"kind":"answer","v":"If your set-aside pace stays at your measured average (C$1,898.93 a month), in 10 months you'd have about C$47,473.30 saved: today it's C$28,484 and the pace adds C$18,989.30."}}}
+{"id":"LL2-en-172","v":{"de":"oido · ahorro-futuro","r":{"kind":"answer","v":"If your set-aside pace stays at your measured average (C$2,129.33 a month), in 10 months you'd have about C$53,233.30 saved: today it's C$31,940 and the pace adds C$21,293.30."}}}
+{"id":"LL2-en-173","v":{"de":"oido · ahorro-futuro","r":{"kind":"answer","v":"If your set-aside pace stays at your measured average ($112.80 a month), in 10 months you'd have about $2,820 saved: today it's $1,692 and the pace adds $1,128."}}}
+{"id":"LL2-en-174","v":{"de":"oido · ahorro-futuro","r":{"kind":"answer","v":"If your set-aside pace stays at your measured average (C$1,898.93 a month), in 10 months you'd have about C$47,473.30 saved: today it's C$28,484 and the pace adds C$18,989.30."}}}
+{"id":"LL2-en-175","v":{"de":"motor","r":{"kind":"answer","v":"You have $1,506 in savings: $514 in your emergency fund, $238 in your retirement and $754 in your goal."}}}
+{"id":"LL2-en-180","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-183","v":{"de":"motor","r":{"kind":"answer","v":"That price isn't in your book: your book holds what you paid for your things, not street or store prices. If you buy it and record it, that price does get kept."}}}
+{"id":"LL2-en-184","v":{"de":"suelto-3 · que","r":{"kind":"answer","v":"From December 31, 2026 to January 1, 2027 you spent $410. By category: Home, $410 (100%)."}}}
+{"id":"LL2-en-185","v":{"de":"motor","r":{"kind":"answer","v":"December 2026: you spent C$11,761 over 14 entries. The biggest: Home C$4,890 · Personal C$2,311 · Remittances C$2,310."}}}
+{"id":"LL2-en-186","v":{"de":"motor","r":{"kind":"answer","v":"That's someone else's money, and your book only holds yours: what you earn, what you spend, what you save and what's owed to you. For other people, only what you send them or lend them shows up."}}}
+{"id":"LL2-en-188","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-189","v":{"de":"motor","r":{"kind":"answer","v":"What will be earned in the future isn't in your book and I can't know it: it depends on a promotion or an agreement that doesn't exist yet, and putting a figure on it would be inventing it. What your book does hold is what comes in TODAY: $2,974 recorded this month. When the new pay lands, it's recorded and we read it for real."}}}
+{"id":"LL2-en-191","v":{"de":"motor","r":{"kind":"answer","v":"This month you set aside $316 of the $1,306 that came in: your savings rate is 24.2%. It's down from 35.1% the month before. Against your own reference, your measured average over 15 months with income, which is 9.2%: this month you're above your average. Against the published reference, the 50·30·20 rule, which puts saving at 20% of income: you're at that mark or above it. The rule is a reference, not a sentence: the yardstick that rules is your own."}}}
+{"id":"LL2-en-193","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-194","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-195","v":{"de":"motor","r":{"kind":"answer","v":"You have C$31,940 in savings: C$7,362 in your emergency fund, C$16,258 in your retirement, C$8,320 in your goal."}}}
+{"id":"LL2-en-196","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-198","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-199","v":{"de":"motor","r":{"kind":"unknown"}}}
+{"id":"LL2-en-200","v":{"de":"motor","r":{"kind":"unknown"}}}
