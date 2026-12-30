@@ -12300,3 +12300,50 @@ La pieza:
 - Corrida entera de Canon: red1138, 8.106
   pruebas, 7 fallos (el conjunto parado
   entero), tipos 0, CORRIDA_DONE.
+
+## 1.3.1139 · 2026-12-29
+
+EL HILO T1 OLA 5 (las especies 04, 05 y
+07 del hilo), del Constructor, admitida el
+2026-12-28 y cerrada en la medida del
+Corredor el 2026-12-29 (su acta de
+remedición: batería 15/15, las 90 filas
+malas curadas en sustancia, campo con 4
+distintas declaradas).
+
+La pieza:
+- El Asesor ya sigue la conversación
+  cuando corriges el mes: «¿cuánto gasté
+  en despensa el mes pasado?», «¿y en
+  octubre?», «no, digo este mes» responde
+  con este mes, en vez de decir que no
+  pudo aplicar el cambio.
+- Y cuando le pides cuentas de lo que
+  acabas de preguntar, «¿cuál de los dos
+  fue más?» dice cuál fue más nombrando el
+  gasto del que hablas: «fue más el mes
+  pasado — en Despensa».
+- Composición: fusión de tres vías contra
+  su base (la 1.3.1113, ask2 d5a01b35), sin
+  conflictos: la diferencia contra el
+  árbol vivo es exactamente su delta
+  declarado (83 líneas). Su batería
+  hilo-t1.test.ts (e59345ad, con sus tres
+  pines movidos declarados en su acta)
+  entró entera y da 15/15 en el árbol.
+- Nota de la misma ola: la especie 23
+  compuso limpia en este árbol pero su
+  batería cayó 1 de 3 por una colisión de
+  ruta con maquinaria de la casa asentada
+  después de su base, y REGRESÓ a la silla
+  del Constructor con el espécimen y la
+  cura nombrada; su asiento queda intacto
+  y aterriza cuando su cura llegue.
+- Corrida entera de Canon: red1139, 8.107
+  pruebas, 7 fallos (el conjunto parado
+  entero), tipos 0, CORRIDA_DONE. La
+  batería de la pieza corre dentro del
+  chunk 06 (15/15); el total neto sube 1
+  sobre la 1138 porque un conteo generado
+  del mismo chunk se mueve con el delta,
+  sin fallo nuevo.
