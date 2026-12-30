@@ -1,0 +1,77 @@
+# Sección B: las cuatro familias de ../oido-chico-2.
+= pagado
+¿ya cancelé {C} este mes?
+¿{C} ya lo pagué?
+¿ya dejé pagado {C}?
+¿me acordé de pagar {C}?
+¿{C} está al día?
+¿todavía debo {C}?
+¿se pagó {C}?
+¿ya salió lo de {C}?
+¿falta pagar {C}?
+confírmame que {C} ya está pagado
+¿tengo {C} pendiente?
+¿ya cumplí con {C}?
+¿{C} sigue pendiente de pago?
+¿alcancé a pagar {C}?
+¿ya aboné {C}?
+¿cómo voy con {C}, está pago?
+¿hice el pago de {C}?
+¿ya quedé a mano con {C}?
+= exportar
+¿cómo saco mis datos de aquí?
+¿puedo bajar todo a un excel?
+quiero una copia de mi libro
+¿cómo le paso mis números al contador?
+¿hay forma de imprimir mis gastos?
+¿dónde está el botón para exportar?
+¿me puedo llevar mis datos?
+quiero guardar mis registros en la computadora
+¿cómo genero un archivo con mis movimientos?
+¿se puede descargar el libro?
+necesito mis cuentas en una hoja de cálculo
+¿cómo hago una copia de seguridad de lo anotado?
+¿puedo sacar un csv?
+¿cómo comparto el libro completo con mi esposa?
+mándame todo lo anotado en un archivo
+¿cómo paso esto a papel?
+¿puedo tener mis registros fuera de la app?
+¿de qué manera extraigo mi información?
+= disponible
+¿cuánto tengo libre para gastar?
+¿cuánto me puedo gastar sin meterme en líos?
+¿qué tanto puedo gastar lo que queda del mes?
+¿cuánta plata disponible tengo este mes?
+quitando los fijos, ¿cuánto puedo gastar?
+¿cuánto me alcanza para gastar este mes?
+¿cuánto puedo gastar sin quedarme corto?
+¿cuánto dinero tengo para mis gustos este mes?
+¿tengo algo de sobra para gastar?
+¿hasta cuánto puedo gastar este mes?
+¿cuánto es mi disponible?
+¿con cuánto cuento para gastar?
+después de pagar todo, ¿cuánto me queda para gastar?
+¿cuánta plata puedo soltar sin preocuparme?
+¿cuánto me puedo dar de lujo este mes?
+¿qué cantidad me queda libre este mes?
+¿cuánto puedo gastar de aquí al 28?
+¿me queda margen para gastar?
+= ahorro-futuro
+¿cuánto habré ahorrado en diciembre?
+¿con cuánto ahorrado llego a diciembre?
+si sigo ahorrando así, ¿cuánto tendré a fin de año?
+¿cuánto juntaré de aquí a diciembre?
+¿en cuánto estarán mis ahorros en diciembre?
+¿qué tanto voy a tener guardado para fin de año?
+¿cuánto tendré en ahorros cuando acabe el año?
+¿a cuánto llegan mis ahorros en diciembre?
+¿cuánto dinero tendré apartado para navidad?
+¿cuánto sumarán mis ahorros a fin de año?
+¿cómo estarán mis ahorros en diciembre?
+a este ritmo, ¿cuánto ahorro para diciembre?
+¿cuánta plata habré juntado al terminar el año?
+¿cuánto me voy a encontrar ahorrado en diciembre?
+¿para diciembre cuánto llevo guardado?
+¿cuánto alcanzo a ahorrar antes de que acabe el año?
+¿qué ahorros tendría en diciembre?
+¿cuánto tendré guardadito en diciembre?

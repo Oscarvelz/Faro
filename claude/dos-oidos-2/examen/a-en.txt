@@ -1,0 +1,153 @@
+# Section A: what ../oido-4 understands. phrase | time | name | book. Written after seal A.
+= gasto
+how much money walked out of my pocket in January? | in January
+add up what I paid in December | in December
+how much did restaurants eat up in January? | in January | restaurants | S1
+how much went to clothes in December? | in December | clothes | S1
+what did last month come to in spending? | last month
+= entro
+how much money did I make in January? | in January
+how much cash came my way last month? | last month
+how much have I made so far this month? | this month
+what did my earnings add up to in December? | in December
+= fuentes
+where do I get what I earn?
+what are my sources of money?
+what brings me money?
+= fuente-mayor
+what leaves me the most money?
+what's my strongest source of income?
+which of my jobs do I get the most from?
+= cobros
+how many deposits did I have in January? | in January
+how many times did money land in December? | in December
+how many times did I get paid last month? | last month
+= gastos
+how many purchases do I have so far this month? | this month
+how many times did I take out money to pay for something in January? | in January
+how many spending entries did I have in December? | in December
+= parte
+how much of what I earn is honey sales? | | honey sales | S2
+what percentage of my income is tips? | | tips | S3
+out of everything I earn, how much does sewing put in? | | sewing | S1
+= fuente-menor
+what's the tiniest payment I ever got?
+what's the least I've been paid?
+what was my poorest income?
+= enque
+where did most of it go in December? | in December
+what took almost everything in January? | in January
+what's my biggest money pit?
+= mayor
+what's the most expensive thing I paid for in January? | in January
+what was the hardest hit to my wallet in December? | in December
+what's my highest payment so far?
+= mes-caro
+which month cost me the most?
+in which month did I splurge the most?
+which month was the priciest?
+= mes-barato
+which month did I hold back the most on spending?
+what was my thriftiest month?
+which month came out the cheapest?
+= dia-caro
+what day did the most money go in January? | in January
+on what date did I spend the most in December? | in December
+what's the most expensive day I've had?
+= dias-sin
+how many days in January did I go without buying? | in January
+how many zero-spending days did I have in December? | in December
+how many days this month have I not spent money? | this month
+= racha
+what's the longest I've lasted without spending?
+what's my best run of days without spending?
+how many days in a row did I manage without buying?
+= compra
+how big are my purchases normally?
+every time I spend, how much is it more or less?
+how much do I spend per purchase?
+= media-mes
+how much do I need to live for a month?
+how much do I normally spend in a month?
+what does the vet run me a month? | | vet | S1
+how much goes to parking monthly? | | parking | S3
+= media-dia
+how much have I been spending per day?
+what's my daily spending?
+day in, day out, how much do I spend?
+= media-semana
+how much do I spend per week?
+what's my weekly spending?
+week in, week out, how much do I go through?
+= dias-quedan
+how long until the end of the month?
+how many days remain in this month?
+how much of the month is left, in days?
+= queda
+what do I have left from this month?
+how much money is left over for me this month?
+do I still have anything left of the month?
+= siempre
+am I overspending compared to what I'm used to?
+am I a bigger spender than normal this month?
+is my spending out of the ordinary?
+= cierre
+if I continue at this pace, how do I finish the month?
+if I keep this up, how will I end the month?
+if things stay the same, how do I close the month?
+= debo
+how high are my debts?
+how much borrowed money do I have to give back?
+how deep in debt am I?
+= me-deben
+how much do people have to pay me back?
+how much does what I lent add up to?
+how much money is owed to me out there?
+= falta
+what bills do I have left to pay this month?
+what payments haven't I made yet this month?
+which bills are still waiting this month?
+= proximo
+what's the next thing I have to pay?
+which payment comes first?
+what bill is coming up on me?
+= ultimo
+what did I buy last?
+what was my most recent purchase?
+when did I last spend on toys? | | toys | S3
+= balance
+do I make more than I spend?
+am I living beyond my means?
+did I earn enough to cover what I spent in January? | in January
+= porque
+why did so much money go in December? | in December
+what's behind me spending so much in January? | in January
+why was last month so expensive? | last month
+= compara
+am I spending more than last month?
+has this month been more expensive than the last one?
+compared to last month, did I spend more?
+= tope
+how much can I spend per day without going over?
+how much should I be spending a day at most?
+what's my limit per day?
+= tengo
+how much money do I have altogether?
+what does all my money add up to?
+how much is there across all my accounts?
+= resumen
+how did I come out in January? | in January
+how did things go with my money in December? | in December
+how am I doing with money this month? | this month
+= finde
+does more money go on Saturdays and Sundays?
+are weekends more expensive for me?
+do I overspend on weekends?
+= repetido
+did I pay for something twice?
+are there double charges in my book?
+did a duplicate expense slip in?
+= recorte
+what could I spend less on?
+where can I save a little?
+which expenses should I bring down?

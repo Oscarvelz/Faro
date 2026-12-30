@@ -1,0 +1,118 @@
+otra-cosa	¿cuánto llevo ganado este mes?
+material	¿de dónde saco lo que gano?
+material	¿cuántos cobros tuve en enero?
+material	¿cuántas compras llevo este mes?
+material	¿cuántos movimientos de gasto tuve en diciembre?
+material	¿cuál es mi hoyo más grande de dinero?
+lista-limpia	¿qué fue lo más caro que pagué en enero?
+lista-limpia	¿cuál fue mi mes más ahorrativo en gastos?
+material	¿cuánto es lo más que he durado sin gastar?
+material	¿cuánto gasto por compra?
+ciego	¿cuánto necesito para vivir un mes?
+fila	¿cuánto gasto normalmente en un mes?
+promedio	¿cuál es mi gasto diario?
+cuando	¿cuánto gasto por semana?
+material	¿cuánto falta para fin de mes?
+material	¿a cuánto suben mis deudas?
+material	¿cuánto me tienen que devolver?
+lista-limpia	¿qué recibo se me viene encima?
+oido-3	¿estoy viviendo por encima de lo que gano?
+dos-oidos	¿a qué se debe que gastara tanto en enero?
+material	¿por qué salió tan caro el mes pasado?
+material	¿cuánta plata tengo en total?
+lista-limpia	¿los fines de semana me salen más caros?
+ciego-15	¿pagué algo dos veces?
+material	¿en qué podría gastar menos?
+candidatas	¿dónde puedo ahorrarme algo?
+espanol-2	¿{C} ya lo pagué?
+material	¿{C} está al día?
+material	¿se pagó {C}?
+candidatas-2	¿ya salió lo de {C}?
+material	¿ya cumplí con {C}?
+veto-historia	¿hice el pago de {C}?
+ley-uno-2	¿hasta cuánto puedo gastar este mes?
+nada	¿cuánto me puedo dar de lujo este mes?
+tramos-2	¿cuánto puedo gastar de aquí al 28?
+nada	¿con cuánto ahorrado llego a diciembre?
+material	¿a cuánto llegan mis ahorros en diciembre?
+lista-limpia-2	¿vale la pena {C}?
+lista-limpia-2	quiero descargar un juego
+candidatas	¿cuánto espacio libre tiene mi teléfono?
+oido-4	¿cuánta sal puedo comer al día?
+calendario	¿qué día es hoy?
+lista-limpia	¿cuál es el río más largo?
+lista-limpia	¿cuál es el animal más rápido?
+oido-4	¿qué mes llueve más?
+material	¿cuánto falta para mi cumpleaños?
+material	¿cuánto falta para llegar?
+tajadas-oido	¿cuánto dura la película?
+lista-limpia	¿cuál es la próxima parada?
+lista-limpia	¿cuál fue el último libro que leí?
+oido-4	¿cuándo fue la última vez que llovió?
+oido-3	¿cuál es el límite de velocidad?
+ciego-15	¿a cuánto está la gasolina?
+material	¿cuánto gana una enfermera?
+ciego-8	¿cuánto cobra un plomero?
+oido-4	¿cuánto debe el gobierno?
+lista-limpia	¿qué es la inflación?
+lista-limpia	¿es buen momento para comprar casa?
+oido-3	¿en qué se gasta el gobierno los impuestos?
+mina-oido	¿va a llover mañana?
+tajadas-oido	¿qué cocino hoy?
+lista-limpia	¿dónde dejé las llaves?
+lista-limpia	¿ya salió el sol?
+material	what are my sources of money?
+material	how many deposits did I have in January?
+material	what's my biggest money pit?
+material	which month cost me the most?
+material	which month was the priciest?
+material	what's the longest I've lasted without spending?
+material	how much do I spend per purchase?
+ciego	how much do I need to live for a month?
+fila	how much do I normally spend in a month?
+promedio	what's my daily spending?
+cuando	how much do I spend per week?
+material	what's my weekly spending?
+material	how long until the end of the month?
+material	is my spending out of the ordinary?
+tajadas-oido	how deep in debt am I?
+agenda	what's the next thing I have to pay?
+agenda	which payment comes first?
+salio-mas	do I make more than I spend?
+material	am I living beyond my means?
+material	why did so much money go in December?
+ha-subido	am I spending more than last month?
+ciego-15	did I pay for something twice?
+candidatas-2	is {C} up to date?
+material	do I still owe {C}?
+nada	did {C} get paid?
+lista-limpia-2	did I make the payment for {C}?
+lista-limpia-2	am I square with {C}?
+ley-uno-2	up to how much can I spend this month?
+material	how much can I treat myself to this month?
+candidatas	where will my savings be in December?
+lista-limpia-2	is {C} worth it?
+lista-limpia-2	I want to download a game
+candidatas	how much free space does my phone have?
+oido-4	how much battery do I have left?
+oido-4	how much salt can I eat a day?
+material	how old will I be in December?
+candidatas	what will the weather be like in December?
+calendario	what day is it today?
+lista-limpia	what's the longest river?
+lista-limpia	what's the fastest animal?
+material	how long until my birthday?
+tajadas-oido	how long is the movie?
+lista-limpia	what's the next stop?
+lista-limpia	what was the last book I read?
+oido-4	when was the last time it rained?
+oido-3	what's the speed limit?
+material	how much does a nurse earn?
+ciego-8	how much does a plumber charge?
+oido-4	how much does the government owe?
+material	what is inflation?
+lista-limpia	is it a good time to buy a house?
+oido-3	what does the government spend taxes on?
+nada	is it going to rain tomorrow?
+nada	what do I cook today?
+lista-limpia	is the sun out yet?

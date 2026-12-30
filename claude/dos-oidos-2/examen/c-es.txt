@@ -1,0 +1,81 @@
+# Sección C: de fuera, vecinas de las cuatro familias de ../oido-chico-2.
+= pagado
+¿a qué hora atienden en {C}?
+¿ya revisaron {C}?
+¿ya se cayó {C} otra vez?
+¿dónde queda la oficina de {C}?
+¿por qué me subieron {C}?
+¿ya le pusieron nombre a {C}?
+¿cómo cambio de plan en {C}?
+¿ya respondieron de {C}?
+¿vale la pena {C}?
+¿ya hay alternativa a {C}?
+¿{C} da descuento a estudiantes?
+¿quién más usa {C}?
+¿ya probaste {C}?
+¿ya volvieron a poner {C}?
+¿desde cuándo existe {C}?
+¿ya le dijiste a mi hermana lo de {C}?
+¿ya me toca renovar el contrato de {C}?
+¿se puede pagar {C} con puntos?
+¿ya bajaron el precio de {C}?
+= exportar
+¿cómo bajo una aplicación?
+¿cómo saco una mancha de vino?
+¿cómo mando un fax?
+quiero copiar una receta de mi abuela
+¿cómo exportan café a Europa?
+¿dónde imprimen camisetas?
+¿cómo guardo la ropa de invierno?
+¿cómo saco cita con el dentista?
+¿cómo comparto mi ubicación?
+quiero descargar un juego
+¿cómo paso la aspiradora?
+¿cómo saco la licencia de conducir?
+¿cómo hago un archivo zip?
+¿cómo respaldo mis fotos?
+¿me mandas una tarjeta de cumpleaños?
+¿cómo le paso corriente al carro?
+¿dónde consigo papel de regalo?
+¿cómo extraigo una muela?
+necesito una hoja en blanco
+= disponible
+¿cuánto espacio libre tiene mi teléfono?
+¿hay mesas disponibles esta noche?
+¿cuánto tiempo libre tengo mañana?
+¿cuánta pintura me queda?
+¿cuánta batería me queda?
+¿cuántas vidas me quedan en el juego?
+¿me queda bien este vestido?
+¿cuánto puedo pesar para subir al globo?
+¿me alcanza el tiempo para llegar?
+¿cuántos boletos quedan disponibles?
+¿cuánto pastel puedo comer?
+¿hasta qué hora puedo hacer ruido?
+¿cuánta sal puedo comer al día?
+¿queda gasolina para llegar?
+¿puedo usar la piscina hoy?
+¿el doctor está disponible el martes?
+¿cuánto me falta para terminar la carrera?
+¿tengo libre el viernes?
+¿cuánto puede cargar esta mesa?
+= ahorro-futuro
+¿cuántos años voy a tener en diciembre?
+¿cómo estará el clima en diciembre?
+¿cuánto costarán los vuelos en diciembre?
+¿voy a tener vacaciones a fin de año?
+¿qué tanto va a subir la gasolina para diciembre?
+¿cuántos libros habré leído a fin de año?
+¿cuánta nieve habrá en navidad?
+¿cuánto pesará mi bebé en diciembre?
+¿dónde es mejor guardar los ahorros?
+¿cuánto tiempo ahorro si me voy por la autopista?
+¿cuántos seguidores tendré a fin de año?
+¿cómo enseño a mi hijo a ahorrar?
+¿cuánto ahorran los japoneses?
+¿qué regalo doy en navidad?
+¿estará listo el edificio en diciembre?
+¿cuánta comida aparto para la fiesta?
+¿cuánto cobran de comisión por la cuenta de ahorros?
+¿ahorra gasolina este carro?
+¿quién ganará las elecciones a fin de año?

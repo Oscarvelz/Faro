@@ -1,0 +1,77 @@
+# Section B: the four families of ../oido-chico-2.
+= pagado
+did I pay off {C} this month?
+{C}, did I pay it already?
+did I leave {C} paid?
+did I remember to pay {C}?
+is {C} up to date?
+do I still owe {C}?
+did {C} get paid?
+did {C} go through yet?
+does {C} still need paying?
+confirm that {C} is already paid
+do I have {C} pending?
+have I dealt with {C} yet?
+is {C} still pending payment?
+did I manage to pay {C}?
+did I put money toward {C} yet?
+how am I doing with {C}, is it paid?
+did I make the payment for {C}?
+am I square with {C}?
+= exportar
+how do I get my data out of here?
+can I download everything to excel?
+I want a copy of my book
+how do I hand my numbers to my accountant?
+is there a way to print my expenses?
+where's the export button?
+can I take my data with me?
+I want to save my records on my computer
+how do I generate a file with my transactions?
+can the book be downloaded?
+I need my accounts in a spreadsheet
+how do I back up what I've recorded?
+can I get a csv?
+how do I share the whole book with my wife?
+send me everything recorded in a file
+how do I put this on paper?
+can I have my records outside the app?
+what's the way to extract my information?
+= disponible
+how much do I have free to spend?
+how much can I spend without getting into trouble?
+how much can I spend the rest of the month?
+how much available money do I have this month?
+taking out the fixed bills, how much can I spend?
+how much can I afford to spend this month?
+how much can I spend without coming up short?
+how much money do I have for treats this month?
+do I have anything to spare for spending?
+up to how much can I spend this month?
+what's my available amount?
+how much can I count on for spending?
+after paying everything, how much do I have left to spend?
+how much money can I let go of without worrying?
+how much can I treat myself to this month?
+what amount do I have free this month?
+how much can I spend from now to the 28th?
+do I have any leeway to spend?
+= ahorro-futuro
+how much will I have saved in December?
+how much in savings do I get to December with?
+if I keep saving like this, how much will I have at year's end?
+how much will I put together from now to December?
+where will my savings be in December?
+how much am I going to have put away by the end of the year?
+how much will I have in savings when the year ends?
+what do my savings reach in December?
+how much money will I have set aside for Christmas?
+what will my savings total at the end of the year?
+what will my savings look like in December?
+at this rate, how much do I save by December?
+how much money will I have gathered when the year is over?
+how much will I find saved up in December?
+by December how much do I have put away?
+how much can I manage to save before the year ends?
+what savings would I have in December?
+how much will I have stashed in December?
