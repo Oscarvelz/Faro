@@ -79,6 +79,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1135",
+    date: "2026-12-29",
+    level: "menor",
+    clase: "fix",
+    title: {
+      es: "El Asesor ya anota en el otro libro y suma los dos libros",
+      en: "The Advisor now writes in the other book and adds both books",
+    },
+    points: {
+      es: [
+        "El Asesor ya responde cuando le pides anotar algo en el otro libro o sumar los dos libros, y cuando preguntas «¿cuánto hemos gastado Tomás y yo el mes pasado?» te da el mes pasado, no el mes en curso.",
+      ],
+      en: [
+        "The Advisor now answers when you ask it to write something in the other book or to add both books, and when you ask “how much did Tomás and I spend last month?” it gives you last month, not the current one.",
+      ],
+    },
+  },
+  {
     version: "1.3.1134",
     date: "2026-12-29",
     level: "menor",

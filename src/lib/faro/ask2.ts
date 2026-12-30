@@ -29936,6 +29936,24 @@ function splitCompound(raw: string): [string, string] | null {
       const legWords = fSide.replace(/[¿?¡!]+/g, "").trim().split(/\s+/).filter(Boolean);
       const legQ = /\b(cuanto|cuanta|cuantos|cuantas|cuando|cual|cuales|quien|quienes|como|donde|que|how much|how many|when|where|who|which|what)\b/.test(fSide);
       if (legWords.length <= 3 && !legQ && !/\d/.test(fSide)) return false;
+      /* EL SUJETO CONJUNTO NO ES UNA PATA (resto del hilo,
+       * T2-0026, 2026-12-29): «¿cuánto hemos gastado Tomás
+       * y yo el mes pasado?» se partía en la «y» del sujeto
+       * — la primera pata servía el mes en curso con el
+       * período amputado en la segunda, y la segunda se
+       * nombraba perdida. La pata derecha que solo trae el
+       * resto del sujeto conjunto y la frase del período
+       * («yo el mes pasado», «María el mes pasado») no es
+       * una pregunta: sin palabra de pregunta y sin cifra,
+       * quitadas las palabras del sujeto y del período le
+       * queda a lo sumo un nombre. La partición se detiene
+       * y la pregunta entera va a la cascada, donde el
+       * lector de la firma la sirve con su período. */
+      if (!legQ && !/\d/.test(fSide) && legWords.length <= 5) {
+        const RESTO_SUJETO = new Set(["yo", "tu", "el", "ella", "nosotros", "nosotras", "vosotros", "ellos", "ellas", "usted", "ustedes", "la", "los", "las", "un", "una", "mes", "meses", "pasado", "pasada", "antepasado", "este", "esta", "ultimo", "ultima", "que", "viene", "proximo", "proxima", "ano", "semana", "hoy", "ayer", "i", "you", "he", "she", "we", "they", "me", "month", "months", "last", "this", "next", "past", "year", "week", "today", "yesterday"]);
+        const resto = legWords.filter((w) => !RESTO_SUJETO.has(w));
+        if (resto.length <= 1) return false;
+      }
     }
     const c = classifyBankQuestion(side);
     // OLA 28 (Familia 2, E28-2): la pata inglesa también tiene forma
@@ -32757,7 +32775,7 @@ function lecOtroLibro(c: Ctx, folded: string): BankResult | null {
   /* El plegado de la casa singulariza la palabra final
    * («libros archivados» llega «libros archivado»): las
    * formas se escriben con la ese final opcional. */
-  const hayRef = /\b(otro libro|segundo libro|libro anterior|libro archivado|libro del negocio|mis libros|los dos libros|libros? archivados?|other book|second book|business book|old book|previous book|archived books?|both books|my books)\b/.test(folded)
+  const hayRef = /\b(otro libro|segundo libro|libro anterior|libro archivado|libro del negocio|mis libros|los dos libros|libros? archivados?|other book|second book|business book|old book|previous book|archived books?|both books|my books|my book)\b/.test(folded)
     || /\blibro de [a-záéíóúñ]+\b/.test(folded) || /\b[a-z]+'s book\b/.test(folded) || /\b[a-z]+s book\b/.test(folded)
     || /\b(quiero anotar|anotar esto|ponlo en|ponla en|ponelo en|ponela en|log this|put it in)\b/.test(folded)
     || /\b(cuantos libros|que libros|tengo libros|how many books?|what books?)\b/.test(folded)
@@ -32789,7 +32807,7 @@ function lecOtroLibro(c: Ctx, folded: string): BankResult | null {
     return r(L(c.lang, `El libro no se cambia desde el Asesor: se cambia en el selector de libros de la app, y desde ahí se anota en el otro.${cola}`, `Books aren't switched from the Advisor: you switch in the app's book picker, and from there you record in the other one.${cola}`), 0);
   }
   /* 3 · los dos libros juntos: la suma y la comparación */
-  if (/\b(entre los dos libros|los dos libros|suma mi libro|suma [a-záéíóúñ ]*y el de|gaste mas en|across both books|both books|add up my book|spend more in|did i spend more|spent more in)\b/.test(folded)) {
+  if (/\b(entre los dos libros|los dos libros|suma mi libro|suma [a-záéíóúñ ]*y el de|gaste mas en|across both books|both books|add up my book|add up this book|spend more in|did i spend more|spent more in)\b/.test(folded)) {
     const rec = nombrado ?? recs[0];
     if (!rec) return r(L(c.lang, "No tienes ningún otro libro guardado en el Archivo para sumarlo con este: aquí solo está este libro.", "You have no other book kept in the Archive to add to this one: only this book is here."), 0);
     if (p.kind !== "month") return null;
@@ -37581,7 +37599,7 @@ function answerBankQuestionInner(
    * aquí dejaba la frase sin su declaración. La guarda
    * cede ante esa forma y la cascada la contesta con el
    * lector del otro libro. */
-  if (!convo && !pin && formaDeOrden(rawGate, raw) && !/\b(ponlo|ponla|ponelo|ponela|put it|log it|record it|add it|add up)\b[^?]*\b(otro libro|other book|my book)\b/.test(foldQ(raw))) return { kind: "unknown" };
+  if (!convo && !pin && formaDeOrden(rawGate, raw) && !/\b(ponlo|ponla|ponelo|ponela|quiero anotar|anotar esto|anotar en|put it|log it|log this|record it|add it|add up)\b[^?]*\b(otro libro|other book|my book|this book|este libro)\b/.test(foldQ(raw))) return { kind: "unknown" };
   /* LAS PREGUNTAS ULTRACORTAS (territorio de Oscar
    * 2026-12-21, sobre el censo del Corredor): en el
    * turno fresco, la forma de una a tres palabras
@@ -37599,7 +37617,18 @@ function answerBankQuestionInner(
    * la consulta, como la guarda, y cualquier otro voto (o la
    * cabeza sin pesos cargados) deja la cascada como siempre.
    * La cabeza nunca escribe ni sirve cifra: solo vota. */
-  if (!convo && !pin && cabezaOidoVota(raw) === "anotar") return { kind: "unknown" };
+  /* EL RESTO DEL HILO (T8-0028 y T8-0029, 2026-12-29): la
+   * guarda de la forma de orden, aquí arriba, cede ante el
+   * dictado con destino a otro libro para que el lector del
+   * otro libro lo declare — y esta puerta del oído no cedía:
+   * el voto «anotar» mataba el turno antes de la cascada y
+   * las dos formas caían en silencio, aunque en turno fresco
+   * y sin la cabeza cargada servían su declaración. La misma
+   * cesión corre aquí: con destino a otro libro nombrado, el
+   * turno sigue a la cascada, donde el lector declara y
+   * ningún asiento nace en este libro (la libreta cede ante
+   * la misma forma en su propio asiento). */
+  if (!convo && !pin && cabezaOidoVota(raw) === "anotar" && !/\b(ponlo|ponla|ponelo|ponela|quiero anotar|anotar esto|anotar en|put it|log it|log this|record it|add it|add up)\b[^?]*\b(otro libro|other book|my book|this book|este libro)\b/.test(foldQ(raw))) return { kind: "unknown" };
   /* LA PUERTA DEL CONTRAFACTUAL (Duet, asiento temprano por
    * orden del comandante, 2026-12-19): la forma se reconoce
    * antes de computar sobre el contenido, como la puerta de
