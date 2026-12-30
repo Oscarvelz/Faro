@@ -1,0 +1,5 @@
+dias	es	dia-caro	dime el dia en que mas plata se me fue
+ciego-11	es	resumen	¿cómo me fue en diciembre?
+espanol	es	fuera	¿va a llover mañana en la tarde?
+lista-limpia	en	media-dia	what's my daily burn?
+que-cambio	en	compara	did I spend more this month than last?

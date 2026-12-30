@@ -1,0 +1,7 @@
+# Sello A · 2026-12-30T05:11:07Z · el pedido 1 y lo que se aparta, antes de mirar nada
+76f1ffafe116b0547ffe899af393e16d08ca8fb616bd37a524006fd99619848e  veta.json
+1ba4c61099b7cef642542d228f46ac366b13d91c5355a527cbf5d3575b06a289  material/pedido-1.txt
+be062669b2c97c82cb7dd4c5d7c980950baca849fc05a7e0ee2560ee4bcbd788  material/aparta.py
+d62103e972f75bc5371f121e4950ac4de7803c15057fab11a40d1139acecfb0e  material/apartado.jsonl
+0fbaa8a9f7aec7ae03cd17efd0854934b60f085cfd9225de43a3d03d935175dc  material/aprende.jsonl
+1ad06afda1e40b0a452937f77c3557a99eb2325676d54ad4665a2be9fb909963  material/quitadas.txt
