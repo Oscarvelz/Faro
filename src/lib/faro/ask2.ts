@@ -22345,8 +22345,21 @@ function caceria865(c: Ctx, folded: string, raw: string): BankResult | null {
   }
   if (/(cuantas veces (cobre|entro mi sueldo|me pagaron|pague la tarjeta)|cuantas veces le (mande|envie) dinero a)/.test(folded)) {
     if (/(cobre|entro mi sueldo|me pagaron)/.test(folded)) {
-      const inc = allLines(c).filter((l) => l.monthKey === c.key && (l.kind === "income-fixed" || l.kind === "income-variable"));
-      return r("frecuencia", L(c.lang, `Este mes cobraste ${inc.length} ${inc.length === 1 ? "vez" : "veces"}, por ${c.money(s.income)} en total.`, `You were paid ${inc.length} times this month, ${c.money(s.income)} in total.`), [{ label: L(c.lang, "Cobros", "Payments in"), minor: s.income }], "historial.stream", inc.length);
+      /* DEFECTO 8 (2026-12-30): esta puerta no oía el período y
+       * servía el mes en curso rotulado «este mes» para cualquier
+       * mes nombrado. El período lo resuelve periodOf, como en el
+       * resto del motor: si es el mes en curso, la respuesta de
+       * siempre, palabra por palabra; si es otro período, las
+       * líneas y el total salen de ESE período y el veredicto
+       * lo nombra. */
+      const pCob8 = periodOf(c, folded);
+      if (pCob8.kind === "month" && pCob8.key === c.key) {
+        const inc = allLines(c).filter((l) => l.monthKey === c.key && (l.kind === "income-fixed" || l.kind === "income-variable"));
+        return r("frecuencia", L(c.lang, `Este mes cobraste ${inc.length} ${inc.length === 1 ? "vez" : "veces"}, por ${c.money(s.income)} en total.`, `You were paid ${inc.length} times this month, ${c.money(s.income)} in total.`), [{ label: L(c.lang, "Cobros", "Payments in"), minor: s.income }], "historial.stream", inc.length);
+      }
+      const inc = allLines(c).filter((l) => inPeriod(c, l, pCob8) && (l.kind === "income-fixed" || l.kind === "income-variable"));
+      const totCob8 = inc.reduce((a, l) => a + view(c, l), 0);
+      return r("frecuencia", L(c.lang, `En ${pCob8.label} cobraste ${inc.length} ${inc.length === 1 ? "vez" : "veces"}, por ${c.money(totCob8)} en total.`, `In ${pCob8.label} you were paid ${inc.length} times, ${c.money(totCob8)} in total.`), [{ label: L(c.lang, "Cobros", "Payments in"), minor: totCob8 }], "historial.stream", inc.length);
     }
     const quien = /(?:dinero a|a) (?:mi |la |el )?([a-záéíóúñ]+)/.exec(folded)?.[1];
     const usar = allLines(c).filter((l) => l.monthKey === c.key && isSpendLine(c.state.structure, l) && ((l.personId ?? "").length > 0 || /remes/.test(foldQ(l.concept || "")) || /remes/.test(foldQ(c.names.cat(l.categoryId)))) && (!quien || foldQ(l.concept || "").includes(quien) || (l.personId ?? "").length > 0));
@@ -27095,11 +27108,21 @@ export function answerFollowUp(
   }
   // Sin marco (L-S1): la lectura sola de descomponer, corta y elíptica.
   if (RE_DECOMP_F.test(folded) && words <= 7 && !RE_ANCHOR_F.test(folded)) {
-    const { map, lines } = spendByCategory(c, key);
+    /* DEFECTO 8 (2026-12-30): la lista de anclas no trae los meses
+     * nombrados, y esta puerta servía el mes en curso rotulado
+     * «este mes» para «¿en qué gasté más en enero?». Si periodOf
+     * resuelve un mes nombrado distinto del mes en curso, la
+     * puerta sirve ESE mes y el veredicto lo nombra; si el mes
+     * nombrado es el mes en curso, o no hay mes nombrado, la
+     * respuesta de siempre, palabra por palabra. */
+    const pNom8 = periodOf(c, folded);
+    const keyNom8 = pNom8.kind === "month" && pNom8.key !== key ? pNom8.key : key;
+    const { map, lines } = spendByCategory(c, keyNom8);
     const rows = [...map.entries()].map(([id, minor]) => ({ id, minor })).filter((x) => x.minor !== 0).sort((a, b) => b.minor - a.minor);
     if (!rows.length) return null;
     const total = rows.reduce((a, x) => a + x.minor, 0);
-    const period: Period = { kind: "month", key, label: L(lang, "este mes", "this month") };
+    const period: Period = keyNom8 === key ? { kind: "month", key, label: L(lang, "este mes", "this month") } : pNom8;
+    const prefijo8 = keyNom8 === key ? L(lang, "Este mes", "This month") : L(lang, `En ${pNom8.label}`, `In ${pNom8.label}`);
     /* H9 EN SU FORMA CORTA (cierre de huecos2 del Corredor,
      * 2026-12-25): esta puerta servía la fila sin categoría como
      * si fuera una categoría («tu mayor gasto es Sin categoría:
@@ -27113,11 +27136,11 @@ export function answerFollowUp(
     const topRealH9c = rows.find((x) => !!x.id);
     const veredictoH9c = sinCatH9c && (!topRealH9c || sinCatH9c.minor >= topRealH9c.minor)
       ? L(lang,
-        `Este mes, lo que más se lleva no es una categoría: es lo sin categoría, ${c.money(sinCatH9c.minor)}.${topRealH9c ? ` La mayor categoría verdadera es ${catLabel(c, topRealH9c.id)}: ${c.money(topRealH9c.minor)}.` : ""}`,
-        `This month, what takes the most is not a category: it's the uncategorized, ${c.money(sinCatH9c.minor)}.${topRealH9c ? ` The biggest true category is ${catLabel(c, topRealH9c.id)}: ${c.money(topRealH9c.minor)}.` : ""}`)
+        `${prefijo8}, lo que más se lleva no es una categoría: es lo sin categoría, ${c.money(sinCatH9c.minor)}.${topRealH9c ? ` La mayor categoría verdadera es ${catLabel(c, topRealH9c.id)}: ${c.money(topRealH9c.minor)}.` : ""}`,
+        `${prefijo8}, what takes the most is not a category: it's the uncategorized, ${c.money(sinCatH9c.minor)}.${topRealH9c ? ` The biggest true category is ${catLabel(c, topRealH9c.id)}: ${c.money(topRealH9c.minor)}.` : ""}`)
       : L(lang,
-        `Este mes, tu mayor gasto es ${catLabel(c, rows[0].id)}: ${c.money(rows[0].minor)}.${sinCatH9c ? ` Aparte, lo sin categoría suma ${c.money(sinCatH9c.minor)}: no entra en ninguna categoría.` : ""}`,
-        `This month, your biggest spend is ${catLabel(c, rows[0].id)}: ${c.money(rows[0].minor)}.${sinCatH9c ? ` Apart from that, the uncategorized adds up to ${c.money(sinCatH9c.minor)}: it belongs to no category.` : ""}`);
+        `${prefijo8}, tu mayor gasto es ${catLabel(c, rows[0].id)}: ${c.money(rows[0].minor)}.${sinCatH9c ? ` Aparte, lo sin categoría suma ${c.money(sinCatH9c.minor)}: no entra en ninguna categoría.` : ""}`,
+        `${prefijo8}, your biggest spend is ${catLabel(c, rows[0].id)}: ${c.money(rows[0].minor)}.${sinCatH9c ? ` Apart from that, the uncategorized adds up to ${c.money(sinCatH9c.minor)}: it belongs to no category.` : ""}`);
     return {
       kind: "answer", family: "historia",
       verdict: veredictoH9c,

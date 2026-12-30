@@ -79,6 +79,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1142",
+    date: "2026-12-30",
+    level: "menor",
+    clase: "fix",
+    title: {
+      es: "Preguntar por un mes nombrado ya contesta con ese mes",
+      en: "Asking about a named month now answers with that month",
+    },
+    points: {
+      es: [
+        "Si preguntas «¿en qué gasté más en enero?» o «¿cuántas veces me pagaron en enero?», el Asesor ya contesta con los números de enero y dice enero, en vez de darte los del mes en curso.",
+      ],
+      en: [
+        "If you ask “what did I spend the most on in January?” or “how many times was I paid in January?”, the Advisor now answers with January's numbers and says January, instead of giving you the current month's.",
+      ],
+    },
+  },
+  {
     version: "1.3.1141",
     date: "2026-12-30",
     level: "menor",
