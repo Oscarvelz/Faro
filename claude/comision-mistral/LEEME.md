@@ -21,8 +21,22 @@ El mismo oído, entrenado de cuatro maneras. Aciertos en mis cinco exámenes gas
 
 Es una medida de taller, sobre exámenes ya usados para ajustar: vale para comparar, no como veredicto. En las 955 frases apartadas de Grok la distancia es mucho mayor, pero ahí el oído de Grok juega en casa. Las cuatro clases nuevas se dejaron fuera de esta prueba (480 frases). **No sellé ningún oído con esto.**
 
+## La prueba de 200: esta sí
+`prueba-200.md`. Moldes distintos, 93 %. Con muletilla, ninguna. Seis coinciden con frases de exámenes de la rama: se quitan antes de enseñar.
+
+**Antes de que enseñen nada, sirvieron para medir.** Son de otra mano: ni de Grok ni mías. Preguntas que el motor no contesta bien, en tres clases (`queda`, `compara`, `repetido`), sobre la app 1.3.1140:
+
+| Aciertos | Español, de 57 | Inglés, de 41 |
+|---|---|---|
+| La app de hoy | 4 | 4 |
+| Oído de Grok, sin vigía | 7 | 10 |
+| Oído de Grok, con vigía | 11 | 13 |
+
+No se mete en ninguna de las 50 de fuera y no estropea ninguna. **El oído de Grok acierta mucho menos con otra mano** que con la suya: en el pedido 2 llegaba a la mitad con vigía. Es una muestra pequeña y de tres clases, y el juez es algo duro en `queda`: da por mala alguna respuesta que serviría. En `compara` el fallo es real.
+
+`repetido` en inglés no cuenta: el motor no sabe contestar «do I have any repeated expense?». Eso no lo arregla un oído.
+
 ## Qué sigue
-1. **Una prueba de 200 frases** con `PRUEBA.md`. Si pasa `revisa.py` y se leen bien, se pide el resto igual, por tandas.
-2. **El pedido 2, en la casa:** `python3 -I revisa.py <archivo>` da solo números. Si dice que son plantillas, ese examen no vale y se pide de nuevo.
+El resto del pedido, con `TANDAS.md`: 1.400 frases en 7 tandas. El pedido 2 de la primera vuelta queda descartado por decisión de Oscar. Cuando el oído nuevo esté sellado hará falta un examen de otra mano, mejor de personas.
 
 **Licencia.** Large 4 no es Apache 2.0, como pedía el encargo. Lo hecho con Vibe va por las condiciones de Mistral, y no encontré en ellas límite para el texto. No pude leerlas en la fuente.
