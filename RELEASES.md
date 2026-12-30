@@ -12347,3 +12347,50 @@ La pieza:
   sobre la 1138 porque un conteo generado
   del mismo chunk se mueve con el delta,
   sin fallo nuevo.
+
+## 1.3.1140 · 2026-12-29
+
+LA ESPECIE 23 CURADA (la cuenta del plan
+dictado), del Constructor, cerrada en la
+medida del Corredor sobre la base de la
+1.3.1138 (su acta de remedición: huellas y
+alcance exactos, batería 4/4 por su mano,
+libro con las mismas 22 distintas y las
+dos filas de la colisión sirviendo la
+premisa fiel palabra por palabra, campo 0,
+adversario idéntico).
+
+La pieza y su historia:
+- El Asesor hace la cuenta del plan que
+  le dictas: meses para juntar la meta
+  apartando cada mes, el aporte de cada
+  mes para la fecha nombrada, y el plazo
+  de la deuda con el pago nuevo, con el
+  saldo de tu libro.
+- Su primera composición en Canon cayó
+  1 de 3 en la batería por una colisión de
+  ruta: canonContrafactual (en vivo desde
+  la 1.3.1126, después de su base original)
+  reescribía «gasto 300 menos al mes» a la
+  forma canónica del ahorro y su lector
+  recibía la frase ya aplanada («Apartando
+  $300… juntas» contra su «Gastando $300
+  menos… ahorras»). La cura corre en la
+  raíz: el contrafactual cede ante la
+  forma entera del ahorro del supuesto y
+  la original llega a su lector con la
+  palabra fiel; el territorio propio del
+  contrafactual queda intacto. El pin no
+  se reasentó.
+- Composición: su base declarada es el
+  ask2 vivo byte por byte (20486f5d), así
+  que su ask2 de cura (4f1f68c0, delta
+  total 166 líneas: la especie recompuesta
+  en los anclajes actuales más el veto)
+  viajó entero, y su batería nueva
+  plan-dictado.test.ts (a2e1f561, 4
+  exámenes; el cuarto fija la colisión)
+  entró entera.
+- Corrida entera de Canon: red1140, 8.111
+  pruebas, 7 fallos (el conjunto parado
+  entero), tipos 0, CORRIDA_DONE.
