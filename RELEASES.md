@@ -12269,3 +12269,34 @@ La pieza:
 - Corrida entera de Canon: red1137, 8.103
   pruebas, 7 fallos (el conjunto parado
   entero), tipos 0, CORRIDA_DONE.
+
+## 1.3.1138 · 2026-12-29
+
+LA COSTURA DE LAS MANOS, del Constructor,
+admitida el 2026-12-29 y cerrada en la
+medida del Corredor el mismo día (su acta
+de remedición: baterías 11/11, libro
+0/5.064, adversario idéntico, campo
+0/4.939).
+
+La pieza:
+- Cuando le preguntas al Asesor algo a tu
+  manera y te responde, la conversación
+  sigue desde tus palabras: un «¿y el mes
+  pasado?» después se ancla en la pregunta
+  que tú hiciste, no en la forma en que el
+  Asesor la entendió por dentro. La costura
+  corre bajo la pregunta original, con la
+  excepción medida del fragmento a secas.
+- Composición: fusión de tres vías contra
+  su base (la 1.3.1123, ask2 1843e4ae), sin
+  conflictos: la diferencia contra el árbol
+  vivo es exactamente su delta declarado
+  (28 líneas, solo el asiento de la mano) y
+  la diferencia contra su árbol de cura es
+  solo las olas que su línea no trae. Su
+  batería nueva costura.test.ts (ed110e09)
+  entró entera.
+- Corrida entera de Canon: red1138, 8.106
+  pruebas, 7 fallos (el conjunto parado
+  entero), tipos 0, CORRIDA_DONE.
