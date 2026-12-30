@@ -12561,3 +12561,44 @@ corrida entera.
 - Corrida entera de Canon: red1143,
   8.111 pruebas, 7 fallos (el conjunto
   parado entero), tipos 0, CORRIDA_DONE.
+
+## 1.3.1144 · 2026-12-30
+
+EL PAQUETE DE AYUDITAS Y EDITOR DE LA
+LÍNEA BUDGET AND MORE (verificado en
+su copia y publicado por ella misma
+con el protocolo, a Canon parado tras
+su 1143).
+
+Lo que trae, en la silla del usuario:
+el editor de los bolsillos abre en una
+ventana verde definida con los campos
+en blanco y aire a los lados; las
+puertas Ícono y Detalles llevan fondo
+blanco sobre el difuminado verde de
+siempre, que no se toca, y su icono va
+en el color hondo de la pieza; en
+«Elige un ícono» la lista se corta en
+la raya y la selección viste el tono
+de la pieza, sin negro; el menú de
+ícono y color queda universal en las
+tres rejillas y su hoja se llama
+«Apariencia», con su icono propio y
+su título mayor; la fila de un pago en
+el panel lleva a su lugar y cierra el
+panel; la ayuda de «En guardia» abre
+su página del Manual; las ayuditas de
+título quedan centradas en la banda
+de las minúsculas, con su pelín.
+
+Verificación de la línea: tipos 0;
+cercas del barrio 106 de 106
+(novedades346 7 de 7, con su pin
+movido a la 1144); banco sobre la
+copia de publicación: puerta del
+Manual de «En guardia» presente, la
+fila que cierra el panel, la ventana
+medida (fondo rgb(213, 230, 219),
+campos rgb(251, 253, 251), borde y
+14px de aire) y la raya de iconos con
+hueco 0.
