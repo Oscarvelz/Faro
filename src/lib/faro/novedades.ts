@@ -79,6 +79,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1136",
+    date: "2026-12-29",
+    level: "menor",
+    clase: "anadidura",
+    title: {
+      es: "El Asesor entiende más formas de preguntar",
+      en: "The Advisor understands more ways of asking",
+    },
+    points: {
+      es: [
+        "Preguntas dichas a tu manera, como si ya pagaste algo, cuánto tienes disponible o cuánto llevas apartado, ahora reciben respuesta en vez de un «no he sabido leer».",
+      ],
+      en: [
+        "Questions asked your own way, like whether you already paid something, how much you have available or how much you have set aside, now get an answer instead of an “I don't know how to read that.”",
+      ],
+    },
+  },
+  {
     version: "1.3.1135",
     date: "2026-12-29",
     level: "menor",

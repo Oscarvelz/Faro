@@ -14,6 +14,7 @@ import { cabezaOidoCargar, cabezaOidoLista, type PesosOido } from "./cabeza-oido
 import { cabezaCiudadanoCargar, cabezaCiudadanoLista, type PesosCiudadano } from "./cabeza-ciudadano.ts";
 import { cabezaFormaCargar, cabezaFormaLista, type PesosForma } from "./cabeza-forma.ts";
 import { cabezaFamiliaSegundaCargar, cabezaFamiliaSegundaLista, type PesosFamiliaSegunda } from "./cabeza-familia-segunda.ts";
+import { cargarChico, cargarOido4, listoChico, listoOido4 } from "./oidos-limpios.js";
 
 const SEP = "\u0001";
 
@@ -90,6 +91,8 @@ const CABEZAS = [
   { carpeta: "cabeza-oido", lista: cabezaOidoLista, cargar: (p: unknown) => cabezaOidoCargar(p as PesosOido) },
   { carpeta: "cabeza-forma", lista: cabezaFormaLista, cargar: (p: unknown) => cabezaFormaCargar(p as PesosForma) },
   { carpeta: "cabeza-familia-segunda", lista: cabezaFamiliaSegundaLista, cargar: (p: unknown) => cabezaFamiliaSegundaCargar(p as PesosFamiliaSegunda) },
+  { carpeta: "oido-chico-2", lista: listoChico, cargar: cargarChico },
+  { carpeta: "oido-4", lista: listoOido4, cargar: cargarOido4 },
 ];
 
 /** El camino de siempre, para el aparato donde el trabajador no puede nacer. */

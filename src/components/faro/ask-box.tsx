@@ -74,6 +74,7 @@ import { ArrowRight, ChevronDown, Compass, CreditCard, Flag, History, Hourglass,
 import { answerBankQuestion, preparaRespuesta, answerFollowUp, bankChips, classifyBankQuestion, convoAfterFollowUp, convoTurnoMuerto, type AskFrame, type BankResult, type ConvoFrame } from "@/lib/faro/ask2";
 import { alPreguntar, aplicarTurno, registrarActoDeTarjeta, sesionVacia, type SesionHilo } from "@/lib/faro/libreta";
 import { pedirCabezas } from "@/lib/faro/cabezas-carga";
+import { conOidos } from "@/lib/faro/oidos-limpios.js";
 import { appendEntry, askRecordOf, entryDateLabel, entryFromResult, latestOfKey } from "@/lib/faro/askrecord";
 import type { AskEntry } from "@/lib/faro/types";
 import { AskRecordPage } from "./ask-record";
@@ -694,7 +695,10 @@ export function AskBox() {
     // OLA 32 (Familia 4, Q32-4): la caja enhebra también su marco §20
     // vivo a la cascada — el turno del «¿por qué?» lo devuelve intacto
     // (porqueResult lo conserva), en vez de cerrarlo con r.frame ?? null.
-    let r = fu ?? answerBankQuestion(session.ledger, key, lang, names, clean, ctx(), todayLocal(), pin, mode, patterns, convo, frame, { advisorName, greetPending: greet != null && !greetSpentRef.current, callIndex: nameCallCount.current + tratoCount.current, cierreCordial: namedFarewellRef.current }, hiloRef.current);
+    // LOS DOS OÍDOS LIMPIOS: si no hay seguimiento ni ficha elegida, el primero lee la frase antes que el banco (cuatro familias) y el
+    // segundo solo si el banco calla. Ninguno calcula: dicen qué pregunta llana hacerle al banco. Sin sus pesos, nada cambia.
+    const banco = (frase: string) => answerBankQuestion(session.ledger, key, lang, names, frase, ctx(), todayLocal(), pin, mode, patterns, convo, frame, { advisorName, greetPending: greet != null && !greetSpentRef.current, callIndex: nameCallCount.current + tratoCount.current, cierreCordial: namedFarewellRef.current }, hiloRef.current);
+    let r = fu ?? (pin ? banco(clean) : conOidos(clean, lang, todayLocal(), session.ledger, banco));
     // LA LIBRETA (1.3.1036): el turno queda registrado con su respuesta
     // antes de cualquier salida temprana — el acto dictado entra en la
     // pila aunque el turno siga por la puerta del relato o de la orden.
