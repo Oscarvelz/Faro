@@ -12394,3 +12394,45 @@ La pieza y su historia:
 - Corrida entera de Canon: red1140, 8.111
   pruebas, 7 fallos (el conjunto parado
   entero), tipos 0, CORRIDA_DONE.
+
+## 1.3.1141 · 2026-12-30
+
+LOS RENOMBRES, del relevo de Claude, por
+orden de Oscar: el árbol ya no deja contar
+cuántas IAs se usaron en construirlo.
+
+La pieza:
+- Se neutralizaron solo los comentarios
+  que acreditan a una IA como fuente de
+  una regla, un diseño o un material: 335
+  líneas de comentario en 162 archivos,
+  aplicadas línea por línea contra el
+  mapa entregado (MAPA-RENOMBRES), cada
+  una coincidiendo con su «antes» en el
+  árbol vivo; ninguna se saltó y ninguna
+  se forzó. El árbol compuesto quedó
+  idéntico, archivo por archivo, a la
+  copia verificada en su casa.
+- La regla que manda sobre la pieza: los
+  nombres pueden ser neutros; el origen
+  declarado en licencias y documentos de
+  procedencia no se toca. No se tocaron
+  identificadores, rutas ni cadenas del
+  código, ni el diccionario de servicios,
+  ni la familia del broker propio, ni los
+  documentos de paquete.
+- La pieza mandaba sin entrada de
+  Novedades, pero la cerca de la casa
+  (novedades346: ninguna entrega nace
+  muda) exige nota para toda versión
+  viva; la adjudicación de Canon asentó
+  la entrada mínima y verdadera, clase
+  «trabajo»: declara que la versión solo
+  ordena por dentro y que no hay nada
+  nuevo que probar.
+- Corrida entera de Canon: red1141b,
+  8.111 pruebas, 7 fallos (el conjunto
+  parado entero), tipos 0, CORRIDA_DONE.
+  La primera corrida (red1141) dio un
+  fallo más, el de la cerca de arriba, y
+  se repitió entera tras la adjudicación.
