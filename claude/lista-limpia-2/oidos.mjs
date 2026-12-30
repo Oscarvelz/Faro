@@ -1,0 +1,4 @@
+/* Cambia los pesos de los oídos sin tocar sus carpetas. OIDO2=<carpeta> para ../oido-chico-2, OIDO3=<carpeta> para ../oido-3. OIDO2=mudo: el oído dice siempre «otra», o sea, calla. Se carga con --import. */
+import fs from "node:fs"; import { syncBuiltinESMExports } from "node:module"; const { OIDO2: A, OIDO3: B } = process.env, lee = fs.readFileSync;
+const calla = (s) => { const J = JSON.parse(s); for (const k of ["b1", "W1", "W2", "W3"]) J[k][0] = 0; const v = Buffer.from(J.b2[1], "base64"); v.fill(0); v[J.familias.indexOf("otra")] = 127; J.b2 = [1, v.toString("base64")]; return JSON.stringify(J); };
+fs.readFileSync = (p, ...r) => { const m = String(p?.href ?? p).match(/\/(oido-chico-2|oido-3)\/pesos\/((?:es|en)\.json|frases\.jsonl)$/); if (!m) return lee(p, ...r); if (m[1] === "oido-3") return B ? lee(`${B}/${m[2]}`, ...r) : lee(p, ...r); return A === "mudo" ? calla(lee(p, "utf8")) : A ? lee(`${A}/${m[2]}`, ...r) : lee(p, ...r); }; syncBuiltinESMExports();

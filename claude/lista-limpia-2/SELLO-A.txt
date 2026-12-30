@@ -1,0 +1,10 @@
+# Sello A · 2026-12-30T01:51:32Z · reglas, entrenador, corredor y el oído limpio, antes del examen
+76f1ffafe116b0547ffe899af393e16d08ca8fb616bd37a524006fd99619848e  veta.json
+9fb664bbe58660505de14ed3fa69ab7cdbe80f73d7f146852ea1702c3b098c8f  fuentes.json
+fc658fdacfd120cab551a023679d70987b05052d1d758cd88c2c958af6257be8  REGLAS.md
+3e25615ace9a6f436d0c1677dfccc7f4912af250a959eaf9d8d9e5ff6b24833c  entrena.py
+7020054ae19cf8199f1236e38a3da626d77f35f673002350d2608a81fb03fedc  oidos.mjs
+9141bdec18aff09442133bc955577fde31fc0926fe06707c08fddffbe757e03b  corre.ts
+b14ee4afcb1ed76a4e95a97ec1a16c7acd7fd145c1c4cc1bfde0ebafe3c2b5a4  pesos/limpia/es.json
+dc4e8f80c1614c819f12fb4b8b8862f1c0a6e55eac17bbd4a243a58a46f8da8a  pesos/limpia/en.json
+0346708e2c008af540e1df8209118e20d634f730870b8182c5bf0e882daf6767  pesos/limpia/material.jsonl
