@@ -26936,6 +26936,25 @@ export function answerFollowUp(
       const rAbs = desplazarPeriod(c, frame, exclF, prevKey(c.key));
       if (rAbs) return rAbs;
     }
+    /* HILO T1 · OLA 5 (2026-12-28): LA MARCA «NO WAIT» Y EL
+     * ANCLA DE «ESTE MES» — la corrección desnuda del período
+     * tenía dos huecos medidos en las cadenas inglesas: la
+     * marca «no wait» no estaba entre las que el ancla oye
+     * («no wait, last month» caía en la reparación, «ese
+     * cambio no logro aplicarlo»), y «este mes» no tenía
+     * ancla absoluta: «no, I mean this month» y «no wait,
+     * this month» caían en la misma reparación. El ancla de
+     * este mes sirve el mes del libro con el filtro y la
+     * métrica del marco, como la del mes pasado sirve el
+     * anterior. */
+    if (frame.kind === "period1" && /^\s*¿?\s*(?:(?:no wait|no|digo|perdon|mejor dicho|i mean|i said),?\s+){0,3}(?:y\s+|and\s+)?(el mes pasado|last month)\s*\??\s*$/.test(folded)) {
+      const rAbs = desplazarPeriod(c, frame, exclF, prevKey(c.key));
+      if (rAbs) return rAbs;
+    }
+    if (frame.kind === "period1" && /^\s*¿?\s*(?:(?:no wait|no|digo|perdon|mejor dicho|i mean|i said),?\s+){0,3}(?:y\s+|and\s+)?(este mes|this month)\s*\??\s*$/.test(folded)) {
+      const rAbs = desplazarPeriod(c, frame, exclF, c.key);
+      if (rAbs) return rAbs;
+    }
     /* HILO T1 (ola 3, 2026-12-26): EL MES NOMBRADO TAMBIÉN
      * DESPLAZA — «mejor dicho, en octubre», «perdón, en
      * octubre»: la corrección que nombra otro mes no tenía
@@ -27637,9 +27656,33 @@ function parDeT1(prev: ConvoFrame | null, next: ConvoFrame, etiqueta?: (tramo: s
   let i = 0; while (i < wa.length && i < wb.length && wa[i] === wb[i]) i++;
   let j = 0; while (j < wa.length - i && j < wb.length - i && wa[wa.length - 1 - j] === wb[wb.length - 1 - j]) j++;
   const tramoA = wa.slice(i, wa.length - j).join(" "), tramoB = wb.slice(i, wb.length - j).join(" ");
-  if (i < 2 || !tramoA || !tramoB || tramoA === tramoB) return null;
   const nombreDe = (tramo: string, pieza: string) => foldQ(pieza) === tramo ? pieza : (etiqueta ? etiqueta(tramo) ?? tramo : tramo);
-  return { label: nombreDe(tramoA, p0.label), minor: p0.minor, labelNext: nombreDe(tramoB, n0.label) };
+  if (i >= 2 && tramoA && tramoB && tramoA !== tramoB) {
+    return { label: nombreDe(tramoA, p0.label), minor: p0.minor, labelNext: nombreDe(tramoB, n0.label) };
+  }
+  /* OLA 5 DEL HILO (2026-12-28): LA PATA CANÓNICA DE LA
+   * COSTURA — cuando el seguimiento sirve el cambio de
+   * concepto, la pregunta citada se reconstruye en su forma
+   * canónica («cuanto gaste en coffee last month»), y la
+   * pata natural inglesa («how much did I spend on gas last
+   * month?») no comparte prefijo con ella: el eje del
+   * concepto no nacía y la cola de la cadena (la diferencia,
+   * el mayor, la suma) moría. Las dos patas se leen por su
+   * (métrica, concepto): la natural de cada idioma y la
+   * canónica de la costura valen lo mismo. */
+  const leeConcepto = (q: string): { met: "in" | "out"; con: string } | null => {
+    const f = foldQ(q);
+    let m = /^how much did i spend on (.+)$/.exec(f) ?? /^cuanto gaste en (.+)$/.exec(f) ?? /^cuanto gaste de (.+)$/.exec(f);
+    if (m) return { met: "out", con: m[1].trim() };
+    m = /^cuanto me entro en (.+)$/.exec(f) ?? /^cuanto entro en (.+)$/.exec(f);
+    if (m) return { met: "in", con: m[1].trim() };
+    return null;
+  };
+  const ca = leeConcepto(qa), cb = leeConcepto(qb);
+  if (ca && cb && ca.met === cb.met && ca.con !== cb.con) {
+    return { label: nombreDe(ca.con, p0.label), minor: p0.minor, labelNext: nombreDe(cb.con, n0.label) };
+  }
+  return null;
 }
 
 const FOLLOWUP_STOP = new Set(["y", "no", "en", "de", "a", "el", "la", "los", "las", "un", "una", "que", "tal", "comparado", "comparada", "con", "por", "favor", "oye", "oiga", "and", "what", "about", "the", "at", "in", "on", "sin", "without",
@@ -34508,16 +34551,44 @@ function lecHijaDos(c: Ctx, folded: string, convo?: ConvoFrame | null): BankResu
   const la = convo.par.label, lb = convo.par.labelNext ?? actual.label;
   const srcDos: string[] = Array.isArray(convo.source) && convo.source.length ? [...convo.source] : ["central.gastare"];
   const esMayor = /\b(cual|que) de (los|las) dos (fue )?(mas|mayor)\b/.test(folded) || /\bwhich (of the two|one) was (more|bigger|higher|greater)\b/.test(folded);
-  const esDiferencia = /\b(cuanto|que|cual) es la diferencia\b/.test(folded) || /\by la diferencia\b/.test(folded) || /\bwhats the difference\b/.test(folded) || /\bhow much is the difference\b/.test(folded);
+  const esDiferencia = /\b(cuanto|que|cual) es la diferencia\b/.test(folded) || /\by la diferencia\b/.test(folded) || /\bwhats the difference\b/.test(folded) || /\bhow much is the difference\b/.test(folded)
+    /* OLA 5 DEL HILO (2026-12-28): la diferencia desnuda
+     * inglesa («and the difference?», «the difference?»)
+     * no traía el «how much» y caía en la reparación; con
+     * el par vivo es la misma cuenta de siempre. */
+    || /^\s*¿?\s*(y\s+|and\s+)?(la\s+|the\s+)?(diferencia|difference)\s*\??\s*$/.test(folded);
   const esSuma = /\by (los|las) dos juntos\b/.test(folded) || /\bsumalos\b|\bsumalas\b/.test(folded) || /\badd them\b/.test(folded) || /\bthe two together\b/.test(folded) || /\bboth together\b/.test(folded);
   if (!esMayor && !esDiferencia && !esSuma) return null;
+  /* OLA 5 DEL HILO (2026-12-28): EL MAYOR NOMBRA SU EJE
+   * FIJO — la servida del mayor nombraba solo los dos lados
+   * del par («Fue más «el mes pasado»: …, contra … de
+   * «octubre»») y el asunto de la cuenta quedaba sin nombrar:
+   * el concepto cuando el par es de períodos, el período
+   * cuando el par es de conceptos. El mayor lo nombra al
+   * final; sin hallarlo, la forma de siempre queda. */
+  let colaMayor = "";
+  if (esMayor) {
+    if (convo.par?.labelNext) {
+      const per = (convo.periodPhrase ?? "").replace(/^(en|in)\s+/, "").trim();
+      if (per) colaMayor = L(c.lang, ` — en ${per}`, ` — in ${per}`);
+    } else if (convo.question) {
+      const resto = convo.periodPhrase ? replaceWholeWord(convo.question, convo.periodPhrase, " ") : convo.question;
+      const restoLimpio = foldQ(resto).replace(/^[¿¡\s]+/, "").replace(/[¿?¡!\s]+$/, "").trim();
+      const mCon = /^how much did i spend on (.+)$/.exec(restoLimpio)
+        ?? /^cuanto gaste en (.+)$/.exec(restoLimpio)
+        ?? /^cuanto gaste de (.+)$/.exec(restoLimpio)
+        ?? /^cuanto me entro en (.+)$/.exec(restoLimpio);
+      const con = mCon ? etiquetaConceptoDe(c.state, c.names, mCon[1].trim()) ?? mCon[1].trim() : null;
+      if (con) colaMayor = L(c.lang, ` — en ${con}`, ` — on ${con}`);
+    }
+  }
   let verdict: string;
   if (esMayor) {
     verdict = a === b
-      ? L(c.lang, `Quedaron iguales: ${c.money(a)} en «${la}» y ${c.money(b)} en «${lb}».`, `They came out even: ${c.money(a)} in "${la}" and ${c.money(b)} in "${lb}".`)
+      ? L(c.lang, `Quedaron iguales: ${c.money(a)} en «${la}» y ${c.money(b)} en «${lb}»${colaMayor}.`, `They came out even: ${c.money(a)} in "${la}" and ${c.money(b)} in "${lb}"${colaMayor}.`)
       : a > b
-        ? L(c.lang, `Fue más «${la}»: ${c.money(a)}, contra ${c.money(b)} de «${lb}».`, `"${la}" was more: ${c.money(a)}, against ${c.money(b)} in "${lb}".`)
-        : L(c.lang, `Fue más «${lb}»: ${c.money(b)}, contra ${c.money(a)} de «${la}».`, `"${lb}" was more: ${c.money(b)}, against ${c.money(a)} in "${la}".`);
+        ? L(c.lang, `Fue más «${la}»: ${c.money(a)}, contra ${c.money(b)} de «${lb}»${colaMayor}.`, `"${la}" was more: ${c.money(a)}, against ${c.money(b)} in "${lb}"${colaMayor}.`)
+        : L(c.lang, `Fue más «${lb}»: ${c.money(b)}, contra ${c.money(a)} de «${la}»${colaMayor}.`, `"${lb}" was more: ${c.money(b)}, against ${c.money(a)} in "${la}"${colaMayor}.`);
   } else if (esDiferencia) {
     verdict = L(c.lang, `La diferencia es ${c.money(Math.abs(a - b))}: «${la}» sumó ${c.money(a)} y «${lb}» ${c.money(b)}.`, `The difference is ${c.money(Math.abs(a - b))}: "${la}" totaled ${c.money(a)} and "${lb}" ${c.money(b)}.`);
   } else {

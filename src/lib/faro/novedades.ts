@@ -79,6 +79,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1139",
+    date: "2026-12-29",
+    level: "menor",
+    clase: "fix",
+    title: {
+      es: "El Asesor sigue tus correcciones dentro de la conversación",
+      en: "The Advisor follows your corrections inside the conversation",
+    },
+    points: {
+      es: [
+        "El Asesor ya sigue la conversación cuando corriges el mes y cuando le pides cuentas de lo que acabas de preguntar: si preguntas «¿cuánto gasté en despensa el mes pasado?», luego «¿y en octubre?» y corriges con «no, digo este mes», te responde con este mes en vez de decir que no pudo aplicar el cambio; y «¿cuál de los dos fue más?» te dice cuál fue más nombrando el gasto del que hablas: «fue más el mes pasado — en Despensa».",
+      ],
+      en: [
+        "The Advisor now follows the conversation when you correct the month and when you ask it to account for what you just asked: if you ask “how much did I spend on groceries last month?”, then “and in October?” and correct it with “no, I mean this month”, it answers with this month instead of saying it could not apply the change; and “which of the two was more?” tells you which was more, naming the expense you mean: “last month was more — on Groceries”.",
+      ],
+    },
+  },
+  {
     version: "1.3.1138",
     date: "2026-12-29",
     level: "menor",
