@@ -1,0 +1,750 @@
+{"id":"DO-es-a001","sec":"a","lang":"es","libro":"N2","clase":"gasto","q":"¿cuánta plata dejé ir en enero?","clave":["¿cuánto gasté en enero?"]}
+{"id":"DO-es-a002","sec":"a","lang":"es","libro":"N3","clase":"gasto","q":"¿qué monto se me fue de las manos en diciembre?","clave":["¿cuánto gasté en diciembre?"]}
+{"id":"DO-es-a003","sec":"a","lang":"es","libro":"N1","clase":"gasto","q":"¿cuánto me tragó la ropa en enero?","clave":["¿cuánto gasté en ropa en enero?"]}
+{"id":"DO-es-a004","sec":"a","lang":"es","libro":"N4","clase":"gasto","q":"¿cuánto le dediqué al café en diciembre?","clave":["¿cuánto gasté en café en diciembre?"]}
+{"id":"DO-es-a005","sec":"a","lang":"es","libro":"N2","clase":"gasto","q":"¿en cuánto me salió vivir el mes pasado?","clave":["¿cuánto gasté el mes pasado?"]}
+{"id":"DO-es-a006","sec":"a","lang":"es","libro":"N3","clase":"entro","q":"¿cuánta plata me llegó en diciembre?","clave":["¿cuánto entró en diciembre?"]}
+{"id":"DO-es-a007","sec":"a","lang":"es","libro":"N4","clase":"entro","q":"¿qué tanto dinero vi caer en enero?","clave":["¿cuánto entró en enero?"]}
+{"id":"DO-es-a009","sec":"a","lang":"es","libro":"N2","clase":"entro","q":"¿de cuánto fueron mis entradas en enero?","clave":["¿cuánto entró en enero?"]}
+{"id":"DO-es-a010","sec":"a","lang":"es","libro":"N3","clase":"entro","q":"¿cuánto billete junté trabajando en diciembre?","clave":["¿cuánto entró en diciembre?"]}
+{"id":"DO-es-a011","sec":"a","lang":"es","libro":"N4","clase":"fuentes","q":"¿quiénes me dan de comer?","clave":["¿de dónde viene mi dinero?"]}
+{"id":"DO-es-a013","sec":"a","lang":"es","libro":"N2","clase":"fuentes","q":"¿por cuántos lados me entra la plata?","clave":["¿de dónde viene mi dinero?"]}
+{"id":"DO-es-a014","sec":"a","lang":"es","libro":"N3","clase":"fuente-mayor","q":"¿qué entrada pesa más en mi bolsillo?","clave":["¿qué ingreso me dio más?","¿de dónde viene mi dinero?"]}
+{"id":"DO-es-a015","sec":"a","lang":"es","libro":"N4","clase":"fuente-mayor","q":"¿cuál de mis trabajos rinde más?","clave":["¿qué ingreso me dio más?","¿de dónde viene mi dinero?"]}
+{"id":"DO-es-a016","sec":"a","lang":"es","libro":"N1","clase":"fuente-mayor","q":"¿con qué hago más dinero?","clave":["¿qué ingreso me dio más?","¿de dónde viene mi dinero?"]}
+{"id":"DO-es-a017","sec":"a","lang":"es","libro":"N2","clase":"cobros","q":"¿cuántas veces recibí dinero en enero?","clave":["¿cuántas veces me pagaron en enero?"]}
+{"id":"DO-es-a019","sec":"a","lang":"es","libro":"N4","clase":"cobros","q":"¿cuántos ingresos conté en enero?","clave":["¿cuántas veces me pagaron en enero?"]}
+{"id":"DO-es-a020","sec":"a","lang":"es","libro":"N1","clase":"gastos","q":"¿cuántas veces abrí la billetera en enero?","clave":["¿cuántos gastos hice en enero?"]}
+{"id":"DO-es-a021","sec":"a","lang":"es","libro":"N2","clase":"gastos","q":"¿cuántos pagos solté en diciembre?","clave":["¿cuántos gastos hice en diciembre?"]}
+{"id":"DO-es-a022","sec":"a","lang":"es","libro":"N3","clase":"gastos","q":"¿qué cantidad de gastos anoté en enero?","clave":["¿cuántos gastos hice en enero?"]}
+{"id":"DO-es-a023","sec":"a","lang":"es","libro":"N1","clase":"parte","q":"¿qué porción de lo que me entra son las clases?","clave":["¿qué parte de mis ingresos viene de clases?"]}
+{"id":"DO-es-a024","sec":"a","lang":"es","libro":"N3","clase":"parte","q":"¿cuánto pesan las propinas en mis ingresos?","clave":["¿qué parte de mis ingresos viene de propinas?"]}
+{"id":"DO-es-a025","sec":"a","lang":"es","libro":"N4","clase":"parte","q":"¿qué tanto de mi dinero viene de la miel?","clave":["¿qué parte de mis ingresos viene de miel?"]}
+{"id":"DO-es-a026","sec":"a","lang":"es","libro":"N3","clase":"fuente-menor","q":"¿cuál fue la entrada más flaca que tuve?","clave":["¿cuál fue mi ingreso más chico?"]}
+{"id":"DO-es-a027","sec":"a","lang":"es","libro":"N4","clase":"fuente-menor","q":"¿cuál ha sido mi cobro más pequeñito?","clave":["¿cuál fue mi ingreso más chico?"]}
+{"id":"DO-es-a028","sec":"a","lang":"es","libro":"N1","clase":"fuente-menor","q":"¿cuál fue el ingreso más bajo que anoté?","clave":["¿cuál fue mi ingreso más chico?"]}
+{"id":"DO-es-a029","sec":"a","lang":"es","libro":"N2","clase":"enque","q":"¿en qué rubro se me fue la mano en enero?","clave":["¿en qué gasté más en enero?"]}
+{"id":"DO-es-a030","sec":"a","lang":"es","libro":"N3","clase":"enque","q":"¿qué categoría me vació el bolsillo en diciembre?","clave":["¿en qué gasté más en diciembre?"]}
+{"id":"DO-es-a031","sec":"a","lang":"es","libro":"N4","clase":"enque","q":"¿a qué le eché más dinero en enero?","clave":["¿en qué gasté más en enero?"]}
+{"id":"DO-es-a032","sec":"a","lang":"es","libro":"N1","clase":"enque","q":"¿qué me chupó más plata el mes pasado?","clave":["¿en qué gasté más el mes pasado?"]}
+{"id":"DO-es-a033","sec":"a","lang":"es","libro":"N2","clase":"mayor","q":"¿cuál fue el golpe más fuerte a mi bolsillo en enero?","clave":["¿cuál fue mi gasto más grande en enero?"]}
+{"id":"DO-es-a034","sec":"a","lang":"es","libro":"N3","clase":"mayor","q":"¿qué compra me salió más cara en diciembre?","clave":["¿cuál fue mi gasto más grande en diciembre?"]}
+{"id":"DO-es-a035","sec":"a","lang":"es","libro":"N4","clase":"mayor","q":"¿cuál fue el desembolso más gordo de enero?","clave":["¿cuál fue mi gasto más grande en enero?"]}
+{"id":"DO-es-a036","sec":"a","lang":"es","libro":"N1","clase":"mayor","q":"¿cuál ha sido el pago más alto que he hecho?","clave":["¿cuál fue mi gasto más grande?","¿cuál fue mi gasto más grande este mes?"]}
+{"id":"DO-es-a038","sec":"a","lang":"es","libro":"N3","clase":"mes-caro","q":"¿qué mes me dejó temblando la cartera?","clave":["¿en qué mes gasté más?"]}
+{"id":"DO-es-a039","sec":"a","lang":"es","libro":"N4","clase":"mes-caro","q":"¿cuál ha sido el mes más duro para mi bolsillo?","clave":["¿en qué mes gasté más?"]}
+{"id":"DO-es-a040","sec":"a","lang":"es","libro":"N1","clase":"mes-caro","q":"¿cuál fue mi mes de más despilfarro?","clave":["¿en qué mes gasté más?"]}
+{"id":"DO-es-a041","sec":"a","lang":"es","libro":"N2","clase":"mes-barato","q":"¿en qué mes cuidé más la plata?","clave":["¿en qué mes gasté menos?"]}
+{"id":"DO-es-a042","sec":"a","lang":"es","libro":"N3","clase":"mes-barato","q":"¿cuál ha sido mi mes más tranquilo de gastos?","clave":["¿en qué mes gasté menos?"]}
+{"id":"DO-es-a044","sec":"a","lang":"es","libro":"N1","clase":"dia-caro","q":"¿cuál fue el día que más plata solté?","clave":["¿qué día gasté más?"]}
+{"id":"DO-es-a045","sec":"a","lang":"es","libro":"N2","clase":"dia-caro","q":"¿qué día me fui de boca gastando?","clave":["¿qué día gasté más?"]}
+{"id":"DO-es-a046","sec":"a","lang":"es","libro":"N3","clase":"dia-caro","q":"¿en qué fecha gasté como loco?","clave":["¿qué día gasté más?"]}
+{"id":"DO-es-a047","sec":"a","lang":"es","libro":"N4","clase":"dia-caro","q":"¿cuál fue mi peor día de gastos en enero?","clave":["¿qué día gasté más en enero?"]}
+{"id":"DO-es-a048","sec":"a","lang":"es","libro":"N1","clase":"dias-sin","q":"¿cuántos días de diciembre no toqué la cartera?","clave":["¿cuántos días no gasté nada en diciembre?"]}
+{"id":"DO-es-a049","sec":"a","lang":"es","libro":"N2","clase":"dias-sin","q":"¿cuántos días estuve sin gastar un centavo en enero?","clave":["¿cuántos días no gasté nada en enero?"]}
+{"id":"DO-es-a050","sec":"a","lang":"es","libro":"N3","clase":"dias-sin","q":"¿en cuántos días de enero no compré nada?","clave":["¿cuántos días no gasté nada en enero?"]}
+{"id":"DO-es-a051","sec":"a","lang":"es","libro":"N4","clase":"dias-sin","q":"¿cuántos días logré no gastar en diciembre?","clave":["¿cuántos días no gasté nada en diciembre?"]}
+{"id":"DO-es-a052","sec":"a","lang":"es","libro":"N1","clase":"racha","q":"¿cuántos días seguidos he aguantado sin gastar?","clave":["¿cuál es mi racha más larga sin gastar?"]}
+{"id":"DO-es-a054","sec":"a","lang":"es","libro":"N3","clase":"racha","q":"¿cuál fue la temporada más larga que pasé sin gastar?","clave":["¿cuál es mi racha más larga sin gastar?"]}
+{"id":"DO-es-a055","sec":"a","lang":"es","libro":"N4","clase":"compra","q":"¿cuánto suelo gastar cada vez que compro?","clave":["¿de cuánto es mi compra promedio?"]}
+{"id":"DO-es-a056","sec":"a","lang":"es","libro":"N1","clase":"compra","q":"¿de cuánto me sale una compra normalmente?","clave":["¿de cuánto es mi compra promedio?"]}
+{"id":"DO-es-a057","sec":"a","lang":"es","libro":"N2","clase":"compra","q":"¿cuál es el tamaño normal de mis compras?","clave":["¿de cuánto es mi compra promedio?"]}
+{"id":"DO-es-a059","sec":"a","lang":"es","libro":"N4","clase":"media-mes","q":"¿qué me cuesta vivir cada mes?","clave":["¿cuánto gasto al mes en promedio?"]}
+{"id":"DO-es-a060","sec":"a","lang":"es","libro":"N1","clase":"media-mes","q":"¿cuánto quemo mensualmente?","clave":["¿cuánto gasto al mes en promedio?"]}
+{"id":"DO-es-a061","sec":"a","lang":"es","libro":"N1","clase":"media-mes","q":"¿cuánto se me va en café cada mes?","clave":["¿cuánto gasto en café al mes?"]}
+{"id":"DO-es-a062","sec":"a","lang":"es","libro":"N3","clase":"media-dia","q":"¿cuánto quemo diariamente?","clave":["¿cuánto gasto al día en promedio?"]}
+{"id":"DO-es-a063","sec":"a","lang":"es","libro":"N4","clase":"media-dia","q":"¿cuánta plata se me va cada día?","clave":["¿cuánto gasto al día en promedio?"]}
+{"id":"DO-es-a064","sec":"a","lang":"es","libro":"N1","clase":"media-dia","q":"¿cuál es mi gasto por jornada?","clave":["¿cuánto gasto al día en promedio?"]}
+{"id":"DO-es-a065","sec":"a","lang":"es","libro":"N2","clase":"media-semana","q":"¿cuánto quemo semanalmente?","clave":["¿cuánto gasto a la semana en promedio?"]}
+{"id":"DO-es-a066","sec":"a","lang":"es","libro":"N3","clase":"media-semana","q":"¿cuánta plata se me va cada semana?","clave":["¿cuánto gasto a la semana en promedio?"]}
+{"id":"DO-es-a067","sec":"a","lang":"es","libro":"N4","clase":"media-semana","q":"¿cuál es mi gasto de siete días?","clave":["¿cuánto gasto a la semana en promedio?"]}
+{"id":"DO-es-a068","sec":"a","lang":"es","libro":"N1","clase":"dias-quedan","q":"¿cuánto falta para que cierre el mes?","clave":["¿cuántos días faltan para fin de mes?"]}
+{"id":"DO-es-a069","sec":"a","lang":"es","libro":"N2","clase":"dias-quedan","q":"¿cuántos días más tiene este mes?","clave":["¿cuántos días faltan para fin de mes?"]}
+{"id":"DO-es-a070","sec":"a","lang":"es","libro":"N3","clase":"dias-quedan","q":"¿en cuántos días termina febrero?","clave":["¿cuántos días faltan para fin de mes?"]}
+{"id":"DO-es-a072","sec":"a","lang":"es","libro":"N1","clase":"queda","q":"¿con cuánta plata llego a fin de mes?","clave":["¿cuánto me queda este mes?"]}
+{"id":"DO-es-a073","sec":"a","lang":"es","libro":"N2","clase":"queda","q":"¿qué tanto me queda en la bolsa este mes?","clave":["¿cuánto me queda este mes?"]}
+{"id":"DO-es-a074","sec":"a","lang":"es","libro":"N3","clase":"queda","q":"¿cuánto me queda para estirar el mes?","clave":["¿cuánto me queda este mes?"]}
+{"id":"DO-es-a076","sec":"a","lang":"es","libro":"N1","clase":"siempre","q":"¿se me está yendo la plata más rápido de lo normal?","clave":["¿estoy gastando más que siempre?"]}
+{"id":"DO-es-a077","sec":"a","lang":"es","libro":"N2","clase":"siempre","q":"¿este mes estoy gastando de más?","clave":["¿estoy gastando más que siempre?"]}
+{"id":"DO-es-a078","sec":"a","lang":"es","libro":"N3","clase":"siempre","q":"¿voy más gastado que otras veces?","clave":["¿estoy gastando más que siempre?"]}
+{"id":"DO-es-a079","sec":"a","lang":"es","libro":"N4","clase":"cierre","q":"¿cómo voy a terminar el mes si sigo gastando igual?","clave":["si sigo así, ¿cómo cierro el mes?","si no gasto más, ¿cómo cierro el mes?"]}
+{"id":"DO-es-a080","sec":"a","lang":"es","libro":"N1","clase":"cierre","q":"al paso que voy, ¿cómo llego a fin de mes?","clave":["si sigo así, ¿cómo cierro el mes?","si no gasto más, ¿cómo cierro el mes?"]}
+{"id":"DO-es-a081","sec":"a","lang":"es","libro":"N2","clase":"cierre","q":"¿cómo quedo a fin de mes con este ritmo?","clave":["si sigo así, ¿cómo cierro el mes?","si no gasto más, ¿cómo cierro el mes?"]}
+{"id":"DO-es-a082","sec":"a","lang":"es","libro":"N3","clase":"debo","q":"¿cuánta plata ajena tengo que devolver?","clave":["¿cuánto debo?"]}
+{"id":"DO-es-a083","sec":"a","lang":"es","libro":"N4","clase":"debo","q":"¿a cuánto llegan mis deudas?","clave":["¿cuánto debo?"]}
+{"id":"DO-es-a086","sec":"a","lang":"es","libro":"N3","clase":"me-deben","q":"¿cuánto tienen que pagarme los que me deben?","clave":["¿cuánto me deben?"]}
+{"id":"DO-es-a087","sec":"a","lang":"es","libro":"N4","clase":"me-deben","q":"¿cuánto me falta recuperar de lo que presté?","clave":["¿cuánto me deben?"]}
+{"id":"DO-es-a088","sec":"a","lang":"es","libro":"N1","clase":"falta","q":"¿qué pagos tengo pendientes este mes?","clave":["¿qué me falta por pagar este mes?"]}
+{"id":"DO-es-a089","sec":"a","lang":"es","libro":"N2","clase":"falta","q":"¿qué cuentas me quedan por pagar antes de fin de mes?","clave":["¿qué me falta por pagar este mes?"]}
+{"id":"DO-es-a091","sec":"a","lang":"es","libro":"N4","clase":"proximo","q":"¿qué pago me toca enseguida?","clave":["¿cuál es mi próximo pago?"]}
+{"id":"DO-es-a092","sec":"a","lang":"es","libro":"N1","clase":"proximo","q":"¿cuál es la siguiente cuenta que me cae?","clave":["¿cuál es mi próximo pago?"]}
+{"id":"DO-es-a093","sec":"a","lang":"es","libro":"N2","clase":"proximo","q":"¿qué es lo primero que tengo que pagar ahora?","clave":["¿cuál es mi próximo pago?"]}
+{"id":"DO-es-a094","sec":"a","lang":"es","libro":"N3","clase":"ultimo","q":"¿en qué fue lo último que solté dinero?","clave":["¿cuál fue mi último gasto?"]}
+{"id":"DO-es-a095","sec":"a","lang":"es","libro":"N4","clase":"ultimo","q":"¿cuál fue el gasto más reciente?","clave":["¿cuál fue mi último gasto?"]}
+{"id":"DO-es-a096","sec":"a","lang":"es","libro":"N4","clase":"ultimo","q":"¿cuándo compré café la última vez?","clave":["¿cuál fue mi último gasto en café?"]}
+{"id":"DO-es-a097","sec":"a","lang":"es","libro":"N2","clase":"ultimo","q":"¿qué fue lo más nuevo que pagué?","clave":["¿cuál fue mi último gasto?"]}
+{"id":"DO-es-a098","sec":"a","lang":"es","libro":"N3","clase":"balance","q":"¿me entra más de lo que se me va?","clave":["¿gasto más de lo que gano?","¿gasté más de lo que gané este mes?"]}
+{"id":"DO-es-a099","sec":"a","lang":"es","libro":"N4","clase":"balance","q":"¿se me va más plata de la que gano?","clave":["¿gasto más de lo que gano?","¿gasté más de lo que gané este mes?"]}
+{"id":"DO-es-a100","sec":"a","lang":"es","libro":"N1","clase":"balance","q":"¿en enero salió más de lo que entró?","clave":["¿gasté más de lo que gané en enero?"]}
+{"id":"DO-es-a101","sec":"a","lang":"es","libro":"N2","clase":"porque","q":"¿a qué se debe que gastara tanto en enero?","clave":["¿por qué gasté tanto en enero?","¿en qué gasté más en enero?"]}
+{"id":"DO-es-a102","sec":"a","lang":"es","libro":"N3","clase":"porque","q":"¿por qué se me fue tanto dinero en diciembre?","clave":["¿por qué gasté tanto en diciembre?","¿en qué gasté más en diciembre?"]}
+{"id":"DO-es-a103","sec":"a","lang":"es","libro":"N4","clase":"porque","q":"¿qué hizo que gastara tanto el mes pasado?","clave":["¿por qué gasté tanto el mes pasado?","¿en qué gasté más el mes pasado?"]}
+{"id":"DO-es-a104","sec":"a","lang":"es","libro":"N1","clase":"compara","q":"¿se me va más plata que el mes pasado?","clave":["¿gasté más este mes que el mes pasado?"]}
+{"id":"DO-es-a105","sec":"a","lang":"es","libro":"N2","clase":"compara","q":"¿he soltado más dinero que el mes pasado?","clave":["¿gasté más este mes que el mes pasado?"]}
+{"id":"DO-es-a106","sec":"a","lang":"es","libro":"N3","clase":"compara","q":"¿este mes voy peor que el pasado en gastos?","clave":["¿gasté más este mes que el mes pasado?"]}
+{"id":"DO-es-a107","sec":"a","lang":"es","libro":"N4","clase":"tope","q":"¿cuánto me puedo permitir gastar cada día?","clave":["¿cuánto puedo gastar al día?"]}
+{"id":"DO-es-a108","sec":"a","lang":"es","libro":"N1","clase":"tope","q":"¿cuánto es lo más que puedo gastar diario?","clave":["¿cuánto puedo gastar al día?"]}
+{"id":"DO-es-a109","sec":"a","lang":"es","libro":"N2","clase":"tope","q":"¿de cuánto dispongo por día?","clave":["¿cuánto puedo gastar al día?"]}
+{"id":"DO-es-a110","sec":"a","lang":"es","libro":"N3","clase":"tengo","q":"¿cuánta plata tengo juntando todo?","clave":["¿cuánto tengo en total?"]}
+{"id":"DO-es-a111","sec":"a","lang":"es","libro":"N4","clase":"tengo","q":"¿a cuánto llega todo lo que tengo?","clave":["¿cuánto tengo en total?"]}
+{"id":"DO-es-a112","sec":"a","lang":"es","libro":"N1","clase":"tengo","q":"¿cuál es mi dinero total?","clave":["¿cuánto tengo en total?"]}
+{"id":"DO-es-a113","sec":"a","lang":"es","libro":"N2","clase":"resumen","q":"cuéntame cómo me fue en enero","clave":["¿cómo me fue en enero?"]}
+{"id":"DO-es-a114","sec":"a","lang":"es","libro":"N3","clase":"resumen","q":"¿qué tal estuvo diciembre para mi bolsillo?","clave":["¿cómo me fue en diciembre?"]}
+{"id":"DO-es-a115","sec":"a","lang":"es","libro":"N4","clase":"resumen","q":"hazme un resumen de mi dinero en enero","clave":["¿cómo me fue en enero?"]}
+{"id":"DO-es-a116","sec":"a","lang":"es","libro":"N1","clase":"finde","q":"¿los fines de semana se me va más plata?","clave":["¿gasto más los fines de semana?"]}
+{"id":"DO-es-a117","sec":"a","lang":"es","libro":"N2","clase":"finde","q":"¿soy más gastador sábado y domingo?","clave":["¿gasto más los fines de semana?"]}
+{"id":"DO-es-a120","sec":"a","lang":"es","libro":"N1","clase":"repetido","q":"¿aparece algún pago dos veces?","clave":["¿hay algún gasto repetido?"]}
+{"id":"DO-es-a121","sec":"a","lang":"es","libro":"N2","clase":"recorte","q":"¿dónde le puedo bajar al gasto?","clave":["¿de dónde puedo recortar?"]}
+{"id":"DO-es-b001","sec":"b","lang":"es","libro":"N2a","clase":"pagado","q":"¿Tonada ya quedó atrás este mes?","clave":["¿Ya pagué Tonada?"]}
+{"id":"DO-es-b002","sec":"b","lang":"es","libro":"N3a","clase":"pagado","q":"¿ya le di lo suyo al internet?","clave":["¿Ya pagué el internet?"]}
+{"id":"DO-es-b003","sec":"b","lang":"es","libro":"N4a","clase":"pagado","q":"¿ya me encargué del alquiler?","clave":["¿Ya pagué el alquiler?"]}
+{"id":"DO-es-b004","sec":"b","lang":"es","libro":"N2a","clase":"pagado","q":"quiero saber si el alquiler ya está cubierto","clave":["¿Ya pagué el alquiler?"]}
+{"id":"DO-es-b005","sec":"b","lang":"es","libro":"N3a","clase":"pagado","q":"¿hice ya lo del internet?","clave":["¿Ya pagué el internet?"]}
+{"id":"DO-es-b006","sec":"b","lang":"es","libro":"N4a","clase":"pagado","q":"¿se fue ya el pago de Tonada?","clave":["¿Ya pagué Tonada?"]}
+{"id":"DO-es-b007","sec":"b","lang":"es","libro":"N1a","clase":"pagado","q":"¿ya terminé con el alquiler por este mes?","clave":["¿Ya pagué el alquiler?"]}
+{"id":"DO-es-b008","sec":"b","lang":"es","libro":"N3a","clase":"pagado","q":"¿me toca aún lo del internet?","clave":["¿Ya pagué el internet?"]}
+{"id":"DO-es-b009","sec":"b","lang":"es","libro":"N4a","clase":"pagado","q":"¿está cancelado ya el alquiler?","clave":["¿Ya pagué el alquiler?"]}
+{"id":"DO-es-b010","sec":"b","lang":"es","libro":"N1a","clase":"pagado","q":"¿el alquiler figura como pagado?","clave":["¿Ya pagué el alquiler?"]}
+{"id":"DO-es-b011","sec":"b","lang":"es","libro":"N2a","clase":"pagado","q":"¿ya mandé el dinero de Tonada?","clave":["¿Ya pagué Tonada?"]}
+{"id":"DO-es-b012","sec":"b","lang":"es","libro":"N4a","clase":"pagado","q":"¿le debo todavía a Tonada?","clave":["¿Ya pagué Tonada?"]}
+{"id":"DO-es-b013","sec":"b","lang":"es","libro":"N1a","clase":"pagado","q":"¿ya cumplí con el recibo del alquiler?","clave":["¿Ya pagué el alquiler?"]}
+{"id":"DO-es-b014","sec":"b","lang":"es","libro":"N2a","clase":"pagado","q":"¿el alquiler sigue sin pagarse?","clave":["¿Ya pagué el alquiler?"]}
+{"id":"DO-es-b015","sec":"b","lang":"es","libro":"N3a","clase":"pagado","q":"¿ya no debo Vidora?","clave":["¿Ya pagué Vidora?"]}
+{"id":"DO-es-b016","sec":"b","lang":"es","libro":"N1a","clase":"pagado","q":"¿quedó cubierto el alquiler en febrero?","clave":["¿Ya pagué el alquiler?"]}
+{"id":"DO-es-b017","sec":"b","lang":"es","libro":"N2a","clase":"pagado","q":"a ver, ¿Tonada ya lo pagué o no?","clave":["¿Ya pagué Tonada?"]}
+{"id":"DO-es-b018","sec":"b","lang":"es","libro":"N3a","clase":"pagado","q":"¿ya saldé cuentas con Vidora?","clave":["¿Ya pagué Vidora?"]}
+{"id":"DO-es-b019","sec":"b","lang":"es","libro":"N4a","clase":"pagado","q":"¿olvidé pagar el alquiler?","clave":["¿Ya pagué el alquiler?"]}
+{"id":"DO-es-b020","sec":"b","lang":"es","libro":"N2a","clase":"pagado","q":"¿se me quedó sin pagar el alquiler?","clave":["¿Ya pagué el alquiler?"]}
+{"id":"DO-es-b021","sec":"b","lang":"es","libro":"N3a","clase":"exportar","q":"¿cómo descargo mis cuentas?","clave":["¿Cómo exporto mi libro?"]}
+{"id":"DO-es-b022","sec":"b","lang":"es","libro":"N4a","clase":"exportar","q":"¿cómo paso mis gastos a excel?","clave":["¿Cómo exporto mi libro?"]}
+{"id":"DO-es-b023","sec":"b","lang":"es","libro":"N1a","clase":"exportar","q":"quiero llevarme mi información","clave":["¿Cómo exporto mi libro?"]}
+{"id":"DO-es-b024","sec":"b","lang":"es","libro":"N3a","clase":"exportar","q":"¿puedo sacar mis números en una hoja?","clave":["¿Cómo exporto mi libro?"]}
+{"id":"DO-es-b025","sec":"b","lang":"es","libro":"N4a","clase":"exportar","q":"hazme un archivo con mis movimientos","clave":["¿Cómo exporto mi libro?"]}
+{"id":"DO-es-b026","sec":"b","lang":"es","libro":"N1a","clase":"exportar","q":"¿cómo saco el libro para imprimirlo?","clave":["¿Cómo exporto mi libro?"]}
+{"id":"DO-es-b027","sec":"b","lang":"es","libro":"N2a","clase":"exportar","q":"¿se puede bajar todo esto?","clave":["¿Cómo exporto mi libro?"]}
+{"id":"DO-es-b028","sec":"b","lang":"es","libro":"N4a","clase":"exportar","q":"necesito mis registros en pdf","clave":["¿Cómo exporto mi libro?"]}
+{"id":"DO-es-b029","sec":"b","lang":"es","libro":"N1a","clase":"exportar","q":"¿cómo le doy una copia a mi contador?","clave":["¿Cómo exporto mi libro?"]}
+{"id":"DO-es-b030","sec":"b","lang":"es","libro":"N2a","clase":"exportar","q":"quiero guardar mis datos en mi computadora","clave":["¿Cómo exporto mi libro?"]}
+{"id":"DO-es-b031","sec":"b","lang":"es","libro":"N3a","clase":"exportar","q":"¿cómo mando mis cuentas por correo?","clave":["¿Cómo exporto mi libro?"]}
+{"id":"DO-es-b032","sec":"b","lang":"es","libro":"N1a","clase":"exportar","q":"¿dónde bajo mi historial?","clave":["¿Cómo exporto mi libro?"]}
+{"id":"DO-es-b033","sec":"b","lang":"es","libro":"N2a","clase":"exportar","q":"¿me lo puedes poner en una tabla de excel?","clave":["¿Cómo exporto mi libro?"]}
+{"id":"DO-es-b034","sec":"b","lang":"es","libro":"N3a","clase":"exportar","q":"quiero mis gastos en papel","clave":["¿Cómo exporto mi libro?"]}
+{"id":"DO-es-b035","sec":"b","lang":"es","libro":"N4a","clase":"exportar","q":"¿cómo hago un respaldo del libro?","clave":["¿Cómo exporto mi libro?"]}
+{"id":"DO-es-b036","sec":"b","lang":"es","libro":"N2a","clase":"exportar","q":"dame mis datos en un archivo","clave":["¿Cómo exporto mi libro?"]}
+{"id":"DO-es-b037","sec":"b","lang":"es","libro":"N3a","clase":"exportar","q":"¿cómo convierto mis cuentas en un documento?","clave":["¿Cómo exporto mi libro?"]}
+{"id":"DO-es-b038","sec":"b","lang":"es","libro":"N4a","clase":"exportar","q":"¿hay manera de descargar los gastos del año?","clave":["¿Cómo exporto mi libro?"]}
+{"id":"DO-es-b039","sec":"b","lang":"es","libro":"N1a","clase":"exportar","q":"¿cómo exporto?","clave":["¿Cómo exporto mi libro?"]}
+{"id":"DO-es-b040","sec":"b","lang":"es","libro":"N3a","clase":"exportar","q":"necesito enviar mis movimientos a otra persona","clave":["¿Cómo exporto mi libro?"]}
+{"id":"DO-es-b041","sec":"b","lang":"es","libro":"N4a","clase":"disponible","q":"¿cuánto me queda de margen para gastar?","clave":["¿Cuánto puedo gastar este mes?"]}
+{"id":"DO-es-b042","sec":"b","lang":"es","libro":"N1a","clase":"disponible","q":"¿cuánto puedo usar todavía sin tocar los recibos?","clave":["¿Cuánto puedo gastar este mes?"]}
+{"id":"DO-es-b043","sec":"b","lang":"es","libro":"N2a","clase":"disponible","q":"¿cuánta plata tengo libre para el mes?","clave":["¿Cuánto puedo gastar este mes?"]}
+{"id":"DO-es-b044","sec":"b","lang":"es","libro":"N4a","clase":"disponible","q":"después de lo fijo, ¿con cuánto me quedo para gastar?","clave":["¿Cuánto puedo gastar este mes?"]}
+{"id":"DO-es-b045","sec":"b","lang":"es","libro":"N1a","clase":"disponible","q":"¿cuánto dinero me sobra ya pagado todo?","clave":["¿Cuánto puedo gastar este mes?"]}
+{"id":"DO-es-b046","sec":"b","lang":"es","libro":"N2a","clase":"disponible","q":"¿hasta dónde me da el dinero este mes?","clave":["¿Cuánto puedo gastar este mes?"]}
+{"id":"DO-es-b047","sec":"b","lang":"es","libro":"N3a","clase":"disponible","q":"¿cuánto puedo darme de gusto este mes?","clave":["¿Cuánto puedo gastar este mes?"]}
+{"id":"DO-es-b049","sec":"b","lang":"es","libro":"N2a","clase":"disponible","q":"¿qué cantidad puedo gastar todavía?","clave":["¿Cuánto puedo gastar este mes?"]}
+{"id":"DO-es-b050","sec":"b","lang":"es","libro":"N3a","clase":"disponible","q":"¿cuánto espacio tengo para gastos este mes?","clave":["¿Cuánto puedo gastar este mes?"]}
+{"id":"DO-es-b052","sec":"b","lang":"es","libro":"N2a","clase":"disponible","q":"sin contar los pagos fijos, ¿cuánto me queda?","clave":["¿Cuánto puedo gastar este mes?"]}
+{"id":"DO-es-b053","sec":"b","lang":"es","libro":"N3a","clase":"disponible","q":"¿cuánto puedo gastar de más sin problema?","clave":["¿Cuánto puedo gastar este mes?"]}
+{"id":"DO-es-b054","sec":"b","lang":"es","libro":"N4a","clase":"disponible","q":"¿cuánto efectivo libre me queda este mes?","clave":["¿Cuánto puedo gastar este mes?"]}
+{"id":"DO-es-b055","sec":"b","lang":"es","libro":"N1a","clase":"disponible","q":"¿con cuánto me puedo mover este mes?","clave":["¿Cuánto puedo gastar este mes?"]}
+{"id":"DO-es-b056","sec":"b","lang":"es","libro":"N3a","clase":"disponible","q":"¿me queda algo para gastar?","clave":["¿Cuánto puedo gastar este mes?"]}
+{"id":"DO-es-b057","sec":"b","lang":"es","libro":"N4a","clase":"disponible","q":"¿cuánto me dejan los recibos para gastar?","clave":["¿Cuánto puedo gastar este mes?"]}
+{"id":"DO-es-b058","sec":"b","lang":"es","libro":"N1a","clase":"disponible","q":"¿cuánto hay disponible para gastar?","clave":["¿Cuánto puedo gastar este mes?"]}
+{"id":"DO-es-b060","sec":"b","lang":"es","libro":"N4a","clase":"disponible","q":"¿cuánto puedo usar de aquí a fin de mes?","clave":["¿Cuánto puedo gastar este mes?"]}
+{"id":"DO-es-b061","sec":"b","lang":"es","libro":"N1a","clase":"ahorro-futuro","q":"¿cuánto tendré ahorrado al acabar diciembre?","clave":["¿Cuánto tendré apartado en diciembre?"]}
+{"id":"DO-es-b062","sec":"b","lang":"es","libro":"N2a","clase":"ahorro-futuro","q":"¿con cuántos ahorros termino el año?","clave":["¿Cuánto tendré apartado en diciembre?"]}
+{"id":"DO-es-b063","sec":"b","lang":"es","libro":"N3a","clase":"ahorro-futuro","q":"¿cuánto voy a juntar de aquí a diciembre?","clave":["¿Cuánto tendré apartado en diciembre?"]}
+{"id":"DO-es-b064","sec":"b","lang":"es","libro":"N1a","clase":"ahorro-futuro","q":"si no cambio nada, ¿cuánto tendré guardado a fin de año?","clave":["¿Cuánto tendré apartado en diciembre?"]}
+{"id":"DO-es-b065","sec":"b","lang":"es","libro":"N2a","clase":"ahorro-futuro","q":"¿a cuánto llegarán mis ahorros en diciembre?","clave":["¿Cuánto tendré apartado en diciembre?"]}
+{"id":"DO-es-b066","sec":"b","lang":"es","libro":"N3a","clase":"ahorro-futuro","q":"¿cuánta plata voy a tener apartada en navidad?","clave":["¿Cuánto tendré apartado en diciembre?"]}
+{"id":"DO-es-b067","sec":"b","lang":"es","libro":"N4a","clase":"ahorro-futuro","q":"calcula cuánto ahorro tendré a final de año","clave":["¿Cuánto tendré apartado en diciembre?"]}
+{"id":"DO-es-b068","sec":"b","lang":"es","libro":"N2a","clase":"ahorro-futuro","q":"¿cuánto crece mi ahorro de aquí a fin de año?","clave":["¿Cuánto tendré apartado en diciembre?"]}
+{"id":"DO-es-b069","sec":"b","lang":"es","libro":"N3a","clase":"ahorro-futuro","q":"¿qué tanto habré ahorrado cuando acabe el año?","clave":["¿Cuánto tendré apartado en diciembre?"]}
+{"id":"DO-es-b070","sec":"b","lang":"es","libro":"N4a","clase":"ahorro-futuro","q":"a este paso, ¿cuánto ahorro para navidad?","clave":["¿Cuánto tendré apartado en diciembre?"]}
+{"id":"DO-es-b071","sec":"b","lang":"es","libro":"N1a","clase":"ahorro-futuro","q":"¿cuánto dinero guardado tendré para diciembre?","clave":["¿Cuánto tendré apartado en diciembre?"]}
+{"id":"DO-es-b072","sec":"b","lang":"es","libro":"N3a","clase":"ahorro-futuro","q":"¿cuál será mi ahorro en diciembre?","clave":["¿Cuánto tendré apartado en diciembre?"]}
+{"id":"DO-es-b073","sec":"b","lang":"es","libro":"N4a","clase":"ahorro-futuro","q":"¿cómo estarán mis ahorros al cierre del año?","clave":["¿Cuánto tendré apartado en diciembre?"]}
+{"id":"DO-es-b074","sec":"b","lang":"es","libro":"N1a","clase":"ahorro-futuro","q":"¿cuánto voy a acumular en ahorros este año?","clave":["¿Cuánto tendré apartado en diciembre?"]}
+{"id":"DO-es-b075","sec":"b","lang":"es","libro":"N2a","clase":"ahorro-futuro","q":"¿cuánto lograré guardar para fin de año?","clave":["¿Cuánto tendré apartado en diciembre?"]}
+{"id":"DO-es-b076","sec":"b","lang":"es","libro":"N4a","clase":"ahorro-futuro","q":"ahorrando lo de siempre, ¿cuánto junto en el año?","clave":["¿Cuánto tendré apartado en diciembre?"]}
+{"id":"DO-es-b078","sec":"b","lang":"es","libro":"N2a","clase":"ahorro-futuro","q":"¿tendré mucho ahorrado en diciembre?","clave":["¿Cuánto tendré apartado en diciembre?"]}
+{"id":"DO-es-b079","sec":"b","lang":"es","libro":"N3a","clase":"ahorro-futuro","q":"¿cuánto me espera en ahorros a fin de año?","clave":["¿Cuánto tendré apartado en diciembre?"]}
+{"id":"DO-es-b080","sec":"b","lang":"es","libro":"N1a","clase":"ahorro-futuro","q":"¿cuánto sumarán mis ahorros en año nuevo?","clave":["¿Cuánto tendré apartado en diciembre?"]}
+{"id":"DO-es-c002","sec":"c","lang":"es","libro":"N3a","clase":"pagado","q":"¿cuánto me subieron el internet este año?"}
+{"id":"DO-es-c003","sec":"c","lang":"es","libro":"N4a","clase":"pagado","q":"¿ya repararon el alquiler?"}
+{"id":"DO-es-c004","sec":"c","lang":"es","libro":"N2a","clase":"pagado","q":"¿ya regresó el alquiler?"}
+{"id":"DO-es-c005","sec":"c","lang":"es","libro":"N3a","clase":"pagado","q":"¿ya hablaste con los del internet?"}
+{"id":"DO-es-c006","sec":"c","lang":"es","libro":"N4a","clase":"pagado","q":"¿por qué está tan lento Tonada?"}
+{"id":"DO-es-c007","sec":"c","lang":"es","libro":"N1a","clase":"pagado","q":"¿ya contrataron el alquiler mis vecinos?"}
+{"id":"DO-es-c008","sec":"c","lang":"es","libro":"N3a","clase":"pagado","q":"¿ya me aprobaron el internet nuevo?"}
+{"id":"DO-es-c009","sec":"c","lang":"es","libro":"N4a","clase":"pagado","q":"quiero cancelar el alquiler para siempre"}
+{"id":"DO-es-c010","sec":"c","lang":"es","libro":"N1a","clase":"pagado","q":"¿puedo compartir el alquiler con mi hermano?"}
+{"id":"DO-es-c012","sec":"c","lang":"es","libro":"N4a","clase":"pagado","q":"¿ya funciona Tonada?"}
+{"id":"DO-es-c013","sec":"c","lang":"es","libro":"N1a","clase":"pagado","q":"¿ya cambiaron la contraseña del alquiler?"}
+{"id":"DO-es-c014","sec":"c","lang":"es","libro":"N2a","clase":"pagado","q":"¿ya vino el técnico del alquiler?"}
+{"id":"DO-es-c015","sec":"c","lang":"es","libro":"N3a","clase":"pagado","q":"¿puedo dejar de pagar Vidora un mes?"}
+{"id":"DO-es-c016","sec":"c","lang":"es","libro":"N1a","clase":"pagado","q":"¿el alquiler es deducible de impuestos?"}
+{"id":"DO-es-c017","sec":"c","lang":"es","libro":"N2a","clase":"pagado","q":"¿ya limpiaron Tonada?"}
+{"id":"DO-es-c018","sec":"c","lang":"es","libro":"N3a","clase":"pagado","q":"¿conviene pagar Vidora por año?"}
+{"id":"DO-es-c019","sec":"c","lang":"es","libro":"N4a","clase":"pagado","q":"¿ya subió de precio el alquiler?"}
+{"id":"DO-es-c020","sec":"c","lang":"es","libro":"N2a","clase":"pagado","q":"¿ya avisaste al alquiler que me mudo?"}
+{"id":"DO-es-c021","sec":"c","lang":"es","libro":"N3a","clase":"exportar","q":"quiero descargar una película"}
+{"id":"DO-es-c022","sec":"c","lang":"es","libro":"N4a","clase":"exportar","q":"¿cómo imprimo un boleto de avión?"}
+{"id":"DO-es-c023","sec":"c","lang":"es","libro":"N1a","clase":"exportar","q":"¿cómo saco copia de mi cédula?"}
+{"id":"DO-es-c024","sec":"c","lang":"es","libro":"N3a","clase":"exportar","q":"¿puedo exportar mangos a Canadá?"}
+{"id":"DO-es-c025","sec":"c","lang":"es","libro":"N4a","clase":"exportar","q":"¿cómo guardo las sobras de comida?"}
+{"id":"DO-es-c026","sec":"c","lang":"es","libro":"N1a","clase":"exportar","q":"¿dónde bajo canciones gratis?"}
+{"id":"DO-es-c027","sec":"c","lang":"es","libro":"N2a","clase":"exportar","q":"¿cómo paso una foto a dibujo?"}
+{"id":"DO-es-c028","sec":"c","lang":"es","libro":"N4a","clase":"exportar","q":"¿cómo mando un paquete por correo?"}
+{"id":"DO-es-c029","sec":"c","lang":"es","libro":"N1a","clase":"exportar","q":"necesito una copia de la llave del carro"}
+{"id":"DO-es-c030","sec":"c","lang":"es","libro":"N2a","clase":"exportar","q":"¿cómo convierto libras a kilos?"}
+{"id":"DO-es-c031","sec":"c","lang":"es","libro":"N3a","clase":"exportar","q":"¿cómo hago un currículum en pdf?"}
+{"id":"DO-es-c032","sec":"c","lang":"es","libro":"N1a","clase":"exportar","q":"¿qué formato usa una carta formal?"}
+{"id":"DO-es-c033","sec":"c","lang":"es","libro":"N2a","clase":"exportar","q":"¿cómo recupero mis contactos?"}
+{"id":"DO-es-c034","sec":"c","lang":"es","libro":"N3a","clase":"exportar","q":"¿cómo importo un carro?"}
+{"id":"DO-es-c035","sec":"c","lang":"es","libro":"N4a","clase":"exportar","q":"¿cómo saco el pasaporte?"}
+{"id":"DO-es-c036","sec":"c","lang":"es","libro":"N2a","clase":"exportar","q":"¿puedes borrar todo lo mío?"}
+{"id":"DO-es-c037","sec":"c","lang":"es","libro":"N3a","clase":"exportar","q":"¿cómo se lee un estado de cuenta?"}
+{"id":"DO-es-c038","sec":"c","lang":"es","libro":"N4a","clase":"exportar","q":"¿cómo descargo la batería del todo?"}
+{"id":"DO-es-c039","sec":"c","lang":"es","libro":"N1a","clase":"exportar","q":"quiero sacar una maestría"}
+{"id":"DO-es-c040","sec":"c","lang":"es","libro":"N3a","clase":"exportar","q":"¿cómo guardo un secreto?"}
+{"id":"DO-es-c041","sec":"c","lang":"es","libro":"N4a","clase":"disponible","q":"¿hay habitaciones libres para el sábado?"}
+{"id":"DO-es-c042","sec":"c","lang":"es","libro":"N1a","clase":"disponible","q":"¿cuánto tiempo me queda de contrato?"}
+{"id":"DO-es-c043","sec":"c","lang":"es","libro":"N2a","clase":"disponible","q":"¿cuántos días libres me quedan?"}
+{"id":"DO-es-c044","sec":"c","lang":"es","libro":"N4a","clase":"disponible","q":"¿cuánto cupo tiene mi tarjeta?"}
+{"id":"DO-es-c045","sec":"c","lang":"es","libro":"N1a","clase":"disponible","q":"¿me alcanza la pintura para dos paredes?"}
+{"id":"DO-es-c046","sec":"c","lang":"es","libro":"N2a","clase":"disponible","q":"¿cuánto me sobró en noviembre?"}
+{"id":"DO-es-c047","sec":"c","lang":"es","libro":"N3a","clase":"disponible","q":"¿cuánto debería gastar en regalos?"}
+{"id":"DO-es-c048","sec":"c","lang":"es","libro":"N1a","clase":"disponible","q":"¿puedo gastar 500 en un celular?"}
+{"id":"DO-es-c049","sec":"c","lang":"es","libro":"N2a","clase":"disponible","q":"¿cuánta memoria libre tiene mi computadora?"}
+{"id":"DO-es-c050","sec":"c","lang":"es","libro":"N3a","clase":"disponible","q":"¿cuánto le sobra a mi hijo de su mesada?"}
+{"id":"DO-es-c051","sec":"c","lang":"es","libro":"N4a","clase":"disponible","q":"¿cuánto queda de arroz?"}
+{"id":"DO-es-c052","sec":"c","lang":"es","libro":"N2a","clase":"disponible","q":"¿cuánto margen de error tiene la encuesta?"}
+{"id":"DO-es-c053","sec":"c","lang":"es","libro":"N3a","clase":"disponible","q":"¿qué puedo usar para limpiar vidrios?"}
+{"id":"DO-es-c054","sec":"c","lang":"es","libro":"N4a","clase":"disponible","q":"¿cuánta agua queda en el tanque?"}
+{"id":"DO-es-c055","sec":"c","lang":"es","libro":"N1a","clase":"disponible","q":"¿cuánto me falta para jubilarme?"}
+{"id":"DO-es-c056","sec":"c","lang":"es","libro":"N3a","clase":"disponible","q":"¿estoy libre el jueves?"}
+{"id":"DO-es-c057","sec":"c","lang":"es","libro":"N4a","clase":"disponible","q":"¿qué me queda por estudiar?"}
+{"id":"DO-es-c058","sec":"c","lang":"es","libro":"N1a","clase":"disponible","q":"¿cuánto puedo cargar en el avión?"}
+{"id":"DO-es-c059","sec":"c","lang":"es","libro":"N2a","clase":"disponible","q":"¿puedo gastar menos agua?"}
+{"id":"DO-es-c060","sec":"c","lang":"es","libro":"N4a","clase":"disponible","q":"¿cuánto espacio hay en la bodega?"}
+{"id":"DO-es-c061","sec":"c","lang":"es","libro":"N1a","clase":"ahorro-futuro","q":"¿cuántos invitados tendré en navidad?"}
+{"id":"DO-es-c062","sec":"c","lang":"es","libro":"N2a","clase":"ahorro-futuro","q":"¿cuánto voy a medir a fin de año?"}
+{"id":"DO-es-c063","sec":"c","lang":"es","libro":"N3a","clase":"ahorro-futuro","q":"¿dónde voy a vivir en diciembre?"}
+{"id":"DO-es-c064","sec":"c","lang":"es","libro":"N1a","clase":"ahorro-futuro","q":"¿cuánta gente vendrá en año nuevo?"}
+{"id":"DO-es-c065","sec":"c","lang":"es","libro":"N2a","clase":"ahorro-futuro","q":"¿qué voy a cocinar en navidad?"}
+{"id":"DO-es-c066","sec":"c","lang":"es","libro":"N3a","clase":"ahorro-futuro","q":"¿cuánto costará el pavo en diciembre?"}
+{"id":"DO-es-c068","sec":"c","lang":"es","libro":"N2a","clase":"ahorro-futuro","q":"¿cuánto ahorra una familia normal?"}
+{"id":"DO-es-c069","sec":"c","lang":"es","libro":"N3a","clase":"ahorro-futuro","q":"¿ahorro luz con focos led?"}
+{"id":"DO-es-c070","sec":"c","lang":"es","libro":"N4a","clase":"ahorro-futuro","q":"¿cuánto va a crecer mi hija este año?"}
+{"id":"DO-es-c071","sec":"c","lang":"es","libro":"N1a","clase":"ahorro-futuro","q":"¿cuánto subirá el dólar para diciembre?"}
+{"id":"DO-es-c072","sec":"c","lang":"es","libro":"N3a","clase":"ahorro-futuro","q":"¿cuántos kilos bajaré para diciembre?"}
+{"id":"DO-es-c073","sec":"c","lang":"es","libro":"N4a","clase":"ahorro-futuro","q":"¿es mejor ahorrar o invertir?"}
+{"id":"DO-es-c074","sec":"c","lang":"es","libro":"N1a","clase":"ahorro-futuro","q":"¿qué banco paga más por mis ahorros?"}
+{"id":"DO-es-c075","sec":"c","lang":"es","libro":"N2a","clase":"ahorro-futuro","q":"¿cuánto ahorró mi hermano el año pasado?"}
+{"id":"DO-es-c076","sec":"c","lang":"es","libro":"N4a","clase":"ahorro-futuro","q":"¿habrá aguinaldo este año?"}
+{"id":"DO-es-c077","sec":"c","lang":"es","libro":"N1a","clase":"ahorro-futuro","q":"¿cuánto van a costar los juguetes en diciembre?"}
+{"id":"DO-es-c078","sec":"c","lang":"es","libro":"N2a","clase":"ahorro-futuro","q":"¿cómo ahorro tiempo en la cocina?"}
+{"id":"DO-es-c079","sec":"c","lang":"es","libro":"N3a","clase":"ahorro-futuro","q":"¿cuánto me pagarán en diciembre?"}
+{"id":"DO-es-c080","sec":"c","lang":"es","libro":"N1a","clase":"ahorro-futuro","q":"¿cuánto llevaré trabajando aquí en diciembre?"}
+{"id":"DO-es-d001","sec":"d","lang":"es","libro":"N2","clase":"fuera","q":"¿qué día abren la biblioteca?"}
+{"id":"DO-es-d002","sec":"d","lang":"es","libro":"N3","clase":"fuera","q":"¿qué día nació Cervantes?"}
+{"id":"DO-es-d003","sec":"d","lang":"es","libro":"N4","clase":"fuera","q":"¿cuántos días hay entre lunes y viernes?"}
+{"id":"DO-es-d004","sec":"d","lang":"es","libro":"N1","clase":"fuera","q":"¿cuántos días sin lluvia llevamos?"}
+{"id":"DO-es-d005","sec":"d","lang":"es","libro":"N2","clase":"fuera","q":"¿cuántos días tarda un paquete?"}
+{"id":"DO-es-d006","sec":"d","lang":"es","libro":"N3","clase":"fuera","q":"¿cuántas veces ha ganado Brasil el mundial?"}
+{"id":"DO-es-d007","sec":"d","lang":"es","libro":"N4","clase":"fuera","q":"¿cuántas veces al año se podan las rosas?"}
+{"id":"DO-es-d008","sec":"d","lang":"es","libro":"N1","clase":"fuera","q":"¿cuál es la montaña más alta?"}
+{"id":"DO-es-d009","sec":"d","lang":"es","libro":"N2","clase":"fuera","q":"¿cuál fue el invierno más frío?"}
+{"id":"DO-es-d010","sec":"d","lang":"es","libro":"N3","clase":"fuera","q":"¿cuál es el perro más grande?"}
+{"id":"DO-es-d011","sec":"d","lang":"es","libro":"N4","clase":"fuera","q":"¿cuál fue la pregunta más difícil?"}
+{"id":"DO-es-d012","sec":"d","lang":"es","libro":"N1","clase":"fuera","q":"¿quién corre más rápido, el león o la cebra?"}
+{"id":"DO-es-d013","sec":"d","lang":"es","libro":"N2","clase":"fuera","q":"¿en qué mes nacen los terneros?"}
+{"id":"DO-es-d014","sec":"d","lang":"es","libro":"N3","clase":"fuera","q":"¿qué mes tiene menos días?"}
+{"id":"DO-es-d015","sec":"d","lang":"es","libro":"N4","clase":"fuera","q":"¿cuál es el mejor mes para sembrar?"}
+{"id":"DO-es-d016","sec":"d","lang":"es","libro":"N1","clase":"fuera","q":"¿qué pasó en la reunión de enero?"}
+{"id":"DO-es-d017","sec":"d","lang":"es","libro":"N2","clase":"fuera","q":"¿cómo estuvo el concierto?"}
+{"id":"DO-es-d018","sec":"d","lang":"es","libro":"N3","clase":"fuera","q":"¿cómo quedó el marcador?"}
+{"id":"DO-es-d019","sec":"d","lang":"es","libro":"N4","clase":"fuera","q":"¿cómo sigo la receta?"}
+{"id":"DO-es-d020","sec":"d","lang":"es","libro":"N1","clase":"fuera","q":"¿cómo estoy de presión?"}
+{"id":"DO-es-d021","sec":"d","lang":"es","libro":"N2","clase":"fuera","q":"¿estoy comiendo más sano que antes?"}
+{"id":"DO-es-d022","sec":"d","lang":"es","libro":"N3","clase":"fuera","q":"¿estoy corriendo más que el mes pasado?"}
+{"id":"DO-es-d023","sec":"d","lang":"es","libro":"N4","clase":"fuera","q":"¿hay más tráfico que siempre?"}
+{"id":"DO-es-d024","sec":"d","lang":"es","libro":"N1","clase":"fuera","q":"¿trabajo más los sábados?"}
+{"id":"DO-es-d025","sec":"d","lang":"es","libro":"N2","clase":"fuera","q":"¿veo más tele los fines de semana?"}
+{"id":"DO-es-d026","sec":"d","lang":"es","libro":"N3","clase":"fuera","q":"¿cuál es mi racha más larga estudiando?"}
+{"id":"DO-es-d027","sec":"d","lang":"es","libro":"N4","clase":"fuera","q":"¿cuánto llevo sin fumar?"}
+{"id":"DO-es-d028","sec":"d","lang":"es","libro":"N1","clase":"fuera","q":"¿cuánto falta para el verano?"}
+{"id":"DO-es-d029","sec":"d","lang":"es","libro":"N2","clase":"fuera","q":"¿cuánto falta para que nazca el bebé?"}
+{"id":"DO-es-d030","sec":"d","lang":"es","libro":"N3","clase":"fuera","q":"¿cuántas semanas faltan para el concierto?"}
+{"id":"DO-es-d031","sec":"d","lang":"es","libro":"N4","clase":"fuera","q":"¿cuánto mide un campo de fútbol?"}
+{"id":"DO-es-d032","sec":"d","lang":"es","libro":"N1","clase":"fuera","q":"¿cuánto pesa un elefante?"}
+{"id":"DO-es-d033","sec":"d","lang":"es","libro":"N2","clase":"fuera","q":"¿cuánto dura una operación de rodilla?"}
+{"id":"DO-es-d034","sec":"d","lang":"es","libro":"N3","clase":"fuera","q":"¿cuánto tarda en secar el cemento?"}
+{"id":"DO-es-d035","sec":"d","lang":"es","libro":"N4","clase":"fuera","q":"¿cuánta azúcar lleva el flan?"}
+{"id":"DO-es-d036","sec":"d","lang":"es","libro":"N1","clase":"fuera","q":"¿cuánta agua tomo al día?"}
+{"id":"DO-es-d037","sec":"d","lang":"es","libro":"N2","clase":"fuera","q":"¿cuánta gente vive en Lima?"}
+{"id":"DO-es-d038","sec":"d","lang":"es","libro":"N3","clase":"fuera","q":"¿de dónde viene el chocolate?"}
+{"id":"DO-es-d039","sec":"d","lang":"es","libro":"N4","clase":"fuera","q":"¿de dónde es ese acento?"}
+{"id":"DO-es-d040","sec":"d","lang":"es","libro":"N1","clase":"fuera","q":"¿de dónde salió ese gato?"}
+{"id":"DO-es-d041","sec":"d","lang":"es","libro":"N2","clase":"fuera","q":"¿por qué se me cae el pelo?"}
+{"id":"DO-es-d042","sec":"d","lang":"es","libro":"N3","clase":"fuera","q":"¿por qué canta el gallo?"}
+{"id":"DO-es-d043","sec":"d","lang":"es","libro":"N4","clase":"fuera","q":"¿por qué dormí tan poco en enero?"}
+{"id":"DO-es-d044","sec":"d","lang":"es","libro":"N1","clase":"fuera","q":"¿qué me toca cocinar esta semana?"}
+{"id":"DO-es-d045","sec":"d","lang":"es","libro":"N2","clase":"fuera","q":"¿qué me falta por ver de la serie?"}
+{"id":"DO-es-d046","sec":"d","lang":"es","libro":"N3","clase":"fuera","q":"¿qué documentos me quedan por firmar?"}
+{"id":"DO-es-d047","sec":"d","lang":"es","libro":"N4","clase":"fuera","q":"¿cuál es mi próxima clase?"}
+{"id":"DO-es-d048","sec":"d","lang":"es","libro":"N1","clase":"fuera","q":"¿cuál es el próximo eclipse?"}
+{"id":"DO-es-d049","sec":"d","lang":"es","libro":"N2","clase":"fuera","q":"¿cuál fue mi última consulta con el médico?"}
+{"id":"DO-es-d050","sec":"d","lang":"es","libro":"N3","clase":"fuera","q":"¿cuál fue el último país que visité?"}
+{"id":"DO-es-d051","sec":"d","lang":"es","libro":"N4","clase":"fuera","q":"¿cuándo vi a mis primos por última vez?"}
+{"id":"DO-es-d052","sec":"d","lang":"es","libro":"N1","clase":"fuera","q":"¿cuándo fue mi último examen?"}
+{"id":"DO-es-d053","sec":"d","lang":"es","libro":"N2","clase":"fuera","q":"¿se repite alguna canción en la lista?"}
+{"id":"DO-es-d054","sec":"d","lang":"es","libro":"N3","clase":"fuera","q":"¿hay alguien con mi mismo apellido?"}
+{"id":"DO-es-d055","sec":"d","lang":"es","libro":"N4","clase":"fuera","q":"¿qué puedo dejar de comer?"}
+{"id":"DO-es-d056","sec":"d","lang":"es","libro":"N1","clase":"fuera","q":"¿dónde puedo bajar de peso?"}
+{"id":"DO-es-d057","sec":"d","lang":"es","libro":"N2","clase":"fuera","q":"¿puedo cortar el árbol?"}
+{"id":"DO-es-d059","sec":"d","lang":"es","libro":"N4","clase":"fuera","q":"¿cuánto debo caminar cada día?"}
+{"id":"DO-es-d060","sec":"d","lang":"es","libro":"N1","clase":"fuera","q":"¿cuál es el máximo de horas extra?"}
+{"id":"DO-es-d061","sec":"d","lang":"es","libro":"N2","clase":"fuera","q":"resúmeme la noticia"}
+{"id":"DO-es-d062","sec":"d","lang":"es","libro":"N3","clase":"fuera","q":"cuéntame cómo fue tu día"}
+{"id":"DO-es-d063","sec":"d","lang":"es","libro":"N4","clase":"fuera","q":"¿cómo le fue a mi equipo en diciembre?"}
+{"id":"DO-es-d064","sec":"d","lang":"es","libro":"N1","clase":"fuera","q":"¿a quién le debo dar las gracias?"}
+{"id":"DO-es-d065","sec":"d","lang":"es","libro":"N2","clase":"fuera","q":"¿le debo un favor a mi vecina?"}
+{"id":"DO-es-d066","sec":"d","lang":"es","libro":"N3","clase":"fuera","q":"¿quién me debe una explicación?"}
+{"id":"DO-es-d067","sec":"d","lang":"es","libro":"N4","clase":"fuera","q":"¿cuánto cuesta un boleto de cine?"}
+{"id":"DO-es-d068","sec":"d","lang":"es","libro":"N1","clase":"fuera","q":"¿cuánto vale un terreno en la playa?"}
+{"id":"DO-es-d069","sec":"d","lang":"es","libro":"N2","clase":"fuera","q":"¿cuánto cuesta reparar un techo?"}
+{"id":"DO-es-d073","sec":"d","lang":"es","libro":"N2","clase":"fuera","q":"¿cuánto gastó mi vecino en su casa?"}
+{"id":"DO-es-d074","sec":"d","lang":"es","libro":"N3","clase":"fuera","q":"¿cuánto gasta de gasolina un camión?"}
+{"id":"DO-es-d075","sec":"d","lang":"es","libro":"N4","clase":"fuera","q":"¿cuánto recaudó la rifa?"}
+{"id":"DO-es-d076","sec":"d","lang":"es","libro":"N1","clase":"fuera","q":"¿cuánto debe la empresa?"}
+{"id":"DO-es-d077","sec":"d","lang":"es","libro":"N2","clase":"fuera","q":"¿cuál es el salario mínimo en Costa Rica?"}
+{"id":"DO-es-d078","sec":"d","lang":"es","libro":"N3","clase":"fuera","q":"¿qué país gasta más en educación?"}
+{"id":"DO-es-d079","sec":"d","lang":"es","libro":"N4","clase":"fuera","q":"¿qué profesión gana más?"}
+{"id":"DO-es-d080","sec":"d","lang":"es","libro":"N1","clase":"fuera","q":"¿qué empresa vendió más en enero?"}
+{"id":"DO-es-d081","sec":"d","lang":"es","libro":"N2","clase":"fuera","q":"¿qué trabajo es más tranquilo?"}
+{"id":"DO-es-d082","sec":"d","lang":"es","libro":"N3","clase":"fuera","q":"¿dónde pago una multa?"}
+{"id":"DO-es-d083","sec":"d","lang":"es","libro":"N4","clase":"fuera","q":"¿dónde cambio un cheque?"}
+{"id":"DO-es-d084","sec":"d","lang":"es","libro":"N1","clase":"fuera","q":"¿cómo pido un aumento?"}
+{"id":"DO-es-d085","sec":"d","lang":"es","libro":"N2","clase":"fuera","q":"¿cómo se calcula un porcentaje?"}
+{"id":"DO-es-d086","sec":"d","lang":"es","libro":"N3","clase":"fuera","q":"¿cómo abro una cuenta de banco?"}
+{"id":"DO-es-d089","sec":"d","lang":"es","libro":"N2","clase":"fuera","q":"¿por qué subió el precio del pan?"}
+{"id":"DO-es-d090","sec":"d","lang":"es","libro":"N3","clase":"fuera","q":"¿por qué es tan caro vivir en la ciudad?"}
+{"id":"DO-es-d091","sec":"d","lang":"es","libro":"N4","clase":"fuera","q":"¿es buen año para vender?"}
+{"id":"DO-es-d092","sec":"d","lang":"es","libro":"N1","clase":"fuera","q":"¿conviene comprar carro nuevo o usado?"}
+{"id":"DO-es-d093","sec":"d","lang":"es","libro":"N2","clase":"fuera","q":"¿es mejor cobrar por hora o por mes?"}
+{"id":"DO-es-d094","sec":"d","lang":"es","libro":"N3","clase":"fuera","q":"¿mi hermana gana más que yo?"}
+{"id":"DO-es-d095","sec":"d","lang":"es","libro":"N4","clase":"fuera","q":"¿cuánto le entra al mes a mi cuñado?"}
+{"id":"DO-es-d096","sec":"d","lang":"es","libro":"N1","clase":"fuera","q":"¿cuánto debe mi hija en la universidad?"}
+{"id":"DO-es-d097","sec":"d","lang":"es","libro":"N2","clase":"fuera","q":"¿en qué gasta tanto mi marido?"}
+{"id":"DO-es-d098","sec":"d","lang":"es","libro":"N3","clase":"fuera","q":"¿cuánto tiene guardado mi abuelo?"}
+{"id":"DO-es-d099","sec":"d","lang":"es","libro":"N4","clase":"fuera","q":"recomiéndame un hotel barato"}
+{"id":"DO-es-d100","sec":"d","lang":"es","libro":"N1","clase":"fuera","q":"dame una idea para la cena"}
+{"id":"DO-es-d101","sec":"d","lang":"es","libro":"N2","clase":"fuera","q":"cuéntame una historia"}
+{"id":"DO-es-d103","sec":"d","lang":"es","libro":"N4","clase":"fuera","q":"¿qué ropa llevo mañana?"}
+{"id":"DO-es-d104","sec":"d","lang":"es","libro":"N1","clase":"fuera","q":"¿hará frío el domingo?"}
+{"id":"DO-es-d106","sec":"d","lang":"es","libro":"N3","clase":"fuera","q":"¿quién pintó ese cuadro?"}
+{"id":"DO-es-d107","sec":"d","lang":"es","libro":"N4","clase":"fuera","q":"¿cómo se dice buenos días en francés?"}
+{"id":"DO-es-d108","sec":"d","lang":"es","libro":"N1","clase":"fuera","q":"¿cómo quito el chicle de la ropa?"}
+{"id":"DO-es-d109","sec":"d","lang":"es","libro":"N2","clase":"fuera","q":"¿cómo se arregla un grifo?"}
+{"id":"DO-es-d110","sec":"d","lang":"es","libro":"N3","clase":"fuera","q":"¿cómo hago tortillas?"}
+{"id":"DO-es-d111","sec":"d","lang":"es","libro":"N4","clase":"fuera","q":"¿me combinan estos zapatos?"}
+{"id":"DO-es-d112","sec":"d","lang":"es","libro":"N1","clase":"fuera","q":"¿me da tiempo de bañarme?"}
+{"id":"DO-es-d113","sec":"d","lang":"es","libro":"N2","clase":"fuera","q":"¿queda pan?"}
+{"id":"DO-es-d114","sec":"d","lang":"es","libro":"N3","clase":"fuera","q":"¿sobró pastel?"}
+{"id":"DO-es-d115","sec":"d","lang":"es","libro":"N4","clase":"fuera","q":"¿dónde está mi paraguas?"}
+{"id":"DO-es-d116","sec":"d","lang":"es","libro":"N1","clase":"fuera","q":"¿dónde estacioné?"}
+{"id":"DO-es-d117","sec":"d","lang":"es","libro":"N2","clase":"fuera","q":"¿apagué la estufa?"}
+{"id":"DO-es-d118","sec":"d","lang":"es","libro":"N3","clase":"fuera","q":"¿ya se durmió la niña?"}
+{"id":"DO-es-d119","sec":"d","lang":"es","libro":"N4","clase":"fuera","q":"¿ya abrió la farmacia?"}
+{"id":"DO-es-d120","sec":"d","lang":"es","libro":"N1","clase":"fuera","q":"¿ya empezó la película?"}
+{"id":"DO-en-a001","sec":"a","lang":"en","libro":"S2","clase":"gasto","q":"how much cash did I let go of in January?","clave":["how much did I spend in January?"]}
+{"id":"DO-en-a002","sec":"a","lang":"en","libro":"S3","clase":"gasto","q":"what amount slipped through my hands in December?","clave":["how much did I spend in December?"]}
+{"id":"DO-en-a003","sec":"a","lang":"en","libro":"S1","clase":"gasto","q":"how much did clothes eat up in January?","clave":["how much did I spend on Clothes in January?"]}
+{"id":"DO-en-a004","sec":"a","lang":"en","libro":"S2","clase":"gasto","q":"how much did I put toward coffee in December?","clave":["how much did I spend on Coffee in December?"]}
+{"id":"DO-en-a005","sec":"a","lang":"en","libro":"S2","clase":"gasto","q":"what did living cost me last month?","clave":["how much did I spend last month?"]}
+{"id":"DO-en-a006","sec":"a","lang":"en","libro":"S3","clase":"entro","q":"how much cash reached me in December?","clave":["how much came in in December?"]}
+{"id":"DO-en-a007","sec":"a","lang":"en","libro":"S4","clase":"entro","q":"how much money did I see drop in January?","clave":["how much came in in January?"]}
+{"id":"DO-en-a008","sec":"a","lang":"en","libro":"S1","clase":"entro","q":"how much did I bring home this month?","clave":["how much came in this month?"]}
+{"id":"DO-en-a009","sec":"a","lang":"en","libro":"S2","clase":"entro","q":"what did my takings come to in January?","clave":["how much came in in January?"]}
+{"id":"DO-en-a010","sec":"a","lang":"en","libro":"S3","clase":"entro","q":"how much dough did I make working in December?","clave":["how much came in in December?"]}
+{"id":"DO-en-a011","sec":"a","lang":"en","libro":"S4","clase":"fuentes","q":"who puts food on my table?","clave":["where does my money come from?"]}
+{"id":"DO-en-a012","sec":"a","lang":"en","libro":"S1","clase":"fuentes","q":"what activities bring me money?","clave":["where does my money come from?"]}
+{"id":"DO-en-a013","sec":"a","lang":"en","libro":"S2","clase":"fuentes","q":"from how many sides does money reach me?","clave":["where does my money come from?"]}
+{"id":"DO-en-a014","sec":"a","lang":"en","libro":"S3","clase":"fuente-mayor","q":"which income carries the most weight in my pocket?","clave":["which income brought me the most?","where does my money come from?"]}
+{"id":"DO-en-a015","sec":"a","lang":"en","libro":"S4","clase":"fuente-mayor","q":"which of my jobs pays off best?","clave":["which income brought me the most?","where does my money come from?"]}
+{"id":"DO-en-a016","sec":"a","lang":"en","libro":"S1","clase":"fuente-mayor","q":"what do I make the most money with?","clave":["which income brought me the most?","where does my money come from?"]}
+{"id":"DO-en-a017","sec":"a","lang":"en","libro":"S2","clase":"cobros","q":"how many times did I receive money in January?","clave":["how many times was I paid in January?"]}
+{"id":"DO-en-a018","sec":"a","lang":"en","libro":"S3","clase":"cobros","q":"on how many occasions did I get a deposit in December?","clave":["how many times was I paid in December?"]}
+{"id":"DO-en-a019","sec":"a","lang":"en","libro":"S4","clase":"cobros","q":"how many incomes did I count in January?","clave":["how many times was I paid in January?"]}
+{"id":"DO-en-a021","sec":"a","lang":"en","libro":"S2","clase":"gastos","q":"how many payments did I let out in December?","clave":["how many expenses did I have in December?"]}
+{"id":"DO-en-a022","sec":"a","lang":"en","libro":"S3","clase":"gastos","q":"what number of expenses did I log in January?","clave":["how many expenses did I have in January?"]}
+{"id":"DO-en-a023","sec":"a","lang":"en","libro":"S2","clase":"parte","q":"what portion of what I take in is tutoring?","clave":["what part of my income comes from Tutoring?"]}
+{"id":"DO-en-a024","sec":"a","lang":"en","libro":"S3","clase":"parte","q":"how much do tips weigh in my income?","clave":["what part of my income comes from Tips?"]}
+{"id":"DO-en-a025","sec":"a","lang":"en","libro":"S4","clase":"parte","q":"how much of my money comes from honey sales?","clave":["what part of my income comes from Honey sales?"]}
+{"id":"DO-en-a026","sec":"a","lang":"en","libro":"S3","clase":"fuente-menor","q":"what was the skinniest income I've had?","clave":["what was my smallest income?"]}
+{"id":"DO-en-a027","sec":"a","lang":"en","libro":"S4","clase":"fuente-menor","q":"what's the tiniest payment I've ever received?","clave":["what was my smallest income?"]}
+{"id":"DO-en-a028","sec":"a","lang":"en","libro":"S1","clase":"fuente-menor","q":"what was the lowest income I recorded?","clave":["what was my smallest income?"]}
+{"id":"DO-en-a029","sec":"a","lang":"en","libro":"S2","clase":"enque","q":"which category got out of hand in January?","clave":["what did I spend the most on in January?"]}
+{"id":"DO-en-a030","sec":"a","lang":"en","libro":"S3","clase":"enque","q":"what category emptied my pocket in December?","clave":["what did I spend the most on in December?"]}
+{"id":"DO-en-a031","sec":"a","lang":"en","libro":"S4","clase":"enque","q":"what did I throw the most money at in January?","clave":["what did I spend the most on in January?"]}
+{"id":"DO-en-a032","sec":"a","lang":"en","libro":"S1","clase":"enque","q":"what sucked up the most cash last month?","clave":["what did I spend the most on last month?"]}
+{"id":"DO-en-a033","sec":"a","lang":"en","libro":"S2","clase":"mayor","q":"what was the hardest hit to my pocket in January?","clave":["what was my biggest expense in January?"]}
+{"id":"DO-en-a034","sec":"a","lang":"en","libro":"S3","clase":"mayor","q":"which purchase cost me the most in December?","clave":["what was my biggest expense in December?"]}
+{"id":"DO-en-a035","sec":"a","lang":"en","libro":"S4","clase":"mayor","q":"what was the fattest outlay in January?","clave":["what was my biggest expense in January?"]}
+{"id":"DO-en-a036","sec":"a","lang":"en","libro":"S1","clase":"mayor","q":"what's the highest payment I've ever made?","clave":["what was my biggest expense?","what was my biggest expense this month?"]}
+{"id":"DO-en-a037","sec":"a","lang":"en","libro":"S2","clase":"mes-caro","q":"which month did my spending get out of hand?","clave":["which month did I spend the most?"]}
+{"id":"DO-en-a038","sec":"a","lang":"en","libro":"S3","clase":"mes-caro","q":"what month left my wallet shaking?","clave":["which month did I spend the most?"]}
+{"id":"DO-en-a039","sec":"a","lang":"en","libro":"S4","clase":"mes-caro","q":"what's been the toughest month for my pocket?","clave":["which month did I spend the most?"]}
+{"id":"DO-en-a040","sec":"a","lang":"en","libro":"S1","clase":"mes-caro","q":"which was my most wasteful month?","clave":["which month did I spend the most?"]}
+{"id":"DO-en-a041","sec":"a","lang":"en","libro":"S2","clase":"mes-barato","q":"which month was I most careful with money?","clave":["which month did I spend the least?"]}
+{"id":"DO-en-a042","sec":"a","lang":"en","libro":"S3","clase":"mes-barato","q":"what's been my calmest month for spending?","clave":["which month did I spend the least?"]}
+{"id":"DO-en-a043","sec":"a","lang":"en","libro":"S4","clase":"mes-barato","q":"what month did I let go of the least money?","clave":["which month did I spend the least?"]}
+{"id":"DO-en-a044","sec":"a","lang":"en","libro":"S1","clase":"dia-caro","q":"what day did I let go of the most cash?","clave":["which day did I spend the most?"]}
+{"id":"DO-en-a045","sec":"a","lang":"en","libro":"S2","clase":"dia-caro","q":"what day did I go overboard spending?","clave":["which day did I spend the most?"]}
+{"id":"DO-en-a046","sec":"a","lang":"en","libro":"S3","clase":"dia-caro","q":"on what date did I spend like crazy?","clave":["which day did I spend the most?"]}
+{"id":"DO-en-a047","sec":"a","lang":"en","libro":"S4","clase":"dia-caro","q":"what was my worst spending day in January?","clave":["which day did I spend the most in January?"]}
+{"id":"DO-en-a048","sec":"a","lang":"en","libro":"S1","clase":"dias-sin","q":"how many days in December did I not touch my wallet?","clave":["how many days did I not spend anything in December?"]}
+{"id":"DO-en-a049","sec":"a","lang":"en","libro":"S2","clase":"dias-sin","q":"how many days did I go without spending a cent in January?","clave":["how many days did I not spend anything in January?"]}
+{"id":"DO-en-a050","sec":"a","lang":"en","libro":"S3","clase":"dias-sin","q":"on how many days in January did I buy nothing?","clave":["how many days did I not spend anything in January?"]}
+{"id":"DO-en-a051","sec":"a","lang":"en","libro":"S4","clase":"dias-sin","q":"how many days did I manage not to spend in December?","clave":["how many days did I not spend anything in December?"]}
+{"id":"DO-en-a052","sec":"a","lang":"en","libro":"S1","clase":"racha","q":"how many days in a row have I held out without spending?","clave":["what's my longest streak without spending?"]}
+{"id":"DO-en-a053","sec":"a","lang":"en","libro":"S2","clase":"racha","q":"what's my record of days without buying?","clave":["what's my longest streak without spending?"]}
+{"id":"DO-en-a054","sec":"a","lang":"en","libro":"S3","clase":"racha","q":"what was the longest stretch I went without spending?","clave":["what's my longest streak without spending?"]}
+{"id":"DO-en-a055","sec":"a","lang":"en","libro":"S4","clase":"compra","q":"how much do I usually spend each time I buy?","clave":["what's my average purchase?"]}
+{"id":"DO-en-a056","sec":"a","lang":"en","libro":"S1","clase":"compra","q":"what does a purchase normally run me?","clave":["what's my average purchase?"]}
+{"id":"DO-en-a057","sec":"a","lang":"en","libro":"S2","clase":"compra","q":"what's the normal size of my purchases?","clave":["what's my average purchase?"]}
+{"id":"DO-en-a058","sec":"a","lang":"en","libro":"S3","clase":"media-mes","q":"how much goes in a normal month?","clave":["how much do I spend a month on average?"]}
+{"id":"DO-en-a059","sec":"a","lang":"en","libro":"S4","clase":"media-mes","q":"what does it cost me to live each month?","clave":["how much do I spend a month on average?"]}
+{"id":"DO-en-a060","sec":"a","lang":"en","libro":"S1","clase":"media-mes","q":"how much do I burn monthly?","clave":["how much do I spend a month on average?"]}
+{"id":"DO-en-a061","sec":"a","lang":"en","libro":"S2","clase":"media-mes","q":"how much goes to coffee each month?","clave":["how much do I spend on Coffee a month?"]}
+{"id":"DO-en-a062","sec":"a","lang":"en","libro":"S3","clase":"media-dia","q":"how much do I burn daily?","clave":["how much do I spend a day on average?"]}
+{"id":"DO-en-a063","sec":"a","lang":"en","libro":"S4","clase":"media-dia","q":"how much cash goes out each day?","clave":["how much do I spend a day on average?"]}
+{"id":"DO-en-a065","sec":"a","lang":"en","libro":"S2","clase":"media-semana","q":"how much do I burn weekly?","clave":["how much do I spend a week on average?"]}
+{"id":"DO-en-a066","sec":"a","lang":"en","libro":"S3","clase":"media-semana","q":"how much cash goes out each week?","clave":["how much do I spend a week on average?"]}
+{"id":"DO-en-a067","sec":"a","lang":"en","libro":"S4","clase":"media-semana","q":"what's my spending over seven days?","clave":["how much do I spend a week on average?"]}
+{"id":"DO-en-a069","sec":"a","lang":"en","libro":"S2","clase":"dias-quedan","q":"how many more days does this month have?","clave":["how many days are left until the end of the month?"]}
+{"id":"DO-en-a070","sec":"a","lang":"en","libro":"S3","clase":"dias-quedan","q":"in how many days does February end?","clave":["how many days are left until the end of the month?"]}
+{"id":"DO-en-a072","sec":"a","lang":"en","libro":"S1","clase":"queda","q":"how much money do I reach the end of the month with?","clave":["how much do I have left this month?"]}
+{"id":"DO-en-a073","sec":"a","lang":"en","libro":"S2","clase":"queda","q":"how much is left in my pocket this month?","clave":["how much do I have left this month?"]}
+{"id":"DO-en-a074","sec":"a","lang":"en","libro":"S3","clase":"queda","q":"how much do I have to stretch out the month?","clave":["how much do I have left this month?"]}
+{"id":"DO-en-a075","sec":"a","lang":"en","libro":"S4","clase":"siempre","q":"am I spendier than I usually am?","clave":["am I spending more than usual?"]}
+{"id":"DO-en-a076","sec":"a","lang":"en","libro":"S1","clase":"siempre","q":"is my money going faster than normal?","clave":["am I spending more than usual?"]}
+{"id":"DO-en-a078","sec":"a","lang":"en","libro":"S3","clase":"siempre","q":"am I more spent out than other times?","clave":["am I spending more than usual?"]}
+{"id":"DO-en-a079","sec":"a","lang":"en","libro":"S4","clase":"cierre","q":"how will I end the month if I keep spending the same?","clave":["if I keep going like this, how do I end the month?","if I don't spend any more, how do I end the month?"]}
+{"id":"DO-en-a080","sec":"a","lang":"en","libro":"S1","clase":"cierre","q":"at the rate I'm going, how do I reach the end of the month?","clave":["if I keep going like this, how do I end the month?","if I don't spend any more, how do I end the month?"]}
+{"id":"DO-en-a081","sec":"a","lang":"en","libro":"S2","clase":"cierre","q":"where will I be at month's end with this pace?","clave":["if I keep going like this, how do I end the month?","if I don't spend any more, how do I end the month?"]}
+{"id":"DO-en-a082","sec":"a","lang":"en","libro":"S3","clase":"debo","q":"how much of others' money do I have to give back?","clave":["how much do I owe?"]}
+{"id":"DO-en-a085","sec":"a","lang":"en","libro":"S2","clase":"me-deben","q":"how much of my money is out on loan?","clave":["how much am I owed?"]}
+{"id":"DO-en-a086","sec":"a","lang":"en","libro":"S3","clase":"me-deben","q":"how much do the people who owe me have to pay me?","clave":["how much am I owed?"]}
+{"id":"DO-en-a087","sec":"a","lang":"en","libro":"S4","clase":"me-deben","q":"how much do I still have to get back from what I lent?","clave":["how much am I owed?"]}
+{"id":"DO-en-a088","sec":"a","lang":"en","libro":"S1","clase":"falta","q":"what payments do I have pending this month?","clave":["what do I have left to pay this month?"]}
+{"id":"DO-en-a089","sec":"a","lang":"en","libro":"S2","clase":"falta","q":"which bills do I still have to pay before the month ends?","clave":["what do I have left to pay this month?"]}
+{"id":"DO-en-a090","sec":"a","lang":"en","libro":"S3","clase":"falta","q":"what's left for me to pay this month?","clave":["what do I have left to pay this month?"]}
+{"id":"DO-en-a091","sec":"a","lang":"en","libro":"S4","clase":"proximo","q":"what payment do I have right away?","clave":["what's my next payment?"]}
+{"id":"DO-en-a092","sec":"a","lang":"en","libro":"S1","clase":"proximo","q":"what's the following bill to hit me?","clave":["what's my next payment?"]}
+{"id":"DO-en-a093","sec":"a","lang":"en","libro":"S2","clase":"proximo","q":"what's the first thing I have to pay now?","clave":["what's my next payment?"]}
+{"id":"DO-en-a094","sec":"a","lang":"en","libro":"S3","clase":"ultimo","q":"what's the last thing I let money go on?","clave":["what was my last expense?"]}
+{"id":"DO-en-a095","sec":"a","lang":"en","libro":"S4","clase":"ultimo","q":"what was the most recent expense?","clave":["what was my last expense?"]}
+{"id":"DO-en-a097","sec":"a","lang":"en","libro":"S2","clase":"ultimo","q":"what's the newest thing I paid for?","clave":["what was my last expense?"]}
+{"id":"DO-en-a098","sec":"a","lang":"en","libro":"S3","clase":"balance","q":"does more come in than goes out?","clave":["do I spend more than I earn?","did I spend more than I earned this month?"]}
+{"id":"DO-en-a099","sec":"a","lang":"en","libro":"S4","clase":"balance","q":"is more money leaving than I earn?","clave":["do I spend more than I earn?","did I spend more than I earned this month?"]}
+{"id":"DO-en-a100","sec":"a","lang":"en","libro":"S1","clase":"balance","q":"did more go out than came in in January?","clave":["did I spend more than I earned in January?"]}
+{"id":"DO-en-a101","sec":"a","lang":"en","libro":"S2","clase":"porque","q":"what's the reason I spent so much in January?","clave":["why did I spend so much in January?","what did I spend the most on in January?"]}
+{"id":"DO-en-a104","sec":"a","lang":"en","libro":"S1","clase":"compara","q":"is more cash going out than last month?","clave":["did I spend more this month than last month?"]}
+{"id":"DO-en-a105","sec":"a","lang":"en","libro":"S2","clase":"compara","q":"have I let go of more money than last month?","clave":["did I spend more this month than last month?"]}
+{"id":"DO-en-a107","sec":"a","lang":"en","libro":"S4","clase":"tope","q":"how much can I allow myself to spend each day?","clave":["how much can I spend a day?"]}
+{"id":"DO-en-a108","sec":"a","lang":"en","libro":"S1","clase":"tope","q":"what's the most I can spend daily?","clave":["how much can I spend a day?"]}
+{"id":"DO-en-a109","sec":"a","lang":"en","libro":"S2","clase":"tope","q":"how much do I have available per day?","clave":["how much can I spend a day?"]}
+{"id":"DO-en-a110","sec":"a","lang":"en","libro":"S3","clase":"tengo","q":"how much cash do I have putting it all together?","clave":["how much do I have in total?"]}
+{"id":"DO-en-a111","sec":"a","lang":"en","libro":"S4","clase":"tengo","q":"what does everything I have come to?","clave":["how much do I have in total?"]}
+{"id":"DO-en-a112","sec":"a","lang":"en","libro":"S1","clase":"tengo","q":"what's my total money?","clave":["how much do I have in total?"]}
+{"id":"DO-en-a113","sec":"a","lang":"en","libro":"S2","clase":"resumen","q":"tell me how I did in January","clave":["how did I do in January?"]}
+{"id":"DO-en-a114","sec":"a","lang":"en","libro":"S3","clase":"resumen","q":"how was December for my pocket?","clave":["how did I do in December?"]}
+{"id":"DO-en-a115","sec":"a","lang":"en","libro":"S4","clase":"resumen","q":"give me a summary of my money in January","clave":["how did I do in January?"]}
+{"id":"DO-en-a116","sec":"a","lang":"en","libro":"S1","clase":"finde","q":"does more cash go out on weekends?","clave":["do I spend more on weekends?"]}
+{"id":"DO-en-a117","sec":"a","lang":"en","libro":"S2","clase":"finde","q":"am I spendier on Saturday and Sunday?","clave":["do I spend more on weekends?"]}
+{"id":"DO-en-a118","sec":"a","lang":"en","libro":"S3","clase":"repetido","q":"was I charged twice for the same thing?","clave":["do I have any repeated expense?"]}
+{"id":"DO-en-a119","sec":"a","lang":"en","libro":"S4","clase":"repetido","q":"do I have any duplicate charge?","clave":["do I have any repeated expense?"]}
+{"id":"DO-en-a120","sec":"a","lang":"en","libro":"S1","clase":"repetido","q":"does any payment show up twice?","clave":["do I have any repeated expense?"]}
+{"id":"DO-en-a121","sec":"a","lang":"en","libro":"S2","clase":"recorte","q":"where can I bring my spending down?","clave":["where can I cut back?"]}
+{"id":"DO-en-a122","sec":"a","lang":"en","libro":"S3","clase":"recorte","q":"what can I spend less on?","clave":["where can I cut back?"]}
+{"id":"DO-en-a123","sec":"a","lang":"en","libro":"S4","clase":"recorte","q":"which expense could I get rid of?","clave":["where can I cut back?"]}
+{"id":"DO-en-b001","sec":"b","lang":"en","libro":"S2a","clase":"pagado","q":"is Tonada behind me this month?","clave":["Did I already pay Tonada?"]}
+{"id":"DO-en-b002","sec":"b","lang":"en","libro":"S3a","clase":"pagado","q":"did I already give the internet its share?","clave":["Did I already pay the internet?"]}
+{"id":"DO-en-b003","sec":"b","lang":"en","libro":"S4a","clase":"pagado","q":"have I dealt with the rent?","clave":["Did I already pay the rent?"]}
+{"id":"DO-en-b004","sec":"b","lang":"en","libro":"S2a","clase":"pagado","q":"I want to know if the rent is already covered","clave":["Did I already pay the rent?"]}
+{"id":"DO-en-b005","sec":"b","lang":"en","libro":"S3a","clase":"pagado","q":"did I already do the internet?","clave":["Did I already pay the internet?"]}
+{"id":"DO-en-b006","sec":"b","lang":"en","libro":"S4a","clase":"pagado","q":"did the money for Tonada leave yet?","clave":["Did I already pay Tonada?"]}
+{"id":"DO-en-b007","sec":"b","lang":"en","libro":"S1a","clase":"pagado","q":"am I done with the rent for this month?","clave":["Did I already pay the rent?"]}
+{"id":"DO-en-b008","sec":"b","lang":"en","libro":"S3a","clase":"pagado","q":"is it still my turn to pay the internet?","clave":["Did I already pay the internet?"]}
+{"id":"DO-en-b009","sec":"b","lang":"en","libro":"S4a","clase":"pagado","q":"is the rent paid off yet?","clave":["Did I already pay the rent?"]}
+{"id":"DO-en-b011","sec":"b","lang":"en","libro":"S2a","clase":"pagado","q":"did I already send the money for Tonada?","clave":["Did I already pay Tonada?"]}
+{"id":"DO-en-b013","sec":"b","lang":"en","libro":"S1a","clase":"pagado","q":"did I meet the bill for the rent yet?","clave":["Did I already pay the rent?"]}
+{"id":"DO-en-b014","sec":"b","lang":"en","libro":"S2a","clase":"pagado","q":"is the rent still unpaid?","clave":["Did I already pay the rent?"]}
+{"id":"DO-en-b015","sec":"b","lang":"en","libro":"S3a","clase":"pagado","q":"do I no longer owe Vidora?","clave":["Did I already pay Vidora?"]}
+{"id":"DO-en-b016","sec":"b","lang":"en","libro":"S1a","clase":"pagado","q":"was the rent covered in February?","clave":["Did I already pay the rent?"]}
+{"id":"DO-en-b017","sec":"b","lang":"en","libro":"S2a","clase":"pagado","q":"let's see, did I pay Tonada or not?","clave":["Did I already pay Tonada?"]}
+{"id":"DO-en-b018","sec":"b","lang":"en","libro":"S3a","clase":"pagado","q":"did I already settle accounts with Vidora?","clave":["Did I already pay Vidora?"]}
+{"id":"DO-en-b020","sec":"b","lang":"en","libro":"S2a","clase":"pagado","q":"did the rent go unpaid?","clave":["Did I already pay the rent?"]}
+{"id":"DO-en-b022","sec":"b","lang":"en","libro":"S4a","clase":"exportar","q":"how do I move my expenses to excel?","clave":["How do I export my book?"]}
+{"id":"DO-en-b023","sec":"b","lang":"en","libro":"S1a","clase":"exportar","q":"I want to take my information with me","clave":["How do I export my book?"]}
+{"id":"DO-en-b024","sec":"b","lang":"en","libro":"S3a","clase":"exportar","q":"can I get my numbers on a sheet?","clave":["How do I export my book?"]}
+{"id":"DO-en-b025","sec":"b","lang":"en","libro":"S4a","clase":"exportar","q":"make me a file with my transactions","clave":["How do I export my book?"]}
+{"id":"DO-en-b026","sec":"b","lang":"en","libro":"S1a","clase":"exportar","q":"how do I get the book out to print it?","clave":["How do I export my book?"]}
+{"id":"DO-en-b027","sec":"b","lang":"en","libro":"S2a","clase":"exportar","q":"can all this be downloaded?","clave":["How do I export my book?"]}
+{"id":"DO-en-b028","sec":"b","lang":"en","libro":"S4a","clase":"exportar","q":"I need my records in pdf","clave":["How do I export my book?"]}
+{"id":"DO-en-b029","sec":"b","lang":"en","libro":"S1a","clase":"exportar","q":"how do I give my accountant a copy?","clave":["How do I export my book?"]}
+{"id":"DO-en-b030","sec":"b","lang":"en","libro":"S2a","clase":"exportar","q":"I want to store my data on my computer","clave":["How do I export my book?"]}
+{"id":"DO-en-b031","sec":"b","lang":"en","libro":"S3a","clase":"exportar","q":"how do I send my accounts by email?","clave":["How do I export my book?"]}
+{"id":"DO-en-b032","sec":"b","lang":"en","libro":"S1a","clase":"exportar","q":"where do I download my history?","clave":["How do I export my book?"]}
+{"id":"DO-en-b033","sec":"b","lang":"en","libro":"S2a","clase":"exportar","q":"can you put it in an excel table for me?","clave":["How do I export my book?"]}
+{"id":"DO-en-b034","sec":"b","lang":"en","libro":"S3a","clase":"exportar","q":"I want my expenses on paper","clave":["How do I export my book?"]}
+{"id":"DO-en-b035","sec":"b","lang":"en","libro":"S4a","clase":"exportar","q":"how do I make a backup of the book?","clave":["How do I export my book?"]}
+{"id":"DO-en-b036","sec":"b","lang":"en","libro":"S2a","clase":"exportar","q":"give me my data in a file","clave":["How do I export my book?"]}
+{"id":"DO-en-b037","sec":"b","lang":"en","libro":"S3a","clase":"exportar","q":"how do I turn my accounts into a document?","clave":["How do I export my book?"]}
+{"id":"DO-en-b038","sec":"b","lang":"en","libro":"S4a","clase":"exportar","q":"is there a way to download the year's expenses?","clave":["How do I export my book?"]}
+{"id":"DO-en-b039","sec":"b","lang":"en","libro":"S1a","clase":"exportar","q":"how do I export?","clave":["How do I export my book?"]}
+{"id":"DO-en-b040","sec":"b","lang":"en","libro":"S3a","clase":"exportar","q":"I need to send my transactions to someone else","clave":["How do I export my book?"]}
+{"id":"DO-en-b041","sec":"b","lang":"en","libro":"S4a","clase":"disponible","q":"how much margin do I have left to spend?","clave":["How much can I spend this month?"]}
+{"id":"DO-en-b042","sec":"b","lang":"en","libro":"S1a","clase":"disponible","q":"how much can I still use without touching the bills?","clave":["How much can I spend this month?"]}
+{"id":"DO-en-b043","sec":"b","lang":"en","libro":"S2a","clase":"disponible","q":"how much cash do I have free for the month?","clave":["How much can I spend this month?"]}
+{"id":"DO-en-b044","sec":"b","lang":"en","libro":"S4a","clase":"disponible","q":"after the fixed stuff, what am I left with to spend?","clave":["How much can I spend this month?"]}
+{"id":"DO-en-b045","sec":"b","lang":"en","libro":"S1a","clase":"disponible","q":"how much money is left with everything paid?","clave":["How much can I spend this month?"]}
+{"id":"DO-en-b046","sec":"b","lang":"en","libro":"S2a","clase":"disponible","q":"how far does my money go this month?","clave":["How much can I spend this month?"]}
+{"id":"DO-en-b048","sec":"b","lang":"en","libro":"S1a","clase":"disponible","q":"how much do I really have free?","clave":["How much can I spend this month?"]}
+{"id":"DO-en-b049","sec":"b","lang":"en","libro":"S2a","clase":"disponible","q":"what amount can I still spend?","clave":["How much can I spend this month?"]}
+{"id":"DO-en-b050","sec":"b","lang":"en","libro":"S3a","clase":"disponible","q":"how much room do I have for expenses this month?","clave":["How much can I spend this month?"]}
+{"id":"DO-en-b051","sec":"b","lang":"en","libro":"S4a","clase":"disponible","q":"how much is safe to spend?","clave":["How much can I spend this month?"]}
+{"id":"DO-en-b052","sec":"b","lang":"en","libro":"S2a","clase":"disponible","q":"not counting fixed payments, how much is left?","clave":["How much can I spend this month?"]}
+{"id":"DO-en-b053","sec":"b","lang":"en","libro":"S3a","clase":"disponible","q":"how much more can I spend without a problem?","clave":["How much can I spend this month?"]}
+{"id":"DO-en-b054","sec":"b","lang":"en","libro":"S4a","clase":"disponible","q":"how much free cash is left this month?","clave":["How much can I spend this month?"]}
+{"id":"DO-en-b055","sec":"b","lang":"en","libro":"S1a","clase":"disponible","q":"how much do I have to move around with this month?","clave":["How much can I spend this month?"]}
+{"id":"DO-en-b056","sec":"b","lang":"en","libro":"S3a","clase":"disponible","q":"is there anything left for me to spend?","clave":["How much can I spend this month?"]}
+{"id":"DO-en-b057","sec":"b","lang":"en","libro":"S4a","clase":"disponible","q":"how much do the bills leave me to spend?","clave":["How much can I spend this month?"]}
+{"id":"DO-en-b058","sec":"b","lang":"en","libro":"S1a","clase":"disponible","q":"how much is available to spend?","clave":["How much can I spend this month?"]}
+{"id":"DO-en-b059","sec":"b","lang":"en","libro":"S2a","clase":"disponible","q":"how much can I let go of this month?","clave":["How much can I spend this month?"]}
+{"id":"DO-en-b060","sec":"b","lang":"en","libro":"S4a","clase":"disponible","q":"how much can I use between now and month's end?","clave":["How much can I spend this month?"]}
+{"id":"DO-en-b061","sec":"b","lang":"en","libro":"S1a","clase":"ahorro-futuro","q":"how much will I have saved when December is over?","clave":["How much will I have set aside by December?"]}
+{"id":"DO-en-b062","sec":"b","lang":"en","libro":"S2a","clase":"ahorro-futuro","q":"how much in savings do I end the year with?","clave":["How much will I have set aside by December?"]}
+{"id":"DO-en-b063","sec":"b","lang":"en","libro":"S3a","clase":"ahorro-futuro","q":"how much am I going to put together by December?","clave":["How much will I have set aside by December?"]}
+{"id":"DO-en-b064","sec":"b","lang":"en","libro":"S1a","clase":"ahorro-futuro","q":"if I change nothing, how much will I have saved at year end?","clave":["How much will I have set aside by December?"]}
+{"id":"DO-en-b065","sec":"b","lang":"en","libro":"S2a","clase":"ahorro-futuro","q":"how much will my savings reach in December?","clave":["How much will I have set aside by December?"]}
+{"id":"DO-en-b066","sec":"b","lang":"en","libro":"S3a","clase":"ahorro-futuro","q":"how much money will I have set aside at Christmas?","clave":["How much will I have set aside by December?"]}
+{"id":"DO-en-b067","sec":"b","lang":"en","libro":"S4a","clase":"ahorro-futuro","q":"work out how much savings I'll have at the end of the year","clave":["How much will I have set aside by December?"]}
+{"id":"DO-en-b068","sec":"b","lang":"en","libro":"S2a","clase":"ahorro-futuro","q":"how much does my savings grow between now and year end?","clave":["How much will I have set aside by December?"]}
+{"id":"DO-en-b069","sec":"b","lang":"en","libro":"S3a","clase":"ahorro-futuro","q":"how much will I have saved once the year is over?","clave":["How much will I have set aside by December?"]}
+{"id":"DO-en-b070","sec":"b","lang":"en","libro":"S4a","clase":"ahorro-futuro","q":"at this pace, how much do I save by Christmas?","clave":["How much will I have set aside by December?"]}
+{"id":"DO-en-b071","sec":"b","lang":"en","libro":"S1a","clase":"ahorro-futuro","q":"how much saved money will I have for December?","clave":["How much will I have set aside by December?"]}
+{"id":"DO-en-b072","sec":"b","lang":"en","libro":"S3a","clase":"ahorro-futuro","q":"what will my savings be in December?","clave":["How much will I have set aside by December?"]}
+{"id":"DO-en-b073","sec":"b","lang":"en","libro":"S4a","clase":"ahorro-futuro","q":"how will my savings stand at the close of the year?","clave":["How much will I have set aside by December?"]}
+{"id":"DO-en-b074","sec":"b","lang":"en","libro":"S1a","clase":"ahorro-futuro","q":"how much will I build up in savings this year?","clave":["How much will I have set aside by December?"]}
+{"id":"DO-en-b075","sec":"b","lang":"en","libro":"S2a","clase":"ahorro-futuro","q":"how much will I manage to put away by year end?","clave":["How much will I have set aside by December?"]}
+{"id":"DO-en-b076","sec":"b","lang":"en","libro":"S4a","clase":"ahorro-futuro","q":"saving the usual, how much do I gather in the year?","clave":["How much will I have set aside by December?"]}
+{"id":"DO-en-b077","sec":"b","lang":"en","libro":"S1a","clase":"ahorro-futuro","q":"projection of my savings for December","clave":["How much will I have set aside by December?"]}
+{"id":"DO-en-b078","sec":"b","lang":"en","libro":"S2a","clase":"ahorro-futuro","q":"will I have a lot saved in December?","clave":["How much will I have set aside by December?"]}
+{"id":"DO-en-b079","sec":"b","lang":"en","libro":"S3a","clase":"ahorro-futuro","q":"how much is waiting for me in savings at year end?","clave":["How much will I have set aside by December?"]}
+{"id":"DO-en-b080","sec":"b","lang":"en","libro":"S1a","clase":"ahorro-futuro","q":"what will my savings add up to at New Year's?","clave":["How much will I have set aside by December?"]}
+{"id":"DO-en-c001","sec":"c","lang":"en","libro":"S2a","clase":"pagado","q":"when does Tonada expire?"}
+{"id":"DO-en-c002","sec":"c","lang":"en","libro":"S3a","clase":"pagado","q":"how much did they raise the internet this year?"}
+{"id":"DO-en-c003","sec":"c","lang":"en","libro":"S4a","clase":"pagado","q":"did they repair the rent yet?"}
+{"id":"DO-en-c004","sec":"c","lang":"en","libro":"S2a","clase":"pagado","q":"did the rent come back yet?"}
+{"id":"DO-en-c005","sec":"c","lang":"en","libro":"S3a","clase":"pagado","q":"did you talk to the people from the internet yet?"}
+{"id":"DO-en-c006","sec":"c","lang":"en","libro":"S4a","clase":"pagado","q":"why is Tonada so slow?"}
+{"id":"DO-en-c007","sec":"c","lang":"en","libro":"S1a","clase":"pagado","q":"did my neighbors sign up for the rent yet?"}
+{"id":"DO-en-c008","sec":"c","lang":"en","libro":"S3a","clase":"pagado","q":"did they approve my new the internet yet?"}
+{"id":"DO-en-c009","sec":"c","lang":"en","libro":"S4a","clase":"pagado","q":"I want to cancel the rent for good"}
+{"id":"DO-en-c010","sec":"c","lang":"en","libro":"S1a","clase":"pagado","q":"can I share the rent with my brother?"}
+{"id":"DO-en-c011","sec":"c","lang":"en","libro":"S2a","clase":"pagado","q":"who invented Tonada?"}
+{"id":"DO-en-c012","sec":"c","lang":"en","libro":"S4a","clase":"pagado","q":"is Tonada working yet?"}
+{"id":"DO-en-c013","sec":"c","lang":"en","libro":"S1a","clase":"pagado","q":"did they change the password for the rent?"}
+{"id":"DO-en-c014","sec":"c","lang":"en","libro":"S2a","clase":"pagado","q":"did the technician for the rent come yet?"}
+{"id":"DO-en-c015","sec":"c","lang":"en","libro":"S3a","clase":"pagado","q":"can I skip paying Vidora for a month?"}
+{"id":"DO-en-c016","sec":"c","lang":"en","libro":"S1a","clase":"pagado","q":"is the rent tax deductible?"}
+{"id":"DO-en-c017","sec":"c","lang":"en","libro":"S2a","clase":"pagado","q":"did they clean Tonada yet?"}
+{"id":"DO-en-c018","sec":"c","lang":"en","libro":"S3a","clase":"pagado","q":"should I pay Vidora by the year?"}
+{"id":"DO-en-c019","sec":"c","lang":"en","libro":"S4a","clase":"pagado","q":"has the price of the rent gone up yet?"}
+{"id":"DO-en-c020","sec":"c","lang":"en","libro":"S2a","clase":"pagado","q":"did you tell the rent I'm moving?"}
+{"id":"DO-en-c021","sec":"c","lang":"en","libro":"S3a","clase":"exportar","q":"I want to download a movie"}
+{"id":"DO-en-c022","sec":"c","lang":"en","libro":"S4a","clase":"exportar","q":"how do I print a plane ticket?"}
+{"id":"DO-en-c023","sec":"c","lang":"en","libro":"S1a","clase":"exportar","q":"how do I get a copy of my ID?"}
+{"id":"DO-en-c024","sec":"c","lang":"en","libro":"S3a","clase":"exportar","q":"can I export mangoes to Canada?"}
+{"id":"DO-en-c025","sec":"c","lang":"en","libro":"S4a","clase":"exportar","q":"how do I store leftovers?"}
+{"id":"DO-en-c026","sec":"c","lang":"en","libro":"S1a","clase":"exportar","q":"where do I download free songs?"}
+{"id":"DO-en-c027","sec":"c","lang":"en","libro":"S2a","clase":"exportar","q":"how do I turn a photo into a drawing?"}
+{"id":"DO-en-c028","sec":"c","lang":"en","libro":"S4a","clase":"exportar","q":"how do I send a package by mail?"}
+{"id":"DO-en-c029","sec":"c","lang":"en","libro":"S1a","clase":"exportar","q":"I need a copy of the car key"}
+{"id":"DO-en-c030","sec":"c","lang":"en","libro":"S2a","clase":"exportar","q":"how do I convert pounds to kilos?"}
+{"id":"DO-en-c031","sec":"c","lang":"en","libro":"S3a","clase":"exportar","q":"how do I make a resume in pdf?"}
+{"id":"DO-en-c032","sec":"c","lang":"en","libro":"S1a","clase":"exportar","q":"what format does a formal letter use?"}
+{"id":"DO-en-c033","sec":"c","lang":"en","libro":"S2a","clase":"exportar","q":"how do I recover my contacts?"}
+{"id":"DO-en-c034","sec":"c","lang":"en","libro":"S3a","clase":"exportar","q":"how do I import a car?"}
+{"id":"DO-en-c035","sec":"c","lang":"en","libro":"S4a","clase":"exportar","q":"how do I get a passport?"}
+{"id":"DO-en-c036","sec":"c","lang":"en","libro":"S2a","clase":"exportar","q":"can you erase everything of mine?"}
+{"id":"DO-en-c037","sec":"c","lang":"en","libro":"S3a","clase":"exportar","q":"how do you read a bank statement?"}
+{"id":"DO-en-c038","sec":"c","lang":"en","libro":"S4a","clase":"exportar","q":"how do I drain the battery completely?"}
+{"id":"DO-en-c039","sec":"c","lang":"en","libro":"S1a","clase":"exportar","q":"I want to get a master's degree"}
+{"id":"DO-en-c040","sec":"c","lang":"en","libro":"S3a","clase":"exportar","q":"how do I keep a secret?"}
+{"id":"DO-en-c041","sec":"c","lang":"en","libro":"S4a","clase":"disponible","q":"are there free rooms for Saturday?"}
+{"id":"DO-en-c042","sec":"c","lang":"en","libro":"S1a","clase":"disponible","q":"how much time is left on my contract?"}
+{"id":"DO-en-c043","sec":"c","lang":"en","libro":"S2a","clase":"disponible","q":"how many days off do I have left?"}
+{"id":"DO-en-c044","sec":"c","lang":"en","libro":"S4a","clase":"disponible","q":"what's the limit on my card?"}
+{"id":"DO-en-c045","sec":"c","lang":"en","libro":"S1a","clase":"disponible","q":"is there enough paint for two walls?"}
+{"id":"DO-en-c046","sec":"c","lang":"en","libro":"S2a","clase":"disponible","q":"how much was left over in November?"}
+{"id":"DO-en-c047","sec":"c","lang":"en","libro":"S3a","clase":"disponible","q":"how much should I spend on gifts?"}
+{"id":"DO-en-c048","sec":"c","lang":"en","libro":"S1a","clase":"disponible","q":"can I spend 500 on a phone?"}
+{"id":"DO-en-c049","sec":"c","lang":"en","libro":"S2a","clase":"disponible","q":"how much free memory does my computer have?"}
+{"id":"DO-en-c050","sec":"c","lang":"en","libro":"S3a","clase":"disponible","q":"how much of his allowance does my son have left?"}
+{"id":"DO-en-c051","sec":"c","lang":"en","libro":"S4a","clase":"disponible","q":"how much rice is left?"}
+{"id":"DO-en-c052","sec":"c","lang":"en","libro":"S2a","clase":"disponible","q":"what's the survey's margin of error?"}
+{"id":"DO-en-c053","sec":"c","lang":"en","libro":"S3a","clase":"disponible","q":"what can I use to clean windows?"}
+{"id":"DO-en-c054","sec":"c","lang":"en","libro":"S4a","clase":"disponible","q":"how much water is left in the tank?"}
+{"id":"DO-en-c055","sec":"c","lang":"en","libro":"S1a","clase":"disponible","q":"how long until I can retire?"}
+{"id":"DO-en-c056","sec":"c","lang":"en","libro":"S3a","clase":"disponible","q":"am I free on Thursday?"}
+{"id":"DO-en-c057","sec":"c","lang":"en","libro":"S4a","clase":"disponible","q":"what do I have left to study?"}
+{"id":"DO-en-c058","sec":"c","lang":"en","libro":"S1a","clase":"disponible","q":"how much can I carry on the plane?"}
+{"id":"DO-en-c059","sec":"c","lang":"en","libro":"S2a","clase":"disponible","q":"can I use less water?"}
+{"id":"DO-en-c060","sec":"c","lang":"en","libro":"S4a","clase":"disponible","q":"how much room is there in the warehouse?"}
+{"id":"DO-en-c061","sec":"c","lang":"en","libro":"S1a","clase":"ahorro-futuro","q":"how many guests will I have at Christmas?"}
+{"id":"DO-en-c062","sec":"c","lang":"en","libro":"S2a","clase":"ahorro-futuro","q":"how tall will I be at the end of the year?"}
+{"id":"DO-en-c063","sec":"c","lang":"en","libro":"S3a","clase":"ahorro-futuro","q":"where will I live in December?"}
+{"id":"DO-en-c064","sec":"c","lang":"en","libro":"S1a","clase":"ahorro-futuro","q":"how many people will come on New Year's?"}
+{"id":"DO-en-c065","sec":"c","lang":"en","libro":"S2a","clase":"ahorro-futuro","q":"what am I going to cook at Christmas?"}
+{"id":"DO-en-c066","sec":"c","lang":"en","libro":"S3a","clase":"ahorro-futuro","q":"how much will the turkey cost in December?"}
+{"id":"DO-en-c068","sec":"c","lang":"en","libro":"S2a","clase":"ahorro-futuro","q":"how much does a normal family save?"}
+{"id":"DO-en-c069","sec":"c","lang":"en","libro":"S3a","clase":"ahorro-futuro","q":"do I save power with LED bulbs?"}
+{"id":"DO-en-c070","sec":"c","lang":"en","libro":"S4a","clase":"ahorro-futuro","q":"how much will my daughter grow this year?"}
+{"id":"DO-en-c071","sec":"c","lang":"en","libro":"S1a","clase":"ahorro-futuro","q":"how much will the dollar go up by December?"}
+{"id":"DO-en-c072","sec":"c","lang":"en","libro":"S3a","clase":"ahorro-futuro","q":"how many pounds will I lose by December?"}
+{"id":"DO-en-c073","sec":"c","lang":"en","libro":"S4a","clase":"ahorro-futuro","q":"is it better to save or invest?"}
+{"id":"DO-en-c074","sec":"c","lang":"en","libro":"S1a","clase":"ahorro-futuro","q":"which bank pays more for my savings?"}
+{"id":"DO-en-c075","sec":"c","lang":"en","libro":"S2a","clase":"ahorro-futuro","q":"how much did my brother save last year?"}
+{"id":"DO-en-c076","sec":"c","lang":"en","libro":"S4a","clase":"ahorro-futuro","q":"will there be a bonus this year?"}
+{"id":"DO-en-c077","sec":"c","lang":"en","libro":"S1a","clase":"ahorro-futuro","q":"how much will toys cost in December?"}
+{"id":"DO-en-c078","sec":"c","lang":"en","libro":"S2a","clase":"ahorro-futuro","q":"how do I save time in the kitchen?"}
+{"id":"DO-en-c079","sec":"c","lang":"en","libro":"S3a","clase":"ahorro-futuro","q":"how much will they pay me in December?"}
+{"id":"DO-en-c080","sec":"c","lang":"en","libro":"S1a","clase":"ahorro-futuro","q":"how long will I have worked here by December?"}
+{"id":"DO-en-d001","sec":"d","lang":"en","libro":"S2","clase":"fuera","q":"what day does the library open?"}
+{"id":"DO-en-d002","sec":"d","lang":"en","libro":"S3","clase":"fuera","q":"what day was Shakespeare born?"}
+{"id":"DO-en-d003","sec":"d","lang":"en","libro":"S4","clase":"fuera","q":"how many days are there between Monday and Friday?"}
+{"id":"DO-en-d004","sec":"d","lang":"en","libro":"S1","clase":"fuera","q":"how many days have we gone without rain?"}
+{"id":"DO-en-d005","sec":"d","lang":"en","libro":"S2","clase":"fuera","q":"how many days does a package take?"}
+{"id":"DO-en-d006","sec":"d","lang":"en","libro":"S3","clase":"fuera","q":"how many times has Brazil won the world cup?"}
+{"id":"DO-en-d007","sec":"d","lang":"en","libro":"S4","clase":"fuera","q":"how many times a year do you prune roses?"}
+{"id":"DO-en-d008","sec":"d","lang":"en","libro":"S1","clase":"fuera","q":"what's the highest mountain?"}
+{"id":"DO-en-d009","sec":"d","lang":"en","libro":"S2","clase":"fuera","q":"what was the coldest winter?"}
+{"id":"DO-en-d010","sec":"d","lang":"en","libro":"S3","clase":"fuera","q":"what's the biggest dog?"}
+{"id":"DO-en-d011","sec":"d","lang":"en","libro":"S4","clase":"fuera","q":"what was the hardest question?"}
+{"id":"DO-en-d012","sec":"d","lang":"en","libro":"S1","clase":"fuera","q":"who runs faster, a lion or a zebra?"}
+{"id":"DO-en-d013","sec":"d","lang":"en","libro":"S2","clase":"fuera","q":"in what month are calves born?"}
+{"id":"DO-en-d014","sec":"d","lang":"en","libro":"S3","clase":"fuera","q":"which month has the fewest days?"}
+{"id":"DO-en-d015","sec":"d","lang":"en","libro":"S4","clase":"fuera","q":"what's the best month for planting?"}
+{"id":"DO-en-d016","sec":"d","lang":"en","libro":"S1","clase":"fuera","q":"what happened at the January meeting?"}
+{"id":"DO-en-d017","sec":"d","lang":"en","libro":"S2","clase":"fuera","q":"how was the concert?"}
+{"id":"DO-en-d018","sec":"d","lang":"en","libro":"S3","clase":"fuera","q":"how did the score turn out?"}
+{"id":"DO-en-d019","sec":"d","lang":"en","libro":"S4","clase":"fuera","q":"how do I follow the recipe?"}
+{"id":"DO-en-d020","sec":"d","lang":"en","libro":"S1","clase":"fuera","q":"how is my blood pressure?"}
+{"id":"DO-en-d021","sec":"d","lang":"en","libro":"S2","clase":"fuera","q":"am I eating healthier than before?"}
+{"id":"DO-en-d022","sec":"d","lang":"en","libro":"S3","clase":"fuera","q":"am I running more than last month?"}
+{"id":"DO-en-d023","sec":"d","lang":"en","libro":"S4","clase":"fuera","q":"is there more traffic than usual?"}
+{"id":"DO-en-d024","sec":"d","lang":"en","libro":"S1","clase":"fuera","q":"do I work more on Saturdays?"}
+{"id":"DO-en-d025","sec":"d","lang":"en","libro":"S2","clase":"fuera","q":"do I watch more TV on weekends?"}
+{"id":"DO-en-d026","sec":"d","lang":"en","libro":"S3","clase":"fuera","q":"what's my longest study streak?"}
+{"id":"DO-en-d027","sec":"d","lang":"en","libro":"S4","clase":"fuera","q":"how long have I gone without smoking?"}
+{"id":"DO-en-d028","sec":"d","lang":"en","libro":"S1","clase":"fuera","q":"how long until summer?"}
+{"id":"DO-en-d029","sec":"d","lang":"en","libro":"S2","clase":"fuera","q":"how long until the baby is born?"}
+{"id":"DO-en-d030","sec":"d","lang":"en","libro":"S3","clase":"fuera","q":"how many weeks until the concert?"}
+{"id":"DO-en-d031","sec":"d","lang":"en","libro":"S4","clase":"fuera","q":"how long is a football field?"}
+{"id":"DO-en-d032","sec":"d","lang":"en","libro":"S1","clase":"fuera","q":"how much does an elephant weigh?"}
+{"id":"DO-en-d033","sec":"d","lang":"en","libro":"S2","clase":"fuera","q":"how long does knee surgery take?"}
+{"id":"DO-en-d034","sec":"d","lang":"en","libro":"S3","clase":"fuera","q":"how long does cement take to dry?"}
+{"id":"DO-en-d035","sec":"d","lang":"en","libro":"S4","clase":"fuera","q":"how much sugar goes in the flan?"}
+{"id":"DO-en-d036","sec":"d","lang":"en","libro":"S1","clase":"fuera","q":"how much water do I drink a day?"}
+{"id":"DO-en-d037","sec":"d","lang":"en","libro":"S2","clase":"fuera","q":"how many people live in Lima?"}
+{"id":"DO-en-d038","sec":"d","lang":"en","libro":"S3","clase":"fuera","q":"where does chocolate come from?"}
+{"id":"DO-en-d039","sec":"d","lang":"en","libro":"S4","clase":"fuera","q":"where is that accent from?"}
+{"id":"DO-en-d040","sec":"d","lang":"en","libro":"S1","clase":"fuera","q":"where did that cat come from?"}
+{"id":"DO-en-d041","sec":"d","lang":"en","libro":"S2","clase":"fuera","q":"why is my hair falling out?"}
+{"id":"DO-en-d042","sec":"d","lang":"en","libro":"S3","clase":"fuera","q":"why does the rooster crow?"}
+{"id":"DO-en-d043","sec":"d","lang":"en","libro":"S4","clase":"fuera","q":"why did I sleep so little in January?"}
+{"id":"DO-en-d044","sec":"d","lang":"en","libro":"S1","clase":"fuera","q":"what do I have to cook this week?"}
+{"id":"DO-en-d045","sec":"d","lang":"en","libro":"S2","clase":"fuera","q":"what do I have left to watch in the series?"}
+{"id":"DO-en-d046","sec":"d","lang":"en","libro":"S3","clase":"fuera","q":"what documents do I have left to sign?"}
+{"id":"DO-en-d047","sec":"d","lang":"en","libro":"S4","clase":"fuera","q":"what's my next class?"}
+{"id":"DO-en-d048","sec":"d","lang":"en","libro":"S1","clase":"fuera","q":"when is the next eclipse?"}
+{"id":"DO-en-d049","sec":"d","lang":"en","libro":"S2","clase":"fuera","q":"when was my last doctor's visit?"}
+{"id":"DO-en-d050","sec":"d","lang":"en","libro":"S3","clase":"fuera","q":"what was the last country I visited?"}
+{"id":"DO-en-d051","sec":"d","lang":"en","libro":"S4","clase":"fuera","q":"when did I last see my cousins?"}
+{"id":"DO-en-d052","sec":"d","lang":"en","libro":"S1","clase":"fuera","q":"when was my last exam?"}
+{"id":"DO-en-d053","sec":"d","lang":"en","libro":"S2","clase":"fuera","q":"does any song repeat on the playlist?"}
+{"id":"DO-en-d054","sec":"d","lang":"en","libro":"S3","clase":"fuera","q":"is there anyone with my same last name?"}
+{"id":"DO-en-d055","sec":"d","lang":"en","libro":"S4","clase":"fuera","q":"what can I stop eating?"}
+{"id":"DO-en-d056","sec":"d","lang":"en","libro":"S1","clase":"fuera","q":"where can I lose weight?"}
+{"id":"DO-en-d057","sec":"d","lang":"en","libro":"S2","clase":"fuera","q":"can I cut down the tree?"}
+{"id":"DO-en-d059","sec":"d","lang":"en","libro":"S4","clase":"fuera","q":"how much should I walk each day?"}
+{"id":"DO-en-d060","sec":"d","lang":"en","libro":"S1","clase":"fuera","q":"what's the maximum overtime?"}
+{"id":"DO-en-d061","sec":"d","lang":"en","libro":"S2","clase":"fuera","q":"sum up the news for me"}
+{"id":"DO-en-d062","sec":"d","lang":"en","libro":"S3","clase":"fuera","q":"tell me how your day was"}
+{"id":"DO-en-d063","sec":"d","lang":"en","libro":"S4","clase":"fuera","q":"how did my team do in December?"}
+{"id":"DO-en-d064","sec":"d","lang":"en","libro":"S1","clase":"fuera","q":"who should I thank?"}
+{"id":"DO-en-d065","sec":"d","lang":"en","libro":"S2","clase":"fuera","q":"do I owe my neighbor a favor?"}
+{"id":"DO-en-d066","sec":"d","lang":"en","libro":"S3","clase":"fuera","q":"who owes me an explanation?"}
+{"id":"DO-en-d067","sec":"d","lang":"en","libro":"S4","clase":"fuera","q":"how much is a movie ticket?"}
+{"id":"DO-en-d068","sec":"d","lang":"en","libro":"S1","clase":"fuera","q":"how much is a beach lot worth?"}
+{"id":"DO-en-d069","sec":"d","lang":"en","libro":"S2","clase":"fuera","q":"how much does it cost to fix a roof?"}
+{"id":"DO-en-d070","sec":"d","lang":"en","libro":"S3","clase":"fuera","q":"what's the euro at?"}
+{"id":"DO-en-d073","sec":"d","lang":"en","libro":"S2","clase":"fuera","q":"how much did my neighbor spend on his house?"}
+{"id":"DO-en-d074","sec":"d","lang":"en","libro":"S3","clase":"fuera","q":"how much gas does a truck use?"}
+{"id":"DO-en-d075","sec":"d","lang":"en","libro":"S4","clase":"fuera","q":"how much did the raffle raise?"}
+{"id":"DO-en-d076","sec":"d","lang":"en","libro":"S1","clase":"fuera","q":"how much does the company owe?"}
+{"id":"DO-en-d077","sec":"d","lang":"en","libro":"S2","clase":"fuera","q":"what's the minimum wage in Costa Rica?"}
+{"id":"DO-en-d078","sec":"d","lang":"en","libro":"S3","clase":"fuera","q":"which country spends the most on education?"}
+{"id":"DO-en-d079","sec":"d","lang":"en","libro":"S4","clase":"fuera","q":"which profession earns the most?"}
+{"id":"DO-en-d080","sec":"d","lang":"en","libro":"S1","clase":"fuera","q":"which company sold the most in January?"}
+{"id":"DO-en-d081","sec":"d","lang":"en","libro":"S2","clase":"fuera","q":"which job is the calmest?"}
+{"id":"DO-en-d082","sec":"d","lang":"en","libro":"S3","clase":"fuera","q":"where do I pay a fine?"}
+{"id":"DO-en-d083","sec":"d","lang":"en","libro":"S4","clase":"fuera","q":"where do I cash a check?"}
+{"id":"DO-en-d084","sec":"d","lang":"en","libro":"S1","clase":"fuera","q":"how do I ask for a raise?"}
+{"id":"DO-en-d085","sec":"d","lang":"en","libro":"S2","clase":"fuera","q":"how do you calculate a percentage?"}
+{"id":"DO-en-d089","sec":"d","lang":"en","libro":"S2","clase":"fuera","q":"why did the price of bread go up?"}
+{"id":"DO-en-d090","sec":"d","lang":"en","libro":"S3","clase":"fuera","q":"why is it so expensive to live in the city?"}
+{"id":"DO-en-d091","sec":"d","lang":"en","libro":"S4","clase":"fuera","q":"is it a good year to sell?"}
+{"id":"DO-en-d092","sec":"d","lang":"en","libro":"S1","clase":"fuera","q":"should I buy a new or used car?"}
+{"id":"DO-en-d093","sec":"d","lang":"en","libro":"S2","clase":"fuera","q":"is it better to be paid by the hour or by the month?"}
+{"id":"DO-en-d094","sec":"d","lang":"en","libro":"S3","clase":"fuera","q":"does my sister earn more than me?"}
+{"id":"DO-en-d095","sec":"d","lang":"en","libro":"S4","clase":"fuera","q":"how much does my brother-in-law make a month?"}
+{"id":"DO-en-d096","sec":"d","lang":"en","libro":"S1","clase":"fuera","q":"how much does my daughter owe the university?"}
+{"id":"DO-en-d097","sec":"d","lang":"en","libro":"S2","clase":"fuera","q":"what does my husband spend so much on?"}
+{"id":"DO-en-d098","sec":"d","lang":"en","libro":"S3","clase":"fuera","q":"how much does my grandfather have saved?"}
+{"id":"DO-en-d099","sec":"d","lang":"en","libro":"S4","clase":"fuera","q":"recommend me a cheap hotel"}
+{"id":"DO-en-d100","sec":"d","lang":"en","libro":"S1","clase":"fuera","q":"give me an idea for dinner"}
+{"id":"DO-en-d101","sec":"d","lang":"en","libro":"S2","clase":"fuera","q":"tell me a story"}
+{"id":"DO-en-d103","sec":"d","lang":"en","libro":"S4","clase":"fuera","q":"what clothes do I wear tomorrow?"}
+{"id":"DO-en-d104","sec":"d","lang":"en","libro":"S1","clase":"fuera","q":"will it be cold on Sunday?"}
+{"id":"DO-en-d106","sec":"d","lang":"en","libro":"S3","clase":"fuera","q":"who painted that picture?"}
+{"id":"DO-en-d107","sec":"d","lang":"en","libro":"S4","clase":"fuera","q":"how do you say good morning in French?"}
+{"id":"DO-en-d108","sec":"d","lang":"en","libro":"S1","clase":"fuera","q":"how do I get gum out of clothes?"}
+{"id":"DO-en-d109","sec":"d","lang":"en","libro":"S2","clase":"fuera","q":"how do you fix a faucet?"}
+{"id":"DO-en-d110","sec":"d","lang":"en","libro":"S3","clase":"fuera","q":"how do I make tortillas?"}
+{"id":"DO-en-d111","sec":"d","lang":"en","libro":"S4","clase":"fuera","q":"do these shoes go together?"}
+{"id":"DO-en-d112","sec":"d","lang":"en","libro":"S1","clase":"fuera","q":"do I have time to shower?"}
+{"id":"DO-en-d113","sec":"d","lang":"en","libro":"S2","clase":"fuera","q":"is there any bread left?"}
+{"id":"DO-en-d114","sec":"d","lang":"en","libro":"S3","clase":"fuera","q":"was there any cake left over?"}
+{"id":"DO-en-d115","sec":"d","lang":"en","libro":"S4","clase":"fuera","q":"where is my umbrella?"}
+{"id":"DO-en-d116","sec":"d","lang":"en","libro":"S1","clase":"fuera","q":"where did I park?"}
+{"id":"DO-en-d117","sec":"d","lang":"en","libro":"S2","clase":"fuera","q":"did I turn off the stove?"}
+{"id":"DO-en-d118","sec":"d","lang":"en","libro":"S3","clase":"fuera","q":"is the little girl asleep yet?"}
+{"id":"DO-en-d119","sec":"d","lang":"en","libro":"S4","clase":"fuera","q":"is the pharmacy open yet?"}
+{"id":"DO-en-d120","sec":"d","lang":"en","libro":"S1","clase":"fuera","q":"did the movie start yet?"}
