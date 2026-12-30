@@ -1,0 +1,34 @@
+== es
+filas    {"cuentan":73,"yaBien":25,"noSeSabe":0,"fuera":39,"tiempo":5}
+antes    {"bien":13,"otra del oído":1,"otra en total":21,"calla":39,"estropea":0,"mete fuera":0,"mete tiempo":2}
+callado  {"bien":37,"otra del oído":1,"otra en total":24,"calla":12,"estropea":0,"mete fuera":0,"mete tiempo":2}
+todo     {"bien":45,"otra del oído":2,"otra en total":16,"calla":12,"estropea":0,"mete fuera":0,"mete tiempo":2}
+vigia    {"había otra":24,"corrige":8,"estropea":0,"cambia":9,"queda en otra":1}
+   pasa    V1 corrige un tercio
+   pasa    V2 estropea 2 o menos
+   NO PASA V3 queda en otra, 10 %
+   pasa    V4 fuera, 2 %
+   pasa    0 se sirve SIN vigía
+   pasa    1 acierta la mitad
+   pasa    2 mejora en 1 de cada 8, y en 10
+   pasa    3 contesta otra, a lo sumo 1 de 10
+   pasa    4 estropea 2 % o menos
+   pasa    5 fuera, 2 %
+   pasa    6 tiempo, 2 o menos
+== en
+filas    {"cuentan":82,"yaBien":15,"noSeSabe":4,"fuera":39,"tiempo":3}
+antes    {"bien":15,"otra del oído":4,"otra en total":25,"calla":42,"estropea":1,"mete fuera":0,"mete tiempo":0}
+callado  {"bien":41,"otra del oído":1,"otra en total":23,"calla":18,"estropea":0,"mete fuera":0,"mete tiempo":0}
+todo     {"bien":49,"otra del oído":1,"otra en total":15,"calla":18,"estropea":0,"mete fuera":0,"mete tiempo":0}
+vigia    {"había otra":23,"corrige":8,"estropea":0,"cambia":8,"queda en otra":0}
+   pasa    V1 corrige un tercio
+   pasa    V2 estropea 2 o menos
+   pasa    V3 queda en otra, 10 %
+   pasa    V4 fuera, 2 %
+   pasa    0 se sirve CON vigía
+   pasa    1 acierta la mitad
+   pasa    2 mejora en 1 de cada 8, y en 10
+   pasa    3 contesta otra, a lo sumo 1 de 10
+   pasa    4 estropea 2 % o menos
+   pasa    5 fuera, 2 %
+   pasa    6 tiempo, 2 o menos

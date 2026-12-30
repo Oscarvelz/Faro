@@ -1,0 +1,63 @@
+# Contraejemplos: la misma forma que una pregunta de dinero, pero de otra cosa. Escritos aquí, mirando en qué se equivoca, sin copiar ninguna frase de examen.
+[¿|][estoy|ando|voy] [durmiendo|corriendo|leyendo|entrenando|cocinando|estudiando|caminando|fumando|bebiendo|creciendo|cansándome|llorando|discutiendo|pesando] [más|menos] que [el mes pasado|antes|siempre|de costumbre|el mes anterior|lo normal]?
+[¿|][peso|duermo|corro|leo|camino|sueño|bailo|estudio|cocino|nado|entreno|me enfermo|me canso|salgo] [más|menos] [este mes |#t |]que [el mes pasado|el anterior|antes|en #t|siempre]?
+[¿|][estoy|ando] más [flaco|alta|fuerte|cansada|enfermo|feliz|triste|delgada|viejo|ocupado] que [el mes pasado|antes|siempre|de costumbre]?
+[¿|][duermo|corro|bailo|estudio|cocino|descanso|entreno|salgo|como|juego|llueve|nado] más [los|en los] [fines de semana|sábados|domingos|sábados y domingos]?
+[¿|][me duele|me pica|me molesta] más [la rodilla|la cabeza|el pie|la garganta] los [fines de semana|sábados|domingos]?
+[¿|]cuántos días [estudié|entrené|llovió|descansé|corrí|dormí mal|falté a clase|estuve enferma|viajé] [#t|]?
+[¿|]cuántos días [me quedan|faltan|quedan] [de vacaciones|para mi cumpleaños|para la boda|para el examen|de clases|para el viaje|para la cita]?
+[¿|]cuánto [falta|queda] para [el partido|la cena|navidad|el concierto|que nazca|llegar|las vacaciones|que cierre la tienda]?
+[¿|]cuánto me queda [de batería|de tiempo|de pastilla|de carrera|de juventud|por leer|por caminar|del tratamiento|del crédito|de la hipoteca|de memoria]?
+[¿|][queda|hay|nos queda] [algo de |][arroz|azúcar|leche|jabón|queso|harina|aceite|fruta] [en la casa|en la nevera|]?
+[¿|]cuántas [horas|veces|vueltas|pastillas|flexiones|páginas] [debo|puedo|tengo que|me toca] [hacer|correr|tomar|leer|dormir|nadar] [al día|cada día|por día|diario|hoy]?
+[¿|]cuánto [puedo|debo|tengo que|debería] [dormir|correr|comer|beber|pesar|estudiar|nadar|leer] [al día|cada día|por día|hoy|a la semana]?
+[¿|]cuánta [agua|sal|azúcar|cafeína|fruta|proteína] [puedo|debo] [tomar|comer|beber] [al día|cada día|por día|hoy]?
+[¿|]cuánto [tiempo|sueño|espacio|internet] [tengo|me queda|me sobra] [hoy|esta tarde|ahora]?
+[¿|]qué [hago|me pongo|cocino|como|veo|leo|desayuno|me toca|visito] [hoy|esta noche|ahora|esta tarde]?
+[¿|][dónde|de dónde|cómo|en qué] [puedo|podría|puedo yo] [adelgazar|bajar la barriga|cortar leña|cortarme el pelo|descargar música|bajar una canción|imprimir fotos|sacar un permiso|sacar entradas|sacar la visa|quitar una mancha|podar un arbusto]?
+[¿|]qué puedo dejar [de fumar|de hacer|de beber|en el carro|para la cena] [para dormir mejor|para rebajar|para estar sana|]?
+si sigo así, ¿[adelgazo|me gradúo|me enfermo|llego a tiempo|pierdo peso|me canso|paso el curso|ganamos el partido]?
+[¿|]cómo [termina|acaba|cierra] [la película|el libro|la novela|la historia|el partido|la serie|la canción]?
+[¿|]cómo [cierro|borro|elimino|cancelo|abro|recupero] [mi sesión|mi perfil|la app|mi clave|el correo|la ventana|mi usuario]?
+[¿|][qué tal|cómo] [estuvo|salió|te fue en|me fue en|quedó|va] [la fiesta|el concierto|el partido|la entrevista|el examen|la cita con el doctor|el paseo|el pastel|el clima]?
+[¿|]qué día [se cortó la luz|cae navidad|es la cita|fue la reunión|llegó la carta|naciste|empieza el curso|hizo más calor|llovió más|se murió|me operaron]?
+[¿|]en qué mes [hizo más frío|llueve más|empieza el verano|naciste|hay más turistas|se casan más|hace menos calor|me operaron|nació el bebé]?
+[¿|]qué [carrera|oficio|país|equipo|empresa|actor|banco|trabajo|deporte] [paga|gana|da|deja|rinde|cobra] [más|menos|mejor]?
+[¿|]quién [gana más|paga más|debe más|cobra menos|gasta menos] [en el mundo|de los dos|en mi familia|en el equipo|]?
+[¿|]cuánto [va a costar|costará|costarán|valdrá|subirá|saldrá] [el boleto|el pavo|la cena|una casa|el dólar|la gasolina|el regalo] [#t|]?
+[¿|]cuánto [voy a cobrar|cobraré|me van a dar|me darán|me depositarán|ganaré|voy a ganar] [#t|la otra semana|]?
+[¿|]cuánto [gastaré|voy a gastar|pagaré|voy a pagar|tendré que pagar] [#t|]?
+[¿|]cuánto [cuesta|vale|sale|cobran por] [un vuelo|una casa|un perro|un corte de pelo|una pizza|la entrada al cine|un carro usado] [al día|por semana|al mes|]?
+[¿|]cuándo me [subieron|cambiaron|cortaron|instalaron|arreglaron|cobraron de más] #c [por última vez|]?
+[¿|]cuándo [vence|termina|empieza|me toca renovar] el contrato de #c?
+[¿|][me toca|tengo que|debo|conviene] [renovar|cambiar|cancelar|revisar|limpiar] #c?
+[¿|][cómo|dónde] [cancelo|contrato|cambio|arreglo|reclamo|llamo a] #c?
+[¿|]cuánto [me falta|me queda|falta|queda] [del|de la|para acabar el|para terminar el] [préstamo|crédito|hipoteca|carro|banco]?
+quiero [ahorrar|juntar|guardar|viajar|comprar regalos|cambiar de trabajo] [#t|para #t|para la boda|pronto]
+[tengo que|debo|voy a] [ahorrar|pagar|comprar|ganar] más [#t|]
+[gracias|muchas gracias|perfecto|listo|muy bien|vale|ok], [eso es todo|nada más|ya está|me sirvió|hasta luego|eso era]
+[¿|]cómo [saco|bajo|exporto|descargo|paso|imprimo|guardo] [mis datos|todo|mis movimientos|mis gastos|el libro|una copia] [de aquí|a una hoja|en papel|al correo|]?
+[¿|]se puede [sacar|bajar|exportar|imprimir|descargar|compartir] [todo|mis datos|una copia|el historial]?
+[¿|]cuánto [podría|puedo|voy a|lograría] [ahorrar|guardar|juntar|apartar] [#t|al mes|en un año|cada mes|si sigo así|]?
+[¿|]en qué [tienda|comercio|lugar|barrio|supermercado|sitio] [gasto|compro|gasté|compré|pago] [más|menos|más seguido]?
+[¿|][qué|cuál] mes [que viene|futuro|del año próximo] [será|va a ser] [el más caro|el más barato|el más duro]?
+[¿|][en qué mes|qué día|qué semana] [ahorré|guardé|aparté|gané|cobré|me entró] [más|menos]?
+[¿|]por qué [ahorré|gané|cobré|me entró|guardé] [tan poco|tanto|menos|más] [#t|]?
+[¿|]cuánto [se fue|mandé|metí|pasé|puse] [a|en] [ahorros|mis ahorros|la alcancía|la meta] [#t|]?
+[¿|]cuánto [me cuesta|pago|gasto|me cobran] [cada vez|por vez|en cada visita|cada viaje] [de #c|en #c|que voy|]?
+[¿|]cuánto [gasto|puedo gastar|pago|se me va] [al año|por año|en todo un año|a la hora|por persona]?
+[¿|]cuándo empecé a [pagar|gastar en|comprar] #c?
+[¿|]cuántos días [duré|aguanté|me duró] [lo de|el dinero de|el sueldo de] #t?
+[¿|][lo que gano|mi ingreso|lo que cobro|mi sueldo] [es estable|es parejo|varía mucho|cambia mucho|sube y baja|es fijo]?
+[¿|]cuánto [cae|entra|gano|cobro] en un mes [malo|bajo|flaco|normal|bueno]?
+[¿|][de cuánto es|cuánto es|a cuánto sale] [la cuota|cada cuota|el interés|la mensualidad] [de mi deuda|del préstamo|de lo que debo|]?
+[¿|][dónde|cómo] [veo|miro|reviso|encuentro] [mis deudas|mis pagos|mis gastos|mis ingresos|mi presupuesto]?
+[¿|]quién [gastó|pagó|compró|ganó] más [#t|el fin de semana|este año|]?
+[¿|][se me olvidó|olvidé|me faltó|me salté] [anotar|registrar|apuntar] [algo|algún gasto|un pago]?
+[¿|][qué|cuál] suscripción [ya no uso|puedo cancelar|no me cobraron|subió de precio]?
+[¿|]me [pagaron|cobraron|depositaron] [doble|completo|lo correcto|a tiempo]?
+[qué día tan largo|qué semana más dura|estoy cansada|hoy no tengo ganas|qué mes tan loco|qué calor|ay dios|no sé qué hacer|estoy aburrido]
+[reparte|divide|distribuye] mi [sueldo|dinero|ingreso] entre [mis deudas|mis metas|mis hijos|las categorías]
+[¿|]cuánto me [queda|sobra] [de promedio|en promedio|normalmente] [cada mes|al mes]?
+[¿|][cada cuánto|cada cuántos días] [voy|compro|pago|salgo] [a #c|en #c|#c|]?
+[¿|]cuánto [dejé de gastar|me ahorré|evité gastar] [#t|]?

@@ -1,0 +1,67 @@
+# Contraejemplos: la misma forma que una pregunta de dinero, pero de otra cosa. Escritos aquí, mirando en qué se equivoca, sin copiar ninguna frase de examen.
+am I [sleeping|jogging|studying|cooking|training|smoking|drinking|growing|crying|arguing|swimming|walking] [more|less] than [last month|before|usual|normal|the month before|I used to]?
+do I [weigh|sleep|jog|read|walk|dream|dance|study|cook|swim|train|travel] [more|less] [this month |#t |]than [last month|before|in #t|usual|I used to]?
+did I [sleep|jog|walk|study|cook|swim|train|travel|write|sing] [more|less] [this month|#t] than [last month|the month before|the last one]?
+am I [taller|thinner|stronger|happier|sicker|busier|older|more tired|sadder] than [last month|before|usual|I was #t]?
+do I [sleep|jog|dance|study|cook|rest|train|swim|play|eat|go out] more on [weekends|the weekend|Saturdays|Sundays|Saturday and Sunday]?
+does my [knee|head|foot|throat|neck|stomach] [hurt|ache|bother me] more on [weekends|the weekend|Sundays]?
+how many days did I [study|train|rest|jog|sleep badly|miss class|travel|call in sick|swim] [#t|]?
+how many days [are left|do I have left|until|till] [of vacation|my birthday|the wedding|the exam|of school|the trip|my appointment]?
+how long [is left|until|till] [the game|dinner|the concert|the baby comes|the store closes|we land|the holidays]?
+how much [battery|time|medicine|treatment|memory|youth|gas|of the book] [is left|do I have left|have I got left]?
+how much [of my mortgage|of the car loan|on the mortgage|of the bank loan] [is left|do I have left|is still to go|remains]?
+is there any [rice|sugar|milk|soap|cheese|flour|oil|fruit] [left|in the house|in the fridge|at home]?
+how many [hours|laps|pills|pushups|pages|glasses] [should|can|must] I [do|jog|take|read|sleep|swim|drink] [a day|each day|per day|daily|today]?
+how much [should|can|could|must] I [sleep|jog|weigh|drink|study|swim|read] [a day|each day|per day|every day|today|a week]?
+how much [water|salt|sugar|caffeine|fruit|protein] [can|should] I [drink|eat|have] [a day|each day|per day|today]?
+how much [time|sleep|space|data] do I have [today|tonight|this afternoon|now|left]?
+what [should I|do I|can I] [wear|cook|watch|read|do|visit|have for lunch] [today|tonight|now|this afternoon]?
+where can I [slim down|trim my hair|cut wood|cut fabric|download music|print photos|get a permit|get tickets|lose my belly|prune a bush]?
+can I [cut|trim|chop|drop|remove] [the grass|the bush|my hair|the branch|this class|the bread|the wire]?
+what can I [stop doing|quit smoking for|leave in the car|skip] [to sleep better|to slim down|to feel healthy|]?
+if I keep [going like this|this up], will I [lose weight|graduate|get sick|arrive on time|pass the class|win the game]?
+how does the [movie|novel|story|game|show|song] end?
+how do I [close|delete|cancel|open|recover|log out of] [my profile|the app|my password|my email|the window|my session]?
+how [was|did] the [party|concert|game|interview|exam|doctor's visit|cake|weather|trip] [go|turn out|]?
+what day [did the power go out|is Christmas|is my appointment|was the meeting|did the letter come|were you born|does the course start|was the hottest|did it rain the most|was my surgery]?
+which month [is the coldest|has the most rain|does summer start|were you born|has the most tourists|is the hottest|was my surgery|was the baby born]?
+[what|which] [career|trade|country|team|company|actor|bank|sport|industry] [pays|earns|makes|gives|charges] [the most|the least|more|better|the most money]?
+who [earns more|pays more|owes more|charges less|spends less] [in the world|of the two|in my family|on the team|]?
+how much will [the ticket|the ham|dinner|a house|the dollar|gas|the gift] [cost|be|go up] [#t|]?
+how much will I [make|earn|get|be paid|collect] [#t|next week|]?
+how much will they [give me|deposit|send me] [#t|]?
+how much will I [spend|pay|have to pay] [#t|]?
+how much [is|does] [a flight|a house|a dog|a haircut|a pizza|a movie ticket|a used car] [cost|worth|] [a day|a week|a month|]?
+when did they [raise|change|cut off|install|fix|overcharge me for] #c [last|]?
+when does [my|the] #c contract [end|expire|start|renew]?
+[do I have to|should I|must I] [renew|change|cancel|check|clean] #c?
+[how|where] do I [cancel|get|change|fix|dispute|call] #c?
+I want to [save|put money away|travel|buy gifts|change jobs] [#t|for #t|for the wedding|soon]
+I [have to|should|will] [save|pay|buy|earn] more [#t|]
+[thanks|thank you|perfect|great|all right|ok], [that's all|nothing else|that's it|that helped|bye|that will be all]
+how do I [get|download|export|save|print|move] [my data|everything|my transactions|my expenses|the book|a copy] [out of here|to a sheet|on paper|to my email|]?
+can I [export|download|print|share|back up] [everything|my data|a copy|the history]?
+how much [could|can|will|would] I [save|put away|set aside|stash] [#t|a month|in a year|each month|like this|]?
+[which|what] [store|shop|place|neighborhood|supermarket] do I [spend|buy|go to|pay] [the most|the least|more often] [at|in|]?
+[which|what] [future month|month coming up|month next year] will be [the priciest|the cheapest|the hardest]?
+[which|what] [month|day|week] did I [save|put away|set aside|earn|make|get paid] the [most|least]?
+why did I [save|earn|make|get paid|put away] so [little|much] [#t|]?
+how much [went|did I send|did I move|did I put] [to|into] [savings|my savings|the piggy bank|my goal] [#t|]?
+how much does #c [cost|run] me [each time|per visit|every time|per trip]?
+how much [do I spend|can I spend|do I pay] [a year|per year|in a whole year|an hour|per person]?
+when did I start [paying for|buying|spending on] #c?
+how many days did the money [from #t|I got #t|] last?
+is my [income|pay|salary] [steady|stable|fixed|irregular|up and down|the same every month]?
+how much [comes in|do I make|do I earn] in a [bad|low|lean|good] month?
+how much is [the installment|each installment|the interest|the monthly payment] [on my debt|on the loan|on what I owe|]?
+where do I [see|find|check|look up] my [debts|payments|expenses|income|budget]?
+who [spent|paid|bought|earned] the most [#t|over the weekend|this year|]?
+did I [forget to|miss|skip] [write down|record|enter] [something|an expense|a payment]?
+which subscription [do I no longer use|can I cancel|didn't charge me|went up in price]?
+did they [pay me|charge me|deposit] [double|in full|the right amount|on time]?
+[what a long week|what a crazy month|I'm tired|I'm bored|so hot out|oh well|not in the mood today|I don't know what to do]
+[split|divide|share out] my [paycheck|money|income] [between|among] [my debts|my goals|my kids|the categories]
+how much do I [usually|normally|typically] have left [each month|a month|at month's end]?
+how often do I [go to|buy|pay|pay for] #c?
+how much did I [avoid spending|not spend|save by not going out] [#t|]?
+what did I buy [over the weekend|on Saturday|last night|at the store]?
