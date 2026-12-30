@@ -1,0 +1,5 @@
+T2-0033#1 | si partimos los gastos a la mitad, ¿cuánto me toca el mes pasado? | motor: Los gastos de el mes pasado suman C$12,273 entre los dos; a la mitad, te tocan C$6,136.50. → vigia · oido-5 · gasto · historia: Entiendo: «¿cuánto gasté el mes pasado?» En el mes pasado gastaste C$12,273 (11 gastos).
+T5-0041#1 | how much will come in in January? | motor: unknown → oido-5 · entro · hilo: I take it you mean: "how much came in in January?" Your book holds nothing from January 2026: it starts in June 2026. It's not that the figure is zero — the book doesn't 
+T5-0101#1 | how much will come in in January? | motor: unknown → oido-5 · entro · hilo: I take it you mean: "how much came in in January?" Your book holds nothing from January 2026: it starts in June 2026. It's not that the figure is zero — the book doesn't 
+T8-0034#1 | ¿qué pasó con mis gastos de agosto? | motor: unknown → oido-5 · porque · motor: Entiendo: «¿por qué gasté tanto en agosto?» En agosto de 2026 no tienes movimientos anotados: la lista sale vacía, y ese vacío también es la respuesta de tu libro.
+6224 turnos; cambian 4

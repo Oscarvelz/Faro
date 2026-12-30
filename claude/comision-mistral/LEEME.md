@@ -51,7 +51,9 @@ El oído se mete en 1 de 50 de fuera: «¿cuánto se paga de luz en promedio?».
 - «¿en qué gasté más en enero?» → «Este mes, tu mayor gasto es Transporte: $414». Da febrero.
 - «¿cuántas veces me pagaron en enero?» → «Este mes cobraste 5 veces, por $3,090 en total». La misma respuesta que para este mes.
 
-## Qué sigue
-El resto del pedido, con `TANDAS.md`: 1.400 frases en 7 tandas. El pedido 2 de la primera vuelta queda descartado por decisión de Oscar. Cuando el oído nuevo esté sellado hará falta un examen de otra mano, mejor de personas.
+## Tandas 2 a 7
+Moldes distintos: 92, 86, 92, 92, 94 y 90 %. Con muletilla, ninguna. Las 1.600 juntas: 87 % de moldes y 0,2 % rotas. **Sirven.** Quité 70, por estar ya en un examen o por la etiqueta. Con el resto se entrenó y examinó `../oido-6/`: acierta el doble que lo anterior, pero **no pasa**.
+
+El pedido 2 de la primera vuelta queda descartado por decisión de Oscar.
 
 **Licencia.** Large 4 no es Apache 2.0, como pedía el encargo. Lo hecho con Vibe va por las condiciones de Mistral, y no encontré en ellas límite para el texto. No pude leerlas en la fuente.

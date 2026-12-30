@@ -1,0 +1,55 @@
+# Repaso a mano de las etiquetas, antes de apartar. «clase | frase» la cambia de clase; «- | frase» la quita: pregunta otra cosa, o la llana perdería algo.
+- | ¿cuánto queda de lo del mercado?
+- | ¿me quedó plata de la semana?
+- | ¿me queda algo de lo que aparté?
+- | ¿me queda margen para un antojo?
+- | ¿qué resta de lo que puse para gastos?
+- | how much do I have after rent and groceries?
+- | can I still afford a night out?
+- | ¿me pasé de la raya este mes?
+siempre | am I trending above my usual spending?
+- | should I dispute a double charge?
+enque | ¿en qué se me fue la plata en enero?
+- | ¿cuántos rubros toqué en enero?
+- | ¿cuánto me generó el negocio en enero?
+- | what did my side gig pay me in january
+- | how much did the business bring in that month?
+- | was I swiping my card the whole month?
+- | hows my spending this month so far
+- | ¿en qué mes gasté menos, en julio o agosto?
+- | ¿qué mes del año pasado fue el más suave?
+- | ¿cuál de mis pagos fue el más bajo?
+- | ¿cuál mes me dejó más margen de sobra?
+- | which month left the most room to spare?
+- | which month gave my savings a break?
+- | ¿el sábado fue mi día más gastón?
+- | ¿qué día de la semana me costó más?
+- | which day of the week cost me most?
+- | que queda de mes para gastar
+- | cuanta semana queda hasta fin de mes
+- | ¿gasto sin mirar lo que tengo?
+siempre | ¿ando gastando más de la cuenta?
+- | ¿qué suscripción ya no aguanto?
+- | what subscription should get canceled?
+- | ¿qué rubro me está sangrando la plata?
+- | how much unpaid work am I sitting on?
+- | cuanto llevo ahorrado hasta la fecha
+- | how much have I saved up so far?
+- | how much do I have stashed away
+- | what's my total net worth right now?
+- | ¿cuánto es mi patrimonio completo?
+- | ¿cuánto ha juntado mi esfuerzo?
+- | ¿qué cuentas dejé pagadas hasta hoy?
+- | which bills have I already handled?
+- | where do I stand with my subscriptions?
+- | ¿pagué la mensualidad o se me pasó?
+falta | ¿qué tengo sin pagar todavía?
+falta | ¿ando al día con los recibos?
+falta | is everything paid off for this month?
+falta | am I behind on any bills right now?
+falta | is anything overdue on my end
+falta | did i miss any payments lately
+- | ¿cuánto va a marcar mi cuenta en febrero?
+- | how much will my account show in February?
+- | ¿cuánto tendré en la cuenta para las fiestas?
+- | what will my balance read in november

@@ -1,0 +1,1600 @@
+es | queda | ¿cuánto me queda para terminar el mes?
+es | queda | ¿me alcanza la plata hasta fin de mes?
+es | queda | Decime cuánto me queda del presupuesto.
+es | queda | ¿sabés si me queda algo de este mes?
+es | queda | Quiero ver cuánto me queda.
+es | queda | ¿qué tanto me sobra de este mes?
+es | queda | ¿me queda margen para un antojo?
+es | queda | ¿cuánto tengo todavía para gastar?
+es | queda | ¿andamos bien o ya no queda nada?
+es | queda | ¿cuánto me queda en el mes?
+es | queda | ¿sigo con plata este mes?
+es | queda | ¿me queda algo de lo que aparté?
+es | queda | ¿cuánto queda de lo del mercado?
+es | queda | ¿me quedó plata de la semana?
+es | queda | ¿cuánto me falta por gastar del mes?
+es | queda | ¿ya me quedé sin nada este mes?
+es | queda | ¿cuánto me queda si no gasto más?
+es | queda | ¿qué me sobra del presupuesto de este mes?
+es | queda | ¿me queda para llegar a fin de mes?
+es | queda | ¿cuánto tengo aún de este mes?
+es | queda | ¿qué resta de lo que puse para gastos?
+es | queda | ¿me queda suficiente para el resto del mes?
+es | queda | ¿cuánto me sobra si cierro el mes hoy?
+es | queda | ¿hay algo de presupuesto todavía o ya no?
+es | queda | ¿de cuánto dispongo hasta fin de mes?
+en | queda | how much is left in my budget?
+en | queda | Do I have enough to make it to payday?
+en | queda | what can I still spend this month?
+en | queda | Tell me what I've got left.
+en | queda | is there anything left of what I set aside?
+en | queda | how much room do I have left?
+en | queda | did I burn through my budget already?
+en | queda | what's my remaining balance?
+en | queda | am I close to running out this month?
+en | queda | how much is left for the rest of the month?
+en | queda | can I still afford a night out?
+en | queda | is my budget nearly gone?
+en | queda | how much do I have left, realistically?
+en | queda | do I have money left for the weekend?
+en | queda | what's left of this month's allowance?
+en | queda | am I out of money for the month?
+en | queda | how much can I still work with?
+en | queda | is there anything left after the bills?
+en | queda | how much do I have after rent and groceries?
+en | queda | what do I have left before the month ends?
+en | queda | did I overspend already or is there money left?
+en | queda | how much is still available to me?
+en | queda | Give me my remaining budget.
+en | queda | is there anything in the pot still?
+en | queda | do I still have wiggle room in my budget?
+es | compara | ¿gasté más este mes o el pasado?
+es | compara | ¿este mes me salió más caro?
+es | compara | ¿subieron mis gastos respecto al mes pasado?
+es | compara | ¿anduve gastando más que el mes anterior?
+es | compara | ¿cuál de los dos meses fue más caro para mí?
+es | compara | ¿me excedí comparado con el mes pasado?
+es | compara | ¿se me fue más plata este mes?
+es | compara | ¿vengo gastando más que hace un mes?
+es | compara | ¿cómo está mi gasto frente al mes anterior?
+es | compara | ¿bajaron mis gastos este mes?
+es | compara | ¿me porté mejor con la plata este mes?
+es | compara | ¿fue más liviano este mes que el pasado?
+es | compara | ¿me gasté más que en el mes anterior?
+es | compara | ¿hubo diferencia con el gasto del mes pasado?
+es | compara | ¿estoy gastando más que antes?
+es | compara | ¿me costó más vivir este mes?
+es | compara | ¿me pasé de la raya este mes?
+es | compara | ¿fue menor el gasto este mes?
+es | compara | ¿cómo me fue con los gastos contra el mes pasado?
+es | compara | ¿este mes gasté más o menos?
+es | compara | ¿qué tanto cambió mi gasto respecto al mes pasado?
+es | compara | ¿ando más gastador este mes?
+es | compara | ¿salió más caro el mes que corre?
+es | compara | ¿me fui de presupuesto comparado con el mes anterior?
+es | compara | ¿este mes o el anterior, cuál fue peor?
+en | compara | did this month cost me more than the last one?
+en | compara | was my spending higher this month?
+en | compara | am I spending more than last month?
+en | compara | how do my expenses compare with last month's?
+en | compara | did I go over what I spent before?
+en | compara | was this month pricier for me?
+en | compara | have my expenses gone up since last month?
+en | compara | did I spend less than the previous month?
+en | compara | which month was heavier on my wallet?
+en | compara | did I blow more money this month?
+en | compara | is my spending up or down from last month?
+en | compara | was last month cheaper than this one?
+en | compara | did I do better with money this month?
+en | compara | how does my spending stack up against last month?
+en | compara | am I trending above my usual spending?
+en | compara | did the numbers go up compared to before?
+en | compara | was I more of a spender this month?
+en | compara | did my expenses drop from the month before?
+en | compara | is this month worse than the last one money-wise?
+en | compara | have I been spending more lately than before?
+en | compara | did this month beat last month in spending?
+en | compara | was my outlay bigger than the previous month's?
+en | compara | did I tighten up compared to last month?
+en | compara | which of the two months did I spend more in?
+en | compara | was I cheaper this month than the one before?
+es | repetido | ¿me cobraron dos veces lo mismo?
+es | repetido | ¿hay un cobro repetido en mi cuenta?
+es | repetido | ¿se me cargó doble algún pago?
+es | repetido | ¿por qué aparece dos veces el mismo cargo?
+es | repetido | ¿me cobraron doble por error?
+es | repetido | ¿hay dos movimientos iguales este mes?
+es | repetido | ¿se me volvió a cobrar algo que ya pagué?
+es | repetido | ¿hay un pago que salió dos veces?
+es | repetido | ¿está duplicado algún cargo de este mes?
+es | repetido | ¿me cobraron dos veces el mismo día?
+es | repetido | ¿puedo ver si tengo cobros dobles?
+es | repetido | ¿se cargó dos veces el mismo monto?
+es | repetido | ¿hay algo cobrado por duplicado?
+es | repetido | ¿alguna compra se me cobró dos veces?
+es | repetido | ¿me aparece repetido un pago en el historial?
+es | repetido | ¿se equivocaron y me cobraron doble?
+es | repetido | ¿tengo cargos duplicados este mes?
+es | repetido | ¿qué cobro salió dos veces por error?
+es | repetido | ¿hay dos cargos idénticos en mi historial?
+es | repetido | ¿hay un error con un cobro doble?
+es | repetido | ¿se repitió algún cargo por un fallo?
+es | repetido | ¿me cobraron doble un pedido que ya había pagado?
+es | repetido | ¿aparece doble algún pago de este mes?
+es | repetido | ¿cuál de mis cobros salió repetido?
+es | repetido | ¿me hicieron un doble cargo sin querer?
+en | repetido | did I get charged twice for the same thing?
+en | repetido | is there a duplicate charge on my account?
+en | repetido | did any payment go through twice?
+en | repetido | why do I see the same charge two times?
+en | repetido | was I double-billed for anything?
+en | repetido | are there two identical payments this month?
+en | repetido | did something get charged twice by mistake?
+en | repetido | can you check my account for duplicate charges?
+en | repetido | did the same payment hit my account twice?
+en | repetido | is any charge on my list duplicated?
+en | repetido | did they charge me two times for one purchase?
+en | repetido | did a double charge slip in this month?
+en | repetido | did I pay the same thing twice without noticing?
+en | repetido | is there a repeated charge I should flag?
+en | repetido | did the app charge me twice for one order?
+en | repetido | any chance a payment posted two times?
+en | repetido | did I get billed double by error?
+en | repetido | which charge shows up twice?
+en | repetido | did a duplicate transaction sneak in?
+en | repetido | was the same amount taken out twice?
+en | repetido | did my card get charged two times today?
+en | repetido | is one of my payments showing double?
+en | repetido | did they bill me twice for the same service?
+en | repetido | should I dispute a double charge?
+en | repetido | did any store charge me twice by accident?
+es | fuera | ¿qué cocino con lo que hay en la nevera?
+es | fuera | ¿cuánto gana un maestro en Nicaragua?
+es | fuera | ¿me conviene pollo o carne hoy?
+es | fuera | ¿a qué hora cierra el super de la esquina?
+es | fuera | ¿va a llover esta tarde?
+es | fuera | ¿cuánto tarda el arroz en el microondas?
+es | fuera | ¿cómo se quita una mancha de aceite?
+es | fuera | ¿qué le regalo a mi mamá en su cumpleaños?
+es | fuera | ¿cuál es la capital de Honduras?
+es | fuera | ¿por qué el cielo sale rojo al atardecer?
+es | fuera | ¿me sirve hacer ejercicio antes de dormir?
+es | fuera | ¿qué tan lejos está el aeropuerto de aquí?
+es | fuera | ¿cuántas horas de sueño necesito?
+es | fuera | ¿se puede congelar el pan?
+es | fuera | ¿qué día juega la selección?
+es | fuera | ¿cómo pido un taxi desde la app?
+es | fuera | ¿qué hierbas sirven para el insomnio?
+es | fuera | ¿cuánto cuesta el pasaje del bus?
+es | fuera | ¿qué película me recomendás para hoy?
+es | fuera | ¿cómo se dice gracias en italiano?
+es | fuera | ¿hace mucho calor allá en la costa?
+es | fuera | ¿qué vacunas necesita un cachorro?
+es | fuera | ¿cuánto tiempo dura la comida en la nevera?
+es | fuera | ¿es bueno tomar agua con limón en ayunas?
+es | fuera | ¿qué puedo hacer con las sobras de ayer?
+en | fuera | what do I make for dinner with just eggs and rice?
+en | fuera | how much does a teacher make around here?
+en | fuera | do I need an umbrella today?
+en | fuera | what time do the shops shut on Sundays?
+en | fuera | any good podcast recommendations for my commute?
+en | fuera | how do I get gum out of carpet?
+en | fuera | what should I bring to a potluck?
+en | fuera | how do you know when an avocado is ripe?
+en | fuera | what's the capital of Portugal?
+en | fuera | why do cats knead blankets?
+en | fuera | should I stretch before going for a run?
+en | fuera | is there a pharmacy open near me?
+en | fuera | how much water should I drink in a day?
+en | fuera | do eggs really need to be refrigerated?
+en | fuera | when do the clocks change this year?
+en | fuera | what's the fastest way to renew my passport?
+en | fuera | what's a home remedy for hiccups?
+en | fuera | how much does a haircut usually run?
+en | fuera | anything good on streaming this weekend?
+en | fuera | how do you say thank you in Japanese?
+en | fuera | is the pollen bad today?
+en | fuera | why do dogs eat grass?
+en | fuera | how long is leftover pizza good for?
+en | fuera | does honey ever go bad?
+en | fuera | any easy recipes for a busy weeknight?
+es | gasto | ¿en qué se me fue la plata en enero?
+es | gasto | ¿cuánto desembolsé el mes pasado?
+es | gasto | ¿qué tanto gasté en enero?
+es | gasto | ¿cuál fue mi egreso de este mes?
+es | gasto | necesito ver cuanto gaste en enero
+es | gasto | ¿cuánta plata se me fue en enero?
+es | gasto | ¿me gasté mucho en el mes de enero?
+es | gasto | ¿qué salida de dinero tuve en enero?
+es | gasto | cuanto gaste en enero
+es | gasto | ¿sabés cuánto gastamos en enero?
+es | gasto | ¿cuánto me salió enero en total?
+es | gasto | ¿cuánto fue el gasto de enero?
+es | gasto | ¿qué monto gasté en el primer mes del año?
+es | gasto | cuanto llevo gastado este mes
+es | gasto | ¿cuánto gasté en todo enero?
+es | gasto | Dame el total de lo que gasté en enero.
+es | gasto | ¿cuánto dinero se fue en enero?
+es | gasto | ¿qué total gasté en el mes de enero?
+es | gasto | ¿cuánto me gasté en el mes de enero?
+es | gasto | cuanta plata gaste en enero
+es | gasto | ¿cuál fue mi total de gastos de enero?
+es | gasto | ¿se me fue mucha plata en enero?
+es | gasto | ¿cuánto gasté durante enero entero?
+es | gasto | en enero cuanto gaste en total
+es | gasto | ¿qué tanto dinero se me fue el mes de enero?
+en | gasto | how much did January cost me overall?
+en | gasto | what did I spend last month?
+en | gasto | how much money went out in January?
+en | gasto | what was my outlay for January?
+en | gasto | i need to see what i spent in january
+en | gasto | how much did I shell out in January?
+en | gasto | what did January set me back?
+en | gasto | how much went out of my pocket last month?
+en | gasto | tell me my total spending for January.
+en | gasto | did i spend a lot in january
+en | gasto | what were my expenses in the first month?
+en | gasto | how much did I burn in January?
+en | gasto | whats the damage for january
+en | gasto | how much did we spend in January?
+en | gasto | give me my January total.
+en | gasto | what did I drop on expenses in January?
+en | gasto | how much money did I go through in January?
+en | gasto | hows my spending this month so far
+en | gasto | how much did that month cost me?
+en | gasto | what did I pay out in January altogether?
+en | gasto | any idea what i spent in january
+en | gasto | how much did I spend over the whole month?
+en | gasto | what did my spending add up to in January?
+en | gasto | what did I lay out in January?
+en | gasto | what did I spend, all of January?
+es | entro | ¿cuánto dinero me entró en enero?
+es | entro | ¿qué ingreso tuve en el mes de enero?
+es | entro | ¿cuánta plata me cayó en enero?
+es | entro | ¿cuánto me depositaron en enero?
+es | entro | ¿qué entró a mi cuenta en enero?
+es | entro | cuanto me entro de plata en enero
+es | entro | ¿de cuánto fueron mis entradas de enero?
+es | entro | ¿cuánto cobré en el mes de enero?
+es | entro | ¿qué monto ingresó en el mes de enero?
+es | entro | cuanto me llego en enero en total
+es | entro | ¿qué tanto dinero entró en enero?
+es | entro | ¿cuánto me pagaron el mes de enero?
+es | entro | ¿cuál fue mi entrada de enero?
+es | entro | ¿cuánto sumaron mis ingresos de enero?
+es | entro | me entro buena plata en enero
+es | entro | ¿qué recibí de dinero en enero?
+es | entro | cuanto dinero me llego el mes pasado
+es | entro | ¿cuánto hubo de entradas en enero?
+es | entro | ¿cuánto me acreditaron este mes?
+es | entro | ¿qué entró en total durante enero?
+es | entro | ¿cuánto junté entre todas las entradas de enero?
+es | entro | ¿cuánto me generó el negocio en enero?
+es | entro | ¿cuánta lana entró en enero?
+es | entro | ¿cuánto fue lo que entró en enero?
+es | entro | cuanto ingreso tuve en enero
+en | entro | how much money came in during January?
+en | entro | what did I earn in January?
+en | entro | what landed in my account in January?
+en | entro | how much did I get paid in January?
+en | entro | what income did i have last month
+en | entro | how much hit my account in January?
+en | entro | what came into my pocket in January?
+en | entro | how much did I bring in over January?
+en | entro | what were my earnings for the first month?
+en | entro | did decent money come in during january
+en | entro | how much did people pay me in January?
+en | entro | what did I manage to collect in January?
+en | entro | how much did the business bring in that month?
+en | entro | what did my income look like in january
+en | entro | how much money reached me in January?
+en | entro | what did I receive money-wise in January?
+en | entro | how much flowed in during January?
+en | entro | what did I make in the month of January?
+en | entro | how much got deposited in january
+en | entro | what were my inflows for January?
+en | entro | how much did I pull in back in January?
+en | entro | what did my side gig pay me in january
+en | entro | how much arrived in my account in January?
+en | entro | what was deposited into my account for January?
+en | entro | how much did I take home in January?
+es | gastos | ¿cuántas veces gasté en enero?
+es | gastos | ¿qué cantidad de gastos tuve en enero?
+es | gastos | ¿cuántos pagos salieron en enero?
+es | gastos | ¿cuántas compras hice el mes pasado?
+es | gastos | ¿cuántos movimientos de salida hubo en enero?
+es | gastos | cuantos gastos registre en enero
+es | gastos | ¿cuántos desembolsos hice en enero?
+es | gastos | ¿cuántas salidas de dinero tuve en enero?
+es | gastos | ¿cuántas veces saqué la billetera en enero?
+es | gastos | ¿cuántos cargos me hicieron en enero?
+es | gastos | cuantos gastos llevo este mes
+es | gastos | ¿en cuántas cosas gasté en enero?
+es | gastos | ¿cuántos pagos hice en el mes de enero?
+es | gastos | cuantas compras hice en enero
+es | gastos | ¿cuántos gastos se me juntaron en enero?
+es | gastos | ¿cuántas transacciones de gasto hubo en enero?
+es | gastos | cuantas veces pague algo en enero
+es | gastos | ¿cuántos egresos tuve en enero?
+es | gastos | ¿cuántos gastos sumé en enero en total?
+es | gastos | ¿cuántas veces me gasté plata en enero?
+es | gastos | ¿cuántos rubros toqué en enero?
+es | gastos | ¿cuántos gastos hubo en total este mes?
+es | gastos | ¿cuántas operaciones de gasto hice en enero?
+es | gastos | cuantos movimientos hice en total en enero
+es | gastos | ¿cuántos gastos anoté en total en enero?
+en | gastos | how many times did I spend in January?
+en | gastos | what was my count of expenses in january
+en | gastos | how many purchases did I make last month?
+en | gastos | how many payments went out in January?
+en | gastos | how many transactions did I log in January?
+en | gastos | how many times did I pull out my wallet in January?
+en | gastos | what number of charges hit me in January?
+en | gastos | how many debits did i have in january
+en | gastos | how many times did I buy something in January?
+en | gastos | did I make a lot of little purchases in January?
+en | gastos | how many outgoing transactions were there in January?
+en | gastos | how many expenses showed up in january
+en | gastos | how many times did I pay for stuff in January?
+en | gastos | what was my tally of expenses for January?
+en | gastos | how many shopping trips did I make in January?
+en | gastos | how many things did I buy in January?
+en | gastos | how many charges came through in January?
+en | gastos | how many separate purchases was that in January?
+en | gastos | how many times did money leave in january
+en | gastos | how many expense entries do I have for January?
+en | gastos | was I swiping my card the whole month?
+en | gastos | how many payouts happened in January?
+en | gastos | how many line items did I rack up in January?
+en | gastos | how often did i spend in january
+en | gastos | how many receipts did I pile up in January?
+es | fuera | a cuanto esta el dolar hoy
+es | fuera | ¿cuánto cuesta un vuelo a Madrid?
+es | fuera | ¿cuánto gana un enfermero al mes?
+es | fuera | ¿cuántos días tiene febrero en año bisiesto?
+es | fuera | ¿cuánto dura un trimestre en meses?
+es | fuera | que mes tiene menos dias
+es | fuera | ¿cuánto cobran por una consulta médica?
+es | fuera | ¿a qué hora abre el banco los sábados?
+es | fuera | ¿cuánto cuesta la universidad por año?
+es | fuera | ¿cuántos años tiene un lustro?
+es | fuera | ¿cuánto se paga de luz en promedio?
+es | fuera | como abro una cuenta de ahorros
+es | fuera | ¿cuánto tarda una transferencia entre bancos?
+es | fuera | ¿qué hago si se me moja el celular?
+es | fuera | ¿cómo se cocina un huevo duro?
+es | fuera | ¿me recomendás una serie para el fin de semana?
+es | fuera | ¿cómo le digo a mi jefa que necesito vacaciones?
+es | fuera | ¿qué puedo regalar para un bautizo?
+es | fuera | por que me da hipo despues de comer
+es | fuera | ¿cómo organizo mi tiempo para estudiar?
+es | fuera | ¿se puede entrenar en casa sin pesas?
+es | fuera | ¿qué tan seguido debo lavar las sábanas?
+es | fuera | ¿cómo quito el olor a humedad de un cuarto?
+es | fuera | que plantas aguantan poco riego
+es | fuera | ¿cómo sé si la carne se echó a perder?
+en | fuera | how much does a flight to London cost?
+en | fuera | what's the minimum wage for servers here?
+en | fuera | how many days does a leap year have
+en | fuera | when do banks close on Good Friday?
+en | fuera | how much is a gallon of gas right now
+en | fuera | how long does a wire transfer usually take?
+en | fuera | what's the interest rate on savings accounts these days?
+en | fuera | how much do plumbers charge per hour?
+en | fuera | what day does daylight saving end this year?
+en | fuera | how many weeks are in a typical month?
+en | fuera | what does a passport renewal cost these days?
+en | fuera | how much should I tip a cab driver?
+en | fuera | when is the next long weekend
+en | fuera | how do I keep my phone battery from dying so fast?
+en | fuera | what's a good way to get rid of hiccups?
+en | fuera | any tips for asking my boss for time off?
+en | fuera | how often should I wash my sheets?
+en | fuera | what can I plant in a shady garden?
+en | fuera | how do I get smell out of a fridge?
+en | fuera | what should i do if my dog ate chocolate
+en | fuera | how do I stop procrastinating at night?
+en | fuera | what's a fun board game for two people?
+en | fuera | how do i fold a fitted sheet
+en | fuera | is it cheaper to buy bread or bake it?
+en | fuera | what's the best way to reheat pizza?
+es | fuente-mayor | ¿de cuál fuente me llegó más plata este mes?
+es | fuente-mayor | ¿qué trabajo me dejó más ganancia?
+es | fuente-mayor | ¿cuál de mis entradas fue la más jugosa?
+es | fuente-mayor | ¿de dónde me vino el mayor dinero?
+es | fuente-mayor | que entrada me dio mas este mes
+es | fuente-mayor | ¿qué cliente me pagó mejor?
+es | fuente-mayor | ¿cuál de mis changas rindió más?
+es | fuente-mayor | ¿mi sueldo o las ventas, qué trajo más plata?
+es | fuente-mayor | ¿de qué lado entró la plata más fuerte?
+es | fuente-mayor | que fuente de dinero fue la ganadora
+es | fuente-mayor | ¿qué rubro me llenó más el bolsillo?
+es | fuente-mayor | cual ingreso fue el pilar de este mes
+es | fuente-mayor | ¿de qué lado salió el grueso de mi dinero?
+es | fuente-mayor | ¿qué entrada dejó el resto atrás?
+es | fuente-mayor | ¿qué me dio más: el alquiler o la venta?
+es | fuente-mayor | ¿cuál fuente pesó más en mis entradas?
+es | fuente-mayor | dime cual entrada gano este mes
+es | fuente-mayor | ¿qué negocio me trajo el mayor ingreso?
+es | fuente-mayor | ¿de qué actividad vino la mayor parte?
+es | fuente-mayor | ¿qué entrada se llevó la mayor tajada?
+es | fuente-mayor | ¿quién me pagó más este mes?
+es | fuente-mayor | ¿qué fuente empujó mis números hacia arriba?
+es | fuente-mayor | ¿cuál entrada dominó mis ingresos del mes?
+es | fuente-mayor | de donde me vino mas plata este mes
+es | fuente-mayor | ¿qué lado me dio el mayor empuje?
+en | fuente-mayor | which of my income streams paid the most this month?
+en | fuente-mayor | what earned me the biggest chunk?
+en | fuente-mayor | which source brought in the most money?
+en | fuente-mayor | what brought in the biggest haul
+en | fuente-mayor | where did the bulk of my money come from?
+en | fuente-mayor | which client paid me best?
+en | fuente-mayor | did my paycheck or my side gig win this month?
+en | fuente-mayor | what filled my pockets the most
+en | fuente-mayor | which stream carried the month?
+en | fuente-mayor | what brought in the most bacon?
+en | fuente-mayor | which of my gigs paid off the most?
+en | fuente-mayor | what was the biggest contributor to my income?
+en | fuente-mayor | which source lifted my numbers the most
+en | fuente-mayor | what income source topped the rest?
+en | fuente-mayor | where did my strongest money come from?
+en | fuente-mayor | which entry dominated my earnings?
+en | fuente-mayor | what side of things brought the most in?
+en | fuente-mayor | which paycheck was fattest
+en | fuente-mayor | what did I make the most from?
+en | fuente-mayor | which source did the heavy lifting this month?
+en | fuente-mayor | what stream was the real workhorse?
+en | fuente-mayor | which of my incomes took the crown
+en | fuente-mayor | what pulled in the biggest share?
+en | fuente-mayor | which source was my bread and butter?
+en | fuente-mayor | what earned me the lion's share?
+es | fuente-menor | ¿cuál de mis entradas salió floja?
+es | fuente-menor | ¿qué fuente me aportó menos este mes?
+es | fuente-menor | ¿de dónde me vino menos plata?
+es | fuente-menor | ¿qué entrada fue de las que casi no se sienten?
+es | fuente-menor | cual fue mi entrada mas chica
+es | fuente-menor | ¿qué changa casi no me dejó ganancia?
+es | fuente-menor | ¿cuál fuente fue la de a pie este mes?
+es | fuente-menor | ¿qué ingreso se quedó con el último lugar?
+es | fuente-menor | ¿cuál de mis pagos fue el más bajo?
+es | fuente-menor | ¿qué entrada apenas movió la aguja?
+es | fuente-menor | de que lado casi no entro nada
+es | fuente-menor | ¿cuál fuente fue la más modesta del mes?
+es | fuente-menor | ¿qué rubro me dio lo más chico?
+es | fuente-menor | ¿cuál entrada fue la más flaca?
+es | fuente-menor | ¿qué fuente quedó en el fondo de la lista?
+es | fuente-menor | ¿cuál de mis entradas fue de relleno?
+es | fuente-menor | cual ingreso me dejo menos este mes
+es | fuente-menor | ¿qué me aportó lo más mínimo este mes?
+es | fuente-menor | cual entrada apenas hizo peso
+es | fuente-menor | ¿de dónde saqué la parte más chica de mi plata?
+es | fuente-menor | ¿qué fuente fue el patito feo de mis entradas?
+es | fuente-menor | ¿cuál ingreso se perdió entre los demás?
+es | fuente-menor | ¿qué lado me dio la migaja?
+es | fuente-menor | que entrada fue la mas pequeña
+es | fuente-menor | ¿cuál de mis fuentes fue la menos rentable?
+en | fuente-menor | which of my income streams was the weakest?
+en | fuente-menor | what brought in the least this month?
+en | fuente-menor | which source barely moved the needle?
+en | fuente-menor | where did the smallest trickle come from?
+en | fuente-menor | what was my smallest earner
+en | fuente-menor | which gig paid me the least?
+en | fuente-menor | which income came in dead last?
+en | fuente-menor | what source was barely worth mentioning?
+en | fuente-menor | which of my earnings was the runt of the litter
+en | fuente-menor | what did I make the tiniest bit from?
+en | fuente-menor | which stream trickled in the least?
+en | fuente-menor | what was the most modest of my incomes?
+en | fuente-menor | which paycheck was the thinnest
+en | fuente-menor | what income source barely counted?
+en | fuente-menor | which side of my money was the smallest?
+en | fuente-menor | what earned me next to nothing?
+en | fuente-menor | which entry finished at the bottom?
+en | fuente-menor | what stream was just pocket change
+en | fuente-menor | which source was the ugly duckling of my income?
+en | fuente-menor | what was my lowest-paying source?
+en | fuente-menor | which income got lost among the others?
+en | fuente-menor | what trickle was the smallest of them all?
+en | fuente-menor | which of my streams was least profitable?
+en | fuente-menor | what came in at the bottom of the pile
+en | fuente-menor | which earning could I barely notice?
+es | mes-barato | ¿qué mes me salió más barato este año?
+es | mes-barato | ¿en cuál mes me cuidé más con la plata?
+es | mes-barato | ¿cuál fue mi mes más económico?
+es | mes-barato | ¿qué mes apenas movió mi bolsillo?
+es | mes-barato | en que mes gaste menos
+es | mes-barato | ¿cuál mes se llevó el premio de ahorro?
+es | mes-barato | ¿en qué época del año gasté poquito?
+es | mes-barato | ¿qué mes fue el más suave para mi cartera?
+es | mes-barato | cual mes me dejo respirar financieramente
+es | mes-barato | ¿en qué mes se me fue la menor plata?
+es | mes-barato | ¿qué mes fue el de gasto más bajo?
+es | mes-barato | ¿cuál fue el mes liviano de mi año?
+es | mes-barato | ¿qué mes apenas sentí el gasto?
+es | mes-barato | ¿en qué mes anduve con el freno puesto?
+es | mes-barato | cual mes me costo menos
+es | mes-barato | ¿qué mes me trató mejor el bolsillo?
+es | mes-barato | ¿cuál mes ganó como el más barato?
+es | mes-barato | ¿en qué mes gasté menos, en julio o agosto?
+es | mes-barato | ¿qué mes del año pasado fue el más suave?
+es | mes-barato | ¿cuál mes me dejó más margen de sobra?
+es | mes-barato | en que mes apenas hubo egresos
+es | mes-barato | ¿qué mes se me hizo el más ligero?
+es | mes-barato | ¿cuál fue mi temporada de menos gasto?
+es | mes-barato | cual mes salio mas barato
+es | mes-barato | ¿en qué mes apenas se movieron mis cuentas?
+en | mes-barato | which month was kindest to my wallet this year?
+en | mes-barato | when did I spend the least?
+en | mes-barato | what was my cheapest month
+en | mes-barato | which month barely dented my budget?
+en | mes-barato | which month was the lightest on spending?
+en | mes-barato | in which month was I most careful with money?
+en | mes-barato | what month did I keep the tightest belt?
+en | mes-barato | which month gave my savings a break?
+en | mes-barato | when was my spending at its lowest?
+en | mes-barato | which month was easiest on the pocket?
+en | mes-barato | what was my most frugal month
+en | mes-barato | which month did I barely feel the expenses?
+en | mes-barato | when did my account take the smallest hit?
+en | mes-barato | which month had the smallest outflow
+en | mes-barato | what month was my wallet's best friend?
+en | mes-barato | which month did I coast through financially?
+en | mes-barato | when did I barely spend anything at all?
+en | mes-barato | which month wins as the cheapest one
+en | mes-barato | what was my low-spend month this year?
+en | mes-barato | in which month did I hold back the most?
+en | mes-barato | which month left the most room to spare?
+en | mes-barato | what month barely moved the needle on expenses?
+en | mes-barato | when was the lightest month money-wise?
+en | mes-barato | which month was my thriftiest
+en | mes-barato | what month of the year goes easiest on me?
+es | fuera | ¿cuánto vale un billete de lotería?
+es | fuera | ¿a qué hora cierra la bolsa de valores?
+es | fuera | ¿cuánto cuesta el metro en España?
+es | fuera | cuantos minutos tiene un dia completo
+es | fuera | ¿cuánto dura un año fiscal?
+es | fuera | que porcentaje cobran los bancos por cambiar divisas
+es | fuera | ¿cuánto le pagan a un panadero al mes?
+es | fuera | ¿cómo se calcula el IVA de una compra?
+es | fuera | ¿cuántos años faltan para el próximo mundial?
+es | fuera | a como anda el oro hoy
+es | fuera | ¿cuánto cuesta enviar un paquete al extranjero?
+es | fuera | ¿cuándo empieza el próximo trimestre fiscal?
+es | fuera | ¿cuánto se ahorra con un plan de pensiones?
+es | fuera | como le hago para que no se me queme el arroz
+es | fuera | ¿qué puedo hacer con mis hijos un domingo?
+es | fuera | ¿cómo se cura el mal de altura?
+es | fuera | ¿me conviene comprar un carro usado o nuevo?
+es | fuera | ¿cómo pongo un recordatorio en el celular?
+es | fuera | ¿qué significa soñar con agua?
+es | fuera | como se aprende a silbar
+es | fuera | ¿qué necesitan los niños para el regreso a clases?
+es | fuera | ¿cómo se pela un mango sin ensuciarse?
+es | fuera | ¿por qué se cae el pelo en otoño?
+es | fuera | ¿cómo se hace un nudo de corbata?
+es | fuera | ¿qué ejercicio es bueno para el dolor de espalda?
+en | fuera | how much does a lottery ticket cost?
+en | fuera | what time does the stock market open?
+en | fuera | how much is a bus pass in London?
+en | fuera | how many minutes are in a full day
+en | fuera | how long is a fiscal year exactly?
+en | fuera | what do banks charge for currency exchange?
+en | fuera | what does a baker make in a month?
+en | fuera | how is sales tax calculated on a purchase?
+en | fuera | how many years until the next World Cup?
+en | fuera | whats gold going for right now
+en | fuera | how much does it cost to ship a package abroad?
+en | fuera | when does the next tax season start?
+en | fuera | how much does a retirement plan save you?
+en | fuera | how do I keep rice from burning?
+en | fuera | what can I do with my kids on a Sunday?
+en | fuera | how do you treat altitude sickness?
+en | fuera | should I buy a used or new car?
+en | fuera | how do I set a reminder on my phone?
+en | fuera | what does it mean to dream about water?
+en | fuera | how do you learn to whistle
+en | fuera | what do kids need for back to school?
+en | fuera | how do you peel a mango without making a mess?
+en | fuera | why does hair fall out in autumn?
+en | fuera | how do I tie a tie knot?
+en | fuera | what exercise helps with back pain?
+es | dia-caro | ¿qué día se me fue el mayor dineral?
+es | dia-caro | ¿cuál fue mi día más caro del mes?
+es | dia-caro | ¿qué fecha me rompió el bolsillo?
+es | dia-caro | ¿en qué día hice el gasto más grande?
+es | dia-caro | que dia me salio mas caro
+es | dia-caro | ¿cuándo fue que gasté como loco?
+es | dia-caro | ¿qué día pegué el desembolso más pesado?
+es | dia-caro | ¿qué jornada se llevó la mayor parte?
+es | dia-caro | ¿el sábado fue mi día más gastón?
+es | dia-caro | ¿qué día de la semana me costó más?
+es | dia-caro | cuando salio el pago mas fuerte
+es | dia-caro | ¿qué día no me puse límites?
+es | dia-caro | ¿cuál fecha quedó con el récord de gasto?
+es | dia-caro | ¿qué día se me dispararon las salidas?
+es | dia-caro | cual dia gaste mas este mes
+es | dia-caro | ¿cuándo metí la pata con la plata?
+es | dia-caro | ¿qué día anduve sin freno con las compras?
+es | dia-caro | ¿cuál fue la jornada más pesada para mi cuenta?
+es | dia-caro | ¿qué día del mes piqué el punto más alto?
+es | dia-caro | ¿cuándo hice la compra más grande?
+es | dia-caro | que dia me dolio la cartera
+es | dia-caro | ¿qué fecha se lleva el premio al gasto?
+es | dia-caro | en que dia me fui al maximo
+es | dia-caro | ¿cuál día quedó marcado en rojo?
+es | dia-caro | ¿qué día tuve el pico de egresos?
+en | dia-caro | which day drained my account the most?
+en | dia-caro | what was my priciest day this month?
+en | dia-caro | when did I go on my biggest spree?
+en | dia-caro | which date hit my wallet hardest?
+en | dia-caro | what day did I splurge the most
+en | dia-caro | which day of the week cost me most?
+en | dia-caro | when did I do my biggest damage?
+en | dia-caro | what day was the most expensive one?
+en | dia-caro | which day took the biggest bite out of my budget?
+en | dia-caro | when did my spending peak
+en | dia-caro | what date broke the record for spending
+en | dia-caro | which day did I throw caution to the wind?
+en | dia-caro | what was the most painful day for my account?
+en | dia-caro | when did I max out a whole day of spending?
+en | dia-caro | which day left the biggest dent?
+en | dia-caro | what day did I burn through the most
+en | dia-caro | when did my wallet take the biggest hit?
+en | dia-caro | which date do I regret the most money-wise?
+en | dia-caro | what day did the floodgates open?
+en | dia-caro | which day stands out as the big spender day?
+en | dia-caro | when did I drop the most in one go?
+en | dia-caro | what was my most expensive day overall
+en | dia-caro | which day of the month was the killer?
+en | dia-caro | when did I go overboard with shopping?
+en | dia-caro | which day emptied my pockets the fastest?
+es | media-dia | ¿cuánto me sale cada día en promedio?
+es | media-dia | ¿qué tanto se me va por día?
+es | media-dia | ¿cuál es mi gasto diario promedio?
+es | media-dia | ¿a cuánto asciende lo que gasto a diario?
+es | media-dia | cuanto gasto en un dia normal
+es | media-dia | ¿cuánto me cuesta el día a día?
+es | media-dia | ¿qué promedio diario llevo con los gastos?
+es | media-dia | ¿de cuánto es mi día típico?
+es | media-dia | ¿cuánta plata me fumó un día cualquiera?
+es | media-dia | ¿cuál es la media de lo que desembolso al día?
+es | media-dia | ¿cuánto gasto en una jornada normal?
+es | media-dia | ¿qué tanto dinero se me escapa a diario?
+es | media-dia | en promedio cuanto gasto por dia
+es | media-dia | ¿cuánto me sale vivir un día?
+es | media-dia | ¿cuál es mi promedio de egresos diarios?
+es | media-dia | ¿qué tanto se me va en un día de esos?
+es | media-dia | ¿a cuánto me sale el promedio por jornada?
+es | media-dia | ¿cuánto se me va de media al día?
+es | media-dia | cuanto me gasto en un dia comun
+es | media-dia | ¿cuál es el gasto típico de mis días?
+es | media-dia | ¿cuánto gasto si promedias mis días?
+es | media-dia | cuanta plata se lleva un dia mio
+es | media-dia | ¿de cuánto es mi día promedio de gasto?
+es | media-dia | ¿qué sale a diario de mi bolsillo?
+es | media-dia | cual es mi dia promedio en gastos
+en | media-dia | what does my daily average look like?
+en | media-dia | how much does an average day cost me?
+en | media-dia | what do I typically spend per day?
+en | media-dia | what does my usual day cost me?
+en | media-dia | how much do I lay out on a normal day?
+en | media-dia | what's my typical daily burn?
+en | media-dia | how much does a day eat up on average?
+en | media-dia | what am I averaging per day
+en | media-dia | if you average my days, what comes out?
+en | media-dia | how much goes out daily, on average?
+en | media-dia | whats the daily damage roughly
+en | media-dia | how much do I spend in one usual day?
+en | media-dia | what does my average day look like money-wise?
+en | media-dia | how much does each of my days cost me?
+en | media-dia | whats my mean daily outlay
+en | media-dia | how much do I go through in a day typically?
+en | media-dia | what do I spend on a random day?
+en | media-dia | how much would a typical day set me back?
+en | media-dia | whats my everyday spending average
+en | media-dia | per day, what am I spending on average?
+en | media-dia | how much does daily life cost me?
+en | media-dia | what's the usual outflow for one day?
+en | media-dia | on a given day, how much do I spend?
+en | media-dia | what do my days average out to
+en | media-dia | how much do I burn in a normal day?
+es | media-semana | ¿cuánto me sale la semana en promedio?
+es | media-semana | ¿qué tanto se me va cada semana?
+es | media-semana | ¿cuál es mi gasto promedio por semana?
+es | media-semana | ¿cuánto gasto en una semana corriente?
+es | media-semana | cuanto gasto en la semana comun
+es | media-semana | ¿qué promedio semanal llevo?
+es | media-semana | ¿cuánta plata se me va en siete días?
+es | media-semana | ¿cuál es la media de mis egresos semanales?
+es | media-semana | cuanto me cuesta la semana
+es | media-semana | ¿qué sale a la semana de mi bolsillo?
+es | media-semana | ¿cuánto desembolso por semana, de promedio?
+es | media-semana | ¿de cuánto es mi semana típica?
+es | media-semana | ¿cuánto me gasto en una semana cualquiera?
+es | media-semana | ¿qué tanto se me escapa a la semana?
+es | media-semana | cual es mi promedio por semana
+es | media-semana | ¿cuánto se me va de media cada semana?
+es | media-semana | ¿a cuánto asciende mi semana promedio?
+es | media-semana | ¿cuánto gasto si promedio mis semanas?
+es | media-semana | ¿qué tanto dinero consume una semana mía?
+es | media-semana | cuanto me sale normalmente la semana
+es | media-semana | ¿cuál es el promedio de mis semanas?
+es | media-semana | en cuanto me sale vivir la semana
+es | media-semana | ¿qué promedio de gasto tengo cada siete días?
+es | media-semana | ¿cuánta plata se lleva una semana mía?
+es | media-semana | ¿qué sale semanal de mi bolsillo?
+en | media-semana | whats my weekly average
+en | media-semana | how much does a typical week cost me?
+en | media-semana | what do I spend in a normal week?
+en | media-semana | how much goes out each week on average
+en | media-semana | what's my average weekly outlay?
+en | media-semana | how much do I burn through in a week?
+en | media-semana | what does one week of my life cost?
+en | media-semana | how much do my weeks usually run me?
+en | media-semana | what am I averaging each week
+en | media-semana | if I average my weeks, what do I get?
+en | media-semana | how much does a seven-day stretch cost me?
+en | media-semana | what's my spending like week to week?
+en | media-semana | how much do I lay out over a week?
+en | media-semana | whats the damage per week roughly
+en | media-semana | how much does an ordinary week run me?
+en | media-semana | what do I typically spend over seven days?
+en | media-semana | how much seeps out of my account each week?
+en | media-semana | whats my mean weekly spend
+en | media-semana | how much would a usual week set me back?
+en | media-semana | what does the average week look like money-wise?
+en | media-semana | each week what am i spending on average
+en | media-semana | how much do I typically go through in a week?
+en | media-semana | what's the usual outflow over a week?
+en | media-semana | over a given week, how much do I spend?
+en | media-semana | what do my weeks usually average
+es | fuera | ¿cuánto cuesta un kilo de café en el mercado?
+es | fuera | a que hora cierra el correo los sabados
+es | fuera | ¿cuánto gana un policía recién empezado?
+es | fuera | ¿cuántas semanas de vacaciones tiene un maestro?
+es | fuera | ¿cuánto cuesta alquilar un cuarto en la ciudad?
+es | fuera | que es un deposito a plazo fijo
+es | fuera | ¿cuánto tarda en llegar una tarjeta nueva?
+es | fuera | ¿cuánto cobran de comisión los cajeros automáticos?
+es | fuera | ¿cuándo vence el carnet este año?
+es | fuera | ¿cuánto cuesta cambiar una llanta?
+es | fuera | que bancos abren los domingos
+es | fuera | ¿cuánto dura un semestre en la universidad?
+es | fuera | a cuanto esta el cambio del euro
+es | fuera | ¿cómo se hace un ceviche de pescado?
+es | fuera | ¿qué necesito para armar una mesa de madera?
+es | fuera | ¿me conviene podar los rosales en invierno?
+es | fuera | ¿cómo se quita el óxido de una reja?
+es | fuera | ¿qué puedo hacer si me duele la muela?
+es | fuera | ¿cómo se entrena un perro para que no jale?
+es | fuera | ¿qué tan difícil es aprender a nadar de adulto?
+es | fuera | ¿cómo se pinta una pared sin brochazos?
+es | fuera | ¿qué hago si se me tranca la cerradura?
+es | fuera | ¿cómo se elige un buen melón?
+es | fuera | por que me zumban los oidos
+es | fuera | ¿qué significa cuando el gato mueve la cola?
+en | fuera | how much is a pound of coffee at the store?
+en | fuera | what time does the post office shut on Saturdays?
+en | fuera | what does a rookie cop earn
+en | fuera | how many weeks of vacation do teachers get?
+en | fuera | what does it cost to rent a room downtown?
+en | fuera | whats a fixed term deposit
+en | fuera | how long does a new card take to arrive?
+en | fuera | what do ATMs charge in fees?
+en | fuera | when does my license expire this year?
+en | fuera | how much does a tire change cost?
+en | fuera | are any banks open on Sundays?
+en | fuera | how long is a college semester
+en | fuera | what's the euro exchange rate today?
+en | fuera | how do you make fish ceviche?
+en | fuera | what do I need to build a wooden table?
+en | fuera | should I prune roses in winter?
+en | fuera | how do I get rust off a gate?
+en | fuera | what helps with a toothache?
+en | fuera | how do you teach a dog not to pull?
+en | fuera | is it hard to learn swimming as an adult?
+en | fuera | how do I paint a wall without streaks?
+en | fuera | what do I do if my lock gets stuck?
+en | fuera | how do you pick a good melon?
+en | fuera | why do my ears ring
+en | fuera | what does it mean when a cat flicks its tail?
+es | dias-quedan | ¿cuántos días me quedan del mes?
+es | dias-quedan | ¿cuánto falta para que se acabe el mes?
+es | dias-quedan | ¿cuánto mes tengo por delante?
+es | dias-quedan | ¿cuántos días le quedan a este mes?
+es | dias-quedan | cuantos dias faltan para el cierre
+es | dias-quedan | ¿a cuántos días del fin de mes andamos?
+es | dias-quedan | ¿a cuántos días estamos del final?
+es | dias-quedan | ¿cuánto hay que esperar para el cierre del mes?
+es | dias-quedan | ¿cuántos días de mes me quedan?
+es | dias-quedan | ¿me queda mucho mes por delante?
+es | dias-quedan | cuando se acaba este mes
+es | dias-quedan | ¿cuántos días hay hasta el fin de mes?
+es | dias-quedan | ¿qué tanto falta para el corte mensual?
+es | dias-quedan | ¿estamos lejos del fin de mes?
+es | dias-quedan | cuantos dias de mes quedan
+es | dias-quedan | ¿cuánto falta para que empiece el otro mes?
+es | dias-quedan | ¿a cuántos días del cierre vamos?
+es | dias-quedan | ¿cuántos días faltan para que cambie el mes?
+es | dias-quedan | que queda de mes para gastar
+es | dias-quedan | ¿andamos a mitad de mes o ya casi acaba?
+es | dias-quedan | ¿cuánto hay que aguantar hasta el cierre?
+es | dias-quedan | cuanta semana queda hasta fin de mes
+es | dias-quedan | ¿estamos cerca de que termine el mes?
+es | dias-quedan | ¿cuántos días corre todavía este mes?
+es | dias-quedan | ¿cuánto mes me queda todavía?
+en | dias-quedan | how many days do I have left this month?
+en | dias-quedan | how much longer until the month is over?
+en | dias-quedan | when do we hit the end of the month?
+en | dias-quedan | how many days until the books close?
+en | dias-quedan | are we close to month end
+en | dias-quedan | how much month is left
+en | dias-quedan | how far are we from the cutoff?
+en | dias-quedan | how many more days does this month have?
+en | dias-quedan | when does this month wrap up
+en | dias-quedan | how long till the new month starts?
+en | dias-quedan | how much of the month is still ahead of me?
+en | dias-quedan | what's the date the month ends on?
+en | dias-quedan | how much runway before the month ends?
+en | dias-quedan | are we halfway through the month yet?
+en | dias-quedan | how many days till the month turns?
+en | dias-quedan | when is month end exactly
+en | dias-quedan | how far along in the month are we?
+en | dias-quedan | do we still have a lot of month left?
+en | dias-quedan | how many days does the month have left?
+en | dias-quedan | how soon until the month closes out?
+en | dias-quedan | how much time is left in this billing cycle?
+en | dias-quedan | when do I flip the calendar to next month?
+en | dias-quedan | how many days to go before the reset?
+en | dias-quedan | is the month almost done
+en | dias-quedan | how much longer will this month run?
+es | tope | ¿cuánto me toca gastar por día?
+es | tope | ¿cuál es mi límite diario?
+es | tope | ¿de cuánto debe ser mi gasto por jornada?
+es | tope | ¿cuánto me conviene desembolsar cada día?
+es | tope | cuanto me dejo gastar al dia
+es | tope | ¿qué techo tengo para el día?
+es | tope | ¿hasta cuánto puedo llegar por día?
+es | tope | ¿cuánto sería lo sano gastar a diario?
+es | tope | ¿qué cifra diaria me pongo para no pasarme?
+es | tope | ¿cuánto me permite el mes por jornada?
+es | tope | ¿de cuánto es mi cupo de cada día?
+es | tope | ¿cuánto debo gastar al día como máximo?
+es | tope | ¿qué tanto me deja gastar el día?
+es | tope | cual es mi tope por dia
+es | tope | ¿a cuánto pongo mi gasto diario?
+es | tope | cuanto puedo darme el gusto cada dia
+es | tope | ¿qué límite me pongo para el día de hoy?
+es | tope | ¿cuánto me sale bien gastar por jornada?
+es | tope | ¿de cuánto hago mi presupuesto diario?
+es | tope | ¿cuánto puedo gastar en un día sin pasarme?
+es | tope | cuanto seria bueno gastar por dia
+es | tope | ¿de cuánto margen dispongo por día?
+es | tope | ¿cuánto me toca por día de presupuesto?
+es | tope | que cota diaria me fijo
+es | tope | ¿cuánto me dejo por día sin descuidar el mes?
+en | tope | whats my daily spending cap
+en | tope | how much can I safely spend each day?
+en | tope | what should my per-day limit be?
+en | tope | how much do I give myself per day?
+en | tope | what's a safe number for daily spending?
+en | tope | how much can I burn per day without going over?
+en | tope | what daily budget should I stick to?
+en | tope | how much is my allowance for one day?
+en | tope | what's the most I can spend in a day?
+en | tope | how much do I get to spend daily?
+en | tope | what ceiling do I set for a day's spending?
+en | tope | how much can I put on a single day?
+en | tope | whats my days worth of spending
+en | tope | how much should one day cost me at most?
+en | tope | what daily number keeps me on track?
+en | tope | how much can I treat myself to each day?
+en | tope | whats my safe daily amount
+en | tope | how much per day keeps the month intact?
+en | tope | what limit keeps me out of trouble daily?
+en | tope | how much can a day of mine cost?
+en | tope | what should I cap a day at
+en | tope | how much wiggle room do I get per day?
+en | tope | what's my daily allowance for extras?
+en | tope | how much can I drop per day max
+en | tope | what's the daily figure I shouldn't cross?
+es | cierre | si sigo así, ¿en qué quedo a fin de mes?
+es | cierre | ¿cómo me va a pintar el cierre yendo a este paso?
+es | cierre | ¿a dónde voy a parar este mes con este ritmo?
+es | cierre | si no cambio el paso, ¿cómo termino el mes?
+es | cierre | como voy a cerrar el mes asi
+es | cierre | ¿qué me espera al final del mes con este gasto?
+es | cierre | ¿en rojo o en azul cierro este mes?
+es | cierre | ¿cómo se me va a dar el cierre si continúo igual?
+es | cierre | ¿llego bien a fin de mes con este ritmo?
+es | cierre | ¿qué tan apretado va a estar el cierre?
+es | cierre | si mantengo este paso, ¿cómo cae mi mes?
+es | cierre | me alcanza para cerrar bien el mes
+es | cierre | ¿cómo pinta el final del mes a este ritmo?
+es | cierre | ¿voy a terminar el mes con aire o ahogado?
+es | cierre | como quedo si sigo gastando igual
+es | cierre | ¿qué tal me va a ir en el cierre?
+es | cierre | ¿se me va a complicar el cierre del mes?
+es | cierre | ¿cómo va a acabar mi mes si no me freno?
+es | cierre | ¿en qué quedo si el mes sigue así?
+es | cierre | ¿hacia dónde me lleva este ritmo de gasto?
+es | cierre | ¿cómo cierro, cómodo o justo?
+es | cierre | si sigo en este ritmo que me espera
+es | cierre | ¿cómo va a terminar mi mes a estas alturas?
+es | cierre | se viene un cierre apretado
+es | cierre | ¿cómo voy a acabar el mes con este nivel de gasto?
+en | cierre | if I keep this up, where do I land at month's end?
+en | cierre | how is my month shaping up at this pace?
+en | cierre | where is this spending pace taking me?
+en | cierre | what does the end of the month look like for me?
+en | cierre | am i headed for a tight finish
+en | cierre | how will the month close out if nothing changes?
+en | cierre | if I don't slow down, how does my month end?
+en | cierre | what's my month going to look like at this rate?
+en | cierre | will I finish the month in decent shape?
+en | cierre | am I on track to end the month okay?
+en | cierre | hows my month trending to close
+en | cierre | what's waiting for me at the end of this month?
+en | cierre | will the month wrap up smooth or rough?
+en | cierre | if this pace holds, what's my ending?
+en | cierre | am i cruising to a good close or a bad one
+en | cierre | what's the forecast for my month's end?
+en | cierre | how am I going to finish out the month?
+en | cierre | does this month end well or badly for me?
+en | cierre | what am i on pace to finish with
+en | cierre | is my month heading for a crash landing?
+en | cierre | how does my month end if I stay on this path?
+en | cierre | what kind of finish am i looking at
+en | cierre | will the month close with money to spare or not?
+en | cierre | am I going to scrape by this month or not?
+en | cierre | where will I stand when the month is done?
+es | fuera | ¿cuánto cuesta un litro de leche en el super?
+es | fuera | a que hora cierran las farmacias de turno
+es | fuera | ¿cuánto gana un carpintero por trabajo?
+es | fuera | ¿cuánto dura un vuelo a Panamá?
+es | fuera | ¿cuánto cuesta una consulta con un dentista?
+es | fuera | que se necesita para abrir una cuenta de banco
+es | fuera | ¿cuánto tarda un trámite de pasaporte?
+es | fuera | ¿cuánto es el impuesto sobre las ventas aquí?
+es | fuera | cuando cambian las tarifas del bus
+es | fuera | ¿cuánto cuesta el parqueo por hora en el centro?
+es | fuera | que dias se cobra el aguinaldo
+es | fuera | ¿cuánto dura la garantía de un electrodoméstico?
+es | fuera | ¿a cuánto está la libra de carne?
+es | fuera | ¿cómo se plancha una camisa sin arrugas?
+es | fuera | ¿qué puedo sembrar en macetas pequeñas?
+es | fuera | ¿cómo se afila un cuchillo en casa?
+es | fuera | ¿qué hago si me pica una abeja?
+es | fuera | como se hace masa para tortillas
+es | fuera | ¿me conviene techar el patio este año?
+es | fuera | ¿cómo se limpia un tanque de agua?
+es | fuera | ¿qué tan pronto se echa a perder el pescado?
+es | fuera | ¿cómo se destapa una tubería sin químicos?
+es | fuera | ¿qué necesito para cambiar un foco del auto?
+es | fuera | ¿cómo se prepara un buen café de olla?
+es | fuera | ¿por qué me da cólico al correr?
+en | fuera | how much is a gallon of milk at the store?
+en | fuera | what time do pharmacies close around here
+en | fuera | what does a carpenter make per job?
+en | fuera | how long is the flight to Panama?
+en | fuera | what does a dentist appointment cost?
+en | fuera | what do you need to open a bank account
+en | fuera | how long does a passport application take?
+en | fuera | what's the sales tax rate here?
+en | fuera | when do the bus fares go up
+en | fuera | how much is parking per hour downtown?
+en | fuera | when is the christmas bonus paid out
+en | fuera | how long does an appliance warranty last?
+en | fuera | what's the going rate for a pound of beef?
+en | fuera | how do I iron a shirt without wrinkles?
+en | fuera | what can I grow in small pots?
+en | fuera | how do I sharpen a knife at home?
+en | fuera | what should I do for a bee sting?
+en | fuera | how do you make dough for tortillas
+en | fuera | is it worth covering the patio this year?
+en | fuera | how do I clean a water tank?
+en | fuera | how soon does fish go bad?
+en | fuera | how do I unclog a pipe without chemicals?
+en | fuera | what do I need to change a headlight?
+en | fuera | how do you make good camp coffee?
+en | fuera | why do I get a cramp when I run?
+es | balance | ¿mis gastos se comen lo que gano?
+es | balance | ¿gano lo suficiente para mi estilo de vida?
+es | balance | ¿voy derecho al rojo cada mes?
+es | balance | ¿lo que entra tapa lo que sale?
+es | balance | gasto mas de lo que gano
+es | balance | ¿me alcanza el sueldo para todo el mes?
+es | balance | ¿estoy gastando más de lo que puedo?
+es | balance | ¿cuál pesa más, el sueldo o las cuentas?
+es | balance | ¿mi bolsillo aguanta este ritmo?
+es | balance | salgo a deber o salgo a ahorrar
+es | balance | ¿qué tanto le sobra a mi sueldo?
+es | balance | ¿gano para lo que gasto?
+es | balance | ¿las cuentas me dejan en cero?
+es | balance | mi plata rinde o se evapora
+es | balance | estoy en rojo o voy bien
+es | balance | ¿me sobra algo después de pagar todo?
+es | balance | ¿mi ingreso alcanza para mis vicios?
+es | balance | ¿gasto sin mirar lo que tengo?
+es | balance | ¿me alcanza para vivir como vivo?
+es | balance | ¿las entradas cubren las salidas?
+es | balance | ¿ando gastando más de la cuenta?
+es | balance | ¿mi economía aguanta o ya reventó?
+es | balance | gano mas de lo que me gasto
+es | balance | ¿el sueldo me alcanza o me queda corto?
+es | balance | ¿estoy viviendo por encima de mis posibilidades?
+en | balance | do my expenses eat up everything I make?
+en | balance | am I earning enough for how I live?
+en | balance | does my paycheck cover my habits?
+en | balance | am i bleeding money every month
+en | balance | is there anything left once the bills are paid?
+en | balance | do I make enough to keep this up?
+en | balance | is my lifestyle too big for my income?
+en | balance | am I spending beyond my means?
+en | balance | do the numbers work in my favor?
+en | balance | is my income winning or losing
+en | balance | does what comes in cover what goes out?
+en | balance | am I digging myself into a hole?
+en | balance | is my salary enough for my life?
+en | balance | do I end every month in the red?
+en | balance | is my wallet holding up or cracking
+en | balance | do my habits outrun my paycheck?
+en | balance | am I living above my income?
+en | balance | does my money stretch far enough?
+en | balance | is my spending outracing my earning?
+en | balance | do i have more month than money
+en | balance | am I in the black or in the red?
+en | balance | is what I earn enough for what I do?
+en | balance | does my income keep pace with my spending?
+en | balance | am i just treading water financially
+en | balance | do I earn more than I burn?
+es | resumen | ¿cómo me fue en marzo?
+es | resumen | ¿qué tal quedó mi febrero?
+es | resumen | ¿cómo anduve de dinero en agosto?
+es | resumen | ¿qué balance me dejó julio?
+es | resumen | como me cerro junio en lo economico
+es | resumen | ¿cómo me trató el mes de abril?
+es | resumen | ¿me fue bien o mal en mayo?
+es | resumen | ¿cómo cerré septiembre?
+es | resumen | que onda mi octubre
+es | resumen | ¿cómo me pintó noviembre?
+es | resumen | ¿qué resumen me das de este mes?
+es | resumen | ¿cómo quedó mi diciembre en lo económico?
+es | resumen | ¿qué tal me fue en el último mes?
+es | resumen | ¿cómo me fue con los gastos del mes pasado?
+es | resumen | como me cerro el mes pasado
+es | resumen | ¿qué tal cerró mi mes?
+es | resumen | ¿cómo me fue financieramente este mes?
+es | resumen | que me dices de mi mes
+es | resumen | ¿cómo quedó la foto de mi mes?
+es | resumen | ¿cómo me fue este mes en general?
+es | resumen | ¿qué resumen tengo del mes?
+es | resumen | como me fue con las cuentas en mayo
+es | resumen | ¿cómo me fue en el mes que acaba?
+es | resumen | ¿qué tal me fue de plata este mes?
+es | resumen | ¿cómo anduvo mi economía este mes?
+en | resumen | how did March treat me?
+en | resumen | what's the word on my February?
+en | resumen | how did I do money-wise in August?
+en | resumen | what did July leave me with?
+en | resumen | how did my june wrap up financially
+en | resumen | how did April behave for me?
+en | resumen | was May good to me or not?
+en | resumen | how did September close for me?
+en | resumen | how did november play out
+en | resumen | what's the story of my October?
+en | resumen | walk me through this month.
+en | resumen | how did my December end up?
+en | resumen | how did I do over the last month?
+en | resumen | what's the summary of my past month?
+en | resumen | how did the month treat my wallet?
+en | resumen | how did my month close out
+en | resumen | what's the verdict on this month?
+en | resumen | how did things go for me this month?
+en | resumen | what's the picture of my month overall?
+en | resumen | how did I fare this month in general?
+en | resumen | what do you have for my month
+en | resumen | how did my finances do this month?
+en | resumen | what's the read on the month that's ending?
+en | resumen | how did the month go for me overall?
+en | resumen | how did my money behave this month?
+es | recorte | ¿de dónde saco espacio para ahorrar?
+es | recorte | ¿qué gastos puedo mandar a la basura?
+es | recorte | ¿dónde hay grasa que cortar?
+es | recorte | ¿qué puedo sacrificar sin sufrir?
+es | recorte | en que gasto me conviene recortar
+es | recorte | ¿qué suscripción ya no aguanto?
+es | recorte | ¿qué rubro me está sangrando la plata?
+es | recorte | ¿de dónde bajo el gasto sin llorar?
+es | recorte | ¿qué antojo puedo dejar para después?
+es | recorte | ¿qué gasto se puede ir sin remordimiento?
+es | recorte | cual partida del presupuesto sobra
+es | recorte | ¿dónde estoy botando la plata?
+es | recorte | ¿qué puedo tachar de mis gastos fijos?
+es | recorte | ¿de qué lado me puedo apretar el cinturón?
+es | recorte | de donde recorto si necesito ahorrar
+es | recorte | que desembolso puedo congelar
+es | recorte | ¿qué gasto está de más en mi vida?
+es | recorte | ¿dónde puedo recortar sin que duela?
+es | recorte | ¿qué partida se puede recortar primero?
+es | recorte | ¿qué estoy pagando que ya no uso?
+es | recorte | que gasto corto primero para ahorrar
+es | recorte | ¿cuál gasto me da margen para el recorte?
+es | recorte | ¿de qué gasto me desprendo este mes?
+es | recorte | ¿dónde hay gastos de adorno?
+es | recorte | ¿qué puedo bajarle para que me sobre?
+en | recorte | where can I trim the fat?
+en | recorte | what expenses can I show the door?
+en | recorte | what could I cut without missing it?
+en | recorte | which line item deserves the axe?
+en | recorte | what am I paying for that I don't use?
+en | recorte | where is my money leaking
+en | recorte | what subscription should get canceled?
+en | recorte | which habit is draining me
+en | recorte | what can go without any pain?
+en | recorte | where do I find room to save?
+en | recorte | what would I cut first if I had to?
+en | recorte | which spending is dead weight
+en | recorte | what can I put on ice for now?
+en | recorte | where am I throwing money away?
+en | recorte | what should I scale back on?
+en | recorte | which expense is ripe for the chopping block?
+en | recorte | what could I give up without feeling it?
+en | recorte | where can I shave some off?
+en | recorte | whats bleeding my budget dry
+en | recorte | which category can take a haircut?
+en | recorte | what do I cut to free up some cash?
+en | recorte | where is there fluff in my spending?
+en | recorte | what spending could I do without?
+en | recorte | which bill could bite the dust first
+en | recorte | what can I drop to fatten my savings?
+es | fuera | ¿cuánto cuesta una entrada al cine?
+es | fuera | a que hora abren las tiendas el lunes
+es | fuera | ¿cuánto gana un mecánico en un taller?
+es | fuera | ¿cuánto dura un contrato de alquiler típico?
+es | fuera | ¿cuánto cuesta una hora de internet en el ciber?
+es | fuera | que es una cuenta corriente
+es | fuera | ¿cuánto se paga de matrícula en la escuela pública?
+es | fuera | cuando se pagan los impuestos aqui
+es | fuera | ¿cuánto cuesta un taxi al aeropuerto?
+es | fuera | ¿cuántos años dura una carrera universitaria?
+es | fuera | cuanto cuesta la docena de huevos
+es | fuera | ¿cuánto dura la licencia de conducir?
+es | fuera | ¿qué comisión cobra un vendedor de casas?
+es | fuera | ¿cómo se hace un arroz con pollo?
+es | fuera | ¿qué hago para que mi casa huela bien?
+es | fuera | ¿cómo se destapa la nariz de un bebé?
+es | fuera | que puedo reciclar en casa
+es | fuera | ¿cómo se repara un zapato roto?
+es | fuera | ¿cómo se evita el mareo en el bus?
+es | fuera | ¿qué necesito para hacer pan en casa?
+es | fuera | ¿cómo se cuida una planta de interior?
+es | fuera | ¿qué hago si se me cae el celular al agua?
+es | fuera | ¿cómo se organiza un clóset pequeño?
+es | fuera | ¿qué significa soñar con una serpiente?
+es | fuera | ¿cómo se hace un buen puré?
+en | fuera | how much is a movie ticket these days?
+en | fuera | what time do stores open on mondays
+en | fuera | what does a mechanic earn at a shop?
+en | fuera | how long is a typical lease contract?
+en | fuera | what does an hour of internet cost at a café?
+en | fuera | whats a checking account exactly
+en | fuera | what does public school enrollment cost?
+en | fuera | when are taxes due around here
+en | fuera | how much is a taxi to the airport?
+en | fuera | how many years does a degree take?
+en | fuera | what does a dozen eggs go for
+en | fuera | how long is a driver's license valid?
+en | fuera | what commission does a realtor charge?
+en | fuera | how do you make chicken and rice?
+en | fuera | how do I make my house smell nice?
+en | fuera | how do you unblock a baby's nose?
+en | fuera | what can i recycle at home
+en | fuera | how do I fix a broken shoe?
+en | fuera | how do I avoid motion sickness on the bus?
+en | fuera | what do I need to bake bread at home?
+en | fuera | how do you care for a houseplant?
+en | fuera | what do I do if my phone falls in water?
+en | fuera | how do I organize a small closet?
+en | fuera | what does dreaming about snakes mean?
+en | fuera | how do you make good mashed potatoes?
+es | me-deben | ¿cuánta plata me deben hasta ahora?
+es | me-deben | ¿qué tengo pendiente de cobro?
+es | me-deben | ¿quién me anda debiendo?
+es | me-deben | cuanto quedo colgado de mis cobros
+es | me-deben | quien anda debiendome plata
+es | me-deben | ¿de cuánto es lo que me deben todos?
+es | me-deben | ¿qué suma andan debiéndome?
+es | me-deben | ¿cuánto me falta por cobrar en total?
+es | me-deben | ¿a cuánto van mis cuentas por cobrar?
+es | me-deben | ¿quién no me ha pagado todavía?
+es | me-deben | ¿cuánto me deben entre todos?
+es | me-deben | ¿qué hay en mi lista de cobros pendientes?
+es | me-deben | ¿cuánto llevo sin cobrar de este mes?
+es | me-deben | ¿quién anda fiado conmigo?
+es | me-deben | cuanto me deben en total
+es | me-deben | ¿qué monto me tienen adeudado?
+es | me-deben | ¿cuánto me deben los clientes este mes?
+es | me-deben | ¿hay alguien que aún no me paga?
+es | me-deben | que cobros tengo en el aire
+es | me-deben | ¿cuánto me deben ya con todo y morosos?
+es | me-deben | ¿qué monto sigue pendiente a mi favor?
+es | me-deben | cuanto tengo por cobrar ahorita
+es | me-deben | ¿cuánto dinero me deben sin pagar?
+es | me-deben | ¿quién me queda debiendo de este mes?
+es | me-deben | ¿cómo va mi lista de deudores?
+en | me-deben | how much am I owed right now?
+en | me-deben | who owes me what right now
+en | me-deben | what's sitting in my receivables?
+en | me-deben | how much do people owe me altogether?
+en | me-deben | who hasn't paid me back yet?
+en | me-deben | what am I waiting to collect
+en | me-deben | how much is hanging out there unpaid?
+en | me-deben | what do my debtors owe me in total?
+en | me-deben | how much is pending in my favor
+en | me-deben | who's on my list of people who owe?
+en | me-deben | what's the total of what I'm owed?
+en | me-deben | how much unpaid work am I sitting on?
+en | me-deben | what sum is still coming to me?
+en | me-deben | who's dragging their feet on paying me?
+en | me-deben | how much credit have I extended
+en | me-deben | what do clients owe me this month?
+en | me-deben | how much are people holding back from me?
+en | me-deben | what's my outstanding balance from others?
+en | me-deben | who still has a tab open with me?
+en | me-deben | how much am I short from other people?
+en | me-deben | what's owed to me at this point?
+en | me-deben | how much should land in my account from debtors?
+en | me-deben | whos late on paying me
+en | me-deben | what's the damage others owe me?
+en | me-deben | how much do I have coming in from people who owe?
+es | tengo | ¿cuánto hay en todas mis cuentas?
+es | tengo | ¿qué capital tengo a mi nombre?
+es | tengo | ¿cuánta plata llevo junta?
+es | tengo | ¿cuál es mi fortuna hasta hoy?
+es | tengo | cuanto dinero tengo en total
+es | tengo | ¿cuánto suma todo lo mío?
+es | tengo | ¿qué tengo entre todas mis cuentas?
+es | tengo | ¿de cuánto dispongo si junto todo?
+es | tengo | cuanto llevo ahorrado hasta la fecha
+es | tengo | ¿qué saldo arroja todo mi dinero?
+es | tengo | ¿cuánto es mi patrimonio completo?
+es | tengo | ¿qué tanto dinero hay de mi parte?
+es | tengo | ¿cuánto tengo si lo junto todo?
+es | tengo | ¿cuál es el total de lo que es mío?
+es | tengo | cuanto hay en mi bolsa y en el banco
+es | tengo | ¿qué suma da todo lo que tengo?
+es | tengo | ¿cuánto dinero llevo encima y en cuentas?
+es | tengo | ¿cuánto ha juntado mi esfuerzo?
+es | tengo | ¿qué representa todo mi dinero junto?
+es | tengo | ¿cuánto hay de mí en el banco?
+es | tengo | que capital llevo acumulado
+es | tengo | ¿cuál es mi riqueza real?
+es | tengo | ¿cuánto tengo en total entre todo?
+es | tengo | que monto completo manejo
+es | tengo | ¿qué valor tiene todo lo mío?
+en | tengo | how much do I have across all my accounts?
+en | tengo | what's my total net worth right now?
+en | tengo | how much money do I have to my name?
+en | tengo | what's everything I own add up to?
+en | tengo | what do I have if I count it all?
+en | tengo | how much is my whole fortune
+en | tengo | whats my grand total these days
+en | tengo | how much have I saved up so far?
+en | tengo | what does my full balance come to?
+en | tengo | how much do I have stashed away
+en | tengo | what's the sum of all my money?
+en | tengo | how much would I have if I pooled everything?
+en | tengo | what am I worth in cash terms
+en | tengo | how much do my accounts hold together?
+en | tengo | what's my total across the board?
+en | tengo | how much do I have in savings and checking?
+en | tengo | what do all my funds add up to?
+en | tengo | how much money is mine in total?
+en | tengo | what's the whole picture of my money?
+en | tengo | how much do I have, counting every account?
+en | tengo | what would my total be if I swept it all together?
+en | tengo | how much is in my name altogether
+en | tengo | what's my overall money picture?
+en | tengo | how much do I have when it's all said and done?
+en | tengo | what's the full extent of my money?
+es | pagado | ¿ya saldé la luz de este mes?
+es | pagado | quedo pago el agua
+es | pagado | ¿le pagué al dueño la renta?
+es | pagado | ¿está al día la mensualidad del colegio?
+es | pagado | ya pague el internet de este mes
+es | pagado | ¿hice el pago del seguro?
+es | pagado | ¿la cuota del préstamo ya salió?
+es | pagado | ¿ya está cubierta la factura del teléfono?
+es | pagado | ¿me puse al día con el cable?
+es | pagado | ¿quedó cancelada la cuota de la tarjeta?
+es | pagado | ¿ya mandé el pago del gas?
+es | pagado | esta atrasado el pago del gimnasio
+es | pagado | ¿cumplí con el alquiler este mes?
+es | pagado | ya quedo pagado el seguro del carro
+es | pagado | ¿salí a paz y salvo con la tarjeta?
+es | pagado | ¿le quedé debiendo algo al casero?
+es | pagado | ¿pagué la mensualidad o se me pasó?
+es | pagado | ¿el recibo del agua ya está saldado?
+es | pagado | ¿mandé la plata del internet a tiempo?
+es | pagado | ¿qué cuentas dejé pagadas hasta hoy?
+es | pagado | ya pague o no la cuota del prestamo
+es | pagado | ¿ando al día con los recibos?
+es | pagado | ¿se hizo el pago de la escuela?
+es | pagado | ¿qué tengo sin pagar todavía?
+es | pagado | ¿le pagué al banco este mes?
+en | pagado | did I take care of the electricity bill?
+en | pagado | is the water bill settled?
+en | pagado | did the rent go out this month?
+en | pagado | am I current on my car insurance?
+en | pagado | did i cover the internet yet
+en | pagado | has the loan installment left my account?
+en | pagado | did I pay the school fees on time?
+en | pagado | is my credit card squared away?
+en | pagado | did the phone bill get paid
+en | pagado | am I all square with the landlord?
+en | pagado | did I remember to pay the gas?
+en | pagado | is my gym membership still unpaid
+en | pagado | did the cable bill slip through?
+en | pagado | where do I stand with my subscriptions?
+en | pagado | did I settle the doctor's bill?
+en | pagado | is anything overdue on my end
+en | pagado | did the card payment go through?
+en | pagado | am I behind on any bills right now?
+en | pagado | did I square up with the bank this month?
+en | pagado | which bills have I already handled?
+en | pagado | is the mortgage paid up?
+en | pagado | did I get the phone payment in on time?
+en | pagado | has the tuition been taken care of?
+en | pagado | did i miss any payments lately
+en | pagado | is everything paid off for this month?
+es | fuera | ¿cuánto cuesta el sello para una carta?
+es | fuera | a que hora abre el mercado los domingos
+es | fuera | ¿cuánto gana un abogado al empezar?
+es | fuera | ¿cuánto dura un cheque sin cobrar?
+es | fuera | ¿cuánto cuesta un corte de pelo de niño?
+es | fuera | que se necesita para un prestamo de banco
+es | fuera | ¿cuánto se cobra por hora de niñera?
+es | fuera | ¿cuándo pagan el aguinaldo este año?
+es | fuera | ¿cuánto cuesta el examen de la vista?
+es | fuera | cuantos dias son de vacaciones por ley
+es | fuera | ¿cuánto cuesta activar una línea nueva?
+es | fuera | ¿qué banco da mejor interés por ahorros?
+es | fuera | ¿cuánto dura la vigencia de un cheque de gerencia?
+es | fuera | como se hace un jugo de mango
+es | fuera | ¿qué hago para quitar el mal olor de las axilas?
+es | fuera | ¿cómo se guarda un suéter de lana?
+es | fuera | que puedo hacer para dormir mas rapido
+es | fuera | ¿cómo se afina una guitarra de oído?
+es | fuera | ¿qué se hace cuando se atasca una cremallera?
+es | fuera | ¿cómo se pinta una puerta sin que gotee?
+es | fuera | ¿qué hago si se me pierde la llave del carro?
+es | fuera | ¿cómo se acostumbra un gato a la casa nueva?
+es | fuera | ¿qué significa cuando la palma de la mano pica?
+es | fuera | ¿cómo se hace un lazo para regalo?
+es | fuera | ¿por qué me da tos en la noche?
+en | fuera | how much does a stamp for a letter cost?
+en | fuera | what time does the market open on sundays
+en | fuera | what does a fresh law graduate earn?
+en | fuera | how long is a check valid for?
+en | fuera | what does a kid's haircut cost?
+en | fuera | what do you need for a bank loan
+en | fuera | what do babysitters charge per hour around here?
+en | fuera | when does the Christmas bonus arrive this year?
+en | fuera | how much does an eye exam cost?
+en | fuera | how many vacation days are required by law
+en | fuera | what does activating a new phone line cost?
+en | fuera | which bank pays the best savings interest?
+en | fuera | how long is a cashier's check good for?
+en | fuera | how do you make mango juice
+en | fuera | what gets rid of underarm odor?
+en | fuera | how should I store a wool sweater?
+en | fuera | what can help me fall asleep faster
+en | fuera | how do you tune a guitar by ear?
+en | fuera | what do you do when a zipper gets stuck?
+en | fuera | how do I paint a door without drips?
+en | fuera | what should I do if I lose my car key?
+en | fuera | how do you help a cat settle into a new home?
+en | fuera | what does it mean when your palm itches?
+en | fuera | how do you tie a gift bow?
+en | fuera | why do I cough when I lie down?
+es | disponible | ¿cuánto tengo de margen este mes sin tocar los recibos?
+es | disponible | ¿qué puedo gastarme sin comprometer los pagos fijos?
+es | disponible | ¿cuánto queda para lo que yo quiera?
+es | disponible | ¿de cuánto es mi plata libre este mes?
+es | disponible | cuanto tengo libre para mis gastos
+es | disponible | ¿qué queda después de apartar lo de los recibos?
+es | disponible | ¿cuánto puedo darme gustos este mes?
+es | disponible | ¿qué tanto puedo estirar sin descuidar las cuentas?
+es | disponible | ¿cuánto es lo que me sobra sin los compromisos?
+es | disponible | que monto queda para mis antojos
+es | disponible | ¿cuánto hay para gastar ya sin lo fijo?
+es | disponible | ¿de cuánto dispongo si ya reservé lo de la renta?
+es | disponible | ¿qué queda en la canasta después de los recibos?
+es | disponible | cuanto me queda para lo mio
+es | disponible | ¿cuánto puedo meter en gustos este mes?
+es | disponible | ¿qué parte del mes es mía para gastar?
+es | disponible | ¿cuánto sobra una vez apartado lo importante?
+es | disponible | ¿qué puedo usar sin quedar mal con las cuentas?
+es | disponible | cuanto queda en el fondo libre
+es | disponible | ¿de cuánto es mi colchón para gastos personales?
+es | disponible | que queda despues de pagar lo fijo
+es | disponible | ¿cuánto puedo mover este mes sin peligro?
+es | disponible | ¿qué tengo para mí una vez cubierto lo esencial?
+es | disponible | ¿cuánto me queda de libre sin tocar la renta?
+es | disponible | ¿qué tanto puedo gastar sin comprometer el mes?
+en | disponible | how much can I spend without touching the bills?
+en | disponible | what's left for fun once the essentials are covered?
+en | disponible | how much free cash do I have this month?
+en | disponible | what can I spend on myself after the fixed stuff?
+en | disponible | how much is mine to play with this month?
+en | disponible | whats my fun money for the month
+en | disponible | how much can I burn after setting aside the bills?
+en | disponible | what do I have for wants, not needs?
+en | disponible | how much is left for the good stuff
+en | disponible | what's my spare cash after the commitments?
+en | disponible | how much can I splurge without messing up the month?
+en | disponible | what's left over for me this month?
+en | disponible | how much do I have for extras once rent is safe?
+en | disponible | what's my guilt-free spending for the month?
+en | disponible | how much can I play with after the essentials?
+en | disponible | whats left in the fun bucket
+en | disponible | how much can I use freely this month?
+en | disponible | what can I dole out without hurting the bills?
+en | disponible | how much discretionary money do i have
+en | disponible | what's my play money after the must-pays?
+en | disponible | how much is safe to spend this month
+en | disponible | what's left for me after the obligations?
+en | disponible | how much wiggle room is left after the bills?
+en | disponible | what can I treat myself to this month?
+en | disponible | how much is up for grabs after the essentials?
+es | exportar | ¿cómo saco mi libro de la app?
+es | exportar | ¿de qué forma bajo mis cuentas a un archivo?
+es | exportar | ¿se puede descargar mi historial?
+es | exportar | ¿cómo le hago para tener una copia de mis registros?
+es | exportar | como exporto todo a mi correo
+es | exportar | ¿en qué formato puedo bajar mi libro?
+es | exportar | ¿hay manera de guardar mis datos afuera?
+es | exportar | ¿cómo paso mis movimientos a la computadora?
+es | exportar | ¿me puedes mandar el resumen en un archivo?
+es | exportar | ¿cómo se respalda toda mi información?
+es | exportar | existe la opcion de descargarlo todo
+es | exportar | ¿cómo hago una copia de seguridad del libro?
+es | exportar | ¿a dónde mando mis datos si los quiero fuera?
+es | exportar | como bajo mis cuentas a una hoja
+es | exportar | ¿qué pasos sigo para extraer mi libro?
+es | exportar | ¿puedo tener mis registros en un PDF?
+es | exportar | como se descarga el libro completo
+es | exportar | ¿hay botón para sacar la información?
+es | exportar | ¿cómo comparto mi libro con mi contadora?
+es | exportar | como saco una copia de todo
+es | exportar | ¿de qué manera se puede extraer la información?
+es | exportar | ¿cómo llevo mi libro a otro lado?
+es | exportar | ¿se pueden descargar los datos en bloque?
+es | exportar | ¿qué hago para pasar el libro a mi correo?
+es | exportar | ¿cómo obtengo el archivo con mis cuentas?
+en | exportar | how do I get my book out of the app?
+en | exportar | can I download my records somewhere
+en | exportar | what's the way to pull my data into a file?
+en | exportar | how do I save a copy of everything?
+en | exportar | is there an export button somewhere
+en | exportar | can my history be downloaded at all
+en | exportar | how do I move my ledger to my computer?
+en | exportar | what format can I export in?
+en | exportar | how would I back up the whole thing?
+en | exportar | can I email myself a copy of the book?
+en | exportar | how do I get my entries into a spreadsheet?
+en | exportar | what's the process for extracting my records?
+en | exportar | can the data be pulled out in one go?
+en | exportar | how do i take my ledger elsewhere
+en | exportar | is there a way to archive my information?
+en | exportar | what do I click to download my history?
+en | exportar | can I send the book to my accountant?
+en | exportar | how do I grab a copy of all my data?
+en | exportar | what are my options for saving this outside?
+en | exportar | can i get everything as a file
+en | exportar | how do I port my records to another app?
+en | exportar | what's the trick to getting my data out?
+en | exportar | can I download the whole ledger in bulk?
+en | exportar | how do I ship my book somewhere safe?
+en | exportar | what's the download path for my information?
+es | ahorro-futuro | ¿cuánto voy a tener guardado en diciembre?
+es | ahorro-futuro | ¿qué ahorro me espera para fin de año?
+es | ahorro-futuro | ¿cuánta plata llevaré junta en junio?
+es | ahorro-futuro | ¿cómo andará mi colchón para marzo?
+es | ahorro-futuro | cuanto tendre ahorrado en octubre
+es | ahorro-futuro | ¿qué tan gorda estará mi alcancía en agosto?
+es | ahorro-futuro | ¿cuánto voy a juntar de aquí a septiembre?
+es | ahorro-futuro | ¿qué reserva tendré cuando llegue diciembre?
+es | ahorro-futuro | ¿cuánto acumularé para el próximo abril?
+es | ahorro-futuro | ¿qué fondo me estará esperando en julio?
+es | ahorro-futuro | ¿cuánto habrá en la alcancía para noviembre?
+es | ahorro-futuro | que tanto ahorro voy a mostrar en mayo
+es | ahorro-futuro | ¿cuánto va a marcar mi cuenta en febrero?
+es | ahorro-futuro | como estara de lleno mi colchon en enero
+es | ahorro-futuro | ¿qué ahorro voy a tener dentro de un año?
+es | ahorro-futuro | ¿cuánto llevaré apartado para el diciembre que viene?
+es | ahorro-futuro | ¿qué capital tendré guardado para el verano?
+es | ahorro-futuro | cuanta plata habre juntado para marzo
+es | ahorro-futuro | ¿cuánto voy a sumar de acá a octubre?
+es | ahorro-futuro | ¿qué tan lejos llega mi ahorro para junio?
+es | ahorro-futuro | ¿cuánto me va a quedar de reserva para entonces?
+es | ahorro-futuro | ¿qué cifra de ahorro me espera al final?
+es | ahorro-futuro | como voy a terminar de ahorros para diciembre
+es | ahorro-futuro | ¿cuánto tendré en la cuenta para las fiestas?
+es | ahorro-futuro | ¿qué ahorro voy a traer bajo el brazo en abril?
+en | ahorro-futuro | how much will I have saved by December?
+en | ahorro-futuro | what will my savings look like by June?
+en | ahorro-futuro | how big will my cushion be in March?
+en | ahorro-futuro | what should my piggy bank hold by fall?
+en | ahorro-futuro | how much will be waiting for me at year's end?
+en | ahorro-futuro | what will I have put away by next spring?
+en | ahorro-futuro | how much richer will i be by october
+en | ahorro-futuro | what will my savings add up to in July?
+en | ahorro-futuro | how much will I have stashed by the holidays?
+en | ahorro-futuro | what's my savings picture looking like for August?
+en | ahorro-futuro | how much will my account show in February?
+en | ahorro-futuro | where will my rainy-day fund stand by winter?
+en | ahorro-futuro | how much will I have tucked away by autumn?
+en | ahorro-futuro | what will I have built up by next summer?
+en | ahorro-futuro | how much should I have come the new year?
+en | ahorro-futuro | what will my balance read in november
+en | ahorro-futuro | how fat will my savings be by then
+en | ahorro-futuro | what will I have accumulated over the next year?
+en | ahorro-futuro | how much will i walk into april with
+en | ahorro-futuro | what kind of savings will I carry into May?
+en | ahorro-futuro | how much will i have piled up by september
+en | ahorro-futuro | what will my savings be worth down the road?
+en | ahorro-futuro | how much of a nest egg will I have by spring?
+en | ahorro-futuro | what will I have set aside when summer rolls around?
+en | ahorro-futuro | how much will I have socked away by next winter?
+es | fuera | ¿cuánto cuesta una libra de azúcar?
+es | fuera | a que hora cierra la biblioteca publica
+es | fuera | ¿cuánto gana un fontanero en un día?
+es | fuera | ¿cuánto dura un certificado médico?
+es | fuera | ¿cuánto cuesta la inscripción de un gimnasio?
+es | fuera | que documentos pide el banco para un credito
+es | fuera | ¿cuánto tarda un giro de dinero al extranjero?
+es | fuera | ¿cuánto cuesta que un oculista me revise?
+es | fuera | ¿cuándo empieza el año escolar aquí?
+es | fuera | cuanto cuesta el kilo de frijoles
+es | fuera | ¿cuánto dura una licencia de conducir nueva?
+es | fuera | ¿qué banco cobra menos por transferencias?
+es | fuera | ¿cuánto se paga por un análisis de sangre?
+es | fuera | como se hace una limonada con menta
+es | fuera | ¿qué puedo hacer con una caja de cartón?
+es | fuera | ¿cómo se desinfecta una esponja de cocina?
+es | fuera | que hago si me sangra la nariz
+es | fuera | ¿cómo se escoge una sandía dulce?
+es | fuera | ¿qué tan pronto se seca la ropa adentro?
+es | fuera | ¿cómo se hace un tiramisú casero?
+es | fuera | ¿qué puedo hacer si mi perro ladra mucho?
+es | fuera | ¿cómo se organiza una mudanza sin estrés?
+es | fuera | ¿qué significa cuando la oreja pica?
+es | fuera | ¿cómo se hace jabón casero?
+es | fuera | ¿por qué me da hipo al comer rápido?
+en | fuera | how much is a pound of sugar?
+en | fuera | what time does the public library close
+en | fuera | what does a plumber charge for a day's work?
+en | fuera | how long is a medical certificate good for?
+en | fuera | what does gym enrollment cost?
+en | fuera | what papers does the bank want for a loan
+en | fuera | how long does an international money order take?
+en | fuera | what would an eye doctor charge for a checkup?
+en | fuera | when does the school year start here?
+en | fuera | how much is a kilo of beans
+en | fuera | how long does a brand-new license stay valid?
+en | fuera | which bank has the lowest transfer fees?
+en | fuera | what's the price of a blood test?
+en | fuera | how do you make mint lemonade
+en | fuera | what can I do with a cardboard box?
+en | fuera | how do I sanitize a kitchen sponge?
+en | fuera | what do i do about a nosebleed
+en | fuera | how do you pick a sweet watermelon?
+en | fuera | how fast does laundry dry indoors?
+en | fuera | how do you make homemade tiramisu?
+en | fuera | what can I do if my dog barks too much?
+en | fuera | how do you plan a stress-free move?
+en | fuera | what does it mean if your ear is itchy?
+en | fuera | how do you make soap at home?
+en | fuera | why do I get hiccups when I eat fast?

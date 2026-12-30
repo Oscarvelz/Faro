@@ -1,0 +1,70 @@
+frenos-4	es	queda	¿cuánto me queda para terminar el mes?
+etiqueta	es		¿me queda margen para un antojo?
+etiqueta	es		¿me queda algo de lo que aparté?
+etiqueta	es		¿cuánto queda de lo del mercado?
+etiqueta	es		¿me quedó plata de la semana?
+etiqueta	es		¿qué resta de lo que puse para gastos?
+ley-uno-2	en	queda	what can I still spend this month?
+etiqueta	en		can I still afford a night out?
+candidatas-2	en	queda	is there anything left after the bills?
+etiqueta	en		how much do I have after rent and groceries?
+mas-que-antes	es	compara	¿estoy gastando más que antes?
+etiqueta	es		¿me pasé de la raya este mes?
+ha-subido	en	compara	am I spending more than last month?
+cargo	en	repetido	did any payment go through twice?
+etiqueta	en		should I dispute a double charge?
+dobles	es	gasto	cuanto gaste en enero
+etiqueta	en		hows my spending this month so far
+etiqueta	es		¿cuánto me generó el negocio en enero?
+etiqueta	en		how much did the business bring in that month?
+etiqueta	en		what did my side gig pay me in january
+oido-3	es	gastos	¿qué cantidad de gastos tuve en enero?
+nada	es	gastos	cuantos gastos llevo este mes
+ciego-14	es	gastos	cuantas compras hice en enero
+etiqueta	es		¿cuántos rubros toqué en enero?
+etiqueta	en		was I swiping my card the whole month?
+dos-oidos	es	fuera	que mes tiene menos dias
+etiqueta	es		¿cuál de mis pagos fue el más bajo?
+estacionalidad	es	mes-barato	en que mes gaste menos
+etiqueta	es		¿en qué mes gasté menos, en julio o agosto?
+etiqueta	es		¿qué mes del año pasado fue el más suave?
+etiqueta	es		¿cuál mes me dejó más margen de sobra?
+etiqueta	en		which month gave my savings a break?
+oido-3	en	mes-barato	what was my most frugal month
+etiqueta	en		which month left the most room to spare?
+etiqueta	es		¿el sábado fue mi día más gastón?
+etiqueta	es		¿qué día de la semana me costó más?
+etiqueta	en		which day of the week cost me most?
+etiqueta	es		que queda de mes para gastar
+etiqueta	es		cuanta semana queda hasta fin de mes
+dos-oidos	en	dias-quedan	how many more days does this month have?
+tope-dia	es	tope	¿cuánto me toca gastar por día?
+tope-dia	es	tope	¿cuál es mi límite diario?
+mas-que-antes	es	balance	gasto mas de lo que gano
+etiqueta	es		¿gasto sin mirar lo que tengo?
+lista-limpia	en	balance	does what comes in cover what goes out?
+etiqueta	es		¿qué suscripción ya no aguanto?
+etiqueta	es		¿qué rubro me está sangrando la plata?
+etiqueta	en		what subscription should get canceled?
+dos-oidos-2	en	fuera	how much is a taxi to the airport?
+llanas	es	me-deben	cuanto me deben en total
+oido-5	en	me-deben	how much am I owed right now?
+etiqueta	en		how much unpaid work am I sitting on?
+dos-oidos-2	es	tengo	¿cuánto hay en todas mis cuentas?
+etiqueta	es		cuanto llevo ahorrado hasta la fecha
+etiqueta	es		¿cuánto es mi patrimonio completo?
+etiqueta	es		¿cuánto ha juntado mi esfuerzo?
+etiqueta	en		what's my total net worth right now?
+etiqueta	en		how much have I saved up so far?
+etiqueta	en		how much do I have stashed away
+cruces	es	pagado	ya pague el internet de este mes
+etiqueta	es		¿pagué la mensualidad o se me pasó?
+etiqueta	es		¿qué cuentas dejé pagadas hasta hoy?
+etiqueta	en		where do I stand with my subscriptions?
+etiqueta	en		which bills have I already handled?
+huecos-8	es	ahorro-futuro	cuanto tendre ahorrado en octubre
+etiqueta	es		¿cuánto va a marcar mi cuenta en febrero?
+etiqueta	es		¿cuánto tendré en la cuenta para las fiestas?
+huecos-2	en	ahorro-futuro	how much will I have saved by December?
+etiqueta	en		how much will my account show in February?
+etiqueta	en		what will my balance read in november
