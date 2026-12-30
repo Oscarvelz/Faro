@@ -1,0 +1,57 @@
+diff --git a/build.sh b/build.sh
+index 2f14d0d..593cdd7 100644
+--- a/build.sh
++++ b/build.sh
+@@ -6,6 +6,6 @@ python3 tools/stamp-version.py
+ npx vite build -c vite.spa.config.ts
+ cd dist
+ rm -rf __grok og.jpg
+-ls | grep -v -e '^sw.js$' -e '^precache.json$' -e '^pdftext-' -e '^pdf\.worker' -e '^ocr$' -e '^ocr2$' -e '^oido$' -e '^ocrrun-' -e '^legal$' -e '^cabeza-oido$' -e '^cabeza-ciudadano$' -e '^cabeza-forma$' -e '^cabeza-familia-segunda$' -e '^decoders$' | python3 -c "import sys,json;print(json.dumps(['./'+l.strip() for l in sys.stdin if l.strip()]))" > precache.json
++ls | grep -v -e '^sw.js$' -e '^precache.json$' -e '^pdftext-' -e '^pdf\.worker' -e '^ocr$' -e '^ocr2$' -e '^oido$' -e '^ocrrun-' -e '^legal$' -e '^cabeza-oido$' -e '^cabeza-ciudadano$' -e '^cabeza-forma$' -e '^oido-chico-2$' -e '^oido-4$' -e '^cabeza-familia-segunda$' -e '^decoders$' | python3 -c "import sys,json;print(json.dumps(['./'+l.strip() for l in sys.stdin if l.strip()]))" > precache.json
+ touch .nojekyll
+ ls -la
+diff --git a/src/components/faro/ask-box.tsx b/src/components/faro/ask-box.tsx
+index 04cbacb..7a775c0 100644
+--- a/src/components/faro/ask-box.tsx
++++ b/src/components/faro/ask-box.tsx
+@@ -74,6 +74,7 @@ import { ArrowRight, ChevronDown, Compass, CreditCard, Flag, History, Hourglass,
+ import { answerBankQuestion, preparaRespuesta, answerFollowUp, bankChips, classifyBankQuestion, convoAfterFollowUp, convoTurnoMuerto, type AskFrame, type BankResult, type ConvoFrame } from "@/lib/faro/ask2";
+ import { alPreguntar, aplicarTurno, registrarActoDeTarjeta, sesionVacia, type SesionHilo } from "@/lib/faro/libreta";
+ import { pedirCabezas } from "@/lib/faro/cabezas-carga";
++import { conOidos } from "@/lib/faro/oidos-limpios.js";
+ import { appendEntry, askRecordOf, entryDateLabel, entryFromResult, latestOfKey } from "@/lib/faro/askrecord";
+ import type { AskEntry } from "@/lib/faro/types";
+ import { AskRecordPage } from "./ask-record";
+@@ -694,7 +695,10 @@ export function AskBox() {
+     // OLA 32 (Familia 4, Q32-4): la caja enhebra también su marco §20
+     // vivo a la cascada — el turno del «¿por qué?» lo devuelve intacto
+     // (porqueResult lo conserva), en vez de cerrarlo con r.frame ?? null.
+-    let r = fu ?? answerBankQuestion(session.ledger, key, lang, names, clean, ctx(), todayLocal(), pin, mode, patterns, convo, frame, { advisorName, greetPending: greet != null && !greetSpentRef.current, callIndex: nameCallCount.current + tratoCount.current, cierreCordial: namedFarewellRef.current }, hiloRef.current);
++    // LOS DOS OÍDOS LIMPIOS: si no hay seguimiento ni ficha elegida, el primero lee la frase antes que el banco (cuatro familias) y el
++    // segundo solo si el banco calla. Ninguno calcula: dicen qué pregunta llana hacerle al banco. Sin sus pesos, nada cambia.
++    const banco = (frase: string) => answerBankQuestion(session.ledger, key, lang, names, frase, ctx(), todayLocal(), pin, mode, patterns, convo, frame, { advisorName, greetPending: greet != null && !greetSpentRef.current, callIndex: nameCallCount.current + tratoCount.current, cierreCordial: namedFarewellRef.current }, hiloRef.current);
++    let r = fu ?? (pin ? banco(clean) : conOidos(clean, lang, todayLocal(), session.ledger, banco));
+     // LA LIBRETA (1.3.1036): el turno queda registrado con su respuesta
+     // antes de cualquier salida temprana — el acto dictado entra en la
+     // pila aunque el turno siga por la puerta del relato o de la orden.
+diff --git a/src/lib/faro/cabezas-carga.ts b/src/lib/faro/cabezas-carga.ts
+index ad84b99..cf93849 100644
+--- a/src/lib/faro/cabezas-carga.ts
++++ b/src/lib/faro/cabezas-carga.ts
+@@ -14,6 +14,7 @@ import { cabezaOidoCargar, cabezaOidoLista, type PesosOido } from "./cabeza-oido
+ import { cabezaCiudadanoCargar, cabezaCiudadanoLista, type PesosCiudadano } from "./cabeza-ciudadano.ts";
+ import { cabezaFormaCargar, cabezaFormaLista, type PesosForma } from "./cabeza-forma.ts";
+ import { cabezaFamiliaSegundaCargar, cabezaFamiliaSegundaLista, type PesosFamiliaSegunda } from "./cabeza-familia-segunda.ts";
++import { cargarChico, cargarOido4, listoChico, listoOido4 } from "./oidos-limpios.js";
+ 
+ const SEP = "\u0001";
+ 
+@@ -90,6 +91,8 @@ const CABEZAS = [
+   { carpeta: "cabeza-oido", lista: cabezaOidoLista, cargar: (p: unknown) => cabezaOidoCargar(p as PesosOido) },
+   { carpeta: "cabeza-forma", lista: cabezaFormaLista, cargar: (p: unknown) => cabezaFormaCargar(p as PesosForma) },
+   { carpeta: "cabeza-familia-segunda", lista: cabezaFamiliaSegundaLista, cargar: (p: unknown) => cabezaFamiliaSegundaCargar(p as PesosFamiliaSegunda) },
++  { carpeta: "oido-chico-2", lista: listoChico, cargar: cargarChico },
++  { carpeta: "oido-4", lista: listoOido4, cargar: cargarOido4 },
+ ];
+ 
+ /** El camino de siempre, para el aparato donde el trabajador no puede nacer. */

@@ -1,0 +1,5 @@
+/* Las cuentas del LEEME salen de las corridas guardadas. */
+import { test } from "node:test"; import assert from "node:assert/strict"; import { tabla } from "./cuenta.ts"; const R = tabla("examen/examen.jsonl", "n") as any, bien = (x: any) => x["bien a"] + x["bien b"], fuera = (x: any) => x["mete c"] + x["mete d"];
+test("lo que cuenta", () => { assert.deepEqual([R.es.cuentan, R.en.cuentan, R.es.fuera, R.en.fuera], [{ a: 72, b: 61 }, { a: 76, b: 62 }, { c: 77, d: 112 }, { c: 79, d: 112 }]); });
+test("frente 1", () => { assert.deepEqual([bien(R.es.ambos), R.es.unoUOtro, fuera(R.es.ambos), bien(R.en.ambos), R.en.unoUOtro, fuera(R.en.ambos)], [69, 69, 13, 72, 73, 10]); });
+test("frentes 2 y 3", () => { assert.deepEqual([R.es.freno["mete c el 2"], R.en.freno["mete c el 2"], fuera(R.es.todo), fuera(R.en.todo)], [2, 0, 6, 4]); assert.deepEqual([R.es.vigia, R.en.vigia], [{ "había otra": 36, corrige: 13, estropea: 0, cambia: 15, "queda en otra": 2 }, { "había otra": 39, corrige: 11, estropea: 0, cambia: 12, "queda en otra": 1 }]); });

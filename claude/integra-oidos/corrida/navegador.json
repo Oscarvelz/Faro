@@ -1,0 +1,33 @@
+{
+ "normal": {
+  "distintas": 0,
+  "de": 628,
+  "ms": {
+   "carga": 478.7,
+   "primera": 133.1,
+   "mediana": 1.5,
+   "p95": 5.3,
+   "peor": 133.1
+  }
+ },
+ "cuatro veces más lento": {
+  "distintas": 0,
+  "de": 628,
+  "ms": {
+   "carga": 876.9,
+   "primera": 218,
+   "mediana": 7.6,
+   "p95": 17.9,
+   "peor": 302.9
+  }
+ },
+ "errores": [],
+ "pedidos": [
+  "/cabeza-ciudadano/pesos.json",
+  "/cabeza-oido/pesos.json",
+  "/cabeza-forma/pesos.json",
+  "/cabeza-familia-segunda/pesos.json",
+  "/oido-chico-2/pesos.json",
+  "/oido-4/pesos.json"
+ ]
+}
