@@ -79,6 +79,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1140",
+    date: "2026-12-29",
+    level: "menor",
+    clase: "fix",
+    title: {
+      es: "El Asesor ya hace la cuenta del plan que le dictas",
+      en: "The Advisor now works out the plan you dictate",
+    },
+    points: {
+      es: [
+        "El Asesor ya hace la cuenta del plan que le dictas: «si aparto 500 al mes empezando de cero, ¿en cuántos meses junto 6000?» recibe «en 12 meses»; «necesito 900 para abril, ¿cuánto guardo al mes?» recibe el aporte de cada mes; y «si pago 6000 al mes en vez de 3000, ¿en cuántos meses termino el carro?» recibe el plazo con el saldo de tu libro.",
+      ],
+      en: [
+        "The Advisor now works out the plan you dictate: “if I set aside 500 a month starting from zero, in how many months do I reach 6000?” gets “in 12 months”; “I need 900 by April, how much do I save each month?” gets the monthly amount; and “if I pay 6000 a month instead of 3000, in how many months do I finish the car?” gets the term with your book's balance.",
+      ],
+    },
+  },
+  {
     version: "1.3.1139",
     date: "2026-12-29",
     level: "menor",

@@ -29940,6 +29940,21 @@ function splitCompound(raw: string): [string, string] | null {
     const qSc = (fSc.match(/\b(cuanto|cuanta|cuantos|cuantas|cual|cuales|cuando|como|donde|quien|quienes|how much|how many|what|which|when|where|who)\b/g) ?? []).length;
     if (qSc <= 1 && /^\s*(si|if)\b/.test(fSc) && /(dejo|dejara|dejase|dejar|stop|quit|stopped|hubiera|hubiese|would)/.test(fSc)) return null;
   }
+  /* LA ESPECIE 23 DEL LIBRO NUEVO (2026-12-28): EL PLAN
+   * DICTADO NO SE PARTE — «quiero juntar 6000 y puedo
+   * guardar 500 cada mes, ¿para cuándo lo tengo?» es UNA
+   * pregunta con las dos cifras de su plan, y partirla en
+   * la «y» servía la meta leída en el monto mensual («tu
+   * meta era $500»). La guarda es la forma del plan: un
+   * monto con su marca de mes, un verbo de juntar y su
+   * pregunta de tiempo. La compuesta de verdad trae dos
+   * preguntas y sigue partiéndose. */
+  {
+    const fP = foldQ(raw);
+    if (/(\d[\d.,]*)\s*(?:menos\s+|less\s+)?(?:al mes|por mes|cada mes|a month|per month|each month|monthly)\b/.test(fP)
+      && /(junt|guard|apart|ahorr|save|set aside|put away)/.test(fP)
+      && /(cuantos meses|how many months|cuanto tardo|how long|para cuando|when will|cuando lo tengo|cuando junto|en cuantos meses|in how many months)/.test(fP)) return null;
+  }
   /* OLA 733 (clase 4 del examen sellado): LA SEGUNDA PATA
    * ELÍPTICA NO SE PARTE — «¿cuánto es el pago mínimo de la
    * visa y cuándo vence?» trae una sola pregunta con su
@@ -32142,6 +32157,123 @@ function lecMetaPlazo(c: Ctx, folded: string): BankResult | null {
     pieces: elegidas.map((p) => ({ label: p.nombre, minor: Math.round((formaRitmoDia || formaRitmoMes ? (p.ritmoDiarioNecesario ?? 0) : p.restante) * 100) })),
     note: null, source: ["central.queda"], lines: elegidas.length,
   };
+}
+
+/* LA ESPECIE 23 DEL LIBRO NUEVO (2026-12-28): EL PLAN QUE
+ * SE LE DICTA. La pregunta trae su propio plan — el monto
+ * de cada mes y la meta, o la meta y su mes, o el gasto de
+ * menos y el año, o el pago nuevo y la deuda — y las
+ * puertas del libro lo ignoraban o lo torcían: contestaban
+ * con el guardado del libro («ya lo tienes»), con la meta
+ * leída en el monto mensual, con la proyección al ritmo
+ * del libro o con la factibilidad de un gasto que nadie
+ * pidió asentar. Este lector despeja la matemática del
+ * plan dictado y la declara suya: nada se anota y ninguna
+ * cifra del libro se presenta como la respuesta — salvo el
+ * saldo de la deuda nombrada, que sí sale del libro y se
+ * nombra. Sin las dos cifras del plan, o sin su pregunta
+ * de tiempo o de monto, cede entero. */
+function lecPlanDictado(c: Ctx, folded: string): BankResult | null {
+  const amounts = amountsIn(folded, c.display).map((a) => convertMinor(a.minor, a.currency, c.display, c.rateE4)).filter((v) => v > 0);
+  if (!amounts.length) return null;
+  const honesto = L(c.lang, "Es la matemática de tu pregunta: nada se anotó en tu libro.", "It's the math of your question: nothing was recorded in your book.");
+  /* El monto de cada mes: la cifra que trae su marca
+   * («500 al mes», «50 a month»). */
+  let mensual: number | null = null;
+  const mMes = /(\d[\d.,]*)\s*(?:menos\s+|less\s+)?(?:al mes|por mes|cada mes|a month|per month|each month|monthly)\b/.exec(folded);
+  if (mMes) {
+    const bruto = Number(mMes[1].replace(/[.,](?=\d{3}\b)/g, "").replace(",", "."));
+    if (Number.isFinite(bruto) && bruto > 0) {
+      const enMenor = Math.round(bruto * 100);
+      mensual = amounts.includes(enMenor) ? enMenor : enMenor;
+    }
+  }
+  const preguntaMeses = /(cuantos meses|how many months|cuanto tardo|how long|para cuando|when will|cuando lo tengo|cuando junto|en cuantos meses|in how many months)/.test(folded);
+  /* (E) LA DEUDA CON EL PAGO NUEVO: «si pago 6000 al mes
+   * en vez de 3000, ¿en cuántos meses termino el carro?»,
+   * «if I pay 600 a month instead of 300, how many months
+   * until the car is paid off?». El saldo sale del libro y
+   * se nombra; el plazo, del pago dictado. */
+  if (mensual !== null && /(pag|pay)/.test(folded) && /(cuantos meses|how many months|termino|terminar|paid off|finish)/.test(folded)) {
+    const loans = loansOf(c.state).filter((l) => !l.archived);
+    if (loans.length) {
+      const nombra = /(carro|car|auto|vehicul)/.test(folded)
+        ? loans.find((l) => /(carro|car|auto|vehicul)/.test(foldQ(`${l.lender} ${l.note}`)))
+        : undefined;
+      const loan = nombra ?? (loans.length === 1 ? loans[0] : undefined);
+      if (loan) {
+        const f = loanState(c.state, loan, c.today);
+        const left = convertMinor(f.left, loan.currency, c.display, c.rateE4);
+        if (left > 0) {
+          const n = Math.ceil(left / mensual);
+          const cosa = /(carro|car|auto|vehicul)/.test(folded) ? L(c.lang, "del carro", "the car") : L(c.lang, `de ${loan.lender}`, loan.lender);
+          return { kind: "answer", family: "meta",
+            verdict: L(c.lang, `Te quedan ${c.money(left)} ${cosa}: pagando ${c.money(mensual)} al mes lo terminas en ${n} mes${n === 1 ? "" : "es"}.`, `On ${cosa} you still owe ${c.money(left)}: paying ${c.money(mensual)} a month you finish in ${n} month${n === 1 ? "" : "s"}.`),
+            pieces: [{ label: L(c.lang, "Te queda", "Still to pay"), minor: left }, { label: L(c.lang, "Tu pago al mes", "Your monthly payment"), minor: mensual }],
+            note: loan.aprBps > 0 ? L(c.lang, "El interés que el préstamo siga generando puede alargar el plazo: esta cuenta divide el saldo de hoy entre tu pago.", "Interest the loan keeps accruing can stretch the term: this math divides today's balance by your payment.") : honesto,
+            source: ["cobros.debo"], lines: 0 };
+        }
+      }
+    }
+  }
+  /* (D) EL AHORRO DEL SUPUESTO EN UN AÑO: «si gasto 300
+   * menos al mes en despensa, ¿cuánto ahorro en un año?»,
+   * «if I spend 30 less a month on groceries, how much do
+   * I save in a year?». */
+  if (mensual !== null && /(cuanto ahorro|cuanto junto|cuanto guardo|how much do i save|how much would i save)/.test(folded)
+    && /(en un ano|en el ano|in a year|al ano|per year)/.test(folded)
+    && (/(menos|less)/.test(folded) || /(apart|guard|ahorr|set aside|put away)/.test(folded))) {
+    const anual = mensual * 12;
+    return { kind: "answer", family: "meta",
+      verdict: L(c.lang, `${/(menos|less)/.test(folded) ? "Gastando" : "Apartando"} ${c.money(mensual)} ${/(menos|less)/.test(folded) ? "menos" : ""} al mes, en un año ${/(menos|less)/.test(folded) ? "ahorras" : "juntas"} ${c.money(anual)}.`.replace("  ", " "), `At ${c.money(mensual)} a month, in a year you ${/(menos|less)/.test(folded) ? "save" : "set aside"} ${c.money(anual)}.`),
+      pieces: [{ label: L(c.lang, "Al mes", "A month"), minor: mensual }, { label: L(c.lang, "En un año", "In a year"), minor: anual }],
+      note: honesto, source: ["ahorros.mes"], lines: 0 };
+  }
+  /* (C) LA META CON SU MES: «necesito 900 para abril,
+   * ¿cuánto guardo al mes?» — el aporte sale de dividir la
+   * meta entre los aportes que caben hasta ese mes. */
+  if (/(cuanto (guardo|aparto|ahorro|tengo que guardar)|how much (do i|should i|to) (save|set aside|put away))/.test(folded)) {
+    const objetivo = amounts.find((v) => v !== mensual) ?? amounts[0];
+    const mesesNom = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre", "january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+    let mesIdx = -1;
+    for (let i = 0; i < mesesNom.length; i++) if (new RegExp(`\\b(para|by|in) ${mesesNom[i]}\\b`).test(folded)) { mesIdx = i % 12; break; }
+    if (objetivo && mesIdx >= 0) {
+      const mesHoy = Number(c.today.slice(5, 7)) - 1;
+      let n = mesIdx - mesHoy;
+      if (n <= 0) n += 12;
+      const aporte = Math.round(objetivo / n);
+      const nombreMes = MONTHS_ES_F[mesIdx];
+      const nombreMesEn = mesesNom[12 + mesIdx].replace(/^./, (ch) => ch.toUpperCase());
+      return { kind: "answer", family: "meta",
+        verdict: L(c.lang, `Para juntar ${c.money(objetivo)} en ${nombreMes.toLowerCase()} guardas ${c.money(aporte)} al mes: son ${n} aportes, uno cada mes hasta ese mes.`, `To have ${c.money(objetivo)} by ${nombreMesEn} you save ${c.money(aporte)} a month: that's ${n} monthly set-asides.`),
+        pieces: [{ label: L(c.lang, "La meta", "The goal"), minor: objetivo }, { label: L(c.lang, "Tu aporte al mes", "Your monthly set-aside"), minor: aporte }],
+        note: honesto, source: ["ahorros.mes"], lines: 0 };
+    }
+  }
+  /* (A) EL PLAZO DEL PLAN: el monto de cada mes y la meta,
+   * con su pregunta de tiempo. El plan empieza de cero:
+   * sus términos mandan, no el guardado del libro. */
+  if (mensual !== null && preguntaMeses) {
+    const objetivo = amounts.filter((v) => v !== mensual).sort((a, b) => b - a)[0];
+    if (objetivo && /(junt|guard|apart|ahorr|save|set aside|put away|reach|have)/.test(folded)) {
+      const n = Math.ceil(objetivo / mensual);
+      const pideFecha = /(para cuando|when will|cuando lo tengo)/.test(folded);
+      let fechaTxt = "";
+      if (pideFecha) {
+        const [yy, mm] = c.today.split("-").map(Number);
+        const total = (mm - 1) + n;
+        const y2 = yy + Math.floor(total / 12);
+        const m2 = (total % 12);
+        const mesesEn = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+        fechaTxt = L(c.lang, ` Lo tienes en ${MONTHS_ES_F[m2].toLowerCase()} de ${y2}.`, ` You'll have it in ${mesesEn[m2]} ${y2}.`);
+      }
+      return { kind: "answer", family: "meta",
+        verdict: L(c.lang, `Apartando ${c.money(mensual)} al mes empezando de cero, juntas ${c.money(objetivo)} en ${n} mes${n === 1 ? "" : "es"}.${fechaTxt}`, `Setting aside ${c.money(mensual)} a month starting from zero, you reach ${c.money(objetivo)} in ${n} month${n === 1 ? "" : "s"}.${fechaTxt}`),
+        pieces: [{ label: L(c.lang, "La meta", "The goal"), minor: objetivo }, { label: L(c.lang, "Tu aporte al mes", "Your monthly set-aside"), minor: mensual }],
+        note: honesto, source: ["ahorros.mes"], lines: 0 };
+    }
+  }
+  return null;
 }
 
 /* ── VENCIMIENTOS Y FECHAS DE DEUDA (Paso 3, frente del cubo 2,
@@ -40383,6 +40515,28 @@ const conLlano = (q: string) => { const t = conLimpio(q); return (t + " ").repla
 function conRaras(resto: string): string[] { return resto.split(" ").filter((w) => w && !CON_VOC.has(w)); }
 export function canonContrafactual(raw: string, lang: string, state: LedgerState, today: string): string | null {
   if (/%/.test(raw)) return null;
+  /* LA ESPECIE 23 DEL LIBRO NUEVO, EN LA DEVOLUCIÓN DE LA
+   * COLISIÓN (2026-12-29): EL AHORRO DEL SUPUESTO NO SE
+   * CANONIZA — «si gasto 300 menos al mes en despensa,
+   * ¿cuánto ahorro en un año?» pregunta cuánto se AHORRA
+   * (la matemática del plan dictado: 300 × 12), y la rama
+   * de montos de esta pieza la reescribía a «Si ahorro 300
+   * al mes, ¿cuánto junto…?», que ya es otra pregunta (el
+   * acumulado), sin la despensa y sin el «menos». Con la
+   * forma entera del supuesto a la vista — el gasto con su
+   * monto y su «menos», su marca de mes, la pregunta de
+   * cuánto se ahorra/junta/guarda y el año — la pieza
+   * calla y la frase original corre al lector del plan
+   * dictado, que la sirve con su premisa fiel. La forma
+   * inglesa corre igual («spend N less a month… how much
+   * do I save in a year»). */
+  {
+    const fV = foldQ(raw);
+    if (/\b(gasto|gaste|gastando|spend|spent|spending)\s+(?:\$\s?)?\d[\d.,]*\s+(menos|less)\b/.test(fV)
+      && /\b(al mes|por mes|cada mes|a month|per month|each month|monthly)\b/.test(fV)
+      && /\b(cuanto (ahorro|ahorra|junto|junta|guardo|guarda)|how much do i (save|set aside|put away))\b/.test(fV)
+      && /\b(en un ano|en el ano|in a year|al ano|per year)\b/.test(fV)) return null;
+  }
   let t = ` ${conLlano(raw)} `; const es = lang === "es";
   if (CON_NOPLAZO.test(t)) return null;
   let cad: "mes" | "sem" | null = null, meses: number | null = null, plazos = 0; const plz = (n: number) => { meses = n; plazos++; return " @plz "; };
@@ -41842,6 +41996,18 @@ function answerSingle(
   {
     const mp = lecMetaPlazo(c, folded);
     if (mp) return mp;
+  }
+  // 0--b2 · EL PLAN QUE SE LE DICTA (especie 23 del libro
+  // nuevo, 2026-12-28): se juzga aquí, antes de las puertas
+  // de la meta y de la factibilidad, porque aquellas leen
+  // las cifras del plan como cifras del libro (la meta en
+  // el monto mensual, el guardado por la meta, el pago
+  // nuevo como un gasto por chequear). La puerta solo
+  // adelanta la llamada: sin las cifras del plan dictado y
+  // su pregunta, el lector cede y la cascada sigue intacta.
+  {
+    const pd = lecPlanDictado(c, folded);
+    if (pd) return pd;
   }
   // 0--c · ENCARGO 4 · LA META FUERTE, antes del Camino y de la
   // capacidad: la brecha, el alcance con propósito y el ritmo con
