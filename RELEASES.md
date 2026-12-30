@@ -12122,3 +12122,43 @@ por línea como lo declaró la entrega):
 - Corrida entera de Canon: red1134, 8.097
   pruebas, 7 fallos (el conjunto parado
   entero), tipos 0, CORRIDA_DONE.
+
+## 1.3.1135 · 2026-12-29
+
+EL RESTO DEL HILO T1 (T8-0028, T8-0029,
+T8-0043, T2-0026), del Constructor,
+admitido el 2026-12-29 y cerrado en la
+medida del Corredor el mismo día: su libro
+difirió en exactamente las 4 filas diana
+de 5.064, las 4 curadas, y el territorio
+del hilo quedó entero en su cuenta.
+
+La pieza:
+- Pedir anotar algo en el otro libro ya no
+  cae en silencio: el Asesor responde que
+  el libro se cambia en el selector de
+  libros de la app y que desde ahí se anota
+  en el otro, y nombra el libro guardado
+  que la persona tiene en el Archivo.
+- Sumar los dos libros en un mes nombrado
+  da ese mes con el total cruzado: «In
+  September 2026: this book, $1,371, and
+  Omar's book, $538; across both, $1,909».
+- «¿Cuánto hemos gastado Tomás y yo el mes
+  pasado?» da el mes pasado (C$12,273:
+  Tomás C$7,915 y tú C$4,358), no el mes en
+  curso.
+- Composición: su base declarada (la
+  1.3.1132, ask2 1a8ea277) es el ask2 vivo
+  byte por byte, así que la cura (ask2
+  6384c0ce, 37 líneas) viajó entera, con su
+  batería nueva hilo-resto.test.ts
+  (a104a03d). La guarda del voto «anotar»
+  queda con la cesión de destino de esta
+  pieza; la forma combinada con la cesión
+  de la costura del relato se escribe
+  cuando esa pieza componga en su asiento,
+  como su acta manda.
+- Corrida entera de Canon: red1135, 8.100
+  pruebas, 7 fallos (el conjunto parado
+  entero), tipos 0, CORRIDA_DONE.
