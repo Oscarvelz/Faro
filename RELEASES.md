@@ -12502,3 +12502,62 @@ como familia equivocada.
 - Corrida entera de Canon: red1142,
   8.111 pruebas, 7 fallos (el conjunto
   parado entero), tipos 0, CORRIDA_DONE.
+
+## 1.3.1143 · 2026-12-30
+
+EL OÍDO OIDO-5 CON EL VIGÍA APAGADO
+(paquete integra-oidos-4 del relevo de
+Claude, cabeza b4ac86f8), aprobado por
+Oscar para publicar con su número
+delante.
+
+La decisión, con su número: en el
+examen sellado que el oído nunca vio,
+medido con vigía el oído pasó (80 de
+148 en español, 77 de 153 en inglés);
+sin vigía, que es lo que se sirve, da
+65 de 148 y 64 de 153: menos de la
+mitad que pedía la puerta y más del
+doble de lo que la app hacía (28 y 26),
+sin estropear ninguna. La batuta de
+Claude no avisaba de esa caída y él
+mismo lo declaró en su LEEME. Oscar
+decidió publicar con ese número
+delante.
+
+El paquete toca exactamente cuatro
+archivos, instalados con su propio
+instalador contra el árbol vivo
+(1.3.1142), que verificó por huella
+que los archivos estaban como la
+primera entrega los dejó:
+- public/oido-4/pesos.json: los pesos
+  sellados de oido-5 (7.088.247 bytes);
+  las cabezas quedan en 29.334.088
+  bytes en total, dentro del
+  presupuesto de 40 MB fijado hoy.
+- public/oido-4/LICENCIAS.md: la
+  postura de la casa, sin el nombre de
+  Oscar y con la frase de xAI
+  actualizada a su ni-confirmo-ni-niego.
+- src/lib/faro/oidos-limpios.js y
+  oidos-limpios.d.ts: el módulo que
+  sirve el oído nuevo.
+- El vigía apagado, verificado por
+  Canon en el módulo compuesto: la app
+  entra solo por conOidos (ask-box) y
+  las envolturas exportadas llevan
+  vigia en falso por defecto; el vigía
+  nunca revisa ni reemplaza una
+  respuesta ya dada.
+
+Diferencia nombrada por el relevo: los
+absolutos de batería del LEEME de
+Claude no cuadran con el árbol vivo;
+su igualdad con y sin el cambio sí se
+sostiene, y la vara de Canon es su
+corrida entera.
+
+- Corrida entera de Canon: red1143,
+  8.111 pruebas, 7 fallos (el conjunto
+  parado entero), tipos 0, CORRIDA_DONE.
