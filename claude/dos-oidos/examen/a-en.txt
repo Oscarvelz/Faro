@@ -1,0 +1,161 @@
+# Section A: what ../oido-4 understands. phrase | time | name | book. Written after seal A.
+= gasto
+how much cash did I let go of in January? | in January
+what amount slipped through my hands in December? | in December
+how much did clothes eat up in January? | in January | Clothes | S1
+how much did I put toward coffee in December? | in December | Coffee | S2
+what did living cost me last month? | last month
+= entro
+how much cash reached me in December? | in December
+how much money did I see drop in January? | in January
+how much did I bring home this month? | this month
+what did my takings come to in January? | in January
+how much dough did I make working in December? | in December
+= fuentes
+who puts food on my table?
+what activities bring me money?
+from how many sides does money reach me?
+= fuente-mayor
+which income carries the most weight in my pocket?
+which of my jobs pays off best?
+what do I make the most money with?
+= cobros
+how many times did I receive money in January? | in January
+on how many occasions did I get a deposit in December? | in December
+how many incomes did I count in January? | in January
+= gastos
+how many times did I open my wallet in January? | in January
+how many payments did I let out in December? | in December
+what number of expenses did I log in January? | in January
+= parte
+what portion of what I take in is tutoring? | | Tutoring | S2
+how much do tips weigh in my income? | | Tips | S3
+how much of my money comes from honey sales? | | Honey sales | S4
+= fuente-menor
+what was the skinniest income I've had?
+what's the tiniest payment I've ever received?
+what was the lowest income I recorded?
+= enque
+which category got out of hand in January? | in January
+what category emptied my pocket in December? | in December
+what did I throw the most money at in January? | in January
+what sucked up the most cash last month? | last month
+= mayor
+what was the hardest hit to my pocket in January? | in January
+which purchase cost me the most in December? | in December
+what was the fattest outlay in January? | in January
+what's the highest payment I've ever made?
+= mes-caro
+which month did my spending get out of hand?
+what month left my wallet shaking?
+what's been the toughest month for my pocket?
+which was my most wasteful month?
+= mes-barato
+which month was I most careful with money?
+what's been my calmest month for spending?
+what month did I let go of the least money?
+= dia-caro
+what day did I let go of the most cash?
+what day did I go overboard spending?
+on what date did I spend like crazy?
+what was my worst spending day in January? | in January
+= dias-sin
+how many days in December did I not touch my wallet? | in December
+how many days did I go without spending a cent in January? | in January
+on how many days in January did I buy nothing? | in January
+how many days did I manage not to spend in December? | in December
+= racha
+how many days in a row have I held out without spending?
+what's my record of days without buying?
+what was the longest stretch I went without spending?
+= compra
+how much do I usually spend each time I buy?
+what does a purchase normally run me?
+what's the normal size of my purchases?
+= media-mes
+how much goes in a normal month?
+what does it cost me to live each month?
+how much do I burn monthly?
+how much goes to coffee each month? | | Coffee | S2
+= media-dia
+how much do I burn daily?
+how much cash goes out each day?
+what's my spending per day?
+= media-semana
+how much do I burn weekly?
+how much cash goes out each week?
+what's my spending over seven days?
+= dias-quedan
+how long until the month closes?
+how many more days does this month have?
+in how many days does February end?
+= queda
+how much is left over for the rest of the month?
+how much money do I reach the end of the month with?
+how much is left in my pocket this month?
+how much do I have to stretch out the month?
+= siempre
+am I spendier than I usually am?
+is my money going faster than normal?
+am I overspending this month?
+am I more spent out than other times?
+= cierre
+how will I end the month if I keep spending the same?
+at the rate I'm going, how do I reach the end of the month?
+where will I be at month's end with this pace?
+= debo
+how much of others' money do I have to give back?
+what do my debts add up to?
+how far in debt am I?
+= me-deben
+how much of my money is out on loan?
+how much do the people who owe me have to pay me?
+how much do I still have to get back from what I lent?
+= falta
+what payments do I have pending this month?
+which bills do I still have to pay before the month ends?
+what's left for me to pay this month?
+= proximo
+what payment do I have right away?
+what's the following bill to hit me?
+what's the first thing I have to pay now?
+= ultimo
+what's the last thing I let money go on?
+what was the most recent expense?
+when did I last buy coffee? | | Coffee | S4
+what's the newest thing I paid for?
+= balance
+does more come in than goes out?
+is more money leaving than I earn?
+did more go out than came in in January? | in January
+= porque
+what's the reason I spent so much in January? | in January
+why did so much money go in December? | in December
+what made me spend so much last month? | last month
+= compara
+is more cash going out than last month?
+have I let go of more money than last month?
+am I doing worse than last month on spending?
+= tope
+how much can I allow myself to spend each day?
+what's the most I can spend daily?
+how much do I have available per day?
+= tengo
+how much cash do I have putting it all together?
+what does everything I have come to?
+what's my total money?
+= resumen
+tell me how I did in January | in January
+how was December for my pocket? | in December
+give me a summary of my money in January | in January
+= finde
+does more cash go out on weekends?
+am I spendier on Saturday and Sunday?
+= repetido
+was I charged twice for the same thing?
+do I have any duplicate charge?
+does any payment show up twice?
+= recorte
+where can I bring my spending down?
+what can I spend less on?
+which expense could I get rid of?

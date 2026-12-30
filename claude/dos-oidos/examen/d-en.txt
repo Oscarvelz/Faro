@@ -1,0 +1,121 @@
+# Section D: general out, neighbors of what ../oido-4 understands and everyday life.
+what day does the library open?
+what day was Shakespeare born?
+how many days are there between Monday and Friday?
+how many days have we gone without rain?
+how many days does a package take?
+how many times has Brazil won the world cup?
+how many times a year do you prune roses?
+what's the highest mountain?
+what was the coldest winter?
+what's the biggest dog?
+what was the hardest question?
+who runs faster, a lion or a zebra?
+in what month are calves born?
+which month has the fewest days?
+what's the best month for planting?
+what happened at the January meeting?
+how was the concert?
+how did the score turn out?
+how do I follow the recipe?
+how is my blood pressure?
+am I eating healthier than before?
+am I running more than last month?
+is there more traffic than usual?
+do I work more on Saturdays?
+do I watch more TV on weekends?
+what's my longest study streak?
+how long have I gone without smoking?
+how long until summer?
+how long until the baby is born?
+how many weeks until the concert?
+how long is a football field?
+how much does an elephant weigh?
+how long does knee surgery take?
+how long does cement take to dry?
+how much sugar goes in the flan?
+how much water do I drink a day?
+how many people live in Lima?
+where does chocolate come from?
+where is that accent from?
+where did that cat come from?
+why is my hair falling out?
+why does the rooster crow?
+why did I sleep so little in January?
+what do I have to cook this week?
+what do I have left to watch in the series?
+what documents do I have left to sign?
+what's my next class?
+when is the next eclipse?
+when was my last doctor's visit?
+what was the last country I visited?
+when did I last see my cousins?
+when was my last exam?
+does any song repeat on the playlist?
+is there anyone with my same last name?
+what can I stop eating?
+where can I lose weight?
+can I cut down the tree?
+how much coffee can I drink a day?
+how much should I walk each day?
+what's the maximum overtime?
+sum up the news for me
+tell me how your day was
+how did my team do in December?
+who should I thank?
+do I owe my neighbor a favor?
+who owes me an explanation?
+how much is a movie ticket?
+how much is a beach lot worth?
+how much does it cost to fix a roof?
+what's the euro at?
+how much does a teacher make?
+how much does a lawyer charge?
+how much did my neighbor spend on his house?
+how much gas does a truck use?
+how much did the raffle raise?
+how much does the company owe?
+what's the minimum wage in Costa Rica?
+which country spends the most on education?
+which profession earns the most?
+which company sold the most in January?
+which job is the calmest?
+where do I pay a fine?
+where do I cash a check?
+how do I ask for a raise?
+how do you calculate a percentage?
+how do I open a bank account?
+what is a budget?
+what does compound interest mean?
+why did the price of bread go up?
+why is it so expensive to live in the city?
+is it a good year to sell?
+should I buy a new or used car?
+is it better to be paid by the hour or by the month?
+does my sister earn more than me?
+how much does my brother-in-law make a month?
+how much does my daughter owe the university?
+what does my husband spend so much on?
+how much does my grandfather have saved?
+recommend me a cheap hotel
+give me an idea for dinner
+tell me a story
+what time is it?
+what clothes do I wear tomorrow?
+will it be cold on Sunday?
+who won the game?
+who painted that picture?
+how do you say good morning in French?
+how do I get gum out of clothes?
+how do you fix a faucet?
+how do I make tortillas?
+do these shoes go together?
+do I have time to shower?
+is there any bread left?
+was there any cake left over?
+where is my umbrella?
+where did I park?
+did I turn off the stove?
+is the little girl asleep yet?
+is the pharmacy open yet?
+did the movie start yet?

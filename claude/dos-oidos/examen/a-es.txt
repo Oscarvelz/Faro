@@ -1,0 +1,161 @@
+# Sección A: lo que entiende ../oido-4. frase | tiempo | nombre | libro. Escritas después del sello A.
+= gasto
+¿cuánta plata dejé ir en enero? | en enero
+¿qué monto se me fue de las manos en diciembre? | en diciembre
+¿cuánto me tragó la ropa en enero? | en enero | ropa | N1
+¿cuánto le dediqué al café en diciembre? | en diciembre | café | N4
+¿en cuánto me salió vivir el mes pasado? | el mes pasado
+= entro
+¿cuánta plata me llegó en diciembre? | en diciembre
+¿qué tanto dinero vi caer en enero? | en enero
+¿cuánto me gané este mes? | este mes
+¿de cuánto fueron mis entradas en enero? | en enero
+¿cuánto billete junté trabajando en diciembre? | en diciembre
+= fuentes
+¿quiénes me dan de comer?
+¿qué actividades me traen dinero?
+¿por cuántos lados me entra la plata?
+= fuente-mayor
+¿qué entrada pesa más en mi bolsillo?
+¿cuál de mis trabajos rinde más?
+¿con qué hago más dinero?
+= cobros
+¿cuántas veces recibí dinero en enero? | en enero
+¿en cuántas ocasiones me depositaron en diciembre? | en diciembre
+¿cuántos ingresos conté en enero? | en enero
+= gastos
+¿cuántas veces abrí la billetera en enero? | en enero
+¿cuántos pagos solté en diciembre? | en diciembre
+¿qué cantidad de gastos anoté en enero? | en enero
+= parte
+¿qué porción de lo que me entra son las clases? | | clases | N1
+¿cuánto pesan las propinas en mis ingresos? | | propinas | N3
+¿qué tanto de mi dinero viene de la miel? | | miel | N4
+= fuente-menor
+¿cuál fue la entrada más flaca que tuve?
+¿cuál ha sido mi cobro más pequeñito?
+¿cuál fue el ingreso más bajo que anoté?
+= enque
+¿en qué rubro se me fue la mano en enero? | en enero
+¿qué categoría me vació el bolsillo en diciembre? | en diciembre
+¿a qué le eché más dinero en enero? | en enero
+¿qué me chupó más plata el mes pasado? | el mes pasado
+= mayor
+¿cuál fue el golpe más fuerte a mi bolsillo en enero? | en enero
+¿qué compra me salió más cara en diciembre? | en diciembre
+¿cuál fue el desembolso más gordo de enero? | en enero
+¿cuál ha sido el pago más alto que he hecho?
+= mes-caro
+¿en qué mes se me fue más la mano?
+¿qué mes me dejó temblando la cartera?
+¿cuál ha sido el mes más duro para mi bolsillo?
+¿cuál fue mi mes de más despilfarro?
+= mes-barato
+¿en qué mes cuidé más la plata?
+¿cuál ha sido mi mes más tranquilo de gastos?
+¿qué mes solté menos dinero?
+= dia-caro
+¿cuál fue el día que más plata solté?
+¿qué día me fui de boca gastando?
+¿en qué fecha gasté como loco?
+¿cuál fue mi peor día de gastos en enero? | en enero
+= dias-sin
+¿cuántos días de diciembre no toqué la cartera? | en diciembre
+¿cuántos días estuve sin gastar un centavo en enero? | en enero
+¿en cuántos días de enero no compré nada? | en enero
+¿cuántos días logré no gastar en diciembre? | en diciembre
+= racha
+¿cuántos días seguidos he aguantado sin gastar?
+¿cuál es mi récord de días sin comprar?
+¿cuál fue la temporada más larga que pasé sin gastar?
+= compra
+¿cuánto suelo gastar cada vez que compro?
+¿de cuánto me sale una compra normalmente?
+¿cuál es el tamaño normal de mis compras?
+= media-mes
+¿cuánto se me va en un mes normal?
+¿qué me cuesta vivir cada mes?
+¿cuánto quemo mensualmente?
+¿cuánto se me va en café cada mes? | | café | N1
+= media-dia
+¿cuánto quemo diariamente?
+¿cuánta plata se me va cada día?
+¿cuál es mi gasto por jornada?
+= media-semana
+¿cuánto quemo semanalmente?
+¿cuánta plata se me va cada semana?
+¿cuál es mi gasto de siete días?
+= dias-quedan
+¿cuánto falta para que cierre el mes?
+¿cuántos días más tiene este mes?
+¿en cuántos días termina febrero?
+= queda
+¿cuánto me sobra para lo que falta del mes?
+¿con cuánta plata llego a fin de mes?
+¿qué tanto me queda en la bolsa este mes?
+¿cuánto me queda para estirar el mes?
+= siempre
+¿ando más gastador que de costumbre?
+¿se me está yendo la plata más rápido de lo normal?
+¿este mes estoy gastando de más?
+¿voy más gastado que otras veces?
+= cierre
+¿cómo voy a terminar el mes si sigo gastando igual?
+al paso que voy, ¿cómo llego a fin de mes?
+¿cómo quedo a fin de mes con este ritmo?
+= debo
+¿cuánta plata ajena tengo que devolver?
+¿a cuánto llegan mis deudas?
+¿qué tan endeudado ando?
+= me-deben
+¿cuánta plata mía anda prestada?
+¿cuánto tienen que pagarme los que me deben?
+¿cuánto me falta recuperar de lo que presté?
+= falta
+¿qué pagos tengo pendientes este mes?
+¿qué cuentas me quedan por pagar antes de fin de mes?
+¿qué me toca pagar todavía este mes?
+= proximo
+¿qué pago me toca enseguida?
+¿cuál es la siguiente cuenta que me cae?
+¿qué es lo primero que tengo que pagar ahora?
+= ultimo
+¿en qué fue lo último que solté dinero?
+¿cuál fue el gasto más reciente?
+¿cuándo compré café la última vez? | | café | N4
+¿qué fue lo más nuevo que pagué?
+= balance
+¿me entra más de lo que se me va?
+¿se me va más plata de la que gano?
+¿en enero salió más de lo que entró? | en enero
+= porque
+¿a qué se debe que gastara tanto en enero? | en enero
+¿por qué se me fue tanto dinero en diciembre? | en diciembre
+¿qué hizo que gastara tanto el mes pasado? | el mes pasado
+= compara
+¿se me va más plata que el mes pasado?
+¿he soltado más dinero que el mes pasado?
+¿este mes voy peor que el pasado en gastos?
+= tope
+¿cuánto me puedo permitir gastar cada día?
+¿cuánto es lo más que puedo gastar diario?
+¿de cuánto dispongo por día?
+= tengo
+¿cuánta plata tengo juntando todo?
+¿a cuánto llega todo lo que tengo?
+¿cuál es mi dinero total?
+= resumen
+cuéntame cómo me fue en enero | en enero
+¿qué tal estuvo diciembre para mi bolsillo? | en diciembre
+hazme un resumen de mi dinero en enero | en enero
+= finde
+¿los fines de semana se me va más plata?
+¿soy más gastador sábado y domingo?
+= repetido
+¿me cobraron dos veces lo mismo?
+¿tengo algún cargo duplicado?
+¿aparece algún pago dos veces?
+= recorte
+¿dónde le puedo bajar al gasto?
+¿en qué puedo gastar menos?
+¿qué gasto podría eliminar?

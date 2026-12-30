@@ -1,0 +1,56 @@
+material	¿cuánto me gané este mes?
+material	¿qué actividades me traen dinero?
+material	¿en cuántas ocasiones me depositaron en diciembre?
+espanol-2	¿en qué mes se me fue más la mano?
+material	¿qué mes solté menos dinero?
+material	¿cuál es mi récord de días sin comprar?
+material	¿cuánto se me va en un mes normal?
+material	¿cuánto me sobra para lo que falta del mes?
+lista-limpia	¿ando más gastador que de costumbre?
+tajadas-oido	¿qué tan endeudado ando?
+tajadas-oido	¿cuánta plata mía anda prestada?
+dias-2	¿qué me toca pagar todavía este mes?
+material	¿me cobraron dos veces lo mismo?
+material	¿tengo algún cargo duplicado?
+material	¿en qué puedo gastar menos?
+material	¿qué gasto podría eliminar?
+material	¿cuánto tengo libre de verdad?
+material	¿cuánto es seguro gastar?
+material	¿qué tanto puedo soltar este mes?
+material	proyección de mis ahorros para diciembre
+material	¿cuándo vence {C}?
+lista-limpia	¿quién inventó {C}?
+oido-4	¿cuánto debería tener ahorrado a mi edad?
+oido-4	¿cuánto café puedo tomar al día?
+material	¿a cómo está el euro?
+ciego-2	¿cuánto gana un maestro?
+oido-4	¿cuánto cobra un abogado?
+material	¿qué es un presupuesto?
+material	¿qué significa interés compuesto?
+cruces	¿qué hora es?
+tajadas-oido	¿quién ganó el partido?
+material	how many times did I open my wallet in January?
+material	what's my spending per day?
+ciego-14	how long until the month closes?
+material	how much is left over for the rest of the month?
+lista-limpia	am I overspending this month?
+material	what do my debts add up to?
+oido-4	how far in debt am I?
+oido-4	when did I last buy coffee?
+material	why did so much money go in December?
+material	what made me spend so much last month?
+lista-limpia	am I doing worse than last month on spending?
+veto-historia	does {C} show as paid?
+material	do I still owe {C}?
+material	did I forget to pay {C}?
+material	how do I download my accounts?
+material	how much can I treat myself to this month?
+oido-4	how much should I have saved at my age?
+oido-4	how much coffee can I drink a day?
+ciego-2	how much does a teacher make?
+oido-4	how much does a lawyer charge?
+segundos	how do I open a bank account?
+material	what is a budget?
+material	what does compound interest mean?
+cruces	what time is it?
+tajadas-oido	who won the game?

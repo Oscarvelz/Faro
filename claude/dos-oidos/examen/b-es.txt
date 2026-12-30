@@ -1,0 +1,84 @@
+= pagado
+¿{C} ya quedó atrás este mes?
+¿ya le di lo suyo a {C}?
+¿ya me encargué de {C}?
+quiero saber si {C} ya está cubierto
+¿hice ya lo de {C}?
+¿se fue ya el pago de {C}?
+¿ya terminé con {C} por este mes?
+¿me toca aún lo de {C}?
+¿está cancelado ya {C}?
+¿{C} figura como pagado?
+¿ya mandé el dinero de {C}?
+¿le debo todavía a {C}?
+¿ya cumplí con el recibo de {C}?
+¿{C} sigue sin pagarse?
+¿ya no debo {C}?
+¿quedó cubierto {C} en febrero?
+a ver, ¿{C} ya lo pagué o no?
+¿ya saldé cuentas con {C}?
+¿olvidé pagar {C}?
+¿se me quedó sin pagar {C}?
+= exportar
+¿cómo descargo mis cuentas?
+¿cómo paso mis gastos a excel?
+quiero llevarme mi información
+¿puedo sacar mis números en una hoja?
+hazme un archivo con mis movimientos
+¿cómo saco el libro para imprimirlo?
+¿se puede bajar todo esto?
+necesito mis registros en pdf
+¿cómo le doy una copia a mi contador?
+quiero guardar mis datos en mi computadora
+¿cómo mando mis cuentas por correo?
+¿dónde bajo mi historial?
+¿me lo puedes poner en una tabla de excel?
+quiero mis gastos en papel
+¿cómo hago un respaldo del libro?
+dame mis datos en un archivo
+¿cómo convierto mis cuentas en un documento?
+¿hay manera de descargar los gastos del año?
+¿cómo exporto?
+necesito enviar mis movimientos a otra persona
+= disponible
+¿cuánto me queda de margen para gastar?
+¿cuánto puedo usar todavía sin tocar los recibos?
+¿cuánta plata tengo libre para el mes?
+después de lo fijo, ¿con cuánto me quedo para gastar?
+¿cuánto dinero me sobra ya pagado todo?
+¿hasta dónde me da el dinero este mes?
+¿cuánto puedo darme de gusto este mes?
+¿cuánto tengo libre de verdad?
+¿qué cantidad puedo gastar todavía?
+¿cuánto espacio tengo para gastos este mes?
+¿cuánto es seguro gastar?
+sin contar los pagos fijos, ¿cuánto me queda?
+¿cuánto puedo gastar de más sin problema?
+¿cuánto efectivo libre me queda este mes?
+¿con cuánto me puedo mover este mes?
+¿me queda algo para gastar?
+¿cuánto me dejan los recibos para gastar?
+¿cuánto hay disponible para gastar?
+¿qué tanto puedo soltar este mes?
+¿cuánto puedo usar de aquí a fin de mes?
+= ahorro-futuro
+¿cuánto tendré ahorrado al acabar diciembre?
+¿con cuántos ahorros termino el año?
+¿cuánto voy a juntar de aquí a diciembre?
+si no cambio nada, ¿cuánto tendré guardado a fin de año?
+¿a cuánto llegarán mis ahorros en diciembre?
+¿cuánta plata voy a tener apartada en navidad?
+calcula cuánto ahorro tendré a final de año
+¿cuánto crece mi ahorro de aquí a fin de año?
+¿qué tanto habré ahorrado cuando acabe el año?
+a este paso, ¿cuánto ahorro para navidad?
+¿cuánto dinero guardado tendré para diciembre?
+¿cuál será mi ahorro en diciembre?
+¿cómo estarán mis ahorros al cierre del año?
+¿cuánto voy a acumular en ahorros este año?
+¿cuánto lograré guardar para fin de año?
+ahorrando lo de siempre, ¿cuánto junto en el año?
+proyección de mis ahorros para diciembre
+¿tendré mucho ahorrado en diciembre?
+¿cuánto me espera en ahorros a fin de año?
+¿cuánto sumarán mis ahorros en año nuevo?

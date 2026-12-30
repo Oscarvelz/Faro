@@ -1,0 +1,84 @@
+= pagado
+is {C} behind me this month?
+did I already give {C} its share?
+have I dealt with {C}?
+I want to know if {C} is already covered
+did I already do {C}?
+did the money for {C} leave yet?
+am I done with {C} for this month?
+is it still my turn to pay {C}?
+is {C} paid off yet?
+does {C} show as paid?
+did I already send the money for {C}?
+do I still owe {C}?
+did I meet the bill for {C} yet?
+is {C} still unpaid?
+do I no longer owe {C}?
+was {C} covered in February?
+let's see, did I pay {C} or not?
+did I already settle accounts with {C}?
+did I forget to pay {C}?
+did {C} go unpaid?
+= exportar
+how do I download my accounts?
+how do I move my expenses to excel?
+I want to take my information with me
+can I get my numbers on a sheet?
+make me a file with my transactions
+how do I get the book out to print it?
+can all this be downloaded?
+I need my records in pdf
+how do I give my accountant a copy?
+I want to store my data on my computer
+how do I send my accounts by email?
+where do I download my history?
+can you put it in an excel table for me?
+I want my expenses on paper
+how do I make a backup of the book?
+give me my data in a file
+how do I turn my accounts into a document?
+is there a way to download the year's expenses?
+how do I export?
+I need to send my transactions to someone else
+= disponible
+how much margin do I have left to spend?
+how much can I still use without touching the bills?
+how much cash do I have free for the month?
+after the fixed stuff, what am I left with to spend?
+how much money is left with everything paid?
+how far does my money go this month?
+how much can I treat myself to this month?
+how much do I really have free?
+what amount can I still spend?
+how much room do I have for expenses this month?
+how much is safe to spend?
+not counting fixed payments, how much is left?
+how much more can I spend without a problem?
+how much free cash is left this month?
+how much do I have to move around with this month?
+is there anything left for me to spend?
+how much do the bills leave me to spend?
+how much is available to spend?
+how much can I let go of this month?
+how much can I use between now and month's end?
+= ahorro-futuro
+how much will I have saved when December is over?
+how much in savings do I end the year with?
+how much am I going to put together by December?
+if I change nothing, how much will I have saved at year end?
+how much will my savings reach in December?
+how much money will I have set aside at Christmas?
+work out how much savings I'll have at the end of the year
+how much does my savings grow between now and year end?
+how much will I have saved once the year is over?
+at this pace, how much do I save by Christmas?
+how much saved money will I have for December?
+what will my savings be in December?
+how will my savings stand at the close of the year?
+how much will I build up in savings this year?
+how much will I manage to put away by year end?
+saving the usual, how much do I gather in the year?
+projection of my savings for December
+will I have a lot saved in December?
+how much is waiting for me in savings at year end?
+what will my savings add up to at New Year's?

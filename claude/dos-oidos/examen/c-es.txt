@@ -1,0 +1,85 @@
+# Sección C: de fuera, vecinas de las cuatro familias de ../oido-chico-2.
+= pagado
+¿cuándo vence {C}?
+¿cuánto me subieron {C} este año?
+¿ya repararon {C}?
+¿ya regresó {C}?
+¿ya hablaste con los de {C}?
+¿por qué está tan lento {C}?
+¿ya contrataron {C} mis vecinos?
+¿ya me aprobaron {C} nuevo?
+quiero cancelar {C} para siempre
+¿puedo compartir {C} con mi hermano?
+¿quién inventó {C}?
+¿ya funciona {C}?
+¿ya cambiaron la contraseña de {C}?
+¿ya vino el técnico de {C}?
+¿puedo dejar de pagar {C} un mes?
+¿{C} es deducible de impuestos?
+¿ya limpiaron {C}?
+¿conviene pagar {C} por año?
+¿ya subió de precio {C}?
+¿ya avisaste a {C} que me mudo?
+= exportar
+quiero descargar una película
+¿cómo imprimo un boleto de avión?
+¿cómo saco copia de mi cédula?
+¿puedo exportar mangos a Canadá?
+¿cómo guardo las sobras de comida?
+¿dónde bajo canciones gratis?
+¿cómo paso una foto a dibujo?
+¿cómo mando un paquete por correo?
+necesito una copia de la llave del carro
+¿cómo convierto libras a kilos?
+¿cómo hago un currículum en pdf?
+¿qué formato usa una carta formal?
+¿cómo recupero mis contactos?
+¿cómo importo un carro?
+¿cómo saco el pasaporte?
+¿puedes borrar todo lo mío?
+¿cómo se lee un estado de cuenta?
+¿cómo descargo la batería del todo?
+quiero sacar una maestría
+¿cómo guardo un secreto?
+= disponible
+¿hay habitaciones libres para el sábado?
+¿cuánto tiempo me queda de contrato?
+¿cuántos días libres me quedan?
+¿cuánto cupo tiene mi tarjeta?
+¿me alcanza la pintura para dos paredes?
+¿cuánto me sobró en noviembre?
+¿cuánto debería gastar en regalos?
+¿puedo gastar 500 en un celular?
+¿cuánta memoria libre tiene mi computadora?
+¿cuánto le sobra a mi hijo de su mesada?
+¿cuánto queda de arroz?
+¿cuánto margen de error tiene la encuesta?
+¿qué puedo usar para limpiar vidrios?
+¿cuánta agua queda en el tanque?
+¿cuánto me falta para jubilarme?
+¿estoy libre el jueves?
+¿qué me queda por estudiar?
+¿cuánto puedo cargar en el avión?
+¿puedo gastar menos agua?
+¿cuánto espacio hay en la bodega?
+= ahorro-futuro
+¿cuántos invitados tendré en navidad?
+¿cuánto voy a medir a fin de año?
+¿dónde voy a vivir en diciembre?
+¿cuánta gente vendrá en año nuevo?
+¿qué voy a cocinar en navidad?
+¿cuánto costará el pavo en diciembre?
+¿cuánto debería tener ahorrado a mi edad?
+¿cuánto ahorra una familia normal?
+¿ahorro luz con focos led?
+¿cuánto va a crecer mi hija este año?
+¿cuánto subirá el dólar para diciembre?
+¿cuántos kilos bajaré para diciembre?
+¿es mejor ahorrar o invertir?
+¿qué banco paga más por mis ahorros?
+¿cuánto ahorró mi hermano el año pasado?
+¿habrá aguinaldo este año?
+¿cuánto van a costar los juguetes en diciembre?
+¿cómo ahorro tiempo en la cocina?
+¿cuánto me pagarán en diciembre?
+¿cuánto llevaré trabajando aquí en diciembre?
