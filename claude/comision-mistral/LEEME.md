@@ -36,6 +36,21 @@ No se mete en ninguna de las 50 de fuera y no estropea ninguna. **El oído de Gr
 
 `repetido` en inglés no cuenta: el motor no sabe contestar «do I have any repeated expense?». Eso no lo arregla un oído.
 
+## Tanda 1: sirve
+`tanda-1.md`, 200 frases de `gasto`, `entro` y `gastos`. Moldes distintos, 74 %; con muletilla, ninguna. Cuatro coinciden con exámenes y se quitan. Menos variada que la prueba: 130 de 150 dicen enero, porque el ejemplo lo decía. No estorba, porque el oído no ve qué mes es, pero desgasta el resto. Hay que mirar a mano unas pocas etiquetas, como «¿en qué se me fue la plata en enero?», que pregunta en qué y no cuánto.
+
+| Preguntas que el motor no contesta bien | Español, de 27 | Inglés, de 50 |
+|---|---|---|
+| La app de hoy | 6 | 6 |
+| Oído de Grok, sin vigía | 7 | 12 |
+| Oído de Grok, con vigía | 13 | 15 |
+
+El oído se mete en 1 de 50 de fuera: «¿cuánto se paga de luz en promedio?».
+
+**Para el motor, sin oídos de por medio (1.3.1140, 17 de febrero de 2027, libros sintéticos N1 y N2):**
+- «¿en qué gasté más en enero?» → «Este mes, tu mayor gasto es Transporte: $414». Da febrero.
+- «¿cuántas veces me pagaron en enero?» → «Este mes cobraste 5 veces, por $3,090 en total». La misma respuesta que para este mes.
+
 ## Qué sigue
 El resto del pedido, con `TANDAS.md`: 1.400 frases en 7 tandas. El pedido 2 de la primera vuelta queda descartado por decisión de Oscar. Cuando el oído nuevo esté sellado hará falta un examen de otra mano, mejor de personas.
 
