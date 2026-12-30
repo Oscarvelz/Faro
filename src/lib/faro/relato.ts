@@ -2363,6 +2363,25 @@ export function parseRelato(
    * recordar; el dictado con su «anota» y los demás
    * preludios no se tocan. */
   if (!forced && /^(recuerdame|recordame|acuerdame|acordame|recuerda|recorda|recordarme|acuerdate|remind)\b/.test(foldQ(raw))) return { kind: "unknown", figures: [] };
+  /* LA COSTURA DEL RELATO (2026-12-29): LA PREGUNTA NO SE
+   * ASIENTA NI SE LE PIDE EL MONTO. «Cuéntame qué gasté
+   * hoy» caía aquí: el relato oía el verbo, tomaba el
+   * preludio por concepto y preguntaba «¿De cuánto fue?»,
+   * y esa pregunta se quedaba con el turno entero aunque
+   * la cascada sirve la forma. El relato cede ante la
+   * forma de pregunta — el preludio de contar con su
+   * palabra y su verbo de lo hecho, el «qué» al frente,
+   * el «tell me» y el «what did I» — sin cifra en el
+   * turno: el dictado que trae su monto no se toca, y la
+   * continuación forzada corre como siempre. Es la otra
+   * cara de la misma costura que el clasificador oye en
+   * ask2: entre los dos, la pregunta llega a su cascada. */
+  if (!forced && !/\d/.test(foldQ(raw)) && (
+    /\b(cuentame|contame|avisame|decime)\s+(que|cuanto|cuanta|cuantos|cuando|donde|cual|cuales|quien|como)\s+(gaste|gastado|pague|pagado|compre|ingrese|ingreso|gane|cobre|recibi|vendi|debo|tengo|hay|entro|salio|pagos|cobros|gastos|ingresos|movimientos)\b/.test(foldQ(raw))
+    || /^que (gaste|pague|compre|ingrese|ingreso|gane|cobre|recibi|vendi|debo|tengo)\b/.test(foldQ(raw).replace(/^[¿¡\s]+/, ""))
+    || /\btell me\b[^?]*\b(what|how much|how many|when|which|who)\s+(i|you|we|it|is|was|are|were|did|do|does)\b/.test(foldQ(raw))
+    || /^what did i\b/.test(foldQ(raw).replace(/^[¿¡\s]+/, ""))
+  )) return { kind: "unknown", figures: [] };
   /* LA CURA DE LOS «SÍ» (2026-12-28): LA VUELTA DEL
    * GASTO COMPARTIDO NO NACE INGRESO. «Mi roommate me
    * pagó su mitad de la renta» se leía por el bigrama

@@ -79,6 +79,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1137",
+    date: "2026-12-29",
+    level: "menor",
+    clase: "fix",
+    title: {
+      es: "«Cuéntame qué gasté hoy» ya recibe respuesta",
+      en: "“Tell me what I spent today” now gets an answer",
+    },
+    points: {
+      es: [
+        "El Asesor ya entiende «cuéntame qué gasté hoy» y «qué gasté hoy» como preguntas y te responde, en vez de pedirte el monto como si le estuvieras dictando un gasto; y en inglés ya responde «what did I spend today».",
+      ],
+      en: [
+        "The Advisor now takes “tell me what I spent today” and “what did I spend today” as questions and answers them, instead of asking you for the amount as if you were dictating an expense.",
+      ],
+    },
+  },
+  {
     version: "1.3.1136",
     date: "2026-12-29",
     level: "menor",

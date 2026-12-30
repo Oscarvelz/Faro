@@ -37628,7 +37628,15 @@ function answerBankQuestionInner(
    * turno sigue a la cascada, donde el lector declara y
    * ningún asiento nace en este libro (la libreta cede ante
    * la misma forma en su propio asiento). */
-  if (!convo && !pin && cabezaOidoVota(raw) === "anotar" && !/\b(ponlo|ponla|ponelo|ponela|quiero anotar|anotar esto|anotar en|put it|log it|log this|record it|add it|add up)\b[^?]*\b(otro libro|other book|my book|this book|este libro)\b/.test(foldQ(raw))) return { kind: "unknown" };
+  /* LA COSTURA DEL RELATO (2026-12-29): la puerta del oído
+   * tampoco mata la pregunta con preludio — su voto oye el
+   * verbo («cuéntame qué ingresó hoy» vota «anotar») y la
+   * forma es una pregunta que la cascada sirve. Las dos
+   * cesiones quedan juntas en la misma guarda, en la forma
+   * combinada que el acta de la costura escribe. */
+  if (!convo && !pin && cabezaOidoVota(raw) === "anotar"
+    && !/\b(ponlo|ponla|ponelo|ponela|quiero anotar|anotar esto|anotar en|put it|log it|log this|record it|add it|add up)\b[^?]*\b(otro libro|other book|my book|this book|este libro)\b/.test(foldQ(raw))
+    && !formaPreguntaCostura(raw)) return { kind: "unknown" };
   /* LA PUERTA DEL CONTRAFACTUAL (Duet, asiento temprano por
    * orden del comandante, 2026-12-19): la forma se reconoce
    * antes de computar sobre el contenido, como la puerta de
@@ -43184,7 +43192,7 @@ function answerSingle(
    * entre meses) y la suma de ese mes es de historia; sin
    * esta forma, la pregunta caía en silencio con el dato
    * en el libro. */
-  const sumGate5 = /(cuanto (gaste|gasto|gano|gane|entro|ingrese|ingreso|llevo|pago|pague|he pagado|recibi|recibimos|cobre)|cuanto dinero (gaste|gasto|gano|gane|recibi|cobre|pague|compre|entro|ingrese|ingreso)|cuanto recibo|cuanto me (entro|entra|pagaron|depositaron|ingresaron|dieron)|cuanto se (recibio|deposito|cobro|gano|ingreso)|cuanto (pago|cuesta|cuestan|costaron|costo) |cuanto (fue|es|ha sido) lo que (gaste|gano|pague|compre|entro|recibi)|how much (did|do) i (spend|earn|pay|collect)|how much (was|were) collected|how much have i collected|cuanto he (gastado|ganado|recibido)|cuanto (ha entrado|dinero ha entrado|dinero entro)|cuanto es mi (ingreso|sueldo|salario)|mi ingreso mensual|gasto hormiga|gastos (chicos|pequenos|menores)|how much (did i earn|do i earn|have i earned|has come in|came in)|how much money did i (spend|earn|pay|receive)|how much did i (receive|get paid)|how much have i received|how much (tax|did i pay in tax)|cuanto va (de|del|en) |cuanto (va|vamos) de )|cual fue mi gasto promedio|what was my average ([a-z]+ )?(spend|spending)|what'?s my ([a-z]+ )?spending (for|in|on) |what is my ([a-z]+ )?spending (for|in|on) /;
+  const sumGate5 = /(cuanto (gaste|gasto|gano|gane|entro|ingrese|ingreso|llevo|pago|pague|he pagado|recibi|recibimos|cobre)|cuanto dinero (gaste|gasto|gano|gane|recibi|cobre|pague|compre|entro|ingrese|ingreso)|cuanto recibo|cuanto me (entro|entra|pagaron|depositaron|ingresaron|dieron)|cuanto se (recibio|deposito|cobro|gano|ingreso)|cuanto (pago|cuesta|cuestan|costaron|costo) |cuanto (fue|es|ha sido) lo que (gaste|gano|pague|compre|entro|recibi)|how much (did|do) i (spend|earn|pay|collect)|what did i (spend|spent|pay|paid|earn|earned|buy|bought|receive|received) today|how much (was|were) collected|how much have i collected|cuanto he (gastado|ganado|recibido)|cuanto (ha entrado|dinero ha entrado|dinero entro)|cuanto es mi (ingreso|sueldo|salario)|mi ingreso mensual|gasto hormiga|gastos (chicos|pequenos|menores)|how much (did i earn|do i earn|have i earned|has come in|came in)|how much money did i (spend|earn|pay|receive)|how much did i (receive|get paid)|how much have i received|how much (tax|did i pay in tax)|cuanto va (de|del|en) |cuanto (va|vamos) de )|cual fue mi gasto promedio|what was my average ([a-z]+ )?(spend|spending)|what'?s my ([a-z]+ )?spending (for|in|on) |what is my ([a-z]+ )?spending (for|in|on) /;
   /* EL HUECO 2 DE COBERTURA: la marca de comparación con su
    * segundo período manda sobre la lista y la suma coloquial —
    * «¿en qué gasté más esta semana comparado con la pasada?» es
@@ -43722,6 +43730,24 @@ export function classifyBankQuestion(raw: string): { isQuestion: boolean; family
   if (r.isQuestion && esEmisionMixta(raw)) return { isQuestion: false, family: r.family };
   return r;
 }
+/* LA COSTURA DEL RELATO (2026-12-29): LAS MARCAS DE LA
+ * PREGUNTA QUE LA COSTURA DE LA CAJA NO OÍA — el preludio
+ * de contar con su palabra de pregunta y su verbo de lo
+ * ya hecho, el «qué» al frente con su verbo, y las dos
+ * formas inglesas. Las comparten el oído del clasificador
+ * y la puerta del oído: un turno con esta forma es una
+ * pregunta aunque la cabeza vote dictado. El relato lleva
+ * su propia copia de las marcas en su cerca de cesión. */
+const PREGUNTA_COSTURA_ES = /\b(cuentame|contame|avisame|decime)\s+(que|cuanto|cuanta|cuantos|cuando|donde|cual|cuales|quien|como)\s+(gaste|gastado|pague|pagado|compre|ingrese|ingreso|gane|cobre|recibi|vendi|debo|tengo|hay|entro|salio|pagos|cobros|gastos|ingresos|movimientos)\b/;
+const PREGUNTA_COSTURA_QUE = /^que (gaste|pague|compre|ingrese|ingreso|gane|cobre|recibi|vendi|debo|tengo)\b/;
+const PREGUNTA_COSTURA_EN = /\btell me\b[^?]*\b(what|how much|how many|when|which|who)\s+(i|you|we|it|is|was|are|were|did|do|does)\b|^what did i\b/;
+function formaPreguntaCostura(raw: string): boolean {
+  const f = foldQ(raw);
+  const limpia = f.replace(/^[¿¡\s]+/, "");
+  if (!/\d/.test(f) && (PREGUNTA_COSTURA_ES.test(f) || PREGUNTA_COSTURA_QUE.test(limpia))) return true;
+  return PREGUNTA_COSTURA_EN.test(limpia);
+}
+
 function classifyBankQuestionBase(raw: string): { isQuestion: boolean; family: BankFamilyId | "aprendizaje" | null } {
   const folded = normalizeEs(repairGateTypos(foldQ(raw)));
   /* ESPECIES 21 Y 22 DEL LIBRO NUEVO (2026-12-26): EL
@@ -43769,6 +43795,25 @@ function classifyBankQuestionBase(raw: string): { isQuestion: boolean; family: B
     || /^(on|en)\s+[a-záéíóúñ]+(\s+[a-záéíóúñ]+)?$/.test(restoCorr));
   const isQuestion = esCorreccionMetrica
     || esCorreccionDesplazamiento
+    /* LA COSTURA DEL RELATO (2026-12-29): LA PREGUNTA CON
+     * PRELUDIO DE CONTAR Y LA DE «QUÉ» A SECAS. El oído de
+     * pregunta traía «dime» y «muéstrame» pero no «qué» a
+     * secas ni los preludios «cuéntame», «avísame», «decime»:
+     * «cuéntame qué gasté hoy» no entraba como pregunta, el
+     * relato la tomaba por dictado sin monto y su pregunta
+     * («¿De cuánto fue?») se quedaba con el turno, aunque la
+     * cascada sí sirve la forma. La marca es el preludio con
+     * su palabra de pregunta y su verbo de lo ya hecho, o el
+     * «qué» al frente con el verbo, o el «tell me» y el
+     * «what did I» ingleses — sin cifra en el turno, que la
+     * cifra es del dictado. «Avísame cuando venza» no trae
+     * verbo de lo hecho y sigue siendo programa. Las tres
+     * marcas viven en PREGUNTA_COSTURA_* y las comparte la
+     * puerta del oído, que tampoco puede matar esta forma
+     * con su voto de dictado («cuéntame qué ingresó hoy»
+     * oye «ingresó» y vota «anotar»). */
+    || (!/\d/.test(folded) && (PREGUNTA_COSTURA_ES.test(foldedQ) || PREGUNTA_COSTURA_QUE.test(foldedQ)))
+    || PREGUNTA_COSTURA_EN.test(foldedQ)
     || /[¿?]/.test(raw)
     || /\b(cuanto|cuanta|cuantos|cuantas|cuando|donde|cual|cuales|quien|quienes|como|por que|para que|puedo|puedes|puede|debo|hay|tengo|quiero|necesito|sabes|dime|muestrame|ensename)\b/.test(foldedQ)
     || /^(si |if )/.test(folded)
