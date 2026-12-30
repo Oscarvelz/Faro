@@ -38634,7 +38634,33 @@ function answerBankQuestionInner(
     const mq = manoPara(state, raw, lang, today, !!(convo || askFrame));
     if (mq && mq !== raw) {
       const rm = answerBankQuestionInner(state, key, lang, names, mq, parseCtx, today, pin, mode, learned, convo, askFrame, { ...(self ?? {}), manoUsada: true }, hilo);
-      if (rm.kind === "answer") return rm;
+      if (rm.kind === "answer") {
+        /* LA COSTURA DE LA MANO (ola de la costura, 2026-12-29):
+         * la respuesta de la mano se cose en la conversación
+         * bajo la pregunta ORIGINAL, no bajo la reformulada.
+         * La corrida interna cosió su marco citando la forma
+         * canónica — piezas que la persona nunca preguntó — y
+         * un fragmento posterior podía contestarse contra
+         * ellas (el resto declarado del aterrizaje: C2800, con
+         * C1452 y C1801 en su clase). El veredicto, la familia
+         * y las piezas son los de la respuesta; la cita, el
+         * período, la exclusión, la cuenta y la persona del
+         * marco se releen de las palabras del usuario. La
+         * excepción medida: si el turno original es un
+         * fragmento pelado («y gastos», «and spent») no hay
+         * pregunta original que coser — su marco es costura
+         * del hilo, no cita, y queda el de la forma servida
+         * (con la cita del fragmento, la maquinaria de
+         * seguimiento perdía dos servicios medidos en el
+         * campo: C1452 y la clase de C1946 nace de un marco
+         * de pregunta entera, no de esta excepción). */
+        const fo = foldQ(raw);
+        const esFragmento = !/\b(cuanto|cuanta|cuantos|cuando|donde|como|quien|cual|que|how|when|where|what|who|which)\b/.test(fo)
+          && !/\b(gaste|deben|debo|pague|ingrese|gane|ahorre|debe|spent|paid|earned|owe|owes)\b/.test(fo);
+        if (esFragmento) return rm;
+        const { convo: _cosidoMano, ...sinConvo } = rm;
+        return withConvo(sinConvo, raw);
+      }
     }
   }
   return withConvo(single, raw);

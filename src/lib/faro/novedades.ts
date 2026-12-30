@@ -79,6 +79,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1138",
+    date: "2026-12-29",
+    level: "menor",
+    clase: "fix",
+    title: {
+      es: "El Asesor sigue la conversación desde tus palabras",
+      en: "The Advisor follows the conversation from your words",
+    },
+    points: {
+      es: [
+        "Si le preguntas al Asesor algo a tu manera y te responde, la conversación sigue desde tus palabras: un «¿y el mes pasado?» después se ancla en la pregunta que tú hiciste, no en la forma en que el Asesor la entendió por dentro.",
+      ],
+      en: [
+        "If you ask the Advisor something in your own words and it answers, the conversation continues from your words: a follow-up “and last month?” anchors to the question you asked, not to the form the Advisor understood it in.",
+      ],
+    },
+  },
+  {
     version: "1.3.1137",
     date: "2026-12-29",
     level: "menor",
