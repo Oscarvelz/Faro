@@ -1,0 +1,3 @@
+// El cargador de ../lineas-2/hook.mjs, y además: quien pida ../oido-chico-2/propuesta.ts recibe ./freno.ts, que es lo mismo con un freno. FRENO=0 lo deja como estaba.
+import "../lineas-2/hook.mjs"; import { register } from "node:module"; const DE = new URL("../oido-chico-2/propuesta.ts", import.meta.url).href, A = new URL("./freno.ts", import.meta.url).href;
+if (process.env.FRENO !== "0") register("data:text/javascript," + encodeURIComponent(`export async function resolve(s, c, n) { const r = await n(s, c); return r.url === ${JSON.stringify(DE)} && c.parentURL !== ${JSON.stringify(A)} ? { ...r, url: ${JSON.stringify(A)} } : r; }`), import.meta.url);
