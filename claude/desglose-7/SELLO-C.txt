@@ -1,0 +1,4 @@
+# Sello C · 2026-12-30T21:12:36Z · la carpeta entera al entregar
+83ddb1bf48cb26390c5931c6d883cf3e88c90253cde059a36d6dec9606ccf6df  ./LEEME.md
+37cda7a999fe9285d5a436be79614fe6d91b969c38c22243a2207d07f7d89aa0  ./cuentas.test.ts
+c3b41b6f794d23a2dc8490db42e5508b4d91f51557a72842fb9cdd23750765d1  ./desglosa.ts
