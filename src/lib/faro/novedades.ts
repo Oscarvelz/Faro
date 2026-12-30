@@ -79,6 +79,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1143",
+    date: "2026-12-30",
+    level: "menor",
+    clase: "anadidura",
+    title: {
+      es: "El Asesor entiende muchas más formas de preguntar",
+      en: "The Advisor understands many more ways of asking",
+    },
+    points: {
+      es: [
+        "El Asesor ya entiende preguntas dichas de otras maneras: «¿y mis gastos, superan lo que entra siempre?» ahora recibe respuesta, con la pregunta entendida a la vista antes de la respuesta.",
+      ],
+      en: [
+        "The Advisor now understands questions phrased in other ways: “do my expenses always run past what comes in?” now gets an answer, with the question it understood shown before the answer.",
+      ],
+    },
+  },
+  {
     version: "1.3.1142",
     date: "2026-12-30",
     level: "menor",

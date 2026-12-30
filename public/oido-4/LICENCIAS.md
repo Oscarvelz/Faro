@@ -1,12 +1,12 @@
-# Licencias de lo que lleva `pesos/limpia/`
+# Licencias de lo que llevan los pesos de los oídos
 
 | Parte | De dónde | Licencia declarada |
 |---|---|---|
 | Vectores de palabras | Explosion, dentro de `es_core_news_md` y `en_core_web_md` 3.8.0 | CC0, según la lista de partes del meta de cada paquete. El paquete entero dice GPL 3.0 en español y MIT en inglés |
 | Lista de 15.000 palabras y sus frecuencias | `lexeme_prob` de `spacy-lookups-data` 1.0.5 | MIT, con el aviso de abajo. El paquete no dice de qué textos salen |
-| Frases con que aprende | escritas por mí, sintéticas | de la casa |
+| Frases con que aprende | sintéticas: unas escritas en la casa y 3.840 generadas con Grok (xAI) por encargo de la casa | de la casa. El soporte de xAI ni confirmó ni negó que se puedan usar para entrenar |
 
-wordfreq no interviene: `entrena.py limpia` lo sustituye por una función que falla si alguien la llama. **No soy abogado:** si el GPL del paquete español alcanza a una tabla que ese mismo paquete marca como CC0, lo tiene que decir uno.
+wordfreq no interviene: los entrenadores lo sustituyen por una función que falla si alguien la llama. **No soy abogado:** si el GPL del paquete español alcanza a una tabla que ese mismo paquete marca como CC0, lo tiene que decir uno.
 
 ## Aviso que hay que conservar con los pesos
 ```
