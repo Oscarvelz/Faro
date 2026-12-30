@@ -12162,3 +12162,56 @@ La pieza:
 - Corrida entera de Canon: red1135, 8.100
   pruebas, 7 fallos (el conjunto parado
   entero), tipos 0, CORRIDA_DONE.
+
+## 1.3.1136 · 2026-12-29
+
+LOS DOS OÍDOS LIMPIOS, integrados por
+orden de Oscar del 2026-12-29 a través de
+la línea Claude Bucle. Paquete verificado
+en casa por esa línea sobre una copia de
+la 1.3.1135 (acta en
+relevo-claude/integra-oidos-work/
+RESULTADO.md) y re-verificado por Canon en
+el árbol vivo antes de componer.
+
+La pieza:
+- Dos oídos nuevos escuchan la pregunta
+  antes que el banco y cuando el banco
+  calla: el chico lee cuatro familias de
+  preguntas llanas (pagado, exportar,
+  disponible, ahorro-futuro) y dice qué
+  pregunta llana hacerle al banco; el
+  grande solo habla cuando el banco calla.
+  Ninguno calcula: el banco sigue dando
+  todas las cifras.
+- El vigía viaja APAGADO, por su puerta no
+  pasada: en el módulo integrado,
+  cuandoCalla lleva vigia en falso y
+  conOidos no pasa el argumento, así que
+  ninguna respuesta ya dada se revisa ni se
+  sustituye. Queda dormido hasta que llegue
+  material nuevo y se mida otra vez.
+- Integración por la batuta del paquete:
+  prepara.mjs comprobó el sha256 de cada
+  peso contra su sello y escribió solo los
+  seis archivos nuevos (public/oido-chico-2
+  y public/oido-4 con pesos.json y
+  LICENCIAS.md, y src/lib/faro/
+  oidos-limpios.js con su .d.ts), sin pisar
+  ninguno; el parche cambios-app.patch
+  aplicó limpio entero sobre la 1.3.1135
+  (build.sh, ask-box.tsx, cabezas-carga.ts).
+- Los pesos (5,7 y 3,1 MB) quedan fuera del
+  precache, como las demás cabezas: cargan
+  al abrir el Asesor y la descarga inicial
+  no cambia (30 entradas).
+- Las licencias viajan junto a los pesos,
+  como manda la higiene de la casa: los
+  pesos viejos con wordfreq CC BY-SA no se
+  sirven; estos son los limpios sellados,
+  sin rastro de wordfreq (cuentas del
+  paquete 4/4 en su carpeta, corridas por
+  Canon).
+- Corrida entera de Canon: red1136, 8.100
+  pruebas, 7 fallos (el conjunto parado
+  entero), tipos 0, CORRIDA_DONE.
