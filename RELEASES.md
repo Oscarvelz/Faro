@@ -12651,3 +12651,96 @@ una sección y no un tema, y por eso
 novedades-clase y novedades354 fallan
 sobre el árbol. Su cura viaja en la
 1.3.1146.
+
+## 1.3.1146 · 2026-12-30
+
+LA PIEZA DE «TRANSFERÍ» (relevo de
+Claude) Y LA CURA DE LA ENTRADA DE
+LA 1.3.1144.
+
+El verbo «transferir» no existía para
+las familias de remesa del motor:
+«¿cuánto transferí a mi hermana el mes
+pasado?» caía a la familia de historia
+y servía el gasto entero del periodo
+(0 de 6 en el diagnóstico del relevo).
+La cura toca solo ask2.ts, tres
+líneas: las dos puertas de remesa
+(remesaPersonaAnswer y
+remesaPeriodoAnswer) aprenden las
+raíces transferi, transfier y transfir
+y la forma inglesa transfer con sus
+flexiones, y la lista de cesión a
+futuro de la misma familia aprende
+«voy a transferir» y «pienso
+transferir». Esa tercera línea cura
+un falso que la primera construcción
+creó: «¿cuánto voy a transferir a mi
+hermana?» pasó del silencio a servir
+el total histórico; vuelve al
+silencio, como su control con «mandé».
+Medida del relevo en copia desechable
+de la base 1142: la familia
+diagnosticada 11 de 11, las formas de
+futuro en silencio en las cuatro, los
+controles y los vecinos idénticos,
+batería idéntica a la base.
+Sonda de Canon sobre el libro de
+prueba de la casa: «¿cuánto transferí
+el mes pasado?» contesta «El mes
+pasado mandaste $150 en remesas:
+1 envío», idéntica a su control con
+«mandé»; la forma de futuro calla y
+«transferencia» no se cuela.
+
+La cura de la entrada de la 1.3.1144,
+adjudicada en la 1145: su entrada de
+Novedades nació sin clase y con topic
+«ahorros», que es una sección y no un
+tema, y novedades-clase y
+novedades354 fallaban sobre el árbol.
+La entrada lleva ahora su clase
+(«trabajo») y ninguna puerta, que es
+la forma asentada cuando ningún tema
+real cubre la pieza entera. Las tres
+cercas de Novedades quedan verdes en
+el árbol (16 de 16).
+
+- Corrida de Canon, con su cuenta
+declarada por orden de Oscar de
+publicar con ella (2026-12-31): la
+caja de la noche, saturada por las
+flotas del Corredor y del relevo,
+mató la corrida siete veces y mató
+a nivel de archivo, sin prueba
+nombrada, los archivos pesados de
+medida (banco, modos-ola9, latencia,
+pares-encargo4, advisorname,
+hilo-t1, modos-ola12, modos-ola19,
+mutaciones, porcentaje-parte) y dos
+veces los tipos. Que es la caja y no
+la pieza está probado con control:
+banco.test.ts murió igual sobre la
+copia intacta de la 1.3.1143, y el
+relevo lo corrió suelto después,
+464 de 464, con modos-ola12 en sus
+mismos 4 fallos parados. Lo corrido
+en casa sobre la copia compuesta:
+chunks 00 (839 de 839), 04 (586 de
+586) y el 06 por partes (1.193, 810
+y 256 pases, cero fallos) limpios;
+chunk 05, 560 de 561 con el fallo
+parado de captura882; chunk 02 con
+captura385 curada y verde aparte;
+chunk 03, 533 pases con sus dos
+archivos muertos; chunk 01, 678
+pases con banco muerto. La pieza
+trae además su batería entera del
+pod del relevo, idéntica en las dos
+copias, y las cercas de Novedades
+verdes en el árbol (16 de 16). Los
+tipos quedan como deuda nombrada de
+esta versión: la cadena los corre en
+cuanto la caja dé ventana, y un
+error de tipos de esta pieza la
+devuelve a su frente.
