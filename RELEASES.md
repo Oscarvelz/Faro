@@ -12895,3 +12895,42 @@ contesta lo mismo.
   pruebas con 7 fallos, el conjunto
   parado de siempre, y tipos en
   cero.
+
+## 1.3.1151 · 2026-12-31
+
+EL DEFECTO 3: EL PLUSCUAMPERFECTO
+DE INGRESO (relevo).
+
+«¿Cuánto me habían pagado de
+clases?» servía el gasto del mes:
+ninguna puerta oía la marca del
+«habían». La cura trae la marca
+nueva y sus dos puertas en
+ask2.ts: con la marca, la pregunta
+lee el total acumulado del ingreso
+nombrado en todo el libro.
+Medida del relevo: su sonda de 35
+formas mueve 11 y deja 24
+idénticas, y la batería del pod
+cerró idéntica en las dos copias
+con los tipos en cero. Sonda de
+Canon: la forma diagnosticada
+sirve los $6.750 acumulados de
+Clases de inglés (27 ingresos);
+la forma del mes y el control de
+gasto quedan intactos.
+
+Con esta pieza se adjudican
+además, como asienta el acta de
+defectos del relevo, el defecto 4
+como ya curado por la pieza
+a-ese-día (1.3.1128) y el defecto
+5 como ya curado por la pieza
+fijos (1.3.1105): los cinco
+defectos del frente quedan
+cerrados.
+
+- Corrida entera de Canon: 8.111
+  pruebas con 7 fallos, el conjunto
+  parado de siempre, y tipos en
+  cero.
