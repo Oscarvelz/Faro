@@ -12706,41 +12706,52 @@ real cubre la pieza entera. Las tres
 cercas de Novedades quedan verdes en
 el árbol (16 de 16).
 
-- Corrida de Canon, con su cuenta
-declarada por orden de Oscar de
-publicar con ella (2026-12-31): la
-caja de la noche, saturada por las
-flotas del Corredor y del relevo,
-mató la corrida siete veces y mató
-a nivel de archivo, sin prueba
-nombrada, los archivos pesados de
-medida (banco, modos-ola9, latencia,
-pares-encargo4, advisorname,
-hilo-t1, modos-ola12, modos-ola19,
-mutaciones, porcentaje-parte) y dos
-veces los tipos. Que es la caja y no
-la pieza está probado con control:
+- Corrida de Canon, en dos tiempos.
+En casa, la caja de la noche,
+saturada por las flotas del Corredor
+y del relevo, mató la corrida siete
+veces y mató a nivel de archivo, sin
+prueba nombrada, los diez archivos
+pesados de medida y dos veces los
+tipos. Lo corrido en casa sobre la
+copia compuesta: chunks 00 (839 de
+839), 04 (586 de 586) y el 06 por
+partes (1.193, 810 y 256 pases, cero
+fallos) limpios; chunk 05, 560 de
+561 con el fallo parado de
+captura882; chunk 02 con captura385
+curada y verde aparte; chunk 03,
+533 pases con sus dos archivos
+muertos; chunk 01, 678 pases con
+banco muerto. Que era la caja y no
+la pieza se probó con control:
 banco.test.ts murió igual sobre la
-copia intacta de la 1.3.1143, y el
-relevo lo corrió suelto después,
-464 de 464, con modos-ola12 en sus
-mismos 4 fallos parados. Lo corrido
-en casa sobre la copia compuesta:
-chunks 00 (839 de 839), 04 (586 de
-586) y el 06 por partes (1.193, 810
-y 256 pases, cero fallos) limpios;
-chunk 05, 560 de 561 con el fallo
-parado de captura882; chunk 02 con
-captura385 curada y verde aparte;
-chunk 03, 533 pases con sus dos
-archivos muertos; chunk 01, 678
-pases con banco muerto. La pieza
-trae además su batería entera del
-pod del relevo, idéntica en las dos
-copias, y las cercas de Novedades
-verdes en el árbol (16 de 16). Los
-tipos quedan como deuda nombrada de
-esta versión: la cadena los corre en
-cuanto la caja dé ventana, y un
-error de tipos de esta pieza la
-devuelve a su frente.
+copia intacta de la 1.3.1143.
+El cierre corrió en un pod por orden
+de Oscar (2026-12-31, tope $3,
+temporizador dentro, cola fija
+declarada antes de crear), sobre la
+misma copia congelada (tar sha256
+357c3d4f): banco 464 de 464,
+modos-ola9 91 de 91, latencia 1 de
+1, pares-encargo4 5 de 5,
+advisorname 18 de 18, hilo-t1 15 de
+15, mutaciones 2 de 2,
+porcentaje-parte 10 de 10;
+modos-ola12 con sus 4 fallos parados
+de siempre y modos-ola19 con sus 2,
+ninguno nuevo; el typecheck entero
+en cero; y la construcción de
+producción salió del mismo pod. La
+cuenta entera de la versión es el
+conjunto parado de siempre: 7 fallos
+con nombre (captura882, los cuatro
+de modos-ola12 y los dos de
+modos-ola19, con la marca §A de
+frontera como hueco conocido), tipos
+en cero, y ningún fallo de la pieza.
+La pieza trae además su batería
+entera del pod del relevo, idéntica
+en las dos copias, y las cercas de
+Novedades verdes en el árbol
+(16 de 16).
