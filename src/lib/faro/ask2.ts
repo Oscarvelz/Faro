@@ -885,6 +885,15 @@ function flujoCanonAnswer(c: Ctx, folded: string, raw: string): BankResult | nul
    * de la ola 74 — el verbo de esta puerta es el activo de
    * primera persona (metí, deposité). */
   if (/(depositaron|ingresaron)/.test(folded)) return null;
+  /* La pasiva inglesa del depósito es la misma tercera
+   * persona con otro ropaje: «how much was deposited to
+   * me in January?» es el ingreso recibido, no lo que la
+   * persona metió a ahorros, y esta puerta solo oye el
+   * activo de primera persona. Cede igual que la pasiva
+   * española — salvo que el objeto nombrado sea el ahorro
+   * mismo («was deposited into savings»), que sí es este
+   * flujo y se queda. */
+  if (/\b(was|were|been|got) deposited\b/.test(folded) && !/(ahorr|savings)/.test(folded)) return null;
   if (/(puedo|puedes|puede|podria|can i|can you|could i|should i)/.test(folded)) return null;
   if (/(cada uno|cada quien|each one|each person|each of us|per person|entre todos|de cada uno)/.test(folded)) return null;
   if (!/(cuanto|cuanta|how much)/.test(folded)) return null;
@@ -30713,7 +30722,7 @@ function lecCorte(c: Ctx, folded: string): BankResult | null {
   if (/\b(complete|raise|reach|save up|collect|reunir|juntar|completar)\b/.test(folded)) return null;
   if (/\b(every|cada)\s+(monday|tuesday|wednesday|thursday|friday|saturday|sunday|lunes|martes|miercoles|jueves|viernes|sabado|domingo|week|semana)\b/.test(folded)) return null;
   const cit = frameCitizenIn(c.state, c.names, folded, c.lang);
-  const income = /\b(recibi|recibido|entro|entraron|ingres|gane|cobre|me pagaron|me entro|received|came in|earned|got paid|income)\b/.test(folded);
+  const income = /\b(recibi|recibido|entro|entraron|ingres|gane|cobre|me pagaron|me entro|received|came in|earned|got paid|income|paid to me|paid me|was i paid|deposited to me|was deposited|been deposited|got deposited)\b/.test(folded);
   const dirWord = income || /\b(gaste|gastado|gasto|gastos|salio|salieron|pague|compre|spent|spend|paid|bought|out)\b/.test(folded);
   if (!cit && !dirWord && !/\b(cuanto|how much|total)\b/.test(folded)) return null;
   const pool = historiaPool(c, period, income, cit ? cit.fn : null);

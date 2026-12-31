@@ -79,6 +79,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1150",
+    date: "2026-12-31",
+    level: "menor",
+    clase: "fix",
+    title: {
+      es: "Lo depositado en un mes ya no se confunde con lo apartado",
+      en: "What was deposited in a month is no longer confused with what was set aside",
+    },
+    points: {
+      es: [
+        "Pregunta cuánto te depositaron en un mes y el Asesor suma los depósitos de ese mes; antes sumaba lo apartado para ahorros.",
+      ],
+      en: [
+        "Ask how much was deposited to you in a month and the Advisor adds up that month's deposits; before, it added up the savings set-asides.",
+      ],
+    },
+  },
+  {
     version: "1.3.1149",
     date: "2026-12-31",
     level: "menor",
