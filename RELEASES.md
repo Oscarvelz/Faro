@@ -12820,3 +12820,49 @@ verdes en el árbol (18 de 18).
   la corrida en su segundo trozo; se
   retomó sobre la misma copia con
   solo los trozos que faltaban.
+
+## 1.3.1149 · 2026-12-31
+
+EL DEFECTO 1: «¿YA ME PAGARON ESTE
+MES?» NEGABA EL SALARIO (relevo).
+
+La rama de llegadas oía la forma
+(«me pagaron» con su «ya»), pero su
+alberca de candidatas no: sin
+ciudadano resuelto ni concepto
+nombrado, la lista genérica trae el
+sustantivo «pago» y no el verbo que
+abrió la rama, la alberca quedaba
+vacía y la rama servía su negativa
+de «ninguna entrada con ese
+nombre», escrita para nombres que
+el libro no trae. La pregunta no
+nombra nombre alguno: pregunta si a
+la persona ya le pagaron. La cura
+es una condición en ask2.ts: la
+tercera puerta de la alberca abre
+también con el verbo de primera
+persona y sin filtro resuelto, y la
+alberca es el ingreso entero, igual
+que con el sustantivo genérico. La
+fuente nombrada sigue mandando:
+«¿ya me pagaron las clases?» sigue
+contestando por las clases. Medida
+del relevo en el pod, por orden de
+Oscar: la batería entera idéntica
+en las dos copias (4.971 pruebas,
+los mismos 6 fallos parados por
+nombre) y los tipos en cero en las
+dos. Sonda de Canon: las 4 formas
+diagnosticadas confirman el
+salario del 28 de noviembre, las
+clases conservan su «todavía no» y
+la renta su negativa honesta.
+
+- Corrida entera de Canon: 8.111
+  pruebas con 7 fallos, el conjunto
+  parado de siempre, y tipos en
+  cero. Un reinicio del entorno la
+  cortó en su tercer trozo; se
+  retomó sobre la misma copia con
+  solo los trozos que faltaban.
