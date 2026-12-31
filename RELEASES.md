@@ -12972,3 +12972,33 @@ adjudicación.
   pruebas con 7 fallos, el conjunto
   parado de siempre, y tipos en
   cero.
+
+## 1.3.1153 · 2026-12-31
+
+LA FAMILIA 3 DEL SEGUNDO EXAMEN:
+EL SIMULADOR DE DEUDA (relevo).
+
+Diez filas falsas del simulador,
+por dos submecanismos en
+simuladorAnswer: el plazo se leía
+como dinero y el abono extra como
+el ritmo total. La cura, en
+ask2.ts, lee cada número en su
+papel: el plazo como plazo y el
+extra como ritmo. Medida del
+relevo: las 9 filas de su sonda de
+familia curadas, controles 5 de 5
+y vecinos 10 de 10 idénticos.
+Verificación de Canon: la sonda
+del paquete, corrida sobre el
+árbol compuesto, reproduce su
+salida curada; la única diferencia
+de texto es la redacción del error
+de una fila de control que falla
+igual en las dos copias, cosa del
+entorno y no de la pieza.
+
+- Corrida entera de Canon: 8.111
+  pruebas con 7 fallos, el conjunto
+  parado de siempre, y tipos en
+  cero.
