@@ -30956,6 +30956,29 @@ function lecVerificacion(c: Ctx, folded: string): BankResult | null {
     && (amts.length === 0 || amts.some((a) => Math.abs(view(c, l) - a.minor) < 1)));
   pool.sort((a, b) => (lineDate(a) < lineDate(b) ? 1 : -1));
   const obj = cit ? cit.display : amts.length ? c.money(amts[0].minor) : "";
+  /* FAMILIA 1 DEL SEGUNDO EXAMEN (relevo, 2026-12-30): la
+   * pregunta de duplicado («did I write down X twice?», «¿ya
+   * anoté X dos veces?») entra por esta misma puerta y el sí
+   * salía con una sola línea del cotejo: el duplicado
+   * fantasma. Con marcador de duplicado en la frase, el sí
+   * exige dos líneas reales: con una sola, la respuesta es
+   * no con esa línea como evidencia; con dos o más, el sí
+   * las nombra y las cuenta. Sin marcador, la verificación
+   * de siempre no se toca, y con cero líneas manda la
+   * respuesta de no hallado de abajo. */
+  const pideDoble = /\b(twice|two times|more than once|duplicate[sd]?|dos veces|2 veces|duplicad\w*|repetid[oa]s?)\b/.test(folded);
+  if (pideDoble && pool.length === 1) {
+    const l = pool[0];
+    return lecAnswer("confirmacion", "verificacion",
+      L(c.lang, `No: de ${obj} solo hay una anotación en tu libro, por ${c.money(view(c, l))}, ${lecFecha(c, lineDate(l))}. No está dos veces.`, `No: there's just one entry for ${obj} in your book, ${c.money(view(c, l))}, ${lecFecha(c, lineDate(l))}. It isn't in there twice.`),
+      [{ label: obj, minor: view(c, l) }], 1);
+  }
+  if (pideDoble && pool.length >= 2) {
+    const dos = pool.slice(0, 2);
+    return lecAnswer("confirmacion", "verificacion",
+      L(c.lang, `Sí: ${obj} está anotado ${pool.length} veces en tu libro: ${dos.map((l) => `${c.money(view(c, l))} ${lecFecha(c, lineDate(l))}`).join(" y ")}${pool.length > 2 ? "…" : ""}.`, `Yes: ${obj} is recorded ${pool.length} times in your book: ${dos.map((l) => `${c.money(view(c, l))} ${lecFecha(c, lineDate(l))}`).join(" and ")}${pool.length > 2 ? "…" : ""}.`),
+      dos.map((l) => ({ label: obj, minor: view(c, l) })), pool.length);
+  }
   if (pool.length === 0) {
     return lecAnswer("confirmacion", "verificacion",
       L(c.lang, `No veo ningún ${income ? "ingreso" : "pago"} de ${obj} anotado en tu libro.`, `I don't see any ${income ? "income" : "payment"} for ${obj} recorded in your book.`),

@@ -79,6 +79,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1152",
+    date: "2026-12-31",
+    level: "menor",
+    clase: "fix",
+    title: {
+      es: "Preguntar si algo quedó anotado dos veces ya cuenta las líneas",
+      en: "Asking whether something was written down twice now counts the lines",
+    },
+    points: {
+      es: [
+        "Pregunta «¿ya anoté esto dos veces?» y el Asesor cuenta las líneas de verdad: con una sola contesta que hay una, y con dos o más las nombra.",
+      ],
+      en: [
+        "Ask “did I write this down twice?” and the Advisor counts the real lines: with only one it says there is one, and with two or more it names them.",
+      ],
+    },
+  },
+  {
     version: "1.3.1151",
     date: "2026-12-31",
     level: "menor",
