@@ -79,6 +79,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1154",
+    date: "2026-12-31",
+    level: "menor",
+    clase: "fix",
+    title: {
+      es: "El «si me gasto tanto, ¿cuánto me queda?» ya resta lo programado",
+      en: "“If I spend this much, what is left?” now subtracts what is scheduled",
+    },
+    points: {
+      es: [
+        "Pregunta cuánto te quedaría si gastaras una cantidad y el Asesor resta también lo programado que aún sale este mes, nombrándolo; antes lo olvidaba.",
+      ],
+      en: [
+        "Ask what would be left if you spent an amount and the Advisor also subtracts what is still scheduled to go out this month, naming it; before, it forgot it.",
+      ],
+    },
+  },
+  {
     version: "1.3.1153",
     date: "2026-12-31",
     level: "menor",

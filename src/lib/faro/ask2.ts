@@ -10456,6 +10456,45 @@ function hipoteticoAnswer(c: Ctx, folded: string, raw: string, pinId?: string): 
   const amounts628 = amountsIn(raw, c.display);
   const disp628 = (a: FoundAmount) => convertMinor(a.minor, a.currency, c.display, c.rateE4);
   const leftToday628 = () => readAdvisor(c.state, c.key, c.lang, c.names, { today: new Date(`${c.today}T12:00:00`) }).left;
+  /* FAMILIA 4 DEL SEGUNDO EXAMEN (relevo, 2026-12-30): lo
+   * programado en el hipotético. Las caminatas de esta puerta que
+   * corren un gasto supuesto contra la queda del mes restaban
+   * solo el gasto traído y olvidaban lo programado que aún sale
+   * este mes, el mismo olvido que la Enmienda 18 (1.3.1080, ley
+   * 22) curó en la factibilidad. La cuenta es la de ask.ts, sin
+   * duplicar su criterio: la ventana de vencimientos hasta fin
+   * de mes, fuera lo que te deben (entra, no sale), fuera la
+   * cuota cuya línea ya vive en el mes en curso (ya está contada
+   * en la queda y no se resta dos veces), y lo de monto
+   * desconocido se nombra como no contado, sin inventar cifra.
+   * Con cero programado, cada respuesta queda palabra por
+   * palabra como la de siempre. */
+  const schedHipo = () => {
+    const keyNow = c.today.slice(0, 7);
+    const lastDay = new Date(Number(c.today.slice(0, 4)), Number(c.today.slice(5, 7)), 0).getDate();
+    const limitIso = `${keyNow}-${String(lastDay).padStart(2, "0")}`;
+    const out: { name: string; amt: number }[] = [];
+    const unknown: string[] = [];
+    for (const d of duesWindow(c.state, 62, c.today)) {
+      if (d.on > limitIso) continue;
+      if (d.kind === "lent") continue;
+      if (d.kind === "cuota" && d.line?.monthKey === keyNow) continue;
+      if (d.amt === null) { unknown.push(d.name); continue; }
+      if (d.amt > 0) out.push({ name: d.name, amt: d.amt });
+    }
+    const total = out.reduce((a, d) => a + d.amt, 0);
+    const names = [...new Map(out.map((d) => [d.name, d.amt])).entries()];
+    const namesTxt = names.slice(0, 3).map(([n, a]) => `${n} ${c.money(a)}`).join(", ")
+      + (names.length > 3 ? L(c.lang, ` y ${names.length - 3} más`, ` and ${names.length - 3} more`) : "");
+    return { total, namesTxt, unknown: [...new Set(unknown)] };
+  };
+  type SchedHipo = ReturnType<typeof schedHipo>;
+  const schedTxt = (s: SchedHipo) => L(c.lang,
+    `menos lo programado que sale este mes y aún no está anotado (${s.namesTxt})`,
+    `minus what's scheduled to go out this month and isn't recorded yet (${s.namesTxt})`);
+  const schedUnknownNote = (s: SchedHipo) => s.unknown.length
+    ? L(c.lang, `Fuera de esta cuenta: ${s.unknown.join(", ")}: el libro sabe su fecha pero no el monto de su cuota, y no lo invento.`, `Outside this count: ${s.unknown.join(", ")}: the book knows its date but not its installment amount, and I won't invent it.`)
+    : null;
   // (a) La deuda nueva: pedir prestado con monto y pregunta de deber.
   if (amounts628.length && /(pido|pedir|pidiera|borrow)/.test(folded) && /(prestamo|prestados|prestado|prestada|loan|borrow)/.test(folded)
     && /(cuanto deberia|cuanto debere|cuanto voy a deber|how much would i owe|how much would i still owe)/.test(folded)) {
@@ -11107,7 +11146,15 @@ function hipoteticoAnswer(c: Ctx, folded: string, raw: string, pinId?: string): 
           // tuyo); contra el total de tus cuentas, se mueve
           // DENTRO de ellas y el total no cambia.
           const saveEffect = singleAccount || !onAccount58 ? -saveSum : 0;
-          const result = base + inSum - outSum + saveEffect;
+          /* FAMILIA 4: con gasto supuesto caminando contra la
+           * resta del mes (sin cuenta nombrada y sin premisa, que
+           * son las bases que esta rama ya separó arriba), lo
+           * programado se resta y se nombra como en el paseo
+           * general. Sin gasto supuesto (el ingreso solo, el
+           * apartado solo) esta rama no se toca. */
+          const sched58 = !premiseBase && !singleAccount && !onAccount58 && outSum > 0 ? schedHipo() : null;
+          const sched58Total = sched58?.total ?? 0;
+          const result = base + inSum - outSum + saveEffect - sched58Total;
           const baseText = premiseBase
             ? L(c.lang, `los ${c.money(base)} que dices tener`, `the ${c.money(base)} you say you have`)
             : base < 0
@@ -11120,6 +11167,7 @@ function hipoteticoAnswer(c: Ctx, folded: string, raw: string, pinId?: string): 
           const clauses: string[] = [];
           if (inSum > 0) clauses.push(L(c.lang, `más los ${c.money(inSum)} que entrarían`, `plus the ${c.money(inSum)} coming in`));
           if (outSum > 0) clauses.push(L(c.lang, `menos los ${c.money(outSum)} que saldrían`, `minus the ${c.money(outSum)} going out`));
+          if (sched58Total > 0 && sched58) clauses.push(schedTxt(sched58));
           if (saveSum > 0) clauses.push(saveEffect !== 0
             ? L(c.lang, `menos los ${c.money(saveSum)} que apartarías a tus ahorros — apartar no es gastar: seguirían siendo tuyos`, `minus the ${c.money(saveSum)} you'd set aside into savings — setting aside isn't spending: they'd still be yours`)
             : L(c.lang, `con ${c.money(saveSum)} apartados a tus ahorros — apartar no es salir: seguirían en tus cuentas y seguirían siendo tuyos`, `with ${c.money(saveSum)} set aside into savings — setting aside isn't leaving: they'd stay in your accounts and still be yours`));
@@ -11131,17 +11179,19 @@ function hipoteticoAnswer(c: Ctx, folded: string, raw: string, pinId?: string): 
               `If that happened, you'd have ${c.money(result)}: ${baseText}${clauses.length ? ` ${clauses.join(", ")}` : ""}.`),
             pieces: [
               { label: baseLabel, minor: base },
+              ...(sched58Total > 0 ? [{ label: L(c.lang, "Programado que sale", "Scheduled to go out"), minor: -sched58Total }] : []),
               ...signed.flatMap((s, i) => {
                 const e = effectOf(s);
                 return e === null ? [] : [{ label: amountLabel(s.a, i), minor: e }];
               }),
             ],
-            note: L(c.lang, "El supuesto, dicho: es un «si» — nada de esto está anotado ni se guarda; tu libro queda como está.", "The assumption, stated: it's a hypothetical — none of this is recorded or saved; your book stays as it is."),
+            note: L(c.lang, "El supuesto, dicho: es un «si» — nada de esto está anotado ni se guarda; tu libro queda como está.", "The assumption, stated: it's a hypothetical — none of this is recorded or saved; your book stays as it is.") + (sched58 && schedUnknownNote(sched58) ? ` ${schedUnknownNote(sched58)}` : ""),
             graph: [{
               id: "quedaria", label: L(c.lang, "Lo que quedaría", "What would be left"), minor: result, tense: "proyectado", flow: "stock", currency: c.display,
               assumption: { text: L(c.lang, "el «si» que trajiste en tu pregunta: nada de esto está anotado", "the 'if' you brought in your question: none of this is recorded"), origin: "usuario" },
               children: [
                 { id: "base", label: baseLabel, minor: base, tense: "stock", flow: "stock", currency: c.display, sign: 1 },
+                ...(sched58Total > 0 ? [{ id: "programado", label: L(c.lang, "Programado que sale", "Scheduled to go out"), minor: sched58Total, tense: "proyectado", flow: "flujo", currency: c.display, sign: -1 } as AskNode] : []),
                 ...signed.flatMap((s, i): AskNode[] => {
                   const e = effectOf(s);
                   return e === null ? [] : [{ id: `si-${i}`, label: amountLabel(s.a, i), minor: disp(s.a), tense: "proyectado", flow: "flujo", currency: c.display, sign: e >= 0 ? 1 : -1, assumption: { text: L(c.lang, "el «si» que trajiste en tu pregunta: nada de esto está anotado", "the 'if' you brought in your question: none of this is recorded"), origin: "usuario" } }];
@@ -11203,7 +11253,8 @@ function hipoteticoAnswer(c: Ctx, folded: string, raw: string, pinId?: string): 
     if (pairs778.length >= 2) {
       const base778 = leftToday628();
       const sum778 = pairs778.reduce((a, p) => a + p.minor, 0);
-      const result778 = base778 - sum778;
+      const sched778 = schedHipo();
+      const result778 = base778 - sum778 - sched778.total;
       const enum778 = pairs778.map((p) => c.money(p.minor));
       const enumTxt778 = enum778.length > 2
         ? `${enum778.slice(0, -1).join(", ")} ${L(c.lang, "y", "and")} ${enum778[enum778.length - 1]}`
@@ -11211,14 +11262,15 @@ function hipoteticoAnswer(c: Ctx, folded: string, raw: string, pinId?: string): 
       return {
         kind: "answer", family: "hipotetico",
         verdict: L(c.lang,
-          `Si gastaras eso, te quedarían ${c.money(result778)}: la resta del mes (${c.money(base778)}) menos los ${c.money(sum778)} que gastarías (${enumTxt778}).`,
-          `If you spent that, you'd have ${c.money(result778)} left: the month subtraction (${c.money(base778)}) minus the ${c.money(sum778)} you'd spend (${enumTxt778}).`),
+          `Si gastaras eso, te quedarían ${c.money(result778)}: la resta del mes (${c.money(base778)})${sched778.total > 0 ? ` ${schedTxt(sched778)},` : ""} menos los ${c.money(sum778)} que gastarías (${enumTxt778}).`,
+          `If you spent that, you'd have ${c.money(result778)} left: the month subtraction (${c.money(base778)})${sched778.total > 0 ? ` ${schedTxt(sched778)},` : ""} minus the ${c.money(sum778)} you'd spend (${enumTxt778}).`),
         pieces: [
           { label: L(c.lang, "La resta del mes", "The month subtraction"), minor: base778 },
+          ...(sched778.total > 0 ? [{ label: L(c.lang, "Programado que sale", "Scheduled to go out"), minor: -sched778.total }] : []),
           ...pairs778.map((p) => ({ label: p.label.charAt(0).toUpperCase() + p.label.slice(1), minor: -p.minor })),
           { label: L(c.lang, "Quedaría", "You'd have left"), minor: result778 },
         ],
-        note: L(c.lang, "El supuesto, dicho: es un «si» — nada de esto está anotado ni se guarda; tu libro queda como está.", "The assumption, stated: it's a hypothetical — none of this is recorded or saved; your book stays as it is."),
+        note: L(c.lang, "El supuesto, dicho: es un «si» — nada de esto está anotado ni se guarda; tu libro queda como está.", "The assumption, stated: it's a hypothetical — none of this is recorded or saved; your book stays as it is.") + (schedUnknownNote(sched778) ? ` ${schedUnknownNote(sched778)}` : ""),
         source: ["central.queda", "asesor.lectura"], lines: 0,
         actions: reportDoor(c, "central.queda", "Ver mi Queda en Central", "See my Left in Central"),
       };
@@ -11388,7 +11440,14 @@ function hipoteticoAnswer(c: Ctx, folded: string, raw: string, pinId?: string): 
     && /(para gustos|de gustos|para antojos|de antojos|for treats|of treats|treat room)/.test(folded);
   const base = gustosResto ? gustosCapacity(c).capacidad : premiseBaseOld !== null ? premiseBaseOld : onAccount ? (stock.byClass.cuenta ?? 0) : reading.left;
   const baseLabel = gustosResto ? L(c.lang, "Tu capacidad de gustos hoy", "Your treat capacity today") : premiseBaseOld !== null ? L(c.lang, "Lo que dices tener", "What you say you have") : onAccount ? L(c.lang, "Hoy en tus cuentas", "In your accounts today") : L(c.lang, "La resta del mes", "The month subtraction");
-  const result = incomeSide ? base + sumMov : base - sumMov;
+  /* FAMILIA 4: cuando la base es la resta del mes (sin premisa,
+   * sin cuenta nombrada y sin la capacidad de gustos, que son
+   * otras bases con su cuenta propia) y el movimiento es un
+   * gasto, lo programado se resta y se nombra. El lado del
+   * ingreso no se toca. */
+  const sched = !incomeSide && premiseBaseOld === null && !onAccount && !gustosResto ? schedHipo() : null;
+  const schedTotal = sched?.total ?? 0;
+  const result = incomeSide ? base + sumMov : base - sumMov - schedTotal;
   // OLA 25 (espécimen de Oscar en su teléfono, 2026-11-22): el
   // veredicto viejo decía «tu base de hoy… menos los $8.19 del «si»»
   // y Oscar no lo pudo descifrar — «base» es jerga, el «si» es clave
@@ -11430,17 +11489,19 @@ function hipoteticoAnswer(c: Ctx, folded: string, raw: string, pinId?: string): 
     kind: "answer", family: "hipotetico",
     verdict: incomeSide
       ? L(c.lang, `Si eso pasara, tendrías ${c.money(result)}: ${baseText} más ${sumText}.`, `If that happened, you'd have ${c.money(result)}: ${baseText} plus ${sumText}.`)
-      : L(c.lang, `Si gastaras eso, te quedarían ${c.money(result)}: ${baseText} menos ${sumText}.`, `If you spent that, you'd have ${c.money(result)} left: ${baseText} minus ${sumText}.`),
+      : L(c.lang, `Si gastaras eso, te quedarían ${c.money(result)}: ${baseText} menos ${sumText}${schedTotal > 0 && sched ? `, y ${schedTxt(sched)}` : ""}.`, `If you spent that, you'd have ${c.money(result)} left: ${baseText} minus ${sumText}${schedTotal > 0 && sched ? `, and ${schedTxt(sched)}` : ""}.`),
     pieces: [
       { label: baseLabel, minor: base },
+      ...(schedTotal > 0 ? [{ label: L(c.lang, "Programado que sale", "Scheduled to go out"), minor: -schedTotal }] : []),
       ...amountsMov.map((a, i) => ({ label: amountLabel(a, i), minor: incomeSide ? disp(a) : -disp(a) })),
     ],
-    note: L(c.lang, "El supuesto, dicho: es un «si» — nada de esto está anotado ni se guarda; tu libro queda como está.", "The assumption, stated: it's a hypothetical — none of this is recorded or saved; your book stays as it is."),
+    note: L(c.lang, "El supuesto, dicho: es un «si» — nada de esto está anotado ni se guarda; tu libro queda como está.", "The assumption, stated: it's a hypothetical — none of this is recorded or saved; your book stays as it is.") + (sched && schedUnknownNote(sched) ? ` ${schedUnknownNote(sched)}` : ""),
     graph: [{
       id: "quedaria", label: L(c.lang, "Lo que quedaría", "What would be left"), minor: result, tense: "proyectado", flow: "stock", currency: c.display,
       assumption: { text: L(c.lang, "el «si» que trajiste en tu pregunta: nada de esto está anotado", "the 'if' you brought in your question: none of this is recorded"), origin: "usuario" },
       children: [
         { id: "base", label: baseLabel, minor: base, tense: "stock", flow: "stock", currency: c.display, sign: 1 },
+        ...(schedTotal > 0 ? [{ id: "programado", label: L(c.lang, "Programado que sale", "Scheduled to go out"), minor: schedTotal, tense: "proyectado", flow: "flujo", currency: c.display, sign: -1 } as AskNode] : []),
         ...amountsMov.map((a, i): AskNode => ({ id: `si-${i}`, label: amountLabel(a, i), minor: disp(a), tense: "proyectado", flow: "flujo", currency: c.display, sign: incomeSide ? 1 : -1, assumption: { text: L(c.lang, "el «si» que trajiste en tu pregunta: nada de esto está anotado", "the 'if' you brought in your question: none of this is recorded"), origin: "usuario" } })),
       ],
     }],
