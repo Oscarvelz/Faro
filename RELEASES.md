@@ -12759,3 +12759,64 @@ Novedades verdes en el árbol
 ## 1.3.1147 · 2026-12-31
 
 La fila lleva a su pago (fallo de Oscar, 2026-12-30, con sus fotos: tocaba Google One o MetroPCS en «Pagos por atender» y caía en la sección, nunca en su pago). La puerta de la tarjeta saltaba por clase — toda cuota a Cuotas, toda tarjeta a Tarjetas — y ni por clase acertaba siempre, porque «cuota» en el motor de vencimientos es toda línea con fecha y su casa es su libro (la de las tablets vive en Fijos). Ahora la fila cobra su nombre: la línea abre su editor en su libro y su mes, con su brillo, por el mismo camino del buscador y del Asesor; la tarjeta pide su hoja por un canal nuevo de aperturas pedidas en nav.ts (requestCardOpen/takeCardOpen, espejo del de los planes) que el grupo de tarjetas consume al montar. Tres archivos: nav.ts, cards.tsx, due-alerts.tsx. Paquete de la línea Budget and more, publicado por ella misma con el protocolo, a Canon parado tras su 1.3.1146 verificada en vivo. Verificación en la copia de publicación: tipos en cero; cercas de la pieza y del vecindario verdes; banco con el libro de muestra, cuatro de cuatro filas: Google One y MetroPCS abren su editor en Cuotas, Tarjetas (tablets) abre el suyo en Fijos y PayPal Cashback abre su hoja de tarjeta.
+
+## 1.3.1148 · 2026-12-31
+
+LA MICRO-PIEZA «TRANSFERÍ HOY»
+(relevo de Claude) Y EL PIN DE
+CAPTURA385 EN LA 1147.
+
+La pieza madre de la 1146 enseñó a
+las puertas de remesa el verbo
+transferir, pero su cerca de día no
+lo aprendió: «¿cuánto transferí
+hoy?» no llegaba a la puerta y el
+día quedaba sin su respuesta. La
+cura es una línea en ask2.ts: la
+cerca de día de remesaPeriodoAnswer
+suma las mismas raíces de la pieza
+madre (transferi, transfier,
+transfir y la forma inglesa
+transfer con sus flexiones). Medida
+del relevo en el pod, por orden de
+Oscar: la familia límite pasa de 0
+de 4 a 4 de 4 con la ausencia
+honesta del día, la forma de persona
+con «hoy» intacta, los vecinos
+intactos y la sonda de 11 formas de
+la pieza madre idéntica; su batería
+cerró idéntica en las dos copias.
+Sonda de Canon sobre el libro de
+prueba de la casa: «¿cuánto
+transferí hoy?» contesta «El día de
+hoy (28 de noviembre) no mandaste
+remesas», idéntica a su control con
+«mandé»; «¿cuánto transferí el mes
+pasado?» sigue en sus $150 y la
+forma de futuro sigue en silencio.
+
+El pin de captura385 en la 1147: la
+1147 (la fila lleva a su pago, el
+paquete de la línea Budget) nació
+GRANDE bajo el protocolo y no
+re-fijó el pin de la serie de
+grandes; la cerca fallaba sobre el
+árbol compuesto. La enmienda de
+Canon re-fija el pin a la verdad del
+árbol (la grande más nueva pasa a
+ser la 1.3.1147), como la 1144 y la
+1145 en la 1146. Las cercas de
+Novedades y captura385 quedan
+verdes en el árbol (18 de 18).
+
+- Corrida entera de Canon: 8.111
+  pruebas con 7 fallos, el conjunto
+  parado de siempre (captura882, la
+  frontera §A, el censo de agregadores
+  y el YearCard de modos-ola12, el
+  censo de recetas de modos-ola12 y
+  el §B de modos-ola19), y tipos en
+  cero. Un reinicio del entorno cortó
+  la corrida en su segundo trozo; se
+  retomó sobre la misma copia con
+  solo los trozos que faltaban.
