@@ -79,6 +79,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1153",
+    date: "2026-12-31",
+    level: "menor",
+    clase: "fix",
+    title: {
+      es: "El simulador de deuda ya no lee el plazo como dinero",
+      en: "The debt simulator no longer reads the term as money",
+    },
+    points: {
+      es: [
+        "Pregunta en cuánto tiempo sales de una deuda y el Asesor usa el plazo como plazo y el abono extra como ritmo; antes los tomaba como montos.",
+      ],
+      en: [
+        "Ask how long it takes to get out of a debt and the Advisor uses the term as a term and the extra payment as the rhythm; before, it took them as amounts.",
+      ],
+    },
+  },
+  {
     version: "1.3.1152",
     date: "2026-12-31",
     level: "menor",

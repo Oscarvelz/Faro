@@ -12798,14 +12798,54 @@ function simuladorAnswer(c: Ctx, folded: string, raw: string): BankResult | null
    * deuda viva entre las del plan; la forma sin nombre no
    * se toca. */
   if (/(deuda|prestamo) del (carro|auto|coche)|car loan|auto loan/.test(folded) && !plan.debts.some((d) => /(carro|car|auto|coche)/.test(foldQ(d.name)))) return null;
-  const brought = convertMinor(amounts[0].minor, amounts[0].currency, c.display, c.rateE4);
+  /* FAMILIA 3 DEL SEGUNDO EXAMEN (relevo, 2026-12-30): la
+   * meta con plazo — «quiero estar sin deudas en 7 meses,
+   * ¿cuánto pago al mes?», "I want to be debt free in 7
+   * months, how much do I pay a month?" — el lector de montos
+   * trae el plazo como si fuera dinero y el ensayo corría con
+   * $7 al mes (129 meses en el libro de la sonda). Con la
+   * forma de meta entera (un plazo en meses, la pregunta de
+   * cuánto se paga y el contexto de deuda que las puertas de
+   * arriba ya pasaron) y ninguna otra cifra en la frase, el
+   * plazo manda como plazo: la cuota es la menor que termina
+   * en ese plazo, buscada con el simulatePlan del propio plan
+   * como hace la pieza canónica, y el ensayo corre con ella.
+   * Si el plazo no alcanza ni con la cota alta de la búsqueda,
+   * la frase sigue su camino de siempre. */
+  const metaPlazo = folded.match(/\b(?:en|in|para|within) (\d{1,2}) (?:meses|months)\b/);
+  const metaPregunta = /\bcuanto (?:pago|debo pagar|tengo que pagar|hay que pagar)\b/.test(folded)
+    || /\bhow much (?:do|should|would|must) i pay\b/.test(folded);
+  let metaCuota = 0;
+  if (metaPlazo && metaPregunta) {
+    const nPlazo = +metaPlazo[1];
+    const otras = amounts.filter((a) => convertMinor(a.minor, a.currency, c.display, c.rateE4) !== nPlazo * 100);
+    if (nPlazo >= 1 && !otras.length) {
+      let lo = 1, hi = plan.debts.reduce((s, d) => s + d.left, 0) + 100 * plan.minBudget + 100;
+      const cabe = (b: number) => { const r = simulatePlan(plan.debts, b, plan.order); return !!r && r.months <= nPlazo; };
+      if (cabe(hi)) {
+        while (lo < hi) { const mid = Math.floor((lo + hi) / 2); if (cabe(mid)) hi = mid; else lo = mid + 1; }
+        metaCuota = lo;
+      }
+    }
+  }
+  const brought = metaCuota || convertMinor(amounts[0].minor, amounts[0].currency, c.display, c.rateE4);
   /* OLA 679 (clase 3, cifras de futuro): el «more» inglés no
    * era extra — "if I put 50 more a month on the loan" corría
    * el ensayo con $50.00 como ritmo TOTAL (26 meses) en vez
    * de ritmo más extra ($150.00, 9 meses): la palabra inglesa
    * del «más» entra en la marca, con la puerta de deuda ya
    * pasada. Y el veredicto nombra el saldo del que parte. */
-  const isExtra = /(mas|extra|adicional|de mas|extra al mes|\bmore\b)/.test(folded);
+  /* FAMILIA 3 DEL SEGUNDO EXAMEN (relevo, 2026-12-30): la
+   * marca del extra aprende sus verbos propios — «si agrego
+   * $50 al abono mensual», "if I add $25 to my monthly debt
+   * payment", "if I raise Marcus's payment by $30 a month" —
+   * que corrían el ensayo con el extra como ritmo TOTAL
+   * ($50 en vez de ritmo más $50). Agregar, añadir, sumar,
+   * subir y aumentar el abono, y add y raise en inglés, son
+   * el mismo «más» de la 679, con la puerta de deuda ya
+   * pasada; el veredicto ya nombra el ritmo y el extra por
+   * separado cuando la marca muerde. */
+  const isExtra = !metaCuota && /(mas|extra|adicional|de mas|extra al mes|\bmore\b|\bagre\w+|\banad\w+|\bsum(?:o|ando|ar)\b|\bsub(?:o|ir|iendo)\b|\baument\w*\b|\badd(?:s|ed|ing)?\b|\brais\w*\b)/.test(folded);
   const newBudget = isExtra ? plan.budget + brought : brought;
   if (newBudget <= 0) return null;
   const run = simulatePlan(plan.debts, newBudget, plan.order);
