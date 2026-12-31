@@ -79,6 +79,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1149",
+    date: "2026-12-31",
+    level: "menor",
+    clase: "fix",
+    title: {
+      es: "«¿Ya me pagaron este mes?» ya recibe su confirmación",
+      en: "“Have I been paid this month?” now gets its confirmation",
+    },
+    points: {
+      es: [
+        "Pregunta «¿ya me pagaron este mes?» y el Asesor confirma lo que ya cayó, con su fecha y su monto; antes negaba un salario que sí estaba anotado.",
+      ],
+      en: [
+        "Ask “have I been paid this month?” and the Advisor confirms what already landed, with its date and amount; before, it denied a salary that was in the book.",
+      ],
+    },
+  },
+  {
     version: "1.3.1148",
     date: "2026-12-31",
     level: "menor",

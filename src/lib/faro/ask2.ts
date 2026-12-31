@@ -3415,7 +3415,12 @@ function recenciaAnswer(c: Ctx, folded: string): BankResult | null {
       // entrada del libro.
       pool = incomes.filter((l) =>
         foldQ(l.concept).split(/[^a-z0-9]+/).some((w) => w.length >= 4 && new RegExp(`(^|[^a-z0-9])${w}([^a-z0-9]|$)`).test(folded)));
-      if (!pool.length && /(deposito|deposit|paycheck|cheque|pago|ingreso|reembolso|refund|salario|sueldo|salary|nomina|payroll|wages)/.test(folded)) pool = incomes;
+      // «¿Ya me pagaron?» no nombra fuente alguna: el verbo que
+      // abre la rama ya dice quién cobra, así que sin ciudadano
+      // resuelto la alberca es el ingreso entero, como con el
+      // sustantivo genérico (defecto 1 del frente 2).
+      if (!pool.length && (/(deposito|deposit|paycheck|cheque|pago|ingreso|reembolso|refund|salario|sueldo|salary|nomina|payroll|wages)/.test(folded)
+        || (!filter && /\bme pagaron\b/.test(folded)))) pool = incomes;
     }
     const last = pool.sort((a, b) => lineDate(b).localeCompare(lineDate(a)) || b.id.localeCompare(a.id))[0];
     if (!last) {
