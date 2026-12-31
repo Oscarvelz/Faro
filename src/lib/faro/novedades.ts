@@ -79,6 +79,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1151",
+    date: "2026-12-31",
+    level: "menor",
+    clase: "fix",
+    title: {
+      es: "«¿Cuánto me habían pagado de clases?» ya suma lo acumulado",
+      en: "“How much had I been paid for classes?” now adds up the accumulated total",
+    },
+    points: {
+      es: [
+        "Pregunta con «habían» cuánto te han pagado de una fuente y el Asesor suma lo acumulado en todo el libro; antes contestaba con el gasto del mes.",
+      ],
+      en: [
+        "Ask with “had” how much you have been paid from a source and the Advisor adds up the accumulated total across the book; before, it answered with the month's spending.",
+      ],
+    },
+  },
+  {
     version: "1.3.1150",
     date: "2026-12-31",
     level: "menor",

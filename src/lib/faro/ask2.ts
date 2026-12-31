@@ -5410,6 +5410,45 @@ function periodOf(c: Ctx, folded: string): Period {
   return { kind: "month", key: c.key, label: L(c.lang, "este mes", "this month") };
 }
 
+/* EL PLUSCUAMPERFECTO DE INGRESO (defecto 3 del acta de
+ * defectos, asentado el 2026-12-27 y curado el 2026-12-30):
+ * «¿cuánto me habían pagado de clases?» no nombra periodo,
+ * y su gramática es la del acumulado hasta hoy — pero
+ * ninguna puerta lo oía: periodOf caía al mes en curso, la
+ * suma servía este mes, y con el verbo «pagado» la puerta
+ * de la suma cruzaba el lado a gasto porque su evidencia de
+ * ingreso solo conocía «me pagaron». La marca es el
+ * pluscuamperfecto de un verbo de ingreso: había/habían con
+ * ganado, cobrado, recibido, ingresado o entrado, o «me
+ * habían pagado» (en inglés, had con earned, received, been
+ * paid o come in). La marca manda solo cuando el periodo
+ * resuelto es el del defecto — el mes en curso sin nombrar,
+ * con su rótulo — : un periodo nombrado, aunque sea el mes
+ * en curso por su nombre, sigue siendo del resoledor. El
+ * periodo del acumulado es el libro entero: del día 1 de
+ * su primer mes a hoy, con su rótulo. El pluscuamperfecto
+ * de GASTO no entra en la marca: su lectura de mes en curso
+ * es la que la casa sirve hoy y esta pieza no la mueve. La
+ * marca la usan las dos puertas que el diagnóstico nombró:
+ * la fuente nombrada (lecFuenteNombrada) y la suma de
+ * historia (historiaAnswer). */
+function pluscuamperfectoDeIngreso(folded: string): boolean {
+  return /\b(?:habia|habias|habiamos|habian)\s+(?:ya\s+)?(?:ganado|cobrado|recibido|ingresado|entrado)s?\b/.test(folded)
+    || /\b(?:me|nos)\s+habian?\s+(?:ya\s+)?pagado\b/.test(folded)
+    || /\bhad\s+(?:i\s+|we\s+)?(?:already\s+)?(?:earned|received|collected|made|been\s+paid|taken\s+in|brought\s+in|gotten\s+paid)\b/.test(folded)
+    || /\bhad\s+(?:already\s+)?come\s+in\b/.test(folded);
+}
+function esPeriodoPorDefecto(c: Ctx, p: Period, folded: string): boolean {
+  return p.kind === "month" && p.key === c.key
+    && p.label === L(c.lang, "este mes", "this month")
+    && !/(?:este mes|this month)/.test(folded);
+}
+function periodoAcumulado(c: Ctx): Period {
+  const keys = Object.keys(c.state.months).sort();
+  const from = keys.length ? `${keys[0]}-01` : c.today;
+  return { kind: "range", from, to: c.today, label: L(c.lang, "todo tu libro", "your whole book") };
+}
+
 function inPeriod(c: Ctx, l: Line, p: Period): boolean {
   if (p.kind === "month") return l.monthKey === p.key;
   if (p.kind === "year") return l.monthKey.startsWith(p.year);
@@ -6756,7 +6795,11 @@ function historiaAnswer(c: Ctx, folded: string, aporteLabel?: string): BankResul
       pieces: [], note: null, source: ["asesor.lectura"], lines: 0,
     };
   }
-  const p = periodOf(c, folded);
+  const pResuelto = periodOf(c, folded);
+  /* DEFECTO 3 (2026-12-30): el pluscuamperfecto de ingreso
+   * sin periodo nombrado se sirve con el periodo acumulado
+   * (periodoAcumulado); el resuelto manda en todo lo demás. */
+  const p = pluscuamperfectoDeIngreso(folded) && esPeriodoPorDefecto(c, pResuelto, folded) ? periodoAcumulado(c) : pResuelto;
   /* POD 3 · ALCANCE TEMPORAL (2026-11-29): el período que termina
    * ANTES de que el libro empiece recibía «$0.00» como si el libro
    * lo cubriera y no hubiera gasto — un cero disfrazado de
@@ -6879,7 +6922,15 @@ function historiaAnswer(c: Ctx, folded: string, aporteLabel?: string): BankResul
   // «entretenimiento» la trae dentro y «¿cuánto gasté en
   // entretenimiento?» se leía como un ingreso; «entre» (la
   // preposición) tampoco es evidencia.
-  const income = /entr(o|ó|aron|ando|adas?|ados?|é|aste)|entreg(ó|aron|adas?|ados?|ando)|ingres|recibi|gana|gano|gane|cobr|depositaron|me pagaron|cuanto recibo|salario|sueldo|earned|came in|collect|salary|wage|receiv|get paid|got paid|\bearn|aporto|aportaron|trajo|trajeron|brought/.test(folded);
+  // DEFECTO 3 (2026-12-30): la evidencia oye también el
+  // compuesto de «pagar» a favor — «me habían pagado» y su
+  // espejo inglés «had I been paid» — que es la mitad de la
+  // doble vuelta del diagnóstico: sin esta evidencia la
+  // suma leía «pagado» como gasto y servía el cero de gasto
+  // de un concepto de ingreso. Solo el pluscuamperfecto
+  // entra aquí; el perfecto («me han pagado») queda fuera
+  // de esta pieza, declarado en su acta.
+  const income = /entr(o|ó|aron|ando|adas?|ados?|é|aste)|entreg(ó|aron|adas?|ados?|ando)|ingres|recibi|gana|gano|gane|cobr|depositaron|me pagaron|me habian? pagado|nos habian? pagado|had (i |we )?(already )?been paid|i had (already )?been paid|cuanto recibo|salario|sueldo|earned|came in|collect|salary|wage|receiv|get paid|got paid|\bearn|aporto|aportaron|trajo|trajeron|brought/.test(folded);
   // OLA 35 (C35-1): la alberca del período y la dirección, sin
   // filtro — el desempate del ciudadano (citizenByName) la consulta
   // para no atar a un homónimo que en este período no excluye nada.
@@ -35518,12 +35569,20 @@ function lecFuenteNombrada(c: Ctx, folded: string): BankResult | null {
    * vive y donde el 7 se cura (la plataforma como venta). No
    * se re-alcanza esta puerta sobre lo cerrado. */
   const servir = (nombre: string, display: string): BankResult => {
-    const ls = lineasDeFuente(c, nombre, p);
+    /* DEFECTO 3 (2026-12-30): el pluscuamperfecto de ingreso
+     * sin periodo nombrado se sirve con el periodo acumulado
+     * (periodoAcumulado); el resuelto manda en todo lo demás.
+     * La nota de alcance de esta puerta no se toca: las formas
+     * simples («gané del sueldo») siguen sirviendo el periodo
+     * resuelto, como quedó cerrado — solo el pluscuamperfecto,
+     * cuya gramática es la del acumulado, cambia de periodo. */
+    const pp = pluscuamperfectoDeIngreso(folded) && esPeriodoPorDefecto(c, p, folded) ? periodoAcumulado(c) : p;
+    const ls = lineasDeFuente(c, nombre, pp);
     if (!ls.length) {
-      return { kind: "answer", family: "historia", verdict: L(c.lang, `De ${display} no tienes nada anotado en ${p.label}: ningún ingreso de tu libro lo nombra, así que no te doy el ingreso entero del periodo como si fuera eso.`, `You have nothing recorded from ${display} in ${p.label}: no income in your book names it, so I won't hand you the period's whole income as if it were that.`), pieces: [], note: null, source: srcF, lines: 0 };
+      return { kind: "answer", family: "historia", verdict: L(c.lang, `De ${display} no tienes nada anotado en ${pp.label}: ningún ingreso de tu libro lo nombra, así que no te doy el ingreso entero del periodo como si fuera eso.`, `You have nothing recorded from ${display} in ${pp.label}: no income in your book names it, so I won't hand you the period's whole income as if it were that.`), pieces: [], note: null, source: srcF, lines: 0 };
     }
     const suma = ls.reduce((a, l) => a + view(c, l), 0);
-    return { kind: "answer", family: "historia", verdict: L(c.lang, `En ${p.label} entraron ${c.money(suma)} de ${display} (${ls.length} ingreso${ls.length === 1 ? "" : "s"}).`, `${c.money(suma)} came in from ${display} in ${p.label} (${ls.length} income line${ls.length === 1 ? "" : "s"}).`), pieces: [{ label: display, minor: suma }], note: null, source: srcF, lines: ls.length };
+    return { kind: "answer", family: "historia", verdict: L(c.lang, `En ${pp.label} entraron ${c.money(suma)} de ${display} (${ls.length} ingreso${ls.length === 1 ? "" : "s"}).`, `${c.money(suma)} came in from ${display} in ${pp.label} (${ls.length} income line${ls.length === 1 ? "" : "s"}).`), pieces: [{ label: display, minor: suma }], note: null, source: srcF, lines: ls.length };
   };
   /* «me pagó X» y «X me pagó», en las dos lenguas. */
   const pagoSujeto = /(?:me pago|me ha pagado|pago)\s+(?:la |el |the )?([a-z]{3,})/.exec(folded)
