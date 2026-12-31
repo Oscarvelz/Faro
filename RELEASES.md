@@ -12755,3 +12755,7 @@ entera del pod del relevo, idéntica
 en las dos copias, y las cercas de
 Novedades verdes en el árbol
 (16 de 16).
+
+## 1.3.1147 · 2026-12-31
+
+La fila lleva a su pago (fallo de Oscar, 2026-12-30, con sus fotos: tocaba Google One o MetroPCS en «Pagos por atender» y caía en la sección, nunca en su pago). La puerta de la tarjeta saltaba por clase — toda cuota a Cuotas, toda tarjeta a Tarjetas — y ni por clase acertaba siempre, porque «cuota» en el motor de vencimientos es toda línea con fecha y su casa es su libro (la de las tablets vive en Fijos). Ahora la fila cobra su nombre: la línea abre su editor en su libro y su mes, con su brillo, por el mismo camino del buscador y del Asesor; la tarjeta pide su hoja por un canal nuevo de aperturas pedidas en nav.ts (requestCardOpen/takeCardOpen, espejo del de los planes) que el grupo de tarjetas consume al montar. Tres archivos: nav.ts, cards.tsx, due-alerts.tsx. Paquete de la línea Budget and more, publicado por ella misma con el protocolo, a Canon parado tras su 1.3.1146 verificada en vivo. Verificación en la copia de publicación: tipos en cero; cercas de la pieza y del vecindario verdes; banco con el libro de muestra, cuatro de cuatro filas: Google One y MetroPCS abren su editor en Cuotas, Tarjetas (tablets) abre el suyo en Fijos y PayPal Cashback abre su hoja de tarjeta.
