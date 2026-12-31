@@ -12866,3 +12866,32 @@ la renta su negativa honesta.
   cortó en su tercer trozo; se
   retomó sobre la misma copia con
   solo los trozos que faltaban.
+
+## 1.3.1150 · 2026-12-31
+
+EL DEFECTO 2: LO DEPOSITADO EN UN
+MES SE CONFUNDÍA CON LO APARTADO
+(relevo).
+
+«How much was deposited to me in
+January?» servía $750, los apartados
+de ahorro del mes, en vez de los
+$2.550 que entraron. La cura toca
+dos puntos de ask2.ts y separa las
+dos albercas: lo depositado suma
+los ingresos del mes nombrado y lo
+apartado sigue en su puerta.
+Medida del relevo: su sonda de 57
+formas mueve solo las 7 enfermas y
+deja 50 idénticas, y la batería del
+pod cerró idéntica en las dos
+copias con los tipos en cero.
+Sonda de Canon: la forma en inglés
+sirve ahora los $2.550 de enero en
+3 ingresos, y su espejo en español
+contesta lo mismo.
+
+- Corrida entera de Canon: 8.111
+  pruebas con 7 fallos, el conjunto
+  parado de siempre, y tipos en
+  cero.
