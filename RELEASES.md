@@ -12602,3 +12602,52 @@ medida (fondo rgb(213, 230, 219),
 campos rgb(251, 253, 251), borde y
 14px de aire) y la raya de iconos con
 hueco 0.
+
+## 1.3.1145 · 2026-12-30
+
+LA BARRA DE CENTRAL Y EL WIDGET DE
+AHORROS (paquete de la línea Structure,
+publicado por ella bajo el protocolo
+sobre la 1.3.1144; RELEASES asentado
+por Canon, como en la 1133).
+
+La barra de Central queda sin la
+barrita de progreso de USADO y con
+USADO justificado a la izquierda;
+Divisas sin el velo de selección (la
+flechita queda); el icono del Asesor
+abre su vista con el teclado listo en
+el mismo toque. El widget de Ahorros:
+tres fichas con encabezado propio en
+su banda, cifra a 1.18rem, línea de
+progreso en el pie con su porcentaje y
+el asiento de las entradas del mes
+(«+ $X este mes» o «Sin entradas»); la
+línea «Meta de este mes» con el monto
+redondeado y recta; en Tron las cifras
+a tamaño completo; el aro sereno del
+botón de Ahorros en el día; la
+chincheta de Tus cuentas dentro de la
+fila. Su verificación: fusión a tres
+vías de 7 archivos contra la 1144 con
+tipos en cero y banco en día y en
+Tron; tres cercas que clavaban el
+diseño retirado (novedades346,
+captura436, captura408) enmendadas con
+su comentario fechado y reverificadas.
+
+Integración de Canon: los 12 archivos
+de su commit de source (8f4eac1b) casan
+por huella con la rama y entraron
+enteros; la reconstrucción del árbol
+integrado reproduce lo vivo byte a
+byte (JS 6706eb8f, CSS c3d8af14).
+
+Deuda nombrada por Structure y
+adjudicada en Canon: la entrada de
+Novedades de la 1.3.1144 nació sin
+clase y con topic «ahorros», que es
+una sección y no un tema, y por eso
+novedades-clase y novedades354 fallan
+sobre el árbol. Su cura viaja en la
+1.3.1146.
