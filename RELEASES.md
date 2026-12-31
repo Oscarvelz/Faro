@@ -12934,3 +12934,41 @@ cerrados.
   pruebas con 7 fallos, el conjunto
   parado de siempre, y tipos en
   cero.
+
+## 1.3.1152 · 2026-12-31
+
+LA FAMILIA 1 DEL SEGUNDO EXAMEN:
+EL DUPLICADO FANTASMA (relevo).
+
+La pregunta de duplicado («did I
+write down X twice?», «¿ya anoté X
+dos veces?») recibía un «sí» con
+una sola línea en el libro: la
+puerta de confirmación contestaba
+con la primera línea del cotejo,
+sin contar. La cura, en ask2.ts:
+con marcador de duplicado en la
+frase, el sí exige dos líneas
+reales; con una sola, la respuesta
+es no con esa línea como evidencia
+(su monto y su fecha); con dos o
+más, el sí las nombra y las
+cuenta. Sin marcador, la
+verificación de siempre no se
+toca. Medida del relevo: su sonda
+de 18 formas mueve solo las 6
+enfermas y deja 12 idénticas, y la
+batería del pod cerró idéntica en
+las dos copias. Verificación de
+Canon: la sonda del paquete,
+corrida sobre el árbol compuesto,
+reproduce su salida curada línea
+por línea. La pieza cierra además
+el resto de 2 falsos de la pieza
+de cargo, como asentó su
+adjudicación.
+
+- Corrida entera de Canon: 8.111
+  pruebas con 7 fallos, el conjunto
+  parado de siempre, y tipos en
+  cero.
