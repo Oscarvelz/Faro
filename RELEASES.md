@@ -13002,3 +13002,38 @@ entorno y no de la pieza.
   pruebas con 7 fallos, el conjunto
   parado de siempre, y tipos en
   cero.
+
+## 1.3.1154 · 2026-12-31
+
+LA FAMILIA 4 DEL SEGUNDO EXAMEN:
+LO PROGRAMADO EN EL HIPOTÉTICO
+(relevo).
+
+En las frases de hipotético que
+canonHipotetico no toma, el motor
+caminaba el gasto supuesto contra
+la queda del mes restando solo el
+gasto traído: olvidaba lo
+programado que aún sale este mes
+(ley 22). Es el mismo olvido que
+la Enmienda 18 (1.3.1080) curó en
+la factibilidad; esta cura vive en
+la puerta del hipotético del
+motor, hipoteticoAnswer, con la
+misma cuenta de la factibilidad
+(ventana cortada a fin de mes, lo
+que te deben no entra, la cuota ya
+asentada en el mes no se resta
+dos veces, lo de monto desconocido
+se nombra fuera de la cuenta), y
+la respuesta nombra cada pago
+programado con su monto.
+Verificación de Canon: la sonda
+del paquete, corrida sobre el
+árbol compuesto, reproduce su
+salida curada línea por línea.
+
+- Corrida entera de Canon: 8.111
+  pruebas con 7 fallos, el conjunto
+  parado de siempre, y tipos en
+  cero.
