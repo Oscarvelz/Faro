@@ -79,6 +79,46 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1148",
+    date: "2026-12-31",
+    level: "menor",
+    clase: "fix",
+    topic: "remesas-personas",
+    title: {
+      es: "«¿Cuánto transferí hoy?» ya recibe su cifra",
+      en: "“How much did I transfer today?” now gets its figure",
+    },
+    points: {
+      es: [
+        "Pregunta «¿cuánto transferí hoy?» y el Asesor contesta con lo que mandaste hoy; antes esa forma con «hoy» no llegaba a la puerta de remesas.",
+      ],
+      en: [
+        "Ask “how much did I transfer today?” and the Advisor answers with what you sent today; before, that phrasing with “today” never reached the remittance door.",
+      ],
+    },
+  },
+  {
+    version: "1.3.1147",
+    date: "2026-12-31",
+    level: "grande",
+    clase: "fix",
+    topic: "avisos-pagos",
+    title: {
+      es: "Toca un pago y caes en ese pago",
+      en: "Tap a payment and you land on that payment",
+    },
+    points: {
+      es: [
+        "Abre el panel de la campana y toca una fila de «Pagos por atender»: Faro abre ese pago mismo, su editor en su libro y en su mes, listo para anotar o corregir.",
+        "Si la fila es una tarjeta, se abre la hoja de esa tarjeta, con su saldo y su botón de abonar; ya no caes en la sección entera.",
+      ],
+      en: [
+        "Open the bell panel and tap a row in “Payments to take care of”: Faro opens that very payment, its editor in its book and its month, ready to book or fix.",
+        "If the row is a card, that card's own sheet opens, with its balance and its Pay button; you no longer land on the whole section.",
+      ],
+    },
+  },
+  {
     version: "1.3.1146",
     date: "2026-12-30",
     level: "menor",

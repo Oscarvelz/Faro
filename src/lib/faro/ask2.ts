@@ -7525,7 +7525,7 @@ function remesaPeriodoAnswer(c: Ctx, folded: string): BankResult | null {
    * (mandé, he mandado, did I send, I sent), no en la forma
    * suelta que la reparación puede fabricar. */
   if (!REMIT_PERIOD_MARKER.test(folded.replace(/\b(hoy|ayer|today|yesterday)\b/g, " ")) && !periodHalfRe(PERIOD_HALF_ALL).test(folded)
-    && !/(mande|mandado|envie|enviado|he mandado|he enviado|did i send|i sent)/.test(folded) && !totalFrame767) return null;
+    && !/(mande|mandado|envie|enviado|he mandado|he enviado|transferi|transfier|transfir|did i send|i sent|\btransfer(?:s|red|ring)?\b)/.test(folded) && !totalFrame767) return null;
   // OLA 31 (Familia 1, Q31-1 del Asesor): LA PERSONA NOMBRADA MANDA
   // SOBRE EL PERÍODO PRESENTE — esta familia sirve la suma del
   // período solo cuando nadie fue nombrado. Si el escaneo resuelve
