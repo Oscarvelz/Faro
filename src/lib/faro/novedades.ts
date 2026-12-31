@@ -79,6 +79,25 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1146",
+    date: "2026-12-30",
+    level: "menor",
+    clase: "fix",
+    topic: "remesas-personas",
+    title: {
+      es: "«¿Cuánto transferí a mi hermana?» ya recibe su cifra",
+      en: "“How much did I transfer to my sister?” now gets its figure",
+    },
+    points: {
+      es: [
+        "Pregunta «¿cuánto transferí a mi hermana el mes pasado?» y el Asesor contesta con lo transferido a esa persona en ese periodo; antes esa forma caía en el gasto entero del mes.",
+      ],
+      en: [
+        "Ask “how much did I transfer to my sister last month?” and the Advisor answers with what you transferred to that person in that period; before, that phrasing fell through to the whole month's spending.",
+      ],
+    },
+  },
+  {
     version: "1.3.1145",
     date: "2026-12-30",
     level: "grande",
@@ -107,7 +126,7 @@ export const NEWS: NewsEntry[] = [
     version: "1.3.1144",
     date: "2026-12-30",
     level: "grande",
-    topic: "ahorros",
+    clase: "trabajo",
     title: {
       es: "El editor de tus bolsillos, en una ventana definida",
       en: "Your pocket editor, in a defined window",

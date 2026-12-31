@@ -7343,13 +7343,13 @@ function remitVirtualHist723(c: Ctx, id: string): { monthKey: string; usd: numbe
 }
 function remesaPersonaAnswer(c: Ctx, folded: string): BankResult | null {
   if (!/(cuanto|how much)/.test(folded)) return null;
-  if (!/(mande|envie|enviado|enviando|mandado|mandando|envio|remesa|remittance|sent|send)/.test(folded)) return null;
+  if (!/(mande|envie|enviado|enviando|mandado|mandando|envio|remesa|remittance|sent|send|transferi|transfier|transfir|\btransfer(?:s|red|ring)?\b)/.test(folded)) return null;
   /* OLA 653 (examen sellado): EL ENVÍO FUTURO NO TRAE
    * PERSONA — «how much am I going to send next month?»
    * resolvía «send» como el nombre de una persona
    * desconocida: nadie sabe lo que mandará, y la caminata
    * no juzga el futuro. */
-  if (/(voy a (mand|envi)|going to (send|sent)|will i send|am i going to send)/.test(folded)) return null;
+  if (/(voy a (mand|envi|transferi)|going to (send|sent|transfer)|will i (send|transfer)|am i going to send|transferire)/.test(folded)) return null;
   /* OLA 653: EL SUJETO DEL MUNDO TAMPOCO TRAE PERSONA —
    * «how much do people send to Nicaragua on average?»
    * declaraba la puntería ambigua («entre el verbo y el
@@ -7508,7 +7508,7 @@ function remesaPeriodoAnswer(c: Ctx, folded: string): BankResult | null {
    * lee «year to date» como este año desde esta misma ola. */
   const totalFrame767 = /total/.test(folded) && /(sent|send|mande|mandado|enviado)/.test(folded) && /(year to date|home|remes|remittance|envio)/.test(folded);
   if (!/(cuanto|how much)/.test(folded) && !totalFrame767) return null;
-  if (!/(mande|envie|enviado|enviando|mandado|mandando|envio|sent|send)/.test(folded)) return null;
+  if (!/(mande|envie|enviado|enviando|mandado|mandando|envio|sent|send|transferi|transfier|transfir|\btransfer(?:s|red|ring)?\b)/.test(folded)) return null;
   // OLA 32 (Familia 1): el marcador oye también la familia entera de
   // la quincena desde la fuente única — su oído viejo (quincena /
   // pay period / half month) dejaba "first half" y "second half"
