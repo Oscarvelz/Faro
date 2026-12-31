@@ -2,7 +2,7 @@ import { dateFmt } from "@/lib/faro/datefmt";
 import { fontsSettled, forgetMeasure, isMeasuring, measureSoon, placePill, type Measure } from "./measure-lane";
 import { useScreenEntrance } from "./entrance";
 import { arriveAll, openLight } from "@/lib/faro/late-cards";
-import { createPortal } from "react-dom";
+import { createPortal, flushSync } from "react-dom";
 import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
 import { SampleEdge, SamplePill } from "./sample-mode";
 import { Blend, CalendarDays, ChevronLeft, ChevronRight, Coins, Columns2, Compass, Flag, Hourglass, Landmark, Maximize2, Minus, Moon, PictureInPicture2, Redo2, Rows2, Search, Settings, Shield, Sun, Undo2, X } from "lucide-react";
@@ -1421,13 +1421,28 @@ export function Shell() {
   // desplazamiento va a la caja con block:"start" y el foco llega con
   // preventScroll, para que el teclado no vuelva a partir el encuadre.
   const goAsk = () => {
-    guardPanelExit(() => { setRecall(false); setMoneyOpen(false); setVault(null); setUi({ section: "advice" }); });
-    window.setTimeout(() => {
+    guardPanelExit(() => {
+      setRecall(false); setMoneyOpen(false); setVault(null);
+      // 2026-12-30 (orden de Oscar): el foco viejo llegaba por un reloj a
+      // los 450 ms, fuera del toque, y en su teléfono el teclado nunca
+      // subía: la vista cambiaba y había que tocar la caja otra vez. El
+      // cambio de vista se asienta DENTRO del toque (flushSync) y el foco
+      // se da en el mismo gesto, que es cuando el teléfono concede el
+      // teclado. El encuadre de la caja entera (374) no cambia. Si el
+      // foco no prendió (una guarda difirió el gesto), el reloj de antes
+      // queda como segundo intento, igual que estaba.
+      flushSync(() => setUi({ section: "advice" }));
       const box = document.querySelector<HTMLElement>('[data-anchor="advisor-ask"]');
       const el = document.querySelector<HTMLElement>('[data-anchor="ask-input"]');
       box?.scrollIntoView({ block: "start" });
       el?.focus({ preventScroll: true });
-    }, 450);
+      if (el && document.activeElement !== el) {
+        window.setTimeout(() => {
+          box?.scrollIntoView({ block: "start" });
+          el?.focus({ preventScroll: true });
+        }, 450);
+      }
+    });
   };
   const toggleFloat = () => {
     if (!floatOn) {

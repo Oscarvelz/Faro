@@ -148,14 +148,14 @@
 .save-pledged .save-from { text-align: left; }
 .save-pledged .save-from summary span { color: var(--muted); font-size: .9rem; }
 
-/* La sublínea del chip: lo que la bolsa monta sobre el saldo, con su luz. El monto
-   nunca se parte: en chips estrechos la etiqueta baja a su propia línea (la misma
-   puerta de contenedor que encoge el nombre de la bolsa). */
-.save-seg-sub { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; color: var(--muted); font-size: .72rem; line-height: 1.25; }
+/* La sublínea del chip: lo que la bolsa monta sobre el saldo. 2026-12-30
+   (orden de Oscar): la sublínea va en UNA línea siempre, como sus hermanas
+   — la etiqueta ya no baja a su propia línea en chips estrechos; la letra
+   baja un paso más y el texto entra entero, sin cortarse (regla 4). */
+.save-seg-sub { display: inline-flex; flex-wrap: nowrap; align-items: center; gap: 4px; color: var(--muted); font-size: .72rem; line-height: 1.25; white-space: nowrap; }
 .save-seg-sub .ss-amt { white-space: nowrap; }
 @container (max-width: 5.15rem) {
-  .save-seg-sub { font-size: .64rem; }
-  .save-seg-sub .ss-lab { flex: 1 0 100%; }
+  .save-seg-sub { font-size: .6rem; }
 }
 .save-seg strong .fund-light-wrap { vertical-align: -1px; }
 /* Oscar (2026-11-20): en estas tarjetas la luz respira más pequeña — 5px, un
@@ -247,10 +247,21 @@
    y Cerrar lleva los límites de su botón como Eliminar los suyos. */
 .pocket-editor { flex: 1 0 100%; margin-top: 8px; padding-bottom: 8px; display: grid; gap: 8px; }
 .pocket-editor-doors { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.pocket-door { display: inline-flex; align-items: center; gap: 8px; min-width: 0; padding: 8px 9px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); color: var(--fg); font: inherit; font-size: .82rem; font-weight: 600; cursor: pointer; text-align: left; }
+/* LAS PUERTAS SE VEN (Oscar, 2026-12-29): «Incrementa un poco la
+   visibilidad de los botones o frames de Ícono y Detalles» — el
+   marco respiraba demasiado claro sobre la tarjeta. Un paso más de
+   borde y de tinte en su icono; ni la forma ni el tamaño cambian. */
+/* EL FONDO DEL BOTÓN (Oscar, 2026-12-30, con su foto de la app
+   en vivo): «Solo altera el fondo de los botones. NADA MÁS. NO
+   TOQUES EL DIFUMINADO VERDE.» El difuminado verde donde las
+   pastillas se asientan es el fondo que le gusta y queda como
+   está; lo único que cambia es el fondo de las dos pastillas
+   Ícono y Detalles: blanco sólido (surface), distinto del
+   difuminado, para que el botón se lea botón. Nada más. */
+.pocket-door { display: inline-flex; align-items: center; gap: 8px; min-width: 0; padding: 8px 9px; border: 1px solid color-mix(in oklab, var(--fg) 26%, var(--line)); border-radius: 12px; background: var(--surface); box-shadow: 0 1px 2px color-mix(in oklab, var(--fg) 6%, transparent); color: var(--fg); font: inherit; font-size: .82rem; font-weight: 600; cursor: pointer; text-align: left; }
 .pocket-door-lab { min-width: 0; line-height: 1.15; }
 .pocket-door .look-mark { width: 26px; height: 26px; min-width: 26px; }
-.pocket-door-ic { width: 26px; height: 26px; min-width: 26px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; background: color-mix(in oklab, var(--seg, var(--accent)) 16%, var(--surface)); color: var(--seg, var(--accent)); }
+.pocket-door-ic { width: 26px; height: 26px; min-width: 26px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; background: color-mix(in oklab, var(--seg, var(--accent)) 28%, var(--surface)); color: color-mix(in oklab, var(--seg, var(--accent)) 55%, var(--fg)); }
 .pocket-door-ic svg { width: 15px; height: 15px; }
 .pocket-door .fold-chev { margin-left: auto; }
 .pocket-door.is-on { border-color: color-mix(in oklab, var(--seg, var(--accent)) 55%, transparent); }

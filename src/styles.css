@@ -583,8 +583,8 @@ html:is([data-theme="oscuro"], [data-theme="oled"], [data-theme="naturaleza"], [
    sentada sobre la esquina de la barra, fuera de la fila. */
 /* EL EJE DEL MÁS (Oscar, 2026-12-24): también esta chincheta
    se centra sobre el centro del «+» de Presupuestos. */
-.save-more .fold-pin.save-corner-pin { position: absolute; top: -8px; right: 15px; z-index: 2; width: 18px; height: 18px; min-width: 18px; }
-.save-more .fold-pin.save-corner-pin svg { width: 10px; height: 10px; }
+/* (La chincheta de la esquina se retiró el 2026-12-30: vive en la fila
+   de la cabeza de Tus cuentas, junto al monto.) */
 .save-more-plate { flex: none; width: 38px; height: 48px; border-radius: 11px; display: grid; place-items: center; color: var(--sav, #894ed6); background: color-mix(in oklab, var(--sav, #894ed6) 13%, transparent); border: 1px solid color-mix(in oklab, var(--sav, #894ed6) 38%, transparent); }
 .save-more-plate svg { width: 18px; height: 18px; }
 .save-ledger-head.is-tab { cursor: pointer; }
@@ -657,14 +657,21 @@ html[data-theme="cyberpunk"] .bank-sign.is-on:not(.is-save) { background: #3a2c1
 .save-track { display: flex; height: 10px; border-radius: 999px; overflow: hidden; background: var(--surface-2); }
 .save-track i { display: block; height: 100%; min-width: 2px; }
 .save-seg strong { font-size: 0.92rem; line-height: 1.15; }
-.save-seg .num { font-family: var(--font-serif); font-size: 1.05rem; font-weight: 560; }
+.save-seg .num { font-family: var(--font-serif); font-size: 1.18rem; font-weight: 650; line-height: 1.1; }
 .save-seg small { color: var(--muted); font-size: 0.72rem; justify-self: start; }
 .save-segs { display: grid; gap: 8px; }
-.save-seg { display: grid; align-content: start; gap: 5px; min-width: 0; padding: 6px 4px 4px; border: 1.5px solid color-mix(in oklab, var(--seg, var(--accent)) 72%, var(--line)); border-radius: 14px; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; user-select: none; transition: background-color .2s var(--ease), box-shadow .2s var(--ease), transform .18s var(--ease); }
+.save-seg { display: grid; align-content: start; gap: 6px; min-width: 0; padding: 6px 4px 4px; border: 1.5px solid color-mix(in oklab, var(--seg, var(--accent)) 72%, var(--line)); border-radius: 14px; background: linear-gradient(180deg, color-mix(in oklab, var(--seg, var(--accent)) 12%, var(--surface)), color-mix(in oklab, var(--seg, var(--accent)) 5%, var(--surface))); box-shadow: inset 0 1px 0 color-mix(in oklab, white 55%, transparent), inset 0 -10px 14px -12px color-mix(in oklab, var(--seg, var(--accent)) 30%, transparent), 0 1px 3px color-mix(in oklab, var(--seg, var(--accent)) 18%, transparent); color: inherit; font: inherit; text-align: left; cursor: pointer; user-select: none; transition: background-color .2s var(--ease), box-shadow .2s var(--ease), transform .18s var(--ease); }
 .save-seg.is-on { background: color-mix(in oklab, var(--seg, var(--accent)) 42%, transparent); border-color: var(--seg, var(--accent)); box-shadow: 0 0 0 1px var(--seg, var(--accent)), 0 8px 22px -10px var(--seg, var(--accent)); }
 .save-seg.is-on strong { color: var(--seg, var(--accent)); }
 .save-seg:active { transform: scale(0.98); }
 .save-seg b { display: block; height: 20px; border-radius: 8px; background: linear-gradient(180deg, color-mix(in oklab, white 55%, var(--seg, var(--accent))), color-mix(in oklab, var(--seg, var(--accent)) 42%, var(--surface))); position: relative; overflow: hidden; box-shadow: inset 0 -2px 0 color-mix(in oklab, var(--seg, var(--accent)) 70%, transparent); }
+/* El <b> de la bolsa ya no se pinta (2026-12-30): las olas del día y
+   el medidor de Tron salieron del marcado con el diseño de la medalla
+   — la caja se lee por su nombre, su cifra grande y su anillo. Estas
+   reglas quedan como el registro de su forma; en Tron el medidor
+   conserva las suyas en tron.css. (Asentado en el banco: el <b>
+   llevaba la clase .save-band, el mismo nombre que la SECCIÓN de la
+   línea 543, y heredaba su padding y su borde.) */
 .save-seg.is-on b { background: linear-gradient(180deg, color-mix(in oklab, white 28%, var(--seg, var(--accent))), color-mix(in oklab, var(--seg, var(--accent)) 78%, var(--surface))); }
 .save-seg b i { position: absolute; left: 0; right: 0; bottom: 0; background: linear-gradient(180deg, color-mix(in oklab, white 30%, var(--seg, var(--accent))), var(--seg, var(--accent))) !important; }
 .save-ledger.is-manage.is-folded { cursor: pointer; }
@@ -1192,7 +1199,12 @@ html:is([data-theme="claro"], [data-theme="lino"], [data-theme="costa"], [data-t
 .lens-corner svg { width: 16px; height: 16px; }
 .desk-bar [data-anchor="desk-rate"] strong { font-size: 0.88rem; font-weight: 500; color: var(--muted); letter-spacing: -0.03em; }
 .desk-bar .rate-head svg { opacity: 0.75; }
-.desk-bar [data-anchor="desk-rate"] { position: relative; background: color-mix(in oklab, var(--accent) 5%, transparent); grid-template-rows: auto 1fr; align-self: stretch; }
+.desk-bar [data-anchor="desk-rate"] { position: relative; grid-template-rows: auto 1fr; align-self: stretch; }
+/* El velo del 5 % sobre la celda de Divisas se retira (2026-12-30, orden
+   de Oscar): el distintivo asentado (variante A) llevaba ese lavado y en
+   su teléfono se lee como efecto de selección y ensucia la barra. La
+   celda queda limpia; la flechita de la cifra se queda como única señal
+   de puerta. */
 .desk-bar .rate-chev { color: var(--faint); opacity: 0.85; pointer-events: none; flex: none; }
 /* La cifra y su flecha en fila, dentro del flujo (Oscar, 2026-12-29:
    la flecha absoluta caía sobre la línea del borde y se leía comida;
@@ -1916,10 +1928,29 @@ html:is([data-theme="claro"], [data-theme="lino"], [data-theme="costa"], [data-t
 .bank-tap:active:after { animation: .52s cubic-bezier(.22, 1, .36, 1) bank-ripple; }
 @keyframes bank-ripple { 0% { opacity: .7; transform: translate(-50%, -50%) scale(.4); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(1); } }
 .save-name { display: flex; align-items: center; gap: 8px; min-width: 0; }
-.save-name .ftip-btn { transform: translateY(-1.5px); }
+/* (2026-12-30, medido: el −1.5px a ojo dejaba la ayudita 1.34px alta
+   en Tron y 0.94px en claro contra la tinta de la palabra; el asiento
+   medido es −0.4px, residuo ≤0.25px en los dos modos.) */
+.save-name .ftip-btn { transform: translateY(-0.4px); }
 .save-head { align-items: center; }
 .save-name h2 { margin: 0; height: 36px; display: flex; align-items: center; line-height: 1; }
 .save-word { margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-family: var(--font-serif); font-size: 1.12rem; font-weight: 650; letter-spacing: -0.02em; line-height: 1; }
+/* La palabra «Ahorros» con más peso, solo en el día (2026-12-30,
+   orden de Oscar: en la noche ya está bien). La palabra vive en este
+   botón, no en el h2 — su tamaño manda aquí. */
+html:is([data-theme="claro"], [data-theme="lino"], [data-theme="costa"], [data-theme="marfil"], [data-theme="niebla"], [data-theme="piedra"], [data-theme="ion"]) .save-word { font-size: 1.44rem; font-weight: 700; }
+/* En el día el total de la banda manda sobre las fichas, como en Tron:
+   su tamaño propio (medía 16px heredados, menos que las fichas). */
+html:is([data-theme="claro"], [data-theme="lino"], [data-theme="costa"], [data-theme="marfil"], [data-theme="niebla"], [data-theme="piedra"], [data-theme="ion"]) .save-tools strong.num { font-size: 1.42rem; }
+/* El botón del banco de la banda, en el día (2026-12-30, fallo de
+   Oscar tras dos vueltas): ni el borde dorado ni el aro luminoso de
+   dos colores ni el de un color saturado — la cara lavanda de siempre
+   y un aro definido de 1.5px en violeta apagado, con una sombra
+   corta. Sereno, como la banda misma. */
+html:is([data-theme="claro"], [data-theme="lino"], [data-theme="costa"], [data-theme="marfil"], [data-theme="niebla"], [data-theme="piedra"], [data-theme="ion"]) .save-band .bank-tap { border: 1.5px solid #6d639f; box-shadow: inset 0 1px 0 rgb(255 255 255 / 85%), 0 1px 3px rgba(94, 84, 142, .25); }
+/* En el día, los textos secundarios de la banda van rectos, no en
+   cursiva, como ya van en Tron: la línea de la meta y la del mes. */
+html:is([data-theme="claro"], [data-theme="lino"], [data-theme="costa"], [data-theme="marfil"], [data-theme="niebla"], [data-theme="piedra"], [data-theme="ion"]) :is(.save-tools em, .save-seg-sub) { font-style: normal; }
 .save-word.is-gold { color: #c4890a; text-shadow: 0 0 14px rgb(232 184 64 / 70%); }
 html:is([data-theme="oscuro"], [data-theme="oled"], [data-theme="naturaleza"], [data-theme="oceano"], [data-theme="sunset"], [data-theme="tinta"], [data-theme="bosque"], [data-theme="humo"], [data-theme="ion-noche"], [data-theme="tron"], [data-theme="cyberpunk"]) .save-word.is-gold { color: #f3e6c8; text-shadow: 0 0 16px rgb(243 230 200 / 42%); }
 .save-tools { flex-direction: column; align-items: flex-end; gap: 1px; }
@@ -2594,10 +2625,17 @@ html[data-scrolling] .brand-word[data-shine] { animation-play-state: running, pa
 @media (prefers-reduced-motion: reduce) { .unfold-all input, .unfold-all input::after { transition: none; } }
 
 /* Polish 1.2.5 — 1.3.408: un respiro más (7px/11px) para que las letras
-   crecidas de la píldora quepan sin apretar la información de abajo. */
-.save-seg { padding: 7px 6px 11px; }
-.save-seg > strong, .save-seg > .num, .save-seg > small { padding-inline: 6px; }
+   crecidas de la píldora quepan sin apretar la información de abajo.
+   (2026-12-30: el respiro se mudó a las zonas — la tarjeta ya no lleva
+   padding propio; el encabezado, la cifra y el pie se dan el suyo.) */
+.save-seg { padding: 0; }
+.save-seg > .num { padding-inline: 12px; margin-top: 4px; }
 .save-seg > .num { overflow: hidden; white-space: nowrap; }
+/* El encabezado independiente de la bolsa (2026-12-30, orden de
+   Oscar): el nombre vive en su propia banda, con el color de la bolsa
+   más cargado, separado de los números por su borde. La tarjeta se
+   lee en tres zonas: encabezado, cifra, pie. */
+.save-seg > strong.seg-head { display: block; padding: 8px 12px 7px; border-radius: 13px 13px 0 0; border-bottom: 1px solid color-mix(in oklab, var(--seg, var(--accent)) 30%, transparent); background: linear-gradient(180deg, color-mix(in oklab, var(--seg, var(--accent)) 22%, var(--surface)), color-mix(in oklab, var(--seg, var(--accent)) 14%, var(--surface))); }
 /* Nombre + luz, una sola unidad (ventanas, 2026-11-16): el nombre jamás suelta
    su luz de naturaleza a otra línea, donde flotaba sola como una burbuja. El
    tamaño se ajusta a la celda con unidades cqi a TODO ancho de tarjeta — la
@@ -2605,18 +2643,27 @@ html[data-scrolling] .brand-word[data-shine] { animation-play-state: running, pa
    luz precisamente en el ancho telefónico corriente. Tron conserva su propia
    regla (su cara corre más ancha y su techo es menor). */
 .save-seg > strong { white-space: nowrap; font-size: clamp(.74rem, 13cqi, .98rem); }
+/* El nombre habla con el color de su bolsa (2026-12-30, la vuelta del
+   cuerpo): la caja plana pedía diseño — cada bolsa tiene su campo de
+   color, su luz arriba y su nombre en su tono hondo. */
+.save-seg > strong { color: color-mix(in oklab, var(--seg, var(--accent)) 58%, var(--fg)); font-weight: 700; }
 /* Corrección de asiento (1.3.408): al ancho telefónico corriente el suelo
    .62rem ERA el tamaño — el nombre vivía en 9.9px y Oscar lo vio «más
    pequeño» (2026-11-22). El suelo sube a .74rem y la tasa a 13cqi: el
    nombre crece sin dejar de caber con su luz en una línea. Las reglas
    .save-seg strong de arriba (:615/:1200) NO mandan sobre el hijo directo:
    manda esta, y su gemela de contenedor estrecho va con el mismo suelo. */
-/* El porcentaje conserva su cajita, pero en miniatura (Oscar, 2026-11-16): la
-   pastilla vieja era un widget rectangular con su fila entera para ella sola;
-   la nueva abraza al número — tan pequeña como el número — y vive junto a la
-   cifra, en su misma línea. La fila de la pastilla no vuelve: la tarjeta baja
-   igual, y la cajita solo viste al porcentaje. */
-.save-seg .seg-pct { margin-left: 6px; padding: 1px 5px; border-radius: 6px; font-family: var(--font-sans); font-size: .66rem; font-weight: 600; letter-spacing: .02em; color: color-mix(in oklab, var(--seg, var(--accent)) 72%, var(--fg)); background: color-mix(in oklab, var(--seg, var(--accent)) 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--seg, var(--accent)) 38%, transparent); }
+/* El porcentaje como línea de progreso (2026-12-30, orden de Oscar;
+   retira la cajita miniatura del 2026-11-16 y la medalla que la
+   siguió): la línea se llena con la parte de la bolsa a todo el ancho
+   del pie y el número la cierra a la derecha. El mismo asiento en
+   día y en noche. */
+.save-seg .seg-foot { display: grid; gap: 4px; margin-inline: 12px; margin-bottom: 10px; border-top: 1px solid color-mix(in oklab, var(--seg, var(--accent)) 22%, transparent); padding-top: 6px; }
+.save-seg .seg-subs { display: grid; gap: 2px; min-width: 0; min-height: .95rem; justify-items: center; }
+.save-seg .seg-line { display: flex; align-items: center; gap: 8px; }
+.save-seg .seg-line i { flex: 1; height: 6px; border-radius: 99px; background: color-mix(in oklab, var(--seg, var(--accent)) 16%, transparent); overflow: hidden; }
+.save-seg .seg-line i b { display: block; height: 100%; border-radius: 99px; background: color-mix(in oklab, var(--seg, var(--accent)) 68%, var(--fg)); }
+.save-seg .seg-line > span { font-family: var(--font-sans); font-size: .8rem; font-weight: 700; color: color-mix(in oklab, var(--seg, var(--accent)) 62%, var(--fg)); }
 .spend-slot { container-type: inline-size; }
 .spend-bubble .num { font-size: min(1.02rem, 13.5cqi); }
 .spend-bubble strong { font-size: min(0.8rem, 11.5cqi); }
@@ -2733,42 +2780,17 @@ html:is([data-theme="claro"], [data-theme="lino"], [data-theme="costa"], [data-t
 /* (Retirado el 2026-12-29 por orden de Oscar: el padding-bottom de 7px
    solo en temas claros hacía la barra del día 8px más alta que la de
    Tron; la barra del día baja a la altura de la de noche.) */
-/* 2026-12-29 (fallo de Oscar): la barrita vivía solo en los seis temas
-   claros y en Tron y los demás oscuros USADO no tenía barrita. La regla
-   es ahora de todos los temas, con la misma geometría y los mismos
-   colores relativos (el carril es la tinta al 8 % y el lleno el acento:
-   cada tema lo lee en su clima). */
-.desk-bar > :nth-child(2)::before,
-.desk-bar > :nth-child(2)::after {
-  content: ""; position: absolute; bottom: -2px; height: 3px; border-radius: 3px; pointer-events: none;
-}
-/* La barrita centrada bajo su cifra (2026-12-29, orden de Oscar): el
-   carril mide el 64 % de la celda y se centra en ella, a la medida de
-   la tinta del porcentaje; el lleno corre desde su borde izquierdo. */
-.desk-bar > :nth-child(2)::before {
-  left: 50%; transform: translateX(-50%); width: 64%; background: color-mix(in oklab, var(--fg) 8%, transparent);
-}
-.desk-bar > :nth-child(2)::after {
-  left: 18%;
-  width: calc(64% * var(--usedf, 0));
-  background: linear-gradient(90deg, color-mix(in oklab, var(--accent) 75%, #fff), var(--accent));
-  box-shadow: 0 0 6px color-mix(in oklab, var(--accent) 35%, transparent);
-  transition: width .6s cubic-bezier(.22, 1, .36, 1);
-}
-.desk-bar[data-over] > :nth-child(2)::after {
-  background: linear-gradient(90deg, color-mix(in oklab, var(--bad) 70%, #fff), var(--bad));
-}
-/* La celda de USADO es el ancla de su barrita (2026-12-29): en los temas
-   claros la celda ya va posicionada por la regla del brillo (línea
-   2719); en Tron y los demás oscuros no lo estaba, y la barrita se
-   anclaba a la barra entera y la cruzaba de borde a borde. La celda se
-   posiciona en todos los temas y la barrita vive bajo su cifra. */
-/* Y su contenido va CENTRADO (2026-12-29, orden de Oscar con su
-   recuadro: la tinta del porcentaje quedaba a la izquierda de su
-   celda, 25px fuera del centro medido): el rótulo y la cifra de USADO
-   se centran en la celda, y la barrita, ya centrada, cae bajo la
-   cifra en el mismo eje. */
-.desk-bar > :nth-child(2) { position: relative; justify-items: center; }
+/* La barrita de USADO se RETIRA (2026-12-30, orden de Oscar): «Es
+   innecesaria si ya se mide en porcentaje». La cifra dice el porcentaje
+   y la barra lo repetía en dibujo; fuera el carril y el lleno en todos
+   los temas. La variable --usedf que la alimentaba queda sin lector. */
+/* La celda conserva su posición relativa para la ayudita de su rótulo. */
+.desk-bar > :nth-child(2) { position: relative; }
+/* USADO queda JUSTIFICADO A LA IZQUIERDA (2026-12-30, fallo final de
+   Oscar sobre sus fotos): tras el centrado y el corrimiento de 4px, su
+   palabra es la justificación izquierda — la cifra bajo el rótulo, las
+   dos al borde izquierdo de su celda, como QUEDA. El centrado y el
+   corrimiento se retiran; la celda conserva su posición relativa. */
 @media (prefers-reduced-motion: reduce) {
   html:is([data-theme="claro"], [data-theme="lino"], [data-theme="costa"], [data-theme="marfil"], [data-theme="niebla"], [data-theme="piedra"]) .desk-bar::after { animation: none; }
 }
@@ -3074,8 +3096,20 @@ button.piece-plate { cursor: pointer; }
 .line-edit .grid-2 > * { min-width: 0; }
 .line-edit :is(.field, .theme-select-btn, .day-field-btn) { min-width: 0; max-width: 100%; }
 .line-edit .theme-select-btn > span:first-child, .line-edit .day-field-btn > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-/* No panel frame in day themes either: a faint tint sets the editor apart. */
-.line-edit { border-color: transparent !important; box-shadow: none !important; background: color-mix(in oklab, var(--accent) 4%, var(--surface)) !important; }
+/* LA VENTANA DEFINIDA (Oscar, 2026-12-30): el editor sin marco,
+   con solo un tinte al 4%, creaba «un recuadro del mismo color
+   que prácticamente interfiere con los bordes de las palabras...
+   casi comparte el mismo fondo con los campos de texto». Pidió
+   «una ventana más definida que no roce los límites de las
+   palabras». El editor vuelve a ser ventana: fondo sólido, borde
+   y sombra suaves, y aire a los lados (el padding horizontal era
+   cero: los campos corrían hasta el borde). Al revés de la
+   primera vuelta (Oscar, 2026-12-30): la ventana lleva el verde
+   (surface-2) y los campos el sólido (surface) — el verde define
+   la ventana contra la página y los campos blancos se leen
+   sobre él. Tron conserva su marco propio. */
+html:not([data-theme="tron"]) .line-edit { background: var(--surface-2); border: 1px solid color-mix(in oklab, var(--fg) 14%, var(--line)); border-radius: 18px; box-shadow: 0 10px 24px -18px color-mix(in oklab, var(--fg) 45%, transparent); padding: 14px 14px 16px; }
+html:not([data-theme="tron"]) .line-edit :is(.field, .select, .day-field-btn, .theme-select-btn) { background: var(--surface); }
 .line-edit-head { border-bottom-color: color-mix(in oklab, var(--fg) 6%, transparent); }
 /* Buttons follow the field columns. */
 .line-edit .form-actions { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; gap: 10px !important; }
@@ -3556,8 +3590,15 @@ html[data-theme="lino"] .shop-desk .sc-form { background: color-mix(in oklab, #b
 .look-icons[data-end] { -webkit-mask-image: none; mask-image: none; }
 .look-icons::-webkit-scrollbar { display: none; }
 .look-icons button { width: 100%; height: auto; min-height: auto; aspect-ratio: 1; }
+/* LA SELECCION SIN NEGRO (Oscar, 2026-12-29): «Que la selección
+   del ícono no sea negro. Se ve muy severo.» El anillo del elegido
+   lleva el tono de la pieza (--ink, que las tres rejillas de
+   iconos de la casa ponen en cada botón), no el casi negro de
+   antes: se lee elegido sin endurecer la ventana. Universalizado
+   el mismo día a la hoja de fit-pick y al IconPick de Estructura:
+   donde se elige un icono, la selección viste el mismo menú. */
 .look-icons button[aria-pressed="true"],
-html:is([data-theme="claro"], [data-theme="lino"], [data-theme="costa"], [data-theme="marfil"], [data-theme="niebla"], [data-theme="piedra"], [data-theme="ion"]) .look-icons button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--surface), 0 0 0 2px #14110e; }
+html:is([data-theme="claro"], [data-theme="lino"], [data-theme="costa"], [data-theme="marfil"], [data-theme="niebla"], [data-theme="piedra"], [data-theme="ion"]) .look-icons button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--surface), 0 0 0 2px var(--ink, var(--accent)); }
 .look-label .lab-head { gap: 5px; }
 /* Night themes: rings in the theme ink, and a faint light rim on every colour so the dark slate swatch reads. */
 html:is([data-theme="oscuro"], [data-theme="oled"], [data-theme="naturaleza"], [data-theme="oceano"], [data-theme="sunset"], [data-theme="tinta"], [data-theme="bosque"], [data-theme="humo"], [data-theme="ion-noche"], [data-theme="cyberpunk"]) .look-colors button { border-color: transparent; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 28%, transparent); }
@@ -3583,6 +3624,16 @@ html:not(:is([data-theme="oscuro"], [data-theme="oled"], [data-theme="naturaleza
 .look-colors button, .look-icons button { max-width: 40px; justify-self: center; }
 .look-icons { max-height: calc(var(--lk-chip) * 4 + 3 * var(--lk-rg) + 10px); }
 .look-dock:not(:has(.look-label)) .look-icons { margin-top: calc(var(--lk-g) * 1.5 - 3px); }
+/* LA RAYA ES EL LIMITE (Oscar, 2026-12-29): «Que el límite de
+   ventana para ver los iconos sea la raya premium de Elige un
+   ícono, en lugar de estar cortada píxeles abajo.» Entre la raya
+   y el borde de la rejilla se sumaban el gap del dock (8), el
+   margen de la raya (2) y el margen de la regla anterior (6):
+   16px, y una fila a medias se veía entre la raya y el corte.
+   La rejilla sube lo que suma la pila y su borde queda en la
+   raya misma: lo que se corta, se corta en la raya. Su padding
+   de 5 sigue dando el aire de la primera fila. */
+.look-dock:not(:has(.look-label)) .look-icons, .look-dock:has(.cp-prem-line) .look-icons { margin-top: -10px; }
 
 /* ==== savings-purple pass 3 (Nov 2 2026): everything that belongs to the Savings selection wears the savings purple.
    Scope: .sav-scope = the Savings card on Central (head, frame, accounts and their forms) and Libros > Ahorros (Savings
@@ -4179,6 +4230,26 @@ html body .vault-lever > .fold-chev { color: var(--seg, var(--accent)); border-c
 }
 .hint:not(.is-corner):not(.is-lens):not([data-moved]) .ftip-btn {
   position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+}
+/* EL CENTRO DE LAS AYUDITAS DE TITULO (fallo de Oscar, 2026-12-29:
+   «Corrije centro de las ayuditas. Esto no debe ser una petición
+   mía.»): la caja 1cap centra el glifo en la tinta de las capitales,
+   pero el ojo centra en la banda de las minúsculas, que es casi todo
+   el título: en «Pagos por atender» (Newsreader) el glifo quedaba
+   2,25px alto y en «En guardia» (Outfit) 2,09px, medido en tinta
+   sobre la foto del banco. Las ayuditas de título bajan 0,13em, la
+   mitad de la distancia entre las dos bandas en ambas fuentes; las
+   de campo, fila y lente quedan con su centro de siempre. */
+h1 .hint:not(.is-corner):not(.is-lens):not([data-moved]),
+h2 .hint:not(.is-corner):not(.is-lens):not([data-moved]),
+h3 .hint:not(.is-corner):not(.is-lens):not([data-moved]) {
+  translate: 0 0.115em;
+}
+/* La de «En guardia» es hermana de flex, no hija del título: su
+   em no es el del h3 y el mismo 0,13 la pasaba 1,06px al otro
+   lado, medido en la misma foto. Lleva su propia medida. */
+.panel-guard-head > .hint:not(.is-corner):not(.is-lens):not([data-moved]) {
+  translate: 0 0.05em;
 }
 @supports (anchor-name: --a) and (text-box: trim-both cap alphabetic) {
   .lens-wrap { anchor-scope: --kick; }

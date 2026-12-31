@@ -303,9 +303,30 @@ test("346 · el anuncio: una sola tarjeta, la grande más nueva sin ver", () => 
   // publicado por ella misma con el protocolo de
   // Inspiration y a Canon parado) también nace
   // GRANDE: la grande más nueva pasa a ser la 1123.
-  assert.equal(announcementFor("1.3.344", FARO_VERSION)?.version, "1.3.1123");
+  // ENMIENDA 1.3.1144: la 1144 (el paquete de
+  // ayuditas y editor de la línea Budget and more:
+  // la ventana definida del editor, las puertas
+  // Ícono y Detalles con su fondo blanco, el menú
+  // universal de ícono y color con su hoja
+  // «Apariencia», la raya como límite de la ventana
+  // de iconos, la fila de pagos que cierra el panel
+  // y la puerta del Manual de «En guardia»,
+  // publicado por ella misma con el protocolo y a
+  // Canon parado tras su 1143) también nace
+  // GRANDE: la grande más nueva pasa a ser la 1144.
+  // ENMIENDA 1.3.1145: la 1145 (la barra de Central
+  // sin la barrita de USADO y con USADO a la
+  // izquierda, el icono del Asesor que abre el
+  // teclado, Divisas sin el velo y las tres fichas
+  // de Ahorros con su encabezado propio, su línea
+  // de progreso y el asiento de las entradas del
+  // mes, el paquete de la línea de Presentaciones
+  // publicado por ella misma con el protocolo y a
+  // Canon parado tras su 1144) también nace
+  // GRANDE: la grande más nueva pasa a ser la 1145.
+  assert.equal(announcementFor("1.3.344", FARO_VERSION)?.version, "1.3.1145");
   // Desde la 342 (menor): la grande más nueva del tramo es una sola, no una pila.
-  assert.equal(announcementFor("1.3.342", FARO_VERSION)?.version, "1.3.1123");
+  assert.equal(announcementFor("1.3.342", FARO_VERSION)?.version, "1.3.1145");
   // El tramo (seen, current] no incluye lo ya visto ni lo futuro.
   const tramo = newsBetween("1.3.340", "1.3.344").map((n) => n.version);
   assert.deepEqual(tramo, ["1.3.344", "1.3.343", "1.3.342"]);

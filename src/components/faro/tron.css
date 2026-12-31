@@ -214,13 +214,9 @@ html[data-theme="tron"] .lens .lens-value { transform: translateY(-2px); }
    bajan un pelín (2px en la escala declarada), solo en Tron: 30px a 28px.
    Su puesto no se mueve. */
 html[data-theme="tron"] .lens-corner { width: 28px; height: 28px; min-width: 28px; }
-/* 2026-12-29 (orden de Oscar): en Tron la barrita de USADO caía sobre la
-   línea brillante del borde y se fundía con ella. La barra gana 6px de
-   alto solo en Tron y la barrita se sienta en esa banda, bajo la cifra:
-   aire sobre ella y aire entre ella y el borde. */
-[data-theme="tron"] .desk-bar { padding-bottom: 10px; }
-[data-theme="tron"] .desk-bar > :nth-child(2)::before,
-[data-theme="tron"] .desk-bar > :nth-child(2)::after { bottom: -7px; }
+/* (Retirado el 2026-12-30: la banda de 6px extra y el asiento de la
+   barrita existían solo para la barrita de USADO, que Oscar retiró;
+   la barra de Tron vuelve a la altura de la de día.) */
 html[data-theme="tron"] .lens.is-have { box-shadow: inset 0 -2px 0 #3fd6f5, 0 6px 14px -8px rgba(63, 214, 245, .7) !important; }
 html[data-theme="tron"] .lens.is-spend { box-shadow: inset 0 -2px 0 #ff9d2a, 0 6px 14px -8px rgba(255, 122, 0, .7) !important; }
 html[data-theme="tron"] .lens.is-debt { box-shadow: inset 0 -2px 0 #ff2a2a, 0 6px 14px -8px rgba(255, 42, 42, .7) !important; }
@@ -548,8 +544,8 @@ html[data-theme="tron"][data-hidden] *, html[data-theme="tron"][data-hidden] *::
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), 0 14px 28px -18px rgba(0, 0, 0, .9);
 }
 [data-theme="tron"] .save-band .save-name :is(h2, h2 button, .save-word) { font-family: var(--t-display); font-weight: 600; text-transform: uppercase; letter-spacing: .12em; font-size: 1.02rem; color: #eafbff; text-shadow: 0 0 12px rgba(63, 214, 245, .22); }
-[data-theme="tron"] .save-band .save-tools strong.num { color: #f2fdff; text-shadow: 0 0 10px rgba(63, 214, 245, .55); }
-[data-theme="tron"] .save-band .save-tools em { color: #ffc070; font-style: normal; letter-spacing: .02em; }
+[data-theme="tron"] .save-band .save-tools strong.num { font-size: 1.175rem; color: #f2fdff; text-shadow: 0 0 10px rgba(63, 214, 245, .55); }
+[data-theme="tron"] .save-band .save-tools em { font-size: .66rem; color: #ffc070; font-style: normal; letter-spacing: .02em; }
 [data-theme="tron"] .save-band .bank-tap {
   border: 0 !important;
   background: radial-gradient(circle, #061014 58%, transparent 60%), conic-gradient(from 210deg, #3fd6f5, rgba(63, 214, 245, .15) 40%, #ff9d2a 62%, rgba(255, 157, 42, .15) 85%, #3fd6f5) !important;
@@ -571,17 +567,21 @@ html[data-theme="tron"][data-hidden] *, html[data-theme="tron"][data-hidden] *::
 
 /* Each pocket: a cell with its own light, a segmented energy gauge, and lit corners. */
 [data-theme="tron"] .save-seg {
-  position: relative; gap: 6px; padding: 8px 8px 9px; border-radius: 4px !important;
+  position: relative; gap: 6px; padding: 0; border-radius: 4px !important;
   border: 1px solid color-mix(in oklab, var(--seg) 40%, transparent) !important;
   background:
     linear-gradient(var(--seg), var(--seg)) left top / 10px 1.5px no-repeat,
     linear-gradient(var(--seg), var(--seg)) left top / 1.5px 10px no-repeat,
     linear-gradient(var(--seg), var(--seg)) right bottom / 10px 1.5px no-repeat,
     linear-gradient(var(--seg), var(--seg)) right bottom / 1.5px 10px no-repeat,
-    linear-gradient(180deg, color-mix(in oklab, var(--seg) 12%, transparent), transparent 55%),
+    linear-gradient(180deg, color-mix(in oklab, var(--seg) 17%, transparent), color-mix(in oklab, var(--seg) 5%, transparent) 55%, color-mix(in oklab, var(--seg) 9%, transparent)),
     #050b0e !important;
   box-shadow: inset 0 1px 0 color-mix(in oklab, var(--seg) 60%, transparent), 0 0 12px -6px var(--seg) !important;
 }
+/* El encabezado de la bolsa en Tron (2026-12-30): la misma banda del
+   día, en lavado translúcido para que las esquinas de la caja se
+   sigan viendo debajo. */
+[data-theme="tron"] .save-seg > strong.seg-head { padding: 8px 12px 7px; border-radius: 3px 3px 0 0; border-bottom: 1px solid color-mix(in oklab, var(--seg) 40%, transparent); background: linear-gradient(180deg, color-mix(in oklab, var(--seg) 22%, transparent), color-mix(in oklab, var(--seg) 10%, transparent)); }
 [data-theme="tron"] .save-seg.is-on { border-color: var(--seg) !important; box-shadow: inset 0 0 0 1px var(--seg), 0 0 18px -4px var(--seg) !important; }
 [data-theme="tron"] .save-seg b {
   height: 22px; border-radius: 2px !important;
@@ -618,12 +618,34 @@ html[data-theme="tron"][data-hidden] *, html[data-theme="tron"][data-hidden] *::
   box-shadow: none; filter: drop-shadow(0 0 4px var(--seg));
 }
 [data-theme="tron"] .save-seg strong { font-family: var(--t-display); font-weight: 500; font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; color: color-mix(in oklab, var(--seg) 55%, white); text-shadow: 0 0 8px color-mix(in oklab, var(--seg) 50%, transparent); }
-[data-theme="tron"] .save-seg .num { font-size: 1.12rem; color: #f2fdff; }
+[data-theme="tron"] .save-seg .num { font-size: 1.18rem; color: #f2fdff; }
+/* En Tron la cifra la achica el motor de ajuste cuando no cabe, y la
+   banda entera baja con ella: su remedio es el ancho, no el tamaño
+   declarado. El aire lateral de la cifra baja de 12px a 6px para que
+   el ajuste la deje cerca de su tamaño (medido en el banco). */
+[data-theme="tron"] .save-seg > .num { padding-inline: 6px; }
+/* La causa raíz de la cifra chica en Tron (medida en el banco,
+   2026-12-30): el nombre «Emergencia» en su letra ancha mide 114px
+   en una ficha de 106 — la ficha entera queda «sobre» y el motor de
+   ajuste achica lo que sí puede, la cifra, hasta su suelo (15.47px),
+   aunque la cifra cabe de sobra. El nombre baja a su medida real y
+   el pie gana aire: la ficha deja de estar sobre y la cifra queda
+   en su tamaño. */
+[data-theme="tron"] .save-seg .seg-foot { margin-inline: 8px; }
 /* La cajita del porcentaje, en miniatura junto a la cifra (ventanas, 2026-11-16):
    el idioma de la pastilla vieja — filo cuadrado, tinte y anillo — abrazando solo
    al número, en la línea de la cifra. (La regla vestía a <small>, la pastilla de
    fila entera que ya no existe.) */
-[data-theme="tron"] .save-seg .seg-pct { padding: 1px 5px; border-radius: 2px; font-size: .68rem; color: color-mix(in oklab, var(--seg) 70%, white); background: color-mix(in oklab, var(--seg) 12%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--seg) 40%, transparent); }
+/* La línea de progreso en Tron (2026-12-30): la misma línea del día,
+   con el relleno brillante y el número en su letra de cabecera. */
+[data-theme="tron"] .save-seg .seg-line i { background: color-mix(in oklab, var(--seg) 18%, transparent); }
+/* El relleno de la línea quedaba pintado por las reglas viejas de la
+   batería segmentada (.save-seg b, con su marco interior y sus celdas):
+   de ahí el circulito hueco en 0% y en los porcentajes chicos. La
+   línea manda sobre su propio relleno: sólido, sin marco ni relleno
+   lateral, como en el día. */
+[data-theme="tron"] .save-seg .seg-line i b { background: var(--seg) !important; box-shadow: none !important; padding: 0 !important; border-radius: 99px !important; }
+[data-theme="tron"] .save-seg .seg-line > span { font-family: var(--t-display); font-weight: 500; color: color-mix(in oklab, var(--seg) 78%, white); }
 
 @media (prefers-reduced-motion: reduce) { [data-theme="tron"] .save-track i { animation: none !important; } }
 
@@ -672,7 +694,10 @@ html[data-theme="tron"] .save-ledger {
 }
 /* Orbitron runs wide: pocket names size to their cell so long words (Emergencia) never cut. */
 [data-theme="tron"] .save-seg { container-type: inline-size; }
-[data-theme="tron"] .save-seg strong { font-size: clamp(.5rem, 10.5cqi, .74rem); letter-spacing: .05em; white-space: nowrap; overflow: visible; text-overflow: clip; }
+/* (2026-12-30: la tasa baja de 10.5cqi a 9cqi y el tracking de .05em
+   a .01em — a 10.5cqi «Emergencia» medía 114px en su ficha de 106 y
+   el motor de ajuste achicaba la cifra de toda la banda a su suelo.) */
+[data-theme="tron"] .save-seg strong { font-size: clamp(.55rem, 9cqi, .8rem); letter-spacing: .01em; white-space: nowrap; overflow: visible; text-overflow: clip; }
 
 /* Bank disc: a full identity disc. Bright temple glyph.
    2026-12-18 (Oscar): el anillo de arcos que giraba sin parar alrededor del

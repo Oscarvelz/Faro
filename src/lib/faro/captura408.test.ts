@@ -112,7 +112,11 @@ describe("408 · el refinamiento de la luz y el lápiz (sus fotos de Casa/Viaje 
     // reglas .save-seg strong sin «>» volvieron a su valor (no mandan).
     assert.ok(styles.includes("font-size: clamp(.74rem, 13cqi, .98rem);"), "el nombre: suelo .74rem, tasa 13cqi");
     assert.ok(styles.includes("html:not([data-theme=\"tron\"]) .save-seg > strong { padding-inline: 2px; font-size: .74rem;"), "la gemela estrecha con el mismo suelo");
-    assert.ok(styles.includes(".save-seg { padding: 7px 6px 11px; }"), "el aire nuevo de la píldora");
+    // ENMIENDA 1.3.1145 (orden de Oscar, 2026-12-30): el aire de la
+    // píldora se mudó a las zonas de la ficha nueva — la tarjeta ya
+    // no lleva padding propio; su encabezado, su cifra y su pie se
+    // dan el suyo. El asiento que esta cerca guarda es el nuevo.
+    assert.ok(styles.includes(".save-seg { padding: 0; }"), "el aire nuevo de la píldora");
   });
 });
 

@@ -35,7 +35,13 @@ test("436 · los montos de la bóveda pesan 560", () => {
   assert.ok(styles.includes(".bank-sum { margin-left: auto; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; font-weight: 560; }"), "los bolsillos (bank-sum)");
   assert.ok(styles.includes("color: var(--seg, #d5e2ea); font-weight: 560; }"), "la cifra de la palanca");
   assert.ok(styles.includes(".save-ledger-head strong { font-family: var(--font-serif); font-size: 1.15rem; font-weight: 560; }"), "la cabecera del segmento");
-  assert.ok(styles.includes(".save-seg .num { font-family: var(--font-serif); font-size: 1.05rem; font-weight: 560; }"), "la ficha del segmento");
+  // ENMIENDA 1.3.1145 (orden de Oscar, 2026-12-30): la ficha del
+  // segmento es la excepción nombrada a esta cerca — pidió las
+  // cifras de las tres fichas más grandes y de lectura rápida
+  // («Los números que importan son muy pequeños»), y la ficha
+  // asentada lleva 1.18rem a 650. Las demás cifras de la bóveda
+  // siguen a 560: lo que se mueve es esta ficha, por su orden.
+  assert.ok(styles.includes(".save-seg .num { font-family: var(--font-serif); font-size: 1.18rem; font-weight: 650; line-height: 1.1; }"), "la ficha del segmento");
   assert.ok(styles.includes(".save-tools strong { font-weight: 560; }"), "el total de la cabecera de Ahorros");
 });
 

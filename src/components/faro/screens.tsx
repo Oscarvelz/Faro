@@ -2691,7 +2691,6 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
   // asiento vacío, como una bolsa sin parte del saldo no pinta línea.
   const monthBucket = session.ledger.months[key];
   const inflowOf = (subId: string): number => {
-    if (!subId.endsWith(".retiro")) return 0;
     let sum = 0;
     for (const l of monthBucket?.lines ?? []) {
       if (!l.active || l.rest || l.subId !== subId || !savingsIds.has(l.categoryId)) continue;
@@ -4112,7 +4111,7 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
                 formula={`${session.ledger.settings.savingsGoalPct}% ${t("desk.savings.from.goal.how")} · ${fmt(summary.income)}`}
                 implication={t("desk.savings.from.goal.note")}
               >
-                <em>{fmt(summary.savingsGoal)} {t("desk.savings.of")}</em>
+                <em>{t("desk.savings.goal.line").replace("{x}", fmt(Math.round(summary.savingsGoal / 100) * 100))}</em>
               </SourceNote>
             ) : null}
           </span>
@@ -4154,29 +4153,40 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
                 onClick={() => pickSeg(s.id)}
                 onDoubleClick={() => { setSaveOn(s.id); setOpenSave(s.id); closeAccountsForPocket(); setEditId(null); setAdding(false); setMoving(null); }}
               >
-                {(() => {
-                  // Tron keeps its own segmented energy gauge.
-                  if (isTron()) return <b aria-hidden><i style={{ height: `${s.keptMinor > 0 ? Math.max(12, (s.keptMinor / keptPeak) * 100) : 8}%`, background: tint, opacity: openSave && !on ? 0.35 : 1 }} /></b>;
-                  // Everywhere else the block is a full-colour band: the pocket's own colour with soft sea swells.
-                  return (
-                    <b className="save-band" aria-hidden style={{ opacity: openSave && !on ? 0.5 : 1 }}>
-                      <svg viewBox="0 0 240 28" preserveAspectRatio="none">
-                        <path className="w1" d="M0 16.0 L4 17.4 L8 18.6 L12 19.3 L16 19.5 L20 19.0 L24 18.1 L28 16.7 L32 15.3 L36 13.9 L40 13.0 L44 12.5 L48 12.7 L52 13.4 L56 14.6 L60 16.0 L64 17.4 L68 18.6 L72 19.3 L76 19.5 L80 19.0 L84 18.1 L88 16.7 L92 15.3 L96 13.9 L100 13.0 L104 12.5 L108 12.7 L112 13.4 L116 14.6 L120 16.0 L124 17.4 L128 18.6 L132 19.3 L136 19.5 L140 19.0 L144 18.1 L148 16.7 L152 15.3 L156 13.9 L160 13.0 L164 12.5 L168 12.7 L172 13.4 L176 14.6 L180 16.0 L184 17.4 L188 18.6 L192 19.3 L196 19.5 L200 19.0 L204 18.1 L208 16.7 L212 15.3 L216 13.9 L220 13.0 L224 12.5 L228 12.7 L232 13.4 L236 14.6 L240 16.0 V28 H0Z" />
-                        <path className="w2" d="M0 22.4 L4 22.3 L8 21.4 L12 19.9 L16 18.4 L20 17.6 L24 17.7 L28 18.6 L32 20.1 L36 21.6 L40 22.4 L44 22.3 L48 21.4 L52 19.9 L56 18.4 L60 17.6 L64 17.7 L68 18.6 L72 20.1 L76 21.6 L80 22.4 L84 22.3 L88 21.4 L92 19.9 L96 18.4 L100 17.6 L104 17.7 L108 18.6 L112 20.1 L116 21.6 L120 22.4 L124 22.3 L128 21.4 L132 19.9 L136 18.4 L140 17.6 L144 17.7 L148 18.6 L152 20.1 L156 21.6 L160 22.4 L164 22.3 L168 21.4 L172 19.9 L176 18.4 L180 17.6 L184 17.7 L188 18.6 L192 20.1 L196 21.6 L200 22.4 L204 22.3 L208 21.4 L212 19.9 L216 18.4 L220 17.6 L224 17.7 L228 18.6 L232 20.1 L236 21.6 L240 22.4 V28 H0Z" />
-                      </svg>
-                    </b>
-                  );
-                })()}
-                <strong data-long={s.name.length > 8 ? "" : undefined}>{s.name}{has("nature.light") && s.lightCls ? <> <FundLight asSpan cls={s.lightCls} tone={tint} hostName={s.saldoHostName} /></> : null}</strong>
-                <span className="num">{fmtShort(s.keptMinor)}<span className="seg-pct">{pct}%</span></span>
+                <strong className="seg-head" data-long={s.name.length > 8 ? "" : undefined}>{s.name}{has("nature.light") && s.lightCls ? <> <FundLight asSpan cls={s.lightCls} tone={tint} hostName={s.saldoHostName} /></> : null}</strong>
+                <span className="num">{fmtShort(s.keptMinor)}</span>
+                {/* El porcentaje como línea de progreso (2026-12-30,
+                    orden de Oscar): la línea se llena con la parte de
+                    la bolsa a todo el ancho del pie y el número cierra
+                    la línea a la derecha. La medalla que probó antes
+                    dejaba el pie vacío a su izquierda; la línea usa el
+                    ancho entero. Mismo cuerpo en día y en noche. */}
+                <span className="seg-foot">
+                  <span className="seg-line"><i><b style={{ width: `${pct}%` }} /></i><span>{pct}%</span></span>
+                  <span className="seg-subs">
                 {has("nature.class-saldo") && s.pledgedMinor > 0 ? (
-                  /* Oscar (2026-11-20): el dato manda a la izquierda — la luz va
-                     a la derecha del número, no delante de él. */
-                  <span className="save-seg-sub"><span className="ss-amt">{`+ ${fmtShort(s.pledgedMinor)}`}</span><FundLight asSpan cls="saldo" tone={tint} hostName={s.saldoHostName} /><span className="ss-lab">{t("desk.savings.onBalance")}</span></span>
+                  /* Oscar (2026-11-20): el dato manda a la izquierda. 2026-12-30
+                     (su orden, con el feedback que trajo): la luz de saldo SALE
+                     de la sublínea — la palabra «sobre tu saldo» ya dice lo que
+                     el circulito callaba, y de un vistazo el signo no se
+                     decodificaba. La luz del nombre de la bolsa se queda: es
+                     otro signo, con su casa en el Manual. */
+                  <span className="save-seg-sub"><span className="ss-amt">{`+ ${fmtShort(s.pledgedMinor)}`}</span><span className="ss-lab">{t("desk.savings.onBalance")}</span></span>
                 ) : null}
-                {s.id.endsWith(".retiro") && s.inflowMinor > 0 ? (
-                  <span className="save-seg-sub"><span className="ss-amt">{`+ ${fmtShort(s.inflowMinor)}`}</span><span className="ss-lab">{t("desk.savings.thisMonth")}</span></span>
+                {!(has("nature.class-saldo") && s.pledgedMinor > 0) ? (
+                  /* El asiento de las entradas (Oscar, 2026-12-30: el hueco
+                     se leía como falta, y la raya no bastaba): cada bolsa
+                     dice lo que entró este mes, y la que no tuvo entradas
+                     lo dice así, en palabras. Habla solo de entradas, que
+                     es el tema del asiento; no afirma nada de salidas. */
+                  s.inflowMinor > 0 ? (
+                    <span className="save-seg-sub"><span className="ss-amt">{`+ ${fmtShort(s.inflowMinor)}`}</span><span className="ss-lab">{t("desk.savings.thisMonth")}</span></span>
+                  ) : (
+                    <span className="save-seg-sub"><span className="ss-lab">{t("desk.savings.noEntries")}</span></span>
+                  )
                 ) : null}
+                  </span>
+                </span>
               </button>
             );
           })}
@@ -4489,6 +4499,9 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
                     </SourceNote>
                   </span>
                 ) : <span className="num">{fmt(focusedAccount ? focusedAccount.minor : accountTotal)}</span>}
+                {!focus ? (
+                  <button type="button" className="icon-btn ledger-fold save-row-pin" aria-label={t("study.pin")} aria-pressed={accountsPin} onClick={(event) => { event.stopPropagation(); toggleAccountsPin(); }}><Pin className="size-4" /></button>
+                ) : null}
                 {focus === "save" ? (
                   <button type="button" className={`icon-btn ledger-fold${banksFold ? "" : " is-open"}`} aria-label={t("study.fold")} aria-expanded={!banksFold} onClick={(event) => { event.stopPropagation(); toggleBanksFold(); }}>
                     <ChevronDown className="size-4" />
@@ -4496,13 +4509,12 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
                 ) : null}
               </span>
             </div>
-            {/* EL PIN A LA ESQUINA (Oscar, 2026-12-24): la chincheta
-                sale de la fila de la cabeza y se sienta chiquitita
-                sobre la esquina de la barra, para que el monto
-                descanse hasta la derecha. */}
-            {!focus ? (
-              <button type="button" className="fold-pin save-corner-pin" aria-label={t("study.pin")} aria-pressed={accountsPin} onClick={(event) => { event.stopPropagation(); toggleAccountsPin(); }}><Pin /></button>
-            ) : null}
+            {/* EL PIN ENTRA A LA FILA (2026-12-30, orden de Oscar con el
+                feedback que trajo): la chincheta deja la esquina — donde
+                se leía suelta y sin contexto — y se sienta en la fila de
+                la cabeza, junto al monto. Esto revierte su asiento del
+                2026-12-24 (la esquina, para que el monto descansara hasta
+                la derecha); la chincheta vive ahora en la fila misma. */}
             {focus === "save" && !banksFold ? (
               <button type="button" className="fold-pin vault-corner-pin" aria-label={t("study.pin")} aria-pressed={banksPin} onClick={toggleBanksPin}><Pin /></button>
             ) : null}

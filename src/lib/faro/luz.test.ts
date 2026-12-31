@@ -90,16 +90,16 @@ describe("la luz de naturaleza (ventanas, 2026-11-16)", () => {
     assert.equal(formatMoneyShort(125000000, "NIO", "es"), "C$1.25M");
     assert.equal(formatMoneyShort(165000, "USD", "en"), "$1.65K");
     assert.equal(formatMoneyShort(-165000, "NIO", "es"), "-C$1.65K");
-    // La banda retrata la cifra corta y el porcentaje vive junto a ella, en su
-    // cajita miniatura — la pastilla de fila entera no vuelve (su veredicto).
+    // La cifra corta manda en la caja y el porcentaje vive en su línea
+    // de progreso: se llena con la parte de la bolsa a todo el ancho
+    // del pie (2026-12-30, orden de Oscar; la cajita miniatura del
+    // 2026-11-16 y la pastilla de fila entera quedan retiradas).
     assert.match(screens, /fmtShort\(s\.keptMinor\)/);
     assert.match(screens, /fmtShort\(s\.pledgedMinor\)/);
-    assert.match(screens, /className="seg-pct"/);
+    assert.match(screens, /className="seg-line"/);
     assert.ok(!screens.includes("<small>{pct}%</small>"), "la pastilla de fila entera no vuelve");
-    const pct = rule(styles, ".save-seg .seg-pct {");
-    assert.match(pct, /background:/, "la cajita miniatura tiene fondo");
-    assert.match(pct, /box-shadow: inset/, "la cajita miniatura tiene filo");
-    assert.match(pct, /padding: 1px 5px/, "la cajita abraza al número, no ocupa fila");
+    const fill = rule(styles, ".save-seg .seg-line i b {");
+    assert.match(fill, /background: color-mix\(in oklab, var\(--seg/, "el relleno de la línea es el color de la bolsa, ahondado");
   });
 
   it("la K se explica: (?) en la banda y su tema en el manual, con ejemplos", () => {
@@ -141,16 +141,22 @@ describe("la luz de naturaleza (ventanas, 2026-11-16)", () => {
     assert.match(screens, /t\("save\.goalTerm"\)/);
   });
 
-  it("Retiro llena su segundo asiento con la entrada del mes, y calla si no entró nada", () => {
+  it("cada bolsa llena su asiento con las entradas del mes, y la que no tuvo lo dice", () => {
     // Oscar, 2026-11-16: la tarjeta de Retiro no puede llevar la línea del
     // saldo; su asiento dice lo que entró este mes (depósitos positivos del
-    // mes, sin fotos), y en un mes sin entrada el asiento queda vacío.
+    // mes, sin fotos). Oscar, 2026-12-30: el asiento ya no queda vacío en
+    // ninguna bolsa ni se llena con una raya: cada bolsa reporta sus
+    // entradas del mes, y la que no tuvo entradas lo dice en palabras,
+    // sin afirmar nada de salidas.
     const i18n = read("../../lib/faro/i18n.ts");
     assert.match(i18n, /"desk\.savings\.thisMonth": "este mes"/);
     assert.match(i18n, /"desk\.savings\.thisMonth": "this month"/);
-    assert.match(screens, /s\.id\.endsWith\("\.retiro"\) && s\.inflowMinor > 0/);
+    assert.match(i18n, /"desk\.savings\.noEntries": "Sin entradas"/);
+    assert.match(i18n, /"desk\.savings\.noEntries": "No entries"/);
     assert.match(screens, /l\.balanceMinor != null && l\.amountMinor === l\.balanceMinor/);
     assert.match(screens, /t\("desk\.savings\.thisMonth"\)/);
+    assert.match(screens, /t\("desk\.savings\.noEntries"\)/);
+    assert.ok(!screens.includes("ss-none"), "la raya que llenaba sin decir no vuelve");
   });
 
   it("la barra segmentada de Tron: pista y carga comparten el ancla de la caja de contenido", () => {

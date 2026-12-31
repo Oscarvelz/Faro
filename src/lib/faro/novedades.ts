@@ -79,6 +79,55 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1145",
+    date: "2026-12-30",
+    level: "grande",
+    clase: "trabajo",
+    topic: "ahorros-banda",
+    title: {
+      es: "En Central, la barra y tus ahorros se leen de un vistazo",
+      en: "On Desk, the bar and your savings read at a glance",
+    },
+    points: {
+      es: [
+        "La barra de Central ya no lleva la barrita bajo el porcentaje de usado: el número solo manda, y «Usado» se lee a la izquierda, como «Queda».",
+        "Toca el icono del Asesor en la barra de arriba: su vista abre con el teclado listo para escribir, sin tocar la caja otra vez.",
+        "Cada bolsillo de Ahorros lleva su nombre en su propia banda, su cifra grande y una línea que se llena con su parte; bajo la línea dice lo que entró este mes, o «Sin entradas» si no entró nada.",
+        "La meta del mes se lee «Meta de este mes» con su monto redondeado, y el botón del banco de Ahorros lleva un aro violeta sereno.",
+      ],
+      en: [
+        "The Desk bar no longer carries the little bar under the used percentage: the number alone rules, and “Used” reads on the left, like “Left”.",
+        "Tap the Advisor icon in the top bar: its view opens with the keyboard ready to type, without tapping the box again.",
+        "Each savings pocket carries its name on its own band, its big figure and a line that fills with its share; under the line it says what came in this month, or “No entries” if nothing came in.",
+        "The month's goal reads “This month's goal” with its amount rounded, and the Savings bank button carries a calm violet ring.",
+      ],
+    },
+  },
+  {
+    version: "1.3.1144",
+    date: "2026-12-30",
+    level: "grande",
+    topic: "ahorros",
+    title: {
+      es: "El editor de tus bolsillos, en una ventana definida",
+      en: "Your pocket editor, in a defined window",
+    },
+    points: {
+      es: [
+        "Abre un bolsillo y toca su nombre: el editor abre en una ventana verde con los campos en blanco y aire a los lados, sin rozar las palabras.",
+        "Ícono y Detalles llevan fondo blanco y se leen como botones, con su icono en el color hondo de la pieza.",
+        "En «Elige un ícono», la lista se corta justo en la raya bajo el título y el elegido se marca con el color de la pieza, ya no en negro; la hoja se llama «Apariencia» y lleva su propio icono.",
+        "En el panel de avisos, un pago de «Pagos por atender» te lleva a su lugar y el panel se cierra solo; y la ayuda de «En guardia» abre su página completa en el Manual.",
+      ],
+      en: [
+        "Open a pocket and tap its name: the editor opens in a green window with its fields in white and air at the sides, clear of the words.",
+        "Icon and Details carry a white background and read as buttons, with their icon in the piece's deep colour.",
+        "In “Choose an icon”, the list is cut right at the line under the heading and the chosen one is marked in the piece's colour, no longer in black; the sheet is called “Appearance” and carries its own icon.",
+        "In the notices panel, a payment on “Payments to take care of” takes you to its place and the panel closes on its own; and the “On guard” help opens its full page in the Manual.",
+      ],
+    },
+  },
+  {
     version: "1.3.1143",
     date: "2026-12-30",
     level: "menor",
