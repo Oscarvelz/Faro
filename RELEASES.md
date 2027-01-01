@@ -13777,3 +13777,53 @@ queda entera.
   pruebas con 7 fallos, el conjunto
   parado de siempre, y tipos en
   cero.
+
+## 1.3.1172 · 2027-01-01
+
+LA LECTURA DE CORRECCIÓN
+CON TARJETA VIVA (relevo,
+«no, fueron 25»).
+
+Dictado el gasto, la corrección
+del monto no vivía: en los 47
+hilos de corrección, 42 traían
+tarjeta tras el dictado y en los
+42 la corrección no vivía nunca
+y Confirmar no asentaba nada con
+la cifra nueva. La cura lee la
+corrección sobre la tarjeta
+viva: 42 de 42 correcciones
+vivas con el monto nuevo, 42
+tarjetas vivas tras corregir y
+42 asientos con la cifra nueva,
+0 con la vieja. La pregunta
+final da el total nuevo en 30 y
+el viejo en 15, por dos familias
+vecinas declaradas en su acta y
+fuera de la pieza: en 11 filas la
+línea corregida se asienta bajo
+el concepto del saludo (familia
+8 de conversaciones, su punto en
+parseRelato) y en 1 el concepto
+trae un desliz («almurrzos») y
+no casa, igual que en la base.
+Su batería cerró idéntica por
+grupos (4.689 pruebas, 4.685
+pases, los mismos 4 fallos de
+archivo; con modos-ola12 suelto,
+4.762, 4.755 y los mismos 7 en
+las dos copias), y su control
+prueba la composición: el banco
+de 31 hilos del «sí» sale igual
+en su base y en su copia curada.
+Quedan declarados los 5 hilos
+sin tarjeta (p09-h003, p09-h015,
+p09-h016, p09-h032, p09-h033),
+del frente de la puerta de
+entrega, que la pieza siguiente
+de esta cola atiende.
+
+- Corrida entera de Canon: 8.114
+  pruebas con 7 fallos, el conjunto
+  parado de siempre, y tipos en
+  cero.
