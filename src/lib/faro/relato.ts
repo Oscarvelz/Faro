@@ -1856,19 +1856,89 @@ function prestamistaEnClausula(state: LedgerState, d: RelatoDraft, today: string
   return porCabeza.length === 1 ? porCabeza : [];
 }
 
+/* LA PERSONA DEL COBRO Y DEL ABONO, RESUELTA ENTERA (libros
+ * 2, 3 y 4 del relevo, 2026-12-31): la consulta de arriba
+ * comparaba el concepto ENTERO contra el registro, y el
+ * dictado real casi nunca trae el nombre pelado: trae el
+ * concepto compuesto del libro («Kevin me devolvió · Kevin»),
+ * el saludo pegado («Oye kevin», «Buenas», «Ver kevin»), la
+ * palabra de parentesco sola («mi tio», contra el préstamo
+ * de «Tío Ernesto») o el nombre con un desliz («kwvin»).
+ * La persona se resuelve, en este orden, desde el segmento
+ * tras «·», desde el concepto y desde la cláusula oída:
+ * nombre exacto, la secuencia de palabras del nombre, la
+ * última palabra del nombre (su nombre propio), el
+ * parentesco (la primera palabra del nombre cuando es
+ * parentesco, o el parentesco que el registro de personas
+ * guarda para esa persona) y el desliz de una letra sobre
+ * una palabra del nombre. Solo ata si UNA sola persona viva
+ * del lado que toca resuelve; con dos, la consulta calla y
+ * el borrador sigue su curso de hoy. */
+const PARENTESCO_ATADO = new Set(["hijo", "hija", "esposo", "esposa", "marido", "mujer", "mama", "papa", "madre", "padre", "hermano", "hermana", "sobrino", "sobrina", "nieto", "nieta", "primo", "prima", "tio", "tia", "abuelo", "abuela", "novio", "novia", "cunado", "cunada", "suegro", "suegra", "yerno", "nuera", "uncle", "aunt", "nephew", "niece", "cousin", "brother", "sister", "son", "daughter", "wife", "husband", "mom", "dad", "mother", "father", "grandpa", "grandma"]);
+function distUnaLetra(a: string, b: string): boolean {
+  if (a === b) return true;
+  const la = a.length, lb = b.length;
+  if (Math.abs(la - lb) > 1) return false;
+  if (la === lb) { let n = 0; for (let i = 0; i < la; i++) if (a[i] !== b[i]) n++; return n <= 1; }
+  const [corta, larga] = la < lb ? [a, b] : [b, a];
+  let i = 0, j = 0, saltos = 0;
+  while (i < corta.length && j < larga.length) { if (corta[i] === larga[j]) { i++; j++; } else { j++; saltos++; if (saltos > 1) return false; } }
+  return true;
+}
+function resolverPersonaAtado(state: LedgerState, d: RelatoDraft): string | null {
+  const nombres = d.op === "ingreso"
+    ? lentOf(state).filter((l) => !l.archived).map((l) => l.person)
+    : loansOf(state).filter((l) => !l.archived).map((l) => l.lender);
+  if (!nombres.length) return null;
+  const registro = ((state as { people?: { name: string; relation?: string }[] }).people ?? []);
+  const parentescoDe = (nombre: string) => {
+    const fila = registro.find((p) => personKey(p.name) === personKey(nombre));
+    return fila?.relation ? personKey(fila.relation) : "";
+  };
+  const fuentes = [d.concept.split("·").pop() ?? "", d.concept, d.clause ?? ""];
+  const halladas = new Set<string>();
+  for (const fuente of fuentes) {
+    const fk = personKey(fuente);
+    const toks = fk.split(/[^a-z0-9]+/).filter(Boolean);
+    if (!toks.length) continue;
+    for (const nombre of nombres) {
+      const pk = personKey(nombre);
+      const ptoks = pk.split(/[^a-z0-9]+/).filter(Boolean);
+      if (!ptoks.length) continue;
+      if (fk === pk) { halladas.add(nombre); continue; }
+      if (ptoks.length > 1 && ` ${toks.join(" ")} `.includes(` ${ptoks.join(" ")} `)) { halladas.add(nombre); continue; }
+      const propio = ptoks[ptoks.length - 1];
+      if (propio.length >= 3 && toks.includes(propio)) { halladas.add(nombre); continue; }
+      if (toks.some((t) => PARENTESCO_ATADO.has(t) && (ptoks[0] === t || parentescoDe(nombre) === t))) { halladas.add(nombre); continue; }
+      if (toks.some((t) => t.length >= 4 && ptoks.some((pt) => pt.length >= 4 && distUnaLetra(t, pt)))) { halladas.add(nombre); continue; }
+    }
+  }
+  return halladas.size === 1 ? [...halladas][0] : null;
+}
+
 function settleDrafts(state: LedgerState, drafts: RelatoDraft[], lang: Lang, today: string): { ask: RelatoResult } | null {
   const rate = state.settings.rateE4;
   for (const d of drafts) {
     if (d.op !== "ingreso" && d.op !== "gasto") continue;
     if (!d.amountMinor) continue;
-    /* El lado del ingreso conserva su puerta de siempre (sin
-     * categoría y por igualdad): la extensión del libro 3 es
-     * del lado del abono, y la familia vecina del cobro con
-     * concepto decorado es otra pieza. */
-    if (d.op === "ingreso" && d.categoryId) continue;
-    const key = personKey(d.concept);
+    /* Composición de Canon (1.3.1176): la guarda estrecha de los
+     * dictados del libro 1 (la 1161) dejaba la familia del cobro
+     * con concepto decorado a esta pieza; su resolver entra aquí
+     * entero, en los dos lados, y la guarda anterior queda
+     * subsumida: con categoría y sin resolución se sigue de largo,
+     * como antes. */
+    let key = personKey(d.concept);
+    let resuelta: string | null = null;
+    const exactaViva = key !== "" && (d.op === "ingreso"
+      ? lentOf(state).some((l) => !l.archived && personKey(l.person) === key)
+      : loansOf(state).some((l) => !l.archived && personKey(l.lender) === key));
+    if (d.categoryId || !exactaViva) {
+      resuelta = resolverPersonaAtado(state, d);
+      if (resuelta) key = personKey(resuelta);
+      else if (d.categoryId) continue;
+    }
     if (!key) continue;
-    const name = d.concept;
+    const name = resuelta ?? d.concept;
     if (d.op === "ingreso") {
       const live = lentOf(state).filter((l) => !l.archived && personKey(l.person) === key)
         .map((l) => ({ l, left: lentState(state, l, today).left })).filter((x) => x.left > 0);
@@ -2836,7 +2906,16 @@ function parseRelatoInterno(
     const toksD = tokenize(folded);
     const spansD = amountSpans(toksD, new Set<number>(), state.settings.display, lang);
     if (spansD.length === 1) {
-      const darM = folded.match(/^(?:le\s+|les\s+)?(di|diste|dio|doy|gave|give|given)\s+(.+)$/);
+      /* EL SALUDO DELANTE NO CAMBIA LA FORMA (libro 3 del
+       * relevo, familia del saludo, ley 28): «fijate le di
+       * 100 a mi sobrino» y «a ver le di 100 a mi sobrino»
+       * saltaban esta puerta porque la frase no abre con el
+       * verbo de dar, y el relato asentaba el préstamo sin
+       * la pregunta de acción que la forma pelada sí hace.
+       * El saludo o la cortesía de apertura se consume aquí
+       * solo cuando lo que sigue ES la forma de dar, y la
+       * forma pasa por la misma pregunta con o sin saludo. */
+      const darM = folded.match(/^(?:(?:a ver|fijate|oye|ey|buenas|bueno|hola|este|mira|mire|disculpe|perdon|una pregunta|ok|okay)\s+)?(?:le\s+|les\s+)?(di|diste|dio|doy|gave|give|given)\s+(.+)$/);
       if (darM) {
         const resto = darM[2].replace(/\$?\d+(?:[.,]\d{1,2})?\s*(dolares|dollars|cordobas|pesos|usd|nio|bucks)?/g, " ").replace(/\s+/g, " ").trim();
         const persM = resto.match(/^(?:a|to)\s+(.+?)(?:\s+(?:de|en|on|for)\s+(.+))?$/);
@@ -2850,6 +2929,43 @@ function parseRelatoInterno(
             }
             const fil = idx.get(foldQ(conceptoTxt));
             const drafts: RelatoDraft[] = [{ op: "gasto", amountMinor: spansD[0].minor, currency: spansD[0].currency, concept: fil?.concept ?? (conceptoTxt.charAt(0).toUpperCase() + conceptoTxt.slice(1)), categoryId: fil?.categoryId ?? "", subId: fil?.subId ?? "", from: null, to: null, date: today, clause: folded, duplicate: null }];
+            return { kind: "drafts", drafts, echo: buildEcho(lang, drafts), figures: [], projected: null };
+          }
+        }
+      }
+      /* LA PARTE DE LA RENTA QUE DEVUELVE EL COMPAÑERO
+       * (libro 4 del relevo, ley 10 y hueco H12): «marco me
+       * dio 700 de la renta» nacía como ingreso suelto con
+       * el saludo o el nombre por concepto («Ey marco»),
+       * aunque el libro ya guarda esa devolución con su
+       * concepto («Marco rent share»). El borrador que nace
+       * de este dictado es el de la devolución: un ingreso
+       * con el concepto de la parte de la renta que el libro
+       * ya trae para esa persona, nunca un ingreso suelto
+       * con su nombre; las preguntas de ingreso lo leen
+       * como reembolso, fuera de lo ganado (la otra mitad
+       * de esta cura, en ask2.ts). Sin una línea de parte
+       * de renta de esa persona en el libro, esta puerta
+       * calla y el dictado sigue su curso de hoy. H12 queda
+       * nombrado: la ley no nombra la forma del borrador;
+       * esta es la forma que esta pieza deja asentada. */
+      {
+        const rentaM = folded.match(/^(?:(?:a ver|fijate|oye|ey|buenas|bueno|hola|este|mira|mire|disculpe|perdon|una pregunta|ok|okay)\s+)?([a-zñ]+)\s+me\s+dio\s+(.+)$/);
+        if (rentaM && /\bde la (renta|retna)\b/.test(rentaM[2])) {
+          const quien = rentaM[1];
+          let conceptoLibro: string | null = null;
+          for (const bucket of Object.values(state.months)) {
+            for (const l of bucket.lines) {
+              if (!l.kind.startsWith("income")) continue;
+              const ck = personKey(l.concept);
+              if (!/(rent share|parte de la renta|renta de)/.test(ck)) continue;
+              const ctoks = ck.split(/[^a-z0-9]+/).filter(Boolean);
+              if (ctoks.includes(quien) || (quien.length >= 4 && ctoks.some((t) => t.length >= 4 && distUnaLetra(t, quien)))) { conceptoLibro = l.concept; break; }
+            }
+            if (conceptoLibro) break;
+          }
+          if (conceptoLibro) {
+            const drafts: RelatoDraft[] = [{ op: "ingreso", amountMinor: spansD[0].minor, currency: spansD[0].currency, concept: conceptoLibro, categoryId: "", subId: "", from: null, to: null, date: today, clause: folded, duplicate: null }];
             return { kind: "drafts", drafts, echo: buildEcho(lang, drafts), figures: [], projected: null };
           }
         }

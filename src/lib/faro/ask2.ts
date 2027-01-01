@@ -7858,8 +7858,15 @@ function historiaAnswer(c: Ctx, folded: string, aporteLabel?: string): BankResul
    * atado, es otra cuenta que esta suma no separa. */
   const abonoPool = income && !effFilter && !useUnion && exclList.length === 0 && !excAsExcl ? pool.filter((l) => !!l.lentId) : [];
   const abonoSum = abonoPool.reduce((a, l) => a + view(c, l), 0);
-  const totalIngreso = total - abonoSum;
+  /* EL REEMBOLSO TAMBIÉN SALE (libro 4 del relevo, ley 10):
+   * la parte de la renta que el compañero devuelve no es
+   * ingreso ganado, como el cobro de arriba: sale de la
+   * cifra y se nombra aparte, con su nombre. */
+  const reembPool = income && !effFilter && !useUnion && exclList.length === 0 && !excAsExcl ? pool.filter((l) => !l.lentId && esReembolso(l)) : [];
+  const reembSum = reembPool.reduce((a, l) => a + view(c, l), 0);
+  const totalIngreso = total - abonoSum - reembSum;
   const abonoTxt = abonoSum > 0 ? L(c.lang, ` Aparte, en el periodo te devolvieron ${c.money(abonoSum)} de préstamos dados: es capital que vuelve, no ingreso, y no entra en esa cifra.`, ` Apart from that, ${c.money(abonoSum)} was paid back to you on loans you gave in the period: it is capital coming back, not income, and it is not in that figure.`) : "";
+  const reembTxt = reembSum > 0 ? L(c.lang, ` Aparte, en el periodo te devolvieron ${c.money(reembSum)} de reembolsos (la parte de la renta que paga tu compañero): no es ingreso, y no entra en esa cifra.`, ` Apart from that, ${c.money(reembSum)} came back to you as refunds in the period (your roommate's share of the rent): it is not income, and it is not in that figure.`) : "";
   const sinCatSum = !income && !effFilter && !useUnion && exclList.length === 0 && !excAsExcl ? pool.filter((l) => !l.categoryId).reduce((a, l) => a + view(c, l), 0) : 0;
   /* LOS SIETE HUECOS DEL LIBRO DE PREGUNTAS CORTAS (hueco 3,
    * 2026-12-24): lo apartado del periodo ya salía de la cifra
@@ -7998,7 +8005,7 @@ function historiaAnswer(c: Ctx, folded: string, aporteLabel?: string): BankResul
       : aporteLabel && income
       ? L(c.lang, `En ${p.label} entraron ${cifraPrincipal(total)} de ${aporteLabel} (${countTxt}).${exclText}${medioText}${propiaTxt(total)}`, `${cifraPrincipal(total)} came in ${p.label} from ${aporteLabel} (${countTxt}).${exclText}${medioText}${propiaTxt(total)}`)
       : income
-      ? L(c.lang, `En ${p.label} entraron ${cifraPrincipal(abonoPool.length ? totalIngreso : total)}${filterName ? ` en ${filterName}` : ""} (${abonoPool.length ? `${pool.length - abonoPool.length} ingreso${pool.length - abonoPool.length === 1 ? "" : "s"}` : countTxt}).${exclText}${medioText}${abonoTxt}${propiaTxt(abonoPool.length ? totalIngreso : total)}`, `${cifraPrincipal(abonoPool.length ? totalIngreso : total)} came in ${p.label}${filterName ? ` under ${filterName}` : ""} (${abonoPool.length ? `${pool.length - abonoPool.length} income line${pool.length - abonoPool.length === 1 ? "" : "s"}` : countTxt}).${exclText}${medioText}${abonoTxt}${propiaTxt(abonoPool.length ? totalIngreso : total)}`)
+      ? L(c.lang, `En ${p.label} entraron ${cifraPrincipal(abonoPool.length || reembPool.length ? totalIngreso : total)}${filterName ? ` en ${filterName}` : ""} (${(abonoPool.length || reembPool.length) ? `${pool.length - abonoPool.length - reembPool.length} ingreso${pool.length - abonoPool.length - reembPool.length === 1 ? "" : "s"}` : countTxt}).${exclText}${medioText}${abonoTxt}${reembTxt}${propiaTxt(abonoPool.length || reembPool.length ? totalIngreso : total)}`, `${cifraPrincipal(abonoPool.length || reembPool.length ? totalIngreso : total)} came in ${p.label}${filterName ? ` under ${filterName}` : ""} (${(abonoPool.length || reembPool.length) ? `${pool.length - abonoPool.length - reembPool.length} income line${pool.length - abonoPool.length - reembPool.length === 1 ? "" : "s"}` : countTxt}).${exclText}${medioText}${abonoTxt}${reembTxt}${propiaTxt(abonoPool.length || reembPool.length ? totalIngreso : total)}`)
       : L(c.lang, `En ${p.label} gastaste ${cifraPrincipal(cuotaPool.length ? totalGasto : total)}${filterName ? ` en ${filterName}` : ""} (${cuotaPool.length ? `${pool.length - cuotaPool.length} gasto${pool.length - cuotaPool.length === 1 ? "" : "s"}` : countTxt}).${exclText}${medioText}${cuotaTxt}${sinCatTxt}${apartadoTxt}${propiaTxt(cuotaPool.length ? totalGasto : total)}`, `In ${p.label} you spent ${cifraPrincipal(cuotaPool.length ? totalGasto : total)}${filterName ? ` on ${filterName}` : ""} (${cuotaPool.length ? `${pool.length - cuotaPool.length} expense${pool.length - cuotaPool.length === 1 ? "" : "s"}` : countTxt}).${exclText}${medioText}${cuotaTxt}${sinCatTxt}${apartadoTxt}${propiaTxt(cuotaPool.length ? totalGasto : total)}`),
     /* Las piezas NO ganan la pieza del aparte: la hija desnuda
      * («¿de cuánto era?») hereda la cifra de la madre solo si
@@ -8007,7 +8014,7 @@ function historiaAnswer(c: Ctx, folded: string, aporteLabel?: string): BankResul
      * el par de campo del corte (C3720, C3837). El aparte vive
      * en el veredicto, que es lo que la persona lee; la primera
      * pieza lleva la cifra ya limpia. */
-    pieces: [{ label: p.label, minor: abonoPool.length ? totalIngreso : cuotaPool.length ? totalGasto : total }, ...(partData ? partData.map((d) => ({ label: d.display, minor: d.sum })) : []), ...exclList.map((e, i) => ({ label: L(c.lang, `Fuera de la cuenta: ${e.display}`, `Left out: ${e.display}`), minor: -exclSums[i] })), ...(excAsExcl ? [{ label: L(c.lang, `Fuera de la cuenta: ${excAsExcl.display}`, `Left out: ${excAsExcl.display}`), minor: -excAsExclSum }] : [])],
+    pieces: [{ label: p.label, minor: abonoPool.length || reembPool.length ? totalIngreso : cuotaPool.length ? totalGasto : total }, ...(partData ? partData.map((d) => ({ label: d.display, minor: d.sum })) : []), ...exclList.map((e, i) => ({ label: L(c.lang, `Fuera de la cuenta: ${e.display}`, `Left out: ${e.display}`), minor: -exclSums[i] })), ...(excAsExcl ? [{ label: L(c.lang, `Fuera de la cuenta: ${excAsExcl.display}`, `Left out: ${excAsExcl.display}`), minor: -excAsExclSum }] : [])],
     note: pool.length === 0
       ? (() => {
           // OLA P5: el cero con filtro NOMBRA su ciudadano — «on
@@ -8048,7 +8055,7 @@ function historiaAnswer(c: Ctx, folded: string, aporteLabel?: string): BankResul
     // aprendida y los filtros de clase siguen sin marco, como
     // quedaron asentados: su meta los marca estructurales o sin
     // nombre, y esta puerta solo abre para el concepto nombrado.
-    ...(!useUnion && !exc74 && (!hit || hit.desc || frameConceptOf(c, effFilter)) ? { frame: { kind: "period1", period: p, income, filter: hit?.desc ?? frameConceptOf(c, effFilter), total: abonoPool.length ? totalIngreso : cuotaPool.length ? totalGasto : total, exclusion: exclList[0] ? { folded: exclList[0].folded, display: exclList[0].display } : null } as AskFrame } : {}),
+    ...(!useUnion && !exc74 && (!hit || hit.desc || frameConceptOf(c, effFilter)) ? { frame: { kind: "period1", period: p, income, filter: hit?.desc ?? frameConceptOf(c, effFilter), total: abonoPool.length || reembPool.length ? totalIngreso : cuotaPool.length ? totalGasto : total, exclusion: exclList[0] ? { folded: exclList[0].folded, display: exclList[0].display } : null } as AskFrame } : {}),
   };
 }
 
@@ -22220,13 +22227,53 @@ function debtNameAfter(folded: string, re: RegExp): string | null {
   if (words.some((w) => DEBT_NAME_STOP.has(w))) return null;
   return words.join(" ");
 }
-function personInBook(c: Ctx, candFolded: string): boolean {
+/* LA CORTESÍA NO ES UN NOMBRE (libro 5 del relevo, familia
+ * T6, y el libro adversario de moneda): la palabra que
+ * acompaña al dictado («pues», «mijo», «lol», «seguro»,
+ * «de verdad», «ayuda») y la palabra de dinero («plata»,
+ * «dinero») se capturaban como el nombre de quien debe o a
+ * quien se le debe, y la puerta contestaba «No tienes a
+ * Plata / Mijo / Lol en tu libro» sin llegar nunca a la
+ * lista de deudores. El tramo capturado se limpia con esta
+ * lista antes de buscar: si no queda nombre, la captura es
+ * nula y la frase sigue a su puerta genérica. */
+const NOMBRE_DEUDA_COLA = new Set(["plata", "dinero", "money", "pues", "puse", "mijo", "mija", "lol", "jaja", "jeje", "seguro", "verdad", "bro", "xfa", "porfa", "favor", "pls", "please", "gracias", "urgente", "ayuda", "ayudar", "eso", "ahi", "nada", "mas", "ok", "okay", "oye", "ey", "buenas", "bueno", "hola", "este", "esta", "fijate", "disculpe", "digame", "necesito", "saber", "quiero", "solo", "nomas", "bien", "ya", "todavia"]);
+function limpiaNombreDeuda(cand: string | null): string | null {
+  if (!cand) return null;
+  const words = cand.split(/\s+/).filter((w) => w && !NOMBRE_DEUDA_COLA.has(w));
+  return words.length ? words.join(" ") : null;
+}
+
+/* EL NOMBRE CON DESLIZ (libro adversario de moneda):
+ * «Webdy» por Wendy se negaba entero («No tienes a Webdy
+ * en tu libro») porque la casa era exacta. Una palabra
+ * del candidato a una letra de distancia (cambio, caída
+ * o sobra) de una palabra del nombre, con 4 letras o más
+ * en los dos lados, también es esa persona: el universo
+ * de nombres del libro es chico y cerrado, como en
+ * personNamedIn. */
+function aUnaLetraDeuda(a: string, b: string): boolean {
+  if (a === b) return true;
+  const la = a.length, lb = b.length;
+  if (Math.abs(la - lb) > 1) return false;
+  if (la === lb) { let n = 0; for (let i = 0; i < la; i++) if (a[i] !== b[i]) n++; return n <= 1; }
+  const [corta, larga] = la < lb ? [a, b] : [b, a];
+  let i = 0, j = 0, saltos = 0;
+  while (i < corta.length && j < larga.length) { if (corta[i] === larga[j]) { i++; j++; } else { j++; saltos++; if (saltos > 1) return false; } }
+  return true;
+}
+function nombreCasaConDesliz(candFolded: string, name: string): boolean {
   const candWords = candFolded.split(/\s+/).filter((w) => w.length >= 3);
+  const fWords = foldQ(name).split(/\s+/).filter((w) => w.length >= 3);
+  if (fWords.some((w) => candWords.includes(w)) || candWords.some((w) => fWords.includes(w))) return true;
+  return candWords.some((cw) => cw.length >= 4 && fWords.some((fw) => fw.length >= 4 && aUnaLetraDeuda(cw, fw)));
+}
+
+function personInBook(c: Ctx, candFolded: string): boolean {
   const hit = (name: string) => {
     const f = foldQ(name);
     if (f === candFolded) return true;
-    const fWords = f.split(/\s+/).filter((w) => w.length >= 3);
-    return fWords.some((w) => candWords.includes(w)) || candWords.some((w) => fWords.includes(w));
+    return nombreCasaConDesliz(candFolded, name);
   };
   for (const p of peopleOf(c.state, "owed", c.today)) if (hit(p.name)) return true;
   for (const p of peopleOf(c.state, "owe", c.today)) if (hit(p.name)) return true;
@@ -24979,8 +25026,14 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
      * ANTES del verbo («how much does Pedro owe me?»), y la
      * captura de después del verbo no lo oía: la persona
      * ausente en inglés caía en silencio en vez de declararse. */
-    const candOwed = debtNameAfter(folded, /(?:me debe|owes me)\s+([a-z]+(?:\s+[a-z]+){0,2})/)
-      ?? debtNameAfter(folded, /(?:does|do)\s+([a-z]+(?:\s+[a-z]+){0,2})\s+owe me/);
+    const candOwed = limpiaNombreDeuda(debtNameAfter(folded, /(?:me debe|owes me)\s+([a-z]+(?:\s+[a-z]+){0,2})/)
+      ?? debtNameAfter(folded, /(?:does|do)\s+([a-z]+(?:\s+[a-z]+){0,2})\s+owe me/));
+    /* El nombre con desliz que sí resuelve a un deudor vivo
+     * se sirve con su cifra y su nombre verdadero, no con
+     * el cero de la persona sin deuda: «webdy» es Wendy, y
+     * Wendy sí debe. */
+    const resueltaOwed = candOwed ? owed.find((p) => p.left > 0 && nombreCasaConDesliz(foldQ(candOwed), p.name)) : undefined;
+    if (resueltaOwed) return { kind: "answer", family: "deudas", verdict: L(c.lang, `${resueltaOwed.name} te debe ${c.money(resueltaOwed.left)}.`, `${resueltaOwed.name} owes you ${c.money(resueltaOwed.left)}.`), pieces: [{ label: resueltaOwed.name, minor: resueltaOwed.left }], note: null, source: ["cobros.mideben"], lines: resueltaOwed.active };
     if (candOwed && !personInBook(c, foldQ(candOwed))) return noSuchPerson(c, candOwed, "owed");
     if (candOwed && personInBook(c, foldQ(candOwed))) return noDebtWith(c, candOwed, "owed");
     // Sin persona nombrada no es esta rama: «¿quién me debe?» cae a la
@@ -25009,8 +25062,8 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
     if (p) return { kind: "answer", family: "deudas", verdict: L(c.lang, `A ${p.name} le prestaste y te debe ${c.money(p.left)}.`, `You lent ${p.name} and they owe you ${c.money(p.left)}.`), pieces: [{ label: p.name, minor: p.left }], note: null, source: ["cobros.mideben"], lines: p.active };
     const q = findIn(owe);
     if (q) return { kind: "answer", family: "deudas", verdict: L(c.lang, `Al revés: a ${q.name} no le prestaste tú — eres tú quien le debe ${c.money(q.left)}.`, `The other way around: you didn't lend ${q.name} — you're the one who owes them ${c.money(q.left)}.`), pieces: [{ label: q.name, minor: q.left }], note: null, source: ["cobros.mideben", "cobros.debo"], lines: q.active };
-    const candLent = debtNameAfter(folded, /(?:le preste|preste|i lent|lent)\s+(?:a\s+|to\s+)?([a-z]+(?:\s+[a-z]+){0,2})/)
-      ?? debtNameAfter(folded, /(?:did i lend|have i lent)\s+([a-z]+(?:\s+[a-z]+){0,2})/);
+    const candLent = limpiaNombreDeuda(debtNameAfter(folded, /(?:le preste|preste|i lent|lent)\s+(?:a\s+|to\s+)?([a-z]+(?:\s+[a-z]+){0,2})/)
+      ?? debtNameAfter(folded, /(?:did i lend|have i lent)\s+([a-z]+(?:\s+[a-z]+){0,2})/));
     if (candLent && !personInBook(c, foldQ(candLent))) return noSuchPerson(c, candLent, "owed");
     if (candLent && personInBook(c, foldQ(candLent))) return noDebtWith(c, candLent, "owed");
   }
@@ -25197,7 +25250,7 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
     // silencio. (REGLA DE 50 DE DEUDAS: la captura va DESPUÉS del
     // rechazo de arriba — «i owe not counting the cards» capturaba
     // «not counting» como si fuera una persona ausente.)
-    const candOweRaw724 = debtNameAfter(folded, /(?:le debo|debo)\s+a\s+([a-z]+(?:\s+[a-z]+){0,2})/) ?? debtNameAfter(folded, /(?:i owe)\s+([a-z]+(?:\s+[a-z]+){0,2})/);
+    const candOweRaw724 = limpiaNombreDeuda(debtNameAfter(folded, /(?:le debo|debo)\s+a\s+([a-z]+(?:\s+[a-z]+){0,2})/) ?? debtNameAfter(folded, /(?:i owe)\s+([a-z]+(?:\s+[a-z]+){0,2})/));
     /* OLA 724: la palabra del total tampoco es una persona —
      * «what do I owe altogether?» acusaba a «Altogether» como
      * alguien ausente del libro. */
@@ -27487,7 +27540,20 @@ function spendByCategory(c: Ctx, monthKey: string, filter?: ((l: Line) => boolea
  * al lado (exclTotal/exclLines) para que el veredicto los nombre,
  * como historiaAnswer nombra su resta. Sin predicado, la forma es
  * la de siempre, campo por campo. */
-function historiaPool(c: Ctx, p: Period, income: boolean, filter: ((l: Line) => boolean) | null, exclFn?: ((l: Line) => boolean) | null): { total: number; lines: number; byCat: Map<string, number>; exclTotal: number; exclLines: number; cuotaTotal: number; cuotaLines: number; abonoTotal: number; abonoLines: number; crudo: { cur: Currency; minor: number } | null } {
+/* EL REEMBOLSO NO ES INGRESO (libro 4 del relevo, ley 10):
+ * lo que el compañero devuelve de su parte de la renta, y
+ * todo reembolso asentado como tal, entra al saldo pero no
+ * es dinero ganado: en la suma llana del ingreso sale de la
+ * cifra y se nombra aparte, como el cobro de un préstamo
+ * dado. La marca vive en el concepto de la línea («Marco
+ * rent share», «Reembolso», «parte de la renta»), que es
+ * como el libro la guarda. */
+function esReembolso(l: Line): boolean {
+  if (!l.kind.startsWith("income")) return false;
+  const ck = foldQ(l.concept);
+  return /\b(reembolso|reembolsos|refund|reintegro|rent share|parte de la renta)\b/.test(ck);
+}
+function historiaPool(c: Ctx, p: Period, income: boolean, filter: ((l: Line) => boolean) | null, exclFn?: ((l: Line) => boolean) | null): { total: number; lines: number; byCat: Map<string, number>; exclTotal: number; exclLines: number; cuotaTotal: number; cuotaLines: number; abonoTotal: number; abonoLines: number; reembTotal: number; reembLines: number; crudo: { cur: Currency; minor: number } | null } {
   const poolAll = allLines(c).filter((l) => inPeriod(c, l, p) && (income ? l.kind.startsWith("income") : isOut(l) && roleOf(c.state, l.categoryId) !== "savings") && (!filter || filter(l)));
   const byCat = new Map<string, number>();
   let total = 0;
@@ -27509,6 +27575,8 @@ function historiaPool(c: Ctx, p: Period, income: boolean, filter: ((l: Line) => 
   let cuotaLines = 0;
   let abonoTotal = 0;
   let abonoLines = 0;
+  let reembTotal = 0;
+  let reembLines = 0;
   /* PUENTE DE LENGUA · RESIDUAL DE LA CIFRA CONVERTIDA
    * (2026-12-31): la suma cruda de las líneas que entran en
    * la cifra, cuando son de UNA sola moneda — la puerta
@@ -27522,13 +27590,14 @@ function historiaPool(c: Ctx, p: Period, income: boolean, filter: ((l: Line) => 
     if (exclFn && exclFn(l)) { exclTotal += v; exclLines++; continue; }
     if (!filter && !income && l.loanId) { cuotaTotal += v; cuotaLines++; continue; }
     if (!filter && income && l.lentId) { abonoTotal += v; abonoLines++; continue; }
+    if (!filter && income && esReembolso(l)) { reembTotal += v; reembLines++; continue; }
     total += v;
     lines++;
     crudoCurs.add(l.currency);
     crudoMinor += l.amountMinor;
     if (v !== 0) byCat.set(l.categoryId, (byCat.get(l.categoryId) ?? 0) + v);
   }
-  return { total, lines, byCat, exclTotal, exclLines, cuotaTotal, cuotaLines, abonoTotal, abonoLines, crudo: crudoCurs.size === 1 ? { cur: [...crudoCurs][0] as Currency, minor: crudoMinor } : null };
+  return { total, lines, byCat, exclTotal, exclLines, cuotaTotal, cuotaLines, abonoTotal, abonoLines, reembTotal, reembLines, crudo: crudoCurs.size === 1 ? { cur: [...crudoCurs][0] as Currency, minor: crudoMinor } : null };
 }
 
 /** El predicado de la exclusión que el marco guarda, reconstruido
@@ -27768,13 +27837,15 @@ function servirMetrica(c: Ctx, f: Extract<AskFrame, { kind: "period1" }>, exclF?
   const income = !f.income;
   const fn = null;
   const ex: AskFrameExclusion | null = exclF ? { folded: exclF.folded, display: exclF.display } : f.exclusion ?? null;
-  const { total, lines, exclTotal, cuotaTotal, abonoTotal } = historiaPool(c, period, income, fn, exclF ? exclF.fn : frameExclusionFn(c, f.exclusion, frameTiePool(c, f)));
+  const { total, lines, exclTotal, cuotaTotal, abonoTotal, reembTotal } = historiaPool(c, period, income, fn, exclF ? exclF.fn : frameExclusionFn(c, f.exclusion, frameTiePool(c, f)));
   const nf: AskFrame = { kind: "period1", period, income, filter: null, total, exclusion: ex };
   const aparte = cuotaTotal > 0
     ? L(c.lang, ` Aparte, las cuotas de préstamo del periodo suman ${c.money(cuotaTotal)}: son pago de deuda, no gasto, y no entran en esa cifra.`, ` Apart from that, the period's loan payments add up to ${c.money(cuotaTotal)}: they are debt payment, not spending, and they are not in that figure.`)
     : abonoTotal > 0
       ? L(c.lang, ` Aparte, en el periodo te devolvieron ${c.money(abonoTotal)} de préstamos dados: es capital que vuelve, no ingreso, y no entra en esa cifra.`, ` Apart from that, ${c.money(abonoTotal)} was paid back to you on loans you gave in the period: it is capital coming back, not income, and it is not in that figure.`)
-      : "";
+      : reembTotal > 0
+        ? L(c.lang, ` Aparte, en el periodo te devolvieron ${c.money(reembTotal)} de reembolsos (la parte de la renta que paga tu compañero): no es ingreso, y no entra en esa cifra.`, ` Apart from that, ${c.money(reembTotal)} came back to you as refunds in the period (your roommate's share of the rent): it is not income, and it is not in that figure.`)
+        : "";
   return {
     kind: "answer", family: "historia",
     verdict: L(c.lang, `Siguiendo tu pregunta — en ${period.label} ${income ? "entraron" : "gastaste"} ${c.money(total)} — de ${lines} líneas.${frameExclText(c, ex, exclTotal)}${aparte}`, `Following your question — in ${period.label} ${income ? `${c.money(total)} came in` : `you spent ${c.money(total)}`} — from ${lines} lines.${frameExclText(c, ex, exclTotal)}${aparte}`),
@@ -27841,7 +27912,7 @@ function desplazarPeriod(c: Ctx, f: Extract<AskFrame, { kind: "period1" }>, excl
       };
     }
   }
-  const { total, lines, exclTotal, cuotaTotal, abonoTotal, crudo } = historiaPool(c, period, f.income, fn, exclF ? exclF.fn : frameExclusionFn(c, f.exclusion, frameTiePool(c, { ...f, period })));
+  const { total, lines, exclTotal, cuotaTotal, abonoTotal, reembTotal, crudo } = historiaPool(c, period, f.income, fn, exclF ? exclF.fn : frameExclusionFn(c, f.exclusion, frameTiePool(c, { ...f, period })));
   /* PUENTE DE LENGUA · RESIDUAL DE LA CIFRA CONVERTIDA
    * (2026-12-31): el desplazamiento servía la vista
    * convertida como cifra principal («¿y el mes pasado?»
@@ -27864,7 +27935,9 @@ function desplazarPeriod(c: Ctx, f: Extract<AskFrame, { kind: "period1" }>, excl
     ? L(c.lang, ` Aparte, las cuotas de préstamo del periodo suman ${c.money(cuotaTotal)}: son pago de deuda, no gasto, y no entran en esa cifra.`, ` Apart from that, the period's loan payments add up to ${c.money(cuotaTotal)}: they are debt payment, not spending, and they are not in that figure.`)
     : !f.filter && abonoTotal > 0
       ? L(c.lang, ` Aparte, en el periodo te devolvieron ${c.money(abonoTotal)} de préstamos dados: es capital que vuelve, no ingreso, y no entra en esa cifra.`, ` Apart from that, ${c.money(abonoTotal)} was paid back to you on loans you gave in the period: it is capital coming back, not income, and it is not in that figure.`)
-      : "";
+      : !f.filter && reembTotal > 0
+        ? L(c.lang, ` Aparte, en el periodo te devolvieron ${c.money(reembTotal)} de reembolsos (la parte de la renta que paga tu compañero): no es ingreso, y no entra en esa cifra.`, ` Apart from that, ${c.money(reembTotal)} came back to you as refunds in the period (your roommate's share of the rent): it is not income, and it is not in that figure.`)
+        : "";
   return {
     kind: "answer", family: "historia",
     verdict: L(c.lang, `Siguiendo tu pregunta — en ${label} ${f.income ? "entraron" : "gastaste"} ${cifraDespl}${f.filter ? ` en ${f.filter.label}` : ""} — de ${lines} líneas.${frameExclText(c, ex, exclTotal)}${aparteDespl}${propiaTxtDespl}`, `Following your question — in ${label} ${f.income ? `${cifraDespl} came in` : `you spent ${cifraDespl}`}${f.filter ? ` on ${f.filter.label}` : ""} — from ${lines} lines.${frameExclText(c, ex, exclTotal)}${aparteDespl}${propiaTxtDespl}`),
@@ -35468,7 +35541,27 @@ function honestaEnLineas(c: Ctx, tramo: string): boolean {
  * la respuesta honesta que le toca, o null si el dato está
  * o si el texto no es de este frente. La usan el turno solo
  * y la herencia (la madre se califica con la misma vara). */
-function honestaCalifica(c: Ctx, folded: string): { forma: "meta-numerica" | "deuda-ausente" | "meta-sin-fondo" | "meta-con-fondo" | "por-cobrar" | "pago-generico" | "cobro-generico" | "objeto-ausente"; tramo: string | null; monto?: number } | null {
+/* EL PARENTESCO QUE RESUELVE A UN COBRO (libro 3 del
+ * relevo): la palabra de parentesco del tramo («sobrino»)
+ * se busca en el registro de personas del libro; la persona
+ * que la lleva como parentesco y tiene un préstamo dado
+ * vivo es el deudor, y su saldo es la cifra. Sin persona
+ * con ese parentesco, o sin saldo vivo, no resuelve. */
+function deudaPorParentesco(c: Ctx, tramo: string): { nombre: string; left: number } | null {
+  const palabras = honestaPlano(tramo).split(/\s+/).filter(Boolean);
+  const KIN = new Set(["hijo", "hija", "esposo", "esposa", "marido", "mujer", "mama", "papa", "madre", "padre", "hermano", "hermana", "sobrino", "sobrina", "nieto", "nieta", "primo", "prima", "tio", "tia", "abuelo", "abuela", "novio", "novia", "cunado", "cunada", "suegro", "suegra", "yerno", "nuera"]);
+  const kin = palabras.find((w) => KIN.has(w));
+  if (!kin) return null;
+  const registro = ((c.state as { people?: { name: string; relation?: string }[] }).people ?? []);
+  const nombres = registro.filter((p) => p.relation && honestaPlano(foldQ(p.relation)) === kin).map((p) => honestaPlano(foldQ(p.name)));
+  if (!nombres.length) return null;
+  for (const p of peopleOf(c.state, "owed", c.today)) {
+    if (p.left > 0 && nombres.includes(honestaPlano(foldQ(p.name)))) return { nombre: p.name, left: p.left };
+  }
+  return null;
+}
+
+function honestaCalifica(c: Ctx, folded: string): { forma: "meta-numerica" | "deuda-ausente" | "meta-sin-fondo" | "meta-con-fondo" | "por-cobrar" | "pago-generico" | "cobro-generico" | "objeto-ausente" | "cobro-parentesco"; tramo: string | null; monto?: number } | null {
   /* LA FORMA DEL TURNO para las formas de ausencia: la
    * pregunta corta y sola. En el campo de anotación (habla
    * real, turnos largos con saludo, hecho y pregunta
@@ -35547,6 +35640,19 @@ function honestaCalifica(c: Ctx, folded: string): { forma: "meta-numerica" | "de
         const enLibro = honestaEnLibro(c, t);
         if (enLibro?.fondo) return { forma: "meta-con-fondo", tramo: t };
         if (enLibro?.deuda || enLibro?.personaDebe) return null;
+      }
+      /* EL PARENTESCO RESUELVE ANTES QUE EL APARTADO (libro
+       * 3 del relevo, familia del sobrino): «cuanto me falta
+       * que me pague mi sobrino» se contestaba como apartado
+       * o meta («no tienes un apartado para «sobrino»»)
+       * porque la ruta de me-deben no consultaba el
+       * parentesco del registro de personas, donde Kevin
+       * lleva «sobrino». Si la palabra de parentesco resuelve
+       * a una persona con un préstamo dado vivo, la falta es
+       * su saldo y se sirve como cobro, no como ausencia. */
+      for (const t of honestaTramos(folded)) {
+        const porParentesco = deudaPorParentesco(c, t);
+        if (porParentesco) return { forma: "cobro-parentesco", tramo: porParentesco.nombre };
       }
       /* Un tramo que las líneas nombran (una categoría, un
        * concepto) no es una meta ausente: es un corte del
@@ -37709,6 +37815,12 @@ function lecHonesta(c: Ctx, folded: string, convo?: ConvoFrame | null): BankResu
       return lecAnswer("falta", "honesta",
         L(c.lang, `Esa deuda no está en tu libro: no tienes nada anotado de «${cal.tramo}». Las deudas que sí llevas suman ${c.money(totalDebt(c.state, c.today))}. Si la tienes, anótala y te digo lo que falta.`, `That debt is not in your book: you have nothing recorded for "${cal.tramo}". The debts you do keep total ${c.money(totalDebt(c.state, c.today))}. If you have it, record it and I will tell you what is left.`),
         [{ label: L(c.lang, "Lo que debes", "What you owe"), minor: totalDebt(c.state, c.today) }], 0);
+    }
+    if (cal.forma === "cobro-parentesco" && cal.tramo) {
+      const deuda = peopleOf(c.state, "owed", c.today).find((p) => p.name === cal.tramo && p.left > 0);
+      if (deuda) return lecAnswer("falta", "honesta",
+        L(c.lang, `Lo que te falta que te pague ${deuda.name} es ${c.money(deuda.left)}: eso es lo que aún te debe.`, `What ${deuda.name} still has to pay you is ${c.money(deuda.left)}: that is what they still owe you.`),
+        [{ label: deuda.name, minor: deuda.left }], 0);
     }
     if (cal.forma === "meta-con-fondo" && cal.tramo) {
       const enLibro = honestaEnLibro(c, cal.tramo);
@@ -40014,7 +40126,7 @@ function answerBankQuestionInner(
           /* La captura se corta en el andamiaje: «a mi mamá
            * cuánto le he devuelto» captura «mamá», no la
            * cola de la pregunta de la madre. */
-          const capCad = capCruda ? capCruda.split(/\s+/).filter((w, i) => i === 0 || !/^(cuanto|cuanta|cuando|que|q|e|ha|he|has|han|todavia|y|and|how|much|do|does|did|le|les|se|me|te|de|del|en|a|al|con|por|para|el|la|los|las|un|una|the|my|su|llevo|llevas|lleva|llevamos|gastado|gaste|puesto|ahorrado|juntado|pagado|debo|debe|deuda)$/.test(w)).join(" ").trim() || null : null;
+          const capCad = capCruda ? capCruda.split(/\s+/).filter((w, i) => i === 0 || !/^(cuanto|cuanta|cuando|que|q|e|ha|he|has|han|todavia|y|and|how|much|do|does|did|le|les|se|me|te|de|del|en|a|al|con|por|para|el|la|los|las|un|una|the|my|su|llevo|llevas|lleva|llevamos|gastado|gaste|puesto|ahorrado|juntado|pagado|debo|debe|deuda|porfa|porfavor|pues|mijo|mija|jaja|lol|gracias|seguro|verdad|eso|ahi|nada|mas|bro|xfa|pls|please|urgente|ayuda|fijate|oye|buenas)$/.test(w)).join(" ").trim() || null : null;
           /* LA CERCA DEL TOTAL, TERCERA PASADA (recierre,
            * 2026-12-22): la captura puramente temporal o de
            * comparación («last month», «este mes») tampoco

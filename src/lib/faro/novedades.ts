@@ -79,6 +79,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1176",
+    date: "2027-01-01",
+    level: "menor",
+    clase: "fix",
+    title: {
+      es: "Los cobros y abonos ya encuentran a su persona",
+      en: "Loan collections and payments now find their person",
+    },
+    points: {
+      es: [
+        "Di «me pagó Kevin» aunque el libro lo guarde con el concepto compuesto, o «le aboné a mi tío» sin el apellido: el Asesor ata el cobro o el abono a la persona correcta. Y lo que tu compañero te devuelve de la renta ya no cuenta como ingreso: se nombra aparte.",
+      ],
+      en: [
+        "Say “Kevin paid me” even if the book stores it under the compound concept, or “I paid my uncle” without the last name: the Advisor ties the collection or payment to the right person. And what your roommate pays back toward the rent no longer counts as income: it is named apart.",
+      ],
+    },
+  },
+  {
     version: "1.3.1175",
     date: "2027-01-01",
     level: "menor",
