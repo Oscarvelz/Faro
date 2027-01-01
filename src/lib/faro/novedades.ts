@@ -79,6 +79,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1181",
+    date: "2027-01-01",
+    level: "menor",
+    clase: "fix",
+    title: {
+      es: "El botón «Programarlo» de un pago por atender ya responde al toque",
+      en: "The “Schedule it” button on a payment needing attention now answers the tap",
+    },
+    points: {
+      es: [
+        "Ese botón y el de «Anotarlo hoy» no hacían nada al tocarlos: ahora responden, y tocar la bandeja del pago abre su gasto.",
+      ],
+      en: [
+        "That button and “Book it today” did nothing when tapped: now they respond, and tapping the payment's tray opens its expense.",
+      ],
+    },
+  },
+  {
     version: "1.3.1180",
     date: "2027-01-01",
     level: "menor",

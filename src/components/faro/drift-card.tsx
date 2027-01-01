@@ -56,13 +56,24 @@ export function useSwipeDismiss(onDismiss: () => void) {
     },
     onPointerUp: () => {
       if (!drag.current) return;
-      const wasDrag = drag.current.moved;
       const wasDx = dxNow.current;
       drag.current = null;
       dxNow.current = 0;
       setSnap(true);
-      if (wasDx > 88) onDismiss();
-      if (wasDrag) dragEnd.current = Date.now();
+      /* LA GUARDA SOLO MUERDE TRAS EL DESLIZAMIENTO ENTERO
+       * (fallo de Oscar, 2026-12-31, con sus fotos, reproducido
+       * en banco): la guarda nació para comerse el clic que
+       * sigue a un deslizamiento de descarte, pero se armaba
+       * con cualquier deriva del dedo mayor de 6 px, y un toque
+       * de teléfono casi siempre deriva eso. El clic se moría
+       * en la captura antes de llegar al botón: «Programarlo»,
+       * «Anotarlo hoy» y la ✕ no hacían nada. Medido: el clic
+       * directo asienta; la secuencia de dedo con +9 px, nada.
+       * Ahora la guarda se arma solo cuando el gesto cruzó el
+       * umbral del descarte (88 px): la deriva corta es un
+       * toque con el dedo temblando, y su clic es el toque de
+       * la persona, no un resto del gesto. */
+      if (wasDx > 88) { onDismiss(); dragEnd.current = Date.now(); }
       setDx(0);
       window.setTimeout(() => setSnap(false), 280);
     },
@@ -91,16 +102,16 @@ function DriftRow({ a, lang, display, onMute }: { a: AskAlert; lang: Lang; displ
   );
 }
 
-function VigilRow({ c, lang, onMute, onProgram, onBook }: { c: VigilCandidate; lang: Lang; onMute: (c: VigilCandidate) => void; onProgram: (c: VigilCandidate) => void; onBook: (c: VigilCandidate) => void }) {
+function VigilRow({ c, lang, onMute, onProgram, onBook, onOpen }: { c: VigilCandidate; lang: Lang; onMute: (c: VigilCandidate) => void; onProgram: (c: VigilCandidate) => void; onBook: (c: VigilCandidate) => void; onOpen?: (c: VigilCandidate) => void }) {
   const { handlers, style, swiping } = useSwipeDismiss(() => onMute(c));
   return (
-    <div className={`drift-row${swiping ? " is-swiping" : ""}`} data-anchor="drift-row" {...handlers} style={style}>
-      <span className="drift-top"><span className="drift-bullet" aria-hidden>•</span><span className="drift-head">{plateEl(c.icon, c.color)}<span className="drift-titles"><span className="drift-concept">{c.concept}</span>{c.parent ? <span className="drift-parent">• {c.parent}</span> : null}</span></span>{c.amountMinor ? <b className="num">{formatMoney(c.amountMinor, c.currency, lang)}</b> : null}<button type="button" className="drift-x" data-anchor="drift-dismiss" aria-label={L(lang, "No avisar de este episodio", "Do not flag this episode")} onClick={() => onMute(c)}>
+    <div className={`drift-row${swiping ? " is-swiping" : ""}${onOpen ? " is-open-door" : ""}`} data-anchor="drift-row" {...handlers} style={style} onClick={onOpen ? () => onOpen(c) : undefined}>
+      <span className="drift-top"><span className="drift-bullet" aria-hidden>•</span><span className="drift-head">{plateEl(c.icon, c.color)}<span className="drift-titles"><span className="drift-concept">{c.concept}</span>{c.parent ? <span className="drift-parent">• {c.parent}</span> : null}</span></span>{c.amountMinor ? <b className="num">{formatMoney(c.amountMinor, c.currency, lang)}</b> : null}<button type="button" className="drift-x" data-anchor="drift-dismiss" aria-label={L(lang, "No avisar de este episodio", "Do not flag this episode")} onClick={(e) => { e.stopPropagation(); onMute(c); }}>
         <X aria-hidden />
       </button></span>
       {detailSegsEl(c.text)}
-      {c.kind === "sin-programar" ? <button type="button" className="drift-act" data-anchor="drift-schedule" onClick={() => onProgram(c)}><CalendarPlus aria-hidden />{L(lang, "Programarlo", "Schedule it")}</button> : null}
-      {c.kind === "no-llego" ? <button type="button" className="drift-act" data-anchor="drift-book" onClick={() => onBook(c)}>{L(lang, "Anotarlo hoy", "Book it today")}</button> : null}
+      {c.kind === "sin-programar" ? <button type="button" className="drift-act" data-anchor="drift-schedule" onClick={(e) => { e.stopPropagation(); onProgram(c); }}><CalendarPlus aria-hidden />{L(lang, "Programarlo", "Schedule it")}</button> : null}
+      {c.kind === "no-llego" ? <button type="button" className="drift-act" data-anchor="drift-book" onClick={(e) => { e.stopPropagation(); onBook(c); }}>{L(lang, "Anotarlo hoy", "Book it today")}</button> : null}
     </div>
   );
 }
@@ -137,7 +148,7 @@ export function guardCandidates(ledger: Parameters<typeof driftCandidates>[0], l
  * ordenadas por peso; de la vigilancia se muestran hasta tres de las
  * clases que no tenían superficie — lo que NO llegó y lo que se
  * repite sin estar programado. Lo que llega (vence en ≤7 días) NO se
- * repite aquí: ya vive en «Pagos que se acercan», y la casa no dice
+ * repite aquí: ya vive en «Pagos por atender», y la casa no dice
  * dos veces lo mismo.
  *
  * Cada aviso lleva su ✕: quitarlo guarda su episodio en los ajustes
@@ -147,8 +158,8 @@ export function guardCandidates(ledger: Parameters<typeof driftCandidates>[0], l
  * no se suprime nunca: la supresión manda sobre la tarjeta, no sobre
  * la respuesta.
  */
-export function GuardRows({ drift, vigilAll, expanded }: { drift: AskAlert[]; vigilAll: VigilCandidate[]; expanded: boolean }) {
-  const { session, lang, commit } = useFaro();
+export function GuardRows({ drift, vigilAll, expanded, onDoor }: { drift: AskAlert[]; vigilAll: VigilCandidate[]; expanded: boolean; onDoor?: () => void }) {
+  const { session, lang, commit, setUi } = useFaro();
   /* EL DESCARTE PIDE SU CONFIRMACIÓN (fallo de Oscar,
    * 2026-12-10, con su foto de la bandeja):
    * deslizó una tarjeta a la derecha y se descartó sin
@@ -199,6 +210,38 @@ export function GuardRows({ drift, vigilAll, expanded }: { drift: AskAlert[]; vi
       return { ...settled, settings: { ...settled.settings, vigilMuted: [...(settled.settings.vigilMuted ?? []).filter((x) => x !== k), k] } };
     },
     L(lang, "Quedó programado", "Scheduled"));
+  /* LA BANDEJA TAMBIÉN ABRE SU GASTO (fallo de Oscar, 2026-12-31):
+   * «Si toco Google One o cualquier otro gasto, me gustaría que
+   * se abra. Como en el segundo screenshot». Las filas de «Pagos
+   * por atender» abren su pago desde la 1.3.1147; las bandejas de
+   * la guardia no abrían nada. Tocar la bandeja abre el editor de
+   * su línea, por el mismo camino de la casa: la del no-llegó
+   * abre su línea de origen (srcId); la del sin-programar, su
+   * asiento más reciente con su concepto. Los botones de la
+   * bandeja no abren: quedan para sus verbos. Quien monta las
+   * filas en el panel pasa su cierre (onDoor), como la tarjeta
+   * de pagos. */
+  const openVigil = (c: VigilCandidate) => {
+    if (!session) return;
+    let line: Line | undefined;
+    if (c.srcId) {
+      for (const m of Object.values(session.ledger.months)) { line = m.lines.find((l) => l.id === c.srcId); if (line) break; }
+    }
+    if (!line && c.kind === "sin-programar") {
+      const keys = Object.keys(session.ledger.months).sort().reverse();
+      for (const k of keys) {
+        const ls = session.ledger.months[k].lines.filter((l) => l.concept === c.concept && !l.kind.startsWith("income"));
+        if (ls.length) { line = ls[ls.length - 1]; break; }
+      }
+    }
+    if (!line) return;
+    const k = line.kind;
+    const section: "income" | "fixed" | "variable" | "shops" | "subs" = k.startsWith("income") ? "income" : k === "expense-fixed" ? "fixed" : k === "expense-variable" ? "variable" : k === "purchase" ? "shops" : "subs";
+    const y = Number((line.monthKey ?? "").slice(0, 4));
+    const m = Number((line.monthKey ?? "").slice(5, 7));
+    onDoor?.();
+    setUi({ section, vault: null, manual: null, editing: line.id, highlight: line.id, ...(y > 0 && m > 0 ? { year: y, month: m } : {}) });
+  };
   const bookVigil = (c: VigilCandidate) => commit(
     (s) => {
       if (!c.srcId) return s;
@@ -247,7 +290,7 @@ export function GuardRows({ drift, vigilAll, expanded }: { drift: AskAlert[]; vi
    * muestra todos. El pliegue vive en la casa que la monta. */
   const ordered = [
     ...driftDesc.map((a) => <DriftRow key={a.id} a={a} lang={lang} display={ledger.settings.display} onMute={askDrift} />),
-    ...vigilOrdered.map((c) => <VigilRow key={vigilKey(c)} c={c} lang={lang} onMute={askVigil} onProgram={programVigil} onBook={bookVigil} />),
+    ...vigilOrdered.map((c) => <VigilRow key={vigilKey(c)} c={c} lang={lang} onMute={askVigil} onProgram={programVigil} onBook={bookVigil} onOpen={openVigil} />),
     ...driftRest.map((a) => <DriftRow key={a.id} a={a} lang={lang} display={ledger.settings.display} onMute={askDrift} />),
   ];
   return (

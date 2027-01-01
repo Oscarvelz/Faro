@@ -37,6 +37,9 @@
   touch-action: pan-y;
 }
 .drift-row.is-swiping { box-shadow: 0 6px 18px rgb(0 0 0 / .25); }
+/* La bandeja que abre su gasto al tocarla lo anuncia con el
+ * cursor (fallo de Oscar, 2026-12-31: tocar el gasto lo abre). */
+.drift-row.is-open-door { cursor: pointer; }
 /* La línea de arriba lleva la clase, el concepto, la cifra y la
  * ✕; el detalle corre a todo el ancho debajo. Antes la cifra y
  * la ✕ eran columnas hermanas y reservaban su banda a todo el

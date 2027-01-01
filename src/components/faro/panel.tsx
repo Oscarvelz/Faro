@@ -6,6 +6,8 @@ import { useFaro } from "./provider";
 import { GuardRows, guardCandidates, useSwipeDismiss } from "./drift-card";
 import { Hint } from "./hint";
 import { addCustomAviso, avisosPausedUntil, buildAvisos, customAvisos, customDueAt, pinAviso, pinnedIds, removeCustomAviso, restoreAviso, setAvisosPause, trashAviso, trashedIds, unpinAviso, type Aviso, type CustomMoment } from "@/lib/faro/avisos";
+import { dueAlerts, dueAlertsHidden } from "@/lib/faro/autopay";
+import { DueAlertsCard } from "./due-alerts";
 import { addDrafts } from "@/lib/faro/drafts";
 import { duesWindow } from "@/lib/faro/dues";
 import { todayIso } from "@/lib/faro/loans";
@@ -230,7 +232,7 @@ function HouseRow({ f, lang, onMute }: { f: HouseFinding; lang: Lang; onMute: (i
 }
 
 export function FaroPanel() {
-  const { session, lang, names, commit, setUi } = useFaro();
+  const { session, lang, names, commit, setUi, has } = useFaro();
   // La hoja vive en dos tiempos (petición de Oscar, 2026-12-06):
   // `render` la mantiene montada mientras dura la salida y `closing`
   // le pone la clase que la anima hacia fuera; abrir y cerrar son
@@ -298,6 +300,17 @@ export function FaroPanel() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const guard = useMemo(() => (counted ? guardCandidates(counted.ledger, lang, names) : { drift: [], vigilAll: [] }), [rev, lang, names, render, tick]);
   const guardCount = guard.drift.length + guard.vigilAll.length;
+  /* 2026-12-28 (Oscar): la tarjeta «Pagos por atender» vive en
+   * este panel, tal cual se mostraba en Central — una sola tarjeta,
+   * con su nombre, porque los pagos sueltos pierden el hilo. Su
+   * presencia manda en el estado vacío: con pagos cerca, el panel
+   * no dice «Nada pendiente» aunque no haya avisos sueltos. La
+   * cuenta sigue las mismas puertas de la tarjeta (su asiento de
+   * modo, su interruptor y su quitada por ahora). */
+  const cardShown = !!counted && has("central.due-alerts")
+    && counted.ledger.settings.dueAlerts !== false
+    && dueAlerts(counted.ledger, todayIso()).length > 0
+    && !dueAlertsHidden(counted.ledger, todayIso());
   /* 2026-12-09 (fallo de Oscar): la guardia tiene su propia tarjeta
    * desplegable — para no terminar con una chorrera de información,
    * plegada deja ver por encima lo más valioso (el primer aviso del
@@ -561,6 +574,13 @@ export function FaroPanel() {
               <button type="button" className="panel-x" aria-label={L(lang, "Cerrar", "Close")} onClick={closePanel}><X aria-hidden /></button>
             </div>
            <div className="panel-scroll">
+            {/* La línea de deslizar queda AL INICIO del panel
+                (Oscar, 2026-12-28: «La linea queda al inicio, no
+                aqui», sobre la foto con la tarjeta ya puesta). */}
+            {visible.length ? <p className="panel-swipe-hint">{L(lang, "Desliza un aviso a la derecha para descartarlo.", "Swipe a notice right to dismiss it.")}</p> : null}
+            {/* La tarjeta de pagos sigue a la línea (2026-12-28,
+                Oscar): entera, con su forma de siempre. */}
+            <DueAlertsCard onDoor={closePanel} />
             {/* El oído de notificaciones ya no se anuncia aquí con
                 una línea permanente y pasiva (fallo de Oscar,
                 2026-12-09: la quitó por permanente y por pasiva).
@@ -568,13 +588,12 @@ export function FaroPanel() {
                 cuando está apagado, con su equis de episodio, y
                 desaparece solo cuando vuelve a oír. */}
             <div className="panel-list">
-              {visible.length === 0 && guardTotal === 0 ? (
+              {visible.length === 0 && guardTotal === 0 && !cardShown ? (
                 <p className="panel-empty">{avisosPausedUntil() && (avisosPausedUntil() as string) >= todayIso()
                   ? L(lang, `Los avisos están en pausa hasta el ${avisosPausedUntil()}.`, `Notices are paused until ${avisosPausedUntil()}.`)
                   : L(lang, "Nada pendiente. Cuando algo necesite tus ojos, caerá aquí.", "Nothing pending. When something needs your eyes, it will land here.")}</p>
               ) : (
                 <>
-                  {visible.length ? <p className="panel-swipe-hint">{L(lang, "Desliza un aviso a la derecha para descartarlo.", "Swipe a notice right to dismiss it.")}</p> : null}
                   {visible.map((a) => (
                     <AvisoRow key={a.id} a={a} lang={lang} pinned={pins.includes(a.id)} onChange={refresh} onSwipe={() => setConfirmAviso(a)} onPinned={showPinCard} />
                   ))}
@@ -594,12 +613,12 @@ export function FaroPanel() {
                 {guardOpen ? (
                   <>
                     {house.length ? <div className="drift-rows">{house.map(houseRow)}</div> : null}
-                    <GuardRows drift={guard.drift} vigilAll={guard.vigilAll} expanded />
+                    <GuardRows drift={guard.drift} vigilAll={guard.vigilAll} expanded onDoor={closePanel} />
                   </>
                 ) : house.length ? (
                   <div className="drift-rows">{houseRow(house[0])}</div>
                 ) : (
-                  <GuardRows drift={guard.drift} vigilAll={guard.vigilAll} expanded={false} />
+                  <GuardRows drift={guard.drift} vigilAll={guard.vigilAll} expanded={false} onDoor={closePanel} />
                 )}
                 {guardTotal > 1 ? (
                   <button type="button" className="drift-more" data-anchor="guard-more" onClick={toggleGuard}>
@@ -715,13 +734,18 @@ function AvisoRow({ a, lang, pinned, onChange, onSwipe, onPinned }: { a: Aviso; 
     },
     onPointerUp: () => {
       if (!drag.current) return;
-      const wasDrag = drag.current.moved;
       const wasDx = dxNow.current;
       drag.current = null;
       dxNow.current = 0;
       setSnap(true);
-      if (wasDx > 88) onSwipe();
-      if (wasDrag) dragEnd.current = Date.now();
+      /* LA GUARDA SOLO MUERDE TRAS EL DESLIZAMIENTO ENTERO
+       * (fallo de Oscar, 2026-12-31): la misma cura que en
+       * useSwipeDismiss — la guarda se armaba con una deriva
+       * de 6 px y se comía el clic de cualquier toque real,
+       * dejando muertos los botones dentro de la fila. Solo
+       * el deslizamiento que cruza el umbral (88 px) arma la
+       * guarda contra su clic de resto. */
+      if (wasDx > 88) { onSwipe(); dragEnd.current = Date.now(); }
       setDx(0);
       window.setTimeout(() => setSnap(false), 280);
     },
@@ -768,7 +792,7 @@ function AvisoRow({ a, lang, pinned, onChange, onSwipe, onPinned }: { a: Aviso; 
    * se lee de un vistazo, sin prosa. */
   if (a.facts) {
     return (
-      <div className={`panel-row has-segs${dx > 0 ? " is-swiping" : ""}`} data-anchor={`aviso-${a.kind}`} {...swipeHandlers}
+      <div className={`panel-row has-segs is-facts${dx > 0 ? " is-swiping" : ""}`} data-anchor={`aviso-${a.kind}`} {...swipeHandlers}
         style={dx > 0 || snap ? { transform: dx ? `translateX(${dx}px)` : undefined, transition: snap ? "transform .25s ease" : undefined } : undefined}>
         <span className="panel-row-head">
           <span className="panel-row-ic"><KindIcon aria-hidden /></span>

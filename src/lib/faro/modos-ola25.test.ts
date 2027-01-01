@@ -245,6 +245,13 @@ describe("ola25 · (1) toda puerta que borra compone la migración", () => {
       "components/faro/advisor2.tsx": "lectura",
       "components/faro/panorama.tsx": "lectura",
       "components/faro/screens.tsx": "lectura",
+      // 1.3.1181 (la cura de la guardia, integración de Canon):
+      // drift-card.tsx filtra líneas para HALLAR la línea que la
+      // bandeja abre en el editor (la del no-llegó por su srcId y
+      // la del sin-programar por su concepto); es una búsqueda de
+      // lectura — el libro jamás se escribe con ese filtro, la
+      // apertura va por setUi al editor de siempre.
+      "components/faro/drift-card.tsx": "lectura",
     };
     const root = fileURLToPath(new URL("../../", import.meta.url));
     const hits = new Set<string>();
