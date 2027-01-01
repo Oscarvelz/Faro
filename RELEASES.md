@@ -14336,3 +14336,69 @@ la 1170.
   pruebas con 7 fallos, el conjunto
   parado de siempre, y tipos en
   cero.
+
+## 1.3.1181 · 2027-01-01
+
+LA CURA DE LA GUARDIA
+(Budget and more, asentada
+en la cola de Canon por
+orden de Oscar del
+2026-12-31).
+
+La guarda antideslizamiento
+se comía el toque de
+«Programarlo». Su acta, con
+las fotos de Oscar y
+reproducida en su banco: la
+guarda nació para comerse el
+clic que sigue a un
+deslizamiento de descarte,
+pero se armaba con cualquier
+deriva del dedo mayor de 6
+px, y un toque de teléfono
+casi siempre deriva eso; el
+clic se moría en la captura
+antes de llegar al botón, y
+«Programarlo», «Anotarlo
+hoy» y la ✕ no hacían nada.
+Medido en su línea: el clic
+directo asienta; la secuencia
+de dedo con +9 px, nada. La
+cura: la guarda se arma solo
+cuando el gesto cruzó el
+umbral del descarte (88 px),
+en los dos sitios donde vive
+(drift-card y el panel), y
+tocar la bandeja de la
+guardia ahora abre el editor
+de su gasto, por el mismo
+camino de la casa que las
+filas de Pagos por atender
+abrieron en la 1.3.1147, con
+los botones de la bandeja
+quedando para sus verbos. La
+pieza entró a Canon por su
+copia de trabajo
+(faro-guardia-work): los tres
+archivos tocados difieren del
+árbol vivo solo en esta cura,
+medido por diff en la
+admisión, y el typecheck
+entero corrió en la
+integración de Canon, dentro
+de su corrida. La apertura de
+la bandeja trajo un sitio
+nuevo al censo de la ola 25
+(drift-card.tsx filtra líneas
+para hallar la que abre), y
+la integración lo clasificó
+en la tabla del censo como
+«lectura», con su nota: es
+una búsqueda para abrir el
+editor, el libro jamás se
+escribe con ese filtro.
+
+- Corrida entera de Canon: 8.114
+  pruebas con 7 fallos, el conjunto
+  parado de siempre, y tipos en
+  cero.
