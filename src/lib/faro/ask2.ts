@@ -25225,8 +25225,8 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
          * la cerca no dispara: la pregunta cae a la respuesta
          * del total, que es la suya. El blanco que sí nombra
          * algo que el libro no tiene sigue con su honesta. */
-        const muletillasTotal = new Set("ayuda ayudar porfa favor gracias pls please plus urgente pues puse eso verdad disculpe buenas digame oye oir hey ver bro mijo jaja lol pregunta seguro nada solo cuato cuantto cuento devo deves todos todas fijate ey cnt hola".split(" "));
-        const esTotalSinNombre = /(cuanto|cuato|cuantto|cuento|\bcnt\b|how much)/.test(folded) && /(debo|devo|owe)/.test(folded)
+        const muletillasTotal = new Set("ayuda ayudar porfa favor gracias pls please plus urgente pues puse eso verdad disculpe buenas digame oye oir hey ver bro mijo jaja lol pregunta seguro nada solo cuato cuantto cuento devo deves todos todas fijate ey cnt hola ahi ok".split(" "));
+        const esTotalSinNombre = /(cuanto|cuato|cuantto|cuento|\bcnt\b|how much)/.test(folded) && /(debo|devo|\bdbo\b|owe)/.test(folded)
           && cercaContenido(folded, paradasTotal).every((w) => bolsaTotal.has(w) || muletillasTotal.has(w));
         const descTotal = cercaDescriptor(folded);
         if (!esTotalSinNombre && descTotal && !cercaResuelve(c, descTotal)) return cercaHonesta(c);
@@ -31043,7 +31043,14 @@ function faltaAnswer(c: Ctx, folded: string): BankResult | null {
       if (fLibro9) {
         const poolLibro9 = allLines(c).filter((l) => fLibro9(l));
         const mesLibro9 = poolLibro9.filter((l) => l.monthKey === c.key);
-        const usaLibro9 = mesLibro9.length ? mesLibro9 : poolLibro9;
+        /* LIBRO 5 · EL ÚLTIMO MES CON LÍNEAS (2026-12-31): sin líneas
+         * en el mes en curso, la cifra es la del último mes que sí
+         * las trae, no la suma de todos los meses: «de cuánto es la
+         * colegiatura de Daniela» es su cuota del mes (C$1,800), no
+         * el acumulado del libro (C$14,400). Es el diseño que el
+         * acta de la pieza anterior ya declaraba para este respaldo. */
+        const ultimoMesLibro9 = poolLibro9.reduce((m, l) => (l.monthKey > m ? l.monthKey : m), "");
+        const usaLibro9 = mesLibro9.length ? mesLibro9 : poolLibro9.filter((l) => l.monthKey === ultimoMesLibro9);
         if (usaLibro9.length) {
           const totalLibro9 = usaLibro9.reduce((a, l) => a + view(c, l), 0);
           const labelLibro9 = filterMetaOf(fLibro9)?.label ?? usaLibro9[0].concept ?? "";

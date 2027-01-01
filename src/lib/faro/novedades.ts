@@ -79,6 +79,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1165",
+    date: "2026-12-31",
+    level: "menor",
+    clase: "fix",
+    title: {
+      es: "«¿De cuánto es la colegiatura?» y tu deuda total ya dan la cifra correcta",
+      en: "“How much is the tuition?” and your total debt now give the right figure",
+    },
+    points: {
+      es: [
+        "La colegiatura contesta con lo del último mes con líneas, no con lo acumulado de todo el libro, y tu deuda total se sirve también en las formas cortas de la pregunta.",
+      ],
+      en: [
+        "Tuition answers with the last month that has entries, not the whole book's accumulated total, and your total debt is served in the question's short forms too.",
+      ],
+    },
+  },
+  {
     version: "1.3.1164",
     date: "2026-12-31",
     level: "menor",
