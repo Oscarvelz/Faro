@@ -13272,3 +13272,54 @@ mayor sigue sirviendo su línea.
   pruebas con 7 fallos, el conjunto
   parado de siempre, y tipos en
   cero.
+
+
+## 1.3.1161 · 2026-12-31
+
+LA PIEZA DE DICTADOS DEL
+LIBRO 1 (relevo, con cinco
+extensiones).
+
+Tres familias de dictados del
+libro 1 se perdían o nacían mal:
+la lectura del relato dejaba
+fuera formas que el libro sí
+guarda. La cura entra en ask2.ts
+y relato.ts y deja las tres
+familias en cero. Cuenta final
+del paquete, la que vale (su
+primera cuenta quedó corregida
+por el propio relevo y su
+explicación retirada): el libro
+1 entero pasa de 479 a 497 bien
+y de 213 a 206 falsos, con
+remesas y ventas sin moverse, 10
+de 10 y 2 de 2. Extensiones: el
+pago sin amarre del libro 3, 8 de
+9 («le psgue» queda fuera, puerta
+de reparación de verbos); el
+saludo como concepto de
+conversaciones, 7 de 7; asentar
+sin preguntar en los libros 2 y
+mezclado, 7 de 7 en cada uno, y
+5 de 5 en el libro 4. Sonda de
+Canon: el dictado con saludo
+construye el mismo borrador que
+sin saludo, con su concepto, y el
+dictado de remesas sigue
+intacto.
+
+ENMIENDA DE CANON (1.3.1161): la
+pieza importa el tipo Loan desde
+loans.ts, que en su linaje lo
+reexporta; en este árbol Loan
+vive en types.ts. El tipo se toma
+de su casa en relato.ts; ningún
+comportamiento cambia.
+
+- Corrida entera de Canon: 8.114
+  pruebas con 7 fallos, el conjunto
+  parado de siempre; el paso de
+  tipos de la corrida leyó 1 error,
+  el de esta enmienda, y el árbol
+  enmendado cierra tipos en cero.
