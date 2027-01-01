@@ -13481,3 +13481,48 @@ al árbol intacto.
   pruebas con 7 fallos, el conjunto
   parado de siempre, y tipos en
   cero.
+
+## 1.3.1165 · 2026-12-31
+
+LA VERIFICACIÓN CORTA DE
+RESPUESTAS (respuestas-2,
+relevo): la colegiatura del
+libro 5 y la deuda total
+negada del libro 4.
+
+Dos toques dentro de los bloques
+de la pieza de respuestas. La
+colegiatura salía sin la negación
+pero con la cifra equivocada: el
+respaldo de la cesión sumaba todo
+el acumulado del libro (C$14.400)
+contra el diseño que su propia
+acta declaraba; con el toque, las
+4 filas pasan a bien con C$1.800,
+lo del último mes con líneas, y
+son los únicos 4 cambios de clase
+del banco (bien de 257 a 261). La
+deuda total del libro 4: la cura
+anterior ya cubría 6 de 8; las dos
+formas que faltaban («ahi» y
+«dbo») ahora sirven, 8 de 8 bien,
+los únicos 8 cambios del banco
+(bien de 457 a 465). Sobre los
+libros 1, 2 y 3 enteros con el
+árbol final, 0 cambios de clase
+contra la pieza anterior. Su
+batería relacionada cerró idéntica
+(711 pruebas, 711 pases) y su
+chequeo de tipos completo cerró
+en cero en la copia final: esta
+pieza no deja punto de tipos para
+esta cadena.
+
+- Corrida entera de Canon: 8.114
+  pruebas con 7 fallos, el conjunto
+  parado de siempre, y tipos en
+  cero. Un reinicio del entorno
+  mató el primer intento en el
+  trozo 00; la corrida se relanzó
+  entera sobre la misma copia y
+  cerró la cuenta completa.
