@@ -79,6 +79,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1156",
+    date: "2026-12-31",
+    level: "menor",
+    clase: "fix",
+    title: {
+      es: "Escribir «sí» ante una tarjeta pendiente ya confirma como el botón",
+      en: "Typing “yes” at a pending card now confirms like the button",
+    },
+    points: {
+      es: [
+        "Cuando el Asesor te muestra una tarjeta por confirmar, escribir «sí» la asienta igual que tocar Confirmar; antes el «sí» escrito se perdía.",
+      ],
+      en: [
+        "When the Advisor shows you a card to confirm, typing “yes” settles it just like tapping Confirm; before, the typed “yes” was lost.",
+      ],
+    },
+  },
+  {
     version: "1.3.1155",
     date: "2026-12-31",
     level: "menor",

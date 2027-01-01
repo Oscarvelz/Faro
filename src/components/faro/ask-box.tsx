@@ -72,7 +72,7 @@ import { takeTurn } from "@/lib/faro/turns";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronDown, Compass, CreditCard, Flag, History, Hourglass, LogIn, LogOut, Mic, PiggyBank, Scale, Send, Settings, Shield, Sunrise, ThumbsDown, ThumbsUp, Wallet, X } from "lucide-react";
 import { answerBankQuestion, preparaRespuesta, answerFollowUp, bankChips, classifyBankQuestion, convoAfterFollowUp, convoTurnoMuerto, type AskFrame, type BankResult, type ConvoFrame } from "@/lib/faro/ask2";
-import { alPreguntar, aplicarTurno, registrarActoDeTarjeta, sesionVacia, type SesionHilo } from "@/lib/faro/libreta";
+import { alPreguntar, aplicarTurno, esAfirmacion, esNegacion, registrarActoDeTarjeta, sesionVacia, type SesionHilo } from "@/lib/faro/libreta";
 import { pedirCabezas } from "@/lib/faro/cabezas-carga";
 import { conOidos } from "@/lib/faro/oidos-limpios.js";
 import { appendEntry, askRecordOf, entryDateLabel, entryFromResult, latestOfKey } from "@/lib/faro/askrecord";
@@ -146,6 +146,20 @@ function topicForAction(target: string) {
   const byMap = tid ? findTopic(tid) : null;
   if (byMap?.go) return byMap;
   return MANUAL_TOPICS.find((t) => t.go && (t.keys ?? []).includes(target)) ?? null;
+}
+
+/** EL «SÍ» ESCRITO DE LA TARJETA (cura del Chequeo A del libro 1):
+ * la afirmación que vale ante una tarjeta viva de confirmación. Es la
+ * lista de la libreta (esAfirmacion) crecida con las formas que la
+ * persona escribe al confirmar un borrador: la i repetida, el «anotalo»
+ * pegado, el «dale» junto al «sí» en los dos órdenes y la cortesía
+ * «porfa» o «por favor». Solo casa el turno entero: un «sí» dentro de
+ * una frase mayor no confirma nada. La lista de la libreta no se toca:
+ * sirve al flujo del hilo, no a esta puerta. */
+function esAfirmacionTarjeta(raw: string): boolean {
+  if (esAfirmacion(raw)) return true;
+  const f = foldQ(raw).replace(/[.!¡¿?]+$/g, "").trim();
+  return /^(si{2,}|si anotalo|si anotarlo|dale si|si dale|si porfa|si por favor)$/.test(f);
 }
 
 function todayLocal(): string {
@@ -507,6 +521,34 @@ export function AskBox() {
           setResult({ kind: "answer", family: "meta", verdict: renameAskBack(lang), pieces: [], note: null, source: [], lines: 0, rename: { name: null } });
           setPendingNameAsk(true);
         }
+        setText("");
+        return;
+      }
+    }
+    /* EL «SÍ» ESCRITO DE LA TARJETA (cura del Chequeo A del libro 1):
+     * con una tarjeta viva (un relato en borradores, un programa en
+     * horarios o una orden), el turno afirmativo llama la misma
+     * confirmación que el botón de la tarjeta, y el turno negativo
+     * suelta la tarjeta sin asentar. Esta cerca va antes de soltar el
+     * estado pendiente: sin ella, lo escrito caía a la cascada como un
+     * turno nuevo y el borrador se perdía sin asentar. Las
+     * continuaciones de arriba no secuestran estas formas: la del
+     * relato y la del programa solo corren con su tarjeta en «ask», y
+     * la de la orden solo afina con «el de», «la de» o «the one». */
+    if (!pin && (relato?.kind === "drafts" || programa?.kind === "schedules" || orden?.kind === "order")) {
+      if (esAfirmacionTarjeta(clean)) {
+        setAsked(clean);
+        if (relato?.kind === "drafts") confirmRelato();
+        else if (programa?.kind === "schedules") confirmPrograma();
+        else confirmOrden();
+        setText("");
+        return;
+      }
+      if (esNegacion(clean)) {
+        setRelato(null);
+        setPrograma(null);
+        setOrden(null);
+        setAsked(clean);
         setText("");
         return;
       }
