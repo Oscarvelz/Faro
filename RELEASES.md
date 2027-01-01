@@ -13037,3 +13037,41 @@ salida curada línea por línea.
   pruebas con 7 fallos, el conjunto
   parado de siempre, y tipos en
   cero.
+
+## 1.3.1155 · 2026-12-31
+
+LA PIEZA DE «MACH» (Constructor).
+
+La reparación de errores de dedo
+leía «mach» siempre como marzo.
+La cura, dentro de
+repairGateTypos en ask2.ts: con un
+competidor de periodo real o un
+monto dictado delante, «mach» se
+queda como palabra del usuario; sin
+competidor, se repara a «march»
+como antes. Admisión de Canon: el
+árbol del Constructor difiere de
+su base declarada (1.3.1144, ask2
+aae371fa) solo en la pieza, 22
+líneas añadidas y 0 quitadas, y el
+archivo de pruebas nuevo entra con
+su huella (17bc21a4). Su medida:
+batería 3 de 3 y conjuntos de
+fallos nombrados idénticos en las
+dos copias; los tipos no se
+obtuvieron en su entorno y quedan
+a cargo de la cadena de Canon, que
+los cierra en esta corrida. En el
+árbol de Canon la batería de la
+pieza pasa 3 de 3.
+
+- Corrida entera de Canon: 8.114
+  pruebas (las 3 nuevas de la pieza
+  entran en la cuenta) con 7
+  fallos, el conjunto parado de
+  siempre, y tipos en cero. Un
+  reinicio del entorno cortó la
+  corrida en su segundo trozo; se
+  retomó sobre la misma copia con
+  solo los trozos que faltaban.
