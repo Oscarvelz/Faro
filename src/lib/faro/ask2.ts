@@ -46589,8 +46589,33 @@ function classifyBankQuestionBase(raw: string): { isQuestion: boolean; family: B
   const esCorreccionDesplazamiento = restoCorr !== folded && !/\d/.test(restoCorr) && (
     (frasePer !== null && restoCorr.replace(frasePer, " ").replace(/\b(y|and|en|on|the|el|la|in)\b/g, " ").trim() === "")
     || /^(on|en)\s+[a-záéíóúñ]+(\s+[a-záéíóúñ]+)?$/.test(restoCorr));
+  /* PIEZA LIBRO5-PREGUNTA-DICTADO (clase «pregunta leída como
+   * dictado» del acta de la casa del libro 5, 95 filas): la
+   * pregunta sin signo cuya forma el oído de arriba no oía
+   * nacía como dictado y la puerta del relato pedía su monto.
+   * Su forma es cerrada: la palabra de pregunta al frente o
+   * tras la cortesía («en que mes vendi mas», «que dia pague
+   * la luz», «y que compre el 4»), el cuánto o el cuándo
+   * deformados al frente («cnt gaste», «quanto gaste»,
+   * «cutao lleo», «cando pague»), el comparativo de lo ya
+   * hecho sin cifra («vendi mas en octubre o en noviembre»,
+   * «gaste mas que el mes pasado», «me entro mas plata este
+   * mes que en noviembre») y el «ya pagué todo» sin cifra
+   * («ya pague toda la refri», «ya me pago todo doña
+   * chepita»). El dictado verdadero trae su orden de asentar
+   * y su cifra, y ninguna de estas formas: sigue naciendo
+   * como hoy, y la emisión mixta lo sigue partiendo en la
+   * puerta de classifyBankQuestion. */
+  const sinCabeceraPreg = folded.replace(/^((oye|disculpe|disculpa|buenas|mira|fijate|hey|ey|ok|este|digame|a ver|por favor|y)[,\s]+)+/, "");
+  const verboHechoPreg = "(gaste|gste|gate|compre|compe|pague|page|paguue|vendi|gane|entro|llevo|lleo)";
+  const esPreguntaSinSigno =
+    new RegExp(`^(en )?(que|q) (dia |mes |categoria )?${verboHechoPreg}\\b`).test(sinCabeceraPreg)
+    || /^(cnt|quanto|cutao|cando) (gaste|pague|page|lleo|llevo|llego)\b/.test(sinCabeceraPreg)
+    || (!/\d/.test(folded) && /\b(vendi|gaste|gate|gane|entro|compre|pague)\s+mas\b/.test(folded))
+    || (!/\d/.test(folded) && /\bya (me )?(pague|page|pago) (toda|todo)\b/.test(folded));
   const isQuestion = esCorreccionMetrica
     || esCorreccionDesplazamiento
+    || esPreguntaSinSigno
     /* LA FAMILIA DEL RECUERDO DEL HILO (pieza conv-acuses): «qué
      * te dije que gasté hoy» sin signos no trae palabra de
      * pregunta y el relato la tomaba por dictado nuevo; con su

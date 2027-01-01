@@ -79,6 +79,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1180",
+    date: "2027-01-01",
+    level: "menor",
+    clase: "fix",
+    title: {
+      es: "«En qué mes vendí más» ya se oye como pregunta, no como dictado",
+      en: "“Which month did I sell the most” is now heard as a question, not a dictation",
+    },
+    points: {
+      es: [
+        "Una pregunta sin signos como esa nacía como un apunte y el Asesor pedía el monto: ahora la reconoce como pregunta y la contesta.",
+      ],
+      en: [
+        "A question without question marks like that one used to be born as an entry and the Advisor asked for the amount: now it recognizes it as a question and answers it.",
+      ],
+    },
+  },
+  {
     version: "1.3.1179",
     date: "2027-01-01",
     level: "menor",
