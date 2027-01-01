@@ -79,6 +79,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1155",
+    date: "2026-12-31",
+    level: "menor",
+    clase: "fix",
+    title: {
+      es: "«Mach» ya no se confunde con marzo cuando es un gasto",
+      en: "“Mach” is no longer confused with March when it is an expense",
+    },
+    points: {
+      es: [
+        "Si escribes «mach» queriendo decir marzo, el Asesor te sigue entendiendo; y si «mach» es el nombre de un gasto, ya no lo confunde con el mes: pregúntale «¿cuánto gasté en mach este mes?».",
+      ],
+      en: [
+        "If you write “mach” meaning March, the Advisor still understands you; and if “mach” is the name of an expense, it no longer confuses it with the month: ask it “how much did I spend on mach this month?”.",
+      ],
+    },
+  },
+  {
     version: "1.3.1154",
     date: "2026-12-31",
     level: "menor",

@@ -29222,6 +29222,28 @@ export function repairGateTypos(folded: string, protect?: Set<string>, lang?: La
     return `zxq${codeOf(contractions.length - 1)}`;
   });
   const repaired = shielded.replace(/[a-zñ]+/g, (tok) => {
+    /* LA PIEZA DE «MACH» (2026-12-30): LA CERCA ES EL HUECO —
+     * «mach» está a una letra caída de «march» y el reparador
+     * lo volvía marzo en cualquier hueco: «¿cuánto gasté en
+     * mach este mes?» servía marzo, «¿cuánto gasté en mach en
+     * octubre?» servía marzo contra el mes nombrado, y «gasté
+     * 50 en mach» se confirmaba contra el total de marzo. La
+     * clasificación del juez: toda forma atestiguada trae la
+     * errata en el hueco del mes («gasté en mach», «spend in
+     * mach») y ahí la lectura ES la cura; el daño es «mach»
+     * en el hueco del CONCEPTO. La cerca, entonces, es el
+     * hueco: cuando la frase ya trae su período (un mes real
+     * nombrado u otra marca de período) o trae el monto del
+     * dictado delante («gasté 50 en mach»), el hueco del mes
+     * ya está tomado y la reparación calla: «mach» queda como
+     * la palabra que el usuario escribió y la lee la puerta
+     * del concepto, que contesta con honestidad si el libro
+     * no guarda nada con ese nombre. Sin período competidor
+     * y sin monto, la errata se repara como siempre. */
+    if (tok === "mach"
+      && (/\b(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre|january|february|march|april|may|june|july|august|september|october|november|december)\b/.test(shielded)
+        || /\b(este mes|esta semana|el mes pasado|la semana pasada|mes pasado|semana pasada|este ano|hoy|ayer|this month|this week|last month|last week|this year|last year|today|yesterday)\b/.test(shielded)
+        || /\$?\s?\d[\d.,]*\s+(en|on)\s+mach\b/.test(shielded))) return tok;
     /* OLA 67 · LA REPARACIÓN NO TOCA NOMBRES: la primera corrida
      * reparaba también lo que no era errata — «Ana» se volvía
      * «gana», «Carlos» se volvía «caros» y «set aside» se volvía
