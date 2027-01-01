@@ -79,6 +79,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1174",
+    date: "2027-01-01",
+    level: "menor",
+    clase: "fix",
+    title: {
+      es: "Un mes antes de que empiece tu libro ya no contesta «$0»",
+      en: "A month before your book starts no longer answers “$0”",
+    },
+    points: {
+      es: [
+        "Pregunta por un mes y luego «¿y el mes anterior?», cayendo antes del primer mes de tu libro: el Asesor te dice que el libro no llega hasta allá, en vez de darte un total en cero como si no hubiera nada.",
+      ],
+      en: [
+        "Ask about a month and then “and the month before?”, landing before your book's first month: the Advisor tells you the book doesn't reach back that far, instead of giving you a zero total as if there were nothing.",
+      ],
+    },
+  },
+  {
     version: "1.3.1173",
     date: "2027-01-01",
     level: "menor",

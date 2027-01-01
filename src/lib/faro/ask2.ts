@@ -27816,6 +27816,31 @@ function desplazarPeriod(c: Ctx, f: Extract<AskFrame, { kind: "period1" }>, excl
   // neto y la resta se nombra: el marco, su horquilla y la cifra
   // cuentan la misma historia.
   const ex: AskFrameExclusion | null = exclF ? { folded: exclF.folded, display: exclF.display } : f.exclusion ?? null;
+  /* EL MES ANTES DEL LIBRO NO ES UN CERO (ley 22): el desplazamiento
+   * a un mes anterior al primer mes del libro servía su total como
+   * «gastaste $0 — de 0 líneas», como si el libro lo cubriera y no
+   * hubiera nada. La puerta fría ya declara ese alcance (POD 3); el
+   * seguimiento lo declara igual: de ese tiempo el libro no guarda
+   * nada, y eso se dice, no se suma. Solo manda el destino anterior
+   * al primer mes: el mes interior sin líneas, el mes en curso y el
+   * mes futuro siguen el camino de siempre. El marco queda en el
+   * mes pedido, con total cero, como en todo desplazamiento. */
+  {
+    const bookKeysD = Object.keys(c.state.months).sort();
+    const firstKD = bookKeysD[0];
+    if (firstKD && nk < firstKD) {
+      const mD = Number(nk.slice(5, 7)) - 1;
+      const labelD = c.lang === "en" ? `${MONTHS_EN_F[mD]} ${nk.slice(0, 4)}` : `${MONTHS_ES_F[mD]} de ${nk.slice(0, 4)}`;
+      const mF = Number(firstKD.slice(5, 7)) - 1;
+      const labelF = c.lang === "en" ? `${MONTHS_EN_F[mF]} ${firstKD.slice(0, 4)}` : `${MONTHS_ES_F[mF]} de ${firstKD.slice(0, 4)}`;
+      const nfD: AskFrame = { kind: "period1", period, income: f.income, filter: f.filter, total: 0, exclusion: ex };
+      return {
+        kind: "answer", family: "historia",
+        verdict: L(c.lang, `Siguiendo tu pregunta — tu libro no guarda nada de ${labelD}: empieza en ${labelF}. No es que la cifra sea cero — es que el libro no llega hasta allá, y no te invento un total de un tiempo que no registra.`, `Following your question — your book holds nothing from ${labelD}: it starts in ${labelF}. It's not that the figure is zero — the book doesn't reach back that far, and I won't invent a total for a time it doesn't record.`),
+        pieces: [], note: null, source: ["libros.lineas", "historial.stream"], lines: 0, frame: nfD,
+      };
+    }
+  }
   const { total, lines, exclTotal, cuotaTotal, abonoTotal, crudo } = historiaPool(c, period, f.income, fn, exclF ? exclF.fn : frameExclusionFn(c, f.exclusion, frameTiePool(c, { ...f, period })));
   /* PUENTE DE LENGUA · RESIDUAL DE LA CIFRA CONVERTIDA
    * (2026-12-31): el desplazamiento servía la vista
