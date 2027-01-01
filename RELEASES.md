@@ -14167,3 +14167,62 @@ para la cadena de Canon.
   pruebas con 7 fallos, el conjunto
   parado de siempre, y tipos en
   cero.
+
+## 1.3.1178 · 2027-01-01
+
+LA PIEZA S1 DE SALDOS
+(relevo, libro de
+superficie).
+
+El saldo de una cuenta se leía
+como un gasto en cero. Su
+medida sobre la zona entera de
+saldos, 260 turnos con el juez
+del paquete en las dos copias:
+la familia de 180 turnos pasa
+de 97 falsos y 0 bien a 1 falso
+y 117 bien (saldo en un mes
+nombrado 0 a 31 bien, cambio de
+Banpro 0 a 68, cambio de Wells
+Fargo 0 a 18); de las 260
+salidas cambian 118 y todas
+están dentro de la familia. La
+casa nueva sirve el saldo en la
+moneda de la cuenta con voz de
+tenencia y el cambio entre dos
+puntos con voz de cambio, y la
+voz de gasto cierra la puerta.
+La vecina cual_mas queda
+idéntica en las dos copias, su
+R47 es otro frente, y la queda
+S2 se queda en su casa, guardada
+como vecina en la sonda. Límite
+con nombre: 1 falso, «este
+cuanto e ahorrado en wells
+fargo desde septiembre nada
+mas», lo toma la familia de la
+tasa de ahorro antes que esta
+casa, idéntico en las dos
+copias; moverlo tocaría la
+puerta de otra familia y así
+queda asentado. Las formas donde
+la cuenta no se resuelve por su
+nombre quedan como estaban, sin
+falso nuevo. Su batería cerró
+idéntica por trozos en las dos
+copias, con las muertes de
+ambiente adjudicadas por nombre,
+y los tipos murieron 137 en las
+dos, en los términos de sus
+hermanas para la cadena de
+Canon. Composición de Canon: un
+hunk aplicó limpio y el bloque
+nuevo entró en su ancla, antes
+de ahorrosAnswer, con el
+contexto rehecho sobre el árbol
+vivo.
+
+- Corrida entera de Canon: 8.114
+  pruebas con 7 fallos, el conjunto
+  parado de siempre, y tipos en
+  cero.
