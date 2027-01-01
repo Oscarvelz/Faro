@@ -13603,3 +13603,39 @@ tasa y uso y no se tocó.
   pruebas con 7 fallos, el conjunto
   parado de siempre, y tipos en
   cero.
+
+## 1.3.1168 · 2027-01-01
+
+LA PIEZA DE LA DEUDA
+SERVIDA SOLO CONVERTIDA
+(relevo, libro adversario,
+leyes 39 y 41).
+
+La deuda se servía solo en su
+cifra convertida, sin la cifra de
+origen en su moneda. La cura
+viste primero la cifra de origen
+en las dos puertas: la deuda con
+la persona nombrada y el total de
+las tarjetas, cada tarjeta en su
+moneda y el total convertido con
+la tasa declarada. Medida sobre
+216 hilos y 295 turnos: Tío Rafa
+43 de 43 solo convertida antes y
+43 de 43 bien después; el total
+de tarjetas 23 de 23 bien, y la
+forma corta de la misma puerta
+curada en el mismo paquete. Los
+vecinos no se mueven en 200
+turnos, y el cruce con el frente
+del colectivo queda declarado:
+las 20 filas de «las dos
+tarjetas» salen idénticas antes y
+después, porque ese frente es la
+puerta y este era la moneda de lo
+servido.
+
+- Corrida entera de Canon: 8.114
+  pruebas con 7 fallos, el conjunto
+  parado de siempre, y tipos en
+  cero.
