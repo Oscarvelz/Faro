@@ -79,6 +79,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1175",
+    date: "2027-01-01",
+    level: "menor",
+    clase: "fix",
+    title: {
+      es: "«¿Cuál fue mi gasto más grande en enero?» ya contesta con la línea mayor",
+      en: "“What was my biggest expense in January?” now answers with the biggest line",
+    },
+    points: {
+      es: [
+        "Esa pregunta con mes nombrado quedaba sin respuesta o solo daba la categoría; ahora contesta con la línea más grande de ese mes, y «¿y el segundo?» sigue con el segundo puesto.",
+      ],
+      en: [
+        "That question with a named month went unanswered or only gave the category; now it answers with that month's biggest line, and “and the second?” follows with the runner-up.",
+      ],
+    },
+  },
+  {
     version: "1.3.1174",
     date: "2027-01-01",
     level: "menor",

@@ -28409,6 +28409,78 @@ export function answerFollowUp(
     if (w877 && !(frame.kind === "period1" && frame.filter)) return answerSingle(state, key, lang, names, w877, parseCtx, today);
     return null;
   }
+  /* FAMILIA 1 DEL SEGUNDO EXAMEN · LA PUERTA SIN MARCO (relevo,
+   * 2026-12-31): la cura del gasto mayor de la pieza principal
+   * entró por la puerta principal, y esta puerta seguía dando la
+   * categoría mayor para la misma frase: su lectura de
+   * descomponer (el bloque de abajo, el asiento de la cura de
+   * enero de la 1.3.1142) sirve «¿en qué gasté más en enero?»
+   * con la categoría de ese mes, y las formas con ancla o largas
+   * caían en silencio en esta puerta. La forma de la familia se
+   * iguala aquí, en esta puerta y en ningún otro punto: se
+   * compone la pregunta canónica de extremos con el período que
+   * la frase trae (mes nombrado, este mes, mes pasado, o sin
+   * período, que en extremos es todo el historial) y la sirve la
+   * lectura de extremos de la casa, la misma que sirve bien las
+   * formas de «cuál» por la puerta principal. Lo que la cura de
+   * enero asentó en el bloque de abajo no se toca: ese bloque
+   * sigue palabra por palabra para todas las demás formas que
+   * sirve (el desglose, «se me fue», «dónde se fue», la forma
+   * del menor), y su guarda de mes nombrado sigue mandando en
+   * ellas. No entra la categoría nombrada, que es otra pregunta
+   * y en esta puerta se sigue absteniendo como hoy, ni el
+   * modismo de «se me va / se me fue», ni la comparación de dos
+   * conceptos nombrados («…en X o en Y…»), que son de sus
+   * lecturas. Si la piscina del período está vacía, extremos
+   * calla y esta puerta se abstiene: no cae al desglose.
+   * LA FORMA DESNUDA SIN PERÍODO QUEDA FUERA, DECLARADO: «¿en
+   * qué gasté más?» y "what did I spend the most on?" sin
+   * período están clavadas en esta puerta por dos cercas de la
+   * casa: captura380 (la trampa L-S1: en caja fresca esa frase
+   * es la lectura sola de este mes, sin comparación inventada)
+   * y h9-corta (la forma corta de H9 sobre la misma lectura).
+   * Una cerca no se edita desde una cura: esas dos formas
+   * siguen en el bloque de abajo, palabra por palabra, y su
+   * igualación a la línea mayor queda como resto declarado de
+   * esta pieza, a la espera de que la casa mueva la cerca. Las
+   * formas con el verbo de gastar CON período sí entran, y las
+   * de «cuál / biggest» entran también sin período, porque la
+   * puerta principal las sirve de todo el historial y ninguna
+   * cerca las clava en esta puerta. */
+  {
+    const mesNomSm0 = /\b(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre|january|february|march|april|may|june|july|august|september|october|november|december)\b/.test(folded);
+    const conPeriodoSm = mesNomSm0 || /\b(?:este mes|mes pasado|this month|last month)\b/.test(folded);
+    const formaGMsm = ((/\ben que gaste mas\b/.test(folded)
+      || /\bwhat did i spend (?:the )?most(?: on)?\b/.test(folded)
+      || /\bspend the most on\b/.test(folded)) ? conPeriodoSm : false)
+      || /\bcual (?:fue|es) (?:el |la |mi )?mayor gasto\b/.test(folded)
+      || /\bwhat (?:was|is) my biggest expense\b/.test(folded);
+    const pasaGMsm = formaGMsm
+      && !/\b(?:categoria|categorias|category|categories)\b/.test(folded)
+      && !/\bse me (?:va|fue|van|fueron|ha ido)\b/.test(folded)
+      && !/(?:en|on) [a-záéíóúñ ]{2,30} (?:o|or) (?:en|on) /.test(folded);
+    if (pasaGMsm) {
+      const mesNomSm = folded.match(/\b(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre|january|february|march|april|may|june|july|august|september|october|november|december)\b/);
+      const canonSm = lang === "es"
+        ? `cual fue mi mayor gasto${mesNomSm ? ` en ${mesNomSm[1]}` : /\bmes pasado\b/.test(folded) ? " el mes pasado" : /\beste mes\b/.test(folded) ? " este mes" : ""}`
+        : `what was my biggest expense${mesNomSm ? ` in ${mesNomSm[1]}` : /\blast month\b/.test(folded) ? " last month" : /\bthis month\b/.test(folded) ? " this month" : ""}`;
+      const rGMsm = extremosAnswer(c, canonSm);
+      /* EL SEGUNDO PUESTO TRAS ESTA FORMA (captura861, la
+       * devolución de Canon sobre la primera entrega): la
+       * cadena «¿en qué gasté más este mes? | ¿Y el segundo?»
+       * se servía porque la respuesta de esta puerta traía su
+       * marco de conversación consigo; extremos, llamado a
+       * mano, lo devuelve vacío y el segundo puesto caía en
+       * «unknown». La respuesta sale con el marco que la
+       * costura de la casa construye para una respuesta sin
+       * marco previo, el mismo que el banco cuelga de su
+       * respuesta de extremos: la familia, las piezas y el
+       * período quedan citados, y el seguimiento del segundo
+       * puesto corre sobre ellos. */
+      if (rGMsm && rGMsm.kind === "answer") return { ...rGMsm, convo: buildConvoFrame(state, key, names, raw, today, rGMsm) };
+      return rGMsm;
+    }
+  }
   // Sin marco (L-S1): la lectura sola de descomponer, corta y elíptica.
   if (RE_DECOMP_F.test(folded) && words <= 7 && !RE_ANCHOR_F.test(folded)) {
     /* DEFECTO 8 (2026-12-30): la lista de anclas no trae los meses
