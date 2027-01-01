@@ -13639,3 +13639,45 @@ servido.
   pruebas con 7 fallos, el conjunto
   parado de siempre, y tipos en
   cero.
+
+
+## 1.3.1169 · 2027-01-01
+
+LA PIEZA DE «LAS DOS
+TARJETAS» (relevo, libro
+adversario, familia A2).
+
+La pregunta por las dos tarjetas
+juntas no tenía puerta: sus 28
+falsos servían otra cosa. La cura
+trae la función del colectivo
+antes de la cerca del sujeto
+nombrado, y las 28 sirven el
+conjunto: deuda de $272,79 y
+mínimos de $35,92, cada tarjeta
+en su moneda y el total en
+dólares como la parte mayor, con
+la tasa del libro declarada; 10
+filas más de la misma intención
+de mínimos mejoran con la misma
+puerta, declarado en su acta. Los
+vecinos no se mueven en las 94
+filas restantes, y el cruce con
+la ley 41 queda declarado: el
+total genérico no cambia en
+ninguna fila, que ese es el
+frente de la moneda del total.
+Su sub-batería de la superficie
+tocada cerró idéntica (757 pases
+en cada copia, los mismos 7
+fallos). La medida de la familia
+se hizo sobre la selección de 84
+hilos y 136 turnos porque la
+corrida del libro entero murió
+dos veces por memoria en su caja,
+declarado en su acta.
+
+- Corrida entera de Canon: 8.114
+  pruebas con 7 fallos, el conjunto
+  parado de siempre, y tipos en
+  cero.
