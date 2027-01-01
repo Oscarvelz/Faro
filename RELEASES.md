@@ -13221,3 +13221,54 @@ en la cola.
   pruebas con 7 fallos, el conjunto
   parado de siempre, y tipos en
   cero.
+
+## 1.3.1160 · 2026-12-31
+
+LA PIEZA DE «QUÉ CATEGORÍA
+SUBIÓ» (relevo, libro mezclado
+y extensión del libro 4).
+
+«¿Qué categoría subió más de
+octubre a noviembre?» caía en la
+puerta de la categoría mayor de
+un mes, y su hermana «¿en qué
+gasté más en noviembre que en
+octubre?» caía al dictado sin
+monto. La cura reconoce la forma
+con tolerancia (meses y palabras
+clave a una letra, en las dos
+lenguas) y la rehace en su forma
+canónica para la puerta de
+que-cambio, que ya la sirve bien;
+la pregunta gana su marca en el
+clasificador, el seguimiento
+completa el período aun con
+muletilla de cierre, y la rama de
+comparación de tramos deja de
+abrirse con «mes pasado» a secas,
+que es la pregunta de ese mes.
+Medida del relevo: la familia
+del libro mezclado pasa de 3 de
+28 a 28 de 28, juzgada contra la
+clave (Transporte en la mitad A,
+Alimentos en la B), y en el libro
+4 los 5 seguimientos dejan la
+comparación de tramos. Dos de
+ellos quedan a medias solo por el
+aviso de la ley 9, que es la
+familia de la queda, no esta
+pieza. Composición de Canon: la
+condición de la rama conserva la
+exclusión de la pieza del gasto
+mayor, que en el árbol del relevo
+aún no estaba. Sonda de Canon:
+la comparación de los dos meses
+sirve («Remesas», de $150 a
+$730), «el mes pasado» a secas
+sirve el mes completo, y el gasto
+mayor sigue sirviendo su línea.
+
+- Corrida entera de Canon: 8.114
+  pruebas con 7 fallos, el conjunto
+  parado de siempre, y tipos en
+  cero.
