@@ -918,10 +918,33 @@ function remesaLlegadaClause(
   }] };
 }
 
+/* PUENTE DE LENGUA · LIBROS 2, 4 Y 7 (2026-12-30): EL
+ * DICTADO ARCHIVA EN LA LENGUA DEL LIBRO — «eché 40 de
+ * gasolina» sobre un libro que guarda «Gas» asentaba un
+ * concepto nuevo «Gasolina» junto al del libro, y la
+ * pregunta que seguía sumaba solo lo nuevo ($40 contra los
+ * $319.50 del libro). Los pares medidos, en las dos
+ * direcciones, y la forma sin separadores de un nombre con
+ * guiones («heb» por «H-E-B»): solo archivan al ciudadano
+ * del puente cuando ese ciudadano vive en el índice; el
+ * nombre exacto del libro, arriba, siempre manda primero. */
+const FILE_BRIDGE: [string, string][] = [
+  ["gasolina", "gas"], ["gas", "gasolina"],
+  ["cafe", "coffee"], ["coffee", "cafe"],
+  ["diseno", "freelance design"], ["trabajos de diseno", "freelance design"], ["trabajo de diseno", "freelance design"],
+  ["lavar el carro", "car wash"], ["lavar carro", "car wash"], ["lavado del carro", "car wash"],
+];
 function fileConcept(residual: string, idx: Map<string, Filing>): Filing {
   const f = foldQ(residual);
   const direct = idx.get(f);
   if (direct) return direct;
+  for (const [de, a] of FILE_BRIDGE) {
+    if (f.trim() === de) { const hit = idx.get(a); if (hit) return hit; }
+  }
+  for (const [k, v] of idx) {
+    const junto = k.replace(/[^a-z0-9]+/g, "");
+    if (junto.length >= 3 && junto !== k && f.trim() === junto) return v;
+  }
   let best: Filing | null = null;
   let bestLen = 0;
   for (const [k, v] of idx) {

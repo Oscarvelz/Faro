@@ -2578,15 +2578,15 @@ function yaPagueAnswer(c: Ctx, folded: string): BankResult {
   const personWordsOf = (l: Line): string => {
     const w: string[] = [];
     for (const tok of foldQ(l.concept).split(/[^a-z0-9]+/)) {
-      const alts = KIN_BRIDGE[tok];
-      if (alts) w.push(tok, ...alts);
+      const alts = kinBridgeAlts(tok);
+      if (alts.length) w.push(tok, ...alts);
     }
     const rp = (c.state.remitPeople ?? []).find((p) => p.id === l.to);
     if (rp) {
       const f = foldQ(rp.name);
       w.push(f);
-      const alts = KIN_BRIDGE[f.split(/\s+/)[0]];
-      if (alts) w.push(...alts);
+      const alts = kinBridgeAlts(f.split(/\s+/)[0]);
+      if (alts.length) w.push(...alts);
     }
     return w.join(" ");
   };
@@ -2892,8 +2892,8 @@ function remitPersonOf(c: Ctx, folded: string) {
     // DESPUÉS de la cadena if/else-if de arriba, no entre sus
     // ramas: intercalarla rompía la rama de las dos letras de la
     // Ola 30, medido en el puerto.)
-    const kinAltsP5 = KIN_BRIDGE[f];
-    if (kinAltsP5) for (const a of kinAltsP5) if (wholeAt(a)) consider(p, a.length);
+    const kinAltsP5 = kinBridgeAlts(f);
+    for (const a of kinAltsP5) if (wholeAt(a)) consider(p, a.length);
   }
   if (best) return (best as { person: (typeof people)[number] }).person;
   const loose = people.find((p) => foldQ(p.name).split(/\s+/).some((w) => w.length >= 3 && wholeAt(w)));
@@ -2919,8 +2919,8 @@ function remitPersonOf(c: Ctx, folded: string) {
   for (const p of virtuals) {
     const f = foldQ(p.name).trim();
     if (f.length >= 3 && wholeAt(f)) vconsider(p, f.length);
-    const kinAlts723 = KIN_BRIDGE[f];
-    if (kinAlts723) for (const a of kinAlts723) if (wholeAt(a)) vconsider(p, a.length);
+    const kinAlts723 = kinBridgeAlts(f);
+    for (const a of kinAlts723) if (wholeAt(a)) vconsider(p, a.length);
   }
   if (vbest) return (vbest as { person: (typeof people)[number] }).person;
   return virtuals.find((p) => foldQ(p.name).split(/\s+/).some((w) => w.length >= 3 && wholeAt(w)));
@@ -5890,6 +5890,19 @@ function filterHitOf(c: Ctx, folded: string): { fn: (l: Line) => boolean; desc: 
   for (const l of allLines(c)) {
     if (l.concept) consider(l.concept, { fn: (x) => x.concept === l.concept, desc: null });
   }
+  /* PUENTE DE LENGUA · LIBRO 4 (2026-12-30): EL NOMBRE CON
+   * GUIONES SE DICE JUNTO — la tienda del libro se llama
+   * «H-E-B» y la pregunta dice «heb»: el nombre plegado
+   * («h-e-b») jamás casa la palabra dicha como palabra
+   * entera. Cada concepto se registra también con su forma
+   * sin separadores cuando esa forma tiene 3 o más letras y
+   * difiere del nombre: «heb» encuentra a «H-E-B» (US$104.35
+   * en diciembre) sin tocar a quien se llame igual junto. */
+  for (const l of allLines(c)) {
+    if (!l.concept) continue;
+    const junto = foldQ(l.concept).replace(/[^a-z0-9]+/g, "");
+    if (junto.length >= 3 && junto !== foldQ(l.concept).trim()) consider(junto, { fn: (x) => x.concept === l.concept, desc: null });
+  }
   /* CORTE LECTURA (el puente de lenguas en los conceptos,
    * fallo 20): el concepto libre no trae nombrador bilingüe —
    * vive en la lengua en que se anotó. La tabla trae los pares
@@ -5911,6 +5924,21 @@ function filterHitOf(c: Ctx, folded: string): { fn: (l: Line) => boolean; desc: 
       ["rent", "renta"], ["sales", "ventas"], ["loan", "prestamo"], ["car", "carro"],
       ["insurance", "seguro"], ["school", "escuela"], ["market", "mercado"], ["water", "agua"],
       ["phone", "telefono"], ["pone", "telefono"], ["salary", "salario"],
+      /* PUENTE DE LENGUA · LIBROS 2, 4 Y 7 (2026-12-30): los
+       * pares que esos libros midieron y la tabla no traía —
+       * «cafe» contra el concepto «Coffee» (C$280 en noviembre
+       * y C$150 en diciembre del libro 2; el libro 7, igual),
+       * «gasolina» contra el concepto «Gas» ($319.50 del
+       * libro 7), el concepto compuesto «Freelance design»
+       * por su nombre llano y por su frase («diseno»,
+       * «trabajos de diseno»: US$640 en diciembre y US$1,430
+       * en noviembre del libro 2) y «Car wash» por su frase
+       * («lavar el carro»: US$15 del libro 4). La guarda de
+       * siempre manda: el par solo se ofrece cuando el lado
+       * dicho no vive ya como concepto propio. */
+      ["cafe", "coffee"], ["gasolina", "gas"],
+      ["diseno", "freelance design"], ["trabajos de diseno", "freelance design"], ["trabajo de diseno", "freelance design"],
+      ["lavar el carro", "car wash"], ["lavar carro", "car wash"], ["lavado del carro", "car wash"], ["lavado de carro", "car wash"],
     ];
     const conceptosVivos = new Map<string, string>();
     for (const l of allLines(c)) if (l.concept) conceptosVivos.set(foldQ(l.concept).trim(), l.concept);
@@ -7071,7 +7099,7 @@ function historiaAnswer(c: Ctx, folded: string, aporteLabel?: string): BankResul
   // de un concepto de ingreso. Solo el presente perfecto
   // entra por esta línea; el pluscuamperfecto es de la
   // pieza vecina de arriba.
-  const income = /entr(o|ó|aron|ando|adas?|ados?|é|aste)|entreg(ó|aron|adas?|ados?|ando)|ingres|recibi|gana|gano|gane|cobr|depositaron|me pagaron|me habian? pagado|nos habian? pagado|had (i |we )?(already )?been paid|i had (already )?been paid|me han pagado|nos han pagado|have (i |we )?(already )?been paid|cuanto recibo|salario|sueldo|earned|came in|collect|salary|wage|receiv|get paid|got paid|\bearn|aporto|aportaron|trajo|trajeron|brought/.test(folded);
+  let income = /entr(o|ó|aron|ando|adas?|ados?|é|aste)|entreg(ó|aron|adas?|ados?|ando)|ingres|recibi|gana|gano|gane|cobr|depositaron|me pagaron|me habian? pagado|nos habian? pagado|had (i |we )?(already )?been paid|i had (already )?been paid|me han pagado|nos han pagado|have (i |we )?(already )?been paid|cuanto recibo|salario|sueldo|earned|came in|collect|salary|wage|receiv|get paid|got paid|\bearn|aporto|aportaron|trajo|trajeron|brought/.test(folded);
   // OLA 35 (C35-1): la alberca del período y la dirección, sin
   // filtro — el desempate del ciudadano (citizenByName) la consulta
   // para no atar a un homónimo que en este período no excluye nada.
@@ -7180,6 +7208,22 @@ function historiaAnswer(c: Ctx, folded: string, aporteLabel?: string): BankResul
   const union74 = citizensUnion74(c, foldedClean);
   const useUnion = !!union74 && (!filter || !/(tarjeta|efectivo|compras|suscripciones|card|cash|purchases|subscriptions)/.test(foldedClean));
   const effFilter = useUnion && union74 ? union74.fn : filter;
+  /* PUENTE DE LENGUA · LIBRO 2 (2026-12-30): EL LADO LO DICE
+   * EL LIBRO CUANDO LA FRASE NO TRAE VERBO DE DIRECCIÓN —
+   * «cuanto llevo de los trabajos de diseño» y «cuanto e
+   * sacado de diseño» no traen verbo de ingreso de la tabla,
+   * y con el concepto ya resuelto por el puente («Freelance
+   * design») la historia sumaba el lado del gasto: $0, un
+   * «no hay» sobre lo que el libro sí guarda. Si el filtro
+   * resuelto, en este periodo, solo toca líneas de ingreso,
+   * la dirección es la del libro y se sirve ese lado (los
+   * US$640 de diciembre y los US$1,430 de noviembre). Un
+   * filtro con gasto en el periodo no se mueve, y sin filtro
+   * la dirección sigue siendo la de los verbos. */
+  if (!income && effFilter && !useUnion) {
+    const tocadas = allLines(c).filter((l) => inPeriod(c, l, p) && effFilter(l));
+    if (tocadas.length && tocadas.every((l) => l.kind.startsWith("income"))) income = true;
+  }
   /* HUECO H10 (libro ×10, fallado por el comandante,
    * 2026-12-24): el nombre repetido no se resuelve en
    * silencio. Si el ciudadano resuelto tiene un homónimo en
@@ -7860,10 +7904,25 @@ const KIN_BRIDGE: Record<string, string[]> = {
   hija: ["daughter"], hijo: ["son"],
   esposa: ["wife"], esposo: ["husband"],
 };
+/* PUENTE DE LENGUA · LIBROS 2 Y 4 (2026-12-30): EL PUENTE DE
+ * PARENTESCO CORRE EN LOS DOS SENTIDOS — la casa solo lo
+ * registraba del nombre español del libro a la pregunta en
+ * inglés (mama → mom), y el libro que guarda «Remittance to
+ * Dad» o «Remittance to Mom» con la pregunta en español
+ * («cuanto le mande a mi papa», «a mi mama») recibía «no sé
+ * quién es»: el nombre del libro ES la palabra inglesa del
+ * puente y la pregunta trae su llave española. Las formas de
+ * una palabra salen de una sola fuente: las suyas de la tabla
+ * y, si la palabra es el VALOR de otra llave, esa llave. */
+function kinBridgeAlts(f: string): string[] {
+  const out = new Set<string>(KIN_BRIDGE[f] ?? []);
+  for (const [k, vs] of Object.entries(KIN_BRIDGE)) if (vs.includes(f)) out.add(k);
+  return [...out];
+}
 function personNamedIn(folded: string, name: string): boolean {
   const f = foldQ(name).trim();
   if (f.length >= 3 && new RegExp(`(^|[^a-z0-9])${f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-z0-9]|$)`).test(folded)) return true;
-  const alts = KIN_BRIDGE[f];
+  const alts = kinBridgeAlts(f);
   if (alts && alts.some((a) => new RegExp(`(^|[^a-z0-9])${a}([^a-z0-9]|$)`).test(folded))) return true;
   /* OLA 67 · EL NOMBRE TAMBIÉN AGUANTA SU ERRATA: la reparación
    * global no puede tocar «Caros» (es una palabra de puerta: el
@@ -27883,8 +27942,8 @@ function framePersonHit(state: LedgerState, folded: string, today = ""): FramePe
      * primer token, «Tía Rosa»), y la forma que viaja es la
      * dicha ("dad"), que las familias ya saben oír. */
     for (const key of [f, first]) {
-      const alts = KIN_BRIDGE[key];
-      if (alts) for (const a of alts) if (wholeWordIn(folded, a)) consider(a, f);
+      const alts = kinBridgeAlts(key);
+      for (const a of alts) if (wholeWordIn(folded, a)) consider(a, f);
     }
   }
   return best ? { form: (best as { form: string }).form, full: (best as { full: string }).full } : null;
@@ -35753,6 +35812,20 @@ function lecTotalVendido(c: Ctx, folded: string): BankResult | null {
 }
 function lecHijaTotalFuente(c: Ctx, folded: string, convo?: ConvoFrame | null): BankResult | null {
   if (!convo?.question) return null;
+  /* PUENTE DE LENGUA · LIBRO 2 (2026-12-30): LA MADRE DE
+   * REMESA CON PERSONA NO ES UNA FUENTE DE INGRESO — tras
+   * «cuanto fue la remesa a mi papa en noviembre», el
+   * seguimiento «y en total» caía en esta puerta, que lee
+   * «remesa» como dinero RECIBIDO y negaba el ingreso que
+   * nadie pidió («no tienes anotado ningún ingreso de la
+   * remesa»), cuando la madre pregunta por lo ENVIADO a una
+   * persona y su total es el de la familia de remesas. Si la
+   * madre nombra remesa y una persona del registro (por el
+   * puente, en cualquier lengua) y la hija pide el total,
+   * el total lo sirve la propia familia de remesas sobre la
+   * madre, no esta puerta. */
+  const madreTotal = foldQ(convo.question);
+  if (/(remesa|remesas|remittance|remittances)/.test(madreTotal) && remitPersonWordOf(madreTotal) && /(en total|in total|total)/.test(folded)) return remesasAnswer(c, madreTotal);
   const f = fuenteSinSuelo(c, foldQ(convo.question));
   if (!f) return null;
   if (!formaTotalRecibido(folded, f.clave)) return null;

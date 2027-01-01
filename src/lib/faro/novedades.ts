@@ -79,6 +79,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1162",
+    date: "2026-12-31",
+    level: "menor",
+    clase: "fix",
+    title: {
+      es: "El Asesor halla lo anotado en la otra lengua",
+      en: "The Advisor finds what was recorded in the other language",
+    },
+    points: {
+      es: [
+        "Si tu libro guarda «Gas» y preguntas por «gasolina», o guarda «Coffee» y preguntas por «café», el Asesor halla la misma anotación; antes decía que no había nada.",
+      ],
+      en: [
+        "If your book keeps “Gas” and you ask about “gasolina”, or keeps “Coffee” and you ask about “café”, the Advisor finds the same entry; before, it said there was nothing.",
+      ],
+    },
+  },
+  {
     version: "1.3.1161",
     date: "2026-12-31",
     level: "menor",
