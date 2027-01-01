@@ -79,6 +79,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1161",
+    date: "2026-12-31",
+    level: "menor",
+    clase: "fix",
+    title: {
+      es: "Dictar un gasto con saludo o con rodeos ya lo anota igual",
+      en: "Dictating an expense with a greeting or roundabout wording now records it the same",
+    },
+    points: {
+      es: [
+        "Dicta «buenas, gasté 200 en comida» y el Asesor anota el gasto con su concepto, como sin el saludo; antes el saludo se quedaba como concepto.",
+      ],
+      en: [
+        "Dictate “hi, I spent 200 on food” and the Advisor records the expense with its concept, same as without the greeting; before, the greeting stuck as the concept.",
+      ],
+    },
+  },
+  {
     version: "1.3.1160",
     date: "2026-12-31",
     level: "menor",

@@ -6383,7 +6383,13 @@ const STRAY_STOP = new Set(["mes", "ano", "semana", "dia", "dias", "total", "eso
    * cuando la moneda es la UNIDAD de las líneas, no una
    * cosa anotada: con la palabra parada, la suma del mes
    * se sirve entera. */
-  "dolares", "dollar", "dollars", "cordobas", "pesos", "euros", "euro", "moneda", "monedas", "currency", "centavos", "cents"]);
+  "dolares", "dollar", "dollars", "cordobas", "pesos", "euros", "euro", "moneda", "monedas", "currency", "centavos", "cents",
+  /* PIEZA LIBRO1-DICTADOS (familia 11 del acta de la casa): las
+   * muletillas y cortesías conocidas tampoco son un ciudadano
+   * ausente: «de verdad», «porfa», «mijo», «pues» o «jaja» al
+   * final de la pregunta no nombran ningún nombre del libro, y
+   * la palabra suelta no se extrae de ellas. */
+  "verdad", "porfa", "porfavor", "mijo", "mija", "bro", "pues", "jaja", "jeje", "oye", "ey", "realidad", "serio", "please", "thanks"]);
 
 /** OLA 12 — LA HONESTIDAD DEL FILTRO: la palabra que la pregunta pone
  * en forma de filtro («en comida», «de juguetes») y que no casa con
@@ -6412,6 +6418,76 @@ function strayFilterWord(c: Ctx, folded: string, skip?: ReadonlySet<string>): st
     }
   }
   return null;
+}
+
+/* PIEZA LIBRO1-DICTADOS (familia 11 del acta de la casa): la
+ * palabra suelta que es DEFORMACIÓN de un nombre del libro casa
+ * con ese nombre («gasiosas» por «Gaseosas»): antes de declarar
+ * la ausencia, la palabra se mide contra los conceptos, las
+ * categorías y las subcategorías del libro con las fuerzas de
+ * la casa (suena igual, un cambio de sitio, una letra caída o
+ * de más). Solo manda un ganador único en la fuerza mayor; el
+ * empate honesto no casa con nada y la ausencia se nombra como
+ * siempre. */
+function strayDeformCitizen(c: Ctx, word: string): { display: string; fn: (l: Line) => boolean } | null {
+  const w = foldQ(word).trim();
+  if (w.length < 4 || /\s/.test(w)) return null;
+  const cands: Array<{ display: string; folded: string; fn: (l: Line) => boolean }> = [];
+  for (const m of Object.values(c.state.months)) for (const l of m.lines) {
+    if (l.concept) cands.push({ display: l.concept, folded: foldQ(l.concept).trim(), fn: (x) => x.concept === l.concept });
+  }
+  for (const cat of c.state.structure.categories) {
+    cands.push({ display: c.names.cat(cat.id), folded: foldQ(c.names.cat(cat.id)).trim(), fn: (x) => x.categoryId === cat.id });
+    for (const s of cat.subs) cands.push({ display: c.names.sub(s.id), folded: foldQ(c.names.sub(s.id)).trim(), fn: (x) => x.subId === s.id });
+  }
+  /* CUARTA EXTENSIÓN · LIBRO MEZCLADO (la pregunta que sigue al
+   * dictado): la palabra de fábrica de cada sub vive en su id
+   * («cafe» en «v.hormiga.cafe», «gasolina» en
+   * «f.transporte.gasolina») y no depende del idioma de la app
+   * ni del nombre puesto. Si la palabra suelta ES el segmento de
+   * una sola sub, esa sub es la ciudadana: así «cafe» halla su
+   * «Coffee» cuando el libro corre en inglés, y la pregunta que
+   * sigue al dictado suma el concepto del libro. */
+  const porSegmento = new Map<string, { display: string; fn: (l: Line) => boolean }>();
+  for (const cat of c.state.structure.categories) {
+    for (const s of cat.subs) {
+      const seg = foldQ(s.id.split(".").pop() ?? "").trim();
+      if (seg.length >= 4 && !/\s/.test(seg)) {
+        const prev = porSegmento.get(seg);
+        const hit = { display: c.names.sub(s.id), fn: (x: Line) => x.subId === s.id };
+        porSegmento.set(seg, prev && prev.display !== hit.display ? { display: "", fn: hit.fn } : hit);
+      }
+    }
+  }
+  const segHit = porSegmento.get(w);
+  if (segHit && segHit.display) return segHit;
+  const cw = phonFold(w);
+  /* La distancia de una letra incluye la sustitución: «gasiosas»
+   * por «gaseosas» cambia una sola letra en su sitio, y ninguna
+   * de las tres fuerzas de sonido la oye. */
+  const oneSubAway = (a: string, b: string): boolean => {
+    if (a.length !== b.length) return false;
+    let d = 0;
+    for (let i = 0; i < a.length; i++) if (a[i] !== b[i] && ++d > 1) return false;
+    return d === 1;
+  };
+  let best: { display: string; fn: (l: Line) => boolean } | null = null;
+  let bestStr = 99;
+  let tie = false;
+  for (const cand of cands) {
+    for (const tok of cand.folded.split(/[^a-z0-9]+/).filter(Boolean)) {
+      if (tok.length < 4 || tok === w) continue;
+      const ct = phonFold(tok);
+      let str = -1;
+      if (cw === ct) str = 0;
+      else if (oneSwapAway(cw, ct) || oneSwapAway(w, tok)) str = 1;
+      else if (oneDropAway(cw, ct) || oneDropAway(w, tok) || oneSubAway(cw, ct) || oneSubAway(w, tok)) str = 2;
+      if (str < 0) continue;
+      if (str < bestStr) { best = { display: cand.display, fn: cand.fn }; bestStr = str; tie = false; }
+      else if (str === bestStr && best && best.display !== cand.display) tie = true;
+    }
+  }
+  return best && !tie ? best : null;
 }
 
 /* OLA 47 (F5) · EL AÑO CONTRA EL AÑO — la comparación anual caía
@@ -7169,6 +7245,29 @@ function historiaAnswer(c: Ctx, folded: string, aporteLabel?: string): BankResul
     const stray = /(?:ultimos|ultimas|last)\s+(?:\d+|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+(?:meses|months|dias|days)/.test(foldedClean)
       ? null
       : strayFilterWord(c, foldedClean);
+    if (stray) {
+      /* PIEZA LIBRO1-DICTADOS (familia 11 del acta de la casa):
+       * si la palabra suelta es la deformación de un nombre del
+       * libro, la ausencia no se declara: se sirve la suma de
+       * ese nombre, con su nombre verdadero, como su filtro. */
+      const deform = strayDeformCitizen(c, stray);
+      if (deform) {
+        const poolD = allLines(c).filter((l) => inPeriod(c, l, p) && isOut(l) && roleOf(c.state, l.categoryId) !== "savings" && deform.fn(l));
+        /* La deformación solo sirve si el nombre verdadero trae
+         * gasto en el periodo: un nombre del libro sin líneas no
+         * se disfraza de respuesta con un cero, y la ausencia se
+         * nombra con la palabra que la persona dijo, como manda
+         * la cerca del filtro (banco, ola 12). */
+        if (poolD.length > 0) {
+          const totalD = poolD.reduce((a, l) => a + view(c, l), 0);
+          return {
+            kind: "answer", family: "historia",
+            verdict: L(c.lang, `En ${p.label} gastaste ${c.money(totalD)} en ${deform.display} (${poolD.length} gasto${poolD.length === 1 ? "" : "s"}).`, `In ${p.label} you spent ${c.money(totalD)} on ${deform.display} (${poolD.length} expense${poolD.length === 1 ? "" : "s"}).`),
+            pieces: [{ label: deform.display, minor: totalD }], note: null, source: ["libros.lineas"], lines: poolD.length,
+          };
+        }
+      }
+    }
     if (stray) {
       return {
         kind: "answer", family: "historia",
@@ -20025,6 +20124,47 @@ function costoVidaAnswer(c: Ctx, folded: string): BankResult | null {
    * pares que son el mismo ciudadano con dos nombres. */
   const synonymFilter = (): ((l: Line) => boolean) | null => spokenSynonymFilter(c, folded);
 
+  /* PIEZA LIBRO1-DICTADOS (familia 11 del acta de la casa, su
+   * punto de la puerta de costo): la palabra CONTENIDA en el
+   * nombre también casa en esta puerta: «perro» vive dentro de
+   * «Comida del perro» y el filtro general no lo hallaba. La
+   * lectura es solo de la puerta de costo: recorre los
+   * ciudadanos del libro (conceptos de línea, categorías y
+   * subs) y casa una palabra de la pregunta con una palabra
+   * interior de contenido del nombre (ni la cabeza, que es del
+   * filtro general, ni las palabras de función), exigiendo
+   * líneas de gasto vivas del ciudadano y ganador único por el
+   * nombre más largo. Fuera de esta puerta no corre: la misma
+   * palabra interior en una pregunta de historia o de remesas
+   * sigue su camino de siempre. */
+  const cuestaInnerFilter = (): ((l: Line) => boolean) | null => {
+    const FUNC = new Set(["del", "de", "la", "el", "los", "las", "the", "of", "pago", "pagos", "cuenta", "cargo", "gasto", "gastos", "compra", "compras", "deuda", "deudas", "linea", "lineas"]);
+    const flex = (t: string, w: string): boolean => t === w || t === `${w}s` || w === `${t}s` || t === `${w}es` || w === `${t}es`;
+    const qTokens = folded.split(/[^a-z0-9]+/).filter(Boolean);
+    const cands: Array<{ label: string; fn: (l: Line) => boolean }> = [];
+    const vistos = new Set<string>();
+    for (const m of Object.values(c.state.months)) for (const l of m.lines) {
+      if (l.concept && !vistos.has(`c:${l.concept}`)) { vistos.add(`c:${l.concept}`); cands.push({ label: l.concept, fn: (x) => x.concept === l.concept }); }
+    }
+    for (const cat of c.state.structure.categories) {
+      cands.push({ label: c.names.cat(cat.id), fn: (x) => x.categoryId === cat.id });
+      for (const s of cat.subs) cands.push({ label: c.names.sub(s.id), fn: (x) => x.subId === s.id });
+    }
+    let best: { len: number; fn: (l: Line) => boolean } | null = null;
+    let tie = false;
+    for (const cand of cands) {
+      const toks = foldQ(cand.label).split(/[^a-z0-9]+/).filter(Boolean);
+      if (toks.length < 2) continue;
+      const inner = toks.slice(1).filter((w) => w.length >= 4 && !FUNC.has(w));
+      if (!inner.some((w) => qTokens.some((t) => flex(t, w)))) continue;
+      if (!allLines(c).some((l) => l.active && isOut(l) && cand.fn(l))) continue;
+      const len = foldQ(cand.label).length;
+      if (!best || len > best.len) { best = { len, fn: cand.fn }; tie = false; }
+      else if (len === best.len) tie = true;
+    }
+    return best && !tie ? best.fn : null;
+  };
+
   /* ¿ME ALCANZA CON LO QUE GANO?: ingreso típico contra gasto
    * típico, con el veredicto que la resta manda. */
   if (/(me alcanza con lo que gano|alcanza (con|mi|el) (lo que gano|sueldo|salario)|mi (sueldo|salario) alcanza|(sueldo|salario) me alcanza|is my (salary|paycheck|income) enough|does my (salary|paycheck|income) cover)/.test(folded)) {
@@ -20132,7 +20272,7 @@ function costoVidaAnswer(c: Ctx, folded: string): BankResult | null {
   const cuestaVoice = /(cuanto (me |nos |se )?(cuesta|cuestan|sale|salen)|cuanto gastamos en|cuanto gasto en|cuanto se (me |nos )?va en|how much does .{1,30} cost|how much does .{1,30} run me|how much do (we|i) spend on|how much goes (on|to))/.test(folded)
     && /(al mes|por mes|mensual|per month|monthly|a month|each month|every month)/.test(folded);
   if (cuestaVoice) {
-    const filter = filterOf(c, folded) ?? synonymFilter();
+    const filter = filterOf(c, folded) ?? synonymFilter() ?? cuestaInnerFilter();
     if (!filter) {
       const nm = folded.match(/(?:cuesta|cuestan|cost)\s+(?:el |la |los |las |un |una |the |a |an )?([a-záéíóúñ]{3,})/);
       const word = nm && !STRAY_STOP.has(nm[1]) ? nm[1] : strayFilterWord(c, folded);
@@ -29405,7 +29545,7 @@ export function repairGateTypos(folded: string, protect?: Set<string>, lang?: La
     contractions.push(m);
     return `zxq${codeOf(contractions.length - 1)}`;
   });
-  const repaired = shielded.replace(/[a-zñ]+/g, (tok) => {
+  const repaired = shielded.replace(/[a-zñ]+/g, (tok, tokOff: number) => {
     /* LA PIEZA DE «MACH» (2026-12-30): LA CERCA ES EL HUECO —
      * «mach» está a una letra caída de «march» y el reparador
      * lo volvía marzo en cualquier hueco: «¿cuánto gasté en
@@ -29471,6 +29611,32 @@ export function repairGateTypos(folded: string, protect?: Set<string>, lang?: La
       else if (str === bestStr && best !== w) tie = true;
     }
     if (best === null) return tok;
+    /* PIEZA LIBRO1-DICTADOS (familia 11 del acta de la casa): el
+     * casador por deformación no corre sobre palabras de
+     * periodo. Si el token es la deformación de un demostrativo
+     * de periodo en su sitio («eta» por «esta», justo antes de
+     * «semana», como «meta» el bolsillo), la reparación no lo
+     * lleva a la palabra ganadora: el token queda como está y
+     * el periodo de la pregunta manda. La guarda pide el sitio
+     * entero (demostrativo a la misma fuerza y nombre de
+     * periodo detrás), así que la palabra del idioma fuera de
+     * ese sitio («esán» por «están», con «los» detrás) se sigue
+     * reparando a su verbo, y no se añade ninguna palabra al
+     * vocabulario: ningún verbo de puerta («pesa») se vuelve
+     * demostrativo por esta vía. */
+    if (!tie && best !== null) {
+      const DEMOS_PIEZA = ["esta", "este", "estas", "estos", "esa", "ese"];
+      const PERIODO_PIEZA = new Set(["semana", "semanas", "mes", "meses", "dia", "dias", "quincena", "ano", "anos"]);
+      const tras = shielded.slice(tokOff + tok.length).match(/^\s+([a-zñ]+)/);
+      if (tras && PERIODO_PIEZA.has(tras[1])) {
+        for (const p of DEMOS_PIEZA) {
+          if (p === best) continue;
+          const cp = phonFold(p);
+          const strP = ct === cp ? 0 : (oneSwapAway(ct, cp) || oneSwapAway(tok, p)) ? 1 : (oneDropAway(ct, cp) || oneDropAway(tok, p)) ? 2 : -1;
+          if (strP === bestStr) return tok;
+        }
+      }
+    }
     /* LA FLEXIÓN CORTA NO GANA A LA PALABRA ENTERA: «ahorar»
      * está a un cambio de sitio de «ahorra» (fuerza 1) y a una
      * letra caída de «ahorrar» (fuerza 2) — pero «ahorra» es el

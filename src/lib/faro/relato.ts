@@ -41,10 +41,10 @@ import { answerBankQuestion, lineDate, normalizeEs, parseWordNumber, repairAgent
 import { actoDelDictado } from "./libreta.ts";
 import { partirEmisionMixta } from "./mixta.ts";
 import { marcaConfigurar, marcaEditar } from "./orden.ts";
-import { displayName, type makeNamer } from "./defaults.ts";
+import { displayName, makeNamer } from "./defaults.ts";
 import { foldQ } from "./lexicon.ts";
 import { convertMinor, formatMoney } from "./money.ts";
-import type { CreditCard, Currency, Lang, LedgerState, Line } from "./types.ts";
+import type { CreditCard, Currency, Lang, LedgerState, Line, Loan } from "./types.ts"; /* ENMIENDA DE CANON (1.3.1161): la pieza de dictados importa el tipo Loan desde loans.ts, que en su linaje lo reexporta; en este árbol Loan vive en types.ts y loans.ts no lo reexporta. El tipo se toma de su casa; ningún comportamiento cambia. */
 import { colorForLine } from "./colors.ts";
 import { subIconFor } from "./faces.ts";
 
@@ -1321,6 +1321,32 @@ const PREST_TOK = new Set(["preste", "presto", "prestar", "prestaron", "prestast
  * si esta puerta se abstiene, la cláusula pasa en silencio). */
 const PREST_NOUN = new Set(["prestamo", "prestamos", "loan", "loans"]);
 const PERSON_DROP = new Set(["le", "les", "mi", "mis", "my", "from", "de", "del"]);
+/* PIEZA LIBRO1-DICTADOS (familias 13 y 14 del acta de la casa):
+ * los saludos y las muletillas de cabecera y de cola no son una
+ * persona ni un concepto: «ey me prestaron 2000» nacía como un
+ * préstamo de «Ey» y «buenas abone…» asentaba un gasto con
+ * concepto «Buenas». La lista es cerrada y vive aquí, junto a
+ * las listas de parada de la cláusula de préstamo. */
+const SALUDO_DROP = new Set(["ey", "oye", "hola", "buenas", "buenos", "buen", "jaja", "jeje", "jajaja", "digame", "decime", "mijo", "mija", "porfa", "porfavor", "bro", "pues", "hello", "hi", "hey",
+  /* EXTENSIÓN DEL LIBRO 3 (familia 5): las colas y cabeceras de
+   * su banco: «seguro» de cola («Abone 1250 a la cooperativa
+   * seguro»), el «ok» y el «pls» de cabecera y el demostrativo
+   * «este» que abría «este le pague 500 a lupe nada mas» y se
+   * quedaba por concepto. Ninguna es nombre de persona ni de
+   * prestamista en el registro. */
+  "seguro", "ok", "pls", "este", "esta", "esto",
+  /* LIBRO DE CONVERSACIONES (familia 8) y LIBRO 2 (familia 9):
+   * «mira» y «disculpe» de cabecera en los dictados de gasto, y
+   * las cabeceras de las formas de préstamo del libro 2
+   * («disculpe me prestaron 200», «fijate me prestaron 200»,
+   * «una pregunta me prestaron 200 seguro», «necesito saber me
+   * prestaron 200 ayuda»): ninguna es nombre de persona. */
+  "mira", "disculpe", "disculpa", "perdon", "fijate", "pregunta", "necesito", "saber", "ayuda", "una", "verdad",
+  /* LIBRO 4 (la misma familia, 5 filas del informe de Claude):
+   * la cortesía de cola «gracias», el «ahi» de cola y el «lol»
+   * («hola me prestaron 500 gracias», «fijate me prestaron 500
+   * ahi», «ok me prestaron 500 lol») quedaban por persona. */
+  "gracias", "ahi", "lol"]);
 
 function prestClause(
   toks: string[], clause: string, date: string, dayTok: ReadonlySet<number>,
@@ -1412,13 +1438,18 @@ function prestClause(
     const ai = toks.findIndex((t, i) => i > vi && (t === "a" || t === "to"));
     if (ai >= 0) {
       const words: string[] = [];
-      for (let i = ai + 1; i < toks.length && !used.has(i); i++) if (!STOP.has(toks[i]) && !PERSON_DROP.has(toks[i])) words.push(toks[i]);
+      for (let i = ai + 1; i < toks.length && !used.has(i); i++) if (!STOP.has(toks[i]) && !PERSON_DROP.has(toks[i]) && !SALUDO_DROP.has(toks[i])) words.push(toks[i]);
       person = words.join(" ");
       for (let i = ai; i < toks.length; i++) used.add(i);
     }
   }
   if (!person) {
-    person = toks.filter((t, i) => !used.has(i) && !STOP.has(t) && !PERSON_DROP.has(t)).join(" ");
+    /* PIEZA LIBRO1-DICTADOS (familia 13): el residuo se limpia
+     * de saludos y muletillas antes de tomar la persona, con la
+     * misma mano con que se marcan usados los verbos de dinero:
+     * sin persona que quede, la cláusula pregunta quién prestó,
+     * como manda su propia pregunta. */
+    person = toks.filter((t, i) => !used.has(i) && !STOP.has(t) && !PERSON_DROP.has(t) && !SALUDO_DROP.has(t)).join(" ");
   }
   person = person.trim();
   /* LA CONTINUACIÓN DE LA ESCRITURA (el fallo 27): «alguien
@@ -1741,11 +1772,70 @@ function agentFold(state: LedgerState, lang: Lang, names: Namer, raw: string): s
  * sobre borradores sin archivar (categoryId vacío): un
  * concepto ubicado en la estructura no es una persona del
  * registro. */
+/* PIEZA LIBRO1-DICTADOS · EXTENSIÓN DEL LIBRO 3 (familia 5,
+ * «Abono sin atar», 9 filas): el prestamista de un borrador de
+ * gasto se resuelve por NOMBRE CONTENIDO, no por la igualdad
+ * del concepto entero. Los borradores del libro 3 llegan como
+ * «Cooperativa porfa», «Cooperativa seguro» o «Cuota
+ * cooperativa · Cooperativa San José», y el registro nombra a
+ * la «Cooperativa San José» y a Lupe: la igualdad de personKey
+ * no casaba nunca. Las formas de casar, en orden: el concepto
+ * limpio de saludos y cortesías ES el nombre del registro; el
+ * nombre del registro vive dentro del concepto; el concepto es
+ * la cabeza del nombre del registro («cooperativa» por
+ * «Cooperativa San José»); o un segmento del concepto partido
+ * por «·» trae el nombre (el segmento tras «·» es la persona
+ * en los conceptos compuestos de la casa). La consulta corre
+ * también para borradores CON categoría: la «Cuota
+ * cooperativa» trae la suya y por eso la puerta la saltaba. */
+function prestamistasEnConcepto(state: LedgerState, concept: string, today: string): Array<{ l: Loan; left: number }> {
+  const limpio = foldQ(concept).split(/[^a-z0-9·]+/).filter((w) => w && !SALUDO_DROP.has(w)).join(" ");
+  const segmentos = limpio.split("·").map((s) => s.trim()).filter(Boolean);
+  const candidatos = [...new Set([limpio, ...segmentos])].filter(Boolean);
+  const casaCon = (lender: string): boolean => {
+    const lf = foldQ(lender).trim();
+    if (!lf) return false;
+    return candidatos.some((cand) =>
+      cand === lf
+      || ` ${cand} `.includes(` ${lf} `)
+      || (cand.length >= 4 && lf.startsWith(`${cand} `)));
+  };
+  return loansOf(state).filter((l) => !l.archived && casaCon(l.lender))
+    .map((l) => ({ l, left: loanState(state, l, today).left })).filter((x) => x.left > 0);
+}
+
+/* EXTENSIÓN DEL LIBRO 3, la vuelta de la cláusula: cuando el
+ * concepto entero es saludo o muletilla («Ok», «Este», «Oye»)
+ * el prestamista solo vive en la cláusula del borrador. Se
+ * resuelve si el nombre completo del registro aparece en la
+ * cláusula, o si la primera palabra del nombre aparece como
+ * palabra entera y es el ÚNICO prestamista vivo que casa así;
+ * con dos candidatos no se adivina y no se ata. */
+function prestamistaEnClausula(state: LedgerState, d: RelatoDraft, today: string): Array<{ l: Loan; left: number }> {
+  const limpio = foldQ(d.concept).split(/[^a-z0-9]+/).filter((w) => w && !SALUDO_DROP.has(w)).join(" ");
+  if (limpio) return [];
+  const clausula = ` ${foldQ(d.clause).replace(/[^a-z0-9]+/g, " ")} `;
+  const vivos = loansOf(state).filter((l) => !l.archived)
+    .map((l) => ({ l, left: loanState(state, l, today).left })).filter((x) => x.left > 0);
+  const completos = vivos.filter((x) => clausula.includes(` ${foldQ(x.l.lender).trim()} `));
+  if (completos.length) return completos;
+  const porCabeza = vivos.filter((x) => {
+    const cabeza = foldQ(x.l.lender).trim().split(" ")[0];
+    return cabeza.length >= 4 && clausula.includes(` ${cabeza} `);
+  });
+  return porCabeza.length === 1 ? porCabeza : [];
+}
+
 function settleDrafts(state: LedgerState, drafts: RelatoDraft[], lang: Lang, today: string): { ask: RelatoResult } | null {
   const rate = state.settings.rateE4;
   for (const d of drafts) {
     if (d.op !== "ingreso" && d.op !== "gasto") continue;
-    if (!d.amountMinor || d.categoryId) continue;
+    if (!d.amountMinor) continue;
+    /* El lado del ingreso conserva su puerta de siempre (sin
+     * categoría y por igualdad): la extensión del libro 3 es
+     * del lado del abono, y la familia vecina del cobro con
+     * concepto decorado es otra pieza. */
+    if (d.op === "ingreso" && d.categoryId) continue;
     const key = personKey(d.concept);
     if (!key) continue;
     const name = d.concept;
@@ -1765,8 +1855,13 @@ function settleDrafts(state: LedgerState, drafts: RelatoDraft[], lang: Lang, tod
       }
       d.lentId = l.id; d.debtLeftMinor = left - amt; d.debtCurrency = l.currency;
     } else {
-      const live = loansOf(state).filter((l) => !l.archived && personKey(l.lender) === key)
-        .map((l) => ({ l, left: loanState(state, l, today).left })).filter((x) => x.left > 0);
+      /* PIEZA LIBRO1-DICTADOS · EXTENSIÓN DEL LIBRO 3: del lado
+       * del gasto la consulta resuelve por nombre contenido y
+       * corre también con categoría (prestamistasEnConcepto);
+       * con el concepto pelado de siempre, su resultado es el
+       * mismo de la igualdad de personKey. */
+      let live = prestamistasEnConcepto(state, d.concept, today);
+      if (!live.length) live = prestamistaEnClausula(state, d, today);
       if (!live.length) continue;
       if (live.length > 1) {
         const lista = live.map((x) => `${formatMoney(x.l.amountMinor, x.l.currency, lang)} ${L(lang, "desde el", "since")} ${x.l.takenOn}`).join(" y ");
@@ -2206,6 +2301,30 @@ let mixtoSeq = 0;
  * es ingreso (fallo 10) y el libro no tiene hoy una
  * línea con esa naturaleza; el puente cede y su resto
  * queda declarado en el acta de la pieza. */
+/* PIEZA LIBRO1-DICTADOS (familia 13 del acta de la casa): la
+ * vía de «le di» a un pariente sin verbo de préstamo se detiene
+ * en la pregunta de la ley antes de asentar. La forma limpia
+ * («le di 200 a mi hermano») ya pregunta dentro del relato
+ * (¿préstamo o pago?), pero con una muletilla de cabecera
+ * («digame le di…») esa pregunta no nacía y el puente de la
+ * libreta asentaba el «di» como préstamo «me-deben» a secas.
+ * Esta cerca corre solo donde el camino de la casa no produjo
+ * borradores y antes que el puente: si el acto que la libreta
+ * leyó es un «dar» con persona y monto, sin verbo de préstamo
+ * en la frase, la respuesta es la pregunta de la casa, con el
+ * nombre que el dictado trajo. */
+function darPreguntaSinVerbo(lang: Lang, raw: string): RelatoResult | null {
+  const f = foldQ(raw);
+  if (!/\b(le|les)\s+di\b/.test(f) && !/^\s*(digame|decime|oye|ey|hola|buenas|buenos)\b[^.]*\b(le|les)\s+di\b/.test(f)) return null;
+  if (/\b(preste|prestar|presto|prestamo|prestamos|lent|loan)\b/.test(f)) return null;
+  const acto = actoDelDictado(raw);
+  if (!acto || acto.operacion !== "prestar" || !acto.monto) return null;
+  const nombreCrudo = acto.personaNombre ?? acto.personaTexto ?? acto.persona;
+  if (!nombreCrudo) return null;
+  const personName = nombreCrudo.charAt(0).toUpperCase() + nombreCrudo.slice(1);
+  return { kind: "ask", missing: "accion", question: L(lang, `¿Lo que le diste a ${personName} fue un préstamo o un pago? Sin saberlo no lo asiento.`, `Was what you gave ${personName} a loan or a payment? Without knowing, I won't post it.`) };
+}
+
 function intentarActoLibreta(
   state: LedgerState, lang: Lang, raw: string, today: string,
 ): RelatoResult | null {
@@ -2500,6 +2619,13 @@ export function parseRelato(
    * borrador del relato por el puente — la tarjeta es
    * la confirmación que asienta. Si el puente cede, el
    * resultado de la casa queda intacto. */
+  /* PIEZA LIBRO1-DICTADOS (familia 13): antes del puente, la
+   * vía de «le di» sin verbo de préstamo se detiene en su
+   * pregunta; el puente no la asienta como préstamo a secas. */
+  if (!forced && r.kind === "unknown") {
+    const darAsk = darPreguntaSinVerbo(lang, raw);
+    if (darAsk) return darAsk;
+  }
   if (!forced && r.kind === "unknown") {
     try {
       const puente = intentarActoLibreta(state, lang, raw, today);
@@ -3480,6 +3606,109 @@ function parseRelatoInterno(
   const settleAsk = settleDrafts(state, drafts, lang, today);
   if (settleAsk) return settleAsk.ask;
   for (const d of drafts) d.duplicate = findDuplicate(state, d);
+  /* SEGUNDA EXTENSIÓN · LIBRO DE CONVERSACIONES (familia 8,
+   * «El saludo o un desliz como concepto», 86 de 408 dictados):
+   * la cara de cabeza de la misma enfermedad. Cuando el
+   * concepto de un borrador quedó en UNA palabra que es saludo,
+   * muletilla o el verbo de dinero con un desliz («Oye»,
+   * «Mira», «Hola», «Ece» por «eché»), el concepto verdadero
+   * vive en la cláusula: se reconstruye del residuo de la
+   * cláusula (sin saludos, sin el verbo, sin la cifra, sin las
+   * palabras de función) y se archiva con el índice del libro,
+   * como cualquier concepto contado. Un concepto de más de una
+   * palabra, o uno que no es saludo ni desliz, no se toca: el
+   * concepto verdadero al frente sigue siéndolo. */
+  const DESLIZ_VERBO = new Set(["ece", "ese", "esa"]);
+  const idxCabeza = filingIndex(state, key, names);
+  /* CUARTA EXTENSIÓN · LIBRO MEZCLADO (el medio de pago metido
+   * en el concepto, mitad A): el archivo del concepto limpio se
+   * busca en los dos idiomas del libro. Cuando la app corre en
+   * inglés y el dictado viene en español, el índice del idioma
+   * de la app no conoce la palabra dictada («cafe») y el del
+   * otro idioma sí («Café»); el archivo hallado por la otra
+   * lengua se nombra como lo nombra el libro en el idioma de la
+   * app (la misma sub, su nombre de la app: «Coffee»). */
+  const idxOtro = filingIndex(state, key, makeNamer(state.structure, lang === "es" ? "en" : "es"));
+  const porSubApp = new Map<string, Filing>();
+  for (const v of idxCabeza.values()) if (v.subId && !porSubApp.has(v.subId)) porSubApp.set(v.subId, v);
+  /* El tercer puente: el último segmento del id de cada sub
+   * («cafe» en «v.hormiga.cafe», «gasolina» en
+   * «f.transporte.gasolina») es la palabra de fábrica de la
+   * sub y no depende del idioma de la app ni del nombre que la
+   * persona le haya puesto: el dictado que la trae casa con la
+   * sub, y el concepto se nombra como lo nombra el libro. */
+  const idxSegmentos = new Map<string, Filing>();
+  for (const cat of state.structure.categories) {
+    for (const sub of cat.subs) {
+      const seg = foldQ(sub.id.split(".").pop() ?? "");
+      const f = porSubApp.get(sub.id);
+      if (seg.length >= 3 && f && !idxSegmentos.has(seg)) idxSegmentos.set(seg, f);
+    }
+  }
+  const archivoConcepto = (residuo: string): Filing => {
+    const f1 = fileConcept(residuo, idxCabeza);
+    if (f1.categoryId) return f1;
+    const fS = fileConcept(residuo, idxSegmentos);
+    if (fS.categoryId) return fS;
+    const f2 = fileConcept(residuo, idxOtro);
+    if (f2.categoryId) return (f2.subId && porSubApp.get(f2.subId)) || f2;
+    return f1;
+  };
+  const MEDIO_FRASE = ["en efectivo", "in cash", "con efectivo", "con tarjeta", "con la tarjeta", "con una tarjeta", "con debito", "con la debito", "con credito", "con la credito", "by card", "with card", "with the card", "with a card", "en cash", "con cash", "por transferencia", "by transfer", "con transferencia"];
+  const MEDIO_PALABRA = new Set(["efectivo", "tarjeta", "debito", "credito", "cash", "card", "transferencia"]);
+  const esMedioDeformado = (t: string): boolean => {
+    if (t.length < 5) return false;
+    for (const m of MEDIO_PALABRA) {
+      if (m.length < 5) continue;
+      if (t === m) return true;
+      if (t.length === m.length) {
+        let dif = 0;
+        for (let i = 0; i < t.length; i++) if (t[i] !== m[i]) dif++;
+        if (dif === 1) return true;
+      } else if (Math.abs(t.length - m.length) === 1) {
+        const [a, b] = t.length < m.length ? [t, m] : [m, t];
+        let i = 0, j = 0, salto = false;
+        while (i < a.length && j < b.length) { if (a[i] === b[j]) { i++; j++; } else if (!salto) { salto = true; j++; } else break; }
+        if (i >= a.length) return true;
+      }
+    }
+    return false;
+  };
+  for (const d of drafts) {
+    if ((d.op !== "gasto" && d.op !== "ingreso") || !d.concept) continue;
+    const fc = foldQ(d.concept).trim();
+    if (!fc.includes(" ") && (SALUDO_DROP.has(fc) || DESLIZ_VERBO.has(fc))) {
+      const toks = tokenize(foldQ(d.clause));
+      const residuo = toks.filter((t, i) => !SALUDO_DROP.has(t) && !DESLIZ_VERBO.has(t) && t !== "plus" && !STOP.has(t) && !CUR_WORDS.has(t)
+        && !/^\d/.test(t) && !UNITS.has(t) && !TENS.has(t) && t !== "cien" && t !== "ciento" && t !== "mil"
+        && !isVerbToken(toks, i)).join(" ");
+      if (!residuo) continue;
+      const f = archivoConcepto(residuo);
+      d.concept = f.concept;
+      if (f.categoryId && !d.categoryId) { d.categoryId = f.categoryId; d.subId = f.subId; }
+      continue;
+    }
+    /* El medio y la cola dentro de un concepto de varias
+     * palabras («Cafe efectivo», «Gasolina debito», «Cafe
+     * efrctivo mijo»): la frase del medio sale entera, y las
+     * palabras del medio (también con un desliz de una letra)
+     * y las muletillas salen de la cola. Los conceptos
+     * compuestos de la casa (con «·») no se tocan. */
+    if (fc.includes("·")) continue;
+    let limpio = ` ${fc} `;
+    for (const fr of MEDIO_FRASE) limpio = limpio.split(` ${fr} `).join(" ");
+    const partes = limpio.split(/[^a-z0-9]+/).filter(Boolean);
+    while (partes.length > 1) {
+      const ultima = partes[partes.length - 1];
+      if (SALUDO_DROP.has(ultima) || MEDIO_PALABRA.has(ultima) || esMedioDeformado(ultima)) partes.pop();
+      else break;
+    }
+    const limpioFinal = partes.join(" ");
+    if (!limpioFinal || limpioFinal === fc) continue;
+    const f = archivoConcepto(limpioFinal);
+    d.concept = f.concept;
+    if (f.categoryId && !d.categoryId) { d.categoryId = f.categoryId; d.subId = f.subId; }
+  }
   // E2 · si el relato trajo una figura de estado («quedé palmado»), el
   // eco la responde con el número — sin desmentirla: lo que quedaría
   // del mes con esto asentado, con la misma lectura de la casa y solo
@@ -3506,7 +3735,42 @@ function parseRelatoInterno(
    * fallo, medida en el estudio. */
   for (const d of drafts) {
     if (d.op !== "gasto" || d.lentId || !d.concept) continue;
-    const prestamista = loansOf(state).find((ln) => foldQ(ln.lender).trim() === foldQ(d.concept).trim() && loanState(state, ln, today).left > 0);
+    /* PIEZA LIBRO1-DICTADOS (familia 14 del acta de la casa):
+     * el amarre ya no exige la igualdad de la cadena entera. El
+     * concepto se lee limpio de cortesías y saludos y casa por
+     * el nombre del prestamista CONTENIDO en él («Cooperativa
+     * mijo» ata a la Cooperativa); y si el concepto quedó en un
+     * saludo suelto («Buenas»), el prestamista nombrado en la
+     * propia cláusula del borrador es el que ata. Sin préstamo
+     * vivo con ese nombre, el gasto queda como está. */
+    const conceptoLimpio = foldQ(d.concept).split(/[^a-z0-9]+/).filter((w) => w && !SALUDO_DROP.has(w)).join(" ");
+    /* EXTENSIÓN DEL LIBRO 3: la misma resolución por nombre
+     * contenido que en settleDrafts: un segmento del concepto
+     * partido por «·» trae el nombre, o el concepto es la
+     * cabeza del nombre del registro. */
+    const segmentosLimpios = foldQ(d.concept).split("·").map((s) => s.split(/[^a-z0-9]+/).filter((w) => w && !SALUDO_DROP.has(w)).join(" ").trim()).filter(Boolean);
+    const prestamista = loansOf(state).find((ln) => {
+      const lf = foldQ(ln.lender).trim();
+      if (!lf || loanState(state, ln, today).left <= 0) return false;
+      if (conceptoLimpio === lf) return true;
+      if (` ${conceptoLimpio} `.includes(` ${lf} `)) return true;
+      if (conceptoLimpio.length >= 4 && lf.startsWith(`${conceptoLimpio} `)) return true;
+      if (segmentosLimpios.some((s) => s === lf || ` ${s} `.includes(` ${lf} `))) return true;
+      if (!conceptoLimpio && ` ${foldQ(d.clause)} `.replace(/[^a-z0-9]+/g, " ").includes(` ${lf} `)) return true;
+      return false;
+    }) ?? (!conceptoLimpio ? (() => {
+      /* EXTENSIÓN DEL LIBRO 3: concepto todo saludo («Ok»,
+       * «Este»): la cabeza del nombre del registro en la
+       * cláusula, solo si es el único prestamista vivo que
+       * casa así. */
+      const clausula = ` ${foldQ(d.clause).replace(/[^a-z0-9]+/g, " ")} `;
+      const porCabeza = loansOf(state).filter((ln) => {
+        if (ln.archived || loanState(state, ln, today).left <= 0) return false;
+        const cabeza = foldQ(ln.lender).trim().split(" ")[0];
+        return cabeza.length >= 4 && clausula.includes(` ${cabeza} `);
+      });
+      return porCabeza.length === 1 ? porCabeza[0] : undefined;
+    })() : undefined);
     if (prestamista) {
       if (!d.loanId) d.loanId = prestamista.id;
       d.concept = L(lang, `Pago a ${prestamista.lender}`, `Payment to ${prestamista.lender}`);
