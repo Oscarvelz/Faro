@@ -13827,3 +13827,70 @@ de esta cola atiende.
   pruebas con 7 fallos, el conjunto
   parado de siempre, y tipos en
   cero.
+
+## 1.3.1173 · 2027-01-01
+
+LA PIEZA DE LAS 5 FILAS
+«NECESITO SABER» (relevo,
+libro de conversaciones).
+
+Cinco hilos empezaban el dictado
+con «necesito saber» y la
+muletilla lo tomaba por pregunta:
+no nacía tarjeta. La pieza trae
+los dos puntos medidos tras su
+parada y su decisión asentada:
+la cerca del clasificador,
+reaplicada como se midió en la
+parada, y la lectura de entrada
+de parseRelato, que lee el resto
+tras la muletilla cuando la
+cerca pasa; el frente eligió el
+relato y no la caja, con su razón
+asentada, porque las dos
+conductas torcidas nacen en el
+relato mismo. Los 5 hilos
+completan enteros en el compuesto:
+construyen con el concepto del
+libro, la corrección queda viva,
+Confirmar asienta el monto nuevo
+y la pregunta final contesta el
+total nuevo en los 5; en la
+parada solo 1 completaba. Doce
+sondas directas igualan su forma
+sin muletilla; «le di 200 a mi
+hermano» pregunta de nuevo
+préstamo o pago, y «gate 300»
+construye sus 300; de 22 dictados
+liberados, 21 igualan su forma
+sin muletilla; las preguntas de
+verdad con muletilla no cambian,
+0 de 36; REFINAR completa 47 de
+47 en el compuesto, y en el banco
+entero de conversaciones cambian
+24 turnos, todos en hilos con
+muletilla. Límite declarado con
+su mecanismo, de su propio
+frente: p09-h034, la forma con
+emoji, no iguala su forma sin
+muletilla, porque el relato
+devuelve un borrador de puerta
+desnuda que por diseño cede el
+turno a la cascada, y la cascada
+contesta su lectura de
+factibilidad idéntica en los dos
+árboles; su punto sería un tercer
+punto fuera de la decisión tomada
+y queda asentado, no en silencio.
+Su batería cerró idéntica por
+grupos en las dos copias (4.889
+pruebas, 4.883 pases, los mismos
+6 fallos con nombre) y su
+typecheck entero cerró en cero en
+las dos copias: no deja punto de
+tipos a esta cadena.
+
+- Corrida entera de Canon: 8.114
+  pruebas con 7 fallos, el conjunto
+  parado de siempre, y tipos en
+  cero.
