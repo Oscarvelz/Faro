@@ -13323,3 +13323,63 @@ comportamiento cambia.
   tipos de la corrida leyó 1 error,
   el de esta enmienda, y el árbol
   enmendado cierra tipos en cero.
+
+## 1.3.1162 · 2026-12-31
+
+LA PIEZA DEL PUENTE DE
+LENGUA (relevo, libro 2 y
+extensiones de los libros
+7 y 4).
+
+La ley 20 fallaba en las dos
+direcciones: el puente de
+parentesco solo llevaba del
+español al inglés, y los pares
+de conceptos que los libros
+nombran no estaban en la tabla.
+La cura trae el puente de
+parentesco en las dos
+direcciones en sus seis sitios,
+los pares de las actas (café
+con Coffee, gasolina con Gas,
+los trabajos de diseño con
+Freelance design, lavar el
+carro con Car wash), el nombre
+pegado («heb» halla «H-E-B») y
+la dirección dicha por el libro
+cuando la frase no trae verbo
+de dirección. Medida del
+relevo: en el libro 2, bien de
+31 a 103 y no-hay de 59 a 14 en
+su subconjunto; en el libro 4,
+bien de 9 a 61 y no-hay de 35
+a 1; en la mitad A del libro 7,
+no-hay de 35 a 1 y la cifra
+falsa de 33 a 1. Su reclamo de
+tipos quedó corregido por el
+propio relevo: el chequeo
+completo no cerró en su caja; el
+acotado cerró en cero y el
+completo lo cierra esta cadena.
+Composición de Canon: el
+const por let de la dirección
+cayó sobre la línea de
+historiaAnswer, cuya regex en
+este árbol trae las marcas del
+defecto 3 y del presente
+perfecto, conservadas. Sonda de
+Canon: «gas» en inglés resuelve
+al ciudadano del libro con su
+misma cifra, y los vecinos no
+se mueven. Los residuales de su
+acta van como la pieza 2 del
+mismo frente, ya en la cola.
+
+- Corrida entera de Canon: 8.114
+  pruebas con 7 fallos, el conjunto
+  parado de siempre, y tipos en
+  cero. Un reinicio del entorno
+  cortó el trozo 06 a media
+  corrida; se retomó ese trozo
+  sobre la misma copia y la
+  cuenta cerró entera.
