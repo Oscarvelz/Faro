@@ -13106,3 +13106,47 @@ pendiente no asienta nada.
   pruebas con 7 fallos, el conjunto
   parado de siempre, y tipos en
   cero.
+
+## 1.3.1157 · 2026-12-31
+
+EL PRESENTE PERFECTO DE INGRESO
+(relevo).
+
+«¿Cuánto me han pagado de
+clases?» no nombra periodo y su
+gramática es la del acumulado,
+pero ninguna puerta lo oía: la
+suma servía este mes, y con el
+verbo «pagado» la puerta de la
+suma cruzaba el lado a gasto. La
+cura trae la marca
+presentePerfectoDeIngreso y la
+usa en las dos puertas del
+defecto 3, con la evidencia de
+ingreso oyendo también «me han
+pagado» y «have I been paid».
+Composición de Canon, verificada
+a mano como el acta pedía: las
+ayudas esPeriodoPorDefecto y
+periodoAcumulado viven en una
+sola copia (son las del defecto
+3) y las dos líneas compuestas
+oyen las dos marcas juntas, la
+del pluscuamperfecto y la del
+presente perfecto. Medida del
+relevo: su sonda de 27 formas
+mueve 14 y deja 13 idénticas.
+Verificación de Canon: la sonda
+del paquete sobre el árbol
+compuesto coincide en todas las
+formas del presente perfecto, y
+las dos únicas filas que difieren
+de su salida son las del
+pluscuamperfecto, que en este
+árbol ya sirven el acumulado por
+la cura del defecto 3.
+
+- Corrida entera de Canon: 8.114
+  pruebas con 7 fallos, el conjunto
+  parado de siempre, y tipos en
+  cero.
