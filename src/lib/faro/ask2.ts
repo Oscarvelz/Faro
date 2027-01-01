@@ -19519,6 +19519,100 @@ function factibilidadAnswer(c: Ctx, folded: string, raw: string): BankResult | n
  * el dinero que el LIBRO conoce — no cuenta efectivo fuera del
  * libro ni bienes, y NO resta lo que debes (eso es el patrimonio,
  * la pregunta de la familia falta). */
+/* LA TARJETA NOMBRADA, TAMBIÉN DEFORMADA (frente del libro
+ * adversario de moneda, 2026-12-31): las puertas de la tarjeta
+ * la resolvían solo por su nombre exacto, y el nombre a una
+ * letra de distancia («lsfise», «laise» por LAFISE) dejaba la
+ * pregunta sin tarjeta. La deformación honesta de la casa (una
+ * letra caída, de más, cambiada o dos vecinas cruzadas) se
+ * aplica aquí a la palabra propia del nombre (cinco letras o
+ * más, fuera las genéricas del tipo): si una sola tarjeta
+ * sale, es ella; si salen dos, no se adivina. */
+function unaEdicionHonesta(a: string, b: string): boolean {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  if (a === b) return true;
+  if (a.length === b.length) {
+    const dif: number[] = [];
+    for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) dif.push(i);
+    if (dif.length === 1) return true;
+    if (dif.length === 2) { const [i, j] = dif as [number, number]; return j === i + 1 && a[i] === b[j] && a[j] === b[i]; }
+    return false;
+  }
+  const [corta, larga] = a.length < b.length ? [a, b] : [b, a];
+  let i = 0, j = 0, saltos = 0;
+  while (i < corta.length && j < larga.length) {
+    if (corta[i] === larga[j]) { i++; j++; } else { j++; saltos++; if (saltos > 1) return false; }
+  }
+  return true;
+}
+
+function tarjetaNombradaEn(c: Ctx, folded: string): ReturnType<typeof storedCards> {
+  const cards = storedCards(c.state).filter((x) => !x.archived);
+  const exactas = cards.filter((card) => {
+    const f = foldQ(card.name);
+    if (f.length >= 3 && folded.includes(f)) return true;
+    return f.split(/\s+/).some((w) => (w.length >= 4 && folded.includes(w)) || (w.length === 3 && new RegExp(`\\b${w}\\b`).test(folded)));
+  });
+  if (exactas.length) return exactas;
+  const genericas = new Set(["tarjeta", "tarjetas", "card", "cards", "credito", "credit", "banco", "bank"]);
+  const tokens = folded.replace(/[¿?¡!.,;:]+/g, " ").split(/\s+/).filter((w) => w.length >= 5);
+  const halladas = cards.filter((card) => foldQ(card.name).split(/\s+/).some((w) => w.length >= 5 && !genericas.has(w) && tokens.some((t) => unaEdicionHonesta(t, w))));
+  return halladas.length === 1 ? halladas : [];
+}
+
+/* EL SALDO AL CORTE (frente del libro adversario de moneda,
+ * 2026-12-31): la tarjeta guarda su corte en la última lectura
+ * (statementMinor de su snapshot) y ninguna puerta lo servía:
+ * «¿de cuánto fue el corte de la BAC?» y «¿cuánto dice el
+ * estado de cuenta de la LAFISE?» recibían el saldo de hoy,
+ * que es otra cifra. La puerta sirve el corte guardado, en la
+ * moneda de la tarjeta, y solo esa cifra. Cede: el día del
+ * corte («¿cuándo cierra…», que el libro no guarda y su
+ * puerta declara), el mínimo y el porcentaje (puertas
+ * vecinas), y la pregunta sin tarjeta resoluble: con dos
+ * tarjetas con corte y ninguna nombrada, no se adivina cuál.
+ * Sin corte anotado en la lectura, lo declara. */
+function tarjetaCorteAnswer(c: Ctx, folded: string): BankResult | null {
+  /* La palabra del corte también se oye deformada («cprte»,
+   * «coete», «crte»): el reparador de la casa no la trae en su
+   * diccionario y la forma exacta dejaba esas filas en el
+   * saldo. La deformación honesta de «corte» solo dispara con
+   * su marco de pregunta (cuánto, fue, dice, salió) y la
+   * tarjeta se resuelve después, como en la forma exacta. */
+  const toksCorte = folded.replace(/[¿?¡!.,;:]+/g, " ").split(/\s+/).filter(Boolean);
+  const corteDeformado = toksCorte.some((t) => t.length >= 4 && unaEdicionHonesta(t, "corte"))
+    && /(cuanto|cuanta|fue|dice|salio|how much|what)/.test(folded);
+  if (!/(estado de cuenta|bank statement|statement|corte|closing)/.test(folded) && !corteDeformado) return null;
+  if (/\b(cuando|when)\b/.test(folded)) return null;
+  if (/(minimo|minimum|porcentaje|por ciento|percent|interes|interest)/.test(folded)) return null;
+  const cards = storedCards(c.state).filter((x) => !x.archived);
+  if (!cards.length) return null;
+  const named = tarjetaNombradaEn(c, folded);
+  let picks: typeof cards = [];
+  if (named.length) picks = named;
+  else if (/(tarjeta|card)/.test(folded)) {
+    const conCorte = cards.filter((card) => cardFigures(c.state, card, c.today).last?.statementMinor != null);
+    if (conCorte.length === 1) picks = conCorte;
+  }
+  if (!picks.length) return null;
+  const parts: string[] = [];
+  const pieces: { label: string; minor: number }[] = [];
+  for (const card of picks) {
+    const f = cardFigures(c.state, card, c.today);
+    const st = f.last?.statementMinor;
+    if (st == null) {
+      parts.push(L(c.lang, `de «${card.name}» no consta el saldo del corte: su última lectura no lo trae anotado`, `for "${card.name}" no statement balance is on record: its latest reading doesn't carry one`));
+    } else {
+      parts.push(L(c.lang, `el corte de «${card.name}» fue de ${formatMoney(st, card.currency, c.lang)}`, `the statement balance on "${card.name}" was ${formatMoney(st, card.currency, c.lang)}`));
+      pieces.push({ label: L(c.lang, `Corte de «${card.name}»`, `Statement balance on "${card.name}"`), minor: convertMinor(st, card.currency, c.display, c.rateE4) });
+    }
+  }
+  const body = parts.length === 1
+    ? parts[0].charAt(0).toUpperCase() + parts[0].slice(1) + "."
+    : L(c.lang, `Tus cortes: ${parts.join("; ")}.`, `Your statement balances: ${parts.join("; ")}.`);
+  return { kind: "answer", family: "deudas", verdict: body, pieces, note: null, source: ["cobros.tarjetas"], lines: 0 };
+}
+
 /* ESCUDRIÑIO · FRENTE B (2026-12-04): EL CRÉDITO DISPONIBLE.
  * Es límite menos usado, por tarjeta y en total. La palabra
  * «total» arrastraba la pregunta a la suma del dinero («¿cuál es
@@ -19528,13 +19622,94 @@ function factibilidadAnswer(c: Ctx, folded: string, raw: string): BankResult | n
  * del total. Sin límite anotado en una tarjeta, su disponible no
  * se inventa: se declara. */
 function creditoDisponibleAnswer(c: Ctx, folded: string): BankResult | null {
+  /* EL DISPONIBLE EN LA MONEDA PEDIDA (frente del libro
+   * adversario de moneda, 2026-12-31): «¿cuánto crédito me
+   * queda en la BAC en córdobas?» nombra la tarjeta, pide su
+   * disponible y dice la moneda, y la puerta servía la cifra
+   * en dólares como si la moneda pedida no estuviera. Con
+   * una sola tarjeta nombrada y la moneda pedida distinta de
+   * la suya, la puerta sirve su disponible convertido con la
+   * tasa del libro y lo declara; el resto de los cruces (el
+   * pagar con, el eco «y eso en…») son del frente de cruces:
+   * el toque de esta puerta con ese frente es solo este, su
+   * propia cifra en la moneda que la pregunta nombra. Si la
+   * moneda pedida es la de la tarjeta, la forma sigue a su
+   * respuesta de siempre. */
+  {
+    const pideCur: Currency | null = /\ben (cordobas|nio)\b/.test(folded) ? "NIO" : /\ben (dolares|dollars|usd)\b/.test(folded) ? "USD" : null;
+    if (pideCur && /(dispon|credito)/.test(folded) && !/(pagar|pay off|limite|limit|minimo|minimum|corte|estado de cuenta|statement)/.test(folded) && !/\d/.test(folded)) {
+      const namedCur = tarjetaNombradaEn(c, folded);
+      if (namedCur.length === 1 && namedCur[0].currency !== pideCur) {
+        const card = namedCur[0];
+        const f = cardFigures(c.state, card, c.today);
+        if (f.limit != null && f.avail != null) {
+          const conv = convertMinor(f.avail, card.currency, pideCur, c.rateE4);
+          return {
+            kind: "answer", family: "deudas",
+            verdict: L(c.lang, `En «${card.name}» te quedan ${formatMoney(conv, pideCur, c.lang)} de crédito disponible, convertidos con la tasa de tu libro: en su moneda son ${formatMoney(f.avail, card.currency, c.lang)} (límite ${formatMoney(f.limit, card.currency, c.lang)}).`, `On "${card.name}" you have ${formatMoney(conv, pideCur, c.lang)} of available credit, converted at your book's rate: in its own currency that's ${formatMoney(f.avail, card.currency, c.lang)} (limit ${formatMoney(f.limit, card.currency, c.lang)}).`),
+            pieces: [{ label: L(c.lang, `Disponible en «${card.name}»`, `Available on "${card.name}"`), minor: convertMinor(f.avail, card.currency, c.display, c.rateE4) }],
+            note: L(c.lang, "El disponible es el límite menos lo usado, tarjeta por tarjeta: no es dinero que tengas, es crédito que aún no usas.", "Available credit is the limit minus what's used, card by card: it isn't money you have, it's credit you haven't used yet."),
+            source: ["cobros.tarjetas"], lines: 0,
+          };
+        }
+      }
+    }
+  }
   /* OLA 648 (examen sellado, clase de abstenciones): la forma
    * desnuda «¿cuánto me queda en la tarjeta?» entra a la
    * misma puerta — es la cola de tarjeta que el total cede
    * por doctrina (TT-07): con tarjeta se sirve su disponible
    * y sin tarjeta se nombra el hueco, en vez de servir la
    * queda del mes como si fuera la de la tarjeta. */
-  if (!/(credito disponible|available credit|credit available|disponible en (la|mi) tarjeta|available on (the|my) card|cuanto me queda de credito|cuanto credito me queda|cuanto credito disponible|credito me queda|cuanto me queda en (la|mi) tarjeta|cuanto me queda de (la|mi) tarjeta|how much credit do i have left|how much available credit|how much (do i have|is) left on (the|my) card|what'?s left on (the|my) card)/.test(folded)) return null;
+  if (!/(credito disponible|available credit|credit available|disponible en (la|mi) tarjeta|available on (the|my) card|cuanto me queda de credito|cuanto credito me queda|cuanto credito disponible|credito me queda|cuanto me queda en (la|mi) tarjeta|cuanto me queda de (la|mi) tarjeta|how much credit do i have left|how much available credit|how much (do i have|is) left on (the|my) card|what'?s left on (the|my) card)/.test(folded)) {
+    /* LAS FORMAS CON TARJETA NOMBRADA (frente del libro
+     * adversario de moneda, 2026-12-31): «¿cuánto disponible
+     * tengo en la LAFISE?», «¿cuánto me queda para gastar en
+     * la tarjeta LAFISE?», «¿cuánto más puedo gastar en la
+     * tarjeta BAC?» no traen la frase de la puerta y caían al
+     * total del dinero («en total tienes…», que es el dinero
+     * de la persona, no el de la tarjeta) o al saldo de hoy.
+     * Con la tarjeta nombrada y la voz del disponible o del
+     * gasto, la puerta sirve SOLO esa tarjeta, en su moneda:
+     * el disponible es el límite menos lo usado de ESA
+     * tarjeta. Sin tarjeta nombrada la forma sigue su
+     * cascada: «¿cuánto puedo gastar?» a secas es de
+     * factibilidad, y el límite y el mínimo son de su puerta. */
+    /* La voz del gasto se oye también en su forma de la
+     * calle y deformada: «pa gastar» («cuánto me queda pa
+     * gastar en la tarjeta»), «psra gastar» y «puedo gaatar»
+     * — el «gastar» a una edición de distancia tras su
+     * preposición o su «puedo/puede». El pasado «gaste» no
+     * entra: su palabra anterior nunca es la preposición, y
+     * preguntar cuánto se gastó CON una tarjeta sigue siendo
+     * del gasto, no del disponible. «Disponibel» entra por
+     * su raíz «dispon», como «disponible». */
+    const toksDisp = folded.replace(/[¿?¡!.,;:]+/g, " ").split(/\s+/).filter(Boolean);
+    const vozGastar = toksDisp.some((t, i) => i > 0 && unaEdicionHonesta(t, "gastar")
+      && (toksDisp[i - 1] === "pa" || toksDisp[i - 1] === "puedo" || toksDisp[i - 1] === "puede" || unaEdicionHonesta(toksDisp[i - 1], "para")));
+    if (!/(dispon|credito)/.test(folded) && !vozGastar) return null;
+    if (/\d/.test(folded)) return null;
+    if (/(limite|limit|minimo|minimum|porcentaje|por ciento|percent|corte|estado de cuenta|statement)/.test(folded)) return null;
+    const namedDisp = tarjetaNombradaEn(c, folded);
+    if (namedDisp.length !== 1) return null;
+    const card = namedDisp[0];
+    const f = cardFigures(c.state, card, c.today);
+    const fm = (n: number) => formatMoney(n, card.currency, c.lang);
+    if (f.limit == null || f.avail == null) {
+      return {
+        kind: "answer", family: "deudas",
+        verdict: L(c.lang, `De «${card.name}» no te puedo decir el disponible: tu libro no guarda su límite.`, `For "${card.name}" I can't tell you the available credit: your book doesn't hold its limit.`),
+        pieces: [], note: null, source: ["cobros.tarjetas"], lines: 0,
+      };
+    }
+    return {
+      kind: "answer", family: "deudas",
+      verdict: L(c.lang, `En «${card.name}» te quedan ${fm(f.avail)} de crédito disponible (límite ${fm(f.limit)}, usado ${fm(f.balance)}).`, `On "${card.name}" you have ${fm(f.avail)} of available credit (limit ${fm(f.limit)}, used ${fm(f.balance)}).`),
+      pieces: [{ label: L(c.lang, `Disponible en «${card.name}»`, `Available on "${card.name}"`), minor: convertMinor(f.avail, card.currency, c.display, c.rateE4) }],
+      note: L(c.lang, "El disponible es el límite menos lo usado, tarjeta por tarjeta: no es dinero que tengas, es crédito que aún no usas.", "Available credit is the limit minus what's used, card by card: it isn't money you have, it's credit you haven't used yet."),
+      source: ["cobros.tarjetas"], lines: 0,
+    };
+  }
   const cards = storedCards(c.state).filter((x) => !x.archived);
   if (!cards.length) {
     return {
@@ -19553,7 +19728,17 @@ function creditoDisponibleAnswer(c: Ctx, folded: string): BankResult | null {
     const fm = (n: number) => formatMoney(n, card.currency, c.lang);
     if (f.limit != null && f.avail != null) {
       parts.push(L(c.lang, `en «${card.name}» te quedan ${fm(f.avail)} de crédito disponible (límite ${fm(f.limit)}, usado ${fm(f.balance)})`, `on "${card.name}" you have ${fm(f.avail)} of available credit (limit ${fm(f.limit)}, used ${fm(f.balance)})`));
-      pieces.push({ label: L(c.lang, `Disponible en «${card.name}»`, `Available on "${card.name}"`), minor: f.avail });
+      /* LAS PIEZAS VIAJAN EN LA MONEDA DE LA VISTA (frente
+       * del libro adversario de moneda, 2026-12-31): esta
+       * puerta era la única de su familia que dejaba la pieza
+       * en la moneda cruda de la tarjeta, y el eco conversor
+       * («¿y eso en córdobas?») la leía como si ya corriera
+       * en la vista y devolvía los mismos dígitos con el
+       * signo cambiado. Como en la puerta del límite y en la
+       * del nombre, la pieza se convierte a la vista; el
+       * veredicto sigue diciendo la cifra en la moneda de la
+       * tarjeta. */
+      pieces.push({ label: L(c.lang, `Disponible en «${card.name}»`, `Available on "${card.name}"`), minor: convertMinor(f.avail, card.currency, c.display, c.rateE4) });
       if (totalCur === null) { totalCur = card.currency; totalAvail = f.avail; }
       else if (totalCur === card.currency) totalAvail = (totalAvail ?? 0) + f.avail;
       else mixed = true;
@@ -31651,6 +31836,20 @@ function ecoConversor(state: LedgerState, lang: Lang, frame: ConvoFrame, raw: st
   if (gm && (/\b(en|in)\s+(\w{1,10}\s+)?$/.test(bare.slice(0, gm.index)) || /^(y|and)\b/.test(bare))) target = gm.code;
   else if (/\b(en|in)\s+(dolares|dollars?|usd)\b/.test(bare)) target = "USD";
   else if (/\b(en|in)\s+(cordobas|nio)\b/.test(bare)) target = "NIO";
+  else {
+    /* LA MONEDA PEDIDA, DEFORMADA (frente del libro
+     * adversario de moneda, 2026-12-31): el eco solo oía la
+     * palabra exacta y «¿y eso en cordovas?» (y el singular
+     * «en cordoba», y «cordoabs») caía a la reparación del
+     * hilo, sin cifra. La palabra tras «en» a una edición
+     * honesta de «cordobas» o «dolares» nombra la moneda,
+     * como en las demás puertas de esta pieza. */
+    const toksEco = bare.split(/\s+/);
+    const enIdx = toksEco.findIndex((t) => t === "en" || t === "in");
+    const palEco = enIdx >= 0 ? toksEco[enIdx + 1] : undefined;
+    if (palEco && unaEdicionHonesta(palEco, "cordobas")) target = "NIO";
+    else if (palEco && unaEdicionHonesta(palEco, "dolares")) target = "USD";
+  }
   if (!target) return null;
   const pieces = frame.pieces.filter((p) => p.minor !== 0);
   const head = pieces[pieces.length - 1];
@@ -44150,6 +44349,17 @@ function answerSingle(
   {
     const cv = costoVidaAnswer(c, folded);
     if (cv) return cv;
+  }
+
+  // 0a2y · EL SALDO AL CORTE, antes del disponible y del
+  // total: la pregunta por el corte de una tarjeta nombrada
+  // caía a la rama del nombre y recibía el saldo de hoy, y la
+  // del disponible con tarjeta nombrada caía al total. El
+  // corte se sirve de la última lectura de la tarjeta, en su
+  // moneda (frente del libro adversario de moneda, 2026-12-31).
+  {
+    const tc = tarjetaCorteAnswer(c, folded);
+    if (tc) return tc;
   }
 
   // 0a2z · ESCUDRIÑIO · FRENTE B: EL CRÉDITO DISPONIBLE, antes

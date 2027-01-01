@@ -79,6 +79,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1177",
+    date: "2027-01-01",
+    level: "menor",
+    clase: "fix",
+    title: {
+      es: "«¿Cuánto debo al corte de mi BAC?» ya contesta con tu saldo al corte",
+      en: "“How much do I owe at my BAC statement cut?” now answers with your statement balance",
+    },
+    points: {
+      es: [
+        "Pregunta por el saldo al corte o por el crédito disponible de una tarjeta nombrada: el Asesor contesta con la cifra de esa tarjeta, también en córdobas cuando la pides así.",
+      ],
+      en: [
+        "Ask for a named card's statement balance or its available credit: the Advisor answers with that card's figure, in córdobas too when you ask for it that way.",
+      ],
+    },
+  },
+  {
     version: "1.3.1176",
     date: "2027-01-01",
     level: "menor",
