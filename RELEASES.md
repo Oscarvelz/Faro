@@ -13574,3 +13574,32 @@ perfecto, conservada.
   pruebas con 7 fallos, el conjunto
   parado de siempre, y tipos en
   cero.
+
+## 1.3.1167 · 2027-01-01
+
+LA FAMILIA A3 DE MONEDA
+(relevo, libro adversario).
+
+El límite de la tarjeta fijado en
+dólares se servía como si fueran
+córdobas, y el porcentaje usado
+mezclaba las dos monedas en la
+misma cuenta. La cura sirve el
+límite en la moneda en que se
+pregunta y calcula el porcentaje
+sin mezclar: 24 de 24 filas
+curadas, con su cuenta nombrada
+($1.500, $185,40 y el 12,36 %).
+Dos declaraciones de su acta
+quedan asentadas: del porcentaje
+usado de cada tarjeta (0 de 95 en
+el libro), esta cura cubre solo lo
+que llega a su puerta, las 8 filas
+falsas de pct_bac; la puerta del
+porcentaje llano es del frente de
+tasa y uso y no se tocó.
+
+- Corrida entera de Canon: 8.114
+  pruebas con 7 fallos, el conjunto
+  parado de siempre, y tipos en
+  cero.
