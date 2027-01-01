@@ -79,6 +79,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1167",
+    date: "2027-01-01",
+    level: "menor",
+    clase: "fix",
+    title: {
+      es: "El límite en dólares y el porcentaje usado ya salen en su moneda",
+      en: "The dollar limit and the used percentage now come out in their currency",
+    },
+    points: {
+      es: [
+        "Si tu tarjeta tiene el límite en dólares, el Asesor lo sirve en córdobas cuando preguntas en córdobas, y el porcentaje usado se calcula sin mezclar monedas.",
+      ],
+      en: [
+        "If your card's limit is in dollars, the Advisor serves it in córdobas when you ask in córdobas, and the used percentage is computed without mixing currencies.",
+      ],
+    },
+  },
+  {
     version: "1.3.1166",
     date: "2026-12-31",
     level: "menor",

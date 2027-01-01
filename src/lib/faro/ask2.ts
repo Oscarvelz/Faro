@@ -23387,10 +23387,31 @@ function caceria865(c: Ctx, folded: string, raw: string): BankResult | null {
     const cards = (c.state.cards ?? []).filter((cd) => cd.limitMinor != null && cd.limitMinor > 0);
     const conSaldo = deudas.filter((d) => d.card);
     if (!cards.length) return r("deudas", L(c.lang, "Tu libro no guarda el límite de ninguna tarjeta: ese dato no está anotado, y sin él no hay porcentaje que calcular. Cuando lo anotes en la tarjeta, te lo digo de ahí.", "Your book holds no card limit: that figure isn't recorded, and without it there is no percentage to compute. Record it on the card and I'll tell you from there."), [], "cobros.tarjetas", 0);
-    const cd = cards[0]!;
-    const saldo = conSaldo[0]?.left ?? 0;
-    const pctU = cd.limitMinor! > 0 ? Math.round((saldo / cd.limitMinor!) * 100) : 0;
-    return r("deudas", L(c.lang, `El límite anotado de tu tarjeta es ${c.money(cd.limitMinor!)} y llevas ${c.money(saldo)} de saldo: el ${pctU}% del límite usado.`, `Your card's recorded limit is ${c.money(cd.limitMinor!)} and the balance is ${c.money(saldo)}: ${pctU}% of the limit used.`), [{ label: L(c.lang, "Límite", "Limit"), minor: cd.limitMinor! }, { label: L(c.lang, "Saldo", "Balance"), minor: saldo }], "cobros.tarjetas", 1);
+    /* FAMILIA A3 DEL LIBRO ADVERSARIO DE MONEDA (2026-12-31):
+     * esta puerta tomaba la primera tarjeta, imprimía su límite
+     * con c.money (la moneda de la pantalla) y dividía el saldo,
+     * ya convertido a la vista, entre el límite crudo de la
+     * tarjeta: la BAC de US$1,500 salía «C$1,500» con «C$6,790.15
+     * de saldo: el 453% del límite usado», cuando son US$1,500,
+     * US$185.40 y el 12.36 %. La tarjeta se resuelve como en la
+     * puerta del nombre: la nombrada por una palabra suya, si es
+     * una sola; si no, la primera, como antes. Las cifras salen
+     * de cardFigures, en la moneda de la tarjeta, y se formatean
+     * con esa moneda; el porcentaje se calcula dentro de esa
+     * moneda y se dice con dos decimales; las piezas viajan
+     * convertidas a la vista, como en la puerta del nombre. */
+    const nombradasA3 = cards.filter((cd) => {
+      const f = foldQ(cd.name);
+      if (f.length >= 3 && folded.includes(f)) return true;
+      return f.split(/\s+/).some((w) => (w.length >= 4 && folded.includes(w)) || (w.length === 3 && new RegExp(`\\b${w}\\b`).test(folded)));
+    });
+    const cd = nombradasA3.length === 1 ? nombradasA3[0]! : cards[0]!;
+    const figA3 = cardFigures(c.state, cd, c.today);
+    const limiteA3 = figA3.limit ?? cd.limitMinor!;
+    const saldoA3 = figA3.known ? figA3.balance : convertMinor(conSaldo.find((d) => foldQ(d.name) === foldQ(cd.name))?.left ?? conSaldo[0]?.left ?? 0, c.display, cd.currency, c.rateE4);
+    const pctA3 = limiteA3 > 0 ? (saldoA3 / limiteA3) * 100 : 0;
+    const pctTxtA3 = pctA3.toFixed(2).replace(/\.?0+$/, "");
+    return r("deudas", L(c.lang, `El límite anotado de tu tarjeta es ${formatMoney(limiteA3, cd.currency, c.lang)} y llevas ${formatMoney(saldoA3, cd.currency, c.lang)} de saldo: el ${pctTxtA3}% del límite usado.`, `Your card's recorded limit is ${formatMoney(limiteA3, cd.currency, c.lang)} and the balance is ${formatMoney(saldoA3, cd.currency, c.lang)}: ${pctTxtA3}% of the limit used.`), [{ label: L(c.lang, "Límite", "Limit"), minor: convertMinor(limiteA3, cd.currency, c.display, c.rateE4) }, { label: L(c.lang, "Saldo", "Balance"), minor: convertMinor(saldoA3, cd.currency, c.display, c.rateE4) }], "cobros.tarjetas", 1);
   }
   if (/(no le debo nada a nadie|no debo nada a nadie|debo algo a alguien)/.test(folded)) {
     return r("deudas", L(c.lang,
