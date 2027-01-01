@@ -24518,6 +24518,20 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
       }
       if (one) {
         const f = loanState(c.state, one, c.today);
+        /* PIEZA ADV-CONVERTIDA (leyes 39 y 41, libro adversario
+         * de moneda de Claude, 2026-12-31): la deuda con persona
+         * se sirve en su moneda de origen; la vista convertida
+         * va además, nombrada como convertida y con la tasa del
+         * libro. Servirla solo convertida era el falso de las
+         * 43 filas de Tío Rafa (US$500 servido solo como
+         * C$18,312.15). Con la moneda de origen igual a la de
+         * la pantalla, la respuesta queda como estaba. Las
+         * piezas viajan convertidas a la vista, como manda el
+         * corte 4 para esta puerta. */
+        if (one.currency !== c.display) {
+          const vistaNombre = c.display === "NIO" ? L(c.lang, "córdobas", "cordobas") : L(c.lang, "dólares", "dollars");
+          return { kind: "answer", family: "deudas", verdict: L(c.lang, `Del préstamo de ${nameOf(one)} te quedan ${formatMoney(f.left, one.currency, c.lang)} por pagar: fueron ${formatMoney(one.amountMinor, one.currency, c.lang)} y has pagado ${formatMoney(f.paid, one.currency, c.lang)}. Convertido a ${vistaNombre} con la tasa de tu libro (${formatRate(c.rateE4)} córdobas por dólar), te quedan ${c.money(vw(f.left, one.currency))}.`, `On the ${nameOf(one)} loan you have ${formatMoney(f.left, one.currency, c.lang)} left to pay: it was ${formatMoney(one.amountMinor, one.currency, c.lang)} and you've paid ${formatMoney(f.paid, one.currency, c.lang)}. Converted to ${vistaNombre} at your book's rate (${formatRate(c.rateE4)} cordobas per dollar), that's ${c.money(vw(f.left, one.currency))} left.`), pieces: [{ label: nameOf(one), minor: vw(f.left, one.currency) }, { label: L(c.lang, "Pagado", "Paid"), minor: vw(f.paid, one.currency) }], note: null, source: ["cobros.debo"], lines: paysOf(one).length };
+        }
         return { kind: "answer", family: "deudas", verdict: L(c.lang, `Del préstamo de ${nameOf(one)} te quedan ${c.money(vw(f.left, one.currency))} por pagar: fueron ${c.money(vw(one.amountMinor, one.currency))} y has pagado ${c.money(vw(f.paid, one.currency))}.`, `On the ${nameOf(one)} loan you have ${c.money(vw(f.left, one.currency))} left to pay: it was ${c.money(vw(one.amountMinor, one.currency))} and you've paid ${c.money(vw(f.paid, one.currency))}.`), pieces: [{ label: nameOf(one), minor: vw(f.left, one.currency) }, { label: L(c.lang, "Pagado", "Paid"), minor: vw(f.paid, one.currency) }], note: null, source: ["cobros.debo"], lines: paysOf(one).length };
       }
       /* LA CERCA DEL TOTAL (cuenta de la base del Corredor,
@@ -25131,6 +25145,21 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
         return palabrasCand.some((w) => bolsaD.has(w));
       });
       if (deudaCand) {
+        /* PIEZA ADV-CONVERTIDA (leyes 39 y 41): la misma puerta
+         * de la deuda nombrada, en su forma corta. planDebts
+         * trae la cifra ya convertida a la vista y pierde la
+         * moneda de origen, así que la deuda se resuelve otra
+         * vez contra su préstamo o su tarjeta para servirla en
+         * su moneda, con la vista convertida nombrada y su
+         * tasa. Las deudas de línea no tienen otra moneda que
+         * la de su saldo y quedan como estaban. */
+        const prestCand = loansOf(c.state).filter((l) => !l.archived).find((l) => l.id === deudaCand.id);
+        const tarjCand = prestCand ? null : storedCards(c.state).filter((x) => !x.archived).find((x) => x.id === deudaCand.id);
+        const crudoCand = prestCand ? { minor: loanState(c.state, prestCand, c.today).left, cur: prestCand.currency as Currency } : tarjCand ? { minor: cardFigures(c.state, tarjCand, c.today).balance, cur: tarjCand.currency as Currency } : null;
+        if (crudoCand && crudoCand.cur !== c.display) {
+          const vistaNombre = c.display === "NIO" ? L(c.lang, "córdobas", "cordobas") : L(c.lang, "dólares", "dollars");
+          return { kind: "answer", family: "deudas", verdict: L(c.lang, `A «${deudaCand.name}» le debes ${formatMoney(crudoCand.minor, crudoCand.cur, c.lang)} (convertido a ${vistaNombre} con la tasa de tu libro, ${formatRate(c.rateE4)} córdobas por dólar: ${c.money(deudaCand.left)}).`, `You owe "${deudaCand.name}" ${formatMoney(crudoCand.minor, crudoCand.cur, c.lang)} (converted to ${vistaNombre} at your book's rate, ${formatRate(c.rateE4)} cordobas per dollar: ${c.money(deudaCand.left)}).`), pieces: [{ label: deudaCand.name, minor: deudaCand.left }], note: null, source: ["cobros.debo"], lines: 0 };
+        }
         return { kind: "answer", family: "deudas", verdict: L(c.lang, `A «${deudaCand.name}» le debes ${c.money(deudaCand.left)}.`, `You owe "${deudaCand.name}" ${c.money(deudaCand.left)}.`), pieces: [{ label: deudaCand.name, minor: deudaCand.left }], note: null, source: ["cobros.debo"], lines: 0 };
       }
     }
@@ -25263,7 +25292,26 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
           const detalleMinimos = cardDebts.map((d) => `${d.name} ${c.money(d.min ?? 0)}`).join(" · ");
           veredictoTarjetas = L(c.lang, `El pago de este mes por los mínimos de las tarjetas es ${c.money(minimos)} (${detalleMinimos}); el saldo entero es ${c.money(sumaTarjetas)}.`, `This month's payment by the cards' minimums is ${c.money(minimos)} (${detalleMinimos}); the whole balance is ${c.money(sumaTarjetas)}.`);
         } else {
-          veredictoTarjetas = L(c.lang, `En tarjetas debes ${c.money(sumaTarjetas)}: ${detalleTarjetas}.`, `On cards you owe ${c.money(sumaTarjetas)}: ${detalleTarjetas}.`);
+          /* PIEZA ADV-CONVERTIDA (ley 41, libro adversario de
+           * moneda de Claude, 2026-12-31): el total de tarjetas
+           * servía cada tarjeta solo convertida a la vista (la
+           * BAC de US$185.40 salía solo como C$6,790.15, 23
+           * filas). Cada tarjeta se sirve en su moneda de
+           * origen y el total va como vista convertida,
+           * nombrada y con la tasa del libro. Si todas las
+           * tarjetas viven en la moneda de la pantalla, la
+           * respuesta queda como estaba. */
+          const crudasTarjetas = cardDebts.map((d) => {
+            const card = storedCards(c.state).filter((x) => !x.archived).find((x) => x.id === d.id);
+            return card ? { name: d.name, minor: cardFigures(c.state, card, c.today).balance, cur: card.currency as Currency } : { name: d.name, minor: d.left, cur: c.display as Currency };
+          });
+          if (crudasTarjetas.some((x) => x.cur !== c.display)) {
+            const detalleOrigen = crudasTarjetas.map((x) => `${x.name} ${formatMoney(x.minor, x.cur, c.lang)}`).join(" · ");
+            const vistaNombre = c.display === "NIO" ? L(c.lang, "córdobas", "cordobas") : L(c.lang, "dólares", "dollars");
+            veredictoTarjetas = L(c.lang, `En tarjetas debes ${detalleOrigen}. En total, convertido a ${vistaNombre} con la tasa de tu libro (${formatRate(c.rateE4)} córdobas por dólar), son ${c.money(sumaTarjetas)}.`, `On cards you owe ${detalleOrigen}. In total, converted to ${vistaNombre} at your book's rate (${formatRate(c.rateE4)} cordobas per dollar), that's ${c.money(sumaTarjetas)}.`);
+          } else {
+            veredictoTarjetas = L(c.lang, `En tarjetas debes ${c.money(sumaTarjetas)}: ${detalleTarjetas}.`, `On cards you owe ${c.money(sumaTarjetas)}: ${detalleTarjetas}.`);
+          }
         }
         if (/(a meses|installments)/.test(folded)) {
           veredictoTarjetas += L(c.lang, " Tu libro no separa cuánto de eso va a meses.", " Your book doesn't separate how much of that is in installments.");

@@ -79,6 +79,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1168",
+    date: "2027-01-01",
+    level: "menor",
+    clase: "fix",
+    title: {
+      es: "Cada deuda se dice primero en su propia moneda",
+      en: "Each debt is stated first in its own currency",
+    },
+    points: {
+      es: [
+        "Lo que debes a una persona y el total de tus tarjetas se dicen primero en la moneda de cada deuda; la conversión viene después, con la tasa declarada.",
+      ],
+      en: [
+        "What you owe a person and your card total are stated first in each debt's own currency; the conversion comes after, with the rate declared.",
+      ],
+    },
+  },
+  {
     version: "1.3.1167",
     date: "2027-01-01",
     level: "menor",
