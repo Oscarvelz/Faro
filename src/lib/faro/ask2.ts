@@ -22432,6 +22432,155 @@ function reglaAnswer(c: Ctx, folded: string): BankResult | null {
 
 /* LA TASA A SECAS — «¿a cómo está el cambio?»: la tasa del libro, sin
  * monto que convertir. */
+/* LA MONEDA PEDIDA (pieza adv-pagar-con, 2026-12-31, del libro
+ * adversario de moneda de Claude, zona PAGAR_CON): la pregunta
+ * que NOMBRA la moneda de destino se sirve convertida con la
+ * tasa del libro declarada. Hasta aquí, la deuda de la BAC en
+ * córdobas («¿cuántos córdobas necesito para pagar la BAC?»),
+ * su mínimo, su crédito disponible pedido en córdobas y lo
+ * ahorrado del mes en dólares se servían en la moneda de
+ * origen, sin convertir (0 de 109 en la zona, 0 de 25 en lo
+ * ahorrado), y la pregunta por la tasa a secas («¿a cómo tengo
+ * el dólar?», «¿qué tasa de cambio tengo?») quedaba muda 15 de
+ * 18 porque la puerta de tasaAnswer solo oye «a cuánto está».
+ * La puerta es estrecha: hace falta la moneda de destino
+ * nombrada y distinta de la moneda de la cifra, y la cifra es
+ * una de tres (la tarjeta nombrada, lo ahorrado del mes) o la
+ * tasa misma. Sin moneda nombrada, nada cambia: la deuda en su
+ * moneda sigue como está (la familia de la deuda servida solo
+ * convertida sin pedirlo es otro frente y no se toca). La tasa
+ * sale del estado (rateE4), nunca escrita a mano. */
+/* Composición de Canon (1.3.1179): la pieza del saldo al corte
+ * (la 1177) ya traía una tarjetaNombradaEn, de otra firma y otro
+ * retorno (la lista de tarjetas que casan); esta, de PAGAR_CON,
+ * devuelve la única que casa o ninguna. La de esta pieza se
+ * llama tarjetaNombradaUnicaEn para que las dos vivan. */
+function tarjetaNombradaUnicaEn(state: LedgerState, folded: string) {
+  const cards = storedCards(state).filter((x) => !x.archived);
+  const hits = cards.filter((card) => {
+    const f = foldQ(card.name);
+    if (f.length >= 3 && folded.includes(f)) return true;
+    const propias = f.split(/\s+/).filter((w) => w.length >= 3 && !cards.some((o) => o !== card && foldQ(o.name).split(/\s+/).includes(w)));
+    return propias.some((w) => new RegExp(`\\b${w}\\b`).test(folded));
+  });
+  return hits.length === 1 ? hits[0] : null;
+}
+
+function monedaPedidaAnswer(c: Ctx, folded: string): BankResult | null {
+  const tgtNio = /\b(cordobas?|cordibas|nio)\b/.test(folded);
+  const tgtUsd = /\b(dolares|dolar|dollars?|dolsres|usd)\b/.test(folded);
+  const perUsd = c.rateE4 / 10000;
+  const perTxt = perUsd.toFixed(4).replace(/\.?0+$/, "");
+  const tasaTxt = L(c.lang, `con la tasa de tu libro (C$ ${perTxt} por dólar)`, `at your book's rate (C$ ${perTxt} per dollar)`);
+  /* LA TASA A SECAS, POR SUS OTRAS VOCES: «qué tasa de cambio
+   * tengo» y «a cómo tengo el dólar» son la misma pregunta que
+   * tasaAnswer sirve cuando la oye; su veredicto es el suyo,
+   * palabra por palabra. La calle y el futuro siguen fuera, con
+   * los mismos vetos de tasaAnswer, y un monto traído es del
+   * conversor, no de la tasa a secas. */
+  if (!/(en la calle|on the street|street rate|va a estar|va a valer|estara a|going to be)/.test(folded)
+    && !amountsIn(folded, c.display).length
+    && (/\bque tasa de cambio\b/.test(folded)
+      || /\ba (como|cuanto|cnt|cyanto|quannto|quanto) (tengo|tenggo|esta|ta) (el|al) dol\w*\b/.test(folded)
+      || /\b(cual|cuanto|como) es la tasa de cambio\b/.test(folded))) {
+    return {
+      kind: "answer", family: "conversor",
+      verdict: L(c.lang, `En tu libro, el dólar está a C$ ${perTxt} — la tasa de tu Mesa de cambio, la misma que usa toda la app (si fijaste una manual, esa es la que manda).`, `In your book, the dollar is at C$ ${perTxt} — your Exchange desk's rate, the same one the whole app uses (if you set a manual one, that's the one in charge).`),
+      pieces: [], note: null, source: ["cambio.mesa"], lines: 0,
+      actions: reportDoor(c, "cambio.mesa", "Ir a la Mesa de cambio", "Go to the Exchange desk"),
+    };
+  }
+  if (tgtNio === tgtUsd) return null;
+  const target: Currency = tgtNio ? "NIO" : "USD";
+  const targetName = target === "NIO" ? L(c.lang, "córdobas", "córdobas") : L(c.lang, "dólares", "dollars");
+  /* LO AHORRADO DEL MES EN DÓLARES: la cifra es el apartado del
+   * mes en curso, la misma que el flujo de ahorros sirve en la
+   * moneda de vista («este mes: C$8,800»); aquí se sirve
+   * convertida porque la pregunta la pide en dólares. */
+  if (target === "USD" && c.display !== "USD"
+    && /(ahorr\w*|aohrre|apart\w*)/.test(folded)
+    && /(este mes|ete mes|esre mes|this month)/.test(folded)
+    && /(cuanto|cuantos|cnt|quanto|quannto)\b/.test(folded)) {
+    const esteMes = (c.state.months[c.key]?.lines ?? []).filter((l) => l.active && roleOf(c.state, l.categoryId) === "savings").reduce((a, l) => a + view(c, l), 0);
+    if (esteMes > 0) {
+      const conv = convertMinor(esteMes, c.display, "USD", c.rateE4);
+      return {
+        kind: "answer", family: "ahorros",
+        verdict: L(c.lang, `Este mes apartaste ${c.money(esteMes)} — en dólares son ${formatMoney(conv, "USD", c.lang)}, ${tasaTxt}.`, `This month you set aside ${c.money(esteMes)} — in dollars that's ${formatMoney(conv, "USD", c.lang)}, ${tasaTxt}.`),
+        pieces: [{ label: L(c.lang, "Este mes", "This month"), minor: esteMes }],
+        note: L(c.lang, "Es lo que tus líneas de ahorro suman este mes, convertido con la tasa de tu libro.", "It's what your savings lines add up to this month, converted at your book's rate."),
+        source: ["ahorros.mes"], lines: 0,
+      };
+    }
+    return null;
+  }
+  /* LA TARJETA NOMBRADA EN LA OTRA MONEDA: su saldo, su mínimo
+   * o su crédito disponible, según la palabra de cifra que la
+   * pregunta trae, convertidos a la moneda nombrada. */
+  const card = tarjetaNombradaUnicaEn(c.state, folded);
+  if (!card || target === card.currency) return null;
+  const f = cardFigures(c.state, card, c.today);
+  if (!f.known) return null;
+  const esMin = /\b(minimo|minomo)\b/.test(folded);
+  const esDisp = !esMin && /\b(credito|disponible)\b/.test(folded) && /\b(queda|quedan|disponible|credito)\b/.test(folded);
+  const fig = esMin ? f.min : esDisp ? f.avail : f.balance;
+  if (fig == null) return null;
+  const conv = convertMinor(fig, card.currency, target, c.rateE4);
+  const origTxt = formatMoney(fig, card.currency, c.lang);
+  const convTxt = formatMoney(conv, target, c.lang);
+  const verdict = esMin
+    ? L(c.lang, `El pago mínimo de «${card.name}» es ${origTxt} — en ${targetName} son ${convTxt}, ${tasaTxt}.`, `The minimum payment on "${card.name}" is ${origTxt} — in ${targetName} that's ${convTxt}, ${tasaTxt}.`)
+    : esDisp
+      ? L(c.lang, `En «${card.name}» te quedan ${origTxt} de crédito disponible — en ${targetName} son ${convTxt}, ${tasaTxt}.`, `On "${card.name}" you have ${origTxt} of available credit — in ${targetName} that's ${convTxt}, ${tasaTxt}.`)
+      : L(c.lang, `En «${card.name}» debes ${origTxt} — en ${targetName} son ${convTxt}, ${tasaTxt}.`, `On "${card.name}" you owe ${origTxt} — in ${targetName} that's ${convTxt}, ${tasaTxt}.`);
+  return {
+    kind: "answer", family: "deudas",
+    verdict,
+    pieces: [{ label: card.name, minor: convertMinor(fig, card.currency, c.display, c.rateE4) }],
+    note: null, source: ["cobros.tarjetas"], lines: 0,
+  };
+}
+
+/* EL SEGUIMIENTO DEL DISPONIBLE EN LA OTRA MONEDA (la misma
+ * pieza): «y eso en córdobas» tras el disponible de una tarjeta
+ * no nombra ni la tarjeta ni la cifra — las trae el marco: la
+ * pregunta guardada es el seguimiento corto de la tarjeta («y
+ * en la bac») o la pregunta del disponible con su tarjeta. El
+ * eco conversor convertía la última pieza del marco, que era
+ * el total o el saldo, no el disponible. Aquí se sirve el
+ * disponible de esa tarjeta, convertido a la moneda nombrada
+ * con la tasa del libro declarada. Sin esa cadena en el marco,
+ * la puerta calla y el eco sigue como siempre. */
+function monedaEcoDisponible(state: LedgerState, lang: Lang, frame: ConvoFrame, raw: string, today: string): Extract<BankResult, { kind: "answer" }> | null {
+  const bare = normalizeEs(repairGateTypos(foldQ(raw))).replace(/[¿?¡!.,;]+/g, " ").replace(/\s+/g, " ").trim();
+  if (!bare || bare.split(/\s+/).length > 8) return null;
+  if (amountsIn(raw, state.settings.display).length) return null;
+  if (!/\b(eso|esto|that)\b/.test(bare)) return null;
+  let target: Currency | null = null;
+  if (/\ben (cordobas?|cordibas|nio)\b/.test(bare)) target = "NIO";
+  else if (/\ben (dolares|dolar|dollars?|dolsres|usd)\b/.test(bare)) target = "USD";
+  if (!target) return null;
+  const q = frame.question ?? "";
+  const card = tarjetaNombradaUnicaEn(state, q);
+  if (!card) return null;
+  const qCorta = /^(y|and)\b/.test(q) && q.split(/\s+/).length <= 7;
+  const qDisp = /(disponible|credito|me queda|available|credit)/.test(q);
+  if (!qCorta && !qDisp) return null;
+  const f = cardFigures(state, card, today);
+  if (!f.known || f.avail == null) return null;
+  const rateE4 = state.settings.rateE4;
+  const perTxt = (rateE4 / 10000).toFixed(4).replace(/\.?0+$/, "");
+  const conv = convertMinor(f.avail, card.currency, target, rateE4);
+  const targetName = target === "NIO" ? L(lang, "córdobas", "córdobas") : L(lang, "dólares", "dollars");
+  return {
+    kind: "answer", family: "conversor",
+    verdict: L(lang, `El crédito disponible de «${card.name}» — ${formatMoney(f.avail, card.currency, lang)} — en ${targetName} son ${formatMoney(conv, target, lang)}, con la tasa de tu libro (C$ ${perTxt} por dólar).`, `The available credit on "${card.name}" — ${formatMoney(f.avail, card.currency, lang)} — in ${targetName} is ${formatMoney(conv, target, lang)}, at your book's rate (C$ ${perTxt} per dollar).`),
+    pieces: [{ label: L(lang, `Disponible en «${card.name}»`, `Available on "${card.name}"`), minor: convertMinor(f.avail, card.currency, state.settings.display, rateE4) }],
+    note: L(lang, "Viene de tu respuesta anterior: el disponible es el límite menos lo usado de esa tarjeta.", "From your previous answer: available credit is that card's limit minus what's used."),
+    source: ["cambio.mesa"], lines: 0,
+  };
+}
+
 function tasaAnswer(c: Ctx, folded: string): BankResult | null {
   /* OLA 654 (examen sellado): LA TASA FUTURA NO VIVE EN LA
    * MESA — «what's the dollar going to be at in December»
@@ -40116,6 +40265,17 @@ function answerBankQuestionInner(
       return supuestosResult(state, convo, lang, /(sin (ese|el) supuesto|sin asumir|without that assumption)/.test(rawGate), askFrame ?? null);
     }
   }
+  /* LA MONEDA PEDIDA · EL SEGUIMIENTO DEL DISPONIBLE (pieza
+   * adv-pagar-con, 2026-12-31): «y eso en córdobas» tras el
+   * disponible de una tarjeta se sirve antes que las hijas y
+   * que el eco conversor — el eco convertía la última pieza
+   * del marco (el total o el saldo), no el disponible que la
+   * cadena preguntaba. La puerta lee la cadena en el marco:
+   * sin tarjeta del disponible en la pregunta guardada, calla. */
+  if (!pin && convo) {
+    const ecoDisp = monedaEcoDisponible(state, lang, convo, raw, today);
+    if (ecoDisp) return { ...ecoDisp, convo: buildConvoFrame(state, key, names, raw, today, ecoDisp) };
+  }
   /* LAS HIJAS DEL DESGLOSE (frente de composición, primer
    * corte, 2026-12-23): antes de los ecos — un eco sin
    * sustitución aplicable repetiría el desglose de la madre
@@ -44445,6 +44605,21 @@ function answerSingle(
   {
     const fr = fronteraAnswer(c, folded);
     if (fr) return fr;
+  }
+
+  // 0a1y · LA MONEDA PEDIDA (pieza adv-pagar-con, 2026-12-31):
+  // la pregunta que nombra la moneda de destino se sirve
+  // convertida con la tasa del libro declarada — la tarjeta
+  // nombrada, lo ahorrado del mes y la tasa a secas por sus
+  // otras voces. Va antes de la tasa de ahorro (0a1): «cuánto
+  // he ahorrado este mes en dólares» trae voz de ahorro y la
+  // tasa la leía como su porcentaje, sin convertir. Su puerta
+  // es estrecha (moneda nombrada y distinta de la de la
+  // cifra); sin ella, la cascada sigue como siempre y la
+  // deuda en su moneda no se mueve.
+  {
+    const mp = monedaPedidaAnswer(c, folded);
+    if (mp) return mp;
   }
 
   // 0a1 · LA TASA (ola 69): la tasa de ahorro y su juicio se juzgan

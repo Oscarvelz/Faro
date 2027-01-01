@@ -79,6 +79,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1179",
+    date: "2027-01-01",
+    level: "menor",
+    clase: "fix",
+    title: {
+      es: "«¿Cuánto debo en la BAC en córdobas?» ya contesta en córdobas",
+      en: "“How much do I owe on the BAC in córdobas?” now answers in córdobas",
+    },
+    points: {
+      es: [
+        "Cuando pides una cifra de tu tarjeta en la otra moneda, el Asesor la sirve en esa moneda con la tasa de tu libro declarada, en vez de darte la cifra en la moneda de la tarjeta.",
+      ],
+      en: [
+        "When you ask for a card figure in the other currency, the Advisor serves it in that currency with your book's rate declared, instead of giving you the figure in the card's own currency.",
+      ],
+    },
+  },
+  {
     version: "1.3.1178",
     date: "2027-01-01",
     level: "menor",
