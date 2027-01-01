@@ -79,6 +79,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1170",
+    date: "2027-01-01",
+    level: "menor",
+    clase: "fix",
+    title: {
+      es: "«Olvídalo» y «¿ya quedó anotado?» ya tienen respuesta",
+      en: "“Forget it” and “did it save?” now get an answer",
+    },
+    points: {
+      es: [
+        "Di «olvídalo» y el Asesor descarta lo que traías; pregunta «¿ya quedó anotado?» y te confirma; y «¿qué te dije que gasté hoy?» te recuerda lo dictado. Antes esos tres turnos quedaban en silencio.",
+      ],
+      en: [
+        "Say “forget it” and the Advisor discards what you had going; ask “did it save?” and it confirms; and “what did I tell you I spent today?” recalls your dictation. Before, those three turns met silence.",
+      ],
+    },
+  },
+  {
     version: "1.3.1169",
     date: "2027-01-01",
     level: "menor",

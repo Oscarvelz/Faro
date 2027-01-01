@@ -72,14 +72,14 @@ import { takeTurn } from "@/lib/faro/turns";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronDown, Compass, CreditCard, Flag, History, Hourglass, LogIn, LogOut, Mic, PiggyBank, Scale, Send, Settings, Shield, Sunrise, ThumbsDown, ThumbsUp, Wallet, X } from "lucide-react";
 import { answerBankQuestion, preparaRespuesta, answerFollowUp, bankChips, classifyBankQuestion, convoAfterFollowUp, convoTurnoMuerto, type AskFrame, type BankResult, type ConvoFrame } from "@/lib/faro/ask2";
-import { alPreguntar, aplicarTurno, esAfirmacion, esNegacion, registrarActoDeTarjeta, sesionVacia, type SesionHilo } from "@/lib/faro/libreta";
+import { alPreguntar, aplicarTurno, esAfirmacion, esCancelacion, esNegacion, registrarActoDeTarjeta, sesionVacia, type SesionHilo } from "@/lib/faro/libreta";
 import { pedirCabezas } from "@/lib/faro/cabezas-carga";
 import { conOidos } from "@/lib/faro/oidos-limpios.js";
 import { appendEntry, askRecordOf, entryDateLabel, entryFromResult, latestOfKey } from "@/lib/faro/askrecord";
 import type { AskEntry } from "@/lib/faro/types";
 import { AskRecordPage } from "./ask-record";
-import { parsePrograma, parseRelato, parseRelatoRespuesta, programaCadenceText, type ProgramaResult, type RelatoDraft, type RelatoResult } from "@/lib/faro/relato";
-import { esRefinamientoOrden, parseOrden, parseOrdenRespuesta, type OrdenResult } from "@/lib/faro/orden";
+import { parsePrograma, parseRelato, parseRelatoRespuesta, programaCadenceText, type ProgramaDraft, type ProgramaResult, type RelatoDraft, type RelatoResult } from "@/lib/faro/relato";
+import { esRefinamientoOrden, parseOrden, parseOrdenRespuesta, type OrdenDraft, type OrdenResult } from "@/lib/faro/orden";
 import { applyOrdenDraft } from "@/lib/faro/orden-settle";
 import { crearDesdeRelato, crearInicio, crearRespuesta, type CrearPropuesta, type CrearStep } from "@/lib/faro/crear";
 import { applyCrearDraft, locatePendingLine, rawNameFor } from "@/lib/faro/crear-settle";
@@ -167,6 +167,39 @@ function todayLocal(): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
 
+/* LAS PUERTAS DEL ACUSE (pieza conv-acuses, acta de la casa del
+ * libro de conversaciones, familias 6 y 7): con la tarjeta viva,
+ * «olvídalo» soltaba el borrador en silencio y «¿ya quedó
+ * anotado?» no tenía ninguna puerta que lo contestara desde el
+ * estado. Las dos formas son de turno entero: se plegan, se les
+ * quitan las muletillas de cola del banco y el resto tiene que
+ * casar entero — una pregunta que solo las roza («¿cuánto llevo,
+ * olvídalo de una vez?») sigue su camino. La cancelación crece
+ * desde esCancelacion de la libreta con las formas del banco
+ * («no lo anotes», «mejor no», «ya no, déjalo»). */
+const ACUSE_COLA = new Set(["pues", "eso", "ahi", "jaja", "lol", "pls", "ayuda", "urgente", "mijo", "seguro", "verdad", "de", "nada", "mas", "para", "saber", "porfa", "porfis", "favor", "por"]);
+function acuseLimpio(q: string): string {
+  const toks = foldQ(q).replace(/[¿?¡!.,;:]+/g, " ").split(" ").filter(Boolean);
+  while (toks.length && ACUSE_COLA.has(toks[toks.length - 1])) toks.pop();
+  return toks.join(" ");
+}
+function esCancelacionTarjeta(q: string): boolean {
+  if (esCancelacion(q)) {
+    const f = acuseLimpio(q);
+    if (/^(olvidalo|olvida eso|cancela eso|cancela|dejalo|forget it|cancel it|never mind|stop)$/.test(f)) return true;
+  }
+  const f = acuseLimpio(q);
+  return /^(no lo anotes|no mejor no lo anotes|mejor no|cancela eso|ya no dejalo|lla no dejalo|descartalo|descarta eso)$/.test(f);
+}
+function esVerificacionTarjeta(q: string): boolean {
+  const f = acuseLimpio(q);
+  return /^((ya|lla) )?(quedo|queedo) (bien |bein )?anotado$/.test(f)
+    || /^lo anota(ste|sre|te)$/.test(f)
+    || /^se (guardo|gyardo)$/.test(f)
+    || /^did it (post|save)$/.test(f)
+    || /^is it posted$/.test(f);
+}
+
 export function AskBox() {
   const { session, lang, names, key, commit, commitGuarded, chooseMode, has, mode, fmt, goTopic, confirm } = useFaro();
   // 1.3.535 · EL SALUDO (fallo de Oscar): al abrir la caja, el Asesor
@@ -199,6 +232,11 @@ export function AskBox() {
   // aplicarTurno tras la respuesta. Sin este cableado la pieza es
   // inerte; la ley de edad de la libreta gobierna la frontera.
   const hiloRef = useRef<SesionHilo>(sesionVacia());
+  /* LAS PUERTAS DEL ACUSE (pieza conv-acuses): lo último que el
+   * toque asentó, con su resumen, para que «¿ya quedó anotado?»
+   * se conteste desde el estado verdadero. Nace en los confirm*
+   * y se apaga cuando una tarjeta nueva se presenta. */
+  const acuseRef = useRef<string | null>(null);
   // OLA 902: el nombre tejido en el trato — el primer saludo de la
   // conversación y la primera despedida lo llevan, una vez cada
   // uno; la conversación que sigue no lo repite (no muletilla).
@@ -553,6 +591,42 @@ export function AskBox() {
         return;
       }
     }
+    /* LAS PUERTAS DEL ACUSE (pieza conv-acuses, familias 6 y 7
+     * del libro de conversaciones): antes de que el turno nuevo
+     * apague el estado pendiente, el turno se atiende contra la
+     * tarjeta viva. La cancelación la suelta y lo dice; la
+     * verificación se contesta desde el estado verdadero: la
+     * tarjeta que sigue viva (no, sigue en borrador), lo último
+     * que el toque asentó (sí, con su resumen) o la nada (no hay
+     * nada pendiente ni recién asentado). La tarjeta de la
+     * verificación queda viva: contestar no dispone de ella. */
+    if (!pin) {
+      const viva = resumenTarjetaViva();
+      if (viva !== null && esCancelacionTarjeta(clean)) {
+        setRelato(null);
+        setPrograma(null);
+        setOrden(null);
+        acuseRef.current = null;
+        setCaps(false);
+        setAsked(clean);
+        setResult({ kind: "answer", family: "meta", verdict: L(`Listo, lo descarté: no quedó anotado. Era ${viva}.`, `Done, I dropped it: nothing was posted. It was ${viva}.`), pieces: [], note: null, source: [], lines: 0 });
+        setText("");
+        return;
+      }
+      if (esVerificacionTarjeta(clean)) {
+        setCaps(false);
+        setAsked(clean);
+        if (viva !== null) {
+          setResult({ kind: "answer", family: "meta", verdict: L(`No, todavía no: sigue en borrador, sin asentar: ${viva}.`, `No, not yet: it's still a draft, not posted: ${viva}.`), pieces: [], note: null, source: [], lines: 0 });
+        } else if (acuseRef.current) {
+          setResult({ kind: "answer", family: "meta", verdict: L(`Sí, quedó anotado: ${acuseRef.current}.`, `Yes, it's posted: ${acuseRef.current}.`), pieces: [], note: null, source: [], lines: 0 });
+        } else {
+          setResult({ kind: "answer", family: "meta", verdict: L("No quedó nada anotado: no hay ningún borrador pendiente ni nada recién asentado.", "Nothing was posted: there's no draft pending and nothing just posted."), pieces: [], note: null, source: [], lines: 0 });
+        }
+        setText("");
+        return;
+      }
+    }
     setCaps(false);
     setPendingRename(null);
     setPendingPersonSave(null);
@@ -650,6 +724,7 @@ export function AskBox() {
               if (rr.kind === "drafts") {
                 hiloRef.current = registrarActoDeTarjeta(hiloRef.current, clean, new Date().toISOString());
               }
+              acuseRef.current = null;
               setRelato(rr);
               setRelatoRaw(clean);
               setResult(null);
@@ -664,6 +739,7 @@ export function AskBox() {
           // cascada, y programar jamás roba una pregunta ni un relato.
           const pr: ProgramaResult = (relatoDesnudo || relatoAccion) ? { kind: "unknown" } : parsePrograma(session.ledger, key, lang, names, clean, todayLocal());
           if (pr.kind !== "unknown") {
+            acuseRef.current = null;
             setPrograma(pr);
             setProgramaRaw(clean);
             setResult(null);
@@ -680,6 +756,7 @@ export function AskBox() {
         if (has("advisor.orden") && !relatoDesnudo && !relatoAccion) {
           const orr = parseOrden(session.ledger, key, lang, names, clean, todayLocal());
           if (orr.kind !== "unknown") {
+            acuseRef.current = null;
             setOrden(orr);
             setOrdenRaw(clean);
             setResult(null);
@@ -749,6 +826,7 @@ export function AskBox() {
     /* LA CURA V2: la cascada no tuvo respuesta; el borrador de la
      * puerta desnuda, guardado arriba, se presenta ahora. */
     if (relatoDesnudo && r.kind === "unknown") {
+      acuseRef.current = null;
       setRelato(relatoDesnudo);
       setRelatoRaw(clean);
       setResult(null);
@@ -760,6 +838,7 @@ export function AskBox() {
     /* LA CUARTA PIEZA: la cascada no tuvo respuesta; la pregunta
      * de la acción, guardada arriba, se presenta ahora. */
     if (relatoAccion && r.kind === "unknown") {
+      acuseRef.current = null;
       setRelato(relatoAccion);
       setRelatoRaw(clean);
       setResult(null);
@@ -978,12 +1057,35 @@ export function AskBox() {
     setText("");
   }
 
+  /* LAS PUERTAS DEL ACUSE (pieza conv-acuses): el resumen de una
+   * tarjeta, en una línea: concepto y monto de cada borrador. Lo
+   * usan el acuse del descarte y el de la verificación, para
+   * nombrar lo que se soltó o lo que quedó. */
+  function resumenRelato(drafts: RelatoDraft[]): string {
+    return drafts.map((d) => (d.amountMinor ? `${d.concept} ${formatMoney(d.amountMinor, d.currency, lang)}` : d.concept)).join(" · ");
+  }
+  function resumenPrograma(drafts: ProgramaDraft[]): string {
+    return drafts.map((d) => (d.amountMinor ? `${d.concept} ${formatMoney(d.amountMinor, d.currency, lang)}` : d.concept)).join(" · ");
+  }
+  function resumenOrden(o: OrdenDraft): string {
+    if (o.op === "archivar" || o.op === "corregir-monto" || o.op === "corregir-fecha") return o.concept;
+    if (o.op === "tope") return o.categoryName;
+    return o.setting;
+  }
+  function resumenTarjetaViva(): string | null {
+    if (relato?.kind === "drafts") return resumenRelato(relato.drafts);
+    if (programa?.kind === "schedules") return resumenPrograma(programa.drafts);
+    if (orden?.kind === "order") return resumenOrden(orden.order);
+    return null;
+  }
+
   // 1.3.445: el toque que dispone del relato — el eco ya dijo lo que
   // se oyó; este toque lo asienta en el libro por la costura de
   // relato-settle (que jamás asienta un duplicado dos veces).
   function confirmRelato() {
     if (!session || relato?.kind !== "drafts") return;
     const drafts = relato.drafts;
+    acuseRef.current = resumenRelato(drafts);
     commit((s) => settleRelatoDrafts(s, drafts, lang), L("Asentar el relato", "Post the story"));
     importToast({ text: L("Quedó asentado en tu libro.", "It's posted in your book.") });
     setRelato(null);
@@ -996,6 +1098,7 @@ export function AskBox() {
   function confirmPrograma() {
     if (!session || programa?.kind !== "schedules") return;
     const drafts = programa.drafts;
+    acuseRef.current = resumenPrograma(drafts);
     commit((s) => settleProgramaDrafts(s, drafts), L("Dejar programado", "Schedule it"));
     importToast({ text: L("Quedó programado en tu libro.", "It's scheduled in your book.") });
     setPrograma(null);
@@ -1008,6 +1111,7 @@ export function AskBox() {
   function confirmOrden() {
     if (!session || orden?.kind !== "order") return;
     const o = orden.order;
+    acuseRef.current = resumenOrden(o);
     if (o.op === "ajuste" && o.setting === "mode") {
       chooseMode(o.value as "esencial" | "ritmo" | "completo");
       importToast({ text: L("Quedó cambiado.", "It's changed.") });

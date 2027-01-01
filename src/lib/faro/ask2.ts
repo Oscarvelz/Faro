@@ -42365,6 +42365,90 @@ function diaEseDia(q: string, a: "es" | "en", hoy: string, libro: any): any { co
   if (x === y) return { de, respuesta: (es ? (x ? `${ve} lo mismo${en} en las dos quincenas de ${mn(p.mes)}: ${$(x)} en cada una.` : `En ${mn(p.mes)} no hay ${g ? "gastos" : "ingresos"} anotados${en}.`) : x ? `${g ? "You spent the same" : "The same came in"}${en} in both halves of ${mn(p.mes)}: ${$(x)} each.` : `There ${g ? "are no expenses" : "is no income"} on record${en} in ${mn(p.mes)}.`) + hasta + av };
   return { de, respuesta: (es ? `${ve} ${mm}${en} en la ${pr ? "primera" : "segunda"} quincena de ${mn(p.mes)}, ${tx(pr)}: ${$(M)}. En la ${pr ? "segunda" : "primera"}, ${tx(!pr)}, ${$(N)}.` : `${g ? `You spent ${mm}` : `${may(mm)} came in`}${en} ${g ? "in" : "during"} the ${pr ? "first" : "second"} half of ${mn(p.mes)}, ${tx(pr)}: ${$(M)}. In the ${pr ? "second" : "first"}, ${tx(!pr)}, ${$(N)}.`) + hasta + av }; }
 
+/* LA FAMILIA DEL RECUERDO DEL HILO (pieza conv-acuses, acta de la
+ * casa del libro de conversaciones, familias 9 y su sonda de
+ * categoría): «¿qué te dije que gasté hoy?» y «¿en qué categoría lo
+ * pusiste?» no tenían puerta: la forma sin signos caía al relato
+ * como dictado nuevo (pedía el monto) y la forma con signos caía a
+ * la cascada, que callaba o servía el total del mes. La familia
+ * contesta desde el libro: lo asentado ese día, con su monto y su
+ * concepto, y la categoría de la última línea asentada de ese día.
+ * Las formas son de turno entero, ya plegadas y sin las muletillas
+ * de cola del banco; un dictado de verdad («gasté 15 hoy») no casa
+ * ninguna de las dos y sigue su camino. Toda marca de la familia
+ * trae el verbo de decir («te dije», «tell you» / «say»): la forma
+ * desnuda del gasto de hoy, en los dos idiomas («qué gasté hoy»,
+ * «what did I spend today»), es la pregunta diaria de la cascada y
+ * no de esta familia; la cerca es costura-relato.test.ts, que la
+ * clava a la cascada con su respuesta del libro. */
+const RECUERDO_COLA = new Set(["pues", "eso", "ahi", "jaja", "lol", "pls", "ayuda", "urgente", "mijo", "seguro", "verdad", "nada", "mas", "para", "saber", "porfa", "porfis", "favor"]);
+function recuerdoLimpio(raw: string): string {
+  let f = foldQ(raw).replace(/[¿?¡!.,;:]+/g, " ").replace(/\s+/g, " ").trim();
+  const toks = f.split(" ").filter(Boolean);
+  while (toks.length && RECUERDO_COLA.has(toks[toks.length - 1])) toks.pop();
+  f = toks.join(" ");
+  return f;
+}
+export function recuerdoDictado(raw: string): { tipo: "gasto" | "ingreso"; dia: "hoy" | "ayer" | "anteayer" } | null {
+  const f = recuerdoLimpio(raw);
+  const m = /^(?:que|q) te (?:dije|dje) (?:que|q) (gaste|gast|pague|page|entro|entre|ingreso)(?: (hoy|oy|ayer|anteayer))?$/.exec(f);
+  if (m) {
+    const verbo = m[1];
+    const dia = (m[2] === "ayer" ? "ayer" : m[2] === "anteayer" ? "anteayer" : "hoy") as "hoy" | "ayer" | "anteayer";
+    return { tipo: verbo === "entro" || verbo === "entre" || verbo === "ingreso" ? "ingreso" : "gasto", dia };
+  }
+  if (/^what did i (?:tell you|say) i (?:spent|spend|paid|pay)( today| yesterday)?$/.test(f)) return { tipo: "gasto", dia: f.endsWith("yesterday") ? "ayer" : "hoy" };
+  if (/^what did i (?:tell you|say) i (?:got|get|received|receive)( today| yesterday)?$/.test(f)) return { tipo: "ingreso", dia: f.endsWith("yesterday") ? "ayer" : "hoy" };
+  return null;
+}
+export function recuerdoCategoria(raw: string): boolean {
+  const f = recuerdoLimpio(raw);
+  return /^en que categoria lo pusiste$/.test(f) || /^what category did you put it in$/.test(f);
+}
+export function esPreguntaRecuerdo(raw: string): boolean {
+  return recuerdoDictado(raw) !== null || recuerdoCategoria(raw);
+}
+export function recuerdoRespuesta(state: LedgerState, key: string, lang: Lang, names: Namer, raw: string, today: string): BankResult | null {
+  const rec = recuerdoDictado(raw);
+  const pideCat = !rec && recuerdoCategoria(raw);
+  if (!rec && !pideCat) return null;
+  const { display, rateE4 } = state.settings;
+  const c: Ctx = {
+    state, key, lang, names, today, display, rateE4,
+    money: (n: number) => formatMoney(n, display, lang),
+    mode: bookMode(state), learned: [], advisorName: null, greetPending: false, callIndex: 0,
+  };
+  const diaIso = rec ? (rec.dia === "hoy" ? today : addDaysIso(today, rec.dia === "ayer" ? -1 : -2)) : today;
+  const delDia = allLines(c).filter((l) => lineDate(l) === diaIso);
+  if (pideCat) {
+    const conCat = delDia.filter((l) => l.kind.startsWith("expense") && l.categoryId);
+    const l = conCat[conCat.length - 1];
+    if (!l) {
+      const gastos = delDia.filter((x) => x.kind.startsWith("expense"));
+      const g = gastos[gastos.length - 1];
+      if (g) {
+        return { kind: "answer", family: "free", verdict: L(lang, `Quedó asentado, pero sin categoría: ${g.concept}.`, `It was posted, but with no category: ${g.concept}.`), pieces: [], note: null, source: ["libros.lineas"], lines: 1 };
+      }
+      return { kind: "answer", family: "free", verdict: L(lang, "Eso no quedó asentado hoy: tu libro no trae ninguna línea de hoy con categoría que nombrarte.", "That wasn't posted today: your book holds no line from today with a category to name."), pieces: [], note: null, source: ["libros.lineas"], lines: 0 };
+    }
+    const cat = names.cat(l.categoryId) || l.categoryId;
+    const sub = l.subId ? names.sub(l.subId) : "";
+    const detalle = `${l.concept} ${c.money(view(c, l))}`;
+    return { kind: "answer", family: "free", verdict: L(lang, `Lo pusiste en ${cat}${sub && sub !== cat ? `, en ${sub}` : ""}: ${detalle}.`, `You put it in ${cat}${sub && sub !== cat ? `, under ${sub}` : ""}: ${detalle}.`), pieces: [], note: null, source: ["libros.lineas"], lines: 1 };
+  }
+  const lineas = delDia.filter((l) => (rec!.tipo === "ingreso" ? l.kind.startsWith("income") : l.kind.startsWith("expense")));
+  const diaTxt = rec!.dia === "hoy" ? L(lang, "Hoy", "Today") : rec!.dia === "ayer" ? L(lang, "Ayer", "Yesterday") : L(lang, "Anteayer", "The day before yesterday");
+  if (!lineas.length) {
+    return { kind: "answer", family: "free", verdict: rec!.tipo === "ingreso"
+      ? L(lang, `${diaTxt} tu libro no trae ningún ingreso asentado.`, `${diaTxt} your book holds no income posted.`)
+      : L(lang, `${diaTxt} tu libro no trae ningún gasto asentado.`, `${diaTxt} your book holds no expense posted.`), pieces: [], note: null, source: ["libros.lineas"], lines: 0 };
+  }
+  const lista = lineas.map((l) => `${l.concept} ${c.money(view(c, l))}`).join(" · ");
+  return { kind: "answer", family: "free", verdict: rec!.tipo === "ingreso"
+    ? L(lang, `${diaTxt} te entró: ${lista}.`, `${diaTxt} you had come in: ${lista}.`)
+    : L(lang, `${diaTxt} me dictaste: ${lista}.`, `${diaTxt} you told me: ${lista}.`), pieces: [], note: null, source: ["libros.lineas"], lines: lineas.length };
+}
+
 export function eseDiaRespuesta(state: LedgerState, raw: string, lang: string, today: string): BankResult | null {
   const r: any = diaEseDia(raw, lang as "es" | "en", today, state);
   return r ? { kind: "answer", family: "free", verdict: r.respuesta, pieces: [], note: null, source: [], lines: 0 } : null;
@@ -42686,6 +42770,15 @@ function answerBankQuestionCasa(
       const rc = answerBankQuestion(state, key, lang, names, canon, parseCtx, today, pin, mode, learned, convo, askFrame, self);
       if (rc.kind !== "unknown") return rc;
     }
+  }
+  /* LA FAMILIA DEL RECUERDO DEL HILO (pieza conv-acuses): la
+   * pregunta por lo dictado en el día y por su categoría se
+   * contesta desde el libro antes que ninguna otra familia: la
+   * forma con signos caía antes en la familia del total del mes
+   * y daba una cifra que no era la de ese día. */
+  {
+    const rr2 = recuerdoRespuesta(state, key, lang, names, raw, today);
+    if (rr2) return rr2;
   }
   /* RELEVO · AHORROS (2026-12-27): la frase de lo guardado
    * corre en su forma canónica por la misma puerta; si esa no
@@ -45731,6 +45824,12 @@ function classifyBankQuestionBase(raw: string): { isQuestion: boolean; family: B
     || /^(on|en)\s+[a-záéíóúñ]+(\s+[a-záéíóúñ]+)?$/.test(restoCorr));
   const isQuestion = esCorreccionMetrica
     || esCorreccionDesplazamiento
+    /* LA FAMILIA DEL RECUERDO DEL HILO (pieza conv-acuses): «qué
+     * te dije que gasté hoy» sin signos no trae palabra de
+     * pregunta y el relato la tomaba por dictado nuevo; con su
+     * forma entera reconocida, el turno es pregunta y la cascada
+     * la sirve desde el libro. */
+    || esPreguntaRecuerdo(raw)
     /* LIBRO 7 · QUÉ CATEGORÍA SUBIÓ (pieza libro7-categoria): la
      * forma «en qué gasté más en X que en Y» no trae palabra de
      * pregunta de la lista y la puerta la dejaba caer al dictado
