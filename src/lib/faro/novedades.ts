@@ -79,6 +79,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1178",
+    date: "2027-01-01",
+    level: "menor",
+    clase: "fix",
+    title: {
+      es: "«¿Cuánto tenía en Wells Fargo en octubre?» ya contesta con tu saldo",
+      en: "“How much did I have in Wells Fargo in October?” now answers with your balance",
+    },
+    points: {
+      es: [
+        "Esa pregunta recibía «gastaste $0» porque una cuenta no gasta: ahora el Asesor contesta con el saldo guardado de ese mes, y «¿cuánto ha bajado Banpro?» con el cambio entre dos saldos.",
+      ],
+      en: [
+        "That question used to get “you spent $0” because an account doesn't spend: now the Advisor answers with that month's saved balance, and “how much has Banpro gone down?” with the change between two balances.",
+      ],
+    },
+  },
+  {
     version: "1.3.1177",
     date: "2027-01-01",
     level: "menor",

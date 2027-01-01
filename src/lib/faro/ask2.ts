@@ -991,6 +991,134 @@ function fondoNombrado(c: Ctx, texto: string): { label: string; minor: number } 
   return best ? { label: best.label, minor: best.minor } : null;
 }
 
+/* LA FAMILIA S1 DEL LIBRO DE SUPERFICIE (2026-12-31): LA HISTORIA
+ * DE UNA CUENTA NO ES UN GASTO — «¿cuánto tenía en Wells Fargo en
+ * octubre?» recibía «En octubre gastaste $0 en Wells Fargo (0
+ * gastos)» porque la frase caía a la historia de líneas y la cuenta
+ * no gasta: el saldo de ese mes vive en los saldos guardados de su
+ * serie (la línea con balanceMinor de cada mes), no en la suma de
+ * gastos. Y «¿cuánto ha bajado Banpro?» / «¿cuánto ha crecido Wells
+ * Fargo desde septiembre?» recibían el mismo $0: el cambio del saldo
+ * es la resta de dos saldos guardados, el del mes de partida y el
+ * último guardado. Esta casa sirve las dos formas desde esos saldos,
+ * en la moneda de la cuenta. La puerta es estrecha: una cuenta del
+ * libro resuelta por su nombre (entero, o su primera palabra cuando
+ * es propia y no se comparte) y la voz de tenencia en pasado con su
+ * mes, o la voz de cambio del saldo. El gasto con la cuenta nombrada
+ * («¿cuánto gasté en Wells Fargo en octubre?») no trae ninguna de
+ * las dos voces y sigue en la historia, como la queda (que resta del
+ * mes, no del saldo) sigue en su casa: ninguna de las dos es esta
+ * familia. */
+function saldoHistoriaAnswer(c: Ctx, folded: string): BankResult | null {
+  if (/(gaste|gastado|gastando|spent|spending)/.test(folded)) return null;
+  const stock = savingsStock(c.state, c.key);
+  const acctSubs = new Set<string>();
+  for (const row of stock.series.values()) if (row.cls === "cuenta" || row.cls === "saldo") acctSubs.add(row.subId);
+  if (!acctSubs.size) return null;
+  type PtS1 = { key: string; minor: number; cur: Currency; ord: string };
+  const bySub = new Map<string, { name: string; pts: PtS1[] }>();
+  for (const l of allLines(c)) {
+    if (!acctSubs.has(l.subId)) continue;
+    if (typeof l.balanceMinor !== "number" || !Number.isFinite(l.balanceMinor)) continue;
+    if (l.monthKey > c.key) continue;
+    const name = c.names.sub(l.subId);
+    if (!name) continue;
+    const e = bySub.get(l.subId) ?? { name, pts: [] };
+    const ord = `${l.monthKey}|${l.bookedOn && l.bookedOn.startsWith(l.monthKey) ? l.bookedOn : ""}|${l.id}`;
+    const prev = e.pts.find((p) => p.key === l.monthKey);
+    const pt: PtS1 = { key: l.monthKey, minor: l.balanceMinor, cur: (l.balanceCurrency || l.currency) as Currency, ord };
+    if (!prev) e.pts.push(pt);
+    else if (ord > prev.ord) e.pts[e.pts.indexOf(prev)] = pt;
+    bySub.set(l.subId, e);
+  }
+  if (!bySub.size) return null;
+  const escS1 = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  let hit: { name: string; pts: PtS1[] } | null = null;
+  let hitLen = 0;
+  for (const e of bySub.values()) {
+    const f = foldQ(e.name).trim();
+    if (f.length < 3) continue;
+    if (new RegExp(`(^|[^a-z0-9])${escS1(f)}([^a-z0-9]|$)`).test(folded)) {
+      if (f.length > hitLen) { hit = e; hitLen = f.length; }
+      continue;
+    }
+    const first = f.split(/\s+/)[0] ?? "";
+    if (first.length >= 4 && !/^(banco|cuenta|bank|ahorro|ahorros|account|saldo|ahorros)$/.test(first)
+      && ![...bySub.values()].some((o) => o !== e && (foldQ(o.name).trim().split(/\s+/)[0] ?? "") === first)
+      && new RegExp(`(^|[^a-z0-9])${escS1(first)}([^a-z0-9]|$)`).test(folded) && hitLen === 0) {
+      hit = e; hitLen = first.length;
+    }
+  }
+  if (!hit) return null;
+  const h = hit as { name: string; pts: PtS1[] };
+  const pts = [...h.pts].sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
+  const last = pts[pts.length - 1]!;
+  const atOrBefore = (k: string): PtS1 | null => {
+    let r: PtS1 | null = null;
+    for (const p of pts) if (p.key <= k) r = p;
+    return r;
+  };
+  const mesLabel = (k: string) => {
+    const [es, en] = MONTH_LABELS[String(Number(k.slice(5, 7)))] ?? ["", ""];
+    return L(c.lang, `${es} de ${k.slice(0, 4)}`, `${en} ${k.slice(0, 4)}`);
+  };
+  const disp = (p: PtS1) => convertMinor(p.minor, p.cur, c.display, c.rateE4);
+  const cambioVoz = /\b(a|ha|e|he)\s+(crec|crei|baj|baa|bja|sub|aument|disminu|cambi)\w*/.test(folded)
+    || /\b(ahorrad|aorrad|ahorad|sacad|scado|sscado)\w*/.test(folded)
+    || /\b(crec|baj)\w*\b[^?]{0,30}\b(desde|since)\b/.test(folded)
+    || /(grown|grew|dropped|increased|decreased|changed|gone up|gone down|how much has)/.test(folded);
+  if (cambioVoz) {
+    const mesNombrado = /\b(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre|january|february|march|april|may|june|july|august|september|october|november|december)\b/.test(folded);
+    const p = periodOf(c, folded);
+    const startKey = mesNombrado && p.kind === "month" ? p.key : pts[0]!.key;
+    const start = atOrBefore(startKey);
+    if (!start) return null;
+    if (start.key === last.key) {
+      return {
+        kind: "answer", family: "ahorros",
+        verdict: L(c.lang, `El saldo de ${h.name} no cambió desde ${mesLabel(start.key)}: sigue en ${formatMoney(last.minor, last.cur, c.lang)}.`, `${h.name}'s balance hasn't changed since ${mesLabel(start.key)}: it's still ${formatMoney(last.minor, last.cur, c.lang)}.`),
+        pieces: [{ label: h.name, minor: disp(last) }],
+        note: null, source: ["ahorros.stock"], lines: 0,
+      };
+    }
+    const endMinor = convertMinor(last.minor, last.cur, start.cur, c.rateE4);
+    const delta = endMinor - start.minor;
+    const dir = delta > 0
+      ? L(c.lang, "creció", "grew")
+      : delta < 0 ? L(c.lang, "bajó", "dropped") : L(c.lang, "no cambió", "didn't change");
+    return {
+      kind: "answer", family: "ahorros",
+      verdict: delta === 0
+        ? L(c.lang, `Desde ${mesLabel(start.key)}, el saldo de ${h.name} no cambió: sigue en ${formatMoney(last.minor, last.cur, c.lang)}.`, `Since ${mesLabel(start.key)}, ${h.name}'s balance hasn't changed: it's still ${formatMoney(last.minor, last.cur, c.lang)}.`)
+        : L(c.lang, `Desde ${mesLabel(start.key)}, ${h.name} ${dir} ${formatMoney(Math.abs(delta), start.cur, c.lang)}: pasó de ${formatMoney(start.minor, start.cur, c.lang)} en ${mesLabel(start.key)} a ${formatMoney(last.minor, last.cur, c.lang)} en ${mesLabel(last.key)}.`, `Since ${mesLabel(start.key)}, ${h.name} ${dir} ${formatMoney(Math.abs(delta), start.cur, c.lang)}: it went from ${formatMoney(start.minor, start.cur, c.lang)} in ${mesLabel(start.key)} to ${formatMoney(last.minor, last.cur, c.lang)} in ${mesLabel(last.key)}.`),
+      pieces: [
+        { label: `${h.name} · ${mesLabel(start.key)}`, minor: disp(start) },
+        { label: `${h.name} · ${mesLabel(last.key)}`, minor: disp(last) },
+        { label: L(c.lang, "El cambio", "The change"), minor: convertMinor(delta, start.cur, c.display, c.rateE4) },
+      ],
+      note: null, source: ["ahorros.stock"], lines: 0,
+    };
+  }
+  const teniaVoz = /(teni|habia|tuve|did i have|how much (did|do) i have|was in my|had in)/.test(folded);
+  if (!teniaVoz) return null;
+  const p = periodOf(c, folded);
+  if (p.kind !== "month" || p.key >= c.key) return null;
+  const pt = atOrBefore(p.key);
+  if (!pt) {
+    return {
+      kind: "answer", family: "ahorros",
+      verdict: L(c.lang, `De ${h.name} no hay un saldo guardado en ${p.label}: el primer saldo anotado de esa cuenta es de ${mesLabel(pts[0]!.key)}, con ${formatMoney(pts[0]!.minor, pts[0]!.cur, c.lang)}.`, `There's no balance recorded for ${h.name} in ${p.label}: that account's first recorded balance is from ${mesLabel(pts[0]!.key)}, at ${formatMoney(pts[0]!.minor, pts[0]!.cur, c.lang)}.`),
+      pieces: [], note: null, source: ["ahorros.stock"], lines: 0,
+    };
+  }
+  return {
+    kind: "answer", family: "ahorros",
+    verdict: L(c.lang, `En ${mesLabel(pt.key)} tenías ${formatMoney(pt.minor, pt.cur, c.lang)} en ${h.name}.`, `In ${mesLabel(pt.key)} you had ${formatMoney(pt.minor, pt.cur, c.lang)} in ${h.name}.`),
+    pieces: [{ label: `${h.name} · ${mesLabel(pt.key)}`, minor: disp(pt) }],
+    note: null, source: ["ahorros.stock"], lines: 0,
+  };
+}
+
 function ahorrosAnswer(c: Ctx, folded: string, raw: string): BankResult {
   /* OLA 731 (clase 4, el grupo del total): LA QUEDA DEL MES EN
    * INGLÉS NO ES EL STOCK — «how much have I got left this
@@ -44875,6 +45003,11 @@ function answerSingle(
     const r = proyeccionAnswer(c, folded, raw);
     if (r) return r;
   }
+  /* LA FAMILIA S1 DEL LIBRO DE SUPERFICIE (2026-12-31): la historia
+   * de una cuenta (su saldo en un mes nombrado, el cambio de su
+   * saldo) se juzga en su casa antes del stock de hoy y de la
+   * historia de gastos: las dos la servían como un gasto de $0. */
+  { const rS1 = saldoHistoriaAnswer(c, folded); if (rS1) return rS1; }
   // 1 · AHORROS antes que todo lo genérico (la cura del desvío) — pero
   // «sin tocar mis ahorros» es free: su trampa manda sobre la palabra.
   // REGLA DE 50 DE FREE (2026-12-03): el lado inglés de la trampa
