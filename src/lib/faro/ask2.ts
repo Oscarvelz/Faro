@@ -8677,7 +8677,34 @@ function compararAnswer(c: Ctx, folded: string): BankResult | null {
    * pasado?» recibía esta comparación de totales, que es otra
    * pregunta: la forma del gasto mayor se cede en la condición
    * y extremos sirve la línea mayor de ese mes. */
-  if (/este mes o el pasado|este mes que el (pasado|anterior)|este mes (se me fue|se fue|gast\w*|sal\w*|fue|compr\w*|pag\w*) (mas |mucho mas )?que el (pasado|anterior)|mes pasado|this month or last|this month than last|last month/.test(folded) && !filterOf(c, folded) && !/\ben que gaste mas\b/.test(folded)) {
+  /* LIBRO 4 · EL SEGUIMIENTO QUE COMPARA TRAMOS (pieza
+   * libro7-categoria): la sola presencia de «mes pasado» o «last
+   * month» abría esta comparación, y la pregunta entera de un mes
+   * («¿cuánto gasté el mes pasado?», o la que el seguimiento rehace
+   * con solo el período cambiado) recibía la comparación de tramos
+   * de los dos meses, con cifras que no son las del mes pedido. La
+   * comparación sigue entera para quien la pide con su forma: los
+   * dos meses nombrados, con su «o» o su «que» entre ellos (y la
+   * rama de arriba, la de «cuánto más / la diferencia», intacta).
+   * «Mes pasado» a secas, sin esa forma, es la pregunta de ese mes
+   * y la sirven sus puertas: es la doctrina de la propia cerca de
+   * esta familia («¿cuánto gasté el mes pasado?» sigue dando el mes
+   * completo, comparacion-tramos T5). La primera versión de esta
+   * cura pedía una marca suelta (más, menos, diferencia) y no
+   * bastaba: la muletilla «nada más» de la pregunta rehecha la
+   * traía puesta y la rama seguía abriendo; medido en el banco del
+   * libro 4, 5 de 5 seguían en la comparación. La forma guardada
+   * oye el «o» con el segundo «mes» dicho o callado («este mes o
+   * el pasado», «este mes o el mes pasado»): la primera versión de
+   * la forma solo oía el «mes» callado y la batería lo cazó en el
+   * espécimen COMPARAR de banco.test, que va con el «mes» dicho.
+   * Declaración de solape: esta es la rama de períodos de
+   * compararAnswer; la rama de dos filtros del mismo mes (familia
+   * M1, frente de comparar) queda intacta, palabras y cifras.
+   * Composición de Canon: la condición conserva al final la
+   * exclusión de la pieza del gasto mayor (1.3.1159), que en el
+   * árbol del relevo aún no estaba. */
+  if (/este mes o el (mes )?(pasado|anterior)|este mes que el (pasado|anterior)|este mes (se me fue|se fue|gast\w*|sal\w*|fue|compr\w*|pag\w*) (mas |mucho mas )?que el (pasado|anterior)|this month or (the )?last( month)?|this month than last/.test(folded) && !filterOf(c, folded) && !/\ben que gaste mas\b/.test(folded)) {
     const a = summarize(c.state, c.key, c.lang);
     const b = summarize(c.state, prevKey(c.key), c.lang);
     if (!c.state.months[prevKey(c.key)]) {
@@ -39681,10 +39708,23 @@ export function elipsisDelHilo(prevQ: string, raw: string): string | null {
   const num = rest.match(/^\$?(\d[\d.,]*)(?:\s*(?:dolares|cordobas|dollars|bucks))?$/);
   if (num) { if (!/\d/.test(p)) return null; const o = p.replace(/\$?\d[\d.,]*/, num[1]); return o === p ? null : o; }
   // periodo
-  if (PERIODO_ELIP.test(rest) && rest.replace(PERIODO_ELIP, "").replace(/\b(y|and|en|in|el|la)\b/g, "").trim() === "") {
+  /* LIBRO 4 · EL SEGUIMIENTO QUE COMPARA TRAMOS (pieza
+   * libro7-categoria): la muletilla de cierre («nada mas», «para
+   * saber», «de verdad», «nomas») dejaba la frase de período fuera
+   * de esta forma («y el mes pasado nada mas» no completaba la
+   * pregunta anterior) y el turno caía en el manejador del cambio.
+   * La muletilla se quita SOLO para juzgar esta rama, la del
+   * período: la primera versión la quitaba del resto entero y la
+   * rama de objeto completaba «y en 30 dias nada mas para saber»
+   * como objeto («…el fin en 30 dias»), medido en el banco vecino
+   * VENTANA del libro mezclado (1 turno cambiado en falso). Con la
+   * muletilla quitada solo aquí, esa fila vuelve a su forma intacta
+   * y esta rama oye el período pelado. */
+  const restPer = rest.replace(/(?:\s+(?:nada mas|para saber|de verdad|nomas|no mas|solo))+$/, "").trim();
+  if (PERIODO_ELIP.test(restPer) && restPer.replace(PERIODO_ELIP, "").replace(/\b(y|and|en|in|el|la)\b/g, "").trim() === "") {
     let base = p; let prev = "";
     while (prev !== base) { prev = base; base = base.replace(PERIODO_ELIP, " "); }
-    return `${base.replace(/\s+/g, " ").trim()} ${rest}`;
+    return `${base.replace(/\s+/g, " ").trim()} ${restPer}`;
   }
   // objeto
   /* El objeto pide su preposición dicha («y en dulces», «y de la
@@ -41420,7 +41460,30 @@ function pela(q: string, a: A): { s: string; saluda: string } | null {
   if (!/\?\s*$/.test(o) && !new RegExp(`^(?:${MUESTRA[a]})(?![a-z])`).test(t) && !(NOMINAL[a].test(t) && !/\?/.test(o0)) && !(!pide && !/\?/.test(o0) && !new RegExp(`^(?:${V.PREGUNTA[a]}|${AUX})(?![a-z])`).test(t)) && !/^dame|^give me/.test(t)) o = o.replace(/[.!…\s]+$/, "") + "?"; if (es && /\?\s*$/.test(o) && !/¿/.test(o)) o = "¿" + o; return o === o0 ? null : { s: o, saluda }; }
 return { pela };
 })();
-function qcMira(q: string, a: "es" | "en", hoy: string, libro: any): any { const p = QC_COR.pela(q, a), base = p?.s ?? q, r = qcQueCambio(base, a, hoy, libro) as any; if (!r) return null;
+/* LIBRO 7 · QUÉ CATEGORÍA SUBIÓ ENTRE DOS MESES NOMBRADOS
+ * (pieza libro7-categoria, desde el acta de la casa del libro
+ * mezclado): la pregunta «¿qué categoría subió más de octubre a
+ * noviembre?» caía en la puerta de la categoría mayor de UN mes
+ * (servía la mayor de octubre) y su hermana «¿en qué gasté más en
+ * noviembre que en octubre?» caía al dictado sin monto, porque la
+ * puerta de que-cambio solo oye la frase en la lengua de la app,
+ * sin errores de dedo en los meses ni muletillas de la calle, y la
+ * mitad A pregunta en español con la app en inglés. La cura es de
+ * esta puerta y de la puerta de pregunta, y de ninguna otra: la
+ * forma se reconoce con tolerancia (meses y palabras clave a una
+ * letra de distancia, en las dos lenguas) y se rehace en su forma
+ * canónica de la lengua de la app, que la puerta de que-cambio ya
+ * sirve bien. Declaración de solape: la rama de dos filtros de
+ * compararAnswer («el primer lado suma… y el segundo…», familia
+ * M1, comparar dos cosas del mismo mes) no se toca; esta forma
+ * nombra dos meses y ninguna cosa, y su puerta es que-cambio. La
+ * puerta de la categoría mayor de un mes tampoco se toca: sigue
+ * sirviendo su pregunta, la de un solo mes. */
+function qcDist1(a: string, b: string): boolean { if (a === b) return true; const la = a.length, lb = b.length; if (Math.abs(la - lb) > 1) return false; if (la === lb) { const d: number[] = []; for (let i = 0; i < la; i++) if (a[i] !== b[i]) d.push(i); if (d.length === 1) return true; if (d.length === 2) { const [i, j] = d; return j === i + 1 && a[i] === b[j] && a[j] === b[i]; } return false; } let x = a, y = b; if (la > lb) { const t = x; x = y; y = t; } let k = 0; while (k < x.length && x[k] === y[k]) k++; return x.slice(k) === y.slice(k + 1); }
+const QC_MESES_TODOS: Array<[string, number]> = [...qcMesesES.map((m, i) => [m, i + 1] as [string, number]), ...qcMesesEN.map((m, i) => [m, i + 1] as [string, number]), ["setiembre", 9] as [string, number]];
+function qcMesDeToken(t: string): number | null { const ex = QC_MESES_TODOS.find(([m]) => m === t); if (ex) return ex[1]; if (t.length < 6) return null; const cerca = QC_MESES_TODOS.filter(([m]) => qcDist1(t, m)); const nums = [...new Set(cerca.map(([, n]) => n))]; return nums.length === 1 ? nums[0] : null; }
+function qcCategoriaDosMeses(raw: string): { contra: number; mes: number } | null { const s = qcLL(raw); if (/\d/.test(s)) return null; const tk = s.split(" ").filter(Boolean); const meses: Array<[number, number]> = []; tk.forEach((t, i) => { const n = qcMesDeToken(t); if (n) meses.push([i, n]); }); if (meses.length < 2) return null; const [m1, m2] = meses; if (m1[1] === m2[1]) return null; const hayMas = tk.some((t) => t === "mas" || t === "most" || t === "more"); if (!hayMas) return null; const esCategoria = tk.some((t) => t === "categoria" || t === "categorias" || t === "category" || t === "categories" || (t.length >= 8 && qcDist1(t, "categoria"))); const esSubio = tk.some((t) => ["subio", "subieron", "aumento", "aumentaron", "crecio", "crecieron", "rose", "grew", "increased"].includes(t)) || s.includes("went up") || s.includes("gone up"); if (esCategoria && esSubio) return { contra: m1[1], mes: m2[1] }; const esGaste = tk.some((t) => t === "gasto" || t === "gastado" || t === "gasta" || qcDist1(t, "gaste")); const queEntre = tk.slice(m1[0] + 1, m2[0]).includes("que"); if (esGaste && queEntre) return { contra: m2[1], mes: m1[1] }; return null; }
+function qcMira(q: string, a: "es" | "en", hoy: string, libro: any): any { const dos = qcCategoriaDosMeses(q); if (dos) { const canon = a === "es" ? `¿qué categoría subió más de ${qcMesesES[dos.contra - 1]} a ${qcMesesES[dos.mes - 1]}?` : `what category went up the most from ${qcMesesEN[dos.contra - 1]} to ${qcMesesEN[dos.mes - 1]}?`; const rc = qcQueCambio(canon, a, hoy, libro) as any; if (rc) { const pc = QC_COR.pela(q, a); return rc.respuesta && pc?.saluda ? { ...rc, respuesta: pc.saluda + rc.respuesta } : rc; } } const p = QC_COR.pela(q, a), base = p?.s ?? q, r = qcQueCambio(base, a, hoy, libro) as any; if (!r) return null;
   /* La cesión del espécimen: el motor contesta «la categoría que más
    * creció este mes» con su gatillo propio, y esa forma no se toca. */
   if (r.respuesta && r.de === "que-cambio · sube" && new RegExp(`^(?:Del 1 al|\\w+ 1 to) ${+hoy.slice(8)} `).test(r.respuesta) && /(grew the most|crecio mas|que mas crecio|grown the most|mas crecio)/.test(qcLL(base))) return null;
@@ -44526,6 +44589,13 @@ function classifyBankQuestionBase(raw: string): { isQuestion: boolean; family: B
     || /^(on|en)\s+[a-záéíóúñ]+(\s+[a-záéíóúñ]+)?$/.test(restoCorr));
   const isQuestion = esCorreccionMetrica
     || esCorreccionDesplazamiento
+    /* LIBRO 7 · QUÉ CATEGORÍA SUBIÓ (pieza libro7-categoria): la
+     * forma «en qué gasté más en X que en Y» no trae palabra de
+     * pregunta de la lista y la puerta la dejaba caer al dictado
+     * sin monto; con sus dos meses nombrados y su comparación es
+     * pregunta de la puerta de que-cambio, que corre en la cascada.
+     * La marca es la misma de esa puerta (qcCategoriaDosMeses). */
+    || qcCategoriaDosMeses(raw) !== null
     /* LA COSTURA DEL RELATO (2026-12-29): LA PREGUNTA CON
      * PRELUDIO DE CONTAR Y LA DE «QUÉ» A SECAS. El oído de
      * pregunta traía «dime» y «muéstrame» pero no «qué» a

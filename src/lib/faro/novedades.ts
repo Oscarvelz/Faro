@@ -79,6 +79,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1160",
+    date: "2026-12-31",
+    level: "menor",
+    clase: "fix",
+    title: {
+      es: "«¿Qué categoría subió más de un mes a otro?» ya compara los dos meses",
+      en: "“What category went up the most from one month to another?” now compares the two months",
+    },
+    points: {
+      es: [
+        "Pregunta «¿qué categoría subió más de octubre a noviembre?» y el Asesor compara los dos meses y nombra la que más subió; antes servía la categoría mayor de un solo mes.",
+      ],
+      en: [
+        "Ask “what category went up the most from October to November?” and the Advisor compares the two months and names the one that rose most; before, it served the biggest category of a single month.",
+      ],
+    },
+  },
+  {
     version: "1.3.1159",
     date: "2026-12-31",
     level: "menor",
