@@ -13681,3 +13681,55 @@ declarado en su acta.
   pruebas con 7 fallos, el conjunto
   parado de siempre, y tipos en
   cero.
+
+## 1.3.1170 · 2027-01-01
+
+LA PIEZA DE LOS TRES
+SILENCIOS DEL HILO, EN SU
+REENTREGA CURADA (relevo,
+libro de conversaciones,
+familias 6, 7 y 9).
+
+Tres turnos del hilo quedaban
+mudos. «Olvídalo» no descartaba
+nada: 39 mudos pasan a 37 bien, y
+los 3 que quedan son hilos sin
+borrador vivo, donde la cura no
+inventa un descarte. «¿Ya quedó
+anotado?» quedaba mudo en 40 de
+40 y ahora contesta en 40 de 40.
+El recuerdo («¿qué te dije que
+gasté hoy?», «¿en qué categoría
+lo pusiste?») pasa de 0 bien a
+22 bien, con 4 respuestas honestas
+sin cifra y 0 falsas; las 2 filas
+a medias son el saludo pegado de
+la familia 8, declarado en su
+acta y no de esta cura. Vecinos:
+0 cambios en 124, y fuera de las
+tres familias 0 de 366 turnos
+cambian. La primera composición
+de esta pieza se devolvió por un
+espécimen: su puerta del recuerdo
+cazaba la forma desnuda inglesa
+del gasto de hoy, clavada a la
+cascada por la costura del
+relato. La reentrega trae la
+cerca nueva: toda marca del
+recuerdo exige el verbo de decir
+en los dos idiomas, y la forma
+desnuda queda en la cascada; la
+cerca de la costura no se editó
+y su prueba pasa entera con la
+pieza compuesta. Composición de
+Canon: dos hunks aplicados a mano
+por deriva, las importaciones de
+la caja conservando lo del «sí»
+escrito en la unión y el brazo
+del recuerdo en la cadena de la
+pregunta; el resto aplicó limpio.
+
+- Corrida entera de Canon: 8.114
+  pruebas con 7 fallos, el conjunto
+  parado de siempre, y tipos en
+  cero.
