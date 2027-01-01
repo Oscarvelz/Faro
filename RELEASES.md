@@ -13956,3 +13956,69 @@ exclusión en desplazarPeriod.
   cero: el cierre de tipos que su
   acta dejaba a esta cadena queda
   dado aquí.
+
+## 1.3.1175 · 2027-01-01
+
+EL GASTO MAYOR POR LA
+PUERTA SIN MARCO, EN SU
+REENTREGA CURADA (relevo).
+
+Hermana de la pieza del gasto
+mayor que entró en la 1159: la
+pregunta con marco nombrado por
+la puerta del seguimiento no
+servía la línea mayor. En el
+libro de la pieza principal la
+familia pasaba 0 de 16 con la
+línea mayor (6 con la categoría,
+10 mudas en la puerta); con esta
+inserción en answerFollowUp, 14
+de 16 con la línea mayor, y la
+forma adicional de enero 2 de 2;
+la diferencia de la sonda toca
+solo esas 16 filas. La pieza no
+depende de la principal, declarado
+en su acta, con el cruce con la
+cura de enero asentado punto por
+punto. Resto declarado con su
+razón y su medida: las dos formas
+desnudas sin período («¿en qué
+gasté más?» y «What did I spend
+the most on?») quedan fuera,
+porque captura380 y h9-corta
+clavan esa forma en esta puerta
+como lectura de este mes; una
+cerca no se edita desde una cura,
+y su acta asienta que si la casa
+mueve las cercas, igualar las dos
+formas es quitar la condición de
+período de esta misma inserción.
+La primera composición de esta
+pieza se devolvió por un segundo
+espécimen: su inserción servía el
+primer turno con extremosAnswer a
+mano y extremos devuelve el marco
+vacío, dejando «¿Y el segundo?»
+sin respuesta previa que seguir
+ante captura861. La reentrega
+trae la cura dentro de la misma
+inserción: la respuesta de
+extremos sale con el marco que
+buildConvoFrame construye para
+una respuesta sin marco previo,
+el constructor de la costura de
+la casa; la cerca no se editó y
+captura861 pasa entero con la
+pieza compuesta, dentro de la
+corrida completa. Su barrida de
+cercas de captura es idéntica en
+las dos copias (674 pruebas, 672
+pases, 2 fallos de pie en la base)
+y su batería de la reentrega cerró
+con los mismos 6 fallos con nombre
+del conjunto parado.
+
+- Corrida entera de Canon: 8.114
+  pruebas con 7 fallos, el conjunto
+  parado de siempre, y tipos en
+  cero.
