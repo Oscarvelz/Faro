@@ -13075,3 +13075,34 @@ pieza pasa 3 de 3.
   corrida en su segundo trozo; se
   retomó sobre la misma copia con
   solo los trozos que faltaban.
+
+## 1.3.1156 · 2026-12-31
+
+LA CURA DEL «SÍ» ESCRITO
+(relevo, libro 1).
+
+El «sí» escrito ante una tarjeta
+pendiente se perdía: en los cuatro
+libros, 142 de 142 veces. La cerca
+vive en ask() de ask-box.tsx, sin
+pin y con la tarjeta viva: la
+afirmación escrita llama la misma
+confirmación que el botón, y la
+negación suelta las tarjetas sin
+asentar. Medida del relevo: con
+tarjeta pendiente, el «sí» escrito
+asentaba 0 de 22 antes y asienta
+22 de 22 ahora, y 31 de 31 hilos
+con efecto igual al botón; su
+batería cerró idéntica por grupos
+con los mismos fallos parados de
+su base. Es la ley 17 de los
+libros: el «sí» escrito asienta
+como el toque cuando hay una
+confirmación pendiente, y sin
+pendiente no asienta nada.
+
+- Corrida entera de Canon: 8.114
+  pruebas con 7 fallos, el conjunto
+  parado de siempre, y tipos en
+  cero.
