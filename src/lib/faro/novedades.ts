@@ -79,6 +79,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1159",
+    date: "2026-12-31",
+    level: "menor",
+    clase: "fix",
+    title: {
+      es: "«¿En qué gasté más?» ya nombra el gasto, no la categoría",
+      en: "“What did I spend the most on?” now names the expense, not the category",
+    },
+    points: {
+      es: [
+        "Pregunta «¿en qué gasté más en enero?» y el Asesor nombra tu gasto más grande de ese mes, con su monto y su día; antes nombraba la categoría mayor.",
+      ],
+      en: [
+        "Ask “what did I spend the most on in January?” and the Advisor names your single biggest expense of that month, with its amount and day; before, it named the biggest category.",
+      ],
+    },
+  },
+  {
     version: "1.3.1158",
     date: "2026-12-31",
     level: "menor",

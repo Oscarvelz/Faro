@@ -4071,13 +4071,31 @@ function extremosAnswer(c: Ctx, folded: string): BankResult | null {
   // REGLA DE 50 DE EXTREMOS (2026-12-03): «el gasto más
   // fuerte» es la forma hablada del mayor — el superlativo
   // coloquial entra a la puerta, con su polo débil.
-  const max = /(mas grande|mayor|mas car[oa]|mas alt[oa]|mas fuerte|biggest|largest|most expensive|priciest|highest|strongest|heaviest)/.test(folded);
+  let max = /(mas grande|mayor|mas car[oa]|mas alt[oa]|mas fuerte|biggest|largest|most expensive|priciest|highest|strongest|heaviest)/.test(folded);
   // OLA 52 (la Caza III): el extremo por abajo no oía «más chico» —
   // la forma hablada de media América para «el menor» — y la
   // pregunta caía en silencio (el único par confundido de la
   // batería de vecinos). «Más chico/a» y «más reducido/a» entran,
   // en el estilo con género de la casa.
   const min = /(mas pequen[oa]|menor|mas barat[oa]|mas baj[oa]|mas chic[oa]|mas reducid[oa]|mas debil|mas floj[oa]|smallest|cheapest|lowest|weakest)/.test(folded);
+  /* FAMILIA 1 DEL SEGUNDO EXAMEN (relevo, 2026-12-30): la forma
+   * del gasto mayor con el verbo de gastar — «¿en qué gasté más
+   * [periodo]?», "what did I spend the most on…?" — es esta misma
+   * pregunta con otras palabras, y la puerta no la oía: la frase
+   * caía en la pregunta de la categoría, que es otra pregunta, o
+   * en el total del mes. Entra como máximo, con la piscina del
+   * gasto y el alcance de siempre (mes nombrado, mes pasado, este
+   * mes, y sin periodo todo el historial, como su hermana «¿cuál
+   * fue mi mayor gasto?» ya sirve). No entra si la categoría va
+   * nombrada, que esa es la pregunta de la categoría, ni si la
+   * frase compara dos cosas nombradas («…en X o en Y…»), que es
+   * de comparar. La cesión que la deja llegar hasta aquí va en
+   * canonRanking, en la misma pieza. */
+  const formaGM1 = !max && !min
+    && (/\ben que gaste mas\b/.test(folded) || /\bwhat did i spend the most on\b/.test(folded) || /\bspend the most on\b/.test(folded))
+    && !/(categoria|category|categories)\b/.test(folded)
+    && !/(en|on) [a-záéíóúñ ]{2,30} (o|or) (en|on) /.test(folded);
+  if (formaGM1) max = true;
   if (!max && !min) return null;
   // REGLA DE 50 DE EXTREMOS (2026-12-03): el extremo en
   // futuro no se sirve con el pasado («¿cuál será mi gasto
@@ -4117,7 +4135,7 @@ function extremosAnswer(c: Ctx, folded: string): BankResult | null {
   else if (/remesa|envio|sent|remittance/.test(folded)) { pool = pool.filter((l) => roleOf(c.state, l.categoryId) === "remittance"); noun = L(c.lang, "envío de remesa", "remittance send"); }
   else if (/cuota|suscripcion|subscription|dues?\b/.test(folded)) { pool = pool.filter((l) => l.kind === "subscription"); noun = L(c.lang, "cuota", "due"); fem = c.lang === "es"; }
   else if (/compra|purchase|bought/.test(folded)) { pool = pool.filter((l) => l.kind === "purchase"); noun = L(c.lang, "compra", "purchase"); fem = c.lang === "es"; }
-  else if (/gasto|gasto|spend|expense|he hecho/.test(folded)) { pool = pool.filter((l) => isOut(l) && roleOf(c.state, l.categoryId) !== "savings"); }
+  else if (/gasto|gasto|spend|expense|he hecho/.test(folded) || formaGM1) { pool = pool.filter((l) => isOut(l) && roleOf(c.state, l.categoryId) !== "savings"); }
   else {
     // REGLA DE 50 DE EXTREMOS (2026-12-03): sin palabra de
     // clase pero con un ciudadano nombrado («mi salario más
@@ -8653,8 +8671,13 @@ function compararAnswer(c: Ctx, folded: string): BankResult | null {
    * pegado o «mes pasado» entero: la comparación moría. La
    * alternación nueva oye el verbo entre los dos meses (irse,
    * gastar, salir, ser, comprar, pagar: las formas en que el
-   * dinero se va en esta casa), con su «más» opcional. */
-  if (/este mes o el pasado|este mes que el (pasado|anterior)|este mes (se me fue|se fue|gast\w*|sal\w*|fue|compr\w*|pag\w*) (mas |mucho mas )?que el (pasado|anterior)|mes pasado|this month or last|this month than last|last month/.test(folded) && !filterOf(c, folded)) {
+   * dinero se va en esta casa), con su «más» opcional.
+   * FAMILIA 1 DEL SEGUNDO EXAMEN (relevo, 2026-12-30): la rama
+   * oía cualquier «mes pasado» y «¿en qué gasté más el mes
+   * pasado?» recibía esta comparación de totales, que es otra
+   * pregunta: la forma del gasto mayor se cede en la condición
+   * y extremos sirve la línea mayor de ese mes. */
+  if (/este mes o el pasado|este mes que el (pasado|anterior)|este mes (se me fue|se fue|gast\w*|sal\w*|fue|compr\w*|pag\w*) (mas |mucho mas )?que el (pasado|anterior)|mes pasado|this month or last|this month than last|last month/.test(folded) && !filterOf(c, folded) && !/\ben que gaste mas\b/.test(folded)) {
     const a = summarize(c.state, c.key, c.lang);
     const b = summarize(c.state, prevKey(c.key), c.lang);
     if (!c.state.months[prevKey(c.key)]) {
@@ -30977,6 +31000,14 @@ function lecCorte(c: Ctx, folded: string): BankResult | null {
    * cuenta-origen). Y un mes nombrado que periodOf no resolvió
    * a ESE mes no se sirve con el mes en curso disfrazado. */
   if (/\b(ahorr|guardad|apartad|put away|saved|saving|savings)\b/.test(folded) && !frameCitizenIn(c.state, c.names, folded, c.lang)) return null;
+  /* FAMILIA 1 DEL SEGUNDO EXAMEN (relevo, 2026-12-30): la forma
+   * del gasto mayor con el verbo de gastar («¿en qué gasté más
+   * [periodo]?») no es el corte del periodo: esta lectura la
+   * servía con el total del periodo y sus categorías mayores,
+   * que es otra pregunta. La forma se cede en la cabeza, como
+   * las demás cesiones de esta lectura; extremos sirve la línea
+   * mayor del periodo. */
+  if (/\ben que gaste mas\b/.test(folded)) return null;
   if (/\b(sumo|sumando|suma de|added up|all together|todo junto|juntando)\b/.test(folded)) return null;
   if (/\b(coming out of|out of which|de donde sale|de donde viene|de que cuenta sale|de cual cuenta)\b/.test(folded)) return null;
   const win = lecVentana(c, folded);
@@ -40713,6 +40744,20 @@ export function canonRanking(raw: string, lang: string, state: LedgerState, toda
       if (v.per?.es === "este mes" && /\bse me (?:fue|va|van|ha ido|fueron)\b/.test(s) && !/\b(?:categoria|categorias|category|categories)\b/.test(s)) return null;
       if (v.per?.es === "este mes" && es && /\bcategoria de (?:mayor|mas) (?:gasto|salida)\b/.test(s)) return null;
       if (!es && /\bthis week|last week\b/.test(v.per?.en ?? "") && /\b(?:got|took) the most\b/.test(s)) return null;
+      /* FAMILIA 1 DEL SEGUNDO EXAMEN (relevo, 2026-12-30): la forma
+       * del gasto mayor con el verbo de gastar — «¿en qué gasté
+       * más [periodo]?», "what did I spend the most on…?" — no
+       * nombra la categoría: pregunta por el gasto mayor, la misma
+       * pregunta que «¿cuál fue mi mayor gasto?», y esta pieza la
+       * reescribía a la pregunta de la categoría, que es otra
+       * pregunta. Esa forma se cede entera: la original corre y
+       * extremos, con su puerta ensanchada en la misma pieza,
+       * sirve la línea mayor del periodo. La categoría nombrada
+       * y el modismo de a dónde se va el dinero («¿en qué se me
+       * va más?») siguen de esta pieza, palabra por palabra. */
+      if (!/\b(?:categoria|categorias|category|categories)\b/.test(s)
+        && !/\bse me (?:va|fue|van|fueron|ha ido)\b/.test(s)
+        && (/\ben que gaste\b/.test(s) || /\bwhat did i spend\b/.test(s) || /\bspend the most on\b/.test(s) || /\bspent the most on\b/.test(s))) return null;
       pregunta = es ? `¿En qué categoría gasté más${d}?` : `What category did I spend the most on${d}?`;
     }
   }
@@ -43935,7 +43980,16 @@ function answerSingle(
   const whereHistorial = /(donde (veo|esta|puedo ver)|where (do i see|can i see|is the history))/.test(folded)
     && /(historial|history)/.test(folded)
     && !/(movimientos|gastos|pagos|cargos|entradas|movements|expenses|charges|payments|este mes|this month|pasado|pasada|last|hoy|ayer|today|yesterday)/.test(folded);
+  /* FAMILIA 1 DEL SEGUNDO EXAMEN (relevo, 2026-12-30): «¿en qué
+   * gasté más [periodo]?» entraba por esta puerta por su «qué
+   * gasté» y recibía la lista de movimientos con su suma — otra
+   * pregunta. La forma del gasto mayor (el verbo de gastar con
+   * su superlativo desnudo) no pide la lista: la cede en la
+   * cabeza, como las demás cesiones de esta puerta, y extremos
+   * sirve la línea mayor del periodo. El pedido de la lista con
+   * su forma propia («qué gasté» sin el «más») no se toca. */
   if (!sumGate5.test(folded) && !cmpMark && !cmpDos764 && !resumenRemesa766 && !whereHistorial
+    && !/\ben que gaste mas\b/.test(folded)
     && /(muestra|muestrame|ensena|ensename|dame (el|la|los|las|todo|toda) |lista|listado|historial|movimientos|log de|busca|buscame|que se movio|que (compre|anote|pague|gaste|entro|salio|pagos|cargos|entradas|gastos)\b|que pago (se|hubo|fueron|salieron|cayeron)\b|que cobro (hubo|se|fueron|salieron|cayeron)\b|que hubo\b|lo que anote|todo lo (que|de)|dime todo lo que|what (expenses|charges|payments|movements|purchases) (did|have) i|what came in|the (salary|paycheck|income|pay|wages) that came in)/.test(folded)
     && !(/\bultim/.test(folded) && !/(semana|mes|quincena|ano|hoy|ayer)/.test(folded) && !/(ultimos|ultimas) (gastos|pagos|cobros|movimientos|compras|cargos|\d)/.test(folded))
     && !/(pesaron|pesan|pesa\b|peso\b|weighed|weighs)/.test(folded)
