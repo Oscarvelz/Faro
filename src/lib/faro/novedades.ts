@@ -79,6 +79,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1163",
+    date: "2026-12-31",
+    level: "menor",
+    clase: "fix",
+    title: {
+      es: "Un error de dedo en el nombre ya no pierde tu pregunta",
+      en: "A typo in the name no longer loses your question",
+    },
+    points: {
+      es: [
+        "Si escribes un nombre con una letra cambiada, como «remesaz» por remesas, el Asesor lo entiende contra los nombres de tu libro y contesta; antes decía que ese concepto no existe.",
+      ],
+      en: [
+        "If you type a name with one letter off, like “remesaz” for remittances, the Advisor matches it against your book's names and answers; before, it said that concept does not exist.",
+      ],
+    },
+  },
+  {
     version: "1.3.1162",
     date: "2026-12-31",
     level: "menor",

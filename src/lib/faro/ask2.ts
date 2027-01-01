@@ -6392,7 +6392,7 @@ function exclusionWithoutIn(state: LedgerState, names: Namer, folded: string, po
   return { ...hit, strip: at >= 0 ? m[0].slice(0, at + hit.folded.length) : m[0] };
 }
 
-const STRAY_STOP = new Set(["mes", "ano", "semana", "dia", "dias", "total", "eso", "esto", "esta", "este", "promedio", "pasado", "pasada", "ultimo", "ultima", "general", "cuenta", "month", "year", "week", "day", "average", "last", "the", "una", "uno", "del", "las", "los", "que", "como", "cuando", "donde", "cual", "quien", "todo", "toda", "todos", "hace", "desde", "entre", "sobre", "para", "con", "sin", "por", "mis", "tus", "sus", "fue", "era", "son", "mas", "menos", "muy", "tan", "hoy", "ayer", "manana", "siempre", "nunca", "veces", "vez", "parte", "mitad", "doble", "resto", "otros", "otras", "otro", "otra", "cada", "mismo", "misma", "solo", "sola", "bien", "mal", "mejor", "peor", "antes", "despues", "ahora", "luego", "pronto", "tarde", "temprano", "casi", "mucho", "poco", "nada", "algo", "alguien", "nadie", "ningun", "ninguna", "cualquier", "cualquiera", "demas", "propio", "propia", "cierto", "cierta", "seguro", "segura", "posible", "favor", "gracias", "hola", "bueno", "buena", "buenos", "buenas", "dia", "primera", "segunda", "quincena", "quincenal",
+const STRAY_STOP = new Set(["mes", "ano", "semana", "dia", "dias", "total", "eso", "esto", "esta", "este", "promedio", "pasado", "pasada", "ultimo", "ultima", "ultimos", "ultimas", "general", "cuenta", "month", "year", "week", "day", "average", "last", "the", "porfa", "favor", "please", "pls", "gracias", "thanks", "this", "verdad", "una", "uno", "del", "las", "los", "que", "como", "cuando", "donde", "cual", "quien", "todo", "toda", "todos", "hace", "desde", "entre", "sobre", "para", "con", "sin", "por", "mis", "tus", "sus", "fue", "era", "son", "mas", "menos", "muy", "tan", "hoy", "ayer", "manana", "siempre", "nunca", "veces", "vez", "parte", "mitad", "doble", "resto", "otros", "otras", "otro", "otra", "cada", "mismo", "misma", "solo", "sola", "bien", "mal", "mejor", "peor", "antes", "despues", "ahora", "luego", "pronto", "tarde", "temprano", "casi", "mucho", "poco", "nada", "algo", "alguien", "nadie", "ningun", "ninguna", "cualquier", "cualquiera", "demas", "propio", "propia", "cierto", "cierta", "seguro", "segura", "posible", "favor", "gracias", "hola", "bueno", "buena", "buenos", "buenas", "dia", "primera", "segunda", "quincena", "quincenal",
   /* POD 3 · OLEADA DE AMISTAD (2026-11-29): las palabras de
    * discurso («¿en qué se me fue la plata, EN RESUMEN?») no son
    * un ciudadano ausente: son el modo de pedir la respuesta. */
@@ -6516,6 +6516,307 @@ function strayDeformCitizen(c: Ctx, word: string): { display: string; fn: (l: Li
     }
   }
   return best && !tie ? best : null;
+}
+
+/* PIEZA ERROR DE DEDO (libros 2 y 3, adjudicados por la casa el
+ * 2026-12-30): la palabra con el dedo corrido se volvia el
+ * concepto y el veredicto del nombre ausente negaba lo que el
+ * libro si trae («cafecitos», «rrstaurantes», «alientos»,
+ * «csfe», «farnacia», «agya»). Antes de ese veredicto, el
+ * candidato pasa por la reparacion contra los nombres vivos
+ * del libro, en las dos lenguas: sonido igual, un cambio de
+ * sitio, una letra caida o de mas, un desliz de tecla vecina
+ * (oneSlipAway, la medida de la Ola 780) o el diminutivo
+ * espanol pelado. El puente corto de lengua solo entra con la
+ * palabra DEFORMADA («csfe» llega a «cafe» y de ahi a su
+ * concepto «coffee»); la palabra exacta «cafe» no se toca:
+ * su hueco es de registro, no de errata, y es de otra pieza.
+ * Empate entre dos ciudadanos distintos a la misma fuerza:
+ * no se toca, como manda la reparacion de la casa. El
+ * ciudadano sin una sola linea viva tampoco reclama: un
+ * nombre vacio no es el destino de una errata. */
+const STRAY_DIMINUTIVOS = ["ecitos", "ecitas", "ecito", "ecita", "citos", "citas", "cito", "cita", "itos", "itas", "ito", "ita"];
+const STRAY_PUENTE: Array<[string, string]> = [["cafe", "coffee"], ["coffee", "cafe"], ["agua", "water"], ["water", "agua"], ["farmacia", "pharmacy"], ["pharmacy", "farmacia"]];
+const STRAY_MES_IDX: Record<string, number> = { enero: 0, febrero: 1, marzo: 2, abril: 3, mayo: 4, junio: 5, julio: 6, agosto: 7, septiembre: 8, setiembre: 8, octubre: 9, noviembre: 10, diciembre: 11, january: 0, february: 1, march: 2, april: 3, may: 4, june: 5, july: 6, august: 7, september: 8, october: 9, november: 10, december: 11 };
+
+function strayCloseness(tok: string, word: string): number {
+  if (tok === word) return 0;
+  const pt = phonFold(tok);
+  const pw = phonFold(word);
+  if (pt === pw) return 0;
+  if (oneSwapAway(tok, word) || oneSwapAway(pt, pw)) return 1;
+  if (oneDropAway(tok, word) || oneDropAway(pt, pw)) return 2;
+  if (oneSlipAway(tok, word)) return 3;
+  return -1;
+}
+
+function strayBases(tok: string): string[] {
+  const out = [tok];
+  for (const suf of STRAY_DIMINUTIVOS) {
+    if (tok.length - suf.length >= 3 && tok.endsWith(suf)) out.push(tok.slice(0, tok.length - suf.length));
+  }
+  /* La normalizacion de la casa ya peló el diminutivo plural
+   * a su manera antes de esta puerta: «cafecitos» llega como
+   * «cafecos» (normalizeEsWord: el tallo «cafec» mas «os»).
+   * Las bases devuelven las dos lecturas de esa forma: el
+   * tallo y el tallo sin la «c» del diminutivo («cafe»). */
+  if (/(ecos|ecas)$/.test(tok) && tok.length >= 6) {
+    out.push(tok.slice(0, -2));
+    out.push(tok.slice(0, -3));
+  }
+  if (/(os|as)$/.test(tok) && tok.length >= 5) out.push(tok.slice(0, -1));
+  return out;
+}
+
+type StrayCand = { name: string; fn: (l: Line) => boolean; propio: boolean };
+
+function strayCandidates(c: Ctx): StrayCand[] {
+  const other = makeNamer(c.state.structure, c.lang === "es" ? "en" : "es");
+  const out: StrayCand[] = [];
+  const seen = new Set<string>();
+  const push = (label: string, fn: (l: Line) => boolean, propio = false) => {
+    const f = foldQ(label).trim();
+    if (f.length >= 3 && !seen.has(f)) { seen.add(f); out.push({ name: f, fn, propio }); }
+  };
+  for (const cat of c.state.structure.categories) {
+    const catFn = (l: Line) => l.categoryId === cat.id;
+    push(c.names.cat(cat.id), catFn);
+    push(other.cat(cat.id), catFn);
+    for (const s of cat.subs) {
+      const fHere = foldQ(c.names.sub(s.id)).trim();
+      const fOther = foldQ(other.sub(s.id)).trim();
+      const subFn = (l: Line) => l.subId === s.id || (!!l.concept && (foldQ(l.concept).trim() === fHere || foldQ(l.concept).trim() === fOther));
+      push(c.names.sub(s.id), subFn);
+      push(other.sub(s.id), subFn);
+    }
+  }
+  for (const p of c.state.structure.purchases) {
+    const pFn = (l: Line) => l.kind === "purchase" && l.categoryId === p.id;
+    push(c.names.purchase(p.id), pFn);
+    push(other.purchase(p.id), pFn);
+  }
+  for (const item of c.state.structure.catalog) {
+    const sFn = (l: Line) => l.storeId === item.id;
+    push(c.names.catalog(item.id), sFn);
+    push(other.catalog(item.id), sFn);
+  }
+  const concepts = new Set<string>();
+  for (const l of allLines(c)) if (l.concept) concepts.add(l.concept);
+  for (const concept of concepts) push(concept, (x) => x.concept === concept, true);
+  const lines = allLines(c);
+  return out.filter((cand) => lines.some((l) => l.active && cand.fn(l)));
+}
+
+/* Devuelve el texto con el candidato del veredicto del nombre
+ * ausente sustituido por el nombre vivo que la errata buscaba,
+ * o null si ningun nombre vivo esta cerca sin empate. */
+function repairStrayConcept(c: Ctx, folded: string): string | null {
+  const stray = strayFilterWord(c, folded);
+  if (!stray) return null;
+  const toks = stray.split(/\s+/);
+  type Match = { strength: number; cand: StrayCand; span: number };
+  const matches: Match[] = [];
+  for (const cand of strayCandidates(c)) {
+    const words = cand.name.split(/\s+/);
+    if (words.length === 1) {
+      const w = words[0];
+      if (toks[0] === w) continue;
+      for (const base of strayBases(toks[0])) {
+        const cl = strayCloseness(base, w);
+        if (cl >= 1) matches.push({ strength: cl, cand, span: 1 });
+        else if (cl === 0) matches.push({ strength: base !== toks[0] ? 1 : 0, cand, span: 1 });
+      }
+      for (const [de, a] of STRAY_PUENTE) {
+        if (w !== a || toks[0] === de) continue;
+        if (strayBases(toks[0]).some((b) => b === de && b !== toks[0])) matches.push({ strength: 2, cand, span: 1 });
+        else {
+          const cl = strayCloseness(toks[0], de);
+          if (cl >= 1) matches.push({ strength: cl, cand, span: 1 });
+        }
+      }
+    } else {
+      if (toks.length === words.length) {
+        let worst = -1;
+        let deformed = false;
+        for (let i = 0; i < words.length; i++) {
+          const cl = strayCloseness(toks[i], words[i]);
+          if (cl < 0) { worst = -1; break; }
+          if (cl >= 1) deformed = true;
+          if (cl > worst) worst = cl;
+        }
+        if (worst >= 0 && deformed) matches.push({ strength: worst, cand, span: toks.length });
+      }
+      /* La ultima palabra solo reclama cuando el nombre es
+       * un concepto propio del libro («colonia» por «Super
+       * La Colonia»): en un nombre de estructura compuesto
+       * («Cigarros / café») la ultima palabra exacta es el
+       * hueco de registro de otra pieza, no una errata. */
+      const last = words[words.length - 1];
+      if (cand.propio && toks[0] === last) matches.push({ strength: 4, cand, span: 1 });
+      else if (cand.propio) {
+        const cl = strayCloseness(toks[0], last);
+        if (cl >= 1) matches.push({ strength: cl + 1, cand, span: 1 });
+      }
+    }
+  }
+  if (!matches.length) {
+    /* LA PALABRA DE PERIODO CON ERROR (libro 4, la misma
+     * puerta): «sep» y «ovtubre» no son conceptos que falten:
+     * son el mes dicho corto o con el dedo corrido, y el
+     * candidato lo tomaba por nombre («sep porfa»). */
+    const idx = strayHuecoMesTomado(folded) ? -1 : monthSlipIdx(toks[0]);
+    if (idx >= 0) {
+      const monthName = monthNameFor(c, idx);
+      const reM = /(?:^|\s)(?:en|de|on|in|al)\s+(?:el\s+|la\s+|los\s+|las\s+|the\s+)?([a-z]{3,})/g;
+      let mm: RegExpExecArray | null;
+      while ((mm = reM.exec(folded)) !== null) {
+        if (mm[1] !== toks[0]) continue;
+        if (strayMontoDelante(folded, mm.index + mm[0].length - mm[1].length)) continue;
+        const start = mm.index + mm[0].length - mm[1].length;
+        return folded.slice(0, start) + monthName + folded.slice(start + mm[1].length);
+      }
+    }
+    return null;
+  }
+  const best = Math.min(...matches.map((m) => m.strength));
+  const winners = matches.filter((m) => m.strength === best);
+  /* El empate solo mata cuando es entre ciudadanos DISTINTOS:
+   * el mismo ciudadano con sus dos nombres («agua» y
+   * «water», la misma funcion) es un solo destino, y entre
+   * sus nombres manda el que la palabra toca sin puente. */
+  const names = new Set(winners.map((m) => m.cand.name));
+  const fns = new Set(winners.map((m) => m.cand.fn));
+  if (names.size !== 1 && fns.size !== 1) return null;
+  const directas = winners.filter((m) => strayBases(toks[0]).some((b) => strayCloseness(b, m.cand.name) >= 0));
+  const win = (directas.length === 1 ? directas : winners).sort((a, b) => b.span - a.span)[0];
+  /* El tramo a sustituir se localiza con el mismo escaneo de
+   * strayFilterWord: la palabra tras la preposicion, con su
+   * segunda palabra cuando el veredicto la llevaba pegada. */
+  const re = /(?:^|\s)(?:en|de|on|in|al)\s+(?:el\s+|la\s+|los\s+|las\s+|the\s+)?([a-z]{3,})/g;
+  let m: RegExpExecArray | null;
+  const months = new Set(Object.keys(MONTH_NAMES));
+  while ((m = re.exec(folded)) !== null) {
+    const w = m[1];
+    if (STRAY_STOP.has(w) || months.has(w)) continue;
+    const w2m = /^\s+([a-z]{3,})/.exec(folded.slice(m.index + m[0].length));
+    const w2 = w2m?.[1];
+    const composed = w2 && !STRAY_STOP.has(w2) && !months.has(w2) ? `${w} ${w2}` : w;
+    if (composed !== stray) continue;
+    const start = m.index + m[0].length - w.length;
+    const end = win.span >= 2 && composed === stray && toks.length >= 2
+      ? m.index + m[0].length + (w2m ? w2m[0].length : 0)
+      : start + w.length;
+    return folded.slice(0, start) + win.cand.name + folded.slice(end);
+  }
+  return null;
+}
+
+/* PIEZA ERROR DE DEDO, la mitad del periodo: tras «ultimos N»
+ * la unidad con el dedo corrido («mesws») rompia la ventana y
+ * la palabra del periodo quedaba de concepto. Solo esa unidad,
+ * tras ese marco, se repara contra sus cuatro formas. */
+function repairPeriodoSlip(folded: string): string {
+  return folded.replace(/\b(ultimos|ultimas|last)\s+(\d+|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+([a-z]{3,})\b/g, (whole, head: string, num: string, unit: string) => {
+    let bestUnit: string | null = null;
+    let bestStr = 99;
+    let tie = false;
+    for (const u of ["meses", "months", "dias", "days"]) {
+      const cl = strayCloseness(unit, u);
+      if (cl < 1) continue;
+      if (cl < bestStr) { bestUnit = u; bestStr = cl; tie = false; }
+      else if (cl === bestStr) tie = true;
+    }
+    return bestUnit && !tie ? `${head} ${num} ${bestUnit}` : whole;
+  });
+}
+
+/* El mes dicho corto o con el dedo corrido: devuelve el
+ * indice del mes cuando la palabra es prefijo de un solo
+ * mes o esta a un desliz de un solo mes, y -1 en cualquier
+ * otro caso (la palabra exacta de un mes, «setiembre»
+ * incluido, no es errata y no se toca). */
+function monthSlipIdx(tok: string): number {
+  if (tok in STRAY_MES_IDX) return -1;
+  const hits = new Map<number, number>();
+  for (const [name, idx] of Object.entries(STRAY_MES_IDX)) {
+    let s = -1;
+    if (name.startsWith(tok) && tok.length >= 3) s = 3;
+    else {
+      const cl = strayCloseness(tok, name);
+      if (cl >= 1) s = cl;
+    }
+    if (s >= 0 && (!hits.has(idx) || s < hits.get(idx)!)) hits.set(idx, s);
+  }
+  return hits.size === 1 ? [...hits.keys()][0] : -1;
+}
+
+function monthNameFor(c: Ctx, idx: number): string {
+  return c.lang === "en"
+    ? ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"][idx]
+    : MONTH_WORDS_ES[idx];
+}
+
+/* La misma reparacion del mes, sobre el texto entero tras
+ * preposicion: la puerta de historia la aplica a la cabeza,
+ * antes de que periodOf lea el texto, para que el mes
+ * reparado mande en el periodo y no solo en el filtro. */
+/* EXCEPCION DE LA PIEZA DE «MACH» (devolucion de Canon sobre
+ * la 1.3.1160, especimen de mach.test.ts): LA CERCA ES EL
+ * HUECO. La pieza de «mach» calla su reparacion de mes cuando
+ * la frase ya trae su periodo (un mes real nombrado u otra
+ * marca de periodo) o trae el monto del dictado delante,
+ * porque en ese hueco la palabra es palabra del usuario por la
+ * puerta del concepto y le toca la negacion honesta. La
+ * reparacion de mes de ESTA pieza obedece la misma cerca, con
+ * las marcas de la propia pieza de «mach»: con el periodo
+ * dicho por otro lado, o con el monto delante de la palabra,
+ * el mes corrido no se rescata. Sin competidor, se repara
+ * como siempre («sep», «ovtubre» de los libros 2 y 4 no traen
+ * ninguno). */
+const STRAY_PERIODO_MARCAS = /\b(este mes|esta semana|el mes pasado|la semana pasada|mes pasado|semana pasada|este ano|hoy|ayer|this month|this week|last month|last week|this year|last year|today|yesterday)\b/;
+
+function strayHuecoMesTomado(folded: string): boolean {
+  if (STRAY_PERIODO_MARCAS.test(folded)) return true;
+  for (const w of folded.split(/[^a-zñ]+/)) if (w && w in STRAY_MES_IDX) return true;
+  return false;
+}
+
+function strayMontoDelante(folded: string, upto: number): boolean {
+  return /\$?\s?\d[\d.,]*\s+(?:en|on)\s+$/.test(folded.slice(0, upto));
+}
+
+function repairMonthSlip(c: Ctx, folded: string): string {
+  if (strayHuecoMesTomado(folded)) return folded;
+  const re = /(?:^|\s)(?:en|de|on|in|al)\s+(?:el\s+|la\s+|los\s+|las\s+|the\s+)?([a-z]{3,})/g;
+  let m: RegExpExecArray | null;
+  let out = folded;
+  let shift = 0;
+  while ((m = re.exec(folded)) !== null) {
+    const idx = monthSlipIdx(m[1]);
+    if (idx < 0) continue;
+    if (strayMontoDelante(folded, m.index + m[0].length - m[1].length)) continue;
+    const name = monthNameFor(c, idx);
+    const start = m.index + m[0].length - m[1].length + shift;
+    out = out.slice(0, start) + name + out.slice(start + m[1].length);
+    shift += name.length - m[1].length;
+  }
+  return out;
+}
+
+/* PIEZA ERROR DE DEDO, el suelto del seguimiento: «vrnce» no
+ * alcanzaba ninguna puerta de vencimiento del seguimiento y
+ * el turno caia en la recencia. La palabra de vencimiento con
+ * el dedo corrido se repara en la puerta del seguimiento,
+ * contra «vence» y «vencen» solamente. */
+function repairVenceSlip(folded: string): string {
+  return folded.replace(/[a-zñ]{4,}/g, (tok) => {
+    if (tok === "vence" || tok === "vencen" || GATE_SET.has(tok) || NEVER_REPAIR.has(tok)) return tok;
+    const a = strayCloseness(tok, "vence");
+    const b = strayCloseness(tok, "vencen");
+    if (a >= 1 && (b < 0 || a < b)) return "vence";
+    if (b >= 1 && (a < 0 || b < a)) return "vencen";
+    return tok;
+  });
 }
 
 /* OLA 47 (F5) · EL AÑO CONTRA EL AÑO — la comparación anual caía
@@ -6866,6 +7167,28 @@ function synonymExclusion(c: Ctx, folded: string): { display: string; folded: st
 }
 
 function historiaAnswer(c: Ctx, folded: string, aporteLabel?: string): BankResult {
+  /* PIEZA ERROR DE DEDO: la unidad del periodo tras «ultimos
+   * N» se repara en esta puerta antes de que periodOf la lea,
+   * para que la palabra del periodo no quede de concepto ni
+   * la ventana se rompa («los ultimos 3 mesws»). Y el mes
+   * dicho corto o con el dedo corrido («sep», «ovtubre») se
+   * repara en la misma cabeza: el periodo reparado manda
+   * tambien en la ventana, no solo en el filtro. */
+  folded = repairPeriodoSlip(folded);
+  folded = repairMonthSlip(c, folded);
+  /* PIEZA ERROR DE DEDO, la muletilla final (libro 4):
+   * «seguro» al final de la pregunta entera es la certeza
+   * («cuanto gane el mes pasado seguro» = de seguro, fijo),
+   * y el filtro lo tomaba por el concepto Seguros, dejando
+   * la cifra en $0. Solo cae la palabra final desnuda: tras
+   * preposicion o articulo («del seguro», «el seguro») es el
+   * concepto de verdad y no se toca. */
+  {
+    const toksH = folded.split(/\s+/);
+    if (toksH.length >= 3 && /^(seguro|segura)$/.test(toksH[toksH.length - 1]) && !/^(el|la|del|de|en|un|una|al|mi|su|ese|esa)$/.test(toksH[toksH.length - 2])) {
+      folded = toksH.slice(0, -1).join(" ");
+    }
+  }
   /* OLA 698 (examen sellado, cifras de promedio): el costo
    * de CADA MES no es la suma de este mes — «how much goes
    * on pharmacy each month?» servía el mes en curso ($0.00)
@@ -7199,6 +7522,15 @@ function historiaAnswer(c: Ctx, folded: string, aporteLabel?: string): BankResul
    * (Desde la cura de historia de 2026-12-03 la excepción ya salió
    * del texto arriba, antes de la segunda exclusión.) */
   if (exc74) foldedClean = foldedClean.replace(exc74.strip, " ");
+  /* PIEZA ERROR DE DEDO: sin filtro, el candidato del
+   * veredicto del nombre ausente pasa primero por la
+   * reparacion contra los nombres vivos del libro; si la
+   * errata resuelve, la suma se sirve por ese nombre y el
+   * veredicto de abajo no se alcanza. */
+  if (!filterHitOf(c, foldedClean) && !spokenSynonymHit(c, foldedClean)) {
+    const repairedStray = repairStrayConcept(c, foldedClean);
+    if (repairedStray) foldedClean = repairedStray;
+  }
   const hit = filterHitOf(c, foldedClean) ?? spokenSynonymHit(c, foldedClean);
   const filter = hit?.fn ?? null;
   /* OLA 74: la unión de dos ciudadanos manda sobre el filtro
@@ -13752,7 +14084,14 @@ function estacionalidadAnswer(c: Ctx, folded: string): BankResult | null {
     }
     if (namedMonths.size >= 2 && /( o | or )/.test(folded)) return null;
   }
-  const filter = filterOf(c, folded);
+  let filter = filterOf(c, folded);
+  /* PIEZA ERROR DE DEDO: el gemelo del veredicto de historia
+   * en esta puerta pasa por la misma reparacion antes de
+   * nombrar la ausencia. */
+  if (!filter) {
+    const repairedStray = repairStrayConcept(c, folded);
+    if (repairedStray) { folded = repairedStray; filter = filterOf(c, folded); }
+  }
   /* OLA 791 (examen sellado, clase 4, S-estacionalidad-04):
    * EL MES EXCLUIDO — «sin octubre, ¿cuál es mi mes pico y
    * la media?», "leaving October out, what's my peak month
@@ -20996,7 +21335,14 @@ function frecuenciaAnswer(c: Ctx, folded: string): BankResult | null {
   // último) se RETIRA — la medida nueva vive en seriesAnswer, que la
   // cascada sirve antes (paso 4b2): el último cobro contra la MEDIANA
   // de la propia serie, cercado por su variación.
-  const filter = filterOf(c, folded);
+  let filter = filterOf(c, folded);
+  /* PIEZA ERROR DE DEDO: el gemelo del veredicto de historia
+   * en esta puerta pasa por la misma reparacion antes de
+   * nombrar la ausencia. */
+  if (!filter) {
+    const repairedStray = repairStrayConcept(c, folded);
+    if (repairedStray) { folded = repairedStray; filter = filterOf(c, folded); }
+  }
   if (!filter) {
     // OLA 26 (U5): «¿cuántas veces fui al súper?» callaba — la palabra
     // no resuelve a ningún ciudadano y la frecuencia se iba en
@@ -27096,6 +27442,26 @@ function desplazarPeriod(c: Ctx, f: Extract<AskFrame, { kind: "period1" }>, excl
   const nk = targetKey ?? prevKey(f.period.key);
   const label = monthNameF(c, nk);
   const period: Period = { kind: "month", key: nk, label };
+  /* PIEZA ERROR DE DEDO, la guarda del desplazamiento: el mes
+   * entero ANTES de que el libro empiece no se sirve como
+   * «$0»: la puerta fresca lo declara («Tu libro no guarda
+   * nada de junio: empieza en julio») y el desplazamiento
+   * servia la cifra cero en su lugar en cuanto la madre
+   * dejaba marco, que es lo que la cura de la madre destapa.
+   * La misma declaracion va aqui, con el marco de la madre
+   * intacto. */
+  const bookKeysD = Object.keys(c.state.months).sort();
+  if (bookKeysD.length && nk < bookKeysD[0]) {
+    const firstKD = bookKeysD[0];
+    const labelFullD = c.lang === "en" ? `${label} ${nk.slice(0, 4)}` : `${label} de ${nk.slice(0, 4)}`;
+    const firstLabelD = c.lang === "en" ? `${monthNameF(c, firstKD)} ${firstKD.slice(0, 4)}` : `${monthNameF(c, firstKD)} de ${firstKD.slice(0, 4)}`;
+    return {
+      kind: "answer", family: "historia",
+      verdict: L(c.lang, `Tu libro no guarda nada de ${labelFullD}: empieza en ${firstLabelD}. No es que la cifra sea cero — es que el libro no llega hasta allá, y no te invento un total de un tiempo que no registra.`,
+        `Your book holds nothing from ${labelFullD}: it starts in ${firstLabelD}. It's not that the figure is zero — the book doesn't reach back that far, and I won't invent a total for a time it doesn't record.`),
+      pieces: [], note: null, source: ["libros.lineas", "historial.stream"], lines: 0, frame: f,
+    };
+  }
   const fn = f.filter ? filterFromDesc(c, f.filter) : null;
   // OLA 34 (Familia 1, Q34-1): EL DESPLAZAMIENTO NO PIERDE LA
   // EXCLUSIÓN — la que el seguimiento trae manda (reemplaza a la
@@ -27325,7 +27691,10 @@ export function answerFollowUp(
   learned?: LearnedAlias[],
 ): BankResult | null {
   void parseCtx;
-  const folded = foldQ(raw);
+  /* PIEZA ERROR DE DEDO: la palabra de vencimiento con el
+   * dedo corrido («vrnce») se repara al entrar a la puerta
+   * del seguimiento, para que alcance su puerta. */
+  const folded = repairVenceSlip(foldQ(raw));
   const words = folded.split(/\s+/).filter(Boolean).length;
   const { display, rateE4 } = state.settings;
   const reading = readAdvisor(state, key, lang, names, { today: new Date(`${today}T12:00:00`) });
@@ -36437,6 +36806,41 @@ function lecHijasDeudas(c: Ctx, folded: string, convo?: ConvoFrame | null): Bank
   if (convo.family === "deudas" && /(sin contar|not counting|without|excluyendo|except)/.test(folded)) {
     return exclusionDeudasDe(c, folded, false);
   }
+  /* PIEZA ERROR DE DEDO, la hija del vencimiento (el suelto
+   * del libro 2): «y cuando vrnce» tras la madre de deudas no
+   * alcanzaba ninguna puerta: el fragmento desnudo de
+   * vencimiento no nombra la tarjeta, la lectura de fecha de
+   * la madre cede ante la palabra «vence» y la cascada caia
+   * en la recencia. La tarjeta nombrada por las piezas de la
+   * madre, cuando es UNA sola con fecha conocida, es la que
+   * vence: se sirve su fecha con la forma de la puerta
+   * fresca de calendario. Con dos tarjetas con fecha la hija
+   * no elige: cede, como cedia. La palabra llega ya reparada
+   * por la entrada de la capa («vrnce» entra como «vence»). */
+  if (convo.family === "deudas" && /^(y\s+|and\s+)?(cuando|when)\s+(vence|vencen|cae|se vence)\b/.test(folded) && !/(cuanto|debo|saldo|balance|how much|owe|pago|pagar)\b/.test(folded)) {
+    const nombradas = (convo.pieces ?? []).map((p) => p.label);
+    const conFecha: { name: string; on: string; amt: number | null }[] = [];
+    for (const card of cardsOf(c.state)) {
+      if (!nombradas.some((n) => foldQ(n) === foldQ(card.name))) continue;
+      const f = cardFigures(c.state, card, c.today);
+      if (f.known && f.dueOn) conFecha.push({ name: card.name, on: f.dueOn, amt: f.min ?? f.balance });
+    }
+    if (conFecha.length === 1) {
+      const due = conFecha[0];
+      const days = daysBetween(c.today, due.on);
+      const F = (iso: string) => fmtFechaLang(c.lang, iso);
+      return {
+        kind: "answer", family: "calendario",
+        verdict: days < 0
+          ? L(c.lang, `«${due.name}» cayó el ${F(due.on)} (hace ${-days} día${days === -1 ? "" : "s"}).`, `"${due.name}" fell on ${F(due.on)} (${-days} day${days === -1 ? "" : "s"} ago).`)
+          : days === 0
+            ? L(c.lang, `«${due.name}» cae HOY (${F(due.on)}).`, `"${due.name}" falls TODAY (${F(due.on)}).`)
+            : L(c.lang, `«${due.name}» cae el ${F(due.on)} — en ${days} día${days === 1 ? "" : "s"}.`, `"${due.name}" falls on ${F(due.on)} — in ${days} day${days === 1 ? "" : "s"}.`),
+        pieces: [{ label: due.name, minor: due.amt ?? 0 }],
+        note: null, source: ["cobros.cuotas"], lines: 0,
+      };
+    }
+  }
   /* EL BALANCE TRAS LO PAGADO EN LA TARJETA (frente de
    * composición, quinto corte, 2026-12-23): la madre habló de
    * lo pagado en la tarjeta y la hija pide el balance de
@@ -38183,7 +38587,10 @@ function lecHerenciaHonesta(c: Ctx, folded: string, convo: ConvoFrame | null): B
 
 function capaLecturas(state: LedgerState, key: string, lang: Lang, names: Namer, raw: string, parseCtx: ParseCtx, today: string, mode?: BookMode, learned?: LearnedAlias[], convo?: ConvoFrame | null): BankResult | null {
   void parseCtx;
-  const folded = normalizeEs(repairGateTypos(foldQ(raw)));
+  /* PIEZA ERROR DE DEDO: la misma reparacion de la palabra
+   * de vencimiento al entrar a la capa de lecturas del
+   * seguimiento («y cuando vrnce» tras su madre). */
+  const folded = repairVenceSlip(normalizeEs(repairGateTypos(foldQ(raw))));
   /* LA GUARDA DE LA FORMA DE HECHO (medida y estrechada contra
    * el campo de anotación, 2026-12-17): un turno SIN forma de
    * pregunta que trae verbo de apunte (anot-, apunt-, registr-,
