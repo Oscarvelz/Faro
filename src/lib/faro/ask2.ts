@@ -6051,6 +6051,47 @@ function filterHitOf(c: Ctx, folded: string): { fn: (l: Line) => boolean; desc: 
         if (conceptosVivos.has(de)) continue;
         const destino = conceptosVivos.get(a2);
         if (destino) consider(de, { fn: (x) => x.concept === destino, desc: null });
+        /* PUENTE DE LENGUA · RESIDUAL DE LAVAR EL CARRO
+         * (2026-12-31): LA FRASE DICHA CON DESLIZ NO LLEGABA
+         * AL PUENTE — «cuanto gaste en labar el catro este
+         * mes» no trae la frase exacta («lavar el carro») y
+         * la historia nombraba «labar» como nombre ausente,
+         * con el «Car wash» asentado en el libro (US$15).
+         * La frase del puente también se oye deformada,
+         * token a token, con las cuatro deformaciones de la
+         * casa (el pliegue fonético, la letra caída, el
+         * cambio de sitio y el desliz de tecla, las mismas
+         * con que personNamedIn oye un nombre): ventana del
+         * mismo largo de tokens, cada token igual o a una
+         * deformación del suyo, y al menos un token
+         * deformado de verdad. Solo frases (dos tokens o
+         * más): la palabra suelta no se toca. */
+        if (destino && de.includes(" ")) {
+          const toksD = de.split(" ");
+          const enteraD = new RegExp(`(^|[^a-z0-9])${de.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-z0-9]|$)`).test(folded);
+          if (!enteraD) {
+            const tokDef = (t: string, w: string): boolean => t === w
+              || phonFold(t) === phonFold(w) || oneDropAway(t, w) || oneSwapAway(t, w) || oneSlipAway(t, w)
+              || oneDropAway(phonFold(t), phonFold(w)) || oneSwapAway(phonFold(t), phonFold(w)) || oneSlipAway(phonFold(t), phonFold(w));
+            const qToks = folded.split(/[^a-z0-9]+/).filter(Boolean);
+            let hallada = false;
+            for (let i = 0; i + toksD.length <= qToks.length && !hallada; i++) {
+              let deformes = 0;
+              let ok = true;
+              for (let j = 0; j < toksD.length; j++) {
+                if (qToks[i + j] === toksD[j]) continue;
+                if (tokDef(qToks[i + j], toksD[j])) { deformes++; continue; }
+                ok = false; break;
+              }
+              if (ok && deformes >= 1) hallada = true;
+            }
+            if (hallada) {
+              const hitD = { fn: (x: Line) => x.concept === destino, desc: null };
+              citizens.push({ label: de, hit: hitD });
+              cands.push({ len: de.length, hit: hitD });
+            }
+          }
+        }
       }
     }
   }
@@ -7387,7 +7428,7 @@ function historiaAnswer(c: Ctx, folded: string, aporteLabel?: string): BankResul
    * acumulado (periodoAcumulado); el resuelto manda en todo
    * lo demás. Composición de Canon: la línea oye las dos
    * marcas juntas. */
-  const p = (pluscuamperfectoDeIngreso(folded) || presentePerfectoDeIngreso(folded)) && esPeriodoPorDefecto(c, pResuelto, folded) ? periodoAcumulado(c) : pResuelto;
+  let p = (pluscuamperfectoDeIngreso(folded) || presentePerfectoDeIngreso(folded)) && esPeriodoPorDefecto(c, pResuelto, folded) ? periodoAcumulado(c) : pResuelto;
   /* POD 3 · ALCANCE TEMPORAL (2026-11-29): el período que termina
    * ANTES de que el libro empiece recibía «$0.00» como si el libro
    * lo cubriera y no hubiera gasto — un cero disfrazado de
@@ -7417,8 +7458,14 @@ function historiaAnswer(c: Ctx, folded: string, aporteLabel?: string): BankResul
        * fuera: su cero es una lectura en vivo, no un hueco. */
       const lastKH = bookKeysH[bookKeysH.length - 1];
       const monthHole = p.kind === "month" && p.key < c.key && !(c.state.months[p.key]?.lines ?? []).some((l) => l.active);
-      const yearHole = p.kind === "year" && `${p.year}-12` < c.key && lastKH > `${p.year}-12`
-        && !Object.keys(c.state.months).some((k) => k.startsWith(`${p.year}-`) && (c.state.months[k]?.lines ?? []).some((l) => l.active));
+      /* El año se ata a una constante antes del cierre de
+       * abajo: el período de esta función dejó de ser
+       * constante con la cura del total (2026-12-31) y el
+       * estrechamiento por clase no cruza a los cierres
+       * sobre una variable que se reasigna. */
+      const pYearH = p.kind === "year" ? p.year : null;
+      const yearHole = pYearH !== null && `${pYearH}-12` < c.key && lastKH > `${pYearH}-12`
+        && !Object.keys(c.state.months).some((k) => k.startsWith(`${pYearH}-`) && (c.state.months[k]?.lines ?? []).some((l) => l.active));
       if (monthHole || yearHole) {
         const firstLabelH2 = MONTH_LABELS[String(Number(firstKH.slice(5, 7)))][c.lang === "en" ? 1 : 0];
         const lastLabelH = MONTH_LABELS[String(Number(lastKH.slice(5, 7)))][c.lang === "en" ? 1 : 0];
@@ -7644,6 +7691,24 @@ function historiaAnswer(c: Ctx, folded: string, aporteLabel?: string): BankResul
   const union74 = citizensUnion74(c, foldedClean);
   const useUnion = !!union74 && (!filter || !/(tarjeta|efectivo|compras|suscripciones|card|cash|purchases|subscriptions)/.test(foldedClean));
   const effFilter = useUnion && union74 ? union74.fn : filter;
+  /* PUENTE DE LENGUA · RESIDUAL DEL TOTAL (2026-12-31): EL
+   * TOTAL PEDIDO SIN PERÍODO NOMBRADO — «cuanto e gastado
+   * en cafe en total» y «cuanto llevo gastado en cafe desde
+   * que empece» caían al mes en curso, porque periodOf no
+   * oye el total, y la historia servía el mes ($46) por el
+   * total del libro ($195.50); la forma fresca de remesas
+   * («cuanto llevo de remesas a mi papa en total») servía
+   * el mes en $0 por la misma puerta. Con filtro resuelto,
+   * voz de total y ningún período nombrado (periodOf cayó
+   * a su mes por defecto), el período pasa a ser el libro
+   * entero, con su nombre llano. Un período nombrado,
+   * aunque conviva con la voz de total, no se mueve. */
+  if (effFilter && !useUnion && p.kind === "month" && p.key === c.key
+    && /(en total|in total|desde que (empece|comence)|since (i|we) (started|began))/.test(folded)
+    && !/(este mes|this month|mes pasado|last month|semana|week|quincena|hace|ano|year|hoy|ayer|today|yesterday|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre|january|february|march|april|may|june|july|august|september|october|november|december)/.test(folded)) {
+    const keysT = Object.keys(c.state.months).sort();
+    if (keysT.length) p = { kind: "range", from: `${keysT[0]}-01`, to: c.today, label: L(c.lang, "total", "total") };
+  }
   /* PUENTE DE LENGUA · LIBRO 2 (2026-12-30): EL LADO LO DICE
    * EL LIBRO CUANDO LA FRASE NO TRAE VERBO DE DIRECCIÓN —
    * «cuanto llevo de los trabajos de diseño» y «cuanto e
@@ -27274,7 +27339,7 @@ function spendByCategory(c: Ctx, monthKey: string, filter?: ((l: Line) => boolea
  * al lado (exclTotal/exclLines) para que el veredicto los nombre,
  * como historiaAnswer nombra su resta. Sin predicado, la forma es
  * la de siempre, campo por campo. */
-function historiaPool(c: Ctx, p: Period, income: boolean, filter: ((l: Line) => boolean) | null, exclFn?: ((l: Line) => boolean) | null): { total: number; lines: number; byCat: Map<string, number>; exclTotal: number; exclLines: number; cuotaTotal: number; cuotaLines: number; abonoTotal: number; abonoLines: number } {
+function historiaPool(c: Ctx, p: Period, income: boolean, filter: ((l: Line) => boolean) | null, exclFn?: ((l: Line) => boolean) | null): { total: number; lines: number; byCat: Map<string, number>; exclTotal: number; exclLines: number; cuotaTotal: number; cuotaLines: number; abonoTotal: number; abonoLines: number; crudo: { cur: Currency; minor: number } | null } {
   const poolAll = allLines(c).filter((l) => inPeriod(c, l, p) && (income ? l.kind.startsWith("income") : isOut(l) && roleOf(c.state, l.categoryId) !== "savings") && (!filter || filter(l)));
   const byCat = new Map<string, number>();
   let total = 0;
@@ -27296,6 +27361,14 @@ function historiaPool(c: Ctx, p: Period, income: boolean, filter: ((l: Line) => 
   let cuotaLines = 0;
   let abonoTotal = 0;
   let abonoLines = 0;
+  /* PUENTE DE LENGUA · RESIDUAL DE LA CIFRA CONVERTIDA
+   * (2026-12-31): la suma cruda de las líneas que entran en
+   * la cifra, cuando son de UNA sola moneda — la puerta
+   * fría de historia ya sirve esa moneda como principal
+   * (la devolución del corte 4) y las hijas que leen de
+   * esta alberca no tenían con qué hacer lo mismo. */
+  const crudoCurs = new Set<string>();
+  let crudoMinor = 0;
   for (const l of poolAll) {
     const v = view(c, l);
     if (exclFn && exclFn(l)) { exclTotal += v; exclLines++; continue; }
@@ -27303,9 +27376,11 @@ function historiaPool(c: Ctx, p: Period, income: boolean, filter: ((l: Line) => 
     if (!filter && income && l.lentId) { abonoTotal += v; abonoLines++; continue; }
     total += v;
     lines++;
+    crudoCurs.add(l.currency);
+    crudoMinor += l.amountMinor;
     if (v !== 0) byCat.set(l.categoryId, (byCat.get(l.categoryId) ?? 0) + v);
   }
-  return { total, lines, byCat, exclTotal, exclLines, cuotaTotal, cuotaLines, abonoTotal, abonoLines };
+  return { total, lines, byCat, exclTotal, exclLines, cuotaTotal, cuotaLines, abonoTotal, abonoLines, crudo: crudoCurs.size === 1 ? { cur: [...crudoCurs][0] as Currency, minor: crudoMinor } : null };
 }
 
 /** El predicado de la exclusión que el marco guarda, reconstruido
@@ -27593,7 +27668,21 @@ function desplazarPeriod(c: Ctx, f: Extract<AskFrame, { kind: "period1" }>, excl
   // neto y la resta se nombra: el marco, su horquilla y la cifra
   // cuentan la misma historia.
   const ex: AskFrameExclusion | null = exclF ? { folded: exclF.folded, display: exclF.display } : f.exclusion ?? null;
-  const { total, lines, exclTotal, cuotaTotal, abonoTotal } = historiaPool(c, period, f.income, fn, exclF ? exclF.fn : frameExclusionFn(c, f.exclusion, frameTiePool(c, { ...f, period })));
+  const { total, lines, exclTotal, cuotaTotal, abonoTotal, crudo } = historiaPool(c, period, f.income, fn, exclF ? exclF.fn : frameExclusionFn(c, f.exclusion, frameTiePool(c, { ...f, period })));
+  /* PUENTE DE LENGUA · RESIDUAL DE LA CIFRA CONVERTIDA
+   * (2026-12-31): el desplazamiento servía la vista
+   * convertida como cifra principal («¿y el mes pasado?»
+   * tras el cafe de este mes daba «$7.65 en Coffee» por los
+   * C$280 asentados) — la doctrina de la puerta fría (la
+   * devolución del corte 4: lo asentado en una sola moneda
+   * se sirve en esa moneda, con la vista al lado) no vivía
+   * en esta hija. Con la alberca efectiva de una sola
+   * moneda distinta de la pantalla, la principal es la
+   * cruda y la de la pantalla se nombra como vista. */
+  const cifraDespl = crudo && crudo.cur !== c.display ? formatMoney(crudo.minor, crudo.cur, c.lang) : c.money(total);
+  const propiaTxtDespl = crudo && crudo.cur !== c.display && total > 0
+    ? L(c.lang, ` En ${c.display === "NIO" ? "córdobas" : "dólares"} son ${c.money(total)}.`, ` In ${c.display === "NIO" ? "cordobas" : "dollars"} that's ${c.money(total)}.`)
+    : "";
   const nf: AskFrame = { kind: "period1", period, income: f.income, filter: f.filter, total, exclusion: ex };
   /* La cuota y el abono del mes desplazado se nombran aparte,
    * como en la puerta fría (fallos 9 y 14): la alberca ya los
@@ -27605,7 +27694,7 @@ function desplazarPeriod(c: Ctx, f: Extract<AskFrame, { kind: "period1" }>, excl
       : "";
   return {
     kind: "answer", family: "historia",
-    verdict: L(c.lang, `Siguiendo tu pregunta — en ${label} ${f.income ? "entraron" : "gastaste"} ${c.money(total)}${f.filter ? ` en ${f.filter.label}` : ""} — de ${lines} líneas.${frameExclText(c, ex, exclTotal)}${aparteDespl}`, `Following your question — in ${label} ${f.income ? `${c.money(total)} came in` : `you spent ${c.money(total)}`}${f.filter ? ` on ${f.filter.label}` : ""} — from ${lines} lines.${frameExclText(c, ex, exclTotal)}${aparteDespl}`),
+    verdict: L(c.lang, `Siguiendo tu pregunta — en ${label} ${f.income ? "entraron" : "gastaste"} ${cifraDespl}${f.filter ? ` en ${f.filter.label}` : ""} — de ${lines} líneas.${frameExclText(c, ex, exclTotal)}${aparteDespl}${propiaTxtDespl}`, `Following your question — in ${label} ${f.income ? `${cifraDespl} came in` : `you spent ${cifraDespl}`}${f.filter ? ` on ${f.filter.label}` : ""} — from ${lines} lines.${frameExclText(c, ex, exclTotal)}${aparteDespl}${propiaTxtDespl}`),
     pieces: [{ label, minor: total }, ...(ex ? [{ label: L(c.lang, `Fuera de la cuenta: ${ex.display}`, `Left out: ${ex.display}`), minor: -exclTotal }] : [])],
     note: null, source: ["libros.lineas", "historial.stream"], lines, frame: nf,
   };
@@ -36389,6 +36478,51 @@ function lecHijaTotalFuente(c: Ctx, folded: string, convo?: ConvoFrame | null): 
    * el total lo sirve la propia familia de remesas sobre la
    * madre, no esta puerta. */
   const madreTotal = foldQ(convo.question);
+  /* PUENTE DE LENGUA · RESIDUAL DEL TOTAL DE REMESAS
+   * (2026-12-31): LA GUARDA DE ARRIBA NO ALCANZABA A TRES
+   * MADRES MEDIDAS. (1) La madre abierta con saludo y
+   * cierre («disculpe cuanto fue la remesa a mi papa en
+   * noviembre pues»): la caminata de puntería de la guarda
+   * vieja sale ambigua con ese marco y la hija caía en la
+   * falta de la fuente recibida de esta misma puerta.
+   * (2) La madre sin la palabra «remesa» («cuanto le mande
+   * a mi papa el mes pasado»): la guarda pedía la palabra
+   * y la hija la servía la suma del período sin persona.
+   * (3) Toda madre con período explícito: aun entrando por
+   * la guarda, la familia servía el mes de la madre, no el
+   * total que la hija pide. La forma que queda: la madre
+   * resuelve a una persona de remesas con el resolvedor
+   * de la propia familia (remitPersonOf, el que sirvió a
+   * la madre y el que oye a la persona nacida del
+   * concepto), y la madre es de envío (trae la palabra
+   * «remesa» o un verbo de mandar); el total lo sirve la
+   * suma por persona sobre la madre SIN su período, que
+   * es lo que la hija cambia. */
+  if (/(en total|in total|total)/.test(folded) && /(cuanto|how much)/.test(madreTotal)) {
+    const persona = remitPersonOf(c, madreTotal);
+    const madreEnvio = /(remesa|remesas|remittance|remittances)/.test(madreTotal)
+      || /(mande|mandaste|mandado|envie|enviaste|enviado|he mandado|he enviado|did i send|i sent|have i sent)/.test(madreTotal);
+    if (persona && madreEnvio) {
+      const sinPeriodo = madreTotal
+        .replace(/\b(en|de|del|in)\s+(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre|january|february|march|april|may|june|july|august|september|october|november|december)\b/g, " ")
+        .replace(/\b(el mes pasado|la semana pasada|este mes|last month|last week|this month)\b/g, " ")
+        .replace(/\b(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre|january|february|march|april|may|june|july|august|september|october|november|december)\b/g, " ");
+      const textoTotal = /total/.test(sinPeriodo) ? sinPeriodo : `${sinPeriodo} en total`;
+      /* La suma por persona (el paso 7b de la cascada) es
+       * la servidora: es la que resuelve a la persona
+       * nacida del concepto («Remittance to Dad») y la que
+       * sirvió a la madre; el patrón de remesasAnswer, sin
+       * persona resuelta en sus filas, servía su remesa
+       * mayor «para Sin persona». Si la suma por persona
+       * cede (sus vetos de siempre), el patrón contesta
+       * como contestaba. */
+      return remesaPersonaAnswer(c, textoTotal) ?? remesasAnswer(c, textoTotal);
+    }
+  }
+  /* La guarda de la pieza anterior queda como red: la
+   * madre cuya persona la caminata sí nombra y que el
+   * resolvedor no resuelve (una persona que no está en el
+   * libro) sigue su camino de siempre. */
   if (/(remesa|remesas|remittance|remittances)/.test(madreTotal) && remitPersonWordOf(madreTotal) && /(en total|in total|total)/.test(folded)) return remesasAnswer(c, madreTotal);
   const f = fuenteSinSuelo(c, foldQ(convo.question));
   if (!f) return null;

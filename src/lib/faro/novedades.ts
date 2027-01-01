@@ -79,6 +79,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1166",
+    date: "2026-12-31",
+    level: "menor",
+    clase: "fix",
+    title: {
+      es: "Las remesas y el café en la otra lengua ya completan su respuesta",
+      en: "Remittances and coffee in the other language now complete their answer",
+    },
+    points: {
+      es: [
+        "Las formas que quedaban del puente de lengua ya sirven su total: la remesa a tu mamá o a tu papá en sus formas frescas, y el café da su cifra principal con su vista en dólares.",
+      ],
+      en: [
+        "The language bridge's remaining forms now serve their total: remittances to your mom or dad in their fresh forms, and coffee gives its main figure with its dollar view.",
+      ],
+    },
+  },
+  {
     version: "1.3.1165",
     date: "2026-12-31",
     level: "menor",
