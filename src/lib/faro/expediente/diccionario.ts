@@ -150,7 +150,13 @@ export interface Resolucion {
 // letra comida de «gastos» y también es un animal. La lista es corta a
 // propósito y crece solo con colisiones reales encontradas en las sondas;
 // al integrar se contrasta contra el vocabulario completo de la casa.
-const EXCLUIDAS = new Set(["gatos", "gato", "casa", "caza", "peso", "peca", "ya", "is", "ja"]);
+// «dos» es el número dos y también la variante de sonido de «doc» (la c
+// suena s): con esa forma falsa (documento, peso 3) y «necesito», que es
+// canónica de dar, la construcción de dar del mapa de entrega mandaba la
+// pregunta a la tarjeta: «necesito saber cuánto debo entre las dos
+// tarjetas» nunca llegaba al banco. Lo destapó el libro adversario de
+// moneda de Claude (los dos desvíos de la familia A2, 2026-12-31).
+const EXCLUIDAS = new Set(["gatos", "gato", "casa", "caza", "peso", "peca", "ya", "is", "ja", "dos"]);
 
 export function resolverPalabra(token: string): Resolucion | null {
   const t = doblar(token);

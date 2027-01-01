@@ -79,6 +79,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1171",
+    date: "2027-01-01",
+    level: "menor",
+    clase: "fix",
+    title: {
+      es: "«Necesito saber cuánto debo entre las dos tarjetas» ya llega a tus cuentas",
+      en: "“I need to know how much I owe on both cards” now reaches your accounts",
+    },
+    points: {
+      es: [
+        "Esa pregunta se desviaba a otra parte de la app y nunca llegaba a tus tarjetas; ahora contesta con el conjunto, como su forma directa.",
+      ],
+      en: [
+        "That question was diverted elsewhere in the app and never reached your cards; now it answers with the set, like its direct form.",
+      ],
+    },
+  },
+  {
     version: "1.3.1170",
     date: "2027-01-01",
     level: "menor",
