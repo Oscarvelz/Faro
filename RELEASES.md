@@ -14287,3 +14287,52 @@ ninguna de las dos lógicas.
   pruebas con 7 fallos, el conjunto
   parado de siempre, y tipos en
   cero.
+
+## 1.3.1180 · 2027-01-01
+
+LA PREGUNTA LEÍDA COMO
+DICTADO (relevo, libro 5).
+
+Las 95 filas de la clase
+salían por el relato pidiendo
+el monto, COMO_ORDEN 95; con
+la cura, 95 de 95 firmadas
+como pregunta y fuera del
+camino del relato, COMO_ORDEN
+0. Lo que la clase revela al
+salir por su puerta son
+frentes ya diagnosticados y
+declarados en su acta: los 9
+F_NOHAY de «ya pague toda la
+refri» son el mecanismo T1 de
+lo pagado, otros son saldo y
+comparación, familias ya
+asentadas, y los 3 F_CIFRA son
+el hueco H15. Vecinos: de 232
+filas fuera de la clase, 224
+idénticas y las 8 distintas
+son hijas directas de una fila
+de la clase; ningún dictado
+verdadero se mueve. Nota
+distintiva de la pieza: su
+batería cerró idéntica y
+entera en las dos copias
+(4.971 pruebas, 4.965 pases,
+los mismos 6 fallos parados) y
+su typecheck cerró en cero en
+las dos; esta pieza no deja
+punto de tipos para la cadena
+de Canon. Composición de
+Canon: el hunk entró a mano en
+su ancla, en classifyBank-
+QuestionBase, con su brazo
+encadenado tras la corrección
+de desplazamiento y antes del
+brazo del recuerdo que la
+pieza de conv-acuses asentó en
+la 1170.
+
+- Corrida entera de Canon: 8.114
+  pruebas con 7 fallos, el conjunto
+  parado de siempre, y tipos en
+  cero.
