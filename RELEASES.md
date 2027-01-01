@@ -13436,3 +13436,48 @@ total del mes sigue intacto.
   cero; el espécimen de «mach»
   corre verde dentro de la batería
   entera.
+
+## 1.3.1164 · 2026-12-31
+
+LA PIEZA DE RESPUESTAS
+DEL LIBRO (relevo, libros
+1, 3 y 2).
+
+Preguntas servibles de los tres
+libros recibían respuestas
+falsas o negaciones: la puerta
+de «de cuánto es» y la del total
+no oían formas que el libro sí
+puede contestar. La cura entra
+en cards.ts, relato.ts y ask2.ts
+y se midió sobre los tres libros
+enteros: el libro 1 pasa de 479
+a 490 bien y de 213 a 196 falsos;
+el libro 3, de 462 a 472 bien y
+de 200 a 189 falsos; el libro 2,
+de 481 a 504 bien y de 208 a 182
+falsos. Su batería relacionada
+cerró idéntica en las dos copias
+(686 pruebas, 686 pases). Nota de
+composición asentada en su acta:
+los turnos de «sí» tras las
+preguntas de tarjeta recién
+curadas cambiaban de clase porque
+el primer turno ahora asienta y
+deja un borrador pendiente que el
+«sí» escrito no confirmaba; ese
+era el defecto de la pieza del
+«sí» escrito, ya en vivo desde
+la 1.3.1156, y contra esa puerta
+curada se leen esas filas al
+componer esta. Sonda de Canon:
+las formas vecinas del libro de
+prueba (el pago mínimo de la
+tarjeta, el total de deudas y el
+total del mes) salen idénticas
+al árbol intacto.
+
+- Corrida entera de Canon: 8.114
+  pruebas con 7 fallos, el conjunto
+  parado de siempre, y tipos en
+  cero.
