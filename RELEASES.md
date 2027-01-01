@@ -14022,3 +14022,85 @@ del conjunto parado.
   pruebas con 7 fallos, el conjunto
   parado de siempre, y tipos en
   cero.
+
+## 1.3.1176 · 2027-01-01
+
+PERSONAS Y PARENTESCO
+(relevo, cinco libros).
+
+La persona del cobro y del abono
+se resuelve entera: la consulta
+comparaba el concepto entero
+contra el registro, y el dictado
+real trae el concepto compuesto,
+el saludo pegado, el parentesco
+solo o el nombre con un desliz.
+Su sonda de 63 filas reproducía
+falso antes de curar y después:
+en el libro 3, el cobro de Kevin
+ata 7 de 7 y la deuda baja a
+C$700 al asentar, el saludo que
+saltaba la pregunta de la ley 28
+ahora pregunta 2 de 2, y el
+sobrino sin resolver sirve los
+C$900 de Kevin por su parentesco
+del registro; en el libro 2, el
+abono a «mi tio» ata al préstamo
+de Tío Ernesto y el control del
+hermano queda desatado; en el
+libro 5, la familia de cortesía
+por deudor sirve 13 de 13 a Doña
+Chepita con C$1.500; en el libro
+4, Marco deja de contar como
+ingreso en 15 de 15 (este mes
+$2.448, el reembolso nombrado
+aparte), su renta nace en el
+dictado con el concepto del
+libro 7 de 7, y los abonos a
+Rafa y OneMain y el cobro de
+Jaylen atan 14 de 14; en el
+adversario, «Tío Rafa porfa»
+contesta su deuda en el
+seguimiento y «Webdy» resuelve
+a Wendy con C$1.250. Dos asientos
+quedan en el acta. Primero, una
+decisión de la pieza ante un
+hueco de ley, no un fallo de
+Oscar: para H12 la pieza decide
+que el borrador de la renta de
+Marco nace como ingreso con el
+concepto de renta del libro y se
+lee como reembolso en las
+preguntas, y en esa forma se
+lleva en la cuenta. Segundo, el
+cruce declarado con la familia 6
+del libro 3, que comparte el
+punto de settleDrafts: los
+dictados del libro 1 ya lo
+habían curado desde su lado en
+la 1161, y aquí no se integra
+dos veces; la guarda estrecha de
+aquella composición queda
+subsumida por el resolver entero
+de esta pieza, con nota de
+composición en el código. Su
+batería de territorio cerró
+idéntica por archivo (20
+archivos, 679 pruebas, 0 fallos
+en cada copia); la batería entera
+murió por tiempo en las dos
+copias y los tipos por memoria
+en las dos, declarado en su acta
+para la cadena de Canon.
+Composición de Canon: 15 hunks
+aplicaron limpios y 5 a mano, el
+resolver del relato en su ancla y
+la cadena del reembolso en
+historiaPool y desplazarPeriod
+conservando la cifra cruda del
+puente.
+
+- Corrida entera de Canon: 8.114
+  pruebas con 7 fallos, el conjunto
+  parado de siempre, y tipos en
+  cero.
