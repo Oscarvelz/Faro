@@ -13150,3 +13150,44 @@ la cura del defecto 3.
   pruebas con 7 fallos, el conjunto
   parado de siempre, y tipos en
   cero.
+
+## 1.3.1158 · 2026-12-31
+
+LA PIEZA DEL HUECO «INTERESES»
+(relevo, libro mezclado).
+
+Preguntar por los intereses de un
+préstamo no recibía la cuenta del
+libro: 0 de 88 filas bien en la
+adjudicación. El libro sí lleva la
+cuenta: loanInterestPaid suma el
+interés de cada pago e
+interestPaidTotal el de todos, y
+cada préstamo guarda su tasa en
+aprBps. La cura trae la puerta
+nueva interesesPrestamoAnswer en
+ask2.ts, que sirve lo pagado del
+préstamo resuelto o el total del
+libro, con su tasa y la razón
+cuando el préstamo va sin interés,
+y amplía el disparador de la
+puerta de la tasa; en relato.ts
+el dictado del interés entra en su
+lectura. Medida del relevo: el
+hueco entero pasa de 0 de 88 a 88
+de 88, con 0 falsos, y la batería
+de la zona cierra 194 de 194 en
+las dos copias. Sonda de Canon:
+las formas medidas sirven la
+cuenta verdadera del libro de
+prueba (sus préstamos van sin
+interés y así lo dice), y la tasa
+se contesta con su razón.
+
+- Corrida entera de Canon: 8.114
+  pruebas con 7 fallos, el conjunto
+  parado de siempre, y tipos en
+  cero. Un reinicio del entorno la
+  cortó en su segundo trozo; se
+  retomó sobre la misma copia con
+  solo los trozos que faltaban.
