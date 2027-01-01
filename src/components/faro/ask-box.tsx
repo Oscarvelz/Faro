@@ -162,6 +162,100 @@ function esAfirmacionTarjeta(raw: string): boolean {
   return /^(si{2,}|si anotalo|si anotarlo|dale si|si dale|si porfa|si por favor)$/.test(f);
 }
 
+/** LA CORRECCIÓN DE LA TARJETA (pieza del libro de conversaciones,
+ * Chequeo B): con una tarjeta viva de un solo borrador, el turno que
+ * trae un valor nuevo para un campo del borrador lo corrige y la
+ * tarjeta sigue viva: esta lectura nunca asienta, nunca suelta y
+ * nunca confirma por la otra pieza de la puerta. Corre antes que la
+ * afirmación y la negación, y sus cercas se leen en su orden:
+ * - Una pregunta nunca es corrección (signos, o «cuánto», «qué»,
+ *   «cuál» entre sus palabras).
+ * - Lo que la cerca del «sí» ya lee entero (la afirmación de
+ *   esAfirmacionTarjeta o la negación de esNegacion) nunca es
+ *   corrección: «no» a secas es negación y no llega aquí. «No,
+ *   fueron 25» no es negación porque esNegacion es de turno entero
+ *   y esta lectura, que corre primero, sí halla su valor nuevo.
+ * - Solo casa un turno que empieza por una cabecera de corrección:
+ *   «fueron», «fue», «era», «eran», «son», con o sin «no» delante;
+ *   «perdón» o «perrdón» más una de esas formas; «espera» con o sin
+ *   «no»; «mejor» o «mejor dicho». Un dictado nuevo completo, con
+ *   su verbo de dinero y su cifra, no empieza por esas cabeceras y
+ *   no se lee como corrección.
+ * - Tras la cabecera solo vale una cosa: una cifra (el monto), un
+ *   día («ayer», «anteayer», «antier», «hoy») o un nombre corto de
+ *   una a tres palabras (el concepto). Las colas de cortesía del
+ *   banco («pues», «xfa», «eso», «seguro», «de verdad» y sus
+ *   hermanas) se retiran antes de leer el valor.
+ * - La cifra puede nombrar su moneda («dólares», «usd»,
+ *   «córdobas»): si nombra otra moneda que la del borrador, la
+ *   corrección no se aplica y el turno sigue su camino. Sin moneda
+ *   nombrada, el monto nuevo queda en la moneda del borrador. */
+type CorreccionTarjeta =
+  | { campo: "monto"; minor: number }
+  | { campo: "fecha"; dias: number }
+  | { campo: "concepto"; concepto: string };
+
+const COLAS_CORRECCION = ["por favor", "de verdad", "nada mas", "porfa", "porfis", "xfa", "pls", "please", "eso", "seguro", "urgente", "ayuda", "lol", "jaja", "ahi", "pues", "bro", "mijo"];
+const RELLENO_CONCEPTO = new Set(["en", "de", "del", "el", "la", "los", "las", "un", "una", "al", "a"]);
+const NO_CONCEPTO = new Set(["cuanto", "cuanta", "cuantos", "cuantas", "que", "cual", "cuales", "ayer", "anteayer", "antier", "hoy", "manana", "dolares", "dollar", "dollars", "usd", "cordobas", "pesos", "gaste", "pague", "compre", "eche", "recibi", "cobre", "si", "no"]);
+
+function correccionDeTarjeta(raw: string, monedaBorrador: string): CorreccionTarjeta | null {
+  // Cerca 1: una pregunta nunca es corrección.
+  if (/[?¿]/.test(raw)) return null;
+  const f0 = foldQ(raw).trim();
+  if (/\b(cuanto|cuanta|cuantos|cuantas|cual|cuales)\b/.test(f0)) return null;
+  // Cerca 2: la afirmación y la negación enteras son de la cerca del
+  // «sí», que corre después; esta lectura no las toca.
+  if (esAfirmacionTarjeta(raw) || esNegacion(raw)) return null;
+  // La coma decimal se protege, las demás comas son corte de frase.
+  let f = f0.replace(/(\d),(\d)/g, "$1§$2").replace(/,/g, " ").replace(/\s+/g, " ").replace(/[.!¡]+$/g, "").trim();
+  // Las colas de cortesía se retiran, una tras otra.
+  for (;;) {
+    const cola = COLAS_CORRECCION.find((c) => f === c || f.endsWith(` ${c}`));
+    if (!cola || f === cola) break;
+    f = f.slice(0, f.length - cola.length).trim();
+  }
+  // Cerca 3: la cabecera de corrección, y lo que queda tras ella.
+  const m = f.match(/^(?:(no)\s+)?(fueron|fue|era|eran|son|es|espera)\s+(.+)$/)
+    ?? f.match(/^(perdon|perrdon)\s+(?:fueron|fue|era|eran|son|es)\s+(.+)$/)
+    ?? f.match(/^mejor\s+(?:dicho\s+)?(.+)$/)
+    ?? f.match(/^espera\s+(.+)$/);
+  if (!m) return null;
+  const resto = (m[3] ?? m[2] ?? m[1]).replace(/§/g, ",").trim();
+  if (!resto) return null;
+  // El día: la fecha se mueve y el monto no se toca.
+  const dias = resto === "ayer" ? -1 : resto === "anteayer" || resto === "antier" ? -2 : resto === "hoy" ? 0 : null;
+  if (dias !== null) return { campo: "fecha", dias };
+  // La cifra: el monto nuevo, en la moneda del borrador salvo que la
+  // forma nombre otra moneda, caso en el que no se corrige.
+  const cifra = resto.match(/^\$?\s*(\d+(?:[.,]\d{1,2})?)\s*(dolares|dollar|dollars|usd|cordobas|pesos)?$/);
+  if (cifra) {
+    const monedaNombrada = cifra[2] === "cordobas" ? "NIO" : cifra[2] ? "USD" : null;
+    if (monedaNombrada && monedaNombrada !== monedaBorrador) return null;
+    return { campo: "monto", minor: Math.round(parseFloat(cifra[1].replace(",", ".")) * 100) };
+  }
+  if (/\d/.test(resto)) return null;
+  // El nombre corto: el concepto, leído del turno tal como se
+  // escribió (con sus acentos), sin las palabras de relleno del
+  // principio ni las colas de cortesía del final.
+  const cabezaTokens = f.slice(0, f.length - resto.replace(/,/g, "§").length).trim().split(/\s+/).filter(Boolean).length;
+  const crudos = raw.replace(/[.!¡¿?,]+/g, " ").split(/\s+/).filter(Boolean);
+  let palabras = crudos.slice(cabezaTokens);
+  while (palabras.length && RELLENO_CONCEPTO.has(foldQ(palabras[0]))) palabras = palabras.slice(1);
+  while (palabras.length && COLAS_CORRECCION.includes(foldQ(palabras[palabras.length - 1]))) palabras = palabras.slice(0, -1);
+  if (palabras.length < 1 || palabras.length > 3) return null;
+  if (palabras.some((p) => NO_CONCEPTO.has(foldQ(p)) || /\d/.test(p))) return null;
+  const nombre = palabras.join(" ");
+  return { campo: "concepto", concepto: nombre.charAt(0).toUpperCase() + nombre.slice(1) };
+}
+
+/** La fecha corrida unos días desde una fecha YYYY-MM-DD. */
+function fechaCorrida(iso: string, dias: number): string {
+  const d = new Date(`${iso}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + dias);
+  return d.toISOString().slice(0, 10);
+}
+
 function todayLocal(): string {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -574,6 +668,41 @@ export function AskBox() {
      * relato y la del programa solo corren con su tarjeta en «ask», y
      * la de la orden solo afina con «el de», «la de» o «the one». */
     if (!pin && (relato?.kind === "drafts" || programa?.kind === "schedules" || orden?.kind === "order")) {
+      /* LA CORRECCIÓN DE LA TARJETA (pieza del libro de
+       * conversaciones, Chequeo B): la primera lectura de esta
+       * puerta. Solo con tarjeta de relato o de programa y un solo
+       * borrador: el valor nuevo entra en el borrador, la tarjeta
+       * sigue viva y nada se asienta. La tarjeta de orden no entra
+       * en esta lectura. Con más de un borrador, la corrección no
+       * se aplica y el turno sigue por la afirmación, la negación o
+       * el camino de hoy. La línea de lo proyectado se suelta al
+       * corregir: nació de la cifra vieja y no se recalcula aquí. */
+      if (relato?.kind === "drafts" && relato.drafts.length === 1) {
+        const cor = correccionDeTarjeta(clean, relato.drafts[0].currency);
+        if (cor) {
+          const d = { ...relato.drafts[0] };
+          if (cor.campo === "monto") d.amountMinor = cor.minor;
+          else if (cor.campo === "fecha") d.date = fechaCorrida(todayLocal(), cor.dias);
+          else d.concept = cor.concepto;
+          setRelato({ ...relato, drafts: [d], projected: null });
+          setAsked(clean);
+          setText("");
+          return;
+        }
+      }
+      if (programa?.kind === "schedules" && programa.drafts.length === 1) {
+        const cor = correccionDeTarjeta(clean, programa.drafts[0].currency);
+        if (cor) {
+          const d = { ...programa.drafts[0] };
+          if (cor.campo === "monto") d.amountMinor = cor.minor;
+          else if (cor.campo === "fecha") d.firstDate = fechaCorrida(todayLocal(), cor.dias);
+          else d.concept = cor.concepto;
+          setPrograma({ ...programa, drafts: [d] });
+          setAsked(clean);
+          setText("");
+          return;
+        }
+      }
       if (esAfirmacionTarjeta(clean)) {
         setAsked(clean);
         if (relato?.kind === "drafts") confirmRelato();

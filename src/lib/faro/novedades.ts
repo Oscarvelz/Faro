@@ -79,6 +79,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1172",
+    date: "2027-01-01",
+    level: "menor",
+    clase: "fix",
+    title: {
+      es: "Corregir el monto dictado ya vale: «no, fueron 25»",
+      en: "Correcting a dictated amount now counts: “no, it was 25”",
+    },
+    points: {
+      es: [
+        "Dictas un gasto y corriges el monto, y la tarjeta viva toma la cifra nueva; al confirmar, se asienta la nueva, no la primera.",
+      ],
+      en: [
+        "Dictate an expense and correct the amount, and the live card takes the new figure; on confirming, the new one settles, not the first.",
+      ],
+    },
+  },
+  {
     version: "1.3.1171",
     date: "2027-01-01",
     level: "menor",
