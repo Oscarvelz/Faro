@@ -24107,6 +24107,85 @@ function cuotaAnotadaDe(c: Ctx, nombre: string): number | null {
   return convertMinor(ultimo.amountMinor, ultimo.currency, c.display, c.rateE4);
 }
 
+/* LA PUERTA DEL COLECTIVO DE TARJETAS (familia A2 del libro
+ * adversario de moneda de Claude, 2026-12-31): «las dos
+ * tarjetas» no es el nombre de una tarjeta: es el conjunto de
+ * las dos. La cerca del sujeto nombrado lo leía como un
+ * nombre que el libro no guarda y contestaba que no existe,
+ * sin sumar nada (28 falsos en el libro: la deuda de las dos
+ * y los mínimos de las dos). Esta puerta va antes que esa
+ * cerca y sirve el conjunto cuando el libro guarda
+ * exactamente dos tarjetas con su cifra: cada tarjeta en su
+ * moneda, y el total en la moneda de la parte mayor con la
+ * tasa del libro declarada, como mandan las leyes de moneda
+ * para los totales mezclados. La tarjeta nombrada a secas y
+ * la que no existe no traen la marca del colectivo y
+ * conservan su camino de siempre. El total genérico de
+ * tarjetas («cuánto debo en tarjetas») tampoco la trae: ese
+ * total es de otro frente (la ley 41, su moneda) y esta
+ * puerta no lo toca; los dos frentes solo se cruzan en que
+ * nombran las mismas dos tarjetas del libro. */
+function colectivoTarjetasAnswer(c: Ctx, folded: string): BankResult | null {
+  const palabraTarjeta = "(?:tarjet\\w*|trjet\\w*|tarrjet\\w*|tarjea\\w*|cards?)";
+  const colectivo = new RegExp(`\\b(?:las|los|the)\\s+dos\\s+${palabraTarjeta}\\b`).test(folded)
+    || new RegExp(`\\b(?:entre|etre)\\s+(?:las\\s+)?dos\\s+${palabraTarjeta}\\b`).test(folded)
+    || /\b(?:entre|etre)\s+las\s+dos\s*(?:$|[?!.]|\b(?:pues|porfa|por favor|pls|seguro|eso|nada mas|ayuda)\b)/.test(folded)
+    || /\b(?:las|los)\s+dos\s*(?:$|[?!.]|\b(?:pues|porfa|por favor|pls|seguro|eso|nada mas|ayuda)\b)/.test(folded)
+    || new RegExp(`\\bambas\\s+${palabraTarjeta}\\b`).test(folded)
+    || /\bde\s+ambas\b/.test(folded)
+    || /\bboth\s+(?:of\s+(?:my|the)\s+)?cards\b/.test(folded)
+    || /\bthe\s+two\s+cards\b/.test(folded);
+  const esMinimo = /\b(minimo|minimos|miniimo|minimum|minimums)\b/.test(folded);
+  const esDeuda = /\b(debo|debes|debe|deben|deuda|deudas|owe|owes|owed|debt|debts)\b/.test(folded);
+  /* Los mínimos pedidos por el conjunto entero sin el número
+   * («los mínimos de mis tarjetas») son el mismo conjunto
+   * cuando el libro guarda dos tarjetas: su única otra casa
+   * era el gasto del mes, que no es su cifra. */
+  const minimoDelConjunto = esMinimo && new RegExp(`\\bminimos?\\s+de\\s+(?:mis|las|the)\\s+${palabraTarjeta}\\b`).test(folded);
+  if ((!colectivo && !minimoDelConjunto) || (!esMinimo && !esDeuda)) return null;
+  const cards = cardsOf(c.state);
+  if (cards.length !== 2) return null;
+  const figs = cards.map((card) => ({ card, f: cardFigures(c.state, card, c.today) }));
+  if (figs.some((x) => !x.f.known)) return null;
+  if (esMinimo && figs.some((x) => x.f.min == null)) return null;
+  if (!esMinimo && !figs.some((x) => x.f.balance > 0)) return null;
+  const partes = figs.map((x) => ({
+    name: x.card.name,
+    minor: (esMinimo ? x.f.min : x.f.balance) as number,
+    cur: x.card.currency as Currency,
+  }));
+  const detalle = partes.map((p) => `«${p.name}» ${formatMoney(p.minor, p.cur, c.lang)}`).join(" · ");
+  const piezas = partes.map((p) => ({ label: p.name, minor: convertMinor(p.minor, p.cur, c.display, c.rateE4) }));
+  const nombreMoneda = (cur: Currency) => cur === "USD" ? L(c.lang, "dólares", "dollars") : L(c.lang, "córdobas", "cordobas");
+  let totalTxt: string;
+  let cierre = "";
+  if (partes[0].cur === partes[1].cur) {
+    totalTxt = formatMoney(partes[0].minor + partes[1].minor, partes[0].cur, c.lang);
+  } else if (c.rateE4 > 0) {
+    const vistas = partes.map((p) => convertMinor(p.minor, p.cur, c.display, c.rateE4));
+    const mayor = vistas[0] >= vistas[1] ? 0 : 1;
+    const menor = 1 - mayor;
+    const totalMayor = partes[mayor].minor + convertMinor(partes[menor].minor, partes[menor].cur, partes[mayor].cur, c.rateE4);
+    totalTxt = formatMoney(totalMayor, partes[mayor].cur, c.lang);
+    cierre = L(c.lang,
+      ` La suma va en ${nombreMoneda(partes[mayor].cur)}, la moneda de la parte mayor, con la tasa del libro (C$${formatRate(c.rateE4)} por dólar).`,
+      ` The sum is in ${nombreMoneda(partes[mayor].cur)}, the currency of the larger part, at the book's rate (C$${formatRate(c.rateE4)} per dollar).`);
+  } else {
+    /* Sin tasa en el libro no hay suma honesta en una sola
+     * moneda: cada tarjeta se sirve en la suya y se dice. */
+    return { kind: "answer", family: "deudas",
+      verdict: esMinimo
+        ? L(c.lang, `Los mínimos de las dos tarjetas son: ${detalle}. Tu libro no trae una tasa para sumarlos en una sola moneda, así que te los doy cada uno en la suya.`, `The two cards' minimums are: ${detalle}. Your book carries no rate to add them in a single currency, so I give you each in its own.`)
+        : L(c.lang, `Entre las dos tarjetas debes: ${detalle}. Tu libro no trae una tasa para sumarlas en una sola moneda, así que te las doy cada una en la suya.`, `Between the two cards you owe: ${detalle}. Your book carries no rate to add them in a single currency, so I give you each in its own.`),
+      pieces: piezas, note: null, source: ["cobros.tarjetas"], lines: 0 };
+  }
+  return { kind: "answer", family: "deudas",
+    verdict: esMinimo
+      ? L(c.lang, `Los mínimos de las dos tarjetas suman ${totalTxt}: ${detalle}.${cierre}`, `The two cards' minimums add up to ${totalTxt}: ${detalle}.${cierre}`)
+      : L(c.lang, `Entre las dos tarjetas debes ${totalTxt}: ${detalle}.${cierre}`, `Between the two cards you owe ${totalTxt}: ${detalle}.${cierre}`),
+    pieces: piezas, note: null, source: ["cobros.tarjetas"], lines: 0 };
+}
+
 /* LA CERCA DEL TOTAL, CUARTA PASADA (segundo recierre del
  * Corredor, 2026-12-22): EL SUJETO NOMBRADO ANTE LA PALABRA
  * DE CATEGORÍA — «fridge credit, how much left» recibía el
@@ -44029,6 +44108,15 @@ function answerSingle(
   {
     const pm = cercaPrestamoPorMonto(c, folded);
     if (pm) return pm;
+  }
+  // 0c-2b · LA PUERTA DEL COLECTIVO DE TARJETAS (familia A2
+  // del libro adversario de moneda, 2026-12-31): «las dos
+  // tarjetas» es el conjunto, no un nombre — se juzga antes
+  // que la cerca del sujeto nombrado, que lo leía como una
+  // tarjeta que el libro no guarda.
+  {
+    const ct = colectivoTarjetasAnswer(c, folded);
+    if (ct) return ct;
   }
   // 0c-3 · LA CERCA DEL TOTAL, CUARTA PASADA (segundo recierre
   // del Corredor, 2026-12-22): EL SUJETO NOMBRADO ANTE LA

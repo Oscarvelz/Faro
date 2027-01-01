@@ -79,6 +79,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1169",
+    date: "2027-01-01",
+    level: "menor",
+    clase: "fix",
+    title: {
+      es: "«¿Cuánto debo en las dos tarjetas?» ya contesta con el conjunto",
+      en: "“How much do I owe on both cards?” now answers with the set",
+    },
+    points: {
+      es: [
+        "Pregunta por las dos tarjetas juntas y el Asesor sirve el conjunto: la deuda y los mínimos de cada una en su moneda, con el total en la moneda de la parte mayor y la tasa declarada.",
+      ],
+      en: [
+        "Ask about both cards together and the Advisor serves the set: each one's debt and minimums in its own currency, with the total in the majority currency and the rate declared.",
+      ],
+    },
+  },
+  {
     version: "1.3.1168",
     date: "2027-01-01",
     level: "menor",
