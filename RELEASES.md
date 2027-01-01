@@ -13894,3 +13894,65 @@ tipos a esta cadena.
   pruebas con 7 fallos, el conjunto
   parado de siempre, y tipos en
   cero.
+
+
+## 1.3.1174 · 2027-01-01
+
+LA CURA DEL MES ANTES
+DEL INICIO DEL LIBRO
+(relevo, libro 4, familia
+g_jun).
+
+El seguimiento por desplazamiento
+servía el total de un mes anterior
+al primer mes del libro como un
+cero, como si el libro lo cubriera
+y no hubiera nada; la pregunta
+directa ya contestaba bien por la
+guarda de la cascada y al
+seguimiento le faltaba. La cura
+pone esa guarda dentro de
+desplazarPeriod: un destino
+anterior a la primera clave del
+libro devuelve la ausencia honesta
+en forma de seguimiento, sin
+cifra. La familia g_jun pasa de
+11 cifras falsas, 5 bien, 1 sin
+cifra y 1 muda a 0 cifras falsas
+y 16 bien, con la diferencia cruda
+en exactamente esas 11 líneas;
+los vecinos salen idénticos 8 de
+8, incluido el mes futuro, que la
+cura no toca, declarado con
+evidencia, y H10 queda intacto
+byte a byte. Su batería comparada
+cerró con veredicto igual en las
+dos copias: 4.754 pruebas y los
+mismos 4 fallos con nombre, todos
+de la base; cuatro archivos no
+tuvieron veredicto en ninguna
+copia, declarado con la evidencia
+de que ninguno llama a las
+funciones curadas. Su punto de
+tipos queda asentado en sus
+términos exactos: en su acta
+figura «sin veredicto» en las dos
+copias, no «en cero»; la evidencia
+sustituta es que el archivo curado
+carga y corre en las 4.754
+pruebas con veredicto de cada
+copia y en la medida entera del
+corredor, y el cierre de tipos lo
+da la cadena de Canon al integrar.
+Composición de Canon: el hunk no
+aplicó por deriva y su inserción
+se aplicó a mano en su ancla
+exacta, tras la línea de la
+exclusión en desplazarPeriod.
+
+- Corrida entera de Canon: 8.114
+  pruebas con 7 fallos, el conjunto
+  parado de siempre, y tipos en
+  cero: el cierre de tipos que su
+  acta dejaba a esta cadena queda
+  dado aquí.
