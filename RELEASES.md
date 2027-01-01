@@ -13383,3 +13383,56 @@ mismo frente, ya en la cola.
   corrida; se retomó ese trozo
   sobre la misma copia y la
   cuenta cerró entera.
+
+## 1.3.1163 · 2026-12-31
+
+LA PIEZA DE ERROR DE DEDO,
+REENTREGA CON LA EXCEPCIÓN
+DE «MACH» (relevo, libros
+2 y 3 y extensión del
+libro 4).
+
+El veredicto de «ese concepto no
+existe» negaba la pregunta cuando
+la palabra traía un error de
+dedo, aunque el libro guardara el
+concepto con su nombre bien
+escrito. La cura pasa la palabra
+cazada por la reparación contra
+los ciudadanos vivos del libro
+antes de negar: si una sola
+lectura la salva, la pregunta se
+sirve con ese nombre; con empate,
+no hay cura y la negación se
+queda. Su primera composición en
+Canon chocó con el espécimen de
+la pieza de «mach» (1.3.1155):
+la reparación de mes rescataba
+«mach» con el período dicho. La
+pieza volvió al relevo y su
+reentrega asienta la excepción
+dentro de la pieza: la reparación
+de mes obedece la cerca de
+«mach» con sus marcas, y el
+rescate dentro del concepto
+extraviado obedece lo mismo; la
+reparación contra ciudadanos no
+se tocó. Medida de la reentrega:
+mach.test 3 de 3 en el curado y
+3 de 3 en el intacto, y las
+sondas de los libros 2, 3 y 4
+con los mismos veredictos de la
+primera entrega (19 de 19, 4 de
+4, 5 de 5). Sonda de Canon:
+«remesaz» sirve las remesas con
+su cifra, «mach» con el período
+dicho conserva su negación
+honesta con su nombre, y el
+total del mes sigue intacto.
+
+- Corrida entera de Canon: 8.114
+  pruebas con 7 fallos, el conjunto
+  parado de siempre, y tipos en
+  cero; el espécimen de «mach»
+  corre verde dentro de la batería
+  entera.
