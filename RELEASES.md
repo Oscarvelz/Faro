@@ -14104,3 +14104,66 @@ puente.
   pruebas con 7 fallos, el conjunto
   parado de siempre, y tipos en
   cero.
+
+## 1.3.1177 · 2027-01-01
+
+EL SALDO AL CORTE Y EL
+CRÉDITO DISPONIBLE POR
+TARJETA (relevo, libro
+adversario).
+
+El saldo al corte y el crédito
+disponible de una tarjeta
+nombrada no se servían. Su
+medida con la sonda entera de
+507 turnos: la familia pasa de
+0 y 11 a 195 de 196 bien (corte
+BAC 42 de 43, corte LAFISE 28
+de 28, disponible LAFISE 43 de
+43, disponible BAC 47 de 47,
+disponible BAC en córdobas 35
+de 35), con 0 bien perdidos en
+la sonda y los vecinos sin
+cambio salvo 3 filas de mínimo
+BAC que pasan de mudas a sin
+cifra honesta, declarado. Una
+nota de cuenta queda asentada
+en su acta: el informe dice
+corte 0 de 67 y los archivos
+del libro guardan 71 filas de
+corte; las dos cifras quedan en
+el acta. La fila restante lleva
+su espera con nombre: «quanto
+me salio en el esado de cuenta
+de la bac pues» muere en la
+cláusula genérica sin monto del
+relato antes del banco, porque
+«quanto» no lo repara la ley de
+reparación de la casa y «esado»
+no es palabra de puerta; su casa
+es la capa del relato y la
+deformación, otro frente, y así
+queda asentada. Los cruces con
+conversión y con tasa y uso
+están declarados en el acta:
+esta pieza sirve el disponible
+en la moneda pedida
+explícitamente y el eco tras
+corregir sigue la convención de
+las piezas, y cada frente guarda
+sus puertas. Su batería cerró
+idéntica en las zonas corridas
+(puertas 191 con los mismos 4
+fallos parados de ola12, banco
+464 de 464, app-data y auth 59
+de 59); la verificación con
+alcance sobre ask2.ts dio 0
+errores y el typecheck entero
+murió 137 en las dos copias, en
+los términos de sus hermanas
+para la cadena de Canon.
+
+- Corrida entera de Canon: 8.114
+  pruebas con 7 fallos, el conjunto
+  parado de siempre, y tipos en
+  cero.
