@@ -961,6 +961,36 @@ function flujoCanonAnswer(c: Ctx, folded: string, raw: string): BankResult | nul
   };
 }
 
+/* LIBRO 1 · EL FONDO NOMBRADO POR SU CONCEPTO (2026-12-30): un fondo
+ * del libro se nombra por el concepto de sus líneas («Navidad»), no
+ * por su sub: el stock por serie se agrupa por ese concepto y el
+ * nombre se busca como frase entera en la pregunta. «Navidad» y
+ * «christmas» son el mismo fondo en las dos lenguas. */
+function fondoNombrado(c: Ctx, texto: string): { label: string; minor: number } | null {
+  const stock = savingsStock(c.state, c.key);
+  const conceptoDeSerie = new Map<string, string>();
+  for (const l of allLines(c)) if (l.concept) conceptoDeSerie.set(l.seriesId || l.id, l.concept);
+  const porConcepto = new Map<string, { label: string; minor: number }>();
+  for (const [sid, row] of stock.series) {
+    const concepto = conceptoDeSerie.get(sid);
+    if (!concepto) continue;
+    const f = foldQ(concepto).trim();
+    if (f.length < 3) continue;
+    const cur = porConcepto.get(f) ?? { label: concepto, minor: 0 };
+    cur.minor += row.minor;
+    porConcepto.set(f, cur);
+  }
+  let best: { label: string; minor: number; len: number } | null = null;
+  for (const [f, v] of porConcepto) {
+    const alias = f === "navidad" ? [f, "christmas"] : [f];
+    for (const a of alias) {
+      const re = new RegExp(`(^|[^a-z0-9])${a.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-z0-9]|$)`);
+      if (re.test(texto) && (!best || a.length > best.len)) best = { ...v, len: a.length };
+    }
+  }
+  return best ? { label: best.label, minor: best.minor } : null;
+}
+
 function ahorrosAnswer(c: Ctx, folded: string, raw: string): BankResult {
   /* OLA 731 (clase 4, el grupo del total): LA QUEDA DEL MES EN
    * INGLÉS NO ES EL STOCK — «how much have I got left this
@@ -1871,6 +1901,33 @@ function ahorrosAnswer(c: Ctx, folded: string, raw: string): BankResult {
    * ahorros tienes $0.00» — presentaba el vacío como saldo. Con
    * el libro entero vacío, la frase lo declara. */
   const bookVoid = stock.total === 0 && allLines(c).every((l) => !l.active);
+  /* LIBRO 1 · LA META NAVIDAD (2026-12-30): si la pregunta nombra un
+   * fondo del libro por su concepto COMO DESTINO («para la
+   * navidad», «guardado para navidad», también con el «para»
+   * mal escrito) y pide lo que tiene o lleva en él, la cifra es
+   * la de ese fondo, no el veredicto de «no hay bolsillo» ni el
+   * gasto en cero del concepto: el fondo sí separa ese ahorro,
+   * línea a línea. La clase nombrada como contenedor («en mi
+   * retiro», «en mi meta») no es destino: la sirve su puerta
+   * (tgt61), que va debajo, y esta pieza no la toca. */
+  {
+    const fondoFrase12 = fondoNombrado(c, folded);
+    const destinoFrase12 = fondoFrase12
+      ? new RegExp(`(para|psra|pa)\\s+(la\\s+|el\\s+|mi\\s+|una?\\s+)?${foldQ(fondoFrase12.label).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`).test(folded)
+        || new RegExp(`(for|toward|towards)\\s+(the\\s+|my\\s+)?${foldQ(fondoFrase12.label).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`).test(folded)
+      : false;
+    if (fondoFrase12 && destinoFrase12 && /(tengo|llevo|hay|guardad|ahorrad|apartad|have|saved|set aside)/.test(folded)) {
+      return {
+        kind: "answer", family: "ahorros",
+        verdict: L(c.lang,
+          `En ${fondoFrase12.label} tienes apartados ${c.money(fondoFrase12.minor)}: es lo que ese fondo guarda en tu libro.`,
+          `In ${fondoFrase12.label} you have ${c.money(fondoFrase12.minor)} set aside: that's what that fund holds in your book.`),
+        pieces: [{ label: fondoFrase12.label, minor: fondoFrase12.minor }],
+        note: null, source: ["ahorros.stock"], lines: 0,
+        actions: reportDoor(c, "ahorros.stock", "Verlo en Ahorros", "See it in Savings"),
+      };
+    }
+  }
   /* OLA 629 · EL CAJÓN ÚNICO (clase 8 del registro de la
    * cacería: C246, C247, C248): todo LUGAR del dinero (el
    * banco, mi cuenta, el efectivo, la casa) y todo DESTINO
@@ -1900,6 +1957,33 @@ function ahorrosAnswer(c: Ctx, folded: string, raw: string): BankResult {
       : (/(in my account|in the account|in my checking)/.test(folded) && !/savings account/.test(folded)) ? { es: "de tu cuenta", en: "for your account" }
       : null;
     if (place629) {
+      /* LIBRO 2 · LA CUENTA DE AHORRO NOMBRADA (2026-12-30): la
+       * exclusión de la puerta cubre «cuenta de ahorros» y
+       * «savings account», pero la forma singular «cuenta de
+       * ahorro» caía al veredicto de lugar teniendo el libro un
+       * fondo con ese nombre y su saldo. Si la frase nombra la
+       * cuenta de ahorro y el libro guarda un fondo en esa sub,
+       * la cifra es la de ese fondo: la cuenta de ahorros
+       * nombrada como tal es el guardado, como la propia puerta
+       * declara. El lugar sin fondo que case («en el banco»)
+       * sigue con su veredicto. */
+      if (/(cuenta de ahorros?|savings account)/.test(folded)) {
+        const porSubLugar12 = new Map<string, number>();
+        for (const s of stock.series.values()) porSubLugar12.set(s.subId, (porSubLugar12.get(s.subId) ?? 0) + s.minor);
+        const subCuenta12 = [...porSubLugar12.entries()].find(([sub]) => sub === "f.ahorro.cuenta" || /(cuenta de ahorros?|savings account)/.test(foldQ(c.names.sub(sub))));
+        if (subCuenta12 && subCuenta12[1] > 0) {
+          const etiquetaCuenta12 = c.names.sub(subCuenta12[0]);
+          return {
+            kind: "answer", family: "ahorros",
+            verdict: L(c.lang,
+              `En tu cuenta de ahorro tienes ${c.money(subCuenta12[1])}: es el fondo que tu libro guarda con ese nombre (${etiquetaCuenta12}).`,
+              `In your savings account you have ${c.money(subCuenta12[1])}: that's the fund your book keeps under that name (${etiquetaCuenta12}).`),
+            pieces: [{ label: etiquetaCuenta12, minor: subCuenta12[1] }],
+            note: null, source: ["ahorros.stock"], lines: 0,
+            actions: reportDoor(c, "ahorros.stock", "Verlo en Ahorros", "See it in Savings"),
+          };
+        }
+      }
       const reading629 = readAdvisor(c.state, c.key, c.lang, c.names, { today: new Date(`${c.today}T12:00:00`) });
       const nb629 = netBalance(c.state, c.today);
       const total629 = reading629.left + stock.total + nb629.owed;
@@ -1932,6 +2016,26 @@ function ahorrosAnswer(c: Ctx, folded: string, raw: string): BankResult {
         .split(/\s+/)
         .slice(0, 5)
         .join(" ");
+      /* LIBRO 1 · EL DESTINO QUE SÍ ES UN FONDO (2026-12-30): el
+       * nombre del destino se limpia de cortesías («navidad porfa»
+       * es «navidad») y se busca entre los fondos del libro por su
+       * concepto antes de declarar que no hay bolsillo: si el fondo
+       * existe, lo apartado en él es la respuesta. */
+      {
+        const destLimpio12 = destSpan.replace(/\b(porfa|por favor|gracias|please|pls|seguro|bro|mijo|jaja|ayuda|urgente)\b/g, " ").replace(/\s+/g, " ").trim();
+        const fondoDest12 = destLimpio12 ? fondoNombrado(c, destLimpio12) : null;
+        if (fondoDest12) {
+          return {
+            kind: "answer", family: "ahorros",
+            verdict: L(c.lang,
+              `En ${fondoDest12.label} tienes apartados ${c.money(fondoDest12.minor)}: es lo que ese fondo guarda en tu libro.`,
+              `In ${fondoDest12.label} you have ${c.money(fondoDest12.minor)} set aside: that's what that fund holds in your book.`),
+            pieces: [{ label: fondoDest12.label, minor: fondoDest12.minor }],
+            note: null, source: ["ahorros.stock"], lines: 0,
+            actions: reportDoor(c, "ahorros.stock", "Verlo en Ahorros", "See it in Savings"),
+          };
+        }
+      }
       const destOk = destSpan.length >= 3
         && !/(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|january|february|march|april|may|june|july|august|september|october|november|december|\bmes\b|\bmonth\b|gastar|pagar|comprar|colchon|cushion|emergencia|emergency|retiro|retirement|\bmeta\b|goal|spend|pay|buy)/.test(destSpan)
         && !/(para (gastar|pagar|comprar)|for (spending|paying|buying))/.test(folded);
@@ -25103,14 +25207,33 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
        * recibe la misma honesta. El total queda para su
        * forma propia. */
       {
-        const descTotal = cercaDescriptor(folded);
-        if (descTotal && !cercaResuelve(c, descTotal)) return cercaHonesta(c);
-        const colaClase = /\b(?:deuda|deudas|debt|debts)\b[^?]*?\b(?:de|del|of)\s+((?:la\s+|el\s+|the\s+)?[a-záéíóúñ]+(?:\s+(?:de\s+|del\s+)?[a-záéíóúñ]+){0,2})/.exec(folded);
-        if (colaClase && cercaContenido(colaClase[1]).length && !cercaResuelve(c, colaClase[1])) return cercaHonesta(c);
         const paradasTotal = new Set("pagar pago pague pagando intereses interes interest minimo minimos minimum cuota cuotas mes month semana week quincena manana tomorrow hoy today tonight dolares cordobas dollars euros pesos moneda currency ano year anos years dia day dias days fecha date vence due plazo vez veces tiempo time vida life ahora ahorita actualmente currently now recien lately ultimamente entre between sumo suma sumar sumando contando contar counting cuenta cuentas including incluye incluidos minus menos sin without junto juntos junta combined personas persona gente people familia family falta faltan resta restan queda quedan terminar termino acabar despues sigue siguen si if what oye hey mira bueno well pendiente pendientes pending store tienda departamental department more most mayor which cual quien compare comparo comparado diferencia difference versus balance saldo last next".split(" "));
         const bolsaTotal = new Set(planDebts(c.state, c.today).filter((d) => d.left > 0).flatMap((d) => foldQ(d.name).split(/[^a-z0-9]+/).filter((w) => w.length >= 3)));
+        /* LIBRO 3 · LA FORMA DE TOTAL SIN NOMBRE (2026-12-30):
+         * «cuanto devo en total», «cuanto debo urgente» y sus
+         * hermanas no nombran deuda alguna: traen la forma de
+         * total (cuánto + debo, también con error de dedo) y
+         * solo cortesías y muletillas alrededor. La cerca las
+         * leía como blanco sin resolver por esas muletillas
+         * («urgente», «porfa», «eso», «de verdad») y contestaba
+         * «no tienes una deuda así». Las muletillas se listan
+         * también en su forma lematizada, que es la que llega
+         * a esta puerta («ayudar» por ayuda, «puse» por pues,
+         * «plus» por pls). Si ninguna palabra con
+         * contenido nombra algo fuera del libro (las de las
+         * deudas tenidas valen) y el resto es solo muletilla,
+         * la cerca no dispara: la pregunta cae a la respuesta
+         * del total, que es la suya. El blanco que sí nombra
+         * algo que el libro no tiene sigue con su honesta. */
+        const muletillasTotal = new Set("ayuda ayudar porfa favor gracias pls please plus urgente pues puse eso verdad disculpe buenas digame oye oir hey ver bro mijo jaja lol pregunta seguro nada solo cuato cuantto cuento devo deves todos todas fijate ey cnt hola".split(" "));
+        const esTotalSinNombre = /(cuanto|cuato|cuantto|cuento|\bcnt\b|how much)/.test(folded) && /(debo|devo|owe)/.test(folded)
+          && cercaContenido(folded, paradasTotal).every((w) => bolsaTotal.has(w) || muletillasTotal.has(w));
+        const descTotal = cercaDescriptor(folded);
+        if (!esTotalSinNombre && descTotal && !cercaResuelve(c, descTotal)) return cercaHonesta(c);
+        const colaClase = /\b(?:deuda|deudas|debt|debts)\b[^?]*?\b(?:de|del|of)\s+((?:la\s+|el\s+|the\s+)?[a-záéíóúñ]+(?:\s+(?:de\s+|del\s+)?[a-záéíóúñ]+){0,2})/.exec(folded);
+        if (!esTotalSinNombre && colaClase && cercaContenido(colaClase[1]).length && !cercaResuelve(c, colaClase[1])) return cercaHonesta(c);
         const restoTotal = cercaContenido(folded, paradasTotal).filter((w) => !bolsaTotal.has(w));
-        if (restoTotal.length) return cercaHonesta(c);
+        if (!esTotalSinNombre && restoTotal.length) return cercaHonesta(c);
       }
       /* OLA 44 (D1) · LA DEUDA SE CUENTA DE UNA SOLA FUENTE: la
        * rama vieja sumaba personas + tarjetas del registro y no
@@ -30871,6 +30994,71 @@ function faltaAnswer(c: Ctx, folded: string): BankResult | null {
      * libro sí trae, y su monto vive en la ventana de cuotas:
      * la forma cede a la rama del cobro que viene (agenda). */
     && !(() => /(\bnext\b|coming|upcoming|proximo|proxima|que viene)/.test(folded) && /(charge|cobro)/.test(folded) && !!filterOf(c, folded))()) {
+    /* LIBRO 1 · «DE CUÁNTO ES…» CON NOMBRE DEL LIBRO (2026-12-30):
+     * la puerta de precio de mercado dejaba fuera lo propio con
+     * posesivo («mi alquiler») pero no el concepto del libro sin
+     * posesivo: «de cuanto es el alquiler» recibía el veredicto de
+     * precio de la calle y los seguimientos heredaban ese marco.
+     * Si lo nombrado resuelve a un ciudadano con líneas en el libro
+     * (concepto o categoría, por filterOf), la respuesta sale del
+     * libro: su monto del mes en curso, o el del último mes con
+     * líneas si en el mes en curso no las hay. Lo que el libro no
+     * nombra sigue a la calle, como estaba. */
+    {
+      /* Solo la forma de mercado cede, no la forma de lugar
+       * («how much is X in Miami?» sigue siendo de la calle), y
+       * el lugar nombrado como sitio («en el mercado», «en la
+       * tienda») no es el concepto: es donde se pregunta. */
+      let fLibro9 = marketForm && !/(en el mercado|en la tienda|en el super|in the market|in the store)\b/.test(folded) ? filterOf(c, folded) : null;
+      /* LIBRO 2 · «ALQUILER» POR «RENTA» (2026-12-30): hay
+       * libros que guardan la renta con otro nombre («Rent»,
+       * «Renta») y la persona pregunta por su «alquiler»: el
+       * filtro no lo ata y la puerta contestaba precio de la
+       * calle por el alquiler propio. Si el alquiler nombrado
+       * cierra la pregunta (detrás solo van cortesías), se
+       * reintenta el filtro con «renta», el mismo ciudadano en
+       * la tabla de sinónimos de la casa. El alquiler con
+       * objeto («el alquiler de un cuarto») no cierra así: es
+       * de la calle y sigue como estaba. */
+      if (!fLibro9 && marketForm && /\b(alquiler|arriendo)\b/.test(folded)) {
+        const limpia9b = folded.replace(/\b(bro|jaja|lol|xfa|porfa|pls|please|gracias|ok|ey|ayuda|ayudar)\b/g, " ").replace(/[^a-záéíóúñ ]/g, " ").replace(/\s+/g, " ").trim();
+        if (/(alquiler|arriendo)$/.test(limpia9b)) {
+          fLibro9 = filterOf(c, folded.replace(/\b(alquiler|arriendo)\b/g, "renta"));
+        }
+      }
+      /* El seguimiento («y de agua») trae el marco heredado y el
+       * nombre nuevo al final: el nombre del final manda, porque
+       * es el que la persona acaba de nombrar. */
+      if (fLibro9) {
+        const limpia9 = folded.replace(/\b(bro|jaja|lol|xfa|porfa|pls|please|gracias)\b/g, " ").replace(/\s+/g, " ").trim();
+        const corte9 = Math.max(limpia9.lastIndexOf(" y de "), limpia9.lastIndexOf(" and "), limpia9.lastIndexOf(" de "));
+        if (corte9 > 0) {
+          const seg9 = limpia9.slice(corte9).replace(/^( y de | and | de )/, "").trim();
+          if (seg9.length >= 2 && seg9.split(" ").length <= 3) {
+            const fSufijo9 = filterOf(c, seg9);
+            if (fSufijo9) fLibro9 = fSufijo9;
+          }
+        }
+      }
+      if (fLibro9) {
+        const poolLibro9 = allLines(c).filter((l) => fLibro9(l));
+        const mesLibro9 = poolLibro9.filter((l) => l.monthKey === c.key);
+        const usaLibro9 = mesLibro9.length ? mesLibro9 : poolLibro9;
+        if (usaLibro9.length) {
+          const totalLibro9 = usaLibro9.reduce((a, l) => a + view(c, l), 0);
+          const labelLibro9 = filterMetaOf(fLibro9)?.label ?? usaLibro9[0].concept ?? "";
+          const enMesLibro9 = mesLibro9.length > 0;
+          return {
+            kind: "answer", family: "falta",
+            verdict: L(c.lang,
+              `Eso sí está en tu libro: ${labelLibro9} es ${c.money(totalLibro9)}${enMesLibro9 ? " este mes" : ""}, según tus líneas anotadas.`,
+              `That one is in your book: ${labelLibro9} is ${c.money(totalLibro9)}${enMesLibro9 ? " this month" : ""}, from your recorded lines.`),
+            pieces: [{ label: labelLibro9, minor: totalLibro9 }],
+            note: null, source: ["libros.lineas"], lines: usaLibro9.length,
+          };
+        }
+      }
+    }
     return {
       kind: "answer", family: "falta",
       verdict: L(c.lang, "Ese precio no está en tu libro: tu libro guarda lo que tú pagaste por tus cosas, no los precios de la calle ni de las tiendas. Si lo compras y lo anotas, ese precio sí queda guardado.", "That price isn't in your book: your book holds what you paid for your things, not street or store prices. If you buy it and record it, that price does get kept."),
@@ -44564,6 +44752,16 @@ function answerSingle(
   {
     const cv = cobroQueVieneAnswer(c, folded);
     if (cv) return cv;
+  }
+  /* LIBRO 1 · «CUÁNTO TENGO PARA X» CEDE A AHORROS (2026-12-30):
+   * cuando X nombra un fondo del libro por su concepto («cuanto
+   * tengo para la navidad», también con la palabra de destino
+   * deformada), la pregunta pide lo apartado en ese fondo, no el
+   * gasto del mes en ese concepto: la puerta de ahorros la juzga
+   * antes que la suma de historia. Sin fondo nombrado, esta
+   * cesión no corre y la cascada sigue como estaba. */
+  if (/(cuanto|how much)/.test(folded) && /(tengo|llevo|have|hay\b)/.test(folded) && fondoNombrado(c, folded)) {
+    return ahorrosAnswer(c, folded, raw);
   }
   // 5 · HISTORIA con período manda sobre recencia: «¿cuánto gasté el
   // ÚLTIMO mes…?» trae «último» pero pregunta una suma, no una línea.

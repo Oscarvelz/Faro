@@ -33,7 +33,7 @@
 import { readAdvisor } from "./advisor.ts";
 import { sombraLectoresDe, valorCifraEs, deudaServidaDe, cadenciaServidaDe, type SombraLectores } from "./adaptador-lectores.ts";
 import { sombraComposicionDe, type SombraComposicion } from "./adaptador-componedor.ts";
-import { cardsOf } from "./cards.ts";
+import { cardsOf, cardsOwned } from "./cards.ts";
 import { lentOf, lentState, personKey } from "./debts.ts";
 import { loansOf, loanState } from "./loans.ts";
 import { duesWindow } from "./dues.ts";
@@ -1176,7 +1176,14 @@ function cardClause(
   places: RelatoPlace[], idx: Map<string, Filing>, lang: Lang, def: Currency = "USD",
 ): ClauseOut | undefined {
   if (!toks.some((t) => PAY_TOK.has(t) || ENTER_CARD_TOK.has(t))) return undefined;
-  const cards = cardsOf(state);
+  /* LIBRO 1 · LAS TARJETAS DE LA PERSONA (2026-12-30): la cláusula
+   * resuelve contra las tarjetas PROPIAS (cardsOwned), no contra la
+   * lista de pantalla (cardsOf), que trae los presets virtuales del
+   * catálogo: con una sola tarjeta guardada, la desambiguación
+   * preguntaba «¿cuál?» nombrando Chase, Wells Fargo y PayPal, que
+   * el libro no tiene como suyas. El catálogo sigue en cardsOf para
+   * la pantalla y el alta; aquí solo manda lo guardado. */
+  const cards = cardsOwned(state);
   const text = toks.join(" ");
   // La tarjeta nombrada por su nombre, su red o sus últimos 4.
   // ADJUDICACIÓN DE CANON (puerto 1.3.482): el nombre manda sobre
@@ -3957,7 +3964,9 @@ function firstDateOf(hit: CadHit, today: string): string {
  * varias y ninguna nombrada, la cláusula pregunta cuál. */
 function progCardOf(state: LedgerState, toks: string[]): { card: CreditCard } | { amb: true } | null {
   if (!toks.some((t) => PAY_TOK.has(t) || t === "pagare" || t === "abonare")) return null;
-  const cards = cardsOf(state);
+  /* LIBRO 1: el espejo de cardClause, las tarjetas propias
+   * (cardsOwned), no el catálogo de pantalla de cardsOf. */
+  const cards = cardsOwned(state);
   if (!cards.length) return null;
   const ti = toks.findIndex((t) => CARD_TOK.has(t));
   if (ti >= 0 && (toks[ti - 1] === "con" || toks[ti - 1] === "with" || toks[ti - 2] === "con" || toks[ti - 2] === "with")) return null;
@@ -4222,7 +4231,7 @@ export function parsePrograma(
      * del libro es la única tasa que hay, no hay estimado que
      * declarar como en el abono ya hecho). */
     const pc = progCardOf(state, toks);
-    if (pc && "amb" in pc) { ask = { kind: "ask", missing: "tarjeta", question: L(lang, `¿Cuál tarjeta? Tienes ${cardsOf(state).map((c) => c.name).join(" y ")}. Sin saber cuál no lo programo.`, `Which card? You have ${cardsOf(state).map((c) => c.name).join(" and ")}. Without knowing which, I won't schedule it.`) }; continue; }
+    if (pc && "amb" in pc) { ask = { kind: "ask", missing: "tarjeta", question: L(lang, `¿Cuál tarjeta? Tienes ${cardsOwned(state).map((c) => c.name).join(" y ")}. Sin saber cuál no lo programo.`, `Which card? You have ${cardsOwned(state).map((c) => c.name).join(" and ")}. Without knowing which, I won't schedule it.`) }; continue; }
     if (pc && "card" in pc) {
       const card = pc.card;
       const firstDate = anchorDate ?? firstDateOf(cad, today);

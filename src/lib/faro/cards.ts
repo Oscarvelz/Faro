@@ -152,6 +152,17 @@ export function cardsOf(state: LedgerState | null | undefined): CreditCard[] {
   return out;
 }
 
+/** The person's OWN cards: the stored ones, not archived and not switched
+ * off. This is the list a question about "your card" may name: the virtual
+ * presets inside cardsOf are the screen's catalogue (they exist so the
+ * person can give one data), not cards the book says the person has: a
+ * preset only becomes theirs once it is stored (putCard), and from then on
+ * it is in this list like any other stored card. */
+export function cardsOwned(state: LedgerState | null | undefined): CreditCard[] {
+  const off = new Set(state?.cardsOff ?? []);
+  return storedCards(state).filter((c) => !c.archived && !(c.preset && off.has(c.preset)));
+}
+
 /** Presets that Restore would bring back (removed, or archived after removal). */
 export function presetsOff(state: LedgerState | null | undefined): string[] {
   const shown = new Set(cardsOf(state).map((c) => c.preset).filter(Boolean));

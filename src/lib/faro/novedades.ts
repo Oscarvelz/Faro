@@ -79,6 +79,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1164",
+    date: "2026-12-31",
+    level: "menor",
+    clase: "fix",
+    title: {
+      es: "«¿De cuánto es…?» sobre tus tarjetas y pagos ya contesta con la cifra",
+      en: "“How much is…?” about your cards and payments now answers with the figure",
+    },
+    points: {
+      es: [
+        "Pregunta «¿de cuánto es el pago de esta tarjeta?» o «¿de cuánto es la colegiatura?» y el Asesor contesta con la cifra de tu libro; antes negaba preguntas que sí podía servir.",
+      ],
+      en: [
+        "Ask “how much is this card's payment?” or “how much is the tuition?” and the Advisor answers with your book's figure; before, it turned away questions it could serve.",
+      ],
+    },
+  },
+  {
     version: "1.3.1163",
     date: "2026-12-31",
     level: "menor",
