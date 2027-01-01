@@ -1371,6 +1371,25 @@ function prestClause(
   const debo = (vi > 0 && toks[vi - 1] === "me") || vt === "borrowed" || ((vt === "lent" || vt === "loaned") && toks[vi + 1] === "me")
     || (viV < 0 && (toks.slice(0, vi).includes("me") || toks.some((t) => INGRESO.has(t)))) || gotLoan || tomaLoan;
   const spans = amountSpans(toks, dayTok, def, lang);
+  /* LA PREGUNTA POR LOS INTERESES NO ES UN PRÉSTAMO NUEVO (la
+   * pieza del libro mezclado, 2026-12-30): «qué tasa de interés
+   * tiene el préstamo del carro», «el préstamo del carro cobra
+   * intereses» y «cuánto llevo en intereses del préstamo» traen
+   * el sustantivo y esta cláusula las nacía como préstamo nuevo
+   * al que le falta el monto (28 de 51 y 1 de 37 en el banco).
+   * Sin monto en la cláusula, con la palabra de interés y una
+   * forma de pregunta (la tasa, el cobro, el cuánto o el llevo),
+   * la cláusula CEDE: la pregunta es del banco, que la contesta
+   * del préstamo guardado con su tasa y su cuenta de intereses.
+   * El dictado de verdad no se toca: con monto («pedí un
+   * préstamo de 500 al 12 %») la cláusula sigue su camino, y
+   * sin palabra de interés también. */
+  if (!spans.length
+    && toks.some((t) => /^(interes|inetres)/.test(t))
+    && (toks.some((t) => t === "tasa" || t === "tsa" || /^(cobr|cibr)/.test(t))
+      || toks.some((t) => /^(cuanto|cuato|cuantto|quantto|cuanyo|cuatto|cnt)$/.test(t) || t === "llevo" || t === "llevas"))) {
+    return undefined;
+  }
   const used = new Set<number>();
   spans.forEach((s) => { for (let i = s.start; i < s.end; i++) used.add(i); });
   used.add(vi);

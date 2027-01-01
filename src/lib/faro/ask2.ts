@@ -91,7 +91,7 @@ import { cardFigures, cardsOf, storedCards } from "./cards.ts";
 import { categoryColor, colorForLine } from "./colors.ts";
 import { namedIconFor, subIconFor } from "./faces.ts";
 import { payoffPlan, monthAhead, peopleOf, lentOf, lentState, lentTotals, simulatePlan, planDebts, netBalance, totalDebt, lineDebtLines, type PlanRun } from "./debts.ts";
-import { loanPays, loansOf, loanState } from "./loans.ts";
+import { interestPaidTotal, loanInterestPaid, loanPays, loansOf, loanState } from "./loans.ts";
 import { duesWindow, nextDueDayOn } from "./dues.ts";
 import { readProjection, freeAt, dayName } from "./projection.ts";
 import { intervalOf, stepDate } from "./cadence.ts";
@@ -23391,6 +23391,84 @@ function cercaDescriptor(folded: string): string | null {
   return null;
 }
 
+/* LA CUENTA DE INTERESES DE LOS PRÉSTAMOS (pieza del libro
+ * mezclado, 2026-12-30): la pregunta por los intereses de un
+ * préstamo se leía como dictado de préstamo nuevo en el relato
+ * o caía en la falta que declara que los intereses no están en
+ * el libro como dato. Esa declaración no es verdad del libro
+ * entero: loans.ts sí lleva la cuenta, con loanInterestPaid e
+ * interestPaidTotal, que suman el interestMinor de cada pago.
+ * Esta puerta sirve esa cuenta y la tasa guardada, y solo oye
+ * dos formas, las medidas en el banco:
+ * (a) LO PAGADO, con el interés tras el verbo: «cuánto llevo en
+ *     intereses del préstamo», «cuánto he pagado de intereses
+ *     del carro». La forma vieja de la 841 («cuánto interés
+ *     llevo pagado») no es esta: su texto (devengado y pagado
+ *     entero) queda donde estaba.
+ * (b) LA TASA, con su palabra o con el cobro: «qué tasa de
+ *     interés tiene el préstamo del carro», «el préstamo del
+ *     carro cobra intereses». Y como seguimiento («y qué tasa
+ *     tiene») cuando la madre del hilo nombra los intereses de
+ *     un préstamo: la madre la pasa en convo.
+ * El cobro presente de la 684 («me está cobrando el banco»)
+ * no es esta forma y no se toca. Sin préstamos en el libro, la
+ * puerta calla y la falta de siempre declara la ausencia. */
+const INTERES_TALLO = /(interes|inetres)\w*/;
+const PRESTAMO_REF = /(prestamo|presamo|prstamo|prestmo|prestsmo|loan|carro)\b/;
+function interesesPrestamoAnswer(c: Ctx, folded: string, convo?: ConvoFrame | null): BankResult | null {
+  if (/(me (esta|estan) cobra|cobrando|charging)/.test(folded)) return null;
+  const madre = convo?.question ? normalizeEs(repairGateTypos(foldQ(convo.question))) : "";
+  const interesAqui = INTERES_TALLO.test(folded);
+  const madreInteres = !!madre && INTERES_TALLO.test(madre) && PRESTAMO_REF.test(madre);
+  const pagadoForma = /(llevo|llevas) en (interes|inetres)/.test(folded)
+    || /(pagado|pgado|paagado|pagdo) de (interes|inetres)/.test(folded);
+  const tasaForma = /\b(tasa|tsa)\b/.test(folded) || /\b(cobr|cibr)\w*/.test(folded);
+  if (!pagadoForma && !(tasaForma && (interesAqui || madreInteres))) return null;
+  if (pagadoForma && !PRESTAMO_REF.test(folded)) return null;
+  const loans = loansOf(c.state).filter((l) => !l.archived);
+  if (!loans.length) return null;
+  const vw = (minor: number, cur: Loan["currency"]) => convertMinor(minor, cur, c.display, c.rateE4);
+  const refDe = (txt: string) => {
+    const r = txt ? prestamoReferente(c, txt) : null;
+    return r && r !== "falta" ? r.loan : null;
+  };
+  const ref = refDe(folded) ?? refDe(madre);
+  const pct = (bps: number) => `${(bps / 100).toFixed(bps % 100 ? 2 : 0)}%`;
+  if (pagadoForma) {
+    if (ref) {
+      const pag = vw(loanInterestPaid(c.state, ref, undefined, c.today), ref.currency);
+      const sinTasa = !(ref.kind === "interest" && ref.aprBps > 0);
+      return { kind: "answer", family: "deudas",
+        verdict: L(c.lang,
+          `De intereses del préstamo de ${ref.lender} has pagado ${c.money(pag)}${sinTasa ? ": ese préstamo va sin interés, no trae tasa anotada" : ""}.`,
+          `On the ${ref.lender} loan you have paid ${c.money(pag)} in interest${sinTasa ? ": that loan carries no interest, it has no rate recorded" : ""}.`),
+        pieces: [{ label: ref.lender, minor: pag }], note: null, source: ["cobros.debo"], lines: 0 };
+    }
+    const total = interestPaidTotal(c.state, undefined, c.today);
+    const ningunoConTasa = loans.every((l) => !(l.kind === "interest" && l.aprBps > 0));
+    return { kind: "answer", family: "deudas",
+      verdict: L(c.lang,
+        `De intereses de tus préstamos has pagado ${c.money(total)} en total${total === 0 && ningunoConTasa ? ": tus préstamos van sin interés, ninguno trae tasa anotada" : ""}.`,
+        `In interest on your loans you have paid ${c.money(total)} in total${total === 0 && ningunoConTasa ? ": your loans carry no interest, none has a rate recorded" : ""}.`),
+      pieces: [{ label: L(c.lang, "Intereses pagados", "Interest paid"), minor: total }], note: null, source: ["cobros.debo"], lines: 0 };
+  }
+  /* LA TASA: con referente resuelto, la suya; sin referente,
+   * la de cada préstamo, con el texto de la 841. */
+  if (ref) {
+    const conTasa = ref.kind === "interest" && ref.aprBps > 0;
+    return { kind: "answer", family: "deudas",
+      verdict: conTasa
+        ? L(c.lang, `El préstamo de ${ref.lender} está al ${pct(ref.aprBps)} anual.`, `The ${ref.lender} loan is at ${pct(ref.aprBps)} a year.`)
+        : L(c.lang, `El préstamo de ${ref.lender} va sin interés: no trae tasa anotada (0 %).`, `The ${ref.lender} loan carries no interest: it has no rate recorded (0%).`),
+      pieces: [{ label: ref.lender, minor: vw(loanState(c.state, ref, c.today).left, ref.currency) }], note: null, source: ["cobros.debo"], lines: loans.length };
+  }
+  const conTasa = loans.filter((l) => l.kind === "interest" && l.aprBps > 0);
+  if (!conTasa.length) return { kind: "answer", family: "deudas", verdict: L(c.lang, "Ningún préstamo tuyo trae tasa anotada: en el libro van sin interés.", "None of your loans has a rate recorded: in the book they carry no interest."), pieces: loans.slice(0, 5).map((l) => ({ label: l.lender, minor: vw(loanState(c.state, l, c.today).left, l.currency) })), note: null, source: ["cobros.debo"], lines: loans.length };
+  return { kind: "answer", family: "deudas",
+    verdict: L(c.lang, `La tasa de cada préstamo, anual y simple: ${loans.map((l) => l.kind === "interest" && l.aprBps > 0 ? `${l.lender} ${pct(l.aprBps)}` : `${l.lender} sin interés`).join(", ")}.`, `Each loan's rate, yearly and simple: ${loans.map((l) => l.kind === "interest" && l.aprBps > 0 ? `${l.lender} ${pct(l.aprBps)}` : `${l.lender} with no interest`).join(", ")}.`),
+    pieces: loans.slice(0, 5).map((l) => ({ label: l.lender, minor: vw(loanState(c.state, l, c.today).left, l.currency) })), note: null, source: ["cobros.debo"], lines: loans.length };
+}
+
 function deudasAnswer(c: Ctx, folded: string): BankResult | null {
   /* OLA 841 (acta 728-B re-medida contra la 840, eje 1): LAS
    * DEUDAS FINAS. El instrumento disparó de nuevo y el eje
@@ -23468,7 +23546,16 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
         verdict: L(c.lang, `Tu deuda más pequeña es la de ${d.name}: ${c.money(d.left)}${deudas.length > 1 ? `, de ${deudas.length} deudas con saldo` : ", la única con saldo"}.`, `Your smallest debt is ${d.name}: ${c.money(d.left)}${deudas.length > 1 ? `, out of ${deudas.length} debts with a balance` : ", the only one with a balance"}.`),
         pieces: deudas.slice(0, 5).map((x) => ({ label: x.name, minor: x.left })), note: null, source: ["cobros.debo"], lines: deudas.length };
     }
-    if (/(tasa|interes|rate|interest)/.test(folded) && /(prestamo|loan)/.test(folded) && /(tasa tiene|tasa de mi|a que tasa (esta|tengo)|rate (is|does) my|my loan.*rate|cuanto interes (he|llevo)|interes (he|llevo)|how much interest have i)/.test(folded)) {
+    if (/(tasa|interes|inetres|rate|interest)/.test(folded) && /(prestamo|presamo|prstamo|prestmo|prestsmo|loan|carro)/.test(folded) && /(tasa tiene|tasa de mi|a que tasa (esta|tengo)|rate (is|does) my|my loan.*rate|cuanto interes (he|llevo)|interes (he|llevo)|how much interest have i|(llevo|llevas) en (interes|inetres)|(pagado|pgado|paagado|pagdo) de (interes|inetres)|\b(tasa|tsa)\b[^.]*\b(interes|inetres)|\b(cobr|cibr)\w* (interes|inetres))/.test(folded)) {
+      /* LA CUENTA DE INTERESES DE LOS PRÉSTAMOS (la pieza del
+       * mezclado): las formas medidas del banco (lo pagado con
+       * el interés tras el verbo, la tasa con su palabra o con
+       * el cobro, también con el préstamo nombrado por el
+       * carro) se sirven de loanInterestPaid e interestPaidTotal
+       * antes que el texto viejo; las formas viejas de esta
+       * puerta no son esas y siguen a su texto. */
+      const intP = interesesPrestamoAnswer(c, folded, null);
+      if (intP) return intP;
       const loans = loansOf(c.state).filter((x) => !x.archived);
       if (!loans.length) return { kind: "answer", family: "deudas", verdict: L(c.lang, "No tienes ningún préstamo anotado ahora mismo.", "You have no loan recorded right now."), pieces: [], note: null, source: ["cobros.debo"], lines: 0 };
       const vw841 = (minor: number, cur: (typeof loans)[number]["currency"]) => convertMinor(minor, cur, c.display, c.rateE4);
@@ -35907,7 +35994,7 @@ function lecEstadoPrestamo(c: Ctx, folded: string): BankResult | null {
      * del préstamo. La forma de «gastado en el carro» solo
      * entra cuando el libro no guarda gasto bajo ese nombre:
      * con gasto de verdad, la pregunta es de la categoría. */
-    if (/(llevo pagado|he pagado|se ha pagado|cuanto.*pagado|gastado en (el|la)|how much have i paid)/.test(folded) && !/\b(interes|interest)\b/.test(folded)) {
+    if (/(llevo pagado|he pagado|se ha pagado|cuanto.*pagado|gastado en (el|la)|how much have i paid)/.test(folded) && !/\b(interes|intereses|interest)\b/.test(folded)) {
       const refG = prestamoReferente(c, folded);
       if (refG && refG !== "falta") {
         /* El gasto verdadero bajo ese nombre cede la forma a
@@ -35971,6 +36058,19 @@ function lecEstadoPrestamo(c: Ctx, folded: string): BankResult | null {
 }
 function lecHijaPrestamo(c: Ctx, folded: string, convo?: ConvoFrame | null): BankResult | null {
   if (!convo?.question) return null;
+  /* LA CUENTA DE INTERESES DE LOS PRÉSTAMOS (la pieza del
+   * mezclado): el seguimiento de la tasa («y qué tasa tiene»)
+   * tras una madre de intereses no trae la palabra interés ni
+   * la palabra préstamo, así que las cercas de abajo lo dejaban
+   * en la reparación y la cuenta de la madre nunca se repetía
+   * en su forma pedida. La cuenta es la misma que sirve la
+   * lectura honesta (interesesPrestamoAnswer): esta puerta la
+   * delega ahí antes de ceder, y solo en su forma medida — la
+   * tasa pedida en la hija con los intereses de un préstamo
+   * nombrados en la madre (también por el carro). Todo lo
+   * demás sigue cediendo como cedía. */
+  const intH = interesesPrestamoAnswer(c, folded, convo);
+  if (intH) return intH;
   /* ENMIENDA DE CANON (1.3.1028): la hija tampoco sirve el
    * interés; es la misma cerca de la puerta madre. */
   if (/\b(interes|intereses|interest)\b/.test(folded)) return null;
@@ -36374,18 +36474,40 @@ function lecHonesta(c: Ctx, folded: string, convo?: ConvoFrame | null): BankResu
    * Quedan solo las formas cuya ausencia se verifica por
    * estructura, no por extracción:
    * (1) LOS INTERESES: el libro no lleva intereses pagados
-   *     ni ganados como dato (las tasas viven en el plan,
-   *     no en las líneas); preguntar por ellos es preguntar
-   *     por lo que no está.
+   *     ni ganados como dato EN LAS LÍNEAS (las tasas viven
+   *     en el plan, no en las líneas); preguntar por ellos
+   *     es preguntar por lo que no está. Con una enmienda
+   *     (la pieza del mezclado): los intereses DE PRÉSTAMOS
+   *     sí tienen cuenta en el libro, la de loans.ts, y su
+   *     puerta la sirve antes de esta falta.
    * (2) EL ACREEDOR DE PARENTESCO O DE PALABRA: hermano,
    *     primo, jefe, un don con nombre — si ningún plan de
    *     deuda lo nombra y ninguna línea lo trae, esa deuda
    *     no está en el libro. */
   const formaPregunta = /\b(cuanto|cuanta|cuantos|cuantas|cuando|cual|cuales|como|donde|quien|quienes|how much|how many|when|which|what|where|who|why|did|do|does|is|are|was|were)\b/.test(folded) || folded.includes("?");
-  if (!formaPregunta) return null;
+  /* LA CUENTA DE INTERESES DE LOS PRÉSTAMOS (la pieza del
+   * mezclado): el seguimiento de la tasa («y qué tasa tiene»)
+   * no trae palabra de pregunta ni la palabra interés: su
+   * madre, en convo, nombra los intereses del préstamo, y la
+   * cuenta se sirve de esa madre antes de la cerca de forma. */
+  if (!formaPregunta) {
+    const intSeg = interesesPrestamoAnswer(c, folded, convo ?? null);
+    if (intSeg) return intSeg;
+    return null;
+  }
   if (/\binteres\w*\b/.test(folded) || /\binterest\b/.test(folded)) {
     if (frameCitizenIn(c.state, c.names, folded, c.lang)) return null;
     if (honestaEnLineas(c, "intereses")) return null;
+    /* LA CUENTA DE INTERESES DE LOS PRÉSTAMOS (la pieza del
+     * mezclado): para los intereses DE PRÉSTAMOS la falta no
+     * es verdad del libro entero — loans.ts lleva la cuenta
+     * (loanInterestPaid, interestPaidTotal) y cada préstamo
+     * guarda su tasa. La puerta sirve esa cuenta antes de
+     * declarar que el dato no está; la falta queda para el
+     * interés que no es de préstamos (el ganado, el de una
+     * tarjeta), que sí sigue sin vivir en las líneas. */
+    const intP = interesesPrestamoAnswer(c, folded, convo ?? null);
+    if (intP) return intP;
     return lecAnswer("falta", "honesta",
       L(c.lang, `Los intereses no están en tu libro como dato: no anotas intereses pagados ni ganados, así que esa cuenta no se puede sacar de aquí.`, `Interest is not in your book as data: you do not record interest paid or earned, so that count cannot be worked out from here.`),
       [], 0);

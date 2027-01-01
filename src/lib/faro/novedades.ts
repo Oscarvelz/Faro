@@ -79,6 +79,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1158",
+    date: "2026-12-31",
+    level: "menor",
+    clase: "fix",
+    title: {
+      es: "Preguntar por los intereses de un préstamo ya recibe su cuenta",
+      en: "Asking about a loan's interest now gets its account",
+    },
+    points: {
+      es: [
+        "Pregunta «¿cuánto llevo en intereses del préstamo?» y el Asesor suma el interés pagado de ese préstamo y dice su tasa; antes no servía esa cuenta.",
+      ],
+      en: [
+        "Ask “how much interest have I paid on the loan?” and the Advisor adds up the interest paid on that loan and states its rate; before, it did not serve that account.",
+      ],
+    },
+  },
+  {
     version: "1.3.1157",
     date: "2026-12-31",
     level: "menor",
