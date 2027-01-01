@@ -13733,3 +13733,47 @@ pregunta; el resto aplicó limpio.
   pruebas con 7 fallos, el conjunto
   parado de siempre, y tipos en
   cero.
+
+## 1.3.1171 · 2027-01-01
+
+LOS DOS DESVÍOS DE «LAS
+DOS TARJETAS» (relevo,
+completa la familia A2).
+
+«Necesito saber cuánto debo
+entre las dos tarjetas» nunca
+llegaba al banco: «necesito» es
+canónica exacta de «dar» por
+diseño, y «dos» entraba como
+forma falsa de «documento» (el
+generador de variantes produce
+«dos» desde «doc» por la
+sustitución de sonido c por s);
+con las dos, la construcción de
+dar mandaba la pregunta a la
+tarjeta de entrega antes que al
+banco. La cura es una palabra en
+el remedio asentado del
+diccionario para esta enfermedad:
+«dos» entra en la lista de
+palabras verdaderas excluidas,
+en diccionario.ts y en ningún
+otro punto; la puerta del
+colectivo no se reescribió. Solo
+cambian las 3 filas del desvío
+(las dos del libro y una gemela
+hecha a mano) y las tres sirven
+el conjunto; ninguna fila de la
+selección de 202 turnos va ya a
+la tarjeta de entrega (0 de 202)
+y el resto llega a su puerta como
+antes. Su sub-batería cerró
+idéntica (831 pases en cada
+copia, los mismos 7 fallos base).
+Con esta pieza la familia A2
+queda entera.
+
+- Corrida entera de Canon: 8.114
+  pruebas con 7 fallos, el conjunto
+  parado de siempre, y tipos en
+  cero.
