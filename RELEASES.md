@@ -14226,3 +14226,64 @@ vivo.
   pruebas con 7 fallos, el conjunto
   parado de siempre, y tipos en
   cero.
+
+## 1.3.1179 · 2027-01-01
+
+PAGAR_CON: SERVIR EN LA
+OTRA MONEDA CUANDO LA
+PREGUNTA LA PIDE (relevo,
+libro adversario).
+
+Servir en la otra moneda
+cuando la pregunta la pide. Su
+medida: la familia entera pasa
+de 3 de 152 a 152 de 152 (BAC
+en córdobas 53 de 53 sirviendo
+C$6.790,15, su mínimo en
+córdobas 21 de 21, su
+disponible en córdobas 35 de
+35, lo ahorrado en dólares 25
+de 25 y la tasa del libro 18
+de 18), y la zona PAGAR_CON
+pasa de 0 de 109 a 109 de 109.
+La conversión va siempre con
+la tasa del estado, declarada
+en la respuesta. Vecinos: los
+186 turnos vecinos salen
+palabra por palabra iguales en
+los dos árboles; Tío Rafa y
+Wendy no se mueven; el cruce
+con la deuda servida solo
+convertida está declarado
+(aquella viste la cifra de
+origen; esta sirve solo cuando
+la pregunta nombra la moneda
+de destino). Declarado fuera
+de la pieza, medido sobre la
+base sin componer: el
+disponible sin moneda pedida
+queda como estaba aguas arriba
+en los dos árboles, del frente
+de la tarjeta y su moneda. Su
+batería por trozos: los 6
+fallos con nombre idénticos en
+los dos árboles, sin fallo
+nuevo, con las muertes de
+ambiente adjudicadas por
+nombre; los tipos no cerraron
+en su caja, en los términos de
+sus hermanas para la cadena de
+Canon. Composición de Canon: su
+ayudante tarjetaNombradaEn
+chocaba con el de la pieza del
+saldo al corte (la 1177), de
+otra firma y otro retorno; el
+de esta pieza se llama
+tarjetaNombradaUnicaEn, con
+nota en el código, sin tocar
+ninguna de las dos lógicas.
+
+- Corrida entera de Canon: 8.114
+  pruebas con 7 fallos, el conjunto
+  parado de siempre, y tipos en
+  cero.
