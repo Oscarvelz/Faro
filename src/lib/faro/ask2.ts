@@ -45799,6 +45799,46 @@ function classifyBankQuestionBase(raw: string): { isQuestion: boolean; family: B
   /* C6 (2026-12-22): «muéstrame todo en córdobas» es la orden de la
    * moneda de vista, no una consulta: no es pregunta. */
   if (/^(muestrame|ensename|show me|quiero ver)\s+(todo|toda la app|la app|everything|the app|all)\s+(en|in)\s+(cordobas|dolares|dollars|nio|usd)$/.test(folded)) return { isQuestion: false, family: null };
+  /* LA MULETILLA «NECESITO SABER» ANTE UN DICTADO (pieza
+   * conv-necesito, 2026-12-31): «necesito saber pagué 9.50 de
+   * almuerzo» es un dictado con una muletilla de cortesía
+   * delante, y la lista de palabras de pregunta lo marcaba
+   * pregunta por el «necesito»: el relato nunca corría y el
+   * dictado se perdía (las 5 filas sin tarjeta del libro de
+   * conversaciones, p09-h003 y hermanas). Si el turno abre con
+   * la muletilla y el resto tiene forma de dictado, el turno
+   * no es pregunta y la frase sigue entera al relato, que es
+   * quien lo lee. Las cercas, todas sobre el resto:
+   * - sin signos de pregunta en el turno crudo;
+   * - el resto trae una cifra;
+   * - el resto no trae ninguna palabra de pregunta ni abre
+   *   con «que» o «si»: la del conversor, «necesito saber 100
+   *   dólares en córdobas cuánto es», trae «cuánto» y sigue
+   *   pregunta, y la mixta («… eché 15 de gasolina, cuánto
+   *   llevo…») trae el suyo reparado y queda a su manejo;
+   * - y el resto trae un verbo de dinero en pasado de los del
+   *   relato («pagué», «gasté», «eché», «compré», «aboné»,
+   *   «cancelé», «recibí», «cobré», «vendí», «gané», «saqué»,
+   *   «presté», «deposité», «pagaron», «di», con la errata
+   *   «pafue» que la puerta del relato sí repara), o la cifra
+   *   viene con su moneda nombrada, o viene en la forma de
+   *   cantidad «N cosa por M».
+   * Lo que no trae esa forma no entra, medido sin la
+   * muletilla: «lo mismo de almuerzo que ayer» y «fui al
+   * súper» tampoco arman tarjeta sin ella, y siguen su camino
+   * de hoy. La lista general de palabras de pregunta no se
+   * toca: «quiero saber cuánto…» y «necesito cuánto…» siguen
+   * como hoy. */
+  const restoMuletilla = !/[¿?]/.test(raw) ? (folded.match(/^necesito saber\s+(.+)$/)?.[1] ?? null) : null;
+  if (restoMuletilla !== null
+    && /\d/.test(restoMuletilla)
+    && !/\b(cuanto|cuanta|cuantos|cuantas|cuando|donde|cual|cuales|quien|quienes|como|por que|para que)\b/.test(restoMuletilla)
+    && !/^(que|si)\b/.test(restoMuletilla)
+    && (/\b(pague|gaste|eche|compre|abone|cancele|recibi|cobre|vendi|gane|saque|preste|deposite|pagaron|di|pafue)\b/.test(restoMuletilla)
+      || /\b(dolares|dollar|dollars|usd|cordobas|cords|nio|pesos)\b|\$/.test(restoMuletilla)
+      || /^\d+\s+[a-záéíóúñ]+\s+por\s+\d/.test(restoMuletilla))) {
+    return { isQuestion: false, family: null };
+  }
   /* HILO T1 (ola 2, 2026-12-25): la corrección de la métrica
    * («no, lo que me entró», «me refiero a lo que gasté») no
    * trae palabra de pregunta y el relato la tomaba por acto

@@ -79,6 +79,24 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1173",
+    date: "2027-01-01",
+    level: "menor",
+    clase: "fix",
+    title: {
+      es: "«Necesito saber, gasté 50 en comida» ya asienta tu gasto",
+      en: "“I need to know, I spent 50 on food” now records your expense",
+    },
+    points: {
+      es: [
+        "El dictado que empieza con «necesito saber» se tomaba por pregunta y no asentaba nada; ahora construye tu gasto igual que sin la muletilla, y las preguntas de verdad con «necesito saber» siguen siendo preguntas.",
+      ],
+      en: [
+        "A dictation starting with “I need to know” was taken for a question and recorded nothing; now it builds your expense just like without the filler, and true questions with “I need to know” stay questions.",
+      ],
+    },
+  },
+  {
     version: "1.3.1172",
     date: "2027-01-01",
     level: "menor",

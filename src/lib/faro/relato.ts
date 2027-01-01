@@ -37,7 +37,7 @@ import { cardsOf, cardsOwned } from "./cards.ts";
 import { lentOf, lentState, personKey } from "./debts.ts";
 import { loansOf, loanState } from "./loans.ts";
 import { duesWindow } from "./dues.ts";
-import { answerBankQuestion, lineDate, normalizeEs, parseWordNumber, repairAgentText } from "./ask2.ts";
+import { answerBankQuestion, lineDate, normalizeEs, parseWordNumber, repairAgentText, repairGateTypos } from "./ask2.ts";
 import { actoDelDictado } from "./libreta.ts";
 import { partirEmisionMixta } from "./mixta.ts";
 import { marcaConfigurar, marcaEditar } from "./orden.ts";
@@ -2501,10 +2501,61 @@ function intentarMixto(
  * nada: ninguna rama lee ese campo para asentar. El
  * cuarto lector, el de cifras, no va en esta sombra:
  * su tabla española ya sirve dentro de amountSpans. */
+/* LA LECTURA DEL RESTO TRAS LA MULETILLA «NECESITO SABER»
+ * (pieza conv-necesito, retomada, 2026-12-31): la cerca del
+ * clasificador (ask2, classifyBankQuestionBase) libera el
+ * dictado que abre con la muletilla, pero este lector no leía
+ * la frase entera igual que sin ella: «necesito saber eché 14
+ * de gasolina» no armaba, «necesito saber gasté 20 en el
+ * súper» archivaba «Super» sin la forma del libro, y
+ * «necesito saber le di 200 a mi hermano» armaba un borrador
+ * saltándose la pregunta de préstamo o pago que la forma sin
+ * muletilla sí hace. Cuando el turno trae la forma exacta que
+ * la cerca del clasificador libera, el relato sigue con el
+ * resto tras la muletilla, como si la frase viniera sin ella.
+ * La cerca de aquí es la misma de allá, sobre el mismo
+ * plegado (normalizeEs y repairGateTypos sobre foldQ): sin
+ * signos de pregunta en el crudo, el resto con una cifra, sin
+ * ninguna palabra de pregunta ni «que» o «si» al frente, y
+ * con un verbo de dinero en pasado de los del relato, o la
+ * cifra con su moneda nombrada, o la forma de cantidad
+ * «N cosa por M». Las dos cercas deben casar siempre: lo que
+ * una libera, la otra lo lee por su resto; lo que una deja
+ * pregunta, la otra ni lo toca. El resto que se devuelve sale
+ * del texto crudo, no del plegado: el lector recibe las
+ * palabras de la persona, con sus acentos y sus erratas, y
+ * las repara por sus caminos de siempre. */
+function restoTrasMuletillaNecesito(raw: string): string | null {
+  if (/[¿?]/.test(raw)) return null;
+  const folded = normalizeEs(repairGateTypos(foldQ(raw)));
+  const m = folded.match(/^necesito saber\s+(.+)$/);
+  if (!m) return null;
+  const resto = m[1];
+  if (!/\d/.test(resto)) return null;
+  if (/\b(cuanto|cuanta|cuantos|cuantas|cuando|donde|cual|cuales|quien|quienes|como|por que|para que)\b/.test(resto)) return null;
+  if (/^(que|si)\b/.test(resto)) return null;
+  if (!(/\b(pague|gaste|eche|compre|abone|cancele|recibi|cobre|vendi|gane|saque|preste|deposite|pagaron|di|pafue)\b/.test(resto)
+    || /\b(dolares|dollar|dollars|usd|cordobas|cords|nio|pesos)\b|\$/.test(resto)
+    || /^\d+\s+[a-záéíóúñ]+\s+por\s+\d/.test(resto))) return null;
+  const crudo = raw.match(/^\s*necesito\s+saber\s+(.+)$/is);
+  if (!crudo) return null;
+  return crudo[1];
+}
+
 export function parseRelato(
   state: LedgerState, key: string, lang: Lang, names: Namer, raw: string, today: string,
   forced?: RelatoForced,
 ): RelatoResult {
+  /* LA MULETILLA, A LA ENTRADA (pieza conv-necesito,
+   * retomada): con la forma liberada por la cerca, el relato
+   * entero corre sobre el resto, cercas y lectores incluidos,
+   * igual que corre sobre la frase sin muletilla. Con forzado
+   * (una continuación) el relato corre como siempre, con el
+   * texto que le dan. */
+  if (!forced) {
+    const restoMuletilla = restoTrasMuletillaNecesito(raw);
+    if (restoMuletilla !== null) return parseRelato(state, key, lang, names, restoMuletilla, today, forced);
+  }
   /* LAS CURAS DEL ASESOR · C3, EL VETO DEL ASENTADO (2026-12-22;
    * pieza 1 de la 1.20 y marcas de la 8.0.2): la frase con marca de
    * borrar o de «cambia X a N» pide tocar lo que ya existe; jamás
