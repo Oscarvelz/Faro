@@ -13191,3 +13191,33 @@ se contesta con su razón.
   cortó en su segundo trozo; se
   retomó sobre la misma copia con
   solo los trozos que faltaban.
+
+## 1.3.1159 · 2026-12-31
+
+LA FAMILIA DEL «GASTO MAYOR»
+(relevo, segundo examen).
+
+«¿En qué gasté más en enero?»
+servía la categoría más grande en
+vez del gasto más grande: la
+pregunta pide una línea y recibía
+una clase. La cura sirve la línea
+mayor del periodo, con su monto y
+su día. Medida del relevo: 6 de
+16 antes, 16 de 16 después, en
+las dos lenguas, con los vecinos
+idénticos. Sonda de Canon: en el
+libro de prueba la pregunta sirve
+«Renta», $950, el 3 de noviembre,
+y el total del mes sigue intacto.
+Declarado fuera de la pieza y en
+el tablero: por la puerta sin
+marco (answerFollowUp) la misma
+frase sigue dando la categoría
+mayor; su cura es su propia pieza
+en la cola.
+
+- Corrida entera de Canon: 8.114
+  pruebas con 7 fallos, el conjunto
+  parado de siempre, y tipos en
+  cero.
