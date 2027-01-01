@@ -13526,3 +13526,51 @@ esta cadena.
   trozo 00; la corrida se relanzó
   entera sobre la misma copia y
   cerró la cuenta completa.
+
+## 1.3.1166 · 2026-12-31
+
+LA PIEZA 2 DEL PUENTE DE
+LENGUA (relevo, los cuatro
+residuales de la pieza 1).
+
+La pieza 1 dejó cuatro residuales
+declarados: el total de la remesa
+en 6 formas que la hija no
+alcanzaba, 2 seguimientos que
+servían el mes pasado, la
+conversión del café como cifra
+principal en 1 fila, el total del
+café del libro 7 sirviendo el mes,
+y 1 fila de lavar el carro. Esta
+pieza los cierra: en el libro 2,
+bien de 103 a 114 (las formas
+frescas de la remesa sirven su
+total, los seguimientos sirven la
+suma por persona y la hija del
+café sirve C$280 como cifra
+principal con su vista en
+dólares); en el libro 4, bien de
+61 a 62 (la frase deformada de
+lavar el carro); en la mitad A
+del libro 7, bien de 49 a 55 (el
+total del café 6 de 7; la séptima
+queda muda en su familia,
+declarada en su acta). Los
+controles de la pieza 1 quedan
+intactos y su batería cerró
+idéntica tanda por tanda en las
+dos copias. Su chequeo de tipos
+acotado cerró en cero sobre la
+copia curada. Composición de
+Canon: un hunk no aplicó por
+deriva de contexto y su cambio
+cayó a mano sobre la línea del
+período de historiaAnswer, que
+en este árbol trae la resolución
+del defecto 3 y del presente
+perfecto, conservada.
+
+- Corrida entera de Canon: 8.114
+  pruebas con 7 fallos, el conjunto
+  parado de siempre, y tipos en
+  cero.
