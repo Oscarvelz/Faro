@@ -1,0 +1,6146 @@
+[
+{
+"libro": "1",
+"display": "NIO",
+"intent": "gm",
+"q": "cuánto dinero salió de mi bolsillo este mes",
+"lang": "es",
+"clave": [
+[
+16670,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "gm",
+"q": "dame el total de gastos del mes",
+"lang": "es",
+"clave": [
+[
+16670,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "gm",
+"q": "a cuánto ascienden mis gastos de este mes",
+"lang": "es",
+"clave": [
+[
+16670,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "gm",
+"q": "mis gastos del mes en total cuánto son",
+"lang": "es",
+"clave": [
+[
+16670,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "gm",
+"q": "cuánta plata he soltado este mes",
+"lang": "es",
+"clave": [
+[
+16670,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "gm",
+"q": "total spending this month",
+"lang": "en",
+"clave": [
+[
+16670,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "gm",
+"q": "what are my total expenses for the month",
+"lang": "en",
+"clave": [
+[
+16670,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "gm",
+"q": "how much money went out this month",
+"lang": "en",
+"clave": [
+[
+16670,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "gm",
+"q": "give me this month's spending total",
+"lang": "en",
+"clave": [
+[
+16670,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "gm",
+"q": "cuánto he spent este mes en total",
+"lang": "es",
+"clave": [
+[
+16670,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "gm",
+"q": "el total de expenses de este mes",
+"lang": "es",
+"clave": [
+[
+16670,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "gm",
+"q": "qué cantidad gasté en el mes actual",
+"lang": "es",
+"clave": [
+[
+16670,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "gp",
+"q": "cuánto fue lo que gasté el mes anterior",
+"lang": "es",
+"clave": [
+[
+18420,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "gp",
+"q": "total de gastos del mes pasado",
+"lang": "es",
+"clave": [
+[
+18420,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "gp",
+"q": "a cuánto llegaron los gastos del mes pasado",
+"lang": "es",
+"clave": [
+[
+18420,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "gp",
+"q": "what did I spend in total last month",
+"lang": "en",
+"clave": [
+[
+18420,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "gp",
+"q": "total expenses last month",
+"lang": "es",
+"clave": [
+[
+18420,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "gp",
+"q": "how much money went out last month",
+"lang": "en",
+"clave": [
+[
+18420,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "gp",
+"q": "cuánto fue mi spending del mes pasado",
+"lang": "es",
+"clave": [
+[
+18420,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "gp",
+"q": "qué tanto gasté el mes que pasó",
+"lang": "es",
+"clave": [
+[
+18420,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "g3",
+"q": "suma de lo que gasté en los últimos tres meses",
+"lang": "es",
+"clave": [
+[
+51880,
+"NIO"
+],
+[
+29.97,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "g3",
+"q": "cuánto llevo gastado en los últimos 3 meses en total",
+"lang": "es",
+"clave": [
+[
+51880,
+"NIO"
+],
+[
+29.97,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "g3",
+"q": "total I spent over the last 3 months",
+"lang": "en",
+"clave": [
+[
+51880,
+"NIO"
+],
+[
+29.97,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "g3",
+"q": "cuánto gasté in the last three months",
+"lang": "es",
+"clave": [
+[
+51880,
+"NIO"
+],
+[
+29.97,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "gs",
+"q": "qué gasté en total en septiembre",
+"lang": "es",
+"clave": [
+[
+16790,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "gs",
+"q": "total de gastos de septiembre",
+"lang": "es",
+"clave": [
+[
+16790,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "gs",
+"q": "how much was my spending in september",
+"lang": "en",
+"clave": [
+[
+16790,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "gs",
+"q": "cuánto spent yo en september",
+"lang": "es",
+"clave": [
+[
+16790,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "gs",
+"q": "gastos de septiembre en total",
+"lang": "es",
+"clave": [
+[
+16790,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "im",
+"q": "cuánto dinero recibí en total este mes",
+"lang": "es",
+"clave": [
+[
+19800,
+"NIO"
+],
+[
+150,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "im",
+"q": "total de ingresos del mes",
+"lang": "es",
+"clave": [
+[
+19800,
+"NIO"
+],
+[
+150,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "im",
+"q": "a cuánto ascienden mis entradas de este mes",
+"lang": "es",
+"clave": [
+[
+19800,
+"NIO"
+],
+[
+150,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "im",
+"q": "cuánto me ha caído este mes",
+"lang": "es",
+"clave": [
+[
+19800,
+"NIO"
+],
+[
+150,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "im",
+"q": "how much money did I receive this month",
+"lang": "en",
+"clave": [
+[
+19800,
+"NIO"
+],
+[
+150,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "im",
+"q": "total income for the month",
+"lang": "en",
+"clave": [
+[
+19800,
+"NIO"
+],
+[
+150,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "im",
+"q": "what did I bring in this month",
+"lang": "en",
+"clave": [
+[
+19800,
+"NIO"
+],
+[
+150,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "im",
+"q": "cuánto income tuve este mes",
+"lang": "es",
+"clave": [
+[
+19800,
+"NIO"
+],
+[
+150,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "im",
+"q": "qué ingresos tuve este mes en total",
+"lang": "es",
+"clave": [
+[
+19800,
+"NIO"
+],
+[
+150,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "im",
+"q": "cuánta plata me ha entrado este mes",
+"lang": "es",
+"clave": [
+[
+19800,
+"NIO"
+],
+[
+150,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "ip",
+"q": "cuánto dinero me entró el mes anterior",
+"lang": "es",
+"clave": [
+[
+21100,
+"NIO"
+],
+[
+150,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "ip",
+"q": "total de ingresos del mes pasado",
+"lang": "es",
+"clave": [
+[
+21100,
+"NIO"
+],
+[
+150,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "ip",
+"q": "total income last month",
+"lang": "en",
+"clave": [
+[
+21100,
+"NIO"
+],
+[
+150,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "ip",
+"q": "how much did I earn last month in total",
+"lang": "en",
+"clave": [
+[
+21100,
+"NIO"
+],
+[
+150,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "ip",
+"q": "cuánto income tuve el mes pasado",
+"lang": "es",
+"clave": [
+[
+21100,
+"NIO"
+],
+[
+150,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "ip",
+"q": "mis ingresos del mes pasado cuánto fueron",
+"lang": "es",
+"clave": [
+[
+21100,
+"NIO"
+],
+[
+150,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "is",
+"q": "cuánto me entró en septiembre",
+"lang": "es",
+"clave": [
+[
+20400,
+"NIO"
+],
+[
+150,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "is",
+"q": "total de ingresos de septiembre",
+"lang": "es",
+"clave": [
+[
+20400,
+"NIO"
+],
+[
+150,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "is",
+"q": "how much did I make in september",
+"lang": "en",
+"clave": [
+[
+20400,
+"NIO"
+],
+[
+150,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "is",
+"q": "cuánto gané in september",
+"lang": "es",
+"clave": [
+[
+20400,
+"NIO"
+],
+[
+150,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "de",
+"q": "a cuánto asciende mi deuda",
+"lang": "es",
+"clave": [
+[
+12000,
+"NIO"
+],
+[
+185.4,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "de",
+"q": "cuánta deuda tengo en total",
+"lang": "es",
+"clave": [
+[
+12000,
+"NIO"
+],
+[
+185.4,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "de",
+"q": "suma de todo lo que debo",
+"lang": "es",
+"clave": [
+[
+12000,
+"NIO"
+],
+[
+185.4,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "de",
+"q": "dime el total de mis deudas",
+"lang": "es",
+"clave": [
+[
+12000,
+"NIO"
+],
+[
+185.4,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "de",
+"q": "qué tanto debo entre todo",
+"lang": "es",
+"clave": [
+[
+12000,
+"NIO"
+],
+[
+185.4,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "de",
+"q": "what's my total debt",
+"lang": "en",
+"clave": [
+[
+12000,
+"NIO"
+],
+[
+185.4,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "de",
+"q": "how much money do I owe altogether",
+"lang": "en",
+"clave": [
+[
+12000,
+"NIO"
+],
+[
+185.4,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "de",
+"q": "what do I owe right now",
+"lang": "en",
+"clave": [
+[
+12000,
+"NIO"
+],
+[
+185.4,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "de",
+"q": "add up everything I owe",
+"lang": "en",
+"clave": [
+[
+12000,
+"NIO"
+],
+[
+185.4,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "de",
+"q": "cuánto owe yo en total",
+"lang": "es",
+"clave": [
+[
+12000,
+"NIO"
+],
+[
+185.4,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "de",
+"q": "cuánta debt tengo",
+"lang": "es",
+"clave": [
+[
+12000,
+"NIO"
+],
+[
+185.4,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "de",
+"q": "lista de lo que debo",
+"lang": "es",
+"clave": [
+[
+12000,
+"NIO"
+],
+[
+185.4,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "de",
+"q": "list my debts",
+"lang": "en",
+"clave": [
+[
+12000,
+"NIO"
+],
+[
+185.4,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "ta",
+"q": "cuál es el saldo de mi tarjeta",
+"lang": "es",
+"clave": [
+[
+185.4,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "ta",
+"q": "qué debo en la tarjeta",
+"lang": "es",
+"clave": [
+[
+185.4,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "ta",
+"q": "saldo pendiente de la tarjeta",
+"lang": "es",
+"clave": [
+[
+185.4,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "ta",
+"q": "what do I owe on my card",
+"lang": "en",
+"clave": [
+[
+185.4,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "ta",
+"q": "card balance please",
+"lang": "en",
+"clave": [
+[
+185.4,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "ta",
+"q": "cuánto debo en mi card",
+"lang": "es",
+"clave": [
+[
+185.4,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "ca",
+"q": "cuánto se fue en entretenimiento este mes",
+"lang": "es",
+"clave": [
+[
+360,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "ca",
+"q": "gasto de entretenimiento del mes",
+"lang": "es",
+"clave": [
+[
+360,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "ca",
+"q": "total en entretenimiento en el mes",
+"lang": "es",
+"clave": [
+[
+360,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "ca",
+"q": "entertainment spending this month",
+"lang": "en",
+"clave": [
+[
+360,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "ca",
+"q": "how much went to entertainment this month",
+"lang": "en",
+"clave": [
+[
+360,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "ca",
+"q": "cuánto gasté en entertainment este mes",
+"lang": "es",
+"clave": [
+[
+360,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "ul",
+"q": "cuál fue mi gasto más reciente",
+"lang": "es",
+"clave": [
+[
+520,
+"NIO"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "ul",
+"q": "el último gasto que anoté",
+"lang": "es",
+"clave": [
+[
+520,
+"NIO"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "ul",
+"q": "what was my most recent expense",
+"lang": "en",
+"clave": [
+[
+520,
+"NIO"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "ul",
+"q": "show me my last expense",
+"lang": "en",
+"clave": [
+[
+520,
+"NIO"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "ul",
+"q": "cuál fue mi last gasto",
+"lang": "es",
+"clave": [
+[
+520,
+"NIO"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "todo",
+"q": "cuánto he gastado en total desde que empecé el libro",
+"lang": "es",
+"clave": [
+[
+51880,
+"NIO"
+],
+[
+29.97,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "todo",
+"q": "todo lo que he gastado hasta hoy",
+"lang": "es",
+"clave": [
+[
+51880,
+"NIO"
+],
+[
+29.97,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "todo",
+"q": "how much have I spent in total since I started",
+"lang": "en",
+"clave": [
+[
+51880,
+"NIO"
+],
+[
+29.97,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "comb",
+"q": "cuánto entró y cuánto salió este mes",
+"lang": "es",
+"clave": [
+[
+19800,
+"NIO"
+],
+[
+150,
+"USD"
+],
+[
+16670,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "comb",
+"q": "cuánto gané y cuánto gasté este mes",
+"lang": "es",
+"clave": [
+[
+19800,
+"NIO"
+],
+[
+150,
+"USD"
+],
+[
+16670,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "comb",
+"q": "how much came in and how much went out this month",
+"lang": "en",
+"clave": [
+[
+19800,
+"NIO"
+],
+[
+150,
+"USD"
+],
+[
+16670,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "NIO",
+"intent": "comb",
+"q": "income vs spending this month",
+"lang": "en",
+"clave": [
+[
+19800,
+"NIO"
+],
+[
+150,
+"USD"
+],
+[
+16670,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "gm",
+"q": "cuánto dinero salió de mi bolsillo este mes",
+"lang": "es",
+"clave": [
+[
+16670,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "gm",
+"q": "dame el total de gastos del mes",
+"lang": "es",
+"clave": [
+[
+16670,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "gm",
+"q": "a cuánto ascienden mis gastos de este mes",
+"lang": "es",
+"clave": [
+[
+16670,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "gm",
+"q": "mis gastos del mes en total cuánto son",
+"lang": "es",
+"clave": [
+[
+16670,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "gm",
+"q": "cuánta plata he soltado este mes",
+"lang": "es",
+"clave": [
+[
+16670,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "gm",
+"q": "total spending this month",
+"lang": "en",
+"clave": [
+[
+16670,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "gm",
+"q": "what are my total expenses for the month",
+"lang": "en",
+"clave": [
+[
+16670,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "gm",
+"q": "how much money went out this month",
+"lang": "en",
+"clave": [
+[
+16670,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "gm",
+"q": "give me this month's spending total",
+"lang": "en",
+"clave": [
+[
+16670,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "gm",
+"q": "cuánto he spent este mes en total",
+"lang": "es",
+"clave": [
+[
+16670,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "gm",
+"q": "el total de expenses de este mes",
+"lang": "es",
+"clave": [
+[
+16670,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "gm",
+"q": "qué cantidad gasté en el mes actual",
+"lang": "es",
+"clave": [
+[
+16670,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "gp",
+"q": "cuánto fue lo que gasté el mes anterior",
+"lang": "es",
+"clave": [
+[
+18420,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "gp",
+"q": "total de gastos del mes pasado",
+"lang": "es",
+"clave": [
+[
+18420,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "gp",
+"q": "a cuánto llegaron los gastos del mes pasado",
+"lang": "es",
+"clave": [
+[
+18420,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "gp",
+"q": "what did I spend in total last month",
+"lang": "en",
+"clave": [
+[
+18420,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "gp",
+"q": "total expenses last month",
+"lang": "es",
+"clave": [
+[
+18420,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "gp",
+"q": "how much money went out last month",
+"lang": "en",
+"clave": [
+[
+18420,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "gp",
+"q": "cuánto fue mi spending del mes pasado",
+"lang": "es",
+"clave": [
+[
+18420,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "gp",
+"q": "qué tanto gasté el mes que pasó",
+"lang": "es",
+"clave": [
+[
+18420,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "g3",
+"q": "suma de lo que gasté en los últimos tres meses",
+"lang": "es",
+"clave": [
+[
+51880,
+"NIO"
+],
+[
+29.97,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "g3",
+"q": "cuánto llevo gastado en los últimos 3 meses en total",
+"lang": "es",
+"clave": [
+[
+51880,
+"NIO"
+],
+[
+29.97,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "g3",
+"q": "total I spent over the last 3 months",
+"lang": "en",
+"clave": [
+[
+51880,
+"NIO"
+],
+[
+29.97,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "g3",
+"q": "cuánto gasté in the last three months",
+"lang": "es",
+"clave": [
+[
+51880,
+"NIO"
+],
+[
+29.97,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "gs",
+"q": "qué gasté en total en septiembre",
+"lang": "es",
+"clave": [
+[
+16790,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "gs",
+"q": "total de gastos de septiembre",
+"lang": "es",
+"clave": [
+[
+16790,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "gs",
+"q": "how much was my spending in september",
+"lang": "en",
+"clave": [
+[
+16790,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "gs",
+"q": "cuánto spent yo en september",
+"lang": "es",
+"clave": [
+[
+16790,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "gs",
+"q": "gastos de septiembre en total",
+"lang": "es",
+"clave": [
+[
+16790,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "im",
+"q": "cuánto dinero recibí en total este mes",
+"lang": "es",
+"clave": [
+[
+19800,
+"NIO"
+],
+[
+150,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "im",
+"q": "total de ingresos del mes",
+"lang": "es",
+"clave": [
+[
+19800,
+"NIO"
+],
+[
+150,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "im",
+"q": "a cuánto ascienden mis entradas de este mes",
+"lang": "es",
+"clave": [
+[
+19800,
+"NIO"
+],
+[
+150,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "im",
+"q": "cuánto me ha caído este mes",
+"lang": "es",
+"clave": [
+[
+19800,
+"NIO"
+],
+[
+150,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "im",
+"q": "how much money did I receive this month",
+"lang": "en",
+"clave": [
+[
+19800,
+"NIO"
+],
+[
+150,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "im",
+"q": "total income for the month",
+"lang": "en",
+"clave": [
+[
+19800,
+"NIO"
+],
+[
+150,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "im",
+"q": "what did I bring in this month",
+"lang": "en",
+"clave": [
+[
+19800,
+"NIO"
+],
+[
+150,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "im",
+"q": "cuánto income tuve este mes",
+"lang": "es",
+"clave": [
+[
+19800,
+"NIO"
+],
+[
+150,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "im",
+"q": "qué ingresos tuve este mes en total",
+"lang": "es",
+"clave": [
+[
+19800,
+"NIO"
+],
+[
+150,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "im",
+"q": "cuánta plata me ha entrado este mes",
+"lang": "es",
+"clave": [
+[
+19800,
+"NIO"
+],
+[
+150,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "ip",
+"q": "cuánto dinero me entró el mes anterior",
+"lang": "es",
+"clave": [
+[
+21100,
+"NIO"
+],
+[
+150,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "ip",
+"q": "total de ingresos del mes pasado",
+"lang": "es",
+"clave": [
+[
+21100,
+"NIO"
+],
+[
+150,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "ip",
+"q": "total income last month",
+"lang": "en",
+"clave": [
+[
+21100,
+"NIO"
+],
+[
+150,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "ip",
+"q": "how much did I earn last month in total",
+"lang": "en",
+"clave": [
+[
+21100,
+"NIO"
+],
+[
+150,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "ip",
+"q": "cuánto income tuve el mes pasado",
+"lang": "es",
+"clave": [
+[
+21100,
+"NIO"
+],
+[
+150,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "ip",
+"q": "mis ingresos del mes pasado cuánto fueron",
+"lang": "es",
+"clave": [
+[
+21100,
+"NIO"
+],
+[
+150,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "is",
+"q": "cuánto me entró en septiembre",
+"lang": "es",
+"clave": [
+[
+20400,
+"NIO"
+],
+[
+150,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "is",
+"q": "total de ingresos de septiembre",
+"lang": "es",
+"clave": [
+[
+20400,
+"NIO"
+],
+[
+150,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "is",
+"q": "how much did I make in september",
+"lang": "en",
+"clave": [
+[
+20400,
+"NIO"
+],
+[
+150,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "is",
+"q": "cuánto gané in september",
+"lang": "es",
+"clave": [
+[
+20400,
+"NIO"
+],
+[
+150,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "de",
+"q": "a cuánto asciende mi deuda",
+"lang": "es",
+"clave": [
+[
+12000,
+"NIO"
+],
+[
+185.4,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "de",
+"q": "cuánta deuda tengo en total",
+"lang": "es",
+"clave": [
+[
+12000,
+"NIO"
+],
+[
+185.4,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "de",
+"q": "suma de todo lo que debo",
+"lang": "es",
+"clave": [
+[
+12000,
+"NIO"
+],
+[
+185.4,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "de",
+"q": "dime el total de mis deudas",
+"lang": "es",
+"clave": [
+[
+12000,
+"NIO"
+],
+[
+185.4,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "de",
+"q": "qué tanto debo entre todo",
+"lang": "es",
+"clave": [
+[
+12000,
+"NIO"
+],
+[
+185.4,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "de",
+"q": "what's my total debt",
+"lang": "en",
+"clave": [
+[
+12000,
+"NIO"
+],
+[
+185.4,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "de",
+"q": "how much money do I owe altogether",
+"lang": "en",
+"clave": [
+[
+12000,
+"NIO"
+],
+[
+185.4,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "de",
+"q": "what do I owe right now",
+"lang": "en",
+"clave": [
+[
+12000,
+"NIO"
+],
+[
+185.4,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "de",
+"q": "add up everything I owe",
+"lang": "en",
+"clave": [
+[
+12000,
+"NIO"
+],
+[
+185.4,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "de",
+"q": "cuánto owe yo en total",
+"lang": "es",
+"clave": [
+[
+12000,
+"NIO"
+],
+[
+185.4,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "de",
+"q": "cuánta debt tengo",
+"lang": "es",
+"clave": [
+[
+12000,
+"NIO"
+],
+[
+185.4,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "de",
+"q": "lista de lo que debo",
+"lang": "es",
+"clave": [
+[
+12000,
+"NIO"
+],
+[
+185.4,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "de",
+"q": "list my debts",
+"lang": "en",
+"clave": [
+[
+12000,
+"NIO"
+],
+[
+185.4,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "ta",
+"q": "cuál es el saldo de mi tarjeta",
+"lang": "es",
+"clave": [
+[
+185.4,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "ta",
+"q": "qué debo en la tarjeta",
+"lang": "es",
+"clave": [
+[
+185.4,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "ta",
+"q": "saldo pendiente de la tarjeta",
+"lang": "es",
+"clave": [
+[
+185.4,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "ta",
+"q": "what do I owe on my card",
+"lang": "en",
+"clave": [
+[
+185.4,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "ta",
+"q": "card balance please",
+"lang": "en",
+"clave": [
+[
+185.4,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "ta",
+"q": "cuánto debo en mi card",
+"lang": "es",
+"clave": [
+[
+185.4,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "ca",
+"q": "cuánto se fue en entretenimiento este mes",
+"lang": "es",
+"clave": [
+[
+360,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "ca",
+"q": "gasto de entretenimiento del mes",
+"lang": "es",
+"clave": [
+[
+360,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "ca",
+"q": "total en entretenimiento en el mes",
+"lang": "es",
+"clave": [
+[
+360,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "ca",
+"q": "entertainment spending this month",
+"lang": "en",
+"clave": [
+[
+360,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "ca",
+"q": "how much went to entertainment this month",
+"lang": "en",
+"clave": [
+[
+360,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "ca",
+"q": "cuánto gasté en entertainment este mes",
+"lang": "es",
+"clave": [
+[
+360,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "ul",
+"q": "cuál fue mi gasto más reciente",
+"lang": "es",
+"clave": [
+[
+520,
+"NIO"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "ul",
+"q": "el último gasto que anoté",
+"lang": "es",
+"clave": [
+[
+520,
+"NIO"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "ul",
+"q": "what was my most recent expense",
+"lang": "en",
+"clave": [
+[
+520,
+"NIO"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "ul",
+"q": "show me my last expense",
+"lang": "en",
+"clave": [
+[
+520,
+"NIO"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "ul",
+"q": "cuál fue mi last gasto",
+"lang": "es",
+"clave": [
+[
+520,
+"NIO"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "todo",
+"q": "cuánto he gastado en total desde que empecé el libro",
+"lang": "es",
+"clave": [
+[
+51880,
+"NIO"
+],
+[
+29.97,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "todo",
+"q": "todo lo que he gastado hasta hoy",
+"lang": "es",
+"clave": [
+[
+51880,
+"NIO"
+],
+[
+29.97,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "todo",
+"q": "how much have I spent in total since I started",
+"lang": "en",
+"clave": [
+[
+51880,
+"NIO"
+],
+[
+29.97,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "comb",
+"q": "cuánto entró y cuánto salió este mes",
+"lang": "es",
+"clave": [
+[
+19800,
+"NIO"
+],
+[
+150,
+"USD"
+],
+[
+16670,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "comb",
+"q": "cuánto gané y cuánto gasté este mes",
+"lang": "es",
+"clave": [
+[
+19800,
+"NIO"
+],
+[
+150,
+"USD"
+],
+[
+16670,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "comb",
+"q": "how much came in and how much went out this month",
+"lang": "en",
+"clave": [
+[
+19800,
+"NIO"
+],
+[
+150,
+"USD"
+],
+[
+16670,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "1",
+"display": "USD",
+"intent": "comb",
+"q": "income vs spending this month",
+"lang": "en",
+"clave": [
+[
+19800,
+"NIO"
+],
+[
+150,
+"USD"
+],
+[
+16670,
+"NIO"
+],
+[
+9.99,
+"USD"
+]
+],
+"tasa": 36.7,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "gm",
+"q": "cuánto dinero salió de mi bolsillo este mes",
+"lang": "es",
+"clave": [
+[
+150,
+"NIO"
+],
+[
+809.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "gm",
+"q": "dame el total de gastos del mes",
+"lang": "es",
+"clave": [
+[
+150,
+"NIO"
+],
+[
+809.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "gm",
+"q": "a cuánto ascienden mis gastos de este mes",
+"lang": "es",
+"clave": [
+[
+150,
+"NIO"
+],
+[
+809.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "gm",
+"q": "mis gastos del mes en total cuánto son",
+"lang": "es",
+"clave": [
+[
+150,
+"NIO"
+],
+[
+809.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "gm",
+"q": "cuánta plata he soltado este mes",
+"lang": "es",
+"clave": [
+[
+150,
+"NIO"
+],
+[
+809.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "gm",
+"q": "total spending this month",
+"lang": "en",
+"clave": [
+[
+150,
+"NIO"
+],
+[
+809.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "gm",
+"q": "what are my total expenses for the month",
+"lang": "en",
+"clave": [
+[
+150,
+"NIO"
+],
+[
+809.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "gm",
+"q": "how much money went out this month",
+"lang": "en",
+"clave": [
+[
+150,
+"NIO"
+],
+[
+809.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "gm",
+"q": "give me this month's spending total",
+"lang": "en",
+"clave": [
+[
+150,
+"NIO"
+],
+[
+809.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "gm",
+"q": "cuánto he spent este mes en total",
+"lang": "es",
+"clave": [
+[
+150,
+"NIO"
+],
+[
+809.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "gm",
+"q": "el total de expenses de este mes",
+"lang": "es",
+"clave": [
+[
+150,
+"NIO"
+],
+[
+809.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "gm",
+"q": "qué cantidad gasté en el mes actual",
+"lang": "es",
+"clave": [
+[
+150,
+"NIO"
+],
+[
+809.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "gp",
+"q": "cuánto fue lo que gasté el mes anterior",
+"lang": "es",
+"clave": [
+[
+280,
+"NIO"
+],
+[
+1347.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "gp",
+"q": "total de gastos del mes pasado",
+"lang": "es",
+"clave": [
+[
+280,
+"NIO"
+],
+[
+1347.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "gp",
+"q": "a cuánto llegaron los gastos del mes pasado",
+"lang": "es",
+"clave": [
+[
+280,
+"NIO"
+],
+[
+1347.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "gp",
+"q": "what did I spend in total last month",
+"lang": "en",
+"clave": [
+[
+280,
+"NIO"
+],
+[
+1347.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "gp",
+"q": "total expenses last month",
+"lang": "es",
+"clave": [
+[
+280,
+"NIO"
+],
+[
+1347.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "gp",
+"q": "how much money went out last month",
+"lang": "en",
+"clave": [
+[
+280,
+"NIO"
+],
+[
+1347.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "gp",
+"q": "cuánto fue mi spending del mes pasado",
+"lang": "es",
+"clave": [
+[
+280,
+"NIO"
+],
+[
+1347.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "gp",
+"q": "qué tanto gasté el mes que pasó",
+"lang": "es",
+"clave": [
+[
+280,
+"NIO"
+],
+[
+1347.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "g3",
+"q": "suma de lo que gasté en los últimos tres meses",
+"lang": "es",
+"clave": [
+[
+710,
+"NIO"
+],
+[
+3529.44,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "g3",
+"q": "cuánto llevo gastado en los últimos 3 meses en total",
+"lang": "es",
+"clave": [
+[
+710,
+"NIO"
+],
+[
+3529.44,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "g3",
+"q": "total I spent over the last 3 months",
+"lang": "en",
+"clave": [
+[
+710,
+"NIO"
+],
+[
+3529.44,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "g3",
+"q": "cuánto gasté in the last three months",
+"lang": "es",
+"clave": [
+[
+710,
+"NIO"
+],
+[
+3529.44,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "gs",
+"q": "qué gasté en total en septiembre",
+"lang": "es",
+"clave": [
+[
+280,
+"NIO"
+],
+[
+1206.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "gs",
+"q": "total de gastos de septiembre",
+"lang": "es",
+"clave": [
+[
+280,
+"NIO"
+],
+[
+1206.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "gs",
+"q": "how much was my spending in september",
+"lang": "en",
+"clave": [
+[
+280,
+"NIO"
+],
+[
+1206.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "gs",
+"q": "cuánto spent yo en september",
+"lang": "es",
+"clave": [
+[
+280,
+"NIO"
+],
+[
+1206.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "gs",
+"q": "gastos de septiembre en total",
+"lang": "es",
+"clave": [
+[
+280,
+"NIO"
+],
+[
+1206.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "im",
+"q": "cuánto dinero recibí en total este mes",
+"lang": "es",
+"clave": [
+[
+960,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "im",
+"q": "total de ingresos del mes",
+"lang": "es",
+"clave": [
+[
+960,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "im",
+"q": "a cuánto ascienden mis entradas de este mes",
+"lang": "es",
+"clave": [
+[
+960,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "im",
+"q": "cuánto me ha caído este mes",
+"lang": "es",
+"clave": [
+[
+960,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "im",
+"q": "how much money did I receive this month",
+"lang": "en",
+"clave": [
+[
+960,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "im",
+"q": "total income for the month",
+"lang": "en",
+"clave": [
+[
+960,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "im",
+"q": "what did I bring in this month",
+"lang": "en",
+"clave": [
+[
+960,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "im",
+"q": "cuánto income tuve este mes",
+"lang": "es",
+"clave": [
+[
+960,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "im",
+"q": "qué ingresos tuve este mes en total",
+"lang": "es",
+"clave": [
+[
+960,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "im",
+"q": "cuánta plata me ha entrado este mes",
+"lang": "es",
+"clave": [
+[
+960,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "ip",
+"q": "cuánto dinero me entró el mes anterior",
+"lang": "es",
+"clave": [
+[
+1750,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "ip",
+"q": "total de ingresos del mes pasado",
+"lang": "es",
+"clave": [
+[
+1750,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "ip",
+"q": "total income last month",
+"lang": "en",
+"clave": [
+[
+1750,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "ip",
+"q": "how much did I earn last month in total",
+"lang": "en",
+"clave": [
+[
+1750,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "ip",
+"q": "cuánto income tuve el mes pasado",
+"lang": "es",
+"clave": [
+[
+1750,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "ip",
+"q": "mis ingresos del mes pasado cuánto fueron",
+"lang": "es",
+"clave": [
+[
+1750,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "is",
+"q": "cuánto me entró en septiembre",
+"lang": "es",
+"clave": [
+[
+1570,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "is",
+"q": "total de ingresos de septiembre",
+"lang": "es",
+"clave": [
+[
+1570,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "is",
+"q": "how much did I make in september",
+"lang": "en",
+"clave": [
+[
+1570,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "is",
+"q": "cuánto gané in september",
+"lang": "es",
+"clave": [
+[
+1570,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "de",
+"q": "a cuánto asciende mi deuda",
+"lang": "es",
+"clave": [
+[
+5609.1,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "de",
+"q": "cuánta deuda tengo en total",
+"lang": "es",
+"clave": [
+[
+5609.1,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "de",
+"q": "suma de todo lo que debo",
+"lang": "es",
+"clave": [
+[
+5609.1,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "de",
+"q": "dime el total de mis deudas",
+"lang": "es",
+"clave": [
+[
+5609.1,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "de",
+"q": "qué tanto debo entre todo",
+"lang": "es",
+"clave": [
+[
+5609.1,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "de",
+"q": "what's my total debt",
+"lang": "en",
+"clave": [
+[
+5609.1,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "de",
+"q": "how much money do I owe altogether",
+"lang": "en",
+"clave": [
+[
+5609.1,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "de",
+"q": "what do I owe right now",
+"lang": "en",
+"clave": [
+[
+5609.1,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "de",
+"q": "add up everything I owe",
+"lang": "en",
+"clave": [
+[
+5609.1,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "de",
+"q": "cuánto owe yo en total",
+"lang": "es",
+"clave": [
+[
+5609.1,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "de",
+"q": "cuánta debt tengo",
+"lang": "es",
+"clave": [
+[
+5609.1,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "de",
+"q": "lista de lo que debo",
+"lang": "es",
+"clave": [
+[
+5609.1,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "de",
+"q": "list my debts",
+"lang": "en",
+"clave": [
+[
+5609.1,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "ta",
+"q": "cuál es el saldo de mi tarjeta",
+"lang": "es",
+"clave": [
+[
+509.1,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "ta",
+"q": "qué debo en la tarjeta",
+"lang": "es",
+"clave": [
+[
+509.1,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "ta",
+"q": "saldo pendiente de la tarjeta",
+"lang": "es",
+"clave": [
+[
+509.1,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "ta",
+"q": "what do I owe on my card",
+"lang": "en",
+"clave": [
+[
+509.1,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "ta",
+"q": "card balance please",
+"lang": "en",
+"clave": [
+[
+509.1,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "ta",
+"q": "cuánto debo en mi card",
+"lang": "es",
+"clave": [
+[
+509.1,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "ca",
+"q": "cuánto se fue en entretenimiento este mes",
+"lang": "es",
+"clave": [
+[
+61.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "ca",
+"q": "gasto de entretenimiento del mes",
+"lang": "es",
+"clave": [
+[
+61.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "ca",
+"q": "total en entretenimiento en el mes",
+"lang": "es",
+"clave": [
+[
+61.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "ca",
+"q": "entertainment spending this month",
+"lang": "en",
+"clave": [
+[
+61.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "ca",
+"q": "how much went to entertainment this month",
+"lang": "en",
+"clave": [
+[
+61.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "ca",
+"q": "cuánto gasté en entertainment este mes",
+"lang": "es",
+"clave": [
+[
+61.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "ul",
+"q": "cuál fue mi gasto más reciente",
+"lang": "es",
+"clave": [
+[
+150,
+"NIO"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "ul",
+"q": "el último gasto que anoté",
+"lang": "es",
+"clave": [
+[
+150,
+"NIO"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "ul",
+"q": "what was my most recent expense",
+"lang": "en",
+"clave": [
+[
+150,
+"NIO"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "ul",
+"q": "show me my last expense",
+"lang": "en",
+"clave": [
+[
+150,
+"NIO"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "ul",
+"q": "cuál fue mi last gasto",
+"lang": "es",
+"clave": [
+[
+150,
+"NIO"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "todo",
+"q": "cuánto he gastado en total desde que empecé el libro",
+"lang": "es",
+"clave": [
+[
+990,
+"NIO"
+],
+[
+4735.92,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "todo",
+"q": "todo lo que he gastado hasta hoy",
+"lang": "es",
+"clave": [
+[
+990,
+"NIO"
+],
+[
+4735.92,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "todo",
+"q": "how much have I spent in total since I started",
+"lang": "en",
+"clave": [
+[
+990,
+"NIO"
+],
+[
+4735.92,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "comb",
+"q": "cuánto entró y cuánto salió este mes",
+"lang": "es",
+"clave": [
+[
+960,
+"USD"
+],
+[
+150,
+"NIO"
+],
+[
+809.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "comb",
+"q": "cuánto gané y cuánto gasté este mes",
+"lang": "es",
+"clave": [
+[
+960,
+"USD"
+],
+[
+150,
+"NIO"
+],
+[
+809.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "comb",
+"q": "how much came in and how much went out this month",
+"lang": "en",
+"clave": [
+[
+960,
+"USD"
+],
+[
+150,
+"NIO"
+],
+[
+809.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "NIO",
+"intent": "comb",
+"q": "income vs spending this month",
+"lang": "en",
+"clave": [
+[
+960,
+"USD"
+],
+[
+150,
+"NIO"
+],
+[
+809.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "gm",
+"q": "cuánto dinero salió de mi bolsillo este mes",
+"lang": "es",
+"clave": [
+[
+150,
+"NIO"
+],
+[
+809.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "gm",
+"q": "dame el total de gastos del mes",
+"lang": "es",
+"clave": [
+[
+150,
+"NIO"
+],
+[
+809.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "gm",
+"q": "a cuánto ascienden mis gastos de este mes",
+"lang": "es",
+"clave": [
+[
+150,
+"NIO"
+],
+[
+809.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "gm",
+"q": "mis gastos del mes en total cuánto son",
+"lang": "es",
+"clave": [
+[
+150,
+"NIO"
+],
+[
+809.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "gm",
+"q": "cuánta plata he soltado este mes",
+"lang": "es",
+"clave": [
+[
+150,
+"NIO"
+],
+[
+809.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "gm",
+"q": "total spending this month",
+"lang": "en",
+"clave": [
+[
+150,
+"NIO"
+],
+[
+809.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "gm",
+"q": "what are my total expenses for the month",
+"lang": "en",
+"clave": [
+[
+150,
+"NIO"
+],
+[
+809.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "gm",
+"q": "how much money went out this month",
+"lang": "en",
+"clave": [
+[
+150,
+"NIO"
+],
+[
+809.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "gm",
+"q": "give me this month's spending total",
+"lang": "en",
+"clave": [
+[
+150,
+"NIO"
+],
+[
+809.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "gm",
+"q": "cuánto he spent este mes en total",
+"lang": "es",
+"clave": [
+[
+150,
+"NIO"
+],
+[
+809.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "gm",
+"q": "el total de expenses de este mes",
+"lang": "es",
+"clave": [
+[
+150,
+"NIO"
+],
+[
+809.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "gm",
+"q": "qué cantidad gasté en el mes actual",
+"lang": "es",
+"clave": [
+[
+150,
+"NIO"
+],
+[
+809.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "gp",
+"q": "cuánto fue lo que gasté el mes anterior",
+"lang": "es",
+"clave": [
+[
+280,
+"NIO"
+],
+[
+1347.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "gp",
+"q": "total de gastos del mes pasado",
+"lang": "es",
+"clave": [
+[
+280,
+"NIO"
+],
+[
+1347.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "gp",
+"q": "a cuánto llegaron los gastos del mes pasado",
+"lang": "es",
+"clave": [
+[
+280,
+"NIO"
+],
+[
+1347.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "gp",
+"q": "what did I spend in total last month",
+"lang": "en",
+"clave": [
+[
+280,
+"NIO"
+],
+[
+1347.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "gp",
+"q": "total expenses last month",
+"lang": "es",
+"clave": [
+[
+280,
+"NIO"
+],
+[
+1347.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "gp",
+"q": "how much money went out last month",
+"lang": "en",
+"clave": [
+[
+280,
+"NIO"
+],
+[
+1347.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "gp",
+"q": "cuánto fue mi spending del mes pasado",
+"lang": "es",
+"clave": [
+[
+280,
+"NIO"
+],
+[
+1347.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "gp",
+"q": "qué tanto gasté el mes que pasó",
+"lang": "es",
+"clave": [
+[
+280,
+"NIO"
+],
+[
+1347.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "g3",
+"q": "suma de lo que gasté en los últimos tres meses",
+"lang": "es",
+"clave": [
+[
+710,
+"NIO"
+],
+[
+3529.44,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "g3",
+"q": "cuánto llevo gastado en los últimos 3 meses en total",
+"lang": "es",
+"clave": [
+[
+710,
+"NIO"
+],
+[
+3529.44,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "g3",
+"q": "total I spent over the last 3 months",
+"lang": "en",
+"clave": [
+[
+710,
+"NIO"
+],
+[
+3529.44,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "g3",
+"q": "cuánto gasté in the last three months",
+"lang": "es",
+"clave": [
+[
+710,
+"NIO"
+],
+[
+3529.44,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "gs",
+"q": "qué gasté en total en septiembre",
+"lang": "es",
+"clave": [
+[
+280,
+"NIO"
+],
+[
+1206.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "gs",
+"q": "total de gastos de septiembre",
+"lang": "es",
+"clave": [
+[
+280,
+"NIO"
+],
+[
+1206.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "gs",
+"q": "how much was my spending in september",
+"lang": "en",
+"clave": [
+[
+280,
+"NIO"
+],
+[
+1206.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "gs",
+"q": "cuánto spent yo en september",
+"lang": "es",
+"clave": [
+[
+280,
+"NIO"
+],
+[
+1206.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "gs",
+"q": "gastos de septiembre en total",
+"lang": "es",
+"clave": [
+[
+280,
+"NIO"
+],
+[
+1206.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "im",
+"q": "cuánto dinero recibí en total este mes",
+"lang": "es",
+"clave": [
+[
+960,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "im",
+"q": "total de ingresos del mes",
+"lang": "es",
+"clave": [
+[
+960,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "im",
+"q": "a cuánto ascienden mis entradas de este mes",
+"lang": "es",
+"clave": [
+[
+960,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "im",
+"q": "cuánto me ha caído este mes",
+"lang": "es",
+"clave": [
+[
+960,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "im",
+"q": "how much money did I receive this month",
+"lang": "en",
+"clave": [
+[
+960,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "im",
+"q": "total income for the month",
+"lang": "en",
+"clave": [
+[
+960,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "im",
+"q": "what did I bring in this month",
+"lang": "en",
+"clave": [
+[
+960,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "im",
+"q": "cuánto income tuve este mes",
+"lang": "es",
+"clave": [
+[
+960,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "im",
+"q": "qué ingresos tuve este mes en total",
+"lang": "es",
+"clave": [
+[
+960,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "im",
+"q": "cuánta plata me ha entrado este mes",
+"lang": "es",
+"clave": [
+[
+960,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "ip",
+"q": "cuánto dinero me entró el mes anterior",
+"lang": "es",
+"clave": [
+[
+1750,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "ip",
+"q": "total de ingresos del mes pasado",
+"lang": "es",
+"clave": [
+[
+1750,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "ip",
+"q": "total income last month",
+"lang": "en",
+"clave": [
+[
+1750,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "ip",
+"q": "how much did I earn last month in total",
+"lang": "en",
+"clave": [
+[
+1750,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "ip",
+"q": "cuánto income tuve el mes pasado",
+"lang": "es",
+"clave": [
+[
+1750,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "ip",
+"q": "mis ingresos del mes pasado cuánto fueron",
+"lang": "es",
+"clave": [
+[
+1750,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "is",
+"q": "cuánto me entró en septiembre",
+"lang": "es",
+"clave": [
+[
+1570,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "is",
+"q": "total de ingresos de septiembre",
+"lang": "es",
+"clave": [
+[
+1570,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "is",
+"q": "how much did I make in september",
+"lang": "en",
+"clave": [
+[
+1570,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "is",
+"q": "cuánto gané in september",
+"lang": "es",
+"clave": [
+[
+1570,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "de",
+"q": "a cuánto asciende mi deuda",
+"lang": "es",
+"clave": [
+[
+5609.1,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "de",
+"q": "cuánta deuda tengo en total",
+"lang": "es",
+"clave": [
+[
+5609.1,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "de",
+"q": "suma de todo lo que debo",
+"lang": "es",
+"clave": [
+[
+5609.1,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "de",
+"q": "dime el total de mis deudas",
+"lang": "es",
+"clave": [
+[
+5609.1,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "de",
+"q": "qué tanto debo entre todo",
+"lang": "es",
+"clave": [
+[
+5609.1,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "de",
+"q": "what's my total debt",
+"lang": "en",
+"clave": [
+[
+5609.1,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "de",
+"q": "how much money do I owe altogether",
+"lang": "en",
+"clave": [
+[
+5609.1,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "de",
+"q": "what do I owe right now",
+"lang": "en",
+"clave": [
+[
+5609.1,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "de",
+"q": "add up everything I owe",
+"lang": "en",
+"clave": [
+[
+5609.1,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "de",
+"q": "cuánto owe yo en total",
+"lang": "es",
+"clave": [
+[
+5609.1,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "de",
+"q": "cuánta debt tengo",
+"lang": "es",
+"clave": [
+[
+5609.1,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "de",
+"q": "lista de lo que debo",
+"lang": "es",
+"clave": [
+[
+5609.1,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "de",
+"q": "list my debts",
+"lang": "en",
+"clave": [
+[
+5609.1,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "ta",
+"q": "cuál es el saldo de mi tarjeta",
+"lang": "es",
+"clave": [
+[
+509.1,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "ta",
+"q": "qué debo en la tarjeta",
+"lang": "es",
+"clave": [
+[
+509.1,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "ta",
+"q": "saldo pendiente de la tarjeta",
+"lang": "es",
+"clave": [
+[
+509.1,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "ta",
+"q": "what do I owe on my card",
+"lang": "en",
+"clave": [
+[
+509.1,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "ta",
+"q": "card balance please",
+"lang": "en",
+"clave": [
+[
+509.1,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "ta",
+"q": "cuánto debo en mi card",
+"lang": "es",
+"clave": [
+[
+509.1,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "ca",
+"q": "cuánto se fue en entretenimiento este mes",
+"lang": "es",
+"clave": [
+[
+61.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "ca",
+"q": "gasto de entretenimiento del mes",
+"lang": "es",
+"clave": [
+[
+61.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "ca",
+"q": "total en entretenimiento en el mes",
+"lang": "es",
+"clave": [
+[
+61.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "ca",
+"q": "entertainment spending this month",
+"lang": "en",
+"clave": [
+[
+61.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "ca",
+"q": "how much went to entertainment this month",
+"lang": "en",
+"clave": [
+[
+61.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "ca",
+"q": "cuánto gasté en entertainment este mes",
+"lang": "es",
+"clave": [
+[
+61.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "ul",
+"q": "cuál fue mi gasto más reciente",
+"lang": "es",
+"clave": [
+[
+150,
+"NIO"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "ul",
+"q": "el último gasto que anoté",
+"lang": "es",
+"clave": [
+[
+150,
+"NIO"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "ul",
+"q": "what was my most recent expense",
+"lang": "en",
+"clave": [
+[
+150,
+"NIO"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "ul",
+"q": "show me my last expense",
+"lang": "en",
+"clave": [
+[
+150,
+"NIO"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "ul",
+"q": "cuál fue mi last gasto",
+"lang": "es",
+"clave": [
+[
+150,
+"NIO"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "todo",
+"q": "cuánto he gastado en total desde que empecé el libro",
+"lang": "es",
+"clave": [
+[
+990,
+"NIO"
+],
+[
+4735.92,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "todo",
+"q": "todo lo que he gastado hasta hoy",
+"lang": "es",
+"clave": [
+[
+990,
+"NIO"
+],
+[
+4735.92,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "todo",
+"q": "how much have I spent in total since I started",
+"lang": "en",
+"clave": [
+[
+990,
+"NIO"
+],
+[
+4735.92,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "comb",
+"q": "cuánto entró y cuánto salió este mes",
+"lang": "es",
+"clave": [
+[
+960,
+"USD"
+],
+[
+150,
+"NIO"
+],
+[
+809.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "comb",
+"q": "cuánto gané y cuánto gasté este mes",
+"lang": "es",
+"clave": [
+[
+960,
+"USD"
+],
+[
+150,
+"NIO"
+],
+[
+809.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "comb",
+"q": "how much came in and how much went out this month",
+"lang": "en",
+"clave": [
+[
+960,
+"USD"
+],
+[
+150,
+"NIO"
+],
+[
+809.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+},
+{
+"libro": "2",
+"display": "USD",
+"intent": "comb",
+"q": "income vs spending this month",
+"lang": "en",
+"clave": [
+[
+960,
+"USD"
+],
+[
+150,
+"NIO"
+],
+[
+809.48,
+"USD"
+]
+],
+"tasa": 36.62,
+"vista": false
+}
+]
