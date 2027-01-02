@@ -47,11 +47,10 @@ Las dos últimas las vi en el código; ninguna pregunta de los libros las toca.
 39 y 41 (lo anotado en su moneda; la convertida, nombrada), 38 y 40 (la tasa guardada, usada como está), 8 (una cifra clave: las partes van en la frase y el total convertido en la siguiente).
 Conservé la forma llana del fallo del 27 de noviembre cuando la pregunta nombra la moneda («En dólares, los de tu libro, son $250.»); si hay dos monedas, añade «Lo anotado son…».
 
-## Hueco de ley: no lo llené
+## Cifra calculada entre dos monedas
 
-**Cómo se lee una cifra CALCULADA que cruza monedas.** Lo que queda del mes, el promedio, la diferencia, el porcentaje, la proyección, lo que alcanza, los cubos de la regla 50·30·20.
-No están anotadas en ninguna moneda y ninguna ley dice si deben nombrarse como convertidas. Siguen como estaban, en la moneda de la pantalla y sin decirlo:
-unos 140 de los 4,000 turnos de los libros 1 a 3 (la queda 56, el promedio 42, cuánto duran los ahorros 16, lo que alcanza 14, el resto sueltos).
+Era el hueco de ley de esta entrega (857ca86). Oscar lo cerró el 2 de enero: la cifra calculada dice que está convertida. Está hecho en el commit siguiente, con su propio pronóstico y sus medidas: `calculadas/LEEME.md`.
+**Los números de este documento son los de 857ca86.**
 
 ## Transiciones (regla del 12 de diciembre)
 
