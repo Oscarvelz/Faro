@@ -37650,7 +37650,7 @@ function cuotasSinPagar(c: Ctx, key: string): CuotaDelMes[] {
 type LoQueQueda = {
   queda: number; entro: number; salio: number; entran: Line[]; salen: Line[];
   /** Lo movido a lo propio menos lo sacado de lo propio: no cuenta, y se dice. */
-  apartado: number; apartadoTxt: string; sacado: number;
+  apartado: number; apartadoTxt: string; sacado: number; sacadoTxt: string;
   faltan: QuedaFigure["dues"]; sumaFaltan: number; presupuestos: number; cuotas: CuotaDelMes[]; sumaCuotas: number;
   /** La Queda de Central, para decir la diferencia. */
   central: number;
@@ -37665,12 +37665,12 @@ function loQueQueda(c: Ctx, key: string): LoQueQueda {
    * archivada bajo ahorros (un interés) sí entró. */
   const saca = (l: Line) => !isOut(l) && propio(l) && /^(traslado|transfer)$/.test(l.concept.trim().toLowerCase());
   const entran = ls.filter((l) => !isOut(l) && !saca(l)), salen = ls.filter((l) => isOut(l) && !propio(l));
-  const aparta = ls.filter((l) => isOut(l) && propio(l) && l.amountMinor !== 0);
-  const entro = suma(entran), salio = suma(salen), apartado = suma(aparta), sacado = suma(ls.filter(saca));
+  const aparta = ls.filter((l) => isOut(l) && propio(l) && l.amountMinor !== 0), sacan = ls.filter(saca);
+  const entro = suma(entran), salio = suma(salen), apartado = suma(aparta), sacado = suma(sacan);
   const cuotas = cuotasSinPagar(c, key), sumaCuotas = cuotas.reduce((a, q) => a + q.cuota, 0);
   return {
     queda: entro - salio - qf.duesRest - qf.reserve - sumaCuotas,
-    entro, salio, entran, salen, apartado, apartadoTxt: partesAsentadas(asentadoDeLineas(aparta), apartado, c), sacado,
+    entro, salio, entran, salen, apartado, apartadoTxt: partesAsentadas(asentadoDeLineas(aparta), apartado, c), sacado, sacadoTxt: partesAsentadas(asentadoDeLineas(sacan), sacado, c),
     faltan: qf.dues, sumaFaltan: qf.duesRest, presupuestos: qf.reserve, cuotas, sumaCuotas, central: qf.queda,
   };
 }
@@ -37680,8 +37680,8 @@ function partesDe(c: Ctx, ls: readonly Line[], vistaMinor: number): string {
 }
 /** Lo movido entre lo propio no cuenta, y se dice (ley 43). */
 function frasePropio(c: Ctx, q: LoQueQueda): string {
-  return (q.apartado > 0 ? L(c.lang, ` No resté ${q.apartadoTxt} que moviste a tu ahorro: eso sigue siendo tuyo.`, ` I didn't subtract the ${q.apartadoTxt} you moved into savings: that's still yours.`) : "")
-    + (q.sacado > 0 ? L(c.lang, ` No conté como entrada ${c.money(q.sacado)} que sacaste de tu ahorro: ya era tuyo.`, ` I didn't count as income the ${c.money(q.sacado)} you took out of savings: it was already yours.`) : "");
+  return (q.apartado > 0 ? L(c.lang, ` No resté lo que moviste a tu ahorro (${q.apartadoTxt}): sigue siendo tuyo.`, ` I didn't subtract what you moved into savings (${q.apartadoTxt}): it's still yours.`) : "")
+    + (q.sacado > 0 ? L(c.lang, ` No conté como entrada lo que sacaste de tu ahorro (${q.sacadoTxt}): ya era tuyo.`, ` I didn't count as income what you took out of savings (${q.sacadoTxt}): it was already yours.`) : "");
 }
 function respuestaLoQueQueda(c: Ctx): BankResult {
   const q = loQueQueda(c, c.key);
@@ -43691,7 +43691,7 @@ function answerBankQuestionCasa(
   {
     const qd = canonQueda(raw, lang, today, () => palabrasDelLibro(state, names));
     if (qd) {
-      const rq = answerBankQuestion(state, key, lang, names, qd, parseCtx, today, pin, mode, learned, convo, askFrame, self, hilo);
+      const rq = answerBankQuestionHilo(state, key, lang, names, qd, parseCtx, today, pin, mode, learned, convo, askFrame, self, hilo);
       if (rq.kind !== "unknown") {
         if (rq.kind !== "answer") return rq;
         /* El hilo recuerda la canónica: «¿y de noviembre?» y «¿y el mes

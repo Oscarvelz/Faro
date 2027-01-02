@@ -33,12 +33,12 @@ test("ley 43: lo movido al ahorro propio no sale, y se dice; la Queda de Central
   const l = libro([SUELDO, RENTA, APARTA]);
   const v = di(l, "¿cuánto me queda este mes?");
   assert.match(v, /^Te quedan \$600 para terminar el mes\./);
-  assert.match(v, /No resté \$150/);
+  assert.match(v, /No resté lo que moviste a tu ahorro \(\$150\)/);
   assert.match(v, /Central cuenta distinto y marca \$450/);
   assert.equal(quedaFigure(l, KEY, "es", HOY).queda, 45000);
 });
 test("ley 9: lo sacado de un bolsillo propio no entra", () => {
-  assert.match(di(libro([SUELDO, RENTA, SACA]), "¿cuánto me queda este mes?"), /^Te quedan \$600 .*No conté como entrada \$50/);
+  assert.match(di(libro([SUELDO, RENTA, SACA]), "¿cuánto me queda este mes?"), /^Te quedan \$600 .*No conté como entrada lo que sacaste de tu ahorro \(\$50\)/);
 });
 test("un interés archivado bajo ahorros sí entró", () => {
   assert.match(di(libro([SUELDO, RENTA, { ...SACA, concept: "Interés" }]), "¿cuánto me queda este mes?"), /^Te quedan \$650 /);
