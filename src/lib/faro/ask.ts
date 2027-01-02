@@ -43,7 +43,7 @@ import type { Currency, Lang, LedgerState } from "./types.ts";
 export type AskPiece = { label: string; minor: number };
 export type AskDraft = { amountMinor: number; currency: Currency; concept: string };
 export type AskResult =
-  | { kind: "answer"; intent: ParsedQuestion["intent"]; register: Register; verdict: string; pieces: AskPiece[]; note: string | null; draft: AskDraft | null }
+  | { kind: "answer"; intent: ParsedQuestion["intent"]; register: Register; verdict: string; pieces: AskPiece[]; note: string | null; draft: AskDraft | null; /** left: la pregunta es por el año, no por el mes. */ year?: true }
   | { kind: "need-amount"; register: Register }
   | { kind: "unknown" };
 
@@ -539,6 +539,7 @@ function leftAnswer(
         : reading.income === 0 && reading.outTotal === 0
           ? L(lang, "Este mes no tiene nada anotado: no entró ni salió nada, así que no hay una queda que cerrar — ese cero es el vacío del mes, no una medida.", "This month has nothing recorded: nothing came in or went out, so there's no left to close — that zero is the month's void, not a measurement.")
           : L(lang, `Te quedan ${money(qf.queda)} para cerrar el mes${reservado ? `, ya con ${money(reservado)} reservados para los pagos que faltan y tus presupuestos; la resta del mes va en ${money(reading.left)}` : ""}.`, `You have ${money(qf.queda)} left to close the month${reservado ? `, with ${money(reservado)} already reserved for the payments ahead and your budgets; the month's subtraction stands at ${money(reading.left)}` : ""}.`),
+      // La cuenta que se sirve en el Asesor es loQueQueda (ask2.ts, leyes 12 y 43); esta es la de la Queda de Central.
       pieces: [
         { label: L(lang, "Entró", "Came in"), minor: reading.income },
         { label: L(lang, "Salió", "Went out"), minor: -reading.outTotal },
@@ -564,5 +565,6 @@ function leftAnswer(
       `El supuesto, dicho: la queda de este mes repetida en los ${monthsLeft} meses que faltan del año. Es una proyección, no una promesa: un mes distinto mueve la cifra.`,
       `The assumption, stated: this month's left repeated over the ${monthsLeft} months left in the year. It's a projection, not a promise: a different month moves the figure.`),
     draft: null,
+    year: true,
   };
 }
