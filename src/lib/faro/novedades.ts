@@ -79,6 +79,25 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1183",
+    date: "2027-01-01",
+    level: "menor",
+    clase: "trabajo",
+    topic: "ahorros-banda",
+    title: {
+      es: "El escudo del apartado, en su sitio",
+      en: "The set-aside shield, in its place",
+    },
+    points: {
+      es: [
+        "El escudo que acompaña a tu cifra de apartado se sentaba encima de ella, en su propia línea; ya va a su izquierda, en la misma línea, y la cifra con su tamaño propio.",
+      ],
+      en: [
+        "The shield beside your set-aside figure was sitting above it, on its own line; it now stands at its left, on the same line, and the figure carries its own size.",
+      ],
+    },
+  },
+  {
     version: "1.3.1182",
     date: "2027-01-01",
     level: "grande",

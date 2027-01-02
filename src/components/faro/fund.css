@@ -156,8 +156,19 @@
 .save-pledged > :first-child { flex: 1; min-width: 0; }
 .save-pledged > :last-child { flex: none; }
 .save-pledged .save-from { text-align: left; }
-.save-pledged .save-from summary span.pledged-label { display: inline-flex; align-items: center; gap: 7px; color: var(--fg); font-size: .89rem; font-weight: 700; }
-.save-pledged .save-from summary span.pledged-label > span { color: var(--fg); font-size: .89rem; }
+/* 2027-01-01 (fallo de Oscar sobre su foto en vivo, ya publicada la
+   1182: «el icono de 337 que se sentó encima en lugar de en su
+   lugar»): el selector de este renglón quedó apuntando a la estructura
+   vieja — .save-from summary — cuando la etiqueta salió del SourceNote
+   (la puerta pasó a ser la cifra misma, 2026-12-31) y la regla murió
+   en silencio: sin su inline-flex, el escudo se sentaba en su propia
+   línea, encima de la cifra, y la cifra heredaba el tamaño grande de
+   la banda. El banco de entonces corría sobre el paquete parcheado,
+   cuya regla sí apuntaba bien, y la foto salió limpia: la divergencia
+   enmascaró el selector muerto. La regla apunta ahora a la estructura
+   verdadera. */
+.save-pledged .pledged-label { display: inline-flex; align-items: center; gap: 7px; color: var(--fg); font-size: .89rem; font-weight: 700; }
+.save-pledged .pledged-label > span { color: var(--fg); font-size: .89rem; }
 .save-pledged .pledged-shield { width: 18px; height: 18px; color: var(--sav); flex: none; }
 .save-pledged .pledged-pct { flex: none; background: color-mix(in oklab, var(--sav) 16%, var(--surface)); color: color-mix(in oklab, var(--sav) 55%, var(--fg)); font-size: .71rem; font-weight: 650; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
 
