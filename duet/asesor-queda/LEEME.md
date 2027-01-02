@@ -1,7 +1,8 @@
 # «Lo que me queda»: curado en rama, sin juntar
 
-Rama `duet/asesor-queda-v1`, **encima de `e5c5208`** (`duet/asesor-moneda-v1`): esa rama entra primero. `source` sigue en 76231ae (1.3.1186).
+Rama `duet/asesor-queda-v1`, **encima de `857ca86`** (la moneda asentada, la parte que la casa integra). No trae la moneda calculada (`e5c5208`) ni la necesita.
 No toqué `source` ni `main`, no abrí PR, no subí versión.
+Sobre `857ca86`: 7 commits; **2 archivos existentes tocados** (`src/lib/faro/ask2.ts` y `src/lib/faro/ask.ts`) y 2 nuevos del motor (`queda-oido.ts` y su prueba `lo-que-queda.test.ts`). Lo demás es `duet/asesor-queda/`.
 La hizo Claude y la midió Claude, con jueces de Claude: **esto no la certifica; falta la medición de la casa.**
 
 ## Veredicto
@@ -12,19 +13,19 @@ La hizo Claude y la midió Claude, con jueces de Claude: **esto no la certifica;
 |---|---:|---:|---:|---:|---:|---:|
 | Libro 1, personas nuevas | 41 | **20** | 763 | **792** | 0 de 29 | **29** |
 | Libro 1, preguntas viejas | 56 | **39** | 705 | **734** | 0 de 29 | **29** |
-| Libro 2, personas nuevas | 58 | **50** | 593 | **660** | 0 de 67 | **67** |
+| Libro 2, personas nuevas | 58 | **50** | 567 | **634** | 0 de 67 | **67** |
 | Libro 2, preguntas viejas | 32 | **3** | 747 | **778** | 0 de 31 | **31** |
 | Libro 3 | 86 | **61** | 589 | **610** | 0 de 21 | **21** |
 | Libro 4 | 10 | 10 | 626 | **628** | 15 de 17 | **17** |
 
-«Antes» es `e5c5208`. Libro 5, conversaciones, mezclado, superficie y adversario: ningún veredicto cambia.
+«Antes» es `857ca86`; «ahora» es esta rama. Son 1,000 preguntas por libro. Libro 5, conversaciones, mezclado, superficie y adversario: ningún veredicto cambia.
 
-**Aviso que va con el veredicto:** 27 filas de los bancos de la casa pasan de bien a mal porque esperan la cifra de antes de la ley 43. No las toqué. Ver «Bancos de la casa».
+**Aviso que va con el veredicto:** 27 filas de los bancos de la casa pasan de bien a mal; 26 porque esperan la cifra de antes de la ley 43. No las toqué. Una por una en `FILAS-DE-LA-CASA.md`.
 
 ## Antes y ahora (libro 2, dólares, diciembre)
 
 - Antes, según cómo se preguntara: «-$3.58» o «-$53.58» por el mismo mes; y «cuánto nos queda para terminar diciembre» recibía otra respuesta.
-- Ahora, siempre: «Te quedan $96.42 para terminar el mes. Entraron $960 y salieron $809.48 y C$150: la resta del mes va en $146.42, y ya le quité $50 de pagos que faltan este mes (Visa Oro, $35; Mastercard, $15). No resté lo que moviste a tu ahorro ($150): sigue siendo tuyo. Central cuenta distinto y marca -$53.58. Calculado con todo convertido a dólares.»
+- Ahora, siempre: «Te quedan $96.42 para terminar el mes. Entraron $960 y salieron $809.48 y C$150 (en total, convertido a dólares, $813.58): la resta del mes va en $146.42, y ya le quité $50 de pagos que faltan este mes (Visa Oro, $35; Mastercard, $15). No resté lo que moviste a tu ahorro ($150): sigue siendo tuyo. Central cuenta distinto y marca -$53.58.»
 - El mes cerrado: «me quedó» decía $244.87 y «me sobró» $394.87 por el mismo noviembre. Ahora las dos dicen $394.87.
 
 ## Causas: eran dos
@@ -44,7 +45,14 @@ La cuenta: lo que entró, menos lo que salió (sin lo apartado a lo propio), men
 
 ## Leyes usadas
 
-43, 12, 18, 10, 9, 41 (cada parte en su moneda) y la del 2 de enero (la cifra calculada entre monedas lo dice; sale una sola vez, por el mecanismo de `e5c5208`).
+43, 12, 18, 10, 9 y 41 (cada parte en su moneda; la suma de las dos, convertida y con su nombre).
+
+## Cuando entre la moneda calculada
+
+Lo probé juntando `e5c5208` a esta rama: se junta sin choques, 0 errores de tipos, 45 de 45 pruebas propias (9 de esta cura, 36 de la moneda).
+- **Qué cambia:** la respuesta gana una frase al final, una sola vez: «Calculado con todo convertido a dólares.» Ninguna cifra de «lo que me queda» cambia.
+- **Mientras no entre:** la suma entre monedas sí dice que está convertida, pero la cifra principal («Te quedan $96.42») no lo dice por sí misma. La ley del 2 de enero queda cumplida a medias en esta respuesta hasta ese día.
+- **Las mismas medidas con ella dentro:** las mismas 179 a bien, 0 perdidas, las mismas 27 filas, las mismas pruebas de la casa.
 
 ## Decide Oscar
 
@@ -63,13 +71,13 @@ La ley 43 dice que lo apartado no sale de «lo que me queda». Central todavía 
 - mal → consulta: 0.
 - mal → otra clase mala: 9.
   - Libro 1 viejo, p03-h054 y p08-h070, «y el mes pasado»: ahora el juez las cuenta falsas. Dicen C$7,818.37, que es lo que da la ley 43; el juez solo conoce C$6,318.37, la cifra de antes de la ley. **No cambié el juez.**
-  - Libro 2 nuevo, q07-b2h071, «y cuanto gasto normalmente al mes pues»: de promedio sin aviso a sin cifra. La pregunta anterior antes quedaba muda y ahora contesta, y el hilo lee «pues» como continuación. El mismo fallo ya existía en la app viva tras «cuánto me queda este mes».
+  - Libro 2 nuevo, q07-b2h071, «y cuanto gasto normalmente al mes pues»: de «promedio sin decir que va convertido» a sin cifra. La pregunta anterior antes quedaba muda y ahora contesta, y el hilo lee «pues» como continuación. El mismo fallo ya existía en la app viva tras «cuánto me queda este mes».
   - Libro 3, 6 filas de «y el mes pasado»: de cifra falsa a otra pregunta.
 - Turnos de otra intención cuyo texto cambia: 28. Casi todos son «y el mes pasado», con la cuenta nueva.
 
 ## Pronóstico contra resultado
 
-Sellado antes de curar (`PRONOSTICO.md`, `ciegas/SELLO.txt`). Se subió en el commit `7366870`; al poner la rama encima de `e5c5208` ese commit pasó a ser `ed7b2cb7`, con el mismo contenido.
+Sellado antes de curar (`PRONOSTICO.md`, `ciegas/SELLO.txt`). Se subió en el commit `7366870` antes de curar; al cambiar la base de la rama ese commit pasó a ser `c15774bf`, con el mismo contenido.
 
 | medida | pronóstico | banda | resultado | |
 |---|---:|---|---:|---|
@@ -94,20 +102,21 @@ Las 194 preguntas de los libros las miré al curar: su 100 % **no es ciego**. El
 
 - Queda: de 0 a **86 de 90**. Las 4 que fallan, en los dos libros: «cuánta plata tengo todavía para {mes}» contesta el total; «how much can I still count on till the month ends», nada. No las curé.
 - Vecinas: **0 robadas de nuevo**. 10 de 80 ya recibían la queda del mes por error y la siguen recibiendo: «para terminar de pagar el carro», «si gasto 50…», «por cobrar este mes» y «en la card this month» en los dos libros, y las dos del salario en el libro 2. El juez marca 2 más («food budget») que están bien contestadas: su regla lee «You have» de más.
-- Después de leerlas cambié una línea del motor (la fuente que cita «¿de dónde sale?»). Volví a correrlas: las 170 salidas son idénticas.
+- Después de leerlas cambié tres cosas: la fuente que cita «¿de dónde sale?», cómo se nombra una salida negativa a lo propio, y el paso a `857ca86`, que añade la suma convertida a la frase. Volví a correrlas: los mismos 86 y las mismas 10. Esa segunda vuelta ya no es ciega.
 
 ## Pruebas y bancos de la casa
 
 - `test:faro`: 5,215 bien y 36 mal, antes y ahora, **las mismas por nombre**.
-- Bancos de construcción (114 que corren; otros 19 no corren en ninguno de los dos árboles porque falta su libro): de 2,348 a 2,321 bien de 2,569. Las **27 filas** están en `bancos-que-cambian.txt`, sin tocar:
-  - 26 esperan la cifra con lo apartado restado. Ejemplo, LF-01: espera $530.01 con $100 apartados; ahora la resta del mes es $630.01 y quedan $580.02. Son 16 de `left`, 3 de `left-formas`, 2 de `how`, 2 de `canon-e` y una de `canon-c`, `regla` y `spend`.
-  - Entre esas 26, LFF-07 espera además el total de todo lo tuyo ($830.01), que esta respuesta ya no dice: es otra pregunta (ley 32).
-  - La otra, PQF-11, «¿y eso de dónde sale?»: espera la resta del mes como pieza. Ahora las piezas son las que suman la cifra: entró, salió, pagos que faltan, queda.
+- Bancos de construcción (114 que corren; otros 19 no corren en ninguno de los dos árboles porque falta su libro): de 2,348 a 2,321 bien de 2,569. Las **27 filas** están una por una, con su ley, en `FILAS-DE-LA-CASA.md`.
+  - 26 las mueve la ley 43: esperan la cifra con lo apartado restado. Ejemplo, LF-01: espera $530.01 con $100 apartados; ahora la resta del mes es $630.01 y quedan $580.02. Una de ellas, LFF-07, espera además el total de todo lo tuyo.
+  - 1, PQF-11, no la mueve ninguna ley: las piezas de «¿de dónde sale?» ahora son las que suman la cifra.
 - 6,000 frases de los bancos de la casa sobre el libro 2: cambian 50 textos, todos de esta pregunta o de su mes pasado, salvo uno: «out of 260: 100 for mom, 90 for Alvin and what's left for me», que ya recibía la queda por error y ahora la recibe con la cifra nueva.
 - Tipos: 0 errores desde `ask2.ts`.
 
 ## No verificado, y lo que sigue con la cuenta vieja
 
+- La 1.3.1187: no está en el remoto que alcanzo (`source` sigue en 76231ae, 1.3.1186). No comprobé que la rama componga sobre ella.
+- El tiempo de respuesta: no lo medí.
 - No vi la app en pantalla ni corrí el modelo descargable.
 - «¿Cómo voy?», «¿con cuánto cerré noviembre?», la fecha con día, la proyección del año, «¿me alcanza?» y los supuestos siguen restando lo apartado.
 - En inglés, «and last month» tras la pregunta contesta el gasto.
