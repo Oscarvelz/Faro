@@ -85,6 +85,7 @@ Apagarlo es revertir efe063e: ningún otro commit toca `src/` después de e5c520
 ## 4. Con qué se junta
 
 - **Con `duet/asesor-queda-v1` (f15e63f):** junta sin choques. Con las dos juntas, las pruebas de la casa dan 5,215 bien y 36 mal, las mismas por nombre; las propias de las tres piezas, 45 de 45; votos de más, 0 en los 644 turnos de los bancos. No corrí los libros con las dos juntas.
+- **Con `duet/central-queda-v1` (b59916b), que corrige a f15e63f:** junta sin choques. Las pruebas de la casa dan 5,204 bien y 47 mal, las mismas por nombre que b59916b sola; las propias de las cuatro piezas, 51 de 51; votos de más, 0 en 258 turnos. No corrí los libros.
 - **Con la 1.3.1188 (`source` en 22a7380):** la casa ya integró ahí la moneda asentada, con el mismo `ask2.ts` de 857ca86. Juntar la rama entera choca, porque la asentada llegaría dos veces. La pieza calculada sola entra limpia así:
   `git diff 857ca86 efe063e -- src | git apply --index`
   Comprobado en un clon: 5,220 bien y 31 mal en las pruebas de la casa, las mismas por nombre que la 1.3.1188 sola; las propias, 36 de 36. No corrí ahí los libros ni los bancos.
@@ -118,7 +119,7 @@ Del arreglo (`PRONOSTICO.md`, tercera parte; no era ciego, ya lo había medido e
 
 ## Qué trae la pieza calculada sola, desde 857ca86
 
-- **7 commits:** 007b0af, e5c5208, a140600, 2767dc5, 38cd074, efe063e y el de este informe.
+- **8 commits:** 007b0af, e5c5208, a140600, 2767dc5, 38cd074, efe063e, ca34f88 y el último, que solo cambia este informe.
 - **Archivos de `src/` que ya existían: 2.** `ask2.ts` y `moneda-asentada.ts`. Nuevos: 2, `moneda-calculada.ts` y su prueba.
 - **Fuera de `src/`:** solo la carpeta `duet/asesor-moneda/`.
 
