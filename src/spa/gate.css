@@ -212,3 +212,7 @@
 }
 .gate-keep { display: flex; align-items: center; gap: 10px; padding: 2px 4px; font-size: 0.9rem; font-weight: 600; color: var(--ink-2); cursor: pointer; user-select: none; }
 .gate-keep input { width: 1.15rem; height: 1.15rem; margin: 0; flex: none; accent-color: var(--gold); cursor: pointer; }
+
+/* El candado de la vuelta: Faro sigue vivo debajo, sin verse ni tocarse, con todo como se dejó. */
+#faro-lock { position: fixed; inset: 0; z-index: 2147483000; overflow: hidden auto; overscroll-behavior: contain; background: #060a12; }
+html[data-locked] body > :not(#faro-lock) { opacity: 0 !important; pointer-events: none !important; }

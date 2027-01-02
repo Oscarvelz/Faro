@@ -17,7 +17,7 @@ import { advicePrints, readStoredGoals, wake, type WakeLog, type WakeResult } fr
 import { applyTemplate, birthChoiceStructure, createInitial, isLedger, isLedgerDeep, makeNamer, moveNamed, withRemesas, withSeguroDeVida } from "@/lib/faro/defaults";
 import { announcedAbsent, apartDecision, browserPackStorage, listQuarantine, localWorkVerdict, packLedgerOk, packText, quarantinePack, readQuarantine, stampWritten, storedRevision, tabConflictOutcome, tabVerdict, type QuarantineEntry } from "@/lib/faro/packguard";
 import { applyDeviceLayer, deviceSectionOf, snapshotDeviceLayer } from "@/lib/faro/devicelayer";
-import { bootPlace, isMainSection, lastMainPlace, readPlace, writePlace } from "@/lib/faro/navplace";
+import { bootPlace, clearVuelta, isMainSection, lastMainPlace, readPlace, readVuelta, writePlace, writeVuelta, type Vuelta } from "@/lib/faro/navplace";
 import { guardPanelExit, hasPanelExit } from "@/lib/faro/panel-exit";
 import { guardEditorExit, hasEditorExit } from "@/lib/faro/editor-exit";
 import { markTornFlows } from "@/lib/faro/flow-park";
@@ -93,6 +93,10 @@ function withDeviceCobros(ledger: LedgerState): { ledger: LedgerState; moved: nu
 }
 
 type Notice = string;
+
+/** ¿Esta página es la misma visita que vuelve (recarga, o la app que el teléfono mató en segundo plano)? El historial
+ *  sobrevive a las dos; al cerrar Faro del todo nace vacío. Se mira al cargar, antes de que nadie escriba en él. */
+const CAME_BACK = typeof history !== "undefined" && history.state != null;
 
 type UiState = {
   section: SectionId;
@@ -484,6 +488,8 @@ export function FaroProvider({ userId, children }: { userId: string; children: R
   useEffect(() => { setConfirmTyped(""); }, [confirmState]);
   const [depthStore] = useState(createDepthStore);
   const setDepth = depthStore.set;
+  const [vuelta] = useState<Vuelta | null>(() => (CAME_BACK ? readVuelta(browserPackStorage(), userId, Date.now()) : null));
+  useEffect(() => { clearVuelta(browserPackStorage(), userId); }, [userId]); // vale una sola vez
   const [ui, setUiState] = useState<UiState>(() => {
     const d = now();
     const base: UiState = {
@@ -529,6 +535,7 @@ export function FaroProvider({ userId, children }: { userId: string; children: R
         base.month = d.getMonth() + 1;
       }
     }
+    if (vuelta) { base.section = vuelta.section; base.year = vuelta.year; base.month = vuelta.month; base.vault = vuelta.vault; }
     return base;
   });
   // El lugar se escribe al navegar: cada cambio de página, mes o pestaña de Bóveda queda
@@ -760,6 +767,16 @@ export function FaroProvider({ userId, children }: { userId: string; children: R
       };
       requestAnimationFrame(tick);
     };
+    // Salir a otra app deja apuntado el punto exacto; volver a una app que el teléfono mató regresa a él.
+    const leave = () => {
+      const u = uiRef.current;
+      writeVuelta(browserPackStorage(), userId, { section: u.section, year: u.year, month: u.month, vault: u.vault, y: readY(), at: Date.now() });
+    };
+    const onLeave = () => { if (document.visibilityState === "hidden") leave(); };
+    document.addEventListener("visibilitychange", onLeave);
+    window.addEventListener("pagehide", leave);
+    const onShell = () => { if (vuelta?.y) restore(vuelta.y); };
+    window.addEventListener("faro:shell-ready", onShell, { once: true });
     window.addEventListener("wheel", stopRestore, { passive: true });
     window.addEventListener("touchstart", stopRestore, { passive: true });
     const onPop = () => {
@@ -842,6 +859,9 @@ export function FaroProvider({ userId, children }: { userId: string; children: R
       live.__faroProviderLive = Math.max(0, (live.__faroProviderLive ?? 1) - 1);
       window.removeEventListener("popstate", onPop);
       window.removeEventListener("faro-root-back", onRootBack);
+      document.removeEventListener("visibilitychange", onLeave);
+      window.removeEventListener("pagehide", leave);
+      window.removeEventListener("faro:shell-ready", onShell);
       window.removeEventListener("wheel", stopRestore);
       window.removeEventListener("touchstart", stopRestore);
     };

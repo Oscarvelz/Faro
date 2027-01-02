@@ -348,7 +348,7 @@ function installBack(n: FaroNativeBridge) {
     // their own (sign-in, lock, boot), where Back still means leave at once. (The provider used
     // to announce its root branch with a "faro-back-at-root" event; it opens the confirm itself
     // now, so that announcement is gone.)
-    if (w.__faroProviderLive) { window.dispatchEvent(new Event("faro-root-back")); return; }
+    if (w.__faroProviderLive && !document.documentElement.dataset.locked) { window.dispatchEvent(new Event("faro-root-back")); return; }
     try { n.atRoot(en() ? "Press back again to close Faro" : "Pulsa atrás otra vez para salir"); } catch { /* ignore */ }
   };
   // Count every completed history step. Faro's layers stop popstate from reaching later listeners, so the count also
@@ -360,7 +360,7 @@ function installBack(n: FaroNativeBridge) {
   nav?.addEventListener?.("currententrychange", step);
   w.FaroBack = () => {
     // Sign-in, lock and boot screens have no Faro history of their own: Back there means leave.
-    if (!w.__faroProviderLive) { root(); return "root"; }
+    if (!w.__faroProviderLive || document.documentElement.dataset.locked) { root(); return "root"; }
     const before = steps;
     history.back();
     // At the very first history entry there is nothing to go back to and nothing moves: that is the root too.

@@ -119,6 +119,35 @@ export function bootPlace(place: NavPlace | null): NavPlace | null {
   return lastMainPlace([place]) ?? { ...place, section: "desk" };
 }
 
+/**
+ * LA VUELTA (Oscar, 2027-01-02: «si dejo Faro y me voy a otra app se pierde lo que estaba
+ * haciendo y me manda a Central»). Salir a otra aplicación no es cerrar Faro. Si al volver
+ * el teléfono había matado la app, o una actualización la recargó, se regresa al punto
+ * exacto: también Ajustes, el mes que se miraba y la altura de la página. La ley del
+ * arranque sigue intacta para quien cierra Faro del todo: el llamador solo lee la vuelta
+ * cuando el navegador conserva el historial de la visita (un cierre completo lo pierde).
+ */
+export interface Vuelta extends NavPlace { y: number; at: number }
+export const VUELTA_MS = 12 * 60 * 60_000;
+export const vueltaKeyOf = (uid: string): string => `faro.vuelta.${uid}`;
+export function writeVuelta(store: PackStorage, uid: string, v: Vuelta): void {
+  const place = validPlace(v);
+  if (!place) return;
+  try { store.setItem(vueltaKeyOf(uid), JSON.stringify({ ...place, y: Math.max(0, Math.round(v.y) || 0), at: v.at })); } catch { /* ignore */ }
+}
+export function readVuelta(store: PackStorage, uid: string, now: number): Vuelta | null {
+  try {
+    const raw = JSON.parse(store.getItem(vueltaKeyOf(uid)) ?? "null") as Partial<Vuelta> | null;
+    const place = validPlace(raw);
+    if (!place || typeof raw?.at !== "number" || typeof raw.y !== "number" || !(raw.y >= 0)) return null;
+    if (raw.at > now + 60_000 || now - raw.at > VUELTA_MS) return null;
+    return { ...place, y: raw.y, at: raw.at };
+  } catch { return null; }
+}
+export function clearVuelta(store: PackStorage, uid: string): void {
+  try { store.removeItem(vueltaKeyOf(uid)); } catch { /* ignore */ }
+}
+
 /** Borra el lugar del dueño (la salida explícita: el próximo arranque aterriza por defecto). */
 export function clearPlace(store: PackStorage, uid: string): void {
   try { store.removeItem(placeKeyOf(uid)); } catch { /* ignore */ }
