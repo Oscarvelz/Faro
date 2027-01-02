@@ -37665,7 +37665,9 @@ function loQueQueda(c: Ctx, key: string): LoQueQueda {
    * archivada bajo ahorros (un interés) sí entró. */
   const saca = (l: Line) => !isOut(l) && propio(l) && /^(traslado|transfer)$/.test(l.concept.trim().toLowerCase());
   const entran = ls.filter((l) => !isOut(l) && !saca(l)), salen = ls.filter((l) => isOut(l) && !propio(l));
-  const aparta = ls.filter((l) => isOut(l) && propio(l) && l.amountMinor !== 0), sacan = ls.filter(saca);
+  /* Una salida a lo propio en negativo también es sacar: se dice en positivo. */
+  const aparta = ls.filter((l) => isOut(l) && propio(l) && l.amountMinor > 0);
+  const sacan = [...ls.filter(saca), ...ls.filter((l) => isOut(l) && propio(l) && l.amountMinor < 0).map((l) => ({ ...l, amountMinor: -l.amountMinor }))];
   const entro = suma(entran), salio = suma(salen), apartado = suma(aparta), sacado = suma(sacan);
   const cuotas = cuotasSinPagar(c, key), sumaCuotas = cuotas.reduce((a, q) => a + q.cuota, 0);
   return {

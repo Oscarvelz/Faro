@@ -1,0 +1,27 @@
+CC-31 [vecina→total]: es: familia bien pero faltan cifras $450.01 · en: familia bien pero faltan cifras $450.01
+CE-16 [vecina→total]: es: familia bien pero faltan cifras $450.01 · en: familia bien pero faltan cifras $450.01
+CE-21 [vecina→total]: es: familia bien pero faltan cifras $450.01 · en: familia bien pero faltan cifras $450.01
+HW-19 [vecina→total]: es: familia bien pero faltan cifras $530.01 · en: familia bien pero faltan cifras $530.01
+HW-20 [vecina→total]: es: familia bien pero faltan cifras $530.01 · en: familia bien pero faltan cifras $530.01
+LF-01 [responde→total]: es: familia bien pero faltan cifras $530.01 · en: familia bien pero faltan cifras $530.01
+LF-02 [responde→total]: es: familia bien pero faltan cifras $530.01 · en: familia bien pero faltan cifras $530.01
+LF-03 [responde→total]: es: familia bien pero faltan cifras $530.01 · en: familia bien pero faltan cifras $530.01
+LF-04 [responde→total]: es: familia bien pero faltan cifras $530.01 · en: familia bien pero faltan cifras $530.01
+LF-05 [responde→total]: es: familia bien pero faltan cifras $530.01 · en: familia bien pero faltan cifras $530.01
+LF-06 [responde→total]: es: familia bien pero faltan cifras $530.01 · en: familia bien pero faltan cifras $530.01
+LF-07 [responde→total]: es: familia bien pero faltan cifras $530.01 · en: familia bien pero faltan cifras $530.01
+LF-08 [responde→total]: es: familia bien pero faltan cifras $530.01 · en: familia bien pero faltan cifras $530.01
+LF-09 [responde→total]: es: familia bien pero faltan cifras $530.01 · en: familia bien pero faltan cifras $530.01
+LF-10 [responde→total]: es: familia bien pero faltan cifras $530.01 · en: familia bien pero faltan cifras $530.01
+LF-11 [responde→total]: es: familia bien pero faltan cifras $530.01 · en: familia bien pero faltan cifras $530.01
+LF-12 [responde→total]: es: familia bien pero faltan cifras $530.01 · en: familia bien pero faltan cifras $530.01
+LF-13 [responde→total]: es: familia bien pero faltan cifras $530.01 · en: familia bien pero faltan cifras $530.01
+LF-14 [responde→total]: es: familia bien pero faltan cifras $530.01 · en: familia bien pero faltan cifras $530.01
+LF-15 [responde→total]: es: familia bien pero faltan cifras $530.01 · en: familia bien pero faltan cifras $530.01
+LF-30 [responde→total]: es: familia bien pero faltan cifras $1,150, $350 · en: familia bien pero faltan cifras $1,150, $350
+LFF-04 [responde→total]: es: familia bien pero faltan cifras $530.01 · en: familia bien pero faltan cifras $530.01
+LFF-07 [responde→total]: es: familia bien pero faltan cifras $530.01, $969.99, $830.01 · en: familia bien pero faltan cifras $530.01, $969.99, $830.01
+LFF-08 [responde→total]: es: familia bien pero faltan cifras $1,150, $350 · en: familia bien pero faltan cifras $1,150, $350
+PQF-11 [responde→porque]: es: familia bien pero faltan cifras $290.01 · en: familia bien pero faltan cifras $290.01
+RG-17 [vecina→total]: es: familia bien pero faltan cifras $400 · en: familia bien pero faltan cifras $400
+SP-22 [vecina→total]: es: familia bien pero faltan cifras $530.01 · en: familia bien pero faltan cifras $530.01
