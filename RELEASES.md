@@ -14730,3 +14730,114 @@ anotar sin conexión, formulario
 a medias tras la huella, vuelta
 desde Ajustes tras otra app
 pesada).
+
+## 1.3.1188 · 2027-01-02
+
+LA MONEDA ASENTADA ENTERA
+(Duet, rama
+duet/asesor-moneda-v1;
+juzgada por la casa en el
+relevo, INFORME-JUICIO del
+2027-01-02, e integrada por
+Canon en su turno de cola).
+
+La ley 41 en todas las
+puertas de pregunta, no solo
+en las familias curadas una a
+una: cada cifra anotada sale
+primero en la moneda en que
+se anotó, y la convertida va
+además, con su nombre, en los
+dos idiomas (gasto, ingreso,
+deudas, tarjetas, préstamos,
+ahorros, remesas,
+vencimientos, comparaciones,
+rankings, seguimientos). De
+paso cura una cifra falsa que
+el vivo servía hoy: en 13
+turnos del libro adversario
+una deuda de $500 salía como
+«te faltan C$500»; ahora dice
+$500. La medida del juicio,
+en vivo contra vivo: la
+familia A3 no cambia en 197
+turnos, el libro adversario
+entero cambia en 17 de 1.000
+(todos de la deuda de Tío
+Rafa, todos a la forma de la
+ley), la sonda de PAGAR_CON
+en 2 (los mismos), el juez
+BIEN 743 a 744 con los falsos
+iguales, la cerca de moneda 8
+de 8 y las 16 pruebas propias
+de la pieza en verde. La casa
+hizo sus enmiendas al
+integrar: persona.test.ts
+clavaba la cifra solo
+convertida que la ley 41
+declara falsa y ahora espera
+la forma de la ley, con su
+ENMIENDA fechada; las cercas
+que clavaban la forma vieja
+del total (servido solo
+convertido) en desglose,
+exclusión, porcentaje-parte,
+armonía-parte, mixta,
+huecos, manos, hilo-t1,
+sucesor3, devolución y
+devolución-corte4 esperan
+ahora la forma de la ley, con
+sus valores intactos y su
+ENMIENDA fechada en cada
+archivo; el censo de la
+ola 12 enumera las caras y
+agregadores nuevos de la
+pieza (puertaComoVoy asentado
+y monedaPedidaAnswer),
+clasifica fijosRespuesta,
+retira dos caras muertas que
+la pieza dejó (resumen y
+queda leen ahora por moneda)
+y clasifica la ruta drain del
+widget que la 1187 trajo; y
+el pin de captura385 se
+re-fijó a la 1.3.1187, cuya
+grande nació sin re-fijarlo,
+como la 1147 en la 1148. El
+censo de agregadores sigue
+nombrando cycleLines, de
+budgets.ts, anterior a esta
+pieza, y el de escritores la
+entrada muerta run#1 de
+screens, también anterior:
+quedan como estaban, fuera
+de esta pieza. La moneda
+calculada NO entra en esta
+versión: es pieza separada,
+detrás de las dos medidas que
+su propia mano declara
+pendientes (el tiempo en el
+teléfono y el contador de
+votos con el modelo cargado),
+asentadas en el tablero del
+relevo con esa espera
+nombrada. Esperas que esta
+pieza deja nombradas, del
+juicio: el aviso de mes
+parcial de la ley 8 que 23
+turnos del libro 3 dejan al
+aire al salir la conversión,
+y el «if I buy a 300 dollar
+phone» que en un libro en
+córdobas toma C$300; cada una
+entra con su pieza o su
+espera declarada.
+
+- Corrida entera de Canon:
+  8.130 pruebas, 6 fallos (el
+  conjunto parado menos el
+  brazo C de rutas delegadas,
+  que la clasificación de
+  drain de esta misma pieza
+  dejó en verde), tipos en
+  cero.
