@@ -14540,3 +14540,63 @@ las reescrituras propuestas
 entregadas a Oscar; cuando él
 las falle, la ola sale como
 1.3.1185 por esa línea.
+
+## 1.3.1185 · 2027-01-01
+
+LAS AYUDAS DE AHORROS, EN
+LLANO (publicada por la línea
+de Presentaciones/Estructura
+con el protocolo, sobre la
+1.3.1184; la entrada la
+escribe Canon al integrar).
+
+La ola de la auditoría de
+ayudas que Oscar aprobó
+(«Sí. Dales pasada al manual
+y las ayuditas. De ser
+necesario solamente.»): las
+siete tarjetas «De dónde
+sale» reescritas en llano en
+los dos idiomas (Cuentas,
+Fondos aparte, Lo guardado
+sencillo, Libre por cuenta,
+el Apartado del mes en sus
+dos variantes y la tarjeta
+del cálculo del apartado),
+fuera la familia retirada
+(«vive sobre tu saldo»,
+«nombre puesto», «una sola
+vez»); las fórmulas de partes
+de Cuentas y Fondos aparte se
+leen como suma con resultado,
+y la de Libre muestra la
+resta entera; la etiqueta
+visible de la cuenta «Ya
+tiene nombre» pasa a
+«Apartado», decisión de su
+línea bajo el «de ser
+necesario» de Oscar y
+reportada a él como tal, con
+ENMIENDA 1.3.1185 en las
+cercas de totales289 y
+cuentas328; y la pasada al
+Manual y las ayuditas solo
+donde era necesario (temas
+ahorros-banda, la bolsa,
+Cuentas, Emergencia, el
+colchón y el consejo de la
+meta). Integración de Canon:
+los 7 archivos de su commit
+de source (10a738c) adoptados
+tal cual, y el dist
+reconstruido en esta caja es
+byte a byte el publicado
+(JS 26c0ae7c, CSS 1f7990ce).
+Espera declarada de su línea,
+sin tocar: los pies de foto
+del guion de la presentación
+aún dicen «ya tiene nombre»
+en tres escenas; no entraron
+en la orden y quedan
+nombrados para cuando Oscar
+lo pida.
