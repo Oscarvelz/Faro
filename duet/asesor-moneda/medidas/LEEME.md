@@ -5,7 +5,7 @@ Motor medido: el de e5c5208. «Antes» es el mismo motor con la segunda vuelta a
 
 ## Veredicto
 
-- **Tiempo: medido en esta máquina, falta tu teléfono.** 1.77 veces, de 1.72 a 1.80 en cinco corridas.
+- **Tiempo: medido en las dos partes.** En esta máquina, 1.77 veces, de 1.72 a 1.80 en cinco corridas. En el teléfono de Oscar, 1.68 veces (88 a 147 ms), en una sola corrida y sin las cabezas.
 - **Votos: salió mal.** La segunda vuelta cuenta de más: OÍDO +77 % y FAMILIA +74 % en los siete libros con dos monedas. Ninguna respuesta cambia por eso; lo que se infla es el contador.
 - **Propuesta, sin aplicar:** `propuesta-un-voto.patch` deja los votos de más en 0 y no cambia ninguna de las 10,639 salidas de mis corridas. Espera la palabra de Oscar.
 
@@ -26,14 +26,28 @@ Se mide la respuesta del motor, no el dibujo en la pantalla ni la primera respue
 
 ### En un teléfono
 
-**No hay medida de teléfono todavía, ni una aproximación.** Frenar esta CPU solo multiplicaría los milisegundos por el freno que yo eligiera, así que no lo hice.
-`telefono/index.html` corre la misma medida (`mide.mjs`) dentro de Chrome, con el mismo motor y el libro inventado. Es otra página: no abre Faro ni puede leer sus datos. No lleva las cabezas, que aquí no movieron la razón.
+Oscar la corrió en su teléfono el 2 de enero de 2027 y pegó este resultado en el chat. Va textual:
+
+> Faro, tiempo del Asesor en el teléfono. Dos monedas: 88 ms → 147 ms, 1,68 veces; la más lenta 202 ms. Una moneda: 130 ms → 131 ms, 1,01 veces. Linux; Android 10; K; wv; Chrome 159; 8 núcleos.
+
+Cómo leerlo:
+
+- **Es una sola corrida**, con 4 vueltas por frase en dos monedas y 2 en una. No hay dispersión entre corridas: no sé cuánto cambiaría al repetirla.
+- **Sin las cabezas.** La página no las lleva.
+- **Corrió en una vista web dentro de una app** («wv»), no en Chrome abierto aparte.
+- **«Android 10; K» es el texto genérico que da Chrome.** No dice ni la versión ni el modelo del teléfono, así que aquí no se afirman.
+- **Las dos filas no se comparan entre sí en milisegundos.** El libro de una moneda se mide después del otro, y salió más lento (130 contra 88 ms) sin que yo sepa por qué. La razón sí se sostiene, porque cada frase se mide con y sin aviso por turnos.
+- **No hubo pronóstico para el teléfono.** El de `PRONOSTICO.md` era para esta máquina.
+
+`telefono/index.html` corre la misma medida (`mide.mjs`) dentro del navegador, con el mismo motor y el libro inventado. Es otra página: no abre Faro ni puede leer sus datos. No lleva las cabezas, que aquí no movieron la razón.
+
+Para repetirla:
 
 1. Abrir la página en el Chrome del Android, tocar **Medir** y dejar la pantalla encendida unos dos minutos.
 2. Tocar **Copiar** y pegar el resultado en el chat.
 
 La casa puede armarla desde el clon: `node duet/asesor-moneda/medidas/telefono/arma.mjs` (usa el esbuild de la app, o `ESBUILD=ruta`) escribe `telefono/motor.js`, y luego se abre `index.html`.
-La probé en un navegador simulado (jsdom), donde corrió entera y dio 1.73. No la abrí en un navegador de verdad.
+La probé en un navegador simulado (jsdom), donde corrió entera y dio 1.73. Yo no la abrí en un navegador de verdad; la corrida de Oscar es la única.
 
 ## 2. Votos
 
@@ -87,4 +101,4 @@ Se aplica con `git apply duet/asesor-moneda/medidas/propuesta-un-voto.patch`.
 
 ## Lo que no verifiqué
 
-Un teléfono, la página en un navegador real, la app en pantalla y la mente descargable. La casa no ha repetido ninguna de estas medidas.
+El teléfono con las cabezas cargadas, una segunda corrida en él, Chrome abierto aparte, la app en pantalla y la mente descargable. La casa no ha repetido ninguna de estas medidas.
