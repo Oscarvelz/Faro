@@ -81,17 +81,18 @@ export function quedaFigure(state: LedgerState, key: string, lang: Lang, today: 
   const summary = summarize(state, key, lang);
   const { display, rateE4 } = state.settings;
   const vivas = monthLines(state, key).filter((l) => l.active && !l.rest && !l.archived);
-  let apartado = 0, sacado = 0;
+  let entro = 0, salio = 0, apartado = 0, sacado = 0;
   const propio = { apartado: {} as Asentado, sacado: {} as Asentado };
   for (const l of vivas) {
-    if (l.xfer || roleOf(state.structure, l.categoryId) !== "savings") continue;
+    if (l.xfer) continue; // una transferencia no entra ni sale
     const saca = esSacado(state.structure, l);
-    if (l.kind.startsWith("income") && !saca) continue; // un interés archivado bajo ahorros sí entró
+    if (l.kind.startsWith("income") && !saca) { entro += inView(l, display, rateE4); continue; } // también un interés archivado bajo ahorros
+    if (!saca && roleOf(state.structure, l.categoryId) !== "savings") { salio += inView(l, display, rateE4); continue; }
     // Una salida a lo propio en negativo también es sacar: se dice en positivo.
     if (saca || l.amountMinor < 0) { sacado += Math.abs(inView(l, display, rateE4)); sumarAsentado(propio.sacado, l.currency, Math.abs(l.amountMinor)); }
     else { apartado += inView(l, display, rateE4); sumarAsentado(propio.apartado, l.currency, l.amountMinor); }
   }
-  const salio = summary.spend, entro = summary.income, base = entro - salio;
+  const base = entro - salio;
   const currentKey = today.slice(0, 7);
   const cuotas = key <= currentKey ? cuotasSinPagar(state, key, today) : [];
   const sumaCuotas = cuotas.reduce((acc, q) => acc + q.cuota, 0);
