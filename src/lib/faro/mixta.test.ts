@@ -51,11 +51,11 @@ test("el relato mixto: borradores enteros y la pregunta contestada en el eco", (
   assert.equal(r.drafts.length, 2);
   assert.deepEqual(r.drafts.map((d: any) => [d.concept, d.amountMinor]), [["Despensa", 23000], ["Gasolina", 9500]]);
   /* la cifra del libro asentado (sin los actos): 3.149,44 */
-  assert.match(r.echo, /gastaste \$3,149\.44/);
+  assert.match(r.echo, /gastaste \$2,649\.44 y C\$18,312\.15/); // forma de la ley 41 (ENMIENDA DE CANON 1.3.1188)
   /* los actos nombrados aparte, por confirmar */
   assert.match(r.echo, /Aparte, me dictaste 2 movimientos por \$325 \(Despensa, Gasolina\) que están por confirmar: no entran en esa cifra\./);
   /* y la respuesta contando los que acabas de dictar */
-  assert.match(r.echo, /Contando los que acabas de dictar: En este mes gastaste \$3,474\.44/);
+  assert.match(r.echo, /Contando los que acabas de dictar: En este mes gastaste \$2,974\.44 y C\$18,312\.15 \(34 gastos\)\. En total, convertido a dólares con la tasa de tu libro \(36\.6243 córdobas por dólar\), son \$3,474\.44/); // forma de la ley 41 (ENMIENDA DE CANON 1.3.1188)
   assert.match(r.echo, /¿Lo asiento así\?/);
 });
 
@@ -76,7 +76,7 @@ test("la pregunta en medio y la pegada componen igual", () => {
     const r: any = parseRelato(s, KEY_PRUEBA, "es", names(s), q, HOY_PRUEBA);
     assert.equal(r.kind, "drafts", q);
     assert.equal(r.drafts.length, 2, q);
-    assert.match(r.echo, /gastaste \$3,149\.44/, q);
+    assert.match(r.echo, /gastaste \$2,649\.44 y C\$18,312\.15/, q); // forma de la ley 41 (ENMIENDA 1.3.1188)
   }
 });
 

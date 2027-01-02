@@ -28,7 +28,11 @@ describe("desglose · el servicio de la familia", () => {
     if (r.kind === "answer") {
       assert.ok(r.verdict.includes("$3,434.44"), r.verdict);
       assert.ok(r.verdict.includes("Casa $1,085.99"), r.verdict);
-      assert.ok(r.verdict.includes("Remesas $730"), r.verdict);
+      // ENMIENDA DE CANON (1.3.1188): con la moneda
+      // asentada, la parte de Remesas sale en sus dos
+      // monedas anotadas y el $730 vive como su total
+      // convertido nombrado dentro de la parte.
+      assert.ok(r.verdict.includes("Remesas $230 y C$18,312.15"), r.verdict);
       assert.ok(r.verdict.includes("Alimentos $542.50"), r.verdict);
       const suma = r.pieces.reduce((a, pz) => a + (pz.label === "El total" ? 0 : pz.minor), 0);
       assert.ok(suma <= 343444, `las partes visibles no pasan el total: ${suma}`);
@@ -51,7 +55,7 @@ describe("desglose · el servicio de la familia", () => {
     assert.equal(r.kind, "answer");
     if (r.kind === "answer") {
       assert.ok(r.verdict.includes("Casa $1,085.99"), r.verdict);
-      assert.ok(r.verdict.includes("Remesas $730"), r.verdict);
+      assert.ok(r.verdict.includes("Remesas $230 y C$18,312.15"), r.verdict); // forma de la ley 41 (ENMIENDA 1.3.1188)
       assert.ok(r.verdict.includes("Alimentos $542.50"), r.verdict);
       assert.ok(r.verdict.includes("el resto"), r.verdict);
     }

@@ -1,13 +1,22 @@
 // FARO service worker: the app opens with no internet. Bump VERSION on every release.
-const VERSION = "faro-1.3.1186";
+const VERSION = "faro-1.3.1188";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./favicon.svg", "./icon-192.png", "./icon-512.png", "./precache.json"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
+    // Una generación entra ENTERA o no entra. Antes, si la lista no llegaba, la versión nueva se activaba casi vacía
+    // y borraba la que sí abría sin internet. Ahora la instalación falla, la anterior sigue sirviendo y se reintenta.
+    const res = await fetch("./precache.json", { cache: "no-store" });
+    if (!res.ok) throw new Error("precache " + res.status);
+    const files = await res.json();
     const cache = await caches.open(VERSION);
-    let files = [];
-    try { files = await (await fetch("./precache.json", { cache: "no-store" })).json(); } catch { /* ignore */ }
-    await cache.addAll([...new Set([...CORE, ...files])]);
+    // Los nombres fijos (index.html…) se piden frescos: la caché del navegador guarda diez minutos el de la versión
+    // anterior. Los que llevan huella en el nombre no pueden envejecer y aprovechan lo ya descargado.
+    await cache.addAll([...new Set([...CORE, ...files])].map((f) => new Request(f, { cache: /-[\w-]{8}\.\w+$/.test(f) ? "default" : "no-cache" })));
+    // El index tiene que ser el de ESTA lista: si el servidor aún entrega el anterior, no se estrena a medias.
+    const html = await (await cache.match("./index.html")).text();
+    const entry = (html.match(/(?:src|href)="\.\/([^"]+\.(?:js|css))"/g) || []).map((m) => m.replace(/^.*?"|"$/g, ""));
+    if (!entry.length || entry.some((f) => !files.includes(f))) { await caches.delete(VERSION); throw new Error("index y lista de versiones distintas"); }
     self.skipWaiting();
   })());
 });
@@ -140,26 +149,15 @@ self.addEventListener("fetch", (event) => {
   }
   if (req.mode === "navigate") {
     event.respondWith((async () => {
-      // La puerta tiene reloj (1.3.1121, orden de Oscar del 2026-12-28):
-      // la red corre contra 2500ms; si conecta pero no contesta — la red
-      // típica de viaje — la app entra con el index.html guardado y la
-      // petición sigue por detrás para refrescar la caché cuando
-      // aterrice. Antes la caché solo respondía si el fetch se
-      // rechazaba, y una red colgada dejaba la apertura en negro para
-      // siempre, con todo el libro ya en el teléfono.
-      const cache = await caches.open(VERSION);
-      const net = fetch(req).then((res) => {
-        cache.put("./index.html", res.clone());
-        return res;
-      });
-      try {
-        return await Promise.race([
-          net,
-          new Promise((_, reject) => setTimeout(() => reject(new Error("nav-timeout")), 2500)),
-        ]);
-      } catch {
-        return (await cache.match("./index.html")) || (await caches.match("./")) || (await net.catch(() => null)) || Response.error();
-      }
+      // La puerta abre con lo que el teléfono ya tiene, sin esperar a la red (antes corría contra 2500ms, 1.3.1121).
+      // Cada versión se instala entera por detrás y la página se recarga sola al estrenarla (spa/main.tsx). El index
+      // de la red NO se guarda aquí: escribía el de la versión nueva dentro de la caché de la anterior, sin sus
+      // archivos, y la siguiente apertura sin internet quedaba en negro.
+      // Las páginas que no son la app (./legal/) siguen su camino por la red.
+      const app = url.pathname === new URL("./", self.registration.scope).pathname || url.pathname.endsWith("/index.html");
+      const hit = app ? await (await caches.open(VERSION)).match("./index.html") : await caches.match(req, { ignoreSearch: true });
+      if (hit) return hit;
+      try { return await fetch(req); } catch { return (await caches.match("./index.html")) || Response.error(); }
     })());
     return;
   }

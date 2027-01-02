@@ -26,6 +26,7 @@
  */
 import { once } from "./live-book";
 import { convertMinor } from "./money";
+import { sumarAsentado, type Asentado } from "./moneda-asentada";
 import type { LedgerState, Line } from "./types";
 
 function roleOf(state: LedgerState, categoryId: string): string {
@@ -34,6 +35,8 @@ function roleOf(state: LedgerState, categoryId: string): string {
 
 export type SavingsSeriesStock = {
   minor: number;
+  /** `minor` sin convertir, por moneda asentada (ley 41). */
+  asentado: Asentado;
   subId: string;
   categoryId: string;
   /** The class this series falls into in the partition (savings model, 1.3.287). */
@@ -51,6 +54,8 @@ export type SavingsClass = "cuenta" | "retiro" | "aparte" | "saldo" | "sin-decla
 export type SavingsStock = {
   /** Whole savings stock in the view currency (minor units). */
   total: number;
+  /** El mismo total sin convertir, por moneda asentada (leyes 39 y 41). */
+  asentado: Asentado;
   /** Stock whose determining line sits in an *.emergencia sub. */
   emergency: number;
   /** Stock whose determining line sits in an *.retiro sub. */
@@ -127,6 +132,7 @@ function readSavingsStock(state: LedgerState, asOfKey: string): SavingsStock {
   }
   const series = new Map<string, SavingsSeriesStock>();
   let total = 0;
+  const asentado: Asentado = {};
   let emergency = 0;
   let retirement = 0;
   // The partition (savings model, wave 1): the same walk, classified. Nothing here moves a
@@ -146,6 +152,8 @@ function readSavingsStock(state: LedgerState, asOfKey: string): SavingsStock {
     const snap = snaps.get(sid);
     const deps = deposits.get(sid) ?? [];
     let minor = 0;
+    const propio: Asentado = {};
+    if (snap) sumarAsentado(propio, snap.line.balanceCurrency || snap.line.currency, snap.line.balanceMinor as number);
     if (snap) minor += convertMinor(snap.line.balanceMinor as number, snap.line.balanceCurrency || snap.line.currency, display, rateE4);
     for (const d of deps) {
       // A deposit counts on top of the snapshot only when it was booked after it (same month needs
@@ -165,6 +173,7 @@ function readSavingsStock(state: LedgerState, asOfKey: string): SavingsStock {
        * archivado bajo un bolsillo, que sigue sumando. */
       const saleDelBolsillo = d.line.kind.startsWith("income") && /^(traslado|transfer)$/.test(d.line.concept.trim().toLowerCase());
       minor += (saleDelBolsillo ? -1 : 1) * convertMinor(d.line.amountMinor, d.line.currency, display, rateE4);
+      sumarAsentado(propio, d.line.currency, (saleDelBolsillo ? -1 : 1) * d.line.amountMinor);
     }
     const determining = snap ?? deps.reduce((a, b) => (orderOf(b) > orderOf(a) ? b : a));
     // The declared nature is read from the determining line — the same line that attributes
@@ -180,9 +189,10 @@ function readSavingsStock(state: LedgerState, asOfKey: string): SavingsStock {
     else if (fund === "saldo") cls = "saldo";
     else if (fund === "aparte") cls = "aparte";
     else cls = "sin-declarar";
-    const row: SavingsSeriesStock = { minor, subId: dl.subId, categoryId: dl.categoryId, cls, ...(fund ? { fund } : {}), ...(fundHost ? { fundHost } : {}) };
+    const row: SavingsSeriesStock = { minor, asentado: propio, subId: dl.subId, categoryId: dl.categoryId, cls, ...(fund ? { fund } : {}), ...(fundHost ? { fundHost } : {}) };
     series.set(sid, row);
     total += minor;
+    for (const cur of ["NIO", "USD"] as const) if (propio[cur]) sumarAsentado(asentado, cur, propio[cur]!);
     if (row.subId.endsWith(".emergencia")) emergency += minor;
     else if (row.subId.endsWith(".retiro")) retirement += minor;
     byClass[cls] += minor;
@@ -198,5 +208,5 @@ function readSavingsStock(state: LedgerState, asOfKey: string): SavingsStock {
       bump(undeclaredByPocket, row.subId, minor);
     }
   }
-  return { total, emergency, retirement, series, byClass, kept, keptByPocket, pledged, pledgedByPocket, pledgedByHost, undeclared, undeclaredByPocket };
+  return { total, asentado, emergency, retirement, series, byClass, kept, keptByPocket, pledged, pledgedByPocket, pledgedByHost, undeclared, undeclaredByPocket };
 }

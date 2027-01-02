@@ -24,13 +24,13 @@ function frio(p: string, lang: "es" | "en" = "es") {
 }
 
 test("la parte nombrada se sirve como porcentaje, en sus formas y en las dos lenguas", () => {
-  assert.match(frio("que parte de mis gastos es renta"), /«Renta» es el 30,2% de tus gastos: \$950 de \$3,149\.44/);
+  assert.match(frio("que parte de mis gastos es renta"), /«Renta» es el 30,2% de tus gastos: \$950 de \$2,649\.44 y C\$18,312\.15 \(en total, convertido a dólares, \$3,149\.44\)/); // forma de la ley 41 (ENMIENDA DE CANON 1.3.1188)
   assert.match(frio("que porcentaje de mis gastos es la renta"), /el 30,2% de tus gastos/);
   assert.match(frio("cuanto por ciento de mis gastos es renta"), /el 30,2% de tus gastos/);
   assert.match(frio("cuanto representa la renta en mis gastos"), /el 30,2% de tus gastos/);
   assert.match(frio("la renta que porcentaje es de mis gastos"), /el 30,2% de tus gastos/);
-  assert.match(frio("que porcentaje de mis gastos es casa"), /el 34,5% de tus gastos: \$1,085\.99 de \$3,149\.44/);
-  assert.match(frio("what percentage of my expenses is rent", "en"), /"Rent" is 30\.2% of your spending: \$950 of \$3,149\.44/);
+  assert.match(frio("que porcentaje de mis gastos es casa"), /el 34,5% de tus gastos: \$1,085\.99 de \$2,649\.44 y C\$18,312\.15 \(en total, convertido a dólares, \$3,149\.44\)/); // forma de la ley 41 (ENMIENDA 1.3.1188)
+  assert.match(frio("what percentage of my expenses is rent", "en"), /"Rent" is 30\.2% of your spending: \$950 of \$2,649\.44 and C\$18,312\.15 \(in total, converted to dollars, \$3,149\.44\)/); // forma de la ley 41 (ENMIENDA 1.3.1188)
   assert.match(frio("what part of my expenses is rent", "en"), /"Rent" is 30\.2% of your spending/);
 });
 
@@ -44,14 +44,14 @@ test("la parte servida como monto era el defecto: ninguna forma de la familia si
 
 test("el total es el gasto sin cuotas, y las cuotas se nombran aparte (fallo 9)", () => {
   const v = frio("que parte de mis gastos es renta");
-  assert.match(v, /de \$3,149\.44/);
+  assert.match(v, /de \$2,649\.44 y C\$18,312\.15 \(en total, convertido a dólares, \$3,149\.44\)/); // forma de la ley 41 (ENMIENDA 1.3.1188)
   assert.match(v, /Aparte, las cuotas de préstamo del periodo suman \$285: son pago de deuda, no gasto/);
 });
 
 test("la forma desnuda sirve el reparto del período", () => {
   const v = frio("cual es el porcentaje de mis gastos");
   assert.match(v, /tus gastos se reparten así: Casa 34,5% \(\$1,085\.99\)/);
-  assert.match(v, /de \$3,149\.44 en total/);
+  assert.match(v, /convertido a dólares, \$3,149\.44/); // el total va nombrado como convertido (ENMIENDA 1.3.1188)
   /* La frase de las Novedades: «¿cómo se reparten mis
    * gastos?» sirve el mismo reparto (resto del Corredor). */
   assert.match(frio("como se reparten mis gastos"), /tus gastos se reparten así: Casa 34,5%/);
@@ -111,5 +111,5 @@ test("la forma canónica de la ola 847 queda en su puerta, con su forma", () => 
    * la cuota se nombra aparte — la misma cifra que esta
    * puerta da en su grafía. El clavo anterior (27,7% de
    * $3,434.44) clavaba la base derogada por el fallo. */
-  assert.match(frio("que porcentaje de mi gasto es la renta"), /«Renta» es el 30,2% de tu gasto de este mes: \$950 de \$3,149\.44/);
+  assert.match(frio("que porcentaje de mi gasto es la renta"), /«Renta» es el 30,2% de tu gasto de este mes: \$950 de \$2,649\.44 y C\$18,312\.15 \(en total, convertido a dólares, \$3,149\.44\)/); // forma de la ley 41 (ENMIENDA 1.3.1188)
 });

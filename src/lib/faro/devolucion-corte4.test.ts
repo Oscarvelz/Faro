@@ -65,7 +65,7 @@ test("los controles no se mueven: misma moneda, alberca mezclada y moneda nombra
     "En este mes gastaste C$12 en Tomates (1 gasto).");
   const mezclada = libroCon("NIO", ["compré 12 dólar en tomates", "gasté 100 córdobas en tomates"]);
   const vm = pregunta(mezclada, "NIO", "¿cuánto gasté en tomates este mes?");
-  assert.match(vm, /gastaste C\$539\.49 en Tomates \(2 gastos\)\./);
+  assert.match(vm, /gastaste C\$100 y \$12 en Tomates \(2 gastos\)\. En total, convertido a córdobas con la tasa de tu libro \(36\.6243 córdobas por dólar\), son C\$539\.49\./); // forma de la ley 41 (ENMIENDA DE CANON 1.3.1188): lo anotado primero en sus monedas, el C$539.49 como total convertido nombrado
   assert.doesNotMatch(vm, /En córdobas son/);
   const nombrada = libroCon("NIO", ["compré 12 dólar en tomates"]);
   const vn = pregunta(nombrada, "NIO", "¿cuánto gasté en tomates en dólares?");

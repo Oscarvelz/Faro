@@ -83,7 +83,7 @@ test("clase 1: tras el cierre por edad, la pregunta tardía recibe la falta, no 
 });
 test("clase 1, ojo 1: la pregunta del libro tras la suelta la sigue sirviendo el libro", () => {
   const r = cadena([{ t: "le preste a mi tio 250" }, { t: "no" }, { t: "cuanto gaste este mes" }]);
-  assert.match(r[2], /En este mes gastaste \$3,149\.44/);
+  assert.match(r[2], /En este mes gastaste \$2,649\.44 y C\$18,312\.15/); // forma de la ley 41 (ENMIENDA DE CANON 1.3.1188)
 });
 
 /* CLASE 2 */

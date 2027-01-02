@@ -43,7 +43,7 @@ describe("los siete huecos", () => {
   it("hueco 3 · lo apartado se nombra aparte en el gasto llano", () => {
     const s = libroPrueba();
     const r = ask(s, "cuánto gasté este mes");
-    assert.match(v(r), /\$3,149\.44 \(32 gastos\)/);
+    assert.match(v(r), /\$2,649\.44 y C\$18,312\.15 \(32 gastos\)/); // forma de la ley 41 (ENMIENDA DE CANON 1.3.1188): el $3,149.44 sigue, como total convertido nombrado
     assert.match(v(r), /apartaste \$750: es ahorro, no gasto/);
   });
   it("hueco 5 · la persona del concepto de la remesa resuelve", () => {

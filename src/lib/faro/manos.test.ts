@@ -123,6 +123,6 @@ test("la obligación no es un gasto pasado: el «tengo que pagar» no se reformu
 
 test("lo que la cascada ya sirve no cambia: la mano solo vive en su silencio", () => {
   assert.match(frio("¿cuánto gasté en luz el mes pasado?"), /En el mes pasado gastaste \$53 en Luz/);
-  assert.match(frio("¿cuánto me han mandado este mes?"), /mandaste \$730 en remesas/);
+  assert.match(frio("¿cuánto me han mandado este mes?"), /mandaste \$230 y C\$18,312\.15 \(en total, convertido a dólares, \$730\) en remesas/); // forma de la ley 41 (ENMIENDA DE CANON 1.3.1188)
   assert.match(frio("¿cuánto gasté en yate el mes pasado?"), /No tengo nada anotado como «yate»/);
 });

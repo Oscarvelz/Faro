@@ -54,7 +54,7 @@ describe("devolución · las hijas y el ritmo bajo los fallos 9 y 14", () => {
   it("el ritmo del mes es sin la cuota, nombrada aparte", () => {
     const s = libroPrueba();
     const r = ask(s, "cuánto gasto por día en promedio");
-    assert.match(v(r), /\$3,149\.44 de gasto en 28 días/);
+    assert.match(v(r), /\$2,649\.44 y C\$18,312\.15 \(en total, convertido a dólares, \$3,149\.44\) de gasto en 28 días/); // forma de la ley 41 (ENMIENDA DE CANON 1.3.1188)
     assert.match(v(r), /cuotas de préstamo del mes suman \$285/);
     assert.doesNotMatch(v(r), /\$3,434\.44/);
   });

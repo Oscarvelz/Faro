@@ -398,12 +398,18 @@ const CARAS: Record<string, [Clase, string]> = {
   "lib/faro/ask2.ts:dictado849:s849.spend": ["gasto", "el gasto del mes en ritmo, ranking y destino (1.3.849)"],
   "lib/faro/ask2.ts:resumen:s.expense": ["movimiento", "«salieron» en el resumen de un mes (1.3.849)"],
   "lib/faro/ask2.ts:puertaComoVoy:s.expense": ["movimiento", "«salieron» en la síntesis de la cola de «cómo voy» (1.3.971): la salida nombrada como salida, junto a lo que entró"],
+  "lib/faro/ask2.ts:puertaComoVoy:s.asentado.expense": ["movimiento", "la misma salida de «cómo voy» leída por moneda anotada (1.3.1188, la moneda asentada): las partes en su moneda junto al total convertido nombrado, la ley 41 en la síntesis"],
   "lib/faro/ask2.ts:resumen:s.opportunity": ["movimiento", "la queda en el resumen de un mes (1.3.849)"],
-  "lib/faro/ask2.ts:resumen:s.spend": ["gasto", "el gasto solo, dicho gasto, en el resumen (1.3.849)"],
+  /* Entrada retirada (1.3.1188, la moneda asentada): la cara
+   * resumen:s.spend ya no existe — el resumen lee ahora las
+   * partes por moneda (s.asentado) y el total convertido
+   * nombrado, la forma de la ley 41. */
   "lib/faro/ask2.ts:dictado849:p.spend": ["gasto", "el gasto del mes anterior en la deriva suelta (1.3.849)"],
   "lib/faro/ask2.ts:dictado849:p.opportunity": ["movimiento", "la queda anterior en la deriva suelta (1.3.849)"],
   "lib/faro/ask2.ts:queda:s849.opportunity": ["movimiento", "la queda del dictado roto (1.3.849)"],
-  "lib/faro/ask2.ts:queda:s849.expense": ["movimiento", "«salieron» en la queda del dictado (1.3.849)"],
+  /* Entrada retirada (1.3.1188, la moneda asentada): la cara
+   * queda:s849.expense ya no existe — la queda del dictado lee
+   * las partes por moneda, como el resumen. */
   "lib/faro/ask2.ts:dictado849:s.spend": ["gasto", "el gasto del mes pegado en el dictado (1.3.849)"],
   "lib/faro/ask2.ts:pendientes850:s850.opportunity": ["movimiento", "la queda como lugar del dinero (1.3.850)"],
   "lib/faro/ask2.ts:opina864:s864.expense": ["movimiento", "«salieron» en la opinión (1.3.864): el ingreso contra la vida, nunca gasto a secas"],
@@ -523,6 +529,8 @@ const AGREGADORES: Record<string, [Clase, string]> = {
   "lib/faro/ask2.ts:torcidas861": ["movimiento", "las tres torcidas (1.3.861): suma fines de semana, apartado de dos meses y la cuenta del mes pasado para contestar la pregunta hecha; lee movimientos, no escribe"],
   "lib/faro/ask2.ts:flujo": ["movimiento", "el apartado del mes (1.3.850): suma las líneas de rol ahorro de un mes para decir si aparta menos que el anterior; movimiento, no gasto"],
   "lib/faro/ask2.ts:historiaAnswer": ["interna", "la guarda del hueco interior (1.3.622) recorre las líneas del mes o del año nombrado solo para probar si existe una activa y declarar el tiempo faltante; no suma — las sumas de la familia salen de sus productores"],
+  "lib/faro/ask2.ts:monedaPedidaAnswer": ["movimiento", "la puerta de la moneda pedida (1.3.1188, la moneda asentada): suma las líneas del pozo nombrado para servir su cifra en la moneda que la pregunta pide, convertida con la tasa del libro y nombrada como convertida; la tasa a secas sale con el veredicto de tasaAnswer"],
+  "lib/faro/ask2.ts:fijosRespuesta": ["gasto", "la puerta de los fijos (1.3.1105): suma los cargos fijos del mes para servir su total; el censo la nombra desde la 1.3.1188, cuando la pasada de la moneda asentada la dejó en su lista"],
   "lib/faro/ask2.ts:porqueResult": ["movimiento", "el despliegue del porqué (Ola 686) suma las líneas del concepto de la pregunta anterior solo para probar que componen la pieza agregada y nombrarlas una a una en el veredicto: lee movimientos del concepto; la cifra madre viene de la respuesta anterior, no de esta suma"],
   "lib/faro/ask2.ts:calculadoraAnswer": ["interna", "la guardia de vocabulario de la ola 659 recorre los conceptos anotados solo para saber qué nombra una palabra del borde de la expresión; no presenta ni suma cifra alguna — la cuenta sale de los números traídos en la pregunta"],
   "lib/faro/ask2.ts:conteoAnswer": ["movimiento", "el conteo del Canon de los 10 casos (grupo D) recorre las líneas de salida del mes para contar cuántas hay — cuenta movimientos, no los suma: el número ES la respuesta, con el mes declarado; las demás ramas cuentan registros (tarjetas, préstamos, personas, cuentas)"],
@@ -2586,6 +2594,7 @@ const FORMAS_DELEGADAS: Record<string, [Doctrina, string, string]> = {
   "components/faro/screens.tsx:addItem#1": ["campo", "syncInsLine sincroniza la línea de la pieza sobre el vivo en el mismo commit (el sitio además compone en línea)", "syncInsLine"],
   "components/faro/screens.tsx:savePlan#1": ["campo", "la pieza editada se mapea sobre el catálogo vivo y su línea se sincroniza en el mismo commit. Ola 18 (BR18-1): el sitio viaja por la puerta guardada — si la pieza ya no vive, aborta sin marco", "syncInsLine"],
   "components/faro/widget-host.tsx:file#1": ["anexa", "ingestQuick ingiere las entradas como líneas nuevas sobre el vivo (upsertLine dentro del ayudante)", "ingestQuick"],
+  "components/faro/widget-host.tsx:drain#1": ["anexa", "drain recoge la cola de apuntes del widget y la archiva en el libro por la puerta del Asesor (1.3.1187, el arranque sin red): mira la cola sin vaciarla, archiva y solo entonces confirma los ids archivados", "ingestAsesor"],
 };
 
 describe("§B · el censo de formas que guardan: toda ruta de guardado, clasificada", () => {

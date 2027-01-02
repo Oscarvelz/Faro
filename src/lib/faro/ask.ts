@@ -34,6 +34,7 @@ import { cushionOf } from "./funds.ts";
 import { parseQuestion, type ParsedQuestion, type Register } from "./lexicon.ts";
 import { dayName, freeAt, readProjection } from "./projection.ts";
 import { convertMinor, formatMoney } from "./money.ts";
+import { cifraAsentada } from "./moneda-asentada.ts";
 import { savingsStock } from "./savings.ts";
 import { quedaFigure } from "./queda.ts";
 import type { ParseCtx } from "./textparse.ts";
@@ -523,6 +524,10 @@ function leftAnswer(
   // La resta del mes se dice al lado cuando difiere, nunca en su lugar.
   const qf = quedaFigure(state, key, lang, today);
   const reservado = reading.left - qf.queda;
+  // Lo que entró y salió son movimientos del libro: se dicen en la moneda en que se asentaron (ley 41); la queda, que es la resta, sigue en la vista.
+  const { display, rateE4 } = state.settings;
+  const delMes = (campo: "income" | "expense", vista: number) =>
+    Math.abs(qf.summary[campo] - vista) <= 1 ? cifraAsentada(qf.summary.asentado?.[campo] ?? {}, vista, { display, lang, rateE4 }) : money(vista);
   if (!q.year) {
     return {
       kind: "answer", intent: "left", register: q.register,
@@ -530,7 +535,7 @@ function leftAnswer(
       // imprime cruda («Te quedan −$654.92») — se dice como lo que es,
       // con su causa en palabras: salió más de lo que entró.
       verdict: reading.left < 0
-        ? L(lang, `Este mes tu queda va en negativo (${money(reading.left)}): salió ${money(reading.outTotal)} y entró ${money(reading.income)}. Es la resta del mes tal como va — no un castigo.`, `This month your left runs negative (${money(reading.left)}): ${money(reading.outTotal)} went out and ${money(reading.income)} came in. It's the month's subtraction as it stands — not a punishment.`)
+        ? L(lang, `Este mes tu queda va en negativo (${money(reading.left)}): salió ${delMes("expense", reading.outTotal)} y entró ${delMes("income", reading.income)}. Es la resta del mes tal como va — no un castigo.`, `This month your left runs negative (${money(reading.left)}): ${delMes("expense", reading.outTotal)} went out and ${delMes("income", reading.income)} came in. It's the month's subtraction as it stands — not a punishment.`)
         : reading.income === 0 && reading.outTotal === 0
           ? L(lang, "Este mes no tiene nada anotado: no entró ni salió nada, así que no hay una queda que cerrar — ese cero es el vacío del mes, no una medida.", "This month has nothing recorded: nothing came in or went out, so there's no left to close — that zero is the month's void, not a measurement.")
           : L(lang, `Te quedan ${money(qf.queda)} para cerrar el mes${reservado ? `, ya con ${money(reservado)} reservados para los pagos que faltan y tus presupuestos; la resta del mes va en ${money(reading.left)}` : ""}.`, `You have ${money(qf.queda)} left to close the month${reservado ? `, with ${money(reservado)} already reserved for the payments ahead and your budgets; the month's subtraction stands at ${money(reading.left)}` : ""}.`),

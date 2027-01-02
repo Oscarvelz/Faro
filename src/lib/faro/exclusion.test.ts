@@ -31,7 +31,12 @@ describe("exclusión · el desglose y el total de deudas", () => {
       assert.ok(r.verdict.includes("$2,484.44"), r.verdict);
       assert.ok(r.verdict.includes("Sin contar «Renta» ($950)"), r.verdict);
       const suma = r.pieces.reduce((a, p) => a + (p.label === "El total" ? 0 : p.minor), 0);
-      assert.ok(r.verdict.includes("Remesas $730"), r.verdict);
+      // ENMIENDA DE CANON (1.3.1188): con la moneda
+      // asentada, la parte de Remesas sale en sus dos
+      // monedas anotadas ($230 y C$18,312.15) y el
+      // $730 vive como el total convertido nombrado;
+      // la expectativa espera la forma de la ley 41.
+      assert.ok(r.verdict.includes("Remesas $230 y C$18,312.15"), r.verdict);
       assert.ok(suma <= 248444, `las piezas visibles no pasan el total: ${suma}`);
     }
   });
@@ -51,7 +56,7 @@ describe("exclusión · el desglose y el total de deudas", () => {
   test("lo que la casa ya sirve no se mueve", () => {
     const t = pregunta(libroPrueba(), "cuanto gaste este mes sin contar la renta");
     assert.equal(t.kind, "answer");
-    if (t.kind === "answer") assert.ok(t.verdict.includes("En este mes gastaste $2,484.44 (32 gastos)"), t.verdict);
+    if (t.kind === "answer") assert.ok(t.verdict.includes("En este mes gastaste $1,984.44 y C$18,312.15 (32 gastos)"), t.verdict); // forma de la ley 41 (ENMIENDA 1.3.1188): lo anotado primero, el $2,484.44 como total convertido nombrado
     const d = pregunta(libroPrueba(), "en q se me fue el dinero este mes");
     assert.equal(d.kind, "answer");
     if (d.kind === "answer") assert.ok(d.verdict.includes("$3,434.44"), d.verdict);

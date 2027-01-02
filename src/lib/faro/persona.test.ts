@@ -40,7 +40,14 @@ describe("guarda de persona · el cambio de persona en seguimiento", () => {
     b.ask("¿Cuánto le mandé a Mamá este año?");
     b.ask("¿Y a Tía Rosa cuánto le mandé?");
     const r = b.ask("¿Y a Diego?");
-    assert.match(verdict(r), /A Primo Diego le has mandado \$2,000(?!\d|\.\d|,\d{3}) este año/);
+    // ENMIENDA DE CANON (1.3.1188): los envíos a Primo Diego están
+    // anotados en córdobas (C$73,248.60) y esta expectativa clavaba
+    // la cifra solo convertida ($2,000), la forma que la ley 41
+    // declara falsa. Con la moneda asentada integrada, la respuesta
+    // sirve lo anotado primero y la convertida nombrada; la
+    // expectativa espera ahora la forma de la ley. La resolución de
+    // la persona, que es lo que esta prueba guarda, no cambia.
+    assert.match(verdict(r), /A Primo Diego le has mandado C\$73,248\.60 \(convertido a dólares, \$2,000\) este año/);
   });
   test("las guardas: la dirección contraria y la persona desconocida", () => {
     const b = new Box(libroPrueba());

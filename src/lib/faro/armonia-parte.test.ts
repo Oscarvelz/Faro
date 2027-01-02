@@ -23,7 +23,7 @@ test("la grafía canónica de la 847 y la de la puerta nueva dan un solo porcent
   const nueva = frio("¿qué porcentaje de mis gastos es la renta?");
   assert.match(vieja, /30,2%/);
   assert.match(nueva, /30,2%/);
-  assert.match(vieja, /\$950 de \$3,149\.44/);
+  assert.match(vieja, /\$950 de \$2,649\.44 y C\$18,312\.15 \(en total, convertido a dólares, \$3,149\.44\)/); // forma de la ley 41 (ENMIENDA DE CANON 1.3.1188)
   assert.match(vieja, /Aparte, las cuotas de préstamo de este mes suman \$285: son pago de deuda, no gasto/);
 });
 

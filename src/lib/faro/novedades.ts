@@ -79,6 +79,46 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1188",
+    date: "2027-01-02",
+    level: "menor",
+    clase: "fix",
+    title: {
+      es: "El Asesor ya dice cada cifra en la moneda en que la anotaste",
+      en: "The Advisor now says each figure in the currency you noted it in",
+    },
+    points: {
+      es: [
+        "Pregunta «¿Cuánto le mandé a Primo Diego este año?»: la respuesta da primero la cifra anotada, en su moneda, y la convertida va nombrada al lado. Una deuda de $500 ya no sale como C$500.",
+      ],
+      en: [
+        "Ask “How much did I send Primo Diego this year?”: the answer gives the noted figure first, in its currency, and the converted one named beside it. A $500 debt no longer comes out as C$500.",
+      ],
+    },
+  },
+  {
+    version: "1.3.1187",
+    date: "2027-01-02",
+    level: "grande",
+    clase: "fix",
+    title: {
+      es: "Faro abre sin esperar a la red, y vuelves a lo que hacías",
+      en: "Faro opens without waiting for the network, and you return to what you were doing",
+    },
+    points: {
+      es: [
+        "Abre Faro en modo avión: entra con tu libro guardado, sin esperar a la red. Lo que anotes sin conexión sube solo cuando vuelve la señal.",
+        "Sal a otra app y vuelve: Faro sigue en lo que estabas haciendo, detrás de tu huella, sin desmontar la pantalla.",
+        "Si el teléfono cierra Faro mientras estás en otra app, al volver caes en la misma página y el mismo mes, no en Central.",
+      ],
+      en: [
+        "Open Faro in airplane mode: it comes in with your saved book, without waiting for the network. What you write offline uploads on its own when the signal returns.",
+        "Leave to another app and come back: Faro stays on what you were doing, behind your fingerprint, without taking the screen apart.",
+        "If your phone closes Faro while you are in another app, coming back lands on the same page and the same month, not on Central.",
+      ],
+    },
+  },
+  {
     version: "1.3.1186",
     date: "2027-01-02",
     level: "menor",

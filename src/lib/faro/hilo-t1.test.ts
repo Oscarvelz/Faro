@@ -78,7 +78,7 @@ test("especie 06: la corrección de la métrica sirve la otra métrica en el mis
   const v2 = cadena(["cuanto gaste en comida este mes", "me refiero a lo que me entro, no a lo que gaste"]);
   assert.match(v2[1], /en este mes entraron \$2,300/);
   const v3 = cadena(["cuanto me entro este mes", "no, perdon, lo que gaste"]);
-  assert.match(v3[1], /en este mes gastaste \$3,149\.44/);
+  assert.match(v3[1], /en este mes gastaste \$2,649\.44 y C\$18,312\.15/); // forma de la ley 41 (ENMIENDA DE CANON 1.3.1188): el total convertido va nombrado tras las partes
 });
 
 test("especie 05: las cuentas sobre lo recién contestado se sirven de las dos servidas", () => {
