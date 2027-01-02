@@ -9346,7 +9346,7 @@ function compararAnswer(c: Ctx, folded: string): BankResult | null {
         }
         return {
           kind: "answer", family: "comparar",
-          verdict: L(c.lang, `Gastaste más en ${s1 >= s2 ? lblE(k1) : lblE(k2)}: ${c.money(Math.max(s1, s2))} contra ${c.money(Math.min(s1, s2))} (diferencia de ${c.money(Math.abs(s1 - s2))}).`, `You spent more in ${s1 >= s2 ? lblE(k1) : lblE(k2)}: ${c.money(Math.max(s1, s2))} vs ${c.money(Math.min(s1, s2))} (a difference of ${c.money(Math.abs(s1 - s2))}).`),
+          verdict: L(c.lang, `Gastaste más en ${s1 >= s2 ? lblE(k1) : lblE(k2)}: ${campoTxt(c, summarize(c.state, s1 >= s2 ? k1 : k2, c.lang), "spend")} contra ${campoTxt(c, summarize(c.state, s1 >= s2 ? k2 : k1, c.lang), "spend")} (diferencia de ${c.money(Math.abs(s1 - s2))}).`, `You spent more in ${s1 >= s2 ? lblE(k1) : lblE(k2)}: ${campoTxt(c, summarize(c.state, s1 >= s2 ? k1 : k2, c.lang), "spend")} vs ${campoTxt(c, summarize(c.state, s1 >= s2 ? k2 : k1, c.lang), "spend")} (a difference of ${c.money(Math.abs(s1 - s2))}).`),
           pieces: [{ label: lblE(k1), minor: s1 }, { label: lblE(k2), minor: s2 }],
           note: null, source: ["libros.lineas", "estudio.flujo"], lines: 0,
           actions: reportDoor(c, "estudio.flujo", "Verlo en Estudio · Flujo", "See it in Study · Flow"),
@@ -9522,7 +9522,7 @@ function compararAnswer(c: Ctx, folded: string): BankResult | null {
       }
       return {
         kind: "answer", family: "comparar",
-        verdict: L(c.lang, `Gastaste más en ${s1 >= s2 ? lbl(k1) : lbl(k2)}: ${c.money(Math.max(s1, s2))} contra ${c.money(Math.min(s1, s2))} (diferencia de ${c.money(Math.abs(s1 - s2))}).`, `You spent more in ${s1 >= s2 ? lbl(k1) : lbl(k2)}: ${c.money(Math.max(s1, s2))} vs ${c.money(Math.min(s1, s2))} (a difference of ${c.money(Math.abs(s1 - s2))}).`),
+        verdict: L(c.lang, `Gastaste más en ${s1 >= s2 ? lbl(k1) : lbl(k2)}: ${campoTxt(c, summarize(c.state, s1 >= s2 ? k1 : k2, c.lang), "spend")} contra ${campoTxt(c, summarize(c.state, s1 >= s2 ? k2 : k1, c.lang), "spend")} (diferencia de ${c.money(Math.abs(s1 - s2))}).`, `You spent more in ${s1 >= s2 ? lbl(k1) : lbl(k2)}: ${campoTxt(c, summarize(c.state, s1 >= s2 ? k1 : k2, c.lang), "spend")} vs ${campoTxt(c, summarize(c.state, s1 >= s2 ? k2 : k1, c.lang), "spend")} (a difference of ${c.money(Math.abs(s1 - s2))}).`),
         pieces: [{ label: lbl(k1), minor: s1 }, { label: lbl(k2), minor: s2 }],
         note: null, source: ["libros.lineas", "estudio.flujo"], lines: 0,
         actions: reportDoor(c, "estudio.flujo", "Verlo en Estudio · Flujo", "See it in Study · Flow"),
@@ -23091,7 +23091,7 @@ function composicionDeriva847(c: Ctx, folded: string): BankResult | null {
       .reduce((a, l) => a + valor847(l), 0);
     if (!x || !sueldo) return null;
     return { kind: "answer", family: "comparar",
-      verdict: L(c.lang, `La décima parte de tu sueldo de este mes es ${c.money(Math.round(sueldo / 10))}, y «${x.name}» va en ${suyaTxt(c, x, x.total)}: el ${pct847(x.total, sueldo)} del sueldo.`, `A tenth of your salary this month is ${c.money(Math.round(sueldo / 10))}, and "${x.name}" is at ${c.money(x.total)}: ${pct847(x.total, sueldo)} of the salary.`),
+      verdict: L(c.lang, `La décima parte de tu sueldo de este mes es ${c.money(Math.round(sueldo / 10))}, y «${x.name}» va en ${suyaTxt(c, x, x.total)}: el ${pct847(x.total, sueldo)} del sueldo.`, `A tenth of your salary this month is ${c.money(Math.round(sueldo / 10))}, and "${x.name}" is at ${suyaTxt(c, x, x.total)}: ${pct847(x.total, sueldo)} of the salary.`),
       pieces: [{ label: x.name, minor: x.total }, { label: L(c.lang, "Sueldo del mes", "Month's salary"), minor: sueldo }],
       note: null, source: ["historial.stream"], lines: x.n };
   }
@@ -24170,7 +24170,7 @@ function caceria865(c: Ctx, folded: string, raw: string): BankResult | null {
   if (/(cuanto salio|cuanto ha salido|cuanto se fue este mes|how much went out)/.test(folded)) {
     return r("historia", L(c.lang,
       s.expense > 0 ? `Este mes salieron ${campoTxt(c, s, "expense")} entre gastos, apartados y deudas. Entraron ${campoTxt(c, s, "income")}, así que la resta del mes va en ${c.money(s.income - s.expense)}.` : `Este mes no ha salido nada: no tienes ni un movimiento de salida anotado.`,
-      s.expense > 0 ? `${c.money(s.expense)} went out this month across spending, set-asides and debts. ${c.money(s.income)} came in, so the month subtraction stands at ${c.money(s.income - s.expense)}.` : `Nothing has gone out this month: you have no outgoing movement recorded.`),
+      s.expense > 0 ? `${campoTxt(c, s, "expense")} went out this month across spending, set-asides and debts. ${campoTxt(c, s, "income")} came in, so the month subtraction stands at ${c.money(s.income - s.expense)}.` : `Nothing has gone out this month: you have no outgoing movement recorded.`),
       [{ label: L(c.lang, "Salió", "Went out"), minor: -s.expense }, { label: L(c.lang, "Entró", "Came in"), minor: s.income }], "historial.stream", 1);
   }
   // Ola 881: el vencimiento de la tarjeta cuando no hay tarjeta.
@@ -24218,8 +24218,8 @@ function caceria865(c: Ctx, folded: string, raw: string): BankResult | null {
     for (const l of inc) { const k = l.concept || c.names.cat(l.categoryId); porConcepto.set(k, (porConcepto.get(k) ?? 0) + convertMinor(l.amountMinor, l.currency, c.display, c.rateE4)); }
     const top = [...porConcepto.entries()].sort((a, b) => b[1] - a[1])[0]!;
     return r("ingreso", L(c.lang,
-      `De «${top[0]}» fue de lo que más entró este mes: ${c.money(top[1])}${porConcepto.size > 1 ? `, de ${porConcepto.size} entradas distintas` : ""}. En total entraron ${campoTxt(c, s, "income")}.`,
-      `"${top[0]}" brought in the most this month: ${c.money(top[1])}. In total, ${c.money(s.income)} came in.`),
+      `De «${top[0]}» fue de lo que más entró este mes: ${lineasTxt(c, inc.filter((l) => (l.concept || c.names.cat(l.categoryId)) === top[0]), top[1])}${porConcepto.size > 1 ? `, de ${porConcepto.size} entradas distintas` : ""}. En total entraron ${campoTxt(c, s, "income")}.`,
+      `"${top[0]}" brought in the most this month: ${lineasTxt(c, inc.filter((l) => (l.concept || c.names.cat(l.categoryId)) === top[0]), top[1])}. In total, ${campoTxt(c, s, "income")} came in.`),
       [{ label: top[0], minor: top[1] }], "historial.stream", inc.length);
   }
   // Ola 881: el trato fuera del repertorio, con respuesta corta.
@@ -26023,7 +26023,11 @@ function deudasAnswer(c: Ctx, folded: string): BankResult | null {
           if (crudasTarjetas.some((x) => x.cur !== c.display)) {
             const detalleOrigen = crudasTarjetas.map((x) => `${x.name} ${formatMoney(x.minor, x.cur, c.lang)}`).join(" · ");
             const vistaNombre = c.display === "NIO" ? L(c.lang, "córdobas", "cordobas") : L(c.lang, "dólares", "dollars");
-            veredictoTarjetas = L(c.lang, `En tarjetas debes ${detalleOrigen}. En total, convertido a ${vistaNombre} con la tasa de tu libro (${formatRate(c.rateE4)} córdobas por dólar), son ${c.money(sumaTarjetas)}.`, `On cards you owe ${detalleOrigen}. In total, converted to ${vistaNombre} at your book's rate (${formatRate(c.rateE4)} cordobas per dollar), that's ${c.money(sumaTarjetas)}.`);
+            // Ley 41: dos tarjetas en la misma moneda se suman también en ella, antes de la vista.
+            const enOrigen = deudaAsentada(c.state, c.today).cards;
+            const sumaOrigen = cardDebts.length > 1 && Object.keys(enOrigen).length === 1 && !enOrigen[c.display] && cuadra(c, enOrigen, sumaTarjetas, cardDebts.length + 1)
+              ? L(c.lang, ` Juntas son ${partesTxt(c, enOrigen, sumaTarjetas)}.`, ` Together that's ${partesTxt(c, enOrigen, sumaTarjetas)}.`) : "";
+            veredictoTarjetas = L(c.lang, `En tarjetas debes ${detalleOrigen}.${sumaOrigen} En total, convertido a ${vistaNombre} con la tasa de tu libro (${formatRate(c.rateE4)} córdobas por dólar), son ${c.money(sumaTarjetas)}.`, `On cards you owe ${detalleOrigen}.${sumaOrigen} In total, converted to ${vistaNombre} at your book's rate (${formatRate(c.rateE4)} cordobas per dollar), that's ${c.money(sumaTarjetas)}.`);
           } else {
             veredictoTarjetas = L(c.lang, `En tarjetas debes ${sumaTxt(c, cardDebts, sumaTarjetas)}: ${detalleTarjetas}.`, `On cards you owe ${sumaTxt(c, cardDebts, sumaTarjetas)}: ${detalleTarjetas}.`);
           }
