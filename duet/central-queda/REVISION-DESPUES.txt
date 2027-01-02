@@ -1,0 +1,18 @@
+libros fuera (clases que la app no conoce): 9 ['casa-aprendizaje', 'casa-aprendizaje-formas', 'casa-frecuencia', 'casa-frecuencia-formas', 'casa-precio-tiempo', 'casa-regla', 'casa-regla-formas', 'casa-relator', 'casa-relator-formas']
+Tengo                           0 mal de 308
+Gastaré                         0 mal de 308
+Queda                           0 mal de 308
+Lo que va del mes               0 mal de 308
+Usado                           0 mal de 308
+Pagos                           0 mal de 308
+Meta de ahorro                  0 mal de 308
+Pagos, % del semáforo           0 mal de 308
+Puedes gastar hoy               0 mal de 110
+Vencimientos                    0 mal de 110
+Widget: Queda                   0 mal de 110
+Widget: Tengo                   0 mal de 110
+Widget: Gastaré                 0 mal de 110
+Widget: hoy                     0 mal de 110
+Widget: gasto                   0 mal de 110
+Ahorros, total                  0 mal de 308
+causas de la Queda mal (una fila puede traer varias):
