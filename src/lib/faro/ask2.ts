@@ -16514,7 +16514,7 @@ function verificacionAnswer(c: Ctx, folded: string, raw: string): BankResult | n
  * el libro sabe fechado pero sin monto (un préstamo) no se inventa:
  * se nombra fuera de la prueba. Y el gasto al ritmo jamás se mezcla
  * con lo programado sin declararse: dos varas, dos frases. */
-type SchedEvent = { on: string; name: string; delta: number; known: boolean };
+type SchedEvent = { on: string; name: string; delta: number; known: boolean; asentado?: Asentado };
 function addDaysIso(iso: string, days: number): string {
   const d = new Date(`${iso}T12:00:00`);
   d.setDate(d.getDate() + days);
@@ -16545,14 +16545,14 @@ function scheduledEvents(c: Ctx, days: number): { events: SchedEvent[]; counted:
     if (d.amt === null) { out.push({ on: d.on, name: d.name, delta: 0, known: false }); continue; }
     const signed = d.kind === "lent" ? d.amt : -d.amt;
     if (d.kind === "cuota" && d.line?.monthKey === c.key) counted.push(d.name);
-    else out.push({ on: d.on, name: d.name, delta: signed, known: true });
+    else out.push({ on: d.on, name: d.name, delta: signed, known: true, asentado: d.asentado });
     const cad = d.kind === "cuota" ? (d.line?.cadence || (d.line?.recurring ? "monthly" : "")) : d.kind === "card" ? "monthly" : "";
     if (cad && intervalOf(cad)) {
       let prev = d.on;
       let next = stepDate(prev, cad, Number(d.on.slice(8, 10)));
       let guard = 0;
       while (next > prev && next <= end && guard++ < 30) {
-        out.push({ on: next, name: d.name, delta: signed, known: true });
+        out.push({ on: next, name: d.name, delta: signed, known: true, asentado: d.asentado });
         prev = next;
         next = stepDate(prev, cad, Number(d.on.slice(8, 10)));
       }
@@ -19587,7 +19587,7 @@ function factibilidadAnswer(c: Ctx, folded: string, raw: string): BankResult | n
     return {
       kind: "answer", family: "factibilidad",
       verdict: after >= 0
-        ? L(c.lang, `Sí, con lo anotado: el ${fmtFecha(c, D)}, tras pagar lo programado hasta ese día (${money(outSum)}), te quedan ${money(w.end)} — y pagando ${money(amt)} te quedan ${money(after)}.${conflictTxt}${vueltaTxt}${laterTxt695}`, `Yes, on what's recorded: on ${fmtFecha(c, D)}, after the scheduled payments up to that day (${money(outSum)}), you'd have ${money(w.end)} — and paying ${money(amt)} leaves you ${money(after)}.${conflictTxt}${vueltaTxt}${laterTxt695}`)
+        ? L(c.lang, `Sí, con lo anotado: el ${fmtFecha(c, D)}, tras pagar lo programado hasta ese día (${adentro(sumaTxt(c, events.filter((e) => e.known && e.delta < 0 && e.on <= D), outSum))}), te quedan ${money(w.end)} — y pagando ${money(amt)} te quedan ${money(after)}.${conflictTxt}${vueltaTxt}${laterTxt695}`, `Yes, on what's recorded: on ${fmtFecha(c, D)}, after the scheduled payments up to that day (${adentro(sumaTxt(c, events.filter((e) => e.known && e.delta < 0 && e.on <= D), outSum))}), you'd have ${money(w.end)} — and paying ${money(amt)} leaves you ${money(after)}.${conflictTxt}${vueltaTxt}${laterTxt695}`)
         : L(c.lang, `No, con lo anotado: el ${fmtFecha(c, D)} lo programado te deja en ${money(w.end)}, y pagar ${money(amt)} te dejaría en ${money(after)} — te faltan ${money(-after)}.${conflictTxt}${vueltaTxt}`, `No, on what's recorded: on ${fmtFecha(c, D)} the scheduled payments leave you at ${money(w.end)}, and paying ${money(amt)} would leave you at ${money(after)} — you're ${money(-after)} short.${conflictTxt}${vueltaTxt}`),
       pieces: [
         { label: L(c.lang, "Queda de hoy", "Left today"), minor: start },
@@ -19728,13 +19728,13 @@ function factibilidadAnswer(c: Ctx, folded: string, raw: string): BankResult | n
     : "";
   let verdict: string;
   if (start < 0) {
-    verdict = L(c.lang, `No, y no por lo que viene: tu queda de hoy ya va en ${money(start)} — salió más de lo que entró.${known.length ? ` Lo programado de aquí a fin de mes (${money(outSum)} en pagos${inSum ? `, contra ${money(inSum)} que te deben y entran` : ""}) lo dejaría en ${money(w.end)}.` : " Y no queda nada programado por caminar este mes: así cierra, si no gastas más."}`, `No, and not because of what's coming: today's left already stands at ${money(start)} — more went out than came in.${known.length ? ` What's scheduled from here to month's end (${money(outSum)} in payments${inSum ? `, against ${money(inSum)} you're owed coming in` : ""}) would leave it at ${money(w.end)}.` : " And there's nothing scheduled left to walk this month: that's where it closes, if you spend no more."}`);
+    verdict = L(c.lang, `No, y no por lo que viene: tu queda de hoy ya va en ${money(start)} — salió más de lo que entró.${known.length ? ` Lo programado de aquí a fin de mes (${adentro(sumaTxt(c, known.filter((e) => e.delta < 0), outSum))} en pagos${inSum ? `, contra ${money(inSum)} que te deben y entran` : ""}) lo dejaría en ${money(w.end)}.` : " Y no queda nada programado por caminar este mes: así cierra, si no gastas más."}`, `No, and not because of what's coming: today's left already stands at ${money(start)} — more went out than came in.${known.length ? ` What's scheduled from here to month's end (${adentro(sumaTxt(c, known.filter((e) => e.delta < 0), outSum))} in payments${inSum ? `, against ${money(inSum)} you're owed coming in` : ""}) would leave it at ${money(w.end)}.` : " And there's nothing scheduled left to walk this month: that's where it closes, if you spend no more."}`);
   } else if (!known.length && !events.some((e) => !e.known)) {
     verdict = L(c.lang, `De aquí a fin de mes no hay nada programado por caminar — lo de este mes ya está contado en tu queda, y no viene nada más con fecha. Con tu queda de hoy, ${money(start)}, y sin ningún gasto nuevo, el mes cierra en eso mismo: la prueba corre sobre lo anotado.`, `From here to month's end there's nothing scheduled left to walk — this month's is already counted in your left, and nothing else dated is coming. With today's left, ${money(start)}, and no new spending, the month closes right there: the proof runs over what's recorded.`);
   } else if (w.conflict) {
     verdict = L(c.lang, `No, con lo anotado no cabe todo: el ${fmtFecha(c, w.conflict.ev.on)}, «${w.conflict.ev.name}» (${money(-w.conflict.ev.delta)}) te deja en ${money(w.conflict.bal)} — ahí te faltan ${money(-w.conflict.bal)}.${w.end >= 0 ? ` Lo que te deben después lo tapa y el mes cierra en ${money(w.end)}: tu problema es el día, no el mes.` : ` Y el mes cierra en ${money(w.end)}.`}${menuTxt}`, `No, on what's recorded it doesn't all fit: on ${fmtFecha(c, w.conflict.ev.on)}, "${w.conflict.ev.name}" (${money(-w.conflict.ev.delta)}) leaves you at ${money(w.conflict.bal)} — there you're ${money(-w.conflict.bal)} short.${w.end >= 0 ? ` What you're owed later covers it and the month closes at ${money(w.end)}: your problem is the day, not the month.` : ` And the month closes at ${money(w.end)}.`}${menuTxt}`);
   } else {
-    verdict = L(c.lang, `Sí, con lo anotado sí: pagando todo lo programado de aquí a fin de mes (${money(outSum)} en ${known.filter((e) => e.delta < 0).length} pagos${inSum ? `, y contando ${money(inSum)} que te deben y entran` : ""}) el mes cierra en ${money(w.end)}, y tu punto más bajo es el ${fmtFecha(c, w.minOn || c.today)} con ${money(w.min)}.${marginTxt}`, `Yes, on what's recorded it fits: paying everything scheduled from here to month's end (${money(outSum)} in ${known.filter((e) => e.delta < 0).length} payments${inSum ? `, and counting ${money(inSum)} you're owed coming in` : ""}) the month closes at ${money(w.end)}, and your lowest point is ${fmtFecha(c, w.minOn || c.today)} at ${money(w.min)}.${marginTxt}`);
+    verdict = L(c.lang, `Sí, con lo anotado sí: pagando todo lo programado de aquí a fin de mes (${adentro(sumaTxt(c, known.filter((e) => e.delta < 0), outSum))} en ${known.filter((e) => e.delta < 0).length} pagos${inSum ? `, y contando ${money(inSum)} que te deben y entran` : ""}) el mes cierra en ${money(w.end)}, y tu punto más bajo es el ${fmtFecha(c, w.minOn || c.today)} con ${money(w.min)}.${marginTxt}`, `Yes, on what's recorded it fits: paying everything scheduled from here to month's end (${adentro(sumaTxt(c, known.filter((e) => e.delta < 0), outSum))} in ${known.filter((e) => e.delta < 0).length} payments${inSum ? `, and counting ${money(inSum)} you're owed coming in` : ""}) the month closes at ${money(w.end)}, and your lowest point is ${fmtFecha(c, w.minOn || c.today)} at ${money(w.min)}.${marginTxt}`);
   }
   return {
     kind: "answer", family: "factibilidad",
@@ -34033,8 +34033,8 @@ function lecStockPar(c: Ctx, folded: string): BankResult | null {
   if (s1.total === 0 && s2.total === 0) return null;
   const dif = s1.total - s2.total;
   return lecAnswer("ahorros", "stockpar",
-    L(c.lang, `${p1.label}: ${c.money(s1.total)} · ${p2.label}: ${c.money(s2.total)}. ${dif === 0 ? "Van iguales" : `${dif > 0 ? p1.label : p2.label} va ${c.money(Math.abs(dif))} arriba`}.`,
-      `${p1.label}: ${c.money(s1.total)} · ${p2.label}: ${c.money(s2.total)}. ${dif === 0 ? "They are even" : `${dif > 0 ? p1.label : p2.label} is ${c.money(Math.abs(dif))} ahead`}.`),
+    L(c.lang, `${p1.label}: ${asentadoTxt(c, s1.asentado, s1.total)} · ${p2.label}: ${asentadoTxt(c, s2.asentado, s2.total)}. ${dif === 0 ? "Van iguales" : `${dif > 0 ? p1.label : p2.label} va ${c.money(Math.abs(dif))} arriba`}.`,
+      `${p1.label}: ${asentadoTxt(c, s1.asentado, s1.total)} · ${p2.label}: ${asentadoTxt(c, s2.asentado, s2.total)}. ${dif === 0 ? "They are even" : `${dif > 0 ? p1.label : p2.label} is ${c.money(Math.abs(dif))} ahead`}.`),
     [{ label: p1.label, minor: s1.total }, { label: p2.label, minor: s2.total }], 0);
 }
 
@@ -34267,7 +34267,7 @@ function lecEvento(c: Ctx, folded: string): BankResult | null {
   if (ls.length === 1) {
     const monto = Math.abs(view(c, ls[0]));
     return lecAnswer("historia", "evento",
-      L(c.lang, `${etiquetaEvento} · ${per}: ${c.money(monto)}, ${lecFecha(c, lineDate(ls[0]))}.`, `${etiquetaEvento} · ${per}: ${c.money(monto)}, ${lecFecha(c, lineDate(ls[0]))}.`),
+      L(c.lang, `${etiquetaEvento} · ${per}: ${suyaTxt(c, { asentado: asentadoDeLineas([ls[0]]) }, monto)}, ${lecFecha(c, lineDate(ls[0]))}.`, `${etiquetaEvento} · ${per}: ${suyaTxt(c, { asentado: asentadoDeLineas([ls[0]]) }, monto)}, ${lecFecha(c, lineDate(ls[0]))}.`),
       [{ label: etiquetaEvento, minor: monto }], 1);
   }
   const total = ls.reduce((a, l) => a + Math.abs(view(c, l)), 0);
