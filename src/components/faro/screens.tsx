@@ -2751,11 +2751,16 @@ export function Desk({ focus }: { focus?: "save" | "meta" | "retiro" | "emergenc
   const keptPeak = Math.max(...saveSegs.map((s) => s.keptMinor), 1);
   const keptSegTotal = saveSegs.reduce((acc, s) => acc + s.keptMinor, 0);
   // La fórmula del titular (§4.1): solo dinero que existe una vez, con sus partes.
+  // 2027-01-01 (orden de Oscar, sobre su foto de la tarjeta en vivo:
+  // «reescribe mejor esta ayuda. Nada de confundir»): la fórmula se lee
+  // como SUMA, igual que la del apartado — las partes con su «+» y el
+  // total tras el «=» — no como una lista con puntos que nunca muestra
+  // el resultado.
   const keptFormula = [
     `${t("save.accounts")} ${fmt(stock.byClass.cuenta)}`,
     `${t("save.kept.funds")} ${fmt(stock.byClass.aparte + stock.undeclared)}`,
     `${saveSegs.find((s) => s.id.endsWith(".retiro"))?.name ?? t("vault.retiro")} ${fmt(stock.byClass.retiro)}`,
-  ].join(" · ");
+  ].join(" + ") + ` = ${fmt(keptTotal)}`;
   // La lista de fondos del saldo, para la fórmula de la segunda línea (§4.1).
   // 2026-12-30 (orden de Oscar): la fórmula se lee como SUMA — las partes
   // con su «+» y el total tras el «=» — no como una lista con puntos.

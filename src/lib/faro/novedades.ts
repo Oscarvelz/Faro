@@ -79,6 +79,25 @@ export interface NewsEntry {
  * en que se leen en Ajustes. */
 export const NEWS: NewsEntry[] = [
   {
+    version: "1.3.1184",
+    date: "2027-01-01",
+    level: "menor",
+    clase: "trabajo",
+    topic: "ahorros-banda",
+    title: {
+      es: "La ayuda del total de Ahorros, en llano",
+      en: "The Savings total's help, in plain words",
+    },
+    points: {
+      es: [
+        "Toca el total de Ahorros: su tarjeta ahora dice en llano qué es y muestra la suma entera, parte por parte y con el resultado.",
+      ],
+      en: [
+        "Tap the Savings total: its card now says in plain words what it is and shows the whole sum, part by part and with the result.",
+      ],
+    },
+  },
+  {
     version: "1.3.1183",
     date: "2027-01-01",
     level: "menor",
